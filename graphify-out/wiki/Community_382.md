@@ -1,38 +1,45 @@
 # Community 382
 
-> 12 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **caldera.py** (16 connections) — `neostmegademo/caldera.py`
-- **coque()** (3 connections) — `neostmegademo/caldera.py`
-- **mirror()** (3 connections) — `neostmegademo/caldera.py`
-- **split()** (3 connections) — `neostmegademo/caldera.py`
-- **canvas()** (2 connections) — `neostmegademo/caldera.py`
-- **decoupe()** (2 connections) — `neostmegademo/caldera.py`
-- **anneau()** (1 connections) — `neostmegademo/caldera.py`
-- **cadre()** (1 connections) — `neostmegademo/caldera.py`
-- **canal()** (1 connections) — `neostmegademo/caldera.py`
-- **planes()** (1 connections) — `neostmegademo/caldera.py`
-- **point()** (1 connections) — `neostmegademo/caldera.py`
-- **Caldeira. Fonderie, magma et vaisseaux dessinés pour la palette ST.** (1 connections) — `neostmegademo/caldera.py`
+- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
+- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
+- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
 
 ## Relationships
 
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
-- [Community 204](Community_204.md) (1 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
-- [Community 672](Community_672.md) (1 shared connections)
+- [Community 206](Community_206.md) (5 shared connections)
+- [Community 605](Community_605.md) (3 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 419](Community_419.md) (1 shared connections)
 
 ## Source Files
 
-- `neostmegademo/caldera.py`
+- `tests/fdc_acsi_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

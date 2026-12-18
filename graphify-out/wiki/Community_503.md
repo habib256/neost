@@ -1,46 +1,43 @@
 # Community 503
 
-> 18 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
-- **Av** (6 connections) — `src/core/Pacing.hpp`
-- **Change** (4 connections) — `src/core/Pacing.hpp`
-- **.fps()** (3 connections) — `src/core/Pacing.hpp`
-- **.onFrame()** (3 connections) — `src/core/Pacing.hpp`
-- **.same()** (3 connections) — `src/core/Pacing.hpp`
-- **.announced()** (2 connections) — `src/core/Pacing.hpp`
-- **.reset()** (1 connections) — `src/core/Pacing.hpp`
-- **armed_** (1 connections) — `src/core/Pacing.hpp`
-- **frameCycles** (1 connections) — `src/core/Pacing.hpp`
-- **height** (1 connections) — `src/core/Pacing.hpp`
-- **width** (1 connections) — `src/core/Pacing.hpp`
-- **candidate_** (1 connections) — `src/core/Pacing.hpp`
-- **Geometry** (1 connections) — `src/core/Pacing.hpp`
-- **None** (1 connections) — `src/core/Pacing.hpp`
-- **Timing** (1 connections) — `src/core/Pacing.hpp`
-- **kStable** (1 connections) — `src/core/Pacing.hpp`
-- **streak_** (1 connections) — `src/core/Pacing.hpp`
+- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPFlush40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPTest40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Mode** (1 connections)
 
 ## Relationships
 
-- [Community 823](Community_823.md) (3 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 509](Community_509.md) (1 shared connections)
+- [Community 2](Community_2.md) (19 shared connections)
+- [Community 112](Community_112.md) (4 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 0](Community_0.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Pacing.hpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraExecMMU_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (79%)
-- INFERRED: 6 (21%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

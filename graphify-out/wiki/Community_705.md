@@ -1,30 +1,34 @@
 # Community 705
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
-- **delay()** (4 connections) — `tools/make_blankline_test.py`
-- **relative()** (4 connections) — `tools/make_blankline_test.py`
-- **label()** (3 connections) — `tools/make_blankline_test.py`
-- **w()** (3 connections) — `tools/make_blankline_test.py`
-- **Path** (1 connections)
+- **NfClipboard.hpp** (8 connections) — `src/gui/NfClipboard.hpp`
+- **nfclipboard_mac.mm** (5 connections) — `tests/nfclipboard_mac.mm`
+- **connectNfClipboard()** (4 connections) — `src/gui/NfClipboard.hpp`
+- **GLFWwindow** (2 connections) — `src/gui/NfClipboard.hpp`
+- **NfClipboard_mac.mm** (2 connections) — `src/gui/NfClipboard_mac.mm`
+- **appkit** (2 connections)
+- **NSPasteboard** (1 connections) — `src/gui/NfClipboard.hpp`
+- **NatFeats** (1 connections)
 
 ## Relationships
 
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
-- [Community 672](Community_672.md) (1 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_blankline_test.py`
+- `src/gui/NfClipboard.hpp`
+- `src/gui/NfClipboard_mac.mm`
+- `tests/nfclipboard_mac.mm`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 15 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

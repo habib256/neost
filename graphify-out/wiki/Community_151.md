@@ -34,21 +34,22 @@
 ## Relationships
 
 - [Community 592](Community_592.md) (18 shared connections)
-- [Community 541](Community_541.md) (16 shared connections)
+- [Community 541](Community_541.md) (11 shared connections)
 - [Community 21](Community_21.md) (11 shared connections)
-- [Community 757](Community_757.md) (9 shared connections)
+- [Community 757](Community_757.md) (11 shared connections)
+- [Community 575](Community_575.md) (8 shared connections)
 - [Community 130](Community_130.md) (6 shared connections)
-- [Community 51](Community_51.md) (4 shared connections)
-- [Community 575](Community_575.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 655](Community_655.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 97](Community_97.md) (2 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
 - [Community 446](Community_446.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
+- [Community 478](Community_478.md) (2 shared connections)
+- [Community 75](Community_75.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/HW_VALIDATION.md`
 - `src/gui/AppConfig.cpp`
 - `src/gui/AppConfig.hpp`
 - `tests/selftest_logic.cpp`
@@ -56,7 +57,7 @@
 ## Audit Trail
 
 - EXTRACTED: 148 (69%)
-- INFERRED: 68 (31%)
+- INFERRED: 67 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,11 +1,10 @@
 # Community 423
 
-> 15 nodes
+> 14 nodes
 
 ## Key Concepts
 
 - **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
-- **.SdlcRig()** (7 connections) — `tests/tt_sdlc_logic.cpp`
 - **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
 - **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
 - **.drain()** (5 connections) — `tests/tt_sdlc_logic.cpp`
@@ -22,11 +21,10 @@
 
 ## Relationships
 
-- [Community 592](Community_592.md) (5 shared connections)
+- [Community 698](Community_698.md) (4 shared connections)
 - [Community 605](Community_605.md) (3 shared connections)
-- [Community 85](Community_85.md) (3 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
 
 ## Source Files
 
@@ -34,8 +32,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (75%)
-- INFERRED: 9 (25%)
+- EXTRACTED: 27 (87%)
+- INFERRED: 4 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,59 +1,43 @@
 # Community 526
 
-> 21 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **.disassemble()** (12 connections) — `src/core/Cpu68k.hpp`
-- **.peek16()** (12 connections) — `src/core/Bus.hpp`
-- **ListingSource** (11 connections) — `src/gui/DebugWindows.cpp`
-- **testRealCode()** (10 connections) — `tests/disasm_nav_logic.cpp`
-- **.translate()** (7 connections) — `src/core/Cpu68k.hpp`
-- **.physical()** (6 connections) — `src/gui/DebugWindows.cpp`
-- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
-- **.operator()()** (5 connections) — `src/gui/DebugWindows.cpp`
-- **testDisasmNav()** (5 connections) — `tests/disasm_nav_logic.cpp`
-- **.transfer()** (4 connections) — `src/core/NatFeats.hpp`
-- **.words()** (4 connections) — `src/gui/DebugWindows.cpp`
-- **.readBytes()** (4 connections) — `src/gui/DebugWindows.cpp`
-- **.ListingSource()** (3 connections) — `src/gui/DebugWindows.cpp`
-- **check()** (3 connections) — `tests/disasm_nav_logic.cpp`
-- **testSynthetic()** (3 connections) — `tests/disasm_nav_logic.cpp`
-- **.readLong()** (1 connections) — `src/gui/DebugWindows.cpp`
-- **initializer_list** (1 connections)
-- **size_t** (1 connections)
-- **Insn** (1 connections)
-- **fc** (1 connections) — `src/gui/DebugWindows.cpp`
-- **mmu** (1 connections) — `src/gui/DebugWindows.cpp`
+- **debugger_logic.cpp** (13 connections) — `tests/debugger_logic.cpp`
+- **BeamPos.hpp** (10 connections) — `src/core/BeamPos.hpp`
+- **BeamZone** (7 connections) — `src/core/BeamPos.hpp`
+- **testDebuggerLogic()** (6 connections) — `tests/debugger_logic.cpp`
+- **check()** (4 connections) — `tests/debugger_logic.cpp`
+- **testKeys()** (4 connections) — `tests/debugger_logic.cpp`
+- **beamZone()** (3 connections) — `src/core/BeamPos.hpp`
+- **testMachineBeam()** (3 connections) — `tests/debugger_logic.cpp`
+- **testZones()** (3 connections) — `tests/debugger_logic.cpp`
+- **beamZoneName()** (2 connections) — `src/core/BeamPos.hpp`
+- **composeInProgress()** (1 connections) — `src/core/BeamPos.hpp`
+- **Display** (1 connections) — `src/core/BeamPos.hpp`
+- **Horizontal** (1 connections) — `src/core/BeamPos.hpp`
+- **Unknown** (1 connections) — `src/core/BeamPos.hpp`
+- **Vertical** (1 connections) — `src/core/BeamPos.hpp`
 
 ## Relationships
 
-- [Community 186](Community_186.md) (9 shared connections)
-- [Community 27](Community_27.md) (8 shared connections)
-- [Community 14](Community_14.md) (8 shared connections)
-- [Community 655](Community_655.md) (4 shared connections)
-- [Community 592](Community_592.md) (3 shared connections)
-- [Community 172](Community_172.md) (2 shared connections)
-- [Community 504](Community_504.md) (2 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 680](Community_680.md) (1 shared connections)
-- [Community 491](Community_491.md) (1 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 165](Community_165.md) (2 shared connections)
+- [Community 333](Community_333.md) (2 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/NatFeats.hpp`
-- `src/core/Tracer.hpp`
-- `src/gui/DebugWindows.cpp`
-- `tests/disasm_nav_logic.cpp`
+- `src/core/BeamPos.hpp`
+- `tests/debugger_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (53%)
-- INFERRED: 35 (47%)
+- EXTRACTED: 35 (92%)
+- INFERRED: 3 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,27 +1,30 @@
 # Community 824
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Entry** (5 connections) — `src/util/AviWriter.hpp`
-- **flags** (1 connections) — `src/util/AviWriter.hpp`
-- **id** (1 connections) — `src/util/AviWriter.hpp`
-- **offset** (1 connections) — `src/util/AviWriter.hpp`
-- **size** (1 connections) — `src/util/AviWriter.hpp`
+- **case_video_formats()** (7 connections) — `tools/run_libretro.py`
+- **_env()** (4 connections) — `tools/run_libretro.py`
+- **_env()** (2 connections) — `tools/run_libretro.py`
+- **frames()** (1 connections) — `tools/run_libretro.py`
+- **_video()** (1 connections) — `tools/run_libretro.py`
+- **Frontends 16 bits : pixels, pas de ligne et clavier virtuel, y compris sans…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 325](Community_325.md) (1 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/AviWriter.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

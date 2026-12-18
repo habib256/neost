@@ -1,54 +1,63 @@
 # Community 75
 
-> 22 nodes
+> 38 nodes
 
 ## Key Concepts
 
 - **HostPath.cpp** (18 connections) — `src/util/HostPath.cpp`
 - **Style** (16 connections) — `src/util/HostPath.hpp`
+- **ConfigPath.cpp** (12 connections) — `src/util/ConfigPath.cpp`
 - **string** (10 connections)
+- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
 - **lexicalAbsolute()** (9 connections) — `src/util/HostPath.cpp`
 - **join()** (8 connections) — `src/util/HostPath.cpp`
 - **hasDriveLetter()** (7 connections) — `src/util/HostPath.cpp`
 - **normalizeSeparators()** (7 connections) — `src/util/HostPath.cpp`
+- **system_error** (7 connections)
+- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
 - **isAbsolute()** (6 connections) — `src/util/HostPath.cpp`
 - **rootPrefixLen()** (6 connections) — `src/util/HostPath.cpp`
 - **stripTrailingSep()** (6 connections) — `src/util/HostPath.cpp`
+- **string** (6 connections)
+- **profilesDirFor()** (5 connections) — `src/util/ConfigPath.cpp`
+- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
 - **Precomp** (4 connections) — `src/util/HostPath.cpp`
+- **dirOf()** (4 connections) — `src/util/ConfigPath.cpp`
+- **workstationsDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
 - **currentDir()** (4 connections) — `src/util/HostPath.cpp`
 - **makeAbsolute()** (4 connections) — `src/util/HostPath.cpp`
+- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
 - **A36 — `neost.cfg` sait où il habite, y compris installé dans `/usr` (2026-08-28)** (3 connections) — `CHANGELOG.md`
 - **direct** (3 connections)
-- **neost::hostpath::precomposeUtf8()** (2 connections) — `src/util/HostPath.cpp`
-- **size_t** (1 connections)
-- **base** (1 connections) — `src/util/HostPath.cpp`
-- **comb** (1 connections) — `src/util/HostPath.cpp`
-- **pre** (1 connections) — `src/util/HostPath.cpp`
-- **Posix** (1 connections) — `src/util/HostPath.hpp`
-- **Windows** (1 connections) — `src/util/HostPath.hpp`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 354](Community_354.md) (4 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 118](Community_118.md) (2 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
 - [Community 405](Community_405.md) (2 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
+- [Community 459](Community_459.md) (2 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 - [Community 196](Community_196.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 151](Community_151.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
+- [Community 273](Community_273.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `src/util/ConfigPath.cpp`
+- `src/util/ConfigPath.hpp`
 - `src/util/HostPath.cpp`
 - `src/util/HostPath.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (94%)
-- INFERRED: 4 (6%)
+- EXTRACTED: 101 (95%)
+- INFERRED: 5 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,31 +1,30 @@
 # Community 797
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **VideoRecorder::run()** (9 connections) — `src/gui/VideoRecorder.cpp`
-- **.audio()** (6 connections) — `src/util/AviWriter.hpp`
-- **.isOpen()** (3 connections) — `src/util/AviWriter.hpp`
-- **.bytes()** (2 connections) — `src/util/AviWriter.hpp`
+- **writeStx()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **testStxDataCrcWrite()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **crc16()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **main()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **initializer_list** (1 connections)
+- **path** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 325](Community_325.md) (5 shared connections)
-- [Community 670](Community_670.md) (3 shared connections)
-- [Community 645](Community_645.md) (2 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/VideoRecorder.cpp`
-- `src/util/AviWriter.hpp`
+- `tests/stx_data_crc_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (50%)
-- INFERRED: 8 (50%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

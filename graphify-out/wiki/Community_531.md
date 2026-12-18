@@ -1,11 +1,10 @@
 # Community 531
 
-> 10 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **Rig** (11 connections) — `tests/selftest_scc.cpp`
-- **.Rig()** (4 connections) — `tests/selftest_scc.cpp`
 - **.wr()** (3 connections) — `tests/selftest_scc.cpp`
 - **.command()** (2 connections) — `tests/selftest_scc.cpp`
 - **.arm()** (2 connections) — `tests/selftest_scc.cpp`
@@ -17,10 +16,9 @@
 
 ## Relationships
 
-- [Community 592](Community_592.md) (4 shared connections)
+- [Community 698](Community_698.md) (3 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
 
 ## Source Files
 
@@ -28,8 +26,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 12 (71%)
-- INFERRED: 5 (29%)
+- EXTRACTED: 12 (86%)
+- INFERRED: 2 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

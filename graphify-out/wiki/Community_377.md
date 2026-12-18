@@ -1,43 +1,48 @@
 # Community 377
 
-> 12 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **NatBackend.cpp** (22 connections) — `src/net/NatBackend.cpp`
-- **impl_** (4 connections) — `src/net/NatBackend.hpp`
-- **NatBackend::close()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::isOpen()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::nicReset()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::poll()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::rxFrames()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::txFrames()** (2 connections) — `src/net/NatBackend.cpp`
-- **natallowlist** (2 connections)
-- **NatBackend::NatBackend()** (1 connections) — `src/net/NatBackend.cpp`
-- **trace** (1 connections) — `src/net/NatBackend.cpp`
-- **builtinnatbackend** (1 connections)
+- **WorkstationShutdown** (21 connections) — `src/WorkstationBoot.hpp`
+- **drawStuck()** (9 connections) — `src/gui/WorkstationSession.cpp`
+- **workstationGuestExited()** (9 connections) — `src/gui/WorkstationSession.cpp`
+- **.active()** (5 connections) — `src/WorkstationBoot.hpp`
+- **.stuck()** (4 connections) — `src/WorkstationBoot.hpp`
+- **.afterFrame()** (3 connections) — `src/WorkstationBoot.hpp`
+- **.cancel()** (3 connections) — `src/WorkstationBoot.hpp`
+- **.keepWaiting()** (3 connections) — `src/WorkstationBoot.hpp`
+- **.stop()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.start()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.beforeFrame()** (1 connections) — `src/WorkstationBoot.hpp`
+- **.seconds()** (1 connections) — `src/WorkstationBoot.hpp`
+- **drawn_** (1 connections) — `src/WorkstationBoot.hpp`
+- **drawnBefore_** (1 connections) — `src/WorkstationBoot.hpp`
+- **first_** (1 connections) — `src/WorkstationBoot.hpp`
+- **frame_** (1 connections) — `src/WorkstationBoot.hpp`
+- **kAlertSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **kAnswerSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **kSettleSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **quiet_** (1 connections) — `src/WorkstationBoot.hpp`
 
 ## Relationships
 
-- [Community 40](Community_40.md) (7 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 472](Community_472.md) (3 shared connections)
-- [Community 551](Community_551.md) (3 shared connections)
-- [Community 655](Community_655.md) (1 shared connections)
+- [Community 359](Community_359.md) (9 shared connections)
+- [Community 472](Community_472.md) (4 shared connections)
+- [Community 750](Community_750.md) (1 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 820](Community_820.md) (1 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
+- `src/WorkstationBoot.hpp`
+- `src/gui/WorkstationSession.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (68%)
+- INFERRED: 14 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

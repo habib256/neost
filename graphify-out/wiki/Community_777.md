@@ -1,28 +1,38 @@
 # Community 777
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **retro_av_enable_flags** (6 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_AUDIO** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_FAST_SAVESTATES** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_HARD_DISABLE_AUDIO** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_VIDEO** (1 connections) — `src/libretro/libretro.h`
+- **beam_inspect_logic.cpp** (13 connections) — `tests/beam_inspect_logic.cpp`
+- **testPure()** (7 connections) — `tests/beam_inspect_logic.cpp`
+- **testBeamInspect()** (6 connections) — `tests/beam_inspect_logic.cpp`
+- **testObservation()** (4 connections) — `tests/beam_inspect_logic.cpp`
+- **.beginFrame()** (3 connections) — `src/core/VideoWriteLog.hpp`
+- **check()** (3 connections) — `tests/beam_inspect_logic.cpp`
+- **lowMap()** (3 connections) — `tests/beam_inspect_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 546](Community_546.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 273](Community_273.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/VideoWriteLog.hpp`
+- `tests/beam_inspect_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (75%)
+- INFERRED: 7 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

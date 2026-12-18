@@ -1,10 +1,11 @@
 # Community 47
 
-> 59 nodes
+> 86 nodes
 
 ## Key Concepts
 
 - **Rewind** (45 connections) — `src/core/Rewind.hpp`
+- **DriveSoundMix** (23 connections) — `src/audio/DriveSoundMix.hpp`
 - **testMediaState()** (21 connections) — `tests/libretro_frontier_logic.cpp`
 - **.parkedInInstruction()** (20 connections) — `src/core/Machine.hpp`
 - **.onFrame()** (19 connections) — `src/core/Rewind.hpp`
@@ -15,42 +16,41 @@
 - **drawRewindWindow()** (12 connections) — `src/gui/RewindWindow.cpp`
 - **Snap** (9 connections) — `src/core/Rewind.hpp`
 - **.stepTo()** (9 connections) — `src/core/Rewind.hpp`
+- **.count()** (9 connections) — `src/core/Rewind.hpp`
+- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
 - **Machine** (6 connections)
+- **Voice** (5 connections) — `src/audio/DriveSoundMix.hpp`
 - **.render()** (5 connections) — `src/audio/DriveSound.hpp`
 - **.dropIrreversible()** (5 connections) — `src/core/Rewind.hpp`
 - **.onEvent()** (5 connections) — `src/audio/DriveSoundMix.hpp`
-- **.enabled()** (5 connections) — `src/core/Rewind.hpp`
 - **.secondsAgo()** (5 connections) — `src/core/Rewind.hpp`
 - **.setBudget()** (5 connections) — `src/core/Rewind.hpp`
+- **writeFile()** (5 connections) — `tests/libretro_frontier_logic.cpp`
 - **.mix()** (4 connections) — `src/audio/DriveSoundMix.hpp`
 - **.setMotor()** (4 connections) — `src/audio/DriveSoundMix.hpp`
 - **.stxWrites()** (4 connections) — `src/io/Fdc.hpp`
-- **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
-- **.picture()** (4 connections) — `src/core/Rewind.hpp`
-- **size_t** (4 connections)
-- **.setInterval()** (3 connections) — `src/core/Rewind.hpp`
-- *... and 34 more nodes in this community*
+- *... and 61 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (26 shared connections)
-- [Community 10](Community_10.md) (12 shared connections)
-- [Community 655](Community_655.md) (10 shared connections)
-- [Community 464](Community_464.md) (7 shared connections)
-- [Community 51](Community_51.md) (7 shared connections)
-- [Community 478](Community_478.md) (7 shared connections)
-- [Community 499](Community_499.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
+- [Community 541](Community_541.md) (19 shared connections)
+- [Community 757](Community_757.md) (11 shared connections)
+- [Community 41](Community_41.md) (8 shared connections)
+- [Community 478](Community_478.md) (8 shared connections)
+- [Community 195](Community_195.md) (7 shared connections)
+- [Community 42](Community_42.md) (7 shared connections)
+- [Community 12](Community_12.md) (7 shared connections)
+- [Community 464](Community_464.md) (6 shared connections)
+- [Community 575](Community_575.md) (5 shared connections)
+- [Community 655](Community_655.md) (4 shared connections)
+- [Community 59](Community_59.md) (4 shared connections)
 - [Community 405](Community_405.md) (3 shared connections)
-- [Community 505](Community_505.md) (3 shared connections)
-- [Community 12](Community_12.md) (3 shared connections)
-- [Community 212](Community_212.md) (2 shared connections)
 
 ## Source Files
 
 - `src/audio/DriveSound.hpp`
+- `src/audio/DriveSoundMix.cpp`
 - `src/audio/DriveSoundMix.hpp`
-- `src/core/EmuFiber.hpp`
 - `src/core/Machine.hpp`
 - `src/core/Rewind.cpp`
 - `src/core/Rewind.hpp`
@@ -60,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 108 (53%)
-- INFERRED: 94 (47%)
+- EXTRACTED: 145 (58%)
+- INFERRED: 103 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,43 +1,42 @@
 # Community 247
 
-> 31 nodes
+> 57 nodes
 
 ## Key Concepts
 
 - **faune3d.py** (30 connections) — `neostmegademo/faune3d.py`
+- **Modele** (12 connections) — `neostmegademo/faune3d.py`
+- **cheval()** (12 connections) — `neostmegademo/faune3d.py`
+- **papillon()** (10 connections) — `neostmegademo/faune3d.py`
+- **aigle()** (9 connections) — `neostmegademo/faune3d.py`
 - **lerp()** (9 connections) — `neostmegademo/faune3d.py`
 - **ciels()** (8 connections) — `neostmegademo/faune3d.py`
 - **compile_animal()** (8 connections) — `neostmegademo/faune3d.py`
+- **.face()** (8 connections) — `neostmegademo/faune3d.py`
+- **.fuseau()** (8 connections) — `neostmegademo/faune3d.py`
+- **gemme()** (6 connections) — `neostmegademo/faune3d.py`
+- **.point()** (6 connections) — `neostmegademo/faune3d.py`
 - **oriente()** (6 connections) — `neostmegademo/faune3d.py`
 - **sens()** (6 connections) — `neostmegademo/faune3d.py`
+- **solide()** (6 connections) — `neostmegademo/faune3d.py`
 - **donnees()** (5 connections) — `neostmegademo/faune3d.py`
 - **dot()** (5 connections) — `neostmegademo/faune3d.py`
+- **.pastille()** (5 connections) — `neostmegademo/faune3d.py`
 - **sabot()** (5 connections) — `neostmegademo/faune3d.py`
 - **sub()** (5 connections) — `neostmegademo/faune3d.py`
 - **douce()** (4 connections) — `neostmegademo/faune3d.py`
+- **angle()** (4 connections) — `neostmegademo/faune3d.py`
 - **sommet()** (4 connections) — `neostmegademo/faune3d.py`
 - **sources()** (4 connections) — `neostmegademo/faune3d.py`
 - **unit()** (4 connections) — `neostmegademo/faune3d.py`
-- **construit()** (3 connections) — `neostmegademo/faune3d.py`
-- **cross()** (3 connections) — `neostmegademo/faune3d.py`
-- **octet()** (3 connections) — `neostmegademo/faune3d.py`
-- **os2()** (3 connections) — `neostmegademo/faune3d.py`
-- **proche()** (3 connections) — `neostmegademo/faune3d.py`
-- **forme()** (3 connections) — `neostmegademo/faune3d.py`
-- **degrade()** (2 connections) — `neostmegademo/faune3d.py`
-- **add()** (1 connections) — `neostmegademo/faune3d.py`
-- **directions()** (1 connections) — `neostmegademo/faune3d.py`
-- **Aigle, cheval et papillon en volumes pleins. Seize poses par cycle. Repère du…** (1 connections) — `neostmegademo/faune3d.py`
-- **Ordonner les sommets et noter la normale sortante d'une pose.** (1 connections) — `neostmegademo/faune3d.py`
-- *... and 6 more nodes in this community*
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 332](Community_332.md) (16 shared connections)
-- [Community 437](Community_437.md) (2 shared connections)
-- [Community 672](Community_672.md) (2 shared connections)
-- [Community 696](Community_696.md) (2 shared connections)
-- [Community 204](Community_204.md) (1 shared connections)
+- [Community 193](Community_193.md) (3 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 77 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 108 (87%)
+- INFERRED: 16 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

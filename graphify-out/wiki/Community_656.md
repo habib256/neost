@@ -1,33 +1,35 @@
 # Community 656
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
-- **.atcLines()** (5 connections) — `src/core/Cpu68k.hpp`
-- **busError** (1 connections) — `src/core/Cpu68k.hpp`
-- **ci** (1 connections) — `src/core/Cpu68k.hpp`
-- **fc** (1 connections) — `src/core/Cpu68k.hpp`
-- **logical** (1 connections) — `src/core/Cpu68k.hpp`
-- **modified** (1 connections) — `src/core/Cpu68k.hpp`
-- **physical** (1 connections) — `src/core/Cpu68k.hpp`
-- **wp** (1 connections) — `src/core/Cpu68k.hpp`
+- **testStxSectorRewrite()** (7 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **main()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **failures** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 605](Community_605.md) (2 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 72](Community_72.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `tests/stx_sector_rewrite_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 18 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

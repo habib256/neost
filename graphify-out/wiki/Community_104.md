@@ -1,50 +1,52 @@
 # Community 104
 
-> 24 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **Rig** (27 connections) — `tests/stx_absent_track_logic.cpp`
-- **.reg()** (8 connections) — `tests/stx_absent_track_logic.cpp`
-- **.dma()** (7 connections) — `tests/stx_absent_track_logic.cpp`
-- **.finish()** (7 connections) — `tests/stx_absent_track_logic.cpp`
-- **.mode()** (6 connections) — `tests/stx_absent_track_logic.cpp`
-- **.data()** (6 connections) — `tests/stx_absent_track_logic.cpp`
-- **.writeTrack()** (6 connections) — `tests/stx_absent_track_logic.cpp`
-- **.writeSector()** (6 connections) — `tests/stx_absent_track_logic.cpp`
-- **.readSector()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **.seek()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **.seekVerify()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **.select()** (2 connections) — `tests/stx_absent_track_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **live** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **psg** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **sched** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **osk_core()** (17 connections) — `tools/run_libretro.py`
+- **osk_typed()** (17 connections) — `tools/run_libretro.py`
+- **osk_parts()** (11 connections) — `tools/run_libretro.py`
+- **play()** (10 connections) — `tools/run_libretro.py`
+- **case_osk_runahead()** (8 connections) — `tools/run_libretro.py`
+- **osk_script()** (7 connections) — `tools/run_libretro.py`
+- **case_osk_help_release()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_one_shot()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_state()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_timing()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_type()** (6 connections) — `tools/run_libretro.py`
+- **case_state_callback_key()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_closed_image()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_help_pause()** (5 connections) — `tools/run_libretro.py`
+- **case_keyboard_shared_make()** (4 connections) — `tools/run_libretro.py`
+- **case_osk_layout()** (4 connections) — `tools/run_libretro.py`
+- **show_and_type()** (4 connections) — `tools/run_libretro.py`
+- **case_osk_pointer()** (4 connections) — `tools/run_libretro.py`
+- **case_mouse_held_across_reset()** (3 connections) — `tools/run_libretro.py`
+- **after()** (2 connections) — `tools/run_libretro.py`
+- **block()** (2 connections) — `tools/run_libretro.py`
+- **hold()** (2 connections) — `tools/run_libretro.py`
+- **Un bouton et la touche hôte qui se recouvrent ne tapent qu'un seul caractère.** (1 connections) — `tools/run_libretro.py`
+- **Caractères rangés par le programme témoin (la plus longue des copies en RAM).** (1 connections) — `tools/run_libretro.py`
+- **Machine (NSTM, sa taille est en tête) et bloc du clavier virtuel d'un état.** (1 connections) — `tools/run_libretro.py`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 206](Community_206.md) (4 shared connections)
-- [Community 679](Community_679.md) (3 shared connections)
-- [Community 605](Community_605.md) (2 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 646](Community_646.md) (21 shared connections)
+- [Community 120](Community_120.md) (6 shared connections)
+- [Community 80](Community_80.md) (3 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_absent_track_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (89%)
-- INFERRED: 6 (11%)
+- EXTRACTED: 95 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

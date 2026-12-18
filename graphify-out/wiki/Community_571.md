@@ -1,33 +1,47 @@
 # Community 571
 
-> 10 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
-- **epoch** (1 connections) — `src/core/Cpu68k.cpp`
-- **kLenSlots** (1 connections) — `src/core/Cpu68k.cpp`
-- **len** (1 connections) — `src/core/Cpu68k.cpp`
-- **pc** (1 connections) — `src/core/Cpu68k.cpp`
-- **pending** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotExt** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotLen** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotOp** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotPc** (1 connections) — `src/core/Cpu68k.cpp`
+- **drawStScreen()** (13 connections) — `src/gui/StScreenView.cpp`
+- **drawStKiosk()** (11 connections) — `src/gui/StScreenView.cpp`
+- **ContentRegion** (10 connections) — `src/core/Framing.hpp`
+- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
+- **fitScreen()** (6 connections) — `src/gui/StScreenView.cpp`
+- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
+- **GlScreen** (4 connections)
+- **App** (3 connections)
+- **h** (1 connections) — `src/core/Framing.hpp`
+- **w** (1 connections) — `src/core/Framing.hpp`
+- **x** (1 connections) — `src/core/Framing.hpp`
+- **y** (1 connections) — `src/core/Framing.hpp`
+- **GLuint** (1 connections)
 
 ## Relationships
 
-- [Community 66](Community_66.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 505](Community_505.md) (4 shared connections)
+- [Community 43](Community_43.md) (3 shared connections)
+- [Community 182](Community_182.md) (2 shared connections)
+- [Community 783](Community_783.md) (1 shared connections)
+- [Community 543](Community_543.md) (1 shared connections)
+- [Community 764](Community_764.md) (1 shared connections)
+- [Community 668](Community_668.md) (1 shared connections)
+- [Community 784](Community_784.md) (1 shared connections)
+- [Community 574](Community_574.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
+- `src/core/Framing.hpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 29 (64%)
+- INFERRED: 16 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Cpu68k
 
-> God node · 315 connections · `src/core/Cpu68k.hpp`
+> God node · 316 connections · `src/core/Cpu68k.hpp`
 
 **Community:** [Community 27](Community_27.md)
 
@@ -53,8 +53,8 @@
 - testTosImageLoad() `INFERRED`
 - .hardReset() `INFERRED`
 - main() `INFERRED`
-- .reconfigure() `INFERRED`
 - runDueFrames() `INFERRED`
+- .reconfigure() `INFERRED`
 - drawDebugger() `INFERRED`
 - Machine::installSchedulerCallbacks() `INFERRED`
 - .restartLostSession_() `INFERRED`
@@ -67,7 +67,7 @@
 - Machine::wireCrossbar() `INFERRED`
 - .loadStateBody_() `INFERRED`
 - .stepInstruction() `INFERRED`
-- *…and 131 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 132 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

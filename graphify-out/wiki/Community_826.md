@@ -1,25 +1,27 @@
 # Community 826
 
-> 2 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
-- **StateArchive** (1 connections)
+- **StKeyboardLayout.cpp** (3 connections) — `src/gui/StKeyboardLayout.cpp`
+- **keyCount()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
+- **keys()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
+- **size_t** (1 connections)
+- **Key** (1 connections)
 
 ## Relationships
 
-- [Community 106](Community_106.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StePads.hpp`
+- `src/gui/StKeyboardLayout.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

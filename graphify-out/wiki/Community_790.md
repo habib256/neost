@@ -1,29 +1,33 @@
 # Community 790
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **retro_game_geometry** (7 connections) — `src/libretro/libretro.h`
-- **aspect_ratio** (1 connections) — `src/libretro/libretro.h`
-- **base_height** (1 connections) — `src/libretro/libretro.h`
-- **base_width** (1 connections) — `src/libretro/libretro.h`
-- **max_height** (1 connections) — `src/libretro/libretro.h`
-- **max_width** (1 connections) — `src/libretro/libretro.h`
+- **Rig** (8 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **.Rig()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **.vbl()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **.video()** (2 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **unique_ptr** (1 connections)
+- **Machine** (1 connections)
+- **machine** (1 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
 
 ## Relationships
 
-- [Community 881](Community_881.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 605](Community_605.md) (3 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/machine_fdc_media_vbl_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (64%)
+- INFERRED: 5 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

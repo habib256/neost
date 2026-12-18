@@ -1,12 +1,11 @@
 # Community 455
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
 - **Banc CPU + GSTMCU — ce que le 68000 voit du faisceau** (9 connections) — `docs/STCPU_BENCH.md`
 - **Audit contradictoire de la chaîne VBL (2026-11-05)** (3 connections) — `docs/STCPU_BENCH.md`
-- **Le compteur du son DMA** (3 connections) — `docs/STCPU_BENCH.md`
 - **Audit du témoin VBL (2026-11-04)** (1 connections) — `docs/STCPU_BENCH.md`
 - **Ce que ça ne dit pas** (1 connections) — `docs/STCPU_BENCH.md`
 - **Comment** (1 connections) — `docs/STCPU_BENCH.md`
@@ -20,7 +19,6 @@
 
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 13](Community_13.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
 
 ## Source Files
 
@@ -28,8 +26,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

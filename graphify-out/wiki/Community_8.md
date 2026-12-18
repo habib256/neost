@@ -1,6 +1,6 @@
 # Community 8
 
-> 100 nodes
+> 102 nodes
 
 ## Key Concepts
 
@@ -29,21 +29,21 @@
 - **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::createJumpTable1()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
 - **Moira::createJumpTable10()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- *... and 75 more nodes in this community*
+- *... and 77 more nodes in this community*
 
 ## Relationships
 
-- [Community 16](Community_16.md) (24 shared connections)
+- [Community 16](Community_16.md) (21 shared connections)
 - [Community 2](Community_2.md) (17 shared connections)
-- [Community 112](Community_112.md) (16 shared connections)
-- [Community 26](Community_26.md) (8 shared connections)
+- [Community 112](Community_112.md) (14 shared connections)
+- [Community 26](Community_26.md) (9 shared connections)
 - [Community 125](Community_125.md) (6 shared connections)
-- [Community 391](Community_391.md) (4 shared connections)
-- [Community 215](Community_215.md) (4 shared connections)
+- [Community 391](Community_391.md) (5 shared connections)
 - [Community 0](Community_0.md) (4 shared connections)
+- [Community 478](Community_478.md) (4 shared connections)
 - [Community 757](Community_757.md) (4 shared connections)
-- [Community 638](Community_638.md) (3 shared connections)
-- [Community 549](Community_549.md) (3 shared connections)
+- [Community 215](Community_215.md) (3 shared connections)
+- [Community 411](Community_411.md) (3 shared connections)
 - [Community 284](Community_284.md) (3 shared connections)
 
 ## Source Files
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 225 (92%)
-- INFERRED: 19 (8%)
+- EXTRACTED: 225 (91%)
+- INFERRED: 21 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

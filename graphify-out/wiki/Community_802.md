@@ -1,27 +1,31 @@
 # Community 802
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Checks** (5 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **failures** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **make_blitter_test.py** (8 connections) — `tools/make_blitter_test.py`
+- **dbra()** (3 connections) — `tools/make_blitter_test.py`
+- **w()** (3 connections) — `tools/make_blitter_test.py`
+- **bra_s()** (2 connections) — `tools/make_blitter_test.py`
+- **l()** (2 connections) — `tools/make_blitter_test.py`
+- **label()** (2 connections) — `tools/make_blitter_test.py`
+- **wsum()** (2 connections) — `tools/make_blitter_test.py`
 
 ## Relationships
 
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 696](Community_696.md) (4 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_reset_logic.cpp`
+- `tools/make_blitter_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

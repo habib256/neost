@@ -15,6 +15,7 @@
 - **.~MeasureCall()** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **.mean()** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **.peak()** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **time_point** (1 connections)
 - **start** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **target** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **displayed** (1 connections) — `src/libretro/neost_libretro.cpp`
@@ -28,18 +29,16 @@
 - **driveAConnection** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **driveB** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **program** (1 connections) — `src/libretro/neost_libretro.cpp`
 - *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 784](Community_784.md) (5 shared connections)
-- [Community 401](Community_401.md) (3 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
+- [Community 76](Community_76.md) (7 shared connections)
+- [Community 48](Community_48.md) (3 shared connections)
 - [Community 207](Community_207.md) (1 shared connections)
 - [Community 823](Community_823.md) (1 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 401](Community_401.md) (1 shared connections)
 
 ## Source Files
 

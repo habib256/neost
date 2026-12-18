@@ -1,26 +1,27 @@
 # Community 830
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **ImDrawList** (3 connections)
-- **ImDrawCmd** (2 connections)
+- **Insn** (6 connections) — `src/core/DisasmNav.hpp`
+- **data** (1 connections) — `src/core/DisasmNav.hpp`
+- **len** (1 connections) — `src/core/DisasmNav.hpp`
+- **likely** (1 connections) — `src/core/DisasmNav.hpp`
+- **valid** (1 connections) — `src/core/DisasmNav.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapCanvas.cpp`
+- `src/core/DisasmNav.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

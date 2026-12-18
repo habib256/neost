@@ -1,29 +1,43 @@
 # Community 640
 
-> 7 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Fault** (7 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::lastFault()** (3 connections) — `src/core/Cpu68k.cpp`
-- **addr** (1 connections) — `src/core/Cpu68k.hpp`
-- **pc** (1 connections) — `src/core/Cpu68k.hpp`
-- **valid** (1 connections) — `src/core/Cpu68k.hpp`
-- **vector** (1 connections) — `src/core/Cpu68k.hpp`
-- **write** (1 connections) — `src/core/Cpu68k.hpp`
+- **Limits** (24 connections) — `src/core/DisasmNav.hpp`
+- **.limits()** (2 connections) — `src/core/DisasmNav.hpp`
+- **limitsFor68000()** (2 connections) — `src/core/DisasmNav.cpp`
+- **limitsFor68030()** (2 connections) — `src/core/DisasmNav.cpp`
+- **hi** (1 connections) — `src/core/DisasmNav.hpp`
+- **knownReach** (1 connections) — `src/core/DisasmNav.hpp`
+- **lo** (1 connections) — `src/core/DisasmNav.hpp`
+- **maxLen** (1 connections) — `src/core/DisasmNav.hpp`
+- **minVotesInData** (1 connections) — `src/core/DisasmNav.hpp`
+- **window** (1 connections) — `src/core/DisasmNav.hpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (3 shared connections)
+- [Community 298](Community_298.md) (4 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 53](Community_53.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 631](Community_631.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
+- `src/core/DisasmNav.cpp`
+- `src/core/DisasmNav.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 27 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

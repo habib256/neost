@@ -1,64 +1,72 @@
 # Community 27
 
-> 139 nodes
+> 214 nodes
 
 ## Key Concepts
 
-- **Cpu68k** (315 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k** (316 connections) — `src/core/Cpu68k.hpp`
 - **Cpu68k.cpp** (174 connections) — `src/core/Cpu68k.cpp`
+- **.getClock()** (20 connections) — `extern/moira/Moira/Moira.h`
+- **.scheduleFrameEvents()** (19 connections) — `src/core/Machine.hpp`
+- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
 - **busOfClock()** (15 connections) — `src/core/Cpu68k.cpp`
 - **neostUpdateIpl()** (14 connections) — `src/core/Cpu68k.cpp`
 - **.activate()** (13 connections) — `src/core/Cpu68k.hpp`
+- **testList()** (12 connections) — `tests/breaklist_logic.cpp`
+- **syncElapsed()** (11 connections) — `src/core/Cpu68k.cpp`
+- **CpuCore** (10 connections) — `src/core/Cpu68k.hpp`
 - **.busClockNow()** (10 connections) — `src/core/Cpu68k.hpp`
+- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
+- **.breakpointCondition()** (9 connections) — `src/core/Cpu68k.hpp`
+- **.setMegaSteSpeed()** (9 connections) — `src/core/Cpu68k.hpp`
+- **BreakCondition** (8 connections) — `src/core/Cpu68k.hpp`
+- **BreakCompare** (8 connections) — `src/core/Cpu68k.hpp`
 - **.normalizeWatchRange()** (8 connections) — `src/core/Cpu68k.hpp`
 - **Machine::rollFrameInInstruction_()** (8 connections) — `src/core/Machine.cpp`
-- **Cpu68k::raiseHbl()** (7 connections) — `src/core/Cpu68k.cpp`
-- **Cpu68k::raiseVbl()** (7 connections) — `src/core/Cpu68k.cpp`
-- **cpuTicks()** (7 connections) — `src/core/Cpu68k.cpp`
-- **recomputePinNextDue()** (7 connections) — `src/core/Cpu68k.cpp`
-- **.armHblPinAt()** (6 connections) — `src/core/Cpu68k.hpp`
-- **.armVblPinAt()** (6 connections) — `src/core/Cpu68k.hpp`
-- **.setWatchRange()** (6 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::beginStepOut()** (6 connections) — `src/core/Cpu68k.cpp`
-- **Cpu68k::beginStepOver()** (6 connections) — `src/core/Cpu68k.cpp`
-- **pinsAtCycle()** (6 connections) — `src/core/Cpu68k.cpp`
-- **.cancelStepRun()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.clearBreakpointCondition()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.runToAddress()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.setHeatMap()** (5 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::Cpu68k()** (5 connections) — `src/core/Cpu68k.cpp`
-- **Cpu68k::updateIplNow()** (5 connections) — `src/core/Cpu68k.cpp`
-- **.debugBreakHit()** (5 connections) — `src/core/Machine.hpp`
-- *... and 114 more nodes in this community*
+- **read16()** (8 connections) — `src/core/Cpu68k.cpp`
+- **Fault** (7 connections) — `src/core/Cpu68k.hpp`
+- **HeatAccess** (7 connections) — `src/core/Cpu68k.hpp`
+- **IrqMode** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.setBreakpointCondition()** (7 connections) — `src/core/Cpu68k.hpp`
+- **.setBusSpeed()** (7 connections) — `src/core/Cpu68k.hpp`
+- *... and 189 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (32 shared connections)
-- [Community 186](Community_186.md) (31 shared connections)
-- [Community 10](Community_10.md) (30 shared connections)
-- [Community 592](Community_592.md) (24 shared connections)
-- [Community 491](Community_491.md) (23 shared connections)
-- [Community 51](Community_51.md) (19 shared connections)
+- [Community 186](Community_186.md) (42 shared connections)
+- [Community 14](Community_14.md) (35 shared connections)
+- [Community 592](Community_592.md) (22 shared connections)
+- [Community 20](Community_20.md) (20 shared connections)
+- [Community 575](Community_575.md) (18 shared connections)
 - [Community 71](Community_71.md) (15 shared connections)
-- [Community 66](Community_66.md) (13 shared connections)
-- [Community 20](Community_20.md) (12 shared connections)
-- [Community 405](Community_405.md) (12 shared connections)
-- [Community 541](Community_541.md) (11 shared connections)
-- [Community 526](Community_526.md) (8 shared connections)
+- [Community 292](Community_292.md) (14 shared connections)
+- [Community 66](Community_66.md) (14 shared connections)
+- [Community 6](Community_6.md) (12 shared connections)
+- [Community 26](Community_26.md) (12 shared connections)
+- [Community 102](Community_102.md) (12 shared connections)
+- [Community 51](Community_51.md) (11 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `src/core/Bus.hpp`
 - `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/EmuFiber.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/io/Mfp.hpp`
+- `tests/breaklist_logic.cpp`
+- `tests/fdc_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 429 (67%)
-- INFERRED: 210 (33%)
+- EXTRACTED: 530 (65%)
+- INFERRED: 282 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

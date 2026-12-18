@@ -1,6 +1,6 @@
 # Community 275
 
-> 37 nodes
+> 36 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **List** (13 connections) — `src/core/WatchList.hpp`
 - **Format** (11 connections) — `src/core/WatchList.hpp`
 - **Item** (10 connections) — `src/core/WatchList.hpp`
-- **.add()** (8 connections) — `src/core/WatchList.hpp`
 - **read()** (7 connections) — `src/core/WatchList.cpp`
 - **.fromConfig()** (6 connections) — `src/core/WatchList.hpp`
 - **.onStop()** (6 connections) — `src/core/WatchList.hpp`
@@ -29,14 +28,16 @@
 - **optional** (2 connections)
 - **size_t** (2 connections)
 - **vector** (2 connections)
-- *... and 12 more nodes in this community*
+- **vector** (2 connections)
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
 - [Community 186](Community_186.md) (8 shared connections)
 - [Community 757](Community_757.md) (6 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 575](Community_575.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
@@ -46,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 72 (86%)
-- INFERRED: 12 (14%)
+- EXTRACTED: 72 (90%)
+- INFERRED: 8 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

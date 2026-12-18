@@ -1,10 +1,11 @@
 # Community 245
 
-> 23 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **LineTiming** (29 connections) — `src/core/Videl.hpp`
+- **.onHbl()** (11 connections) — `src/core/Machine.hpp`
 - **.startLine()** (10 connections) — `src/core/Videl.hpp`
 - **.verticalFlags()** (7 connections) — `src/core/Videl.hpp`
 - **.vblAtLine()** (5 connections) — `src/core/Videl.hpp`
@@ -34,21 +35,26 @@
 - [Community 82](Community_82.md) (6 shared connections)
 - [Community 373](Community_373.md) (4 shared connections)
 - [Community 170](Community_170.md) (4 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
 - [Community 13](Community_13.md) (2 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 225](Community_225.md) (1 shared connections)
+- [Community 203](Community_203.md) (1 shared connections)
+- [Community 533](Community_533.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 670](Community_670.md) (1 shared connections)
+- [Community 212](Community_212.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/CASE_STUDIES.md`
 - `docs/FALCON_BRINGUP.md`
+- `src/core/Machine.hpp`
 - `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (66%)
-- INFERRED: 19 (34%)
+- EXTRACTED: 39 (60%)
+- INFERRED: 26 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

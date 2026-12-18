@@ -1,31 +1,40 @@
 # Community 593
 
-> 9 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **ArrayMemory** (9 connections) — `tests/paint_model_logic.cpp`
-- **.ArrayMemory()** (2 connections) — `tests/paint_model_logic.cpp`
-- **.write()** (2 connections) — `tests/paint_model_logic.cpp`
-- **.read()** (1 connections) — `tests/paint_model_logic.cpp`
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **bytes** (1 connections) — `tests/paint_model_logic.cpp`
-- **romFrom** (1 connections) — `tests/paint_model_logic.cpp`
-- **Memory** (1 connections)
+- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **scc_rx_error_irq_logic.cpp** (6 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.overflow()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.ErrorIrqRig()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **scc** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
 
 ## Relationships
 
-- [Community 435](Community_435.md) (3 shared connections)
+- [Community 698](Community_698.md) (7 shared connections)
+- [Community 605](Community_605.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/paint_model_logic.cpp`
+- `tests/scc_rx_error_irq_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (86%)
+- INFERRED: 5 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

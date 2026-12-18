@@ -1,45 +1,53 @@
 # Community 359
 
-> 20 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **WorkstationSession.cpp** (35 connections) — `src/gui/WorkstationSession.cpp`
+- **App** (15 connections)
+- **drawWorkstationSession()** (9 connections) — `src/gui/WorkstationSession.cpp`
+- **carryOn()** (7 connections) — `src/gui/WorkstationSession.cpp`
+- **drawQuestion()** (7 connections) — `src/gui/WorkstationSession.cpp`
+- **screenAnchor()** (6 connections) — `src/gui/WorkstationSession.cpp`
+- **drawHelp()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **drawPoweredOff()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **since()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **workstationFastPacing()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **xaaesUp()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **drawShutdownBanner()** (4 connections) — `src/gui/WorkstationSession.cpp`
+- **workstationHoldModelChange()** (4 connections) — `src/gui/WorkstationSession.cpp`
+- **App::workstationPersist()** (3 connections) — `src/gui/WorkstationSession.cpp`
+- **onWindowClose()** (3 connections) — `src/gui/WorkstationSession.cpp`
+- **workstationBeforeFrame()** (3 connections) — `src/gui/WorkstationSession.cpp`
+- **App::workstationBootBegin()** (2 connections) — `src/gui/WorkstationSession.cpp`
+- **App::workstationGuestUp()** (2 connections) — `src/gui/WorkstationSession.cpp`
+- **Clock** (1 connections) — `src/gui/WorkstationSession.cpp`
+- **GLFWwindow** (1 connections)
+- **ImVec2** (1 connections)
+- **time_point** (1 connections)
+- **Run** (1 connections) — `src/gui/WorkstationSession.cpp`
 
 ## Relationships
 
-- [Community 206](Community_206.md) (5 shared connections)
-- [Community 419](Community_419.md) (2 shared connections)
-- [Community 605](Community_605.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 377](Community_377.md) (9 shared connections)
+- [Community 472](Community_472.md) (9 shared connections)
+- [Community 1](Community_1.md) (8 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 734](Community_734.md) (4 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 195](Community_195.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_write_destination_logic.cpp`
+- `src/gui/WorkstationSession.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 75 (85%)
+- INFERRED: 13 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

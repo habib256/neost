@@ -1,6 +1,6 @@
 # Community 73
 
-> 60 nodes
+> 56 nodes
 
 ## Key Concepts
 
@@ -29,26 +29,26 @@
 - **gen()** (5 connections) — `tools/make_blitter_programs.py`
 - **two_blits()** (5 connections) — `tools/make_blitter_programs.py`
 - **write_hop_byte()** (5 connections) — `tools/make_blitter_programs.py`
-- *... and 35 more nodes in this community*
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 672](Community_672.md) (8 shared connections)
-- [Community 244](Community_244.md) (3 shared connections)
-- [Community 646](Community_646.md) (3 shared connections)
+- [Community 23](Community_23.md) (8 shared connections)
+- [Community 193](Community_193.md) (3 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 - [Community 696](Community_696.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
 - `neostmegademo/retouche.py`
 - `tools/make_blitter_programs.py`
-- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 122 (84%)
-- INFERRED: 24 (16%)
+- EXTRACTED: 116 (83%)
+- INFERRED: 24 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

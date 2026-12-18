@@ -1,31 +1,35 @@
 # Community 647
 
-> 7 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **make_dmasnd_poll_test.py** (8 connections) — `tools/make_dmasnd_poll_test.py`
-- **dbra()** (3 connections) — `tools/make_dmasnd_poll_test.py`
-- **w()** (3 connections) — `tools/make_dmasnd_poll_test.py`
-- **bra_s()** (2 connections) — `tools/make_dmasnd_poll_test.py`
-- **l()** (2 connections) — `tools/make_dmasnd_poll_test.py`
-- **label()** (2 connections) — `tools/make_dmasnd_poll_test.py`
-- **wsum()** (2 connections) — `tools/make_dmasnd_poll_test.py`
+- **testStxDeletedTrack()** (7 connections) — `tests/stx_deleted_track_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **main()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_deleted_track_logic.cpp`
 
 ## Relationships
 
-- [Community 696](Community_696.md) (4 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 672](Community_672.md) (1 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 605](Community_605.md) (2 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 264](Community_264.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_dmasnd_poll_test.py`
+- `tests/stx_deleted_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 18 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

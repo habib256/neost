@@ -1,55 +1,43 @@
 # Community 437
 
-> 21 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **inspect()** (16 connections) — `neostmegademo/check.py`
-- **check.py** (13 connections) — `neostmegademo/check.py`
-- **forge.py** (9 connections) — `neostmegademo/forge.py`
-- **layout()** (6 connections) — `neostmegademo/forge.py`
-- **shot()** (5 connections) — `neostmegademo/check.py`
-- **build()** (4 connections) — `neostmegademo/forge.py`
-- **glyph()** (4 connections) — `neostmegademo/forge.py`
-- **read()** (3 connections) — `neostmegademo/check.py`
-- **texture()** (3 connections) — `neostmegademo/check.py`
-- **rendu()** (3 connections) — `neostmegademo/check.py`
-- **accroche()** (2 connections) — `neostmegademo/check.py`
-- **label()** (2 connections) — `neostmegademo/check.py`
-- **ruban()** (2 connections) — `neostmegademo/check.py`
-- **strips()** (2 connections) — `neostmegademo/forge.py`
-- **Effets CRT : version GLSL choisie à l'exécution (débloque le Raspberry Pi) (2026-08-07)** (2 connections) — `CHANGELOG.md`
-- **erreur()** (1 connections) — `neostmegademo/check.py`
-- **mask()** (1 connections) — `neostmegademo/check.py`
-- **signature()** (1 connections) — `neostmegademo/check.py`
-- **Contrôles des deux machines, sur captures NeoST PAL espacées de 37 VBL.** (1 connections) — `neostmegademo/check.py`
-- **Image attendue d'une illustration : décodage de out/NOM.SPU par la règle du…** (1 connections) — `neostmegademo/check.py`
-- **Lettrage arcade biseauté sur quatre plans.** (1 connections) — `neostmegademo/forge.py`
+- **WorkstationRun** (21 connections) — `src/gui/App.hpp`
+- **time_point** (2 connections)
+- **ask** (1 connections) — `src/gui/App.hpp`
+- **banner** (1 connections) — `src/gui/App.hpp`
+- **boot** (1 connections) — `src/gui/App.hpp`
+- **closeConfirmed** (1 connections) — `src/gui/App.hpp`
+- **fast** (1 connections) — `src/gui/App.hpp`
+- **help** (1 connections) — `src/gui/App.hpp`
+- **helpShown** (1 connections) — `src/gui/App.hpp`
+- **offTicks** (1 connections) — `src/gui/App.hpp`
+- **poweredOff** (1 connections) — `src/gui/App.hpp`
+- **restartReq** (1 connections) — `src/gui/App.hpp`
+- **resumePreset** (1 connections) — `src/gui/App.hpp`
+- **shutdown** (1 connections) — `src/gui/App.hpp`
+- **shutT0** (1 connections) — `src/gui/App.hpp`
+- **t0** (1 connections) — `src/gui/App.hpp`
+- **thenPreset** (1 connections) — `src/gui/App.hpp`
+- **userInput** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 696](Community_696.md) (4 shared connections)
-- [Community 193](Community_193.md) (3 shared connections)
-- [Community 672](Community_672.md) (3 shared connections)
-- [Community 247](Community_247.md) (2 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
-- [Community 255](Community_255.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 721](Community_721.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 734](Community_734.md) (1 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `neostmegademo/check.py`
-- `neostmegademo/forge.py`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (86%)
-- INFERRED: 7 (14%)
+- EXTRACTED: 22 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

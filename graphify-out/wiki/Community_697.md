@@ -1,28 +1,30 @@
 # Community 697
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Options** (6 connections) — `src/net/NatBackend.hpp`
-- **string** (3 connections)
-- **allowDomains** (1 connections) — `src/net/NatBackend.hpp`
-- **allowHostLoopback** (1 connections) — `src/net/NatBackend.hpp`
-- **forwards** (1 connections) — `src/net/NatBackend.hpp`
-- **restricted** (1 connections) — `src/net/NatBackend.hpp`
+- **Stage** (10 connections) — `src/WorkstationBoot.hpp`
+- **.label()** (2 connections) — `src/WorkstationBoot.hpp`
+- **Desktop** (1 connections) — `src/WorkstationBoot.hpp`
+- **EmuTos** (1 connections) — `src/WorkstationBoot.hpp`
+- **FreeMint** (1 connections) — `src/WorkstationBoot.hpp`
+- **GaveUp** (1 connections) — `src/WorkstationBoot.hpp`
+- **Off** (1 connections) — `src/WorkstationBoot.hpp`
+- **Ready** (1 connections) — `src/WorkstationBoot.hpp`
+- **Xaaes** (1 connections) — `src/WorkstationBoot.hpp`
 
 ## Relationships
 
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 820](Community_820.md) (1 shared connections)
+- [Community 472](Community_472.md) (3 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.hpp`
+- `src/WorkstationBoot.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

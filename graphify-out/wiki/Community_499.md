@@ -1,61 +1,64 @@
 # Community 499
 
-> 51 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **.loadImage()** (35 connections) — `src/io/Fdc.hpp`
-- **.restoreMediaPair()** (20 connections) — `src/io/Fdc.hpp`
-- **.writeBack()** (14 connections) — `src/io/Fdc.hpp`
-- **vector** (14 connections)
-- **.readMediaCopy()** (13 connections) — `src/io/Fdc.hpp`
-- **.sameHostFile()** (13 connections) — `src/io/Fdc.hpp`
-- **string** (13 connections)
-- **.present()** (12 connections) — `src/io/Fdc.hpp`
-- **.touchMedia()** (11 connections) — `src/io/Fdc.hpp`
-- **.installSttWrite()** (10 connections) — `src/io/Fdc.hpp`
-- **.recreateMediaFile()** (10 connections) — `src/io/Fdc.hpp`
-- **.writeMedia()** (9 connections) — `src/io/Fdc.hpp`
-- **Fdc::mediaSelfTest()** (9 connections) — `src/io/Fdc.cpp`
+- **StateArchive** (37 connections) — `src/core/StateArchive.hpp`
+- **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
+- **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
+- **.appendState_()** (12 connections) — `src/core/Machine.hpp`
+- **.podVec()** (10 connections) — `src/core/StateArchive.hpp`
+- **.saveSize()** (9 connections) — `src/core/StateArchive.hpp`
 - **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
-- **.copyMedia()** (8 connections) — `src/io/Fdc.hpp`
-- **.persistDisk()** (8 connections) — `src/io/Fdc.hpp`
-- **.saveStt()** (8 connections) — `src/io/Fdc.hpp`
-- **.stxPersist()** (8 connections) — `src/io/Fdc.hpp`
-- **decodeMsa()** (8 connections) — `src/io/Fdc.cpp`
-- **encodeMsa()** (8 connections) — `src/io/Fdc.cpp`
-- **MediaCopy** (8 connections)
-- **.recreateMediaIfAllowed()** (7 connections) — `src/io/Fdc.hpp`
-- **.restoreMedia()** (7 connections) — `src/io/Fdc.hpp`
-- **Fdc::msaSelfTest()** (7 connections) — `src/io/Fdc.cpp`
-- **archString()** (7 connections) — `src/io/Fdc.cpp`
-- *... and 26 more nodes in this community*
+- **Machine::measureStateWithMedia()** (7 connections) — `src/core/Machine.cpp`
+- **vector** (7 connections)
+- **StateBases** (6 connections) — `src/core/Machine.hpp`
+- **neost_shared_probe()** (6 connections) — `tests/shared_probe.cpp`
+- **.appendBytes()** (5 connections) — `src/core/StateArchive.hpp`
+- **.backupSaver()** (5 connections) — `src/core/StateArchive.hpp`
+- **.backupLoader()** (4 connections) — `src/core/StateArchive.hpp`
+- **.blankSaver()** (4 connections) — `src/core/StateArchive.hpp`
+- **.saveData()** (4 connections) — `src/core/StateArchive.hpp`
+- **.trialLoader()** (4 connections) — `src/core/StateArchive.hpp`
+- **.stateBasesBytes()** (3 connections) — `src/core/Machine.hpp`
+- **.blankLoader()** (3 connections) — `src/core/StateArchive.hpp`
+- **.sizing()** (3 connections) — `src/core/StateArchive.hpp`
+- **StateArchive** (3 connections)
+- **2026-11-24 — Web : disques durs dans la page, lien de cours, états avec disquettes** (3 connections) — `CHANGELOG.md`
+- **.operator()()** (2 connections) — `src/core/StateArchive.hpp`
+- **.rejected()** (2 connections) — `src/core/StateArchive.hpp`
+- **.sizer()** (2 connections) — `src/core/StateArchive.hpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 19](Community_19.md) (56 shared connections)
-- [Community 12](Community_12.md) (33 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 292](Community_292.md) (9 shared connections)
-- [Community 57](Community_57.md) (8 shared connections)
-- [Community 541](Community_541.md) (6 shared connections)
-- [Community 76](Community_76.md) (6 shared connections)
-- [Community 130](Community_130.md) (5 shared connections)
-- [Community 171](Community_171.md) (5 shared connections)
-- [Community 47](Community_47.md) (4 shared connections)
-- [Community 823](Community_823.md) (4 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
+- [Community 292](Community_292.md) (20 shared connections)
+- [Community 42](Community_42.md) (18 shared connections)
+- [Community 605](Community_605.md) (7 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 823](Community_823.md) (5 shared connections)
+- [Community 655](Community_655.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 12](Community_12.md) (3 shared connections)
+- [Community 106](Community_106.md) (2 shared connections)
+- [Community 575](Community_575.md) (2 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/StateArchive.hpp`
+- `tests/shared_probe.cpp`
+- `tests/shared_probe_run.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 182 (66%)
-- INFERRED: 95 (34%)
+- EXTRACTED: 91 (63%)
+- INFERRED: 53 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

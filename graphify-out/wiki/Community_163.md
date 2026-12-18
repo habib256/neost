@@ -1,6 +1,6 @@
 # Community 163
 
-> 75 nodes
+> 81 nodes
 
 ## Key Concepts
 
@@ -21,6 +21,7 @@
 - **testSerialize()** (19 connections) — `tests/dsp56001_logic.cpp`
 - **testResetAndBootstrap()** (18 connections) — `tests/dsp56001_logic.cpp`
 - **testControl()** (17 connections) — `tests/dsp56001_logic.cpp`
+- **testFalconWiring()** (17 connections) — `tests/dsp56001_logic.cpp`
 - **testSciTimer()** (17 connections) — `tests/dsp56001_logic.cpp`
 - **.cycles()** (16 connections) — `src/io/Dsp56001.hpp`
 - **.setReg()** (16 connections) — `src/io/Dsp56001.hpp`
@@ -28,34 +29,34 @@
 - **testSpinSkip()** (16 connections) — `tests/dsp56001_logic.cpp`
 - **testSsi()** (16 connections) — `tests/dsp56001_logic.cpp`
 - **testNormLua()** (14 connections) — `tests/dsp56001_logic.cpp`
-- **.pc()** (13 connections) — `src/io/Dsp56001.hpp`
-- *... and 50 more nodes in this community*
+- *... and 56 more nodes in this community*
 
 ## Relationships
 
-- [Community 179](Community_179.md) (39 shared connections)
-- [Community 54](Community_54.md) (34 shared connections)
-- [Community 592](Community_592.md) (23 shared connections)
+- [Community 54](Community_54.md) (36 shared connections)
+- [Community 179](Community_179.md) (32 shared connections)
+- [Community 605](Community_605.md) (16 shared connections)
 - [Community 241](Community_241.md) (15 shared connections)
-- [Community 77](Community_77.md) (7 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
+- [Community 292](Community_292.md) (12 shared connections)
+- [Community 77](Community_77.md) (9 shared connections)
+- [Community 20](Community_20.md) (7 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 41](Community_41.md) (5 shared connections)
 - [Community 133](Community_133.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 51](Community_51.md) (4 shared connections)
-- [Community 605](Community_605.md) (4 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 655](Community_655.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 102](Community_102.md) (4 shared connections)
 
 ## Source Files
 
+- `src/core/Machine.cpp`
 - `src/core/StateArchive.hpp`
 - `src/io/Dsp56001.hpp`
 - `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 301 (58%)
-- INFERRED: 217 (42%)
+- EXTRACTED: 309 (56%)
+- INFERRED: 241 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

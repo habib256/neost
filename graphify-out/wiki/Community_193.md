@@ -1,54 +1,78 @@
 # Community 193
 
-> 24 nodes
+> 125 nodes
 
 ## Key Concepts
 
+- **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
+- **random** (20 connections)
+- **pil** (17 connections)
+- **inspect()** (16 connections) — `neostmegademo/check.py`
+- **caldera.py** (16 connections) — `neostmegademo/caldera.py`
+- **main()** (15 connections) — `tools/run_falcon_sound.py`
 - **showgen.py** (15 connections) — `neostmegademo/showgen.py`
 - **artwork.py** (14 connections) — `neostmegademo/artwork.py`
+- **check.py** (13 connections) — `neostmegademo/check.py`
+- **make_icon.py** (13 connections) — `packaging/make_icon.py`
+- **workstation_wallpaper.py** (12 connections) — `tools/workstation_wallpaper.py`
 - **construct()** (10 connections) — `neostmegademo/artwork.py`
+- **build.sh script** (10 connections) — `neostmegademo/build.sh`
+- **forge.py** (9 connections) — `neostmegademo/forge.py`
+- **route.py** (9 connections) — `neostmegademo/route.py`
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **main()** (8 connections) — `tools/drive_explore.py`
+- **riviera.py** (8 connections) — `neostmegademo/riviera.py`
+- **wave** (8 connections)
+- **landscape()** (7 connections) — `tools/workstation_wallpaper.py`
+- **terrain.py** (7 connections) — `neostmegademo/terrain.py`
 - **worlds.py** (7 connections) — `neostmegademo/worlds.py`
+- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
 - **rgb()** (6 connections) — `neostmegademo/artwork.py`
-- **lake()** (6 connections) — `neostmegademo/worlds.py`
-- **glyph()** (5 connections) — `neostmegademo/lettering.py`
-- **lettering.py** (5 connections) — `neostmegademo/lettering.py`
-- **convert()** (4 connections) — `neostmegademo/artwork.py`
-- **mini()** (4 connections) — `neostmegademo/artwork.py`
-- **letter()** (4 connections) — `neostmegademo/showgen.py`
-- **vortex()** (4 connections) — `neostmegademo/worlds.py`
-- **mark()** (3 connections) — `neostmegademo/artwork.py`
-- **droite()** (3 connections) — `neostmegademo/lettering.py`
-- **label()** (2 connections) — `neostmegademo/showgen.py`
-- **mot()** (1 connections) — `neostmegademo/artwork.py`
-- **planar()** (1 connections) — `neostmegademo/artwork.py`
-- **string()** (1 connections) — `neostmegademo/showgen.py`
-- **point()** (1 connections) — `neostmegademo/worlds.py`
-- **rect()** (1 connections) — `neostmegademo/worlds.py`
-- **Encodage de l'illustration et des six faces dans la palette ST commune.** (1 connections) — `neostmegademo/artwork.py`
-- **Alphabet du bandeau, sept lignes de six pixels décalées pour la chasse italique.** (1 connections) — `neostmegademo/lettering.py`
-- **Graphismes du spectacle. Les couleurs 1, 2 et 4 suivent les rasters.** (1 connections) — `neostmegademo/showgen.py`
-- **Pixels indexés des reliefs du lac et des parois du vortex.** (1 connections) — `neostmegademo/worlds.py`
+- **layout()** (6 connections) — `neostmegademo/forge.py`
+- *... and 100 more nodes in this community*
 
 ## Relationships
 
-- [Community 437](Community_437.md) (3 shared connections)
-- [Community 204](Community_204.md) (3 shared connections)
-- [Community 696](Community_696.md) (2 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 672](Community_672.md) (1 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
+- [Community 23](Community_23.md) (21 shared connections)
+- [Community 696](Community_696.md) (15 shared connections)
+- [Community 139](Community_139.md) (10 shared connections)
+- [Community 327](Community_327.md) (9 shared connections)
+- [Community 672](Community_672.md) (8 shared connections)
+- [Community 557](Community_557.md) (7 shared connections)
+- [Community 117](Community_117.md) (6 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 247](Community_247.md) (3 shared connections)
+- [Community 565](Community_565.md) (3 shared connections)
+- [Community 244](Community_244.md) (3 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `neostmegademo/artwork.py`
+- `neostmegademo/build.sh`
+- `neostmegademo/caldera.py`
+- `neostmegademo/check.py`
+- `neostmegademo/compile.sh`
+- `neostmegademo/flight_music.py`
+- `neostmegademo/forge.py`
 - `neostmegademo/lettering.py`
+- `neostmegademo/riviera.py`
+- `neostmegademo/route.py`
+- `neostmegademo/show.sh`
 - `neostmegademo/showgen.py`
+- `neostmegademo/terrain.py`
 - `neostmegademo/worlds.py`
+- `packaging/make_icon.py`
+- `tools/drive_explore.py`
+- `tools/make_blitter_programs.py`
+- `tools/run_falcon_sound.py`
+- `tools/workstation_wallpaper.py`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 297 (95%)
+- INFERRED: 17 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,44 +1,53 @@
 # Community 120
 
-> 20 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **undocumented()** (9 connections) — `tools/check_release.py`
-- **readme_errors()** (8 connections) — `tools/check_release.py`
-- **check_release.py** (8 connections) — `tools/check_release.py`
-- **HoleCases** (6 connections) — `tools/check_release_cases.py`
-- **ReadmeCases** (5 connections) — `tools/check_release_cases.py`
-- **main()** (5 connections) — `tools/check_release.py`
-- **check_release_cases.py** (5 connections) — `tools/check_release_cases.py`
-- **.test_longer_number_is_not_a_mention()** (2 connections) — `tools/check_release_cases.py`
-- **.test_mention_outside_the_section_does_not_count()** (2 connections) — `tools/check_release_cases.py`
-- **.test_named_hole_is_documented()** (2 connections) — `tools/check_release_cases.py`
-- **.test_other_hole_is_not_excused_by_the_section()** (2 connections) — `tools/check_release_cases.py`
-- **.test_without_section_every_hole_is_missing()** (2 connections) — `tools/check_release_cases.py`
-- **.test_banner_follows_the_last_release()** (2 connections) — `tools/check_release_cases.py`
-- **.test_missing_notes_and_wrong_date()** (2 connections) — `tools/check_release_cases.py`
-- **.test_no_banner()** (2 connections) — `tools/check_release_cases.py`
-- **.test_stale_banner_is_reported()** (2 connections) — `tools/check_release_cases.py`
-- **parts()** (2 connections) — `tools/check_release.py`
-- **Régressions de check_release.py : un numéro de version sauté doit être NOMMÉ…** (1 connections) — `tools/check_release_cases.py`
-- **Trous de numérotation que la section « Numéros de version sautés » ne nomme…** (1 connections) — `tools/check_release.py`
-- **Écarts du bandeau du README avec la dernière release du CHANGELOG. `date` est…** (1 connections) — `tools/check_release.py`
+- **joy_core()** (14 connections) — `tools/run_libretro.py`
+- **press()** (13 connections) — `tools/run_libretro.py`
+- **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
+- **case_input_devices()** (7 connections) — `tools/run_libretro.py`
+- **case_input_keys()** (7 connections) — `tools/run_libretro.py`
+- **case_input_direction_routes()** (6 connections) — `tools/run_libretro.py`
+- **case_input_ports()** (6 connections) — `tools/run_libretro.py`
+- **case_input_profile()** (6 connections) — `tools/run_libretro.py`
+- **case_performance_counters()** (6 connections) — `tools/run_libretro.py`
+- **joy_log()** (6 connections) — `tools/run_libretro.py`
+- **keyboard_modifiers()** (6 connections) — `tools/run_libretro.py`
+- **osk_flags()** (6 connections) — `tools/run_libretro.py`
+- **case_input_generic_analog()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_media_menu()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_shared_key()** (5 connections) — `tools/run_libretro.py`
+- **descriptor()** (5 connections) — `tools/run_libretro.py`
+- **case_keyboard_shared_sources()** (4 connections) — `tools/run_libretro.py`
+- **fire()** (4 connections) — `tools/run_libretro.py`
+- **case_keyboard_alias()** (3 connections) — `tools/run_libretro.py`
+- **case_playlist_hotkey_single_image()** (3 connections) — `tools/run_libretro.py`
+- **show_performance()** (2 connections) — `tools/run_libretro.py`
+- **shift()** (1 connections) — `tools/run_libretro.py`
+- **text_mask()** (1 connections) — `tools/run_libretro.py`
+- **Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste…** (1 connections) — `tools/run_libretro.py`
+- **Le clavier et un bouton de manette tiennent la même touche Atari.** (1 connections) — `tools/run_libretro.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 565](Community_565.md) (4 shared connections)
-- [Community 672](Community_672.md) (3 shared connections)
+- [Community 646](Community_646.md) (24 shared connections)
+- [Community 104](Community_104.md) (6 shared connections)
+- [Community 19](Community_19.md) (5 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
+- [Community 394](Community_394.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_release.py`
-- `tools/check_release_cases.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 89 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,42 +1,46 @@
 # Community 543
 
-> 18 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Entry** (12 connections) — `src/core/BreakList.hpp`
-- **Condition** (8 connections) — `src/core/BreakList.hpp`
-- **Kind** (7 connections) — `src/core/BreakList.hpp`
-- **on** (1 connections) — `src/core/BreakList.hpp`
-- **op** (1 connections) — `src/core/BreakList.hpp`
-- **reg** (1 connections) — `src/core/BreakList.hpp`
-- **value** (1 connections) — `src/core/BreakList.hpp`
-- **enabled** (1 connections) — `src/core/BreakList.hpp`
-- **hi** (1 connections) — `src/core/BreakList.hpp`
-- **hits** (1 connections) — `src/core/BreakList.hpp`
-- **kind** (1 connections) — `src/core/BreakList.hpp`
-- **lo** (1 connections) — `src/core/BreakList.hpp`
-- **pass** (1 connections) — `src/core/BreakList.hpp`
-- **Access** (1 connections) — `src/core/BreakList.hpp`
-- **Exec** (1 connections) — `src/core/BreakList.hpp`
-- **Read** (1 connections) — `src/core/BreakList.hpp`
-- **ReadWrite** (1 connections) — `src/core/BreakList.hpp`
-- **Write** (1 connections) — `src/core/BreakList.hpp`
+- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
+- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
+- **barrel** (1 connections) — `src/gui/CrtParams.h`
+- **brightness** (1 connections) — `src/gui/CrtParams.h`
+- **centerLighting** (1 connections) — `src/gui/CrtParams.h`
+- **contrast** (1 connections) — `src/gui/CrtParams.h`
+- **hue** (1 connections) — `src/gui/CrtParams.h`
+- **luminanceGain** (1 connections) — `src/gui/CrtParams.h`
+- **persistence** (1 connections) — `src/gui/CrtParams.h`
+- **phosphorGamma** (1 connections) — `src/gui/CrtParams.h`
+- **saturation** (1 connections) — `src/gui/CrtParams.h`
+- **scanlines** (1 connections) — `src/gui/CrtParams.h`
+- **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
+- **sharpness** (1 connections) — `src/gui/CrtParams.h`
 
 ## Relationships
 
-- [Community 186](Community_186.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
+- [Community 43](Community_43.md) (3 shared connections)
+- [Community 835](Community_835.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
+- [Community 783](Community_783.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
+- [Community 571](Community_571.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BreakList.hpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/CrtParams.h`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 22 (88%)
+- INFERRED: 3 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

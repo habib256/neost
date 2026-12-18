@@ -1,48 +1,54 @@
 # Community 183
 
-> 17 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **Panels.cpp** (29 connections) — `src/gui/Panels.cpp`
-- **App** (13 connections)
-- **startUserLayouts()** (10 connections) — `src/gui/Panels.cpp`
-- **applyUserLayout()** (8 connections) — `src/gui/Panels.cpp`
-- **layoutMenuItems()** (8 connections) — `src/gui/Panels.cpp`
-- **saveUserLayout()** (8 connections) — `src/gui/Panels.cpp`
-- **deleteUserLayout()** (7 connections) — `src/gui/Panels.cpp`
-- **previousLayout()** (7 connections) — `src/gui/Panels.cpp`
-- **userLayoutNames()** (7 connections) — `src/gui/Panels.cpp`
-- **captureLayout()** (6 connections) — `src/gui/Panels.cpp`
-- **drawLayoutDialogs()** (6 connections) — `src/gui/Panels.cpp`
-- **rememberCurrent()** (6 connections) — `src/gui/Panels.cpp`
-- **.available()** (4 connections) — `src/gui/UserLayouts.hpp`
-- **string** (4 connections)
-- **applyPanelFocus()** (3 connections) — `src/gui/Panels.cpp`
-- **applyPendingLayout()** (3 connections) — `src/gui/Panels.cpp`
-- **vector** (1 connections)
+- **ComposeParams** (21 connections) — `src/core/HeatMapView.hpp`
+- **LevelTable** (15 connections) — `src/core/HeatMapView.hpp`
+- **Layout** (12 connections) — `src/core/HeatMapView.hpp`
+- **vector** (9 connections)
+- **Axis** (7 connections) — `src/core/HeatMapView.hpp`
+- **.rebuilds()** (2 connections) — `src/core/HeatMapView.hpp`
+- **.trail()** (2 connections) — `src/core/HeatMapView.hpp`
+- **bounds** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooled** (1 connections) — `src/core/HeatMapView.hpp`
+- **s0** (1 connections) — `src/core/HeatMapView.hpp`
+- **s1** (1 connections) — `src/core/HeatMapView.hpp`
+- **changed** (1 connections) — `src/core/HeatMapView.hpp`
+- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
+- **heat** (1 connections) — `src/core/HeatMapView.hpp`
+- **layout** (1 connections) — `src/core/HeatMapView.hpp`
+- **levels** (1 connections) — `src/core/HeatMapView.hpp`
+- **map** (1 connections) — `src/core/HeatMapView.hpp`
+- **maxCount** (1 connections) — `src/core/HeatMapView.hpp`
+- **now** (1 connections) — `src/core/HeatMapView.hpp`
+- **show** (1 connections) — `src/core/HeatMapView.hpp`
+- **t** (1 connections) — `src/core/HeatMapView.hpp`
+- **viewH** (1 connections) — `src/core/HeatMapView.hpp`
+- **viewW** (1 connections) — `src/core/HeatMapView.hpp`
+- **HeatMap** (1 connections)
+- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (16 shared connections)
-- [Community 392](Community_392.md) (11 shared connections)
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 655](Community_655.md) (1 shared connections)
-- [Community 679](Community_679.md) (1 shared connections)
-- [Community 693](Community_693.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 18](Community_18.md) (10 shared connections)
+- [Community 477](Community_477.md) (5 shared connections)
+- [Community 162](Community_162.md) (3 shared connections)
+- [Community 745](Community_745.md) (1 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 146](Community_146.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/Panels.cpp`
-- `src/gui/UserLayouts.hpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 65 (76%)
-- INFERRED: 20 (24%)
+- EXTRACTED: 58 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

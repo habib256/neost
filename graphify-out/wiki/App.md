@@ -1,6 +1,6 @@
 # App
 
-> God node · 378 connections · `src/gui/App.hpp`
+> God node · 399 connections · `src/gui/App.hpp`
 
 **Community:** [Community 1](Community_1.md)
 
@@ -10,11 +10,13 @@
 - App.cpp `EXTRACTED`
 - App.hpp `EXTRACTED`
 - DebuggerUi `EXTRACTED`
+- WorkstationRun `EXTRACTED`
 - WorkstationInstallJob `EXTRACTED`
 - DebugLaunchCli `EXTRACTED`
 - HeatKeyOwner `EXTRACTED`
 
 ### defines
+- nfStatus `EXTRACTED`
 - window `EXTRACTED`
 - kiosk `EXTRACTED`
 - kioskLaunched `EXTRACTED`
@@ -34,8 +36,7 @@
 - recorder `EXTRACTED`
 - nextDiskReq `EXTRACTED`
 - diskSource `EXTRACTED`
-- gameSet `EXTRACTED`
-- *…and 236 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 239 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - App::applyConfig() `EXTRACTED`
@@ -44,8 +45,8 @@
 - App::applyPeripherals() `EXTRACTED`
 - .netUsbeeApply() `EXTRACTED`
 - .resolvePath() `EXTRACTED`
-- App::cdRomApply() `EXTRACTED`
 - .startWorkstationProfile() `EXTRACTED`
+- App::cdRomApply() `EXTRACTED`
 - .openWorkstationPreset() `EXTRACTED`
 - .natApply() `EXTRACTED`
 - .etherApply() `EXTRACTED`
@@ -58,11 +59,12 @@
 - .chooseExistingWorkstation() `EXTRACTED`
 - App::midiInApply() `EXTRACTED`
 - .persistedDomains() `EXTRACTED`
-- *…and 30 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 40 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - Config `EXTRACTED`
 - appInit() `INFERRED`
+- drawConfigWindow() `INFERRED`
 - CrtEffectStack `EXTRACTED`
 - Rewind `EXTRACTED`
 - saveConfig() `EXTRACTED`
@@ -71,17 +73,16 @@
 - CompDiskCatalog `EXTRACTED`
 - consumeProfileRequests() `INFERRED`
 - DesktopPointer `EXTRACTED`
-- drawMenuBar() `INFERRED`
 - applyRequests() `INFERRED`
+- drawMenuBar() `INFERRED`
 - SymbolTable `EXTRACTED`
 - CrtParams `EXTRACTED`
+- paletteCommands() `INFERRED`
 - VideoWriteLog `EXTRACTED`
-- Model `EXTRACTED`
 - FramingLatch `EXTRACTED`
 - autoDongleSync() `EXTRACTED`
 - Store `EXTRACTED`
-- Snapshot `EXTRACTED`
-- *…and 46 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 53 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

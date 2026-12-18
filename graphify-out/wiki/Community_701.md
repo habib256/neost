@@ -1,30 +1,32 @@
 # Community 701
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **probe_program()** (9 connections) — `tools/check_workstation_install.py`
-- **branch()** (3 connections) — `tools/check_workstation_install.py`
-- **pcrel()** (3 connections) — `tools/check_workstation_install.py`
-- **w()** (3 connections) — `tools/check_workstation_install.py`
-- **l()** (1 connections) — `tools/check_workstation_install.py`
-- **C:\\PERSIST.TXT : deux résultats (Fsocket, Fsendto vers 10.0.2.2:9) puis une…** (1 connections) — `tools/check_workstation_install.py`
+- **case_audio_output_filter()** (8 connections) — `tools/run_libretro.py`
+- **case_audio_sample_callback()** (5 connections) — `tools/run_libretro.py`
+- **batch()** (2 connections) — `tools/run_libretro.py`
+- **batch()** (1 connections) — `tools/run_libretro.py`
+- **capture()** (1 connections) — `tools/run_libretro.py`
+- **swing()** (1 connections) — `tools/run_libretro.py`
+- **sample()** (1 connections) — `tools/run_libretro.py`
+- **Le rappel échantillon rend les mêmes paires PCM que le rappel par blocs.** (1 connections) — `tools/run_libretro.py`
+- **Les filtres agissent sur le PCM et conservent leur phase à la reprise.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 557](Community_557.md) (3 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
+- [Community 646](Community_646.md) (4 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_workstation_install.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 10 (77%)
+- INFERRED: 3 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

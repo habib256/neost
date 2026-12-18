@@ -1,6 +1,6 @@
 # Community 241
 
-> 40 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - **hatariWrite()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **main()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **Snap** (3 connections)
-- *... and 15 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
@@ -41,10 +41,10 @@
 - [Community 133](Community_133.md) (3 shared connections)
 - [Community 54](Community_54.md) (3 shared connections)
 - [Community 299](Community_299.md) (2 shared connections)
-- [Community 655](Community_655.md) (2 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
 - [Community 422](Community_422.md) (1 shared connections)
-- [Community 111](Community_111.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
@@ -57,7 +57,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 73 (62%)
+- EXTRACTED: 74 (62%)
 - INFERRED: 45 (38%)
 - AMBIGUOUS: 0 (0%)
 

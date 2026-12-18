@@ -1,55 +1,63 @@
 # Community 392
 
-> 33 nodes
+> 64 nodes
 
 ## Key Concepts
 
+- **Panels.cpp** (29 connections) — `src/gui/Panels.cpp`
 - **UserLayouts.cpp** (23 connections) — `src/gui/UserLayouts.cpp`
 - **Store** (15 connections) — `src/gui/UserLayouts.hpp`
 - **Snapshot** (14 connections) — `src/gui/UserLayouts.hpp`
+- **showPanel()** (13 connections) — `src/gui/Panels.cpp`
+- **App** (13 connections)
 - **string** (12 connections)
+- **Panel** (10 connections) — `src/gui/Panels.hpp`
+- **startUserLayouts()** (10 connections) — `src/gui/Panels.cpp`
 - **Undo** (8 connections) — `src/gui/UserLayouts.hpp`
 - **.save()** (8 connections) — `src/gui/UserLayouts.hpp`
+- **applyLayout()** (8 connections) — `src/gui/Panels.cpp`
+- **applyUserLayout()** (8 connections) — `src/gui/Panels.cpp`
+- **layoutMenuItems()** (8 connections) — `src/gui/Panels.cpp`
+- **saveUserLayout()** (8 connections) — `src/gui/Panels.cpp`
 - **.load()** (7 connections) — `src/gui/UserLayouts.hpp`
+- **deleteUserLayout()** (7 connections) — `src/gui/Panels.cpp`
+- **previousLayout()** (7 connections) — `src/gui/Panels.cpp`
+- **userLayoutNames()** (7 connections) — `src/gui/Panels.cpp`
 - **parse()** (7 connections) — `src/gui/UserLayouts.cpp`
 - **trim()** (7 connections) — `src/gui/UserLayouts.cpp`
 - **validName()** (7 connections) — `src/gui/UserLayouts.cpp`
 - **.remove()** (6 connections) — `src/gui/UserLayouts.hpp`
-- **pathOf()** (6 connections) — `src/gui/UserLayouts.cpp`
-- **.swap()** (5 connections) — `src/gui/UserLayouts.hpp`
-- **Store::list()** (5 connections) — `src/gui/UserLayouts.cpp`
-- **serialize()** (5 connections) — `src/gui/UserLayouts.cpp`
-- **fileNameFor()** (4 connections) — `src/gui/UserLayouts.cpp`
-- **string** (4 connections)
-- **.setDirectory()** (3 connections) — `src/gui/UserLayouts.hpp`
-- **.remember()** (3 connections) — `src/gui/UserLayouts.hpp`
-- **cleanName()** (3 connections) — `src/gui/UserLayouts.cpp`
-- **.directory()** (2 connections) — `src/gui/UserLayouts.hpp`
-- **dropDanglingDockIds()** (2 connections) — `src/gui/UserLayouts.cpp`
-- **.list()** (1 connections) — `src/gui/UserLayouts.hpp`
-- **.usable()** (1 connections) — `src/gui/UserLayouts.hpp`
-- **optional** (1 connections)
-- *... and 8 more nodes in this community*
+- **captureLayout()** (6 connections) — `src/gui/Panels.cpp`
+- **drawLayoutDialogs()** (6 connections) — `src/gui/Panels.cpp`
+- *... and 39 more nodes in this community*
 
 ## Relationships
 
-- [Community 183](Community_183.md) (11 shared connections)
-- [Community 757](Community_757.md) (6 shared connections)
+- [Community 541](Community_541.md) (19 shared connections)
+- [Community 757](Community_757.md) (16 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
 - [Community 1](Community_1.md) (3 shared connections)
-- [Community 655](Community_655.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 575](Community_575.md) (2 shared connections)
+- [Community 611](Community_611.md) (2 shared connections)
+- [Community 693](Community_693.md) (2 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 478](Community_478.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
 
 ## Source Files
 
+- `src/gui/Panels.cpp`
+- `src/gui/Panels.hpp`
 - `src/gui/UserLayouts.cpp`
 - `src/gui/UserLayouts.hpp`
+- `src/gui/WelcomeWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 88 (91%)
-- INFERRED: 9 (9%)
+- EXTRACTED: 166 (82%)
+- INFERRED: 36 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

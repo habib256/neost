@@ -4,33 +4,43 @@
 
 ## Key Concepts
 
-- **BitmapExplorerState** (14 connections) — `src/gui/DebugWindows.cpp`
-- **vector** (1 connections)
-- **addr** (1 connections) — `src/gui/DebugWindows.cpp`
-- **argb** (1 connections) — `src/gui/DebugWindows.cpp`
-- **bytes** (1 connections) — `src/gui/DebugWindows.cpp`
-- **follow** (1 connections) — `src/gui/DebugWindows.cpp`
-- **height** (1 connections) — `src/gui/DebugWindows.cpp`
-- **planes** (1 connections) — `src/gui/DebugWindows.cpp`
-- **stride** (1 connections) — `src/gui/DebugWindows.cpp`
-- **tex** (1 connections) — `src/gui/DebugWindows.cpp`
-- **valid** (1 connections) — `src/gui/DebugWindows.cpp`
-- **zoom** (1 connections) — `src/gui/DebugWindows.cpp`
-- **GlScreen** (1 connections)
+- **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
+- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
+- **runDueFrames()** (5 connections) — `src/web/main_web.cpp`
+- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
+- **.normalizeAutoStartProgram()** (3 connections) — `src/io/GemdosHd.hpp`
+- **neost_web_park_due()** (3 connections) — `src/web/main_web.cpp`
+- **pollHostInput()** (3 connections) — `src/web/main_web.cpp`
+- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
+- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
+- **function** (2 connections)
 
 ## Relationships
 
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 68](Community_68.md) (16 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 668](Community_668.md) (1 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
+- [Community 666](Community_666.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 784](Community_784.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/DebugWindows.cpp`
+- `CHANGELOG.md`
+- `src/io/GemdosHd.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 34 (87%)
+- INFERRED: 5 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

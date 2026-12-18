@@ -1,6 +1,6 @@
 # Community 165
 
-> 78 nodes
+> 79 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **runToward()** (13 connections) — `src/core/BeamInspect.cpp`
 - **LineState** (11 connections) — `src/core/BeamInspect.hpp`
 - **VideoWrite** (9 connections) — `src/core/VideoWriteLog.hpp`
+- **Machine::beamPosition()** (8 connections) — `src/core/Machine.cpp`
 - **Why** (7 connections) — `src/core/BeamInspect.hpp`
 - **Borders** (6 connections) — `src/core/BeamInspect.hpp`
 - **Target** (6 connections)
@@ -28,35 +29,35 @@
 - **vector** (3 connections)
 - **beamToPixel()** (2 connections) — `src/core/BeamInspect.cpp`
 - **pixelToBeam()** (2 connections) — `src/core/BeamInspect.cpp`
-- **registerName()** (2 connections) — `src/core/BeamInspect.cpp`
-- *... and 53 more nodes in this community*
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (7 shared connections)
-- [Community 546](Community_546.md) (3 shared connections)
-- [Community 333](Community_333.md) (2 shared connections)
+- [Community 757](Community_757.md) (9 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 546](Community_546.md) (2 shared connections)
+- [Community 526](Community_526.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 405](Community_405.md) (2 shared connections)
-- [Community 719](Community_719.md) (1 shared connections)
 - [Community 46](Community_46.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 179](Community_179.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 777](Community_777.md) (1 shared connections)
+- [Community 784](Community_784.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/BeamInspect.cpp`
 - `src/core/BeamInspect.hpp`
 - `src/core/BeamPos.hpp`
+- `src/core/Machine.cpp`
 - `src/core/VideoWriteLog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 118 (94%)
-- INFERRED: 7 (6%)
+- EXTRACTED: 121 (92%)
+- INFERRED: 11 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

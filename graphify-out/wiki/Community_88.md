@@ -4,9 +4,9 @@
 
 ## Key Concepts
 
-- **NfVdi** (20 connections) — `src/core/NfVdi.hpp`
+- **NfVdi** (24 connections) — `src/core/NfVdi.hpp`
+- **.display()** (12 connections) — `src/core/NatFeats.hpp`
 - **Cursor** (11 connections) — `src/core/NfVdi.hpp`
-- **.display()** (11 connections) — `src/core/NatFeats.hpp`
 - **testNfVdi()** (7 connections) — `tests/nfvdi_logic.cpp`
 - **.pixels()** (6 connections) — `src/core/NfVdi.hpp`
 - **.reset()** (4 connections) — `src/core/NfVdi.hpp`
@@ -34,12 +34,16 @@
 ## Relationships
 
 - [Community 58](Community_58.md) (9 shared connections)
-- [Community 504](Community_504.md) (3 shared connections)
+- [Community 504](Community_504.md) (4 shared connections)
+- [Community 372](Community_372.md) (2 shared connections)
 - [Community 405](Community_405.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
 - [Community 541](Community_541.md) (1 shared connections)
-- [Community 719](Community_719.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 - [Community 592](Community_592.md) (1 shared connections)
 
 ## Source Files
@@ -50,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 38 (70%)
-- INFERRED: 16 (30%)
+- EXTRACTED: 42 (71%)
+- INFERRED: 17 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,13 +1,13 @@
 # Community 611
 
-> 28 nodes
+> 26 nodes
 
 ## Key Concepts
 
 - **UiCommand** (11 connections) — `src/gui/InfoWindows.hpp`
 - **centerOnce()** (11 connections) — `src/gui/UiCommon.cpp`
+- **MessagesWindow.cpp** (11 connections) — `src/gui/MessagesWindow.cpp`
 - **drawCommandPalette()** (7 connections) — `src/gui/HelpWindows.cpp`
-- **drawWelcomeWindow()** (6 connections) — `src/gui/WelcomeWindow.cpp`
 - **drawAboutWindow()** (5 connections) — `src/gui/HelpWindows.cpp`
 - **drawShortcutsWindow()** (4 connections) — `src/gui/HelpWindows.cpp`
 - **drawThanksWindow()** (4 connections) — `src/gui/HelpWindows.cpp`
@@ -29,17 +29,19 @@
 - **group** (1 connections) — `src/gui/InfoWindows.hpp`
 - **keys** (1 connections) — `src/gui/InfoWindows.hpp`
 - **label** (1 connections) — `src/gui/InfoWindows.hpp`
-- *... and 3 more nodes in this community*
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (13 shared connections)
-- [Community 541](Community_541.md) (11 shared connections)
+- [Community 757](Community_757.md) (14 shared connections)
+- [Community 541](Community_541.md) (8 shared connections)
+- [Community 392](Community_392.md) (2 shared connections)
 - [Community 304](Community_304.md) (1 shared connections)
 - [Community 588](Community_588.md) (1 shared connections)
 - [Community 47](Community_47.md) (1 shared connections)
 - [Community 37](Community_37.md) (1 shared connections)
 - [Community 223](Community_223.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,12 +49,11 @@
 - `src/gui/InfoWindows.hpp`
 - `src/gui/MessagesWindow.cpp`
 - `src/gui/UiCommon.cpp`
-- `src/gui/WelcomeWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (67%)
-- INFERRED: 20 (33%)
+- EXTRACTED: 44 (71%)
+- INFERRED: 18 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

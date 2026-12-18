@@ -1,20 +1,14 @@
 # Community 66
 
-> 100 nodes
+> 103 nodes
 
 ## Key Concepts
 
 - **CpuState** (102 connections) — `src/core/Cpu68k.cpp`
+- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
 - **StepRun** (5 connections) — `src/core/Cpu68k.cpp`
-- **.setTracer()** (4 connections) — `src/core/Cpu68k.hpp`
-- **.setNatFeats()** (3 connections) — `src/core/Cpu68k.hpp`
-- **.setTrapObserver()** (3 connections) — `src/core/Cpu68k.hpp`
 - **A42 : un CPU halté le DIT enfin — et la réserve de No Cooper tombe (2026-08-30)** (3 connections) — `CHANGELOG.md`
 - **.lastFault()** (2 connections) — `src/core/Cpu68k.hpp`
-- **function** (2 connections)
-- **NatFeats** (2 connections)
-- **Scheduler** (2 connections)
-- **Tracer** (2 connections)
 - **pair** (1 connections)
 - **unique_ptr** (1 connections)
 - **unordered_map** (1 connections)
@@ -29,17 +23,19 @@
 - **b030Stamp** (1 connections) — `src/core/Cpu68k.cpp`
 - **blitterAccessCounted** (1 connections) — `src/core/Cpu68k.cpp`
 - **blitterBusAccess** (1 connections) — `src/core/Cpu68k.cpp`
-- *... and 75 more nodes in this community*
+- **blitterOverlap** (1 connections) — `src/core/Cpu68k.cpp`
+- **blitterRmw** (1 connections) — `src/core/Cpu68k.cpp`
+- **blitterStartedInAccess** (1 connections) — `src/core/Cpu68k.cpp`
+- **bpAddr** (1 connections) — `src/core/Cpu68k.cpp`
+- **bpConditions** (1 connections) — `src/core/Cpu68k.cpp`
+- **bpHit** (1 connections) — `src/core/Cpu68k.cpp`
+- *... and 78 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (13 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 215](Community_215.md) (1 shared connections)
-- [Community 491](Community_491.md) (1 shared connections)
-- [Community 619](Community_619.md) (1 shared connections)
-- [Community 571](Community_571.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
+- [Community 27](Community_27.md) (14 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
@@ -51,7 +47,7 @@
 ## Audit Trail
 
 - EXTRACTED: 117 (98%)
-- INFERRED: 3 (2%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,36 +1,42 @@
 # Community 580
 
-> 9 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **vector** (7 connections)
-- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **.sttBytes()** (2 connections) — `src/io/StxImage.hpp`
-- **data** (2 connections) — `src/io/StxImage.hpp`
-- **bytes** (1 connections) — `src/io/StxImage.hpp`
-- **present** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
+- **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
+- **.attach()** (9 connections) — `src/io/Isp1160.hpp`
+- **.cartRead()** (7 connections) — `src/io/Isp1160.hpp`
+- **.keyEvent()** (4 connections) — `src/io/Isp1160.hpp`
+- **.mouseEvent()** (4 connections) — `src/io/Isp1160.hpp`
+- **.setClock()** (4 connections) — `src/io/Isp1160.hpp`
+- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
+- **main()** (3 connections) — `tests/fuzz_devices.cpp`
+- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
+- **function** (2 connections)
+- **path** (2 connections)
+- **string** (1 connections)
+- **Kind** (1 connections)
 
 ## Relationships
 
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 641](Community_641.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 394](Community_394.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
+- [Community 45](Community_45.md) (9 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 40](Community_40.md) (5 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 53](Community_53.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 736](Community_736.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/io/Isp1160.hpp`
+- `tests/fuzz_devices.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (54%)
+- INFERRED: 18 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

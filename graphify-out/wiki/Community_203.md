@@ -1,48 +1,67 @@
 # Community 203
 
-> 15 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
-- **matchMachinePreset()** (8 connections) — `src/core/MachinePresets.cpp`
-- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
-- **MachinePreset** (8 connections)
-- **nativeEmuTos()** (7 connections) — `src/core/MachinePresets.cpp`
-- **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
-- **atariRank()** (5 connections) — `src/core/MachinePresets.cpp`
-- **presetHasFpuSocket()** (4 connections) — `src/core/MachinePresets.cpp`
-- **findMachinePreset()** (3 connections) — `src/core/MachinePresets.cpp`
-- **machinePresets()** (3 connections) — `src/core/MachinePresets.cpp`
-- **neost_boot_rom()** (3 connections) — `src/web/main_web.cpp`
-- **size_t** (3 connections)
-- **2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon** (3 connections) — `CHANGELOG.md`
-- **string** (1 connections)
-- **vector** (1 connections)
+- **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
+- **Modèle d'horloge (`Machine::runFrame`)** (19 connections) — `DEV.md`
+- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
+- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
+- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
+- **.lineStartAt_()** (9 connections) — `src/core/Machine.hpp`
+- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
+- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlGrid()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
+- **kHblOff()** (7 connections) — `src/core/Machine.cpp`
+- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.timerBStartOfLine()** (6 connections) — `src/io/Mfp.hpp`
+- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
+- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
+- **.timerBPosLine()** (5 connections) — `src/core/Machine.hpp`
+- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
+- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
+- **.videlVblAt()** (4 connections) — `src/core/Shifter.hpp`
+- **.endTimeslice()** (3 connections) — `src/core/Cpu68k.hpp`
+- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
+- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
+- **.retimeVidelLine_()** (2 connections) — `src/core/Machine.hpp`
+- **.setWakeState()** (2 connections) — `src/core/Shifter.hpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 51](Community_51.md) (6 shared connections)
-- [Community 881](Community_881.md) (3 shared connections)
-- [Community 273](Community_273.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 68](Community_68.md) (2 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 679](Community_679.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 5](Community_5.md) (17 shared connections)
+- [Community 6](Community_6.md) (11 shared connections)
+- [Community 27](Community_27.md) (10 shared connections)
+- [Community 10](Community_10.md) (10 shared connections)
+- [Community 42](Community_42.md) (6 shared connections)
+- [Community 714](Community_714.md) (5 shared connections)
+- [Community 7](Community_7.md) (4 shared connections)
+- [Community 533](Community_533.md) (3 shared connections)
+- [Community 212](Community_212.md) (3 shared connections)
+- [Community 248](Community_248.md) (3 shared connections)
+- [Community 509](Community_509.md) (3 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/MachinePresets.cpp`
-- `src/web/main_web.cpp`
+- `DEV.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 70 (47%)
+- INFERRED: 78 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

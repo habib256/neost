@@ -1,6 +1,6 @@
 # Community 237
 
-> 38 nodes
+> 37 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **7. 📦 Livraison et interface** (7 connections) — `TODO.md`
 - **1. Feuille de route du TT030 — mesures sur le fer** (6 connections) — `TODO.md`
 - **5. 🪜 Harnais et preuve — monter chaque verdict sur l'échelle** (6 connections) — `TODO.md`
-- **10. Suites du Falcon et travaux communs** (5 connections) — `TODO.md`
 - **Ordre de reprise au 15 décembre 2026** (4 connections) — `TODO.md`
 - **4. 🕹️ Logithèque — ce qui doit tourner comme sur la machine** (3 connections) — `TODO.md`
 - **6. 🔌 Extensions — matériel réel, OFF par défaut** (3 connections) — `TODO.md`
@@ -29,22 +28,23 @@
 - **5.3 Sources à obtenir — matériel, pièces jointes, documents, auteurs** (1 connections) — `TODO.md`
 - **5.4 Instruments du harnais** (1 connections) — `TODO.md`
 - **5.5 Tenue des grades — dette de preuve et méthode** (1 connections) — `TODO.md`
-- *... and 13 more nodes in this community*
+- **Autres travaux du projet** (1 connections) — `TODO.md`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
 - [Community 412](Community_412.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
 - [Community 548](Community_548.md) (1 shared connections)
 - [Community 462](Community_462.md) (1 shared connections)
-- [Community 823](Community_823.md) (1 shared connections)
+- [Community 784](Community_784.md) (1 shared connections)
 - [Community 509](Community_509.md) (1 shared connections)
 - [Community 541](Community_541.md) (1 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 41 (79%)
-- INFERRED: 11 (21%)
+- EXTRACTED: 41 (85%)
+- INFERRED: 7 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

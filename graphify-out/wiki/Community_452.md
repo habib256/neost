@@ -1,46 +1,43 @@
 # Community 452
 
-> 11 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **serialize030()** (12 connections) — `src/core/Cpu68k.cpp`
-- **serialize040()** (9 connections) — `src/core/Cpu68k.cpp`
-- **serializeState()** (9 connections) — `src/core/Cpu68k.cpp`
-- **serializeFpu()** (7 connections) — `src/core/Cpu68k.cpp`
-- **StateArchive** (6 connections)
-- **Membres internes touchés** (6 connections) — `docs/CPU_SWAP_GATE.md`
-- **serializeRegisters()** (5 connections) — `src/core/Cpu68k.cpp`
-- **.is040()** (3 connections) — `src/core/Cpu68k.hpp`
-- **irqDeliverable()** (3 connections) — `src/core/Cpu68k.cpp`
-- **MC68030 : numéro du transfert d'opérande pour l'hôte (2026-12-05)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Registers** (1 connections)
+- **unicode_core()** (9 connections) — `tools/run_libretro.py`
+- **case_unicode_hard_disk()** (6 connections) — `tools/run_libretro.py`
+- **assert_bars()** (5 connections) — `tools/run_libretro.py`
+- **case_program()** (4 connections) — `tools/run_libretro.py`
+- **case_unicode_program()** (4 connections) — `tools/run_libretro.py`
+- **case_zip_program()** (4 connections) — `tools/run_libretro.py`
+- **case_unicode_archive()** (3 connections) — `tools/run_libretro.py`
+- **case_unicode_floppy()** (3 connections) — `tools/run_libretro.py`
+- **case_unicode_playlist()** (3 connections) — `tools/run_libretro.py`
+- **Le programme généré tourne : ses seize couleurs à l'écran, sans redémarrage.** (1 connections) — `tools/run_libretro.py`
+- **Un jeu GEMDOS zippé : l'arbre extrait une fois, le programme démarre sur C:.** (1 connections) — `tools/run_libretro.py`
+- **Un .TOS démarre seul depuis son dossier, monté en C:.** (1 connections) — `tools/run_libretro.py`
+- **Dossiers system et saves sous un nom non ASCII, médias de même.** (1 connections) — `tools/run_libretro.py`
+- **Disquette à nom accentué et japonais : copie privée sous saves/ non ASCII, état…** (1 connections) — `tools/run_libretro.py`
+- **Liste .m3u non ASCII qui nomme des disquettes non ASCII.** (1 connections) — `tools/run_libretro.py`
+- **Archive .zip non ASCII, disquette non ASCII dedans : extraite sous saves/ non…** (1 connections) — `tools/run_libretro.py`
+- **Disque dur non ASCII : copie privée, écriture de l'Atari gardée, état repris.** (1 connections) — `tools/run_libretro.py`
+- **Programme dans un dossier non ASCII : monté en C:, il démarre.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 292](Community_292.md) (7 shared connections)
-- [Community 26](Community_26.md) (6 shared connections)
-- [Community 125](Community_125.md) (3 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 491](Community_491.md) (1 shared connections)
-- [Community 2](Community_2.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 646](Community_646.md) (11 shared connections)
+- [Community 52](Community_52.md) (2 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/CPU_SWAP_GATE.md`
-- `extern/moira/NEOST_VENDOR.md`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (49%)
-- INFERRED: 24 (51%)
+- EXTRACTED: 33 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

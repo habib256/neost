@@ -1,17 +1,14 @@
 # Community 327
 
-> 130 nodes
+> 108 nodes
 
 ## Key Concepts
 
-- **hashlib** (102 connections)
 - **run_timing_oracle.py** (33 connections) — `tools/run_timing_oracle.py`
+- **math** (25 connections)
 - **trace_diff.py** (18 connections) — `tools/trace_diff.py`
 - **run_megaste_blitter_checks.py** (17 connections) — `tools/run_megaste_blitter_checks.py`
 - **TimingComparison** (16 connections) — `tools/test_timing_oracle.py`
-- **run_megaste_bus_oracle.py** (16 connections) — `tools/run_megaste_bus_oracle.py`
-- **grade_census.py** (15 connections) — `tools/grade_census.py`
-- **make_private_archives.py** (15 connections) — `tools/make_private_archives.py`
 - **parse()** (12 connections) — `tools/trace_diff.py`
 - **analyze_megaste_blitter_gap.py** (12 connections) — `tools/analyze_megaste_blitter_gap.py`
 - **MegaSteTransferChecks** (11 connections) — `tools/test_timing_oracle.py`
@@ -26,35 +23,35 @@
 - **main()** (9 connections) — `tools/trace_diff.py`
 - **report_periods()** (9 connections) — `tools/trace_diff.py`
 - **main()** (8 connections) — `tools/analyze_megaste_blitter_gap.py`
-- **main()** (8 connections) — `tools/make_private_archives.py`
 - **identity()** (8 connections) — `tools/run_timing_oracle.py`
 - **.check()** (8 connections) — `tools/test_timing_oracle.py`
-- *... and 105 more nodes in this community*
+- **main()** (7 connections) — `tools/run_timing_oracle.py`
+- **sha()** (7 connections) — `tools/run_timing_oracle.py`
+- **make_timing_probe.py** (7 connections) — `tools/make_timing_probe.py`
+- **pose()** (5 connections) — `neostmegademo/bestiaire.py`
+- *... and 83 more nodes in this community*
 
 ## Relationships
 
-- [Community 672](Community_672.md) (74 shared connections)
-- [Community 204](Community_204.md) (23 shared connections)
-- [Community 49](Community_49.md) (21 shared connections)
-- [Community 565](Community_565.md) (17 shared connections)
-- [Community 696](Community_696.md) (10 shared connections)
-- [Community 244](Community_244.md) (9 shared connections)
-- [Community 61](Community_61.md) (9 shared connections)
-- [Community 557](Community_557.md) (8 shared connections)
-- [Community 65](Community_65.md) (7 shared connections)
-- [Community 39](Community_39.md) (6 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 154](Community_154.md) (4 shared connections)
+- [Community 204](Community_204.md) (21 shared connections)
+- [Community 23](Community_23.md) (18 shared connections)
+- [Community 557](Community_557.md) (13 shared connections)
+- [Community 193](Community_193.md) (9 shared connections)
+- [Community 32](Community_32.md) (8 shared connections)
+- [Community 565](Community_565.md) (7 shared connections)
+- [Community 696](Community_696.md) (6 shared connections)
+- [Community 672](Community_672.md) (6 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 65](Community_65.md) (2 shared connections)
+- [Community 255](Community_255.md) (1 shared connections)
 
 ## Source Files
 
-- `linux/src/ataboot/patch_ataboot.py`
+- `neostmegademo/bestiaire.py`
 - `tools/analyze_megaste_blitter_gap.py`
-- `tools/grade_census.py`
-- `tools/make_private_archives.py`
 - `tools/make_timing_probe.py`
 - `tools/run_megaste_blitter_checks.py`
-- `tools/run_megaste_bus_oracle.py`
 - `tools/run_timing_oracle.py`
 - `tools/test_timing_oracle.py`
 - `tools/timing_extended.py`
@@ -62,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 439 (100%)
-- INFERRED: 2 (0%)
+- EXTRACTED: 292 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---
