@@ -1,12 +1,12 @@
 # Changelog — NeoST
 
 (c) 2026 VERHILLE Arnaud. **La chronologie** : releases, puis les chantiers datés dans
-l'ordre inverse. Version courante : **0.7.8**.
+l'ordre inverse. Version courante : **0.7.9**.
 
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
 
-## 0.7.9 — En préparation
+## 0.7.9 — Paint editor, Workstation en un clic, cœur libretro prêt (2026-12-19)
 
 Vitesse :
 
@@ -255,7 +255,7 @@ NeoST Megademo et Spectrum 512 :
 
 Publication :
 
-- `docs/release-notes/0.7.8.md` ajouté ; `check_release.py` vérifie que le bandeau du README
+- `docs/release-notes/0.7.8.md` et `0.7.9.md` ajoutés ; `check_release.py` vérifie que le bandeau du README
   et les notes suivent la dernière release.
 
 ## 0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17)

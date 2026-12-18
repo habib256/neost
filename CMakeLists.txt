@@ -15,7 +15,7 @@
 cmake_minimum_required(VERSION 3.20)
 
 project(NeoST
-    VERSION 0.7.8
+    VERSION 0.7.9
     DESCRIPTION "Emulateur Atari ST orienté transparence matérielle"
     LANGUAGES C CXX)
 

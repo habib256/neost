@@ -1,6 +1,6 @@
 <div align="center">
 
-# NeoST 0.7.8 — Atari ST, STE, TT030 and Falcon030 Emulator
+# NeoST 0.7.9 — Atari ST, STE, TT030 and Falcon030 Emulator
 
 [![Try NeoST in your browser](https://img.shields.io/badge/Try%20NeoST%20in%20your%20browser-Play%20now-blue?style=for-the-badge)](https://habib256.github.io/neost/)
 [![Download NeoST](https://img.shields.io/badge/Download-NeoST-2ea44f?style=for-the-badge)](https://github.com/habib256/neost/releases/latest)
@@ -23,7 +23,7 @@ macOS · Windows · Linux · Raspberry Pi · Android · WebAssembly · libretro 
 [Bundled disks](#bundled-disks) · [Controls](#using-it) · [Build it](#build-it) ·
 [Documentation](#documentation)**
 
-> Latest release **0.7.8** (17 December 2026): [What's new](docs/release-notes/0.7.8.md) ·
+> Latest release **0.7.9** (19 December 2026): [What's new](docs/release-notes/0.7.9.md) ·
 > [Downloads and checksums](https://github.com/habib256/neost/releases/latest) ·
 > [`CHANGELOG.md`](CHANGELOG.md)
 
@@ -507,7 +507,7 @@ cmake --build build-libretro -j --target neost_libretro
 - The ST, Mega ST, STE and Mega STE run on Dirk W. Hoffmann's Moira 6.0b1 68000
   interpreter; the TT030 and Falcon030 on its 68030.
   [Migration and verification results](docs/MIGRATION_MOIRA_070.md)
-- 0.7.8 writes **v100 save states**. Use the same ROM and media as the original session when loading older states.
+- 0.7.9 writes **v100 save states**. Use the same ROM and media as the original session when loading older states.
 - macOS and Linux are the development platforms; the Windows package is verified in CI
   only, the Android package under QEMU only.
 - What is open is listed, not hidden: [`TODO.md`](TODO.md) and
