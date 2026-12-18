@@ -2921,8 +2921,10 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   écritures `$FF8200-$FF82FF` (cycle de la trame après l'écriture, PC de l'instruction, couleur
   stockée pour la palette) et adresse de départ de chaque ligne lue (`endVideoLine`). Adresse
   sous le pointeur seulement sur une ligne nominale. Course « jusqu'au faisceau » par
-  `Machine::stepInstruction`, arrêtée par un point d'arrêt d'exécution armé ou une
-  surveillance. À l'arrêt en milieu de trame, bordures ouvertes ou palette changée pendant les pixels
+  `beaminspect::runToward` : pas d'instruction qui respectent les points d'arrêt
+  (`Machine::stepInstruction(true)`), chaque arrêt décidé par la liste unique comme en exécution
+  continue (condition, laisser passer N, compteur, raison), un point d'arrêt du DSP arrête ; garde
+  `testBeamRun` (même empreinte `archHash` qu'une exécution continue arrêtée au même point). À l'arrêt en milieu de trame, bordures ouvertes ou palette changée pendant les pixels
   d'une ligne affichée (`Shifter::paletteChangedMidLine`, lecture seule : Spectrum 512), l'écran
   montre la dernière trame complète. TT et Falcon : image et ligne. Gardes `neost-selftest` (`testBeamInspect` :
   logique pure, et machines ST, STE, TT, Falcon journalisées ou non, mêmes empreintes et même

@@ -57,6 +57,11 @@ void crosshair(ImDrawList* dl, ImVec2 o, ImVec2 size, ImVec2 p) {
 void startRun(App& A, const bi::Target& t, const char* what) {
     A.dbgPaused = true;            // à l'arrêt d'abord : on avance par pas d'instruction
     A.beamRun = t;
+    // Comme « Continue » : le point d'arrêt où la machine est arrêtée passe une fois.
+    if (A.machine) {
+        A.machine->cpu.clearBreakpointHit();
+        if (A.machine->bus.dsp) A.machine->dsp.resumeFromBreak();
+    }
     if (neost::log::verbose())
         std::fprintf(stderr, "[beam] %s -> frame %" PRIu64 " line %d cycle %d\n", what, t.frame, t.line, t.cycle);
 }
@@ -65,29 +70,31 @@ void startRun(App& A, const bi::Target& t, const char* what) {
 
 void beamRunStep(App& A, Machine& m) {
     if (!A.beamRun || !A.dbgPaused) { A.beamRun.reset(); return; }
-    const bi::Target t = *A.beamRun;
-    const char* why = nullptr;
-    bool first = true;
     // Une trame dure au plus ~40 000 instructions à 4 cycles ; la course reprend à la trame
-    // suivante de l'interface si le budget est épuisé.
-    for (int budget = 250000; budget > 0; --budget) {
-        if (bi::reached(m.beamPosition(), t)) { why = "reached"; break; }
-        if (m.parkedInInstruction()) { why = "the CPU is held by a blitter transfer (use Step frame)"; break; }
-        if (!first && m.cpu.hasBreakpoint(m.cpu.pc())) { why = "breakpoint"; break; }
-        m.stepInstruction();
-        first = false;
-        if (m.cpu.breakpointHit() && m.cpu.breakpointHitIsWatch()) { why = "watchpoint"; break; }
-    }
+    // suivante de l'interface si le budget est épuisé. Les points d'arrêt de la liste
+    // unique sont traités comme en exécution continue (bi::runToward).
+    const int aw = m.bus.addressMask() > 0xFFFFFFu ? 8 : 6;
+    const bi::RunStop r = bi::runToward(m, A.breaks, *A.beamRun, 250000, aw);
     // Comme le pas à pas : les écritures PSG/DMA datées du pas sont jetées (AppLoop.cpp).
     m.psg.clearEvents();
     m.dmasnd.clearEvents();
-    if (!why) return;
+    if (r.why == bi::RunStop::Why::None) return;
     A.beamRun.reset();
     const neost::BeamPosition b = m.beamPosition();
+    const char* why = bi::runStopName(r.why);
     if (neost::log::verbose())
-        std::fprintf(stderr, "[beam] stop (%s) at frame %" PRIu64 " line %d cycle %d pc=$%06X\n", why, b.frames, b.line,
-                     b.cycle, unsigned(m.cpu.pc()));
-    if (std::string(why) != "reached") { A.stateMsg = std::string("Beam run stopped: ") + why; A.stateMsgFrames = 240; }
+        std::fprintf(stderr, "[beam] stop (%s) at frame %" PRIu64 " line %d cycle %d pc=$%06X%s%s\n", why, b.frames, b.line,
+                     b.cycle, unsigned(m.cpu.pc()), r.reason.empty() ? "" : " - ", r.reason.c_str());
+    if (r.why == bi::RunStop::Why::Reached) return;
+    A.stateMsg = std::string("Beam run stopped: ") + (r.reason.empty() ? why : r.reason);
+    A.stateMsgFrames = 240;
+    if (r.why == bi::RunStop::Why::Breakpoint || r.why == bi::RunStop::Why::DspBreakpoint) {
+        // Comme un arrêt en exécution continue : le débogueur au premier plan, sa raison
+        // dans le bandeau (A.breaks.lastReason), l'onglet DSP56001 pour le DSP.
+        A.showDbg = true;
+        A.dbg.machineStop = true;
+        if (r.why == bi::RunStop::Why::DspBreakpoint) A.showChips = true;
+    }
 }
 
 void drawBeamInspector(App& A, Machine& m) {

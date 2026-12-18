@@ -34,7 +34,10 @@ Bureau :
   bas, d'après le modèle de la GLUE), défilement fin du STE, octets lus, palette au début de la
   ligne et les écritures vers le Shifter et la GLUE pendant la ligne, avec leur cycle et le PC ;
   un clic sur une écriture montre ce PC dans le débogueur. Clic droit sur l'image : « Run to this
-  beam position » ; boutons Next line, Next frame, Next VBL. L'inspecteur observe : le journal
+  beam position » ; boutons Next line, Next frame, Next VBL. Ces courses traitent les points
+  d'arrêt de la liste comme l'exécution continue (condition, « laisser passer N », compteur,
+  raison dans le bandeau ; lecture, écriture et DSP compris) et laissent la machine dans l'état
+  exact d'une exécution continue arrêtée au même point. L'inspecteur observe : le journal
   des écritures ne s'attache au Shifter que fenêtre ouverte, et les empreintes
   `--arch-hash-every` d'un démarrage ST, STE, TT et Falcon sont identiques à celles d'avant ;
   une machine journalisée finit dans le même état qu'une autre (`neost-selftest`). TT et

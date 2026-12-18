@@ -418,7 +418,12 @@ public:
     // (sync() dispatche les événements au cycle) — pas de ré-ancrage de trame. Si le pas
     // franchit la fin de trame, la trame est finalisée et une nouvelle démarre au pas
     // suivant. S'appuie sur la trame RÉSUMABLE (cf. frameInProgress_).
-    void stepInstruction();
+    // `honourBreakpoints` faux (pas à pas) : l'instruction courante s'exécute toujours,
+    // point d'arrêt ou non. Vrai (course vers un point du faisceau) : comme l'exécution
+    // continue, un point d'arrêt d'exécution armé (sa condition évaluée par Cpu68k) arrête
+    // AVANT l'instruction et un watchpoint après ; l'appelant lit cpu.breakpointHit() et,
+    // pour repartir, appelle cpu.clearBreakpointHit() (passage unique), comme « Continue ».
+    void stepInstruction(bool honourBreakpoints = false);
 
     // Save-states CPU/RAM/puces et contexte GEMDOS. saveState échoue sans produire
     // de buffer si un fichier hôte n'est plus accessible, ou si l'état ne passerait pas
