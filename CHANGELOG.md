@@ -6,6 +6,32 @@ l'ordre inverse. Version courante : **0.7.9**.
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
 
+## 0.8.0 — En préparation
+
+Débogueur :
+
+- **Édition sur place de la mémoire et des registres** (19 décembre 2026). À l'arrêt, un clic
+  sur un octet de la vue mémoire (hexadécimal ou ASCII), ou Entrée sur l'octet choisi, ouvre
+  une saisie ; Entrée écrit et passe au suivant, Échap annule. RAM seule, tout ou rien, refus
+  clair en ROM ou en E/S. Registres D0-A7, PC, SR, USP, SSP : double-clic, une valeur, un
+  symbole ou une expression (`a0+$10`, `[sp]`).
+- **Assembleur en ligne 68000** : « Assemble here... » (clic droit sur une ligne, ou A) écrit
+  l'instruction tapée et passe à la suivante. Syntaxe du listing, symboles acceptés ; jeu du
+  68000 seulement (ni 68020+, ni FPU, ni PMMU). Vérifié par aller-retour avec le désassembleur
+  sur chaque opcode valide.
+- **Plusieurs vues** : Tools › New memory view et New disassembly view, jusqu'à trois de
+  chaque, avec leur adresse ou une expression suivie (`a7`, `[sp]`), gardées par les
+  dispositions personnelles.
+- **Profileur** : Tools › Profiler, Start/Stop ou une trame, cycles et exécutions par adresse
+  et par routine, clic vers le code. Ne change pas l'émulation (empreintes identiques sur ST,
+  STE, TT et Falcon).
+- **Step Back** (Maj+F7) : revient d'une instruction en rechargeant la dernière pause et en
+  rejouant ; refusé, sans rien changer, si une entrée de l'hôte (Ctrl+Alt+P compris), un
+  périphérique en temps réel ou un disque dur s'en est mêlé.
+- **Symboles DWARF** : `--symbols prog.elf` lit les symboles et les lignes de source d'un ELF
+  68000 ; le listing montre `fichier.c:ligne`, `--break main.c:42` et la liste des points
+  d'arrêt acceptent la même saisie.
+
 ## 0.7.9 — Paint editor, Workstation en un clic, cœur libretro prêt (2026-12-19)
 
 Vitesse :

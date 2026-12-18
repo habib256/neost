@@ -2938,6 +2938,23 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   `paint::BusMemory`, caches vidés), `--break ADDR|SYMBOLE` (un symbole passe avant une
   lecture hexadécimale, `$`/`0x` forcent l'adresse), `--stop`. Gardes `neost-selftest`
   (`testDebugLaunch`) et parcours `layouts-personal`, `debugger-launch`.
+- **Édition, assembleur, vues multiples, profileur, pas en arrière, DWARF (2026-12-19,
+  `core/DebugExpr`, `core/M68kAsm`, `core/Profiler`, `core/StepBack`, `core/ElfDebug`)** :
+  à l'arrêt, octets de la vue mémoire et registres (D0-A7, PC, SR, USP, SSP) édités sur place,
+  valeur ou expression (« a0+$10 », symbole, « [sp] ») ; écriture en RAM seule
+  (`paint::BusMemory`), PC reposé sans cycle de bus (`Cpu68k::debugSetPc`). « Assemble here... »
+  (touche A) : une ligne 68000, tout le jeu de base et ses modes d'adressage (codages [B]
+  M68000PM/AD rév. 1, chap. 4 et § 8), pas le 68010+, le FPU ni la PMMU ; aller-retour avec le
+  désassembleur sur chaque opcode valide (137 397 instructions). Trois vues mémoire et trois
+  listings de plus, chacun avec son adresse ou une expression suivie, gardés par les
+  dispositions. Profileur : cycles du cœur et exécutions par adresse, puis par routine
+  (symbole, sinon bloc de 256 octets), attaché fenêtre ouverte seulement ; empreintes et états
+  identiques avec et sans (ST, STE, TT, Falcon). Step Back : ancrage à chaque sortie de pause,
+  rejeu pas à pas jusqu'à l'instruction d'avant, contrôle du CPU et de la RAM ; refus si une
+  entrée de l'hôte, un périphérique en temps réel ou un disque dur s'en mêle. `--symbols` lit un
+  ELF 68000 (.symtab, .debug_line DWARF 2 à 5) : fichier:ligne dans le listing, `--break
+  fichier.c:ligne`. Gardes `neost-selftest` (`testDebuggerTools`) et parcours `debugger-edit`,
+  `debugger-assemble`, `debugger-views`, `profiler`, `debugger-stepback`, `debugger-dwarf`.
 - **Débogueur au clavier, listing centré sur le PC (2026-12-18, `core/DisasmNav`,
   `gui/DebuggerKeys.hpp`)** : touches au focus de la fenêtre seulement (Espace/F7 pas,
   Ctrl+Espace/F8 par-dessus, Maj+Espace sortie, F5/Ctrl+Bas jusqu'au curseur, Tab retour au

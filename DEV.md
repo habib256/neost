@@ -57,7 +57,12 @@ src/
                             Bus::pokeRam8 (RAM seule), caches vidés une fois par lot.
     Machine.{hpp,cpp}       Assemble tout + runFrame() événementiel.
     Scheduler.hpp           Ordonnanceur d'événements datés (cycles).
-    Tracer.{hpp,cpp}        Trace d'instructions/IRQ.  Symbols.{hpp,cpp} : .sym / TOS $601A.
+    Tracer.{hpp,cpp}        Trace d'instructions/IRQ.  Symbols.{hpp,cpp} : .sym / TOS $601A / ELF.
+    ElfDebug.{hpp,cpp}      ELF 68000 : .symtab et lignes DWARF (.debug_line), pour Symbols.
+    DebugExpr.{hpp,cpp}     Expressions du débogueur : registres, symboles, [lecture], + et -.
+    M68kAsm.{hpp,cpp}       Assembleur d'une ligne 68000 (« Assemble here... »).
+    Profiler.{hpp,cpp}      Profileur : cycles et exécutions par adresse (observation, hors état).
+    StepBack.{hpp,cpp}      « Step Back » : ancrages aux sorties de pause, rejeu pas à pas.
     StateArchive.hpp        Sérialisation des save-states.  MachineType.hpp : profils ST→MegaSTE.
   io/
     Mfp.{hpp,cpp}           MC68901 : IRQ vectorisées, timers A-D, GPIP, USART.
@@ -665,6 +670,47 @@ layout (aussi dans la palette, Ctrl+Alt+K). Fichiers `layouts/<nom>.layout` à c
 `neost.cfg` (sous harnais, dans le dossier temporaire du harnais) : en-tête `NeoST layout 1`,
 `name=`, une ligne `panel=` par fenêtre ouverte, puis `[imgui]` et le texte d'ImGui
 (`gui/UserLayouts`).
+
+### Éditer, assembler, plusieurs vues, profiler, revenir en arrière, DWARF
+
+Tout est à l'arrêt, hors état sauvegardé, et passe par `writeDebugBytes` (`gui/DebugWindows`)
+pour écrire : RAM seule (`paint::BusMemory` → `Bus::pokeRam8`, caches vidés), tout ou rien,
+refus en ROM, cartouche, E/S ou trou ; si les octets touchent `[PC, PC+4)`, la file de
+prélecture est relue (`Cpu68k::debugSetPc`, sans cycle de bus : IRD et IRC par `read16Dasm`).
+Journal verbeux : `[debugger] wrote N byte(s) at $…`, `write refused: …`, `set D0=$…`.
+
+- **Mémoire** : clic sur un octet (cellules `##hxL_C` et `##asL_C`, ligne L, colonne C), ou
+  Entrée sur l'octet choisi ; Entrée écrit et passe au suivant, Échap annule.
+- **Registres** : double-clic (ou Entrée) sur la valeur ; `core/DebugExpr` lit `$hex`, `0x`,
+  `#décimal`, `%binaire`, un registre (`a0` est le registre, `$a0` l'adresse), un symbole,
+  `[expr]` (long lu sans effet de bord), `+`, `-`, parenthèses.
+- **Assembleur** : ligne du listing, clic droit « Assemble here... » ou touche A ; syntaxe du
+  désassembleur (`(d,PC)` = déplacement), plus `d(An)`, `cible(PC)`, `dc.b/w/l`, nombres
+  Motorola (décimal nu). 68000 seulement. Sous la PMMU, l'adresse est traduite avant
+  l'écriture. `[debugger] assembled N byte(s) at $…: TEXTE`.
+- **Vues** : Tools › New memory view / New disassembly view (`openExtraView`, gui/Panels) ;
+  `App::memViews` et `dasmViews`, panneaux `memory2-4` et `disasm2-4` ; champ Follow réévalué à
+  chaque trame. Les dispositions écrivent une ligne `view=memory2 ADRESSE EXPRESSION`.
+- **Profileur** (`gui/ProfilerWindow`) : `Cpu68k::setProfiler`, attaché par `runDueFrames`
+  fenêtre ouverte et mesure en cours seulement ; à chaque annonce d'instruction (même test que
+  le Tracer et la carte de chaleur), l'écart d'horloge du cœur depuis l'annonce précédente va
+  à l'instruction précédente (attentes, entrée d'IRQ, STOP compris). La carte de chaleur ne
+  servait pas : ni cycles, ni adresse logique. `[profiler] stopped: N instructions, C cycles`.
+- **Step Back** (Maj+F7, Ctrl+Maj+Espace) : `core/StepBack`, cf. son en-tête. Ancrage
+  (`saveState`) à chaque sortie de pause, débogueur ouvert ; rejeu par `stepInstruction`
+  jusqu'à la position présente (horloge du bus, PC), contrôle de l'état du CPU et de la RAM,
+  puis K-1 pas. La synthèse du son n'est pas comparée : sur le bureau elle suit l'anneau de
+  l'hôte. Refus, présent rendu, si une entrée de l'hôte a agi — y compris Ctrl et Alt de
+  Ctrl+Alt+P, qui vont à l'Atari : reprendre et arrêter par les boutons pour revenir à travers
+  une course. `[debugger] step back to pc=$… (N instructions replayed, …)`.
+- **DWARF** : `--symbols prog.elf` (bureau et headless), outil Symbols ; `fichier:ligne` dans
+  le listing à l'instruction où la ligne commence ; `SymbolTable::lookup` résout
+  `fichier.c:ligne` (nom seul ou fin de chemin ; ligne sans code → la suivante), donc
+  `--break`, `--break-sym`, la liste des points d'arrêt et Go to l'acceptent.
+
+Bancs : `testDebuggerTools` (neost-selftest) ; parcours `debugger-edit`, `debugger-assemble`,
+`debugger-views`, `profiler`, `debugger-stepback`, `debugger-dwarf` de
+`tools/run_gui_windows.py` (`NEOST_GUI_SHOTS=dossier` y garde les captures).
 
 ### Inspecteur du faisceau (`gui/BeamInspector`, `core/BeamInspect`)
 
