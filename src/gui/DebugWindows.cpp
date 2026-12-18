@@ -26,6 +26,7 @@
 #include "core/DebugReport.hpp"
 #include "core/DisasmNav.hpp"
 #include "core/DebugExpr.hpp"
+#include "core/M68kAsm.hpp"
 #include "core/PaintModel.hpp"
 #include "core/M68kOperand.hpp"
 #include "core/Machine.hpp"
@@ -1255,6 +1256,30 @@ void drawDebugger(App& A, Machine& machine) {
         D.centerReq = false;
     }
 
+    // --- « Assemble here... » : une ligne 68000 écrite en RAM (core/M68kAsm) ---------------
+    static uint32_t asmAddr = 0;
+    static char asmBuf[160] = "";
+    static std::string asmError;
+    static bool asmFocus = false;
+    bool openAsm = false;
+    auto prefillAssembler = [&](uint32_t a) {
+        asmAddr = a & mask & ~1u;
+        char text[256];
+        uint32_t phys = 0;
+        if (source.physical(asmAddr, phys)) cpu.disassemble(text, asmAddr);
+        else text[0] = '\0';
+        // Le commentaire du désassembleur (« ; ($cible) ») n'est pas à retaper.
+        if (char* semi = std::strchr(text, ';')) *semi = '\0';
+        std::snprintf(asmBuf, sizeof asmBuf, "%s", text);
+        while (std::strlen(asmBuf) && asmBuf[std::strlen(asmBuf) - 1] == ' ') asmBuf[std::strlen(asmBuf) - 1] = '\0';
+        asmFocus = true;
+    };
+    const std::function<void(uint32_t)> openAssembler = [&](uint32_t a) {
+        prefillAssembler(a);
+        asmError.clear();
+        openAsm = true;
+    };
+
     // --- Clavier : seulement fenêtre au premier plan (gui/DebuggerKeys.hpp) ---------------
     auto resumeAt = [&](uint32_t addr) {
         cpu.runToAddress(addr);
@@ -1272,6 +1297,7 @@ void drawDebugger(App& A, Machine& machine) {
             {ImGuiKey_DownArrow, dk::Key::Down, true},    {ImGuiKey_PageUp, dk::Key::PageUp, true},
             {ImGuiKey_PageDown, dk::Key::PageDown, true}, {ImGuiKey_G, dk::Key::G, false},
             {ImGuiKey_LeftArrow, dk::Key::Left, false},   {ImGuiKey_RightArrow, dk::Key::Right, false},
+            {ImGuiKey_A, dk::Key::A, false},
         };
         // Tab : ImGui a déjà demandé d'aller au premier champ ; sans cette annulation, le
         // premier Espace suivant s'y écrirait.
@@ -1336,6 +1362,7 @@ void drawDebugger(App& A, Machine& machine) {
                     dn::center(D.view, L, D.view.cursor);
                     break;
                 }
+                case dk::Action::Assemble:   if (A.dbgPaused) openAssembler(D.view.cursor); break;
                 case dk::Action::None:       break;
             }
             if (action != dk::Action::None && neost::log::verbose())
@@ -1569,6 +1596,8 @@ void drawDebugger(App& A, Machine& machine) {
                 // Sur une ligne sans point d'arrêt, la condition en pose un : le libellé le dit.
                 if (ImGui::MenuItem(hasBp ? "Breakpoint condition..." : "Stop here if..."))
                     editCondition(addr & mask);
+                if (ImGui::MenuItem("Assemble here...", dk::keysFor(dk::Action::Assemble), false, A.dbgPaused))
+                    openAssembler(addr);
                 // Menu commun à la ligne, à son opérande et à un octet de la vue mémoire.
                 ImGui::Separator();
                 breakMenu(A, machine, addr, 2, true);
@@ -1625,6 +1654,50 @@ void drawDebugger(App& A, Machine& machine) {
     if (D.tool == 1) drawBreakpointTool(A, machine, aw, addrTooLong, symLabel, editEntryCondition);
     else if (D.tool == 3) drawSymbolTool(A, machine);
 
+    if (openAsm) ImGui::OpenPopup("Assemble");
+    if (ImGui::BeginPopupModal("Assemble", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+        if (!A.dbgPaused) ImGui::CloseCurrentPopup();
+        ImGui::Text("Assemble one 68000 instruction at $%0*X%s", aw, asmAddr, symLabel(asmAddr).c_str());
+        ImGui::TextDisabled("Motorola syntax as shown in the listing; $hex, decimal and symbols. Enter writes and\n"
+                            "moves to the next line; Esc closes. 68000 instructions only (no 68020+, FPU or PMMU).");
+        ImGui::PushFont(A.monoFont, 0.0f);
+        ImGui::SetNextItemWidth(ImGui::GetFontSize() * 26);
+        if (std::exchange(asmFocus, false)) ImGui::SetKeyboardFocusHere();
+        const bool enter = ImGui::InputText("##asmline", asmBuf, sizeof asmBuf, ImGuiInputTextFlags_EnterReturnsTrue);
+        ImGui::PopFont();
+        if (ImGui::Button("Assemble") || enter) {
+            const neost::m68kasm::Result r = neost::m68kasm::assemble(
+                asmBuf, asmAddr, [&A](const std::string& n, uint32_t& v) { return A.symbols.lookup(n, v); });
+            asmError.clear();
+            // Sous la PMMU du 68030, l'adresse du listing est logique : traduite pour l'écriture.
+            uint32_t phys = asmAddr;
+            const Cpu68k::Regs030 r030 = cpu.regs030();
+            if (r030.cpu030 && r030.mmuEnabled && !cpu.translate(asmAddr, (cpu.sr() & 0x2000) ? 5 : 1, true, phys))
+                asmError = "This address is not mapped for writing by the PMMU";
+            else if (!r.ok) asmError = r.error;
+            else if (!writeDebugBytes(A, machine, phys, r.bytes, asmError)) {}
+            else {
+                if (neost::log::verbose())
+                    std::fprintf(stderr, "[debugger] assembled %zu byte(s) at $%0*X: %s\n", r.bytes.size(), aw, asmAddr, asmBuf);
+                const uint32_t next = asmAddr + uint32_t(r.bytes.size());
+                A.dbgFollowPc = false;
+                D.view.cursor = next & mask;
+                D.centerReq = true;
+                prefillAssembler(next);
+            }
+            if (!asmError.empty()) {
+                asmFocus = true;
+                if (neost::log::verbose()) std::fprintf(stderr, "[debugger] assemble refused: %s\n", asmError.c_str());
+            }
+        }
+        ImGui::SameLine();
+        if (ImGui::Button("Close") || ImGui::IsKeyPressed(ImGuiKey_Escape)) {
+            ImGui::CloseCurrentPopup();
+            ImGui::SetWindowFocus(nullptr);
+        }
+        if (!asmError.empty()) ImGui::TextColored(theme::palette().danger, "%s", asmError.c_str());
+        ImGui::EndPopup();
+    }
     if (openCondition) ImGui::OpenPopup("Breakpoint condition");
     if (ImGui::BeginPopupModal("Breakpoint condition", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
         ImGui::Text("Stop at $%0*X when this comparison is true.", aw, conditionAddr);

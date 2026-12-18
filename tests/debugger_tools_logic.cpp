@@ -1,7 +1,14 @@
-// Débogueur du bureau, outils : expressions (core/DebugExpr).
+// Débogueur du bureau, outils : expressions (core/DebugExpr), assembleur d'une ligne 68000
+// (core/M68kAsm, aller-retour avec le désassembleur de la machine).
 #include "core/DebugExpr.hpp"
+#include "core/M68kAsm.hpp"
+#include "core/Machine.hpp"
 
 #include <cstdio>
+#include <cstring>
+#include <filesystem>
+#include <map>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -51,10 +58,109 @@ void testExpr() {
     check(de::registerIndex("SP") == 15 && de::registerIndex("usp") == 18 && de::registerIndex("d8") == -1, "noms de registres");
 }
 
+// Formes saisies à la main (syntaxe Motorola usuelle), octets attendus.
+void testHandWritten() {
+    namespace ma = neost::m68kasm;
+    const auto sym = [](const std::string& n, uint32_t& v) {
+        if (n == "table") { v = 0x10040; return true; }
+        if (n == "loop") { v = 0x0FFF0; return true; }
+        return false;
+    };
+    const struct { const char* text; uint32_t pc; std::vector<uint8_t> bytes; } cases[] = {
+        {"nop", 0x10000, {0x4E, 0x71}},
+        {"moveq #-1,d0", 0x10000, {0x70, 0xFF}},
+        {"move.l #$12345678,d1", 0x10000, {0x22, 0x3C, 0x12, 0x34, 0x56, 0x78}},
+        {"move.w 8(a0),d2", 0x10000, {0x34, 0x28, 0x00, 0x08}},
+        {"move.w (8,a0),d2", 0x10000, {0x34, 0x28, 0x00, 0x08}},
+        {"lea table(pc),a0", 0x10000, {0x41, 0xFA, 0x00, 0x3E}},
+        {"lea ($3e,pc),a0", 0x10000, {0x41, 0xFA, 0x00, 0x3E}},
+        {"move.b 2(a1,d0.w),d3", 0x10000, {0x16, 0x31, 0x00, 0x02}},
+        {"move.w #$2700,sr", 0x10000, {0x46, 0xFC, 0x27, 0x00}},
+        {"bra.s loop", 0x10000, {0x60, 0xEE}},
+        {"bra.w loop", 0x10000, {0x60, 0x00, 0xFF, 0xEE}},
+        {"bne table", 0x10000, {0x66, 0x3E}},
+        {"dbf d7,loop", 0x10000, {0x51, 0xCF, 0xFF, 0xEE}},
+        {"movem.l d0-d7/a0-a6,-(sp)", 0x10000, {0x48, 0xE7, 0xFF, 0xFE}},
+        {"movem.l (sp)+,d0-d7/a0-a6", 0x10000, {0x4C, 0xDF, 0x7F, 0xFF}},
+        {"jsr table", 0x10000, {0x4E, 0xB9, 0x00, 0x01, 0x00, 0x40}},
+        {"move.w $ffff8240.w,d0", 0x10000, {0x30, 0x38, 0x82, 0x40}},
+        {"clr.l $ff8240", 0x10000, {0x42, 0xB9, 0x00, 0xFF, 0x82, 0x40}},
+        {"add.w #1,(a0)+", 0x10000, {0x06, 0x58, 0x00, 0x01}},
+        {"or.w #$700,sr", 0x10000, {0x00, 0x7C, 0x07, 0x00}},
+        {"asl d0", 0x10000, {0xE3, 0x40}},
+        {"lsr.l d1,d2", 0x10000, {0xE2, 0xAA}},
+        {"dc.w $4afc,1", 0x10000, {0x4A, 0xFC, 0x00, 0x01}},
+        {"dc.b 1,2,3", 0x10000, {0x01, 0x02, 0x03, 0x00}},
+        {"rts ; back", 0x10000, {0x4E, 0x75}},
+        {"exg a0,d1", 0x10000, {0xC3, 0x88}},
+        {"trap #14", 0x10000, {0x4E, 0x4E}},
+    };
+    for (const auto& c : cases) {
+        const ma::Result r = ma::assemble(c.text, c.pc, sym);
+        check(r.ok && r.bytes == c.bytes, std::string("assemble '") + c.text + "'" + (r.ok ? "" : " : " + r.error));
+    }
+    const char* refused[] = {"move.b a0,d0", "lea d0,a0", "addq #9,d0", "moveq #300,d0", "bra.s *",
+                             "move.w d0,#1", "frobnicate d0", "extb.l d0", "muls.l d0,d1",
+                             "move.w d0", "jmp d0", "movem.l d0,(a0)+", "cmpi.w #1,($10,pc)"};
+    for (const char* t : refused) check(!ma::assemble(t, 0x10000, sym).ok, std::string("refuse '") + t + "'");
+}
+
+// Aller-retour : chaque opcode 68000 valide, désassemblé, réassemblé à la même adresse, doit
+// se redésassembler en le MÊME texte (le branchement .w sans suffixe repasse en court
+// quand il tient : le texte est le même, pas la longueur). Trois jeux de mots d'extension
+// (le bit 8 du mot d'index reste à zéro : format court du 68000).
+void testRoundTrip() {
+    namespace ma = neost::m68kasm;
+    const char* rom = "roms/etos192uk.img";
+    if (!std::filesystem::exists(rom)) { check(false, "ROM EmuTOS absente"); return; }
+    auto m = std::make_unique<Machine>(1u << 20, CpuCore::Moira, MachineType::St);
+    m->bus.loadTos(rom);
+    m->reset();
+    static const uint8_t pats[][8] = {{0x12, 0x34, 0x56, 0x78, 0x9a, 0xbc, 0xde, 0xf0},
+                                      {0xfe, 0xfc, 0x80, 0x00, 0x00, 0x02, 0x7f, 0xfe},
+                                      {0x00, 0x08, 0x00, 0x10, 0x12, 0x34, 0x00, 0x00}};
+    const uint32_t at = 0x10000;
+    int total = 0, failed = 0, exact = 0, shorter = 0;
+    std::map<std::string, int> mnemonics;
+    for (const auto& p : pats)
+        for (uint32_t op = 0; op < 0x10000; ++op) {
+            m->bus.pokeRam8(at, uint8_t(op >> 8));
+            m->bus.pokeRam8(at + 1, uint8_t(op));
+            for (int i = 0; i < 8; ++i) m->bus.pokeRam8(at + 2 + uint32_t(i), p[i]);
+            char t1[256];
+            const int n1 = m->cpu.disassemble(t1, at);
+            if (!std::strncmp(t1, "dc.w", 4)) continue;               // illégal sur 68000
+            ++total;
+            mnemonics[std::string(t1, std::strcspn(t1, " ."))]++;
+            const ma::Result r = ma::assemble(t1, at);
+            if (!r.ok) {
+                if (++failed <= 5) std::fprintf(stderr, "[debugger-tools] $%04X '%s' : %s\n", op, t1, r.error.c_str());
+                continue;
+            }
+            uint8_t orig[10];
+            for (int i = 0; i < 10; ++i) m->bus.peekMapped8(at + uint32_t(i), orig[i]);
+            for (std::size_t i = 0; i < r.bytes.size(); ++i) m->bus.pokeRam8(at + uint32_t(i), r.bytes[i]);
+            char t2[256];
+            const int n2 = m->cpu.disassemble(t2, at);
+            if (std::strcmp(t1, t2)) {
+                if (++failed <= 5) std::fprintf(stderr, "[debugger-tools] $%04X '%s' -> '%s'\n", op, t1, t2);
+                continue;
+            }
+            if (n2 < n1) ++shorter;
+            else if (int(r.bytes.size()) == n1 && !std::memcmp(orig, r.bytes.data(), std::size_t(n1))) ++exact;
+        }
+    std::fprintf(stderr, "[debugger-tools] round trip: %d instructions, %d mnemonics, %d identical bytes, "
+                         "%d shorter branches, %d failed\n", total, int(mnemonics.size()), exact, shorter, failed);
+    check(failed == 0, "aller-retour assembleur/desassembleur sans echec");
+    check(total > 130000 && mnemonics.size() >= 80, "couverture du jeu 68000");
+    check(exact > total * 99 / 100, "octets identiques pour plus de 99 % des instructions");
+}
 }  // namespace
 
 int testDebuggerTools() {
     testExpr();
+    testHandWritten();
+    testRoundTrip();
     std::printf("[debugger-tools] %d checks, %d FAIL\n", g_checks, g_fail);
     return g_fail;
 }

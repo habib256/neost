@@ -14,11 +14,11 @@
 
 namespace neost::dbgkeys {
 
-enum class Key { Space, F5, F7, F8, Tab, Up, Down, PageUp, PageDown, G, Left, Right };
+enum class Key { Space, F5, F7, F8, Tab, Up, Down, PageUp, PageDown, G, Left, Right, A };
 enum class Action {
     None, StepInto, StepOver, StepOut, RunToCursor, BackToPc,
     CursorUp, CursorDown, PageUp, PageDown, GoTo,
-    Follow, FollowBack, Caller,
+    Follow, FollowBack, Caller, Assemble,
 };
 
 // `ctrl` : Ctrl, ou Cmd sur un Mac (ImGui échange les deux, io.ConfigMacOSXBehaviors).
@@ -44,6 +44,7 @@ inline Action actionFor(Key k, Mods m) {
         case Key::G:        return m.ctrl && !m.shift ? Action::GoTo : Action::None;
         case Key::Right:    return plain ? Action::Follow : Action::None;
         case Key::Left:     return plain ? Action::FollowBack : m.shift && !m.ctrl ? Action::Caller : Action::None;
+        case Key::A:        return plain ? Action::Assemble : Action::None;
     }
     return Action::None;
 }
@@ -64,6 +65,7 @@ inline const char* keysFor(Action a) {
         case Action::Follow:      return "Right";
         case Action::FollowBack:  return "Left";
         case Action::Caller:      return "Shift+Left";
+        case Action::Assemble:    return "A";
         default:                  return "";
     }
 }
@@ -86,6 +88,7 @@ inline const Binding* bindings(std::size_t& n) {
         {"Right", "follow the jump, call or operand of the selected line"},
         {"Left", "back to where Right came from"},
         {"Shift+Left", "the caller: return address on top of the stack"},
+        {"A", "assemble a 68000 line at the selected line (paused)"},
     };
     n = sizeof k / sizeof k[0];
     return k;

@@ -201,6 +201,22 @@ CASES = {
                       ["[debugger] wrote 1 byte(s) at $010000", "[debugger] wrote 1 byte(s) at $010001",
                        "[debugger] wrote 1 byte(s) at $010002", "[debugger] set D0=$", "[debugger] set PC=$00010000",
                        "[debugger] write refused: $E00000 is not RAM"], []),
+    # Assembleur en ligne : à $10000, deux instructions (Entrée passe à la suivante), une erreur de syntaxe ;
+    # puis le menu de ligne en ROM, refusé. Vérifié par asm_checks (octets relus dans la vue mémoire).
+    "debugger-assemble": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 6"]
+                          + click("Memory (hex)>Base address") + ["key ctrl+a", "type 10000", "key enter", "wait 4"]
+                          + click("Debugger>##dasmgoto") + ["type 10000", "key enter", "wait 4", "key a", "wait 4",
+                             "key ctrl+a", "type move.w #$1234,d0", "key enter", "wait 4", "key ctrl+a", "type nop",
+                             "key enter", "wait 4", "key ctrl+a", "type frobnicate d0", "key enter", "wait 4",
+                             "state assembled", "shot {shots}/assemble", "key escape", "wait 4"]
+                          + click("Debugger>##dasmgoto") + ["type e00000", "key enter", "wait 4",
+                             "item ##margin", "wait 2", "click right", "wait 3"] + click("Assemble here...")
+                          + ["key ctrl+a", "type nop", "key enter", "wait 4", "key escape", "wait 4",
+                             "key ctrl+alt+p", "wait 5"],
+                          ["[debugger] assembled 4 byte(s) at $010000: move.w #$1234,d0",
+                           "[debugger] assembled 2 byte(s) at $010004: nop",
+                           "[debugger] assemble refused: Unknown or unsupported instruction: frobnicate",
+                           "[debugger] assemble refused: $E0"], []),
     "choose-a-pad": (palette("open joysticks") + click("Joystick>Choose a pad for port 1") + click("Joystick>Cancel")
                      + ["item Joystick>Choose a pad for port 1", "wait 2"], [], []),
     # Deux disquettes « _a » et « _b » : la suivante, puis le retour à la première.
@@ -471,6 +487,8 @@ def run(gui, name, commands, expected, forbidden):
         errors += keyboard_checks(log)
     if name == "debugger-edit":
         errors += edit_checks(log)
+    if name == "debugger-assemble" and not dbg_states(log).get("assembled", {}).get("mem", "").startswith("30 3C 12 34 4E 71"):
+        errors.append(f"octets assemblés : {dbg_states(log).get('assembled')}")
     if name == "debugger-breaklist":
         wr = dict(re.findall(r"\[heatmap\] state (bl-\S+):.*? wr=(\d+)", log))
         if wr != {"bl-added": "1", "bl-disabled": "0", "bl-enabled": "1"}:
