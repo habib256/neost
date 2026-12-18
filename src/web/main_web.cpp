@@ -546,6 +546,8 @@ void pollHostInput() {
 }
 
 neost::pacing::FramePacer g_framePacer;
+// Boucle JSPI : une trame par tour (FramePacer::runStep), la page enchaîne les suivantes.
+bool g_stepFrames = false;
 
 // Ordres de la page qui remplacent l'état de la machine (reset, ROM, moniteur) reçus
 // pendant qu'une instruction est garée (JSPI) : la pile garée ne se déroule qu'à sa
@@ -682,8 +684,10 @@ int runDueFrames() {
     // spiraler après un onglet mis en arrière-plan (rAF y est suspendu).
     // A28 : la boucle de rattrapage est PARTAGÉE (core/Pacing.hpp) — même
     // algorithme, au caractère près, que celle du frontend Android.
+    // Boucle JSPI (g_stepFrames) : une trame par tour, la page enchaîne les suivantes dans
+    // des tâches séparées tant qu'elles sont dues (neost_web_step_due) ; cf. runStep.
     const double nowMs = emscripten_get_now();
-    return g_framePacer.runDue(nowMs, [] {
+    auto one = [] {
         g_machine->runFrame();
         touchFrameDone();
         // Instruction garée déroulée (ordre de la page reçu pendant un blit HOG) :
@@ -692,7 +696,10 @@ int runDueFrames() {
         produceAudioFrame();          // le son suit la trame, pas le rythme de l'écran
         g_rewind.onFrame(*g_machine);
         return g_machine->frameCycles();
-    }, g_audioRate ? 1000.0 * g_cushionFrames / g_audioRate : 0.0);
+    };
+    const double cushionMs = g_audioRate ? 1000.0 * g_cushionFrames / g_audioRate : 0.0;
+    return g_stepFrames ? g_framePacer.runStep(nowMs, one, cushionMs)
+                        : g_framePacer.runDue(nowMs, one, cushionMs);
 }
 
 // Un tour de boucle : entrées, trames dues, affichage.
@@ -708,7 +715,20 @@ void mainLoopBody() {
     pollHostInput();
     // Aucune trame due (écran plus rapide que la machine) : rien de neuf à
     // montrer, on garde l'image précédente plutôt que de re-téléverser la même.
-    if (runDueFrames() == 0) return;
+    if (!g_stepFrames) {
+        if (runDueFrames() == 0) return;
+        presentFrame();
+        return;
+    }
+    // Boucle JSPI : une trame enchaînée hors requestAnimationFrame ne téléverse son image
+    // que si le navigateur a pu afficher depuis la précédente (Module.neostShowDue, posé à
+    // chaque tour rAF) ; sinon elle serait remplacée avant d'être vue. Une trame jouée et
+    // pas encore montrée l'est au premier tour où l'affichage est possible.
+    static bool unshown = false;
+    if (runDueFrames() != 0) unshown = true;
+    if (!unshown || !EM_ASM_INT({ return Module.neostShowDue ? 1 : 0; })) return;
+    EM_ASM({ Module.neostShowDue = false; });
+    unshown = false;
     presentFrame();
 }
 
@@ -766,11 +786,29 @@ void presentFrame() {
 // =============================================================================
 EM_JS(void, neost_jspi_start_loop, (), {
     const tick = Module.neostTickPromising;
-    let busy = false, dead = false;
+    let busy = false, dead = false, chained = false;
     Module.neostParkBudget = 0;
     Module.neostHalted = false;
+    // Rattrapage par tâches : chaque tour joue UNE trame (FramePacer::runStep) ; si la
+    // suivante est déjà due, elle part dans une nouvelle tâche (MessageChannel, sans le
+    // délai minimal de setTimeout) au lieu d'attendre le prochain requestAnimationFrame.
+    // Entre deux tâches, le navigateur affiche et livre les entrées ; le premier tour
+    // après chaque rAF téléverse l'image (neostShowDue, mainLoopBody). Avant, un hôte
+    // juste sous le temps réel jouait 4 trames d'un bloc par tour rAF et n'en montrait
+    // que la dernière : 14 images/s sur le bureau de la Workstation, 57 depuis, au même
+    // débit de son (docs/PERFORMANCE.md § 10).
+    const chain = new MessageChannel();
+    chain.port1.onmessage = () => { chained = false; turn(); };
+    function next() {
+        if (!chained && !dead && !Module.neostHalted && Module._neost_web_step_due(performance.now())) {
+            chained = true;
+            chain.port2.postMessage(0);
+        }
+    }
+    Module.neostShowDue = true;
     function frame() {
         requestAnimationFrame(frame);
+        Module.neostShowDue = true;   // une image peut être affichée : le prochain tour la téléverse
         if (dead || Module.neostHalted) return;
         if (busy) {
             // Instruction garée : relancée quand la trame suivante est due. Jusqu'à
@@ -786,7 +824,12 @@ EM_JS(void, neost_jspi_start_loop, (), {
             }
             return;
         }
-        // Tour ordinaire : son propre rattrapage (runDueFrames) ; pas de budget hérité
+        if (chained) return;          // une trame due part déjà dans sa propre tâche
+        turn();
+    }
+    function turn() {
+        if (busy || dead || Module.neostHalted) return;
+        // Tour ordinaire : une trame due au plus (runDueFrames) ; pas de budget hérité
         // d'un tour précédent pour une instruction qui se garerait pendant celui-ci.
         Module.neostParkBudget = 0;
         busy = true;
@@ -799,7 +842,7 @@ EM_JS(void, neost_jspi_start_loop, (), {
         // parked_ (garde RAII de yield) : ces ordres s'appliquent sur-le-champ.
         // Avant, busy restait vrai dans les deux cas : la boucle ne relançait plus la
         // trame, et seule une page rechargée repartait (mesuré, check_web_jspi.mjs).
-        tick().then(() => { busy = false; }, (e) => {
+        tick().then(() => { busy = false; next(); }, (e) => {
             console.error('[web] frame failed:', e);
             busy = false;
             if (e instanceof WebAssembly.RuntimeError) {
@@ -920,6 +963,12 @@ EMSCRIPTEN_KEEPALIVE void neost_web_parked_frame() {
     produceAudioFrame();
     g_framePacer.advance(g_machine->frameCycles());
     presentFrame();
+}
+
+// Boucle JSPI : la trame suivante est-elle déjà due ? La page enchaîne alors un tour
+// dans une nouvelle tâche (cf. neost_jspi_start_loop). Sans effet sur la cadence.
+EMSCRIPTEN_KEEPALIVE int neost_web_step_due(double nowMs) {
+    return g_framePacer.dueNow(nowMs) ? 1 : 0;
 }
 
 // Instruction garée : la trame suivante est-elle due ? Les entrées sont relevées au
@@ -1790,6 +1839,7 @@ int main(int argc, char** argv) {
     // neost_jspi_start_loop. main() rend alors la main sans arrêter le runtime.
     if (EmuFiber::supported() && machine.frameFiber()) {
         std::printf("[web] JSPI: long blitter transfers yield every frame.\n");
+        g_stepFrames = true;
         neost_jspi_start_loop();
         emscripten_exit_with_live_runtime();
     }

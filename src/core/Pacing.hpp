@@ -257,7 +257,7 @@ public:
     // Repart de `nowMs` : à appeler quand la machine a été EN PAUSE (menu borne
     // ouvert, application en arrière-plan). Sans ça la reprise croit devoir
     // rattraper tout le temps passé en pause.
-    void resync(double nowMs) { nextMs_ = nowMs; armed_ = true; }
+    void resync(double nowMs) { nextMs_ = nowMs; armed_ = true; streak_ = 0; }
     bool setSpeed(int percent, double nowMs) {
         if (!validMachineSpeed(percent) || percent == speed_) return false;
         speed_ = percent;
@@ -284,6 +284,32 @@ public:
         return ran;
     }
 
+    // Une trame AU PLUS par appel, pour un hôte qui rappelle aussitôt tant que dueNow() :
+    // le web sous JSPI (main_web.cpp, neost_jspi_start_loop), qui enchaîne les trames dues
+    // dans des tâches séparées pour que le navigateur présente l'image entre deux. runDue
+    // jouait jusqu'à kMaxCatchUp trames d'un bloc, une seule image en sortait : un hôte
+    // juste en dessous du temps réel (17 ms par trame à 60 Hz) n'en montrait plus que
+    // ~15 par seconde. Mêmes bornes que runDue : une série de maxCatchUp() trames
+    // enchaînées sans jamais rattraper l'horloge est jugée depuis l'instant où elle a
+    // commencé (celui de l'appel unique de runDue), et le retard qui reste au-delà de la
+    // réserve audio est abandonné. La série retombe à zéro dès qu'un appel trouve la
+    // trame suivante pas encore due.
+    template <class RunOneFrame>
+    int runStep(double nowMs, RunOneFrame&& runOne, double recoverableLagMs = 0.0) {
+        if (!armed_) resync(nowMs);
+        if (nowMs < nextMs_) { streak_ = 0; return 0; }
+        if (streak_ == 0) streakStartMs_ = nowMs;
+        nextMs_ += frameMillis(runOne(), speed_);
+        if (++streak_ >= maxCatchUp()) {
+            streak_ = 0;
+            if (streakStartMs_ - nextMs_ > recoverableLagMs) nextMs_ = streakStartMs_;
+        }
+        return 1;
+    }
+    // La trame suivante est-elle déjà due ? Sans effet : l'hôte de runStep s'en sert pour
+    // décider d'enchaîner tout de suite ou d'attendre le prochain tour d'affichage.
+    bool dueNow(double nowMs) const { return armed_ && nowMs >= nextMs_; }
+
     double nextDueMs() const { return nextMs_; }
 
     // Cadence par créneaux, pour un hôte qui ne peut pas appeler runDue : le web
@@ -307,6 +333,8 @@ public:
 
 private:
     double nextMs_ = 0.0;
+    double streakStartMs_ = 0.0;   // runStep : début de la série de trames enchaînées
+    int streak_ = 0;               // runStep : trames enchaînées sans rattraper l'horloge
     int speed_ = 100;
     bool   armed_  = false;
 };
