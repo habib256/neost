@@ -2132,7 +2132,7 @@ async function main() {
         }
         const left = (wait[d.id] || 20) * 1000 - (Date.now() - t0);
         if (left > 0) await sleep(left);
-        const shot = await cdp.ev(`new Promise((res) => {
+        const capture = () => cdp.ev(`new Promise((res) => {
           const prev = window.neostOnScreenshot;
           window.neostOnScreenshot = (px, w, h) => {
             window.neostOnScreenshot = prev;
@@ -2145,6 +2145,11 @@ async function main() {
           };
           Module.ccall('neost_screenshot', null, [], []);
         })`);
+        // Un écran uni n'est pas un verdict : une démo passe par un fond vide pendant un
+        // décompactage ou entre deux tableaux, et le délai fixe peut y tomber selon la
+        // vitesse du serveur (NeoST Megademo, 2026-12-18). Reprendre jusqu'à 40 s.
+        let shot = await capture();
+        for (let i = 0; i < 40 && shot.colors < 2; i++) { await sleep(1000); shot = await capture(); }
         if (d.id === 'cubase') {
           // Empreinte du titre « ARRANGE - CUBASE-LITE » en 640×400 mono,
           // indépendante du pointeur et des compteurs de transport.
