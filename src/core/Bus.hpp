@@ -278,8 +278,11 @@ public:
     //    (AccessWidth), ou posés carte attachée seulement ; aucun effet net ici.
     // Les écritures 16/32 bits le ferment aussi quand le crochet NEOST_WATCH est armé.
     // Accès à cheval sur la fin de la RAM : chemin complet (octet hors RAM à $FF).
-    bool fastRamSpan(uint32_t addr, unsigned n) const {
-        if (!wide32()) return false;
+    // wide32() en dernier : sans RAM rapide (ST, STE, Falcon 68030) la taille nulle fait
+    // échouer le premier test, sans calculer le modèle à chaque accès.
+    bool fastRamSpan(uint32_t addr, unsigned n) const { return fastRamSpanWide(addr, n) && wide32(); }
+    // Même test quand l'appelant vient de vérifier wide32() (Bus::write16/write32).
+    bool fastRamSpanWide(uint32_t addr, unsigned n) const {
         const uint32_t size = uint32_t(ttRam.size()) & fastMask_;
         const uint32_t off = addr - kTtRamBase;
         return off < size && n <= size - off;
