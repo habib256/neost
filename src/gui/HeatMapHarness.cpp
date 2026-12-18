@@ -486,7 +486,7 @@ void logState(App& A, HeatWindow& S, const std::string& tag) {
                  "insp=%d epoch=%llu frozen=%d pages=%zu maphover=%d wantkbd=%d stkeys=%ld stsc=$%02X acia=%u "
                  "hex=$%06X mark=$%06X/%u dbg=%s view=$%06X bp=%d bpcond=%d wp=%d wr=%d wrkind=%d captured=%d shown=%d "
                  "clip=%s docked=%d node=%08X wpos=%.0f,%.0f wsize=%.0fx%.0f viewsz=%.0fx%.0f attached=%d drawn=%d "
-                 "tbover=%d tbclip=%d layout=%s opt=%s dbgcentral=%d popup=%d hottab=%d stwin=%d\n",
+                 "tbover=%d tbclip=%d layout=%s opt=%s dbgcentral=%d popup=%d hottab=%d stwin=%d tiles=%zu shelves=%d\n",
                  tag.c_str(), int(ImGui::GetStyle().FontScaleMain * 100.0f + 0.5f), A.emuFrame, S.t.zoom, S.t.sx, S.t.sy, S.t.panX, S.t.panY, S.atFit ? 1 : 0,
                  cellText(S.sel).c_str(), cellText(S.hover).c_str(), mx, my, S.t.toCanvasX(mx), S.t.toCanvasY(my),
                  ccx, ccy, range.c_str(), S.nav.backSize(), S.nav.canForward() ? 1 : 0, S.mini.shown ? 1 : 0,
@@ -500,7 +500,7 @@ void logState(App& A, HeatWindow& S, const std::string& tag) {
                  S.dock.node, S.dock.x, S.dock.y, S.dock.w, S.dock.h, S.viewW, S.viewH,
                  S.session.attached() ? 1 : 0, S.drawnFrame == ImGui::GetFrameCount() ? 1 : 0, tbOver, tbClip,
                  g_layoutName.c_str(), optCode(S.opt).c_str(), dbgCentral(A), S.popupOpen ? 1 : 0, S.hotTab,
-                 A.stWindowHovered ? 1 : 0);
+                 A.stWindowHovered ? 1 : 0, S.layout.columns.size(), S.layout.shelves);
     if (A.showPaint) paintLogState(A, tag);   // éditeur de dessin ouvert : sa ligne aussi
 }
 

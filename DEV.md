@@ -654,9 +654,16 @@ exécution (l'instruction retirée, datée de sa première adresse ; les prélec
 sont pas des lectures), et **maître** (blitter, DMA disque, son DMA, transfert hôte par
 pointeur). **Régions** indexées physiquement : ST-RAM (`Bus::ram`, un miroir MMU allume
 la même cellule), TT-RAM ou Fast RAM du Falcon 68040, ROM TOS, cartouche et E/S
-(`$FF8000`, plus le port IDE du Falcon à `$F00000`). La vue place chaque bloc de
-1 Mio de ST-RAM dans sa propre colonne et conserve les adresses physiques après
-filtrage. Les espaces P/X/Y du DSP relèvent du DSP56001, hors du bus CPU suivi ici.
+(`$FF8000`, plus le port IDE du Falcon à `$F00000`). La vue range la mémoire en
+**grille de tuiles** (`hv::makeLayout`) : une tuile par bloc de 1 Mio de ST-RAM, une par
+bloc de TT-RAM (1 Mio, ou k Mio sur k lignes de large au-delà de 16 Mio : au plus 16
+tuiles), puis la tuile ROM / cartouche / E/S, dont la largeur de ligne propre approche la
+hauteur d'une tuile d'1 Mio. Les tuiles se suivent par adresse, de gauche à droite puis
+d'étagère en étagère dans le sens de l'axe ; le nombre d'étagères est celui qui donne la
+plus grande échelle isotrope dans la forme de la vue (rangées à nouveau quand la fenêtre
+change de forme, au cadrage complet seulement). Une bande d'en-tête par étagère reçoit les
+titres ; l'axe des adresses suit la tuile survolée, sinon sélectionnée, dont le cadre
+s'éclaircit. Les adresses physiques restent après filtrage des blocs. Les espaces P/X/Y du DSP relèvent du DSP56001, hors du bus CPU suivi ici.
 Une page de 4 Ko porte la date de chaque cellule par type et la date la plus récente de la page,
 ce qui laisse sauter les pages froides. **Horloge** : celle du faisceau
 (`Scheduler::liveNow`, cycles >> 9, environ une ligne) ; pas de décroissance stockée,

@@ -106,6 +106,11 @@ struct HeatWindow {
     hv::MemoryMap map;
     hv::Layout    layout;
     uint64_t      layoutSig = 0;
+    // Génération de la disposition (change aussi quand seul le rangement des tuiles
+    // suit la forme de la vue) : clé des images composées.
+    uint64_t      layoutGen = 0;
+    // Forme de vue et hauteur de ligne pour lesquelles la grille de tuiles a été rangée.
+    double        layoutAspect = 0, layoutViewH = 0, layoutLineH = 0;
     uint64_t      regionsSig = 0;    // tailles et bases seules (changement de machine)
     std::vector<hv::NamedRange> ranges;
     std::vector<HeatColumnCache> cols;

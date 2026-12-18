@@ -44,6 +44,16 @@ HeatWindow& state(App& A) {
 
 uint64_t mix(uint64_t h, uint64_t v) { return (h ^ v) * 0x100000001B3ull + 0x9E3779B97F4A7C15ull; }
 
+// Deux dispositions identiques (même rangement des tuiles) : rien à recadrer.
+bool sameLayout(const hv::Layout& a, const hv::Layout& b) {
+    if (a.columns.size() != b.columns.size() || a.width != b.width || a.height != b.height) return false;
+    for (std::size_t i = 0; i < a.columns.size(); ++i)
+        if (a.columns[i].x != b.columns[i].x || a.columns[i].y != b.columns[i].y
+            || a.columns[i].rowCells != b.columns[i].rowCells)
+            return false;
+    return true;
+}
+
 void syncOptionsFromApp(App& A, HeatWindow& S) {
     if (S.optParsed && A.heatOpts == S.optText) return;
     S.opt = hv::parseOptions(A.heatOpts);
@@ -1247,10 +1257,44 @@ void drawHeatMapWindow(App& A, Machine& m) {
     }
     uint64_t lsig = mix(rsig, uint64_t(S.opt.rowCells));
     lsig = mix(lsig, uint64_t(S.opt.bottomUp) | uint64_t(S.opt.showTtRam) << 1 | uint64_t(S.opt.showRom) << 2
-                     | uint64_t(S.opt.showCartIo) << 3 | uint64_t(S.opt.stRamBanks) << 4);
+                     | uint64_t(S.opt.showCartIo) << 3 | uint64_t(S.opt.stRamBanks) << 4
+                     | uint64_t(S.opt.fill) << 20);   // fill choisit aussi le rangement des tuiles
+    // La grille de tuiles suit la forme de la vue (trame précédente) : rangée à nouveau
+    // quand cette forme change, mais seulement au cadrage complet — une vue zoomée
+    // garde sa disposition jusqu'au prochain cadrage.
+    const double lineH = double(ImGui::GetTextLineHeight());
+    const double aspect = S.viewW > 0 && S.viewH > 0 ? S.viewW / S.viewH : hv::kDefaultAspect;
+    const bool reshape = S.atFit && S.layoutSig == lsig
+                      && (std::fabs(aspect / std::max(1e-9, S.layoutAspect) - 1.0) > 0.01
+                          || std::fabs(S.viewH - S.layoutViewH) > 2.0 || lineH != S.layoutLineH);
+    hv::Layout shaped;
+    if (lsig != S.layoutSig || reshape) {
+        // En-tête de chaque étagère : une ligne de texte et sa marge au cadrage.
+        auto build = [&](int shelves) {
+            const double frac = S.viewH > 0 ? (lineH + 8.0) * double(std::max(1, shelves)) / S.viewH : 0.0;
+            return hv::makeLayout(S.map, S.opt, aspect, frac);
+        };
+        shaped = build(1);
+        for (int pass = 0; pass < 3; ++pass) {
+            const hv::Layout next = build(shaped.shelves);
+            const bool same = next.shelves == shaped.shelves;
+            shaped = next;
+            if (same) break;
+        }
+        S.layoutAspect = aspect;
+        S.layoutViewH = S.viewH;
+        S.layoutLineH = lineH;
+    }
+    if (reshape && !sameLayout(shaped, S.layout)) {
+        S.layout = shaped;
+        ++S.layoutGen;
+        S.hover = S.ctx = hv::CellRef{};
+        if (S.sel.valid()) S.sel = hv::relocateCell(S.layout, S.sel);
+    }
     if (lsig != S.layoutSig) {
         const bool rowChange = S.layoutSig && S.layout.rowCells != hv::normalizeRowCells(S.opt.rowCells);
-        S.layout = hv::makeLayout(S.map, S.opt);
+        S.layout = shaped;
+        ++S.layoutGen;
         S.layoutSig = lsig;
         S.atFit = true;
         // La sélection change de colonne quand des colonnes apparaissent ou disparaissent.

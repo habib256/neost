@@ -466,81 +466,228 @@ void glowImage(const HeatCell* cells, int w, int h, std::vector<uint32_t>& out, 
 // =============================================================================
 //  Disposition
 // =============================================================================
-Layout makeLayout(const MemoryMap& map, const Options& o) {
+Layout makeLayout(const MemoryMap& map, const Options& o, double aspect, double headerFrac) {
     Layout l;
     l.rowCells = normalizeRowCells(o.rowCells);
     l.bottomUp = o.bottomUp;
+    if (!(aspect > 0) || !std::isfinite(aspect)) aspect = kDefaultAspect;
+    aspect = std::clamp(aspect, 0.05, 20.0);
+    // Sans en-tête (headerFrac ≤ 0) : disposition compacte, seul un intervalle sépare
+    // deux étagères ; une seule étagère = les tuiles bord à bord du canevas en hauteur.
+    const bool headers = headerFrac > 0 && std::isfinite(headerFrac);
+    headerFrac = headers ? std::clamp(headerFrac, 0.04, 0.35) : 0.06;
     const int W = l.rowCells;
     l.gutter = double(std::max(8, W / 8));
-    auto single = [&](Region r, uint32_t first, uint32_t bytes) {
+    // Hauteur d'une tuile pleine d'1 Mio : l'étalon des autres.
+    const uint32_t unitRows = rowsOf(cellsOf(kStRamBlockBytes), W);
+    std::vector<Column> tiles;
+    auto single = [&](Region r, uint32_t first, uint32_t bytes, int width) {
         Column c;
+        c.rowCells = width;
         c.seg[0].region = r;
         c.seg[0].firstCell = cellsOf(first);
         c.seg[0].cells = cellsOf(bytes);
-        c.seg[0].rows = rowsOf(c.seg[0].cells, W);
+        c.seg[0].rows = rowsOf(c.seg[0].cells, width);
         c.segs = 1;
         c.rows = c.seg[0].rows;
-        l.columns.push_back(c);
+        tiles.push_back(c);
     };
     const uint32_t ramBytes = map[Region::StRam].bytes;
     for (unsigned bank = 0; bank < 16 && bank * kStRamBlockBytes < ramBytes; ++bank) {
         if (!(o.stRamBanks & (1u << bank))) continue;
         const uint32_t first = bank * kStRamBlockBytes;
-        single(Region::StRam, first, std::min(kStRamBlockBytes, ramBytes - first));
+        single(Region::StRam, first, std::min(kStRamBlockBytes, ramBytes - first), W);
     }
-    if (o.showTtRam && map[Region::TtRam].bytes) single(Region::TtRam, 0, map[Region::TtRam].bytes);
+    // TT-RAM : des blocs de k Mio (k puissance de deux) larges de k lignes d'option,
+    // donc de la hauteur d'une tuile d'1 Mio ; au plus kMaxTtTiles tuiles.
+    const uint32_t ttBytes = map[Region::TtRam].bytes;
+    if (o.showTtRam && ttBytes) {
+        uint64_t k = 1;
+        while ((uint64_t(ttBytes) + k * kStRamBlockBytes - 1) / (k * kStRamBlockBytes) > kMaxTtTiles) k *= 2;
+        const uint64_t block = k * kStRamBlockBytes;
+        for (uint64_t first = 0; first < ttBytes; first += block)
+            single(Region::TtRam, uint32_t(first), uint32_t(std::min<uint64_t>(block, ttBytes - first)), int(k) * W);
+    }
+    // Tuile des périphériques : ses segments empilés, sa largeur de ligne (multiple de
+    // 16 cellules) choisie pour que sa hauteur approche celle d'une tuile d'1 Mio.
     Column peripherals;
-    auto append = [&](Region region, bool shown) {
-        if (!shown || !map[region].bytes) return;
-        Segment& segment = peripherals.seg[peripherals.segs];
-        segment.region = region;
-        segment.cells = cellsOf(map[region].bytes);
-        segment.rows = rowsOf(segment.cells, W);
-        if (peripherals.segs) {
-            // Les plages ne sont pas contiguës : laisser quelques lignes vides.
-            const uint32_t previousRows = peripherals.seg[peripherals.segs - 1].rows;
-            peripherals.rows += std::max<uint32_t>(2, (previousRows + segment.rows) / 16);
-        }
-        segment.row0 = peripherals.rows;
-        peripherals.rows += segment.rows;
-        ++peripherals.segs;
-    };
+    Region order[4];
+    int n = 0;
+    auto want = [&](Region region, bool shown) { if (shown && map[region].bytes) order[n++] = region; };
     // Le sens des lignes suit l'option, mais la ROM reste au-dessus du bloc Cart/IO.
-    if (!o.bottomUp) append(Region::Rom, o.showRom);
-    append(Region::Cart, o.showCartIo);
-    append(Region::Io, o.showCartIo);
-    append(Region::Ide, o.showCartIo);
-    if (o.bottomUp) append(Region::Rom, o.showRom);
-    if (peripherals.segs) l.columns.push_back(peripherals);
-    uint32_t tallest = 1;
-    for (std::size_t i = 0; i < l.columns.size(); ++i) {
-        l.columns[i].x = l.gutter + double(i) * (double(W) + l.gutter);
-        tallest = std::max(tallest, l.columns[i].rows);
+    if (!o.bottomUp) want(Region::Rom, o.showRom);
+    want(Region::Cart, o.showCartIo);
+    want(Region::Io, o.showCartIo);
+    want(Region::Ide, o.showCartIo);
+    if (o.bottomUp) want(Region::Rom, o.showRom);
+    auto stack = [&](int width) {
+        Column c;
+        c.rowCells = width;
+        for (int i = 0; i < n; ++i) {
+            Segment& segment = c.seg[c.segs];
+            segment.region = order[i];
+            segment.cells = cellsOf(map[order[i]].bytes);
+            segment.rows = rowsOf(segment.cells, width);
+            if (c.segs) {
+                // Les plages ne sont pas contiguës : laisser quelques lignes vides.
+                const uint32_t previousRows = c.seg[c.segs - 1].rows;
+                c.rows += std::max<uint32_t>(2, (previousRows + segment.rows) / 16);
+            }
+            segment.row0 = c.rows;
+            c.rows += segment.rows;
+            ++c.segs;
+        }
+        return c;
+    };
+    if (n) {
+        uint64_t cells = 0;
+        for (int i = 0; i < n; ++i) cells += cellsOf(map[order[i]].bytes);
+        int wp = int(std::max<uint64_t>(16, ((cells + unitRows - 1) / unitRows + 15) / 16 * 16));
+        peripherals = stack(wp);
+        while (peripherals.rows > unitRows && wp < (1 << 20)) peripherals = stack(wp += 16);
+        tiles.push_back(peripherals);
     }
-    // Une demi-gouttière à droite : la dernière colonne ne touche pas le bord.
-    l.width = double(l.columns.size()) * (double(W) + l.gutter) + l.gutter * 0.5;
-    if (l.columns.empty()) l.width = double(W);
-    l.height = double(tallest);
+
+    const double gx = l.gutter;
+    const double band = double(std::max<uint32_t>(2, uint32_t(std::lround(double(unitRows) * headerFrac / (1.0 - headerFrac)))));
+    l.gapY = headers ? band : 0.0;
+    // Sous l'étagère du bas (en-têtes) ; entre deux étagères (compact).
+    const double margin = headers ? std::max(2.0, std::round(band * 0.25)) : 0.0;
+    const double between = headers ? 0.0 : band;
+    if (tiles.empty()) {
+        l.width = double(W);
+        l.height = 1;
+        return l;
+    }
+    // Étagères : remplissage glouton sous une largeur intérieure T ; T parcourt la
+    // largeur de chaque suite de tuiles consécutives (largeurs mêlées : les tuiles de
+    // TT-RAM de 4 Mio à côté de celles d'1 Mio). Retenu, à égalité le moins d'étagères :
+    //  - sans fill, le rangement qui donne la plus grande échelle isotrope dans une vue
+    //    de rapport `aspect` ;
+    //  - avec fill (le canevas est étiré sur toute la vue), la plus grande part du
+    //    canevas couverte par les tuiles, pondérée par la racine de l'écart de forme
+    //    (min(r, 1/r), r = forme du canevas / forme de la vue) : peu de cases vides en
+    //    bout d'étagère, sans étirer les cellules à l'excès.
+    double tileArea = 0;
+    for (const Column& c : tiles) tileArea += double(c.rowCells) * double(c.rows);
+    std::vector<int> shelfOf(tiles.size()), best;
+    double bestScore = -1, bestW = 0, bestH = 0;
+    std::vector<double> widths;
+    for (std::size_t a = 0; a < tiles.size(); ++a) {
+        double run = 0;
+        for (std::size_t b = a; b < tiles.size(); ++b) {
+            run += (b > a ? gx : 0.0) + double(tiles[b].rowCells);
+            widths.push_back(run);
+        }
+    }
+    std::sort(widths.begin(), widths.end());
+    widths.erase(std::unique(widths.begin(), widths.end()), widths.end());
+    for (const double T : widths) {
+        int shelf = 0;
+        double run = -gx, widest = 0, height = 0;
+        uint32_t tallest = 0;
+        for (std::size_t i = 0; i < tiles.size(); ++i) {
+            const double tw = double(tiles[i].rowCells);
+            if (i && run + gx + tw > T + 0.5) {
+                widest = std::max(widest, run);
+                height += l.gapY + double(tallest) + between;
+                ++shelf;
+                run = -gx;
+                tallest = 0;
+            }
+            run += gx + tw;
+            tallest = std::max(tallest, tiles[i].rows);
+            shelfOf[i] = shelf;
+        }
+        widest = std::max(widest, run);
+        height += l.gapY + double(tallest) + margin;
+        const double cw = widest + gx * 1.5;
+        double score = std::min(aspect / cw, 1.0 / height);
+        if (o.fill) {
+            const double r = (cw / height) / aspect;
+            score = tileArea / (cw * height) * std::sqrt(std::min(r, 1.0 / r));
+        }
+        if (score >= bestScore * (1.0 - 1e-9)) {
+            bestScore = score;
+            best = shelfOf;
+            bestW = cw;
+            bestH = height;
+        }
+    }
+    l.shelves = best.back() + 1;
+    // Hauteur de chaque étagère, puis ordonnées : l'étagère 0 en bas si bottomUp.
+    std::vector<uint32_t> shelfRows(std::size_t(l.shelves), 0);
+    for (std::size_t i = 0; i < tiles.size(); ++i)
+        shelfRows[std::size_t(best[i])] = std::max(shelfRows[std::size_t(best[i])], tiles[i].rows);
+    std::vector<double> shelfTop(std::size_t(l.shelves), 0);
+    double y = 0;
+    for (int k = 0; k < l.shelves; ++k) {
+        const int s = l.bottomUp ? l.shelves - 1 - k : k;
+        y += k ? l.gapY + between : l.gapY;
+        shelfTop[std::size_t(s)] = y;
+        y += double(shelfRows[std::size_t(s)]);
+    }
+    // Avec fill, un canevas plus étroit que la vue est étiré en largeur, gouttières
+    // comprises : elles sont ramenées à 2 % de la largeur des tuiles de l'étagère la
+    // plus large (au plus la gouttière nominale), sans quoi un ST de 1 Mo montrerait un
+    // large couloir vide entre la RAM et la ROM.
+    double gxs = gx;
+    if (o.fill && bestW / bestH < aspect) {
+        double tilesW = 0, sum = 0;
+        for (std::size_t i = 0; i < tiles.size(); ++i) {
+            if (i && best[i] != best[i - 1]) { tilesW = std::max(tilesW, sum); sum = 0; }
+            sum += double(tiles[i].rowCells);
+        }
+        tilesW = std::max(tilesW, sum);
+        gxs = std::clamp(std::round(tilesW * 0.02), 4.0, gx);
+        double widest = 0, run = 0;
+        for (std::size_t i = 0; i < tiles.size(); ++i) {
+            if (i && best[i] != best[i - 1]) { widest = std::max(widest, run); run = 0; }
+            run += (run > 0 ? gxs : 0.0) + double(tiles[i].rowCells);
+        }
+        bestW = std::max(widest, run) + gxs * 1.5;
+    }
+    l.gutter = gxs;
+    double x = gxs;
+    for (std::size_t i = 0; i < tiles.size(); ++i) {
+        Column& c = tiles[i];
+        if (i && best[i] != best[i - 1]) x = gxs;
+        c.shelf = best[i];
+        c.x = x;
+        const double top = shelfTop[std::size_t(c.shelf)];
+        // Les tuiles d'une étagère partent toutes de son bord d'adresses basses.
+        c.y = l.bottomUp ? top + double(shelfRows[std::size_t(c.shelf)] - c.rows) : top;
+        x += double(c.rowCells) + gxs;
+    }
+    l.columns = std::move(tiles);
+    l.width = bestW;
+    l.height = bestH;
     return l;
 }
 
-double rowTop(const Layout& l, uint32_t row) {
-    return l.bottomUp ? l.height - 1.0 - double(row) : double(row);
+double rowTop(const Layout& l, const Column& c, uint32_t row) {
+    return l.bottomUp ? c.y + double(c.rows) - 1.0 - double(row) : c.y + double(row);
+}
+
+double rowEdge(const Layout& l, const Column& c, uint32_t row) {
+    return l.bottomUp ? c.y + double(c.rows) - double(row) : c.y + double(row);
 }
 
 CellRef hit(const Layout& l, double cx, double cy) {
     CellRef ref;
-    if (!(cy >= 0.0 && cy < l.height)) return ref;
+    if (!(cy >= 0.0 && cy < l.height) || !std::isfinite(cx)) return ref;
     const int64_t y = int64_t(std::floor(cy));
-    const int64_t row = l.bottomUp ? int64_t(l.height) - 1 - y : y;
     for (std::size_t i = 0; i < l.columns.size(); ++i) {
         const Column& c = l.columns[i];
         const double x = cx - c.x;
-        if (!(x >= 0.0 && x < double(l.rowCells))) continue;
+        if (!(x >= 0.0 && x < double(c.rowCells))) continue;
+        const int64_t top = int64_t(c.y);
+        if (y < top || y >= top + int64_t(c.rows)) continue;
+        const int64_t row = l.bottomUp ? top + int64_t(c.rows) - 1 - y : y - top;
         for (int s = 0; s < c.segs; ++s) {
             const Segment& g = c.seg[s];
             if (row < int64_t(g.row0) || row >= int64_t(g.row0) + int64_t(g.rows)) continue;
-            const uint64_t cell = uint64_t(row - int64_t(g.row0)) * uint64_t(l.rowCells)
+            const uint64_t cell = uint64_t(row - int64_t(g.row0)) * uint64_t(c.rowCells)
                                 + uint64_t(std::floor(x));
             if (cell >= g.cells) return ref;
             ref.column = int(i);
@@ -559,9 +706,9 @@ bool cellOrigin(const Layout& l, Region r, uint32_t cell, double& cx, double& cy
             const Segment& g = c.seg[s];
             if (g.region != r || !g.contains(cell)) continue;
             cell -= g.firstCell;
-            const uint32_t W = uint32_t(l.rowCells);
+            const uint32_t W = uint32_t(c.rowCells);
             cx = c.x + double(cell % W);
-            cy = rowTop(l, g.row0 + cell / W);
+            cy = rowTop(l, c, g.row0 + cell / W);
             return true;
         }
     return false;
@@ -723,8 +870,11 @@ Axis makeAxis(double e0, double e1, double pan, double scale, double view) {
 }
 
 namespace {
-double columnY0(const Layout& l, const Column& c) {
-    return l.bottomUp ? l.height - double(c.rows) : 0.0;
+double columnY0(const Layout&, const Column& c) { return c.y; }
+// Ligne du canevas → ligne de la colonne (peut sortir de [0, rows)).
+int64_t columnRow(const Layout& l, const Column& c, int64_t y) {
+    const int64_t top = int64_t(c.y);
+    return l.bottomUp ? top + int64_t(c.rows) - 1 - y : y - top;
 }
 }  // namespace
 
@@ -733,19 +883,18 @@ VisibleSpan visibleSpan(const Layout& l, const Transform& t, double w, double h,
     if (column < 0 || std::size_t(column) >= l.columns.size()) return v;
     const Column& c = l.columns[std::size_t(column)];
     const double y0 = columnY0(l, c);
-    const Axis ax = makeAxis(c.x, c.x + l.rowCells, t.panX, t.sx, w);
+    const Axis ax = makeAxis(c.x, c.x + c.rowCells, t.panX, t.sx, w);
     const Axis ay = makeAxis(y0, y0 + c.rows, t.panY, t.sy, h);
     if (!ax.count() || !ay.count()) return v;
     v.any = true;
     v.cell0 = uint32_t(ax.bounds.front() - int64_t(c.x));
     v.cell1 = uint32_t(ax.bounds.back() - int64_t(c.x));
-    const int64_t H = int64_t(l.height);
     if (l.bottomUp) {
-        v.row0 = uint32_t(H - ay.bounds.back());
-        v.row1 = uint32_t(H - ay.bounds.front());
+        v.row0 = uint32_t(columnRow(l, c, ay.bounds.back() - 1));
+        v.row1 = uint32_t(columnRow(l, c, ay.bounds.front()) + 1);
     } else {
-        v.row0 = uint32_t(ay.bounds.front());
-        v.row1 = uint32_t(ay.bounds.back());
+        v.row0 = uint32_t(columnRow(l, c, ay.bounds.front()));
+        v.row1 = uint32_t(columnRow(l, c, ay.bounds.back()));
     }
     return v;
 }
@@ -771,7 +920,7 @@ void composeColumn(const ComposeParams& p, int column, ColumnImage& out, Compose
     const Layout& L = *p.layout;
     const Column& col = L.columns[std::size_t(column)];
     const Transform& t = p.t;
-    const int64_t W = L.rowCells;
+    const int64_t W = col.rowCells;
     const int64_t colX = int64_t(col.x);
     const double ey0 = columnY0(L, col);
     const Axis ax = makeAxis(col.x, col.x + double(W), t.panX, t.sx, p.viewW);
@@ -791,10 +940,9 @@ void composeColumn(const ComposeParams& p, int column, ColumnImage& out, Compose
     out.y0 = ay.s0; out.y1 = ay.s1;
     if (!partial) out.cells.assign(texels, HeatCell{});
 
-    const int64_t Hc = int64_t(L.height);
     // Ligne du canevas → (segment, ligne dans le segment) ; nullptr = intervalle.
     auto segmentOf = [&](int64_t y, uint32_t& rowIn) -> const Segment* {
-        const int64_t row = L.bottomUp ? Hc - 1 - y : y;
+        const int64_t row = columnRow(L, col, y);
         if (row < 0) return nullptr;
         for (int s = 0; s < col.segs; ++s) {
             const Segment& g = col.seg[s];
@@ -880,8 +1028,9 @@ void composeColumn(const ComposeParams& p, int column, ColumnImage& out, Compose
         };
         auto readsChanged = [&](int64_t ylo, int64_t yhi) {     // lignes du canevas [ylo, yhi)
             if (yhi <= ylo) return false;
-            const int64_t r0 = L.bottomUp ? Hc - yhi : ylo;      // lignes de colonne [r0, r1)
-            const int64_t r1 = L.bottomUp ? Hc - ylo : yhi;
+            // Lignes de colonne [r0, r1).
+            const int64_t r0 = L.bottomUp ? columnRow(L, col, yhi - 1) : columnRow(L, col, ylo);
+            const int64_t r1 = L.bottomUp ? columnRow(L, col, ylo) + 1 : columnRow(L, col, yhi);
             for (int s = 0; s < col.segs; ++s) {
                 const Segment& g = col.seg[s];
                 const int64_t a = std::max<int64_t>(r0, g.row0), b = std::min<int64_t>(r1, int64_t(g.row0) + g.rows);
@@ -1486,8 +1635,10 @@ int64_t wheelRows(float delta, float& rest) {
 
 CellRef stepCell(const Layout& l, CellRef c, int dx, int dy) {
     if (!c.valid()) return c;
+    if (c.column < 0 || c.column >= int(l.columns.size())) return c;
     const int64_t rows = l.bottomUp ? -int64_t(dy) : int64_t(dy);
-    const int64_t n = int64_t(c.cell) + int64_t(dx) + rows * int64_t(l.rowCells);
+    const int64_t width = l.columns[std::size_t(c.column)].rowCells;
+    const int64_t n = int64_t(c.cell) + int64_t(dx) + rows * width;
     if (n < 0 || n > UINT32_MAX) return c;
     CellRef next = relocateCell(l, {c.column, c.region, uint32_t(n)});
     if (next.valid()) return next;
@@ -1499,15 +1650,11 @@ CellRef stepCell(const Layout& l, CellRef c, int dx, int dy) {
         // La dernière ligne peut être incomplète. Le mouvement vertical y garde
         // la cellule la plus proche quand la colonne demandée n'existe pas.
         const int64_t last = int64_t(seg.firstCell) + seg.cells - 1;
-        if (n > last && n - seg.firstCell < int64_t(seg.rows) * l.rowCells)
+        if (n > last && n - seg.firstCell < int64_t(seg.rows) * width)
             return {c.column, c.region, uint32_t(last)};
         break;
     }
     return c;
-}
-
-double rowEdge(const Layout& l, uint32_t row) {
-    return l.bottomUp ? l.height - double(row) : double(row);
 }
 
 std::vector<CanvasPoint> segmentOutline(const Layout& l, const Column& col, const Segment& seg,
@@ -1516,10 +1663,10 @@ std::vector<CanvasPoint> segmentOutline(const Layout& l, const Column& col, cons
     if (!seg.cells || lo > hi || hi < seg.firstCell || lo >= seg.firstCell + seg.cells) return pts;
     lo = std::max(lo, seg.firstCell) - seg.firstCell;
     hi = std::min(hi - seg.firstCell, seg.cells - 1);
-    const uint32_t W = uint32_t(l.rowCells);
+    const uint32_t W = uint32_t(col.rowCells);
     const uint32_t rowA = lo / W, colA = lo % W, rowB = hi / W, colB = hi % W + 1;
     auto at = [&](uint32_t u, uint32_t v) {
-        const CanvasPoint p{col.x + double(u), rowEdge(l, seg.row0 + v)};
+        const CanvasPoint p{col.x + double(u), rowEdge(l, col, seg.row0 + v)};
         if (pts.empty() || pts.back().x != p.x || pts.back().y != p.y) pts.push_back(p);
     };
     if (rowA == rowB) {
@@ -1559,11 +1706,11 @@ std::vector<CanvasPoint> rangeOutline(const Layout& l, Region r, uint32_t lo, ui
 
 std::vector<PageSpan> visiblePages(const Layout& l, const Transform& t, double w, double h) {
     std::vector<PageSpan> v;
-    const uint64_t W = uint64_t(l.rowCells);
     for (std::size_t ci = 0; ci < l.columns.size(); ++ci) {
         const VisibleSpan span = visibleSpan(l, t, w, h, int(ci));
         if (!span.any) continue;
         const Column& c = l.columns[ci];
+        const uint64_t W = uint64_t(c.rowCells);
         for (int s = 0; s < c.segs; ++s) {
             const Segment& g = c.seg[s];
             const uint32_t a = std::max(span.row0, g.row0), b = std::min(span.row1, g.row0 + g.rows);
@@ -1876,7 +2023,7 @@ std::vector<AxisLabel> axisLabels(const Layout& l, const Transform& t, double w,
         a.seg = seg;
         a.row = row;
         a.focus = focus;
-        const double ya = t.toScreenY(rowEdge(l, row)), yb = t.toScreenY(rowEdge(l, row + 1));
+        const double ya = t.toScreenY(rowEdge(l, col, row)), yb = t.toScreenY(rowEdge(l, col, row + 1));
         const bool tall = std::fabs(yb - ya) >= lineH;
         a.tick = tall ? (ya + yb) * 0.5 : ya;
         if (atEdge) a.tick = std::clamp(a.tick, 0.0, h);
