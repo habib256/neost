@@ -198,6 +198,9 @@ static int parseCommandLine(Workstation& ws, App& A, int argc, char** argv,
                 "                        e.g. neost --load-state a.state --load 30000:fx.bin\n"
                 "                             --break 30000 --stop\n"
                 "  --run-frames N        quit after N frames (hidden with --no-config or --heat-at)\n"
+                "  --arch-hash-every N   print the neost-headless arch-hash line every N frames\n"
+                "                        (host date clocks frozen, as in neost-headless)\n"
+                "  --fast-boot 0|1       Workstation: fast boot to the desktop off or on\n"
                 "  --printer-fx80        plug the Epson FX-80 printer and open its window; printed\n"
                 "                        sheets are saved as PNG in the printouts folder\n"
                 "  --printer-model M     same, with another Epson: fx80, rx80, jx80, lx800, ex800,\n"
@@ -298,6 +301,8 @@ static int parseCommandLine(Workstation& ws, App& A, int argc, char** argv,
         }
         else if (a == "--stop") A.dbgCli.stop = true;
         else if (a == "--run-frames" && i + 1 < argc) { A.runFrames = std::atol(argv[++i]); A.harnessRun = true; }
+        else if (a == "--arch-hash-every" && i + 1 < argc) A.archHashEvery = std::max(0L, std::atol(argv[++i]));
+        else if (a == "--fast-boot" && i + 1 < argc) A.fastBootOverride = std::string(argv[++i]) != "0" ? 1 : 0;
         //   --no-config : un banc ne doit pas dépendre du neost.cfg de la machine. Le boot
         //   GUI du palier fast montait le dossier GEMDOS de l'utilisateur (C: tiré de son
         //   neost.cfg), après avoir déjà pris un jour sa disquette A (2026-09-23).
@@ -909,6 +914,7 @@ int appInit(App& A, int argc, char** argv) {
     A.machine = std::make_unique<Machine>(parseRamBytes(cfg.mem), Cpu68k::parseCore(cfg.cpu),
                                           machType0);   // RAM + cœur + modèle (cfg, ajusté au TOS)
     Machine& machine = *A.machine;
+    if (A.archHashEvery > 0) machine.freezeHostClocks();   // empreintes comparables d'une session à l'autre
     // Wakestate du ST (wakestate= de neost.cfg, NEOST_WS prioritaire) : gardé par le Shifter à
     // travers resets et reconfigurations ; App::applyConfig le repose à chaque redémarrage à froid.
     machine.shifter.setWakeState(neost::appconfig::effectiveWakeState(cfg, glue::envWakeState()));
@@ -1180,6 +1186,7 @@ int appInit(App& A, int argc, char** argv) {
     A.joyDeadzone = cfg.joydeadzone;    // zone morte des sticks (mémorisée)
     joymapParse(A, cfg.joymap);            // affectation manettes→ports (par GUID)
     glfwSetKeyCallback(window, onKey);
+    glfwSetWindowCloseCallback(window, onWindowClose);   // Workstation en marche : question avant de fermer
     glfwSetMouseButtonCallback(window, onMouseButton);
     // Glisser-déposer : le seul chemin vers un support qui ne vit PAS dans les dossiers
     // du dépôt, faute de sélecteur de fichiers natif (aucune dépendance à ajouter pour
@@ -1342,6 +1349,7 @@ int appInit(App& A, int argc, char** argv) {
     }
 
     applyDebugLaunch(A);
+    A.workstationBootBegin();     // --workstation DIR : suivi du démarrage (rien sans profil)
 
     return -1;                    // rien à signaler : la boucle peut commencer
 }
