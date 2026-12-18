@@ -65,6 +65,24 @@ cp "$SRC/data/compdisks/CompDisks.json" "$SRC/data/compdisks/SuperGAU.json" \
    "$SRC/data/compdisks/STFormat.json" "$SRC/data/compdisks/Fingerprints.tsv" \
    "$SRC/data/compdisks/LICENSE" "$SRC/data/compdisks/README.md" "$DEST/data/compdisks/"
 
+# Disque de départ de NeoST Workstation (Ocean et Graphite, ~2 Mo) : le menu des modèles
+# l'installe dans le dossier de données de l'utilisateur, sans terminal. Fabriqué par
+# tools/build_workstation_starter.py dans build/workstation (job workstation-disk de la CI) ;
+# libre (FreeMiNT, XaAES, TeraDesk, fVDI), sources publiées avec la version. Absent d'un
+# build local, il manque au paquet : le menu propose alors « Open existing... ».
+STARTER="${NEOST_WORKSTATION_STARTER:-$SRC/build/workstation}"
+if [ -s "$STARTER/starter.lzma" ] && [ -s "$STARTER/starter.ini" ]; then
+    mkdir -p "$DEST/workstation"
+    cp "$STARTER/starter.lzma" "$STARTER/starter.ini" "$SRC/packaging/workstation/SOURCES.txt" "$DEST/workstation/"
+    STARTER_TXT=" + disque Workstation"
+elif [ "${NEOST_REQUIRE_WORKSTATION:-0}" = "1" ]; then
+    echo "ERREUR : disque de départ Workstation absent de $STARTER" >&2
+    exit 1
+else
+    echo "NOTE : pas de disque de départ Workstation dans $STARTER (python3 tools/build_workstation_starter.py)" >&2
+    STARTER_TXT=""
+fi
+
 # Polices de l'interface (resolveData cherche exeDir/../fonts) : DejaVu Sans et
 # Font Awesome Free, toutes deux librement redistribuables. SANS elles, le GUI
 # se replie EN SILENCE sur la police bitmap d'ImGui et TOUS les pictogrammes
@@ -106,7 +124,7 @@ for lic in GPL-3.0.txt GPL-2.0.txt THIRD-PARTY.txt; do
 done
 DEMOS_TXT="${DEMO_DISKS[*]}"
 if [ "$NO_ATARI" = "1" ]; then
-    echo "OK : données paquet copiées dans $DEST (EmuTOS SEUL + drivesound + banque GM + diskA.st + démos [$DEMOS_TXT] + cubase_lite.st + sting_ethernec.st + licences)"
+    echo "OK : données paquet copiées dans $DEST (EmuTOS SEUL + drivesound + banque GM + diskA.st + démos [$DEMOS_TXT] + cubase_lite.st + sting_ethernec.st + licences$STARTER_TXT)"
 else
-    echo "OK : données paquet copiées dans $DEST (EmuTOS + tos102uk + tos162uk + drivesound + banque GM + diskA.st + démos [$DEMOS_TXT] + cubase_lite.st + sting_ethernec.st + licences)"
+    echo "OK : données paquet copiées dans $DEST (EmuTOS + tos102uk + tos162uk + drivesound + banque GM + diskA.st + démos [$DEMOS_TXT] + cubase_lite.st + sting_ethernec.st + licences$STARTER_TXT)"
 fi

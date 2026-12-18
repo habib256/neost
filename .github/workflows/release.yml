@@ -101,6 +101,51 @@ jobs:
               echo "neost_version=dev-${SHA::7}" >> "$GITHUB_OUTPUT"
           fi
 
+  # ------------------------------------------- disque de départ Workstation --
+  # Ocean et Graphite dans un seul flux LZMA (~2 Mo), installés par le menu des modèles
+  # dans le dossier de données de l'utilisateur. Fabriqué UNE fois ici (mtools), à partir
+  # des archives épinglées par SHA-256 (tools/workstation_media.py), puis repris par les six
+  # paquets de bureau. Les sources des programmes invités partent avec la release.
+  workstation-disk:
+    needs: version
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Installer mtools
+        run: sudo apt-get update && sudo apt-get install -y mtools
+
+      - name: Fabriquer le disque de départ
+        run: python3 tools/build_workstation_starter.py --out build/workstation
+
+      - name: Réunir les sources des programmes invités
+        env:
+          NEOST_VERSION: ${{ needs.version.outputs.neost_version }}
+        run: |
+          set -euo pipefail
+          SRCDIR="NeoST-$NEOST_VERSION-workstation-sources"
+          mkdir -p "$SRCDIR" dist
+          cp packaging/workstation/SOURCES.txt packaging/web/fvdi-full-height.patch "$SRCDIR/"
+          curl -fsSL --retry 3 https://codeload.github.com/freemint/freemint/tar.gz/816d5f704ba94bbfbeebcb526a99eb7b9593c9a1 -o "$SRCDIR/freemint.tar.gz"
+          curl -fsSL --retry 3 https://codeload.github.com/freemint/teradesk/tar.gz/8035b6e157bd34cb2bd72a26473990c7711501de -o "$SRCDIR/teradesk.tar.gz"
+          curl -fsSL --retry 3 https://codeload.github.com/freemint/fvdi/tar.gz/57454496eceb4e4b3e093333d22e8ac4d24ff451 -o "$SRCDIR/fvdi.tar.gz"
+          for source in "$SRCDIR"/*.tar.gz; do tar -tzf "$source" >/dev/null; done
+          zip -q -r "dist/$SRCDIR.zip" "$SRCDIR"
+          ls -l build/workstation "dist/$SRCDIR.zip"
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: NeoST-workstation-starter
+          path: build/workstation/starter.*
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: NeoST-workstation-sources
+          path: dist/*-workstation-sources.zip
+          if-no-files-found: error
+
   # -------------------------------------------- Linux x86_64 (image bionic) --
   # Bâti DANS l'image gelée neost-bionic-builder (glibc 2.27 → tourne de
   # Mint 19.x à aujourd'hui), dérivée du pom1-bionic-builder — même squelette,
@@ -109,7 +154,7 @@ jobs:
   # image ». `docker run` et non `container:` — les actions node exigent une
   # glibc >= 2.28 et ne tournent pas dans bionic.
   linux-bionic:
-    needs: version
+    needs: [version, workstation-disk]
     runs-on: ubuntu-latest
     timeout-minutes: 90    # PGO : deux compilations + entraînement
     permissions:
@@ -124,6 +169,12 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: recursive
+
+      - name: Reprendre le disque de départ Workstation
+        uses: actions/download-artifact@v5
+        with:
+          name: NeoST-workstation-starter
+          path: build/workstation
 
       - name: Log in to GHCR (tirer l'image builder)
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
@@ -236,6 +287,10 @@ jobs:
           for f in DejaVuSans.ttf fa-solid-900.ttf; do
             test -s "squashfs-root/usr/fonts/$f" || { echo "ERREUR : police absente du paquet : $f"; exit 1; }
           done
+          # Disque de départ Workstation : le menu des modèles l'installe sans terminal.
+          for f in starter.lzma starter.ini SOURCES.txt; do
+            test -s "squashfs-root/usr/workstation/$f" || { echo "ERREUR : workstation/$f absent du paquet"; exit 1; }
+          done
           echo "OK : AppImage x86_64 valide (ET_EXEC, glibc <= 2.27)"
 
       # Smoke du PAQUET, pas du binaire seul : version annoncée, boot EmuTOS,
@@ -259,13 +314,19 @@ jobs:
   # Les paquets Raspberry (jobs `raspberry` générique et `pi400` -mcpu) couvrent
   # Pi OS avec leur plancher 2.36.
   linux-arm64:
-    needs: version
+    needs: [version, workstation-disk]
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 90    # PGO : deux compilations + entraînement
     steps:
       - uses: actions/checkout@v5
         with:
           submodules: recursive
+
+      - name: Reprendre le disque de départ Workstation
+        uses: actions/download-artifact@v5
+        with:
+          name: NeoST-workstation-starter
+          path: build/workstation
 
       - name: Installer les dépendances (GLFW dynamique, embarqué ensuite par linuxdeploy)
         run: |
@@ -364,6 +425,10 @@ jobs:
           for f in DejaVuSans.ttf fa-solid-900.ttf; do
             test -s "squashfs-root/usr/fonts/$f" || { echo "ERREUR : police absente du paquet : $f"; exit 1; }
           done
+          # Disque de départ Workstation : le menu des modèles l'installe sans terminal.
+          for f in starter.lzma starter.ini SOURCES.txt; do
+            test -s "squashfs-root/usr/workstation/$f" || { echo "ERREUR : workstation/$f absent du paquet"; exit 1; }
+          done
           echo "OK : AppImage aarch64 générique valide (ET_EXEC)"
 
       # Smoke du PAQUET (cf. tools/smoke_package.sh) : version, boot EmuTOS,
@@ -387,13 +452,19 @@ jobs:
   # gelé en GHCR (contrairement au bionic POM1) : bookworm est une Debian
   # courante aux miroirs sains.
   raspberry:
-    needs: version
+    needs: [version, workstation-disk]
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
           submodules: recursive
+
+      - name: Reprendre le disque de départ Workstation
+        uses: actions/download-artifact@v5
+        with:
+          name: NeoST-workstation-starter
+          path: build/workstation
 
       - name: Build + AppImage dans un conteneur bookworm arm64
         env:
@@ -470,6 +541,10 @@ jobs:
           for f in DejaVuSans.ttf fa-solid-900.ttf; do
             test -s "squashfs-root/usr/fonts/$f" || { echo "ERREUR : police absente du paquet : $f"; exit 1; }
           done
+          # Disque de départ Workstation : le menu des modèles l'installe sans terminal.
+          for f in starter.lzma starter.ini SOURCES.txt; do
+            test -s "squashfs-root/usr/workstation/$f" || { echo "ERREUR : workstation/$f absent du paquet"; exit 1; }
+          done
           echo "OK : AppImage Raspberry Pi valide (glibc <= 2.36)"
 
       # Smoke du PAQUET (cf. tools/smoke_package.sh) : version, boot EmuTOS,
@@ -496,13 +571,19 @@ jobs:
   # éprouvé par pi-borne.yml — d'où le PGO + LTO et les 90 minutes (deux
   # compilations complètes + le parcours d'entraînement). Cf. docs/PERFORMANCE.md § 5.
   pi400:
-    needs: version
+    needs: [version, workstation-disk]
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
         with:
           submodules: recursive
+
+      - name: Reprendre le disque de départ Workstation
+        uses: actions/download-artifact@v5
+        with:
+          name: NeoST-workstation-starter
+          path: build/workstation
 
       - name: Build -mcpu=cortex-a72 dans un conteneur bookworm arm64
         env:
@@ -570,6 +651,10 @@ jobs:
           for f in DejaVuSans.ttf fa-solid-900.ttf; do
             test -s "squashfs-root/usr/fonts/$f" || { echo "ERREUR : police absente du paquet : $f"; exit 1; }
           done
+          # Disque de départ Workstation : le menu des modèles l'installe sans terminal.
+          for f in starter.lzma starter.ini SOURCES.txt; do
+            test -s "squashfs-root/usr/workstation/$f" || { echo "ERREUR : workstation/$f absent du paquet"; exit 1; }
+          done
           echo "OK : AppImage Pi 4 / Pi 400 valide (-mcpu=cortex-a72, glibc <= 2.36)"
 
       # Smoke du PAQUET (cf. tools/smoke_package.sh) : version, boot EmuTOS,
@@ -592,13 +677,19 @@ jobs:
   # UN .dmg Universal 2 (arm64 + x86_64) — natif sur Apple Silicon ET Intel,
   # aucun Rosetta. Le runner arm64 cross-compile la tranche x86_64 nativement.
   macos:
-    needs: version
+    needs: [version, workstation-disk]
     runs-on: macos-15          # Apple Silicon natif
     timeout-minutes: 90    # PGO : deux compilations + entraînement
     steps:
       - uses: actions/checkout@v5
         with:
           submodules: recursive
+
+      - name: Reprendre le disque de départ Workstation
+        uses: actions/download-artifact@v5
+        with:
+          name: NeoST-workstation-starter
+          path: build/workstation
 
       - name: Empaqueter .app + .dmg Universal 2 (GLFW statique depuis les sources)
         env:
@@ -661,6 +752,10 @@ jobs:
           for m in $MINOS; do
             test "$(printf '%s\n11.0\n' "$m" | sort -V | tail -1)" = "11.0" \
               || { echo "ERREUR : le paquet exige macOS $m > 11.0"; exit 1; }
+          done
+          # Disque de départ Workstation : le menu des modèles l'installe sans terminal.
+          for f in starter.lzma starter.ini SOURCES.txt; do
+            test -s "dist/NeoST.app/Contents/workstation/$f" || { echo "ERREUR : workstation/$f absent du paquet"; exit 1; }
           done
           echo "OK : .app Universal 2 autonome"
 
@@ -854,7 +949,7 @@ jobs:
   # contrôle symbolique. Tout est lié en STATIQUE — cf. packaging/windows/
   # build_mingw.sh, qui refuse le paquet s'il importe une DLL non système.
   windows:
-    needs: version
+    needs: [version, workstation-disk]
     runs-on: windows-latest
     timeout-minutes: 90    # PGO : deux compilations + entraînement
     defaults:
@@ -864,6 +959,12 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: recursive
+
+      - name: Reprendre le disque de départ Workstation
+        uses: actions/download-artifact@v5
+        with:
+          name: NeoST-workstation-starter
+          path: build/workstation
 
       - uses: msys2/setup-msys2@v2
         with:
@@ -932,6 +1033,10 @@ jobs:
           test -z "$STRAYD" || { echo "ERREUR : disquette non libre embarquée : $STRAYD"; exit 1; }
           for f in DejaVuSans.ttf fa-solid-900.ttf; do
             test -s "${ROOT}fonts/$f" || { echo "ERREUR : police absente du paquet : $f"; exit 1; }
+          done
+          # Disque de départ Workstation : le menu des modèles l'installe sans terminal.
+          for f in starter.lzma starter.ini SOURCES.txt; do
+            test -s "${ROOT%/}/workstation/$f" || { echo "ERREUR : workstation/$f absent du paquet"; exit 1; }
           done
           echo "OK : zip Windows valide (statique, contenu libre)"
 
@@ -1248,7 +1353,7 @@ jobs:
     uses: ./.github/workflows/tests.yml
 
   publish:
-    needs: [tests, linux-bionic, linux-arm64, raspberry, pi400, macos, wasm, windows, android]
+    needs: [tests, workstation-disk, linux-bionic, linux-arm64, raspberry, pi400, macos, wasm, windows, android]
     runs-on: ubuntu-latest
     if: github.ref_type == 'tag'
     permissions:
@@ -1275,7 +1380,8 @@ jobs:
                -exec cp -v {} staging/ \;
           cd staging
           COUNT=$(ls | wc -l)
-          test "$COUNT" -eq 8 || { echo "ERREUR : $COUNT paquet(s) au lieu de 8"; exit 1; }
+          # 8 paquets + les sources des programmes du disque Workstation.
+          test "$COUNT" -eq 9 || { echo "ERREUR : $COUNT fichier(s) au lieu de 9"; exit 1; }
           sha256sum -- * > SHA256SUMS.txt
           cat SHA256SUMS.txt
           if gh release view "$TAG" >/dev/null 2>&1; then

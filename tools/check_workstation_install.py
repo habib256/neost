@@ -6,7 +6,8 @@ build/workstation) et un dossier de configuration vide (XDG_CONFIG_HOME, APPDATA
 util/ConfigPath place alors neost.cfg et les bureaux dans ce dossier, comme pour un paquet installé.
 
   1. « 1440x900 ocean » dans la palette : le profil s'installe dans <config>/neost/workstations/Ocean
-     et démarre jusqu'au bureau FreeMiNT, avec NatFeats, presse-papiers, Ethernet et Shared sur P:.
+     et démarre jusqu'au bureau FreeMiNT, avec NatFeats, presse-papiers, Ethernet, Shared sur P: et,
+     sans ROM Roland dans le paquet, le synthé General MIDI intégré.
   2. Une sonde (programme TOS de ce banc, jamais livré) est ajoutée au disque installé : sous
      FreeMiNT, elle crée C:\\PERSIST.TXT et envoie un datagramme par eth0. NeoST se ferme.
   3. La sonde retirée, NeoST relancé ouvre le même profil sans le réinstaller : C:\\PERSIST.TXT
@@ -90,7 +91,7 @@ def fake_package(base, gui, starter):
     (contents / "MacOS").mkdir(parents=True)
     exe = contents / "MacOS" / gui.name
     shutil.copy2(gui, exe)
-    shutil.copytree(ROOT / "roms", contents / "roms", ignore=shutil.ignore_patterns("*.img", "gm", "mt32"))
+    shutil.copytree(ROOT / "roms", contents / "roms", ignore=shutil.ignore_patterns("*.img", "mt32"))
     for rom in (ROOT / "roms").glob("etos*.img"):
         shutil.copy2(rom, contents / "roms" / rom.name)
     if (ROOT / "fonts").is_dir():
@@ -152,7 +153,7 @@ def check(args, work):
                  frames, work / "first.ppm")
     require(log, "[workstation] ws-ocean: installing into", "[workstation] ws-ocean installed in",
             "[workstation] ws-ocean started in the current window",
-            "services: NatFeats, clipboard, Ethernet (NAT), HostFS P: (read/write)")
+            "services: NatFeats, clipboard, Ethernet (NAT), HostFS P: (read/write), MIDI (built-in GM synth)")
     for name in ("workstation.img", "etos512us.img", "workstation.ini", "README.txt"):
         if not (profile / name).is_file():
             raise ValueError(f"{profile / name} was not installed")
