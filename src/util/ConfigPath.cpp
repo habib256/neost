@@ -86,13 +86,18 @@ std::string resolve(const std::string& exeDir, const Probe& p, hostpath::Style s
                        // l'écriture échouera EN LE DISANT plutôt qu'en silence
 }
 
+// Dossier du fichier, sans son nom (les deux séparateurs sont acceptés sous Windows).
+static std::string dirOf(const std::string& cfgFile) {
+    const std::size_t slash = cfgFile.find_last_of("/\\");
+    return (slash == std::string::npos) ? std::string(".") : cfgFile.substr(0, slash);
+}
+
 std::string profilesDirFor(const std::string& cfgFile, hostpath::Style style) {
-    const std::string sep(1, style == hostpath::Style::Windows ? '\\' : hostpath::SEP);
-    std::string dir = cfgFile;
-    // Retire le nom de fichier (les deux séparateurs sont acceptés sous Windows).
-    const std::size_t slash = dir.find_last_of("/\\");
-    dir = (slash == std::string::npos) ? std::string(".") : dir.substr(0, slash);
-    return hostpath::join(dir, "profiles", style);
+    return hostpath::join(dirOf(cfgFile), "profiles", style);
+}
+
+std::string workstationsDirFor(const std::string& cfgFile, hostpath::Style style) {
+    return hostpath::join(dirOf(cfgFile), "workstations", style);
 }
 
 }  // namespace neost::cfgpath

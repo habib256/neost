@@ -59,4 +59,9 @@ std::string resolve(const std::string& exeDir, const Probe& p,
 // déplacent ensemble, sinon on installe des profils que la config ne retrouve pas.
 std::string profilesDirFor(const std::string& cfgFile, hostpath::Style style = hostpath::kNative);
 
+// Dossier des bureaux NeoST Workstation installés depuis le paquet : à côté du neost.cfg
+// retenu, comme les profils. Dans l'arbre de développement, c'est workstations/ à la
+// racine — l'emplacement que tools/workstation.py remplit déjà.
+std::string workstationsDirFor(const std::string& cfgFile, hostpath::Style style = hostpath::kNative);
+
 }  // namespace neost::cfgpath

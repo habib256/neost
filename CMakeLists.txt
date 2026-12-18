@@ -194,6 +194,7 @@ add_library(neost_core STATIC
     src/audio/DriveSoundMix.cpp  # bruits du lecteur en PCM (frontends à un seul flux)
     src/util/Log.cpp          # puits des journaux du cœur (stderr, ou libretro)
     src/util/ConfigPath.cpp   # A36 : où vit neost.cfg (règle testable)
+    src/util/WorkstationStarter.cpp  # Workstation installée depuis le disque de départ du paquet
     src/util/RomProbe.cpp     # TOS ou disquette ? (argument positionnel du GUI, testable)
     src/gui/AppConfig.cpp)
 

@@ -16,6 +16,7 @@
 #include "gui/MachineSummary.hpp"
 
 #include <algorithm>
+#include <cctype>
 #include <cstring>
 #include <cstdio>
 #include <filesystem>
@@ -42,6 +43,9 @@
 #include "util/HostPath.hpp"   // chemins hôte : UNE définition d'« absolu »
 #include "util/RomProbe.hpp"   // en-tête TOS (glisser-déposer, argument positionnel)
 #include "util/ArchiveDisks.hpp"   // disquettes d'archive extraites une fois
+#include "util/ConfigPath.hpp"     // dossier des bureaux Workstation de l'utilisateur
+#include "util/WorkstationStarter.hpp"
+#include "gui/FileDialog.hpp"
 #include "net/NatBackend.hpp"
 #include "net/MidiRing.hpp"    // déclarations seules sans NEOST_WITH_NET (unique_ptr complet)
 #ifdef NEOST_WITH_NET
@@ -933,6 +937,30 @@ const char* workstationManifestPreset(const std::string& theme, const std::strin
     return "";
 }
 
+// Un dossier de profil complet, dont le manifeste annonce ce modèle du menu.
+static bool workstationProfileMatches(const fs::path& path, const char* id) {
+    std::error_code ec;
+    const auto regular = [&](const char* name) { return fs::is_regular_file(fs::symlink_status(path / name, ec)); };
+    std::string theme, resolution;
+    return regular("etos512us.img") && regular("workstation.img") &&
+           readWorkstationManifest((path / "workstation.ini").u8string(), theme, resolution) &&
+           std::strcmp(workstationManifestPreset(theme, resolution), id) == 0;
+}
+
+// « Ocean » → « ocean » : nom du thème dans starter.ini et workstation.ini.
+static std::string workstationTheme(const neost::MachinePreset& preset) {
+    std::string theme = preset.workstationDir;
+    for (char& c : theme) c = char(std::tolower(static_cast<unsigned char>(c)));
+    return theme;
+}
+
+std::string App::workstationStarterDir() const {
+    std::error_code ec;
+    const fs::path index = fs::u8path(resolveData("workstation/starter.ini", exeDir));
+    if (!fs::is_regular_file(index, ec)) return {};
+    return fs::absolute(index, ec).parent_path().u8string();
+}
+
 void App::openWorkstationPreset(const neost::MachinePreset& preset) {
     if (workstationPreset == preset.id) {
         stateMsg = std::string(preset.label) + " is already open";
@@ -940,24 +968,108 @@ void App::openWorkstationPreset(const neost::MachinePreset& preset) {
         std::fprintf(stderr, "[workstation] %s is already open\n", preset.id);
         return;
     }
-    const auto relative = std::string("workstations/") + preset.workstationDir;
+    if (workstationInstall) return;                       // une installation à la fois
+    // Ordre de recherche : le dossier désigné par « Open existing... », le dossier de
+    // données de l'utilisateur (à côté de neost.cfg), puis workstations/ auprès de
+    // l'application (profils fabriqués par tools/workstation.py dans l'arbre des sources).
     std::error_code ec;
-    const auto path = fs::absolute(fs::u8path(resolveData(relative, exeDir)), ec).lexically_normal();
-    const auto regular = [&](const char* name) {
-        std::error_code error;
-        return fs::is_regular_file(fs::symlink_status(path / name, error));
-    };
-    std::string theme, resolution;
-    if (ec || !regular("etos512us.img") || !regular("workstation.img") ||
-        !readWorkstationManifest((path / "workstation.ini").u8string(), theme, resolution) ||
-        std::strcmp(workstationManifestPreset(theme, resolution), preset.id) != 0) {
+    std::vector<fs::path> candidates;
+    if (const auto it = cfg.workstationDirs.find(preset.id); it != cfg.workstationDirs.end() && !it->second.empty())
+        candidates.push_back(fs::absolute(fs::u8path(it->second), ec).lexically_normal());
+    const fs::path user = fs::absolute(fs::u8path(neost::cfgpath::workstationsDirFor(cfgPath(exeDir))), ec)
+                              .lexically_normal() / preset.workstationDir;
+    candidates.push_back(user);
+    candidates.push_back(fs::absolute(fs::u8path(resolveData(std::string("workstations/") + preset.workstationDir,
+                                                             exeDir)), ec).lexically_normal());
+    for (const auto& path : candidates) {
+        if (!workstationProfileMatches(path, preset.id)) continue;
+        startWorkstationProfile(preset, path);
+        return;
+    }
+
+    // Rien d'ouvrable. Un dossier qui existe sans correspondre n'est jamais remplacé.
+    workstationHelpExisting = false;
+    for (const auto& path : candidates)
+        if (fs::exists(fs::symlink_status(path, ec))) workstationHelpExisting = true;
+    const std::string starter = workstationStarterDir();
+    if (workstationHelpExisting || starter.empty()) {
         workstationHelpPreset = preset.id;
-        workstationHelpExisting = fs::exists(fs::symlink_status(path, ec));
         std::fprintf(stderr, "[workstation] %s: %s\n", preset.id,
                      workstationHelpExisting ? "profile incomplete or does not match" : "not installed");
         return;
     }
+    // Disque de départ du paquet : installation sans terminal, puis démarrage.
+    auto job = std::make_unique<WorkstationInstallJob>();
+    job->preset = preset.id;
+    job->destination = user.u8string();
+    const std::string theme = workstationTheme(preset);
+    const std::string rom = resolveData("roms/etos512us.img", exeDir);
+    WorkstationInstallJob* raw = job.get();
+    std::fprintf(stderr, "[workstation] %s: installing into %s\n", preset.id, job->destination.c_str());
+    job->worker = std::thread([raw, starter, theme, rom] {
+        raw->ok = neost::wsstarter::install(starter, theme, rom, raw->destination, &raw->error);
+        raw->done = true;
+    });
+    workstationInstall = std::move(job);
+    workstationHelpPreset.clear();
+    workstationHelpError.clear();
+}
 
+void App::pollWorkstationInstall() {
+    if (!workstationInstall || !workstationInstall->done) return;
+    std::unique_ptr<WorkstationInstallJob> job = std::move(workstationInstall);
+    job->worker.join();
+    const auto* preset = neost::findMachinePreset(job->preset);
+    if (!preset) return;
+    if (!job->ok) {
+        std::fprintf(stderr, "[workstation] %s: install failed: %s\n", preset->id, job->error.c_str());
+        workstationHelpPreset = preset->id;
+        workstationHelpExisting = false;
+        workstationHelpError = job->error;
+        return;
+    }
+    std::fprintf(stderr, "[workstation] %s installed in %s\n", preset->id, job->destination.c_str());
+    openWorkstationPreset(*preset);
+}
+
+void App::chooseExistingWorkstation(const neost::MachinePreset& preset) {
+    std::error_code ec;
+    std::string chosen;
+    const auto answer = neost::filedialog::open("Select workstation.ini of an installed Workstation", "ini",
+                                                neost::cfgpath::workstationsDirFor(cfgPath(exeDir)), chosen);
+    emuNext = std::chrono::steady_clock::now();          // la boîte a duré : ne rien rattraper
+    if (answer == neost::filedialog::Result::Unavailable) {
+        stateMsg = "No file chooser on this system. Start NeoST with --workstation DIR instead.";
+        stateMsgFrames = 300;
+        return;
+    }
+    if (answer != neost::filedialog::Result::Selected) return;
+    fs::path dir = fs::u8path(chosen);
+    if (!fs::is_directory(dir, ec)) dir = dir.parent_path();
+    dir = fs::absolute(dir, ec).lexically_normal();
+    if (!workstationProfileMatches(dir, preset.id)) {
+        workstationHelpError = "This folder is not a " + std::string(preset.label) + " Workstation.";
+        std::fprintf(stderr, "[workstation] %s: %s does not match\n", preset.id, dir.u8string().c_str());
+        return;
+    }
+    // Mémorisé dans neost.cfg. Pendant une autre session Workstation, la configuration de
+    // retour reçoit aussi le choix, et on l'écrit tout de suite.
+    cfg.workstationDirs[preset.id] = dir.u8string();
+    if (beforeWorkstation) {
+        beforeWorkstation->workstationDirs[preset.id] = dir.u8string();
+        auto lock = std::move(workstationLock);
+        saveConfig(*this, exeDir, *beforeWorkstation);
+        workstationLock = std::move(lock);
+    } else {
+        saveConfig(*this, exeDir, cfg);
+    }
+    std::fprintf(stderr, "[workstation] %s: using %s\n", preset.id, dir.u8string().c_str());
+    workstationHelpPreset.clear();
+    workstationHelpError.clear();
+    openWorkstationPreset(preset);
+}
+
+void App::startWorkstationProfile(const neost::MachinePreset& preset, const fs::path& path) {
     Config next = cfg;
     next.disk.clear();
     next.diskb.clear();
@@ -973,6 +1085,11 @@ void App::openWorkstationPreset(const neost::MachinePreset& preset) {
     next.dongle.clear();
     next.workstationNatFeats = next.workstationNova = false;
     next.workstationVdi = true;
+    // MIDI de l'hôte : le port du Falcon suit les sorties réglées dans NeoST ; sans
+    // aucune, le synthé General MIDI intégré joue ce que l'invité envoie. La configuration
+    // d'avant la session revient intacte à la sortie (beforeWorkstation).
+    if (!next.midiOutPort && !next.midiOutGm && !next.midiOutMt32 && next.midiOutDevices.empty())
+        next.midiOutGm = true;
 
     Workstation options;
     std::shared_ptr<void> lock;
@@ -982,6 +1099,16 @@ void App::openWorkstationPreset(const neost::MachinePreset& preset) {
         stateMsg = std::string("Could not open ") + preset.label + ". Check the terminal log.";
         stateMsgFrames = 300;
         return;
+    }
+    // Choisi dans le menu, le bureau s'ouvre avec tous ses services : NatFeats, presse-papiers
+    // texte, Ethernet par le NAT intégré et le dossier Shared du profil sur P:, en écriture.
+    // Shared est un dossier créé pour ce bureau, rien d'autre de l'utilisateur n'y est
+    // exposé. Computer → Workstation les retire pour la session.
+    options.natfeats = options.clipboard = options.ethernet = true;
+    std::error_code ec;
+    if (fs::is_directory(path / "Shared", ec)) {
+        options.hostfs = (path / "Shared").u8string();
+        options.hostfsWrite = true;
     }
     if (!workstationLock) {
         beforeWorkstation = std::make_unique<Config>(cfg);
@@ -993,18 +1120,32 @@ void App::openWorkstationPreset(const neost::MachinePreset& preset) {
     workstationDisk = next.ide;
     workstationPreset = id;
     workstationHelpPreset.clear();
+    workstationHelpError.clear();
 
     machine->fdc.eject(0);
     machine->fdc.eject(1);
     cfg = std::move(next);
-    configureWorkstation(options);
+    // Un service indisponible (port du NAT, dossier) ne bloque pas le bureau : on le retire.
+    if (!configureWorkstation(options)) {
+        options.ethernet = false;
+        if (!configureWorkstation(options)) {
+            options.hostfs.clear();
+            options.hostfsWrite = false;
+            configureWorkstation(options);
+        }
+    }
     applyConfig();
     applyPeripherals();
+    midiOutApply();
     cfgUiResync = true;
     glfwSetWindowTitle(window, preset.label);
     stateMsg = preset.label;
     stateMsgFrames = 240;
     std::fprintf(stderr, "[workstation] %s started in the current window\n", preset.id);
+    std::fprintf(stderr, "[workstation] services: NatFeats%s%s%s%s\n", workstation->clipboard ? ", clipboard" : "",
+                 workstation->ethernet ? ", Ethernet (NAT)" : "",
+                 workstation->hostfs.empty() ? "" : (workstation->hostfsWrite ? ", HostFS P: (read/write)" : ", HostFS P:"),
+                 cfg.midiOutGm ? ", MIDI (built-in GM synth)" : ", MIDI (configured outputs)");
 }
 
 bool App::leaveWorkstationPreset() {
@@ -1040,7 +1181,14 @@ bool App::configureWorkstation(const Workstation& next) {
     const auto model = machine->machineType();
     effective.nova = next.nova && (model == MachineType::Tt || model == MachineType::MegaSte);
     if (!effective.configure(*machine, {cfg.natRestricted, false, {}, cfg.netAllowDomains})) return false;
-    if (next.clipboard) connectNfClipboard(machine->nf, window);
+    if (next.clipboard && (runFrames > 0 || !heatAt.empty())) {
+        // Parcours pilotés : un presse-papiers privé, jamais celui du bureau de l'utilisateur.
+        auto text = std::make_shared<std::string>();
+        machine->nf.getText = [text] { return *text; };
+        machine->nf.putText = [text](const std::string& t) { *text = t; };
+    } else if (next.clipboard) {
+        connectNfClipboard(machine->nf, window);
+    }
     *workstation = next;
     return true;
 }
