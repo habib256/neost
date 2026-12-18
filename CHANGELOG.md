@@ -203,7 +203,8 @@ Page web :
   Workstation... Loading FreeMiNT (2/4) »), case **Fast start** (son coupé, une touche ou un
   clic rend le rythme réel), bouton **Shut down Workstation** (Ctrl+Alt+H puis OK dans
   XaAES), machine éteinte puis **Start again**. La boucle web joue une trame par tâche : sur un
-  Mac chargé, 30,6 s → 21,6 s jusqu'au bureau dans Chrome (mêmes 1774 trames). Fermer ou
+  Mac chargé, 30 à 35 s → 22 s jusqu'au bureau dans Chrome en trois passes sur quatre (mêmes
+  1774 trames ; la quatrième, hôte saturé, n'a rien gagné). Fermer ou
   recharger l'onglet ne peut pas attendre l'arrêt : le navigateur demande seulement
   confirmation. Banc `check_web_jspi.mjs --only wsboot`.
 - **Vrai processeur du clavier dans la page** (19 décembre 2026). Bloc **Keyboard
