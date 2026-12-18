@@ -2921,6 +2921,9 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   désasm cliquable annoté, chargement de symboles + BP par nom. Headless : `--break`,
   `--watch`, `--symbols`/`--symbols-base`/`--break-sym`. Non-régression : self-tests P1,
   glue-selftest 31/31, étalons byte-exact (le refactor `runFrame` ne change pas le rendu).
+- **Effets CRT actifs par défaut sur le bureau (2026-12-18)** : sans ligne `crt=` dans
+  `neost.cfg` ni option `--crt` ou `--crt-preset`, les effets sont actifs, sauf sur un
+  Raspberry Pi (`/proc/device-tree/model`) et dans un run piloté (`AppInit.cpp`).
 - **Effets CRT (façade moniteur) — passe shader opt-in (2026-07-10)** : pile d'effets
   portée de POM2 (`src/gui/CrtEffectStack`, `OpenGLShader`, `CrtParams`). Une passe FBO
   applique par-dessus l'écran ST rendu la « façade verre » d'un CRT : distorsion de baril,

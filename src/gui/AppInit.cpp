@@ -485,6 +485,22 @@ static bool hostSpeaksFrench() {
 #endif
 }
 
+// Raspberry Pi : son processeur graphique peine sur la passe CRT en plein écran, les effets
+// y restent donc éteints tant que l'utilisateur ne les demande pas.
+// [B] Documentation Raspberry Pi, « Raspberry Pi OS » : le modèle se lit dans
+//     /proc/device-tree/model (« Raspberry Pi 4 Model B Rev 1.4 », par exemple).
+static bool hostIsRaspberryPi() {
+#ifdef __linux__
+    if (std::FILE* f = std::fopen("/proc/device-tree/model", "rb")) {
+        char model[128] = {};
+        const size_t n = std::fread(model, 1, sizeof model - 1, f);
+        std::fclose(f);
+        return std::string(model, n).find("Raspberry Pi") != std::string::npos;
+    }
+#endif
+    return false;
+}
+
 static std::string defaultEmuTos(bool big, bool french, const std::string& exeDir) {
     const std::string base = big ? "roms/etos512" : "roms/etos192";
     const std::string wanted = base + (french ? "fr.img" : "uk.img");
@@ -593,6 +609,16 @@ int appInit(App& A, int argc, char** argv) {
     Workstation ws;
     std::string workstationDir;
     if (const int rc = parseCommandLine(ws, A, argc, argv, pos, workstationDir); rc >= 0) return rc;
+    // Effets CRT sans préférence enregistrée ni option : actifs sur un ordinateur de bureau,
+    // éteints sur un Raspberry Pi et dans un run piloté (captures comparées au pixel).
+    {
+        bool crtAsked = false;
+        for (int i = 1; i < argc; ++i) {
+            const std::string o = argv[i];
+            if (o == "--crt" || o == "--crt-preset") crtAsked = true;
+        }
+        if (!cfg.crtSet && !crtAsked) cfg.crt = A.crtOn = !A.harnessRun && !hostIsRaspberryPi();
+    }
     const bool workstationProfile = !workstationDir.empty();
     if (workstationProfile) {
         if (!pos.empty() || ws.nova) {

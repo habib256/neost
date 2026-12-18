@@ -354,8 +354,10 @@ STinG — the packages carry a STinG boot floppy. `--nat-forwards 'tcp:0.0.0.0:6
 publishes guest port 23 on host port 6502; `--net-allow-domains example.org,10.1.2.3`
 restricts what the NAT and the modem may reach. [Network extensions](docs/EXTENSIONS.md)
 
-**CRT look.** `--crt`, or *Display → CRT effects*: barrel geometry, scanlines, shadow
-mask, phosphor persistence; presets `light`, `arcade`, `phosphor`, every slider live.
+**CRT look.** On by default on a desktop computer, off on a Raspberry Pi; your choice in
+*Display → CRT effects* is remembered, and `--crt-preset off` turns it off for one run.
+Barrel geometry, scanlines, shadow mask, phosphor persistence; presets `light`, `arcade`,
+`phosphor`, every slider live.
 
 **Terminal output** stays short: version, a one-line machine summary, one line per mount,
 real warnings. `neost --verbose` (or `NEOST_VERBOSE=1`) gives the full log.

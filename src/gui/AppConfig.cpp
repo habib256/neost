@@ -529,7 +529,7 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("kiosk_romdir=", 0) == 0) { const std::string d = line.substr(13); if (!d.empty()) c.romDirs.push_back(d); }
     // Effets CRT (cf. gui/CrtParams.h). Un preset (--crt-preset / applyCrtPreset)
     // n'est qu'un raccourci qui écrit ces mêmes clés numériques.
-    else if (line.rfind("crt=", 0) == 0) c.crt = (line.substr(4) == "1");
+    else if (line.rfind("crt=", 0) == 0) { c.crt = (line.substr(4) == "1"); c.crtSet = true; }
     else if (line.rfind("crt_bright=", 0)  == 0) c.crtParams.brightness  = crtF(line.substr(11), -0.5f, 0.5f, 0.0f);
     else if (line.rfind("crt_contrast=", 0) == 0) c.crtParams.contrast   = crtF(line.substr(13), 0.5f, 1.5f, 1.0f);
     else if (line.rfind("crt_sat=", 0)     == 0) c.crtParams.saturation  = crtF(line.substr(8), 0.0f, 2.0f, 1.0f);

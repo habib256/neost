@@ -8,6 +8,13 @@ l'ordre inverse. Version courante : **0.7.8**.
 
 ## 0.7.9 — En préparation
 
+Bureau :
+
+- **Effets CRT actifs au premier lancement** sur un ordinateur de bureau ; éteints sur un
+  Raspberry Pi (reconnu par `/proc/device-tree/model`) et dans les runs pilotés des bancs. Un
+  `neost.cfg` qui porte déjà une ligne `crt=` garde son réglage ; `--crt-preset off` les coupe
+  pour un lancement.
+
 Cœur libretro :
 
 - **Prêt pour la chaîne de libretro.** `.gitlab-ci.yml` sur les modèles CMake de

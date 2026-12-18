@@ -209,6 +209,8 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 bool desktopMouse = false;    // souris absolue GEM, sans capture
                 bool clickCapture = true;     // un clic sur l'écran donne la souris à l'Atari
                 bool crt = false;              // effets CRT actifs (façade moniteur)
+                bool crtSet = false;           // neost.cfg portait une ligne crt= : sans elle, le
+                                               // bureau choisit (actifs, sauf sur un Raspberry Pi)
                 neost::CrtParams crtParams;    // réglages CRT (cf. gui/CrtParams.h)
                 std::vector<std::string> romDirs;   // kiosk : dossiers ROM/disques additionnels (en plus de disks/)
                 std::string rtc; std::time_t rtcSaved = 0;
