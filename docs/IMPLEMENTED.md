@@ -2841,9 +2841,11 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   `Ikbd::isMcuRom` (`neost_set_ikbd_rom`, `neost_remove_ikbd_rom`), refusée sinon avec retour au clavier
   simulé ; gardée dans `localStorage` sur demande. Jamais livrée : `stage_web_data.py` écarte la ROM de
   `wasm/data/`. Banc `check_web_jspi.mjs --only ikbdrom` ([LLE ou HLE](LLE_HLE.md#ce-qui-se-bascule)).
-- **Libretro : vrai processeur du clavier** (2026-12-19) : option `neost_ikbd` du module (ROM du joueur dans
-  `system/neost/ikbd.rom`, états de l'autre clavier repris en changeant de mode, refus propre sans ROM ; cas `ikbd_*`
-  de `run_libretro.py`). Jamais livrée : garde de `package_libretro.sh` ([LLE ou HLE](LLE_HLE.md#ce-qui-se-bascule)).
+- **Libretro et Android : vrai processeur du clavier** (2026-12-19) : option `neost_ikbd` du module (ROM du joueur
+  dans `system/neost/ikbd.rom`, états de l'autre clavier repris en changeant de mode, refus propre sans ROM ; cas
+  `ikbd_*` de `run_libretro.py`) ; section KEYBOARD de la page ROM d'Android (sélecteur de fichiers du système, ROM
+  copiée dans le stockage privé, `keyboard.cfg`). Jamais livrée : gardes de `package_libretro.sh` et `build_apk.sh`
+  ([LLE ou HLE](LLE_HLE.md#ce-qui-se-bascule)).
 - **Dongles sur les trois frontends** (2026-11-12) : pages du web et d'Android, format `dongles.cfg` partagé.
   **Anneau MIDI** réglable dans la page MIDI du GUI (`midi_net=`).
 - **Capture souris accessible sans bouton central (2026-08-15)** : clic molette ou

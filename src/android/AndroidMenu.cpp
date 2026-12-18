@@ -310,6 +310,37 @@ void AndroidMenu::draw(float uiScale) {
             ImGui::PopID();
         }
         ImGui::TextDisabled("RAM, fast RAM and monitor restart the machine they belong to. Sound changes at once.");
+        // Processeur du clavier : simulé, ou la ROM du HD6301 de l'utilisateur. Taper la
+        // rangée bascule ; sans ROM, « réel » ouvre d'abord le sélecteur de fichiers.
+        ImGui::Spacing();
+        ImGui::Separator();
+        ImGui::TextColored(kYellow, "KEYBOARD");
+        {
+            ImGui::PushID(200);
+            const ImVec2 p0 = ImGui::GetCursorPos();
+            if (ImGui::Selectable("##kbd", false, 0, ImVec2(0, rowH))) {
+                if (kbdReal) reqKeyboard = 0;
+                else if (kbdRom) reqKeyboard = 1;
+                else reqPickKbdRom = true;
+            }
+            ImGui::SetCursorPos(ImVec2(p0.x, p0.y + (rowH - line) * 0.5f));
+            ImGui::TextUnformatted("KEYBOARD PROCESSOR");
+            ImGui::SameLine(p0.x + line * 14.0f);
+            ImGui::TextColored(kGreen, "%s", kbdReal ? "REAL (HD6301)" : "SIMULATED");
+            ImGui::SetCursorPos(ImVec2(p0.x, p0.y + rowH + ImGui::GetStyle().ItemSpacing.y));
+            ImGui::PopID();
+            ImGui::PushID(201);
+            if (ImGui::Selectable(kbdRom ? "  REPLACE KEYBOARD ROM..." : "  LOAD KEYBOARD ROM...", false, 0,
+                                  ImVec2(0, rowH)))
+                reqPickKbdRom = true;
+            ImGui::PopID();
+        }
+        ImGui::TextDisabled("Real runs the 4 KB ROM of the keyboard's HD6301 (ikbd.rom, not included).");
+        ImGui::TextDisabled(kbdRom ? "Your ROM is kept in the app's private storage. Changing restarts the keyboard."
+                                   : "Pick your own file: it is copied into the app's private storage.");
+        // Résultat du dernier choix (ROM refusée, mode changé) : la boucle le pose dans `status`,
+        // que le pied du menu principal montre aussi.
+        if (!status.empty()) ImGui::TextColored(kYellow, "%s", status.c_str());
         ImGui::EndChild();
         ImGui::End();
         return;

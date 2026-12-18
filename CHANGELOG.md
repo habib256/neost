@@ -302,6 +302,17 @@ Cœur libretro :
   sont ignorées (deux joueurs du netplay émulent la même machine). Journaux à leur niveau :
   diagnostics du cœur en DEBUG, échecs (« could not », « refused »…) en WARN.
 
+Android :
+
+- **Vrai processeur du clavier** (19 décembre 2026). Page ROM du menu, section KEYBOARD :
+  *KEYBOARD PROCESSOR* bascule entre simulé et HD6301 réel, *LOAD KEYBOARD ROM...* ouvre le
+  sélecteur de fichiers d'Android pour que l'utilisateur choisisse SA ROM, copiée dans le
+  stockage privé de l'application (`files/data/ikbd.rom`) si elle est reconnue (4 Ko et
+  CRC-32), refusée sinon. Le choix est gardé (`keyboard.cfg`) ; une ROM absente au lancement
+  ramène le clavier simulé. Changer de clavier vide l'anneau du retour arrière. L'APK ne
+  contient jamais cette ROM (`build_apk.sh` le vérifie). Joué sur l'émulateur Android (refus
+  d'un faux fichier, souris et frappe à travers le HD6301), pas encore sur un appareil.
+
 NeoST Megademo et Spectrum 512 :
 
 - **Caldeira, le tir vertical, redessiné** (`neostmegademo/caldera.py`, `Caldera.s`) : l'intercepteur

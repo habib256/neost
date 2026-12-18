@@ -88,6 +88,13 @@ struct AndroidMenu {
     int  reqPlugPort = -1;     // PortDevices::Port …
     int  reqPlugDev  = -1;     // … et le PortDevices::Device à y brancher
     bool reqPortButton = false; // presser le bouton FREEZE/RIPPER (Multiface, URC)
+    // Processeur du clavier (bas de la page ROM) : simulé, ou la ROM du HD6301 que
+    // l'utilisateur fournit (jamais dans l'APK). `kbdReal` et `kbdRom` sont recopiés par la
+    // boucle AVANT draw : mode en service, et ikbd.rom présente dans le stockage privé.
+    bool kbdReal = false;
+    bool kbdRom  = false;
+    int  reqKeyboard = -1;      // 0 = simulé, 1 = réel
+    bool reqPickKbdRom = false; // ouvrir le sélecteur de fichiers du système
 
     // Relit la ludothèque (io/MediaScan) et recale la sélection sur le monté.
     void refresh();
