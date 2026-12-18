@@ -2781,7 +2781,8 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   validation. Spectrum 512 ST/STE avec aperçu, retouche, SPU, SPC et disquette AUTO. À l'arrêt, l'écran montre les
   traits (dernière trame repeinte si elle montrait l'ancien contenu). Double tampon et palette changée en
   cours d'image signalés. TT et Falcon (2026-12-19) : palette du TT ou du VIDEL, base de la trame
-  présentée, aperçu natif à l'arrêt ; import et export Degas ou NEOchrome au ST et au STE seulement. Bitmap explorer : bouton *Open in Paint editor*. → [DEV § Éditeur de dessin](../DEV.md#éditeur-de-dessin-corepaintmodel-guipainteditor)
+  présentée, aperçu natif à l'arrêt ; sur ST et STE, l'aperçu à l'arrêt restitue rasters, bordures ouvertes et
+  défilement fin (journal du faisceau, palette par colonne) ; import et export Degas ou NEOchrome au ST et au STE seulement. Bitmap explorer : bouton *Open in Paint editor*. → [DEV § Éditeur de dessin](../DEV.md#éditeur-de-dessin-corepaintmodel-guipainteditor)
 - **Vues des puces et du 68030** (2026-12-04, débogueur et headless, `core/DebugReport`) : texte
   sans effet de bord, le même dans la fenêtre *Chips* du GUI et `neost-headless --inspect-at N
   VUES` — 68030 (USP/ISP/MSP, VBR, CACR/CAAR, SFC/DFC), PMMU (TC, CRP/SRP, TT0/TT1, MMUSR, ATC,

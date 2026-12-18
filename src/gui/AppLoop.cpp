@@ -462,8 +462,9 @@ static void runDueFrames(App& A) {
     const bool kioskPaused = A.kiosk && A.kioskDiskMenu && A.kioskPage != KIOSK_PAGE_KEYS;
     // La borne n'a pas de fenêtre Debugger, donc aucun moyen de reprendre : une pause
     // posée au bureau puis emportée par Ctrl+Alt+F gèlerait la borne pour de bon.
-    // Inspecteur du faisceau : journal des écritures attaché fenêtre ouverte seulement (observation).
-    machine.shifter.setWriteLog(A.showBeam && !A.kiosk ? &A.beamLog : nullptr);
+    // Inspecteur du faisceau et éditeur de dessin (adresse lue par chaque ligne, pour l'aperçu à
+    // l'arrêt) : journal des écritures attaché fenêtre ouverte seulement (observation).
+    machine.shifter.setWriteLog((A.showBeam || A.showPaint) && !A.kiosk ? &A.beamLog : nullptr);
     // Profileur : compteur attaché fenêtre ouverte et mesure en cours seulement (observation).
     if (A.profRunning && (!A.showProfiler || A.kiosk)) profilerStop(A, machine);
     machine.cpu.setProfiler(A.profRunning ? &A.profiler : nullptr);

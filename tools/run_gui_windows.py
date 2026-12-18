@@ -397,8 +397,22 @@ CASES = {
                  "shot {shots}/" + name, "key ctrl+alt+p", "wait 10"],
               ["[paint] stroke line:", "[paint] preview: 1 lines shown, 0 left"], [])
        for name in ("paint-tt-256", "paint-falcon-256", "paint-falcon-truecolor")},
+    # À l'arrêt, un trait de crayon sur un écran au défilement fin du STE (scroll_336) et sur des
+    # bordures ouvertes (overscan_top) : les lignes touchées sont repeintes là où la trame les
+    # montre (journal du faisceau), aucune n'attend la reprise. Vérifié par paint_shift_checks.
+    **{name: (["key ctrl+alt+o", "wait 300"] + palette("open paint editor") + ["wait 20"]
+              + click("Paint editor>*##pause") + click("Paint editor>*##pencil")
+              + ["item Paint editor>##canvas", "wait 2", "drag left 20 50 10", "wait 4", "state paint-shift",
+                 "shot {shots}/" + name, "key ctrl+alt+p", "wait 10", "shot {shots}/" + name + "-running"],
+              ["[paint] stroke pencil:", "[paint] preview lines from the beam log"], [])
+       for name in ("paint-ste-scroll", "paint-overscan")},
     # Bandes Spectrum 512 : la palette change à chaque ligne, l'éditeur prévient.
-    "paint-raster": (["key ctrl+alt+o", "wait 400"] + palette("open paint editor") + ["wait 20", "state paint-raster"],
+    # Puis à l'arrêt, un trait : l'écran le montre avec la palette de chaque colonne (rasters).
+    "paint-raster": (["key ctrl+alt+o", "wait 400"] + palette("open paint editor") + ["wait 20", "state paint-raster"]
+                     # La gomme (couleur 0) : l'image entière porte l'index 1, que les rasters recolorent.
+                     + click("Paint editor>*##pause") + click("Paint editor>*##eraser")
+                     + ["item Paint editor>##canvas", "wait 2", "drag left 0 60 10", "wait 4", "state paint-raster-line",
+                        "shot {shots}/paint-raster", "key ctrl+alt+p", "wait 10"],
                      ["[open]"], []),
 }
 # Cas lancés sur une autre ROM ou avec une variable d'environnement.
@@ -408,9 +422,9 @@ CASE_ROM = {name: "roms/etos192uk.img" for name in ("wakestate-st", "wakestate-w
                                                     "debugger-dwarf")}
 CASE_ENV = {"wakestate-ws1": {"NEOST_WS": "1"}}
 # Disquette ouverte par Ctrl+Alt+O (disks/etalons/), cuddly_demos.msa sinon.
-CASE_DISK = {"paint-raster": "spec512_bands.st"}
+CASE_DISK = {"paint-raster": "spec512_bands.st", "paint-ste-scroll": "scroll_336.st", "paint-overscan": "overscan_top.st"}
 # Configuration lue au lieu de --no-config (le modèle par défaut est le ST, même sous EmuTOS 256 Ko).
-CASE_CFG = {"wakestate-ste": "machine=ste\nuiVersion=5\n", "wakestate-ste-page": "machine=ste\nuiVersion=5\n",
+CASE_CFG = {"paint-ste-scroll": "machine=ste\nuiVersion=5\n", "wakestate-ste": "machine=ste\nuiVersion=5\n", "wakestate-ste-page": "machine=ste\nuiVersion=5\n",
             "wakestate-tos-st-page": "machine=ste\nuiVersion=5\n",
             "wakestate-switch-keeps-setting": "machine=ste\nuiVersion=5\n"}
 # Programme du lecteur GEMDOS des parcours TT et Falcon : modèle, fonction XBIOS et son mot
@@ -430,7 +444,7 @@ def video_prg(func, arg):
 
 
 # Trames émulées, en temps réel : les parcours longs d'abord nommés, 420 pour les autres.
-FRAMES = {"paint-tt-256": 1100, "paint-falcon-256": 1100, "paint-falcon-truecolor": 1100, "paint-spectrum": 840, "paint-import": 800, "paint-editor": 900, "paint-raster": 700, "rewind-timeline": 700, "wakestate-state": 900, "wakestate-rewind-reset": 1300, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
+FRAMES = {"paint-ste-scroll": 700, "paint-overscan": 700, "paint-tt-256": 1100, "paint-falcon-256": 1100, "paint-falcon-truecolor": 1100, "paint-spectrum": 840, "paint-import": 800, "paint-editor": 900, "paint-raster": 700, "rewind-timeline": 700, "wakestate-state": 900, "wakestate-rewind-reset": 1300, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
           "record-video": 520, "game-setup": 650, "saved-game-setup": 520, "mounted-media-lock": 520,
           # Le rendu logiciel sous Xvfb peut présenter moins de trames que l’Atari en 4K.
           "interface-zoom": 1200}
@@ -627,6 +641,16 @@ def run(gui, name, commands, expected, forbidden):
             errors.append(f"plage d'écriture armée, désarmée, réarmée : {wr}")
     if name == "paint-raster" and paint_states(log).get("paint-raster", {}).get("palwarn") != "1":
         errors.append("rasters de palette non signalés")
+    if name in ("paint-ste-scroll", "paint-overscan"):
+        st = paint_states(log).get("paint-shift", {})
+        shown, left = (st.get("preview", "0/1").split("/") + ["1"])[:2]
+        if st.get("undo") != "1" or shown == "0" or left != "0":
+            errors.append(f"trait à l'arrêt : aperçu {st.get('preview')}, undo {st.get('undo')}")
+    if name == "paint-raster":
+        st = paint_states(log).get("paint-raster-line", {})
+        if st.get("undo") != "1" or st.get("shown") != st.get("argb") or st.get("preview", "0/1").split("/")[1] != "0":
+            errors.append(f"trait à l'arrêt sur les rasters : {st.get('shown')} au lieu de {st.get('argb')} "
+                          f"(aperçu {st.get('preview')}, undo {st.get('undo')})")
     print(("ÉCHEC " if errors else "OK    ") + name + "".join(f"\n      {e}" for e in errors[:6]))
     return not errors
 

@@ -74,7 +74,9 @@ struct Selection { Surface surface; Point start, end; };
 
 // Une ligne de l'image présentée : d'où la puce vidéo l'a lue et où elle tombe dans la trame.
 // `x0` : colonne du premier pixel lu ; seules les colonnes [winL, winR) montrent la mémoire.
-struct ShownLine { int row; uint32_t base; int bytes; int x0, winL, winR; };
+// `exact` : la colonne x0 vient de la géométrie nominale ; sinon (bordure ouverte) elle n'est qu'une
+// estimation, et seule une position unique où la trame montre l'ancien contenu est retenue.
+struct ShownLine { int row; uint32_t base; int bytes; int x0, winL, winR; bool exact = true; };
 
 struct PaintState {
     int tool = kPencil, toolBeforePick = kPencil;
@@ -1080,6 +1082,45 @@ std::vector<ShownLine> nominalLines(Machine& m, int planes, int stride) {
     return lines;
 }
 
+// ST, STE et Mega, d'après la trame présentée : adresse lue par chaque ligne (journal du
+// faisceau, VideoWriteLog::lines, attaché fenêtre ouverte), fenêtre d'affichage et défilement fin
+// de la GLUE (Shifter::inspectLine), repère colonne ↔ cycle de Shifter::pixelMap. Vide si le
+// journal ne couvre pas toute la trame (fenêtre ouverte machine déjà à l'arrêt).
+std::vector<ShownLine> loggedLines(App& A, const Shifter& sh) {
+    std::vector<ShownLine> lines;
+    const neost::VideoWriteLog& log = A.beamLog;
+    const neost::beaminspect::PixelMap pm = sh.pixelMap();
+    if (!pm.valid || !log.fromFrameStart || sh.mode == Shifter::Mode::High) return lines;
+    const int ppc = pm.pixelsPerCycle;
+    for (int sl = 0; sl < int(log.lines.size()); ++sl) {
+        const neost::VideoLineFetch& f = log.lines[std::size_t(sl)];
+        neost::beaminspect::LineState ls;
+        if (f.bytes <= 0 || !sh.inspectLine(sl, ls) || !ls.displayed) continue;
+        const int row = pm.topRow + (sl - pm.firstLine);
+        if (row < 0 || row >= pm.height) continue;
+        const int scroll = std::max(0, neost::beaminspect::fineScroll(ls));
+        ShownLine L;
+        L.row = row;
+        L.base = f.base;
+        L.bytes = f.bytes;
+        if (ls.borderMask == 0) {
+            // Ligne nominale : le premier mot lu sort au début du DE, décalé du défilement fin.
+            L.winL = std::max(0, (pm.deStartCycle - pm.visFirstCycle) * ppc);
+            L.winR = std::min(pm.width, (pm.deEndCycle - pm.visFirstCycle) * ppc);
+            L.x0 = L.winL - scroll;
+        } else {
+            // Bordure ouverte : fenêtre de la GLUE, resserrée de 8 pixels de chaque côté (sa
+            // convention de cycle n'est pas celle du tracé au pixel près).
+            L.winL = std::max(0, (ls.deStart - pm.visFirstCycle) * ppc + 8);
+            L.winR = std::min(pm.width, (ls.deEnd - pm.visFirstCycle) * ppc - 8);
+            L.x0 = L.winL - 8 - scroll;
+            L.exact = false;
+        }
+        lines.push_back(L);
+    }
+    return lines;
+}
+
 // Couleur de l'index `v` (RGB565 en vrai-couleur) dans la palette `pal`.
 uint32_t colorOf(int planes, const uint32_t* pal, unsigned v) {
     return planes == 16 ? rgb565ToArgb(v) : pal[v & 255u];
@@ -1116,7 +1157,15 @@ const uint32_t* paintScreenPreview(App& A, Machine& machine, int& width, int& he
         } else {
             const int groupBytes = 2 * planes;  // 16 pixels ; 32 octets en vrai-couleur
             std::vector<uint8_t> oldBytes, newBytes;
-            for (const ShownLine& L : nominalLines(machine, planes, lay.strideBytes)) {
+            std::vector<ShownLine> lines = loggedLines(A, sh);
+            const bool logged = !lines.empty();
+            if (!logged) lines = nominalLines(machine, planes, lay.strideBytes);
+            // ST et STE : palette de chaque colonne telle que la trame l'a rendue (rasters,
+            // Spectrum 512), et les registres changés depuis la pause par l'éditeur (import).
+            const bool columns = !sh.hasNativeFrame() && sh.mode != Shifter::Mode::High;
+            std::vector<std::array<uint16_t, 16>> colPal;
+            std::vector<std::array<uint32_t, 16>> oldArgb, newArgb;
+            for (const ShownLine& L : lines) {
                 if (L.row < 0 || L.row >= H || L.bytes < groupBytes) continue;
                 const int bytes = L.bytes / groupBytes * groupBytes;
                 oldBytes.assign(std::size_t(bytes), 0);
@@ -1131,22 +1180,54 @@ const uint32_t* paintScreenPreview(App& A, Machine& machine, int& width, int& he
                 }
                 if (!readable || !changed) continue;
                 const int n = planes == 16 ? bytes / 2 : bytes / groupBytes * 16;
+                if (columns && sh.rowPalettes(L.row, colPal)) {
+                    oldArgb.resize(colPal.size());
+                    newArgb.resize(colPal.size());
+                    for (std::size_t x = 0; x < colPal.size(); ++x)
+                        for (int i = 0; i < 16; ++i) {
+                            const uint16_t was = colPal[x][std::size_t(i)];
+                            oldArgb[x][std::size_t(i)] = Shifter::stColorToArgb(was);
+                            const bool edited = sh.palette[std::size_t(i)] != P.originalPalette[std::size_t(i)];
+                            newArgb[x][std::size_t(i)] = Shifter::stColorToArgb(edited ? sh.palette[std::size_t(i)] : was);
+                        }
+                } else {
+                    colPal.clear();
+                }
+                const bool perColumn = !colPal.empty() && int(colPal.size()) >= W;
+                auto before = [&](int x, unsigned v) {
+                    return perColumn ? oldArgb[std::size_t(x)][v & 15u] : colorOf(planes, P.originalArgb, v);
+                };
+                auto after = [&](int x, unsigned v) {
+                    return perColumn ? newArgb[std::size_t(x)][v & 15u] : colorOf(planes, now, v);
+                };
                 // La trame doit montrer l'ancien contenu de la ligne, pixel pour pixel, avec la
-                // palette d'alors : sinon elle vient d'ailleurs (autre tampon, bordure ouverte,
-                // défilement fin, raster, pixels doublés) et la ligne attend la reprise.
-                uint32_t* dst = P.previewPixels.data() + std::size_t(L.row) * std::size_t(W);
+                // palette de chaque colonne : sinon elle vient d'ailleurs (autre tampon, pixels
+                // doublés, rendu moyenné) et la ligne attend la reprise.
                 const uint32_t* src = raw + std::size_t(L.row) * std::size_t(W);
-                const int from = std::max({L.winL, L.x0, 0}), to = std::min({L.winR, L.x0 + n, W});
-                bool ok = from < to;
-                for (int x = from; ok && x < to; ++x)
-                    ok = src[x] == colorOf(planes, P.originalArgb,
-                                           neost::bitmapPixelIndex(oldBytes.data(), planes, x - L.x0));
-                if (!ok) { ++P.skipped; continue; }
+                auto shownAt = [&](int x0) {
+                    const int from = std::max({L.winL, x0, 0}), to = std::min({L.winR, x0 + n, W});
+                    if (from >= to) return false;
+                    for (int x = from; x < to; ++x)
+                        if (src[x] != before(x, neost::bitmapPixelIndex(oldBytes.data(), planes, x - x0))) return false;
+                    return true;
+                };
+                // Position : la nominale si la trame l'y montre ; sinon, à 16 pixels près, la seule
+                // où elle la montre (bordure ouverte : jamais la nominale seule, elle n'est qu'estimée).
+                int x0 = L.x0, found = 0;
+                if (!(L.exact && shownAt(L.x0)))
+                    for (int d = -16; d <= 16 && found < 2; ++d)
+                        if (shownAt(L.x0 + d)) { x0 = L.x0 + d; ++found; }
+                if (!(L.exact && shownAt(L.x0)) && found != 1) { ++P.skipped; continue; }
+                uint32_t* dst = P.previewPixels.data() + std::size_t(L.row) * std::size_t(W);
+                const int from = std::max({L.winL, x0, 0}), to = std::min({L.winR, x0 + n, W});
                 for (int x = from; x < to; ++x)
-                    dst[x] = colorOf(planes, now, neost::bitmapPixelIndex(newBytes.data(), planes, x - L.x0));
+                    dst[x] = after(x, neost::bitmapPixelIndex(newBytes.data(), planes, x - x0));
                 ++P.patched;
             }
             if (P.skipped) P.previewWhy = "the screen does not show this memory as it is";
+            if (neost::log::verbose())
+                std::fprintf(stderr, "[paint] preview lines from %s, %s palette\n",
+                             logged ? "the beam log" : "the video base", columns ? "per-column" : "frame");
         }
         if (neost::log::verbose())
             std::fprintf(stderr, "[paint] preview: %d lines shown, %d left for the next frame%s%s\n", P.patched,
@@ -1173,6 +1254,11 @@ void paintLogState(App& A, const std::string& tag) {
         if (px >= 0) argb = colorOf(s.planes, pal, unsigned(px)) & 0xFFFFFF;
         fx = m.shifter.activeLeft() + P.hoverX;
         fy = m.shifter.activeTop() + P.hoverY;
+        // ST et STE : couleur de l'index sous le pointeur avec la palette de cette colonne de la
+        // trame (rasters), celle qu'un écran sans bordure ouverte ni défilement fin y montre.
+        std::vector<std::array<uint16_t, 16>> cols;
+        if (px >= 0 && s.planes <= 4 && m.shifter.rowPalettes(fy, cols) && fx >= 0 && fx < int(cols.size()))
+            argb = Shifter::stColorToArgb(cols[std::size_t(fx)][unsigned(px) & 15u]) & 0xFFFFFF;
         // Ce que l'écran montre là : l'aperçu à l'arrêt, sinon la trame du Shifter.
         int w = m.shifter.width(), h = m.shifter.height();
         const uint32_t* shown = paintScreenPreview(A, m, w, h);

@@ -964,7 +964,16 @@ au dégel. Ce qui reste ouvert : `TODO.md`, items « Carte de chaleur ».
   écrit depuis la pause. Chaque ligne présentée (`ShownLine` : adresse lue, rangée, colonne du
   premier pixel, fenêtre visible) qui contient un octet changé est repeinte seulement si la
   trame montrait pixel pour pixel son ancien contenu avec la palette d'alors ; sinon elle
-  attend la reprise et la fenêtre le dit. La
+  attend la reprise et la fenêtre le dit. Sur ST et STE, fenêtre ouverte, le journal de
+  l'inspecteur du faisceau est attaché (`AppLoop`, observation seule) : chaque ligne vient de
+  l'adresse qu'elle a lue (`VideoWriteLog::lines`), sa fenêtre et son défilement fin de
+  `Shifter::inspectLine`, le repère colonne ↔ cycle de `Shifter::pixelMap`, et la palette de
+  chaque colonne de `Shifter::rowPalettes` (écritures datées rejouées comme `renderGlueFrame`).
+  Ligne nominale : premier pixel au début du DE moins le défilement fin, gardé s'il concorde,
+  sinon la seule position concordante à 16 pixels près. Bordure ouverte : fenêtre de la GLUE
+  resserrée de 8 pixels, position unique exigée. Sans journal complet (fenêtre ouverte machine
+  déjà à l'arrêt), lignes déduites de la base et du pas. Parcours `paint-raster` (gomme sur
+  `spec512_bands.st`), `paint-ste-scroll` (`scroll_336.st`), `paint-overscan` (`overscan_top.st`). La
   copie tombe dès que l'horloge de la machine bouge (reprise, pas à pas) ou que `Machine::timeline`
   change.
 - **Adresse.** « Follow screen » prend la base latchée au début de la trame présentée

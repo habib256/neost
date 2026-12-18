@@ -76,6 +76,13 @@ Bureau :
   (aperçu natif) ; une ligne que la trame ne montre pas telle quelle (mode « smear » du TT,
   pixels doublés) attend la reprise, et la fenêtre le dit. L'import et l'export Degas ou
   NEOchrome restent au ST et au STE (palette du Shifter).
+- **Paint editor : rasters, bordures ouvertes et défilement fin à l'arrêt** (19 décembre 2026,
+  ST, STE et Mega). L'aperçu de l'écran à l'arrêt repeint chaque ligne touchée là où la trame
+  l'a montrée, avec la palette de chaque colonne : rasters et Spectrum 512 (écritures palette
+  datées rejouées comme au rendu), bordures ouvertes et défilement fin du STE (adresse lue par
+  chaque ligne, d'après le journal de l'inspecteur du faisceau, attaché fenêtre ouverte). Une
+  ligne que la trame ne montre pas telle quelle attend toujours la reprise. Observation seule :
+  empreintes `--arch-hash-every` d'un démarrage ST, STE, TT et Falcon identiques.
 
 - **Carte de chaleur en grille de tuiles** (18 décembre 2026). La mémoire n'est plus une
   rangée de colonnes à la même échelle : chaque bloc d'1 Mio de ST-RAM et de TT-RAM devient
