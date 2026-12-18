@@ -188,6 +188,7 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 float volume = 1.0f;   // volume maître de la sortie audio (0..1, barre de menu)
                 int audioLatencyMs = 85; // coussin audio visé (cf. Audio::setLatencyMs, --audio-latency)
                 bool driveSound = true;  // bruits mécaniques du lecteur (roms/drivesound/, cf. DriveSound)
+                std::string driveSoundSet = "steem";   // drivesound_set= : steem (défaut) ou mame (DriveSoundMix::Set)
                 bool rewind = false;     // retour arrière : anneau d'états en mémoire (cf. core/Rewind.hpp)
                 bool showHex = false, showCpu = false;
                 bool showBitmap = false;       // explorateur de bitmaps (débogueur)

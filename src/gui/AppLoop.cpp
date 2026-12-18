@@ -1689,6 +1689,7 @@ static void syncConfigUi(App& A, Frame& F) {
     cfgUi.volume  = audio.masterVolume();
     cfgUi.driveSound = driveSoundOn;
     cfgUi.driveSoundAvail = driveSoundAvail;
+    cfgUi.driveSoundMame = cfg.driveSoundSet == "mame";
     cfgUi.rewind = A.rewind.enabled();
     cfgUi.modemListenPort = A.hayesModem ? A.hayesModem->listenPort() : 0;
     cfgUi.curGemdos = cfg.gemdos.empty() ? std::string() : A.resolvePath(cfg.gemdos);
@@ -2120,6 +2121,20 @@ static void consumeSessionRequests(App& A, Frame& F) {
     DriveSound& drive = *A.drive;
     bool& driveSoundOn = A.driveSoundOn;
     ConfigUi& cfgUi = *F.cfgUi;
+    if (cfgUi.reqDriveSoundSet >= 0) {
+        // Autre jeu d'échantillons : la sortie des bruits est rouverte sur son dossier.
+        const auto set = cfgUi.reqDriveSoundSet == 1 ? neost::DriveSoundMix::Set::Mame : neost::DriveSoundMix::Set::Steem;
+        cfg.driveSoundSet = neost::DriveSoundMix::name(set);
+        A.driveSoundAvail = drive.init(resolveData(std::string("roms/drivesound/") + neost::DriveSoundMix::folder(set),
+                                                   A.exeDir));
+        driveSoundOn = A.driveSoundAvail && cfg.driveSound;
+        cfgUi.driveSound = driveSoundOn;
+        drive.setEnabled(driveSoundOn);
+        if (neost::log::verbose())
+            std::fprintf(stderr, "[DriveSound] set %s %s\n", cfg.driveSoundSet.c_str(), A.driveSoundAvail ? "loaded" : "unavailable");
+        cfgUi.reqDriveSoundSet = -1;
+        cfgUi.cfgDirty = true;           // drivesound_set= persisté
+    }
     if (cfgUi.driveSound != driveSoundOn) {
         driveSoundOn = cfgUi.driveSound; drive.setEnabled(driveSoundOn);
         cfg.driveSound = driveSoundOn;   // persisté par cfgDirty (la case l'a levé)

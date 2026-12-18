@@ -66,7 +66,11 @@ The zip puts the drive sounds in `system/neost/drivesound/epson_smd480l`: motor,
 head steps and seeks, recorded from a real Epson SMD-480L drive by Stefan jL and
 taken from Steem SSE (freeware). No licence is written for the samples
 themselves; keep this credit when you pass them on. If you build the core
-yourself, copy NeoST's `roms/drivesound/epson_smd480l` folder there.
+yourself, copy NeoST's `roms/drivesound/epson_smd480l` folder there. **Media → Drive
+sound samples** switches to MAME's 3.5-inch drive samples (CC0), in
+`system/neost/drivesound/mame_35` (NeoST's `roms/drivesound/mame_35`); they add the motor
+stopping. Sounds placed directly in `system/neost/drivesound/` are still read when the
+chosen folder is missing.
 **Media → Drive sounds** turns them off and
 **Drive sound volume** sets their level. The drive stays silent while it is
 empty, and with run-ahead each step is heard once.

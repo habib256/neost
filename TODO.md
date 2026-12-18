@@ -902,13 +902,12 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   parcours avec le `.dmg`, l'AppImage et le zip Windows produits par la CI, sur un compte neuf (le banc saute
   sans mtools, absent des runners). → [Workstation](docs/WORKSTATION.md#depuis-le-menu-des-modèles)
 
-- **Bruits du lecteur au choix : Steem SSE ou MAME** · P2 ⭘ — garder les sons de Steem SSE (défaut) et ajouter ceux du
-  3"½ de MAME (`samples/floppy/35_*.wav`, CC0 1.0 selon
-  [`samples/LICENSE`](https://github.com/mamedev/mame/blob/master/samples/LICENSE), lu le 2026-12-17 @ `a2b4e547abd9`).
-  Réglage sur le bureau, la page web et libretro. Les deux jeux n'ont pas les mêmes fichiers : MAME a quatre durées de
-  déplacement de la tête et un arrêt du moteur ; `audio/DriveSoundMix` doit accepter les deux. Créditer chaque jeu dans
-  THIRD-PARTY.txt, et ne télécharger sur la page web que celui qui est choisi. Licence des sons de Steem SSE : MIT selon
-  l'auteur (2026-12-17), source écrite à retrouver avant de l'inscrire dans la notice.
+- **Bruits du lecteur au choix : restes** · P2 ◐ — bureau et libretro proposent Steem SSE (défaut) ou MAME
+  (0.7.9, `audio/DriveSoundMix`). Restent : le réglage sur la page web (`web/shell.html`, `drive.dir` et noms
+  `35_*.wav`, ne télécharger que le jeu choisi) ; le déplacement de tête de MAME selon la période des pas
+  du WD1772 (le FDC ne la transmet pas : 6 ms toujours) ; licence des sons de Steem SSE : MIT selon
+  l'auteur (2026-12-17), source écrite à retrouver avant de l'inscrire dans la notice ; un essai du module
+  libretro construit (seule la compilation du fichier a été vérifiée).
 - **Disquette réseau sans carte réseau : page de test** · P2 ⭘ — le bureau dit « This disk needs the network
   card » et branche EtherNEC et NAT au clic (0.7.9, [extensions](docs/EXTENSIONS.md)). Restent : la page de test
   distante, qui répond « 403 Forbidden » à `STGTEST.PRG` (requête sans `User-Agent`) ; un pilote MiNTnet rangé à

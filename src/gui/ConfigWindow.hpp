@@ -73,6 +73,8 @@ struct ConfigUi {
     bool  color  = true;          // moniteur courant : couleur (vs mono)
     bool  driveSound = false;     // son du lecteur de disquettes
     bool  driveSoundAvail = false;    // échantillons roms/drivesound/ chargés (sinon : réglage sans effet)
+    bool  driveSoundMame = false;     // jeu choisi : MAME, sinon Steem SSE (drivesound_set=)
+    int   reqDriveSoundSet = -1;      // 0 Steem SSE, 1 MAME : recharger les échantillons
     std::string curGemdos;   // chemins RÉSOLUS des disques durs montés
     std::string curSd2;               // image du slot 2 de l'UltraSatan (résolue)
 

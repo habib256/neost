@@ -13,6 +13,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
+#include <string>
 #include <fstream>
 #include <iterator>
 
@@ -122,18 +124,59 @@ bool DriveSoundMix::readWav(const std::string& path, uint32_t rate, std::vector<
     return !out.empty();
 }
 
+namespace {
+constexpr int kSeekMs[4] = {2, 6, 12, 20};
+bool exists(const std::string& path) {
+    std::ifstream f(neost::u8::path(path), std::ios::binary);
+    return bool(f);
+}
+}  // namespace
+
+DriveSoundMix::Set DriveSoundMix::detect(const std::string& dir) {
+    if (exists(dir + "/35_spin_loaded.wav") || exists(dir + "/35_step_1_1.wav")) return Set::Mame;
+    if (exists(dir + "/drive_spin.wav") || exists(dir + "/drive_click.wav")) return Set::Steem;
+    return Set::None;
+}
+const char* DriveSoundMix::folder(Set s) { return s == Set::Mame ? "mame_35" : "epson_smd480l"; }
+const char* DriveSoundMix::name(Set s) { return s == Set::Mame ? "mame" : "steem"; }
+DriveSoundMix::Set DriveSoundMix::fromName(const std::string& n) { return n == "mame" ? Set::Mame : Set::Steem; }
+
+void DriveSoundMix::setSeekStepMs(int ms) {
+    seekMs_ = ms;
+    seekIdx_ = 0;
+    for (int i = 1; i < 4; ++i)
+        if (std::abs(kSeekMs[i] - ms) < std::abs(kSeekMs[seekIdx_] - ms)) seekIdx_ = i;
+}
+
 bool DriveSoundMix::load(const std::string& dir, uint32_t rate) {
     reset();
+    spin_.clear(); startup_.clear(); seek_.clear(); click_.clear(); stop_.clear();
+    for (auto& s : seekBy_) s.clear();
     voices_.reserve(kMaxVoices);
     motorRamp_ = rate ? 100.0f / float(rate) : 1.0f;  // 10 ms
-    readWav(dir + "/drive_spin.wav", rate, spin_);
-    readWav(dir + "/drive_startup.wav", rate, startup_);
-    readWav(dir + "/drive_seek.wav", rate, seek_);
-    readWav(dir + "/drive_click.wav", rate, click_);
+    set_ = detect(dir);
+    if (set_ == Set::Mame) {
+        readWav(dir + "/35_spin_loaded.wav", rate, spin_);
+        readWav(dir + "/35_spin_start_loaded.wav", rate, startup_);
+        readWav(dir + "/35_spin_end.wav", rate, stop_);
+        readWav(dir + "/35_step_1_1.wav", rate, click_);
+        for (int i = 0; i < 4; ++i) {
+            readWav(dir + "/35_seek_" + std::to_string(kSeekMs[i]) + "ms.wav", rate, seekBy_[i]);
+            shapeClip(seekBy_[i], rate);
+        }
+        shapeClip(stop_, rate);
+    } else {
+        readWav(dir + "/drive_spin.wav", rate, spin_);
+        readWav(dir + "/drive_startup.wav", rate, startup_);
+        readWav(dir + "/drive_seek.wav", rate, seek_);
+        readWav(dir + "/drive_click.wav", rate, click_);
+        shapeClip(seek_, rate);
+    }
     joinLoop(spin_, rate);
     shapeClip(startup_, rate);
-    shapeClip(seek_, rate);
     shapeClip(click_, rate);
+    setSeekStepMs(seekMs_);
+    if (!loaded()) set_ = Set::None;
     return loaded();
 }
 
@@ -150,7 +193,7 @@ void DriveSoundMix::onEvent(FdcSound e) {
     float gain = 1.0f;
     switch (e) {
     case FdcSound::Step: pcm = &click_; break;
-    case FdcSound::Seek: pcm = &seek_; break;
+    case FdcSound::Seek: pcm = set_ == Set::Mame ? &seekBy_[seekIdx_] : &seek_; break;
     case FdcSound::Index: pcm = &click_; gain = kIndexGain; break;
     case FdcSound::MotorOn: case FdcSound::MotorOff: return;   // le moteur suit setMotor
     }
@@ -162,6 +205,10 @@ void DriveSoundMix::onEvent(FdcSound e) {
 void DriveSoundMix::setMotor(bool on) {
     if (on && !motor_ && !startup_.empty() && voices_.size() < kMaxVoices) {
         voices_.push_back({&startup_, 0, 1.0f});
+    }
+    // MAME : le bruit de l'arrêt du moteur, par-dessus la rampe de sortie du ronron.
+    if (!on && motor_ && !stop_.empty() && voices_.size() < kMaxVoices) {
+        voices_.push_back({&stop_, 0, 1.0f});
     }
     motor_ = on;
 }

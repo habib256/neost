@@ -76,6 +76,13 @@ Bureau :
   (aperçu natif) ; une ligne que la trame ne montre pas telle quelle (mode « smear » du TT,
   pixels doublés) attend la reprise, et la fenêtre le dit. L'import et l'export Degas ou
   NEOchrome restent au ST et au STE (palette du Shifter).
+- **Bruits du lecteur au choix : Steem SSE ou MAME** (19 décembre 2026). Configuration ›
+  Sound › Drive sounds : les échantillons de Steem SSE (vrai lecteur Epson SMD-480L, par
+  Stefan jL, défaut) ou ceux du lecteur 3"½ de MAME (CC0 1.0, `samples/floppy` @
+  a3d8e865c1e0), qui ajoutent l'arrêt du moteur. Changement à chaud, retenu par
+  `drivesound_set=`. Le cœur libretro a la même option (« Drive sound samples ») et lit
+  désormais le dossier `system/neost/drivesound/epson_smd480l` livré dans son paquet. La page
+  web garde les sons de Steem SSE.
 - **« This disk needs the network card »** (19 décembre 2026). Une disquette qui porte le pilote
   de l'EtherNEC (`ENEC.STX` de STinG, `ENEC.XIF` ou `ENEC3.XIF` de MiNTnet), insérée sans la carte,
   ouvre une fenêtre qui le dit, avec « Plug in the network card and restart » (EtherNEC et NAT,

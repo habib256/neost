@@ -420,6 +420,13 @@ CASES = {
     "net-disk-port-taken": (["key ctrl+alt+o", "wait 30", "state net-port"]
                             + click("This disk needs the network card>OK") + ["wait 10", "state net-port-noted"],
                             ["[netdisk] port taken, noted"], ["[netdisk] EtherNEC and NAT requested"]),
+    # Bruits du lecteur : choisir le jeu de MAME dans la configuration recharge ses échantillons,
+    # revenir à Steem SSE recharge les siens.
+    "drive-sound-set": (palette("open configuration") + ["item Configuration>##cfgsearch", "wait 2", "click left", "wait 2",
+                                                         "key ctrl+a", "type floppy drive sound", "wait 4"]
+                        + click("Floppy drive sound") + click("Configuration>MAME##drivesoundset")
+                        + ["wait 4", "shot {shots}/drive-sound-set"] + click("Configuration>Steem SSE##drivesoundset"),
+                        ["[DriveSound] set mame loaded", "[DriveSound] set steem loaded"], []),
     # Bandes Spectrum 512 : la palette change à chaque ligne, l'éditeur prévient.
     # Puis à l'arrêt, un trait : l'écran le montre avec la palette de chaque colonne (rasters).
     "paint-raster": (["key ctrl+alt+o", "wait 400"] + palette("open paint editor") + ["wait 20", "state paint-raster"]

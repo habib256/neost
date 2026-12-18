@@ -840,6 +840,15 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         ImGui::EndDisabled();
         if (!ui.driveSoundAvail)
             ImGui::TextDisabled("Floppy drive effects unavailable.");
+        // Deux jeux d'échantillons (roms/drivesound/) : Steem SSE par défaut, MAME au choix.
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted("Drive sounds:");
+        ImGui::SameLine();
+        if (ImGui::RadioButton("Steem SSE##drivesoundset", !ui.driveSoundMame) && ui.driveSoundMame) ui.reqDriveSoundSet = 0;
+        theme::tooltip("Samples of a real Epson SMD-480L drive, by Stefan jL, from Steem SSE");
+        ImGui::SameLine();
+        if (ImGui::RadioButton("MAME##drivesoundset", ui.driveSoundMame) && !ui.driveSoundMame) ui.reqDriveSoundSet = 1;
+        theme::tooltip("The 3.5-inch drive samples of MAME (CC0): motor start and stop, steps, four seek speeds");
         ImGui::Separator();
         theme::dimWrapped("Audio latency is set at launch with --audio-latency MS. Changing it "
                           "during playback would rebuild the audio buffer.");

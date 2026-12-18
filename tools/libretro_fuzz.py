@@ -66,6 +66,7 @@ OPTIONS = {
     "neost_pointer": ["enabled", "disabled"],
     "neost_mouse_speed": ["50", "100", "300", "0", "-5", "99999999999", "abc"],
     "neost_drive_sound": ["enabled", "disabled"],
+    "neost_drive_sound_set": ["steem", "mame", "other"],
     "neost_drive_volume": ["0", "75", "200", "-100", "nan"],
     "neost_fast_floppy": ["enabled", "disabled"],
     "neost_machine": ["auto", "st", "ste", "megast", "megaste", "tt", "falcon", "zx81"],

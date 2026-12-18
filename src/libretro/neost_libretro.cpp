@@ -314,7 +314,7 @@ void orderOptions(std::vector<retro_core_option_v2_definition>& defs) {
         // Media : disquettes d'abord
         "neost_fast_floppy", "neost_fast_boot", "neost_drive_a", "neost_drive_b", "neost_disk_control_drive",
         "neost_auto_insert_b", "neost_write_protect", "neost_floppy_writes", "neost_save_floppy",
-        "neost_autorun", "neost_gemdos_writes", "neost_drive_sound", "neost_drive_volume",
+        "neost_autorun", "neost_gemdos_writes", "neost_drive_sound", "neost_drive_sound_set", "neost_drive_volume",
     };
     const auto rank = [](const char* key) {
         for (std::size_t i = 0; i < std::size(kOrder); ++i)
@@ -600,6 +600,12 @@ void buildOptions(int lang) {
           "Le moteur, les pas et les déplacements de tête d'un vrai lecteur Epson (échantillons de Stefan jL, "
           "de STeem SSE), dans system/neost/drivesound. Silencieux lecteur vide."),
         "media", {{"enabled", on}, {"disabled", off}}, "enabled"));
+    defs.push_back(def("neost_drive_sound_set", T("Drive sound samples", "Échantillons du lecteur"),
+        T("Steem SSE: a real Epson drive (Stefan jL), in system/neost/drivesound/epson_smd480l. "
+          "MAME: its 3.5-inch drive (CC0), in system/neost/drivesound/mame_35.",
+          "Steem SSE : un vrai lecteur Epson (Stefan jL), dans system/neost/drivesound/epson_smd480l. "
+          "MAME : son lecteur 3\"½ (CC0), dans system/neost/drivesound/mame_35."),
+        "media", {{"steem", "Steem SSE"}, {"mame", "MAME"}}, "steem"));
     defs.push_back(def("neost_drive_volume", T("Drive sound volume", "Volume des bruits du lecteur"), nullptr, "media",
         {{"25", "25 %"}, {"50", "50 %"}, {"75", "75 %"}, {"100", "100 %"}, {"150", "150 %"}, {"200", "200 %"}}, "75"));
     defs.push_back(def("neost_audio_rate", T("Audio sample rate (reload)", "Débit audio (recharger)"),
@@ -866,6 +872,7 @@ struct Session {
         std::array<float, 2> low{}, dc{};
     } filter;
     uint32_t driveAudioRate = 0;
+    neost::DriveSoundMix::Set driveSet = neost::DriveSoundMix::Set::None;
     bool saveFloppy = false;
     bool megaSteFpu = false;
     bool driveDoubleSided[2] = {true, true};
@@ -1528,7 +1535,21 @@ Crossbar::Output falconOutputOption() {
          : out == "speaker" ? Crossbar::Output::Speaker : Crossbar::Output::Headphone;
 }
 
+// Bruits du lecteur : le jeu choisi (neost_drive_sound_set) dans system/neost/drivesound/<dossier>,
+// sinon des fichiers posés à plat dans drivesound/ (installations faites à la main).
+void loadDriveSounds() {
+    if (g_systemDir.empty() || !g_s.audioRate) return;
+    const auto set = neost::DriveSoundMix::fromName(optionValue("neost_drive_sound_set", "steem"));
+    if (g_s.drive.loaded() && g_s.driveAudioRate == g_s.audioRate && g_s.driveSet == set) return;
+    const fs::path root = fs::path(systemNeostDir()) / "drivesound";
+    if (!g_s.drive.load((root / neost::DriveSoundMix::folder(set)).string(), g_s.audioRate))
+        g_s.drive.load(root.string(), g_s.audioRate);
+    g_s.driveAudioRate = g_s.audioRate;
+    g_s.driveSet = set;
+}
+
 void applyLiveOptions() {
+    loadDriveSounds();
     if (!g_s.machine) return;
     g_s.machine->setFalconOutput(falconOutputOption());
     g_s.machine->setTtSpeaker(optionValue("neost_tt_output", "line") == "speaker");
@@ -3753,10 +3774,7 @@ bool loadContent(const char* path) {
     m.fdc.setSoundSink([](FdcSound e) { if (g_s.fdcEvents.size() < 256) g_s.fdcEvents.push_back(e); });
     g_s.fdcEvents.clear();
     g_s.drive.reset();
-    if ((!g_s.drive.loaded() || g_s.driveAudioRate != g_s.audioRate) && !g_systemDir.empty()) {
-        g_s.drive.load((fs::path(systemNeostDir()) / "drivesound").string(), g_s.audioRate);
-        g_s.driveAudioRate = g_s.audioRate;
-    }
+    loadDriveSounds();
     m.mfp.setColorMonitor(optionValue("neost_monitor", "color") != "mono");
     if (!boot.resolution.empty()) {
         unsigned res = playlistResolution(boot.resolution);

@@ -3103,7 +3103,11 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
 - **Bruits du lecteur sur le bureau** (`drivesound=`) : les événements du FDC
   déclenchent des échantillons de `roms/drivesound/` sur une sortie hôte
   distincte de l'audio Atari. Le lecteur sélectionné doit contenir un média
-  pour jouer ces effets. Le réglage et le gain restent modifiables à chaud.
+  pour jouer ces effets. Le réglage et le gain restent modifiables à chaud. Deux jeux
+  (2026-12-19, `drivesound_set=`, `audio/DriveSoundMix::Set`) : Steem SSE (Epson SMD-480L,
+  défaut) ou MAME 3"½ (CC0 ; arrêt du moteur, quatre déplacements de tête, celui de 6 ms
+  joué) ; aussi l'option libretro `neost_drive_sound_set`. Le puits du FDC est branché même
+  sans sortie : `DriveSound::onEvent` n'empile rien tant qu'elle est coupée.
 - **`neost-headless`** : trace d'instructions façon MAME, registres, IRQ (`--irq`), capture
   PPM, injection clavier (`--keys`) / souris (`--walk-mouse`), bouclage (`--loopback`).
   C'est l'outil de débogage principal.

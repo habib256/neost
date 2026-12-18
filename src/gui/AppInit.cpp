@@ -1144,15 +1144,17 @@ int appInit(App& A, int argc, char** argv) {
     // périphériques qui ne peuvent accepter qu'un seul flux de lecture.
     A.drive = std::make_unique<DriveSound>();
     DriveSound& drive = *A.drive;
-    A.driveSoundAvail = drive.init(resolveData("roms/drivesound/epson_smd480l", exeDir));
+    // Jeu d'échantillons choisi (drivesound_set=) : Steem SSE par défaut, MAME au choix.
+    A.driveSoundAvail = drive.init(resolveData(std::string("roms/drivesound/") +
+                                   neost::DriveSoundMix::folder(neost::DriveSoundMix::fromName(cfg.driveSoundSet)), exeDir));
     A.driveSoundOn = A.driveSoundAvail && cfg.driveSound;
     drive.setEnabled(A.driveSoundOn);
-    if (A.driveSoundAvail) {
-        machine.fdc.setSoundSink([&drive, &machine](FdcSound e) {
-            if (e == FdcSound::MotorOff || machine.fdc.selectedFloppyInserted())
-                drive.onEvent(e);
-        });
-    }
+    // Branché même sans échantillons : un autre jeu choisi plus tard les apporte (onEvent
+    // ne fait rien tant que la sortie est coupée).
+    machine.fdc.setSoundSink([&drive, &machine](FdcSound e) {
+        if (e == FdcSound::MotorOff || machine.fdc.selectedFloppyInserted())
+            drive.onEvent(e);
+    });
     // La chaîne DMA/LMC1992 ne s'applique QUE si la machine courante a le son DMA :
     // sur ST/Mega ST le gain de rattrapage LMC (×2, compensation du ½-YM STE)
     // doublait le YM (clipping) et l'état microwire d'une session STE colorait le ST.
