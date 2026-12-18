@@ -1,45 +1,48 @@
 # Community 70
 
-> 14 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **AudioPacer** (15 connections) — `src/core/Pacing.hpp`
-- **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
-- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
-- **.nominalSamplesForFrame()** (4 connections) — `src/core/Pacing.hpp`
-- **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
-- **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
-- **.fps()** (3 connections) — `src/core/Pacing.hpp`
-- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
-- **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
-- **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
-- **.carry()** (1 connections) — `src/core/Pacing.hpp`
-- **kMaxAdjust** (1 connections) — `src/core/Pacing.hpp`
-- **kServoDivisor** (1 connections) — `src/core/Pacing.hpp`
-- **volSmooth_** (1 connections) — `src/core/Pacing.hpp`
+- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **live** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
 
 ## Relationships
 
-- [Community 509](Community_509.md) (8 shared connections)
-- [Community 94](Community_94.md) (5 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 823](Community_823.md) (2 shared connections)
-- [Community 95](Community_95.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 206](Community_206.md) (5 shared connections)
+- [Community 605](Community_605.md) (3 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 419](Community_419.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Pacing.hpp`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (63%)
-- INFERRED: 14 (37%)
+- EXTRACTED: 30 (77%)
+- INFERRED: 9 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

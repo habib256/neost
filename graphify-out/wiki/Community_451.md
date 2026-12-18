@@ -1,46 +1,36 @@
 # Community 451
 
-> 15 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
-- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.setAutoStart()** (4 connections) — `src/io/GemdosHd.hpp`
-- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
-- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- **time_t** (3 connections)
-- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
-- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
-- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
+- **main()** (7 connections) — `tools/drive_memdiff.py`
+- **Server** (6 connections) — `tools/drive_memdiff.py`
+- **runs()** (3 connections) — `tools/drive_memdiff.py`
+- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
+- **.dump()** (3 connections) — `tools/drive_memdiff.py`
+- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
+- **read_word()** (2 connections) — `tools/drive_memdiff.py`
+- **.close()** (2 connections) — `tools/drive_memdiff.py`
+- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
+- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
+- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (7 shared connections)
-- [Community 118](Community_118.md) (7 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 823](Community_823.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
-- [Community 268](Community_268.md) (1 shared connections)
+- [Community 672](Community_672.md) (3 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `tools/drive_memdiff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (60%)
-- INFERRED: 14 (40%)
+- EXTRACTED: 23 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

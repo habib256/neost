@@ -1,67 +1,62 @@
 # Community 434
 
-> 58 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **Frontend & outillage** (34 connections) — `docs/IMPLEMENTED.md`
 - **** (28 connections) — `src/io/JoystickInput.hpp`
-- **MediaScan.cpp** (20 connections) — `src/io/MediaScan.cpp`
-- **breaklist_logic.cpp** (19 connections) — `tests/breaklist_logic.cpp`
 - **** (15 connections) — `src/io/StJoyBits.hpp`
-- **areSiblingImages()** (10 connections) — `src/io/MediaScan.cpp`
-- **string** (9 connections)
-- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
-- **runUntilStop()** (8 connections) — `tests/breaklist_logic.cpp`
-- **testBeamRun()** (8 connections) — `tests/breaklist_logic.cpp`
 - **compose()** (7 connections) — `src/io/JoystickInput.hpp`
-- **sameGameOtherDisk()** (7 connections) — `src/io/MediaScan.cpp`
-- **testBreakList()** (7 connections) — `tests/breaklist_logic.cpp`
-- **gameDisks()** (6 connections) — `src/io/MediaScan.cpp`
-- **groupLibraryDisks()** (6 connections) — `src/io/MediaScan.cpp`
-- **.archHash()** (5 connections) — `src/core/Machine.hpp`
 - **resolveAssign()** (5 connections) — `src/io/JoystickInput.hpp`
-- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
-- **lowerOf()** (5 connections) — `src/io/MediaScan.cpp`
-- **boot()** (5 connections) — `tests/breaklist_logic.cpp`
-- **check()** (5 connections) — `tests/breaklist_logic.cpp`
 - **Terminal sobre ; la page ROM choisit le modèle (2026-11-13)** (5 connections) — `CHANGELOG.md`
 - **composeAux()** (4 connections) — `src/io/JoystickInput.hpp`
 - **debug()** (4 connections) — `src/io/JoystickInput.hpp`
 - **readStick()** (4 connections) — `src/io/JoystickInput.hpp`
-- *... and 33 more nodes in this community*
+- **readStickRaw()** (4 connections) — `src/io/JoystickInput.hpp`
+- **Dongles joystick au bon port ; tir au clavier sur Alt droit (2026-11-13)** (4 connections) — `CHANGELOG.md`
+- **refillThreshold()** (3 connections) — `src/core/Pacing.hpp`
+- **readAux()** (3 connections) — `src/io/JoystickInput.hpp`
+- **fadeStereo()** (2 connections) — `src/core/Pacing.hpp`
+- **kbdBit()** (2 connections) — `src/io/JoystickInput.hpp`
+- **analogDirections()** (2 connections) — `src/io/StJoyBits.hpp`
+- **GLFWwindow** (2 connections)
+- **AUX_RETURN** (1 connections) — `src/io/JoystickInput.hpp`
+- **AUX_SPACE** (1 connections) — `src/io/JoystickInput.hpp`
+- **ROLE_AUTO** (1 connections) — `src/io/JoystickInput.hpp`
+- **ROLE_OFF** (1 connections) — `src/io/JoystickInput.hpp`
+- **ROLE_PORT0** (1 connections) — `src/io/JoystickInput.hpp`
+- **ROLE_PORT1** (1 connections) — `src/io/JoystickInput.hpp`
+- **DOWN** (1 connections) — `src/io/StJoyBits.hpp`
+- **FIRE** (1 connections) — `src/io/StJoyBits.hpp`
+- **LEFT** (1 connections) — `src/io/StJoyBits.hpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (21 shared connections)
-- [Community 405](Community_405.md) (8 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 165](Community_165.md) (4 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 36](Community_36.md) (3 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 51](Community_51.md) (3 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
 - [Community 68](Community_68.md) (2 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 464](Community_464.md) (1 shared connections)
+- [Community 294](Community_294.md) (1 shared connections)
+- [Community 784](Community_784.md) (1 shared connections)
+- [Community 655](Community_655.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/Machine.hpp`
 - `src/core/Pacing.hpp`
-- `src/core/Shifter.hpp`
 - `src/io/JoystickInput.hpp`
-- `src/io/MediaScan.cpp`
 - `src/io/StJoyBits.hpp`
-- `tests/breaklist_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 142 (70%)
-- INFERRED: 60 (30%)
+- EXTRACTED: 53 (79%)
+- INFERRED: 14 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

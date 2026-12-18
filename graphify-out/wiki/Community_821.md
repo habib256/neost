@@ -1,28 +1,27 @@
 # Community 821
 
-> 3 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **testSccAsync()** (5 connections) — `tests/scc_async_logic.cpp`
-- **scc_async_logic.cpp** (4 connections) — `tests/scc_async_logic.cpp`
-- **main()** (2 connections) — `tests/scc_async_logic.cpp`
+- **Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **writePpm()** (2 connections) — `src/headless/Observe.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_async_logic.cpp`
+- `CHANGELOG.md`
+- `src/headless/Observe.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (62%)
-- INFERRED: 3 (38%)
+- EXTRACTED: 2 (50%)
+- INFERRED: 2 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,42 +1,35 @@
 # Community 510
 
-> 16 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **HLine** (21 connections) — `src/core/Videl.hpp`
-- **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
-- **.baseHz()** (4 connections) — `src/core/Videl.hpp`
-- **.unitToCycle()** (4 connections) — `src/core/Videl.hpp`
-- **clk25** (1 connections) — `src/core/Videl.hpp`
-- **cpp** (1 connections) — `src/core/Videl.hpp`
-- **cycles** (1 connections) — `src/core/Videl.hpp`
-- **div** (1 connections) — `src/core/Videl.hpp`
-- **half** (1 connections) — `src/core/Videl.hpp`
-- **hbb** (1 connections) — `src/core/Videl.hpp`
-- **hbe** (1 connections) — `src/core/Videl.hpp`
-- **len** (1 connections) — `src/core/Videl.hpp`
-- **start** (1 connections) — `src/core/Videl.hpp`
-- **uc** (1 connections) — `src/core/Videl.hpp`
-- **units** (1 connections) — `src/core/Videl.hpp`
-- **valid** (1 connections) — `src/core/Videl.hpp`
+- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
+- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
+- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
+- **vector** (2 connections)
+- **Bus** (1 connections)
+- **DmaSound** (1 connections)
+- **Scheduler** (1 connections)
+- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (7 shared connections)
-- [Community 127](Community_127.md) (4 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 605](Community_605.md) (2 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.hpp`
+- `tests/dmasound_mono_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (77%)
-- INFERRED: 7 (23%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

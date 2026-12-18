@@ -4,29 +4,23 @@
 
 ## Key Concepts
 
-- **.render()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.onEvent()** (5 connections) — `src/audio/DriveSoundMix.hpp`
-- **.mix()** (4 connections) — `src/audio/DriveSoundMix.hpp`
-- **.setMotor()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
+- **Mfp** (1 connections)
+- **Rtc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 640](Community_640.md) (3 shared connections)
-- [Community 478](Community_478.md) (3 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
-- [Community 718](Community_718.md) (1 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.hpp`
-- `src/audio/DriveSoundMix.hpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (60%)
-- INFERRED: 6 (40%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

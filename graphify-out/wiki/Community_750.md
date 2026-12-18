@@ -1,26 +1,26 @@
 # Community 750
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Voice** (5 connections) — `src/audio/DriveSoundMix.hpp`
-- **vector** (2 connections)
-- **gain** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **pcm** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **pos** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **Balayage GLUE — la machine de NeoST contre le modèle GSTMCU** (5 connections) — `docs/GLUE_SWEEP.md`
+- **Les écarts restants, inscrits en référence** (1 connections) — `docs/GLUE_SWEEP.md`
+- **Résultat (2026-11-04)** (1 connections) — `docs/GLUE_SWEEP.md`
+- **Sur un écran entier à 60 Hz** (1 connections) — `docs/GLUE_SWEEP.md`
 
 ## Relationships
 
-- [Community 478](Community_478.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.hpp`
+- `docs/GLUE_SWEEP.md`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

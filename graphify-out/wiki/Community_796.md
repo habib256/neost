@@ -1,28 +1,26 @@
 # Community 796
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **ColorWrite** (6 connections) — `src/core/Shifter.hpp`
-- **colour** (1 connections) — `src/core/Shifter.hpp`
-- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
-- **index** (1 connections) — `src/core/Shifter.hpp`
-- **pc** (1 connections) — `src/core/Shifter.hpp`
+- **Checks** (4 connections) — `tests/ikbd_keycode_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **failures** (1 connections) — `tests/ikbd_keycode_logic.cpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `tests/ikbd_keycode_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

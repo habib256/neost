@@ -1,30 +1,27 @@
 # Community 802
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **1. Feuille de route du TT030 — mesures sur le fer** (6 connections) — `TODO.md`
-- **.gatedLevel()** (2 connections) — `src/io/Scu.hpp`
-- **Autres travaux du projet** (1 connections) — `TODO.md`
-- **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
-- **Références du projet** (1 connections) — `TODO.md`
+- **Checks** (5 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **failures** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 412](Community_412.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `src/io/Scu.hpp`
+- `tests/ikbd_sci_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (71%)
-- INFERRED: 2 (29%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

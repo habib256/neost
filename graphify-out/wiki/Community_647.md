@@ -1,38 +1,31 @@
 # Community 647
 
-> 11 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **ModemPort** (15 connections) — `src/net/HayesModem.hpp`
-- **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (2 connections) — `src/net/HayesModem.hpp`
-- **unique_ptr** (2 connections)
-- **.baud()** (1 connections) — `src/net/HayesModem.hpp`
-- **.rxRoom()** (1 connections) — `src/net/HayesModem.hpp`
-- **.toSt()** (1 connections) — `src/net/HayesModem.hpp`
-- **.dtr()** (1 connections) — `src/net/HayesModem.hpp`
-- **.setRi()** (1 connections) — `src/net/HayesModem.hpp`
-- **.~ModemPort()** (1 connections) — `src/net/HayesModem.hpp`
-- **Mfp** (1 connections)
+- **make_dmasnd_poll_test.py** (8 connections) — `tools/make_dmasnd_poll_test.py`
+- **dbra()** (3 connections) — `tools/make_dmasnd_poll_test.py`
+- **w()** (3 connections) — `tools/make_dmasnd_poll_test.py`
+- **bra_s()** (2 connections) — `tools/make_dmasnd_poll_test.py`
+- **l()** (2 connections) — `tools/make_dmasnd_poll_test.py`
+- **label()** (2 connections) — `tools/make_dmasnd_poll_test.py`
+- **wsum()** (2 connections) — `tools/make_dmasnd_poll_test.py`
 
 ## Relationships
 
-- [Community 56](Community_56.md) (3 shared connections)
-- [Community 424](Community_424.md) (2 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 531](Community_531.md) (1 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
+- [Community 696](Community_696.md) (4 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 672](Community_672.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.hpp`
+- `tools/make_dmasnd_poll_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

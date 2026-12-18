@@ -1,34 +1,27 @@
 # Community 664
 
-> 11 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Rig** (13 connections) — `tests/touch_hold_logic.cpp`
-- **.fireSeen()** (1 connections) — `tests/touch_hold_logic.cpp`
-- **vector** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/touch_hold_logic.cpp`
-- **live** (1 connections) — `tests/touch_hold_logic.cpp`
-- **mfp** (1 connections) — `tests/touch_hold_logic.cpp`
-- **out** (1 connections) — `tests/touch_hold_logic.cpp`
-- **sched** (1 connections) — `tests/touch_hold_logic.cpp`
+- **SmallRam** (6 connections) — `tests/debug_launch_logic.cpp`
+- **.read()** (1 connections) — `tests/debug_launch_logic.cpp`
+- **.write()** (1 connections) — `tests/debug_launch_logic.cpp`
+- **map** (1 connections)
+- **paint::Memory** (1 connections)
+- **bytes** (1 connections) — `tests/debug_launch_logic.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/touch_hold_logic.cpp`
+- `tests/debug_launch_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

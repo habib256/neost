@@ -1,13 +1,15 @@
 # Community 81
 
-> 30 nodes
+> 58 nodes
 
 ## Key Concepts
 
 - **Nova** (25 connections) — `src/io/Nova.hpp`
+- **Registers** (25 connections) — `src/io/Nova.hpp`
 - **Nova.cpp** (20 connections) — `src/io/Nova.cpp`
 - **.render()** (10 connections) — `src/io/Nova.hpp`
-- **.peekMemory()** (7 connections) — `src/io/Nova.hpp`
+- **.setNovaEnabled()** (8 connections) — `src/core/Bus.hpp`
+- **.configure()** (8 connections) — `src/Workstation.hpp`
 - **.resetNova()** (7 connections) — `src/core/Bus.hpp`
 - **.planarAccess()** (6 connections) — `src/io/Nova.hpp`
 - **.readMemory()** (6 connections) — `src/io/Nova.hpp`
@@ -27,32 +29,34 @@
 - **Nova::packed()** (2 connections) — `src/io/Nova.cpp`
 - **argb()** (2 connections) — `src/io/Nova.cpp`
 - **expand5()** (2 connections) — `src/io/Nova.cpp`
-- **expand6()** (2 connections) — `src/io/Nova.cpp`
-- **array** (1 connections)
-- *... and 5 more nodes in this community*
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 175](Community_175.md) (8 shared connections)
+- [Community 14](Community_14.md) (15 shared connections)
 - [Community 405](Community_405.md) (4 shared connections)
 - [Community 292](Community_292.md) (4 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 233](Community_233.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 120](Community_120.md) (1 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 820](Community_820.md) (1 shared connections)
+- [Community 419](Community_419.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 
 ## Source Files
 
+- `src/Workstation.hpp`
 - `src/core/Bus.hpp`
 - `src/io/Nova.cpp`
 - `src/io/Nova.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (64%)
-- INFERRED: 30 (36%)
+- EXTRACTED: 83 (69%)
+- INFERRED: 37 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

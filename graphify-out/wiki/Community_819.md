@@ -4,24 +4,23 @@
 
 ## Key Concepts
 
-- **ikbd_monitor_machine_logic.cpp** (6 connections) — `tests/ikbd_monitor_machine_logic.cpp`
-- **testIkbdMonitorMachine()** (3 connections) — `tests/ikbd_monitor_machine_logic.cpp`
-- **main()** (2 connections) — `tests/ikbd_monitor_machine_logic.cpp`
+- **pictureTexture()** (4 connections) — `src/gui/RewindWindow.cpp`
+- **vector** (1 connections)
+- **ImTextureID** (1 connections)
 
 ## Relationships
 
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_monitor_machine_logic.cpp`
+- `src/gui/RewindWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (88%)
-- INFERRED: 1 (12%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

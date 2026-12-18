@@ -1,52 +1,40 @@
 # Community 157
 
-> 38 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **joy_core()** (14 connections) — `tools/run_libretro.py`
-- **press()** (13 connections) — `tools/run_libretro.py`
-- **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
-- **case_input_devices()** (7 connections) — `tools/run_libretro.py`
-- **case_input_keys()** (7 connections) — `tools/run_libretro.py`
-- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
-- **case_input_direction_routes()** (6 connections) — `tools/run_libretro.py`
-- **case_input_ports()** (6 connections) — `tools/run_libretro.py`
-- **case_input_profile()** (6 connections) — `tools/run_libretro.py`
-- **case_performance_counters()** (6 connections) — `tools/run_libretro.py`
-- **joy_log()** (6 connections) — `tools/run_libretro.py`
-- **keyboard_modifiers()** (6 connections) — `tools/run_libretro.py`
-- **osk_flags()** (6 connections) — `tools/run_libretro.py`
-- **case_input_generic_analog()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_shared_key()** (5 connections) — `tools/run_libretro.py`
-- **descriptor()** (5 connections) — `tools/run_libretro.py`
-- **case_keyboard_shared_sources()** (4 connections) — `tools/run_libretro.py`
-- **fire()** (4 connections) — `tools/run_libretro.py`
-- **case_keyboard_alias()** (3 connections) — `tools/run_libretro.py`
-- **case_playlist_hotkey_single_image()** (3 connections) — `tools/run_libretro.py`
-- **show_performance()** (2 connections) — `tools/run_libretro.py`
-- **shift()** (1 connections) — `tools/run_libretro.py`
-- **text_mask()** (1 connections) — `tools/run_libretro.py`
-- **Disques compacts dans Disc Control : une liste .m3u de deux disques (`.cue`…** (1 connections) — `tools/run_libretro.py`
-- **Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste…** (1 connections) — `tools/run_libretro.py`
-- *... and 13 more nodes in this community*
+- **Options** (18 connections) — `src/core/HeatMapView.hpp`
+- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
+- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
+- **fadeFrames** (1 connections) — `src/core/HeatMapView.hpp`
+- **fill** (1 connections) — `src/core/HeatMapView.hpp`
+- **glow** (1 connections) — `src/core/HeatMapView.hpp`
+- **inspector** (1 connections) — `src/core/HeatMapView.hpp`
+- **minimap** (1 connections) — `src/core/HeatMapView.hpp`
+- **regions** (1 connections) — `src/core/HeatMapView.hpp`
+- **rowCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **show** (1 connections) — `src/core/HeatMapView.hpp`
+- **showCartIo** (1 connections) — `src/core/HeatMapView.hpp`
+- **showRom** (1 connections) — `src/core/HeatMapView.hpp`
+- **showTtRam** (1 connections) — `src/core/HeatMapView.hpp`
+- **stRamBanks** (1 connections) — `src/core/HeatMapView.hpp`
+- **symbols** (1 connections) — `src/core/HeatMapView.hpp`
+- **trail** (1 connections) — `src/core/HeatMapView.hpp`
+- **video** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (23 shared connections)
-- [Community 114](Community_114.md) (7 shared connections)
-- [Community 23](Community_23.md) (5 shared connections)
-- [Community 100](Community_100.md) (3 shared connections)
-- [Community 321](Community_321.md) (2 shared connections)
+- [Community 477](Community_477.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,31 +1,28 @@
 # Community 676
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **WrittenTrack.cpp** (7 connections) — `src/io/WrittenTrack.cpp`
-- **decode()** (6 connections) — `src/io/WrittenTrack.cpp`
-- **parseReadback()** (5 connections) — `src/io/WrittenTrack.cpp`
-- **readback()** (5 connections) — `src/io/WrittenTrack.cpp`
-- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
-- **vector** (4 connections)
-- **Sector** (4 connections)
-- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **time_point** (2 connections)
+- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 561](Community_561.md) (1 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/WrittenTrack.cpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

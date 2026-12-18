@@ -1,6 +1,6 @@
 # Community 89
 
-> 81 nodes
+> 82 nodes
 
 ## Key Concepts
 
@@ -29,20 +29,22 @@
 - **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
 - **.page3Read()** (3 connections) — `src/io/Ne2000.hpp`
 - **.powerUpConfig()** (3 connections) — `src/io/Ne2000.hpp`
-- *... and 56 more nodes in this community*
+- *... and 57 more nodes in this community*
 
 ## Relationships
 
-- [Community 183](Community_183.md) (8 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 820](Community_820.md) (5 shared connections)
 - [Community 291](Community_291.md) (4 shared connections)
-- [Community 319](Community_319.md) (4 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 233](Community_233.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 - [Community 504](Community_504.md) (1 shared connections)
+- [Community 655](Community_655.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +54,7 @@
 ## Audit Trail
 
 - EXTRACTED: 138 (83%)
-- INFERRED: 28 (17%)
+- INFERRED: 29 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

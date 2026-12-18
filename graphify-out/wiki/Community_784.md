@@ -1,59 +1,63 @@
 # Community 784
 
-> 60 nodes
+> 61 nodes
 
 ## Key Concepts
 
 - **neost_libretro.cpp** (250 connections) — `src/libretro/neost_libretro.cpp`
-- **optionValue()** (24 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_unserialize()** (19 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_run()** (34 connections) — `src/libretro/neost_libretro.cpp`
 - **applyInput()** (15 connections) — `src/libretro/neost_libretro.cpp`
-- **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_load_game()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **readRuntimeOptions()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **.motorOn()** (7 connections) — `src/io/Fdc.hpp`
+- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
 - **applyPolledKeys()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **array** (7 connections)
-- **falconOutputOption()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **noteOtherFolder()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **bootPhase()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **cheatBanks()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **contentWantsSte()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **polledKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **tosAvailableFor()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **updateHostKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **ttNvramToMachine()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **updateDriveLeds()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **2026-11-27 — Restes de la chasse : TAI au RESET, états forgés, web, fuzz des archives** (5 connections) — `CHANGELOG.md`
+- **applyCheats()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **archiveCacheName()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **asciiAlnum()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **asciiLower()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **manualReset()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **nextCompanionName()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **readKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **releaseKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **RETRO_CALLCONV onKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **rootHasProgram()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **unsignedOption()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 35 more nodes in this community*
+- *... and 36 more nodes in this community*
 
 ## Relationships
 
-- [Community 48](Community_48.md) (92 shared connections)
-- [Community 76](Community_76.md) (43 shared connections)
-- [Community 823](Community_823.md) (31 shared connections)
-- [Community 757](Community_757.md) (28 shared connections)
-- [Community 401](Community_401.md) (13 shared connections)
-- [Community 881](Community_881.md) (12 shared connections)
-- [Community 99](Community_99.md) (8 shared connections)
-- [Community 405](Community_405.md) (8 shared connections)
-- [Community 207](Community_207.md) (7 shared connections)
-- [Community 51](Community_51.md) (5 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 94](Community_94.md) (3 shared connections)
+- [Community 48](Community_48.md) (67 shared connections)
+- [Community 76](Community_76.md) (37 shared connections)
+- [Community 401](Community_401.md) (31 shared connections)
+- [Community 823](Community_823.md) (24 shared connections)
+- [Community 757](Community_757.md) (23 shared connections)
+- [Community 881](Community_881.md) (13 shared connections)
+- [Community 207](Community_207.md) (12 shared connections)
+- [Community 69](Community_69.md) (12 shared connections)
+- [Community 541](Community_541.md) (8 shared connections)
+- [Community 655](Community_655.md) (8 shared connections)
+- [Community 99](Community_99.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/STEEM_DIVERGENCES.md`
+- `src/core/Machine.hpp`
+- `src/io/Fdc.hpp`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 371 (96%)
-- INFERRED: 15 (4%)
+- EXTRACTED: 340 (88%)
+- INFERRED: 47 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

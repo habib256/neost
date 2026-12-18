@@ -1,38 +1,30 @@
 # Community 636
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **MoiraSerialization.h** (13 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **archiveBits()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **checkArchiveType()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **type_traits** (3 connections)
-- **runtime_error** (1 connections)
+- **main()** (5 connections) — `tools/run_printer.py`
+- **read_png()** (4 connections) — `tools/run_printer.py`
+- **program()** (3 connections) — `tools/run_printer.py`
+- **check()** (1 connections) — `tools/run_printer.py`
+- **ink()** (1 connections) — `tools/run_printer.py`
+- **Path** (1 connections)
+- **Programme GEMDOS : Bconout(PRN, octet) pour chaque octet de `payload`, puis…** (1 connections) — `tools/run_printer.py`
+- **(largeur, hauteur, rangées RVB) d'un PNG 8 bits RVB non entrelacé (util/Png).** (1 connections) — `tools/run_printer.py`
 
 ## Relationships
 
-- [Community 284](Community_284.md) (4 shared connections)
-- [Community 549](Community_549.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 391](Community_391.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 474](Community_474.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
+- [Community 672](Community_672.md) (3 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraSerialization.h`
+- `tools/run_printer.py`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

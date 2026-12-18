@@ -1,6 +1,6 @@
 # Community 284
 
-> 188 nodes
+> 187 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **pageMask** (8 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
 - **MMUModel** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
 - **.atcFind()** (7 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- *... and 163 more nodes in this community*
+- *... and 162 more nodes in this community*
 
 ## Relationships
 
 - [Community 2](Community_2.md) (52 shared connections)
-- [Community 16](Community_16.md) (18 shared connections)
-- [Community 26](Community_26.md) (9 shared connections)
-- [Community 391](Community_391.md) (8 shared connections)
+- [Community 16](Community_16.md) (23 shared connections)
+- [Community 125](Community_125.md) (8 shared connections)
+- [Community 26](Community_26.md) (8 shared connections)
 - [Community 134](Community_134.md) (7 shared connections)
-- [Community 112](Community_112.md) (6 shared connections)
-- [Community 125](Community_125.md) (6 shared connections)
 - [Community 27](Community_27.md) (5 shared connections)
-- [Community 636](Community_636.md) (4 shared connections)
+- [Community 391](Community_391.md) (4 shared connections)
+- [Community 112](Community_112.md) (4 shared connections)
+- [Community 491](Community_491.md) (4 shared connections)
 - [Community 102](Community_102.md) (4 shared connections)
-- [Community 8](Community_8.md) (4 shared connections)
-- [Community 354](Community_354.md) (3 shared connections)
+- [Community 549](Community_549.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
 
 ## Source Files
 
@@ -65,7 +65,7 @@
 ## Audit Trail
 
 - EXTRACTED: 424 (87%)
-- INFERRED: 63 (13%)
+- INFERRED: 61 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

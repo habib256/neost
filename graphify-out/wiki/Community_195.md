@@ -1,6 +1,6 @@
 # Community 195
 
-> 52 nodes
+> 53 nodes
 
 ## Key Concepts
 
@@ -21,6 +21,7 @@
 - **.printDebug()** (2 connections) — `src/audio/Mt32Synth.cpp`
 - **Mt32Synth::clearEvents()** (2 connections) — `src/audio/Mt32Synth.cpp`
 - **Mt32Synth::panic()** (2 connections) — `src/audio/Mt32Synth.cpp`
+- **.setGain()** (2 connections) — `src/audio/Mt32Synth.hpp`
 - **dataBytesFor()** (2 connections) — `src/audio/Mt32Synth.cpp`
 - **string** (2 connections)
 - **vector** (2 connections)
@@ -28,18 +29,16 @@
 - **.available()** (1 connections) — `src/audio/Mt32Synth.hpp`
 - **.clearEvents()** (1 connections) — `src/audio/Mt32Synth.hpp`
 - **.close()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **.panic()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- *... and 27 more nodes in this community*
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 94](Community_94.md) (7 shared connections)
+- [Community 541](Community_541.md) (9 shared connections)
 - [Community 360](Community_360.md) (5 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
-- [Community 392](Community_392.md) (2 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 655](Community_655.md) (2 shared connections)
 - [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
@@ -49,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 80 (88%)
-- INFERRED: 11 (12%)
+- EXTRACTED: 80 (87%)
+- INFERRED: 12 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

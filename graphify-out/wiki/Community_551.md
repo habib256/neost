@@ -1,38 +1,38 @@
 # Community 551
 
-> 13 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
-- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
-- **.shapeWrites()** (2 connections) — `src/core/YM2149.hpp`
-- **.YmDump()** (2 connections) — `src/headless/YmDump.hpp`
-- **.save()** (2 connections) — `src/headless/YmDump.hpp`
-- **YM2149** (2 connections)
-- **array** (1 connections)
+- **main()** (8 connections) — `tests/nat_backend_test.cpp`
+- **NatBackend::available()** (6 connections) — `src/net/NatBackend.cpp`
+- **nat_backend_test.cpp** (6 connections) — `tests/nat_backend_test.cpp`
+- **.recv()** (4 connections) — `src/net/NatBackend.hpp`
+- **.send()** (3 connections) — `src/net/NatBackend.hpp`
+- **check()** (2 connections) — `tests/nat_backend_test.cpp`
 - **vector** (1 connections)
-- **changed_** (1 connections) — `src/headless/YmDump.hpp`
-- **clock_** (1 connections) — `src/headless/YmDump.hpp`
-- **frames_** (1 connections) — `src/headless/YmDump.hpp`
-- **rate_** (1 connections) — `src/headless/YmDump.hpp`
-- **writes_** (1 connections) — `src/headless/YmDump.hpp`
+- **natpacket** (1 connections)
+- **socketcompat** (1 connections)
 
 ## Relationships
 
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
+- [Community 40](Community_40.md) (4 shared connections)
+- [Community 820](Community_820.md) (4 shared connections)
+- [Community 377](Community_377.md) (3 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.hpp`
-- `src/headless/YmDump.hpp`
+- `src/net/NatBackend.cpp`
+- `src/net/NatBackend.hpp`
+- `tests/nat_backend_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 18 (78%)
+- INFERRED: 5 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

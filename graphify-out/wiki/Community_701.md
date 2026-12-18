@@ -1,33 +1,30 @@
 # Community 701
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
-- **.claimsFpu()** (2 connections) — `src/core/Bus.hpp`
-- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (2 connections) — `TODO.md`
-- **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
-- **3.2 MFP 68901** (1 connections) — `TODO.md`
-- **3.3 Blitter** (1 connections) — `TODO.md`
-- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (1 connections) — `TODO.md`
-- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
+- **probe_program()** (9 connections) — `tools/check_workstation_install.py`
+- **branch()** (3 connections) — `tools/check_workstation_install.py`
+- **pcrel()** (3 connections) — `tools/check_workstation_install.py`
+- **w()** (3 connections) — `tools/check_workstation_install.py`
+- **l()** (1 connections) — `tools/check_workstation_install.py`
+- **C:\\PERSIST.TXT : deux résultats (Fsocket, Fsendto vers 10.0.2.2:9) puis une…** (1 connections) — `tools/check_workstation_install.py`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
+- [Community 557](Community_557.md) (3 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `src/core/Bus.hpp`
+- `tools/check_workstation_install.py`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

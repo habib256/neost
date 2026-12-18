@@ -1,40 +1,31 @@
 # Community 578
 
-> 13 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
-- **.attach()** (9 connections) — `src/io/Isp1160.hpp`
-- **.cartRead()** (7 connections) — `src/io/Isp1160.hpp`
-- **.keyEvent()** (4 connections) — `src/io/Isp1160.hpp`
-- **.mouseEvent()** (4 connections) — `src/io/Isp1160.hpp`
-- **.setClock()** (4 connections) — `src/io/Isp1160.hpp`
-- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
-- **main()** (3 connections) — `tests/fuzz_devices.cpp`
-- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
-- **function** (2 connections)
-- **path** (2 connections)
-- **string** (1 connections)
-- **Kind** (1 connections)
+- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
+- **.ParentDirTime()** (2 connections) — `src/io/GemdosHd.cpp`
+- **.~ParentDirTime()** (1 connections) — `src/io/GemdosHd.cpp`
+- **.operator=()** (1 connections) — `src/io/GemdosHd.cpp`
+- **file_time_type** (1 connections)
+- **path** (1 connections)
+- **dir_** (1 connections) — `src/io/GemdosHd.cpp`
+- **ok_** (1 connections) — `src/io/GemdosHd.cpp`
+- **time_** (1 connections) — `src/io/GemdosHd.cpp`
 
 ## Relationships
 
-- [Community 45](Community_45.md) (10 shared connections)
-- [Community 183](Community_183.md) (7 shared connections)
-- [Community 319](Community_319.md) (6 shared connections)
-- [Community 548](Community_548.md) (2 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
+- [Community 118](Community_118.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Isp1160.hpp`
-- `tests/fuzz_devices.cpp`
+- `src/io/GemdosHd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (54%)
-- INFERRED: 18 (46%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

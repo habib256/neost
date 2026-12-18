@@ -1,6 +1,6 @@
 # Community 172
 
-> 42 nodes
+> 36 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **report()** (19 connections) — `src/core/DebugReport.cpp`
 - **Machine** (17 connections)
 - **videlView()** (11 connections) — `src/core/DebugReport.cpp`
-- **ideView()** (10 connections) — `src/core/DebugReport.cpp`
 - **mmuView()** (10 connections) — `src/core/DebugReport.cpp`
 - **rtcView()** (10 connections) — `src/core/DebugReport.cpp`
 - **sccView()** (10 connections) — `src/core/DebugReport.cpp`
@@ -29,34 +28,33 @@
 - **falconModeText()** (3 connections) — `src/core/DebugReport.cpp`
 - **nvramChecksumOk()** (3 connections) — `src/core/DebugReport.cpp`
 - **nvramFixChecksum()** (3 connections) — `src/core/DebugReport.cpp`
-- *... and 17 more nodes in this community*
+- **onOff()** (3 connections) — `src/core/DebugReport.cpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (12 shared connections)
-- [Community 51](Community_51.md) (8 shared connections)
+- [Community 541](Community_541.md) (11 shared connections)
 - [Community 133](Community_133.md) (4 shared connections)
 - [Community 179](Community_179.md) (4 shared connections)
 - [Community 64](Community_64.md) (4 shared connections)
-- [Community 85](Community_85.md) (4 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
+- [Community 464](Community_464.md) (4 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 526](Community_526.md) (2 shared connections)
 - [Community 6](Community_6.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
 - [Community 357](Community_357.md) (2 shared connections)
-- [Community 170](Community_170.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/DebugReport.cpp`
 - `src/core/DebugReport.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 121 (74%)
-- INFERRED: 42 (26%)
+- EXTRACTED: 116 (76%)
+- INFERRED: 36 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,26 +1,29 @@
 # Community 698
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Result** (4 connections) — `src/io/UsbDevice.hpp`
-- **Ack** (1 connections) — `src/io/UsbDevice.hpp`
-- **Nak** (1 connections) — `src/io/UsbDevice.hpp`
-- **Stall** (1 connections) — `src/io/UsbDevice.hpp`
+- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_extended_read_logic.cpp`
+- **.extended()** (2 connections) — `tests/scc_extended_read_logic.cpp`
+- **.ExtendedRig()** (2 connections) — `tests/scc_extended_read_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_extended_read_logic.cpp`
 
 ## Relationships
 
-- [Community 22](Community_22.md) (1 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/UsbDevice.hpp`
+- `tests/scc_extended_read_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

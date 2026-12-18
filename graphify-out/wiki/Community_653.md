@@ -1,6 +1,6 @@
 # Community 653
 
-> 17 nodes
+> 13 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
 - **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
 - **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
-- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
 - **runDueFrames()** (5 connections) — `src/web/main_web.cpp`
 - **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
 - **touchLeft()** (5 connections) — `src/web/main_web.cpp`
@@ -17,22 +16,18 @@
 - **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
 - **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
 - **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
-- **neost_web_park_due()** (3 connections) — `src/web/main_web.cpp`
-- **pollHostInput()** (3 connections) — `src/web/main_web.cpp`
 - **mainLoop()** (2 connections) — `src/web/main_web.cpp`
-- **function** (2 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (24 shared connections)
+- [Community 68](Community_68.md) (20 shared connections)
 - [Community 668](Community_668.md) (2 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
-- [Community 823](Community_823.md) (1 shared connections)
+- [Community 784](Community_784.md) (2 shared connections)
+- [Community 464](Community_464.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 - [Community 51](Community_51.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
 
 ## Source Files
 
@@ -40,8 +35,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 48 (87%)
-- INFERRED: 7 (13%)
+- EXTRACTED: 39 (85%)
+- INFERRED: 7 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,59 +1,60 @@
 # Community 52
 
-> 43 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **write_floppy()** (49 connections) — `tools/run_libretro.py`
-- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
-- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
-- **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
-- **case_disk_control_state()** (6 connections) — `tools/run_libretro.py`
-- **case_autorun()** (5 connections) — `tools/run_libretro.py`
-- **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
-- **case_playlist_hatarib()** (5 connections) — `tools/run_libretro.py`
-- **case_tos_fallback()** (5 connections) — `tools/run_libretro.py`
-- **case_touch_pointer()** (5 connections) — `tools/run_libretro.py`
-- **case_archive_as_disk()** (4 connections) — `tools/run_libretro.py`
-- **setup()** (4 connections) — `tools/run_libretro.py`
-- **case_netplay_join_after_restart()** (4 connections) — `tools/run_libretro.py`
-- **case_video_doubling()** (4 connections) — `tools/run_libretro.py`
-- **case_fast_floppy()** (3 connections) — `tools/run_libretro.py`
-- **frames_to_title()** (3 connections) — `tools/run_libretro.py`
-- **floppy()** (3 connections) — `tools/run_libretro.py`
-- **_flopwr_twice_prg()** (3 connections) — `tools/run_libretro.py`
-- **alloc()** (2 connections) — `tools/run_libretro.py`
-- **fat()** (2 connections) — `tools/run_libretro.py`
-- **swap()** (1 connections) — `tools/run_libretro.py`
-- **legacy()** (1 connections) — `tools/run_libretro.py`
-- **tray()** (1 connections) — `tools/run_libretro.py`
-- **until()** (1 connections) — `tools/run_libretro.py`
-- *... and 18 more nodes in this community*
+- **StxImage.cpp** (58 connections) — `src/io/StxImage.cpp`
+- **.parse()** (12 connections) — `src/io/StxImage.hpp`
+- **vector** (12 connections)
+- **.replaceSttTrack()** (10 connections) — `src/io/StxImage.hpp`
+- **.writeSttSector()** (10 connections) — `src/io/StxImage.hpp`
+- **.hasSttSignature()** (8 connections) — `src/io/StxImage.hpp`
+- **SttField** (7 connections) — `src/io/StxImage.cpp`
+- **.writeSttTrack()** (7 connections) — `src/io/StxImage.hpp`
+- **.isStt()** (6 connections) — `src/io/StxImage.hpp`
+- **rd16le()** (6 connections) — `src/io/StxImage.cpp`
+- **sttRecord()** (6 connections) — `src/io/StxImage.cpp`
+- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
+- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
+- **StxImage::parseStt()** (5 connections) — `src/io/StxImage.cpp`
+- **crc16()** (5 connections) — `src/io/StxImage.cpp`
+- **sttDataField()** (5 connections) — `src/io/StxImage.cpp`
+- **sttTrackFromTable()** (5 connections) — `src/io/StxImage.cpp`
+- **data** (5 connections) — `src/io/StxImage.cpp`
+- **StxImage::sides()** (4 connections) — `src/io/StxImage.cpp`
+- **StxImage::tracksPerSide()** (4 connections) — `src/io/StxImage.cpp`
+- **put16le()** (4 connections) — `src/io/StxImage.cpp`
+- **rd32le()** (4 connections) — `src/io/StxImage.cpp`
+- **sttMatches()** (4 connections) — `src/io/StxImage.cpp`
+- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
+- **put32le()** (3 connections) — `src/io/StxImage.cpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (32 shared connections)
-- [Community 100](Community_100.md) (10 shared connections)
-- [Community 672](Community_672.md) (7 shared connections)
-- [Community 779](Community_779.md) (4 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 65](Community_65.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 204](Community_204.md) (2 shared connections)
-- [Community 117](Community_117.md) (2 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 244](Community_244.md) (2 shared connections)
+- [Community 197](Community_197.md) (22 shared connections)
+- [Community 67](Community_67.md) (10 shared connections)
+- [Community 641](Community_641.md) (7 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
+- [Community 655](Community_655.md) (3 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 580](Community_580.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 118 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 117 (87%)
+- INFERRED: 17 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

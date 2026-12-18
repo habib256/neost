@@ -1,55 +1,48 @@
 # Community 203
 
-> 37 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **ComposeParams** (21 connections) — `src/core/HeatMapView.hpp`
-- **LevelTable** (15 connections) — `src/core/HeatMapView.hpp`
-- **Layout** (12 connections) — `src/core/HeatMapView.hpp`
-- **vector** (9 connections)
-- **Axis** (7 connections) — `src/core/HeatMapView.hpp`
-- **.rebuilds()** (2 connections) — `src/core/HeatMapView.hpp`
-- **.trail()** (2 connections) — `src/core/HeatMapView.hpp`
-- **bounds** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooled** (1 connections) — `src/core/HeatMapView.hpp`
-- **s0** (1 connections) — `src/core/HeatMapView.hpp`
-- **s1** (1 connections) — `src/core/HeatMapView.hpp`
-- **changed** (1 connections) — `src/core/HeatMapView.hpp`
-- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
-- **heat** (1 connections) — `src/core/HeatMapView.hpp`
-- **layout** (1 connections) — `src/core/HeatMapView.hpp`
-- **levels** (1 connections) — `src/core/HeatMapView.hpp`
-- **map** (1 connections) — `src/core/HeatMapView.hpp`
-- **maxCount** (1 connections) — `src/core/HeatMapView.hpp`
-- **now** (1 connections) — `src/core/HeatMapView.hpp`
-- **show** (1 connections) — `src/core/HeatMapView.hpp`
-- **t** (1 connections) — `src/core/HeatMapView.hpp`
-- **viewH** (1 connections) — `src/core/HeatMapView.hpp`
-- **viewW** (1 connections) — `src/core/HeatMapView.hpp`
-- **HeatMap** (1 connections)
-- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 12 more nodes in this community*
+- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
+- **matchMachinePreset()** (8 connections) — `src/core/MachinePresets.cpp`
+- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
+- **MachinePreset** (8 connections)
+- **nativeEmuTos()** (7 connections) — `src/core/MachinePresets.cpp`
+- **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
+- **atariRank()** (5 connections) — `src/core/MachinePresets.cpp`
+- **presetHasFpuSocket()** (4 connections) — `src/core/MachinePresets.cpp`
+- **findMachinePreset()** (3 connections) — `src/core/MachinePresets.cpp`
+- **machinePresets()** (3 connections) — `src/core/MachinePresets.cpp`
+- **neost_boot_rom()** (3 connections) — `src/web/main_web.cpp`
+- **size_t** (3 connections)
+- **2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon** (3 connections) — `CHANGELOG.md`
+- **string** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 18](Community_18.md) (10 shared connections)
-- [Community 477](Community_477.md) (4 shared connections)
-- [Community 745](Community_745.md) (2 shared connections)
-- [Community 162](Community_162.md) (2 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 146](Community_146.md) (1 shared connections)
+- [Community 51](Community_51.md) (6 shared connections)
+- [Community 881](Community_881.md) (3 shared connections)
+- [Community 273](Community_273.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 68](Community_68.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 679](Community_679.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `CHANGELOG.md`
+- `src/core/MachinePresets.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 36 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

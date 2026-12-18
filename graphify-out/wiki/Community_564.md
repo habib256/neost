@@ -1,30 +1,32 @@
 # Community 564
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **FloatFlags** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **ALL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **DIV_BY_ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **INEXACT** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **OVFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **SIG_NAN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **UNFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **Line** (10 connections) — `src/core/M68kOperand.hpp`
+- **optional** (2 connections)
+- **string** (2 connections)
+- **vector** (1 connections)
+- **mnemonic** (1 connections) — `src/core/M68kOperand.hpp`
+- **ok** (1 connections) — `src/core/M68kOperand.hpp`
+- **ops** (1 connections) — `src/core/M68kOperand.hpp`
+- **pcResolved** (1 connections) — `src/core/M68kOperand.hpp`
+- **size** (1 connections) — `src/core/M68kOperand.hpp`
 
 ## Relationships
 
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnv.h`
+- `src/core/M68kOperand.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

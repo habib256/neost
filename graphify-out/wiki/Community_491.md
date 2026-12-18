@@ -1,42 +1,50 @@
 # Community 491
 
-> 18 nodes
+> 37 nodes
 
 ## Key Concepts
 
+- **.getClock()** (20 connections) — `extern/moira/Moira/Moira.h`
 - **willInterrupt()** (13 connections) — `src/core/Cpu68k.cpp`
 - **NeostMoira** (12 connections) — `src/core/Cpu68k.cpp`
+- **syncElapsed()** (11 connections) — `src/core/Cpu68k.cpp`
 - **Convergence Moira ↔ WinUAE — chantier « full timing-engine » (beam-sync)** (10 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- **.setClock()** (8 connections) — `src/core/Crossbar.hpp`
+- **IrqMode** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **readIrqVector()** (6 connections) — `src/core/Cpu68k.cpp`
 - **Le CPU (Moira, cycle-exact)** (6 connections) — `DEV.md`
+- **sync()** (5 connections) — `src/core/Cpu68k.cpp`
+- **syncWithBlitter()** (5 connections) — `src/core/Cpu68k.cpp`
+- **willAccessBus()** (5 connections) — `src/core/Cpu68k.cpp`
 - **.disassemble()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **.readIrqVector()** (4 connections) — `tools/moira_bare_bench.cpp`
+- **dfbBridgeWait()** (4 connections) — `src/core/Cpu68k.cpp`
+- **dfbMotherboardClocks()** (4 connections) — `src/core/Cpu68k.cpp`
 - **Ports, cartouches et clés** (4 connections) — `docs/IMPLEMENTED.md`
 - **7. CHANTIER RESTANT (plus de deadlock, mais EL scramble en jeu)** (4 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
 - **Patch local : instruction illégale délégable (`illegalOpcodeHook`) (2026-10-01)** (4 connections) — `extern/moira/NEOST_VENDOR.md`
+- **runBlitter()** (3 connections) — `src/core/Cpu68k.cpp`
 - **2. Carte des divergences (source-grounded, 3 agents — file:line des DEUX côtés)** (3 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
 - **4. Implémenté (RAM_SLOT+IACK DÉFAUT ON depuis 2026-06-17 ; toggle via `=0`)** (3 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
 - **Patch local : hooks d'IACK (`iackSyncBefore` / `iackSyncAfter`)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Clé Steinberg sur le port cartouche : `CubaseDongle` (2026-08-23)** (2 connections) — `CHANGELOG.md`
-- **1. L'outil n°1 — harnais différentiel de cycles (Moira ↔ WinUAE)** (2 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- **3. Vérités MESURÉES cette session (corrigent la mémoire)** (1 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- **5. ✅ CONVERGENCE INSTRUCTION — COMPLÈTE (validée par workflow 6 classes)** (1 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- **6. ✅ FONDATION CORRIGÉE — dispatch BLOC (Enchanted Land DÉBLOQUÉ)** (1 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- **8. 🎯 PLAN D'ATTAQUE COORDONNÉ (refonte beam-sync) — pour la prochaine passe** (1 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- **(archive) Sous-problèmes d'entrée d'IRQ — désormais RAFFINEMENTS, plus des blocages** (1 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- **.Bench()** (2 connections) — `tests/crossbar_logic.cpp`
+- **stoppedState()** (2 connections) — `src/core/Cpu68k.cpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 26](Community_26.md) (5 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 471](Community_471.md) (2 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
-- [Community 631](Community_631.md) (1 shared connections)
-- [Community 671](Community_671.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
-- [Community 354](Community_354.md) (1 shared connections)
-- [Community 448](Community_448.md) (1 shared connections)
+- [Community 27](Community_27.md) (23 shared connections)
+- [Community 125](Community_125.md) (6 shared connections)
+- [Community 284](Community_284.md) (4 shared connections)
+- [Community 820](Community_820.md) (3 shared connections)
+- [Community 16](Community_16.md) (3 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
 
 ## Source Files
 
@@ -45,13 +53,17 @@
 - `docs/IMPLEMENTED.md`
 - `docs/MOIRA_WINUAE_CONVERGENCE.md`
 - `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraTypes.h`
 - `extern/moira/NEOST_VENDOR.md`
 - `src/core/Cpu68k.cpp`
+- `src/core/Crossbar.hpp`
+- `tests/crossbar_logic.cpp`
+- `tools/moira_bare_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (42%)
-- INFERRED: 32 (58%)
+- EXTRACTED: 64 (54%)
+- INFERRED: 55 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

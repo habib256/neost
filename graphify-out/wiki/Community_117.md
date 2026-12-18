@@ -1,6 +1,6 @@
 # Community 117
 
-> 38 nodes
+> 40 nodes
 
 ## Key Concepts
 
@@ -26,23 +26,21 @@
 - **.movei()** (8 connections) — `tools/run_falcon_dsp.py`
 - **.do()** (6 connections) — `tools/run_falcon_dsp.py`
 - **check_load()** (5 connections) — `tools/run_falcon_dsp.py`
+- **lod()** (5 connections) — `tools/run_falcon_dsp.py`
 - **check_streams()** (4 connections) — `tools/run_falcon_dsp.py`
 - **.here()** (4 connections) — `tools/run_falcon_dsp.py`
-- **.movep_to()** (4 connections) — `tools/run_falcon_dsp.py`
-- *... and 13 more nodes in this community*
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
 - [Community 139](Community_139.md) (15 shared connections)
 - [Community 460](Community_460.md) (11 shared connections)
-- [Community 452](Community_452.md) (6 shared connections)
+- [Community 696](Community_696.md) (10 shared connections)
 - [Community 672](Community_672.md) (5 shared connections)
-- [Community 696](Community_696.md) (4 shared connections)
+- [Community 646](Community_646.md) (3 shared connections)
 - [Community 740](Community_740.md) (2 shared connections)
-- [Community 52](Community_52.md) (2 shared connections)
 - [Community 244](Community_244.md) (2 shared connections)
-- [Community 674](Community_674.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 97 (53%)
-- INFERRED: 86 (47%)
+- EXTRACTED: 100 (54%)
+- INFERRED: 86 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

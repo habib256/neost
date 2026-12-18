@@ -4,21 +4,22 @@
 
 ## Key Concepts
 
-- **AGENTS.md** (2 connections) — `AGENTS.md`
-- **NeoST — consignes pour agents** (1 connections) — `AGENTS.md`
+- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
+- **StateArchive** (1 connections)
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
 
 ## Source Files
 
-- `AGENTS.md`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (67%)
+- INFERRED: 1 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Affichage TT-medium et TT-low** (4 connections) — `docs/TT_BRINGUP.md`
-- **Balayage TT, moniteur et palette** (1 connections) — `docs/TT_BRINGUP.md`
-- **Bureau GEM en TT-low** (1 connections) — `docs/TT_BRINGUP.md`
-- **Bureau GEM en TT-medium** (1 connections) — `docs/TT_BRINGUP.md`
+- **Result** (4 connections) — `src/gui/FileDialog.hpp`
+- **Cancelled** (1 connections) — `src/gui/FileDialog.hpp`
+- **Selected** (1 connections) — `src/gui/FileDialog.hpp`
+- **Unavailable** (1 connections) — `src/gui/FileDialog.hpp`
 
 ## Relationships
 
-- [Community 286](Community_286.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/TT_BRINGUP.md`
+- `src/gui/FileDialog.hpp`
 
 ## Audit Trail
 

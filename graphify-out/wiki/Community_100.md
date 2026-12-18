@@ -1,59 +1,54 @@
 # Community 100
 
-> 58 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **write_prg()** (94 connections) — `tools/run_libretro.py`
-- **write_hard_disk()** (20 connections) — `tools/run_libretro.py`
-- **hd_writer_prg()** (12 connections) — `tools/run_libretro.py`
-- **emutos512_core()** (11 connections) — `tools/run_libretro.py`
-- **case_hard_disk_old_state()** (9 connections) — `tools/run_libretro.py`
-- **case_cdrom_iso()** (8 connections) — `tools/run_libretro.py`
-- **case_falcon_ide()** (8 connections) — `tools/run_libretro.py`
-- **case_hard_disk_runahead()** (7 connections) — `tools/run_libretro.py`
-- **case_hard_disk_state()** (7 connections) — `tools/run_libretro.py`
-- **case_falcon_ide_order()** (6 connections) — `tools/run_libretro.py`
-- **case_hard_disk_restart_runahead()** (6 connections) — `tools/run_libretro.py`
-- **case_hard_disk_standalone()** (6 connections) — `tools/run_libretro.py`
-- **case_hard_disks_write_back()** (6 connections) — `tools/run_libretro.py`
-- **case_scsi_targets()** (6 connections) — `tools/run_libretro.py`
-- **case_unicode_hard_disk()** (6 connections) — `tools/run_libretro.py`
-- **case_zip_hard_disk_state()** (6 connections) — `tools/run_libretro.py`
-- **bconout_midi()** (5 connections) — `tools/run_libretro.py`
-- **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_hidden()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_loopback()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_out()** (5 connections) — `tools/run_libretro.py`
-- **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
-- **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_av_query_after_frequency_change()** (4 connections) — `tools/run_libretro.py`
-- **drvmap()** (4 connections) — `tools/run_libretro.py`
-- *... and 33 more nodes in this community*
+- **FalconNvram.cpp** (27 connections) — `src/io/FalconNvram.cpp`
+- **.write()** (11 connections) — `src/io/FalconNvram.hpp`
+- **.daylightSaving()** (10 connections) — `src/io/FalconNvram.hpp`
+- **.read()** (8 connections) — `src/io/FalconNvram.hpp`
+- **.internal()** (7 connections) — `src/io/FalconNvram.hpp`
+- **.userCopy()** (7 connections) — `src/io/FalconNvram.hpp`
+- **Rtc** (7 connections)
+- **.catchUp()** (6 connections) — `src/io/FalconNvram.hpp`
+- **.setInternal()** (6 connections) — `src/io/FalconNvram.hpp`
+- **DateTime** (5 connections)
+- **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
+- **daysFromCivil()** (4 connections) — `src/io/FalconNvram.cpp`
+- **fromLinear()** (4 connections) — `src/io/FalconNvram.cpp`
+- **linearSecond()** (4 connections) — `src/io/FalconNvram.cpp`
+- **civilFromDays()** (3 connections) — `src/io/FalconNvram.cpp`
+- **sunday()** (3 connections) — `src/io/FalconNvram.cpp`
+- **.decode()** (2 connections) — `src/io/FalconNvram.hpp`
+- **.encode()** (2 connections) — `src/io/FalconNvram.hpp`
+- **.running()** (2 connections) — `src/io/FalconNvram.hpp`
+- **.setBootVideoMode()** (2 connections) — `src/io/FalconNvram.hpp`
+- **FalconNvram::reset()** (2 connections) — `src/io/FalconNvram.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (60 shared connections)
-- [Community 23](Community_23.md) (14 shared connections)
-- [Community 52](Community_52.md) (10 shared connections)
-- [Community 65](Community_65.md) (6 shared connections)
-- [Community 244](Community_244.md) (6 shared connections)
-- [Community 672](Community_672.md) (5 shared connections)
-- [Community 779](Community_779.md) (5 shared connections)
-- [Community 350](Community_350.md) (4 shared connections)
-- [Community 321](Community_321.md) (3 shared connections)
-- [Community 157](Community_157.md) (3 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
-- [Community 114](Community_114.md) (2 shared connections)
+- [Community 116](Community_116.md) (17 shared connections)
+- [Community 177](Community_177.md) (9 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 462](Community_462.md) (1 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 732](Community_732.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/Bus.hpp`
+- `src/io/FalconNvram.cpp`
+- `src/io/FalconNvram.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 213 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 61 (74%)
+- INFERRED: 21 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

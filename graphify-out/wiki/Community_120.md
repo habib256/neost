@@ -1,67 +1,44 @@
 # Community 120
 
-> 36 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
-- **Bus::peripheralReset()** (15 connections) — `src/core/Bus.cpp`
-- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
-- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
-- **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
-- **Architecture** (8 connections) — `DEV.md`
-- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
-- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
-- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
-- **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
-- **.read()** (6 connections) — `src/io/TtScsi.hpp`
-- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
-- **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
-- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
-- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
-- **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (5 connections) — `CHANGELOG.md`
-- **.mbit()** (4 connections) — `src/core/Bus.hpp`
-- **.mmioChipAt()** (4 connections) — `src/core/Bus.hpp`
-- **.reset()** (4 connections) — `src/io/TtScsi.hpp`
-- **ttBitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
-- **size_t** (4 connections)
-- **Bus** (4 connections)
-- *... and 11 more nodes in this community*
+- **undocumented()** (9 connections) — `tools/check_release.py`
+- **readme_errors()** (8 connections) — `tools/check_release.py`
+- **check_release.py** (8 connections) — `tools/check_release.py`
+- **HoleCases** (6 connections) — `tools/check_release_cases.py`
+- **ReadmeCases** (5 connections) — `tools/check_release_cases.py`
+- **main()** (5 connections) — `tools/check_release.py`
+- **check_release_cases.py** (5 connections) — `tools/check_release_cases.py`
+- **.test_longer_number_is_not_a_mention()** (2 connections) — `tools/check_release_cases.py`
+- **.test_mention_outside_the_section_does_not_count()** (2 connections) — `tools/check_release_cases.py`
+- **.test_named_hole_is_documented()** (2 connections) — `tools/check_release_cases.py`
+- **.test_other_hole_is_not_excused_by_the_section()** (2 connections) — `tools/check_release_cases.py`
+- **.test_without_section_every_hole_is_missing()** (2 connections) — `tools/check_release_cases.py`
+- **.test_banner_follows_the_last_release()** (2 connections) — `tools/check_release_cases.py`
+- **.test_missing_notes_and_wrong_date()** (2 connections) — `tools/check_release_cases.py`
+- **.test_no_banner()** (2 connections) — `tools/check_release_cases.py`
+- **.test_stale_banner_is_reported()** (2 connections) — `tools/check_release_cases.py`
+- **parts()** (2 connections) — `tools/check_release.py`
+- **Régressions de check_release.py : un numéro de version sauté doit être NOMMÉ…** (1 connections) — `tools/check_release_cases.py`
+- **Trous de numérotation que la section « Numéros de version sautés » ne nomme…** (1 connections) — `tools/check_release.py`
+- **Écarts du bandeau du README avec la dernière release du CHANGELOG. `date` est…** (1 connections) — `tools/check_release.py`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (17 shared connections)
-- [Community 406](Community_406.md) (12 shared connections)
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 5](Community_5.md) (5 shared connections)
-- [Community 124](Community_124.md) (4 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
-- [Community 51](Community_51.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 357](Community_357.md) (3 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
+- [Community 565](Community_565.md) (4 shared connections)
+- [Community 672](Community_672.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `src/core/BitmapView.cpp`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/MmuGlue.hpp`
-- `src/core/Shifter.hpp`
-- `src/io/TtRtc.hpp`
-- `src/io/TtScsi.hpp`
+- `tools/check_release.py`
+- `tools/check_release_cases.py`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (48%)
-- INFERRED: 79 (52%)
+- EXTRACTED: 38 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
