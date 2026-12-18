@@ -16,7 +16,7 @@
 
 - [Community 405](Community_405.md) (3 shared connections)
 - [Community 290](Community_290.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
 
 ## Source Files
 

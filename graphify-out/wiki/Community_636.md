@@ -1,30 +1,38 @@
 # Community 636
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **case_load_unload_cycles()** (7 connections) — `tools/run_libretro.py`
-- **_live_heap_kb()** (4 connections) — `tools/run_libretro.py`
-- **_fd_count()** (2 connections) — `tools/run_libretro.py`
-- **cycle()** (1 connections) — `tools/run_libretro.py`
-- **Octets alloués et non rendus (pas la mémoire résidente, que l'allocateur garde)…** (1 connections) — `tools/run_libretro.py`
-- **Chargements, déchargements, deinit et init répétés : ni descripteur de fichier…** (1 connections) — `tools/run_libretro.py`
+- **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
+- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **main()** (3 connections) — `tests/android_menu_preview.cpp`
+- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
+- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
+- **string** (1 connections)
+- **ImVec2** (1 connections)
+- **ImVec4** (1 connections)
 
 ## Relationships
 
-- [Community 646](Community_646.md) (4 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 73](Community_73.md) (1 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 820](Community_820.md) (3 shared connections)
+- [Community 92](Community_92.md) (3 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/android/AndroidMenu.cpp`
+- `src/android/AndroidMenu.hpp`
+- `tests/android_menu_preview.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 17 (77%)
+- INFERRED: 5 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

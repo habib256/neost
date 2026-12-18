@@ -1,37 +1,31 @@
 # Community 700
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **FdcSound** (13 connections) — `src/io/Fdc.hpp`
-- **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
-- **Index** (1 connections) — `src/io/Fdc.hpp`
-- **MotorOff** (1 connections) — `src/io/Fdc.hpp`
-- **MotorOn** (1 connections) — `src/io/Fdc.hpp`
-- **Seek** (1 connections) — `src/io/Fdc.hpp`
-- **Step** (1 connections) — `src/io/Fdc.hpp`
+- **FloatFlags** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **ALL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **DIV_BY_ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **INEXACT** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **OVFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **SIG_NAN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **UNFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Relationships
 
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 784](Community_784.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 549](Community_549.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.hpp`
-- `src/io/Fdc.hpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (81%)
-- INFERRED: 3 (19%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

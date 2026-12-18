@@ -1,29 +1,31 @@
 # Community 704
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **ComposeStats** (8 connections) — `src/core/HeatMapView.hpp`
-- **missingDetail** (1 connections) — `src/core/HeatMapView.hpp`
-- **pagesSkipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **pageVisits** (1 connections) — `src/core/HeatMapView.hpp`
-- **rowsComposed** (1 connections) — `src/core/HeatMapView.hpp`
-- **stampCells** (1 connections) — `src/core/HeatMapView.hpp`
-- **valueCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
+- **.operator==()** (1 connections) — `src/io/GemdosContent.hpp`
+- **ctime** (1 connections) — `src/io/GemdosContent.hpp`
+- **dev** (1 connections) — `src/io/GemdosContent.hpp`
+- **ino** (1 connections) — `src/io/GemdosContent.hpp`
+- **mtime** (1 connections) — `src/io/GemdosContent.hpp`
+- **ok** (1 connections) — `src/io/GemdosContent.hpp`
+- **size** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 381](Community_381.md) (1 shared connections)
+- [Community 410](Community_410.md) (1 shared connections)
+- [Community 273](Community_273.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

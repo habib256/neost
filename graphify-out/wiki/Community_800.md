@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **count** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **retro_device_power** (4 connections) — `src/libretro/libretro.h`
+- **percent** (1 connections) — `src/libretro/libretro.h`
+- **seconds** (1 connections) — `src/libretro/libretro.h`
+- **state** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_force_interrupt_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 

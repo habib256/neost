@@ -4,24 +4,28 @@
 
 ## Key Concepts
 
-- **Voice** (5 connections) — `src/audio/DriveSoundMix.hpp`
-- **vector** (2 connections)
-- **gain** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **pcm** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **pos** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **12. CPU 68000 et intégration — `Cpu68k.cpp`, `extern/moira` ↔ `cpu/newcpu.c`, `gencpu.c`, `hatari-glue.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Verrous du cœur : verdicts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 446](Community_446.md) (2 shared connections)
+- [Community 406](Community_406.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.hpp`
+- `docs/HATARI_DIVERGENCES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (67%)
+- INFERRED: 3 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

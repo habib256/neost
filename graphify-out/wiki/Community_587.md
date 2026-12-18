@@ -1,34 +1,37 @@
 # Community 587
 
-> 11 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **FirstResetRig** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **testSccFirstErrorReset()** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.FirstResetRig()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **main()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **Scc** (1 connections)
-- **channel** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **scc** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **RELEASES_PASSEES.md** (8 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **0.6.3.md** (2 connections) — `docs/release-notes/0.6.3.md`
+- **0.6.4.md** (2 connections) — `docs/release-notes/0.6.4.md`
+- **0.6.5.md** (2 connections) — `docs/release-notes/0.6.5.md`
+- **0.7.0.md** (2 connections) — `docs/release-notes/0.7.0.md`
+- **0.7.2.md** (2 connections) — `docs/release-notes/0.7.2.md`
+- **NeoST 0.6.3 — NetUSBee USB and built-in networking** (1 connections) — `docs/release-notes/0.6.3.md`
+- **NeoST 0.6.4** (1 connections) — `docs/release-notes/0.6.4.md`
+- **NeoST 0.6.5** (1 connections) — `docs/release-notes/0.6.5.md`
 
 ## Relationships
 
-- [Community 290](Community_290.md) (6 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
+- [Community 232](Community_232.md) (4 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_first_error_reset_logic.cpp`
+- `docs/archive/RELEASES_PASSEES.md`
+- `docs/release-notes/0.6.3.md`
+- `docs/release-notes/0.6.4.md`
+- `docs/release-notes/0.6.5.md`
+- `docs/release-notes/0.7.0.md`
+- `docs/release-notes/0.7.2.md`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (84%)
-- INFERRED: 4 (16%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

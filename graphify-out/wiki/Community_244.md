@@ -1,10 +1,10 @@
 # Community 244
 
-> 68 nodes
+> 67 nodes
 
 ## Key Concepts
 
-- **os** (117 connections)
+- **os** (118 connections)
 - **make_hd_image.py** (26 connections) — `tools/make_hd_image.py`
 - **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
 - **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
@@ -29,22 +29,22 @@
 - **main()** (6 connections) — `tools/run_tt_scsi.py`
 - **native_boot()** (6 connections) — `tools/run_tt_scsi.py`
 - **finalize()** (6 connections) — `tools/stage_web_data.py`
-- *... and 43 more nodes in this community*
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 557](Community_557.md) (35 shared connections)
-- [Community 672](Community_672.md) (35 shared connections)
-- [Community 32](Community_32.md) (25 shared connections)
+- [Community 672](Community_672.md) (37 shared connections)
+- [Community 3](Community_3.md) (32 shared connections)
+- [Community 32](Community_32.md) (26 shared connections)
 - [Community 696](Community_696.md) (20 shared connections)
-- [Community 204](Community_204.md) (15 shared connections)
 - [Community 39](Community_39.md) (11 shared connections)
-- [Community 3](Community_3.md) (8 shared connections)
+- [Community 204](Community_204.md) (11 shared connections)
+- [Community 327](Community_327.md) (9 shared connections)
+- [Community 30](Community_30.md) (8 shared connections)
 - [Community 61](Community_61.md) (7 shared connections)
-- [Community 30](Community_30.md) (7 shared connections)
-- [Community 100](Community_100.md) (6 shared connections)
-- [Community 42](Community_42.md) (6 shared connections)
-- [Community 565](Community_565.md) (5 shared connections)
+- [Community 79](Community_79.md) (6 shared connections)
+- [Community 646](Community_646.md) (6 shared connections)
+- [Community 557](Community_557.md) (6 shared connections)
 
 ## Source Files
 

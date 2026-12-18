@@ -1,12 +1,11 @@
 # Community 757
 
-> 284 nodes
+> 222 nodes
 
 ## Key Concepts
 
+- **algorithm** (170 connections)
 - **string** (167 connections)
-- **cstdint** (159 connections)
-- **selftest_logic.cpp** (132 connections) — `tests/selftest_logic.cpp`
 - **AppLoop.cpp** (129 connections) — `src/gui/AppLoop.cpp`
 - **Machine.hpp** (111 connections) — `src/core/Machine.hpp`
 - **filesystem** (96 connections)
@@ -16,44 +15,47 @@
 - **App.hpp** (72 connections) — `src/gui/App.hpp`
 - **memory** (62 connections)
 - **fstream** (59 connections)
-- **StxImage.cpp** (58 connections) — `src/io/StxImage.cpp`
 - **MediaPages.cpp** (54 connections) — `src/gui/MediaPages.cpp`
-- **array** (52 connections)
-- **MachineType.hpp** (50 connections) — `src/core/MachineType.hpp`
-- **HeatMapView.hpp** (50 connections) — `src/core/HeatMapView.hpp`
 - **cmath** (48 connections)
+- **StateSlots.cpp** (47 connections) — `src/gui/StateSlots.cpp`
 - **ConfigWindow.cpp** (44 connections) — `src/gui/ConfigWindow.cpp`
 - **cstddef** (42 connections)
-- **functional** (37 connections)
 - **DebugWindows.cpp** (36 connections) — `src/gui/DebugWindows.cpp`
 - **chrono** (34 connections)
 - **libretro_frontier_logic.cpp** (31 connections) — `tests/libretro_frontier_logic.cpp`
 - **cctype** (31 connections)
-- *... and 259 more nodes in this community*
+- **ConfigWindow.hpp** (27 connections) — `src/gui/ConfigWindow.hpp`
+- **IkbdMcu.cpp** (26 connections) — `src/io/IkbdMcu.cpp`
+- **MidiEndpoint.hpp** (26 connections) — `src/audio/MidiEndpoint.hpp`
+- **iterator** (26 connections)
+- **gemdos_content_logic.cpp** (24 connections) — `tests/gemdos_content_logic.cpp`
+- *... and 197 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (482 shared connections)
-- [Community 541](Community_541.md) (68 shared connections)
-- [Community 290](Community_290.md) (67 shared connections)
-- [Community 51](Community_51.md) (43 shared connections)
+- [Community 405](Community_405.md) (409 shared connections)
+- [Community 541](Community_541.md) (85 shared connections)
+- [Community 319](Community_319.md) (69 shared connections)
+- [Community 4](Community_4.md) (47 shared connections)
+- [Community 290](Community_290.md) (45 shared connections)
 - [Community 196](Community_196.md) (42 shared connections)
-- [Community 47](Community_47.md) (32 shared connections)
-- [Community 37](Community_37.md) (32 shared connections)
-- [Community 48](Community_48.md) (32 shared connections)
-- [Community 54](Community_54.md) (26 shared connections)
-- [Community 92](Community_92.md) (23 shared connections)
-- [Community 4](Community_4.md) (19 shared connections)
-- [Community 1](Community_1.md) (19 shared connections)
+- [Community 37](Community_37.md) (31 shared connections)
+- [Community 223](Community_223.md) (25 shared connections)
+- [Community 48](Community_48.md) (25 shared connections)
+- [Community 51](Community_51.md) (23 shared connections)
+- [Community 121](Community_121.md) (22 shared connections)
+- [Community 141](Community_141.md) (22 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/MFloat80.cpp`
+- `extern/moira/Moira/MoiraSerialization.h`
 - `src/BuildInfo.hpp`
 - `src/Workstation.hpp`
 - `src/android/AndroidMenu.cpp`
 - `src/android/AndroidMenu.hpp`
+- `src/audio/Audio.cpp`
 - `src/audio/Audio.hpp`
+- `src/audio/DriveSound.cpp`
 - `src/audio/DriveSound.hpp`
 - `src/audio/DriveSoundMix.hpp`
 - `src/audio/GmSynth.hpp`
@@ -66,12 +68,10 @@
 - `src/audio/MidiZones.hpp`
 - `src/audio/Mt32Synth.hpp`
 - `src/audio/SampleRing.hpp`
-- `src/core/AudioMix.hpp`
-- `src/core/BitmapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2966 (100%)
+- EXTRACTED: 2507 (100%)
 - INFERRED: 3 (0%)
 - AMBIGUOUS: 0 (0%)
 

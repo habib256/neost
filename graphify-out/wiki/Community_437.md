@@ -1,6 +1,6 @@
 # Community 437
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **accroche()** (2 connections) — `neostmegademo/check.py`
 - **label()** (2 connections) — `neostmegademo/check.py`
 - **ruban()** (2 connections) — `neostmegademo/check.py`
-- **menu()** (2 connections) — `tools/run_heatmap_gestures.py`
 - **Effets CRT : version GLSL choisie à l'exécution (débloque le Raspberry Pi) (2026-08-07)** (2 connections) — `CHANGELOG.md`
 - **erreur()** (1 connections) — `neostmegademo/check.py`
 - **mask()** (1 connections) — `neostmegademo/check.py`
@@ -31,12 +30,11 @@
 
 - `CHANGELOG.md`
 - `neostmegademo/check.py`
-- `tools/run_heatmap_gestures.py`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (89%)
-- INFERRED: 3 (11%)
+- EXTRACTED: 23 (88%)
+- INFERRED: 3 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,32 +1,28 @@
 # Community 784
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **.render()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.onEvent()** (5 connections) — `src/audio/DriveSoundMix.hpp`
-- **.mix()** (4 connections) — `src/audio/DriveSoundMix.hpp`
-- **.setMotor()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **dc** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **highHz** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **low** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **lowHz** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 640](Community_640.md) (3 shared connections)
-- [Community 446](Community_446.md) (3 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 700](Community_700.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.hpp`
-- `src/audio/DriveSoundMix.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (60%)
-- INFERRED: 6 (40%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,14 +1,12 @@
 # Community 40
 
-> 47 nodes
+> 42 nodes
 
 ## Key Concepts
 
 - **NatBackend** (38 connections) — `src/net/NatBackend.hpp`
 - **NatBackend.cpp** (22 connections) — `src/net/NatBackend.cpp`
-- **main()** (8 connections) — `tests/nat_backend_test.cpp`
 - **Options** (6 connections) — `src/net/NatBackend.hpp`
-- **nat_backend_test.cpp** (6 connections) — `tests/nat_backend_test.cpp`
 - **.recv()** (4 connections) — `src/net/NatBackend.hpp`
 - **App::neBackend()** (4 connections) — `src/gui/App.cpp`
 - **impl_** (4 connections) — `src/net/NatBackend.hpp`
@@ -20,7 +18,6 @@
 - **NatBackend::poll()** (2 connections) — `src/net/NatBackend.cpp`
 - **NatBackend::rxFrames()** (2 connections) — `src/net/NatBackend.cpp`
 - **NatBackend::txFrames()** (2 connections) — `src/net/NatBackend.cpp`
-- **check()** (2 connections) — `tests/nat_backend_test.cpp`
 - **natallowlist** (2 connections)
 - **.available()** (1 connections) — `src/net/NatBackend.hpp`
 - **.close()** (1 connections) — `src/net/NatBackend.hpp`
@@ -29,15 +26,19 @@
 - **.poll()** (1 connections) — `src/net/NatBackend.hpp`
 - **.rxFrames()** (1 connections) — `src/net/NatBackend.hpp`
 - **.txFrames()** (1 connections) — `src/net/NatBackend.hpp`
-- *... and 22 more nodes in this community*
+- **.NatBackend()** (1 connections) — `src/net/NatBackend.hpp`
+- **NatBackend::NatBackend()** (1 connections) — `src/net/NatBackend.cpp`
+- **.gatewayIp()** (1 connections) — `src/net/NatBackend.hpp`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 183](Community_183.md) (11 shared connections)
-- [Community 757](Community_757.md) (7 shared connections)
+- [Community 141](Community_141.md) (11 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
 - [Community 551](Community_551.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 - [Community 120](Community_120.md) (1 shared connections)
 
 ## Source Files
@@ -45,12 +46,11 @@
 - `src/gui/App.cpp`
 - `src/net/NatBackend.cpp`
 - `src/net/NatBackend.hpp`
-- `tests/nat_backend_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 77 (91%)
-- INFERRED: 8 (9%)
+- EXTRACTED: 69 (92%)
+- INFERRED: 6 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

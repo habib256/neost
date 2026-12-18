@@ -4,29 +4,38 @@
 
 ## Key Concepts
 
-- **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
-- **fullH** (1 connections) — `src/gui/StScreenView.cpp`
-- **fullW** (1 connections) — `src/gui/StScreenView.cpp`
-- **h** (1 connections) — `src/gui/StScreenView.cpp`
-- **u0** (1 connections) — `src/gui/StScreenView.cpp`
-- **u1** (1 connections) — `src/gui/StScreenView.cpp`
-- **v0** (1 connections) — `src/gui/StScreenView.cpp`
-- **v1** (1 connections) — `src/gui/StScreenView.cpp`
-- **w** (1 connections) — `src/gui/StScreenView.cpp`
+- **main()** (12 connections) — `tests/midi_ring_logic.cpp`
+- **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
+- **.encode()** (6 connections) — `src/net/MidiRing.hpp`
+- **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
+- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
+- **.poll()** (5 connections) — `src/net/MidiRing.hpp`
+- **.open()** (4 connections) — `src/net/MidiRing.hpp`
+- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 470](Community_470.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 182](Community_182.md) (7 shared connections)
+- [Community 196](Community_196.md) (5 shared connections)
+- [Community 141](Community_141.md) (3 shared connections)
+- [Community 706](Community_706.md) (3 shared connections)
+- [Community 825](Community_825.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StScreenView.cpp`
+- `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
+- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (43%)
+- INFERRED: 21 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

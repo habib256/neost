@@ -1,25 +1,27 @@
 # Community 787
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Rgb** (4 connections) — `src/core/HeatMapView.hpp`
-- **b** (1 connections) — `src/core/HeatMapView.hpp`
-- **g** (1 connections) — `src/core/HeatMapView.hpp`
-- **r** (1 connections) — `src/core/HeatMapView.hpp`
+- **Lines** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **.count()** (2 connections) — `tests/gemdos_content_logic.cpp`
+- **.Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **.~Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **all** (1 connections) — `tests/gemdos_content_logic.cpp`
 
 ## Relationships
 
+- [Community 430](Community_430.md) (2 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `tests/gemdos_content_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -40,8 +40,8 @@
 - App::applyPeripherals() `EXTRACTED`
 - .switchKioskMode() `EXTRACTED`
 - .netUsbeeApply() `EXTRACTED`
-- .openWorkstationPreset() `EXTRACTED`
 - .resolvePath() `EXTRACTED`
+- .openWorkstationPreset() `EXTRACTED`
 - App::cdRomApply() `EXTRACTED`
 - .natApply() `EXTRACTED`
 - .etherApply() `EXTRACTED`

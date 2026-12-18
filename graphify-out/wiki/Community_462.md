@@ -4,40 +4,34 @@
 
 ## Key Concepts
 
-- **.parse()** (12 connections) — `src/io/StxImage.hpp`
-- **.hasSttSignature()** (8 connections) — `src/io/StxImage.hpp`
-- **rd16le()** (6 connections) — `src/io/StxImage.cpp`
-- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
-- **StxImage::parseStt()** (5 connections) — `src/io/StxImage.cpp`
-- **crc16()** (5 connections) — `src/io/StxImage.cpp`
-- **data** (5 connections) — `src/io/StxImage.cpp`
-- **StxImage::sides()** (4 connections) — `src/io/StxImage.cpp`
-- **StxImage::tracksPerSide()** (4 connections) — `src/io/StxImage.cpp`
-- **rd32le()** (4 connections) — `src/io/StxImage.cpp`
-- **sttMatches()** (4 connections) — `src/io/StxImage.cpp`
-- **.parseStt()** (2 connections) — `src/io/StxImage.hpp`
-- **initializer_list** (1 connections)
-- **size_t** (1 connections)
+- **writer_folder()** (9 connections) — `tools/run_libretro.py`
+- **case_content_folder_too_large()** (5 connections) — `tools/run_libretro.py`
+- **case_content_folder_untouched()** (5 connections) — `tools/run_libretro.py`
+- **case_content_gem_folder()** (5 connections) — `tools/run_libretro.py`
+- **case_content_folder_original_option()** (4 connections) — `tools/run_libretro.py`
+- **case_content_folder_updated()** (4 connections) — `tools/run_libretro.py`
+- **case_stale_copy_stages()** (4 connections) — `tools/run_libretro.py`
+- **folder_snapshot()** (4 connections) — `tools/run_libretro.py`
+- **Une copie privée interrompue (processus tué) laisse « <clé>.tmp-N » : effacé à…** (1 connections) — `tools/run_libretro.py`
+- **Un .PRG qui écrit : son dossier reste identique octet pour octet, le fichier va…** (1 connections) — `tools/run_libretro.py`
+- **Écritures du dossier du programme = Dossier d'origine : la conduite d'avant.** (1 connections) — `tools/run_libretro.py`
+- **Dossier trop gros pour une copie : C: en lecture seule, rien d'écrit, message à…** (1 connections) — `tools/run_libretro.py`
+- **Marqueur .gem : le dossier voisin est copié puis monté ; l'original reste tel…** (1 connections) — `tools/run_libretro.py`
+- **Le joueur met son dossier à jour : nouvelle copie, où passent les fichiers que…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (10 shared connections)
-- [Community 299](Community_299.md) (7 shared connections)
-- [Community 574](Community_574.md) (4 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 646](Community_646.md) (14 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (81%)
-- INFERRED: 9 (19%)
+- EXTRACTED: 31 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

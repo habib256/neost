@@ -1,24 +1,25 @@
 # Community 807
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **SpreadTable** (3 connections) — `src/core/ShifterInternal.hpp`
-- **.SpreadTable()** (1 connections) — `src/core/ShifterInternal.hpp`
-- **v** (1 connections) — `src/core/ShifterInternal.hpp`
+- **retro_vfs_volume** (4 connections) — `src/libretro/libretro.h`
+- **flags** (1 connections) — `src/libretro/libretro.h`
+- **kind** (1 connections) — `src/libretro/libretro.h`
+- **mount** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/ShifterInternal.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

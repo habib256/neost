@@ -1,54 +1,53 @@
 # Community 200
 
-> 23 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **LibraryEntry** (17 connections) — `src/gui/MediaPages.cpp`
-- **GameSetup** (11 connections) — `src/gui/MediaPages.hpp`
-- **CompDiskInfo** (10 connections) — `src/io/CompDisks.hpp`
-- **Key** (4 connections) — `src/io/CompDisks.hpp`
-- **string** (3 connections)
-- **optional** (2 connections)
+- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
+- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
+- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
+- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
 - **string** (1 connections)
-- **label** (1 connections) — `src/gui/MediaPages.hpp`
-- **machine** (1 connections) — `src/gui/MediaPages.hpp`
-- **mem** (1 connections) — `src/gui/MediaPages.hpp`
-- **compatibility** (1 connections) — `src/gui/MediaPages.cpp`
-- **compilation** (1 connections) — `src/gui/MediaPages.cpp`
-- **key** (1 connections) — `src/gui/MediaPages.cpp`
-- **media** (1 connections) — `src/gui/MediaPages.cpp`
-- **mountedAlias** (1 connections) — `src/gui/MediaPages.cpp`
-- **rel** (1 connections) — `src/gui/MediaPages.cpp`
-- **title** (1 connections) — `src/gui/MediaPages.cpp`
-- **titleKey** (1 connections) — `src/gui/MediaPages.cpp`
-- **letters** (1 connections) — `src/io/CompDisks.hpp`
-- **number** (1 connections) — `src/io/CompDisks.hpp`
-- **games** (1 connections) — `src/io/CompDisks.hpp`
-- **name** (1 connections) — `src/io/CompDisks.hpp`
-- **team** (1 connections) — `src/io/CompDisks.hpp`
+- **barrel** (1 connections) — `src/gui/CrtParams.h`
+- **brightness** (1 connections) — `src/gui/CrtParams.h`
+- **centerLighting** (1 connections) — `src/gui/CrtParams.h`
+- **contrast** (1 connections) — `src/gui/CrtParams.h`
+- **hue** (1 connections) — `src/gui/CrtParams.h`
+- **luminanceGain** (1 connections) — `src/gui/CrtParams.h`
+- **persistence** (1 connections) — `src/gui/CrtParams.h`
+- **phosphorGamma** (1 connections) — `src/gui/CrtParams.h`
+- **saturation** (1 connections) — `src/gui/CrtParams.h`
+- **scanlines** (1 connections) — `src/gui/CrtParams.h`
+- **Aperture** (1 connections) — `src/gui/CrtParams.h`
+- **Dot** (1 connections) — `src/gui/CrtParams.h`
+- **Off** (1 connections) — `src/gui/CrtParams.h`
+- **Triad** (1 connections) — `src/gui/CrtParams.h`
+- **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
+- **sharpness** (1 connections) — `src/gui/CrtParams.h`
 
 ## Relationships
 
-- [Community 300](Community_300.md) (6 shared connections)
-- [Community 4](Community_4.md) (5 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 720](Community_720.md) (1 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
+- [Community 43](Community_43.md) (4 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 470](Community_470.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/MediaPages.cpp`
-- `src/gui/MediaPages.hpp`
-- `src/io/CompDisks.hpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/CrtParams.h`
+- `src/gui/CrtUi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 29 (88%)
+- INFERRED: 4 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

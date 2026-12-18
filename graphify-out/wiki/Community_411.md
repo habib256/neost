@@ -4,41 +4,40 @@
 
 ## Key Concepts
 
-- **CdImage.cpp** (32 connections) — `src/io/CdImage.cpp`
-- **.openCue()** (10 connections) — `src/io/CdImage.hpp`
-- **string** (9 connections)
-- **.open()** (8 connections) — `src/io/CdImage.hpp`
-- **.close()** (4 connections) — `src/io/CdImage.hpp`
-- **.fail()** (4 connections) — `src/io/CdImage.hpp`
-- **.openIso()** (4 connections) — `src/io/CdImage.hpp`
-- **parseMsf()** (4 connections) — `src/io/CdImage.cpp`
-- **parseNum()** (4 connections) — `src/io/CdImage.cpp`
-- **words()** (4 connections) — `src/io/CdImage.cpp`
-- **lower()** (3 connections) — `src/io/CdImage.cpp`
-- **upper()** (3 connections) — `src/io/CdImage.cpp`
-- **CdImage::~CdImage()** (2 connections) — `src/io/CdImage.cpp`
-- **le16()** (2 connections) — `src/io/CdImage.cpp`
-- **le32()** (2 connections) — `src/io/CdImage.cpp`
-- **vector** (1 connections)
+- **Num** (13 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **.Num()** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **.eq()** (8 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.le()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.lt()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **Kind** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **compare()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **.isNaN()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **.isFinite()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **exp** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **FINITE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **INF** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **NaN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **sig** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **sign** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
 
 ## Relationships
 
-- [Community 53](Community_53.md) (9 shared connections)
-- [Community 129](Community_129.md) (8 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 304](Community_304.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 98](Community_98.md) (12 shared connections)
+- [Community 63](Community_63.md) (6 shared connections)
+- [Community 202](Community_202.md) (5 shared connections)
+- [Community 549](Community_549.md) (3 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CdImage.cpp`
-- `src/io/CdImage.hpp`
+- `extern/moira/Moira/FPU/FpuEnv.cpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (90%)
-- INFERRED: 6 (10%)
+- EXTRACTED: 34 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

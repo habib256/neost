@@ -1,6 +1,6 @@
 # Community 172
 
-> 39 nodes
+> 42 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **Out** (22 connections) — `src/core/DebugReport.cpp`
 - **report()** (19 connections) — `src/core/DebugReport.cpp`
 - **Machine** (17 connections)
+- **videlView()** (11 connections) — `src/core/DebugReport.cpp`
 - **ideView()** (10 connections) — `src/core/DebugReport.cpp`
 - **mmuView()** (10 connections) — `src/core/DebugReport.cpp`
 - **rtcView()** (10 connections) — `src/core/DebugReport.cpp`
@@ -18,6 +19,7 @@
 - **nvramStore()** (8 connections) — `src/core/DebugReport.cpp`
 - **string** (8 connections)
 - **NvramImage** (7 connections) — `src/core/DebugReport.hpp`
+- **mfpView()** (6 connections) — `src/core/DebugReport.cpp`
 - **available()** (5 connections) — `src/core/DebugReport.cpp`
 - **fpuView()** (5 connections) — `src/core/DebugReport.cpp`
 - **scuView()** (5 connections) — `src/core/DebugReport.cpp`
@@ -27,24 +29,22 @@
 - **falconModeText()** (3 connections) — `src/core/DebugReport.cpp`
 - **nvramChecksumOk()** (3 connections) — `src/core/DebugReport.cpp`
 - **nvramFixChecksum()** (3 connections) — `src/core/DebugReport.cpp`
-- **onOff()** (3 connections) — `src/core/DebugReport.cpp`
-- **rootPointer()** (3 connections) — `src/core/DebugReport.cpp`
-- *... and 14 more nodes in this community*
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (6 shared connections)
-- [Community 49](Community_49.md) (5 shared connections)
+- [Community 51](Community_51.md) (7 shared connections)
+- [Community 4](Community_4.md) (6 shared connections)
+- [Community 64](Community_64.md) (5 shared connections)
 - [Community 27](Community_27.md) (5 shared connections)
 - [Community 133](Community_133.md) (4 shared connections)
 - [Community 179](Community_179.md) (4 shared connections)
-- [Community 357](Community_357.md) (4 shared connections)
-- [Community 64](Community_64.md) (4 shared connections)
+- [Community 628](Community_628.md) (4 shared connections)
 - [Community 85](Community_85.md) (4 shared connections)
-- [Community 183](Community_183.md) (4 shared connections)
 - [Community 757](Community_757.md) (4 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
+- [Community 170](Community_170.md) (2 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 120 (78%)
-- INFERRED: 33 (22%)
+- EXTRACTED: 121 (74%)
+- INFERRED: 42 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---
