@@ -67,6 +67,16 @@ Vitesse :
 
 Bureau :
 
+- **Paint editor sur TT et Falcon** (19 décembre 2026). La fenêtre dessine aussi sur TT et
+  Falcon, dans tous les formats de leur puce vidéo : 1, 2, 4 et 8 plans (256 couleurs du TT ou
+  du VIDEL, seize par rangée de pastilles) et vrai-couleur du Falcon (deux couleurs choisies
+  librement, 5-6-5 bits). Le registre de couleur affiché suit la machine ($FF8400 du TT, $FF9800
+  du Falcon). « Follow screen » suit la base latchée au début de la trame présentée, et non plus
+  le registre, qui peut déjà désigner le tampon suivant. À l'arrêt, l'écran montre les traits
+  (aperçu natif) ; une ligne que la trame ne montre pas telle quelle (mode « smear » du TT,
+  pixels doublés) attend la reprise, et la fenêtre le dit. L'import et l'export Degas ou
+  NEOchrome restent au ST et au STE (palette du Shifter).
+
 - **Carte de chaleur en grille de tuiles** (18 décembre 2026). La mémoire n'est plus une
   rangée de colonnes à la même échelle : chaque bloc d'1 Mio de ST-RAM et de TT-RAM devient
   une tuile (au-delà de 16 Mio de TT-RAM, des tuiles plus larges de 2, 4… Mio), rangée par

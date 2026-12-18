@@ -163,6 +163,8 @@ public:
     void pictureHorizontalSpan(int& left, int& right) const;
     int activeLeft() const { return frame_.layout.left; }
     int activeTop() const { return frame_.layout.top; }
+    // Base latchée au début de la trame : celle de l'image présentée (éditeur de dessin).
+    uint32_t frameBase() const { return frame_.base; }
 
     // Attente due à la lecture vidéo en ST-RAM, en horloges de 16 MHz.
     int ramWait16(int halfBusCycle) const;

@@ -2773,14 +2773,15 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   courante ou gris, zoom ×1-×8, suit l'écran (base vidéo, résolution, largeur STE) ; lecture sans effet de bord.
   Sur Falcon (2026-12-04), suit le VIDEL : 1/2/4/8 plans ou 16 bits RGB565, pas LWD + LOF, palette STE ou Falcon.
 - **Éditeur de dessin** (2026-12-18, *Tools › Paint editor*, `core/PaintModel`, `gui/PaintEditor`) : dessine
-  dans la RAM d'un ST, Mega ST, STE ou Mega STE, en 4, 2 ou 1 plan. Crayon et gomme (1 à 8 pixels), ligne,
+  dans la RAM d'un ST, Mega ST, STE, Mega STE, TT ou Falcon, en 1, 2, 4 ou 8 plans et en vrai-couleur
+  (Falcon). Crayon et gomme (1 à 8 pixels), ligne,
   rectangle, ellipse, motifs, texte, sélection, copie, collage et pipette ; deux couleurs (boutons gauche et droit) ; zoom et grille ;
   annuler et rétablir sans écraser un octet changé depuis par la machine ; adresse suivie ou verrouillée.
   L’import PNG, JPEG, BMP, Degas et NEOchrome écrit la RAM (`Bus::pokeRam8`) et la palette après
   validation. Spectrum 512 ST/STE avec aperçu, retouche, SPU, SPC et disquette AUTO. À l'arrêt, l'écran montre les
   traits (dernière trame repeinte si elle montrait l'ancien contenu). Double tampon et palette changée en
-  cours d'image signalés. Le modèle pose aussi 8 plans et 16 bits (testés) ; la fenêtre ne les ouvre pas
-  encore. Bitmap explorer : bouton *Open in Paint editor*. → [DEV § Éditeur de dessin](../DEV.md#éditeur-de-dessin-corepaintmodel-guipainteditor)
+  cours d'image signalés. TT et Falcon (2026-12-19) : palette du TT ou du VIDEL, base de la trame
+  présentée, aperçu natif à l'arrêt ; import et export Degas ou NEOchrome au ST et au STE seulement. Bitmap explorer : bouton *Open in Paint editor*. → [DEV § Éditeur de dessin](../DEV.md#éditeur-de-dessin-corepaintmodel-guipainteditor)
 - **Vues des puces et du 68030** (2026-12-04, débogueur et headless, `core/DebugReport`) : texte
   sans effet de bord, le même dans la fenêtre *Chips* du GUI et `neost-headless --inspect-at N
   VUES` — 68030 (USP/ISP/MSP, VBR, CACR/CAAR, SFC/DFC), PMMU (TC, CRP/SRP, TT0/TT1, MMUSR, ATC,

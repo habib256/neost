@@ -882,9 +882,9 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 
 ### Prochains chantiers de l'interface *(auteur, 2026-12-17, dans cet ordre)*
 
-- **Paint editor, suite** · P2 ⭘ — TT et Falcon dans la fenêtre (palette TT ou VIDEL et aperçu
-  natif à l’arrêt). Suivre la base de la trame affichée pour le double tampon. À l’arrêt, restituer
-  les rasters, les bordures ouvertes et le défilement fin du STE. Le parcours d’import et
+- **Paint editor, suite** · P2 ◐ — TT et Falcon et base de la trame présentée : faits (0.7.9). À l’arrêt,
+  restituer les rasters, les bordures ouvertes et le défilement fin du STE. Restent sur TT et Falcon :
+  l'aperçu en mode « smear » du TT et en pixels doublés du VIDEL, l'import et l'export (palette TT ou VIDEL). Le parcours d’import et
   l’afficheur Spectrum sont décrits dans [DEV](DEV.md#éditeur-de-dessin-corepaintmodel-guipainteditor).
 - **NeoST Megademo : lectures du disque plus régulières** · P2 ⭘ — le TOS lit secteur par secteur ; quand la VBL
   de la démo retarde la commande suivante, le secteur attend un tour, et la période des secteurs, proche de celle de la

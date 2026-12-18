@@ -26,6 +26,7 @@
 #include <cstring>
 #include <iterator>
 #include <map>
+#include <unordered_map>
 #include <optional>
 #include <string>
 #include <vector>
@@ -35,6 +36,7 @@
 #include "core/BitmapView.hpp"
 #include "core/Machine.hpp"
 #include "core/PaintModel.hpp"
+#include "core/Videl.hpp"
 #include "gui/App.hpp"
 #include "gui/Panels.hpp"
 #include "gui/StScreenView.hpp"
@@ -70,14 +72,16 @@ constexpr FillStyle kFillStyles[] = {
 
 struct Selection { Surface surface; Point start, end; };
 
-// Contenu d'un groupe de 16 pixels avant le premier changement fait à l'arrêt.
-struct Touched { uint8_t orig[8]; int planes, x, y; };
+// Une ligne de l'image présentée : d'où la puce vidéo l'a lue et où elle tombe dans la trame.
+// `x0` : colonne du premier pixel lu ; seules les colonnes [winL, winR) montrent la mémoire.
+struct ShownLine { int row; uint32_t base; int bytes; int x0, winL, winR; };
 
 struct PaintState {
     int tool = kPencil, toolBeforePick = kPencil;
     bool filled = false;
     int size = 1, fillStyle = 0;
     unsigned colors[2] = {1, 0};               // bouton gauche, bouton droit
+    unsigned trueColors[2] = {0xFFFF, 0};      // les mêmes en vrai-couleur (RGB565 du Falcon)
     std::optional<Selection> selection;
     PixelBlock clipboard;
     bool pasting = false;
@@ -115,14 +119,17 @@ struct PaintState {
     std::vector<long> baseChanges;
     long paletteWarnUntil = -1;
 
-    // Aperçu à l'arrêt.
-    std::map<uint32_t, Touched> touched;
+    // Aperçu à l'arrêt : chaque octet changé depuis la pause, avec sa valeur d'avant ; palette
+    // du moment (registres du Shifter, et couleurs de l'image présentée sur TT et Falcon).
+    std::unordered_map<uint32_t, uint8_t> touched;
     std::array<uint16_t,16> originalPalette{};
+    uint32_t originalArgb[256] = {};
     int64_t previewClock = -1;
     uint64_t previewTimeline = 0;
     bool previewDirty = false;
     std::vector<uint32_t> previewPixels;
     int previewW = 0, previewH = 0, patched = 0, skipped = 0;
+    std::string previewWhy;                    // pourquoi des lignes attendent la reprise
 
     // Dessin de la vue.
     GlScreen tex;
@@ -142,7 +149,49 @@ void say(const std::string& text) {
     if (neost::log::verbose()) std::fprintf(stderr, "[paint] %s\n", text.c_str());
 }
 
-// Le Bus, et pour l'aperçu à l'arrêt l'ancien contenu de chaque groupe touché.
+// ---- Ce que la puce vidéo montre : ST et STE (Shifter), TT (vidéo du TT), Falcon (VIDEL) ----
+
+bool isTt(const Machine& m) { return m.machineType() == MachineType::Tt; }
+bool isFalcon(const Machine& m) { return m.machineType() == MachineType::Falcon; }
+unsigned ttResolution(const Machine& m) { return (m.bus.ttVideoMode() >> 8) & 7u; }
+
+// Image présentée : base latchée au début de la trame (pas le registre, qui peut déjà
+// désigner le tampon suivant), géométrie programmée.
+uint32_t shownBase(Machine& m) {
+    if (isFalcon(m)) return m.bus.videl().frameBase() & 0xFFFFFEu;
+    return m.shifter.shownFrameBase() & (isTt(m) ? 0xFFFFFEu : 0x3FFFFEu);
+}
+neost::BitmapLayout shownLayout(Machine& m) {
+    if (isFalcon(m)) return neost::videlBitmapLayout(m.bus.videl());
+    return neost::screenBitmapLayout(m.bus, m.shifter);
+}
+
+// Couleurs des index d'une image de `planes` ≤ 8 plans, comme la puce vidéo les sort.
+void surfacePalette(Machine& m, int planes, uint32_t out[256]) {
+    std::fill(out, out + 256, 0xFF000000u);
+    if (planes > 8) return;
+    if (isFalcon(m)) neost::videlBitmapPalette(m.bus.videl(), planes, out);
+    else if (isTt(m)) neost::ttBitmapPalette(m.bus, ttResolution(m), planes, out);
+    else neost::bitmapPalette(m.shifter.palette.data(), std::min(planes, 4), m.shifter.mode == Shifter::Mode::High,
+                              false, out);
+}
+void shownPalette(Machine& m, uint32_t out[256]) { surfacePalette(m, shownLayout(m).planes, out); }
+
+// TT : en mode « smear » (bit 15 de $FF8262, hors haute résolution), l'index 0 répète la
+// couleur précédente. [B] Manuel TT030 § V ; même règle que Shifter::renderTtLine.
+bool ttHold(const Machine& m) { return isTt(m) && ttResolution(m) != 6 && (m.bus.ttVideoMode() & 0x8000); }
+
+// Vrai-couleur du Falcon : RRRRRGGGGGGBBBBB, comme decodeBitmap (core/BitmapView).
+uint32_t rgb565ToArgb(unsigned p) {
+    const unsigned r = (p >> 11) & 31, g = (p >> 5) & 63, b = p & 31;
+    return 0xFF000000u | ((r << 3 | r >> 2) << 16) | ((g << 2 | g >> 4) << 8) | (b << 3 | b >> 2);
+}
+unsigned argbToRgb565(float r, float g, float b) {
+    auto q = [](float v, int max) { return unsigned(std::lround(std::clamp(v, 0.0f, 1.0f) * float(max))); };
+    return q(r, 31) << 11 | q(g, 63) << 5 | q(b, 31);
+}
+
+// Le Bus, et pour l'aperçu à l'arrêt la valeur d'avant de chaque octet touché.
 struct GuiMemory : Memory {
     BusMemory bus;
     Machine& m;
@@ -151,24 +200,22 @@ struct GuiMemory : Memory {
     GuiMemory(Machine& machine, bool paused) : bus(machine.bus, &machine.cpu), m(machine), record(paused) {}
     bool read(uint32_t a, uint8_t& v) const override { return bus.read(a, v); }
     bool write(uint32_t a, uint8_t v) override {
-        if (record && surf) remember(a);
+        if (record) remember(a);
         return bus.write(a, v);
     }
+    // Valeur d'avant de l'octet `a`, la première fois qu'on l'écrit à l'arrêt.
     void remember(uint32_t a) {
-        const Surface& s = *surf;
-        if (s.planes > 4 || s.strideBytes <= 0) return;
-        const uint32_t off = (a - s.base) & s.addrMask;
-        if (off >= uint32_t(s.strideBytes) * uint32_t(s.height)) return;
-        const int y = int(off / uint32_t(s.strideBytes)), g = int(off % uint32_t(s.strideBytes)) / (2 * s.planes);
-        if ((g + 1) * 16 > s.width) return;
-        const uint32_t group = (s.base + uint32_t(y * s.strideBytes + g * 2 * s.planes)) & s.addrMask;
-        if (P.touched.empty()) { P.originalPalette = m.shifter.palette; P.previewClock = m.sched.now(); P.previewTimeline = m.timeline(); }
+        if (P.touched.empty()) {
+            P.originalPalette = m.shifter.palette;
+            shownPalette(m, P.originalArgb);
+            P.previewClock = m.sched.now();
+            P.previewTimeline = m.timeline();
+        }
         P.previewDirty = true;
-        if (P.touched.count(group)) return;
-        Touched t{};
-        for (int i = 0; i < 2 * s.planes; ++i) m.bus.peekMapped8((group + uint32_t(i)) & s.addrMask, t.orig[i]);
-        t.planes = s.planes; t.x = g * 16; t.y = y;
-        P.touched[group] = t;
+        a &= m.bus.addressMask();
+        if (P.touched.count(a)) return;
+        uint8_t v = 0;
+        if (m.bus.peekMapped8(a, v)) P.touched.emplace(a, v);
     }
 };
 
@@ -178,16 +225,13 @@ void forgetPreview() {
     P.patched = P.skipped = 0;
 }
 
-bool machineSupported(const Machine& m) {
-    const MachineType t = m.machineType();
-    return t != MachineType::Tt && t != MachineType::Falcon;
-}
-
 Surface currentSurface(Machine& m) {
     const uint32_t mask = m.bus.addressMask();
     if (!P.follow) return makeSurface(P.lockAddr, P.lockPlanes, P.lockStride, P.lockHeight, mask);
-    const neost::BitmapLayout l = neost::screenBitmapLayout(m.bus, m.shifter);
-    return makeSurface(m.shifter.videoBase & 0xFFFFFEu, l.planes, l.strideBytes, l.height, mask);
+    const neost::BitmapLayout l = shownLayout(m);
+    // Mode réservé du TT : pas d'image (planes 0) ; makeSurface retomberait sur 4 plans.
+    if (l.planes == 0 || l.strideBytes <= 0) return makeSurface(shownBase(m), 4, 0, 0, mask);
+    return makeSurface(shownBase(m), l.planes, l.strideBytes, l.height, mask);
 }
 
 bool sameSurface(const Surface& a, const Surface& b) {
@@ -195,7 +239,11 @@ bool sameSurface(const Surface& a, const Surface& b) {
         && a.width == b.width && a.height == b.height && a.addrMask == b.addrMask;
 }
 
-unsigned strokeColor() { return P.tool == kEraser ? 0u : P.colors[P.button] & (colorCount(P.surf.planes) - 1); }
+unsigned strokeColor() {
+    if (P.tool == kEraser) return 0u;
+    if (P.surf.planes == 16) return P.trueColors[P.button] & 0xFFFFu;
+    return P.colors[P.button] & (colorCount(P.surf.planes) - 1);
+}
 bool closedShape() { return P.tool == kRect || P.tool == kEllipse; }
 const Pattern& fillPattern() { return kFillStyles[P.fillStyle].pattern; }
 
@@ -388,14 +436,30 @@ void drawToolOptions(bool drawable) {
     ImGui::EndDisabled();
 }
 
+// Vrai-couleur : pas de palette, deux couleurs choisies librement (RGB565).
+void drawTrueColors() {
+    for (int b = 0; b < 2; ++b) {
+        if (b) flow(ImGui::GetFrameHeight() * 6.0f);
+        const uint32_t c = rgb565ToArgb(P.trueColors[b]);
+        float rgb[3] = {float((c >> 16) & 0xFF) / 255.0f, float((c >> 8) & 0xFF) / 255.0f, float(c & 0xFF) / 255.0f};
+        if (ImGui::ColorEdit3(b ? "Right##truecolor" : "Left##truecolor", rgb, ImGuiColorEditFlags_NoInputs))
+            P.trueColors[b] = argbToRgb565(rgb[0], rgb[1], rgb[2]);
+        theme::tooltip(b ? "Colour of the right button (true colour, 5-6-5 bits)"
+                         : "Colour of the left button (true colour, 5-6-5 bits)");
+    }
+}
+
 void drawPalette(int planes) {
-    const int n = planes > 4 ? 0 : 1 << planes;
+    if (planes == 16) { drawTrueColors(); return; }
+    const int n = planes > 8 ? 0 : 1 << planes;
     if (!n) return;
     const theme::Palette& tp = theme::palette();
-    const float sz = std::floor(ImGui::GetFrameHeight() * 1.15f);
-    const float gap = 3.0f;
+    const float gap = n > 16 ? 1.0f : 3.0f;
     const float avail = ImGui::GetContentRegionAvail().x;
-    const int perRow = std::clamp(int((avail + gap) / (sz + gap)), 1, n);
+    // 256 couleurs : seize par rangée, sans numéro (l'infobulle le donne).
+    const float sz = n > 16 ? std::clamp(std::floor((avail + gap) / 16.0f - gap), 5.0f, std::floor(ImGui::GetFrameHeight() * 0.45f))
+                            : std::floor(ImGui::GetFrameHeight() * 1.15f);
+    const int perRow = n > 16 ? 16 : std::clamp(int((avail + gap) / (sz + gap)), 1, n);
     ImDrawList* dl = ImGui::GetWindowDrawList();
     for (int i = 0; i < n; ++i) {
         if (i % perRow) ImGui::SameLine(0.0f, gap);
@@ -412,7 +476,7 @@ void drawPalette(int planes) {
         char num[4];
         std::snprintf(num, sizeof num, "%d", i);
         const ImVec2 ts = ImGui::CalcTextSize(num);
-        dl->AddText(ImVec2(p0.x + (sz - ts.x) * 0.5f, p0.y + (sz - ts.y) * 0.5f),
+        if (n <= 16) dl->AddText(ImVec2(p0.x + (sz - ts.x) * 0.5f, p0.y + (sz - ts.y) * 0.5f),
                     lum > 1150 ? IM_COL32(0, 0, 0, 255) : IM_COL32(255, 255, 255, 255), num);
         if (unsigned(i) == P.colors[0]) dl->AddRect(p0, p1, ImGui::GetColorU32(tp.accent), 0.0f, 0, 3.0f);
         if (unsigned(i) == P.colors[1])
@@ -424,13 +488,31 @@ void drawPalette(int planes) {
     }
 }
 
-void drawColorLine(const Machine& m, int planes) {
-    if (planes > 4) return;
+// Registre de couleur de l'index `i` : $FF8240 + 2i sur ST et STE (3 ou 4 bits par canal) ;
+// $FF8400 + 2 × (banque × 16 + i) sur TT ; $FF9800 + 4i (R, G, -, B) en mode Falcon.
+void colorRegister(Machine& m, int planes, unsigned i, char* text, std::size_t size, bool right) {
+    const char* side = right ? "Right" : "Left";
+    if (isTt(m)) {
+        const unsigned index = planes == 8 ? i : ((m.bus.ttVideoMode() & 15u) * 16u + i) & 255u;
+        std::snprintf(text, size, "%s %u  $%03X", side, i, unsigned(m.bus.ttVideoPalette(uint8_t(index)) & 0xFFF));
+    } else if (isFalcon(m) && !(m.bus.videl().stCompatible() && planes <= 4)) {
+        Videl& v = m.bus.videl();
+        const unsigned at = ((planes == 4 ? (v.reg16(0x66) & 15u) * 16u : 0u) + i) & 255u;
+        std::snprintf(text, size, "%s %u  $%02X%02X00%02X", side, i, v.falconPaletteByte(at * 4),
+                      v.falconPaletteByte(at * 4 + 1), v.falconPaletteByte(at * 4 + 3));
+    } else if (isFalcon(m)) {
+        std::snprintf(text, size, "%s %u  $%03X", side, i, unsigned(m.bus.videl().reg16(0x40 + 2 * (i & 15)) & 0xFFF));
+    } else {
+        std::snprintf(text, size, "%s %u  $%03X", side, i, unsigned(m.shifter.palette[i & 15] & 0xFFF));
+    }
+}
+
+void drawColorLine(Machine& m, int planes) {
+    if (planes > 8) return;
     for (int b = 0; b < 2; ++b) {
         const unsigned i = P.colors[b] & ((1u << planes) - 1);
         char text[48];
-        // Valeur du registre $FF8240 + 2i : 3 bits par canal sur ST, 4 sur STE.
-        std::snprintf(text, sizeof text, "%s %u  $%03X", b ? "Right" : "Left", i, unsigned(m.shifter.palette[i & 15] & 0xFFF));
+        colorRegister(m, planes, i, text, sizeof text, b != 0);
         const float w = ImGui::GetFrameHeight() * 0.7f + ImGui::GetStyle().ItemInnerSpacing.x + ImGui::CalcTextSize(text).x;
         if (b && flow(w + ImGui::GetStyle().ItemSpacing.x * 2))
             ImGui::SetCursorPosX(ImGui::GetCursorPosX() + ImGui::GetStyle().ItemSpacing.x * 2);
@@ -538,6 +620,7 @@ void drawNotices(App& A, Machine& m, const Surface& s) {
     if (m.shifter.paletteChangedInDisplay()) P.paletteWarnUntil = now + 100;
     if (now < P.paletteWarnUntil)
         warn("The program changes colours while the picture is drawn: the screen may show other colours than these.");
+    if (ttHold(m)) warn("Smear mode: on the screen, colour 0 repeats the colour on its left.");
     if (A.dbgPaused && P.skipped > 0)
         warn("Paused: some changes will show on the screen when the program runs.");
     if (ImGui::GetFrameCount() < P.noteUntil) {
@@ -595,7 +678,7 @@ void handleKeys(App& A, Machine& m, const Surface& s, bool drawable) {
 // pour un damier plein écran, sans dépasser les indices 16 bits d'ImGui.
 void previewShape(const Surface& s) {
     if (!P.drawing || (P.tool != kLine && !closedShape()) || !sameSurface(s, P.surf)) return;
-    const uint32_t color = P.pal[strokeColor()];
+    const uint32_t color = s.planes == 16 ? rgb565ToArgb(strokeColor()) : P.pal[strokeColor() & 255];
     auto block = [&](int x0, int y0, int x1, int y1, const Pattern& pattern) {
         for (int y = std::max(y0, 0); y <= std::min(y1, s.height - 1); ++y)
             for (int x = std::max(x0, 0); x <= std::min(x1, s.width - 1); ++x)
@@ -642,10 +725,11 @@ void readPicture(Machine& m, const Surface& s) {
         const uint32_t row = s.base + uint32_t(y) * uint32_t(s.strideBytes);
         P.nonRam = !m.bus.ramAt(row & s.addrMask) || !m.bus.ramAt((row + uint32_t(s.strideBytes) - 1) & s.addrMask);
     }
-    std::fill(std::begin(P.pal), std::end(P.pal), 0xFF000000u);
-    neost::bitmapPalette(m.shifter.palette.data(), s.planes, m.shifter.mode == Shifter::Mode::High, false, P.pal);
+    surfacePalette(m, s.planes, P.pal);
     P.argb.assign(std::size_t(s.width) * std::size_t(s.height), 0xFF000000u);
-    neost::decodeBitmap(lay, P.bytes.data(), P.valid.data(), P.pal, 0xFF402040u, P.argb.data());
+    // TT en mode « smear » : la vue suit l'image (index 0 = couleur précédente), comme le Bitmap explorer.
+    neost::decodeBitmap(lay, P.bytes.data(), P.valid.data(), P.pal, 0xFF402040u, P.argb.data(),
+                        P.follow && ttHold(m));
     previewShape(s);
     if (P.tex.tex == 0) P.tex.init();
     P.tex.update(P.argb.data(), s.width, s.height);
@@ -687,7 +771,7 @@ void beginStroke(Machine& m, const Surface& s, int button, int x, int y, bool pa
         GuiMemory mem(m, false);
         Stroke none;
         const int v = Canvas(mem, s, none).pixel(x, y);
-        if (v >= 0) P.colors[button] = unsigned(v);
+        if (v >= 0) (s.planes == 16 ? P.trueColors : P.colors)[button] = unsigned(v);
         P.tool = P.toolBeforePick;
         return;
     }
@@ -859,7 +943,8 @@ void drawCanvas(App& A, Machine& m, const Surface& s, bool drawable) {
         const int v = Canvas(mem, s, none).pixel(P.hoverX, P.hoverY);
         const int aw = m.bus.addressMask() > 0xFFFFFFu ? 8 : 6;
         char what[24];
-        if (v >= 0) std::snprintf(what, sizeof what, "colour %d", v);
+        if (v >= 0 && s.planes == 16) std::snprintf(what, sizeof what, "colour $%04X", v);
+        else if (v >= 0) std::snprintf(what, sizeof what, "colour %d", v);
         else std::snprintf(what, sizeof what, "not mapped");
         std::snprintf(line, sizeof line, "x %d  y %d   word $%0*X   %s", P.hoverX, P.hoverY, aw,
                       unsigned(wordAddress(s, P.hoverX, P.hoverY)), what);
@@ -877,8 +962,8 @@ void drawCanvas(App& A, Machine& m, const Surface& s, bool drawable) {
 }
 
 // Base vidéo : relevée à chaque trame de l'interface, fenêtre ouverte.
-void watchBase(App& A, const Machine& m) {
-    const uint32_t base = m.shifter.videoBase & 0xFFFFFEu;
+void watchBase(App& A, Machine& m) {
+    const uint32_t base = shownBase(m);
     if (!P.baseSeen) { P.seenBase = P.otherBase = base; P.baseSeen = true; return; }
     if (base == P.seenBase) return;
     P.otherBase = P.seenBase;
@@ -943,12 +1028,6 @@ void drawPaintEditor(App& A, Machine& machine) {
         ImGui::End();
         return;
     }
-    if (!machineSupported(machine)) {
-        commitStroke();
-        theme::dimWrapped("ST and STE only for now. The TT and the Falcon will follow.");
-        ImGui::End();
-        return;
-    }
     if (P.openReq && !P.drawing) {
         P.openReq = false;
         P.follow = P.reqFollow;
@@ -963,7 +1042,7 @@ void drawPaintEditor(App& A, Machine& machine) {
     // Résolution changée pendant un tracé : il s'arrête là où il en est.
     if (P.drawing && (s.planes != P.surf.planes || s.strideBytes != P.surf.strideBytes || s.height != P.surf.height))
         commitStroke("The resolution changed: the stroke stops there.");
-    const bool drawable = s.planes <= 4 && s.width > 0 && s.height > 0;
+    const bool drawable = s.width > 0 && s.height > 0;
 
     Indexed imported;
     if (drawPaintFiles(A,s,P.drawing,imported)) applyPicture(A,machine,s,imported);
@@ -979,15 +1058,38 @@ void drawPaintEditor(App& A, Machine& machine) {
     drawViewRow(A);
     drawNotices(A, machine, s);
     if (drawable) drawCanvas(A, machine, s, drawable);
-    else theme::dimWrapped("This picture has %d planes: the editor draws in 1, 2 or 4 for now.", s.planes);
+    else theme::dimWrapped("The video chip shows no picture in this mode (reserved TT mode or no line width).");
     ImGui::End();
 }
+
+namespace {
+// Lignes de l'image présentée, d'après la base latchée et la géométrie programmée : la
+// ligne y vient de base + y × pas, et tombe à la rangée activeTop() + y, à partir de la
+// colonne activeLeft(). Sur ST et STE, une bordure ouverte ou un défilement fin déplace la
+// ligne : la vérification de paintScreenPreview la refuse alors.
+std::vector<ShownLine> nominalLines(Machine& m, int planes, int stride) {
+    std::vector<ShownLine> lines;
+    const Shifter& sh = m.shifter;
+    const int W = sh.width();
+    const int left = sh.activeLeft(), right = std::min(W, left + sh.activeWidth());
+    const uint32_t base = shownBase(m);
+    const int visible = planes == 16 ? 2 * sh.activeWidth() : (sh.activeWidth() + 15) / 16 * 2 * planes;
+    for (int y = 0; y < sh.activeHeight(); ++y)
+        lines.push_back({sh.activeTop() + y, base + uint32_t(y) * uint32_t(stride), std::min(stride, visible), left, left,
+                         right});
+    return lines;
+}
+
+// Couleur de l'index `v` (RGB565 en vrai-couleur) dans la palette `pal`.
+uint32_t colorOf(int planes, const uint32_t* pal, unsigned v) {
+    return planes == 16 ? rgb565ToArgb(v) : pal[v & 255u];
+}
+}  // namespace
 
 const uint32_t* paintScreenPreview(App& A, Machine& machine, int& width, int& height) {
     if (P.touched.empty()) return nullptr;
     const Shifter& sh = machine.shifter;
-    if (!A.dbgPaused || A.kiosk || sh.hasNativeFrame() || machine.sched.now() != P.previewClock
-        || machine.timeline() != P.previewTimeline) {
+    if (!A.dbgPaused || A.kiosk || machine.sched.now() != P.previewClock || machine.timeline() != P.previewTimeline) {
         // La machine a avancé (reprise, pas à pas) : sa trame montre déjà la mémoire.
         forgetPreview();
         return nullptr;
@@ -999,26 +1101,56 @@ const uint32_t* paintScreenPreview(App& A, Machine& machine, int& width, int& he
         const uint32_t* raw = sh.pixels();
         P.previewPixels.assign(raw, raw + std::size_t(W) * std::size_t(H));
         P.patched = P.skipped = 0;
-        const int ax = sh.activeLeft(), ay = sh.activeTop();
+        P.previewWhy.clear();
+        const neost::BitmapLayout lay = shownLayout(machine);
+        const int planes = lay.planes;
         const uint32_t mask = machine.bus.addressMask();
-        for (const auto& [group, t] : P.touched) {
-            uint32_t pal[16], before[16];
-            neost::bitmapPalette(P.originalPalette.data(), t.planes, sh.mode == Shifter::Mode::High, false, before);
-            neost::bitmapPalette(sh.palette.data(), t.planes, sh.mode == Shifter::Mode::High, false, pal);
-            const int fx = ax + t.x, fy = ay + t.y;
-            bool ok = fx >= 0 && fy >= 0 && fx + 16 <= W && fy < H;
-            uint8_t now[8] = {};
-            for (int i = 0; ok && i < 2 * t.planes; ++i) ok = machine.bus.peekMapped8((group + uint32_t(i)) & mask, now[i]);
-            // La trame doit montrer l'ancien contenu du groupe, pixel pour pixel : sinon elle
-            // vient d'ailleurs (autre tampon, bordure ouverte, défilement fin, raster).
-            const std::size_t at = ok ? std::size_t(fy) * std::size_t(W) + std::size_t(fx) : 0;
-            for (int i = 0; ok && i < 16; ++i) ok = raw[at + i] == before[neost::bitmapPixelIndex(t.orig, t.planes, i)];
-            if (!ok) { ++P.skipped; continue; }
-            for (int i = 0; i < 16; ++i) P.previewPixels[at + i] = pal[neost::bitmapPixelIndex(now, t.planes, i)];
-            ++P.patched;
+        uint32_t now[256];
+        shownPalette(machine, now);
+        if (planes == 0 || lay.strideBytes <= 0) {
+            P.skipped = 1;
+            P.previewWhy = "no picture";
+        } else if (ttHold(machine)) {
+            P.skipped = 1;                     // couleur tenue : une ligne dépend de ses pixels précédents
+            P.previewWhy = "TT smear mode";
+        } else {
+            const int groupBytes = 2 * planes;  // 16 pixels ; 32 octets en vrai-couleur
+            std::vector<uint8_t> oldBytes, newBytes;
+            for (const ShownLine& L : nominalLines(machine, planes, lay.strideBytes)) {
+                if (L.row < 0 || L.row >= H || L.bytes < groupBytes) continue;
+                const int bytes = L.bytes / groupBytes * groupBytes;
+                oldBytes.assign(std::size_t(bytes), 0);
+                newBytes.assign(std::size_t(bytes), 0);
+                bool changed = false, readable = true;
+                for (int i = 0; i < bytes && readable; ++i) {
+                    const uint32_t a = (L.base + uint32_t(i)) & mask;
+                    readable = machine.bus.peekMapped8(a, newBytes[std::size_t(i)]);
+                    const auto it = P.touched.find(a);
+                    oldBytes[std::size_t(i)] = it != P.touched.end() ? it->second : newBytes[std::size_t(i)];
+                    changed |= oldBytes[std::size_t(i)] != newBytes[std::size_t(i)];
+                }
+                if (!readable || !changed) continue;
+                const int n = planes == 16 ? bytes / 2 : bytes / groupBytes * 16;
+                // La trame doit montrer l'ancien contenu de la ligne, pixel pour pixel, avec la
+                // palette d'alors : sinon elle vient d'ailleurs (autre tampon, bordure ouverte,
+                // défilement fin, raster, pixels doublés) et la ligne attend la reprise.
+                uint32_t* dst = P.previewPixels.data() + std::size_t(L.row) * std::size_t(W);
+                const uint32_t* src = raw + std::size_t(L.row) * std::size_t(W);
+                const int from = std::max({L.winL, L.x0, 0}), to = std::min({L.winR, L.x0 + n, W});
+                bool ok = from < to;
+                for (int x = from; ok && x < to; ++x)
+                    ok = src[x] == colorOf(planes, P.originalArgb,
+                                           neost::bitmapPixelIndex(oldBytes.data(), planes, x - L.x0));
+                if (!ok) { ++P.skipped; continue; }
+                for (int x = from; x < to; ++x)
+                    dst[x] = colorOf(planes, now, neost::bitmapPixelIndex(newBytes.data(), planes, x - L.x0));
+                ++P.patched;
+            }
+            if (P.skipped) P.previewWhy = "the screen does not show this memory as it is";
         }
         if (neost::log::verbose())
-            std::fprintf(stderr, "[paint] preview: %d groups shown, %d left for the next frame\n", P.patched, P.skipped);
+            std::fprintf(stderr, "[paint] preview: %d lines shown, %d left for the next frame%s%s\n", P.patched,
+                         P.skipped, P.previewWhy.empty() ? "" : ": ", P.previewWhy.c_str());
     }
     width = W;
     height = H;
@@ -1032,13 +1164,13 @@ void paintLogState(App& A, const std::string& tag) {
     uint32_t argb = 0;
     int fx = -1, fy = -1;
     uint32_t screen = 0;
-    if (P.hoverX >= 0 && s.planes <= 4) {
+    if (P.hoverX >= 0) {
         GuiMemory mem(m, false);
         Stroke none;
         px = Canvas(mem, s, none).pixel(P.hoverX, P.hoverY);
-        uint32_t pal[16];
-        neost::bitmapPalette(m.shifter.palette.data(), s.planes, m.shifter.mode == Shifter::Mode::High, false, pal);
-        if (px >= 0) argb = pal[px & 15] & 0xFFFFFF;
+        uint32_t pal[256];
+        surfacePalette(m, s.planes, pal);
+        if (px >= 0) argb = colorOf(s.planes, pal, unsigned(px)) & 0xFFFFFF;
         fx = m.shifter.activeLeft() + P.hoverX;
         fy = m.shifter.activeTop() + P.hoverY;
         // Ce que l'écran montre là : l'aperçu à l'arrêt, sinon la trame du Shifter.
@@ -1050,10 +1182,10 @@ void paintLogState(App& A, const std::string& tag) {
     std::fprintf(stderr,
                  "[paint] state %s: open=%d base=$%06X planes=%d follow=%d tool=%s colors=%u/%u size=%d undo=%zu "
                  "redo=%zu paused=%d hover=%d,%d px=%d screen=%d,%d argb=%06X shown=%06X zoom=%d grid=%d preview=%d/%d "
-                 "dbuf=%zu palwarn=%d wantkbd=%d stkeys=%ld\n",
+                 "dbuf=%zu palwarn=%d wantkbd=%d stkeys=%ld machine=%s\n",
                  tag.c_str(), A.showPaint ? 1 : 0, unsigned(s.base), s.planes, P.follow ? 1 : 0, kTools[P.tool].name,
                  P.colors[0], P.colors[1], P.size, P.history.undoCount(), P.history.redoCount(), A.dbgPaused ? 1 : 0,
                  P.hoverX, P.hoverY, px, fx, fy, unsigned(argb), unsigned(screen), A.paintZoom, A.paintGrid ? 1 : 0, P.patched, P.skipped,
                  P.baseChanges.size(), A.emuFrame < P.paletteWarnUntil ? 1 : 0, ImGui::GetIO().WantCaptureKeyboard ? 1 : 0,
-                 A.stKeyMakes);
+                 A.stKeyMakes, machineName(m.machineType()));
 }
