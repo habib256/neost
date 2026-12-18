@@ -6,9 +6,10 @@ Sortie (par défaut build/workstation/) :
                 32 Mio couvre une image entière, si bien que la seconde ne coûte presque rien ;
   starter.ini   position, taille et CRC-32 de chaque image, empreintes des archives d'origine.
 
-Le bureau (src/gui/WorkstationStarter) décompresse l'image du thème choisi dans le dossier
-de données de l'utilisateur. Aucun disque personnel n'est lu. Composants : voir
-package_component dans tools/workstation.py et packaging/workstation/SOURCES.txt.
+Le bureau (src/util/WorkstationStarter) décompresse l'image du thème choisi dans le dossier
+de données de l'utilisateur. Aucun disque personnel n'est lu. Chaque image est le profil
+complet de tools/workstation.py (terminal compris), plus README.TXT sur C: ; licences et
+sources : packaging/workstation/SOURCES.txt.
 """
 
 import argparse

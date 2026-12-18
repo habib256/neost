@@ -69,29 +69,6 @@ def full_height(driver):
     return driver.replace(original, bytes.fromhex("0242 ffff 5342 3542 0048"))
 
 
-# Paquets de bureau : les binaires de FreeMiNT construits depuis son dépôt, XaAES,
-# TeraDesk et fVDI, dont les sources épinglées accompagnent la version publiée.
-# bash, coreutils, ping, e2fsprogs et dosfstools viennent d'autres projets
-# (.scripts/bash/bash.txt et util.sh:426-447 de FreeMiNT 816d5f70) : leurs sources
-# exactes ne sont pas épinglées, ils restent hors du disque de départ.
-PACKAGE_EXCLUDED_BIN = {"bash", "cat", "cp", "dd", "env", "ln", "ls", "md5sum", "mkdir", "mv", "rm",
-                        "ping", "e2fsck", "mke2fs", "tune2fs", "fsck.fat", "fatlabel", "mkfs.fat",
-                        "fscheck.sh"}
-PACKAGE_BOOT = (b"exec u:/bin/ifconfig eth0 addr 10.0.2.15 netmask 255.255.255.0 up\r\n"
-                b"exec u:/bin/route add default eth0 gw 10.0.2.2\r\n")
-TERADESK_SHA = "92bf88103fb8665212308de1880f3bec499e3cac3636a49a882935993cd365f0"
-
-
-def package_component(member):
-    root = f"mint/{VERSION}/sys-root/"
-    if member.startswith(root + "bin/"):
-        return member[len(root + "bin/"):] not in PACKAGE_EXCLUDED_BIN
-    desk = root + "opt/GEM/teradesk/"
-    if member.startswith(root + "opt/GEM/"):
-        return member.startswith(desk) and member[len(desk):].upper() not in {"DESKTOS.PRG", "DESK_CF.PRG"}
-    return True
-
-
 def web_component(member):
     # Le disque public ne distribue que le noyau, XaAES et TeraDesk.
     system = f"mint/{VERSION}/"
@@ -111,8 +88,6 @@ def configure(tree, mint, fvdi, theme, width, height, *, web=False, package=Fals
                 continue
             if web and not web_component(member):
                 continue
-            if package and not package_component(member):
-                continue
             if member.startswith(f"mint/{VERSION}/sys-root/opt/GEM/"):
                 app = member.split("/")[5]
                 if app not in ("", "teradesk", "toswin2", "qed"):
@@ -130,7 +105,9 @@ def configure(tree, mint, fvdi, theme, width, height, *, web=False, package=Fals
     if web:
         readme = (ROOT / "packaging/web/ocean-readme.txt").read_text(encoding="ascii")
         (tree / "README.TXT").write_bytes(readme.replace("\n", "\r\n").encode("ascii"))
-        check_teradesk(system)
+        desk = system / "sys-root/opt/GEM/teradesk/DESKTOP.PRG"
+        if sha(desk) != "92bf88103fb8665212308de1880f3bec499e3cac3636a49a882935993cd365f0":
+            raise ValueError("Unexpected TeraDesk executable (expected upstream 8035b6e1)")
         # Cette image ne lance ni shell ni pilotes supplémentaires.
         data = b"".join(line for line in data.splitlines(keepends=True)
                         if not line.startswith((b"exec ", b"sln ", b"setenv SHELL")))
@@ -141,22 +118,15 @@ def configure(tree, mint, fvdi, theme, width, height, *, web=False, package=Fals
         for name in ("nfeth.xif", "aranym.xfs"):
             shutil.copyfile(system / "aranym" / name, system / name)
         (system / "sys-root/etc/resolv.conf").write_bytes(b"nameserver 10.0.2.3\n")
+        (tree / "wsboot.sh").write_bytes(BOOT.encode("ascii"))
         gem = b"GEM=${SYSDIR}xaaes/xaloader.prg"
         if data.count(gem) != 1:
             raise ValueError("Missing FreeMiNT AES launch entry")
+        cnf.write_bytes(data.replace(gem, b"exec u:/bin/bash u:/c/wsboot.sh\r\n" + gem))
         if package:
-            # Sans shell : le réseau se règle par mint.cnf, le presse-papiers est celui de l'hôte
-            # (le sélecteur l'active par défaut ; décoché, XaAES n'a plus de presse-papiers).
-            check_teradesk(system)
+            # Disque de départ des paquets : le profil complet, plus une présentation sur C:.
             readme = (ROOT / "packaging/workstation/README.TXT").read_text(encoding="ascii")
             (tree / "README.TXT").write_bytes(readme.replace("\n", "\r\n").encode("ascii"))
-            (tree / "wsclip.cnf").write_bytes(b"clipboard = u:\\host\\clipbrd\\\r\n")
-            data = b"".join(line for line in data.splitlines(keepends=True)
-                            if not line.startswith(b"setenv SHELL"))
-            cnf.write_bytes(data.replace(gem, PACKAGE_BOOT + gem))
-        else:
-            (tree / "wsboot.sh").write_bytes(BOOT.encode("ascii"))
-            cnf.write_bytes(data.replace(gem, b"exec u:/bin/bash u:/c/wsboot.sh\r\n" + gem))
     with zipfile.ZipFile(fvdi) as package:
         (tree / "auto/fvdi.prg").write_bytes(package.read("fvdi/auto/fvdi.prg"))
         (tree / "gemsys").mkdir()
@@ -173,20 +143,13 @@ def configure(tree, mint, fvdi, theme, width, height, *, web=False, package=Fals
         (tree / "fvdi.sys").write_bytes(config)
     workstation_style.apply(tree, system, width, height, theme)
     xa = system / "xaaes/xaaes.cnf"
-    if web or package:
-        # TOSWIN2 n'est pas sur ces disques : pas de lancement automatique (ni TOSRUN, en paquet).
-        dropped = (b"run ", b"setenv TOSRUN") if package else (b"run ",)
+    if web:
         xa.write_bytes(b"".join(line for line in xa.read_bytes().splitlines(keepends=True)
-                                if not line.startswith(dropped)))
-    if not web:
+                                if not line.startswith(b"run ")))
+    else:
         with xa.open("ab") as out:
             out.write(b"\r\ninclude c:\\wsclip.cnf\r\n")
     workstation_wallpaper.write(system, width, height, theme)
-
-
-def check_teradesk(system):
-    if sha(system / "sys-root/opt/GEM/teradesk/DESKTOP.PRG") != TERADESK_SHA:
-        raise ValueError("Unexpected TeraDesk executable (expected upstream 8035b6e1)")
 
 
 def install(args, *, web=False, package=False):

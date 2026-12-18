@@ -6,13 +6,15 @@ build/workstation) et un dossier de configuration vide (XDG_CONFIG_HOME, APPDATA
 util/ConfigPath place alors neost.cfg et les bureaux dans ce dossier, comme pour un paquet installé.
 
   1. « 1440x900 ocean » dans la palette : le profil s'installe dans <config>/neost/workstations/Ocean
-     et démarre jusqu'au bureau FreeMiNT, avec NatFeats, presse-papiers, Ethernet, Shared sur P: et,
+     et démarre jusqu'au bureau FreeMiNT, terminal compris (bash exécute wsboot.sh, XaAES lance
+     TOSWIN2), avec NatFeats, presse-papiers, Ethernet, Shared sur P: et,
      sans ROM Roland dans le paquet, le synthé General MIDI intégré.
   2. Une sonde (programme TOS de ce banc, jamais livré) est ajoutée au disque installé : sous
      FreeMiNT, elle crée C:\\PERSIST.TXT et envoie un datagramme par eth0. NeoST se ferme.
   3. La sonde retirée, NeoST relancé ouvre le même profil sans le réinstaller : C:\\PERSIST.TXT
      est toujours là, le bureau revient.
-  4. Sans disque de départ : un dossier qui ne correspond pas n'est jamais remplacé, et
+  4. Graphite, choisi à son tour, s'installe à côté et démarre en 1920 × 1080.
+  5. Sans disque de départ : un dossier qui ne correspond pas n'est jamais remplacé, et
      « Open existing... » ouvre le profil installé.
 
   python3 tools/check_workstation_install.py [--gui build/neost] [--starter build/workstation] [--keep DIR]
@@ -133,6 +135,22 @@ def desktop(shot, size):
         raise ValueError(f"expected a {size[0]}x{size[1]} desktop, got {width}x{height}")
 
 
+def terminal(image):
+    """Le terminal est livré et bash tourne : wsboot.sh, lancé par bash à chaque démarrage,
+    écrit C:\\WSCLIP.CNF (presse-papiers de l'hôte, actif) ; XaAES lance TOSWIN2."""
+    bash = mget(str(image), f"mint/{VERSION}/sys-root/bin/bash") or b""
+    toswin = mget(str(image), f"mint/{VERSION}/sys-root/opt/GEM/toswin2/toswin2.app") or b""
+    clip = (mget(str(image), "wsclip.cnf") or b"").replace(b"\r", b"")
+    xa = mget(str(image), f"mint/{VERSION}/xaaes/xa_boot.log") or b""
+    if len(bash) < 100000 or not toswin.startswith(b"\x60\x1a"):
+        raise ValueError("bash or TOSWIN2 missing from the installed disk")
+    if b"u:\\host\\clipbrd" not in clip:
+        raise ValueError(f"wsboot.sh did not run under bash: wsclip.cnf={clip!r}")
+    if b"toswin2" not in xa.lower():
+        raise ValueError("XaAES did not start TOSWIN2")
+    print("PASS terminal: bash ran wsboot.sh, XaAES started TOSWIN2")
+
+
 def mcopy(image, data, name):
     staged = Path(image).with_name(Path(name).name)
     staged.write_bytes(data)
@@ -165,6 +183,7 @@ def check(args, work):
     if b"Launch shell" not in (mget(str(image), f"mint/{VERSION}/xaaes/xa_boot.log") or b""):
         raise ValueError("TeraDesk was not launched")
     print("PASS install from the starter disk, FreeMiNT desktop 1440x900, services on")
+    terminal(image)
 
     # 2. Sonde : un fichier créé sous FreeMiNT, et eth0 configurée par mint.cnf.
     cnf_name = f"mint/{VERSION}/mint.cnf"
@@ -193,7 +212,17 @@ def check(args, work):
     desktop(work / "again.ppm", (1440, 900))
     print("PASS C:\\PERSIST.TXT survives a restart of NeoST, desktop back")
 
-    # 4. Paquet sans disque de départ : rien n'est remplacé, « Open existing... » ouvre le profil.
+    # 4. Graphite par le menu, dans le même compte : second profil, 1920x1080.
+    graphite = config / "neost" / "workstations" / "Graphite"
+    log = launch(exe, config, palette("1920x1080 graphite") + ["wait 200"], frames, work / "graphite.ppm")
+    require(log, "[workstation] ws-graphite installed in", "[workstation] ws-graphite started in the current window")
+    if not (graphite / "workstation.img").is_file():
+        raise ValueError("Graphite was not installed")
+    desktop(work / "graphite.ppm", (1920, 1080))
+    terminal(graphite / "workstation.img")
+    print("PASS Graphite from the menu: installed, FreeMiNT desktop 1920x1080")
+
+    # 5. Paquet sans disque de départ : rien n'est remplacé, « Open existing... » ouvre le profil.
     bare = fake_package(work / "bare", args.gui.resolve(), None)
     config2 = work / "bare" / "config"
     config2.mkdir()
