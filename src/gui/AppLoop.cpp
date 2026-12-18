@@ -475,6 +475,9 @@ static void runDueFrames(App& A) {
         A.dbgPaused = false;
         A.dbgStepFrame = A.dbgStepInstr = A.dbgStepOver = A.dbgStepOut = false;
     }
+    // Step Back : ancrages débogueur ouvert seulement (un état par sortie de pause).
+    const bool stepBackOn = A.showDbg && !A.kiosk;
+    if (!stepBackOn && A.stepBack.depth()) A.stepBack.clear();
     const bool stepOut = std::exchange(A.dbgStepOut, false);
     const bool stepOver = std::exchange(A.dbgStepOver, false);
     if (A.dbgPaused && (stepOver || stepOut)) {
@@ -501,6 +504,22 @@ static void runDueFrames(App& A) {
         }
         // Débogueur en pause : pas-à-pas TRAME (avance une trame puis reste pausé).
         // clearBreakpointHit arme le skip-once → l'instruction du breakpoint passe.
+        A.sbWasPaused = A.dbgPaused;
+        if (A.dbgPaused && std::exchange(A.dbgStepBack, false)) {
+            std::string why;
+            uint64_t replayed = 0;
+            // Comme après un pas : les écritures PSG et DMA horodatées sont jetées (cf. plus bas).
+            const auto settle = [](Machine& m) { m.psg.clearEvents(); m.dmasnd.clearEvents(); };
+            if (A.stepBack.stepBack(machine, &why, &replayed, settle)) {
+                std::fprintf(stderr, "[debugger] step back to pc=$%06X (%llu instructions replayed, %zu pauses left)\n",
+                             machine.cpu.pc(), static_cast<unsigned long long>(replayed), A.stepBack.depth());
+            } else {
+                A.stateMsg = "Step Back: " + why;
+                A.stateMsgFrames = 240;
+                std::fprintf(stderr, "[debugger] step back refused: %s\n", why.c_str());
+            }
+        }
+        if (A.dbgPaused && stepBackOn && (A.dbgStepFrame || A.dbgStepInstr || A.beamRun)) A.stepBack.anchor(machine);
         if (A.dbgPaused && A.dbgStepFrame) {
             A.dbgStepFrame = false;
             machine.cpu.clearBreakpointHit();
@@ -545,6 +564,8 @@ static void runDueFrames(App& A) {
         // (le chemin muet du ralenti, vitesse < 25 %, change l'état sauvegardé : empreintes
         // machine= différentes dès la trame 100, 2026-12-18), sous un volume maître nul ;
         // l'anneau saturé jette le surplus.
+        if (stepBackOn && A.sbWasPaused) A.stepBack.anchor(machine);   // la machine repart d'une pause
+        A.sbWasPaused = false;
         const bool fast = workstationFastPacing(A);
         const auto fastUntil = clock::now() + std::chrono::milliseconds(30);
         const float volume = audio.masterVolume();
@@ -1164,6 +1185,8 @@ static void drawMenuBar(App& A, Frame& F) {
             panel("debugger");
             if (ImGui::MenuItem(ICON_FA_STEP_FORWARD " Step instruction", "Ctrl+Alt+N", false, A.dbgPaused))
                 A.dbgStepInstr = true;
+            if (ImGui::MenuItem("Step Back", "Shift+F7", false, A.dbgPaused && A.stepBack.depth() > 0))
+                A.dbgStepBack = true;
             if (ImGui::MenuItem("Step Over", nullptr, false, A.dbgPaused)) A.dbgStepOver = true;
             if (ImGui::MenuItem("Step Out", nullptr, false, A.dbgPaused)) A.dbgStepOut = true;
             if (ImGui::MenuItem("Step frame", nullptr, false, A.dbgPaused)) A.dbgStepFrame = true;

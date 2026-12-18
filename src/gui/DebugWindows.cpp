@@ -1363,6 +1363,7 @@ void drawDebugger(App& A, Machine& machine) {
                     break;
                 }
                 case dk::Action::Assemble:   if (A.dbgPaused) openAssembler(D.view.cursor); break;
+                case dk::Action::StepBack:   if (A.dbgPaused) A.dbgStepBack = true; break;
                 case dk::Action::None:       break;
             }
             if (action != dk::Action::None && neost::log::verbose())
@@ -1424,6 +1425,18 @@ void drawDebugger(App& A, Machine& machine) {
         flow("Step Into");
         if (ImGui::Button("Step Into")) A.dbgStepInstr = true;
         theme::tooltip(tipWithKeys("Run one instruction", dk::Action::StepInto, tip, sizeof tip));
+        flow("Step Back");
+        ImGui::BeginDisabled(A.stepBack.depth() == 0);
+        if (ImGui::Button("Step Back")) A.dbgStepBack = true;
+        ImGui::EndDisabled();
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip | ImGuiHoveredFlags_AllowWhenDisabled))
+            ImGui::SetTooltip("Go back one instruction (%s): reload the last pause and replay up to the\n"
+                              "instruction before this one. Works back to where the machine was first paused or\n"
+                              "stepped with this window open; refused if host input (keys, mouse, MIDI, network)\n"
+                              "or a hard disk was involved since - Ctrl+Alt+P counts, as the Atari sees Ctrl\n"
+                              "and Alt: resume and pause with the buttons to step back across a run.\n"
+                              "%zu pause(s) kept.",
+                              dk::keysFor(dk::Action::StepBack), A.stepBack.depth());
         flow("Step Over");
         if (ImGui::Button("Step Over")) A.dbgStepOver = true;
         theme::tooltip(tipWithKeys("Run through a BSR or JSR; other instructions step once", dk::Action::StepOver, tip, sizeof tip));

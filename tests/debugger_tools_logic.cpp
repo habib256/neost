@@ -4,6 +4,7 @@
 #include "core/M68kAsm.hpp"
 #include "core/Machine.hpp"
 #include "core/Profiler.hpp"
+#include "core/StepBack.hpp"
 #include "core/Symbols.hpp"
 
 #include <cstdio>
@@ -206,6 +207,79 @@ void testProfilerObservation(MachineType type, uint32_t ram, const char* rom, in
                  static_cast<unsigned long long>(prof.instructions()), static_cast<unsigned long long>(prof.cycles()),
                  prof.entries().size());
 }
+// Step Back : de pas en pas, puis depuis une course de trames ; la machine qui prend ses
+// ancrages suit la même trajectoire que celle qui n'en prend pas.
+uint64_t hashOf(Machine& m) {
+    uint64_t hm = 0, hc = 0;
+    if (!m.archHash(hm, hc)) return 0;
+    return hm ^ (hc * 31);
+}
+
+void testStepBack(MachineType type, uint32_t ram, const char* rom, int frames, const char* name) {
+    if (!std::filesystem::exists(rom)) { check(false, "ROM EmuTOS absente"); return; }
+    const std::string n = name;
+    auto m = std::make_unique<Machine>(ram, CpuCore::Moira, type);
+    auto ref = std::make_unique<Machine>(ram, CpuCore::Moira, type);
+    for (Machine* x : {m.get(), ref.get()}) { x->bus.loadTos(rom); x->reset(); }
+    for (int i = 0; i < frames; ++i) { m->runFrame(); ref->runFrame(); }
+    StepBack sb;
+    std::string why;
+    check(!sb.stepBack(*m, &why) && why.find("Nothing to step back") != std::string::npos, n + " : rien avant le premier ancrage");
+    // Pas à pas : un ancrage avant chaque pas, comme le débogueur.
+    std::vector<uint64_t> h{hashOf(*m)};
+    for (int i = 0; i < 6; ++i) {
+        check(sb.anchor(*m), n + " : ancrage pris");
+        m->stepInstruction();
+        ref->stepInstruction();
+        h.push_back(hashOf(*m));
+    }
+    check(h.back() == hashOf(*ref), n + " : les ancrages ne changent pas la trajectoire");
+    bool back = true;
+    for (int i = 5; i >= 0 && back; --i) {
+        uint64_t replayed = 0;
+        back = sb.stepBack(*m, &why, &replayed) && hashOf(*m) == h[std::size_t(i)];
+        if (!back) std::fprintf(stderr, "[debugger-tools] %s step back to %d: %s\n", name, i, why.c_str());
+    }
+    check(back, n + " : six pas en arriere, chaque etat retrouve a l'identique");
+    check(!sb.stepBack(*m, &why), n + " : plus rien avant la premiere pause");
+    // Depuis une course : ancrage, deux trames et des pas, puis un pas en arrière ; un pas en
+    // avant doit redonner exactement l'arrêt.
+    sb.clear();
+    check(sb.anchor(*m), n + " : ancrage avant la course");
+    m->runFrame();
+    m->runFrame();
+    for (int i = 0; i < 37; ++i) m->stepInstruction();
+    const uint64_t stop = hashOf(*m);
+    const uint32_t stopPc = m->cpu.pc();
+    uint64_t replayed = 0;
+    const bool ok = sb.stepBack(*m, &why, &replayed);
+    if (!ok) std::fprintf(stderr, "[debugger-tools] %s step back after a run: %s\n", name, why.c_str());
+    check(ok && hashOf(*m) != stop, n + " : un pas en arriere apres deux trames");
+    m->stepInstruction();
+    check(ok && hashOf(*m) == stop && m->cpu.pc() == stopPc, n + " : un pas en avant redonne l'arret exact");
+    std::fprintf(stderr, "[debugger-tools] step back %s: %llu instructions replayed after a run\n", name,
+                 static_cast<unsigned long long>(replayed));
+    // Arrêt au bord d'une trame (la pause du bureau tombe entre deux trames).
+    sb.clear();
+    check(sb.anchor(*m), n + " : ancrage au bord d'une trame");
+    m->runFrame();
+    m->runFrame();
+    const uint64_t edge = hashOf(*m);
+    const bool okEdge = sb.stepBack(*m, &why, &replayed);
+    if (!okEdge) std::fprintf(stderr, "[debugger-tools] %s step back at a frame edge: %s\n", name, why.c_str());
+    m->stepInstruction();
+    check(okEdge && hashOf(*m) == edge, n + " : pas en arriere depuis le bord d'une trame");
+    // Une entrée de l'hôte entre l'ancrage et l'arrêt : refus, présent rendu.
+    sb.clear();
+    sb.anchor(*m);
+    m->keyEvent(0x39, true);
+    for (int i = 0; i < 3; ++i) m->runFrame();
+    const uint64_t present = hashOf(*m);
+    const bool diverged = !sb.stepBack(*m, &why);
+    std::fprintf(stderr, "[debugger-tools] step back %s after a key press: %s\n", name, diverged ? why.c_str() : "replayed");
+    check(hashOf(*m) == present || !diverged, n + " : refus du rejeu, le present est rendu");
+    m->keyEvent(0x39, false);
+}
 }  // namespace
 
 int testDebuggerTools() {
@@ -217,6 +291,8 @@ int testDebuggerTools() {
     testProfilerObservation(MachineType::Ste, 1u << 20, "roms/etos256uk.img", 120, "STE");
     testProfilerObservation(MachineType::Tt, 2u << 20, "roms/etos512uk.img", 30, "TT");
     testProfilerObservation(MachineType::Falcon, 4u << 20, "roms/etos512uk.img", 30, "Falcon");
+    testStepBack(MachineType::St, 1u << 20, "roms/etos192uk.img", 100, "ST");
+    testStepBack(MachineType::Falcon, 4u << 20, "roms/etos512uk.img", 40, "Falcon");
     std::printf("[debugger-tools] %d checks, %d FAIL\n", g_checks, g_fail);
     return g_fail;
 }

@@ -51,6 +51,7 @@
 #include "core/Symbols.hpp"       // SymbolTable (débogueur)
 #include "core/Rewind.hpp"        // anneau du retour arrière
 #include "core/Profiler.hpp"      // profileur du débogueur
+#include "core/StepBack.hpp"      // « Step Back » du débogueur
 #include "gui/AppConfig.hpp"      // Config (neost.cfg)
 #include "gui/CrtEffectStack.h"   // CrtEffectStack, CrtParams
 #include "gui/VideoRecorder.hpp"
@@ -477,6 +478,11 @@ struct App {
     bool dbgStepOver = false;
     bool dbgStepOut = false;
     bool dbgStepInstr = false;             // requête « avancer d'une instruction » (idem)
+    // « Step Back » (core/StepBack) : ancrage pris chaque fois que la machine quitte une pause,
+    // débogueur ouvert ; la requête est servie par la boucle, machine à l'arrêt. Hors état.
+    StepBack stepBack;
+    bool dbgStepBack = false;
+    bool sbWasPaused = false;
     SymbolTable symbols;                   // table de symboles (noms ↔ adresses)
     // Démarrage en débogage (--load-state, --symbols, --break, --load, --stop), appliqué
     // à la fin d'appInit, machine prête (core/DebugLaunch, gui/AppInit.cpp).

@@ -236,6 +236,17 @@ CASES = {
                  + ["wait 20"] + click("Profiler>*Start") + ["wait 40"] + click("Profiler>*Stop")
                  + ["wait 4", "shot {shots}/profiler"] + click("Profiler>*##p0") + ["wait 4"],
                  ["[profiler] started for one frame", "[profiler] stopped: ", "[profiler] show $"], []),
+    # Step Back : trois pas, trois pas en arrière (Maj+F7) ramènent l'état du départ ; puis une course de
+    # vingt trames et un pas en arrière rejoué depuis la pause. Reprise et pause par les boutons : Ctrl+Alt+P
+    # enverrait Ctrl et Alt à l'Atari, une entrée de l'hôte que le rejeu refuserait (à raison).
+    # Vérifié par stepback_checks.
+    "debugger-stepback": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 6", "state sb-start",
+                          "key space", "wait 4", "key space", "wait 4", "key space", "wait 4", "state sb-ahead",
+                          "key shift+f7", "wait 4", "key shift+f7", "wait 4", "key shift+f7", "wait 4", "state sb-back",
+                          "key shift+f7", "wait 4"] + click("Debugger>*Continue") + ["wait 20"]
+                          + click("Debugger>*Pause") + ["state sb-run"] + click("Debugger>Step Back") + ["wait 4", "state sb-run-back",
+                          "shot {shots}/stepback", "key ctrl+alt+p", "wait 5"],
+                          ["[debugger] step back refused: Nothing to step back to"], []),
     "choose-a-pad": (palette("open joysticks") + click("Joystick>Choose a pad for port 1") + click("Joystick>Cancel")
                      + ["item Joystick>Choose a pad for port 1", "wait 2"], [], []),
     # Deux disquettes « _a » et « _b » : la suivante, puis le retour à la première.
@@ -515,6 +526,8 @@ def run(gui, name, commands, expected, forbidden):
         runs = [(int(n), int(c)) for n, c in re.findall(r"\[profiler\] stopped: (\d+) instructions, (\d+) cycles", log)]
         if len(runs) != 2 or not 150000 <= runs[0][1] <= 170000 or runs[1][0] <= runs[0][0]:
             errors.append(f"(instructions, cycles) d'une trame puis de l'intervalle : {runs}")
+    if name == "debugger-stepback":
+        errors += stepback_checks(log)
     if name == "debugger-breaklist":
         wr = dict(re.findall(r"\[heatmap\] state (bl-\S+):.*? wr=(\d+)", log))
         if wr != {"bl-added": "1", "bl-disabled": "0", "bl-enabled": "1"}:
@@ -579,6 +592,19 @@ def views_checks(log):
     back = st.get("views-back", ("", ""))[1]
     if ":a7" not in back or ":pc" not in back:
         e.append(f"disposition rappelée sans ses vues : {back}")
+    return e
+
+
+def stepback_checks(log):
+    st = {t: rest for t, rest in re.findall(r"\[heatmap\] dbgstate (\S+): (.*?) views=", log)}
+    e = []
+    if not st.get("sb-start") or st.get("sb-start") != st.get("sb-back"):
+        e.append(f"trois pas en arrière ne rendent pas le départ : {st.get('sb-start')} / {st.get('sb-back')}")
+    if st.get("sb-start") == st.get("sb-ahead"):
+        e.append("les trois pas n'ont rien changé")
+    backs = re.findall(r"\[debugger\] step back to pc=\$\w+ \((\d+) instructions replayed", log)
+    if len(backs) != 4 or int(backs[-1]) < 100:
+        e.append(f"pas en arrière servis (le dernier rejoue la course) : {backs}")
     return e
 
 

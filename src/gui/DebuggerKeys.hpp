@@ -18,7 +18,7 @@ enum class Key { Space, F5, F7, F8, Tab, Up, Down, PageUp, PageDown, G, Left, Ri
 enum class Action {
     None, StepInto, StepOver, StepOut, RunToCursor, BackToPc,
     CursorUp, CursorDown, PageUp, PageDown, GoTo,
-    Follow, FollowBack, Caller, Assemble,
+    Follow, FollowBack, Caller, Assemble, StepBack,
 };
 
 // `ctrl` : Ctrl, ou Cmd sur un Mac (ImGui échange les deux, io.ConfigMacOSXBehaviors).
@@ -31,9 +31,9 @@ inline Action actionFor(Key k, Mods m) {
     const bool plain = !m.ctrl && !m.shift;
     switch (k) {
         case Key::Space:
-            if (m.ctrl && m.shift) return Action::None;
+            if (m.ctrl && m.shift) return Action::StepBack;
             return m.shift ? Action::StepOut : m.ctrl ? Action::StepOver : Action::StepInto;
-        case Key::F7:       return plain ? Action::StepInto : Action::None;
+        case Key::F7:       return plain ? Action::StepInto : m.shift && !m.ctrl ? Action::StepBack : Action::None;
         case Key::F8:       return plain ? Action::StepOver : Action::None;
         case Key::F5:       return plain ? Action::RunToCursor : Action::None;
         case Key::Down:     return m.ctrl && !m.shift ? Action::RunToCursor : plain ? Action::CursorDown : Action::None;
@@ -66,6 +66,7 @@ inline const char* keysFor(Action a) {
         case Action::FollowBack:  return "Left";
         case Action::Caller:      return "Shift+Left";
         case Action::Assemble:    return "A";
+        case Action::StepBack:    return "Shift+F7 or Ctrl+Shift+Space";
         default:                  return "";
     }
 }
@@ -80,6 +81,7 @@ inline const Binding* bindings(std::size_t& n) {
         {"Space, F7", "step one instruction"},
         {"Ctrl+Space, F8", "step over a BSR or JSR"},
         {"Shift+Space", "step out of the subroutine"},
+        {"Shift+F7, Ctrl+Shift+Space", "step back one instruction"},
         {"F5, Ctrl+Down", "run to the selected line"},
         {"Tab", "back to the program counter"},
         {"Up, Down", "select the line above or below"},
