@@ -176,10 +176,10 @@ check it if a European demo looks torn.
   of the package into your user data folder (next to `neost.cfg`, kept across updates),
   then starts it with NatFeats, the text clipboard, Ethernet through the built-in NAT,
   the Workstation's own `Shared` folder on P: (read/write) and MIDI. **Open existing...**
-  picks a Workstation installed elsewhere. The packaged disk has no shell (bash and the
-  GNU tools are left out); `python3 tools/workstation.py install` from the source tree
-  (Python 3.10+, mtools) builds the full disk. The Web version runs Ocean at 800 × 600
-  on a temporary disk.
+  picks a Workstation installed elsewhere. The packaged disk is the full profile, with the
+  TOSWIN2 terminal, bash and the FreeMiNT tools, as the web page's FreeMiNT disk;
+  `python3 tools/workstation.py install` builds the same disk from the source tree
+  (Python 3.10+, mtools). The Web version runs Ocean at 800 × 600 on a temporary disk.
 - **Real operating systems are the judges** on the TT and the Falcon: FreeMiNT 1.19 with
   memory protection, XaAES and TeraDesk on both; the HDDRIVER 13.02 demo scanning SCSI
   and IDE; NetBSD 11.1 up to its installer and a shell on the TT. From the source tree,

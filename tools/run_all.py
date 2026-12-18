@@ -296,9 +296,10 @@ GUI_STEPS = [
     ("gui-windows", "GUI — fenêtres, palette de commandes et dispositions, à la souris et au clavier",
      [sys.executable, str(TOOLS / "run_gui_windows.py"), str(GUI)]),
 ]
-# Palier full seulement (~2 min) : la Workstation choisie dans le menu d'un paquet factice,
-# sur un compte neuf, s'installe depuis le disque de départ, démarre FreeMiNT, et un fichier
-# créé sous FreeMiNT survit au redémarrage. SKIP sans build/workstation ni mtools.
+# Palier full seulement (~3 min) : la Workstation choisie dans le menu d'un paquet factice,
+# sur un compte neuf, s'installe depuis le disque de départ, démarre FreeMiNT et son terminal,
+# un fichier créé sous FreeMiNT survit au redémarrage, et Graphite s'installe à son tour.
+# SKIP sans build/workstation ni mtools.
 GUI_FULL_STEPS = [
     ("workstation-install", "Workstation : installation depuis le menu, services, persistance de C:",
      [sys.executable, str(TOOLS / "check_workstation_install.py"), "--gui", str(GUI)]),

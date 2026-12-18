@@ -146,7 +146,7 @@ def terminal(image):
         raise ValueError("bash or TOSWIN2 missing from the installed disk")
     if b"u:\\host\\clipbrd" not in clip:
         raise ValueError(f"wsboot.sh did not run under bash: wsclip.cnf={clip!r}")
-    if b"toswin2" not in xa.lower():
+    if not any(b"autorun" in line and b"toswin2.app" in line.lower() for line in xa.splitlines()):
         raise ValueError("XaAES did not start TOSWIN2")
     print("PASS terminal: bash ran wsboot.sh, XaAES started TOSWIN2")
 

@@ -102,7 +102,7 @@ jobs:
           fi
 
   # ------------------------------------------- disque de départ Workstation --
-  # Ocean et Graphite dans un seul flux LZMA (~2 Mo), installés par le menu des modèles
+  # Ocean et Graphite dans un seul flux LZMA (~3,7 Mo), installés par le menu des modèles
   # dans le dossier de données de l'utilisateur. Fabriqué UNE fois ici (mtools), à partir
   # des archives épinglées par SHA-256 (tools/workstation_media.py), puis repris par les six
   # paquets de bureau. Les sources des programmes invités partent avec la release.

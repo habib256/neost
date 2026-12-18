@@ -908,12 +908,9 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 - **Workstation installable depuis l'application : clôture sur les paquets réels** · P1 ⭘ — le menu des
   modèles installe Ocean ou Graphite depuis `workstation/starter.lzma` et les démarre avec leurs services ;
   `tools/check_workstation_install.py` le prouve sur macOS avec un paquet factice et un compte neuf (fichier
-  créé sous FreeMiNT retrouvé au redémarrage). Reste : (1) le même parcours avec le `.dmg`, l'AppImage et le
-  zip Windows produits par la CI, sur un compte neuf (le banc saute sans mtools, absent des runners) ;
-  (2) décider si le disque livré doit retrouver un shell : bash, coreutils et ping (binaires de Vincent
-  Rivière, `.scripts/bash/bash.txt` de FreeMiNT 816d5f70), e2fsprogs et dosfstools n'y sont pas faute de
-  sources exactes épinglées ; TOSWIN2 et QED non plus. Sans bash, le presse-papiers de XaAES est toujours
-  celui de l'hôte. → [Workstation](docs/WORKSTATION.md#depuis-le-menu-des-modèles)
+  créé sous FreeMiNT retrouvé au redémarrage, bash et TOSWIN2 lancés, Graphite compris). Reste : le même
+  parcours avec le `.dmg`, l'AppImage et le zip Windows produits par la CI, sur un compte neuf (le banc saute
+  sans mtools, absent des runners). → [Workstation](docs/WORKSTATION.md#depuis-le-menu-des-modèles)
 
 - **Bruits du lecteur au choix : Steem SSE ou MAME** · P2 ⭘ — garder les sons de Steem SSE (défaut) et ajouter ceux du
   3"½ de MAME (`samples/floppy/35_*.wav`, CC0 1.0 selon

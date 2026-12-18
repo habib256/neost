@@ -65,7 +65,7 @@ cp "$SRC/data/compdisks/CompDisks.json" "$SRC/data/compdisks/SuperGAU.json" \
    "$SRC/data/compdisks/STFormat.json" "$SRC/data/compdisks/Fingerprints.tsv" \
    "$SRC/data/compdisks/LICENSE" "$SRC/data/compdisks/README.md" "$DEST/data/compdisks/"
 
-# Disque de départ de NeoST Workstation (Ocean et Graphite, ~2 Mo) : le menu des modèles
+# Disque de départ de NeoST Workstation (Ocean et Graphite, ~3,7 Mo) : le menu des modèles
 # l'installe dans le dossier de données de l'utilisateur, sans terminal. Fabriqué par
 # tools/build_workstation_starter.py dans build/workstation (job workstation-disk de la CI) ;
 # libre (FreeMiNT, XaAES, TeraDesk, fVDI), sources publiées avec la version. Absent d'un
