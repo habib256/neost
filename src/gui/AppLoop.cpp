@@ -629,6 +629,7 @@ static void runDueFrames(App& A) {
                     machine.cpu.cancelStepRun();
                     A.dbgPaused = true;
                     A.showDbg = true;
+                    A.dbg.machineStop = true;            // le débogueur prend le focus (DebugWindows)
                     if (machine.bus.dsp && machine.dsp.breakHit()) A.showChips = true;   // onglet DSP56001
                     break;
                 }
@@ -833,6 +834,7 @@ static void beginDraw(App& A, Frame& F) {
             machine.cpu.cancelStepRun();
             A.dbgPaused = true;
             A.showDbg = true;
+            A.dbg.machineStop = true;
         }
     }
     glfwGetFramebufferSize(window, &fbw, &fbh);
@@ -2956,10 +2958,12 @@ static void drawOverlays(App& A, Frame& F) {
             : ImVec2(io.DisplaySize.x * 0.5f, 40.0f);
         ImGui::SetNextWindowPos(at, ImGuiCond_Always, ImVec2(0.5f, 0.0f));
         ImGui::SetNextWindowBgAlpha(0.85f);
+        // NoFocusOnAppearing : en apparaissant, le bandeau prenait le focus au débogueur
+        // qui venait de le prendre pour l'arrêt — le premier Espace n'allait nulle part.
         ImGui::Begin("##dbgpaused", nullptr,
                      ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoInputs |
                      ImGuiWindowFlags_NoNav | ImGuiWindowFlags_NoSavedSettings |
-                     ImGuiWindowFlags_AlwaysAutoResize);
+                     ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoFocusOnAppearing);
         ImGui::TextColored(theme::palette().warn,
                            ICON_FA_PAUSE " Paused - PC=$%06X", machine.cpu.pc());
         if (A.fullscreen)

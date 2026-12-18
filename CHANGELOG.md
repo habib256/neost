@@ -10,6 +10,22 @@ l'ordre inverse. Version courante : **0.7.8**.
 
 Bureau :
 
+- **Débogueur au clavier, PC centré** (18 décembre 2026). Quand sa fenêtre a le focus, et
+  seulement alors : Espace ou F7 fait un pas, Ctrl+Espace ou F8 passe par-dessus un appel,
+  Maj+Espace sort du sous-programme, F5 ou Ctrl+Bas exécute jusqu'à la ligne choisie, Tab
+  revient au PC, Haut et Bas choisissent une ligne, Page Haut et Page Bas tournent la page,
+  Ctrl+G va à une adresse ou un symbole. Aucune de ces touches ne part alors à l'Atari ;
+  l'écran au premier plan, elles y vont comme avant. À chaque arrêt (point d'arrêt,
+  surveillance, pause, fin de pas), le débogueur prend le focus et centre la ligne du PC, du
+  code au-dessus ; quand la machine repart, le clavier retourne à l'Atari. La molette fait
+  défiler ligne par ligne, vers le haut aussi : la remontée du 68000 et du 68030
+  (`core/DisasmNav`) ancre le décodage sur le PC, les arrêts passés, les lignes déjà vues et
+  les symboles, fait voter les départs possibles sinon, et ne tombe jamais au milieu de
+  l'instruction affichée dessous ; une ligne incertaine est grisée. Sur EmuTOS exécuté (ST et
+  Falcon, `neost-selftest`), aucune des quelque 28 000 lignes remontées depuis un PC ne coupe une
+  instruction exécutée. La disposition Debug donne au débogueur une colonne de toute la
+  hauteur, registres à côté du listing ; points d'arrêt, surveillances et symboles se partagent
+  une barre sous le listing. Le bandeau « Paused » ne vole plus le focus en apparaissant.
 - **Paint editor** (18 décembre 2026). Dessin en mémoire sur ST et STE, ellipse, remplissage à
   motifs, texte, sélection et copie interne. Import de PNG, JPEG, BMP, Degas, NEOchrome et
   Spectrum 512 avec aperçu. Cadrage, réduction de palette et tramage réglables. Les imports

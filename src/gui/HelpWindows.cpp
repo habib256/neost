@@ -6,6 +6,7 @@
 
 #include "BuildInfo.hpp"
 #include "gui/App.hpp"
+#include "gui/DebuggerKeys.hpp"
 #include "gui/Credits.hpp"
 #include "gui/InfoWindows.hpp"
 #include "gui/Panels.hpp"
@@ -33,7 +34,7 @@ void drawShortcutsWindow(App& A) {
         {"Screen and mouse", "Ctrl+Alt+G", "the same, without a middle button"},
         {"Screen and mouse", "Ctrl+Alt+0", "reset the interface zoom to 100%"},
         {"Keyboard", "F11", "play with the arrows and the right Alt key as a joystick"},
-        {"Keyboard", "F1 to F10", "go to the Atari"},
+        {"Keyboard", "F1 to F10", "go to the Atari, unless the Debugger window has the focus"},
         {"Kiosk", "Ctrl+Alt+F", "enter or leave kiosk mode"},
         {"Kiosk", "Ctrl+Alt+F9", "game menu"},
         {"Kiosk", "Ctrl+Alt+F10", "adaptive zoom"},
@@ -58,6 +59,19 @@ void drawShortcutsWindow(App& A) {
         ImGui::TextUnformatted(k.what);
         ImGui::PopTextWrapPos();
     }
+    // Débogueur : la même table que la fenêtre (gui/DebuggerKeys.hpp).
+    theme::heading("Debugger (window in front)");
+    std::size_t n = 0;
+    const neost::dbgkeys::Binding* b = neost::dbgkeys::bindings(n);
+    for (std::size_t i = 0; i < n; ++i) {
+        theme::chip(b[i].keys, theme::palette().accent);
+        ImGui::SameLine(ImGui::GetFontSize() * 9.5f);
+        ImGui::PushTextWrapPos(0.0f);
+        ImGui::TextUnformatted(b[i].what);
+        ImGui::PopTextWrapPos();
+    }
+    ImGui::TextDisabled("Ctrl is Cmd on a Mac too. With the Debugger in front, no key goes to the Atari:");
+    ImGui::TextDisabled("click the Atari screen to type into it again.");
     ImGui::End();
 }
 

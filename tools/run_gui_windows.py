@@ -114,6 +114,17 @@ CASES = {
                            + click("Breakpoint condition...") + click("Breakpoint condition>Remove condition")
                            + ["state condition-removed"] + click("##margin") + ["key ctrl+alt+p", "wait 5"],
                            ["state condition-applied", "bp=1 bpcond=1", "bp=1 bpcond=0"], []),
+    # Touches du débogueur : écran au premier plan, Espace, F7 et Tab vont à l'Atari ; à l'arrêt le
+    # débogueur prend le focus, centre le PC, et les mêmes touches pilotent le pas à pas sans rien
+    # envoyer à l'Atari. Vérifié par debugger_checks.
+    "debugger-keys": (palette("debug layout") + ["wait 30", "stmargin", "wait 2", "click left", "wait 3",
+                      "state screen-before", "key space", "wait 3", "key f7", "wait 3", "key tab", "wait 3",
+                      "state screen-after", "key ctrl+alt+p", "wait 6", "state dbg-paused", "key space", "wait 4",
+                      "key f8", "wait 4", "key shift+space", "wait 8", "key down", "wait 3", "key up", "wait 3",
+                      "key tab", "wait 3", "state dbg-keys", "key ctrl+alt+p", "wait 5"],
+                      ["[debugger] key Space or F7", "[debugger] key Ctrl+Space or F8", "[debugger] key Shift+Space",
+                       "[debugger] key Down", "[debugger] key Up", "[debugger] key Tab"],
+                      []),
     # Symbole contenant « ## » : la ligne du désassembleur ne sert pas de libellé ImGui
     # (ImGui y masquerait la suite). Le symbole à $0 vaut pour toutes les lignes.
     "debugger-symbol-hash": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 5", "reveal ##bplist", "wait 3"]
@@ -364,10 +375,34 @@ def run(gui, name, commands, expected, forbidden):
                 errors.append(f"import {tag} : historique ou pause incorrects")
     if name == "paint-editor":
         errors += paint_checks(log)
+    if name == "debugger-keys":
+        errors += debugger_checks(log)
     if name == "paint-raster" and paint_states(log).get("paint-raster", {}).get("palwarn") != "1":
         errors.append("rasters de palette non signalés")
     print(("ÉCHEC " if errors else "OK    ") + name + "".join(f"\n      {e}" for e in errors[:6]))
     return not errors
+
+
+def debugger_checks(log):
+    """Touches à l'Atari tant que l'écran a le focus, au débogueur seul ensuite ; un arrêt par pas, PC centré."""
+    stk = dict(re.findall(r"\[heatmap\] state (\S+):.*? stkeys=(\d+)", log))
+    e = []
+    if len(stk) < 4:
+        return [f"états absents : {sorted(stk)}"]
+    if int(stk["screen-after"]) - int(stk["screen-before"]) < 3:
+        e.append(f"écran au premier plan : Espace, F7, Tab ne sont pas allés à l'Atari ({stk})")
+    if stk["dbg-keys"] != stk["dbg-paused"]:
+        e.append(f"débogueur au premier plan : une touche est partie à l'Atari ({stk})")
+    stops = re.findall(r"\[debugger\] stop pc=\$([0-9A-F]+) last=(-?\d+) focus=(\d)", log)
+    if len(stops) < 4 or any(f != "1" for _, _, f in stops):
+        e.append(f"arrêts : {stops}")
+    # Après Tab, le curseur est revenu au PC du dernier arrêt, et la vue le suit.
+    tabs = re.findall(r"\[debugger\] key Tab -> cursor=\$([0-9A-F]+) top=\$([0-9A-F]+) follow=(\d)", log)
+    if not tabs or not stops or tabs[-1][0] != stops[-1][0] or tabs[-1][2] != "1":
+        e.append(f"Tab ne ramène pas au PC : {tabs[-1:]} / {stops[-1:]}")
+    elif int(tabs[-1][1], 16) >= int(tabs[-1][0], 16):
+        e.append("PC non centré : aucune ligne au-dessus")
+    return e
 
 
 def paint_states(log):

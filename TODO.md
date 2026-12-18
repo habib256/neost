@@ -842,7 +842,8 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   6. **Choix d'une manette par appui** : essayé sans manette branchée seulement.
   7. **Bibliothèque** : jaquettes locales, regroupement des disquettes d'un même titre.
   8. **Configuration** : paragraphes remplacés par des infobulles, valeurs par défaut visibles, réglage trouvé surligné.
-  9. **Débogueur** : pas « par-dessus » un appel et jusqu'au retour, pile d'appels.
+  9. **Débogueur** : pile d'appels. (Pas par-dessus un appel et jusqu'au retour, clavier au focus et PC centré :
+     faits, cf. CHANGELOG 0.7.9.)
   10. **Enregistrement** : environ 260 Mo par minute au pire ; un codec plus dense, et le bruit du lecteur.
   11. **Lisibilité** : thème clair, parcours complet au clavier, contrastes vérifiés.
 - **Passe d'usage interactif du GUI** · P2 ⏸ session humaine — le GUI n'est couvert que par une

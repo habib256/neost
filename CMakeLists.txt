@@ -183,6 +183,7 @@ add_library(neost_core STATIC
     src/core/BitmapView.cpp   # explorateur de bitmaps : RAM en plans ST → ARGB
     src/core/PaintModel.cpp   # éditeur de dessin : pixels posés en RAM, annuler et rétablir
     src/core/DebugReport.cpp  # vues texte du débogueur (68030, PMMU, FPU, puces TT/Falcon)
+    src/core/DisasmNav.cpp    # débogueur : remonter le listing 68000/68030, vue centrée sur le PC
     src/util/HostPath.cpp
     src/util/HostFile.cpp    # réécriture atomique d'un fichier de l'utilisateur (.msa, .wd1772)
     src/util/Utf8Io.cpp      # ouvertures de fichiers par chemin UTF-8 (Windows : API larges)
@@ -349,7 +350,7 @@ set_source_files_properties(
     src/io/FalconNvram.cpp src/io/TtRtc.cpp
     src/core/VideoCounter.cpp src/core/ShifterMixed.cpp src/core/YM2149.cpp src/core/DmaSound.cpp src/core/Crossbar.cpp src/core/Videl.cpp
     src/core/Blitter.cpp
-    src/core/Machine.cpp src/core/EmuFiber.cpp src/core/Rewind.cpp src/core/Tracer.cpp src/core/Symbols.cpp src/io/Mfp.cpp src/io/Ikbd.cpp src/io/IkbdMcu.cpp src/io/Hd6301.cpp src/io/Fdc.cpp src/io/StxImage.cpp src/io/WrittenTrack.cpp src/io/IpfImage.cpp src/io/Rtc.cpp src/io/MidiAcia.cpp src/io/Fpu.cpp src/io/GemdosHd.cpp src/io/GemdosContent.cpp src/io/Acsi.cpp src/io/Ncr5380.cpp src/io/TtScsi.cpp src/io/FalconIde.cpp src/io/CdRom.cpp src/io/CdImage.cpp src/io/EscpPrinter.cpp src/io/Scc.cpp src/io/MediaScan.cpp src/io/CompDisks.cpp src/io/FloppyCatalog.cpp src/audio/DriveSoundMix.cpp src/io/Ne2000.cpp src/io/UltraSatan.cpp src/io/Isp1160.cpp src/io/CartridgeKey.cpp src/io/PortDevices.cpp src/io/DongleTable.cpp src/core/Framing.cpp src/core/TosChoice.cpp src/core/MachinePresets.cpp src/core/BitmapView.cpp src/core/PaintModel.cpp src/core/HeatMapView.cpp src/util/HostPath.cpp src/util/HostFile.cpp src/util/Utf8Io.cpp src/util/Env.cpp src/util/Crc32.cpp src/util/Png.cpp src/util/AviWriter.cpp src/util/ArchiveDisks.cpp src/util/Log.cpp src/util/ConfigPath.cpp src/util/RomProbe.cpp src/gui/AppConfig.cpp src/core/DebugReport.cpp
+    src/core/Machine.cpp src/core/EmuFiber.cpp src/core/Rewind.cpp src/core/Tracer.cpp src/core/Symbols.cpp src/io/Mfp.cpp src/io/Ikbd.cpp src/io/IkbdMcu.cpp src/io/Hd6301.cpp src/io/Fdc.cpp src/io/StxImage.cpp src/io/WrittenTrack.cpp src/io/IpfImage.cpp src/io/Rtc.cpp src/io/MidiAcia.cpp src/io/Fpu.cpp src/io/GemdosHd.cpp src/io/GemdosContent.cpp src/io/Acsi.cpp src/io/Ncr5380.cpp src/io/TtScsi.cpp src/io/FalconIde.cpp src/io/CdRom.cpp src/io/CdImage.cpp src/io/EscpPrinter.cpp src/io/Scc.cpp src/io/MediaScan.cpp src/io/CompDisks.cpp src/io/FloppyCatalog.cpp src/audio/DriveSoundMix.cpp src/io/Ne2000.cpp src/io/UltraSatan.cpp src/io/Isp1160.cpp src/io/CartridgeKey.cpp src/io/PortDevices.cpp src/io/DongleTable.cpp src/core/Framing.cpp src/core/TosChoice.cpp src/core/MachinePresets.cpp src/core/BitmapView.cpp src/core/PaintModel.cpp src/core/HeatMapView.cpp src/util/HostPath.cpp src/util/HostFile.cpp src/util/Utf8Io.cpp src/util/Env.cpp src/util/Crc32.cpp src/util/Png.cpp src/util/AviWriter.cpp src/util/ArchiveDisks.cpp src/util/Log.cpp src/util/ConfigPath.cpp src/util/RomProbe.cpp src/gui/AppConfig.cpp src/core/DebugReport.cpp src/core/DisasmNav.cpp
     PROPERTIES COMPILE_OPTIONS "${NEOST_STRICT_OPTS}")
 
 # =============================================================================
@@ -632,7 +633,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp
     tests/ikbd_clock_rate_logic.cpp
     tests/mfp_mode_change_logic.cpp
     tests/dmasound_state_bounds_logic.cpp
-    tests/mmu_logic.cpp tests/heatmap_logic.cpp tests/heatmapview_logic.cpp tests/watchrange_logic.cpp tests/png_logic.cpp tests/fdc_selection_logic.cpp tests/mmio_fidelity_logic.cpp tests/shifter_pixels_logic.cpp tests/hd6301_logic.cpp tests/levels_logic.cpp tests/media_ui_logic.cpp
+    tests/mmu_logic.cpp tests/heatmap_logic.cpp tests/heatmapview_logic.cpp tests/watchrange_logic.cpp tests/disasm_nav_logic.cpp tests/debugger_logic.cpp tests/png_logic.cpp tests/fdc_selection_logic.cpp tests/mmio_fidelity_logic.cpp tests/shifter_pixels_logic.cpp tests/hd6301_logic.cpp tests/levels_logic.cpp tests/media_ui_logic.cpp
     tests/ikbd_response_logic.cpp tests/fdc_timing_logic.cpp tests/ikbd_monitor_logic.cpp
     tests/ikbd_keycode_logic.cpp tests/ikbd_sci_framing_logic.cpp tests/mfp_break_rx_logic.cpp
     tests/ikbd_monitor_machine_logic.cpp tests/ikbd_autosend_logic.cpp tests/touch_hold_logic.cpp tests/ikbd_held_logic.cpp tests/dmasound_mono_logic.cpp tests/shifter_state_geometry_logic.cpp

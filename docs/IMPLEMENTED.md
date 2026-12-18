@@ -2912,6 +2912,18 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   inaccessible interrompt même un joker. La recherche utilise les mêmes
   lectures sans effet de bord que l’affichage. Inspiration pour les masques
   et la recherche successive, [memfind du fork Hatari de krona2k](https://github.com/krona2k/hatari_hrdb_gdb/blob/1af594f8edbe5978658306425a999522099c15ea/src/debug/remotedebug.c#L1173).
+- **Débogueur au clavier, listing centré sur le PC (2026-12-18, `core/DisasmNav`,
+  `gui/DebuggerKeys.hpp`)** : touches au focus de la fenêtre seulement (Espace/F7 pas,
+  Ctrl+Espace/F8 par-dessus, Maj+Espace sortie, F5/Ctrl+Bas jusqu'au curseur, Tab retour au
+  PC, flèches, pages, Ctrl+G) ; focus et PC centré à chaque arrêt ; molette, flèches et pages
+  vers le haut par remontée du 68000/68030 : début connu (PC, arrêts passés, lignes vues,
+  symboles), sinon vote des départs d'une fenêtre de 64 octets (96 sur 68030) parmi les
+  instructions vraisemblables (immédiat d'un octet à octet haut nul ou $FF, numéro de bit
+  statique 0-7 en mémoire, 0-31 sur registre : [B] M68000PM/AD § 2.2.18 et BCHG, [F] pour la
+  convention d'assembleur), sinon mot à mot en donnée. Chaque ligne s'enchaîne sur la
+  suivante ; aller-retour molette et page exacts. Garde `neost-selftest` (`testDisasmNav`,
+  EmuTOS exécuté sur ST et Falcon ; `testDebuggerLogic`) et parcours `debugger-keys` de
+  `tools/run_gui_windows.py`.
 - **Débogueur interactif — breakpoints, watchpoints, pas-à-pas, symboles (2026-07-11)** :
   réutilise le `Debugger` intégré de Moira (conteneur `Guards`). **Breakpoints PC**
   « break-before » (pré-check dans `Cpu68k::run`, coût nul si aucun ; skip-once à la

@@ -24,6 +24,7 @@
 #pragma once
 #include "io/CompDisks.hpp"
 #include "util/DesktopPointer.hpp"
+#include "core/DisasmNav.hpp"
 
 #include <array>
 #include <atomic>
@@ -410,6 +411,24 @@ struct App {
     bool dbgStepOut = false;
     bool dbgStepInstr = false;             // requête « avancer d'une instruction » (idem)
     SymbolTable symbols;                   // table de symboles (noms ↔ adresses)
+    // Vue du débogueur (gui/DebugWindows.cpp) : listing, curseur, mémo de la remontée,
+    // arrêts vus, compteurs de cycles. Ni dans neost.cfg ni dans l'état de la machine.
+    struct DebuggerUi {
+        neost::dasmnav::View view;         // première ligne, ligne choisie, lignes visibles
+        neost::dasmnav::Memo memo;         // débuts connus et mots forcés en donnée
+        bool     centerReq = true;         // centrer la ligne choisie à la prochaine trame
+        bool     wasPaused = false;
+        int64_t  stopClock = -1;           // horloge (Scheduler::now) au dernier arrêt vu
+        uint32_t stopPc = 0;
+        int64_t  lastRun = -1;             // cycles entre les deux derniers arrêts (pas ou exécution)
+        std::array<uint32_t, 64> history{};   // PC des derniers arrêts : débuts sûrs pour remonter
+        int      historyN = 0;
+        float    wheelRest = 0.0f;         // reste de molette d'un trackpad
+        int      tool = 1;                 // sous le listing : 0 rien, 1 points d'arrêt, 2 surveillances, 3 symboles
+        bool     focusGoto = false;        // Ctrl+G : le champ « Go to » prend le clavier
+        bool     machineStop = false;      // arrêt venu de la machine (point d'arrêt, NatFeats) : focus
+        int      focusFrames = 0;          // trames restantes pour libérer le champ actif après un arrêt
+    } dbg;
 
     // ─── Ancrage (docking) ───────────────────────────────────────────────────
     // Les fenêtres de debug deviennent des ONGLETS d'une disposition persistante au
