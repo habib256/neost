@@ -237,6 +237,7 @@ public:
         // échoue, pas besoin d'une seconde comparaison.
         const uint32_t off = addr - romBase;
         if (off < romFastSize()) return rom[off];
+        if (fastRamSpan(addr, 1)) return ttRam[addr - kTtRamBase];   // cf. fastRamSpan
         return read8Slow(addr);
     }
     void write8(uint32_t addr, uint8_t v) {
@@ -248,6 +249,9 @@ public:
         // Hatari « b ($addr).w ! ($addr).w :trace ». Désarmé : un test de bool.
         if (watchHook && addr - watchBase_ < 0x300u) watchHook(addr, v);
         if (addr < cpuFastLimit()) { ram[addr] = v; return; }
+        // RAM rapide : le crochet NEOST_WATCH a déjà vu l'octet ci-dessus, à la même
+        // adresse normalisée que write8Slow lui aurait donnée.
+        if (fastRamSpan(addr, 1)) { ttRam[addr - kTtRamBase] = v; return; }
         write8Slow(addr, v);
     }
     // read16 a son propre chemin rapide plutôt que deux read8 : c'est l'accès le
@@ -256,6 +260,30 @@ public:
     // ⚠ ioAccessWidth_ n'est PAS posé ici : il n'est consulté que par les
     // gestionnaires MMIO et par la zone RAM « void », deux chemins que ce raccourci
     // ne peut pas atteindre par construction.
+    // RAM rapide (TT-RAM du TT, RAM rapide du Falcon à 68040 ou DFB1), $01000000+ :
+    // vrai si les `n` octets de l'accès qui commence à `addr` tombent tous dans la RAM
+    // posée. Raccourci des chemins read8Slow/read16Slow/read32/write8Slow/write16/write32,
+    // qui y aboutissent à `ttRam[addr - kTtRamBase]` octet par octet sans autre effet :
+    //  · normalizeAddress est l'identité sur cette plage. TT et 68040 : seules les
+    //    adresses < $01000000 ou >= $FF000000 sont repliées. DFB1 : taille de 64 ou
+    //    128 Mio (Machine::setTtRamSize), donc `off & (size - 1)` = off, et les banques
+    //    spéciales (0, 15, 5 sous 64 Mio, 9 sous 128 Mio) sont hors de la plage. Le test
+    //    porte sur l'adresse BRUTE : un mot à cheval sur un miroir du DFB1 (0x0EFFFFFF)
+    //    garde le chemin complet, qui normalise chaque octet à part ;
+    //  · Nova : fenêtres en $00C00000/$00DC0000 (Falcon) et $FEC00000/$FEDC0000 (TT),
+    //    disjointes de $01000000 + 1 Gio au plus ;
+    //  · carte de chaleur attachée : fastMask_ est nul, le raccourci est FERMÉ et tout
+    //    repasse par read8Slow/write8Slow, seuls à la noter (comme cpuFastLimit) ;
+    //  · ioAccessWidth_ et heatFirst_ : rendus à l'identique par le chemin complet
+    //    (AccessWidth), ou posés carte attachée seulement ; aucun effet net ici.
+    // Les écritures 16/32 bits le ferment aussi quand le crochet NEOST_WATCH est armé.
+    // Accès à cheval sur la fin de la RAM : chemin complet (octet hors RAM à $FF).
+    bool fastRamSpan(uint32_t addr, unsigned n) const {
+        if (!wide32()) return false;
+        const uint32_t size = uint32_t(ttRam.size()) & fastMask_;
+        const uint32_t off = addr - kTtRamBase;
+        return off < size && n <= size - off;
+    }
     bool read16FastRam(uint32_t addr, uint16_t& word) {
         const uint32_t limit = cpuFastLimit();
         if (addr < 8 || addr >= limit || addr + 1 >= limit) return false;
@@ -274,6 +302,10 @@ public:
         // AVANT l'addition ; le second gère le mot à cheval sur la fin de ROM.
         if (off < romFastSize() && off + 1 < romFastSize())
             return uint16_t((rom[off] << 8) | rom[off + 1]);
+        if (fastRamSpan(address, 2)) {                   // adresse brute : cf. fastRamSpan
+            const uint8_t* p = &ttRam[address - kTtRamBase];
+            return uint16_t((p[0] << 8) | p[1]);
+        }
         return read16Slow(address);
     }
     uint32_t read32(uint32_t addr);

@@ -1376,6 +1376,10 @@ uint16_t Bus::read16Slow(uint32_t addr) {
     return v;
 }
 uint32_t Bus::read32(uint32_t addr) {
+    if (fastRamSpan(addr, 4)) {                // RAM rapide : cf. Bus::fastRamSpan
+        const uint8_t* p = &ttRam[addr - kTtRamBase];
+        return (uint32_t(p[0]) << 24) | (uint32_t(p[1]) << 16) | (uint32_t(p[2]) << 8) | p[3];
+    }
     AccessWidth width(ioAccessWidth_);
     if (heat_ && width.saved < 2) heatFirst_ = normalizeAddress(addr);   // cf. heatCounts
     ioAccessWidth_ = 4;
@@ -1386,6 +1390,11 @@ uint32_t Bus::read32(uint32_t addr) {
 void Bus::write16(uint32_t addr, uint16_t v) {
     // Le décodage 24 bits précède aussi le raccourci atomique du blitter.
     if (!wide32()) addr &= stmap::ADDR_MASK;
+    if (!watchHook && fastRamSpan(addr, 2)) {  // RAM rapide : cf. Bus::fastRamSpan
+        uint8_t* p = &ttRam[addr - kTtRamBase];
+        p[0] = uint8_t(v >> 8); p[1] = uint8_t(v);
+        return;
+    }
     AccessWidth width(ioAccessWidth_);
     if (heat_ && width.saved < 2) heatFirst_ = normalizeAddress(addr);   // cf. heatCounts
     ioAccessWidth_ = 2;
@@ -1409,6 +1418,11 @@ void Bus::write16(uint32_t addr, uint16_t v) {
 }
 void Bus::write32(uint32_t addr, uint32_t v) {
     if (!wide32()) addr &= stmap::ADDR_MASK;
+    if (!watchHook && fastRamSpan(addr, 4)) {  // RAM rapide : cf. Bus::fastRamSpan
+        uint8_t* p = &ttRam[addr - kTtRamBase];
+        p[0] = uint8_t(v >> 24); p[1] = uint8_t(v >> 16); p[2] = uint8_t(v >> 8); p[3] = uint8_t(v);
+        return;
+    }
     AccessWidth width(ioAccessWidth_);
     if (heat_ && width.saved < 2) heatFirst_ = normalizeAddress(addr);   // cf. heatCounts
     ioAccessWidth_ = 4;

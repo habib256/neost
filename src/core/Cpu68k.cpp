@@ -1324,7 +1324,36 @@ public:
     moira::u8 readDspHost8(moira::u32 a) const { dspHostCycles(a, 1, DspAccess::Read); const moira::u8 v = g_cur->bus->read8(a); dspHostDone(a, 1); return v; }
     moira::u16 readDspHost16(moira::u32 a) const { dspHostCycles(a, 2, DspAccess::Read); const moira::u16 v = g_cur->bus->read16(a); dspHostDone(a, 2); return v; }
 
-    moira::u8  read8 (moira::u32 a) const override { if (g_cur->bus->busFaultN(a, 1, false) && faultOrHalt(a, false, false, 1)) return 0; moira::u8 v; if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) v = moira::u8(readMste16Mhz(a, 1)); else if (falconDspHost(a)) v = readDspHost8(a); else { if (g_busDiagPage >= 0) busDiag('r', a, getClock()); if (g_cur->bus030) bus030Cycle(a, 1, false); v = g_cur->bus->read8(a); } latchDb8(v); udsDone(a, 1); return v; }
+    // ---- RAM rapide ($01000000+, TT et Falcon à 68040 ou DFB1) : chemin direct ----
+    // Pour un accès dont tous les octets tombent dans la RAM rapide posée (Bus::fastRamSpan,
+    // fermé carte de chaleur attachée), le chemin complet ci-dessous se réduit à :
+    //  · busFaultN rend faux (sa sortie RAM rapide couvre cette plage, quel que soit le
+    //    sens ou le mode) et faultOrHalt n'est pas appelé ;
+    //  · ni Mega STE (wide32 = TT ou Falcon) ni port hôte du DSP (adresse normalisée
+    //    >= $01000000, jamais $FFA200-$FFA207) ;
+    //  · busDiag : le raccourci est fermé quand NEOST_BUS_DIAG est armé ;
+    //  · cycle de bus : bus030Cycle sur le 68030, inchangé ; sur le 68040, card040Cycle
+    //    sort aussitôt pour la région TtRam (aucune attente, aucun crochet du blitter) ;
+    //  · Bus : lecture ou écriture directe du tableau (Bus::fastRamSpan) ;
+    //  · latchDb, latchDb8 et udsDone dans le même ordre que leur chemin.
+    // Les watchpoints sont testés par Moira avant ces fonctions : inchangés.
+    bool fastRamCpu(moira::u32 a, unsigned n) const {
+        return g_busDiagPage < 0 && g_cur->bus->fastRamSpan(a, n);
+    }
+    void fastRamCycle(moira::u32 a, int bytes, bool write) const {
+        if (g_cur->bus030 && !g_cur->card040) bus030Cycle(a, bytes, write);
+    }
+
+    moira::u8  read8 (moira::u32 a) const override {
+        if (fastRamCpu(a, 1)) {
+            fastRamCycle(a, 1, false);
+            const moira::u8 v = g_cur->bus->read8(a);
+            latchDb8(v); udsDone(a, 1);
+            return v;
+        }
+        return read8Full(a);
+    }
+    moira::u8  read8Full(moira::u32 a) const { if (g_cur->bus->busFaultN(a, 1, false) && faultOrHalt(a, false, false, 1)) return 0; moira::u8 v; if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) v = moira::u8(readMste16Mhz(a, 1)); else if (falconDspHost(a)) v = readDspHost8(a); else { if (g_busDiagPage >= 0) busDiag('r', a, getClock()); if (g_cur->bus030) bus030Cycle(a, 1, false); v = g_cur->bus->read8(a); } latchDb8(v); udsDone(a, 1); return v; }
     moira::u16 read16(moira::u32 a) const override {
         Bus& bus = *g_cur->bus;
         moira::u16 value;
@@ -1333,6 +1362,13 @@ public:
         // l'observation des accès. Le mot abouti suit la même fin de cycle /UDS.
         if (a >= stmap::VECTORS_END && a < 0x400000u && !g_cur->bus030
             && g_cur->cpuMul == 1 && g_busDiagPage < 0 && bus.read16FastRam(a, value)) {
+            latchDb(value);
+            udsDone(a, 2);
+            return value;
+        }
+        if (fastRamCpu(a, 2)) {
+            fastRamCycle(a, 2, false);
+            value = bus.read16(a);
             latchDb(value);
             udsDone(a, 2);
             return value;
@@ -1351,9 +1387,43 @@ public:
         udsDone(a, 2);
         return value;
     }
-    void write8 (moira::u32 a, moira::u8  v) const override { if (g_cur->bus->busFaultN(a, 1, true)) { if (faultOrHalt(a, true, false, 1)) return; } latchDb8(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 1, v); udsDone(a, 1); return; } if (falconDspHost(a)) { dspHostCycles(a, 1, DspAccess::Write); g_cur->bus->write8(a, v); dspHostDone(a, 1); } else { if (g_cur->bus030) bus030Cycle(a, 1, true); g_cur->bus->write8(a, v); } udsDone(a, 1); }
-    void write16(moira::u32 a, moira::u16 v) const override { if (g_cur->bus->busFaultN(a, 2, true)) { if (faultOrHalt(a, true, false, 2)) return; } latchDb(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 2, v); udsDone(a, 2); return; } if (falconDspHost(a)) { dspHostCycles(a, 2, DspAccess::Write); g_cur->bus->write16(a, v); dspHostDone(a, 2); } else { if (g_cur->bus030) bus030Cycle(a, 2, true); g_cur->bus->write16(a, v); } udsDone(a, 2); }
+    void write8 (moira::u32 a, moira::u8  v) const override {
+        if (fastRamCpu(a, 1)) {
+            latchDb8(v);
+            fastRamCycle(a, 1, true);
+            g_cur->bus->write8(a, v);
+            udsDone(a, 1);
+            return;
+        }
+        write8Full(a, v);
+    }
+    void write8Full(moira::u32 a, moira::u8 v) const { if (g_cur->bus->busFaultN(a, 1, true)) { if (faultOrHalt(a, true, false, 1)) return; } latchDb8(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 1, v); udsDone(a, 1); return; } if (falconDspHost(a)) { dspHostCycles(a, 1, DspAccess::Write); g_cur->bus->write8(a, v); dspHostDone(a, 1); } else { if (g_cur->bus030) bus030Cycle(a, 1, true); g_cur->bus->write8(a, v); } udsDone(a, 1); }
+    void write16(moira::u32 a, moira::u16 v) const override {
+        if (fastRamCpu(a, 2)) {
+            latchDb(v);
+            fastRamCycle(a, 2, true);
+            g_cur->bus->write16(a, v);
+            udsDone(a, 2);
+            return;
+        }
+        write16Full(a, v);
+    }
+    void write16Full(moira::u32 a, moira::u16 v) const { if (g_cur->bus->busFaultN(a, 2, true)) { if (faultOrHalt(a, true, false, 2)) return; } latchDb(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 2, v); udsDone(a, 2); return; } if (falconDspHost(a)) { dspHostCycles(a, 2, DspAccess::Write); g_cur->bus->write16(a, v); dspHostDone(a, 2); } else { if (g_cur->bus030) bus030Cycle(a, 2, true); g_cur->bus->write16(a, v); } udsDone(a, 2); }
     moira::u32 read32(moira::u32 addr) const override {
+        if (fastRamCpu(addr, 4)) {
+            if (g_cur->card040) {                // read32Card040 : card040Cycle vide en RAM rapide
+                const moira::u32 value = g_cur->bus->read32(addr);
+                latchDb(moira::u16(value));
+                udsDone(addr, 2); udsDone(addr + 2, 2);
+                return value;
+            }
+            if (getModel() == moira::CPUModel::M68030) {
+                bus030Cycle(addr, 4, false);
+                const moira::u32 value = g_cur->bus->read32(addr);
+                latchDb(moira::u16(value));
+                return value;
+            }
+        }
         if (g_cur->card040) return read32Card040(addr);
         if (getModel() == moira::CPUModel::M68030) {
             if (g_cur->bus->busFaultN(addr, 4, false) && faultOrHalt(addr, false, false, 4)) return 0;
@@ -1367,6 +1437,20 @@ public:
         return (hi << 16) | read16(addr + 2);
     }
     void write32(moira::u32 addr, moira::u32 value) const override {
+        if (fastRamCpu(addr, 4)) {
+            if (g_cur->card040) {                // write32Card040 : card040Cycle vide en RAM rapide
+                latchDb(moira::u16(value));
+                g_cur->bus->write32(addr, value);
+                udsDone(addr, 2); udsDone(addr + 2, 2);
+                return;
+            }
+            if (getModel() == moira::CPUModel::M68030) {
+                latchDb(moira::u16(value));
+                bus030Cycle(addr, 4, true);
+                g_cur->bus->write32(addr, value);
+                return;
+            }
+        }
         if (g_cur->card040) { write32Card040(addr, value); return; }
         if (getModel() == moira::CPUModel::M68030) {
             if (g_cur->bus->busFaultN(addr, 4, true) && faultOrHalt(addr, true, false, 4)) return;
