@@ -1364,8 +1364,17 @@ void App::applyConfig() {
 // on capturerait true et la sortie vers le bureau avalerait les flèches + Alt droit
 // droit du ST sans rien afficher. La branche GUI→KIOSK le rafraîchit ensuite.
 void App::toggleFullscreen() {
-    if (offscreen) return;
-    if (kiosk) { switchKioskMode(false); return; }
+    if (kiosk) { if (!offscreen) switchKioskMode(false); return; }
+    if (offscreen) {
+        // Parcours piloté : aucune fenêtre visible, donc pas de moniteur à prendre. L'état
+        // « plein écran » de l'interface bascule quand même, pour que le rendu de ce mode
+        // (image seule, onglets remis au retour) reste essayé par les bancs. Depuis le
+        // passage hors écran des parcours (2026-12-15), la bascule ne faisait plus rien et
+        // le contrôle « image non noire en plein écran » du banc des gestes échouait.
+        if (!fullscreen) { rememberFrontTabs(*this); fullscreen = true; }
+        else { fullscreen = false; frontTabsFrames = 8; }
+        return;
+    }
     if (!fullscreen) {
         GLFWmonitor* mon = glfwGetPrimaryMonitor();
         glfwGetWindowPos(window, &winX, &winY);

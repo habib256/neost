@@ -373,7 +373,7 @@ struct App {
     // Vue mémoire : adresse de la première ligne et octets marqués par le dernier saut.
     uint32_t hexBase = 0;
     uint32_t hexMark = 0, hexMarkLen = 0;
-    // Désassembleur : suit le PC, ou montre le code à partir de dbgViewAddr.
+    // Désassembleur : suit le PC, ou montre le code autour de dbgViewAddr (la ligne choisie).
     bool     dbgFollowPc = true;
     uint32_t dbgViewAddr = 0;
     // Raccourcis clavier de la carte de chaleur : la décision « cette touche est à la

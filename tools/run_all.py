@@ -303,6 +303,11 @@ GUI_STEPS = [
 GUI_FULL_STEPS = [
     ("workstation-install", "Workstation : installation depuis le menu, services, persistance de C:",
      [sys.executable, str(TOOLS / "check_workstation_install.py"), "--gui", str(GUI)]),
+    # Les gestes de la carte de chaleur (~2 min) n'étaient dans aucun palier : la fusion du
+    # débogueur du 2026-12-18 en a cassé trois (liste des points d'arrêt renommée, ligne
+    # choisie au lieu de la première ligne) sans qu'aucun banc ne le dise.
+    ("heatmap-gestures", "Carte de chaleur — gestes à la souris et au clavier, liens vers le débogueur",
+     [sys.executable, str(TOOLS / "run_heatmap_gestures.py"), "--gui", str(GUI)]),
 ]
 # Sorties qu'une étape DOIT recréer : effacées avant l'étape, exigées après. Sans cela,
 # un GUI qui sortait 0 sans rien capturer laissait l'étape suivante valider la capture

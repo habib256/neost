@@ -87,8 +87,8 @@ def scenario(shots: str | None, export: str) -> list[str]:
     # La même surveillance, retirée par sa ligne dans la liste du débogueur (vrai clic).
     s += ["float 560 30 700 800"]; w(4)
     # Le débogueur est en bas, bas de plafond : sa liste se fait défiler à la molette.
-    s += ["reveal Debugger/##wplist"]; w(3)
-    s += ["item Debugger>*##wrdel"]; w(2); s += ["click"]; w(3); st("SWD")
+    s += ["reveal Debugger/##bplist"]; w(3)
+    s += ["item Debugger>*##bkdel"]; w(2); s += ["click"]; w(3); st("SWD")
     s += ["float 0 30 700 800"]; w(4)
     submenu("Watch the range", "Read", "SWR")
     s += ["item R##inspwatch"]; w(2); st("IWR0"); s += ["click"]; w(3); st("IWR")

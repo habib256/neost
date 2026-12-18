@@ -803,7 +803,7 @@ static void drawBreakpointTool(App& A, Machine& machine, int aw, int& addrTooLon
         for (int i = 0; i < int(entries.size()); ++i) {
             const bl::Entry e = entries[std::size_t(i)];
             ImGui::PushID(i);
-            if (ImGui::SmallButton(ICON_FA_TIMES)) {   // retirer (les indices bougent → on sort)
+            if (ImGui::SmallButton(ICON_FA_TIMES "##bkdel")) {   // retirer (les indices bougent → on sort)
                 A.breaks.remove(cpu, i);
                 ImGui::PopID();
                 break;
@@ -1359,7 +1359,7 @@ void drawDebugger(App& A, Machine& machine) {
         }
         ImGui::EndChild();
     }
-    A.dbgViewAddr = D.view.top;               // harnais : première ligne du listing
+    A.dbgViewAddr = D.view.cursor;            // harnais : la ligne choisie (centrée), celle qu'un saut demande
 
     // --- Sous le listing : un outil à la fois --------------------------------------------
     A.breaks.reconcile(cpu);
