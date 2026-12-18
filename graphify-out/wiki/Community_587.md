@@ -28,10 +28,10 @@
 ## Relationships
 
 - [Community 298](Community_298.md) (6 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
 - [Community 604](Community_604.md) (1 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 497](Community_497.md) (1 shared connections)
 - [Community 151](Community_151.md) (1 shared connections)
 - [Community 53](Community_53.md) (1 shared connections)
 - [Community 153](Community_153.md) (1 shared connections)

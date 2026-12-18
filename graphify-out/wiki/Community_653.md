@@ -1,38 +1,36 @@
 # Community 653
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
-- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
-- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **.rom3Read()** (1 connections) — `src/core/CartDevice.hpp`
-- **.rom4Read()** (1 connections) — `src/core/CartDevice.hpp`
-- **.udsCycle()** (1 connections) — `src/core/CartDevice.hpp`
-- **.wantsUds()** (1 connections) — `src/core/CartDevice.hpp`
-- **.~CartDevice()** (1 connections) — `src/core/CartDevice.hpp`
+- **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
+- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
+- **runDueFrames()** (5 connections) — `src/web/main_web.cpp`
+- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
+- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
+- **touchRight()** (5 connections) — `src/web/main_web.cpp`
+- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
+- **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
+- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
+- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
-- [Community 233](Community_233.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 68](Community_68.md) (17 shared connections)
+- [Community 668](Community_668.md) (2 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/CartDevice.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (70%)
-- INFERRED: 7 (30%)
+- EXTRACTED: 34 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

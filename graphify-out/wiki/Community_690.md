@@ -1,49 +1,36 @@
 # Community 690
 
-> 16 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
-- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
-- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
-- **sstream** (9 connections)
-- **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
-- **string** (7 connections)
-- **cartKeyFromId()** (5 connections) — `src/io/DongleTable.cpp`
-- **lower()** (5 connections) — `src/io/DongleTable.cpp`
-- **matchDongleRules()** (5 connections) — `src/io/DongleTable.cpp`
-- **cartKeyId()** (4 connections) — `src/io/DongleTable.cpp`
-- **trim()** (4 connections) — `src/io/DongleTable.cpp`
-- **KeyEntry** (3 connections) — `src/io/DongleTable.cpp`
-- **vector** (2 connections)
-- **defaultDongleTable()** (1 connections) — `src/io/DongleTable.cpp`
-- **id** (1 connections) — `src/io/DongleTable.cpp`
-- **label** (1 connections) — `src/io/DongleTable.cpp`
+- **fpu_decimal_oracle.cpp** (14 connections) — `tests/fpu_decimal_oracle.cpp`
+- **check()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **main()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **packedOutput()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **raw()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **oracleStatus()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
+- **packedInput()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
+- **flags()** (4 connections) — `tests/fpu_decimal_oracle.cpp`
+- **random64()** (2 connections) — `tests/fpu_decimal_oracle.cpp`
+- **softfloat** (1 connections)
 
 ## Relationships
 
-- [Community 820](Community_820.md) (9 shared connections)
-- [Community 777](Community_777.md) (5 shared connections)
-- [Community 706](Community_706.md) (4 shared connections)
-- [Community 678](Community_678.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
-- [Community 355](Community_355.md) (1 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 304](Community_304.md) (1 shared connections)
-- [Community 392](Community_392.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/DongleTable.cpp`
+- `tests/fpu_decimal_oracle.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 32 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

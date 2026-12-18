@@ -1,25 +1,29 @@
 # Community 775
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **count** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **FrameGeometry** (10 connections) — `src/core/Shifter.hpp`
+- **ah** (1 connections) — `src/core/Shifter.hpp`
+- **h** (1 connections) — `src/core/Shifter.hpp`
+- **w** (1 connections) — `src/core/Shifter.hpp`
+- **x** (1 connections) — `src/core/Shifter.hpp`
+- **y** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_media_change_logic.cpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,10 +1,9 @@
 # Community 787
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
 - **testStxSectorDam()** (9 connections) — `tests/stx_sector_dam_logic.cpp`
 - **Checks** (5 connections) — `tests/stx_sector_dam_logic.cpp`
 - **verifyTrack()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
@@ -18,12 +17,10 @@
 
 ## Relationships
 
-- [Community 405](Community_405.md) (7 shared connections)
-- [Community 158](Community_158.md) (3 shared connections)
-- [Community 678](Community_678.md) (3 shared connections)
-- [Community 290](Community_290.md) (2 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 158](Community_158.md) (2 shared connections)
 - [Community 36](Community_36.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
@@ -31,8 +28,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 32 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 20 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

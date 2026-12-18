@@ -22,11 +22,11 @@
 
 - [Community 2](Community_2.md) (8 shared connections)
 - [Community 0](Community_0.md) (3 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
 - [Community 112](Community_112.md) (2 shared connections)
 - [Community 16](Community_16.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 732](Community_732.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 

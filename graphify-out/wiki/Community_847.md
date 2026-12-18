@@ -1,26 +1,25 @@
 # Community 847
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Synth** (4 connections) — `tests/disasm_nav_logic.cpp`
-- **.operator()()** (2 connections) — `tests/disasm_nav_logic.cpp`
-- **map** (1 connections)
-- **Insn** (1 connections)
-- **starts** (1 connections) — `tests/disasm_nav_logic.cpp`
+- **Precomp** (4 connections) — `src/util/HostPath.cpp`
+- **base** (1 connections) — `src/util/HostPath.cpp`
+- **comb** (1 connections) — `src/util/HostPath.cpp`
+- **pre** (1 connections) — `src/util/HostPath.cpp`
 
 ## Relationships
 
-- [Community 678](Community_678.md) (1 shared connections)
+- [Community 75](Community_75.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/disasm_nav_logic.cpp`
+- `src/util/HostPath.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

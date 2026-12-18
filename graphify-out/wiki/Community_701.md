@@ -1,49 +1,33 @@
 # Community 701
 
-> 25 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **WorkstationInstallJob** (11 connections) — `src/gui/App.hpp`
-- **UiMessage** (9 connections) — `src/gui/App.hpp`
-- **DebugLaunchCli** (8 connections) — `src/gui/App.hpp`
-- **string** (4 connections)
-- **vector** (3 connections)
-- **.~WorkstationInstallJob()** (1 connections) — `src/gui/App.hpp`
-- **atomic** (1 connections)
-- **thread** (1 connections)
-- **time_t** (1 connections)
-- **breaks** (1 connections) — `src/gui/App.hpp`
-- **loads** (1 connections) — `src/gui/App.hpp`
-- **loadState** (1 connections) — `src/gui/App.hpp`
-- **stop** (1 connections) — `src/gui/App.hpp`
-- **symbols** (1 connections) — `src/gui/App.hpp`
-- **destination** (1 connections) — `src/gui/App.hpp`
-- **done** (1 connections) — `src/gui/App.hpp`
-- **error** (1 connections) — `src/gui/App.hpp`
-- **ok** (1 connections) — `src/gui/App.hpp`
-- **preset** (1 connections) — `src/gui/App.hpp`
-- **worker** (1 connections) — `src/gui/App.hpp`
-- **count** (1 connections) — `src/gui/App.hpp`
-- **frames** (1 connections) — `src/gui/App.hpp`
-- **text** (1 connections) — `src/gui/App.hpp`
-- **warning** (1 connections) — `src/gui/App.hpp`
-- **when** (1 connections) — `src/gui/App.hpp`
+- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
+- **.claimsFpu()** (2 connections) — `src/core/Bus.hpp`
+- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (2 connections) — `TODO.md`
+- **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
+- **3.2 MFP 68901** (1 connections) — `TODO.md`
+- **3.3 Blitter** (1 connections) — `TODO.md`
+- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (1 connections) — `TODO.md`
+- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (5 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `TODO.md`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

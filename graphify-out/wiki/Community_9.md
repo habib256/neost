@@ -1,40 +1,69 @@
 # Community 9
 
-> 11 nodes
+> 90 nodes
 
 ## Key Concepts
 
-- **stxTrackWithSectorWrites()** (7 connections) — `src/io/Fdc.cpp`
-- **WrittenTrack.cpp** (7 connections) — `src/io/WrittenTrack.cpp`
-- **decode()** (6 connections) — `src/io/WrittenTrack.cpp`
-- **parseReadback()** (5 connections) — `src/io/WrittenTrack.cpp`
-- **readback()** (5 connections) — `src/io/WrittenTrack.cpp`
-- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
-- **vector** (4 connections)
-- **Sector** (4 connections)
-- **A4. READ TRACK : le premier $A1 d'une synchro ne se relit jamais $A1** (3 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
-- **Track** (1 connections)
+- **Asm** (41 connections) — `tools/make_usatan_test.py`
+- **build_floppy()** (19 connections) — `tools/make_usatan_test.py`
+- **make_usatan_test.py** (19 connections) — `tools/make_usatan_test.py`
+- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
+- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
+- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
+- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
+- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
+- **run_netusbee_boot.py** (11 connections) — `tools/run_netusbee_boot.py`
+- **main()** (10 connections) — `tools/check_server_media.py`
+- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
+- **main()** (9 connections) — `tools/run_nat_sting.py`
+- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
+- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
+- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
+- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
+- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
+- **.w()** (8 connections) — `tools/make_usatan_test.py`
+- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
+- **main()** (8 connections) — `tools/run_netusbee_boot.py`
+- **build()** (7 connections) — `tools/make_netusbee_test.py`
+- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
+- **build()** (7 connections) — `tools/make_usatan_hd.py`
+- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
+- **build_prg()** (6 connections) — `tools/make_sting_test.py`
+- *... and 65 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (3 shared connections)
-- [Community 750](Community_750.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 678](Community_678.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 561](Community_561.md) (1 shared connections)
+- [Community 696](Community_696.md) (25 shared connections)
+- [Community 32](Community_32.md) (20 shared connections)
+- [Community 672](Community_672.md) (11 shared connections)
+- [Community 197](Community_197.md) (6 shared connections)
+- [Community 676](Community_676.md) (6 shared connections)
+- [Community 204](Community_204.md) (5 shared connections)
+- [Community 327](Community_327.md) (4 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
+- [Community 252](Community_252.md) (3 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- `src/io/Fdc.cpp`
-- `src/io/WrittenTrack.cpp`
+- `tools/check_server_media.py`
+- `tools/make_gemdos_irq_test.py`
+- `tools/make_mfp_iack_probe.py`
+- `tools/make_net_test.py`
+- `tools/make_netusbee_test.py`
+- `tools/make_reloc_probe.py`
+- `tools/make_sting_test.py`
+- `tools/make_usatan_hd.py`
+- `tools/make_usatan_test.py`
+- `tools/run_nat_sting.py`
+- `tools/run_netusbee_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 262 (96%)
+- INFERRED: 12 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

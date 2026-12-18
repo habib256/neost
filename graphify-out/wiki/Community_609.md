@@ -1,34 +1,43 @@
 # Community 609
 
-> 9 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.write()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.acknowledge()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.pop()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.PriorityRig()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_ack_priority_logic.cpp`
+- **ConfigPath.cpp** (12 connections) — `src/util/ConfigPath.cpp`
+- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
+- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
+- **string** (6 connections)
+- **profilesDirFor()** (5 connections) — `src/util/ConfigPath.cpp`
+- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
+- **dirOf()** (4 connections) — `src/util/ConfigPath.cpp`
+- **workstationsDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
+- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
+- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
+- **function** (1 connections)
+- **string** (1 connections)
+- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
+- **env** (1 connections) — `src/util/ConfigPath.hpp`
+- **exists** (1 connections) — `src/util/ConfigPath.hpp`
 
 ## Relationships
 
-- [Community 424](Community_424.md) (3 shared connections)
+- [Community 75](Community_75.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
+- [Community 650](Community_650.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_ack_priority_logic.cpp`
+- `src/util/ConfigPath.cpp`
+- `src/util/ConfigPath.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 35 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

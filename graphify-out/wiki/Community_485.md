@@ -1,6 +1,6 @@
 # Community 485
 
-> 25 nodes
+> 27 nodes
 
 ## Key Concepts
 
@@ -21,26 +21,26 @@
 - **.rect()** (5 connections) — `src/core/PaintModel.hpp`
 - **wordAddress()** (5 connections) — `src/core/PaintModel.cpp`
 - **Point** (5 connections)
+- **Pattern** (4 connections) — `src/core/PaintModel.hpp`
 - **.covers()** (4 connections) — `src/core/PaintModel.hpp`
 - **colorCount()** (4 connections) — `src/core/PaintModel.cpp`
-- **spectrumPen()** (4 connections) — `src/gui/PaintFiles.cpp`
 - **Pattern** (4 connections)
 - **.note()** (3 connections) — `src/core/PaintModel.hpp`
 - **vector** (2 connections)
+- **Surface** (2 connections)
 - **Span** (1 connections)
-- **s_** (1 connections) — `src/core/PaintModel.hpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
 - [Community 182](Community_182.md) (11 shared connections)
-- [Community 467](Community_467.md) (9 shared connections)
+- [Community 435](Community_435.md) (9 shared connections)
+- [Community 467](Community_467.md) (8 shared connections)
 - [Community 334](Community_334.md) (8 shared connections)
-- [Community 435](Community_435.md) (8 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
 - [Community 629](Community_629.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 678](Community_678.md) (2 shared connections)
-- [Community 289](Community_289.md) (1 shared connections)
+- [Community 686](Community_686.md) (2 shared connections)
 - [Community 46](Community_46.md) (1 shared connections)
 - [Community 319](Community_319.md) (1 shared connections)
 - [Community 51](Community_51.md) (1 shared connections)
@@ -49,11 +49,10 @@
 
 - `src/core/PaintModel.cpp`
 - `src/core/PaintModel.hpp`
-- `src/gui/PaintFiles.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 76 (68%)
+- EXTRACTED: 77 (68%)
 - INFERRED: 36 (32%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,34 +1,30 @@
 # Community 795
 
-> 10 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
-- **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **printed** (1 connections) — `tests/psg_reset_logic.cpp`
-- **psg** (1 connections) — `tests/psg_reset_logic.cpp`
+- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
+- **delay()** (4 connections) — `tools/make_blankline_test.py`
+- **relative()** (4 connections) — `tools/make_blankline_test.py`
+- **label()** (3 connections) — `tools/make_blankline_test.py`
+- **w()** (3 connections) — `tools/make_blankline_test.py`
+- **Path** (1 connections)
 
 ## Relationships
 
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/psg_reset_logic.cpp`
+- `tools/make_blankline_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

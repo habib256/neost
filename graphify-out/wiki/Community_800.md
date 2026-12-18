@@ -1,32 +1,28 @@
 # Community 800
 
-> 9 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **BeamPos.hpp** (10 connections) — `src/core/BeamPos.hpp`
-- **BeamZone** (7 connections) — `src/core/BeamPos.hpp`
-- **beamZone()** (3 connections) — `src/core/BeamPos.hpp`
-- **beamZoneName()** (2 connections) — `src/core/BeamPos.hpp`
-- **composeInProgress()** (1 connections) — `src/core/BeamPos.hpp`
-- **Display** (1 connections) — `src/core/BeamPos.hpp`
-- **Horizontal** (1 connections) — `src/core/BeamPos.hpp`
-- **Unknown** (1 connections) — `src/core/BeamPos.hpp`
-- **Vertical** (1 connections) — `src/core/BeamPos.hpp`
+- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
+- **encode()** (2 connections) — `src/io/Mc146818.hpp`
+- **encodeHour()** (2 connections) — `src/io/Mc146818.hpp`
+- **alarmMatches()** (1 connections) — `src/io/Mc146818.hpp`
+- **periodicTicks()** (1 connections) — `src/io/Mc146818.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 165](Community_165.md) (2 shared connections)
-- [Community 678](Community_678.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamPos.hpp`
+- `src/io/Mc146818.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

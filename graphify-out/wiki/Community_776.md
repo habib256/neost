@@ -1,26 +1,29 @@
 # Community 776
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
-- **mapHovered** (1 connections) — `src/gui/App.hpp`
-- **popupOpen** (1 connections) — `src/gui/App.hpp`
-- **windowFocused** (1 connections) — `src/gui/App.hpp`
-- **windowHovered** (1 connections) — `src/gui/App.hpp`
+- **Run** (6 connections) — `src/io/Dsp56001.hpp`
+- **Dsp56001::runState()** (2 connections) — `src/io/Dsp56001.cpp`
+- **Normal** (1 connections) — `src/io/Dsp56001.hpp`
+- **Reset** (1 connections) — `src/io/Dsp56001.hpp`
+- **Stop** (1 connections) — `src/io/Dsp56001.hpp`
+- **Wait** (1 connections) — `src/io/Dsp56001.hpp`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 77](Community_77.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `src/io/Dsp56001.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

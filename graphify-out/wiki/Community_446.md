@@ -1,54 +1,48 @@
 # Community 446
 
-> 28 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **DriveSoundMix** (23 connections) — `src/audio/DriveSoundMix.hpp`
-- **DriveSoundMix.cpp** (16 connections) — `src/audio/DriveSoundMix.cpp`
-- **.load()** (9 connections) — `src/audio/DriveSoundMix.hpp`
-- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
-- **Voice** (5 connections) — `src/audio/DriveSoundMix.hpp`
-- **joinLoop()** (3 connections) — `src/audio/DriveSoundMix.cpp`
-- **shapeClip()** (3 connections) — `src/audio/DriveSoundMix.cpp`
-- **vector** (3 connections)
-- **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
-- **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **string** (2 connections)
+- **EnvOverrides** (9 connections) — `src/gui/AppConfig.hpp`
+- **MidiInDev** (9 connections) — `src/gui/AppConfig.hpp`
+- **MidiOutDev** (6 connections) — `src/gui/AppConfig.hpp`
+- **persistableConfig()** (6 connections) — `src/gui/AppConfig.cpp`
+- **string** (4 connections)
 - **vector** (2 connections)
-- **.reset()** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **click_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **mixGain_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **motor_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **motorLevel_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **motorRamp_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **seek_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **spin_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **spinPos_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **startup_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **gain** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- *... and 3 more nodes in this community*
+- **channel** (1 connections) — `src/gui/AppConfig.hpp`
+- **name** (1 connections) — `src/gui/AppConfig.hpp`
+- **uid** (1 connections) — `src/gui/AppConfig.hpp`
+- **zones** (1 connections) — `src/gui/AppConfig.hpp`
+- **channels** (1 connections) — `src/gui/AppConfig.hpp`
+- **name** (1 connections) — `src/gui/AppConfig.hpp`
+- **uid** (1 connections) — `src/gui/AppConfig.hpp`
+- **acsi** (1 connections) — `src/gui/AppConfig.hpp`
+- **gemdos** (1 connections) — `src/gui/AppConfig.hpp`
+- **savedAcsi** (1 connections) — `src/gui/AppConfig.hpp`
+- **savedCart** (1 connections) — `src/gui/AppConfig.hpp`
+- **savedGemdos** (1 connections) — `src/gui/AppConfig.hpp`
 
 ## Relationships
 
-- [Community 47](Community_47.md) (7 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 678](Community_678.md) (3 shared connections)
-- [Community 195](Community_195.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 21](Community_21.md) (5 shared connections)
+- [Community 11](Community_11.md) (2 shared connections)
+- [Community 151](Community_151.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 568](Community_568.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.cpp`
-- `src/audio/DriveSoundMix.hpp`
+- `src/gui/AppConfig.cpp`
+- `src/gui/AppConfig.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (93%)
-- INFERRED: 4 (7%)
+- EXTRACTED: 28 (90%)
+- INFERRED: 3 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

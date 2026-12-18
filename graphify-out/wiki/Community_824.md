@@ -1,29 +1,26 @@
 # Community 824
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **ComposeStats** (8 connections) — `src/core/HeatMapView.hpp`
-- **missingDetail** (1 connections) — `src/core/HeatMapView.hpp`
-- **pagesSkipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **pageVisits** (1 connections) — `src/core/HeatMapView.hpp`
-- **rowsComposed** (1 connections) — `src/core/HeatMapView.hpp`
-- **stampCells** (1 connections) — `src/core/HeatMapView.hpp`
-- **valueCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **Entry** (5 connections) — `src/util/AviWriter.hpp`
+- **flags** (1 connections) — `src/util/AviWriter.hpp`
+- **id** (1 connections) — `src/util/AviWriter.hpp`
+- **offset** (1 connections) — `src/util/AviWriter.hpp`
+- **size** (1 connections) — `src/util/AviWriter.hpp`
 
 ## Relationships
 
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 325](Community_325.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

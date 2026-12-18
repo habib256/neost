@@ -1,46 +1,64 @@
 # Community 200
 
-> 15 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
-- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
-- **barrel** (1 connections) — `src/gui/CrtParams.h`
-- **brightness** (1 connections) — `src/gui/CrtParams.h`
-- **centerLighting** (1 connections) — `src/gui/CrtParams.h`
-- **contrast** (1 connections) — `src/gui/CrtParams.h`
-- **hue** (1 connections) — `src/gui/CrtParams.h`
-- **luminanceGain** (1 connections) — `src/gui/CrtParams.h`
-- **persistence** (1 connections) — `src/gui/CrtParams.h`
-- **phosphorGamma** (1 connections) — `src/gui/CrtParams.h`
-- **saturation** (1 connections) — `src/gui/CrtParams.h`
-- **scanlines** (1 connections) — `src/gui/CrtParams.h`
-- **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
-- **sharpness** (1 connections) — `src/gui/CrtParams.h`
+- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
+- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
+- **.write8()** (11 connections) — `src/io/Rtc.hpp`
+- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
+- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
+- **.read8()** (7 connections) — `src/io/Rtc.hpp`
+- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
+- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
+- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
+- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
+- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
+- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
+- **.rdRtc()** (3 connections) — `src/core/Bus.hpp`
+- **.wrRtc()** (3 connections) — `src/core/Bus.hpp`
+- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
+- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_timer_logic.cpp`
+- **address()** (2 connections) — `tests/rtc_write_only_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_write_only_logic.cpp`
+- **function** (2 connections)
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 43](Community_43.md) (3 shared connections)
-- [Community 842](Community_842.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 825](Community_825.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 719](Community_719.md) (1 shared connections)
+- [Community 177](Community_177.md) (19 shared connections)
+- [Community 592](Community_592.md) (8 shared connections)
+- [Community 36](Community_36.md) (6 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 531](Community_531.md) (5 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 656](Community_656.md) (3 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtEffectStack.h`
-- `src/gui/CrtParams.h`
+- `src/core/Bus.hpp`
+- `src/io/Rtc.hpp`
+- `tests/rtc_bank_logic.cpp`
+- `tests/rtc_elapsed_differential_logic.cpp`
+- `tests/rtc_long_phase_logic.cpp`
+- `tests/rtc_timer_logic.cpp`
+- `tests/rtc_write_only_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (88%)
-- INFERRED: 3 (12%)
+- EXTRACTED: 60 (56%)
+- INFERRED: 47 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

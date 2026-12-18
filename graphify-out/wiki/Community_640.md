@@ -1,36 +1,50 @@
 # Community 640
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
-- **.glueLineBytes()** (7 connections) — `src/core/Shifter.hpp`
-- **Shifter::glueBenchLine()** (4 connections) — `src/core/VideoGlue.cpp`
-- **.lineBytes()** (2 connections) — `src/core/Shifter.hpp`
-- **bytes** (1 connections) — `src/core/Shifter.hpp`
-- **end** (1 connections) — `src/core/Shifter.hpp`
-- **lineStart** (1 connections) — `src/core/Shifter.hpp`
-- **mask** (1 connections) — `src/core/Shifter.hpp`
-- **start** (1 connections) — `src/core/Shifter.hpp`
+- **Bus::peripheralReset()** (15 connections) — `src/core/Bus.cpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **.read()** (6 connections) — `src/io/TtScsi.hpp`
+- **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
+- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
+- **Bus::syncTtSccDmaIrq()** (4 connections) — `src/core/Bus.cpp`
+- **.reset()** (4 connections) — `src/io/TtScsi.hpp`
+- **Bus** (4 connections)
+- **.resetTtSccDma()** (3 connections) — `src/core/Bus.hpp`
+- **TtRtc::updateIrq()** (3 connections) — `src/io/TtRtc.cpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (4 shared connections)
-- [Community 803](Community_803.md) (2 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 175](Community_175.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 419](Community_419.md) (2 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 - [Community 46](Community_46.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
 - `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
+- `src/io/Mfp.hpp`
+- `src/io/TtRtc.cpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 29 (48%)
+- INFERRED: 31 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

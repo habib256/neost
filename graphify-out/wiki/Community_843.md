@@ -1,22 +1,21 @@
 # Community 843
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Binding** (4 connections) — `src/gui/DebuggerKeys.hpp`
-- **bindings()** (3 connections) — `src/gui/DebuggerKeys.hpp`
-- **size_t** (1 connections)
-- **keys** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **what** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **HardDiskSlots** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **acsi** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ide** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **scsi** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (2 shared connections)
+- [Community 48](Community_48.md) (3 shared connections)
 
 ## Source Files
 
-- `src/gui/DebuggerKeys.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 

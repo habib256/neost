@@ -1,33 +1,27 @@
 # Community 797
 
-> 10 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **build()** (10 connections) — `tools/make_selftest_cart.py`
-- **make_selftest_cart.py** (5 connections) — `tools/make_selftest_cart.py`
-- **raw()** (3 connections) — `tools/make_selftest_cart.py`
-- **stritem()** (3 connections) — `tools/make_selftest_cart.py`
-- **main()** (3 connections) — `tools/make_selftest_cart.py`
-- **lbl()** (2 connections) — `tools/make_selftest_cart.py`
-- **raw32()** (2 connections) — `tools/make_selftest_cart.py`
-- **br()** (1 connections) — `tools/make_selftest_cart.py`
-- **imm_addr()** (1 connections) — `tools/make_selftest_cart.py`
-- **vec()** (1 connections) — `tools/make_selftest_cart.py`
+- **KeyName** (5 connections) — `src/gui/HeatMapHarness.cpp`
+- **ImGuiKey** (3 connections)
+- **glfw** (1 connections) — `src/gui/HeatMapHarness.cpp`
+- **imgui** (1 connections) — `src/gui/HeatMapHarness.cpp`
+- **name** (1 connections) — `src/gui/HeatMapHarness.cpp`
 
 ## Relationships
 
-- [Community 696](Community_696.md) (2 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 216](Community_216.md) (2 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_selftest_cart.py`
+- `src/gui/HeatMapHarness.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

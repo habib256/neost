@@ -1,30 +1,29 @@
 # Community 828
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_extended_read_logic.cpp`
-- **.read()** (3 connections) — `tests/scc_extended_read_logic.cpp`
-- **.extended()** (2 connections) — `tests/scc_extended_read_logic.cpp`
-- **.ExtendedRig()** (2 connections) — `tests/scc_extended_read_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_extended_read_logic.cpp`
+- **testFdcWrittenMarks()** (6 connections) — `tests/fdc_written_marks_logic.cpp`
+- **crc16()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
+- **field()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
+- **vector** (2 connections)
 
 ## Relationships
 
-- [Community 424](Community_424.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_extended_read_logic.cpp`
+- `tests/fdc_written_marks_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (75%)
-- INFERRED: 3 (25%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **retro_vfs_authorized_location** (4 connections) — `src/libretro/libretro.h`
-- **flags** (1 connections) — `src/libretro/libretro.h`
-- **label** (1 connections) — `src/libretro/libretro.h`
-- **path** (1 connections) — `src/libretro/libretro.h`
+- **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **.equal()** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **count** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **failures** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Audit Trail
 

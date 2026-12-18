@@ -1,26 +1,26 @@
 # Community 834
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.traceClockNow()** (2 connections) — `src/core/Cpu68k.hpp`
-- **Horodatage MFP clarifié, sondes vidéo/FDC/blitter ajoutées (2026-10-19)** (2 connections) — `CHANGELOG.md`
+- **FillStyle** (4 connections) — `src/gui/PaintEditor.cpp`
+- **Pattern** (2 connections)
+- **name** (1 connections) — `src/gui/PaintEditor.cpp`
+- **pattern** (1 connections) — `src/gui/PaintEditor.cpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 182](Community_182.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Cpu68k.hpp`
+- `src/gui/PaintEditor.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

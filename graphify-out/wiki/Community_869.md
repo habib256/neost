@@ -1,26 +1,28 @@
 # Community 869
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **tipWithKeys()** (4 connections) — `src/gui/DebugWindows.cpp`
-- **size_t** (1 connections)
-- **Action** (1 connections)
+- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
+- **delay()** (3 connections) — `tools/make_rtl_screen.py`
+- **w()** (3 connections) — `tools/make_rtl_screen.py`
+- **trick()** (2 connections) — `tools/make_rtl_screen.py`
 
 ## Relationships
 
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/DebugWindows.cpp`
+- `tools/make_rtl_screen.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 7 (88%)
+- INFERRED: 1 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

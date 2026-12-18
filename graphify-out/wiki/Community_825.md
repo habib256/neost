@@ -1,35 +1,29 @@
 # Community 825
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
-- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
-- **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
-- **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **string** (2 connections)
-- **App** (2 connections)
-- **string** (1 connections)
+- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
+- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
+- **Machine** (2 connections)
+- **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 43](Community_43.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 719](Community_719.md) (1 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 153](Community_153.md) (2 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtEffectStack.h`
-- `src/gui/CrtUi.cpp`
+- `tests/cpu_glue_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (67%)
-- INFERRED: 6 (33%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

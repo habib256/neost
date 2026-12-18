@@ -1,45 +1,31 @@
 # Community 719
 
-> 13 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **drawStScreen()** (13 connections) — `src/gui/StScreenView.cpp`
-- **drawStKiosk()** (11 connections) — `src/gui/StScreenView.cpp`
-- **ContentRegion** (10 connections) — `src/core/Framing.hpp`
-- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
-- **fitScreen()** (6 connections) — `src/gui/StScreenView.cpp`
-- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
-- **GlScreen** (4 connections)
-- **App** (3 connections)
-- **h** (1 connections) — `src/core/Framing.hpp`
-- **w** (1 connections) — `src/core/Framing.hpp`
-- **x** (1 connections) — `src/core/Framing.hpp`
-- **y** (1 connections) — `src/core/Framing.hpp`
-- **GLuint** (1 connections)
+- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
 
 ## Relationships
 
-- [Community 505](Community_505.md) (7 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 541](Community_541.md) (4 shared connections)
-- [Community 43](Community_43.md) (3 shared connections)
-- [Community 825](Community_825.md) (1 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 764](Community_764.md) (1 shared connections)
-- [Community 668](Community_668.md) (1 shared connections)
-- [Community 806](Community_806.md) (1 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Framing.hpp`
-- `src/gui/CrtEffectStack.h`
-- `src/gui/StScreenView.cpp`
+- `tests/gemdos_directory_entries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (64%)
-- INFERRED: 16 (36%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

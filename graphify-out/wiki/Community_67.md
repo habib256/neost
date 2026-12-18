@@ -1,10 +1,11 @@
 # Community 67
 
-> 38 nodes
+> 40 nodes
 
 ## Key Concepts
 
 - **StxImage** (74 connections) — `src/io/StxImage.hpp`
+- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
 - **.copyBaseTo()** (4 connections) — `src/io/StxImage.hpp`
 - **.overlayBytes()** (4 connections) — `src/io/StxImage.hpp`
 - **2026-11-25 — Écritures des disquettes protégées dans l'état** (4 connections) — `CHANGELOG.md`
@@ -16,6 +17,7 @@
 - **.revision()** (1 connections) — `src/io/StxImage.hpp`
 - **.tracksCount()** (1 connections) — `src/io/StxImage.hpp`
 - **.valid()** (1 connections) — `src/io/StxImage.hpp`
+- **unique_ptr** (1 connections)
 - **deque** (1 connections)
 - **optional** (1 connections)
 - **string** (1 connections)
@@ -27,24 +29,22 @@
 - **FLAG_CRC** (1 connections) — `src/io/StxImage.hpp`
 - **FLAG_FUZZY** (1 connections) — `src/io/StxImage.hpp`
 - **FLAG_LOST_DATA** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_RECORD_TYPE** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_RNF** (1 connections) — `src/io/StxImage.hpp`
-- *... and 13 more nodes in this community*
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 299](Community_299.md) (10 shared connections)
-- [Community 574](Community_574.md) (10 shared connections)
-- [Community 751](Community_751.md) (6 shared connections)
-- [Community 791](Community_791.md) (4 shared connections)
+- [Community 574](Community_574.md) (11 shared connections)
+- [Community 299](Community_299.md) (11 shared connections)
+- [Community 751](Community_751.md) (7 shared connections)
+- [Community 152](Community_152.md) (4 shared connections)
 - [Community 36](Community_36.md) (3 shared connections)
+- [Community 823](Community_823.md) (3 shared connections)
 - [Community 499](Community_499.md) (2 shared connections)
 - [Community 120](Community_120.md) (2 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 - [Community 57](Community_57.md) (1 shared connections)
 - [Community 579](Community_579.md) (1 shared connections)
-- [Community 750](Community_750.md) (1 shared connections)
+- [Community 539](Community_539.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 73 (85%)
-- INFERRED: 13 (15%)
+- EXTRACTED: 75 (84%)
+- INFERRED: 14 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

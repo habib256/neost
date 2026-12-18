@@ -1,25 +1,28 @@
 # Community 790
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **count** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **retro_game_geometry** (7 connections) — `src/libretro/libretro.h`
+- **aspect_ratio** (1 connections) — `src/libretro/libretro.h`
+- **base_height** (1 connections) — `src/libretro/libretro.h`
+- **base_width** (1 connections) — `src/libretro/libretro.h`
+- **max_height** (1 connections) — `src/libretro/libretro.h`
+- **max_width** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_written_marks_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

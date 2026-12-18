@@ -1,32 +1,30 @@
 # Community 802
 
-> 9 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **RegionSpan** (10 connections) — `src/core/HeatMapView.hpp`
-- **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **base2** (1 connections) — `src/core/HeatMapView.hpp`
-- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **data** (1 connections) — `src/core/HeatMapView.hpp`
-- **dataBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **half** (1 connections) — `src/core/HeatMapView.hpp`
-- **window** (1 connections) — `src/core/HeatMapView.hpp`
+- **1. Feuille de route du TT030 — mesures sur le fer** (6 connections) — `TODO.md`
+- **.gatedLevel()** (2 connections) — `src/io/Scu.hpp`
+- **Autres travaux du projet** (1 connections) — `TODO.md`
+- **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
+- **Références du projet** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `TODO.md`
+- `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (71%)
+- INFERRED: 2 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

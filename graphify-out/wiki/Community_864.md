@@ -1,21 +1,21 @@
 # Community 864
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **ImVec2** (1 connections)
-- **ImVec4** (1 connections)
+- **Checks** (4 connections) — `tests/selftest_scc.cpp`
+- **.equal()** (1 connections) — `tests/selftest_scc.cpp`
+- **failed** (1 connections) — `tests/selftest_scc.cpp`
+- **passed** (1 connections) — `tests/selftest_scc.cpp`
 
 ## Relationships
 
-- [Community 92](Community_92.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.cpp`
+- `tests/selftest_scc.cpp`
 
 ## Audit Trail
 

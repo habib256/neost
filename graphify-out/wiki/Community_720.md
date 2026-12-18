@@ -1,18 +1,11 @@
 # Community 720
 
-> 25 nodes
+> 18 nodes
 
 ## Key Concepts
 
 - **LibraryDrive** (15 connections) — `src/gui/MediaPages.cpp`
-- **CdRequest** (10 connections) — `src/gui/ConfigWindow.hpp`
 - **LibraryMedia** (10 connections) — `src/gui/MediaPages.cpp`
-- **.pending()** (2 connections) — `src/gui/ConfigWindow.hpp`
-- **string** (2 connections)
-- **drive** (1 connections) — `src/gui/ConfigWindow.hpp`
-- **eject** (1 connections) — `src/gui/ConfigWindow.hpp`
-- **force** (1 connections) — `src/gui/ConfigWindow.hpp`
-- **insert** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **cd** (1 connections) — `src/gui/MediaPages.cpp`
 - **connect** (1 connections) — `src/gui/MediaPages.cpp`
 - **eject** (1 connections) — `src/gui/MediaPages.cpp`
@@ -32,20 +25,19 @@
 
 ## Relationships
 
-- [Community 4](Community_4.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 11](Community_11.md) (2 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 724](Community_724.md) (1 shared connections)
+- [Community 578](Community_578.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/ConfigWindow.hpp`
 - `src/gui/MediaPages.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 24 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

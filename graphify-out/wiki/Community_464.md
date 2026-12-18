@@ -1,63 +1,61 @@
 # Community 464
 
-> 40 nodes
+> 53 nodes
 
 ## Key Concepts
 
 - **main_android.cpp** (62 connections) — `src/android/main_android.cpp`
-- **AudioMix.hpp** (18 connections) — `src/core/AudioMix.hpp`
-- **Audio.cpp** (17 connections) — `src/audio/Audio.cpp`
-- **IkbdHeld.hpp** (11 connections) — `src/io/IkbdHeld.hpp`
-- **Held** (10 connections) — `src/io/IkbdHeld.hpp`
-- **capture()** (7 connections) — `src/io/IkbdHeld.hpp`
-- **restore()** (7 connections) — `src/io/IkbdHeld.hpp`
-- **.hostJoystick()** (4 connections) — `src/io/Ikbd.hpp`
+- **main()** (56 connections) — `src/android/main_android.cpp`
+- **switchRom()** (16 connections) — `src/android/main_android.cpp`
+- **string** (12 connections)
+- **.plugPort()** (11 connections) — `src/core/Machine.hpp`
+- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
+- **prepareData()** (9 connections) — `src/android/main_android.cpp`
+- **applyOutput()** (8 connections) — `src/android/main_android.cpp`
+- **loadDongles()** (8 connections) — `src/android/main_android.cpp`
+- **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
+- **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
+- **currentDongles()** (7 connections) — `src/android/main_android.cpp`
+- **Machine** (7 connections)
+- **saveDongles()** (6 connections) — `src/android/main_android.cpp`
+- **.pressPortButton()** (5 connections) — `src/core/Machine.hpp`
+- **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
+- **copyAsset()** (5 connections) — `src/android/main_android.cpp`
+- **injectClick()** (5 connections) — `src/android/main_android.cpp`
+- **readAsset()** (5 connections) — `src/android/main_android.cpp`
+- **readPad()** (5 connections) — `src/android/main_android.cpp`
+- **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
+- **App::soundOutputApply()** (4 connections) — `src/gui/App.cpp`
 - **compile()** (4 connections) — `src/android/main_android.cpp`
-- **stScancodeForSdl()** (4 connections) — `src/android/main_android.cpp`
-- **.hostButtons()** (3 connections) — `src/io/Ikbd.hpp`
-- **.hostKeyDown()** (3 connections) — `src/io/Ikbd.hpp`
-- **drawScreen()** (3 connections) — `src/android/main_android.cpp`
-- **initGl()** (3 connections) — `src/android/main_android.cpp`
-- **positionalForSdl()** (3 connections) — `src/android/main_android.cpp`
-- **dataCallback()** (3 connections) — `src/audio/Audio.cpp`
-- **captureFrom()** (3 connections) — `src/io/IkbdHeld.hpp`
-- **restoreTo()** (3 connections) — `src/io/IkbdHeld.hpp`
-- **audioCallback()** (2 connections) — `src/android/main_android.cpp`
-- **displaySize()** (2 connections) — `src/android/main_android.cpp`
-- **Ikbd** (2 connections)
-- **miniaudio** (2 connections)
-- **DmaSound** (1 connections) — `src/core/AudioMix.hpp`
-- **YM2149** (1 connections) — `src/core/AudioMix.hpp`
-- **ma_device** (1 connections)
-- *... and 15 more nodes in this community*
+- **saveHw()** (4 connections) — `src/android/main_android.cpp`
+- **saveRomChoice()** (4 connections) — `src/android/main_android.cpp`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 820](Community_820.md) (27 shared connections)
-- [Community 757](Community_757.md) (19 shared connections)
-- [Community 405](Community_405.md) (12 shared connections)
-- [Community 678](Community_678.md) (9 shared connections)
-- [Community 94](Community_94.md) (5 shared connections)
-- [Community 7](Community_7.md) (3 shared connections)
-- [Community 296](Community_296.md) (2 shared connections)
-- [Community 68](Community_68.md) (2 shared connections)
-- [Community 281](Community_281.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 643](Community_643.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
+- [Community 10](Community_10.md) (17 shared connections)
+- [Community 541](Community_541.md) (13 shared connections)
+- [Community 757](Community_757.md) (11 shared connections)
+- [Community 820](Community_820.md) (8 shared connections)
+- [Community 183](Community_183.md) (8 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 47](Community_47.md) (5 shared connections)
+- [Community 296](Community_296.md) (4 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
+- [Community 496](Community_496.md) (3 shared connections)
+- [Community 223](Community_223.md) (3 shared connections)
+- [Community 531](Community_531.md) (2 shared connections)
 
 ## Source Files
 
 - `src/android/main_android.cpp`
-- `src/audio/Audio.cpp`
-- `src/core/AudioMix.hpp`
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdHeld.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 135 (95%)
-- INFERRED: 7 (5%)
+- EXTRACTED: 150 (68%)
+- INFERRED: 71 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,66 +1,57 @@
 # Community 162
 
-> 33 nodes
+> 43 nodes
 
 ## Key Concepts
 
-- **.write8Impl()** (18 connections) — `src/core/Shifter.hpp`
-- **Vidéo (Shifter)** (16 connections) — `docs/IMPLEMENTED.md`
-- **Refermés** (12 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.finishFrame()** (8 connections) — `src/core/Shifter.hpp`
-- **.writeShifterRes()** (8 connections) — `src/core/Shifter.hpp`
-- **2. Vidéo (GLUE, MMU, Shifter) — `Shifter.cpp`, `VideoGlue.cpp`, `VideoCounter.cpp` ↔ `video.c`, `spec512.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.updateGlueRes()** (7 connections) — `src/core/Shifter.hpp`
-- **VideoGlue::replayGlue()** (7 connections) — `src/core/VideoGlue.cpp`
-- **Écarts ouverts** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.recordSyncWrite()** (6 connections) — `src/core/Shifter.hpp`
-- **.updateGlueState()** (6 connections) — `src/core/Shifter.hpp`
-- **VideoGlue::liveGlueCatchUp()** (6 connections) — `src/core/VideoGlue.cpp`
-- **.renderGlueFrame()** (5 connections) — `src/core/Shifter.hpp`
-- **2. Vidéo / Shifter / Glue (video.c, spec512.c, conv_st.c)** (5 connections) — `docs/HATARI_MAPPING.md`
-- **Synchronisation CPU dans Vector Rally et Obsession** (5 connections) — `docs/LIBRETRO.md`
-- **.renderLineStart()** (4 connections) — `src/core/Shifter.hpp`
-- **.syncCpuBus()** (4 connections) — `src/core/Shifter.hpp`
-- **.writeVideoCounterByte()** (4 connections) — `src/core/Shifter.hpp`
-- **.startHBL()** (4 connections) — `src/core/Shifter.hpp`
-- **glueLineLenFor()** (4 connections) — `src/core/VideoGlue.cpp`
-- **Écarts voulus — ne pas réaligner** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.detectPhaseScroll()** (3 connections) — `src/core/Shifter.hpp`
-- **Cycle 8 (2026-12-05) — STE, Mega STE et WS2 : la ligne stabilisée en haute résolution seule** (3 connections) — `docs/CLOSURE_CHANTIER.md`
-- **Fin de trame du Shifter dans Vector Rally** (3 connections) — `docs/LIBRETRO.md`
-- **.glueSelfTest()** (2 connections) — `src/core/Shifter.hpp`
-- *... and 8 more nodes in this community*
+- **HotList** (21 connections) — `src/core/HeatMapView.hpp`
+- **NavHistory** (16 connections) — `src/core/HeatMapView.hpp`
+- **NavSpot** (12 connections) — `src/core/HeatMapView.hpp`
+- **.step()** (11 connections) — `src/core/HeatMapView.hpp`
+- **HotCell** (9 connections) — `src/core/HeatMapView.hpp`
+- **regionMaxCount()** (7 connections) — `src/core/HeatMapView.cpp`
+- **hottest()** (6 connections) — `src/core/HeatMapView.cpp`
+- **HeatMap** (6 connections)
+- **.top()** (5 connections) — `src/core/HeatMapView.hpp`
+- **.back()** (4 connections) — `src/core/HeatMapView.hpp`
+- **.forward()** (4 connections) — `src/core/HeatMapView.hpp`
+- **.jumped()** (4 connections) — `src/core/HeatMapView.hpp`
+- **size_t** (4 connections)
+- **.countEpoch()** (3 connections) — `src/core/HeatMap.hpp`
+- **.pagesScanned()** (3 connections) — `src/core/HeatMapView.hpp`
+- **.backSize()** (3 connections) — `src/core/HeatMapView.hpp`
+- **.clear()** (3 connections) — `src/core/HeatMapView.hpp`
+- **hotterThan()** (3 connections) — `src/core/HeatMapView.cpp`
+- **.passes()** (2 connections) — `src/core/HeatMapView.hpp`
+- **HotList::restart()** (2 connections) — `src/core/HeatMapView.cpp`
+- **.canBack()** (2 connections) — `src/core/HeatMapView.hpp`
+- **.canForward()** (2 connections) — `src/core/HeatMapView.hpp`
+- **.restart()** (1 connections) — `src/core/HeatMapView.hpp`
+- **.HotList()** (1 connections) — `src/core/HeatMapView.hpp`
+- **.NavHistory()** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (14 shared connections)
-- [Community 803](Community_803.md) (10 shared connections)
-- [Community 396](Community_396.md) (8 shared connections)
-- [Community 46](Community_46.md) (6 shared connections)
-- [Community 319](Community_319.md) (4 shared connections)
-- [Community 248](Community_248.md) (4 shared connections)
-- [Community 562](Community_562.md) (4 shared connections)
-- [Community 48](Community_48.md) (4 shared connections)
-- [Community 272](Community_272.md) (3 shared connections)
-- [Community 71](Community_71.md) (3 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
+- [Community 18](Community_18.md) (18 shared connections)
+- [Community 745](Community_745.md) (13 shared connections)
+- [Community 221](Community_221.md) (7 shared connections)
+- [Community 477](Community_477.md) (4 shared connections)
+- [Community 203](Community_203.md) (3 shared connections)
+- [Community 121](Community_121.md) (3 shared connections)
+- [Community 60](Community_60.md) (2 shared connections)
+- [Community 747](Community_747.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/CLOSURE_CHANTIER.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/IMPLEMENTED.md`
-- `docs/LIBRETRO.md`
-- `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
+- `src/core/HeatMap.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (33%)
-- INFERRED: 86 (67%)
+- EXTRACTED: 79 (77%)
+- INFERRED: 23 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

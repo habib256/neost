@@ -1,35 +1,33 @@
 # Community 771
 
-> 11 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
-- **.YmDump()** (2 connections) — `src/headless/YmDump.hpp`
-- **.save()** (2 connections) — `src/headless/YmDump.hpp`
-- **YM2149** (2 connections)
-- **array** (1 connections)
-- **vector** (1 connections)
-- **changed_** (1 connections) — `src/headless/YmDump.hpp`
-- **clock_** (1 connections) — `src/headless/YmDump.hpp`
-- **frames_** (1 connections) — `src/headless/YmDump.hpp`
-- **rate_** (1 connections) — `src/headless/YmDump.hpp`
-- **writes_** (1 connections) — `src/headless/YmDump.hpp`
+- **Regs** (11 connections) — `src/core/M68kOperand.hpp`
+- **indexValue()** (4 connections) — `src/core/M68kOperand.cpp`
+- **a** (1 connections) — `src/core/M68kOperand.hpp`
+- **cpu030** (1 connections) — `src/core/M68kOperand.hpp`
+- **d** (1 connections) — `src/core/M68kOperand.hpp`
+- **sr** (1 connections) — `src/core/M68kOperand.hpp`
 
 ## Relationships
 
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
+- [Community 131](Community_131.md) (4 shared connections)
+- [Community 478](Community_478.md) (2 shared connections)
+- [Community 680](Community_680.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/YmDump.hpp`
+- `src/core/M68kOperand.cpp`
+- `src/core/M68kOperand.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 14 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

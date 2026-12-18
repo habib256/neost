@@ -1,30 +1,26 @@
 # Community 833
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Import pour la 0.7.0** (8 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Mise à jour amont du 2026-11-30 : `c6fbb4ea` → `67e7a468`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Mise à jour amont du 2026-12-06 : `5011f37f` → `b0c0c0f7`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Mise à jour amont du 2026-12-08 : `b0c0c0f7` → `6fe85982`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Mise à jour amont du 2026-12-11 — `990e3d57`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
+- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **saved** (1 connections) — `src/core/Bus.cpp`
 
 ## Relationships
 
-- [Community 474](Community_474.md) (3 shared connections)
-- [Community 217](Community_217.md) (3 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Bus.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (67%)
-- INFERRED: 4 (33%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

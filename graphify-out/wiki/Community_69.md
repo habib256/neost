@@ -1,59 +1,66 @@
 # Community 69
 
-> 49 nodes
+> 44 nodes
 
 ## Key Concepts
 
-- **FetchCases** (16 connections) — `tools/check_fetch_disk.py`
-- **fetch_disk.py** (16 connections) — `tools/fetch_disk.py`
-- **check_fetch_disk.py** (15 connections) — `tools/check_fetch_disk.py`
-- **fetch_etalons.py** (13 connections) — `tools/fetch_etalons.py`
-- **.fetch()** (10 connections) — `tools/check_fetch_disk.py`
-- **download()** (9 connections) — `tools/fetch_disk.py`
-- **main()** (6 connections) — `tools/fetch_disk.py`
-- **adopt_download()** (6 connections) — `tools/fetch_etalons.py`
-- **urllib_request** (6 connections)
-- **zip_of()** (5 connections) — `tools/check_fetch_disk.py`
-- **candidate_links()** (5 connections) — `tools/fetch_disk.py`
-- **find_download_links()** (5 connections) — `tools/fetch_disk.py`
-- **download_zip_member()** (5 connections) — `tools/fetch_etalons.py`
-- **fetch_entry()** (5 connections) — `tools/fetch_etalons.py`
-- **images_in()** (5 connections) — `tools/fetch_etalons.py`
-- **is_direct_link()** (4 connections) — `tools/fetch_disk.py`
-- **Handler** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_only_a_new_file_is_adopted()** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_existing_image_is_never_overwritten()** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_member_paths_stay_in_the_destination()** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_namesakes_in_one_archive_are_both_kept()** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_oversized_member_is_not_extracted()** (3 connections) — `tools/check_fetch_disk.py`
-- **image_name()** (3 connections) — `tools/fetch_disk.py`
-- **is_http()** (3 connections) — `tools/fetch_disk.py`
-- **write_new()** (3 connections) — `tools/fetch_disk.py`
-- *... and 24 more nodes in this community*
+- **MachineType** (87 connections) — `src/core/MachineType.hpp`
+- **TosInfo** (20 connections) — `src/core/TosChoice.hpp`
+- **tosRunsMachine()** (12 connections) — `src/core/TosChoice.cpp`
+- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
+- **TosChoice.cpp** (10 connections) — `src/core/TosChoice.cpp`
+- **readTosInfo()** (9 connections) — `src/core/TosChoice.cpp`
+- **matchMachinePreset()** (8 connections) — `src/core/MachinePresets.cpp`
+- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
+- **MachinePreset** (8 connections)
+- **nativeEmuTos()** (7 connections) — `src/core/MachinePresets.cpp`
+- **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
+- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
+- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
+- **atariRank()** (5 connections) — `src/core/MachinePresets.cpp`
+- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
+- **presetHasFpuSocket()** (4 connections) — `src/core/MachinePresets.cpp`
+- **machineIsMega()** (4 connections) — `src/core/MachineType.hpp`
+- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **findMachinePreset()** (3 connections) — `src/core/MachinePresets.cpp`
+- **machinePresets()** (3 connections) — `src/core/MachinePresets.cpp`
+- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
+- **size_t** (3 connections)
+- **2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon** (3 connections) — `CHANGELOG.md`
+- **.claimsRtc()** (2 connections) — `src/core/Bus.hpp`
+- **string** (1 connections)
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 32](Community_32.md) (15 shared connections)
-- [Community 557](Community_557.md) (5 shared connections)
-- [Community 244](Community_244.md) (4 shared connections)
-- [Community 672](Community_672.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 51](Community_51.md) (19 shared connections)
+- [Community 541](Community_541.md) (12 shared connections)
+- [Community 48](Community_48.md) (12 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
+- [Community 37](Community_37.md) (8 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 223](Community_223.md) (4 shared connections)
+- [Community 434](Community_434.md) (4 shared connections)
+- [Community 92](Community_92.md) (3 shared connections)
+- [Community 273](Community_273.md) (3 shared connections)
+- [Community 803](Community_803.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/check_fetch_disk.py`
-- `tools/fetch_disk.py`
-- `tools/fetch_etalons.py`
+- `CHANGELOG.md`
+- `src/android/AndroidRoms.hpp`
+- `src/core/Bus.hpp`
+- `src/core/MachinePresets.cpp`
+- `src/core/MachineType.hpp`
+- `src/core/TosChoice.cpp`
+- `src/core/TosChoice.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 113 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 159 (86%)
+- INFERRED: 26 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

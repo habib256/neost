@@ -1,10 +1,25 @@
 # Community 1
 
-> 298 nodes
+> 342 nodes
 
 ## Key Concepts
 
 - **App** (378 connections) — `src/gui/App.hpp`
+- **.startWorkstationProfile()** (13 connections) — `src/gui/App.hpp`
+- **.openWorkstationPreset()** (12 connections) — `src/gui/App.hpp`
+- **WorkstationInstallJob** (11 connections) — `src/gui/App.hpp`
+- **UiMessage** (9 connections) — `src/gui/App.hpp`
+- **DebugLaunchCli** (8 connections) — `src/gui/App.hpp`
+- **.chooseExistingWorkstation()** (8 connections) — `src/gui/App.hpp`
+- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
+- **App::keyboardApply()** (4 connections) — `src/gui/App.cpp`
+- **workstationTheme()** (4 connections) — `src/gui/App.cpp`
+- **string** (4 connections)
+- **MachinePreset** (4 connections)
+- **.midiLearnUids()** (3 connections) — `src/gui/App.hpp`
+- **App::pollWorkstationInstall()** (3 connections) — `src/gui/App.cpp`
+- **.hasMcu()** (3 connections) — `src/io/Ikbd.hpp`
+- **vector** (3 connections)
 - **Audio** (2 connections) — `src/gui/App.hpp`
 - **DriveSound** (2 connections) — `src/gui/App.hpp`
 - **GLFWwindow** (2 connections) — `src/gui/App.hpp`
@@ -14,46 +29,34 @@
 - **Ikbd** (2 connections) — `src/gui/App.hpp`
 - **ImFont** (2 connections) — `src/gui/App.hpp`
 - **Machine** (2 connections) — `src/gui/App.hpp`
-- **MidiInHost** (2 connections) — `src/gui/App.hpp`
-- **MidiOutHost** (2 connections) — `src/gui/App.hpp`
-- **MidiRing** (2 connections) — `src/gui/App.hpp`
-- **Mt32Synth** (2 connections) — `src/gui/App.hpp`
-- **NatBackend** (2 connections) — `src/gui/App.hpp`
-- **NetBackendNull** (2 connections) — `src/gui/App.hpp`
-- **Workstation** (2 connections) — `src/gui/App.hpp`
-- **.cancelKioskInject()** (2 connections) — `src/gui/App.hpp`
-- **.cdRomApply()** (1 connections) — `src/gui/App.hpp`
-- **.falconIdeApply()** (1 connections) — `src/gui/App.hpp`
-- **.hardwareOptionsApply()** (1 connections) — `src/gui/App.hpp`
-- **.keyboardApply()** (1 connections) — `src/gui/App.hpp`
-- **.leaveWorkstationPreset()** (1 connections) — `src/gui/App.hpp`
-- **.loadDongleTable()** (1 connections) — `src/gui/App.hpp`
-- **.midiInApply()** (1 connections) — `src/gui/App.hpp`
-- *... and 273 more nodes in this community*
+- *... and 317 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (30 shared connections)
-- [Community 757](Community_757.md) (18 shared connections)
-- [Community 575](Community_575.md) (8 shared connections)
-- [Community 701](Community_701.md) (5 shared connections)
-- [Community 45](Community_45.md) (4 shared connections)
+- [Community 541](Community_541.md) (37 shared connections)
+- [Community 757](Community_757.md) (25 shared connections)
+- [Community 183](Community_183.md) (4 shared connections)
+- [Community 575](Community_575.md) (4 shared connections)
 - [Community 392](Community_392.md) (3 shared connections)
+- [Community 820](Community_820.md) (3 shared connections)
+- [Community 43](Community_43.md) (2 shared connections)
+- [Community 604](Community_604.md) (2 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
 - [Community 195](Community_195.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
+- [Community 151](Community_151.md) (2 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `src/gui/App.cpp`
 - `src/gui/App.hpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 380 (96%)
-- INFERRED: 15 (4%)
+- EXTRACTED: 430 (92%)
+- INFERRED: 35 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

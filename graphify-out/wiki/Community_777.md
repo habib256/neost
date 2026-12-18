@@ -1,42 +1,28 @@
 # Community 777
 
-> 11 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Model** (17 connections) — `src/io/CartridgeKey.hpp`
-- **.serialize()** (8 connections) — `src/io/CartridgeKey.hpp`
-- **ki()** (5 connections) — `src/io/DongleTable.cpp`
-- **cartKeyLabel()** (4 connections) — `src/io/DongleTable.cpp`
-- **size_t** (1 connections)
-- **Auto** (1 connections) — `src/io/CartridgeKey.hpp`
-- **Cubase2** (1 connections) — `src/io/CartridgeKey.hpp`
-- **Cubase3** (1 connections) — `src/io/CartridgeKey.hpp`
-- **None** (1 connections) — `src/io/CartridgeKey.hpp`
-- **Notator** (1 connections) — `src/io/CartridgeKey.hpp`
-- **StateArchive** (1 connections)
+- **retro_av_enable_flags** (6 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_AUDIO** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_FAST_SAVESTATES** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_HARD_DISABLE_AUDIO** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_VIDEO** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 183](Community_183.md) (5 shared connections)
-- [Community 690](Community_690.md) (5 shared connections)
-- [Community 706](Community_706.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 820](Community_820.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CartridgeKey.hpp`
-- `src/io/DongleTable.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (80%)
-- INFERRED: 6 (20%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

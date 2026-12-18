@@ -1,32 +1,35 @@
 # Community 664
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
-- **w()** (4 connections) — `tools/make_respulse_test.py`
-- **dbra()** (3 connections) — `tools/make_respulse_test.py`
-- **lea_pc()** (3 connections) — `tools/make_respulse_test.py`
-- **bra_s()** (2 connections) — `tools/make_respulse_test.py`
-- **l()** (2 connections) — `tools/make_respulse_test.py`
-- **label()** (2 connections) — `tools/make_respulse_test.py`
-- **wsum()** (2 connections) — `tools/make_respulse_test.py`
+- **Rig** (13 connections) — `tests/touch_hold_logic.cpp`
+- **.fireSeen()** (1 connections) — `tests/touch_hold_logic.cpp`
+- **vector** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/touch_hold_logic.cpp`
+- **live** (1 connections) — `tests/touch_hold_logic.cpp`
+- **mfp** (1 connections) — `tests/touch_hold_logic.cpp`
+- **out** (1 connections) — `tests/touch_hold_logic.cpp`
+- **sched** (1 connections) — `tests/touch_hold_logic.cpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 696](Community_696.md) (4 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
+- [Community 419](Community_419.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_respulse_test.py`
+- `tests/touch_hold_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

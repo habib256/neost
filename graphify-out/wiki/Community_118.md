@@ -1,6 +1,6 @@
 # Community 118
 
-> 65 nodes
+> 68 nodes
 
 ## Key Concepts
 
@@ -21,30 +21,30 @@
 - **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
 - **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.currentPath()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.fileName2HardDriveID()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.findDriveNumber()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::flushCache()** (5 connections) — `src/io/GemdosHd.cpp`
 - **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
-- *... and 40 more nodes in this community*
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [Community 17](Community_17.md) (47 shared connections)
-- [Community 38](Community_38.md) (37 shared connections)
-- [Community 442](Community_442.md) (9 shared connections)
+- [Community 17](Community_17.md) (51 shared connections)
+- [Community 38](Community_38.md) (34 shared connections)
+- [Community 442](Community_442.md) (17 shared connections)
 - [Community 20](Community_20.md) (9 shared connections)
-- [Community 678](Community_678.md) (9 shared connections)
-- [Community 705](Community_705.md) (6 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 459](Community_459.md) (4 shared connections)
+- [Community 405](Community_405.md) (8 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 319](Community_319.md) (4 shared connections)
 - [Community 175](Community_175.md) (3 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
+- [Community 352](Community_352.md) (3 shared connections)
+- [Community 459](Community_459.md) (3 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 209 (81%)
-- INFERRED: 50 (19%)
+- EXTRACTED: 212 (79%)
+- INFERRED: 56 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

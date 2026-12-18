@@ -40,7 +40,7 @@
 - [Community 386](Community_386.md) (28 shared connections)
 - [Community 241](Community_241.md) (7 shared connections)
 - [Community 2](Community_2.md) (1 shared connections)
-- [Community 678](Community_678.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 - [Community 393](Community_393.md) (1 shared connections)
 - [Community 310](Community_310.md) (1 shared connections)
 - [Community 421](Community_421.md) (1 shared connections)

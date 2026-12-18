@@ -1,38 +1,43 @@
 # Community 596
 
-> 9 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Les extensions, une par une** (10 connections) — `docs/EXTENSIONS.md`
-- **Clé Steinberg — dongle Cubase sur le port cartouche (`--dongle`, GUI Dongles)** (3 connections) — `docs/EXTENSIONS.md`
-- **EtherNEC — NE2000 sur le port cartouche (`--ethernec`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
-- **Modem Hayes sur RS-232 (`--modem`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
-- **Recette de capture matérielle (à faire quand une clé et un logiciel sont réunis)** (2 connections) — `docs/EXTENSIONS.md`
-- **UltraSatan — interface SD/MMC sur le bus ACSI (`--ultrasatan`, GUI Hard disks)** (2 connections) — `docs/EXTENSIONS.md`
-- **NetUSBee — NE2000 + hôte USB ISP1160 sur le port cartouche (`--netusbee`, GUI Network)** (1 connections) — `docs/EXTENSIONS.md`
-- **Oracle : trace de référence et rejeu (`--key-log`, `--key-replay`)** (1 connections) — `docs/EXTENSIONS.md`
-- **Tests UltraSatan + NetUSBee** (1 connections) — `docs/EXTENSIONS.md`
+- **IkbdHeld.hpp** (11 connections) — `src/io/IkbdHeld.hpp`
+- **Held** (10 connections) — `src/io/IkbdHeld.hpp`
+- **capture()** (7 connections) — `src/io/IkbdHeld.hpp`
+- **restore()** (7 connections) — `src/io/IkbdHeld.hpp`
+- **.hostJoystick()** (4 connections) — `src/io/Ikbd.hpp`
+- **.hostButtons()** (3 connections) — `src/io/Ikbd.hpp`
+- **.hostKeyDown()** (3 connections) — `src/io/Ikbd.hpp`
+- **captureFrom()** (3 connections) — `src/io/IkbdHeld.hpp`
+- **restoreTo()** (3 connections) — `src/io/IkbdHeld.hpp`
+- **Ikbd** (2 connections)
+- **joy0** (1 connections) — `src/io/IkbdHeld.hpp`
+- **joy1** (1 connections) — `src/io/IkbdHeld.hpp`
+- **keys** (1 connections) — `src/io/IkbdHeld.hpp`
+- **left** (1 connections) — `src/io/IkbdHeld.hpp`
+- **right** (1 connections) — `src/io/IkbdHeld.hpp`
 
 ## Relationships
 
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 464](Community_464.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/EXTENSIONS.md`
+- `src/io/Ikbd.hpp`
+- `src/io/IkbdHeld.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (75%)
-- INFERRED: 4 (25%)
+- EXTRACTED: 27 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

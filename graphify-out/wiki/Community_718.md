@@ -1,45 +1,32 @@
 # Community 718
 
-> 13 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **testList()** (12 connections) — `tests/breaklist_logic.cpp`
-- **.setWatchRange()** (7 connections) — `src/core/Cpu68k.hpp`
-- **runUntilStop()** (7 connections) — `tests/breaklist_logic.cpp`
-- **testBreakList()** (6 connections) — `tests/breaklist_logic.cpp`
-- **.setWatchpoint()** (4 connections) — `src/core/Cpu68k.hpp`
-- **boot()** (4 connections) — `tests/breaklist_logic.cpp`
-- **check()** (4 connections) — `tests/breaklist_logic.cpp`
-- **testOperands()** (3 connections) — `tests/breaklist_logic.cpp`
-- **testWatchList()** (3 connections) — `tests/breaklist_logic.cpp`
-- **Machine** (2 connections)
-- **unique_ptr** (1 connections)
-- **List** (1 connections)
-- **Stop** (1 connections)
+- **testFdcTrackIdLocation()** (6 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **trackImage()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.equal()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 678](Community_678.md) (7 shared connections)
-- [Community 186](Community_186.md) (3 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
-- `tests/breaklist_logic.cpp`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (60%)
-- INFERRED: 16 (40%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

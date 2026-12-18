@@ -19,10 +19,10 @@
 ## Relationships
 
 - [Community 757](Community_757.md) (1 shared connections)
-- [Community 719](Community_719.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
 - [Community 505](Community_505.md) (1 shared connections)
+- [Community 745](Community_745.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
 
 ## Source Files
 

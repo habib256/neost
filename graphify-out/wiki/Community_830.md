@@ -1,23 +1,26 @@
 # Community 830
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **AGENTS.md** (2 connections) — `AGENTS.md`
-- **NeoST — consignes pour agents** (1 connections) — `AGENTS.md`
+- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **ImDrawList** (3 connections)
+- **ImDrawCmd** (2 connections)
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
-- `AGENTS.md`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

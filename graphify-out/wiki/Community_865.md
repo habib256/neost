@@ -1,24 +1,26 @@
 # Community 865
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Step** (3 connections) — `src/core/DisasmNav.hpp`
-- **addr** (1 connections) — `src/core/DisasmNav.hpp`
-- **sure** (1 connections) — `src/core/DisasmNav.hpp`
+- **How** (5 connections) — `tests/state_lost_logic.cpp`
+- **Eat** (1 connections) — `tests/state_lost_logic.cpp`
+- **Fail** (1 connections) — `tests/state_lost_logic.cpp`
+- **Throw** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DisasmNav.hpp`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

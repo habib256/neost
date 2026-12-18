@@ -1,33 +1,43 @@
 # Community 509
 
-> 9 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.bootDue()** (2 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **scheduler** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **FramePacer** (13 connections) — `src/core/Pacing.hpp`
+- **.resync()** (7 connections) — `src/core/Pacing.hpp`
+- **.runDue()** (7 connections) — `src/core/Pacing.hpp`
+- **.due()** (6 connections) — `src/core/Pacing.hpp`
+- **frameMillis()** (6 connections) — `src/core/Pacing.hpp`
+- **.setSpeed()** (4 connections) — `src/core/Pacing.hpp`
+- **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
+- **.advance()** (3 connections) — `src/core/Pacing.hpp`
+- **.maxCatchUp()** (3 connections) — `src/core/Pacing.hpp`
+- **.nextDueMs()** (2 connections) — `src/core/Pacing.hpp`
+- **validMachineSpeed()** (2 connections) — `src/core/Pacing.hpp`
+- **Restes de la chasse : fiches, horloge GEMDOS, STX, Android ; format d'état v65 (2026-11-12)** (2 connections) — `CHANGELOG.md`
+- **armed_** (1 connections) — `src/core/Pacing.hpp`
+- **kMaxCatchUp** (1 connections) — `src/core/Pacing.hpp`
+- **nextMs_** (1 connections) — `src/core/Pacing.hpp`
+- **speed_** (1 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
-- [Community 592](Community_592.md) (3 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 70](Community_70.md) (9 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 464](Community_464.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_reset_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 26 (65%)
+- INFERRED: 14 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

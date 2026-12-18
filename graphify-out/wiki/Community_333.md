@@ -1,14 +1,18 @@
 # Community 333
 
-> 34 nodes
+> 40 nodes
 
 ## Key Concepts
 
 - **Action** (17 connections) — `src/gui/DebuggerKeys.hpp`
 - **Key** (14 connections) — `src/gui/DebuggerKeys.hpp`
+- **DebuggerKeys.hpp** (11 connections) — `src/gui/DebuggerKeys.hpp`
 - **Mods** (5 connections) — `src/gui/DebuggerKeys.hpp`
 - **actionFor()** (5 connections) — `src/gui/DebuggerKeys.hpp`
+- **Binding** (4 connections) — `src/gui/DebuggerKeys.hpp`
+- **bindings()** (3 connections) — `src/gui/DebuggerKeys.hpp`
 - **keysFor()** (2 connections) — `src/gui/DebuggerKeys.hpp`
+- **size_t** (1 connections)
 - **BackToPc** (1 connections) — `src/gui/DebuggerKeys.hpp`
 - **Caller** (1 connections) — `src/gui/DebuggerKeys.hpp`
 - **CursorDown** (1 connections) — `src/gui/DebuggerKeys.hpp`
@@ -23,18 +27,15 @@
 - **StepInto** (1 connections) — `src/gui/DebuggerKeys.hpp`
 - **StepOut** (1 connections) — `src/gui/DebuggerKeys.hpp`
 - **StepOver** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **Down** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **F5** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **F7** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **F8** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **G** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **Left** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- *... and 9 more nodes in this community*
+- **keys** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **what** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 678](Community_678.md) (1 shared connections)
+- [Community 165](Community_165.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
 
 ## Source Files
 
@@ -42,8 +43,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 38 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 48 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 361 connections · `src/core/Machine.hpp`
+> God node · 356 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -13,6 +13,7 @@
 
 ### defines
 - stateProbe `EXTRACTED`
+- fiber_ `EXTRACTED`
 - kParkedReason `EXTRACTED`
 - kSessionCfgSize `EXTRACTED`
 - kAcsiTargets `EXTRACTED`
@@ -31,7 +32,6 @@
 - midi `EXTRACTED`
 - cpu `EXTRACTED`
 - nf `EXTRACTED`
-- gemdos `EXTRACTED`
 - *…and 65 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
@@ -45,6 +45,7 @@
 - Machine::onHbl() `EXTRACTED`
 - .stateMatchesSession_() `EXTRACTED`
 - Machine::wireCrossbar() `EXTRACTED`
+- .stepInstruction() `EXTRACTED`
 - .saveState() `EXTRACTED`
 - .loadStateBody_() `EXTRACTED`
 - .loadState() `EXTRACTED`
@@ -54,8 +55,7 @@
 - .appendMediaState_() `EXTRACTED`
 - .scheduleFrameEvents() `EXTRACTED`
 - .runFrame() `EXTRACTED`
-- .retargetTimerB() `EXTRACTED`
-- *…and 165 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 164 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - loadContent() `INFERRED`
@@ -72,13 +72,13 @@
 - testStateLost() `INFERRED`
 - PsgAdcTap `EXTRACTED`
 - drawBeamInspector() `INFERRED`
-- stepTimes() `INFERRED`
 - adoptStateMachine() `INFERRED`
+- beginDraw() `INFERRED`
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
 - testDataCycleNested030() `INFERRED`
 - string `EXTRACTED`
-- *…and 68 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 64 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

@@ -1,6 +1,6 @@
 # Community 62
 
-> 41 nodes
+> 40 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **hostStat()** (14 connections) — `src/core/NfHostFs.win.hpp`
 - **openRelative()** (13 connections) — `src/core/NfHostFs.win.hpp`
 - **hostClose()** (11 connections) — `src/core/NfHostFs.win.hpp`
-- **hostStatAt()** (11 connections) — `src/core/NfHostFs.win.hpp`
 - **hostRenameAt()** (9 connections) — `src/core/NfHostFs.win.hpp`
 - **hostUnlinkAt()** (8 connections) — `src/core/NfHostFs.win.hpp`
 - **windowsEditable()** (8 connections) — `src/core/NfHostFs.win.hpp`
@@ -29,21 +28,22 @@
 - **hostRead()** (5 connections) — `src/core/NfHostFs.win.hpp`
 - **hostWriteAt()** (5 connections) — `src/core/NfHostFs.win.hpp`
 - **markForDeletion()** (5 connections) — `src/core/NfHostFs.win.hpp`
-- *... and 16 more nodes in this community*
+- **pathUtf16()** (5 connections) — `src/core/NfHostFs.win.hpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 113](Community_113.md) (14 shared connections)
-- [Community 497](Community_497.md) (10 shared connections)
+- [Community 113](Community_113.md) (13 shared connections)
+- [Community 497](Community_497.md) (12 shared connections)
 - [Community 761](Community_761.md) (7 shared connections)
-- [Community 201](Community_201.md) (7 shared connections)
+- [Community 201](Community_201.md) (6 shared connections)
 - [Community 634](Community_634.md) (2 shared connections)
-- [Community 363](Community_363.md) (2 shared connections)
+- [Community 875](Community_875.md) (1 shared connections)
 - [Community 164](Community_164.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 144 (85%)
-- INFERRED: 25 (15%)
+- EXTRACTED: 143 (88%)
+- INFERRED: 20 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

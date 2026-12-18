@@ -18,7 +18,6 @@
 - **Fdc::mediaSelfTest()** (9 connections) — `src/io/Fdc.cpp`
 - **.copyMedia()** (8 connections) — `src/io/Fdc.hpp`
 - **.persistDisk()** (8 connections) — `src/io/Fdc.hpp`
-- **.readLogicalSector()** (8 connections) — `src/io/Fdc.hpp`
 - **.refreshImageGeometry()** (8 connections) — `src/io/Fdc.hpp`
 - **.saveStt()** (8 connections) — `src/io/Fdc.hpp`
 - **.stxPersist()** (8 connections) — `src/io/Fdc.hpp`
@@ -29,33 +28,35 @@
 - **.restoreMedia()** (7 connections) — `src/io/Fdc.hpp`
 - **.transitionSetState()** (7 connections) — `src/io/Fdc.hpp`
 - **Fdc::msaSelfTest()** (7 connections) — `src/io/Fdc.cpp`
+- **decodeContainer()** (7 connections) — `src/io/Fdc.cpp`
 - *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (87 shared connections)
-- [Community 48](Community_48.md) (11 shared connections)
+- [Community 12](Community_12.md) (84 shared connections)
 - [Community 541](Community_541.md) (9 shared connections)
 - [Community 57](Community_57.md) (9 shared connections)
-- [Community 47](Community_47.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 76](Community_76.md) (7 shared connections)
 - [Community 292](Community_292.md) (4 shared connections)
-- [Community 505](Community_505.md) (3 shared connections)
-- [Community 171](Community_171.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
+- [Community 130](Community_130.md) (4 shared connections)
+- [Community 47](Community_47.md) (3 shared connections)
+- [Community 823](Community_823.md) (3 shared connections)
 - [Community 67](Community_67.md) (2 shared connections)
+- [Community 171](Community_171.md) (2 shared connections)
+- [Community 314](Community_314.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `src/core/Machine.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 180 (65%)
-- INFERRED: 97 (35%)
+- EXTRACTED: 175 (66%)
+- INFERRED: 92 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

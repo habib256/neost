@@ -1,64 +1,53 @@
 # Community 412
 
-> 34 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **testAndroidRoms()** (20 connections) — `tests/selftest_logic.cpp`
-- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
-- **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
-- **string** (10 connections)
-- **parseAndroidHw()** (7 connections) — `src/android/AndroidRoms.hpp`
-- **parseAndroidRomChoice()** (7 connections) — `src/android/AndroidRoms.hpp`
-- **AndroidMenu::refreshDrives()** (5 connections) — `src/android/AndroidMenu.cpp`
-- **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
-- **androidTrim()** (5 connections) — `src/android/AndroidRoms.hpp`
-- **androidCdExt()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidColorMonitor()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidHardDiskExt()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidRomIndex()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidTtRamBytes()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **formatAndroidHw()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **formatAndroidRomChoice()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidBlank()** (3 connections) — `src/android/AndroidRoms.hpp`
-- **androidIdIndex()** (3 connections) — `src/android/AndroidRoms.hpp`
-- **androidRomFirstOfFile()** (3 connections) — `src/android/AndroidRoms.hpp`
-- **size_t** (2 connections)
-- **2026-12-05 — Frontends du TT et du Falcon essayés pour de vrai** (2 connections) — `CHANGELOG.md`
-- **2026-12-05 — Obnoxious tranchée, remise fiea du 68030, Audio In au banc, TT-RAM partout** (2 connections) — `CHANGELOG.md`
-- **ROM et trace** (2 connections) — `docs/TT_BRINGUP.md`
-- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
-- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
-- *... and 9 more nodes in this community*
+- **Scu** (17 connections) — `src/io/Scu.hpp`
+- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
+- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
+- **.wrScu()** (4 connections) — `src/core/Bus.hpp`
+- **.rdScu()** (3 connections) — `src/core/Bus.hpp`
+- **.read8()** (3 connections) — `src/io/Scu.hpp`
+- **.write8()** (2 connections) — `src/io/Scu.hpp`
+- **tag** (1 connections) — `src/core/Bus.hpp`
+- **valid** (1 connections) — `src/core/Bus.hpp`
+- **value** (1 connections) — `src/core/Bus.hpp`
+- **gpr1** (1 connections) — `src/io/Scu.hpp`
+- **gpr2** (1 connections) — `src/io/Scu.hpp`
+- **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
+- **sysIntMask** (1 connections) — `src/io/Scu.hpp`
+- **sysIntState** (1 connections) — `src/io/Scu.hpp`
+- **vmeInterrupter** (1 connections) — `src/io/Scu.hpp`
+- **vmeIntMask** (1 connections) — `src/io/Scu.hpp`
+- **vmeIntState** (1 connections) — `src/io/Scu.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (16 shared connections)
-- [Community 36](Community_36.md) (6 shared connections)
-- [Community 51](Community_51.md) (5 shared connections)
-- [Community 92](Community_92.md) (3 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 97](Community_97.md) (1 shared connections)
-- [Community 162](Community_162.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 258](Community_258.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/TT_BRINGUP.md`
-- `src/android/AndroidMenu.cpp`
-- `src/android/AndroidRoms.hpp`
-- `src/core/MachineType.hpp`
-- `tests/selftest_logic.cpp`
+- `src/core/Bus.hpp`
+- `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 68 (71%)
-- INFERRED: 28 (29%)
+- EXTRACTED: 24 (62%)
+- INFERRED: 15 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

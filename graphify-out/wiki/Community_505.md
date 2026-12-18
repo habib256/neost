@@ -1,78 +1,65 @@
 # Community 505
 
-> 109 nodes
+> 44 nodes
 
 ## Key Concepts
 
 - **stContentRegion()** (28 connections) — `src/core/Framing.cpp`
-- **.hasNativeFrame()** (26 connections) — `src/core/Shifter.hpp`
-- **La carte, point par point** (25 connections) — `docs/LIBRETRO.md`
-- **.width()** (22 connections) — `src/core/Shifter.hpp`
-- **mixEmulatedFrame()** (21 connections) — `src/core/AudioMix.cpp`
-- **.height()** (20 connections) — `src/core/Shifter.hpp`
-- **drawBeamInspector()** (20 connections) — `src/gui/BeamInspector.cpp`
-- **.pixels()** (18 connections) — `src/core/Shifter.hpp`
-- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
-- **paintScreenPreview()** (17 connections) — `src/gui/PaintEditor.cpp`
+- **.hasNativeFrame()** (27 connections) — `src/core/Shifter.hpp`
 - **FramingLatch** (16 connections) — `src/core/Framing.hpp`
-- **Machine::finalizeFrame_()** (14 connections) — `src/core/Machine.cpp`
-- **beginDraw()** (14 connections) — `src/gui/AppLoop.cpp`
-- **.peek16()** (12 connections) — `src/core/Bus.hpp`
-- **frameRect()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (12 connections) — `docs/IMPLEMENTED.md`
-- **Règles de l'adaptateur** (12 connections) — `docs/LIBRETRO.md`
-- **paintLogState()** (11 connections) — `src/gui/PaintEditor.cpp`
-- **.desktopMouseMove()** (10 connections) — `src/core/Machine.hpp`
-- **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **Libretro — carte de la frontière** (10 connections) — `docs/LIBRETRO.md`
-- **.activeTop()** (9 connections) — `src/core/Shifter.hpp`
-- **applyPointer()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
-- *... and 84 more nodes in this community*
+- **drawStScreen()** (13 connections) — `src/gui/StScreenView.cpp`
+- **drawStKiosk()** (11 connections) — `src/gui/StScreenView.cpp`
+- **ContentRegion** (10 connections) — `src/core/Framing.hpp`
+- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
+- **.activeWidth()** (8 connections) — `src/core/Shifter.hpp`
+- **.activeHeight()** (7 connections) — `src/core/Shifter.hpp`
+- **displayScale()** (6 connections) — `src/core/Framing.cpp`
+- **fitScreen()** (6 connections) — `src/gui/StScreenView.cpp`
+- **.snapBordersOpen()** (5 connections) — `src/core/Shifter.hpp`
+- **.snapLiveTop()** (5 connections) — `src/core/Shifter.hpp`
+- **L'image : zoom adaptatif et shaders** (5 connections) — `docs/LIBRETRO.md`
+- **Zoom adaptatif : ce que libretro permet** (5 connections) — `docs/LIBRETRO.md`
+- **.updateOverscan()** (4 connections) — `src/core/Framing.hpp`
+- **.palTopBackgroundRows()** (4 connections) — `src/core/Shifter.hpp`
+- **.snapLiveHeight()** (4 connections) — `src/core/Shifter.hpp`
+- **.videlColumnUnits()** (4 connections) — `src/core/Shifter.hpp`
+- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
+- **GlScreen** (4 connections)
+- **.bordersOpen()** (3 connections) — `src/core/Shifter.hpp`
+- **.snapSideTrickLines()** (3 connections) — `src/core/Shifter.hpp`
+- **.videlRowUnits()** (3 connections) — `src/core/Shifter.hpp`
+- **.reset()** (3 connections) — `src/core/Framing.hpp`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 48](Community_48.md) (35 shared connections)
-- [Community 10](Community_10.md) (26 shared connections)
-- [Community 5](Community_5.md) (22 shared connections)
-- [Community 541](Community_541.md) (11 shared connections)
-- [Community 757](Community_757.md) (9 shared connections)
-- [Community 175](Community_175.md) (9 shared connections)
-- [Community 182](Community_182.md) (9 shared connections)
-- [Community 195](Community_195.md) (8 shared connections)
-- [Community 223](Community_223.md) (8 shared connections)
-- [Community 719](Community_719.md) (7 shared connections)
-- [Community 46](Community_46.md) (5 shared connections)
-- [Community 133](Community_133.md) (5 shared connections)
+- [Community 5](Community_5.md) (15 shared connections)
+- [Community 223](Community_223.md) (12 shared connections)
+- [Community 182](Community_182.md) (7 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 823](Community_823.md) (6 shared connections)
+- [Community 541](Community_541.md) (5 shared connections)
+- [Community 43](Community_43.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 803](Community_803.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
 - `docs/LIBRETRO.md`
-- `src/core/AudioMix.cpp`
-- `src/core/AudioMix.hpp`
-- `src/core/Bus.hpp`
 - `src/core/Framing.cpp`
 - `src/core/Framing.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/Pacing.hpp`
 - `src/core/Shifter.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/BeamInspector.cpp`
-- `src/gui/PaintEditor.cpp`
-- `src/headless/Observe.hpp`
-- `src/io/Dsp56001.hpp`
-- `src/io/StePads.hpp`
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 213 (47%)
-- INFERRED: 243 (53%)
+- EXTRACTED: 88 (56%)
+- INFERRED: 68 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

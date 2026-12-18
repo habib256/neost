@@ -1,10 +1,11 @@
 # Community 160
 
-> 39 nodes
+> 52 nodes
 
 ## Key Concepts
 
 - **JournalEntry** (15 connections) — `src/io/GemdosHd.hpp`
+- **FileHandle** (14 connections) — `src/io/GemdosHd.hpp`
 - **JournalInterval** (11 connections) — `src/io/GemdosHd.hpp`
 - **string** (11 connections)
 - **InternalDta** (10 connections) — `src/io/GemdosHd.hpp`
@@ -17,26 +18,24 @@
 - **pair** (2 connections)
 - **size_t** (2 connections)
 - **set** (2 connections)
+- **FILE** (2 connections)
 - **file_time_type** (1 connections)
 - **perms** (1 connections)
 - **driveNumber** (1 connections) — `src/io/GemdosHd.hpp`
 - **fsCurrPath** (1 connections) — `src/io/GemdosHd.hpp`
 - **hdEmuDir** (1 connections) — `src/io/GemdosHd.hpp`
 - **used** (1 connections) — `src/io/GemdosHd.hpp`
-- **addr** (1 connections) — `src/io/GemdosHd.hpp`
-- **atari** (1 connections) — `src/io/GemdosHd.hpp`
-- **centry** (1 connections) — `src/io/GemdosHd.hpp`
-- **dta_attrib** (1 connections) — `src/io/GemdosHd.hpp`
-- **found** (1 connections) — `src/io/GemdosHd.hpp`
-- **path** (1 connections) — `src/io/GemdosHd.hpp`
-- *... and 14 more nodes in this community*
+- **actualName** (1 connections) — `src/io/GemdosHd.hpp`
+- **aliasOf** (1 connections) — `src/io/GemdosHd.hpp`
+- **basepage** (1 connections) — `src/io/GemdosHd.hpp`
+- **datime** (1 connections) — `src/io/GemdosHd.hpp`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 17](Community_17.md) (13 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
+- [Community 17](Community_17.md) (15 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
 - [Community 48](Community_48.md) (1 shared connections)
-- [Community 726](Community_726.md) (1 shared connections)
 - [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
@@ -45,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 58 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 72 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

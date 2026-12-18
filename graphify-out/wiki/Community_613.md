@@ -1,28 +1,40 @@
 # Community 613
 
-> 6 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **CustomR** (6 connections) — `src/io/Ikbd.hpp`
-- **CR_AS_COLOR** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_AS_MONO** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_NONE** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_TRANSB2** (1 connections) — `src/io/Ikbd.hpp`
+- **List** (13 connections) — `src/core/WatchList.hpp`
+- **Item** (10 connections) — `src/core/WatchList.hpp`
+- **.items()** (5 connections) — `src/core/WatchList.hpp`
+- **.changed()** (4 connections) — `src/core/WatchList.hpp`
+- **.remove()** (4 connections) — `src/core/WatchList.hpp`
+- **size_t** (2 connections)
+- **vector** (2 connections)
+- **.toConfig()** (1 connections) — `src/core/WatchList.hpp`
+- **optional** (1 connections)
+- **string** (1 connections)
+- **atStop** (1 connections) — `src/core/WatchList.hpp`
+- **beforeStop** (1 connections) — `src/core/WatchList.hpp`
+- **expr** (1 connections) — `src/core/WatchList.hpp`
+- **format** (1 connections) — `src/core/WatchList.hpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 275](Community_275.md) (6 shared connections)
+- [Community 186](Community_186.md) (4 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `src/core/WatchList.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (81%)
+- INFERRED: 6 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

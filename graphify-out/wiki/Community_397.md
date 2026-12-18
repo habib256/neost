@@ -1,52 +1,48 @@
 # Community 397
 
-> 21 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **.fsglmul()** (12 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **Scope** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **Precision** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **singleOverflow()** (10 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **.fsgldiv()** (8 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.signExp()** (7 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **.isFinite()** (6 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **.setPrecision()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.serialize()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.setLimitsExponent()** (3 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.serialize()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.Scope()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.operator=()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **restoreFlags** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **savedFlags** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **savedLimits** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **savedMode** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **savedPrecision** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **DOUBLE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **EXTENDED** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **SINGLE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **HeatMapHarness.cpp** (57 connections) — `src/gui/HeatMapHarness.cpp`
+- **GLFWwindow** (7 connections)
+- **optCode()** (4 connections) — `src/gui/HeatMapHarness.cpp`
+- **KeyChar** (3 connections) — `src/gui/HeatMapHarness.cpp`
+- **clipGet()** (2 connections) — `src/gui/HeatMapHarness.cpp`
+- **clipSet()** (2 connections) — `src/gui/HeatMapHarness.cpp`
+- **dropChar()** (2 connections) — `src/gui/HeatMapHarness.cpp`
+- **dropCursorEnter()** (2 connections) — `src/gui/HeatMapHarness.cpp`
+- **dropCursorPos()** (2 connections) — `src/gui/HeatMapHarness.cpp`
+- **dropFocus()** (2 connections) — `src/gui/HeatMapHarness.cpp`
+- **dropKey()** (2 connections) — `src/gui/HeatMapHarness.cpp`
+- **dropMouseButton()** (2 connections) — `src/gui/HeatMapHarness.cpp`
+- **dropScroll()** (2 connections) — `src/gui/HeatMapHarness.cpp`
+- **ImGuiContext** (2 connections)
+- **simulatedKeyName()** (1 connections) — `src/gui/HeatMapHarness.cpp`
+- **Options** (1 connections)
+- **ch** (1 connections) — `src/gui/HeatMapHarness.cpp`
+- **key** (1 connections) — `src/gui/HeatMapHarness.cpp`
+- **Step** (1 connections) — `src/gui/HeatMapHarness.cpp`
 
 ## Relationships
 
-- [Community 549](Community_549.md) (15 shared connections)
-- [Community 63](Community_63.md) (10 shared connections)
-- [Community 98](Community_98.md) (6 shared connections)
-- [Community 169](Community_169.md) (5 shared connections)
-- [Community 202](Community_202.md) (3 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 2](Community_2.md) (1 shared connections)
+- [Community 216](Community_216.md) (25 shared connections)
+- [Community 757](Community_757.md) (10 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
+- [Community 797](Community_797.md) (1 shared connections)
+- [Community 575](Community_575.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.cpp`
-- `extern/moira/Moira/FPU/FPU.h`
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/FPU/MFloat80.h`
+- `src/gui/HeatMapHarness.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (66%)
-- INFERRED: 22 (34%)
+- EXTRACTED: 71 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

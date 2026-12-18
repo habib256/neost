@@ -1,6 +1,6 @@
 # Community 232
 
-> 54 nodes
+> 60 nodes
 
 ## Key Concepts
 
@@ -29,30 +29,32 @@
 - **LLE_HLE.md** (8 connections) — `docs/LLE_HLE.md`
 - **MFP_IACK_MEASUREMENT.md** (8 connections) — `docs/MFP_IACK_MEASUREMENT.md`
 - **CPU_SWAP_GATE.md** (7 connections) — `docs/CPU_SWAP_GATE.md`
-- *... and 29 more nodes in this community*
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 594](Community_594.md) (6 shared connections)
 - [Community 283](Community_283.md) (5 shared connections)
-- [Community 557](Community_557.md) (4 shared connections)
-- [Community 788](Community_788.md) (2 shared connections)
-- [Community 406](Community_406.md) (2 shared connections)
+- [Community 691](Community_691.md) (4 shared connections)
+- [Community 557](Community_557.md) (3 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
 - [Community 226](Community_226.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 400](Community_400.md) (1 shared connections)
 - [Community 502](Community_502.md) (1 shared connections)
-- [Community 830](Community_830.md) (1 shared connections)
 - [Community 567](Community_567.md) (1 shared connections)
 - [Community 120](Community_120.md) (1 shared connections)
+- [Community 788](Community_788.md) (1 shared connections)
 
 ## Source Files
 
+- `AGENTS.md`
 - `CHANGELOG.md`
 - `CLAUDE.md`
 - `DEV.md`
 - `README.md`
 - `TODO.md`
+- `docs/AUDIT_E_078.md`
 - `docs/CASE_STUDIES.md`
 - `docs/CLOSURE_CHANTIER.md`
 - `docs/CPU_SWAP_GATE.md`
@@ -66,12 +68,10 @@
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/HATARI_MAPPING.md`
 - `docs/HATARI_MEGASTE_AUDIT.md`
-- `docs/HW_VALIDATION.md`
-- `docs/HYPOTHESES_ST.md`
 
 ## Audit Trail
 
-- EXTRACTED: 291 (100%)
+- EXTRACTED: 297 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

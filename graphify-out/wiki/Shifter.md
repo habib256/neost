@@ -1,6 +1,6 @@
 # Shifter
 
-> God node · 327 connections · `src/core/Shifter.hpp`
+> God node · 330 connections · `src/core/Shifter.hpp`
 
 **Community:** [Community 5](Community_5.md)
 
@@ -18,6 +18,14 @@
 - beamClock_ `EXTRACTED`
 - Mode `EXTRACTED`
 - hblShorten_ `EXTRACTED`
+- nativeVidelLeft_ `EXTRACTED`
+- nativeVidelRight_ `EXTRACTED`
+- curH_ `EXTRACTED`
+- curW_ `EXTRACTED`
+- curAH_ `EXTRACTED`
+- activeX_ `EXTRACTED`
+- activeY_ `EXTRACTED`
+- frameMode_ `EXTRACTED`
 - frameStartRes_ `EXTRACTED`
 - frameSync_ `EXTRACTED`
 - nativeFrame_ `EXTRACTED`
@@ -25,22 +33,14 @@
 - kFalconMaxWidth `EXTRACTED`
 - kFalconMaxHeight `EXTRACTED`
 - videoBase `EXTRACTED`
-- palette `EXTRACTED`
-- sync `EXTRACTED`
-- hwScrollCount `EXTRACTED`
-- hwScrollPrefetch `EXTRACTED`
-- lineWidth `EXTRACTED`
-- hwScrollReg8264_ `EXTRACTED`
-- steBorderFlag_ `EXTRACTED`
-- newSteBorderFlag_ `EXTRACTED`
 - *…and 75 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### inherits
 - GlueView `EXTRACTED`
 
 ### method
-- Shifter::glueSelfTest() `EXTRACTED`
 - .geometry() `EXTRACTED`
+- Shifter::glueSelfTest() `EXTRACTED`
 - .hasNativeFrame() `EXTRACTED`
 - .width() `EXTRACTED`
 - Shifter::renderGlueFrame() `EXTRACTED`
@@ -59,7 +59,7 @@
 - Shifter::writeVideoCounterByte() `EXTRACTED`
 - Shifter::beginFrame() `EXTRACTED`
 - .resizeFor() `EXTRACTED`
-- *…and 172 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 174 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - appInit() `INFERRED`
@@ -79,10 +79,10 @@
 - In `EXTRACTED`
 - .retargetTimerB() `INFERRED`
 - .mmioWrite8() `INFERRED`
+- beginDraw() `INFERRED`
 - Machine::finalizeFrame_() `INFERRED`
 - loadAdoptingWakeState() `INFERRED`
-- Machine::onTimerB() `INFERRED`
-- *…and 15 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 16 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 
