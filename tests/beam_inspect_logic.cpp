@@ -110,7 +110,9 @@ void testObservation(MachineType type, uint32_t ram, const char* rom, int frames
     if (!std::filesystem::exists(rom)) { check(false, "ROM EmuTOS absente"); return; }
     auto a = std::make_unique<Machine>(ram, CpuCore::Moira, type);
     auto b = std::make_unique<Machine>(ram, CpuCore::Moira, type);
-    for (Machine* m : {a.get(), b.get()}) { m->bus.loadTos(rom); m->reset(); }
+    // Horloges de date figées : la RTC et l'UltraSatan liraient sinon l'heure de l'hôte à la
+    // construction de chaque machine ; une seconde entre les deux donnait 2 FAIL (2026-12-19).
+    for (Machine* m : {a.get(), b.get()}) { m->freezeHostClocks(); m->bus.loadTos(rom); m->reset(); }
     neost::VideoWriteLog log;
     b->shifter.setWriteLog(&log);
     std::size_t writes = 0, romWrites = 0, linesRead = 0;
