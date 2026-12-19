@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **stx_raw_track_wrap_logic.cpp** (26 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **stx_raw_track_wrap_logic.cpp** (27 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **Scenario** (11 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **testStxRawTrackWrap()** (8 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **writeImage()** (8 connections) — `tests/stx_raw_track_wrap_logic.cpp`
@@ -33,10 +33,11 @@
 
 ## Relationships
 
-- [Community 405](Community_405.md) (10 shared connections)
+- [Community 405](Community_405.md) (7 shared connections)
 - [Community 321](Community_321.md) (3 shared connections)
+- [Community 770](Community_770.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 592](Community_592.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 67 (99%)
+- EXTRACTED: 68 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

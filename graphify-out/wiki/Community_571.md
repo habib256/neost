@@ -1,33 +1,37 @@
 # Community 571
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
-- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
-- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
-- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
-- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
-- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
+- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
+- **hog_prg()** (8 connections) — `tools/check_hog_park.py`
+- **main()** (7 connections) — `tools/check_hog_park.py`
+- **run()** (5 connections) — `tools/check_hog_park.py`
+- **hashes()** (2 connections) — `tools/check_hog_park.py`
+- **Path** (2 connections)
+- **mvb()** (1 connections) — `tools/check_hog_park.py`
+- **mvl()** (1 connections) — `tools/check_hog_park.py`
+- **mvw()** (1 connections) — `tools/check_hog_park.py`
+- **check()** (1 connections) — `tools/check_hog_park.py`
+- **CompletedProcess** (1 connections)
+- **PRG superviseur : blit HOG xcount×ycount mots, puis compteur en $600.** (1 connections) — `tools/check_hog_park.py`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 3](Community_3.md) (5 shared connections)
+- [Community 696](Community_696.md) (2 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/archive_total_logic.cpp`
+- `tools/check_hog_park.py`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 25 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

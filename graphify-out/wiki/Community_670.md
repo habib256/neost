@@ -6,7 +6,7 @@
 
 - **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
 - **main()** (15 connections) — `tools/run_falcon_sound.py`
-- **wave** (8 connections)
+- **wave** (6 connections)
 - **lod()** (5 connections) — `tools/run_falcon_dsp.py`
 - **write_audio_in()** (5 connections) — `tools/run_falcon_sound.py`
 - **judge_adc()** (4 connections) — `tools/run_falcon_sound.py`
@@ -23,14 +23,11 @@
 
 - [Community 139](Community_139.md) (10 shared connections)
 - [Community 117](Community_117.md) (6 shared connections)
+- [Community 9](Community_9.md) (5 shared connections)
 - [Community 696](Community_696.md) (4 shared connections)
 - [Community 3](Community_3.md) (4 shared connections)
 - [Community 23](Community_23.md) (3 shared connections)
-- [Community 52](Community_52.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 193](Community_193.md) (2 shared connections)
 - [Community 49](Community_49.md) (2 shared connections)
-- [Community 154](Community_154.md) (1 shared connections)
 - [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
@@ -40,7 +37,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 57 (100%)
+- EXTRACTED: 55 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

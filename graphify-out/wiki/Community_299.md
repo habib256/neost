@@ -1,47 +1,53 @@
 # Community 299
 
-> 25 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **Registers** (25 connections) — `src/io/Nova.hpp`
-- **array** (1 connections)
-- **attr** (1 connections) — `src/io/Nova.hpp`
-- **attrData** (1 connections) — `src/io/Nova.hpp`
-- **attrIndex** (1 connections) — `src/io/Nova.hpp`
-- **crtc** (1 connections) — `src/io/Nova.hpp`
-- **crtcIndex** (1 connections) — `src/io/Nova.hpp`
-- **dacCommand** (1 connections) — `src/io/Nova.hpp`
-- **dacMaskReads** (1 connections) — `src/io/Nova.hpp`
-- **dacRead** (1 connections) — `src/io/Nova.hpp`
-- **dacReading** (1 connections) — `src/io/Nova.hpp`
-- **dacWrite** (1 connections) — `src/io/Nova.hpp`
-- **feature** (1 connections) — `src/io/Nova.hpp`
-- **gdc** (1 connections) — `src/io/Nova.hpp`
-- **gdcIndex** (1 connections) — `src/io/Nova.hpp`
-- **key** (1 connections) — `src/io/Nova.hpp`
-- **latches** (1 connections) — `src/io/Nova.hpp`
-- **misc** (1 connections) — `src/io/Nova.hpp`
-- **modeControl** (1 connections) — `src/io/Nova.hpp`
-- **palette** (1 connections) — `src/io/Nova.hpp`
-- **pelMask** (1 connections) — `src/io/Nova.hpp`
-- **segment** (1 connections) — `src/io/Nova.hpp`
-- **seq** (1 connections) — `src/io/Nova.hpp`
-- **seqIndex** (1 connections) — `src/io/Nova.hpp`
-- **subsystem** (1 connections) — `src/io/Nova.hpp`
+- **History** (24 connections) — `src/core/PaintModel.hpp`
+- **testHistoryBound()** (10 connections) — `tests/paint_model_logic.cpp`
+- **PixelBlock** (9 connections) — `src/core/PaintModel.hpp`
+- **.empty()** (7 connections) — `src/core/PaintModel.hpp`
+- **size_t** (6 connections)
+- **.canUndo()** (4 connections) — `src/core/PaintModel.hpp`
+- **.clear()** (4 connections) — `src/core/PaintModel.hpp`
+- **.undoCount()** (4 connections) — `src/core/PaintModel.hpp`
+- **.canRedo()** (3 connections) — `src/core/PaintModel.hpp`
+- **.edits()** (3 connections) — `src/core/PaintModel.hpp`
+- **.empty()** (3 connections) — `src/core/PaintModel.hpp`
+- **vector** (3 connections)
+- **.redoCount()** (2 connections) — `src/core/PaintModel.hpp`
+- **History::trim()** (2 connections) — `src/core/PaintModel.cpp`
+- **.trim()** (1 connections) — `src/core/PaintModel.hpp`
+- **.History()** (1 connections) — `src/core/PaintModel.hpp`
+- **deque** (1 connections)
+- **done_** (1 connections) — `src/core/PaintModel.hpp`
+- **maxEdits_** (1 connections) — `src/core/PaintModel.hpp`
+- **maxStrokes_** (1 connections) — `src/core/PaintModel.hpp`
+- **undone_** (1 connections) — `src/core/PaintModel.hpp`
+- **height** (1 connections) — `src/core/PaintModel.hpp`
+- **pixels** (1 connections) — `src/core/PaintModel.hpp`
+- **width** (1 connections) — `src/core/PaintModel.hpp`
 
 ## Relationships
 
-- [Community 81](Community_81.md) (1 shared connections)
+- [Community 435](Community_435.md) (11 shared connections)
+- [Community 334](Community_334.md) (5 shared connections)
+- [Community 819](Community_819.md) (4 shared connections)
+- [Community 485](Community_485.md) (4 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Nova.hpp`
+- `src/core/PaintModel.cpp`
+- `src/core/PaintModel.hpp`
+- `tests/paint_model_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 49 (80%)
+- INFERRED: 12 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

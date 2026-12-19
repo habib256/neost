@@ -1,31 +1,27 @@
 # Community 726
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **PixelFeed** (6 connections) — `src/core/Shifter.hpp`
-- **array** (4 connections)
-- **.frameStartPaletteView()** (3 connections) — `src/core/Shifter.hpp`
-- **bytes** (1 connections) — `src/core/Shifter.hpp`
-- **count** (1 connections) — `src/core/Shifter.hpp`
-- **off** (1 connections) — `src/core/Shifter.hpp`
-- **on** (1 connections) — `src/core/Shifter.hpp`
+- **Slice** (5 connections) — `tests/blitter_share_gap_logic.cpp`
+- **accesses** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **last** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **start** (1 connections) — `tests/blitter_share_gap_logic.cpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (3 shared connections)
-- [Community 719](Community_719.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 419](Community_419.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `tests/blitter_share_gap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

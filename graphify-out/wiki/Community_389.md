@@ -1,50 +1,46 @@
 # Community 389
 
-> 24 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
-- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
-- **Blitter** (2 connections)
-- **Bus** (2 connections)
-- **Cpu68k** (2 connections)
-- **Scheduler** (2 connections)
-- **Mfp** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **SampleRing** (17 connections) — `src/audio/SampleRing.hpp`
+- **.render()** (7 connections) — `src/audio/Audio.hpp`
+- **StereoClock** (6 connections) — `src/audio/SampleRing.hpp`
+- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
+- **.pullAdaptiveStereo()** (4 connections) — `src/audio/SampleRing.hpp`
+- **.pull()** (3 connections) — `src/audio/SampleRing.hpp`
+- **.push()** (3 connections) — `src/audio/SampleRing.hpp`
+- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
+- **atomic** (1 connections)
+- **vector** (1 connections)
+- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
+- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
+- **r_** (1 connections) — `src/audio/SampleRing.hpp`
+- **gain** (1 connections) — `src/audio/SampleRing.hpp`
+- **phase** (1 connections) — `src/audio/SampleRing.hpp`
+- **speed** (1 connections) — `src/audio/SampleRing.hpp`
+- **w_** (1 connections) — `src/audio/SampleRing.hpp`
 
 ## Relationships
 
-- [Community 605](Community_605.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 294](Community_294.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 94](Community_94.md) (4 shared connections)
+- [Community 193](Community_193.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_rmw_logic.cpp`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (71%)
+- INFERRED: 10 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

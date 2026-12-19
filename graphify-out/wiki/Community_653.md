@@ -1,36 +1,27 @@
 # Community 653
 
-> 12 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **case_ikbd_real_mouse()** (8 connections) — `tools/run_libretro.py`
-- **case_ikbd_state_modes()** (7 connections) — `tools/run_libretro.py`
-- **put_ikbd_rom()** (7 connections) — `tools/run_libretro.py`
-- **ikbd_rom()** (6 connections) — `tools/run_libretro.py`
-- **case_ikbd_netplay()** (5 connections) — `tools/run_libretro.py`
-- **moved()** (1 connections) — `tools/run_libretro.py`
-- **white()** (1 connections) — `tools/run_libretro.py`
-- **follow()** (1 connections) — `tools/run_libretro.py`
-- **Pose la ROM dans system/neost du bac à sable (créé par sandbox).** (1 connections) — `tools/run_libretro.py`
-- **Vrai 6301 : la souris relative déplace le pointeur GEM (image changée), rejouée…** (1 connections) — `tools/run_libretro.py`
-- **États et changement de mode : l'état du vrai 6301 est dans l'état sauvegardé…** (1 connections) — `tools/run_libretro.py`
-- **Netplay : l'hôte joue avec le vrai 6301 ; l'invité, réglé en simulé mais avec…** (1 connections) — `tools/run_libretro.py`
+- **SysExJob** (7 connections) — `src/audio/MidiOutHost.cpp`
+- **HMIDIOUT** (1 connections)
+- **MIDIHDR** (1 connections)
+- **buf** (1 connections) — `src/audio/MidiOutHost.cpp`
+- **h** (1 connections) — `src/audio/MidiOutHost.cpp`
+- **hdr** (1 connections) — `src/audio/MidiOutHost.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (9 shared connections)
-- [Community 120](Community_120.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/audio/MidiOutHost.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

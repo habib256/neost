@@ -1,57 +1,41 @@
 # Community 477
 
-> 26 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **PerfWindow** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_load_game()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **PerfCounters** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
-- **retro_unload_game()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **reset** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **Principe** (4 connections) — `docs/LIBRETRO.md`
-- **audioRateOption()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **.add()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_cheat_reset()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_load_game_special()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **setInputDescriptors()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **count** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **.mean()** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **.peak()** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **data** (1 connections) — `src/libretro/libretro.h`
-- **meta** (1 connections) — `src/libretro/libretro.h`
-- **path** (1 connections) — `src/libretro/libretro.h`
-- **size** (1 connections) — `src/libretro/libretro.h`
-- **displayed** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **hidden** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **restore** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **save** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **next** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **samples** (1 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 1 more nodes in this community*
+- **Pending** (12 connections) — `src/gui/TosInstall.cpp`
+- **RomInstall** (8 connections) — `src/core/FirmwareCatalog.hpp`
+- **string** (2 connections)
+- **vector** (1 connections)
+- **copy** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **ok** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **target** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **why** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **error** (1 connections) — `src/gui/TosInstall.cpp`
+- **from** (1 connections) — `src/gui/TosInstall.cpp`
+- **machines** (1 connections) — `src/gui/TosInstall.cpp`
+- **open** (1 connections) — `src/gui/TosInstall.cpp`
+- **plan** (1 connections) — `src/gui/TosInstall.cpp`
+- **rom** (1 connections) — `src/gui/TosInstall.cpp`
 
 ## Relationships
 
-- [Community 76](Community_76.md) (10 shared connections)
-- [Community 207](Community_207.md) (5 shared connections)
-- [Community 823](Community_823.md) (3 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 360](Community_360.md) (1 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 555](Community_555.md) (2 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/LIBRETRO.md`
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
+- `src/core/FirmwareCatalog.hpp`
+- `src/gui/TosInstall.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (90%)
-- INFERRED: 5 (10%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

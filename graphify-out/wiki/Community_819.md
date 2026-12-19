@@ -22,10 +22,11 @@
 ## Relationships
 
 - [Community 485](Community_485.md) (8 shared connections)
-- [Community 435](Community_435.md) (8 shared connections)
-- [Community 334](Community_334.md) (5 shared connections)
+- [Community 435](Community_435.md) (7 shared connections)
+- [Community 299](Community_299.md) (4 shared connections)
+- [Community 334](Community_334.md) (2 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
-- [Community 686](Community_686.md) (1 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
 - [Community 182](Community_182.md) (1 shared connections)
 - [Community 573](Community_573.md) (1 shared connections)
 - [Community 538](Community_538.md) (1 shared connections)

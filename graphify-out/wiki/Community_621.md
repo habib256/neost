@@ -1,40 +1,32 @@
 # Community 621
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **FloppyCatalog.cpp** (13 connections) — `src/io/FloppyCatalog.cpp`
-- **pickAutoStartProgram()** (7 connections) — `src/io/FloppyCatalog.cpp`
-- **readFloppyCatalog()** (6 connections) — `src/io/FloppyCatalog.cpp`
-- **upper()** (6 connections) — `src/io/FloppyCatalog.cpp`
-- **string** (5 connections)
-- **etherNecDriverOnFloppy()** (4 connections) — `src/io/FloppyCatalog.cpp`
-- **isProgram()** (4 connections) — `src/io/FloppyCatalog.cpp`
-- **isUtility()** (4 connections) — `src/io/FloppyCatalog.cpp`
-- **parseEntry()** (3 connections) — `src/io/FloppyCatalog.cpp`
-- **le16()** (2 connections) — `src/io/FloppyCatalog.cpp`
-- **SectorReader** (2 connections) — `src/io/FloppyCatalog.hpp`
-- **bitset** (1 connections)
+- **WrittenTrack.cpp** (7 connections) — `src/io/WrittenTrack.cpp`
+- **decode()** (6 connections) — `src/io/WrittenTrack.cpp`
+- **parseReadback()** (5 connections) — `src/io/WrittenTrack.cpp`
+- **readback()** (5 connections) — `src/io/WrittenTrack.cpp`
+- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
+- **vector** (4 connections)
+- **Sector** (4 connections)
+- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
 
 ## Relationships
 
-- [Community 580](Community_580.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 723](Community_723.md) (1 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
+- [Community 561](Community_561.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FloppyCatalog.cpp`
-- `src/io/FloppyCatalog.hpp`
+- `src/io/WrittenTrack.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

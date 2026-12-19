@@ -1,9 +1,10 @@
 # Community 828
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
+- **stx_sector_rewrite_logic.cpp** (17 connections) — `tests/stx_sector_rewrite_logic.cpp`
 - **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
 - **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
 - **crc16()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
@@ -13,9 +14,11 @@
 
 ## Relationships
 
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
-- [Community 72](Community_72.md) (1 shared connections)
+- [Community 405](Community_405.md) (7 shared connections)
+- [Community 738](Community_738.md) (4 shared connections)
+- [Community 72](Community_72.md) (2 shared connections)
+- [Community 770](Community_770.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
@@ -23,7 +26,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 24 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

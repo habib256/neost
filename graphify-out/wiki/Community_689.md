@@ -1,31 +1,28 @@
 # Community 689
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **midi_irq_timing_logic.cpp** (7 connections) — `tests/midi_irq_timing_logic.cpp`
-- **Checks** (4 connections) — `tests/midi_irq_timing_logic.cpp`
-- **testMidiIrqTiming()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
-- **main()** (2 connections) — `tests/midi_irq_timing_logic.cpp`
-- **.equal()** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **count** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **failures** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **Lines** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **.count()** (2 connections) — `tests/gemdos_content_logic.cpp`
+- **.Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **.~Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **all** (1 connections) — `tests/gemdos_content_logic.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 724](Community_724.md) (1 shared connections)
+- [Community 430](Community_430.md) (2 shared connections)
+- [Community 770](Community_770.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/midi_irq_timing_logic.cpp`
+- `tests/gemdos_content_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,36 +4,33 @@
 
 ## Key Concepts
 
-- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **Key** (15 connections) — `src/gui/DebuggerKeys.hpp`
+- **A** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Down** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **F5** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **F7** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **F8** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **G** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Left** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **PageDown** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **PageUp** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Right** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Space** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Tab** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Up** (1 connections) — `src/gui/DebuggerKeys.hpp`
 
 ## Relationships
 
-- [Community 85](Community_85.md) (5 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 419](Community_419.md) (2 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 333](Community_333.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_tx_clock_logic.cpp`
+- `src/gui/DebuggerKeys.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (88%)
-- INFERRED: 3 (12%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

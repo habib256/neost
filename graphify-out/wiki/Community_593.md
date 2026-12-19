@@ -1,36 +1,35 @@
 # Community 593
 
-> 11 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **FirstResetRig** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **testSccFirstErrorReset()** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.FirstResetRig()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **main()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **Scc** (1 connections)
-- **channel** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **scc** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **drawTosInstall()** (6 connections) — `src/gui/TosInstall.cpp`
+- **installDroppedTos()** (5 connections) — `src/gui/TosInstall.cpp`
+- **userRomsDir()** (5 connections) — `src/gui/TosInstall.cpp`
+- **userRomsDirPath()** (5 connections) — `src/gui/TosInstall.cpp`
+- **string** (4 connections)
+- **App** (4 connections)
+- **modelLabel()** (3 connections) — `src/gui/TosInstall.cpp`
+- **ConfigUi** (1 connections)
 
 ## Relationships
 
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 85](Community_85.md) (3 shared connections)
-- [Community 419](Community_419.md) (2 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 693](Community_693.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 477](Community_477.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_first_error_reset_logic.cpp`
+- `src/gui/TosInstall.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (84%)
-- INFERRED: 4 (16%)
+- EXTRACTED: 18 (82%)
+- INFERRED: 4 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

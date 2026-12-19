@@ -1,28 +1,25 @@
 # Community 702
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **DacSample** (5 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::pendingDac()** (4 connections) — `src/core/Crossbar.cpp`
-- **vector** (1 connections)
-- **date** (1 connections) — `src/core/Crossbar.hpp`
-- **left** (1 connections) — `src/core/Crossbar.hpp`
-- **right** (1 connections) — `src/core/Crossbar.hpp`
+- **Result** (4 connections) — `src/gui/FileDialog.hpp`
+- **Cancelled** (1 connections) — `src/gui/FileDialog.hpp`
+- **Selected** (1 connections) — `src/gui/FileDialog.hpp`
+- **Unavailable** (1 connections) — `src/gui/FileDialog.hpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (3 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
+- `src/gui/FileDialog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

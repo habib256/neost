@@ -1,35 +1,28 @@
 # Community 672
 
-> 10 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **fpu_decimal_oracle.cpp** (14 connections) — `tests/fpu_decimal_oracle.cpp`
-- **check()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **main()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **packedOutput()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **raw()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **oracleStatus()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
-- **packedInput()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
-- **flags()** (4 connections) — `tests/fpu_decimal_oracle.cpp`
-- **random64()** (2 connections) — `tests/fpu_decimal_oracle.cpp`
-- **softfloat** (1 connections)
+- **keysFor()** (6 connections) — `src/libretro/InputMap.cpp`
+- **addDirectionKeys()** (4 connections) — `src/libretro/InputMap.cpp`
+- **keysBefore()** (4 connections) — `src/libretro/InputMap.cpp`
+- **array** (4 connections)
+- **saveState()** (3 connections) — `src/libretro/InputMap.cpp`
+- **put32()** (2 connections) — `src/libretro/InputMap.cpp`
 
 ## Relationships
 
-- [Community 15](Community_15.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 222](Community_222.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 294](Community_294.md) (5 shared connections)
+- [Community 425](Community_425.md) (4 shared connections)
 
 ## Source Files
 
-- `tests/fpu_decimal_oracle.cpp`
+- `src/libretro/InputMap.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

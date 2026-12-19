@@ -1,32 +1,29 @@
 # Community 728
 
-> 9 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **RegionSpan** (10 connections) — `src/core/HeatMapView.hpp`
-- **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **base2** (1 connections) — `src/core/HeatMapView.hpp`
-- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **data** (1 connections) — `src/core/HeatMapView.hpp`
-- **dataBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **half** (1 connections) — `src/core/HeatMapView.hpp`
-- **window** (1 connections) — `src/core/HeatMapView.hpp`
+- **testFalconIde()** (7 connections) — `tests/falcon_ide_logic.cpp`
+- **uniqueTag()** (3 connections) — `tests/falcon_ide_logic.cpp`
+- **pattern()** (2 connections) — `tests/falcon_ide_logic.cpp`
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 416](Community_416.md) (1 shared connections)
+- [Community 770](Community_770.md) (3 shared connections)
+- [Community 419](Community_419.md) (2 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `tests/falcon_ide_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (80%)
+- INFERRED: 2 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

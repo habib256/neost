@@ -1,30 +1,26 @@
 # Community 739
 
-> 8 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **FloatFlags** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **ALL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **DIV_BY_ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **INEXACT** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **OVFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **SIG_NAN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **UNFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **dma_sequence()** (5 connections) — `tools/make_tt_timing_probe.py`
+- **ack()** (2 connections) — `tools/make_tt_timing_probe.py`
+- **wait_bit()** (2 connections) — `tools/make_tt_timing_probe.py`
+- **dma_regs()** (1 connections) — `tools/make_tt_timing_probe.py`
 
 ## Relationships
 
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 549](Community_549.md) (1 shared connections)
+- [Community 204](Community_204.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnv.h`
+- `tools/make_tt_timing_probe.py`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

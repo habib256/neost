@@ -1,22 +1,15 @@
 # Community 94
 
-> 119 nodes
+> 83 nodes
 
 ## Key Concepts
 
 - **Audio** (62 connections) — `src/audio/Audio.hpp`
-- **.produceFrame()** (26 connections) — `src/audio/Audio.hpp`
-- **SampleRing** (17 connections) — `src/audio/SampleRing.hpp`
-- **AudioPacer** (15 connections) — `src/core/Pacing.hpp`
 - **FalconAudio** (14 connections) — `src/core/AudioMix.hpp`
 - **.start()** (8 connections) — `src/audio/Audio.hpp`
 - **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
-- **.render()** (7 connections) — `src/audio/Audio.hpp`
-- **7. 📦 Livraison et interface** (7 connections) — `TODO.md`
-- **StereoClock** (6 connections) — `src/audio/SampleRing.hpp`
+- **FrameMixBuffers** (7 connections) — `src/core/AudioMix.hpp`
 - **.setLatencyMs()** (5 connections) — `src/audio/Audio.hpp`
-- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
-- **Mode kiosk — invariants d'implémentation (`gui/AppInit.cpp`, `gui/AppLoop.cpp`, `gui/KioskMenu.cpp`)** (5 connections) — `DEV.md`
 - **2. Installation** (5 connections) — `packaging/raspberry/README.md`
 - **Audio::Audio()** (4 connections) — `src/audio/Audio.cpp`
 - **.effectiveLatencyMs()** (4 connections) — `src/audio/Audio.hpp`
@@ -24,46 +17,49 @@
 - **.setFalconSource()** (4 connections) — `src/audio/Audio.hpp`
 - **.setGm()** (4 connections) — `src/audio/Audio.hpp`
 - **.setMt32()** (4 connections) — `src/audio/Audio.hpp`
-- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pullAdaptiveStereo()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.nominalSamplesForFrame()** (4 connections) — `src/core/Pacing.hpp`
 - **function** (4 connections)
 - **GmSynth** (3 connections) — `src/audio/Audio.hpp`
-- *... and 94 more nodes in this community*
+- **Mt32Synth** (3 connections) — `src/audio/Audio.hpp`
+- **.setTap()** (3 connections) — `src/audio/Audio.hpp`
+- **Borne Raspberry Pi : démarrage direct + latence audio réglable (2026-08-02)** (3 connections) — `CHANGELOG.md`
+- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
+- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
+- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
+- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
+- **Crossbar** (2 connections) — `src/core/AudioMix.hpp`
+- **DmaSound** (2 connections) — `src/audio/Audio.hpp`
+- **YM2149** (2 connections) — `src/audio/Audio.hpp`
+- *... and 58 more nodes in this community*
 
 ## Relationships
 
-- [Community 575](Community_575.md) (14 shared connections)
-- [Community 757](Community_757.md) (13 shared connections)
-- [Community 592](Community_592.md) (8 shared connections)
-- [Community 42](Community_42.md) (8 shared connections)
-- [Community 645](Community_645.md) (6 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
+- [Community 359](Community_359.md) (9 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 541](Community_541.md) (8 shared connections)
+- [Community 42](Community_42.md) (5 shared connections)
+- [Community 389](Community_389.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 645](Community_645.md) (2 shared connections)
+- [Community 193](Community_193.md) (2 shared connections)
+- [Community 225](Community_225.md) (2 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `DEV.md`
-- `TODO.md`
 - `packaging/raspberry/README.md`
 - `src/audio/Audio.cpp`
 - `src/audio/Audio.hpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/Mt32Synth.hpp`
 - `src/audio/SampleRing.hpp`
 - `src/core/AudioMix.hpp`
 - `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 156 (71%)
-- INFERRED: 65 (29%)
+- EXTRACTED: 118 (84%)
+- INFERRED: 23 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

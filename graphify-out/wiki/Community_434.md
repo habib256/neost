@@ -1,64 +1,68 @@
 # Community 434
 
-> 29 nodes
+> 56 nodes
 
 ## Key Concepts
 
-- **Frontend & outillage** (41 connections) — `docs/IMPLEMENTED.md`
+- **Frontend & outillage** (42 connections) — `docs/IMPLEMENTED.md`
 - **** (28 connections) — `src/io/JoystickInput.hpp`
+- **MediaScan.cpp** (20 connections) — `src/io/MediaScan.cpp`
+- **breaklist_logic.cpp** (19 connections) — `tests/breaklist_logic.cpp`
 - **** (15 connections) — `src/io/StJoyBits.hpp`
+- **testList()** (12 connections) — `tests/breaklist_logic.cpp`
+- **areSiblingImages()** (10 connections) — `src/io/MediaScan.cpp`
+- **string** (9 connections)
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
+- **runUntilStop()** (8 connections) — `tests/breaklist_logic.cpp`
+- **testBeamRun()** (8 connections) — `tests/breaklist_logic.cpp`
 - **compose()** (7 connections) — `src/io/JoystickInput.hpp`
+- **sameGameOtherDisk()** (7 connections) — `src/io/MediaScan.cpp`
+- **testBreakList()** (7 connections) — `tests/breaklist_logic.cpp`
+- **gameDisks()** (6 connections) — `src/io/MediaScan.cpp`
+- **groupLibraryDisks()** (6 connections) — `src/io/MediaScan.cpp`
 - **resolveAssign()** (5 connections) — `src/io/JoystickInput.hpp`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **lowerOf()** (5 connections) — `src/io/MediaScan.cpp`
+- **boot()** (5 connections) — `tests/breaklist_logic.cpp`
+- **check()** (5 connections) — `tests/breaklist_logic.cpp`
+- **2026-11-25 — Libretro : le cœur `neost_libretro`** (5 connections) — `CHANGELOG.md`
+- **.setWatchpoint()** (4 connections) — `src/core/Cpu68k.hpp`
 - **composeAux()** (4 connections) — `src/io/JoystickInput.hpp`
 - **debug()** (4 connections) — `src/io/JoystickInput.hpp`
-- **readStick()** (4 connections) — `src/io/JoystickInput.hpp`
-- **readStickRaw()** (4 connections) — `src/io/JoystickInput.hpp`
-- **Dongles joystick au bon port ; tir au clavier sur Alt droit (2026-11-13)** (4 connections) — `CHANGELOG.md`
-- **.bordersOpen()** (3 connections) — `src/core/Shifter.hpp`
-- **readAux()** (3 connections) — `src/io/JoystickInput.hpp`
-- **Le zoom auto cadrait Enchanted Land sur 416 px de large pour une image de 320 (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **.beamPosition()** (2 connections) — `src/core/Machine.hpp`
-- **.paletteChangedMidLine()** (2 connections) — `src/core/Shifter.hpp`
-- **kbdBit()** (2 connections) — `src/io/JoystickInput.hpp`
-- **analogDirections()** (2 connections) — `src/io/StJoyBits.hpp`
-- **GLFWwindow** (2 connections)
-- **AUX_RETURN** (1 connections) — `src/io/JoystickInput.hpp`
-- **AUX_SPACE** (1 connections) — `src/io/JoystickInput.hpp`
-- **ROLE_AUTO** (1 connections) — `src/io/JoystickInput.hpp`
-- **ROLE_OFF** (1 connections) — `src/io/JoystickInput.hpp`
-- **ROLE_PORT0** (1 connections) — `src/io/JoystickInput.hpp`
-- **ROLE_PORT1** (1 connections) — `src/io/JoystickInput.hpp`
-- **DOWN** (1 connections) — `src/io/StJoyBits.hpp`
-- *... and 4 more nodes in this community*
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (8 shared connections)
+- [Community 757](Community_757.md) (20 shared connections)
+- [Community 405](Community_405.md) (9 shared connections)
 - [Community 68](Community_68.md) (5 shared connections)
-- [Community 98](Community_98.md) (4 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
+- [Community 207](Community_207.md) (5 shared connections)
+- [Community 592](Community_592.md) (5 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 770](Community_770.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 228](Community_228.md) (3 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
+- [Community 182](Community_182.md) (3 shared connections)
 - [Community 541](Community_541.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 5](Community_5.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 140](Community_140.md) (2 shared connections)
-- [Community 645](Community_645.md) (2 shared connections)
-- [Community 287](Community_287.md) (2 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/IMPLEMENTED.md`
+- `src/android/AndroidMenu.cpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/Machine.hpp`
 - `src/core/Shifter.hpp`
 - `src/io/JoystickInput.hpp`
+- `src/io/MediaScan.cpp`
 - `src/io/StJoyBits.hpp`
+- `tests/breaklist_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (53%)
-- INFERRED: 49 (47%)
+- EXTRACTED: 140 (66%)
+- INFERRED: 72 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

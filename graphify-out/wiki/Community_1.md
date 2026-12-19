@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **App** (423 connections) — `src/gui/App.hpp`
+- **App** (424 connections) — `src/gui/App.hpp`
 - **Audio** (2 connections) — `src/gui/App.hpp`
 - **DriveSound** (2 connections) — `src/gui/App.hpp`
 - **GLFWwindow** (2 connections) — `src/gui/App.hpp`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 575](Community_575.md) (24 shared connections)
+- [Community 541](Community_541.md) (19 shared connections)
 - [Community 757](Community_757.md) (18 shared connections)
+- [Community 359](Community_359.md) (14 shared connections)
 - [Community 613](Community_613.md) (11 shared connections)
 - [Community 462](Community_462.md) (9 shared connections)
-- [Community 541](Community_541.md) (6 shared connections)
-- [Community 167](Community_167.md) (5 shared connections)
-- [Community 369](Community_369.md) (4 shared connections)
-- [Community 223](Community_223.md) (4 shared connections)
+- [Community 69](Community_69.md) (7 shared connections)
+- [Community 369](Community_369.md) (6 shared connections)
 - [Community 392](Community_392.md) (3 shared connections)
-- [Community 100](Community_100.md) (3 shared connections)
+- [Community 167](Community_167.md) (3 shared connections)
+- [Community 823](Community_823.md) (2 shared connections)
+- [Community 43](Community_43.md) (2 shared connections)
 - [Community 437](Community_437.md) (2 shared connections)
-- [Community 820](Community_820.md) (2 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,7 @@
 ## Audit Trail
 
 - EXTRACTED: 418 (95%)
-- INFERRED: 22 (5%)
+- INFERRED: 23 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

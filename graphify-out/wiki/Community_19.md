@@ -1,6 +1,6 @@
 # Community 19
 
-> 64 nodes
+> 68 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **.run()** (22 connections) — `tools/libretro_frontend.py`
 - **sandbox()** (22 connections) — `tools/run_libretro.py`
 - **case_ikbd_real_keyboard()** (17 connections) — `tools/run_libretro.py`
-- **steem()** (15 connections) — `tools/run_steem.py`
 - **case_gemdos_second_instance()** (14 connections) — `tools/run_libretro.py`
 - **.close()** (13 connections) — `tools/libretro_frontend.py`
 - **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
@@ -28,34 +27,34 @@
 - **case_state_other_tos()** (9 connections) — `tools/run_libretro.py`
 - **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
 - **sysvars()** (7 connections) — `tools/run_libretro.py`
+- **case_video_formats()** (7 connections) — `tools/run_libretro.py`
 - **free_program()** (7 connections) — `tools/run_libretro.py`
-- *... and 39 more nodes in this community*
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (24 shared connections)
-- [Community 52](Community_52.md) (15 shared connections)
-- [Community 120](Community_120.md) (9 shared connections)
-- [Community 32](Community_32.md) (8 shared connections)
-- [Community 39](Community_39.md) (8 shared connections)
-- [Community 80](Community_80.md) (7 shared connections)
-- [Community 252](Community_252.md) (7 shared connections)
+- [Community 646](Community_646.md) (36 shared connections)
+- [Community 9](Community_9.md) (17 shared connections)
+- [Community 80](Community_80.md) (8 shared connections)
+- [Community 252](Community_252.md) (8 shared connections)
+- [Community 181](Community_181.md) (6 shared connections)
 - [Community 350](Community_350.md) (6 shared connections)
-- [Community 9](Community_9.md) (5 shared connections)
+- [Community 52](Community_52.md) (5 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
 - [Community 104](Community_104.md) (4 shared connections)
+- [Community 867](Community_867.md) (3 shared connections)
 - [Community 452](Community_452.md) (2 shared connections)
-- [Community 842](Community_842.md) (2 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
 
 ## Source Files
 
 - `tools/libretro_corpus.py`
 - `tools/libretro_frontend.py`
 - `tools/run_libretro.py`
-- `tools/run_steem.py`
 
 ## Audit Trail
 
-- EXTRACTED: 175 (66%)
+- EXTRACTED: 174 (66%)
 - INFERRED: 89 (34%)
 - AMBIGUOUS: 0 (0%)
 

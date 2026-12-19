@@ -1,42 +1,34 @@
 # Community 576
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
-- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
-- **L()** (3 connections) — `src/libretro/PlayerOptions.hpp`
-- **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- **french()** (2 connections) — `src/libretro/PlayerOptions.cpp`
-- **applyStereoSeparation()** (1 connections) — `src/libretro/PlayerOptions.cpp`
-- **setFrench()** (1 connections) — `src/libretro/PlayerOptions.cpp`
-- **string** (1 connections)
-- **string** (1 connections)
-- **OptionGetter** (1 connections)
-- **OptionGetter** (1 connections) — `src/libretro/PlayerOptions.hpp`
+- **Action** (12 connections) — `src/io/FalconIde.hpp`
+- **BlockIn** (1 connections) — `src/io/FalconIde.hpp`
+- **BlockOut** (1 connections) — `src/io/FalconIde.hpp`
+- **BlockWritten** (1 connections) — `src/io/FalconIde.hpp`
+- **Complete** (1 connections) — `src/io/FalconIde.hpp`
+- **None** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketChunk** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketDone** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketExec** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketReady** (1 connections) — `src/io/FalconIde.hpp`
+- **ResetDone** (1 connections) — `src/io/FalconIde.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 368](Community_368.md) (2 shared connections)
-- [Community 329](Community_329.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 760](Community_760.md) (1 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/PlayerOptions.cpp`
-- `src/libretro/PlayerOptions.hpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

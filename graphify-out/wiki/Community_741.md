@@ -1,25 +1,24 @@
 # Community 741
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Base** (5 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **E** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **TEN** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **TWO** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **dataCallback()** (3 connections) — `src/audio/Audio.cpp`
+- **ma_device** (1 connections)
+- **ma_uint32** (1 connections)
 
 ## Relationships
 
-- [Community 202](Community_202.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- `src/audio/Audio.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

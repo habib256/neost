@@ -1,28 +1,23 @@
 # Community 768
 
-> 7 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Comparaison des cœurs libretro** (7 connections) — `docs/LIBRETRO.md`
-- **Bureau sur Mega STE, TT et Falcon** (1 connections) — `docs/LIBRETRO.md`
-- **Configuration matérielle par liste** (1 connections) — `docs/LIBRETRO.md`
-- **Mesure sur Atari ST** (1 connections) — `docs/LIBRETRO.md`
-- **Récupération après arrêt du CPU** (1 connections) — `docs/LIBRETRO.md`
-- **Réglages de la souris relative** (1 connections) — `docs/LIBRETRO.md`
-- **État de réveil vidéo ST** (1 connections) — `docs/LIBRETRO.md`
+- **elf/build.sh** (1 connections) — `tests/elf/build.sh`
+- **build.sh script** (1 connections) — `tests/elf/build.sh`
 
 ## Relationships
 
-- [Community 230](Community_230.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `docs/LIBRETRO.md`
+- `tests/elf/build.sh`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,50 +1,50 @@
 # Community 165
 
-> 78 nodes
+> 56 nodes
 
 ## Key Concepts
 
 - **BeamInspect.cpp** (22 connections) — `src/core/BeamInspect.cpp`
-- **PixelMap** (20 connections) — `src/core/BeamInspect.hpp`
 - **BeamPosition** (20 connections) — `src/core/BeamPos.hpp`
 - **runToward()** (13 connections) — `src/core/BeamInspect.cpp`
-- **LineState** (11 connections) — `src/core/BeamInspect.hpp`
+- **BeamPos.hpp** (10 connections) — `src/core/BeamPos.hpp`
 - **VideoWrite** (9 connections) — `src/core/VideoWriteLog.hpp`
+- **BeamZone** (7 connections) — `src/core/BeamPos.hpp`
 - **Why** (7 connections) — `src/core/BeamInspect.hpp`
-- **Borders** (6 connections) — `src/core/BeamInspect.hpp`
 - **Target** (6 connections)
 - **RunStop** (5 connections) — `src/core/BeamInspect.hpp`
-- **addressAt()** (5 connections) — `src/core/BeamInspect.cpp`
 - **writesInLine()** (5 connections) — `src/core/BeamInspect.cpp`
-- **bordersOf()** (4 connections) — `src/core/BeamInspect.cpp`
 - **nextLine()** (4 connections) — `src/core/BeamInspect.cpp`
 - **nextVbl()** (4 connections) — `src/core/BeamInspect.cpp`
 - **paletteAtLineStart()** (4 connections) — `src/core/BeamInspect.cpp`
 - **reached()** (4 connections) — `src/core/BeamInspect.cpp`
-- **fineScroll()** (3 connections) — `src/core/BeamInspect.cpp`
 - **nextFrame()** (3 connections) — `src/core/BeamInspect.cpp`
 - **sortedByCycle()** (3 connections) — `src/core/BeamInspect.cpp`
 - **targetAhead()** (3 connections) — `src/core/BeamInspect.cpp`
+- **beamZone()** (3 connections) — `src/core/BeamPos.hpp`
 - **vector** (3 connections)
-- **beamToPixel()** (2 connections) — `src/core/BeamInspect.cpp`
-- **pixelToBeam()** (2 connections) — `src/core/BeamInspect.cpp`
 - **registerName()** (2 connections) — `src/core/BeamInspect.cpp`
-- *... and 53 more nodes in this community*
+- **runStopName()** (2 connections) — `src/core/BeamInspect.cpp`
+- **beamZoneName()** (2 connections) — `src/core/BeamPos.hpp`
+- **composeInProgress()** (1 connections) — `src/core/BeamPos.hpp`
+- **array** (1 connections)
+- **pair** (1 connections)
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (7 shared connections)
-- [Community 546](Community_546.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 436](Community_436.md) (2 shared connections)
-- [Community 287](Community_287.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
+- [Community 405](Community_405.md) (9 shared connections)
+- [Community 546](Community_546.md) (6 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
 - [Community 47](Community_47.md) (1 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
-- [Community 179](Community_179.md) (1 shared connections)
+- [Community 545](Community_545.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 - [Community 186](Community_186.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
+- [Community 333](Community_333.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 118 (94%)
-- INFERRED: 7 (6%)
+- EXTRACTED: 94 (93%)
+- INFERRED: 7 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

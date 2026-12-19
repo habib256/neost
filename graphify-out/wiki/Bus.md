@@ -1,6 +1,6 @@
 # Bus
 
-> God node · 342 connections · `src/core/Bus.hpp`
+> God node · 344 connections · `src/core/Bus.hpp`
 
 **Community:** [Community 14](Community_14.md)
 
@@ -10,8 +10,8 @@
 - Bus.hpp `EXTRACTED`
 - MmioSlot `EXTRACTED`
 - IoBlock `EXTRACTED`
-- HeatPause `EXTRACTED`
 - MmioRange `EXTRACTED`
+- HeatPause `EXTRACTED`
 - HeatHostScope `EXTRACTED`
 
 ### defines
@@ -46,8 +46,8 @@
 - .read16() `EXTRACTED`
 - .peekMapped8() `EXTRACTED`
 - .read8Slow() `EXTRACTED`
-- .normalizeAddress() `EXTRACTED`
 - .videl() `EXTRACTED`
+- .normalizeAddress() `EXTRACTED`
 - .mmuTranslate() `EXTRACTED`
 - .wide32() `EXTRACTED`
 - .busFault() `EXTRACTED`
@@ -58,7 +58,7 @@
 - .busFaultN() `EXTRACTED`
 - .mmioWrite8() `EXTRACTED`
 - .ttRtc() `EXTRACTED`
-- *…and 192 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 194 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - main() `EXTRACTED`
@@ -67,11 +67,10 @@
 - .reset() `INFERRED`
 - testTosImageLoad() `INFERRED`
 - .hardReset() `INFERRED`
-- StePads `EXTRACTED`
 - TtRtc `EXTRACTED`
 - .reconfigure() `INFERRED`
-- FalconNvram `EXTRACTED`
 - TtScsi `EXTRACTED`
+- FalconNvram `EXTRACTED`
 - drawStatusBar() `INFERRED`
 - testMmuMapping() `INFERRED`
 - .stateMatchesSession_() `INFERRED`
@@ -81,6 +80,7 @@
 - FalconCpu `EXTRACTED`
 - namedRanges() `INFERRED`
 - CartDevice `EXTRACTED`
+- machineSummary() `INFERRED`
 - *…and 30 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---

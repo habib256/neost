@@ -1,6 +1,6 @@
 # Community 62
 
-> 40 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **hostStat()** (14 connections) — `src/core/NfHostFs.win.hpp`
 - **openRelative()** (13 connections) — `src/core/NfHostFs.win.hpp`
 - **hostClose()** (11 connections) — `src/core/NfHostFs.win.hpp`
+- **hostStatAt()** (11 connections) — `src/core/NfHostFs.win.hpp`
 - **hostRenameAt()** (9 connections) — `src/core/NfHostFs.win.hpp`
 - **hostUnlinkAt()** (8 connections) — `src/core/NfHostFs.win.hpp`
 - **windowsEditable()** (8 connections) — `src/core/NfHostFs.win.hpp`
@@ -28,21 +29,20 @@
 - **hostRead()** (5 connections) — `src/core/NfHostFs.win.hpp`
 - **hostWriteAt()** (5 connections) — `src/core/NfHostFs.win.hpp`
 - **markForDeletion()** (5 connections) — `src/core/NfHostFs.win.hpp`
-- **pathUtf16()** (5 connections) — `src/core/NfHostFs.win.hpp`
-- *... and 15 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 497](Community_497.md) (13 shared connections)
-- [Community 470](Community_470.md) (12 shared connections)
+- [Community 497](Community_497.md) (14 shared connections)
+- [Community 470](Community_470.md) (10 shared connections)
 - [Community 655](Community_655.md) (7 shared connections)
-- [Community 201](Community_201.md) (6 shared connections)
+- [Community 201](Community_201.md) (7 shared connections)
 - [Community 634](Community_634.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 363](Community_363.md) (2 shared connections)
 - [Community 164](Community_164.md) (1 shared connections)
 - [Community 44](Community_44.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
-- [Community 233](Community_233.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 - [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
@@ -51,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 143 (88%)
-- INFERRED: 20 (12%)
+- EXTRACTED: 144 (85%)
+- INFERRED: 25 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

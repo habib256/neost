@@ -4,49 +4,57 @@
 
 ## Key Concepts
 
-- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
-- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
-- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
-- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
-- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
-- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
-- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
-- **program()** (3 connections) — `tests/heatmap_logic.cpp`
-- **vector** (3 connections)
-- **R** (3 connections) — `tests/heatmap_logic.cpp`
-- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
-- **size_t** (2 connections)
-- **unique_ptr** (2 connections)
-- **HeatMap** (2 connections)
-- **Kind** (2 connections)
-- **Machine** (2 connections)
-- **.Asm()** (1 connections) — `tests/heatmap_logic.cpp`
-- **.here()** (1 connections) — `tests/heatmap_logic.cpp`
-- **b** (1 connections) — `tests/heatmap_logic.cpp`
-- **base** (1 connections) — `tests/heatmap_logic.cpp`
-- **bytes** (1 connections) — `tests/heatmap_logic.cpp`
-- **end** (1 connections) — `tests/heatmap_logic.cpp`
-- **fault** (1 connections) — `tests/heatmap_logic.cpp`
+- **SizeT** (19 connections) — `extern/lzma/7zTypes.h`
+- **Lzma2Dec.c** (14 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Dec_DecodeToDic()** (13 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Decode()** (10 connections) — `extern/lzma/Lzma2Dec.c`
+- **Byte** (9 connections)
+- **Lzma2Dec_AllocateProbs()** (8 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Dec_DecodeToBuf()** (8 connections) — `extern/lzma/Lzma2Dec.c`
+- **CLzma2Dec** (7 connections)
+- **Lzma2Dec_Allocate()** (6 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Dec_Parse()** (6 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Dec_Init()** (5 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Dec_UpdateState()** (5 connections) — `extern/lzma/Lzma2Dec.c`
+- **LzmaDec_UpdateWithUncompressed()** (5 connections) — `extern/lzma/Lzma2Dec.c`
+- **LzmaDec.h** (5 connections) — `extern/lzma/LzmaDec.h`
+- **Lzma2Dec.h** (5 connections) — `extern/lzma/Lzma2Dec.h`
+- **Delta.c** (5 connections) — `extern/lzma/Delta.c`
+- **Delta_Decode()** (3 connections) — `extern/lzma/Delta.c`
+- **Delta_Encode()** (3 connections) — `extern/lzma/Delta.c`
+- **Lzma2Dec_GetOldProps()** (3 connections) — `extern/lzma/Lzma2Dec.c`
+- **Byte** (3 connections)
+- **Delta.h** (3 connections) — `extern/lzma/Delta.h`
+- **ELzmaFinishMode** (3 connections)
+- **ELzmaStatus** (3 connections)
+- **Delta_Init()** (2 connections) — `extern/lzma/Delta.c`
+- **typedef()** (2 connections) — `extern/lzma/Lzma2Dec.h`
 - *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (9 shared connections)
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 121](Community_121.md) (4 shared connections)
-- [Community 526](Community_526.md) (1 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 74](Community_74.md) (13 shared connections)
+- [Community 164](Community_164.md) (9 shared connections)
+- [Community 136](Community_136.md) (9 shared connections)
+- [Community 101](Community_101.md) (4 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 305](Community_305.md) (1 shared connections)
+- [Community 123](Community_123.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/heatmap_logic.cpp`
+- `extern/lzma/7zTypes.h`
+- `extern/lzma/Delta.c`
+- `extern/lzma/Delta.h`
+- `extern/lzma/Lzma2Dec.c`
+- `extern/lzma/Lzma2Dec.h`
+- `extern/lzma/LzmaDec.h`
 
 ## Audit Trail
 
-- EXTRACTED: 50 (94%)
-- INFERRED: 3 (6%)
+- EXTRACTED: 92 (93%)
+- INFERRED: 7 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

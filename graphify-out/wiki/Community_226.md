@@ -1,54 +1,68 @@
 # Community 226
 
-> 29 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **Moteur et musique** (7 connections) — `neostmegademo/VERSION-10MIN.md`
-- **outreach.md** (6 connections) — `docs/outreach.md`
-- **NeoST Megademo** (6 connections) — `neostmegademo/VERSION-10MIN.md`
-- **NeoST Megademo — Inside the Atari** (5 connections) — `neostmegademo/PLAN.md`
-- **neostmegademo/README.md** (5 connections) — `neostmegademo/README.md`
-- **NeoST Megademo — bilan des demandes** (4 connections) — `neostmegademo/BILAN.md`
-- **BILAN.md** (3 connections) — `neostmegademo/BILAN.md`
-- **PLAN.md** (3 connections) — `neostmegademo/PLAN.md`
-- **NeoST Megademo** (3 connections) — `neostmegademo/README.md`
-- **VERSION-10MIN.md** (3 connections) — `neostmegademo/VERSION-10MIN.md`
-- **Choix conservés** (1 connections) — `neostmegademo/BILAN.md`
-- **Limites** (1 connections) — `neostmegademo/BILAN.md`
-- **Version dix minutes** (1 connections) — `neostmegademo/BILAN.md`
-- **Histoire et montage** (1 connections) — `neostmegademo/PLAN.md`
-- **Ordre de reprise et critères de sortie** (1 connections) — `neostmegademo/PLAN.md`
-- **Priorité 1 — Une carte mère crédible** (1 connections) — `neostmegademo/PLAN.md`
-- **Priorité 2 — Animaux en véritable 3D animée** (1 connections) — `neostmegademo/PLAN.md`
-- **Build from this directory** (1 connections) — `neostmegademo/README.md`
-- **Source map** (1 connections) — `neostmegademo/README.md`
-- **Animaux** (1 connections) — `neostmegademo/VERSION-10MIN.md`
-- **Caldeira** (1 connections) — `neostmegademo/VERSION-10MIN.md`
-- **Construction et vérification** (1 connections) — `neostmegademo/VERSION-10MIN.md`
-- **Corniche et fontes** (1 connections) — `neostmegademo/VERSION-10MIN.md`
-- **Fluidité** (1 connections) — `neostmegademo/VERSION-10MIN.md`
-- **Hommages** (1 connections) — `neostmegademo/VERSION-10MIN.md`
-- *... and 4 more nodes in this community*
+- **testAcsiPartitions()** (14 connections) — `tests/acsi_partitions_logic.cpp`
+- **.feedByte()** (13 connections) — `src/io/Acsi.hpp`
+- **testAcsiCapacityLimit()** (13 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **.unmountTarget()** (12 connections) — `src/io/Acsi.hpp`
+- **.mount()** (11 connections) — `src/io/Acsi.hpp`
+- **.selectTarget()** (10 connections) — `src/io/Acsi.hpp`
+- **testAcsiLargeBounds()** (10 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **testAcsiTransfer()** (10 connections) — `tests/acsi_transfer_logic.cpp`
+- **Chasse aux bugs multi-agents : 9 défauts trouvés et corrigés, dont un hors bornes qui ne visait que Windows (2026-09-01)** (10 connections) — `CHANGELOG.md`
+- **.replaceImage()** (9 connections) — `src/io/Acsi.hpp`
+- **.status()** (9 connections) — `src/io/Acsi.hpp`
+- **.attachUltraSatan()** (7 connections) — `src/io/Acsi.hpp`
+- **.readBuffer()** (7 connections) — `src/io/Acsi.hpp`
+- **Ncr5380::data()** (7 connections) — `src/io/Ncr5380.cpp`
+- **send()** (6 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **sense()** (6 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **command()** (5 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **.emulateCommand()** (3 connections) — `src/io/Acsi.hpp`
+- **.executeUltraSatan()** (3 connections) — `src/io/Acsi.hpp`
+- **.setScsiBus()** (3 connections) — `src/io/Acsi.hpp`
+- **string** (3 connections)
+- **16. Extensions NeoST sans équivalent Hatari** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.usatanApply()** (2 connections) — `src/gui/App.hpp`
+- **.Ncr5380()** (2 connections) — `src/io/Ncr5380.hpp`
+- **main()** (2 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 232](Community_232.md) (2 shared connections)
-- [Community 110](Community_110.md) (1 shared connections)
-- [Community 642](Community_642.md) (1 shared connections)
+- [Community 103](Community_103.md) (26 shared connections)
+- [Community 548](Community_548.md) (13 shared connections)
+- [Community 770](Community_770.md) (10 shared connections)
+- [Community 314](Community_314.md) (6 shared connections)
+- [Community 359](Community_359.md) (4 shared connections)
+- [Community 64](Community_64.md) (4 shared connections)
+- [Community 592](Community_592.md) (4 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 29](Community_29.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 53](Community_53.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/outreach.md`
-- `neostmegademo/BILAN.md`
-- `neostmegademo/PLAN.md`
-- `neostmegademo/README.md`
-- `neostmegademo/VERSION-10MIN.md`
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/gui/App.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/Ncr5380.cpp`
+- `src/io/Ncr5380.hpp`
+- `tests/acsi_capacity_limit_logic.cpp`
+- `tests/acsi_large_bounds_logic.cpp`
+- `tests/acsi_partitions_logic.cpp`
+- `tests/acsi_transfer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 52 (38%)
+- INFERRED: 86 (62%)
 - AMBIGUOUS: 0 (0%)
 
 ---

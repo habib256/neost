@@ -1,56 +1,42 @@
 # Community 382
 
-> 24 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
-- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
-- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
-- **L'image : zoom adaptatif et shaders** (5 connections) — `docs/LIBRETRO.md`
-- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
-- **string** (1 connections)
-- **barrel** (1 connections) — `src/gui/CrtParams.h`
-- **brightness** (1 connections) — `src/gui/CrtParams.h`
-- **centerLighting** (1 connections) — `src/gui/CrtParams.h`
-- **contrast** (1 connections) — `src/gui/CrtParams.h`
-- **hue** (1 connections) — `src/gui/CrtParams.h`
-- **luminanceGain** (1 connections) — `src/gui/CrtParams.h`
-- **persistence** (1 connections) — `src/gui/CrtParams.h`
-- **phosphorGamma** (1 connections) — `src/gui/CrtParams.h`
-- **saturation** (1 connections) — `src/gui/CrtParams.h`
-- **scanlines** (1 connections) — `src/gui/CrtParams.h`
-- **Aperture** (1 connections) — `src/gui/CrtParams.h`
-- **Dot** (1 connections) — `src/gui/CrtParams.h`
-- **Off** (1 connections) — `src/gui/CrtParams.h`
-- **Triad** (1 connections) — `src/gui/CrtParams.h`
-- **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
-- **sharpness** (1 connections) — `src/gui/CrtParams.h`
-- **Le reste du métier, à hauteur de POM2** (1 connections) — `docs/LIBRETRO.md`
-- **Shaders : ce qu'un shader slang peut savoir** (1 connections) — `docs/LIBRETRO.md`
+- **M68kException** (21 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **ADDRESS_ERROR** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **BKPT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **BUS_ERROR** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **CHK** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **DIVIDE_BY_ZERO** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **FORMAT_ERROR** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **FPU_ARITHMETIC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **FPU_UNIMPLEMENTED** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **ILLEGAL** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **IRQ_SPURIOUS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **IRQ_UNINITIALIZED** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **LINEA** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **LINEF** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **PRIVILEGE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **RESET** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **TRACE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **TRAP** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **TRAPV** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 
 ## Relationships
 
-- [Community 43](Community_43.md) (3 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 125](Community_125.md) (2 shared connections)
+- [Community 203](Community_203.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/LIBRETRO.md`
-- `src/gui/CrtEffectStack.h`
-- `src/gui/CrtParams.h`
-- `src/gui/CrtUi.cpp`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (91%)
-- INFERRED: 3 (9%)
+- EXTRACTED: 20 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,20 +1,17 @@
 # Community 171
 
-> 34 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **fdc_mount_guard_logic.cpp** (34 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **Disquette (FDC WD1772 + DMA)** (23 connections) — `docs/IMPLEMENTED.md`
+- **fdc_mount_guard_logic.cpp** (35 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **Checks** (13 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stxOverlayStateCases()** (12 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **testFdcMountGuards()** (11 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **writeFile()** (11 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **path** (11 connections)
-- **.readLogicalSector()** (9 connections) — `src/io/Fdc.hpp`
 - **sameFileCases()** (9 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **sttCases()** (9 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
 - **refusedSwapCases()** (8 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **acsiStateCases()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **dimCases()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
@@ -22,42 +19,41 @@
 - **readFile()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stImage()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stxReadOnlyCase()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **DiskImageCodec.hpp** (6 connections) — `src/io/DiskImageCodec.hpp`
 - **TempDir** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stxImage()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.overlayBytes()** (4 connections) — `src/io/StxImage.hpp`
 - **bareMachine()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **vector** (4 connections)
-- **2026-11-25 — Écritures des disquettes protégées dans l'état** (4 connections) — `CHANGELOG.md`
-- **.setDmaFixture()** (3 connections) — `src/io/Fdc.hpp`
-- *... and 9 more nodes in this community*
+- **noDiskCases()** (3 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.~TempDir()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **path** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.TempDir()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (14 shared connections)
-- [Community 51](Community_51.md) (9 shared connections)
-- [Community 12](Community_12.md) (5 shared connections)
+- [Community 405](Community_405.md) (12 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
 - [Community 419](Community_419.md) (4 shared connections)
-- [Community 592](Community_592.md) (4 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 579](Community_579.md) (3 shared connections)
-- [Community 207](Community_207.md) (2 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 583](Community_583.md) (1 shared connections)
+- [Community 770](Community_770.md) (4 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
+- [Community 302](Community_302.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
-- `src/io/Fdc.hpp`
-- `src/io/StxImage.hpp`
+- `src/io/DiskImageCodec.hpp`
 - `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 113 (75%)
-- INFERRED: 37 (25%)
+- EXTRACTED: 110 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,26 +1,24 @@
 # Community 750
 
-> 5 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Dest** (6 connections) — `src/core/Crossbar.hpp`
-- **Dac** (1 connections) — `src/core/Crossbar.hpp`
-- **DmaRecord** (1 connections) — `src/core/Crossbar.hpp`
-- **DspRecv** (1 connections) — `src/core/Crossbar.hpp`
-- **ExtOut** (1 connections) — `src/core/Crossbar.hpp`
+- **retro_memory_map** (3 connections) — `src/libretro/libretro.h`
+- **descriptors** (1 connections) — `src/libretro/libretro.h`
+- **num_descriptors** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

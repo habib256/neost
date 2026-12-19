@@ -1,54 +1,63 @@
 # Community 120
 
-> 40 nodes
+> 48 nodes
 
 ## Key Concepts
 
-- **joy_core()** (14 connections) — `tools/run_libretro.py`
-- **press()** (14 connections) — `tools/run_libretro.py`
-- **case_ikbd_real_joystick()** (12 connections) — `tools/run_libretro.py`
-- **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
-- **case_input_devices()** (7 connections) — `tools/run_libretro.py`
-- **case_input_keys()** (7 connections) — `tools/run_libretro.py`
-- **joy_log()** (7 connections) — `tools/run_libretro.py`
-- **case_input_direction_routes()** (6 connections) — `tools/run_libretro.py`
-- **case_input_ports()** (6 connections) — `tools/run_libretro.py`
-- **case_input_profile()** (6 connections) — `tools/run_libretro.py`
-- **case_performance_counters()** (6 connections) — `tools/run_libretro.py`
-- **keyboard_modifiers()** (6 connections) — `tools/run_libretro.py`
-- **osk_flags()** (6 connections) — `tools/run_libretro.py`
-- **case_input_generic_analog()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_media_menu()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_shared_key()** (5 connections) — `tools/run_libretro.py`
-- **descriptor()** (5 connections) — `tools/run_libretro.py`
-- **fire()** (5 connections) — `tools/run_libretro.py`
-- **case_keyboard_shared_sources()** (4 connections) — `tools/run_libretro.py`
-- **case_keyboard_alias()** (3 connections) — `tools/run_libretro.py`
-- **case_playlist_hotkey_single_image()** (3 connections) — `tools/run_libretro.py`
-- **show_performance()** (2 connections) — `tools/run_libretro.py`
-- **shift()** (1 connections) — `tools/run_libretro.py`
-- **text_mask()** (1 connections) — `tools/run_libretro.py`
-- **Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste…** (1 connections) — `tools/run_libretro.py`
-- *... and 15 more nodes in this community*
+- **MoiraALU_cpp.h** (42 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **i64** (26 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **NBIT()** (19 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **SEXT()** (19 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **ZERO()** (17 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **CLIP()** (15 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::shift()** (8 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::completeBusError()** (7 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Moira::execBitFieldEa()** (7 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
+- **Moira::addsub()** (6 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::execDivLong()** (6 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
+- **i8** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.readR()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::bitfield()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::cmp()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::computeEA()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Moira::computeEAbrief()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Moira::mulls()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mullu()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::bcd()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::computeEAfull()** (4 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Moira::divls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divlu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divs()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (25 shared connections)
-- [Community 19](Community_19.md) (9 shared connections)
-- [Community 104](Community_104.md) (6 shared connections)
-- [Community 52](Community_52.md) (3 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 80](Community_80.md) (1 shared connections)
-- [Community 394](Community_394.md) (1 shared connections)
+- [Community 2](Community_2.md) (37 shared connections)
+- [Community 112](Community_112.md) (20 shared connections)
+- [Community 26](Community_26.md) (10 shared connections)
+- [Community 614](Community_614.md) (9 shared connections)
+- [Community 411](Community_411.md) (9 shared connections)
+- [Community 16](Community_16.md) (6 shared connections)
+- [Community 215](Community_215.md) (5 shared connections)
+- [Community 203](Community_203.md) (5 shared connections)
+- [Community 28](Community_28.md) (4 shared connections)
+- [Community 125](Community_125.md) (3 shared connections)
+- [Community 169](Community_169.md) (3 shared connections)
+- [Community 134](Community_134.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraALU_cpp.h`
+- `extern/moira/Moira/MoiraDataflow_cpp.h`
+- `extern/moira/Moira/MoiraExec_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 99 (96%)
-- INFERRED: 4 (4%)
+- EXTRACTED: 161 (77%)
+- INFERRED: 47 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

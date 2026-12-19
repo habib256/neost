@@ -1,42 +1,34 @@
 # Community 673
 
-> 13 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
-- **.attach()** (9 connections) — `src/io/Isp1160.hpp`
-- **.cartRead()** (7 connections) — `src/io/Isp1160.hpp`
-- **.keyEvent()** (4 connections) — `src/io/Isp1160.hpp`
-- **.mouseEvent()** (4 connections) — `src/io/Isp1160.hpp`
-- **.setClock()** (4 connections) — `src/io/Isp1160.hpp`
-- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
-- **main()** (3 connections) — `tests/fuzz_devices.cpp`
-- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
-- **function** (2 connections)
-- **path** (2 connections)
-- **string** (1 connections)
-- **Kind** (1 connections)
+- **Bind** (13 connections) — `src/libretro/InputMap.hpp`
+- **defaultBind()** (7 connections) — `src/libretro/InputMap.cpp`
+- **bindOf()** (4 connections) — `src/libretro/InputMap.cpp`
+- **keyBind()** (3 connections) — `src/libretro/InputMap.cpp`
+- **act** (1 connections) — `src/libretro/InputMap.hpp`
+- **arg** (1 connections) — `src/libretro/InputMap.hpp`
 
 ## Relationships
 
-- [Community 45](Community_45.md) (10 shared connections)
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 100](Community_100.md) (4 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 53](Community_53.md) (2 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
-- [Community 140](Community_140.md) (1 shared connections)
+- [Community 294](Community_294.md) (6 shared connections)
+- [Community 425](Community_425.md) (4 shared connections)
+- [Community 529](Community_529.md) (2 shared connections)
+- [Community 616](Community_616.md) (1 shared connections)
+- [Community 482](Community_482.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Isp1160.hpp`
-- `tests/fuzz_devices.cpp`
+- `src/libretro/InputMap.cpp`
+- `src/libretro/InputMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (54%)
-- INFERRED: 18 (46%)
+- EXTRACTED: 22 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

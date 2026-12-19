@@ -23,28 +23,28 @@
 - **.rebaseClock()** (3 connections) — `src/io/Rtc.hpp`
 - **.setFalconCalendar()** (3 connections) — `src/io/Rtc.hpp`
 - **Rtc::subsecondTicks()** (3 connections) — `src/io/Rtc.cpp`
+- **.initFromHostTime()** (2 connections) — `src/io/Rtc.hpp`
 - **Rtc::hour24()** (2 connections) — `src/io/Rtc.cpp`
 - **function** (2 connections)
 - **now_** (2 connections) — `src/io/Rtc.hpp`
 - **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
-- **.initFromHostTime()** (1 connections) — `src/io/Rtc.hpp`
 - **.subsecondTicks()** (1 connections) — `src/io/Rtc.hpp`
 - *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 791](Community_791.md) (21 shared connections)
+- [Community 592](Community_592.md) (23 shared connections)
 - [Community 177](Community_177.md) (7 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
 - [Community 124](Community_124.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
 - [Community 359](Community_359.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 764](Community_764.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
 - [Community 795](Community_795.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 76 (71%)
-- INFERRED: 31 (29%)
+- EXTRACTED: 76 (70%)
+- INFERRED: 32 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

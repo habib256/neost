@@ -25,8 +25,8 @@
 - Le palier P1 de l'audit est soldé : A16-A24, neuf corrections en une passe (2026-08-27) `EXTRACTED`
 - Audit Hatari, 10ᵉ passe : le banc Super Hang-On, la chaîne son STE et sa chasse, en détail (2026-08-06/07) `EXTRACTED`
 - Bug hunt multi-agents (2026-07-29) `EXTRACTED`
-- Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30) `EXTRACTED`
-- Profils de réglages nommés (2026-08-10) `EXTRACTED`
+- 0.7.9 — Débogueur complet, Paint editor, Workstation en un clic, serveur MCP (2026-12-19) `EXTRACTED`
+- Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31) `EXTRACTED`
 - *…and 498 more `contains` connection(s) not listed (lowest-degree first to go)*
 
 ---

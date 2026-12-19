@@ -1,37 +1,40 @@
 # Community 543
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Info** (8 connections) — `src/core/ElfDebug.hpp`
-- **LineRow** (7 connections) — `src/core/ElfDebug.hpp`
-- **Symbol** (5 connections) — `src/core/ElfDebug.hpp`
+- **drawRomsWindow()** (13 connections) — `src/gui/RomsWindow.cpp`
+- **Scan** (8 connections) — `src/gui/RomsWindow.cpp`
+- **rescan()** (4 connections) — `src/gui/RomsWindow.cpp`
+- **verdictChip()** (4 connections) — `src/gui/RomsWindow.cpp`
+- **firmwareRow()** (2 connections) — `src/gui/RomsWindow.cpp`
 - **string** (2 connections)
 - **vector** (1 connections)
-- **files** (1 connections) — `src/core/ElfDebug.hpp`
-- **lines** (1 connections) — `src/core/ElfDebug.hpp`
-- **symbols** (1 connections) — `src/core/ElfDebug.hpp`
-- **addr** (1 connections) — `src/core/ElfDebug.hpp`
-- **end** (1 connections) — `src/core/ElfDebug.hpp`
-- **file** (1 connections) — `src/core/ElfDebug.hpp`
-- **line** (1 connections) — `src/core/ElfDebug.hpp`
-- **addr** (1 connections) — `src/core/ElfDebug.hpp`
-- **name** (1 connections) — `src/core/ElfDebug.hpp`
+- **App** (1 connections)
+- **ConfigUi** (1 connections)
+- **dir** (1 connections) — `src/gui/RomsWindow.cpp`
+- **done** (1 connections) — `src/gui/RomsWindow.cpp`
+- **keyboard** (1 connections) — `src/gui/RomsWindow.cpp`
+- **roms** (1 connections) — `src/gui/RomsWindow.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 37](Community_37.md) (3 shared connections)
+- [Community 555](Community_555.md) (2 shared connections)
+- [Community 472](Community_472.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/ElfDebug.hpp`
+- `src/gui/RomsWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (71%)
+- INFERRED: 8 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

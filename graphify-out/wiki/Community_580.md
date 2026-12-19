@@ -1,41 +1,31 @@
 # Community 580
 
-> 14 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **FloppyCatalog** (16 connections) — `src/io/FloppyCatalog.hpp`
-- **FloppyEntry** (7 connections) — `src/io/FloppyCatalog.hpp`
-- **string** (2 connections)
-- **2026-11-25 — Libretro : campagne de compatibilité, autorun et machine automatique revus** (2 connections) — `CHANGELOG.md`
-- **pair** (1 connections)
+- **ArrayMemory** (9 connections) — `tests/paint_model_logic.cpp`
+- **.ArrayMemory()** (2 connections) — `tests/paint_model_logic.cpp`
+- **.write()** (2 connections) — `tests/paint_model_logic.cpp`
+- **.read()** (1 connections) — `tests/paint_model_logic.cpp`
+- **size_t** (1 connections)
 - **vector** (1 connections)
-- **autoFolder** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **bootable** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **folders** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **foldersTruncated** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **root** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **attr** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **name** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **size** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **bytes** (1 connections) — `tests/paint_model_logic.cpp`
+- **romFrom** (1 connections) — `tests/paint_model_logic.cpp`
+- **Memory** (1 connections)
 
 ## Relationships
 
-- [Community 621](Community_621.md) (4 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 246](Community_246.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 435](Community_435.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/FloppyCatalog.hpp`
+- `tests/paint_model_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,56 +1,56 @@
 # Community 287
 
-> 19 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Éditeur de dessin (`core/PaintModel`, `gui/PaintEditor`)** (20 connections) — `DEV.md`
-- **ShownLine** (11 connections) — `src/gui/PaintEditor.cpp`
-- **.inspectLine()** (8 connections) — `src/core/Shifter.hpp`
-- **loggedLines()** (8 connections) — `src/gui/PaintEditor.cpp`
-- **.pixelMap()** (3 connections) — `src/core/Shifter.hpp`
-- **.shownFrameBase()** (3 connections) — `src/core/Shifter.hpp`
+- **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
+- **follow()** (8 connections) — `tests/hog_rig.hpp`
+- **unpark()** (7 connections) — `tests/hog_rig.hpp`
+- **park()** (6 connections) — `tests/hog_rig.hpp`
+- **isLoad()** (6 connections) — `tests/state_lost_logic.cpp`
+- **isRollback()** (6 connections) — `tests/state_lost_logic.cpp`
+- **provoke()** (6 connections) — `tests/state_lost_logic.cpp`
+- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
+- **How** (5 connections) — `tests/state_lost_logic.cpp`
+- **.backup()** (5 connections) — `src/core/StateArchive.hpp`
+- **bare()** (5 connections) — `tests/hog_rig.hpp`
+- **boot()** (5 connections) — `tests/hog_rig.hpp`
+- **Machine** (5 connections)
+- **.blank()** (3 connections) — `src/core/StateArchive.hpp`
+- **.fail()** (3 connections) — `src/core/StateArchive.hpp`
+- **.trial()** (3 connections) — `src/core/StateArchive.hpp`
+- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
+- **resign()** (3 connections) — `tests/hog_rig.hpp`
 - **vector** (3 connections)
-- **.flushCache()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.paletteChangedInDisplay()** (2 connections) — `src/core/Shifter.hpp`
-- **.frameBase()** (2 connections) — `src/core/Videl.hpp`
-- **Import et export** (2 connections) — `DEV.md`
-- **Shifter** (1 connections)
-- **base** (1 connections) — `src/gui/PaintEditor.cpp`
-- **bytes** (1 connections) — `src/gui/PaintEditor.cpp`
-- **exact** (1 connections) — `src/gui/PaintEditor.cpp`
-- **row** (1 connections) — `src/gui/PaintEditor.cpp`
-- **winL** (1 connections) — `src/gui/PaintEditor.cpp`
-- **winR** (1 connections) — `src/gui/PaintEditor.cpp`
-- **x0** (1 connections) — `src/gui/PaintEditor.cpp`
+- **StateArchive** (3 connections)
+- **logged()** (2 connections) — `tests/state_lost_logic.cpp`
+- **unique_ptr** (2 connections)
+- **Eat** (1 connections) — `tests/state_lost_logic.cpp`
+- **Fail** (1 connections) — `tests/state_lost_logic.cpp`
+- **Throw** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 505](Community_505.md) (5 shared connections)
-- [Community 5](Community_5.md) (5 shared connections)
-- [Community 357](Community_357.md) (4 shared connections)
-- [Community 182](Community_182.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 434](Community_434.md) (2 shared connections)
-- [Community 140](Community_140.md) (2 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 719](Community_719.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
+- [Community 770](Community_770.md) (15 shared connections)
+- [Community 292](Community_292.md) (10 shared connections)
+- [Community 592](Community_592.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/core/Shifter.hpp`
-- `src/core/Videl.hpp`
-- `src/gui/PaintEditor.cpp`
-- `src/io/GemdosHd.hpp`
+- `src/core/StateArchive.hpp`
+- `tests/hog_rig.hpp`
+- `tests/state_lost_logic.cpp`
+- `tests/state_refusal_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (51%)
-- INFERRED: 26 (49%)
+- EXTRACTED: 43 (52%)
+- INFERRED: 40 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

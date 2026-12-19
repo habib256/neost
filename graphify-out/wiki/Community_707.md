@@ -1,38 +1,26 @@
 # Community 707
 
-> 14 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Image** (10 connections) — `src/util/WorkstationStarter.hpp`
-- **Index** (9 connections) — `src/util/WorkstationStarter.hpp`
-- **string** (2 connections)
-- **vector** (1 connections)
-- **crc32** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **fvdiSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **mintSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **offset** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **resolution** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **size** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **theme** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **archive** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **archiveSize** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **images** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **KioskKey** (4 connections) — `src/gui/KioskMenu.hpp`
+- **kind** (1 connections) — `src/gui/KioskMenu.hpp`
+- **label** (1 connections) — `src/gui/KioskMenu.hpp`
+- **scancode** (1 connections) — `src/gui/KioskMenu.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/WorkstationStarter.hpp`
+- `src/gui/KioskMenu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

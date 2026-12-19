@@ -1,45 +1,39 @@
 # Community 555
 
-> 19 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **ArchState** (15 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::beginStepOut()** (6 connections) — `src/core/Cpu68k.cpp`
-- **Cpu68k::beginStepOver()** (6 connections) — `src/core/Cpu68k.cpp`
-- **.runToAddress()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.clearBreakpointHit()** (4 connections) — `src/core/Cpu68k.hpp`
-- **.skipBreakpointOnce()** (4 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::archState()** (4 connections) — `src/core/Cpu68k.cpp`
-- **isStopped()** (4 connections) — `src/core/Cpu68k.cpp`
-- **a** (1 connections) — `src/core/Cpu68k.hpp`
-- **busClock** (1 connections) — `src/core/Cpu68k.hpp`
-- **d** (1 connections) — `src/core/Cpu68k.hpp`
-- **halted** (1 connections) — `src/core/Cpu68k.hpp`
-- **irc** (1 connections) — `src/core/Cpu68k.hpp`
-- **ird** (1 connections) — `src/core/Cpu68k.hpp`
-- **pc0** (1 connections) — `src/core/Cpu68k.hpp`
-- **sr** (1 connections) — `src/core/Cpu68k.hpp`
-- **ssp** (1 connections) — `src/core/Cpu68k.hpp`
-- **stopped** (1 connections) — `src/core/Cpu68k.hpp`
-- **usp** (1 connections) — `src/core/Cpu68k.hpp`
+- **RomImage** (19 connections) — `src/core/FirmwareCatalog.hpp`
+- **RomVerdict** (6 connections) — `src/core/FirmwareCatalog.hpp`
+- **crc** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **known** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **name** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **path** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **tos** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **verdict** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **Known** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **Unlisted** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **Unreadable** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **WrongSize** (1 connections) — `src/core/FirmwareCatalog.hpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (13 shared connections)
-- [Community 383](Community_383.md) (2 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 2](Community_2.md) (1 shared connections)
+- [Community 37](Community_37.md) (4 shared connections)
+- [Community 477](Community_477.md) (2 shared connections)
+- [Community 472](Community_472.md) (2 shared connections)
+- [Community 543](Community_543.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 684](Community_684.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
+- `src/core/FirmwareCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (89%)
-- INFERRED: 4 (11%)
+- EXTRACTED: 24 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

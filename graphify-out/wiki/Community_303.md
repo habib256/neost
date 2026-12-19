@@ -1,70 +1,76 @@
 # Community 303
 
-> 36 nodes
+> 63 nodes
 
 ## Key Concepts
 
-- **.read8()** (16 connections) — `src/core/Shifter.hpp`
-- **Vidéo (Shifter)** (16 connections) — `docs/IMPLEMENTED.md`
-- **Refermés** (12 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.liveNow()** (103 connections) — `src/core/Scheduler.hpp`
+- **.schedule()** (58 connections) — `src/core/Scheduler.hpp`
+- **.cancel()** (50 connections) — `src/core/Scheduler.hpp`
+- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
+- **.write8()** (25 connections) — `src/core/DmaSound.hpp`
+- **.firingDue()** (24 connections) — `src/core/Scheduler.hpp`
+- **Audit Hatari, 5ᵉ passe : statuts remis en phase, chantiers Super Hang-On et Rick Dangerous (2026-07-07, complétée le 2026-07-08)** (21 connections) — `CHANGELOG.md`
+- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
+- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.setXsint()** (14 connections) — `src/core/DmaSound.hpp`
+- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (12 connections) — `CHANGELOG.md`
 - **.onHbl()** (11 connections) — `src/core/Machine.hpp`
-- **.videoCounter()** (9 connections) — `src/core/Shifter.hpp`
-- **.writeShifterRes()** (8 connections) — `src/core/Shifter.hpp`
-- **2. Vidéo (GLUE, MMU, Shifter) — `Shifter.cpp`, `VideoGlue.cpp`, `VideoCounter.cpp` ↔ `video.c`, `spec512.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.updateGlueRes()** (7 connections) — `src/core/Shifter.hpp`
-- **envFlag()** (7 connections) — `src/core/ShifterInternal.hpp`
-- **A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28)** (7 connections) — `CHANGELOG.md`
-- **Bug hunt multi-agents (2026-07-29)** (7 connections) — `CHANGELOG.md`
-- **.recordSyncWrite()** (6 connections) — `src/core/Shifter.hpp`
-- **Démos Falcon et TT (2026-12-04)** (6 connections) — `docs/CASE_STUDIES.md`
-- **.commitScanline()** (5 connections) — `src/core/Shifter.hpp`
-- **P3 — Comportement / protocole (IRQ, registres, resets)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Cycle 5 (2026-08-12) — LE FIX : datation par parité d'`into` ; la démo VIT** (5 connections) — `docs/CLOSURE_CHANTIER.md`
-- **.syncCpuBus()** (4 connections) — `src/core/Shifter.hpp`
-- **Shifter::lineLenEnv()** (4 connections) — `src/core/Shifter.cpp`
-- **Sonolumineszenz et Electric Night : la VBL du VIDEL au VBB (2026-12-09)** (4 connections) — `docs/CASE_STUDIES.md`
-- **Écarts voulus — ne pas réaligner** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
-- **.rdShifter()** (3 connections) — `src/core/Bus.hpp`
-- **.lineStoppedOver()** (3 connections) — `src/core/Shifter.hpp`
-- **A32 : l'état du compteur vidéo n'est plus écrit que par ses méthodes (2026-11-11)** (3 connections) — `CHANGELOG.md`
-- **P1 — Registres vidéo STE : 2 restes** (3 connections) — `docs/CYCLE_ACCURACY.md`
-- *... and 11 more nodes in this community*
+- **DmaSound::fifoRefill()** (10 connections) — `src/core/DmaSound.cpp`
+- **.reset()** (10 connections) — `src/io/MidiAcia.hpp`
+- **.fifoRefill()** (9 connections) — `src/core/DmaSound.hpp`
+- **.reset()** (9 connections) — `src/core/DmaSound.hpp`
+- **.setJoystick()** (9 connections) — `src/io/Ikbd.hpp`
+- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
+- **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
+- **Machine::onTbiEdge()** (9 connections) — `src/core/Machine.cpp`
+- **.liveCounter()** (8 connections) — `src/core/DmaSound.hpp`
+- **Machine::armDspSlice()** (8 connections) — `src/core/Machine.cpp`
+- **.advanceMicrowire()** (7 connections) — `src/core/DmaSound.hpp`
+- **.applyHpfStereo()** (7 connections) — `src/core/DmaSound.hpp`
+- **.armFrameEnd()** (7 connections) — `src/core/DmaSound.hpp`
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (11 shared connections)
-- [Community 46](Community_46.md) (9 shared connections)
-- [Community 248](Community_248.md) (8 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 396](Community_396.md) (5 shared connections)
-- [Community 359](Community_359.md) (4 shared connections)
-- [Community 212](Community_212.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
-- [Community 102](Community_102.md) (3 shared connections)
+- [Community 6](Community_6.md) (59 shared connections)
+- [Community 13](Community_13.md) (48 shared connections)
+- [Community 419](Community_419.md) (29 shared connections)
+- [Community 268](Community_268.md) (26 shared connections)
+- [Community 714](Community_714.md) (25 shared connections)
+- [Community 7](Community_7.md) (17 shared connections)
+- [Community 25](Community_25.md) (17 shared connections)
+- [Community 10](Community_10.md) (16 shared connections)
+- [Community 40](Community_40.md) (15 shared connections)
+- [Community 545](Community_545.md) (14 shared connections)
+- [Community 71](Community_71.md) (11 shared connections)
+- [Community 592](Community_592.md) (8 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/CASE_STUDIES.md`
-- `docs/CLOSURE_CHANTIER.md`
 - `docs/CYCLE_ACCURACY.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/STCPU_BENCH.md`
 - `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/Bus.hpp`
+- `src/core/DmaSound.cpp`
+- `src/core/DmaSound.hpp`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/ShifterInternal.hpp`
+- `src/core/Scheduler.hpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/IkbdMcu.cpp`
+- `src/io/Mfp.cpp`
+- `src/io/Mfp.hpp`
+- `src/io/MidiAcia.cpp`
+- `src/io/MidiAcia.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (35%)
-- INFERRED: 89 (65%)
+- EXTRACTED: 154 (27%)
+- INFERRED: 412 (73%)
 - AMBIGUOUS: 0 (0%)
 
 ---

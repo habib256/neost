@@ -1,67 +1,63 @@
 # Community 40
 
-> 71 nodes
+> 88 nodes
 
 ## Key Concepts
 
-- **Asm** (41 connections) — `tools/make_usatan_test.py`
-- **build_floppy()** (19 connections) — `tools/make_usatan_test.py`
-- **make_usatan_test.py** (19 connections) — `tools/make_usatan_test.py`
-- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
-- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
-- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
-- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
-- **run_netusbee_boot.py** (11 connections) — `tools/run_netusbee_boot.py`
-- **main()** (10 connections) — `tools/check_server_media.py`
-- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
-- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
-- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
-- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
-- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
-- **.w()** (8 connections) — `tools/make_usatan_test.py`
-- **main()** (8 connections) — `tools/run_netusbee_boot.py`
-- **build()** (7 connections) — `tools/make_netusbee_test.py`
-- **build()** (7 connections) — `tools/make_usatan_hd.py`
-- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
-- **.l32()** (6 connections) — `tools/make_usatan_test.py`
-- **Session** (5 connections) — `tools/check_server_media.py`
-- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- **prg()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- **build_prg()** (5 connections) — `tools/make_net_test.py`
-- **write_fs()** (5 connections) — `tools/make_usatan_test.py`
-- *... and 46 more nodes in this community*
+- **Scc** (109 connections) — `src/io/Scc.hpp`
+- **Scc.cpp** (69 connections) — `src/io/Scc.cpp`
+- **.writeControl()** (33 connections) — `src/io/Scc.hpp`
+- **.updateSerial()** (22 connections) — `src/io/Scc.hpp`
+- **.updateRR0()** (18 connections) — `src/io/Scc.hpp`
+- **.queueSdlcFrame()** (17 connections) — `src/io/Scc.hpp`
+- **.receiveByte()** (17 connections) — `src/io/Scc.hpp`
+- **.onBrgEvent()** (16 connections) — `src/io/Scc.hpp`
+- **.setLoopback()** (15 connections) — `src/io/Scc.hpp`
+- **.processTX()** (14 connections) — `src/io/Scc.hpp`
+- **.sdlcMode()** (12 connections) — `src/io/Scc.hpp`
+- **.updateBrg()** (12 connections) — `src/io/Scc.hpp`
+- **.updateIRQ()** (12 connections) — `src/io/Scc.hpp`
+- **.writeDataReg()** (12 connections) — `src/io/Scc.hpp`
+- **.deliverByte()** (11 connections) — `src/io/Scc.hpp`
+- **.serialPeriod()** (11 connections) — `src/io/Scc.hpp`
+- **.receiveAllowed()** (10 connections) — `src/io/Scc.hpp`
+- **.updateRR3()** (10 connections) — `src/io/Scc.hpp`
+- **Scc::advanceSdlcRx()** (10 connections) — `src/io/Scc.cpp`
+- **.finishSdlcFrame()** (9 connections) — `src/io/Scc.hpp`
+- **.readControl()** (9 connections) — `src/io/Scc.hpp`
+- **.refreshRx()** (9 connections) — `src/io/Scc.hpp`
+- **.resetChannel()** (9 connections) — `src/io/Scc.hpp`
+- **.setDcdInput()** (8 connections) — `src/io/Scc.hpp`
+- **.transmitAllowed()** (8 connections) — `src/io/Scc.hpp`
+- *... and 63 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (20 shared connections)
-- [Community 23](Community_23.md) (15 shared connections)
-- [Community 3](Community_3.md) (7 shared connections)
-- [Community 195](Community_195.md) (5 shared connections)
-- [Community 87](Community_87.md) (4 shared connections)
-- [Community 327](Community_327.md) (4 shared connections)
-- [Community 49](Community_49.md) (4 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 204](Community_204.md) (3 shared connections)
-- [Community 252](Community_252.md) (3 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 181](Community_181.md) (2 shared connections)
+- [Community 423](Community_423.md) (22 shared connections)
+- [Community 419](Community_419.md) (15 shared connections)
+- [Community 303](Community_303.md) (15 shared connections)
+- [Community 85](Community_85.md) (13 shared connections)
+- [Community 619](Community_619.md) (12 shared connections)
+- [Community 102](Community_102.md) (5 shared connections)
+- [Community 467](Community_467.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 172](Community_172.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 436](Community_436.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/check_server_media.py`
-- `tools/make_gemdos_irq_test.py`
-- `tools/make_mfp_iack_probe.py`
-- `tools/make_net_test.py`
-- `tools/make_netusbee_test.py`
-- `tools/make_reloc_probe.py`
-- `tools/make_usatan_hd.py`
-- `tools/make_usatan_test.py`
-- `tools/run_netusbee_boot.py`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/MAME_DIVERGENCES.md`
+- `src/io/Scc.cpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 216 (95%)
-- INFERRED: 12 (5%)
+- EXTRACTED: 212 (51%)
+- INFERRED: 207 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

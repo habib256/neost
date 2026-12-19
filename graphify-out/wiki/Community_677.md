@@ -1,27 +1,27 @@
 # Community 677
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **paysage()** (5 connections) — `neostmegademo/landscape.c`
-- **decale()** (3 connections) — `neostmegademo/landscape.c`
-- **developpe()** (3 connections) — `neostmegademo/landscape.c`
-- **landscape.c** (3 connections) — `neostmegademo/landscape.c`
-- **I** (2 connections)
-- **U** (2 connections)
+- **Insn** (6 connections) — `src/core/DisasmNav.hpp`
+- **data** (1 connections) — `src/core/DisasmNav.hpp`
+- **len** (1 connections) — `src/core/DisasmNav.hpp`
+- **likely** (1 connections) — `src/core/DisasmNav.hpp`
+- **valid** (1 connections) — `src/core/DisasmNav.hpp`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `neostmegademo/landscape.c`
+- `src/core/DisasmNav.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

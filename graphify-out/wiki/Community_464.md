@@ -1,12 +1,11 @@
 # Community 464
 
-> 56 nodes
+> 54 nodes
 
 ## Key Concepts
 
-- **main_android.cpp** (70 connections) — `src/android/main_android.cpp`
-- **main()** (64 connections) — `src/android/main_android.cpp`
-- **switchRom()** (16 connections) — `src/android/main_android.cpp`
+- **main_android.cpp** (72 connections) — `src/android/main_android.cpp`
+- **main()** (65 connections) — `src/android/main_android.cpp`
 - **string** (15 connections)
 - **writeFileAtomic()** (10 connections) — `src/android/main_android.cpp`
 - **prepareData()** (9 connections) — `src/android/main_android.cpp`
@@ -21,6 +20,7 @@
 - **copyAsset()** (5 connections) — `src/android/main_android.cpp`
 - **fileSize()** (5 connections) — `src/android/main_android.cpp`
 - **injectClick()** (5 connections) — `src/android/main_android.cpp`
+- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
 - **readAsset()** (5 connections) — `src/android/main_android.cpp`
 - **readPad()** (5 connections) — `src/android/main_android.cpp`
 - **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
@@ -29,22 +29,22 @@
 - **saveHw()** (4 connections) — `src/android/main_android.cpp`
 - **saveKeyboard()** (4 connections) — `src/android/main_android.cpp`
 - **saveRomChoice()** (4 connections) — `src/android/main_android.cpp`
-- *... and 31 more nodes in this community*
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (14 shared connections)
-- [Community 575](Community_575.md) (13 shared connections)
-- [Community 820](Community_820.md) (9 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 405](Community_405.md) (7 shared connections)
-- [Community 359](Community_359.md) (5 shared connections)
+- [Community 757](Community_757.md) (11 shared connections)
+- [Community 405](Community_405.md) (11 shared connections)
+- [Community 359](Community_359.md) (8 shared connections)
+- [Community 820](Community_820.md) (8 shared connections)
+- [Community 541](Community_541.md) (7 shared connections)
+- [Community 7](Community_7.md) (5 shared connections)
 - [Community 47](Community_47.md) (5 shared connections)
-- [Community 7](Community_7.md) (4 shared connections)
-- [Community 100](Community_100.md) (4 shared connections)
+- [Community 172](Community_172.md) (4 shared connections)
 - [Community 428](Community_428.md) (4 shared connections)
-- [Community 541](Community_541.md) (4 shared connections)
-- [Community 505](Community_505.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 207](Community_207.md) (3 shared connections)
+- [Community 823](Community_823.md) (3 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 167 (75%)
-- INFERRED: 57 (25%)
+- EXTRACTED: 166 (76%)
+- INFERRED: 51 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

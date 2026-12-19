@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **media_writeback_logic.cpp** (33 connections) — `tests/media_writeback_logic.cpp`
+- **media_writeback_logic.cpp** (34 connections) — `tests/media_writeback_logic.cpp`
 - **path** (17 connections)
 - **Checks** (16 connections) — `tests/media_writeback_logic.cpp`
 - **Rig** (16 connections) — `tests/media_writeback_logic.cpp`
@@ -33,17 +33,15 @@
 
 ## Relationships
 
-- [Community 405](Community_405.md) (8 shared connections)
+- [Community 770](Community_770.md) (6 shared connections)
 - [Community 20](Community_20.md) (4 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 102](Community_102.md) (1 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 122](Community_122.md) (1 shared connections)
-- [Community 770](Community_770.md) (1 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 169 (94%)
+- EXTRACTED: 170 (94%)
 - INFERRED: 11 (6%)
 - AMBIGUOUS: 0 (0%)
 

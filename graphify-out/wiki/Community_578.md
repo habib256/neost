@@ -1,46 +1,37 @@
 # Community 578
 
-> 19 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.finish()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.data()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.dma()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **live** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **Set** (9 connections) — `src/audio/DriveSoundMix.hpp`
+- **.detect()** (6 connections) — `src/audio/DriveSoundMix.hpp`
+- **string** (5 connections)
+- **.fromName()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **.folder()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.name()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **exists()** (3 connections) — `src/audio/DriveSoundMix.cpp`
+- **Mame** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **None** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **Steem** (1 connections) — `src/audio/DriveSoundMix.hpp`
 
 ## Relationships
 
-- [Community 206](Community_206.md) (4 shared connections)
-- [Community 419](Community_419.md) (3 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 242](Community_242.md) (1 shared connections)
+- [Community 189](Community_189.md) (5 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 474](Community_474.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 658](Community_658.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_mount_guard_logic.cpp`
+- `src/audio/DriveSoundMix.cpp`
+- `src/audio/DriveSoundMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (79%)
-- INFERRED: 8 (21%)
+- EXTRACTED: 24 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

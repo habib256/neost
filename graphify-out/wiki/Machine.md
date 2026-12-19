@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 357 connections · `src/core/Machine.hpp`
+> God node · 377 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -8,31 +8,34 @@
 
 ### contains
 - Machine.hpp `EXTRACTED`
+- HostInput `EXTRACTED`
 - SessionConfig `EXTRACTED`
+- DiskKeep `EXTRACTED`
 - StateBases `EXTRACTED`
+- DiskMark `EXTRACTED`
 
 ### defines
+- inputTap_ `EXTRACTED`
 - stateProbe `EXTRACTED`
-- fiber_ `EXTRACTED`
-- kParkedReason `EXTRACTED`
-- kSessionCfgSize `EXTRACTED`
-- kAcsiTargets `EXTRACTED`
-- kStateHeaderSize `EXTRACTED`
-- bus `EXTRACTED`
-- shifter `EXTRACTED`
-- psg `EXTRACTED`
-- dmasnd `EXTRACTED`
-- blitter `EXTRACTED`
-- glue `EXTRACTED`
-- mfp `EXTRACTED`
-- mfpTt `EXTRACTED`
-- ikbd `EXTRACTED`
-- fdc `EXTRACTED`
-- rtc `EXTRACTED`
-- midi `EXTRACTED`
-- cpu `EXTRACTED`
-- nf `EXTRACTED`
-- *…and 65 more `defines` connection(s) not listed (lowest-degree first to go)*
+- frameStart_ `EXTRACTED`
+- frameStartInit_ `EXTRACTED`
+- frameEnd_ `EXTRACTED`
+- renderLine_ `EXTRACTED`
+- tbLine_ `EXTRACTED`
+- hblLine_ `EXTRACTED`
+- lineCarry_ `EXTRACTED`
+- v2ShortLine_ `EXTRACTED`
+- vblDone_ `EXTRACTED`
+- v2_ `EXTRACTED`
+- lineLenOn_ `EXTRACTED`
+- curLineLen_ `EXTRACTED`
+- cpl_ `EXTRACTED`
+- lpf_ `EXTRACTED`
+- disp_ `EXTRACTED`
+- deEnd_ `EXTRACTED`
+- dispStart_ `EXTRACTED`
+- DE_END_CYCLE `EXTRACTED`
+- *…and 67 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - .serializeState() `EXTRACTED`
@@ -45,17 +48,17 @@
 - .saveState() `EXTRACTED`
 - Machine::onHbl() `EXTRACTED`
 - .stepInstruction() `EXTRACTED`
+- .loadState() `EXTRACTED`
 - .stateMatchesSession_() `EXTRACTED`
 - Machine::wireCrossbar() `EXTRACTED`
-- .loadState() `EXTRACTED`
+- .mouseEvent() `EXTRACTED`
 - .loadStateBody_() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
 - .loadStateWithMedia() `EXTRACTED`
-- .mouseEvent() `EXTRACTED`
 - .appendMediaState_() `EXTRACTED`
+- .keyEvent() `EXTRACTED`
 - .scheduleFrameEvents() `EXTRACTED`
-- .runFrame() `EXTRACTED`
-- *…and 164 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 177 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - appInit() `INFERRED`
@@ -71,14 +74,14 @@
 - retro_run() `INFERRED`
 - testStateLost() `INFERRED`
 - PsgAdcTap `EXTRACTED`
+- .stepBack() `INFERRED`
 - drawBeamInspector() `INFERRED`
 - adoptStateMachine() `INFERRED`
 - beginDraw() `INFERRED`
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
 - testDataCycleNested030() `INFERRED`
-- string `EXTRACTED`
-- *…and 65 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 67 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

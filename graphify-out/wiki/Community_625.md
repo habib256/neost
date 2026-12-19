@@ -1,46 +1,34 @@
 # Community 625
 
-> 14 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
-- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
-- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
-- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **emscripten** (2 connections)
-- **mman** (1 connections)
-- **pthread** (1 connections)
-- **ucontext** (1 connections)
+- **CoreLogLevel** (6 connections) — `src/libretro/LogLevel.hpp`
+- **LogLevel.hpp** (5 connections) — `src/libretro/LogLevel.hpp`
+- **coreLogLevel()** (3 connections) — `src/libretro/LogLevel.hpp`
+- **testLogSink()** (3 connections) — `tests/libretro_frontier_logic.cpp`
+- **Debug** (1 connections) — `src/libretro/LogLevel.hpp`
+- **Error** (1 connections) — `src/libretro/LogLevel.hpp`
+- **Info** (1 connections) — `src/libretro/LogLevel.hpp`
+- **Warn** (1 connections) — `src/libretro/LogLevel.hpp`
 
 ## Relationships
 
-- [Community 59](Community_59.md) (7 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 64](Community_64.md) (2 shared connections)
-- [Community 882](Community_882.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 874](Community_874.md) (1 shared connections)
-- [Community 624](Community_624.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `src/libretro/LogLevel.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

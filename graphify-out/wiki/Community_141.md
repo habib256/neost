@@ -1,6 +1,6 @@
 # Community 141
 
-> 35 nodes
+> 34 nodes
 
 ## Key Concepts
 
@@ -14,7 +14,6 @@
 - **lumaRun()** (4 connections) — `src/core/HeatMapView.cpp`
 - **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
 - **glowBounds()** (3 connections) — `src/core/HeatMapView.cpp`
-- **palette()** (3 connections) — `src/core/HeatMapView.cpp`
 - **wordLuma()** (3 connections) — `src/core/HeatMapView.cpp`
 - **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
 - **size_t** (2 connections)
@@ -29,16 +28,16 @@
 - **px** (1 connections) — `src/core/HeatMapView.hpp`
 - **w** (1 connections) — `src/core/HeatMapView.hpp`
 - **x0** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 10 more nodes in this community*
+- **x1** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 745](Community_745.md) (13 shared connections)
-- [Community 18](Community_18.md) (7 shared connections)
-- [Community 416](Community_416.md) (2 shared connections)
-- [Community 162](Community_162.md) (2 shared connections)
+- [Community 745](Community_745.md) (12 shared connections)
+- [Community 18](Community_18.md) (9 shared connections)
+- [Community 157](Community_157.md) (2 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 - [Community 146](Community_146.md) (1 shared connections)
-- [Community 526](Community_526.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 57 (90%)
+- EXTRACTED: 55 (90%)
 - INFERRED: 6 (10%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,60 +1,58 @@
 # Community 76
 
-> 70 nodes
+> 53 nodes
 
 ## Key Concepts
 
-- **neost_libretro.cpp** (255 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_unserialize()** (20 connections) — `src/libretro/neost_libretro.cpp`
-- **applyInput()** (15 connections) — `src/libretro/neost_libretro.cpp`
-- **size_t** (14 connections)
-- **convertKeyboardForState()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **applyKeyboardProcessor()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **readRuntimeOptions()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **.stateWithMediaIdentity()** (7 connections) — `src/core/Machine.hpp`
-- **applyPolledKeys()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **array** (7 connections)
-- **readIkbdRom()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **CarryReport** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **noteOtherFolder()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **polledKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **updateHostKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **asciiLower()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **keyboardOptionRead()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 45 more nodes in this community*
+- **GmSynth** (44 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth.cpp** (19 connections) — `src/audio/GmSynth.cpp`
+- **testGmSynth()** (13 connections) — `tests/selftest_logic.cpp`
+- **.open()** (7 connections) — `src/audio/GmSynth.hpp`
+- **.byteAt()** (6 connections) — `src/audio/GmSynth.hpp`
+- **Held** (5 connections) — `src/audio/GmSynth.hpp`
+- **.apply()** (5 connections) — `src/audio/GmSynth.hpp`
+- **.render()** (5 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth::available()** (5 connections) — `src/audio/GmSynth.cpp`
+- **.lastError()** (5 connections) — `src/audio/GmSynth.hpp`
+- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
+- **Event** (4 connections) — `src/audio/GmSynth.hpp`
+- **.hold()** (4 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth::panic()** (4 connections) — `src/audio/GmSynth.cpp`
+- **.soundFont()** (4 connections) — `src/audio/GmSynth.hpp`
+- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
+- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
+- **GmSynth::replayHeld()** (3 connections) — `src/audio/GmSynth.cpp`
+- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
+- **string** (3 connections)
+- **.replayHeld()** (2 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
+- **.heldControl()** (2 connections) — `src/audio/GmSynth.hpp`
+- **.heldProgram()** (2 connections) — `src/audio/GmSynth.hpp`
+- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 207](Community_207.md) (87 shared connections)
-- [Community 360](Community_360.md) (39 shared connections)
-- [Community 230](Community_230.md) (30 shared connections)
-- [Community 757](Community_757.md) (26 shared connections)
-- [Community 823](Community_823.md) (19 shared connections)
-- [Community 505](Community_505.md) (14 shared connections)
-- [Community 48](Community_48.md) (12 shared connections)
-- [Community 10](Community_10.md) (12 shared connections)
-- [Community 405](Community_405.md) (11 shared connections)
-- [Community 477](Community_477.md) (10 shared connections)
-- [Community 359](Community_359.md) (6 shared connections)
-- [Community 575](Community_575.md) (4 shared connections)
+- [Community 42](Community_42.md) (11 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 592](Community_592.md) (3 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 770](Community_770.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `src/audio/GmSynth.cpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 391 (93%)
-- INFERRED: 30 (7%)
+- EXTRACTED: 83 (76%)
+- INFERRED: 26 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

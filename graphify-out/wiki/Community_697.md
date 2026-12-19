@@ -1,35 +1,29 @@
 # Community 697
 
-> 11 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Rig** (13 connections) — `tests/touch_hold_logic.cpp`
-- **.fireSeen()** (1 connections) — `tests/touch_hold_logic.cpp`
-- **vector** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/touch_hold_logic.cpp`
-- **live** (1 connections) — `tests/touch_hold_logic.cpp`
-- **mfp** (1 connections) — `tests/touch_hold_logic.cpp`
-- **out** (1 connections) — `tests/touch_hold_logic.cpp`
-- **sched** (1 connections) — `tests/touch_hold_logic.cpp`
+- **Random** (5 connections) — `src/util/Spectrum512.cpp`
+- **Pirates : l'écart d'intro est un tirage au hasard (2026-11-04)** (2 connections) — `CHANGELOG.md`
+- **.next()** (1 connections) — `src/util/Spectrum512.cpp`
+- **state** (1 connections) — `src/util/Spectrum512.cpp`
 
 ## Relationships
 
-- [Community 173](Community_173.md) (1 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/touch_hold_logic.cpp`
+- `CHANGELOG.md`
+- `src/util/Spectrum512.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 4 (67%)
+- INFERRED: 2 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

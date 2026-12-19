@@ -1,17 +1,17 @@
 # Graph Report - neost  (2026-12-19)
 
 ## Corpus Check
-- 1138 files · ~2,945,568 words
+- 1109 files · ~2,940,089 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 152 file(s) not represented in the graph (top: .ppm 24, .gz 18, .s 17)
+- Unclassified: 135 file(s) not represented in the graph (top: .ppm 24, .gz 18, (none) 12)
 
 ## Summary
-- 28602 nodes · 67244 edges · 902 communities (819 shown, 83 thin omitted)
-- Extraction: 82% EXTRACTED · 18% INFERRED · 0% AMBIGUOUS · INFERRED: 12068 edges (avg confidence: 0.86)
+- 28448 nodes · 66980 edges · 840 communities (757 shown, 83 thin omitted)
+- Extraction: 82% EXTRACTED · 18% INFERRED · 0% AMBIGUOUS · INFERRED: 12122 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `50d228fc`
+- Built from commit: `d71c89d5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -24,14 +24,14 @@
 - Shifter
 - Mfp
 - Ikbd
-- MoiraTypes.h
-- write_floppy
+- CPUModel
+- write_prg
 - Machine
 - ConfigUi
 - Fdc
 - DmaSound
 - Bus
-- SoftFloatX80.hpp
+- src_io_softfloatfpsp
 - Moira
 - GemdosHd
 - heatmapview_logic.cpp
@@ -48,7 +48,7 @@
 - UltraSatan
 - run_bus030_bench.py
 - Dsp56001::Core
-- shutil
+- run_fx68k_bench.py
 - Dsp56001Ops.cpp
 - stx_raw_track_wrap_logic.cpp
 - steps
@@ -56,19 +56,19 @@
 - FirmwareCatalog.cpp
 - ParentDirTime
 - libretro_bench.py
-- Asm
+- Scc
 - MidiRing
-- GmSynth
+- Mt32Synth
 - CrtEffectStack
 - MidiOutHost
 - Isp1160
-- Shifter::glueSelfTest
+- Shifter.cpp
 - main
-- privateFolder
-- argparse
+- MeasurementCases
+- compare_titles.py
 - steps
 - Fdc.cpp
-- write_prg
+- write_hard_disk
 - CdRom
 - crossbar_logic.cpp
 - retro_key
@@ -92,18 +92,18 @@
 - make_blitter_programs.py
 - ISzAllocPtr
 - HostPath.cpp
-- neost_libretro.cpp
+- GmSynth
 - Dsp56001.cpp
-- ipf_image_logic.cpp
+- testIpfImage
 - PaintState
 - libretro_fuzz.py
 - Nova
 - Videl
 - libretro.h
 - build-bionic-image.yml
-- Scc
+- .read8
 - Parser
-- socket
+- argparse
 - NfVdi
 - Ne2000
 - .gitlab-ci.yml
@@ -111,10 +111,10 @@
 - AndroidMenu
 - Endpoint
 - Audio
-- Scheduler
+- Source
 - src_io_fdc
 - r9 — Accélérateurs 68040 et 68060 du Falcon030 : étude de faisabilité
-- DebugWindows.cpp
+- drawDebugger
 - PlaylistBoot
 - CartridgeKey
 - Precomp.h
@@ -136,7 +136,7 @@
 - run_falcon_dsp.py
 - .checkArea
 - .read_memory
-- joy_core
+- MoiraALU_cpp.h
 - HeatMapWindow.cpp
 - fuzz_diskimage.cpp
 - hatari_stubs.c
@@ -156,24 +156,24 @@
 - Suites de test et mesures 68000 / 68030 et bus, relevées sur machine réelle
 - FalconTrace
 - program_load
-- Bus.cpp
+- .mmioTable
 - ColumnImage
 - WorkstationStarter.cpp
 - Rig
 - run
 - Dev
 - HeatColumnCache
-- Rig
+- ImageUndo
 - env
 - EscpPrinter.cpp
 - CrtEffectStack.cpp
 - AppConfig.cpp
 - Track
-- Fpu
-- make_hd_image.py
+- Fpu.cpp
+- run_etalons.py
 - ShifterPixels
 - ConfigPage
-- ScreenGeometry
+- HeatMapView.hpp
 - Rig
 - Function
 - JournalEntry
@@ -188,7 +188,7 @@
 - FpuEnv
 - videl_logic.cpp
 - fdc_mount_guard_logic.cpp
-- DebugReport.cpp
+- .machineType
 - testTouchHold
 - Spectrum512.cpp
 - Operand
@@ -198,18 +198,18 @@
 - Dsp56001
 - Regs030
 - json
-- Machine
+- PaintEditor.cpp
 - ComposeParams
 - Sources de test grade A pour le TT030 et le Falcon030 (recherche du 2026-12-10)
-- Debugger
-- BreakList.cpp
+- run
+- logState
 - ImGuiProbe.cpp
 - .insn
 - DriveSoundMix
 - fx68k_bench.cpp
 - PaintImage.cpp
 - PerfbenchCases
-- math
+- testPacing
 - Rig
 - os
 - Socket.cpp
@@ -219,16 +219,16 @@
 - neost_mcp.py
 - HostStat
 - FpuEnvMath.cpp
-- MoiraSerialization.h
+- MoiraTypes.h
 - Assembler
 - Ikbd::Mcu
 - .write8
-- loadContent
+- neost_libretro.cpp
 - release.yml
 - linux-bionic
 - with
 - retro_vfs_interface
-- .geometry
+- run_fat32.py
 - Profiler
 - retro_video_screen
 - StrWriter::operator<<
@@ -238,18 +238,18 @@
 - GlueView
 - MidiInHost
 - HeatMap
-- src_io_softfloatfpsp
-- drawDesktopChrome
+- DongleTable.cpp
+- StateSlots.cpp
 - check_fat12
-- Falcon030
-- Moteur et musique
+- mixEmulatedFrame
+- testAcsiPartitions
 - Rig
-- SymbolTable
+- .stepBack
 - Rig
-- retro_run
+- FloppyActivity
 - name
 - CLAUDE.md
-- import_atari_legend.py
+- hashlib
 - DesktopPointer
 - ArchiveDisks.cpp
 - retro_link_interface
@@ -260,10 +260,10 @@
 - runSeed
 - Rig
 - workstation_style.py
-- Asm
+- SizeT
 - FetchCases
 - FatImage
-- faune3d.py
+- .isNaN
 - VideoCounter
 - retro_language
 - build_apk.sh script
@@ -298,28 +298,28 @@
 - build_in_bookworm_pi.sh
 - pgo_train.sh script
 - Reader
-- faune.h
+- Crc32.cpp
 - Steem SSE 4.2.1 (SVN r1514) face à NeoST et Hatari 36a8acf0 — vidéo
-- StxImage.cpp
+- demo_corpus.py
 - 7zArcIn.c
 - Atari TT030
-- Éditeur de dessin (`core/PaintModel`, `gui/PaintEditor`)
+- testStateLost
 - UsbDevice.cpp
 - Files
-- Ikbd::dispatchCommand
+- MouseMode
 - NetBackend
 - .serializeState
 - Registers
 - InputMap.cpp
 - smoke_package.sh
-- HayesModem.cpp
+- Rig
 - Quels programmes de test publics viennent avec photos, vidéo ou mesures d'une machine réelle (au-delà des tests BLiTTER de Cyprian) ?
 - DisasmNav.cpp
-- Registers
+- History
 - CompDiskCatalog
-- FdcRig
+- Fpu
 - media_writeback_logic.cpp
-- Vidéo (Shifter)
+- .liveNow
 - CodeWheel.cpp
 - Ppmd7.c
 - Presence
@@ -330,7 +330,7 @@
 - provision.sh
 - build_mingw.sh
 - STE (hardscroll `$FF8264/65`, largeur de ligne, compteur vidéo, 50/60 Hz) et Mega STE, contention DMA/vidéo
-- .writeAcsi
+- .read8
 - watchrange_logic.cpp
 - Frame
 - Channel
@@ -343,14 +343,14 @@
 - stage_free_data.sh
 - AviWriter
 - retro_disk_control_ext_callback
-- hashlib
+- run_timing_oracle.py
 - Canvas
 - retro_core_option_v2_definition
 - Mode borne (kiosk)
 - retro_vr_hand_joint
 - Parser
 - Action
-- History
+- Stroke
 - NeoST 0.7.9 — Atari ST, STE, TT030 and Falcon030 Emulator
 - private_assets.sh
 - setup_devkits.sh
@@ -366,8 +366,8 @@
 - stx_raw_track_overlay_logic.cpp
 - BitmapView.cpp
 - rtl
-- MachineType
-- mountDisk
+- appInit
+- Rig
 - Decoder
 - Png.cpp
 - state_
@@ -378,8 +378,8 @@
 - PlayerOptions
 - MemEditUi
 - FloppyDatCases
-- InterruptRig
-- NfVdiActivity
+- undocumented
+- Station de travail NeoST
 - HLine
 - Key
 - `hd/` — disques durs
@@ -389,13 +389,13 @@
 - setup_silicon_refs.sh
 - Rig
 - Rig
-- CrtParams
+- M68kException
 - fastram_fastpath_logic.cpp
 - run_moira_runner.sh
 - Key
 - Dsp56001Sci.cpp
 - HeatPending
-- Rig
+- SampleRing
 - on
 - Cache
 - UserLayouts.cpp
@@ -412,37 +412,37 @@
 - nat
 - vector
 - cstdio
-- Rig
+- GemdosContent
 - Inventaire de la chasse aux étalons Atari, 2026-12-10
 - env
 - Dev
-- GemdosContent
+- GemdosContent.cpp
 - u64
-- DEV.md — Guide développeur NeoST
-- wsNotify
+- Scu
+- onPointerLockChange
 - Bot
 - MidiTimecode.hpp
-- HeatMapView.hpp
+- WatchSpec.hpp
 - src_libretro_inputmap
 - Steem SSE 4.2.1 (SVN r1514) contre NeoST et Hatari : MFP, interruptions, 68000, blitter
 - .saver
 - Catalogues des disquettes de compilation
 - SpinKey
 - Gen
-- SdlcRig
+- .onSerialEvent
 - Écarts voulus — ne pas réaligner
 - helpLines
 - CellTrack
-- Prog
+- tt_mmu030_logic.cpp
 - Touch
 - Blitter et IRQ MegaSTE : contrôle des domaines d'horloge
-- gemdos_content_logic.cpp
+- Rig
 - Banc différentiel Moira ↔ fx68k — le 68000 nu contre le RTL
 - Route
 - EscpModel
 - Frontend & outillage
 - paint_model_logic.cpp
-- debugger_logic.cpp
+- TtLan
 - WorkstationRun
 - Rig
 - retro_camera_callback
@@ -473,17 +473,17 @@
 - main_android.cpp
 - retro_netpacket_callback
 - Rig
-- SccModemPort
-- Session
+- ModemPort
+- testSession
 - steps
-- NfHostFs.cpp
-- Passes d'audit et chasses aux bugs
-- MachinePreset
+- .device
+- DmaEvent
+- TosInfo
 - ActionDef
-- ResetRig
-- SoftFloatDecimal.hpp
+- testMediaState
+- ConfigPath.cpp
 - retro_hw_upscaler_inputs
-- PerfWindow
+- Pending
 - Stats
 - retro_vfs_file_identity
 - Sources de test relevées sur le fer
@@ -492,17 +492,17 @@
 - Rig
 - Validation sur matériel réel — registre par cible
 - PaintModel.cpp
-- convert
+- main
 - Sector
 - retro_location_callback
 - retro_game_info_ext
-- EchoClockRig
+- Key
 - DirectionSource
 - retro_midi_interface
 - retro_hw_upscaler_request
 - Preview
 - Timing
-- .move
+- NfHostFs.cpp
 - NeoST for RetroArch
 - Rig
 - retro_hw_render_interface_type
@@ -510,7 +510,7 @@
 - NeoST — règles et routage
 - MoiraExecMMU_cpp.h
 - NatFeats
-- run
+- drawStKiosk
 - Accent
 - Échelle des références
 - Cond
@@ -530,41 +530,41 @@
 - retro_display_geometry
 - retro_hw_upscaler_image
 - retro_savestate_context
-- Region
+- CellRef
 - retro_video_views
 - retro_vr_hand_state
 - Act
 - Frame
 - File
 - Le mode serveur de `neost-headless` : piloter NeoST depuis l'extérieur
-- Sector
+- Device
 - retro_link_wait
 - retro_core_option_definition
 - retro_display_metadata
 - NfHostFs
-- DebugLaunch.hpp
+- debug_launch_logic.cpp
 - Rig
 - `linux/` — Linux/m68k sur Falcon030, Falcon à 68040 et TT030
 - Frame
 - 9. BadMooD 2.01 dans Hangar, NeoST face à Hatari (2026-12-10)
-- Info
+- drawRomsWindow
 - retro_vr_head_pose
-- Rig
-- VideoWriteLog
+- Scheduler
+- PixelMap
 - retro_sensor_interface
 - Ncr5380
-- FpuFormats.cpp
+- otherPaths
 - jobs
 - DebugView
 - .draw
 - retro_link_port_info
 - SDK LZMA — décodeur 7z vendorisé
-- ArchState
+- RomImage
 - Options
-- zipfile
+- run_os_judges.py
 - Rig
 - retro_vr_pose
-- testHostFrontend
+- HeldKeys
 - A. CONSTATS UTILES
 - testSpectrum512
 - ButtonDef
@@ -575,29 +575,29 @@
 - Device
 - Sdlc
 - retro_controller_info
-- archive_total_logic.cpp
+- check_hog_park.py
 - Nova VME et ET4000AX
 - Surface
-- SaveSector
-- appInit
-- PlayerOptions.cpp
+- drawKeyboardWindow
+- DriveSound
+- Action
 - NetUSBee : Ethernet et périphériques USB
+- Set
 - Rig
-- .loadOverlayBytes
-- FloppyCatalog
+- ArrayMemory
 - State
 - Board
-- MediaScan.cpp
+- PsgBusRig
 - MediaMenu
 - RomProbe.cpp
 - Osk.cpp
 - Limits
-- drawLevelsWindow
+- Level
 - MegaSteBusComparison
 - Domain
 - Runtime
 - main
-- FirstResetRig
+- drawTosInstall
 - RELEASES_PASSEES.md
 - PadState
 - Held
@@ -606,10 +606,10 @@
 - package_libretro.sh
 - A11 — l'oracle Hatari entre en CI, et sa première exécution trouve deux références non re-dérivables (2026-09-01)
 - retroarch_try.sh
-- NoticeState
-- .setCallback
+- Meta
+- .write8
 - OskFilter
-- main
+- Labels
 - Rig
 - AndroidHw
 - IpfImage.cpp
@@ -621,279 +621,217 @@
 - Options
 - DockLayout.cpp
 - MemoryPattern
-- CdImage.cpp
+- .asyncBaud
 - Reader
-- FloppyCatalog.cpp
+- WrittenTrack.cpp
 - build_kernel.sh
 - impl_
-- EmuFiber.cpp
+- CoreLogLevel
 - pgo_build.sh
 - run_server_equiv.py
 - Discipline de release — NeoST
 - RateInfo
-- testList
-- StopRig
+- Kind
+- FdcSound
 - Rig
 - HostSpace
 - compileShader
 - YmDump
 - libretro
-- OpenDest
+- After
 - Flow
 - FileHandle
-- ModemPort
+- MfpModemPort
 - Visibilité et contacts
-- PsgResetRig
+- boot
 - retro_video_screen_buffer
-- runDueFrames
+- VideoRecorder
 - run_libretro.py
 - 7zBuf.c
 - Page
 - Wait
-- RestartUndo
+- Port
 - release-watch
 - retro_power_state
-- case_ikbd_real_mouse
+- SysExJob
 - cpu_stop_irq_logic.cpp
 - HostDir
-- FpuFrameType
+- Scope
 - StxStats
-- Checks
-- produceAudioFrame
+- .readWav
+- FalconMonitor
 - CustomW
 - Rustines d'Hatari et de Steem SSE : base de travail
-- Checks
-- VideoGeometry
+- stx_deleted_track_logic.cpp
+- Source
 - HostReg
-- BreakCompare
+- Phase
 - net-off
 - presentFrame
 - Kind
 - run_falcon_sound.py
 - NeoST 0.7.0 — migration du cœur 68000
-- fpu_decimal_oracle.cpp
-- fuzzUsb
-- printTop
+- keysFor
+- Bind
+- Import pour la 0.7.0
 - GenOptions
-- .customWriteDispatch
-- paysage
+- Voice
+- Insn
 - willInterrupt
 - make_overscan_lr.py
-- Insn
+- operand_flow_logic.cpp
 - Accented
 - KeyFlags
 - utcOffset
-- string
+- KnownTos
 - build_libretro_pgo.sh
-- GuiMemory
+- add
 - apt-main-mirror.sh
 - libretro
-- midi_irq_timing_logic.cpp
+- Lines
 - make_respulse_test.py
-- stx_sector_dam_logic.cpp
+- testStxSectorDam
 - Sources de test grade A — son et entrées-sorties (YM2149, son DMA/LMC1992, MFP, ACIA/IKBD, FDC, RTC, SCC, cartouche de diagnostic)
 - PaintFiles.cpp
-- CPpmd7_Context_
+- parseTtRamMiB
 - make_disk
 - struct
-- Rig
-- Memo
+- Random
+- DeferredKey
 - retro_execution_phase
-- WireTrace
+- Span
 - case_audio_output_filter
-- DacSample
+- Result
 - 7zCrc.c
 - NfClipboard.hpp
 - StKeysSymbolic.cpp
-- Image
-- ScreenFit
+- KioskKey
+- retro_core_option_v2_category
 - DeviceProfile
 - Entry
 - Workstation
 - retro_system_info
 - hostfs-windows
-- .videl
+- Machine.cpp
 - bisect_build.sh
 - crossbar_diff/build.sh
 - dsp_lockstep/build.sh
-- Kind
+- retro_device_power
 - drawBeamInspector
-- testFdcSectorSizeSwitch
-- sortie.sh script
+- fdc_sector_size_switch_logic.cpp
+- retro_vr_eye
 - retro_video_decode_frame
 - Les extensions, une par une
 - Rig
-- ikbd_irq_timing_logic.cpp
-- PixelFeed
-- .bootRom
-- RegionSpan
-- Item
+- retro_vr_reference_space
+- Slice
+- Checks
+- testFalconIde
+- Checks
 - PalWrite
-- Stream
+- Checks
 - makeDisk
 - LevelEntry
-- Rig
+- testIkbdMonitor
 - Transfer
-- testFdcTrackIdLocation
+- fdc_track_id_location_logic.cpp
 - retro_calendar_time
-- HeatExecState
-- FloatFlags
+- testStxSectorRewrite
+- dma_sequence
 - assemble
-- Base
-- Level
+- dataCallback
+- write_info_plist.sh
 - CdRequest
 - retro_system_content_info_override
 - HeatMapView.cpp
-- QuartzInfo
+- Accent
 - SystemVariable
 - retro_audio_sample_multi_callback
 - retro_frame_time_callback
-- Dest
-- AtcLine
-- GemdosHd::unmount
-- Indexed
+- retro_memory_map
+- retro_message
+- .initDrives
+- Image
 - retro_exec_mem_alloc
 - Bytes
 - paint_image_logic.cpp
 - string
 - Kind
-- SessionConfig
+- retro_variable
 - retro_log_level
-- Phase
+- testIkbdSciFraming
 - Tool
-- Options
+- testSccAsync
 - DateTime
-- decodeSpc
+- Horodatage MFP clarifié, sondes vidéo/FDC/blitter ajoutées (2026-10-19)
 - retro_hw_render_context_negotiation_interface_type
-- Rig
-- Comparaison des cœurs libretro
-- Banc du blitter — NeoST contre `stBlitter.sv` et fx68k
-- stx_absent_track_logic.cpp
+- Le halt du 68000 s'annonce (double faute de bus/adresse) (2026-08-25)
+- elf/build.sh
+- Balayage GLUE — la machine de NeoST contre le modèle GSTMCU
+- cstring
 - stx_read_address_crc_logic.cpp
 - retro_subsystem_rom_info
 - steps
 - Slirp : le « dernier pas » est clos — 5/5, le coupable était Little Snitch (2026-08-27)
-- View
-- Step
-- AxisLabel
-- ComposeStats
-- Stats
 - 0.5.1 — Windows, et le vrai paquet Pi 400 (2026-08-10)
 - Demo
-- Fdc::onFdcEvent
 - Phase
 - MenuKey
 - Candidates
 - WatchKind
-- Kind
 - Audit des 41 annotations E de NeoST 0.7.7
 - Options
 - Rig
-- .setDateTime
 - retro_vr_eye_state
 - Mode
-- Rect
-- Checks
 - Checks
 - CustomR
 - proposal-message-draft.md
 - JoystickMode
-- writeStx
-- boot_failure_floppy
-- Checks
-- Précision cycle — modèle, acquis, restant (oracle : Hatari)
-- case_halt_recovery
+- stx_data_crc_write_logic.cpp
 - src_io_ikbd
 - Rig
-- 10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)
 - frame
 - Rig
 - DtaResult
 - Link
 - ImDrawList
 - HeatDockState
-- FrameGeometry
-- SmallRam
 - .push
 - .revert
 - PortDevices
-- Clip
 - Result
 - La carte, point par point
 - src_io_ipfimage
-- Oracle
+- Rig
 - StKeyboardLayout.cpp
 - HayesModem::DialJob
-- Checks
+- stx_sector_rewrite_logic.cpp
 - retro_av_enable_flags
-- case_load_unload_cycles
 - ToolInfo
-- Rig
 - Dsp56001::Core::dsp_update_rn_bitreverse
-- retro_audio_callback
 - retro_game_geometry
 - ColorWrite
-- NeoST Megademo · Iron Dawn
 - Synth
 - AndroidRom
-- Checks
 - Monitor
-- case_video_formats
 - Result
-- Checks
 - Layout
 - MediaAction
-- 1. YM2149 : tables de volume mesurées, enregistrements, licences
-- Checks
-- 3. MFP 68901 (timers, IACK, GPIP, USART), ACIA 6850, IKBD HD6301, boucles MIDI
-- 4. Disquette : WD1772 + DMA, captures de préservation, mesures de timing
-- 5. Cartouche de diagnostic Atari, RTC RP5C15, SCC Z85C30
 - HeatKeyOwner
-- 6. Inventaire de synthèse
 - Checks
 - Mc146818.hpp
-- Target
-- retro_fastforwarding_override
 - Checks
-- retro_message_type
-- Checks
-- Source
-- Checks
-- Options
 - Checks
 - Checks
 - retro_camera_buffer
-- .__init__
-- Checks
+- libretro_frontend.py
 - AGENTS.md
-- Checks
-- Steem SSE, second témoin
-- neostmegademo-belier/build.sh
-- EM_JS
-- Pour le TT et le Falcon, le débit mémoire est le seul juge du fer
 - retro_savestate_lifetime
-- case_mouse_source_tuning
 - AccessWidth
-- LLE ou HLE : à quel niveau NeoST émule chaque partie
-- PrecSave
-- Output
-- .resume
-- FillStyle
-- Dsp56001Core.hpp
-- retro_rumble_effect
-- Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)
-- 0.7.8.md
-- retro_vfs_authorized_location
-- HardDiskSlots
-- Picture
 - Checks
+- fdc_written_marks_logic.cpp
 - Checks
-- Checks
-- Checks
-- Checks
-- Checks
-- WatchSpan
-- .operator()
 - Point
 - previous_states/README.md
 
@@ -902,29 +840,29 @@
 2. `Changelog — NeoST` - 518 edges
 3. `Instr` - 457 edges
 4. `u32` - 452 edges
-5. `App` - 423 edges
-6. `Machine` - 357 edges
-7. `Bus` - 342 edges
-8. `Shifter` - 333 edges
-9. `Cpu68k` - 332 edges
+5. `App` - 424 edges
+6. `Machine` - 377 edges
+7. `Bus` - 344 edges
+8. `Cpu68k` - 334 edges
+9. `Shifter` - 334 edges
 10. `Fdc` - 325 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Disque hôte GEMDOS : un appel n'est plus jamais servi deux fois (2026-10-01)` --references--> `illegalOpcodeHook()`  [INFERRED]
-  CHANGELOG.md → extern/moira/Moira/MoiraInterface.h
-- `Audit doc↔code, compteur vidéo 22 bits, `$FF8261`/res 3, repos GPIP matériel, RAM 2,5 Mo (2026-10-20)` --references--> `ramBanks()`  [INFERRED]
-  CHANGELOG.md → src/core/Bus.cpp
 - `Ordre de livraison` --references--> `NeostMoira`  [INFERRED]
   docs/MIGRATION_MOIRA_070.md → src/core/Cpu68k.cpp
-- `Commentaires code (signalés au passage)` --references--> `kHblOff()`  [INFERRED]
-  docs/archive/HATARI_MAPPING_AUDIT_2026-07.md → src/core/Machine.cpp
 - `Inventaire des hypothèses ST dans le code (2026-11-10)` --references--> `MachineType`  [INFERRED]
   CHANGELOG.md → src/core/MachineType.hpp
+- `Passe de cohérence doc ↔ code, 3ᵉ tour (2026-08-19)` --references--> `envFlag()`  [INFERRED]
+  CHANGELOG.md → src/core/ShifterInternal.hpp
+- `Verrouillage pour une expo publique` --references--> `saveConfig()`  [INFERRED]
+  packaging/raspberry/README.md → src/gui/App.cpp
+- `Ce que la 0.6.1 emporte, déjà dans `main`` --references--> `writeConfigAtomic()`  [INFERRED]
+  docs/archive/RELEASES_PASSEES.md → src/gui/AppConfig.cpp
 
 ## Import Cycles
 - None detected.
 
-## Communities (902 total, 83 thin omitted)
+## Communities (840 total, 83 thin omitted)
 
 ### Community 0 - "Instr"
 Cohesion: 0.01
@@ -936,79 +874,79 @@ Nodes (293): App, archHashEvery, arrowPresses, audio, audioRate, autoCartKey, au
 
 ### Community 2 - "u32"
 Cohesion: 0.04
-Nodes (225): Moira::cyclesDiv(), Moira::setUndefinedDIVU(), Moira::dasmAbcdEa(), Moira::dasmAbcdRg(), Moira::dasmAdda(), Moira::dasmAddEaRg(), Moira::dasmAddiEa(), Moira::dasmAddiRg() (+217 more)
+Nodes (224): Moira::cyclesDiv(), Moira::setUndefinedDIVU(), Moira::dasmAbcdEa(), Moira::dasmAbcdRg(), Moira::dasmAdda(), Moira::dasmAddEaRg(), Moira::dasmAddiEa(), Moira::dasmAddiRg() (+216 more)
 
 ### Community 3 - "subprocess"
 Cohesion: 0.03
-Nodes (83): construit(), mesure(), changes(), main(), main(), function(), run(), main() (+75 more)
+Nodes (94): changes(), main(), execute(), main(), build_variant(), pcs(), replace_once(), build() (+86 more)
 
 ### Community 4 - "FloppyCompatibility"
 Cohesion: 0.03
-Nodes (73): cartridgeExtension(), cdImageExtension(), drawCartPage(), drawDiskLibraryPage(), drawFloppyCompatibility(), drawHardDiskPage(), findFloppyCompatibility(), FloppyCompatibility (+65 more)
+Nodes (72): cartridgeExtension(), cdImageExtension(), drawCartPage(), drawDiskLibraryPage(), drawFloppyCompatibility(), drawHardDiskPage(), findFloppyCompatibility(), FloppyCompatibility (+64 more)
 
 ### Community 5 - "Shifter"
 Cohesion: 0.01
-Nodes (114): Shifter::applyShifterBusAlignment(), Shifter::beginTtFrame(), Shifter::blankVidelFrame(), Shifter::configureTtFrame(), Shifter::finishTtFrame(), Shifter::syncCpuBus(), Shifter, activeX_ (+106 more)
+Nodes (115): Le zoom auto cadrait Enchanted Land sur 416 px de large pour une image de 320 (2026-09-02), Shifter::beginTtFrame(), Shifter::beginVidelFrame(), Shifter::geometry(), Shifter, activeX_, activeY_, colorWrites_ (+107 more)
 
 ### Community 6 - "Mfp"
 Cohesion: 0.02
-Nodes (171): 2026-11-27 — Restes de la chasse : TAI au RESET, états forgés, web, fuzz des archives, A42 soldé : l'élection de l'IRQ MFP voit enfin tout le lot de dispatch (2026-09-03), A43, MFP : élection par priorité fixe, Fuzion à l'appui (2026-11-10), Audit Hatari, 5ᵉ passe : statuts remis en phase, chantiers Super Hang-On et Rick Dangerous (2026-07-07, complétée le 2026-07-08), Closure (Sync) boote : datation des écritures freq/res par parité d'accès (2026-08-12), L'élection de l'exception MFP : la règle chronologique existait mais ne pouvait jamais s'appliquer (2026-09-02), Les trois autres pistes « Super Hang-On » d'Hatari, instruites (2026-09-02), Super Hang-On : le vrai coupable était `MFP_UpdateTimers` — que j'avais porté puis retiré le matin même (2026-09-02) (+163 more)
+Nodes (151): 2026-11-27 — Restes de la chasse : TAI au RESET, états forgés, web, fuzz des archives, 2026-12-05 — MFP : décompte engagé à l'arrêt ; ST Connexion débloqué, Obnoxious réduite, A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28), A43, MFP : élection par priorité fixe, Fuzion à l'appui (2026-11-10), L'élection de l'exception MFP : la règle chronologique existait mais ne pouvait jamais s'appliquer (2026-09-02), Les trois autres pistes « Super Hang-On » d'Hatari, instruites (2026-09-02), 3. Vecteur MFP choisi trop tôt dans l'IACK, Fuzion CD Menus 77, 78, 84 : la priorité fixe du MFP suffit (2026-11-10) (+143 more)
 
 ### Community 7 - "Ikbd"
 Cohesion: 0.01
-Nodes (125): Ikbd, absMaxX_, absMaxY_, absX_, absY_, aciaClockInitialized_, asMagic_, asReadCount_ (+117 more)
+Nodes (133): Ikbd::customReadDispatch(), Ikbd, absMaxX_, absMaxY_, absX_, absY_, aciaClockInitialized_, asMagic_ (+125 more)
 
-### Community 8 - "MoiraTypes.h"
+### Community 8 - "CPUModel"
+Cohesion: 0.08
+Nodes (32): Moira::availabilityMask(), Moira::getAddrMask(), Moira::getCacrMask(), Moira::hasFPU(), Moira::isAvailable(), Moira::isValidExt(), Moira::createJumpTable1(), Moira::createJumpTable10() (+24 more)
+
+### Community 9 - "write_prg"
 Cohesion: 0.02
-Nodes (98): Moira::readM(), Moira::readOp(), Moira::writeM(), Moira::isValidExtFPU(), Moira::availabilityMask(), Moira::getAddrMask(), Moira::getCacrMask(), Moira::isAvailable() (+90 more)
-
-### Community 9 - "write_floppy"
-Cohesion: 0.04
-Nodes (30): case_aspect_tv(), case_autorun(), case_autorun_other_disk(), case_autorun_runahead(), case_disk_control_state(), case_drive_overlay(), badge(), pixels() (+22 more)
+Nodes (63): sandbox(), main(), run(), verdicts(), fat16_volume(), alloc(), fat(), ide_disk() (+55 more)
 
 ### Community 10 - "Machine"
 Cohesion: 0.01
-Nodes (138): 2026-11-24 — Web : disques durs dans la page, lien de cours, états avec disquettes, 2026-12-04 — TT030 et Falcon030 : restes des lots, 4. Ce qui RESTE — l'angle « précision cycle », ✅ Beam-sync : CLOS (2026-07-09, complété 2026-08-06) — ex-P1 de tête, P2 — Blitter non-hog (`blitter.c:251,395`), P2 — Restes vidéo « plan », P3 — Horloges & divers, P3 — Précision « démos extrêmes » (+130 more)
+Nodes (137): 15. E/S : imprimante, joypads, joysticks — `Machine.cpp`, `StePads.hpp`, `JoystickInput.hpp` ↔ `psg.c`, `printer.c`, Faux positifs, Refermés, Écarts ouverts, Écarts voulus — ne pas réaligner, Machine::applyDspReset(), Machine::closePrinterFile(), Machine::diskSettle() (+129 more)
 
 ### Community 11 - "ConfigUi"
 Cohesion: 0.01
-Nodes (152): ConfigUi, cartsDir, cfg, cfgDirty, color, compDisks, curGemdos, curSd2 (+144 more)
+Nodes (153): ConfigUi, cartsDir, cfg, cfgDirty, color, compDisks, curGemdos, curSd2 (+145 more)
 
 ### Community 12 - "Fdc"
-Cohesion: 0.03
-Nodes (95): 2026-11-27 — Fuzz du chargement des états (A44) ; le web ne recrée plus hors de ses dossiers, Écarts voulus — ne pas réaligner, Bus, Fdc::bytesPerTrack(), Fdc::canHandleDensity(), Fdc::currentSide(), Fdc::cyclesPerRev(), Fdc::densityFactor() (+87 more)
+Cohesion: 0.02
+Nodes (104): 2026-11-27 — Fuzz du chargement des états (A44) ; le web ne recrée plus hors de ses dossiers, Refermés, Écarts voulus — ne pas réaligner, Bus, cmdType(), Fdc::bytesPerTrack(), Fdc::canHandleDensity(), Fdc::currentSide() (+96 more)
 
 ### Community 13 - "DmaSound"
 Cohesion: 0.02
-Nodes (122): 2026-12-05 — DSP56001 : erreurs du SSI d'après le manuel, rustine d'Hatari retirée, Le fetch du son DMA se mesure enfin — et c'est l'oracle qui ne se reproduit pas (2026-09-02), Page Sound : mixeur par source + choix MT-32 / CM-32L (2026-08-21), Audit de cartographie Hatari ↔ NeoST — tables du 2026-07-08 (archive), ✗ Candidats réfutés (mémo anti-faux-positifs), P4 — Audio (registre-exactitude et chaîne STE), Prochains travaux de précision, P2 — Son DMA STE (`dmaSnd.c:737`) (+114 more)
+Nodes (94): Écarts ouverts, Bus, DmaSound::decodeMicrowire(), DmaSound::fifoPull(), DmaSound::fifoSetStereo(), DmaSound::gainLeft(), DmaSound::gainRight(), DmaSound::hasTaiShiftRegister() (+86 more)
 
 ### Community 14 - "Bus"
 Cohesion: 0.01
-Nodes (113): Blitter, Bus, blitter, blitterCountCpu, blitterMasterAccess, blitterWinEnd, blitterWinStart, bootOverlay (+105 more)
+Nodes (119): 2026-11-30 — Cartouche STE relogée : un seul décodage du port, 2026-12-04 — TT et Falcon : outils d'observation et débit du 68030, 2026-12-05 — Falcon030 à 68040 générique, expérimental, Audit doc↔code, compteur vidéo 22 bits, `$FF8261`/res 3, repos GPIP matériel, RAM 2,5 Mo (2026-10-20), Performance du cœur : ~2,4× sur la même machine, à sortie octet-identique (2026-08-02), Pilotage externe déterministe de NeoST (2026-09-04), Écarts voulus — ne pas réaligner, Plan mémoire et MMU (+111 more)
 
-### Community 15 - "SoftFloatX80.hpp"
-Cohesion: 0.16
-Nodes (59): Audit Hatari, 6ᵉ passe : chasse avant release (2026-07-12), Bug hunt passes 1-3 + CI de release (2026-07-31), Refermés, add(), add128(), add192(), addSigs(), compare() (+51 more)
+### Community 15 - "src_io_softfloatfpsp"
+Cohesion: 0.08
+Nodes (144): Bug hunt passes 1-3 + CI de release (2026-07-31), Refermés, FPU MC68881, div128by128(), float128toint64(), fromDecimal(), fromDecimalRaw(), fromPacked() (+136 more)
 
 ### Community 16 - "Moira"
 Cohesion: 0.01
-Nodes (86): Moira::build(), Moira::checkForIrq(), Moira::configureUnits(), Moira::getFC(), Moira::halt(), Moira::Moira(), Moira::pollIpl(), Moira::setFC() (+78 more)
+Nodes (102): Moira::build(), Moira::checkForIrq(), Moira::halt(), Moira::Moira(), Moira::pollIpl(), Moira::version(), Moira, budget (+94 more)
 
 ### Community 17 - "GemdosHd"
 Cohesion: 0.02
 Nodes (69): Bus, GemdosHd::partitionCount(), Cpu68k, GemdosHd, actPd_, autoFilter_, autoPrg_, BASE_FILEHANDLE (+61 more)
 
 ### Community 18 - "heatmapview_logic.cpp"
-Cohesion: 0.11
-Nodes (51): cellAddress(), cellOrigin(), composeColumn(), cumulativeLevel(), describeBus(), horizonStamps(), LevelTable, fade_ (+43 more)
+Cohesion: 0.09
+Nodes (57): cellAddress(), cellOrigin(), changedPages(), chipLongName(), composeColumn(), cumulativeLevel(), describeBus(), horizonStamps() (+49 more)
 
 ### Community 19 - "Core"
-Cohesion: 0.08
-Nodes (24): classify(), run_one(), Core, append_prg(), case_autostart_state_new_instance(), case_cartridge_with_media(), case_embedded_firmware(), case_falcon_state() (+16 more)
+Cohesion: 0.07
+Nodes (26): classify(), run_one(), Core, append_prg(), case_autostart_state_new_instance(), case_cartridge_with_media(), _env(), case_embedded_firmware() (+18 more)
 
 ### Community 20 - ".write16"
-Cohesion: 0.04
-Nodes (52): 2026-12-04 — Cache du TT après un DMA SCSI, CD-ROM dans le GUI et libretro, 10. NeoST Workstation : la RAM rapide du 68040 (2026-12-18), cpuFastLimit(), romFastSize(), read16(), main(), testAciaOddByte(), main() (+44 more)
+Cohesion: 0.03
+Nodes (58): 10. NeoST Workstation : la RAM rapide du 68040 (2026-12-18), cpuFastLimit(), romFastSize(), main(), testAciaOddByte(), Rig, blitter, bus (+50 more)
 
 ### Community 21 - "Config"
 Cohesion: 0.01
@@ -1016,31 +954,31 @@ Nodes (131): Config, acsi, audioLatencyMs, autoDongle, autoZoom, cart, cartbutto
 
 ### Community 22 - "UsbDevice"
 Cohesion: 0.05
-Nodes (32): setup_, UsbDevice, blocks_, buttons_, configuration_, controlStall_, cswStatus_, dataLeft_ (+24 more)
+Nodes (33): setup_, UsbDevice, blocks_, buttons_, configuration_, controlStall_, cswStatus_, dataLeft_ (+25 more)
 
 ### Community 23 - "sys"
 Cohesion: 0.03
-Nodes (31): main(), relocs(), entry(), main(), lexemes(), main(), EtalonCases, Handler (+23 more)
+Nodes (38): main(), relocs(), entry(), main(), lexemes(), main(), EtalonCases, Handler (+30 more)
 
 ### Community 24 - "BareMoira"
-Cohesion: 0.13
-Nodes (11): BareMoira, done, IrqEv, level, t, irqIdx, irqs, nEmit (+3 more)
+Cohesion: 0.10
+Nodes (16): IrqMode, AUTO, SPURIOUS, UNINITIALIZED, USER, BareMoira, done, IrqEv (+8 more)
 
 ### Community 25 - "MidiAcia"
 Cohesion: 0.05
-Nodes (35): MIDI IN — l'ACIA tire à 31 250 bauds au lieu d'une rafale par trame (2026-08-29), MIDI — NeoST choisit son appareil, dans les deux sens (2026-08-29), Sorties MIDI hôte : synthé GM, port CoreMIDI, Roland MT-32/CM-32L (Munt) — livraison sans gigue (2026-08-21), Réseau — extensions NeoST (INACTIVES par défaut, cf. `docs/EXTENSIONS.md`), App::midiInApply(), App::midiRingApply(), , ACIA_IRQ (+27 more)
+Nodes (38): MIDI IN — l'ACIA tire à 31 250 bauds au lieu d'une rafale par trame (2026-08-29), MIDI — NeoST choisit son appareil, dans les deux sens (2026-08-29), Sorties MIDI hôte : synthé GM, port CoreMIDI, Roland MT-32/CM-32L (Munt) — livraison sans gigue (2026-08-21), Anneau MIDI réseau — MIDIMaze en ligne (`--midi-net H:P[:L]`), 6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`, Faux positifs, Refermés, Écarts voulus — ne pas réaligner (+30 more)
 
 ### Community 26 - "MoiraDataflow_cpp.h"
 Cohesion: 0.02
-Nodes (120): 2026-11-30 — Moira amont : `67e7a468` → `57a7035f`, 5.a Modèles, 5.b Le 68040 dans Moira, point par point, 5.c Ce que NeoST a dû patcher pour le 68030 et ce qui serait à refaire, 5.d Tests disponibles, 5. Manques dans Moira (épingle `5011f37f` + patches NeoST), Ce que la porte ne couvre pas, à rejouer à part, Ce que NeoST attend du cœur (+112 more)
+Nodes (116): 2026-11-30 — Moira amont : `67e7a468` → `57a7035f`, Disque hôte GEMDOS : un appel n'est plus jamais servi deux fois (2026-10-01), 5.a Modèles, 5.b Le 68040 dans Moira, point par point, 5.c Ce que NeoST a dû patcher pour le 68030 et ce qui serait à refaire, 5.d Tests disponibles, 5. Manques dans Moira (épingle `5011f37f` + patches NeoST), Ce que la porte ne couvre pas, à rejouer à part (+108 more)
 
 ### Community 27 - "Cpu68k"
 Cohesion: 0.02
-Nodes (98): Autostart `--auto`, EMail 1.56, chasse aux bugs (2026-10-24), Horodatage MFP clarifié, sondes vidéo/FDC/blitter ajoutées (2026-10-19), Le halt du 68000 s'annonce (double faute de bus/adresse) (2026-08-25), IrqMode, AUTO, SPURIOUS, UNINITIALIZED, USER (+90 more)
+Nodes (109): Autostart `--auto`, EMail 1.56, chasse aux bugs (2026-10-24), IACK MFP +4 cyc (raster Super Hang-On verrouillé à l'oracle) + chaîne son STE fidèle (2026-08-06/07), Le CPU (Moira, cycle-exact), Écarts voulus — ne pas réaligner, Bus, bus error & cartouches de diagnostic, blitterAccessBegin(), blitterAccessEnd(), busOfClock() (+101 more)
 
 ### Community 28 - "u8"
 Cohesion: 0.02
-Nodes (98): AtcEntry, busError, ci, fc, history, logical, modified, physical (+90 more)
+Nodes (94): AtcEntry, busError, ci, fc, history, logical, modified, physical (+86 more)
 
 ### Community 29 - "UltraSatan"
 Cohesion: 0.05
@@ -1052,11 +990,11 @@ Nodes (47): mk_host(), mk_rel(), mk_leak(), mk_main(), kept(), t(), A(), build()
 
 ### Community 31 - "Dsp56001::Core"
 Cohesion: 0.00
-Nodes (84): Dsp56001::Core, bpCount, bpHit, bpHitPc, bpMap, bpSkip, effects, hostSyncCycle (+76 more)
+Nodes (85): Dsp56001::Core::ssiIntRun(), Dsp56001::Core, bpCount, bpHit, bpHitPc, bpMap, bpSkip, effects (+77 more)
 
-### Community 32 - "shutil"
-Cohesion: 0.04
-Nodes (62): Le FPU arrondissait deux fois — et son banc de test ne voyait pas les tests qu'on lui ajoutait (2026-09-02), contact_sheet(), main(), inputs(), main(), play(), apply(), h() (+54 more)
+### Community 32 - "run_fx68k_bench.py"
+Cohesion: 0.12
+Nodes (22): build(), build(), main(), build_fx68k(), compare(), cut(), first_frame_write(), fmt() (+14 more)
 
 ### Community 33 - "Dsp56001Ops.cpp"
 Cohesion: 0.03
@@ -1071,227 +1009,227 @@ Cohesion: 0.06
 Nodes (32): runs-on, steps, timeout-minutes, NEOST_MCPU, NEOST_VERSION, mcpu, jobs, borne (+24 more)
 
 ### Community 36 - "YM2149"
-Cohesion: 0.02
-Nodes (75): Le PSG grésillait dans Super Hang-On : un digidrum à 45 kHz décimé de 61 % (2026-09-02), 5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`, Faux positifs, Audio, YM2149::tapApplyRegs(), YM2149::tick250(), fixedToSample(), rndCompute() (+67 more)
+Cohesion: 0.03
+Nodes (82): Le PSG grésillait dans Super Hang-On : un digidrum à 45 kHz décimé de 61 % (2026-09-02), docs/HATARI_DIVERGENCES.md, 5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`, 7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`, Faux positifs, Faux positifs, Faux positifs, Refermés (+74 more)
 
 ### Community 37 - "FirmwareCatalog.cpp"
-Cohesion: 0.05
-Nodes (48): expectedTosSize(), inspectRom(), KnownTos, country, crc, kib, version, lower() (+40 more)
+Cohesion: 0.24
+Nodes (12): expectedTosSize(), inspectRom(), lower(), machinesForTos(), planRomInstall(), romLabel(), romMachines(), scanRoms() (+4 more)
 
 ### Community 38 - "ParentDirTime"
 Cohesion: 0.22
 Nodes (4): ParentDirTime, dir_, ok_, time_
 
 ### Community 39 - "libretro_bench.py"
-Cohesion: 0.03
-Nodes (53): digest(), main(), measure(), execute(), launcher(), main(), prepare_hatari(), aggregate() (+45 more)
+Cohesion: 0.04
+Nodes (45): execute(), main(), prepare_hatari(), activate(), alt_enter(), front_pid(), launch(), main() (+37 more)
 
-### Community 40 - "Asm"
-Cohesion: 0.06
-Nodes (36): main(), seen(), media_prg(), Session, build_code(), build_prg(), check_record(), check_rw_pos() (+28 more)
+### Community 40 - "Scc"
+Cohesion: 0.08
+Nodes (27): Écarts voulus — ne pas réaligner, SCC — générateur de débit (actualisé le 2026-10-18), SCC Z85C30 (Mega STE), appendWireByte(), brgSource(), Scc::advanceSdlcRx(), Scc::getVectorStatus(), Scc::processIack() (+19 more)
 
 ### Community 41 - "MidiRing"
-Cohesion: 0.08
-Nodes (21): MidiRing::close(), MidiRing, fd_, haveOldSession_, haveSrc_, jitter_, kDefaultListen, kHeader (+13 more)
+Cohesion: 0.06
+Nodes (35): be32(), MidiRing::close(), MidiRing, fd_, haveOldSession_, haveSrc_, jitter_, kDefaultListen (+27 more)
 
-### Community 42 - "GmSynth"
-Cohesion: 0.03
-Nodes (63): controlChange(), GmSynth::available(), GmSynth::clearEvents(), GmSynth::close(), GmSynth::panic(), GmSynth::replayHeld(), GmSynth, anyHeld_ (+55 more)
+### Community 42 - "Mt32Synth"
+Cohesion: 0.04
+Nodes (40): Le synthé GM intégré cesse d'être un privilège macOS (2026-08-30), Son de la démo WASM : les samples redeviennent audibles (2026-08-11), dmaGate_, falconSource_, tap_, MidiOutHost::synthAvailable(), Mt32Synth::available(), Mt32Synth::clearEvents() (+32 more)
 
 ### Community 43 - "CrtEffectStack"
-Cohesion: 0.05
-Nodes (36): CrtEffectStack, errorMsg, failedH, failedW, fbo, firstFrame, initialized, outH (+28 more)
+Cohesion: 0.03
+Nodes (55): CrtEffectStack, errorMsg, failedH, failedW, fbo, firstFrame, initialized, outH (+47 more)
 
 ### Community 44 - "MidiOutHost"
 Cohesion: 0.03
-Nodes (60): Bug hunt sur les travaux du 27-30 août : quatre bugs, quatre correctifs, quatre tests (2026-08-30), Et les trois avertissements que personne ne voyait plus, Le synthé GM intégré cesse d'être un privilège macOS (2026-08-30), DWORD, MidiOutHost::available(), MidiOutHost::backendName(), MidiOutHost::closeDestinations(), MidiOutHost::closeSynth() (+52 more)
+Nodes (67): Bug hunt sur les travaux du 27-30 août : quatre bugs, quatre correctifs, quatre tests (2026-08-30), Et les trois avertissements que personne ne voyait plus, DWORD, MidiOutHost::available(), MidiOutHost::backendName(), MidiOutHost::closeDestinations(), MidiOutHost::closeSynth(), MidiOutHost::closeVirtualPort() (+59 more)
 
 ### Community 45 - "Isp1160"
-Cohesion: 0.04
-Nodes (51): Isp1160::dataPortRead(), Isp1160::poll(), Isp1160::reset(), Isp1160::softReset(), Isp1160::sync(), Isp1160::updateIrq(), Isp1160, atl_ (+43 more)
+Cohesion: 0.03
+Nodes (53): Isp1160::dataPortRead(), Isp1160::poll(), Isp1160::reset(), Isp1160::softReset(), Isp1160::sync(), Isp1160::updateIrq(), Isp1160, atl_ (+45 more)
 
-### Community 46 - "Shifter::glueSelfTest"
-Cohesion: 0.05
-Nodes (20): 2026-11-18 — Haute résolution sur moniteur couleur : trame noire, Cycle 8 (2026-12-05) — STE, Mega STE et WS2 : la ligne stabilisée en haute résolution seule, Écarts ouverts, 2. Vidéo / Shifter / Glue (video.c, spec512.c, conv_st.c), Fin de trame du Shifter dans Vector Rally, Synchronisation CPU dans Vector Rally et Obsession, 2. Le profil de départ (boot TOS 1.62, 300 trames), Shifter::beginFrame() (+12 more)
+### Community 46 - "Shifter.cpp"
+Cohesion: 0.06
+Nodes (26): Écarts ouverts, 2. Vidéo / Shifter / Glue (video.c, spec512.c, conv_st.c), 2. Le profil de départ (boot TOS 1.62, 300 trames), Shifter::applyShifterBusAlignment(), Shifter::beforeTtPaletteChange(), Shifter::beginFrame(), Shifter::blankVidelFrame(), Shifter::configureTtFrame() (+18 more)
 
 ### Community 47 - "main"
 Cohesion: 0.03
-Nodes (52): Headless : `--joy-at`, `--joy-script` et `--mouse-at` deviennent répétables (`OUTIL-1`) (2026-08-25), Rewind::bytes(), Rewind::clear(), Rewind::trim(), Rewind, budget_, interval_, justRestored_ (+44 more)
+Nodes (48): Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02), Headless : `--joy-at`, `--joy-script` et `--mouse-at` deviennent répétables (`OUTIL-1`) (2026-08-25), EmuFiber::supported(), Rewind::bytes(), Rewind::clear(), Rewind::trim(), Rewind, budget_ (+40 more)
 
-### Community 48 - "privateFolder"
-Cohesion: 0.20
-Nodes (16): 2026-11-30 — libretro : reprise d'état sous Windows, carryGameFiles(), contentHash(), insideSaveDir(), makeStage(), neostSaveDir(), privateCopy(), privateFolder() (+8 more)
+### Community 48 - "MeasurementCases"
+Cohesion: 0.05
+Nodes (25): check_midi_performance(), MeasurementCases, hatari(), compare(), linfit(), main(), notes_of(), rd_vlq() (+17 more)
 
-### Community 49 - "argparse"
-Cohesion: 0.03
-Nodes (69): Parcours de conduite, check_sound_capture(), main(), best_shift(), compare(), correlation(), envelope(), floppy_bytes() (+61 more)
+### Community 49 - "compare_titles.py"
+Cohesion: 0.05
+Nodes (45): Parcours de conduite, check_sound_capture(), main(), best_shift(), compare(), correlation(), envelope(), floppy_bytes() (+37 more)
 
 ### Community 50 - "steps"
 Cohesion: 0.07
 Nodes (26): concurrency, cancel-in-progress, group, jobs, oracle, name, on, schedule (+18 more)
 
 ### Community 51 - "Fdc.cpp"
-Cohesion: 0.08
-Nodes (31): 2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur, A14 — `--disk-ro` : une campagne de test ne modifie plus les images du dépôt (2026-08-28), A30 — les parseurs d'images disquette passent au fuzzer, et la CI ne bâtissait pas ce qu'elle lance (2026-08-28), Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06), archSector(), archString(), Fdc::clearHdcIrq(), Fdc::fdcClearIrq() (+23 more)
+Cohesion: 0.07
+Nodes (36): A14 — `--disk-ro` : une campagne de test ne modifie plus les images du dépôt (2026-08-28), A30 — les parseurs d'images disquette passent au fuzzer, et la CI ne bâtissait pas ce qu'elle lance (2026-08-28), Fdc::clearHdcIrq(), Fdc::fdcClearIrq(), Fdc::foundStxSector(), Fdc::mediaSelfTest(), Fdc::msaSelfTest(), Fdc::refreshDriveSide() (+28 more)
 
-### Community 52 - "write_prg"
-Cohesion: 0.05
-Nodes (27): bconout_midi(), case_av_query_after_frequency_change(), case_cdrom_iso(), case_falcon_ide(), case_falcon_ide_order(), case_hard_disk(), case_hard_disk_old_state(), case_hard_disk_restart_runahead() (+19 more)
+### Community 52 - "write_hard_disk"
+Cohesion: 0.06
+Nodes (20): case_cdrom_iso(), case_falcon_ide(), case_falcon_ide_order(), case_hard_disk(), case_hard_disk_old_state(), case_hard_disk_restart_runahead(), case_hard_disk_runahead(), case_hard_disk_standalone() (+12 more)
 
 ### Community 53 - "CdRom"
 Cohesion: 0.03
 Nodes (65): be16(), be32(), CdRom, anchor_, audio_, audioCache_, audioCacheLba_, cache_ (+57 more)
 
 ### Community 54 - "crossbar_logic.cpp"
-Cohesion: 0.14
-Nodes (36): 2026-12-05 — SSI du DSP56001 (suite) ; le son DMA du STE s'arrête sur RESET, DSP56001 dans la machine, 8. Sonolumineszenz dans le GUI d'un MacBook Air (2026-12-10), Interpréteur du DSP et compilation guidée par profil (2026-12-10), Rattrapage du DSP : ce qui coûtait, ce qui a été allégé (2026-12-10), Machine::syncDsp(), check(), checkNear() (+28 more)
+Cohesion: 0.13
+Nodes (35): 2026-12-05 — SSI du DSP56001 (suite) ; le son DMA du STE s'arrête sur RESET, DSP56001 dans la machine, 8. Sonolumineszenz dans le GUI d'un MacBook Air (2026-12-10), Interpréteur du DSP et compilation guidée par profil (2026-12-10), Rattrapage du DSP : ce qui coûtait, ce qui a été allégé (2026-12-10), Machine::syncDsp(), check(), checkNear() (+27 more)
 
 ### Community 55 - "retro_key"
 Cohesion: 0.01
 Nodes (162): retro_key, RETROK_0, RETROK_1, RETROK_2, RETROK_3, RETROK_4, RETROK_5, RETROK_6 (+154 more)
 
 ### Community 56 - "HayesModem"
-Cohesion: 0.05
-Nodes (29): HayesModem::flushPlus(), HayesModem, allowed_, barred_, cmd_, dialLabel_, dtrKnown_, dtrMode_ (+21 more)
+Cohesion: 0.06
+Nodes (38): App::modemApply(), HayesModem::answer(), HayesModem::cancelDial(), HayesModem::flushPlus(), HayesModem::~HayesModem(), HayesModem::poll(), HayesModem::pollRing(), HayesModem::resetProfile() (+30 more)
 
 ### Community 57 - "FloppyDisk"
-Cohesion: 0.04
-Nodes (44): Fdc::stOverrideHere(), FloppyDisk, density, gen, headTrack, hostImage, hostWriteBack, image (+36 more)
+Cohesion: 0.05
+Nodes (36): Fdc::stOverrideHere(), FloppyDisk, density, gen, headTrack, hostImage, hostWriteBack, image (+28 more)
 
 ### Community 58 - "NfVdi.cpp"
-Cohesion: 0.11
-Nodes (36): clipRect(), component(), decode(), endAt(), fill(), getPattern(), getSurface(), Ink (+28 more)
+Cohesion: 0.08
+Nodes (42): clipRect(), component(), decode(), endAt(), fill(), getPattern(), getSurface(), Ink (+34 more)
 
 ### Community 59 - "EmuFiber"
-Cohesion: 0.10
-Nodes (10): EmuFiber::runJobs(), EmuFiber::yield(), EmuFiber, aborted_, abortReq_, error_, inside_, job_ (+2 more)
+Cohesion: 0.05
+Nodes (27): Blit HOG long sur le web et Android (2026-11-12), EmuFiber::abort(), EmuFiber::EmuFiber(), EmuFiber::requestAbort(), EmuFiber::runJobs(), EmuFiber::switchToFiber(), EmuFiber::switchToHost(), EmuFiber::synchronous() (+19 more)
 
 ### Community 60 - "HeatWindow"
 Cohesion: 0.02
 Nodes (103): HeatWindow, atFit, axisW, changed, closeMenusUntil, cols, composedNow, composeMs (+95 more)
 
 ### Community 61 - "run_falcon_video.py"
-Cohesion: 0.09
-Nodes (34): _read_ppm(), check_raster(), want(), check_scan(), at(), runs(), check_vscan(), at() (+26 more)
+Cohesion: 0.05
+Nodes (48): _align_buffer(), compare(), _crop(), _downscale2(), _load_image(), main(), parse_zone(), _print_report() (+40 more)
 
 ### Community 62 - "NfHostFs.win.hpp"
 Cohesion: 0.15
-Nodes (31): checkedComponent(), checkedWindowsHandle(), hostAfterAppend(), hostChmod(), hostClose(), hostCloseDir(), hostFdOpenDir(), hostMkdirAt() (+23 more)
+Nodes (32): checkedComponent(), checkedWindowsHandle(), hostAfterAppend(), hostChmod(), hostClose(), hostCloseDir(), hostFdOpenDir(), hostMkdirAt() (+24 more)
 
 ### Community 63 - "MFloat80"
 Cohesion: 0.05
-Nodes (23): FPU::getPrecision(), divide(), FPU, env, fpcr, fpiar, fpr, fpsr (+15 more)
+Nodes (20): FPU::getPrecision(), divide(), FPU, env, fpcr, fpiar, fpr, fpsr (+12 more)
 
 ### Community 64 - "FalconIde"
-Cohesion: 0.05
-Nodes (37): Port IDE et horloge DS1287 — `FalconIde.cpp`, `FalconNvram.cpp` ↔ `ide.c`, `falcon/nvram.c` (ne pas réaligner), FalconIde::beginSrst(), FalconIde::intrq(), FalconIde::now(), FalconIde::onEvent(), FalconIde::partitionCount(), FalconIde::powerOn(), FalconIde::readData() (+29 more)
+Cohesion: 0.03
+Nodes (70): Port IDE et horloge DS1287 — `FalconIde.cpp`, `FalconNvram.cpp` ↔ `ide.c`, `falcon/nvram.c` (ne pas réaligner), App::falconIdeApply(), ideByteOrder(), FalconIde::beginSrst(), FalconIde::intrq(), FalconIde::now(), FalconIde::onEvent(), FalconIde::partitionCount() (+62 more)
 
 ### Community 65 - "run_falcon_demos.py"
-Cohesion: 0.05
-Nodes (32): digest(), download(), extract(), fat12_root_files(), fetch(), msa_to_st(), resolve(), unreadable() (+24 more)
+Cohesion: 0.07
+Nodes (24): resolve(), unreadable(), case_auto_desktop(), case_desk_mode(), case_fread_all(), case_relative_open(), case_user_inf(), desktop_mode() (+16 more)
 
 ### Community 66 - "CpuState"
 Cohesion: 0.02
-Nodes (89): A42 : un CPU halté le DIT enfin — et la réserve de No Cooper tombe (2026-08-30), CpuState, appliedIpl, b030Kind, b030Next, b030Op, b030SecondRead, b030Seq (+81 more)
+Nodes (98): A42 : un CPU halté le DIT enfin — et la réserve de No Cooper tombe (2026-08-30), CpuState, appliedIpl, b030Kind, b030Next, b030Op, b030SecondRead, b030Seq (+90 more)
 
 ### Community 67 - "StxImage"
-Cohesion: 0.06
-Nodes (24): Positionnement : un cœur ST qui n'est pas Hatari, StxImage, buf_, captures_, companionPath_, companionUnread_, FLAG_CRC, FLAG_FUZZY (+16 more)
+Cohesion: 0.04
+Nodes (67): 2026-11-25 — Écritures des disquettes protégées dans l'état, Disquette (FDC WD1772 + DMA), Positionnement : un cœur ST qui n'est pas Hatari, StxImage::overlayBytes(), StxImage::parseStt(), StxImage::sides(), StxImage::tracksPerSide(), crc16() (+59 more)
 
 ### Community 68 - "main_web.cpp"
-Cohesion: 0.06
-Nodes (65): Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30), Retour arrière sur le web et Android (2026-11-11), Builds spécialisés, announceDriveA(), neost_audio_close(), neost_audio_open(), neost_audio_set_queued(), neost_boot_rom() (+57 more)
+Cohesion: 0.05
+Nodes (100): 2026-11-23 — Web : dossiers GEMDOS et démarrage automatique, Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30), Retour arrière sur le web et Android (2026-11-11), Builds spécialisés, announceDriveA(), applyDeferred(), coldBoot(), configureMegaCpu() (+92 more)
 
 ### Community 69 - "NatBackend"
-Cohesion: 0.06
-Nodes (15): App::neBackend(), natSelfTest(), NatBackend::available(), NatBackend::close(), NatBackend::isOpen(), NatBackend::nicReset(), NatBackend::poll(), NatBackend::rxFrames() (+7 more)
+Cohesion: 0.04
+Nodes (31): Câble de bouclage MIDI débranché par défaut — Cubase Lite charge ses morceaux (2026-08-21), Cubase Lite « figé » au chargement d'un morceau : le câble MIDI de bouclage (2026-08-21), Réseau et SSH (`--net`), App::applyPeripherals(), App::neBackend(), consumeUsbNatRequests(), drawNetDiskNotice(), enecSelfTest() (+23 more)
 
 ### Community 70 - "Rig"
 Cohesion: 0.12
 Nodes (7): Rig, bus, fdc, live, mfp, psg, sched
 
 ### Community 71 - "Blitter"
-Cohesion: 0.04
-Nodes (46): Bug hunt 11ᵉ passe : 24 correctifs sur six sous-systèmes, save-state v51 (2026-10-20), IACK MFP +4 cyc (raster Super Hang-On verrouillé à l'oracle) + chaîne son STE fidèle (2026-08-06/07), Le blitter a enfin un étalon — et il trouve une divergence (A1+A2+A3) (2026-08-26), Le palier P1 de l'audit est soldé : A16-A24, neuf corrections en une passe (2026-08-27), Les cycles volés par le blitter avancent enfin l'horloge des timers (2026-08-25), P1 — Timing systémique (dérives d'horloge, phase CPU↔faisceau), 12. CPU 68000 et intégration — `Cpu68k.cpp`, `extern/moira` ↔ `cpu/newcpu.c`, `gencpu.c`, `hatari-glue.c`, 8. Blitter — `Blitter.cpp` ↔ `blitter.c` (+38 more)
+Cohesion: 0.03
+Nodes (58): Blit HOG : la trame continue, l'hôte reprend la main (2026-11-11), Le blitter a enfin un étalon — et il trouve une divergence (A1+A2+A3) (2026-08-26), Le palier P1 de l'audit est soldé : A16-A24, neuf corrections en une passe (2026-08-27), Les cycles volés par le blitter avancent enfin l'horloge des timers (2026-08-25), P1 — Timing systémique (dérives d'horloge, phase CPU↔faisceau), Instruction garée (coroutine de `runFrame`), 8. Blitter — `Blitter.cpp` ↔ `blitter.c`, Faux positifs (+50 more)
 
 ### Community 72 - "Rig"
 Cohesion: 0.11
 Nodes (8): Rig, bus, fdc, live, mfp, psg, pulses, sched
 
 ### Community 73 - "make_blitter_programs.py"
-Cohesion: 0.08
-Nodes (36): bruit(), n(), clavier(), efface(), legende(), lum(), texte(), cosmos() (+28 more)
+Cohesion: 0.17
+Nodes (23): dump(), edit_during_pause(), gap(), gen(), mulu_during_start(), P, pause_at(), gen() (+15 more)
 
 ### Community 74 - "ISzAllocPtr"
-Cohesion: 0.14
-Nodes (28): ISzAllocPtr, SizeT, Lzma2Dec_Allocate(), Lzma2Dec_AllocateProbs(), Lzma2Dec_DecodeToBuf(), Lzma2Dec_DecodeToDic(), Lzma2Dec_GetOldProps(), Lzma2Dec_Init() (+20 more)
+Cohesion: 0.15
+Nodes (25): Print_Alloc(), Print_Free(), SzAlloc(), SzAllocTemp(), SzFree(), SzFreeTemp(), ISzAllocPtr, LZMA_DECODE_REAL() (+17 more)
 
 ### Community 75 - "HostPath.cpp"
-Cohesion: 0.12
-Nodes (29): A36 — `neost.cfg` sait où il habite, y compris installé dans `/usr` (2026-08-28), dirOf(), insideAppBundle(), Probe, dirWritable, env, exists, profilesDirFor() (+21 more)
+Cohesion: 0.20
+Nodes (20): A36 — `neost.cfg` sait où il habite, y compris installé dans `/usr` (2026-08-28), currentDir(), hasDriveLetter(), isAbsolute(), join(), lexicalAbsolute(), makeAbsolute(), neost::hostpath::atariToUtf8() (+12 more)
 
-### Community 76 - "neost_libretro.cpp"
-Cohesion: 0.05
-Nodes (55): applyInput(), applyKeyboardProcessor(), applyPolledKeys(), asciiLower(), bit(), CarryReport, brought, left (+47 more)
+### Community 76 - "GmSynth"
+Cohesion: 0.06
+Nodes (28): controlChange(), GmSynth::available(), GmSynth::clearEvents(), GmSynth::close(), GmSynth::panic(), GmSynth::replayHeld(), GmSynth, anyHeld_ (+20 more)
 
 ### Community 77 - "Dsp56001.cpp"
 Cohesion: 0.03
-Nodes (61): Dsp56001::breakpoints(), Dsp56001::runState(), Dsp56001::Core::dsp56k_execute_instruction(), Dsp56001::Core::dsp_compute_ssh_ssl(), Dsp56001::Core::dsp_core_dsp2host(), Dsp56001::Core::dsp_core_host2dsp(), Dsp56001::Core::dsp_core_hostport_dspread(), Dsp56001::Core::dsp_core_hostport_dspwrite() (+53 more)
+Nodes (60): Dsp56001::breakpoints(), Dsp56001::runState(), Dsp56001::Core::dsp56k_execute_instruction(), Dsp56001::Core::dsp_compute_ssh_ssl(), Dsp56001::Core::dsp_core_dsp2host(), Dsp56001::Core::dsp_core_host2dsp(), Dsp56001::Core::dsp_core_hostport_dspread(), Dsp56001::Core::dsp_core_hostport_dspwrite() (+52 more)
 
-### Community 78 - "ipf_image_logic.cpp"
-Cohesion: 0.12
-Nodes (24): be32(), buildCtr(), buildIpf(), Checks, count, failures, Kind, BAD_DATA_CRC (+16 more)
+### Community 78 - "testIpfImage"
+Cohesion: 0.15
+Nodes (16): be32(), buildCtr(), buildIpf(), Checks, count, failures, main(), pack() (+8 more)
 
 ### Community 79 - "PaintState"
 Cohesion: 0.03
-Nodes (64): PaintState, argb, baseChanges, baseSeen, button, bytes, clipboard, colors (+56 more)
+Nodes (68): PaintState, argb, baseChanges, baseSeen, button, bytes, clipboard, colors (+60 more)
 
 ### Community 80 - "libretro_fuzz.py"
-Cohesion: 0.05
-Nodes (39): AvInfo, C_fn(), C_ptr(), child(), clear_inputs(), digest(), first_diff(), flip() (+31 more)
+Cohesion: 0.04
+Nodes (44): AvInfo, Game, C_fn(), C_ptr(), child(), clear_inputs(), digest(), first_diff() (+36 more)
 
 ### Community 81 - "Nova"
-Cohesion: 0.10
-Nodes (11): Bus::peripheralReset(), Bus::resetTtIo(), argb(), Nova::packed(), Nova::planarAccess(), expand5(), expand6(), Nova (+3 more)
+Cohesion: 0.06
+Nodes (33): argb(), Nova::packed(), Nova::planarAccess(), expand5(), expand6(), Nova, kVramSize, Registers (+25 more)
 
 ### Community 82 - "Videl"
 Cohesion: 0.03
-Nodes (49): Videl::cyclesPerPixel(), Videl::divider(), Videl::finishFrame(), Videl::linePixels(), Videl, baseHi_, baseLo_, baseMid_ (+41 more)
+Nodes (48): Videl::cyclesPerPixel(), Videl::latchMode(), Videl::linePixels(), Videl, baseHi_, baseLo_, baseMid_, BorderChange (+40 more)
 
 ### Community 83 - "libretro.h"
 Cohesion: 0.02
-Nodes (123): retro_audio_buffer_status_callback, callback, retro_audio_sample_float_callback, batch, retro_calendar_zone, name, standard_offset, retro_controller_description (+115 more)
+Nodes (119): retro_audio_buffer_status_callback, callback, retro_audio_callback, callback, set_state, retro_audio_sample_float_callback, batch, retro_calendar_zone (+111 more)
 
 ### Community 84 - "build-bionic-image.yml"
 Cohesion: 0.11
 Nodes (17): runs-on, steps, timeout-minutes, jobs, build-image, name, on, push (+9 more)
 
-### Community 85 - "Scc"
+### Community 85 - ".read8"
 Cohesion: 0.02
-Nodes (83): Écarts voulus — ne pas réaligner, SCC — générateur de débit (actualisé le 2026-10-18), SCC Z85C30 (Mega STE), appendWireByte(), brgSource(), Scc::advanceSdlcRx(), Scc::getVectorStatus(), Scc::processIack() (+75 more)
+Nodes (69): main(), PriorityRig, scc, testSccAckPriority(), main(), ResetRig, scc, testSccChannelReset() (+61 more)
 
 ### Community 86 - "Parser"
 Cohesion: 0.12
 Nodes (12): Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31), dataBytesFor(), Parser, data_, got_, inSysex_, kMaxSysex, needed_ (+4 more)
 
-### Community 87 - "socket"
-Cohesion: 0.06
-Nodes (30): AppImageCases, DnsCases, GatewayCases, query(), quiet(), squashfs(), build_code(), build_floppy() (+22 more)
+### Community 87 - "argparse"
+Cohesion: 0.04
+Nodes (45): GatewayCases, classify(), main(), build(), lbl(), raw(), raw32(), stritem() (+37 more)
 
 ### Community 88 - "NfVdi"
-Cohesion: 0.10
-Nodes (18): NfVdi, Cursor, bg, fg, hotX, hotY, mask, shape (+10 more)
+Cohesion: 0.07
+Nodes (23): Démarrage accéléré, aide et arrêt propre, NfVdi, Cursor, bg, fg, hotX, hotY, mask (+15 more)
 
 ### Community 89 - "Ne2000"
 Cohesion: 0.04
-Nodes (49): enecSelfTest(), Ne2000::advanceRemoteDma(), Ne2000::countMissed(), Ne2000::loadConfig(), Ne2000::loadProm(), Ne2000::powerCycle(), Ne2000::powerUpConfig(), Ne2000::remoteDmaReadByte() (+41 more)
+Nodes (48): Ne2000::advanceRemoteDma(), Ne2000::countMissed(), Ne2000::loadConfig(), Ne2000::loadProm(), Ne2000::powerCycle(), Ne2000::powerUpConfig(), Ne2000::remoteDmaReadByte(), Ne2000::reset() (+40 more)
 
 ### Community 90 - ".gitlab-ci.yml"
 Cohesion: 0.06
 Nodes (35): android-arm64-v8a, extends, .core-defs, variables, include, file, project, libretro-build-ios-arm64 (+27 more)
 
 ### Community 91 - "Tt"
-Cohesion: 0.13
+Cohesion: 0.12
 Nodes (9): Bytes, check(), readAll(), sector(), testTtScsiOverlay(), Tt, based, m (+1 more)
 
 ### Community 92 - "AndroidMenu"
@@ -1299,16 +1237,16 @@ Cohesion: 0.05
 Nodes (39): AndroidMenu, cartKey, cdImages, dataDir, disks, diskSel, donglePage, dongleSlot (+31 more)
 
 ### Community 93 - "Endpoint"
-Cohesion: 0.09
-Nodes (32): Appareils MIDI de l'hôte — le câble DIN du ST vers du vrai matériel, Code temporel MTC en sortie (`midi_mtc=`), Interfaces multi-ports et SMPTE (Unitor, Midex) : ce qui manque pour émuler le boîtier, Port virtuel sous Windows : Windows MIDI Services, cardLongname(), endpoints(), enumerate(), Port (+24 more)
+Cohesion: 0.06
+Nodes (38): Appareils MIDI de l'hôte — le câble DIN du ST vers du vrai matériel, Code temporel MTC en sortie (`midi_mtc=`), Interfaces multi-ports et SMPTE (Unitor, Midex) : ce qui manque pour émuler le boîtier, Port virtuel sous Windows : Windows MIDI Services, cardLongname(), endpoints(), enumerate(), Port (+30 more)
 
 ### Community 94 - "Audio"
-Cohesion: 0.02
-Nodes (84): Borne Raspberry Pi : démarrage direct + latence audio réglable (2026-08-02), Son de la démo WASM : les samples redeviennent audibles (2026-08-11), Mode kiosk — invariants d'implémentation (`gui/AppInit.cpp`, `gui/AppLoop.cpp`, `gui/KioskMenu.cpp`), 0. Avant tout : mesurer d'où viennent les coupures son, 1. Ce que la borne enlève, et ce que ça rapporte, 2.a — Voie automatique : tout préparer sur la carte SD (recommandé), 2.b — Voie manuelle, 2. Installation (+76 more)
-
-### Community 95 - "Scheduler"
 Cohesion: 0.03
-Nodes (70): Scheduler, armed_, cb_, dispatchBegin_, dispatchDepth_, dispatchEnd_, due_, endSlice_ (+62 more)
+Nodes (66): Borne Raspberry Pi : démarrage direct + latence audio réglable (2026-08-02), 0. Avant tout : mesurer d'où viennent les coupures son, 1. Ce que la borne enlève, et ce que ça rapporte, 2.a — Voie automatique : tout préparer sur la carte SD (recommandé), 2.b — Voie manuelle, 2. Installation, 3. Réglages de la borne — `/etc/neost-kiosk.conf`, 3bis. La sortie son — HDMI ou Bluetooth (+58 more)
+
+### Community 95 - "Source"
+Cohesion: 0.04
+Nodes (47): Source, ACSI_IRQ, BLITTER, DMA_TAI, DMASND, DSP, FDC, FDC_INDEX (+39 more)
 
 ### Community 96 - "src_io_fdc"
 Cohesion: 0.07
@@ -1318,36 +1256,36 @@ Nodes (30): , CMD_BIT_HEADLOAD, CMD_BIT_MULTI, CMD_BIT_SPINUP, CMD_BIT_UPDATETRA
 Cohesion: 0.09
 Nodes (21): 1.1 Cartes retenues, 1.2 Cartes écartées, 1. Inventaire des cartes, 2.1 Firmware des cartes, 2.2 EmuTOS @ `05285e510226c5ca4258376b8aed120cd02278a4` (2026-11-27), grade [C] (source de ROM), 2.3 FreeMiNT @ `428c9f2f` (2026-12-03), grade [C], 2.4 Licences des paquets Motorola, grade [B] (notice d'origine reproduite), 2. TOS et ROM (+13 more)
 
-### Community 98 - "DebugWindows.cpp"
-Cohesion: 0.09
-Nodes (40): drawSideWindows(), palette, breakMenu(), cpuWindowTitle(), debugExprContext(), drawBeamAndCycles(), drawBitmapExplorer(), drawCpuState() (+32 more)
+### Community 98 - "drawDebugger"
+Cohesion: 0.05
+Nodes (56): be16(), be32(), SymbolTable::clear(), SymbolTable::finalize(), lower(), SymbolTable, addressMask_, byName_ (+48 more)
 
 ### Community 99 - "PlaylistBoot"
-Cohesion: 0.12
-Nodes (13): MeasureCall, start, target, PlaylistBoot, driveA, driveAConnection, driveB, machine (+5 more)
+Cohesion: 0.06
+Nodes (25): MeasureCall, start, target, PerfCounters, displayed, hidden, reset, restore (+17 more)
 
 ### Community 100 - "CartridgeKey"
-Cohesion: 0.04
-Nodes (29): Câble de bouclage MIDI débranché par défaut — Cubase Lite charge ses morceaux (2026-08-21), Dongles, 2e passe : oracle de rejeu, un périphérique par port, port cartouche abstrait (2026-08-23), Cubase Lite « figé » au chargement d'un morceau : le câble MIDI de bouclage (2026-08-21), Réseau et SSH (`--net`), CartDevice, App::applyPeripherals(), dongleFromId(), drawNetDiskNotice() (+21 more)
+Cohesion: 0.08
+Nodes (21): Dongles, 2e passe : oracle de rejeu, un périphérique par port, port cartouche abstrait (2026-08-23), dongleFromId(), CartridgeKey, chosen_, d_, feedb1_, last_, locked_ (+13 more)
 
 ### Community 101 - "Precomp.h"
-Cohesion: 0.06
-Nodes (17): Z7_CRC_NUM_TABLES_USE(), Bcj2Dec_Init(), CBcj2Dec, CBcj2Enc, CBcj2Enc_ip_signed, CBcj2Enc_ip_unsigned, CBcj2Prob, EBcj2Enc_FinishMode (+9 more)
+Cohesion: 0.08
+Nodes (7): Z7_CRC_NUM_TABLES_USE(), Z7_BRANCH_CONV_ST(), BranchConv_ARM64(), BranchConv_SPARC(), Z7_BRANCH_CONV_ENC(), Z7_BRANCH_FUNC_MAIN(), typedef()
 
 ### Community 102 - ".reset"
-Cohesion: 0.10
-Nodes (35): 2026-12-04 — Cycles de bus du 68030 sur le Falcon et le TT, 2026-12-10 — MOVE du 68030 au tableau du manuel, port du DSP recalé, Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15), 9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`, Faux positifs, Refermés, Écarts ouverts, Écarts voulus — ne pas réaligner (+27 more)
+Cohesion: 0.08
+Nodes (38): 2026-12-04 — Cycles de bus du 68030 sur le Falcon et le TT, Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15), 9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`, Faux positifs, Refermés, Écarts ouverts, Ce qui est implémenté — par sous-système, Cœur & boot (+30 more)
 
 ### Community 103 - "Acsi"
 Cohesion: 0.03
-Nodes (70): Chasse aux bugs multi-agents : 9 défauts trouvés et corrigés, dont un hors bornes qui ne visait que Windows (2026-09-01), UltraSatan + NetUSBee : le vrai couple stockage/réseau du ST (2026-08-21), 16. Extensions NeoST sans équivalent Hatari, Acsi, Acsi::~Acsi(), buf_, command_, devs_ (+62 more)
+Nodes (49): UltraSatan + NetUSBee : le vrai couple stockage/réseau du ST (2026-08-21), Acsi, Acsi::~Acsi(), buf_, command_, devs_, dmaBlockAddr_, dmaTarget_ (+41 more)
 
 ### Community 104 - "osk_typed"
-Cohesion: 0.09
-Nodes (22): case_keyboard_shared_make(), case_mouse_held_across_reset(), case_osk_closed_image(), case_osk_help_pause(), case_osk_help_release(), case_osk_layout(), show_and_type(), case_osk_one_shot() (+14 more)
+Cohesion: 0.08
+Nodes (23): case_keyboard_shared_make(), case_mouse_held_across_reset(), case_mouse_released_after_state(), case_osk_closed_image(), case_osk_help_pause(), case_osk_help_release(), case_osk_layout(), show_and_type() (+15 more)
 
 ### Community 105 - "Generator"
-Cohesion: 0.07
+Cohesion: 0.08
 Nodes (21): fromFrames(), Generator, advancedCycle_, armed_, clockPeriod_, clocks_, hist_, hz_ (+13 more)
 
 ### Community 106 - "StePads"
@@ -1356,7 +1294,7 @@ Nodes (35): StePads, analog_, ANALOG_MAX, ANALOG_MID, ANALOG_MIN, DOWN, FIRE, ha
 
 ### Community 107 - "Asm"
 Cohesion: 0.07
-Nodes (34): Asm, build(), handlers(), main(), prelude_ea(), prog_alu_loops(), prog_berr(), prog_double_fault() (+26 more)
+Nodes (32): Asm, handlers(), prelude_ea(), prog_alu_loops(), prog_berr(), prog_double_fault(), prog_double_fault_addr(), prog_double_fault_trap() (+24 more)
 
 ### Community 108 - "make_fpu_testrom.py"
 Cohesion: 0.22
@@ -1376,15 +1314,15 @@ Nodes (30): Hd6301, a_, b_, cc_, ddr_, frcBase_, frcLow_, H (+22 more)
 
 ### Community 112 - "MoiraExec_cpp.h"
 Cohesion: 0.03
-Nodes (127): FpuFormat, BYTE, DOUBLE, EXTENDED, LONG, PACKED, PACKED_DYN, SINGLE (+119 more)
+Nodes (120): 2026-12-10 — MOVE du 68030 au tableau du manuel, port du DSP recalé, FpuFormat, BYTE, DOUBLE, EXTENDED, LONG, PACKED, PACKED_DYN (+112 more)
 
 ### Community 113 - "run_stcpu_shifter.py"
-Cohesion: 0.04
-Nodes (54): execute(), main(), build_variant(), pcs(), replace_once(), build(), screen_words(), build() (+46 more)
+Cohesion: 0.05
+Nodes (42): screen_words(), build(), build(), done_dbra(), lea_a0(), movebi(), P, build() (+34 more)
 
 ### Community 114 - "GemdosHd.cpp"
 Cohesion: 0.05
-Nodes (32): A39 — le disque dur GEMDOS passe son premier audit, et reçoit son premier test (2026-08-28), Retours 0.5.2 : HD GEMDOS sous Windows, disquette livrée (2026-08-16), Sur macOS, un fichier accentué du lecteur GEMDOS était introuvable (2026-09-02), addSlash(), cleanFileName(), clip_to_83(), convertAttribute(), GemdosHd::clearAllFileHandles() (+24 more)
+Nodes (30): A39 — le disque dur GEMDOS passe son premier audit, et reçoit son premier test (2026-08-28), Retours 0.5.2 : HD GEMDOS sous Windows, disquette livrée (2026-08-16), Sur macOS, un fichier accentué du lecteur GEMDOS était introuvable (2026-09-02), addSlash(), atariFormOf(), cleanFileName(), clip_to_83(), convertAttribute() (+22 more)
 
 ### Community 115 - "EscpPrinter"
 Cohesion: 0.04
@@ -1406,29 +1344,25 @@ Nodes (13): GemdosHd::currentBasepage(), GemdosHd::currentDrive(), GemdosHd::rea
 Cohesion: 0.05
 Nodes (78): Dsp56001::Core::dsp_postexecute_do_end(), Dsp56001::Core::dsp_bchg_aa(), Dsp56001::Core::dsp_bchg_ea(), Dsp56001::Core::dsp_bchg_pp(), Dsp56001::Core::dsp_bchg_reg(), Dsp56001::Core::dsp_bclr_aa(), Dsp56001::Core::dsp_bclr_ea(), Dsp56001::Core::dsp_bclr_pp() (+70 more)
 
-### Community 120 - "joy_core"
-Cohesion: 0.07
-Nodes (22): case_ikbd_real_joystick(), case_input_autofire(), case_input_devices(), case_input_direction_routes(), case_input_generic_analog(), case_input_keys(), case_input_ports(), case_input_profile() (+14 more)
+### Community 120 - "MoiraALU_cpp.h"
+Cohesion: 0.08
+Nodes (41): CARRY(), CLIP(), Moira::addsub(), Moira::bcd(), Moira::bitfield(), Moira::cmp(), Moira::cyclesMul(), Moira::divls() (+33 more)
 
 ### Community 121 - "HeatMapWindow.cpp"
-Cohesion: 0.06
-Nodes (55): composeSet(), heatCanvas(), heatFreeTextures(), heatHere(), heatJump(), heatRegionName(), heatTileTitles(), heatZoomTo() (+47 more)
+Cohesion: 0.07
+Nodes (55): MemoryMap, addressDigits, falconFastRam, region, composeSet(), heatCanvas(), heatFreeTextures(), heatGoSpot() (+47 more)
 
 ### Community 122 - "fuzz_diskimage.cpp"
-Cohesion: 0.18
+Cohesion: 0.19
 Nodes (23): deflateStored(), fail(), formatStream(), fuzzArchive(), fuzzFdc(), fuzzIpf(), fuzzOne(), main() (+15 more)
-
-### Community 123 - "hatari_stubs.c"
-Cohesion: 0.09
-Nodes (9): Print_Alloc(), Print_Free(), SzAlloc(), SzAllocTemp(), SzFree(), SzFreeTemp(), free, dsp56k_disasm() (+1 more)
 
 ### Community 124 - "TtRtc"
 Cohesion: 0.07
 Nodes (22): TtRtc::batteryImage(), TtRtc::disconnect(), TtRtc::now(), TtRtc::onEvent(), TtRtc::periodicTicks(), TtRtc::powerOn(), TtRtc::read(), Mfp (+14 more)
 
 ### Community 125 - "MoiraExceptions_cpp.h"
-Cohesion: 0.04
-Nodes (64): Moira::earlyAddressError(), Moira::jumpToVector(), Moira::push(), hasIndexedOperand(), Moira::execAddressError(), Moira::execBusError(), Moira::execException(), Moira::execFpuTrap() (+56 more)
+Cohesion: 0.05
+Nodes (51): Moira::earlyAddressError(), Moira::jumpToVector(), Moira::makeFrame(), Moira::push(), hasIndexedOperand(), Moira::execAddressError(), Moira::execBusError(), Moira::execException() (+43 more)
 
 ### Community 126 - "MidiWinmm.hpp"
 Cohesion: 0.19
@@ -1436,7 +1370,7 @@ Nodes (13): DWORD_PTR, UINT, Device, ep, id, errorText(), inMessage(), inputs() 
 
 ### Community 127 - "Videl.cpp"
 Cohesion: 0.10
-Nodes (21): ceilDiv64(), Videl::base(), Videl::bpp(), Videl::counter(), Videl::currentMode(), Videl::latchMode(), Videl::logBorder(), Videl::paintBorders() (+13 more)
+Nodes (21): ceilDiv64(), Videl::base(), Videl::bpp(), Videl::counter(), Videl::currentMode(), Videl::finishFrame(), Videl::logBorder(), Videl::paintBorders() (+13 more)
 
 ### Community 128 - "FdcRig"
 Cohesion: 0.06
@@ -1444,23 +1378,23 @@ Nodes (18): BlitRig, blit, bus, sched, FdcRig, bus, fdc, mfp (+10 more)
 
 ### Community 129 - "CdImage"
 Cohesion: 0.05
-Nodes (37): bcd(), CdImage, File, dataOffset, fp, path, size, files_ (+29 more)
+Nodes (45): bcd(), CdImage, File, dataOffset, fp, path, size, files_ (+37 more)
 
 ### Community 130 - "Changelog — NeoST"
 Cohesion: 0.01
-Nodes (390): 0.5.2 — la 0.5.1, mais réellement livrée (2026-08-10), 0.5.4 — dongles, ports, MIDI vérifié (2026-08-23), 0.5 « Newborn » — première release taguée (2026-08-10), 0.6.1 — vos réglages restent en place (2026-09-02), 0.6.2 — plus près du silicium (2026-10-20), 0.6.3 — USB du NetUSBee et réseau intégré (2026-11-10), 0.6.4 — un filet avant le nouveau cœur (2026-11-11), 0.6.5 — la dernière sur le Moira de NeoST (2026-11-13) (+382 more)
+Nodes (395): 0.5.2 — la 0.5.1, mais réellement livrée (2026-08-10), 0.5.4 — dongles, ports, MIDI vérifié (2026-08-23), 0.5 « Newborn » — première release taguée (2026-08-10), 0.6.1 — vos réglages restent en place (2026-09-02), 0.6.2 — plus près du silicium (2026-10-20), 0.6.3 — USB du NetUSBee et réseau intégré (2026-11-10), 0.6.4 — un filet avant le nouveau cœur (2026-11-11), 0.6.5 — la dernière sur le Moira de NeoST (2026-11-13) (+387 more)
 
 ### Community 131 - "Cas tranchés — diagnostics de terrain"
 Cohesion: 0.04
-Nodes (41): 2026-12-10 — Tests BLiTTER de Cyprian : six sur six au pixel, bloquants de release, A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28), Blit HOG : la trame continue, l'hôte reprend la main (2026-11-11), Blit HOG long sur le web et Android (2026-11-12), Chasse aux P3 ; format d'état v67 (2026-11-12), Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02), Pirates : l'écart d'intro est un tirage au hasard (2026-11-04), Modèle d'horloge (`Machine::runFrame`) (+33 more)
+Nodes (39): A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28), Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02), Ajouter / modifier un composant, Architecture, Bisect, Campagnes locales ST et STE, Chaîne d'interruption (subtile), DEV.md — Guide développeur NeoST (+31 more)
 
 ### Community 132 - "gstmcu_bench.cpp"
 Cohesion: 0.21
 Nodes (20): dtackMain(), Event, addr, cycle, frame, line, word, glueMain() (+12 more)
 
 ### Community 133 - "Crossbar"
-Cohesion: 0.03
-Nodes (81): 2026-12-04 — Falcon030 : socle, disquette HD, COMBEL, DSP56001 et Crossbar dans la machine, Matériel et limites du jalon, Crossbar::codecMuted(), Crossbar::codecReset(), Crossbar::Crossbar(), Crossbar::dspSlots(), Crossbar::dspSsiPlayRequest(), Crossbar::liveDate() (+73 more)
+Cohesion: 0.02
+Nodes (95): Crossbar::codecMuted(), Crossbar::codecReset(), Crossbar::Crossbar(), Crossbar::dspSlots(), Crossbar::dspSsiPlayRequest(), Crossbar::liveDate(), Crossbar::nextEvent(), Crossbar::notifyNext() (+87 more)
 
 ### Community 134 - "MoiraDebugger.cpp"
 Cohesion: 0.04
@@ -1471,32 +1405,32 @@ Cohesion: 0.18
 Nodes (16): blankSt(), fail(), fixMediaCrc(), fuzzBody(), fuzzMedia(), le32(), main(), makeMachine() (+8 more)
 
 ### Community 136 - "7zDec.c"
-Cohesion: 0.17
-Nodes (12): CheckSupportedFolder(), IS_MAIN_METHOD(), IS_SUPPORTED_CODER(), ReadByte(), SzAr_DecodeFolder(), SzDecodeCopy(), SzDecodeLzma(), SzDecodeLzma2() (+4 more)
+Cohesion: 0.14
+Nodes (17): CheckSupportedFolder(), IS_MAIN_METHOD(), IS_SUPPORTED_CODER(), ReadByte(), SzAr_DecodeFolder(), SzDecodeCopy(), SzDecodeLzma(), SzDecodeLzma2() (+9 more)
 
 ### Community 137 - "Suites de test et mesures 68000 / 68030 et bus, relevées sur machine réelle"
 Cohesion: 0.06
 Nodes (31): 68030 (TT/Falcon) : tests de MMU, de cache et de cycles de bus avec résultats sur fer, Cited Findings, Cited Findings, Cited Findings, Cited Findings, Cited Findings, Cited Findings, cputester de Toni Wilen (WinUAE) : attendus réels ou émulés ? Jeux publiés, licence, usage hors Amiga ? (+23 more)
 
 ### Community 138 - "FalconTrace"
-Cohesion: 0.07
-Nodes (25): FalconTrace, Channel, Channels, Dma, Dsp, Pixels, Videl, detail_ (+17 more)
+Cohesion: 0.06
+Nodes (27): dspHostChanged, dspSync, FalconTrace, Channel, Channels, Dma, Dsp, Pixels (+19 more)
 
 ### Community 139 - "program_load"
 Cohesion: 0.11
 Nodes (14): M68, m68_epilogue(), m68_exec_lod(), m68_name(), m68_prologue(), m68_wait_until(), program_burst(), program_load() (+6 more)
 
-### Community 140 - "Bus.cpp"
-Cohesion: 0.06
-Nodes (29): A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28), Performance du cœur : ~2,4× sur la même machine, à sortie octet-identique (2026-08-02), Pilotage externe déterministe de NeoST (2026-09-04), Écarts voulus — ne pas réaligner, Plan mémoire et MMU, 3.2 Bus — cache du décodage MMU et chemin rapide en ligne, 7. Le 68030 du TT et du Falcon (2026-12-04), Bus::heatLocate() (+21 more)
+### Community 140 - ".mmioTable"
+Cohesion: 0.09
+Nodes (18): Le Bus, IoBlock, hi, lo, longName, name, MmioRange, hi (+10 more)
 
 ### Community 141 - "ColumnImage"
 Cohesion: 0.06
-Nodes (31): ColumnImage, cells, column, dirty0, dirty1, h, pooledX, pooledY (+23 more)
+Nodes (30): ColumnImage, cells, column, dirty0, dirty1, h, pooledX, pooledY (+22 more)
 
 ### Community 142 - "WorkstationStarter.cpp"
-Cohesion: 0.26
-Nodes (11): fail(), install(), lzmaAloneRange(), parseU64(), plainName(), readAll(), readIndex(), removeStaleTemporaries() (+3 more)
+Cohesion: 0.11
+Nodes (21): fail(), Image, crc32, fvdiSha256, mintSha256, offset, resolution, size (+13 more)
 
 ### Community 143 - "Rig"
 Cohesion: 0.11
@@ -1507,16 +1441,16 @@ Cohesion: 0.15
 Nodes (15): needs, runs-on, steps, timeout-minutes, android, pi400, steps, needs (+7 more)
 
 ### Community 145 - "Dev"
-Cohesion: 0.08
-Nodes (23): Dev, base, blockSize, enabled, fix, fp, hdSize, lastBlockAddr (+15 more)
+Cohesion: 0.05
+Nodes (33): Dev, base, blockSize, enabled, fix, fp, hdSize, lastBlockAddr (+25 more)
 
 ### Community 146 - "HeatColumnCache"
 Cohesion: 0.04
 Nodes (45): ComposeScratch, acc, lumaRows, need, rowY, tx, vacc, xt (+37 more)
 
-### Community 147 - "Rig"
-Cohesion: 0.05
-Nodes (31): width_, IdeRig, CMD, CNT, CTL, CYL_HI, CYL_LO, DATA (+23 more)
+### Community 147 - "ImageUndo"
+Cohesion: 0.09
+Nodes (16): ImageUndo::trim(), ImageUndo, Interval, before, broken, bytes, id, kBlock (+8 more)
 
 ### Community 148 - "env"
 Cohesion: 0.15
@@ -1531,32 +1465,32 @@ Cohesion: 0.11
 Nodes (14): bindFramebufferCompat(), checkFramebufferStatusCompat(), CrtEffectStack::initialize(), deleteFramebuffersCompat(), framebufferTexture2DCompat(), genFramebuffersCompat(), loadEntryPoints(), compileOne() (+6 more)
 
 ### Community 151 - "AppConfig.cpp"
-Cohesion: 0.10
-Nodes (46): 2026-12-05 — Frontends du TT et du Falcon essayés pour de vrai, 2026-12-05 — Obnoxious tranchée, remise fiea du 68030, Audio In au banc, TT-RAM partout, A12 — la première cible de livraison est validée sur du vrai matériel, et le paquet macOS n'enregistrait rien (2026-09-01), Chasse aux bugs : auto-test EtherNEC dépendant du compilateur, `--from-cfg` amnésique (2026-08-17), Chemins hôte unifiés, logique pure testable, `main.cpp` dégrossi (2026-08-17), MIDI — le studio en double : une clé répétable n'est pas une clé (2026-08-29), Profils de réglages nommés (2026-08-10), Un réglage de sensibilité pour la souris émulée (2026-09-02) (+38 more)
+Cohesion: 0.11
+Nodes (41): A12 — la première cible de livraison est validée sur du vrai matériel, et le paquet macOS n'enregistrait rien (2026-09-01), Chasse aux bugs : auto-test EtherNEC dépendant du compilateur, `--from-cfg` amnésique (2026-08-17), Chemins hôte unifiés, logique pure testable, `main.cpp` dégrossi (2026-08-17), MIDI — le studio en double : une clé répétable n'est pas une clé (2026-08-29), Profils de réglages nommés (2026-08-10), Un réglage de sensibilité pour la souris émulée (2026-09-02), cfgPath(), completeNumber() (+33 more)
 
 ### Community 152 - "Track"
-Cohesion: 0.06
-Nodes (31): Track, added, blockSize, capturedDensity, capturedTrackCycles, capturedTrackStable, captureTurns, flags (+23 more)
+Cohesion: 0.04
+Nodes (51): Sector, bitPosition, checkWeakCrc, dataOffset, fdcStatus, idCrc, idHead, idSector (+43 more)
 
-### Community 153 - "Fpu"
-Cohesion: 0.06
-Nodes (41): 11. FPU 68881 — opérations et conversions (actualisé le 2026-10-18), Fpu, After, CtrlIn, GenOp, MovemIn, MoveOutDone, None (+33 more)
+### Community 153 - "Fpu.cpp"
+Cohesion: 0.14
+Nodes (9): 11. FPU 68881 — opérations et conversions (actualisé le 2026-10-18), Ext, man, pad_, se, get32(), get64(), put32() (+1 more)
 
-### Community 154 - "make_hd_image.py"
-Cohesion: 0.07
-Nodes (33): _cmd_str(), find_donor(), first_partition_offset(), generate(), main(), part_type(), probe_donor(), read_fat16_file() (+25 more)
+### Community 154 - "run_etalons.py"
+Cohesion: 0.11
+Nodes (25): Porte d'échange du cœur 68000 (2026-11-10), CoverageTests, compare_shots(), ensure_disk(), headless_cmd(), ladder_errors(), ladder_summary(), load_manifest() (+17 more)
 
 ### Community 155 - "ShifterPixels"
 Cohesion: 0.07
-Nodes (28): busSlot(), Shifter::pixelInkEdges(), Shifter::stepPixelModel(), ShifterPixels, delayReg_, In, de, din (+20 more)
+Nodes (26): Shifter::stepPixelModel(), ShifterPixels, delayReg_, In, de, din, ink, load (+18 more)
 
 ### Community 156 - "ConfigPage"
 Cohesion: 0.11
 Nodes (18): ConfigPage, kCfgCart, kCfgCount, kCfgDongle, kCfgEmul, kCfgHd, kCfgInput, kCfgInterface (+10 more)
 
-### Community 157 - "ScreenGeometry"
-Cohesion: 0.10
-Nodes (21): CellSpan, end, first, screenCells(), ScreenGeometry, base, fetchBytes, lines (+13 more)
+### Community 157 - "HeatMapView.hpp"
+Cohesion: 0.03
+Nodes (66): ageText(), AxisLabel, focus, moved, row, seg, tick, y (+58 more)
 
 ### Community 158 - "Rig"
 Cohesion: 0.11
@@ -1575,8 +1509,8 @@ Cohesion: 0.06
 Nodes (33): needs, runs-on, steps, strategy, timeout-minutes, jobs, compare, neo (+25 more)
 
 ### Community 162 - "HotList"
-Cohesion: 0.05
-Nodes (32): Axis, bounds, pooled, s0, s1, HotList::restart(), HotCell, cell (+24 more)
+Cohesion: 0.06
+Nodes (24): HotList::restart(), HotCell, cell, count, region, HotList, epoch_, heap_ (+16 more)
 
 ### Community 163 - "dsp56001_logic.cpp"
 Cohesion: 0.13
@@ -1587,44 +1521,44 @@ Cohesion: 0.06
 Nodes (38): LookInStream_LookRead(), LookInStream_Read(), LookInStream_Read2(), LookInStream_SeekTo(), LookToRead2_Look_Exact(), LookToRead2_Look_Lookahead(), LookToRead2_Read(), LookToRead2_Seek() (+30 more)
 
 ### Community 165 - "BeamInspect.cpp"
-Cohesion: 0.03
-Nodes (68): addressAt(), beamToPixel(), Borders, bottom, left, right, top, bordersOf() (+60 more)
+Cohesion: 0.05
+Nodes (44): nextFrame(), nextLine(), nextVbl(), paletteAtLineStart(), reached(), registerName(), RunStop, reason (+36 more)
 
 ### Community 166 - "Reader"
 Cohesion: 0.09
 Nodes (16): Member, directory, name, size, Reader, data_, kMaxUnpacked, sz_ (+8 more)
 
 ### Community 167 - "DebuggerUi"
-Cohesion: 0.06
-Nodes (32): DebuggerUi, centerReq, focusFrames, focusGoto, followStack, history, historyN, lastRun (+24 more)
+Cohesion: 0.07
+Nodes (27): DebuggerUi, centerReq, focusFrames, focusGoto, followStack, history, historyN, lastRun (+19 more)
 
 ### Community 168 - "(a) Preuves matérielles que NeoST n'a pas encore, par valeur décroissante"
 Cohesion: 0.07
 Nodes (26): a10. Table BCD de flamewing — [A], hors ST, a11. Ordre au reset de l'IKBD avec touches tenues — [A] rapporté, via EmuTOS, a12. Documents de classe pour le lecteur de disquette — [B] pour la classe, pas pour le lecteur Atari, a13. Divers, de faible priorité, a1. STE : TAI du MFP retardé par un 74LS164 (U900) — [B], vérifié, a2. Le manuel Atari du BLiTTER — [B], absent de NeoST, a3. Les fichiers non extraits d'`ASICs-new.zip` — [B], a4. `ST4081S.PDF`, pages 22 et 47 à 49 — [B], dans le PDF déjà épinglé (+18 more)
 
 ### Community 169 - "FpuEnv"
-Cohesion: 0.04
-Nodes (33): FpuEnv::Scope::Scope(), FpuEnv, exceptions, limitExponent, mode, prec, Scope, restoreFlags (+25 more)
+Cohesion: 0.06
+Nodes (19): zeroRemainder(), FpuEnv::Scope::Scope(), FpuEnv, exceptions, limitExponent, mode, prec, increment() (+11 more)
 
 ### Community 170 - "videl_logic.cpp"
-Cohesion: 0.20
-Nodes (25): 2026-12-05 — Falcon : registres verticaux du VIDEL, musique de Lockup, Audio In, Shifter::beginVidelFrame(), check(), checkMode(), checkRange(), falconArgb(), program(), r16() (+17 more)
+Cohesion: 0.22
+Nodes (24): videlView(), check(), checkMode(), checkRange(), falconArgb(), program(), r16(), regc0() (+16 more)
 
 ### Community 171 - "fdc_mount_guard_logic.cpp"
-Cohesion: 0.15
-Nodes (22): 2026-11-25 — Écritures des disquettes protégées dans l'état, Disquette (FDC WD1772 + DMA), acsiStateCases(), bareMachine(), Checks, count, failures, dimCases() (+14 more)
+Cohesion: 0.19
+Nodes (20): acsiStateCases(), bareMachine(), Checks, count, failures, dimCases(), dimUsedCases(), noDiskCases() (+12 more)
 
-### Community 172 - "DebugReport.cpp"
-Cohesion: 0.12
-Nodes (29): available(), cpuView(), falconModeText(), fpuView(), ideView(), mfpView(), mmuView(), nvramChecksumOk() (+21 more)
+### Community 172 - ".machineType"
+Cohesion: 0.07
+Nodes (40): 2026-12-04 — Falcon030 : SCSI 5380 par le DMA ST ; TT : MC68881 au choix, available(), cpuView(), falconModeText(), fpuView(), ideView(), mfpView(), mmuView() (+32 more)
 
 ### Community 173 - "testTouchHold"
 Cohesion: 0.14
 Nodes (17): 0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17), Holds, host, minFrames, out, pending, JoyHold, h (+9 more)
 
 ### Community 174 - "Spectrum512.cpp"
-Cohesion: 0.23
-Nodes (21): assign(), centroids(), choosePalette(), chromaDist(), dist(), fixedSlot(), latticePoints(), levelColor() (+13 more)
+Cohesion: 0.20
+Nodes (24): assign(), centroids(), choosePalette(), chromaDist(), compressPlanes(), convert(), dist(), expandPlanes() (+16 more)
 
 ### Community 175 - "Operand"
 Cohesion: 0.05
@@ -1639,7 +1573,7 @@ Cohesion: 0.07
 Nodes (20): civilFromDays(), FalconNvram::batteryImage(), FalconNvram::factoryImage(), FalconNvram::reset(), FalconNvram::running(), daysFromCivil(), FalconNvram, bytes_ (+12 more)
 
 ### Community 179 - "Dsp56001"
-Cohesion: 0.07
+Cohesion: 0.08
 Nodes (20): dspView(), drawChipsWindow(), dspTab(), hexField(), nvramTab(), reportText(), viewLabel(), Dsp56001 (+12 more)
 
 ### Community 180 - "Regs030"
@@ -1647,28 +1581,28 @@ Cohesion: 0.07
 Nodes (27): Cpu68k::regs030(), caar, cacr, cpu030, crp, dfc, fc, fpcr (+19 more)
 
 ### Community 181 - "json"
-Cohesion: 0.04
-Nodes (63): Porte d'échange du cœur 68000 (2026-11-10), Quatre bugs d'outillage que Windows a mis au jour, sample(), main(), scan(), main(), CoverageTests, ReplayTests (+55 more)
+Cohesion: 0.03
+Nodes (84): Quatre bugs d'outillage que Windows a mis au jour, sample(), main(), scan(), ReplayTests, annotations(), census(), comments() (+76 more)
 
-### Community 182 - "Machine"
-Cohesion: 0.12
-Nodes (42): applyPicture(), beginStroke(), buttonWidth(), cancelStroke(), checkOwner(), chooseTool(), closedShape(), colorRegister() (+34 more)
+### Community 182 - "PaintEditor.cpp"
+Cohesion: 0.04
+Nodes (78): Import et export, Éditeur de dessin (`core/PaintModel`, `gui/PaintEditor`), ttBitmapPalette(), displayScale(), stContentRegion(), Machine::beamPosition(), Machine::finalizeFrame_(), beginDraw() (+70 more)
 
 ### Community 183 - "ComposeParams"
-Cohesion: 0.09
-Nodes (22): ComposeParams, changed, cumulative, heat, layout, levels, map, maxCount (+14 more)
+Cohesion: 0.06
+Nodes (33): Axis, bounds, pooled, s0, s1, ComposeParams, changed, cumulative (+25 more)
 
 ### Community 184 - "Sources de test grade A pour le TT030 et le Falcon030 (recherche du 2026-12-10)"
 Cohesion: 0.09
 Nodes (22): Cited Findings, Cited Findings, Cited Findings, Cited Findings, Gaps, Gaps, Gaps, Gaps (+14 more)
 
-### Community 185 - "Debugger"
-Cohesion: 0.07
-Nodes (25): arity(), Debugger, breaks, heat, ids, nextId, syms, frameOrStop() (+17 more)
+### Community 185 - "run"
+Cohesion: 0.06
+Nodes (31): Bus, BusMemory, cpu_, Cpu68k, applyJoy(), arity(), Debugger, breaks (+23 more)
 
-### Community 186 - "BreakList.cpp"
-Cohesion: 0.08
-Nodes (24): Condition, on, op, reg, value, Entry, enabled, hi (+16 more)
+### Community 186 - "logState"
+Cohesion: 0.05
+Nodes (41): Condition, on, op, reg, value, Entry, enabled, hi (+33 more)
 
 ### Community 187 - "ImGuiProbe.cpp"
 Cohesion: 0.11
@@ -1679,20 +1613,20 @@ Cohesion: 0.07
 Nodes (54): alu(), andi(), bitop_aa(), bitop_ea(), bitop_pp(), bitop_reg(), div_(), do_aa() (+46 more)
 
 ### Community 189 - "DriveSoundMix"
-Cohesion: 0.04
-Nodes (42): DriveSoundMix::reset(), DriveSoundMix, click_, mixGain_, motor_, motorLevel_, motorRamp_, seek_ (+34 more)
+Cohesion: 0.10
+Nodes (16): DriveSoundMix::reset(), DriveSoundMix, click_, mixGain_, motor_, motorLevel_, motorRamp_, seek_ (+8 more)
 
 ### Community 190 - "fx68k_bench.cpp"
 Cohesion: 0.15
 Nodes (21): Access, addr, data, emitted, fc, read, size, strobed (+13 more)
 
 ### Community 191 - "PaintImage.cpp"
-Cohesion: 0.12
-Nodes (34): Color, colorsOf(), colorWord(), decodeAtari(), distance(), Filter, spans, weights (+26 more)
+Cohesion: 0.10
+Nodes (41): Color, colorsOf(), colorWord(), decodeAtari(), distance(), encodeAtari(), Filter, spans (+33 more)
 
-### Community 193 - "math"
-Cohesion: 0.03
-Nodes (42): 0.7.9 — Débogueur complet, Paint editor, Workstation en un clic, serveur MCP (2026-12-19), Effets CRT : version GLSL choisie à l'exécution (débloque le Raspberry Pi) (2026-08-07), construct(), mark(), convert(), mini(), rgb(), animation() (+34 more)
+### Community 193 - "testPacing"
+Cohesion: 0.09
+Nodes (22): A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28), Chasse aux P3 ; format d'état v67 (2026-11-12), Modèle d'horloge (`Machine::runFrame`), AudioPacer, kMaxAdjust, kServoDivisor, volSmooth_, busHzExact() (+14 more)
 
 ### Community 194 - "Rig"
 Cohesion: 0.11
@@ -1700,14 +1634,14 @@ Nodes (8): Rig, bus, fdc, live, mfp, psg, pulses, sched
 
 ### Community 195 - "os"
 Cohesion: 0.04
-Nodes (65): src(), main(), main(), check_boot(), check_cli(), expect(), launch(), main() (+57 more)
+Nodes (48): src(), main(), main(), check_boot(), check_cli(), expect(), launch(), main() (+40 more)
 
 ### Community 196 - "Socket.cpp"
-Cohesion: 0.07
-Nodes (23): FujiNet retiré : NeoST n'émule plus que du matériel qui a existé (2026-08-22), TtLan::lanSelected(), TtLan::poll(), endpoint(), Scc, TtLan, socket_, YM2149 (+15 more)
+Cohesion: 0.18
+Nodes (16): FujiNet retiré : NeoST n'émule plus que du matériel qui a existé (2026-08-22), netInitOnce(), setBlocking(), sockAcceptPending(), sockClose(), SocketHandle, socketValid(), sockHasData() (+8 more)
 
 ### Community 197 - "Machine::wireCrossbar"
-Cohesion: 0.11
+Cohesion: 0.14
 Nodes (12): 2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants, Machine::wireCrossbar(), PsgAdcTap, acc_, accN_, dc_, kHpfPerStep, kMaxStepsPerSample (+4 more)
 
 ### Community 198 - "pages"
@@ -1719,36 +1653,36 @@ Cohesion: 0.17
 Nodes (11): concurrency, cancel-in-progress, group, jobs, pixel, name, permissions, contents (+3 more)
 
 ### Community 200 - "neost_mcp.py"
-Cohesion: 0.11
-Nodes (19): background(), bars_layer(), fuji_exposure(), main(), render_tile(), tile_mask(), update_web_icons(), call_tool() (+11 more)
+Cohesion: 0.09
+Nodes (26): Le FPU arrondissait deux fois — et son banc de test ne voyait pas les tests qu'on lui ajoutait (2026-09-02), background(), bars_layer(), fuji_exposure(), main(), render_tile(), tile_mask(), update_web_icons() (+18 more)
 
 ### Community 201 - "HostStat"
 Cohesion: 0.12
 Nodes (16): hostLocalTime(), HostStat, st_atim, st_atime, st_blksize, st_blocks, st_ctim, st_ctime (+8 more)
 
 ### Community 202 - "FpuEnvMath.cpp"
-Cohesion: 0.15
-Nodes (56): abs(), acos_(), asin_(), atan_(), atanh_(), atanhSeries(), atanSeries(), atanW() (+48 more)
+Cohesion: 0.11
+Nodes (67): abs(), acos_(), asin_(), atan_(), atanh_(), atanhSeries(), atanSeries(), atanW() (+59 more)
 
-### Community 203 - "MoiraSerialization.h"
-Cohesion: 0.36
-Nodes (3): archiveBits(), checkArchiveType(), SnapshotError
+### Community 203 - "MoiraTypes.h"
+Cohesion: 0.07
+Nodes (21): AddrSpace, DATA, PROG, Compatibility, DEFAULT, MAME, MUSASHI, UAE (+13 more)
 
 ### Community 204 - "Assembler"
-Cohesion: 0.04
-Nodes (72): cartridge(), access(), output(), decode(), fault(), read(), main(), cartridge() (+64 more)
+Cohesion: 0.06
+Nodes (44): cartridge(), access(), output(), cartridge(), interrupt_sequence(), video(), rd_d0(), wr() (+36 more)
 
 ### Community 205 - "Ikbd::Mcu"
-Cohesion: 0.08
-Nodes (16): Ikbd::isMcuRom(), Ikbd::Mcu, Axis, due, left, period, phase, clockPending (+8 more)
+Cohesion: 0.10
+Nodes (14): Ikbd::Mcu, Axis, due, left, period, phase, clockPending, cpu (+6 more)
 
 ### Community 206 - ".write8"
-Cohesion: 0.03
-Nodes (28): Rig, bus, fdc, live, mfp, psg, sched, Rig (+20 more)
+Cohesion: 0.04
+Nodes (27): Rig, bus, fdc, live, mfp, psg, sched, Rig (+19 more)
 
-### Community 207 - "loadContent"
-Cohesion: 0.09
-Nodes (65): adoptStateMachine(), archiveCacheName(), asciiAlnum(), checkBootFailed(), checkMissingHardware(), checkMissingMemory(), chooseTos(), contentHasHardDisk() (+57 more)
+### Community 207 - "neost_libretro.cpp"
+Cohesion: 0.02
+Nodes (239): 2026-11-25 — Libretro : disques durs, toucher, un invité rejoint l'hôte, 2026-11-27 — Trois passes adversariales de chasse aux défauts : cinq corrigés, 2026-11-30 — libretro : reprise d'état sous Windows, 2026-12-03 — Cœur libretro : clavier virtuel, manettes, triches, options, shaders, Coût des accès du blitter après entraînement PGO, Coût du chemin courant de synchronisation, Face à hatariB (2026-12-03), Fin de trame du Shifter dans Vector Rally (+231 more)
 
 ### Community 208 - "release.yml"
 Cohesion: 0.17
@@ -1766,13 +1700,13 @@ Nodes (15): with, cache, cache-dependency-path, distribution, if-no-files-found,
 Cohesion: 0.03
 Nodes (38): retro_vfs_interface, close, closedir, copy_begin, copy_close, copy_step, dirent_get_name, dirent_is_dir (+30 more)
 
-### Community 212 - ".geometry"
-Cohesion: 0.09
-Nodes (17): Machine::onRender(), Shifter::geometry(), Shifter::paletteChangedInDisplay(), Shifter::paletteChangedMidLine(), Mode, High, Low, Medium (+9 more)
+### Community 212 - "run_fat32.py"
+Cohesion: 0.10
+Nodes (18): build_disk(), child_program(), driver(), fsck(), main(), mbr(), mtools(), prg() (+10 more)
 
 ### Community 213 - "Profiler"
-Cohesion: 0.07
-Nodes (31): Profiler, Entry, count, cycles, map_, pc_, pending_, Row (+23 more)
+Cohesion: 0.09
+Nodes (24): Profiler, Entry, count, cycles, map_, pc_, pending_, Row (+16 more)
 
 ### Community 214 - "retro_video_screen"
 Cohesion: 0.07
@@ -1783,12 +1717,12 @@ Cohesion: 0.17
 Nodes (21): DasmNumberFormat, plainZero, prefix, radix, upperCase, binDigits(), decDigits(), hexDigits() (+13 more)
 
 ### Community 216 - "HeatMapHarness.cpp"
-Cohesion: 0.08
-Nodes (41): buttonByName(), cellPoint(), clipGet(), clipSet(), dbgCentral(), dropChar(), dropCursorEnter(), dropCursorPos() (+33 more)
+Cohesion: 0.07
+Nodes (46): buttonByName(), cellPoint(), clipGet(), clipSet(), dbgCentral(), dropChar(), dropCursorEnter(), dropCursorPos() (+38 more)
 
 ### Community 217 - "Unit"
-Cohesion: 0.04
-Nodes (47): Action, BlockIn, BlockOut, BlockWritten, Complete, None, PacketChunk, PacketDone (+39 more)
+Cohesion: 0.06
+Nodes (30): Unit, action, block, buf, command, count, curHeads, curSectors (+22 more)
 
 ### Community 218 - "hatari_side.c"
 Cohesion: 0.05
@@ -1800,59 +1734,59 @@ Nodes (7): GlueView, Frame, cyclesPerLine, displayLines, hi, lineStartCycle, Vid
 
 ### Community 220 - "MidiInHost"
 Cohesion: 0.04
-Nodes (40): MidiInHost::available(), MidiInHost::close(), MidiInHost::closeBackend(), MidiInHost::openEndpoints(), MidiInHost::openNames(), MidiInHost::readerLoop(), MidiInHost::sortDevices(), MidiInHost::sources() (+32 more)
+Nodes (41): MidiInHost::available(), MidiInHost::close(), MidiInHost::closeBackend(), MidiInHost::openEndpoints(), MidiInHost::openNames(), MidiInHost::readerLoop(), MidiInHost::sortDevices(), MidiInHost::sources() (+33 more)
 
 ### Community 221 - "HeatMap"
-Cohesion: 0.04
-Nodes (39): HeatMap::allocatedPages(), HeatMap::clear(), HeatMap::syncClock(), HeatMap, Detail, count, masterSrc, readPc (+31 more)
+Cohesion: 0.03
+Nodes (66): HeatMap::allocatedPages(), HeatMap::clear(), HeatMap::syncClock(), HeatMap, Detail, count, masterSrc, readPc (+58 more)
 
-### Community 222 - "src_io_softfloatfpsp"
-Cohesion: 0.31
-Nodes (55): , commonNaNToFloatx80(), extractFloatx80Exp(), extractFloatx80Frac(), extractFloatx80Sign(), flag, float32, float32_to_floatx80() (+47 more)
+### Community 222 - "DongleTable.cpp"
+Cohesion: 0.09
+Nodes (22): App::loadDongleTable(), cartKeyFromId(), cartKeyId(), cartKeyLabel(), DongleRule, cart, dev, key (+14 more)
 
-### Community 223 - "drawDesktopChrome"
-Cohesion: 0.05
-Nodes (72): drawDesktopChrome(), drawMenuBar(), drawToolbar(), handleQuickState(), keepingHeldInput(), loadQuickState(), paletteCommands(), saveQuickState() (+64 more)
+### Community 223 - "StateSlots.cpp"
+Cohesion: 0.12
+Nodes (34): autoMediaPicture(), Card, h, tex, used, w, what, when (+26 more)
 
 ### Community 224 - "check_fat12"
-Cohesion: 0.20
-Nodes (4): check_fat12(), fat_entry(), read_chain(), Fat12Cases
+Cohesion: 0.16
+Nodes (5): check_fat12(), fat_entry(), read_chain(), main(), Fat12Cases
 
-### Community 225 - "Falcon030"
-Cohesion: 0.10
-Nodes (21): 2026-12-04 — Falcon030 : le port hôte du DSP au rythme du 68030, Audio CD, Ce que montre le banc (2026-12-05), Critères de clôture du premier jalon, Cycles de bus du 68030, Diagnostiquer un défaut intermittent dans Lockup, Disque IDE, Disque SCSI (+13 more)
+### Community 225 - "mixEmulatedFrame"
+Cohesion: 0.06
+Nodes (29): 2026-12-04 — Falcon030 : le port hôte du DSP au rythme du 68030, 2026-12-04 — Falcon030 : socle, disquette HD, COMBEL, DSP56001 et Crossbar dans la machine, Page Sound : mixeur par source + choix MT-32 / CM-32L (2026-08-21), Audio CD, Ce que montre le banc (2026-12-05), Critères de clôture du premier jalon, Cycles de bus du 68030, Diagnostiquer un défaut intermittent dans Lockup (+21 more)
 
-### Community 226 - "Moteur et musique"
-Cohesion: 0.07
-Nodes (24): Choix conservés, Limites, NeoST Megademo — bilan des demandes, Version dix minutes, Histoire et montage, NeoST Megademo — Inside the Atari, Ordre de reprise et critères de sortie, Priorité 1 — Une carte mère crédible (+16 more)
+### Community 226 - "testAcsiPartitions"
+Cohesion: 0.11
+Nodes (15): Chasse aux bugs multi-agents : 9 défauts trouvés et corrigés, dont un hors bornes qui ne visait que Windows (2026-09-01), 16. Extensions NeoST sans équivalent Hatari, Ncr5380::data(), main(), read32(), send(), testAcsiCapacityLimit(), command() (+7 more)
 
 ### Community 227 - "Rig"
-Cohesion: 0.28
-Nodes (4): Rig, mfp, modem, out
+Cohesion: 0.24
+Nodes (5): dialCmd(), Rig, mfp, modem, out
 
-### Community 228 - "SymbolTable"
-Cohesion: 0.12
-Nodes (18): Débogueur du bureau : démarrer sur une scène, dispositions, Éditer, assembler, plusieurs vues, profiler, revenir en arrière, DWARF, be16(), be32(), SymbolTable::clear(), SymbolTable::finalize(), lower(), SymbolTable (+10 more)
+### Community 228 - ".stepBack"
+Cohesion: 0.04
+Nodes (59): 0.7.9 — Débogueur complet, Paint editor, Workstation en un clic, serveur MCP (2026-12-19), Débogueur du bureau : démarrer sur une scène, dispositions, Éditer, assembler, plusieurs vues, profiler, revenir en arrière, DWARF, HostInput, a, b, btnA, btnB (+51 more)
 
 ### Community 229 - "Rig"
 Cohesion: 0.11
 Nodes (8): Rig, bus, fdc, live, mfp, psg, pulses, sched
 
-### Community 230 - "retro_run"
-Cohesion: 0.06
-Nodes (36): 2026-11-26 — Libretro : le disque dur dans l'état, 2026-12-03 — Cœur libretro : clavier virtuel, manettes, triches, options, shaders, Ce qui ne change pas, Coût des accès du blitter après entraînement PGO, Coût du chemin courant de synchronisation, Face à hatariB (2026-12-03), Jeu actif sur STE, Libretro — carte de la frontière (+28 more)
+### Community 230 - "FloppyActivity"
+Cohesion: 0.40
+Nodes (5): FloppyActivity, Idle, Motor, Read, Write
 
 ### Community 231 - "name"
 Cohesion: 0.15
 Nodes (21): name, runs-on, steps, timeout-minutes, steps, gui, steps, steps (+13 more)
 
 ### Community 232 - "CLAUDE.md"
-Cohesion: 0.15
-Nodes (4): Recherche du 2026-12-10 : sources de test relevées sur le fer, Extensions NeoST — matériel d'époque que l'ST n'avait pas d'origine, NeoST 0.7.7, NeoST 0.7.9
+Cohesion: 0.14
+Nodes (5): Recherche du 2026-12-10 : sources de test relevées sur le fer, Extensions NeoST — matériel d'époque que l'ST n'avait pas d'origine, NeoST 0.7.7, NeoST 0.7.8, NeoST 0.7.9
 
-### Community 233 - "import_atari_legend.py"
-Cohesion: 0.07
-Nodes (24): LegendCases, game_label(), label(), main(), make_catalogue(), read_export(), read_values(), recognise() (+16 more)
+### Community 233 - "hashlib"
+Cohesion: 0.04
+Nodes (47): digest(), main(), measure(), launcher(), LegendCases, game_label(), label(), main() (+39 more)
 
 ### Community 234 - "DesktopPointer"
 Cohesion: 0.07
@@ -1868,7 +1802,7 @@ Nodes (12): retro_link_interface, advance, advance_multi, attach, detach, flags,
 
 ### Community 237 - "TODO — NeoST"
 Cohesion: 0.06
-Nodes (33): 10. Suites du Falcon et travaux communs, 1. Feuille de route du TT030 — mesures sur le fer, 2. 🥅 Le filet de l'échange, 3.1 GLUE, MMU, Shifter — vidéo et bus, 3.2 MFP 68901, 3.3 Blitter, 3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI, 3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache (+25 more)
+Nodes (32): 1. Feuille de route du TT030 — mesures sur le fer, 2. 🥅 Le filet de l'échange, 3.1 GLUE, MMU, Shifter — vidéo et bus, 3.2 MFP 68901, 3.3 Blitter, 3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI, 3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache, 3.8 TOS, GEMDOS, cartouche (+24 more)
 
 ### Community 238 - "TrackInfo"
 Cohesion: 0.14
@@ -1876,43 +1810,43 @@ Nodes (14): TrackInfo, blockCount, cylinder, data, dataCrc, dataSize, hasData, h
 
 ### Community 239 - "Session"
 Cohesion: 0.02
-Nodes (102): RETROK_LAST, Session, announcedFc, aspect, audioRate, av, bootExpected, callbackKeys (+94 more)
+Nodes (114): RETROK_LAST, Session, announcedFc, aspect, audioRate, av, bootExpected, callbackKeys (+106 more)
 
 ### Community 240 - "install_kiosk.sh"
 Cohesion: 0.48
 Nodes (6): cmdline_add(), cmdline_restore(), DEBIAN_FRONTEND, log(), install_kiosk.sh script, write_block()
 
 ### Community 241 - "runSeed"
-Cohesion: 0.07
-Nodes (27): C, compare(), compareMem(), Diff, first, n, hatariClass(), hatariRead() (+19 more)
+Cohesion: 0.08
+Nodes (27): C, alu_defined(), compare(), compareMem(), Diff, first, n, hatariClass() (+19 more)
 
 ### Community 242 - "Rig"
-Cohesion: 0.10
+Cohesion: 0.12
 Nodes (8): Rig, bus, fdc, live, mfp, psg, pulses, sched
 
 ### Community 243 - "workstation_style.py"
 Cohesion: 0.24
 Nodes (8): apply(), bitmap(), desktop_settings(), icon_art(), rgb_1000(), style_icons(), style_xaaes(), ximg()
 
-### Community 244 - "Asm"
-Cohesion: 0.09
-Nodes (17): Asm, b, base, bootAsm(), bootMachine(), bootRom(), lit(), litCells() (+9 more)
+### Community 244 - "SizeT"
+Cohesion: 0.16
+Nodes (16): SizeT, Delta_Decode(), Delta_Encode(), Delta_Init(), ELzma2ParseStatus, Lzma2Dec_Allocate(), Lzma2Dec_AllocateProbs(), Lzma2Dec_DecodeToBuf() (+8 more)
 
 ### Community 245 - "FetchCases"
 Cohesion: 0.11
 Nodes (10): FetchCases, zip_of(), candidate_links(), download(), find_download_links(), image_name(), is_direct_link(), is_http() (+2 more)
 
 ### Community 246 - "FatImage"
-Cohesion: 0.18
-Nodes (6): FatImage, img, kData, kRoot, next, slot
+Cohesion: 0.05
+Nodes (38): 2026-11-25 — Libretro : campagne de compatibilité, autorun et machine automatique revus, netDiskLogState(), NoticeState, advice, asked, card, declined, driver (+30 more)
 
-### Community 247 - "faune3d.py"
-Cohesion: 0.07
-Nodes (32): aigle(), cheval(), anneau(), corps(), cou(), ciels(), degrade(), compile_animal() (+24 more)
+### Community 247 - ".isNaN"
+Cohesion: 0.17
+Nodes (7): singleOverflow(), compare(), cos_(), etoxm1_(), sin_(), tentox_(), twotox_()
 
 ### Community 248 - "VideoCounter"
-Cohesion: 0.04
-Nodes (37): Shifter::beforeTtPaletteChange(), Shifter::reset(), beamClock_, GlueProbe, bytes, end, lineStart, mask (+29 more)
+Cohesion: 0.03
+Nodes (71): A32 : l'état du compteur vidéo n'est plus écrit que par ses méthodes (2026-11-11), A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28), Bug hunt multi-agents (2026-07-29), Rechargement du compteur pendant VSYNC (2026-11-15), Réveil STOP avec HBL préarmée (2026-11-15), Validé, Vidéo (Shifter), machineHasWakeState() (+63 more)
 
 ### Community 249 - "retro_language"
 Cohesion: 0.05
@@ -1927,8 +1861,8 @@ Cohesion: 0.47
 Nodes (4): run.sh script, say(), setup.sh script, warn()
 
 ### Community 252 - "run_steem.py"
-Cohesion: 0.04
-Nodes (43): build_disk(), child_program(), driver(), fsck(), main(), mbr(), mtools(), prg() (+35 more)
+Cohesion: 0.08
+Nodes (25): bars_program(), compare(), dismiss_dialogs(), loop(), scan(), child(), text(), hatari() (+17 more)
 
 ### Community 253 - "Automatiser Hatari (oracle de référence)"
 Cohesion: 0.11
@@ -1940,7 +1874,7 @@ Nodes (37): 1. Shifter / synchro CPU-vidéo, 2. MFP 68901 / interruptions, 3. YM
 
 ### Community 255 - "run_heatmap_gestures.py"
 Cohesion: 0.16
-Nodes (13): checks(), f(), checks_more(), f(), pair(), pair(), fnum(), main() (+5 more)
+Nodes (12): checks(), f(), checks_more(), f(), pair(), pair(), fnum(), main() (+4 more)
 
 ### Community 256 - "Cookie"
 Cohesion: 0.14
@@ -1955,8 +1889,8 @@ Cohesion: 0.05
 Nodes (41): Chn, breakPending, breakRaw, brgFraction, brgPulseEnd, brgPulseStart, brgSource, brgSourceDiv (+33 more)
 
 ### Community 259 - "NeoSTActivity.java"
-Cohesion: 0.12
-Nodes (5): Ce qui se bascule, NeoSTActivity, La ROM système, Réglages du TT030 et du Falcon030, Vrai processeur du clavier
+Cohesion: 0.10
+Nodes (8): Ce qui se bascule, Classer une partie, L'échelle, LLE ou HLE : à quel niveau NeoST émule chaque partie, NeoSTActivity, La ROM système, Réglages du TT030 et du Falcon030, Vrai processeur du clavier
 
 ### Community 260 - "Snap"
 Cohesion: 0.05
@@ -1991,8 +1925,8 @@ Cohesion: 0.13
 Nodes (13): TrackRev, bytes, capturedDensity, cylinder, head, readTrackCycles, readTrackStable, WeakField (+5 more)
 
 ### Community 268 - "Ikbd.cpp"
-Cohesion: 0.08
-Nodes (13): bcdAdjust(), Ikbd::aciaFrameBits(), Ikbd::armCommonBootForTest(), Ikbd::armFroggiesForTest(), Ikbd::chaosRead(), Ikbd::checkPressedKey(), Ikbd::irqActive(), Ikbd::onJoystickMonitor() (+5 more)
+Cohesion: 0.06
+Nodes (27): Écarts ouverts, 7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c), bcdAdjust(), bcdCheck(), Ikbd::aciaFrameBits(), Ikbd::armCommonBootForTest(), Ikbd::armFroggiesForTest(), Ikbd::bootRom() (+19 more)
 
 ### Community 269 - "publish"
 Cohesion: 0.17
@@ -2007,12 +1941,12 @@ Cohesion: 0.40
 Nodes (5): Ce qui est exécuté, Confronter sans forcer l'égalité, Mesurer l'IACK sur un MegaSTE, Préparer la sonde, Signaux à enregistrer
 
 ### Community 272 - "Chantier CLOSURE (Sync) — état de l'enquête"
-Cohesion: 0.11
-Nodes (17): Chantier CLOSURE (Sync) — état de l'enquête, Chaîne déductive — ce qui est PROUVÉ (2026-08-11), Cycle 10 (2026-12-14) : les lignes masquées chargent toujours le Shifter, Cycle 3 (2026-08-11 nuit) — GPIP convergé, le mécanisme de la file élucidé, Cycle 4 (2026-08-12) — LA CHAÎNE CAUSALE COMPLÈTE, au cycle près, Cycle 6 (2026-08-12) — le hachis cerné : motifs de transitoires hors répertoire, Cycle 6 — addendum : logo d'intro (kSnapLead), Cycle 6 — confirmations finales (couleurs décalées) (+9 more)
+Cohesion: 0.03
+Nodes (56): Closure (Sync) boote : datation des écritures freq/res par parité d'accès (2026-08-12), Audit de cartographie Hatari ↔ NeoST — tables du 2026-07-08 (archive), ✗ Candidats réfutés (mémo anti-faux-positifs), CHANGELOG.md, DEV.md, docs/CYCLE_ACCURACY.md, Docs à corriger, P2 — Datation d'événements localisée (+48 more)
 
 ### Community 273 - "Divergences NeoST ↔ Hatari — inventaire par sous-système"
-Cohesion: 0.04
-Nodes (43): 2026-12-10 — Bus errors du TT et du Falcon rejoués, sources de grade A recensées, CHANGELOG.md, Commentaires code (signalés au passage), DEV.md, docs/CYCLE_ACCURACY.md, docs/HATARI_DIVERGENCES.md, Docs à corriger, TODO.md (+35 more)
+Cohesion: 0.07
+Nodes (28): 10. RTC RP5C15 (Mega ST, Mega STE) — `Rtc.cpp` ↔ `rtc.c`, 11. FPU MC68881 (Mega STE) — `Fpu.cpp`, `SoftFloatX80.hpp`, `SoftFloatFpsp.hpp`, `SoftFloatDecimal.hpp` ↔ `fpp.c`, `softfloat/`, 14. TOS et configuration — `Machine.cpp` ↔ `tos.c`, 17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`, Annexe — où sont passées les anciennes sections, Bilan par sous-système, Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc, Divergences NeoST ↔ Hatari — inventaire par sous-système (+20 more)
 
 ### Community 275 - "WatchList.cpp"
 Cohesion: 0.10
@@ -2035,20 +1969,20 @@ Cohesion: 0.39
 Nodes (6): configure(), build_native_pi.sh script, have(), opt(), pub(), pgo_train.sh script
 
 ### Community 281 - "Reader"
-Cohesion: 0.13
-Nodes (16): isElf(), lineUnit(), read(), Reader, bad, i, little, n (+8 more)
+Cohesion: 0.11
+Nodes (20): isElf(), lineUnit(), read(), Reader, bad, i, little, n (+12 more)
 
-### Community 282 - "faune.h"
-Cohesion: 0.05
-Nodes (81): etoile(), fois(), main(), point(), trait(), amiral(), arcade(), choc() (+73 more)
+### Community 282 - "Crc32.cpp"
+Cohesion: 0.36
+Nodes (9): crc32(), crc32Bytewise(), crc32Sliced(), hwRun(), multModP(), Tables, tables(), t (+1 more)
 
 ### Community 283 - "Steem SSE 4.2.1 (SVN r1514) face à NeoST et Hatari 36a8acf0 — vidéo"
-Cohesion: 0.12
-Nodes (16): 10. Haute résolution tenue jusqu'au cycle 16 (STF) : deux mots perdus, pas trois, 11. Même effet avec prefetch STE et R0 à 12, 12. Accords Steem-NeoST contre Hatari (écarts voulus renforcés, rien à changer), 13. Concordants aux trois, 14. À noter, preuve faible, 15. Déjà tranché ou déjà au TODO, 1. Scroll STE avec prefetch sur une ligne à bordure gauche ouverte : 2 octets de plus, pas 8 (NeoST seul de son avis), 2. La LECTURE de $FF8265 (ou du mot $FF8264) change NOSCROLL (+8 more)
+Cohesion: 0.09
+Nodes (20): 10. Haute résolution tenue jusqu'au cycle 16 (STF) : deux mots perdus, pas trois, 11. Même effet avec prefetch STE et R0 à 12, 12. Accords Steem-NeoST contre Hatari (écarts voulus renforcés, rien à changer), 13. Concordants aux trois, 14. À noter, preuve faible, 15. Déjà tranché ou déjà au TODO, 1. Scroll STE avec prefetch sur une ligne à bordure gauche ouverte : 2 octets de plus, pas 8 (NeoST seul de son avis), 2. La LECTURE de $FF8265 (ou du mot $FF8264) change NOSCROLL (+12 more)
 
-### Community 284 - "StxImage.cpp"
-Cohesion: 0.18
-Nodes (18): StxImage::overlayBytes(), StxImage::parseStt(), StxImage::sides(), StxImage::tracksPerSide(), crc16(), put16le(), put32le(), rd16le() (+10 more)
+### Community 284 - "demo_corpus.py"
+Cohesion: 0.13
+Nodes (11): digest(), download(), extract(), fat12_root_files(), fetch(), msa_to_st(), acquire(), acquire_one() (+3 more)
 
 ### Community 285 - "7zArcIn.c"
 Cohesion: 0.15
@@ -2056,23 +1990,23 @@ Nodes (21): CountDefinedBits(), ReadBitUi32s(), ReadBitVector(), ReadNumber(), R
 
 ### Community 286 - "Atari TT030"
 Cohesion: 0.08
-Nodes (24): Affichage TT-medium et TT-low, Amorçage avec EmuTOS, Atari TT030, Balayage TT, moniteur et palette, Bureau GEM en TT-low, Bureau GEM en TT-medium, Carte mémoire et expiration du bus, Commandes et messages de la cible (+16 more)
+Nodes (25): Affichage TT-medium et TT-low, Amorçage avec EmuTOS, Atari TT030, Balayage TT, moniteur et palette, Bureau GEM en TT-low, Bureau GEM en TT-medium, Carte mémoire et expiration du bus, Commandes et messages de la cible (+17 more)
 
-### Community 287 - "Éditeur de dessin (`core/PaintModel`, `gui/PaintEditor`)"
-Cohesion: 0.11
-Nodes (11): Import et export, Éditeur de dessin (`core/PaintModel`, `gui/PaintEditor`), loggedLines(), ShownLine, base, bytes, exact, row (+3 more)
+### Community 287 - "testStateLost"
+Cohesion: 0.13
+Nodes (17): bare(), blitLoop(), boot(), follow(), park(), resign(), unpark(), How (+9 more)
 
 ### Community 288 - "UsbDevice.cpp"
 Cohesion: 0.15
 Nodes (7): be32(), UsbDevice::reset(), UsbDevice::setup(), UsbDevice::tick(), le16(), le32(), put32()
 
 ### Community 289 - "Files"
-Cohesion: 0.07
-Nodes (25): convertImage(), Files, boot, choose, dirty, error, generation, history (+17 more)
+Cohesion: 0.05
+Nodes (37): convertImage(), Files, boot, choose, dirty, error, generation, history (+29 more)
 
-### Community 290 - "Ikbd::dispatchCommand"
-Cohesion: 0.08
-Nodes (19): Relecture adversariale pré-release (2026-08-01), bcdCheck(), Ikbd::dispatchCommand(), Ikbd::liftPause(), Ikbd::lineFree(), Ikbd::onResetResponse(), Ikbd::onRxDeliver(), Ikbd::sciFramingError() (+11 more)
+### Community 290 - "MouseMode"
+Cohesion: 0.33
+Nodes (6): Relecture adversariale pré-release (2026-08-01), MouseMode, ABS, CURSOR, OFF, REL
 
 ### Community 291 - "NetBackend"
 Cohesion: 0.13
@@ -2080,55 +2014,55 @@ Nodes (5): Ne2000::poll(), NetBackend, NetBackendLoop, q_, NetBackendNull
 
 ### Community 292 - ".serializeState"
 Cohesion: 0.03
-Nodes (34): 2026-11-16 — Save-states forgés : débordements signés dans la validation, StateArchive, StateArchive, capacity_, checked_, fixed_, in_, inEnd_ (+26 more)
+Nodes (34): 2026-11-16 — Save-states forgés : débordements signés dans la validation, 10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c), 8. Blitter (blitter.c), 9. CPU / cycles / ordonnanceur (cycInt.c, cycles.c, clocks_timings.c, hatari-glue.c, newcpu.c), Cartographie Hatari ↔ NeoST — audit de correspondance, IKBD — cadence commune et monitoring (actualisé le 2026-10-18), IKBD — PAUSE et octet SCI engagé (actualisé le 2026-10-18), Suites de cet audit (+26 more)
 
 ### Community 293 - "Registers"
 Cohesion: 0.05
 Nodes (37): Moira::disassembleSR(), Registers, caar, cacr, dfc, ipl, isp, msp (+29 more)
 
 ### Community 294 - "InputMap.cpp"
-Cohesion: 0.12
-Nodes (26): actionLabel(), actionValue(), addMouseStick(), appendOptions(), Bind, act, arg, bindOf() (+18 more)
+Cohesion: 0.13
+Nodes (27): actionValue(), addMouseStick(), appendOptions(), crc32File(), decimalOption(), devFromName(), findAction(), findRoute() (+19 more)
 
-### Community 296 - "HayesModem.cpp"
-Cohesion: 0.22
-Nodes (8): HayesModem::answer(), HayesModem::cancelDial(), HayesModem::~HayesModem(), HayesModem::poll(), HayesModem::pollRing(), HayesModem::resetProfile(), dial_, mtrace()
+### Community 296 - "Rig"
+Cohesion: 0.11
+Nodes (8): Rig, bus, fdc, live, mfp, psg, pulses, sched
 
 ### Community 297 - "Quels programmes de test publics viennent avec photos, vidéo ou mesures d'une machine réelle (au-delà des tests BLiTTER de Cyprian) ?"
 Cohesion: 0.11
 Nodes (17): Carte des candidats, Cited Findings, Cited Findings, Cited Findings, Collections et communautés : d'où vient le matériel de test Atari de grade A, Gaps, Gaps, Gaps (+9 more)
 
 ### Community 298 - "DisasmNav.cpp"
-Cohesion: 0.21
-Nodes (10): center(), containsSorted(), fromDisassembly(), insertSorted(), moveCursor(), page(), plausible68k(), remember() (+2 more)
+Cohesion: 0.14
+Nodes (17): center(), containsSorted(), Decoder, fromDisassembly(), insertSorted(), Listing, cache_, decode_ (+9 more)
 
-### Community 299 - "Registers"
-Cohesion: 0.08
-Nodes (24): Registers, attr, attrData, attrIndex, crtc, crtcIndex, dacCommand, dacMaskReads (+16 more)
+### Community 299 - "History"
+Cohesion: 0.11
+Nodes (11): History::trim(), History, done_, maxEdits_, maxStrokes_, undone_, PixelBlock, height (+3 more)
 
 ### Community 300 - "CompDiskCatalog"
 Cohesion: 0.08
 Nodes (21): CompDiskCatalog, byNormalizedStem_, byNumber_, byStem_, entries_, fileKeys_, FingerprintCache, checksum (+13 more)
 
-### Community 301 - "FdcRig"
-Cohesion: 0.15
-Nodes (7): FdcRig, bus, fdc, live, mfp, psg, sched
+### Community 301 - "Fpu"
+Cohesion: 0.08
+Nodes (21): Fpu, BASE, buf_, bufIn_, bufLen_, bufPos_, cmd_, END (+13 more)
 
 ### Community 302 - "media_writeback_logic.cpp"
 Cohesion: 0.16
 Nodes (26): Bytes, Checks, count, failures, msaImage(), readFile(), Rig, owner (+18 more)
 
-### Community 303 - "Vidéo (Shifter)"
+### Community 303 - ".liveNow"
 Cohesion: 0.07
-Nodes (24): A32 : l'état du compteur vidéo n'est plus écrit que par ses méthodes (2026-11-11), A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28), Bug hunt multi-agents (2026-07-29), Passe de cohérence doc ↔ code, 3ᵉ tour (2026-08-19), P3 — Comportement / protocole (IRQ, registres, resets), Démos Falcon et TT (2026-12-04), Lockup : traits au transfert DSP → 68030 (2026-12-12), Obnoxious : la démo programme son Timer D sans l'arrêter (2026-12-05, lot fin) (+16 more)
+Nodes (30): 2026-12-05 — DSP56001 : erreurs du SSI d'après le manuel, rustine d'Hatari retirée, Audit Hatari, 5ᵉ passe : statuts remis en phase, chantiers Super Hang-On et Rick Dangerous (2026-07-07, complétée le 2026-07-08), Audit Hatari, 6ᵉ passe : chasse avant release (2026-07-12), Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06), Le fetch du son DMA se mesure enfin — et c'est l'oracle qui ne se reproduit pas (2026-09-02), P4 — Audio (registre-exactitude et chaîne STE), P2 — Son DMA STE (`dmaSnd.c:737`), Refermés (+22 more)
 
 ### Community 304 - "CodeWheel.cpp"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (26): App, drawArtwork(), drawCodeWheelWindow(), drawRing(), exampleWheel(), handleCodeWheelFile(), loadArtwork(), positionCombo() (+18 more)
 
 ### Community 305 - "Ppmd7.c"
-Cohesion: 0.14
-Nodes (28): SzDecodePpmd(), CPpmd7, CPpmd7_Context, CPpmd7_RangeDec, CPpmd7z_RangeEnc, Ppmd7_Alloc(), Ppmd7_AllocUnits(), Ppmd7_AllocUnitsRare() (+20 more)
+Cohesion: 0.11
+Nodes (33): SzDecodePpmd(), CPpmd7, CPpmd7_Context_, CPpmd7_Context, NumStats, Suffix, Union2, Union4 (+25 more)
 
 ### Community 306 - "Presence"
 Cohesion: 0.08
@@ -2150,9 +2084,9 @@ Nodes (36): State, access_to_ext_memory, agu_move_indirect_instr, agu_pipeline_r
 Cohesion: 0.12
 Nodes (16): Cited Findings, Cited Findings, Cited Findings, Gaps, Gaps, Gaps, Inferences, Inferences (+8 more)
 
-### Community 314 - ".writeAcsi"
-Cohesion: 0.07
-Nodes (18): 3. FDC WD1772, DMA, STX, IPF — `Fdc.cpp`, `StxImage.cpp`, `WrittenTrack.cpp`, `IpfImage.cpp` ↔ `fdc.c`, `floppies/stx.c`, `msa.c`, `dim.c`, `ipf.c`, 4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`, Faux positifs, Faux positifs, Refermés, SCSI du TT, Écarts ouverts, Écarts ouverts (+10 more)
+### Community 314 - ".read8"
+Cohesion: 0.05
+Nodes (27): 2026-12-10 — Bus errors du TT et du Falcon rejoués, sources de grade A recensées, Socle matériel (2026-12-04), Sources et usages dans NeoST, 12. CPU 68000 et intégration — `Cpu68k.cpp`, `extern/moira` ↔ `cpu/newcpu.c`, `gencpu.c`, `hatari-glue.c`, 3. FDC WD1772, DMA, STX, IPF — `Fdc.cpp`, `StxImage.cpp`, `WrittenTrack.cpp`, `IpfImage.cpp` ↔ `fdc.c`, `floppies/stx.c`, `msa.c`, `dim.c`, `ipf.c`, 4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`, Faux positifs, Faux positifs (+19 more)
 
 ### Community 315 - "watchrange_logic.cpp"
 Cohesion: 0.12
@@ -2171,8 +2105,8 @@ Cohesion: 0.21
 Nodes (3): HdImageCases, deny(), sub()
 
 ### Community 319 - "cstdlib"
-Cohesion: 0.03
-Nodes (42): Bus, Shifter, Videl, SpreadTable, v, defaultWakeState(), envWakeState(),  (+34 more)
+Cohesion: 0.05
+Nodes (30): findOnPath(), open(), openNative(), patterns(), french(), L(), OptionGetter, percent() (+22 more)
 
 ### Community 321 - "Rig"
 Cohesion: 0.11
@@ -2180,15 +2114,15 @@ Nodes (8): Rig, bus, fdc, live, mfp, psg, pulses, sched
 
 ### Community 325 - "AviWriter"
 Cohesion: 0.09
-Nodes (21): VideoRecorder::run(), AviWriter, den_, Entry, flags, id, offset, size (+13 more)
+Nodes (20): VideoRecorder::run(), AviWriter, den_, Entry, flags, id, offset, size (+12 more)
 
 ### Community 326 - "retro_disk_control_ext_callback"
 Cohesion: 0.08
 Nodes (19): retro_disk_control_callback, add_image_index, get_eject_state, get_image_index, get_num_images, replace_image_index, set_eject_state, set_image_index (+11 more)
 
-### Community 327 - "hashlib"
+### Community 327 - "run_timing_oracle.py"
 Cohesion: 0.03
-Nodes (50): main(), phases(), annotations(), census(), comments(), component(), main(), sources() (+42 more)
+Nodes (52): main(), phases(), build(), byte(), w(), main(), measure(), measure_clock() (+44 more)
 
 ### Community 328 - "Canvas"
 Cohesion: 0.17
@@ -2207,16 +2141,16 @@ Cohesion: 0.07
 Nodes (29): retro_vr_hand_joint, RETRO_VR_HAND_JOINT_COUNT, RETRO_VR_HAND_JOINT_DUMMY, RETRO_VR_HAND_JOINT_INDEX_DISTAL, RETRO_VR_HAND_JOINT_INDEX_INTERMEDIATE, RETRO_VR_HAND_JOINT_INDEX_METACARPAL, RETRO_VR_HAND_JOINT_INDEX_PROXIMAL, RETRO_VR_HAND_JOINT_INDEX_TIP (+21 more)
 
 ### Community 332 - "Parser"
-Cohesion: 0.16
-Nodes (10): Context, decimal, readLong, reg, symbol, eval(), Parser, err (+2 more)
+Cohesion: 0.08
+Nodes (23): Context, decimal, readLong, reg, symbol, eval(), Parser, err (+15 more)
 
 ### Community 333 - "Action"
-Cohesion: 0.05
-Nodes (41): Action, Assemble, BackToPc, Caller, CursorDown, CursorUp, Follow, FollowBack (+33 more)
+Cohesion: 0.08
+Nodes (32): Action, Assemble, BackToPc, Caller, CursorDown, CursorUp, Follow, FollowBack (+24 more)
 
-### Community 334 - "History"
-Cohesion: 0.05
-Nodes (29): ByteEdit, addr, after, before, History::trim(), Stroke::finish(), History, done_ (+21 more)
+### Community 334 - "Stroke"
+Cohesion: 0.08
+Nodes (19): ByteEdit, addr, after, before, Stroke::finish(), Result, done, kept (+11 more)
 
 ### Community 335 - "NeoST 0.7.9 — Atari ST, STE, TT030 and Falcon030 Emulator"
 Cohesion: 0.11
@@ -2228,7 +2162,7 @@ Nodes (17): Rtc::catchUp(), Rtc::getDateTime(), Rtc::hour24(), Rtc::initFromHost
 
 ### Community 350 - "gemdos_asm"
 Cohesion: 0.08
-Nodes (17): append_each_prg(), build(), big_and_small_prg(), case_gemdos_high_byte_names(), case_gemdos_keep_nested(), case_gemdos_rollback_all_or_nothing(), case_gemdos_runahead_writes(), gemdos_asm() (+9 more)
+Nodes (18): append_each_prg(), build(), big_and_small_prg(), case_gemdos_accented_host_name(), case_gemdos_high_byte_names(), case_gemdos_keep_nested(), case_gemdos_rollback_all_or_nothing(), case_gemdos_runahead_writes() (+10 more)
 
 ### Community 352 - "Observe.hpp"
 Cohesion: 0.08
@@ -2251,23 +2185,23 @@ Cohesion: 0.25
 Nodes (13): checkDump(), Checks, count, failures, checksum(), dumpTrack(), fieldChecksum(), main() (+5 more)
 
 ### Community 357 - "BitmapView.cpp"
-Cohesion: 0.13
-Nodes (18): 2026-12-04 — GUI, configuration et paquets du TT et du Falcon, Interfaces, bitmapBytes(), bitmapGrayPalette(), BitmapLayout, height, planes, strideBytes (+10 more)
+Cohesion: 0.15
+Nodes (17): 2026-12-04 — GUI, configuration et paquets du TT et du Falcon, Interfaces, bitmapBytes(), bitmapGrayPalette(), BitmapLayout, height, planes, strideBytes (+9 more)
 
 ### Community 358 - "rtl"
 Cohesion: 0.33
 Nodes (6): VERILATOR_VERSION, rtl, env, name, runs-on, timeout-minutes
 
-### Community 359 - "MachineType"
-Cohesion: 0.03
-Nodes (108): 2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon, Audit Hatari, 10ᵉ passe : le banc Super Hang-On, la chaîne son STE et sa chasse, en détail (2026-08-06/07), 1. Bus & mémoire (ioMem.c, cpu/memory.c, stMemory.c), 1. Masques d'adresse 24 bits, 2. Plan mémoire figé, 3. Types de machine, 4. Le 68000, hors du cœur, 5. Vidéo, par classe (+100 more)
+### Community 359 - "appInit"
+Cohesion: 0.02
+Nodes (119): Audit Hatari, 10ᵉ passe : le banc Super Hang-On, la chaîne son STE et sa chasse, en détail (2026-08-06/07), Passe de cohérence doc ↔ code (2026-08-19), 1. Bus & mémoire (ioMem.c, cpu/memory.c, stMemory.c), 2. Plan mémoire figé, 3. Types de machine, Types de machine & mémoire, applyDrives(), switchRom() (+111 more)
 
-### Community 360 - "mountDisk"
-Cohesion: 0.16
-Nodes (30): Headless : disquette A montée d'office, smoke des paquets (2026-11-12), changeCd(), copyDiskString(), diskControlAvailable(), diskControlDrive(), diskFits(), diskGetIndex(), diskLabel() (+22 more)
+### Community 360 - "Rig"
+Cohesion: 0.12
+Nodes (7): Rig, bus, fdc, live, mfp, psg, sched
 
 ### Community 361 - "Decoder"
-Cohesion: 0.20
+Cohesion: 0.18
 Nodes (7): be32(), Decoder, err, info, Out, pos, tinfos
 
 ### Community 362 - "Png.cpp"
@@ -2279,8 +2213,8 @@ Cohesion: 0.09
 Nodes (20): state_, cookies, dev, devDriver, dirs, drive, File, address (+12 more)
 
 ### Community 364 - "AndroidRoms.hpp"
-Cohesion: 0.26
-Nodes (15): AndroidMenu::refreshDrives(), lowerOf(), androidBlank(), androidCdExt(), androidColorMonitor(), androidHardDiskExt(), androidIdIndex(), androidRomFirstOfFile() (+7 more)
+Cohesion: 0.27
+Nodes (15): androidBlank(), androidCdExt(), androidColorMonitor(), androidHardDiskExt(), androidIdIndex(), androidRamBytes(), androidRomFirstOfFile(), androidRomIndex() (+7 more)
 
 ### Community 366 - "FoundSector"
 Cohesion: 0.14
@@ -2295,20 +2229,20 @@ Cohesion: 0.05
 Nodes (40): AspectInput, bufferH, bufferW, cpuHz, crtWidth, rectH, rectW, scaleX (+32 more)
 
 ### Community 369 - "MemEditUi"
-Cohesion: 0.07
-Nodes (23): MemEditUi, active, addr, ascii, buf, cursor, focusReq, hasCursor (+15 more)
+Cohesion: 0.06
+Nodes (29): DebugLaunchCli, breaks, loads, loadState, stop, symbols, MemEditUi, active (+21 more)
 
-### Community 371 - "InterruptRig"
-Cohesion: 0.29
-Nodes (4): InterruptRig, scc, main(), testSccMieIus()
+### Community 371 - "undocumented"
+Cohesion: 0.16
+Nodes (6): HoleCases, ReadmeCases, main(), parts(), readme_errors(), undocumented()
 
-### Community 372 - "NfVdiActivity"
-Cohesion: 0.11
-Nodes (17): Bureau FreeMiNT avec XaAES, Contrat et limites, Depuis le menu des modèles, Démarrage accéléré, aide et arrêt propre, Démarrer GEM en couleur, Installer et démarrer depuis les sources, Options de session, Profil NeoST Workstation (+9 more)
+### Community 372 - "Station de travail NeoST"
+Cohesion: 0.17
+Nodes (12): Bureau FreeMiNT avec XaAES, Contrat et limites, Depuis le menu des modèles, Démarrer GEM en couleur, Installer et démarrer depuis les sources, Ocean dans le navigateur, Options de session, Profil NeoST Workstation (+4 more)
 
 ### Community 373 - "HLine"
-Cohesion: 0.06
-Nodes (30): VIDEL — `Videl.cpp` ↔ `falcon/videl.c` @ a03cd7c3 (ne pas réaligner), Videl::layout(), HLine, clk25, cpp, cycles, div, half (+22 more)
+Cohesion: 0.05
+Nodes (32): VIDEL, VIDEL — `Videl.cpp` ↔ `falcon/videl.c` @ a03cd7c3 (ne pas réaligner), Videl::divider(), Videl::layout(), HLine, clk25, cpp, cycles (+24 more)
 
 ### Community 374 - "Key"
 Cohesion: 0.22
@@ -2335,20 +2269,20 @@ Cohesion: 0.36
 Nodes (8): fetch_doc(), lib_fetch_doc.sh script, sha256_of(), doc(), docgz(), fetch(), fetch_sparse(), setup_silicon_refs.sh script
 
 ### Community 380 - "Rig"
-Cohesion: 0.22
+Cohesion: 0.21
 Nodes (7): contents(), Rig, Arg, isLong, value, machine, testGemdosNames()
 
 ### Community 381 - "Rig"
-Cohesion: 0.18
+Cohesion: 0.17
 Nodes (7): Rig, bus, fdc, live, mfp, psg, sched
 
-### Community 382 - "CrtParams"
-Cohesion: 0.08
-Nodes (22): L'image : zoom adaptatif et shaders, Le reste du métier, à hauteur de POM2, Shaders : ce qu'un shader slang peut savoir, CrtParams, barrel, brightness, centerLighting, contrast (+14 more)
+### Community 382 - "M68kException"
+Cohesion: 0.11
+Nodes (19): M68kException, ADDRESS_ERROR, BKPT, BUS_ERROR, CHK, DIVIDE_BY_ZERO, FORMAT_ERROR, FPU_ARITHMETIC (+11 more)
 
 ### Community 383 - "fastram_fastpath_logic.cpp"
-Cohesion: 0.19
-Nodes (16): busLevel(), cpuLevel(), expect(), fillPattern(), probeAddrs(), program(), romFrom(), runCpu() (+8 more)
+Cohesion: 0.10
+Nodes (27): a, busClock, d, halted, irc, ird, pc0, sr (+19 more)
 
 ### Community 385 - "Key"
 Cohesion: 0.10
@@ -2362,9 +2296,9 @@ Nodes (17): Dsp56001::Core::peek_memory(), Dsp56001::Core::sciActive(), Dsp56001
 Cohesion: 0.07
 Nodes (27): HeatPending, clear, collapse, dockTo, exportPath, fh, fit, floatWin (+19 more)
 
-### Community 389 - "Rig"
-Cohesion: 0.09
-Nodes (18): MegaSteRig, blitter, bus, cpu, scheduler, Rig, blitter, bus (+10 more)
+### Community 389 - "SampleRing"
+Cohesion: 0.13
+Nodes (9): SampleRing, buf_, mask_, r_, StereoClock, gain, phase, speed (+1 more)
 
 ### Community 390 - "on"
 Cohesion: 0.33
@@ -2372,7 +2306,7 @@ Nodes (6): on, pull_request, push, workflow_call, workflow_dispatch, branches
 
 ### Community 391 - "Cache"
 Cohesion: 0.05
-Nodes (28): Cache, active, capacity, data, emulated, frozen, Layout, M68020 (+20 more)
+Nodes (27): Cache, active, capacity, data, emulated, frozen, Layout, M68020 (+19 more)
 
 ### Community 392 - "UserLayouts.cpp"
 Cohesion: 0.13
@@ -2384,15 +2318,15 @@ Nodes (28): Ssi, cra_frame_rate_divider, cra_word_length, cra_word_mask, crb_mod
 
 ### Community 394 - "run_cdrom.py"
 Cohesion: 0.07
-Nodes (27): atapi_cart(), send(), audio_body(), audio_commands(), audio_track(), both16(), both32(), Cart (+19 more)
+Nodes (28): atapi_cart(), send(), audio_body(), audio_commands(), audio_track(), both16(), both32(), Cart (+20 more)
 
 ### Community 395 - "Cheats.cpp"
 Cohesion: 0.12
 Nodes (19): bankFor(), CheatBank, base, data, size, Cheats, entries_, CheatWrite (+11 more)
 
 ### Community 396 - "VideoGlue"
-Cohesion: 0.03
-Nodes (77): A32 clos : le Shifter en trois classes (2026-11-11), V3 est CLOS : l'attribution de ligne à la grille réelle devient le défaut — et le verrou ne faisait rien (2026-09-01), Balayage GLUE — la machine de NeoST contre le modèle GSTMCU, Comment, Les écarts restants, inscrits en référence, Résultat (2026-11-04), Sur un écran entier à 60 Hz, VideoGlue (+69 more)
+Cohesion: 0.02
+Nodes (88): A32 clos : le Shifter en trois classes (2026-11-11), Comment, 1. Masques d'adresse 24 bits, 4. Le 68000, hors du cœur, 5. Vidéo, par classe, 6. Divers, Chiffrage, Hypothèses ST dans le code — ce que le TT et le Falcon remettent en cause (+80 more)
 
 ### Community 397 - "Dsp56001::Core::write_memory"
 Cohesion: 0.12
@@ -2407,8 +2341,8 @@ Cohesion: 0.14
 Nodes (13): Atari - ST/STE/TT/Falcon (NeoST), Background, BIOS, Controls, Core options, Directories, Extensions, External Links (+5 more)
 
 ### Community 400 - "Six relevés du fer attendent encore NeoST"
-Cohesion: 0.16
-Nodes (12): Ce qui manque presque partout : le binaire, la licence ou le fer, Conclusion, Le CPU nu plafonne au grade D, Le hardscroll de 4 px de Paulo Simoes, relevé sur deux STF, Le son : loi de volume YM et fréquence DMA, Les captures OSSC des bordures d'overscan, NeoST exploite déjà neuf sources, dont deux seulement à l'échelon `hardware`, Prochaines étapes pour NeoST, par priorité (+4 more)
+Cohesion: 0.09
+Nodes (21): 1. YM2149 : tables de volume mesurées, enregistrements, licences, Cited Findings, Gaps, Inferences, Takeaway, Ce qui manque presque partout : le binaire, la licence ou le fer, CENTEK, GemBench et les notes de crossbar.c, Conclusion (+13 more)
 
 ### Community 401 - "CompDisks.cpp"
 Cohesion: 0.28
@@ -2428,11 +2362,11 @@ Nodes (10): Legends, fromRom, iso, norm, shift, looksLikeKeytbl(), oskReset(), o
 
 ### Community 405 - "cstdio"
 Cohesion: 0.02
-Nodes (68): Terminal sobre ; la page ROM choisit le modèle (2026-11-13), Scheduler, Bus, HeatMap, NatFeats, Profiler, Scheduler, StateArchive (+60 more)
+Nodes (111): Terminal sobre ; la page ROM choisit le modèle (2026-11-13), DmaSound, YM2149, List, Machine, Target, cycle, frame (+103 more)
 
-### Community 406 - "Rig"
-Cohesion: 0.17
-Nodes (5): Rig, ikbd, live, mfp, sched
+### Community 406 - "GemdosContent"
+Cohesion: 0.14
+Nodes (8): GemdosContent::replacedAll(), GemdosContent, clock_, files_, GuestEdit, path_, kMaxContents, kMaxFiles
 
 ### Community 407 - "Inventaire de la chasse aux étalons Atari, 2026-12-10"
 Cohesion: 0.17
@@ -2446,21 +2380,17 @@ Nodes (25): ATTEMPT, BRANCH, EVENT, GH_REPO, GH_TOKEN, NAME, RUN_ID, WORKFLOW_ID
 Cohesion: 0.22
 Nodes (9): Dev, Jagpad, Joystick, Keyboard, Mouse, NetMouse, None, Paddles (+1 more)
 
-### Community 410 - "GemdosContent"
-Cohesion: 0.11
-Nodes (14): file, blockHash(), blocksFor(), GemdosContent::GuestEdit::GuestEdit(), GemdosContent::replacedAll(), GemdosContent, clock_, files_ (+6 more)
+### Community 410 - "GemdosContent.cpp"
+Cohesion: 0.16
+Nodes (8): file, blockHash(), blocksFor(), GemdosContent::GuestEdit::GuestEdit(), mix(), Reader, fd_, own_
 
 ### Community 411 - "u64"
-Cohesion: 0.08
-Nodes (29): compare(), increment(), isqrt(), Num, exp, sig, sign, pack() (+21 more)
+Cohesion: 0.09
+Nodes (42): isqrt(), RoundingMode, DOWN, NEAREST, UP, ZERO, split(), bcd() (+34 more)
 
-### Community 412 - "DEV.md — Guide développeur NeoST"
-Cohesion: 0.05
-Nodes (33): Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01), Ajouter / modifier un composant, Architecture, Bisect, Campagnes locales ST et STE, Chaîne d'interruption (subtile), DEV.md — Guide développeur NeoST, Disque dur GEMDOS (`GemdosHd`) (+25 more)
-
-### Community 413 - "wsNotify"
-Cohesion: 0.13
-Nodes (17): coldBoot(), configureMegaCpu(), keepingHeldInput(), neost_ws_set_fast(), neost_ws_shutdown(), onKey(), onMouseButton(), onPointerLockChange() (+9 more)
+### Community 412 - "Scu"
+Cohesion: 0.10
+Nodes (16): Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01), Disque dur GEMDOS (`GemdosHd`), Référence d’implémentation : composant NeoST ↔ Hatari, MegaSteCache, tag, valid, value, Scu (+8 more)
 
 ### Community 414 - "Bot"
 Cohesion: 0.33
@@ -2470,21 +2400,21 @@ Nodes (6): Bot, Cbw, Csw, DataIn, DataOut, Invalid
 Cohesion: 0.29
 Nodes (8): fullFrame(), quarterFrameData(), rateCode(), Timecode, f, h, m, s
 
-### Community 416 - "HeatMapView.hpp"
-Cohesion: 0.09
-Nodes (23): Bus, Rgb, b, g, r, parse(), parseAddressOrSymbol(), parseHex() (+15 more)
+### Community 416 - "WatchSpec.hpp"
+Cohesion: 0.27
+Nodes (8): parse(), parseAddressOrSymbol(), parseHex(), Spec, hi, kind, lo, range
 
 ### Community 417 - "src_libretro_inputmap"
 Cohesion: 0.20
 Nodes (10): , kActColdReset, kActHelp, kActNextDisk, kActOsk, kActOskOneShot, kActPrevDisk, kActSwapDiskDrives (+2 more)
 
 ### Community 418 - "Steem SSE 4.2.1 (SVN r1514) contre NeoST et Hatari : MFP, interruptions, 68000, blitter"
-Cohesion: 0.12
+Cohesion: 0.13
 Nodes (15): 10. Interruption parasite (vecteur `$60`), 11. Quartz du MFP différent sur STE, 12. Départ et arrêt des timers, délai vers l'IRQ, 13. HBL et VBL : date d'effacement de la requête, 14. Retard de TAI par le 74LS164, 1. YM2149 : `MOVEM` vers `$FF8800`, attentes manquantes dans NeoST, 2. Timer B en comptage d'événements : TBI échantillonnée par le quartz du MFP, 4. Lecture de TxDR : le sens de l'écart est établi (+7 more)
 
 ### Community 419 - ".saver"
 Cohesion: 0.02
-Nodes (151): 3.1 Ordonnanceur — du balayage linéaire au minimum tenu à jour, 3.3 `busFaultN` — sortie anticipée pour la RAM ordinaire, 3.4 Shifter — deux tables au lieu de deux boucles, 3.5 `busDiag` — un diagnostic éteint qui coûtait à chaque accès bus, 3. Les optimisations, et ce qu'elles paient, Machine::runFrameBody_(), main(), testAcsiWriteDestination() (+143 more)
+Nodes (139): La sélection de lecteur du PSG atteint enfin le FDC (`D-PSG`) (2026-08-25), Trames SDLC sur le port LAN, Scheduler, main(), testAcsiWriteDestination(), testBlitterResetInstruction(), main(), testBlitterRmw() (+131 more)
 
 ### Community 420 - "Catalogues des disquettes de compilation"
 Cohesion: 0.20
@@ -2495,28 +2425,28 @@ Cohesion: 0.08
 Nodes (26): Dsp56001::Core::spinKey(), SpinKey, agu_move_indirect_instr, agu_pipeline_reg, agu_pipeline_val, bootMapDelay, bootMapped, bootMapTarget (+18 more)
 
 ### Community 422 - "Gen"
-Cohesion: 0.19
-Nodes (5): alu_defined(), Gen, opt, Rng, s
+Cohesion: 0.21
+Nodes (4): Gen, opt, Rng, s
 
-### Community 423 - "SdlcRig"
-Cohesion: 0.23
+### Community 423 - ".onSerialEvent"
+Cohesion: 0.11
 Nodes (4): SdlcRig, scc, sched, wire
 
 ### Community 424 - "Écarts voulus — ne pas réaligner"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (8): 13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`, Faux positifs, Refermés, Écarts ouverts, Écarts voulus — ne pas réaligner, dateTime2Tos(), clockProvider_, tos2Time()
 
 ### Community 425 - "helpLines"
-Cohesion: 0.22
-Nodes (16): activeProfile(), addDirectionKeys(), applyTurbo(), directionLabel(), directionRoute(), effectiveDevice(), helpLines(), keysBefore() (+8 more)
+Cohesion: 0.24
+Nodes (15): actionLabel(), activeProfile(), applyTurbo(), directionLabel(), directionRoute(), dpadBits(), effectiveDevice(), helpLines() (+7 more)
 
 ### Community 426 - "CellTrack"
-Cohesion: 0.17
-Nodes (10): CellTrack, capturedDensity, cells, cylinder, head, noise, otherTurns, sampleDensity (+2 more)
+Cohesion: 0.13
+Nodes (13): CellTrack, capturedDensity, cells, cylinder, head, noise, otherTurns, sampleDensity (+5 more)
 
-### Community 427 - "Prog"
-Cohesion: 0.22
-Nodes (7): Relevé d’amorçage, image(), Prog, w, targetImage(), testTtMmu030(), testTtMmu030Targets()
+### Community 427 - "tt_mmu030_logic.cpp"
+Cohesion: 0.27
+Nodes (6): image(), Prog, w, targetImage(), testTtMmu030(), testTtMmu030Targets()
 
 ### Community 428 - "Touch"
 Cohesion: 0.09
@@ -2526,9 +2456,9 @@ Nodes (20): 2026-11-18 — Web : commandes tactiles et plein écran sur iPhone, 
 Cohesion: 0.11
 Nodes (18): Audit indépendant et expériences causales, Blitter et IRQ MegaSTE : contrôle des domaines d'horloge, Borne de durée, Cohérence BUSY / GPU_DONE dans NeoST, Correctif NeoST indépendant, Correction du préfetch appuyée par le microcode matériel, Décomposition de l'écart global (2026-10-19), Expérience de préfetch dans une copie temporaire de Moira (+10 more)
 
-### Community 430 - "gemdos_content_logic.cpp"
-Cohesion: 0.14
-Nodes (17): Bytes, eq(), get(), Lines, all, otherPaths(), put(), rewriteKeepingDate() (+9 more)
+### Community 430 - "Rig"
+Cohesion: 0.21
+Nodes (5): Rig, Arg, isLong, value, machine
 
 ### Community 431 - "Banc différentiel Moira ↔ fx68k — le 68000 nu contre le RTL"
 Cohesion: 0.15
@@ -2543,24 +2473,24 @@ Cohesion: 0.15
 Nodes (11): EscpModel, color, countries, densities, draftCps, escHigh, escLow, key (+3 more)
 
 ### Community 434 - "Frontend & outillage"
-Cohesion: 0.10
-Nodes (25): Dongles joystick au bon port ; tir au clavier sur Alt droit (2026-11-13), Le zoom auto cadrait Enchanted Land sur 416 px de large pour une image de 320 (2026-09-02), Frontend & outillage, , AUX_RETURN, AUX_SPACE, compose(), composeAux() (+17 more)
+Cohesion: 0.07
+Nodes (43): 2026-11-25 — Libretro : le cœur `neost_libretro`, Dongles joystick au bon port ; tir au clavier sur Alt droit (2026-11-13), Frontend & outillage, AndroidMenu::refresh(), , AUX_RETURN, AUX_SPACE, compose() (+35 more)
 
 ### Community 435 - "paint_model_logic.cpp"
-Cohesion: 0.16
-Nodes (18): makeSurface(), ArrayMemory, bytes, romFrom, check(), testBus(), testCopyPaste(), testEdges() (+10 more)
+Cohesion: 0.31
+Nodes (14): makeSurface(), check(), testBus(), testCopyPaste(), testEdges(), testEllipseAndPatterns(), testPaintModel(), testReadOnly() (+6 more)
 
-### Community 436 - "debugger_logic.cpp"
-Cohesion: 0.21
-Nodes (12): BeamZone, beamZone(), Display, Horizontal, Unknown, Vertical, beamZoneName(), check() (+4 more)
+### Community 436 - "TtLan"
+Cohesion: 0.18
+Nodes (6): TtLan::poll(), endpoint(), Scc, TtLan, socket_, YM2149
 
 ### Community 437 - "WorkstationRun"
-Cohesion: 0.09
-Nodes (22): WorkstationRun, ask, banner, boot, closeConfirmed, fast, help, helpShown (+14 more)
+Cohesion: 0.10
+Nodes (19): WorkstationRun, ask, banner, boot, closeConfirmed, fast, help, helpShown (+11 more)
 
 ### Community 438 - "Rig"
-Cohesion: 0.11
-Nodes (6): Fenêtre « Keyboard » : le clavier ST en photo, toutes ses touches cliquables (2026-08-21), Rig, ikbd, live, mfp, sched
+Cohesion: 0.07
+Nodes (11): Rig, ikbd, live, mfp, out, sched, Rig, ikbd (+3 more)
 
 ### Community 439 - "retro_camera_callback"
 Cohesion: 0.12
@@ -2595,11 +2525,11 @@ Cohesion: 0.12
 Nodes (15): MidiInDev, channel, name, uid, zones, MidiOutDev, channels, name (+7 more)
 
 ### Community 447 - ".read8"
-Cohesion: 0.02
-Nodes (45): Rig, k, live, m, s, Rig, ikbd, live (+37 more)
+Cohesion: 0.03
+Nodes (27): Rig, k, live, m, s, Rig, ikbd, live (+19 more)
 
 ### Community 448 - "Bench"
-Cohesion: 0.11
+Cohesion: 0.14
 Nodes (10): Bench, armed, Edge, date, level, snd, edges, ram (+2 more)
 
 ### Community 449 - "retro_input_descriptor"
@@ -2640,27 +2570,23 @@ Nodes (22): RegState, a0, a1, a2, b0, b1, b2, la (+14 more)
 
 ### Community 459 - "Utf8Io.hpp"
 Cohesion: 0.09
-Nodes (26): Construction par la chaîne de libretro, ownerWritable(), probeWritableDirectory(), replaceContents(), reserveStage(), sameFile(), access(), chmod() (+18 more)
+Nodes (31): Construction par la chaîne de libretro, Registrar, site, registry(), repoPath(), Site, file, hits (+23 more)
 
 ### Community 460 - ".code"
 Cohesion: 0.07
 Nodes (42): make_disk(), delay(), label(), relative(), w(), bcc_s(), bra_s(), dbra() (+34 more)
 
 ### Community 461 - "media_ui_logic.cpp"
-Cohesion: 0.13
-Nodes (18): SettingEntry, label, page, words, settingMatches(), MediaTitle, mediaTitle(), rest (+10 more)
-
-### Community 462 - ".startWorkstationProfile"
-Cohesion: 0.13
-Nodes (7): App::pollWorkstationInstall(), readWorkstationManifest(), workstationManifestPreset(), workstationProfileMatches(), workstationTheme(), lockProfile(), prepareWorkstation()
+Cohesion: 0.12
+Nodes (19): SettingEntry, label, page, words, settingMatches(), MediaTitle, mediaTitle(), rest (+11 more)
 
 ### Community 463 - "retro_microphone_interface"
 Cohesion: 0.14
 Nodes (8): retro_microphone_interface, close_mic, get_mic_state, get_params, interface_version, open_mic, read_mic, set_mic_state
 
 ### Community 464 - "main_android.cpp"
-Cohesion: 0.08
-Nodes (40): applyKeyboard(), applyOutput(), audioCallback(), cancelPendingInput(), compile(), copyAsset(), currentDongles(), DeferredBreak (+32 more)
+Cohesion: 0.09
+Nodes (38): applyKeyboard(), applyOutput(), audioCallback(), breakDelay(), cancelPendingInput(), compile(), copyAsset(), currentDongles() (+30 more)
 
 ### Community 465 - "retro_netpacket_callback"
 Cohesion: 0.14
@@ -2670,49 +2596,49 @@ Nodes (8): retro_netpacket_callback, connected, disconnected, poll, protocol_ver
 Cohesion: 0.13
 Nodes (8): Rig, bus, fdc, indexes, live, mfp, psg, sched
 
-### Community 467 - "SccModemPort"
-Cohesion: 0.18
-Nodes (5): HayesModem::dropIncoming(), makeSccModemPort(), SccModemPort, ch_, ring_
+### Community 467 - "ModemPort"
+Cohesion: 0.09
+Nodes (6): HayesModem::dropIncoming(), makeSccModemPort(), ModemPort, SccModemPort, ch_, ring_
 
-### Community 468 - "Session"
+### Community 468 - "testSession"
 Cohesion: 0.13
-Nodes (7): Presence, Closed, Hidden, Shown, Session, machine_, stale_
+Nodes (8): Presence, Closed, Hidden, Shown, Session, machine_, stale_, testSession()
 
 ### Community 469 - "steps"
 Cohesion: 0.40
 Nodes (5): raspberry, needs, runs-on, steps, timeout-minutes
 
-### Community 470 - "NfHostFs.cpp"
-Cohesion: 0.21
-Nodes (19): clamp32(), component(), get(), hostAfterAppend(), hostError(), HostOffset, hostRenameAt(), HostSpace (+11 more)
+### Community 470 - ".device"
+Cohesion: 0.30
+Nodes (11): clamp32(), component(), get(), hostError(), cookie, put(), readMem(), readName() (+3 more)
 
-### Community 471 - "Passes d'audit et chasses aux bugs"
-Cohesion: 0.15
-Nodes (13): Passes d'audit et chasses aux bugs, DmaEvent, capW, cycle, end, kind, mode, repeat (+5 more)
+### Community 471 - "DmaEvent"
+Cohesion: 0.25
+Nodes (8): DmaEvent, capW, cycle, end, kind, mode, repeat, start
 
-### Community 472 - "MachinePreset"
-Cohesion: 0.09
-Nodes (23): isWorkstationPreset(), MachinePreset, emuTosOnly, falconBootMode, falconCpu, falconMhz, fastRamMiB, fpu (+15 more)
+### Community 472 - "TosInfo"
+Cohesion: 0.06
+Nodes (43): 2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon, atariRank(), findMachinePreset(), isWorkstationPreset(), MachinePreset, emuTosOnly, falconBootMode, falconCpu (+35 more)
 
 ### Community 473 - "ActionDef"
 Cohesion: 0.33
 Nodes (6): ActionDef, act, arg, en, fr, value
 
-### Community 474 - "ResetRig"
-Cohesion: 0.26
-Nodes (4): main(), ResetRig, scc, testSccChannelReset()
+### Community 474 - "testMediaState"
+Cohesion: 0.19
+Nodes (4): makeImage(), readFile(), testMediaState(), writeFile()
 
-### Community 475 - "SoftFloatDecimal.hpp"
-Cohesion: 0.26
-Nodes (19): div128by128(), float128toint64(), fromDecimal(), fromDecimalRaw(), fromPacked(), getDecimalExponent(), mul128by128(), mul128by128round() (+11 more)
+### Community 475 - "ConfigPath.cpp"
+Cohesion: 0.24
+Nodes (11): dirOf(), insideAppBundle(), Probe, dirWritable, env, exists, profilesDirFor(), resolve() (+3 more)
 
 ### Community 476 - "retro_hw_upscaler_inputs"
 Cohesion: 0.15
 Nodes (13): retro_hw_upscaler_inputs, depth, exposure, exposure_scale, flags, frame_time_ms, jitter_x, jitter_y (+5 more)
 
-### Community 477 - "PerfWindow"
-Cohesion: 0.08
-Nodes (23): Principe, retro_game_info, data, meta, path, size, audioRateOption(), PerfCounters (+15 more)
+### Community 477 - "Pending"
+Cohesion: 0.14
+Nodes (12): RomInstall, copy, ok, target, why, Pending, error, from (+4 more)
 
 ### Community 478 - "Stats"
 Cohesion: 0.10
@@ -2731,8 +2657,8 @@ Cohesion: 0.20
 Nodes (5): Rig, bus, live, scheduler, sound
 
 ### Community 482 - "Profile"
-Cohesion: 0.12
-Nodes (21): crc32File(), devFromName(), findRoute(), loadProfiles(), normalizeName(), parseProfiles(), Profile, binds (+13 more)
+Cohesion: 0.20
+Nodes (10): Profile, binds, crcs, device, hasDevice, labels, names, ports (+2 more)
 
 ### Community 483 - "Rig"
 Cohesion: 0.13
@@ -2746,9 +2672,9 @@ Nodes (12): Android arm64 — ◐ émulateur arm64 API 36, jamais posé sur un a
 Cohesion: 0.21
 Nodes (6): Canvas, s_, colorCount(), ellipseSpans(), linePoints(), wordAddress()
 
-### Community 486 - "convert"
-Cohesion: 0.16
-Nodes (15): candidates(), convert(), formatSlot(), formatTable(), isEnhanced(), pixelIndex(), refineIndices(), render() (+7 more)
+### Community 486 - "main"
+Cohesion: 0.33
+Nodes (4): main(), readPpm(), readTable(), writeFile()
 
 ### Community 487 - "Sector"
 Cohesion: 0.14
@@ -2762,9 +2688,9 @@ Nodes (7): retro_location_callback, deinitialized, get_position, initialized, se
 Cohesion: 0.17
 Nodes (12): retro_game_info_ext, archive_file, archive_path, data, dir, ext, file_in_archive, full_path (+4 more)
 
-### Community 491 - "EchoClockRig"
-Cohesion: 0.16
-Nodes (7): EchoClockRig, channel, output, scc, scheduler, main(), testSccEchoTxClock()
+### Community 491 - "Key"
+Cohesion: 0.14
+Nodes (14): Key, A, Down, F5, F7, F8, G, Left (+6 more)
 
 ### Community 492 - "DirectionSource"
 Cohesion: 0.40
@@ -2786,9 +2712,9 @@ Nodes (6): Preview, px, revision, tex, wait, refresh()
 Cohesion: 0.09
 Nodes (22): stTiming(), Timing, Hbl_Pos_Hi, Hbl_Pos_Low_50, Hbl_Pos_Low_60, HBlank_Off_Low_50, HBlank_Off_Low_60, HDE_Off_Hi (+14 more)
 
-### Community 497 - ".move"
-Cohesion: 0.20
-Nodes (8): Fd, val, hostOpenAt(), hostOpenRoot(), hostRollbackCreate(), subtree(), toAtari(), hostStatAt()
+### Community 497 - "NfHostFs.cpp"
+Cohesion: 0.14
+Nodes (17): CloseDirectory, Fd, val, hostAfterAppend(), HostDir, HostOffset, hostOpenAt(), hostOpenRoot() (+9 more)
 
 ### Community 498 - "NeoST for RetroArch"
 Cohesion: 0.18
@@ -2811,16 +2737,16 @@ Cohesion: 0.17
 Nodes (12): Commandes, Disquettes & ROM, Grades, Je cherche une preuve ou un morceau de code, Je corrige ou j’étudie l’émulation, Je travaille autour de l’émulation, NeoST — règles et routage, Où écrire (+4 more)
 
 ### Community 503 - "MoiraExecMMU_cpp.h"
-Cohesion: 0.18
-Nodes (12): isExecutablePMove(), Moira::execPFlush(), Moira::execPFlush40(), Moira::execPFlusha(), Moira::execPGen(), Moira::execPLoad(), Moira::execPMove(), Moira::execPTest() (+4 more)
+Cohesion: 0.11
+Nodes (18): MmuReg, CRP, MMUSR, SRP, TC, TT0, TT1, isExecutablePMove() (+10 more)
 
 ### Community 504 - "NatFeats"
 Cohesion: 0.05
-Nodes (31): Bus, copyText(), NatFeats::NatFeats(), Cpu68k, NatFeats, buffer, debugger, enabled (+23 more)
+Nodes (34): Bus, copyText(), Cpu68k, NatFeats, buffer, Clip, Closed, Read (+26 more)
 
-### Community 505 - "run"
-Cohesion: 0.06
-Nodes (49): Zoom adaptatif : ce que libretro permet, ContentRegion, h, w, x, y, displayScale(), FramingLatch (+41 more)
+### Community 505 - "drawStKiosk"
+Cohesion: 0.07
+Nodes (23): ContentRegion, h, w, x, y, crtApply(), drawStKiosk(), fitScreen() (+15 more)
 
 ### Community 506 - "Accent"
 Cohesion: 0.25
@@ -2835,8 +2761,8 @@ Cohesion: 0.12
 Nodes (17): Cond, BF, BT, CC, CS, EQ, GE, GT (+9 more)
 
 ### Community 510 - "LineTiming"
-Cohesion: 0.10
-Nodes (17): VIDEL, LineTiming, clk25, cycles, deEnd, deStart, div, flags (+9 more)
+Cohesion: 0.12
+Nodes (16): LineTiming, clk25, cycles, deEnd, deStart, div, flags, hEnd (+8 more)
 
 ### Community 511 - "retro_calendar_time_interface"
 Cohesion: 0.25
@@ -2867,8 +2793,8 @@ Cohesion: 0.25
 Nodes (8): retro_sensor_action, RETRO_SENSOR_ACCELEROMETER_DISABLE, RETRO_SENSOR_ACCELEROMETER_ENABLE, RETRO_SENSOR_DUMMY, RETRO_SENSOR_GYROSCOPE_DISABLE, RETRO_SENSOR_GYROSCOPE_ENABLE, RETRO_SENSOR_ILLUMINANCE_DISABLE, RETRO_SENSOR_ILLUMINANCE_ENABLE
 
 ### Community 518 - "RuntimeOptions"
-Cohesion: 0.09
-Nodes (23): RuntimeOptions, driveSound, driveVolume, fastFloppy, FloppyIndicators, Activity, Off, Status (+15 more)
+Cohesion: 0.07
+Nodes (29): RuntimeOptions, driveSound, driveVolume, fastFloppy, FloppyIndicators, Activity, Off, Status (+21 more)
 
 ### Community 519 - "retro_video_view"
 Cohesion: 0.25
@@ -2898,9 +2824,9 @@ Nodes (7): retro_hw_upscaler_image, format, height, image, state, view, width
 Cohesion: 0.29
 Nodes (7): retro_savestate_context, RETRO_SAVESTATE_CONTEXT_NORMAL, RETRO_SAVESTATE_CONTEXT_ROLLBACK_NETPLAY, RETRO_SAVESTATE_CONTEXT_RUNAHEAD_SAME_BINARY, RETRO_SAVESTATE_CONTEXT_RUNAHEAD_SAME_INSTANCE, RETRO_SAVESTATE_CONTEXT_SAME_INSTANCE_MANAGED, RETRO_SAVESTATE_CONTEXT_UNKNOWN
 
-### Community 526 - "Region"
-Cohesion: 0.05
-Nodes (47): Region, Cart, Ide, Io, Rom, StRam, TtRam, CellRange (+39 more)
+### Community 526 - "CellRef"
+Cohesion: 0.08
+Nodes (25): CellRange, hi, lo, region, valid, CellRef, cell, column (+17 more)
 
 ### Community 527 - "retro_video_views"
 Cohesion: 0.20
@@ -2919,16 +2845,16 @@ Cohesion: 0.11
 Nodes (18): Frame, actions, held, ikbd, keys, mouseDx, mouseDy, mouseL (+10 more)
 
 ### Community 531 - "File"
-Cohesion: 0.06
-Nodes (22): File, anyDirty, blocks, dirty, known, last, meta, noticed (+14 more)
+Cohesion: 0.12
+Nodes (13): File, anyDirty, blocks, dirty, known, last, meta, noticed (+5 more)
 
 ### Community 532 - "Le mode serveur de `neost-headless` : piloter NeoST depuis l'extérieur"
 Cohesion: 0.10
 Nodes (20): 0. Démarrer en cinq commandes, 10. Outils — `memdiff`, `explore`, 11. Rapporter une divergence, 12. Serveur MCP — `tools/neost_mcp.py`, 1. Le contrat de déterminisme, 2. Ce que ça vaut, mesuré, 3. Injecter les entrées, 4. Observer — `--probe`, `--probe-every`, `--hash-ram` (+12 more)
 
-### Community 533 - "Sector"
-Cohesion: 0.10
-Nodes (20): Sector, bitPosition, checkWeakCrc, dataOffset, fdcStatus, idCrc, idHead, idSector (+12 more)
+### Community 533 - "Device"
+Cohesion: 0.14
+Nodes (14): Device, Bat2, Count, Cricket, JeanneDArc, LeaderBoard, Multiface, MusicMaster (+6 more)
 
 ### Community 534 - "retro_link_wait"
 Cohesion: 0.25
@@ -2942,9 +2868,9 @@ Nodes (6): retro_core_option_definition, default_value, desc, info, key, values
 Cohesion: 0.33
 Nodes (6): retro_display_metadata, caps, geo, hdr, size, version
 
-### Community 538 - "DebugLaunch.hpp"
-Cohesion: 0.21
-Nodes (8): LoadSpec, path, where, Memory, parseHex(), parseLoadSpec(), resolveAddress(), SymbolLookup
+### Community 538 - "debug_launch_logic.cpp"
+Cohesion: 0.11
+Nodes (12): LoadSpec, path, where, Memory, parseHex(), parseLoadSpec(), resolveAddress(), SymbolLookup (+4 more)
 
 ### Community 539 - "Rig"
 Cohesion: 0.12
@@ -2956,27 +2882,27 @@ Nodes (6): Ce que ce chantier a établi, Contenu de `hd/`, Les machines, Licence
 
 ### Community 541 - "Frame"
 Cohesion: 0.02
-Nodes (116): A9 — `main.cpp` passe de 5 100 lignes à 28 (2026-08-30), Et une affirmation fausse trouvée en corrigeant ces renvois, FPU transcendantes bit-exact, suite Hatari rejouée, nouveaux étalons et sondes (2026-10-20), App::toggleFullscreen(), looksLikeTosHeader(), appLoop(), applyHostRequests(), appShutdown() (+108 more)
+Nodes (173): A9 — `main.cpp` passe de 5 100 lignes à 28 (2026-08-30), Et une affirmation fausse trouvée en corrigeant ces renvois, FPU transcendantes bit-exact, suite Hatari rejouée, nouveaux étalons et sondes (2026-10-20), Paquet Android : premier APK qui tourne (2026-08-11), Mode kiosk — invariants d'implémentation (`gui/AppInit.cpp`, `gui/AppLoop.cpp`, `gui/KioskMenu.cpp`), inputTap_, App::toggleFullscreen(), saveConfig() (+165 more)
 
 ### Community 542 - "9. BadMooD 2.01 dans Hangar, NeoST face à Hatari (2026-12-10)"
-Cohesion: 0.08
-Nodes (24): 1. Refaire le profil, 4. Résultat des optimisations de code, 5. La recette de build : PGO + LTO, 6. Ce qui reste sur la table, 9. BadMooD 2.01 dans Hangar, NeoST face à Hatari (2026-12-10), Attribution de l'écart de cadence de Hangar, BadMooD 2.01 sur DFB1 à 50 MHz, Cadence produite par le Falcon invité (+16 more)
+Cohesion: 0.07
+Nodes (28): 1. Refaire le profil, 3.3 `busFaultN` — sortie anticipée pour la RAM ordinaire, 3.4 Shifter — deux tables au lieu de deux boucles, 3.5 `busDiag` — un diagnostic éteint qui coûtait à chaque accès bus, 3. Les optimisations, et ce qu'elles paient, 4. Résultat des optimisations de code, 5. La recette de build : PGO + LTO, 6. Ce qui reste sur la table (+20 more)
 
-### Community 543 - "Info"
+### Community 543 - "drawRomsWindow"
 Cohesion: 0.15
-Nodes (12): Info, files, lines, symbols, LineRow, addr, end, file (+4 more)
+Nodes (9): drawRomsWindow(), firmwareRow(), rescan(), Scan, dir, done, keyboard, roms (+1 more)
 
 ### Community 544 - "retro_vr_head_pose"
 Cohesion: 0.33
 Nodes (6): retro_vr_head_pose, angular_velocity, flags, linear_velocity, orientation, position
 
-### Community 545 - "Rig"
-Cohesion: 0.14
-Nodes (5): Rig, frameStart, geometry, live, machine
+### Community 545 - "Scheduler"
+Cohesion: 0.03
+Nodes (35): A42 soldé : l'élection de l'IRQ MFP voit enfin tout le lot de dispatch (2026-09-03), Super Hang-On : le vrai coupable était `MFP_UpdateTimers` — que j'avais porté puis retiré le matin même (2026-09-02), TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04), 3.1 Ordonnanceur — du balayage linéaire au minimum tenu à jour, Machine::runFrameBody_(), Scheduler, armed_, cb_ (+27 more)
 
-### Community 546 - "VideoWriteLog"
-Cohesion: 0.11
-Nodes (16): Inspecteur du faisceau (`gui/BeamInspector`, `core/BeamInspect`), VideoLineFetch, base, bytes, VideoWriteLog, dropped, fromFrameStart, kMaxLines (+8 more)
+### Community 546 - "PixelMap"
+Cohesion: 0.04
+Nodes (47): Inspecteur du faisceau (`gui/BeamInspector`, `core/BeamInspect`), addressAt(), beamToPixel(), Borders, bottom, left, right, top (+39 more)
 
 ### Community 547 - "retro_sensor_interface"
 Cohesion: 0.40
@@ -2984,11 +2910,11 @@ Nodes (3): retro_sensor_interface, get_sensor_input, set_sensor_state
 
 ### Community 548 - "Ncr5380"
 Cohesion: 0.04
-Nodes (47): commandLength(), Ncr5380::checkPhaseInterrupt(), Ncr5380::data(), Ncr5380::dmaBytesLeft(), Ncr5380::dmaIn(), Ncr5380::endOfProcess(), Ncr5380::phaseMatch(), Ncr5380::resetChip() (+39 more)
+Nodes (45): commandLength(), Ncr5380::checkPhaseInterrupt(), Ncr5380::dmaBytesLeft(), Ncr5380::dmaIn(), Ncr5380::endOfProcess(), Ncr5380::phaseMatch(), Ncr5380::resetChip(), Ncr5380::select() (+37 more)
 
-### Community 549 - "FpuFormats.cpp"
-Cohesion: 0.10
-Nodes (24): RoundingMode, DOWN, NEAREST, UP, ZERO, bcd(), BinFloat, exp (+16 more)
+### Community 549 - "otherPaths"
+Cohesion: 0.40
+Nodes (10): Bytes, eq(), get(), otherPaths(), put(), rewriteKeepingDate(), runAhead(), sessions() (+2 more)
 
 ### Community 550 - "jobs"
 Cohesion: 0.20
@@ -2999,8 +2925,8 @@ Cohesion: 0.11
 Nodes (18): DebugView, arbitration, busyError, cdb, endOfDma, icr, initiatorMask, input (+10 more)
 
 ### Community 552 - ".draw"
-Cohesion: 0.29
-Nodes (3): actionRow(), dragScroll(), main()
+Cohesion: 0.20
+Nodes (5): actionRow(), AndroidMenu::refreshDrives(), dragScroll(), lowerOf(), main()
 
 ### Community 553 - "retro_link_port_info"
 Cohesion: 0.25
@@ -3010,37 +2936,37 @@ Nodes (8): retro_link_port_info, clock_rate, desc, flags, idle_ticks, max_ports,
 Cohesion: 0.40
 Nodes (4): Compilation, Mettre à jour, Provenance, SDK LZMA — décodeur 7z vendorisé
 
-### Community 555 - "ArchState"
-Cohesion: 0.12
-Nodes (16): Cpu68k::archState(), Cpu68k::beginStepOut(), Cpu68k::beginStepOver(), a, busClock, d, halted, irc (+8 more)
+### Community 555 - "RomImage"
+Cohesion: 0.17
+Nodes (12): RomImage, crc, known, name, path, tos, verdict, RomVerdict (+4 more)
 
 ### Community 556 - "Options"
 Cohesion: 0.11
 Nodes (18): Options, bottomUp, cumulative, fadeFrames, fill, glow, inspector, minimap (+10 more)
 
-### Community 557 - "zipfile"
-Cohesion: 0.04
-Nodes (60): check(), desktop(), fake_package(), fast_boot(), fat_clean(), launch(), main(), mcopy() (+52 more)
+### Community 557 - "run_os_judges.py"
+Cohesion: 0.06
+Nodes (48): check(), desktop(), fake_package(), fast_boot(), fat_clean(), guards(), launch(), main() (+40 more)
 
 ### Community 558 - "Rig"
-Cohesion: 0.07
-Nodes (6): Rig, got, ikbd, live, mfp, sched
+Cohesion: 0.04
+Nodes (17): Rig, got, ikbd, live, mfp, sched, Rig, ikbd (+9 more)
 
 ### Community 559 - "retro_vr_pose"
 Cohesion: 0.33
 Nodes (6): retro_vr_pose, angular_velocity, flags, linear_velocity, orientation, position
 
-### Community 560 - "testHostFrontend"
-Cohesion: 0.11
-Nodes (9): MenuInputGate, blocked_, DesktopKeyboard, held_, HeldKeys, KeyGate, holding_, kept_ (+1 more)
+### Community 560 - "HeldKeys"
+Cohesion: 0.24
+Nodes (3): DesktopKeyboard, held_, HeldKeys
 
 ### Community 561 - "A. CONSTATS UTILES"
 Cohesion: 0.10
-Nodes (24): A10. Mixage LMC1992 = 00 : trois comportements, A11. Horloge du YM et du WD1772 sur STE : oscillateur à 8 010 613 Hz, A12. Type I : délai avant exécution, A13. Début de READ TRACK décalé au hasard avant la première synchro, A14. Index ignoré pendant l'écriture d'un CRC, A15. Bogue de la puce DMA de certains STE, A1. ACIA : la lecture de RDR suffit à acquitter l'overrun, et RDRF tient jusque-là, A2. WRITE TRACK : chaque $F5 recharge le CRC, à $CDB4 (+16 more)
+Nodes (19): A10. Mixage LMC1992 = 00 : trois comportements, A11. Horloge du YM et du WD1772 sur STE : oscillateur à 8 010 613 Hz, A12. Type I : délai avant exécution, A13. Début de READ TRACK décalé au hasard avant la première synchro, A14. Index ignoré pendant l'écriture d'un CRC, A15. Bogue de la puce DMA de certains STE, A1. ACIA : la lecture de RDR suffit à acquitter l'overrun, et RDRF tient jusque-là, A2. WRITE TRACK : chaque $F5 recharge le CRC, à $CDB4 (+11 more)
 
 ### Community 562 - "testSpectrum512"
-Cohesion: 0.23
-Nodes (14): appendWord(), compressPlanes(), encodeSpc(), encodeSpu(), isSte(), blur(), Checks, failures (+6 more)
+Cohesion: 0.14
+Nodes (25): appendWord(), decodeSpc(), decodeSpu(), encodeSpc(), encodeSpu(), formatSlot(), formatTable(), isEnhanced() (+17 more)
 
 ### Community 563 - "ButtonDef"
 Cohesion: 0.40
@@ -3052,7 +2978,7 @@ Nodes (14): UnitView, command, count, cylHi, cylLo, error, feature, head (+6 mor
 
 ### Community 565 - "re"
 Cohesion: 0.03
-Nodes (78): free_etalons(), func_line_count(), fx68k_ref(), git_count(), machine_etalons(), main(), rung_count(), compile_pass() (+70 more)
+Nodes (80): free_etalons(), func_line_count(), fx68k_ref(), git_count(), machine_etalons(), main(), rung_count(), function() (+72 more)
 
 ### Community 566 - "Sci"
 Cohesion: 0.12
@@ -3074,73 +3000,73 @@ Nodes (16): Sdlc, dpllBrg, dpllEnabled, dpllFm, rxBytes, rxCount, rxOffset, rxOv
 Cohesion: 0.50
 Nodes (4): controllerInfo(), retro_controller_info, num_types, types
 
-### Community 571 - "archive_total_logic.cpp"
-Cohesion: 0.42
-Nodes (5): Bytes, le16(), le32(), sharedZip(), testArchiveTotal()
+### Community 571 - "check_hog_park.py"
+Cohesion: 0.23
+Nodes (4): hashes(), hog_prg(), main(), run()
 
 ### Community 572 - "Nova VME et ET4000AX"
 Cohesion: 0.29
 Nodes (7): Amorçage vérifié, Décodage, FreeMiNT et XaAES sur TT, HiColor, Image et limites, Nova VME et ET4000AX, Pilotes couleur
 
 ### Community 573 - "Surface"
-Cohesion: 0.13
-Nodes (12): Surface, addrMask, base, height, planes, strideBytes, width, Selection (+4 more)
-
-### Community 574 - "SaveSector"
-Cohesion: 0.11
-Nodes (16): SaveSector, bitPos, data, dataMark, idCrc, idHead, idSector, idSize (+8 more)
-
-### Community 575 - "appInit"
-Cohesion: 0.03
-Nodes (63): 2026-12-04 — Falcon030 : SCSI 5380 par le DMA ST ; TT : MC68881 au choix, applyDrives(), CpuCore, Moira, scsiView(), Machine::cdAudioPlaying(), Machine::wireCdRoms(), CdAudioRoute (+55 more)
-
-### Community 576 - "PlayerOptions.cpp"
 Cohesion: 0.20
-Nodes (5): french(), L(), OptionGetter, percent(), readPlayerOptions()
+Nodes (8): Surface, addrMask, base, height, planes, strideBytes, width, stampText()
+
+### Community 574 - "drawKeyboardWindow"
+Cohesion: 0.27
+Nodes (6): onScreenKey(), drawArrow(), drawKeyboardWindow(), isArrow(), keyboardWindowReleaseAll(), releaseSticky()
+
+### Community 575 - "DriveSound"
+Cohesion: 0.09
+Nodes (12): DriveSound::shutdown(), DriveSound, device_, enabled_, events_, gain_, kEventCapacity, mixer_ (+4 more)
+
+### Community 576 - "Action"
+Cohesion: 0.18
+Nodes (11): Action, BlockIn, BlockOut, BlockWritten, Complete, None, PacketChunk, PacketDone (+3 more)
 
 ### Community 577 - "NetUSBee : Ethernet et périphériques USB"
 Cohesion: 0.40
 Nodes (5): FreeMiNT sur Falcon 040, Modèle et limites, NetUSBee : Ethernet et périphériques USB, Preuves et reproduction, Utilisation
 
-### Community 578 - "Rig"
-Cohesion: 0.16
-Nodes (7): Rig, bus, fdc, live, mfp, psg, sched
+### Community 578 - "Set"
+Cohesion: 0.24
+Nodes (5): Set, Mame, None, Steem, exists()
 
-### Community 579 - ".loadOverlayBytes"
-Cohesion: 0.21
-Nodes (4): matchCaptureSector(), originalTrackBytes(), rd16be(), rd32be()
+### Community 579 - "Rig"
+Cohesion: 0.22
+Nodes (4): Rig, bus, sched, snd
 
-### Community 580 - "FloppyCatalog"
-Cohesion: 0.15
-Nodes (11): 2026-11-25 — Libretro : campagne de compatibilité, autorun et machine automatique revus, FloppyCatalog, autoFolder, bootable, folders, foldersTruncated, root, FloppyEntry (+3 more)
+### Community 580 - "ArrayMemory"
+Cohesion: 0.22
+Nodes (3): ArrayMemory, bytes, romFrom
 
 ### Community 581 - "State"
 Cohesion: 0.08
 Nodes (25): State, bottom, cursor, Help, Controls, Media, Off, Performance (+17 more)
 
-### Community 583 - "MediaScan.cpp"
-Cohesion: 0.32
-Nodes (12): 2026-11-25 — Libretro : le cœur `neost_libretro`, Passe de cohérence doc ↔ code (2026-08-19), AndroidMenu::refresh(), areSiblingImages(), commonPrefixLenCI(), diskIndexToken(), diskMarker(), gameDisks() (+4 more)
+### Community 583 - "PsgBusRig"
+Cohesion: 0.22
+Nodes (6): PsgBusRig, bus, portA, portB, printed, psg
 
 ### Community 584 - "MediaMenu"
 Cohesion: 0.08
 Nodes (22): MediaMenu, available, drive, labels, open, selected, OskInfo, machine (+14 more)
 
 ### Community 585 - "RomProbe.cpp"
-Cohesion: 0.22
-Nodes (12): classifyPositional(), isFloppyImageExtension(), isFloppyImageName(), looksLikeTosHeader(), looksLikeTosRom(), Positional, Floppy, Invalid (+4 more)
+Cohesion: 0.23
+Nodes (11): classifyPositional(), isFloppyImageExtension(), isFloppyImageName(), looksLikeTosHeader(), looksLikeTosRom(), Positional, Floppy, Invalid (+3 more)
 
 ### Community 586 - "Osk.cpp"
 Cohesion: 0.12
 Nodes (33): bit(), closeKeyboard(), emit(), geometry(), get16(), get32(), helpOpen(), helpToggle() (+25 more)
 
 ### Community 587 - "Limits"
-Cohesion: 0.09
-Nodes (21): Decoder, Insn, data, len, likely, valid, Limits, hi (+13 more)
+Cohesion: 0.10
+Nodes (15): Limits, hi, knownReach, lo, maxLen, minVotesInData, window, limitsFor68000() (+7 more)
 
-### Community 588 - "drawLevelsWindow"
-Cohesion: 0.26
-Nodes (7): levelEntries(), levelHelp(), levelName(), levelTitle(), details(), drawLevelsWindow(), levelColor()
+### Community 588 - "Level"
+Cohesion: 0.17
+Nodes (14): Level, H1, H2, L0, L1, L2, levelEntries(), levelHelp() (+6 more)
 
 ### Community 590 - "Domain"
 Cohesion: 0.22
@@ -3151,12 +3077,12 @@ Cohesion: 0.33
 Nodes (6): Runtime, autofire, directionKeys, prev, raw0, swap
 
 ### Community 592 - "main"
-Cohesion: 0.05
-Nodes (92): 2026-11-25 — Libretro : archives, options en français, netplay au clavier, 2026-11-26 — GUI et borne : disquettes en archive, A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28), Restes de la chasse : fiches, horloge GEMDOS, STX, Android ; format d'état v65 (2026-11-12), Ocean dans le navigateur, frameMillis(), FramePacer, armed_ (+84 more)
+Cohesion: 0.04
+Nodes (107): Audio, TtRtc::advanceCalendar(), testBlitterShareGap(), testFalconNvram(), testIkbdClockRate(), testIkbdCpuSerial(), testIkbdHeld(), testAvTracker() (+99 more)
 
-### Community 593 - "FirstResetRig"
-Cohesion: 0.29
-Nodes (5): FirstResetRig, channel, scc, main(), testSccFirstErrorReset()
+### Community 593 - "drawTosInstall"
+Cohesion: 0.39
+Nodes (5): drawTosInstall(), installDroppedTos(), modelLabel(), userRomsDir(), userRomsDirPath()
 
 ### Community 594 - "RELEASES_PASSEES.md"
 Cohesion: 0.09
@@ -3174,49 +3100,49 @@ Nodes (10): capture(), captureFrom(), Held, joy0, joy1, keys, left, right (+2 mo
 Cohesion: 0.15
 Nodes (11): BitmapExplorerState, addr, argb, bytes, follow, height, planes, stride (+3 more)
 
-### Community 604 - "NoticeState"
-Cohesion: 0.14
-Nodes (12): netDiskLogState(), NoticeState, advice, asked, card, declined, driver, path (+4 more)
+### Community 604 - "Meta"
+Cohesion: 0.25
+Nodes (7): Meta, ctime, dev, ino, mtime, ok, size
 
-### Community 605 - ".setCallback"
-Cohesion: 0.07
-Nodes (16): Machine::freezeHostClocks(), run(), Slice, accesses, last, start, testBlitterShareGap(), main() (+8 more)
+### Community 605 - ".write8"
+Cohesion: 0.03
+Nodes (22): Machine::freezeHostClocks(), Rig, ikbd, live, mfp, sched, Rig, k (+14 more)
 
 ### Community 606 - "OskFilter"
 Cohesion: 0.50
 Nodes (4): OskFilter, busy, pad, pointerOwned
 
-### Community 607 - "main"
-Cohesion: 0.19
-Nodes (8): Anneau MIDI réseau — MIDIMaze en ligne (`--midi-net H:P[:L]`), be32(), putBe32(), rtrace(), hostileChecks(), ingestChecks(), main(), specChecks()
+### Community 607 - "Labels"
+Cohesion: 0.25
+Nodes (8): Labels, access, bounds, changed, media, protocol, size, writeMode
 
 ### Community 608 - "Rig"
 Cohesion: 0.22
 Nodes (5): Rig, ikbd, live, mfp, scheduler
 
 ### Community 609 - "AndroidHw"
-Cohesion: 0.14
-Nodes (13): AndroidHw, cd, falconHd, falconMem, falconMonitor, falconOutput, ttFastRam, ttHd (+5 more)
+Cohesion: 0.17
+Nodes (11): AndroidHw, cd, falconHd, falconMem, falconMonitor, falconOutput, ttFastRam, ttHd (+3 more)
 
 ### Community 610 - "IpfImage.cpp"
-Cohesion: 0.19
+Cohesion: 0.21
 Nodes (21): crc16Ccitt(), crc32(), decode(), decodeCtRawTrack(), decodeDensity(), decodeRevolutions(), expandCapture(), findSectors() (+13 more)
 
 ### Community 611 - "UiCommand"
-Cohesion: 0.08
-Nodes (19): Span, left, right, y, drawCommandPalette(), lower(), rank(), UiCommand (+11 more)
+Cohesion: 0.16
+Nodes (10): drawCommandPalette(), lower(), rank(), UiCommand, checked, enabled, group, keys (+2 more)
 
 ### Community 612 - "BtnIdx"
 Cohesion: 0.15
 Nodes (13): BtnIdx, kA, kB, kL, kL2, kL3, kR, kR2 (+5 more)
 
 ### Community 613 - "WorkstationSession.cpp"
-Cohesion: 0.08
-Nodes (34): App::requestQuit(), App::workstationBootBegin(), App::workstationGuestUp(), App::workstationPersist(), App::workstationShutDown(), carryOn(), Clock, drawBootBanner() (+26 more)
+Cohesion: 0.07
+Nodes (44): Then, Apply, Model, None, Quit, Rom, State, Stay (+36 more)
 
 ### Community 614 - "i32"
-Cohesion: 0.14
-Nodes (12): Division, divisor, quotient, rem, small, unit, i32, Ims (+4 more)
+Cohesion: 0.07
+Nodes (21): Division, divisor, quotient, rem, small, unit, Num, exp (+13 more)
 
 ### Community 615 - "windows"
 Cohesion: 0.22
@@ -3227,28 +3153,28 @@ Cohesion: 0.13
 Nodes (15): Options, accel, autofirePeriod, binds, deadzone, leftStick, mouseDeadzone, mouseRadial (+7 more)
 
 ### Community 617 - "DockLayout.cpp"
-Cohesion: 0.26
-Nodes (10): applyDockLayout(), keepOffStScreen(), registerWindowSettings(), rememberFrontTabs(), renderDockSpace(), restoreFrontTabs(), WinSettings_ApplyAll(), WinSettings_ReadLine() (+2 more)
+Cohesion: 0.46
+Nodes (4): WinSettings_ApplyAll(), WinSettings_ReadLine(), WinSettings_ReadOpen(), WinSettings_WriteAll()
 
 ### Community 618 - "MemoryPattern"
 Cohesion: 0.29
 Nodes (3): MemoryPattern, accepts, size
 
-### Community 619 - "CdImage.cpp"
-Cohesion: 0.29
-Nodes (8): CdImage::~CdImage(), le16(), le32(), lower(), parseMsf(), parseNum(), upper(), words()
+### Community 619 - ".asyncBaud"
+Cohesion: 0.25
+Nodes (4): PinClock, div, hz, ttClock_
 
-### Community 621 - "FloppyCatalog.cpp"
-Cohesion: 0.35
-Nodes (9): etherNecDriverOnFloppy(), isProgram(), isUtility(), le16(), parseEntry(), pickAutoStartProgram(), readFloppyCatalog(), SectorReader (+1 more)
+### Community 621 - "WrittenTrack.cpp"
+Cohesion: 0.61
+Nodes (5): crc16(), decode(), parse(), parseReadback(), readback()
 
 ### Community 624 - "impl_"
 Cohesion: 0.13
 Nodes (10): impl_, cv, fiber, fiberTurn, host, m, map, mapBytes (+2 more)
 
-### Community 625 - "EmuFiber.cpp"
-Cohesion: 0.18
-Nodes (8): EmuFiber::EmuFiber(), EmuFiber::requestAbort(), EmuFiber::switchToFiber(), EmuFiber::switchToHost(), emuFiberEnter(), fiberEntry(), fiberEntryWin(), fiberThreadEntry()
+### Community 625 - "CoreLogLevel"
+Cohesion: 0.29
+Nodes (7): CoreLogLevel, coreLogLevel(), Debug, Error, Info, Warn, testLogSink()
 
 ### Community 628 - "run_server_equiv.py"
 Cohesion: 0.13
@@ -3262,13 +3188,13 @@ Nodes (6): Ce que la machine vérifie déjà, Ce qui BLOQUE encore une release p
 Cohesion: 0.20
 Nodes (10): Clock, External, Mhz25, Mhz32, None, RateInfo, clock, divisor (+2 more)
 
-### Community 631 - "testList"
-Cohesion: 0.21
-Nodes (8): boot(), check(), runUntilStop(), testBeamRun(), testBreakList(), testList(), testOperands(), testWatchList()
+### Community 631 - "Kind"
+Cohesion: 0.25
+Nodes (8): Kind, BAD_DATA_CRC, BAD_ID_CRC, DELETED, NO_DAM, NORMAL, WEAK, WEAK_BYTE
 
-### Community 632 - "StopRig"
-Cohesion: 0.19
-Nodes (7): main(), StopRig, channel, output, scc, scheduler, testSccRxStop()
+### Community 632 - "FdcSound"
+Cohesion: 0.29
+Nodes (6): FdcSound, Index, MotorOff, MotorOn, Seek, Step
 
 ### Community 633 - "Rig"
 Cohesion: 0.14
@@ -3286,9 +3212,9 @@ Nodes (6): YmDump, changed_, clock_, frames_, rate_, writes_
 Cohesion: 0.15
 Nodes (13): cmake, module, os, platform, libretro, needs, runs-on, steps (+5 more)
 
-### Community 638 - "OpenDest"
-Cohesion: 0.15
-Nodes (10): Dest, channels, name, uid, OpenDest, channels, configIndex, ep (+2 more)
+### Community 638 - "After"
+Cohesion: 0.29
+Nodes (7): After, CtrlIn, GenOp, MovemIn, MoveOutDone, None, RestoreIn
 
 ### Community 639 - "Flow"
 Cohesion: 0.29
@@ -3298,29 +3224,25 @@ Nodes (4): Flow, first, rects, right
 Cohesion: 0.15
 Nodes (12): FileHandle, actualName, aliasOf, basepage, datime, datimeSet, deleted, fp (+4 more)
 
-### Community 641 - "ModemPort"
-Cohesion: 0.09
-Nodes (5): App::modemApply(), makeMfpModemPort(), MfpModemPort, lines_, ModemPort
-
 ### Community 642 - "Visibilité et contacts"
 Cohesion: 0.14
 Nodes (14): A. Wikis techniques, Avant de proposer un lieu, B. Forums, C. Blogs, chaînes et bases de données, Ce qu'une annonce peut affirmer aujourd'hui, D. NeoST Megademo, Lire les retours, Méthode de capture et de montage (+6 more)
 
-### Community 643 - "PsgResetRig"
-Cohesion: 0.20
-Nodes (6): PsgResetRig, bus, portACalls, portBCalls, printed, psg
+### Community 643 - "boot"
+Cohesion: 0.43
+Nodes (4): boot(), poke(), testCpuGlue(), W
 
 ### Community 644 - "retro_video_screen_buffer"
 Cohesion: 0.29
 Nodes (7): retro_video_screen_buffer, data, format, height, pitch, screen, width
 
-### Community 645 - "runDueFrames"
-Cohesion: 0.03
-Nodes (52): DriveSound::shutdown(), DriveSound, device_, enabled_, events_, gain_, kEventCapacity, mixer_ (+44 more)
+### Community 645 - "VideoRecorder"
+Cohesion: 0.06
+Nodes (24): toggleRecording(), VideoRecorder::stop(), VideoRecorder, base_, den_, framesDue_, h_, Item (+16 more)
 
 ### Community 646 - "run_libretro.py"
 Cohesion: 0.02
-Nodes (88): Game, _be32(), case_archive_as_disk(), setup(), case_archive_empty_dir(), case_archive_stale_parts(), case_audio_sample_rate(), case_auto_insert_b() (+80 more)
+Nodes (115): bconout_midi(), _be32(), boot_failure_floppy(), case_archive_empty_dir(), case_archive_stale_parts(), case_audio_sample_rate(), case_auto_insert_b(), drive() (+107 more)
 
 ### Community 647 - "7zBuf.c"
 Cohesion: 0.32
@@ -3334,9 +3256,9 @@ Nodes (5): Page, bands, height, ink, width
 Cohesion: 0.40
 Nodes (5): Wait, Args, Data, Esc, None
 
-### Community 650 - "RestartUndo"
-Cohesion: 0.17
-Nodes (12): RestartUndo, bootExpected, forcedMachine, machine, machineForced, ram, ramForced, restarts (+4 more)
+### Community 650 - "Port"
+Cohesion: 0.29
+Nodes (7): Port, CartButton, Count, Joy0, Joy1, Printer, Rs232
 
 ### Community 651 - "release-watch"
 Cohesion: 0.29
@@ -3346,9 +3268,9 @@ Nodes (7): release-watch, actions, if, name, permissions, runs-on, timeout-minut
 Cohesion: 0.33
 Nodes (6): retro_power_state, RETRO_POWERSTATE_CHARGED, RETRO_POWERSTATE_CHARGING, RETRO_POWERSTATE_DISCHARGING, RETRO_POWERSTATE_PLUGGED_IN, RETRO_POWERSTATE_UNKNOWN
 
-### Community 653 - "case_ikbd_real_mouse"
-Cohesion: 0.20
-Nodes (5): case_ikbd_netplay(), case_ikbd_real_mouse(), case_ikbd_state_modes(), ikbd_rom(), put_ikbd_rom()
+### Community 653 - "SysExJob"
+Cohesion: 0.33
+Nodes (4): SysExJob, buf, h, hdr
 
 ### Community 654 - "cpu_stop_irq_logic.cpp"
 Cohesion: 0.31
@@ -3358,21 +3280,21 @@ Nodes (6): probeRom(), Result, data, halted, runProbe(), testCpuStopIrq()
 Cohesion: 0.20
 Nodes (10): HostDir, buffer, cursor, Entry, d_name, fetch, handle, restart (+2 more)
 
-### Community 656 - "FpuFrameType"
-Cohesion: 0.17
-Nodes (10): FpuFrameType, BUSY, IDLE, INVALID, NULL_FRAME, UNIMP, FPUModel, M68040 (+2 more)
+### Community 656 - "Scope"
+Cohesion: 0.05
+Nodes (28): FpuFrameType, BUSY, IDLE, INVALID, NULL_FRAME, UNIMP, FPUModel, M68040 (+20 more)
 
 ### Community 657 - "StxStats"
 Cohesion: 0.22
 Nodes (9): StxStats, dataCrcErrors, deleted, fuzzySectors, idCrcErrors, noData, sectors, timedSectors (+1 more)
 
-### Community 658 - "Checks"
-Cohesion: 0.50
-Nodes (3): Checks, count, failures
+### Community 658 - ".readWav"
+Cohesion: 0.33
+Nodes (4): joinLoop(), le16(), le32(), shapeClip()
 
-### Community 660 - "produceAudioFrame"
-Cohesion: 0.14
-Nodes (16): 2026-11-23 — Web : dossiers GEMDOS et démarrage automatique, applyDeferred(), mainLoop(), mainLoopBody(), neost_set_autostart(), neost_set_gemdos(), neost_web_park_due(), neost_web_parked_frame() (+8 more)
+### Community 660 - "FalconMonitor"
+Cohesion: 0.33
+Nodes (6): FalconMonitor, Mono, Rgb, Tv, Vga, Bus::falconMonitorType()
 
 ### Community 661 - "CustomW"
 Cohesion: 0.25
@@ -3382,29 +3304,29 @@ Nodes (8): CustomW, CW_AS, CW_BOOT, CW_CHAOSAD, CW_DRAGONNELS, CW_FROGGIES, CW_I
 Cohesion: 0.50
 Nodes (4): Rustines d'Hatari et de Steem SSE : base de travail, Rustines par titre, Rustines sans titre, Réglages de NeoST à réduire
 
-### Community 663 - "Checks"
-Cohesion: 0.33
-Nodes (5): Checks, count, failures, crc16(), verifyTrack()
+### Community 663 - "stx_deleted_track_logic.cpp"
+Cohesion: 0.27
+Nodes (8): Checks, count, failures, crc16(), formattedTrack(), main(), testStxDeletedTrack(), verifyTrack()
 
-### Community 664 - "VideoGeometry"
-Cohesion: 0.17
-Nodes (12): VideoGeometry, cyclesPerLine, displayLines, dispStartLine, lineEndCycle, linesPerFrame, lineStartCycle, Frame (+4 more)
+### Community 664 - "Source"
+Cohesion: 0.33
+Nodes (6): Source, Blitter, Disk, Host, None, Sound
 
 ### Community 665 - "HostReg"
 Cohesion: 0.18
 Nodes (11): HostReg, CVR, ICR, ISR, IVR, RXH, RXL, RXM (+3 more)
 
-### Community 666 - "BreakCompare"
-Cohesion: 0.18
-Nodes (11): BreakCompare, Equal, Greater, GreaterEqual, Less, LessEqual, NotEqual, BreakCondition (+3 more)
+### Community 666 - "Phase"
+Cohesion: 0.33
+Nodes (6): Phase, Busy, DataIn, DataOut, Idle, Packet
 
 ### Community 667 - "net-off"
 Cohesion: 0.40
 Nodes (5): net-off, name, runs-on, steps, timeout-minutes
 
 ### Community 668 - "presentFrame"
-Cohesion: 0.19
-Nodes (15): Plein écran WASM : zoom adaptatif (2026-08-11), currentVideo(), deliverScreenshot(), displaySize(), drawScreen(), neost_screenshot(), presentFrame(), syncCanvasSize() (+7 more)
+Cohesion: 0.21
+Nodes (14): Plein écran WASM : zoom adaptatif (2026-08-11), currentVideo(), deliverScreenshot(), displaySize(), drawScreen(), presentFrame(), syncCanvasSize(), updateMouseScale() (+6 more)
 
 ### Community 669 - "Kind"
 Cohesion: 0.25
@@ -3418,32 +3340,40 @@ Nodes (6): lod(), judge_adc(), judge_ramp(), main(), sine_hz(), write_audio_in()
 Cohesion: 0.17
 Nodes (12): Actualisation du pin au 28 novembre 2026, Contrats et témoins, Doubles fautes déjà présentes dans les deux cœurs, Débit sur le poste macOS arm64, NeoST 0.7.0 — migration du cœur 68000, Ordre de livraison, Parcours Pacemaker sur STE, Recette d'acceptation (+4 more)
 
-### Community 672 - "fpu_decimal_oracle.cpp"
-Cohesion: 0.51
-Nodes (8): check(), flags(), main(), oracleStatus(), packedInput(), packedOutput(), random64(), raw()
+### Community 672 - "keysFor"
+Cohesion: 0.47
+Nodes (5): addDirectionKeys(), keysBefore(), keysFor(), put32(), saveState()
 
-### Community 674 - "printTop"
-Cohesion: 0.24
-Nodes (4): displayAddress(), printTop(), symbolSuffix(), writeHeatImage()
+### Community 673 - "Bind"
+Cohesion: 0.47
+Nodes (6): Bind, act, arg, bindOf(), defaultBind(), keyBind()
+
+### Community 674 - "Import pour la 0.7.0"
+Cohesion: 0.40
+Nodes (5): Import pour la 0.7.0, Mise à jour amont du 2026-11-30 : `c6fbb4ea` → `67e7a468`, Mise à jour amont du 2026-12-06 : `5011f37f` → `b0c0c0f7`, Mise à jour amont du 2026-12-08 : `b0c0c0f7` → `6fe85982`, Mise à jour amont du 2026-12-11 — `990e3d57`
 
 ### Community 675 - "GenOptions"
 Cohesion: 0.40
 Nodes (5): GenOptions, allow_reset, pct_control_regs, pct_parallel, pct_periph
 
-### Community 677 - "paysage"
-Cohesion: 0.60
-Nodes (3): decale(), developpe(), paysage()
+### Community 676 - "Voice"
+Cohesion: 0.40
+Nodes (4): Voice, gain, pcm, pos
+
+### Community 677 - "Insn"
+Cohesion: 0.40
+Nodes (5): Insn, data, len, likely, valid
 
 ### Community 678 - "willInterrupt"
-Cohesion: 0.09
-Nodes (26): Clé Steinberg sur le port cartouche : `CubaseDongle` (2026-08-23), Le CPU (Moira, cycle-exact), 7. Le 68040 générique du Falcon (2026-12-05), Ports, cartouches et clés, 1. L'outil n°1 — harnais différentiel de cycles (Moira ↔ WinUAE), 2. Carte des divergences (source-grounded, 3 agents — file:line des DEUX côtés), 3. Vérités MESURÉES cette session (corrigent la mémoire), 4. Implémenté (RAM_SLOT+IACK DÉFAUT ON depuis 2026-06-17 ; toggle via `=0`) (+18 more)
+Cohesion: 0.13
+Nodes (17): Clé Steinberg sur le port cartouche : `CubaseDongle` (2026-08-23), 7. Le 68040 générique du Falcon (2026-12-05), Ports, cartouches et clés, 1. L'outil n°1 — harnais différentiel de cycles (Moira ↔ WinUAE), 2. Carte des divergences (source-grounded, 3 agents — file:line des DEUX côtés), 3. Vérités MESURÉES cette session (corrigent la mémoire), 4. Implémenté (RAM_SLOT+IACK DÉFAUT ON depuis 2026-06-17 ; toggle via `=0`), 5. ✅ CONVERGENCE INSTRUCTION — COMPLÈTE (validée par workflow 6 classes) (+9 more)
 
 ### Community 679 - "make_overscan_lr.py"
 Cohesion: 0.32
 Nodes (7): bra_s(), dbra(), l(), label(), lea_pc(), w(), wsum()
 
-### Community 680 - "Insn"
-Cohesion: 0.17
+### Community 680 - "operand_flow_logic.cpp"
+Cohesion: 0.19
 Nodes (10): check(), eaOf(), Insn, addr, text, words, place(), test68000() (+2 more)
 
 ### Community 681 - "Accented"
@@ -3458,45 +3388,41 @@ Nodes (5): KeyFlags, kIsoOnly, kLegend, kSticky, kUsOnly
 Cohesion: 0.57
 Nodes (4): hostLocalTime(), hostUtcOffset(), packDosTime(), utcOffset()
 
-### Community 684 - "string"
-Cohesion: 0.36
-Nodes (3): CompanionContents, bytes, present
+### Community 684 - "KnownTos"
+Cohesion: 0.40
+Nodes (5): KnownTos, country, crc, kib, version
 
 ### Community 685 - "build_libretro_pgo.sh"
 Cohesion: 0.60
 Nodes (4): configure(), LLVM_PROFILE_FILE, module(), build_libretro_pgo.sh script
 
-### Community 686 - "GuiMemory"
-Cohesion: 0.15
-Nodes (8): Bus, BusMemory, cpu_, Cpu68k, GuiMemory, bus, record, surf
+### Community 686 - "add"
+Cohesion: 0.50
+Nodes (3): vbl(), add(), twice()
 
 ### Community 688 - "libretro"
 Cohesion: 0.40
 Nodes (5): libretro, name, runs-on, steps, timeout-minutes
 
-### Community 689 - "midi_irq_timing_logic.cpp"
-Cohesion: 0.33
-Nodes (5): Checks, count, failures, main(), testMidiIrqTiming()
-
 ### Community 690 - "make_respulse_test.py"
 Cohesion: 0.32
 Nodes (7): bra_s(), dbra(), l(), label(), lea_pc(), w(), wsum()
 
-### Community 691 - "stx_sector_dam_logic.cpp"
-Cohesion: 0.29
-Nodes (8): Checks, count, failures, crc16(), formattedTrack(), main(), testStxSectorDam(), verifyTrack()
+### Community 691 - "testStxSectorDam"
+Cohesion: 0.50
+Nodes (3): formattedTrack(), main(), testStxSectorDam()
 
 ### Community 692 - "Sources de test grade A — son et entrées-sorties (YM2149, son DMA/LMC1992, MFP, ACIA/IKBD, FDC, RTC, SCC, cartouche de diagnostic)"
-Cohesion: 0.29
-Nodes (6): 2. Son DMA STE et Microwire/LMC1992, Cited Findings, Gaps, Inferences, Sources de test grade A — son et entrées-sorties (YM2149, son DMA/LMC1992, MFP, ACIA/IKBD, FDC, RTC, SCC, cartouche de diagnostic), Takeaway
+Cohesion: 0.07
+Nodes (26): 2. Son DMA STE et Microwire/LMC1992, 3. MFP 68901 (timers, IACK, GPIP, USART), ACIA 6850, IKBD HD6301, boucles MIDI, 4. Disquette : WD1772 + DMA, captures de préservation, mesures de timing, 5. Cartouche de diagnostic Atari, RTC RP5C15, SCC Z85C30, 6. Inventaire de synthèse, Cited Findings, Cited Findings, Cited Findings (+18 more)
 
 ### Community 693 - "PaintFiles.cpp"
-Cohesion: 0.17
-Nodes (16): Bytes, controls(), drawPaintFiles(), enhanced(), exportRam(), extension(), load(), paintFileExtension() (+8 more)
+Cohesion: 0.15
+Nodes (22): looksLikeTosHeader(), handleDrops(), Bytes, controls(), drawPaintFiles(), enhanced(), exportRam(), extension() (+14 more)
 
-### Community 694 - "CPpmd7_Context_"
-Cohesion: 0.29
-Nodes (5): CPpmd7_Context_, NumStats, Suffix, Union2, Union4
+### Community 694 - "parseTtRamMiB"
+Cohesion: 0.50
+Nodes (4): 2026-12-05 — Frontends du TT et du Falcon essayés pour de vrai, 2026-12-05 — Obnoxious tranchée, remise fiea du 68030, Audio In au banc, TT-RAM partout, ROM et trace, parseTtRamMiB()
 
 ### Community 695 - "make_disk"
 Cohesion: 0.57
@@ -3504,51 +3430,51 @@ Nodes (6): make_disk(), delay(), label(), lines(), relative(), w()
 
 ### Community 696 - "struct"
 Cohesion: 0.02
-Nodes (108): bloc(), convertit(), flux(), relit(), couleur(), tableau(), main(), metadata() (+100 more)
+Nodes (131): main(), metadata(), names_of(), superblock(), AppImageCases, squashfs(), main(), seen() (+123 more)
 
-### Community 697 - "Rig"
-Cohesion: 0.18
-Nodes (6): Rig, ikbd, live, mfp, out, sched
+### Community 697 - "Random"
+Cohesion: 0.50
+Nodes (3): Pirates : l'écart d'intro est un tirage au hasard (2026-11-04), Random, state
 
-### Community 698 - "Memo"
-Cohesion: 0.20
-Nodes (6): Listing::Listing(), Memo, dataWords, kCap, known, uncertain
+### Community 698 - "DeferredKey"
+Cohesion: 0.50
+Nodes (4): DeferredKey, down, frames, sc
 
 ### Community 699 - "retro_execution_phase"
 Cohesion: 0.40
 Nodes (5): retro_execution_phase, RETRO_EXECUTION_PHASE_REPLAY, RETRO_EXECUTION_PHASE_RETAINED, RETRO_EXECUTION_PHASE_SPECULATIVE, RETRO_EXECUTION_PHASE_UNKNOWN
 
-### Community 700 - "WireTrace"
-Cohesion: 0.29
-Nodes (3): WireTrace, asked, on
+### Community 700 - "Span"
+Cohesion: 0.50
+Nodes (4): Span, left, right, y
 
 ### Community 701 - "case_audio_output_filter"
 Cohesion: 0.22
 Nodes (3): case_audio_output_filter(), case_audio_sample_callback(), batch()
 
-### Community 702 - "DacSample"
-Cohesion: 0.33
-Nodes (5): Crossbar::pendingDac(), DacSample, date, left, right
+### Community 702 - "Result"
+Cohesion: 0.50
+Nodes (4): Result, Cancelled, Selected, Unavailable
 
 ### Community 704 - "7zCrc.c"
 Cohesion: 0.21
 Nodes (6): CrcCalc(), CrcUpdate(), void(), Z7_CRC_UPDATE_T1_FUNC_NAME(), Z7_FASTCALL(), z7_GetFunc_CrcUpdate()
 
 ### Community 705 - "NfClipboard.hpp"
-Cohesion: 0.33
+Cohesion: 0.32
 Nodes (3): connectNfClipboard(), GLFWwindow, NSPasteboard
 
 ### Community 706 - "StKeysSymbolic.cpp"
-Cohesion: 0.29
-Nodes (8): hostKeyName(), KeyNameHook, positionalScancode(), scancodeFor(), setKeyNameHook(), symbolicDefault(), symbolicForCountry(), utf8First()
+Cohesion: 0.23
+Nodes (9): hostKeyName(), KeyNameHook, positionalScancode(), scancodeFor(), setKeyNameHook(), setCountryFromTos(), symbolicDefault(), symbolicForCountry() (+1 more)
 
-### Community 707 - "Image"
-Cohesion: 0.15
-Nodes (12): Image, crc32, fvdiSha256, mintSha256, offset, resolution, size, theme (+4 more)
+### Community 707 - "KioskKey"
+Cohesion: 0.50
+Nodes (4): KioskKey, kind, label, scancode
 
-### Community 708 - "ScreenFit"
-Cohesion: 0.22
-Nodes (9): ScreenFit, fullH, fullW, h, u0, u1, v0, v1 (+1 more)
+### Community 708 - "retro_core_option_v2_category"
+Cohesion: 0.50
+Nodes (4): retro_core_option_v2_category, desc, info, key
 
 ### Community 709 - "DeviceProfile"
 Cohesion: 0.29
@@ -3570,25 +3496,25 @@ Nodes (7): retro_system_info, block_extract, library_name, library_version, need
 Cohesion: 0.50
 Nodes (4): name, runs-on, timeout-minutes, hostfs-windows
 
-### Community 714 - ".videl"
-Cohesion: 0.17
-Nodes (6): Shifter::finishVidelFrame(), Shifter::videlFrameShown(), pixelUnits(), VidelPixelUnits, x, y
+### Community 714 - "Machine.cpp"
+Cohesion: 0.07
+Nodes (20): Commentaires code (signalés au passage), Machine::beginFrame_(), Machine::frameFiberDefault(), Machine::onHbl(), Machine::onRender(), Machine::onTimerB(), Machine::onVbl(), Machine::retimeVidelLine_() (+12 more)
 
-### Community 718 - "Kind"
-Cohesion: 0.40
-Nodes (5): Kind, FINITE, INF, NaN, ZERO
+### Community 718 - "retro_device_power"
+Cohesion: 0.50
+Nodes (4): retro_device_power, percent, seconds, state
 
 ### Community 719 - "drawBeamInspector"
-Cohesion: 0.22
-Nodes (5): crosshair(), drawBeamInspector(), resName(), startRun(), stColour()
+Cohesion: 0.15
+Nodes (6): beamRunStep(), crosshair(), drawBeamInspector(), resName(), startRun(), stColour()
 
-### Community 720 - "testFdcSectorSizeSwitch"
-Cohesion: 0.22
+### Community 720 - "fdc_sector_size_switch_logic.cpp"
+Cohesion: 0.27
 Nodes (7): Checks, count, failures, main(), saveImage(), sourceImage(), testFdcSectorSizeSwitch()
 
-### Community 721 - "sortie.sh script"
+### Community 721 - "retro_vr_eye"
 Cohesion: 0.50
-Nodes (3): run(), sortie.sh script, verify.sh script
+Nodes (4): retro_vr_eye, RETRO_VR_EYE_DUMMY, RETRO_VR_EYE_LEFT, RETRO_VR_EYE_RIGHT
 
 ### Community 722 - "retro_video_decode_frame"
 Cohesion: 0.33
@@ -3602,77 +3528,69 @@ Nodes (9): Clé Steinberg — dongle Cubase sur le port cartouche (`--dongle`, G
 Cohesion: 0.17
 Nodes (6): Rig, live, mfp, midi, scheduler, sourceAvailable
 
-### Community 725 - "ikbd_irq_timing_logic.cpp"
-Cohesion: 0.33
-Nodes (5): Checks, count, failures, main(), testIkbdIrqTiming()
+### Community 725 - "retro_vr_reference_space"
+Cohesion: 0.50
+Nodes (4): retro_vr_reference_space, RETRO_VR_REFERENCE_SPACE_DUMMY, RETRO_VR_REFERENCE_SPACE_LOCAL, RETRO_VR_REFERENCE_SPACE_STAGE
 
-### Community 726 - "PixelFeed"
-Cohesion: 0.29
-Nodes (5): PixelFeed, bytes, count, off, on
+### Community 726 - "Slice"
+Cohesion: 0.50
+Nodes (4): Slice, accesses, last, start
 
-### Community 727 - ".bootRom"
-Cohesion: 0.22
-Nodes (6): 6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`, Faux positifs, Refermés, Écarts ouverts, Ikbd::exitExeMode(), Ikbd::removeMcu()
+### Community 727 - "Checks"
+Cohesion: 0.50
+Nodes (3): Checks, count, failures
 
-### Community 728 - "RegionSpan"
-Cohesion: 0.22
-Nodes (8): RegionSpan, base, base2, bytes, data, dataBytes, half, window
+### Community 728 - "testFalconIde"
+Cohesion: 0.50
+Nodes (3): pattern(), testFalconIde(), uniqueTag()
 
-### Community 729 - "Item"
-Cohesion: 0.22
-Nodes (8): Item, frames, h, pcm, px, sx, sy, w
+### Community 729 - "Checks"
+Cohesion: 0.50
+Nodes (3): Checks, count, failures
 
 ### Community 730 - "PalWrite"
 Cohesion: 0.40
 Nodes (5): PalWrite, after, before, slot, x
 
-### Community 731 - "Stream"
-Cohesion: 0.39
-Nodes (3): Stream, n, start
+### Community 731 - "Checks"
+Cohesion: 0.50
+Nodes (3): Checks, count, failures
 
 ### Community 732 - "makeDisk"
-Cohesion: 0.36
-Nodes (5): clusterOffset(), makeDisk(), putLe16(), setEntry(), setFat()
+Cohesion: 0.23
+Nodes (6): clusterOffset(), makeDisk(), putLe16(), setEntry(), setFat(), main()
 
 ### Community 733 - "LevelEntry"
 Cohesion: 0.25
 Nodes (8): LevelEntry, group, id, level, modelled, name, note, presence
 
-### Community 734 - "Rig"
-Cohesion: 0.22
-Nodes (6): Rig, bus, cpu, gemdos, intercepted, partitions
+### Community 734 - "testIkbdMonitor"
+Cohesion: 0.50
+Nodes (3): main(), period(), testIkbdMonitor()
 
 ### Community 735 - "Transfer"
 Cohesion: 0.25
 Nodes (7): Transfer, dx, dy, height, sx, sy, width
 
-### Community 736 - "testFdcTrackIdLocation"
-Cohesion: 0.25
+### Community 736 - "fdc_track_id_location_logic.cpp"
+Cohesion: 0.31
 Nodes (6): Checks, count, failures, main(), testFdcTrackIdLocation(), trackImage()
 
 ### Community 737 - "retro_calendar_time"
 Cohesion: 0.50
 Nodes (4): retro_calendar_time, nsec, sec, utc_offset
 
-### Community 738 - "HeatExecState"
-Cohesion: 0.20
-Nodes (10): HeatExecState, epoch, kLenSlots, len, pc, pending, slotExt, slotLen (+2 more)
+### Community 738 - "testStxSectorRewrite"
+Cohesion: 0.50
+Nodes (3): formattedTrack(), main(), testStxSectorRewrite()
 
-### Community 739 - "FloatFlags"
-Cohesion: 0.25
-Nodes (8): FloatFlags, ALL, DIV_BY_ZERO, INEXACT, INVALID, OVFL, SIG_NAN, UNFL
+### Community 739 - "dma_sequence"
+Cohesion: 0.67
+Nodes (3): dma_sequence(), ack(), wait_bit()
 
 ### Community 740 - "assemble"
 Cohesion: 0.60
 Nodes (4): assemble(), emit(), pcrel(), xbios()
-
-### Community 741 - "Base"
-Cohesion: 0.50
-Nodes (4): Base, E, TEN, TWO
-
-### Community 742 - "Level"
-Cohesion: 0.29
-Nodes (7): Level, H1, H2, L0, L1, L2, levelIsLow()
 
 ### Community 743 - "CdRequest"
 Cohesion: 0.29
@@ -3683,16 +3601,16 @@ Cohesion: 0.50
 Nodes (4): retro_system_content_info_override, extensions, need_fullpath, persistent_data
 
 ### Community 745 - "HeatMapView.cpp"
-Cohesion: 0.04
-Nodes (92): Carte de chaleur des accès mémoire (`core/HeatMap`, `core/HeatMapView`, `gui/HeatMapWindow`), ageText(), applyAspect(), axisLabels(), boostMinimap(), boxWidth(), CanvasPoint, x (+84 more)
+Cohesion: 0.05
+Nodes (79): Carte de chaleur des accès mémoire (`core/HeatMap`, `core/HeatMapView`, `gui/HeatMapWindow`), applyAspect(), axisLabels(), boostMinimap(), boxWidth(), CanvasPoint, x, y (+71 more)
 
-### Community 746 - "QuartzInfo"
-Cohesion: 0.22
-Nodes (9): parseQuartz(), QuartzInfo, quartzInfo(), busHz, cpuHz, label, mclkHz, name (+1 more)
+### Community 746 - "Accent"
+Cohesion: 0.67
+Nodes (3): Accent, id, label
 
 ### Community 747 - "SystemVariable"
-Cohesion: 0.32
-Nodes (8): SystemVariable, addr, bytes, name, what, systemVariableAt(), systemVariables(), testSystemVariables()
+Cohesion: 0.33
+Nodes (7): SystemVariable, addr, bytes, name, what, systemVariableAt(), systemVariables()
 
 ### Community 748 - "retro_audio_sample_multi_callback"
 Cohesion: 0.40
@@ -3702,21 +3620,21 @@ Nodes (3): retro_audio_sample_multi_callback, batch_float, batch_int16
 Cohesion: 0.40
 Nodes (3): retro_frame_time_callback, callback, reference
 
-### Community 750 - "Dest"
-Cohesion: 0.40
-Nodes (5): Dest, Dac, DmaRecord, DspRecv, ExtOut
+### Community 750 - "retro_memory_map"
+Cohesion: 0.67
+Nodes (3): retro_memory_map, descriptors, num_descriptors
 
-### Community 751 - "AtcLine"
-Cohesion: 0.22
-Nodes (8): AtcLine, busError, ci, fc, logical, modified, physical, wp
+### Community 751 - "retro_message"
+Cohesion: 0.67
+Nodes (3): retro_message, frames, msg
 
-### Community 752 - "GemdosHd::unmount"
-Cohesion: 0.22
-Nodes (3): GemdosHd::unmount(), GemdosHd::GemdosHd(), setD0()
-
-### Community 753 - "Indexed"
+### Community 752 - ".initDrives"
 Cohesion: 0.17
-Nodes (11): encodeAtari(), Image, height, rgb, width, Indexed, palette, pixels (+3 more)
+Nodes (5): GemdosHd::reset(), GemdosHd::unmount(), GemdosHd::GemdosHd(), hostDriveFolderExists(), setD0()
+
+### Community 753 - "Image"
+Cohesion: 0.40
+Nodes (4): Image, height, rgb, width
 
 ### Community 754 - "retro_exec_mem_alloc"
 Cohesion: 0.33
@@ -3731,60 +3649,44 @@ Cohesion: 0.38
 Nodes (8): channel(), check(), solid(), testAtariFiles(), testImport(), testPaintImage(), testQuantize(), testResize()
 
 ### Community 757 - "string"
-Cohesion: 0.02
-Nodes (81): dataCallback(), DmaSound, YM2149, List, Machine, Cpu68k, Machine, Shifter (+73 more)
+Cohesion: 0.03
+Nodes (53): Cpu68k, Machine, Shifter, SymbolTable, defaultWakeState(), envWakeState(), MachinePreset, NetBackend (+45 more)
 
 ### Community 758 - "Kind"
 Cohesion: 0.40
 Nodes (5): Kind, Keyboard, Mouse, None, Storage
 
-### Community 759 - "SessionConfig"
-Cohesion: 0.25
-Nodes (8): SessionConfig, cart, colorMonitor, falconBattery, falconMonitor, fpu, fpu68881, ttBattery
+### Community 759 - "retro_variable"
+Cohesion: 0.67
+Nodes (3): retro_variable, key, value
 
 ### Community 760 - "retro_log_level"
 Cohesion: 0.29
 Nodes (7): retro_log_level, RETRO_LOG_DEBUG, RETRO_LOG_DUMMY, RETRO_LOG_ERROR, RETRO_LOG_INFO, RETRO_LOG_WARN, osdAllows()
 
-### Community 761 - "Phase"
-Cohesion: 0.25
-Nodes (8): Phase, Command, DataIn, DataOut, Free, MessageIn, MessageOut, Status
+### Community 761 - "testIkbdSciFraming"
+Cohesion: 1.00
+Nodes (3): index(), testIkbdSciFraming(), tick()
 
 ### Community 762 - "Tool"
 Cohesion: 0.18
 Nodes (11): Tool, kEllipse, kEraser, kFill, kLine, kPencil, kPicker, kRect (+3 more)
 
-### Community 763 - "Options"
-Cohesion: 0.18
-Nodes (11): Options, crop, dither, optimize, planes, spc, spectrum, ste (+3 more)
-
 ### Community 764 - "DateTime"
 Cohesion: 0.25
 Nodes (8): DateTime, day, hour, min, month, sec, wday, year
-
-### Community 765 - "decodeSpc"
-Cohesion: 0.32
-Nodes (7): decodeSpc(), decodeSpu(), expandPlanes(), PlaneBytes, readLong(), readWord(), main()
 
 ### Community 766 - "retro_hw_render_context_negotiation_interface_type"
 Cohesion: 0.40
 Nodes (5): retro_hw_render_context_negotiation_interface_type, RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_D3D11, RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_D3D12, RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_DUMMY, RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_VULKAN
 
-### Community 767 - "Rig"
-Cohesion: 0.25
-Nodes (5): Rig, bus, cpu, gemdos, intercepted
+### Community 769 - "Balayage GLUE — la machine de NeoST contre le modèle GSTMCU"
+Cohesion: 0.19
+Nodes (9): Balayage GLUE — la machine de NeoST contre le modèle GSTMCU, Les écarts restants, inscrits en référence, Résultat (2026-11-04), Sur un écran entier à 60 Hz, Banc du blitter — NeoST contre `stBlitter.sv` et fx68k, Ce que le banc a trouvé (2026-11-04), Ce qui manque, Comment (+1 more)
 
-### Community 768 - "Comparaison des cœurs libretro"
-Cohesion: 0.29
-Nodes (7): Bureau sur Mega STE, TT et Falcon, Comparaison des cœurs libretro, Configuration matérielle par liste, Mesure sur Atari ST, Récupération après arrêt du CPU, Réglages de la souris relative, État de réveil vidéo ST
-
-### Community 769 - "Banc du blitter — NeoST contre `stBlitter.sv` et fx68k"
-Cohesion: 0.40
-Nodes (5): Banc du blitter — NeoST contre `stBlitter.sv` et fx68k, Ce que le banc a trouvé (2026-11-04), Ce qui manque, Comment, Pourquoi
-
-### Community 770 - "stx_absent_track_logic.cpp"
-Cohesion: 0.13
-Nodes (14): Checks, count, failures, formatFlux(), hatariCompatibleExtraBlocks(), main(), pattern(), sectorIs() (+6 more)
+### Community 770 - "cstring"
+Cohesion: 0.03
+Nodes (62): NatFeats::NatFeats(), StateArchive, NfArgs, Dsp56001::disassemble(), ownerWritable(), probeWritableDirectory(), replaceContents(), reserveStage() (+54 more)
 
 ### Community 771 - "stx_read_address_crc_logic.cpp"
 Cohesion: 0.26
@@ -3798,33 +3700,9 @@ Nodes (8): retro_subsystem_rom_info, block_extract, desc, memory, need_fullpath,
 Cohesion: 0.40
 Nodes (5): workstation-disk, needs, runs-on, steps, timeout-minutes
 
-### Community 775 - "View"
-Cohesion: 0.50
-Nodes (4): View, cursor, rows, top
-
-### Community 776 - "Step"
-Cohesion: 0.67
-Nodes (3): Step, addr, sure
-
-### Community 777 - "AxisLabel"
-Cohesion: 0.29
-Nodes (7): AxisLabel, focus, moved, row, seg, tick, y
-
-### Community 778 - "ComposeStats"
-Cohesion: 0.29
-Nodes (7): ComposeStats, missingDetail, pagesSkipped, pageVisits, rowsComposed, stampCells, valueCells
-
-### Community 779 - "Stats"
-Cohesion: 0.29
-Nodes (7): Stats, accepted, duplicate, foreign, lost, malformed, overflow
-
 ### Community 781 - "Demo"
-Cohesion: 0.40
-Nodes (5): Demo, by, file, title, what
-
-### Community 782 - "Fdc::onFdcEvent"
-Cohesion: 0.06
-Nodes (17): 17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`, Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc, DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel, Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`, Refermés, SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner), Écarts ouverts, Écarts voulus — socle, bus, FDC (ne pas réaligner) (+9 more)
+Cohesion: 0.22
+Nodes (7): Demo, by, packaged, source, title, what, demoFile()
 
 ### Community 783 - "Phase"
 Cohesion: 0.25
@@ -3835,16 +3713,12 @@ Cohesion: 0.50
 Nodes (4): MenuKey, click, label, scancode
 
 ### Community 785 - "Candidates"
-Cohesion: 0.29
-Nodes (5): Candidates, count, index, slot, window
+Cohesion: 0.13
+Nodes (11): Candidates, candidates(), count, index, slot, window, Picture, bitmap (+3 more)
 
 ### Community 786 - "WatchKind"
 Cohesion: 0.50
 Nodes (4): WatchKind, WatchRead, WatchReadWrite, WatchWrite
-
-### Community 787 - "Kind"
-Cohesion: 0.33
-Nodes (6): Kind, Access, Exec, Read, ReadWrite, Write
 
 ### Community 788 - "Audit des 41 annotations E de NeoST 0.7.7"
 Cohesion: 0.67
@@ -3858,10 +3732,6 @@ Nodes (8): Options, calm, dither, effort, flat, keep, optimize, ste
 Cohesion: 0.25
 Nodes (5): Rig, bus, live, scheduler, sound
 
-### Community 791 - ".setDateTime"
-Cohesion: 0.10
-Nodes (21): TtRtc::advanceCalendar(), main(), testRtcBank(), address(), configure(), main(), testRtcElapsedDifferential(), afterEpoch() (+13 more)
-
 ### Community 792 - "retro_vr_eye_state"
 Cohesion: 0.50
 Nodes (4): retro_vr_eye_state, fov_tan, orientation, position
@@ -3870,16 +3740,8 @@ Nodes (4): retro_vr_eye_state, fov_tan, orientation, position
 Cohesion: 0.20
 Nodes (8): Mode, height, planes, width, Span, count, first, offset
 
-### Community 794 - "Rect"
-Cohesion: 0.33
-Nodes (5): Rect, bottom, left, right, top
-
 ### Community 795 - "Checks"
 Cohesion: 0.33
-Nodes (3): Checks, count, failures
-
-### Community 796 - "Checks"
-Cohesion: 0.50
 Nodes (3): Checks, count, failures
 
 ### Community 797 - "CustomR"
@@ -3890,25 +3752,9 @@ Nodes (6): CustomR, CR_AS_COLOR, CR_AS_MONO, CR_CHAOSAD, CR_NONE, CR_TRANSB2
 Cohesion: 0.33
 Nodes (6): JoystickMode, JOY_AUTO, JOY_FIRE, JOY_KEYCODE, JOY_MONITOR, JOY_OFF
 
-### Community 800 - "writeStx"
-Cohesion: 0.29
-Nodes (4): crc16(), main(), testStxDataCrcWrite(), writeStx()
-
-### Community 801 - "boot_failure_floppy"
-Cohesion: 0.29
-Nodes (3): boot_failure_floppy(), case_netplay_join_after_tos_fallback(), case_tos_fallback_runahead()
-
-### Community 802 - "Checks"
-Cohesion: 0.33
-Nodes (5): Checks, count, failures, main(), testGemdosDirectoryEntries()
-
-### Community 803 - "Précision cycle — modèle, acquis, restant (oracle : Hatari)"
-Cohesion: 0.17
-Nodes (12): 1. Pourquoi — le timing au cycle change le comportement, 2.1 Une horloge globale, des compteurs par instruction (`cycles.c`), 2.2 Ordonnanceur d'événements datés (`cycInt.c`), 2.3 Unité interne CPU↔MFP (anti-arrondi), 2.4 Vidéo au cycle (`video.c`), 2.5 MFP (`mfp.c`) et FDC (`fdc.c`), 2. Le modèle d'Hatari (l'architecture cible), 3. Ce qui est ACQUIS (phases 0-6 + extensions) (+4 more)
-
-### Community 806 - "case_halt_recovery"
-Cohesion: 0.29
-Nodes (3): case_halt_recovery(), case_megaste_coprocessor(), diagnostic_cartridge()
+### Community 800 - "stx_data_crc_write_logic.cpp"
+Cohesion: 0.21
+Nodes (7): Checks, count, failures, crc16(), main(), testStxDataCrcWrite(), writeStx()
 
 ### Community 807 - "src_io_ikbd"
 Cohesion: 0.40
@@ -3917,10 +3763,6 @@ Nodes (5): , ACIA_IRQ, ACIA_OVRN, ACIA_RDRF, ACIA_TDRE
 ### Community 808 - "Rig"
 Cohesion: 0.29
 Nodes (4): Rig, mfp, scheduler, sent
-
-### Community 809 - "10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)"
-Cohesion: 0.33
-Nodes (4): 10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c), IKBD — cadence commune et monitoring (actualisé le 2026-10-18), IKBD — PAUSE et octet SCI engagé (actualisé le 2026-10-18), USART MFP — réception (actualisé le 2026-10-18)
 
 ### Community 811 - "Rig"
 Cohesion: 0.29
@@ -3938,61 +3780,41 @@ Nodes (3): Link, frames, play
 Cohesion: 0.25
 Nodes (7): HeatDockState, docked, h, node, w, x, y
 
-### Community 816 - "FrameGeometry"
-Cohesion: 0.33
-Nodes (6): FrameGeometry, ah, h, w, x, y
-
 ### Community 820 - "PortDevices"
-Cohesion: 0.03
-Nodes (67): Page « Dongles » et adaptateurs de port : `PortDongle` (2026-08-23), Inventaire des dongles ST connus (recherche 2026-08-23) et pourquoi le reste n'est pas émulé, Périphériques des ports — un par port : clés joystick / série, DAC Pro Sound, boutons (`--plug`, GUI Dongles), Refermés, autoDongleSync(), App::loadDongleTable(), consumeDongleRequests(), cartKeyFromId() (+59 more)
-
-### Community 821 - "Clip"
-Cohesion: 0.50
-Nodes (4): Clip, Closed, Read, Write
+Cohesion: 0.08
+Nodes (23): Page « Dongles » et adaptateurs de port : `PortDongle` (2026-08-23), Inventaire des dongles ST connus (recherche 2026-08-23) et pourquoi le reste n'est pas émulé, Périphériques des ports — un par port : clés joystick / série, DAC Pro Sound, boutons (`--plug`, GUI Dongles), autoDongleSync(), consumeDongleRequests(), formatDongleSetup(), PortDevices::any(), PortDevices::reset() (+15 more)
 
 ### Community 822 - "Result"
-Cohesion: 0.22
-Nodes (6): Result, bytes, error, ok, main(), testSccAutoEnables()
+Cohesion: 0.33
+Nodes (4): Result, bytes, error, ok
 
 ### Community 823 - "La carte, point par point"
-Cohesion: 0.07
-Nodes (34): 2026-11-27 — Trois passes adversariales de chasse aux défauts : cinq corrigés, La carte, point par point, Règles de l'adaptateur, Comparer les images, Mire de timing, AvTracker, armed_, Av (+26 more)
+Cohesion: 0.04
+Nodes (45): 2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur, 2026-11-26 — Libretro : le disque dur dans l'état, 2026-12-04 — TT030 et Falcon030 : restes des lots, Clavier, souris, joystick (ACIA 6850 / IKBD HD6301), Bureau sur Mega STE, TT et Falcon, Ce qui ne change pas, Comparaison des cœurs libretro, Configuration matérielle par liste (+37 more)
 
 ### Community 824 - "src_io_ipfimage"
 Cohesion: 0.50
 Nodes (4): , CELL_0, CELL_1, CELL_WEAK
 
-### Community 825 - "Oracle"
-Cohesion: 0.33
-Nodes (4): Oracle, left, state, value
+### Community 825 - "Rig"
+Cohesion: 0.09
+Nodes (15): Checks, count, failures, compareSci(), main(), Oracle, left, state (+7 more)
 
 ### Community 827 - "HayesModem::DialJob"
 Cohesion: 0.29
 Nodes (6): HayesModem::DialJob, cancelled, done, err, fd, m
 
-### Community 828 - "Checks"
-Cohesion: 0.33
+### Community 828 - "stx_sector_rewrite_logic.cpp"
+Cohesion: 0.38
 Nodes (5): Checks, count, failures, crc16(), verifyTrack()
 
 ### Community 829 - "retro_av_enable_flags"
 Cohesion: 0.33
 Nodes (6): retro_av_enable_flags, RETRO_AV_ENABLE_AUDIO, RETRO_AV_ENABLE_DUMMY, RETRO_AV_ENABLE_FAST_SAVESTATES, RETRO_AV_ENABLE_HARD_DISABLE_AUDIO, RETRO_AV_ENABLE_VIDEO
 
-### Community 830 - "case_load_unload_cycles"
-Cohesion: 0.33
-Nodes (3): case_load_unload_cycles(), _fd_count(), _live_heap_kb()
-
 ### Community 831 - "ToolInfo"
 Cohesion: 0.33
 Nodes (5): ToolInfo, key, label, name, tip
-
-### Community 832 - "Rig"
-Cohesion: 0.33
-Nodes (3): Rig, blitter, bus
-
-### Community 834 - "retro_audio_callback"
-Cohesion: 0.40
-Nodes (3): retro_audio_callback, callback, set_state
 
 ### Community 835 - "retro_game_geometry"
 Cohesion: 0.33
@@ -4002,33 +3824,17 @@ Nodes (6): retro_game_geometry, aspect_ratio, base_height, base_width, max_heigh
 Cohesion: 0.40
 Nodes (5): ColorWrite, colour, frameCycle, index, pc
 
-### Community 837 - "NeoST Megademo · Iron Dawn"
-Cohesion: 0.40
-Nodes (4): Lancement, Les images, NeoST Megademo · Iron Dawn, Reconstruction dans le dépôt NeoST
-
 ### Community 839 - "AndroidRom"
 Cohesion: 0.50
 Nodes (4): AndroidRom, file, label, machine
-
-### Community 840 - "Checks"
-Cohesion: 0.50
-Nodes (3): Checks, count, failures
 
 ### Community 841 - "Monitor"
 Cohesion: 0.40
 Nodes (5): Monitor, Mono, Rgb, Tv, Vga
 
-### Community 842 - "case_video_formats"
-Cohesion: 0.33
-Nodes (3): _env(), case_video_formats(), _env()
-
 ### Community 843 - "Result"
 Cohesion: 0.50
 Nodes (4): Result, Ack, Nak, Stall
-
-### Community 844 - "Checks"
-Cohesion: 0.50
-Nodes (3): Checks, count, failures
 
 ### Community 845 - "Layout"
 Cohesion: 0.40
@@ -4038,75 +3844,23 @@ Nodes (5): Layout, icon, id, label, tip
 Cohesion: 0.40
 Nodes (5): MediaAction, Next, Previous, ToggleDrive, ToggleTray
 
-### Community 847 - "1. YM2149 : tables de volume mesurées, enregistrements, licences"
-Cohesion: 0.40
-Nodes (5): 1. YM2149 : tables de volume mesurées, enregistrements, licences, Cited Findings, Gaps, Inferences, Takeaway
-
-### Community 848 - "Checks"
-Cohesion: 0.50
-Nodes (3): Checks, count, failures
-
-### Community 849 - "3. MFP 68901 (timers, IACK, GPIP, USART), ACIA 6850, IKBD HD6301, boucles MIDI"
-Cohesion: 0.40
-Nodes (5): 3. MFP 68901 (timers, IACK, GPIP, USART), ACIA 6850, IKBD HD6301, boucles MIDI, Cited Findings, Gaps, Inferences, Takeaway
-
-### Community 850 - "4. Disquette : WD1772 + DMA, captures de préservation, mesures de timing"
-Cohesion: 0.40
-Nodes (5): 4. Disquette : WD1772 + DMA, captures de préservation, mesures de timing, Cited Findings, Gaps, Inferences, Takeaway
-
-### Community 851 - "5. Cartouche de diagnostic Atari, RTC RP5C15, SCC Z85C30"
-Cohesion: 0.40
-Nodes (5): 5. Cartouche de diagnostic Atari, RTC RP5C15, SCC Z85C30, Cited Findings, Gaps, Inferences, Takeaway
-
 ### Community 852 - "HeatKeyOwner"
 Cohesion: 0.40
 Nodes (5): HeatKeyOwner, mapHovered, popupOpen, windowFocused, windowHovered
-
-### Community 853 - "6. Inventaire de synthèse"
-Cohesion: 0.40
-Nodes (5): 6. Inventaire de synthèse, Cited Findings, Gaps, Inferences, Takeaway
 
 ### Community 854 - "Checks"
 Cohesion: 0.50
 Nodes (3): Checks, count, failures
 
-### Community 856 - "Target"
-Cohesion: 0.40
-Nodes (5): Target, cycle, frame, line, useCycle
-
-### Community 857 - "retro_fastforwarding_override"
-Cohesion: 0.40
-Nodes (5): retro_fastforwarding_override, fastforward, inhibit_toggle, notification, ratio
-
 ### Community 858 - "Checks"
 Cohesion: 0.50
 Nodes (3): Checks, count, failures
-
-### Community 859 - "retro_message_type"
-Cohesion: 0.40
-Nodes (5): retro_message_type, RETRO_MESSAGE_TYPE_NOTIFICATION, RETRO_MESSAGE_TYPE_NOTIFICATION_ALT, RETRO_MESSAGE_TYPE_PROGRESS, RETRO_MESSAGE_TYPE_STATUS
-
-### Community 860 - "Checks"
-Cohesion: 0.50
-Nodes (3): Checks, count, failures
-
-### Community 861 - "Source"
-Cohesion: 0.40
-Nodes (5): Source, Adc, DmaPlay, DspXmit, ExtIn
 
 ### Community 862 - "Checks"
 Cohesion: 0.50
 Nodes (3): Checks, count, failures
 
-### Community 863 - "Options"
-Cohesion: 0.40
-Nodes (5): Options, allowDomains, allowHostLoopback, forwards, restricted
-
 ### Community 864 - "Checks"
-Cohesion: 0.50
-Nodes (3): Checks, count, failures
-
-### Community 865 - "Checks"
 Cohesion: 0.50
 Nodes (3): Checks, count, failures
 
@@ -4114,113 +3868,49 @@ Nodes (3): Checks, count, failures
 Cohesion: 0.40
 Nodes (5): retro_camera_buffer, RETRO_CAMERA_BUFFER_DUMMY, RETRO_CAMERA_BUFFER_OPENGL_TEXTURE, RETRO_CAMERA_BUFFER_PLANAR, RETRO_CAMERA_BUFFER_RAW_FRAMEBUFFER
 
-### Community 868 - "Checks"
-Cohesion: 0.50
-Nodes (3): Checks, count, failures
-
-### Community 870 - "Checks"
-Cohesion: 0.50
-Nodes (3): Checks, failed, passed
-
-### Community 871 - "Steem SSE, second témoin"
-Cohesion: 0.50
-Nodes (4): Corrigé dans NeoST, Steem SSE, second témoin, À instruire, Écarté
-
-### Community 875 - "Pour le TT et le Falcon, le débit mémoire est le seul juge du fer"
-Cohesion: 0.50
-Nodes (4): CENTEK, GemBench et les notes de crossbar.c, CoreMark de Christian Zietz, le plus facile à lancer, NemBench 2.1, le plus riche, Pour le TT et le Falcon, le débit mémoire est le seul juge du fer
+### Community 867 - "libretro_frontend.py"
+Cohesion: 0.14
+Nodes (6): DiskControlExt, MidiInterface, read_controller_info(), read_option_defs(), Timing, Variable
 
 ### Community 876 - "retro_savestate_lifetime"
 Cohesion: 0.50
 Nodes (3): retro_savestate_lifetime, release, version
 
-### Community 877 - "case_mouse_source_tuning"
-Cohesion: 0.67
-Nodes (3): case_mouse_source_tuning(), cursor(), move()
-
-### Community 879 - "LLE ou HLE : à quel niveau NeoST émule chaque partie"
-Cohesion: 0.67
-Nodes (3): Classer une partie, L'échelle, LLE ou HLE : à quel niveau NeoST émule chaque partie
-
-### Community 880 - "PrecSave"
-Cohesion: 0.67
-Nodes (3): PrecSave, mode, prec
-
-### Community 881 - "Output"
-Cohesion: 0.50
-Nodes (4): Output, Headphone, Monitor, Speaker
-
-### Community 883 - "FillStyle"
-Cohesion: 0.50
-Nodes (3): FillStyle, name, pattern
-
-### Community 886 - "retro_rumble_effect"
-Cohesion: 0.50
-Nodes (4): retro_rumble_effect, RETRO_RUMBLE_DUMMY, RETRO_RUMBLE_STRONG, RETRO_RUMBLE_WEAK
-
-### Community 889 - "retro_vfs_authorized_location"
-Cohesion: 0.50
-Nodes (4): retro_vfs_authorized_location, flags, label, path
-
-### Community 890 - "HardDiskSlots"
-Cohesion: 0.50
-Nodes (4): HardDiskSlots, acsi, ide, scsi
-
-### Community 891 - "Picture"
-Cohesion: 0.50
-Nodes (3): Picture, bitmap, palette
-
 ### Community 892 - "Checks"
 Cohesion: 0.50
 Nodes (3): Checks, count, failures
 
-### Community 893 - "Checks"
-Cohesion: 0.50
-Nodes (3): Checks, count, failures
-
-### Community 894 - "Checks"
-Cohesion: 0.50
-Nodes (3): Checks, count, failed
-
-### Community 895 - "Checks"
-Cohesion: 0.50
-Nodes (3): Checks, count, failures
-
-### Community 896 - "Checks"
-Cohesion: 0.50
-Nodes (3): Checks, count, failures
+### Community 893 - "fdc_written_marks_logic.cpp"
+Cohesion: 0.29
+Nodes (7): Checks, count, failures, crc16(), field(), main(), testFdcWrittenMarks()
 
 ### Community 897 - "Checks"
 Cohesion: 0.50
 Nodes (3): Checks, count, failures
-
-### Community 898 - "WatchSpan"
-Cohesion: 0.67
-Nodes (3): WatchSpan, hi, lo
 
 ### Community 900 - "Point"
 Cohesion: 0.67
 Nodes (3): Point, x, y
 
 ## Knowledge Gaps
-- **8241 isolated node(s):** `NumStats`, `Union2`, `Union4`, `Suffix`, `capacity` (+8236 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 13276 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **8304 isolated node(s):** `NumStats`, `Union2`, `Union4`, `Suffix`, `capacity` (+8299 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 13246 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **83 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `App` connect `App` to `runDueFrames`, `Slirp : le « dernier pas » est clos — 5/5, le coupable était Little Snitch (2026-08-27)`, `UserLayouts.cpp`, `Machine`, `Config`, `MidiAcia`, `Frame`, `VideoWriteLog`, `DebuggerUi`, `GmSynth`, `CrtEffectStack`, `MidiOutHost`, `CompDiskCatalog`, `testTouchHold`, `main`, `PortDevices`, `WorkstationRun`, `MidiInDev`, `appInit`, `NatBackend`, `.startWorkstationProfile`, `main_android.cpp`, `HeatKeyOwner`, `MidiInHost`, `drawDesktopChrome`, `HeatMapWindow.cpp`, `CartridgeKey`, `WorkstationSession.cpp`, `Acsi`, `MachineType`, `DesktopPointer`, `MemEditUi`, `string`, `run`, `CrtParams`?**
-  _High betweenness centrality (0.057) - this node is a cross-community bridge._
-- **Are the 21 inferred relationships involving `App` (e.g. with `appInit()` and `appLoop()`) actually correct?**
-  _`App` has 21 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `Dsp56001::Core` connect `Dsp56001::Core` to `Dsp56001Ops.cpp`, `u32`, `Dsp56001Sci.cpp`, `Dsp56001::Core::dsp_update_rn_bitreverse`, `SpinKey`, `Ssi`, `Dsp56001.cpp`, `Dsp56001::Core::write_memory`, `runSeed`, `cstdio`, `State`, `.read_memory`?**
+  _High betweenness centrality (0.065) - this node is a cross-community bridge._
+- **Are the 22 inferred relationships involving `App` (e.g. with `appInit()` and `appLoop()`) actually correct?**
+  _`App` has 22 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `NumStats`, `Union2`, `Union4` to the rest of the system?**
-  _8241 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _8304 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Instr` be split into smaller, more focused modules?**
   _Cohesion score 0.006734006734006734 - nodes in this community are weakly interconnected._
-- **Why does `Dsp56001::Core` connect `Dsp56001::Core` to `Dsp56001Ops.cpp`, `u32`, `Dsp56001Sci.cpp`, `Dsp56001::Core::dsp_update_rn_bitreverse`, `SpinKey`, `Ssi`, `Dsp56001.cpp`, `Dsp56001::Core::write_memory`, `runSeed`, `Dsp56001Core.hpp`, `State`, `.read_memory`?**
-  _High betweenness centrality (0.050) - this node is a cross-community bridge._
+- **Why does `App` connect `App` to `VideoRecorder`, `Slirp : le « dernier pas » est clos — 5/5, le coupable était Little Snitch (2026-08-27)`, `UserLayouts.cpp`, `Config`, `MidiAcia`, `Frame`, `PixelMap`, `DebuggerUi`, `Mt32Synth`, `CrtEffectStack`, `MidiOutHost`, `CompDiskCatalog`, `testTouchHold`, `main`, `PortDevices`, `WorkstationRun`, `La carte, point par point`, `MidiInDev`, `FalconIde`, `NatBackend`, `.startWorkstationProfile`, `main_android.cpp`, `HeatKeyOwner`, `HeatMapHarness.cpp`, `MidiInHost`, `DongleTable.cpp`, `testAcsiPartitions`, `WorkstationSession.cpp`, `appInit`, `DesktopPointer`, `MemEditUi`, `string`?**
+  _High betweenness centrality (0.058) - this node is a cross-community bridge._
 - **Should `App` be split into smaller, more focused modules?**
   _Cohesion score 0.006172839506172839 - nodes in this community are weakly interconnected._
-- **Why does `Op` connect `u32` to `.move`, `Disasm`, `NfHostFs.cpp`, `Dsp56001::Core`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
+- **Why does `Changelog — NeoST` connect `Changelog — NeoST` to `Cas tranchés — diagnostics de terrain`, `Shifter`, `Mfp`, `Slirp : le « dernier pas » est clos — 5/5, le coupable était Little Snitch (2026-08-27)`, `0.5.1 — Windows, et le vrai paquet Pi 400 (2026-08-10)`, `Fdc`, `Bus`, `VideoGlue`, `src_io_softfloatfpsp`, `Chantier CLOSURE (Sync) — état de l'enquête`, `cstdio`, `AppConfig.cpp`, `MidiAcia`, `MoiraDataflow_cpp.h`, `Cpu68k`, `Scu`, `Frame`, `presentFrame`, `run_etalons.py`, `Scheduler`, `MouseMode`, `.saver`, `.serializeState`, `YM2149`, `willInterrupt`, `Mt32Synth`, `Touch`, `testTouchHold`, `.machineType`, `.liveNow`, `MidiOutHost`, `main`, `Frontend & outillage`, `Fdc.cpp`, `PortDevices`, `parseTtRamMiB`, `La carte, point par point`, `crossbar_logic.cpp`, `Random`, `.read8`, `EmuFiber`, `testPacing`, `CpuState`, `StxImage`, `main_web.cpp`, `Machine::wireCrossbar`, `NatBackend`, `Blitter`, `Socket.cpp`, `neost_mcp.py`, `HostPath.cpp`, `neost_libretro.cpp`, `Parser`, `TosInfo`, `A11 — l'oracle Hatari entre en CI, et sa première exécution trouve deux références non re-dérivables (2026-09-01)`, `Audio`, `mixEmulatedFrame`, `testAcsiPartitions`, `.stepBack`, `BitmapView.cpp`, `.reset`, `appInit`, `CLAUDE.md`, `CartridgeKey`, `Acsi`, `Évaluation d'architecture — regard extérieur après une journée dans le code (2026-08-28)`, `MoiraExec_cpp.h`, `GemdosHd.cpp`, `FatImage`, `VideoCounter`, `Horodatage MFP clarifié, sondes vidéo/FDC/blitter ajoutées (2026-10-19)`, `Le halt du 68000 s'annonce (double faute de bus/adresse) (2026-08-25)`?**
+  _High betweenness centrality (0.032) - this node is a cross-community bridge._

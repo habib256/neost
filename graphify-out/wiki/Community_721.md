@@ -1,28 +1,26 @@
 # Community 721
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **sortie.sh script** (3 connections) — `neostmegademo/sortie.sh`
-- **verify.sh script** (3 connections) — `neostmegademo/verify.sh`
-- **sortie.sh** (2 connections) — `neostmegademo/sortie.sh`
-- **run()** (2 connections) — `neostmegademo/sortie.sh`
-- **verify.sh** (1 connections) — `neostmegademo/verify.sh`
+- **retro_vr_eye** (4 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_EYE_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_EYE_LEFT** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_EYE_RIGHT** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 193](Community_193.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `neostmegademo/sortie.sh`
-- `neostmegademo/verify.sh`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

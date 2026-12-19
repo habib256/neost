@@ -1,10 +1,10 @@
 # Community 22
 
-> 42 nodes
+> 43 nodes
 
 ## Key Concepts
 
-- **UsbDevice** (60 connections) — `src/io/UsbDevice.hpp`
+- **UsbDevice** (67 connections) — `src/io/UsbDevice.hpp`
 - **.image()** (2 connections) — `src/io/UsbDevice.hpp`
 - **string** (2 connections)
 - **.reset()** (1 connections) — `src/io/UsbDevice.hpp`
@@ -29,15 +29,16 @@
 - **idle_** (1 connections) — `src/io/UsbDevice.hpp`
 - **idleElapsed_** (1 connections) — `src/io/UsbDevice.hpp`
 - **keys_** (1 connections) — `src/io/UsbDevice.hpp`
-- *... and 17 more nodes in this community*
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
 - [Community 288](Community_288.md) (12 shared connections)
+- [Community 147](Community_147.md) (6 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 - [Community 414](Community_414.md) (1 shared connections)
 - [Community 758](Community_758.md) (1 shared connections)
 - [Community 45](Community_45.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
 - [Community 843](Community_843.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
@@ -48,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 61 (100%)
+- EXTRACTED: 68 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **fuzz_state.cpp** (27 connections) — `tests/fuzz_state.cpp`
+- **fuzz_state.cpp** (28 connections) — `tests/fuzz_state.cpp`
 - **fuzzMedia()** (15 connections) — `tests/fuzz_state.cpp`
 - **fuzzBody()** (10 connections) — `tests/fuzz_state.cpp`
 - **Rng** (7 connections) — `tests/fuzz_state.cpp`
@@ -33,11 +33,11 @@
 
 ## Relationships
 
-- [Community 405](Community_405.md) (7 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
+- [Community 770](Community_770.md) (6 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
 - [Community 359](Community_359.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
@@ -46,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 74 (97%)
+- EXTRACTED: 75 (97%)
 - INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 

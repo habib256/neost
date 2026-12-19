@@ -1,10 +1,9 @@
 # Community 52
 
-> 58 nodes
+> 43 nodes
 
 ## Key Concepts
 
-- **write_prg()** (96 connections) — `tools/run_libretro.py`
 - **write_hard_disk()** (20 connections) — `tools/run_libretro.py`
 - **hd_writer_prg()** (12 connections) — `tools/run_libretro.py`
 - **emutos512_core()** (11 connections) — `tools/run_libretro.py`
@@ -20,31 +19,27 @@
 - **case_scsi_targets()** (6 connections) — `tools/run_libretro.py`
 - **case_unicode_hard_disk()** (6 connections) — `tools/run_libretro.py`
 - **case_zip_hard_disk_state()** (6 connections) — `tools/run_libretro.py`
-- **bconout_midi()** (5 connections) — `tools/run_libretro.py`
 - **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_hidden()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_loopback()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_out()** (5 connections) — `tools/run_libretro.py`
-- **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
-- **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_av_query_after_frequency_change()** (4 connections) — `tools/run_libretro.py`
+- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
 - **drvmap()** (4 connections) — `tools/run_libretro.py`
-- *... and 33 more nodes in this community*
+- **case_tt_ram_option()** (3 connections) — `tools/run_libretro.py`
+- **swap_pairs()** (2 connections) — `tools/run_libretro.py`
+- **copy_of()** (1 connections) — `tools/run_libretro.py`
+- **disk_copy()** (1 connections) — `tools/run_libretro.py`
+- **install()** (1 connections) — `tools/run_libretro.py`
+- **play()** (1 connections) — `tools/run_libretro.py`
+- **disk_copy()** (1 connections) — `tools/run_libretro.py`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (59 shared connections)
-- [Community 19](Community_19.md) (15 shared connections)
-- [Community 9](Community_9.md) (15 shared connections)
-- [Community 65](Community_65.md) (6 shared connections)
-- [Community 154](Community_154.md) (6 shared connections)
-- [Community 3](Community_3.md) (5 shared connections)
-- [Community 394](Community_394.md) (4 shared connections)
-- [Community 350](Community_350.md) (4 shared connections)
-- [Community 120](Community_120.md) (3 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
-- [Community 104](Community_104.md) (2 shared connections)
-- [Community 204](Community_204.md) (2 shared connections)
+- [Community 646](Community_646.md) (31 shared connections)
+- [Community 9](Community_9.md) (14 shared connections)
+- [Community 19](Community_19.md) (5 shared connections)
+- [Community 394](Community_394.md) (3 shared connections)
+- [Community 104](Community_104.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 215 (100%)
+- EXTRACTED: 111 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

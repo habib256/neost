@@ -1,51 +1,69 @@
 # Community 714
 
-> 15 nodes
+> 53 nodes
 
 ## Key Concepts
 
-- **.videl()** (28 connections) — `src/core/Bus.hpp`
+- **Machine.cpp** (125 connections) — `src/core/Machine.cpp`
+- **.videl()** (29 connections) — `src/core/Bus.hpp`
+- **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
+- **.scheduleFrameEvents()** (19 connections) — `src/core/Machine.hpp`
+- **loadAdoptingWakeState()** (14 connections) — `src/gui/AppLoop.cpp`
 - **.presentVidelFrame()** (13 connections) — `src/core/Shifter.hpp`
+- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
+- **.serializeVidelFrame()** (12 connections) — `src/core/Shifter.hpp`
+- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
+- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
+- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
 - **Shifter::videlFrameShown()** (10 connections) — `src/core/Shifter.cpp`
+- **.lineStartAt_()** (9 connections) — `src/core/Machine.hpp`
 - **pixelUnits()** (9 connections) — `src/core/Shifter.cpp`
-- **Shifter::finishVidelFrame()** (6 connections) — `src/core/Shifter.cpp`
-- **VidelPixelUnits** (4 connections) — `src/core/Shifter.cpp`
-- **.pictureHeight()** (4 connections) — `src/core/Videl.hpp`
-- **.rdVidel()** (3 connections) — `src/core/Bus.hpp`
-- **.hasPicture()** (3 connections) — `src/core/Videl.hpp`
-- **.falconMonitorType()** (2 connections) — `src/core/Bus.hpp`
-- **.framePixelCycles()** (2 connections) — `src/core/Videl.hpp`
-- **Videl** (2 connections)
-- **Videl** (1 connections)
-- **x** (1 connections) — `src/core/Shifter.cpp`
-- **y** (1 connections) — `src/core/Shifter.cpp`
+- **.loadStateFile()** (8 connections) — `src/core/Machine.hpp`
+- **.readStateFile()** (8 connections) — `src/core/Machine.hpp`
+- **Machine::beginFrame_()** (8 connections) — `src/core/Machine.cpp`
+- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
+- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlGrid()** (8 connections) — `src/core/Shifter.hpp`
+- **.setTtRingIndicator()** (7 connections) — `src/core/Machine.hpp`
+- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
+- **kHblOff()** (7 connections) — `src/core/Machine.cpp`
+- **.desktopLineABase_()** (6 connections) — `src/core/Machine.hpp`
+- **.timerBStartOfLine()** (6 connections) — `src/io/Mfp.hpp`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
+- [Community 10](Community_10.md) (54 shared connections)
+- [Community 5](Community_5.md) (27 shared connections)
+- [Community 303](Community_303.md) (25 shared connections)
+- [Community 292](Community_292.md) (21 shared connections)
+- [Community 248](Community_248.md) (18 shared connections)
+- [Community 359](Community_359.md) (11 shared connections)
 - [Community 170](Community_170.md) (11 shared connections)
-- [Community 5](Community_5.md) (6 shared connections)
-- [Community 319](Community_319.md) (5 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 82](Community_82.md) (5 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 182](Community_182.md) (4 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 212](Community_212.md) (2 shared connections)
-- [Community 140](Community_140.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 46](Community_46.md) (9 shared connections)
+- [Community 182](Community_182.md) (9 shared connections)
+- [Community 27](Community_27.md) (8 shared connections)
+- [Community 592](Community_592.md) (7 shared connections)
+- [Community 541](Community_541.md) (7 shared connections)
 
 ## Source Files
 
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 - `src/core/Bus.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
 - `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
 - `src/core/Videl.hpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (38%)
-- INFERRED: 44 (62%)
+- EXTRACTED: 238 (60%)
+- INFERRED: 156 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

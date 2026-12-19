@@ -1,12 +1,15 @@
 # Community 332
 
-> 22 nodes
+> 37 nodes
 
 ## Key Concepts
 
 - **Parser** (14 connections) — `src/core/DebugExpr.cpp`
 - **Context** (9 connections) — `src/core/DebugExpr.hpp`
+- **LineRow** (8 connections) — `src/core/ElfDebug.hpp`
+- **Info** (8 connections) — `src/core/ElfDebug.hpp`
 - **.atom()** (8 connections) — `src/core/DebugExpr.cpp`
+- **Symbol** (5 connections) — `src/core/ElfDebug.hpp`
 - **.fail()** (5 connections) — `src/core/DebugExpr.cpp`
 - **.term()** (5 connections) — `src/core/DebugExpr.cpp`
 - **DebugExpr.cpp** (5 connections) — `src/core/DebugExpr.cpp`
@@ -18,28 +21,31 @@
 - **eval()** (3 connections) — `src/core/DebugExpr.cpp`
 - **registerIndex()** (3 connections) — `src/core/DebugExpr.cpp`
 - **.wordChar()** (2 connections) — `src/core/DebugExpr.cpp`
+- **string** (2 connections)
 - **size_t** (1 connections)
 - **function** (1 connections)
+- **vector** (1 connections)
 - **decimal** (1 connections) — `src/core/DebugExpr.hpp`
 - **readLong** (1 connections) — `src/core/DebugExpr.hpp`
 - **reg** (1 connections) — `src/core/DebugExpr.hpp`
 - **symbol** (1 connections) — `src/core/DebugExpr.hpp`
-- **err** (1 connections) — `src/core/DebugExpr.cpp`
-- **i** (1 connections) — `src/core/DebugExpr.cpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/DebugExpr.cpp`
 - `src/core/DebugExpr.hpp`
+- `src/core/ElfDebug.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (100%)
+- EXTRACTED: 61 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

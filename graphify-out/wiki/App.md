@@ -1,6 +1,6 @@
 # App
 
-> God node · 423 connections · `src/gui/App.hpp`
+> God node · 424 connections · `src/gui/App.hpp`
 
 **Community:** [Community 1](Community_1.md)
 
@@ -9,8 +9,8 @@
 ### contains
 - App.cpp `EXTRACTED`
 - App.hpp `EXTRACTED`
-- DebuggerUi `EXTRACTED`
 - WorkstationRun `EXTRACTED`
+- DebuggerUi `EXTRACTED`
 - ExtraView `EXTRACTED`
 - MemEditUi `EXTRACTED`
 - WorkstationInstallJob `EXTRACTED`
@@ -84,7 +84,7 @@
 - autoDongleSync() `EXTRACTED`
 - Store `EXTRACTED`
 - Snapshot `EXTRACTED`
-- *…and 56 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 57 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

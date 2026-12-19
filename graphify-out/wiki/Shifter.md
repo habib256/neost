@@ -1,6 +1,6 @@
 # Shifter
 
-> God node · 333 connections · `src/core/Shifter.hpp`
+> God node · 334 connections · `src/core/Shifter.hpp`
 
 **Community:** [Community 5](Community_5.md)
 
@@ -82,7 +82,7 @@
 - beginDraw() `INFERRED`
 - Machine::finalizeFrame_() `INFERRED`
 - loadAdoptingWakeState() `INFERRED`
-- *…and 17 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 18 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

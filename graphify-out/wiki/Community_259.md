@@ -1,6 +1,6 @@
 # Community 259
 
-> 22 nodes
+> 25 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **.isMcuRom()** (7 connections) — `src/io/Ikbd.hpp`
 - **Ce qui se bascule** (5 connections) — `docs/LLE_HLE.md`
 - **.onActivityResult()** (4 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
+- **LLE ou HLE : à quel niveau NeoST émule chaque partie** (4 connections) — `docs/LLE_HLE.md`
 - **.serializeMcu()** (3 connections) — `src/io/Ikbd.hpp`
 - **.copyKeyboardRom()** (3 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
 - **La ROM système** (3 connections) — `packaging/android/README.md`
@@ -19,6 +20,8 @@
 - **org.libsdl.app.SDLActivity** (2 connections)
 - **Override** (2 connections)
 - **.pickKeyboardRom()** (1 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
+- **Classer une partie** (1 connections) — `docs/LLE_HLE.md`
+- **L'échelle** (1 connections) — `docs/LLE_HLE.md`
 - **Réglages du TT030 et du Falcon030** (1 connections) — `packaging/android/README.md`
 - **activitynotfoundexception** (1 connections)
 - **file** (1 connections)
@@ -29,14 +32,13 @@
 
 ## Relationships
 
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 205](Community_205.md) (1 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
 - [Community 68](Community_68.md) (1 shared connections)
 - [Community 434](Community_434.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 879](Community_879.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 - [Community 355](Community_355.md) (1 shared connections)
 
 ## Source Files
@@ -48,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (76%)
-- INFERRED: 9 (24%)
+- EXTRACTED: 31 (78%)
+- INFERRED: 9 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

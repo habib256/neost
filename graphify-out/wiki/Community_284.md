@@ -1,60 +1,59 @@
 # Community 284
 
-> 30 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **StxImage.cpp** (58 connections) — `src/io/StxImage.cpp`
-- **.parse()** (12 connections) — `src/io/StxImage.hpp`
-- **vector** (12 connections)
-- **.replaceSttTrack()** (10 connections) — `src/io/StxImage.hpp`
-- **.writeSttSector()** (10 connections) — `src/io/StxImage.hpp`
-- **.hasSttSignature()** (8 connections) — `src/io/StxImage.hpp`
-- **SttField** (7 connections) — `src/io/StxImage.cpp`
-- **.writeSttTrack()** (7 connections) — `src/io/StxImage.hpp`
-- **.isStt()** (6 connections) — `src/io/StxImage.hpp`
-- **rd16le()** (6 connections) — `src/io/StxImage.cpp`
-- **sttRecord()** (6 connections) — `src/io/StxImage.cpp`
-- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
-- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
-- **StxImage::parseStt()** (5 connections) — `src/io/StxImage.cpp`
-- **crc16()** (5 connections) — `src/io/StxImage.cpp`
-- **sttDataField()** (5 connections) — `src/io/StxImage.cpp`
-- **sttTrackFromTable()** (5 connections) — `src/io/StxImage.cpp`
-- **data** (5 connections) — `src/io/StxImage.cpp`
-- **StxImage::sides()** (4 connections) — `src/io/StxImage.cpp`
-- **StxImage::tracksPerSide()** (4 connections) — `src/io/StxImage.cpp`
-- **put16le()** (4 connections) — `src/io/StxImage.cpp`
-- **rd32le()** (4 connections) — `src/io/StxImage.cpp`
-- **sttMatches()** (4 connections) — `src/io/StxImage.cpp`
-- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
-- **put32le()** (3 connections) — `src/io/StxImage.cpp`
-- *... and 5 more nodes in this community*
+- **demo_corpus.py** (22 connections) — `tools/demo_corpus.py`
+- **workstation_media.py** (12 connections) — `tools/workstation_media.py`
+- **extract()** (8 connections) — `tools/demo_corpus.py`
+- **fetch()** (7 connections) — `tools/demo_corpus.py`
+- **acquire_one()** (6 connections) — `tools/workstation_media.py`
+- **acquire()** (6 connections) — `tools/workstation_media.py`
+- **download()** (6 connections) — `tools/workstation_media.py`
+- **validate()** (6 connections) — `tools/workstation_media.py`
+- **urllib_request** (6 connections)
+- **download()** (5 connections) — `tools/demo_corpus.py`
+- **Archive** (4 connections) — `tools/workstation_media.py`
+- **fat12_root_files()** (4 connections) — `tools/demo_corpus.py`
+- **msa_to_st()** (4 connections) — `tools/demo_corpus.py`
+- **Path** (4 connections)
+- **digest()** (3 connections) — `tools/demo_corpus.py`
+- **dataclasses** (2 connections)
+- **http_client** (2 connections)
+- **Écrit l'archive après vérification : un fichier présent sous `path` est…** (1 connections) — `tools/demo_corpus.py`
+- **Corpus des démos Falcon, TT et STE : téléchargement, vérification, extraction.…** (1 connections) — `tools/demo_corpus.py`
+- **Décode une image MSA : en-tête de cinq mots, puis par piste une longueur et des…** (1 connections) — `tools/demo_corpus.py`
+- **Fichiers de la racine d'une disquette FAT12 : {nom: octets}.** (1 connections) — `tools/demo_corpus.py`
+- **Extrait dans `dest`. `cmake -E tar` rend lisibles les archives faites sur…** (1 connections) — `tools/demo_corpus.py`
+- **Complète le corpus ; `names` limite aux archives nommées. Rend le nombre…** (1 connections) — `tools/demo_corpus.py`
+- **Acquisition locale des archives binaires utilisées par le poste de travail.** (1 connections) — `tools/workstation_media.py`
+- **Renvoie les deux archives épinglées après validation de leurs empreintes.** (1 connections) — `tools/workstation_media.py`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 579](Community_579.md) (22 shared connections)
-- [Community 67](Community_67.md) (10 shared connections)
-- [Community 684](Community_684.md) (7 shared connections)
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
-- [Community 782](Community_782.md) (1 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
-- [Community 770](Community_770.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 3](Community_3.md) (9 shared connections)
+- [Community 233](Community_233.md) (6 shared connections)
+- [Community 65](Community_65.md) (4 shared connections)
+- [Community 696](Community_696.md) (3 shared connections)
+- [Community 195](Community_195.md) (3 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 181](Community_181.md) (1 shared connections)
+- [Community 354](Community_354.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 212](Community_212.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `tools/demo_corpus.py`
+- `tools/workstation_media.py`
 
 ## Audit Trail
 
-- EXTRACTED: 117 (87%)
-- INFERRED: 17 (13%)
+- EXTRACTED: 75 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
