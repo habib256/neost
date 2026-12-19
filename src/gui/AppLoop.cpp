@@ -69,6 +69,7 @@
 #include "gui/DebugWindows.hpp"   // hexa, CPU, joystick, débogueur
 #include "gui/NetDiskNotice.hpp"
 #include "gui/TosInstall.hpp"
+#include "gui/OpenDocuments.hpp"
 #include "gui/PaintEditor.hpp"
 #include "gui/PaintFiles.hpp"
 #include "gui/DockLayout.hpp"     // ancrage + taille de la fenêtre hôte
@@ -404,7 +405,7 @@ static void feedJoysticks(App& A) {
         for (int jid = GLFW_JOYSTICK_1; jid <= GLFW_JOYSTICK_LAST; ++jid) {
             GLFWgamepadstate gs;
             if (glfwJoystickPresent(jid) && glfwGetGamepadState(jid, &gs)) {
-                machine.bus.setStePadAnalog(0, gs.axes[GLFW_GAMEPAD_AXIS_LEFT_X],
+                machine.setStePadAnalog(0, gs.axes[GLFW_GAMEPAD_AXIS_LEFT_X],
                                                  gs.axes[GLFW_GAMEPAD_AXIS_LEFT_Y]);
                 break;
             }
@@ -434,6 +435,8 @@ static void finishInputs(App& A) {
         }
     }
 }
+
+template <class F> static bool keepingHeldInput(Machine& machine, F&& load);   // plus bas
 
 // Trames émulées dues (rattrapage temps réel), ou pas-à-pas du débogueur.
 static void runDueFrames(App& A) {
@@ -480,7 +483,8 @@ static void runDueFrames(App& A) {
     }
     // Step Back : ancrages débogueur ouvert seulement (un état par sortie de pause).
     const bool stepBackOn = A.showDbg && !A.kiosk;
-    if (!stepBackOn && A.stepBack.depth()) A.stepBack.clear();
+    // Débogueur fermé : ni ancrage, ni relevé des entrées, ni journal des disques durs.
+    if (!stepBackOn && (A.stepBack.depth() || machine.diskUndo())) A.stepBack.detach(machine);
     const bool stepOut = std::exchange(A.dbgStepOut, false);
     const bool stepOver = std::exchange(A.dbgStepOver, false);
     if (A.dbgPaused && (stepOver || stepOut)) {
@@ -513,7 +517,9 @@ static void runDueFrames(App& A) {
             uint64_t replayed = 0;
             // Comme après un pas : les écritures PSG et DMA horodatées sont jetées (cf. plus bas).
             const auto settle = [](Machine& m) { m.psg.clearEvents(); m.dmasnd.clearEvents(); };
-            if (A.stepBack.stepBack(machine, &why, &replayed, settle)) {
+            // Touches et boutons que l'hôte tient MAINTENANT rendus au point d'arrivée (le passé
+            // tenait peut-être Ctrl et Alt de Ctrl+Alt+P) : relevés là, comme toute entrée.
+            if (keepingHeldInput(machine, [&] { return A.stepBack.stepBack(machine, &why, &replayed, settle); })) {
                 std::fprintf(stderr, "[debugger] step back to pc=$%06X (%llu instructions replayed, %zu pauses left)\n",
                              machine.cpu.pc(), static_cast<unsigned long long>(replayed), A.stepBack.depth());
             } else {
@@ -588,8 +594,7 @@ static void runDueFrames(App& A) {
             // du tour (qui écrase le port 1) et AVANT l'émulation de la trame.
             for (const auto& [jf, jv] : A.joyAt)
                 if (A.emuFrame >= jf) {
-                    machine.ikbd.setJoystick(0, jv);
-                    machine.bus.setStePadInput(0, jv);
+                    machine.setJoysticks(0, jv);   // IKBD et pads du STE, relevé du Step Back
                 }
             // Souris scriptée — port à l'identique du headless (mêmes tokens,
             // même relâche implicite du clic au token suivant).
@@ -774,6 +779,11 @@ bool loadStateAdopting(App& A, const std::string& path) {
 // l'en-tête porte la clé, les ports et le FDC rapide (v60), un état se refuse pour bien
 // des raisons, et l'utilisateur ne pouvait pas savoir laquelle corriger.
 static bool loadQuickState(App& A, const char* okText, int slot = 0) {
+    // Workstation en marche : la question d'abord (arrêt propre, extinction, annulation) ; la
+    // reprise retenue revient ici après l'arrêt ou l'extinction, sans la reposer.
+    if (workstationHold(A, App::WorkstationRun::Then::State,
+                        [&A, text = std::string(okText), slot] { loadQuickState(A, text.c_str(), slot); }))
+        return false;
     Machine& machine = *A.machine;
     const std::string path = stateSlotPath(A, slot);
     // loadStateFile ne touche pas au motif quand le fichier manque ou ne se lit pas :
@@ -791,6 +801,7 @@ static bool loadQuickState(App& A, const char* okText, int slot = 0) {
             return false;
         }
         if (ok)                                    A.stateMsg = okText;
+        if (ok) A.ws.poweredOff = false;          // Workstation éteinte : l'état repris tourne
         else if (!machine.lastStateError().empty()) A.stateMsg = "State refused: " + machine.lastStateError();
         else                                       A.stateMsg = "State file unreadable";
     }
@@ -984,6 +995,9 @@ static void prepareConfigUi(App& A, Frame& F) {
     // ouvertures de la fenêtre.
     static ConfigUi cfgUi;
     cfgUi.disksDir = disksDir; cfgUi.cartsDir = cartsDir; cfgUi.romsDir = romsDir;
+    // roms/ de l'utilisateur (« Install a TOS ») : chemin seulement, rien n'est créé ici.
+    static const std::string userRoms = userRomsDirPath(A);
+    cfgUi.userRomsDir = userRoms;
     cfgUi.compDisks = &A.compDisks;
     cfgUi.hdDir    = hdDir;    cfgUi.gemdosDir = gemdosDir;
     // Résolu à la PREMIÈRE trame, donc après le saveConfig de démarrage : c'est lui
@@ -2162,6 +2176,18 @@ static void consumeApplyRequests(App& A, Frame& F) {
     const std::string& romsDir = A.romsDir;
     bool& reqRebuild = F.reqRebuild;
     ConfigUi& cfgUi = *F.cfgUi;
+    // Workstation en marche : réglages et TOS passent par la question (arrêt propre,
+    // extinction, annulation) ; la demande retenue revient après l'arrêt, sans la reposer.
+    // Un TOS déposé sur la fenêtre arrive ici par « Install a TOS » (reqApply).
+    if (cfgUi.reqWorkstation
+        && workstationHold(A, App::WorkstationRun::Then::Apply, [&cfgUi] { cfgUi.reqWorkstation = true; }))
+        cfgUi.reqWorkstation = false;
+    if (cfgUi.reqApply) {
+        const bool otherRom = !sameRom(cfgUi.pendRom, cfg.rom, exeDir);
+        if (workstationHold(A, otherRom ? App::WorkstationRun::Then::Rom : App::WorkstationRun::Then::Apply,
+                            [&cfgUi] { cfgUi.reqApply = true; }))
+            cfgUi.reqApply = false;
+    }
     if (cfgUi.reqWorkstation) {
         cfgUi.reqWorkstation = false;
         auto next = cfgUi.pendWorkstation;
@@ -2202,7 +2228,7 @@ static void consumeApplyRequests(App& A, Frame& F) {
     if (cfgUi.reqApply) {
         cfgUi.reqApply = false;
         std::string rom = cfgUi.pendRom;
-        const std::string autoRom = pickTosForMachine(cfgUi.pendMachine, rom, exeDir, romsDir);
+        const std::string autoRom = pickTosForMachine(cfgUi.pendMachine, rom, exeDir, romsDir, cfgUi.userRomsDir);
         if (!autoRom.empty()) rom = autoRom;
         // ROM vérifiée AVANT de toucher à cfg : un préréglage dont aucun candidat n'est
         // installé (pickPresetRom rend alors le premier) ou une ROM retirée depuis la
@@ -3227,6 +3253,17 @@ static bool sameHostFile(const std::string& a, const std::string& b) {
 // Sélecteur de fichiers du système. Le fichier choisi suit le chemin d'un dépôt ; « démarrer » ajoute le redémarrage
 // de la bibliothèque, et passe par son avis de compatibilité s'il y en a un.
 static void handleOpenFile(App& A, Frame& F) {
+    // Fichiers ouverts par le système (Finder, « Ouvrir avec », Dock) : comme « Open a file... »
+    // en mode « démarrer » — disquette ou archive démarrée, le reste suit le dépôt sur la fenêtre.
+    for (std::string& path : takeOpenedDocuments()) {
+        if (A.kiosk) continue;
+        std::error_code ec;
+        if (!fs::is_directory(path, ec)
+            && (neost::romprobe::isFloppyImageName(path) || neost::archive::isArchiveName(path)))
+            F.cfgUi->reqStartFloppy = path;
+        else
+            A.dropped.push_back(std::move(path));
+    }
     const int mode = std::exchange(A.openFileReq, 0);
     if (!mode || A.kiosk) return;
     if (A.mouseCaptured) { A.mouseCaptureToggleReq = true; A.openFileReq = mode; return; }   // il faut la souris
@@ -3963,10 +4000,12 @@ static void applyRequests(App& A, Frame& F) {
             const neost::MachinePreset& p = all[F.reqMachinePreset];
             std::string rom = F.presetRom;
             if (rom.empty() || !romLoadable(rom, p.machine))
-                rom = pickRomForPreset(F.cfgUi ? F.cfgUi->romsDir : std::string("roms"), resolveData(cfg.rom, exeDir), p);
+                rom = pickRomForPreset(F.cfgUi ? F.cfgUi->romsDir : std::string("roms"), resolveData(cfg.rom, exeDir), p,
+                                       F.cfgUi ? F.cfgUi->userRomsDir : std::string());
             if (rom.empty()) {
-                A.stateMsg = std::string("No TOS for the ") + p.label + " in roms/"
+                A.stateMsg = std::string("No TOS for the ") + p.label + " in roms/ or your roms folder"
                            + (p.emuTosOnly ? " (needs EmuTOS 512 KB)" : "");
+                std::fprintf(stderr, "[main] model %s: no TOS in roms/ nor in the user roms folder\n", p.id);
                 A.stateMsgFrames = 300;
             } else if (const bool fromWorkstation = bool(A.workstationLock); A.leaveWorkstationPreset()) {
                 if (fromWorkstation) F.reqPeripherals = true;
@@ -4210,7 +4249,22 @@ void appLoop(App& A) {
 
         handleNextDisk(A, F);
         offerKeyboardJoystick(A);
-        A.hadFocus = hostWindowFocused(window);
+        // Plein écran du bureau : la fenêtre couvre l'écran au-dessus des autres
+        // (GLFW_AUTO_ICONIFY coupé), même quand une autre application, ou une autre
+        // instance de NeoST, a pris le clavier. Alt+Entrée partait alors à celle-là, et
+        // celle qu'on voyait ne sortait plus du plein écran. Perdre le focus la rend à
+        // sa fenêtre : ce qu'on voit est toujours ce qui reçoit les touches.
+        {
+            const bool focused = hostWindowFocused(window);
+            if (focused != A.hadFocus && neost::log::verbose())
+                std::fprintf(stderr, "[display] keyboard focus %s%s\n", focused ? "gained" : "lost",
+                             A.fullscreen ? " (full screen)" : "");
+            if (A.fullscreen && !A.kiosk && A.hadFocus && !focused) {
+                A.fullscreenToggleReq = true;
+                std::fprintf(stderr, "[display] full screen left: another window took the keyboard\n");
+            }
+            A.hadFocus = focused;
+        }
         handleOpenFile(A, F);
         if (!A.kiosk) {
             const std::string boot = pollPaintFile(A);

@@ -726,16 +726,26 @@ Journal verbeux : `[debugger] wrote N byte(s) at $…`, `write refused: …`, `s
   (`saveState`) à chaque sortie de pause, débogueur ouvert ; rejeu par `stepInstruction`
   jusqu'à la position présente (horloge du bus, PC), contrôle de l'état du CPU et de la RAM,
   puis K-1 pas. La synthèse du son n'est pas comparée : sur le bureau elle suit l'anneau de
-  l'hôte. Refus, présent rendu, si une entrée de l'hôte a agi — y compris Ctrl et Alt de
-  Ctrl+Alt+P, qui vont à l'Atari : reprendre et arrêter par les boutons pour revenir à travers
-  une course. `[debugger] step back to pc=$… (N instructions replayed, …)`.
+  l'hôte. Entrées de l'hôte (`Machine::keyEvent`, `mouseEvent`, `setJoysticks`, `setStePads`,
+  `setStePadAnalog`, `setParallelJoysticks`) relevées par `Machine::setInputTap` avec
+  l'horloge du bus, rendues au rejeu par `applyHostInput` (sans le crochet) à la première
+  frontière d'instruction qui l'atteint : un frontend qui en ajoute doit passer par `Machine`,
+  pas par `ikbd`/`bus` directement. Disques durs : `Machine::setDiskUndo`/`diskUndoMark`/
+  `diskRollback`/`diskRestore`/`diskSettle` (images : `io/ImageUndo`, touché avant chaque
+  `fwrite` d'Acsi et d'UsbDevice ; GEMDOS : `hostJournal*`), branchés débogueur ouvert
+  seulement. Refus, présent rendu, si le rejeu diverge (MIDI, réseau, périphérique en temps
+  réel) ou si un journal ne couvre pas le disque. `[debugger] step back to pc=$… (N
+  instructions replayed, …)`.
 - **DWARF** : `--symbols prog.elf` (bureau et headless), outil Symbols ; `fichier:ligne` dans
-  le listing à l'instruction où la ligne commence ; `SymbolTable::lookup` résout
+  le listing à l'instruction où la ligne commence (plusieurs lignes à la même adresse : la
+  dernière, comme addr2line) ; objet relogeable (ET_REL) : sections chargées posées bout à bout
+  (contenu puis NOBITS, alignées), `.rela.debug_line` appliquée (R_68K_32). ELF réels de
+  m68k-elf-gcc et vasm dans `tests/elf` (`build.sh` les refait) ; `SymbolTable::lookup` résout
   `fichier.c:ligne` (nom seul ou fin de chemin ; ligne sans code → la suivante), donc
   `--break`, `--break-sym`, la liste des points d'arrêt et Go to l'acceptent.
 
 Bancs : `testDebuggerTools` (neost-selftest) ; parcours `debugger-edit`, `debugger-assemble`,
-`debugger-views`, `profiler`, `debugger-stepback`, `debugger-dwarf` de
+`debugger-views`, `profiler`, `debugger-stepback`, `debugger-dwarf`, `debugger-dwarf-gcc` de
 `tools/run_gui_windows.py` (`NEOST_GUI_SHOTS=dossier` y garde les captures).
 
 ### Inspecteur du faisceau (`gui/BeamInspector`, `core/BeamInspect`)
@@ -1007,9 +1017,14 @@ au dégel. Ce qui reste ouvert : `TODO.md`, items « Carte de chaleur ».
   change trois fois en 100 trames entre deux adresses est signalée comme double tampon.
 - **TT et Falcon.** Plans 1, 2, 4, 8 (palette `ttBitmapPalette` ou `videlBitmapPalette`, banque
   comprise) et 16 bits RGB565 du Falcon (pas de palette : deux couleurs libres, `trueColors`). Le mode
-  « smear » du TT (bit 15 de `$FF8262`) est rendu dans la vue comme à l'écran ; l'aperçu à l'arrêt
-  s'y abstient. Import et export Degas, NEOchrome et Spectrum : ST et STE seulement (`PaintFiles`,
-  `stPalette`). Parcours `paint-tt-256`, `paint-falcon-256`, `paint-falcon-truecolor` de
+  « smear » du TT (bit 15 de `$FF8262`) est rendu dans la vue comme à l'écran, et l'aperçu à l'arrêt
+  compare et repeint chaque ligne d'un seul tenant, couleur tenue partant de la couleur 0 ([B] Manuel
+  TT030 § V ; [F] remise à zéro au retour horizontal). Import et export Degas et NEOchrome : ST, STE,
+  TT en basse, moyenne et haute ST, Falcon en mode compatible ST (`PaintFiles`, `stFormatRefusal`) ;
+  la palette passe par `Bus::stPaletteWord` / `setStPaletteWord` (registres du Shifter, banque TT
+  convertie, registres ST du VIDEL). Spectrum 512 : ST et STE. Parcours `paint-tt-256`,
+  `paint-falcon-256`, `paint-falcon-truecolor`, `paint-tt-smear`, `paint-falcon-doubled`,
+  `paint-falcon-rgb-80`, `paint-falcon-st-vga`, `paint-tt-export`, `paint-falcon-import` de
   `tools/run_gui_windows.py` : un programme lancé du lecteur GEMDOS (`--auto`) passe l'écran en
   256 couleurs (EsetShift `$0700`, Vsetmode `$13`) ou en vrai-couleur (Vsetmode `$14`).
 - **Palette.** `Shifter::paletteChangedInDisplay` rejoue les écritures palette datées de la

@@ -107,12 +107,15 @@ fi
 install -m 755 "$BUILD_DIR/neost" "$BUILD_DIR/neost-headless" "$APPDIR/usr/bin/"
 packaging/stage_free_data.sh "$APPDIR/usr"
 
+# Exec=neost %f : « Ouvrir avec » passe le fichier en argument positionnel (ROM ou
+# disquette, util/RomProbe classifyPositional). Aucun MimeType : les images Atari n'ont pas
+# de type MIME partagé (shared-mime-info), et une AppImage non intégrée n'en enregistre pas.
 cat > build-appimage/neost.desktop <<'EOF'
 [Desktop Entry]
 Type=Application
 Name=NeoST
 Comment=Émulateur Atari ST pédagogique (cycle-exact, Moira)
-Exec=neost
+Exec=neost %f
 Icon=neost
 Categories=Game;Emulator;
 Terminal=false

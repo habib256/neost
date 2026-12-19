@@ -12,7 +12,7 @@ pas faite.
 | Sujet | Prio | État au 2026-12-15 | Ce qui manque |
 | --- | --- | --- | --- |
 | **Vrai processeur du clavier** (`--ikbd-rom`) | P1 | Trois parcours automatisés au palier `full` | Jouer à la main pour juger la sensation de la souris |
-| **Vrai clavier ailleurs que sur le bureau** | P2 | GUI, headless, page web, libretro et Android (ROM de l'utilisateur, 2026-12-19) | Android : un appareil réel (joué sur l'émulateur seulement), manette et retour arrière en mode réel, l'accord Ctrl+O simultané ([F], `packaging/android/README.md`) ; libretro : un essai dans RetroArch (netplay entre deux postes compris) |
+| **Vrai clavier ailleurs que sur le bureau** | P2 | GUI, headless, page web, libretro et Android (ROM de l'utilisateur, 2026-12-19) | Android : un appareil réel (joué sur l'émulateur seulement), manette et retour arrière en mode réel, l'accord Ctrl+O simultané ([F], `packaging/android/README.md`), Ctrl+lettre d'un seul événement décomposé (compilé, non essayé sur l'émulateur ni sur appareil) ; libretro : un essai dans RetroArch (netplay entre deux postes compris) |
 | **Nouvelle interface** | P1 | Dix-neuf parcours pilotés (`run_gui_windows.py`), sur macOS seulement | Un passage à la main sous Windows et Linux, en 100 %, 150 % et 200 % ; voir « Interface : vers la 1.0 » (§ 7) |
 | **Megademo Paradox « 20 ans du STE »** | P2 | Intro et menu ; au changement de disquette (`--disk-at`, disque B), crédits puis *Visual Unity* tournent (2026-12-16, sans référence) ; vidéo n° 258 toujours absente du serveur de DHS | Les autres étoiles du menu (*Elite*…) ; une vidéo de vrai STE pour juger. Média : DHS `files_demo/20ste_dd.zip` (SHA-256 `016c7912…8f5f`) |
 | **Snork** (Futur Minds ; basse et moyenne résolution mêlées) | P3 ⏸ média | Menu en 3D (flèches pour se déplacer, Espace devant une flèche du décor pour changer d'univers) et dix écrans du disque 2 tournent. *T.S.K.* plante : son fichier est abîmé dans les copies connues ([C], [études de cas](docs/CASE_STUDIES.md)) | Le disque 2 TOSEC sans marque (CRC32 `9a1f6962`), à passer au même contrôle hors émulation ; ouvrir *DNT Crew I* (« DNT screen 1 » de Hatari). Média : Fujiology `ST/F/FUTURE_M/SNORK.ZIP` (SHA-256 `2f1c06d7…627e`, variantes TOSEC [a]) |
@@ -882,8 +882,11 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 ### Prochains chantiers de l'interface *(auteur, 2026-12-17, dans cet ordre)*
 
 - **Paint editor, suite** · P2 ◐ — TT et Falcon, base de la trame présentée, rasters, bordures et défilement
-  fin à l’arrêt : faits (0.7.9). Restent : l'aperçu en mode « smear » du TT et en pixels doublés du VIDEL ;
-  l'import et l'export sur TT et Falcon (palette TT ou VIDEL) ; à l’arrêt, une ligne à bordure ouverte et de
+  fin à l’arrêt, mode « smear » du TT et lignes doublées du VIDEL, Degas et NEOchrome sur TT et Falcon en
+  résolution ST : faits (0.7.9). Restent : l'import et l'export des modes propres au TT et au Falcon (256
+  couleurs, vrai-couleur : aucun format Degas ou NEOchrome, un PNG de l'écran serait le candidat) ; le
+  retour de la couleur tenue du « smear » au début de chaque ligne ([F], cas `vga-hold` de
+  docs/TT_BRINGUP.md) ; à l’arrêt, une ligne à bordure ouverte et de
   couleur unie (position non déterminable) et les lignes moyenne-dans-basse attendent la reprise ; l'aperçu
   à l’arrêt d'une fenêtre ouverte machine déjà arrêtée n'a pas le journal du faisceau. Le parcours d’import et
   l’afficheur Spectrum sont décrits dans [DEV](DEV.md#éditeur-de-dessin-corepaintmodel-guipainteditor).
@@ -920,22 +923,29 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   Animer les échanges observés sur le bus et ouvrir les registres d’une puce au clic. En pause, avancer événement par événement.
   Premier cas sur STE et Mega STE — suivre la fin d’un bloc DMA audio, le front sur TAI et le décompte du Timer A du MFP.
 - **Symboles DWARF : restes** · P3 ◐ — `--symbols prog.elf` lit .symtab et .debug_line (DWARF 2 à 5) ; le
-  débogueur montre `fichier.c:ligne` et s'y arrête (`core/ElfDebug`, CHANGELOG 0.7.9). Restent : les lignes dans les
-  traces (`--trace`) et la carte de chaleur, le DWARF 64 bits, .debug_info (variables, types) ; et un essai sur un
-  vrai ELF de gcc-m68k et de vasm, jamais fait (test sur un ELF fabriqué seulement).
-- **Step Back : restes** · P3 ⭘ — le rejeu refuse dès qu'une entrée de l'hôte a agi depuis la dernière pause, et
-  Ctrl+Alt+P en est une (Ctrl et Alt vont à l'Atari) : ne plus transmettre ces deux touches quand elles forment le
-  raccourci, ou enregistrer les entrées pour les rejouer. Pas d'ancrage avant la première pause.
+  débogueur montre `fichier.c:ligne` et s'y arrête (`core/ElfDebug`, CHANGELOG 0.7.9), essayé sur m68k-elf-gcc et
+  vasm (`tests/elf`). Restent : les lignes dans les traces (`--trace`) et la carte de chaleur, le DWARF 64 bits,
+  .debug_info (variables, types) ; vlink et la chaîne m68k-atari-mint (sortie ELF de m68k-atari-mintelf, absente de
+  ce Mac) pas essayés.
+- **Step Back : restes** · P3 ⭘ — pas d'ancrage avant la première pause ; MIDI, réseau et port série vers l'hôte ne
+  sont pas relevés (refus par divergence) ; une entrée posée pendant une instruction garée par le blitter est rendue à
+  la fin de l'instruction.
 - **NatFeats (Native Features)** · P2 ◐ — [socle et pilotes](docs/WORKSTATION.md) testés sous EmuTOS et FreeMiNT.
   Vérifier le presse-papiers GLFW hors macOS sur un bureau isolé, le premier résultat natif du banc HostFS Windows et la reprise
   des descripteurs après chargement. Étudier le vecteur 8 pour les appels interdits et le pilote disque NF_SCSIDRV.
 - **Exemples par chaîne d'outils** · P3 ⭘ — vasm, gcc-m68k et rmac/rln : un projet minimal et une commande qui
   assemble, lance NeoST, s'arrête sur un symbole et lit une variable.
 - **Installer son TOS sans chercher : restes** · P3 ◐ — le dépôt sur la fenêtre reconnaît, range et propose
-  (0.7.9, `gui/TosInstall`). Restent : le sélecteur de ROM de la configuration et `pickTosForMachine` ne
-  parcourent que le `roms/` livré, pas celui de l'utilisateur (la fenêtre ROMs, si) ; le même geste sur
+  (0.7.9, `gui/TosInstall`) ; la page ROM, le choix d'un TOS par modèle et `pickTosForMachine` parcourent
+  aussi le `roms/` de l'utilisateur (0.7.9). Restent : le même geste sur
   la page web, libretro et Android ; un TOS en `.rom` ou `.bin` d'une autre taille que celles d'une ROM
   reste refusé. « TOS intégré » ne sera pas annoncé.
+- **Ouvrir avec NeoST hors macOS** · P3 ⭘ — macOS déclare ses types et reçoit le document (0.7.9,
+  `gui/OpenDocuments_mac.mm`, `packaging/macos/write_info_plist.sh`). Linux : `Exec=neost %f`, mais aucun
+  `MimeType` (les images Atari n'ont pas de type partagé ; il faudrait un paquet de types
+  shared-mime-info et une intégration de l'AppImage). Windows : un `.zip` sans installeur, donc sans
+  association ; « Ouvrir avec » passe le fichier en argument positionnel, qui n'accepte que ROM et
+  disquette.
 - **Vidéo courte pour les annonces** · P3 ⭘ *(proposé)* — vingt secondes d'une démo STE ou Falcon difficile et du MIDI,
   produites par une commande reproductible. Vérifier d'abord l'autorisation des auteurs de la démo montrée.
 - **Retours de la scène démo** · P2 ⏸ auteur — l'avis technique qui compte sur ST et Falcon vient des codeurs bas niveau :

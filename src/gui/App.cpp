@@ -21,6 +21,7 @@
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
+#include <initializer_list>
 #include <iterator>
 #include <vector>
 
@@ -35,6 +36,7 @@
 #include "core/Machine.hpp"
 #include "core/VideoGlue.hpp"   // glue::envWakeState (NEOST_WS)
 #include "core/MachinePresets.hpp"
+#include "core/TosChoice.hpp"     // pickTosForMachine du cœur (roms/ de l'utilisateur)
 #include "gui/InputCallbacks.hpp"
 #include "gui/KeyboardWindow.hpp"
 #include "gui/StKeys.hpp"
@@ -245,11 +247,14 @@ std::string mountableFloppy(App& A, const std::string& path, std::string* gemdos
 // géré : le Mega STE exige TOS ≥ 2.0x (lui seul programme cache 16 Ko / SCU / 16 MHz).
 // Cherche dans roms/ un tos206<pays> (pays du ROM courant), sinon tos206 / tos206us,
 // sinon etos256<pays> / etos256us. Renvoie le chemin LOGIQUE (« roms/tos206fr.img »),
-// ou "" si le ROM courant convient déjà (ou aucun candidat trouvé).
+// ou "" si le ROM courant convient déjà (ou aucun candidat trouvé). Chaque nom est cherché
+// dans roms/, puis dans le roms/ de l'utilisateur (`userRomsDir`, « Install a TOS ») : là,
+// le chemin rendu est absolu.
 std::string pickTosForMachine(const std::string& machine,
                                      const std::string& curRomLogical,
                                      const std::string& exeDir,
-                                     const std::string& romsDir) {
+                                     const std::string& romsDir,
+                                     const std::string& userRomsDir) {
     if (machine != "megaste") return "";
     { std::ifstream f(resolveData(curRomLogical, exeDir), std::ios::binary);
       if (f) { uint8_t b[2] = {0, 0}; f.seekg(2); f.read(reinterpret_cast<char*>(b), 2);
@@ -260,12 +265,44 @@ std::string pickTosForMachine(const std::string& machine,
     cc = (cc.size() >= 2) ? cc.substr(cc.size() - 2) : std::string();
     if (cc.size() != 2 || !std::isalpha((unsigned char)cc[0]) || !std::isalpha((unsigned char)cc[1]))
         cc.clear();
-    auto has = [&](const std::string& n) { std::error_code ec; return fs::exists(fs::path(romsDir) / n, ec); };
-    for (const std::string& cand : { "tos206" + cc + ".img", std::string("tos206.img"),
-                                     std::string("tos206us.img"), "etos256" + cc + ".img",
-                                     std::string("etos256us.img") })
-        if (has(cand)) return "roms/" + cand;
-    return "";
+    auto has = [](const std::string& dir, const std::string& n) {
+        std::error_code ec;
+        return !dir.empty() && fs::is_regular_file(fs::path(dir) / n, ec);
+    };
+    auto byName = [&](std::initializer_list<std::string> names) -> std::string {
+        for (const std::string& cand : names) {
+            if (has(romsDir, cand)) return "roms/" + cand;
+            if (has(userRomsDir, cand)) return (fs::path(userRomsDir) / cand).string();
+        }
+        return "";
+    };
+    // « Install a TOS » garde le nom du fichier déposé : dans le roms/ de l'utilisateur,
+    // l'en-tête tranche (même règle que la page ROM, core/TosChoice.hpp). Un TOS d'Atari qu'il
+    // a installé passe avant l'EmuTOS de secours.
+    auto byHeader = [&]() -> std::string {
+        std::error_code ec;
+        if (userRomsDir.empty() || !fs::is_directory(userRomsDir, ec)) return "";
+        std::vector<fs::path> paths;
+        std::vector<neost::TosInfo> infos;
+        for (fs::directory_iterator it(userRomsDir, fs::directory_options::skip_permission_denied, ec), end;
+             !ec && it != end; it.increment(ec)) {
+            std::string ext = it->path().extension().string();
+            for (auto& ch : ext) ch = (char)std::tolower((unsigned char)ch);
+            neost::TosInfo t;
+            if ((ext == ".img" || ext == ".rom") && neost::readTosInfo(it->path().string(), t)) {
+                paths.push_back(it->path());
+                infos.push_back(t);
+            }
+        }
+        neost::TosInfo cur;
+        const bool haveCur = neost::readTosInfo(resolveData(curRomLogical, exeDir), cur);
+        const int i = neost::pickTosForMachine(MachineType::MegaSte, haveCur ? &cur : nullptr, infos);
+        return i < 0 ? std::string() : paths[std::size_t(i)].string();
+    };
+    std::string pick = byName({"tos206" + cc + ".img", "tos206.img", "tos206us.img"});
+    if (pick.empty()) pick = byHeader();
+    if (pick.empty()) pick = byName({"etos256" + cc + ".img", "etos256us.img"});
+    return pick;
 }
 
 void loadRtcFromConfig(Machine& m, const Config& c) {
@@ -1177,6 +1214,8 @@ bool App::leaveWorkstationPreset() {
     ws.shutdown.cancel();
     ws.fast = ws.help = ws.poweredOff = ws.closeConfirmed = false;
     ws.ask = ws.then = WorkstationRun::Then::None;
+    ws.resume = nullptr;
+    ws.passOnce = false;
     glfwSetWindowTitle(window, "NeoST");
     return true;
 }
@@ -1378,6 +1417,7 @@ void App::toggleFullscreen() {
         // le contrôle « image non noire en plein écran » du banc des gestes échouait.
         if (!fullscreen) { rememberFrontTabs(*this); fullscreen = true; }
         else { fullscreen = false; frontTabsFrames = 8; }
+        if (neost::log::verbose()) std::fprintf(stderr, "[display] full screen %s\n", fullscreen ? "on" : "off");
         return;
     }
     if (!fullscreen) {
@@ -1408,6 +1448,7 @@ void App::toggleFullscreen() {
         fullscreen = false;
         frontTabsFrames = 8;                     // remise des onglets, cf. restoreFrontTabs
     }
+    if (neost::log::verbose()) std::fprintf(stderr, "[display] full screen %s\n", fullscreen ? "on" : "off");
     mouseCaptured = fullscreen;
     hostSetCursorMode(window, fullscreen);   // run piloté : le vrai pointeur reste libre
     if (machine) machine->mouseEvent(0, 0, false, false);

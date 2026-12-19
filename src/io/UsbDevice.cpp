@@ -60,6 +60,7 @@ bool UsbDevice::attach(Kind kind, const std::string& image, bool readOnly) {
         std::rewind(fp);
     }
     if (disk_) std::fclose(disk_);
+    undo_.clear();
     disk_ = fp; kind_ = kind; blocks_ = blocks;
     image_ = kind == Kind::Storage ? image : std::string();
     readOnly_ = kind == Kind::Storage && readOnly;
@@ -287,6 +288,7 @@ UsbDevice::Result UsbDevice::bulk(unsigned ep, unsigned pid, uint8_t* data, unsi
     if ((in && ep == 1 && pid == 2) || (bot_ == Bot::DataOut && ep == 2 && pid == 1)) {
         actual = std::min(length, dataLeft_);
         if (diskTransfer_) {
+            if (!in) undo_.touch(disk_, diskOffset_, actual);
             bool ok = fseeko(disk_, static_cast<off_t>(diskOffset_), SEEK_SET) == 0;
             if (ok) ok = in ? std::fread(data,1,actual,disk_) == actual : std::fwrite(data,1,actual,disk_) == actual;
             if (!ok) { senseKey_ = 3; senseAsc_ = in ? 0x11 : 0x0C; cswStatus_ = 1; actual = 0; dataLeft_ = 0; bot_ = Bot::Csw; return Result::Ack; }

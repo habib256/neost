@@ -1475,6 +1475,40 @@ void Bus::wrShifter(uint32_t a, uint8_t v) {
     shifter->write8(a, v);
 }
 
+uint16_t Bus::stPaletteWord(unsigned index) const {
+    index &= 15;
+    if (machine == MachineType::Tt) {
+        // TT rrrR → ST Rrrr : réciproque de la conversion de wrShifter.
+        const uint16_t tt = ttVideoPalette(uint8_t((ttVideoMode() & 15) * 16 + index));
+        return uint16_t(((tt >> 1) & 0x777) | ((tt & 0x111) << 3));
+    }
+    if (machine == MachineType::Falcon) return uint16_t(videl_.reg16(0x40 + 2 * index) & 0x0FFF);
+    return uint16_t(shifter->palette[index] & 0x0FFF);
+}
+
+void Bus::setStPaletteWord(unsigned index, uint16_t st) {
+    index &= 15;
+    st &= 0x0FFF;
+    if (machine == MachineType::Tt) {
+        // Comme une écriture mot du CPU (wrShifter) : registre ST et entrée de la banque TT.
+        shifter->beforeTtPaletteChange();
+        shifter->palette[index] = st;
+        const unsigned off = ((ttVideoMode() & 15) * 16 + index) * 2;
+        const uint16_t tt = uint16_t(((st & 0x777) << 1) | ((st & 0x888) >> 3));
+        ttPalette_[off] = uint8_t(tt >> 8);
+        ttPalette_[off + 1] = uint8_t(tt);
+        return;
+    }
+    if (machine == MachineType::Falcon) {
+        // Écriture mot : Videl::write8 avec la largeur 2, octet haut puis octet bas.
+        const uint32_t a = 0xFF8240u + 2 * index;
+        videl_.write8(a, uint8_t(st >> 8), 2);
+        videl_.write8(a + 1, uint8_t(st), 2);
+        return;
+    }
+    shifter->palette[index] = st;
+}
+
 // Le YM2149 (2 registres : sélecteur $FF8800, donnée $FF8802) est MIROIRÉ sur tout
 // $FF8800-$FF88FF (le matériel ne décode que A1, cf. Hatari IoMem_Init shadow PSG) :
 // psg->read8 décode par (addr & 3), donc le miroir est géré tel quel.

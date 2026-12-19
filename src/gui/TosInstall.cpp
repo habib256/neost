@@ -48,6 +48,13 @@ const char* modelLabel(MachineType m) {
 }  // namespace
 
 std::string userRomsDir(const App& A) {
+    const std::string dir = userRomsDirPath(A);
+    std::error_code ec;
+    fs::create_directories(dir, ec);
+    return dir;
+}
+
+std::string userRomsDirPath(const App& A) {
     // Dossier de configuration de l'utilisateur ($XDG_CONFIG_HOME/neost, ~/.config/neost,
     // %APPDATA%\neost), jamais celui du binaire : une installation portable ou l'arbre de
     // développement y ont le roms/ du paquet ou du dépôt. Sous harnais, le dossier temporaire.
@@ -56,7 +63,6 @@ std::string userRomsDir(const App& A) {
     if (base.empty()) base = fs::path(neost::appconfig::cfgPath(A.exeDir)).parent_path();
     if (A.harnessRun) base = fs::temp_directory_path(ec) / "neost-harness";
     const fs::path dir = fs::absolute(base, ec).lexically_normal() / "roms";
-    fs::create_directories(dir, ec);
     return dir.string();
 }
 

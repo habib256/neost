@@ -64,6 +64,9 @@ using neost::appconfig::Config;
 struct ConfigUi {
     // Dossiers scannés (résolus une fois au démarrage).
     std::string disksDir, cartsDir, romsDir, hdDir, gemdosDir;
+    // roms/ de l'utilisateur (« Install a TOS », gui/TosInstall.hpp) : parcouru après romsDir
+    // par la page ROM et le choix automatique du TOS. Vide : absent.
+    std::string userRomsDir;
     const neost::CompDiskCatalog* compDisks = nullptr;   // menus de la scène (App::compDisks)
     std::string profDir;          // dossier des profils nommés (profiles/)
     // Lecture de l'état courant.
@@ -218,7 +221,8 @@ bool machineForcedByTos(const std::string& requested, MachineType real,
                         std::string& why, std::string& advice);
 void drawDiskLibraryWindow(App& A, ConfigUi& ui);
 void drawConfigWindow(App& A, ConfigUi& ui);
-// TOS de `romsDir` pour un modèle de la barre d'outils (core/MachinePresets.hpp,
-// pickTosForPreset) : TOS d'Atari d'origine, à défaut l'EmuTOS de sa taille ; "" si aucun.
+// TOS de `romsDir`, puis du roms/ de l'utilisateur, pour un modèle de la barre d'outils
+// (core/MachinePresets.hpp, pickTosForPreset) : TOS d'Atari d'origine, à défaut l'EmuTOS de
+// sa taille ; "" si aucun.
 std::string pickRomForPreset(const std::string& romsDir, const std::string& curRom,
-                             const neost::MachinePreset& p);
+                             const neost::MachinePreset& p, const std::string& userRomsDir = {});

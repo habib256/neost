@@ -53,6 +53,19 @@ def dwarf_elf(base):
     return elf
 
 
+def elf_section(elf, name):
+    """Contenu d'une section d'un ELF 32 bits gros-boutiste (en-tête System V)."""
+    import struct
+    shoff, = struct.unpack_from(">I", elf, 32)
+    shentsize, shnum, shstrndx = struct.unpack_from(">HHH", elf, 46)
+    sections = [struct.unpack_from(">IIIIII", elf, shoff + k * shentsize) for k in range(shnum)]
+    names_at = sections[shstrndx][4]
+    for sh_name, _type, _flags, _addr, offset, size in sections:
+        if elf[names_at + sh_name:].split(b"\0", 1)[0].decode() == name:
+            return elf[offset:offset + size]
+    raise ValueError(f"section {name} absente")
+
+
 def palette(text):
     """Ouvre la palette, tape, valide : Ctrl+Alt+K vient du rappel clavier du GUI."""
     return ["key ctrl+alt+k", "wait 4", f"type {text}", "wait 3", "key enter", "wait 6"]
@@ -268,16 +281,18 @@ CASES = {
                  + ["wait 4", "shot {shots}/profiler"] + click("Profiler>*##p0") + ["wait 4"],
                  ["[profiler] started for one frame", "[profiler] stopped: ", "[profiler] show $"], []),
     # Step Back : trois pas, trois pas en arrière (Maj+F7) ramènent l'état du départ ; puis une course de
-    # vingt trames et un pas en arrière rejoué depuis la pause. Reprise et pause par les boutons : Ctrl+Alt+P
-    # enverrait Ctrl et Alt à l'Atari, une entrée de l'hôte que le rejeu refuserait (à raison).
-    # Vérifié par stepback_checks.
+    # vingt trames et un pas en arrière rejoué depuis la pause ; enfin une course reprise et arrêtée par
+    # Ctrl+Alt+P (Ctrl et Alt vont à l'Atari) avec une touche tapée entre-temps : entrées relevées et
+    # rejouées, le pas en arrière est servi. Vérifié par stepback_checks.
     "debugger-stepback": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 6", "state sb-start",
                           "key space", "wait 4", "key space", "wait 4", "key space", "wait 4", "state sb-ahead",
                           "key shift+f7", "wait 4", "key shift+f7", "wait 4", "key shift+f7", "wait 4", "state sb-back",
                           "key shift+f7", "wait 4"] + click("Debugger>*Continue") + ["wait 20"]
                           + click("Debugger>*Pause") + ["state sb-run"] + click("Debugger>Step Back") + ["wait 4", "state sb-run-back",
-                          "shot {shots}/stepback", "key ctrl+alt+p", "wait 5"],
-                          ["[debugger] step back refused: Nothing to step back to"], []),
+                          "shot {shots}/stepback", "key ctrl+alt+p", "wait 12", "key x", "wait 12", "key ctrl+alt+p",
+                          "wait 4", "state sb-keys"] + click("Debugger>Step Back") + ["wait 4", "state sb-keys-back",
+                          "key ctrl+alt+p", "wait 5"],
+                          ["[debugger] step back refused: Nothing to step back to"], ["Replay diverged"]),
     # Symboles DWARF : un ELF fabriqué par le banc (my_vbl, src/fx.c lignes 10 et 12) ; --break fx.c:12 arrête
     # sur la deuxième instruction de la routine injectée ; « fx.c:10 » s'ajoute dans la liste des points d'arrêt.
     "debugger-dwarf": (["wait 10", "key ctrl+alt+p", "wait 20", "state dwarf-stop", "shot {shots}/dwarf"]
@@ -285,6 +300,13 @@ CASES = {
                        + click("Debugger>Clear all") + ["key ctrl+alt+p", "wait 5"],
                        ["[debugger] symbols: 1 loaded from", ", 3 source lines", "[debugger] breakpoint at $030008 (fx.c:12)",
                         "[debugger] stop pc=$030008"], ["[debugger] state refused", "--break: unknown"]),
+    # Symboles DWARF d'un vrai m68k-elf-gcc (tests/elf/gcc_dwarf5.elf, routine de VBL liée à $30000) :
+    # --break main.c:10 arrête sur l'appel de add, le listing montre main.c et util.c.
+    "debugger-dwarf-gcc": (["wait 10", "key ctrl+alt+p", "wait 20", "state dwarf-gcc-stop", "shot {shots}/dwarf-gcc"]
+                           + click("Debugger>Clear all") + ["key ctrl+alt+p", "wait 5"],
+                           ["[debugger] symbols: 7 loaded from", ", 16 source lines",
+                            "[debugger] breakpoint at $030010 (main.c:10)", "[debugger] stop pc=$030010"],
+                           ["[debugger] state refused", "--break: unknown"]),
     "choose-a-pad": (palette("open joysticks") + click("Joystick>Choose a pad for port 1") + click("Joystick>Cancel")
                      + ["item Joystick>Choose a pad for port 1", "wait 2"], [], []),
     # Deux disquettes « _a » et « _b » : la suivante, puis le retour à la première.
@@ -398,7 +420,23 @@ CASES = {
               + ["item Paint editor>##canvas", "wait 2", "drag left 40 0 10", "wait 4", "state paint-native",
                  "shot {shots}/" + name, "key ctrl+alt+p", "wait 10"],
               ["[paint] stroke line:", "[paint] preview: 1 lines shown, 0 left"], [])
-       for name in ("paint-tt-256", "paint-falcon-256", "paint-falcon-truecolor")},
+       for name in ("paint-tt-256", "paint-falcon-256", "paint-falcon-truecolor", "paint-tt-smear",
+                    "paint-falcon-doubled", "paint-falcon-rgb-80", "paint-falcon-st-vga")},
+    # Degas et NEOchrome sur TT et Falcon, dans une résolution compatible ST : export Degas de
+    # l'écran du TT (palette ST = banque TT), import d'une image appliquée au Falcon en basse ST
+    # sur VGA (registres ST du VIDEL), annulée puis refaite. Vérifié par paint_st_format_checks.
+    "paint-tt-export": (["wait 700"] + palette("open paint editor") + ["wait 20"]
+                        + click("Paint editor>*##pause") + click("Paint editor>Export...") + click("Degas")
+                        + ["state paint-exported", "key ctrl+alt+p", "wait 6"],
+                        ["[paint] Saved "], []),
+    "paint-falcon-import": (["wait 700"] + palette("open paint editor") + ["wait 20"]
+                            + click("Paint editor>Import...") + ["wait 90"]
+                            + click("Apply to RAM") + ["state paint-applied", "shot {shots}/paint-falcon-import",
+                                                       "key ctrl+z", "wait 6", "state paint-reverted",
+                                                       "key ctrl+shift+z", "wait 6", "state paint-restored",
+                                                       "key ctrl+alt+p", "wait 6"],
+                            ["[paint] preview 320x200 indexed", "[paint] Picture and palette applied.",
+                             "[paint] undo:", "[paint] redo:"], []),
     # À l'arrêt, un trait de crayon sur un écran au défilement fin du STE (scroll_336) et sur des
     # bordures ouvertes (overscan_top) : les lignes touchées sont repeintes là où la trame les
     # montre (journal du faisceau), aucune n'attend la reprise. Vérifié par paint_shift_checks.
@@ -438,6 +476,27 @@ CASES = {
                     ["[tos] dropped opened_a.img: EmuTOS 192 KB UK, unlisted checksum, copied to ",
                      "[tos] dropped opened_a.img: EmuTOS 192 KB UK, unlisted checksum, already in ",
                      "neost-harness/roms/opened_a.img on st", "live reconfigure"], ["apply refused"]),
+    # TOS rangé par « Install a TOS » dans le roms/ de l'utilisateur (ici EmuTOS 512 Ko, dernier octet
+    # changé ; le roms/ du banc n'a qu'EmuTOS 256 Ko) : la page ROM le liste sous « Your TOS images »,
+    # et le Falcon de la barre d'outils le prend (avant : « No TOS for the Falcon 030 in roms/ »).
+    "user-rom-selector": (["wait 30", "key ctrl+alt+o", "wait 10"] + click("Install a TOS>Not now")
+                          + palette("rom and tos")
+                          + ["shot {shots}/user-rom-selector"] + click("Configuration>##opened_a.img")
+                          + click("Configuration>*Apply and restart") + ["wait 30"],
+                          ["[tos] dropped opened_a.img: EmuTOS 512 KB UK", "neost-harness/roms/opened_a.img (512 KB", "live reconfigure"],
+                          ["apply refused"]),
+    "user-rom-preset": (["wait 30", "key ctrl+alt+o", "wait 10"] + click("Install a TOS>Not now")
+                        + palette("falcon 030 (restarts)") + ["wait 60"],
+                        ["[tos] dropped opened_a.img: EmuTOS 512 KB UK", "[main] model falcon: falcon, 4m, opened_a.img"],
+                        ["no TOS in roms/"]),
+    # Plusieurs fenêtres ouvertes (débogueur, Paint editor, carte de chaleur, configuration), la
+    # carte sous le pointeur : Alt+Entrée entre en plein écran puis en sort, sans aller à l'Atari.
+    # Deux instances : tools/check_fullscreen_two_instances.py (macOS, fenêtres réelles).
+    "fullscreen-many-windows": (palette("open debugger") + palette("open paint editor") + palette("open memory heat map")
+                                + palette("open configuration") + ["wait 10", "key alt+enter", "wait 20",
+                                                                   "state fs-on", "key alt+enter", "wait 20", "state fs-off"],
+                                ["[display] Alt+Enter received", "[display] full screen on", "[display] full screen off"],
+                                []),
     # Bandes Spectrum 512 : la palette change à chaque ligne, l'éditeur prévient.
     # Puis à l'arrêt, un trait : l'écran le montre avec la palette de chaque colonne (rasters).
     "paint-raster": (["key ctrl+alt+o", "wait 400"] + palette("open paint editor") + ["wait 20", "state paint-raster"]
@@ -451,10 +510,11 @@ CASES = {
 CASE_ROM = {name: "roms/etos192uk.img" for name in ("wakestate-st", "wakestate-ws1", "wakestate-config", "wakestate-state",
                                                     "wakestate-tos-st-page", "wakestate-rewind-reset",
                                                     "wakestate-broken-state", "debugger-launch",
-                                                    "debugger-dwarf")}
+                                                    "debugger-dwarf", "debugger-dwarf-gcc")}
 CASE_ENV = {"wakestate-ws1": {"NEOST_WS": "1"}}
 # Disquette ouverte par Ctrl+Alt+O (disks/etalons/), cuddly_demos.msa sinon.
-CASE_DISK = {"tos-install": "../../roms/etos192uk.img", "net-disk-decline": "../sting_ethernec.st", "net-disk-plug": "../sting_ethernec.st",
+CASE_DISK = {"tos-install": "../../roms/etos192uk.img", "user-rom-selector": "../../roms/etos512uk.img",
+             "user-rom-preset": "../../roms/etos512uk.img", "net-disk-decline": "../sting_ethernec.st", "net-disk-plug": "../sting_ethernec.st",
              "net-disk-port-taken": "../sting_ethernec.st", "paint-raster": "spec512_bands.st", "paint-ste-scroll": "scroll_336.st", "paint-overscan": "overscan_top.st"}
 # Configuration lue au lieu de --no-config (le modèle par défaut est le ST, même sous EmuTOS 256 Ko).
 CASE_CFG = {"net-disk-port-taken": f"machine=st\nuiVersion=5\ncart={ROOT / 'disks' / 'etalons' / 'selftest_cart.bin'}\n",
@@ -465,7 +525,18 @@ CASE_CFG = {"net-disk-port-taken": f"machine=st\nuiVersion=5\ncart={ROOT / 'disk
 # (EsetShift $0700 = TT basse résolution, 8 plans ; Vsetmode $13 = VGA 320 × 480 en 8 plans,
 # $14 = la même en vrai-couleur), puis un motif de mots écrit dans Physbase, et une boucle.
 VIDEO_PRG = {"paint-tt-256": ("tt", 80, 0x0700), "paint-falcon-256": ("falcon", 88, 0x13),
-             "paint-falcon-truecolor": ("falcon", 88, 0x14)}
+             "paint-falcon-truecolor": ("falcon", 88, 0x14),
+             # TT : EsetSmear(1) (XBIOS 87), mode « smear » dans la résolution de démarrage ;
+             # Falcon : VsetMode(VERTFLAG | VGA | 256 couleurs), 320 × 240 en lignes doublées.
+             "paint-tt-smear": ("tt", 87, 1), "paint-falcon-doubled": ("falcon", 88, 0x113),
+             # Moniteur RGB : 640 × 200 en 256 couleurs, un point d'une seule horloge (demi-point, y doublé
+             # à l'affichage) ; VGA : basse résolution ST compatible, lignes doublées.
+             "paint-falcon-rgb-80": ("falcon", 88, 0x0B), "paint-falcon-st-vga": ("falcon", 88, 0x92),
+             "paint-tt-export": ("tt", 87, 0), "paint-falcon-import": ("falcon", 88, 0x92)}
+# Réglages ajoutés au neost.cfg de ces parcours.
+VIDEO_CFG = {"paint-falcon-rgb-80": "falcon_monitor=rgb\n"}
+# Plans attendus par parcours d'image native (8 par défaut).
+VIDEO_PLANES = {"paint-falcon-truecolor": "16", "paint-tt-smear": "4", "paint-falcon-st-vga": "4"}
 
 
 def video_prg(func, arg):
@@ -478,7 +549,7 @@ def video_prg(func, arg):
 
 
 # Trames émulées, en temps réel : les parcours longs d'abord nommés, 420 pour les autres.
-FRAMES = {"paint-ste-scroll": 700, "paint-overscan": 700, "paint-tt-256": 2000, "paint-falcon-256": 2000, "paint-falcon-truecolor": 2000, "paint-spectrum": 840, "paint-import": 800, "paint-editor": 900, "paint-raster": 700, "rewind-timeline": 700, "wakestate-state": 900, "wakestate-rewind-reset": 1300, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
+FRAMES = {"paint-tt-export": 2000, "paint-falcon-import": 2000, "paint-tt-smear": 2000, "paint-falcon-doubled": 2000, "paint-falcon-rgb-80": 2000, "paint-falcon-st-vga": 2000, "paint-ste-scroll": 700, "paint-overscan": 700, "paint-tt-256": 2000, "paint-falcon-256": 2000, "paint-falcon-truecolor": 2000, "paint-spectrum": 840, "paint-import": 800, "paint-editor": 900, "paint-raster": 700, "rewind-timeline": 700, "wakestate-state": 900, "wakestate-rewind-reset": 1300, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
           "record-video": 520, "game-setup": 650, "saved-game-setup": 520, "mounted-media-lock": 520,
           # Le rendu logiciel sous Xvfb peut présenter moins de trames que l’Atari en 4K.
           "interface-zoom": 1200}
@@ -510,6 +581,19 @@ def run(gui, name, commands, expected, forbidden):
             args += ["--load-state", str(state), "--symbols", str(Path(tmp) / "fx.sym"), "--load", f"70:{Path(tmp) / 'vbl.bin'}",
                      "--load", f"my_vbl:{Path(tmp) / 'fx.bin'}", "--break", "my_vbl", "--stop"]
             start = "0"
+        if name == "debugger-dwarf-gcc":
+            # Même scène, avec le code et les symboles d'un vrai ELF de m68k-elf-gcc.
+            cfg = Path(tmp) / "st.cfg"
+            cfg.write_text(f"machine=st\nmem=1m\nrom={ROOT / CASE_ROM[name]}\n")
+            state = Path(tmp) / "scene.state"
+            subprocess.run([str(Path(gui).resolve().parent / "neost-headless"), "--from-cfg", str(cfg), "--frames", "200",
+                            "--save-state", str(state)], capture_output=True, timeout=120)
+            elf = ROOT / "tests" / "elf" / "gcc_dwarf5.elf"
+            (Path(tmp) / "vbl.bin").write_bytes(bytes.fromhex("00030000"))
+            (Path(tmp) / "text.bin").write_bytes(elf_section(elf.read_bytes(), ".text"))
+            args += ["--load-state", str(state), "--symbols", str(elf), "--load", f"70:{Path(tmp) / 'vbl.bin'}",
+                     "--load", f"vbl:{Path(tmp) / 'text.bin'}", "--break", "main.c:10", "--stop"]
+            start = "0"
         if name == "debugger-dwarf":
             # Même scène que debugger-launch, symboles et lignes lus dans un ELF.
             cfg = Path(tmp) / "st.cfg"
@@ -536,7 +620,8 @@ def run(gui, name, commands, expected, forbidden):
             (gem / "T.PRG").write_bytes(video_prg(func, arg))
             (Path(tmp) / "neost").mkdir()
             (Path(tmp) / "neost" / "neost.cfg").write_text(
-                f"machine={model}\nrom={ROOT / 'roms' / 'etos512uk.img'}\ngemdos={gem}\nuiVersion=5\n")
+                f"machine={model}\nrom={ROOT / 'roms' / 'etos512uk.img'}\ngemdos={gem}\nuiVersion=5\n"
+                + VIDEO_CFG.get(name, ""))
             args.remove("--no-config")
             args[:2] = [str(Path(gui).resolve()), "--auto", "C:\\T.PRG"]
             cwd = Path(tmp)
@@ -589,12 +674,18 @@ def run(gui, name, commands, expected, forbidden):
         if name == "saved-game-setup":
             (Path(tmp) / "neost").mkdir()
             (Path(tmp) / "neost" / "neost.cfg").write_text('library_boot="' + str(disk).replace("\\", "\\\\") + '" "roms/etos256uk.img"\n')
-        if name == "tos-install":
+        if name in ("user-rom-selector", "user-rom-preset"):
+            # roms/ du banc : EmuTOS 256 Ko seulement (aucun TOS de Falcon).
+            cwd = Path(tmp)
+            (cwd / "roms").mkdir()
+            shutil.copy(ROOT / "roms" / "etos256uk.img", cwd / "roms")
+            args[:2] = [str(Path(gui).resolve()), str(cwd / "roms" / "etos256uk.img")]
+        if name in ("tos-install", "user-rom-selector", "user-rom-preset"):
             # Une image absente des dossiers roms/ : EmuTOS dont le dernier octet de remplissage change.
             data = bytearray(disk.read_bytes())
             data[-1] ^= 0x01
             disk.write_bytes(bytes(data))
-        if name == "paint-import":
+        if name in ("paint-import", "paint-falcon-import"):
             disk = ROOT / "neostmegademo/pilot.png"  # réponse au sélecteur d’images
         if name == "paint-spectrum":
             # Un plan rempli et la couleur 1 rouge à chaque recharge de palette.
@@ -613,6 +704,7 @@ def run(gui, name, commands, expected, forbidden):
                          and spc[0].read_bytes().startswith(b"SP") and disks[0].stat().st_size == 737280
                          and disks[0].name in done.stderr.split("state paint-cancelled:")[-1])
         shots = list(Path(tmp).glob("neost-harness/screenshots/*.png"))
+        pictures = {p.name: p.read_bytes() for p in Path(tmp).glob("neost-harness/pictures/*")}
         videos = list(Path(tmp).glob("neost-harness/recordings/*.avi"))
         video = videos[0].read_bytes() if len(videos) == 1 else b""
         states = sorted(p.name for p in Path(tmp).glob("neost-harness/states/*"))
@@ -651,8 +743,10 @@ def run(gui, name, commands, expected, forbidden):
                 errors.append(f"import {tag} : historique ou pause incorrects")
     if name == "paint-editor":
         errors += paint_checks(log)
-    if name in VIDEO_PRG:
+    if name in VIDEO_PRG and any("state paint-native" in c for c in commands):
         errors += paint_native_checks(log, name)
+    if name in ("paint-tt-export", "paint-falcon-import"):
+        errors += paint_st_format_checks(log, name, pictures)
     if name == "debugger-keys":
         errors += debugger_checks(log)
     if name == "beam-inspector" and log.count("[beam] stop (reached)") != 4:
@@ -767,8 +861,10 @@ def stepback_checks(log):
     if st.get("sb-start") == st.get("sb-ahead"):
         e.append("les trois pas n'ont rien changé")
     backs = re.findall(r"\[debugger\] step back to pc=\$\w+ \((\d+) instructions replayed", log)
-    if len(backs) != 4 or int(backs[-1]) < 100:
-        e.append(f"pas en arrière servis (le dernier rejoue la course) : {backs}")
+    if len(backs) != 5 or int(backs[-2]) < 100 or int(backs[-1]) < 100:
+        e.append(f"pas en arrière servis (les deux derniers rejouent une course) : {backs}")
+    if not st.get("sb-keys") or st.get("sb-keys") == st.get("sb-keys-back"):
+        e.append(f"course arrêtée par Ctrl+Alt+P, touche tapée : pas en arrière sans effet ({st.get('sb-keys')})")
     return e
 
 
@@ -805,7 +901,7 @@ def paint_native_checks(log, name):
     st = paint_states(log).get("paint-native")
     if not st:
         return ["état paint-native absent"]
-    want = "16" if name.endswith("truecolor") else "8"
+    want = VIDEO_PLANES.get(name, "8")
     e = []
     if st["planes"] != want or st["machine"] != VIDEO_PRG[name][0]:
         e.append(f"image de {st['planes']} plans sur {st['machine']}")
@@ -813,6 +909,26 @@ def paint_native_checks(log, name):
         e.append(f"trait absent : undo={st['undo']} px={st['px']}")
     if st["shown"] != st["argb"] or st["preview"] != "1/0":
         e.append(f"écran à l'arrêt : {st['shown']} au lieu de {st['argb']} (aperçu {st['preview']})")
+    return e
+
+
+def paint_st_format_checks(log, name, pictures):
+    """TT et Falcon en résolution ST : le Degas exporté porte la palette montrée ; l'image importée
+    s'applique, s'annule et revient, palette comprise."""
+    e = []
+    if name == "paint-tt-export":
+        pi1 = [data for n, data in pictures.items() if n.endswith(".PI1")]
+        if len(pi1) != 1 or len(pi1[0]) != 32034 or pi1[0][:2] != b"\0\0":
+            return [f"Degas du TT absent ou mal formé : {sorted(pictures)}"]
+        words = struct.unpack(">16H", pi1[0][2:34])
+        if len(set(words)) < 4:
+            e.append(f"palette Degas du TT sans couleurs : {words}")
+        return e
+    states = paint_states(log)
+    for tag, undo, redo, paused in [("applied", 1, 0, 1), ("reverted", 0, 1, 1), ("restored", 1, 0, 1)]:
+        state = states.get("paint-" + tag, {})
+        if tuple(state.get(k) for k in ("undo", "redo", "paused", "machine")) != (str(undo), str(redo), str(paused), "falcon"):
+            e.append(f"import Falcon {tag} : {state}")
     return e
 
 
