@@ -75,7 +75,7 @@ constexpr FloppyCompatibility floppyProfiles[] = {
      0, 0, {}, "1m", nullptr, 0, -1, "At least 1 MB RAM", "The demo starts."},
     // Nom de la disquette dans les paquets (packaging/stage_free_data.sh). Constat du 2026-12-19,
     // EmuTOS 192 Ko UK sur ST : 512 Ko ramènent au bureau, 1 Mo montre l'écran titre (1 500 trames).
-    {"neost_megademo.st", 737280, 0x69c6f5e5, "NeoST Megademo (NeoST)",
+    {"neost_megademo.st", 737280, 0x74f4d74b, "NeoST Megademo (NeoST)",
      {}, 0, -1, 1u << 20, "The demo returns to the desktop with 512 KB of RAM.",
      0, 0, {}, "1m", nullptr, 0, -1, "At least 1 MB RAM", "The demo starts."},
     {"nocooper.msa", 791623, 0x2ffd7a5c, "No Cooper (1984)",
