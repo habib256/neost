@@ -15,7 +15,9 @@ Limites du bureau levées avant la sortie (19 décembre 2026) :
   chacune lisaient l'heure de l'hôte à la construction (`Rtc::initFromHostTime`), et une
   seconde tombée entre les deux rendait leurs états différents (« 1903 OK, 2 FAIL »). Preuve :
   une attente forcée du changement de seconde entre les deux constructions donne 8 FAIL
-  (empreinte et état sur ST, STE, TT, Falcon) ; avec `freezeHostClocks`, 0 FAIL.
+  (empreinte et état sur ST, STE, TT, Falcon) ; avec `freezeHostClocks`, 0 FAIL. Même cause et
+  même correction pour la paire « avec et sans journal du faisceau » (`beam_inspect_logic`), vue
+  au 13e de 20 passages de contrôle.
 - **Workstation : la question d'arrêt propre partout où FreeMiNT perdrait son disque** —
   Load state (raccourci, menu, palette, page Emulation), Apply and restart (pages Machine et
   Workstation) et un autre TOS (fenêtre ROMs, page ROM, TOS déposé puis « Install a TOS »).
