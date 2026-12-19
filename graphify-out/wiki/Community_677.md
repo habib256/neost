@@ -1,28 +1,34 @@
 # Community 677
 
-> 5 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Insn** (6 connections) — `src/core/DisasmNav.hpp`
-- **data** (1 connections) — `src/core/DisasmNav.hpp`
-- **len** (1 connections) — `src/core/DisasmNav.hpp`
-- **likely** (1 connections) — `src/core/DisasmNav.hpp`
-- **valid** (1 connections) — `src/core/DisasmNav.hpp`
+- **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
+- **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
+- **vector** (1 connections)
+- **Bus** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/psg_reset_logic.cpp`
+- **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
+- **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
+- **printed** (1 connections) — `tests/psg_reset_logic.cpp`
+- **psg** (1 connections) — `tests/psg_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 298](Community_298.md) (1 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
+- [Community 419](Community_419.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DisasmNav.hpp`
+- `tests/psg_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

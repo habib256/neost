@@ -1,6 +1,6 @@
 # Community 191
 
-> 49 nodes
+> 47 nodes
 
 ## Key Concepts
 
@@ -18,7 +18,6 @@
 - **Image** (7 connections)
 - **PaletteFit** (6 connections) — `src/util/PaintImage.cpp`
 - **colorsOf()** (6 connections) — `src/util/PaintImage.cpp`
-- **decodeAtari()** (6 connections) — `src/util/PaintImage.cpp`
 - **makeHistogram()** (6 connections) — `src/util/PaintImage.cpp`
 - **mapPixels()** (6 connections) — `src/util/PaintImage.cpp`
 - **nearest()** (6 connections) — `src/util/PaintImage.cpp`
@@ -29,21 +28,22 @@
 - **Palette** (5 connections) — `src/util/PaintImage.cpp`
 - **colorWord()** (4 connections) — `src/util/PaintImage.cpp`
 - **distance()** (4 connections) — `src/util/PaintImage.cpp`
-- *... and 24 more nodes in this community*
+- **filtered()** (4 connections) — `src/util/PaintImage.cpp`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 693](Community_693.md) (5 shared connections)
+- [Community 756](Community_756.md) (8 shared connections)
 - [Community 793](Community_793.md) (5 shared connections)
-- [Community 756](Community_756.md) (5 shared connections)
+- [Community 693](Community_693.md) (4 shared connections)
 - [Community 289](Community_289.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 753](Community_753.md) (1 shared connections)
 - [Community 182](Community_182.md) (1 shared connections)
+- [Community 800](Community_800.md) (1 shared connections)
 - [Community 587](Community_587.md) (1 shared connections)
 - [Community 770](Community_770.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 134 (93%)
-- INFERRED: 10 (7%)
+- EXTRACTED: 133 (94%)
+- INFERRED: 8 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

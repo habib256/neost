@@ -4,32 +4,35 @@
 
 ## Key Concepts
 
-- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
-- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
-- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttFastRam** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttHd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ModemPort** (17 connections) — `src/net/HayesModem.hpp`
+- **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
+- **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (3 connections) — `src/net/HayesModem.hpp`
+- **unique_ptr** (3 connections)
+- **Mfp** (2 connections)
+- **.baud()** (1 connections) — `src/net/HayesModem.hpp`
+- **.rxRoom()** (1 connections) — `src/net/HayesModem.hpp`
+- **.toSt()** (1 connections) — `src/net/HayesModem.hpp`
+- **.dtr()** (1 connections) — `src/net/HayesModem.hpp`
+- **.setRi()** (1 connections) — `src/net/HayesModem.hpp`
+- **.~ModemPort()** (1 connections) — `src/net/HayesModem.hpp`
 
 ## Relationships
 
-- [Community 364](Community_364.md) (7 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
+- [Community 56](Community_56.md) (4 shared connections)
+- [Community 467](Community_467.md) (3 shared connections)
+- [Community 800](Community_800.md) (2 shared connections)
+- [Community 641](Community_641.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

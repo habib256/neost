@@ -1,61 +1,78 @@
 # Community 19
 
-> 68 nodes
+> 111 nodes
 
 ## Key Concepts
 
-- **Core** (57 connections) — `tools/libretro_frontend.py`
-- **.load()** (22 connections) — `tools/libretro_frontend.py`
-- **.run()** (22 connections) — `tools/libretro_frontend.py`
-- **sandbox()** (22 connections) — `tools/run_libretro.py`
-- **case_ikbd_real_keyboard()** (17 connections) — `tools/run_libretro.py`
-- **case_gemdos_second_instance()** (14 connections) — `tools/run_libretro.py`
-- **.close()** (13 connections) — `tools/libretro_frontend.py`
-- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
-- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
-- **.load_state()** (12 connections) — `tools/libretro_frontend.py`
-- **.save_state()** (12 connections) — `tools/libretro_frontend.py`
-- **case_autostart_state_new_instance()** (12 connections) — `tools/run_libretro.py`
-- **case_gemdos_manual_load_keeps()** (12 connections) — `tools/run_libretro.py`
-- **case_second_instance_media()** (12 connections) — `tools/run_libretro.py`
-- **run_one()** (10 connections) — `tools/libretro_corpus.py`
-- **append_prg()** (10 connections) — `tools/run_libretro.py`
-- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
-- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
-- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
-- **case_gemdos_state_other_player()** (9 connections) — `tools/run_libretro.py`
-- **case_state_other_tos()** (9 connections) — `tools/run_libretro.py`
-- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
-- **sysvars()** (7 connections) — `tools/run_libretro.py`
-- **case_video_formats()** (7 connections) — `tools/run_libretro.py`
-- **free_program()** (7 connections) — `tools/run_libretro.py`
-- *... and 43 more nodes in this community*
+- **cstring** (134 connections)
+- **cstdlib** (84 connections)
+- **Log.hpp** (65 connections) — `src/util/Log.hpp`
+- **Shifter.cpp** (63 connections) — `src/core/Shifter.cpp`
+- **VideoGlue.cpp** (38 connections) — `src/core/VideoGlue.cpp`
+- **YM2149.cpp** (32 connections) — `src/core/YM2149.cpp`
+- **Cpu68k.hpp** (30 connections) — `src/core/Cpu68k.hpp`
+- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **Cpu68k.hpp** (27 connections) — `src/core/Cpu68k.hpp`
+- **Env.hpp** (27 connections) — `src/util/Env.hpp`
+- **Isp1160.cpp** (25 connections) — `src/io/Isp1160.cpp`
+- **VideoCounter.cpp** (25 connections) — `src/core/VideoCounter.cpp`
+- **Unknowns.hpp** (25 connections) — `src/util/Unknowns.hpp`
+- **Shifter.hpp** (24 connections) — `src/core/Shifter.hpp`
+- **MidiAcia.cpp** (22 connections) — `src/io/MidiAcia.cpp`
+- **BeamInspector.cpp** (22 connections) — `src/gui/BeamInspector.cpp`
+- **VideoGlue.hpp** (20 connections) — `src/core/VideoGlue.hpp`
+- **fuzz_devices.cpp** (15 connections) — `tests/fuzz_devices.cpp`
+- **random** (15 connections)
+- **spectrum512_logic.cpp** (13 connections) — `tests/spectrum512_logic.cpp`
+- **ShifterMixed.cpp** (12 connections) — `src/core/ShifterMixed.cpp`
+- **ShifterInternal.hpp** (11 connections) — `src/core/ShifterInternal.hpp`
+- **Dsp56001.hpp** (11 connections) — `src/io/Dsp56001.hpp`
+- **Spectrum512.hpp** (11 connections) — `src/util/Spectrum512.hpp`
+- **spectrum512.cpp** (10 connections) — `tools/spectrum512.cpp`
+- *... and 86 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (36 shared connections)
-- [Community 9](Community_9.md) (17 shared connections)
-- [Community 80](Community_80.md) (8 shared connections)
-- [Community 252](Community_252.md) (8 shared connections)
-- [Community 181](Community_181.md) (6 shared connections)
-- [Community 350](Community_350.md) (6 shared connections)
-- [Community 52](Community_52.md) (5 shared connections)
-- [Community 39](Community_39.md) (4 shared connections)
-- [Community 104](Community_104.md) (4 shared connections)
-- [Community 867](Community_867.md) (3 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
+- [Community 405](Community_405.md) (84 shared connections)
+- [Community 800](Community_800.md) (75 shared connections)
+- [Community 757](Community_757.md) (58 shared connections)
+- [Community 5](Community_5.md) (44 shared connections)
+- [Community 46](Community_46.md) (23 shared connections)
+- [Community 45](Community_45.md) (18 shared connections)
+- [Community 36](Community_36.md) (17 shared connections)
+- [Community 562](Community_562.md) (16 shared connections)
+- [Community 241](Community_241.md) (15 shared connections)
+- [Community 25](Community_25.md) (13 shared connections)
+- [Community 77](Community_77.md) (9 shared connections)
+- [Community 719](Community_719.md) (9 shared connections)
 
 ## Source Files
 
-- `tools/libretro_corpus.py`
-- `tools/libretro_frontend.py`
-- `tools/run_libretro.py`
+- `src/audio/DriveSound.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Framing.cpp`
+- `src/core/Framing.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/ShifterInternal.hpp`
+- `src/core/ShifterMixed.cpp`
+- `src/core/ShifterPixels.hpp`
+- `src/core/Tracer.cpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
+- `src/core/VideoGlue.hpp`
+- `src/core/YM2149.cpp`
+- `src/core/YM2149.hpp`
+- `src/gui/BeamInspector.cpp`
+- `src/gui/BeamInspector.hpp`
+- `src/gui/StScreenView.hpp`
+- `src/io/Dsp56001.hpp`
+- `src/io/Dsp56001Core.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 174 (66%)
-- INFERRED: 89 (34%)
+- EXTRACTED: 878 (99%)
+- INFERRED: 5 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

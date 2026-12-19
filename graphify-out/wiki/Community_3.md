@@ -1,78 +1,78 @@
 # Community 3
 
-> 163 nodes
+> 389 nodes
 
 ## Key Concepts
 
 - **subprocess** (293 connections)
 - **tempfile** (231 connections)
-- **shutil** (149 connections)
-- **check_headless_options.py** (31 connections) — `tools/check_headless_options.py`
-- **main()** (19 connections) — `tools/check_headless_options.py`
+- **argparse** (228 connections)
+- **sys** (204 connections)
+- **pathlib** (178 connections)
+- **json** (126 connections)
+- **os** (121 connections)
+- **check_compare_titles.py** (33 connections) — `tools/check_compare_titles.py`
+- **io** (31 connections)
+- **workstation.py** (27 connections) — `tools/workstation.py`
+- **run_video_sequences.py** (23 connections) — `tools/run_video_sequences.py`
+- **test_timing_oracle.py** (23 connections) — `tools/test_timing_oracle.py`
+- **run_all.py** (22 connections) — `tools/run_all.py`
+- **report_cases()** (21 connections) — `tools/suite_result.py`
 - **run_tt_boot.py** (19 connections) — `tools/run_tt_boot.py`
-- **rc_of()** (18 connections) — `tools/check_headless_options.py`
-- **check()** (17 connections) — `tools/check_headless_options.py`
-- **audit_vbl_witness.py** (16 connections) — `tools/audit_vbl_witness.py`
-- **sensitivity_unknown.py** (16 connections) — `tools/sensitivity_unknown.py`
-- **run_linux.py** (15 connections) — `tools/run_linux.py`
-- **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
-- **run_stcpu_bench.py** (14 connections) — `tools/run_stcpu_bench.py`
-- **run_vbl_entry_probe.py** (14 connections) — `tools/run_vbl_entry_probe.py`
-- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
-- **main()** (11 connections) — `tools/audit_vbl_witness.py`
-- **lot_2026_11_12()** (11 connections) — `tools/check_headless_options.py`
-- **main()** (11 connections) — `tools/drive_oracle.py`
-- **build_stcpu_bench.py** (11 connections) — `tools/build_stcpu_bench.py`
-- **run_determinism.py** (11 connections) — `tools/run_determinism.py`
-- **run_ikbd_menus.py** (11 connections) — `tools/run_ikbd_menus.py`
-- **test_fpu_transcendental_oracle.py** (11 connections) — `tools/test_fpu_transcendental_oracle.py`
-- **run_net()** (10 connections) — `tools/run_linux.py`
-- **audit_tos_patches.py** (10 connections) — `tools/audit_tos_patches.py`
-- **drive_oracle.py** (10 connections) — `tools/drive_oracle.py`
-- *... and 138 more nodes in this community*
+- **contextlib** (19 connections)
+- **check_workstation.py** (18 connections) — `tools/check_workstation.py`
+- **run_game_replay.py** (18 connections) — `tools/run_game_replay.py`
+- **run_spec512_truth.py** (18 connections) — `tools/run_spec512_truth.py`
+- **check_workstation_gui.py** (17 connections) — `tools/check_workstation_gui.py`
+- **rank_unknowns.py** (17 connections) — `tools/rank_unknowns.py`
+- **stage_web_data.py** (17 connections) — `tools/stage_web_data.py`
+- **collections** (17 connections)
+- **check_shell_tools.py** (16 connections) — `tools/check_shell_tools.py`
+- **check_suite_result.py** (16 connections) — `tools/check_suite_result.py`
+- *... and 364 more nodes in this community*
 
 ## Relationships
 
-- [Community 23](Community_23.md) (85 shared connections)
-- [Community 181](Community_181.md) (65 shared connections)
-- [Community 87](Community_87.md) (63 shared connections)
-- [Community 565](Community_565.md) (61 shared connections)
-- [Community 195](Community_195.md) (54 shared connections)
-- [Community 113](Community_113.md) (46 shared connections)
-- [Community 233](Community_233.md) (45 shared connections)
-- [Community 557](Community_557.md) (35 shared connections)
-- [Community 39](Community_39.md) (32 shared connections)
-- [Community 49](Community_49.md) (28 shared connections)
-- [Community 9](Community_9.md) (25 shared connections)
-- [Community 696](Community_696.md) (20 shared connections)
+- [Community 557](Community_557.md) (137 shared connections)
+- [Community 565](Community_565.md) (108 shared connections)
+- [Community 327](Community_327.md) (107 shared connections)
+- [Community 113](Community_113.md) (98 shared connections)
+- [Community 696](Community_696.md) (94 shared connections)
+- [Community 233](Community_233.md) (78 shared connections)
+- [Community 39](Community_39.md) (77 shared connections)
+- [Community 9](Community_9.md) (52 shared connections)
+- [Community 204](Community_204.md) (50 shared connections)
+- [Community 48](Community_48.md) (40 shared connections)
+- [Community 61](Community_61.md) (39 shared connections)
+- [Community 646](Community_646.md) (33 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `linux/src/mkinitrd.py`
+- `tools/audit_citations.py`
 - `tools/audit_tos_patches.py`
-- `tools/audit_vbl_witness.py`
-- `tools/build_stcpu_bench.py`
+- `tools/build_web_ocean.py`
+- `tools/build_workstation_starter.py`
+- `tools/check_atari_legend.py`
+- `tools/check_compare_titles.py`
+- `tools/check_cyclebench.py`
+- `tools/check_demozoo.py`
+- `tools/check_disk_assets.py`
+- `tools/check_env_locks.py`
+- `tools/check_fat12_structure.py`
+- `tools/check_fetch_disk.py`
+- `tools/check_floppy_dats.py`
+- `tools/check_fmovecr_oracle.py`
 - `tools/check_frame_grid.py`
+- `tools/check_game_replays.py`
+- `tools/check_gemdos_ab.py`
 - `tools/check_gui_captures.py`
-- `tools/check_headless_options.py`
-- `tools/drive_oracle.py`
-- `tools/libretro_netplay.py`
-- `tools/paint512/gen_prg.py`
-- `tools/run_determinism.py`
-- `tools/run_fpu_oracles.py`
-- `tools/run_hatari_suite.py`
-- `tools/run_ikbd_menus.py`
-- `tools/run_linux.py`
-- `tools/run_megaste_diag.py`
-- `tools/run_midi_sequencer.py`
-- `tools/run_stcpu_bench.py`
-- `tools/run_sting_boot.py`
-- `tools/run_tt_boot.py`
-- `tools/run_vbl_entry_probe.py`
 
 ## Audit Trail
 
-- EXTRACTED: 1123 (99%)
-- INFERRED: 6 (1%)
+- EXTRACTED: 2346 (99%)
+- INFERRED: 12 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

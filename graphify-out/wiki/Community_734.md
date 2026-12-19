@@ -1,30 +1,30 @@
 # Community 734
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **testIkbdMonitor()** (7 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.data()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
-- **main()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **period()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **main()** (5 connections) — `tools/run_printer.py`
+- **read_png()** (4 connections) — `tools/run_printer.py`
+- **program()** (3 connections) — `tools/run_printer.py`
+- **check()** (1 connections) — `tools/run_printer.py`
+- **ink()** (1 connections) — `tools/run_printer.py`
+- **Path** (1 connections)
+- **Programme GEMDOS : Bconout(PRN, octet) pour chaque octet de `payload`, puis…** (1 connections) — `tools/run_printer.py`
+- **(largeur, hauteur, rangées RVB) d'un PNG 8 bits RVB non entrelacé (util/Png).** (1 connections) — `tools/run_printer.py`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 419](Community_419.md) (2 shared connections)
-- [Community 558](Community_558.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_monitor_logic.cpp`
+- `tools/run_printer.py`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (82%)
-- INFERRED: 2 (18%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

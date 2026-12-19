@@ -1,30 +1,36 @@
 # Community 580
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **ArrayMemory** (9 connections) — `tests/paint_model_logic.cpp`
-- **.ArrayMemory()** (2 connections) — `tests/paint_model_logic.cpp`
-- **.write()** (2 connections) — `tests/paint_model_logic.cpp`
-- **.read()** (1 connections) — `tests/paint_model_logic.cpp`
+- **VideoWrite** (9 connections) — `src/core/VideoWriteLog.hpp`
+- **writesInLine()** (5 connections) — `src/core/BeamInspect.cpp`
+- **paletteAtLineStart()** (4 connections) — `src/core/BeamInspect.cpp`
+- **sortedByCycle()** (3 connections) — `src/core/BeamInspect.cpp`
+- **vector** (3 connections)
+- **array** (1 connections)
+- **pair** (1 connections)
 - **size_t** (1 connections)
-- **vector** (1 connections)
-- **bytes** (1 connections) — `tests/paint_model_logic.cpp`
-- **romFrom** (1 connections) — `tests/paint_model_logic.cpp`
-- **Memory** (1 connections)
+- **addr** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **frameCycle** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **pc** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **value** (1 connections) — `src/core/VideoWriteLog.hpp`
 
 ## Relationships
 
-- [Community 435](Community_435.md) (3 shared connections)
+- [Community 483](Community_483.md) (3 shared connections)
+- [Community 546](Community_546.md) (1 shared connections)
+- [Community 157](Community_157.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/paint_model_logic.cpp`
+- `src/core/BeamInspect.cpp`
+- `src/core/VideoWriteLog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 18 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

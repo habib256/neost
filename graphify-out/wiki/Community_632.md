@@ -1,39 +1,34 @@
 # Community 632
 
-> 7 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **FdcSound** (13 connections) — `src/io/Fdc.hpp`
-- **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
-- **Index** (1 connections) — `src/io/Fdc.hpp`
-- **MotorOff** (1 connections) — `src/io/Fdc.hpp`
-- **MotorOn** (1 connections) — `src/io/Fdc.hpp`
-- **Seek** (1 connections) — `src/io/Fdc.hpp`
-- **Step** (1 connections) — `src/io/Fdc.hpp`
+- **Options** (13 connections) — `src/gui/PaintFiles.cpp`
+- **crop** (1 connections) — `src/gui/PaintFiles.cpp`
+- **dither** (1 connections) — `src/gui/PaintFiles.cpp`
+- **optimize** (1 connections) — `src/gui/PaintFiles.cpp`
+- **planes** (1 connections) — `src/gui/PaintFiles.cpp`
+- **spc** (1 connections) — `src/gui/PaintFiles.cpp`
+- **spectrum** (1 connections) — `src/gui/PaintFiles.cpp`
+- **ste** (1 connections) — `src/gui/PaintFiles.cpp`
+- **x** (1 connections) — `src/gui/PaintFiles.cpp`
+- **y** (1 connections) — `src/gui/PaintFiles.cpp`
+- **zoom** (1 connections) — `src/gui/PaintFiles.cpp`
 
 ## Relationships
 
-- [Community 575](Community_575.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 474](Community_474.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 289](Community_289.md) (2 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.hpp`
-- `src/io/Fdc.hpp`
+- `src/gui/PaintFiles.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (76%)
-- INFERRED: 4 (24%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

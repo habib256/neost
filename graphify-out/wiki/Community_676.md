@@ -1,26 +1,33 @@
 # Community 676
 
-> 5 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Voice** (5 connections) — `src/audio/DriveSoundMix.hpp`
-- **vector** (2 connections)
-- **gain** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **pcm** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **pos** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **WebWorkstation** (12 connections) — `src/web/main_web.cpp`
+- **boot** (1 connections) — `src/web/main_web.cpp`
+- **clean** (1 connections) — `src/web/main_web.cpp`
+- **fast** (1 connections) — `src/web/main_web.cpp`
+- **fastWanted** (1 connections) — `src/web/main_web.cpp`
+- **poweredOff** (1 connections) — `src/web/main_web.cpp`
+- **shutdown** (1 connections) — `src/web/main_web.cpp`
+- **shutT0** (1 connections) — `src/web/main_web.cpp`
+- **t0** (1 connections) — `src/web/main_web.cpp`
+- **userInput** (1 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 189](Community_189.md) (2 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
+- [Community 783](Community_783.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

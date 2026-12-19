@@ -4,13 +4,14 @@
 
 ## Key Concepts
 
-- **frame()** (3 connections) — `src/web/main_web.cpp`
+- **frame()** (4 connections) — `src/web/main_web.cpp`
 - **turn()** (3 connections) — `src/web/main_web.cpp`
 - **function** (2 connections)
 
 ## Relationships
 
 - [Community 68](Community_68.md) (2 shared connections)
+- [Community 157](Community_157.md) (1 shared connections)
 
 ## Source Files
 
@@ -18,8 +19,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (83%)
+- INFERRED: 1 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

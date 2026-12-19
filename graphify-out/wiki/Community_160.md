@@ -15,8 +15,8 @@
 - **.autoStartProgram()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.takeHostJournalKept()** (2 connections) — `src/io/GemdosHd.hpp`
 - **pair** (2 connections)
-- **set** (2 connections)
 - **size_t** (2 connections)
+- **set** (2 connections)
 - **file_time_type** (1 connections)
 - **perms** (1 connections)
 - **driveNumber** (1 connections) — `src/io/GemdosHd.hpp`
@@ -35,7 +35,7 @@
 
 - [Community 17](Community_17.md) (13 shared connections)
 - [Community 114](Community_114.md) (1 shared connections)
-- [Community 207](Community_207.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
 - [Community 640](Community_640.md) (1 shared connections)
 - [Community 118](Community_118.md) (1 shared connections)
 

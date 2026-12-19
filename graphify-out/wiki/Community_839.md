@@ -4,23 +4,24 @@
 
 ## Key Concepts
 
-- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
-- **file** (1 connections) — `src/android/AndroidRoms.hpp`
-- **label** (1 connections) — `src/android/AndroidRoms.hpp`
-- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
+- **PageSpan** (7 connections) — `src/core/HeatMapView.hpp`
+- **end** (1 connections) — `src/core/HeatMapView.hpp`
+- **first** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 364](Community_364.md) (1 shared connections)
+- [Community 157](Community_157.md) (2 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

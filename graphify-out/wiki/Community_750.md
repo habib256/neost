@@ -1,24 +1,28 @@
 # Community 750
 
-> 3 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **retro_memory_map** (3 connections) — `src/libretro/libretro.h`
-- **descriptors** (1 connections) — `src/libretro/libretro.h`
-- **num_descriptors** (1 connections) — `src/libretro/libretro.h`
+- **Stats** (7 connections) — `src/net/MidiRing.hpp`
+- **accepted** (1 connections) — `src/net/MidiRing.hpp`
+- **duplicate** (1 connections) — `src/net/MidiRing.hpp`
+- **foreign** (1 connections) — `src/net/MidiRing.hpp`
+- **lost** (1 connections) — `src/net/MidiRing.hpp`
+- **malformed** (1 connections) — `src/net/MidiRing.hpp`
+- **overflow** (1 connections) — `src/net/MidiRing.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/net/MidiRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

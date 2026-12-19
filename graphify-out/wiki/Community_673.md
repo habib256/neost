@@ -1,33 +1,32 @@
 # Community 673
 
-> 6 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Bind** (13 connections) — `src/libretro/InputMap.hpp`
-- **defaultBind()** (7 connections) — `src/libretro/InputMap.cpp`
-- **bindOf()** (4 connections) — `src/libretro/InputMap.cpp`
-- **keyBind()** (3 connections) — `src/libretro/InputMap.cpp`
-- **act** (1 connections) — `src/libretro/InputMap.hpp`
-- **arg** (1 connections) — `src/libretro/InputMap.hpp`
+- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
+- **epoch** (1 connections) — `src/core/Cpu68k.cpp`
+- **kLenSlots** (1 connections) — `src/core/Cpu68k.cpp`
+- **len** (1 connections) — `src/core/Cpu68k.cpp`
+- **pc** (1 connections) — `src/core/Cpu68k.cpp`
+- **pending** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotExt** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotLen** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotOp** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotPc** (1 connections) — `src/core/Cpu68k.cpp`
 
 ## Relationships
 
-- [Community 294](Community_294.md) (6 shared connections)
-- [Community 425](Community_425.md) (4 shared connections)
-- [Community 529](Community_529.md) (2 shared connections)
-- [Community 616](Community_616.md) (1 shared connections)
-- [Community 482](Community_482.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.cpp`
-- `src/libretro/InputMap.hpp`
+- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

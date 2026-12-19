@@ -1,37 +1,40 @@
 # Community 578
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Set** (9 connections) — `src/audio/DriveSoundMix.hpp`
-- **.detect()** (6 connections) — `src/audio/DriveSoundMix.hpp`
-- **string** (5 connections)
-- **.fromName()** (4 connections) — `src/audio/DriveSoundMix.hpp`
-- **.folder()** (3 connections) — `src/audio/DriveSoundMix.hpp`
-- **.name()** (3 connections) — `src/audio/DriveSoundMix.hpp`
-- **exists()** (3 connections) — `src/audio/DriveSoundMix.cpp`
-- **Mame** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **None** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **Steem** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **MoiraInfo_cpp.h** (11 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::availabilityMask()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::isAvailable()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::getAddrMask()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Mode** (3 connections)
+- **Moira::getCacrMask()** (2 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasCPI()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasExternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasInternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasMMU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
 
 ## Relationships
 
-- [Community 189](Community_189.md) (5 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 474](Community_474.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 658](Community_658.md) (1 shared connections)
+- [Community 2](Community_2.md) (8 shared connections)
+- [Community 0](Community_0.md) (3 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.cpp`
-- `src/audio/DriveSoundMix.hpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraInfo_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 27 (87%)
+- INFERRED: 4 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

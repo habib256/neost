@@ -1,76 +1,67 @@
 # Community 303
 
-> 63 nodes
+> 77 nodes
 
 ## Key Concepts
 
-- **.liveNow()** (103 connections) — `src/core/Scheduler.hpp`
-- **.schedule()** (58 connections) — `src/core/Scheduler.hpp`
-- **.cancel()** (50 connections) — `src/core/Scheduler.hpp`
-- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
-- **.write8()** (25 connections) — `src/core/DmaSound.hpp`
-- **.firingDue()** (24 connections) — `src/core/Scheduler.hpp`
-- **Audit Hatari, 5ᵉ passe : statuts remis en phase, chantiers Super Hang-On et Rick Dangerous (2026-07-07, complétée le 2026-07-08)** (21 connections) — `CHANGELOG.md`
-- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
-- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.setXsint()** (14 connections) — `src/core/DmaSound.hpp`
-- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (12 connections) — `CHANGELOG.md`
-- **.onHbl()** (11 connections) — `src/core/Machine.hpp`
-- **DmaSound::fifoRefill()** (10 connections) — `src/core/DmaSound.cpp`
-- **.reset()** (10 connections) — `src/io/MidiAcia.hpp`
-- **.fifoRefill()** (9 connections) — `src/core/DmaSound.hpp`
-- **.reset()** (9 connections) — `src/core/DmaSound.hpp`
-- **.setJoystick()** (9 connections) — `src/io/Ikbd.hpp`
-- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
-- **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
-- **Machine::onTbiEdge()** (9 connections) — `src/core/Machine.cpp`
-- **.liveCounter()** (8 connections) — `src/core/DmaSound.hpp`
-- **Machine::armDspSlice()** (8 connections) — `src/core/Machine.cpp`
-- **.advanceMicrowire()** (7 connections) — `src/core/DmaSound.hpp`
-- **.applyHpfStereo()** (7 connections) — `src/core/DmaSound.hpp`
-- **.armFrameEnd()** (7 connections) — `src/core/DmaSound.hpp`
-- *... and 38 more nodes in this community*
+- **Bus.cpp** (140 connections) — `src/core/Bus.cpp`
+- **.peekMapped8()** (31 connections) — `src/core/Bus.hpp`
+- **.read8Slow()** (30 connections) — `src/core/Bus.hpp`
+- **.normalizeAddress()** (29 connections) — `src/core/Bus.hpp`
+- **.mmuTranslate()** (28 connections) — `src/core/Bus.hpp`
+- **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
+- **.wide32()** (24 connections) — `src/core/Bus.hpp`
+- **.busFault()** (23 connections) — `src/core/Bus.hpp`
+- **.peek8()** (22 connections) — `src/core/Bus.hpp`
+- **.write8Slow()** (20 connections) — `src/core/Bus.hpp`
+- **.dmaWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **.busFaultN()** (16 connections) — `src/core/Bus.hpp`
+- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
+- **.ramAt()** (14 connections) — `src/core/Bus.hpp`
+- **.stRamWindowEnd()** (14 connections) — `src/core/Bus.hpp`
+- **.busFaultNSlow()** (13 connections) — `src/core/Bus.hpp`
+- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.pokeRam8()** (12 connections) — `src/core/Bus.hpp`
+- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
+- **.novaMemorySelect()** (11 connections) — `src/core/Bus.hpp`
+- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
+- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
+- *... and 52 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (59 shared connections)
-- [Community 13](Community_13.md) (48 shared connections)
-- [Community 419](Community_419.md) (29 shared connections)
-- [Community 268](Community_268.md) (26 shared connections)
-- [Community 714](Community_714.md) (25 shared connections)
-- [Community 7](Community_7.md) (17 shared connections)
-- [Community 25](Community_25.md) (17 shared connections)
-- [Community 10](Community_10.md) (16 shared connections)
-- [Community 40](Community_40.md) (15 shared connections)
-- [Community 545](Community_545.md) (14 shared connections)
-- [Community 71](Community_71.md) (11 shared connections)
+- [Community 14](Community_14.md) (88 shared connections)
+- [Community 20](Community_20.md) (38 shared connections)
+- [Community 359](Community_359.md) (19 shared connections)
+- [Community 800](Community_800.md) (19 shared connections)
+- [Community 27](Community_27.md) (14 shared connections)
+- [Community 98](Community_98.md) (14 shared connections)
+- [Community 182](Community_182.md) (13 shared connections)
+- [Community 140](Community_140.md) (11 shared connections)
+- [Community 203](Community_203.md) (10 shared connections)
+- [Community 81](Community_81.md) (9 shared connections)
 - [Community 592](Community_592.md) (8 shared connections)
+- [Community 18](Community_18.md) (8 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/CYCLE_ACCURACY.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/STCPU_BENCH.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/PERFORMANCE.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
 - `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/Scheduler.hpp`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdMcu.cpp`
-- `src/io/Mfp.cpp`
-- `src/io/Mfp.hpp`
-- `src/io/MidiAcia.cpp`
-- `src/io/MidiAcia.hpp`
+- `src/io/Fdc.cpp`
+- `tests/mmu_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 154 (27%)
-- INFERRED: 412 (73%)
+- EXTRACTED: 273 (43%)
+- INFERRED: 364 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

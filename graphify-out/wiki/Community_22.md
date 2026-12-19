@@ -1,11 +1,13 @@
 # Community 22
 
-> 43 nodes
+> 45 nodes
 
 ## Key Concepts
 
 - **UsbDevice** (67 connections) — `src/io/UsbDevice.hpp`
 - **.image()** (2 connections) — `src/io/UsbDevice.hpp`
+- **.undoCan()** (2 connections) — `src/io/UsbDevice.hpp`
+- **.undoMark()** (2 connections) — `src/io/UsbDevice.hpp`
 - **string** (2 connections)
 - **.reset()** (1 connections) — `src/io/UsbDevice.hpp`
 - **setup_** (1 connections) — `src/io/UsbDevice.hpp`
@@ -27,15 +29,14 @@
 - **diskTransfer_** (1 connections) — `src/io/UsbDevice.hpp`
 - **halt_** (1 connections) — `src/io/UsbDevice.hpp`
 - **idle_** (1 connections) — `src/io/UsbDevice.hpp`
-- **idleElapsed_** (1 connections) — `src/io/UsbDevice.hpp`
-- **keys_** (1 connections) — `src/io/UsbDevice.hpp`
-- *... and 18 more nodes in this community*
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 288](Community_288.md) (12 shared connections)
-- [Community 147](Community_147.md) (6 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 288](Community_288.md) (10 shared connections)
+- [Community 147](Community_147.md) (5 shared connections)
+- [Community 746](Community_746.md) (3 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 414](Community_414.md) (1 shared connections)
 - [Community 758](Community_758.md) (1 shared connections)
 - [Community 45](Community_45.md) (1 shared connections)
@@ -49,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 68 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 68 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

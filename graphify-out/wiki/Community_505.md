@@ -1,58 +1,53 @@
 # Community 505
 
-> 32 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **GlScreen** (11 connections) — `src/gui/StScreenView.hpp`
+- **ContentRegion** (11 connections) — `src/core/Framing.hpp`
 - **drawStKiosk()** (11 connections) — `src/gui/StScreenView.cpp`
-- **ContentRegion** (10 connections) — `src/core/Framing.hpp`
 - **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
 - **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
 - **fitScreen()** (6 connections) — `src/gui/StScreenView.cpp`
-- **.blitTexFullscreen()** (5 connections) — `src/gui/StScreenView.hpp`
-- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
 - **GlScreen** (4 connections)
+- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
 - **App** (3 connections)
-- **.drawFullscreen()** (2 connections) — `src/gui/StScreenView.hpp`
-- **.init()** (2 connections) — `src/gui/StScreenView.hpp`
-- **.update()** (2 connections) — `src/gui/StScreenView.hpp`
-- **GLuint** (2 connections)
 - **h** (1 connections) — `src/core/Framing.hpp`
 - **w** (1 connections) — `src/core/Framing.hpp`
 - **x** (1 connections) — `src/core/Framing.hpp`
 - **y** (1 connections) — `src/core/Framing.hpp`
 - **GLuint** (1 connections)
-- **h** (1 connections) — `src/gui/StScreenView.hpp`
-- **sx** (1 connections) — `src/gui/StScreenView.hpp`
-- **sy** (1 connections) — `src/gui/StScreenView.hpp`
-- **tex** (1 connections) — `src/gui/StScreenView.hpp`
-- **w** (1 connections) — `src/gui/StScreenView.hpp`
 - **fullH** (1 connections) — `src/gui/StScreenView.cpp`
-- *... and 7 more nodes in this community*
+- **fullW** (1 connections) — `src/gui/StScreenView.cpp`
+- **h** (1 connections) — `src/gui/StScreenView.cpp`
+- **u0** (1 connections) — `src/gui/StScreenView.cpp`
+- **u1** (1 connections) — `src/gui/StScreenView.cpp`
+- **v0** (1 connections) — `src/gui/StScreenView.cpp`
+- **v1** (1 connections) — `src/gui/StScreenView.cpp`
+- **w** (1 connections) — `src/gui/StScreenView.cpp`
 
 ## Relationships
 
-- [Community 182](Community_182.md) (9 shared connections)
-- [Community 757](Community_757.md) (6 shared connections)
+- [Community 719](Community_719.md) (7 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
 - [Community 43](Community_43.md) (4 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 745](Community_745.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
+- [Community 636](Community_636.md) (1 shared connections)
 - [Community 668](Community_668.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/Framing.hpp`
 - `src/gui/CrtEffectStack.h`
 - `src/gui/StScreenView.cpp`
-- `src/gui/StScreenView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 50 (79%)
-- INFERRED: 13 (21%)
+- EXTRACTED: 39 (83%)
+- INFERRED: 8 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

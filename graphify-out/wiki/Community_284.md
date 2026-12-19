@@ -1,59 +1,56 @@
 # Community 284
 
-> 26 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **demo_corpus.py** (22 connections) — `tools/demo_corpus.py`
-- **workstation_media.py** (12 connections) — `tools/workstation_media.py`
-- **extract()** (8 connections) — `tools/demo_corpus.py`
-- **fetch()** (7 connections) — `tools/demo_corpus.py`
-- **acquire_one()** (6 connections) — `tools/workstation_media.py`
-- **acquire()** (6 connections) — `tools/workstation_media.py`
-- **download()** (6 connections) — `tools/workstation_media.py`
-- **validate()** (6 connections) — `tools/workstation_media.py`
-- **urllib_request** (6 connections)
-- **download()** (5 connections) — `tools/demo_corpus.py`
-- **Archive** (4 connections) — `tools/workstation_media.py`
-- **fat12_root_files()** (4 connections) — `tools/demo_corpus.py`
-- **msa_to_st()** (4 connections) — `tools/demo_corpus.py`
-- **Path** (4 connections)
-- **digest()** (3 connections) — `tools/demo_corpus.py`
-- **dataclasses** (2 connections)
-- **http_client** (2 connections)
-- **Écrit l'archive après vérification : un fichier présent sous `path` est…** (1 connections) — `tools/demo_corpus.py`
-- **Corpus des démos Falcon, TT et STE : téléchargement, vérification, extraction.…** (1 connections) — `tools/demo_corpus.py`
-- **Décode une image MSA : en-tête de cinq mots, puis par piste une longueur et des…** (1 connections) — `tools/demo_corpus.py`
-- **Fichiers de la racine d'une disquette FAT12 : {nom: octets}.** (1 connections) — `tools/demo_corpus.py`
-- **Extrait dans `dest`. `cmake -E tar` rend lisibles les archives faites sur…** (1 connections) — `tools/demo_corpus.py`
-- **Complète le corpus ; `names` limite aux archives nommées. Rend le nombre…** (1 connections) — `tools/demo_corpus.py`
-- **Acquisition locale des archives binaires utilisées par le poste de travail.** (1 connections) — `tools/workstation_media.py`
-- **Renvoie les deux archives épinglées après validation de leurs empreintes.** (1 connections) — `tools/workstation_media.py`
-- *... and 1 more nodes in this community*
+- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **size_t** (14 connections)
+- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **CarryReport** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **rememberJournalMark()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **brought** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **left** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (9 shared connections)
-- [Community 233](Community_233.md) (6 shared connections)
-- [Community 65](Community_65.md) (4 shared connections)
-- [Community 696](Community_696.md) (3 shared connections)
-- [Community 195](Community_195.md) (3 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 181](Community_181.md) (1 shared connections)
-- [Community 354](Community_354.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
+- [Community 49](Community_49.md) (10 shared connections)
+- [Community 207](Community_207.md) (7 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 172](Community_172.md) (4 shared connections)
+- [Community 52](Community_52.md) (3 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 477](Community_477.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
+- [Community 99](Community_99.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/demo_corpus.py`
-- `tools/workstation_media.py`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 50 (82%)
+- INFERRED: 11 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

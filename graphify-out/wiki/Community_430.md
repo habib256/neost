@@ -32,9 +32,10 @@
 ## Relationships
 
 - [Community 549](Community_549.md) (20 shared connections)
-- [Community 20](Community_20.md) (10 shared connections)
+- [Community 20](Community_20.md) (9 shared connections)
 - [Community 689](Community_689.md) (2 shared connections)
-- [Community 770](Community_770.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 

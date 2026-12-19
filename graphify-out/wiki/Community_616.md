@@ -1,40 +1,35 @@
 # Community 616
 
-> 15 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Options** (14 connections) — `src/libretro/InputMap.cpp`
-- **Ports** (5 connections) — `src/libretro/InputMap.cpp`
-- **accel** (1 connections) — `src/libretro/InputMap.cpp`
-- **autofirePeriod** (1 connections) — `src/libretro/InputMap.cpp`
-- **binds** (1 connections) — `src/libretro/InputMap.cpp`
-- **deadzone** (1 connections) — `src/libretro/InputMap.cpp`
-- **leftStick** (1 connections) — `src/libretro/InputMap.cpp`
-- **mouseDeadzone** (1 connections) — `src/libretro/InputMap.cpp`
-- **mouseRadial** (1 connections) — `src/libretro/InputMap.cpp`
-- **mouseStick** (1 connections) — `src/libretro/InputMap.cpp`
-- **Auto** (1 connections) — `src/libretro/InputMap.cpp`
-- **Normal** (1 connections) — `src/libretro/InputMap.cpp`
-- **Swapped** (1 connections) — `src/libretro/InputMap.cpp`
-- **profiles** (1 connections) — `src/libretro/InputMap.cpp`
-- **routes** (1 connections) — `src/libretro/InputMap.cpp`
+- **Rig** (12 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.due()** (3 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.warm()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_autosend_logic.cpp`
 
 ## Relationships
 
-- [Community 673](Community_673.md) (1 shared connections)
-- [Community 432](Community_432.md) (1 shared connections)
-- [Community 294](Community_294.md) (1 shared connections)
-- [Community 482](Community_482.md) (1 shared connections)
+- [Community 419](Community_419.md) (4 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.cpp`
+- `tests/ikbd_autosend_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (81%)
+- INFERRED: 3 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

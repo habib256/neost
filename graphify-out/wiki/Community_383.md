@@ -1,12 +1,13 @@
 # Community 383
 
-> 30 nodes
+> 22 nodes
 
 ## Key Concepts
 
+- **busLevel()** (17 connections) — `tests/fastram_fastpath_logic.cpp`
 - **fastram_fastpath_logic.cpp** (17 connections) — `tests/fastram_fastpath_logic.cpp`
-- **ArchState** (15 connections) — `src/core/Cpu68k.hpp`
 - **Trace** (10 connections) — `tests/fastram_fastpath_logic.cpp`
+- **.setHeatSink()** (8 connections) — `src/core/Bus.hpp`
 - **runCpu()** (8 connections) — `tests/fastram_fastpath_logic.cpp`
 - **cpuLevel()** (6 connections) — `tests/fastram_fastpath_logic.cpp`
 - **expect()** (5 connections) — `tests/fastram_fastpath_logic.cpp`
@@ -18,37 +19,38 @@
 - **romFrom()** (3 connections) — `tests/fastram_fastpath_logic.cpp`
 - **sameArch()** (3 connections) — `tests/fastram_fastpath_logic.cpp`
 - **pair** (1 connections)
-- **a** (1 connections) — `src/core/Cpu68k.hpp`
-- **busClock** (1 connections) — `src/core/Cpu68k.hpp`
-- **d** (1 connections) — `src/core/Cpu68k.hpp`
-- **halted** (1 connections) — `src/core/Cpu68k.hpp`
-- **irc** (1 connections) — `src/core/Cpu68k.hpp`
-- **ird** (1 connections) — `src/core/Cpu68k.hpp`
-- **pc0** (1 connections) — `src/core/Cpu68k.hpp`
-- **sr** (1 connections) — `src/core/Cpu68k.hpp`
-- **ssp** (1 connections) — `src/core/Cpu68k.hpp`
-- **stopped** (1 connections) — `src/core/Cpu68k.hpp`
-- **usp** (1 connections) — `src/core/Cpu68k.hpp`
-- *... and 5 more nodes in this community*
+- **HeatMap** (1 connections)
+- **Machine** (1 connections)
+- **arch** (1 connections) — `tests/fastram_fastpath_logic.cpp`
+- **db** (1 connections) — `tests/fastram_fastpath_logic.cpp`
+- **dt** (1 connections) — `tests/fastram_fastpath_logic.cpp`
+- **ram** (1 connections) — `tests/fastram_fastpath_logic.cpp`
+- **watched** (1 connections) — `tests/fastram_fastpath_logic.cpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (5 shared connections)
+- [Community 20](Community_20.md) (9 shared connections)
 - [Community 405](Community_405.md) (4 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 401](Community_401.md) (2 shared connections)
+- [Community 303](Community_303.md) (2 shared connections)
 - [Community 359](Community_359.md) (2 shared connections)
-- [Community 770](Community_770.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 468](Community_468.md) (1 shared connections)
+- [Community 104](Community_104.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 - [Community 592](Community_592.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `src/core/Bus.hpp`
 - `tests/fastram_fastpath_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 59 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 50 (76%)
+- INFERRED: 16 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

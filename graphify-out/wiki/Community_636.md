@@ -1,38 +1,38 @@
 # Community 636
 
-> 13 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
-- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
-- **.shapeWrites()** (2 connections) — `src/core/YM2149.hpp`
-- **.YmDump()** (2 connections) — `src/headless/YmDump.hpp`
-- **.save()** (2 connections) — `src/headless/YmDump.hpp`
-- **YM2149** (2 connections)
-- **array** (1 connections)
-- **vector** (1 connections)
-- **changed_** (1 connections) — `src/headless/YmDump.hpp`
-- **clock_** (1 connections) — `src/headless/YmDump.hpp`
-- **frames_** (1 connections) — `src/headless/YmDump.hpp`
-- **rate_** (1 connections) — `src/headless/YmDump.hpp`
-- **writes_** (1 connections) — `src/headless/YmDump.hpp`
+- **GlScreen** (12 connections) — `src/gui/StScreenView.hpp`
+- **.blitTexFullscreen()** (5 connections) — `src/gui/StScreenView.hpp`
+- **.drawFullscreen()** (2 connections) — `src/gui/StScreenView.hpp`
+- **.init()** (2 connections) — `src/gui/StScreenView.hpp`
+- **.update()** (2 connections) — `src/gui/StScreenView.hpp`
+- **GLuint** (2 connections)
+- **h** (1 connections) — `src/gui/StScreenView.hpp`
+- **sx** (1 connections) — `src/gui/StScreenView.hpp`
+- **sy** (1 connections) — `src/gui/StScreenView.hpp`
+- **tex** (1 connections) — `src/gui/StScreenView.hpp`
+- **w** (1 connections) — `src/gui/StScreenView.hpp`
 
 ## Relationships
 
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 719](Community_719.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.hpp`
-- `src/headless/YmDump.hpp`
+- `src/gui/StScreenView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 15 (83%)
+- INFERRED: 3 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

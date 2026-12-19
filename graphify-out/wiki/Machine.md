@@ -50,9 +50,9 @@
 - .stepInstruction() `EXTRACTED`
 - .loadState() `EXTRACTED`
 - .stateMatchesSession_() `EXTRACTED`
+- .loadStateBody_() `EXTRACTED`
 - Machine::wireCrossbar() `EXTRACTED`
 - .mouseEvent() `EXTRACTED`
-- .loadStateBody_() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
 - .loadStateWithMedia() `EXTRACTED`
 - .appendMediaState_() `EXTRACTED`
@@ -78,9 +78,9 @@
 - drawBeamInspector() `INFERRED`
 - adoptStateMachine() `INFERRED`
 - beginDraw() `INFERRED`
+- FalconAudio `EXTRACTED`
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
-- testDataCycleNested030() `INFERRED`
 - *…and 67 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---

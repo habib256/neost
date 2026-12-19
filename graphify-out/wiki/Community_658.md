@@ -1,32 +1,37 @@
 # Community 658
 
-> 6 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
-- **joinLoop()** (3 connections) — `src/audio/DriveSoundMix.cpp`
-- **shapeClip()** (3 connections) — `src/audio/DriveSoundMix.cpp`
-- **vector** (3 connections)
-- **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
+- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
+- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
+- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
+- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
+- **string** (3 connections)
+- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
+- **map** (1 connections)
+- **time_point** (1 connections)
+- **asked** (1 connections) — `src/net/NatBackend.cpp`
+- **on** (1 connections) — `src/net/NatBackend.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 474](Community_474.md) (3 shared connections)
-- [Community 578](Community_578.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
+- [Community 69](Community_69.md) (4 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.cpp`
-- `src/audio/DriveSoundMix.hpp`
+- `src/net/NatBackend.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,25 +1,31 @@
 # Community 759
 
-> 3 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **retro_variable** (3 connections) — `src/libretro/libretro.h`
-- **key** (1 connections) — `src/libretro/libretro.h`
-- **value** (1 connections) — `src/libretro/libretro.h`
+- **make_blitter_test.py** (8 connections) — `tools/make_blitter_test.py`
+- **dbra()** (3 connections) — `tools/make_blitter_test.py`
+- **w()** (3 connections) — `tools/make_blitter_test.py`
+- **bra_s()** (2 connections) — `tools/make_blitter_test.py`
+- **l()** (2 connections) — `tools/make_blitter_test.py`
+- **label()** (2 connections) — `tools/make_blitter_test.py`
+- **wsum()** (2 connections) — `tools/make_blitter_test.py`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 696](Community_696.md) (4 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tools/make_blitter_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,11 +1,12 @@
 # Community 752
 
-> 15 nodes
+> 16 nodes
 
 ## Key Concepts
 
 - **.initDrives()** (12 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::unmount()** (8 connections) — `src/io/GemdosHd.cpp`
+- **.setHostJournal()** (7 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::reset()** (7 connections) — `src/io/GemdosHd.cpp`
 - **.clearAllFileHandles()** (5 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::GemdosHd()** (5 connections) — `src/io/GemdosHd.cpp`
@@ -22,12 +23,15 @@
 
 ## Relationships
 
-- [Community 114](Community_114.md) (11 shared connections)
-- [Community 17](Community_17.md) (9 shared connections)
+- [Community 114](Community_114.md) (12 shared connections)
+- [Community 17](Community_17.md) (10 shared connections)
 - [Community 20](Community_20.md) (3 shared connections)
-- [Community 823](Community_823.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 - [Community 406](Community_406.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
@@ -38,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 34 (74%)
-- INFERRED: 12 (26%)
+- EXTRACTED: 36 (69%)
+- INFERRED: 16 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

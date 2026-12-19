@@ -1,25 +1,31 @@
 # Community 707
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **KioskKey** (4 connections) — `src/gui/KioskMenu.hpp`
-- **kind** (1 connections) — `src/gui/KioskMenu.hpp`
-- **label** (1 connections) — `src/gui/KioskMenu.hpp`
-- **scancode** (1 connections) — `src/gui/KioskMenu.hpp`
+- **Minimap** (14 connections) — `src/core/HeatMapView.hpp`
+- **corner** (1 connections) — `src/core/HeatMapView.hpp`
+- **shown** (1 connections) — `src/core/HeatMapView.hpp`
+- **t** (1 connections) — `src/core/HeatMapView.hpp`
+- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **x1** (1 connections) — `src/core/HeatMapView.hpp`
+- **y0** (1 connections) — `src/core/HeatMapView.hpp`
+- **y1** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 18](Community_18.md) (4 shared connections)
+- [Community 157](Community_157.md) (2 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/KioskMenu.hpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

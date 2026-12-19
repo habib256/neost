@@ -1,61 +1,52 @@
 # Community 80
 
-> 82 nodes
+> 47 nodes
 
 ## Key Concepts
 
-- **libretro_fuzz.py** (48 connections) — `tools/libretro_fuzz.py`
-- **state_diff()** (15 connections) — `tools/run_libretro.py`
-- **Game** (11 connections) — `tools/libretro_frontend.py`
-- **clear_inputs()** (11 connections) — `tools/libretro_fuzz.py`
-- **set_inputs()** (11 connections) — `tools/libretro_fuzz.py`
-- **scripted()** (10 connections) — `tools/libretro_fuzz.py`
-- **replay_from()** (9 connections) — `tools/libretro_fuzz.py`
-- **stage_rollback()** (8 connections) — `tools/libretro_fuzz.py`
-- **stage_disk()** (7 connections) — `tools/libretro_fuzz.py`
-- **stage_reload()** (7 connections) — `tools/libretro_fuzz.py`
-- **AvInfo** (6 connections) — `tools/libretro_frontend.py`
-- **child()** (6 connections) — `tools/libretro_fuzz.py`
-- **stage_osk()** (6 connections) — `tools/libretro_fuzz.py`
-- **stage_tails()** (6 connections) — `tools/libretro_fuzz.py`
-- **state_core()** (6 connections) — `tools/libretro_fuzz.py`
-- **state_report()** (6 connections) — `tools/libretro_fuzz.py`
-- **asan_env()** (6 connections) — `tools/run_libretro.py`
-- **asan_python()** (6 connections) — `tools/run_libretro.py`
-- **Log** (5 connections) — `tools/libretro_fuzz.py`
-- **digest()** (5 connections) — `tools/libretro_fuzz.py`
-- **main()** (5 connections) — `tools/libretro_fuzz.py`
-- **same_state()** (5 connections) — `tools/libretro_fuzz.py`
-- **stage_chaos()** (5 connections) — `tools/libretro_fuzz.py`
-- **case_env_ignored()** (5 connections) — `tools/run_libretro.py`
-- **case_state_audio_phase()** (5 connections) — `tools/run_libretro.py`
-- *... and 57 more nodes in this community*
+- **Rig** (24 connections) — `tests/falcon_ide_logic.cpp`
+- **IdeRig** (22 connections) — `tests/cdrom_logic.cpp`
+- **.ideRead8()** (8 connections) — `src/io/FalconIde.hpp`
+- **.ideWrite8()** (8 connections) — `src/io/FalconIde.hpp`
+- **width_** (3 connections) — `src/io/FalconIde.hpp`
+- **.run()** (2 connections) — `tests/falcon_ide_logic.cpp`
+- **.run()** (2 connections) — `tests/cdrom_logic.cpp`
+- **.rd()** (2 connections) — `tests/falcon_ide_logic.cpp`
+- **.rd()** (2 connections) — `tests/cdrom_logic.cpp`
+- **.wr()** (2 connections) — `tests/falcon_ide_logic.cpp`
+- **.wr()** (2 connections) — `tests/cdrom_logic.cpp`
+- **.rdw()** (2 connections) — `tests/falcon_ide_logic.cpp`
+- **.wrw()** (2 connections) — `tests/falcon_ide_logic.cpp`
+- **.wrw()** (2 connections) — `tests/cdrom_logic.cpp`
+- **.rdw()** (2 connections) — `tests/cdrom_logic.cpp`
+- **FalconIde** (1 connections)
+- **Scheduler** (1 connections)
+- **CMD** (1 connections) — `tests/cdrom_logic.cpp`
+- **CNT** (1 connections) — `tests/cdrom_logic.cpp`
+- **CTL** (1 connections) — `tests/cdrom_logic.cpp`
+- **CYL_HI** (1 connections) — `tests/cdrom_logic.cpp`
+- **CYL_LO** (1 connections) — `tests/cdrom_logic.cpp`
+- **DATA** (1 connections) — `tests/cdrom_logic.cpp`
+- **ERR** (1 connections) — `tests/cdrom_logic.cpp`
+- **HEAD** (1 connections) — `tests/cdrom_logic.cpp`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (28 shared connections)
-- [Community 19](Community_19.md) (8 shared connections)
-- [Community 104](Community_104.md) (3 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 867](Community_867.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 181](Community_181.md) (2 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 394](Community_394.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 233](Community_233.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
+- [Community 64](Community_64.md) (7 shared connections)
+- [Community 419](Community_419.md) (4 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/libretro_frontend.py`
-- `tools/libretro_fuzz.py`
-- `tools/run_libretro.py`
+- `src/io/FalconIde.hpp`
+- `tests/cdrom_logic.cpp`
+- `tests/falcon_ide_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 190 (98%)
-- INFERRED: 3 (2%)
+- EXTRACTED: 51 (78%)
+- INFERRED: 14 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

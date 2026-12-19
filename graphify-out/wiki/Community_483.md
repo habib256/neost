@@ -1,47 +1,49 @@
 # Community 483
 
-> 21 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.reg()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.command()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.finish()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.select()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **live** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **psg** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **sched** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **BeamInspect.cpp** (22 connections) — `src/core/BeamInspect.cpp`
+- **runToward()** (13 connections) — `src/core/BeamInspect.cpp`
+- **Target** (6 connections)
+- **.breakHit()** (4 connections) — `src/io/Dsp56001.hpp`
+- **nextLine()** (4 connections) — `src/core/BeamInspect.cpp`
+- **nextVbl()** (4 connections) — `src/core/BeamInspect.cpp`
+- **reached()** (4 connections) — `src/core/BeamInspect.cpp`
+- **nextFrame()** (3 connections) — `src/core/BeamInspect.cpp`
+- **targetAhead()** (3 connections) — `src/core/BeamInspect.cpp`
+- **beamToPixel()** (2 connections) — `src/core/BeamInspect.cpp`
+- **pixelToBeam()** (2 connections) — `src/core/BeamInspect.cpp`
+- **registerName()** (2 connections) — `src/core/BeamInspect.cpp`
+- **string** (1 connections)
+- **List** (1 connections)
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 419](Community_419.md) (4 shared connections)
-- [Community 206](Community_206.md) (3 shared connections)
-- [Community 314](Community_314.md) (2 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 165](Community_165.md) (5 shared connections)
+- [Community 454](Community_454.md) (3 shared connections)
+- [Community 580](Community_580.md) (3 shared connections)
+- [Community 179](Community_179.md) (2 shared connections)
+- [Community 499](Community_499.md) (2 shared connections)
+- [Community 672](Community_672.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 545](Community_545.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_data_crc_write_logic.cpp`
+- `src/core/BeamInspect.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (76%)
-- INFERRED: 9 (24%)
+- EXTRACTED: 42 (82%)
+- INFERRED: 9 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

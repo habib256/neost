@@ -1,56 +1,60 @@
 # Community 212
 
-> 35 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **run_fat32.py** (25 connections) — `tools/run_fat32.py`
-- **Asm** (12 connections) — `tools/steem_timing.py`
-- **main()** (11 connections) — `tools/run_fat32.py`
-- **test_program()** (9 connections) — `tools/run_fat32.py`
-- **build_disk()** (7 connections) — `tools/run_fat32.py`
-- **mtools()** (7 connections) — `tools/run_fat32.py`
-- **driver()** (6 connections) — `tools/run_fat32.py`
-- **fsck()** (5 connections) — `tools/run_fat32.py`
-- **prg()** (5 connections) — `tools/run_fat32.py`
-- **run()** (4 connections) — `tools/run_fat32.py`
-- **skip()** (4 connections) — `tools/run_fat32.py`
-- **.w()** (4 connections) — `tools/steem_timing.py`
-- **child_program()** (3 connections) — `tools/run_fat32.py`
-- **mbr()** (3 connections) — `tools/run_fat32.py`
-- **put()** (3 connections) — `tools/run_fat32.py`
-- **read_back()** (3 connections) — `tools/run_fat32.py`
-- **string()** (3 connections) — `tools/run_fat32.py`
-- **.pcrel()** (3 connections) — `tools/steem_timing.py`
-- **.short()** (3 connections) — `tools/steem_timing.py`
-- **timing_program()** (3 connections) — `tools/steem_timing.py`
-- **path()** (2 connections) — `tools/run_fat32.py`
-- **say()** (2 connections) — `tools/run_fat32.py`
-- **.dbra()** (2 connections) — `tools/steem_timing.py`
-- **check()** (1 connections) — `tools/run_fat32.py`
-- **.finish()** (1 connections) — `tools/steem_timing.py`
-- *... and 10 more nodes in this community*
+- **HayesModem.cpp** (37 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
+- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
+- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
+- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
+- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
+- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
+- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
+- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
+- **.out()** (7 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
+- **string** (7 connections)
+- **dial_** (6 connections) — `src/net/HayesModem.hpp`
+- **.dropIncoming()** (6 connections) — `src/net/HayesModem.hpp`
+- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
+- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
+- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
+- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
+- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
+- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
+- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (9 shared connections)
-- [Community 696](Community_696.md) (4 shared connections)
-- [Community 181](Community_181.md) (3 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 233](Community_233.md) (2 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
+- [Community 56](Community_56.md) (26 shared connections)
+- [Community 467](Community_467.md) (12 shared connections)
+- [Community 40](Community_40.md) (4 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 196](Community_196.md) (3 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 800](Community_800.md) (2 shared connections)
+- [Community 827](Community_827.md) (2 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_fat32.py`
-- `tools/steem_timing.py`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 82 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 98 (72%)
+- INFERRED: 38 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

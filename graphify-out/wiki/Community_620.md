@@ -1,6 +1,6 @@
 # Community 620
 
-> 16 nodes
+> 15 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **.str()** (6 connections) — `src/io/CompDisks.cpp`
 - **.ws()** (6 connections) — `src/io/CompDisks.cpp`
 - **.take()** (4 connections) — `src/io/CompDisks.cpp`
-- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
 - **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
 - **.atEnd()** (3 connections) — `src/io/CompDisks.cpp`
 - **.isSpace()** (2 connections) — `src/io/CompDisks.cpp`
@@ -23,7 +22,7 @@
 
 ## Relationships
 
-- [Community 401](Community_401.md) (11 shared connections)
+- [Community 300](Community_300.md) (11 shared connections)
 
 ## Source Files
 
@@ -31,7 +30,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 40 (100%)
+- EXTRACTED: 38 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

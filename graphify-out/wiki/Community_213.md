@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **Profiler** (19 connections) — `src/core/Profiler.hpp`
+- **Profiler** (20 connections) — `src/core/Profiler.hpp`
 - **drawProfilerWindow()** (15 connections) — `src/gui/ProfilerWindow.cpp`
 - **testProfilerPure()** (11 connections) — `tests/debugger_tools_logic.cpp`
 - **Row** (10 connections) — `src/core/Profiler.hpp`
@@ -33,9 +33,10 @@
 
 ## Relationships
 
-- [Community 757](Community_757.md) (7 shared connections)
-- [Community 228](Community_228.md) (5 shared connections)
-- [Community 98](Community_98.md) (5 shared connections)
+- [Community 95](Community_95.md) (6 shared connections)
+- [Community 334](Community_334.md) (5 shared connections)
+- [Community 98](Community_98.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
 - [Community 541](Community_541.md) (2 shared connections)
 - [Community 405](Community_405.md) (2 shared connections)
@@ -52,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 71 (70%)
+- EXTRACTED: 72 (70%)
 - INFERRED: 31 (30%)
 - AMBIGUOUS: 0 (0%)
 

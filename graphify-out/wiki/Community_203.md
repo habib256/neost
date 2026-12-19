@@ -1,74 +1,68 @@
 # Community 203
 
-> 41 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **MoiraTypes.h** (71 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira.cpp** (51 connections) — `extern/moira/Moira/Moira.cpp`
-- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
-- **Moira.h** (17 connections) — `extern/moira/Moira/Moira.h`
-- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **stx_writetrack_test.cpp** (15 connections) — `tests/stx_writetrack_test.cpp`
-- **MoiraSerialization.h** (13 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **MMU.h** (9 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **MMU040.h** (8 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
-- **MMU030.h** (7 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **MoiraConfig.h** (7 connections) — `extern/moira/Moira/MoiraConfig.h`
-- **cassert** (7 connections)
-- **Compatibility** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
-- **Cache.h** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
-- **MoiraMacros.h** (5 connections) — `extern/moira/Moira/MoiraMacros.h`
-- **stdexcept** (5 connections)
-- **Core** (4 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **CpuSpaceType** (4 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **AddrSpace** (3 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **vector** (3 connections)
-- *... and 16 more nodes in this community*
+- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
+- **.ioAccessWidth()** (10 connections) — `src/core/Bus.hpp`
+- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **MFP 68901, RTC RP5C15, YM2149 — survol** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
+- **.rdStePads()** (7 connections) — `src/core/Bus.hpp`
+- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.wrMfp()** (6 connections) — `src/core/Bus.hpp`
+- **.addPsgWaitCycles()** (5 connections) — `src/core/Cpu68k.hpp`
+- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
+- **.rdPsg()** (4 connections) — `src/core/Bus.hpp`
+- **.read8()** (4 connections) — `src/core/YM2149.hpp`
+- **Faux positifs** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.checkPendingInterrupts()** (3 connections) — `src/io/Mfp.hpp`
+- **docs/HATARI_DIVERGENCES.md** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Socle matériel (2026-12-04)** (3 connections) — `docs/FALCON_BRINGUP.md`
+- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.addMfpWaitCycles()** (2 connections) — `src/core/Cpu68k.hpp`
+- **.addMfpWaitCycles()** (2 connections) — `src/core/Cpu68k.hpp`
+- **portReadHook_** (2 connections) — `src/core/YM2149.hpp`
+- **2026-12-10 — Bus errors du TT et du Falcon rejoués, sources de grade A recensées** (2 connections) — `CHANGELOG.md`
+- **DEV.md** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Sources et usages dans NeoST** (2 connections) — `docs/HARDWARE_SOURCES.md`
+- **CHANGELOG.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 16](Community_16.md) (28 shared connections)
-- [Community 28](Community_28.md) (24 shared connections)
-- [Community 405](Community_405.md) (19 shared connections)
-- [Community 134](Community_134.md) (17 shared connections)
-- [Community 112](Community_112.md) (16 shared connections)
-- [Community 757](Community_757.md) (14 shared connections)
-- [Community 125](Community_125.md) (9 shared connections)
-- [Community 391](Community_391.md) (8 shared connections)
-- [Community 8](Community_8.md) (7 shared connections)
-- [Community 411](Community_411.md) (6 shared connections)
-- [Community 26](Community_26.md) (6 shared connections)
-- [Community 120](Community_120.md) (5 shared connections)
+- [Community 303](Community_303.md) (10 shared connections)
+- [Community 14](Community_14.md) (8 shared connections)
+- [Community 27](Community_27.md) (8 shared connections)
+- [Community 36](Community_36.md) (5 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 206](Community_206.md) (3 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 419](Community_419.md) (2 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Cache/Cache.h`
-- `extern/moira/Moira/MMU/MMU.h`
-- `extern/moira/Moira/MMU/MMU030.h`
-- `extern/moira/Moira/MMU/MMU040.h`
-- `extern/moira/Moira/Moira.cpp`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraConfig.h`
-- `extern/moira/Moira/MoiraCore68000.cpp`
-- `extern/moira/Moira/MoiraCore68010.cpp`
-- `extern/moira/Moira/MoiraCore68020.cpp`
-- `extern/moira/Moira/MoiraCore_cpp.h`
-- `extern/moira/Moira/MoiraDebugger.h`
-- `extern/moira/Moira/MoiraMacros.h`
-- `extern/moira/Moira/MoiraSerialization.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `tests/stx_writetrack_test.cpp`
+- `CHANGELOG.md`
+- `docs/FALCON_BRINGUP.md`
+- `docs/HARDWARE_SOURCES.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 252 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 43 (46%)
+- INFERRED: 50 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,29 +1,33 @@
 # Community 697
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Random** (5 connections) — `src/util/Spectrum512.cpp`
-- **Pirates : l'écart d'intro est un tirage au hasard (2026-11-04)** (2 connections) — `CHANGELOG.md`
-- **.next()** (1 connections) — `src/util/Spectrum512.cpp`
-- **state** (1 connections) — `src/util/Spectrum512.cpp`
+- **Line** (10 connections) — `src/core/M68kOperand.hpp`
+- **optional** (2 connections)
+- **string** (2 connections)
+- **vector** (1 connections)
+- **mnemonic** (1 connections) — `src/core/M68kOperand.hpp`
+- **ok** (1 connections) — `src/core/M68kOperand.hpp`
+- **ops** (1 connections) — `src/core/M68kOperand.hpp`
+- **pcResolved** (1 connections) — `src/core/M68kOperand.hpp`
+- **size** (1 connections) — `src/core/M68kOperand.hpp`
 
 ## Relationships
 
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/util/Spectrum512.cpp`
+- `src/core/M68kOperand.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (67%)
-- INFERRED: 2 (33%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

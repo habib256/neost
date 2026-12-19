@@ -1,25 +1,33 @@
 # Community 700
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Span** (4 connections) — `src/core/PaintModel.hpp`
-- **left** (1 connections) — `src/core/PaintModel.hpp`
-- **right** (1 connections) — `src/core/PaintModel.hpp`
-- **y** (1 connections) — `src/core/PaintModel.hpp`
+- **FalconAudio** (15 connections) — `src/core/AudioMix.hpp`
+- **function** (1 connections)
+- **audioIn** (1 connections) — `src/core/AudioMix.hpp`
+- **crossbar** (1 connections) — `src/core/AudioMix.hpp`
+- **lineIn** (1 connections) — `src/core/AudioMix.hpp`
+- **output** (1 connections) — `src/core/AudioMix.hpp`
+- **t0** (1 connections) — `src/core/AudioMix.hpp`
+- **t1** (1 connections) — `src/core/AudioMix.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 800](Community_800.md) (3 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 464](Community_464.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/PaintModel.hpp`
+- `src/core/AudioMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,29 +1,36 @@
 # Community 666
 
-> 6 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Phase** (7 connections) — `src/io/FalconIde.hpp`
-- **Busy** (1 connections) — `src/io/FalconIde.hpp`
-- **DataIn** (1 connections) — `src/io/FalconIde.hpp`
-- **DataOut** (1 connections) — `src/io/FalconIde.hpp`
-- **Idle** (1 connections) — `src/io/FalconIde.hpp`
-- **Packet** (1 connections) — `src/io/FalconIde.hpp`
+- **workstation_wallpaper.py** (12 connections) — `tools/workstation_wallpaper.py`
+- **landscape()** (7 connections) — `tools/workstation_wallpaper.py`
+- **relative_path()** (5 connections) — `tools/workstation_wallpaper.py`
+- **write()** (5 connections) — `tools/workstation_wallpaper.py`
+- **mix()** (3 connections) — `tools/workstation_wallpaper.py`
+- **palette()** (3 connections) — `tools/workstation_wallpaper.py`
+- **rgb()** (2 connections) — `tools/workstation_wallpaper.py`
+- **Path** (2 connections)
+- **span()** (1 connections) — `tools/workstation_wallpaper.py`
+- **Paysage original NeoST, au format MFDB natif de XaAES (mots 00RRGGBB).** (1 connections) — `tools/workstation_wallpaper.py`
+- **Crépuscule, reliefs et reflet. La partie haute gauche reste libre pour les…** (1 connections) — `tools/workstation_wallpaper.py`
 
 ## Relationships
 
-- [Community 217](Community_217.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
+- [Community 3](Community_3.md) (5 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FalconIde.hpp`
+- `tools/workstation_wallpaper.py`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

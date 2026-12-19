@@ -1,16 +1,18 @@
 # Community 60
 
-> 114 nodes
+> 116 nodes
 
 ## Key Concepts
 
-- **HeatWindow** (126 connections) — `src/gui/HeatMapWindowState.hpp`
+- **HeatWindow** (128 connections) — `src/gui/HeatMapWindowState.hpp`
 - **HarnessStep** (4 connections) — `src/gui/HeatMapWindowState.hpp`
 - **deque** (1 connections)
 - **function** (1 connections)
 - **pair** (1 connections)
 - **size_t** (1 connections)
 - **unique_ptr** (1 connections)
+- **ImVec4** (1 connections)
+- **Layout** (1 connections)
 - **Session** (1 connections)
 - **atFit** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **axisW** (1 connections) — `src/gui/HeatMapWindowState.hpp`
@@ -27,22 +29,22 @@
 - **dragArmed** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **dragButton** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **dragging** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **dragPanX** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **dragPanY** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- *... and 89 more nodes in this community*
+- *... and 91 more nodes in this community*
 
 ## Relationships
 
-- [Community 526](Community_526.md) (3 shared connections)
 - [Community 388](Community_388.md) (2 shared connections)
 - [Community 146](Community_146.md) (2 shared connections)
-- [Community 745](Community_745.md) (2 shared connections)
-- [Community 162](Community_162.md) (2 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 526](Community_526.md) (2 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
 - [Community 815](Community_815.md) (1 shared connections)
 - [Community 183](Community_183.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
+- [Community 162](Community_162.md) (1 shared connections)
+- [Community 707](Community_707.md) (1 shared connections)
+- [Community 777](Community_777.md) (1 shared connections)
 - [Community 157](Community_157.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 129 (100%)
+- EXTRACTED: 131 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

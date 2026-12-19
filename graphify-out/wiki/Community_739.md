@@ -1,26 +1,30 @@
 # Community 739
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **dma_sequence()** (5 connections) — `tools/make_tt_timing_probe.py`
-- **ack()** (2 connections) — `tools/make_tt_timing_probe.py`
-- **wait_bit()** (2 connections) — `tools/make_tt_timing_probe.py`
-- **dma_regs()** (1 connections) — `tools/make_tt_timing_probe.py`
+- **Level** (12 connections) — `src/core/EmulationLevels.hpp`
+- **levelIsLow()** (2 connections) — `src/core/EmulationLevels.hpp`
+- **H1** (1 connections) — `src/core/EmulationLevels.hpp`
+- **H2** (1 connections) — `src/core/EmulationLevels.hpp`
+- **L0** (1 connections) — `src/core/EmulationLevels.hpp`
+- **L1** (1 connections) — `src/core/EmulationLevels.hpp`
+- **L2** (1 connections) — `src/core/EmulationLevels.hpp`
 
 ## Relationships
 
-- [Community 204](Community_204.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
+- [Community 588](Community_588.md) (4 shared connections)
+- [Community 157](Community_157.md) (2 shared connections)
+- [Community 733](Community_733.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_tt_timing_probe.py`
+- `src/core/EmulationLevels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

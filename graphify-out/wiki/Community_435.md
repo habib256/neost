@@ -4,50 +4,42 @@
 
 ## Key Concepts
 
-- **paint_model_logic.cpp** (20 connections) — `tests/paint_model_logic.cpp`
-- **makeSurface()** (14 connections) — `src/core/PaintModel.cpp`
-- **testPaintModel()** (13 connections) — `tests/paint_model_logic.cpp`
-- **check()** (12 connections) — `tests/paint_model_logic.cpp`
-- **testUndo()** (12 connections) — `tests/paint_model_logic.cpp`
-- **testBus()** (10 connections) — `tests/paint_model_logic.cpp`
-- **testCopyPaste()** (10 connections) — `tests/paint_model_logic.cpp`
-- **testTtFalconFormats()** (9 connections) — `tests/paint_model_logic.cpp`
-- **.push()** (8 connections) — `src/core/PaintModel.hpp`
-- **testResolutions()** (6 connections) — `tests/paint_model_logic.cpp`
-- **viewIndex()** (6 connections) — `tests/paint_model_logic.cpp`
-- **testEdges()** (5 connections) — `tests/paint_model_logic.cpp`
-- **testReadOnly()** (5 connections) — `tests/paint_model_logic.cpp`
-- **testWideFormats()** (5 connections) — `tests/paint_model_logic.cpp`
-- **.refused()** (4 connections) — `src/core/PaintModel.hpp`
-- **testEllipseAndPatterns()** (4 connections) — `tests/paint_model_logic.cpp`
-- **testRectAndFill()** (4 connections) — `tests/paint_model_logic.cpp`
-- **Surface** (2 connections)
-- **Surface** (1 connections)
+- **applyPolledKeys()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **array** (7 connections)
+- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **polledKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **updateHostKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **readKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **releaseKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **RETRO_CALLCONV onKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreAudioFilter()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **resyncKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **scancodeFor()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **setKeyboardKey()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_set_controller_port_device()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **dc** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **highHz** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **low** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **lowHz** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 299](Community_299.md) (11 shared connections)
-- [Community 485](Community_485.md) (9 shared connections)
-- [Community 819](Community_819.md) (7 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 334](Community_334.md) (3 shared connections)
-- [Community 580](Community_580.md) (3 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 207](Community_207.md) (17 shared connections)
+- [Community 49](Community_49.md) (5 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 99](Community_99.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/PaintModel.cpp`
-- `src/core/PaintModel.hpp`
-- `tests/paint_model_logic.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (59%)
-- INFERRED: 40 (41%)
+- EXTRACTED: 47 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

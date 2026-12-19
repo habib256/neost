@@ -1,37 +1,48 @@
 # Community 573
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Surface** (10 connections) — `src/core/PaintModel.hpp`
-- **stampText()** (6 connections) — `src/gui/PaintEditor.cpp`
-- **.surface()** (3 connections) — `src/core/PaintModel.hpp`
-- **Canvas** (1 connections)
-- **addrMask** (1 connections) — `src/core/PaintModel.hpp`
-- **base** (1 connections) — `src/core/PaintModel.hpp`
-- **height** (1 connections) — `src/core/PaintModel.hpp`
-- **planes** (1 connections) — `src/core/PaintModel.hpp`
-- **strideBytes** (1 connections) — `src/core/PaintModel.hpp`
-- **width** (1 connections) — `src/core/PaintModel.hpp`
+- **Frontend & outillage** (41 connections) — `docs/IMPLEMENTED.md`
+- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
+- **Disque dur GEMDOS (émulation HD façon Hatari)** (7 connections) — `docs/IMPLEMENTED.md`
+- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
+- **Bus, bus error & cartouches de diagnostic** (4 connections) — `docs/IMPLEMENTED.md`
+- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
+- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
+- **.supervisor()** (2 connections) — `src/core/Cpu68k.hpp`
+- **FPU MC68881** (2 connections) — `docs/IMPLEMENTED.md`
+- **Rechargement du compteur pendant VSYNC (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
+- **Réveil STOP avec HBL préarmée (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
 
 ## Relationships
 
-- [Community 485](Community_485.md) (3 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 819](Community_819.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
+- [Community 68](Community_68.md) (8 shared connections)
+- [Community 303](Community_303.md) (4 shared connections)
+- [Community 592](Community_592.md) (3 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
+- [Community 5](Community_5.md) (3 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 719](Community_719.md) (2 shared connections)
+- [Community 151](Community_151.md) (2 shared connections)
+- [Community 382](Community_382.md) (2 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/PaintModel.hpp`
-- `src/gui/PaintEditor.cpp`
+- `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Cpu68k.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 29 (35%)
+- INFERRED: 54 (65%)
 - AMBIGUOUS: 0 (0%)
 
 ---

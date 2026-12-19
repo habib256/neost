@@ -1,25 +1,23 @@
 # Community 71
 
-> 104 nodes
+> 94 nodes
 
 ## Key Concepts
 
-- **Blitter** (57 connections) — `src/core/Blitter.hpp`
-- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
+- **Blitter** (65 connections) — `src/core/Blitter.hpp`
+- **Blitter.cpp** (32 connections) — `src/core/Blitter.cpp`
 - **.reset()** (14 connections) — `src/core/Blitter.hpp`
-- **.Rig()** (14 connections) — `tests/blitter_rmw_logic.cpp`
 - **Refermés** (14 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.billCycles()** (13 connections) — `src/core/Blitter.hpp`
-- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.onSlice()** (11 connections) — `src/core/Blitter.hpp`
+- **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
 - **.write8()** (10 connections) — `src/core/Blitter.hpp`
-- **.stealBusCycles()** (10 connections) — `src/core/Bus.hpp`
 - **.setBlitterLine()** (10 connections) — `src/io/Mfp.hpp`
 - **Les cycles volés par le blitter avancent enfin l'horloge des timers (2026-08-25)** (10 connections) — `CHANGELOG.md`
+- **8. Blitter (blitter.c)** (10 connections) — `docs/HATARI_MAPPING.md`
 - **.readWord()** (9 connections) — `src/core/Blitter.hpp`
 - **.writeWord()** (9 connections) — `src/core/Blitter.hpp`
 - **Blitter::start()** (9 connections) — `src/core/Blitter.cpp`
-- **.inRun()** (9 connections) — `src/core/Cpu68k.hpp`
+- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (9 connections) — `docs/HATARI_MAPPING.md`
 - **.controlWritten()** (8 connections) — `src/core/Blitter.hpp`
 - **.noteCpuBusAccess()** (8 connections) — `src/core/Blitter.hpp`
 - **.write16()** (8 connections) — `src/core/Blitter.hpp`
@@ -27,47 +25,49 @@
 - **Blitter::onSlice()** (8 connections) — `src/core/Blitter.cpp`
 - **Écarts voulus — ne pas réaligner** (8 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.copyToOperand()** (7 connections) — `tests/blitter_rmw_logic.cpp`
-- **Le palier P1 de l'audit est soldé : A16-A24, neuf corrections en une passe (2026-08-27)** (7 connections) — `CHANGELOG.md`
+- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
+- **.onSlice()** (6 connections) — `src/core/Blitter.hpp`
 - **.runSlice()** (6 connections) — `src/core/Blitter.hpp`
-- *... and 79 more nodes in this community*
+- **.writeRegisters()** (6 connections) — `src/core/Blitter.hpp`
+- *... and 69 more nodes in this community*
 
 ## Relationships
 
-- [Community 459](Community_459.md) (21 shared connections)
-- [Community 303](Community_303.md) (11 shared connections)
-- [Community 20](Community_20.md) (11 shared connections)
-- [Community 27](Community_27.md) (9 shared connections)
-- [Community 419](Community_419.md) (8 shared connections)
-- [Community 405](Community_405.md) (7 shared connections)
-- [Community 292](Community_292.md) (7 shared connections)
-- [Community 6](Community_6.md) (6 shared connections)
-- [Community 102](Community_102.md) (5 shared connections)
+- [Community 419](Community_419.md) (18 shared connections)
+- [Community 27](Community_27.md) (13 shared connections)
+- [Community 25](Community_25.md) (11 shared connections)
+- [Community 6](Community_6.md) (8 shared connections)
+- [Community 800](Community_800.md) (7 shared connections)
+- [Community 20](Community_20.md) (7 shared connections)
+- [Community 823](Community_823.md) (6 shared connections)
+- [Community 545](Community_545.md) (6 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 273](Community_273.md) (5 shared connections)
 - [Community 14](Community_14.md) (5 shared connections)
-- [Community 130](Community_130.md) (5 shared connections)
-- [Community 592](Community_592.md) (4 shared connections)
+- [Community 19](Community_19.md) (5 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/CPU_SWAP_GATE.md`
+- `DEV.md`
 - `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/HYPOTHESES_ST.md`
 - `docs/IMPLEMENTED.md`
 - `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 - `src/core/Blitter.cpp`
 - `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/EmuFiber.hpp`
-- `src/core/Machine.hpp`
 - `src/core/Scheduler.hpp`
+- `src/io/GemdosHd.hpp`
 - `src/io/Mfp.hpp`
 - `tests/blitter_rmw_logic.cpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 158 (50%)
-- INFERRED: 160 (50%)
+- EXTRACTED: 158 (49%)
+- INFERRED: 163 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

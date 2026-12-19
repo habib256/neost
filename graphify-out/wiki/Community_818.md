@@ -1,30 +1,27 @@
 # Community 818
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **.write()** (5 connections) — `src/io/Hd6301.hpp`
-- **.push()** (5 connections) — `src/io/Hd6301.hpp`
-- **.push16()** (4 connections) — `src/io/Hd6301.hpp`
-- **.ioWrite()** (3 connections) — `src/io/Hd6301.hpp`
-- **Hd6301::stackAll()** (3 connections) — `src/io/Hd6301.cpp`
-- **.write16()** (3 connections) — `src/io/Hd6301.hpp`
+- **Source** (6 connections) — `src/core/Crossbar.hpp`
+- **Adc** (1 connections) — `src/core/Crossbar.hpp`
+- **DmaPlay** (1 connections) — `src/core/Crossbar.hpp`
+- **DspXmit** (1 connections) — `src/core/Crossbar.hpp`
+- **ExtIn** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 402](Community_402.md) (6 shared connections)
-- [Community 111](Community_111.md) (5 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Hd6301.cpp`
-- `src/io/Hd6301.hpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (65%)
-- INFERRED: 6 (35%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

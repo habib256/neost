@@ -1,53 +1,66 @@
 # Community 334
 
-> 25 nodes
+> 57 nodes
 
 ## Key Concepts
 
-- **Stroke** (24 connections) — `src/core/PaintModel.hpp`
-- **Result** (7 connections) — `src/core/PaintModel.hpp`
-- **PaletteEdit** (6 connections) — `src/core/PaintModel.hpp`
-- **ByteEdit** (5 connections) — `src/core/PaintModel.hpp`
-- **Pattern** (4 connections) — `src/core/PaintModel.hpp`
-- **Stroke::finish()** (2 connections) — `src/core/PaintModel.cpp`
-- **.refuse()** (2 connections) — `src/core/PaintModel.hpp`
-- **array** (2 connections)
-- **optional** (2 connections)
-- **.finish()** (1 connections) — `src/core/PaintModel.hpp`
-- **unordered_map** (1 connections)
-- **unordered_set** (1 connections)
-- **addr** (1 connections) — `src/core/PaintModel.hpp`
-- **after** (1 connections) — `src/core/PaintModel.hpp`
-- **before** (1 connections) — `src/core/PaintModel.hpp`
-- **done** (1 connections) — `src/core/PaintModel.hpp`
-- **kept** (1 connections) — `src/core/PaintModel.hpp`
-- **palette** (1 connections) — `src/core/PaintModel.hpp`
-- **restored** (1 connections) — `src/core/PaintModel.hpp`
-- **after** (1 connections) — `src/core/PaintModel.hpp`
-- **before** (1 connections) — `src/core/PaintModel.hpp`
-- **rows** (1 connections) — `src/core/PaintModel.hpp`
-- **edits** (1 connections) — `src/core/PaintModel.hpp`
-- **palette** (1 connections) — `src/core/PaintModel.hpp`
-- **slot_** (1 connections) — `src/core/PaintModel.hpp`
+- **PaintModel.hpp** (27 connections) — `src/core/PaintModel.hpp`
+- **PaintModel.hpp** (26 connections) — `src/core/PaintModel.hpp`
+- **MediaScan.cpp** (20 connections) — `src/io/MediaScan.cpp`
+- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **DisasmNav.hpp** (15 connections) — `src/core/DisasmNav.hpp`
+- **unordered_map** (14 connections)
+- **BusMemory** (11 connections) — `src/core/PaintModel.hpp`
+- **areSiblingImages()** (10 connections) — `src/io/MediaScan.cpp`
+- **Profiler.hpp** (9 connections) — `src/core/Profiler.hpp`
+- **string** (9 connections)
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
+- **Profiler.cpp** (8 connections) — `src/core/Profiler.cpp`
+- **Profiler.hpp** (8 connections) — `src/core/Profiler.hpp`
+- **PaletteEdit** (7 connections) — `src/core/PaintModel.hpp`
+- **sameGameOtherDisk()** (7 connections) — `src/io/MediaScan.cpp`
+- **ByteEdit** (6 connections) — `src/core/PaintModel.hpp`
+- **gameDisks()** (6 connections) — `src/io/MediaScan.cpp`
+- **groupLibraryDisks()** (6 connections) — `src/io/MediaScan.cpp`
+- **unordered_set** (6 connections)
+- **Span** (5 connections) — `src/core/PaintModel.hpp`
+- **Pattern** (5 connections) — `src/core/PaintModel.hpp`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **lowerOf()** (5 connections) — `src/io/MediaScan.cpp`
+- **2026-11-25 — Libretro : le cœur `neost_libretro`** (5 connections) — `CHANGELOG.md`
+- **View** (4 connections) — `src/core/DisasmNav.hpp`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 299](Community_299.md) (5 shared connections)
-- [Community 485](Community_485.md) (5 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 435](Community_435.md) (3 shared connections)
-- [Community 819](Community_819.md) (2 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
+- [Community 299](Community_299.md) (21 shared connections)
+- [Community 757](Community_757.md) (21 shared connections)
+- [Community 405](Community_405.md) (15 shared connections)
+- [Community 134](Community_134.md) (10 shared connections)
+- [Community 800](Community_800.md) (10 shared connections)
+- [Community 213](Community_213.md) (5 shared connections)
+- [Community 182](Community_182.md) (4 shared connections)
+- [Community 157](Community_157.md) (3 shared connections)
+- [Community 298](Community_298.md) (3 shared connections)
+- [Community 92](Community_92.md) (2 shared connections)
+- [Community 823](Community_823.md) (2 shared connections)
+- [Community 207](Community_207.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/PaintModel.cpp`
+- `CHANGELOG.md`
+- `extern/moira/Moira/MoiraDebugger.h`
+- `src/android/AndroidMenu.cpp`
+- `src/core/DisasmNav.hpp`
 - `src/core/PaintModel.hpp`
+- `src/core/Profiler.cpp`
+- `src/core/Profiler.hpp`
+- `src/io/MediaScan.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 202 (93%)
+- INFERRED: 16 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

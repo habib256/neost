@@ -1,63 +1,61 @@
 # Community 9
 
-> 122 nodes
+> 58 nodes
 
 ## Key Concepts
 
-- **write_prg()** (97 connections) — `tools/run_libretro.py`
-- **write_floppy()** (50 connections) — `tools/run_libretro.py`
+- **make_hd_image.py** (26 connections) — `tools/make_hd_image.py`
 - **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
 - **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
 - **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
-- **run_falcon040.py** (17 connections) — `tools/run_falcon040.py`
-- **case_drive_overlay()** (12 connections) — `tools/run_libretro.py`
+- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
+- **root_sector()** (12 connections) — `tools/make_hd_image.py`
 - **main()** (10 connections) — `tools/run_falcon_ide.py`
 - **scenarios()** (10 connections) — `tools/run_falcon_state.py`
-- **sandbox()** (9 connections) — `tools/libretro_bench.py`
-- **main()** (9 connections) — `tools/run_falcon040.py`
+- **generate()** (9 connections) — `tools/make_hd_image.py`
 - **fat16_volume()** (9 connections) — `tools/run_falcon_ide.py`
 - **main()** (9 connections) — `tools/run_falcon_scsi.py`
+- **part_type()** (8 connections) — `tools/make_hd_image.py`
+- **write_image()** (8 connections) — `tools/make_hd_image.py`
 - **ide_disk()** (8 connections) — `tools/run_falcon_ide.py`
-- **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
-- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
+- **run()** (7 connections) — `tools/make_hd_image.py`
 - **scsi_disk()** (7 connections) — `tools/run_falcon_scsi.py`
-- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
-- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
-- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
-- **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
-- **case_disk_control_state()** (6 connections) — `tools/run_libretro.py`
-- **run()** (5 connections) — `tools/run_falcon040.py`
+- **find_donor()** (6 connections) — `tools/make_hd_image.py`
+- **probe_donor()** (6 connections) — `tools/make_hd_image.py`
+- **run_batched()** (6 connections) — `tools/make_hd_image.py`
+- **main()** (6 connections) — `tools/run_tt_scsi.py`
+- **native_boot()** (6 connections) — `tools/run_tt_scsi.py`
+- **read_fat16_file()** (5 connections) — `tools/make_hd_image.py`
 - **probed()** (5 connections) — `tools/run_falcon_ide.py`
 - **judge()** (5 connections) — `tools/run_falcon_state.py`
-- *... and 97 more nodes in this community*
+- **main()** (5 connections) — `tools/run_falcon_state.py`
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (89 shared connections)
-- [Community 3](Community_3.md) (25 shared connections)
-- [Community 19](Community_19.md) (17 shared connections)
-- [Community 52](Community_52.md) (14 shared connections)
-- [Community 195](Community_195.md) (12 shared connections)
-- [Community 204](Community_204.md) (11 shared connections)
-- [Community 87](Community_87.md) (8 shared connections)
-- [Community 696](Community_696.md) (8 shared connections)
-- [Community 61](Community_61.md) (8 shared connections)
-- [Community 23](Community_23.md) (8 shared connections)
-- [Community 65](Community_65.md) (7 shared connections)
-- [Community 233](Community_233.md) (5 shared connections)
+- [Community 3](Community_3.md) (52 shared connections)
+- [Community 696](Community_696.md) (13 shared connections)
+- [Community 204](Community_204.md) (12 shared connections)
+- [Community 646](Community_646.md) (11 shared connections)
+- [Community 557](Community_557.md) (4 shared connections)
+- [Community 318](Community_318.md) (3 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 117](Community_117.md) (2 shared connections)
+- [Community 740](Community_740.md) (1 shared connections)
+- [Community 139](Community_139.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_bench.py`
-- `tools/run_falcon040.py`
+- `tools/make_hd_image.py`
 - `tools/run_falcon_ide.py`
 - `tools/run_falcon_scsi.py`
 - `tools/run_falcon_state.py`
-- `tools/run_libretro.py`
+- `tools/run_tt_scsi.py`
 
 ## Audit Trail
 
-- EXTRACTED: 419 (100%)
+- EXTRACTED: 210 (100%)
 - INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 

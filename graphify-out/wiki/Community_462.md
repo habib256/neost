@@ -1,40 +1,43 @@
 # Community 462
 
-> 11 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **.startWorkstationProfile()** (14 connections) — `src/gui/App.hpp`
-- **.openWorkstationPreset()** (12 connections) — `src/gui/App.hpp`
-- **.chooseExistingWorkstation()** (8 connections) — `src/gui/App.hpp`
-- **workstationTheme()** (4 connections) — `src/gui/App.cpp`
-- **MachinePreset** (4 connections)
-- **App::pollWorkstationInstall()** (3 connections) — `src/gui/App.cpp`
-- **.applyConfig()** (2 connections) — `src/gui/App.hpp`
-- **.applyPeripherals()** (2 connections) — `src/gui/App.hpp`
-- **.midiOutApply()** (2 connections) — `src/gui/App.hpp`
-- **.workstationBootBegin()** (2 connections) — `src/gui/App.hpp`
-- **.workstationStarterDir()** (2 connections) — `src/gui/App.hpp`
+- **ScreenGeometry** (12 connections) — `src/core/HeatMapView.hpp`
+- **ScreenSpot** (10 connections) — `src/core/HeatMapView.hpp`
+- **testScreenSpot()** (6 connections) — `tests/heatmapview_logic.cpp`
+- **screenCells()** (5 connections) — `src/core/HeatMapView.cpp`
+- **stScreenGeometry()** (4 connections) — `src/core/HeatMapView.cpp`
+- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
+- **base** (1 connections) — `src/core/HeatMapView.hpp`
+- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **lines** (1 connections) — `src/core/HeatMapView.hpp`
+- **planes** (1 connections) — `src/core/HeatMapView.hpp`
+- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
+- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **block** (1 connections) — `src/core/HeatMapView.hpp`
+- **line** (1 connections) — `src/core/HeatMapView.hpp`
+- **plane** (1 connections) — `src/core/HeatMapView.hpp`
+- **shown** (1 connections) — `src/core/HeatMapView.hpp`
+- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
+- **x0** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (9 shared connections)
-- [Community 359](Community_359.md) (7 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 541](Community_541.md) (4 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
+- [Community 18](Community_18.md) (9 shared connections)
+- [Community 157](Community_157.md) (5 shared connections)
 
 ## Source Files
 
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
+- `tests/heatmapview_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (62%)
-- INFERRED: 16 (38%)
+- EXTRACTED: 28 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

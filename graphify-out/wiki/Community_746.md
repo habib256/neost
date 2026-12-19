@@ -1,25 +1,35 @@
 # Community 746
 
-> 3 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Accent** (3 connections) — `src/gui/Theme.hpp`
-- **id** (1 connections) — `src/gui/Theme.hpp`
-- **label** (1 connections) — `src/gui/Theme.hpp`
+- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
+- **.clear()** (6 connections) — `src/io/ImageUndo.hpp`
+- **.attach()** (5 connections) — `src/io/UsbDevice.hpp`
+- **.setOn()** (4 connections) — `src/io/ImageUndo.hpp`
+- **.setUndo()** (2 connections) — `src/io/UsbDevice.hpp`
+- **string** (2 connections)
+- **Kind** (2 connections)
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 22](Community_22.md) (3 shared connections)
+- [Community 147](Community_147.md) (3 shared connections)
+- [Community 288](Community_288.md) (2 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/Theme.hpp`
+- `src/io/ImageUndo.hpp`
+- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (80%)
+- INFERRED: 4 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 294
 
-> 33 nodes
+> 35 nodes
 
 ## Key Concepts
 
@@ -24,27 +24,27 @@
 - **addMouseStick()** (3 connections) — `src/libretro/InputMap.cpp`
 - **keep()** (3 connections) — `src/libretro/InputMap.cpp`
 - **resetRuntime()** (3 connections) — `src/libretro/InputMap.cpp`
+- **saveState()** (3 connections) — `src/libretro/InputMap.cpp`
 - **stemOf()** (3 connections) — `src/libretro/InputMap.cpp`
 - **trim()** (3 connections) — `src/libretro/InputMap.cpp`
 - **validOn()** (3 connections) — `src/libretro/InputMap.cpp`
 - **get32()** (2 connections) — `src/libretro/InputMap.cpp`
-- **loadState()** (2 connections) — `src/libretro/InputMap.cpp`
-- *... and 8 more nodes in this community*
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 425](Community_425.md) (22 shared connections)
-- [Community 757](Community_757.md) (7 shared connections)
-- [Community 673](Community_673.md) (6 shared connections)
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 672](Community_672.md) (5 shared connections)
+- [Community 425](Community_425.md) (26 shared connections)
+- [Community 529](Community_529.md) (6 shared connections)
+- [Community 432](Community_432.md) (4 shared connections)
 - [Community 482](Community_482.md) (4 shared connections)
-- [Community 432](Community_432.md) (3 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 800](Community_800.md) (4 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
 - [Community 473](Community_473.md) (2 shared connections)
 - [Community 592](Community_592.md) (2 shared connections)
-- [Community 770](Community_770.md) (2 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
 - [Community 329](Community_329.md) (1 shared connections)
-- [Community 474](Community_474.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 134 (94%)
+- EXTRACTED: 136 (94%)
 - INFERRED: 8 (6%)
 - AMBIGUOUS: 0 (0%)
 

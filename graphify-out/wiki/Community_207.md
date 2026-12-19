@@ -1,69 +1,61 @@
 # Community 207
 
-> 275 nodes
+> 71 nodes
 
 ## Key Concepts
 
 - **neost_libretro.cpp** (255 connections) — `src/libretro/neost_libretro.cpp`
-- **loadContent()** (101 connections) — `src/libretro/neost_libretro.cpp`
-- **string** (54 connections)
-- **retro_run()** (34 connections) — `src/libretro/neost_libretro.cpp`
-- **notify()** (33 connections) — `src/libretro/neost_libretro.cpp`
-- **mountHardDisk()** (26 connections) — `src/libretro/neost_libretro.cpp`
-- **optionValue()** (25 connections) — `src/libretro/neost_libretro.cpp`
 - **applyLiveOptions()** (24 connections) — `src/libretro/neost_libretro.cpp`
-- **Où en est le cœur** (24 connections) — `docs/LIBRETRO.md`
-- **unpackArchive()** (22 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_unserialize()** (20 connections) — `src/libretro/neost_libretro.cpp`
-- **logf()** (19 connections) — `src/libretro/neost_libretro.cpp`
 - **mountDisk()** (19 connections) — `src/libretro/neost_libretro.cpp`
-- **adoptStateMachine()** (18 connections) — `src/libretro/neost_libretro.cpp`
-- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **checkMissingHardware()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **chooseTos()** (17 connections) — `src/libretro/neost_libretro.cpp`
 - **emptyTrayIndex()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **Machine** (17 connections)
-- **extOf()** (16 connections) — `src/libretro/neost_libretro.cpp`
 - **applyInput()** (15 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_serialize()** (15 connections) — `src/libretro/neost_libretro.cpp`
 - **setupDriveB()** (15 connections) — `src/libretro/neost_libretro.cpp`
-- **floppyFile()** (14 connections) — `src/libretro/neost_libretro.cpp`
 - **insertCompanionDisk()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 250 more nodes in this community*
+- **diskControlDrive()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **RETRO_CALLCONV diskReplace()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **trayIndex()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **changeCd()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **diskLabel()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **.inserted()** (10 connections) — `src/io/Fdc.hpp`
+- **mediaMenuAction()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreTray()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **RETRO_CALLCONV diskSetEject()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **trayOpen()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **.driveEnabled()** (9 connections) — `src/io/Fdc.hpp`
+- **diskControlAvailable()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **readRuntimeOptions()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **skipDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **diskFits()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **mediaMenu()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **floppyBadges()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [Community 359](Community_359.md) (42 shared connections)
-- [Community 10](Community_10.md) (30 shared connections)
-- [Community 823](Community_823.md) (28 shared connections)
-- [Community 757](Community_757.md) (19 shared connections)
-- [Community 172](Community_172.md) (17 shared connections)
-- [Community 182](Community_182.md) (16 shared connections)
-- [Community 12](Community_12.md) (15 shared connections)
-- [Community 99](Community_99.md) (14 shared connections)
-- [Community 239](Community_239.md) (12 shared connections)
-- [Community 770](Community_770.md) (12 shared connections)
-- [Community 405](Community_405.md) (12 shared connections)
-- [Community 51](Community_51.md) (11 shared connections)
+- [Community 49](Community_49.md) (76 shared connections)
+- [Community 52](Community_52.md) (55 shared connections)
+- [Community 823](Community_823.md) (25 shared connections)
+- [Community 435](Community_435.md) (17 shared connections)
+- [Community 477](Community_477.md) (14 shared connections)
+- [Community 719](Community_719.md) (13 shared connections)
+- [Community 405](Community_405.md) (13 shared connections)
+- [Community 757](Community_757.md) (12 shared connections)
+- [Community 12](Community_12.md) (7 shared connections)
+- [Community 51](Community_51.md) (7 shared connections)
+- [Community 284](Community_284.md) (7 shared connections)
+- [Community 800](Community_800.md) (7 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `TODO.md`
-- `docs/LIBRETRO.md`
-- `docs/STEEM_DIVERGENCES.md`
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
 - `src/io/Fdc.hpp`
-- `src/io/GemdosHd.hpp`
-- `src/libretro/libretro.h`
 - `src/libretro/neost_libretro.cpp`
-- `src/util/ImageKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 984 (78%)
-- INFERRED: 277 (22%)
+- EXTRACTED: 439 (90%)
+- INFERRED: 49 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

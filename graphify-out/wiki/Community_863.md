@@ -1,11 +1,11 @@
-# Community 901
+# Community 863
 
 > 2 nodes
 
 ## Key Concepts
 
-- **previous_states/README.md** (2 connections) — `tests/previous_states/README.md`
-- **Reprise des versions publiées** (1 connections) — `tests/previous_states/README.md`
+- **0.7.8.md** (2 connections) — `docs/release-notes/0.7.8.md`
+- **NeoST 0.7.8** (1 connections) — `docs/release-notes/0.7.8.md`
 
 ## Relationships
 
@@ -13,7 +13,7 @@
 
 ## Source Files
 
-- `tests/previous_states/README.md`
+- `docs/release-notes/0.7.8.md`
 
 ## Audit Trail
 

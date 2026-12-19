@@ -1,6 +1,6 @@
 # Community 153
 
-> 37 nodes
+> 38 nodes
 
 ## Key Concepts
 
@@ -18,6 +18,7 @@
 - **.sfStatus()** (7 connections) — `src/io/Fpu.hpp`
 - **.write8()** (7 connections) — `src/io/Fpu.hpp`
 - **.armOut()** (6 connections) — `src/io/Fpu.hpp`
+- **.reset()** (6 connections) — `src/io/Fpu.hpp`
 - **.startMoveOut()** (6 connections) — `src/io/Fpu.hpp`
 - **.armIn()** (5 connections) — `src/io/Fpu.hpp`
 - **.dToExt()** (5 connections) — `src/io/Fpu.hpp`
@@ -28,23 +29,22 @@
 - **.fmtLen()** (4 connections) — `src/io/Fpu.hpp`
 - **.toF()** (4 connections) — `src/io/Fpu.hpp`
 - **get32()** (4 connections) — `src/io/Fpu.cpp`
-- **put32()** (4 connections) — `src/io/Fpu.cpp`
-- *... and 12 more nodes in this community*
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 301](Community_301.md) (26 shared connections)
+- [Community 301](Community_301.md) (27 shared connections)
 - [Community 15](Community_15.md) (5 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 643](Community_643.md) (4 shared connections)
+- [Community 643](Community_643.md) (3 shared connections)
+- [Community 303](Community_303.md) (2 shared connections)
 - [Community 14](Community_14.md) (2 shared connections)
 - [Community 638](Community_638.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 770](Community_770.md) (1 shared connections)
-- [Community 587](Community_587.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 419](Community_419.md) (1 shared connections)
+- [Community 800](Community_800.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 96 (67%)
-- INFERRED: 48 (33%)
+- EXTRACTED: 97 (66%)
+- INFERRED: 51 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

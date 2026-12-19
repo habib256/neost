@@ -1,35 +1,43 @@
 # Community 593
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **drawTosInstall()** (6 connections) — `src/gui/TosInstall.cpp`
-- **installDroppedTos()** (5 connections) — `src/gui/TosInstall.cpp`
-- **userRomsDir()** (5 connections) — `src/gui/TosInstall.cpp`
-- **userRomsDirPath()** (5 connections) — `src/gui/TosInstall.cpp`
-- **string** (4 connections)
-- **App** (4 connections)
-- **modelLabel()** (3 connections) — `src/gui/TosInstall.cpp`
-- **ConfigUi** (1 connections)
+- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
+- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
+- **L()** (3 connections) — `src/libretro/PlayerOptions.hpp`
+- **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
+- **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
+- **french()** (2 connections) — `src/libretro/PlayerOptions.cpp`
+- **applyStereoSeparation()** (1 connections) — `src/libretro/PlayerOptions.cpp`
+- **setFrench()** (1 connections) — `src/libretro/PlayerOptions.cpp`
+- **string** (1 connections)
+- **string** (1 connections)
+- **OptionGetter** (1 connections)
+- **OptionGetter** (1 connections) — `src/libretro/PlayerOptions.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 693](Community_693.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 477](Community_477.md) (1 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 368](Community_368.md) (2 shared connections)
+- [Community 329](Community_329.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 800](Community_800.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 760](Community_760.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/TosInstall.cpp`
+- `src/libretro/PlayerOptions.cpp`
+- `src/libretro/PlayerOptions.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (82%)
-- INFERRED: 4 (18%)
+- EXTRACTED: 24 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

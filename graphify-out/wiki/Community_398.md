@@ -18,8 +18,8 @@
 
 ## Relationships
 
-- [Community 770](Community_770.md) (1 shared connections)
-- [Community 470](Community_470.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 497](Community_497.md) (1 shared connections)
 
 ## Source Files
 

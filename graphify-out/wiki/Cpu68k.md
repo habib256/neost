@@ -1,12 +1,13 @@
 # Cpu68k
 
-> God node · 334 connections · `src/core/Cpu68k.hpp`
+> God node · 388 connections · `src/core/Cpu68k.hpp`
 
 **Community:** [Community 27](Community_27.md)
 
 ## Connections by Relation
 
 ### contains
+- Cpu68k.hpp `EXTRACTED`
 - Cpu68k.hpp `EXTRACTED`
 - AtcLine `EXTRACTED`
 - BreakCompare `EXTRACTED`
@@ -26,6 +27,7 @@
 ### method
 - .run() `EXTRACTED`
 - Regs030 `EXTRACTED`
+- Regs030 `EXTRACTED`
 - .reg() `EXTRACTED`
 - .setReg() `EXTRACTED`
 - .setSr() `EXTRACTED`
@@ -34,6 +36,7 @@
 - .disassemble() `EXTRACTED`
 - .activate() `EXTRACTED`
 - .serialize() `EXTRACTED`
+- ArchState `EXTRACTED`
 - .setBreakpoint() `EXTRACTED`
 - .busClockNow() `EXTRACTED`
 - .inRun() `EXTRACTED`
@@ -42,9 +45,7 @@
 - .breakpointCondition() `EXTRACTED`
 - .normalizeWatchRange() `EXTRACTED`
 - .parseCore() `EXTRACTED`
-- .translate() `EXTRACTED`
-- Cpu68k::raiseVbl() `EXTRACTED`
-- *…and 139 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 192 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - appInit() `INFERRED`
@@ -65,8 +66,8 @@
 - drawMenuBar() `INFERRED`
 - logState() `INFERRED`
 - Machine::onHbl() `INFERRED`
+- .loadStateBody_() `INFERRED`
 - .stepInstruction() `INFERRED`
-- Machine::wireCrossbar() `INFERRED`
 - *…and 142 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---

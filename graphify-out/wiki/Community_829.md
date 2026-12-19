@@ -1,15 +1,14 @@
 # Community 829
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **retro_av_enable_flags** (6 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_AUDIO** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_FAST_SAVESTATES** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_HARD_DISABLE_AUDIO** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_VIDEO** (1 connections) — `src/libretro/libretro.h`
+- **retro_message_type** (5 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_NOTIFICATION** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_NOTIFICATION_ALT** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_PROGRESS** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_STATUS** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
@@ -21,7 +20,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

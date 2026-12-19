@@ -1,57 +1,43 @@
 # Community 470
 
-> 25 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **.device()** (27 connections) — `src/core/NfHostFs.cpp`
-- **.xfs()** (24 connections) — `src/core/NfHostFs.cpp`
-- **.list()** (21 connections) — `src/core/NfHostFs.cpp`
-- **.ctrl()** (18 connections) — `src/core/NfHostFs.cpp`
-- **NfArgs** (16 connections)
-- **.statPath()** (13 connections) — `src/core/NfHostFs.cpp`
-- **.timestamps()** (11 connections) — `src/core/NfHostFs.cpp`
-- **.writeCookie()** (11 connections) — `src/core/NfHostFs.cpp`
-- **hostError()** (11 connections) — `src/core/NfHostFs.cpp`
-- **writeMem()** (11 connections) — `src/core/NfHostFs.cpp`
-- **.call()** (10 connections) — `src/core/NfHostFs.hpp`
-- **.writeStat()** (10 connections) — `src/core/NfHostFs.cpp`
-- **readMem()** (10 connections) — `src/core/NfHostFs.cpp`
-- **.childPath()** (9 connections) — `src/core/NfHostFs.cpp`
-- **.findChild()** (9 connections) — `src/core/NfHostFs.cpp`
-- **.init()** (9 connections) — `src/core/NfHostFs.cpp`
-- **readName()** (9 connections) — `src/core/NfHostFs.cpp`
-- **writeName()** (8 connections) — `src/core/NfHostFs.cpp`
-- **get()** (7 connections) — `src/core/NfHostFs.cpp`
-- **put()** (7 connections) — `src/core/NfHostFs.cpp`
-- **writeLong()** (7 connections) — `src/core/NfHostFs.cpp`
-- **component()** (6 connections) — `src/core/NfHostFs.cpp`
-- **cookie** (5 connections) — `src/core/NfHostFs.cpp`
-- **.releaseCookie()** (4 connections) — `src/core/NfHostFs.cpp`
-- **clamp32()** (4 connections) — `src/core/NfHostFs.cpp`
+- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
+- **main()** (8 connections) — `tools/run_glue_sweep.py`
+- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
+- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
+- **run_neost()** (5 connections) — `tools/run_glue_sweep.py`
+- **run_rtl()** (5 connections) — `tools/run_glue_sweep.py`
+- **one()** (4 connections) — `tools/run_glue_sweep.py`
+- **writes_of()** (4 connections) — `tools/run_glue_sweep.py`
+- **as_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
+- **logical_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
+- **line_pieces()** (3 connections) — `tools/run_glue_sweep.py`
+- **compare()** (2 connections) — `tools/run_glue_sweep.py`
+- **experiments()** (2 connections) — `tools/run_glue_sweep.py`
+- **rtl_plan_line()** (2 connections) — `tools/run_glue_sweep.py`
+- **Path** (1 connections)
+- **Sonde des deux séquences horizontales de l'intro Elite : NeoST et GSTMCU. Les…** (1 connections) — `tools/probe_vroom_intro_glue.py`
+- **Écritures en coordonnées de la GLUE : ligne, cycle, résolution ?, valeur.** (1 connections) — `tools/run_glue_sweep.py`
+- **Morceaux de DE (début, fin, octets) des deux lignes qui suivent, en cycles…** (1 connections) — `tools/run_glue_sweep.py`
 
 ## Relationships
 
-- [Community 497](Community_497.md) (50 shared connections)
-- [Community 363](Community_363.md) (18 shared connections)
-- [Community 62](Community_62.md) (10 shared connections)
-- [Community 256](Community_256.md) (5 shared connections)
-- [Community 683](Community_683.md) (4 shared connections)
-- [Community 2](Community_2.md) (3 shared connections)
-- [Community 504](Community_504.md) (3 shared connections)
-- [Community 655](Community_655.md) (2 shared connections)
-- [Community 537](Community_537.md) (1 shared connections)
-- [Community 398](Community_398.md) (1 shared connections)
+- [Community 3](Community_3.md) (15 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.cpp`
-- `src/core/NfHostFs.hpp`
+- `tools/probe_vroom_intro_glue.py`
+- `tools/run_glue_sweep.py`
 
 ## Audit Trail
 
-- EXTRACTED: 171 (91%)
-- INFERRED: 16 (9%)
+- EXTRACTED: 47 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # App
 
-> God node · 424 connections · `src/gui/App.hpp`
+> God node · 427 connections · `src/gui/App.hpp`
 
 **Community:** [Community 1](Community_1.md)
 
@@ -46,26 +46,27 @@
 - .switchKioskMode() `EXTRACTED`
 - App::applyPeripherals() `EXTRACTED`
 - .netUsbeeApply() `EXTRACTED`
-- .resolvePath() `EXTRACTED`
 - .startWorkstationProfile() `EXTRACTED`
+- .resolvePath() `EXTRACTED`
 - App::cdRomApply() `EXTRACTED`
 - .openWorkstationPreset() `EXTRACTED`
 - .natApply() `EXTRACTED`
 - .etherApply() `EXTRACTED`
 - .configureWorkstation() `EXTRACTED`
+- App::leaveWorkstationPreset() `EXTRACTED`
 - App::usatanApply() `EXTRACTED`
 - App::falconIdeApply() `EXTRACTED`
-- App::leaveWorkstationPreset() `EXTRACTED`
 - App::toggleFullscreen() `EXTRACTED`
 - App::hardwareOptionsApply() `EXTRACTED`
 - .chooseExistingWorkstation() `EXTRACTED`
 - App::midiInApply() `EXTRACTED`
 - .memViewOpen() `EXTRACTED`
-- *…and 42 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 44 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - Config `EXTRACTED`
 - appInit() `INFERRED`
+- consumeMediaRequests() `INFERRED`
 - drawConfigWindow() `INFERRED`
 - CrtEffectStack `EXTRACTED`
 - Rewind `EXTRACTED`
@@ -83,8 +84,7 @@
 - FramingLatch `EXTRACTED`
 - autoDongleSync() `EXTRACTED`
 - Store `EXTRACTED`
-- Snapshot `EXTRACTED`
-- *…and 57 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 58 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

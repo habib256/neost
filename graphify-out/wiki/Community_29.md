@@ -1,12 +1,11 @@
 # Community 29
 
-> 55 nodes
+> 57 nodes
 
 ## Key Concepts
 
-- **UltraSatan** (38 connections) — `src/io/UltraSatan.hpp`
+- **UltraSatan** (42 connections) — `src/io/UltraSatan.hpp`
 - **UltraSatan.cpp** (22 connections) — `src/io/UltraSatan.cpp`
-- **.writeToDisk()** (12 connections) — `src/io/Acsi.hpp`
 - **DateTime** (7 connections) — `src/io/UltraSatan.hpp`
 - **Acsi::executeUltraSatan()** (7 connections) — `src/io/Acsi.cpp`
 - **Pending** (6 connections) — `src/io/UltraSatan.hpp`
@@ -29,34 +28,32 @@
 - **.reset()** (2 connections) — `src/io/UltraSatan.hpp`
 - **.setClock()** (2 connections) — `src/io/UltraSatan.hpp`
 - **civilFromDays()** (2 connections) — `src/io/UltraSatan.cpp`
-- *... and 30 more nodes in this community*
+- **cmpn()** (2 connections) — `src/io/UltraSatan.cpp`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 103](Community_103.md) (10 shared connections)
+- [Community 103](Community_103.md) (5 shared connections)
 - [Community 292](Community_292.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 226](Community_226.md) (3 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 147](Community_147.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
+- [Community 19](Community_19.md) (4 shared connections)
+- [Community 800](Community_800.md) (3 shared connections)
+- [Community 172](Community_172.md) (2 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 - [Community 548](Community_548.md) (1 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 728](Community_728.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/Acsi.cpp`
-- `src/io/Acsi.hpp`
 - `src/io/UltraSatan.cpp`
 - `src/io/UltraSatan.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 89 (80%)
-- INFERRED: 22 (20%)
+- EXTRACTED: 91 (88%)
+- INFERRED: 13 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

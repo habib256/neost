@@ -4,33 +4,37 @@
 
 ## Key Concepts
 
-- **Device** (15 connections) — `src/io/PortDevices.hpp`
-- **Bat2** (1 connections) — `src/io/PortDevices.hpp`
-- **Count** (1 connections) — `src/io/PortDevices.hpp`
-- **Cricket** (1 connections) — `src/io/PortDevices.hpp`
-- **JeanneDArc** (1 connections) — `src/io/PortDevices.hpp`
-- **LeaderBoard** (1 connections) — `src/io/PortDevices.hpp`
-- **Multiface** (1 connections) — `src/io/PortDevices.hpp`
-- **MusicMaster** (1 connections) — `src/io/PortDevices.hpp`
-- **None** (1 connections) — `src/io/PortDevices.hpp`
-- **ProSound** (1 connections) — `src/io/PortDevices.hpp`
-- **Rugby** (1 connections) — `src/io/PortDevices.hpp`
-- **Soccer** (1 connections) — `src/io/PortDevices.hpp`
-- **TenthFrame** (1 connections) — `src/io/PortDevices.hpp`
-- **Urc** (1 connections) — `src/io/PortDevices.hpp`
+- **NoticeState** (10 connections) — `src/gui/NetDiskNotice.cpp`
+- **NetCardAdvice** (6 connections) — `src/io/FloppyCatalog.hpp`
+- **netDiskLogState()** (3 connections) — `src/gui/NetDiskNotice.cpp`
+- **string** (2 connections)
+- **set** (1 connections)
+- **advice** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **asked** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **card** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **declined** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **driver** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **path** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **None** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **Offer** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **PortTaken** (1 connections) — `src/io/FloppyCatalog.hpp`
 
 ## Relationships
 
-- [Community 820](Community_820.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 571](Community_571.md) (1 shared connections)
+- [Community 800](Community_800.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/PortDevices.hpp`
+- `src/gui/NetDiskNotice.cpp`
+- `src/io/FloppyCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

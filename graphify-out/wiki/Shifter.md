@@ -1,12 +1,13 @@
 # Shifter
 
-> God node · 334 connections · `src/core/Shifter.hpp`
+> God node · 357 connections · `src/core/Shifter.hpp`
 
 **Community:** [Community 5](Community_5.md)
 
 ## Connections by Relation
 
 ### contains
+- Shifter.hpp `EXTRACTED`
 - Shifter.hpp `EXTRACTED`
 - GlueProbe `EXTRACTED`
 - ColorWrite `EXTRACTED`
@@ -59,7 +60,7 @@
 - .rowPalettes() `EXTRACTED`
 - Shifter::writeVideoCounterByte() `EXTRACTED`
 - Shifter::beginFrame() `EXTRACTED`
-- *…and 176 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 197 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - appInit() `INFERRED`
@@ -82,7 +83,7 @@
 - beginDraw() `INFERRED`
 - Machine::finalizeFrame_() `INFERRED`
 - loadAdoptingWakeState() `INFERRED`
-- *…and 18 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 19 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

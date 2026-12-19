@@ -1,6 +1,6 @@
 # Community 116
 
-> 58 nodes
+> 57 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **.run()** (20 connections) — `src/core/M68kAsm.cpp`
 - **Operand** (18 connections) — `src/core/M68kAsm.cpp`
 - **Mode** (14 connections) — `src/core/M68kAsm.cpp`
-- **M68kAsm.cpp** (13 connections) — `src/core/M68kAsm.cpp`
 - **string** (13 connections)
 - **.operand()** (12 connections) — `src/core/M68kAsm.cpp`
 - **.ext()** (9 connections) — `src/core/M68kAsm.cpp`
@@ -29,13 +28,12 @@
 - **.fitsByte()** (3 connections) — `src/core/M68kAsm.cpp`
 - **.fitsSByte()** (3 connections) — `src/core/M68kAsm.cpp`
 - **.eaField()** (3 connections) — `src/core/M68kAsm.cpp`
-- *... and 33 more nodes in this community*
+- **.ccOf()** (3 connections) — `src/core/M68kAsm.cpp`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 770](Community_770.md) (1 shared connections)
+- [Community 800](Community_800.md) (9 shared connections)
 
 ## Source Files
 
@@ -43,7 +41,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 127 (100%)
+- EXTRACTED: 123 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

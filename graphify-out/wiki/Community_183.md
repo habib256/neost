@@ -1,14 +1,15 @@
 # Community 183
 
-> 37 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **ComposeParams** (21 connections) — `src/core/HeatMapView.hpp`
-- **LevelTable** (15 connections) — `src/core/HeatMapView.hpp`
-- **Layout** (12 connections) — `src/core/HeatMapView.hpp`
+- **ComposeParams** (22 connections) — `src/core/HeatMapView.hpp`
+- **LevelTable** (16 connections) — `src/core/HeatMapView.hpp`
+- **Layout** (13 connections) — `src/core/HeatMapView.hpp`
 - **vector** (9 connections)
-- **Axis** (7 connections) — `src/core/HeatMapView.hpp`
+- **Axis** (8 connections) — `src/core/HeatMapView.hpp`
+- **.count()** (4 connections) — `src/core/HeatMapView.hpp`
 - **.rebuilds()** (2 connections) — `src/core/HeatMapView.hpp`
 - **.trail()** (2 connections) — `src/core/HeatMapView.hpp`
 - **bounds** (1 connections) — `src/core/HeatMapView.hpp`
@@ -28,19 +29,19 @@
 - **viewH** (1 connections) — `src/core/HeatMapView.hpp`
 - **viewW** (1 connections) — `src/core/HeatMapView.hpp`
 - **HeatMap** (1 connections)
-- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 12 more nodes in this community*
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 18](Community_18.md) (10 shared connections)
-- [Community 157](Community_157.md) (4 shared connections)
+- [Community 18](Community_18.md) (11 shared connections)
+- [Community 157](Community_157.md) (8 shared connections)
 - [Community 745](Community_745.md) (2 shared connections)
-- [Community 162](Community_162.md) (2 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
 - [Community 60](Community_60.md) (1 shared connections)
 - [Community 141](Community_141.md) (1 shared connections)
 - [Community 146](Community_146.md) (1 shared connections)
+- [Community 162](Community_162.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 58 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 62 (93%)
+- INFERRED: 5 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 136
 
-> 27 nodes
+> 32 nodes
 
 ## Key Concepts
 
@@ -16,31 +16,32 @@
 - **ILookInStreamPtr** (6 connections)
 - **IS_MAIN_METHOD()** (5 connections) — `extern/lzma/7zDec.c`
 - **IS_SUPPORTED_CODER()** (5 connections) — `extern/lzma/7zDec.c`
+- **LzmaDec.h** (5 connections) — `extern/lzma/LzmaDec.h`
+- **Lzma2Dec.h** (5 connections) — `extern/lzma/Lzma2Dec.h`
 - **CheckSupportedFolder()** (4 connections) — `extern/lzma/7zDec.c`
 - **Bcj2.c** (4 connections) — `extern/lzma/Bcj2.c`
 - **ReadByte()** (3 connections) — `extern/lzma/7zDec.c`
 - **Bcj2Dec_Init()** (3 connections) — `extern/lzma/Bcj2.c`
+- **typedef()** (2 connections) — `extern/lzma/Lzma2Dec.h`
 - **CSzFolder** (2 connections)
 - **UInt32** (2 connections)
 - **CBcj2Dec** (2 connections) — `extern/lzma/Bcj2.h`
+- **ELzma2ParseStatus** (2 connections) — `extern/lzma/Lzma2Dec.h`
 - **CSzCoderInfo** (1 connections)
 - **CSzAr** (1 connections)
-- **CBcj2Enc** (1 connections) — `extern/lzma/Bcj2.h`
-- **CBcj2Enc_ip_signed** (1 connections) — `extern/lzma/Bcj2.h`
-- **CBcj2Enc_ip_unsigned** (1 connections) — `extern/lzma/Bcj2.h`
-- **CBcj2Prob** (1 connections) — `extern/lzma/Bcj2.h`
-- *... and 2 more nodes in this community*
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 164](Community_164.md) (11 shared connections)
-- [Community 244](Community_244.md) (9 shared connections)
-- [Community 74](Community_74.md) (7 shared connections)
+- [Community 74](Community_74.md) (16 shared connections)
+- [Community 164](Community_164.md) (12 shared connections)
 - [Community 305](Community_305.md) (5 shared connections)
 - [Community 101](Community_101.md) (5 shared connections)
 - [Community 263](Community_263.md) (2 shared connections)
 - [Community 285](Community_285.md) (2 shared connections)
 - [Community 704](Community_704.md) (2 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
@@ -49,11 +50,13 @@
 - `extern/lzma/7zTypes.h`
 - `extern/lzma/Bcj2.c`
 - `extern/lzma/Bcj2.h`
+- `extern/lzma/Lzma2Dec.h`
+- `extern/lzma/LzmaDec.h`
 
 ## Audit Trail
 
-- EXTRACTED: 83 (89%)
-- INFERRED: 10 (11%)
+- EXTRACTED: 92 (90%)
+- INFERRED: 10 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

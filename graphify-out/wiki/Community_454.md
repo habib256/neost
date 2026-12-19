@@ -1,31 +1,46 @@
 # Community 454
 
-> 6 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **.findModel()** (4 connections) — `src/io/EscpPrinter.hpp`
-- **.initialize()** (4 connections) — `src/io/EscpPrinter.hpp`
-- **.setModel()** (4 connections) — `src/io/EscpPrinter.hpp`
-- **.defaultTabs()** (2 connections) — `src/io/EscpPrinter.hpp`
-- **EscpPrinter::initialize()** (2 connections) — `src/io/EscpPrinter.cpp`
-- **EscpPrinter::powerOn()** (2 connections) — `src/io/EscpPrinter.cpp`
+- **LineState** (12 connections) — `src/core/BeamInspect.hpp`
+- **Borders** (7 connections) — `src/core/BeamInspect.hpp`
+- **VideoLineFetch** (5 connections) — `src/core/VideoWriteLog.hpp`
+- **addressAt()** (5 connections) — `src/core/BeamInspect.cpp`
+- **bordersOf()** (4 connections) — `src/core/BeamInspect.cpp`
+- **fineScroll()** (3 connections) — `src/core/BeamInspect.cpp`
+- **bottom** (1 connections) — `src/core/BeamInspect.hpp`
+- **left** (1 connections) — `src/core/BeamInspect.hpp`
+- **right** (1 connections) — `src/core/BeamInspect.hpp`
+- **top** (1 connections) — `src/core/BeamInspect.hpp`
+- **borderMask** (1 connections) — `src/core/BeamInspect.hpp`
+- **deEnd** (1 connections) — `src/core/BeamInspect.hpp`
+- **deStart** (1 connections) — `src/core/BeamInspect.hpp`
+- **displayed** (1 connections) — `src/core/BeamInspect.hpp`
+- **known** (1 connections) — `src/core/BeamInspect.hpp`
+- **scrollSnap** (1 connections) — `src/core/BeamInspect.hpp`
+- **base** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **bytes** (1 connections) — `src/core/VideoWriteLog.hpp`
 
 ## Relationships
 
-- [Community 149](Community_149.md) (5 shared connections)
-- [Community 115](Community_115.md) (4 shared connections)
-- [Community 433](Community_433.md) (1 shared connections)
+- [Community 157](Community_157.md) (5 shared connections)
+- [Community 483](Community_483.md) (3 shared connections)
+- [Community 499](Community_499.md) (2 shared connections)
+- [Community 546](Community_546.md) (1 shared connections)
+- [Community 719](Community_719.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/EscpPrinter.cpp`
-- `src/io/EscpPrinter.hpp`
+- `src/core/BeamInspect.cpp`
+- `src/core/BeamInspect.hpp`
+- `src/core/VideoWriteLog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (64%)
-- INFERRED: 5 (36%)
+- EXTRACTED: 30 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

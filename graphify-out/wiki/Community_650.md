@@ -1,29 +1,35 @@
 # Community 650
 
-> 7 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Port** (8 connections) — `src/io/PortDevices.hpp`
-- **CartButton** (1 connections) — `src/io/PortDevices.hpp`
-- **Count** (1 connections) — `src/io/PortDevices.hpp`
-- **Joy0** (1 connections) — `src/io/PortDevices.hpp`
-- **Joy1** (1 connections) — `src/io/PortDevices.hpp`
-- **Printer** (1 connections) — `src/io/PortDevices.hpp`
-- **Rs232** (1 connections) — `src/io/PortDevices.hpp`
+- **.control()** (7 connections) — `src/io/EscpPrinter.hpp`
+- **.printChar()** (7 connections) — `src/io/EscpPrinter.hpp`
+- **.lineFeed()** (6 connections) — `src/io/EscpPrinter.hpp`
+- **EscpPrinter::finishArgs()** (6 connections) — `src/io/EscpPrinter.cpp`
+- **.charAdvance()** (5 connections) — `src/io/EscpPrinter.hpp`
+- **.carriageReturn()** (4 connections) — `src/io/EscpPrinter.hpp`
+- **.newPage()** (4 connections) — `src/io/EscpPrinter.hpp`
+- **.beginGraphics()** (3 connections) — `src/io/EscpPrinter.hpp`
+- **.horizontalTab()** (2 connections) — `src/io/EscpPrinter.hpp`
+- **EscpPrinter::eject()** (2 connections) — `src/io/EscpPrinter.cpp`
+- **EscpPrinter::setTabs()** (2 connections) — `src/io/EscpPrinter.cpp`
 
 ## Relationships
 
-- [Community 820](Community_820.md) (2 shared connections)
+- [Community 149](Community_149.md) (10 shared connections)
+- [Community 115](Community_115.md) (8 shared connections)
 
 ## Source Files
 
-- `src/io/PortDevices.hpp`
+- `src/io/EscpPrinter.cpp`
+- `src/io/EscpPrinter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 15 (45%)
+- INFERRED: 18 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

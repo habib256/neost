@@ -66,11 +66,11 @@
 - .serializeState() `INFERRED`
 - .reset() `INFERRED`
 - testTosImageLoad() `INFERRED`
-- .hardReset() `INFERRED`
 - TtRtc `EXTRACTED`
+- .hardReset() `INFERRED`
 - .reconfigure() `INFERRED`
-- TtScsi `EXTRACTED`
 - FalconNvram `EXTRACTED`
+- TtScsi `EXTRACTED`
 - drawStatusBar() `INFERRED`
 - testMmuMapping() `INFERRED`
 - .stateMatchesSession_() `INFERRED`

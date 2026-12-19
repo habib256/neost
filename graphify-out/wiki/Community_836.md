@@ -1,28 +1,29 @@
 # Community 836
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **ColorWrite** (6 connections) — `src/core/Shifter.hpp`
-- **colour** (1 connections) — `src/core/Shifter.hpp`
-- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
-- **index** (1 connections) — `src/core/Shifter.hpp`
-- **pc** (1 connections) — `src/core/Shifter.hpp`
+- **FalconIdePort** (6 connections) — `src/core/Bus.hpp`
+- **.ideRead8()** (2 connections) — `src/core/Bus.hpp`
+- **.ideWrite8()** (2 connections) — `src/core/Bus.hpp`
+- **.~FalconIdePort()** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 303](Community_303.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 800](Community_800.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 6 (75%)
+- INFERRED: 2 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

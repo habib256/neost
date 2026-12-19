@@ -1,78 +1,78 @@
 # Community 405
 
-> 348 nodes
+> 204 nodes
 
 ## Key Concepts
 
-- **cstdio** (335 connections)
-- **vector** (296 connections)
-- **cstdint** (178 connections)
-- **Bus.cpp** (140 connections) — `src/core/Bus.cpp`
+- **cstdio** (337 connections)
+- **vector** (325 connections)
 - **Machine.hpp** (128 connections) — `src/core/Machine.hpp`
-- **Bus.hpp** (113 connections) — `src/core/Bus.hpp`
-- **Mfp.hpp** (110 connections) — `src/io/Mfp.hpp`
-- **Pacing.hpp** (70 connections) — `src/core/Pacing.hpp`
-- **StateArchive.hpp** (60 connections) — `src/core/StateArchive.hpp`
-- **Scheduler.hpp** (59 connections) — `src/core/Scheduler.hpp`
-- **array** (58 connections)
-- **Scc.hpp** (50 connections) — `src/io/Scc.hpp`
-- **cstddef** (49 connections)
-- **YM2149.hpp** (48 connections) — `src/core/YM2149.hpp`
-- **Fdc.hpp** (48 connections) — `src/io/Fdc.hpp`
-- **functional** (48 connections)
-- **utility** (44 connections)
-- **Cpu68k.hpp** (41 connections) — `src/core/Cpu68k.hpp`
-- **Ikbd.hpp** (37 connections) — `src/io/Ikbd.hpp`
+- **filesystem** (108 connections)
+- **Memory** (81 connections)
+- **Mfp.hpp** (80 connections) — `src/io/Mfp.hpp`
+- **fstream** (64 connections)
+- **TestTemp.hpp** (62 connections) — `tests/TestTemp.hpp`
+- **Scc.hpp** (48 connections) — `src/io/Scc.hpp`
+- **utility** (46 connections)
+- **PaintFiles.cpp** (45 connections) — `src/gui/PaintFiles.cpp`
+- **chrono** (38 connections)
+- **Ikbd.hpp** (34 connections) — `src/io/Ikbd.hpp`
 - **debugger_tools_logic.cpp** (32 connections) — `tests/debugger_tools_logic.cpp`
 - **libretro_frontier_logic.cpp** (32 connections) — `tests/libretro_frontier_logic.cpp`
-- **Shifter.hpp** (26 connections) — `src/core/Shifter.hpp`
-- **HeatMapWindowState.hpp** (22 connections) — `src/gui/HeatMapWindowState.hpp`
-- **DmaSound.hpp** (22 connections) — `src/core/DmaSound.hpp`
-- **BeamInspect.hpp** (21 connections) — `src/core/BeamInspect.hpp`
-- *... and 323 more nodes in this community*
+- **IkbdMcu.cpp** (26 connections) — `src/io/IkbdMcu.cpp`
+- **gemdos_content_logic.cpp** (25 connections) — `tests/gemdos_content_logic.cpp`
+- **GemdosHd.hpp** (24 connections) — `src/io/GemdosHd.hpp`
+- **map** (24 connections)
+- **Crc32.hpp** (21 connections) — `src/util/Crc32.hpp`
+- **cdrom_logic.cpp** (19 connections) — `tests/cdrom_logic.cpp`
+- **tt_scsi_overlay_logic.cpp** (19 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **initializer_list** (19 connections)
+- **unistd** (19 connections)
+- **falcon_ide_logic.cpp** (18 connections) — `tests/falcon_ide_logic.cpp`
+- *... and 179 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (376 shared connections)
-- [Community 770](Community_770.md) (219 shared connections)
-- [Community 419](Community_419.md) (130 shared connections)
-- [Community 14](Community_14.md) (75 shared connections)
-- [Community 592](Community_592.md) (64 shared connections)
-- [Community 85](Community_85.md) (37 shared connections)
-- [Community 319](Community_319.md) (34 shared connections)
-- [Community 20](Community_20.md) (22 shared connections)
-- [Community 203](Community_203.md) (19 shared connections)
-- [Community 27](Community_27.md) (18 shared connections)
-- [Community 248](Community_248.md) (13 shared connections)
-- [Community 459](Community_459.md) (13 shared connections)
+- [Community 800](Community_800.md) (302 shared connections)
+- [Community 757](Community_757.md) (218 shared connections)
+- [Community 19](Community_19.md) (84 shared connections)
+- [Community 728](Community_728.md) (76 shared connections)
+- [Community 157](Community_157.md) (53 shared connections)
+- [Community 419](Community_419.md) (44 shared connections)
+- [Community 85](Community_85.md) (40 shared connections)
+- [Community 592](Community_592.md) (39 shared connections)
+- [Community 196](Community_196.md) (21 shared connections)
+- [Community 771](Community_771.md) (19 shared connections)
+- [Community 693](Community_693.md) (18 shared connections)
+- [Community 319](Community_319.md) (18 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/WorkstationBoot.hpp`
-- `src/audio/DriveSoundMix.hpp`
-- `src/core/AudioMix.cpp`
-- `src/core/AudioMix.hpp`
-- `src/core/BeamInspect.hpp`
-- `src/core/BitmapView.hpp`
-- `src/core/Blitter.hpp`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/CartDevice.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/DebugExpr.hpp`
-- `src/core/DisasmNav.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/ElfDebug.hpp`
-- `src/core/EmuFiber.hpp`
-- `src/core/FalconTrace.hpp`
-- `src/core/Framing.cpp`
+- `src/core/Machine.hpp`
+- `src/core/NatFeats.hpp`
+- `src/core/NfArgs.hpp`
+- `src/core/NfHostFs.hpp`
+- `src/core/Rewind.hpp`
+- `src/core/TosChoice.cpp`
+- `src/gui/PaintFiles.cpp`
+- `src/headless/YmDump.hpp`
+- `src/io/Dsp56001.hpp`
+- `src/io/GemdosContent.hpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Hd6301.hpp`
+- `src/io/Ikbd.hpp`
+- `src/io/IkbdMcu.cpp`
+- `src/io/ImageUndo.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/MidiAcia.hpp`
+- `src/io/Scc.hpp`
+- `src/io/UsbDevice.hpp`
+- `src/libretro/Cheats.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2896 (99%)
-- INFERRED: 19 (1%)
+- EXTRACTED: 2175 (99%)
+- INFERRED: 16 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

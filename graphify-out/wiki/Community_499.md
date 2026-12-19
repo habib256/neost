@@ -1,45 +1,40 @@
 # Community 499
 
-> 20 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **PixelMap** (21 connections) — `src/core/BeamInspect.hpp`
+- **bytesPer16Pixels** (1 connections) — `src/core/BeamInspect.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/BeamInspect.hpp`
+- **deEndCycle** (1 connections) — `src/core/BeamInspect.hpp`
+- **deStartCycle** (1 connections) — `src/core/BeamInspect.hpp`
+- **displayLines** (1 connections) — `src/core/BeamInspect.hpp`
+- **firstLine** (1 connections) — `src/core/BeamInspect.hpp`
+- **height** (1 connections) — `src/core/BeamInspect.hpp`
+- **linesPerFrame** (1 connections) — `src/core/BeamInspect.hpp`
+- **pixelsPerCycle** (1 connections) — `src/core/BeamInspect.hpp`
+- **topRow** (1 connections) — `src/core/BeamInspect.hpp`
+- **valid** (1 connections) — `src/core/BeamInspect.hpp`
+- **visFirstCycle** (1 connections) — `src/core/BeamInspect.hpp`
+- **width** (1 connections) — `src/core/BeamInspect.hpp`
 
 ## Relationships
 
-- [Community 419](Community_419.md) (4 shared connections)
-- [Community 206](Community_206.md) (3 shared connections)
-- [Community 314](Community_314.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 454](Community_454.md) (2 shared connections)
+- [Community 483](Community_483.md) (2 shared connections)
+- [Community 157](Community_157.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 546](Community_546.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_write_destination_logic.cpp`
+- `src/core/BeamInspect.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

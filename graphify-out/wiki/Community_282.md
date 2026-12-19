@@ -19,8 +19,9 @@
 
 ## Relationships
 
-- [Community 770](Community_770.md) (2 shared connections)
 - [Community 704](Community_704.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 

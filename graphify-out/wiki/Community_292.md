@@ -1,55 +1,54 @@
 # Community 292
 
-> 169 nodes
+> 121 nodes
 
 ## Key Concepts
 
-- **.serializeState()** (78 connections) — `src/core/Machine.hpp`
+- **.serializeState()** (80 connections) — `src/core/Machine.hpp`
 - **.check()** (52 connections) — `src/core/StateArchive.hpp`
-- **.restartLostSession_()** (40 connections) — `src/core/Machine.hpp`
 - **.loading()** (39 connections) — `src/core/StateArchive.hpp`
 - **StateArchive** (37 connections) — `src/core/StateArchive.hpp`
 - **.ok()** (35 connections) — `src/core/StateArchive.hpp`
-- **.stateMatchesSession_()** (24 connections) — `src/core/Machine.hpp`
-- **.loadStateBody_()** (23 connections) — `src/core/Machine.hpp`
 - **.vec()** (21 connections) — `src/core/StateArchive.hpp`
-- **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
-- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
+- **Rig** (17 connections) — `tests/ikbd_held_logic.cpp`
 - **.raw()** (17 connections) — `src/core/StateArchive.hpp`
-- **.serialize()** (15 connections) — `src/core/DmaSound.hpp`
+- **.serialize()** (16 connections) — `src/core/DmaSound.hpp`
 - **.serialize()** (15 connections) — `src/io/Ikbd.hpp`
-- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
 - **.serialize()** (15 connections) — `src/core/Shifter.hpp`
-- **testHostileStates()** (15 connections) — `tests/dsp56001_logic.cpp`
 - **.serialize()** (14 connections) — `src/core/Bus.hpp`
 - **.arr()** (14 connections) — `src/core/StateArchive.hpp`
 - **.serialize()** (13 connections) — `src/core/Cpu68k.hpp`
-- **.readMediaCopy()** (13 connections) — `src/io/Fdc.hpp`
-- **.enabled()** (13 connections) — `src/io/Isp1160.hpp`
-- **.enabled()** (13 connections) — `src/io/Ne2000.hpp`
-- **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
-- **.appendState_()** (12 connections) — `src/core/Machine.hpp`
-- *... and 144 more nodes in this community*
+- **.serializeVidelFrame()** (12 connections) — `src/core/Shifter.hpp`
+- **.serialize()** (12 connections) — `src/io/MidiAcia.hpp`
+- **serialize030()** (12 connections) — `src/core/Cpu68k.cpp`
+- **.serialize()** (11 connections) — `src/core/Crossbar.hpp`
+- **.serialize()** (10 connections) — `src/io/FalconIde.hpp`
+- **.serializeIdentity()** (10 connections) — `src/io/Ncr5380.hpp`
+- **.serialize()** (10 connections) — `src/io/UltraSatan.hpp`
+- **.serialize()** (10 connections) — `src/io/Fdc.hpp`
+- **.serialize()** (10 connections) — `src/io/Rtc.hpp`
+- **.podVec()** (10 connections) — `src/core/StateArchive.hpp`
+- **.serializeIdentity()** (9 connections) — `src/io/FalconIde.hpp`
+- *... and 96 more nodes in this community*
 
 ## Relationships
 
-- [Community 419](Community_419.md) (45 shared connections)
-- [Community 10](Community_10.md) (40 shared connections)
-- [Community 714](Community_714.md) (21 shared connections)
-- [Community 592](Community_592.md) (18 shared connections)
-- [Community 27](Community_27.md) (16 shared connections)
-- [Community 359](Community_359.md) (16 shared connections)
-- [Community 69](Community_69.md) (16 shared connections)
-- [Community 163](Community_163.md) (16 shared connections)
-- [Community 102](Community_102.md) (13 shared connections)
-- [Community 548](Community_548.md) (13 shared connections)
+- [Community 10](Community_10.md) (30 shared connections)
+- [Community 419](Community_419.md) (22 shared connections)
 - [Community 103](Community_103.md) (12 shared connections)
-- [Community 820](Community_820.md) (12 shared connections)
+- [Community 27](Community_27.md) (12 shared connections)
+- [Community 163](Community_163.md) (11 shared connections)
+- [Community 287](Community_287.md) (10 shared connections)
+- [Community 26](Community_26.md) (10 shared connections)
+- [Community 548](Community_548.md) (10 shared connections)
+- [Community 51](Community_51.md) (10 shared connections)
+- [Community 728](Community_728.md) (9 shared connections)
+- [Community 359](Community_359.md) (8 shared connections)
+- [Community 64](Community_64.md) (8 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/HATARI_MAPPING.md`
 - `extern/moira/NEOST_VENDOR.md`
 - `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
@@ -57,22 +56,23 @@
 - `src/core/Cpu68k.hpp`
 - `src/core/Crossbar.hpp`
 - `src/core/DmaSound.hpp`
-- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/NatFeats.hpp`
-- `src/core/NfVdi.hpp`
 - `src/core/PsgAdcTap.hpp`
 - `src/core/Shifter.hpp`
 - `src/core/StateArchive.hpp`
 - `src/core/YM2149.hpp`
-- `src/headless/main_headless.cpp`
 - `src/io/Acsi.hpp`
 - `src/io/CartridgeKey.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/FalconNvram.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 352 (40%)
-- INFERRED: 528 (60%)
+- EXTRACTED: 242 (41%)
+- INFERRED: 344 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,28 +1,33 @@
 # Community 672
 
-> 6 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **keysFor()** (6 connections) — `src/libretro/InputMap.cpp`
-- **addDirectionKeys()** (4 connections) — `src/libretro/InputMap.cpp`
-- **keysBefore()** (4 connections) — `src/libretro/InputMap.cpp`
-- **array** (4 connections)
-- **saveState()** (3 connections) — `src/libretro/InputMap.cpp`
-- **put32()** (2 connections) — `src/libretro/InputMap.cpp`
+- **Why** (7 connections) — `src/core/BeamInspect.hpp`
+- **RunStop** (6 connections) — `src/core/BeamInspect.hpp`
+- **runStopName()** (2 connections) — `src/core/BeamInspect.cpp`
+- **string** (1 connections)
+- **reason** (1 connections) — `src/core/BeamInspect.hpp`
+- **Breakpoint** (1 connections) — `src/core/BeamInspect.hpp`
+- **DspBreakpoint** (1 connections) — `src/core/BeamInspect.hpp`
+- **None** (1 connections) — `src/core/BeamInspect.hpp`
+- **Parked** (1 connections) — `src/core/BeamInspect.hpp`
+- **Reached** (1 connections) — `src/core/BeamInspect.hpp`
 
 ## Relationships
 
-- [Community 294](Community_294.md) (5 shared connections)
-- [Community 425](Community_425.md) (4 shared connections)
+- [Community 483](Community_483.md) (2 shared connections)
+- [Community 157](Community_157.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.cpp`
+- `src/core/BeamInspect.cpp`
+- `src/core/BeamInspect.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

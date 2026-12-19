@@ -24,10 +24,10 @@
 
 ## Relationships
 
-- [Community 127](Community_127.md) (8 shared connections)
-- [Community 373](Community_373.md) (2 shared connections)
+- [Community 127](Community_127.md) (9 shared connections)
 - [Community 82](Community_82.md) (2 shared connections)
 - [Community 714](Community_714.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 
 ## Source Files
 

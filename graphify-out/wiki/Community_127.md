@@ -1,6 +1,6 @@
 # Community 127
 
-> 47 nodes
+> 52 nodes
 
 ## Key Concepts
 
@@ -8,8 +8,9 @@
 - **LineMode** (14 connections) — `src/core/Videl.hpp`
 - **.renderPixels()** (14 connections) — `src/core/Videl.hpp`
 - **.renderRow()** (12 connections) — `src/core/Videl.hpp`
+- **.onHbl()** (11 connections) — `src/core/Machine.hpp`
 - **.currentMode()** (10 connections) — `src/core/Videl.hpp`
-- **.read8()** (10 connections) — `src/core/Videl.hpp`
+- **.startLine()** (10 connections) — `src/core/Videl.hpp`
 - **.borderColor()** (9 connections) — `src/core/Videl.hpp`
 - **.lineFetch()** (8 connections) — `src/core/Videl.hpp`
 - **.lineSpan()** (8 connections) — `src/core/Videl.hpp`
@@ -18,6 +19,7 @@
 - **Videl::paintBorders()** (8 connections) — `src/core/Videl.cpp`
 - **.bppOf()** (7 connections) — `src/core/Videl.hpp`
 - **.verticalFlags()** (7 connections) — `src/core/Videl.hpp`
+- **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
 - **.lineIsFrame()** (7 connections) — `src/core/Videl.hpp`
 - **fill()** (7 connections) — `src/core/Videl.cpp`
 - **.lineAdvance()** (6 connections) — `src/core/Videl.hpp`
@@ -25,36 +27,38 @@
 - **.locate()** (6 connections) — `src/core/Videl.hpp`
 - **.pictureHorizontalSpan()** (6 connections) — `src/core/Videl.hpp`
 - **.renderAll()** (6 connections) — `src/core/Videl.hpp`
+- **Shifter::finishVidelFrame()** (6 connections) — `src/core/Shifter.cpp`
 - **beam_** (6 connections) — `src/core/Videl.hpp`
-- **.lineAddress()** (5 connections) — `src/core/Videl.hpp`
-- **.lineBordersAsFrame()** (5 connections) — `src/core/Videl.hpp`
-- **.paintBorderSpan()** (5 connections) — `src/core/Videl.hpp`
-- *... and 22 more nodes in this community*
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
 - [Community 82](Community_82.md) (43 shared connections)
-- [Community 170](Community_170.md) (16 shared connections)
-- [Community 373](Community_373.md) (13 shared connections)
-- [Community 510](Community_510.md) (8 shared connections)
-- [Community 714](Community_714.md) (3 shared connections)
-- [Community 357](Community_357.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 207](Community_207.md) (1 shared connections)
+- [Community 170](Community_170.md) (21 shared connections)
+- [Community 510](Community_510.md) (9 shared connections)
+- [Community 373](Community_373.md) (7 shared connections)
+- [Community 19](Community_19.md) (5 shared connections)
+- [Community 5](Community_5.md) (3 shared connections)
+- [Community 629](Community_629.md) (3 shared connections)
+- [Community 800](Community_800.md) (3 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 678](Community_678.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/CASE_STUDIES.md`
+- `docs/FALCON_BRINGUP.md`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.cpp`
 - `src/core/Videl.cpp`
 - `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 147 (72%)
-- INFERRED: 57 (28%)
+- EXTRACTED: 158 (68%)
+- INFERRED: 73 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -33,8 +33,8 @@
 - [Community 26](Community_26.md) (2 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 98](Community_98.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 694](Community_694.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 364](Community_364.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
