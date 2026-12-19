@@ -288,10 +288,11 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 - **Largeur de tranche du blitter : relevé de Cyprian** · P2 ⭘ · [F → A] — [A] rapporté, atari-forum
   t=38994 : 65 accès sur STE, 66 sur Mega STE, dont 63 de données. Lire le fil ; `Blitter.cpp`
   garde « [F] La largeur reste sans relevé ».
-- **Blit HOG long : Windows, Android et Safari non vérifiés** · P3 ⭘ — coroutine compilée seulement en croisé
+- **Blit HOG long : Windows et Android non vérifiés** · P3 ⭘ — coroutine compilée seulement en croisé
   pour Windows (fibres) et Android (fil dédié). Web : vérifié sous Chrome 157 et Firefox 160
-  (`tools/check_web_jspi.mjs --browser`, WebDriver BiDi) ; cadence de Firefox sans écran non établie (sous
-  60 tours rAF/s avant le blit, contrôles sautés). Safari non pilotable sans « Allow remote automation ».
+  (`tools/check_web_jspi.mjs --browser`, WebDriver BiDi), et le 2026-12-19 sous Safari 27.2 par une page
+  sonde (245 trames livrées pendant le blit, rAF à 60 tours/s ; DEV.md § Builds spécialisés) ; cadence de
+  Firefox sans écran non établie (sous 60 tours rAF/s avant le blit, contrôles sautés).
 - **DMA externe prioritaire sur le blitter en HOG** · P3 ⭘ · [F] — netlist 4082, DMARQ,
   confiance basse.
 - **Ligne GPIP3 du blitter inversée sur GSTMCU + blitter intégré** · P2 ⭘ — [A] tiers,
@@ -437,11 +438,13 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 
 ### 3.8 TOS, GEMDOS, cartouche
 
-- **Noms accentués créés par un programme sur C:** · P2 ⭘ — un nom Atari à octet ≥ $80 (É = $90) n'est pas de l'UTF-8 :
-  refusé sous Windows (« is not a usable host name », CI du 2026-12-18) et par macOS, écrit en octets bruts sous Linux. Un
-  logiciel français peut ainsi ne pas sauvegarder. Convertir le jeu de caractères de l'Atari en UTF-8 à la création et à la
-  lecture du dossier, dans les deux sens, sans casser les dossiers Linux déjà écrits ni les états. Cas du banc :
-  `gemdos_high_byte_names`, à durcir (il accepte aujourd'hui le refus).
+- **Noms accentués sur C: : casse et Windows** · P3 ⭘ — depuis la 0.7.9, `GemdosHd` crée en UTF-8 un nom Atari
+  à octet ≥ $80 et présente un nom hôte UTF-8 sous sa forme Atari (`hostpath::atariToUtf8`/`utf8ToAtari`,
+  CHANGELOG « Noms accentués sur C: »). Restent : un essai réel sous Windows (seule la CI `libretro-windows`
+  passe `gemdos_high_byte_names` et `gemdos_accented_host_name`) ; deux noms Atari qui ne diffèrent que par
+  la casse d'une lettre accentuée (ä $84, Ä $8E) désignent un seul fichier sur NTFS et APFS (insensibles à
+  la casse), alors que le TOS les distingue. Un nom hôte dont un caractère manque au jeu de l'Atari (kanji)
+  reste en octets UTF-8 bruts, comme avant.
 
 - **GEMDOS : conventions du montage** · P3 ⏸ décision — 79 écarts au banc
   (`tools/run_gemdos_ab.py`, TOS 1.04, 2.06, EmuTOS), tous de convention : ordre de listage (FAT
@@ -777,7 +780,8 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   passerait `archiveCacheRoot` à `scanDiskImages` comme la borne.
 - **Web : médias gardés, essais à la main** · P2 ⭘ — C:/D: (`/keep`, 2026-12-15) et les
   disquettes de l'utilisateur (`/uploads`, 2026-12-19) sont gardés dans IndexedDB ; les bancs
-  `hdkeep` et `fdkeep` tournent sous Chrome sans écran. Restent Safari et Firefox, un vrai
+  `hdkeep` et `fdkeep` tournent sous Chrome sans écran. Restent Safari et Firefox (la page y démarre,
+  2026-12-19, mais ces deux bancs n'y ont pas tourné), un vrai
   quota plein (le banc le simule) et la navigation privée (refus attendu, message à voir).
 - **Retour du cours d'assembleur (issue #45)** · P2 ⏸ retour — Devpac 3 et MonST sous
   EmuTOS en C:/D: dans la page publique : ni testés par nous (logiciels commerciaux), ni
@@ -902,8 +906,8 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   sans mtools, absent des runners). → [Workstation](docs/WORKSTATION.md#depuis-le-menu-des-modèles)
 
 - **Bruits du lecteur au choix : restes** · P2 ◐ — bureau et libretro proposent Steem SSE (défaut) ou MAME
-  (0.7.9, `audio/DriveSoundMix`). Restent : le réglage sur la page web (`web/shell.html`, `drive.dir` et noms
-  `35_*.wav`, ne télécharger que le jeu choisi) ; le déplacement de tête de MAME selon la période des pas
+  (0.7.9, `audio/DriveSoundMix`), la page web aussi (menu « Drive: », jeu choisi seul téléchargé). Restent : le
+  déplacement de tête de MAME selon la période des pas
   du WD1772 (le FDC ne la transmet pas : 6 ms toujours) ; licence des sons de Steem SSE : MIT selon
   l'auteur (2026-12-17), source écrite à retrouver avant de l'inscrire dans la notice ; un essai du module
   libretro construit (seule la compilation du fichier a été vérifiée).
@@ -1073,15 +1077,23 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
 - **PGO ou LTO pour la page web et l'APK** · P3 ⭘ — seuls les paquets de bureau et le Pi sont
   compilés avec profil. Web (Emscripten) et Android (NDK clang) restent en `-O3` : leur
   entraînement demanderait un navigateur ou un appareil. Le LTO seul se passe d'entraînement et
-  vaut −6 % sur ce Mac (clang) : l'essayer d'abord, en mesurant la taille du `.wasm` et de l'APK.
-- **Page web légère : Safari et site publié** · P3 ⭘ · 2026-12-16 — le chargement à la demande
+  vaut −6 % sur ce Mac (clang). Web, essayé le 2026-12-19 (Emscripten 6.0.8, `-flto` sur tout, démarrage
+  de la Workstation dans Chrome) : 8,2 ms de wasm par trame contre 8,1, `.wasm` de 7,7 à 10,3 Mo, écarté.
+  Restent l'APK, et pour le web `-msimd128` (non essayé ; Safari ≥ 16.4 requis).
+- **Web : l'émulation borne le démarrage accéléré** · P3 ⭘ — mesure du 2026-12-19 (CHANGELOG 0.7.9,
+  « Démarrage accéléré de la Workstation ») : 99 % du temps dans les trames, 8,1 ms de wasm par trame contre
+  ~5 en natif. Une piste hors émulation : ne pas rendre les pixels du VIDEL des trames jamais montrées
+  pendant le démarrage accéléré (`Videl::renderPixels`, 12 % du profil) ; mais l'image (`picture_`) est dans
+  l'état sauvegardé : un état pris pendant ce démarrage différerait. À ne faire qu'avec un état qui la
+  recalcule, ou en refusant l'état pendant le démarrage accéléré.
+- **Page web légère : site publié** · P3 ⭘ · 2026-12-16 — le chargement à la demande
   (0.7.8, `wasm/data/`, `neostFiles`) passe `check_web_jspi.mjs --only firstload,ondemand` sous
-  Chrome et Firefox, en local. Restent : Safari (non pilotable sans « Allow remote automation »),
+  Chrome et Firefox, en local, et la page démarre sous Safari 27.2 (2026-12-19, page sonde). Restent :
   la compression réelle de GitHub Pages pour `.st`, `.msa`, `.wav` et `.sf2` (constat du
   2026-12-16 : `index.data` en `application/octet-stream` était servi en gzip, les nouveaux
   types non vérifiés avant publication) et une visite juste après un déploiement (page de
   max-age 600 contre fichiers neufs : le chargeur doit dire « reload the page », jamais monter).
-  À lever : `curl -I` sur chaque type après la première publication, une visite dans Safari.
+  À lever : `curl -I` sur chaque type après la première publication.
 - **Jagpad, palettes et adaptateur parallèle : témoins** · P2 ⭘ — les périphériques du lot
   d'entrées (2026-12-02) compilent et se règlent, mais aucun programme ne les exerce. La
   matrice du Jagpad (boutons, directions) et le câblage de l'adaptateur sont sourcés depuis

@@ -34,6 +34,21 @@ Débogueur :
 
 Outils de développement :
 
+- **Tests en parallèle** (19 décembre 2026). Les tests logiques écrivaient sous le dossier
+  temporaire à des noms fixes (`neost-state-refusal`, `neost_selftest_dwarf.elf`,
+  `neost-selftest-layouts`…) : deux `neost-selftest` lancés ensemble se marchaient dessus.
+  Tout passe par `tests/TestTemp.hpp` : un dossier `neost-tests-<pid>` par processus, créé au
+  premier usage, effacé à la sortie ; changement mécanique de 55 fichiers de `tests/`. Deux
+  fichiers s'écrivaient même dans le dossier courant (trace de la clé Notator, images TOS du
+  test des niveaux) : rangés là aussi. Deux `neost-selftest` simultanés, trois fois : 0 FAIL
+  chacun (avant : 1 à 3 FAIL sur l'un des deux).
+- **Banc web : profils du navigateur effacés aussi en cas d'échec** (19 décembre 2026).
+  `check_web_jspi.mjs` laissait ses profils `$TMPDIR/neost-jspi-*` quand le lancement échouait,
+  quand une exception sortait du bloc gardé, ou même à la fin normale : le profil était effacé
+  juste après `kill()`, pendant que Chrome y écrivait encore (dossiers restés à moitié pleins).
+  Il attend maintenant la fin du navigateur (5 s au plus), et l'effacement est aussi fait à
+  `process.exit` et aux signaux.
+
 - **Débogage dans `neost-headless --server`** (19 décembre 2026). Nouvelles commandes :
   `break` sur une adresse ou un symbole, `watch` (lecture, écriture, plage), `breaks` et
   `delete`, `cont` jusqu'à l'arrêt avec sa raison, `step`, `next` (par-dessus un appel),
@@ -250,6 +265,50 @@ Bureau :
 
 Page web :
 
+- **Plein écran dans la fenêtre, sans bandeau du navigateur** (19 décembre 2026). Le bouton
+  **Full screen** du bureau n'appelle plus `requestFullscreen` : l'image couvre la fenêtre
+  (cadre « immersif », jusque-là repli de Safari sur iPhone), et le bandeau « Press Esc to exit
+  full screen » de Chrome ne couvre plus le haut de l'écran du ST. Un seul Échap en sort, même
+  souris capturée (le navigateur garde ce premier Échap pour rendre la souris : la page le
+  reconnaît à la capture perdue alors que le cœur tenait la souris, `Module.neostMouseCaptured`),
+  et cet Échap n'atteint pas le ST, ni l'appui ni le relâchement ; ✕ dans le coin (caché tant
+  que la souris est capturée) sort aussi. Ctrl+Alt+G ou le bouton du milieu rendent la souris
+  sans quitter. L'aide indique le plein écran du navigateur lui-même (Ctrl+Cmd+F, F11), sans
+  bandeau. Écrans tactiles inchangés : vrai plein écran (barre d'adresse, orientation). Le
+  verrou clavier (Keyboard Lock) essayé d'abord est abandonné : il ne vaut qu'en vrai plein
+  écran, et dans Chrome sans écran l'Échap livré à la page quittait quand même le plein écran
+  0,3 à 0,5 s plus tard. Banc `check_web_jspi.mjs --only fullscreen` (pas de
+  `fullscreenElement`, cadre à la taille de la fenêtre, un Échap souris capturée ou non, aucune
+  touche transmise, ✕), vert avec `touch`.
+- **Choix des bruits du lecteur** (19 décembre 2026). Menu **Drive:** à côté de **Drive sound**,
+  comme au bureau et dans libretro : Steem SSE (défaut) ou MAME (lecteur 3"½, CC0, avec le
+  bruit de l'arrêt du moteur ; déplacement de tête de 6 ms, défaut de `DriveSoundMix`). Seul le
+  jeu choisi se télécharge, après le démarrage : les cinq fichiers de MAME servis (et sa
+  licence) ne partent qu'une fois ce jeu choisi. Choix et marche/arrêt gardés dans le
+  navigateur (`neost.driveSoundSet`, `neost.driveSound`). Liste autorisée du job `wasm` élargie
+  à ces fichiers. Banc `--only ondemand` : Steem SSE par défaut sans requête MAME, MAME
+  téléchargé au choix, moteur, pas, déplacement et arrêt sans erreur, visite suivante sur MAME
+  sans requête Steem SSE.
+- **Démarrage accéléré de la Workstation : mesuré, et sans JSPI aussi** (19 décembre 2026).
+  Mesure dans Chrome 159 sans écran (`?profile=ws-ocean`, Mac à charge ~3) : 1774 trames
+  jusqu'au bureau, 29,7 s à 100 %, 14,1 s accéléré (les « 22 s » de la première mesure
+  venaient d'un Mac chargé). 99 % du temps est passé DANS les trames (8,1 ms de wasm par
+  trame, contre ~5 au bureau natif) ; les trous entre deux tâches font 1,3 %, l'image 0,3 %,
+  le son 0,7 % : le goulot est l'émulation en WebAssembly, pas la boucle de la page (profil :
+  `Scheduler::runTo` 13,8 %, `Videl::renderPixels` 12,1 %). `-flto` essayé : pas plus rapide
+  (8,2 ms), wasm de 7,7 à 10,3 Mo, écarté. Sans JSPI (`?fiber=0`), la case **Fast start** ne
+  faisait rien (29,8 s, une trame par tour rAF) : la boucle de repli enchaîne maintenant les
+  trames par tranches de 50 ms, 19,5 s sur un Mac à charge ~10. Safari 27.2 : bureau à 13 s
+  de l'ouverture de la page ; Firefox 162 sans écran : 41,4 s (23 ms de wasm par trame, sous
+  le temps réel sur ce Mac).
+- **Navigateurs** (19 décembre 2026). Essayés sur ce Mac : Chrome 159, Firefox 162 et Safari
+  27.2 ont tous JSPI ; bureau d'EmuTOS atteint, blit HOG garé (Safari : 245 trames livrées
+  pendant le blit, rAF à 60 tours par seconde, onglet vivant), Workstation jusqu'au bureau.
+  Un navigateur sans JSPI est prévenu sous l'écran (ce qui manque : un long transfert du
+  blitter fige l'onglet jusqu'à sa fin) au lieu de le découvrir. Firefox par le banc
+  (`--browser firefox --only firstload,nominal`, vert), Safari par une page sonde servie en
+  local (pas d'automatisation de Safari sans réglage de l'utilisateur).
+
 - **Closure ne reste plus sur un écran noir une fois sur soixante** (19 décembre 2026). Lancée
   à hh:mm:38, la démo sautait toutes ses parties, sur la page comme au bureau : NeoST posait
   l'heure de l'ordinateur dans l'horloge du clavier, EmuTOS la lit au démarrage, et le dernier
@@ -276,9 +335,10 @@ Page web :
   clic rend le rythme réel), bouton **Shut down Workstation** (Ctrl+Alt+H puis OK dans
   XaAES), machine éteinte puis **Start again**. La boucle web joue une trame par tâche : sur un
   Mac chargé, 30 à 35 s → 22 s jusqu'au bureau dans Chrome en trois passes sur quatre (mêmes
-  1774 trames ; la quatrième, hôte saturé, n'a rien gagné). Fermer ou
-  recharger l'onglet ne peut pas attendre l'arrêt : le navigateur demande seulement
-  confirmation. Banc `check_web_jspi.mjs --only wsboot`.
+  1774 trames ; la quatrième, hôte saturé, n'a rien gagné ; 14 s sur un Mac moins chargé,
+  cf. plus haut). Fermer ou recharger l'onglet ne peut pas attendre l'arrêt : le navigateur
+  demande seulement confirmation, et rien n'est perdu (le disque de la Workstation de la page
+  est temporaire ; C:/D: et disquettes gardés sont recopiés à `visibilitychange` et `pagehide`). Banc `check_web_jspi.mjs --only wsboot`.
 - **Vrai processeur du clavier dans la page** (19 décembre 2026). Bloc **Keyboard
   processor** de « More settings » : clavier simulé ou HD6301 réel, avec la ROM que
   l'utilisateur fournit (sélecteur **Keyboard ROM…** ou dépôt d'un fichier de 4 Ko sur
@@ -288,6 +348,22 @@ Page web :
   `check_web_jspi.mjs --only ikbdrom`.
 
 Cœur libretro :
+
+- **Noms accentués sur C:, dans les deux sens** (19 décembre 2026). Un nom créé par un
+  programme avec un caractère accentué de l'Atari (« A\x84.DAT », ä) était refusé sous Windows
+  et macOS (octet brut, pas de l'UTF-8) et écrit tel quel sous Linux. `GemdosHd` convertit
+  maintenant le jeu de caractères de l'Atari en UTF-8 (NFC) à la création, et présente au
+  programme un nom hôte UTF-8 sous sa forme Atari (« CAFÉ.TXT » = « CAF\x90.TXT »), forme
+  décomposée de macOS comprise ([B] table ATARIST.TXT de l'Unicode Consortium ; ≙ [D]
+  `hatari/src/str.c:396` @ 36a8acf0, conversion facultative chez Hatari, toujours faite ici). Un
+  nom hôte qui n'est pas de l'UTF-8 (dossier Linux écrit avant) ou dont un caractère manque à
+  l'Atari reste tel quel : les fichiers déjà écrits gardent leur nom. Vaut pour tous les
+  frontends (bureau, headless, web). Fonctions pures `hostpath::atariToUtf8` et `utf8ToAtari`
+  (`util/HostPath`), cas ajouté à l'autotest de `GemdosHd`. Banc `tools/run_libretro.py` :
+  `gemdos_high_byte_names` durci (deux fichiers « Aä.DAT » et « Aö.DAT », relecture « 1111 »)
+  et `gemdos_accented_host_name` (fichier NFD ouvert sous « CAF\x90.TXT ») ; les deux échouent
+  avec le module de `main` et passent avec le nouveau sous macOS. Windows : par la CI
+  (`libretro-windows`), chemin `u8::path` désormais toujours en UTF-8 valide.
 
 - **Vrai processeur du clavier** (19 décembre 2026). Option *Keyboard processor* (catégorie
   Input) : *Simulated* ou *Real (needs ikbd.rom)*, avec la ROM du HD6301 que le joueur pose
@@ -336,8 +412,9 @@ Cœur libretro :
   archive à nom non ASCII s'extrait de nouveau quand le frontend pose une locale UTF-8, et
   l'ordre des disquettes sœurs ne dépend plus de la locale. Sous Windows, un
   fichier de C: ouvert ou mis en lecture seule par le programme n'empêche plus une reprise
-  d'état. Un nom de C: avec un caractère accentué de l'Atari reste refusé sous Windows et
-  macOS (TODO). Le mode « x » de `fopen`, que seul l'UCRT comprend, n'est plus utilisé.
+  d'état. Un nom de C: avec un caractère accentué de l'Atari est créé en UTF-8 (cf.
+  « Noms accentués sur C: »). Le mode « x » de `fopen`, que seul l'UCRT comprend, n'est plus
+  utilisé.
 - **Dossier mis à jour deux fois : la bonne copie précédente** (19 décembre 2026). Les fichiers
   sauvegardés se reprennent de la copie privée la plus récente du même dossier ; elle était
   désignée par la date du dossier, qui a montré l'avant-dernière sur un runner Windows (cas
