@@ -1,34 +1,38 @@
 # Community 647
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
-- **7zBuf.h** (4 connections) — `extern/lzma/7zBuf.h`
-- **Buf_Create()** (3 connections) — `extern/lzma/7zBuf.c`
-- **Buf_Free()** (3 connections) — `extern/lzma/7zBuf.c`
-- **CBuf** (3 connections)
-- **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
-- **typedef()** (2 connections) — `extern/lzma/7zBuf.h`
-- **EXTERN_C_BEGIN** (1 connections)
+- **stx_deleted_track_logic.cpp** (17 connections) — `tests/stx_deleted_track_logic.cpp`
+- **testStxDeletedTrack()** (7 connections) — `tests/stx_deleted_track_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **main()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_deleted_track_logic.cpp`
 
 ## Relationships
 
-- [Community 74](Community_74.md) (2 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
-- [Community 285](Community_285.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
+- [Community 795](Community_795.md) (5 shared connections)
+- [Community 605](Community_605.md) (3 shared connections)
+- [Community 264](Community_264.md) (2 shared connections)
+- [Community 800](Community_800.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 604](Community_604.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zBuf.c`
-- `extern/lzma/7zBuf.h`
+- `tests/stx_deleted_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 29 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

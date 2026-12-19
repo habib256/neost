@@ -1,26 +1,30 @@
 # Community 765
 
-> 2 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.traceClockNow()** (2 connections) — `src/core/Cpu68k.hpp`
-- **Horodatage MFP clarifié, sondes vidéo/FDC/blitter ajoutées (2026-10-19)** (2 connections) — `CHANGELOG.md`
+- **.write()** (5 connections) — `src/io/Hd6301.hpp`
+- **.push()** (5 connections) — `src/io/Hd6301.hpp`
+- **.push16()** (4 connections) — `src/io/Hd6301.hpp`
+- **.ioWrite()** (3 connections) — `src/io/Hd6301.hpp`
+- **Hd6301::stackAll()** (3 connections) — `src/io/Hd6301.cpp`
+- **.write16()** (3 connections) — `src/io/Hd6301.hpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 402](Community_402.md) (6 shared connections)
+- [Community 111](Community_111.md) (5 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Cpu68k.hpp`
+- `src/io/Hd6301.cpp`
+- `src/io/Hd6301.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 11 (65%)
+- INFERRED: 6 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

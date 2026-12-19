@@ -1,29 +1,26 @@
 # Community 783
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Phase** (8 connections) — `src/WorkstationBoot.hpp`
-- **Alert** (1 connections) — `src/WorkstationBoot.hpp`
-- **Confirm** (1 connections) — `src/WorkstationBoot.hpp`
-- **Idle** (1 connections) — `src/WorkstationBoot.hpp`
-- **Keys** (1 connections) — `src/WorkstationBoot.hpp`
-- **NoAlert** (1 connections) — `src/WorkstationBoot.hpp`
-- **NoAnswer** (1 connections) — `src/WorkstationBoot.hpp`
-- **Waiting** (1 connections) — `src/WorkstationBoot.hpp`
+- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
+- **mapHovered** (1 connections) — `src/gui/App.hpp`
+- **popupOpen** (1 connections) — `src/gui/App.hpp`
+- **windowFocused** (1 connections) — `src/gui/App.hpp`
+- **windowHovered** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 613](Community_613.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
-- `src/WorkstationBoot.hpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

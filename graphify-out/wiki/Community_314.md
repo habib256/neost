@@ -1,66 +1,56 @@
 # Community 314
 
-> 28 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
-- **machineHasBlitter()** (11 connections) — `src/core/MachineType.hpp`
-- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
-- **areSiblingImages()** (10 connections) — `src/io/MediaScan.cpp`
-- **string** (9 connections)
-- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
-- **sameGameOtherDisk()** (7 connections) — `src/io/MediaScan.cpp`
-- **7. 📦 Livraison et interface** (7 connections) — `TODO.md`
-- **gameDisks()** (6 connections) — `src/io/MediaScan.cpp`
-- **groupLibraryDisks()** (6 connections) — `src/io/MediaScan.cpp`
-- **Cœur libretro** (6 connections) — `TODO.md`
-- **Bus::buildIoFault()** (5 connections) — `src/core/Bus.cpp`
-- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
-- **lowerOf()** (5 connections) — `src/io/MediaScan.cpp`
-- **MissingHw** (4 connections) — `src/core/MachineType.hpp`
-- **diskMarker()** (4 connections) — `src/io/MediaScan.cpp`
-- **size_t** (4 connections)
-- **3. Types de machine** (4 connections) — `docs/HYPOTHESES_ST.md`
-- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
-- **diskIndexToken()** (3 connections) — `src/io/MediaScan.cpp`
-- **vector** (3 connections)
-- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
-- **.claimsBlitter()** (2 connections) — `src/core/Bus.hpp`
-- **.claimsDmaSnd()** (2 connections) — `src/core/Bus.hpp`
-- **chip** (1 connections) — `src/core/MachineType.hpp`
-- *... and 3 more nodes in this community*
+- **IkbdMcu.cpp** (26 connections) — `src/io/IkbdMcu.cpp`
+- **.runMcu()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::isMcuRom()** (6 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::setMcuRom()** (6 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::loadMcuRom()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::mcuLineLow()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::mcuMouse()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::receiveMcu()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **.resetMcu()** (3 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::armMcuDelivery()** (3 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::mcuDelivered()** (3 connections) — `src/io/IkbdMcu.cpp`
+- **.armMcuDelivery()** (2 connections) — `src/io/Ikbd.hpp`
+- **.setMcuRom()** (2 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::Ikbd()** (2 connections) — `src/io/IkbdMcu.cpp`
+- **.readMatrix()** (2 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::mcuClock()** (2 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::mcuMouseReady()** (2 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::rearmMcuClock()** (2 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::runMcu()** (2 connections) — `src/io/IkbdMcu.cpp`
+- **size_t** (2 connections)
+- **string** (1 connections)
+- **Mfp** (1 connections)
 
 ## Relationships
 
-- [Community 757](Community_757.md) (14 shared connections)
-- [Community 40](Community_40.md) (5 shared connections)
-- [Community 541](Community_541.md) (4 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 299](Community_299.md) (3 shared connections)
-- [Community 284](Community_284.md) (3 shared connections)
-- [Community 248](Community_248.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 128](Community_128.md) (2 shared connections)
-- [Community 846](Community_846.md) (2 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
+- [Community 7](Community_7.md) (16 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 284](Community_284.md) (2 shared connections)
+- [Community 205](Community_205.md) (2 shared connections)
+- [Community 508](Community_508.md) (2 shared connections)
+- [Community 800](Community_800.md) (2 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 259](Community_259.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `TODO.md`
-- `docs/HYPOTHESES_ST.md`
-- `src/android/AndroidMenu.cpp`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/MachineType.hpp`
-- `src/io/MediaScan.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/IkbdMcu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (55%)
-- INFERRED: 46 (45%)
+- EXTRACTED: 61 (92%)
+- INFERRED: 5 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

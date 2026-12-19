@@ -1,48 +1,61 @@
 # Community 197
 
-> 17 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
-- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
-- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
-- **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
-- **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
-- **YM2149** (1 connections)
-- **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **accN_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **dc_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **kHpfPerStep** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **kMaxStepsPerSample** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **last_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **step_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **ym_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **TosInfo** (21 connections) — `src/core/TosChoice.hpp`
+- **tosRunsMachine()** (13 connections) — `src/core/TosChoice.cpp`
+- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
+- **TosChoice.cpp** (10 connections) — `src/core/TosChoice.cpp`
+- **readTosInfo()** (9 connections) — `src/core/TosChoice.cpp`
+- **matchMachinePreset()** (8 connections) — `src/core/MachinePresets.cpp`
+- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
+- **MachinePreset** (8 connections)
+- **nativeEmuTos()** (7 connections) — `src/core/MachinePresets.cpp`
+- **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
+- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
+- **atariRank()** (5 connections) — `src/core/MachinePresets.cpp`
+- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
+- **presetHasFpuSocket()** (4 connections) — `src/core/MachinePresets.cpp`
+- **findMachinePreset()** (3 connections) — `src/core/MachinePresets.cpp`
+- **machinePresets()** (3 connections) — `src/core/MachinePresets.cpp`
+- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
+- **size_t** (3 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
+- **size_t** (1 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
+- **size_t** (1 connections)
+- **country** (1 connections) — `src/core/TosChoice.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 545](Community_545.md) (2 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 40](Community_40.md) (7 shared connections)
+- [Community 49](Community_49.md) (5 shared connections)
+- [Community 663](Community_663.md) (5 shared connections)
+- [Community 620](Community_620.md) (4 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 800](Community_800.md) (4 shared connections)
+- [Community 117](Community_117.md) (3 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 170](Community_170.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/PsgAdcTap.hpp`
+- `src/core/MachinePresets.cpp`
+- `src/core/TosChoice.cpp`
+- `src/core/TosChoice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (69%)
-- INFERRED: 11 (31%)
+- EXTRACTED: 72 (78%)
+- INFERRED: 20 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

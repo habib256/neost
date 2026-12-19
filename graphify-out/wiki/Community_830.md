@@ -1,14 +1,13 @@
 # Community 830
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_vr_hand** (5 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_COUNT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_LEFT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_RIGHT** (1 connections) — `src/libretro/libretro.h`
+- **retro_vr_eye** (4 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_EYE_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_EYE_LEFT** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_EYE_RIGHT** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
@@ -20,7 +19,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

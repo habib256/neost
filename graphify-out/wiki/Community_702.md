@@ -4,23 +4,27 @@
 
 ## Key Concepts
 
-- **Result** (4 connections) — `src/gui/FileDialog.hpp`
-- **Cancelled** (1 connections) — `src/gui/FileDialog.hpp`
-- **Selected** (1 connections) — `src/gui/FileDialog.hpp`
-- **Unavailable** (1 connections) — `src/gui/FileDialog.hpp`
+- **pickBootRom()** (6 connections) — `src/web/main_web.cpp`
+- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
+- **MachinePreset** (3 connections)
+- **string** (2 connections)
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 68](Community_68.md) (4 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
+- [Community 663](Community_663.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/FileDialog.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (77%)
+- INFERRED: 3 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

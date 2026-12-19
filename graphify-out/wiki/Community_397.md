@@ -1,43 +1,47 @@
 # Community 397
 
-> 10 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **coldBoot()** (6 connections) — `src/web/main_web.cpp`
-- **configureMegaCpu()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
-- **keepingHeldInput()** (5 connections) — `src/web/main_web.cpp`
-- **warmBoot()** (4 connections) — `src/web/main_web.cpp`
-- **wsBootBegin()** (4 connections) — `src/web/main_web.cpp`
-- **.normalizeAutoStartProgram()** (3 connections) — `src/io/GemdosHd.hpp`
-- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
-- **Machine** (1 connections)
+- **WorkstationShutdown** (22 connections) — `src/WorkstationBoot.hpp`
+- **drawStuck()** (9 connections) — `src/gui/WorkstationSession.cpp`
+- **workstationGuestExited()** (9 connections) — `src/gui/WorkstationSession.cpp`
+- **.stuck()** (4 connections) — `src/WorkstationBoot.hpp`
+- **.cancel()** (3 connections) — `src/WorkstationBoot.hpp`
+- **.keepWaiting()** (3 connections) — `src/WorkstationBoot.hpp`
+- **.stop()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.start()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.beforeFrame()** (1 connections) — `src/WorkstationBoot.hpp`
+- **.seconds()** (1 connections) — `src/WorkstationBoot.hpp`
+- **drawn_** (1 connections) — `src/WorkstationBoot.hpp`
+- **drawnBefore_** (1 connections) — `src/WorkstationBoot.hpp`
+- **first_** (1 connections) — `src/WorkstationBoot.hpp`
+- **frame_** (1 connections) — `src/WorkstationBoot.hpp`
+- **kAlertSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **kAnswerSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **kSettleSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **quiet_** (1 connections) — `src/WorkstationBoot.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (12 shared connections)
-- [Community 128](Community_128.md) (2 shared connections)
-- [Community 207](Community_207.md) (1 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 823](Community_823.md) (1 shared connections)
-- [Community 413](Community_413.md) (1 shared connections)
-- [Community 579](Community_579.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 381](Community_381.md) (8 shared connections)
+- [Community 382](Community_382.md) (5 shared connections)
+- [Community 739](Community_739.md) (1 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
+- [Community 690](Community_690.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/GemdosHd.hpp`
-- `src/web/main_web.cpp`
+- `src/WorkstationBoot.hpp`
+- `src/gui/WorkstationSession.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 30 (73%)
+- INFERRED: 11 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

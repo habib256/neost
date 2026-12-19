@@ -1,26 +1,25 @@
 # Community 826
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **StKeyboardLayout.cpp** (3 connections) — `src/gui/StKeyboardLayout.cpp`
-- **keyCount()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
-- **keys()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
-- **size_t** (1 connections)
-- **Key** (1 connections)
+- **retro_core_option_v2_category** (4 connections) — `src/libretro/libretro.h`
+- **desc** (1 connections) — `src/libretro/libretro.h`
+- **info** (1 connections) — `src/libretro/libretro.h`
+- **key** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 800](Community_800.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StKeyboardLayout.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

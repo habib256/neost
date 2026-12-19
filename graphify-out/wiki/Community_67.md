@@ -1,25 +1,23 @@
 # Community 67
 
-> 40 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **StxImage** (74 connections) — `src/io/StxImage.hpp`
-- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
-- **.copyBaseTo()** (4 connections) — `src/io/StxImage.hpp`
-- **.overlayBytes()** (4 connections) — `src/io/StxImage.hpp`
-- **2026-11-25 — Écritures des disquettes protégées dans l'état** (4 connections) — `CHANGELOG.md`
+- **StxImage** (75 connections) — `src/io/StxImage.hpp`
+- **.copyBaseTo()** (5 connections) — `src/io/StxImage.hpp`
+- **.matchesHostOverlay()** (4 connections) — `src/io/StxImage.hpp`
+- **.hostCompanion()** (3 connections) — `src/io/StxImage.hpp`
 - **.adoptCompanion()** (2 connections) — `src/io/StxImage.hpp`
 - **.parseStt()** (2 connections) — `src/io/StxImage.hpp`
+- **shared_ptr** (2 connections)
 - **Positionnement : un cœur ST qui n'est pas Hatari** (2 connections) — `docs/LIBRETRO.md`
 - **.sides()** (1 connections) — `src/io/StxImage.hpp`
 - **.tracksPerSide()** (1 connections) — `src/io/StxImage.hpp`
 - **.revision()** (1 connections) — `src/io/StxImage.hpp`
 - **.tracksCount()** (1 connections) — `src/io/StxImage.hpp`
 - **.valid()** (1 connections) — `src/io/StxImage.hpp`
-- **unique_ptr** (1 connections)
 - **deque** (1 connections)
-- **optional** (1 connections)
 - **string** (1 connections)
 - **unique_ptr** (1 connections)
 - **buf_** (1 connections) — `src/io/StxImage.hpp`
@@ -29,33 +27,34 @@
 - **FLAG_CRC** (1 connections) — `src/io/StxImage.hpp`
 - **FLAG_FUZZY** (1 connections) — `src/io/StxImage.hpp`
 - **FLAG_LOST_DATA** (1 connections) — `src/io/StxImage.hpp`
-- *... and 15 more nodes in this community*
+- **FLAG_RECORD_TYPE** (1 connections) — `src/io/StxImage.hpp`
+- **FLAG_RNF** (1 connections) — `src/io/StxImage.hpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 212](Community_212.md) (11 shared connections)
-- [Community 181](Community_181.md) (11 shared connections)
-- [Community 705](Community_705.md) (7 shared connections)
-- [Community 152](Community_152.md) (4 shared connections)
-- [Community 128](Community_128.md) (3 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 412](Community_412.md) (2 shared connections)
-- [Community 284](Community_284.md) (2 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
+- [Community 171](Community_171.md) (12 shared connections)
+- [Community 451](Community_451.md) (10 shared connections)
+- [Community 767](Community_767.md) (6 shared connections)
+- [Community 674](Community_674.md) (5 shared connections)
+- [Community 694](Community_694.md) (2 shared connections)
+- [Community 605](Community_605.md) (2 shared connections)
+- [Community 795](Community_795.md) (1 shared connections)
 - [Community 57](Community_57.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 689](Community_689.md) (1 shared connections)
+- [Community 661](Community_661.md) (1 shared connections)
 - [Community 363](Community_363.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `docs/LIBRETRO.md`
 - `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (84%)
-- INFERRED: 14 (16%)
+- EXTRACTED: 77 (90%)
+- INFERRED: 9 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

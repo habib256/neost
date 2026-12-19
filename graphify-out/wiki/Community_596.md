@@ -1,31 +1,32 @@
 # Community 596
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **make_vblank_test.py** (8 connections) — `tools/make_vblank_test.py`
-- **w()** (5 connections) — `tools/make_vblank_test.py`
-- **delay()** (4 connections) — `tools/make_vblank_test.py`
-- **relative()** (4 connections) — `tools/make_vblank_test.py`
-- **bra()** (3 connections) — `tools/make_vblank_test.py`
-- **label()** (3 connections) — `tools/make_vblank_test.py`
-- **Disquette libre : retrait bas PAL et VBlank, ancrés par VBL/STOP. on :…** (1 connections) — `tools/make_vblank_test.py`
+- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
+- **.ParentDirTime()** (2 connections) — `src/io/GemdosHd.cpp`
+- **.~ParentDirTime()** (1 connections) — `src/io/GemdosHd.cpp`
+- **.operator=()** (1 connections) — `src/io/GemdosHd.cpp`
+- **file_time_type** (1 connections)
+- **path** (1 connections)
+- **dir_** (1 connections) — `src/io/GemdosHd.cpp`
+- **ok_** (1 connections) — `src/io/GemdosHd.cpp`
+- **time_** (1 connections) — `src/io/GemdosHd.cpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_vblank_test.py`
+- `src/io/GemdosHd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (82%)
-- INFERRED: 3 (18%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

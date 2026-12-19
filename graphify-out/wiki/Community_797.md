@@ -1,27 +1,26 @@
 # Community 797
 
-> 5 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **retro_camera_buffer** (5 connections) — `src/libretro/libretro.h`
-- **RETRO_CAMERA_BUFFER_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_CAMERA_BUFFER_OPENGL_TEXTURE** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_CAMERA_BUFFER_PLANAR** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_CAMERA_BUFFER_RAW_FRAMEBUFFER** (1 connections) — `src/libretro/libretro.h`
+- **.operator()()** (3 connections) — `src/core/NfHostFs.cpp`
+- **CloseDirectory** (2 connections) — `src/core/NfHostFs.cpp`
+- **HostDir** (2 connections) — `src/core/NfHostFs.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 497](Community_497.md) (2 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/NfHostFs.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 4 (80%)
+- INFERRED: 1 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

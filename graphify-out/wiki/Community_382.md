@@ -1,43 +1,49 @@
 # Community 382
 
-> 13 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **testList()** (12 connections) — `tests/breaklist_logic.cpp`
-- **runUntilStop()** (8 connections) — `tests/breaklist_logic.cpp`
-- **testBeamRun()** (8 connections) — `tests/breaklist_logic.cpp`
-- **testBreakList()** (7 connections) — `tests/breaklist_logic.cpp`
-- **boot()** (5 connections) — `tests/breaklist_logic.cpp`
-- **check()** (5 connections) — `tests/breaklist_logic.cpp`
-- **.setWatchpoint()** (4 connections) — `src/core/Cpu68k.hpp`
-- **testOperands()** (3 connections) — `tests/breaklist_logic.cpp`
-- **testWatchList()** (3 connections) — `tests/breaklist_logic.cpp`
-- **Machine** (2 connections)
-- **unique_ptr** (1 connections)
-- **List** (1 connections)
-- **Stop** (1 connections)
+- **WorkstationBoot** (22 connections) — `src/WorkstationBoot.hpp`
+- **workstationAfterFrame()** (11 connections) — `src/gui/WorkstationSession.cpp`
+- **drawBootBanner()** (8 connections) — `src/gui/WorkstationSession.cpp`
+- **.booting()** (5 connections) — `src/WorkstationBoot.hpp`
+- **.active()** (5 connections) — `src/WorkstationBoot.hpp`
+- **.onFrame()** (3 connections) — `src/WorkstationBoot.hpp`
+- **.step()** (3 connections) — `src/WorkstationBoot.hpp`
+- **.afterFrame()** (3 connections) — `src/WorkstationBoot.hpp`
+- **stepLabel()** (3 connections) — `src/gui/WorkstationSession.cpp`
+- **.frames()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.remember()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.seconds()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.start()** (2 connections) — `src/WorkstationBoot.hpp`
+- **kGuardSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **kQuietSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **kSteps** (1 connections) — `src/WorkstationBoot.hpp`
+- **last_** (1 connections) — `src/WorkstationBoot.hpp`
+- **lastIde_** (1 connections) — `src/WorkstationBoot.hpp`
+- **quiet_** (1 connections) — `src/WorkstationBoot.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (8 shared connections)
-- [Community 27](Community_27.md) (5 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 43](Community_43.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
+- [Community 381](Community_381.md) (10 shared connections)
+- [Community 397](Community_397.md) (5 shared connections)
+- [Community 718](Community_718.md) (3 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
+- [Community 690](Community_690.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
-- `tests/breaklist_logic.cpp`
+- `src/WorkstationBoot.hpp`
+- `src/gui/WorkstationSession.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (64%)
-- INFERRED: 15 (36%)
+- EXTRACTED: 36 (72%)
+- INFERRED: 14 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

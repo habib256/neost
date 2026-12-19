@@ -1,38 +1,34 @@
 # Community 609
 
-> 12 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **ModemPort** (17 connections) — `src/net/HayesModem.hpp`
-- **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
-- **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (3 connections) — `src/net/HayesModem.hpp`
-- **unique_ptr** (3 connections)
-- **Mfp** (2 connections)
-- **.baud()** (1 connections) — `src/net/HayesModem.hpp`
-- **.rxRoom()** (1 connections) — `src/net/HayesModem.hpp`
-- **.toSt()** (1 connections) — `src/net/HayesModem.hpp`
-- **.dtr()** (1 connections) — `src/net/HayesModem.hpp`
-- **.setRi()** (1 connections) — `src/net/HayesModem.hpp`
-- **.~ModemPort()** (1 connections) — `src/net/HayesModem.hpp`
+- **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
+- **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
+- **vector** (1 connections)
+- **Bus** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/psg_reset_logic.cpp`
+- **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
+- **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
+- **printed** (1 connections) — `tests/psg_reset_logic.cpp`
+- **psg** (1 connections) — `tests/psg_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 56](Community_56.md) (7 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 724](Community_724.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.hpp`
+- `tests/psg_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

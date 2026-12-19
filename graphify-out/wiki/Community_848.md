@@ -4,21 +4,21 @@
 
 ## Key Concepts
 
-- **Step** (3 connections) — `src/core/DisasmNav.hpp`
-- **addr** (1 connections) — `src/core/DisasmNav.hpp`
-- **sure** (1 connections) — `src/core/DisasmNav.hpp`
+- **PrecSave** (5 connections) — `src/io/SoftFloatFpsp.hpp`
+- **mode** (1 connections) — `src/io/SoftFloatFpsp.hpp`
+- **prec** (1 connections) — `src/io/SoftFloatFpsp.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 95](Community_95.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/DisasmNav.hpp`
+- `src/io/SoftFloatFpsp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,28 +1,29 @@
 # Community 736
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **CPpmd7_Context_** (7 connections) — `extern/lzma/Ppmd7.h`
-- **CPpmd7_Context_Ref** (1 connections)
-- **NumStats** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Suffix** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Union2** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Union4** (1 connections) — `extern/lzma/Ppmd7.h`
-- **UInt16** (1 connections)
+- **DateTime** (8 connections) — `src/io/Rtc.hpp`
+- **day** (1 connections) — `src/io/Rtc.hpp`
+- **hour** (1 connections) — `src/io/Rtc.hpp`
+- **min** (1 connections) — `src/io/Rtc.hpp`
+- **month** (1 connections) — `src/io/Rtc.hpp`
+- **sec** (1 connections) — `src/io/Rtc.hpp`
+- **wday** (1 connections) — `src/io/Rtc.hpp`
+- **year** (1 connections) — `src/io/Rtc.hpp`
 
 ## Relationships
 
-- [Community 305](Community_305.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/Ppmd7.h`
+- `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

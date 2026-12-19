@@ -33,8 +33,8 @@
 
 ## Relationships
 
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
+- [Community 604](Community_604.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 

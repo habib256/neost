@@ -1,43 +1,39 @@
 # Community 424
 
-> 18 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.data()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.dma()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **live** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **FpuFrameType** (9 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **FPU.h** (9 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **FPUModel** (7 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.getModel()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **BUSY** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **IDLE** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **NULL_FRAME** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **UNIMP** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **M68040** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **M68881** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **M68882** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
 
 ## Relationships
 
-- [Community 605](Community_605.md) (4 shared connections)
-- [Community 206](Community_206.md) (4 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 63](Community_63.md) (7 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 411](Community_411.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_mount_guard_logic.cpp`
+- `extern/moira/Moira/FPU/FPU.h`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 24 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

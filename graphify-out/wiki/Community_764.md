@@ -4,25 +4,27 @@
 
 ## Key Concepts
 
-- **retro_av_enable_flags** (6 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_AUDIO** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_FAST_SAVESTATES** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_HARD_DISABLE_AUDIO** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_VIDEO** (1 connections) — `src/libretro/libretro.h`
+- **NavRepeat** (6 connections) — `src/gui/NavRepeat.hpp`
+- **.tick()** (3 connections) — `src/gui/NavRepeat.hpp`
+- **kFirstDelayMs** (1 connections) — `src/gui/NavRepeat.hpp`
+- **kRepeatMs** (1 connections) — `src/gui/NavRepeat.hpp`
+- **next_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **previous_** (1 connections) — `src/gui/NavRepeat.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/gui/NavRepeat.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (75%)
+- INFERRED: 2 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

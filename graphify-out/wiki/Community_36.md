@@ -1,68 +1,62 @@
 # Community 36
 
-> 112 nodes
+> 75 nodes
 
 ## Key Concepts
 
-- **YM2149** (109 connections) — `src/core/YM2149.hpp`
-- **.write8()** (44 connections) — `src/core/YM2149.hpp`
-- **.synthesizeFrame()** (14 connections) — `src/core/YM2149.hpp`
-- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
-- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
-- **render()** (10 connections) — `tests/ym_c10_noise_logic.cpp`
-- **.ym250Hz()** (9 connections) — `src/core/YM2149.hpp`
-- **ym_c10_noise_logic.cpp** (9 connections) — `tests/ym_c10_noise_logic.cpp`
-- **.doSamples250()** (8 connections) — `src/core/YM2149.hpp`
-- **MFP 68901, RTC RP5C15, YM2149 — survol** (8 connections) — `docs/MAME_DIVERGENCES.md`
-- **.renderHost()** (7 connections) — `src/core/YM2149.hpp`
-- **parallelPulse()** (7 connections) — `tests/ym_c10_noise_logic.cpp`
-- **Audit Hatari, 10ᵉ passe : le banc Super Hang-On, la chaîne son STE et sa chasse, en détail (2026-08-06/07)** (7 connections) — `CHANGELOG.md`
-- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
-- **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
-- **.synthBlock()** (6 connections) — `src/core/YM2149.hpp`
-- **.synthesize()** (6 connections) — `src/core/YM2149.hpp`
-- **.dacRaw()** (6 connections) — `src/core/YM2149.hpp`
-- **.setHpfBypass()** (6 connections) — `src/core/YM2149.hpp`
-- **5. PSG / YM2149 (psg.c, sound.c)** (6 connections) — `docs/HATARI_MAPPING.md`
-- **.ensureMargin()** (5 connections) — `src/core/YM2149.hpp`
-- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
-- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
-- **setReg()** (5 connections) — `tests/ym_c10_noise_logic.cpp`
-- **testYmC10Noise()** (5 connections) — `tests/ym_c10_noise_logic.cpp`
-- *... and 87 more nodes in this community*
+- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **Écarts voulus — ne pas réaligner** (17 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
+- **.readTrackStx()** (15 connections) — `src/io/Fdc.hpp`
+- **.writeSectorST()** (15 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
+- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
+- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
+- **.readTrackST()** (13 connections) — `src/io/Fdc.hpp`
+- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
+- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
+- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
+- **.fifoPush()** (12 connections) — `src/io/Fdc.hpp`
+- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
+- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
+- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
+- **.tryReformat()** (10 connections) — `src/io/Fdc.hpp`
+- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
+- **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 128](Community_128.md) (24 shared connections)
-- [Community 19](Community_19.md) (18 shared connections)
-- [Community 605](Community_605.md) (12 shared connections)
-- [Community 13](Community_13.md) (8 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
+- [Community 12](Community_12.md) (82 shared connections)
+- [Community 91](Community_91.md) (69 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
+- [Community 57](Community_57.md) (4 shared connections)
+- [Community 605](Community_605.md) (2 shared connections)
+- [Community 206](Community_206.md) (2 shared connections)
+- [Community 451](Community_451.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 357](Community_357.md) (1 shared connections)
+- [Community 678](Community_678.md) (1 shared connections)
+- [Community 674](Community_674.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/YM2149.cpp`
-- `src/core/YM2149.hpp`
-- `src/headless/YmDump.hpp`
-- `src/io/Mfp.hpp`
-- `tests/ym_c10_noise_logic.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 179 (61%)
-- INFERRED: 115 (39%)
+- EXTRACTED: 268 (71%)
+- INFERRED: 109 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

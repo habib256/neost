@@ -1,25 +1,29 @@
 # Community 670
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_live_media_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **count** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **BreakCompare** (8 connections) — `src/core/Cpu68k.hpp`
+- **Equal** (1 connections) — `src/core/Cpu68k.hpp`
+- **Greater** (1 connections) — `src/core/Cpu68k.hpp`
+- **GreaterEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **Less** (1 connections) — `src/core/Cpu68k.hpp`
+- **LessEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **NotEqual** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 800](Community_800.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_live_media_logic.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

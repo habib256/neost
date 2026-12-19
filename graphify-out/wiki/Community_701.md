@@ -4,33 +4,39 @@
 
 ## Key Concepts
 
-- **ExtraView** (13 connections) — `src/gui/App.hpp`
-- **View** (2 connections)
-- **addr** (1 connections) — `src/gui/App.hpp`
-- **addrBuf** (1 connections) — `src/gui/App.hpp`
-- **error** (1 connections) — `src/gui/App.hpp`
-- **follow** (1 connections) — `src/gui/App.hpp`
-- **lastFollow** (1 connections) — `src/gui/App.hpp`
-- **memo** (1 connections) — `src/gui/App.hpp`
-- **view** (1 connections) — `src/gui/App.hpp`
-- **wheelRest** (1 connections) — `src/gui/App.hpp`
+- **coldBoot()** (6 connections) — `src/web/main_web.cpp`
+- **configureMegaCpu()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
+- **keepingHeldInput()** (5 connections) — `src/web/main_web.cpp`
+- **warmBoot()** (4 connections) — `src/web/main_web.cpp`
+- **wsBootBegin()** (4 connections) — `src/web/main_web.cpp`
+- **.normalizeAutoStartProgram()** (3 connections) — `src/io/GemdosHd.hpp`
+- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 369](Community_369.md) (1 shared connections)
-- [Community 698](Community_698.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
+- [Community 68](Community_68.md) (13 shared connections)
+- [Community 605](Community_605.md) (2 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
+- [Community 719](Community_719.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `CHANGELOG.md`
+- `src/io/GemdosHd.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

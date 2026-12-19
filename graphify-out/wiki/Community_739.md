@@ -4,27 +4,26 @@
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- **GemdosHd** (1 connections)
-- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Phase** (8 connections) — `src/WorkstationBoot.hpp`
+- **Alert** (1 connections) — `src/WorkstationBoot.hpp`
+- **Confirm** (1 connections) — `src/WorkstationBoot.hpp`
+- **Idle** (1 connections) — `src/WorkstationBoot.hpp`
+- **Keys** (1 connections) — `src/WorkstationBoot.hpp`
+- **NoAlert** (1 connections) — `src/WorkstationBoot.hpp`
+- **NoAnswer** (1 connections) — `src/WorkstationBoot.hpp`
+- **Waiting** (1 connections) — `src/WorkstationBoot.hpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 663](Community_663.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_directory_entries_logic.cpp`
+- `src/WorkstationBoot.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

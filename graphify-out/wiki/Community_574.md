@@ -1,30 +1,35 @@
 # Community 574
 
-> 7 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Level** (12 connections) — `src/core/EmulationLevels.hpp`
-- **levelIsLow()** (2 connections) — `src/core/EmulationLevels.hpp`
-- **H1** (1 connections) — `src/core/EmulationLevels.hpp`
-- **H2** (1 connections) — `src/core/EmulationLevels.hpp`
-- **L0** (1 connections) — `src/core/EmulationLevels.hpp`
-- **L1** (1 connections) — `src/core/EmulationLevels.hpp`
-- **L2** (1 connections) — `src/core/EmulationLevels.hpp`
+- **FileHandle** (14 connections) — `src/io/GemdosHd.hpp`
+- **FILE** (2 connections)
+- **actualName** (1 connections) — `src/io/GemdosHd.hpp`
+- **aliasOf** (1 connections) — `src/io/GemdosHd.hpp`
+- **basepage** (1 connections) — `src/io/GemdosHd.hpp`
+- **datime** (1 connections) — `src/io/GemdosHd.hpp`
+- **datimeSet** (1 connections) — `src/io/GemdosHd.hpp`
+- **deleted** (1 connections) — `src/io/GemdosHd.hpp`
+- **fp** (1 connections) — `src/io/GemdosHd.hpp`
+- **mode** (1 connections) — `src/io/GemdosHd.hpp`
+- **readOnly** (1 connections) — `src/io/GemdosHd.hpp`
+- **used** (1 connections) — `src/io/GemdosHd.hpp`
+- **written** (1 connections) — `src/io/GemdosHd.hpp`
 
 ## Relationships
 
-- [Community 588](Community_588.md) (4 shared connections)
-- [Community 663](Community_663.md) (2 shared connections)
-- [Community 733](Community_733.md) (1 shared connections)
+- [Community 17](Community_17.md) (2 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmulationLevels.hpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

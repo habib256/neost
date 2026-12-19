@@ -1,28 +1,26 @@
 # Community 851
 
-> 5 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **FloppyActivity** (10 connections) — `src/io/Fdc.hpp`
-- **Idle** (1 connections) — `src/io/Fdc.hpp`
-- **Motor** (1 connections) — `src/io/Fdc.hpp`
-- **Read** (1 connections) — `src/io/Fdc.hpp`
-- **Write** (1 connections) — `src/io/Fdc.hpp`
+- **frame()** (4 connections) — `src/web/main_web.cpp`
+- **turn()** (3 connections) — `src/web/main_web.cpp`
+- **function** (2 connections)
 
 ## Relationships
 
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 299](Community_299.md) (2 shared connections)
+- [Community 68](Community_68.md) (2 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (78%)
-- INFERRED: 2 (22%)
+- EXTRACTED: 5 (83%)
+- INFERRED: 1 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **count** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **retro_vr_reference_space** (4 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_REFERENCE_SPACE_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_REFERENCE_SPACE_LOCAL** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_REFERENCE_SPACE_STAGE** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 800](Community_800.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_media_change_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 

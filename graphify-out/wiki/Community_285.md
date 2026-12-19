@@ -1,9 +1,10 @@
 # Community 285
 
-> 33 nodes
+> 40 nodes
 
 ## Key Concepts
 
+- **ISzAllocPtr** (33 connections) — `extern/lzma/7zTypes.h`
 - **7zArcIn.c** (27 connections) — `extern/lzma/7zArcIn.c`
 - **CSzData** (12 connections)
 - **ReadBitUi32s()** (9 connections) — `extern/lzma/7zArcIn.c`
@@ -22,35 +23,38 @@
 - **SzArEx_Init()** (5 connections) — `extern/lzma/7zArcIn.c`
 - **WaitId()** (5 connections) — `extern/lzma/7zArcIn.c`
 - **Z7_NO_INLINE** (5 connections)
+- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
 - **SkipBitUi32s()** (4 connections) — `extern/lzma/7zArcIn.c`
 - **SkipNumbers()** (4 connections) — `extern/lzma/7zArcIn.c`
 - **SzAr_Init()** (4 connections) — `extern/lzma/7zArcIn.c`
 - **SzBitUi32s_Alloc()** (4 connections) — `extern/lzma/7zArcIn.c`
 - **SzBitUi64s_Free()** (4 connections) — `extern/lzma/7zArcIn.c`
-- **CSzBitUi32s** (4 connections)
-- **Byte** (4 connections)
-- *... and 8 more nodes in this community*
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 74](Community_74.md) (9 shared connections)
-- [Community 164](Community_164.md) (9 shared connections)
+- [Community 164](Community_164.md) (11 shared connections)
+- [Community 74](Community_74.md) (7 shared connections)
+- [Community 394](Community_394.md) (6 shared connections)
+- [Community 123](Community_123.md) (4 shared connections)
+- [Community 101](Community_101.md) (3 shared connections)
+- [Community 305](Community_305.md) (3 shared connections)
+- [Community 293](Community_293.md) (3 shared connections)
 - [Community 235](Community_235.md) (2 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
-- [Community 101](Community_101.md) (2 shared connections)
 - [Community 704](Community_704.md) (1 shared connections)
-- [Community 647](Community_647.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
 - `extern/lzma/7zArcIn.c`
-- `src/util/Archive.cpp`
+- `extern/lzma/7zBuf.c`
+- `extern/lzma/7zBuf.h`
+- `extern/lzma/7zTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 103 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 136 (98%)
+- INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

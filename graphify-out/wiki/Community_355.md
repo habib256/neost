@@ -1,40 +1,46 @@
 # Community 355
 
-> 15 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Paquet Android** (14 connections) — `packaging/android/README.md`
-- **La ROM système** (3 connections) — `packaging/android/README.md`
-- **Vrai processeur du clavier** (3 connections) — `packaging/android/README.md`
-- **Ce que c'est (et ce que ce n'est pas)** (1 connections) — `packaging/android/README.md`
-- **Construire** (1 connections) — `packaging/android/README.md`
-- **Données embarquées, et la licence** (1 connections) — `packaging/android/README.md`
-- **Essayer sur l'émulateur Android** (1 connections) — `packaging/android/README.md`
-- **Mises à jour de l'APK et données déballées** (1 connections) — `packaging/android/README.md`
-- **Où mettre ses disquettes** (1 connections) — `packaging/android/README.md`
-- **Pages de 16 Ko (Android 15)** (1 connections) — `packaging/android/README.md`
-- **Reste à faire** (1 connections) — `packaging/android/README.md`
-- **Réglages du TT030 et du Falcon030** (1 connections) — `packaging/android/README.md`
-- **Signature** (1 connections) — `packaging/android/README.md`
-- **Trois pièges rencontrés** (1 connections) — `packaging/android/README.md`
-- **Vérifier sans appareil** (1 connections) — `packaging/android/README.md`
+- **Rig** (23 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.dma()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.command()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.finish()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **indexes** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **live** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_written_marks_logic.cpp`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 549](Community_549.md) (1 shared connections)
-- [Community 259](Community_259.md) (1 shared connections)
+- [Community 206](Community_206.md) (4 shared connections)
+- [Community 593](Community_593.md) (3 shared connections)
+- [Community 678](Community_678.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
 
 ## Source Files
 
-- `packaging/android/README.md`
+- `tests/fdc_written_marks_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 31 (84%)
+- INFERRED: 6 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

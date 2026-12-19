@@ -1,23 +1,24 @@
 # Community 643
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Lines** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.count()** (2 connections) — `tests/gemdos_content_logic.cpp`
-- **.Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
-- **.~Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
-- **all** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **CPpmd7_Context_** (7 connections) — `extern/lzma/Ppmd7.h`
+- **CPpmd7_Context_Ref** (1 connections)
+- **NumStats** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Suffix** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Union2** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Union4** (1 connections) — `extern/lzma/Ppmd7.h`
+- **UInt16** (1 connections)
 
 ## Relationships
 
-- [Community 430](Community_430.md) (2 shared connections)
-- [Community 663](Community_663.md) (1 shared connections)
+- [Community 305](Community_305.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_content_logic.cpp`
+- `extern/lzma/Ppmd7.h`
 
 ## Audit Trail
 

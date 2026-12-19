@@ -4,25 +4,24 @@
 
 ## Key Concepts
 
-- **retro_game_geometry** (7 connections) — `src/libretro/libretro.h`
-- **aspect_ratio** (1 connections) — `src/libretro/libretro.h`
-- **base_height** (1 connections) — `src/libretro/libretro.h`
-- **base_width** (1 connections) — `src/libretro/libretro.h`
-- **max_height** (1 connections) — `src/libretro/libretro.h`
-- **max_width** (1 connections) — `src/libretro/libretro.h`
+- **CustomR** (6 connections) — `src/io/Ikbd.hpp`
+- **CR_AS_COLOR** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_AS_MONO** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_NONE** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_TRANSB2** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 40](Community_40.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

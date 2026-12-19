@@ -1,47 +1,56 @@
 # Community 303
 
-> 22 nodes
+> 78 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **live** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Spectrum512.cpp** (42 connections) — `src/util/Spectrum512.cpp`
+- **testSpectrum512()** (17 connections) — `tests/spectrum512_logic.cpp`
+- **convert()** (15 connections) — `src/util/Spectrum512.cpp`
+- **Candidates** (13 connections) — `src/util/Spectrum512.cpp`
+- **spectrum512_logic.cpp** (13 connections) — `tests/spectrum512_logic.cpp`
+- **Rgb** (12 connections) — `src/util/Spectrum512.cpp`
+- **choosePalette()** (12 connections) — `src/util/Spectrum512.cpp`
+- **SlotTable** (11 connections) — `src/util/Spectrum512.hpp`
+- **checkSte()** (11 connections) — `tests/spectrum512_logic.cpp`
+- **Picture** (10 connections)
+- **Point** (9 connections) — `src/util/Spectrum512.cpp`
+- **encodeSpc()** (9 connections) — `src/util/Spectrum512.cpp`
+- **render()** (9 connections) — `src/util/Spectrum512.cpp`
+- **vector** (9 connections)
+- **decodeSpc()** (8 connections) — `src/util/Spectrum512.cpp`
+- **encodeSpu()** (8 connections) — `src/util/Spectrum512.cpp`
+- **refineIndices()** (8 connections) — `src/util/Spectrum512.cpp`
+- **assign()** (7 connections) — `src/util/Spectrum512.cpp`
+- **decodeSpu()** (7 connections) — `src/util/Spectrum512.cpp`
+- **latticePoints()** (7 connections) — `src/util/Spectrum512.cpp`
+- **refineRegisters()** (7 connections) — `src/util/Spectrum512.cpp`
+- **main()** (7 connections) — `tools/spectrum512.cpp`
+- **quantize()** (6 connections) — `src/util/Spectrum512.cpp`
+- **toWord()** (6 connections) — `src/util/Spectrum512.cpp`
+- **checkSpc()** (6 connections) — `tests/spectrum512_logic.cpp`
+- *... and 53 more nodes in this community*
 
 ## Relationships
 
-- [Community 206](Community_206.md) (5 shared connections)
-- [Community 605](Community_605.md) (4 shared connections)
-- [Community 406](Community_406.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 604](Community_604.md) (8 shared connections)
+- [Community 406](Community_406.md) (6 shared connections)
+- [Community 802](Community_802.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
+- [Community 401](Community_401.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `src/util/Spectrum512.cpp`
+- `src/util/Spectrum512.hpp`
+- `tests/spectrum512_logic.cpp`
+- `tools/spectrum512.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 190 (88%)
+- INFERRED: 25 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

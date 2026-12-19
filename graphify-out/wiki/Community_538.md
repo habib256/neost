@@ -1,39 +1,38 @@
 # Community 538
 
-> 8 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **stx_writetrack_test.cpp** (15 connections) — `tests/stx_writetrack_test.cpp`
-- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
-- **cassert** (7 connections)
-- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
-- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **vector** (3 connections)
+- **Paquet Android** (14 connections) — `packaging/android/README.md`
+- **Le menu, décalqué de la borne** (3 connections) — `packaging/android/README.md`
+- **Ce que c'est (et ce que ce n'est pas)** (1 connections) — `packaging/android/README.md`
+- **Construire** (1 connections) — `packaging/android/README.md`
+- **Données embarquées, et la licence** (1 connections) — `packaging/android/README.md`
+- **Essayer sur l'émulateur Android** (1 connections) — `packaging/android/README.md`
+- **Mises à jour de l'APK et données déballées** (1 connections) — `packaging/android/README.md`
+- **Où mettre ses disquettes** (1 connections) — `packaging/android/README.md`
+- **Pages de 16 Ko (Android 15)** (1 connections) — `packaging/android/README.md`
+- **Reste à faire** (1 connections) — `packaging/android/README.md`
+- **Signature** (1 connections) — `packaging/android/README.md`
+- **Trois pièges rencontrés** (1 connections) — `packaging/android/README.md`
+- **Voir le menu sans téléphone** (1 connections) — `packaging/android/README.md`
+- **Vérifier sans appareil** (1 connections) — `packaging/android/README.md`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 800](Community_800.md) (3 shared connections)
-- [Community 663](Community_663.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
-- [Community 134](Community_134.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 259](Community_259.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_writetrack_test.cpp`
+- `packaging/android/README.md`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 15 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

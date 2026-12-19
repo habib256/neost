@@ -1,59 +1,42 @@
 # Community 471
 
-> 32 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Passes d'audit et chasses aux bugs** (10 connections) — `docs/IMPLEMENTED.md`
-- **DmaEvent** (9 connections) — `src/core/DmaSound.hpp`
-- **GlueLine** (8 connections) — `src/core/Shifter.hpp`
-- **ColorWrite** (6 connections) — `src/core/Shifter.hpp`
-- **RegEvent** (5 connections) — `src/core/YM2149.hpp`
-- **SyncWrite** (5 connections) — `src/core/Shifter.hpp`
-- **LateResolution** (5 connections) — `src/core/Shifter.hpp`
-- **capW** (1 connections) — `src/core/DmaSound.hpp`
-- **cycle** (1 connections) — `src/core/DmaSound.hpp`
-- **end** (1 connections) — `src/core/DmaSound.hpp`
-- **kind** (1 connections) — `src/core/DmaSound.hpp`
-- **mode** (1 connections) — `src/core/DmaSound.hpp`
-- **repeat** (1 connections) — `src/core/DmaSound.hpp`
-- **start** (1 connections) — `src/core/DmaSound.hpp`
-- **colour** (1 connections) — `src/core/Shifter.hpp`
-- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
-- **index** (1 connections) — `src/core/Shifter.hpp`
-- **pc** (1 connections) — `src/core/Shifter.hpp`
-- **borderMask** (1 connections) — `src/core/Shifter.hpp`
-- **displayEndCycle** (1 connections) — `src/core/Shifter.hpp`
-- **displayPixelShift** (1 connections) — `src/core/Shifter.hpp`
-- **displayStartCycle** (1 connections) — `src/core/Shifter.hpp`
-- **lateResolution** (1 connections) — `src/core/Shifter.hpp`
-- **Other** (1 connections) — `src/core/Shifter.hpp`
-- **Stabilized** (1 connections) — `src/core/Shifter.hpp`
-- *... and 7 more nodes in this community*
+- **stx_read_address_crc_logic.cpp** (22 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **testStxReadAddressCrc()** (7 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **writeImage()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **idBytes()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **put16()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **put32()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **readAddress()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **checksum()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **vector** (3 connections)
+- **.equal()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **main()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **path** (1 connections)
+- **count** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **failures** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
 
 ## Relationships
 
-- [Community 396](Community_396.md) (3 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
+- [Community 795](Community_795.md) (5 shared connections)
+- [Community 800](Community_800.md) (4 shared connections)
+- [Community 194](Community_194.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 605](Community_605.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
+- [Community 604](Community_604.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
-- `src/core/DmaSound.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/YM2149.hpp`
+- `tests/stx_read_address_crc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (79%)
-- INFERRED: 9 (21%)
+- EXTRACTED: 41 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,26 +1,29 @@
 # Community 796
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **IoBlock** (6 connections) — `src/core/Bus.hpp`
-- **hi** (1 connections) — `src/core/Bus.hpp`
-- **lo** (1 connections) — `src/core/Bus.hpp`
-- **longName** (1 connections) — `src/core/Bus.hpp`
-- **name** (1 connections) — `src/core/Bus.hpp`
+- **case_video_formats()** (6 connections) — `tools/run_libretro.py`
+- **_env()** (4 connections) — `tools/run_libretro.py`
+- **_env()** (2 connections) — `tools/run_libretro.py`
+- **frames()** (1 connections) — `tools/run_libretro.py`
+- **_video()** (1 connections) — `tools/run_libretro.py`
+- **Frontends 16 bits : pixels, pas de ligne et clavier virtuel, y compris sans…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

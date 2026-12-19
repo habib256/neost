@@ -1,38 +1,35 @@
 # Community 677
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
-- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
-- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
-- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
-- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
-- **string** (3 connections)
-- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
-- **map** (1 connections)
-- **time_point** (1 connections)
-- **asked** (1 connections) — `src/net/NatBackend.cpp`
-- **on** (1 connections) — `src/net/NatBackend.cpp`
+- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
+- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
+- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
+- **vector** (2 connections)
+- **Bus** (1 connections)
+- **DmaSound** (1 connections)
+- **Scheduler** (1 connections)
+- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
 
 ## Relationships
 
-- [Community 620](Community_620.md) (3 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
+- [Community 593](Community_593.md) (3 shared connections)
+- [Community 605](Community_605.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
+- `tests/dmasound_mono_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

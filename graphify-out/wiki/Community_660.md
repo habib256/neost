@@ -1,39 +1,33 @@
 # Community 660
 
-> 14 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **ResetRig** (11 connections) — `tests/scc_channel_reset_logic.cpp`
-- **testSccChannelReset()** (7 connections) — `tests/scc_channel_reset_logic.cpp`
-- **scc_channel_reset_logic.cpp** (6 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.control()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.configure()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.resetChannel()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.ResetRig()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.pending()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.pop()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
-- **main()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_channel_reset_logic.cpp`
+- **CdRequest** (11 connections) — `src/gui/ConfigWindow.hpp`
+- **.pending()** (2 connections) — `src/gui/ConfigWindow.hpp`
+- **string** (2 connections)
+- **drive** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **eject** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **force** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **insert** (1 connections) — `src/gui/ConfigWindow.hpp`
 
 ## Relationships
 
-- [Community 664](Community_664.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
+- [Community 11](Community_11.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_channel_reset_logic.cpp`
+- `src/gui/ConfigWindow.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (88%)
-- INFERRED: 4 (12%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

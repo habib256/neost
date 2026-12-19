@@ -1,59 +1,60 @@
 # Community 171
 
-> 28 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **fdc_mount_guard_logic.cpp** (35 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **Checks** (13 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **stxOverlayStateCases()** (12 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **testFdcMountGuards()** (11 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **writeFile()** (11 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **path** (11 connections)
-- **sameFileCases()** (9 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **sttCases()** (9 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **refusedSwapCases()** (8 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **acsiStateCases()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **dimCases()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **dimUsedCases()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **readFile()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **stImage()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **stxReadOnlyCase()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **TempDir** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **stxImage()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **bareMachine()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **vector** (4 connections)
-- **noDiskCases()** (3 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.~TempDir()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **path** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.TempDir()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **unique_ptr** (1 connections)
-- *... and 3 more nodes in this community*
+- **StxImage.cpp** (59 connections) — `src/io/StxImage.cpp`
+- **vector** (13 connections)
+- **.parse()** (12 connections) — `src/io/StxImage.hpp`
+- **.replaceSttTrack()** (10 connections) — `src/io/StxImage.hpp`
+- **.writeSttSector()** (10 connections) — `src/io/StxImage.hpp`
+- **.hasSttSignature()** (8 connections) — `src/io/StxImage.hpp`
+- **SttField** (7 connections) — `src/io/StxImage.cpp`
+- **.writeSttTrack()** (7 connections) — `src/io/StxImage.hpp`
+- **.isStt()** (6 connections) — `src/io/StxImage.hpp`
+- **rd16le()** (6 connections) — `src/io/StxImage.cpp`
+- **sttRecord()** (6 connections) — `src/io/StxImage.cpp`
+- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
+- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
+- **StxImage::parseStt()** (5 connections) — `src/io/StxImage.cpp`
+- **crc16()** (5 connections) — `src/io/StxImage.cpp`
+- **sttDataField()** (5 connections) — `src/io/StxImage.cpp`
+- **sttTrackFromTable()** (5 connections) — `src/io/StxImage.cpp`
+- **data** (5 connections) — `src/io/StxImage.cpp`
+- **StxImage::sides()** (4 connections) — `src/io/StxImage.cpp`
+- **StxImage::tracksPerSide()** (4 connections) — `src/io/StxImage.cpp`
+- **put16le()** (4 connections) — `src/io/StxImage.cpp`
+- **rd32le()** (4 connections) — `src/io/StxImage.cpp`
+- **sttMatches()** (4 connections) — `src/io/StxImage.cpp`
+- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
+- **put32le()** (3 connections) — `src/io/StxImage.cpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 800](Community_800.md) (8 shared connections)
-- [Community 592](Community_592.md) (4 shared connections)
-- [Community 663](Community_663.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 128](Community_128.md) (2 shared connections)
+- [Community 451](Community_451.md) (22 shared connections)
+- [Community 67](Community_67.md) (12 shared connections)
+- [Community 767](Community_767.md) (7 shared connections)
+- [Community 604](Community_604.md) (5 shared connections)
+- [Community 795](Community_795.md) (3 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
+- [Community 800](Community_800.md) (2 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 621](Community_621.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 122](Community_122.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 674](Community_674.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_mount_guard_logic.cpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 105 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 119 (88%)
+- INFERRED: 17 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

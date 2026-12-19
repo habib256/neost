@@ -1,43 +1,41 @@
 # Community 531
 
-> 18 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **FdcRig** (22 connections) — `tests/fuzz_diskimage.cpp`
-- **.data()** (6 connections) — `tests/fuzz_diskimage.cpp`
-- **.mode()** (5 connections) — `tests/fuzz_diskimage.cpp`
-- **.reg()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **.dma()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **.cmd()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **.select()** (2 connections) — `tests/fuzz_diskimage.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **fdc** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **live** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **mfp** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **psg** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **sched** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **Pending** (12 connections) — `src/gui/TosInstall.cpp`
+- **RomInstall** (8 connections) — `src/core/FirmwareCatalog.hpp`
+- **string** (2 connections)
+- **vector** (1 connections)
+- **copy** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **ok** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **target** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **why** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **error** (1 connections) — `src/gui/TosInstall.cpp`
+- **from** (1 connections) — `src/gui/TosInstall.cpp`
+- **machines** (1 connections) — `src/gui/TosInstall.cpp`
+- **open** (1 connections) — `src/gui/TosInstall.cpp`
+- **plan** (1 connections) — `src/gui/TosInstall.cpp`
+- **rom** (1 connections) — `src/gui/TosInstall.cpp`
 
 ## Relationships
 
-- [Community 605](Community_605.md) (4 shared connections)
-- [Community 206](Community_206.md) (4 shared connections)
-- [Community 122](Community_122.md) (3 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 731](Community_731.md) (2 shared connections)
+- [Community 620](Community_620.md) (2 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 663](Community_663.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fuzz_diskimage.cpp`
+- `src/core/FirmwareCatalog.hpp`
+- `src/gui/TosInstall.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (86%)
-- INFERRED: 5 (14%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

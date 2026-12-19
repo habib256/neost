@@ -1,61 +1,60 @@
 # Community 113
 
-> 39 nodes
+> 53 nodes
 
 ## Key Concepts
 
-- **testBareBus()** (24 connections) — `tests/heatmap_logic.cpp`
-- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
-- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
-- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
-- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
-- **.masterSource()** (10 connections) — `src/core/HeatMap.hpp`
-- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
-- **.setHeatSink()** (8 connections) — `src/core/Bus.hpp`
-- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
-- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
-- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
-- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
-- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
-- **.cpuFastLimitNow()** (4 connections) — `src/core/Bus.hpp`
-- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
-- **check()** (4 connections) — `tests/heatmap_logic.cpp`
-- **program()** (3 connections) — `tests/heatmap_logic.cpp`
-- **vector** (3 connections)
-- **R** (3 connections) — `tests/heatmap_logic.cpp`
-- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
-- **size_t** (2 connections)
-- **unique_ptr** (2 connections)
-- **Source** (2 connections)
-- *... and 14 more nodes in this community*
+- **libretro_fuzz.py** (48 connections) — `tools/libretro_fuzz.py`
+- **Game** (11 connections) — `tools/libretro_frontend.py`
+- **clear_inputs()** (11 connections) — `tools/libretro_fuzz.py`
+- **set_inputs()** (11 connections) — `tools/libretro_fuzz.py`
+- **scripted()** (10 connections) — `tools/libretro_fuzz.py`
+- **replay_from()** (9 connections) — `tools/libretro_fuzz.py`
+- **stage_rollback()** (8 connections) — `tools/libretro_fuzz.py`
+- **stage_disk()** (7 connections) — `tools/libretro_fuzz.py`
+- **stage_reload()** (7 connections) — `tools/libretro_fuzz.py`
+- **AvInfo** (6 connections) — `tools/libretro_frontend.py`
+- **stage_osk()** (6 connections) — `tools/libretro_fuzz.py`
+- **stage_tails()** (6 connections) — `tools/libretro_fuzz.py`
+- **state_core()** (6 connections) — `tools/libretro_fuzz.py`
+- **state_report()** (6 connections) — `tools/libretro_fuzz.py`
+- **Log** (5 connections) — `tools/libretro_fuzz.py`
+- **digest()** (5 connections) — `tools/libretro_fuzz.py`
+- **same_state()** (5 connections) — `tools/libretro_fuzz.py`
+- **stage_chaos()** (5 connections) — `tools/libretro_fuzz.py`
+- **first_diff()** (4 connections) — `tools/libretro_fuzz.py`
+- **stage_cheats()** (4 connections) — `tools/libretro_fuzz.py`
+- **stage_content()** (4 connections) — `tools/libretro_fuzz.py`
+- **stage_profiles()** (4 connections) — `tools/libretro_fuzz.py`
+- **fresh()** (4 connections) — `tools/libretro_fuzz.py`
+- **stage_states()** (4 connections) — `tools/libretro_fuzz.py`
+- **tail()** (4 connections) — `tools/libretro_fuzz.py`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 221](Community_221.md) (13 shared connections)
-- [Community 20](Community_20.md) (11 shared connections)
-- [Community 18](Community_18.md) (9 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 121](Community_121.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 800](Community_800.md) (2 shared connections)
-- [Community 468](Community_468.md) (1 shared connections)
-- [Community 745](Community_745.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 646](Community_646.md) (9 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 461](Community_461.md) (2 shared connections)
+- [Community 207](Community_207.md) (2 shared connections)
+- [Community 733](Community_733.md) (2 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 364](Community_364.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/HeatMap.hpp`
-- `tests/heatmap_logic.cpp`
+- `tools/libretro_frontend.py`
+- `tools/libretro_fuzz.py`
 
 ## Audit Trail
 
-- EXTRACTED: 77 (64%)
-- INFERRED: 43 (36%)
+- EXTRACTED: 135 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

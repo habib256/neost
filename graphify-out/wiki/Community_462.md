@@ -1,39 +1,52 @@
 # Community 462
 
-> 10 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
-- **AndroidMenu::refreshDrives()** (5 connections) — `src/android/AndroidMenu.cpp`
-- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **main()** (3 connections) — `tests/android_menu_preview.cpp`
-- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
-- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
-- **string** (1 connections)
-- **ImVec2** (1 connections)
-- **ImVec4** (1 connections)
+- **testList()** (12 connections) — `tests/breaklist_logic.cpp`
+- **.archHash()** (8 connections) — `src/core/Machine.hpp`
+- **runUntilStop()** (8 connections) — `tests/breaklist_logic.cpp`
+- **testBeamRun()** (8 connections) — `tests/breaklist_logic.cpp`
+- **testBreakList()** (7 connections) — `tests/breaklist_logic.cpp`
+- **boot()** (5 connections) — `tests/breaklist_logic.cpp`
+- **check()** (5 connections) — `tests/breaklist_logic.cpp`
+- **.setWatchpoint()** (4 connections) — `src/core/Cpu68k.hpp`
+- **hashOf()** (4 connections) — `tests/debugger_tools_logic.cpp`
+- **testOperands()** (3 connections) — `tests/breaklist_logic.cpp`
+- **testWatchList()** (3 connections) — `tests/breaklist_logic.cpp`
+- **Machine** (2 connections)
+- **unique_ptr** (1 connections)
+- **List** (1 connections)
+- **Stop** (1 connections)
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 92](Community_92.md) (4 shared connections)
-- [Community 290](Community_290.md) (3 shared connections)
-- [Community 364](Community_364.md) (2 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
+- [Community 604](Community_604.md) (8 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 605](Community_605.md) (3 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
+- [Community 170](Community_170.md) (2 shared connections)
+- [Community 576](Community_576.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.cpp`
-- `src/android/AndroidMenu.hpp`
-- `tests/android_menu_preview.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `tests/breaklist_logic.cpp`
+- `tests/debugger_tools_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (73%)
-- INFERRED: 7 (27%)
+- EXTRACTED: 32 (62%)
+- INFERRED: 20 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_register_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_register_logic.cpp`
-- **count** (1 connections) — `tests/fdc_register_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_register_logic.cpp`
+- **Checks** (4 connections) — `tests/acsi_transfer_logic.cpp`
+- **.expect()** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **count** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_transfer_logic.cpp`
 
 ## Relationships
 
-- [Community 800](Community_800.md) (1 shared connections)
+- [Community 795](Community_795.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_register_logic.cpp`
+- `tests/acsi_transfer_logic.cpp`
 
 ## Audit Trail
 

@@ -1,24 +1,25 @@
 # Community 845
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **IoSpan** (3 connections) — `src/core/Bus.cpp`
-- **addr** (1 connections) — `src/core/Bus.cpp`
-- **span** (1 connections) — `src/core/Bus.cpp`
+- **Checks** (4 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **.equal()** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **count** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **failures** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
+- `tests/mfp_rx_overrun_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

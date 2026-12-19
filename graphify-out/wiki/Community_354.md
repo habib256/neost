@@ -1,46 +1,39 @@
 # Community 354
 
-> 13 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **.render()** (11 connections) — `src/core/Crossbar.hpp`
-- **Output** (7 connections) — `src/core/Crossbar.hpp`
-- **.adcConvert()** (5 connections) — `src/core/Crossbar.hpp`
-- **.applyHeadphoneResponse()** (5 connections) — `src/core/Crossbar.hpp`
-- **.discardAudio()** (5 connections) — `src/core/Crossbar.hpp`
-- **.codecMuted()** (3 connections) — `src/core/Crossbar.hpp`
-- **micLevel** (3 connections) — `src/core/Crossbar.hpp`
-- **psgLevel** (2 connections) — `src/core/Crossbar.hpp`
-- **2026-12-04 — Falcon030 : socle, disquette HD, COMBEL, DSP56001 et Crossbar dans la machine** (2 connections) — `CHANGELOG.md`
-- **Matériel et limites du jalon** (2 connections) — `docs/FALCON_BRINGUP.md`
-- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
-- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
-- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
+- **GemdosHd::unmount()** (8 connections) — `src/io/GemdosHd.cpp`
+- **GemdosHd::GemdosHd()** (5 connections) — `src/io/GemdosHd.cpp`
+- **.journalClear()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.clear()** (4 connections) — `src/io/GemdosContent.hpp`
+- **.clearInfOverride()** (3 connections) — `src/io/GemdosHd.hpp`
+- **setD0()** (3 connections) — `src/io/GemdosHd.cpp`
+- **Cpu68k** (2 connections)
+- **Bus** (1 connections)
 
 ## Relationships
 
-- [Community 133](Community_133.md) (8 shared connections)
-- [Community 179](Community_179.md) (6 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 225](Community_225.md) (1 shared connections)
+- [Community 17](Community_17.md) (3 shared connections)
+- [Community 118](Community_118.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 483](Community_483.md) (2 shared connections)
+- [Community 576](Community_576.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 698](Community_698.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/FALCON_BRINGUP.md`
-- `src/core/Crossbar.hpp`
+- `src/io/GemdosContent.hpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (56%)
-- INFERRED: 16 (44%)
+- EXTRACTED: 14 (64%)
+- INFERRED: 8 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

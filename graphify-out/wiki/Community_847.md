@@ -1,25 +1,25 @@
 # Community 847
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **fromDisassembly()** (3 connections) — `src/core/DisasmNav.cpp`
-- **plausible68k()** (2 connections) — `src/core/DisasmNav.cpp`
-- **Insn** (2 connections)
+- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
+- **.equal()** (1 connections) — `tests/rtc_write_only_logic.cpp`
+- **count** (1 connections) — `tests/rtc_write_only_logic.cpp`
+- **failures** (1 connections) — `tests/rtc_write_only_logic.cpp`
 
 ## Relationships
 
-- [Community 298](Community_298.md) (2 shared connections)
-- [Community 839](Community_839.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DisasmNav.cpp`
+- `tests/rtc_write_only_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

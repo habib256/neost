@@ -1,6 +1,6 @@
 # Community 418
 
-> 114 nodes
+> 118 nodes
 
 ## Key Concepts
 
@@ -25,38 +25,39 @@
 - **.redo()** (9 connections) — `src/core/PaintModel.hpp`
 - **.undo()** (9 connections) — `src/core/PaintModel.hpp`
 - **testTtFalconFormats()** (9 connections) — `tests/paint_model_logic.cpp`
+- **Memory** (8 connections) — `src/core/PaintModel.hpp`
 - **.push()** (8 connections) — `src/core/PaintModel.hpp`
 - **Result** (7 connections) — `src/core/PaintModel.hpp`
 - **.ellipse()** (7 connections) — `src/core/PaintModel.hpp`
-- **.fill()** (7 connections) — `src/core/PaintModel.hpp`
-- *... and 89 more nodes in this community*
+- *... and 93 more nodes in this community*
 
 ## Relationships
 
-- [Community 334](Community_334.md) (22 shared connections)
-- [Community 182](Community_182.md) (13 shared connections)
-- [Community 79](Community_79.md) (6 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 800](Community_800.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
+- [Community 757](Community_757.md) (19 shared connections)
+- [Community 182](Community_182.md) (15 shared connections)
+- [Community 79](Community_79.md) (4 shared connections)
+- [Community 604](Community_604.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 795](Community_795.md) (3 shared connections)
+- [Community 727](Community_727.md) (2 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 474](Community_474.md) (1 shared connections)
+- [Community 289](Community_289.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/DebugLaunch.cpp`
 - `src/core/PaintModel.cpp`
 - `src/core/PaintModel.hpp`
+- `src/gui/PaintEditor.cpp`
 - `tests/paint_model_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 229 (73%)
-- INFERRED: 83 (27%)
+- EXTRACTED: 236 (74%)
+- INFERRED: 83 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

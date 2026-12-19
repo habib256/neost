@@ -1,77 +1,63 @@
 # Community 42
 
-> 116 nodes
+> 73 nodes
 
 ## Key Concepts
 
-- **runDueFrames()** (63 connections) — `src/gui/AppLoop.cpp`
-- **Mt32Synth** (46 connections) — `src/audio/Mt32Synth.hpp`
-- **DriveSound** (30 connections) — `src/audio/DriveSound.hpp`
-- **.produceFrame()** (26 connections) — `src/audio/Audio.hpp`
-- **App::midiOutApply()** (21 connections) — `src/gui/App.cpp`
-- **Mt32Synth.cpp** (21 connections) — `src/audio/Mt32Synth.cpp`
-- **syncConfigUi()** (19 connections) — `src/gui/AppLoop.cpp`
-- **FdcSound** (13 connections) — `src/io/Fdc.hpp`
-- **beamRunStep()** (10 connections) — `src/gui/BeamInspector.cpp`
-- **passBreak()** (9 connections) — `src/gui/AppLoop.cpp`
-- **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
-- **.breakHit()** (7 connections) — `src/io/Dsp56001.hpp`
-- **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
-- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
-- **.selectedFloppyInserted()** (6 connections) — `src/io/Fdc.hpp`
-- **.isOpen()** (6 connections) — `src/audio/GmSynth.hpp`
-- **Event** (5 connections) — `src/audio/Mt32Synth.hpp`
-- **.addStateMsg()** (5 connections) — `src/gui/App.hpp`
-- **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.clearEvents()** (5 connections) — `src/core/DmaSound.hpp`
-- **.debugBreakHit()** (5 connections) — `src/core/Machine.hpp`
-- **MidiOutHost::synthAvailable()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **.isOpen()** (5 connections) — `src/audio/Mt32Synth.hpp`
-- **.clearEvents()** (5 connections) — `src/core/YM2149.hpp`
-- **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
-- *... and 91 more nodes in this community*
+- **run_os_judges.py** (38 connections) — `tools/run_os_judges.py`
+- **check_workstation_install.py** (28 connections) — `tools/check_workstation_install.py`
+- **run_nova_xaaes.py** (22 connections) — `tools/run_nova_xaaes.py`
+- **check_workstation.py** (18 connections) — `tools/check_workstation.py`
+- **check()** (15 connections) — `tools/check_workstation_install.py`
+- **case_mint_netusbee()** (14 connections) — `tools/run_os_judges.py`
+- **mget()** (13 connections) — `tools/run_os_judges.py`
+- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
+- **workstation_wallpaper.py** (12 connections) — `tools/workstation_wallpaper.py`
+- **mint_tree()** (10 connections) — `tools/run_os_judges.py`
+- **probe_program()** (9 connections) — `tools/check_workstation_install.py`
+- **case_mint()** (9 connections) — `tools/run_os_judges.py`
+- **verify()** (8 connections) — `tools/check_workstation.py`
+- **make_image()** (8 connections) — `tools/run_os_judges.py`
+- **headless()** (7 connections) — `tools/run_os_judges.py`
+- **guards()** (7 connections) — `tools/check_workstation_install.py`
+- **main()** (7 connections) — `tools/run_nova_xaaes.py`
+- **run()** (7 connections) — `tools/run_nova_xaaes.py`
+- **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
+- **landscape()** (7 connections) — `tools/workstation_wallpaper.py`
+- **prepare_disk()** (6 connections) — `tools/run_nova_xaaes.py`
+- **main()** (6 connections) — `tools/run_os_judges.py`
+- **media()** (6 connections) — `tools/run_os_judges.py`
+- **prg()** (6 connections) — `tools/run_os_judges.py`
+- **TcpPeer** (5 connections) — `tools/run_os_judges.py`
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (30 shared connections)
-- [Community 44](Community_44.md) (12 shared connections)
-- [Community 757](Community_757.md) (11 shared connections)
-- [Community 37](Community_37.md) (11 shared connections)
-- [Community 98](Community_98.md) (7 shared connections)
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 94](Community_94.md) (6 shared connections)
-- [Community 220](Community_220.md) (6 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 228](Community_228.md) (5 shared connections)
-- [Community 505](Community_505.md) (5 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
+- [Community 733](Community_733.md) (24 shared connections)
+- [Community 195](Community_195.md) (19 shared connections)
+- [Community 207](Community_207.md) (13 shared connections)
+- [Community 3](Community_3.md) (10 shared connections)
+- [Community 157](Community_157.md) (9 shared connections)
+- [Community 9](Community_9.md) (7 shared connections)
+- [Community 557](Community_557.md) (7 shared connections)
+- [Community 38](Community_38.md) (6 shared connections)
+- [Community 565](Community_565.md) (5 shared connections)
+- [Community 232](Community_232.md) (3 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/audio/Audio.hpp`
-- `src/audio/DriveSound.cpp`
-- `src/audio/DriveSound.hpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiOutHost.cpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/audio/Mt32Synth.cpp`
-- `src/audio/Mt32Synth.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/BeamInspector.cpp`
-- `src/io/Dsp56001.hpp`
-- `src/io/Fdc.hpp`
+- `tools/check_workstation.py`
+- `tools/check_workstation_install.py`
+- `tools/run_nova_xaaes.py`
+- `tools/run_os_judges.py`
+- `tools/workstation_wallpaper.py`
 
 ## Audit Trail
 
-- EXTRACTED: 182 (54%)
-- INFERRED: 156 (46%)
+- EXTRACTED: 257 (98%)
+- INFERRED: 5 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

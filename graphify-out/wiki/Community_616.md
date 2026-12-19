@@ -1,27 +1,24 @@
 # Community 616
 
-> 13 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **ArchState** (15 connections) — `src/core/Cpu68k.hpp`
-- **ArchState** (12 connections) — `src/core/Cpu68k.hpp`
-- **a** (2 connections) — `src/core/Cpu68k.hpp`
-- **busClock** (2 connections) — `src/core/Cpu68k.hpp`
-- **d** (2 connections) — `src/core/Cpu68k.hpp`
-- **halted** (2 connections) — `src/core/Cpu68k.hpp`
-- **irc** (2 connections) — `src/core/Cpu68k.hpp`
-- **ird** (2 connections) — `src/core/Cpu68k.hpp`
-- **pc0** (2 connections) — `src/core/Cpu68k.hpp`
-- **sr** (2 connections) — `src/core/Cpu68k.hpp`
-- **ssp** (2 connections) — `src/core/Cpu68k.hpp`
-- **stopped** (2 connections) — `src/core/Cpu68k.hpp`
-- **usp** (2 connections) — `src/core/Cpu68k.hpp`
+- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
+- **.atcLines()** (5 connections) — `src/core/Cpu68k.hpp`
+- **busError** (1 connections) — `src/core/Cpu68k.hpp`
+- **ci** (1 connections) — `src/core/Cpu68k.hpp`
+- **fc** (1 connections) — `src/core/Cpu68k.hpp`
+- **logical** (1 connections) — `src/core/Cpu68k.hpp`
+- **modified** (1 connections) — `src/core/Cpu68k.hpp`
+- **physical** (1 connections) — `src/core/Cpu68k.hpp`
+- **wp** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
 - [Community 27](Community_27.md) (3 shared connections)
-- [Community 383](Community_383.md) (2 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
 
 ## Source Files
 
@@ -29,8 +26,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

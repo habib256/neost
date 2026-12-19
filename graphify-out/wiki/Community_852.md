@@ -1,28 +1,24 @@
 # Community 852
 
-> 5 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
-- **encode()** (2 connections) — `src/io/Mc146818.hpp`
-- **encodeHour()** (2 connections) — `src/io/Mc146818.hpp`
-- **alarmMatches()** (1 connections) — `src/io/Mc146818.hpp`
-- **periodicTicks()** (1 connections) — `src/io/Mc146818.hpp`
+- **retro_variable** (3 connections) — `src/libretro/libretro.h`
+- **key** (1 connections) — `src/libretro/libretro.h`
+- **value** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 800](Community_800.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Mc146818.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

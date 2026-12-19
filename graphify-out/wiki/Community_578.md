@@ -4,25 +4,27 @@
 
 ## Key Concepts
 
-- **Stats** (7 connections) — `src/net/MidiRing.hpp`
-- **accepted** (1 connections) — `src/net/MidiRing.hpp`
-- **duplicate** (1 connections) — `src/net/MidiRing.hpp`
-- **foreign** (1 connections) — `src/net/MidiRing.hpp`
-- **lost** (1 connections) — `src/net/MidiRing.hpp`
-- **malformed** (1 connections) — `src/net/MidiRing.hpp`
-- **overflow** (1 connections) — `src/net/MidiRing.hpp`
+- **Rig** (9 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **vector** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **mfp** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **scheduler** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **sent** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.hpp`
+- `tests/mfp_internal_loopback_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,31 +1,37 @@
 # Community 464
 
-> 9 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
-- **fullFrame()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **quarterFrameData()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **rateCode()** (3 connections) — `src/audio/MidiTimecode.hpp`
-- **.operator==()** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **f** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **h** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **m** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **s** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **Reader** (17 connections) — `src/io/CompDisks.cpp`
+- **.skipValue()** (8 connections) — `src/io/CompDisks.cpp`
+- **.eat()** (6 connections) — `src/io/CompDisks.cpp`
+- **.str()** (6 connections) — `src/io/CompDisks.cpp`
+- **.ws()** (6 connections) — `src/io/CompDisks.cpp`
+- **.take()** (4 connections) — `src/io/CompDisks.cpp`
+- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
+- **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
+- **.atEnd()** (3 connections) — `src/io/CompDisks.cpp`
+- **.isSpace()** (2 connections) — `src/io/CompDisks.cpp`
+- **.Reader()** (2 connections) — `src/io/CompDisks.cpp`
+- **.fail()** (2 connections) — `src/io/CompDisks.cpp`
+- **.digits()** (2 connections) — `src/io/CompDisks.cpp`
+- **.hex4()** (2 connections) — `src/io/CompDisks.cpp`
+- **size_t** (1 connections)
+- **i_** (1 connections) — `src/io/CompDisks.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 105](Community_105.md) (3 shared connections)
+- [Community 296](Community_296.md) (11 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiTimecode.hpp`
+- `src/io/CompDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 40 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

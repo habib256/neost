@@ -1,32 +1,44 @@
 # Community 579
 
-> 7 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **wsNotify()** (8 connections) — `src/web/main_web.cpp`
-- **neost_ws_set_fast()** (4 connections) — `src/web/main_web.cpp`
-- **neost_ws_shutdown()** (4 connections) — `src/web/main_web.cpp`
-- **wsSetFast()** (4 connections) — `src/web/main_web.cpp`
-- **wsXaaesUp()** (4 connections) — `src/web/main_web.cpp`
-- **neost_ws_shutdown_answer()** (3 connections) — `src/web/main_web.cpp`
-- **wsGuestUp()** (2 connections) — `src/web/main_web.cpp`
+- **AndroidRoms.hpp** (24 connections) — `src/android/AndroidRoms.hpp`
+- **string** (10 connections)
+- **parseAndroidHw()** (7 connections) — `src/android/AndroidRoms.hpp`
+- **parseAndroidRomChoice()** (7 connections) — `src/android/AndroidRoms.hpp`
+- **androidTrim()** (5 connections) — `src/android/AndroidRoms.hpp`
+- **androidCdExt()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidHardDiskExt()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidRomIndex()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **formatAndroidHw()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **formatAndroidRomChoice()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidBlank()** (3 connections) — `src/android/AndroidRoms.hpp`
+- **androidIdIndex()** (3 connections) — `src/android/AndroidRoms.hpp`
+- **androidRomFirstOfFile()** (3 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (10 shared connections)
-- [Community 413](Community_413.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
+- [Community 605](Community_605.md) (8 shared connections)
+- [Community 808](Community_808.md) (7 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 683](Community_683.md) (2 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 795](Community_795.md) (1 shared connections)
+- [Community 604](Community_604.md) (1 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
+- [Community 820](Community_820.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 43 (78%)
+- INFERRED: 12 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,44 +1,56 @@
 # Community 620
 
-> 12 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **NatBackend.cpp** (22 connections) — `src/net/NatBackend.cpp`
-- **impl_** (4 connections) — `src/net/NatBackend.hpp`
-- **NatBackend::close()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::isOpen()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::nicReset()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::poll()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::rxFrames()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::txFrames()** (2 connections) — `src/net/NatBackend.cpp`
-- **natallowlist** (2 connections)
-- **NatBackend::NatBackend()** (1 connections) — `src/net/NatBackend.cpp`
-- **trace** (1 connections) — `src/net/NatBackend.cpp`
-- **builtinnatbackend** (1 connections)
+- **RomImage** (19 connections) — `src/core/FirmwareCatalog.hpp`
+- **drawRomsWindow()** (13 connections) — `src/gui/RomsWindow.cpp`
+- **Scan** (8 connections) — `src/gui/RomsWindow.cpp`
+- **chosen()** (7 connections) — `src/gui/RomsWindow.cpp`
+- **RomVerdict** (6 connections) — `src/core/FirmwareCatalog.hpp`
+- **rescan()** (4 connections) — `src/gui/RomsWindow.cpp`
+- **verdictChip()** (4 connections) — `src/gui/RomsWindow.cpp`
+- **firmwareRow()** (2 connections) — `src/gui/RomsWindow.cpp`
+- **string** (2 connections)
+- **vector** (1 connections)
+- **crc** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **known** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **name** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **path** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **tos** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **verdict** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **Known** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **Unlisted** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **Unreadable** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **WrongSize** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **App** (1 connections)
+- **ConfigUi** (1 connections)
+- **dir** (1 connections) — `src/gui/RomsWindow.cpp`
+- **done** (1 connections) — `src/gui/RomsWindow.cpp`
+- **keyboard** (1 connections) — `src/gui/RomsWindow.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 69](Community_69.md) (7 shared connections)
-- [Community 677](Community_677.md) (3 shared connections)
-- [Community 719](Community_719.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 49](Community_49.md) (7 shared connections)
+- [Community 197](Community_197.md) (4 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 531](Community_531.md) (2 shared connections)
+- [Community 810](Community_810.md) (1 shared connections)
 - [Community 663](Community_663.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
+- `src/core/FirmwareCatalog.hpp`
+- `src/gui/RomsWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 45 (82%)
+- INFERRED: 10 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

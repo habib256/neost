@@ -1,6 +1,6 @@
 # Community 696
 
-> 86 nodes
+> 100 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **P** (26 connections) — `tools/make_stcpu_rom.py`
 - **run_stcpu_lines.py** (22 connections) — `tools/run_stcpu_lines.py`
 - **run_stcpu_raster.py** (21 connections) — `tools/run_stcpu_raster.py`
+- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
 - **run_stcpu_counter.py** (18 connections) — `tools/run_stcpu_counter.py`
 - **make_stcpu_rom.py** (17 connections) — `tools/make_stcpu_rom.py`
 - **movebi()** (16 connections) — `tools/make_stcpu_rom.py`
@@ -28,21 +29,22 @@
 - **build()** (7 connections) — `tools/build_stcpu_bench.py`
 - **one()** (7 connections) — `tools/run_stcpu_raster.py`
 - **probe_frame()** (7 connections) — `tools/run_stcpu_raster.py`
-- **main()** (7 connections) — `tools/run_vbl_entry_probe.py`
-- *... and 61 more nodes in this community*
+- *... and 75 more nodes in this community*
 
 ## Relationships
 
-- [Community 233](Community_233.md) (64 shared connections)
-- [Community 3](Community_3.md) (33 shared connections)
+- [Community 3](Community_3.md) (36 shared connections)
+- [Community 733](Community_733.md) (33 shared connections)
 - [Community 9](Community_9.md) (18 shared connections)
-- [Community 48](Community_48.md) (6 shared connections)
-- [Community 666](Community_666.md) (4 shared connections)
+- [Community 207](Community_207.md) (17 shared connections)
+- [Community 557](Community_557.md) (16 shared connections)
+- [Community 38](Community_38.md) (9 shared connections)
+- [Community 195](Community_195.md) (4 shared connections)
 - [Community 565](Community_565.md) (2 shared connections)
 - [Community 252](Community_252.md) (1 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
-- [Community 674](Community_674.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 628](Community_628.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,6 +54,7 @@
 - `tools/make_stcpu_raster.py`
 - `tools/make_stcpu_rom.py`
 - `tools/make_stcpu_snd.py`
+- `tools/run_gstmcu_bench.py`
 - `tools/run_stcpu_bench.py`
 - `tools/run_stcpu_counter.py`
 - `tools/run_stcpu_counter_write.py`
@@ -63,7 +66,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 309 (97%)
+- EXTRACTED: 342 (97%)
 - INFERRED: 10 (3%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,44 +1,39 @@
 # Community 568
 
-> 14 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
-- **main()** (15 connections) — `tools/run_falcon_sound.py`
-- **wave** (6 connections)
-- **lod()** (5 connections) — `tools/run_falcon_dsp.py`
-- **write_audio_in()** (5 connections) — `tools/run_falcon_sound.py`
-- **judge_adc()** (4 connections) — `tools/run_falcon_sound.py`
-- **judge_ramp()** (3 connections) — `tools/run_falcon_sound.py`
-- **sine_hz()** (3 connections) — `tools/run_falcon_sound.py`
-- **Fichier .LOD (ASCII de Motorola) : P:0 = jmp $40, le programme en P:$40 ;…** (1 connections) — `tools/run_falcon_dsp.py`
-- **Sinus de AIN_HZ à mi-échelle, WAV mono 16 bits à AIN_RATE Hz.** (1 connections) — `tools/run_falcon_sound.py`
-- **Fréquence par passages à zéro (montants) et crête d'une voie.** (1 connections) — `tools/run_falcon_sound.py`
-- **Carré du PSG sur les deux voies du tampon enregistré : rend (erreur, résumé).** (1 connections) — `tools/run_falcon_sound.py`
-- **Rampe en dent de scie sur une voie, l'opposé sur l'autre ; `period` en…** (1 connections) — `tools/run_falcon_sound.py`
-- **Falcon030 : un programme AUTO joue une rampe 16 bits stéréo par le DMA son du…** (1 connections) — `tools/run_falcon_sound.py`
+- **stx_data_crc_write_logic.cpp** (16 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **writeStx()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **Checks** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **testStxDataCrcWrite()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **crc16()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **main()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **initializer_list** (1 connections)
+- **path** (1 connections)
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **failures** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
 
 ## Relationships
 
-- [Community 139](Community_139.md) (10 shared connections)
-- [Community 117](Community_117.md) (6 shared connections)
-- [Community 646](Community_646.md) (5 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 233](Community_233.md) (4 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
+- [Community 795](Community_795.md) (5 shared connections)
+- [Community 800](Community_800.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
+- [Community 604](Community_604.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_dsp.py`
-- `tools/run_falcon_sound.py`
+- `tests/stx_data_crc_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

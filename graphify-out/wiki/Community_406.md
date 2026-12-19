@@ -1,38 +1,46 @@
 # Community 406
 
-> 11 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **fdc_sector_size_switch_logic.cpp** (16 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sourceImage()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.equal()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **vector** (2 connections)
-- **path** (1 connections)
-- **count** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Spectrum512.hpp** (11 connections) — `src/util/Spectrum512.hpp`
+- **makeDisk()** (9 connections) — `src/util/SpectrumDisk.cpp`
+- **SpectrumDisk.cpp** (8 connections) — `src/util/SpectrumDisk.cpp`
+- **make_disk.cpp** (5 connections) — `tools/paint512/make_disk.cpp`
+- **SpectrumDisk.hpp** (4 connections) — `src/util/SpectrumDisk.hpp`
+- **clusterOffset()** (3 connections) — `src/util/SpectrumDisk.cpp`
+- **putLe16()** (3 connections) — `src/util/SpectrumDisk.cpp`
+- **setEntry()** (3 connections) — `src/util/SpectrumDisk.cpp`
+- **main()** (3 connections) — `tools/paint512/make_disk.cpp`
+- **setFat()** (2 connections) — `src/util/SpectrumDisk.cpp`
+- **iostream** (2 connections)
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **Picture** (1 connections)
 
 ## Relationships
 
-- [Community 800](Community_800.md) (5 shared connections)
-- [Community 663](Community_663.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
+- [Community 303](Community_303.md) (6 shared connections)
+- [Community 795](Community_795.md) (3 shared connections)
+- [Community 604](Community_604.md) (2 shared connections)
+- [Community 800](Community_800.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 693](Community_693.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 789](Community_789.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `src/util/Spectrum512.hpp`
+- `src/util/SpectrumDisk.cpp`
+- `src/util/SpectrumDisk.hpp`
+- `tools/paint512/make_disk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 34 (92%)
+- INFERRED: 3 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

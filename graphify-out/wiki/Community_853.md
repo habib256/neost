@@ -4,24 +4,23 @@
 
 ## Key Concepts
 
-- **.setDmaFixture()** (3 connections) — `src/io/Fdc.hpp`
-- **LE MEGASTE AU BANC FIELD SERVICE — suite Q 12/12, l'objectif de tête du TODO est ATTEINT (2026-08-27)** (2 connections) — `CHANGELOG.md`
+- **statvfs** (2 connections) — `src/core/NfHostFs.cpp`
+- **0.5.1 — Windows, et le vrai paquet Pi 400 (2026-08-10)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
+- [Community 497](Community_497.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/io/Fdc.hpp`
+- `src/core/NfHostFs.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (50%)
-- INFERRED: 2 (50%)
+- EXTRACTED: 2 (67%)
+- INFERRED: 1 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

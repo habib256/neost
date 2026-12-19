@@ -1,28 +1,36 @@
 # Community 607
 
-> 6 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **SysExJob** (7 connections) — `src/audio/MidiOutHost.cpp`
-- **HMIDIOUT** (1 connections)
-- **MIDIHDR** (1 connections)
-- **buf** (1 connections) — `src/audio/MidiOutHost.cpp`
-- **h** (1 connections) — `src/audio/MidiOutHost.cpp`
-- **hdr** (1 connections) — `src/audio/MidiOutHost.cpp`
+- **Rig** (12 connections) — `tests/midi_irq_timing_logic.cpp`
+- **.due()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
+- **.run()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
+- **Mfp** (1 connections)
+- **MidiAcia** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **live** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **mfp** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **midi** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **scheduler** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **sourceAvailable** (1 connections) — `tests/midi_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 44](Community_44.md) (2 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.cpp`
+- `tests/midi_irq_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (81%)
+- INFERRED: 3 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

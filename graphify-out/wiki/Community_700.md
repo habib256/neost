@@ -1,34 +1,34 @@
 # Community 700
 
-> 10 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Why** (7 connections) — `src/core/BeamInspect.hpp`
-- **RunStop** (6 connections) — `src/core/BeamInspect.hpp`
-- **runStopName()** (2 connections) — `src/core/BeamInspect.cpp`
-- **string** (1 connections)
-- **reason** (1 connections) — `src/core/BeamInspect.hpp`
-- **Breakpoint** (1 connections) — `src/core/BeamInspect.hpp`
-- **DspBreakpoint** (1 connections) — `src/core/BeamInspect.hpp`
-- **None** (1 connections) — `src/core/BeamInspect.hpp`
-- **Parked** (1 connections) — `src/core/BeamInspect.hpp`
-- **Reached** (1 connections) — `src/core/BeamInspect.hpp`
+- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.write()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.acknowledge()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.pop()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.PriorityRig()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_ack_priority_logic.cpp`
 
 ## Relationships
 
-- [Community 485](Community_485.md) (2 shared connections)
-- [Community 800](Community_800.md) (2 shared connections)
+- [Community 664](Community_664.md) (3 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
-- `src/core/BeamInspect.hpp`
+- `tests/scc_ack_priority_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

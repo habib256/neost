@@ -1,69 +1,60 @@
 # Community 47
 
-> 97 nodes
+> 67 nodes
 
 ## Key Concepts
 
-- **main()** (102 connections) — `src/headless/main_headless.cpp`
-- **Rewind** (49 connections) — `src/core/Rewind.hpp`
-- **Tracer** (25 connections) — `src/core/Tracer.hpp`
-- **.onFrame()** (19 connections) — `src/core/Rewind.hpp`
-- **.blocker()** (17 connections) — `src/core/Rewind.hpp`
-- **Rewind.cpp** (15 connections) — `src/core/Rewind.cpp`
-- **.restore()** (14 connections) — `src/core/Rewind.hpp`
-- **.stepBack()** (12 connections) — `src/core/Rewind.hpp`
-- **drawRewindWindow()** (12 connections) — `src/gui/RewindWindow.cpp`
-- **Snap** (9 connections) — `src/core/Rewind.hpp`
-- **.stepTo()** (9 connections) — `src/core/Rewind.hpp`
-- **serialLoopbackSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
-- **.setBudget()** (6 connections) — `src/core/Rewind.hpp`
-- **falconCpuIs040()** (6 connections) — `src/core/MachineType.hpp`
-- **argKeys()** (6 connections) — `src/headless/main_headless.cpp`
-- **stScancode()** (6 connections) — `src/headless/main_headless.cpp`
-- **Machine** (6 connections)
-- **.mediaCopyGeneration()** (5 connections) — `src/io/Fdc.hpp`
-- **.dropIrreversible()** (5 connections) — `src/core/Rewind.hpp`
-- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **.falcon040()** (5 connections) — `src/core/Bus.hpp`
-- **.falconCpuConfig_()** (5 connections) — `src/core/Machine.hpp`
-- **.enabled()** (5 connections) — `src/core/Rewind.hpp`
-- **.secondsAgo()** (5 connections) — `src/core/Rewind.hpp`
-- *... and 72 more nodes in this community*
+- **write_floppy()** (51 connections) — `tools/run_libretro.py`
+- **case_drive_overlay()** (11 connections) — `tools/run_libretro.py`
+- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
+- **case_ikbd_real_mouse()** (8 connections) — `tools/run_libretro.py`
+- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_write_options()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_writes_conflict()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
+- **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
+- **case_disk_control_state()** (6 connections) — `tools/run_libretro.py`
+- **case_autorun()** (5 connections) — `tools/run_libretro.py`
+- **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
+- **case_personal_save_floppy()** (5 connections) — `tools/run_libretro.py`
+- **case_playlist_hatarib()** (5 connections) — `tools/run_libretro.py`
+- **case_tos_fallback()** (5 connections) — `tools/run_libretro.py`
+- **case_touch_pointer()** (5 connections) — `tools/run_libretro.py`
+- **_floppy_probe_result()** (5 connections) — `tools/run_libretro.py`
+- **case_archive_as_disk()** (4 connections) — `tools/run_libretro.py`
+- **setup()** (4 connections) — `tools/run_libretro.py`
+- **case_netplay_join_after_restart()** (4 connections) — `tools/run_libretro.py`
+- **_flopwr_twice_prg()** (4 connections) — `tools/run_libretro.py`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (24 shared connections)
-- [Community 757](Community_757.md) (19 shared connections)
-- [Community 172](Community_172.md) (10 shared connections)
-- [Community 189](Community_189.md) (9 shared connections)
-- [Community 100](Community_100.md) (8 shared connections)
-- [Community 56](Community_56.md) (8 shared connections)
-- [Community 290](Community_290.md) (7 shared connections)
-- [Community 163](Community_163.md) (6 shared connections)
-- [Community 800](Community_800.md) (5 shared connections)
-- [Community 428](Community_428.md) (5 shared connections)
-- [Community 12](Community_12.md) (5 shared connections)
-- [Community 392](Community_392.md) (4 shared connections)
+- [Community 646](Community_646.md) (48 shared connections)
+- [Community 86](Community_86.md) (17 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
+- [Community 733](Community_733.md) (5 shared connections)
+- [Community 195](Community_195.md) (4 shared connections)
+- [Community 364](Community_364.md) (2 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 204](Community_204.md) (2 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 543](Community_543.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/Rewind.cpp`
-- `src/core/Rewind.hpp`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
-- `src/gui/RewindWindow.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Fdc.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 195 (57%)
-- INFERRED: 149 (43%)
+- EXTRACTED: 175 (98%)
+- INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

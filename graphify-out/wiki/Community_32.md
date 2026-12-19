@@ -1,52 +1,68 @@
 # Community 32
 
-> 51 nodes
+> 119 nodes
 
 ## Key Concepts
 
-- **libretro_fuzz.py** (48 connections) — `tools/libretro_fuzz.py`
-- **clear_inputs()** (11 connections) — `tools/libretro_fuzz.py`
-- **set_inputs()** (11 connections) — `tools/libretro_fuzz.py`
-- **scripted()** (10 connections) — `tools/libretro_fuzz.py`
-- **replay_from()** (9 connections) — `tools/libretro_fuzz.py`
-- **stage_rollback()** (8 connections) — `tools/libretro_fuzz.py`
-- **stage_disk()** (7 connections) — `tools/libretro_fuzz.py`
-- **stage_reload()** (7 connections) — `tools/libretro_fuzz.py`
-- **stage_osk()** (6 connections) — `tools/libretro_fuzz.py`
-- **stage_tails()** (6 connections) — `tools/libretro_fuzz.py`
-- **state_core()** (6 connections) — `tools/libretro_fuzz.py`
-- **state_report()** (6 connections) — `tools/libretro_fuzz.py`
-- **Log** (5 connections) — `tools/libretro_fuzz.py`
-- **digest()** (5 connections) — `tools/libretro_fuzz.py`
-- **same_state()** (5 connections) — `tools/libretro_fuzz.py`
-- **stage_chaos()** (5 connections) — `tools/libretro_fuzz.py`
-- **first_diff()** (4 connections) — `tools/libretro_fuzz.py`
-- **stage_cheats()** (4 connections) — `tools/libretro_fuzz.py`
-- **stage_content()** (4 connections) — `tools/libretro_fuzz.py`
-- **stage_profiles()** (4 connections) — `tools/libretro_fuzz.py`
-- **fresh()** (4 connections) — `tools/libretro_fuzz.py`
-- **stage_states()** (4 connections) — `tools/libretro_fuzz.py`
-- **tail()** (4 connections) — `tools/libretro_fuzz.py`
-- **C_ptr()** (3 connections) — `tools/libretro_fuzz.py`
-- **snapshot()** (3 connections) — `tools/libretro_fuzz.py`
-- *... and 26 more nodes in this community*
+- **Rewind** (49 connections) — `src/core/Rewind.hpp`
+- **DriveSoundMix** (41 connections) — `src/audio/DriveSoundMix.hpp`
+- **testMediaState()** (27 connections) — `tests/libretro_frontier_logic.cpp`
+- **.parkedInInstruction()** (22 connections) — `src/core/Machine.hpp`
+- **.onFrame()** (18 connections) — `src/core/Rewind.hpp`
+- **.blocker()** (17 connections) — `src/core/Rewind.hpp`
+- **Rewind.cpp** (15 connections) — `src/core/Rewind.cpp`
+- **.restore()** (14 connections) — `src/core/Rewind.hpp`
+- **.stepBack()** (12 connections) — `src/core/Rewind.hpp`
+- **drawRewindWindow()** (12 connections) — `src/gui/RewindWindow.cpp`
+- **.load()** (11 connections) — `src/audio/DriveSoundMix.hpp`
+- **consumeSessionRequests()** (11 connections) — `src/gui/AppLoop.cpp`
+- **Snap** (9 connections) — `src/core/Rewind.hpp`
+- **Set** (9 connections) — `src/audio/DriveSoundMix.hpp`
+- **.stepTo()** (9 connections) — `src/core/Rewind.hpp`
+- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
+- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
+- **.detect()** (6 connections) — `src/audio/DriveSoundMix.hpp`
+- **.setBudget()** (6 connections) — `src/core/Rewind.hpp`
+- **Machine** (6 connections)
+- **Voice** (5 connections) — `src/audio/DriveSoundMix.hpp`
+- **.render()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.dropIrreversible()** (5 connections) — `src/core/Rewind.hpp`
+- **.onEvent()** (5 connections) — `src/audio/DriveSoundMix.hpp`
+- **.enabled()** (5 connections) — `src/core/Rewind.hpp`
+- *... and 94 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (16 shared connections)
-- [Community 233](Community_233.md) (6 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 666](Community_666.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
+- [Community 604](Community_604.md) (20 shared connections)
+- [Community 541](Community_541.md) (13 shared connections)
+- [Community 141](Community_141.md) (8 shared connections)
+- [Community 40](Community_40.md) (7 shared connections)
+- [Community 69](Community_69.md) (7 shared connections)
+- [Community 576](Community_576.md) (7 shared connections)
+- [Community 428](Community_428.md) (6 shared connections)
+- [Community 223](Community_223.md) (6 shared connections)
+- [Community 59](Community_59.md) (5 shared connections)
+- [Community 434](Community_434.md) (5 shared connections)
+- [Community 795](Community_795.md) (4 shared connections)
+- [Community 392](Community_392.md) (4 shared connections)
 
 ## Source Files
 
-- `tools/libretro_fuzz.py`
+- `src/audio/DriveSound.hpp`
+- `src/audio/DriveSoundMix.cpp`
+- `src/audio/DriveSoundMix.hpp`
+- `src/core/Machine.hpp`
+- `src/core/Rewind.cpp`
+- `src/core/Rewind.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/RewindWindow.cpp`
+- `src/io/Fdc.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 123 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 208 (64%)
+- INFERRED: 118 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

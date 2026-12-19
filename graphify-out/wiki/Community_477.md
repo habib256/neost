@@ -1,44 +1,38 @@
 # Community 477
 
-> 16 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.EchoClockRig()** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **Image** (10 connections) — `src/util/WorkstationStarter.hpp`
+- **Index** (9 connections) — `src/util/WorkstationStarter.hpp`
+- **string** (2 connections)
 - **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **crc32** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **fvdiSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **mintSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **offset** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **resolution** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **size** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **theme** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **archive** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **archiveSize** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **images** (1 connections) — `src/util/WorkstationStarter.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 664](Community_664.md) (3 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_tx_clock_logic.cpp`
+- `src/util/WorkstationStarter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (75%)
-- INFERRED: 8 (25%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

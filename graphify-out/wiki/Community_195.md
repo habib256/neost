@@ -1,64 +1,74 @@
 # Community 195
 
-> 27 nodes
+> 99 nodes
 
 ## Key Concepts
 
-- **NatFeats.cpp** (31 connections) — `src/core/NatFeats.cpp`
-- **Cpu68k.hpp** (30 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k.hpp** (28 connections) — `src/core/Cpu68k.hpp`
-- **blitter_rmw_logic.cpp** (11 connections) — `tests/blitter_rmw_logic.cpp`
-- **NfHostFs.hpp** (8 connections) — `src/core/NfHostFs.hpp`
-- **ste_cmap_slot_logic.cpp** (7 connections) — `tests/ste_cmap_slot_logic.cpp`
-- **NfCharset.hpp** (6 connections) — `src/core/NfCharset.hpp`
-- **Checks** (4 connections) — `tests/blitter_rmw_logic.cpp`
-- **duration()** (4 connections) — `tests/ste_cmap_slot_logic.cpp`
-- **NatFeats::NatFeats()** (3 connections) — `src/core/NatFeats.cpp`
-- **toHost()** (3 connections) — `src/core/NfCharset.hpp`
-- **testSteCmapSlot()** (3 connections) — `tests/ste_cmap_slot_logic.cpp`
-- **Bus** (2 connections) — `src/core/Cpu68k.hpp`
-- **HeatMap** (2 connections) — `src/core/Cpu68k.hpp`
-- **NatFeats** (2 connections) — `src/core/Cpu68k.hpp`
-- **Profiler** (2 connections) — `src/core/Cpu68k.hpp`
-- **Scheduler** (2 connections) — `src/core/Cpu68k.hpp`
-- **StateArchive** (2 connections) — `src/core/Cpu68k.hpp`
-- **Tracer** (2 connections) — `src/core/Cpu68k.hpp`
-- **NfArgs** (1 connections) — `src/core/NfHostFs.hpp`
-- **.equal()** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **string** (1 connections)
-- **string_view** (1 connections)
-- **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- *... and 2 more nodes in this community*
+- **hashlib** (102 connections)
+- **zipfile** (47 connections)
+- **workstation.py** (27 connections) — `tools/workstation.py`
+- **run_coremark.py** (16 connections) — `tools/run_coremark.py`
+- **bench_badmood_dfb1.py** (15 connections) — `tools/bench_badmood_dfb1.py`
+- **grade_census.py** (15 connections) — `tools/grade_census.py`
+- **make_private_archives.py** (15 connections) — `tools/make_private_archives.py`
+- **run_nova.py** (15 connections) — `tools/run_nova.py`
+- **run_nembench.py** (14 connections) — `tools/run_nembench.py`
+- **run_natfeats.py** (13 connections) — `tools/run_natfeats.py`
+- **install()** (12 connections) — `tools/workstation.py`
+- **workstation_media.py** (12 connections) — `tools/workstation_media.py`
+- **build_workstation_starter.py** (11 connections) — `tools/build_workstation_starter.py`
+- **run_dspbench.py** (11 connections) — `tools/run_dspbench.py`
+- **configure()** (9 connections) — `tools/workstation.py`
+- **build_web_ocean.py** (9 connections) — `tools/build_web_ocean.py`
+- **make_badmood_shareware.py** (9 connections) — `tools/make_badmood_shareware.py`
+- **prepare_measurements.py** (9 connections) — `tools/prepare_measurements.py`
+- **measure()** (8 connections) — `tools/bench_badmood_dfb1.py`
+- **main()** (8 connections) — `tools/build_web_ocean.py`
+- **main()** (8 connections) — `tools/build_workstation_starter.py`
+- **main()** (8 connections) — `tools/make_private_archives.py`
+- **write_tt_placement_disks()** (8 connections) — `tools/run_coremark.py`
+- **main()** (8 connections) — `tools/run_dspbench.py`
+- **main()** (7 connections) — `tools/grade_census.py`
+- *... and 74 more nodes in this community*
 
 ## Relationships
 
-- [Community 800](Community_800.md) (23 shared connections)
-- [Community 504](Community_504.md) (14 shared connections)
-- [Community 405](Community_405.md) (10 shared connections)
-- [Community 757](Community_757.md) (8 shared connections)
-- [Community 19](Community_19.md) (6 shared connections)
-- [Community 663](Community_663.md) (5 shared connections)
-- [Community 605](Community_605.md) (3 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 128](Community_128.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 497](Community_497.md) (2 shared connections)
+- [Community 3](Community_3.md) (54 shared connections)
+- [Community 733](Community_733.md) (41 shared connections)
+- [Community 557](Community_557.md) (26 shared connections)
+- [Community 42](Community_42.md) (19 shared connections)
+- [Community 207](Community_207.md) (18 shared connections)
+- [Community 565](Community_565.md) (12 shared connections)
+- [Community 39](Community_39.md) (9 shared connections)
+- [Community 9](Community_9.md) (8 shared connections)
+- [Community 157](Community_157.md) (8 shared connections)
+- [Community 38](Community_38.md) (7 shared connections)
+- [Community 244](Community_244.md) (7 shared connections)
+- [Community 327](Community_327.md) (7 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
-- `src/core/NatFeats.cpp`
-- `src/core/NfCharset.hpp`
-- `src/core/NfHostFs.hpp`
-- `tests/blitter_rmw_logic.cpp`
-- `tests/ste_cmap_slot_logic.cpp`
+- `linux/src/ataboot/patch_ataboot.py`
+- `tools/audit_citations.py`
+- `tools/bench_badmood_dfb1.py`
+- `tools/build_web_ocean.py`
+- `tools/build_workstation_starter.py`
+- `tools/grade_census.py`
+- `tools/make_badmood_shareware.py`
+- `tools/make_private_archives.py`
+- `tools/prepare_measurements.py`
+- `tools/run_coremark.py`
+- `tools/run_dspbench.py`
+- `tools/run_natfeats.py`
+- `tools/run_nembench.py`
+- `tools/run_nova.py`
+- `tools/workstation.py`
+- `tools/workstation_media.py`
 
 ## Audit Trail
 
-- EXTRACTED: 124 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 441 (99%)
+- INFERRED: 3 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

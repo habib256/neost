@@ -1,65 +1,62 @@
 # Community 15
 
-> 150 nodes
+> 60 nodes
 
 ## Key Concepts
 
-- **** (60 connections) — `src/io/SoftFloatFpsp.hpp`
 - **SoftFloatX80.hpp** (57 connections) — `src/io/SoftFloatX80.hpp`
 - **f80** (44 connections) — `src/io/SoftFloatX80.hpp`
-- **floatx80** (39 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float_status** (37 connections) — `src/io/SoftFloatFpsp.hpp`
 - **Status** (28 connections) — `src/io/SoftFloatX80.hpp`
-- **packFloatx80()** (27 connections) — `src/io/SoftFloatFpsp.hpp`
-- **propagateFloatx80NaNOneArg()** (25 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Exp()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Frac()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Sign()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float_raise()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_etox()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_logn()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
 - **sqrt_()** (23 connections) — `src/io/SoftFloatX80.hpp`
-- **float64_to_floatx80()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_lognp1()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_sinh()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **resetPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **setPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float32_to_floatx80()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_add()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_etoxm1()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_mul()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_tan()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- *... and 125 more nodes in this community*
+- **expOf()** (21 connections) — `src/io/SoftFloatX80.hpp`
+- **raise()** (21 connections) — `src/io/SoftFloatX80.hpp`
+- **fracOf()** (20 connections) — `src/io/SoftFloatX80.hpp`
+- **rem()** (20 connections) — `src/io/SoftFloatX80.hpp`
+- **signOf()** (20 connections) — `src/io/SoftFloatX80.hpp`
+- **div()** (18 connections) — `src/io/SoftFloatX80.hpp`
+- **normalizeSubnormal()** (18 connections) — `src/io/SoftFloatX80.hpp`
+- **pack()** (17 connections) — `src/io/SoftFloatX80.hpp`
+- **sgldiv()** (17 connections) — `src/io/SoftFloatX80.hpp`
+- **mul()** (16 connections) — `src/io/SoftFloatX80.hpp`
+- **propagateNaN1()** (16 connections) — `src/io/SoftFloatX80.hpp`
+- **roundAndPack()** (15 connections) — `src/io/SoftFloatX80.hpp`
+- **defaultNaN()** (14 connections) — `src/io/SoftFloatX80.hpp`
+- **sglmul()** (14 connections) — `src/io/SoftFloatX80.hpp`
+- **subSigs()** (14 connections) — `src/io/SoftFloatX80.hpp`
+- **addSigs()** (12 connections) — `src/io/SoftFloatX80.hpp`
+- **propagateNaN()** (12 connections) — `src/io/SoftFloatX80.hpp`
+- **toInt()** (12 connections) — `src/io/SoftFloatX80.hpp`
+- **getMan()** (11 connections) — `src/io/SoftFloatX80.hpp`
+- **add()** (10 connections) — `src/io/SoftFloatX80.hpp`
+- **roundSigAndPack()** (10 connections) — `src/io/SoftFloatX80.hpp`
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 800](Community_800.md) (3 shared connections)
+- [Community 350](Community_350.md) (38 shared connections)
+- [Community 95](Community_95.md) (15 shared connections)
 - [Community 153](Community_153.md) (3 shared connections)
-- [Community 580](Community_580.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
+- [Community 666](Community_666.md) (3 shared connections)
+- [Community 795](Community_795.md) (2 shared connections)
 - [Community 25](Community_25.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
-- [Community 273](Community_273.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/IMPLEMENTED.md`
-- `src/io/SoftFloatDecimal.hpp`
-- `src/io/SoftFloatFpsp.hpp`
 - `src/io/SoftFloatX80.hpp`
-- `tests/fpu_decimal_oracle.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 861 (94%)
-- INFERRED: 56 (6%)
+- EXTRACTED: 311 (86%)
+- INFERRED: 50 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

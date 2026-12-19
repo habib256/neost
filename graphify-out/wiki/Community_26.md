@@ -1,6 +1,6 @@
 # Community 26
 
-> 167 nodes
+> 152 nodes
 
 ## Key Concepts
 
@@ -13,7 +13,6 @@
 - **DataCycle** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **NeostMoira** (12 connections) — `src/core/Cpu68k.cpp`
 - **Moira::readInstr()** (12 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **serialize030()** (12 connections) — `src/core/Cpu68k.cpp`
 - **Moira::readBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::writeBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **didReachWatchpoint()** (11 connections) — `src/core/Cpu68k.cpp`
@@ -22,36 +21,36 @@
 - **Convergence Moira ↔ WinUAE — chantier « full timing-engine » (beam-sync)** (10 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
 - **willAccessBus()** (9 connections) — `extern/moira/Moira/MoiraInterface.h`
 - **portSize()** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **serialize040()** (9 connections) — `src/core/Cpu68k.cpp`
-- **serializeState()** (9 connections) — `src/core/Cpu68k.cpp`
 - **Méthodes surchargées** (9 connections) — `docs/CPU_SWAP_GATE.md`
 - **.instrStreamRead()** (8 connections) — `extern/moira/Moira/Moira.h`
 - **.watchAccessRead()** (8 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::makeFrame()** (8 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **5.c Ce que NeoST a dû patcher pour le 68030 et ce qui serait à refaire** (8 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **Import pour la 0.7.0** (8 connections) — `extern/moira/NEOST_VENDOR.md`
-- *... and 142 more nodes in this community*
+- **.setFC()** (7 connections) — `extern/moira/Moira/Moira.h`
+- **cback()** (7 connections) — `src/core/Cpu68k.cpp`
+- *... and 127 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (58 shared connections)
-- [Community 27](Community_27.md) (21 shared connections)
+- [Community 2](Community_2.md) (56 shared connections)
+- [Community 19](Community_19.md) (17 shared connections)
 - [Community 16](Community_16.md) (16 shared connections)
-- [Community 28](Community_28.md) (15 shared connections)
 - [Community 112](Community_112.md) (14 shared connections)
-- [Community 391](Community_391.md) (13 shared connections)
-- [Community 125](Community_125.md) (12 shared connections)
-- [Community 8](Community_8.md) (9 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 292](Community_292.md) (8 shared connections)
-- [Community 215](Community_215.md) (6 shared connections)
-- [Community 134](Community_134.md) (4 shared connections)
+- [Community 27](Community_27.md) (13 shared connections)
+- [Community 391](Community_391.md) (12 shared connections)
+- [Community 8](Community_8.md) (11 shared connections)
+- [Community 28](Community_28.md) (10 shared connections)
+- [Community 97](Community_97.md) (10 shared connections)
+- [Community 140](Community_140.md) (7 shared connections)
+- [Community 134](Community_134.md) (5 shared connections)
+- [Community 605](Community_605.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/CPU_SWAP_GATE.md`
 - `docs/FALCON_BRINGUP.md`
-- `docs/HYPOTHESES_ST.md`
 - `docs/IMPLEMENTED.md`
 - `docs/MOIRA_WINUAE_CONVERGENCE.md`
 - `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
@@ -66,8 +65,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 284 (57%)
-- INFERRED: 215 (43%)
+- EXTRACTED: 262 (58%)
+- INFERRED: 187 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

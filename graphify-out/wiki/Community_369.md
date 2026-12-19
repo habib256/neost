@@ -1,51 +1,47 @@
 # Community 369
 
-> 35 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **MemEditUi** (11 connections) — `src/gui/App.hpp`
-- **WorkstationInstallJob** (11 connections) — `src/gui/App.hpp`
-- **UiMessage** (10 connections) — `src/gui/App.hpp`
-- **DebugLaunchCli** (8 connections) — `src/gui/App.hpp`
-- **string** (6 connections)
-- **vector** (3 connections)
-- **.~WorkstationInstallJob()** (1 connections) — `src/gui/App.hpp`
-- **atomic** (1 connections)
-- **thread** (1 connections)
-- **time_t** (1 connections)
-- **breaks** (1 connections) — `src/gui/App.hpp`
-- **loads** (1 connections) — `src/gui/App.hpp`
-- **loadState** (1 connections) — `src/gui/App.hpp`
-- **stop** (1 connections) — `src/gui/App.hpp`
-- **symbols** (1 connections) — `src/gui/App.hpp`
-- **active** (1 connections) — `src/gui/App.hpp`
-- **addr** (1 connections) — `src/gui/App.hpp`
-- **ascii** (1 connections) — `src/gui/App.hpp`
-- **buf** (1 connections) — `src/gui/App.hpp`
-- **cursor** (1 connections) — `src/gui/App.hpp`
-- **focusReq** (1 connections) — `src/gui/App.hpp`
-- **hasCursor** (1 connections) — `src/gui/App.hpp`
-- **status** (1 connections) — `src/gui/App.hpp`
-- **statusError** (1 connections) — `src/gui/App.hpp`
-- **destination** (1 connections) — `src/gui/App.hpp`
-- *... and 10 more nodes in this community*
+- **drawBeamInspector()** (20 connections) — `src/gui/BeamInspector.cpp`
+- **startRun()** (6 connections) — `src/gui/BeamInspector.cpp`
+- **.resumeFromBreak()** (4 connections) — `src/io/Dsp56001.hpp`
+- **.frameInProgress()** (4 connections) — `src/core/Machine.hpp`
+- **crosshair()** (4 connections) — `src/gui/BeamInspector.cpp`
+- **stColour()** (4 connections) — `src/gui/BeamInspector.cpp`
+- **App** (3 connections)
+- **resName()** (2 connections) — `src/gui/BeamInspector.cpp`
+- **ImDrawList** (1 connections)
+- **ImVec2** (1 connections)
+- **ImVec4** (1 connections)
+- **Target** (1 connections)
 
 ## Relationships
 
-- [Community 1](Community_1.md) (6 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 701](Community_701.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
+- [Community 604](Community_604.md) (5 shared connections)
+- [Community 131](Community_131.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
+- [Community 357](Community_357.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/BeamInspector.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (53%)
+- INFERRED: 18 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

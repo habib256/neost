@@ -1,34 +1,31 @@
 # Community 718
 
-> 10 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/selftest_scc.cpp`
-- **.wr()** (3 connections) — `tests/selftest_scc.cpp`
-- **.rr()** (3 connections) — `tests/selftest_scc.cpp`
-- **.command()** (2 connections) — `tests/selftest_scc.cpp`
-- **.arm()** (2 connections) — `tests/selftest_scc.cpp`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **events** (1 connections) — `tests/selftest_scc.cpp`
-- **scc** (1 connections) — `tests/selftest_scc.cpp`
-- **sched** (1 connections) — `tests/selftest_scc.cpp`
+- **Stage** (10 connections) — `src/WorkstationBoot.hpp`
+- **.label()** (2 connections) — `src/WorkstationBoot.hpp`
+- **Desktop** (1 connections) — `src/WorkstationBoot.hpp`
+- **EmuTos** (1 connections) — `src/WorkstationBoot.hpp`
+- **FreeMint** (1 connections) — `src/WorkstationBoot.hpp`
+- **GaveUp** (1 connections) — `src/WorkstationBoot.hpp`
+- **Off** (1 connections) — `src/WorkstationBoot.hpp`
+- **Ready** (1 connections) — `src/WorkstationBoot.hpp`
+- **Xaaes** (1 connections) — `src/WorkstationBoot.hpp`
 
 ## Relationships
 
-- [Community 664](Community_664.md) (4 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
+- [Community 382](Community_382.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/selftest_scc.cpp`
+- `src/WorkstationBoot.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (75%)
-- INFERRED: 4 (25%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

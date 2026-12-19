@@ -1,37 +1,44 @@
 # Community 481
 
-> 9 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **fdc_track_id_location_logic.cpp** (15 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **testFdcTrackIdLocation()** (6 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **trackImage()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.equal()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **run_bus030_bench.py** (20 connections) — `tools/run_bus030_bench.py`
+- **main()** (7 connections) — `tools/run_bus030_bench.py`
+- **bus030_prg()** (5 connections) — `tools/run_bus030_bench.py`
+- **entracte_prg()** (5 connections) — `tools/run_bus030_bench.py`
+- **prg()** (4 connections) — `tools/run_bus030_bench.py`
+- **w()** (4 connections) — `tools/run_bus030_bench.py`
+- **dsp_width_cases()** (3 connections) — `tools/run_bus030_bench.py`
+- **falcon_nvram_hex()** (3 connections) — `tools/run_bus030_bench.py`
+- **run()** (3 connections) — `tools/run_bus030_bench.py`
+- **machines()** (2 connections) — `tools/run_bus030_bench.py`
+- **run_hatari_widths()** (2 connections) — `tools/run_bus030_bench.py`
+- **En-tête GEMDOS $601A ; drapeaux 7 (chargement, Malloc et pile en TT-RAM) si…** (1 connections) — `tools/run_bus030_bench.py`
+- **Copie la routine sur une adresse multiple de 16 (comme $1F400), vide les…** (1 connections) — `tools/run_bus030_bench.py`
+- **Banc des cycles de bus du 68030 (Falcon, TT) : boucles chronométrées par la…** (1 connections) — `tools/run_bus030_bench.py`
+- **NVRAM d'usine de NeoST, mode de démarrage `boot_mode` (cf. run_falcon_demos.py).** (1 connections) — `tools/run_bus030_bench.py`
 
 ## Relationships
 
-- [Community 800](Community_800.md) (5 shared connections)
-- [Community 663](Community_663.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 206](Community_206.md) (1 shared connections)
+- [Community 733](Community_733.md) (2 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_track_id_location_logic.cpp`
+- `tools/run_bus030_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (92%)
-- INFERRED: 2 (8%)
+- EXTRACTED: 35 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

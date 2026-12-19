@@ -1,6 +1,6 @@
 # Fdc
 
-> God node · 328 connections · `src/io/Fdc.hpp`
+> God node · 332 connections · `src/io/Fdc.hpp`
 
 **Community:** [Community 12](Community_12.md)
 
@@ -15,6 +15,7 @@
 - soundSink_ `EXTRACTED`
 - mediaResolver_ `EXTRACTED`
 - recreateFilter_ `EXTRACTED`
+- MediaSession `EXTRACTED`
 - kForeignGen `EXTRACTED`
 - scsi_ `EXTRACTED`
 - dmaFixture_ `EXTRACTED`
@@ -31,8 +32,7 @@
 - str_ `EXTRACTED`
 - ttDiskChanged_ `EXTRACTED`
 - stepDir_ `EXTRACTED`
-- side_ `EXTRACTED`
-- *…and 38 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 39 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - .write8() `EXTRACTED`
@@ -43,6 +43,7 @@
 - .mountedPath() `EXTRACTED`
 - .setHostWriteBack() `EXTRACTED`
 - .restoreMediaPair() `EXTRACTED`
+- Fdc::mediaSelfTest() `EXTRACTED`
 - .writeAcsi() `EXTRACTED`
 - Fdc::updateReadTrack() `EXTRACTED`
 - Fdc::updateWriteTrack() `EXTRACTED`
@@ -50,12 +51,11 @@
 - Fdc::acsiDmaTransfer() `EXTRACTED`
 - .writeBack() `EXTRACTED`
 - .setSoundSink() `EXTRACTED`
-- Fdc::mediaSelfTest() `EXTRACTED`
 - .nextSectorID() `EXTRACTED`
 - Fdc::updateReadSectors() `EXTRACTED`
 - Fdc::updateReadAddress() `EXTRACTED`
-- .writeSectorST() `EXTRACTED`
-- *…and 207 more `method` connection(s) not listed (lowest-degree first to go)*
+- .readMediaCopy() `EXTRACTED`
+- *…and 209 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - Acsi `EXTRACTED`
@@ -78,7 +78,7 @@
 - .Rig() `INFERRED`
 - .Rig() `INFERRED`
 - .Rig() `INFERRED`
-- *…and 20 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 21 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

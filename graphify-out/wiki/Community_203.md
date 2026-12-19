@@ -1,46 +1,63 @@
 # Community 203
 
-> 17 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **GemdosContent** (27 connections) — `src/io/GemdosContent.hpp`
-- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
-- **.clear()** (4 connections) — `src/io/GemdosContent.hpp`
-- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
-- **string** (3 connections)
-- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
-- **GemdosContent::replacedAll()** (2 connections) — `src/io/GemdosContent.cpp`
-- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
-- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
-- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
-- **map** (1 connections)
+- **PixelMap** (21 connections) — `src/core/BeamInspect.hpp`
+- **VideoWriteLog** (18 connections) — `src/core/VideoWriteLog.hpp`
+- **testPure()** (7 connections) — `tests/beam_inspect_logic.cpp`
+- **.logWrite()** (6 connections) — `src/core/Shifter.hpp`
+- **testBeamInspect()** (6 connections) — `tests/beam_inspect_logic.cpp`
+- **.setWriteLog()** (5 connections) — `src/core/Shifter.hpp`
+- **testObservation()** (4 connections) — `tests/beam_inspect_logic.cpp`
+- **.attached()** (3 connections) — `src/core/VideoWriteLog.hpp`
+- **.beginFrame()** (3 connections) — `src/core/VideoWriteLog.hpp`
+- **.record()** (3 connections) — `src/core/VideoWriteLog.hpp`
+- **check()** (3 connections) — `tests/beam_inspect_logic.cpp`
+- **lowMap()** (3 connections) — `tests/beam_inspect_logic.cpp`
+- **beamToPixel()** (2 connections) — `src/core/BeamInspect.cpp`
+- **pixelToBeam()** (2 connections) — `src/core/BeamInspect.cpp`
 - **size_t** (1 connections)
-- **clock_** (1 connections) — `src/io/GemdosContent.hpp`
-- **files_** (1 connections) — `src/io/GemdosContent.hpp`
-- **path_** (1 connections) — `src/io/GemdosContent.hpp`
-- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
-- **kMaxFiles** (1 connections) — `src/io/GemdosContent.hpp`
+- **vector** (1 connections)
+- **bytesPer16Pixels** (1 connections) — `src/core/BeamInspect.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/BeamInspect.hpp`
+- **deEndCycle** (1 connections) — `src/core/BeamInspect.hpp`
+- **deStartCycle** (1 connections) — `src/core/BeamInspect.hpp`
+- **displayLines** (1 connections) — `src/core/BeamInspect.hpp`
+- **firstLine** (1 connections) — `src/core/BeamInspect.hpp`
+- **height** (1 connections) — `src/core/BeamInspect.hpp`
+- **linesPerFrame** (1 connections) — `src/core/BeamInspect.hpp`
+- **pixelsPerCycle** (1 connections) — `src/core/BeamInspect.hpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 410](Community_410.md) (10 shared connections)
-- [Community 185](Community_185.md) (3 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
-- [Community 483](Community_483.md) (1 shared connections)
-- [Community 389](Community_389.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 454](Community_454.md) (14 shared connections)
+- [Community 5](Community_5.md) (5 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 604](Community_604.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
+- [Community 170](Community_170.md) (1 shared connections)
+- [Community 663](Community_663.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.cpp`
-- `src/io/GemdosContent.hpp`
+- `src/core/BeamInspect.cpp`
+- `src/core/BeamInspect.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoWriteLog.hpp`
+- `tests/beam_inspect_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (89%)
-- INFERRED: 4 (11%)
+- EXTRACTED: 56 (81%)
+- INFERRED: 13 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

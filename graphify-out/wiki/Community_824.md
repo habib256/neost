@@ -1,26 +1,25 @@
 # Community 824
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_fastforwarding_override** (5 connections) — `src/libretro/libretro.h`
-- **fastforward** (1 connections) — `src/libretro/libretro.h`
-- **inhibit_toggle** (1 connections) — `src/libretro/libretro.h`
-- **notification** (1 connections) — `src/libretro/libretro.h`
-- **ratio** (1 connections) — `src/libretro/libretro.h`
+- **** (4 connections) — `src/io/IpfImage.hpp`
+- **CELL_0** (1 connections) — `src/io/IpfImage.hpp`
+- **CELL_1** (1 connections) — `src/io/IpfImage.hpp`
+- **CELL_WEAK** (1 connections) — `src/io/IpfImage.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 795](Community_795.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/io/IpfImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,36 +1,33 @@
 # Community 640
 
-> 12 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/midi_irq_timing_logic.cpp`
-- **.due()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
-- **.run()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
-- **Mfp** (1 connections)
-- **MidiAcia** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **live** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **mfp** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **midi** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **scheduler** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **sourceAvailable** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **archiveBits()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **checkArchiveType()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **runtime_error** (1 connections)
 
 ## Relationships
 
-- [Community 605](Community_605.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 411](Community_411.md) (2 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 807](Community_807.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/midi_irq_timing_logic.cpp`
+- `extern/moira/Moira/MoiraSerialization.h`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (81%)
-- INFERRED: 3 (19%)
+- EXTRACTED: 14 (88%)
+- INFERRED: 2 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

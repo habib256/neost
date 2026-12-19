@@ -4,38 +4,33 @@
 
 ## Key Concepts
 
-- **FloppyCatalog** (16 connections) — `src/io/FloppyCatalog.hpp`
-- **FloppyEntry** (7 connections) — `src/io/FloppyCatalog.hpp`
-- **string** (2 connections)
-- **2026-11-25 — Libretro : campagne de compatibilité, autorun et machine automatique revus** (2 connections) — `CHANGELOG.md`
-- **pair** (1 connections)
-- **vector** (1 connections)
-- **autoFolder** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **bootable** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **folders** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **foldersTruncated** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **root** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **attr** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **name** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **size** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **Listing** (12 connections) — `src/core/NfHostFs.cpp`
+- **Cookie** (12 connections) — `src/core/NfHostFs.cpp`
+- **Directory** (2 connections) — `src/core/NfHostFs.cpp`
+- **detached** (1 connections) — `src/core/NfHostFs.cpp`
+- **dev** (1 connections) — `src/core/NfHostFs.cpp`
+- **locks** (1 connections) — `src/core/NfHostFs.cpp`
+- **path** (1 connections) — `src/core/NfHostFs.cpp`
+- **refs** (1 connections) — `src/core/NfHostFs.cpp`
+- **address** (1 connections) — `src/core/NfHostFs.cpp`
+- **ancestors** (1 connections) — `src/core/NfHostFs.cpp`
+- **dir** (1 connections) — `src/core/NfHostFs.cpp`
+- **index** (1 connections) — `src/core/NfHostFs.cpp`
+- **pending** (1 connections) — `src/core/NfHostFs.cpp`
+- **shortNames** (1 connections) — `src/core/NfHostFs.cpp`
 
 ## Relationships
 
-- [Community 575](Community_575.md) (4 shared connections)
-- [Community 800](Community_800.md) (2 shared connections)
-- [Community 846](Community_846.md) (1 shared connections)
-- [Community 246](Community_246.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 497](Community_497.md) (11 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/FloppyCatalog.hpp`
+- `src/core/NfHostFs.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 24 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

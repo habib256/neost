@@ -1,35 +1,42 @@
 # Community 571
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **BreakCondition** (8 connections) — `src/core/Cpu68k.hpp`
-- **BreakCompare** (8 connections) — `src/core/Cpu68k.hpp`
-- **Equal** (1 connections) — `src/core/Cpu68k.hpp`
-- **Greater** (1 connections) — `src/core/Cpu68k.hpp`
-- **GreaterEqual** (1 connections) — `src/core/Cpu68k.hpp`
-- **Less** (1 connections) — `src/core/Cpu68k.hpp`
-- **LessEqual** (1 connections) — `src/core/Cpu68k.hpp`
-- **NotEqual** (1 connections) — `src/core/Cpu68k.hpp`
-- **op** (1 connections) — `src/core/Cpu68k.hpp`
-- **reg** (1 connections) — `src/core/Cpu68k.hpp`
-- **value** (1 connections) — `src/core/Cpu68k.hpp`
+- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
+- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
+- **L()** (3 connections) — `src/libretro/PlayerOptions.hpp`
+- **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
+- **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
+- **french()** (2 connections) — `src/libretro/PlayerOptions.cpp`
+- **applyStereoSeparation()** (1 connections) — `src/libretro/PlayerOptions.cpp`
+- **setFrench()** (1 connections) — `src/libretro/PlayerOptions.cpp`
+- **string** (1 connections)
+- **string** (1 connections)
+- **OptionGetter** (1 connections)
+- **OptionGetter** (1 connections) — `src/libretro/PlayerOptions.hpp`
 
 ## Relationships
 
-- [Community 98](Community_98.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 368](Community_368.md) (2 shared connections)
+- [Community 604](Community_604.md) (2 shared connections)
+- [Community 329](Community_329.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 728](Community_728.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `src/libretro/PlayerOptions.cpp`
+- `src/libretro/PlayerOptions.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

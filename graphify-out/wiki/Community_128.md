@@ -1,77 +1,59 @@
 # Community 128
 
-> 85 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **main()** (275 connections) — `tests/selftest_logic.cpp`
-- **selftest_logic.cpp** (135 connections) — `tests/selftest_logic.cpp`
-- **checkBool()** (58 connections) — `tests/selftest_logic.cpp`
-- **checkStr()** (27 connections) — `tests/selftest_logic.cpp`
-- **Disquette (FDC WD1772 + DMA)** (23 connections) — `docs/IMPLEMENTED.md`
-- **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
-- **checkInt()** (22 connections) — `tests/selftest_logic.cpp`
-- **testFalcon040Profile()** (21 connections) — `tests/selftest_logic.cpp`
-- **Audio** (21 connections) — `docs/IMPLEMENTED.md`
-- **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
-- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
-- **testMidiZones()** (17 connections) — `tests/selftest_logic.cpp`
-- **testDataCycle030()** (15 connections) — `tests/selftest_logic.cpp`
-- **testYmDacContinuity()** (13 connections) — `tests/selftest_logic.cpp`
-- **testMidiInJitter()** (12 connections) — `tests/selftest_logic.cpp`
-- **testMidiHomonymes()** (11 connections) — `tests/selftest_logic.cpp`
-- **testYmEnvelopeRestartEdge()** (11 connections) — `tests/selftest_logic.cpp`
-- **testYmEventDomain()** (11 connections) — `tests/selftest_logic.cpp`
-- **testDebuggerSymbols()** (10 connections) — `tests/selftest_logic.cpp`
-- **testYmFixedVolume()** (9 connections) — `tests/selftest_logic.cpp`
-- **.setCycleClock()** (8 connections) — `src/core/YM2149.hpp`
-- **.setPortBDac()** (8 connections) — `src/core/YM2149.hpp`
-- **testRtcSecond()** (8 connections) — `tests/selftest_logic.cpp`
-- **testYmEnvelopeShapes()** (8 connections) — `tests/selftest_logic.cpp`
-- **.tryPop()** (7 connections) — `src/audio/MidiInHost.hpp`
-- *... and 60 more nodes in this community*
+- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
+- **D56** (28 connections) — `tools/run_falcon_dsp.py`
+- **main()** (20 connections) — `tools/run_falcon_dsp.py`
+- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
+- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
+- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
+- **.jmp()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.alu()** (10 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
+- **.to_htx()** (9 connections) — `tools/run_falcon_dsp.py`
+- **.from_hrx()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.movei()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.do()** (6 connections) — `tools/run_falcon_dsp.py`
+- **check_load()** (5 connections) — `tools/run_falcon_dsp.py`
+- **check_streams()** (4 connections) — `tools/run_falcon_dsp.py`
+- **.here()** (4 connections) — `tools/run_falcon_dsp.py`
+- **.movep_to()** (4 connections) — `tools/run_falcon_dsp.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 592](Community_592.md) (57 shared connections)
-- [Community 605](Community_605.md) (52 shared connections)
-- [Community 20](Community_20.md) (44 shared connections)
-- [Community 757](Community_757.md) (27 shared connections)
-- [Community 36](Community_36.md) (24 shared connections)
-- [Community 405](Community_405.md) (23 shared connections)
-- [Community 800](Community_800.md) (22 shared connections)
-- [Community 151](Community_151.md) (18 shared connections)
-- [Community 663](Community_663.md) (13 shared connections)
-- [Community 100](Community_100.md) (11 shared connections)
-- [Community 664](Community_664.md) (10 shared connections)
-- [Community 13](Community_13.md) (10 shared connections)
+- [Community 127](Community_127.md) (15 shared connections)
+- [Community 102](Community_102.md) (11 shared connections)
+- [Community 543](Community_543.md) (6 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 733](Community_733.md) (3 shared connections)
+- [Community 809](Community_809.md) (2 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
-- `src/audio/MidiInHost.hpp`
-- `src/core/YM2149.hpp`
-- `tests/blitter_share_gap_logic.cpp`
-- `tests/ikbd_clock_rate_logic.cpp`
-- `tests/ikbd_cpu_serial_logic.cpp`
-- `tests/ikbd_held_logic.cpp`
-- `tests/libretro_frontier_logic.cpp`
-- `tests/machine_mfp_tx_logic.cpp`
-- `tests/machine_midi_logic.cpp`
-- `tests/mfp_mode_change_logic.cpp`
-- `tests/mfp_pulse_logic.cpp`
-- `tests/natfeats_logic.cpp`
-- `tests/selftest_logic.cpp`
-- `tests/shifter_pixels_logic.cpp`
-- `tests/tt_audio_level_logic.cpp`
-- `tests/tt_fpu_model_logic.cpp`
-- `tests/tt_ring_indicator_logic.cpp`
-- `tests/ym_movem_wait_logic.cpp`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 387 (48%)
-- INFERRED: 422 (52%)
+- EXTRACTED: 97 (53%)
+- INFERRED: 86 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

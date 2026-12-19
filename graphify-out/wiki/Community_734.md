@@ -1,34 +1,26 @@
 # Community 734
 
-> 8 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **drawTosInstall()** (6 connections) — `src/gui/TosInstall.cpp`
-- **installDroppedTos()** (5 connections) — `src/gui/TosInstall.cpp`
-- **userRomsDir()** (5 connections) — `src/gui/TosInstall.cpp`
-- **userRomsDirPath()** (5 connections) — `src/gui/TosInstall.cpp`
-- **string** (4 connections)
-- **App** (4 connections)
-- **modelLabel()** (3 connections) — `src/gui/TosInstall.cpp`
-- **ConfigUi** (1 connections)
+- **MenuKey** (4 connections) — `src/android/AndroidMenu.hpp`
+- **click** (1 connections) — `src/android/AndroidMenu.hpp`
+- **label** (1 connections) — `src/android/AndroidMenu.hpp`
+- **scancode** (1 connections) — `src/android/AndroidMenu.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/TosInstall.cpp`
+- `src/android/AndroidMenu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (82%)
-- INFERRED: 4 (18%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

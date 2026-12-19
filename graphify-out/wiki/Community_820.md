@@ -4,19 +4,19 @@
 
 ## Key Concepts
 
-- **Slice** (5 connections) — `tests/blitter_share_gap_logic.cpp`
-- **accesses** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- **last** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- **start** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
+- **file** (1 connections) — `src/android/AndroidRoms.hpp`
+- **label** (1 connections) — `src/android/AndroidRoms.hpp`
+- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 663](Community_663.md) (1 shared connections)
+- [Community 579](Community_579.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_share_gap_logic.cpp`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 

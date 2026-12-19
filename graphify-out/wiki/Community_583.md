@@ -1,31 +1,32 @@
 # Community 583
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portA** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portB** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **printed** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **psg** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **Bytes** (8 connections) — `tests/debugger_tools_logic.cpp`
+- **.u8()** (3 connections) — `tests/debugger_tools_logic.cpp`
+- **.u16()** (3 connections) — `tests/debugger_tools_logic.cpp`
+- **makeElf()** (3 connections) — `tests/debugger_tools_logic.cpp`
+- **.u32()** (2 connections) — `tests/debugger_tools_logic.cpp`
+- **.str()** (2 connections) — `tests/debugger_tools_logic.cpp`
+- **.put32()** (2 connections) — `tests/debugger_tools_logic.cpp`
+- **vector** (2 connections)
+- **size_t** (1 connections)
+- **v** (1 connections) — `tests/debugger_tools_logic.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/psg_odd_write_logic.cpp`
+- `tests/debugger_tools_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

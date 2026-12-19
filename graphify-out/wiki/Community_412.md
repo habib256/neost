@@ -1,64 +1,48 @@
 # Community 412
 
-> 35 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **DEV.md — Guide développeur NeoST** (18 connections) — `DEV.md`
-- **Scu** (17 connections) — `src/io/Scu.hpp`
-- **Architecture** (8 connections) — `DEV.md`
-- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
-- **Framing** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
-- **Disque dur GEMDOS (`GemdosHd`)** (5 connections) — `DEV.md`
-- **Débogueur du bureau : démarrer sur une scène, dispositions** (5 connections) — `DEV.md`
-- **.wrScu()** (4 connections) — `src/core/Bus.hpp`
-- **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.rdScu()** (3 connections) — `src/core/Bus.hpp`
-- **.read8()** (3 connections) — `src/io/Scu.hpp`
-- **.read8()** (2 connections) — `src/core/MmuGlue.hpp`
-- **.write8()** (2 connections) — `src/core/MmuGlue.hpp`
-- **.write8()** (2 connections) — `src/io/Scu.hpp`
-- **memConfig_** (1 connections) — `src/core/MmuGlue.hpp`
-- **gpr1** (1 connections) — `src/io/Scu.hpp`
-- **gpr2** (1 connections) — `src/io/Scu.hpp`
-- **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
-- **sysIntMask** (1 connections) — `src/io/Scu.hpp`
-- **sysIntState** (1 connections) — `src/io/Scu.hpp`
-- **vmeInterrupter** (1 connections) — `src/io/Scu.hpp`
-- **vmeIntMask** (1 connections) — `src/io/Scu.hpp`
-- **vmeIntState** (1 connections) — `src/io/Scu.hpp`
-- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 10 more nodes in this community*
+- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
+- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
+- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **sz** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (10 shared connections)
-- [Community 800](Community_800.md) (2 shared connections)
-- [Community 273](Community_273.md) (2 shared connections)
-- [Community 103](Community_103.md) (2 shared connections)
-- [Community 247](Community_247.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 694](Community_694.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 518](Community_518.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 169](Community_169.md) (7 shared connections)
+- [Community 411](Community_411.md) (6 shared connections)
+- [Community 112](Community_112.md) (6 shared connections)
+- [Community 63](Community_63.md) (5 shared connections)
+- [Community 202](Community_202.md) (4 shared connections)
+- [Community 109](Community_109.md) (3 shared connections)
+- [Community 8](Community_8.md) (3 shared connections)
+- [Community 215](Community_215.md) (2 shared connections)
+- [Community 2](Community_2.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/core/Bus.hpp`
-- `src/core/MmuGlue.hpp`
-- `src/io/GemdosHd.hpp`
-- `src/io/Scu.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `extern/moira/Moira/FPU/FPU.cpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/Moira/StrWriter.h`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (66%)
-- INFERRED: 27 (34%)
+- EXTRACTED: 51 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

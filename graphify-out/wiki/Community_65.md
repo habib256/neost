@@ -1,62 +1,70 @@
 # Community 65
 
-> 72 nodes
+> 137 nodes
 
 ## Key Concepts
 
-- **run_falcon_demos.py** (35 connections) — `tools/run_falcon_demos.py`
-- **demo_corpus.py** (22 connections) — `tools/demo_corpus.py`
-- **workstation_media.py** (12 connections) — `tools/workstation_media.py`
-- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
-- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
-- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
-- **extract()** (8 connections) — `tools/demo_corpus.py`
-- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
-- **fetch()** (7 connections) — `tools/demo_corpus.py`
-- **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
-- **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
-- **fetch_corpus()** (7 connections) — `tools/run_falcon_demos.py`
-- **run()** (7 connections) — `tools/run_falcon_demos.py`
-- **run_title()** (7 connections) — `tools/run_falcon_demos.py`
-- **acquire_one()** (6 connections) — `tools/workstation_media.py`
-- **acquire()** (6 connections) — `tools/workstation_media.py`
-- **download()** (6 connections) — `tools/workstation_media.py`
-- **validate()** (6 connections) — `tools/workstation_media.py`
-- **urllib_request** (6 connections)
-- **download()** (5 connections) — `tools/demo_corpus.py`
-- **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
-- **frame_hash()** (5 connections) — `tools/run_falcon_demos.py`
-- **main()** (5 connections) — `tools/run_falcon_demos.py`
-- **Archive** (4 connections) — `tools/workstation_media.py`
-- **fat12_root_files()** (4 connections) — `tools/demo_corpus.py`
-- *... and 47 more nodes in this community*
+- **GmSynth** (50 connections) — `src/audio/GmSynth.hpp`
+- **Mt32Synth** (46 connections) — `src/audio/Mt32Synth.hpp`
+- **App::midiOutApply()** (21 connections) — `src/gui/App.cpp`
+- **Mt32Synth.cpp** (21 connections) — `src/audio/Mt32Synth.cpp`
+- **syncConfigUi()** (19 connections) — `src/gui/AppLoop.cpp`
+- **GmSynth.cpp** (19 connections) — `src/audio/GmSynth.cpp`
+- **Parser** (13 connections) — `src/audio/MidiMessageParser.hpp`
+- **testGmSynth()** (13 connections) — `tests/selftest_logic.cpp`
+- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
+- **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
+- **.open()** (7 connections) — `src/audio/GmSynth.hpp`
+- **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
+- **.byteAt()** (6 connections) — `src/audio/GmSynth.hpp`
+- **.isOpen()** (6 connections) — `src/audio/GmSynth.hpp`
+- **Held** (5 connections) — `src/audio/GmSynth.hpp`
+- **Event** (5 connections) — `src/audio/Mt32Synth.hpp`
+- **.apply()** (5 connections) — `src/audio/GmSynth.hpp`
+- **.render()** (5 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth::available()** (5 connections) — `src/audio/GmSynth.cpp`
+- **.lastError()** (5 connections) — `src/audio/GmSynth.hpp`
+- **MidiOutHost::synthAvailable()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **.isOpen()** (5 connections) — `src/audio/Mt32Synth.hpp`
+- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
+- **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
+- **Event** (4 connections) — `src/audio/GmSynth.hpp`
+- *... and 112 more nodes in this community*
 
 ## Relationships
 
-- [Community 233](Community_233.md) (29 shared connections)
-- [Community 646](Community_646.md) (10 shared connections)
-- [Community 666](Community_666.md) (9 shared connections)
-- [Community 3](Community_3.md) (6 shared connections)
-- [Community 565](Community_565.md) (5 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 254](Community_254.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 268](Community_268.md) (1 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
+- [Community 541](Community_541.md) (13 shared connections)
+- [Community 94](Community_94.md) (8 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 40](Community_40.md) (6 shared connections)
+- [Community 44](Community_44.md) (5 shared connections)
+- [Community 763](Community_763.md) (4 shared connections)
+- [Community 220](Community_220.md) (4 shared connections)
+- [Community 605](Community_605.md) (4 shared connections)
+- [Community 69](Community_69.md) (3 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
+- [Community 392](Community_392.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/demo_corpus.py`
-- `tools/run_falcon_demos.py`
-- `tools/run_libretro.py`
-- `tools/workstation_media.py`
+- `src/audio/GmSynth.cpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `src/audio/MidiOutHost.cpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/audio/Mt32Synth.cpp`
+- `src/audio/Mt32Synth.hpp`
+- `src/gui/App.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/net/HayesModem.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 178 (96%)
-- INFERRED: 7 (4%)
+- EXTRACTED: 207 (74%)
+- INFERRED: 71 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,47 +1,37 @@
 # Community 691
 
-> 10 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
-- **.rdStePads()** (7 connections) — `src/core/Bus.hpp`
-- **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
-- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
-- **Socle matériel (2026-12-04)** (3 connections) — `docs/FALCON_BRINGUP.md`
-- **2026-12-10 — Bus errors du TT et du Falcon rejoués, sources de grade A recensées** (2 connections) — `CHANGELOG.md`
-- **Sources et usages dans NeoST** (2 connections) — `docs/HARDWARE_SOURCES.md`
-- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Blitter** (1 connections) — `docs/MAME_DIVERGENCES.md`
-- **Écarts qu'une source de rang supérieur tranche** (1 connections) — `docs/MAME_DIVERGENCES.md`
+- **fdc_track_id_location_logic.cpp** (15 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **testFdcTrackIdLocation()** (6 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **trackImage()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.equal()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 206](Community_206.md) (4 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 225](Community_225.md) (1 shared connections)
-- [Community 480](Community_480.md) (1 shared connections)
-- [Community 273](Community_273.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 795](Community_795.md) (5 shared connections)
+- [Community 800](Community_800.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 604](Community_604.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/FALCON_BRINGUP.md`
-- `docs/HARDWARE_SOURCES.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (55%)
-- INFERRED: 13 (45%)
+- EXTRACTED: 22 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -29,10 +29,10 @@
 
 ## Relationships
 
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 663](Community_663.md) (1 shared connections)
+- [Community 604](Community_604.md) (4 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 800](Community_800.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files

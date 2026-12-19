@@ -1,41 +1,41 @@
 # Community 509
 
-> 15 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.monitorDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.rxDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.warm()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
+- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.setAutoStart()** (4 connections) — `src/io/GemdosHd.hpp`
+- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
+- **time_t** (3 connections)
+- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
+- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
 
 ## Relationships
 
-- [Community 605](Community_605.md) (5 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
+- [Community 17](Community_17.md) (7 shared connections)
+- [Community 118](Community_118.md) (4 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 435](Community_435.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_monitor_logic.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (74%)
-- INFERRED: 6 (26%)
+- EXTRACTED: 17 (61%)
+- INFERRED: 11 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

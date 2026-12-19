@@ -1,53 +1,60 @@
 # Community 244
 
-> 32 nodes
+> 57 nodes
 
 ## Key Concepts
 
-- **FetchCases** (16 connections) — `tools/check_fetch_disk.py`
-- **fetch_disk.py** (16 connections) — `tools/fetch_disk.py`
-- **.fetch()** (10 connections) — `tools/check_fetch_disk.py`
-- **download()** (9 connections) — `tools/fetch_disk.py`
-- **main()** (6 connections) — `tools/fetch_disk.py`
-- **zip_of()** (5 connections) — `tools/check_fetch_disk.py`
-- **candidate_links()** (5 connections) — `tools/fetch_disk.py`
-- **find_download_links()** (5 connections) — `tools/fetch_disk.py`
-- **is_direct_link()** (4 connections) — `tools/fetch_disk.py`
-- **.test_existing_image_is_never_overwritten()** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_member_paths_stay_in_the_destination()** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_namesakes_in_one_archive_are_both_kept()** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_oversized_member_is_not_extracted()** (3 connections) — `tools/check_fetch_disk.py`
-- **image_name()** (3 connections) — `tools/fetch_disk.py`
-- **is_http()** (3 connections) — `tools/fetch_disk.py`
-- **write_new()** (3 connections) — `tools/fetch_disk.py`
-- **.test_content_disposition_names_the_image()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_direct_image_does_not_overwrite()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_direct_link_with_query_is_direct()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_error_page_is_not_saved_as_a_disk()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_local_file_urls_are_refused()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_oversized_download_is_refused()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_page_links_keep_http_only()** (2 connections) — `tools/check_fetch_disk.py`
-- **urllib_parse** (2 connections)
-- **.setUp()** (1 connections) — `tools/check_fetch_disk.py`
-- *... and 7 more nodes in this community*
+- **run_falcon_demos.py** (35 connections) — `tools/run_falcon_demos.py`
+- **demo_corpus.py** (22 connections) — `tools/demo_corpus.py`
+- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
+- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
+- **extract()** (8 connections) — `tools/demo_corpus.py`
+- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
+- **fetch()** (7 connections) — `tools/demo_corpus.py`
+- **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
+- **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
+- **fetch_corpus()** (7 connections) — `tools/run_falcon_demos.py`
+- **run()** (7 connections) — `tools/run_falcon_demos.py`
+- **run_title()** (7 connections) — `tools/run_falcon_demos.py`
+- **urllib_request** (6 connections)
+- **download()** (5 connections) — `tools/demo_corpus.py`
+- **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
+- **frame_hash()** (5 connections) — `tools/run_falcon_demos.py`
+- **main()** (5 connections) — `tools/run_falcon_demos.py`
+- **fat12_root_files()** (4 connections) — `tools/demo_corpus.py`
+- **msa_to_st()** (4 connections) — `tools/demo_corpus.py`
+- **resolve()** (4 connections) — `tools/demo_corpus.py`
+- **unreadable()** (4 connections) — `tools/demo_corpus.py`
+- **dominant_share()** (4 connections) — `tools/run_falcon_demos.py`
+- **fread_all_program()** (4 connections) — `tools/run_falcon_demos.py`
+- **launcher_program()** (4 connections) — `tools/run_falcon_demos.py`
+- **digest()** (3 connections) — `tools/demo_corpus.py`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (8 shared connections)
-- [Community 233](Community_233.md) (3 shared connections)
-- [Community 666](Community_666.md) (2 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
+- [Community 733](Community_733.md) (13 shared connections)
+- [Community 195](Community_195.md) (7 shared connections)
+- [Community 3](Community_3.md) (7 shared connections)
+- [Community 86](Community_86.md) (6 shared connections)
+- [Community 207](Community_207.md) (5 shared connections)
+- [Community 565](Community_565.md) (5 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
+- [Community 38](Community_38.md) (3 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/check_fetch_disk.py`
-- `tools/fetch_disk.py`
+- `tools/demo_corpus.py`
+- `tools/run_falcon_demos.py`
 
 ## Audit Trail
 
-- EXTRACTED: 68 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 143 (96%)
+- INFERRED: 6 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,49 +1,63 @@
 # Community 401
 
-> 19 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **PerfWindow** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **floppyBadges()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **array** (7 connections)
-- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **protectDrive()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **driveAWiring()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **resyncKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **Fdc** (3 connections)
-- **.add()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **count** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **.mean()** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **.peak()** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **next** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **samples** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **total** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **dc** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **highHz** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **low** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **lowHz** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Cas tranchés — diagnostics de terrain** (35 connections) — `docs/CASE_STUDIES.md`
+- **.runFrame()** (9 connections) — `src/core/Machine.hpp`
+- **Démos Falcon et TT (2026-12-04)** (6 connections) — `docs/CASE_STUDIES.md`
+- **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
+- **Random** (5 connections) — `src/util/Spectrum512.cpp`
+- **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (4 connections) — `docs/CASE_STUDIES.md`
+- **3.1 Ordonnanceur — du balayage linéaire au minimum tenu à jour** (4 connections) — `docs/PERFORMANCE.md`
+- **Pirates : l'écart d'intro est un tirage au hasard (2026-11-04)** (2 connections) — `CHANGELOG.md`
+- **Cubase Lite « figé » au chargement d'un morceau : le câble MIDI de bouclage (2026-08-21)** (2 connections) — `docs/CASE_STUDIES.md`
+- **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
+- **Switchblade : une VBL du TOS acquitte le READ TRACK du chargeur (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
+- **Vroom sous TOS 2.06 : la VBL désélectionne le lecteur pendant le chargement (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
+- **.next()** (1 connections) — `src/util/Spectrum512.cpp`
+- **state** (1 connections) — `src/util/Spectrum512.cpp`
+- **Autre échec : une interruption audio relance le timer arrêté** (1 connections) — `docs/CASE_STUDIES.md`
+- **Beams sur le web — flashes blancs entre les scènes (2026-12-10)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Conseils de compatibilité affichés dans Floppies** (1 connections) — `docs/CASE_STUDIES.md`
+- **Contre-épreuve des phases audio** (1 connections) — `docs/CASE_STUDIES.md`
+- **Croisement des deux images et des deux TOS (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Cubase Lite sur le web avec EmuTOS** (1 connections) — `docs/CASE_STUDIES.md`
+- **Elite sous TOS 2.06 : intro qualifiée et course rejouée (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Ika : affichage du bus CPU** (1 connections) — `docs/CASE_STUDIES.md`
+- **Infinite Live : comparaison temporelle du scroll** (1 connections) — `docs/CASE_STUDIES.md`
+- **Le réflexe qui tranche le plus de cas : la RAM (puis la ROM)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Lemmings : aligner le menu sur son entrée effective (2026-11-04)** (1 connections) — `docs/CASE_STUDIES.md`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 846](Community_846.md) (8 shared connections)
-- [Community 207](Community_207.md) (5 shared connections)
-- [Community 284](Community_284.md) (4 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
-- [Community 287](Community_287.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
-- [Community 299](Community_299.md) (1 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 605](Community_605.md) (2 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 254](Community_254.md) (1 shared connections)
+- [Community 694](Community_694.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `CHANGELOG.md`
+- `docs/CASE_STUDIES.md`
+- `docs/PERFORMANCE.md`
+- `src/core/Machine.hpp`
+- `src/util/Spectrum512.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (88%)
-- INFERRED: 5 (12%)
+- EXTRACTED: 37 (56%)
+- INFERRED: 29 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

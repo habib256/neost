@@ -1,65 +1,61 @@
 # Community 54
 
-> 41 nodes
+> 66 nodes
 
 ## Key Concepts
 
-- **crossbar_logic.cpp** (42 connections) — `tests/crossbar_logic.cpp`
-- **testCrossbar()** (22 connections) — `tests/crossbar_logic.cpp`
-- **.poke()** (21 connections) — `src/io/Dsp56001.hpp`
-- **check()** (20 connections) — `tests/crossbar_logic.cpp`
-- **2026-12-04 — TT030 et Falcon030 : restes des lots** (18 connections) — `CHANGELOG.md`
-- **.skipBootstrap()** (15 connections) — `src/io/Dsp56001.hpp`
-- **testSsiStereoOrder()** (13 connections) — `tests/crossbar_logic.cpp`
-- **testDspHandshakeFirstWord()** (12 connections) — `tests/crossbar_logic.cpp`
-- **testSsiTightSlot()** (12 connections) — `tests/crossbar_logic.cpp`
-- **testDspHandshakeHeld()** (11 connections) — `tests/crossbar_logic.cpp`
-- **testAdcPsgRecord()** (10 connections) — `tests/crossbar_logic.cpp`
-- **testDspHandshakeLazy()** (10 connections) — `tests/crossbar_logic.cpp`
-- **testSsiEightSlots()** (10 connections) — `tests/crossbar_logic.cpp`
-- **jmp()** (9 connections) — `tests/crossbar_logic.cpp`
-- **movepImm()** (9 connections) — `tests/crossbar_logic.cpp`
-- **testDspLink()** (9 connections) — `tests/crossbar_logic.cpp`
-- **testSsiDisabledSlot()** (9 connections) — `tests/crossbar_logic.cpp`
-- **DSP56001 dans la machine** (9 connections) — `docs/FALCON_BRINGUP.md`
-- **loadCopyProgram()** (8 connections) — `tests/crossbar_logic.cpp`
-- **movepReg()** (8 connections) — `tests/crossbar_logic.cpp`
-- **testRates()** (8 connections) — `tests/crossbar_logic.cpp`
-- **testSerialize()** (7 connections) — `tests/crossbar_logic.cpp`
-- **checkNear()** (5 connections) — `tests/crossbar_logic.cpp`
-- **jclrPp()** (5 connections) — `tests/crossbar_logic.cpp`
-- **Fresh** (4 connections) — `tests/dsp56001_logic.cpp`
-- *... and 16 more nodes in this community*
+- **Core** (55 connections) — `tools/libretro_frontend.py`
+- **.load()** (22 connections) — `tools/libretro_frontend.py`
+- **.run()** (22 connections) — `tools/libretro_frontend.py`
+- **sandbox()** (22 connections) — `tools/run_libretro.py`
+- **case_ikbd_real_keyboard()** (17 connections) — `tools/run_libretro.py`
+- **case_gemdos_second_instance()** (14 connections) — `tools/run_libretro.py`
+- **joy_core()** (14 connections) — `tools/run_libretro.py`
+- **.close()** (13 connections) — `tools/libretro_frontend.py`
+- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
+- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
+- **.load_state()** (12 connections) — `tools/libretro_frontend.py`
+- **.save_state()** (12 connections) — `tools/libretro_frontend.py`
+- **case_autostart_state_new_instance()** (12 connections) — `tools/run_libretro.py`
+- **case_gemdos_manual_load_keeps()** (12 connections) — `tools/run_libretro.py`
+- **case_ikbd_real_joystick()** (12 connections) — `tools/run_libretro.py`
+- **case_second_instance_media()** (12 connections) — `tools/run_libretro.py`
+- **append_prg()** (10 connections) — `tools/run_libretro.py`
+- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
+- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
+- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
+- **case_gemdos_state_other_player()** (9 connections) — `tools/run_libretro.py`
+- **case_state_other_tos()** (9 connections) — `tools/run_libretro.py`
+- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
+- **sysvars()** (7 connections) — `tools/run_libretro.py`
+- **put_ikbd_rom()** (7 connections) — `tools/run_libretro.py`
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (36 shared connections)
-- [Community 800](Community_800.md) (5 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 241](Community_241.md) (3 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 179](Community_179.md) (3 shared connections)
-- [Community 665](Community_665.md) (2 shared connections)
-- [Community 545](Community_545.md) (2 shared connections)
-- [Community 172](Community_172.md) (2 shared connections)
-- [Community 174](Community_174.md) (2 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
+- [Community 646](Community_646.md) (32 shared connections)
+- [Community 86](Community_86.md) (17 shared connections)
+- [Community 125](Community_125.md) (11 shared connections)
+- [Community 207](Community_207.md) (8 shared connections)
+- [Community 252](Community_252.md) (6 shared connections)
+- [Community 113](Community_113.md) (6 shared connections)
+- [Community 862](Community_862.md) (6 shared connections)
+- [Community 47](Community_47.md) (6 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
+- [Community 143](Community_143.md) (4 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 819](Community_819.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/FALCON_BRINGUP.md`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.hpp`
-- `src/io/Dsp56001.hpp`
-- `tests/crossbar_logic.cpp`
-- `tests/dsp56001_logic.cpp`
+- `tools/libretro_frontend.py`
+- `tools/libretro_fuzz.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 132 (60%)
-- INFERRED: 89 (40%)
+- EXTRACTED: 187 (69%)
+- INFERRED: 83 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

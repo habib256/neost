@@ -1,32 +1,40 @@
 # Community 683
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **utcOffset()** (8 connections) — `src/core/NfHostFs.cpp`
-- **.dateTime()** (7 connections) — `src/core/NfHostFs.cpp`
-- **hostLocalTime()** (7 connections) — `src/core/NfHostFs.cpp`
-- **hostUtcOffset()** (6 connections) — `src/core/NfHostFs.cpp`
-- **packDosTime()** (5 connections) — `src/core/NfHostFs.cpp`
-- **time_t** (5 connections)
-- **time_t** (5 connections)
-- **tm** (2 connections)
-- **tm** (2 connections)
+- **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
+- **AndroidMenu::refreshDrives()** (5 connections) — `src/android/AndroidMenu.cpp`
+- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **main()** (3 connections) — `tests/android_menu_preview.cpp`
+- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
+- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
+- **string** (1 connections)
+- **ImVec2** (1 connections)
+- **ImVec4** (1 connections)
 
 ## Relationships
 
-- [Community 497](Community_497.md) (8 shared connections)
-- [Community 140](Community_140.md) (1 shared connections)
+- [Community 604](Community_604.md) (5 shared connections)
+- [Community 92](Community_92.md) (4 shared connections)
+- [Community 290](Community_290.md) (3 shared connections)
+- [Community 579](Community_579.md) (2 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.cpp`
+- `src/android/AndroidMenu.cpp`
+- `src/android/AndroidMenu.hpp`
+- `tests/android_menu_preview.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 19 (73%)
+- INFERRED: 7 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

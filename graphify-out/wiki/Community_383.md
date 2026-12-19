@@ -1,9 +1,10 @@
 # Community 383
 
-> 18 nodes
+> 20 nodes
 
 ## Key Concepts
 
+- **busLevel()** (17 connections) — `tests/fastram_fastpath_logic.cpp`
 - **fastram_fastpath_logic.cpp** (17 connections) — `tests/fastram_fastpath_logic.cpp`
 - **Trace** (10 connections) — `tests/fastram_fastpath_logic.cpp`
 - **runCpu()** (8 connections) — `tests/fastram_fastpath_logic.cpp`
@@ -17,6 +18,7 @@
 - **romFrom()** (3 connections) — `tests/fastram_fastpath_logic.cpp`
 - **sameArch()** (3 connections) — `tests/fastram_fastpath_logic.cpp`
 - **pair** (1 connections)
+- **Machine** (1 connections)
 - **arch** (1 connections) — `tests/fastram_fastpath_logic.cpp`
 - **db** (1 connections) — `tests/fastram_fastpath_logic.cpp`
 - **dt** (1 connections) — `tests/fastram_fastpath_logic.cpp`
@@ -25,13 +27,16 @@
 
 ## Relationships
 
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 616](Community_616.md) (2 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 800](Community_800.md) (2 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
+- [Community 423](Community_423.md) (6 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 795](Community_795.md) (3 shared connections)
+- [Community 510](Community_510.md) (2 shared connections)
+- [Community 663](Community_663.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
+- [Community 604](Community_604.md) (1 shared connections)
 
 ## Source Files
 
@@ -39,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 46 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 47 (80%)
+- INFERRED: 12 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,33 +1,32 @@
 # Community 726
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (10 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **.run()** (3 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **scheduler** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
+- **w()** (4 connections) — `tools/make_respulse_test.py`
+- **dbra()** (3 connections) — `tools/make_respulse_test.py`
+- **lea_pc()** (3 connections) — `tools/make_respulse_test.py`
+- **bra_s()** (2 connections) — `tools/make_respulse_test.py`
+- **l()** (2 connections) — `tools/make_respulse_test.py`
+- **label()** (2 connections) — `tools/make_respulse_test.py`
+- **wsum()** (2 connections) — `tools/make_respulse_test.py`
 
 ## Relationships
 
-- [Community 605](Community_605.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 102](Community_102.md) (4 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_irq_timing_logic.cpp`
+- `tools/make_respulse_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (83%)
-- INFERRED: 2 (17%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

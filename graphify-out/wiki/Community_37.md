@@ -1,59 +1,73 @@
 # Community 37
 
-> 58 nodes
+> 100 nodes
 
 ## Key Concepts
 
-- **GmSynth** (50 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth.cpp** (19 connections) — `src/audio/GmSynth.cpp`
-- **testGmSynth()** (13 connections) — `tests/selftest_logic.cpp`
-- **.open()** (7 connections) — `src/audio/GmSynth.hpp`
-- **.byteAt()** (6 connections) — `src/audio/GmSynth.hpp`
-- **Held** (5 connections) — `src/audio/GmSynth.hpp`
-- **.apply()** (5 connections) — `src/audio/GmSynth.hpp`
-- **.render()** (5 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth::available()** (5 connections) — `src/audio/GmSynth.cpp`
-- **.lastError()** (5 connections) — `src/audio/GmSynth.hpp`
-- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
-- **Event** (4 connections) — `src/audio/GmSynth.hpp`
-- **.hold()** (4 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth::panic()** (4 connections) — `src/audio/GmSynth.cpp`
-- **.soundFont()** (4 connections) — `src/audio/GmSynth.hpp`
-- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::replayHeld()** (3 connections) — `src/audio/GmSynth.cpp`
-- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
-- **string** (3 connections)
-- **.replayHeld()** (2 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
-- **.heldControl()** (2 connections) — `src/audio/GmSynth.hpp`
-- **.heldProgram()** (2 connections) — `src/audio/GmSynth.hpp`
-- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
-- *... and 33 more nodes in this community*
+- **Bus.cpp** (140 connections) — `src/core/Bus.cpp`
+- **.mmuTranslate()** (28 connections) — `src/core/Bus.hpp`
+- **.dmaWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
+- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
+- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
+- **.ioAccessWidth()** (10 connections) — `src/core/Bus.hpp`
+- **DmaSound::fifoRefill()** (10 connections) — `src/core/DmaSound.cpp`
+- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
+- **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
+- **.ramCycleMask()** (9 connections) — `src/core/Bus.hpp`
+- **.ramCycleRead16()** (9 connections) — `src/core/Bus.hpp`
+- **Fdc::onFalconScsiEvent()** (9 connections) — `src/io/Fdc.cpp`
+- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Types de machine & mémoire** (9 connections) — `docs/IMPLEMENTED.md`
+- **.aciaOddByteIsChipCycle()** (8 connections) — `src/core/Bus.hpp`
+- **.heatNoteRamCycle()** (8 connections) — `src/core/Bus.hpp`
+- **ramBanks()** (8 connections) — `src/core/Bus.cpp`
+- **2. Plan mémoire figé** (8 connections) — `docs/HYPOTHESES_ST.md`
+- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- *... and 75 more nodes in this community*
 
 ## Relationships
 
-- [Community 42](Community_42.md) (11 shared connections)
-- [Community 541](Community_541.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 128](Community_128.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 447](Community_447.md) (2 shared connections)
-- [Community 392](Community_392.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 663](Community_663.md) (1 shared connections)
+- [Community 14](Community_14.md) (62 shared connections)
+- [Community 423](Community_423.md) (50 shared connections)
+- [Community 795](Community_795.md) (19 shared connections)
+- [Community 27](Community_27.md) (18 shared connections)
+- [Community 40](Community_40.md) (13 shared connections)
+- [Community 117](Community_117.md) (11 shared connections)
+- [Community 12](Community_12.md) (10 shared connections)
+- [Community 13](Community_13.md) (10 shared connections)
+- [Community 605](Community_605.md) (9 shared connections)
+- [Community 6](Community_6.md) (9 shared connections)
+- [Community 694](Community_694.md) (7 shared connections)
+- [Community 71](Community_71.md) (5 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.cpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiMessageParser.hpp`
-- `tests/selftest_logic.cpp`
+- `CHANGELOG.md`
+- `docs/FALCON_BRINGUP.md`
+- `docs/HARDWARE_SOURCES.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/PERFORMANCE.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/DmaSound.cpp`
+- `src/core/MachineType.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/MidiAcia.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 89 (77%)
-- INFERRED: 26 (23%)
+- EXTRACTED: 285 (56%)
+- INFERRED: 223 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

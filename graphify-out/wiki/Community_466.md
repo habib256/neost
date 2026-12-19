@@ -1,46 +1,53 @@
 # Community 466
 
-> 21 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.dma()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.command()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.finish()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **indexes** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **live** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **FetchCases** (16 connections) — `tools/check_fetch_disk.py`
+- **fetch_disk.py** (16 connections) — `tools/fetch_disk.py`
+- **.fetch()** (10 connections) — `tools/check_fetch_disk.py`
+- **download()** (9 connections) — `tools/fetch_disk.py`
+- **main()** (6 connections) — `tools/fetch_disk.py`
+- **zip_of()** (5 connections) — `tools/check_fetch_disk.py`
+- **candidate_links()** (5 connections) — `tools/fetch_disk.py`
+- **find_download_links()** (5 connections) — `tools/fetch_disk.py`
+- **is_direct_link()** (4 connections) — `tools/fetch_disk.py`
+- **.test_existing_image_is_never_overwritten()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_member_paths_stay_in_the_destination()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_namesakes_in_one_archive_are_both_kept()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_oversized_member_is_not_extracted()** (3 connections) — `tools/check_fetch_disk.py`
+- **image_name()** (3 connections) — `tools/fetch_disk.py`
+- **is_http()** (3 connections) — `tools/fetch_disk.py`
+- **write_new()** (3 connections) — `tools/fetch_disk.py`
+- **.test_content_disposition_names_the_image()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_direct_image_does_not_overwrite()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_direct_link_with_query_is_direct()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_error_page_is_not_saved_as_a_disk()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_local_file_urls_are_refused()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_oversized_download_is_refused()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_page_links_keep_http_only()** (2 connections) — `tools/check_fetch_disk.py`
+- **urllib_parse** (2 connections)
+- **.setUp()** (1 connections) — `tools/check_fetch_disk.py`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 206](Community_206.md) (4 shared connections)
-- [Community 605](Community_605.md) (3 shared connections)
-- [Community 714](Community_714.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 3](Community_3.md) (8 shared connections)
+- [Community 38](Community_38.md) (3 shared connections)
+- [Community 195](Community_195.md) (2 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_written_marks_logic.cpp`
+- `tools/check_fetch_disk.py`
+- `tools/fetch_disk.py`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (84%)
-- INFERRED: 6 (16%)
+- EXTRACTED: 68 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

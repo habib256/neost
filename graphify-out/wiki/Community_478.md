@@ -1,33 +1,37 @@
 # Community 478
 
-> 10 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Stage** (10 connections) — `src/WorkstationBoot.hpp`
-- **stepLabel()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **.label()** (2 connections) — `src/WorkstationBoot.hpp`
-- **Desktop** (1 connections) — `src/WorkstationBoot.hpp`
-- **EmuTos** (1 connections) — `src/WorkstationBoot.hpp`
-- **FreeMint** (1 connections) — `src/WorkstationBoot.hpp`
-- **GaveUp** (1 connections) — `src/WorkstationBoot.hpp`
-- **Off** (1 connections) — `src/WorkstationBoot.hpp`
-- **Ready** (1 connections) — `src/WorkstationBoot.hpp`
-- **Xaaes** (1 connections) — `src/WorkstationBoot.hpp`
+- **LineRow** (8 connections) — `src/core/ElfDebug.hpp`
+- **Info** (8 connections) — `src/core/ElfDebug.hpp`
+- **Symbol** (5 connections) — `src/core/ElfDebug.hpp`
+- **string** (2 connections)
+- **vector** (1 connections)
+- **files** (1 connections) — `src/core/ElfDebug.hpp`
+- **lines** (1 connections) — `src/core/ElfDebug.hpp`
+- **symbols** (1 connections) — `src/core/ElfDebug.hpp`
+- **addr** (1 connections) — `src/core/ElfDebug.hpp`
+- **end** (1 connections) — `src/core/ElfDebug.hpp`
+- **file** (1 connections) — `src/core/ElfDebug.hpp`
+- **line** (1 connections) — `src/core/ElfDebug.hpp`
+- **stmt** (1 connections) — `src/core/ElfDebug.hpp`
+- **addr** (1 connections) — `src/core/ElfDebug.hpp`
+- **name** (1 connections) — `src/core/ElfDebug.hpp`
 
 ## Relationships
 
-- [Community 377](Community_377.md) (3 shared connections)
-- [Community 381](Community_381.md) (1 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
 
 ## Source Files
 
-- `src/WorkstationBoot.hpp`
-- `src/gui/WorkstationSession.cpp`
+- `src/core/ElfDebug.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 19 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

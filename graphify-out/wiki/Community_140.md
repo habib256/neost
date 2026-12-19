@@ -1,54 +1,63 @@
 # Community 140
 
-> 35 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **state_** (42 connections) — `src/core/NfHostFs.hpp`
-- **.move()** (22 connections) — `src/core/NfHostFs.cpp`
-- **string** (15 connections)
-- **.openFile()** (13 connections) — `src/core/NfHostFs.cpp`
-- **Fd** (12 connections) — `src/core/NfHostFs.cpp`
-- **.findChild()** (11 connections) — `src/core/NfHostFs.cpp`
-- **.mount()** (9 connections) — `src/core/NfHostFs.hpp`
-- **.openDirectory()** (8 connections) — `src/core/NfHostFs.cpp`
-- **.parentOf()** (8 connections) — `src/core/NfHostFs.cpp`
-- **toAtari()** (8 connections) — `src/core/NfHostFs.cpp`
-- **component()** (7 connections) — `src/core/NfHostFs.cpp`
-- **.detach()** (6 connections) — `src/core/NfHostFs.cpp`
-- **subtree()** (5 connections) — `src/core/NfHostFs.cpp`
-- **string_view** (5 connections)
-- **string_view** (5 connections)
-- **.Fd()** (4 connections) — `src/core/NfHostFs.cpp`
-- **hostOpenRoot()** (4 connections) — `src/core/NfHostFs.cpp`
-- **.operator=()** (3 connections) — `src/core/NfHostFs.cpp`
-- **.~Fd()** (2 connections) — `src/core/NfHostFs.cpp`
-- **optional** (2 connections)
-- **.State()** (1 connections) — `src/core/NfHostFs.cpp`
-- **unordered_map** (1 connections)
-- **val** (1 connections) — `src/core/NfHostFs.cpp`
-- **cookies** (1 connections) — `src/core/NfHostFs.cpp`
-- **dev** (1 connections) — `src/core/NfHostFs.cpp`
-- *... and 10 more nodes in this community*
+- **.reset()** (72 connections) — `src/core/Machine.hpp`
+- **bus030_logic.cpp** (21 connections) — `tests/bus030_logic.cpp`
+- **stepTimes()** (19 connections) — `tests/bus030_logic.cpp`
+- **testBus030Cycles()** (18 connections) — `tests/bus030_logic.cpp`
+- **romWith()** (17 connections) — `tests/bus030_logic.cpp`
+- **expect()** (15 connections) — `tests/bus030_logic.cpp`
+- **testFalconDspStreamResume()** (12 connections) — `tests/bus030_logic.cpp`
+- **testFalconMoveCache()** (11 connections) — `tests/bus030_logic.cpp`
+- **testTtSubroutineStack()** (10 connections) — `tests/bus030_logic.cpp`
+- **testFalconDspWordRead()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFieaCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFullFormatCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconOperands()** (9 connections) — `tests/bus030_logic.cpp`
+- **testTtImmediateRegister()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalcon()** (8 connections) — `tests/bus030_logic.cpp`
+- **testFalconCacheCase()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTt()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTtCompareDisplacement()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTtMovepStRam()** (8 connections) — `tests/bus030_logic.cpp`
+- **testFalconDspWordWrite()** (7 connections) — `tests/bus030_logic.cpp`
+- **.setSpeakerGate()** (3 connections) — `src/core/Crossbar.hpp`
+- **2026-12-10 — MOVE du 68030 au tableau du manuel, port du DSP recalé** (3 connections) — `CHANGELOG.md`
+- **MC68030, comparaisons et appels de sous-programmes (2026-12-11)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **.applyDspReset()** (2 connections) — `src/core/Machine.hpp`
+- **vector** (2 connections)
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 497](Community_497.md) (57 shared connections)
-- [Community 256](Community_256.md) (5 shared connections)
-- [Community 62](Community_62.md) (5 shared connections)
-- [Community 537](Community_537.md) (4 shared connections)
-- [Community 504](Community_504.md) (2 shared connections)
-- [Community 683](Community_683.md) (1 shared connections)
+- [Community 10](Community_10.md) (17 shared connections)
+- [Community 40](Community_40.md) (11 shared connections)
+- [Community 605](Community_605.md) (11 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
+- [Community 26](Community_26.md) (7 shared connections)
+- [Community 593](Community_593.md) (5 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 133](Community_133.md) (3 shared connections)
+- [Community 576](Community_576.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 163](Community_163.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.cpp`
-- `src/core/NfHostFs.hpp`
+- `CHANGELOG.md`
+- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Crossbar.hpp`
+- `src/core/Machine.hpp`
+- `tests/bus030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 133 (95%)
-- INFERRED: 7 (5%)
+- EXTRACTED: 95 (46%)
+- INFERRED: 111 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---

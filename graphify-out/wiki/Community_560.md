@@ -1,35 +1,36 @@
 # Community 560
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **HeldKeys** (8 connections) — `src/gui/StKeys.hpp`
-- **DesktopKeyboard** (6 connections) — `src/gui/StKeys.hpp`
-- **.event()** (5 connections) — `src/gui/StKeys.hpp`
-- **.onScreen()** (2 connections) — `src/gui/StKeys.hpp`
-- **.physical()** (2 connections) — `src/gui/StKeys.hpp`
-- **.press()** (2 connections) — `src/gui/StKeys.hpp`
-- **.held()** (1 connections) — `src/gui/StKeys.hpp`
-- **.release()** (1 connections) — `src/gui/StKeys.hpp`
-- **array** (1 connections)
-- **KeyCount** (1 connections)
-- **held_** (1 connections) — `src/gui/StKeys.hpp`
+- **FirstResetRig** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **testSccFirstErrorReset()** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **scc_first_error_reset_logic.cpp** (6 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.FirstResetRig()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **main()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **scc** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
+- [Community 664](Community_664.md) (3 shared connections)
+- [Community 605](Community_605.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
 
 ## Source Files
 
-- `src/gui/StKeys.hpp`
+- `tests/scc_first_error_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (86%)
+- INFERRED: 4 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

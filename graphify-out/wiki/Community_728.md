@@ -1,33 +1,32 @@
 # Community 728
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Rig** (9 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **.finish()** (5 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **vector** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **mfp** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **scheduler** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **sent** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **retro_log_level** (8 connections) — `src/libretro/libretro.h`
+- **osdAllows()** (2 connections) — `src/libretro/PlayerOptions.cpp`
+- **RETRO_LOG_DEBUG** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_LOG_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_LOG_ERROR** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_LOG_INFO** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_LOG_WARN** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 605](Community_605.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 571](Community_571.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_internal_loopback_logic.cpp`
+- `src/libretro/PlayerOptions.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (77%)
-- INFERRED: 3 (23%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

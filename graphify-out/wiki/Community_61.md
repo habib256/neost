@@ -1,59 +1,54 @@
 # Community 61
 
-> 90 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **run_falcon_video.py** (34 connections) — `tools/run_falcon_video.py`
-- **compare_screenshot.py** (31 connections) — `tools/compare_screenshot.py`
-- **run_cyprian_blitter.py** (27 connections) — `tools/run_cyprian_blitter.py`
-- **_read_ppm()** (24 connections) — `tools/compare_screenshot.py`
-- **main()** (15 connections) — `tools/run_falcon_video.py`
-- **main()** (11 connections) — `tools/run_cyprian_blitter.py`
-- **compare()** (10 connections) — `tools/compare_screenshot.py`
-- **parse_p6()** (9 connections) — `tools/check_ppm_nonuniform.py`
-- **_load_image()** (9 connections) — `tools/compare_screenshot.py`
-- **photo_report()** (9 connections) — `tools/run_cyprian_blitter.py`
-- **check_vscan()** (9 connections) — `tools/run_falcon_video.py`
-- **check_scan()** (8 connections) — `tools/run_falcon_video.py`
-- **program()** (8 connections) — `tools/run_falcon_video.py`
-- **raster_program()** (8 connections) — `tools/run_falcon_video.py`
-- **scan_program()** (8 connections) — `tools/run_falcon_video.py`
-- **load_member()** (7 connections) — `tools/run_cyprian_blitter.py`
-- **check_raster()** (7 connections) — `tools/run_falcon_video.py`
-- **expected()** (7 connections) — `tools/run_falcon_video.py`
-- **image_bytes()** (7 connections) — `tools/run_falcon_video.py`
-- **palette_rgb()** (7 connections) — `tools/run_falcon_video.py`
-- **raster_color()** (7 connections) — `tools/run_falcon_video.py`
-- **vscan_program()** (7 connections) — `tools/run_falcon_video.py`
-- **write_png()** (6 connections) — `tools/run_cyprian_blitter.py`
-- **find_active()** (6 connections) — `tools/run_falcon_video.py`
-- **index_at()** (6 connections) — `tools/run_falcon_video.py`
-- *... and 65 more nodes in this community*
+- **ComposeParams** (22 connections) — `src/core/HeatMapView.hpp`
+- **LevelTable** (16 connections) — `src/core/HeatMapView.hpp`
+- **Layout** (13 connections) — `src/core/HeatMapView.hpp`
+- **vector** (9 connections)
+- **Axis** (8 connections) — `src/core/HeatMapView.hpp`
+- **.rebuilds()** (2 connections) — `src/core/HeatMapView.hpp`
+- **.trail()** (2 connections) — `src/core/HeatMapView.hpp`
+- **bounds** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooled** (1 connections) — `src/core/HeatMapView.hpp`
+- **s0** (1 connections) — `src/core/HeatMapView.hpp`
+- **s1** (1 connections) — `src/core/HeatMapView.hpp`
+- **changed** (1 connections) — `src/core/HeatMapView.hpp`
+- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
+- **heat** (1 connections) — `src/core/HeatMapView.hpp`
+- **layout** (1 connections) — `src/core/HeatMapView.hpp`
+- **levels** (1 connections) — `src/core/HeatMapView.hpp`
+- **map** (1 connections) — `src/core/HeatMapView.hpp`
+- **maxCount** (1 connections) — `src/core/HeatMapView.hpp`
+- **now** (1 connections) — `src/core/HeatMapView.hpp`
+- **show** (1 connections) — `src/core/HeatMapView.hpp`
+- **t** (1 connections) — `src/core/HeatMapView.hpp`
+- **viewH** (1 connections) — `src/core/HeatMapView.hpp`
+- **viewW** (1 connections) — `src/core/HeatMapView.hpp`
+- **HeatMap** (1 connections)
+- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 233](Community_233.md) (38 shared connections)
-- [Community 3](Community_3.md) (18 shared connections)
-- [Community 666](Community_666.md) (14 shared connections)
-- [Community 9](Community_9.md) (9 shared connections)
-- [Community 48](Community_48.md) (4 shared connections)
-- [Community 646](Community_646.md) (4 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
+- [Community 18](Community_18.md) (11 shared connections)
+- [Community 183](Community_183.md) (9 shared connections)
+- [Community 162](Community_162.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 146](Community_146.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/check_ppm_nonuniform.py`
-- `tools/compare_screenshot.py`
-- `tools/run_cyprian_blitter.py`
-- `tools/run_falcon_video.py`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 259 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 62 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

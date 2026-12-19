@@ -1,60 +1,68 @@
 # Community 181
 
-> 30 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **StxImage.cpp** (58 connections) — `src/io/StxImage.cpp`
-- **.parse()** (12 connections) — `src/io/StxImage.hpp`
-- **vector** (12 connections)
-- **.replaceSttTrack()** (10 connections) — `src/io/StxImage.hpp`
-- **.writeSttSector()** (10 connections) — `src/io/StxImage.hpp`
-- **.hasSttSignature()** (8 connections) — `src/io/StxImage.hpp`
-- **SttField** (7 connections) — `src/io/StxImage.cpp`
-- **.writeSttTrack()** (7 connections) — `src/io/StxImage.hpp`
-- **.isStt()** (6 connections) — `src/io/StxImage.hpp`
-- **rd16le()** (6 connections) — `src/io/StxImage.cpp`
-- **sttRecord()** (6 connections) — `src/io/StxImage.cpp`
-- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
-- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
-- **StxImage::parseStt()** (5 connections) — `src/io/StxImage.cpp`
-- **crc16()** (5 connections) — `src/io/StxImage.cpp`
-- **sttDataField()** (5 connections) — `src/io/StxImage.cpp`
-- **sttTrackFromTable()** (5 connections) — `src/io/StxImage.cpp`
-- **data** (5 connections) — `src/io/StxImage.cpp`
-- **StxImage::sides()** (4 connections) — `src/io/StxImage.cpp`
-- **StxImage::tracksPerSide()** (4 connections) — `src/io/StxImage.cpp`
-- **put16le()** (4 connections) — `src/io/StxImage.cpp`
-- **rd32le()** (4 connections) — `src/io/StxImage.cpp`
-- **sttMatches()** (4 connections) — `src/io/StxImage.cpp`
-- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
-- **put32le()** (3 connections) — `src/io/StxImage.cpp`
-- *... and 5 more nodes in this community*
+- **TtScsi** (45 connections) — `src/io/TtScsi.hpp`
+- **.mount()** (12 connections) — `src/io/TtScsi.hpp`
+- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
+- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
+- **changeCd()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
+- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
+- **.isCdRom()** (7 connections) — `src/io/FalconIde.hpp`
+- **Machine::wireCdRoms()** (7 connections) — `src/core/Machine.cpp`
+- **.unmount()** (7 connections) — `src/io/TtScsi.hpp`
+- **.falconAudioIn()** (6 connections) — `src/core/Machine.hpp`
+- **Machine::cdAudioPlaying()** (6 connections) — `src/core/Machine.cpp`
+- **.reset()** (5 connections) — `src/io/TtScsi.hpp`
+- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
+- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
+- **.audioActive()** (2 connections) — `src/io/CdRom.hpp`
+- **.dmaControlReg()** (2 connections) — `src/io/TtScsi.hpp`
+- **.dmaCount()** (2 connections) — `src/io/TtScsi.hpp`
+- **.dmaPointer()** (2 connections) — `src/io/TtScsi.hpp`
+- **TtScsi::resetDmac()** (2 connections) — `src/io/TtScsi.cpp`
+- **2026-12-04 — Falcon030 : SCSI 5380 par le DMA ST ; TT : MC68881 au choix** (2 connections) — `CHANGELOG.md`
+- **array** (1 connections)
+- **string** (1 connections)
+- **Ncr5380** (1 connections)
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 212](Community_212.md) (21 shared connections)
-- [Community 67](Community_67.md) (11 shared connections)
-- [Community 705](Community_705.md) (7 shared connections)
-- [Community 19](Community_19.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 800](Community_800.md) (3 shared connections)
-- [Community 663](Community_663.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 235](Community_235.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 576](Community_576.md) (13 shared connections)
+- [Community 76](Community_76.md) (10 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 428](Community_428.md) (7 shared connections)
+- [Community 40](Community_40.md) (7 shared connections)
+- [Community 548](Community_548.md) (6 shared connections)
+- [Community 81](Community_81.md) (5 shared connections)
+- [Community 226](Community_226.md) (5 shared connections)
+- [Community 64](Community_64.md) (4 shared connections)
+- [Community 795](Community_795.md) (3 shared connections)
+- [Community 53](Community_53.md) (3 shared connections)
+- [Community 68](Community_68.md) (3 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `CHANGELOG.md`
+- `src/core/DebugReport.cpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/io/CdRom.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/TtScsi.cpp`
+- `src/io/TtScsi.hpp`
+- `src/libretro/neost_libretro.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 117 (87%)
-- INFERRED: 17 (13%)
+- EXTRACTED: 67 (49%)
+- INFERRED: 69 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,52 +1,47 @@
 # Community 247
 
-> 24 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **Fpu** (55 connections) — `src/io/Fpu.hpp`
-- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
-- **.trace()** (2 connections) — `src/io/Fpu.hpp`
-- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
-- **BASE** (1 connections) — `src/io/Fpu.hpp`
-- **buf_** (1 connections) — `src/io/Fpu.hpp`
-- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
-- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
-- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
-- **cmd_** (1 connections) — `src/io/Fpu.hpp`
-- **END** (1 connections) — `src/io/Fpu.hpp`
-- **excVector_** (1 connections) — `src/io/Fpu.hpp`
-- **fp_** (1 connections) — `src/io/Fpu.hpp`
-- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
-- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
-- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
-- **latch_** (1 connections) — `src/io/Fpu.hpp`
-- **pad0_** (1 connections) — `src/io/Fpu.hpp`
-- **pad1_** (1 connections) — `src/io/Fpu.hpp`
-- **pad2_** (1 connections) — `src/io/Fpu.hpp`
-- **pad3_** (1 connections) — `src/io/Fpu.hpp`
-- **present** (1 connections) — `src/io/Fpu.hpp`
-- **response_** (1 connections) — `src/io/Fpu.hpp`
-- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
+- **Tt** (15 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **testTtScsiOverlay()** (9 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.reg()** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **Bytes** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.read()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.command()** (6 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.write()** (5 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.finish()** (5 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.out()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.save()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.load()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.in()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **readAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **writeAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **sector()** (3 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **path** (3 connections)
+- **check()** (2 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **initializer_list** (1 connections)
+- **unique_ptr** (1 connections)
+- **Machine** (1 connections)
+- **based** (1 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **m** (1 connections) — `tests/tt_scsi_overlay_logic.cpp`
 
 ## Relationships
 
-- [Community 153](Community_153.md) (19 shared connections)
-- [Community 580](Community_580.md) (8 shared connections)
-- [Community 694](Community_694.md) (2 shared connections)
-- [Community 412](Community_412.md) (2 shared connections)
-- [Community 750](Community_750.md) (1 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 800](Community_800.md) (7 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
+- [Community 576](Community_576.md) (2 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `tests/tt_scsi_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (91%)
+- EXTRACTED: 52 (91%)
 - INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 

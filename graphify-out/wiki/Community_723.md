@@ -1,38 +1,32 @@
 # Community 723
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Les extensions, une par une** (10 connections) — `docs/EXTENSIONS.md`
-- **Clé Steinberg — dongle Cubase sur le port cartouche (`--dongle`, GUI Dongles)** (4 connections) — `docs/EXTENSIONS.md`
-- **EtherNEC — NE2000 sur le port cartouche (`--ethernec`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
-- **Recette de capture matérielle (à faire quand une clé et un logiciel sont réunis)** (2 connections) — `docs/EXTENSIONS.md`
-- **UltraSatan — interface SD/MMC sur le bus ACSI (`--ultrasatan`, GUI Hard disks)** (2 connections) — `docs/EXTENSIONS.md`
-- **NetUSBee — NE2000 + hôte USB ISP1160 sur le port cartouche (`--netusbee`, GUI Network)** (1 connections) — `docs/EXTENSIONS.md`
-- **Oracle : trace de référence et rejeu (`--key-log`, `--key-replay`)** (1 connections) — `docs/EXTENSIONS.md`
-- **Tests UltraSatan + NetUSBee** (1 connections) — `docs/EXTENSIONS.md`
+- **case_audio_output_filter()** (8 connections) — `tools/run_libretro.py`
+- **case_audio_sample_callback()** (5 connections) — `tools/run_libretro.py`
+- **batch()** (2 connections) — `tools/run_libretro.py`
+- **batch()** (1 connections) — `tools/run_libretro.py`
+- **capture()** (1 connections) — `tools/run_libretro.py`
+- **swing()** (1 connections) — `tools/run_libretro.py`
+- **sample()** (1 connections) — `tools/run_libretro.py`
+- **Le rappel échantillon rend les mêmes paires PCM que le rappel par blocs.** (1 connections) — `tools/run_libretro.py`
+- **Les filtres agissent sur le PCM et conservent leur phase à la reprise.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
-- [Community 746](Community_746.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 646](Community_646.md) (4 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/EXTENSIONS.md`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (75%)
-- INFERRED: 4 (25%)
+- EXTRACTED: 10 (77%)
+- INFERRED: 3 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

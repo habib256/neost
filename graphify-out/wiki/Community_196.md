@@ -1,6 +1,6 @@
 # Community 196
 
-> 50 nodes
+> 49 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **FujiNet retiré : NeoST n'émule plus que du matériel qui a existé (2026-08-22)** (4 connections) — `CHANGELOG.md`
 - **.lanSelected()** (3 connections) — `src/headless/TtLan.hpp`
 - **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
-- *... and 25 more nodes in this community*
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (17 shared connections)
+- [Community 405](Community_405.md) (15 shared connections)
+- [Community 41](Community_41.md) (9 shared connections)
 - [Community 757](Community_757.md) (8 shared connections)
-- [Community 800](Community_800.md) (7 shared connections)
-- [Community 663](Community_663.md) (6 shared connections)
+- [Community 795](Community_795.md) (6 shared connections)
+- [Community 800](Community_800.md) (6 shared connections)
+- [Community 604](Community_604.md) (6 shared connections)
 - [Community 56](Community_56.md) (5 shared connections)
-- [Community 19](Community_19.md) (5 shared connections)
-- [Community 746](Community_746.md) (4 shared connections)
 - [Community 155](Community_155.md) (3 shared connections)
 - [Community 87](Community_87.md) (3 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
+- [Community 69](Community_69.md) (2 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
 
 ## Source Files
 
@@ -58,7 +58,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 156 (90%)
+- EXTRACTED: 154 (90%)
 - INFERRED: 17 (10%)
 - AMBIGUOUS: 0 (0%)
 

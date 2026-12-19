@@ -1,59 +1,43 @@
 # Community 461
 
-> 27 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **media_ui_logic.cpp** (27 connections) — `tests/media_ui_logic.cpp`
-- **testAvi()** (10 connections) — `tests/media_ui_logic.cpp`
-- **testMediaUi()** (7 connections) — `tests/media_ui_logic.cpp`
-- **MediaTitle** (6 connections) — `src/util/MediaTitle.hpp`
-- **check()** (6 connections) — `tests/media_ui_logic.cpp`
-- **SettingEntry** (5 connections) — `src/gui/SettingsIndex.hpp`
-- **groupByRegex()** (5 connections) — `tests/media_ui_logic.cpp`
-- **MediaTitle.hpp** (5 connections) — `src/util/MediaTitle.hpp`
-- **settingMatches()** (4 connections) — `src/gui/SettingsIndex.hpp`
-- **mediaTitle()** (4 connections) — `src/util/MediaTitle.hpp`
-- **le32()** (4 connections) — `tests/media_ui_logic.cpp`
-- **tag()** (4 connections) — `tests/media_ui_logic.cpp`
-- **testLibraryGroupingOracle()** (4 connections) — `tests/media_ui_logic.cpp`
-- **testSettings()** (4 connections) — `tests/media_ui_logic.cpp`
-- **testTitles()** (4 connections) — `tests/media_ui_logic.cpp`
-- **testGameDisks()** (3 connections) — `tests/media_ui_logic.cpp`
-- **size_t** (3 connections)
-- **vector** (3 connections)
-- **.frames()** (2 connections) — `src/util/AviWriter.hpp`
-- **string** (2 connections)
-- **string** (1 connections)
-- **label** (1 connections) — `src/gui/SettingsIndex.hpp`
-- **page** (1 connections) — `src/gui/SettingsIndex.hpp`
-- **words** (1 connections) — `src/gui/SettingsIndex.hpp`
-- **rest** (1 connections) — `src/util/MediaTitle.hpp`
-- *... and 2 more nodes in this community*
+- **state_diff()** (15 connections) — `tools/run_libretro.py`
+- **case_state_audio_phase()** (5 connections) — `tools/run_libretro.py`
+- **case_state_input_edges()** (5 connections) — `tools/run_libretro.py`
+- **case_state_touch_replay()** (5 connections) — `tools/run_libretro.py`
+- **case_state_line_a_lookup()** (4 connections) — `tools/run_libretro.py`
+- **case_state_save_dir_form()** (4 connections) — `tools/run_libretro.py`
+- **state_tail()** (3 connections) — `tools/run_libretro.py`
+- **next_blocks()** (1 connections) — `tools/run_libretro.py`
+- **press()** (1 connections) — `tools/run_libretro.py`
+- **replay()** (1 connections) — `tools/run_libretro.py`
+- **Les entrées passent au ST par leurs fronts : un état porte ceux que…** (1 connections) — `tools/run_libretro.py`
+- **Dossier des sauvegardes sous une forme non normale (« …/saves/. » ici ; sous…** (1 connections) — `tools/run_libretro.py`
+- **Un toucher avant une reprise d'état ne change pas la trame rejouée : le…** (1 connections) — `tools/run_libretro.py`
+- **Le tableau Line-A du bureau se cherche dans la RAM à chaque appel : une copie…** (1 connections) — `tools/run_libretro.py`
+- **Tiroir et fraction d'échantillon portés en fin d'état.** (1 connections) — `tools/run_libretro.py`
+- **Ce qui diffère entre deux états : la machine (NSTM) ou la fin du tampon.** (1 connections) — `tools/run_libretro.py`
+- **La fraction d'échantillon au moment de la sauvegarde survit au retour arrière.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (10 shared connections)
-- [Community 325](Community_325.md) (5 shared connections)
-- [Community 663](Community_663.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
+- [Community 646](Community_646.md) (12 shared connections)
+- [Community 143](Community_143.md) (3 shared connections)
+- [Community 113](Community_113.md) (2 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/SettingsIndex.hpp`
-- `src/util/AviWriter.hpp`
-- `src/util/MediaTitle.hpp`
-- `tests/media_ui_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (88%)
-- INFERRED: 9 (12%)
+- EXTRACTED: 35 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

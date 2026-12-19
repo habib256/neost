@@ -1,78 +1,62 @@
 # Community 19
 
-> 96 nodes
+> 81 nodes
 
 ## Key Concepts
 
-- **cstring** (134 connections)
-- **cstdlib** (84 connections)
-- **Log.hpp** (65 connections) — `src/util/Log.hpp`
-- **Shifter.cpp** (63 connections) — `src/core/Shifter.cpp`
-- **Blitter.cpp** (32 connections) — `src/core/Blitter.cpp`
-- **YM2149.cpp** (32 connections) — `src/core/YM2149.cpp`
-- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **Env.hpp** (27 connections) — `src/util/Env.hpp`
-- **Isp1160.cpp** (25 connections) — `src/io/Isp1160.cpp`
-- **VideoCounter.cpp** (25 connections) — `src/core/VideoCounter.cpp`
-- **Unknowns.hpp** (25 connections) — `src/util/Unknowns.hpp`
-- **Shifter.hpp** (24 connections) — `src/core/Shifter.hpp`
-- **UltraSatan.cpp** (22 connections) — `src/io/UltraSatan.cpp`
-- **png_logic.cpp** (18 connections) — `tests/png_logic.cpp`
-- **fuzz_devices.cpp** (15 connections) — `tests/fuzz_devices.cpp`
-- **random** (15 connections)
-- **blitter_bare_bench.cpp** (12 connections) — `tools/blitter_bare_bench.cpp`
-- **MidiAlsa.hpp** (12 connections) — `src/audio/MidiAlsa.hpp`
-- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
-- **ShifterMixed.cpp** (12 connections) — `src/core/ShifterMixed.cpp`
-- **ShifterInternal.hpp** (11 connections) — `src/core/ShifterInternal.hpp`
-- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
-- **crossbar_diff.cpp** (10 connections) — `tools/crossbar_diff/crossbar_diff.cpp`
-- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **shifter_state_geometry_logic.cpp** (9 connections) — `tests/shifter_state_geometry_logic.cpp`
-- *... and 71 more nodes in this community*
+- **MoiraExceptions_cpp.h** (29 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **StackFrame** (26 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **M68kException** (21 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **BusError** (16 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::execInterrupt()** (13 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::execBusError()** (11 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **.peekInstr()** (9 connections) — `extern/moira/Moira/Moira.h`
+- **.clearTraceFlags()** (9 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execAddressError()** (9 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **.getSR()** (8 connections) — `extern/moira/Moira/Moira.h`
+- **.setSupervisorMode()** (8 connections) — `extern/moira/Moira/Moira.h`
+- **DoubleFault** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::processException()** (7 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **MoiraInterface.h** (7 connections) — `extern/moira/Moira/MoiraInterface.h`
+- **write** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **AddressError** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::execException()** (6 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::execFpuTrap()** (6 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::jumpToVector()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **willProcessFault()** (6 connections) — `extern/moira/Moira/MoiraInterface.h`
+- **.getIrqVector()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execTrapv()** (5 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
+- **Moira::shiftPendingCCR()** (5 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::writeStackFrame0000()** (5 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::writeStackFrame1011UAE()** (5 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- *... and 56 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (67 shared connections)
-- [Community 757](Community_757.md) (56 shared connections)
-- [Community 800](Community_800.md) (49 shared connections)
-- [Community 248](Community_248.md) (31 shared connections)
-- [Community 5](Community_5.md) (28 shared connections)
-- [Community 71](Community_71.md) (22 shared connections)
-- [Community 663](Community_663.md) (21 shared connections)
-- [Community 36](Community_36.md) (18 shared connections)
-- [Community 45](Community_45.md) (18 shared connections)
-- [Community 241](Community_241.md) (15 shared connections)
-- [Community 29](Community_29.md) (10 shared connections)
-- [Community 128](Community_128.md) (7 shared connections)
+- [Community 2](Community_2.md) (32 shared connections)
+- [Community 26](Community_26.md) (17 shared connections)
+- [Community 16](Community_16.md) (17 shared connections)
+- [Community 112](Community_112.md) (10 shared connections)
+- [Community 8](Community_8.md) (8 shared connections)
+- [Community 28](Community_28.md) (6 shared connections)
+- [Community 391](Community_391.md) (4 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 0](Community_0.md) (1 shared connections)
+- [Community 795](Community_795.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiAlsa.hpp`
-- `src/core/Blitter.cpp`
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/ShifterInternal.hpp`
-- `src/core/ShifterMixed.cpp`
-- `src/core/ShifterPixels.hpp`
-- `src/core/Tracer.cpp`
-- `src/core/VideoCounter.cpp`
-- `src/core/YM2149.cpp`
-- `src/io/Isp1160.cpp`
-- `src/io/UltraSatan.cpp`
-- `src/libretro/EnvGate.cpp`
-- `src/util/Env.cpp`
-- `src/util/Env.hpp`
-- `src/util/Log.hpp`
-- `src/util/Unknowns.hpp`
-- `tests/fuzz_devices.cpp`
-- `tests/machine_timer_b_aer_logic.cpp`
-- `tests/natfeats_logic.cpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraDataflow_cpp.h`
+- `extern/moira/Moira/MoiraExceptions_cpp.h`
+- `extern/moira/Moira/MoiraExec_cpp.h`
+- `extern/moira/Moira/MoiraInterface.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 757 (100%)
-- INFERRED: 3 (0%)
+- EXTRACTED: 157 (71%)
+- INFERRED: 64 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

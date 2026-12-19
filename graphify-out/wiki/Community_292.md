@@ -1,54 +1,56 @@
 # Community 292
 
-> 115 nodes
+> 158 nodes
 
 ## Key Concepts
 
 - **.serializeState()** (80 connections) — `src/core/Machine.hpp`
-- **.check()** (52 connections) — `src/core/StateArchive.hpp`
+- **.check()** (53 connections) — `src/core/StateArchive.hpp`
 - **.loading()** (39 connections) — `src/core/StateArchive.hpp`
 - **StateArchive** (37 connections) — `src/core/StateArchive.hpp`
-- **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
+- **.ok()** (35 connections) — `src/core/StateArchive.hpp`
 - **.vec()** (21 connections) — `src/core/StateArchive.hpp`
+- **Rig** (17 connections) — `tests/ikbd_held_logic.cpp`
+- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
 - **.raw()** (17 connections) — `src/core/StateArchive.hpp`
 - **.serialize()** (16 connections) — `src/core/DmaSound.hpp`
+- **Rig** (15 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.readMediaCopy()** (15 connections) — `src/io/Fdc.hpp`
+- **.serialize()** (15 connections) — `src/io/Ikbd.hpp`
 - **.serialize()** (15 connections) — `src/core/Shifter.hpp`
 - **.serialize()** (14 connections) — `src/core/Bus.hpp`
-- **.checkState()** (14 connections) — `src/io/Ncr5380.hpp`
 - **.arr()** (14 connections) — `src/core/StateArchive.hpp`
 - **.serialize()** (13 connections) — `src/core/Cpu68k.hpp`
-- **.readMediaCopy()** (13 connections) — `src/io/Fdc.hpp`
 - **.serializeVidelFrame()** (12 connections) — `src/core/Shifter.hpp`
 - **.serialize()** (12 connections) — `src/io/MidiAcia.hpp`
 - **.serialize()** (11 connections) — `src/core/Crossbar.hpp`
 - **.serialize()** (10 connections) — `src/io/CdRom.hpp`
 - **.serialize()** (10 connections) — `src/io/FalconIde.hpp`
+- **.writeMedia()** (10 connections) — `src/io/Fdc.hpp`
+- **.serializeIdentity()** (10 connections) — `src/io/Ncr5380.hpp`
 - **.serialize()** (10 connections) — `src/io/UltraSatan.hpp`
-- **.serialize()** (10 connections) — `src/io/Fdc.hpp`
-- **.serialize()** (10 connections) — `src/io/Rtc.hpp`
-- **.podVec()** (10 connections) — `src/core/StateArchive.hpp`
-- **.writeMedia()** (9 connections) — `src/io/Fdc.hpp`
-- **.serialize()** (9 connections) — `src/io/Isp1160.hpp`
-- *... and 90 more nodes in this community*
+- *... and 133 more nodes in this community*
 
 ## Relationships
 
-- [Community 172](Community_172.md) (24 shared connections)
-- [Community 605](Community_605.md) (16 shared connections)
-- [Community 163](Community_163.md) (15 shared connections)
-- [Community 12](Community_12.md) (12 shared connections)
-- [Community 592](Community_592.md) (11 shared connections)
-- [Community 100](Community_100.md) (11 shared connections)
-- [Community 663](Community_663.md) (10 shared connections)
-- [Community 548](Community_548.md) (10 shared connections)
-- [Community 20](Community_20.md) (9 shared connections)
-- [Community 5](Community_5.md) (9 shared connections)
+- [Community 593](Community_593.md) (31 shared connections)
+- [Community 605](Community_605.md) (28 shared connections)
+- [Community 576](Community_576.md) (28 shared connections)
+- [Community 103](Community_103.md) (13 shared connections)
+- [Community 91](Community_91.md) (13 shared connections)
+- [Community 548](Community_548.md) (13 shared connections)
+- [Community 40](Community_40.md) (12 shared connections)
+- [Community 163](Community_163.md) (11 shared connections)
+- [Community 5](Community_5.md) (11 shared connections)
+- [Community 624](Community_624.md) (9 shared connections)
 - [Community 53](Community_53.md) (8 shared connections)
-- [Community 26](Community_26.md) (8 shared connections)
+- [Community 97](Community_97.md) (8 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/FALCON_BRINGUP.md`
+- `docs/HATARI_MAPPING.md`
 - `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
@@ -66,13 +68,11 @@
 - `src/io/FalconIde.hpp`
 - `src/io/FalconNvram.hpp`
 - `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/IkbdMcu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 242 (43%)
-- INFERRED: 326 (57%)
+- EXTRACTED: 302 (45%)
+- INFERRED: 367 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

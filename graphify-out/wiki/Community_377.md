@@ -1,48 +1,48 @@
 # Community 377
 
-> 18 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **WorkstationBoot** (22 connections) — `src/WorkstationBoot.hpp`
-- **workstationAfterFrame()** (11 connections) — `src/gui/WorkstationSession.cpp`
-- **drawBootBanner()** (8 connections) — `src/gui/WorkstationSession.cpp`
-- **.booting()** (5 connections) — `src/WorkstationBoot.hpp`
-- **.active()** (5 connections) — `src/WorkstationBoot.hpp`
-- **.onFrame()** (3 connections) — `src/WorkstationBoot.hpp`
-- **.step()** (3 connections) — `src/WorkstationBoot.hpp`
-- **.afterFrame()** (3 connections) — `src/WorkstationBoot.hpp`
-- **.frames()** (2 connections) — `src/WorkstationBoot.hpp`
-- **.remember()** (2 connections) — `src/WorkstationBoot.hpp`
-- **.seconds()** (2 connections) — `src/WorkstationBoot.hpp`
-- **.start()** (2 connections) — `src/WorkstationBoot.hpp`
-- **kGuardSeconds** (1 connections) — `src/WorkstationBoot.hpp`
-- **kQuietSeconds** (1 connections) — `src/WorkstationBoot.hpp`
-- **kSteps** (1 connections) — `src/WorkstationBoot.hpp`
-- **last_** (1 connections) — `src/WorkstationBoot.hpp`
-- **lastIde_** (1 connections) — `src/WorkstationBoot.hpp`
-- **quiet_** (1 connections) — `src/WorkstationBoot.hpp`
+- **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **aspectFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **Rect** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
+- **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **geometry** (1 connections) — `src/libretro/libretro.h`
+- **timing** (1 connections) — `src/libretro/libretro.h`
+- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 381](Community_381.md) (9 shared connections)
-- [Community 613](Community_613.md) (5 shared connections)
-- [Community 478](Community_478.md) (3 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 372](Community_372.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
+- [Community 76](Community_76.md) (14 shared connections)
+- [Community 182](Community_182.md) (6 shared connections)
+- [Community 447](Community_447.md) (4 shared connections)
+- [Community 117](Community_117.md) (3 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 197](Community_197.md) (1 shared connections)
+- [Community 794](Community_794.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
 
 ## Source Files
 
-- `src/WorkstationBoot.hpp`
-- `src/gui/WorkstationSession.cpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (71%)
-- INFERRED: 14 (29%)
+- EXTRACTED: 48 (81%)
+- INFERRED: 11 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -32,12 +32,11 @@
 
 ## Relationships
 
-- [Community 800](Community_800.md) (12 shared connections)
+- [Community 795](Community_795.md) (12 shared connections)
+- [Community 605](Community_605.md) (3 shared connections)
 - [Community 426](Community_426.md) (2 shared connections)
-- [Community 631](Community_631.md) (2 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
+- [Community 714](Community_714.md) (2 shared connections)
 - [Community 360](Community_360.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
 
 ## Source Files
 

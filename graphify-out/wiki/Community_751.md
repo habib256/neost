@@ -1,35 +1,32 @@
 # Community 751
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
-- **.clear()** (6 connections) — `src/io/ImageUndo.hpp`
-- **.attach()** (5 connections) — `src/io/UsbDevice.hpp`
-- **.setOn()** (4 connections) — `src/io/ImageUndo.hpp`
-- **.setUndo()** (2 connections) — `src/io/UsbDevice.hpp`
-- **string** (2 connections)
-- **Kind** (2 connections)
+- **Demo** (7 connections) — `src/gui/WelcomeWindow.cpp`
+- **demoFile()** (5 connections) — `src/gui/WelcomeWindow.cpp`
+- **string** (1 connections)
+- **path** (1 connections)
+- **by** (1 connections) — `src/gui/WelcomeWindow.cpp`
+- **packaged** (1 connections) — `src/gui/WelcomeWindow.cpp`
+- **source** (1 connections) — `src/gui/WelcomeWindow.cpp`
+- **title** (1 connections) — `src/gui/WelcomeWindow.cpp`
+- **what** (1 connections) — `src/gui/WelcomeWindow.cpp`
 
 ## Relationships
 
-- [Community 22](Community_22.md) (3 shared connections)
-- [Community 147](Community_147.md) (3 shared connections)
-- [Community 288](Community_288.md) (2 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/ImageUndo.hpp`
-- `src/io/UsbDevice.hpp`
+- `src/gui/WelcomeWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (80%)
-- INFERRED: 4 (20%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

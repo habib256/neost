@@ -4,17 +4,17 @@
 
 ## Key Concepts
 
-- **Accent** (3 connections) — `src/gui/Theme.hpp`
-- **id** (1 connections) — `src/gui/Theme.hpp`
-- **label** (1 connections) — `src/gui/Theme.hpp`
+- **retro_memory_map** (3 connections) — `src/libretro/libretro.h`
+- **descriptors** (1 connections) — `src/libretro/libretro.h`
+- **num_descriptors** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/Theme.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 

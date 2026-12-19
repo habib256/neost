@@ -1,29 +1,27 @@
 # Community 750
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **After** (9 connections) — `src/io/Fpu.hpp`
-- **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
-- **GenOp** (1 connections) — `src/io/Fpu.hpp`
-- **MovemIn** (1 connections) — `src/io/Fpu.hpp`
-- **MoveOutDone** (1 connections) — `src/io/Fpu.hpp`
-- **None** (1 connections) — `src/io/Fpu.hpp`
-- **RestoreIn** (1 connections) — `src/io/Fpu.hpp`
+- **SmallRam** (6 connections) — `tests/debug_launch_logic.cpp`
+- **.read()** (1 connections) — `tests/debug_launch_logic.cpp`
+- **.write()** (1 connections) — `tests/debug_launch_logic.cpp`
+- **map** (1 connections)
+- **paint::Memory** (1 connections)
+- **bytes** (1 connections) — `tests/debug_launch_logic.cpp`
 
 ## Relationships
 
-- [Community 153](Community_153.md) (2 shared connections)
-- [Community 247](Community_247.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `tests/debug_launch_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

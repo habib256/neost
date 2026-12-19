@@ -1,57 +1,61 @@
 # Community 117
 
-> 38 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
-- **D56** (28 connections) — `tools/run_falcon_dsp.py`
-- **main()** (20 connections) — `tools/run_falcon_dsp.py`
-- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
-- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
-- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
-- **.jmp()** (11 connections) — `tools/run_falcon_dsp.py`
-- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
-- **.alu()** (10 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
-- **.to_htx()** (9 connections) — `tools/run_falcon_dsp.py`
-- **.from_hrx()** (8 connections) — `tools/run_falcon_dsp.py`
-- **.movei()** (8 connections) — `tools/run_falcon_dsp.py`
-- **.do()** (6 connections) — `tools/run_falcon_dsp.py`
-- **check_load()** (5 connections) — `tools/run_falcon_dsp.py`
-- **check_streams()** (4 connections) — `tools/run_falcon_dsp.py`
-- **.here()** (4 connections) — `tools/run_falcon_dsp.py`
-- **.movep_to()** (4 connections) — `tools/run_falcon_dsp.py`
-- *... and 13 more nodes in this community*
+- **machineHas68030()** (50 connections) — `src/core/MachineType.hpp`
+- **machineIsSte()** (32 connections) — `src/core/MachineType.hpp`
+- **Shifter::glueSelfTest()** (28 connections) — `src/core/VideoGlue.cpp`
+- **.write8Impl()** (18 connections) — `src/core/Shifter.hpp`
+- **.read8()** (16 connections) — `src/core/Shifter.hpp`
+- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
+- **machineHasBlitter()** (11 connections) — `src/core/MachineType.hpp`
+- **7. Le 68040 générique du Falcon (2026-12-05)** (7 connections) — `docs/HYPOTHESES_ST.md`
+- **.write8()** (6 connections) — `src/core/Shifter.hpp`
+- **.wrFdc()** (5 connections) — `src/core/Bus.hpp`
+- **.wrShifter()** (5 connections) — `src/core/Bus.hpp`
+- **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
+- **Bus::buildIoFault()** (5 connections) — `src/core/Bus.cpp`
+- **.rdFdc()** (4 connections) — `src/core/Bus.hpp`
+- **3. Types de machine** (4 connections) — `docs/HYPOTHESES_ST.md`
+- **.rdShifter()** (3 connections) — `src/core/Bus.hpp`
+- **.syncCpuBus()** (3 connections) — `src/core/Shifter.hpp`
+- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
+- **.claimsBlitter()** (2 connections) — `src/core/Bus.hpp`
+- **.claimsDmaSnd()** (2 connections) — `src/core/Bus.hpp`
+- **.claimsStePads()** (2 connections) — `src/core/Bus.hpp`
+- **VideoGlue::updateGlueState()** (2 connections) — `src/core/VideoGlue.cpp`
 
 ## Relationships
 
-- [Community 139](Community_139.md) (15 shared connections)
-- [Community 460](Community_460.md) (11 shared connections)
-- [Community 568](Community_568.md) (6 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 233](Community_233.md) (4 shared connections)
-- [Community 646](Community_646.md) (3 shared connections)
-- [Community 740](Community_740.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
+- [Community 5](Community_5.md) (31 shared connections)
+- [Community 37](Community_37.md) (11 shared connections)
+- [Community 14](Community_14.md) (9 shared connections)
+- [Community 423](Community_423.md) (9 shared connections)
+- [Community 40](Community_40.md) (9 shared connections)
+- [Community 248](Community_248.md) (7 shared connections)
+- [Community 541](Community_541.md) (7 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 604](Community_604.md) (5 shared connections)
+- [Community 272](Community_272.md) (5 shared connections)
+- [Community 605](Community_605.md) (5 shared connections)
+- [Community 663](Community_663.md) (5 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_dsp.py`
-- `tools/run_falcon_sound.py`
+- `CHANGELOG.md`
+- `docs/HYPOTHESES_ST.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 97 (53%)
-- INFERRED: 86 (47%)
+- EXTRACTED: 59 (30%)
+- INFERRED: 140 (70%)
 - AMBIGUOUS: 0 (0%)
 
 ---

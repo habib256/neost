@@ -1,47 +1,49 @@
 # Community 394
 
-> 19 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **SampleRing** (17 connections) — `src/audio/SampleRing.hpp`
-- **.render()** (7 connections) — `src/audio/Audio.hpp`
-- **StereoClock** (6 connections) — `src/audio/SampleRing.hpp`
-- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pullAdaptiveStereo()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pull()** (3 connections) — `src/audio/SampleRing.hpp`
-- **.push()** (3 connections) — `src/audio/SampleRing.hpp`
-- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
-- **atomic** (1 connections)
-- **vector** (1 connections)
-- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
-- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
-- **r_** (1 connections) — `src/audio/SampleRing.hpp`
-- **gain** (1 connections) — `src/audio/SampleRing.hpp`
-- **phase** (1 connections) — `src/audio/SampleRing.hpp`
-- **speed** (1 connections) — `src/audio/SampleRing.hpp`
-- **w_** (1 connections) — `src/audio/SampleRing.hpp`
+- **7zDec.c** (21 connections) — `extern/lzma/7zDec.c`
+- **SzFolder_Decode2()** (14 connections) — `extern/lzma/7zDec.c`
+- **SzAr_DecodeFolder()** (11 connections) — `extern/lzma/7zDec.c`
+- **SzDecodeLzma()** (11 connections) — `extern/lzma/7zDec.c`
+- **SzDecodeLzma2()** (10 connections) — `extern/lzma/7zDec.c`
+- **UInt64** (9 connections) — `extern/lzma/7zTypes.h`
+- **Byte** (7 connections)
+- **SzDecodeCopy()** (6 connections) — `extern/lzma/7zDec.c`
+- **ILookInStreamPtr** (6 connections)
+- **IS_MAIN_METHOD()** (5 connections) — `extern/lzma/7zDec.c`
+- **IS_SUPPORTED_CODER()** (5 connections) — `extern/lzma/7zDec.c`
+- **CheckSupportedFolder()** (4 connections) — `extern/lzma/7zDec.c`
+- **ReadByte()** (3 connections) — `extern/lzma/7zDec.c`
+- **CSzFolder** (2 connections)
+- **UInt32** (2 connections)
+- **CSzCoderInfo** (1 connections)
+- **CSzAr** (1 connections)
+- **IByteInPtr** (1 connections)
 
 ## Relationships
 
-- [Community 94](Community_94.md) (4 shared connections)
-- [Community 193](Community_193.md) (3 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
+- [Community 164](Community_164.md) (10 shared connections)
+- [Community 293](Community_293.md) (9 shared connections)
+- [Community 285](Community_285.md) (6 shared connections)
+- [Community 101](Community_101.md) (5 shared connections)
+- [Community 305](Community_305.md) (5 shared connections)
+- [Community 74](Community_74.md) (3 shared connections)
+- [Community 263](Community_263.md) (2 shared connections)
+- [Community 704](Community_704.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.hpp`
-- `src/audio/SampleRing.hpp`
+- `extern/lzma/7zDec.c`
+- `extern/lzma/7zTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (71%)
-- INFERRED: 10 (29%)
+- EXTRACTED: 71 (88%)
+- INFERRED: 10 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

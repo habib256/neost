@@ -1,30 +1,31 @@
 # Community 619
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **NavRepeat** (6 connections) — `src/gui/NavRepeat.hpp`
-- **.tick()** (3 connections) — `src/gui/NavRepeat.hpp`
-- **kFirstDelayMs** (1 connections) — `src/gui/NavRepeat.hpp`
-- **kRepeatMs** (1 connections) — `src/gui/NavRepeat.hpp`
-- **next_** (1 connections) — `src/gui/NavRepeat.hpp`
-- **previous_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **utcOffset()** (8 connections) — `src/core/NfHostFs.cpp`
+- **.dateTime()** (7 connections) — `src/core/NfHostFs.cpp`
+- **hostLocalTime()** (7 connections) — `src/core/NfHostFs.cpp`
+- **hostUtcOffset()** (6 connections) — `src/core/NfHostFs.cpp`
+- **packDosTime()** (5 connections) — `src/core/NfHostFs.cpp`
+- **time_t** (5 connections)
+- **time_t** (5 connections)
+- **tm** (2 connections)
+- **tm** (2 connections)
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
+- [Community 497](Community_497.md) (9 shared connections)
 
 ## Source Files
 
-- `src/gui/NavRepeat.hpp`
+- `src/core/NfHostFs.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (75%)
-- INFERRED: 2 (25%)
+- EXTRACTED: 28 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

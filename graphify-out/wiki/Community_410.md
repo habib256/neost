@@ -1,60 +1,43 @@
 # Community 410
 
-> 26 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **GemdosContent.cpp** (22 connections) — `src/io/GemdosContent.cpp`
-- **.hash()** (12 connections) — `src/io/GemdosContent.hpp`
-- **string** (10 connections)
-- **Reader** (9 connections) — `src/io/GemdosContent.cpp`
-- **.readAll()** (9 connections) — `src/io/GemdosContent.hpp`
-- **.metaOf()** (6 connections) — `src/io/GemdosContent.hpp`
-- **.saw()** (5 connections) — `src/io/GemdosContent.hpp`
-- **.wrote()** (5 connections) — `src/io/GemdosContent.hpp`
-- **blockHash()** (5 connections) — `src/io/GemdosContent.cpp`
-- **.firstNotice()** (4 connections) — `src/io/GemdosContent.hpp`
-- **.replaced()** (4 connections) — `src/io/GemdosContent.hpp`
-- **.seen()** (4 connections) — `src/io/GemdosContent.hpp`
-- **.at()** (4 connections) — `src/io/GemdosContent.cpp`
-- **GemdosContent::GuestEdit::GuestEdit()** (4 connections) — `src/io/GemdosContent.cpp`
-- **FILE** (4 connections)
-- **file** (4 connections) — `src/io/CdImage.hpp`
-- **.Reader()** (3 connections) — `src/io/GemdosContent.cpp`
-- **.ok()** (3 connections) — `src/io/GemdosContent.cpp`
-- **blocksFor()** (3 connections) — `src/io/GemdosContent.cpp`
-- **mix()** (3 connections) — `src/io/GemdosContent.cpp`
-- **size_t** (3 connections)
-- **.~Reader()** (1 connections) — `src/io/GemdosContent.cpp`
-- **.operator=()** (1 connections) — `src/io/GemdosContent.cpp`
-- **vector** (1 connections)
-- **fd_** (1 connections) — `src/io/GemdosContent.cpp`
-- *... and 1 more nodes in this community*
+- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.data()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.dma()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **live** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 
 ## Relationships
 
-- [Community 203](Community_203.md) (10 shared connections)
-- [Community 389](Community_389.md) (4 shared connections)
-- [Community 185](Community_185.md) (2 shared connections)
-- [Community 663](Community_663.md) (2 shared connections)
-- [Community 483](Community_483.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
+- [Community 593](Community_593.md) (4 shared connections)
+- [Community 206](Community_206.md) (4 shared connections)
+- [Community 302](Community_302.md) (2 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CdImage.hpp`
-- `src/io/GemdosContent.cpp`
-- `src/io/GemdosContent.hpp`
+- `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (86%)
-- INFERRED: 11 (14%)
+- EXTRACTED: 30 (86%)
+- INFERRED: 5 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

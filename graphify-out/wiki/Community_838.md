@@ -1,27 +1,27 @@
 # Community 838
 
-> 5 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Synth** (4 connections) — `tests/disasm_nav_logic.cpp`
-- **.operator()()** (2 connections) — `tests/disasm_nav_logic.cpp`
-- **map** (1 connections)
-- **Insn** (1 connections)
-- **starts** (1 connections) — `tests/disasm_nav_logic.cpp`
+- **.setDmaFixture()** (3 connections) — `src/io/Fdc.hpp`
+- **LE MEGASTE AU BANC FIELD SERVICE — suite Q 12/12, l'objectif de tête du TODO est ATTEINT (2026-08-27)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/disasm_nav_logic.cpp`
+- `CHANGELOG.md`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (50%)
+- INFERRED: 2 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,11 +1,12 @@
 # Community 434
 
-> 38 nodes
+> 40 nodes
 
 ## Key Concepts
 
 - **libretro_frontier_logic.cpp** (31 connections) — `tests/libretro_frontier_logic.cpp`
 - **** (28 connections) — `src/io/JoystickInput.hpp`
+- **InputMap.hpp** (17 connections) — `src/libretro/InputMap.hpp`
 - **** (15 connections) — `src/io/StJoyBits.hpp`
 - **compose()** (7 connections) — `src/io/JoystickInput.hpp`
 - **CoreLogLevel** (6 connections) — `src/libretro/LogLevel.hpp`
@@ -28,36 +29,36 @@
 - **unique_ptr** (1 connections)
 - **AUX_RETURN** (1 connections) — `src/io/JoystickInput.hpp`
 - **AUX_SPACE** (1 connections) — `src/io/JoystickInput.hpp`
-- **ROLE_AUTO** (1 connections) — `src/io/JoystickInput.hpp`
-- *... and 13 more nodes in this community*
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (11 shared connections)
-- [Community 800](Community_800.md) (6 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 189](Community_189.md) (5 shared connections)
-- [Community 128](Community_128.md) (4 shared connections)
-- [Community 663](Community_663.md) (3 shared connections)
-- [Community 294](Community_294.md) (2 shared connections)
-- [Community 846](Community_846.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
+- [Community 757](Community_757.md) (9 shared connections)
+- [Community 405](Community_405.md) (7 shared connections)
+- [Community 604](Community_604.md) (7 shared connections)
+- [Community 795](Community_795.md) (6 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
+- [Community 605](Community_605.md) (4 shared connections)
+- [Community 800](Community_800.md) (4 shared connections)
+- [Community 294](Community_294.md) (3 shared connections)
+- [Community 76](Community_76.md) (3 shared connections)
+- [Community 698](Community_698.md) (1 shared connections)
 - [Community 541](Community_541.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `src/io/JoystickInput.hpp`
 - `src/io/StJoyBits.hpp`
+- `src/libretro/InputMap.hpp`
 - `src/libretro/LogLevel.hpp`
 - `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 93 (91%)
-- INFERRED: 9 (9%)
+- EXTRACTED: 109 (92%)
+- INFERRED: 9 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

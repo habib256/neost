@@ -1,15 +1,11 @@
 # Community 106
 
-> 49 nodes
+> 45 nodes
 
 ## Key Concepts
 
 - **StePads** (55 connections) — `src/io/StePads.hpp`
-- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
-- **.sel()** (4 connections) — `src/io/StePads.hpp`
-- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
-- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
-- **.stickData()** (2 connections) — `src/io/StePads.hpp`
+- **.readAnalog()** (2 connections) — `src/io/StePads.hpp`
 - **.noteLowByteRead()** (1 connections) — `src/io/StePads.hpp`
 - **.readLightpen()** (1 connections) — `src/io/StePads.hpp`
 - **.resetSelect()** (1 connections) — `src/io/StePads.hpp`
@@ -29,17 +25,21 @@
 - **JAG_0** (1 connections) — `src/io/StePads.hpp`
 - **JAG_1** (1 connections) — `src/io/StePads.hpp`
 - **JAG_2** (1 connections) — `src/io/StePads.hpp`
-- *... and 24 more nodes in this community*
+- **JAG_3** (1 connections) — `src/io/StePads.hpp`
+- **JAG_4** (1 connections) — `src/io/StePads.hpp`
+- **JAG_5** (1 connections) — `src/io/StePads.hpp`
+- **JAG_6** (1 connections) — `src/io/StePads.hpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 823](Community_823.md) (2 shared connections)
-- [Community 694](Community_694.md) (2 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
+- [Community 806](Community_806.md) (5 shared connections)
+- [Community 576](Community_576.md) (2 shared connections)
+- [Community 795](Community_795.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 694](Community_694.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 55 (90%)
-- INFERRED: 6 (10%)
+- EXTRACTED: 51 (91%)
+- INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

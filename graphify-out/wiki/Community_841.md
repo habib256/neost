@@ -1,27 +1,25 @@
 # Community 841
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Monitor** (6 connections) — `src/core/Videl.hpp`
-- **Mono** (1 connections) — `src/core/Videl.hpp`
-- **Rgb** (1 connections) — `src/core/Videl.hpp`
-- **Tv** (1 connections) — `src/core/Videl.hpp`
-- **Vga** (1 connections) — `src/core/Videl.hpp`
+- **Checks** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **count** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
+- [Community 795](Community_795.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.hpp`
+- `tests/fdc_force_interrupt_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

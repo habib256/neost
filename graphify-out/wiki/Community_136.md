@@ -1,62 +1,72 @@
 # Community 136
 
-> 32 nodes
+> 52 nodes
 
 ## Key Concepts
 
-- **7zDec.c** (21 connections) — `extern/lzma/7zDec.c`
-- **SzFolder_Decode2()** (14 connections) — `extern/lzma/7zDec.c`
-- **SzAr_DecodeFolder()** (11 connections) — `extern/lzma/7zDec.c`
-- **SzDecodeLzma()** (11 connections) — `extern/lzma/7zDec.c`
-- **SzDecodeLzma2()** (10 connections) — `extern/lzma/7zDec.c`
-- **Bcj2.h** (9 connections) — `extern/lzma/Bcj2.h`
-- **UInt64** (9 connections) — `extern/lzma/7zTypes.h`
-- **Byte** (7 connections)
-- **SzDecodeCopy()** (6 connections) — `extern/lzma/7zDec.c`
-- **ILookInStreamPtr** (6 connections)
-- **IS_MAIN_METHOD()** (5 connections) — `extern/lzma/7zDec.c`
-- **IS_SUPPORTED_CODER()** (5 connections) — `extern/lzma/7zDec.c`
-- **LzmaDec.h** (5 connections) — `extern/lzma/LzmaDec.h`
-- **Lzma2Dec.h** (5 connections) — `extern/lzma/Lzma2Dec.h`
-- **CheckSupportedFolder()** (4 connections) — `extern/lzma/7zDec.c`
-- **Bcj2.c** (4 connections) — `extern/lzma/Bcj2.c`
-- **ReadByte()** (3 connections) — `extern/lzma/7zDec.c`
-- **Bcj2Dec_Init()** (3 connections) — `extern/lzma/Bcj2.c`
-- **typedef()** (2 connections) — `extern/lzma/Lzma2Dec.h`
-- **CSzFolder** (2 connections)
-- **UInt32** (2 connections)
-- **CBcj2Dec** (2 connections) — `extern/lzma/Bcj2.h`
-- **ELzma2ParseStatus** (2 connections) — `extern/lzma/Lzma2Dec.h`
-- **CSzCoderInfo** (1 connections)
-- **CSzAr** (1 connections)
-- *... and 7 more nodes in this community*
+- **retro_run()** (34 connections) — `src/libretro/neost_libretro.cpp`
+- **Où en est le cœur** (24 connections) — `docs/LIBRETRO.md`
+- **FalconAudio** (15 connections) — `src/core/AudioMix.hpp`
+- **.peek16()** (13 connections) — `src/core/Bus.hpp`
+- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
+- **.desktopMouseMove()** (10 connections) — `src/core/Machine.hpp`
+- **.inserted()** (10 connections) — `src/io/Fdc.hpp`
+- **Face à hatariB (2026-12-03)** (10 connections) — `docs/LIBRETRO.md`
+- **.setWriteOverlay()** (9 connections) — `src/io/Acsi.hpp`
+- **applyPointer()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **.setOverlayOrigin()** (8 connections) — `src/io/Acsi.hpp`
+- **.desktopMouse_()** (8 connections) — `src/core/Machine.hpp`
+- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **.Tt()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.motorOn()** (7 connections) — `src/io/Fdc.hpp`
+- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
+- **.desktopLineABase_()** (6 connections) — `src/core/Machine.hpp`
+- **.desktopMousePosition()** (6 connections) — `src/core/Machine.hpp`
+- **.setMediaPathResolver()** (6 connections) — `src/io/Fdc.hpp`
+- **Cœur libretro** (6 connections) — `TODO.md`
+- **.finishFrame()** (5 connections) — `src/core/Shifter.hpp`
+- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **ttNvramToMachine()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **updateDriveLeds()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **MissingHw** (4 connections) — `src/core/MachineType.hpp`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 74](Community_74.md) (16 shared connections)
-- [Community 164](Community_164.md) (12 shared connections)
-- [Community 305](Community_305.md) (5 shared connections)
-- [Community 101](Community_101.md) (5 shared connections)
-- [Community 263](Community_263.md) (2 shared connections)
-- [Community 285](Community_285.md) (2 shared connections)
-- [Community 704](Community_704.md) (2 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 755](Community_755.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 76](Community_76.md) (39 shared connections)
+- [Community 823](Community_823.md) (10 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 103](Community_103.md) (7 shared connections)
+- [Community 12](Community_12.md) (7 shared connections)
+- [Community 576](Community_576.md) (5 shared connections)
+- [Community 40](Community_40.md) (5 shared connections)
+- [Community 117](Community_117.md) (4 shared connections)
+- [Community 447](Community_447.md) (4 shared connections)
+- [Community 98](Community_98.md) (4 shared connections)
+- [Community 795](Community_795.md) (3 shared connections)
+- [Community 605](Community_605.md) (3 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zDec.c`
-- `extern/lzma/7zTypes.h`
-- `extern/lzma/Bcj2.c`
-- `extern/lzma/Bcj2.h`
-- `extern/lzma/Lzma2Dec.h`
-- `extern/lzma/LzmaDec.h`
+- `CHANGELOG.md`
+- `TODO.md`
+- `docs/LIBRETRO.md`
+- `src/core/AudioMix.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Shifter.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/libretro/neost_libretro.cpp`
+- `tests/tt_scsi_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 92 (90%)
-- INFERRED: 10 (10%)
+- EXTRACTED: 100 (44%)
+- INFERRED: 126 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,38 +1,43 @@
 # Community 719
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **main()** (8 connections) — `tests/nat_backend_test.cpp`
-- **NatBackend::available()** (6 connections) — `src/net/NatBackend.cpp`
-- **nat_backend_test.cpp** (6 connections) — `tests/nat_backend_test.cpp`
-- **.recv()** (4 connections) — `src/net/NatBackend.hpp`
-- **.send()** (3 connections) — `src/net/NatBackend.hpp`
-- **check()** (2 connections) — `tests/nat_backend_test.cpp`
-- **vector** (1 connections)
-- **natpacket** (1 connections)
-- **socketcompat** (1 connections)
+- **produceAudioFrame()** (9 connections) — `src/web/main_web.cpp`
+- **mainLoopBody()** (7 connections) — `src/web/main_web.cpp`
+- **neost_web_parked_frame()** (7 connections) — `src/web/main_web.cpp`
+- **runDueFrames()** (7 connections) — `src/web/main_web.cpp`
+- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
+- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
+- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
+- **wsAfterFrame()** (4 connections) — `src/web/main_web.cpp`
+- **wsBeforeFrame()** (3 connections) — `src/web/main_web.cpp`
+- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
+- **function** (2 connections)
 
 ## Relationships
 
-- [Community 69](Community_69.md) (4 shared connections)
-- [Community 100](Community_100.md) (4 shared connections)
-- [Community 620](Community_620.md) (3 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 68](Community_68.md) (17 shared connections)
+- [Community 668](Community_668.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 259](Community_259.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 701](Community_701.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
-- `tests/nat_backend_test.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (78%)
-- INFERRED: 5 (22%)
+- EXTRACTED: 37 (84%)
+- INFERRED: 7 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

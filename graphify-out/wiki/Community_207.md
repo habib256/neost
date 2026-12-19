@@ -1,62 +1,70 @@
 # Community 207
 
-> 81 nodes
+> 91 nodes
 
 ## Key Concepts
 
-- **loadContent()** (101 connections) — `src/libretro/neost_libretro.cpp`
-- **string** (54 connections)
-- **notify()** (33 connections) — `src/libretro/neost_libretro.cpp`
-- **mountHardDisk()** (26 connections) — `src/libretro/neost_libretro.cpp`
-- **unpackArchive()** (22 connections) — `src/libretro/neost_libretro.cpp`
-- **mountDisk()** (19 connections) — `src/libretro/neost_libretro.cpp`
-- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **chooseTos()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **Machine** (17 connections)
-- **extOf()** (16 connections) — `src/libretro/neost_libretro.cpp`
-- **setupDriveB()** (15 connections) — `src/libretro/neost_libretro.cpp`
-- **floppyFile()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- **privateFolder()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- **checkBootFailed()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **readM3u()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **vector** (13 connections)
-- **lower()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **mountCd()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **mountInstalledDisks()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **privateCopy()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **path** (12 connections)
-- **changeCd()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **mountPlayerFolder()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **neostSaveDir()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
-- *... and 56 more nodes in this community*
+- **shutil** (149 connections)
+- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
+- **run_fx68k_bench.py** (22 connections) — `tools/run_fx68k_bench.py`
+- **check_workstation_gui.py** (17 connections) — `tools/check_workstation_gui.py`
+- **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
+- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
+- **run_linux.py** (15 connections) — `tools/run_linux.py`
+- **main()** (14 connections) — `tools/run_fx68k_bench.py`
+- **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
+- **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
+- **main()** (11 connections) — `tools/run_stblitter_bench.py`
+- **run_one()** (10 connections) — `tools/libretro_corpus.py`
+- **default_module()** (10 connections) — `tools/run_libretro.py`
+- **run_net()** (10 connections) — `tools/run_linux.py`
+- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
+- **capture()** (9 connections) — `tools/make_ref_traces.py`
+- **run_ssh()** (8 connections) — `tools/run_linux.py`
+- **main()** (8 connections) — `tools/libretro_netplay.py`
+- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
+- **make_disk()** (7 connections) — `tools/run_linux.py`
+- **check_boot()** (7 connections) — `tools/check_workstation_gui.py`
+- **main()** (7 connections) — `tools/libretro_corpus.py`
+- **worker()** (7 connections) — `tools/libretro_sync_campaign.py`
+- **ipl_sweep()** (7 connections) — `tools/run_fx68k_bench.py`
+- **run_check()** (7 connections) — `tools/run_linux.py`
+- *... and 66 more nodes in this community*
 
 ## Relationships
 
-- [Community 846](Community_846.md) (90 shared connections)
-- [Community 284](Community_284.md) (55 shared connections)
-- [Community 287](Community_287.md) (17 shared connections)
-- [Community 40](Community_40.md) (16 shared connections)
-- [Community 541](Community_541.md) (15 shared connections)
-- [Community 299](Community_299.md) (9 shared connections)
-- [Community 172](Community_172.md) (8 shared connections)
-- [Community 51](Community_51.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 401](Community_401.md) (5 shared connections)
-- [Community 239](Community_239.md) (4 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
+- [Community 733](Community_733.md) (56 shared connections)
+- [Community 3](Community_3.md) (42 shared connections)
+- [Community 557](Community_557.md) (29 shared connections)
+- [Community 195](Community_195.md) (18 shared connections)
+- [Community 696](Community_696.md) (17 shared connections)
+- [Community 39](Community_39.md) (13 shared connections)
+- [Community 42](Community_42.md) (13 shared connections)
+- [Community 38](Community_38.md) (11 shared connections)
+- [Community 565](Community_565.md) (9 shared connections)
+- [Community 54](Community_54.md) (8 shared connections)
+- [Community 646](Community_646.md) (7 shared connections)
+- [Community 252](Community_252.md) (6 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Fdc.hpp`
-- `src/libretro/neost_libretro.cpp`
-- `src/util/ImageKey.hpp`
+- `tools/check_workstation_gui.py`
+- `tools/libretro_corpus.py`
+- `tools/libretro_frontend.py`
+- `tools/libretro_netplay.py`
+- `tools/libretro_sync_campaign.py`
+- `tools/make_ref_traces.py`
+- `tools/run_fx68k_bench.py`
+- `tools/run_libretro.py`
+- `tools/run_linux.py`
+- `tools/run_megaste_diag.py`
+- `tools/run_stblitter_bench.py`
+- `tools/workstation.py`
 
 ## Audit Trail
 
-- EXTRACTED: 426 (79%)
-- INFERRED: 114 (21%)
+- EXTRACTED: 436 (98%)
+- INFERRED: 8 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

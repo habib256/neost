@@ -1,78 +1,78 @@
 # Community 605
 
-> 174 nodes
+> 231 nodes
 
 ## Key Concepts
 
-- **.runTo()** (114 connections) — `src/core/Scheduler.hpp`
-- **.setCallback()** (103 connections) — `src/core/Scheduler.hpp`
-- **.write8()** (74 connections) — `src/io/Mfp.hpp`
-- **.read8()** (72 connections) — `src/io/Mfp.hpp`
-- **.setLiveClock()** (69 connections) — `src/core/Scheduler.hpp`
-- **.nextDue()** (59 connections) — `src/core/Scheduler.hpp`
-- **.rawCyclesUntil()** (51 connections) — `src/core/Scheduler.hpp`
-- **.now()** (44 connections) — `src/core/Scheduler.hpp`
-- **.serialize()** (42 connections) — `src/core/Scheduler.hpp`
-- **.reset()** (41 connections) — `src/io/Fdc.hpp`
-- **.reset()** (40 connections) — `src/core/YM2149.hpp`
-- **.write8()** (28 connections) — `src/io/Ikbd.hpp`
-- **.setScheduler()** (28 connections) — `src/io/Fdc.hpp`
-- **.setPortASink()** (26 connections) — `src/core/YM2149.hpp`
-- **testDmaSoundMono()** (25 connections) — `tests/dmasound_mono_logic.cpp`
-- **.setScheduler()** (24 connections) — `src/io/Mfp.hpp`
-- **.setHostWriteBack()** (23 connections) — `src/io/Fdc.hpp`
-- **.serialize()** (21 connections) — `src/io/Mfp.hpp`
-- **.cyclesUntil()** (21 connections) — `src/core/Scheduler.hpp`
-- **testMfpAsyncBreak()** (21 connections) — `tests/mfp_async_break_logic.cpp`
-- **.setScheduler()** (20 connections) — `src/io/Ikbd.hpp`
-- **testFdcTiming()** (18 connections) — `tests/fdc_timing_logic.cpp`
-- **testMfpTurnaround()** (18 connections) — `tests/mfp_turnaround_logic.cpp`
-- **.setSoundSink()** (17 connections) — `src/io/Fdc.hpp`
-- **testMfpRxTiming()** (17 connections) — `tests/mfp_rx_timing_logic.cpp`
-- *... and 149 more nodes in this community*
+- **main()** (275 connections) — `tests/selftest_logic.cpp`
+- **.saver()** (136 connections) — `src/core/StateArchive.hpp`
+- **.loader()** (135 connections) — `src/core/StateArchive.hpp`
+- **selftest_logic.cpp** (135 connections) — `tests/selftest_logic.cpp`
+- **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
+- **checkBool()** (58 connections) — `tests/selftest_logic.cpp`
+- **.write8()** (44 connections) — `src/core/YM2149.hpp`
+- **.run()** (36 connections) — `src/core/Cpu68k.hpp`
+- **checkStr()** (27 connections) — `tests/selftest_logic.cpp`
+- **.saveState()** (25 connections) — `src/core/Machine.hpp`
+- **Disquette (FDC WD1772 + DMA)** (24 connections) — `docs/IMPLEMENTED.md`
+- **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
+- **checkInt()** (22 connections) — `tests/selftest_logic.cpp`
+- **testFalcon040Profile()** (21 connections) — `tests/selftest_logic.cpp`
+- **Audio** (21 connections) — `docs/IMPLEMENTED.md`
+- **testAndroidRoms()** (20 connections) — `tests/selftest_logic.cpp`
+- **testFalconNvram()** (19 connections) — `tests/falcon_nvram_logic.cpp`
+- **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
+- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
+- **testMidiZones()** (17 connections) — `tests/selftest_logic.cpp`
+- **testDataCycle030()** (15 connections) — `tests/selftest_logic.cpp`
+- **testDataCycleNested030()** (15 connections) — `tests/selftest_logic.cpp`
+- **testMfpTimerLiveRead()** (15 connections) — `tests/selftest_logic.cpp`
+- **.synthesizeFrame()** (14 connections) — `src/core/YM2149.hpp`
+- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
+- *... and 206 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (119 shared connections)
-- [Community 592](Community_592.md) (57 shared connections)
-- [Community 128](Community_128.md) (52 shared connections)
-- [Community 405](Community_405.md) (48 shared connections)
-- [Community 545](Community_545.md) (43 shared connections)
-- [Community 12](Community_12.md) (37 shared connections)
-- [Community 7](Community_7.md) (37 shared connections)
-- [Community 419](Community_419.md) (28 shared connections)
-- [Community 71](Community_71.md) (22 shared connections)
-- [Community 206](Community_206.md) (20 shared connections)
-- [Community 292](Community_292.md) (16 shared connections)
-- [Community 20](Community_20.md) (15 shared connections)
+- [Community 593](Community_593.md) (113 shared connections)
+- [Community 405](Community_405.md) (98 shared connections)
+- [Community 423](Community_423.md) (45 shared connections)
+- [Community 795](Community_795.md) (43 shared connections)
+- [Community 802](Community_802.md) (35 shared connections)
+- [Community 292](Community_292.md) (28 shared connections)
+- [Community 40](Community_40.md) (28 shared connections)
+- [Community 664](Community_664.md) (23 shared connections)
+- [Community 27](Community_27.md) (22 shared connections)
+- [Community 757](Community_757.md) (22 shared connections)
+- [Community 800](Community_800.md) (21 shared connections)
+- [Community 151](Community_151.md) (19 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.cpp`
-- `src/core/Scheduler.hpp`
+- `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
+- `docs/TT_BRINGUP.md`
+- `src/audio/MidiInHost.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/core/StateArchive.hpp`
 - `src/core/YM2149.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Ikbd.hpp`
-- `src/io/Mfp.hpp`
-- `tests/acsi_transfer_logic.cpp`
+- `src/io/Rtc.hpp`
 - `tests/acsi_write_destination_logic.cpp`
+- `tests/blitter_reset_instruction_logic.cpp`
 - `tests/blitter_rmw_logic.cpp`
-- `tests/blitter_share_gap_logic.cpp`
-- `tests/cdrom_logic.cpp`
-- `tests/dmasound_mono_logic.cpp`
+- `tests/dmasound_microwire_byte_logic.cpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
+- `tests/dmasound_state_bounds_logic.cpp`
 - `tests/falcon_ide_logic.cpp`
+- `tests/falcon_nvram_logic.cpp`
 - `tests/fdc_acsi_logic.cpp`
-- `tests/fdc_force_interrupt_logic.cpp`
-- `tests/fdc_live_media_logic.cpp`
 - `tests/fdc_media_change_logic.cpp`
-- `tests/fdc_mount_guard_logic.cpp`
-- `tests/fdc_register_logic.cpp`
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `tests/gemdos_dta_reuse_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 320 (23%)
-- INFERRED: 1100 (77%)
+- EXTRACTED: 873 (55%)
+- INFERRED: 710 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

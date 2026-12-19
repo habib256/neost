@@ -1,77 +1,63 @@
 # Community 545
 
-> 137 nodes
+> 96 nodes
 
 ## Key Concepts
 
-- **.schedule()** (58 connections) — `src/core/Scheduler.hpp`
 - **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
 - **Source** (52 connections) — `src/core/Scheduler.hpp`
-- **.cancel()** (50 connections) — `src/core/Scheduler.hpp`
-- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
-- **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
-- **.scheduleFrameEvents()** (19 connections) — `src/core/Machine.hpp`
-- **Modèle d'horloge (`Machine::runFrame`)** (19 connections) — `DEV.md`
-- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
-- **.runTo()** (13 connections) — `src/core/Crossbar.hpp`
-- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
-- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
-- **.runMfpTimersTo()** (10 connections) — `src/core/Scheduler.hpp`
-- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
-- **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
-- **Machine::syncDsp()** (9 connections) — `src/core/Machine.cpp`
-- **.scanNextDue()** (9 connections) — `src/core/Scheduler.hpp`
+- **.stepInstruction()** (24 connections) — `src/core/Machine.hpp`
+- **Machine::runFrameBody_()** (11 connections) — `src/core/Machine.cpp`
 - **.syncTo()** (9 connections) — `src/core/Scheduler.hpp`
-- **Machine::armDspSlice()** (8 connections) — `src/core/Machine.cpp`
-- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
-- **.advanceMicrowire()** (7 connections) — `src/core/DmaSound.hpp`
-- **.syncDsp()** (7 connections) — `src/core/Machine.hpp`
-- **.tbiLevelAt()** (7 connections) — `src/core/Machine.hpp`
-- **.timerBEdgeCycle()** (7 connections) — `src/core/Machine.hpp`
-- **kHblOff()** (7 connections) — `src/core/Machine.cpp`
-- *... and 112 more nodes in this community*
+- **Rig** (8 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **.Rig()** (7 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.addStolenCycles()** (6 connections) — `src/core/Scheduler.hpp`
+- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
+- **.frameRelCycle()** (5 connections) — `src/core/Machine.hpp`
+- **.endRun()** (5 connections) — `src/core/Scheduler.hpp`
+- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
+- **function** (5 connections)
+- **.beginFrame_()** (4 connections) — `src/core/Machine.hpp`
+- **.finalizeFrame_()** (4 connections) — `src/core/Machine.hpp`
+- **.Rig()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **.beginRun()** (3 connections) — `src/core/Scheduler.hpp`
+- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
+- **.video()** (2 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
+- **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
+- **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
+- **.setEndSlice()** (2 connections) — `src/core/Scheduler.hpp`
+- **Callback** (2 connections)
+- **endSlice_** (2 connections) — `src/core/Scheduler.hpp`
+- *... and 71 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (59 shared connections)
-- [Community 605](Community_605.md) (43 shared connections)
-- [Community 10](Community_10.md) (29 shared connections)
-- [Community 5](Community_5.md) (24 shared connections)
-- [Community 7](Community_7.md) (22 shared connections)
-- [Community 71](Community_71.md) (18 shared connections)
-- [Community 172](Community_172.md) (17 shared connections)
-- [Community 85](Community_85.md) (11 shared connections)
-- [Community 27](Community_27.md) (9 shared connections)
-- [Community 13](Community_13.md) (9 shared connections)
-- [Community 25](Community_25.md) (9 shared connections)
-- [Community 163](Community_163.md) (7 shared connections)
+- [Community 593](Community_593.md) (23 shared connections)
+- [Community 6](Community_6.md) (21 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 71](Community_71.md) (5 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 605](Community_605.md) (5 shared connections)
+- [Community 163](Community_163.md) (4 shared connections)
+- [Community 576](Community_576.md) (2 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
+- [Community 795](Community_795.md) (1 shared connections)
+- [Community 800](Community_800.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `docs/CPU_SWAP_GATE.md`
-- `docs/PERFORMANCE.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/Cpu68k.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/Scheduler.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/FalconIde.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/IkbdMcu.cpp`
-- `src/io/Mfp.hpp`
-- `src/io/MidiAcia.cpp`
+- `tests/machine_fdc_media_vbl_logic.cpp`
+- `tests/machine_timer_b_aer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 251 (47%)
-- INFERRED: 286 (53%)
+- EXTRACTED: 145 (74%)
+- INFERRED: 51 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

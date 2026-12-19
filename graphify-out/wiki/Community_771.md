@@ -1,42 +1,38 @@
 # Community 771
 
-> 15 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **stx_read_address_crc_logic.cpp** (22 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **testStxReadAddressCrc()** (7 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **writeImage()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **idBytes()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **put16()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **put32()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **readAddress()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **checksum()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **vector** (3 connections)
-- **.equal()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **main()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **path** (1 connections)
-- **count** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **failures** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (8 connections) — `CHANGELOG.md`
+- **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
+- **cpuHzInt()** (4 connections) — `src/core/Pacing.hpp`
+- **.fps()** (3 connections) — `src/core/Pacing.hpp`
+- **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
+- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
-- [Community 800](Community_800.md) (5 shared connections)
-- [Community 663](Community_663.md) (3 shared connections)
-- [Community 194](Community_194.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 823](Community_823.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 193](Community_193.md) (2 shared connections)
+- [Community 613](Community_613.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_read_address_crc_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 11 (50%)
+- INFERRED: 11 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

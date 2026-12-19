@@ -4,32 +4,30 @@
 
 ## Key Concepts
 
-- **debugger_logic.cpp** (13 connections) — `tests/debugger_logic.cpp`
-- **testDebuggerLogic()** (6 connections) — `tests/debugger_logic.cpp`
-- **check()** (4 connections) — `tests/debugger_logic.cpp`
-- **testKeys()** (4 connections) — `tests/debugger_logic.cpp`
-- **testMachineBeam()** (3 connections) — `tests/debugger_logic.cpp`
-- **testZones()** (3 connections) — `tests/debugger_logic.cpp`
+- **.clear()** (6 connections) — `src/io/ImageUndo.hpp`
+- **.attach()** (5 connections) — `src/io/UsbDevice.hpp`
+- **.setOn()** (4 connections) — `src/io/ImageUndo.hpp`
+- **.setUndo()** (2 connections) — `src/io/UsbDevice.hpp`
+- **string** (2 connections)
+- **Kind** (2 connections)
 
 ## Relationships
 
-- [Community 333](Community_333.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 800](Community_800.md) (2 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 663](Community_663.md) (1 shared connections)
+- [Community 147](Community_147.md) (3 shared connections)
+- [Community 22](Community_22.md) (2 shared connections)
+- [Community 69](Community_69.md) (2 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/debugger_logic.cpp`
+- `src/io/ImageUndo.hpp`
+- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (86%)
-- INFERRED: 3 (14%)
+- EXTRACTED: 11 (73%)
+- INFERRED: 4 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

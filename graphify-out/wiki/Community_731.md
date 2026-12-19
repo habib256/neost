@@ -1,36 +1,39 @@
 # Community 731
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.acsiDmaTransfer()** (4 connections) — `src/io/Fdc.hpp`
-- **.onAcsiIrq()** (3 connections) — `src/io/Fdc.hpp`
-- **SCSI du TT** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **TosInstall.cpp** (19 connections) — `src/gui/TosInstall.cpp`
+- **drawTosInstall()** (6 connections) — `src/gui/TosInstall.cpp`
+- **installDroppedTos()** (5 connections) — `src/gui/TosInstall.cpp`
+- **userRomsDir()** (5 connections) — `src/gui/TosInstall.cpp`
+- **userRomsDirPath()** (5 connections) — `src/gui/TosInstall.cpp`
+- **string** (4 connections)
+- **App** (4 connections)
+- **modelLabel()** (3 connections) — `src/gui/TosInstall.cpp`
+- **ConfigUi** (1 connections)
 
 ## Relationships
 
-- [Community 12](Community_12.md) (3 shared connections)
-- [Community 103](Community_103.md) (3 shared connections)
-- [Community 206](Community_206.md) (1 shared connections)
-- [Community 273](Community_273.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
-- [Community 747](Community_747.md) (1 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
+- [Community 604](Community_604.md) (3 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 531](Community_531.md) (2 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 663](Community_663.md) (1 shared connections)
+- [Community 800](Community_800.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Fdc.hpp`
+- `src/gui/TosInstall.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (53%)
-- INFERRED: 8 (47%)
+- EXTRACTED: 32 (89%)
+- INFERRED: 4 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

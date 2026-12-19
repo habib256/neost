@@ -1,17 +1,10 @@
 # Community 152
 
-> 38 nodes
+> 31 nodes
 
 ## Key Concepts
 
 - **Track** (35 connections) — `src/io/StxImage.hpp`
-- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
-- **vector** (7 connections)
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **.sttBytes()** (2 connections) — `src/io/StxImage.hpp`
-- **data** (2 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
 - **added** (1 connections) — `src/io/StxImage.hpp`
 - **blockSize** (1 connections) — `src/io/StxImage.hpp`
 - **capturedDensity** (1 connections) — `src/io/StxImage.hpp`
@@ -29,20 +22,21 @@
 - **pTrackImage** (1 connections) — `src/io/StxImage.hpp`
 - **recordType** (1 connections) — `src/io/StxImage.hpp`
 - **revolutionBytes** (1 connections) — `src/io/StxImage.hpp`
-- *... and 13 more nodes in this community*
+- **saveTrackIndex** (1 connections) — `src/io/StxImage.hpp`
+- **sectors** (1 connections) — `src/io/StxImage.hpp`
+- **sectorsCount** (1 connections) — `src/io/StxImage.hpp`
+- **sttSectorData** (1 connections) — `src/io/StxImage.hpp`
+- **timingFlags** (1 connections) — `src/io/StxImage.hpp`
+- **timingSize** (1 connections) — `src/io/StxImage.hpp`
+- **trackImageSize** (1 connections) — `src/io/StxImage.hpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 363](Community_363.md) (2 shared connections)
-- [Community 212](Community_212.md) (2 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
+- [Community 674](Community_674.md) (2 shared connections)
+- [Community 363](Community_363.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
-- [Community 538](Community_538.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 705](Community_705.md) (1 shared connections)
-- [Community 181](Community_181.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 48 (91%)
-- INFERRED: 5 (9%)
+- EXTRACTED: 35 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

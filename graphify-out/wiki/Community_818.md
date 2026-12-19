@@ -1,27 +1,25 @@
 # Community 818
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Source** (6 connections) — `src/core/Crossbar.hpp`
-- **Adc** (1 connections) — `src/core/Crossbar.hpp`
-- **DmaPlay** (1 connections) — `src/core/Crossbar.hpp`
-- **DspXmit** (1 connections) — `src/core/Crossbar.hpp`
-- **ExtIn** (1 connections) — `src/core/Crossbar.hpp`
+- **View** (4 connections) — `src/core/DisasmNav.hpp`
+- **cursor** (1 connections) — `src/core/DisasmNav.hpp`
+- **rows** (1 connections) — `src/core/DisasmNav.hpp`
+- **top** (1 connections) — `src/core/DisasmNav.hpp`
 
 ## Relationships
 
-- [Community 179](Community_179.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `src/core/DisasmNav.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

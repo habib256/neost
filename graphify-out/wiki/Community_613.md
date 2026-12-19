@@ -1,47 +1,45 @@
 # Community 613
 
-> 18 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **WorkstationShutdown** (22 connections) — `src/WorkstationBoot.hpp`
-- **drawStuck()** (9 connections) — `src/gui/WorkstationSession.cpp`
-- **workstationGuestExited()** (9 connections) — `src/gui/WorkstationSession.cpp`
-- **.stuck()** (4 connections) — `src/WorkstationBoot.hpp`
-- **.cancel()** (3 connections) — `src/WorkstationBoot.hpp`
-- **.keepWaiting()** (3 connections) — `src/WorkstationBoot.hpp`
-- **.stop()** (2 connections) — `src/WorkstationBoot.hpp`
-- **.start()** (2 connections) — `src/WorkstationBoot.hpp`
-- **.beforeFrame()** (1 connections) — `src/WorkstationBoot.hpp`
-- **.seconds()** (1 connections) — `src/WorkstationBoot.hpp`
-- **drawn_** (1 connections) — `src/WorkstationBoot.hpp`
-- **drawnBefore_** (1 connections) — `src/WorkstationBoot.hpp`
-- **first_** (1 connections) — `src/WorkstationBoot.hpp`
-- **frame_** (1 connections) — `src/WorkstationBoot.hpp`
-- **kAlertSeconds** (1 connections) — `src/WorkstationBoot.hpp`
-- **kAnswerSeconds** (1 connections) — `src/WorkstationBoot.hpp`
-- **kSettleSeconds** (1 connections) — `src/WorkstationBoot.hpp`
-- **quiet_** (1 connections) — `src/WorkstationBoot.hpp`
+- **AudioPacer** (15 connections) — `src/core/Pacing.hpp`
+- **7. 📦 Livraison et interface** (7 connections) — `TODO.md`
+- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
+- **.nominalSamplesForFrame()** (4 connections) — `src/core/Pacing.hpp`
+- **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
+- **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
+- **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
+- **.carry()** (1 connections) — `src/core/Pacing.hpp`
+- **kMaxAdjust** (1 connections) — `src/core/Pacing.hpp`
+- **kServoDivisor** (1 connections) — `src/core/Pacing.hpp`
+- **volSmooth_** (1 connections) — `src/core/Pacing.hpp`
+- **Prochains chantiers de l'interface *(auteur, 2026-12-17, dans cet ordre)*** (1 connections) — `TODO.md`
+- **Scène démo et outils de développement** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 381](Community_381.md) (8 shared connections)
-- [Community 377](Community_377.md) (5 shared connections)
-- [Community 783](Community_783.md) (1 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
+- [Community 94](Community_94.md) (5 shared connections)
+- [Community 193](Community_193.md) (5 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 771](Community_771.md) (1 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
 
 ## Source Files
 
-- `src/WorkstationBoot.hpp`
-- `src/gui/WorkstationSession.cpp`
+- `TODO.md`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (73%)
-- INFERRED: 11 (27%)
+- EXTRACTED: 20 (65%)
+- INFERRED: 11 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,37 +1,50 @@
 # Community 256
 
-> 14 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Listing** (12 connections) — `src/core/NfHostFs.cpp`
-- **Cookie** (12 connections) — `src/core/NfHostFs.cpp`
-- **Directory** (2 connections) — `src/core/NfHostFs.cpp`
-- **detached** (1 connections) — `src/core/NfHostFs.cpp`
-- **dev** (1 connections) — `src/core/NfHostFs.cpp`
-- **locks** (1 connections) — `src/core/NfHostFs.cpp`
-- **path** (1 connections) — `src/core/NfHostFs.cpp`
-- **refs** (1 connections) — `src/core/NfHostFs.cpp`
-- **address** (1 connections) — `src/core/NfHostFs.cpp`
-- **ancestors** (1 connections) — `src/core/NfHostFs.cpp`
-- **dir** (1 connections) — `src/core/NfHostFs.cpp`
-- **index** (1 connections) — `src/core/NfHostFs.cpp`
-- **pending** (1 connections) — `src/core/NfHostFs.cpp`
-- **shortNames** (1 connections) — `src/core/NfHostFs.cpp`
+- **Rig** (26 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **live** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
 
 ## Relationships
 
-- [Community 497](Community_497.md) (6 shared connections)
-- [Community 140](Community_140.md) (5 shared connections)
+- [Community 593](Community_593.md) (6 shared connections)
+- [Community 206](Community_206.md) (5 shared connections)
+- [Community 795](Community_795.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.cpp`
+- `tests/fdc_force_interrupt_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

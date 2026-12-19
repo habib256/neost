@@ -33,9 +33,9 @@
 
 ## Relationships
 
-- [Community 44](Community_44.md) (5 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 464](Community_464.md) (3 shared connections)
+- [Community 676](Community_676.md) (7 shared connections)
+- [Community 763](Community_763.md) (4 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 - [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files

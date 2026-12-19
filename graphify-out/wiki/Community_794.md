@@ -1,24 +1,24 @@
 # Community 794
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Stop** (7 connections) — `src/core/BreakList.hpp`
-- **index** (1 connections) — `src/core/BreakList.hpp`
-- **known** (1 connections) — `src/core/BreakList.hpp`
-- **reason** (1 connections) — `src/core/BreakList.hpp`
-- **resume** (1 connections) — `src/core/BreakList.hpp`
+- **retro_game_geometry** (7 connections) — `src/libretro/libretro.h`
+- **aspect_ratio** (1 connections) — `src/libretro/libretro.h`
+- **base_height** (1 connections) — `src/libretro/libretro.h`
+- **base_width** (1 connections) — `src/libretro/libretro.h`
+- **max_height** (1 connections) — `src/libretro/libretro.h`
+- **max_width** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BreakList.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 

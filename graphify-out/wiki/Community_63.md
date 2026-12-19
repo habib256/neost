@@ -8,7 +8,6 @@
 - **FPU** (92 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **FPU.cpp** (65 connections) — `extern/moira/Moira/FPU/FPU.cpp`
 - **.resolveNan()** (46 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.fromBits()** (22 connections) — `extern/moira/Moira/FPU/MFloat80.h`
 - **.mantissa()** (22 connections) — `extern/moira/Moira/FPU/MFloat80.h`
 - **.biasedExponent()** (18 connections) — `extern/moira/Moira/FPU/MFloat80.h`
 - **.fmod()** (14 connections) — `extern/moira/Moira/FPU/FPU.h`
@@ -27,24 +26,25 @@
 - **.fscal()** (8 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **.fsgldiv()** (8 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **remainder()** (8 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **.fromLongDouble()** (7 connections) — `extern/moira/Moira/FPU/MFloat80.h`
 - **.signExp()** (7 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **divide()** (7 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **.fintrz()** (6 connections) — `extern/moira/Moira/FPU/FPU.h`
 - *... and 87 more nodes in this community*
 
 ## Relationships
 
-- [Community 169](Community_169.md) (102 shared connections)
-- [Community 202](Community_202.md) (85 shared connections)
-- [Community 411](Community_411.md) (23 shared connections)
-- [Community 2](Community_2.md) (19 shared connections)
-- [Community 614](Community_614.md) (11 shared connections)
-- [Community 576](Community_576.md) (10 shared connections)
+- [Community 169](Community_169.md) (97 shared connections)
+- [Community 202](Community_202.md) (84 shared connections)
+- [Community 411](Community_411.md) (38 shared connections)
+- [Community 2](Community_2.md) (20 shared connections)
 - [Community 112](Community_112.md) (8 shared connections)
-- [Community 656](Community_656.md) (8 shared connections)
-- [Community 16](Community_16.md) (3 shared connections)
+- [Community 424](Community_424.md) (7 shared connections)
+- [Community 412](Community_412.md) (5 shared connections)
+- [Community 656](Community_656.md) (5 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
 - [Community 0](Community_0.md) (2 shared connections)
-- [Community 391](Community_391.md) (2 shared connections)
 - [Community 26](Community_26.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 418 (71%)
-- INFERRED: 172 (29%)
+- EXTRACTED: 412 (71%)
+- INFERRED: 168 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

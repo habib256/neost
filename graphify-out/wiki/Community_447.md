@@ -1,50 +1,67 @@
 # Community 447
 
-> 17 nodes
+> 49 nodes
 
 ## Key Concepts
 
-- **Parser** (13 connections) — `src/audio/MidiMessageParser.hpp`
-- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
-- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (6 connections) — `CHANGELOG.md`
-- **shortMessageLength()** (4 connections) — `src/audio/MidiMessageParser.hpp`
-- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
-- **dataBytesFor()** (3 connections) — `src/audio/MidiMessageParser.hpp`
-- **.portAvailable()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **kMaxSysex** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **needed_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **status_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **sysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **sysexTooLong_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **.hasNativeFrame()** (28 connections) — `src/core/Shifter.hpp`
+- **stContentRegion()** (28 connections) — `src/core/Framing.cpp`
+- **Vidéo (Shifter)** (16 connections) — `docs/IMPLEMENTED.md`
+- **drawStScreen()** (13 connections) — `src/gui/StScreenView.cpp`
+- **frameRect()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **ContentRegion** (11 connections) — `src/core/Framing.hpp`
+- **drawStKiosk()** (11 connections) — `src/gui/StScreenView.cpp`
+- **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
+- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
+- **.activeTop()** (9 connections) — `src/core/Shifter.hpp`
+- **.activeWidth()** (9 connections) — `src/core/Shifter.hpp`
+- **Machine::beamPosition()** (8 connections) — `src/core/Machine.cpp`
+- **.activeHeight()** (8 connections) — `src/core/Shifter.hpp`
+- **.activeLeft()** (7 connections) — `src/core/Shifter.hpp`
+- **.snapLiveTop()** (6 connections) — `src/core/Shifter.hpp`
+- **displayScale()** (6 connections) — `src/core/Framing.cpp`
+- **fitScreen()** (6 connections) — `src/gui/StScreenView.cpp`
+- **.snapBordersOpen()** (5 connections) — `src/core/Shifter.hpp`
+- **.supportsPalTop()** (5 connections) — `src/core/Shifter.hpp`
+- **.palTopBackgroundRows()** (4 connections) — `src/core/Shifter.hpp`
+- **Shifter::paletteChangedInDisplay()** (4 connections) — `src/core/Shifter.cpp`
+- **Shifter::paletteChangedMidLine()** (4 connections) — `src/core/Shifter.cpp`
+- **.snapLiveHeight()** (4 connections) — `src/core/Shifter.hpp`
+- **.videlColumnUnits()** (4 connections) — `src/core/Shifter.hpp`
+- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 220](Community_220.md) (3 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 128](Community_128.md) (2 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 5](Community_5.md) (31 shared connections)
+- [Community 182](Community_182.md) (18 shared connections)
+- [Community 604](Community_604.md) (10 shared connections)
+- [Community 823](Community_823.md) (7 shared connections)
+- [Community 136](Community_136.md) (4 shared connections)
+- [Community 43](Community_43.md) (4 shared connections)
+- [Community 377](Community_377.md) (4 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 272](Community_272.md) (3 shared connections)
+- [Community 576](Community_576.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 605](Community_605.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiMessageParser.hpp`
-- `src/audio/MidiOutHost.hpp`
+- `docs/IMPLEMENTED.md`
+- `src/core/Framing.cpp`
+- `src/core/Framing.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/StScreenView.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (67%)
-- INFERRED: 11 (33%)
+- EXTRACTED: 105 (55%)
+- INFERRED: 87 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---
