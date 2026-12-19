@@ -4249,7 +4249,22 @@ void appLoop(App& A) {
 
         handleNextDisk(A, F);
         offerKeyboardJoystick(A);
-        A.hadFocus = hostWindowFocused(window);
+        // Plein écran du bureau : la fenêtre couvre l'écran au-dessus des autres
+        // (GLFW_AUTO_ICONIFY coupé), même quand une autre application, ou une autre
+        // instance de NeoST, a pris le clavier. Alt+Entrée partait alors à celle-là, et
+        // celle qu'on voyait ne sortait plus du plein écran. Perdre le focus la rend à
+        // sa fenêtre : ce qu'on voit est toujours ce qui reçoit les touches.
+        {
+            const bool focused = hostWindowFocused(window);
+            if (focused != A.hadFocus && neost::log::verbose())
+                std::fprintf(stderr, "[display] keyboard focus %s%s\n", focused ? "gained" : "lost",
+                             A.fullscreen ? " (full screen)" : "");
+            if (A.fullscreen && !A.kiosk && A.hadFocus && !focused) {
+                A.fullscreenToggleReq = true;
+                std::fprintf(stderr, "[display] full screen left: another window took the keyboard\n");
+            }
+            A.hadFocus = focused;
+        }
         handleOpenFile(A, F);
         if (!A.kiosk) {
             const std::string boot = pollPaintFile(A);

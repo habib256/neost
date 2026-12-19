@@ -489,6 +489,14 @@ CASES = {
                         + palette("falcon 030 (restarts)") + ["wait 60"],
                         ["[tos] dropped opened_a.img: EmuTOS 512 KB UK", "[main] model falcon: falcon, 4m, opened_a.img"],
                         ["no TOS in roms/"]),
+    # Plusieurs fenêtres ouvertes (débogueur, Paint editor, carte de chaleur, configuration), la
+    # carte sous le pointeur : Alt+Entrée entre en plein écran puis en sort, sans aller à l'Atari.
+    # Deux instances : tools/check_fullscreen_two_instances.py (macOS, fenêtres réelles).
+    "fullscreen-many-windows": (palette("open debugger") + palette("open paint editor") + palette("open memory heat map")
+                                + palette("open configuration") + ["wait 10", "key alt+enter", "wait 20",
+                                                                   "state fs-on", "key alt+enter", "wait 20", "state fs-off"],
+                                ["[display] Alt+Enter received", "[display] full screen on", "[display] full screen off"],
+                                []),
     # Bandes Spectrum 512 : la palette change à chaque ligne, l'éditeur prévient.
     # Puis à l'arrêt, un trait : l'écran le montre avec la palette de chaque colonne (rasters).
     "paint-raster": (["key ctrl+alt+o", "wait 400"] + palette("open paint editor") + ["wait 20", "state paint-raster"]

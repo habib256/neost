@@ -1417,6 +1417,7 @@ void App::toggleFullscreen() {
         // le contrôle « image non noire en plein écran » du banc des gestes échouait.
         if (!fullscreen) { rememberFrontTabs(*this); fullscreen = true; }
         else { fullscreen = false; frontTabsFrames = 8; }
+        if (neost::log::verbose()) std::fprintf(stderr, "[display] full screen %s\n", fullscreen ? "on" : "off");
         return;
     }
     if (!fullscreen) {
@@ -1447,6 +1448,7 @@ void App::toggleFullscreen() {
         fullscreen = false;
         frontTabsFrames = 8;                     // remise des onglets, cf. restoreFrontTabs
     }
+    if (neost::log::verbose()) std::fprintf(stderr, "[display] full screen %s\n", fullscreen ? "on" : "off");
     mouseCaptured = fullscreen;
     hostSetCursorMode(window, fullscreen);   // run piloté : le vrai pointeur reste libre
     if (machine) machine->mouseEvent(0, 0, false, false);

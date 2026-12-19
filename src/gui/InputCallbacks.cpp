@@ -133,16 +133,21 @@ void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
         A.rewindReq = true;
         return;
     }
+    // Alt+Entrée : le plein écran de CETTE fenêtre, avant toute autre lecture de la touche
+    // (carte de chaleur, fenêtres de l'interface, Atari). Une demande, jamais une bascule de
+    // la demande : deux appuis entre deux trames ne s'annulent plus.
+    if ((key == GLFW_KEY_ENTER || key == GLFW_KEY_KP_ENTER) && (mods & GLFW_MOD_ALT)) {
+        if (action != GLFW_PRESS) return;
+        if (neost::log::verbose()) std::fprintf(stderr, "[display] Alt+Enter received\n");
+        if (A.kiosk && A.kioskDiskMenu) A.resumeAtariReq = true;
+        else A.fullscreenToggleReq = true;
+        return;
+    }
     // Raccourcis de la carte de chaleur (pointeur sur la carte, ou Ctrl+G fenêtre
     // focalisée) : la touche est à elle SEULE, jamais aussi au ST. Pas pendant une
     // saisie ImGui (le champ la reçoit), ni souris capturée (on « est dans » le ST).
     if (!A.mouseCaptured && !ImGui::GetIO().WantCaptureKeyboard && heatMapClaimsKey(A, key, scancode, action, mods)) return;
     if (action != GLFW_PRESS) return;   // TOS gère la répétition des touches invitées.
-    if ((key == GLFW_KEY_ENTER || key == GLFW_KEY_KP_ENTER) && (mods & GLFW_MOD_ALT)) {
-        if (A.kiosk && A.kioskDiskMenu) A.resumeAtariReq = true;
-        else A.fullscreenToggleReq = !A.fullscreenToggleReq;
-        return;
-    }
     // Les touches de fonction seules passent au ST. Retenir les raccourcis
     // dès le callback pour recevoir aussi un appui bref entre deux trames.
     if (ctrlAlt) {
