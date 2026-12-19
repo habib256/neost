@@ -1,6 +1,7 @@
 // Port IDE du Falcon030 (io/FalconIde) : unités ATA nues + Scheduler, sur image scratch.
 // Les attentes suivent la norme ATA-1 et le câblage du schéma Falcon rév. A (cf. FalconIde.hpp).
 #include "core/Machine.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/Scheduler.hpp"
 #include "core/StateArchive.hpp"
 #include "io/FalconIde.hpp"
@@ -72,7 +73,7 @@ int testFalconIde() {
     };
 
     namespace fs = std::filesystem;
-    const fs::path dir = fs::temp_directory_path() / ("neost-ide-" + uniqueTag());
+    const fs::path dir = neost::testtmp::root() / ("neost-ide-" + uniqueTag());
     fs::create_directories(dir);
     const fs::path img = dir / "ide0.raw";
     constexpr uint32_t kSectors = 2048;

@@ -16,8 +16,11 @@ sont fournis tels quels — conserver le crédit ci-dessus en cas de redistribut
 
 ## Contenu
 
-Trois dossiers ; le bureau et libretro proposent `epson_smd480l` (Steem SSE, défaut) et
-`mame_35` (MAME), réglage `drivesound_set=` (Configuration › Sound › Drive sounds). Les
+Trois dossiers ; le bureau, libretro et la page web proposent `epson_smd480l` (Steem SSE,
+défaut) et `mame_35` (MAME), réglage `drivesound_set=` (Configuration › Sound › Drive sounds),
+option libretro `neost_drive_sound_set`, menu « Drive: » de la page (gardé dans le navigateur ;
+la page ne sert de `mame_35` que les cinq fichiers qu'elle joue et la licence, téléchargés
+seulement quand ce jeu est choisi). Les
 dossiers de Steem SSE ont 4 échantillons (mono) :
 
 | Fichier            | Rôle                                              |
@@ -50,4 +53,4 @@ révision le 2026-12-19 : CC0 1.0 Universal (copié en `mame_35/LICENSE`). Mono,
 Voir `TODO.md` → *Audio* → « Bruits du lecteur de disquette » : hooks dans
 `src/io/Fdc.cpp` (type I → `drive_click`/`drive_seek` ; bascule `MOTOR_ON` →
 `drive_spin`/`drive_startup`), mixés par le frontend (`src/audio/Audio.cpp`
-miniaudio pour le GUI ; Web Audio pour le WASM, préchargés via `--preload-file`).
+miniaudio pour le GUI ; Web Audio pour le WASM, téléchargés après le démarrage depuis la 0.7.8).

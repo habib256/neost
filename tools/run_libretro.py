@@ -5545,10 +5545,12 @@ def twonames_prg():
 
 
 def case_gemdos_high_byte_names(module, work):
-    """Deux noms GEMDOS qui ne diffèrent que par un octet ≥ $80 désignent deux fichiers, ou
-    l'hôte refuse le nom (macOS : pas d'UTF-8 valide) ; jamais le même fichier. Sous Windows,
-    u8::widen rendait les deux en « A\uFFFD.DAT » (MultiByteToWideChar sans
-    MB_ERR_INVALID_CHARS) : la relecture du premier donnait « 2222 »."""
+    """Deux noms GEMDOS qui ne diffèrent que par un octet ≥ $80 désignent deux fichiers, créés
+    sur l'hôte en UTF-8 : « A\x84.DAT » devient « Aä.DAT », « A\x94.DAT » « Aö.DAT » (jeu de
+    caractères de l'Atari, ATARIST.TXT). Avant la 0.7.9, l'octet brut partait tel quel : refusé
+    par macOS et Windows ; sous Windows, u8::widen avait même rendu les deux en
+    « A\uFFFD.DAT » (relecture « 2222 »)."""
+    import unicodedata
     c, media = core(module, work)
     d = media / "NAMES"
     d.mkdir()
@@ -5560,9 +5562,39 @@ def case_gemdos_high_byte_names(module, work):
     assert at >= 0, "program not found in RAM"
     got = ram[at + 4:at + 8]
     copy, = (work / "saves" / "neost" / "programs").glob("img-*/NAMES")
-    names = sorted(p.name for p in copy.iterdir())
-    assert got in (b"1111", bytes(4)), f"the first name read {got!r}: both names hit one host file ({names})"
+    names = sorted(unicodedata.normalize("NFC", p.name) for p in copy.iterdir())
+    assert got == b"1111", f"the first name read {got!r} ({names})"
+    assert "A\u00e4.DAT" in names and "A\u00f6.DAT" in names, f"host names {names}"
+    assert (copy / "A\u00e4.DAT").read_bytes() == b"1111", "Aä.DAT does not hold what the program wrote"
     return f"read back {got!r}, host names {names}"
+
+
+def case_gemdos_accented_host_name(module, work):
+    """Un fichier hôte au nom accentué, écrit en forme décomposée (NFD, ce que rend macOS),
+    s'ouvre depuis le programme sous son nom Atari : « CAFÉ.TXT » est « CAF\x90.TXT »."""
+    import unicodedata
+
+    def build(W, pcrel, labels, w):
+        W(0x3F3C, 0); pcrel(0x487A, "name"); W(0x3F3C, 0x3D, 0x4E41, 0x508F, 0x3600)     # Fopen(name, 0)
+        pcrel(0x487A, "rd"); W(0x2F3C, 0, 4, 0x3F03, 0x3F3C, 0x3F, 0x4E41, 0x4FEF, 12)    # Fread 4
+        W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F, 0x60FE)                                  # Fclose
+        z = b"CAF\x90.TXT\0\0"
+        labels["name"] = len(w); W(*(int.from_bytes(z[i:i + 2], "big") for i in range(0, len(z), 2)))
+        W(0x5245, 0x5355)                                                                # « RESU »
+        labels["rd"] = len(w); W(0, 0)
+    c, media = core(module, work)
+    d = media / "CAFE"
+    d.mkdir()
+    write_prg(d / "CAFE.PRG", gemdos_asm(build))
+    (d / unicodedata.normalize("NFD", "CAF\u00c9.TXT")).write_bytes(b"CAFE")
+    assert c.load(d / "CAFE.PRG"), c.messages
+    c.run(900)
+    ram = c.ram()
+    at = ram.find(b"RESU")
+    assert at >= 0, "program not found in RAM"
+    got = ram[at + 4:at + 8]
+    assert got == b"CAFE", f"CAF\\x90.TXT read {got!r}"
+    return f"CAF\\x90.TXT read {got!r}"
 
 
 def case_stale_copy_stages(module, work):

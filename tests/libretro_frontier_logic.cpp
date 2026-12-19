@@ -20,6 +20,7 @@
 //  machine_fdc_media_vbl_logic.cpp.
 // =============================================================================
 #include "audio/DriveSoundMix.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/Machine.hpp"
 #include "core/Rewind.hpp"
 #include "util/Log.hpp"
@@ -84,7 +85,7 @@ int testMediaState() {
         std::fprintf(stderr, "[media-state] FAIL %s\n", what);
     };
     std::error_code ec;
-    const fs::path dir = fs::temp_directory_path()
+    const fs::path dir = neost::testtmp::root()
         / ("neost_media_state_" + std::to_string(reinterpret_cast<std::uintptr_t>(&ec)));
     fs::create_directories(dir, ec);
     const std::string pathA = (dir / "a.st").string(), pathB = (dir / "b.st").string();
@@ -505,7 +506,7 @@ int testLibretroInputEdgeCases() {
     setPortDevice(0, RETRO_DEVICE_JOYPAD);
 
     std::error_code ec;
-    const fs::path dir = fs::temp_directory_path()
+    const fs::path dir = neost::testtmp::root()
         / ("neost_input_profiles_" + std::to_string(reinterpret_cast<std::uintptr_t>(&ec)));
     fs::create_directories(dir, ec);
     if (ec) {

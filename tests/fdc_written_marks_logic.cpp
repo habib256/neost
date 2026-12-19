@@ -3,6 +3,7 @@
 // [B] WD177X-00 p. 1-9 (Read Sector : fenêtre de 43 octets, cinq tours), p. 1-12 (Write
 // Sector écrit sa marque), p. 1-13 (table MFM $F5/$F6/$F7), p. 1-18 (trois A1).
 #include "core/Bus.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/Scheduler.hpp"
 #include "core/YM2149.hpp"
 #include "io/Fdc.hpp"
@@ -152,7 +153,7 @@ int testFdcWrittenMarks() {
     std::filesystem::path work;
     bool made = false;
     for (int n = 0; n < 1000 && !made; ++n) {
-        work = std::filesystem::temp_directory_path() / ("neost-fdc-written-marks-" + std::to_string(n));
+        work = neost::testtmp::root() / ("neost-fdc-written-marks-" + std::to_string(n));
         std::error_code ec;
         made = std::filesystem::create_directory(work, ec);
         if (ec) break;

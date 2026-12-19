@@ -237,6 +237,13 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   joueur monte sa copie. `retro_serialize_size` réserve 4 Mo au calque (au-delà, l'état ne
   tient plus et le module le dit).
   Cas `hard_disk_state` (il échoue sur le module d'avant).
+- **Noms accentués sur C:** (2026-12-19). Un programme qui crée « A\x84.DAT » (ä dans le jeu de
+  l'Atari) obtient sur l'hôte « Aä.DAT » en UTF-8 (NFC) ; avant, l'octet brut était refusé sous
+  Windows (`u8::widen`) et macOS (EILSEQ). Un fichier hôte « CAFÉ.TXT », même écrit en forme
+  décomposée (macOS), s'ouvre sous « CAF\x90.TXT ». Conversion dans `GemdosHd` (tous les
+  frontends), table [B] ATARIST.TXT ; un nom hôte qui n'est pas de l'UTF-8 reste tel quel. Cas
+  `gemdos_high_byte_names` et `gemdos_accented_host_name` (CI `libretro-windows` pour Windows ;
+  reste du TODO : « Noms accentués sur C: : casse et Windows »).
 - **Le lecteur GEMDOS** (C: d'un programme ou d'un dossier, 2026-12-17) écrit dans des
   fichiers de l'hôte, hors de l'état. Avant, une reprise les laissait tels que les trames
   défaites les avaient écrits, et la trame rejouée écrivait une seconde fois : sous

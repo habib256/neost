@@ -1,6 +1,7 @@
 // Débogueur du bureau, outils : expressions (core/DebugExpr), assembleur d'une ligne 68000
 // (core/M68kAsm, aller-retour avec le désassembleur de la machine).
 #include "core/DebugExpr.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/M68kAsm.hpp"
 #include "core/Machine.hpp"
 #include "core/Profiler.hpp"
@@ -506,7 +507,7 @@ void testElfDwarf() {
     check(info.lines.size() == 4 && info.lines[0].addr == 0x10000 && info.lines[0].line == 10 && info.lines[2].line == 13
               && info.lines[3].end && info.lines[3].addr == 0x1000A, "DWARF : programme de lignes");
     // Par la table de symboles, comme --symbols prog.elf.
-    const std::string path = (std::filesystem::temp_directory_path() / "neost_selftest_dwarf.elf").string();
+    const std::string path = (neost::testtmp::root() / "neost_selftest_dwarf.elf").string();
     if (std::FILE* f = std::fopen(path.c_str(), "wb")) { std::fwrite(elf.data(), 1, elf.size(), f); std::fclose(f); }
     SymbolTable t;
     check(t.load(path, 0, 0xFFFFFF) && t.count() == 2 && t.lineCount() == 4, "SymbolTable::load reconnait l'ELF");

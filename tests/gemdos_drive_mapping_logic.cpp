@@ -1,5 +1,6 @@
 // Hatari gemdos.c734–824 : dossier simple après partitions images ; lettres explicites préservées.
 #include "core/Bus.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/Machine.hpp"
 #include "core/Cpu68k.hpp"
 #include "io/GemdosHd.hpp"
@@ -64,7 +65,7 @@ int testGemdosDriveMapping() {
     fs::path root;
     bool created = false;
     for (int i = 0; i < 1000 && !created; ++i) {
-        root = fs::temp_directory_path() / ("neost-gemdos-mapping-" + std::to_string(i));
+        root = neost::testtmp::root() / ("neost-gemdos-mapping-" + std::to_string(i));
         std::error_code error;
         created = fs::create_directory(root, error);
         if (error) return 1;

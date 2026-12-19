@@ -1,4 +1,5 @@
 #include "core/NfArgs.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/NfHostFs.hpp"
 
 #include <array>
@@ -74,7 +75,7 @@ int testNfHostFs() {
     fs::path home;
     const auto now = std::chrono::steady_clock::now().time_since_epoch().count();
     for (unsigned i = 0; i < 128; ++i) {
-        home = fs::temp_directory_path() / ("neost-hostfs-" + std::to_string(now) + "-" + std::to_string(i));
+        home = neost::testtmp::root() / ("neost-hostfs-" + std::to_string(now) + "-" + std::to_string(i));
         if (fs::create_directory(home)) break;
         home.clear();
     }

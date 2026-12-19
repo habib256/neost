@@ -3,6 +3,7 @@
 // partager un même flux : 33 Ko donnaient 402 Mo dans le cache, sans autre limite que les
 // 65 534 entrées du format. Échoue sans le correctif.
 #include "util/Archive.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "util/ArchiveDisks.hpp"
 #include "util/Crc32.hpp"
 #include <cstdio>
@@ -54,7 +55,7 @@ int testArchiveTotal() {
     };
     fs::path dir;
     for (int n = 0; n < 1000; ++n) {
-        dir = fs::temp_directory_path() / ("neost-archive-total-" + std::to_string(n));
+        dir = neost::testtmp::root() / ("neost-archive-total-" + std::to_string(n));
         std::error_code ec;
         if (fs::create_directory(dir, ec)) break;
         if (n == 999) return 1;

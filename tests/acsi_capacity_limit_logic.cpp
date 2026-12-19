@@ -1,6 +1,7 @@
 // Limite de représentation des compteurs ACSI uint32, pas une limite du bus SCSI.
 // Hatari hdc.c distingue hdSize (nombre de blocs) et READ CAPACITY (dernier LBA).
 #include "io/Acsi.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "io/UltraSatan.hpp"
 #include <cstdio>
 #include <filesystem>
@@ -39,7 +40,7 @@ int testAcsiCapacityLimit() {
     std::filesystem::path work;
     bool made = false;
     for (int n = 0; n < 1000 && !made; ++n) {
-        work = std::filesystem::temp_directory_path() / ("neost-acsi-capacity-limit-" + std::to_string(n));
+        work = neost::testtmp::root() / ("neost-acsi-capacity-limit-" + std::to_string(n));
         std::error_code ec;
         made = std::filesystem::create_directory(work, ec);
         if (ec) break;

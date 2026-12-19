@@ -25,6 +25,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/CdRom.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "io/Isp1160.hpp"
 #include "util/Log.hpp"
 
@@ -187,7 +188,7 @@ int main(int argc, char** argv) {
         return 2;
     }
     std::error_code ec;
-    const fs::path dir = fs::temp_directory_path() / ("neost-fuzz-devices-" + std::to_string(seed) + "-" + std::to_string(iters));
+    const fs::path dir = neost::testtmp::root() / ("neost-fuzz-devices-" + std::to_string(seed) + "-" + std::to_string(iters));
     fs::remove_all(dir, ec);
     fs::create_directories(dir, ec);
     if (ec) { std::fprintf(stderr, "[fuzz-devices] cannot create %s\n", dir.string().c_str()); return 2; }

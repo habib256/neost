@@ -10,6 +10,7 @@
 //  · save-state pris avec une image ACSI : refusé sans elle ou avec une autre (en-tête v64).
 // Chaque cas échoue sans son correctif.
 #include "core/Bus.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/Machine.hpp"
 #include "core/Scheduler.hpp"
 #include "core/YM2149.hpp"
@@ -124,7 +125,7 @@ struct TempDir {
     fs::path path;
     TempDir() {
         for (int n = 0; n < 1000; ++n) {
-            path = fs::temp_directory_path() / ("neost-fdc-mount-guard-" + std::to_string(n));
+            path = neost::testtmp::root() / ("neost-fdc-mount-guard-" + std::to_string(n));
             std::error_code ec;
             if (fs::create_directory(path, ec)) return;
         }

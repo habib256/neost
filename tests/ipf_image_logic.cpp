@@ -12,6 +12,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST (GPL 3).
 // =============================================================================
 #include "core/Bus.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/Scheduler.hpp"
 #include "core/YM2149.hpp"
 #include "io/Fdc.hpp"
@@ -388,7 +389,7 @@ int testIpfImage() {
     std::filesystem::path dir;
     bool made = false;
     for (int n = 0; n < 1000 && !made; ++n) {
-        dir = std::filesystem::temp_directory_path() / ("neost-ipf-" + std::to_string(n));
+        dir = neost::testtmp::root() / ("neost-ipf-" + std::to_string(n));
         std::error_code ec;
         made = std::filesystem::create_directory(dir, ec);
         if (ec) break;

@@ -1,5 +1,6 @@
 // Catalogues de l'interface : niveaux d'émulation (core/EmulationLevels) et ROM connues (core/FirmwareCatalog).
 #include "core/EmulationLevels.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/FirmwareCatalog.hpp"
 #include "util/Crc32.hpp"
 
@@ -18,7 +19,7 @@ void check(bool ok, const std::string& what) {
     if (!ok) { ++failures; std::printf("[levels] FAIL %s\n", what.c_str()); }
 }
 std::string write(const char* name, const std::vector<uint8_t>& data) {
-    const std::string path = std::string("neost-selftest-") + name;
+    const std::string path = (neost::testtmp::root() / (std::string("neost-selftest-") + name)).string();
     std::ofstream(path, std::ios::binary).write(reinterpret_cast<const char*>(data.data()), std::streamsize(data.size()));
     return path;
 }
@@ -59,7 +60,7 @@ int testLevels() {
     // Dépôt d'une image TOS : rangée dans le dossier roms/ de l'utilisateur, jamais en double.
     namespace fs = std::filesystem;
     std::error_code ec;
-    const fs::path userRoms = fs::temp_directory_path(ec) / "neost-selftest-userroms";
+    const fs::path userRoms = neost::testtmp::root(ec) / "neost-selftest-userroms";
     fs::remove_all(userRoms, ec);
     fs::create_directories(userRoms, ec);
     tos.push_back(0xFF);                                       // de nouveau 192 Ko

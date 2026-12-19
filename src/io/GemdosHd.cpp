@@ -342,12 +342,27 @@ int clip_to_83(std::string& name) {
     return (int)name.size();
 }
 
+// Jeu de caractères des noms (0.7.9). Un nom hôte en UTF-8 dont tous les caractères
+// existent chez l'Atari se présente au programme avec SES octets (« é » = $82) ; un nom
+// Atari à octet ≥ $80 se crée sur l'hôte en UTF-8 (NFC), ce que Windows et macOS
+// exigent (≙ [D] hatari/src/gemdos.c:1187, 1417 et 1438 @ 36a8acf0, Str_Filename_Atari2Host
+// et Host2Atari, conversion facultative chez Hatari, toujours faite ici). Un nom hôte
+// qui n'est pas de l'UTF-8 (dossier écrit en octets bruts sous Linux avant la 0.7.9) ou
+// dont un caractère manque au jeu de l'Atari reste tel quel, comme avant : un fichier
+// déjà écrit garde le nom sous lequel le programme le connaît.
+std::string atariFormOf(const std::string& host) {
+    bool high = false;
+    for (const char c : host) if ((unsigned char)c >= 0x80) { high = true; break; }
+    std::string atari;
+    return high && neost::hostpath::utf8ToAtari(host, atari) ? atari : host;
+}
+
 // Conversion hôte → Atari pour le nom DTA (Str_Filename_Host2Atari simplifié :
-// majuscules, 8+3, caractères invalides → '+', sans conversion de charset).
+// jeu de caractères (atariFormOf), majuscules, 8+3, caractères invalides → '+').
 std::string host2atari(const std::string& src) {
     // Str_Filename_Host2Atari : le premier point de « .. » n'est pas invalide.
     if (src == "..") return src;
-    std::string s = src;
+    std::string s = atariFormOf(src);
     size_t dot = s.rfind('.');
     if (dot != std::string::npos) {
         if (s.size() - dot > 4) s.resize(dot + 4);
@@ -1675,8 +1690,16 @@ std::string GemdosHd::matchHostDirEntry(const std::string& path, const std::stri
         // du lecteur GEMDOS est introuvable depuis le TOS. Nul sur Linux.
         const std::string dnBuf = neost::hostpath::precomposeUtf8(entry);
         const char* dn = dnBuf.c_str();
-        if (pattern) { if (fsfirst_match(name.c_str(), dn, /*subdir=*/false, onlyInvalid)) { match = dn; break; } }
-        else if (strcasecmp(name.c_str(), dn) == 0 && !nfolded++) folded = dn;
+        // Le programme connaît le nom sous sa forme Atari (atariFormOf) : « CAF\x90.TXT »
+        // désigne « CAFÉ.TXT ». Comparé aussi tel quel (noms bruts écrits avant la 0.7.9).
+        const std::string dnAtari = atariFormOf(dnBuf);
+        const bool converted = dnAtari != dnBuf;
+        if (pattern) {
+            if (fsfirst_match(name.c_str(), dn, /*subdir=*/false, onlyInvalid)
+                || (converted && fsfirst_match(name.c_str(), dnAtari.c_str(), false, onlyInvalid))) { match = dn; break; }
+        }
+        else if ((strcasecmp(name.c_str(), dn) == 0
+                  || (converted && strcasecmp(name.c_str(), dnAtari.c_str()) == 0)) && !nfolded++) folded = dn;
     }
     // Sans masque, un seul nom hôte égal à la casse près : c'est lui. Plusieurs (« abc.txt »
     // et « ABC.TXT » sur un système de fichiers sensible à la casse) : aucun ici, la passe
@@ -1689,7 +1712,7 @@ std::string GemdosHd::matchHostDirEntry(const std::string& path, const std::stri
 
 void GemdosHd::addRemainingPath(const std::string& src, std::string& dstpath) {
     size_t i = dstpath.size();
-    dstpath += src;                              // (conversion charset off → copie)
+    dstpath += neost::hostpath::atariToUtf8(src);   // ≙ Str_Filename_Atari2Host (cf. atariFormOf)
     for (size_t k = i; k < dstpath.size(); k++)
         if (dstpath[k] == '\\') dstpath[k] = PATHSEP;
 }
@@ -1752,7 +1775,7 @@ bool GemdosHd::addPathComponent(std::string& path, const std::string& origname, 
         else if (caseConv_ == 2) conv.push_back((char)tolower((unsigned char)c));
         else                     conv.push_back(c);
     }
-    path += conv;
+    path += neost::hostpath::atariToUtf8(conv);   // nom créé en UTF-8 (cf. atariFormOf)
     return false;
 }
 
@@ -4291,6 +4314,24 @@ bool GemdosHd::sandboxSelfTest() {
         else { ++fail; neost::log::err(
                "  FAIL %-34s '%s' introuvable (rendu '%s')\n",
                "nom accentue NFD -> NFC", nfc.c_str(), got.c_str()); }
+    }
+
+    // --- Nom Atari à octet ≥ $80 : créé en UTF-8, retrouvé sous sa forme Atari -----
+    // « A\x84.DAT » (ä) devient « Aä.DAT » sur l'hôte ; le fichier hôte « CAFÉ.TXT » se
+    // liste « CAF\x90.TXT » et s'ouvre sous ce nom. Avant la 0.7.9, l'octet brut partait
+    // tel quel : refusé par Windows et macOS.
+    {
+        std::string h;
+        createHostFileName(2, "A\x84.DAT", h);
+        const std::string tail = "A\xC3\xA4.DAT";
+        if (h.size() >= tail.size() && h.compare(h.size() - tail.size(), tail.size(), tail) == 0) ++pass;
+        else { ++fail; neost::log::err("  FAIL %-34s -> %s\n", "nom Atari $84 -> UTF-8", h.c_str()); }
+        { std::ofstream(neost::u8::path((root / "CAF").string() + "\xC3\x89.TXT")) << "x"; }
+        createHostFileName(2, "CAF\x90.TXT", h);
+        const std::string tail2 = "CAF\xC3\x89.TXT";
+        if (h.size() >= tail2.size() && h.compare(h.size() - tail2.size(), tail2.size(), tail2) == 0
+            && host2atari("CAF\xC3\x89.TXT") == "CAF\x90.TXT" && host2atari("caf\xE9.txt") == "CAF\xE9.TXT") ++pass;
+        else { ++fail; neost::log::err("  FAIL %-34s -> %s\n", "nom hote UTF-8 -> forme Atari", h.c_str()); }
     }
 
     // --- Une garde PAR COUCHE (A39, 2026-11-12) -----------------------------------

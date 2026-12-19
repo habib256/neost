@@ -245,7 +245,9 @@ ROM et moniteur en plein blit, `?fiber=0`, exception injectée dans une trame ga
 contrôles de CADENCE sur le rAF natif sont sautés (SKIP, pas FAIL) quand le navigateur tourne
 sous la fréquence de la machine avant le blit (témoin « before the blit … rAF turns/s ») ;
 le parcage, les ordres, l'exception et le rattrapage sur rAF bridé restent contrôlés. Safari
-n'est pas pilotable sans « Allow remote automation » coché par l'utilisateur.
+n'est pas pilotable sans « Allow remote automation » coché par l'utilisateur (cf. « Navigateurs »
+plus bas). Le profil du navigateur (`$TMPDIR/neost-jspi-*`) est effacé à toute sortie, échec
+et signal compris, après la fin du navigateur.
 
 ## Le Bus
 
@@ -336,7 +338,30 @@ la source. Une fois les archives FreeMiNT et fVDI mises en cache, la génératio
 Banc du premier chargement et des fichiers à la demande : `node tools/check_web_jspi.mjs
 --only firstload,ondemand` (budget de 2,5 Mo compressés avant « prêt », menus complets,
 une requête par fichier, échec puis Retry, fichier tronqué ou altéré refusé, MIDI tardif,
-chaque modèle) ; `--slow4g` ajoute la mesure en « Slow 4G » de Chrome (CDP).
+chaque modèle) ; `--slow4g` ajoute la mesure en « Slow 4G » de Chrome (CDP). La scène
+`ondemand` vérifie aussi les bruits du lecteur (Steem SSE par défaut, MAME téléchargé seulement
+une fois choisi dans le menu « Drive: », choix gardé dans `neost.driveSoundSet`) et l'avis donné
+à un navigateur sans JSPI (simulé en retirant `WebAssembly.Suspending`).
+
+**Plein écran de la page.** Sur ordinateur, le bouton **Full screen** couvre la fenêtre
+(cadre `#bezel.immersive`) sans `requestFullscreen` : pas de bandeau du navigateur. Échap en
+sort en un appui sans atteindre le ST (écouteurs en capture sur `window`, posés avant ceux de
+GLFW) ; souris capturée, le navigateur garde ce premier Échap pour rendre la souris, et la page
+le reconnaît à la capture perdue alors que le cœur la tenait encore
+(`Module.neostMouseCaptured`, posé par `setMouseCaptured`). Les écrans tactiles gardent le vrai
+plein écran (`#fsEnter`). Banc `--only fullscreen` ; dans Chrome sans écran, l'onglet reste
+« hidden » après un Échap envoyé par CDP : `Page.bringToFront` avant la page suivante.
+
+**Navigateurs.** Essayés le 2026-12-19 sur macOS : Chrome 159 et Firefox 162 par le banc
+(`--browser firefox`), Safari 27.2 par une page sonde servie en local (Safari n'est pas
+pilotable sans « Allow remote automation ») ; sonde non versionnée, recette : elle charge `index.html` dans un cadre de
+même origine, lit `ready`, `Module.neostJspi` et la barre d'état, capture l'écran du ST par
+`neost_screenshot`, monte la disquette du blit HOG du banc, et poste le tout à son serveur ;
+`open -a Safari http://127.0.0.1:PORT/sonde.html`. Les trois ont JSPI. Sans JSPI, la page le dit
+sous l'écran (`#browserNotice`). Démarrage accéléré de la Workstation mesuré en enveloppant
+`WebAssembly.promising` (temps passé dans chaque trame, trous entre deux) : chiffres au
+CHANGELOG 0.7.9. Sans JSPI, la boucle de repli (`mainLoopBody`) enchaîne les trames du
+démarrage accéléré par tranches de 50 ms.
 
 **Médias gardés dans le navigateur.** Deux montages IDBFS, chacun sa base IndexedDB et sa
 case : `/keep` (C:/D: sous `/keep/hd`, case « Keep C:/D: ») et `/uploads` (disquettes de

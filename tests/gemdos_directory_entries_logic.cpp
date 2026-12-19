@@ -1,5 +1,6 @@
 // Hatari gemdos.c fsfirst_dirname/SFirst et str.c Str_Filename_Host2Atari.
 #include "core/Bus.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/Cpu68k.hpp"
 #include "io/GemdosHd.hpp"
 #include <algorithm>
@@ -67,7 +68,7 @@ int testGemdosDirectoryEntries() {
     fs::path work;
     bool made = false;
     for (int i = 0; i < 1000 && !made; ++i) {
-        work = fs::temp_directory_path() / ("neost-gemdos-entries-" + std::to_string(i));
+        work = neost::testtmp::root() / ("neost-gemdos-entries-" + std::to_string(i));
         std::error_code error;
         made = fs::create_directory(work, error);
         if (error) return 1;

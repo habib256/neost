@@ -16,6 +16,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/CompDisks.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "gui/AppConfig.hpp"
 #include "gui/UiScale.hpp"
 #include "gui/StKeys.hpp"
@@ -1055,7 +1056,7 @@ static void testArchiveDisks() {
     namespace ar = neost::archive;
     namespace fs = std::filesystem;
     std::error_code ec;
-    const fs::path base = fs::temp_directory_path() / "neost-selftest-archdisks";
+    const fs::path base = neost::testtmp::root() / "neost-selftest-archdisks";
     fs::remove_all(base, ec);
     fs::create_directories(base / "src", ec);
     auto put = [&](const char* name, const uint8_t* p, std::size_t n) {
@@ -1288,7 +1289,7 @@ static void testFloppyCatalog() {
 
 static void testPrinterCapture() {
     namespace fs = std::filesystem;
-    const fs::path file = fs::temp_directory_path() / "neost-selftest-printer.bin";
+    const fs::path file = neost::testtmp::root() / "neost-selftest-printer.bin";
     std::ofstream(file, std::ios::binary) << "A";
     Machine machine;
     checkBool("imprimante : ouvre un fichier existant", machine.setPrinterFile(file.string()), true);
@@ -1310,7 +1311,7 @@ static void testPrinterCapture() {
 static void testTosImageLoad() {
     std::printf("Images TOS (os_base, TT/Falcon) et cartouches .STC\n");
     namespace fs = std::filesystem;
-    const fs::path dir = fs::temp_directory_path() / "neost-selftest-tos";
+    const fs::path dir = neost::testtmp::root() / "neost-selftest-tos";
     std::error_code ec;
     fs::remove_all(dir, ec);
     fs::create_directories(dir, ec);
@@ -2983,7 +2984,8 @@ static void testCartridgeKey() {
     {   // Oracle de rejeu : une trace écrite par setLog se rejoue sans écart ; une
         // trace altérée signale le premier écart (c'est ce qu'une capture matérielle
         // divergente produira).
-        const char* path = "neost_selftest_key.trace";
+        const std::string tracePath = (neost::testtmp::root() / "neost_selftest_key.trace").string();
+        const char* path = tracePath.c_str();   // dossier du processus : pas dans le dossier courant
         {
             CartridgeKey k; k.setModel(CartridgeKey::Model::Notator);
             FILE* f = std::fopen(path, "w"); k.setLog(f);
@@ -4679,7 +4681,7 @@ static void testFdcTruthTable() {
     std::filesystem::path work;
     bool created = false;
     for (int n = 0; n < 1000 && !created; ++n) {
-        work = std::filesystem::temp_directory_path()
+        work = neost::testtmp::root()
              / ("neost-selftest-fdc-bpb-" + std::to_string(n));
         std::error_code ec;
         created = std::filesystem::create_directory(work, ec);
@@ -4989,7 +4991,7 @@ static void testPacing() {
         // « auto » lit le bit PAL de l'en-tête TOS ($1D bit 0). En NTSC : STF au 32,0424 MHz,
         // STE et Falcon au 32,215905 MHz. [B] Falcon030 Service Guide C303062-001, schéma
         // rév. L f. 2 (p. PDF 156) : U65 « (VALUE=32.215905MHz) », valeur pour le NTSC.
-        const std::filesystem::path rom = std::filesystem::temp_directory_path() / "neost-selftest-quartz.img";
+        const std::filesystem::path rom = neost::testtmp::root() / "neost-selftest-quartz.img";
         for (const bool pal : {false, true}) {
             std::vector<char> header(0x40, 0);
             header[0x1D] = pal ? 1 : 0;
@@ -5459,7 +5461,7 @@ static void testWorkstationStarter() {
                                                 neost::hostpath::Style::Windows),
              "C:/Users/u/AppData/Roaming/neost/workstations");
 
-    const fs::path base = fs::temp_directory_path() / "neost-selftest-wsstarter";
+    const fs::path base = neost::testtmp::root() / "neost-selftest-wsstarter";
     std::error_code ec;
     fs::remove_all(base, ec);
     fs::create_directories(base / "starter", ec);
@@ -5651,7 +5653,7 @@ static void testRomProbe() {
     std::printf("argument positionnel : TOS, disquette ou refus (RomProbe)\n");
     namespace fs = std::filesystem;
     using namespace neost::romprobe;
-    const fs::path base = fs::temp_directory_path() / "neost-selftest-romprobe";
+    const fs::path base = neost::testtmp::root() / "neost-selftest-romprobe";
     std::error_code ec;
     fs::remove_all(base, ec);
     fs::create_directories(base, ec);
@@ -5696,7 +5698,7 @@ static void testConfigWriteCreatesDir() {
     namespace fs = std::filesystem;
     using namespace neost::appconfig;
 
-    const fs::path base = fs::temp_directory_path() / "neost-selftest-cfg";
+    const fs::path base = neost::testtmp::root() / "neost-selftest-cfg";
     std::error_code ec;
     fs::remove_all(base, ec);                 // repartir propre, sans exiger l'absence
     const fs::path target = base / "neost" / "neost.cfg";
@@ -6926,7 +6928,7 @@ static void testCompDisks() {
     namespace fs = std::filesystem;
     fs::path directory;
     for (int n = 0; n < 1000; ++n) {
-        const auto candidate = fs::temp_directory_path() / ("neost-compdisks-" + std::to_string(n));
+        const auto candidate = neost::testtmp::root() / ("neost-compdisks-" + std::to_string(n));
         if (fs::create_directory(candidate)) { directory = candidate; break; }
     }
     checkBool("compdisks: dossier de test", !directory.empty(), true);
@@ -7179,7 +7181,7 @@ static void testDebuggerSymbols() {
     fs::path dir;
     bool created = false;
     for (int n = 0; n < 1000 && !created; ++n) {
-        dir = fs::temp_directory_path() / ("neost-symbols-" + std::to_string(n));
+        dir = neost::testtmp::root() / ("neost-symbols-" + std::to_string(n));
         std::error_code ec;
         created = fs::create_directory(dir, ec);
         if (ec) break;

@@ -1,5 +1,6 @@
 // Logique pure derrière l'interface : titres de la bibliothèque, fichier AVI. (c) 2026 VERHILLE Arnaud — projet NeoST.
 #include <cstdint>
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
@@ -47,7 +48,7 @@ void testTitles() {
 void testAvi() {
     namespace fs = std::filesystem;
     std::error_code ec;
-    const std::string path = (fs::temp_directory_path(ec) / "neost-selftest.avi").string();
+    const std::string path = (neost::testtmp::root(ec) / "neost-selftest.avi").string();
     neost::AviWriter avi;
     check(!avi.video(nullptr, 0) && !avi.close(), "closed writer refuses everything");
     check(!avi.open(path, 0, 10, 50, 1, 48000) && !avi.open(path, 10, 10, 0, 1, 48000), "absurd sizes are refused");
@@ -79,7 +80,7 @@ void testAvi() {
 void testGameDisks() {
     namespace fs = std::filesystem;
     std::error_code ec;
-    const fs::path dir = fs::temp_directory_path(ec) / "neost-selftest-disks";
+    const fs::path dir = neost::testtmp::root(ec) / "neost-selftest-disks";
     fs::remove_all(dir, ec);
     fs::create_directories(dir, ec);
     auto put = [&](const char* name) { std::ofstream(dir / name) << "x"; return (dir / name).string(); };

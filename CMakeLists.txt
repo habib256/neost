@@ -915,12 +915,20 @@ if(EMSCRIPTEN)
         # ces profils toute image qui n'est pas une ROM 512 Ko liée en $E00000.
         roms/etos512us.img
         roms/etos512fr.img
-        # Bruits du lecteur (jeu Epson SMD-480L, le seul que lit la page) et leur crédit.
+        # Bruits du lecteur et leur crédit : jeu Epson SMD-480L de Steem SSE (défaut) et
+        # jeu 3"½ de MAME (CC0, sa licence avec lui), au choix dans la page. Seul le jeu
+        # choisi se télécharge (web/shell.html, DRIVE_SETS), après le démarrage.
         roms/drivesound/README.md
         roms/drivesound/epson_smd480l/drive_click.wav
         roms/drivesound/epson_smd480l/drive_seek.wav
         roms/drivesound/epson_smd480l/drive_spin.wav
         roms/drivesound/epson_smd480l/drive_startup.wav
+        roms/drivesound/mame_35/LICENSE
+        roms/drivesound/mame_35/35_spin_loaded.wav
+        roms/drivesound/mame_35/35_spin_start_loaded.wav
+        roms/drivesound/mame_35/35_spin_end.wav
+        roms/drivesound/mame_35/35_step_1_1.wav
+        roms/drivesound/mame_35/35_seek_6ms.wav
         roms/gm/README.md
         roms/gm/TimGM6mb.sf2
         disks/diskA.st

@@ -1,6 +1,7 @@
 // Sélection PSG et index avant accès WD1772 : registres publics + Scheduler.
 // Références Hatari : psg.c:FDC_SetDriveSide, fdc.c:FDC_UpdateAll et accès $8604.
 #include "core/Bus.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/Scheduler.hpp"
 #include "core/YM2149.hpp"
 #include "io/Fdc.hpp"
@@ -89,7 +90,7 @@ struct Rig {
 
 int testFdcMediaChange() {
     Checks c;std::filesystem::path work;bool made=false;
-    for(int n=0;n<1000&&!made;++n){work=std::filesystem::temp_directory_path()/("neost-media-change-"+std::to_string(n));std::error_code ec;made=std::filesystem::create_directory(work,ec);if(ec)break;}
+    for(int n=0;n<1000&&!made;++n){work=neost::testtmp::root()/("neost-media-change-"+std::to_string(n));std::error_code ec;made=std::filesystem::create_directory(work,ec);if(ec)break;}
     if(!made)return 1;struct Clean{std::filesystem::path p;~Clean(){std::error_code ec;std::filesystem::remove_all(p,ec);}} clean{work};
     // diskB.st : une image par lecteur — Fdc::loadImage refuse la même dans A et B.
     const auto path=work/"disk.st",ro=work/"readonly.st",pathB=work/"diskB.st";

@@ -31,6 +31,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "core/Machine.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "util/Crc32.hpp"
 
 #include <cstdint>
@@ -298,7 +299,7 @@ int main(int argc, char** argv) {
     for (int k = 0; k < 4; ++k) acc[k] = fuzzBody(types[k], iters, rng, seed);
 
     std::error_code ec;
-    const fs::path work = fs::temp_directory_path(ec)
+    const fs::path work = neost::testtmp::root(ec)
         / ("neost-fuzz-state-" + std::to_string(seed) + "-" + std::to_string(reinterpret_cast<std::uintptr_t>(&rng)));
     fs::create_directories(work, ec);
     const std::size_t mediaAcc = fuzzMedia(work, iters, rng, seed);

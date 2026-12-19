@@ -37,6 +37,8 @@
 //               jamais gelé), chaque modèle de la liste démarre sur sa ROM ; demande remplacée
 //               pendant son téléchargement (disquette, ROM) sans effet, Retry réussi sans
 //               « Retrying… » restant, copie périmée du cache HTTP redemandée, file:// expliqué ;
+//               bruits du lecteur : Steem SSE par défaut, MAME téléchargé seulement une fois
+//               choisi, choix gardé à la visite suivante (0.7.9) ;
 //    demos    : chaque démo embarquée dans sa configuration (ROM, disquette, machine,
 //               RAM au journal du cœur ; écran autre que le bureau EmuTOS), bouton Run demo ;
 //    machines : TT030 et Falcon030 (?machine=tt|falcon, ?mem=, ?monitor=) jusqu'au
@@ -83,8 +85,9 @@
 //               44 px ; paysage court, encoche (safe-area) et texte agrandi ;
 //               direction + FIRE + 2 ensemble et relâchements. Sous Firefox, la
 //               disposition seule (pointeur grossier déclaré dans le profil) ;
-//    fullscreen : le plein écran du navigateur suit un changement de résolution
-//               du TT pendant l'exécution, puis la sortie en mode fenêtré ;
+//    fullscreen : le plein écran dans la fenêtre (0.7.9 : sans requestFullscreen, donc
+//               sans bandeau du navigateur) suit un changement de résolution du TT ; un seul
+//               Échap en sort, souris capturée ou non, sans touche transmise au ST ; ✕ ;
 ////    ?fiber=0 : pas de JSPI, le blit d'un seul tenant (un tour rAF de plusieurs secondes) ;
 //    exception : la page le dit et reste vivante, la machine s'arrête, et le bouton
 //               Reset la relance (parked_ remis).
@@ -865,6 +868,15 @@ async function main() {
   const base = `http://127.0.0.1:${srv.address().port}`;
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'neost-jspi-'));
   let proc, cdp;
+  // Profil du navigateur effacé quelle que soit la sortie : échec du lancement, exception
+  // hors du try plus bas, process.exit ou signal. Avant, seul le finally l'effaçait, et
+  // juste après proc.kill() : le navigateur y écrivait encore (dossier rendu à moitié vide).
+  const dropProfile = () => {
+    try { if (proc && proc.exitCode === null && proc.signalCode === null) proc.kill('SIGKILL'); } catch {}
+    try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }); } catch {}
+  };
+  process.on('exit', dropProfile);
+  for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.once(sig, () => process.exit(130));
   if (browser === 'firefox') {
     // Pointeur grossier seulement quand la scène touch tourne seule : les autres scènes
     // gardent le profil d'un ordinateur.
@@ -2335,6 +2347,56 @@ async function main() {
         console.log(`[web-jspi] ondemand: file:// "${st}"`);
         check(/file:\/\/.*http\.server/.test(st), 'page opened from the disk (file://): says to serve it');
       }
+      // Bruits du lecteur (0.7.9) : le jeu de Steem SSE après le démarrage, celui de MAME
+      // seulement quand on le choisit (puis à chaque visite, le choix étant gardé) ; jamais
+      // les deux. Le bruit de l'arrêt du moteur n'existe que dans celui de MAME.
+      {
+        const steemRe = /\/roms\/drivesound\/epson_smd480l\//, mameRe = /\/roms\/drivesound\/mame_35\//;
+        const drv = () => cdp.ev("[document.getElementById('driveSetSel').value, drive.set, Object.keys(drive.buf).sort().join(','), localStorage.getItem('neost.driveSoundSet')]");
+        const decoded = (keys) => waitFor(`Object.keys(drive.buf).sort().join(',') === ${JSON.stringify(keys)}`, 15000);
+        srv.log.length = 0;
+        await loadPage(cdp, base, '?machine=st&mem=1m', { storage: { 'neost.driveSoundSet': null, 'neost.driveSound': null } });
+        const steemOk = await decoded('click,seek,spin,startup');
+        const first = await drv();
+        console.log(`[web-jspi] ondemand: drive sounds by default ${JSON.stringify(first)}, ` +
+                    `${reqs(steemRe)} Steem SSE / ${reqs(mameRe)} MAME request(s)`);
+        check(steemOk && first[0] === 'steem' && reqs(steemRe) === 4 && reqs(mameRe) === 0,
+              'drive sounds: Steem SSE by default, MAME samples not downloaded');
+        await cdp.ev("(() => { const s = document.getElementById('driveSetSel'); s.value = 'mame'; s.dispatchEvent(new Event('change')); return 1; })()");
+        const mameOk = await decoded('click,seek,spin,startup,stop');
+        const picked = await drv();
+        console.log(`[web-jspi] ondemand: MAME picked ${JSON.stringify(picked)}, ${reqs(mameRe)} MAME request(s)`);
+        check(mameOk && picked[1] === 'mame' && picked[3] === 'mame' && reqs(mameRe) === 5,
+              'drive sounds: MAME picked, its five samples downloaded then, choice kept');
+        // Moteur, pas, déplacement de tête puis arrêt avec le jeu de MAME : aucune erreur.
+        cdp.logs.length = 0;
+        await cdp.ev("neostDriveSound(0), neostDriveSound(1), neostDriveSound(2), neostDriveSound(4), neostDriveSound(3), 1");
+        await sleep(300);
+        check(!logsHave(/uncaught|TypeError|decode/i) && await cdp.ev('drive.motorSrc === null'),
+              'drive sounds: MAME motor, steps, seek and stop play without error');
+        srv.log.length = 0;
+        await loadPage(cdp, base, '?machine=st&mem=1m', {});
+        const again = await decoded('click,seek,spin,startup,stop');
+        const next = await drv();
+        console.log(`[web-jspi] ondemand: next visit ${JSON.stringify(next)}, ` +
+                    `${reqs(steemRe)} Steem SSE / ${reqs(mameRe)} MAME request(s)`);
+        check(again && next[0] === 'mame' && reqs(steemRe) === 0 && reqs(mameRe) === 5,
+              'drive sounds: the next visit keeps MAME and downloads only its samples');
+        await cdp.ev("localStorage.removeItem('neost.driveSoundSet'), 1");
+      }
+      // Navigateur sans JSPI (simulé : WebAssembly.Suspending retiré avant le chargement) :
+      // la page le dit sous l'écran, et le tait quand JSPI est là (0.7.9).
+      {
+        const notice = () => cdp.ev("[document.getElementById('browserNotice').hidden, document.getElementById('browserNotice').textContent]");
+        const withJspi = await notice();
+        const id = await cdp.addInit('WebAssembly.Suspending = undefined;');
+        const jspi = await loadPage(cdp, base, '?machine=st&mem=1m', {});
+        await cdp.removeInit(id);
+        const without = await notice();
+        console.log(`[web-jspi] ondemand: without JSPI (${jspi}): "${without[1]}"`);
+        check(withJspi[0] === true && !jspi && without[0] === false && /lacks WebAssembly JSPI/.test(without[1]),
+              'a browser without JSPI is told what it misses; none with JSPI');
+      }
       await loadPage(cdp, base, '?machine=st&mem=1m', {});
 
       // Chaque modèle de la liste démarre (ROM choisie par le cœur, téléchargée avant main).
@@ -3362,22 +3424,63 @@ async function main() {
       await cdp.send('Runtime.evaluate', {
         expression: "document.getElementById('btnFullscreen').click()", userGesture: true,
       });
-      check(await waitFor(() => cdp.ev("!!document.fullscreenElement && document.pointerLockElement === Module.canvas"), true),
-            'full screen: one click captures the mouse and enters fullscreen');
-      check(await cdp.ev("getComputedStyle(document.getElementById('fsBar')).display === 'none'"),
-            'full screen: desktop overlay buttons are hidden');
+      // Plein écran DANS LA FENÊTRE (0.7.9) : aucun requestFullscreen, donc aucun bandeau du
+      // navigateur ; l'image couvre la fenêtre, ✕ dans le coin.
+      const immersive = "document.getElementById('bezel').classList.contains('immersive')";
+      check(await waitFor(() => cdp.ev(`!document.fullscreenElement && ${immersive} && document.pointerLockElement === Module.canvas`), true),
+            'full screen: one click captures the mouse and fills the window (no browser full screen)');
+      check(await cdp.ev(`(() => { const r = document.getElementById('bezel').getBoundingClientRect();
+              return Math.round(r.width) === innerWidth && Math.round(r.height) === innerHeight &&
+                     getComputedStyle(document.getElementById('fsBar')).display === 'none' &&
+                     getComputedStyle(document.getElementById('fsLeave')).display === 'none'; })()`),
+            'full screen: the picture covers the window, touch bar and ✕ hidden while the mouse is captured');
+      await pageShot('fullscreen-1-in-window');
       // La capture mesure la vue émulée indépendamment du canevas du navigateur.
       await cdp.ev("window.neostProbeSize = ''; window.neostOnScreenshot = (_, w, h) => { window.neostProbeSize = w + 'x' + h; }");
       const guestSize = () => cdp.ev("Module._neost_screenshot(); window.neostProbeSize");
       if (!await waitFor(guestSize, '640x480')) throw new Error('TT Medium probe did not switch modes');
       const fullscreenSize = await size();
       console.log('[web-jspi] fullscreen: canvas after TT Medium: ' + fullscreenSize);
-      check(fullscreenSize === '640x480' && await cdp.ev('!!document.fullscreenElement'),
+      check(fullscreenSize === '640x480' && await cdp.ev(immersive),
             'full screen: canvas grows to 640x480 without leaving fullscreen');
-      await cdp.ev('document.exitFullscreen()');
-      check(await waitFor(() => cdp.ev('!document.pointerLockElement'), true), 'full screen: leaving releases the mouse');
+      // Échap : un seul appui quitte le mode, souris capturée ou non, et n'atteint pas le ST.
+      // Le témoin est posé APRÈS la page, en capture sur window comme le port GLFW : s'il ne
+      // voit pas la touche, GLFW ne la voit pas non plus (aucune touche Échap tenue au ST).
+      const escKey = { key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27, nativeVirtualKeyCode: 27 };
+      const pressEsc = async () => {
+        await cdp.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', ...escKey });
+        await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', ...escKey });
+        await sleep(600);
+      };
+      await cdp.ev("window.__escSeen = []; ['keydown', 'keyup'].forEach((t) => window.addEventListener(t, (e) => { if (e.key === 'Escape') __escSeen.push(t); }, true)), 1");
+      await pressEsc();
+      const afterEsc = await cdp.ev(`[${immersive}, !!document.pointerLockElement, __escSeen.join(',')]`);
+      console.log(`[web-jspi] fullscreen: Esc with the mouse captured -> ${JSON.stringify(afterEsc)}`);
+      check(afterEsc[0] === false && afterEsc[1] === false,
+            'full screen: one Esc releases the mouse and leaves the in-window full screen');
       check(await waitFor(size, '640x480'), 'full screen: windowed canvas keeps the current resolution');
+      await pressEsc();
+      check(await cdp.ev("__escSeen.join(',')") === 'keydown,keyup', 'full screen: outside it, Esc goes to the ST again');
+      // Sans capture : Échap quitte aussi, sans rien transmettre au ST.
+      await cdp.send('Runtime.evaluate', { expression: "document.getElementById('btnFullscreen').click()", userGesture: true });
+      await waitFor(() => cdp.ev(immersive), true);
+      await cdp.ev("Module.ccall('neost_set_mouse_capture', null, ['number'], [0]), 1");
+      await sleep(500);
+      check(await cdp.ev(`${immersive} && getComputedStyle(document.getElementById('fsLeave')).display === 'block'`),
+            'full screen: releasing the mouse from the page (Ctrl+Alt+G, middle button) stays in it, ✕ shown');
+      await cdp.ev("__escSeen.length = 0, 1");
+      await pressEsc();
+      const noCapture = await cdp.ev(`[${immersive}, __escSeen.join(',')]`);
+      check(noCapture[0] === false && noCapture[1] === '', 'full screen: Esc leaves it and is not sent to the ST (no key held)');
+      // ✕ dans le coin.
+      await cdp.send('Runtime.evaluate', { expression: "document.getElementById('btnFullscreen').click()", userGesture: true });
+      await waitFor(() => cdp.ev(immersive), true);
+      await cdp.ev("document.getElementById('fsLeave').click(), 1");
+      check(await waitFor(() => cdp.ev(`!${immersive} && !document.pointerLockElement`), true), 'full screen: ✕ leaves it and releases the mouse');
 
+      // Chrome sans écran laisse l'onglet « hidden » après l'Échap envoyé par CDP (relevé le
+      // 2026-12-19, Chrome 159) : sans premier plan, plus de rAF, la page suivante ne démarre pas.
+      await cdp.send('Page.bringToFront');
       await loadPage(cdp, base, '?demo=lockup', {});
       const width = () => cdp.ev('Module.canvas.width');
       if (!await waitFor(width, 640, 4)) throw new Error('Lockup RGB crop did not become 640 pixels wide');
@@ -3387,12 +3490,12 @@ async function main() {
       await cdp.send('Runtime.evaluate', {
         expression: "document.getElementById('btnFullscreen').click()", userGesture: true,
       });
-      check(await waitFor(() => cdp.ev('!!document.fullscreenElement'), true),
+      check(await waitFor(() => cdp.ev("document.getElementById('bezel').classList.contains('immersive')"), true),
             'Falcon RGB: enters fullscreen with auto zoom off');
       check(await waitFor(width, 840, 4), 'Falcon RGB: fullscreen respects auto zoom off');
       await cdp.ev("document.getElementById('btnZoom').click()");
       check(await waitFor(width, 640, 4), 'Falcon RGB: fullscreen crops exactly the 320 active pixels');
-      await cdp.ev('document.exitFullscreen()');
+      await cdp.ev('leaveFullscreen(), 1');
     }
     if (want('fiber0')) {
       const jspi = await loadPage(cdp, base, '?machine=ste&fiber=0', {});
@@ -3443,9 +3546,12 @@ async function main() {
     }
   } finally {
     cdp.close();
+    // Le navigateur fermé AVANT d'effacer son profil (5 s au plus, puis SIGKILL).
+    const exited = new Promise((r) => { if (proc.exitCode !== null || proc.signalCode !== null) r(); else proc.once('exit', r); });
     proc.kill();
+    await Promise.race([exited, sleep(5000)]);
     srv.close();
-    try { fs.rmSync(profile, { recursive: true, force: true }); } catch {}
+    dropProfile();
   }
   if (skipped.length) console.log(`[web-jspi] skipped (host or browser too slow): ${skipped.join(', ')}`);
   console.log(`[web-jspi] ${fails.length ? 'FAILED: ' + fails.join(', ') : 'all green'}`);

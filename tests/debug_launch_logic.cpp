@@ -1,6 +1,7 @@
 // Débogueur, lot 5 : options de démarrage du bureau (core/DebugLaunch) et dispositions
 // personnelles (gui/UserLayouts), sans fenêtre.
 #include "core/DebugLaunch.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/PaintModel.hpp"
 #include "gui/UserLayouts.hpp"
 
@@ -103,7 +104,7 @@ int testDebugLaunch() {
 
     // Rangement sur disque, dans un dossier jetable.
     std::error_code ec;
-    const std::filesystem::path dir = std::filesystem::temp_directory_path(ec) / "neost-selftest-layouts";
+    const std::filesystem::path dir = neost::testtmp::root(ec) / "neost-selftest-layouts";
     std::filesystem::remove_all(dir, ec);
     lay::Store store;
     check(!store.save("x", s, err), "no folder, no save");

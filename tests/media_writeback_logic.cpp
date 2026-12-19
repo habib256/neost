@@ -8,6 +8,7 @@
 //    est refusée avant écriture ; la lecture en cours sur une piste réécrite est conservée.
 // Chaque cas échoue sans son correctif.
 #include "core/Machine.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "io/DiskImageCodec.hpp"
 #include "io/StxImage.hpp"
 #include <algorithm>
@@ -122,7 +123,7 @@ struct TempDir {
     fs::path path;
     TempDir() {
         for (int n = 0; n < 1000; ++n) {
-            path = fs::temp_directory_path() / ("neost-media-writeback-" + std::to_string(n));
+            path = neost::testtmp::root() / ("neost-media-writeback-" + std::to_string(n));
             std::error_code ec;
             if (fs::create_directory(path, ec)) return;
         }

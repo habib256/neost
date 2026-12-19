@@ -52,6 +52,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "core/Bus.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/Scheduler.hpp"
 #include "core/YM2149.hpp"
 #include "io/DiskImageCodec.hpp"
@@ -698,7 +699,7 @@ int main(int argc, char** argv) {
     // Dossier de travail des étages en aval (images et .wd1772 réécrits à chaque passe).
     namespace fs = std::filesystem;
     std::error_code ec;
-    const fs::path work = fs::temp_directory_path(ec)
+    const fs::path work = neost::testtmp::root(ec)
         / ("neost-fuzz-disk-" + std::to_string(seed) + "-"
            + std::to_string(reinterpret_cast<std::uintptr_t>(&rng)));
     fs::create_directories(work, ec);

@@ -8,6 +8,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/StxImage.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 
 #include <algorithm>
 #include <cassert>
@@ -112,7 +113,8 @@ int main(int argc, char** argv) {
     assert(secs[1].bitPosition < secs[2].bitPosition);
 
     // --- Round-trip .wd1772 : sauve, recharge dans une image neuve, re-vérifie. ---
-    const char* tmp = "/tmp/neost_wt_test.wd1772";
+    const std::string tmpPath = (neost::testtmp::root() / "neost_wt_test.wd1772").string();
+    const char* tmp = tmpPath.c_str();
     assert(stx.saveWd1772(tmp) && "saveWd1772");
 
     std::vector<uint8_t> raw2;
@@ -205,7 +207,8 @@ int main(int argc, char** argv) {
                && t81->sectorsView()[1].pData == data81 && data81[3] == expect(1, 3));
         assert(a.sides() == 2 && a.tracksPerSide() == 82);
 
-        const char* tmpAdded = "/tmp/neost_wt_added.wd1772";
+        const std::string tmpAddedPath = (neost::testtmp::root() / "neost_wt_added.wd1772").string();
+        const char* tmpAdded = tmpAddedPath.c_str();
         assert(a.saveWd1772(tmpAdded) && "saveWd1772 pistes ajoutées");
         std::ifstream fw(tmpAdded, std::ios::binary);
         std::vector<uint8_t> wd((std::istreambuf_iterator<char>(fw)), {});

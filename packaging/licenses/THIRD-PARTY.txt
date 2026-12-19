@@ -70,8 +70,9 @@ from the same Steem SSE folder, under the same terms. They are the default set.
 a3d8e865c1e0 (2026-12-18; the floppy samples last changed in 4026809b0ddf, 2016-08-25).
 MAME's `samples/LICENSE`, read at that revision on 2026-12-19, places them under the
 Creative Commons CC0 1.0 Universal dedication; its text is copied as `mame_35/LICENSE`.
-Chosen with Configuration > Sound > Drive sounds (`drivesound_set=mame`) or the libretro
-option "Drive sound samples".
+Chosen with Configuration > Sound > Drive sounds (`drivesound_set=mame`), the libretro
+option "Drive sound samples" or the "Drive: MAME" menu of the web page, which serves the
+five samples it plays (spin, start, stop, one step, 6 ms seek) and this licence.
 
 Atari TOS images
 ----------------

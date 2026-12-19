@@ -483,6 +483,10 @@ void setMouseCaptured(GLFWwindow* w, bool captured) {
     // Rendre la souris relâche ses boutons : leur relâchement ne sera plus transmis.
     if (g_mouseCaptured && !captured && g_machine) g_machine->mouseEvent(0, 0, false, false);
     g_mouseCaptured = captured;
+    // La page lit ce drapeau à pointerlockchange : verrou perdu alors que le cœur tient
+    // encore la souris = rendu par le NAVIGATEUR (Échap), et non par Ctrl+Alt+G ou le
+    // bouton du milieu (web/shell.html, plein écran dans la fenêtre).
+    EM_ASM({ Module.neostMouseCaptured = !!$0; }, captured ? 1 : 0);
     g_mouseAccX = g_mouseAccY = 0;
     glfwSetInputMode(w, GLFW_CURSOR,
                      g_mouseCaptured ? GLFW_CURSOR_DISABLED : GLFW_CURSOR_NORMAL);
@@ -862,6 +866,14 @@ void mainLoopBody() {
     // montrer, on garde l'image précédente plutôt que de re-téléverser la même.
     if (!g_stepFrames) {
         if (runDueFrames() == 0) return;
+        // Démarrage accéléré sans JSPI (Safari, ?fiber=0) : runDueFrames n'y joue qu'une
+        // trame par tour rAF, soit le rythme réel ; on enchaîne donc les trames dans le
+        // tour, jusqu'à kFastSliceMs (même rôle que la garde de 100 ms de la boucle JSPI :
+        // l'onglet affiche et reçoit les entrées entre deux tranches). Mêmes trames, même
+        // ordre : seul le nombre de trames par tour change.
+        constexpr double kFastSliceMs = 50.0;
+        const double until = emscripten_get_now() + kFastSliceMs;
+        while (g_ws.fast && emscripten_get_now() < until && runDueFrames() != 0) {}
         presentFrame();
         return;
     }

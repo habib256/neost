@@ -3,6 +3,7 @@
 // Contrat (Machine.hpp) : une reprise refusée ne touche pas la session, garée ou non ;
 // acceptée, elle rend exactement la machine de l'état.
 #include "hog_rig.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
@@ -47,7 +48,7 @@ int testStateRefusal() {
     // 2. État autonome dont la disquette n'existe plus.
     {
         namespace fs = std::filesystem;
-        const fs::path dir = fs::temp_directory_path() / "neost-state-refusal";
+        const fs::path dir = neost::testtmp::root() / "neost-state-refusal";
         std::error_code ec;
         fs::remove_all(dir, ec);
         fs::create_directories(dir, ec);

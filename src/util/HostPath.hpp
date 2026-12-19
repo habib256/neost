@@ -92,6 +92,18 @@ std::string makeAbsolute(const std::string& p);
 // La chaîne ne s'allonge jamais : deux caractères UTF-8 en deviennent un.
 std::string precomposeUtf8(const std::string& s);
 
+// Jeu de caractères de l'Atari ↔ UTF-8, pour les noms du lecteur GEMDOS (0.7.9).
+// [B] Unicode Consortium, « Atari ST/TT Character Set to Unicode » (ATARIST.TXT,
+// Public/MAPPINGS/VENDORS/MISC) : octets $80-$FF ; table recopiée de
+// [D] hatari/src/str.c:396-414 @ 36a8acf0 (mapAtariToUnicode, même source).
+// Un nom Atari à octet ≥ $80 (É = $90) n'est pas de l'UTF-8 : Windows le refuse
+// (u8::widen), macOS aussi (EILSEQ sur APFS), Linux l'écrit tel quel.
+// atariToUtf8 : chaque octet ≥ $80 devient son caractère en UTF-8 (forme NFC) ; le
+// reste est recopié. utf8ToAtari : faux si `s` n'est pas de l'UTF-8 valide ou si un de
+// ses caractères manque au jeu de l'Atari (`out` est alors indéfini). Fonctions pures.
+std::string atariToUtf8(const std::string& s);
+bool utf8ToAtari(const std::string& s, std::string& out);
+
 std::string currentDir();
 
 }  // namespace neost::hostpath
