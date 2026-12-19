@@ -1604,9 +1604,12 @@ std::vector<std::pair<std::string, std::string>> GemdosHd::atariNames(const std:
     neost::u8::Dir dp(dir);
     if (!dp) return out;
     while (const char* entry = dp.next()) {
+        // Le nom Atari vient de la forme recomposée (NFC) ; le nom hôte gardé est celui du
+        // disque, octet pour octet : un nom décomposé (NFD) posé sur Linux ou Windows ne
+        // s'ouvre que sous cette forme (macOS, lui, accepte les deux).
         std::string n = neost::hostpath::precomposeUtf8(entry);
         if (n == "." || n == "..") continue;
-        out.emplace_back(n, host2atari(n));
+        out.emplace_back(entry, host2atari(n));
     }
     auto upper = [](std::string s) { for (char& c : s) c = (char)toupper((unsigned char)c); return s; };
     // Nom hôte déjà valide en 8.3 (au sens de host2atari) d'abord, puis ordre des octets :
@@ -1685,9 +1688,11 @@ std::string GemdosHd::matchHostDirEntry(const std::string& path, const std::stri
     int nfolded = 0;
     while (const char* entry = dir.next()) {
         // macOS rend les noms en forme DÉCOMPOSÉE (NFD) : on recompose AVANT de
-        // comparer, et on retient le nom RECOMPOSÉ (≙ [D] gemdos.c:1201 @ f0736b24 et 1214, qui
-        // convertit d_name sur place puis le strdup). Sans ça, un fichier accentué
-        // du lecteur GEMDOS est introuvable depuis le TOS. Nul sur Linux.
+        // comparer (≙ [D] gemdos.c:1201 @ f0736b24 et 1214). Sans ça, un fichier accentué
+        // du lecteur GEMDOS est introuvable depuis le TOS. Le nom RENDU est celui du disque,
+        // tel quel : sur Linux et Windows un nom décomposé ne s'ouvre que sous cette forme
+        // (fichier venu d'un Mac par une archive ou une clé ; banc libretro
+        // gemdos_accented_host_name, CI du 2026-12-19).
         const std::string dnBuf = neost::hostpath::precomposeUtf8(entry);
         const char* dn = dnBuf.c_str();
         // Le programme connaît le nom sous sa forme Atari (atariFormOf) : « CAF\x90.TXT »
@@ -1696,10 +1701,10 @@ std::string GemdosHd::matchHostDirEntry(const std::string& path, const std::stri
         const bool converted = dnAtari != dnBuf;
         if (pattern) {
             if (fsfirst_match(name.c_str(), dn, /*subdir=*/false, onlyInvalid)
-                || (converted && fsfirst_match(name.c_str(), dnAtari.c_str(), false, onlyInvalid))) { match = dn; break; }
+                || (converted && fsfirst_match(name.c_str(), dnAtari.c_str(), false, onlyInvalid))) { match = entry; break; }
         }
         else if ((strcasecmp(name.c_str(), dn) == 0
-                  || (converted && strcasecmp(name.c_str(), dnAtari.c_str()) == 0)) && !nfolded++) folded = dn;
+                  || (converted && strcasecmp(name.c_str(), dnAtari.c_str()) == 0)) && !nfolded++) folded = entry;
     }
     // Sans masque, un seul nom hôte égal à la casse près : c'est lui. Plusieurs (« abc.txt »
     // et « ABC.TXT » sur un système de fichiers sensible à la casse) : aucun ici, la passe
@@ -2800,9 +2805,10 @@ bool GemdosHd::gemSFirst(uint32_t p) {
 
     std::string mask = baseName(host.c_str());
     std::vector<std::string> all;
-    // Recomposition NFD → NFC comme ci-dessus (≙ [D] gemdos.c:3182 @ f0736b24) : le listing Fsfirst
-    // doit rendre le même nom que celui que matchHostDirEntry saura retrouver.
-    while (const char* entry = dir.next()) all.push_back(neost::hostpath::precomposeUtf8(entry));
+    // Noms du disque tels quels (ceux que stat et fopen retrouveront) ; la recomposition
+    // NFD → NFC (≙ [D] gemdos.c:3182 @ f0736b24) ne sert qu'à comparer au masque, comme dans
+    // matchHostDirEntry.
+    while (const char* entry = dir.next()) all.push_back(entry);
     std::sort(all.begin(), all.end());
 
     // fsfirst_dirname / GemDOS_SFirst : seuls les sous-dossiers possèdent
@@ -2814,14 +2820,14 @@ bool GemdosHd::gemSFirst(uint32_t p) {
     const auto names = atariNames(dirPath);
     auto atariOf = [&](const std::string& dn) {
         for (const auto& n : names) if (n.first == dn) return n.second;
-        return host2atari(dn);
+        return host2atari(neost::hostpath::precomposeUtf8(dn));
     };
     dtas_[useidx].centry = 0;
     dtas_[useidx].found.clear();
     dtas_[useidx].atari.clear();
     for (auto& dn : all) {
         const std::string an = atariOf(dn);
-        if (fsfirst_match(mask.c_str(), dn.c_str(), subdir)
+        if (fsfirst_match(mask.c_str(), neost::hostpath::precomposeUtf8(dn).c_str(), subdir)
             || (dn[0] != '.' && fsfirst_match(mask.c_str(), an.c_str(), subdir))) {
             dtas_[useidx].found.push_back(dn);
             dtas_[useidx].atari.push_back(an);
