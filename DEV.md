@@ -1017,9 +1017,14 @@ au dégel. Ce qui reste ouvert : `TODO.md`, items « Carte de chaleur ».
   change trois fois en 100 trames entre deux adresses est signalée comme double tampon.
 - **TT et Falcon.** Plans 1, 2, 4, 8 (palette `ttBitmapPalette` ou `videlBitmapPalette`, banque
   comprise) et 16 bits RGB565 du Falcon (pas de palette : deux couleurs libres, `trueColors`). Le mode
-  « smear » du TT (bit 15 de `$FF8262`) est rendu dans la vue comme à l'écran ; l'aperçu à l'arrêt
-  s'y abstient. Import et export Degas, NEOchrome et Spectrum : ST et STE seulement (`PaintFiles`,
-  `stPalette`). Parcours `paint-tt-256`, `paint-falcon-256`, `paint-falcon-truecolor` de
+  « smear » du TT (bit 15 de `$FF8262`) est rendu dans la vue comme à l'écran, et l'aperçu à l'arrêt
+  compare et repeint chaque ligne d'un seul tenant, couleur tenue partant de la couleur 0 ([B] Manuel
+  TT030 § V ; [F] remise à zéro au retour horizontal). Import et export Degas et NEOchrome : ST, STE,
+  TT en basse, moyenne et haute ST, Falcon en mode compatible ST (`PaintFiles`, `stFormatRefusal`) ;
+  la palette passe par `Bus::stPaletteWord` / `setStPaletteWord` (registres du Shifter, banque TT
+  convertie, registres ST du VIDEL). Spectrum 512 : ST et STE. Parcours `paint-tt-256`,
+  `paint-falcon-256`, `paint-falcon-truecolor`, `paint-tt-smear`, `paint-falcon-doubled`,
+  `paint-falcon-rgb-80`, `paint-falcon-st-vga`, `paint-tt-export`, `paint-falcon-import` de
   `tools/run_gui_windows.py` : un programme lancé du lecteur GEMDOS (`--auto`) passe l'écran en
   256 couleurs (EsetShift `$0700`, Vsetmode `$13`) ou en vrai-couleur (Vsetmode `$14`).
 - **Palette.** `Shifter::paletteChangedInDisplay` rejoue les écritures palette datées de la
