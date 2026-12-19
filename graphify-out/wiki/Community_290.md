@@ -1,61 +1,62 @@
 # Community 290
 
-> 35 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **.stepBack()** (16 connections) — `src/core/StepBack.hpp`
-- **StepBack** (12 connections) — `src/core/StepBack.hpp`
-- **testDebuggerTools()** (10 connections) — `tests/debugger_tools_logic.cpp`
-- **check()** (9 connections) — `tests/debugger_tools_logic.cpp`
-- **testStepBack()** (8 connections) — `tests/debugger_tools_logic.cpp`
-- **StepBack.cpp** (8 connections) — `src/core/StepBack.cpp`
-- **.anchor()** (7 connections) — `src/core/StepBack.hpp`
-- **where()** (6 connections) — `src/core/StepBack.cpp`
-- **Position** (5 connections) — `src/core/StepBack.cpp`
-- **Anchor** (5 connections) — `src/core/StepBack.hpp`
-- **.clear()** (5 connections) — `src/core/StepBack.hpp`
-- **.depth()** (5 connections) — `src/core/StepBack.hpp`
-- **programHash()** (4 connections) — `src/core/StepBack.cpp`
-- **hashOf()** (4 connections) — `tests/debugger_tools_logic.cpp`
-- **Machine** (4 connections)
-- **testExpr()** (3 connections) — `tests/debugger_tools_logic.cpp`
-- **testHandWritten()** (3 connections) — `tests/debugger_tools_logic.cpp`
-- **testRoundTrip()** (3 connections) — `tests/debugger_tools_logic.cpp`
-- **size_t** (2 connections)
-- **.operator==()** (1 connections) — `src/core/StepBack.cpp`
-- **function** (1 connections)
-- **string** (1 connections)
-- **deque** (1 connections)
-- **vector** (1 connections)
-- **string** (1 connections)
-- *... and 10 more nodes in this community*
+- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
+- **.firmwareEventTime()** (17 connections) — `src/io/Ikbd.hpp`
+- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
+- **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
+- **.trace()** (9 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onRxDeliver()** (9 connections) — `src/io/Ikbd.cpp`
+- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
+- **.runMcu()** (7 connections) — `src/io/Ikbd.hpp`
+- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
+- **.selectMouseMode()** (6 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::onResetResponse()** (6 connections) — `src/io/Ikbd.cpp`
+- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
+- **.raiseIfReady()** (5 connections) — `src/io/Ikbd.hpp`
+- **.statusReply()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::sciFramingError()** (5 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::startAutoSend()** (5 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::mcuLineLow()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::mcuMouse()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **.outputBlocked()** (4 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::receiveMcu()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **.syncMouseMode()** (4 connections) — `src/io/Ikbd.hpp`
+- **Relecture adversariale pré-release (2026-08-01)** (4 connections) — `CHANGELOG.md`
+- **.receiveMcu()** (3 connections) — `src/io/Ikbd.hpp`
+- **.stopJoystickSampling()** (3 connections) — `src/io/Ikbd.hpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (11 shared connections)
-- [Community 645](Community_645.md) (6 shared connections)
-- [Community 592](Community_592.md) (4 shared connections)
-- [Community 213](Community_213.md) (4 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
-- [Community 228](Community_228.md) (2 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
-- [Community 392](Community_392.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 268](Community_268.md) (32 shared connections)
+- [Community 7](Community_7.md) (30 shared connections)
+- [Community 6](Community_6.md) (14 shared connections)
+- [Community 419](Community_419.md) (3 shared connections)
+- [Community 558](Community_558.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 727](Community_727.md) (2 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
+- [Community 676](Community_676.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
+- [Community 645](Community_645.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/StepBack.cpp`
-- `src/core/StepBack.hpp`
-- `tests/debugger_tools_logic.cpp`
+- `CHANGELOG.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/IkbdMcu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 65 (76%)
-- INFERRED: 21 (24%)
+- EXTRACTED: 105 (71%)
+- INFERRED: 43 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

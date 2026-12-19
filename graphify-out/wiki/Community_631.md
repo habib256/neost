@@ -1,43 +1,45 @@
 # Community 631
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **pickBootRom()** (6 connections) — `src/web/main_web.cpp`
-- **presetAt()** (6 connections) — `src/web/main_web.cpp`
-- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
-- **neost_pick_boot_rom()** (5 connections) — `src/web/main_web.cpp`
-- **Builds spécialisés** (5 connections) — `DEV.md`
-- **neost_preset_query()** (4 connections) — `src/web/main_web.cpp`
-- **0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17)** (4 connections) — `CHANGELOG.md`
-- **neost_midi_ready()** (3 connections) — `src/web/main_web.cpp`
-- **neost_preset_id()** (3 connections) — `src/web/main_web.cpp`
-- **neost_preset_label()** (3 connections) — `src/web/main_web.cpp`
-- **neost_preset_note()** (3 connections) — `src/web/main_web.cpp`
-- **MachinePreset** (3 connections)
-- **string** (2 connections)
+- **testList()** (12 connections) — `tests/breaklist_logic.cpp`
+- **runUntilStop()** (8 connections) — `tests/breaklist_logic.cpp`
+- **testBeamRun()** (8 connections) — `tests/breaklist_logic.cpp`
+- **testBreakList()** (7 connections) — `tests/breaklist_logic.cpp`
+- **.setWatchRange()** (6 connections) — `src/core/Cpu68k.hpp`
+- **boot()** (5 connections) — `tests/breaklist_logic.cpp`
+- **check()** (5 connections) — `tests/breaklist_logic.cpp`
+- **.setWatchpoint()** (4 connections) — `src/core/Cpu68k.hpp`
+- **testOperands()** (3 connections) — `tests/breaklist_logic.cpp`
+- **testWatchList()** (3 connections) — `tests/breaklist_logic.cpp`
+- **Machine** (2 connections)
+- **unique_ptr** (1 connections)
+- **List** (1 connections)
+- **Stop** (1 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (16 shared connections)
-- [Community 359](Community_359.md) (3 shared connections)
-- [Community 173](Community_173.md) (2 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 412](Community_412.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 405](Community_405.md) (8 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 186](Community_186.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 434](Community_434.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 745](Community_745.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `src/web/main_web.cpp`
+- `src/core/Cpu68k.hpp`
+- `tests/breaklist_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (74%)
-- INFERRED: 10 (26%)
+- EXTRACTED: 29 (62%)
+- INFERRED: 18 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,38 +1,49 @@
 # Community 389
 
-> 16 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **ppm_flicker.py** (8 connections) — `tools/ppm_flicker.py`
-- **flicker()** (7 connections) — `tools/ppm_flicker.py`
-- **PpmCases** (6 connections) — `tools/check_shell_tools.py`
-- **ppm()** (4 connections) — `tools/check_shell_tools.py`
-- **.frames()** (4 connections) — `tools/check_shell_tools.py`
-- **.test_missing_frames_and_sizes()** (4 connections) — `tools/check_shell_tools.py`
-- **.test_small_change_is_flicker()** (4 connections) — `tools/check_shell_tools.py`
-- **.test_exit_codes()** (3 connections) — `tools/check_shell_tools.py`
-- **changed_pixels()** (3 connections) — `tools/ppm_flicker.py`
-- **read_ppm()** (3 connections) — `tools/ppm_flicker.py`
-- **main()** (2 connections) — `tools/ppm_flicker.py`
-- **.setUp()** (1 connections) — `tools/check_shell_tools.py`
-- **(largeur, hauteur, octets RVB) d'un PPM binaire 8 bits, ou ValueError.** (1 connections) — `tools/ppm_flicker.py`
-- **Compte les pixels qui changent entre captures PPM consécutives (flicker). Usage…** (1 connections) — `tools/ppm_flicker.py`
-- **Nombre de pixels différents, ou None si les deux images n'ont pas la même…** (1 connections) — `tools/ppm_flicker.py`
-- **(paires comparées, [(trame avant, trame après, pixels)]) sur les trames…** (1 connections) — `tools/ppm_flicker.py`
+- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
+- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
+- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
+- **Blitter** (2 connections)
+- **Bus** (2 connections)
+- **Cpu68k** (2 connections)
+- **Scheduler** (2 connections)
+- **Mfp** (1 connections)
+- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
 
 ## Relationships
 
-- [Community 23](Community_23.md) (5 shared connections)
+- [Community 605](Community_605.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 294](Community_294.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_shell_tools.py`
-- `tools/ppm_flicker.py`
+- `tests/blitter_rmw_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
+- EXTRACTED: 35 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

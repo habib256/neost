@@ -1,25 +1,26 @@
 # Community 857
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_acsi_logic.cpp`
-- **.expect()** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **count** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **retro_fastforwarding_override** (5 connections) — `src/libretro/libretro.h`
+- **fastforward** (1 connections) — `src/libretro/libretro.h`
+- **inhibit_toggle** (1 connections) — `src/libretro/libretro.h`
+- **notification** (1 connections) — `src/libretro/libretro.h`
+- **ratio** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_acsi_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

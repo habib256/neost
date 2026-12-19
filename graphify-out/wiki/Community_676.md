@@ -1,31 +1,37 @@
 # Community 676
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Kind** (10 connections) — `tests/ipf_image_logic.cpp`
-- **BAD_DATA_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
-- **BAD_ID_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
-- **DELETED** (1 connections) — `tests/ipf_image_logic.cpp`
-- **NO_DAM** (1 connections) — `tests/ipf_image_logic.cpp`
-- **NORMAL** (1 connections) — `tests/ipf_image_logic.cpp`
-- **WEAK** (1 connections) — `tests/ipf_image_logic.cpp`
-- **WEAK_BYTE** (1 connections) — `tests/ipf_image_logic.cpp`
+- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
+- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
+- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
+- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
+- **.exitExeMode()** (4 connections) — `src/io/Ikbd.hpp`
+- **.audioSculptureWrite()** (3 connections) — `src/io/Ikbd.hpp`
+- **.dragonnelsWrite()** (3 connections) — `src/io/Ikbd.hpp`
+- **.chaosRead()** (2 connections) — `src/io/Ikbd.hpp`
+- **.checkPressedKey()** (2 connections) — `src/io/Ikbd.hpp`
+- **.transbeauce2Read()** (2 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 78](Community_78.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 7](Community_7.md) (11 shared connections)
+- [Community 268](Community_268.md) (8 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ipf_image_logic.cpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (66%)
+- INFERRED: 11 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

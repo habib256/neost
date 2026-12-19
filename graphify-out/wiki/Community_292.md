@@ -1,64 +1,78 @@
 # Community 292
 
-> 44 nodes
+> 139 nodes
 
 ## Key Concepts
 
+- **.serializeState()** (78 connections) — `src/core/Machine.hpp`
+- **.check()** (52 connections) — `src/core/StateArchive.hpp`
 - **.loading()** (39 connections) — `src/core/StateArchive.hpp`
+- **StateArchive** (37 connections) — `src/core/StateArchive.hpp`
+- **.ok()** (35 connections) — `src/core/StateArchive.hpp`
 - **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
+- **.vec()** (21 connections) — `src/core/StateArchive.hpp`
+- **testFalconNvram()** (19 connections) — `tests/falcon_nvram_logic.cpp`
 - **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
+- **Rig** (17 connections) — `tests/ikbd_held_logic.cpp`
+- **.raw()** (17 connections) — `src/core/StateArchive.hpp`
+- **.serialize()** (15 connections) — `src/core/DmaSound.hpp`
+- **.serialize()** (15 connections) — `src/io/Ikbd.hpp`
+- **.serialize()** (15 connections) — `src/core/Shifter.hpp`
+- **testHostileStates()** (15 connections) — `tests/dsp56001_logic.cpp`
 - **.serialize()** (14 connections) — `src/core/Bus.hpp`
-- **follow()** (8 connections) — `tests/hog_rig.hpp`
-- **.serializeFalcon()** (7 connections) — `src/core/Bus.hpp`
-- **unpark()** (7 connections) — `tests/hog_rig.hpp`
-- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
-- **park()** (6 connections) — `tests/hog_rig.hpp`
-- **isLoad()** (6 connections) — `tests/state_lost_logic.cpp`
-- **isRollback()** (6 connections) — `tests/state_lost_logic.cpp`
-- **provoke()** (6 connections) — `tests/state_lost_logic.cpp`
-- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
-- **How** (5 connections) — `tests/state_lost_logic.cpp`
-- **.backup()** (5 connections) — `src/core/StateArchive.hpp`
-- **bare()** (5 connections) — `tests/hog_rig.hpp`
-- **boot()** (5 connections) — `tests/hog_rig.hpp`
-- **Machine** (5 connections)
-- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
-- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
-- **.fail()** (3 connections) — `src/core/StateArchive.hpp`
-- **.trial()** (3 connections) — `src/core/StateArchive.hpp`
-- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
-- **resign()** (3 connections) — `tests/hog_rig.hpp`
-- **vector** (3 connections)
-- *... and 19 more nodes in this community*
+- **.arr()** (14 connections) — `src/core/StateArchive.hpp`
+- **.serialize()** (13 connections) — `src/core/Cpu68k.hpp`
+- **testYmDacContinuity()** (13 connections) — `tests/selftest_logic.cpp`
+- **.serializeVidelFrame()** (12 connections) — `src/core/Shifter.hpp`
+- **.serialize()** (11 connections) — `src/core/Crossbar.hpp`
+- **.serialize()** (10 connections) — `src/io/CdRom.hpp`
+- **.serialize()** (10 connections) — `src/io/UltraSatan.hpp`
+- **.serialize()** (10 connections) — `src/io/Fdc.hpp`
+- **.serialize()** (10 connections) — `src/io/MidiAcia.hpp`
+- *... and 114 more nodes in this community*
 
 ## Relationships
 
-- [Community 268](Community_268.md) (12 shared connections)
-- [Community 405](Community_405.md) (10 shared connections)
-- [Community 592](Community_592.md) (6 shared connections)
-- [Community 51](Community_51.md) (5 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 97](Community_97.md) (4 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 419](Community_419.md) (3 shared connections)
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
+- [Community 419](Community_419.md) (40 shared connections)
+- [Community 10](Community_10.md) (38 shared connections)
+- [Community 163](Community_163.md) (14 shared connections)
+- [Community 51](Community_51.md) (13 shared connections)
+- [Community 405](Community_405.md) (11 shared connections)
+- [Community 103](Community_103.md) (10 shared connections)
+- [Community 575](Community_575.md) (10 shared connections)
+- [Community 20](Community_20.md) (9 shared connections)
+- [Community 592](Community_592.md) (9 shared connections)
+- [Community 678](Community_678.md) (8 shared connections)
+- [Community 100](Community_100.md) (8 shared connections)
+- [Community 64](Community_64.md) (8 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/Machine.hpp`
+- `src/core/NatFeats.hpp`
+- `src/core/NfVdi.hpp`
+- `src/core/PsgAdcTap.hpp`
+- `src/core/Shifter.hpp`
 - `src/core/StateArchive.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/CdRom.hpp`
+- `src/io/FalconNvram.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 - `src/io/Fpu.hpp`
-- `tests/hog_rig.hpp`
-- `tests/state_lost_logic.cpp`
-- `tests/state_refusal_logic.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 74 (46%)
-- INFERRED: 86 (54%)
+- EXTRACTED: 262 (41%)
+- INFERRED: 372 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

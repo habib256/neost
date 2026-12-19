@@ -1,29 +1,32 @@
 # Community 731
 
-> 5 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **FloppyActivity** (10 connections) — `src/io/Fdc.hpp`
-- **Idle** (1 connections) — `src/io/Fdc.hpp`
-- **Motor** (1 connections) — `src/io/Fdc.hpp`
-- **Read** (1 connections) — `src/io/Fdc.hpp`
-- **Write** (1 connections) — `src/io/Fdc.hpp`
+- **Stream** (16 connections) — `src/io/IpfImage.cpp`
+- **.wrap()** (4 connections) — `src/io/IpfImage.cpp`
+- **.cell()** (4 connections) — `src/io/IpfImage.cpp`
+- **.weak()** (3 connections) — `src/io/IpfImage.cpp`
+- **.byte()** (3 connections) — `src/io/IpfImage.cpp`
+- **.raw16()** (2 connections) — `src/io/IpfImage.cpp`
+- **.timeAt()** (2 connections) — `src/io/IpfImage.cpp`
+- **n** (1 connections) — `src/io/IpfImage.cpp`
+- **start** (1 connections) — `src/io/IpfImage.cpp`
 
 ## Relationships
 
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 610](Community_610.md) (6 shared connections)
+- [Community 426](Community_426.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.hpp`
+- `src/io/IpfImage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (78%)
-- INFERRED: 2 (22%)
+- EXTRACTED: 22 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

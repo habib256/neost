@@ -1,33 +1,66 @@
 # Community 140
 
-> 6 nodes
+> 93 nodes
 
 ## Key Concepts
 
-- **argKeys()** (6 connections) — `src/headless/main_headless.cpp`
-- **stScancode()** (6 connections) — `src/headless/main_headless.cpp`
-- **argKey()** (3 connections) — `src/headless/main_headless.cpp`
-- **badKeyChar()** (2 connections) — `src/headless/main_headless.cpp`
-- **Headless : `--joy-at`, `--joy-script` et `--mouse-at` deviennent répétables (`OUTIL-1`) (2026-08-25)** (2 connections) — `CHANGELOG.md`
-- **string** (1 connections)
+- **Bus.cpp** (138 connections) — `src/core/Bus.cpp`
+- **.peekMapped8()** (31 connections) — `src/core/Bus.hpp`
+- **.read8Slow()** (30 connections) — `src/core/Bus.hpp`
+- **.normalizeAddress()** (29 connections) — `src/core/Bus.hpp`
+- **.mmuTranslate()** (28 connections) — `src/core/Bus.hpp`
+- **.wide32()** (24 connections) — `src/core/Bus.hpp`
+- **.busFault()** (23 connections) — `src/core/Bus.hpp`
+- **.peek8()** (22 connections) — `src/core/Bus.hpp`
+- **.write8Slow()** (20 connections) — `src/core/Bus.hpp`
+- **.dmaWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **.busFaultN()** (16 connections) — `src/core/Bus.hpp`
+- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
+- **.ramAt()** (14 connections) — `src/core/Bus.hpp`
+- **.stRamWindowEnd()** (14 connections) — `src/core/Bus.hpp`
+- **.busFaultNSlow()** (13 connections) — `src/core/Bus.hpp`
+- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **.pokeRam8()** (12 connections) — `src/core/Bus.hpp`
+- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
+- **.novaMemorySelect()** (11 connections) — `src/core/Bus.hpp`
+- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
+- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
+- *... and 68 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 95](Community_95.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 14](Community_14.md) (95 shared connections)
+- [Community 20](Community_20.md) (52 shared connections)
+- [Community 405](Community_405.md) (24 shared connections)
+- [Community 359](Community_359.md) (22 shared connections)
+- [Community 81](Community_81.md) (15 shared connections)
+- [Community 27](Community_27.md) (14 shared connections)
+- [Community 98](Community_98.md) (13 shared connections)
+- [Community 273](Community_273.md) (10 shared connections)
+- [Community 314](Community_314.md) (7 shared connections)
+- [Community 412](Community_412.md) (7 shared connections)
+- [Community 130](Community_130.md) (7 shared connections)
+- [Community 18](Community_18.md) (6 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/headless/main_headless.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/PERFORMANCE.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.cpp`
+- `src/io/Nova.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 292 (45%)
+- INFERRED: 363 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

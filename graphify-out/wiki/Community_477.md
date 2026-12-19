@@ -1,50 +1,57 @@
 # Community 477
 
-> 21 nodes
+> 26 nodes
 
 ## Key Concepts
 
 - **PerfWindow** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **applyPolledKeys()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **array** (7 connections)
-- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **polledKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **readKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **RETRO_CALLCONV onKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **resyncKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **scancodeFor()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_load_game()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **PerfCounters** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
+- **retro_unload_game()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **reset** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **Principe** (4 connections) — `docs/LIBRETRO.md`
+- **audioRateOption()** (3 connections) — `src/libretro/neost_libretro.cpp`
 - **.add()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_cheat_reset()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_load_game_special()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **setInputDescriptors()** (2 connections) — `src/libretro/neost_libretro.cpp`
 - **count** (2 connections) — `src/libretro/neost_libretro.cpp`
 - **.mean()** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **.peak()** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **data** (1 connections) — `src/libretro/libretro.h`
+- **meta** (1 connections) — `src/libretro/libretro.h`
+- **path** (1 connections) — `src/libretro/libretro.h`
+- **size** (1 connections) — `src/libretro/libretro.h`
+- **displayed** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **hidden** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **restore** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **save** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **next** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **samples** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **total** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **dc** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **highHz** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **low** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **lowHz** (1 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 76](Community_76.md) (11 shared connections)
-- [Community 207](Community_207.md) (4 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
+- [Community 76](Community_76.md) (10 shared connections)
+- [Community 207](Community_207.md) (5 shared connections)
+- [Community 823](Community_823.md) (3 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 360](Community_360.md) (1 shared connections)
 - [Community 99](Community_99.md) (1 shared connections)
-- [Community 401](Community_401.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/LIBRETRO.md`
+- `src/libretro/libretro.h`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 45 (90%)
+- INFERRED: 5 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,30 +4,28 @@
 
 ## Key Concepts
 
-- **grade_census.py** (15 connections) — `tools/grade_census.py`
-- **main()** (7 connections) — `tools/grade_census.py`
-- **census()** (4 connections) — `tools/grade_census.py`
-- **annotations()** (3 connections) — `tools/grade_census.py`
-- **sources()** (3 connections) — `tools/grade_census.py`
-- **comments()** (2 connections) — `tools/grade_census.py`
-- **component()** (2 connections) — `tools/grade_census.py`
-- **totals()** (2 connections) — `tools/grade_census.py`
-- **Inventaire des marqueurs de preuve dans les commentaires C++ et Objective-C++.** (1 connections) — `tools/grade_census.py`
+- **RegionSpan** (10 connections) — `src/core/HeatMapView.hpp`
+- **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
+- **base** (1 connections) — `src/core/HeatMapView.hpp`
+- **base2** (1 connections) — `src/core/HeatMapView.hpp`
+- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **data** (1 connections) — `src/core/HeatMapView.hpp`
+- **dataBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **half** (1 connections) — `src/core/HeatMapView.hpp`
+- **window** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 23](Community_23.md) (4 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 416](Community_416.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/grade_census.py`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

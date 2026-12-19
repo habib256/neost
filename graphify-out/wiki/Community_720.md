@@ -4,31 +4,30 @@
 
 ## Key Concepts
 
-- **WebWorkstation** (12 connections) — `src/web/main_web.cpp`
-- **boot** (1 connections) — `src/web/main_web.cpp`
-- **clean** (1 connections) — `src/web/main_web.cpp`
-- **fast** (1 connections) — `src/web/main_web.cpp`
-- **fastWanted** (1 connections) — `src/web/main_web.cpp`
-- **poweredOff** (1 connections) — `src/web/main_web.cpp`
-- **shutdown** (1 connections) — `src/web/main_web.cpp`
-- **shutT0** (1 connections) — `src/web/main_web.cpp`
-- **t0** (1 connections) — `src/web/main_web.cpp`
-- **userInput** (1 connections) — `src/web/main_web.cpp`
+- **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **sourceImage()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.equal()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **vector** (2 connections)
+- **path** (1 connections)
+- **count** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Relationships
 
-- [Community 377](Community_377.md) (1 shared connections)
-- [Community 486](Community_486.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 15 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

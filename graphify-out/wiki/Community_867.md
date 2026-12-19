@@ -1,26 +1,28 @@
 # Community 867
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **.equal()** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **count** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **failures** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
+- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
+- **midi_flush()** (1 connections) — `tools/libretro_frontend.py`
+- **midi_read()** (1 connections) — `tools/libretro_frontend.py`
+- **midi_write()** (1 connections) — `tools/libretro_frontend.py`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_drive_mapping_logic.cpp`
+- `tools/libretro_frontend.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 3 (50%)
+- INFERRED: 3 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

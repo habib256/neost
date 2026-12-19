@@ -1,28 +1,30 @@
 # Community 816
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Audio::Audio()** (4 connections) — `src/audio/Audio.cpp`
-- **.stop()** (2 connections) — `src/audio/Audio.hpp`
-- **DmaSound** (1 connections)
-- **YM2149** (1 connections)
+- **FrameGeometry** (10 connections) — `src/core/Shifter.hpp`
+- **ah** (1 connections) — `src/core/Shifter.hpp`
+- **h** (1 connections) — `src/core/Shifter.hpp`
+- **w** (1 connections) — `src/core/Shifter.hpp`
+- **x** (1 connections) — `src/core/Shifter.hpp`
+- **y** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.cpp`
-- `src/audio/Audio.hpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

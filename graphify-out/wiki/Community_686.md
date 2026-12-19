@@ -1,12 +1,11 @@
 # Community 686
 
-> 17 nodes
+> 16 nodes
 
 ## Key Concepts
 
 - **GuiMemory** (12 connections) — `src/gui/PaintEditor.cpp`
 - **BusMemory** (10 connections) — `src/core/PaintModel.hpp`
-- **.write()** (8 connections) — `src/core/PaintModel.hpp`
 - **.remember()** (8 connections) — `src/gui/PaintEditor.cpp`
 - **Bus** (3 connections) — `src/core/PaintModel.hpp`
 - **Cpu68k** (3 connections) — `src/core/PaintModel.hpp`
@@ -26,15 +25,12 @@
 
 - [Community 182](Community_182.md) (6 shared connections)
 - [Community 757](Community_757.md) (4 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 485](Community_485.md) (2 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 140](Community_140.md) (2 shared connections)
+- [Community 819](Community_819.md) (1 shared connections)
 - [Community 359](Community_359.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 485](Community_485.md) (1 shared connections)
 - [Community 419](Community_419.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,8 +39,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 31 (74%)
-- INFERRED: 11 (26%)
+- EXTRACTED: 30 (86%)
+- INFERRED: 5 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

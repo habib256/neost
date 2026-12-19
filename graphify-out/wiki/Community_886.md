@@ -1,29 +1,26 @@
 # Community 886
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.out()** (7 connections) — `src/net/HayesModem.hpp`
-- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
-- **toSt_** (2 connections) — `src/net/HayesModem.hpp`
+- **retro_rumble_effect** (4 connections) — `src/libretro/libretro.h`
+- **RETRO_RUMBLE_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_RUMBLE_STRONG** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_RUMBLE_WEAK** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 296](Community_296.md) (4 shared connections)
-- [Community 56](Community_56.md) (2 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (60%)
-- INFERRED: 4 (40%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

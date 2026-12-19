@@ -1,31 +1,30 @@
 # Community 795
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **drawTrueColors()** (5 connections) — `src/gui/PaintEditor.cpp`
-- **drawPalette()** (4 connections) — `src/gui/PaintEditor.cpp`
-- **rgb565ToArgb()** (4 connections) — `src/gui/PaintEditor.cpp`
-- **toImU32()** (4 connections) — `src/gui/PaintEditor.cpp`
-- **argbToRgb565()** (2 connections) — `src/gui/PaintEditor.cpp`
-- **ImU32** (1 connections)
+- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **DateTime** (2 connections)
+- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Rtc** (1 connections)
 
 ## Relationships
 
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 182](Community_182.md) (3 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 485](Community_485.md) (1 shared connections)
+- [Community 791](Community_791.md) (2 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/PaintEditor.cpp`
+- `tests/rtc_long_elapsed_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

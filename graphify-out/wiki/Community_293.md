@@ -1,50 +1,53 @@
 # Community 293
 
-> 25 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/fdc_selection_logic.cpp`
-- **.reg()** (6 connections) — `tests/fdc_selection_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_selection_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_selection_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_selection_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/fdc_selection_logic.cpp`
-- **.select()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.pending()** (2 connections) — `tests/fdc_selection_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_selection_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_selection_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **live** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **Registers** (19 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Restart** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::disassembleSR()** (2 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
+- **caar** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **cacr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **dfc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **ipl** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **isp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **msp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **pc0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **prev_pc0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **sfc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **sr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **usp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **vbr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **entrySsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **entryUsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **fault** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **framePC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **frameSp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **frameSr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **pre** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 419](Community_419.md) (6 shared connections)
-- [Community 206](Community_206.md) (5 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 2](Community_2.md) (4 shared connections)
+- [Community 8](Community_8.md) (3 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_selection_logic.cpp`
+- `extern/moira/Moira/MoiraDasm_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 47 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

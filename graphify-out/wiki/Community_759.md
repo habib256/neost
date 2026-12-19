@@ -1,30 +1,31 @@
 # Community 759
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **ArrayMemory** (9 connections) — `tests/paint_model_logic.cpp`
-- **.ArrayMemory()** (2 connections) — `tests/paint_model_logic.cpp`
-- **.write()** (2 connections) — `tests/paint_model_logic.cpp`
-- **.read()** (1 connections) — `tests/paint_model_logic.cpp`
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **bytes** (1 connections) — `tests/paint_model_logic.cpp`
-- **romFrom** (1 connections) — `tests/paint_model_logic.cpp`
-- **Memory** (1 connections)
+- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
+- **cart** (1 connections) — `src/core/Machine.hpp`
+- **colorMonitor** (1 connections) — `src/core/Machine.hpp`
+- **falconBattery** (1 connections) — `src/core/Machine.hpp`
+- **falconMonitor** (1 connections) — `src/core/Machine.hpp`
+- **fpu** (1 connections) — `src/core/Machine.hpp`
+- **fpu68881** (1 connections) — `src/core/Machine.hpp`
+- **ttBattery** (1 connections) — `src/core/Machine.hpp`
 
 ## Relationships
 
-- [Community 435](Community_435.md) (3 shared connections)
+- [Community 575](Community_575.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/paint_model_logic.cpp`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

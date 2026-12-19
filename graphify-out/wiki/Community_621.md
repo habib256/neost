@@ -1,6 +1,6 @@
 # Community 621
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
@@ -13,7 +13,6 @@
 - **isProgram()** (4 connections) — `src/io/FloppyCatalog.cpp`
 - **isUtility()** (4 connections) — `src/io/FloppyCatalog.cpp`
 - **parseEntry()** (3 connections) — `src/io/FloppyCatalog.cpp`
-- **Modem Hayes sur RS-232 (`--modem`, GUI Network)** (3 connections) — `docs/EXTENSIONS.md`
 - **le16()** (2 connections) — `src/io/FloppyCatalog.cpp`
 - **SectorReader** (2 connections) — `src/io/FloppyCatalog.hpp`
 - **bitset** (1 connections)
@@ -21,23 +20,21 @@
 ## Relationships
 
 - [Community 580](Community_580.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 604](Community_604.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/EXTENSIONS.md`
 - `src/io/FloppyCatalog.cpp`
 - `src/io/FloppyCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (92%)
-- INFERRED: 3 (8%)
+- EXTRACTED: 32 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,47 +1,52 @@
 # Community 462
 
-> 19 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **SampleRing** (17 connections) — `src/audio/SampleRing.hpp`
-- **.render()** (7 connections) — `src/audio/Audio.hpp`
-- **StereoClock** (6 connections) — `src/audio/SampleRing.hpp`
-- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pullAdaptiveStereo()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pull()** (3 connections) — `src/audio/SampleRing.hpp`
-- **.push()** (3 connections) — `src/audio/SampleRing.hpp`
-- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
-- **atomic** (1 connections)
-- **vector** (1 connections)
-- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
-- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
-- **r_** (1 connections) — `src/audio/SampleRing.hpp`
-- **gain** (1 connections) — `src/audio/SampleRing.hpp`
-- **phase** (1 connections) — `src/audio/SampleRing.hpp`
-- **speed** (1 connections) — `src/audio/SampleRing.hpp`
-- **w_** (1 connections) — `src/audio/SampleRing.hpp`
+- **.startWorkstationProfile()** (14 connections) — `src/gui/App.hpp`
+- **.openWorkstationPreset()** (12 connections) — `src/gui/App.hpp`
+- **prepareWorkstation()** (10 connections) — `src/gui/AppInit.cpp`
+- **.chooseExistingWorkstation()** (8 connections) — `src/gui/App.hpp`
+- **workstationProfileMatches()** (6 connections) — `src/gui/App.cpp`
+- **readWorkstationManifest()** (5 connections) — `src/gui/App.cpp`
+- **workstationManifestPreset()** (4 connections) — `src/gui/App.cpp`
+- **workstationTheme()** (4 connections) — `src/gui/App.cpp`
+- **lockProfile()** (4 connections) — `src/gui/AppInit.cpp`
+- **MachinePreset** (4 connections)
+- **App::pollWorkstationInstall()** (3 connections) — `src/gui/App.cpp`
+- **string** (3 connections)
+- **.applyConfig()** (2 connections) — `src/gui/App.hpp`
+- **.applyPeripherals()** (2 connections) — `src/gui/App.hpp`
+- **.midiOutApply()** (2 connections) — `src/gui/App.hpp`
+- **.workstationBootBegin()** (2 connections) — `src/gui/App.hpp`
+- **.workstationStarterDir()** (2 connections) — `src/gui/App.hpp`
+- **shared_ptr** (2 connections)
+- **path** (2 connections)
+- **Workstation** (2 connections)
+- **path** (1 connections)
 
 ## Relationships
 
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 131](Community_131.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 483](Community_483.md) (2 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 575](Community_575.md) (11 shared connections)
+- [Community 757](Community_757.md) (10 shared connections)
+- [Community 1](Community_1.md) (9 shared connections)
+- [Community 151](Community_151.md) (3 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.hpp`
-- `src/audio/SampleRing.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppInit.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (71%)
-- INFERRED: 10 (29%)
+- EXTRACTED: 47 (71%)
+- INFERRED: 19 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

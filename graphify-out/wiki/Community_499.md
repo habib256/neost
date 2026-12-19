@@ -1,44 +1,45 @@
 # Community 499
 
-> 18 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
-- **main()** (8 connections) — `tools/run_glue_sweep.py`
-- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
-- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
-- **run_neost()** (5 connections) — `tools/run_glue_sweep.py`
-- **run_rtl()** (5 connections) — `tools/run_glue_sweep.py`
-- **one()** (4 connections) — `tools/run_glue_sweep.py`
-- **writes_of()** (4 connections) — `tools/run_glue_sweep.py`
-- **as_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
-- **logical_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
-- **line_pieces()** (3 connections) — `tools/run_glue_sweep.py`
-- **compare()** (2 connections) — `tools/run_glue_sweep.py`
-- **experiments()** (2 connections) — `tools/run_glue_sweep.py`
-- **rtl_plan_line()** (2 connections) — `tools/run_glue_sweep.py`
-- **Path** (1 connections)
-- **Sonde des deux séquences horizontales de l'intro Elite : NeoST et GSTMCU. Les…** (1 connections) — `tools/probe_vroom_intro_glue.py`
-- **Écritures en coordonnées de la GLUE : ligne, cycle, résolution ?, valeur.** (1 connections) — `tools/run_glue_sweep.py`
-- **Morceaux de DE (début, fin, octets) des deux lignes qui suivent, en cycles…** (1 connections) — `tools/run_glue_sweep.py`
+- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
 
 ## Relationships
 
-- [Community 23](Community_23.md) (8 shared connections)
-- [Community 3](Community_3.md) (7 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
+- [Community 206](Community_206.md) (5 shared connections)
+- [Community 605](Community_605.md) (2 shared connections)
+- [Community 419](Community_419.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/probe_vroom_intro_glue.py`
-- `tools/run_glue_sweep.py`
+- `tests/acsi_write_destination_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

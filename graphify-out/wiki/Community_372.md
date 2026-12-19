@@ -1,6 +1,6 @@
 # Community 372
 
-> 21 nodes
+> 20 nodes
 
 ## Key Concepts
 
@@ -11,7 +11,6 @@
 - **.activity()** (3 connections) — `src/core/NfVdi.hpp`
 - **Démarrage accéléré, aide et arrêt propre** (3 connections) — `docs/WORKSTATION.md`
 - **.commandCount()** (2 connections) — `src/io/FalconIde.hpp`
-- **Ocean dans le navigateur** (2 connections) — `docs/WORKSTATION.md`
 - **Provenance et vérification** (2 connections) — `docs/WORKSTATION.md`
 - **calls** (1 connections) — `src/core/NfVdi.hpp`
 - **mouse** (1 connections) — `src/core/NfVdi.hpp`
@@ -33,8 +32,8 @@
 - [Community 377](Community_377.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 - [Community 64](Community_64.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
-- [Community 233](Community_233.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
@@ -46,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 26 (84%)
-- INFERRED: 5 (16%)
+- EXTRACTED: 26 (87%)
+- INFERRED: 4 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

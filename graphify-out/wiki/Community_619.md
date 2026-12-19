@@ -1,44 +1,44 @@
 # Community 619
 
-> 10 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **main()** (19 connections) — `tests/hayes_modem_logic.cpp`
-- **.setConnectorForTest()** (4 connections) — `src/net/HayesModem.hpp`
-- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
-- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
-- **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
-- **.connected()** (2 connections) — `src/net/HayesModem.hpp`
-- **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
-- **.ringing()** (2 connections) — `src/net/HayesModem.hpp`
-- **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
-- **Connector** (1 connections)
+- **CdImage.cpp** (32 connections) — `src/io/CdImage.cpp`
+- **.openCue()** (10 connections) — `src/io/CdImage.hpp`
+- **string** (9 connections)
+- **.open()** (8 connections) — `src/io/CdImage.hpp`
+- **.close()** (4 connections) — `src/io/CdImage.hpp`
+- **.fail()** (4 connections) — `src/io/CdImage.hpp`
+- **.openIso()** (4 connections) — `src/io/CdImage.hpp`
+- **parseMsf()** (4 connections) — `src/io/CdImage.cpp`
+- **parseNum()** (4 connections) — `src/io/CdImage.cpp`
+- **words()** (4 connections) — `src/io/CdImage.cpp`
+- **lower()** (3 connections) — `src/io/CdImage.cpp`
+- **upper()** (3 connections) — `src/io/CdImage.cpp`
+- **CdImage::~CdImage()** (2 connections) — `src/io/CdImage.cpp`
+- **le16()** (2 connections) — `src/io/CdImage.cpp`
+- **le32()** (2 connections) — `src/io/CdImage.cpp`
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 56](Community_56.md) (5 shared connections)
-- [Community 296](Community_296.md) (4 shared connections)
-- [Community 196](Community_196.md) (4 shared connections)
-- [Community 85](Community_85.md) (3 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 129](Community_129.md) (12 shared connections)
+- [Community 53](Community_53.md) (5 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
-- `tests/hayes_modem_logic.cpp`
+- `src/io/CdImage.cpp`
+- `src/io/CdImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (53%)
-- INFERRED: 15 (47%)
+- EXTRACTED: 55 (90%)
+- INFERRED: 6 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

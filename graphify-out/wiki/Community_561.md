@@ -1,6 +1,6 @@
 # Community 561
 
-> 24 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **decode()** (6 connections) — `src/io/WrittenTrack.cpp`
 - **parseReadback()** (5 connections) — `src/io/WrittenTrack.cpp`
 - **readback()** (5 connections) — `src/io/WrittenTrack.cpp`
+- **son_fdc_ikbd.md** (5 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
 - **vector** (4 connections)
 - **Sector** (4 connections)
@@ -28,12 +29,13 @@
 - **A7. Commande type I remplacée en plein SEEK (Awesome)** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - **A8. Bas de l'enveloppe du YM : pas E1 à E3 trop forts** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - **A9. Préchargement et compteur du DMA en écriture** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
 - [Community 405](Community_405.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
-- [Community 283](Community_283.md) (1 shared connections)
 
 ## Source Files
 
@@ -42,7 +44,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 35 (95%)
+- EXTRACTED: 39 (95%)
 - INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 

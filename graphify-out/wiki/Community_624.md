@@ -1,24 +1,34 @@
 # Community 624
 
-> 6 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **keysFor()** (6 connections) — `src/libretro/InputMap.cpp`
-- **addDirectionKeys()** (4 connections) — `src/libretro/InputMap.cpp`
-- **keysBefore()** (4 connections) — `src/libretro/InputMap.cpp`
-- **array** (4 connections)
-- **saveState()** (3 connections) — `src/libretro/InputMap.cpp`
-- **put32()** (2 connections) — `src/libretro/InputMap.cpp`
+- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
+- **condition_variable** (1 connections)
+- **mutex** (1 connections)
+- **size_t** (1 connections)
+- **pthread_t** (1 connections)
+- **cv** (1 connections) — `src/core/EmuFiber.cpp`
+- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
+- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
+- **host** (1 connections) — `src/core/EmuFiber.cpp`
+- **m** (1 connections) — `src/core/EmuFiber.cpp`
+- **map** (1 connections) — `src/core/EmuFiber.cpp`
+- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
+- **quit** (1 connections) — `src/core/EmuFiber.cpp`
+- **thread** (1 connections) — `src/core/EmuFiber.cpp`
+- **ucontext_t** (1 connections)
 
 ## Relationships
 
-- [Community 294](Community_294.md) (5 shared connections)
-- [Community 425](Community_425.md) (4 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 625](Community_625.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.cpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 

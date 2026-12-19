@@ -1,18 +1,23 @@
 # Community 205
 
-> 24 nodes
+> 29 nodes
 
 ## Key Concepts
 
 - **Ikbd::Mcu** (21 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::isMcuRom()** (6 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::setMcuRom()** (6 connections) — `src/io/IkbdMcu.cpp`
 - **Axis** (5 connections) — `src/io/IkbdMcu.cpp`
 - **.joysticks()** (4 connections) — `src/io/IkbdMcu.cpp`
 - **Sent** (3 connections) — `src/io/IkbdMcu.cpp`
+- **.resetMcu()** (3 connections) — `src/io/Ikbd.hpp`
 - **.txStart()** (3 connections) — `src/io/IkbdMcu.cpp`
 - **.Mcu()** (2 connections) — `src/io/IkbdMcu.cpp`
 - **.port2()** (2 connections) — `src/io/IkbdMcu.cpp`
 - **.port4()** (2 connections) — `src/io/IkbdMcu.cpp`
+- **.readMatrix()** (2 connections) — `src/io/IkbdMcu.cpp`
 - **.toBus()** (2 connections) — `src/io/IkbdMcu.cpp`
+- **size_t** (2 connections)
 - **Ikbd** (2 connections)
 - **.port1()** (1 connections) — `src/io/IkbdMcu.cpp`
 - **.toMcu()** (1 connections) — `src/io/IkbdMcu.cpp`
@@ -24,26 +29,29 @@
 - **clockPending** (1 connections) — `src/io/IkbdMcu.cpp`
 - **cpu** (1 connections) — `src/io/IkbdMcu.cpp`
 - **lastStep** (1 connections) — `src/io/IkbdMcu.cpp`
-- **matrix** (1 connections) — `src/io/IkbdMcu.cpp`
-- **due** (1 connections) — `src/io/IkbdMcu.cpp`
-- **value** (1 connections) — `src/io/IkbdMcu.cpp`
-- **sentCount** (1 connections) — `src/io/IkbdMcu.cpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (3 shared connections)
+- [Community 7](Community_7.md) (5 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
 - [Community 111](Community_111.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
 - [Community 582](Community_582.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 464](Community_464.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 259](Community_259.md) (1 shared connections)
 
 ## Source Files
 
+- `src/io/Ikbd.hpp`
 - `src/io/IkbdMcu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 44 (94%)
+- INFERRED: 3 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

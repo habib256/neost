@@ -1,30 +1,31 @@
 # Community 767
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **parse()** (6 connections) — `src/util/JoyScript.hpp`
-- **parseHexU32()** (5 connections) — `src/util/JoyScript.hpp`
-- **bitFor()** (2 connections) — `src/util/JoyScript.hpp`
-- **hexDigit()** (2 connections) — `src/util/JoyScript.hpp`
-- **isBlank()** (2 connections) — `src/util/JoyScript.hpp`
-- **string** (2 connections)
-- **vector** (1 connections)
+- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/JoyScript.hpp`
+- `tests/gemdos_directory_entries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

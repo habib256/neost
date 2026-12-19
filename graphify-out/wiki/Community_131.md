@@ -1,60 +1,69 @@
 # Community 131
 
-> 25 nodes
+> 52 nodes
 
 ## Key Concepts
 
-- **testPacing()** (23 connections) — `tests/selftest_logic.cpp`
-- **FramePacer** (17 connections) — `src/core/Pacing.hpp`
-- **.resync()** (8 connections) — `src/core/Pacing.hpp`
+- **Cas tranchés — diagnostics de terrain** (35 connections) — `docs/CASE_STUDIES.md`
+- **Modèle d'horloge (`Machine::runFrame`)** (19 connections) — `DEV.md`
+- **.runFrame()** (18 connections) — `src/core/Machine.hpp`
+- **.recordColorWrite()** (9 connections) — `src/core/Shifter.hpp`
 - **Chasse aux P3 ; format d'état v67 (2026-11-12)** (8 connections) — `CHANGELOG.md`
-- **.runDue()** (7 connections) — `src/core/Pacing.hpp`
-- **.runStep()** (7 connections) — `src/core/Pacing.hpp`
 - **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
-- **frameMillis()** (7 connections) — `src/core/Pacing.hpp`
-- **.due()** (6 connections) — `src/core/Pacing.hpp`
-- **.maxCatchUp()** (4 connections) — `src/core/Pacing.hpp`
-- **.setSpeed()** (4 connections) — `src/core/Pacing.hpp`
+- **.rollFrameInInstruction_()** (6 connections) — `src/core/Machine.hpp`
+- **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
+- **Instruction garée (coroutine de `runFrame`)** (6 connections) — `docs/CPU_SWAP_GATE.md`
+- **Random** (5 connections) — `src/util/Spectrum512.cpp`
+- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
+- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
+- **Blitter** (5 connections) — `docs/IMPLEMENTED.md`
 - **cpuHzInt()** (4 connections) — `src/core/Pacing.hpp`
-- **.advance()** (3 connections) — `src/core/Pacing.hpp`
+- **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (4 connections) — `docs/CASE_STUDIES.md`
+- **Abort** (3 connections) — `src/core/EmuFiber.hpp`
+- **.endTimeslice()** (3 connections) — `src/core/Cpu68k.hpp`
+- **.requestParkedAbort()** (3 connections) — `src/core/Machine.hpp`
 - **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
 - **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
-- **.dueNow()** (2 connections) — `src/core/Pacing.hpp`
-- **.nextDueMs()** (2 connections) — `src/core/Pacing.hpp`
-- **guestAudioRate()** (2 connections) — `src/core/Pacing.hpp`
-- **validMachineSpeed()** (2 connections) — `src/core/Pacing.hpp`
-- **armed_** (1 connections) — `src/core/Pacing.hpp`
-- **kMaxCatchUp** (1 connections) — `src/core/Pacing.hpp`
-- **nextMs_** (1 connections) — `src/core/Pacing.hpp`
-- **speed_** (1 connections) — `src/core/Pacing.hpp`
-- **streak_** (1 connections) — `src/core/Pacing.hpp`
-- **streakStartMs_** (1 connections) — `src/core/Pacing.hpp`
+- **Blit HOG : la trame continue, l'hôte reprend la main (2026-11-11)** (3 connections) — `CHANGELOG.md`
+- **Blit HOG long sur le web et Android (2026-11-12)** (3 connections) — `CHANGELOG.md`
+- **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **.yield()** (2 connections) — `src/core/EmuFiber.hpp`
+- **.setWakeState()** (2 connections) — `src/core/Shifter.hpp`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (8 shared connections)
-- [Community 483](Community_483.md) (7 shared connections)
-- [Community 592](Community_592.md) (5 shared connections)
-- [Community 95](Community_95.md) (3 shared connections)
-- [Community 462](Community_462.md) (3 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 464](Community_464.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 372](Community_372.md) (1 shared connections)
-- [Community 823](Community_823.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 6](Community_6.md) (9 shared connections)
+- [Community 130](Community_130.md) (7 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 71](Community_71.md) (4 shared connections)
+- [Community 5](Community_5.md) (4 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 303](Community_303.md) (3 shared connections)
+- [Community 823](Community_823.md) (3 shared connections)
+- [Community 212](Community_212.md) (3 shared connections)
+- [Community 592](Community_592.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `DEV.md`
+- `docs/CASE_STUDIES.md`
+- `docs/CPU_SWAP_GATE.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Cpu68k.hpp`
+- `src/core/EmuFiber.hpp`
+- `src/core/Machine.hpp`
 - `src/core/Pacing.hpp`
-- `tests/selftest_logic.cpp`
+- `src/core/Shifter.hpp`
+- `src/util/Spectrum512.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (58%)
-- INFERRED: 34 (42%)
+- EXTRACTED: 65 (44%)
+- INFERRED: 82 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,33 +1,35 @@
 # Community 732
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
-- **.claimsFpu()** (2 connections) — `src/core/Bus.hpp`
-- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (2 connections) — `TODO.md`
-- **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
-- **3.2 MFP 68901** (1 connections) — `TODO.md`
-- **3.3 Blitter** (1 connections) — `TODO.md`
-- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (1 connections) — `TODO.md`
-- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
+- **makeDisk()** (9 connections) — `src/util/SpectrumDisk.cpp`
+- **SpectrumDisk.cpp** (8 connections) — `src/util/SpectrumDisk.cpp`
+- **clusterOffset()** (3 connections) — `src/util/SpectrumDisk.cpp`
+- **putLe16()** (3 connections) — `src/util/SpectrumDisk.cpp`
+- **setEntry()** (3 connections) — `src/util/SpectrumDisk.cpp`
+- **setFat()** (2 connections) — `src/util/SpectrumDisk.cpp`
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **Picture** (1 connections)
 
 ## Relationships
 
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 782](Community_782.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
+- [Community 562](Community_562.md) (1 shared connections)
+- [Community 765](Community_765.md) (1 shared connections)
+- [Community 693](Community_693.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `src/core/Bus.hpp`
+- `src/util/SpectrumDisk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

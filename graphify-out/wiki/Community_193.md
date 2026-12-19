@@ -1,6 +1,6 @@
 # Community 193
 
-> 106 nodes
+> 108 nodes
 
 ## Key Concepts
 
@@ -29,19 +29,19 @@
 - **layout()** (6 connections) — `neostmegademo/forge.py`
 - **lake()** (6 connections) — `neostmegademo/worlds.py`
 - **flight_music.py** (6 connections) — `neostmegademo/flight_music.py`
-- *... and 81 more nodes in this community*
+- *... and 83 more nodes in this community*
 
 ## Relationships
 
-- [Community 23](Community_23.md) (17 shared connections)
-- [Community 696](Community_696.md) (13 shared connections)
+- [Community 23](Community_23.md) (16 shared connections)
+- [Community 696](Community_696.md) (12 shared connections)
 - [Community 73](Community_73.md) (9 shared connections)
-- [Community 49](Community_49.md) (6 shared connections)
+- [Community 49](Community_49.md) (8 shared connections)
 - [Community 247](Community_247.md) (4 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
+- [Community 195](Community_195.md) (4 shared connections)
 - [Community 394](Community_394.md) (3 shared connections)
 - [Community 670](Community_670.md) (2 shared connections)
-- [Community 195](Community_195.md) (2 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
 - [Community 65](Community_65.md) (2 shared connections)
 - [Community 327](Community_327.md) (2 shared connections)
@@ -62,6 +62,7 @@
 - `neostmegademo/retouche.py`
 - `neostmegademo/riviera.py`
 - `neostmegademo/route.py`
+- `neostmegademo/show.sh`
 - `neostmegademo/showgen.py`
 - `neostmegademo/terrain.py`
 - `neostmegademo/worlds.py`
@@ -70,8 +71,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 243 (94%)
-- INFERRED: 16 (6%)
+- EXTRACTED: 244 (93%)
+- INFERRED: 17 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

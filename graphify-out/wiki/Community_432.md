@@ -21,10 +21,10 @@
 
 ## Relationships
 
-- [Community 294](Community_294.md) (3 shared connections)
+- [Community 482](Community_482.md) (2 shared connections)
+- [Community 294](Community_294.md) (2 shared connections)
 - [Community 425](Community_425.md) (2 shared connections)
 - [Community 616](Community_616.md) (1 shared connections)
-- [Community 482](Community_482.md) (1 shared connections)
 
 ## Source Files
 

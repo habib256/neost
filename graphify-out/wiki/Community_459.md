@@ -1,15 +1,16 @@
 # Community 459
 
-> 45 nodes
+> 47 nodes
 
 ## Key Concepts
 
 - **Utf8Io.hpp** (55 connections) — `src/util/Utf8Io.hpp`
 - **Utf8Io.cpp** (28 connections) — `src/util/Utf8Io.cpp`
 - **widen()** (17 connections) — `src/util/Utf8Io.cpp`
-- **CartridgeKey.cpp** (13 connections) — `src/io/CartridgeKey.cpp`
 - **HostFile.cpp** (12 connections) — `src/util/HostFile.cpp`
+- **TosChoice.cpp** (10 connections) — `src/core/TosChoice.cpp`
 - **fopen()** (7 connections) — `src/util/Utf8Io.hpp`
+- **system_error** (7 connections)
 - **Dir** (6 connections) — `src/util/Utf8Io.hpp`
 - **path()** (6 connections) — `src/util/Utf8Io.hpp`
 - **string()** (6 connections) — `src/util/Utf8Io.hpp`
@@ -28,35 +29,34 @@
 - **Dir::next()** (3 connections) — `src/util/Utf8Io.cpp`
 - **access()** (3 connections) — `src/util/Utf8Io.hpp`
 - **mkdir()** (3 connections) — `src/util/Utf8Io.hpp`
-- **rmdir()** (3 connections) — `src/util/Utf8Io.hpp`
-- *... and 20 more nodes in this community*
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (13 shared connections)
-- [Community 100](Community_100.md) (10 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 319](Community_319.md) (4 shared connections)
+- [Community 405](Community_405.md) (10 shared connections)
+- [Community 757](Community_757.md) (9 shared connections)
+- [Community 359](Community_359.md) (5 shared connections)
+- [Community 319](Community_319.md) (5 shared connections)
 - [Community 114](Community_114.md) (3 shared connections)
-- [Community 303](Community_303.md) (2 shared connections)
+- [Community 75](Community_75.md) (2 shared connections)
 - [Community 23](Community_23.md) (2 shared connections)
-- [Community 304](Community_304.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
 - [Community 282](Community_282.md) (1 shared connections)
-- [Community 75](Community_75.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
+- [Community 233](Community_233.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/LIBRETRO.md`
-- `src/io/CartridgeKey.cpp`
+- `src/core/TosChoice.cpp`
 - `src/util/HostFile.cpp`
 - `src/util/Utf8Io.cpp`
 - `src/util/Utf8Io.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 156 (98%)
+- EXTRACTED: 159 (98%)
 - INFERRED: 4 (2%)
 - AMBIGUOUS: 0 (0%)
 

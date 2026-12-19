@@ -1,54 +1,61 @@
 # Community 613
 
-> 22 nodes
+> 48 nodes
 
 ## Key Concepts
 
 - **WorkstationSession.cpp** (35 connections) — `src/gui/WorkstationSession.cpp`
+- **WorkstationShutdown** (22 connections) — `src/WorkstationBoot.hpp`
 - **App** (15 connections)
+- **workstationAfterFrame()** (11 connections) — `src/gui/WorkstationSession.cpp`
+- **drawStuck()** (9 connections) — `src/gui/WorkstationSession.cpp`
 - **drawWorkstationSession()** (9 connections) — `src/gui/WorkstationSession.cpp`
+- **workstationGuestExited()** (9 connections) — `src/gui/WorkstationSession.cpp`
 - **drawBootBanner()** (8 connections) — `src/gui/WorkstationSession.cpp`
 - **carryOn()** (7 connections) — `src/gui/WorkstationSession.cpp`
 - **drawQuestion()** (7 connections) — `src/gui/WorkstationSession.cpp`
+- **App::workstationShutDown()** (6 connections) — `src/gui/WorkstationSession.cpp`
 - **screenAnchor()** (6 connections) — `src/gui/WorkstationSession.cpp`
+- **.active()** (5 connections) — `src/WorkstationBoot.hpp`
 - **drawHelp()** (5 connections) — `src/gui/WorkstationSession.cpp`
 - **drawPoweredOff()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **since()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **workstationFastPacing()** (5 connections) — `src/gui/WorkstationSession.cpp`
 - **xaaesUp()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **.stuck()** (4 connections) — `src/WorkstationBoot.hpp`
 - **drawShutdownBanner()** (4 connections) — `src/gui/WorkstationSession.cpp`
 - **workstationHoldModelChange()** (4 connections) — `src/gui/WorkstationSession.cpp`
+- **.workstationGuestUp()** (3 connections) — `src/gui/App.hpp`
+- **App::requestQuit()** (3 connections) — `src/gui/WorkstationSession.cpp`
 - **App::workstationPersist()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **onWindowClose()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **stepLabel()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **workstationBeforeFrame()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **App::workstationBootBegin()** (2 connections) — `src/gui/WorkstationSession.cpp`
-- **App::workstationGuestUp()** (2 connections) — `src/gui/WorkstationSession.cpp`
-- **Clock** (1 connections) — `src/gui/WorkstationSession.cpp`
-- **GLFWwindow** (1 connections)
-- **ImVec2** (1 connections)
-- **Run** (1 connections) — `src/gui/WorkstationSession.cpp`
+- **.afterFrame()** (3 connections) — `src/WorkstationBoot.hpp`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 1](Community_1.md) (8 shared connections)
-- [Community 486](Community_486.md) (8 shared connections)
-- [Community 377](Community_377.md) (8 shared connections)
-- [Community 757](Community_757.md) (8 shared connections)
-- [Community 863](Community_863.md) (4 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
+- [Community 377](Community_377.md) (11 shared connections)
+- [Community 1](Community_1.md) (11 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 437](Community_437.md) (3 shared connections)
+- [Community 645](Community_645.md) (3 shared connections)
+- [Community 575](Community_575.md) (2 shared connections)
+- [Community 783](Community_783.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 - [Community 88](Community_88.md) (1 shared connections)
-- [Community 636](Community_636.md) (1 shared connections)
-- [Community 645](Community_645.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
+- `src/WorkstationBoot.hpp`
+- `src/gui/App.hpp`
 - `src/gui/WorkstationSession.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 73 (84%)
-- INFERRED: 14 (16%)
+- EXTRACTED: 105 (75%)
+- INFERRED: 35 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

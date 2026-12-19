@@ -1,24 +1,26 @@
 # Community 883
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_message** (3 connections) — `src/libretro/libretro.h`
-- **frames** (1 connections) — `src/libretro/libretro.h`
-- **msg** (1 connections) — `src/libretro/libretro.h`
+- **FillStyle** (4 connections) — `src/gui/PaintEditor.cpp`
+- **Pattern** (2 connections)
+- **name** (1 connections) — `src/gui/PaintEditor.cpp`
+- **pattern** (1 connections) — `src/gui/PaintEditor.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/gui/PaintEditor.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

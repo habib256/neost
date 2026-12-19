@@ -1,30 +1,34 @@
 # Community 697
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
-- **report()** (3 connections) — `src/audio/Mt32Synth.cpp`
-- **.printDebug()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- **.showLCDMessage()** (1 connections) — `src/audio/Mt32Synth.cpp`
-- **ReportHandler** (1 connections)
-- **va_list** (1 connections)
-- **foreignSysexSeen_** (1 connections) — `src/audio/Mt32Synth.cpp`
-- **last_** (1 connections) — `src/audio/Mt32Synth.cpp`
-- **repeats_** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **Rig** (13 connections) — `tests/touch_hold_logic.cpp`
+- **.fireSeen()** (1 connections) — `tests/touch_hold_logic.cpp`
+- **vector** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/touch_hold_logic.cpp`
+- **live** (1 connections) — `tests/touch_hold_logic.cpp`
+- **mfp** (1 connections) — `tests/touch_hold_logic.cpp`
+- **out** (1 connections) — `tests/touch_hold_logic.cpp`
+- **sched** (1 connections) — `tests/touch_hold_logic.cpp`
 
 ## Relationships
 
-- [Community 360](Community_360.md) (3 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Mt32Synth.cpp`
+- `tests/touch_hold_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

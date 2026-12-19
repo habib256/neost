@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **KioskKey** (4 connections) — `src/gui/KioskMenu.hpp`
-- **kind** (1 connections) — `src/gui/KioskMenu.hpp`
-- **label** (1 connections) — `src/gui/KioskMenu.hpp`
-- **scancode** (1 connections) — `src/gui/KioskMenu.hpp`
+- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
+- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **saved** (1 connections) — `src/core/Bus.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/KioskMenu.hpp`
+- `src/core/Bus.cpp`
 
 ## Audit Trail
 

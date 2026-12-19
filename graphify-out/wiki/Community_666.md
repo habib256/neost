@@ -1,48 +1,35 @@
 # Community 666
 
-> 15 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **coldBoot()** (6 connections) — `src/web/main_web.cpp`
-- **configureMegaCpu()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
-- **keepingHeldInput()** (5 connections) — `src/web/main_web.cpp`
-- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
-- **stepRewind()** (5 connections) — `src/web/main_web.cpp`
-- **neost_rewind()** (4 connections) — `src/web/main_web.cpp`
-- **warmBoot()** (4 connections) — `src/web/main_web.cpp`
-- **wsBootBegin()** (4 connections) — `src/web/main_web.cpp`
-- **Retour arrière sur le web et Android (2026-11-11)** (4 connections) — `CHANGELOG.md`
-- **neost_set_rewind()** (3 connections) — `src/web/main_web.cpp`
-- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
-- **function** (2 connections)
-- **Machine** (1 connections)
+- **BreakCondition** (8 connections) — `src/core/Cpu68k.hpp`
+- **BreakCompare** (8 connections) — `src/core/Cpu68k.hpp`
+- **Equal** (1 connections) — `src/core/Cpu68k.hpp`
+- **Greater** (1 connections) — `src/core/Cpu68k.hpp`
+- **GreaterEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **Less** (1 connections) — `src/core/Cpu68k.hpp`
+- **LessEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **NotEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **op** (1 connections) — `src/core/Cpu68k.hpp`
+- **reg** (1 connections) — `src/core/Cpu68k.hpp`
+- **value** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (20 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 823](Community_823.md) (1 shared connections)
-- [Community 660](Community_660.md) (1 shared connections)
-- [Community 413](Community_413.md) (1 shared connections)
-- [Community 777](Community_777.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/web/main_web.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (79%)
-- INFERRED: 10 (21%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

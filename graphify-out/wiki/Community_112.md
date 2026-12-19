@@ -1,6 +1,6 @@
 # Community 112
 
-> 153 nodes
+> 155 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **Moira::execFDbcc()** (8 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
 - **Moira::execFMove()** (8 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
 - **Moira::execJsr()** (8 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- *... and 128 more nodes in this community*
+- *... and 130 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (111 shared connections)
+- [Community 2](Community_2.md) (112 shared connections)
 - [Community 16](Community_16.md) (27 shared connections)
-- [Community 26](Community_26.md) (17 shared connections)
-- [Community 8](Community_8.md) (16 shared connections)
-- [Community 215](Community_215.md) (11 shared connections)
-- [Community 549](Community_549.md) (10 shared connections)
-- [Community 125](Community_125.md) (9 shared connections)
-- [Community 63](Community_63.md) (9 shared connections)
-- [Community 391](Community_391.md) (8 shared connections)
+- [Community 8](Community_8.md) (18 shared connections)
+- [Community 26](Community_26.md) (18 shared connections)
+- [Community 411](Community_411.md) (11 shared connections)
+- [Community 125](Community_125.md) (10 shared connections)
+- [Community 63](Community_63.md) (8 shared connections)
+- [Community 614](Community_614.md) (7 shared connections)
+- [Community 391](Community_391.md) (6 shared connections)
+- [Community 215](Community_215.md) (5 shared connections)
 - [Community 503](Community_503.md) (4 shared connections)
 - [Community 28](Community_28.md) (3 shared connections)
-- [Community 411](Community_411.md) (3 shared connections)
 
 ## Source Files
 
@@ -52,6 +52,7 @@
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraALU_cpp.h`
 - `extern/moira/Moira/MoiraDataflow_cpp.h`
+- `extern/moira/Moira/MoiraExceptions_cpp.h`
 - `extern/moira/Moira/MoiraExecFPU_cpp.h`
 - `extern/moira/Moira/MoiraExec_cpp.h`
 - `extern/moira/Moira/MoiraInfo_cpp.h`
@@ -60,8 +61,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 370 (64%)
-- INFERRED: 210 (36%)
+- EXTRACTED: 373 (64%)
+- INFERRED: 213 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

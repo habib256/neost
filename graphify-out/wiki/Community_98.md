@@ -1,6 +1,6 @@
 # Community 98
 
-> 66 nodes
+> 65 nodes
 
 ## Key Concepts
 
@@ -10,9 +10,7 @@
 - **drawSideWindows()** (27 connections) — `src/gui/AppLoop.cpp`
 - **drawExtraDisasmView()** (21 connections) — `src/gui/DebugWindows.cpp`
 - **breakMenu()** (20 connections) — `src/gui/DebugWindows.cpp`
-- **drawBreakpointTool()** (18 connections) — `src/gui/DebugWindows.cpp`
 - **App** (18 connections)
-- **.lookup()** (17 connections) — `src/core/Symbols.hpp`
 - **drawWatchWindow()** (17 connections) — `src/gui/DebugWindows.cpp`
 - **Machine** (17 connections)
 - **palette** (16 connections) — `src/gui/DebugWindows.cpp`
@@ -28,41 +26,40 @@
 - **drawSymbolTool()** (11 connections) — `src/gui/DebugWindows.cpp`
 - **requestDisassembly()** (11 connections) — `src/gui/DebugWindows.cpp`
 - **debugExprContext()** (10 connections) — `src/gui/DebugWindows.cpp`
+- **testRealCode()** (10 connections) — `tests/disasm_nav_logic.cpp`
 - **drawCpuState()** (9 connections) — `src/gui/DebugWindows.cpp`
-- *... and 41 more nodes in this community*
+- **extraViewHeader()** (9 connections) — `src/gui/DebugWindows.cpp`
+- *... and 40 more nodes in this community*
 
 ## Relationships
 
-- [Community 186](Community_186.md) (28 shared connections)
+- [Community 186](Community_186.md) (27 shared connections)
 - [Community 27](Community_27.md) (22 shared connections)
-- [Community 757](Community_757.md) (22 shared connections)
-- [Community 228](Community_228.md) (18 shared connections)
-- [Community 14](Community_14.md) (15 shared connections)
-- [Community 541](Community_541.md) (12 shared connections)
-- [Community 121](Community_121.md) (8 shared connections)
-- [Community 185](Community_185.md) (8 shared connections)
+- [Community 757](Community_757.md) (18 shared connections)
+- [Community 228](Community_228.md) (16 shared connections)
+- [Community 140](Community_140.md) (13 shared connections)
+- [Community 405](Community_405.md) (13 shared connections)
+- [Community 20](Community_20.md) (9 shared connections)
 - [Community 275](Community_275.md) (8 shared connections)
-- [Community 182](Community_182.md) (8 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
-- [Community 359](Community_359.md) (5 shared connections)
+- [Community 121](Community_121.md) (7 shared connections)
+- [Community 182](Community_182.md) (7 shared connections)
+- [Community 541](Community_541.md) (7 shared connections)
+- [Community 359](Community_359.md) (7 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/core/BreakList.hpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/Symbols.hpp`
 - `src/core/WatchList.hpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/DebugWindows.cpp`
 - `src/gui/PaintFiles.cpp`
-- `src/headless/Server.cpp`
+- `tests/disasm_nav_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 222 (50%)
-- INFERRED: 225 (50%)
+- EXTRACTED: 220 (52%)
+- INFERRED: 204 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

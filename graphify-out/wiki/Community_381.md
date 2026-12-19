@@ -1,6 +1,6 @@
 # Community 381
 
-> 20 nodes
+> 19 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **.writeSector()** (5 connections) — `tests/ipf_image_logic.cpp`
 - **.readSector()** (4 connections) — `tests/ipf_image_logic.cpp`
 - **.readTrack()** (3 connections) — `tests/ipf_image_logic.cpp`
-- **.select()** (2 connections) — `tests/ipf_image_logic.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
 - **Mfp** (1 connections)
@@ -28,10 +27,10 @@
 ## Relationships
 
 - [Community 206](Community_206.md) (4 shared connections)
-- [Community 419](Community_419.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 78](Community_78.md) (2 shared connections)
+- [Community 419](Community_419.md) (2 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
 - [Community 36](Community_36.md) (1 shared connections)
-- [Community 78](Community_78.md) (1 shared connections)
 
 ## Source Files
 
@@ -39,8 +38,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 37 (88%)
-- INFERRED: 5 (12%)
+- EXTRACTED: 37 (90%)
+- INFERRED: 4 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

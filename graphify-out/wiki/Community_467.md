@@ -1,6 +1,6 @@
 # Community 467
 
-> 13 nodes
+> 15 nodes
 
 ## Key Concepts
 
@@ -9,24 +9,23 @@
 - **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
 - **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
 - **.~SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
+- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
 - **.dtr()** (3 connections) — `src/net/HayesModem.cpp`
 - **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
 - **.dtrAsserted()** (3 connections) — `src/io/Scc.hpp`
+- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
 - **function** (3 connections)
 - **Scc** (3 connections)
 - **ring_** (3 connections) — `src/net/HayesModem.cpp`
-- **unique_ptr** (2 connections)
 - **ch_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 296](Community_296.md) (7 shared connections)
-- [Community 641](Community_641.md) (2 shared connections)
-- [Community 619](Community_619.md) (2 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 886](Community_886.md) (1 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
+- [Community 296](Community_296.md) (9 shared connections)
+- [Community 641](Community_641.md) (4 shared connections)
+- [Community 85](Community_85.md) (4 shared connections)
+- [Community 56](Community_56.md) (3 shared connections)
 - [Community 172](Community_172.md) (1 shared connections)
 - [Community 47](Community_47.md) (1 shared connections)
 
@@ -37,8 +36,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 30 (83%)
-- INFERRED: 6 (17%)
+- EXTRACTED: 32 (78%)
+- INFERRED: 9 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,32 +1,35 @@
 # Community 765
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portA** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portB** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **printed** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **psg** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **decodeSpc()** (8 connections) — `src/util/Spectrum512.cpp`
+- **decodeSpu()** (7 connections) — `src/util/Spectrum512.cpp`
+- **readWord()** (4 connections) — `src/util/Spectrum512.cpp`
+- **expandPlanes()** (3 connections) — `src/util/Spectrum512.cpp`
+- **readLong()** (3 connections) — `src/util/Spectrum512.cpp`
+- **main()** (3 connections) — `tools/paint512/make_disk.cpp`
+- **PlaneBytes** (3 connections) — `src/util/Spectrum512.cpp`
+- **size_t** (2 connections)
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
+- [Community 174](Community_174.md) (6 shared connections)
+- [Community 562](Community_562.md) (5 shared connections)
+- [Community 486](Community_486.md) (2 shared connections)
+- [Community 693](Community_693.md) (1 shared connections)
+- [Community 732](Community_732.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/psg_odd_write_logic.cpp`
+- `src/util/Spectrum512.cpp`
+- `tools/paint512/make_disk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 18 (75%)
+- INFERRED: 6 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

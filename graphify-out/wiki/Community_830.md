@@ -1,28 +1,30 @@
 # Community 830
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Insn** (6 connections) — `src/core/DisasmNav.hpp`
-- **data** (1 connections) — `src/core/DisasmNav.hpp`
-- **len** (1 connections) — `src/core/DisasmNav.hpp`
-- **likely** (1 connections) — `src/core/DisasmNav.hpp`
-- **valid** (1 connections) — `src/core/DisasmNav.hpp`
+- **case_load_unload_cycles()** (7 connections) — `tools/run_libretro.py`
+- **_live_heap_kb()** (4 connections) — `tools/run_libretro.py`
+- **_fd_count()** (2 connections) — `tools/run_libretro.py`
+- **cycle()** (1 connections) — `tools/run_libretro.py`
+- **Octets alloués et non rendus (pas la mémoire résidente, que l'allocateur garde)…** (1 connections) — `tools/run_libretro.py`
+- **Chargements, déchargements, deinit et init répétés : ni descripteur de fichier…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 646](Community_646.md) (4 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 73](Community_73.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DisasmNav.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

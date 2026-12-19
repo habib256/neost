@@ -1,16 +1,15 @@
 # Community 693
 
-> 36 nodes
+> 27 nodes
 
 ## Key Concepts
 
 - **PaintFiles.cpp** (43 connections) — `src/gui/PaintFiles.cpp`
 - **drawPaintFiles()** (18 connections) — `src/gui/PaintFiles.cpp`
+- **Spectrum512.hpp** (11 connections) — `src/util/Spectrum512.hpp`
 - **load()** (9 connections) — `src/gui/PaintFiles.cpp`
-- **makeDisk()** (9 connections) — `src/util/SpectrumDisk.cpp`
 - **App** (9 connections)
 - **save()** (8 connections) — `src/gui/PaintFiles.cpp`
-- **SpectrumDisk.cpp** (8 connections) — `src/util/SpectrumDisk.cpp`
 - **saveIndexed()** (7 connections) — `src/gui/PaintFiles.cpp`
 - **enhanced()** (6 connections) — `src/gui/PaintFiles.cpp`
 - **requestPaintFile()** (6 connections) — `src/gui/PaintFiles.cpp`
@@ -27,36 +26,37 @@
 - **extension()** (3 connections) — `src/gui/PaintFiles.cpp`
 - **paintFileExtension()** (3 connections) — `src/gui/PaintFiles.cpp`
 - **validTarget()** (3 connections) — `src/gui/PaintFiles.cpp`
-- **clusterOffset()** (3 connections) — `src/util/SpectrumDisk.cpp`
-- **putLe16()** (3 connections) — `src/util/SpectrumDisk.cpp`
-- *... and 11 more nodes in this community*
+- **pollConversion()** (2 connections) — `src/gui/PaintFiles.cpp`
+- **Bytes** (2 connections) — `src/gui/PaintFiles.cpp`
+- **future** (2 connections)
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (20 shared connections)
+- [Community 757](Community_757.md) (15 shared connections)
+- [Community 405](Community_405.md) (10 shared connections)
 - [Community 289](Community_289.md) (6 shared connections)
-- [Community 191](Community_191.md) (5 shared connections)
-- [Community 541](Community_541.md) (5 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
 - [Community 46](Community_46.md) (3 shared connections)
-- [Community 392](Community_392.md) (2 shared connections)
-- [Community 174](Community_174.md) (2 shared connections)
+- [Community 753](Community_753.md) (3 shared connections)
+- [Community 223](Community_223.md) (3 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 575](Community_575.md) (2 shared connections)
+- [Community 191](Community_191.md) (2 shared connections)
+- [Community 416](Community_416.md) (2 shared connections)
 - [Community 182](Community_182.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
 - [Community 287](Community_287.md) (1 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/PaintFiles.cpp`
-- `src/util/SpectrumDisk.cpp`
+- `src/util/Spectrum512.hpp`
 - `src/util/SpectrumDisk.hpp`
 - `tools/paint512/make_disk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 112 (88%)
-- INFERRED: 16 (12%)
+- EXTRACTED: 107 (89%)
+- INFERRED: 13 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,22 +1,21 @@
 # Community 885
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **CarryReport** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **brought** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **left** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
+- **Mfp** (1 connections)
+- **Rtc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 207](Community_207.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 

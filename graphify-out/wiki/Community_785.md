@@ -1,27 +1,30 @@
 # Community 785
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
-- **time_point** (2 connections)
-- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **Candidates** (13 connections) — `src/util/Spectrum512.cpp`
+- **array** (1 connections)
+- **count** (1 connections) — `src/util/Spectrum512.cpp`
+- **index** (1 connections) — `src/util/Spectrum512.cpp`
+- **slot** (1 connections) — `src/util/Spectrum512.cpp`
+- **window** (1 connections) — `src/util/Spectrum512.cpp`
+- **kWidth** (1 connections)
 
 ## Relationships
 
-- [Community 44](Community_44.md) (2 shared connections)
+- [Community 174](Community_174.md) (4 shared connections)
+- [Community 486](Community_486.md) (2 shared connections)
+- [Community 562](Community_562.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.hpp`
+- `src/util/Spectrum512.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

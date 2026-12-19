@@ -1,11 +1,13 @@
 # Community 752
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **GemdosHd::unmount()** (8 connections) — `src/io/GemdosHd.cpp`
+- **.setHostJournal()** (6 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::GemdosHd()** (5 connections) — `src/io/GemdosHd.cpp`
+- **.journalClear()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.clear()** (4 connections) — `src/io/GemdosContent.hpp`
 - **.clearInfOverride()** (3 connections) — `src/io/GemdosHd.hpp`
 - **setD0()** (3 connections) — `src/io/GemdosHd.cpp`
@@ -14,13 +16,15 @@
 
 ## Relationships
 
-- [Community 114](Community_114.md) (3 shared connections)
-- [Community 17](Community_17.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 551](Community_551.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 114](Community_114.md) (6 shared connections)
+- [Community 17](Community_17.md) (4 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 410](Community_410.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
@@ -30,8 +34,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 13 (68%)
-- INFERRED: 6 (32%)
+- EXTRACTED: 16 (59%)
+- INFERRED: 11 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,13 @@
 # Community 746
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
+- **quartzInfo()** (4 connections) — `src/core/Pacing.hpp`
+- **parseQuartz()** (3 connections) — `src/core/Pacing.hpp`
+- **setQuartzGlobal()** (3 connections) — `src/core/Pacing.hpp`
 - **busHz** (1 connections) — `src/core/Pacing.hpp`
 - **cpuHz** (1 connections) — `src/core/Pacing.hpp`
 - **label** (1 connections) — `src/core/Pacing.hpp`
@@ -13,7 +16,8 @@
 
 ## Relationships
 
-- [Community 405](Community_405.md) (2 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 
 ## Source Files
 
@@ -21,7 +25,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

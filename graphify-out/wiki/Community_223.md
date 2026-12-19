@@ -1,65 +1,72 @@
 # Community 223
 
-> 53 nodes
+> 96 nodes
 
 ## Key Concepts
 
-- **.width()** (23 connections) — `src/core/Shifter.hpp`
-- **paintScreenPreview()** (23 connections) — `src/gui/PaintEditor.cpp`
-- **.height()** (20 connections) — `src/core/Shifter.hpp`
-- **.pixels()** (18 connections) — `src/core/Shifter.hpp`
-- **paintLogState()** (17 connections) — `src/gui/PaintEditor.cpp`
+- **drawDesktopChrome()** (34 connections) — `src/gui/AppLoop.cpp`
+- **Panels.cpp** (30 connections) — `src/gui/Panels.cpp`
+- **drawMenuBar()** (28 connections) — `src/gui/AppLoop.cpp`
+- **paletteCommands()** (22 connections) — `src/gui/AppLoop.cpp`
+- **.colorMonitor()** (17 connections) — `src/io/Mfp.hpp`
 - **App** (17 connections)
-- **beginDraw()** (16 connections) — `src/gui/AppLoop.cpp`
 - **string** (16 connections)
-- **Machine::finalizeFrame_()** (14 connections) — `src/core/Machine.cpp`
+- **drawToolbar()** (15 connections) — `src/gui/AppLoop.cpp`
+- **handleQuickState()** (15 connections) — `src/gui/AppLoop.cpp`
+- **showPanel()** (14 connections) — `src/gui/Panels.cpp`
+- **App** (14 connections)
 - **loadQuickState()** (13 connections) — `src/gui/AppLoop.cpp`
 - **noteStateSaved()** (12 connections) — `src/gui/StateSlots.cpp`
 - **.lastStateError()** (11 connections) — `src/core/Machine.hpp`
 - **saveQuickState()** (11 connections) — `src/gui/AppLoop.cpp`
 - **stateSlotPath()** (11 connections) — `src/gui/StateSlots.cpp`
-- **autoMediaPicture()** (10 connections) — `src/gui/StateSlots.cpp`
+- **centerOnce()** (11 connections) — `src/gui/UiCommon.cpp`
+- **Panel** (10 connections) — `src/gui/Panels.hpp`
+- **.recording()** (10 connections) — `src/gui/VideoRecorder.hpp`
+- **applyLayout()** (10 connections) — `src/gui/Panels.cpp`
+- **startUserLayouts()** (10 connections) — `src/gui/Panels.cpp`
 - **userFileBase()** (10 connections) — `src/gui/StateSlots.cpp`
-- **writeScreenPng()** (10 connections) — `src/gui/StateSlots.cpp`
 - **Card** (9 connections) — `src/gui/StateSlots.cpp`
-- **mediaPicturePath()** (8 connections) — `src/gui/StateSlots.cpp`
-- **sidecar()** (8 connections) — `src/gui/StateSlots.cpp`
-- **Picture** (7 connections) — `src/gui/StateSlots.cpp`
-- **drawStatesWindow()** (7 connections) — `src/gui/StateSlots.cpp`
-- **loadCard()** (7 connections) — `src/gui/StateSlots.cpp`
-- **mediaPicture()** (7 connections) — `src/gui/StateSlots.cpp`
-- **stateSetupPath()** (7 connections) — `src/gui/StateSlots.cpp`
-- *... and 28 more nodes in this community*
+- **.count()** (9 connections) — `src/core/Rewind.hpp`
+- **toggleDesktopPause()** (9 connections) — `src/gui/AppLoop.cpp`
+- *... and 71 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (30 shared connections)
-- [Community 541](Community_541.md) (19 shared connections)
-- [Community 505](Community_505.md) (15 shared connections)
+- [Community 757](Community_757.md) (45 shared connections)
+- [Community 541](Community_541.md) (26 shared connections)
+- [Community 575](Community_575.md) (24 shared connections)
+- [Community 359](Community_359.md) (12 shared connections)
+- [Community 392](Community_392.md) (11 shared connections)
 - [Community 47](Community_47.md) (10 shared connections)
-- [Community 182](Community_182.md) (10 shared connections)
-- [Community 881](Community_881.md) (8 shared connections)
-- [Community 645](Community_645.md) (7 shared connections)
-- [Community 575](Community_575.md) (6 shared connections)
-- [Community 46](Community_46.md) (5 shared connections)
-- [Community 5](Community_5.md) (5 shared connections)
-- [Community 392](Community_392.md) (5 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
+- [Community 645](Community_645.md) (10 shared connections)
+- [Community 505](Community_505.md) (9 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 98](Community_98.md) (5 shared connections)
+- [Community 1](Community_1.md) (4 shared connections)
+- [Community 42](Community_42.md) (4 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
+- `src/core/Rewind.hpp`
+- `src/gui/App.hpp`
 - `src/gui/AppLoop.cpp`
-- `src/gui/PaintEditor.cpp`
+- `src/gui/HelpWindows.cpp`
+- `src/gui/MessagesWindow.cpp`
+- `src/gui/Panels.cpp`
+- `src/gui/Panels.hpp`
 - `src/gui/StateSlots.cpp`
-- `src/headless/Observe.hpp`
+- `src/gui/UiCommon.cpp`
+- `src/gui/UserLayouts.hpp`
+- `src/gui/VideoRecorder.hpp`
+- `src/gui/WelcomeWindow.cpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 160 (56%)
-- INFERRED: 124 (44%)
+- EXTRACTED: 264 (61%)
+- INFERRED: 168 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

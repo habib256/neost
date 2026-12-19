@@ -1,68 +1,59 @@
 # Community 95
 
-> 123 nodes
+> 82 nodes
 
 ## Key Concepts
 
 - **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
 - **Source** (52 connections) — `src/core/Scheduler.hpp`
-- **Cas tranchés — diagnostics de terrain** (35 connections) — `docs/CASE_STUDIES.md`
-- **Modèle d'horloge (`Machine::runFrame`)** (19 connections) — `DEV.md`
-- **.runFrame()** (18 connections) — `src/core/Machine.hpp`
-- **.runMfpTimersTo()** (10 connections) — `src/core/Scheduler.hpp`
-- **.scanNextDue()** (9 connections) — `src/core/Scheduler.hpp`
-- **.rollFrameInInstruction_()** (6 connections) — `src/core/Machine.hpp`
-- **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
-- **Instruction garée (coroutine de `runFrame`)** (6 connections) — `docs/CPU_SWAP_GATE.md`
+- **.syncTo()** (9 connections) — `src/core/Scheduler.hpp`
 - **StateSources** (5 connections) — `src/core/Scheduler.hpp`
-- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
-- **.setDispatchHooks()** (5 connections) — `src/core/Scheduler.hpp`
 - **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
-- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
 - **function** (5 connections)
-- **Blitter** (5 connections) — `docs/IMPLEMENTED.md`
-- **.ctz64()** (4 connections) — `src/core/Scheduler.hpp`
-- **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (4 connections) — `docs/CASE_STUDIES.md`
-- **3.1 Ordonnanceur — du balayage linéaire au minimum tenu à jour** (4 connections) — `docs/PERFORMANCE.md`
-- **.endTimeslice()** (3 connections) — `src/core/Cpu68k.hpp`
+- **.runBlitterTo()** (4 connections) — `src/core/Scheduler.hpp`
 - **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
-- **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **Super Hang-On : le vrai coupable était `MFP_UpdateTimers` — que j'avais porté puis retiré le matin même (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **.setWakeState()** (2 connections) — `src/core/Shifter.hpp`
-- *... and 98 more nodes in this community*
+- **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
+- **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
+- **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
+- **.setEndSlice()** (2 connections) — `src/core/Scheduler.hpp`
+- **Callback** (2 connections)
+- **endSlice_** (2 connections) — `src/core/Scheduler.hpp`
+- **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
+- **rollCb_** (2 connections) — `src/core/Scheduler.hpp`
+- **SRC_COUNT** (2 connections) — `src/core/Scheduler.hpp`
+- **.Scheduler()** (1 connections) — `src/core/Scheduler.hpp`
+- **array** (1 connections)
+- **armed_** (1 connections) — `src/core/Scheduler.hpp`
+- **cb_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchBegin_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchDepth_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchEnd_** (1 connections) — `src/core/Scheduler.hpp`
+- **due_** (1 connections) — `src/core/Scheduler.hpp`
+- *... and 57 more nodes in this community*
 
 ## Relationships
 
-- [Community 419](Community_419.md) (25 shared connections)
-- [Community 13](Community_13.md) (16 shared connections)
-- [Community 6](Community_6.md) (10 shared connections)
-- [Community 71](Community_71.md) (7 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 5](Community_5.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
-- [Community 545](Community_545.md) (3 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 131](Community_131.md) (3 shared connections)
-- [Community 163](Community_163.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 419](Community_419.md) (17 shared connections)
+- [Community 6](Community_6.md) (13 shared connections)
+- [Community 605](Community_605.md) (6 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 131](Community_131.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `docs/CASE_STUDIES.md`
-- `docs/CPU_SWAP_GATE.md`
-- `docs/IMPLEMENTED.md`
-- `docs/PERFORMANCE.md`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.hpp`
 - `src/core/Scheduler.hpp`
-- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 174 (69%)
-- INFERRED: 79 (31%)
+- EXTRACTED: 123 (92%)
+- INFERRED: 11 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

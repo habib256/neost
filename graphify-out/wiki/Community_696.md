@@ -1,56 +1,56 @@
 # Community 696
 
-> 168 nodes
+> 184 nodes
 
 ## Key Concepts
 
 - **struct** (270 connections)
-- **make_hd_image.py** (26 connections) — `tools/make_hd_image.py`
-- **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
-- **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
-- **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
+- **MeasurementCases** (47 connections) — `tools/check_compare_titles.py`
+- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
+- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
 - **gallery.py** (16 connections) — `neostmegademo/gallery.py`
-- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
-- **root_sector()** (12 connections) — `tools/make_hd_image.py`
-- **main()** (10 connections) — `tools/run_falcon_ide.py`
-- **scenarios()** (10 connections) — `tools/run_falcon_state.py`
-- **pack.py** (10 connections) — `neostmegademo/pack.py`
+- **read_smf()** (10 connections) — `tools/midi_compare.py`
+- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
+- **parse()** (10 connections) — `tools/midi_simplify.py`
 - **make_cycle_bench.py** (10 connections) — `tools/make_cycle_bench.py`
 - **make_floppy.py** (10 connections) — `tools/make_floppy.py`
-- **generate()** (9 connections) — `tools/make_hd_image.py`
-- **fat16_volume()** (9 connections) — `tools/run_falcon_ide.py`
-- **main()** (9 connections) — `tools/run_falcon_scsi.py`
+- **.smf()** (9 connections) — `tools/check_compare_titles.py`
+- **build()** (9 connections) — `tools/midi_simplify.py`
+- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
+- **appimage_ls.py** (9 connections) — `tools/appimage_ls.py`
 - **fix_short_reloc.py** (9 connections) — `tools/fix_short_reloc.py`
-- **part_type()** (8 connections) — `tools/make_hd_image.py`
-- **write_image()** (8 connections) — `tools/make_hd_image.py`
-- **ide_disk()** (8 connections) — `tools/run_falcon_ide.py`
+- **compare()** (8 connections) — `tools/midi_compare.py`
 - **make_blitter_test.py** (8 connections) — `tools/make_blitter_test.py`
 - **make_digidrum_test.py** (8 connections) — `tools/make_digidrum_test.py`
 - **make_dmasnd_poll_test.py** (8 connections) — `tools/make_dmasnd_poll_test.py`
 - **make_mfp_poll_test.py** (8 connections) — `tools/make_mfp_poll_test.py`
 - **make_overscan_test.py** (8 connections) — `tools/make_overscan_test.py`
-- *... and 143 more nodes in this community*
+- **make_spec512_view.py** (8 connections) — `tools/make_spec512_view.py`
+- **make_trace_odd_test.py** (8 connections) — `tools/make_trace_odd_test.py`
+- **names_of()** (7 connections) — `tools/appimage_ls.py`
+- **read_log()** (7 connections) — `tools/midi_compare.py`
+- *... and 159 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (49 shared connections)
 - [Community 460](Community_460.md) (47 shared connections)
-- [Community 23](Community_23.md) (41 shared connections)
-- [Community 204](Community_204.md) (24 shared connections)
+- [Community 23](Community_23.md) (36 shared connections)
+- [Community 49](Community_49.md) (23 shared connections)
 - [Community 40](Community_40.md) (20 shared connections)
 - [Community 113](Community_113.md) (18 shared connections)
-- [Community 193](Community_193.md) (13 shared connections)
-- [Community 195](Community_195.md) (12 shared connections)
-- [Community 87](Community_87.md) (11 shared connections)
-- [Community 61](Community_61.md) (9 shared connections)
-- [Community 557](Community_557.md) (9 shared connections)
-- [Community 39](Community_39.md) (8 shared connections)
+- [Community 3](Community_3.md) (14 shared connections)
+- [Community 193](Community_193.md) (12 shared connections)
+- [Community 154](Community_154.md) (11 shared connections)
+- [Community 204](Community_204.md) (11 shared connections)
+- [Community 87](Community_87.md) (10 shared connections)
+- [Community 195](Community_195.md) (9 shared connections)
+- [Community 394](Community_394.md) (9 shared connections)
 
 ## Source Files
 
 - `neostmegademo/gallery.py`
-- `neostmegademo/pack.py`
-- `neostmegademo/show.sh`
+- `tools/appimage_ls.py`
+- `tools/check_compare_titles.py`
 - `tools/fix_short_reloc.py`
 - `tools/make_blitter_test.py`
 - `tools/make_cycle_bench.py`
@@ -58,21 +58,18 @@
 - `tools/make_dmasnd_poll_test.py`
 - `tools/make_dmasnd_test.py`
 - `tools/make_floppy.py`
-- `tools/make_hd_image.py`
 - `tools/make_mfp_poll_test.py`
 - `tools/make_overscan_test.py`
 - `tools/make_scroll_test.py`
 - `tools/make_spec512_view.py`
 - `tools/make_trace_odd_test.py`
-- `tools/run_falcon_ide.py`
-- `tools/run_falcon_scsi.py`
-- `tools/run_falcon_state.py`
-- `tools/run_tt_scsi.py`
+- `tools/midi_compare.py`
+- `tools/midi_simplify.py`
 
 ## Audit Trail
 
-- EXTRACTED: 616 (95%)
-- INFERRED: 31 (5%)
+- EXTRACTED: 600 (94%)
+- INFERRED: 35 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

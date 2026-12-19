@@ -1,6 +1,6 @@
 # Community 213
 
-> 42 nodes
+> 51 nodes
 
 ## Key Concepts
 
@@ -9,8 +9,11 @@
 - **testProfilerPure()** (11 connections) — `tests/debugger_tools_logic.cpp`
 - **Row** (10 connections) — `src/core/Profiler.hpp`
 - **.byRoutine()** (10 connections) — `src/core/Profiler.hpp`
+- **testDebuggerTools()** (10 connections) — `tests/debugger_tools_logic.cpp`
 - **profilerStop()** (9 connections) — `src/gui/ProfilerWindow.cpp`
+- **check()** (9 connections) — `tests/debugger_tools_logic.cpp`
 - **.byAddress()** (8 connections) — `src/core/Profiler.hpp`
+- **testStepBack()** (8 connections) — `tests/debugger_tools_logic.cpp`
 - **Sort** (7 connections) — `src/core/Profiler.hpp`
 - **.setProfiler()** (7 connections) — `src/core/Cpu68k.hpp`
 - **.entries()** (7 connections) — `src/core/Profiler.hpp`
@@ -21,25 +24,24 @@
 - **.instructions()** (5 connections) — `src/core/Profiler.hpp`
 - **Entry** (4 connections) — `src/core/Profiler.hpp`
 - **profilerStart()** (4 connections) — `src/gui/ProfilerWindow.cpp`
+- **hashOf()** (4 connections) — `tests/debugger_tools_logic.cpp`
 - **.attribute()** (3 connections) — `src/core/Profiler.hpp`
 - **.flush()** (3 connections) — `src/core/Profiler.hpp`
 - **.forgetPending()** (3 connections) — `src/core/Profiler.hpp`
 - **.onInstruction()** (3 connections) — `src/core/Profiler.hpp`
-- **vector** (3 connections)
-- **App** (3 connections)
-- **unordered_map** (2 connections)
-- **Profiler** (2 connections)
-- *... and 17 more nodes in this community*
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (9 shared connections)
-- [Community 98](Community_98.md) (4 shared connections)
-- [Community 290](Community_290.md) (4 shared connections)
+- [Community 405](Community_405.md) (9 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
+- [Community 228](Community_228.md) (6 shared connections)
+- [Community 645](Community_645.md) (5 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
-- [Community 645](Community_645.md) (2 shared connections)
-- [Community 228](Community_228.md) (2 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
 - [Community 66](Community_66.md) (1 shared connections)
 
 ## Source Files
@@ -52,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 71 (70%)
-- INFERRED: 31 (30%)
+- EXTRACTED: 92 (71%)
+- INFERRED: 37 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---
