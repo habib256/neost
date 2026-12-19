@@ -72,7 +72,8 @@
 #include "core/Framing.hpp"
 #include "util/HostPath.hpp"   // chemins hôte : UNE définition d'« absolu »
 #include "util/RomProbe.hpp"   // argument positionnel : TOS, disquette ou refus
-#include "gui/App.hpp"      // état du frontend (ex-globaux g_*)
+#include "gui/App.hpp"
+#include "gui/OpenDocuments.hpp"      // état du frontend (ex-globaux g_*)
 #include "core/DebugLaunch.hpp"   // --break, --load : adresses, symboles, injection en RAM
 #include "core/PaintModel.hpp"    // paint::BusMemory : écriture en RAM seulement, caches vidés
 #include "util/Utf8Io.hpp"
@@ -819,6 +820,9 @@ int appInit(App& A, int argc, char** argv) {
 #if defined(__APPLE__) && defined(GLFW_COCOA_MENUBAR)
     if (A.offscreen) glfwInitHint(GLFW_COCOA_MENUBAR, GLFW_FALSE);
 #endif
+    // Fichiers ouverts par le Finder (macOS) : le gestionnaire doit précéder glfwInit, qui
+    // déroule le lancement de NSApplication et y livre les documents (gui/OpenDocuments.hpp).
+    installOpenDocumentsHandler();
     if (!glfwInit()) return 1;
     if (A.offscreen) {
         glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE);

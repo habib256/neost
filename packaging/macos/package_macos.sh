@@ -98,25 +98,8 @@ for s in 16 32 128 256; do
 done
 iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/neost.icns"
 
-# CFBundleVersion n'accepte qu'une suite de nombres séparés par des points : hors tag,
-# VERSION vaut « dev-a1b2c3d » et produirait un plist non conforme.
-PLIST_VER=$(printf '%s' "$VERSION" | grep -oE '^[0-9]+(\.[0-9]+)*' || true)
-[ -n "$PLIST_VER" ] || PLIST_VER="0.0.0"
-cat > "$APP/Contents/Info.plist" <<EOF
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict>
-    <key>CFBundleName</key>            <string>NeoST</string>
-    <key>CFBundleDisplayName</key>     <string>NeoST</string>
-    <key>CFBundleIdentifier</key>      <string>net.gistlabs.neost</string>
-    <key>CFBundleVersion</key>         <string>${PLIST_VER}</string>
-    <key>CFBundleShortVersionString</key> <string>${VERSION}</string>
-    <key>CFBundleExecutable</key>      <string>neost</string>
-    <key>CFBundleIconFile</key>        <string>neost</string>
-    <key>CFBundlePackageType</key>     <string>APPL</string>
-    <key>NSHighResolutionCapable</key> <true/>
-</dict></plist>
-EOF
+# Info.plist : identité du paquet et types de fichiers ouverts depuis le Finder.
+packaging/macos/write_info_plist.sh "$APP" "$VERSION"
 
 # --- Garde-fou anti-régression POM1 : aucune référence brew/MacPorts ---------
 LEAKED=$(otool -L "$APP/Contents/MacOS/neost" | tail -n +2 | awk '{print $1}' \

@@ -1193,7 +1193,7 @@ if(APPLE)
     target_link_libraries(neost PRIVATE
         "-framework CoreFoundation" "-framework CoreAudio"
         "-framework AudioToolbox"   "-framework AudioUnit"   "-framework CoreMIDI" "-framework AppKit")
-    target_sources(neost PRIVATE src/gui/FileDialog_mac.mm src/gui/NfClipboard_mac.mm)
+    target_sources(neost PRIVATE src/gui/FileDialog_mac.mm src/gui/NfClipboard_mac.mm src/gui/OpenDocuments_mac.mm)
     add_executable(neost-clipboard-test EXCLUDE_FROM_ALL tests/nfclipboard_mac.mm src/gui/NfClipboard_mac.mm)
     target_link_libraries(neost-clipboard-test PRIVATE neost_core "-framework AppKit")
 endif()

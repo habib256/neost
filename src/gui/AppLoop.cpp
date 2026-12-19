@@ -69,6 +69,7 @@
 #include "gui/DebugWindows.hpp"   // hexa, CPU, joystick, débogueur
 #include "gui/NetDiskNotice.hpp"
 #include "gui/TosInstall.hpp"
+#include "gui/OpenDocuments.hpp"
 #include "gui/PaintEditor.hpp"
 #include "gui/PaintFiles.hpp"
 #include "gui/DockLayout.hpp"     // ancrage + taille de la fenêtre hôte
@@ -3252,6 +3253,17 @@ static bool sameHostFile(const std::string& a, const std::string& b) {
 // Sélecteur de fichiers du système. Le fichier choisi suit le chemin d'un dépôt ; « démarrer » ajoute le redémarrage
 // de la bibliothèque, et passe par son avis de compatibilité s'il y en a un.
 static void handleOpenFile(App& A, Frame& F) {
+    // Fichiers ouverts par le système (Finder, « Ouvrir avec », Dock) : comme « Open a file... »
+    // en mode « démarrer » — disquette ou archive démarrée, le reste suit le dépôt sur la fenêtre.
+    for (std::string& path : takeOpenedDocuments()) {
+        if (A.kiosk) continue;
+        std::error_code ec;
+        if (!fs::is_directory(path, ec)
+            && (neost::romprobe::isFloppyImageName(path) || neost::archive::isArchiveName(path)))
+            F.cfgUi->reqStartFloppy = path;
+        else
+            A.dropped.push_back(std::move(path));
+    }
     const int mode = std::exchange(A.openFileReq, 0);
     if (!mode || A.kiosk) return;
     if (A.mouseCaptured) { A.mouseCaptureToggleReq = true; A.openFileReq = mode; return; }   // il faut la souris
