@@ -143,6 +143,9 @@ CASES = {
                               ["save OK", "load OK", "This slot is empty", "[shot]"], []),
     "welcome-demo": (palette("open welcome") + click("welcome>*The Cuddly Demos") + ["wait 20"],
                      ["model 1040st: st, 1m, etos192uk.img"], []),
+    # Disposition d'un paquet : disks/ à plat, la Megademo sous son nom livré (packaging/stage_free_data.sh).
+    "welcome-megademo": (palette("open welcome") + click("welcome>*NeoST Megademo") + ["wait 1300", "shot {tmp}/megademo-"],
+                         ["model 1040st: st, 1m, etos192uk.img"], []),
     # Un état fait sur le modèle de départ, rechargé depuis une Mega STE : refusé, puis accepté machine refaite.
     "state-from-another-machine": (palette("state in slot 4") + palette("mega ste") + ["wait 30"] + palette("from slot 4")
                                    + click("Another machine>Switch and load") + ["wait 20"],
@@ -479,7 +482,7 @@ def video_prg(func, arg):
 
 # Trames émulées, en temps réel : les parcours longs d'abord nommés, 420 pour les autres.
 FRAMES = {"paint-ste-scroll": 700, "paint-overscan": 700, "paint-tt-256": 2000, "paint-falcon-256": 2000, "paint-falcon-truecolor": 2000, "paint-spectrum": 840, "paint-import": 800, "paint-editor": 900, "paint-raster": 700, "rewind-timeline": 700, "wakestate-state": 900, "wakestate-rewind-reset": 1300, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
-          "record-video": 520, "game-setup": 650, "saved-game-setup": 520, "mounted-media-lock": 520,
+          "record-video": 520, "welcome-megademo": 1500, "game-setup": 650, "saved-game-setup": 520, "mounted-media-lock": 520,
           # Le rendu logiciel sous Xvfb peut présenter moins de trames que l’Atari en 4K.
           "interface-zoom": 1200}
 WORKERS = int(os.environ.get("NEOST_GUI_WORKERS", "4"))   # 1 sur une machine juste en mémoire
@@ -525,7 +528,7 @@ def run(gui, name, commands, expected, forbidden):
             start = "0"
         for command in commands + ["state journey-end"]:                    # une commande due attend la fin de la précédente
             args += ["--heat-at", start, command.replace("{hostfs}", str(hostfs)).replace("{symfile}", str(Path(tmp) / "hash.sym"))
-                     .replace("{shots}", SHOTS)]
+                     .replace("{shots}", SHOTS).replace("{tmp}", tmp)]
         (Path(tmp) / "hash.sym").write_text("00000000 T a##b\n")
         cwd = ROOT
         disk_dir = Path(tmp)
@@ -570,6 +573,11 @@ def run(gui, name, commands, expected, forbidden):
             # Un neost.cfg à la racine de l'arbre passerait avant (util/ConfigPath.hpp, cas 1).
             args.remove("--no-config")
             cwd = disk_dir
+            args[:2] = [str(Path(gui).resolve()), str(ROOT / ROM)]
+        if name == "welcome-megademo":
+            cwd = disk_dir
+            (cwd / "disks").mkdir()
+            shutil.copy(ROOT / "disks/etalons/demos/NeoST Megademo - NeoST (ST 1MB).st", cwd / "disks/neost_megademo.st")
             args[:2] = [str(Path(gui).resolve()), str(ROOT / ROM)]
         if name in ("mounted-media-lock", "game-setup"):
             # La bibliothèque doit indexer les copies inscriptibles du banc.
@@ -616,6 +624,7 @@ def run(gui, name, commands, expected, forbidden):
         videos = list(Path(tmp).glob("neost-harness/recordings/*.avi"))
         video = videos[0].read_bytes() if len(videos) == 1 else b""
         states = sorted(p.name for p in Path(tmp).glob("neost-harness/states/*"))
+        megademo = megademo_check(Path(tmp)) if name == "welcome-megademo" else None
     log = done.stderr + done.stdout
     if os.environ.get("NEOST_GUI_LOG_DIR"):                 # journal complet de chaque parcours, pour enquêter
         (Path(os.environ["NEOST_GUI_LOG_DIR"]) / f"{name}.log").write_text(log)
@@ -641,6 +650,8 @@ def run(gui, name, commands, expected, forbidden):
         elif video.count(b"\xff\xd8\xff") < int.from_bytes(video[48:52], "little") // 2 or video.count(b"\xff\xd8\xff") < 30:
             errors.append("AVI presque sans image")
     errors += [f"présent : {t}" for t in forbidden if t in log]
+    if megademo:
+        errors.append(megademo)
     if name == "paint-spectrum" and not roundtrip:
         errors.append("export Spectrum ou confirmation de démarrage incorrecte")
     if name == "paint-import":
@@ -700,6 +711,25 @@ def run(gui, name, commands, expected, forbidden):
                           f"(aperçu {st.get('preview')}, undo {st.get('undo')})")
     print(("ÉCHEC " if errors else "OK    ") + name + "".join(f"\n      {e}" for e in errors[:6]))
     return not errors
+
+
+def megademo_check(tmp):
+    """La Megademo a démarré : l'écran capturé n'est ni noir ni le bureau EmuTOS (fond vert, trois couleurs)."""
+    shots = sorted(tmp.glob("megademo-*.ppm"))
+    if not shots:
+        return "capture de la Megademo absente"
+    if os.environ.get("NEOST_GUI_SHOTS"):                  # à regarder
+        shutil.copy(shots[-1], Path(SHOTS) / "welcome-megademo.ppm")
+    data = shots[-1].read_bytes()
+    head = data.split(b"\n", 3)
+    w, h = map(int, head[1].split())
+    px = head[3]
+    centre = [px[(y * w + x) * 3:(y * w + x) * 3 + 3] for y in range(h // 4, 3 * h // 4, 2) for x in range(w // 4, 3 * w // 4, 2)]
+    colours = len(set(centre))
+    green = sum(1 for p in centre if p[1] > 160 and p[0] < 100 and p[2] < 100) / len(centre)
+    if colours <= 8 or green > 0.3:
+        return f"Megademo non démarrée : {colours} couleurs au centre, {green:.0%} de vert ({shots[-1].name})"
+    return None
 
 
 def debugger_checks(log):

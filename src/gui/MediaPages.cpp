@@ -73,6 +73,11 @@ constexpr FloppyCompatibility floppyProfiles[] = {
     {"closure.msa", 298538, 0xc4e5ad0, "Closure (Sync)",
      {}, 0, -1, 1u << 20, "The demo refuses to start with 512 KB of RAM.",
      0, 0, {}, "1m", nullptr, 0, -1, "At least 1 MB RAM", "The demo starts."},
+    // Nom de la disquette dans les paquets (packaging/stage_free_data.sh). Constat du 2026-12-19,
+    // EmuTOS 192 Ko UK sur ST : 512 Ko ramènent au bureau, 1 Mo montre l'écran titre (1 500 trames).
+    {"neost_megademo.st", 737280, 0x69c6f5e5, "NeoST Megademo (NeoST)",
+     {}, 0, -1, 1u << 20, "The demo returns to the desktop with 512 KB of RAM.",
+     0, 0, {}, "1m", nullptr, 0, -1, "At least 1 MB RAM", "The demo starts."},
     {"nocooper.msa", 791623, 0x2ffd7a5c, "No Cooper (1984)",
      MachineType::MegaSt, 0, -1, 0, "The demo freezes after the intro on Mega ST.",
      0, 0, MachineType::St, "1m", "tos102uk.img", 0x0102, 3,
