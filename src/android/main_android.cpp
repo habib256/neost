@@ -24,6 +24,7 @@
 #endif
 
 #include <algorithm>
+#include <deque>
 #include <array>
 #include <atomic>
 #include <cstdint>
@@ -650,7 +651,12 @@ uint8_t stScancodeForSdl(const SDL_Keysym& k) {
 // Les deux Ctrl physiques pilotent le même Ctrl ST. Une touche du menu peut
 // aussi être tenue au clavier : seul le dernier relâchement envoie le BREAK.
 constexpr int kMenuKey = SDL_NUM_SCANCODES;
-neost::stkeys::HeldKeys<kMenuKey + 1> g_heldKeys;
+// Ctrl porté par une seule touche : Android livre parfois Ctrl+lettre en UN événement (lettre
+// avec META_CTRL_ON, sans événement pour Ctrl : `input keyevent --meta`, claviers logiciels).
+// Le Ctrl ST est alors tenu par cette entrée, de l'appui de la lettre à son relâchement.
+constexpr int kCtrlOfKey = SDL_NUM_SCANCODES + 1;
+neost::stkeys::HeldKeys<kCtrlOfKey + 1> g_heldKeys;
+int g_ctrlLetter = -1;                  // scancode SDL de la lettre qui tient ce Ctrl
 
 // Vrai processeur du clavier : il lit la matrice des touches à son rythme, au lieu de
 // recevoir un MAKE et un BREAK comme le modèle. Un appui et son relâchement venus dans le
@@ -659,20 +665,32 @@ neost::stkeys::HeldKeys<kMenuKey + 1> g_heldKeys;
 // touche était enfoncée. Le BREAK attend alors six trames émulées. [F] Six trames : marge, la
 // cadence de scrutation de la ROM n'est pas relevée ici ; à trancher par le désassemblage de sa
 // boucle de scrutation. Frappe par `input keyevent` (appuis de quelques ms) reçue entière.
+// Les événements différés partent dans l'ordre : chacun attend `frames` trames émulées après
+// le précédent (0 : dans la même trame, juste après lui). Un Ctrl+lettre d'un seul événement
+// devient Ctrl enfoncé, la lettre six trames plus tard (le processeur du clavier voit Ctrl
+// d'abord), puis les deux relâchements.
 constexpr int kBreakFrames = 6;
-struct DeferredBreak { uint8_t sc; int frames; };
-std::vector<DeferredBreak> g_deferredBreaks;
+struct DeferredKey { uint8_t sc; bool down; int frames; };
+std::deque<DeferredKey> g_deferredKeys;
 std::array<bool, 128> g_makeUnseen{};   // MAKE posé, aucune trame émulée depuis
 
-void sendDeferredBreaks() {
-    for (auto it = g_deferredBreaks.begin(); it != g_deferredBreaks.end();) {
-        if (--it->frames <= 0) {
-            if (g_machine) g_machine->keyEvent(it->sc, false);
-            it = g_deferredBreaks.erase(it);
-        } else {
-            ++it;
-        }
+void sendDeferredKeys() {
+    if (g_deferredKeys.empty()) return;
+    if (g_deferredKeys.front().frames > 0 && --g_deferredKeys.front().frames > 0) return;
+    while (!g_deferredKeys.empty() && g_deferredKeys.front().frames <= 0) {
+        const DeferredKey k = g_deferredKeys.front();
+        g_deferredKeys.pop_front();
+        if (g_machine) g_machine->keyEvent(k.sc, k.down);
+        if (k.down) g_makeUnseen[k.sc & 0x7F] = true;
     }
+}
+
+// Délai d'un BREAK mis en file : six trames après un MAKE pas encore vu (ou mis en file),
+// sinon juste derrière l'événement précédent.
+int breakDelay(uint8_t sc) {
+    if (g_deferredKeys.empty()) return kBreakFrames;
+    const DeferredKey& last = g_deferredKeys.back();
+    return last.down && last.sc == sc ? kBreakFrames : 0;
 }
 
 // L'état de la machine vient d'être REMPLACÉ (RESTART, retour arrière) : la relâche
@@ -684,7 +702,8 @@ void cancelPendingInput() {
     g_injectClick    = false;
     g_injectL = g_injectR = false;
     g_heldKeys = {};
-    g_deferredBreaks.clear();   // même règle : pas de BREAK différé après le remplacement
+    g_deferredKeys.clear();     // même règle : pas de BREAK différé après le remplacement
+    g_ctrlLetter = -1;
     g_makeUnseen.fill(false);
 }
 
@@ -1245,14 +1264,31 @@ int main(int argc, char* argv[]) {
                 // main). Répétition ignorée : sur un vrai ST c'est le TOS qui répète,
                 // l'IKBD n'émet qu'un MAKE par appui (comme le bureau et Hatari).
                 if (!uiHasInput && !e.key.repeat && e.key.keysym.scancode < SDL_NUM_SCANCODES) {
+                    const SDL_Scancode key = e.key.keysym.scancode;
                     const uint8_t sc = stScancodeForSdl(e.key.keysym);
-                    if (g_heldKeys.press(e.key.keysym.scancode, sc)) {
+                    // Ctrl annoncé par la lettre seule : Ctrl ST enfoncé d'abord (s'il ne l'est pas déjà).
+                    bool ctrlFirst = false;
+                    if ((e.key.keysym.mod & KMOD_CTRL) && sc && sc != 0x1D && g_ctrlLetter < 0) {
+                        g_ctrlLetter = key;
+                        if (g_heldKeys.press(kCtrlOfKey, 0x1D)) {
+                            machine.keyEvent(0x1D, true);
+                            g_makeUnseen[0x1D] = true;
+                            ctrlFirst = true;
+                        }
+                    }
+                    if (g_heldKeys.press(key, sc)) {
                         // Relâchement encore différé de cette touche : elle reste enfoncée.
-                        g_deferredBreaks.erase(std::remove_if(g_deferredBreaks.begin(), g_deferredBreaks.end(),
-                                                              [sc](const DeferredBreak& d) { return d.sc == sc; }),
-                                               g_deferredBreaks.end());
-                        machine.keyEvent(sc, true);
-                        g_makeUnseen[sc & 0x7F] = true;
+                        g_deferredKeys.erase(std::remove_if(g_deferredKeys.begin(), g_deferredKeys.end(),
+                                                            [sc](const DeferredKey& d) { return d.sc == sc && !d.down; }),
+                                             g_deferredKeys.end());
+                        if (ctrlFirst && machine.ikbd.hasMcu()) {
+                            // Vrai processeur du clavier : il scrute la matrice ; la lettre attend
+                            // qu'il ait vu Ctrl ([F] même marge de six trames que les relâchements).
+                            g_deferredKeys.push_back({sc, true, kBreakFrames});
+                        } else {
+                            machine.keyEvent(sc, true);
+                            g_makeUnseen[sc & 0x7F] = true;
+                        }
                     }
                 }
                 break;
@@ -1260,14 +1296,18 @@ int main(int argc, char* argv[]) {
                 // Le BREAK suit son MAKE même menu ouvert (une touche tenue à
                 // l'ouverture ne doit pas rester collée côté ST).
                 if (e.key.keysym.scancode < SDL_NUM_SCANCODES) {
-                    if (const uint8_t sc = g_heldKeys.release(e.key.keysym.scancode)) {
-                        // Un BREAK derrière un BREAK différé attend aussi : l'ordre des relâchements
-                        // est gardé (O lâché avant Ctrl dans Ctrl+O).
-                        if (machine.ikbd.hasMcu() && (g_makeUnseen[sc & 0x7F] || !g_deferredBreaks.empty())) {
-                            g_deferredBreaks.push_back({sc, g_deferredBreaks.empty() ? kBreakFrames : g_deferredBreaks.back().frames});
-                        } else {
+                    // Un BREAK derrière un événement différé attend aussi : l'ordre est gardé
+                    // (O lâché avant Ctrl dans Ctrl+O).
+                    auto release = [&](uint8_t sc) {
+                        if (machine.ikbd.hasMcu() && (g_makeUnseen[sc & 0x7F] || !g_deferredKeys.empty()))
+                            g_deferredKeys.push_back({sc, false, breakDelay(sc)});
+                        else
                             machine.keyEvent(sc, false);
-                        }
+                    };
+                    if (const uint8_t sc = g_heldKeys.release(e.key.keysym.scancode)) release(sc);
+                    if (e.key.keysym.scancode == g_ctrlLetter) {
+                        g_ctrlLetter = -1;
+                        if (const uint8_t sc = g_heldKeys.release(kCtrlOfKey)) release(sc);
                     }
                 }
                 break;
@@ -1451,7 +1491,7 @@ int main(int argc, char* argv[]) {
             ran = framePacer.runDue(nowMs, [&] {
                 machine.runFrame();
                 g_makeUnseen.fill(false);
-                sendDeferredBreaks();
+                sendDeferredKeys();
                 g_padHold.frameDone();
                 produceAudioFrame();                  // le son suit la trame
                 rewind.onFrame(machine);
