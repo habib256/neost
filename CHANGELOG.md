@@ -26,11 +26,35 @@ Débogueur :
   et par routine, clic vers le code. Ne change pas l'émulation (empreintes identiques sur ST,
   STE, TT et Falcon).
 - **Step Back** (Maj+F7) : revient d'une instruction en rechargeant la dernière pause et en
-  rejouant ; refusé, sans rien changer, si une entrée de l'hôte (Ctrl+Alt+P compris), un
-  périphérique en temps réel ou un disque dur s'en est mêlé.
+  rejouant ; refusé, sans rien changer, si un périphérique en temps réel (MIDI, réseau) s'en
+  est mêlé.
+  - **Entrées de l'hôte rejouées** (19 décembre 2026). Touches, souris, joysticks et pads qui
+    atteignent l'Atari depuis la dernière pause sont relevés avec l'horloge du bus
+    (`Machine::setInputTap`) et rendus au rejeu à la même frontière d'instruction : une course
+    arrêtée par Ctrl+Alt+P (Ctrl et Alt vont à l'Atari, comme sur le vrai clavier) ou pendant
+    laquelle on a tapé se remonte. Ce que l'hôte tient au moment du retour est rendu à l'IKBD
+    (`io/IkbdHeld.hpp`), comme après un retour arrière.
+  - **Avec un disque dur** (19 décembre 2026). Les écritures faites depuis la dernière pause
+    sont défaites puis rejouées : secteurs des images ACSI, SCSI, IDE, UltraSatan et des clés
+    USB (`io/ImageUndo`, nouveau journal par blocs de 512 octets), fichiers du dossier GEMDOS
+    (le journal que le cœur libretro tient déjà). Refus dit à l'écran dans les seuls cas que
+    les journaux ne couvrent pas : fichier GEMDOS de plus de 4 Mo ou lien, plus de 64 Mo écrits,
+    image changée depuis la pause.
+  - Empreintes `--arch-hash-every` identiques avant et après sur ST, STE, TT et Falcon ;
+    gardes `testDebuggerTools` (entrées relevées et témoin sans relevé, ajout GEMDOS défait
+    puis refait une fois, journal des images) et parcours `debugger-stepback` prolongé.
 - **Symboles DWARF** : `--symbols prog.elf` lit les symboles et les lignes de source d'un ELF
   68000 ; le listing montre `fichier.c:ligne`, `--break main.c:42` et la liste des points
   d'arrêt acceptent la même saisie.
+  - **Essayé sur de vrais ELF** (19 décembre 2026) : m68k-elf-gcc 16.2.0 (DWARF 3 de gas et
+    DWARF 5 complet, exécutable et objet relogeable) et vasmm68k_mot 1.9d (`-Felf -dwarf`).
+    Corrigé : dans un objet relogeable (`gcc -c`, `vasm -Felf`), les adresses et les noms de
+    fichier de DWARF 5 valaient 0 faute d'appliquer `.rela.debug_line`, et toutes les sections
+    commençaient à 0 (une étiquette de DATA tombait sur le code) ; elles sont posées bout à
+    bout, TEXT, DATA puis BSS. Plusieurs lignes à la même adresse : la dernière vaut, comme
+    addr2line ; `fichier:ligne` préfère un début d'instruction de source (is_stmt). Symboles
+    absolus (`equ`) sans base. ELF et sources versionnés dans `tests/elf/` (recette
+    `build.sh`), parcours `debugger-dwarf-gcc`.
 
 Outils de développement :
 

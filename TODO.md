@@ -920,12 +920,13 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   Animer les échanges observés sur le bus et ouvrir les registres d’une puce au clic. En pause, avancer événement par événement.
   Premier cas sur STE et Mega STE — suivre la fin d’un bloc DMA audio, le front sur TAI et le décompte du Timer A du MFP.
 - **Symboles DWARF : restes** · P3 ◐ — `--symbols prog.elf` lit .symtab et .debug_line (DWARF 2 à 5) ; le
-  débogueur montre `fichier.c:ligne` et s'y arrête (`core/ElfDebug`, CHANGELOG 0.7.9). Restent : les lignes dans les
-  traces (`--trace`) et la carte de chaleur, le DWARF 64 bits, .debug_info (variables, types) ; et un essai sur un
-  vrai ELF de gcc-m68k et de vasm, jamais fait (test sur un ELF fabriqué seulement).
-- **Step Back : restes** · P3 ⭘ — le rejeu refuse dès qu'une entrée de l'hôte a agi depuis la dernière pause, et
-  Ctrl+Alt+P en est une (Ctrl et Alt vont à l'Atari) : ne plus transmettre ces deux touches quand elles forment le
-  raccourci, ou enregistrer les entrées pour les rejouer. Pas d'ancrage avant la première pause.
+  débogueur montre `fichier.c:ligne` et s'y arrête (`core/ElfDebug`, CHANGELOG 0.7.9), essayé sur m68k-elf-gcc et
+  vasm (`tests/elf`). Restent : les lignes dans les traces (`--trace`) et la carte de chaleur, le DWARF 64 bits,
+  .debug_info (variables, types) ; vlink et la chaîne m68k-atari-mint (sortie ELF de m68k-atari-mintelf, absente de
+  ce Mac) pas essayés.
+- **Step Back : restes** · P3 ⭘ — pas d'ancrage avant la première pause ; MIDI, réseau et port série vers l'hôte ne
+  sont pas relevés (refus par divergence) ; une entrée posée pendant une instruction garée par le blitter est rendue à
+  la fin de l'instruction.
 - **NatFeats (Native Features)** · P2 ◐ — [socle et pilotes](docs/WORKSTATION.md) testés sous EmuTOS et FreeMiNT.
   Vérifier le presse-papiers GLFW hors macOS sur un bureau isolé, le premier résultat natif du banc HostFS Windows et la reprise
   des descripteurs après chargement. Étudier le vecteur 8 pour les appels interdits et le pilote disque NF_SCSIDRV.

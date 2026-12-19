@@ -2989,11 +2989,14 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   dispositions. Profileur : cycles du cœur et exécutions par adresse, puis par routine
   (symbole, sinon bloc de 256 octets), attaché fenêtre ouverte seulement ; empreintes et états
   identiques avec et sans (ST, STE, TT, Falcon). Step Back : ancrage à chaque sortie de pause,
-  rejeu pas à pas jusqu'à l'instruction d'avant, contrôle du CPU et de la RAM ; refus si une
-  entrée de l'hôte, un périphérique en temps réel ou un disque dur s'en mêle. `--symbols` lit un
-  ELF 68000 (.symtab, .debug_line DWARF 2 à 5) : fichier:ligne dans le listing, `--break
-  fichier.c:ligne`. Gardes `neost-selftest` (`testDebuggerTools`) et parcours `debugger-edit`,
-  `debugger-assemble`, `debugger-views`, `profiler`, `debugger-stepback`, `debugger-dwarf`.
+  rejeu pas à pas jusqu'à l'instruction d'avant, contrôle du CPU et de la RAM ; entrées de l'hôte
+  relevées avec l'horloge du bus et rejouées, disques durs défaits puis rejoués (`io/ImageUndo`
+  pour les images, journal GEMDOS) ; refus si un périphérique en temps réel s'en mêle. `--symbols`
+  lit un ELF 68000 (.symtab, .debug_line DWARF 2 à 5, `.rela.debug_line` des objets relogeables)
+  : fichier:ligne dans le listing, `--break fichier.c:ligne` ; essayé sur m68k-elf-gcc et vasm
+  (`tests/elf`). Gardes `neost-selftest` (`testDebuggerTools`) et parcours `debugger-edit`,
+  `debugger-assemble`, `debugger-views`, `profiler`, `debugger-stepback`, `debugger-dwarf`,
+  `debugger-dwarf-gcc`.
 - **Débogueur au clavier, listing centré sur le PC (2026-12-18, `core/DisasmNav`,
   `gui/DebuggerKeys.hpp`)** : touches au focus de la fenêtre seulement (Espace/F7 pas,
   Ctrl+Espace/F8 par-dessus, Maj+Espace sortie, F5/Ctrl+Bas jusqu'au curseur, Tab retour au
