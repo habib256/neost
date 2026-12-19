@@ -8,8 +8,11 @@
 //  [B] DWARF Debugging Information Format, version 4 (2010) § 6.2 et version 5 (2017)
 //  § 6.2.4 ; System V ABI, chap. 4 « Object Files » (ELF), pour l'en-tête et les sections.
 //
-//  Les adresses lues sont celles du fichier, décalées de `base` (programme relogé).
-//  Logique pure, testée par neost-selftest sur un ELF fabriqué par le test.
+//  Les adresses lues sont celles du fichier, décalées de `base` (programme relogé). Objet
+//  relogeable (ET_REL : gcc -c, vasm -Felf) : sections chargées posées bout à bout, et
+//  .rela.debug_line appliquée (adresses, chaînes de DWARF 5).
+//  Logique pure, testée par neost-selftest sur un ELF fabriqué par le test et sur de vrais ELF
+//  de m68k-elf-gcc et de vasm (tests/elf).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
@@ -26,6 +29,7 @@ struct LineRow {
     uint32_t file = 0;           // index dans Info::files
     uint32_t line = 0;
     bool     end = false;        // fin de séquence : aucune ligne à partir d'ici
+    bool     stmt = true;        // is_stmt : début d'instruction de source (point d'arrêt conseillé)
 };
 struct Info {
     std::vector<Symbol> symbols;

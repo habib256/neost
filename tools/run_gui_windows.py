@@ -53,6 +53,19 @@ def dwarf_elf(base):
     return elf
 
 
+def elf_section(elf, name):
+    """Contenu d'une section d'un ELF 32 bits gros-boutiste (en-tête System V)."""
+    import struct
+    shoff, = struct.unpack_from(">I", elf, 32)
+    shentsize, shnum, shstrndx = struct.unpack_from(">HHH", elf, 46)
+    sections = [struct.unpack_from(">IIIIII", elf, shoff + k * shentsize) for k in range(shnum)]
+    names_at = sections[shstrndx][4]
+    for sh_name, _type, _flags, _addr, offset, size in sections:
+        if elf[names_at + sh_name:].split(b"\0", 1)[0].decode() == name:
+            return elf[offset:offset + size]
+    raise ValueError(f"section {name} absente")
+
+
 def palette(text):
     """Ouvre la palette, tape, valide : Ctrl+Alt+K vient du rappel clavier du GUI."""
     return ["key ctrl+alt+k", "wait 4", f"type {text}", "wait 3", "key enter", "wait 6"]
@@ -268,16 +281,18 @@ CASES = {
                  + ["wait 4", "shot {shots}/profiler"] + click("Profiler>*##p0") + ["wait 4"],
                  ["[profiler] started for one frame", "[profiler] stopped: ", "[profiler] show $"], []),
     # Step Back : trois pas, trois pas en arrière (Maj+F7) ramènent l'état du départ ; puis une course de
-    # vingt trames et un pas en arrière rejoué depuis la pause. Reprise et pause par les boutons : Ctrl+Alt+P
-    # enverrait Ctrl et Alt à l'Atari, une entrée de l'hôte que le rejeu refuserait (à raison).
-    # Vérifié par stepback_checks.
+    # vingt trames et un pas en arrière rejoué depuis la pause ; enfin une course reprise et arrêtée par
+    # Ctrl+Alt+P (Ctrl et Alt vont à l'Atari) avec une touche tapée entre-temps : entrées relevées et
+    # rejouées, le pas en arrière est servi. Vérifié par stepback_checks.
     "debugger-stepback": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 6", "state sb-start",
                           "key space", "wait 4", "key space", "wait 4", "key space", "wait 4", "state sb-ahead",
                           "key shift+f7", "wait 4", "key shift+f7", "wait 4", "key shift+f7", "wait 4", "state sb-back",
                           "key shift+f7", "wait 4"] + click("Debugger>*Continue") + ["wait 20"]
                           + click("Debugger>*Pause") + ["state sb-run"] + click("Debugger>Step Back") + ["wait 4", "state sb-run-back",
-                          "shot {shots}/stepback", "key ctrl+alt+p", "wait 5"],
-                          ["[debugger] step back refused: Nothing to step back to"], []),
+                          "shot {shots}/stepback", "key ctrl+alt+p", "wait 12", "key x", "wait 12", "key ctrl+alt+p",
+                          "wait 4", "state sb-keys"] + click("Debugger>Step Back") + ["wait 4", "state sb-keys-back",
+                          "key ctrl+alt+p", "wait 5"],
+                          ["[debugger] step back refused: Nothing to step back to"], ["Replay diverged"]),
     # Symboles DWARF : un ELF fabriqué par le banc (my_vbl, src/fx.c lignes 10 et 12) ; --break fx.c:12 arrête
     # sur la deuxième instruction de la routine injectée ; « fx.c:10 » s'ajoute dans la liste des points d'arrêt.
     "debugger-dwarf": (["wait 10", "key ctrl+alt+p", "wait 20", "state dwarf-stop", "shot {shots}/dwarf"]
@@ -285,6 +300,13 @@ CASES = {
                        + click("Debugger>Clear all") + ["key ctrl+alt+p", "wait 5"],
                        ["[debugger] symbols: 1 loaded from", ", 3 source lines", "[debugger] breakpoint at $030008 (fx.c:12)",
                         "[debugger] stop pc=$030008"], ["[debugger] state refused", "--break: unknown"]),
+    # Symboles DWARF d'un vrai m68k-elf-gcc (tests/elf/gcc_dwarf5.elf, routine de VBL liée à $30000) :
+    # --break main.c:10 arrête sur l'appel de add, le listing montre main.c et util.c.
+    "debugger-dwarf-gcc": (["wait 10", "key ctrl+alt+p", "wait 20", "state dwarf-gcc-stop", "shot {shots}/dwarf-gcc"]
+                           + click("Debugger>Clear all") + ["key ctrl+alt+p", "wait 5"],
+                           ["[debugger] symbols: 7 loaded from", ", 16 source lines",
+                            "[debugger] breakpoint at $030010 (main.c:10)", "[debugger] stop pc=$030010"],
+                           ["[debugger] state refused", "--break: unknown"]),
     "choose-a-pad": (palette("open joysticks") + click("Joystick>Choose a pad for port 1") + click("Joystick>Cancel")
                      + ["item Joystick>Choose a pad for port 1", "wait 2"], [], []),
     # Deux disquettes « _a » et « _b » : la suivante, puis le retour à la première.
@@ -451,7 +473,7 @@ CASES = {
 CASE_ROM = {name: "roms/etos192uk.img" for name in ("wakestate-st", "wakestate-ws1", "wakestate-config", "wakestate-state",
                                                     "wakestate-tos-st-page", "wakestate-rewind-reset",
                                                     "wakestate-broken-state", "debugger-launch",
-                                                    "debugger-dwarf")}
+                                                    "debugger-dwarf", "debugger-dwarf-gcc")}
 CASE_ENV = {"wakestate-ws1": {"NEOST_WS": "1"}}
 # Disquette ouverte par Ctrl+Alt+O (disks/etalons/), cuddly_demos.msa sinon.
 CASE_DISK = {"tos-install": "../../roms/etos192uk.img", "net-disk-decline": "../sting_ethernec.st", "net-disk-plug": "../sting_ethernec.st",
@@ -509,6 +531,19 @@ def run(gui, name, commands, expected, forbidden):
             (Path(tmp) / "fx.sym").write_text("00030000 T my_vbl\n")
             args += ["--load-state", str(state), "--symbols", str(Path(tmp) / "fx.sym"), "--load", f"70:{Path(tmp) / 'vbl.bin'}",
                      "--load", f"my_vbl:{Path(tmp) / 'fx.bin'}", "--break", "my_vbl", "--stop"]
+            start = "0"
+        if name == "debugger-dwarf-gcc":
+            # Même scène, avec le code et les symboles d'un vrai ELF de m68k-elf-gcc.
+            cfg = Path(tmp) / "st.cfg"
+            cfg.write_text(f"machine=st\nmem=1m\nrom={ROOT / CASE_ROM[name]}\n")
+            state = Path(tmp) / "scene.state"
+            subprocess.run([str(Path(gui).resolve().parent / "neost-headless"), "--from-cfg", str(cfg), "--frames", "200",
+                            "--save-state", str(state)], capture_output=True, timeout=120)
+            elf = ROOT / "tests" / "elf" / "gcc_dwarf5.elf"
+            (Path(tmp) / "vbl.bin").write_bytes(bytes.fromhex("00030000"))
+            (Path(tmp) / "text.bin").write_bytes(elf_section(elf.read_bytes(), ".text"))
+            args += ["--load-state", str(state), "--symbols", str(elf), "--load", f"70:{Path(tmp) / 'vbl.bin'}",
+                     "--load", f"vbl:{Path(tmp) / 'text.bin'}", "--break", "main.c:10", "--stop"]
             start = "0"
         if name == "debugger-dwarf":
             # Même scène que debugger-launch, symboles et lignes lus dans un ELF.
@@ -767,8 +802,10 @@ def stepback_checks(log):
     if st.get("sb-start") == st.get("sb-ahead"):
         e.append("les trois pas n'ont rien changé")
     backs = re.findall(r"\[debugger\] step back to pc=\$\w+ \((\d+) instructions replayed", log)
-    if len(backs) != 4 or int(backs[-1]) < 100:
-        e.append(f"pas en arrière servis (le dernier rejoue la course) : {backs}")
+    if len(backs) != 5 or int(backs[-2]) < 100 or int(backs[-1]) < 100:
+        e.append(f"pas en arrière servis (les deux derniers rejouent une course) : {backs}")
+    if not st.get("sb-keys") or st.get("sb-keys") == st.get("sb-keys-back"):
+        e.append(f"course arrêtée par Ctrl+Alt+P, touche tapée : pas en arrière sans effet ({st.get('sb-keys')})")
     return e
 
 

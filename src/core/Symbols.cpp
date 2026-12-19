@@ -213,10 +213,12 @@ bool SymbolTable::lineFor(uint32_t addr, std::string& file, uint32_t& line, bool
                                [](uint32_t a, const neost::elfdebug::LineRow& r) { return a < r.addr; });
     if (it == lines_.begin()) return false;
     --it;
-    // À adresse égale, une ligne qui commence passe avant la fin d'une séquence.
+    // À adresse égale, la DERNIÈRE ligne qui commence là : les précédentes ne couvrent aucun
+    // octet (gcc en pose plusieurs à la même adresse : en-tête de fonction, code en ligne),
+    // comme addr2line ; elle passe avant la fin d'une séquence voisine.
     auto first = it;
     while (first != lines_.begin() && (first - 1)->addr == it->addr) --first;
-    for (auto k = first; k <= it; ++k) if (!k->end) { it = k; break; }
+    for (auto k = it + 1; k != first;) if (!(--k)->end) { it = k; break; }
     if (it->end || it->file >= files_.size()) return false;
     file = files_[it->file];
     line = it->line;
@@ -239,10 +241,13 @@ bool SymbolTable::addressOfLine(const std::string& spec, uint32_t& outAddr) cons
         match[k] = f == name || (f.size() > name.size() && f.compare(f.size() - name.size(), name.size(), name) == 0
                                  && (f[f.size() - name.size() - 1] == '/' || f[f.size() - name.size() - 1] == '\\'));
     }
+    // La première ligne ≥ `want` qui a du code ; à ligne égale, un début d'instruction de source
+    // (is_stmt) puis la plus basse adresse.
     const neost::elfdebug::LineRow* best = nullptr;
     for (const auto& r : lines_) {
         if (r.end || r.file >= files_.size() || !match[r.file] || r.line < want) continue;
-        if (!best || r.line < best->line || (r.line == best->line && r.addr < best->addr)) best = &r;
+        if (!best || r.line < best->line
+            || (r.line == best->line && (r.stmt != best->stmt ? r.stmt : r.addr < best->addr))) best = &r;
     }
     if (!best) return false;
     outAddr = best->addr;

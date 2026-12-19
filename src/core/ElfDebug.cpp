@@ -61,7 +61,10 @@ struct Reader {
     }
 };
 
-struct Section { std::string name; uint32_t type = 0, offset = 0, size = 0, link = 0; };
+struct Section {
+    std::string name;
+    uint32_t type = 0, flags = 0, addr = 0, offset = 0, size = 0, link = 0, info = 0, align = 0;
+};
 
 std::string strAt(const std::vector<uint8_t>& d, const Section* s, uint64_t off) {
     if (!s || off >= s->size) return {};
@@ -71,13 +74,13 @@ std::string strAt(const std::vector<uint8_t>& d, const Section* s, uint64_t off)
 }
 
 // Un en-tête d'unité de .debug_line, puis son programme.
-bool lineUnit(const std::vector<uint8_t>& d, const Section& sec, std::size_t& pos, uint32_t base,
+bool lineUnit(const std::vector<uint8_t>& d, const std::vector<uint8_t>& sec, std::size_t& pos, uint32_t base,
               const Section* lineStr, const Section* str, Info& out, std::string& err) {
-    Reader r{d.data() + sec.offset, sec.size, pos};
+    Reader r{sec.data(), sec.size(), pos};
     const uint32_t len = r.u32();
     if (len == 0xFFFFFFFFu) { err = "64-bit DWARF line tables are not supported"; return false; }
     const std::size_t end = r.i + len;
-    if (r.bad || end > sec.size) { err = "Truncated .debug_line"; return false; }
+    if (r.bad || end > sec.size()) { err = "Truncated .debug_line"; return false; }
     const uint16_t version = r.u16();
     if (version < 2 || version > 5) { err = "Unsupported DWARF line table version " + std::to_string(version); return false; }
     if (version >= 5) { r.u8(); r.u8(); }          // taille d'adresse, sélecteur de segment
@@ -154,9 +157,8 @@ bool lineUnit(const std::vector<uint8_t>& d, const Section& sec, std::size_t& po
     auto emit = [&](bool endSeq) {
         if (file < files.size() || endSeq)
             out.lines.push_back({uint32_t(addr) + base, firstFile + std::min<uint32_t>(file, uint32_t(files.size() - 1)),
-                                 line, endSeq});
+                                 line, endSeq, stmt});
     };
-    (void)stmt;
     while (r.i < end && !r.bad) {
         const uint8_t op = r.u8();
         if (op >= opcodeBase) {                    // opcode spécial
@@ -210,7 +212,8 @@ bool read(const std::vector<uint8_t>& d, uint32_t base, Info& out, std::string& 
     if (!isElf(d.data(), d.size()) || d.size() < 52) { err = "Not an ELF file"; return false; }
     if (d[4] != 1) { err = "Only 32-bit ELF files are supported"; return false; }
     if (d[5] != 2) { err = "Expected a big-endian (68000) ELF file"; return false; }
-    Reader h{d.data(), d.size(), 18};
+    Reader h{d.data(), d.size(), 16};
+    const uint16_t elfType = h.u16();
     if (h.u16() != 4) { err = "Not a 68000 ELF file (machine is not EM_68K)"; return false; }
     h.i = 32;
     const uint32_t shoff = h.u32();
@@ -221,47 +224,109 @@ bool read(const std::vector<uint8_t>& d, uint32_t base, Info& out, std::string& 
         return false;
     }
     std::vector<Section> sec(shnum);
+    std::vector<uint32_t> nameOff(shnum);
     for (uint16_t k = 0; k < shnum; ++k) {
         Reader s{d.data(), d.size(), shoff + std::size_t(k) * shentsize};
-        const uint32_t nameOff = s.u32();
+        nameOff[k] = s.u32();
         sec[k].type = s.u32();
-        s.u32(); s.u32();                          // drapeaux, adresse
+        sec[k].flags = s.u32();
+        sec[k].addr = s.u32();
         sec[k].offset = s.u32();
         sec[k].size = s.u32();
         sec[k].link = s.u32();
+        sec[k].info = s.u32();
+        sec[k].align = s.u32();
         if (sec[k].type != 8 && uint64_t(sec[k].offset) + sec[k].size > d.size()) {   // SHT_NOBITS exclu
             err = "ELF section beyond the end of the file";
             return false;
         }
-        sec[k].name = std::to_string(nameOff);     // résolu ci-dessous
     }
-    for (auto& s : sec) s.name = strAt(d, &sec[shstrndx], std::stoul(s.name));
-    auto named = [&](const char* n) -> const Section* {
-        for (const auto& s : sec) if (s.name == n) return &s;
-        return nullptr;
+    for (uint16_t k = 0; k < shnum; ++k) sec[k].name = strAt(d, &sec[shstrndx], nameOff[k]);
+    auto named = [&](const char* n) -> int {
+        for (std::size_t k = 0; k < sec.size(); ++k) if (sec[k].name == n) return int(k);
+        return -1;
     };
+    // Adresse de chaque section, sans `base`. Exécutable : celle de l'éditeur de liens. Objet
+    // relogeable (ET_REL : vasm -Felf, gcc -c) : toutes ses sections commencent à 0 ; elles
+    // sont posées bout à bout dans l'ordre du fichier, celles qui ont un contenu d'abord puis
+    // les NOBITS, chacune à son alignement : l'ordre TEXT, DATA, BSS d'un programme TOS, que
+    // l'éditeur de liens suit pour un objet seul. Une autre disposition se corrige par `base`
+    // (une seule section) ou en liant le programme.
+    std::vector<uint32_t> at(sec.size(), 0);
+    const bool relocatable = elfType == 1;
+    if (relocatable) {
+        uint32_t next = 0;
+        for (int pass = 0; pass < 2; ++pass)
+            for (std::size_t k = 0; k < sec.size(); ++k) {
+                if (!(sec[k].flags & 2) || (sec[k].type == 8) != (pass == 1)) continue;   // SHF_ALLOC
+                const uint32_t a = sec[k].align > 1 ? sec[k].align : 1;
+                next = (next + a - 1) / a * a;
+                at[k] = next;
+                next += sec[k].size;
+            }
+    } else {
+        for (std::size_t k = 0; k < sec.size(); ++k) at[k] = sec[k].addr;
+    }
     // .symtab : fonctions, objets et étiquettes nommés, définis (section ≠ 0).
-    for (const auto& s : sec) {
-        if (s.type != 2 || s.link >= sec.size()) continue;   // SHT_SYMTAB
-        for (uint32_t off = 16; off + 16 <= s.size; off += 16) {
+    struct Sym { uint32_t value = 0; uint16_t shndx = 0; };
+    std::vector<Sym> table;                        // tous, par index (relocations)
+    int symtab = -1;
+    for (std::size_t k = 0; k < sec.size(); ++k)
+        if (sec[k].type == 2 && sec[k].link < sec.size()) { symtab = int(k); break; }   // SHT_SYMTAB
+    if (symtab >= 0) {
+        const Section& s = sec[std::size_t(symtab)];
+        for (uint32_t off = 0; off + 16 <= s.size; off += 16) {
             Reader e{d.data(), d.size(), s.offset + off};
             const uint32_t name = e.u32(), value = e.u32();
             e.u32();
             const uint8_t info = e.u8();
             e.u8();
             const uint16_t shndx = e.u16();
+            table.push_back({value, shndx});
+            if (off == 0) continue;                // symbole nul
             const uint8_t type = info & 0xF;
-            if (shndx == 0 || type == 3 || type == 4) continue;   // indéfini, section, fichier
+            // Indéfini, commun (sans adresse dans un objet), section, fichier : pas de nom à montrer.
+            if (shndx == 0 || shndx == 0xFFF2 || type == 3 || type == 4) continue;
             std::string n = strAt(d, &sec[s.link], name);
-            if (!n.empty()) out.symbols.push_back({n, value + base});
+            if (n.empty()) continue;
+            // Absolu (SHN_ABS : equ, constante de l'éditeur de liens) : ni section, ni `base`.
+            if (shndx == 0xFFF1) out.symbols.push_back({n, value});
+            else if (shndx < sec.size()) out.symbols.push_back({n, value + (relocatable ? at[shndx] : 0) + base});
         }
     }
-    if (const Section* line = named(".debug_line")) {
-        const Section* lineStr = named(".debug_line_str");
-        const Section* str = named(".debug_str");
+    const int lineIdx = named(".debug_line");
+    if (lineIdx >= 0) {
+        const Section& line = sec[std::size_t(lineIdx)];
+        std::vector<uint8_t> bytes(d.begin() + line.offset, d.begin() + line.offset + line.size);
+        // Objet relogeable : les champs de .debug_line qui désignent une autre section (adresse
+        // de DW_LNE_set_address, décalage DW_FORM_line_strp de DWARF 5) valent 0 dans le fichier
+        // et leur valeur est dans .rela.debug_line (68000 : RELA, S + A) ; R_68K_32 seulement,
+        // le seul type que gcc et vasm y mettent. [B] System V ABI, chap. 4 « Relocation » ;
+        // R_68K_32 = 1 : binutils include/elf/m68k.h. Sans `base` : lineUnit l'ajoute aux
+        // adresses, et une chaîne de .debug_line_str (section non chargée) est à 0.
+        if (relocatable)
+            for (const Section& rs : sec) {
+                if ((rs.type != 4 && rs.type != 9) || rs.info != uint32_t(lineIdx)) continue;   // SHT_RELA, SHT_REL
+                const bool rela = rs.type == 4;
+                const uint32_t entry = rela ? 12 : 8;
+                for (uint32_t off = 0; off + entry <= rs.size; off += entry) {
+                    Reader e{d.data(), d.size(), rs.offset + off};
+                    const uint32_t where = e.u32(), info = e.u32();
+                    const uint32_t addend = rela ? e.u32() : 0;
+                    const uint32_t symIdx = info >> 8;
+                    if ((info & 0xFF) != 1 || symIdx >= table.size() || uint64_t(where) + 4 > bytes.size()) continue;
+                    const Sym& sy = table[symIdx];
+                    const uint32_t S = sy.value + (sy.shndx < sec.size() ? at[sy.shndx] : 0);
+                    Reader old{bytes.data(), bytes.size(), where};
+                    const uint32_t v = S + (rela ? addend : old.u32());
+                    for (int b = 0; b < 4; ++b) bytes[where + uint32_t(b)] = uint8_t(v >> (24 - 8 * b));
+                }
+            }
+        const int lineStr = named(".debug_line_str"), str = named(".debug_str");
         std::size_t pos = 0;
-        while (pos + 4 <= line->size)
-            if (!lineUnit(d, *line, pos, base, lineStr, str, out, err)) return false;
+        while (pos + 4 <= bytes.size())
+            if (!lineUnit(d, bytes, pos, base, lineStr >= 0 ? &sec[std::size_t(lineStr)] : nullptr,
+                          str >= 0 ? &sec[std::size_t(str)] : nullptr, out, err)) return false;
     }
     std::stable_sort(out.lines.begin(), out.lines.end(), [](const LineRow& a, const LineRow& b) { return a.addr < b.addr; });
     if (out.symbols.empty() && out.lines.empty()) { err = "No symbols and no line table in this ELF file"; return false; }

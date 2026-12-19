@@ -7,6 +7,7 @@
 #include "core/StepBack.hpp"
 #include "core/ElfDebug.hpp"
 #include "core/Symbols.hpp"
+#include "io/ImageUndo.hpp"
 
 #include <cstdio>
 #include <cstring>
@@ -270,16 +271,147 @@ void testStepBack(MachineType type, uint32_t ram, const char* rom, int frames, c
     if (!okEdge) std::fprintf(stderr, "[debugger-tools] %s step back at a frame edge: %s\n", name, why.c_str());
     m->stepInstruction();
     check(okEdge && hashOf(*m) == edge, n + " : pas en arriere depuis le bord d'une trame");
-    // Une entrée de l'hôte entre l'ancrage et l'arrêt : refus, présent rendu.
-    sb.clear();
-    sb.anchor(*m);
-    m->keyEvent(0x39, true);
-    for (int i = 0; i < 3; ++i) m->runFrame();
+    // Entrées de l'hôte entre l'ancrage et l'arrêt (clavier, souris, joysticks) : relevées
+    // avec l'horloge du bus et rendues au rejeu ; un pas en avant redonne l'arrêt exact.
+    auto withInputs = [&](bool tapped) {
+        sb.clear();
+        check(sb.anchor(*m), n + " : ancrage avant les entrees");
+        if (!tapped) m->setInputTap({});            // relevé coupé : le rejeu doit diverger
+        m->runFrame();
+        m->keyEvent(0x39, true);                    // Espace, comme le bureau entre deux trames
+        m->mouseEvent(5, -3, true, false);
+        m->setJoysticks(0x01, 0x80);
+        m->cpu.updateIpl();
+        for (int i = 0; i < 3; ++i) m->runFrame();
+        m->keyEvent(0x39, false);
+        m->mouseEvent(0, 0, false, false);
+        m->setJoysticks(0, 0);
+        m->cpu.updateIpl();
+        m->runFrame();
+        for (int i = 0; i < 11; ++i) m->stepInstruction();
+    };
+    withInputs(true);
+    check(sb.inputsSinceLastPause() == 6, n + " : six entrees relevees");
     const uint64_t present = hashOf(*m);
-    const bool diverged = !sb.stepBack(*m, &why);
-    std::fprintf(stderr, "[debugger-tools] step back %s after a key press: %s\n", name, diverged ? why.c_str() : "replayed");
-    check(hashOf(*m) == present || !diverged, n + " : refus du rejeu, le present est rendu");
-    m->keyEvent(0x39, false);
+    const bool okIn = sb.stepBack(*m, &why, &replayed);
+    if (!okIn) std::fprintf(stderr, "[debugger-tools] %s step back across host input: %s\n", name, why.c_str());
+    m->stepInstruction();
+    check(okIn && hashOf(*m) == present, n + " : pas en arriere a travers des entrees de l'hote");
+    std::fprintf(stderr, "[debugger-tools] step back %s across host input: %llu instructions replayed\n", name,
+                 static_cast<unsigned long long>(replayed));
+    // Témoin : sans le relevé, les mêmes entrées font diverger le rejeu ; refus, présent rendu.
+    withInputs(false);
+    const uint64_t present2 = hashOf(*m);
+    const bool refused = !sb.stepBack(*m, &why);
+    check(refused && why.find("diverged") != std::string::npos && hashOf(*m) == present2,
+          n + " : sans le releve, refus et present rendu (" + why + ")");
+    sb.detach(*m);
+}
+
+// Step Back avec un disque dur : un programme écrit par le GEMDOS (ajout en fin de fichier) ;
+// revenir avant l'instruction qui écrit rend le fichier d'avant, revenir après le garde tel
+// quel (le rejeu de contrôle n'ajoute pas une seconde fois).
+std::string fileText(const std::filesystem::path& p) {
+    std::string s;
+    if (std::FILE* f = std::fopen(p.string().c_str(), "rb")) {
+        char buf[64];
+        for (std::size_t k; (k = std::fread(buf, 1, sizeof buf, f)) > 0;) s.append(buf, k);
+        std::fclose(f);
+    }
+    return s;
+}
+
+void testStepBackGemdos() {
+    namespace fs = std::filesystem;
+    const char* rom = "roms/etos192uk.img";
+    if (!fs::exists(rom)) { check(false, "ROM EmuTOS absente"); return; }
+    const fs::path dir = fs::temp_directory_path() / "neost_selftest_stepback_gemdos";
+    std::error_code ec;
+    fs::remove_all(dir, ec);
+    fs::create_directories(dir, ec);
+    const fs::path file = dir / "T.TXT";
+    if (std::FILE* f = std::fopen(file.string().c_str(), "wb")) { std::fputs("X", f); std::fclose(f); }
+    auto m = std::make_unique<Machine>(1u << 20, CpuCore::Moira, MachineType::St);
+    m->bus.loadTos(rom);
+    check(m->gemdos.setDirectory(dir.string()), "GEMDOS : dossier monte");
+    m->reset();
+    for (int i = 0; i < 400; ++i) m->runFrame();
+    // Fopen("C:\T.TXT", 2) ; Fseek(0, h, 2) ; Fwrite(h, 4, "ABCD") ; Fclose(h) ; bra.s * —
+    // assemblé par vasmm68k_mot, indépendant de sa position.
+    static const char* hex = "3f3c0002487a00403f3c003d4e41508f3e003f3c00023f0742a73f3c00424e414fef000a487a0029"
+                             "2f3c000000043f073f3c00404e414fef000c3f073f3c003e4e41588f60fe433a5c542e545854004142434400";
+    const uint32_t at = 0x60000;
+    for (std::size_t k = 0; hex[2 * k]; ++k)
+        m->bus.write8(at + uint32_t(k), uint8_t(std::stoul(std::string(hex + 2 * k, 2), nullptr, 16)));
+    m->cpu.debugSetPc(at);
+    StepBack sb;
+    int steps = 0;
+    while (fileText(file) == "X" && steps < 20000) {   // un ancrage par pas, comme le débogueur
+        sb.anchor(*m);
+        m->stepInstruction();
+        ++steps;
+    }
+    check(fileText(file) == "XABCD", "GEMDOS : le programme a ajoute ABCD (" + std::to_string(steps) + " pas)");
+    std::string why;
+    const bool back = sb.stepBack(*m, &why);
+    if (!back) std::fprintf(stderr, "[debugger-tools] step back before a GEMDOS write: %s\n", why.c_str());
+    check(back && fileText(file) == "X", "GEMDOS : un pas en arriere rend le fichier d'avant l'ecriture");
+    m->stepInstruction();
+    check(fileText(file) == "XABCD", "GEMDOS : un pas en avant ecrit de nouveau, une fois");
+    // Depuis une course : ancrage, l'écriture déjà faite, des trames ; le rejeu de contrôle
+    // ne double pas l'ajout, et le présent garde le fichier.
+    for (int i = 0; i < 400; ++i) { sb.anchor(*m); m->stepInstruction(); }
+    sb.clear();
+    check(sb.anchor(*m), "GEMDOS : ancrage avant la course");
+    m->runFrame();
+    m->runFrame();
+    const bool run = sb.stepBack(*m, &why);
+    if (!run) std::fprintf(stderr, "[debugger-tools] step back after a run with GEMDOS: %s\n", why.c_str());
+    check(run && fileText(file) == "XABCD", "GEMDOS : pas en arriere apres une course, fichier intact");
+    sb.detach(*m);
+    m.reset();
+    fs::remove_all(dir, ec);
+}
+
+// Journal des images de disque dur (io/ImageUndo) : retour au point, rejeu, présent rendu.
+void testImageUndo() {
+    namespace fs = std::filesystem;
+    const fs::path img = fs::temp_directory_path() / "neost_selftest_image_undo.img";
+    std::vector<uint8_t> zero(512 * 8, 0);
+    if (std::FILE* f = std::fopen(img.string().c_str(), "wb")) { std::fwrite(zero.data(), 1, zero.size(), f); std::fclose(f); }
+    std::FILE* fp = std::fopen(img.string().c_str(), "rb+");
+    if (!fp) { check(false, "image temporaire"); return; }
+    auto put = [&](uint64_t off, const char* s) {
+        std::fseek(fp, long(off), SEEK_SET);
+        std::fwrite(s, 1, std::strlen(s), fp);
+        std::fflush(fp);
+    };
+    auto get = [&](uint64_t off, std::size_t n) {
+        std::string s(n, '\0');
+        std::fseek(fp, long(off), SEEK_SET);
+        if (std::fread(&s[0], 1, n, fp) != n) s.clear();
+        return s;
+    };
+    ImageUndo u;
+    u.mark(1);
+    check(u.intervals() == 0, "ImageUndo eteint : aucun intervalle");
+    u.setOn(true);
+    u.mark(1);
+    u.touch(fp, 600, 4); put(600, "AAAA");            // bloc 1, intervalle 1
+    u.mark(2);
+    u.touch(fp, 1020, 8); put(1020, "BBBBBBBB");      // blocs 1 et 2, intervalle 2
+    ImageUndo::Keep keep;
+    check(u.can(1) && u.can(2) && !u.can(3), "points connus");
+    check(u.rollback(fp, 2, &keep) && get(600, 4) == "AAAA" && get(1020, 8) == std::string(8, '\0'),
+          "retour au point 2");
+    u.touch(fp, 2048, 4); put(2048, "CCCC");          // écrit par le seul rejeu
+    u.restore(fp, keep);
+    check(get(1020, 8) == "BBBBBBBB" && get(2048, 4) == std::string(4, '\0') && u.can(1),
+          "present rendu, ecriture du rejeu defaite, journal rendu");
+    check(u.rollback(fp, 1, nullptr) && get(600, 4) == std::string(4, '\0') && get(1020, 8) == std::string(8, '\0')
+              && u.can(1) && !u.can(2), "retour definitif au point 1");
+    std::fclose(fp);
+    std::remove(img.string().c_str());
 }
 // ELF 68000 fabriqué ici, octet par octet : sections nulle, .shstrtab, .strtab, .symtab,
 // .debug_line (DWARF 3 : un fichier « src/main.c », lignes 10, 12, 13). Aucune chaîne
@@ -405,6 +537,47 @@ void testElfDwarf() {
         (void)ed::read(bad, 0, info, err);
     }
 }
+// ELF produits par de vrais outils (tests/elf, recette dans build.sh) : m68k-elf-gcc 16.2.0
+// (exécutables liés à $30000, table des lignes de gas en DWARF 3 et DWARF 5 complet ; objet
+// relogeable, une section par fonction) et vasmm68k_mot 1.9d (objet relogeable, DWARF 3).
+void testRealElf() {
+    struct Want { const char* spec; uint32_t addr; };
+    auto run = [](const char* path, const std::vector<Want>& wants, const char* lineFile, uint32_t lineAddr,
+                  uint32_t line) {
+        const std::string n = std::string("ELF reel ") + path;
+        if (!std::filesystem::exists(path)) { check(false, n + " : absent"); return; }
+        SymbolTable t;
+        check(t.load(path, 0, 0xFFFFFF), n + " : lu (" + t.lastError() + ")");
+        for (const Want& w : wants) {
+            uint32_t a = 0;
+            const bool ok = t.lookup(w.spec, a);
+            check(ok && a == w.addr, n + " : " + w.spec + " (" + std::to_string(a) + ")");
+        }
+        std::string file;
+        uint32_t got = 0;
+        bool exact = false;
+        check(t.lineFor(lineAddr, file, got, &exact) && file == lineFile && got == line && exact,
+              n + " : ligne a l'adresse (" + file + ":" + std::to_string(got) + ")");
+    };
+    // gcc lié : vbl (main.c), add et twice (util.c). Plusieurs lignes à la même adresse
+    // ($30024 : la ligne 10, discriminateur) — la dernière vaut, comme addr2line.
+    for (const char* elf : {"tests/elf/gcc_dwarf3.elf", "tests/elf/gcc_dwarf5.elf"})
+        run(elf, {{"vbl", 0x30000}, {"add", 0x30044}, {"twice", 0x3005C}, {"counter", 0x30074},
+                  {"main.c:9", 0x30008}, {"main.c:11", 0x3002A}, {"util.c:4", 0x30048}, {"util.c:10", 0x30060},
+                  {"util.c:7", 0x3005C}},
+            "util.c", 0x30054, 5);
+    // Objet relogeable de gcc : .text.add puis .text.twice bout à bout ; noms de fichier de
+    // .debug_line_str relogés (DWARF 5).
+    run("tests/elf/gcc_dwarf5_rel.elf", {{"add", 0}, {"twice", 0x18}, {"util.c:4", 4}, {"util.c:10", 0x1C}},
+        "util.c", 0x2C, 11);
+    // vasm : TEXT puis DATA, l'étiquette de DATA après le code.
+    run("tests/elf/vasm_dwarf3.elf", {{"start", 0}, {"loop", 0x0A}, {"value", 0x14}, {"demo.s:8", 0x0C}},
+        "demo.s", 0x12, 9);
+    SymbolTable based;
+    uint32_t a = 0;
+    check(based.load("tests/elf/vasm_dwarf3.elf", 0x30000, 0xFFFFFF) && based.lookup("demo.s:7", a) && a == 0x3000A,
+          "ELF reel vasm : base de chargement");
+}
 }  // namespace
 
 int testDebuggerTools() {
@@ -417,8 +590,11 @@ int testDebuggerTools() {
     testProfilerObservation(MachineType::Tt, 2u << 20, "roms/etos512uk.img", 30, "TT");
     testProfilerObservation(MachineType::Falcon, 4u << 20, "roms/etos512uk.img", 30, "Falcon");
     testElfDwarf();
+    testRealElf();
     testStepBack(MachineType::St, 1u << 20, "roms/etos192uk.img", 100, "ST");
     testStepBack(MachineType::Falcon, 4u << 20, "roms/etos512uk.img", 40, "Falcon");
+    testImageUndo();
+    testStepBackGemdos();
     std::printf("[debugger-tools] %d checks, %d FAIL\n", g_checks, g_fail);
     return g_fail;
 }
