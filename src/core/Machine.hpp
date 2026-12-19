@@ -104,9 +104,10 @@ public:
         dmasnd.setCycleClock([this] { return frameRelCycle(); });
     }
     // Horloges de DATE figées au jeudi 1er janvier 2026, 12:00:00 : RTC RP5C15 (Mega ST,
-    // Mega STE), horloge de l'IKBD (commande $1C), UltraSatan. Sans cet appel elles partent
-    // de l'heure de l'hôte (Rtc::initFromHostTime, Ikbd::initClockFromHostTime) et deux
-    // sessions ne partent pas du même état. Mode du headless (pixels et traces comparés à
+    // Mega STE), horloge de l'IKBD (commande $1C), UltraSatan. Sans cet appel la RTC et
+    // l'UltraSatan partent de l'heure de l'hôte (Rtc::initFromHostTime, à pile comme la vraie
+    // puce) et deux sessions ne partent pas du même état ; l'IKBD part de zéro, à l'arrêt,
+    // comme à la mise sous tension d'un vrai ST (Ikbd.hpp, clock_). Mode du headless (pixels et traces comparés à
     // l'octet), et celui du jeu en réseau et des rejeux (libretro, docs/LIBRETRO.md).
     // À poser avant le reset de démarrage.
     void freezeHostClocks();

@@ -485,7 +485,6 @@ private:
 
     // Avance l'horloge interne BCD d'une seconde par 1e6 µs cumulés (cf.
     // IKBD_UpdateClockOnVBL) avec la propagation/retenue de la ROM HD6301.
-    void initClockFromHostTime();
     void updateClock(int64_t vblMicro);
 
     // --- Vrai processeur du clavier (IkbdMcu.cpp) ---
@@ -658,6 +657,17 @@ private:
     // 6 octets BCD : année / mois / jour / heure / minute / seconde. Avancée d'une
     // seconde chaque fois que clockMicro_ atteint 1e6 µs (cumul au VBL). Effacée à
     // la construction (reset à froid) ; conservée au reset $80,$01 (reset à chaud).
+    // Horloge YY MM DD hh mm ss (BCD). À la mise sous tension elle vaut zéro et ne tourne pas
+    // tant qu'un $1B ne l'a pas réglée (mois 0, updateClock).
+    // [C] ROM HD6301V1 de l'IKBD (extern/mistery/ikbd/rom/IKBD.ASM, désassemblage Steem) :
+    //     $F000-$F009, $88 ≠ $AA au démarrage → effacement de toute la RAM $80-$FF, horloge
+    //     $82-$87 comprise ; un $80 $01 ($F010) garde l'horloge. [D] Hatari ikbd.c:540-546 @ 36a8acf0 :
+    //     même effacement au démarrage à froid.
+    // Elle n'est PLUS amorcée sur l'heure de l'hôte (jusqu'à la 0.7.9) : l'heure entrait dans
+    // le boot. EmuTOS lit l'horloge ($1C) au démarrage et le RDR de l'ACIA garde le dernier
+    // octet reçu, les secondes ; à 39 s, c'est $39, le code de la barre d'espace, et un
+    // programme qui lit $FFFC02 sans regarder RDRF croit la touche enfoncée (Closure : toutes
+    // ses parties sautées, écran noir — démarrage de la page web à hh:mm:38).
     uint8_t clock_[6] = {0, 0, 0, 0, 0, 0};
     int64_t clockMicro_ = 0;
 

@@ -943,7 +943,10 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   **mode curseur-clavier `$0A`** (`IKBD_SendCursorMousePacket`) : Δ souris converti en flèches
   (72/80/75/77) ; **DisableMouse `$12`** (mode OFF).
 - **Horloge interne IKBD `$1B`/`$1C`** (`IKBD_UpdateClockOnVBL`) : 6 octets BCD avancés d'une
-  seconde par trame cumulée, propagation/retenue + bissextile fidèles à la ROM HD6301.
+  seconde par trame cumulée, propagation/retenue + bissextile fidèles à la ROM HD6301. À la mise
+  sous tension elle vaut zéro et reste arrêtée (mois 0) jusqu'au premier `$1B`, comme la ROM
+  ($F000-$F009) et Hatari : plus d'heure de l'hôte (0.7.9 ; elle laissait `$39`, la barre
+  d'espace, dans le RDR de l'ACIA quand EmuTOS lisait l'horloge à 39 s).
 - **Joystick** : auto-report (`$14`), stop (`$15`), monitoring (`$17`) ;
   `$18` (monitoring du feu) et `$19` (keycode) sont reconnus mais non émulés,
   comme dans Hatari. `$19` consomme ses six paramètres ; `$99` reste un alias

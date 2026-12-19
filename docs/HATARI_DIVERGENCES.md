@@ -1415,12 +1415,21 @@ supprimé : tout y était implémenté.
 - **Monitoring `$17` « entier ou rien »** · voulu (NeoST plus robuste) · basse — Hatari est le
   seul émetteur sans `CheckFreeCount` et peut déchirer un paquet à 1 octet libre
   (`ikbd.c:1484`). Observable seulement tampon plein.
-- **Horloge IKBD amorcée sur l'heure hôte** · assumé · basse — Hatari l'efface au démarrage à
-  froid (`ikbd.c:539`) ; confort de bureau, `--keys`/`setClock` couvrent le déterminisme. Idem :
-  état des programmes 6301 propres réinitialisé à chaque reconnaissance (les `static`
-  d'Hatari casseraient un second lancement).
+- **État des programmes 6301 propres** · voulu · basse — réinitialisé à chaque reconnaissance
+  (les `static` d'Hatari casseraient un second lancement).
 
 ### Refermés
+
+- **Horloge IKBD amorcée sur l'heure hôte** · haute · 2026-12-19 — NeoST posait l'heure de
+  l'hôte dans l'horloge du clavier (modèle et vrai 6301) ; [D] Hatari l'efface au démarrage à
+  froid (`ikbd.c:540-546` @ 36a8acf0), [C] la ROM HD6301V1 aussi (`extern/mistery/ikbd/rom/IKBD.ASM`
+  $F000-$F009 : $88 ≠ $AA → RAM $80-$FF effacée, horloge $82-$87 comprise). L'écart n'était
+  pas un confort sans effet : EmuTOS lit l'horloge (`$1C`) au démarrage, le RDR de l'ACIA garde
+  le dernier octet reçu, les secondes, et à 39 s c'est `$39`, la barre d'espace. Closure lit
+  `$FFFC02` sans regarder RDRF (`move.b $fc02.w,d0 ; cmp.b #$39,d0` en `$25636`), saute toutes
+  ses parties et reste sur un écran noir : une fois sur soixante sur la page web (lancement à
+  hh:mm:38), le bureau et libretro aussi. Aligné : horloge à zéro et arrêtée à la mise sous
+  tension ; `setClock` (headless, rejeux) et le `$1B` de l'Atari la règlent toujours.
 
 - **Empreinte des programmes 6301 propres** · haute · 2026-10-20 — NeoST calculait un vrai
   CRC32, alors que la fonction d'Hatari (`utils.c:crc32_add_byte`) teste

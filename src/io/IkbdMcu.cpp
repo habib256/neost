@@ -42,7 +42,7 @@ struct Ikbd::Mcu final : Hd6301::Board {
     struct Axis { int32_t left = 0; uint8_t phase = 0; int64_t due = 0; int32_t period = 0; };
     Axis     axis[2];                     // X puis Y ; échéance et période en cycles E
     int64_t  lastStep = 0;
-    bool     clockPending = true;         // heure de l'hôte à poser dès que la ROM a fini son initialisation
+    bool     clockPending = true;         // heure réglée (setClock) à poser dès que la ROM a fini son initialisation
 
     static int64_t toMcu(int64_t bus) {
         const int64_t hz = neost::pacing::busHzExact();
@@ -108,7 +108,7 @@ struct Ikbd::Mcu final : Hd6301::Board {
     }
 };
 
-Ikbd::Ikbd(Mfp& mfp) : mfp_(mfp) { initClockFromHostTime(); }    // ici : Mcu est complet
+Ikbd::Ikbd(Mfp& mfp) : mfp_(mfp) {}    // ici : Mcu est complet
 Ikbd::~Ikbd() = default;
 
 bool Ikbd::setMcuRom(const uint8_t* data, std::size_t size) {
@@ -168,10 +168,13 @@ void Ikbd::resetMcu(bool cold) {
 void Ikbd::runMcu(int64_t busCycle) {
     Mcu& m = *mcu_;
     m.cpu.run(Mcu::toMcu(busCycle));
-    // L'horloge du clavier part de zéro sur un vrai ST. NeoST y pose l'heure de l'hôte, comme le fait son modèle.
+    // L'horloge du clavier part de zéro sur un vrai ST, comme celle du modèle (Ikbd.hpp, clock_). Une heure
+    // réglée par l'hôte (setClock : headless, rejeux) est posée une fois la RAM effacée ; mois 0 = jamais
+    // réglée, la RAM effacée par la ROM est gardée telle quelle.
     // [C] ROM : $88 = $AA une fois la RAM effacée ($F0F9) ; année à seconde en $82-$87.
     if (m.clockPending && m.cpu.ram(0x88) == 0xAA) {
         m.clockPending = false;
+        if (clock_[1] == 0) return;
         for (int i = 0; i < 6; ++i) m.cpu.setRam(uint8_t(0x82 + i), clock_[i]);
         m.cpu.setRam(0x80, 0x03); m.cpu.setRam(0x81, 0xE8);  // décompte de 1000 ms ($FDBD-$FDC7)
     }
