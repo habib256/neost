@@ -663,7 +663,7 @@ private:
     //     $F000-$F009, $88 ≠ $AA au démarrage → effacement de toute la RAM $80-$FF, horloge
     //     $82-$87 comprise ; un $80 $01 ($F010) garde l'horloge. [D] Hatari ikbd.c:540-546 @ 36a8acf0 :
     //     même effacement au démarrage à froid.
-    // Elle n'est PLUS amorcée sur l'heure de l'hôte (jusqu'à la 0.7.9) : l'heure entrait dans
+    // Elle n'est PLUS amorcée sur l'heure de l'hôte (elle l'était jusqu'à la 0.7.8) : l'heure entrait dans
     // le boot. EmuTOS lit l'horloge ($1C) au démarrage et le RDR de l'ACIA garde le dernier
     // octet reçu, les secondes ; à 39 s, c'est $39, le code de la barre d'espace, et un
     // programme qui lit $FFFC02 sans regarder RDRF croit la touche enfoncée (Closure : toutes
