@@ -28,6 +28,7 @@
 #include <functional>
 #include <map>
 #include <memory>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -164,7 +165,7 @@ public:
     void eject(int drive = 0);
     bool hasUnsavedTracks(int drive) const {
         const auto& dk = drive_[drive & 1];
-        return !dk.stOverride.empty() || (dk.raw && dk.image.size() != dk.hostImage.size());
+        return !dk.stOverride.empty() || (dk.raw && (dk.writePending || dk.image.size() != dk.host->image.size()));
     }
     // Deux chemins désignent-ils le MÊME fichier hôte ? Canonique d'abord (liens,
     // « ./ », casse d'un système de fichiers qui l'ignore), lexical en repli quand l'un
@@ -262,7 +263,7 @@ public:
     bool restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
                           const std::function<bool()>& loadState);
     static uint64_t mediaCopyGeneration(const MediaCopy& copy);
-    static std::size_t mediaCopyBytes(const MediaCopy& copy);
+    static std::size_t mediaCopyBytes(const MediaCopy& copy, std::set<const void*>* mounts = nullptr);
     // États AUTONOMES (Machine::saveStateWithMedia) : le média d'un lecteur en octets.
     // writeMedia écrit le lecteur VIVANT (sans copie intermédiaire de ~720 Ko) ;
     // readMediaCopy relit le même format en copie restaurable. Une copie relue porte une
@@ -451,10 +452,19 @@ public:
 private:
     bool loadImage(const std::string& path, int drive, bool probe);
 
+    // Dernier contenu hôte connu de ce montage. Les copies locales de retour
+    // arrière le partagent pour reconnaître le fichier même après éjection.
+    // Les octets de chaque instantané invité restent indépendants et immuables.
+    struct HostMedia {
+        std::vector<uint8_t> image;
+        std::vector<uint8_t> container;   // MSA encodée ou en-tête DIM, vide pour une ST
+    };
+
     // Une disquette montée (lecteur A ou B).
     struct FloppyDisk {
         std::vector<uint8_t> image;             // contenu (.st brut, .msa décompressé)
-        std::vector<uint8_t> hostImage;         // contenu logique lu au montage, puis écrit avec succès
+        std::shared_ptr<HostMedia> host = std::make_shared<HostMedia>();
+        bool writePending = false;             // écriture complète à retenter, même à taille égale
         std::string          path;              // chemin monté ("" = vide)
         int  spt = 9, sides = 2;                // géométrie (BPB)
         int  density = 1;                       // densité du média : 1=DD, 2=HD, 4=ED (cf. Hatari FloppyDensity)
@@ -506,7 +516,6 @@ private:
 
         // Un disque est présent si on a des octets .ST OU une image STX montée.
         bool present() const { return !image.empty() || stx != nullptr; }
-        std::shared_ptr<const int> mountId;     // identité locale du montage, hors état
         bool warnedTracks = false;
         uint64_t gen = 0;                       // génération du média (retour arrière, hors état)
 

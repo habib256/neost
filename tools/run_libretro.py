@@ -4523,6 +4523,35 @@ def case_floppy_writes_toggle(module, work):
     return "discarded then saved: whole disk in the private copy, drives A and B"
 
 
+def case_floppy_writes_conflict(module, work):
+    """La réactivation des écritures et le secteur suivant respectent une copie privée modifiée."""
+    import ctypes as C
+    c, media = core(module, work, {"neost_floppy_writes": "discard"})
+    write_prg(media / "W.PRG", _flopwr_twice_prg(0, b"A" * 512, b"B" * 512))
+    write_floppy(media / "Dsk.st", {"W.PRG": (media / "W.PRG").read_bytes()})
+    assert c.load(media / "Dsk.st")
+
+    def until(tag, at):
+        for _ in range(60):
+            c.run(50)
+            if c.ram()[at:at + 4] == tag:
+                return
+        raise AssertionError(f"{tag!r} not reached")
+
+    until(b"ONE!", 0x604)
+    path = next((work / "saves" / "neost" / "disks").glob("img-*/Dsk.st"))
+    changed = path.read_bytes()[:-512] + b"X" * 512
+    path.write_bytes(changed)
+    c.set_option("neost_floppy_writes", "save")
+    c.run(2)
+    assert path.read_bytes() == changed, "toggle overwrote external changes"
+    C.memmove(c.lib.retro_get_memory_data(2) + 0x613, b"\x01", 1)
+    until(b"TWO!", 0x60C)
+    c.close()
+    assert path.read_bytes() == changed, "subsequent sector write overwrote external changes"
+    return "external changes preserved across toggle and subsequent write"
+
+
 def case_ctr_floppy(module, work):
     """La disquette CT Raw passe par le chargement, Disc Control et les états."""
     import zipfile

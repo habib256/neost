@@ -1251,9 +1251,28 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   Quand toutes les pistes de toutes les faces adoptent un même nouveau nombre de secteurs
   et que la géométrie sera reconnue au remontage, NeoST reconstruit l’image dans l’ordre
   des ID et remplace le fichier atomiquement (.ST, .MSA réencodée, .DIM complète).
+  Une piste standard à géométrie inchangée est elle aussi enregistrée en une seule
+  opération, quel que soit l’ordre des secteurs. Pendant un formatage partiel, le catalogue
+  lit les pistes réécrites et suit la géométrie du nouveau secteur de boot. Un secteur
+  absent, ambigu ou à CRC faux ne fait pas réapparaître les anciennes données.
   Le passage de 720 à 800 Ko fonctionne même si le programme formate la piste zéro en dernier.
   `--disk-ro` garde les changements en mémoire. Le retour arrière local peut franchir le
   formatage sur le même montage. Un état externe de taille différente reste refusé.
+- **Conflits d’écriture sur ST, MSA et DIM complètes**. Avant de recopier un secteur,
+  une piste ou toute l’image, NeoST compare le fichier entier à sa dernière version
+  connue, en-tête DIM ou compression MSA compris. Si le fichier manque, a changé ou
+  ne peut pas être écrit, les nouvelles données restent en mémoire. Le bureau avertit
+  avant de les perdre. Une nouvelle écriture retente la recopie complète si le fichier
+  d’origine a été rétabli. Cette vérification ne verrouille pas le fichier. Une modification
+  concurrente entre la comparaison et l’écriture reste possible.
+  Le retour arrière local partage la dernière version hôte connue entre les instantanés
+  du même montage. S’il doit remonter une disquette éjectée, il refuse un autre contenu
+  au même chemin, même de taille identique. Un remontage explicite avant le retour arrière
+  établit une nouvelle référence. Il rétablit aussi l’alerte pour une écriture en attente,
+  y compris après deux formatages ramenant l’image à sa taille initiale. Ces informations
+  restent locales à la session. Le format des états autonomes est inchangé.
+  Vérifications dans `--rewind-test`, `tests/fdc_track_id_location_logic.cpp` et les cas
+  libretro `floppy_writes_toggle` et `floppy_writes_conflict`.
 - **Écritures STX persistées en fichier compagnon `.wd1772`** (port stx.c :
   `STX_WriteDisk`/`STX_LoadSaveFile`, conteneur **lisible par Hatari** — en-tête
   « WD1772 » v1.0 + blocs SECT/TRCK, multi-octets BE) : les 'write sector' (overlay

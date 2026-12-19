@@ -461,7 +461,11 @@ Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 86 cas) :
   en ROM), *Drive B* (vide, deuxième disquette de la liste, débranché), *Write-protect
   floppies* (`Fdc::setForceWriteProtect`, à chaud), *Disk writes* (gardées ou jetées ; à
   chaud pour les disquettes A et B, la disquette entière recopiée quand les écritures sont de
-  nouveau gardées — cas `floppy_writes_toggle`).
+  nouveau gardées — cas `floppy_writes_toggle`). Si une autre session a modifié la copie
+  privée ST, MSA ou DIM, le cœur conserve les écritures en mémoire et journalise le
+  conflit. Le secteur suivant ne doit pas écraser cette copie (`floppy_writes_conflict`).
+  Fermer le jeu sans rétablir le fichier et réussir une nouvelle écriture perd les
+  modifications restées en mémoire.
   Témoins des lecteurs A et B par `GET_LED_INTERFACE` (grade E pour le témoin qui suit la
   sélection du lecteur). Messages en français si RetroArch l'est. Cas `video_standard`,
   `aspect_tv`, `drive_b`, `floppy_write_options`, `fast_boot`, `drive_leds`,

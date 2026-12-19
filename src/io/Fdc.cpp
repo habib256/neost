@@ -898,12 +898,13 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
         touchMedia(dk);
         dk.image.clear();
         dk.stOverride.clear();
-        dk.hostImage.clear();
+        dk.host = std::make_shared<HostMedia>();
+        dk.writePending = false;
         dk.imgType = FloppyDisk::IMG_STX;
         dk.sides   = stx->sides();
         const int tps = stx->tracksPerSide();
         dk.stx     = std::move(stx);
-        if (isStt) dk.hostImage = dk.stx->sttBytes();
+        if (isStt) dk.host->image = dk.stx->sttBytes();
         dk.raw     = false;
         dk.path    = path;
         if (sched_) {                            // changement de média à chaud (cf. plus bas)
@@ -1010,16 +1011,19 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
     dk.stx.reset();
     dk.wd1772Path.clear();
     dk.stOverride.clear();
-    dk.mountId = std::make_shared<const int>(0);
+    dk.host = std::make_shared<HostMedia>();
     dk.warnedTracks = false;
     dk.raw = fixedLayout;
     dk.imgFormat = logicalFormat;
     dk.image = std::move(conv);
-    if (dk.raw && !probe) dk.hostImage = dk.image;
-    else dk.hostImage.clear();
+    if (dk.raw && !probe) dk.host->image = dk.image;
+    dk.writePending = false;
     if (logicalFormat == FloppyDisk::FMT_MSA) {
         dk.msaSpt = (raw[2] << 8) | raw[3];
         dk.msaSides = ((raw[4] << 8) | raw[5]) + 1;
+        dk.host->container = std::move(raw);
+    } else if (dk.raw && logicalFormat == FloppyDisk::FMT_DIM) {
+        dk.host->container.assign(raw.begin(), raw.begin() + 32);
     }
 
     // Géométrie : BPB recoupé avec la taille réelle de l'image (cf. Hatari
@@ -1074,7 +1078,8 @@ void Fdc::eject(int drive) {
     touchMedia(dk);
     const bool wasPresent = dk.present();
     dk.image.clear();
-    dk.hostImage.clear();
+    dk.host = std::make_shared<HostMedia>();
+    dk.writePending = false;
     dk.stx.reset();
     dk.stOverride.clear();
     dk.imgType = FloppyDisk::IMG_ST;
@@ -1972,11 +1977,12 @@ uint8_t Fdc::writeTrackBuffer() {
         if (off + 512u > dk.image.size() || f.s->data.size() != 512u) return STR_LOST;  // garde-fou
         std::copy(f.s->data.begin(), f.s->data.end(), dk.image.begin() + std::ptrdiff_t(off));
     }
-    // WRITE TRACK est un transfert unique : ses offsets restent ceux validés
-    // avant l'écriture. Les commandes suivantes voient ensuite le nouveau BPB.
-    for (const Found& f : found)
-        if (f.offset == 0) { refreshImageGeometry(dk); break; }
-    for (const Found& f : found) writeBack(dk, f.offset, 512u);
+    // Les ID validés couvrent toute la piste, même en ordre entrelacé.
+    // Conserver l'ancienne géométrie pour calculer la plage avant de relire le BPB.
+    const auto start = lsnOffset(dk.headTrack, side_, 1, dk.spt, dk.sides);
+    if (start == 0) refreshImageGeometry(dk);
+    dk.writePending = true;  // remplacer le fichier une fois pour toute la piste
+    writeBack(dk, start, found.size() * 512u);
     dk.stOverride.erase((dk.headTrack << 1) | side_);   // la piste redevient celle du .st
     return 0;
 }
@@ -2034,6 +2040,7 @@ void Fdc::tryReformat(FloppyDisk& dk) {
     findDiskDetails(image, sectors, sides);
     if (sectors != spt || sides != dk.sides) return;
     dk.image.swap(image);
+    dk.writePending = true;
     dk.spt = spt;
     dk.stOverride.clear();
     updateFloppyDensity(&dk == &drive_[1] ? 1 : 0);
@@ -2066,39 +2073,63 @@ Fdc::FloppyDisk::StOverrideTrack* Fdc::stOverrideHere() {
     return it == dk.stOverride.end() ? nullptr : &it->second;
 }
 
-// Recopie une zone modifiée de l'image en mémoire vers le fichier monté, selon son
-// conteneur (cf. FloppyDisk::imgFormat) : écriture partielle pour les secteurs bruts,
-// ré-encodage complet pour le .msa.
+// Comparer le fichier entier avant de le remplacer, y compris les octets du
+// conteneur que le décodage ne restitue pas (en-tête DIM, compression MSA).
+static bool backingUnchanged(const std::string& path, const std::vector<uint8_t>& expected,
+                             const std::vector<uint8_t>& header = {}) {
+    std::ifstream file(neost::u8::path(path), std::ios::binary | std::ios::ate);
+    if (!file || file.tellg() != std::streamoff(header.size() + expected.size())) return false;
+    file.seekg(0);
+    uint8_t buf[8192];
+    for (const auto* part : {&header, &expected}) {
+        for (size_t pos = 0; pos < part->size(); pos += sizeof(buf)) {
+            const size_t n = std::min(sizeof(buf), part->size() - pos);
+            if (!file.read(reinterpret_cast<char*>(buf), n) || std::memcmp(buf, part->data() + pos, n))
+                return false;
+        }
+    }
+    return true;
+}
+
+// Les secteurs isolés ST/DIM restent écrits en place. Une piste complète,
+// une reprise après échec ou une MSA nécessitent un remplacement atomique.
 void Fdc::writeBack(FloppyDisk& dk, uint64_t off, uint64_t len) {
     touchMedia(dk);   // l'image en mémoire a changé, persistée ou non (--disk-ro)
     if (!dk.raw || dk.path.empty() || off + len > dk.image.size()) return;
     if (!hostWriteBack_ || !dk.hostWriteBack) return;   // A14 (--disk-ro) : RAM seulement, le fichier est intact
 
-    // Après redimensionnement (formatage ou retour arrière), remplacer le fichier
-    // entier. Si le remplacement échoue, les écritures suivantes le retenteront :
-    // aucun secteur du nouveau format ne doit écraser l'ancien en place.
-    const bool resized = dk.hostImage.size() != dk.image.size();
-    if (resized && dk.imgFormat != FloppyDisk::FMT_MSA) {
+    // Vérifier aussi les écritures ordinaires : après un conflit, aucun
+    // secteur ne doit se retrouver dans l'image d'une autre session.
+    const bool msa = dk.imgFormat == FloppyDisk::FMT_MSA;
+    const bool resized = dk.host->image.size() != dk.image.size();
+    const bool replace = dk.writePending || resized || (off == 0 && len == dk.image.size());
+    // Tout abandon avant confirmation de l'écriture laisse l'alerte active.
+    dk.writePending = true;
+    const bool unchanged = msa ? backingUnchanged(dk.path, dk.host->container)
+                               : backingUnchanged(dk.path, dk.host->image, dk.host->container);
+    if (!unchanged) {
+        neost::log::err("[FDC] %s: backing file removed or modified — write NOT persisted\n", dk.path.c_str());
+        return;
+    }
+    if (replace && !msa) {
         std::vector<uint8_t> dim;
         if (dk.imgFormat == FloppyDisk::FMT_DIM) {
-            dim.resize(32);
-            std::ifstream in(neost::u8::path(dk.path), std::ios::binary);
-            if (!in.read(reinterpret_cast<char*>(dim.data()), 32)) {
-                neost::log::err("[FDC] %s: cannot read DIM header — format NOT persisted\n", dk.path.c_str());
-                return;
+            dim = dk.host->container;
+            if (resized) {
+                dim[6] = uint8_t(dk.sides - 1);
+                dim[8] = uint8_t(dk.spt);
+                dim[12] = uint8_t(dk.image.size() / (512u * dk.spt * dk.sides) - 1);
             }
-            in.close();
-            dim[6] = uint8_t(dk.sides - 1);
-            dim[8] = uint8_t(dk.spt);
-            dim[12] = uint8_t(dk.image.size() / (512u * dk.spt * dk.sides) - 1);
             dim.insert(dim.end(), dk.image.begin(), dk.image.end());
         }
         const auto& file = dim.empty() ? dk.image : dim;
         std::string why;
-        if (neost::hostfile::replaceContents(dk.path, file.data(), file.size(), why))
-            dk.hostImage = dk.image;
-        else
-            neost::log::err("[FDC] %s: %s — format NOT persisted\n", dk.path.c_str(), why.c_str());
+        if (neost::hostfile::replaceContents(dk.path, file.data(), file.size(), why)) {
+            dk.host->image = dk.image;
+            if (!dim.empty()) dk.host->container.assign(dim.begin(), dim.begin() + 32);
+            dk.writePending = false;
+        } else
+            neost::log::err("[FDC] %s: %s — write NOT persisted\n", dk.path.c_str(), why.c_str());
         return;
     }
 
@@ -2130,9 +2161,11 @@ void Fdc::writeBack(FloppyDisk& dk, uint64_t off, uint64_t len) {
         // d'état arrive ici sans que WPRT ait été consulté.
         std::string why;
         if (neost::hostfile::replaceContents(dk.path, enc.data(), enc.size(), why)) {
-            dk.hostImage = dk.image;
+            dk.host->image = dk.image;
             dk.msaSpt = (enc[2] << 8) | enc[3];
             dk.msaSides = ((enc[4] << 8) | enc[5]) + 1;
+            dk.host->container = std::move(enc);
+            dk.writePending = false;
         } else
             neost::log::err("[FDC] %s: %s — write NOT persisted\n", dk.path.c_str(), why.c_str());
         return;
@@ -2157,9 +2190,10 @@ void Fdc::writeBack(FloppyDisk& dk, uint64_t off, uint64_t len) {
     // ne peut plus annuler un secteur déchiré, mais on PRÉVIENT au lieu d'échouer en
     // silence — un disque plein laissait sinon une sauvegarde à moitié écrite sans
     // aucun signe (le .msa, lui, est atomique tmp+rename ci-dessus).
-    if (f.good())
-        std::copy_n(dk.image.data() + off, len, dk.hostImage.data() + off);
-    else
+    if (f.good()) {
+        std::copy_n(dk.image.data() + off, len, dk.host->image.data() + off);
+        dk.writePending = false;
+    } else
         neost::log::err("[FDC] %s: incomplete sector write at offset %llu "
                                 "(disk full?) — image possibly corrupt\n",
                         dk.path.c_str(), static_cast<unsigned long long>(fileOff));
@@ -2429,22 +2463,14 @@ uint8_t Fdc::writeTrackStx() {
     return 0;
 }
 
-static bool sttBackingUnchanged(const std::string& path, const std::vector<uint8_t>& expected) {
-    std::ifstream file(neost::u8::path(path), std::ios::binary | std::ios::ate);
-    if (!file || file.tellg() != std::streamoff(expected.size())) return false;
-    std::vector<uint8_t> contents(expected.size());
-    file.seekg(0);
-    return bool(file.read(reinterpret_cast<char*>(contents.data()), contents.size())) && contents == expected;
-}
-
 bool Fdc::saveStt(FloppyDisk& dk, const std::vector<uint8_t>& image) {
     std::string why;
-    if (!sttBackingUnchanged(dk.path, dk.hostImage)) {
+    if (!backingUnchanged(dk.path, dk.host->image)) {
         why = "backing file removed or modified";
-    } else if (dk.hostImage == image) {
+    } else if (dk.host->image == image) {
         return true;
     } else if (neost::hostfile::replaceContents(dk.path, image.data(), image.size(), why)) {
-        dk.hostImage = image;
+        dk.host->image = image;
         return true;
     }
     neost::log::err("[FDC] STT writes NOT persisted (%s: %s)\n", dk.path.c_str(), why.c_str());
@@ -4180,7 +4206,8 @@ void Fdc::onFalconScsiEvent() {
 //  Le STT vient avec son image STEM. STX/IPF/CTR gardent leur chemin et l'overlay.
 // =============================================================================
 struct Fdc::MediaCopy {
-    std::shared_ptr<const int> mountId;
+    std::shared_ptr<HostMedia> host;   // uniquement pour les copies locales
+    bool writePending = false;
     uint64_t    gen = 0;
     std::string path;                                   // "" = lecteur vide
     bool        stx = false;
@@ -4194,7 +4221,8 @@ struct Fdc::MediaCopy {
 std::shared_ptr<const Fdc::MediaCopy> Fdc::copyMedia(int drive) const {
     const FloppyDisk& dk = drive_[drive & 1];
     auto copy = std::make_shared<MediaCopy>();
-    copy->mountId = dk.mountId;
+    if (dk.present()) copy->host = dk.host;
+    copy->writePending = dk.writePending;
     copy->gen  = dk.gen;
     copy->path = dk.present() ? dk.path : std::string();
     copy->stx  = dk.imgType == FloppyDisk::IMG_STX;
@@ -4213,8 +4241,39 @@ bool Fdc::readLogicalSector(int drive, int lsn, uint8_t* out512) const {
     if (lsn < 0 || !out512 || !dk.present()) return false;
     const bool doubleSided = driveDoubleSided_[drive & 1];
     if (dk.imgType != FloppyDisk::IMG_STX) {
-        if (!doubleSided && dk.sides == 2 && (lsn / dk.spt) % 2) return false;
-        const std::size_t off = std::size_t(lsn) * 512u;
+        // Une piste réécrite remplace toute la piste d'origine. Ne jamais
+        // ressusciter un secteur absent ou illisible depuis l'ancienne image.
+        auto find = [&](int tr, int hd, int sr) -> const uint8_t* {
+            const auto it = dk.stOverride.find((tr << 1) | hd);
+            if (it == dk.stOverride.end()) return nullptr;
+            const uint8_t* data = nullptr;
+            for (const auto& sc : it->second.secs) {
+                if (sc.tr != tr || sc.hd != hd || sc.sr != sr) continue;
+                if (data || !sc.idCrcOk || !sc.hasData || !sc.dataCrcOk ||
+                    (sc.sz & 3) != SECTOR_SIZE_512 || sc.data.size() != 512) return nullptr;
+                data = sc.data.data();
+            }
+            return data;
+        };
+        int spt = dk.spt, sides = dk.sides;
+        if (const auto* boot = find(0, 0, 1)) {
+            const int sectors = boot[0x18] | (boot[0x19] << 8);
+            const int heads = boot[0x1A] | (boot[0x1B] << 8);
+            if (sectors >= 1 && sectors <= 48 && (heads == 1 || heads == 2)) {
+                spt = sectors;
+                sides = heads;
+            }
+        }
+        const int tr = lsn / spt / sides, hd = (lsn / spt) % sides, sr = lsn % spt + 1;
+        if (hd && !doubleSided) return false;
+        if (tr <= 255 && dk.stOverride.count((tr << 1) | hd)) {
+            const auto* data = find(tr, hd, sr);
+            if (!data) return false;
+            std::memcpy(out512, data, 512);
+            return true;
+        }
+        if (hd >= dk.sides || sr > dk.spt) return false;
+        const auto off = lsnOffset(tr, hd, sr, dk.spt, dk.sides);
         if (off + 512u > dk.image.size()) return false;
         std::memcpy(out512, dk.image.data() + off, 512);
         return true;
@@ -4257,6 +4316,7 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
         bool setImage = false;
         bool hostWriteBack = false;
         bool hostAlreadyRestored = false;
+        std::vector<uint8_t> restoredContainer;
         bool persistOverlay = false;
         bool persistStt = false;
         std::size_t first = 0, end = 0;             // plage à persister
@@ -4291,6 +4351,16 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
             src = next.mount.get();
             if ((src->stx != nullptr) != copy->stx) return false;
         }
+        // Un chemin réutilisé après éjection n'identifie pas la disquette.
+        // Valider les deux lecteurs avant toute mutation, y compris si la
+        // recopie est momentanément coupée puis réactivée par le frontal.
+        // Si le frontal l'a déjà remontée explicitement, c'est ce montage
+        // actif qui sert de référence à la vérification ci-dessous.
+        if (next.mount && copy->host &&
+            (copy->host->image != src->host->image || copy->host->container != src->host->container)) {
+            neost::log::err("[FDC] rewind refused: backing image changed since eject: %s\n", path.c_str());
+            return false;
+        }
         next.hostWriteBack = copy->hostWriteBack && (copy->gen != kForeignGen || src->hostWriteBack);
         const bool mayWriteHost = hostWriteBack_ && next.hostWriteBack;
         if (copy->stx && src->stx->isStt()) {
@@ -4303,8 +4373,8 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
                 next.overlay = std::make_unique<StxImage>();
                 if (!next.overlay->parse(copy->image)) return false;
             }
-            next.persistStt = mayWriteHost && copy->image != src->hostImage && hostFileWritable(path);
-            if (next.persistStt && !sttBackingUnchanged(path, src->hostImage)) {
+            next.persistStt = mayWriteHost && copy->image != src->host->image && hostFileWritable(path);
+            if (next.persistStt && !backingUnchanged(path, src->host->image)) {
                 neost::log::err("[FDC] state refused: backing STT image changed: %s\n", path.c_str());
                 return false;
             }
@@ -4320,28 +4390,29 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
             const std::size_t n = copy->image.size();
             // Seul le retour arrière local sur le support encore monté peut
             // franchir un formatage. Un état externe ne redimensionne aucun fichier.
-            if (src->image.size() != n && (!copy->mountId || copy->mountId != src->mountId || !src->raw)) {
+            if (src->image.size() != n && (!copy->host || copy->host != src->host || !src->raw)) {
                 neost::log::err("[FDC] state refused: %s is now %zu KB, the state holds %zu KB\n",
                                 src->path.c_str(), src->image.size() / 1024, n / 1024);
                 return false;
             }
             const bool sameBytes = src->image == copy->image;
             const bool checkHost = src->raw && mayWriteHost
-                                && (!sameBytes || src->hostImage != copy->image);
+                                && (!sameBytes || src->host->image != copy->image);
             if (checkHost && !next.mount) {
                 // Comparer avec le dernier contenu connu sur l'hôte : l'image de
                 // l'invité peut aussi contenir des écritures gardées en mémoire seule.
                 Fdc reader(bus_, psg_, mfp_);
-                const FloppyDisk& live = reader.drive_[d];
+                FloppyDisk& live = reader.drive_[d];
                 if (!std::filesystem::is_regular_file(path, ec) ||
                     !reader.loadImage(path, d, true) || !live.raw ||
-                    live.imgFormat != src->imgFormat || live.image.size() != src->hostImage.size()) {
+                    live.imgFormat != src->imgFormat || live.image.size() != src->host->image.size()) {
                     neost::log::err("[FDC] state refused: backing image missing or changed layout: %s\n",
                                     path.c_str());
                     return false;
                 }
                 next.hostAlreadyRestored = live.image == copy->image;
-                if (!next.hostAlreadyRestored && live.image != src->hostImage) {
+                if (next.hostAlreadyRestored) next.restoredContainer = std::move(live.host->container);
+                else if (live.image != src->host->image || live.host->container != src->host->container) {
                     neost::log::err("[FDC] state refused: backing image contents changed: %s\n",
                                     path.c_str());
                     return false;
@@ -4351,7 +4422,7 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
                 // La plage à réécrire dépend de l'hôte, y compris si l'invité a
                 // déjà rétabli certains secteurs en mémoire seule.
                 const auto& wanted = copy->image;
-                const auto& host = src->hostImage;
+                const auto& host = src->host->image;
                 next.end = n;
                 if (host.size() == n) {
                     while (next.first < next.end && host[next.first] == wanted[next.first]) ++next.first;
@@ -4426,6 +4497,7 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
         const MediaCopy& copy = *next.copy;
         if (copy.gen != kForeignGen && copy.gen == dk.gen && !next.mount) continue;
         if (!copy.path.empty()) dk.hostWriteBack = next.hostWriteBack;
+        if (next.mount && copy.host) dk.host = copy.host;
         if (next.overlay) {
             // L'état porte l'overlay de cette image ; ce que le compagnon tient d'autre reste.
             next.overlay->adoptCompanion(*dk.stx);
@@ -4444,8 +4516,12 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
             dk.stOverride = std::move(next.overrides);
             refreshImageGeometry(dk);
         }
-        if (next.hostAlreadyRestored) dk.hostImage = dk.image;
-        else if (next.first < next.end) writeBack(dk, next.first, next.end - next.first);
+        if (dk.raw && copy.writePending) dk.writePending = true;
+        if (next.hostAlreadyRestored) {
+            dk.host->image = dk.image;
+            dk.host->container = std::move(next.restoredContainer);
+        } else if (next.first < next.end) writeBack(dk, next.first, next.end - next.first);
+        if (dk.writePending && dk.image == dk.host->image) dk.writePending = false;
         if (next.mount || next.setImage || copy.stx) updateFloppyDensity(d);
         dk.gen = copy.gen == kForeignGen ? ++mediaSerial_ : copy.gen;
     }
@@ -4631,8 +4707,10 @@ bool Fdc::recreateMediaFile(const MediaCopy& copy, std::string* created) {
     return true;
 }
 
-std::size_t Fdc::mediaCopyBytes(const MediaCopy& copy) {
+std::size_t Fdc::mediaCopyBytes(const MediaCopy& copy, std::set<const void*>* mounts) {
     std::size_t n = copy.image.size();
+    if (mounts && copy.host && mounts->insert(copy.host.get()).second)
+        n += copy.host->image.size() + copy.host->container.size();
     for (const auto& [key, track] : copy.stOverride) {
         n += track.raw.size();
         for (const auto& sec : track.secs) n += sec.data.size();
@@ -4767,6 +4845,34 @@ bool Fdc::mediaSelfTest() {
         if (!loadImage(path, 1)) { check(false, "mount before format"); continue; }
         const auto before = copyMedia(1);
         const auto original = readFile(path);
+        // Comme libretro : passer de la mémoire seule à la recopie complète.
+        // Un autre programme a modifié la copie privée entre-temps.
+        auto other = original;
+        other.back() ^= 1;
+        hostWriteBack_ = false;
+        dk.image[off] ^= 1;
+        writeBack(dk, off, 512);
+        hostWriteBack_ = true;
+        writeFile(path, other);
+        persistDisk(1);
+        check(hasUnsavedTracks(1) && readFile(path) == other, "explicit flush preserves external edit");
+        writeFile(path, original);
+        check(restoreMedia(1, *before) && !hasUnsavedTracks(1), "undo deferred write");
+
+        // Un remontage ne doit pas adopter un fichier différent comme référence.
+        // Modifier un secteur logique sans casser la compression de la MSA.
+        auto replacement = imageB;
+        if (hasExtension(path, ".msa")) {
+            check(encodeMsa(imageB, 9, 2, replacement), "encode replacement");
+        } else if (hasExtension(path, ".dim")) {
+            replacement.insert(replacement.begin(), original.begin(), original.begin() + 32);
+        }
+        eject(1);
+        writeFile(path, replacement);
+        check(!restoreMedia(1, *before) && !dk.present() && readFile(path) == replacement,
+              "rewind refuses new disk at old path");
+        writeFile(path, original);
+        if (!restoreMedia(1, *before)) { check(false, "remount original disk"); continue; }
         for (int i = 159; i >= 0; --i) {
             auto& secs = dk.stOverride[i].secs;
             for (int r = 10; r >= 1; --r) {
@@ -4779,12 +4885,54 @@ bool Fdc::mediaSelfTest() {
             }
             if (i) tryReformat(dk);
         }
+        // Formatage partiel : le catalogue doit voir le nouveau secteur de
+        // boot et suivre son BPB, sans récupérer un ancien secteur masqué.
+        auto last = dk.stOverride.extract(159);
+        auto& boot = dk.stOverride[0].secs.back().data;
+        boot[0x18] = 10; boot[0x19] = 0;
+        boot[0x1A] = 2;  boot[0x1B] = 0;
+        uint8_t sector[512]{};
+        check(readLogicalSector(1, 0, sector) && sector[0] == 1, "catalog reads rewritten boot");
+        check(readLogicalSector(1, 9, sector) && sector[0] == 10, "catalog follows rewritten BPB");
+        dk.stOverride[0].secs.back().dataCrcOk = false;
+        check(!readLogicalSector(1, 0, sector), "bad override cannot expose old boot");
+        dk.stOverride[0].secs.back().dataCrcOk = true;
+        dk.stOverride.insert(std::move(last));
         dk.stOverride[0].secs.front().sr = 9;
         tryReformat(dk);
         check(hasUnsavedTracks(1) && readFile(path) == original, "duplicate sector blocks resize");
         dk.stOverride[0].secs.front().sr = 10;
         touchMedia(dk);
         const auto pendingFormat = copyMedia(1);
+        // Le fichier change sous nos pieds. Même un second formatage à la
+        // taille initiale doit rester en attente, sans écriture partielle.
+        auto changed = original;
+        changed[hasExtension(path, ".dim") ? 31 : changed.size() - 1] ^= 1;
+        writeFile(path, changed);
+        tryReformat(dk);
+        check(dk.spt == 10 && hasUnsavedTracks(1) && readFile(path) == changed,
+              "format preserves externally changed file");
+        dk.stOverride = pendingFormat->stOverride;
+        for (auto& entry : dk.stOverride) {
+            auto& secs = entry.second.secs;
+            secs.erase(secs.begin());
+        }
+        tryReformat(dk);
+        check(dk.spt == 9 && dk.stOverride.empty() && dk.image != dk.host->image &&
+              hasUnsavedTracks(1) && readFile(path) == changed, "same-size format still pending");
+        // La copie locale doit restituer l'alerte même à taille identique.
+        const auto unsaved = copyMedia(1);
+        hostWriteBack_ = false;
+        check(restoreMedia(1, *before) && !hasUnsavedTracks(1), "undo pending format");
+        check(restoreMedia(1, *unsaved) && hasUnsavedTracks(1), "redo pending format");
+        hostWriteBack_ = true;
+        writeBack(dk, off, 512);
+        check(hasUnsavedTracks(1) && readFile(path) == changed, "sector retry preserves external file");
+        writeFile(path, original);
+        writeBack(dk, off, 512);
+        check(!hasUnsavedTracks(1) && dk.host->image == dk.image, "retry persists complete format");
+        // restoreMedia relit le fichier et vérifie aussi la recopie hors du secteur demandé.
+        check(restoreMedia(1, *pendingFormat), "restore tracks after conflict");
         hostWriteBack_ = false;
         tryReformat(dk);
         check(dk.spt == 10 && dk.image.size() == 819200 && readFile(path) == original,

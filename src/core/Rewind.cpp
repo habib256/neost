@@ -43,11 +43,12 @@ const char* Rewind::blocker(const Machine& m) {
 
 std::size_t Rewind::bytes() const {
     std::size_t total = 0;
+    std::set<const void*> mounts;              // référence hôte commune aux générations
     std::set<const Fdc::MediaCopy*> seen;      // une copie partagée ne compte qu'une fois
     for (const Snap& s : ring_) {
         total += s.state.size() + s.picture.size() * sizeof(uint32_t);
         for (const auto& disk : s.disk)
-            if (disk && seen.insert(disk.get()).second) total += Fdc::mediaCopyBytes(*disk);
+            if (disk && seen.insert(disk.get()).second) total += Fdc::mediaCopyBytes(*disk, &mounts);
     }
     return total;
 }

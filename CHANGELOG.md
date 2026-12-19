@@ -8,9 +8,17 @@ l'ordre inverse. Version courante : **0.7.9**.
 
 ## Après 0.7.9
 
+- **Disquettes (2026-12-20)**. Le retour arrière refuse de remplacer une autre image
+  au même chemin après éjection. Le bureau signale aussi les pistes standard dont
+  l’écriture a échoué et conserve l’alerte après restauration. Réactiver les écritures
+  dans libretro préserve une copie privée modifiée par une autre session.
+
 - **Disquettes (2026-12-19)**. Un formatage complet de 720 à 800 Ko persiste désormais
   sur l’hôte. Les fichiers copiés restent présents après éjection. Le bureau avertit
-  avant de perdre des pistes conservées uniquement en mémoire.
+  avant de perdre des pistes conservées uniquement en mémoire. Un fichier modifié
+  depuis le montage ou la dernière écriture bloque le remplacement. L’alerte reste
+  active en cas d’échec, même après retour à la taille initiale. Le catalogue tient
+  compte des pistes déjà réécrites pendant un formatage partiel.
 
 ## 0.7.9 — Débogueur complet, Paint editor, Workstation en un clic, serveur MCP (2026-12-19)
 

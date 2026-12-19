@@ -117,7 +117,7 @@ int testFdcTrackIdLocation() {
     image[0x18] = 2; image[0x19] = 0;
     image[0x1A] = 2; image[0x1B] = 0;
 
-    for (int scenario = 0; scenario < 6; ++scenario) {
+    for (int scenario = 0; scenario < 7; ++scenario) {
         FILE* file = std::fopen(path.string().c_str(), "wb");
         if (!file) return 1;
         const bool saved = std::fwrite(image.data(), 1, image.size(), file) == image.size();
@@ -125,6 +125,13 @@ int testFdcTrackIdLocation() {
         if (!saved) return 1;
         Rig r;
         c.equal("montage image ST", r.fdc.loadImage(path.string()), true);
+        // Le banc coupe normalement les écritures hôtes. Les activer pour
+        // vérifier la disparition du fichier après montage, à géométrie constante.
+        const auto moved = work / "moved.st";
+        if (scenario == 6) {
+            r.fdc.setHostWriteBack(true);
+            std::filesystem::rename(path, moved);
+        }
         r.select(5); // tête0, face0 : aucune commande STEP/SEEK pendant le formatage.
         auto track = trackImage(scenario == 1 ? 1 : 0, scenario == 2 ? 1 : 0, image, scenario == 3, scenario == 4);
         if (scenario == 5) std::fill(track.begin(), track.end(), 0x4E);
@@ -140,6 +147,18 @@ int testFdcTrackIdLocation() {
         // est gardée en mémoire et relue selon SES IDs (le WD1772 ne compare pas la
         // face ; un ID de piste ≠ TR ou un numéro absent → RNF).
         c.equal("WRITE TRACK sans erreur", r.reg(0) & 0x5D, 0);
+        if (scenario == 6) {
+            c.equal("piste standard non persistée signalée", r.fdc.hasUnsavedTracks(0), true);
+            c.equal("fichier absent non recréé", std::filesystem::exists(path), false);
+            std::filesystem::rename(moved, path);
+            r.fdc.persistDisk(0);
+            c.equal("piste persistée après rétablissement du fichier", r.fdc.hasUnsavedTracks(0), false);
+            c.equal("remontage après nouvelle tentative", r.fdc.loadImage(path.string()), true);
+            uint8_t bytes[512]{};
+            for (int n : {0, 1})
+                c.equal("secteur de la piste retrouvé", r.fdc.readLogicalSector(0, n, bytes) && bytes[100] == 0xCC, true);
+            continue;
+        }
         if (scenario == 5) {
             // [B] WD177X-00, organigramme type II p. 1-10 (sha256 a2b26709) :
             // faute d'ID, RNF au cinquième index. La piste vient d'être écrite en
