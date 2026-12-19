@@ -9,7 +9,7 @@
 //    --table  règle de l'afficheur : 320 lignes de 16 registres (−1 : interdit).
 //             Défaut : la règle du format .SPU.
 //
-//  Sert la construction de la NeoST Megademo (neostmegademo/gallery.py).
+//  Sert la construction de la NeoST Megademo (neostgames/demos/neostmegademo/gallery.py).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================

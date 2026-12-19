@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Vérifier l'afficheur AUTO sur ST (WS1 à WS4) et STE dans NeoST.
 
-Le motif rouge/vert/bleu de neostmegademo/regle.py est étendu aux 16 index,
+Le motif rouge/vert/bleu de neostgames/demos/neostmegademo/regle.py est étendu aux 16 index,
 avec des teintes qui changent par ligne et des pixels entrelacés en bas.
 Un SPU fourni en argument remplace le motif. Les ROM restent des entrées
 locales du test. La disquette, la référence et les captures PPM sont conservées.
