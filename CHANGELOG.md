@@ -250,6 +250,16 @@ Bureau :
 
 Page web :
 
+- **Closure ne reste plus sur un écran noir une fois sur soixante** (19 décembre 2026). Lancée
+  à hh:mm:38, la démo sautait toutes ses parties, sur la page comme au bureau : NeoST posait
+  l'heure de l'ordinateur dans l'horloge du clavier, EmuTOS la lit au démarrage, et le dernier
+  octet reçu, les secondes, restait dans l'ACIA ; à 39 s c'est `$39`, la barre d'espace, que
+  Closure lit sans attendre de touche. L'horloge du clavier part désormais de zéro, arrêtée,
+  comme sur un vrai ST ([C] ROM HD6301V1 $F000-$F009, [D] Hatari `ikbd.c:540-546` @ 36a8acf0) ; un ST
+  sans RTC sous EmuTOS n'affiche donc plus la date du jour, les Mega, TT et Falcon gardent
+  celle de leur puce d'horloge. Échec du banc web en CI (2 passages sur 3) reproduit à la
+  seconde près, puis vert.
+
 - **Les disquettes de l'utilisateur survivent au rechargement** (19 décembre 2026). Une
   image déposée ou chargée dans A: ou B:, avec tout ce que l'Atari y écrit, est gardée dans
   le stockage du navigateur (IndexedDB, base propre aux disquettes) et revient dans son
