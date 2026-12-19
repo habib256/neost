@@ -62,6 +62,7 @@ public:
     void sync();                          // horloge USB 1 ms, indépendante de la vidéo
     bool attach(unsigned port, UsbDevice::Kind kind, const std::string& image = {}, bool readOnly = false);
     const UsbDevice& device(unsigned port) const { return devices_[port]; }
+    UsbDevice& device(unsigned port) { return devices_[port]; }
     void keyEvent(uint8_t usage, bool down);
     void mouseEvent(int dx, int dy, bool left, bool right);
 

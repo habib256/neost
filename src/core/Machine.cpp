@@ -2139,7 +2139,7 @@ void Machine::parallelPortRead(uint8_t reg, uint8_t& v) const {
         v &= uint8_t(~0x20);
 }
 
-void Machine::keyEvent(uint8_t scancode, bool down) {
+void Machine::keyEvent_(uint8_t scancode, bool down) {
     const unsigned scan = scancode & 127;
     bool usb = isp1160.enabled() && (isp1160.device(0).kind() == UsbDevice::Kind::Keyboard ||
                                     isp1160.device(1).kind() == UsbDevice::Kind::Keyboard);
@@ -2162,12 +2162,108 @@ void Machine::keyEvent(uint8_t scancode, bool down) {
     } else ikbd.keyEvent(scancode, down);
 }
 
-void Machine::mouseEvent(int dx, int dy, bool left, bool right) {
+void Machine::mouseEvent_(int dx, int dy, bool left, bool right) {
     if (isp1160.enabled() && (isp1160.device(0).kind() == UsbDevice::Kind::Mouse ||
                              isp1160.device(1).kind() == UsbDevice::Kind::Mouse))
         isp1160.mouseEvent(dx, dy, left, right);
     else ikbd.mouseEvent(dx, dy, left, right);
 }
+
+void Machine::applyHostInput(const HostInput& in) {
+    switch (in.kind) {
+        case HostInput::Kind::Key: keyEvent_(in.a, in.on); break;
+        case HostInput::Kind::Mouse: mouseEvent_(in.dx, in.dy, in.left, in.right); break;
+        case HostInput::Kind::Joysticks:
+            ikbd.setJoystick(in.a, in.b);
+            bus.setStePadInput(in.a, in.b);
+            break;
+        case HostInput::Kind::StePads:
+            bus.stePadsWired = in.on;
+            bus.setStePadInput(in.b, in.a);
+            bus.setStePadButtons(in.btnA, in.btnB);
+            break;
+        case HostInput::Kind::ParallelJoysticks:
+            parJoy_[0] = in.a;
+            parJoy_[1] = in.b;
+            if (in.on != parJoyAttached_) { parJoyAttached_ = in.on; installGpipHook(); }
+            break;
+        case HostInput::Kind::StePadAnalog: bus.setStePadAnalog(in.dx, in.x, in.y); break;
+    }
+}
+
+// Journal d'annulation des disques durs (cf. Machine.hpp, setDiskUndo).
+void Machine::setDiskUndo(bool on) {
+    if (on == diskUndo_) return;
+    diskUndo_ = on;
+    fdc.acsi().setUndo(on);
+    bus.ttScsi.disks().setUndo(on);
+    ide.disks().setUndo(on);
+    for (unsigned port = 0; port < 2; ++port) isp1160.device(port).setUndo(on);
+    gemdos.setHostJournal(on);
+}
+
+Machine::DiskMark Machine::diskUndoMark() {
+    DiskMark mark;
+    if (!diskUndo_) return mark;
+    mark.images = ++diskMarks_;
+    fdc.acsi().undoMark(mark.images);
+    bus.ttScsi.disks().undoMark(mark.images);
+    ide.disks().undoMark(mark.images);
+    for (unsigned port = 0; port < 2; ++port) isp1160.device(port).undoMark(mark.images);
+    mark.gemdos = gemdos.hostJournalMark();
+    return mark;
+}
+
+bool Machine::diskRollback(const DiskMark& mark, DiskKeep* keep, std::string* why) {
+    auto fail = [&](const char* reason) {
+        if (why) *why = reason;
+        return false;
+    };
+    const bool gemdosWrites = gemdos.active() && !gemdos.writeProtected();
+    bool usbStorage = false;
+    for (unsigned port = 0; port < 2; ++port)
+        usbStorage = usbStorage || (isp1160.enabled() && isp1160.device(port).kind() == UsbDevice::Kind::Storage);
+    if (!mark.images && (gemdosWrites || fdc.acsiActive() || bus.ttScsi.disks().anyEnabled()
+                         || ide.disks().anyEnabled() || usbStorage))
+        return fail("the hard disk was not followed at the last pause");
+    if (mark.images) {
+        bool images = fdc.acsi().undoCan(mark.images) && bus.ttScsi.disks().undoCan(mark.images)
+                      && ide.disks().undoCan(mark.images);
+        for (unsigned port = 0; port < 2; ++port) images = images && isp1160.device(port).undoCan(mark.images);
+        if (!images)
+            return fail("a hard disk image was changed, or too much was written to it, since the last pause");
+    }
+    // GEMDOS d'abord : sa reprise peut échouer en route, et se défait alors seule.
+    if (gemdosWrites) {
+        if (!mark.gemdos || !gemdos.hostJournalRollback(mark.gemdos))
+            return fail("files of the GEMDOS drive cannot be taken back to the last pause "
+                        "(too large, a link, or too much written since)");
+        if (keep) keep->gemdos = true;
+    }
+    if (mark.images) {
+        bool ok = fdc.acsi().undoRollback(mark.images, keep ? &keep->acsi : nullptr);
+        ok = bus.ttScsi.disks().undoRollback(mark.images, keep ? &keep->scsi : nullptr) && ok;
+        ok = ide.disks().undoRollback(mark.images, keep ? &keep->ide : nullptr) && ok;
+        for (unsigned port = 0; port < 2; ++port)
+            ok = isp1160.device(port).undoRollback(mark.images, keep ? &keep->usb[port] : nullptr) && ok;
+        if (!ok && keep) {
+            diskRestore(*keep);
+            return fail("a hard disk image could not be read back");
+        }
+    }
+    return true;
+}
+
+void Machine::diskRestore(DiskKeep& keep) {
+    fdc.acsi().undoRestore(keep.acsi);
+    bus.ttScsi.disks().undoRestore(keep.scsi);
+    ide.disks().undoRestore(keep.ide);
+    for (unsigned port = 0; port < 2; ++port) isp1160.device(port).undoRestore(keep.usb[port]);
+    if (keep.gemdos) gemdos.hostJournalSettle(false);
+    keep = DiskKeep{};
+}
+
+void Machine::diskSettle() { gemdos.hostJournalSettle(true); }
 
 bool Machine::saveState(std::vector<uint8_t>& out) {
     out.clear();

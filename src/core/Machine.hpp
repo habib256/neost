@@ -12,6 +12,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
+#include <functional>
 #include <memory>
 #include <string>
 #include <vector>
@@ -727,12 +728,31 @@ public:
         return true;
     }
     bool netUsbeeEnabled() const { return isp1160.enabled(); }
-    void keyEvent(uint8_t scancode, bool down);
+    // Entrées de l'hôte (clavier, souris, manettes) : un relevé, pour le Step Back du débogueur
+    // (core/StepBack), qui les rejoue à la même position. Le crochet regarde seulement : rien
+    // dans l'état sauvegardé, aucun effet sur l'émulation. applyHostInput rejoue une entrée
+    // relevée, sans repasser par le crochet.
+    struct HostInput {
+        enum class Kind : uint8_t { Key, Mouse, Joysticks, StePads, ParallelJoysticks, StePadAnalog };
+        Kind kind = Kind::Key;
+        bool on = false, left = false, right = false;   // touche enfoncée, pads branchés, adaptateur
+        uint8_t a = 0, b = 0;                           // scancode ; joysticks ou pads (A, B)
+        int dx = 0, dy = 0;                             // souris ; StePadAnalog : dx = pad
+        uint32_t btnA = 0, btnB = 0;
+        float x = 0.0f, y = 0.0f;
+    };
+    void setInputTap(std::function<void(const HostInput&)> tap) { inputTap_ = std::move(tap); }
+    void applyHostInput(const HostInput& in);
+    void keyEvent(uint8_t scancode, bool down) {
+        if (inputTap_) { HostInput in; in.kind = HostInput::Kind::Key; in.a = scancode; in.on = down; inputTap_(in); }
+        keyEvent_(scancode, down);
+    }
     // État des deux ports joystick (bits stjoy::, io/StJoyBits.hpp), vu à la fois par
     // l'IKBD et par les ports manette du STE ($FF9200/02, s'ils sont câblés) : chaque
     // frontend posait les deux à la main. L'appelant réévalue l'IPL (cpu.updateIpl)
     // une fois TOUTES ses entrées de la trame posées.
     void setJoysticks(uint8_t joy0, uint8_t joy1) {
+        if (inputTap_) { HostInput in; in.kind = HostInput::Kind::Joysticks; in.a = joy0; in.b = joy1; inputTap_(in); }
         ikbd.setJoystick(joy0, joy1);
         bus.setStePadInput(joy0, joy1);
     }
@@ -741,6 +761,11 @@ public:
     // autres boutons en StePads::JAG_*. Branche les DB15 (bus.stePadsWired) tant que
     // `wired` ; à appeler APRÈS setJoysticks, qui recopierait sinon les DB9 dans les pads.
     void setStePads(bool wired, uint8_t padA, uint8_t padB, uint32_t btnA, uint32_t btnB) {
+        if (inputTap_) {
+            HostInput in;
+            in.kind = HostInput::Kind::StePads; in.on = wired; in.a = padA; in.b = padB; in.btnA = btnA; in.btnB = btnB;
+            inputTap_(in);
+        }
         bus.stePadsWired = wired;
         bus.setStePadInput(padB, padA);
         bus.setStePadButtons(btnA, btnB);
@@ -759,6 +784,11 @@ public:
     //     NeoST (parallelPortRead).
     // ENTRÉE posée par le frontend à chaque trame, hors save-state (pas de format changé).
     void setParallelJoysticks(bool attached, uint8_t joyA, uint8_t joyB) {
+        if (inputTap_) {
+            HostInput in;
+            in.kind = HostInput::Kind::ParallelJoysticks; in.on = attached; in.a = joyA; in.b = joyB;
+            inputTap_(in);
+        }
         parJoy_[0] = joyA;
         parJoy_[1] = joyB;
         if (attached != parJoyAttached_) { parJoyAttached_ = attached; installGpipHook(); }
@@ -768,8 +798,44 @@ public:
     void parallelPortRead(uint8_t reg, uint8_t& v) const;
     bool    parJoyAttached_ = false;
     uint8_t parJoy_[2] = {0, 0};
-    void mouseEvent(int dx, int dy, bool left, bool right);
+    void mouseEvent(int dx, int dy, bool left, bool right) {
+        if (inputTap_) {
+            HostInput in;
+            in.kind = HostInput::Kind::Mouse; in.dx = dx; in.dy = dy; in.left = left; in.right = right;
+            inputTap_(in);
+        }
+        mouseEvent_(dx, dy, left, right);
+    }
+    // Axes analogiques des pads du STE (Bus::setStePadAnalog), par la machine pour le relevé.
+    void setStePadAnalog(int pad, float x, float y) {
+        if (inputTap_) {
+            HostInput in;
+            in.kind = HostInput::Kind::StePadAnalog; in.dx = pad; in.x = x; in.y = y;
+            inputTap_(in);
+        }
+        bus.setStePadAnalog(pad, x, y);
+    }
     uint8_t keyRoute_[128] = {};           // destination du MAKE, pour router aussi son BREAK
+
+    // Journal d'annulation des disques durs, pour le Step Back du débogueur : secteurs écrits
+    // dans les images (ACSI, SCSI du TT et du Falcon, IDE, UltraSatan, clé USB : io/ImageUndo)
+    // et fichiers du dossier GEMDOS (GemdosHd::setHostJournal). Hors état sauvegardé, sans
+    // effet sur l'émulation ; éteint par défaut.
+    struct DiskMark { uint64_t images = 0, gemdos = 0; };
+    struct DiskKeep {                      // de quoi rendre le présent (diskRestore)
+        Acsi::UndoKeep acsi, scsi, ide;
+        ImageUndo::Keep usb[2];
+        bool gemdos = false;               // reprise GEMDOS en suspens (hostJournalSettle)
+    };
+    void setDiskUndo(bool on);
+    bool diskUndo() const { return diskUndo_; }
+    DiskMark diskUndoMark();
+    // Disques remis au point `mark`. `keep` non nul : rejeu de contrôle, le présent sera rendu
+    // par diskRestore ; nul : définitif, à clore par diskSettle une fois l'état du point chargé.
+    // Faux, avec la raison en anglais, et rien de changé, si un disque ne peut pas y revenir.
+    bool diskRollback(const DiskMark& mark, DiskKeep* keep, std::string* why);
+    void diskRestore(DiskKeep& keep);
+    void diskSettle();
 
     // Branche `d` sur le port `p` (None = débranche). Faux si le connecteur ne convient
     // pas. Pas de conflit possible avec le reste : rien ici ne décode d'adresse.
@@ -825,6 +891,11 @@ public:
     bool ultraSatanEnabled() const { return usatanOn_; }
 
 private:
+    std::function<void(const HostInput&)> inputTap_;   // cf. setInputTap
+    void keyEvent_(uint8_t scancode, bool down);
+    void mouseEvent_(int dx, int dy, bool left, bool right);
+    bool diskUndo_ = false;
+    uint64_t diskMarks_ = 0;
     bool usatanOn_ = false;    // UltraSatan attaché (config, hors snapshot — cf. flags d'état)
     // Câble les callbacks de l'ordonnanceur (appelé une fois, au constructeur).
     void installSchedulerCallbacks();

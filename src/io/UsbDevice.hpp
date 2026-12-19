@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 #include "core/StateArchive.hpp"
+#include "io/ImageUndo.hpp"
 
 class UsbDevice {
 public:
@@ -31,8 +32,17 @@ public:
     void mouseEvent(int dx, int dy, bool left, bool right);
     void tick();                          // 1 ms USB, pour SET_IDLE
     void serialize(StateArchive& ar);
+    // Step Back du débogueur (io/ImageUndo.hpp) : blocs de l'image écrits, à défaire. Hors état.
+    void setUndo(bool on) { undo_.setOn(on); }
+    void undoMark(uint64_t id) { undo_.mark(id); }
+    bool undoCan(uint64_t id) const { return !disk_ || readOnly_ || undo_.can(id); }
+    bool undoRollback(uint64_t id, ImageUndo::Keep* keep) {
+        return !disk_ || readOnly_ || undo_.rollback(disk_, id, keep);
+    }
+    void undoRestore(ImageUndo::Keep& keep) { undo_.restore(disk_, keep); }
 
 private:
+    ImageUndo undo_;
     Kind kind_ = Kind::None;
     FILE* disk_ = nullptr;
     std::string image_;

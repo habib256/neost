@@ -404,7 +404,7 @@ static void feedJoysticks(App& A) {
         for (int jid = GLFW_JOYSTICK_1; jid <= GLFW_JOYSTICK_LAST; ++jid) {
             GLFWgamepadstate gs;
             if (glfwJoystickPresent(jid) && glfwGetGamepadState(jid, &gs)) {
-                machine.bus.setStePadAnalog(0, gs.axes[GLFW_GAMEPAD_AXIS_LEFT_X],
+                machine.setStePadAnalog(0, gs.axes[GLFW_GAMEPAD_AXIS_LEFT_X],
                                                  gs.axes[GLFW_GAMEPAD_AXIS_LEFT_Y]);
                 break;
             }
@@ -434,6 +434,8 @@ static void finishInputs(App& A) {
         }
     }
 }
+
+template <class F> static bool keepingHeldInput(Machine& machine, F&& load);   // plus bas
 
 // Trames émulées dues (rattrapage temps réel), ou pas-à-pas du débogueur.
 static void runDueFrames(App& A) {
@@ -480,7 +482,8 @@ static void runDueFrames(App& A) {
     }
     // Step Back : ancrages débogueur ouvert seulement (un état par sortie de pause).
     const bool stepBackOn = A.showDbg && !A.kiosk;
-    if (!stepBackOn && A.stepBack.depth()) A.stepBack.clear();
+    // Débogueur fermé : ni ancrage, ni relevé des entrées, ni journal des disques durs.
+    if (!stepBackOn && (A.stepBack.depth() || machine.diskUndo())) A.stepBack.detach(machine);
     const bool stepOut = std::exchange(A.dbgStepOut, false);
     const bool stepOver = std::exchange(A.dbgStepOver, false);
     if (A.dbgPaused && (stepOver || stepOut)) {
@@ -513,7 +516,9 @@ static void runDueFrames(App& A) {
             uint64_t replayed = 0;
             // Comme après un pas : les écritures PSG et DMA horodatées sont jetées (cf. plus bas).
             const auto settle = [](Machine& m) { m.psg.clearEvents(); m.dmasnd.clearEvents(); };
-            if (A.stepBack.stepBack(machine, &why, &replayed, settle)) {
+            // Touches et boutons que l'hôte tient MAINTENANT rendus au point d'arrivée (le passé
+            // tenait peut-être Ctrl et Alt de Ctrl+Alt+P) : relevés là, comme toute entrée.
+            if (keepingHeldInput(machine, [&] { return A.stepBack.stepBack(machine, &why, &replayed, settle); })) {
                 std::fprintf(stderr, "[debugger] step back to pc=$%06X (%llu instructions replayed, %zu pauses left)\n",
                              machine.cpu.pc(), static_cast<unsigned long long>(replayed), A.stepBack.depth());
             } else {
@@ -588,8 +593,7 @@ static void runDueFrames(App& A) {
             // du tour (qui écrase le port 1) et AVANT l'émulation de la trame.
             for (const auto& [jf, jv] : A.joyAt)
                 if (A.emuFrame >= jf) {
-                    machine.ikbd.setJoystick(0, jv);
-                    machine.bus.setStePadInput(0, jv);
+                    machine.setJoysticks(0, jv);   // IKBD et pads du STE, relevé du Step Back
                 }
             // Souris scriptée — port à l'identique du headless (mêmes tokens,
             // même relâche implicite du clic au token suivant).

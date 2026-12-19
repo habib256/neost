@@ -396,6 +396,7 @@ bool Acsi::writeSectors(int target, uint32_t lba, uint32_t count, const uint8_t*
                                       src + std::size_t(i + 1) * d.blockSize);
         return true;
     }
+    d.undo.touch(d.fp, uint64_t(lba) * d.blockSize, uint64_t(count) * d.blockSize);
     if (fseeko(d.fp, (off_t)lba * d.blockSize, SEEK_SET) != 0) return false;
     const std::size_t n = fwrite(src, d.blockSize, count, d.fp);
     return fflush(d.fp) == 0 && n == count;
@@ -408,6 +409,7 @@ void Acsi::closeTarget(int target) {
     d.overlayWriteBack = true;
     d.writeProtect = false;
     d.overlay.clear();
+    d.undo.clear();
     d.fix.clear();
     d.base = d.mountBase = nullptr;
     d.origin.clear();
@@ -415,6 +417,24 @@ void Acsi::closeTarget(int target) {
     d.path.clear();
     // Le slot UltraSatan répond encore lorsque la carte est absente.
     d.enabled = usatanSlot(target) >= 0;
+}
+
+bool Acsi::undoCan(uint64_t id) const {
+    for (int t = 0; t < MAX_DEVS; ++t)
+        if (devs_[t].fp && !readOnlyImage(t) && !devs_[t].undo.can(id)) return false;
+    return true;
+}
+
+bool Acsi::undoRollback(uint64_t id, UndoKeep* keep) {
+    bool ok = true;
+    for (int t = 0; t < MAX_DEVS; ++t)
+        if (devs_[t].fp && !readOnlyImage(t))
+            ok = devs_[t].undo.rollback(devs_[t].fp, id, keep ? &(*keep)[std::size_t(t)] : nullptr) && ok;
+    return ok;
+}
+
+void Acsi::undoRestore(UndoKeep& keep) {
+    for (int t = 0; t < MAX_DEVS; ++t) devs_[t].undo.restore(devs_[t].fp, keep[std::size_t(t)]);
 }
 
 bool Acsi::unmountTarget(int target) {
@@ -864,6 +884,7 @@ void Acsi::writeToDisk(const uint8_t* src, int len) {
         }
         return;
     }
+    dev.undo.touch(dev.fp, uint64_t(dmaBlockAddr_) * dev.blockSize, uint64_t(len));
     if (fseeko(dev.fp, (off_t)dmaBlockAddr_ * dev.blockSize, SEEK_SET) != 0) {
         status_ = HD_STATUS_ERROR; dev.lastError = HD_REQSENS_WRITEERR;
         return; // ne jamais écrire au curseur résiduel après un seek échoué

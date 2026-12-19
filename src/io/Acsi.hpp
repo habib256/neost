@@ -17,6 +17,7 @@
 // =============================================================================
 #pragma once
 #include <algorithm>
+#include <array>
 #include <cstdint>
 #include <cstdio>
 #include <map>
@@ -25,6 +26,7 @@
 #include <vector>
 
 #include "core/StateArchive.hpp"
+#include "io/ImageUndo.hpp"
 
 class UltraSatan;
 
@@ -111,6 +113,19 @@ public:
     // Les bases de la session survivent à une Machine reconstruite (redémarrage automatique).
     std::vector<BasePtr> bases() const;
     void rememberBases(const std::vector<BasePtr>& bases) { known_ = bases; }
+
+    // --- Journal d'annulation (Step Back du débogueur, cf. io/ImageUndo.hpp) ------
+    // Écriture directe seulement (le calque d'écriture garde déjà ses secteurs en mémoire).
+    // Hors état sauvegardé ; éteint par défaut, sans effet sur l'émulation.
+    void setUndo(bool on) { for (Dev& d : devs_) d.undo.setOn(on); }
+    void undoMark(uint64_t id) { for (Dev& d : devs_) d.undo.mark(id); }
+    // Chaque image inscriptible connaît `id` et tout ce qui le suit est réversible.
+    bool undoCan(uint64_t id) const;
+    using UndoKeep = std::array<ImageUndo::Keep, MAX_DEVS>;
+    // Images inscriptibles remises au point `id` (cf. ImageUndo::rollback) ; `keep` : de quoi
+    // rendre le présent (undoRestore). À précéder de undoCan.
+    bool undoRollback(uint64_t id, UndoKeep* keep);
+    void undoRestore(UndoKeep& keep);
 
     // --- UltraSatan (extension NeoST, cf. io/UltraSatan.hpp) -----------------
     // Attache l'interface SD UltraSatan : ses DEUX slots occupent les cibles
@@ -252,6 +267,7 @@ private:
         bool     overlayWriteBack = true;
         bool     writeProtect = false;
         std::map<uint32_t, std::vector<uint8_t>> overlay;   // LBA → secteur (calque)
+        ImageUndo undo;                 // Step Back : contenu d'avant des secteurs écrits
         BasePtr  base;                  // en service : celle du montage, ou d'un état repris
         BasePtr  mountBase;             // ce qui distingue le fichier monté de l'original
         std::vector<uint8_t> origin;    // secteurs de l'original, aux LBA de mountBase
