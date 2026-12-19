@@ -1,26 +1,34 @@
 # Community 718
 
-> 4 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **retro_device_power** (4 connections) — `src/libretro/libretro.h`
-- **percent** (1 connections) — `src/libretro/libretro.h`
-- **seconds** (1 connections) — `src/libretro/libretro.h`
-- **state** (1 connections) — `src/libretro/libretro.h`
+- **Rig** (11 connections) — `tests/selftest_scc.cpp`
+- **.wr()** (3 connections) — `tests/selftest_scc.cpp`
+- **.rr()** (3 connections) — `tests/selftest_scc.cpp`
+- **.command()** (2 connections) — `tests/selftest_scc.cpp`
+- **.arm()** (2 connections) — `tests/selftest_scc.cpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **events** (1 connections) — `tests/selftest_scc.cpp`
+- **scc** (1 connections) — `tests/selftest_scc.cpp`
+- **sched** (1 connections) — `tests/selftest_scc.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 664](Community_664.md) (4 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/selftest_scc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (75%)
+- INFERRED: 4 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

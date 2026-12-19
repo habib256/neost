@@ -1,63 +1,60 @@
 # Community 299
 
-> 117 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **PaintModel.cpp** (33 connections) — `src/core/PaintModel.cpp`
-- **Stroke** (27 connections) — `src/core/PaintModel.hpp`
-- **History** (26 connections) — `src/core/PaintModel.hpp`
-- **paint_model_logic.cpp** (20 connections) — `tests/paint_model_logic.cpp`
-- **Canvas** (19 connections) — `src/core/PaintModel.hpp`
-- **makeSurface()** (14 connections) — `src/core/PaintModel.cpp`
-- **testPaintModel()** (13 connections) — `tests/paint_model_logic.cpp`
-- **check()** (12 connections) — `tests/paint_model_logic.cpp`
-- **testUndo()** (12 connections) — `tests/paint_model_logic.cpp`
-- **Surface** (11 connections) — `src/core/PaintModel.hpp`
-- **PixelBlock** (10 connections) — `src/core/PaintModel.hpp`
-- **.setPixel()** (10 connections) — `src/core/PaintModel.hpp`
-- **.revert()** (10 connections) — `src/core/PaintModel.hpp`
-- **testBus()** (10 connections) — `tests/paint_model_logic.cpp`
-- **testCopyPaste()** (10 connections) — `tests/paint_model_logic.cpp`
-- **testHistoryBound()** (10 connections) — `tests/paint_model_logic.cpp`
-- **ArrayMemory** (9 connections) — `tests/paint_model_logic.cpp`
-- **.paste()** (9 connections) — `src/core/PaintModel.hpp`
-- **.redo()** (9 connections) — `src/core/PaintModel.hpp`
-- **.undo()** (9 connections) — `src/core/PaintModel.hpp`
-- **testTtFalconFormats()** (9 connections) — `tests/paint_model_logic.cpp`
-- **Memory** (8 connections) — `src/core/PaintModel.hpp`
-- **.push()** (8 connections) — `src/core/PaintModel.hpp`
-- **Result** (7 connections) — `src/core/PaintModel.hpp`
-- **.ellipse()** (7 connections) — `src/core/PaintModel.hpp`
-- *... and 92 more nodes in this community*
+- **retro_run()** (34 connections) — `src/libretro/neost_libretro.cpp`
+- **.inserted()** (10 connections) — `src/io/Fdc.hpp`
+- **Face à hatariB (2026-12-03)** (10 connections) — `docs/LIBRETRO.md`
+- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **.motorOn()** (7 connections) — `src/io/Fdc.hpp`
+- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
+- **.finishFrame()** (5 connections) — `src/core/Shifter.hpp`
+- **cheatBanks()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **ttNvramToMachine()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **updateDriveLeds()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **2026-11-25 — Libretro : le cœur `neost_libretro`** (5 connections) — `CHANGELOG.md`
+- **applyCheats()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **Synchronisation CPU dans Vector Rally et Obsession** (4 connections) — `docs/LIBRETRO.md`
+- **Fin de trame du Shifter dans Vector Rally** (3 connections) — `docs/LIBRETRO.md`
+- **filterAudio()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **presentMidi()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **2026-11-18 — Haute résolution sur moniteur couleur : trame noire** (2 connections) — `CHANGELOG.md`
+- **Coût du chemin courant de synchronisation** (2 connections) — `docs/LIBRETRO.md`
+- **Jeu actif sur STE** (1 connections) — `docs/LIBRETRO.md`
+- **Mesure avec réglages rapprochés (2026-12-07)** (1 connections) — `docs/LIBRETRO.md`
+- **Nouveau relevé au bureau GEM** (1 connections) — `docs/LIBRETRO.md`
 
 ## Relationships
 
-- [Community 334](Community_334.md) (21 shared connections)
-- [Community 182](Community_182.md) (14 shared connections)
-- [Community 79](Community_79.md) (4 shared connections)
-- [Community 303](Community_303.md) (3 shared connections)
-- [Community 800](Community_800.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 538](Community_538.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 846](Community_846.md) (13 shared connections)
+- [Community 207](Community_207.md) (9 shared connections)
+- [Community 284](Community_284.md) (8 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 314](Community_314.md) (3 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 823](Community_823.md) (3 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 851](Community_851.md) (2 shared connections)
+- [Community 413](Community_413.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/DebugLaunch.cpp`
-- `src/core/PaintModel.cpp`
-- `src/core/PaintModel.hpp`
-- `src/gui/PaintEditor.cpp`
-- `tests/paint_model_logic.cpp`
+- `CHANGELOG.md`
+- `docs/LIBRETRO.md`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/io/Fdc.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 235 (74%)
-- INFERRED: 82 (26%)
+- EXTRACTED: 53 (53%)
+- INFERRED: 47 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,50 +1,41 @@
 # Community 230
 
-> 24 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
-- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
-- **Blitter** (2 connections)
-- **Bus** (2 connections)
-- **Cpu68k** (2 connections)
-- **Scheduler** (2 connections)
-- **Mfp** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **RomProbe.cpp** (13 connections) — `src/util/RomProbe.cpp`
+- **classifyPositional()** (6 connections) — `src/util/RomProbe.cpp`
+- **Positional** (5 connections) — `src/util/RomProbe.hpp`
+- **looksLikeTosHeader()** (5 connections) — `src/util/RomProbe.cpp`
+- **looksLikeTosRom()** (5 connections) — `src/util/RomProbe.cpp`
+- **isFloppyImageName()** (4 connections) — `src/util/RomProbe.cpp`
+- **tosRomSize()** (4 connections) — `src/util/RomProbe.cpp`
+- **string** (4 connections)
+- **isFloppyImageExtension()** (3 connections) — `src/util/RomProbe.cpp`
+- **tosHeader()** (2 connections) — `src/util/RomProbe.cpp`
+- **uintmax_t** (2 connections)
+- **string_view** (1 connections)
+- **Floppy** (1 connections) — `src/util/RomProbe.hpp`
+- **Invalid** (1 connections) — `src/util/RomProbe.hpp`
+- **Rom** (1 connections) — `src/util/RomProbe.hpp`
 
 ## Relationships
 
-- [Community 419](Community_419.md) (3 shared connections)
-- [Community 800](Community_800.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 663](Community_663.md) (2 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_rmw_logic.cpp`
+- `src/util/RomProbe.cpp`
+- `src/util/RomProbe.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 31 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

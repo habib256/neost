@@ -1,44 +1,43 @@
 # Community 397
 
-> 17 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Dsp56001::Core::write_memory()** (13 connections) — `src/io/Dsp56001.cpp`
-- **Dsp56001::Core::read_memory()** (9 connections) — `src/io/Dsp56001.cpp`
-- **Dsp56001::Core::sciIrq()** (4 connections) — `src/io/Dsp56001Sci.cpp`
-- **.dsp_set_interrupt_mask()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **.ssiClearSeqAccess()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_hostport_dspread()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_hostport_dspwrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_setPortCDataRegister()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_readRX()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_writeTSR()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_writeTX()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_setInterruptIPL()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.sciPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.sciRead()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.sciWrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.ssiPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.ssiReadSr()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **coldBoot()** (6 connections) — `src/web/main_web.cpp`
+- **configureMegaCpu()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
+- **keepingHeldInput()** (5 connections) — `src/web/main_web.cpp`
+- **warmBoot()** (4 connections) — `src/web/main_web.cpp`
+- **wsBootBegin()** (4 connections) — `src/web/main_web.cpp`
+- **.normalizeAutoStartProgram()** (3 connections) — `src/io/GemdosHd.hpp`
+- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 31](Community_31.md) (17 shared connections)
-- [Community 77](Community_77.md) (5 shared connections)
-- [Community 119](Community_119.md) (1 shared connections)
-- [Community 386](Community_386.md) (1 shared connections)
+- [Community 68](Community_68.md) (12 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
+- [Community 579](Community_579.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.cpp`
-- `src/io/Dsp56001Core.hpp`
-- `src/io/Dsp56001Sci.cpp`
+- `CHANGELOG.md`
+- `src/io/GemdosHd.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

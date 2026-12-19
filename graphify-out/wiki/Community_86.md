@@ -1,43 +1,53 @@
 # Community 86
 
-> 15 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **Parser** (13 connections) — `src/audio/MidiMessageParser.hpp`
-- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
-- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
-- **dataBytesFor()** (3 connections) — `src/audio/MidiMessageParser.hpp`
-- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **kMaxSysex** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **needed_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **status_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **sysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **sysexTooLong_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **Registers** (19 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Restart** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::disassembleSR()** (2 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
+- **caar** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **cacr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **dfc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **ipl** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **isp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **msp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **pc0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **prev_pc0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **sfc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **sr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **usp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **vbr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **entrySsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **entryUsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **fault** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **framePC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **frameSp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **frameSr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **pre** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 76](Community_76.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 220](Community_220.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 560](Community_560.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 2](Community_2.md) (4 shared connections)
+- [Community 8](Community_8.md) (3 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 694](Community_694.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.cpp`
-- `src/audio/MidiMessageParser.hpp`
+- `extern/moira/Moira/MoiraDasm_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (76%)
-- INFERRED: 6 (24%)
+- EXTRACTED: 47 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

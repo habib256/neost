@@ -1,41 +1,35 @@
 # Community 423
 
-> 16 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
-- **.event()** (7 connections) — `tests/tt_sdlc_logic.cpp`
-- **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.drain()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.rr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
-- **.wr()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **.tx()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **.pop()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **vector** (3 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **scc** (1 connections) — `tests/tt_sdlc_logic.cpp`
-- **sched** (1 connections) — `tests/tt_sdlc_logic.cpp`
-- **wire** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **setMouseCaptured()** (7 connections) — `src/web/main_web.cpp`
+- **wsUserInput()** (7 connections) — `src/web/main_web.cpp`
+- **onKey()** (5 connections) — `src/web/main_web.cpp`
+- **onMouseButton()** (4 connections) — `src/web/main_web.cpp`
+- **onPointerLockChange()** (4 connections) — `src/web/main_web.cpp`
+- **neost_key_event()** (3 connections) — `src/web/main_web.cpp`
+- **neost_set_mouse_capture()** (3 connections) — `src/web/main_web.cpp`
+- **GLFWwindow** (3 connections)
+- **EM_BOOL** (1 connections)
+- **EmscriptenPointerlockChangeEvent** (1 connections)
 
 ## Relationships
 
-- [Community 85](Community_85.md) (6 shared connections)
-- [Community 419](Community_419.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 68](Community_68.md) (10 shared connections)
+- [Community 413](Community_413.md) (2 shared connections)
+- [Community 549](Community_549.md) (1 shared connections)
+- [Community 579](Community_579.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/tt_sdlc_logic.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (80%)
-- INFERRED: 7 (20%)
+- EXTRACTED: 25 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,24 +4,25 @@
 
 ## Key Concepts
 
-- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
-- **time_point** (2 connections)
-- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **Options** (6 connections) — `src/net/NatBackend.hpp`
+- **string** (3 connections)
+- **allowDomains** (1 connections) — `src/net/NatBackend.hpp`
+- **allowHostLoopback** (1 connections) — `src/net/NatBackend.hpp`
+- **forwards** (1 connections) — `src/net/NatBackend.hpp`
+- **restricted** (1 connections) — `src/net/NatBackend.hpp`
 
 ## Relationships
 
-- [Community 44](Community_44.md) (2 shared connections)
+- [Community 69](Community_69.md) (2 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.hpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

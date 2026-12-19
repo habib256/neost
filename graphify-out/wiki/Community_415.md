@@ -1,36 +1,39 @@
 # Community 415
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **MidiTimecode.hpp** (17 connections) — `src/audio/MidiTimecode.hpp`
-- **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
-- **fullFrame()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **quarterFrameData()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **rateCode()** (3 connections) — `src/audio/MidiTimecode.hpp`
-- **.operator==()** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **f** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **h** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **m** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **s** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **stx_deleted_track_logic.cpp** (17 connections) — `tests/stx_deleted_track_logic.cpp`
+- **testStxDeletedTrack()** (7 connections) — `tests/stx_deleted_track_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **main()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_deleted_track_logic.cpp`
 
 ## Relationships
 
-- [Community 105](Community_105.md) (7 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 800](Community_800.md) (2 shared connections)
-- [Community 157](Community_157.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 800](Community_800.md) (5 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 264](Community_264.md) (2 shared connections)
+- [Community 663](Community_663.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiTimecode.hpp`
+- `tests/stx_deleted_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 29 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

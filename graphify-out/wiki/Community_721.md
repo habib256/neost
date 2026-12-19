@@ -1,26 +1,33 @@
 # Community 721
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **retro_vr_eye** (4 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_EYE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_EYE_LEFT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_EYE_RIGHT** (1 connections) — `src/libretro/libretro.h`
+- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
+- **.atcLines()** (5 connections) — `src/core/Cpu68k.hpp`
+- **busError** (1 connections) — `src/core/Cpu68k.hpp`
+- **ci** (1 connections) — `src/core/Cpu68k.hpp`
+- **fc** (1 connections) — `src/core/Cpu68k.hpp`
+- **logical** (1 connections) — `src/core/Cpu68k.hpp`
+- **modified** (1 connections) — `src/core/Cpu68k.hpp`
+- **physical** (1 connections) — `src/core/Cpu68k.hpp`
+- **wp** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

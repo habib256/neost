@@ -1,60 +1,43 @@
 # Community 575
 
-> 32 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **DriveSound** (30 connections) — `src/audio/DriveSound.hpp`
-- **FdcSound** (13 connections) — `src/io/Fdc.hpp`
-- **.init()** (7 connections) — `src/audio/DriveSound.hpp`
-- **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.setEnabled()** (4 connections) — `src/audio/DriveSound.hpp`
-- **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.~DriveSound()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.setGain()** (2 connections) — `src/audio/DriveSound.hpp`
-- **.setMotor()** (2 connections) — `src/audio/DriveSound.hpp`
-- **.setSpeed()** (2 connections) — `src/audio/DriveSound.hpp`
-- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
-- **.DriveSound()** (1 connections) — `src/audio/DriveSound.hpp`
-- **.operator=()** (1 connections) — `src/audio/DriveSound.hpp`
-- **string** (1 connections)
-- **array** (1 connections)
-- **atomic** (1 connections)
-- **device_** (1 connections) — `src/audio/DriveSound.hpp`
-- **enabled_** (1 connections) — `src/audio/DriveSound.hpp`
-- **events_** (1 connections) — `src/audio/DriveSound.hpp`
-- **gain_** (1 connections) — `src/audio/DriveSound.hpp`
-- **kEventCapacity** (1 connections) — `src/audio/DriveSound.hpp`
-- **mixer_** (1 connections) — `src/audio/DriveSound.hpp`
-- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
-- **read_** (1 connections) — `src/audio/DriveSound.hpp`
-- *... and 7 more nodes in this community*
+- **FloppyCatalog.cpp** (13 connections) — `src/io/FloppyCatalog.cpp`
+- **pickAutoStartProgram()** (7 connections) — `src/io/FloppyCatalog.cpp`
+- **readFloppyCatalog()** (6 connections) — `src/io/FloppyCatalog.cpp`
+- **upper()** (6 connections) — `src/io/FloppyCatalog.cpp`
+- **string** (5 connections)
+- **etherNecDriverOnFloppy()** (4 connections) — `src/io/FloppyCatalog.cpp`
+- **isProgram()** (4 connections) — `src/io/FloppyCatalog.cpp`
+- **isUtility()** (4 connections) — `src/io/FloppyCatalog.cpp`
+- **parseEntry()** (3 connections) — `src/io/FloppyCatalog.cpp`
+- **Modem Hayes sur RS-232 (`--modem`, GUI Network)** (3 connections) — `docs/EXTENSIONS.md`
+- **le16()** (2 connections) — `src/io/FloppyCatalog.cpp`
+- **SectorReader** (2 connections) — `src/io/FloppyCatalog.hpp`
+- **bitset** (1 connections)
 
 ## Relationships
 
-- [Community 541](Community_541.md) (10 shared connections)
-- [Community 189](Community_189.md) (4 shared connections)
-- [Community 19](Community_19.md) (3 shared connections)
+- [Community 491](Community_491.md) (4 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 800](Community_800.md) (2 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.cpp`
-- `src/audio/DriveSound.hpp`
-- `src/io/Fdc.hpp`
+- `docs/EXTENSIONS.md`
+- `src/io/FloppyCatalog.cpp`
+- `src/io/FloppyCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (74%)
-- INFERRED: 16 (26%)
+- EXTRACTED: 33 (92%)
+- INFERRED: 3 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

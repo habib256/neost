@@ -4,32 +4,35 @@
 
 ## Key Concepts
 
-- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
-- **.clear()** (6 connections) — `src/io/ImageUndo.hpp`
-- **.attach()** (5 connections) — `src/io/UsbDevice.hpp`
-- **.setOn()** (4 connections) — `src/io/ImageUndo.hpp`
-- **.setUndo()** (2 connections) — `src/io/UsbDevice.hpp`
-- **string** (2 connections)
-- **Kind** (2 connections)
+- **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
+- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
+- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
+- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
+- **string** (3 connections)
+- **Anneau MIDI réseau — MIDIMaze en ligne (`--midi-net H:P[:L]`)** (3 connections) — `docs/EXTENSIONS.md`
+- **be32()** (2 connections) — `src/net/MidiRing.cpp`
 
 ## Relationships
 
-- [Community 22](Community_22.md) (3 shared connections)
-- [Community 147](Community_147.md) (3 shared connections)
-- [Community 288](Community_288.md) (2 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 196](Community_196.md) (4 shared connections)
+- [Community 725](Community_725.md) (3 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/ImageUndo.hpp`
-- `src/io/UsbDevice.hpp`
+- `docs/EXTENSIONS.md`
+- `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
+- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (80%)
-- INFERRED: 4 (20%)
+- EXTRACTED: 17 (81%)
+- INFERRED: 4 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

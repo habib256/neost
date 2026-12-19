@@ -4,35 +4,34 @@
 
 ## Key Concepts
 
-- **Image** (10 connections) — `src/util/WorkstationStarter.hpp`
-- **Index** (9 connections) — `src/util/WorkstationStarter.hpp`
-- **string** (2 connections)
+- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.cr()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.count()** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **pair** (1 connections)
 - **vector** (1 connections)
-- **crc32** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **fvdiSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **mintSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **offset** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **resolution** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **size** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **theme** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **archive** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **archiveSize** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **images** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **got** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **k** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **m** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **s** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 605](Community_605.md) (4 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/WorkstationStarter.hpp`
+- `tests/ikbd_sci_framing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

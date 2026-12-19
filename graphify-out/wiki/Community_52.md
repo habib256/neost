@@ -1,62 +1,60 @@
 # Community 52
 
-> 53 nodes
+> 42 nodes
 
 ## Key Concepts
 
-- **string** (54 connections)
-- **unpackArchive()** (22 connections) — `src/libretro/neost_libretro.cpp`
-- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **extOf()** (16 connections) — `src/libretro/neost_libretro.cpp`
-- **floppyFile()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- **privateFolder()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- **readM3u()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **vector** (13 connections)
-- **lower()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **privateCopy()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **path** (12 connections)
-- **mountPlayerFolder()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **neostSaveDir()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
-- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **selectCartridge()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **siblingDisks()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **hashImageBytes()** (9 connections) — `src/util/ImageKey.hpp`
-- **contentHasHardDisk()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **insideSaveDir()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **isFloppyExt()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **makeStage()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **provisionSaveFloppy()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **readFile()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **carryGameFiles()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 28 more nodes in this community*
+- **run()** (40 connections) — `src/headless/Server.cpp`
+- **Debugger** (18 connections) — `src/headless/Server.cpp`
+- **.describe()** (11 connections) — `src/headless/Server.cpp`
+- **string** (11 connections)
+- **Machine** (9 connections)
+- **Slot** (8 connections) — `src/headless/Server.cpp`
+- **frameOrStop()** (7 connections) — `src/headless/Server.cpp`
+- **.watchRangeHit()** (6 connections) — `src/core/Cpu68k.hpp`
+- **applyJoy()** (6 connections) — `src/headless/Server.cpp`
+- **StopInfo** (5 connections) — `src/headless/Server.cpp`
+- **.resolve()** (5 connections) — `src/headless/Server.cpp`
+- **arity()** (5 connections) — `src/headless/Server.cpp`
+- **runningTextBase()** (5 connections) — `src/headless/Server.cpp`
+- **.digits()** (4 connections) — `src/headless/Server.cpp`
+- **.symToken()** (4 connections) — `src/headless/Server.cpp`
+- **hexN()** (4 connections) — `src/headless/Server.cpp`
+- **resumeCpu()** (4 connections) — `src/headless/Server.cpp`
+- **words()** (4 connections) — `src/headless/Server.cpp`
+- **vector** (4 connections)
+- **parseLong()** (3 connections) — `src/headless/Server.cpp`
+- **prgTextSize()** (3 connections) — `src/headless/Server.cpp`
+- **reply()** (3 connections) — `src/headless/Server.cpp`
+- **splitFirst()** (3 connections) — `src/headless/Server.cpp`
+- **data** (2 connections) — `src/headless/Server.cpp`
+- **.indexOf()** (1 connections) — `src/headless/Server.cpp`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 49](Community_49.md) (59 shared connections)
-- [Community 207](Community_207.md) (55 shared connections)
-- [Community 477](Community_477.md) (9 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 235](Community_235.md) (4 shared connections)
-- [Community 239](Community_239.md) (3 shared connections)
-- [Community 284](Community_284.md) (3 shared connections)
-- [Community 99](Community_99.md) (3 shared connections)
-- [Community 823](Community_823.md) (2 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 405](Community_405.md) (15 shared connections)
+- [Community 98](Community_98.md) (12 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
+- [Community 505](Community_505.md) (4 shared connections)
+- [Community 120](Community_120.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 172](Community_172.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 315](Community_315.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/GemdosHd.hpp`
-- `src/libretro/neost_libretro.cpp`
-- `src/util/ImageKey.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/headless/Server.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 256 (91%)
-- INFERRED: 24 (9%)
+- EXTRACTED: 84 (66%)
+- INFERRED: 43 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

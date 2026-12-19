@@ -1,33 +1,33 @@
 # Community 700
 
-> 8 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **FalconAudio** (15 connections) — `src/core/AudioMix.hpp`
-- **function** (1 connections)
-- **audioIn** (1 connections) — `src/core/AudioMix.hpp`
-- **crossbar** (1 connections) — `src/core/AudioMix.hpp`
-- **lineIn** (1 connections) — `src/core/AudioMix.hpp`
-- **output** (1 connections) — `src/core/AudioMix.hpp`
-- **t0** (1 connections) — `src/core/AudioMix.hpp`
-- **t1** (1 connections) — `src/core/AudioMix.hpp`
+- **Why** (7 connections) — `src/core/BeamInspect.hpp`
+- **RunStop** (6 connections) — `src/core/BeamInspect.hpp`
+- **runStopName()** (2 connections) — `src/core/BeamInspect.cpp`
+- **string** (1 connections)
+- **reason** (1 connections) — `src/core/BeamInspect.hpp`
+- **Breakpoint** (1 connections) — `src/core/BeamInspect.hpp`
+- **DspBreakpoint** (1 connections) — `src/core/BeamInspect.hpp`
+- **None** (1 connections) — `src/core/BeamInspect.hpp`
+- **Parked** (1 connections) — `src/core/BeamInspect.hpp`
+- **Reached** (1 connections) — `src/core/BeamInspect.hpp`
 
 ## Relationships
 
-- [Community 800](Community_800.md) (3 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
+- [Community 485](Community_485.md) (2 shared connections)
+- [Community 800](Community_800.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/AudioMix.hpp`
+- `src/core/BeamInspect.cpp`
+- `src/core/BeamInspect.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

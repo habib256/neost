@@ -1,6 +1,6 @@
 # Community 19
 
-> 111 nodes
+> 96 nodes
 
 ## Key Concepts
 
@@ -8,50 +8,48 @@
 - **cstdlib** (84 connections)
 - **Log.hpp** (65 connections) — `src/util/Log.hpp`
 - **Shifter.cpp** (63 connections) — `src/core/Shifter.cpp`
-- **VideoGlue.cpp** (38 connections) — `src/core/VideoGlue.cpp`
+- **Blitter.cpp** (32 connections) — `src/core/Blitter.cpp`
 - **YM2149.cpp** (32 connections) — `src/core/YM2149.cpp`
-- **Cpu68k.hpp** (30 connections) — `src/core/Cpu68k.hpp`
 - **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **Cpu68k.hpp** (27 connections) — `src/core/Cpu68k.hpp`
 - **Env.hpp** (27 connections) — `src/util/Env.hpp`
 - **Isp1160.cpp** (25 connections) — `src/io/Isp1160.cpp`
 - **VideoCounter.cpp** (25 connections) — `src/core/VideoCounter.cpp`
 - **Unknowns.hpp** (25 connections) — `src/util/Unknowns.hpp`
 - **Shifter.hpp** (24 connections) — `src/core/Shifter.hpp`
-- **MidiAcia.cpp** (22 connections) — `src/io/MidiAcia.cpp`
-- **BeamInspector.cpp** (22 connections) — `src/gui/BeamInspector.cpp`
-- **VideoGlue.hpp** (20 connections) — `src/core/VideoGlue.hpp`
+- **UltraSatan.cpp** (22 connections) — `src/io/UltraSatan.cpp`
+- **png_logic.cpp** (18 connections) — `tests/png_logic.cpp`
 - **fuzz_devices.cpp** (15 connections) — `tests/fuzz_devices.cpp`
 - **random** (15 connections)
-- **spectrum512_logic.cpp** (13 connections) — `tests/spectrum512_logic.cpp`
+- **blitter_bare_bench.cpp** (12 connections) — `tools/blitter_bare_bench.cpp`
+- **MidiAlsa.hpp** (12 connections) — `src/audio/MidiAlsa.hpp`
+- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
 - **ShifterMixed.cpp** (12 connections) — `src/core/ShifterMixed.cpp`
 - **ShifterInternal.hpp** (11 connections) — `src/core/ShifterInternal.hpp`
-- **Dsp56001.hpp** (11 connections) — `src/io/Dsp56001.hpp`
-- **Spectrum512.hpp** (11 connections) — `src/util/Spectrum512.hpp`
-- **spectrum512.cpp** (10 connections) — `tools/spectrum512.cpp`
-- *... and 86 more nodes in this community*
+- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
+- **crossbar_diff.cpp** (10 connections) — `tools/crossbar_diff/crossbar_diff.cpp`
+- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **shifter_state_geometry_logic.cpp** (9 connections) — `tests/shifter_state_geometry_logic.cpp`
+- *... and 71 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (84 shared connections)
-- [Community 800](Community_800.md) (75 shared connections)
-- [Community 757](Community_757.md) (58 shared connections)
-- [Community 5](Community_5.md) (44 shared connections)
-- [Community 46](Community_46.md) (23 shared connections)
+- [Community 405](Community_405.md) (67 shared connections)
+- [Community 757](Community_757.md) (56 shared connections)
+- [Community 800](Community_800.md) (49 shared connections)
+- [Community 248](Community_248.md) (31 shared connections)
+- [Community 5](Community_5.md) (28 shared connections)
+- [Community 71](Community_71.md) (22 shared connections)
+- [Community 663](Community_663.md) (21 shared connections)
+- [Community 36](Community_36.md) (18 shared connections)
 - [Community 45](Community_45.md) (18 shared connections)
-- [Community 36](Community_36.md) (17 shared connections)
-- [Community 562](Community_562.md) (16 shared connections)
 - [Community 241](Community_241.md) (15 shared connections)
-- [Community 25](Community_25.md) (13 shared connections)
-- [Community 77](Community_77.md) (9 shared connections)
-- [Community 719](Community_719.md) (9 shared connections)
+- [Community 29](Community_29.md) (10 shared connections)
+- [Community 128](Community_128.md) (7 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Framing.cpp`
-- `src/core/Framing.hpp`
+- `src/audio/MidiAlsa.hpp`
+- `src/core/Blitter.cpp`
 - `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
 - `src/core/ShifterInternal.hpp`
@@ -59,20 +57,22 @@
 - `src/core/ShifterPixels.hpp`
 - `src/core/Tracer.cpp`
 - `src/core/VideoCounter.cpp`
-- `src/core/VideoGlue.cpp`
-- `src/core/VideoGlue.hpp`
 - `src/core/YM2149.cpp`
-- `src/core/YM2149.hpp`
-- `src/gui/BeamInspector.cpp`
-- `src/gui/BeamInspector.hpp`
-- `src/gui/StScreenView.hpp`
-- `src/io/Dsp56001.hpp`
-- `src/io/Dsp56001Core.hpp`
+- `src/io/Isp1160.cpp`
+- `src/io/UltraSatan.cpp`
+- `src/libretro/EnvGate.cpp`
+- `src/util/Env.cpp`
+- `src/util/Env.hpp`
+- `src/util/Log.hpp`
+- `src/util/Unknowns.hpp`
+- `tests/fuzz_devices.cpp`
+- `tests/machine_timer_b_aer_logic.cpp`
+- `tests/natfeats_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 878 (99%)
-- INFERRED: 5 (1%)
+- EXTRACTED: 757 (100%)
+- INFERRED: 3 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

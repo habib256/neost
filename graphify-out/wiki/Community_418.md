@@ -1,42 +1,62 @@
 # Community 418
 
-> 17 nodes
+> 114 nodes
 
 ## Key Concepts
 
-- **Steem SSE 4.2.1 (SVN r1514) contre NeoST et Hatari : MFP, interruptions, 68000, blitter** (16 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **.iack()** (3 connections) — `src/io/Mfp.hpp`
-- **3. Vecteur MFP choisi trop tôt dans l'IACK** (2 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **10. Interruption parasite (vecteur `$60`)** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **11. Quartz du MFP différent sur STE** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **12. Départ et arrêt des timers, délai vers l'IRQ** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **13. HBL et VBL : date d'effacement de la requête** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **14. Retard de TAI par le 74LS164** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **1. YM2149 : `MOVEM` vers `$FF8800`, attentes manquantes dans NeoST** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **2. Timer B en comptage d'événements : TBI échantillonnée par le quartz du MFP** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **4. Lecture de TxDR : le sens de l'écart est établi** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **5. Prescaler changé timer en marche** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **6. Accès du blitter : attentes de DTACK et bus error** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **7. Tranche du blitter sous EXG : Steem rend la valeur réglable** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **8. STOP qui efface S : PC empilé** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **9. Bus error : 4 cycles de plus dans Steem** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **Écarté : déjà tranché, ou sans apport** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **PaintModel.cpp** (33 connections) — `src/core/PaintModel.cpp`
+- **Stroke** (27 connections) — `src/core/PaintModel.hpp`
+- **History** (26 connections) — `src/core/PaintModel.hpp`
+- **paint_model_logic.cpp** (20 connections) — `tests/paint_model_logic.cpp`
+- **Canvas** (19 connections) — `src/core/PaintModel.hpp`
+- **makeSurface()** (14 connections) — `src/core/PaintModel.cpp`
+- **testPaintModel()** (13 connections) — `tests/paint_model_logic.cpp`
+- **check()** (12 connections) — `tests/paint_model_logic.cpp`
+- **testUndo()** (12 connections) — `tests/paint_model_logic.cpp`
+- **Surface** (11 connections) — `src/core/PaintModel.hpp`
+- **PixelBlock** (10 connections) — `src/core/PaintModel.hpp`
+- **.setPixel()** (10 connections) — `src/core/PaintModel.hpp`
+- **.revert()** (10 connections) — `src/core/PaintModel.hpp`
+- **testBus()** (10 connections) — `tests/paint_model_logic.cpp`
+- **testCopyPaste()** (10 connections) — `tests/paint_model_logic.cpp`
+- **testHistoryBound()** (10 connections) — `tests/paint_model_logic.cpp`
+- **ArrayMemory** (9 connections) — `tests/paint_model_logic.cpp`
+- **.paste()** (9 connections) — `src/core/PaintModel.hpp`
+- **.redo()** (9 connections) — `src/core/PaintModel.hpp`
+- **.undo()** (9 connections) — `src/core/PaintModel.hpp`
+- **testTtFalconFormats()** (9 connections) — `tests/paint_model_logic.cpp`
+- **.push()** (8 connections) — `src/core/PaintModel.hpp`
+- **Result** (7 connections) — `src/core/PaintModel.hpp`
+- **.ellipse()** (7 connections) — `src/core/PaintModel.hpp`
+- **.fill()** (7 connections) — `src/core/PaintModel.hpp`
+- *... and 89 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
-- [Community 283](Community_283.md) (1 shared connections)
+- [Community 334](Community_334.md) (22 shared connections)
+- [Community 182](Community_182.md) (13 shared connections)
+- [Community 79](Community_79.md) (6 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 800](Community_800.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- `src/io/Mfp.hpp`
+- `src/core/DebugLaunch.cpp`
+- `src/core/PaintModel.cpp`
+- `src/core/PaintModel.hpp`
+- `tests/paint_model_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 229 (73%)
+- INFERRED: 83 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

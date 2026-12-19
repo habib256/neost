@@ -1,44 +1,30 @@
 # Community 539
 
-> 20 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.irq()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.address()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **fdc** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **live** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **mfp** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **psg** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **sched** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **.cmd()** (4 connections) — `tools/drive_explore.py`
+- **.fields()** (3 connections) — `tools/drive_explore.py`
+- **.close()** (2 connections) — `tools/drive_explore.py`
+- **.tail()** (2 connections) — `tools/drive_explore.py`
+- **.__init__()** (1 connections) — `tools/drive_explore.py`
+- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
+- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
 
 ## Relationships
 
-- [Community 206](Community_206.md) (5 shared connections)
-- [Community 419](Community_419.md) (4 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
+- [Community 233](Community_233.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/acsi_transfer_logic.cpp`
+- `tools/drive_explore.py`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

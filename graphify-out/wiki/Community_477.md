@@ -4,43 +4,41 @@
 
 ## Key Concepts
 
-- **size** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_init()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **systemNeostDir()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **orderOptions()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **buildOptions()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_data()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_size()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **Comparer les images** (3 connections) — `docs/STEEM_DIVERGENCES.md`
-- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **Mire de timing** (2 connections) — `docs/STEEM_DIVERGENCES.md`
-- **retro_environment_t** (1 connections)
+- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.EchoClockRig()** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **vector** (1 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
 
 ## Relationships
 
-- [Community 207](Community_207.md) (14 shared connections)
-- [Community 49](Community_49.md) (9 shared connections)
-- [Community 52](Community_52.md) (9 shared connections)
-- [Community 823](Community_823.md) (5 shared connections)
-- [Community 329](Community_329.md) (1 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 283](Community_283.md) (1 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 664](Community_664.md) (3 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/STEEM_DIVERGENCES.md`
-- `src/libretro/neost_libretro.cpp`
+- `tests/scc_echo_tx_clock_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (94%)
-- INFERRED: 4 (6%)
+- EXTRACTED: 24 (75%)
+- INFERRED: 8 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

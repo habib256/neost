@@ -1,44 +1,38 @@
 # Community 406
 
-> 15 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **GemdosContent** (27 connections) — `src/io/GemdosContent.hpp`
-- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
-- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
-- **string** (3 connections)
-- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
-- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
-- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
-- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
-- **map** (1 connections)
-- **size_t** (1 connections)
-- **clock_** (1 connections) — `src/io/GemdosContent.hpp`
-- **files_** (1 connections) — `src/io/GemdosContent.hpp`
-- **path_** (1 connections) — `src/io/GemdosContent.hpp`
-- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
-- **kMaxFiles** (1 connections) — `src/io/GemdosContent.hpp`
+- **fdc_sector_size_switch_logic.cpp** (16 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **sourceImage()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.equal()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **vector** (2 connections)
+- **path** (1 connections)
+- **count** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Relationships
 
-- [Community 410](Community_410.md) (10 shared connections)
-- [Community 531](Community_531.md) (2 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 752](Community_752.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 549](Community_549.md) (1 shared connections)
+- [Community 800](Community_800.md) (5 shared connections)
+- [Community 663](Community_663.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (91%)
-- INFERRED: 3 (9%)
+- EXTRACTED: 26 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

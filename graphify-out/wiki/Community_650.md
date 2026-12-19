@@ -4,32 +4,31 @@
 
 ## Key Concepts
 
-- **.control()** (7 connections) — `src/io/EscpPrinter.hpp`
-- **.printChar()** (7 connections) — `src/io/EscpPrinter.hpp`
-- **.lineFeed()** (6 connections) — `src/io/EscpPrinter.hpp`
-- **EscpPrinter::finishArgs()** (6 connections) — `src/io/EscpPrinter.cpp`
-- **.charAdvance()** (5 connections) — `src/io/EscpPrinter.hpp`
-- **.carriageReturn()** (4 connections) — `src/io/EscpPrinter.hpp`
-- **.newPage()** (4 connections) — `src/io/EscpPrinter.hpp`
-- **.beginGraphics()** (3 connections) — `src/io/EscpPrinter.hpp`
-- **.horizontalTab()** (2 connections) — `src/io/EscpPrinter.hpp`
-- **EscpPrinter::eject()** (2 connections) — `src/io/EscpPrinter.cpp`
-- **EscpPrinter::setTabs()** (2 connections) — `src/io/EscpPrinter.cpp`
+- **Échelle des références** (11 connections) — `docs/REFERENCE_LADDER.md`
+- **Les verdicts hors étalons pixel** (2 connections) — `docs/REFERENCE_LADDER.md`
+- **Ce que le modèle confirme déjà** (1 connections) — `docs/REFERENCE_LADDER.md`
+- **L'échelon `rtl`** (1 connections) — `docs/REFERENCE_LADDER.md`
+- **Les documents primaires** (1 connections) — `docs/REFERENCE_LADDER.md`
+- **Les règles d'arbitrage** (1 connections) — `docs/REFERENCE_LADDER.md`
+- **Les échelons** (1 connections) — `docs/REFERENCE_LADDER.md`
+- **Quand le RTL se trompe (2026-11-04)** (1 connections) — `docs/REFERENCE_LADDER.md`
+- **Quand une fiche lue à la lettre bloque le logiciel réel (2026-11-04)** (1 connections) — `docs/REFERENCE_LADDER.md`
+- **Recensement des grades** (1 connections) — `docs/REFERENCE_LADDER.md`
+- **Sans machine réelle** (1 connections) — `docs/REFERENCE_LADDER.md`
 
 ## Relationships
 
-- [Community 149](Community_149.md) (10 shared connections)
-- [Community 115](Community_115.md) (8 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/EscpPrinter.cpp`
-- `src/io/EscpPrinter.hpp`
+- `docs/REFERENCE_LADDER.md`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (45%)
-- INFERRED: 18 (55%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

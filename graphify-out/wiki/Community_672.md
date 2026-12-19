@@ -1,33 +1,25 @@
 # Community 672
 
-> 10 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Why** (7 connections) — `src/core/BeamInspect.hpp`
-- **RunStop** (6 connections) — `src/core/BeamInspect.hpp`
-- **runStopName()** (2 connections) — `src/core/BeamInspect.cpp`
-- **string** (1 connections)
-- **reason** (1 connections) — `src/core/BeamInspect.hpp`
-- **Breakpoint** (1 connections) — `src/core/BeamInspect.hpp`
-- **DspBreakpoint** (1 connections) — `src/core/BeamInspect.hpp`
-- **None** (1 connections) — `src/core/BeamInspect.hpp`
-- **Parked** (1 connections) — `src/core/BeamInspect.hpp`
-- **Reached** (1 connections) — `src/core/BeamInspect.hpp`
+- **Checks** (4 connections) — `tests/fdc_selection_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **count** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_selection_logic.cpp`
 
 ## Relationships
 
-- [Community 483](Community_483.md) (2 shared connections)
-- [Community 157](Community_157.md) (2 shared connections)
+- [Community 800](Community_800.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
-- `src/core/BeamInspect.hpp`
+- `tests/fdc_selection_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

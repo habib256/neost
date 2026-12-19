@@ -1,53 +1,52 @@
 # Community 293
 
-> 37 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **Registers** (19 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Restart** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::disassembleSR()** (2 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
-- **caar** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **cacr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **dfc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **ipl** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **isp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **msp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pc0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **prev_pc0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **sfc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **sr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **usp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **vbr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **entrySsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **entryUsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **fault** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **framePC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **frameSp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **frameSr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pre** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- *... and 12 more nodes in this community*
+- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
+- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
+- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
+- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
+- **string** (1 connections)
+- **barrel** (1 connections) — `src/gui/CrtParams.h`
+- **brightness** (1 connections) — `src/gui/CrtParams.h`
+- **centerLighting** (1 connections) — `src/gui/CrtParams.h`
+- **contrast** (1 connections) — `src/gui/CrtParams.h`
+- **hue** (1 connections) — `src/gui/CrtParams.h`
+- **luminanceGain** (1 connections) — `src/gui/CrtParams.h`
+- **persistence** (1 connections) — `src/gui/CrtParams.h`
+- **phosphorGamma** (1 connections) — `src/gui/CrtParams.h`
+- **saturation** (1 connections) — `src/gui/CrtParams.h`
+- **scanlines** (1 connections) — `src/gui/CrtParams.h`
+- **Aperture** (1 connections) — `src/gui/CrtParams.h`
+- **Dot** (1 connections) — `src/gui/CrtParams.h`
+- **Off** (1 connections) — `src/gui/CrtParams.h`
+- **Triad** (1 connections) — `src/gui/CrtParams.h`
+- **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
+- **sharpness** (1 connections) — `src/gui/CrtParams.h`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (4 shared connections)
-- [Community 8](Community_8.md) (3 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 670](Community_670.md) (1 shared connections)
+- [Community 43](Community_43.md) (5 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraDasm_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/CrtParams.h`
+- `src/gui/CrtUi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 29 (88%)
+- INFERRED: 4 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

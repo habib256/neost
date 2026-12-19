@@ -1,6 +1,6 @@
 # Community 252
 
-> 76 nodes
+> 78 nodes
 
 ## Key Concepts
 
@@ -23,39 +23,40 @@
 - **signature()** (6 connections) — `tools/steem_timing.py`
 - **fsck()** (5 connections) — `tools/run_fat32.py`
 - **prg()** (5 connections) — `tools/run_fat32.py`
+- **bars_program()** (5 connections) — `tools/run_libretro.py`
 - **neost()** (5 connections) — `tools/run_steem.py`
 - **report_timing()** (5 connections) — `tools/run_steem.py`
 - **watchdog()** (5 connections) — `tools/run_steem.py`
 - **run()** (4 connections) — `tools/run_fat32.py`
 - **skip()** (4 connections) — `tools/run_fat32.py`
-- **compare()** (4 connections) — `tools/run_steem.py`
-- *... and 51 more nodes in this community*
+- *... and 53 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (27 shared connections)
+- [Community 233](Community_233.md) (23 shared connections)
 - [Community 646](Community_646.md) (11 shared connections)
-- [Community 696](Community_696.md) (9 shared connections)
-- [Community 557](Community_557.md) (5 shared connections)
+- [Community 3](Community_3.md) (10 shared connections)
+- [Community 9](Community_9.md) (9 shared connections)
 - [Community 87](Community_87.md) (3 shared connections)
 - [Community 48](Community_48.md) (2 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
+- [Community 666](Community_666.md) (2 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
 - [Community 65](Community_65.md) (1 shared connections)
-- [Community 283](Community_283.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/check_compare_titles.py`
 - `tools/run_fat32.py`
+- `tools/run_libretro.py`
 - `tools/run_steem.py`
 - `tools/steem_timing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 190 (96%)
+- EXTRACTED: 193 (96%)
 - INFERRED: 7 (4%)
 - AMBIGUOUS: 0 (0%)
 

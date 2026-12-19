@@ -1,47 +1,26 @@
 # Community 670
 
-> 10 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
-- **.fixBools()** (8 connections) — `src/core/StateArchive.hpp`
-- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
-- **.fixSerializedBools()** (4 connections) — `src/io/Fpu.hpp`
-- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
-- **tag** (1 connections) — `src/core/Bus.hpp`
-- **valid** (1 connections) — `src/core/Bus.hpp`
-- **value** (1 connections) — `src/core/Bus.hpp`
-- **StateArchive** (1 connections)
-- **StateArchive** (1 connections)
+- **Checks** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **count** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_live_media_logic.cpp`
 
 ## Relationships
 
-- [Community 301](Community_301.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 106](Community_106.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 258](Community_258.md) (1 shared connections)
-- [Community 412](Community_412.md) (1 shared connections)
+- [Community 800](Community_800.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Bus.hpp`
-- `src/core/StateArchive.hpp`
-- `src/io/Fpu.hpp`
-- `src/io/StePads.hpp`
+- `tests/fdc_live_media_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (37%)
-- INFERRED: 17 (63%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

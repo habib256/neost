@@ -1,67 +1,65 @@
 # Community 206
 
-> 126 nodes
+> 93 nodes
 
 ## Key Concepts
 
 - **.write8()** (90 connections) — `src/io/Fdc.hpp`
 - **.read8()** (64 connections) — `src/io/Fdc.hpp`
-- **Rig** (22 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **FdcRig** (22 connections) — `tests/fuzz_diskimage.cpp`
+- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
 - **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
-- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
-- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **Rig** (19 connections) — `tests/fdc_register_logic.cpp`
+- **FDC WD1772 et DMA** (14 connections) — `docs/MAME_DIVERGENCES.md`
+- **.registerWait()** (7 connections) — `src/io/Fdc.hpp`
 - **.falconScsiWrite()** (6 connections) — `src/io/Fdc.hpp`
-- **.data()** (6 connections) — `tests/fuzz_diskimage.cpp`
 - **.wrFdc()** (5 connections) — `src/core/Bus.hpp`
 - **.falconScsiRead()** (5 connections) — `src/io/Fdc.hpp`
 - **.syncFalconScsiIrq()** (5 connections) — `src/io/Fdc.hpp`
-- **.mode()** (5 connections) — `tests/fuzz_diskimage.cpp`
+- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
 - **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.reg()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.command()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.data()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
 - **.rdFdc()** (4 connections) — `src/core/Bus.hpp`
-- **.transitionForceWprt()** (4 connections) — `src/io/Fdc.hpp`
-- **.readReg()** (4 connections) — `src/io/Ncr5380.hpp`
-- *... and 101 more nodes in this community*
+- **.dmaResetFifo()** (4 connections) — `src/io/Fdc.hpp`
+- **.mode()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
+- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
+- **.dmaStatusWord()** (3 connections) — `src/io/Fdc.hpp`
+- **.falconScsiDma()** (3 connections) — `src/io/Fdc.hpp`
+- **.fdcClearIrq()** (3 connections) — `src/io/Fdc.hpp`
+- *... and 68 more nodes in this community*
 
 ## Relationships
 
-- [Community 419](Community_419.md) (26 shared connections)
-- [Community 12](Community_12.md) (25 shared connections)
-- [Community 548](Community_548.md) (5 shared connections)
-- [Community 273](Community_273.md) (5 shared connections)
-- [Community 539](Community_539.md) (5 shared connections)
+- [Community 12](Community_12.md) (22 shared connections)
+- [Community 605](Community_605.md) (20 shared connections)
+- [Community 245](Community_245.md) (6 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 103](Community_103.md) (5 shared connections)
+- [Community 376](Community_376.md) (5 shared connections)
 - [Community 143](Community_143.md) (5 shared connections)
 - [Community 353](Community_353.md) (5 shared connections)
 - [Community 242](Community_242.md) (5 shared connections)
-- [Community 360](Community_360.md) (5 shared connections)
+- [Community 303](Community_303.md) (5 shared connections)
 - [Community 296](Community_296.md) (5 shared connections)
-- [Community 70](Community_70.md) (5 shared connections)
-- [Community 264](Community_264.md) (5 shared connections)
+- [Community 436](Community_436.md) (5 shared connections)
 
 ## Source Files
 
+- `docs/MAME_DIVERGENCES.md`
 - `src/core/Bus.hpp`
 - `src/io/Fdc.hpp`
-- `src/io/Ncr5380.hpp`
-- `tests/acsi_write_destination_logic.cpp`
+- `tests/acsi_transfer_logic.cpp`
 - `tests/fdc_acsi_logic.cpp`
-- `tests/fdc_mount_guard_logic.cpp`
 - `tests/fdc_register_logic.cpp`
-- `tests/fuzz_diskimage.cpp`
-- `tests/stx_data_crc_write_logic.cpp`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 184 (52%)
-- INFERRED: 171 (48%)
+- EXTRACTED: 126 (41%)
+- INFERRED: 183 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

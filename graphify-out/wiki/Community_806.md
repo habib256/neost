@@ -1,22 +1,22 @@
 # Community 806
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **4. Disquette : WD1772 + DMA, captures de préservation, mesures de timing** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Steem SSE, second témoin** (5 connections) — `docs/STEEM_DIVERGENCES.md`
+- **Corrigé dans NeoST** (1 connections) — `docs/STEEM_DIVERGENCES.md`
+- **À instruire** (1 connections) — `docs/STEEM_DIVERGENCES.md`
+- **Écarté** (1 connections) — `docs/STEEM_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 692](Community_692.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 287](Community_287.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- `docs/STEEM_DIVERGENCES.md`
 
 ## Audit Trail
 

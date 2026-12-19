@@ -1,29 +1,27 @@
 # Community 764
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **DateTime** (8 connections) — `src/io/Rtc.hpp`
-- **day** (1 connections) — `src/io/Rtc.hpp`
-- **hour** (1 connections) — `src/io/Rtc.hpp`
-- **min** (1 connections) — `src/io/Rtc.hpp`
-- **month** (1 connections) — `src/io/Rtc.hpp`
-- **sec** (1 connections) — `src/io/Rtc.hpp`
-- **wday** (1 connections) — `src/io/Rtc.hpp`
-- **year** (1 connections) — `src/io/Rtc.hpp`
+- **retro_av_enable_flags** (6 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_AUDIO** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_FAST_SAVESTATES** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_HARD_DISABLE_AUDIO** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_VIDEO** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 349](Community_349.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Rtc.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

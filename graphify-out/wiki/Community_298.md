@@ -1,11 +1,10 @@
 # Community 298
 
-> 34 nodes
+> 21 nodes
 
 ## Key Concepts
 
 - **DisasmNav.cpp** (28 connections) — `src/core/DisasmNav.cpp`
-- **Listing** (21 connections) — `src/core/DisasmNav.hpp`
 - **.previous()** (9 connections) — `src/core/DisasmNav.hpp`
 - **page()** (8 connections) — `src/core/DisasmNav.cpp`
 - **moveCursor()** (7 connections) — `src/core/DisasmNav.cpp`
@@ -14,7 +13,6 @@
 - **rowOf()** (6 connections) — `src/core/DisasmNav.cpp`
 - **Listing** (6 connections)
 - **View** (6 connections)
-- **.at()** (5 connections) — `src/core/DisasmNav.hpp`
 - **.forward()** (5 connections) — `src/core/DisasmNav.hpp`
 - **center()** (5 connections) — `src/core/DisasmNav.cpp`
 - **insertSorted()** (5 connections) — `src/core/DisasmNav.cpp`
@@ -24,23 +22,20 @@
 - **containsSorted()** (4 connections) — `src/core/DisasmNav.cpp`
 - **remember()** (4 connections) — `src/core/DisasmNav.cpp`
 - **.chainTo()** (3 connections) — `src/core/DisasmNav.hpp`
-- **.next()** (3 connections) — `src/core/DisasmNav.hpp`
-- **fromDisassembly()** (3 connections) — `src/core/DisasmNav.cpp`
 - **vector** (3 connections)
-- **plausible68k()** (2 connections) — `src/core/DisasmNav.cpp`
-- **Insn** (2 connections)
-- *... and 9 more nodes in this community*
+- **wheelLines()** (1 connections) — `src/core/DisasmNav.cpp`
+- **Step** (1 connections)
 
 ## Relationships
 
-- [Community 587](Community_587.md) (6 shared connections)
-- [Community 334](Community_334.md) (3 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 839](Community_839.md) (11 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 847](Community_847.md) (2 shared connections)
+- [Community 587](Community_587.md) (2 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 - [Community 19](Community_19.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 800](Community_800.md) (1 shared connections)
+- [Community 698](Community_698.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 77 (83%)
-- INFERRED: 16 (17%)
+- EXTRACTED: 59 (80%)
+- INFERRED: 15 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

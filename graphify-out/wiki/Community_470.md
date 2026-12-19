@@ -1,43 +1,32 @@
 # Community 470
 
-> 18 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
-- **main()** (8 connections) — `tools/run_glue_sweep.py`
-- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
-- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
-- **run_neost()** (5 connections) — `tools/run_glue_sweep.py`
-- **run_rtl()** (5 connections) — `tools/run_glue_sweep.py`
-- **one()** (4 connections) — `tools/run_glue_sweep.py`
-- **writes_of()** (4 connections) — `tools/run_glue_sweep.py`
-- **as_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
-- **logical_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
-- **line_pieces()** (3 connections) — `tools/run_glue_sweep.py`
-- **compare()** (2 connections) — `tools/run_glue_sweep.py`
-- **experiments()** (2 connections) — `tools/run_glue_sweep.py`
-- **rtl_plan_line()** (2 connections) — `tools/run_glue_sweep.py`
-- **Path** (1 connections)
-- **Sonde des deux séquences horizontales de l'intro Elite : NeoST et GSTMCU. Les…** (1 connections) — `tools/probe_vroom_intro_glue.py`
-- **Écritures en coordonnées de la GLUE : ligne, cycle, résolution ?, valeur.** (1 connections) — `tools/run_glue_sweep.py`
-- **Morceaux de DE (début, fin, octets) des deux lignes qui suivent, en cycles…** (1 connections) — `tools/run_glue_sweep.py`
+- **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
+- **fullH** (1 connections) — `src/gui/StScreenView.cpp`
+- **fullW** (1 connections) — `src/gui/StScreenView.cpp`
+- **h** (1 connections) — `src/gui/StScreenView.cpp`
+- **u0** (1 connections) — `src/gui/StScreenView.cpp`
+- **u1** (1 connections) — `src/gui/StScreenView.cpp`
+- **v0** (1 connections) — `src/gui/StScreenView.cpp`
+- **v1** (1 connections) — `src/gui/StScreenView.cpp`
+- **w** (1 connections) — `src/gui/StScreenView.cpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (15 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/probe_vroom_intro_glue.py`
-- `tools/run_glue_sweep.py`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

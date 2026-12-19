@@ -1,30 +1,32 @@
 # Community 738
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **BreakCompare** (8 connections) — `src/core/Cpu68k.hpp`
-- **Equal** (1 connections) — `src/core/Cpu68k.hpp`
-- **Greater** (1 connections) — `src/core/Cpu68k.hpp`
-- **GreaterEqual** (1 connections) — `src/core/Cpu68k.hpp`
-- **Less** (1 connections) — `src/core/Cpu68k.hpp`
-- **LessEqual** (1 connections) — `src/core/Cpu68k.hpp`
-- **NotEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **WrittenTrack.cpp** (7 connections) — `src/io/WrittenTrack.cpp`
+- **decode()** (6 connections) — `src/io/WrittenTrack.cpp`
+- **parseReadback()** (5 connections) — `src/io/WrittenTrack.cpp`
+- **readback()** (5 connections) — `src/io/WrittenTrack.cpp`
+- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
+- **vector** (4 connections)
+- **Sector** (4 connections)
+- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
 
 ## Relationships
 
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 561](Community_561.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 800](Community_800.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `src/io/WrittenTrack.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

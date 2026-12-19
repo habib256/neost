@@ -4,27 +4,31 @@
 
 ## Key Concepts
 
-- **main()** (5 connections) — `tools/run_printer.py`
-- **read_png()** (4 connections) — `tools/run_printer.py`
-- **program()** (3 connections) — `tools/run_printer.py`
-- **check()** (1 connections) — `tools/run_printer.py`
-- **ink()** (1 connections) — `tools/run_printer.py`
-- **Path** (1 connections)
-- **Programme GEMDOS : Bconout(PRN, octet) pour chaque octet de `payload`, puis…** (1 connections) — `tools/run_printer.py`
-- **(largeur, hauteur, rangées RVB) d'un PNG 8 bits RVB non entrelacé (util/Png).** (1 connections) — `tools/run_printer.py`
+- **drawTosInstall()** (6 connections) — `src/gui/TosInstall.cpp`
+- **installDroppedTos()** (5 connections) — `src/gui/TosInstall.cpp`
+- **userRomsDir()** (5 connections) — `src/gui/TosInstall.cpp`
+- **userRomsDirPath()** (5 connections) — `src/gui/TosInstall.cpp`
+- **string** (4 connections)
+- **App** (4 connections)
+- **modelLabel()** (3 connections) — `src/gui/TosInstall.cpp`
+- **ConfigUi** (1 connections)
 
 ## Relationships
 
-- [Community 3](Community_3.md) (3 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_printer.py`
+- `src/gui/TosInstall.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 18 (82%)
+- INFERRED: 4 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

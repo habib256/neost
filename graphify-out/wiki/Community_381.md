@@ -1,48 +1,60 @@
 # Community 381
 
-> 22 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/ipf_image_logic.cpp`
-- **.reg()** (7 connections) — `tests/ipf_image_logic.cpp`
-- **.dma()** (7 connections) — `tests/ipf_image_logic.cpp`
-- **.mode()** (6 connections) — `tests/ipf_image_logic.cpp`
-- **.data()** (6 connections) — `tests/ipf_image_logic.cpp`
-- **.writeSector()** (5 connections) — `tests/ipf_image_logic.cpp`
-- **.readSector()** (4 connections) — `tests/ipf_image_logic.cpp`
-- **.finish()** (4 connections) — `tests/ipf_image_logic.cpp`
-- **.irq()** (3 connections) — `tests/ipf_image_logic.cpp`
-- **.readTrack()** (3 connections) — `tests/ipf_image_logic.cpp`
-- **.select()** (2 connections) — `tests/ipf_image_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/ipf_image_logic.cpp`
-- **fdc** (1 connections) — `tests/ipf_image_logic.cpp`
-- **live** (1 connections) — `tests/ipf_image_logic.cpp`
-- **mfp** (1 connections) — `tests/ipf_image_logic.cpp`
-- **psg** (1 connections) — `tests/ipf_image_logic.cpp`
-- **sched** (1 connections) — `tests/ipf_image_logic.cpp`
+- **WorkstationSession.cpp** (40 connections) — `src/gui/WorkstationSession.cpp`
+- **App** (16 connections)
+- **Then** (13 connections) — `src/gui/App.hpp`
+- **drawWorkstationSession()** (9 connections) — `src/gui/WorkstationSession.cpp`
+- **drawQuestion()** (8 connections) — `src/gui/WorkstationSession.cpp`
+- **workstationHold()** (8 connections) — `src/gui/WorkstationSession.cpp`
+- **carryOn()** (7 connections) — `src/gui/WorkstationSession.cpp`
+- **App::workstationShutDown()** (6 connections) — `src/gui/WorkstationSession.cpp`
+- **screenAnchor()** (6 connections) — `src/gui/WorkstationSession.cpp`
+- **drawHelp()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **drawPoweredOff()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **since()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **workstationFastPacing()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **xaaesUp()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **drawShutdownBanner()** (4 connections) — `src/gui/WorkstationSession.cpp`
+- **workstationHoldModelChange()** (4 connections) — `src/gui/WorkstationSession.cpp`
+- **logText()** (3 connections) — `src/gui/WorkstationSession.cpp`
+- **questionText()** (3 connections) — `src/gui/WorkstationSession.cpp`
+- **workstationBeforeFrame()** (3 connections) — `src/gui/WorkstationSession.cpp`
+- **function** (1 connections)
+- **Apply** (1 connections) — `src/gui/App.hpp`
+- **Model** (1 connections) — `src/gui/App.hpp`
+- **None** (1 connections) — `src/gui/App.hpp`
+- **Quit** (1 connections) — `src/gui/App.hpp`
+- **Rom** (1 connections) — `src/gui/App.hpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 419](Community_419.md) (4 shared connections)
-- [Community 206](Community_206.md) (4 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 78](Community_78.md) (1 shared connections)
+- [Community 1](Community_1.md) (12 shared connections)
+- [Community 377](Community_377.md) (9 shared connections)
+- [Community 613](Community_613.md) (8 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 800](Community_800.md) (3 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 663](Community_663.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ipf_image_logic.cpp`
+- `src/gui/App.hpp`
+- `src/gui/WorkstationSession.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (83%)
-- INFERRED: 8 (17%)
+- EXTRACTED: 94 (86%)
+- INFERRED: 15 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

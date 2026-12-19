@@ -1,31 +1,27 @@
 # Community 760
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **retro_log_level** (8 connections) — `src/libretro/libretro.h`
-- **osdAllows()** (2 connections) — `src/libretro/PlayerOptions.cpp`
-- **RETRO_LOG_DEBUG** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_LOG_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_LOG_ERROR** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_LOG_INFO** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_LOG_WARN** (1 connections) — `src/libretro/libretro.h`
+- **Rect** (8 connections) — `src/core/NfVdi.cpp`
+- **.contains()** (1 connections) — `src/core/NfVdi.cpp`
+- **bottom** (1 connections) — `src/core/NfVdi.cpp`
+- **left** (1 connections) — `src/core/NfVdi.cpp`
+- **right** (1 connections) — `src/core/NfVdi.cpp`
+- **top** (1 connections) — `src/core/NfVdi.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
+- [Community 58](Community_58.md) (3 shared connections)
 
 ## Source Files
 
-- `src/libretro/PlayerOptions.cpp`
-- `src/libretro/libretro.h`
+- `src/core/NfVdi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

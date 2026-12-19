@@ -1,46 +1,44 @@
 # Community 389
 
-> 18 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **SampleRing** (17 connections) — `src/audio/SampleRing.hpp`
-- **.render()** (7 connections) — `src/audio/Audio.hpp`
-- **StereoClock** (6 connections) — `src/audio/SampleRing.hpp`
-- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pullAdaptiveStereo()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pull()** (3 connections) — `src/audio/SampleRing.hpp`
-- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
-- **atomic** (1 connections)
-- **vector** (1 connections)
-- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
-- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
-- **r_** (1 connections) — `src/audio/SampleRing.hpp`
-- **gain** (1 connections) — `src/audio/SampleRing.hpp`
-- **phase** (1 connections) — `src/audio/SampleRing.hpp`
-- **speed** (1 connections) — `src/audio/SampleRing.hpp`
-- **w_** (1 connections) — `src/audio/SampleRing.hpp`
+- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
+- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
+- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
+- **path** (8 connections)
+- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
+- **get()** (4 connections) — `tests/gemdos_content_logic.cpp`
+- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
 
 ## Relationships
 
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 193](Community_193.md) (3 shared connections)
-- [Community 800](Community_800.md) (2 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
+- [Community 430](Community_430.md) (20 shared connections)
+- [Community 663](Community_663.md) (10 shared connections)
+- [Community 410](Community_410.md) (4 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
 - [Community 592](Community_592.md) (1 shared connections)
-- [Community 436](Community_436.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 203](Community_203.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.hpp`
-- `src/audio/SampleRing.hpp`
+- `tests/gemdos_content_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (76%)
-- INFERRED: 8 (24%)
+- EXTRACTED: 64 (88%)
+- INFERRED: 9 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

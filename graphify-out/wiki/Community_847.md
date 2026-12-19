@@ -1,25 +1,25 @@
 # Community 847
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **.equal()** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **count** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **fromDisassembly()** (3 connections) — `src/core/DisasmNav.cpp`
+- **plausible68k()** (2 connections) — `src/core/DisasmNav.cpp`
+- **Insn** (2 connections)
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 298](Community_298.md) (2 shared connections)
+- [Community 839](Community_839.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_large_bounds_logic.cpp`
+- `src/core/DisasmNav.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

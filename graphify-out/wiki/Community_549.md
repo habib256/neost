@@ -1,45 +1,49 @@
 # Community 549
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
-- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
-- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
-- **path** (8 connections)
-- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
-- **.trialLoader()** (4 connections) — `src/core/StateArchive.hpp`
-- **get()** (4 connections) — `tests/gemdos_content_logic.cpp`
-- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
+- **Builds spécialisés** (8 connections) — `DEV.md`
+- **.isMcuRom()** (7 connections) — `src/io/Ikbd.hpp`
+- **pickBootRom()** (6 connections) — `src/web/main_web.cpp`
+- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
+- **neost_pick_boot_rom()** (5 connections) — `src/web/main_web.cpp`
+- **Ce qui se bascule** (5 connections) — `docs/LLE_HLE.md`
+- **LLE ou HLE : à quel niveau NeoST émule chaque partie** (4 connections) — `docs/LLE_HLE.md`
+- **.serializeMcu()** (3 connections) — `src/io/Ikbd.hpp`
+- **neost_midi_ready()** (3 connections) — `src/web/main_web.cpp`
+- **MachinePreset** (3 connections)
+- **string** (2 connections)
+- **Classer une partie** (1 connections) — `docs/LLE_HLE.md`
+- **L'échelle** (1 connections) — `docs/LLE_HLE.md`
 
 ## Relationships
 
-- [Community 430](Community_430.md) (20 shared connections)
-- [Community 405](Community_405.md) (10 shared connections)
-- [Community 410](Community_410.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 728](Community_728.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
+- [Community 68](Community_68.md) (9 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 355](Community_355.md) (1 shared connections)
 - [Community 592](Community_592.md) (1 shared connections)
-- [Community 406](Community_406.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
+- [Community 668](Community_668.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/StateArchive.hpp`
-- `tests/gemdos_content_logic.cpp`
+- `DEV.md`
+- `docs/LLE_HLE.md`
+- `src/io/Ikbd.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (88%)
-- INFERRED: 9 (12%)
+- EXTRACTED: 23 (56%)
+- INFERRED: 18 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

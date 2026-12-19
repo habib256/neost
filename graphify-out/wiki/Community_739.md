@@ -1,30 +1,30 @@
 # Community 739
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Level** (12 connections) — `src/core/EmulationLevels.hpp`
-- **levelIsLow()** (2 connections) — `src/core/EmulationLevels.hpp`
-- **H1** (1 connections) — `src/core/EmulationLevels.hpp`
-- **H2** (1 connections) — `src/core/EmulationLevels.hpp`
-- **L0** (1 connections) — `src/core/EmulationLevels.hpp`
-- **L1** (1 connections) — `src/core/EmulationLevels.hpp`
-- **L2** (1 connections) — `src/core/EmulationLevels.hpp`
+- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
 
 ## Relationships
 
-- [Community 588](Community_588.md) (4 shared connections)
-- [Community 157](Community_157.md) (2 shared connections)
-- [Community 733](Community_733.md) (1 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 663](Community_663.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmulationLevels.hpp`
+- `tests/gemdos_directory_entries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

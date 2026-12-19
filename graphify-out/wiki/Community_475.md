@@ -4,44 +4,36 @@
 
 ## Key Concepts
 
-- **main()** (12 connections) — `tests/midi_ring_logic.cpp`
-- **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
-- **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
-- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
-- **.encode()** (6 connections) — `src/net/MidiRing.hpp`
-- **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
-- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
-- **.poll()** (5 connections) — `src/net/MidiRing.hpp`
-- **.open()** (4 connections) — `src/net/MidiRing.hpp`
-- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
-- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
-- **string** (3 connections)
-- **Anneau MIDI réseau — MIDIMaze en ligne (`--midi-net H:P[:L]`)** (3 connections) — `docs/EXTENSIONS.md`
-- **be32()** (2 connections) — `src/net/MidiRing.cpp`
-- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
-- **vector** (1 connections)
+- **Steem SSE 4.2.1 (SVN r1514) contre NeoST et Hatari : MFP, interruptions, 68000, blitter** (16 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **mfp_cpu_blitter.md** (2 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **10. Interruption parasite (vecteur `$60`)** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **11. Quartz du MFP différent sur STE** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **12. Départ et arrêt des timers, délai vers l'IRQ** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **13. HBL et VBL : date d'effacement de la requête** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **14. Retard de TAI par le 74LS164** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **1. YM2149 : `MOVEM` vers `$FF8800`, attentes manquantes dans NeoST** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **2. Timer B en comptage d'événements : TBI échantillonnée par le quartz du MFP** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **4. Lecture de TxDR : le sens de l'écart est établi** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **5. Prescaler changé timer en marche** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **6. Accès du blitter : attentes de DTACK et bus error** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **7. Tranche du blitter sous EXG : Steem rend la valeur réglable** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **8. STOP qui efface S : PC empilé** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **9. Bus error : 4 cycles de plus dans Steem** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **Écarté : déjà tranché, ou sans apport** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (11 shared connections)
-- [Community 196](Community_196.md) (10 shared connections)
-- [Community 40](Community_40.md) (5 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 419](Community_419.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 723](Community_723.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/EXTENSIONS.md`
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
-- `tests/midi_ring_logic.cpp`
+- `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (58%)
-- INFERRED: 23 (42%)
+- EXTRACTED: 17 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -55,8 +55,8 @@
 - testTosImageLoad() `INFERRED`
 - runDueFrames() `INFERRED`
 - .hardReset() `INFERRED`
-- drawDebugger() `INFERRED`
 - .reconfigure() `INFERRED`
+- drawDebugger() `INFERRED`
 - Machine::installSchedulerCallbacks() `INFERRED`
 - .restartLostSession_() `INFERRED`
 - run() `INFERRED`

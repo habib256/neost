@@ -1,33 +1,38 @@
 # Community 608
 
-> 9 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Rig** (10 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **.run()** (3 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **scheduler** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **BeamPosition** (20 connections) — `src/core/BeamPos.hpp`
+- **cycle** (1 connections) — `src/core/BeamPos.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/BeamPos.hpp`
+- **deEnd** (1 connections) — `src/core/BeamPos.hpp`
+- **deStart** (1 connections) — `src/core/BeamPos.hpp`
+- **displayLines** (1 connections) — `src/core/BeamPos.hpp`
+- **drawnRows** (1 connections) — `src/core/BeamPos.hpp`
+- **firstDisplayLine** (1 connections) — `src/core/BeamPos.hpp`
+- **frames** (1 connections) — `src/core/BeamPos.hpp`
+- **hasCycle** (1 connections) — `src/core/BeamPos.hpp`
+- **line** (1 connections) — `src/core/BeamPos.hpp`
+- **linesPerFrame** (1 connections) — `src/core/BeamPos.hpp`
+- **valid** (1 connections) — `src/core/BeamPos.hpp`
 
 ## Relationships
 
-- [Community 419](Community_419.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 485](Community_485.md) (5 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 800](Community_800.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_irq_timing_logic.cpp`
+- `src/core/BeamPos.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (83%)
-- INFERRED: 2 (17%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

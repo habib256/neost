@@ -1,35 +1,32 @@
 # Community 579
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
-- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
-- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
-- **vector** (2 connections)
-- **Bus** (1 connections)
-- **DmaSound** (1 connections)
-- **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **wsNotify()** (8 connections) — `src/web/main_web.cpp`
+- **neost_ws_set_fast()** (4 connections) — `src/web/main_web.cpp`
+- **neost_ws_shutdown()** (4 connections) — `src/web/main_web.cpp`
+- **wsSetFast()** (4 connections) — `src/web/main_web.cpp`
+- **wsXaaesUp()** (4 connections) — `src/web/main_web.cpp`
+- **neost_ws_shutdown_answer()** (3 connections) — `src/web/main_web.cpp`
+- **wsGuestUp()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 419](Community_419.md) (3 shared connections)
-- [Community 728](Community_728.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
+- [Community 68](Community_68.md) (10 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dmasound_mono_logic.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

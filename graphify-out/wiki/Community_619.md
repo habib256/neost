@@ -1,49 +1,30 @@
 # Community 619
 
-> 11 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Bus::peripheralReset()** (15 connections) — `src/core/Bus.cpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
-- **.read()** (6 connections) — `src/io/TtScsi.hpp`
-- **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
-- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
-- **Bus::syncTtSccDmaIrq()** (4 connections) — `src/core/Bus.cpp`
-- **Bus** (4 connections)
-- **.resetTtSccDma()** (3 connections) — `src/core/Bus.hpp`
-- **TtRtc::updateIrq()** (3 connections) — `src/io/TtRtc.cpp`
+- **NavRepeat** (6 connections) — `src/gui/NavRepeat.hpp`
+- **.tick()** (3 connections) — `src/gui/NavRepeat.hpp`
+- **kFirstDelayMs** (1 connections) — `src/gui/NavRepeat.hpp`
+- **kRepeatMs** (1 connections) — `src/gui/NavRepeat.hpp`
+- **next_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **previous_** (1 connections) — `src/gui/NavRepeat.hpp`
 
 ## Relationships
 
-- [Community 172](Community_172.md) (5 shared connections)
-- [Community 303](Community_303.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 800](Community_800.md) (3 shared connections)
-- [Community 548](Community_548.md) (3 shared connections)
-- [Community 5](Community_5.md) (2 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 419](Community_419.md) (2 shared connections)
-- [Community 124](Community_124.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/Shifter.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/TtRtc.cpp`
-- `src/io/TtScsi.hpp`
+- `src/gui/NavRepeat.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (47%)
-- INFERRED: 31 (53%)
+- EXTRACTED: 6 (75%)
+- INFERRED: 2 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

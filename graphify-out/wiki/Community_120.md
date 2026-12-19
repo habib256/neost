@@ -4,59 +4,59 @@
 
 ## Key Concepts
 
-- **MoiraALU_cpp.h** (42 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **i64** (26 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **NBIT()** (19 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **ZERO()** (17 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **CLIP()** (15 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::shift()** (8 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::execBitFieldEa()** (7 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::addsub()** (6 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::bitfield()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::cmp()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::mulls()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::mullu()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::bcd()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divlu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divs()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::logic()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::muls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::mulu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setMoveFlags()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setUndefinedDIVS()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setUndefinedDIVSL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setUndefinedDIVUL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **CARRY()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **SymbolTable** (30 connections) — `src/core/Symbols.hpp`
+- **Symbols.cpp** (22 connections) — `src/core/Symbols.cpp`
+- **.lookup()** (18 connections) — `src/core/Symbols.hpp`
+- **.nameFor()** (15 connections) — `src/core/Symbols.hpp`
+- **applyDebugLaunch()** (14 connections) — `src/gui/AppInit.cpp`
+- **.load()** (13 connections) — `src/core/Symbols.hpp`
+- **testElfDwarf()** (10 connections) — `tests/debugger_tools_logic.cpp`
+- **string** (9 connections)
+- **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
+- **testRealElf()** (7 connections) — `tests/debugger_tools_logic.cpp`
+- **.lineFor()** (6 connections) — `src/core/Symbols.hpp`
+- **Sym** (5 connections) — `src/core/Symbols.hpp`
+- **.addressOfLine()** (5 connections) — `src/core/Symbols.hpp`
+- **.loadElf()** (5 connections) — `src/core/Symbols.hpp`
+- **.loadSymText()** (5 connections) — `src/core/Symbols.hpp`
+- **.all()** (5 connections) — `src/core/Symbols.hpp`
+- **.lastError()** (5 connections) — `src/core/Symbols.hpp`
+- **.lineCount()** (5 connections) — `src/core/Symbols.hpp`
+- **lower()** (5 connections) — `src/core/Symbols.cpp`
+- **.finalize()** (4 connections) — `src/core/Symbols.hpp`
+- **SymbolTable::finalize()** (3 connections) — `src/core/Symbols.cpp`
+- **string** (3 connections)
+- **SymbolTable::clear()** (2 connections) — `src/core/Symbols.cpp`
+- **be16()** (2 connections) — `src/core/Symbols.cpp`
+- **be32()** (2 connections) — `src/core/Symbols.cpp`
 - *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (25 shared connections)
-- [Community 112](Community_112.md) (15 shared connections)
-- [Community 215](Community_215.md) (12 shared connections)
-- [Community 16](Community_16.md) (7 shared connections)
-- [Community 614](Community_614.md) (6 shared connections)
-- [Community 26](Community_26.md) (6 shared connections)
-- [Community 8](Community_8.md) (4 shared connections)
-- [Community 28](Community_28.md) (3 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 169](Community_169.md) (2 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
-- [Community 134](Community_134.md) (1 shared connections)
+- [Community 98](Community_98.md) (16 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 121](Community_121.md) (7 shared connections)
+- [Community 213](Community_213.md) (6 shared connections)
+- [Community 47](Community_47.md) (3 shared connections)
+- [Community 52](Community_52.md) (3 shared connections)
+- [Community 128](Community_128.md) (3 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 332](Community_332.md) (2 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraALU_cpp.h`
-- `extern/moira/Moira/MoiraExec_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `src/core/Symbols.cpp`
+- `src/core/Symbols.hpp`
+- `src/gui/AppInit.cpp`
+- `tests/debugger_tools_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 141 (88%)
-- INFERRED: 19 (12%)
+- EXTRACTED: 82 (58%)
+- INFERRED: 59 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

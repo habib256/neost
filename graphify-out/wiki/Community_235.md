@@ -1,56 +1,63 @@
 # Community 235
 
-> 31 nodes
+> 43 nodes
 
 ## Key Concepts
 
-- **ArchiveDisks.cpp** (31 connections) — `src/util/ArchiveDisks.cpp`
-- **unpackArchive()** (25 connections) — `src/util/ArchiveDisks.cpp`
-- **string** (13 connections)
-- **unpackGemdos()** (10 connections) — `src/util/ArchiveDisks.cpp`
-- **extOf()** (7 connections) — `src/util/ArchiveDisks.cpp`
-- **lowerOf()** (7 connections) — `src/util/ArchiveDisks.cpp`
-- **vector** (7 connections)
-- **ArchiveEntry** (6 connections) — `src/util/ArchiveDisks.cpp`
-- **path** (6 connections)
-- **ArchiveUse** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **unpackedFloppies()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **cachedUnpackDir()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **isMacMetadata()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **readAll()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **unpackFloppies()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **unpackMedia()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **usableArchivePath()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **writeIfAbsent()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **isZipArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **unpackGemdosZip()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **size_t** (1 connections)
-- **uintmax_t** (1 connections)
-- *... and 6 more nodes in this community*
+- **Archive.cpp** (32 connections) — `src/util/Archive.cpp`
+- **Reader::SevenZip** (16 connections) — `src/util/Archive.cpp`
+- **.open()** (13 connections) — `src/util/Archive.hpp`
+- **.extract()** (12 connections) — `src/util/Archive.hpp`
+- **vector** (12 connections)
+- **extractZip()** (10 connections) — `src/util/Archive.cpp`
+- **gunzip()** (10 connections) — `src/util/Archive.cpp`
+- **listZip()** (9 connections) — `src/util/Archive.cpp`
+- **Débogage headless (l'outil n°1)** (9 connections) — `DEV.md`
+- **MemInStream** (8 connections) — `src/util/Archive.cpp`
+- **string** (8 connections)
+- **fail()** (7 connections) — `src/util/Archive.cpp`
+- **inflateRaw()** (5 connections) — `src/util/Archive.cpp`
+- **utf16ToUtf8()** (5 connections) — `src/util/Archive.cpp`
+- **isGzip()** (4 connections) — `src/util/Archive.cpp`
+- **isZip()** (4 connections) — `src/util/Archive.cpp`
+- **le16()** (4 connections) — `src/util/Archive.cpp`
+- **le32()** (4 connections) — `src/util/Archive.cpp`
+- **safeMemberPath()** (4 connections) — `src/util/Archive.cpp`
+- **szError()** (4 connections) — `src/util/Archive.cpp`
+- **size_t** (4 connections)
+- **LookToRead2_CreateVTable()** (3 connections) — `extern/lzma/7zStream.c`
+- **decodePng()** (3 connections) — `src/util/Archive.cpp`
+- **is7z()** (3 connections) — `src/util/Archive.cpp`
+- **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 376](Community_376.md) (7 shared connections)
-- [Community 52](Community_52.md) (4 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
+- [Community 165](Community_165.md) (7 shared connections)
+- [Community 164](Community_164.md) (6 shared connections)
+- [Community 166](Community_166.md) (4 shared connections)
 - [Community 757](Community_757.md) (3 shared connections)
-- [Community 166](Community_166.md) (2 shared connections)
-- [Community 800](Community_800.md) (2 shared connections)
-- [Community 771](Community_771.md) (1 shared connections)
-- [Community 770](Community_770.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 19](Community_19.md) (3 shared connections)
+- [Community 285](Community_285.md) (2 shared connections)
+- [Community 122](Community_122.md) (2 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 704](Community_704.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/ArchiveDisks.cpp`
+- `DEV.md`
+- `extern/lzma/7zStream.c`
+- `extern/lzma/7zTypes.h`
+- `src/util/Archive.cpp`
+- `src/util/Archive.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (87%)
-- INFERRED: 13 (13%)
+- EXTRACTED: 108 (86%)
+- INFERRED: 18 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

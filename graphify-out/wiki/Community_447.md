@@ -1,62 +1,50 @@
 # Community 447
 
-> 103 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **.read8()** (28 connections) — `src/io/Ikbd.hpp`
-- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
-- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
-- **Rig** (15 connections) — `tests/ikbd_pause_logic.cpp`
-- **Rig** (13 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **Rig** (13 connections) — `tests/touch_hold_logic.cpp`
-- **Rig** (12 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **Rig** (12 connections) — `tests/ikbd_acia_reset_logic.cpp`
-- **Rig** (12 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **.cmd()** (3 connections) — `tests/ikbd_pause_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.due()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.advance()** (3 connections) — `tests/touch_hold_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.at()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_acia_reset_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_pause_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **.status()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_pause_logic.cpp`
-- *... and 78 more nodes in this community*
+- **Parser** (13 connections) — `src/audio/MidiMessageParser.hpp`
+- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
+- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (6 connections) — `CHANGELOG.md`
+- **shortMessageLength()** (4 connections) — `src/audio/MidiMessageParser.hpp`
+- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
+- **dataBytesFor()** (3 connections) — `src/audio/MidiMessageParser.hpp`
+- **.portAvailable()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **kMaxSysex** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **needed_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **status_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **sysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **sysexTooLong_** (1 connections) — `src/audio/MidiMessageParser.hpp`
 
 ## Relationships
 
-- [Community 419](Community_419.md) (32 shared connections)
-- [Community 7](Community_7.md) (11 shared connections)
-- [Community 405](Community_405.md) (8 shared connections)
-- [Community 728](Community_728.md) (4 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 220](Community_220.md) (3 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 - [Community 25](Community_25.md) (1 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
-- `tests/ikbd_acia_format_logic.cpp`
-- `tests/ikbd_acia_init_logic.cpp`
-- `tests/ikbd_acia_reset_logic.cpp`
-- `tests/ikbd_monitor_logic.cpp`
-- `tests/ikbd_mouse_monitor_logic.cpp`
-- `tests/ikbd_pause_logic.cpp`
-- `tests/ikbd_response_logic.cpp`
-- `tests/touch_hold_logic.cpp`
+- `CHANGELOG.md`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 117 (72%)
-- INFERRED: 46 (28%)
+- EXTRACTED: 22 (67%)
+- INFERRED: 11 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

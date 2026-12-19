@@ -1,49 +1,64 @@
 # Community 483
 
-> 15 nodes
+> 87 nodes
 
 ## Key Concepts
 
-- **BeamInspect.cpp** (22 connections) — `src/core/BeamInspect.cpp`
-- **runToward()** (13 connections) — `src/core/BeamInspect.cpp`
-- **Target** (6 connections)
-- **.breakHit()** (4 connections) — `src/io/Dsp56001.hpp`
-- **nextLine()** (4 connections) — `src/core/BeamInspect.cpp`
-- **nextVbl()** (4 connections) — `src/core/BeamInspect.cpp`
-- **reached()** (4 connections) — `src/core/BeamInspect.cpp`
-- **nextFrame()** (3 connections) — `src/core/BeamInspect.cpp`
-- **targetAhead()** (3 connections) — `src/core/BeamInspect.cpp`
-- **beamToPixel()** (2 connections) — `src/core/BeamInspect.cpp`
-- **pixelToBeam()** (2 connections) — `src/core/BeamInspect.cpp`
-- **registerName()** (2 connections) — `src/core/BeamInspect.cpp`
-- **string** (1 connections)
-- **List** (1 connections)
-- **Machine** (1 connections)
+- **GemdosHd.cpp** (126 connections) — `src/io/GemdosHd.cpp`
+- **string** (33 connections)
+- **.journalRestore()** (13 connections) — `src/io/GemdosHd.hpp`
+- **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
+- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
+- **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
+- **.atariNames()** (7 connections) — `src/io/GemdosHd.hpp`
+- **.extraAttrOf()** (7 connections) — `src/io/GemdosHd.hpp`
+- **.hostJournalSettle()** (7 connections) — `src/io/GemdosHd.hpp`
+- **.journalTouch()** (7 connections) — `src/io/GemdosHd.hpp`
+- **.setExtraAttr()** (7 connections) — `src/io/GemdosHd.hpp`
+- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.matchHostDirEntry()** (6 connections) — `src/io/GemdosHd.hpp`
+- **determineMaxPartitions()** (6 connections) — `src/io/GemdosHd.cpp`
+- **.fileName2HardDriveID()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.findDriveNumber()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.hostJournalRollback()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.journalRename()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.renameHostEntry()** (5 connections) — `src/io/GemdosHd.hpp`
+- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
+- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.journalTrim()** (4 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
+- **GemdosHd::hostJournalMark()** (4 connections) — `src/io/GemdosHd.cpp`
+- **atariFormOf()** (4 connections) — `src/io/GemdosHd.cpp`
+- *... and 62 more nodes in this community*
 
 ## Relationships
 
-- [Community 165](Community_165.md) (5 shared connections)
-- [Community 454](Community_454.md) (3 shared connections)
-- [Community 580](Community_580.md) (3 shared connections)
-- [Community 179](Community_179.md) (2 shared connections)
-- [Community 499](Community_499.md) (2 shared connections)
-- [Community 672](Community_672.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 17](Community_17.md) (48 shared connections)
+- [Community 118](Community_118.md) (30 shared connections)
+- [Community 114](Community_114.md) (19 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 663](Community_663.md) (6 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 19](Community_19.md) (4 shared connections)
+- [Community 172](Community_172.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 459](Community_459.md) (3 shared connections)
+- [Community 800](Community_800.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
-- `src/io/Dsp56001.hpp`
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Bus.hpp`
+- `src/core/Machine.cpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (82%)
-- INFERRED: 9 (18%)
+- EXTRACTED: 250 (84%)
+- INFERRED: 48 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

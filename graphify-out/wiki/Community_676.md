@@ -1,34 +1,34 @@
 # Community 676
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **WebWorkstation** (12 connections) — `src/web/main_web.cpp`
-- **boot** (1 connections) — `src/web/main_web.cpp`
-- **clean** (1 connections) — `src/web/main_web.cpp`
-- **fast** (1 connections) — `src/web/main_web.cpp`
-- **fastWanted** (1 connections) — `src/web/main_web.cpp`
-- **poweredOff** (1 connections) — `src/web/main_web.cpp`
-- **shutdown** (1 connections) — `src/web/main_web.cpp`
-- **shutT0** (1 connections) — `src/web/main_web.cpp`
-- **t0** (1 connections) — `src/web/main_web.cpp`
-- **userInput** (1 connections) — `src/web/main_web.cpp`
+- **HostDir** (13 connections) — `src/core/NfHostFs.win.hpp`
+- **hostReadDir()** (5 connections) — `src/core/NfHostFs.win.hpp`
+- **Entry** (3 connections) — `src/core/NfHostFs.win.hpp`
+- **hostRewindDir()** (3 connections) — `src/core/NfHostFs.win.hpp`
+- **array** (1 connections)
+- **buffer** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **cursor** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **d_name** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **fetch** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **handle** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **restart** (1 connections) — `src/core/NfHostFs.win.hpp`
 
 ## Relationships
 
-- [Community 377](Community_377.md) (1 shared connections)
-- [Community 783](Community_783.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 62](Community_62.md) (7 shared connections)
+- [Community 497](Community_497.md) (2 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/core/NfHostFs.win.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 18 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

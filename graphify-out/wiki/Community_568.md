@@ -1,52 +1,44 @@
 # Community 568
 
-> 30 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Device** (16 connections) — `src/audio/MidiInHost.hpp`
-- **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
-- **Want** (9 connections) — `src/audio/MidiInHost.hpp`
-- **formatZones()** (5 connections) — `src/audio/MidiZones.hpp`
-- **parseZones()** (5 connections) — `src/audio/MidiZones.hpp`
-- **routeVoice()** (3 connections) — `src/audio/MidiZones.hpp`
-- **string** (3 connections)
-- **vector** (3 connections)
-- **vector** (3 connections)
-- **string** (2 connections)
-- **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
-- **Parser** (1 connections)
-- **closing** (1 connections) — `src/audio/MidiInHost.hpp`
-- **configIndex** (1 connections) — `src/audio/MidiInHost.hpp`
-- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
-- **hdrs** (1 connections) — `src/audio/MidiInHost.hpp`
-- **name** (1 connections) — `src/audio/MidiInHost.hpp`
-- **owner** (1 connections) — `src/audio/MidiInHost.hpp`
-- **parser** (1 connections) — `src/audio/MidiInHost.hpp`
-- **src** (1 connections) — `src/audio/MidiInHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
-- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
-- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
-- **name** (1 connections) — `src/audio/MidiInHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
-- *... and 5 more nodes in this community*
+- **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
+- **main()** (15 connections) — `tools/run_falcon_sound.py`
+- **wave** (6 connections)
+- **lod()** (5 connections) — `tools/run_falcon_dsp.py`
+- **write_audio_in()** (5 connections) — `tools/run_falcon_sound.py`
+- **judge_adc()** (4 connections) — `tools/run_falcon_sound.py`
+- **judge_ramp()** (3 connections) — `tools/run_falcon_sound.py`
+- **sine_hz()** (3 connections) — `tools/run_falcon_sound.py`
+- **Fichier .LOD (ASCII de Motorola) : P:0 = jmp $40, le programme en P:$40 ;…** (1 connections) — `tools/run_falcon_dsp.py`
+- **Sinus de AIN_HZ à mi-échelle, WAV mono 16 bits à AIN_RATE Hz.** (1 connections) — `tools/run_falcon_sound.py`
+- **Fréquence par passages à zéro (montants) et crête d'une voie.** (1 connections) — `tools/run_falcon_sound.py`
+- **Carré du PSG sur les deux voies du tampon enregistré : rend (erreur, résumé).** (1 connections) — `tools/run_falcon_sound.py`
+- **Rampe en dent de scie sur une voie, l'opposé sur l'autre ; `period` en…** (1 connections) — `tools/run_falcon_sound.py`
+- **Falcon030 : un programme AUTO joue une rampe 16 bits stéréo par le DMA son du…** (1 connections) — `tools/run_falcon_sound.py`
 
 ## Relationships
 
-- [Community 220](Community_220.md) (8 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 446](Community_446.md) (1 shared connections)
+- [Community 139](Community_139.md) (10 shared connections)
+- [Community 117](Community_117.md) (6 shared connections)
+- [Community 646](Community_646.md) (5 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 233](Community_233.md) (4 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiZones.hpp`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 55 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

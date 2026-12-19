@@ -1,6 +1,6 @@
 # Community 89
 
-> 92 nodes
+> 91 nodes
 
 ## Key Concepts
 
@@ -19,7 +19,6 @@
 - **.loadProm()** (4 connections) — `src/io/Ne2000.hpp`
 - **.page3Write()** (4 connections) — `src/io/Ne2000.hpp`
 - **.localDmaOff()** (4 connections) — `src/io/Ne2000.hpp`
-- **.nicReset()** (4 connections) — `src/net/NetBackend.hpp`
 - **.advanceRemoteDma()** (3 connections) — `src/io/Ne2000.hpp`
 - **.cartRead()** (3 connections) — `src/io/Ne2000.hpp`
 - **.loadConfig()** (3 connections) — `src/io/Ne2000.hpp`
@@ -29,32 +28,33 @@
 - **.page1Read()** (3 connections) — `src/io/Ne2000.hpp`
 - **.page1Write()** (3 connections) — `src/io/Ne2000.hpp`
 - **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
-- *... and 67 more nodes in this community*
+- **.page3Read()** (3 connections) — `src/io/Ne2000.hpp`
+- *... and 66 more nodes in this community*
 
 ## Relationships
 
-- [Community 40](Community_40.md) (8 shared connections)
-- [Community 800](Community_800.md) (6 shared connections)
-- [Community 291](Community_291.md) (5 shared connections)
+- [Community 100](Community_100.md) (8 shared connections)
+- [Community 800](Community_800.md) (5 shared connections)
+- [Community 291](Community_291.md) (4 shared connections)
 - [Community 19](Community_19.md) (4 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 504](Community_504.md) (2 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/Ne2000.cpp`
 - `src/io/Ne2000.hpp`
-- `src/net/NetBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 153 (83%)
-- INFERRED: 31 (17%)
+- EXTRACTED: 152 (84%)
+- INFERRED: 29 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

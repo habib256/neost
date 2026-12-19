@@ -1,47 +1,53 @@
 # Community 222
 
-> 25 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **Registers** (25 connections) — `src/io/Nova.hpp`
-- **array** (1 connections)
-- **attr** (1 connections) — `src/io/Nova.hpp`
-- **attrData** (1 connections) — `src/io/Nova.hpp`
-- **attrIndex** (1 connections) — `src/io/Nova.hpp`
-- **crtc** (1 connections) — `src/io/Nova.hpp`
-- **crtcIndex** (1 connections) — `src/io/Nova.hpp`
-- **dacCommand** (1 connections) — `src/io/Nova.hpp`
-- **dacMaskReads** (1 connections) — `src/io/Nova.hpp`
-- **dacRead** (1 connections) — `src/io/Nova.hpp`
-- **dacReading** (1 connections) — `src/io/Nova.hpp`
-- **dacWrite** (1 connections) — `src/io/Nova.hpp`
-- **feature** (1 connections) — `src/io/Nova.hpp`
-- **gdc** (1 connections) — `src/io/Nova.hpp`
-- **gdcIndex** (1 connections) — `src/io/Nova.hpp`
-- **key** (1 connections) — `src/io/Nova.hpp`
-- **latches** (1 connections) — `src/io/Nova.hpp`
-- **misc** (1 connections) — `src/io/Nova.hpp`
-- **modeControl** (1 connections) — `src/io/Nova.hpp`
-- **palette** (1 connections) — `src/io/Nova.hpp`
-- **pelMask** (1 connections) — `src/io/Nova.hpp`
-- **segment** (1 connections) — `src/io/Nova.hpp`
-- **seq** (1 connections) — `src/io/Nova.hpp`
-- **seqIndex** (1 connections) — `src/io/Nova.hpp`
-- **subsystem** (1 connections) — `src/io/Nova.hpp`
+- **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
+- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
+- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
+- **Scheduler** (4 connections)
+- **Bus** (3 connections)
+- **.poke16()** (2 connections) — `tests/selftest_logic.cpp`
+- **.peek16()** (2 connections) — `tests/selftest_logic.cpp`
+- **.setMode()** (2 connections) — `tests/selftest_logic.cpp`
+- **.setDmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
+- **.dmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
+- **Mfp** (2 connections)
+- **blit** (1 connections) — `tests/selftest_logic.cpp`
+- **bus** (1 connections) — `tests/selftest_logic.cpp`
+- **sched** (1 connections) — `tests/selftest_logic.cpp`
+- **Blitter** (1 connections)
+- **Fdc** (1 connections)
+- **Ikbd** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/selftest_logic.cpp`
+- **fdc** (1 connections) — `tests/selftest_logic.cpp`
+- **mfp** (1 connections) — `tests/selftest_logic.cpp`
+- **psg** (1 connections) — `tests/selftest_logic.cpp`
+- **sched** (1 connections) — `tests/selftest_logic.cpp`
+- **ikbd** (1 connections) — `tests/selftest_logic.cpp`
+- **mfp** (1 connections) — `tests/selftest_logic.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 81](Community_81.md) (1 shared connections)
+- [Community 605](Community_605.md) (6 shared connections)
+- [Community 128](Community_128.md) (3 shared connections)
+- [Community 206](Community_206.md) (3 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Nova.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 40 (89%)
+- INFERRED: 5 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

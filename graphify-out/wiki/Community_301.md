@@ -1,53 +1,44 @@
 # Community 301
 
-> 24 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Fpu** (55 connections) — `src/io/Fpu.hpp`
-- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
-- **.trace()** (2 connections) — `src/io/Fpu.hpp`
-- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
-- **BASE** (1 connections) — `src/io/Fpu.hpp`
-- **buf_** (1 connections) — `src/io/Fpu.hpp`
-- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
-- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
-- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
-- **cmd_** (1 connections) — `src/io/Fpu.hpp`
-- **END** (1 connections) — `src/io/Fpu.hpp`
-- **excVector_** (1 connections) — `src/io/Fpu.hpp`
-- **fp_** (1 connections) — `src/io/Fpu.hpp`
-- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
-- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
-- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
-- **latch_** (1 connections) — `src/io/Fpu.hpp`
-- **pad0_** (1 connections) — `src/io/Fpu.hpp`
-- **pad1_** (1 connections) — `src/io/Fpu.hpp`
-- **pad2_** (1 connections) — `src/io/Fpu.hpp`
-- **pad3_** (1 connections) — `src/io/Fpu.hpp`
-- **present** (1 connections) — `src/io/Fpu.hpp`
-- **response_** (1 connections) — `src/io/Fpu.hpp`
-- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
+- **IkbdHeld.hpp** (11 connections) — `src/io/IkbdHeld.hpp`
+- **Held** (10 connections) — `src/io/IkbdHeld.hpp`
+- **capture()** (7 connections) — `src/io/IkbdHeld.hpp`
+- **restore()** (7 connections) — `src/io/IkbdHeld.hpp`
+- **.hostJoystick()** (4 connections) — `src/io/Ikbd.hpp`
+- **.hostButtons()** (3 connections) — `src/io/Ikbd.hpp`
+- **.hostKeyDown()** (3 connections) — `src/io/Ikbd.hpp`
+- **captureFrom()** (3 connections) — `src/io/IkbdHeld.hpp`
+- **restoreTo()** (3 connections) — `src/io/IkbdHeld.hpp`
+- **Ikbd** (2 connections)
+- **joy0** (1 connections) — `src/io/IkbdHeld.hpp`
+- **joy1** (1 connections) — `src/io/IkbdHeld.hpp`
+- **keys** (1 connections) — `src/io/IkbdHeld.hpp`
+- **left** (1 connections) — `src/io/IkbdHeld.hpp`
+- **right** (1 connections) — `src/io/IkbdHeld.hpp`
 
 ## Relationships
 
-- [Community 153](Community_153.md) (27 shared connections)
-- [Community 670](Community_670.md) (2 shared connections)
-- [Community 638](Community_638.md) (1 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
 - [Community 800](Community_800.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
-- [Community 801](Community_801.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `src/io/Ikbd.hpp`
+- `src/io/IkbdHeld.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (91%)
-- INFERRED: 5 (9%)
+- EXTRACTED: 27 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

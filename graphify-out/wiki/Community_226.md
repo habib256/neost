@@ -1,57 +1,61 @@
 # Community 226
 
-> 24 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
-- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
-- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
-- **L'image : zoom adaptatif et shaders** (5 connections) — `docs/LIBRETRO.md`
-- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
-- **string** (1 connections)
-- **barrel** (1 connections) — `src/gui/CrtParams.h`
-- **brightness** (1 connections) — `src/gui/CrtParams.h`
-- **centerLighting** (1 connections) — `src/gui/CrtParams.h`
-- **contrast** (1 connections) — `src/gui/CrtParams.h`
-- **hue** (1 connections) — `src/gui/CrtParams.h`
-- **luminanceGain** (1 connections) — `src/gui/CrtParams.h`
-- **persistence** (1 connections) — `src/gui/CrtParams.h`
-- **phosphorGamma** (1 connections) — `src/gui/CrtParams.h`
-- **saturation** (1 connections) — `src/gui/CrtParams.h`
-- **scanlines** (1 connections) — `src/gui/CrtParams.h`
-- **Aperture** (1 connections) — `src/gui/CrtParams.h`
-- **Dot** (1 connections) — `src/gui/CrtParams.h`
-- **Off** (1 connections) — `src/gui/CrtParams.h`
-- **Triad** (1 connections) — `src/gui/CrtParams.h`
-- **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
-- **sharpness** (1 connections) — `src/gui/CrtParams.h`
-- **Le reste du métier, à hauteur de POM2** (1 connections) — `docs/LIBRETRO.md`
-- **Shaders : ce qu'un shader slang peut savoir** (1 connections) — `docs/LIBRETRO.md`
+- **DebugReport.cpp** (34 connections) — `src/core/DebugReport.cpp`
+- **Out** (22 connections) — `src/core/DebugReport.cpp`
+- **report()** (19 connections) — `src/core/DebugReport.cpp`
+- **Machine** (17 connections)
+- **videlView()** (11 connections) — `src/core/DebugReport.cpp`
+- **ideView()** (10 connections) — `src/core/DebugReport.cpp`
+- **mmuView()** (10 connections) — `src/core/DebugReport.cpp`
+- **rtcView()** (10 connections) — `src/core/DebugReport.cpp`
+- **sccView()** (10 connections) — `src/core/DebugReport.cpp`
+- **views()** (9 connections) — `src/core/DebugReport.cpp`
+- **cpuView()** (8 connections) — `src/core/DebugReport.cpp`
+- **nvramLoad()** (8 connections) — `src/core/DebugReport.cpp`
+- **nvramStore()** (8 connections) — `src/core/DebugReport.cpp`
+- **string** (8 connections)
+- **NvramImage** (8 connections) — `src/core/DebugReport.hpp`
+- **mfpView()** (6 connections) — `src/core/DebugReport.cpp`
+- **available()** (5 connections) — `src/core/DebugReport.cpp`
+- **fpuView()** (5 connections) — `src/core/DebugReport.cpp`
+- **scuView()** (5 connections) — `src/core/DebugReport.cpp`
+- **translationLine()** (5 connections) — `src/core/DebugReport.cpp`
+- **parseHex()** (4 connections) — `src/core/DebugReport.cpp`
+- **toHex()** (4 connections) — `src/core/DebugReport.cpp`
+- **falconModeText()** (3 connections) — `src/core/DebugReport.cpp`
+- **nvramChecksumOk()** (3 connections) — `src/core/DebugReport.cpp`
+- **nvramFixChecksum()** (3 connections) — `src/core/DebugReport.cpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 43](Community_43.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 719](Community_719.md) (1 shared connections)
-- [Community 823](Community_823.md) (1 shared connections)
+- [Community 541](Community_541.md) (13 shared connections)
+- [Community 172](Community_172.md) (5 shared connections)
+- [Community 133](Community_133.md) (4 shared connections)
+- [Community 163](Community_163.md) (4 shared connections)
+- [Community 85](Community_85.md) (4 shared connections)
+- [Community 64](Community_64.md) (4 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 225](Community_225.md) (2 shared connections)
+- [Community 170](Community_170.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/LIBRETRO.md`
-- `src/gui/CrtEffectStack.h`
-- `src/gui/CrtParams.h`
-- `src/gui/CrtUi.cpp`
+- `src/core/DebugReport.cpp`
+- `src/core/DebugReport.hpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (91%)
-- INFERRED: 3 (9%)
+- EXTRACTED: 120 (74%)
+- INFERRED: 42 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

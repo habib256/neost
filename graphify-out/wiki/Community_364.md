@@ -1,18 +1,14 @@
 # Community 364
 
-> 39 nodes
+> 18 nodes
 
 ## Key Concepts
 
 - **AndroidRoms.hpp** (24 connections) — `src/android/AndroidRoms.hpp`
 - **testAndroidRoms()** (20 connections) — `tests/selftest_logic.cpp`
-- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
-- **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
 - **string** (10 connections)
 - **parseAndroidHw()** (7 connections) — `src/android/AndroidRoms.hpp`
 - **parseAndroidRomChoice()** (7 connections) — `src/android/AndroidRoms.hpp`
-- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
-- **AndroidMenu::refreshDrives()** (5 connections) — `src/android/AndroidMenu.cpp`
 - **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
 - **androidTrim()** (5 connections) — `src/android/AndroidRoms.hpp`
 - **androidCdExt()** (4 connections) — `src/android/AndroidRoms.hpp`
@@ -26,39 +22,30 @@
 - **androidIdIndex()** (3 connections) — `src/android/AndroidRoms.hpp`
 - **androidRomFirstOfFile()** (3 connections) — `src/android/AndroidRoms.hpp`
 - **size_t** (2 connections)
-- **2026-12-05 — Frontends du TT et du Falcon essayés pour de vrai** (2 connections) — `CHANGELOG.md`
-- **2026-12-05 — Obnoxious tranchée, remise fiea du 68030, Audio In au banc, TT-RAM partout** (2 connections) — `CHANGELOG.md`
-- **ROM et trace** (2 connections) — `docs/TT_BRINGUP.md`
-- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 359](Community_359.md) (8 shared connections)
-- [Community 592](Community_592.md) (7 shared connections)
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 92](Community_92.md) (3 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 97](Community_97.md) (1 shared connections)
-- [Community 396](Community_396.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 624](Community_624.md) (7 shared connections)
+- [Community 128](Community_128.md) (7 shared connections)
+- [Community 40](Community_40.md) (4 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 462](Community_462.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 286](Community_286.md) (2 shared connections)
+- [Community 800](Community_800.md) (2 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
+- [Community 808](Community_808.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/TT_BRINGUP.md`
-- `src/android/AndroidMenu.cpp`
 - `src/android/AndroidRoms.hpp`
-- `src/core/MachineType.hpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 81 (74%)
-- INFERRED: 28 (26%)
+- EXTRACTED: 57 (76%)
+- INFERRED: 18 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

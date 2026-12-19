@@ -1,60 +1,59 @@
 # Community 37
 
-> 49 nodes
+> 58 nodes
 
 ## Key Concepts
 
-- **RomImage** (19 connections) — `src/core/FirmwareCatalog.hpp`
-- **FirmwareCatalog.cpp** (19 connections) — `src/core/FirmwareCatalog.cpp`
-- **Pending** (12 connections) — `src/gui/TosInstall.cpp`
-- **testLevels()** (11 connections) — `tests/levels_logic.cpp`
-- **inspectRom()** (9 connections) — `src/core/FirmwareCatalog.cpp`
-- **RomInstall** (8 connections) — `src/core/FirmwareCatalog.hpp`
-- **KnownTos** (8 connections) — `src/core/FirmwareCatalog.hpp`
-- **planRomInstall()** (8 connections) — `src/core/FirmwareCatalog.cpp`
-- **machinesForTos()** (7 connections) — `src/core/FirmwareCatalog.cpp`
-- **RomVerdict** (6 connections) — `src/core/FirmwareCatalog.hpp`
-- **expectedTosSize()** (6 connections) — `src/core/FirmwareCatalog.cpp`
-- **romLabel()** (6 connections) — `src/core/FirmwareCatalog.cpp`
-- **scanRoms()** (6 connections) — `src/core/FirmwareCatalog.cpp`
-- **string** (6 connections)
-- **verdictChip()** (4 connections) — `src/gui/RomsWindow.cpp`
-- **write()** (4 connections) — `tests/levels_logic.cpp`
-- **lower()** (3 connections) — `src/core/FirmwareCatalog.cpp`
-- **check()** (3 connections) — `tests/levels_logic.cpp`
-- **vector** (3 connections)
-- **tosCountryName()** (2 connections) — `src/core/FirmwareCatalog.cpp`
-- **string** (2 connections)
-- **string** (2 connections)
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **vector** (1 connections)
-- *... and 24 more nodes in this community*
+- **GmSynth** (50 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth.cpp** (19 connections) — `src/audio/GmSynth.cpp`
+- **testGmSynth()** (13 connections) — `tests/selftest_logic.cpp`
+- **.open()** (7 connections) — `src/audio/GmSynth.hpp`
+- **.byteAt()** (6 connections) — `src/audio/GmSynth.hpp`
+- **Held** (5 connections) — `src/audio/GmSynth.hpp`
+- **.apply()** (5 connections) — `src/audio/GmSynth.hpp`
+- **.render()** (5 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth::available()** (5 connections) — `src/audio/GmSynth.cpp`
+- **.lastError()** (5 connections) — `src/audio/GmSynth.hpp`
+- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
+- **Event** (4 connections) — `src/audio/GmSynth.hpp`
+- **.hold()** (4 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth::panic()** (4 connections) — `src/audio/GmSynth.cpp`
+- **.soundFont()** (4 connections) — `src/audio/GmSynth.hpp`
+- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
+- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
+- **GmSynth::replayHeld()** (3 connections) — `src/audio/GmSynth.cpp`
+- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
+- **string** (3 connections)
+- **.replayHeld()** (2 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
+- **.heldControl()** (2 connections) — `src/audio/GmSynth.hpp`
+- **.heldProgram()** (2 connections) — `src/audio/GmSynth.hpp`
+- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 359](Community_359.md) (14 shared connections)
-- [Community 757](Community_757.md) (8 shared connections)
-- [Community 405](Community_405.md) (7 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 588](Community_588.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
-- [Community 771](Community_771.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 42](Community_42.md) (11 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 128](Community_128.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 447](Community_447.md) (2 shared connections)
+- [Community 392](Community_392.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 663](Community_663.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/FirmwareCatalog.cpp`
-- `src/core/FirmwareCatalog.hpp`
-- `src/gui/RomsWindow.cpp`
-- `src/gui/TosInstall.cpp`
-- `tests/levels_logic.cpp`
+- `src/audio/GmSynth.cpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 95 (88%)
-- INFERRED: 13 (12%)
+- EXTRACTED: 89 (77%)
+- INFERRED: 26 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

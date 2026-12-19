@@ -1,27 +1,27 @@
 # Community 807
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **5. Cartouche de diagnostic Atari, RTC RP5C15, SCC Z85C30** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Disque SCSI** (5 connections) — `docs/TT_BRINGUP.md`
+- **Commandes et messages de la cible** (1 connections) — `docs/TT_BRINGUP.md`
+- **Lecteur de CD-ROM** (1 connections) — `docs/TT_BRINGUP.md`
+- **Registre de contrôle du DMAC et cibles multiples** (1 connections) — `docs/TT_BRINGUP.md`
 
 ## Relationships
 
-- [Community 692](Community_692.md) (1 shared connections)
+- [Community 286](Community_286.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- `docs/TT_BRINGUP.md`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 4 (80%)
+- INFERRED: 1 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

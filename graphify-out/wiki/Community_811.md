@@ -1,29 +1,25 @@
 # Community 811
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Rig** (9 connections) — `tests/mfp_pulse_logic.cpp`
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **expiredA** (1 connections) — `tests/mfp_pulse_logic.cpp`
-- **expiredB** (1 connections) — `tests/mfp_pulse_logic.cpp`
-- **mfp** (1 connections) — `tests/mfp_pulse_logic.cpp`
-- **sched** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **View** (4 connections) — `src/core/DisasmNav.hpp`
+- **cursor** (1 connections) — `src/core/DisasmNav.hpp`
+- **rows** (1 connections) — `src/core/DisasmNav.hpp`
+- **top** (1 connections) — `src/core/DisasmNav.hpp`
 
 ## Relationships
 
-- [Community 419](Community_419.md) (2 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_pulse_logic.cpp`
+- `src/core/DisasmNav.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

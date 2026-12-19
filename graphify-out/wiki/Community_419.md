@@ -1,78 +1,64 @@
 # Community 419
 
-> 198 nodes
+> 99 nodes
 
 ## Key Concepts
 
-- **.runTo()** (114 connections) — `src/core/Scheduler.hpp`
-- **.setCallback()** (103 connections) — `src/core/Scheduler.hpp`
-- **.write8()** (74 connections) — `src/io/Mfp.hpp`
-- **.read8()** (72 connections) — `src/io/Mfp.hpp`
-- **.setLiveClock()** (69 connections) — `src/core/Scheduler.hpp`
-- **.nextDue()** (59 connections) — `src/core/Scheduler.hpp`
-- **.rawCyclesUntil()** (51 connections) — `src/core/Scheduler.hpp`
-- **.now()** (44 connections) — `src/core/Scheduler.hpp`
-- **.serialize()** (42 connections) — `src/core/Scheduler.hpp`
-- **.reset()** (41 connections) — `src/io/Fdc.hpp`
-- **.reset()** (40 connections) — `src/core/YM2149.hpp`
-- **.write8()** (28 connections) — `src/io/Ikbd.hpp`
-- **.setScheduler()** (28 connections) — `src/io/Fdc.hpp`
-- **.setPortASink()** (26 connections) — `src/core/YM2149.hpp`
-- **testDmaSoundMono()** (25 connections) — `tests/dmasound_mono_logic.cpp`
-- **.setScheduler()** (24 connections) — `src/io/Mfp.hpp`
-- **.setHostWriteBack()** (23 connections) — `src/io/Fdc.hpp`
-- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (23 connections) — `CHANGELOG.md`
-- **.serialize()** (21 connections) — `src/io/Mfp.hpp`
-- **.cyclesUntil()** (21 connections) — `src/core/Scheduler.hpp`
-- **testMfpAsyncBreak()** (21 connections) — `tests/mfp_async_break_logic.cpp`
-- **.setScheduler()** (20 connections) — `src/io/Ikbd.hpp`
-- **testFdcTiming()** (18 connections) — `tests/fdc_timing_logic.cpp`
-- **testMfpTurnaround()** (18 connections) — `tests/mfp_turnaround_logic.cpp`
-- **.setSoundSink()** (17 connections) — `src/io/Fdc.hpp`
-- *... and 173 more nodes in this community*
+- **.read8()** (28 connections) — `src/io/Ikbd.hpp`
+- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
+- **Rig** (15 connections) — `tests/ikbd_pause_logic.cpp`
+- **Rig** (15 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **Rig** (13 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **Rig** (13 connections) — `tests/touch_hold_logic.cpp`
+- **Rig** (12 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **Rig** (12 connections) — `tests/ikbd_acia_reset_logic.cpp`
+- **Rig** (12 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **.cmd()** (3 connections) — `tests/ikbd_pause_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.due()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.advance()** (3 connections) — `tests/touch_hold_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
+- **.at()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.at()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_acia_reset_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_pause_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **.ready()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **.status()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.status()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
+- *... and 74 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (110 shared connections)
-- [Community 592](Community_592.md) (54 shared connections)
-- [Community 728](Community_728.md) (53 shared connections)
-- [Community 405](Community_405.md) (44 shared connections)
-- [Community 12](Community_12.md) (40 shared connections)
-- [Community 25](Community_25.md) (35 shared connections)
-- [Community 7](Community_7.md) (35 shared connections)
-- [Community 545](Community_545.md) (33 shared connections)
-- [Community 447](Community_447.md) (32 shared connections)
-- [Community 206](Community_206.md) (26 shared connections)
-- [Community 85](Community_85.md) (24 shared connections)
-- [Community 292](Community_292.md) (22 shared connections)
+- [Community 605](Community_605.md) (28 shared connections)
+- [Community 7](Community_7.md) (9 shared connections)
+- [Community 405](Community_405.md) (8 shared connections)
+- [Community 592](Community_592.md) (7 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 509](Community_509.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Blitter.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Scheduler.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/Fdc.hpp`
 - `src/io/Ikbd.hpp`
-- `src/io/Mfp.hpp`
-- `tests/acsi_transfer_logic.cpp`
-- `tests/acsi_write_destination_logic.cpp`
-- `tests/blitter_rmw_logic.cpp`
-- `tests/cdrom_logic.cpp`
-- `tests/dmasound_microwire_byte_logic.cpp`
-- `tests/dmasound_microwire_timing_logic.cpp`
-- `tests/dmasound_mono_logic.cpp`
-- `tests/falcon_ide_logic.cpp`
-- `tests/fdc_acsi_logic.cpp`
-- `tests/fdc_force_interrupt_logic.cpp`
-- `tests/fdc_live_media_logic.cpp`
+- `tests/ikbd_acia_format_logic.cpp`
+- `tests/ikbd_acia_init_logic.cpp`
+- `tests/ikbd_acia_reset_logic.cpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
+- `tests/ikbd_mouse_monitor_logic.cpp`
+- `tests/ikbd_pause_logic.cpp`
+- `tests/ikbd_response_logic.cpp`
+- `tests/touch_hold_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 349 (23%)
-- INFERRED: 1145 (77%)
+- EXTRACTED: 115 (73%)
+- INFERRED: 43 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

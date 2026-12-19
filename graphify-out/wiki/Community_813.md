@@ -1,27 +1,25 @@
 # Community 813
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Link** (6 connections) — `tests/dsp56001_logic.cpp`
-- **.dspSsiPlayRequest()** (1 connections) — `tests/dsp56001_logic.cpp`
-- **.dspSsiRecordFrame()** (1 connections) — `tests/dsp56001_logic.cpp`
-- **frames** (1 connections) — `tests/dsp56001_logic.cpp`
-- **play** (1 connections) — `tests/dsp56001_logic.cpp`
+- **** (4 connections) — `src/io/IpfImage.hpp`
+- **CELL_0** (1 connections) — `src/io/IpfImage.hpp`
+- **CELL_1** (1 connections) — `src/io/IpfImage.hpp`
+- **CELL_WEAK** (1 connections) — `src/io/IpfImage.hpp`
 
 ## Relationships
 
-- [Community 163](Community_163.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
+- [Community 800](Community_800.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dsp56001_logic.cpp`
+- `src/io/IpfImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,61 +1,58 @@
 # Community 287
 
-> 40 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
-- **state_lost_logic.cpp** (19 connections) — `tests/state_lost_logic.cpp`
-- **follow()** (8 connections) — `tests/hog_rig.hpp`
-- **unpark()** (7 connections) — `tests/hog_rig.hpp`
-- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
-- **park()** (6 connections) — `tests/hog_rig.hpp`
-- **isLoad()** (6 connections) — `tests/state_lost_logic.cpp`
-- **isRollback()** (6 connections) — `tests/state_lost_logic.cpp`
-- **provoke()** (6 connections) — `tests/state_lost_logic.cpp`
-- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
-- **How** (5 connections) — `tests/state_lost_logic.cpp`
-- **.backup()** (5 connections) — `src/core/StateArchive.hpp`
-- **bare()** (5 connections) — `tests/hog_rig.hpp`
-- **boot()** (5 connections) — `tests/hog_rig.hpp`
-- **Machine** (5 connections)
-- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
-- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
-- **.blank()** (3 connections) — `src/core/StateArchive.hpp`
-- **.fail()** (3 connections) — `src/core/StateArchive.hpp`
-- **.trial()** (3 connections) — `src/core/StateArchive.hpp`
-- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
-- **resign()** (3 connections) — `tests/hog_rig.hpp`
-- **vector** (3 connections)
-- **StateArchive** (3 connections)
-- **new** (3 connections)
-- *... and 15 more nodes in this community*
+- **size** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_init()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **firmwarePath()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **systemNeostDir()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **.setFrameFiberDefault()** (6 connections) — `src/core/Machine.hpp`
+- **orderOptions()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **buildOptions()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_memory_data()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **performanceEnabled()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_memory_size()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **Comparer les images** (3 connections) — `docs/STEEM_DIVERGENCES.md`
+- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **Mire de timing** (2 connections) — `docs/STEEM_DIVERGENCES.md`
+- **retro_environment_t** (1 connections)
+- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (13 shared connections)
-- [Community 10](Community_10.md) (11 shared connections)
-- [Community 292](Community_292.md) (10 shared connections)
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
+- [Community 207](Community_207.md) (17 shared connections)
+- [Community 846](Community_846.md) (16 shared connections)
+- [Community 284](Community_284.md) (8 shared connections)
+- [Community 823](Community_823.md) (3 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 172](Community_172.md) (2 shared connections)
+- [Community 299](Community_299.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
+- [Community 329](Community_329.md) (1 shared connections)
+- [Community 401](Community_401.md) (1 shared connections)
+- [Community 806](Community_806.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/StateArchive.hpp`
-- `tests/hog_rig.hpp`
-- `tests/state_lost_logic.cpp`
-- `tests/state_refusal_logic.cpp`
+- `docs/STEEM_DIVERGENCES.md`
+- `src/core/Machine.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 68 (63%)
-- INFERRED: 40 (37%)
+- EXTRACTED: 82 (93%)
+- INFERRED: 6 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,54 +1,62 @@
 # Community 154
 
-> 40 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **run_etalons.py** (36 connections) — `tools/run_etalons.py`
-- **main()** (15 connections) — `tools/run_etalons.py`
-- **run_one()** (14 connections) — `tools/run_etalons.py`
-- **run_timed()** (10 connections) — `tools/run_etalons.py`
-- **oracle_scan_pick()** (8 connections) — `tools/run_etalons.py`
-- **.check_cases()** (7 connections) — `tools/check_suite_result.py`
-- **headless_cmd()** (7 connections) — `tools/run_etalons.py`
-- **Path** (7 connections)
-- **run_headless_capture()** (6 connections) — `tools/run_etalons.py`
-- **CoverageTests** (5 connections) — `tools/check_suite_result.py`
-- **compare_shots()** (5 connections) — `tools/run_etalons.py`
-- **missing_disk()** (5 connections) — `tools/run_etalons.py`
-- **oracle_blocker()** (5 connections) — `tools/run_etalons.py`
-- **run_hatari_oracle()** (5 connections) — `tools/run_etalons.py`
-- **verify_refs()** (5 connections) — `tools/run_etalons.py`
-- **oracle_env()** (4 connections) — `tools/run_etalons.py`
-- **_ref_content()** (4 connections) — `tools/run_etalons.py`
-- **resolve_ref()** (4 connections) — `tools/run_etalons.py`
-- **uses_media()** (4 connections) — `tools/run_etalons.py`
-- **ensure_disk()** (3 connections) — `tools/run_etalons.py`
-- **ladder_errors()** (3 connections) — `tools/run_etalons.py`
-- **load_manifest()** (3 connections) — `tools/run_etalons.py`
-- **_png_dims()** (3 connections) — `tools/run_etalons.py`
-- **rom_is_free()** (3 connections) — `tools/run_etalons.py`
-- **_run_one_buffered()** (3 connections) — `tools/run_etalons.py`
-- *... and 15 more nodes in this community*
+- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
+- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
+- **.write8()** (11 connections) — `src/io/Rtc.hpp`
+- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
+- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
+- **.read8()** (7 connections) — `src/io/Rtc.hpp`
+- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
+- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
+- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
+- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
+- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
+- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
+- **.rdRtc()** (3 connections) — `src/core/Bus.hpp`
+- **.wrRtc()** (3 connections) — `src/core/Bus.hpp`
+- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
+- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_timer_logic.cpp`
+- **address()** (2 connections) — `tests/rtc_write_only_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_write_only_logic.cpp`
+- **function** (2 connections)
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (21 shared connections)
-- [Community 557](Community_557.md) (4 shared connections)
-- [Community 253](Community_253.md) (1 shared connections)
-- [Community 354](Community_354.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 70](Community_70.md) (19 shared connections)
+- [Community 592](Community_592.md) (8 shared connections)
+- [Community 405](Community_405.md) (7 shared connections)
+- [Community 128](Community_128.md) (6 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 800](Community_800.md) (4 shared connections)
+- [Community 678](Community_678.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `tools/check_suite_result.py`
-- `tools/run_etalons.py`
+- `src/core/Bus.hpp`
+- `src/io/Rtc.hpp`
+- `tests/rtc_bank_logic.cpp`
+- `tests/rtc_elapsed_differential_logic.cpp`
+- `tests/rtc_long_phase_logic.cpp`
+- `tests/rtc_timer_logic.cpp`
+- `tests/rtc_write_only_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 108 (96%)
-- INFERRED: 4 (4%)
+- EXTRACTED: 60 (56%)
+- INFERRED: 47 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

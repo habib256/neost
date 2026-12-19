@@ -4,35 +4,26 @@
 
 ## Key Concepts
 
-- **Architecture** (8 connections) — `DEV.md`
-- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
-- **.read8()** (2 connections) — `src/core/MmuGlue.hpp`
-- **.write8()** (2 connections) — `src/core/MmuGlue.hpp`
-- **memConfig_** (1 connections) — `src/core/MmuGlue.hpp`
+- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
+- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
+- **Machine** (2 connections)
+- **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 303](Community_303.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
-- [Community 546](Community_546.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 301](Community_301.md) (1 shared connections)
-- [Community 518](Community_518.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 396](Community_396.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 153](Community_153.md) (2 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/core/MmuGlue.hpp`
+- `tests/cpu_glue_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (44%)
-- INFERRED: 9 (56%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

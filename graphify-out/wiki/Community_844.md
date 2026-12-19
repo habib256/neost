@@ -4,25 +4,23 @@
 
 ## Key Concepts
 
-- **pickBootRom()** (6 connections) — `src/web/main_web.cpp`
-- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
-- **MachinePreset** (3 connections)
-- **string** (2 connections)
+- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **count** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_absent_track_logic.cpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (4 shared connections)
-- [Community 68](Community_68.md) (4 shared connections)
-- [Community 173](Community_173.md) (1 shared connections)
+- [Community 800](Community_800.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `tests/stx_absent_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (77%)
-- INFERRED: 3 (23%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

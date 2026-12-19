@@ -1,46 +1,49 @@
 # Community 401
 
-> 20 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **ArchState** (15 connections) — `src/core/Cpu68k.hpp`
-- **ArchState** (12 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::beginStepOut()** (6 connections) — `src/core/Cpu68k.cpp`
-- **Cpu68k::beginStepOver()** (6 connections) — `src/core/Cpu68k.cpp`
-- **.runToAddress()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.clearBreakpointHit()** (4 connections) — `src/core/Cpu68k.hpp`
-- **.skipBreakpointOnce()** (4 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::archState()** (4 connections) — `src/core/Cpu68k.cpp`
-- **isStopped()** (4 connections) — `src/core/Cpu68k.cpp`
-- **a** (2 connections) — `src/core/Cpu68k.hpp`
-- **busClock** (2 connections) — `src/core/Cpu68k.hpp`
-- **d** (2 connections) — `src/core/Cpu68k.hpp`
-- **halted** (2 connections) — `src/core/Cpu68k.hpp`
-- **irc** (2 connections) — `src/core/Cpu68k.hpp`
-- **ird** (2 connections) — `src/core/Cpu68k.hpp`
-- **pc0** (2 connections) — `src/core/Cpu68k.hpp`
-- **sr** (2 connections) — `src/core/Cpu68k.hpp`
-- **ssp** (2 connections) — `src/core/Cpu68k.hpp`
-- **stopped** (2 connections) — `src/core/Cpu68k.hpp`
-- **usp** (2 connections) — `src/core/Cpu68k.hpp`
+- **PerfWindow** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **floppyBadges()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **array** (7 connections)
+- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **protectDrive()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **driveAWiring()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **resyncKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **Fdc** (3 connections)
+- **.add()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **count** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **.mean()** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **.peak()** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **next** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **samples** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **total** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **dc** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **highHz** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **low** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **lowHz** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (14 shared connections)
-- [Community 383](Community_383.md) (2 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 2](Community_2.md) (1 shared connections)
+- [Community 846](Community_846.md) (8 shared connections)
+- [Community 207](Community_207.md) (5 shared connections)
+- [Community 284](Community_284.md) (4 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 99](Community_99.md) (1 shared connections)
+- [Community 287](Community_287.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 299](Community_299.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (92%)
-- INFERRED: 4 (8%)
+- EXTRACTED: 38 (88%)
+- INFERRED: 5 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,20 +4,20 @@
 
 ## Key Concepts
 
-- **SmallRam** (6 connections) — `tests/debug_launch_logic.cpp`
-- **.read()** (1 connections) — `tests/debug_launch_logic.cpp`
-- **.write()** (1 connections) — `tests/debug_launch_logic.cpp`
-- **map** (1 connections)
-- **paint::Memory** (1 connections)
-- **bytes** (1 connections) — `tests/debug_launch_logic.cpp`
+- **JoystickMode** (6 connections) — `src/io/Ikbd.hpp`
+- **JOY_AUTO** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_FIRE** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_KEYCODE** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_MONITOR** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_OFF** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/debug_launch_logic.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 

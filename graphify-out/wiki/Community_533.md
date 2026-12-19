@@ -4,37 +4,37 @@
 
 ## Key Concepts
 
-- **NoticeState** (10 connections) — `src/gui/NetDiskNotice.cpp`
-- **NetCardAdvice** (6 connections) — `src/io/FloppyCatalog.hpp`
-- **netDiskLogState()** (3 connections) — `src/gui/NetDiskNotice.cpp`
-- **string** (2 connections)
-- **set** (1 connections)
-- **advice** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **asked** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **card** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **declined** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **driver** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **path** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **None** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **Offer** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **PortTaken** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **PixelMap** (21 connections) — `src/core/BeamInspect.hpp`
+- **bytesPer16Pixels** (1 connections) — `src/core/BeamInspect.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/BeamInspect.hpp`
+- **deEndCycle** (1 connections) — `src/core/BeamInspect.hpp`
+- **deStartCycle** (1 connections) — `src/core/BeamInspect.hpp`
+- **displayLines** (1 connections) — `src/core/BeamInspect.hpp`
+- **firstLine** (1 connections) — `src/core/BeamInspect.hpp`
+- **height** (1 connections) — `src/core/BeamInspect.hpp`
+- **linesPerFrame** (1 connections) — `src/core/BeamInspect.hpp`
+- **pixelsPerCycle** (1 connections) — `src/core/BeamInspect.hpp`
+- **topRow** (1 connections) — `src/core/BeamInspect.hpp`
+- **valid** (1 connections) — `src/core/BeamInspect.hpp`
+- **visFirstCycle** (1 connections) — `src/core/BeamInspect.hpp`
+- **width** (1 connections) — `src/core/BeamInspect.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 571](Community_571.md) (1 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
+- [Community 454](Community_454.md) (2 shared connections)
+- [Community 485](Community_485.md) (2 shared connections)
+- [Community 800](Community_800.md) (2 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 546](Community_546.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NetDiskNotice.cpp`
-- `src/io/FloppyCatalog.hpp`
+- `src/core/BeamInspect.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

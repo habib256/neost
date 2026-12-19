@@ -1,24 +1,24 @@
 # Community 794
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Oracle** (7 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.bit()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.raw()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **left** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **state** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **value** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **Stop** (7 connections) — `src/core/BreakList.hpp`
+- **index** (1 connections) — `src/core/BreakList.hpp`
+- **known** (1 connections) — `src/core/BreakList.hpp`
+- **reason** (1 connections) — `src/core/BreakList.hpp`
+- **resume** (1 connections) — `src/core/BreakList.hpp`
 
 ## Relationships
 
-- [Community 728](Community_728.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_reset_logic.cpp`
+- `src/core/BreakList.hpp`
 
 ## Audit Trail
 

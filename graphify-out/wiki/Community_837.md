@@ -1,27 +1,26 @@
 # Community 837
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Output** (7 connections) — `src/core/Crossbar.hpp`
-- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
-- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
-- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
+- **Kind** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **FINITE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **INF** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **NaN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
+- [Community 169](Community_169.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `extern/moira/Moira/FPU/FpuEnv.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

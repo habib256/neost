@@ -1,63 +1,44 @@
 # Community 376
 
-> 43 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Archive.cpp** (32 connections) — `src/util/Archive.cpp`
-- **Reader::SevenZip** (16 connections) — `src/util/Archive.cpp`
-- **.open()** (13 connections) — `src/util/Archive.hpp`
-- **.extract()** (12 connections) — `src/util/Archive.hpp`
-- **vector** (12 connections)
-- **extractZip()** (10 connections) — `src/util/Archive.cpp`
-- **gunzip()** (10 connections) — `src/util/Archive.cpp`
-- **listZip()** (9 connections) — `src/util/Archive.cpp`
-- **Débogage headless (l'outil n°1)** (9 connections) — `DEV.md`
-- **MemInStream** (8 connections) — `src/util/Archive.cpp`
-- **string** (8 connections)
-- **fail()** (7 connections) — `src/util/Archive.cpp`
-- **inflateRaw()** (5 connections) — `src/util/Archive.cpp`
-- **utf16ToUtf8()** (5 connections) — `src/util/Archive.cpp`
-- **isGzip()** (4 connections) — `src/util/Archive.cpp`
-- **isZip()** (4 connections) — `src/util/Archive.cpp`
-- **le16()** (4 connections) — `src/util/Archive.cpp`
-- **le32()** (4 connections) — `src/util/Archive.cpp`
-- **safeMemberPath()** (4 connections) — `src/util/Archive.cpp`
-- **szError()** (4 connections) — `src/util/Archive.cpp`
-- **size_t** (4 connections)
-- **LookToRead2_CreateVTable()** (3 connections) — `extern/lzma/7zStream.c`
-- **decodePng()** (3 connections) — `src/util/Archive.cpp`
-- **is7z()** (3 connections) — `src/util/Archive.cpp`
-- **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
-- *... and 18 more nodes in this community*
+- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
 
 ## Relationships
 
-- [Community 235](Community_235.md) (7 shared connections)
-- [Community 164](Community_164.md) (6 shared connections)
-- [Community 166](Community_166.md) (4 shared connections)
-- [Community 285](Community_285.md) (2 shared connections)
-- [Community 122](Community_122.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 770](Community_770.md) (2 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 206](Community_206.md) (5 shared connections)
+- [Community 605](Community_605.md) (4 shared connections)
 - [Community 800](Community_800.md) (1 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `extern/lzma/7zStream.c`
-- `extern/lzma/7zTypes.h`
-- `src/util/Archive.cpp`
-- `src/util/Archive.hpp`
+- `tests/acsi_write_destination_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 108 (86%)
-- INFERRED: 18 (14%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

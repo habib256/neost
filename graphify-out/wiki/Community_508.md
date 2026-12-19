@@ -1,34 +1,30 @@
 # Community 508
 
-> 11 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Échelle des références** (11 connections) — `docs/REFERENCE_LADDER.md`
-- **Les verdicts hors étalons pixel** (2 connections) — `docs/REFERENCE_LADDER.md`
-- **Ce que le modèle confirme déjà** (1 connections) — `docs/REFERENCE_LADDER.md`
-- **L'échelon `rtl`** (1 connections) — `docs/REFERENCE_LADDER.md`
-- **Les documents primaires** (1 connections) — `docs/REFERENCE_LADDER.md`
-- **Les règles d'arbitrage** (1 connections) — `docs/REFERENCE_LADDER.md`
-- **Les échelons** (1 connections) — `docs/REFERENCE_LADDER.md`
-- **Quand le RTL se trompe (2026-11-04)** (1 connections) — `docs/REFERENCE_LADDER.md`
-- **Quand une fiche lue à la lettre bloque le logiciel réel (2026-11-04)** (1 connections) — `docs/REFERENCE_LADDER.md`
-- **Recensement des grades** (1 connections) — `docs/REFERENCE_LADDER.md`
-- **Sans machine réelle** (1 connections) — `docs/REFERENCE_LADDER.md`
+- **DateTime** (8 connections) — `src/io/Rtc.hpp`
+- **day** (1 connections) — `src/io/Rtc.hpp`
+- **hour** (1 connections) — `src/io/Rtc.hpp`
+- **min** (1 connections) — `src/io/Rtc.hpp`
+- **month** (1 connections) — `src/io/Rtc.hpp`
+- **sec** (1 connections) — `src/io/Rtc.hpp`
+- **wday** (1 connections) — `src/io/Rtc.hpp`
+- **year** (1 connections) — `src/io/Rtc.hpp`
 
 ## Relationships
 
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/REFERENCE_LADDER.md`
+- `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

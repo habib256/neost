@@ -1,26 +1,25 @@
 # Community 821
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **FingerprintCache** (6 connections) — `src/io/CompDisks.hpp`
-- **file_time_type** (1 connections)
-- **uintmax_t** (1 connections)
-- **checksum** (1 connections) — `src/io/CompDisks.hpp`
-- **modified** (1 connections) — `src/io/CompDisks.hpp`
+- **Checks** (4 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **.equal()** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **count** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **failures** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 300](Community_300.md) (2 shared connections)
+- [Community 800](Community_800.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.hpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

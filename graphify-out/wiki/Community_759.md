@@ -4,28 +4,30 @@
 
 ## Key Concepts
 
-- **make_blitter_test.py** (8 connections) — `tools/make_blitter_test.py`
-- **dbra()** (3 connections) — `tools/make_blitter_test.py`
-- **w()** (3 connections) — `tools/make_blitter_test.py`
-- **bra_s()** (2 connections) — `tools/make_blitter_test.py`
-- **l()** (2 connections) — `tools/make_blitter_test.py`
-- **label()** (2 connections) — `tools/make_blitter_test.py`
-- **wsum()** (2 connections) — `tools/make_blitter_test.py`
+- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **archiveBits()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **checkArchiveType()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **runtime_error** (1 connections)
 
 ## Relationships
 
-- [Community 696](Community_696.md) (4 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
+- [Community 800](Community_800.md) (3 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 411](Community_411.md) (2 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_blitter_test.py`
+- `extern/moira/Moira/MoiraSerialization.h`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 14 (88%)
+- INFERRED: 2 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,37 +1,31 @@
 # Community 828
 
-> 11 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **stx_sector_rewrite_logic.cpp** (17 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **testStxSectorRewrite()** (7 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **main()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **failures** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **.findModel()** (4 connections) — `src/io/EscpPrinter.hpp`
+- **.initialize()** (4 connections) — `src/io/EscpPrinter.hpp`
+- **.setModel()** (4 connections) — `src/io/EscpPrinter.hpp`
+- **.defaultTabs()** (2 connections) — `src/io/EscpPrinter.hpp`
+- **EscpPrinter::initialize()** (2 connections) — `src/io/EscpPrinter.cpp`
+- **EscpPrinter::powerOn()** (2 connections) — `src/io/EscpPrinter.cpp`
 
 ## Relationships
 
-- [Community 800](Community_800.md) (6 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 728](Community_728.md) (2 shared connections)
-- [Community 72](Community_72.md) (2 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 149](Community_149.md) (5 shared connections)
+- [Community 115](Community_115.md) (4 shared connections)
+- [Community 433](Community_433.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_sector_rewrite_logic.cpp`
+- `src/io/EscpPrinter.cpp`
+- `src/io/EscpPrinter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 9 (64%)
+- INFERRED: 5 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

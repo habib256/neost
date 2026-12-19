@@ -1,68 +1,46 @@
 # Community 203
 
-> 31 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
-- **.ioAccessWidth()** (10 connections) — `src/core/Bus.hpp`
-- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
-- **MFP 68901, RTC RP5C15, YM2149 — survol** (8 connections) — `docs/MAME_DIVERGENCES.md`
-- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
-- **.rdStePads()** (7 connections) — `src/core/Bus.hpp`
-- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **.wrMfp()** (6 connections) — `src/core/Bus.hpp`
-- **.addPsgWaitCycles()** (5 connections) — `src/core/Cpu68k.hpp`
-- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
-- **.rdPsg()** (4 connections) — `src/core/Bus.hpp`
-- **.read8()** (4 connections) — `src/core/YM2149.hpp`
-- **Faux positifs** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.checkPendingInterrupts()** (3 connections) — `src/io/Mfp.hpp`
-- **docs/HATARI_DIVERGENCES.md** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Socle matériel (2026-12-04)** (3 connections) — `docs/FALCON_BRINGUP.md`
-- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.addMfpWaitCycles()** (2 connections) — `src/core/Cpu68k.hpp`
-- **.addMfpWaitCycles()** (2 connections) — `src/core/Cpu68k.hpp`
-- **portReadHook_** (2 connections) — `src/core/YM2149.hpp`
-- **2026-12-10 — Bus errors du TT et du Falcon rejoués, sources de grade A recensées** (2 connections) — `CHANGELOG.md`
-- **DEV.md** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Sources et usages dans NeoST** (2 connections) — `docs/HARDWARE_SOURCES.md`
-- **CHANGELOG.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- *... and 6 more nodes in this community*
+- **GemdosContent** (27 connections) — `src/io/GemdosContent.hpp`
+- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
+- **.clear()** (4 connections) — `src/io/GemdosContent.hpp`
+- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
+- **string** (3 connections)
+- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
+- **GemdosContent::replacedAll()** (2 connections) — `src/io/GemdosContent.cpp`
+- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
+- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
+- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
+- **map** (1 connections)
+- **size_t** (1 connections)
+- **clock_** (1 connections) — `src/io/GemdosContent.hpp`
+- **files_** (1 connections) — `src/io/GemdosContent.hpp`
+- **path_** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxFiles** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 303](Community_303.md) (10 shared connections)
-- [Community 14](Community_14.md) (8 shared connections)
-- [Community 27](Community_27.md) (8 shared connections)
-- [Community 36](Community_36.md) (5 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 206](Community_206.md) (3 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 419](Community_419.md) (2 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 396](Community_396.md) (1 shared connections)
+- [Community 410](Community_410.md) (10 shared connections)
+- [Community 185](Community_185.md) (3 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 800](Community_800.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/FALCON_BRINGUP.md`
-- `docs/HARDWARE_SOURCES.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/MAME_DIVERGENCES.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/Mfp.hpp`
+- `src/io/GemdosContent.cpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (46%)
-- INFERRED: 50 (54%)
+- EXTRACTED: 33 (89%)
+- INFERRED: 4 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

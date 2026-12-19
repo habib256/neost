@@ -1,6 +1,6 @@
 # App
 
-> God node · 427 connections · `src/gui/App.hpp`
+> God node · 447 connections · `src/gui/App.hpp`
 
 **Community:** [Community 1](Community_1.md)
 
@@ -8,6 +8,7 @@
 
 ### contains
 - App.cpp `EXTRACTED`
+- App.hpp `EXTRACTED`
 - App.hpp `EXTRACTED`
 - WorkstationRun `EXTRACTED`
 - DebuggerUi `EXTRACTED`
@@ -61,7 +62,7 @@
 - .chooseExistingWorkstation() `EXTRACTED`
 - App::midiInApply() `EXTRACTED`
 - .memViewOpen() `EXTRACTED`
-- *…and 44 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 63 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - Config `EXTRACTED`

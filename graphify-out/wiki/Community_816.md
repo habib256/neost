@@ -1,26 +1,26 @@
 # Community 816
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Held** (5 connections) — `src/audio/GmSynth.hpp`
-- **.Held()** (1 connections) — `src/audio/GmSynth.hpp`
-- **bend** (1 connections) — `src/audio/GmSynth.hpp`
-- **cc** (1 connections) — `src/audio/GmSynth.hpp`
-- **program** (1 connections) — `src/audio/GmSynth.hpp`
+- **HardDiskSlots** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **acsi** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ide** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **scsi** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 207](Community_207.md) (2 shared connections)
+- [Community 846](Community_846.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

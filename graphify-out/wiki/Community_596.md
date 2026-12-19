@@ -1,44 +1,31 @@
 # Community 596
 
-> 15 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **IkbdHeld.hpp** (11 connections) — `src/io/IkbdHeld.hpp`
-- **Held** (10 connections) — `src/io/IkbdHeld.hpp`
-- **capture()** (7 connections) — `src/io/IkbdHeld.hpp`
-- **restore()** (7 connections) — `src/io/IkbdHeld.hpp`
-- **.hostJoystick()** (4 connections) — `src/io/Ikbd.hpp`
-- **.hostButtons()** (3 connections) — `src/io/Ikbd.hpp`
-- **.hostKeyDown()** (3 connections) — `src/io/Ikbd.hpp`
-- **captureFrom()** (3 connections) — `src/io/IkbdHeld.hpp`
-- **restoreTo()** (3 connections) — `src/io/IkbdHeld.hpp`
-- **Ikbd** (2 connections)
-- **joy0** (1 connections) — `src/io/IkbdHeld.hpp`
-- **joy1** (1 connections) — `src/io/IkbdHeld.hpp`
-- **keys** (1 connections) — `src/io/IkbdHeld.hpp`
-- **left** (1 connections) — `src/io/IkbdHeld.hpp`
-- **right** (1 connections) — `src/io/IkbdHeld.hpp`
+- **make_vblank_test.py** (8 connections) — `tools/make_vblank_test.py`
+- **w()** (5 connections) — `tools/make_vblank_test.py`
+- **delay()** (4 connections) — `tools/make_vblank_test.py`
+- **relative()** (4 connections) — `tools/make_vblank_test.py`
+- **bra()** (3 connections) — `tools/make_vblank_test.py`
+- **label()** (3 connections) — `tools/make_vblank_test.py`
+- **Disquette libre : retrait bas PAL et VBlank, ancrés par VBL/STOP. on :…** (1 connections) — `tools/make_vblank_test.py`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdHeld.hpp`
+- `tools/make_vblank_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 14 (82%)
+- INFERRED: 3 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

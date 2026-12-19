@@ -1,35 +1,35 @@
 # Community 705
 
-> 8 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **NfClipboard.hpp** (8 connections) — `src/gui/NfClipboard.hpp`
-- **nfclipboard_mac.mm** (5 connections) — `tests/nfclipboard_mac.mm`
-- **connectNfClipboard()** (4 connections) — `src/gui/NfClipboard.hpp`
-- **appkit** (3 connections)
-- **GLFWwindow** (2 connections) — `src/gui/NfClipboard.hpp`
-- **NfClipboard_mac.mm** (2 connections) — `src/gui/NfClipboard_mac.mm`
-- **NSPasteboard** (1 connections) — `src/gui/NfClipboard.hpp`
-- **NatFeats** (1 connections)
+- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
+- **string** (7 connections)
+- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
+- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
+- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
+- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
+- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
+- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
+- **bytes** (1 connections) — `src/io/StxImage.hpp`
+- **present** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
+- [Community 67](Community_67.md) (7 shared connections)
+- [Community 181](Community_181.md) (7 shared connections)
+- [Community 212](Community_212.md) (2 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NfClipboard.hpp`
-- `src/gui/NfClipboard_mac.mm`
-- `tests/nfclipboard_mac.mm`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 25 (76%)
+- INFERRED: 8 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

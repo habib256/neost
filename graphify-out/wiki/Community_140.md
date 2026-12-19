@@ -1,58 +1,54 @@
 # Community 140
 
-> 26 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
-- **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
-- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
-- **IoBlock** (6 connections) — `src/core/Bus.hpp`
-- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
-- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
-- **MmioRange** (5 connections) — `src/core/Bus.hpp`
-- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
-- **Bus::Bus()** (4 connections) — `src/core/Bus.cpp`
-- **Bus::machineIoBlocks()** (4 connections) — `src/core/Bus.cpp`
-- **.mbit()** (4 connections) — `src/core/Bus.hpp`
-- **.mmioChipAt()** (4 connections) — `src/core/Bus.hpp`
-- **size_t** (4 connections)
-- **vector** (3 connections)
-- **Le Bus** (3 connections) — `DEV.md`
-- **hi** (1 connections) — `src/core/Bus.hpp`
-- **lo** (1 connections) — `src/core/Bus.hpp`
-- **longName** (1 connections) — `src/core/Bus.hpp`
-- **name** (1 connections) — `src/core/Bus.hpp`
-- **hi** (1 connections) — `src/core/Bus.hpp`
-- **lo** (1 connections) — `src/core/Bus.hpp`
-- **name** (1 connections) — `src/core/Bus.hpp`
-- **hi** (1 connections) — `src/core/Bus.hpp`
-- **lo** (1 connections) — `src/core/Bus.hpp`
-- **machines** (1 connections) — `src/core/Bus.hpp`
-- *... and 1 more nodes in this community*
+- **state_** (42 connections) — `src/core/NfHostFs.hpp`
+- **.move()** (22 connections) — `src/core/NfHostFs.cpp`
+- **string** (15 connections)
+- **.openFile()** (13 connections) — `src/core/NfHostFs.cpp`
+- **Fd** (12 connections) — `src/core/NfHostFs.cpp`
+- **.findChild()** (11 connections) — `src/core/NfHostFs.cpp`
+- **.mount()** (9 connections) — `src/core/NfHostFs.hpp`
+- **.openDirectory()** (8 connections) — `src/core/NfHostFs.cpp`
+- **.parentOf()** (8 connections) — `src/core/NfHostFs.cpp`
+- **toAtari()** (8 connections) — `src/core/NfHostFs.cpp`
+- **component()** (7 connections) — `src/core/NfHostFs.cpp`
+- **.detach()** (6 connections) — `src/core/NfHostFs.cpp`
+- **subtree()** (5 connections) — `src/core/NfHostFs.cpp`
+- **string_view** (5 connections)
+- **string_view** (5 connections)
+- **.Fd()** (4 connections) — `src/core/NfHostFs.cpp`
+- **hostOpenRoot()** (4 connections) — `src/core/NfHostFs.cpp`
+- **.operator=()** (3 connections) — `src/core/NfHostFs.cpp`
+- **.~Fd()** (2 connections) — `src/core/NfHostFs.cpp`
+- **optional** (2 connections)
+- **.State()** (1 connections) — `src/core/NfHostFs.cpp`
+- **unordered_map** (1 connections)
+- **val** (1 connections) — `src/core/NfHostFs.cpp`
+- **cookies** (1 connections) — `src/core/NfHostFs.cpp`
+- **dev** (1 connections) — `src/core/NfHostFs.cpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (11 shared connections)
-- [Community 303](Community_303.md) (11 shared connections)
-- [Community 359](Community_359.md) (4 shared connections)
-- [Community 592](Community_592.md) (3 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 203](Community_203.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 546](Community_546.md) (1 shared connections)
+- [Community 497](Community_497.md) (57 shared connections)
+- [Community 256](Community_256.md) (5 shared connections)
+- [Community 62](Community_62.md) (5 shared connections)
+- [Community 537](Community_537.md) (4 shared connections)
+- [Community 504](Community_504.md) (2 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
+- `src/core/NfHostFs.cpp`
+- `src/core/NfHostFs.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (77%)
-- INFERRED: 15 (23%)
+- EXTRACTED: 133 (95%)
+- INFERRED: 7 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

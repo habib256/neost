@@ -1,6 +1,6 @@
 # Community 410
 
-> 27 nodes
+> 26 nodes
 
 ## Key Concepts
 
@@ -25,24 +25,24 @@
 - **blocksFor()** (3 connections) — `src/io/GemdosContent.cpp`
 - **mix()** (3 connections) — `src/io/GemdosContent.cpp`
 - **size_t** (3 connections)
-- **GemdosContent::replacedAll()** (2 connections) — `src/io/GemdosContent.cpp`
 - **.~Reader()** (1 connections) — `src/io/GemdosContent.cpp`
 - **.operator=()** (1 connections) — `src/io/GemdosContent.cpp`
 - **vector** (1 connections)
-- *... and 2 more nodes in this community*
+- **fd_** (1 connections) — `src/io/GemdosContent.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 406](Community_406.md) (10 shared connections)
-- [Community 549](Community_549.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
+- [Community 203](Community_203.md) (10 shared connections)
+- [Community 389](Community_389.md) (4 shared connections)
+- [Community 185](Community_185.md) (2 shared connections)
+- [Community 663](Community_663.md) (2 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 19](Community_19.md) (1 shared connections)
 - [Community 3](Community_3.md) (1 shared connections)
+- [Community 800](Community_800.md) (1 shared connections)
 - [Community 459](Community_459.md) (1 shared connections)
-- [Community 531](Community_531.md) (1 shared connections)
 - [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
@@ -53,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 68 (86%)
+- EXTRACTED: 67 (86%)
 - INFERRED: 11 (14%)
 - AMBIGUOUS: 0 (0%)
 

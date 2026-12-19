@@ -1,53 +1,66 @@
 # Community 314
 
-> 17 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
-- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
-- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.acsiDmaTransfer()** (4 connections) — `src/io/Fdc.hpp`
-- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
-- **.isWrite()** (4 connections) — `src/io/Acsi.hpp`
-- **.onAcsiIrq()** (3 connections) — `src/io/Fdc.hpp`
-- **.dmaError()** (3 connections) — `src/io/Acsi.hpp`
-- **.markDmaRangeError()** (3 connections) — `src/io/Acsi.hpp`
-- **Patchs TOS : ce qu'ils contournent (audit du 2026-11-04)** (3 connections) — `docs/HATARI_AUTOMATION.md`
-- **SCSI du TT** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.byteCount()** (2 connections) — `src/io/Acsi.hpp`
-- **.setIcdOk()** (2 connections) — `src/io/Acsi.hpp`
-- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
+- **machineHasBlitter()** (11 connections) — `src/core/MachineType.hpp`
+- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
+- **areSiblingImages()** (10 connections) — `src/io/MediaScan.cpp`
+- **string** (9 connections)
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
+- **sameGameOtherDisk()** (7 connections) — `src/io/MediaScan.cpp`
+- **7. 📦 Livraison et interface** (7 connections) — `TODO.md`
+- **gameDisks()** (6 connections) — `src/io/MediaScan.cpp`
+- **groupLibraryDisks()** (6 connections) — `src/io/MediaScan.cpp`
+- **Cœur libretro** (6 connections) — `TODO.md`
+- **Bus::buildIoFault()** (5 connections) — `src/core/Bus.cpp`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **lowerOf()** (5 connections) — `src/io/MediaScan.cpp`
+- **MissingHw** (4 connections) — `src/core/MachineType.hpp`
+- **diskMarker()** (4 connections) — `src/io/MediaScan.cpp`
+- **size_t** (4 connections)
+- **3. Types de machine** (4 connections) — `docs/HYPOTHESES_ST.md`
+- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
+- **diskIndexToken()** (3 connections) — `src/io/MediaScan.cpp`
+- **vector** (3 connections)
+- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
+- **.claimsBlitter()** (2 connections) — `src/core/Bus.hpp`
+- **.claimsDmaSnd()** (2 connections) — `src/core/Bus.hpp`
+- **chip** (1 connections) — `src/core/MachineType.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (13 shared connections)
-- [Community 548](Community_548.md) (11 shared connections)
-- [Community 103](Community_103.md) (6 shared connections)
-- [Community 206](Community_206.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 303](Community_303.md) (2 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 253](Community_253.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 273](Community_273.md) (1 shared connections)
-- [Community 619](Community_619.md) (1 shared connections)
+- [Community 757](Community_757.md) (14 shared connections)
+- [Community 40](Community_40.md) (5 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 299](Community_299.md) (3 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 846](Community_846.md) (2 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_AUTOMATION.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Acsi.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `CHANGELOG.md`
+- `TODO.md`
+- `docs/HYPOTHESES_ST.md`
+- `src/android/AndroidMenu.cpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/MachineType.hpp`
+- `src/io/MediaScan.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (38%)
-- INFERRED: 38 (62%)
+- EXTRACTED: 57 (55%)
+- INFERRED: 46 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

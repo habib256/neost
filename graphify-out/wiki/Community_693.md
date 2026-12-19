@@ -1,9 +1,10 @@
 # Community 693
 
-> 23 nodes
+> 25 nodes
 
 ## Key Concepts
 
+- **PaintFiles.cpp** (45 connections) — `src/gui/PaintFiles.cpp`
 - **drawPaintFiles()** (19 connections) — `src/gui/PaintFiles.cpp`
 - **load()** (10 connections) — `src/gui/PaintFiles.cpp`
 - **App** (10 connections)
@@ -27,19 +28,22 @@
 - **pollConversion()** (2 connections) — `src/gui/PaintFiles.cpp`
 - **Bytes** (2 connections) — `src/gui/PaintFiles.cpp`
 - **Machine** (2 connections)
+- **future** (2 connections)
 
 ## Relationships
 
-- [Community 405](Community_405.md) (18 shared connections)
-- [Community 541](Community_541.md) (5 shared connections)
-- [Community 289](Community_289.md) (4 shared connections)
-- [Community 191](Community_191.md) (4 shared connections)
-- [Community 182](Community_182.md) (3 shared connections)
-- [Community 172](Community_172.md) (3 shared connections)
-- [Community 756](Community_756.md) (1 shared connections)
+- [Community 757](Community_757.md) (10 shared connections)
+- [Community 289](Community_289.md) (6 shared connections)
+- [Community 541](Community_541.md) (6 shared connections)
+- [Community 505](Community_505.md) (4 shared connections)
+- [Community 191](Community_191.md) (3 shared connections)
+- [Community 663](Community_663.md) (3 shared connections)
+- [Community 753](Community_753.md) (2 shared connections)
+- [Community 182](Community_182.md) (2 shared connections)
+- [Community 392](Community_392.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 800](Community_800.md) (2 shared connections)
 - [Community 51](Community_51.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 714](Community_714.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 68 (80%)
-- INFERRED: 17 (20%)
+- EXTRACTED: 96 (85%)
+- INFERRED: 17 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

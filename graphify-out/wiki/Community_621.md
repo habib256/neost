@@ -1,31 +1,49 @@
 # Community 621
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **WrittenTrack.cpp** (7 connections) — `src/io/WrittenTrack.cpp`
-- **decode()** (6 connections) — `src/io/WrittenTrack.cpp`
-- **parseReadback()** (5 connections) — `src/io/WrittenTrack.cpp`
-- **readback()** (5 connections) — `src/io/WrittenTrack.cpp`
-- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
-- **vector** (4 connections)
-- **Sector** (4 connections)
-- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **4. FDC / DMA disque / ACSI (fdc.c, floppy.c, floppies/*, hdc.c)** (13 connections) — `docs/HATARI_MAPPING.md`
+- **dmaAddressMask()** (10 connections) — `src/io/Fdc.cpp`
+- **.mediaCopyBytes()** (7 connections) — `src/io/Fdc.hpp`
+- **.writeDmaAddressByte()** (6 connections) — `src/io/Fdc.hpp`
+- **hasStxSignature()** (4 connections) — `src/io/Fdc.cpp`
+- **size_t** (4 connections)
+- **.updateReadAddress()** (3 connections) — `src/io/Fdc.hpp`
+- **.writeTrackBuffer()** (3 connections) — `src/io/Fdc.hpp`
+- **.onVbl()** (3 connections) — `src/core/Machine.hpp`
+- **.markDmaRangeError()** (3 connections) — `src/io/Acsi.hpp`
+- **dmaMaskAddressHigh()** (3 connections) — `src/io/Fdc.cpp`
+- **set** (1 connections)
 
 ## Relationships
 
-- [Community 800](Community_800.md) (2 shared connections)
-- [Community 561](Community_561.md) (1 shared connections)
+- [Community 12](Community_12.md) (15 shared connections)
+- [Community 103](Community_103.md) (4 shared connections)
+- [Community 51](Community_51.md) (3 shared connections)
+- [Community 206](Community_206.md) (3 shared connections)
+- [Community 212](Community_212.md) (3 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 545](Community_545.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
+- [Community 273](Community_273.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/WrittenTrack.cpp`
+- `docs/HATARI_MAPPING.md`
+- `src/core/Machine.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 32 (67%)
+- INFERRED: 16 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

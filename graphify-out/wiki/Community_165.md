@@ -1,37 +1,55 @@
 # Community 165
 
-> 13 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **BeamPosition** (20 connections) — `src/core/BeamPos.hpp`
-- **cycle** (1 connections) — `src/core/BeamPos.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/BeamPos.hpp`
-- **deEnd** (1 connections) — `src/core/BeamPos.hpp`
-- **deStart** (1 connections) — `src/core/BeamPos.hpp`
-- **displayLines** (1 connections) — `src/core/BeamPos.hpp`
-- **drawnRows** (1 connections) — `src/core/BeamPos.hpp`
-- **firstDisplayLine** (1 connections) — `src/core/BeamPos.hpp`
-- **frames** (1 connections) — `src/core/BeamPos.hpp`
-- **hasCycle** (1 connections) — `src/core/BeamPos.hpp`
-- **line** (1 connections) — `src/core/BeamPos.hpp`
-- **linesPerFrame** (1 connections) — `src/core/BeamPos.hpp`
-- **valid** (1 connections) — `src/core/BeamPos.hpp`
+- **ArchiveDisks.cpp** (31 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackArchive()** (25 connections) — `src/util/ArchiveDisks.cpp`
+- **string** (13 connections)
+- **unpackGemdos()** (10 connections) — `src/util/ArchiveDisks.cpp`
+- **extOf()** (7 connections) — `src/util/ArchiveDisks.cpp`
+- **lowerOf()** (7 connections) — `src/util/ArchiveDisks.cpp`
+- **vector** (7 connections)
+- **ArchiveEntry** (6 connections) — `src/util/ArchiveDisks.cpp`
+- **path** (6 connections)
+- **ArchiveUse** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackedFloppies()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **cachedUnpackDir()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **isMacMetadata()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **readAll()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackFloppies()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackMedia()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **usableArchivePath()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **writeIfAbsent()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **isZipArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackGemdosZip()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **size_t** (1 connections)
+- **uintmax_t** (1 connections)
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 483](Community_483.md) (5 shared connections)
-- [Community 157](Community_157.md) (2 shared connections)
-- [Community 719](Community_719.md) (1 shared connections)
+- [Community 235](Community_235.md) (7 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 207](Community_207.md) (4 shared connections)
+- [Community 663](Community_663.md) (3 shared connections)
+- [Community 166](Community_166.md) (2 shared connections)
+- [Community 800](Community_800.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamPos.hpp`
+- `src/util/ArchiveDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 87 (87%)
+- INFERRED: 13 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

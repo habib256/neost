@@ -1,60 +1,47 @@
 # Community 613
 
-> 39 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **WorkstationSession.cpp** (40 connections) — `src/gui/WorkstationSession.cpp`
-- **App** (16 connections)
-- **Then** (13 connections) — `src/gui/App.hpp`
-- **drawWorkstationSession()** (9 connections) — `src/gui/WorkstationSession.cpp`
+- **WorkstationShutdown** (22 connections) — `src/WorkstationBoot.hpp`
+- **drawStuck()** (9 connections) — `src/gui/WorkstationSession.cpp`
 - **workstationGuestExited()** (9 connections) — `src/gui/WorkstationSession.cpp`
-- **drawQuestion()** (8 connections) — `src/gui/WorkstationSession.cpp`
-- **workstationHold()** (8 connections) — `src/gui/WorkstationSession.cpp`
-- **carryOn()** (7 connections) — `src/gui/WorkstationSession.cpp`
-- **App::workstationShutDown()** (6 connections) — `src/gui/WorkstationSession.cpp`
-- **screenAnchor()** (6 connections) — `src/gui/WorkstationSession.cpp`
-- **drawHelp()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **drawPoweredOff()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **since()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **workstationFastPacing()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **xaaesUp()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **drawShutdownBanner()** (4 connections) — `src/gui/WorkstationSession.cpp`
-- **workstationHoldModelChange()** (4 connections) — `src/gui/WorkstationSession.cpp`
-- **.workstationGuestUp()** (3 connections) — `src/gui/App.hpp`
-- **App::requestQuit()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **App::workstationPersist()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **logText()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **onWindowClose()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **questionText()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **workstationBeforeFrame()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **App::workstationBootBegin()** (2 connections) — `src/gui/WorkstationSession.cpp`
-- *... and 14 more nodes in this community*
+- **.stuck()** (4 connections) — `src/WorkstationBoot.hpp`
+- **.cancel()** (3 connections) — `src/WorkstationBoot.hpp`
+- **.keepWaiting()** (3 connections) — `src/WorkstationBoot.hpp`
+- **.stop()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.start()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.beforeFrame()** (1 connections) — `src/WorkstationBoot.hpp`
+- **.seconds()** (1 connections) — `src/WorkstationBoot.hpp`
+- **drawn_** (1 connections) — `src/WorkstationBoot.hpp`
+- **drawnBefore_** (1 connections) — `src/WorkstationBoot.hpp`
+- **first_** (1 connections) — `src/WorkstationBoot.hpp`
+- **frame_** (1 connections) — `src/WorkstationBoot.hpp`
+- **kAlertSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **kAnswerSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **kSettleSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **quiet_** (1 connections) — `src/WorkstationBoot.hpp`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (12 shared connections)
-- [Community 377](Community_377.md) (10 shared connections)
-- [Community 783](Community_783.md) (8 shared connections)
-- [Community 541](Community_541.md) (6 shared connections)
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
+- [Community 381](Community_381.md) (8 shared connections)
+- [Community 377](Community_377.md) (5 shared connections)
+- [Community 783](Community_783.md) (1 shared connections)
 - [Community 437](Community_437.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 719](Community_719.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `src/WorkstationBoot.hpp`
 - `src/gui/WorkstationSession.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 101 (82%)
-- INFERRED: 22 (18%)
+- EXTRACTED: 30 (73%)
+- INFERRED: 11 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

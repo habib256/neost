@@ -1,36 +1,43 @@
 # Community 620
 
-> 15 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Reader** (17 connections) — `src/io/CompDisks.cpp`
-- **.skipValue()** (8 connections) — `src/io/CompDisks.cpp`
-- **.eat()** (6 connections) — `src/io/CompDisks.cpp`
-- **.str()** (6 connections) — `src/io/CompDisks.cpp`
-- **.ws()** (6 connections) — `src/io/CompDisks.cpp`
-- **.take()** (4 connections) — `src/io/CompDisks.cpp`
-- **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
-- **.atEnd()** (3 connections) — `src/io/CompDisks.cpp`
-- **.isSpace()** (2 connections) — `src/io/CompDisks.cpp`
-- **.Reader()** (2 connections) — `src/io/CompDisks.cpp`
-- **.fail()** (2 connections) — `src/io/CompDisks.cpp`
-- **.digits()** (2 connections) — `src/io/CompDisks.cpp`
-- **.hex4()** (2 connections) — `src/io/CompDisks.cpp`
-- **size_t** (1 connections)
-- **i_** (1 connections) — `src/io/CompDisks.cpp`
+- **NatBackend.cpp** (22 connections) — `src/net/NatBackend.cpp`
+- **impl_** (4 connections) — `src/net/NatBackend.hpp`
+- **NatBackend::close()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::isOpen()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::nicReset()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::poll()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::rxFrames()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::txFrames()** (2 connections) — `src/net/NatBackend.cpp`
+- **natallowlist** (2 connections)
+- **NatBackend::NatBackend()** (1 connections) — `src/net/NatBackend.cpp`
+- **trace** (1 connections) — `src/net/NatBackend.cpp`
+- **builtinnatbackend** (1 connections)
 
 ## Relationships
 
-- [Community 300](Community_300.md) (11 shared connections)
+- [Community 69](Community_69.md) (7 shared connections)
+- [Community 677](Community_677.md) (3 shared connections)
+- [Community 719](Community_719.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 663](Community_663.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 800](Community_800.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
+- `src/net/NatBackend.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (100%)
+- EXTRACTED: 32 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

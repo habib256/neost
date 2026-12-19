@@ -1,34 +1,37 @@
 # Community 625
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **CoreLogLevel** (6 connections) — `src/libretro/LogLevel.hpp`
-- **LogLevel.hpp** (5 connections) — `src/libretro/LogLevel.hpp`
-- **coreLogLevel()** (3 connections) — `src/libretro/LogLevel.hpp`
-- **testLogSink()** (3 connections) — `tests/libretro_frontier_logic.cpp`
-- **Debug** (1 connections) — `src/libretro/LogLevel.hpp`
-- **Error** (1 connections) — `src/libretro/LogLevel.hpp`
-- **Info** (1 connections) — `src/libretro/LogLevel.hpp`
-- **Warn** (1 connections) — `src/libretro/LogLevel.hpp`
+- **VideoWrite** (9 connections) — `src/core/VideoWriteLog.hpp`
+- **writesInLine()** (5 connections) — `src/core/BeamInspect.cpp`
+- **paletteAtLineStart()** (4 connections) — `src/core/BeamInspect.cpp`
+- **sortedByCycle()** (3 connections) — `src/core/BeamInspect.cpp`
+- **vector** (3 connections)
+- **array** (1 connections)
+- **pair** (1 connections)
+- **size_t** (1 connections)
+- **addr** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **frameCycle** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **pc** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **value** (1 connections) — `src/core/VideoWriteLog.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 207](Community_207.md) (1 shared connections)
+- [Community 485](Community_485.md) (3 shared connections)
+- [Community 546](Community_546.md) (1 shared connections)
+- [Community 800](Community_800.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/LogLevel.hpp`
-- `tests/libretro_frontier_logic.cpp`
+- `src/core/BeamInspect.cpp`
+- `src/core/VideoWriteLog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

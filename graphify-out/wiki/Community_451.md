@@ -1,33 +1,33 @@
 # Community 451
 
-> 12 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
-- **main()** (7 connections) — `tools/drive_memdiff.py`
-- **Server** (6 connections) — `tools/drive_memdiff.py`
-- **runs()** (3 connections) — `tools/drive_memdiff.py`
-- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
-- **.dump()** (3 connections) — `tools/drive_memdiff.py`
-- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
-- **read_word()** (2 connections) — `tools/drive_memdiff.py`
-- **.close()** (2 connections) — `tools/drive_memdiff.py`
-- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
-- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
-- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
+- **WebWorkstation** (12 connections) — `src/web/main_web.cpp`
+- **boot** (1 connections) — `src/web/main_web.cpp`
+- **clean** (1 connections) — `src/web/main_web.cpp`
+- **fast** (1 connections) — `src/web/main_web.cpp`
+- **fastWanted** (1 connections) — `src/web/main_web.cpp`
+- **poweredOff** (1 connections) — `src/web/main_web.cpp`
+- **shutdown** (1 connections) — `src/web/main_web.cpp`
+- **shutT0** (1 connections) — `src/web/main_web.cpp`
+- **t0** (1 connections) — `src/web/main_web.cpp`
+- **userInput** (1 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (6 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
+- [Community 613](Community_613.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/drive_memdiff.py`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

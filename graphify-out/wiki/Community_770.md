@@ -1,56 +1,29 @@
 # Community 770
 
-> 21 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **png_logic.cpp** (18 connections) — `tests/png_logic.cpp`
-- **Archive.hpp** (17 connections) — `src/util/Archive.hpp`
-- **archive_total_logic.cpp** (14 connections) — `tests/archive_total_logic.cpp`
-- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
-- **testStructure()** (6 connections) — `tests/png_logic.cpp`
-- **testEdges()** (5 connections) — `tests/png_logic.cpp`
-- **testPng()** (5 connections) — `tests/png_logic.cpp`
-- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
-- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
-- **check()** (4 connections) — `tests/png_logic.cpp`
-- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
-- **sample()** (4 connections) — `tests/png_logic.cpp`
-- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
-- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
-- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
-- **stb_image** (3 connections)
-- **be32()** (2 connections) — `tests/png_logic.cpp`
-- **vector** (2 connections)
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
+- **retro_game_geometry** (7 connections) — `src/libretro/libretro.h`
+- **aspect_ratio** (1 connections) — `src/libretro/libretro.h`
+- **base_height** (1 connections) — `src/libretro/libretro.h`
+- **base_width** (1 connections) — `src/libretro/libretro.h`
+- **max_height** (1 connections) — `src/libretro/libretro.h`
+- **max_width** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (11 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 592](Community_592.md) (3 shared connections)
-- [Community 166](Community_166.md) (3 shared connections)
-- [Community 800](Community_800.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 157](Community_157.md) (2 shared connections)
-- [Community 376](Community_376.md) (2 shared connections)
-- [Community 304](Community_304.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 207](Community_207.md) (1 shared connections)
-- [Community 235](Community_235.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Archive.hpp`
-- `tests/archive_total_logic.cpp`
-- `tests/png_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

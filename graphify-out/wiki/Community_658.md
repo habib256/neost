@@ -1,36 +1,25 @@
 # Community 658
 
-> 11 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
-- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
-- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
-- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
-- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
-- **string** (3 connections)
-- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
-- **map** (1 connections)
-- **time_point** (1 connections)
-- **asked** (1 connections) — `src/net/NatBackend.cpp`
-- **on** (1 connections) — `src/net/NatBackend.cpp`
+- **BeamInspector.hpp** (3 connections) — `src/gui/BeamInspector.hpp`
+- **BeamInspector.hpp** (3 connections) — `src/gui/BeamInspector.hpp`
+- **App** (2 connections) — `src/gui/BeamInspector.hpp`
+- **Machine** (2 connections) — `src/gui/BeamInspector.hpp`
 
 ## Relationships
 
-- [Community 69](Community_69.md) (4 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
+- `src/gui/BeamInspector.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

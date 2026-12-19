@@ -1,41 +1,26 @@
 # Community 585
 
-> 15 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **RomProbe.cpp** (13 connections) — `src/util/RomProbe.cpp`
-- **classifyPositional()** (6 connections) — `src/util/RomProbe.cpp`
-- **Positional** (5 connections) — `src/util/RomProbe.hpp`
-- **looksLikeTosHeader()** (5 connections) — `src/util/RomProbe.cpp`
-- **looksLikeTosRom()** (5 connections) — `src/util/RomProbe.cpp`
-- **isFloppyImageName()** (4 connections) — `src/util/RomProbe.cpp`
-- **tosRomSize()** (4 connections) — `src/util/RomProbe.cpp`
-- **string** (4 connections)
-- **isFloppyImageExtension()** (3 connections) — `src/util/RomProbe.cpp`
-- **tosHeader()** (2 connections) — `src/util/RomProbe.cpp`
-- **uintmax_t** (2 connections)
-- **string_view** (1 connections)
-- **Floppy** (1 connections) — `src/util/RomProbe.hpp`
-- **Invalid** (1 connections) — `src/util/RomProbe.hpp`
-- **Rom** (1 connections) — `src/util/RomProbe.hpp`
+- **.operator()()** (3 connections) — `src/core/NfHostFs.cpp`
+- **CloseDirectory** (2 connections) — `src/core/NfHostFs.cpp`
+- **HostDir** (2 connections) — `src/core/NfHostFs.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 497](Community_497.md) (2 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/RomProbe.cpp`
-- `src/util/RomProbe.hpp`
+- `src/core/NfHostFs.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 4 (80%)
+- INFERRED: 1 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

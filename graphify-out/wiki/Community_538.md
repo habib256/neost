@@ -1,41 +1,39 @@
 # Community 538
 
-> 14 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **DebugLaunch.hpp** (9 connections) — `src/core/DebugLaunch.hpp`
-- **DebugLaunch.hpp** (8 connections) — `src/core/DebugLaunch.hpp`
-- **DebugLaunch.cpp** (7 connections) — `src/core/DebugLaunch.cpp`
-- **LoadSpec** (6 connections) — `src/core/DebugLaunch.hpp`
-- **resolveAddress()** (4 connections) — `src/core/DebugLaunch.cpp`
-- **parseHex()** (3 connections) — `src/core/DebugLaunch.cpp`
-- **parseLoadSpec()** (3 connections) — `src/core/DebugLaunch.cpp`
-- **string** (3 connections)
-- **Memory** (2 connections) — `src/core/DebugLaunch.hpp`
-- **SymbolLookup** (2 connections) — `src/core/DebugLaunch.hpp`
-- **string** (1 connections)
-- **SymbolLookup** (1 connections)
-- **path** (1 connections) — `src/core/DebugLaunch.hpp`
-- **where** (1 connections) — `src/core/DebugLaunch.hpp`
+- **stx_writetrack_test.cpp** (15 connections) — `tests/stx_writetrack_test.cpp`
+- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
+- **cassert** (7 connections)
+- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
+- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
+- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **vector** (3 connections)
 
 ## Relationships
 
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 800](Community_800.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 334](Community_334.md) (1 shared connections)
-- [Community 299](Community_299.md) (1 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 800](Community_800.md) (3 shared connections)
+- [Community 663](Community_663.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
+- [Community 134](Community_134.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DebugLaunch.cpp`
-- `src/core/DebugLaunch.hpp`
+- `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

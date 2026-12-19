@@ -1,28 +1,27 @@
 # Community 689
 
-> 5 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Lines** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.count()** (2 connections) — `tests/gemdos_content_logic.cpp`
-- **.Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
-- **.~Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
-- **all** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **.beginFrame_()** (3 connections) — `src/core/Machine.hpp`
+- **Reset à chaud : la trame reste sur la grille du bus (2026-11-13)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 430](Community_430.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_content_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (50%)
+- INFERRED: 2 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

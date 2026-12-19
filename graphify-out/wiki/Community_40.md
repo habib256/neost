@@ -1,78 +1,67 @@
 # Community 40
 
-> 84 nodes
+> 72 nodes
 
 ## Key Concepts
 
-- **main()** (102 connections) — `src/headless/main_headless.cpp`
-- **Tracer** (25 connections) — `src/core/Tracer.hpp`
-- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
-- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
-- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
-- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
-- **.enabled()** (13 connections) — `src/io/Ne2000.hpp`
-- **.attached()** (12 connections) — `src/io/CartridgeKey.hpp`
-- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
-- **.etherApply()** (10 connections) — `src/gui/App.hpp`
-- **.natApply()** (10 connections) — `src/gui/App.hpp`
-- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
-- **.parseCore()** (9 connections) — `src/core/Cpu68k.hpp`
-- **.enableEtherNec()** (9 connections) — `src/core/Machine.hpp`
-- **.netUsbeeEnabled()** (9 connections) — `src/core/Machine.hpp`
-- **machineHasScc()** (9 connections) — `src/core/MachineType.hpp`
-- **drawNetDiskNotice()** (9 connections) — `src/gui/NetDiskNotice.cpp`
-- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
-- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
-- **main()** (8 connections) — `tests/nat_backend_test.cpp`
-- **.open()** (7 connections) — `src/net/NatBackend.hpp`
-- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
-- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
-- **serialLoopbackSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
-- **Cœur & boot** (7 connections) — `docs/IMPLEMENTED.md`
-- *... and 59 more nodes in this community*
+- **MachineType** (94 connections) — `src/core/MachineType.hpp`
+- **machineHas68030()** (50 connections) — `src/core/MachineType.hpp`
+- **TosInfo** (21 connections) — `src/core/TosChoice.hpp`
+- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
+- **tosRunsMachine()** (13 connections) — `src/core/TosChoice.cpp`
+- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
+- **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **TosChoice.cpp** (10 connections) — `src/core/TosChoice.cpp`
+- **.adjustMachineForTosVersion()** (9 connections) — `src/core/Machine.hpp`
+- **readTosInfo()** (9 connections) — `src/core/TosChoice.cpp`
+- **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **matchMachinePreset()** (8 connections) — `src/core/MachinePresets.cpp`
+- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
+- **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **MachinePreset** (8 connections)
+- **.finishTosSwitch_()** (7 connections) — `src/core/Machine.hpp`
+- **nativeEmuTos()** (7 connections) — `src/core/MachinePresets.cpp`
+- **aspectFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
+- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
+- **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (27 shared connections)
-- [Community 359](Community_359.md) (23 shared connections)
-- [Community 10](Community_10.md) (20 shared connections)
-- [Community 541](Community_541.md) (16 shared connections)
-- [Community 820](Community_820.md) (13 shared connections)
-- [Community 69](Community_69.md) (10 shared connections)
+- [Community 359](Community_359.md) (17 shared connections)
+- [Community 207](Community_207.md) (16 shared connections)
+- [Community 14](Community_14.md) (14 shared connections)
+- [Community 541](Community_541.md) (14 shared connections)
+- [Community 846](Community_846.md) (13 shared connections)
+- [Community 49](Community_49.md) (12 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
+- [Community 505](Community_505.md) (11 shared connections)
 - [Community 172](Community_172.md) (10 shared connections)
-- [Community 45](Community_45.md) (8 shared connections)
-- [Community 89](Community_89.md) (8 shared connections)
-- [Community 220](Community_220.md) (6 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
-- [Community 47](Community_47.md) (6 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 284](Community_284.md) (8 shared connections)
+- [Community 248](Community_248.md) (7 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `DEV.md`
-- `docs/IMPLEMENTED.md`
-- `extern/moira/Moira/Moira.h`
-- `src/audio/MidiInHost.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
+- `src/core/Bus.cpp`
 - `src/core/Machine.hpp`
+- `src/core/MachinePresets.cpp`
 - `src/core/MachineType.hpp`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/MediaPages.cpp`
-- `src/gui/NetDiskNotice.cpp`
-- `src/headless/Observe.hpp`
-- `src/headless/main_headless.cpp`
-- `src/io/CartridgeKey.hpp`
-- `src/io/Isp1160.hpp`
-- `src/io/Ne2000.hpp`
+- `src/core/TosChoice.cpp`
+- `src/core/TosChoice.hpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 173 (44%)
-- INFERRED: 218 (56%)
+- EXTRACTED: 242 (72%)
+- INFERRED: 96 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

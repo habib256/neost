@@ -1,32 +1,31 @@
 # Community 755
 
-> 10 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Bytes** (8 connections) — `tests/debugger_tools_logic.cpp`
-- **.u8()** (3 connections) — `tests/debugger_tools_logic.cpp`
-- **.u16()** (3 connections) — `tests/debugger_tools_logic.cpp`
-- **makeElf()** (3 connections) — `tests/debugger_tools_logic.cpp`
-- **.u32()** (2 connections) — `tests/debugger_tools_logic.cpp`
-- **.str()** (2 connections) — `tests/debugger_tools_logic.cpp`
-- **.put32()** (2 connections) — `tests/debugger_tools_logic.cpp`
-- **vector** (2 connections)
-- **size_t** (1 connections)
-- **v** (1 connections) — `tests/debugger_tools_logic.cpp`
+- **Delta.c** (5 connections) — `extern/lzma/Delta.c`
+- **Delta_Decode()** (3 connections) — `extern/lzma/Delta.c`
+- **Delta_Encode()** (3 connections) — `extern/lzma/Delta.c`
+- **Byte** (3 connections)
+- **Delta.h** (3 connections) — `extern/lzma/Delta.h`
+- **Delta_Init()** (2 connections) — `extern/lzma/Delta.c`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 95](Community_95.md) (1 shared connections)
+- [Community 74](Community_74.md) (2 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/debugger_tools_logic.cpp`
+- `extern/lzma/Delta.c`
+- `extern/lzma/Delta.h`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,42 +1,52 @@
 # Community 32
 
-> 18 nodes
+> 51 nodes
 
 ## Key Concepts
 
-- **run_fx68k_bench.py** (22 connections) — `tools/run_fx68k_bench.py`
-- **main()** (14 connections) — `tools/run_fx68k_bench.py`
-- **ipl_sweep()** (7 connections) — `tools/run_fx68k_bench.py`
-- **compare()** (5 connections) — `tools/run_fx68k_bench.py`
-- **run_one()** (5 connections) — `tools/run_fx68k_bench.py`
-- **build_fx68k()** (4 connections) — `tools/run_fx68k_bench.py`
-- **parse()** (4 connections) — `tools/run_fx68k_bench.py`
-- **first_frame_write()** (3 connections) — `tools/run_fx68k_bench.py`
-- **cut()** (2 connections) — `tools/run_fx68k_bench.py`
-- **fmt()** (2 connections) — `tools/run_fx68k_bench.py`
-- **need_rebuild()** (2 connections) — `tools/run_fx68k_bench.py`
-- **signature()** (2 connections) — `tools/run_fx68k_bench.py`
-- **skip()** (2 connections) — `tools/run_fx68k_bench.py`
-- **variants()** (2 connections) — `tools/run_fx68k_bench.py`
-- **Path** (2 connections)
-- **Même suite d'accès, puis mêmes INTERVALLES entre accès consécutifs. Comparer…** (1 connections) — `tools/run_fx68k_bench.py`
-- **(PC empilé, date de la 1re écriture de trame), la date étant relative au 1er…** (1 connections) — `tools/run_fx68k_bench.py`
-- **Pour chaque instant T de montée de la broche : quelle frontière prend l'IRQ,…** (1 connections) — `tools/run_fx68k_bench.py`
+- **libretro_fuzz.py** (48 connections) — `tools/libretro_fuzz.py`
+- **clear_inputs()** (11 connections) — `tools/libretro_fuzz.py`
+- **set_inputs()** (11 connections) — `tools/libretro_fuzz.py`
+- **scripted()** (10 connections) — `tools/libretro_fuzz.py`
+- **replay_from()** (9 connections) — `tools/libretro_fuzz.py`
+- **stage_rollback()** (8 connections) — `tools/libretro_fuzz.py`
+- **stage_disk()** (7 connections) — `tools/libretro_fuzz.py`
+- **stage_reload()** (7 connections) — `tools/libretro_fuzz.py`
+- **stage_osk()** (6 connections) — `tools/libretro_fuzz.py`
+- **stage_tails()** (6 connections) — `tools/libretro_fuzz.py`
+- **state_core()** (6 connections) — `tools/libretro_fuzz.py`
+- **state_report()** (6 connections) — `tools/libretro_fuzz.py`
+- **Log** (5 connections) — `tools/libretro_fuzz.py`
+- **digest()** (5 connections) — `tools/libretro_fuzz.py`
+- **same_state()** (5 connections) — `tools/libretro_fuzz.py`
+- **stage_chaos()** (5 connections) — `tools/libretro_fuzz.py`
+- **first_diff()** (4 connections) — `tools/libretro_fuzz.py`
+- **stage_cheats()** (4 connections) — `tools/libretro_fuzz.py`
+- **stage_content()** (4 connections) — `tools/libretro_fuzz.py`
+- **stage_profiles()** (4 connections) — `tools/libretro_fuzz.py`
+- **fresh()** (4 connections) — `tools/libretro_fuzz.py`
+- **stage_states()** (4 connections) — `tools/libretro_fuzz.py`
+- **tail()** (4 connections) — `tools/libretro_fuzz.py`
+- **C_ptr()** (3 connections) — `tools/libretro_fuzz.py`
+- **snapshot()** (3 connections) — `tools/libretro_fuzz.py`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (10 shared connections)
-- [Community 107](Community_107.md) (4 shared connections)
-- [Community 557](Community_557.md) (3 shared connections)
+- [Community 646](Community_646.md) (16 shared connections)
+- [Community 233](Community_233.md) (6 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 666](Community_666.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_fx68k_bench.py`
+- `tools/libretro_fuzz.py`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 123 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

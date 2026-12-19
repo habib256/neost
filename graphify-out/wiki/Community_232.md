@@ -1,6 +1,6 @@
 # Community 232
 
-> 54 nodes
+> 58 nodes
 
 ## Key Concepts
 
@@ -20,6 +20,7 @@
 - **LLE_HLE.md** (12 connections) — `docs/LLE_HLE.md`
 - **CASE_STUDIES.md** (11 connections) — `docs/CASE_STUDIES.md`
 - **CYCLE_ACCURACY.md** (11 connections) — `docs/CYCLE_ACCURACY.md`
+- **STEEM_DIVERGENCES.md** (11 connections) — `docs/STEEM_DIVERGENCES.md`
 - **FX68K_BENCH.md** (10 connections) — `docs/FX68K_BENCH.md`
 - **HARDWARE_SOURCES.md** (10 connections) — `docs/HARDWARE_SOURCES.md`
 - **NOVA.md** (10 connections) — `docs/NOVA.md`
@@ -28,23 +29,22 @@
 - **NETUSBEE.md** (9 connections) — `docs/NETUSBEE.md`
 - **HATARI_MAPPING.md** (8 connections) — `docs/HATARI_MAPPING.md`
 - **LIBRETRO.md** (8 connections) — `docs/LIBRETRO.md`
-- **MFP_IACK_MEASUREMENT.md** (8 connections) — `docs/MFP_IACK_MEASUREMENT.md`
-- *... and 29 more nodes in this community*
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
 - [Community 594](Community_594.md) (6 shared connections)
-- [Community 283](Community_283.md) (5 shared connections)
-- [Community 557](Community_557.md) (3 shared connections)
+- [Community 666](Community_666.md) (4 shared connections)
 - [Community 26](Community_26.md) (3 shared connections)
 - [Community 788](Community_788.md) (2 shared connections)
-- [Community 642](Community_642.md) (2 shared connections)
 - [Community 396](Community_396.md) (2 shared connections)
+- [Community 273](Community_273.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 400](Community_400.md) (1 shared connections)
-- [Community 863](Community_863.md) (1 shared connections)
 - [Community 502](Community_502.md) (1 shared connections)
 - [Community 869](Community_869.md) (1 shared connections)
+- [Community 567](Community_567.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
 
 ## Source Files
 
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 297 (100%)
+- EXTRACTED: 306 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

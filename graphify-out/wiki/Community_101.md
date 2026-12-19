@@ -43,8 +43,8 @@
 - [Community 123](Community_123.md) (2 shared connections)
 - [Community 83](Community_83.md) (1 shared connections)
 - [Community 647](Community_647.md) (1 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
+- [Community 755](Community_755.md) (1 shared connections)
+- [Community 235](Community_235.md) (1 shared connections)
 
 ## Source Files
 

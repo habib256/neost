@@ -65,8 +65,8 @@
 ### references
 - appInit() `INFERRED`
 - loadContent() `INFERRED`
-- VideoGlue `EXTRACTED`
 - .reset() `INFERRED`
+- VideoGlue `EXTRACTED`
 - .hardReset() `INFERRED`
 - Machine::installSchedulerCallbacks() `INFERRED`
 - App::applyConfig() `INFERRED`

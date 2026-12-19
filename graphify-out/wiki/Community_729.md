@@ -1,25 +1,33 @@
 # Community 729
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_acsi_logic.cpp`
-- **.expect()** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **count** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **grade_census.py** (15 connections) — `tools/grade_census.py`
+- **main()** (7 connections) — `tools/grade_census.py`
+- **census()** (4 connections) — `tools/grade_census.py`
+- **annotations()** (3 connections) — `tools/grade_census.py`
+- **sources()** (3 connections) — `tools/grade_census.py`
+- **comments()** (2 connections) — `tools/grade_census.py`
+- **component()** (2 connections) — `tools/grade_census.py`
+- **totals()** (2 connections) — `tools/grade_census.py`
+- **Inventaire des marqueurs de preuve dans les commentaires C++ et Objective-C++.** (1 connections) — `tools/grade_census.py`
 
 ## Relationships
 
-- [Community 800](Community_800.md) (1 shared connections)
+- [Community 233](Community_233.md) (4 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 666](Community_666.md) (2 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_acsi_logic.cpp`
+- `tools/grade_census.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,35 +1,36 @@
 # Community 616
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/ikbd_autosend_logic.cpp`
-- **.due()** (3 connections) — `tests/ikbd_autosend_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
-- **.warm()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_autosend_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_autosend_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_autosend_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **ArchState** (15 connections) — `src/core/Cpu68k.hpp`
+- **ArchState** (12 connections) — `src/core/Cpu68k.hpp`
+- **a** (2 connections) — `src/core/Cpu68k.hpp`
+- **busClock** (2 connections) — `src/core/Cpu68k.hpp`
+- **d** (2 connections) — `src/core/Cpu68k.hpp`
+- **halted** (2 connections) — `src/core/Cpu68k.hpp`
+- **irc** (2 connections) — `src/core/Cpu68k.hpp`
+- **ird** (2 connections) — `src/core/Cpu68k.hpp`
+- **pc0** (2 connections) — `src/core/Cpu68k.hpp`
+- **sr** (2 connections) — `src/core/Cpu68k.hpp`
+- **ssp** (2 connections) — `src/core/Cpu68k.hpp`
+- **stopped** (2 connections) — `src/core/Cpu68k.hpp`
+- **usp** (2 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 419](Community_419.md) (4 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 383](Community_383.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_autosend_logic.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (81%)
-- INFERRED: 3 (19%)
+- EXTRACTED: 27 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

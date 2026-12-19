@@ -22,11 +22,11 @@
 ## Relationships
 
 - [Community 36](Community_36.md) (2 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 802](Community_802.md) (1 shared connections)
-- [Community 809](Community_809.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 779](Community_779.md) (1 shared connections)
+- [Community 790](Community_790.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 834](Community_834.md) (1 shared connections)
+- [Community 803](Community_803.md) (1 shared connections)
 
 ## Source Files
 

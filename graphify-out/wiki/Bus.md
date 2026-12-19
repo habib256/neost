@@ -1,12 +1,13 @@
 # Bus
 
-> God node · 344 connections · `src/core/Bus.hpp`
+> God node · 358 connections · `src/core/Bus.hpp`
 
 **Community:** [Community 14](Community_14.md)
 
 ## Connections by Relation
 
 ### contains
+- Bus.hpp `EXTRACTED`
 - Bus.hpp `EXTRACTED`
 - MmioSlot `EXTRACTED`
 - IoBlock `EXTRACTED`
@@ -45,8 +46,8 @@
 - .addressMask() `EXTRACTED`
 - .read16() `EXTRACTED`
 - .peekMapped8() `EXTRACTED`
-- .read8Slow() `EXTRACTED`
 - .videl() `EXTRACTED`
+- .read8Slow() `EXTRACTED`
 - .normalizeAddress() `EXTRACTED`
 - .mmuTranslate() `EXTRACTED`
 - .wide32() `EXTRACTED`
@@ -58,7 +59,7 @@
 - .busFaultN() `EXTRACTED`
 - .mmioWrite8() `EXTRACTED`
 - .ttRtc() `EXTRACTED`
-- *…and 194 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 207 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - main() `EXTRACTED`
