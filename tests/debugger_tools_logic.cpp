@@ -191,7 +191,10 @@ void testProfilerObservation(MachineType type, uint32_t ram, const char* rom, in
     if (!std::filesystem::exists(rom)) { check(false, "ROM EmuTOS absente"); return; }
     auto a = std::make_unique<Machine>(ram, CpuCore::Moira, type);
     auto b = std::make_unique<Machine>(ram, CpuCore::Moira, type);
-    for (Machine* m : {a.get(), b.get()}) { m->bus.loadTos(rom); m->reset(); }
+    // Horloges de date figées : sinon la RTC et l'UltraSatan de chaque machine partent de l'heure
+    // de l'hôte lue à sa construction (Rtc::initFromHostTime), et une seconde qui tombe entre les
+    // deux constructions donnait des états différents (2 FAIL intermittents, 2026-12-19).
+    for (Machine* m : {a.get(), b.get()}) { m->freezeHostClocks(); m->bus.loadTos(rom); m->reset(); }
     Profiler prof;
     b->cpu.setProfiler(&prof);
     for (int i = 0; i < frames; ++i) { a->runFrame(); b->runFrame(); }
@@ -222,7 +225,7 @@ void testStepBack(MachineType type, uint32_t ram, const char* rom, int frames, c
     const std::string n = name;
     auto m = std::make_unique<Machine>(ram, CpuCore::Moira, type);
     auto ref = std::make_unique<Machine>(ram, CpuCore::Moira, type);
-    for (Machine* x : {m.get(), ref.get()}) { x->bus.loadTos(rom); x->reset(); }
+    for (Machine* x : {m.get(), ref.get()}) { x->freezeHostClocks(); x->bus.loadTos(rom); x->reset(); }   // cf. plus haut
     for (int i = 0; i < frames; ++i) { m->runFrame(); ref->runFrame(); }
     StepBack sb;
     std::string why;
