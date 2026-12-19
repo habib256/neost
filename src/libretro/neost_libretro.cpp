@@ -458,8 +458,10 @@ void buildOptions(int lang) {
           "Couleur ou monochrome. Sur TT030, choix entre VGA et ECL 1280×960."),
         "system", {{"color", T("Colour", "Couleur")}, {"mono", T("Monochrome", "Monochrome")}}, "color"));
     defs.push_back(def("neost_clock", T("Clock (restart)", "Horloge (redémarrage)"),
-        T("Host time, or 1 January 2026 at noon for runs that must repeat exactly.",
-          "L'heure de l'ordinateur, ou le 1er janvier 2026 à midi pour des parties qui doivent se rejouer à l'identique."),
+        T("Host time for the clock chip of a Mega, TT or Falcon (the ST keyboard clock starts at zero, as on the real machine), "
+          "or 1 January 2026 at noon for runs that must repeat exactly.",
+          "L'heure de l'ordinateur pour la puce d'horloge d'un Mega, d'un TT ou d'un Falcon (l'horloge du clavier du ST part de "
+          "zéro, comme sur la vraie machine), ou le 1er janvier 2026 à midi pour des parties qui doivent se rejouer à l'identique."),
         "system", {{"host", T("Host time", "Heure de l'ordinateur")}, {"fixed", T("Fixed", "Figée")}}, "host"));
     defs.push_back(def("neost_reset", T("Restart action", "Action de redémarrage"),
         T("Use the power switch or the Atari's reset button. A warm reset keeps RAM.",

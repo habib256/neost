@@ -157,25 +157,6 @@ static uint8_t bcdAdjust(uint8_t v) {
     return v;
 }
 
-void Ikbd::initClockFromHostTime() {
-    const std::time_t now = std::time(nullptr);
-    const std::tm* tm = std::localtime(&now);
-    if (!tm) return;                                      // garde la base de secours
-
-    auto bcd = [](int v) -> uint8_t {
-        if (v < 0) v = 0;
-        return uint8_t(((v / 10) % 10) << 4 | (v % 10));
-    };
-
-    clock_[0] = bcd((tm->tm_year + 1900) % 100);          // YY MM DD hh mm ss
-    clock_[1] = bcd(tm->tm_mon + 1);
-    clock_[2] = bcd(tm->tm_mday);
-    clock_[3] = bcd(tm->tm_hour);
-    clock_[4] = bcd(tm->tm_min);
-    clock_[5] = bcd(tm->tm_sec);
-    clockMicro_ = 0;
-}
-
 uint8_t Ikbd::read8(uint32_t addr) {
     // Comme write8 et MidiAcia::read8 : un front TX passé mais pas encore dispatché
     // (lecture en cours d'instruction) a déjà transféré TDR → TSR. Sans ce rattrapage,
@@ -885,7 +866,7 @@ void Ikbd::bootRom() {
     // Warm-boot de la ROM IKBD ($F000) — port de Hatari IKBD_Boot_ROM(false),
     // commun au reset logiciel $80,$01 et à la sortie du mode Execute
     // (exitExeMode). Le reset à froid = état de construction (défauts du .hpp,
-    // alignés sur IKBD_Boot_ROM) + horloge amorcée sur l'heure hôte.
+    // alignés sur IKBD_Boot_ROM), horloge comprise : à zéro et arrêtée (cf. Ikbd.hpp, clock_).
     // L'IKBD fait son auto-test puis renvoie $F1 APRÈS ~502000 cycles (valeur
     // Hatari IKBD_RESET_CYCLES). Répondre INSTANTANÉMENT casse les diagnostics
     // qui arment l'IRQ ACIA puis attendent la réponse : l'IRQ serait levée
