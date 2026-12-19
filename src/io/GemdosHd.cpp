@@ -4316,9 +4316,12 @@ bool GemdosHd::sandboxSelfTest() {
         { std::ofstream(root / nfd) << "x"; }
         const std::string got = matchHostDirEntry(emudrives_[0].hdEmuDir, nfc,
                                                   /*pattern=*/false, /*onlyInvalid=*/false);
-        if (got == nfc) ++pass;
+        // Le nom rendu est celui du DISQUE (NFD là où le volume le garde, NFC s'il normalise) :
+        // c'est le seul que Linux et Windows ouvrent. Il doit se recomposer en `nfc` et s'ouvrir.
+        const bool opens = !got.empty() && bool(std::ifstream(neost::u8::path((root / got).string())));
+        if (neost::hostpath::precomposeUtf8(got) == nfc && opens) ++pass;
         else { ++fail; neost::log::err(
-               "  FAIL %-34s '%s' introuvable (rendu '%s')\n",
+               "  FAIL %-34s '%s' introuvable ou illisible (rendu '%s')\n",
                "nom accentue NFD -> NFC", nfc.c_str(), got.c_str()); }
     }
 
