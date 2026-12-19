@@ -8,6 +8,35 @@ l'ordre inverse. Version courante : **0.7.9**.
 
 ## Après 0.7.9
 
+- **Pistes STX reformatées (2026-12-20)**. READ TRACK conserve les écarts entre
+  secteurs, les CRC volontairement faux et les octets des pistes sans identifiant.
+  Les réécritures de secteurs restent visibles après reprise ou remontage du compagnon.
+- **Lecture de piste (2026-12-20)**. Après un formatage partiel sur ST, MSA ou DIM,
+  READ TRACK renvoyait encore les données du formatage après un WRITE SECTOR.
+  La piste relue tient maintenant compte des secteurs réécrits, de leur marque
+  et de leur CRC, y compris après restauration d’un état.
+- **États de disquette (2026-12-20)**. Une piste physique en double pouvait en
+  masquer une autre à la reprise. NeoST refuse les doublons, les secteurs dont
+  la taille ou la position est incohérente et les pistes associées au mauvais
+  type de média. Les ID répétés à des positions distinctes restent acceptés.
+- **Retour arrière (2026-12-20)**. Deux machines pouvaient attribuer le même numéro
+  à des disquettes différentes et ignorer un changement de disque à la reprise.
+  NeoST distingue les sessions, respecte les restrictions de recopie du lecteur
+  de destination et conserve la nouvelle référence hôte après un remontage explicite.
+- **États STX, IPF et CTR (2026-12-20)**. Une reprise partielle pouvait écraser
+  le compagnon `.wd1772` et perdre des secteurs. NeoST refuse désormais la reprise
+  si un bloc du calque ne peut pas être appliqué. Annuler les changements en
+  mémoire seule efface aussi l’alerte de sauvegarde devenue inutile.
+- **Disquettes (2026-12-20)**. Le catalogue tient compte des secteurs réécrits sur
+  STX, IPF et CTR. Une reprise identique retente les écritures en attente après
+  rétablissement des droits ou réactivation de la recopie. Le bureau avertit aussi
+  des modifications STT restées en mémoire.
+
+- **Disquettes (2026-12-20)**. Le retour arrière préserve les sauvegardes `.wd1772`
+  créées ou modifiées après éjection. Si l’image STX, IPF ou CTR a changé, NeoST
+  conserve les écritures en mémoire et avertit avant de les perdre. La reprise d’un
+  état autonome ne redimensionne plus une ST, MSA ou DIM formatée en mémoire seule.
+
 - **Disquettes (2026-12-20)**. Le retour arrière refuse de remplacer une autre image
   au même chemin après éjection. Le bureau signale aussi les pistes standard dont
   l’écriture a échoué et conserve l’alerte après restauration. Réactiver les écritures

@@ -934,7 +934,7 @@ bool StxImage::saveWd1772(const std::string& path, std::string* err) {
         return false;
     }
     companionPath_ = path;
-    hostCompanion_ = CompanionContents{std::move(out), true};
+    hostCompanion_ = std::make_shared<CompanionContents>(CompanionContents{std::move(out), true});
     return true;
 }
 
@@ -945,8 +945,23 @@ void StxImage::adoptCompanion(const StxImage& current) {
     hostCompanion_ = current.hostCompanion_;
 }
 
+bool StxImage::matchesHostOverlay(const std::vector<uint8_t>& overlay) const {
+    if (!hostCompanion_) return false;
+    if (hostCompanion_->bytes == overlay) return true;
+    if (!hostCompanion_->present || hostCompanion_->bytes.empty()) return false;
+    // Un ancien compagnon peut contenir des blocs étrangers ou un autre ordre.
+    // Comparer alors ce que le montage a réellement pu appliquer à cette image.
+    StxImage mounted;
+    if (!copyBaseTo(mounted)) return false;
+    mounted.loadOverlayBytes(hostCompanion_->bytes, companionPath_);
+    return mounted.overlayBytes() == overlay;
+}
+
 bool StxImage::replaceWd1772(const std::string& path, std::string* err) {
-    if (!keptBlocks_.empty() || !overlayBytes().empty()) return saveWd1772(path, err);
+    // Ne pas sérialiser deux fois le compagnon à chaque écriture de secteur.
+    if (!keptBlocks_.empty() || !saveTracks.empty() ||
+        std::any_of(saveSectors.begin(), saveSectors.end(), [](const SaveSector& s) { return s.used; }))
+        return saveWd1772(path, err);
     if (!companionUnchanged(path, err)) return false;
     namespace fs = std::filesystem;
     std::error_code ec;
@@ -971,7 +986,7 @@ bool StxImage::replaceWd1772(const std::string& path, std::string* err) {
     }
     companionUnread_ = false;
     companionPath_ = path;
-    hostCompanion_ = CompanionContents{};
+    hostCompanion_ = std::make_shared<CompanionContents>();
     return true;
 }
 
@@ -1008,11 +1023,12 @@ bool StxImage::loadWd1772(const std::string& path) {
     keptBlocks_.clear();
     companionUnread_ = false;
     companionPath_ = path;
-    hostCompanion_.emplace();
-    if (!readCompanion(path, *hostCompanion_)) {
+    auto contents = std::make_shared<CompanionContents>();
+    if (!readCompanion(path, *contents)) {
         hostCompanion_.reset();
         return false;
     }
+    hostCompanion_ = std::move(contents);
     if (hostCompanion_->bytes.empty()) return false;
     bool whole = false;
     const bool loaded = loadOverlayBytes(hostCompanion_->bytes, path, &keptBlocks_, &whole);

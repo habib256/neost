@@ -904,7 +904,10 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
         dk.sides   = stx->sides();
         const int tps = stx->tracksPerSide();
         dk.stx     = std::move(stx);
-        if (isStt) dk.host->image = dk.stx->sttBytes();
+        // Pour IPF/CTR, la STX décodée ne permet pas de reconnaître le
+        // fichier source : garder le conteneur CAPS d'origine.
+        if (isCaps) dk.host->image = std::move(raw);
+        else dk.host->image = dk.stx->baseBytes();
         dk.raw     = false;
         dk.path    = path;
         if (sched_) {                            // changement de média à chaud (cf. plus bas)
@@ -927,6 +930,7 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
         if (!isStt && dk.stx->loadWd1772(dk.wd1772Path))
             neost::log::err("[FDC] writes restored: %s (%zu sector(s), %zu track(s))\n",
                             dk.wd1772Path.c_str(), dk.stx->saveSectors.size(), dk.stx->saveTracks.size());
+        dk.host->companion = dk.stx->hostCompanion();
         // Un bloc NTRK a pu recréer une face 1 formatée lors d'une session précédente.
         dk.sides = dk.stx->sides();
         // Hatari FDC_InsertFloppy : chaque nouveau média reçoit sa propre phase, même
@@ -1868,28 +1872,53 @@ uint8_t Fdc::readAddressST(uint8_t track, uint8_t sector, uint8_t side) {
     return 0;
 }
 
+// Après WRITE TRACK, appliquer un WRITE SECTOR à son emplacement dans le
+// flux relu. La position distingue les ID répétés sur ST comme sur STX.
+static void patchWrittenSector(std::vector<uint8_t>& bytes, const std::vector<wdtrack::Sector>& original,
+                               size_t index, const std::vector<uint8_t>& data, uint8_t mark) {
+    const auto& old = original[index];
+    if (data.size() != old.data.size()) return;
+    // [F] Garder la position d'une marque existante sur les pistes atypiques.
+    // Sinon suivre RUN_WS_CHECK ([B] WD177X-00 p. 1-10, 1-12).
+    // Ne pas deviner le recouvrement d'un autre ID ou le passage de l'index.
+    const int sync = old.hasData ? old.dataPos - 3 : old.idPos + 7 + GAP3a + GAP3b;
+    const int end = index + 1 < original.size() ? original[index + 1].idPos - 3 : int(bytes.size());
+    const int n = int(data.size());
+    if (sync < 0 || sync + 4 + n + 2 > end) return;
+    auto* p = bytes.data() + sync;
+    if (!old.hasData) std::fill_n(p - GAP3b, GAP3b, 0);
+    std::fill_n(p, 3, 0xA1);
+    p[3] = mark;
+    // Après expansion : F5/F6/F7 sont ici des données littérales.
+    std::copy(data.begin(), data.end(), p + 4);
+    const uint16_t crc = wdtrack::crc16(p, 4 + n);
+    p[4 + n] = uint8_t(crc >> 8);
+    p[5 + n] = uint8_t(crc);
+}
+
 // Piste complète synthétisée (gaps, sync, IDAM, données, CRC) — cf. FDC_ReadTrack_ST.
 uint8_t Fdc::readTrackST(uint8_t track, uint8_t side) {
     if (drive_[driveSel_].imgType == FloppyDisk::IMG_STX) return readTrackStx(track, side);
     if (auto* ov = stOverrideHere()) {
-        // Relecture du flux écrit, comme le WD1772 l'a enregistré : $F5 → $A1 (CRC
-        // préchargé à chaque fois), $F6 → $C2, $F7 → les deux octets de CRC calculés.
-        // [B] WD177X-00 p. 1-13 (table), p. 1-15 (qui imprime FF pour F7, coquille face à la table).
-        // [B] p. 1-13, 1-15 : CHAQUE $F5 initialise le CRC (valeur : WrittenTrack.hpp, kCrcAfterSync).
-        uint16_t crc = 0xFFFF;
-        auto upd = [&](uint8_t b) {
-            crc ^= uint16_t(b) << 8;
-            for (int k = 0; k < 8; ++k)
-                crc = (crc & 0x8000) ? uint16_t((crc << 1) ^ 0x1021) : uint16_t(crc << 1);
-        };
-        for (uint8_t b : ov->raw) {
-            if (bufferSize() >= bytesPerTrack()) break;
-            if (b == 0xF5) { crc = wdtrack::kCrcAfterSync; bufferAdd(0xA1); continue; }
-            if (b == 0xF7) { bufferAdd(uint8_t(crc >> 8)); bufferAdd(uint8_t(crc)); continue; }
-            const uint8_t v = (b == 0xF6) ? 0xC2 : b;
-            upd(v); bufferAdd(v);
+        // Repartir du formatage pour retrouver les positions même après reprise
+        // (l'état conserve les ID, mais pas la position des marques de données).
+        const int length = bytesPerTrack();
+        std::vector<wdtrack::Sector> original;
+        auto bytes = wdtrack::readback(ov->raw.data(), int(std::min<size_t>(ov->raw.size(), length)),
+                                       length, &original);
+        bytes.resize(size_t(length), 0x4E);
+        size_t index = 0;
+        for (const auto& sector : ov->secs) {
+            if (!sector.hasData || !sector.dataCrcOk) continue;
+            while (index < original.size() && original[index].idPos < sector.idPos) ++index;
+            if (index == original.size()) break;
+            const auto& old = original[index];
+            if (old.idPos != sector.idPos || old.data.size() != sector.data.size()) continue;
+            if (old.hasData && old.dataCrcOk && old.deleted == sector.deleted
+                    && old.data == sector.data) continue;
+            patchWrittenSector(bytes, original, index, sector.data, sector.deleted ? 0xF8 : 0xFB);
         }
-        while (bufferSize() < bytesPerTrack()) bufferAdd(0x4e);
+        for (uint8_t b : bytes) bufferAdd(b);
         return 0;
     }
     FloppyDisk& dk = drive_[driveSel_];
@@ -2096,7 +2125,10 @@ static bool backingUnchanged(const std::string& path, const std::vector<uint8_t>
 void Fdc::writeBack(FloppyDisk& dk, uint64_t off, uint64_t len) {
     touchMedia(dk);   // l'image en mémoire a changé, persistée ou non (--disk-ro)
     if (!dk.raw || dk.path.empty() || off + len > dk.image.size()) return;
-    if (!hostWriteBack_ || !dk.hostWriteBack) return;   // A14 (--disk-ro) : RAM seulement, le fichier est intact
+    if (!hostWriteBack_ || !dk.hostWriteBack) {
+        dk.writePending = true;   // RAM seulement : une reprise pourra retenter la recopie
+        return;
+    }
 
     // Vérifier aussi les écritures ordinaires : après un conflit, aucun
     // secteur ne doit se retrouver dans l'image d'une autre session.
@@ -2478,8 +2510,9 @@ bool Fdc::saveStt(FloppyDisk& dk, const std::vector<uint8_t>& image) {
 }
 
 uint8_t Fdc::installSttWrite(FloppyDisk& dk, std::unique_ptr<StxImage> image) {
-    if (hostWriteBack_ && dk.hostWriteBack && !saveStt(dk, image->sttBytes())) return STR_WPRT;
+    if (hostWriteBack_ && dk.hostWriteBack && !saveStt(dk, image->baseBytes())) return STR_WPRT;
     dk.stx = std::move(image);
+    dk.writePending = dk.stx->baseBytes() != dk.host->image;
     dk.sides = dk.stx->sides();
     updateFloppyDensity(driveSel_);
     touchMedia(dk);
@@ -2490,32 +2523,35 @@ void Fdc::persistDisk(int drive) {
     FloppyDisk& dk = drive_[drive & 1];
     if (!dk.present() || !hostWriteBack_ || !dk.hostWriteBack) return;
     if (!dk.stx) { writeBack(dk, 0, dk.image.size()); return; }
-    if (dk.stx->isStt()) { saveStt(dk, dk.stx->sttBytes()); return; }
-    if (dk.wd1772Path.empty() || !hostFileWritable(dk.path)) return;
-    std::string why;   // replaceWd1772 garde les blocs d'un autre dump du même nom
-    if (!dk.stx->replaceWd1772(dk.wd1772Path, &why))
-        neost::log::err("[FDC] STX writes NOT persisted (%s: %s)\n", dk.wd1772Path.c_str(), why.c_str());
+    if (dk.stx->isStt()) {
+        dk.writePending = !saveStt(dk, dk.stx->baseBytes());
+        return;
+    }
+    saveCompanion(dk);
 }
 
-// Recopie les overlays d'écriture STX dans le fichier compagnon .wd1772 (écriture
-// au fil de l'eau, comme writeBack pour les .st — Hatari, lui, ne sauve qu'à
-// l'éjection/sortie ; même format de fichier).
+// Un fichier compagnon n'a de sens que pour l'image qui a reçu les écritures.
+// Vérifier aussi la base avant de créer, remplacer ou effacer le .wd1772.
+void Fdc::saveCompanion(FloppyDisk& dk) {
+    std::string why;
+    if (!hostFileWritable(dk.path) || !backingUnchanged(dk.path, dk.host->image)) {
+        why = "base image changed, missing or read-only";
+    } else if (dk.stx->replaceWd1772(dk.wd1772Path, &why)) {
+        dk.host->companion = dk.stx->hostCompanion();
+        dk.writePending = false;
+        return;
+    }
+    if (!dk.writePending)
+        neost::log::err("[FDC] STX writes NOT persisted (%s: %s)\n", dk.wd1772Path.c_str(), why.c_str());
+    dk.writePending = true;
+}
+
 void Fdc::stxPersist(FloppyDisk& dk) {
     if (!dk.stx) return;
     ++stxWrites_;     // l'overlay STX a changé : le retour arrière ne le franchit pas
     touchMedia(dk);
-    if (dk.wd1772Path.empty()) return;
-    if (!hostWriteBack_ || !dk.hostWriteBack) return;   // A14 (--disk-ro) : pas de fichier compagnon .wd1772
-    if (!hostFileWritable(dk.path)) return;  // l'image a pu être protégée depuis le montage
-    std::string why;
-    if (!dk.stx->saveWd1772(dk.wd1772Path, &why)) {
-        static bool warned = false;
-        if (!warned) {
-            warned = true;
-            neost::log::err("[FDC] STX writes NOT persisted (%s: %s)\n",
-                            dk.wd1772Path.c_str(), why.c_str());
-        }
-    }
+    if (hostWriteBack_ && dk.hostWriteBack && !dk.wd1772Path.empty()) saveCompanion(dk);
+    else dk.writePending = true;
 }
 
 // READ ADDRESS sur STX : renvoie le VRAI champ ID du secteur. Cf. FDC_ReadAddress_STX.
@@ -2644,6 +2680,24 @@ uint8_t Fdc::readTrackStx(int track, int side) {
         return 0;
     }
     if (auto* capture = dk.stx->capturedTrack(*t, captureTurn(t->captureTurns))) t = capture;
+    if (t->writeReinterpreted && t->saveTrackIndex >= 0
+            && size_t(t->saveTrackIndex) < dk.stx->saveTracks.size()) {
+        // TRCK/NTRK garde le flux de formatage, même sans champ ID. Reprendre
+        // l'ordre de reinterpretSaveTrack : la position en bits sature en HD.
+        const auto& flux = dk.stx->saveTracks[t->saveTrackIndex].data;
+        const int length = bytesPerTrackStx(track, side);
+        std::vector<wdtrack::Sector> fields;
+        auto bytes = wdtrack::readback(flux.data(), int(flux.size()), length, &fields);
+        bytes.resize(size_t(length), 0x4E);
+        for (size_t i = 0; i < fields.size() && i < t->writeSectors.size(); ++i) {
+            const int saved = t->writeSectors[i].saveIndex;
+            if (saved < 0 || size_t(saved) >= dk.stx->saveSectors.size()) continue;
+            const auto& write = dk.stx->saveSectors[saved];
+            if (write.used) patchWrittenSector(bytes, fields, i, write.data, write.dataMark);
+        }
+        for (uint8_t b : bytes) bufferAdd(b);
+        return 0;
+    }
     if (t->pTrackImage && !t->writeReinterpreted) {     // conserver la disposition originale
         auto bytes = dk.stx->isStt()
             ? std::vector<uint8_t>(t->pTrackImage, t->pTrackImage + t->trackImageSize)
@@ -4206,6 +4260,7 @@ void Fdc::onFalconScsiEvent() {
 //  Le STT vient avec son image STEM. STX/IPF/CTR gardent leur chemin et l'overlay.
 // =============================================================================
 struct Fdc::MediaCopy {
+    std::shared_ptr<const MediaSession> session;   // absente pour un état autonome
     std::shared_ptr<HostMedia> host;   // uniquement pour les copies locales
     bool writePending = false;
     uint64_t    gen = 0;
@@ -4218,9 +4273,14 @@ struct Fdc::MediaCopy {
     bool        overlayKnown = true;                    // faux : état v1, overlay STX non porté
 };
 
+bool Fdc::matchesMediaCopy(int drive, const MediaCopy& copy) const {
+    return copy.session == mediaSession_ && copy.gen == mediaGeneration(drive);
+}
+
 std::shared_ptr<const Fdc::MediaCopy> Fdc::copyMedia(int drive) const {
     const FloppyDisk& dk = drive_[drive & 1];
     auto copy = std::make_shared<MediaCopy>();
+    copy->session = mediaSession_;
     if (dk.present()) copy->host = dk.host;
     copy->writePending = dk.writePending;
     copy->gen  = dk.gen;
@@ -4231,7 +4291,7 @@ std::shared_ptr<const Fdc::MediaCopy> Fdc::copyMedia(int drive) const {
         copy->image      = dk.image;
         copy->stOverride = dk.stOverride;
     } else if (dk.stx) {
-        copy->image = dk.stx->isStt() ? dk.stx->sttBytes() : dk.stx->overlayBytes();
+        copy->image = dk.stx->isStt() ? dk.stx->baseBytes() : dk.stx->overlayBytes();
     }
     return copy;
 }
@@ -4282,9 +4342,23 @@ bool Fdc::readLogicalSector(int drive, int lsn, uint8_t* out512) const {
     auto find = [&](int track, int side, int sector) -> const uint8_t* {
         const StxImage::Track* t = dk.stx->findTrack(track, side);
         if (!t) return nullptr;
-        for (const StxImage::Sector& sc : t->sectorsView())
-            if (sc.idSector == sector && sc.pData && sc.sectorSize == 512) return sc.pData;
-        return nullptr;
+        // Même priorité que readSectorStx, y compris pour le BPB lui-même.
+        // Sans position angulaire, impossible de départager deux ID identiques.
+        const uint8_t* data = nullptr;
+        for (const auto& sc : t->sectorsView()) {
+            if (sc.idTrack != track || sc.idSector != sector) continue;
+            if (data || sc.sectorSize != 512) return nullptr;
+            if (sc.saveIndex >= 0) {
+                if (size_t(sc.saveIndex) >= dk.stx->saveSectors.size()) return nullptr;
+                const auto& save = dk.stx->saveSectors[sc.saveIndex];
+                if (!save.used || save.data.size() != 512) return nullptr;
+                data = save.data.data();
+            } else {
+                if (!sc.pData || (sc.fdcStatus & (StxImage::FLAG_RNF | StxImage::FLAG_CRC))) return nullptr;
+                data = sc.pData;
+            }
+        }
+        return data;
     };
     const uint8_t* boot = find(0, 0, 1);
     if (!boot) return false;
@@ -4328,7 +4402,15 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
         Pending& next = pending[d];
         const MediaCopy* copy = next.copy;
         const FloppyDisk* src = &drive_[d];
-        if (!copy || (copy->gen != kForeignGen && src->gen == copy->gen)) continue;
+        if (!copy) continue;
+        // La génération identifie le contenu invité, pas la réussite de la
+        // recopie. Le même instantané peut réessayer après un refus de l'hôte.
+        const bool local = copy->session == mediaSession_;
+        if (matchesMediaCopy(d, *copy) &&
+            !(src->writePending && hostWriteBack_ && copy->hostWriteBack)) {
+            next.copy = nullptr;
+            continue;
+        }
         if (copy->path.empty()) {
             if (src->present()) next.mount = std::make_unique<FloppyDisk>();
             continue;
@@ -4337,10 +4419,10 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
         std::error_code ec;
         // Une copie étrangère doit passer par le résolveur du frontend même
         // lorsque le fichier existe ; pour le rewind, seul un chemin disparu en a besoin.
-        if (mediaResolver_ && (copy->gen == kForeignGen || !std::filesystem::exists(path, ec))) {
-            const std::string local = mediaResolver_(path);
-            if (!local.empty()) path = local;
-            else if (copy->gen == kForeignGen) return false;
+        if (mediaResolver_ && (!local || !std::filesystem::exists(path, ec))) {
+            const std::string resolved = mediaResolver_(path);
+            if (!resolved.empty()) path = resolved;
+            else if (!local) return false;
         }
         if (!src->present() || src->path != path || (src->stx != nullptr) != copy->stx) {
             // Le montage peut échouer après la lecture de l'en-tête. Le contrôleur
@@ -4361,7 +4443,15 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
             neost::log::err("[FDC] rewind refused: backing image changed since eject: %s\n", path.c_str());
             return false;
         }
-        next.hostWriteBack = copy->hostWriteBack && (copy->gen != kForeignGen || src->hostWriteBack);
+        if (next.mount && copy->host && !src->wd1772Path.empty()) {
+            const auto& previous = copy->host->companion;
+            const auto& current = src->host->companion;
+            if (!previous || !current || previous->present != current->present || previous->bytes != current->bytes) {
+                neost::log::err("[FDC] rewind refused: companion changed since eject: %s\n", src->wd1772Path.c_str());
+                return false;
+            }
+        }
+        next.hostWriteBack = copy->hostWriteBack && (local || src->hostWriteBack);
         const bool mayWriteHost = hostWriteBack_ && next.hostWriteBack;
         if (copy->stx && src->stx->isStt()) {
             // Les états produits lorsque le STT était en lecture seule portent
@@ -4369,7 +4459,7 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
             if (copy->image.empty()) continue;
             if (!StxImage::hasSttSignature(copy->image.data(), copy->image.size())
                     || copy->image.size() > 8u * 1024 * 1024) return false;
-            if (copy->image != src->stx->sttBytes()) {
+            if (copy->image != src->stx->baseBytes()) {
                 next.overlay = std::make_unique<StxImage>();
                 if (!next.overlay->parse(copy->image)) return false;
             }
@@ -4381,15 +4471,31 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
         } else if (copy->stx) {
             if (copy->overlayKnown && src->stx->overlayBytes() != copy->image) {
                 next.overlay = std::make_unique<StxImage>();
-                if (!src->stx->copyBaseTo(*next.overlay)
-                    || (!copy->image.empty() && !next.overlay->loadOverlayBytes(copy->image, path)))
-                    return false;
-                next.persistOverlay = mayWriteHost && !src->wd1772Path.empty() && hostFileWritable(src->path);
+                if (!src->stx->copyBaseTo(*next.overlay)) return false;
+                if (!copy->image.empty()) {
+                    // Un compagnon sur disque se récupère au mieux. Dans un état,
+                    // chaque bloc doit s'appliquer avant de remplacer les lecteurs.
+                    bool whole = false;
+                    std::vector<uint8_t> skipped;
+                    if (!next.overlay->loadOverlayBytes(copy->image, path, &skipped, &whole)
+                        || !whole || !skipped.empty()) {
+                        neost::log::err("[FDC] state refused: incomplete or incompatible overlay: %s\n",
+                                        path.c_str());
+                        return false;
+                    }
+                }
             }
+            // Un état v1 ne donne aucune consigne pour le compagnon.
+            next.persistOverlay = copy->overlayKnown && mayWriteHost && !src->wd1772Path.empty()
+                               && (next.overlay || src->writePending);
         } else {
             const std::size_t n = copy->image.size();
             // Seul le retour arrière local sur le support encore monté peut
             // franchir un formatage. Un état externe ne redimensionne aucun fichier.
+            if (!local && src->raw && mayWriteHost && src->host->image.size() != n) {
+                neost::log::err("[FDC] state refused: backing image size differs: %s\n", path.c_str());
+                return false;
+            }
             if (src->image.size() != n && (!copy->host || copy->host != src->host || !src->raw)) {
                 neost::log::err("[FDC] state refused: %s is now %zu KB, the state holds %zu KB\n",
                                 src->path.c_str(), src->image.size() / 1024, n / 1024);
@@ -4495,22 +4601,22 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
         }
         if (!next.copy) continue;
         const MediaCopy& copy = *next.copy;
-        if (copy.gen != kForeignGen && copy.gen == dk.gen && !next.mount) continue;
         if (!copy.path.empty()) dk.hostWriteBack = next.hostWriteBack;
-        if (next.mount && copy.host) dk.host = copy.host;
+        const bool local = copy.session == mediaSession_;
+        if (local && next.mount && copy.host) dk.host = copy.host;
         if (next.overlay) {
             // L'état porte l'overlay de cette image ; ce que le compagnon tient d'autre reste.
             next.overlay->adoptCompanion(*dk.stx);
             dk.stx = std::move(next.overlay);
             dk.sides = dk.stx->sides();
-            if (next.persistOverlay) {
-                std::string why;
-                if (!dk.stx->replaceWd1772(dk.wd1772Path, &why))
-                    neost::log::err("[FDC] STX writes NOT persisted (%s: %s)\n",
-                                    dk.wd1772Path.c_str(), why.c_str());
-            }
+            if (!next.persistOverlay && !dk.stx->isStt())
+                dk.writePending = !dk.stx->matchesHostOverlay(copy.image);
         }
-        if (next.persistStt) saveStt(dk, copy.image);
+        if (next.persistOverlay) saveCompanion(dk);
+        else if (dk.stx && dk.stx->isStt()) {
+            if (next.persistStt) saveStt(dk, copy.image);
+            dk.writePending = dk.stx->baseBytes() != dk.host->image;
+        }
         if (next.setImage) {
             dk.image = std::move(next.image);
             dk.stOverride = std::move(next.overrides);
@@ -4521,9 +4627,14 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
             dk.host->image = dk.image;
             dk.host->container = std::move(next.restoredContainer);
         } else if (next.first < next.end) writeBack(dk, next.first, next.end - next.first);
-        if (dk.writePending && dk.image == dk.host->image) dk.writePending = false;
+        // Même sans écriture hôte, la reprise peut créer ou annuler un écart.
+        if (dk.raw && (dk.writePending || !hostWriteBack_ || !dk.hostWriteBack))
+            dk.writePending = dk.image != dk.host->image;
         if (next.mount || next.setImage || copy.stx) updateFloppyDensity(d);
-        dk.gen = copy.gen == kForeignGen ? ++mediaSerial_ : copy.gen;
+        // Après remontage explicite, l'anneau doit capturer la nouvelle
+        // référence hôte, même quand les octets invités sont identiques.
+        if (local && (!copy.host || copy.host == dk.host)) dk.gen = copy.gen;
+        else touchMedia(dk);
     }
     return true;
 }
@@ -4548,32 +4659,59 @@ void archSector(StateArchive& ar, wdtrack::Sector& sc) {
     uint8_t f = uint8_t((sc.idCrcOk ? 1 : 0) | (sc.hasData ? 2 : 0)
                       | (sc.dataCrcOk ? 4 : 0) | (sc.deleted ? 8 : 0));
     ar(f);
+    ar.check((f & 0xF0) == 0, "media: sector flags");
     if (ar.loading()) {   // à l'écriture, le lecteur vivant n'est que lu (cf. writeMedia)
         sc.idPos = idPos;
         sc.idCrcOk = f & 1; sc.hasData = f & 2; sc.dataCrcOk = f & 4; sc.deleted = f & 8;
     }
     ar.vec(sc.data);
+    ar.check(sc.data.size() == (128u << (sc.sz & 3)), "media: sector size");
 }
 template <class Overrides>
 void archOverrides(StateArchive& ar, Overrides& ov) {
     uint32_t count = uint32_t(ov.size());
     ar(count);
+    ar.check(count <= 512, "media: written-track count");
+    // CHRN, position, CRC, indicateurs, longueur et au moins 128 octets,
+    // même en l'absence de marque de données (wdtrack::decode).
+    constexpr size_t minSectorBytes = 4 + 4 + 2 + 1 + 4 + 128;
     if (!ar.loading()) {
         for (auto& [key, track] : ov) {
             int32_t k = key; ar(k);
             ar.vec(track.raw);
-            ar.objVec(track.secs, 12, archSector);
+            ar.objVec(track.secs, minSectorBytes, archSector);
         }
         return;
     }
     ov.clear();
     for (uint32_t i = 0; i < count && ar.ok(); ++i) {
         int32_t k = 0; ar(k);
+        ar.check(k >= 0 && k <= (255 << 1 | 1) && !ov.count(k), "media: written-track key");
+        if (!ar.ok()) return;
         typename Overrides::mapped_type track;
         ar.vec(track.raw);
-        ar.objVec(track.secs, 12, archSector);
-        ar.check(k >= 0 && k <= (255 << 1 | 1), "media: written-track key");
-        if (ar.ok()) ov[k] = std::move(track);
+        ar.objVec(track.secs, minSectorBytes, archSector);
+        if (!ar.ok()) return;
+        if (!track.secs.empty()) {
+            // Un WRITE SECTOR peut avoir changé les données depuis le formatage.
+            // Seuls les ID doivent encore correspondre au flux WRITE TRACK.
+            // Développer les F7 jusqu'à la longueur maximale (densité ED).
+            constexpr int limit = 4 * BYTES_PER_TRACK;
+            const auto bytes = wdtrack::readback(track.raw.data(),
+                int(std::min<size_t>(track.raw.size(), limit)), limit);
+            int previous = -1;
+            for (const auto& sc : track.secs) {
+                const size_t p = size_t(sc.idPos);
+                ar.check(sc.idPos >= 3 && sc.idPos > previous && p < bytes.size()
+                         && bytes.size() - p >= 7 && bytes[p] == 0xFE
+                         && bytes[p + 1] == sc.tr && bytes[p + 2] == sc.hd
+                         && bytes[p + 3] == sc.sr && bytes[p + 4] == sc.sz,
+                         "media: written-track ID");
+                if (!ar.ok()) return;
+                previous = sc.idPos;
+            }
+        }
+        ov.emplace(k, std::move(track));
     }
 }
 }  // namespace
@@ -4593,7 +4731,7 @@ void Fdc::writeMedia(StateArchive& ar, int drive) const {
     // STX/IPF : overlay .wd1772. STT : conteneur STEM complet.
     if (body) ar.vec(const_cast<std::vector<uint8_t>&>(dk.image));
     else if (present && stx && dk.stx && dk.stx->isStt())
-        ar.vec(const_cast<std::vector<uint8_t>&>(dk.stx->sttBytes()));
+        ar.vec(const_cast<std::vector<uint8_t>&>(dk.stx->baseBytes()));
     else {
         if (present && stx && dk.stx) none = dk.stx->overlayBytes();
         ar.vec(none);
@@ -4608,10 +4746,14 @@ std::shared_ptr<const Fdc::MediaCopy> Fdc::readMediaCopy(StateArchive& ar, bool 
     ar(present); ar(stx); ar(hwb);
     archString(ar, copy->path);
     ar.vec(copy->image);
-    archOverrides(ar, copy->stOverride);
     ar.check(present <= 1 && stx <= 1 && hwb <= 1, "media: flags");
-    ar.check(present ? !copy->path.empty() : (copy->path.empty() && copy->image.empty()),
+    ar.check(copy->path.find('\0') == std::string::npos, "media: invalid path");
+    ar.check(present ? !copy->path.empty() : (!stx && copy->path.empty() && copy->image.empty()),
              "media: path and presence");
+    ar.check(!present || stx || copy->image.size() >= 512, "media: missing sector");
+    if (!ar.ok()) return nullptr;
+    archOverrides(ar, copy->stOverride);
+    ar.check((present && !stx) || copy->stOverride.empty(), "media: unexpected written tracks");
     // État v1 : une STX n'y portait que son chemin (image vide), son overlay est inconnu.
     ar.check(!stx || stxOverlay || copy->image.empty(), "media: STX carries no image");
     if (!ar.ok()) return nullptr;
@@ -4709,8 +4851,10 @@ bool Fdc::recreateMediaFile(const MediaCopy& copy, std::string* created) {
 
 std::size_t Fdc::mediaCopyBytes(const MediaCopy& copy, std::set<const void*>* mounts) {
     std::size_t n = copy.image.size();
-    if (mounts && copy.host && mounts->insert(copy.host.get()).second)
+    if (mounts && copy.host && mounts->insert(copy.host.get()).second) {
         n += copy.host->image.size() + copy.host->container.size();
+        if (copy.host->companion) n += copy.host->companion->bytes.size();
+    }
     for (const auto& [key, track] : copy.stOverride) {
         n += track.raw.size();
         for (const auto& sec : track.secs) n += sec.data.size();
@@ -4844,6 +4988,17 @@ bool Fdc::mediaSelfTest() {
         }
         if (!loadImage(path, 1)) { check(false, "mount before format"); continue; }
         const auto before = copyMedia(1);
+        // Reprendre deux fois le même instantané, d'abord en RAM seule,
+        // puis avec recopie. La seconde reprise doit aussi restaurer le fichier.
+        dk.image[off] ^= 1;
+        writeBack(dk, off, 512);
+        const auto modified = readFile(path);
+        hostWriteBack_ = false;
+        check(restoreMedia(1, *before) && dk.image == imageA && readFile(path) == modified && hasUnsavedTracks(1),
+              "memory-only rewind keeps the host file");
+        hostWriteBack_ = true;
+        check(restoreMedia(1, *before) && dk.host->image == imageA && readFile(path) != modified && !hasUnsavedTracks(1),
+              "same-generation rewind restores the host file");
         const auto original = readFile(path);
         // Comme libretro : passer de la mémoire seule à la recopie complète.
         // Un autre programme a modifié la copie privée entre-temps.
@@ -4937,7 +5092,15 @@ bool Fdc::mediaSelfTest() {
         tryReformat(dk);
         check(dk.spt == 10 && dk.image.size() == 819200 && readFile(path) == original,
               "disk-ro reformats in memory only");
+        // La taille en RAM convient à cet état autonome, celle du fichier
+        // hôte ne convient pas. La reprise ne doit pas valider le formatage.
+        std::vector<uint8_t> blob;
+        { auto ar = StateArchive::saver(blob); writeMedia(ar, 1); }
+        auto ar = StateArchive::loader(blob.data(), blob.size());
+        const auto foreign = readMediaCopy(ar);
         hostWriteBack_ = true;
+        check(foreign && !restoreMedia(1, *foreign) && readFile(path) == original &&
+              hasUnsavedTracks(1), "foreign state cannot commit memory-only resize");
         check(restoreMedia(1, *before), "rewind memory-only format");
         check(restoreMedia(1, *pendingFormat), "restore tracks before format");
         tryReformat(dk);

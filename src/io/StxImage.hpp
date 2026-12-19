@@ -19,7 +19,6 @@
 #include <cstdint>
 #include <deque>
 #include <memory>
-#include <optional>
 #include <string>
 #include <vector>
 
@@ -115,7 +114,7 @@ public:
     bool parse(std::vector<uint8_t> raw);
     static bool hasSttSignature(const uint8_t* bytes, std::size_t size);
     bool isStt() const { return hasSttSignature(buf_.data(), buf_.size()); }
-    const std::vector<uint8_t>& sttBytes() const { return buf_; }
+    const std::vector<uint8_t>& baseBytes() const { return buf_; }
     // Construit l'image modifiée dans un autre objet. Échec sans effet sur la source.
     bool writeSttSector(int track, int head, unsigned index, const std::vector<uint8_t>& data,
                         uint8_t mark, StxImage& out) const;
@@ -173,6 +172,13 @@ public:
     // d'un autre dump du même nom, « jeu.stx » et « jeu.ipf ») : loadWd1772 les garde et
     // saveWd1772 les récrit. Un compagnon qui ne se relit pas en entier (autre version,
     // tronqué) est copié en « .bak » avant d'être récrit.
+    // Référence immuable partagée avec les instantanés locaux. Un pointeur
+    // nul indique un échec de lecture, distinct d'un compagnon absent.
+    struct CompanionContents {
+        std::vector<uint8_t> bytes;
+        bool present = false;
+    };
+    std::shared_ptr<const CompanionContents> hostCompanion() const { return hostCompanion_; }
     bool saveWd1772(const std::string& path, std::string* err = nullptr);
     bool loadWd1772(const std::string& path);
     // Reprise d'état : `this` prend la place de `current` devant le même compagnon, puis
@@ -182,6 +188,7 @@ public:
     // Le même contenu en OCTETS (format .wd1772 ; vide : aucun overlay). Sert les états
     // autonomes et le retour arrière, qui portent ainsi les écritures d'une STX/IPF.
     std::vector<uint8_t> overlayBytes() const;
+    bool matchesHostOverlay(const std::vector<uint8_t>& overlay) const;
     // `kept` : reçoit les blocs non rattachés ; `whole` : faux si le flux n'a pas été lu
     // jusqu'au bout.
     bool loadOverlayBytes(const std::vector<uint8_t>& in, const std::string& what,
@@ -210,12 +217,8 @@ private:
     bool     valid_ = false;
     std::vector<uint8_t> keptBlocks_;       // blocs du compagnon non rattachés à cette image
     bool     companionUnread_ = false;      // compagnon présent mais pas relu en entier
-    struct CompanionContents {
-        std::vector<uint8_t> bytes;
-        bool present = false;
-    };
     std::string companionPath_;
-    std::optional<CompanionContents> hostCompanion_;
+    std::shared_ptr<const CompanionContents> hostCompanion_;
     static bool readCompanion(const std::string& path, CompanionContents& contents);
     bool companionUnchanged(const std::string& path, std::string* err) const;
     bool setCompanionAside(const std::string& path, std::string* err);

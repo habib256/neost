@@ -787,9 +787,10 @@ Hatari (2 cycles bus), sans mesure physique.
   into pDataRead »).
   Impact : utilisable par les formateurs ordinaires ; à arbitrer pour les protections
   « formate puis relit » (Copylock).
-- **[D2] READ TRACK STX rend la piste réécrite** · assumé · moyenne — conséquence de D1
-  (`Fdc::readTrackStx`, `Fdc.cpp:2234` ; Hatari `FDC_ReadTrack_STX`, `stx.c:1863`). C'est une
-  reconstruction, sans promesse de flux brut exact.
+- **[D2] READ TRACK STX rend la piste réécrite** · assumé · moyenne — après WRITE TRACK,
+  `Fdc::readTrackStx` repart du flux écrit et applique les écritures de secteurs suivantes.
+  [D] Hatari utilise le dump d’origine ou des écarts standard entre secteurs
+  (`src/floppies/stx.c:1893-1910` @ 36a8acf0). La fidélité physique reste à mesurer.
 - **[D3] Cadence disque indépendante du vol de bus CPU** · voulu [B] · 2026-11-04 — les 32
   cycles par bloc DMA sont facturés au CPU et au Scheduler, mais retirés du réarmement FDC :
   4 096 cycles pour 16 octets MFM au lieu de 4 128 (`Fdc::billDmaCycles`, `Fdc::onFdcEvent`,
@@ -908,7 +909,7 @@ Hatari (2 cycles bus), sans mesure physique.
   persiste dans un supplément SECT `NDAM` + marque ; un SECT ancien sans métadonnée vaut FB.
   Hatari lit les données mais ignore la métadonnée ; une réécriture par Hatari ou un ancien
   NeoST peut la perdre. WRITE TRACK conserve aussi la marque supprimée (RECTYPE à la lecture,
-  READ TRACK reconstruit), CRC régénéré sur la marque choisie ; Hatari rend le flag en READ
+  READ TRACK sur le flux écrit), avec le CRC du formatage. Hatari rend le flag en READ
   SECTOR mais son READ TRACK reconstruit encore FB. ST/MSA/DIM sans DAM persistante.
 - **STX : READ TRACK sur image décodée** · extension · 2026-10-19 — fusion locale des
   overlays SECT dans une copie du dump, y compris les champs coupés par l'index : parcours

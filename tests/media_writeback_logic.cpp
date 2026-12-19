@@ -307,6 +307,53 @@ void testChangedCompanion(Checks& c, const fs::path& dir) {
     c.equal("compagnon mis à jour après remontage", readFile(companion) != external, true);
 }
 
+void testStxRewindConflict(Checks& c, const fs::path& dir) {
+    const auto path = dir / "rewind.stx", wd = dir / "rewind.wd1772";
+    const auto base = stxImage(9);
+    auto replacement = base;
+    replacement.back() ^= 1;
+    writeFile(path, base);
+    Rig r(path);
+    auto& fdc = r.m.fdc;
+    const auto initial = fdc.copyMedia(0);
+    fdc.eject();
+    { Rig other(path); other.writeSector(6, 0x66); }
+    const auto external = readFile(wd);
+    c.equal("compagnon créé par une autre session", !external.empty(), true);
+    c.equal("retour arrière refusé si un compagnon est apparu", fdc.restoreMedia(0, *initial), false);
+    c.equal("compagnon de l'autre session intact", readFile(wd) == external, true);
+    c.equal("lecteur toujours vide après refus", fdc.inserted(0), false);
+    fdc.eject();
+    fs::remove(wd);
+    writeFile(path, replacement);
+    c.equal("retour arrière refusé après substitution de STX", fdc.restoreMedia(0, *initial), false);
+    fdc.eject();
+    writeFile(path, base);
+    c.equal("retour arrière après rétablissement de la STX", fdc.restoreMedia(0, *initial), true);
+    writeFile(path, replacement);
+    r.writeSector(5, 0x77);
+    c.equal("écriture en mémoire sur la STX initiale", r.readSector(5), 0x77);
+    c.equal("aucun compagnon associé à la STX de remplacement", fs::exists(wd), false);
+    c.equal("écriture STX non persistée signalée", fdc.hasUnsavedTracks(0), true);
+    writeFile(path, base);
+    fdc.persistDisk(0);
+    c.equal("écriture STX rétablie", fs::exists(wd) && !fdc.hasUnsavedTracks(0), true);
+    const auto saved = fdc.copyMedia(0);
+    fdc.eject();
+    const auto own = readFile(wd);
+    auto changed = own;
+    if (!changed.empty()) changed.back() ^= 1;
+    writeFile(wd, changed);
+    c.equal("compagnon de même taille modifié après éjection", fdc.restoreMedia(0, *saved), false);
+    c.equal("octets du compagnon modifié préservés", readFile(wd) == changed, true);
+    fs::remove(wd);
+    c.equal("compagnon supprimé après éjection", fdc.restoreMedia(0, *saved), false);
+    c.equal("compagnon supprimé non recréé", fs::exists(wd), false);
+    writeFile(wd, own);
+    c.equal("remontage avec le compagnon de la session", fdc.restoreMedia(0, *saved), true);
+    c.equal("sauvegarde retrouvée après remontage", r.readSector(5), 0x77);
+}
+
 void testStateSize(Checks& c, const fs::path& dir) {
     writeFile(dir / "s.st", stImage(9));
     Rig r(dir / "s.st");
@@ -587,6 +634,7 @@ int testMediaWriteback() {
     testAtomicRewrite(c, tmp.path);
     testProtectedCompanion(c, tmp.path);
     testChangedCompanion(c, tmp.path);
+    testStxRewindConflict(c, tmp.path);
     testStateSize(c, tmp.path);
     testStateMountedFile(c, tmp.path);
     testStateHostContents(c, tmp.path);

@@ -1248,6 +1248,18 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   Sinon la commande réussit et la piste reste en mémoire (`stOverride`). Le bureau demande
   confirmation avant de perdre ces pistes à l’éjection, au remplacement ou à la fermeture.
   Les états avec médias les conservent.
+  Sur une piste gardée en mémoire, READ TRACK restitue aussi les WRITE SECTOR
+  ultérieurs, y compris après reprise. NeoST développe d’abord le flux de formatage,
+  puis retrouve chaque champ par la position de son ID. Les octets `$F5`, `$F6`
+  et `$F7` écrits par secteur restent littéraux. La marque `$FB` ou `$F8` et le CRC
+  suivent le secteur réécrit. Un CRC faux sur un secteur voisin reste faux.
+  Si la marque manquait, NeoST place les données après les 22 octets d’écart,
+  12 zéros et la synchro ([B] WD177X-00, p. 1-10 et 1-12, empreinte dans `Fdc.cpp`).
+  [F] Pour un écart atypique, NeoST conserve la position d’une marque existante.
+  Si le champ empiète sur l’ID suivant ou franchit l’index, READ TRACK garde
+  le flux initial à cet endroit. Une capture avant et après WRITE SECTOR sur
+  une telle piste avec un vrai WD1772 permettrait de préciser ces deux cas.
+  Test de régression dans `writtenTrackArchiveCase` de `tests/fdc_mount_guard_logic.cpp`.
   Quand toutes les pistes de toutes les faces adoptent un même nouveau nombre de secteurs
   et que la géométrie sera reconnue au remontage, NeoST reconstruit l’image dans l’ordre
   des ID et remplace le fichier atomiquement (.ST, .MSA réencodée, .DIM complète).
@@ -1256,8 +1268,18 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   lit les pistes réécrites et suit la géométrie du nouveau secteur de boot. Un secteur
   absent, ambigu ou à CRC faux ne fait pas réapparaître les anciennes données.
   Le passage de 720 à 800 Ko fonctionne même si le programme formate la piste zéro en dernier.
+  À la lecture d’un état autonome, une piste réécrite ne peut figurer qu’une fois
+  par couple cylindre et face, sur une image à secteurs présente. Plusieurs secteurs
+  peuvent porter le même ID à des positions distinctes. NeoST vérifie leur ordre,
+  leur position et les quatre octets de l’ID dans le flux de formatage après expansion
+  des commandes de CRC. Il contrôle la taille des données sans imposer leur contenu
+  initial, car un WRITE SECTOR a pu les modifier entre le formatage et la sauvegarde.
+  Un chemin contenant un octet nul ou un lecteur décrit de façon contradictoire
+  fait échouer la lecture avant la recréation de fichiers et le remontage des disques.
   `--disk-ro` garde les changements en mémoire. Le retour arrière local peut franchir le
-  formatage sur le même montage. Un état externe de taille différente reste refusé.
+  formatage sur le même montage. Si les écritures hôtes sont activées, un état autonome
+  doit aussi avoir la taille logique du fichier sur disque. Un état de 800 Ko ne peut
+  donc pas valider un formatage resté en RAM alors que le fichier fait encore 720 Ko.
 - **Conflits d’écriture sur ST, MSA et DIM complètes**. Avant de recopier un secteur,
   une piste ou toute l’image, NeoST compare le fichier entier à sa dernière version
   connue, en-tête DIM ou compression MSA compris. Si le fichier manque, a changé ou
@@ -1268,11 +1290,37 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   Le retour arrière local partage la dernière version hôte connue entre les instantanés
   du même montage. S’il doit remonter une disquette éjectée, il refuse un autre contenu
   au même chemin, même de taille identique. Un remontage explicite avant le retour arrière
-  établit une nouvelle référence. Il rétablit aussi l’alerte pour une écriture en attente,
+  établit une nouvelle référence. Dans ce cas, la capture suivante garde cette référence
+  même si le retour arrière a rétabli exactement les octets invités d’un ancien instantané.
+  Le numéro de génération d’une disquette ne vaut que dans la session du contrôleur
+  qui l’a attribué. L’anneau vérifie les deux avant de réutiliser une copie. Une copie
+  en mémoire provenant d’une autre machine passe par le résolveur du frontal comme
+  un état autonome. Elle ne réactive pas la recopie interdite sur le média déjà monté
+  et ne partage pas sa référence hôte avec la machine d’origine.
+  Le retour arrière rétablit aussi l’alerte pour une écriture en attente,
   y compris après deux formatages ramenant l’image à sa taille initiale. Ces informations
   restent locales à la session. Le format des états autonomes est inchangé.
   Vérifications dans `--rewind-test`, `tests/fdc_track_id_location_logic.cpp` et les cas
   libretro `floppy_writes_toggle` et `floppy_writes_conflict`.
+- **Catalogue des disquettes STX, IPF et CTR**. Pour lire un secteur logique de
+  512 octets, `Fdc::readLogicalSector` consulte les écritures de secteur avant les données
+  de la piste active. Cette règle vaut aussi pour le secteur de démarrage dont le BPB
+  donne la géométrie, dès l’écriture, après reprise et au remontage du compagnon.
+  Si deux ID correspondent sur la même piste, le catalogue refuse la lecture. Il n’a
+  pas de position angulaire pour les départager. Un secteur absent ou à CRC faux
+  reste illisible tant qu’aucune réécriture valide ne le remplace.
+- **Reprise après échec de sauvegarde**. Une reprise locale peut retrouver exactement
+  les octets déjà en mémoire alors que le fichier hôte diffère encore. Quand la recopie
+  est réactivée ou les droits rétablis, reprendre le même instantané retente l’écriture
+  en attente. Sur STX, IPF et CTR, cela vaut aussi pour un état autonome qui porte les
+  mêmes écritures de secteur ou de piste, y compris un calque vide qui doit effacer
+  le compagnon. Les états v1 sans calque laissent le compagnon intact.
+- **Disquettes STT**. Le fichier STEM contient les pistes et leurs modifications.
+  Aucun compagnon n’est créé. Si une reprise ne peut pas enregistrer son contenu
+  ou si une recopie explicite échoue, le bureau signale les données non sauvegardées.
+  Une recopie réussie lève l’alerte. Une commande d’écriture invitée refusée par
+  l’hôte laisse la piste précédente en place. Vérifications dans
+  `tests/fdc_mount_guard_logic.cpp` et `--rewind-test`.
 - **Écritures STX persistées en fichier compagnon `.wd1772`** (port stx.c :
   `STX_WriteDisk`/`STX_LoadSaveFile`, conteneur **lisible par Hatari** — en-tête
   « WD1772 » v1.0 + blocs SECT/TRCK, multi-octets BE) : les 'write sector' (overlay
@@ -1373,12 +1421,24 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   `copyBaseTo` (retour à l'image d'origine, durées de tour d'IPF conservées) ;
   `Fdc::copyMedia`/`writeMedia` portent l'overlay, `restoreMedia` le rejoue et réécrit ou
   efface le compagnon `.wd1772`. Un état v1 se relit, overlay du lecteur laissé tel quel.
-  La persistance vérifie les droits actuels de l'image STX/IPF. Si elle est en lecture
-  seule, l'overlay reste en mémoire. Pour supprimer un compagnon devenu vide, NeoST exige
-  un fichier ordinaire inscriptible, y compris si le chemin passe par un lien symbolique.
-  Avant une écriture ou une suppression, NeoST compare le compagnon au dernier contenu lu
-  ou persisté. Si le fichier est apparu, a disparu, a changé ou ne peut pas être relu, les
-  écritures restent en mémoire. Un remontage recharge le compagnon présent sur l'hôte.
+  Dans un état, tous les blocs du calque doivent être lisibles et rattachables à l’image.
+  Un seul bloc tronqué, inconnu ou incompatible fait refuser la reprise avant le chargement
+  du corps et la modification des deux lecteurs. Au montage d’un compagnon sur disque,
+  NeoST récupère toujours les blocs utilisables. En mémoire seule, revenir au calque
+  du dernier montage ou de la dernière écriture réussie efface l’alerte de sauvegarde,
+  même si le compagnon contient aussi des blocs étrangers.
+  Avant de créer, remplacer ou effacer un compagnon, NeoST vérifie les droits et
+  compare l’image de base aux octets du montage. Pour les IPF et CTR, cette comparaison
+  porte sur le fichier CAPS original. Le compagnon doit lui aussi avoir gardé sa présence
+  et son contenu depuis la dernière lecture ou écriture réussie. En cas de conflit, les
+  données invitées restent en mémoire et le bureau avertit avant de les perdre.
+  Pour supprimer un compagnon devenu vide, NeoST exige un fichier ordinaire inscriptible,
+  y compris si le chemin passe par un lien symbolique.
+  Un remontage explicite reprend les fichiers présents sur l’hôte. Si le retour arrière
+  local doit remonter une disquette éjectée, il compare d’abord l’image et le compagnon
+  aux références du montage précédent. Un changement, même à taille constante, fait
+  refuser la reprise avant toute modification des lecteurs. Le budget du retour arrière
+  compte ces références une fois par montage. Elles ne sont pas dans l’état autonome.
   La reprise refuse une image `.st`/`.msa`/`.dim` remontée dont la taille logique diffère de
   celle de l'état. Avant de réécrire une image déjà montée (état ou retour arrière), NeoST
   relit le fichier hôte et vérifie son format, sa taille logique et ses secteurs. La comparaison
@@ -1505,10 +1565,14 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
     brut reste la source persistée. Validé : `tests/stx_writetrack_test.cpp` (flux forgé de
     3 secteurs relus à la place des 10 d'origine, données octet-exactes, round-trip
     sauvegarde→rechargement `.wd1772`).
-  - Un WRITE TRACK sans ID exploitable efface la vue des anciens secteurs.
-    Les lectures renvoient RNF sans DMA, y compris après remontage du compagnon.
-    Banc public `tests/stx_written_track_logic.cpp` ; READ TRACK reste reconstruit,
-    sans garantie de relire exactement le flux brut écrit.
+  - Après WRITE TRACK, READ TRACK développe le flux de formatage conservé dans
+    TRCK ou NTRK. Les écarts entre secteurs et les CRC faux restent en place.
+    Les WRITE SECTOR suivants remplacent localement la marque, les données et le
+    CRC du champ visé, avec les mêmes limites de chevauchement et d’index que sur ST.
+    La reprise d’état et le remontage du compagnon suivent le même chemin.
+    Sans ID exploitable, READ SECTOR renvoie RNF sans DMA et READ TRACK rend
+    les octets écrits, par exemple une piste remplie de `$4E`.
+    Bancs dans `tests/stx_written_track_logic.cpp` et `tests/fdc_mount_guard_logic.cpp`.
   - **Rick Dangerous.stx** (signalé « plante après titre ») : en fait **fonctionne** —
     le rapport était périmé (le test headless n'injectait pas d'entrée). Chargement des
     pistes 0-48 puis re-lecture de protection (piste 0, secteur 6 : **erreur CRC
@@ -1582,10 +1646,10 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   associations ambiguës et champs incomplets refusés ; aucune traversée de
   la fin artificielle d’un dump écrêté. Pas de reconstruction de secours ni
   de mutation de l’image source ou des fichiers hôtes.
-- **STX WRITE TRACK et marque supprimée** : F8 devient le statut RECTYPE
-  en lecture de secteur et reste F8 dans le flux READ TRACK reconstruit.
-  CRC régénérée avec cette marque ; snapshot et fichier compagnon .wd1772
-  conservés. Extension de réinterprétation NeoST, aucun flux physique exact.
+- **STX WRITE TRACK et marque supprimée**. F8 devient le statut RECTYPE
+  en lecture de secteur et reste F8 dans le flux READ TRACK. Seul un WRITE SECTOR
+  ultérieur recalcule le CRC de ce champ. La relecture modélise les octets,
+  sans prétendre reproduire les transitions magnétiques du support.
 - **Limite de montage ACSI** : maximum UINT32_MAX secteurs de 512 octets,
   soit 2 Tio moins 512 octets. Images au-delà refusées avant conversion, sans
   tronquer les compteurs ni annoncer une capacité incohérente. UltraSatan reste

@@ -210,7 +210,14 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   porte son overlay d'écriture au format `.wd1772` (`StxImage::overlayBytes`) ; à la
   reprise, s'il diffère de celui du lecteur, l'image revient à l'origine
   (`StxImage::copyBaseTo`, durées de tour d'une IPF gardées) et l'overlay de l'état est
-  rejoué, fichier compagnon compris. Un état v1 se relit (overlay laissé tel quel). Les
+  rejoué. Si un bloc est tronqué, inconnu ou incompatible avec la disquette, la reprise
+  échoue sans remplacer le compagnon par la partie lisible du calque.
+  La recopie du compagnon exige que la base et le fichier `.wd1772` soient
+  toujours conformes à leur dernière version connue. En cas de conflit, l’overlay repris
+  reste en mémoire. Après réactivation des écritures, reprendre le même état retente
+  la recopie en attente, même si les secteurs en RAM sont déjà à jour. Le catalogue
+  utilisé pour le lancement automatique lit le secteur de démarrage et les fichiers
+  depuis la piste active avec ses écritures. Un état v1 laisse l’overlay tel quel. Les
   sauvegardes d'un jeu protégé ne divergent plus entre joueurs ni sous l'anticipation.
 - **Les disques durs** `.hd`/`.vhd` en ACSI 0 (copie privée) : EmuTOS monte la partition
   et lance `C:\AUTO`. Depuis le 2026-11-26, leurs écritures vont à un **calque** en mémoire

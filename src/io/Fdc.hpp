@@ -165,7 +165,7 @@ public:
     void eject(int drive = 0);
     bool hasUnsavedTracks(int drive) const {
         const auto& dk = drive_[drive & 1];
-        return !dk.stOverride.empty() || (dk.raw && (dk.writePending || dk.image.size() != dk.host->image.size()));
+        return !dk.stOverride.empty() || dk.writePending || (dk.raw && dk.image.size() != dk.host->image.size());
     }
     // Deux chemins désignent-ils le MÊME fichier hôte ? Canonique d'abord (liens,
     // « ./ », casse d'un système de fichiers qui l'ignore), lexical en repli quand l'un
@@ -255,6 +255,7 @@ public:
     uint64_t stxWrites() const { return stxWrites_; }
     void     noteStxWriteForTest() { ++stxWrites_; }   // --rewind-test : sans STX ni programme qui écrive
     std::shared_ptr<const MediaCopy> copyMedia(int drive) const;
+    bool matchesMediaCopy(int drive, const MediaCopy& copy) const;
     // Remonte le média copié (chemin, puis contenu .ST et overlays) et réécrit le fichier
     // hôte au même instant. Faux si l'image ne se remonte plus.
     bool restoreMedia(int drive, const MediaCopy& copy);
@@ -457,6 +458,7 @@ private:
     // Les octets de chaque instantané invité restent indépendants et immuables.
     struct HostMedia {
         std::vector<uint8_t> image;
+        std::shared_ptr<const StxImage::CompanionContents> companion;
         std::vector<uint8_t> container;   // MSA encodée ou en-tête DIM, vide pour une ST
     };
 
@@ -610,6 +612,7 @@ private:
     StxImage::Sector* foundStxSector();
     uint8_t  writeTrackStx();                   // WRITE TRACK sur STX (flux brut conservé)
     void     stxPersist(FloppyDisk& dk);        // recopie les overlays dans le .wd1772
+    void     saveCompanion(FloppyDisk& dk);
     bool     saveStt(FloppyDisk& dk, const std::vector<uint8_t>& image);
     uint8_t  installSttWrite(FloppyDisk& dk, std::unique_ptr<StxImage> image);
 
@@ -722,6 +725,10 @@ private:
     // Champ ID retenu par le dernier nextSectorID sur cette piste (nullptr = aucun).
     FloppyDisk::StOverrideSector* stOverrideFound(FloppyDisk::StOverrideTrack* ov);
     int ovSecIdx_ = -1;      // indice dans StOverrideTrack::secs, borné à l'usage (stOverrideFound)
+    // L'identité survit au contrôleur tant qu'une copie existe, même si une
+    // autre machine est ensuite construite à la même adresse.
+    struct MediaSession {};
+    std::shared_ptr<const MediaSession> mediaSession_ = std::make_shared<MediaSession>();
     uint64_t mediaSerial_ = 0;   // dernière génération distribuée (cf. mediaGeneration)
     uint64_t stxWrites_ = 0;     // écritures STX persistées depuis le lancement
     void touchMedia(FloppyDisk& dk) { dk.gen = ++mediaSerial_; }

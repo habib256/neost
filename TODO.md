@@ -366,10 +366,10 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 - **Préchargement DMA en écriture** · P3 ⏸ source · [F] — `dma.v:277 @ a00deb5b`, modèle comportemental :
   simple témoin. ST-4081 n'a que le compteur d'adresse (f. 16) ; la FIFO est dans la puce DMA, absente de
   l'archive ASIC. Tranche : netlist du DMA.
-- **WRITE TRACK / READ TRACK sur STX** · P3 ⭘ · [D] D1/D2 — la piste réécrite est
-  réinterprétée en secteurs (CRC régénéré, statut neutralisé), READ TRACK rend cette
-  reconstruction : seule divergence de sévérité moyenne assumée, sans promesse de flux brut.
-  Tranche : relecture sur un vrai lecteur d'une piste écrite par un jeu (sauvegarde), ou IPF.
+- **WRITE TRACK / READ TRACK sur ST et STX** · P3 ⭘ · [F] Mesurer la position de la
+  marque après WRITE SECTOR sur une piste aux écarts atypiques et le comportement
+  lorsque les données recouvrent l’ID suivant ou franchissent l’index. Comparer les
+  captures de la même piste avant et après écriture sur un vrai WD1772.
 - **Densité `$FF860E` après XRESET** · P3 ⏸ source · [F] — registre en écriture seule sur Mega
   STE ([B] TOS `bios/sparrow/flop.s`, Pratt 1990), latch dans la PAL22V10 U407 qui reçoit XRESET
   (mise sous tension et bouton, schéma Mega STE Rev 2 f. 2 et 4/11) ; équations non publiées.

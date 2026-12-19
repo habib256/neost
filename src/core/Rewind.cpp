@@ -82,8 +82,7 @@ void Rewind::onFrame(Machine& m) {
     }
     for (int drive = 0; drive < 2; ++drive) {
         const auto* previous = ring_.empty() ? nullptr : &ring_.back().disk[drive];
-        if (previous && *previous
-            && Fdc::mediaCopyGeneration(**previous) == m.fdc.mediaGeneration(drive))
+        if (previous && *previous && m.fdc.matchesMediaCopy(drive, **previous))
             snap.disk[drive] = *previous;
         else
             snap.disk[drive] = m.fdc.copyMedia(drive);

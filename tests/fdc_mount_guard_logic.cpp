@@ -24,6 +24,7 @@
 #include <filesystem>
 #include <fstream>
 #include <memory>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -110,14 +111,14 @@ std::vector<uint8_t> stImage() {
     return v;
 }
 
-// STX minimale : une piste (0, face 0), un secteur de 512 o (cf. stx_sector_rewrite_logic).
-std::vector<uint8_t> stxImage() {
+// STX minimale : une piste (0, face 0), secteurs de 512 o (cf. stx_sector_rewrite_logic).
+std::vector<uint8_t> stxImage(unsigned count = 1) {
     std::vector<uint8_t> image = {'R','S','Y',0,3,0,0,0,0,0,1,0,0,0,0,0};
     auto le16 = [&](unsigned value) { image.push_back(uint8_t(value)); image.push_back(uint8_t(value >> 8)); };
     auto le32 = [&](unsigned value) { le16(value); le16(value >> 16); };
-    le32(16 + 512); le32(0); le16(1); le16(0); le16(6268 * 8);
+    le32(16 + count * 512); le32(0); le16(count); le16(0); le16(6268 * 8);
     image.push_back(0); image.push_back(0);
-    image.insert(image.end(), 512, 0xA5);
+    image.insert(image.end(), count * 512, 0xA5);
     return image;
 }
 
@@ -294,6 +295,189 @@ void sameFileCases(Checks& c, const fs::path& dir) {
     c.equal("image d'origine intacte", readFile(aliasedBase) == original, true);
 }
 
+// L'enveloppe de l'état vérifie le CRC, le lecteur vérifie ensuite la cohérence
+// du média. Construire ici la partie lecteur seule, sans dépendre de la machine.
+void mediaArchiveCases(Checks& c) {
+    struct Fixture {
+        uint8_t present = 1, stx = 0, flags = 0;
+        std::string path = "drive.st";
+        std::vector<uint8_t> image = std::vector<uint8_t>(512);
+        std::vector<int32_t> keys{0}, positions{3};
+        unsigned dataSize = 512;
+        bool accepted() {
+            std::vector<uint8_t> blob;
+            auto out = StateArchive::saver(blob);
+            uint8_t writable = 1;
+            out(present); out(stx); out(writable);
+            std::vector<uint8_t> name(path.begin(), path.end());
+            out.vec(name); out.vec(image);
+            uint32_t count = uint32_t(keys.size());
+            out(count);
+            for (auto key : keys) {
+                out(key);
+                // Deux ID identiques sans données, à des positions distinctes.
+                // Chaque F7 occupe deux octets sur la piste relue.
+                std::vector<uint8_t> raw = {0xF5,0xF5,0xF5,0xFE,0,0,1,2,0xF7};
+                const auto second = raw;
+                raw.insert(raw.end(), second.begin(), second.end());
+                out.vec(raw);
+                uint32_t n = uint32_t(positions.size());
+                out(n);
+                for (auto pos : positions) {
+                    uint8_t tr = 0, hd = 0, sr = 1, sz = 2;
+                    uint16_t crc = 0;
+                    out(tr); out(hd); out(sr); out(sz); out(pos); out(crc); out(flags);
+                    std::vector<uint8_t> data(dataSize);
+                    out.vec(data);
+                }
+            }
+            auto in = StateArchive::loader(blob.data(), blob.size());
+            return Fdc::readMediaCopy(in) && in.consumed();
+        }
+    };
+    Fixture f;
+    f.positions = {3, 13};
+    c.equal("état : ID répétés à des positions distinctes", f.accepted(), true);
+    f.keys = {0, 0};
+    c.equal("état : même piste physique deux fois", f.accepted(), false);
+    f.keys = {0, 511};
+    c.equal("état : deux pistes distinctes", f.accepted(), true);
+    f.keys = {0};
+    for (auto pos : {-1, 3, 8, 20}) {
+        f.positions = {3, pos};
+        c.equal("état : position d'ID incohérente", f.accepted(), false);
+    }
+    f.positions = {3};
+    f.dataSize = 511;
+    c.equal("état : taille de secteur incohérente", f.accepted(), false);
+    f.dataSize = 512;
+    f.flags = 0x80;
+    c.equal("état : indicateur de secteur inconnu", f.accepted(), false);
+    f.flags = 0;
+    f.path.insert(2, 1, '\0');
+    c.equal("état : chemin contenant un octet nul", f.accepted(), false);
+    f.path = "drive.st";
+    f.image.clear();
+    c.equal("état : image brute vide", f.accepted(), false);
+    f.stx = 1;
+    c.equal("état : piste brute sur STX", f.accepted(), false);
+    f.stx = 0; f.present = 0; f.path.clear();
+    c.equal("état : piste sur lecteur vide", f.accepted(), false);
+    f.keys.clear();
+    c.equal("état : lecteur vide", f.accepted(), true);
+    f.stx = 1;
+    c.equal("état : lecteur vide déclaré STX", f.accepted(), false);
+}
+
+void writtenTrackArchiveCase(Checks& c, const fs::path& dir, bool stx) {
+    const auto path = dir / (stx ? "formatted.stx" : "partial.st");
+    writeFile(path, stx ? stxImage() : stImage());
+    Rig r;
+    r.fdc.setHostWriteBack(false);
+    c.equal("état : montage avant formatage partiel", r.fdc.loadImage(path.string()), true);
+    r.select(5);
+    std::vector<uint8_t> flux(60, 0x4E);
+    for (uint8_t id : {1, 2}) {
+        flux.insert(flux.end(), {0xF5,0xF5,0xF5,0xFE,0,0,id,2,0xF7});
+        flux.insert(flux.end(), 12, 0);
+        flux.insert(flux.end(), {0xF5,0xF5,0xF5,0xFB});
+        flux.insert(flux.end(), 512, 0);
+        flux.push_back(0xF7);
+        flux.insert(flux.end(), 60, 0x4E);
+    }
+    // Troisième ID sans marque de données, à l'octet 1263 après expansion.
+    flux.insert(flux.end(), {0xF5,0xF5,0xF5,0xFE,0,0,3,2,0xF7});
+    // CRC volontairement faux, à ne réparer qu'après écriture de ce secteur.
+    flux.insert(flux.end(), 600, 0x4E);
+    flux.insert(flux.end(), {0xF5,0xF5,0xF5,0xFE,0,0,4,2,0xF7});
+    flux.insert(flux.end(), 12, 0);
+    flux.insert(flux.end(), {0xF5,0xF5,0xF5,0xFB});
+    flux.insert(flux.end(), 512, 0x45);
+    flux.insert(flux.end(), {0, 0});
+    flux.resize(6656, 0x4E);
+    std::copy(flux.begin(), flux.end(), r.bus.ram.begin() + 0x20000);
+    r.dma(true, 13);
+    c.equal("état : formatage partiel", r.cmd(true, 0xF8) & 0x5C, 0);
+    std::fill_n(r.bus.ram.begin() + 0x20000, 512, 0xF7);
+    r.reg(4, 2); r.dma(true, 1);
+    c.equal("état : réécriture après formatage", r.cmd(true, 0xA9) & 0x5C, 0);
+    std::fill_n(r.bus.ram.begin() + 0x20000, 512, 0xF5);
+    r.reg(4, 3); r.dma(true, 1);
+    c.equal("piste : ajout du champ de données absent", r.cmd(true, 0xA8) & 0x5C, 0);
+    auto checkTrack = [&](Rig& drive) {
+        drive.select(5);
+        drive.reg(4, 2); drive.dma(false, 1, 0x30000);
+        c.equal("secteur : marque effacée et F7 littéral",
+                (drive.cmd(false, 0x88) & 0x3C) == 0x20 && drive.bus.ram[0x301FF] == 0xF7, true);
+        drive.dma(false, 13, 0x40000);
+        c.equal("piste : READ TRACK termine", drive.cmd(false, 0xE8) & 0x1C, 0);
+        const auto* raw = drive.bus.ram.data() + 0x40000;
+        auto record = [&](int pos, uint8_t mark, uint8_t value) {
+            const auto* p = raw + pos;
+            const auto crc = wdtrack::crc16(p, 516);
+            return p[0] == 0xA1 && p[1] == 0xA1 && p[2] == 0xA1 && p[3] == mark
+                && std::all_of(p + 4, p + 516, [=](uint8_t b) { return b == value; })
+                && p[516] == (crc >> 8) && p[517] == (crc & 255);
+        };
+        c.equal("piste : premier secteur inchangé", record(82, 0xFB, 0), true);
+        c.equal("piste : marque effacée, F7 littéral et CRC", record(682, 0xF8, 0xF7), true);
+        c.equal("piste : marque créée, F5 littéral et CRC", record(1304, 0xFB, 0xF5), true);
+        c.equal("piste : CRC faux voisin conservé", raw[1892 + 516] == 0
+                && raw[1892 + 517] == 0 && !record(1892, 0xFB, 0x45), true);
+    };
+    checkTrack(r);
+    std::vector<uint8_t> blob;
+    auto out = StateArchive::saver(blob);
+    r.fdc.writeMedia(out, 0);
+    auto in = StateArchive::loader(blob.data(), blob.size());
+    const auto copy = Fdc::readMediaCopy(in);
+    Rig fresh;
+    fresh.fdc.setHostWriteBack(false);
+    c.equal("état : reprise du formatage et des écritures suivantes",
+            out.ok() && copy && in.consumed() && fresh.fdc.restoreMedia(0, *copy), true);
+    if (!stx) {
+        uint8_t bytes[512]{};
+        c.equal("ST : le catalogue relit le secteur réécrit",
+                fresh.fdc.readLogicalSector(0, 1, bytes) && bytes[511] == 0xF7, true);
+    }
+    checkTrack(fresh);
+    if (stx) {
+        fresh.fdc.setHostWriteBack(true);
+        fresh.fdc.persistDisk(0);
+        Rig reopened;
+        c.equal("STX : remontage du compagnon formaté", reopened.fdc.loadImage(path.string()), true);
+        checkTrack(reopened);
+        fresh.fdc.setHostWriteBack(false);
+    }
+    std::fill_n(fresh.bus.ram.begin() + 0x20000, 512, 0x45);
+    fresh.reg(4, 4); fresh.dma(true, 1);
+    c.equal("piste : mêmes données réécrites", fresh.cmd(true, 0xA8) & 0x5C, 0);
+    fresh.dma(false, 13, 0x40000);
+    c.equal("piste : relecture après réparation", fresh.cmd(false, 0xE8) & 0x1C, 0);
+    const auto* field = fresh.bus.ram.data() + 0x40000 + 1892;
+    c.equal("piste : CRC réparé sans changement des données",
+            wdtrack::crc16(field, 516) == ((field[516] << 8) | field[517]), true);
+    std::fill_n(fresh.bus.ram.begin() + 0x20000, 6656, 0x4E);
+    fresh.dma(true, 13);
+    c.equal("piste : effacement sans ID", fresh.cmd(true, 0xF8) & 0x5C, 0);
+    auto checkBlank = [&](Rig& drive) {
+        drive.select(5);
+        drive.dma(false, 13, 0x40000);
+        c.equal("piste : READ TRACK après effacement", drive.cmd(false, 0xE8) & 0x1C, 0);
+        const auto* start = drive.bus.ram.data() + 0x40000;
+        c.equal("piste : octets écrits sans ID", std::all_of(start, start + 6256,
+                [](uint8_t b) { return b == 0x4E; }), true);
+    };
+    checkBlank(fresh);
+    if (stx) {
+        fresh.fdc.setHostWriteBack(true);
+        fresh.fdc.persistDisk(0);
+        Rig blank;
+        c.equal("STX : remontage de la piste sans ID", blank.fdc.loadImage(path.string()), true);
+        checkBlank(blank);
+    }
+}
+
 void noDiskCases(Checks& c) {
     for (const uint8_t command : {uint8_t(0xA8), uint8_t(0xF8)}) {   // WRITE SECTOR / TRACK, h=1
         Rig r;
@@ -318,6 +502,36 @@ void refusedSwapCases(Checks& c, const fs::path& dir) {
     r.fdc.setHostWriteBack(true);
     c.equal("échange : montage de travail", r.fdc.loadImage(first.string()), true);
     const auto writable = r.fdc.copyMedia(0);
+    {
+        // Deux contrôleurs ont le même compteur après leur premier montage.
+        Rig other;
+        c.equal("sessions : autre montage", other.fdc.loadImage(second.string()), true);
+        c.equal("sessions : copie de l'anneau non réutilisable",
+                other.fdc.matchesMediaCopy(0, *writable), false);
+        c.equal("sessions : même numéro, autre disque", other.fdc.restoreMedia(0, *writable)
+                && other.fdc.mountedPath() == first.string(), true);
+        std::set<const void*> mounts;
+        Fdc::mediaCopyBytes(*writable, &mounts);
+        Fdc::mediaCopyBytes(*other.fdc.copyMedia(0), &mounts);
+        c.equal("sessions : références hôtes indépendantes", mounts.size(), 2u);
+        other.fdc.setDiskHostWriteBack(0, false);
+        c.equal("sessions : recopie locale interdite conservée", other.fdc.restoreMedia(0, *writable)
+                && !other.fdc.diskHostWriteBack(0), true);
+        other.fdc.setMediaPathResolver([](const std::string&) { return std::string(); });
+        c.equal("sessions : refus du résolveur respecté", !other.fdc.restoreMedia(0, *writable), true);
+    }
+    {
+        Rig other;
+        other.fdc.loadImage(first.string());
+        const auto previous = other.fdc.copyMedia(0);
+        other.fdc.loadImage(first.string());
+        c.equal("remontage explicite : nouvelle référence pour le retour arrière",
+                other.fdc.restoreMedia(0, *previous) &&
+                other.fdc.mediaGeneration(0) != Fdc::mediaCopyGeneration(*previous), true);
+        const auto current = other.fdc.copyMedia(0);
+        c.equal("remontage explicite : la nouvelle copie est réutilisable",
+                other.fdc.matchesMediaCopy(0, *current), true);
+    }
     r.fdc.setDiskHostWriteBack(0, false);
     const auto sessionOnly = r.fdc.copyMedia(0);
     c.equal("instantané distinct après désactivation de la persistance",
@@ -424,7 +638,22 @@ void sttCases(Checks& c, const fs::path& dir) {
     protectedDisk.select(5);
     protectedDisk.reg(4, 7); protectedDisk.dma(true, 1);
     c.equal("STT : fichier hôte lecture seule protégé par le WD1772", protectedDisk.cmd(true, 0xA8) & 0x40, 0x40);
+    // La reprise peut modifier la RAM alors que le fichier est protégé.
+    c.equal("STT : reprise temporaire en RAM", r.fdc.restoreMedia(0, *before), true);
+    c.equal("STT : reprise protégée signalée", r.fdc.hasUnsavedTracks(0), true);
+    c.equal("STT : fichier protégé intact", readFile(path) == written, true);
+    reopened.fdc.setHostWriteBack(true);
+    reopened.fdc.persistDisk(0);
+    c.equal("STT : échec de recopie explicite signalé", reopened.fdc.hasUnsavedTracks(0), true);
     fs::permissions(path, fs::perms::owner_write, fs::perm_options::add, ec);
+
+    c.equal("STT : nouvelle tentative de la même reprise", r.fdc.restoreMedia(0, *before)
+            && !r.fdc.hasUnsavedTracks(0) && readFile(path) == disk, true);
+    c.equal("STT : retour à la version écrite", after && r.fdc.restoreMedia(0, *after)
+            && readFile(path) == written, true);
+    reopened.fdc.persistDisk(0);
+    c.equal("STT : recopie explicite réussie", !reopened.fdc.hasUnsavedTracks(0)
+            && readFile(path) != written, true);
 
     // Changer le fichier hors de l'émulateur pendant qu'il est monté.
     writeFile(path, disk);
@@ -481,9 +710,9 @@ void sttCases(Checks& c, const fs::path& dir) {
     c.equal("STT : DAM effacée préservée", rawReopened.cmd(false, 0x88) & 0x3C, 0x20);
     c.equal("STT : données de la piste brute modifiées", rawReopened.bus.ram[0x201FF], 0x9B);
     auto firstTrack = [](const std::vector<uint8_t>& image) {
-        const auto offset = unsigned(image.at(14)) | (unsigned(image.at(15)) << 8)
-                          | (unsigned(image.at(16)) << 16) | (unsigned(image.at(17)) << 24);
-        const auto length = unsigned(image.at(18)) | (unsigned(image.at(19)) << 8);
+        const auto offset = uint32_t(image.at(14)) | (uint32_t(image.at(15)) << 8)
+                          | (uint32_t(image.at(16)) << 16) | (uint32_t(image.at(17)) << 24);
+        const auto length = uint32_t(image.at(18)) | (uint32_t(image.at(19)) << 8);
         if (offset > image.size() || length > image.size() - offset) return std::vector<uint8_t>{};
         return std::vector<uint8_t>(image.begin() + offset, image.begin() + offset + length);
     };
@@ -592,20 +821,33 @@ void acsiStateCases(Checks& c, const fs::path& dir) {
 // ne portait que le chemin : reprendre « avant » gardait l'écriture.
 void stxOverlayStateCases(Checks& c, const fs::path& dir) {
     const fs::path stx = dir / "save.stx", wd = dir / "save.wd1772";
-    writeFile(stx, stxImage());
+    writeFile(stx, stxImage(2));
     Rig r;
     r.fdc.setHostWriteBack(true);
     c.equal("STX état : montage", r.fdc.loadImage(stx.string()), true);
-    auto command = [&](bool write, uint8_t cmd, uint32_t addr) {
+    auto command = [&](bool write, uint8_t cmd, uint32_t addr, uint8_t sector = 1) {
         r.select(5);
-        r.reg(4, 1); r.dma(write, 1, addr);
+        r.reg(4, sector); r.dma(write, 1, addr);
         return r.cmd(write, cmd);
     };
     const auto before = r.fdc.copyMedia(0);
     c.equal("STX état : copie d'avant sans overlay", Fdc::mediaCopyBytes(*before), 0);
+    std::vector<uint8_t> emptyState;
+    { auto ar = StateArchive::saver(emptyState); r.fdc.writeMedia(ar, 0); }
     std::fill(r.bus.ram.begin() + 0x20000, r.bus.ram.begin() + 0x20200, uint8_t(0x5A));
+    // Seule la réécriture du boot donne un BPB lisible au catalogue.
+    auto* boot = r.bus.ram.data() + 0x20000;
+    boot[0x18] = 2; boot[0x1A] = 1;
+    boot[0x19] = boot[0x1B] = 0;
+    uint8_t logical[512]{};
     c.equal("STX état : WRITE SECTOR sans erreur", command(true, 0xA8, 0x20000) & 0x5C, 0);
     c.equal("STX état : .wd1772 écrit", fs::exists(wd), true);
+    c.equal("STX : le catalogue lit le boot réécrit", r.fdc.readLogicalSector(0, 0, logical)
+            && logical[17] == 0x5A, true);
+    std::fill_n(r.bus.ram.begin() + 0x20000, 512, 0x39);
+    c.equal("STX : réécriture du secteur suivant", command(true, 0xA8, 0x20000, 2) & 0x5C, 0);
+    c.equal("STX : le catalogue lit les données réécrites", r.fdc.readLogicalSector(0, 1, logical)
+            && logical[511] == 0x39, true);
     const auto after = r.fdc.copyMedia(0);
     c.equal("STX état : copie d'après porte l'overlay", Fdc::mediaCopyBytes(*after) > 0, true);
     // Par le format d'état : écrire le lecteur, relire une copie étrangère.
@@ -615,9 +857,46 @@ void stxOverlayStateCases(Checks& c, const fs::path& dir) {
     { StateArchive ar = StateArchive::loader(blob.data(), blob.size()); fromState = Fdc::readMediaCopy(ar); }
     c.equal("STX état : relu du format v2", fromState != nullptr, true);
 
+    // Le premier bloc reste lisible. Aucun préfixe de l'état ne doit remplacer
+    // le compagnon complet, ni passer la validation des deux lecteurs.
+    const auto intact = readFile(wd);
+    const auto start = std::search(blob.begin(), blob.end(), intact.begin(), intact.end());
+    const uint8_t tag[] = {'S', 'E', 'C', 'T'};
+    const auto second = std::find_end(intact.begin(), intact.end(), tag, tag + 4);
+    if (start == blob.end() || second - intact.begin() <= 16 || intact.end() - second < 9) {
+        c.equal("STX : deux blocs dans la copie", false, true);
+    } else {
+        for (int field : {4, 8, 0}) {
+            auto broken = blob;
+            // Longueur excessive, piste absente ou type de bloc inconnu.
+            broken[(start - blob.begin()) + (second - intact.begin()) + field] = 0x7F;
+            auto ar = StateArchive::loader(broken.data(), broken.size());
+            const auto bad = Fdc::readMediaCopy(ar);
+            bool called = false;
+            c.equal("STX : refus avant chargement du corps", bad &&
+                    !r.fdc.restoreMediaPair(bad.get(), nullptr, [&] { called = true; return true; })
+                    && !called, true);
+            c.equal("STX : second secteur et compagnon intacts", readFile(wd) == intact &&
+                    r.fdc.readLogicalSector(0, 1, logical) && logical[511] == 0x39, true);
+            r.fdc.restoreMedia(0, *after);
+        }
+    }
+    r.fdc.setHostWriteBack(false);
+    c.equal("STX : retrait en RAM en attente", r.fdc.restoreMedia(0, *before)
+            && r.fdc.hasUnsavedTracks(0), true);
+    c.equal("STX : annuler le retrait éteint l'alerte", r.fdc.restoreMedia(0, *after)
+            && !r.fdc.hasUnsavedTracks(0) && readFile(wd) == intact, true);
+    r.fdc.setHostWriteBack(true);
+
     c.equal("STX état : reprise d'avant", r.fdc.restoreMedia(0, *before), true);
     c.equal("STX état : avant = sans overlay", Fdc::mediaCopyBytes(*r.fdc.copyMedia(0)), 0);
     c.equal("STX état : avant = sans .wd1772", fs::exists(wd), false);
+    r.fdc.setHostWriteBack(false);
+    c.equal("STX : ajout en RAM en attente", r.fdc.restoreMedia(0, *after)
+            && r.fdc.hasUnsavedTracks(0), true);
+    c.equal("STX : annuler l'ajout éteint l'alerte", r.fdc.restoreMedia(0, *before)
+            && !r.fdc.hasUnsavedTracks(0) && !fs::exists(wd), true);
+    r.fdc.setHostWriteBack(true);
     std::fill(r.bus.ram.begin() + 0x30000, r.bus.ram.begin() + 0x30200, uint8_t(0));
     command(false, 0x88, 0x30000);
     c.equal("STX état : avant relit l'original", r.bus.ram[0x30000 + 17], 0xA5);
@@ -628,7 +907,50 @@ void stxOverlayStateCases(Checks& c, const fs::path& dir) {
     command(false, 0x88, 0x30000);
     c.equal("STX état : l'état relit l'écriture", r.bus.ram[0x30000 + 17], 0x5A);
 
-    // État v1 : même octets lus comme une v1 (l'overlay y serait absent) — ici on relit
+    c.equal("STX : le catalogue suit la reprise", r.fdc.readLogicalSector(0, 0, logical)
+            && logical[17] == 0x5A, true);
+    std::error_code ec;
+    fs::permissions(wd, fs::perms::owner_write, fs::perm_options::remove, ec);
+    c.equal("STX : reprise avec compagnon protégé", r.fdc.restoreMedia(0, *before)
+            && fs::exists(wd) && r.fdc.hasUnsavedTracks(0), true);
+    fs::permissions(wd, fs::perms::owner_write, fs::perm_options::add, ec);
+    c.equal("STX : nouvelle tentative de la même reprise", r.fdc.restoreMedia(0, *before)
+            && !fs::exists(wd) && !r.fdc.hasUnsavedTracks(0), true);
+    r.fdc.persistDisk(0);   // isoler la suite si la tentative précédente a échoué
+    r.fdc.setHostWriteBack(false);
+    c.equal("STX : reprise en mémoire seule", fromState && r.fdc.restoreMedia(0, *fromState)
+            && !fs::exists(wd), true);
+    r.fdc.setHostWriteBack(true);
+    c.equal("STX : reprise identique après réactivation", fromState && r.fdc.restoreMedia(0, *fromState)
+            && fs::exists(wd) && !r.fdc.hasUnsavedTracks(0), true);
+
+    // Un nouveau lecteur doit retrouver les deux secteurs modifiés grâce au compagnon.
+    Rig fresh;
+    c.equal("STX : catalogue après réouverture", fresh.fdc.loadImage(stx.string())
+            && fresh.fdc.readLogicalSector(0, 0, logical) && logical[17] == 0x5A, true);
+
+    c.equal("STX : données après réouverture", fresh.fdc.readLogicalSector(0, 1, logical)
+            && logical[511] == 0x39, true);
+
+    // Sur disque un bloc étranger reste toléré, sans faire partie de l'état.
+    auto mixed = intact;
+    mixed.insert(mixed.end(), {'X','T','R','A', 0,0,0,4});
+    writeFile(wd, mixed);
+    {
+        Rig other;
+        other.fdc.setHostWriteBack(false);
+        c.equal("STX : compagnon mixte au montage", other.fdc.loadImage(stx.string())
+                && other.fdc.readLogicalSector(0, 1, logical) && logical[511] == 0x39, true);
+        const auto initial = other.fdc.copyMedia(0);
+        auto ar = StateArchive::loader(emptyState.data(), emptyState.size());
+        const auto empty = Fdc::readMediaCopy(ar);
+        c.equal("STX : annulation avec bloc étranger", empty && other.fdc.restoreMedia(0, *empty)
+                && other.fdc.hasUnsavedTracks(0) && other.fdc.restoreMedia(0, *initial)
+                && !other.fdc.hasUnsavedTracks(0) && readFile(wd) == mixed, true);
+    }
+    writeFile(wd, intact);
+
+    // État v1 : mêmes octets lus comme une v1 (l'overlay y serait absent) — ici on relit
     // un lecteur STX écrit SANS overlay, dans l'ancien sens « chemin seul ».
     r.fdc.restoreMedia(0, *before);
     std::vector<uint8_t> v1;
@@ -649,6 +971,9 @@ int testFdcMountGuards() {
     dimUsedCases(c, dir.path);
     sameFileCases(c, dir.path);
     refusedSwapCases(c, dir.path);
+    mediaArchiveCases(c);
+    writtenTrackArchiveCase(c, dir.path, false);
+    writtenTrackArchiveCase(c, dir.path, true);
     noDiskCases(c);
     stxReadOnlyCase(c, dir.path);
     sttCases(c, dir.path);
