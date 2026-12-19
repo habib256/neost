@@ -17,6 +17,7 @@ le sien. Prend l'écran quelques secondes.
 (c) 2026 VERHILLE Arnaud — projet NeoST. Outil de test (domaine public).
 """
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -48,9 +49,12 @@ def alt_enter(expect_pid):
 
 def launch(gui, tmp, name):
     cfg = Path(tmp) / name
-    cfg.mkdir()
+    (cfg / "bin").mkdir(parents=True)
+    # Copie du binaire : un neost.cfg à côté de l'arbre (<exeDir>/../neost.cfg) ne doit être ni lu ni écrit.
+    exe = cfg / "bin" / gui.name
+    shutil.copy2(gui, exe)
     log = open(cfg / "log.txt", "w")
-    p = subprocess.Popen([str(gui), str(ROOT / "roms" / "etos192uk.img"), "--verbose"], cwd=cfg, stdout=log,
+    p = subprocess.Popen([str(exe), str(ROOT / "roms" / "etos192uk.img"), "--verbose"], cwd=cfg, stdout=log,
                          stderr=subprocess.STDOUT, env=dict(os.environ, XDG_CONFIG_HOME=str(cfg)))
     time.sleep(5)
     return p, cfg / "log.txt"
