@@ -64,7 +64,7 @@ class ReplayTests(unittest.TestCase):
         return rc, output.getvalue()
 
     def test_ids_are_unique_and_safe_to_paste(self):
-        ids = [step[0] for step in run_all.FULL + run_all.GUI_STEPS]
+        ids = [step[0] for step in run_all.FULL + run_all.GUI_STEPS + run_all.GUI_FULL_STEPS]
         if run_all._net_off:
             ids.extend(step[0] for step in run_all.NAT_STEPS)
         self.assertEqual(len(ids), len(set(ids)))
@@ -73,7 +73,9 @@ class ReplayTests(unittest.TestCase):
     def test_failure_commands_replay_only_the_failed_steps(self):
         steps = [(key, key.upper(), [sys.executable, "-c", f"raise SystemExit({code})"])
                  for key, code in (("one", 1), ("two", 2), ("absent", 77), ("success", 0))]
-        with patch.multiple(run_all, FULL=steps, GUI_STEPS=[]):
+        # L'appel au palier complet doit rester fictif même si le bureau est
+        # disponible. Sinon les essais Workstation et carte de chaleur démarrent ici.
+        with patch.multiple(run_all, FULL=steps, GUI_STEPS=[], GUI_FULL_STEPS=[]):
             rc, log = self.invoke("--tier", "full")
             self.assertEqual(rc, 1)
             commands = [shlex.split(line) for line in log.splitlines()
