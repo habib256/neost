@@ -96,8 +96,8 @@ covered by the GPL — each remains the work and the property of its authors:
 | `nocooper.msa`        | No Cooper           | 1984               | 1989 |
 | `closure.msa`         | Closure             | Sync               |      |
 
-The web page (WebAssembly build) also offers its own `neost_megademo.st` (NeoST Megademo,
-2026, sources at https://github.com/habib256/neostgames/tree/main/demos/neostmegademo), an original work by VERHILLE Arnaud. One illustration adapts the
+The desktop packages and the web page (WebAssembly build) also carry the project's own
+`neost_megademo.st` (NeoST Megademo, 2026, sources at https://github.com/habib256/neostgames/tree/main/demos/neostmegademo), an original work by VERHILLE Arnaud. One illustration adapts the
 photograph *Atari 1040STf* by Bill Bertram, 2006, CC BY 2.5
 (https://commons.wikimedia.org/wiki/File:Atari_1040STf.jpg).
 

@@ -44,7 +44,7 @@ macOS · Windows · Linux · Raspberry Pi · Android · WebAssembly · libretro 
   identically; a save state holds the whole machine to the byte, and the restored run is
   bit-for-bit identical. Optional one-second rewind.
 - **No Atari ROM needed, none shipped.** Every package boots EmuTOS; the desktop packages
-  add a formatted floppy and three demoscene productions to watch at the first launch.
+  add a formatted floppy and four demoscene productions to watch at the first launch.
 
 ## Try it
 
