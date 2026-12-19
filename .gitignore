@@ -148,3 +148,6 @@ extern/usb4tos/
 
 # Profils FreeMiNT personnels et disques modifiables
 /workstations/
+
+# Assembleur local facultatif pour Paint512
+/.local/

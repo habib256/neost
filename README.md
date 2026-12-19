@@ -44,7 +44,7 @@ macOS · Windows · Linux · Raspberry Pi · Android · WebAssembly · libretro 
   identically; a save state holds the whole machine to the byte, and the restored run is
   bit-for-bit identical. Optional one-second rewind.
 - **No Atari ROM needed, none shipped.** Every package boots EmuTOS; the desktop packages
-  add a formatted floppy and three demoscene productions to watch at the first launch.
+  add a formatted floppy and four demoscene productions to watch at the first launch.
 
 ## Try it
 
@@ -593,7 +593,7 @@ part of the release test suite; they are not shipped in the packages.
 | Falcon Crossbar parts adapted from [Hatari](https://www.hatari-emu.org/) `crossbar.c` (`src/core/Crossbar.cpp`) | Falcon030 sound matrix | GPLv2+ — © the Hatari developers |
 | Falcon VIDEL parts adapted from [Hatari](https://www.hatari-emu.org/) `videl.c` (`src/core/Videl.cpp`) | Falcon030 video | GPLv2+ — © the Hatari developers |
 | DejaVu / Font Awesome | UI fonts | respective free licences |
-| Rubik / Nunito | lettering of the NeoST Megademo (`neostmegademo/polices/`) | SIL OFL 1.1 |
+| Rubik / Nunito | lettering of the NeoST Megademo ([fonts](https://github.com/habib256/neostgames/tree/main/demos/neostmegademo/polices)) | SIL OFL 1.1 |
 
 **libmt32emu and the LGPL.** It is linked *statically*, which LGPL 2.1 allows as long as
 the recipient can rebuild against a modified library. NeoST ships its complete source —

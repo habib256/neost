@@ -14,12 +14,26 @@ namespace fs = std::filesystem;
 
 namespace {
 // Démos livrées. Modèle et ROM : ceux des étalons de tools/etalons.json ; EmuTOS FR ou UK donne le 50 Hz qu'elles attendent.
-struct Demo { const char* file; const char* title; const char* by; const char* what; };
+// Un paquet les pose à plat dans disks/ (packaging/stage_free_data.sh, nom « packaged ») ;
+// l'arbre des sources les garde sous disks/etalons/ (nom « source »). Le 1040 ST lancé a 1 Mo,
+// ce que demandent Closure et la Megademo (constats de MediaPages.cpp).
+struct Demo { const char* packaged; const char* source; const char* title; const char* by; const char* what; };
 constexpr Demo kDemos[] = {
-    {"etalons/cuddly_demos.msa", "The Cuddly Demos", "The Carebears", "A collection, behind a robot menu"},
-    {"etalons/closure.msa", "Closure", "Sync", "Up to 153 colours on screen at once"},
-    {"etalons/nocooper.msa", "No Cooper", "1984", "Graphics out to the screen's borders"},
+    {"neost_megademo.st", "etalons/demos/NeoST Megademo - NeoST (ST 1MB).st", "NeoST Megademo", "NeoST",
+     "Ten minutes, written for NeoST"},
+    {"cuddly_demos.msa", "etalons/cuddly_demos.msa", "The Cuddly Demos", "The Carebears", "A collection, behind a robot menu"},
+    {"closure.msa", "etalons/closure.msa", "Closure", "Sync", "Up to 153 colours on screen at once"},
+    {"nocooper.msa", "etalons/nocooper.msa", "No Cooper", "1984", "Graphics out to the screen's borders"},
 };
+
+fs::path demoFile(const std::string& disksDir, const Demo& d) {
+    std::error_code ec;
+    for (const char* name : {d.packaged, d.source}) {
+        fs::path file = fs::path(disksDir) / name;
+        if (fs::is_regular_file(file, ec)) return file;
+    }
+    return {};
+}
 }  // namespace
 
 void drawWelcomeWindow(App& A, ConfigUi& ui) {
@@ -38,9 +52,8 @@ void drawWelcomeWindow(App& A, ConfigUi& ui) {
 
     theme::heading("Watch a demo");
     for (const Demo& d : kDemos) {
-        std::error_code ec;
-        const fs::path file = fs::path(ui.disksDir) / d.file;
-        if (!fs::is_regular_file(file, ec)) continue;
+        const fs::path file = demoFile(ui.disksDir, d);
+        if (file.empty()) continue;
         if (ImGui::Button((std::string(ICON_FA_PLAY " ") + d.title).c_str(), ImVec2(em * 14, 0))) {
             ui.reqStartFloppy = file.string();
             ui.reqStartPreset = "1040st";

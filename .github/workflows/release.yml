@@ -272,13 +272,13 @@ jobs:
           STRAY=$(find squashfs-root/usr/roms -maxdepth 1 -name '*.img' \
                   ! -name 'etos*' ! -name 'tos102uk.img' ! -name 'tos162uk.img')
           test -z "$STRAY" || { echo "ERREUR : ROM non autorisée embarquée : $STRAY"; exit 1; }
-          # …et rien d'autre que diskA.st, les trois démos, cubase_lite.st et sting_ethernec.st
+          # …et rien d'autre que diskA.st, les quatre démos, cubase_lite.st et sting_ethernec.st
           # (freeware Steinberg) côté disquettes : le dépôt contient des jeux sous
           # copyright, la garde ROM seule ne les aurait jamais vus. La liste est
           # EXPLICITE — elle doit rester d'accord avec packaging/stage_free_data.sh
           # et le CMakeLists.
           STRAYD=$(find squashfs-root/usr/disks -type f ! -name 'diskA.st' \
-                  ! -name 'cuddly_demos.msa' ! -name 'nocooper.msa' ! -name 'closure.msa' \
+                  ! -name 'cuddly_demos.msa' ! -name 'nocooper.msa' ! -name 'closure.msa' ! -name 'neost_megademo.st' \
                   ! -name 'cubase_lite.st' ! -name 'sting_ethernec.st')
           test -z "$STRAYD" || { echo "ERREUR : disquette non libre embarquée : $STRAYD"; exit 1; }
           # Polices : sans elles le GUI se replie en silence sur la police bitmap
@@ -410,13 +410,13 @@ jobs:
           STRAY=$(find squashfs-root/usr/roms -maxdepth 1 -name '*.img' \
                   ! -name 'etos*' ! -name 'tos102uk.img' ! -name 'tos162uk.img')
           test -z "$STRAY" || { echo "ERREUR : ROM non autorisée embarquée : $STRAY"; exit 1; }
-          # …et rien d'autre que diskA.st, les trois démos, cubase_lite.st et sting_ethernec.st
+          # …et rien d'autre que diskA.st, les quatre démos, cubase_lite.st et sting_ethernec.st
           # (freeware Steinberg) côté disquettes : le dépôt contient des jeux sous
           # copyright, la garde ROM seule ne les aurait jamais vus. La liste est
           # EXPLICITE — elle doit rester d'accord avec packaging/stage_free_data.sh
           # et le CMakeLists.
           STRAYD=$(find squashfs-root/usr/disks -type f ! -name 'diskA.st' \
-                  ! -name 'cuddly_demos.msa' ! -name 'nocooper.msa' ! -name 'closure.msa' \
+                  ! -name 'cuddly_demos.msa' ! -name 'nocooper.msa' ! -name 'closure.msa' ! -name 'neost_megademo.st' \
                   ! -name 'cubase_lite.st' ! -name 'sting_ethernec.st')
           test -z "$STRAYD" || { echo "ERREUR : disquette non libre embarquée : $STRAYD"; exit 1; }
           # Polices : sans elles le GUI se replie en silence sur la police bitmap
@@ -526,13 +526,13 @@ jobs:
           STRAY=$(find squashfs-root/usr/roms -maxdepth 1 -name '*.img' \
                   ! -name 'etos*' ! -name 'tos102uk.img' ! -name 'tos162uk.img')
           test -z "$STRAY" || { echo "ERREUR : ROM non autorisée embarquée : $STRAY"; exit 1; }
-          # …et rien d'autre que diskA.st, les trois démos, cubase_lite.st et sting_ethernec.st
+          # …et rien d'autre que diskA.st, les quatre démos, cubase_lite.st et sting_ethernec.st
           # (freeware Steinberg) côté disquettes : le dépôt contient des jeux sous
           # copyright, la garde ROM seule ne les aurait jamais vus. La liste est
           # EXPLICITE — elle doit rester d'accord avec packaging/stage_free_data.sh
           # et le CMakeLists.
           STRAYD=$(find squashfs-root/usr/disks -type f ! -name 'diskA.st' \
-                  ! -name 'cuddly_demos.msa' ! -name 'nocooper.msa' ! -name 'closure.msa' \
+                  ! -name 'cuddly_demos.msa' ! -name 'nocooper.msa' ! -name 'closure.msa' ! -name 'neost_megademo.st' \
                   ! -name 'cubase_lite.st' ! -name 'sting_ethernec.st')
           test -z "$STRAYD" || { echo "ERREUR : disquette non libre embarquée : $STRAYD"; exit 1; }
           # Polices : sans elles le GUI se replie en silence sur la police bitmap
@@ -645,7 +645,7 @@ jobs:
                   ! -name 'etos*' ! -name 'tos102uk.img' ! -name 'tos162uk.img')
           test -z "$STRAY" || { echo "ERREUR : ROM non autorisée embarquée : $STRAY"; exit 1; }
           STRAYD=$(find squashfs-root/usr/disks -type f ! -name 'diskA.st' \
-                  ! -name 'cuddly_demos.msa' ! -name 'nocooper.msa' ! -name 'closure.msa' \
+                  ! -name 'cuddly_demos.msa' ! -name 'nocooper.msa' ! -name 'closure.msa' ! -name 'neost_megademo.st' \
                   ! -name 'cubase_lite.st' ! -name 'sting_ethernec.st')
           test -z "$STRAYD" || { echo "ERREUR : disquette non libre embarquée : $STRAYD"; exit 1; }
           for f in DejaVuSans.ttf fa-solid-900.ttf; do
@@ -734,7 +734,7 @@ jobs:
                   ! -name 'etos*' ! -name 'tos102uk.img' ! -name 'tos162uk.img')
           test -z "$STRAY" || { echo "ERREUR : ROM non autorisée embarquée : $STRAY"; exit 1; }
           STRAYD=$(find dist/NeoST.app/Contents/disks -type f ! -name 'diskA.st' \
-                  ! -name 'cuddly_demos.msa' ! -name 'nocooper.msa' ! -name 'closure.msa' \
+                  ! -name 'cuddly_demos.msa' ! -name 'nocooper.msa' ! -name 'closure.msa' ! -name 'neost_megademo.st' \
                   ! -name 'cubase_lite.st' ! -name 'sting_ethernec.st')
           test -z "$STRAYD" || { echo "ERREUR : disquette non libre embarquée : $STRAYD"; exit 1; }
           for f in DejaVuSans.ttf fa-solid-900.ttf; do
@@ -1029,7 +1029,7 @@ jobs:
                   ! -name 'etos*' ! -name 'tos102uk.img' ! -name 'tos162uk.img')
           test -z "$STRAY" || { echo "ERREUR : ROM non autorisée embarquée : $STRAY"; exit 1; }
           STRAYD=$(find "${ROOT}disks" -type f ! -name 'diskA.st' \
-                  ! -name 'cuddly_demos.msa' ! -name 'nocooper.msa' ! -name 'closure.msa' \
+                  ! -name 'cuddly_demos.msa' ! -name 'nocooper.msa' ! -name 'closure.msa' ! -name 'neost_megademo.st' \
                   ! -name 'cubase_lite.st' ! -name 'sting_ethernec.st')
           test -z "$STRAYD" || { echo "ERREUR : disquette non libre embarquée : $STRAYD"; exit 1; }
           for f in DejaVuSans.ttf fa-solid-900.ttf; do

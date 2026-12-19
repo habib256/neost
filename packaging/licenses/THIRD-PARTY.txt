@@ -36,7 +36,7 @@ Bundled components
 | Falcon VIDEL parts (`src/core/Videl.cpp`, in the binary) | Falcon030 video | **GPLv2 or later** — adapted from Hatari `videl.c`, (c) the Hatari developers |
 | DejaVu Sans (`fonts/`)            | UI font                  | DejaVu / Bitstream Vera free licence |
 | Font Awesome Free (`fonts/`)      | UI icons                 | CC BY 4.0 + SIL OFL 1.1 |
-| Rubik, Nunito (`neostmegademo/polices/`, source tree only) | lettering of the NeoST Megademo, drawn at build time | SIL OFL 1.1 |
+| Rubik, Nunito (`neostgames/demos/neostmegademo/polices/`, source tree only) | lettering of the NeoST Megademo, drawn at build time | SIL OFL 1.1 |
 
 GLFW is statically linked on macOS (built from the 3.4 tag) and on Windows (MinGW-w64);
 the Linux AppImage carries `libglfw3.so` next to the binary, together with the system
@@ -97,8 +97,8 @@ covered by the GPL — each remains the work and the property of its authors:
 | `nocooper.msa`        | No Cooper           | 1984               | 1989 |
 | `closure.msa`         | Closure             | Sync               |      |
 
-The web page (WebAssembly build) also offers its own `neost_megademo.st` (NeoST Megademo,
-2026, sources in `neostmegademo/`), an original work by VERHILLE Arnaud. One illustration adapts the
+The desktop packages and the web page (WebAssembly build) also carry the project's own
+`neost_megademo.st` (NeoST Megademo, 2026, sources at https://github.com/habib256/neostgames/tree/main/demos/neostmegademo), an original work by VERHILLE Arnaud. One illustration adapts the
 photograph *Atari 1040STf* by Bill Bertram, 2006, CC BY 2.5
 (https://commons.wikimedia.org/wiki/File:Atari_1040STf.jpg).
 

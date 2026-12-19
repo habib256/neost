@@ -17,7 +17,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Check the generated include")
     args = parser.parse_args()
-    local_vasm = ROOT / "neostmegademo/.local/vasmm68k_mot"
+    local_vasm = ROOT / ".local/vasmm68k_mot"
     vasm = Path(os.environ.get("VASM", str(local_vasm) if local_vasm.is_file() else "vasmm68k_mot"))
     if vasm.is_file():
         vasm = vasm.resolve()

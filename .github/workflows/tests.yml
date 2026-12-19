@@ -389,6 +389,10 @@ jobs:
             # dépôt ; les trois démos bootent sous EmuTOS (vérifié, exit 0 sur 300 trames).
             ./build/neost-headless roms/etos192fr.img --disk "disks/etalons/$d" --frames 300
           done
+          # NeoST Megademo : quatrième démo des paquets bureau (packaging/stage_free_data.sh).
+          echo "--- neost_megademo.st"
+          ./build/neost-headless roms/etos192fr.img --disk "disks/etalons/demos/NeoST Megademo - NeoST (ST 1MB).st" \
+            --machine st --mem 1m --frames 300
 
       - name: Palier fast sous sanitizers
         env:

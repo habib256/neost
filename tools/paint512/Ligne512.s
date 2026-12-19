@@ -10,7 +10,7 @@
 ; rechargent les trois pointeurs et bouclent. L'attente après la synchronisation
 ; cale la première écriture ; regle.py mesure la règle obtenue dans NeoST.
     ifnd ATTENTE512
-; [D] Calage de neostmegademo/Ligne512.s @ 89afa74be, contrôlé par regle.py.
+; [D] Calage de neostmegademo/Ligne512.s @ 89afa74be (depuis : neostgames/demos/neostmegademo), contrôlé par regle.py.
 ATTENTE512 equ 74
     endc
 Affiche512

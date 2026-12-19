@@ -536,6 +536,16 @@ NeoST Megademo et Spectrum 512 :
   Servira l'import d'images du Paint editor.
 - **Afficheur `neostmegademo/Ligne512.s`** : règle du format à chaque pixel sur ST (états de
   réveil 1 à 4) et STE, mesurée par `neostmegademo/regle.py` dans NeoST.
+- **La Megademo dans les paquets bureau** (19 décembre 2026). macOS, Windows, Linux et Raspberry Pi
+  livrent `disks/neost_megademo.st`, la disquette de la page web sous le même nom
+  (`packaging/stage_free_data.sh`) ; les six gardes du contenu des paquets de `release.yml` l'admettent.
+  La fenêtre d'accueil la propose en tête des démos (1040 ST, 1 Mo, EmuTOS 192 Ko à 50 Hz), et la
+  bibliothèque prévient qu'elle revient au bureau avec 512 Ko (constat NeoST, ST et EmuTOS 192 Ko UK).
+  Correctif au passage : la fenêtre d'accueil cherchait les démos sous `disks/etalons/`, chemin de
+  l'arbre des sources ; un paquet les pose à plat dans `disks/`, et la rubrique « Watch a demo »
+  y restait vide. Elle cherche maintenant les deux. Parcours `welcome-megademo` de
+  `tools/run_gui_windows.py` (disposition d'un paquet), démo ajoutée au passage sous sanitizers de
+  `tests.yml`.
 
 Publication :
 

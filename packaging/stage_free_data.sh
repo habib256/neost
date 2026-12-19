@@ -47,6 +47,12 @@ DEMO_DISKS=(cuddly_demos.msa nocooper.msa closure.msa)
 for d in "${DEMO_DISKS[@]}"; do
     cp "$SRC/disks/etalons/$d" "$DEST/disks/"
 done
+# NeoST Megademo (2026-12-16) : la démo du projet, création originale, sources dans le dépôt
+# neostgames. Livrée sous le nom que lui donne déjà la page web (CMakeLists.txt,
+# NEOST_WEB_CATALOG_DEMOS) : le nom source porte des espaces. Recopier la disquette après
+# chaque version de la démo.
+MEGADEMO="neost_megademo.st"
+cp "$SRC/disks/etalons/demos/NeoST Megademo - NeoST (ST 1MB).st" "$DEST/disks/$MEGADEMO"
 # Cubase Lite (Steinberg, freeware — déclaration du Steinberg Service Team du
 # 26.04.1999, CD Keyboards). Disquette 720 Ko : CB_LITE.PRG à la racine, MROS à
 # côté, DESKTOP.INF #Z qui le lance sous TOS 1.04. Pas couvert par la GPL.
@@ -122,7 +128,7 @@ fi
 for lic in GPL-3.0.txt GPL-2.0.txt THIRD-PARTY.txt; do
     [ -s "$DEST/licenses/$lic" ] || { echo "ERREUR : licence manquante : $lic" >&2; exit 1; }
 done
-DEMOS_TXT="${DEMO_DISKS[*]}"
+DEMOS_TXT="$MEGADEMO ${DEMO_DISKS[*]}"
 if [ "$NO_ATARI" = "1" ]; then
     echo "OK : données paquet copiées dans $DEST (EmuTOS SEUL + drivesound + banque GM + diskA.st + démos [$DEMOS_TXT] + cubase_lite.st + sting_ethernec.st + licences$STARTER_TXT)"
 else

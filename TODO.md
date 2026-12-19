@@ -900,7 +900,7 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   deux images commencent en retard sur ST (14 et 27 trames ; deux fois 15 avant la refonte des illustrations du
   2026-12-18) et trois sur STE TOS 1.62 (2, 14 et 28 ; avant : 3, 25 et 25). Aucune avec EmuTOS ou TOS 2.06. Pistes :
   alléger la VBL pendant la lecture sans changer le bandeau, ou un chargeur à lecture multisecteur. À mesurer sur un
-  vrai lecteur avant de choisir. → `neostmegademo/VERSION-10MIN.md` § Interludes Spectrum 512.
+  vrai lecteur avant de choisir. → `neostgames/demos/neostmegademo/VERSION-10MIN.md` § Interludes Spectrum 512.
 - **Workstation installable depuis l'application : clôture sur les paquets réels** · P1 ⭘ — le menu des
   modèles installe Ocean ou Graphite depuis `workstation/starter.lzma` et les démarre avec leurs services ;
   `tools/check_workstation_install.py` le prouve sur macOS avec un paquet factice et un compte neuf (fichier

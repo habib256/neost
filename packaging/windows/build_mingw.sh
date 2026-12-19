@@ -96,7 +96,7 @@ check_dlls "$BUILD_DIR/neost-headless.exe"
 mkdir -p "$STAGE"
 cp "$BUILD_DIR/neost.exe" "$BUILD_DIR/neost-headless.exe" "$STAGE/"
 # Même liste autorisée que tous les autres paquets — EmuTOS SEUL (aucune ROM
-# propriétaire depuis la purge du 2026-08-30) + diskA + les trois démos libres +
+# propriétaire depuis la purge du 2026-08-30) + diskA + les quatre démos libres +
 # la banque GM + polices. Jamais de TOS Atari ni de jeu du dépôt.
 packaging/stage_free_data.sh "$STAGE"
 
@@ -112,7 +112,7 @@ it in one piece (the emulator looks for roms\\ and disks\\ next to the executabl
   neost.exe            graphical interface
   neost-headless.exe   console build, deterministic (--help for the options)
   roms\\                EmuTOS — no proprietary ROM ships with NeoST
-  disks\\               a formatted floppy, three demoscene productions,
+  disks\\               a formatted floppy, four demoscene productions,
                        Cubase Lite and the STinG network boot floppy
   licenses\\            GPL-3.0, GPL-2.0 and the third-party list
   neost.cfg            created on first launch, next to the executable
