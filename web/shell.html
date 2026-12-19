@@ -83,6 +83,16 @@
       width: 100vw; height: 100vh; height: 100dvh;
     }
     html.immersive, html.immersive body { overflow: hidden; }
+    /* Sortie du plein écran dans la fenêtre sur ordinateur (la barre tactile y est cachée) :
+       discrète dans le coin, nette au survol. */
+    #fsLeave { display: none; }
+    html.fs:not(.fs-ui) #fsLeave {
+      display: block; position: absolute; top: 8px; right: 8px; z-index: 2; opacity: 0.35;
+      min-width: 36px; min-height: 36px; font-size: 1rem; background: rgba(0, 0, 0, 0.55); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 8px;
+    }
+    html.fs:not(.fs-ui) #fsLeave:hover, html.fs:not(.fs-ui) #fsLeave:focus-visible { opacity: 1; }
+    html.fs.mouse-locked #fsLeave { display: none; }
     /* max-height: none INDISPENSABLE : sans lui, le plafond 78vh de #canvas (pensé pour le
        fenêtré) restait actif en plein écran, et l'image n'occupait que 78 % de la hauteur de
        l'écran (signalé sur Mac le 2026-11-18). html.fs : vrai plein écran ou repli immersif. */
@@ -282,6 +292,9 @@
     #wsBar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 6px;
              font-size: 0.8rem; color: var(--muted); }
     #wsBar[hidden] { display: none; }
+    /* Ce qui manque au navigateur (JSPI), dit sous l'écran. */
+    #browserNotice { margin-top: 6px; font-size: 0.8rem; color: var(--text); }
+    #browserNotice[hidden] { display: none; }
     #wsText { color: var(--text); }
     #wsProgress { width: 10rem; height: 0.7rem; }
     #wsProgress[hidden] { display: none; }
@@ -365,6 +378,7 @@
            s'affiche en plein écran. Les commandes tactiles sont posées AUTOUR de l'image
            (#screen), jamais dessus. Pas d'attribut title ici : une infobulle du navigateur
            se poserait sur l'image ; aria-label porte la description. -->
+      <button type="button" id="fsLeave" aria-label="Leave full screen (Esc)">✕</button>
       <div id="stage">
         <div id="screen">
           <canvas id="canvas" tabindex="0" oncontextmenu="event.preventDefault()" onauxclick="event.preventDefault()"></canvas>
@@ -409,8 +423,9 @@
       <span class="badge" id="machineBadge">—</span>
       <button class="iconbtn" id="btnEnableAudio" hidden>Enable sound</button>
       <button class="iconbtn" id="btnMouseCapture" aria-pressed="false" disabled>Use Atari mouse</button>
-      <button class="iconbtn" id="btnFullscreen" title="Full screen with Atari mouse control (Esc to return)">⛶ Full screen</button>
+      <button class="iconbtn" id="btnFullscreen" title="Fill the window with the picture, with Atari mouse control (Esc to return). For a screen without tabs, put the browser itself in full screen (Ctrl+Cmd+F on a Mac, F11 elsewhere)">⛶ Full screen</button>
     </div>
+    <div id="browserNotice" role="note" hidden></div>
     <div id="wsBar" role="status" hidden>
       <span id="wsText"></span>
       <progress id="wsProgress" max="4" value="0" hidden></progress>
@@ -587,6 +602,10 @@
       <div class="row">
         <button id="btnMono" class="toggle" title="Toggle color monitor (low/medium res) ↔ monochrome (high res) — triggers a reset">Screen: Color</button>
         <button id="btnSound" class="toggle on" title="Mechanical floppy drive noises">Drive sound: on</button>
+        <select id="driveSetSel" aria-label="Drive sound samples" title="Which recorded drive the noises come from. Steem SSE: samples of a real Epson SMD-480L drive, by Stefan jL. MAME: the 3.5-inch drive samples of MAME (CC0), with the motor stop; downloaded when picked. Kept in this browser.">
+          <option value="steem">Drive: Steem SSE</option>
+          <option value="mame">Drive: MAME</option>
+        </select>
         <button id="btnZoom" class="toggle on" title="Crop to the active picture instead of the whole buffer — the frame widens on its own when a demo opens the borders">Auto zoom: on</button>
       </div>
       <div class="row" style="margin-top:0.45rem">
@@ -635,7 +654,7 @@
   <details>
     <summary>Help &amp; shortcuts</summary>
     <ul>
-      <li><b>Mouse</b>: choose <b>Use Atari mouse</b>, click the middle button (usually the wheel), or press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>, to <b>capture or release</b> it (GEM cursor). While it is captured, <kbd>Esc</kbd> belongs to the browser and releases it (a browser rule the page cannot change); otherwise <kbd>Esc</kbd> and <kbd>Del</kbd> are sent to the ST.</li>
+      <li><b>Mouse</b>: choose <b>Use Atari mouse</b>, click the middle button (usually the wheel), or press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>, to <b>capture or release</b> it (GEM cursor). While it is captured, <kbd>Esc</kbd> belongs to the browser and releases it (a browser rule the page cannot change); otherwise <kbd>Esc</kbd> and <kbd>Del</kbd> are sent to the ST. <b>⛶ Full screen</b> fills the browser window with the picture and captures the mouse; <kbd>Esc</kbd>, the <b>✕</b> in the corner or the button again return (<kbd>Esc</kbd> is then not sent to the ST). For a screen without tabs or address bar, put the browser itself in full screen (<kbd>Ctrl</kbd>+<kbd>Cmd</kbd>+<kbd>F</kbd> on a Mac, <kbd>F11</kbd> elsewhere): the browser shows no banner then.</li>
       <li><b>Keyboard</b>: routed to the IKBD; letters follow your keyboard layout and the TOS language (AZERTY under a French TOS), other keys are positional (US layout). <b>Keyboard joystick</b>: arrows + <kbd>right Alt</kbd> (right Option on a Mac) = fire, on the port picked in <b>More settings → Joystick &amp; touch</b> (port 1 by default).</li>
       <li><b>USB pads</b>: detected automatically — first pad on port 1, second on port 0. The <b>dead zone</b> slider only affects analog sticks, not the D-pad.</li>
       <li><b>Keys the browser would take</b> (F1–F12, arrows, Space, Page Up/Down, Ctrl/Alt+letter) go to the ST while the screen has the focus or the mouse is captured: click the screen first.</li>
@@ -1604,6 +1623,19 @@
     // envelopper l'import qui suspend (WebAssembly.Suspending) et, après, l'export de
     // la trame (WebAssembly.promising). Sans JSPI dans le navigateur, ou avec ?fiber=0,
     // instanciation ordinaire : le blit se fait d'un seul tenant.
+    // Navigateur sans JSPI : la page marche (boucle de repli), mais un long transfert du
+    // blitter fige l'onglet jusqu'à sa fin. On le dit sous l'écran au lieu de le taire.
+    // Navigateurs essayés le 2026-12-19 sur macOS : Chrome 159, Firefox 162 et Safari 27.2
+    // ont tous JSPI (DEV.md § Builds spécialisés, « Navigateurs »).
+    function browserNotice() {
+      var el = document.getElementById('browserNotice');
+      if (Module.neostJspi || new URLSearchParams(location.search).get('fiber') === '0') { el.hidden = true; return; }
+      el.textContent = 'This browser lacks WebAssembly JSPI (JavaScript Promise Integration): ' +
+        'during a long blitter transfer (some demos) the page stops responding until it ends. ' +
+        'Everything else works. Recent Chrome, Edge, Firefox and Safari have it.';
+      el.hidden = false;
+      console.warn('[web] ' + el.textContent);
+    }
     Module.instantiateWasm = function (imports, done) {
       var jspi = typeof WebAssembly.Suspending === 'function' &&
                  typeof WebAssembly.promising === 'function' &&
@@ -1732,6 +1764,7 @@
 
     window.neostOnReady = function () {
       ready = true;
+      browserNotice();
       Module.ccall('neost_set_auto_zoom', null, ['number'], [zoomOn ? 1 : 0]);
       updateMouseControls();
       populateProfiles();
@@ -2046,8 +2079,21 @@
     // Les échantillons WAV sont servis à côté de la page (roms/drivesound/, cf. driveLoad).
     // L'AudioContext est celui de `au` (un seul pour toute la page) : bruits de
     // lecteur et son de la machine se mélangent naturellement à la destination.
-    var drive = { buf: {}, loading: {}, motorSrc: null, motorOn: false, enabled: true,
-                  dir: '/roms/drivesound/epson_smd480l/' };
+    // Deux jeux, comme le bureau et libretro (audio/DriveSoundMix) : Steem SSE (défaut) et
+    // MAME. Seul le jeu choisi se télécharge ; celui de MAME ajoute le bruit de l'arrêt du
+    // moteur, et son déplacement de tête est celui des pas de 6 ms (défaut de DriveSoundMix,
+    // le FDC ne transmet pas la période). Choix gardé dans localStorage (neost.driveSoundSet).
+    var DRIVE_SETS = {
+      steem: { dir: '/roms/drivesound/epson_smd480l/',
+               files: { spin: 'drive_spin.wav', startup: 'drive_startup.wav',
+                        click: 'drive_click.wav', seek: 'drive_seek.wav' } },
+      mame:  { dir: '/roms/drivesound/mame_35/',
+               files: { spin: '35_spin_loaded.wav', startup: '35_spin_start_loaded.wav',
+                        click: '35_step_1_1.wav', seek: '35_seek_6ms.wav', stop: '35_spin_end.wav' } }
+    };
+    var drive = { buf: {}, loading: {}, motorSrc: null, motorOn: false, enabled: true, set: 'steem', gen: 0 };
+    try { if (localStorage.getItem('neost.driveSoundSet') === 'mame') drive.set = 'mame'; } catch (e) {}
+    try { if (localStorage.getItem('neost.driveSound') === '0') drive.enabled = false; } catch (e) {}
 
     // Un SEUL AudioContext pour la page, créé à la demande : au premier geste de
     // l'utilisateur s'il arrive avant que le module soit prêt (le contexte naît alors
@@ -2084,18 +2130,20 @@
     // Échantillons téléchargés en arrière-plan après le démarrage (neostFiles) : chacun
     // joue dès son arrivée ; la boucle du moteur démarre si le moteur tourne déjà. Échec :
     // nouvel essai au prochain démarrage du moteur.
+    // Un échantillon arrivé après un changement de jeu (drive.gen) est jeté.
     function driveLoad() {
       if (!ensureAudioCtx()) return;
-      var files = { spin: 'drive_spin.wav', startup: 'drive_startup.wav',
-                    click: 'drive_click.wav', seek: 'drive_seek.wav' };
+      var set = DRIVE_SETS[drive.set], files = set.files, gen = drive.gen;
       Object.keys(files).forEach(function (k) {
         if (drive.buf[k] || drive.loading[k]) return;
         drive.loading[k] = true;
-        neostFiles.ensure(drive.dir + files[k]).then(function (p) {
+        neostFiles.ensure(set.dir + files[k]).then(function (p) {
+          if (gen !== drive.gen) return;
           var d = Module.FS.readFile(p);   // Uint8Array
           var ab = d.buffer.slice(d.byteOffset, d.byteOffset + d.byteLength);
           au.ctx.decodeAudioData(ab,
             function (b) {
+              if (gen !== drive.gen) return;
               if (k === 'spin') {
                 var overlap = Math.min(Math.floor(b.sampleRate / 100), Math.floor(b.length / 2));
                 if (overlap > 1) {
@@ -2115,8 +2163,11 @@
               drive.loading[k] = false;
               if (k === 'spin' && drive.motorOn && drive.enabled) driveMotorStart();
             },
-            function (e) { drive.loading[k] = false; console.warn('decode ' + k, e); });
-        }).catch(function (e) { drive.loading[k] = false; console.warn('[web] drive sound ' + files[k] + ':', e && e.message || e); });
+            function (e) { if (gen === drive.gen) drive.loading[k] = false; console.warn('decode ' + k, e); });
+        }).catch(function (e) {
+          if (gen === drive.gen) drive.loading[k] = false;
+          console.warn('[web] drive sound ' + files[k] + ':', e && e.message || e);
+        });
       });
     }
 
@@ -2153,8 +2204,14 @@
     }
 
     window.neostDriveSound = function (code) {
+      var wasOn = drive.motorOn;
       if (code === 0 || code === 3) drive.motorOn = code === 0;
-      if (code === 3) { driveMotorStop(); return; }
+      if (code === 3) {
+        // MAME : le bruit de l'arrêt, par-dessus la sortie du ronron (comme DriveSoundMix).
+        if (wasOn && drive.enabled && au.ctx && drive.buf.stop) driveOneShot('stop', 1);
+        driveMotorStop();
+        return;
+      }
       if (!drive.enabled || !au.ctx) return;
       if (code === 0 && !drive.buf.spin) driveLoad();     // échec précédent : nouvel essai
       if (au.ctx.state === 'suspended') au.ctx.resume();   // débloque après geste
@@ -2198,14 +2255,36 @@
       window.neostApplyVolume = apply;      // rappelé une fois le runtime prêt
     })();
 
+    function driveButton() {
+      var b = document.getElementById('btnSound');
+      b.textContent = drive.enabled ? 'Drive sound: on' : 'Drive sound: off';
+      b.classList.toggle('on', drive.enabled);
+    }
+    driveButton();
     document.getElementById('btnSound').addEventListener('click', function () {
       drive.enabled = !drive.enabled;
-      this.textContent = drive.enabled ? 'Drive sound: on' : 'Drive sound: off';
-      this.classList.toggle('on', drive.enabled);
+      driveButton();
+      try { localStorage.setItem('neost.driveSound', drive.enabled ? '1' : '0'); } catch (e) {}
       if (!drive.enabled) driveMotorStop();
       else if (drive.motorOn && au.ctx) driveMotorStart();
       focusScreen();
     });
+    // Changement de jeu : les échantillons de l'ancien sont oubliés, le nouveau jeu se
+    // télécharge (à la demande : celui de MAME ne vient qu'ici ou d'un choix gardé), et
+    // le ronron reprend avec lui si le moteur tourne.
+    (function () {
+      var sel = document.getElementById('driveSetSel');
+      sel.value = drive.set;
+      sel.addEventListener('change', function () {
+        var v = DRIVE_SETS[sel.value] ? sel.value : 'steem';
+        if (v === drive.set) return;
+        try { localStorage.setItem('neost.driveSoundSet', v); } catch (e) {}
+        driveMotorStop();
+        drive.set = v; drive.gen++; drive.buf = {}; drive.loading = {};
+        if (ready) driveLoad();
+        focusScreen();
+      });
+    })();
     // Curseurs : le focus revient à l'écran au RELÂCHEMENT ('change'), pas pendant
     // le glissé ('input'), qui serait interrompu.
     document.getElementById('volSlider').addEventListener('change', focusScreen);
@@ -2362,6 +2441,13 @@
       // Le plein écran consomme le geste utilisateur : demander la souris d’abord.
       if (ready && !isTouchDevice && canvasEl.requestPointerLock && !document.pointerLockElement)
         Module.ccall('neost_set_mouse_capture', null, ['number'], [1]);
+      // Ordinateur (0.7.9) : plein écran DANS LA FENÊTRE (cadre immersif), sans
+      // requestFullscreen, donc sans le bandeau du navigateur (« Press Esc to exit full
+      // screen ») qui couvrait le haut de l'image. Pour masquer aussi les onglets, le
+      // navigateur se met lui-même en plein écran (Ctrl+Cmd+F, F11), sans bandeau.
+      // Écran tactile : vrai plein écran (barre d'adresse, orientation), repli immersif
+      // là où l'API manque (Safari sur iPhone).
+      if (!isTouchDevice) { setImmersive(true); return; }
       var req = bezel.requestFullscreen || bezel.webkitRequestFullscreen;
       if (!req) { setImmersive(true); return; }
       try {
@@ -2382,6 +2468,10 @@
       leaveFullscreen();
       focusScreen();
     });
+    document.getElementById('fsLeave').addEventListener('click', function () {
+      leaveFullscreen();
+      focusScreen();
+    });
     // L'écouteur libère la souris à la sortie par Échap, que le bouton ne voit pas.
     var wasFullscreen = false;
     function onFullscreenChange() {
@@ -2391,10 +2481,24 @@
       wasFullscreen = active;
       relayoutSoon();                           // disposition des commandes tactiles
     }
+
+    // Échap quitte le cadre immersif en un appui, et n'atteint pas le ST : ni l'appui ni
+    // son relâchement (pas de touche Échap restée enfoncée chez l'Atari). Écouteurs posés
+    // avant ceux de GLFW (main), en capture sur window : ils passent les premiers.
+    var escSwallowUp = false;
     window.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && document.getElementById('bezel').classList.contains('immersive'))
-        leaveFullscreen();
-    });
+      if (e.key !== 'Escape' || !document.getElementById('bezel').classList.contains('immersive')) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      escSwallowUp = true;
+      leaveFullscreen();
+    }, true);
+    window.addEventListener('keyup', function (e) {
+      if (e.key !== 'Escape' || !escSwallowUp) return;
+      escSwallowUp = false;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }, true);
     document.addEventListener('fullscreenchange', onFullscreenChange);
     document.addEventListener('webkitfullscreenchange', onFullscreenChange);
 
@@ -3748,6 +3852,7 @@
       var locked = document.pointerLockElement === canvasEl;
       captureBtn.disabled = !ready || !canvasEl.requestPointerLock;
       captureBtn.textContent = locked ? 'Atari mouse · Esc to release' : 'Use Atari mouse';
+      document.documentElement.classList.toggle('mouse-locked', locked);   // ✕ inutile sans curseur
       captureBtn.setAttribute('aria-pressed', String(locked));
       trackpadBtn.disabled = locked;
       trackpadBtn.setAttribute('aria-pressed', String(trackpadOn));
@@ -3757,6 +3862,18 @@
       focusScreen();
       Module.ccall('neost_set_mouse_capture', null, ['number'], [document.pointerLockElement === canvasEl ? 0 : 1]);
     });
+    // En capture sur window : avant l'écouteur du cœur (posé en capture sur document),
+    // qui remet Module.neostMouseCaptured à faux.
+    window.addEventListener('pointerlockchange', function () {
+      // Plein écran dans la fenêtre, souris capturée : le navigateur garde pour lui le
+      // premier Échap (il rend la souris, la page ne voit pas la touche). Ce verrou perdu
+      // alors que le cœur tenait encore la souris (Module.neostMouseCaptured, mis à faux
+      // AVANT la sortie quand c'est Ctrl+Alt+G ou le bouton du milieu), onglet au premier
+      // plan, vaut cet Échap : un seul appui quitte aussi le mode. Écouteur posé avant
+      // celui du cœur.
+      if (!document.pointerLockElement && Module.neostMouseCaptured && document.hasFocus() &&
+          document.getElementById('bezel').classList.contains('immersive')) leaveFullscreen();
+    }, true);
     document.addEventListener('pointerlockchange', function () {
       cancelTouchMouse();
       updateMouseControls();

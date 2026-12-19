@@ -814,10 +814,11 @@ jobs:
           test ! -e wasm/index.data || { echo "ERREUR : wasm/index.data ne doit plus exister"; exit 1; }
           grep -q '"files":{' wasm/index.html || { echo "ERREUR : manifeste absent de index.html"; exit 1; }
           grep -q 'index\.wasm?v=' wasm/index.html || { echo "ERREUR : index.wasm non versionné"; exit 1; }
-          # Liste autorisée de wasm/data/ : EmuTOS (GPL), bruits du lecteur et leur crédit,
+          # Liste autorisée de wasm/data/ : EmuTOS (GPL), bruits du lecteur (Steem SSE, et
+          # MAME sous CC0 avec sa licence) et leur crédit,
           # banque GM (GPL-2) et sa notice, disquettes et démos gardées. Tout autre fichier
           # (TOS Atari, jeu) est une fuite : le paquet est refusé.
-          ALLOWED='^wasm/data/(roms/etos(192|256|512)(us|fr)\.img|roms/drivesound/README\.md|roms/drivesound/epson_smd480l/drive_(click|seek|spin|startup)\.wav|roms/gm/(README\.md|TimGM6mb\.sf2)|disks/(diskA|cubase_lite|neost_megademo|overscan_demos|ika_compofylla|whatifgame)\.st|disks/(cuddly_demos|nocooper|closure|suretrip49)\.msa)$'
+          ALLOWED='^wasm/data/(roms/etos(192|256|512)(us|fr)\.img|roms/drivesound/README\.md|roms/drivesound/epson_smd480l/drive_(click|seek|spin|startup)\.wav|roms/drivesound/mame_35/(LICENSE|35_(spin_loaded|spin_start_loaded|spin_end|step_1_1|seek_6ms)\.wav)|roms/gm/(README\.md|TimGM6mb\.sf2)|disks/(diskA|cubase_lite|neost_megademo|overscan_demos|ika_compofylla|whatifgame)\.st|disks/(cuddly_demos|nocooper|closure|suretrip49)\.msa)$'
           if find wasm/data -type f | grep -Ev "$ALLOWED"; then
             echo "ERREUR : fichiers hors liste autorisée dans wasm/data/ (ci-dessus)"; exit 1
           fi
