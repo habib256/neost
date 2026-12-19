@@ -595,7 +595,7 @@ def run(gui, name, commands, expected, forbidden):
             data[-1] ^= 0x01
             disk.write_bytes(bytes(data))
         if name == "paint-import":
-            disk = ROOT / "neostmegademo/pilot.png"  # réponse au sélecteur d’images
+            disk = ROOT / "tests/reference/spec512_view.png"  # réponse au sélecteur d’images
         if name == "paint-spectrum":
             # Un plan rempli et la couleur 1 rouge à chaque recharge de palette.
             disk = disk_dir / "red.SPU"

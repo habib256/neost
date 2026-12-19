@@ -130,9 +130,9 @@ Aucun canal retenu. D'abord un petit nombre de volontaires, intéressés par la 
 une fiche qui dit :
 
 - **les rôles** : ce que l'auteur a décidé, écrit ou réglé ; ce que l'IA a produit (code, images) ;
-- **les crédits** : [sources](../neostmegademo/README.md) et remerciements. Dire qu'un groupe est remercié, jamais
+- **les crédits** : [sources](https://github.com/habib256/neostgames/blob/main/demos/neostmegademo/README.md) et remerciements. Dire qu'un groupe est remercié, jamais
   qu'il a participé ;
-- **les limites** : ce qui a été vu sur le fer, et ce qui ne l'a été que dans NeoST ([bilan](../neostmegademo/BILAN.md)).
+- **les limites** : ce qui a été vu sur le fer, et ce qui ne l'a été que dans NeoST ([bilan](https://github.com/habib256/neostgames/blob/main/demos/neostmegademo/BILAN.md)).
 
 Demander ce qu'ils en retiennent, pas de la défendre ailleurs.
 
