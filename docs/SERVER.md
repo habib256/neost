@@ -394,6 +394,10 @@ ou `nogit` hors dépôt. `built` est en ISO 8601 sans espace. Un banc compare `c
 trame émulée, et **est restauré par `load`** : la trame publiée après un `load` est celle du
 `save`. C'est ce qui rend la datation des cellules comparable d'une branche à l'autre.
 
+**Cadrage de `shot` en basse résolution ST/STE.** Avec les bordures, la zone de 320 × 200
+commence à x = 48 et y = hauteur − 247, soit y = 38 à 50 Hz (416 × 285, neuf lignes de fond
+supplémentaires en haut) et y = 29 à 60 Hz (416 × 276). Les coordonnées partent de zéro.
+
 **Médias et états.** Un save-state ne contient **pas** la disquette (ni son contenu ni son chemin, comme `--save-state`) : `load` après un `insert` reprend la machine **avec la disquette montée maintenant**. Pour rejouer une cellule, rejouer aussi ses `insert`.
 
 **Destinations des sorties.** Le headless réserve les chemins de la ROM, de la cartouche et

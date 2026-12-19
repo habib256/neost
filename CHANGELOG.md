@@ -6,6 +6,12 @@ l'ordre inverse. Version courante : **0.7.9**.
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
 
+## Après 0.7.9
+
+- **Disquettes (2026-12-19)**. Un formatage complet de 720 à 800 Ko persiste désormais
+  sur l’hôte. Les fichiers copiés restent présents après éjection. Le bureau avertit
+  avant de perdre des pistes conservées uniquement en mémoire.
+
 ## 0.7.9 — Débogueur complet, Paint editor, Workstation en un clic, serveur MCP (2026-12-19)
 
 Limites du bureau levées avant la sortie (19 décembre 2026) :

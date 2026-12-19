@@ -1107,6 +1107,7 @@ void App::chooseExistingWorkstation(const neost::MachinePreset& preset) {
 }
 
 void App::startWorkstationProfile(const neost::MachinePreset& preset, const fs::path& path) {
+    if (!confirmTrackLoss(true, true)) return;
     Config next = cfg;
     next.disk.clear();
     next.diskb.clear();
@@ -1188,6 +1189,7 @@ void App::startWorkstationProfile(const neost::MachinePreset& preset, const fs::
 
 bool App::leaveWorkstationPreset() {
     if (!workstationLock) return true;
+    if (beforeWorkstation && !confirmTrackLoss(true, true)) return false;
     if (machine->ide.mountedPath(0) == workstationDisk && !machine->ide.unmount(0)) {
         stateMsg = "Could not close the Workstation disk. Model unchanged.";
         stateMsgFrames = 300;

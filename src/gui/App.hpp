@@ -715,6 +715,7 @@ struct App {
     // « Open existing... » : workstation.ini d'un bureau déjà installé, mémorisé dans neost.cfg.
     void chooseExistingWorkstation(const neost::MachinePreset& preset);
     bool leaveWorkstationPreset();
+    bool confirmTrackLoss(bool driveA, bool driveB);
     // Session Workstation : le suivi du démarrage repart (profil ouvert, reset, « Start again »).
     void workstationBootBegin();
     // FreeMiNT tourne (au-delà d'EmuTOS) et n'est pas éteint : fermer ou changer de modèle le couperait.

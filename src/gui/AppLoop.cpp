@@ -1320,7 +1320,7 @@ static void handleNextDisk(App& A, Frame& F) {
     }
     const std::size_t next = (A.gameSetIndex + 1) % A.gameSet.size();
     const std::string path = A.gameSet[next];
-    if (Fdc::sameHostFile(path, A.machine->fdc.mountedPath(1))) A.machine->fdc.eject(1);   // une image, un lecteur
+    if (Fdc::sameHostFile(path, A.machine->fdc.mountedPath(1))) F.reqEjectB = true;   // confirmation commune aux deux lecteurs
     F.reqMount = path;
     F.reqEject = false;
     F.cfgUi->reqLibraryFloppyOnly = true;
@@ -3421,6 +3421,42 @@ static void handleDrops(App& A, Frame& F) {
     }
 }
 
+// Dialogue modal entre deux trames, comme le sélecteur de fichiers. Garder la
+// requête en attente et l'émulation arrêtée jusqu'à la décision de l'utilisateur.
+bool App::confirmTrackLoss(bool driveA, bool driveB) {
+    const bool a = driveA && machine->fdc.hasUnsavedTracks(0);
+    const bool b = driveB && machine->fdc.hasUnsavedTracks(1);
+    if ((!a && !b) || harnessRun) return true;
+    const bool closing = glfwWindowShouldClose(window);
+    glfwSetWindowShouldClose(window, GLFW_FALSE);
+    bool discard = false;
+    for (;;) {
+        ImGui_ImplOpenGL2_NewFrame();
+        ImGui_ImplGlfw_NewFrame();
+        ImGui::NewFrame();
+        ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Always, ImVec2(.5f, .5f));
+        bool cancel = ImGui::IsKeyPressed(ImGuiKey_Escape);
+        if (ImGui::Begin("Unsaved floppy tracks", nullptr, ImGuiWindowFlags_AlwaysAutoResize |
+                         ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoDocking)) {
+            ImGui::Text("%s %s contain%s tracks stored only in memory.",
+                        a && b ? "Drives" : "Drive", a && b ? "A and B" : a ? "A" : "B", a && b ? "" : "s");
+            ImGui::TextUnformatted("Continuing will discard these tracks and may lose files.");
+            cancel |= ImGui::Button("Cancel");
+            ImGui::SameLine();
+            discard = ImGui::Button("Discard tracks");
+        }
+        ImGui::End();
+        ImGui::Render();
+        glClear(GL_COLOR_BUFFER_BIT);
+        ImGui_ImplOpenGL2_RenderDrawData(ImGui::GetDrawData());
+        glfwSwapBuffers(window);
+        if (cancel || discard || glfwWindowShouldClose(window)) break;
+        glfwWaitEventsTimeout(0.05);
+    }
+    glfwSetWindowShouldClose(window, closing && discard);
+    return discard;
+}
+
 // Consommation des requêtes de montage / éjection (A, B, cartouche, disques durs).
 static void consumeMediaRequests(App& A, Frame& F) {
     Machine& machine = *A.machine;
@@ -3522,6 +3558,14 @@ static void consumeMediaRequests(App& A, Frame& F) {
     };
     resolveFloppy(reqMount, trackLibrary && !floppyOnly && !profile);
     resolveFloppy(reqMountB, trackLibrary && !floppyOnly);
+    const bool replaceA = !reqMount.empty() && !(bootFloppy && !reqEject && sameHostFile(reqMount, machine.fdc.mountedPath(0)));
+    if (!A.confirmTrackLoss(reqEject || replaceA, reqEjectB || !reqMountB.empty())) {
+        cfg.disk = machine.fdc.mountedPath(0);
+        cfg.diskb = machine.fdc.mountedPath(1);
+        reqMount.clear();
+        reqMountB.clear();
+        reqEject = reqEjectB = false;
+    }
     // UNE image, UN lecteur : Fdc::loadImage le refuse lui-même ([D] Hatari
     // floppy.c:403-408 @ f0736b24) ; la GUI le teste AVANT pour afficher pourquoi.
     // Les deux lecteurs changent dans la même trame (profil, dépôt de deux images) :
@@ -4194,7 +4238,7 @@ static void sleepUntilNextFrame(App& A) {
 // l'ancienne boucle d'un seul tenant.
 void appLoop(App& A) {
     GLFWwindow* const window = A.window;
-    while (!glfwWindowShouldClose(window)) {
+    while (!glfwWindowShouldClose(window) || !A.confirmTrackLoss(true, true)) {
         Frame F;                               // état du tour (cf. struct Frame)
         glfwPollEvents();                      // les transitions de boutons → onMouseButton
 

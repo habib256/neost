@@ -1242,17 +1242,18 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   sauvegardés en v43 (+8 octets, fins de phases réinterprétées). Le reset FDC
   conserve ce compteur et les phases selon le contrat NeoST existant ; cela
   ne revendique pas l’équivalence du reset global vidéo Hatari.
-- **WRITE TRACK (formatage) sur image .ST** : le flux MFM écrit par le programme
-  (via DMA) est PARSÉ en deux passes — extraction des secteurs (IDAM $FE →
-  piste/face/secteur/taille, DAM $FB/$F8 → 512 o) puis, si la géométrie est
-  STANDARD et complète (taille 512, secteurs 1..spt, compte == spt, piste/face
-  dans l'image), écriture tout-ou-rien dans l'image + `writeBack`. Géométrie non
-  standard → **LOST_DATA sans rien écrire** (limite assumée : une .ST ne
-  représente qu'un format standard ; Hatari, lui, refuse TOUT write track sur
-  .ST — `FDC_WriteTrack_ST` = TODO). Validé headless par programme 68k en
-  secteur de boot (XBIOS Flopfmt) : format piste 4 spt=9 → piste remplie du
-  motif « virgin » $E5E5, D0=0 ; Flopfmt spt=11 sur image 9 spt → D0=−16
-  (EWRITF), image byte-identique (md5).
+- **WRITE TRACK (formatage) sur image .ST**. NeoST relit le flux MFM et vérifie les ID,
+  les données et leurs CRC. Une piste complète de secteurs sains de 512 octets, numérotés
+  de 1 à `spt` sur la bonne piste et la bonne face, rejoint immédiatement l’image.
+  Sinon la commande réussit et la piste reste en mémoire (`stOverride`). Le bureau demande
+  confirmation avant de perdre ces pistes à l’éjection, au remplacement ou à la fermeture.
+  Les états avec médias les conservent.
+  Quand toutes les pistes de toutes les faces adoptent un même nouveau nombre de secteurs
+  et que la géométrie sera reconnue au remontage, NeoST reconstruit l’image dans l’ordre
+  des ID et remplace le fichier atomiquement (.ST, .MSA réencodée, .DIM complète).
+  Le passage de 720 à 800 Ko fonctionne même si le programme formate la piste zéro en dernier.
+  `--disk-ro` garde les changements en mémoire. Le retour arrière local peut franchir le
+  formatage sur le même montage. Un état externe de taille différente reste refusé.
 - **Écritures STX persistées en fichier compagnon `.wd1772`** (port stx.c :
   `STX_WriteDisk`/`STX_LoadSaveFile`, conteneur **lisible par Hatari** — en-tête
   « WD1772 » v1.0 + blocs SECT/TRCK, multi-octets BE) : les 'write sector' (overlay
@@ -1533,7 +1534,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   MegaSTE_Diagnostic v1.5 : **12/12**) ; Hatari, sans boîtier, échoue D0/D1/D3.
 - **WRITE TRACK sur image ST** : validation des IDs avant toute copie.
   C/H doivent correspondre à la tête/face physiques, secteurs uniques et
-  piste complète ; sinon LOST_DATA, sans écriture sur une autre piste/face.
+  piste complète. Sinon la piste reste en mémoire, sans écriture sur une autre piste/face.
   La réinterprétation en secteurs reste une extension NeoST ; une image ST
   ne représente pas les IDs mensongers ou dupliqués d’un flux protégé.
 - **WRITE SECTOR et sélection live STX→ST** : un ID STX de 1 024 octets

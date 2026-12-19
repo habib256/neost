@@ -162,6 +162,10 @@ public:
     // (--disk X --diskb X), serveur, web et Android d'un coup.
     bool loadImage(const std::string& path, int drive = 0);
     void eject(int drive = 0);
+    bool hasUnsavedTracks(int drive) const {
+        const auto& dk = drive_[drive & 1];
+        return !dk.stOverride.empty() || (dk.raw && dk.image.size() != dk.hostImage.size());
+    }
     // Deux chemins désignent-ils le MÊME fichier hôte ? Canonique d'abord (liens,
     // « ./ », casse d'un système de fichiers qui l'ignore), lexical en repli quand l'un
     // des deux n'existe pas. Publique : la GUI s'en sert pour son message.
@@ -488,7 +492,7 @@ private:
         // un vrai WD1772 les écrit sans erreur et les relit ([B] WD177X-00 p. 1-13 : tout
         // motif hors $F5-$FE s'écrit tel quel ; p. 1-5 : 128 à 1024 o ; p. 1-18 : variations
         // de format admises sous conditions ; relecture : p. 1-10). NeoST les garde EN
-        // MÉMOIRE (volatiles : ni le fichier .st ni le save-state ne les portent) ;
+        // MÉMOIRE (états avec médias inclus) jusqu’à un éventuel reformatage complet ;
         // un WRITE TRACK standard ultérieur de la même piste les efface. Clé :
         // (piste physique << 1) | face. Cf. STE_Test v1.9, test F (secteurs 10-18).
         // Lu comme le relira la puce : marques précédées de 3 A1 de synchro ($F5 écrits),
@@ -502,6 +506,8 @@ private:
 
         // Un disque est présent si on a des octets .ST OU une image STX montée.
         bool present() const { return !image.empty() || stx != nullptr; }
+        std::shared_ptr<const int> mountId;     // identité locale du montage, hors état
+        bool warnedTracks = false;
         uint64_t gen = 0;                       // génération du média (retour arrière, hors état)
 
         // Détection de changement de média (Mediach) à chaud ([D] Hatari floppy.c:435-501,
@@ -710,6 +716,7 @@ private:
     uint64_t mediaSerial_ = 0;   // dernière génération distribuée (cf. mediaGeneration)
     uint64_t stxWrites_ = 0;     // écritures STX persistées depuis le lancement
     void touchMedia(FloppyDisk& dk) { dk.gen = ++mediaSerial_; }
+    void tryReformat(FloppyDisk& dk);
     bool stOverrideFromBuffer(FloppyDisk& dk);
     // Champ ID retenu par le dernier nextSectorID, sans champ de données derrière lui
     // (STX : RNF sans CRC ; piste .ST réécrite : pas de marque dans la fenêtre).
