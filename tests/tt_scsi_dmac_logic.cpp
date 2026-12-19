@@ -3,6 +3,7 @@
 //     § V (p. 25) : b et z en lecture seule, effacés par la lecture ; DMA coupé sur erreur
 //     de bus et à la fin du compte ; GPIP5 du MFP2 actif bas tant que b ou z est posé.
 #include "core/Machine.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/Rewind.hpp"
 #include "io/Mfp.hpp"
 
@@ -28,7 +29,7 @@ int testTtScsiDmac() {
         if (!ok) { ++failures; std::fprintf(stderr, "[tt-scsi-dmac] FAIL %s (got $%02X)\n", what, got); }
     };
     std::error_code ec;
-    const fs::path root = fs::temp_directory_path(ec) / ("neost-tt-scsi-dmac-" + uniqueTag());
+    const fs::path root = neost::testtmp::root(ec) / ("neost-tt-scsi-dmac-" + uniqueTag());
     fs::create_directories(root, ec);
     struct Cleanup { fs::path p; ~Cleanup() { std::error_code e; fs::remove_all(p, e); } } cleanup{root};
     const fs::path image = root / "disk.scsi";

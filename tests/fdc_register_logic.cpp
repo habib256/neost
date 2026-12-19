@@ -1,6 +1,7 @@
 // FDC/DMA : retenue d'adresse STF et reset du FIFO, par les registres publics.
 // Référence : Hatari fdc.c FDC_DmaAddress_WriteByte / FDC_ResetDMA.
 #include "core/Bus.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/Scheduler.hpp"
 #include "core/YM2149.hpp"
 #include "io/Fdc.hpp"
@@ -103,7 +104,7 @@ int testFdcRegisters() {
     std::filesystem::path work;
     bool made = false;
     for (int n = 0; n < 1000 && !made; ++n) {
-        work = std::filesystem::temp_directory_path() / ("neost-fdc-registers-" + std::to_string(n));
+        work = neost::testtmp::root() / ("neost-fdc-registers-" + std::to_string(n));
         std::error_code ec; made = std::filesystem::create_directory(work, ec);
         if (ec) break;
     }

@@ -1,6 +1,7 @@
 // GEMDOS Fsfirst/Fsnext publics : recherches entrelacées et identité DTA.
 // Primaire : Hatari gemdos.c GemDOS_SFirst / GemDOS_SNext.
 #include "core/Bus.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/Cpu68k.hpp"
 #include "io/GemdosHd.hpp"
 #include <cstdio>
@@ -76,7 +77,7 @@ int testGemdosDtaReuse() {
     std::filesystem::path work;
     bool made=false;
     for(int n=0;n<1000&&!made;++n) {
-        work=std::filesystem::temp_directory_path()/("neost-dta-reuse-"+std::to_string(n));
+        work=neost::testtmp::root()/("neost-dta-reuse-"+std::to_string(n));
         std::error_code ec;
         made=std::filesystem::create_directory(work,ec);
         if(ec) break;

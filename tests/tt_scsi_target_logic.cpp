@@ -5,6 +5,7 @@
 //     § 9.3.3.3 (page de format 03h).
 // Pilotée par les registres du NCR 5380 en entrées-sorties programmées, sans ROM.
 #include "core/Machine.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 
 #include <cstdio>
 #include <filesystem>
@@ -29,7 +30,7 @@ int testTtScsiTarget() {
         if (!ok) { ++failures; std::fprintf(stderr, "[tt-scsi-target] FAIL %s (got $%02X)\n", what, got); }
     };
     std::error_code ec;
-    const fs::path root = fs::temp_directory_path(ec) / ("neost-tt-scsi-target-" + uniqueTag());
+    const fs::path root = neost::testtmp::root(ec) / ("neost-tt-scsi-target-" + uniqueTag());
     fs::create_directories(root, ec);
     struct Cleanup { fs::path p; ~Cleanup() { std::error_code e; fs::remove_all(p, e); } } cleanup{root};
     const fs::path image = root / "disk.scsi";

@@ -1,6 +1,7 @@
 // WRITE SECTOR normal sur un secteur STX F8 : données et marque doivent être réécrites.
 // Registres WD1772 publics + Scheduler, sans accès aux internals du contrôleur.
 #include "core/Bus.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/Scheduler.hpp"
 #include "core/YM2149.hpp"
 #include "io/Fdc.hpp"
@@ -130,7 +131,7 @@ int testStxSectorRewrite() {
     std::filesystem::path work;
     bool made = false;
     for (int n = 0; n < 1000 && !made; ++n) {
-        work = std::filesystem::temp_directory_path() / ("neost-stx-sector-rewrite-" + std::to_string(n));
+        work = neost::testtmp::root() / ("neost-stx-sector-rewrite-" + std::to_string(n));
         std::error_code ec;
         made = std::filesystem::create_directory(work, ec);
         if (ec) break;

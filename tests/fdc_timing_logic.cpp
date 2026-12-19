@@ -1,6 +1,7 @@
 // FDC : wait states asymétriques (CPU réel) et ancrage local anti-dérive.
 // Hatari fdc.c DiskController*_Word / DmaModeControl / InterruptHandler_Update.
 #include "core/Bus.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/Cpu68k.hpp"
 #include "core/Scheduler.hpp"
 #include "core/YM2149.hpp"
@@ -190,7 +191,7 @@ int testFdcTiming() {
     {   // Falcon : READ TRACK sur une .st vierge. Un octet MFM (256 FCCLK) dure 256 ou 257 cycles
         // bus (256,68 en PAL) et 6 250 octets, un tour : busHzExact / 5 à un cycle près.
         // [B] WD177X-00 p. 1-1 (250 kbit/s à 8 MHz) et p. 1-13 (READ TRACK d'index à index).
-        const auto path = std::filesystem::temp_directory_path() / "neost_fdc_falcon_readtrack.st";
+        const auto path = neost::testtmp::root() / "neost_fdc_falcon_readtrack.st";
         std::vector<uint8_t> image(737280, 0);
         image[0x0B] = 0x00; image[0x0C] = 0x02; image[0x0D] = 2;
         image[0x13] = 0xA0; image[0x14] = 0x05; image[0x18] = 9; image[0x1A] = 2;

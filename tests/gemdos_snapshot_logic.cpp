@@ -1,5 +1,6 @@
 // Reprise par les appels GEMDOS publics : handles, modes, recherches et rollback.
 #include "core/Machine.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "util/Crc32.hpp"
 #include <filesystem>
 #include <fstream>
@@ -66,7 +67,7 @@ int testGemdosSnapshot() {
     };
     fs::path root;
     for(int i=0;i<1000;++i) {
-        root=fs::temp_directory_path()/("neost-gemdos-snapshot-"+std::to_string(i));
+        root=neost::testtmp::root()/("neost-gemdos-snapshot-"+std::to_string(i));
         if(fs::create_directory(root)) break;
         if(i==999) return 1;
     }

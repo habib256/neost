@@ -1,5 +1,6 @@
 // Hatari hdc.c HDC_PartitionCount : quatre racines DOS/Atari, sans parcours XGM.
 #include "io/Acsi.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "io/UltraSatan.hpp"
 #include <cstdio>
 #include <filesystem>
@@ -23,7 +24,7 @@ int testAcsiPartitions() {
     std::filesystem::path work;
     bool made = false;
     for (int n = 0; n < 1000 && !made; ++n) {
-        work = std::filesystem::temp_directory_path() / ("neost-acsi-partitions-" + std::to_string(n));
+        work = neost::testtmp::root() / ("neost-acsi-partitions-" + std::to_string(n));
         std::error_code ec;
         made = std::filesystem::create_directory(work, ec);
         if (ec) break;

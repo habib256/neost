@@ -4,6 +4,7 @@
 // Les attentes suivent SCSI-2 rév. 10L, SFF-8020i rév. 2.6, MMC rév. 10A et ATA/ATAPI-4
 // rév. 18 (sections citées dans io/CdRom.cpp et io/FalconIde.cpp).
 #include "core/Machine.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/Scheduler.hpp"
 #include "core/StateArchive.hpp"
 #include "io/CdRom.hpp"
@@ -68,7 +69,7 @@ int testCdRom() {
             std::printf("  FAIL CD-ROM %s : %llx attendu %llx\n", label, got, expected);
         }
     };
-    const fs::path dir = fs::temp_directory_path()
+    const fs::path dir = neost::testtmp::root()
                          / ("neost-cdrom-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
     fs::create_directories(dir);
     struct Cleanup { fs::path p; ~Cleanup() { std::error_code e; fs::remove_all(p, e); } } cleanup{dir};

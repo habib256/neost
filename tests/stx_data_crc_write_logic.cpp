@@ -3,6 +3,7 @@
 // Le WD1772 ne contrôle que le CRC du champ ID avant d'écrire un champ données neuf
 // (MAME wd_fdc.cpp write_sector) : l'écriture réussit et la relecture est saine.
 #include "core/Bus.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/Scheduler.hpp"
 #include "core/YM2149.hpp"
 #include "io/Fdc.hpp"
@@ -110,7 +111,7 @@ int testStxDataCrcWrite() {
     std::filesystem::path work;
     bool made = false;
     for (int n = 0; n < 1000 && !made; ++n) {
-        work = std::filesystem::temp_directory_path() / ("neost-stx-data-crc-" + std::to_string(n));
+        work = neost::testtmp::root() / ("neost-stx-data-crc-" + std::to_string(n));
         std::error_code ec;
         made = std::filesystem::create_directory(work, ec);
         if (ec) break;

@@ -6,6 +6,7 @@
 //    passé en lecture seule : l'état sauvé se recharge.
 // Chaque cas échoue sans son correctif.
 #include "core/Machine.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
@@ -90,7 +91,7 @@ int testGemdosNames() {
     };
     fs::path work;
     for (int n = 0; n < 1000; ++n) {
-        work = fs::temp_directory_path() / ("neost-gemdos-names-" + std::to_string(n));
+        work = neost::testtmp::root() / ("neost-gemdos-names-" + std::to_string(n));
         std::error_code ec;
         if (fs::create_directory(work, ec)) break;
         if (n == 999) return 1;

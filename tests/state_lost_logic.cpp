@@ -4,6 +4,7 @@
 // avec un dossier GEMDOS ouvert, et instruction garée reprise ou abandonnée pendant
 // qu'une autre machine est active. Les échecs se provoquent par Machine::stateProbe.
 #include "hog_rig.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "util/Log.hpp"
 #include <cstdio>
 #include <filesystem>
@@ -35,7 +36,7 @@ bool isLoad(const StateArchive& ar)     { return ar.loading() && !ar.backup() &&
 
 struct Scratch {
     fs::path dir;
-    explicit Scratch(const char* name) : dir(fs::temp_directory_path() / name) {
+    explicit Scratch(const char* name) : dir(neost::testtmp::root() / name) {
         std::error_code ec; fs::remove_all(dir, ec); fs::create_directories(dir, ec);
     }
     ~Scratch() { std::error_code ec; fs::remove_all(dir, ec); }

@@ -3,6 +3,7 @@
 // TOS 1.04, 2.06 et EmuTOS depuis une disquette (vrai GEMDOS) puis depuis --gemdos.
 // [C] EmuTOS bdos/bdosdefs.h, proc.c, fsopnclo.c @ 5679730f pour le modèle.
 #include "core/Bus.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/Cpu68k.hpp"
 #include "io/GemdosHd.hpp"
 #include <cstdio>
@@ -143,7 +144,7 @@ int testGemdosProcess() {
     std::filesystem::path work;
     bool made=false;
     for(int n=0;n<1000&&!made;++n) {
-        work=std::filesystem::temp_directory_path()/("neost-gemdos-process-"+std::to_string(n));
+        work=neost::testtmp::root()/("neost-gemdos-process-"+std::to_string(n));
         std::error_code ec;
         made=std::filesystem::create_directory(work,ec);
         if(ec) break;

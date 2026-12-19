@@ -1,6 +1,7 @@
 // WRITE TRACK ST : les champs ID ne doivent pas adresser une autre piste/face.
 // Références : fdc.c:FDC_WriteTrack_ST ; représentation standard ST uniquement.
 #include "core/Bus.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/Scheduler.hpp"
 #include "core/YM2149.hpp"
 #include "io/Fdc.hpp"
@@ -98,7 +99,7 @@ int testFdcTrackIdLocation() {
     std::filesystem::path work;
     bool made = false;
     for (int n = 0; n < 1000 && !made; ++n) {
-        work = std::filesystem::temp_directory_path() / ("neost-track-id-location-" + std::to_string(n));
+        work = neost::testtmp::root() / ("neost-track-id-location-" + std::to_string(n));
         std::error_code ec;
         made = std::filesystem::create_directory(work, ec);
         if (ec) break;

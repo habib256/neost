@@ -10,6 +10,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "core/Machine.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 
 #include <algorithm>
 #include <cstdio>
@@ -100,7 +101,7 @@ int testTtScsiOverlay() {
     fs::path root;
     bool made = false;
     for (int n = 0; n < 1000 && !made; ++n) {
-        root = fs::temp_directory_path() / ("neost-tt-scsi-overlay-" + std::to_string(n));
+        root = neost::testtmp::root() / ("neost-tt-scsi-overlay-" + std::to_string(n));
         std::error_code ec;
         made = fs::create_directory(root, ec);
         if (ec) break;

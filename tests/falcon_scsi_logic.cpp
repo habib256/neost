@@ -8,6 +8,7 @@
 //   [C] EmuTOS bios/scsi.c : séquence de sélection, de commande et de DMA du pilote Falcon.
 //   [D] Hatari ncr5380.c:736-745 @ a03cd7c3 : adresse de fin +16 quand DATA IN est coupée.
 #include "core/Machine.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/StateArchive.hpp"
 #include "io/Mfp.hpp"
 
@@ -40,7 +41,7 @@ int testFalconScsi() {
         }
     };
     std::error_code ec;
-    const fs::path root = fs::temp_directory_path(ec) / ("neost-falcon-scsi-" + uniqueTag());
+    const fs::path root = neost::testtmp::root(ec) / ("neost-falcon-scsi-" + uniqueTag());
     fs::create_directories(root, ec);
     struct Cleanup { fs::path p; ~Cleanup() { std::error_code e; fs::remove_all(p, e); } } cleanup{root};
     const fs::path image = root / "disk.scsi";

@@ -3,6 +3,7 @@
 //     éjection dure 18 VBL (FLOPPY_DRIVE_TRANSITION_DELAY_VBL, « min of 16 VBLs »).
 // [interne] Le reste vérifie le câblage VBL → Fdc à travers Machine.
 #include "core/Machine.hpp"
+#include "TestTemp.hpp"   // dossiers temporaires par processus
 #include <algorithm>
 #include <cstdio>
 #include <filesystem>
@@ -82,7 +83,7 @@ int testMachineFdcMediaVbl() {
     std::filesystem::path work;
     bool made = false;
     for (int n = 0; n < 1000 && !made; ++n) {
-        work = std::filesystem::temp_directory_path() / ("neost-machine-media-" + std::to_string(n));
+        work = neost::testtmp::root() / ("neost-machine-media-" + std::to_string(n));
         std::error_code ec;
         made = std::filesystem::create_directory(work, ec);
         if (ec) break;
