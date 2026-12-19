@@ -8,6 +8,43 @@ l'ordre inverse. Version courante : **0.7.9**.
 
 ## 0.7.9 — Débogueur complet, Paint editor, Workstation en un clic, serveur MCP (2026-12-19)
 
+Limites du bureau levées avant la sortie (19 décembre 2026) :
+
+- **Selftest instable, cause trouvée** : la comparaison « avec et sans profileur » (et la
+  paire du Step Back) construisait deux machines non figées ; la RTC et l'UltraSatan de
+  chacune lisaient l'heure de l'hôte à la construction (`Rtc::initFromHostTime`), et une
+  seconde tombée entre les deux rendait leurs états différents (« 1903 OK, 2 FAIL »). Preuve :
+  une attente forcée du changement de seconde entre les deux constructions donne 8 FAIL
+  (empreinte et état sur ST, STE, TT, Falcon) ; avec `freezeHostClocks`, 0 FAIL.
+- **Workstation : la question d'arrêt propre partout où FreeMiNT perdrait son disque** —
+  Load state (raccourci, menu, palette, page Emulation), Apply and restart (pages Machine et
+  Workstation) et un autre TOS (fenêtre ROMs, page ROM, TOS déposé puis « Install a TOS »).
+  Même dialogue que la fermeture ; la demande retenue est rejouée après l'arrêt propre ou
+  l'extinction, sans reposer la question. Banc : `check_workstation_install.py --only-guards`.
+- **TOS de l'utilisateur** : le dossier `roms/` personnel où « Install a TOS » range les
+  images déposées est parcouru après `roms/` par la page ROM (« Your TOS images »), le choix
+  d'un TOS pour un modèle (page Machine, barre d'outils) et le TOS du Mega STE.
+- **Paint editor sur TT et Falcon** : à l'arrêt, l'aperçu montre le mode « smear » du TT
+  (couleur tenue depuis la couleur 0 au début de la ligne, [B] Manuel TT030 § V, [F] remise à
+  zéro au retour horizontal). Les lignes doublées du VIDEL l'étaient déjà : trois parcours
+  le gardent. Degas et NEOchrome s'importent et s'exportent sur TT en basse, moyenne et haute
+  ST (palette ST = banque TT convertie, [B] TT030 HRM § V) et sur Falcon en mode compatible
+  ST (registres ST du VIDEL, [D] Hatari) ; ailleurs le bouton reste grisé, avec la raison.
+- **Android, vrai processeur du clavier** : un Ctrl+lettre livré en un seul événement est
+  décomposé (Ctrl, la lettre six trames plus tard, puis les relâchements dans l'ordre).
+  Compilé avec le NDK 27 ; non essayé sur appareil ni sur l'émulateur Android.
+- **macOS : ouvrir avec NeoST** depuis le Finder. L'Info.plist déclare les extensions de
+  « Open a file... » en rang Alternate, et `gui/OpenDocuments_mac.mm` reçoit
+  `application:openURLs:` que le GLFW du bureau n'implémente pas : la disquette est montée et
+  démarrée, NeoST lancé ou non. Linux : `Exec=neost %f` dans le `.desktop`.
+- **Deux NeoST en même temps : Alt+Entrée ne sortait plus du plein écran.** Reproduit sur ce
+  Mac (`tools/check_fullscreen_two_instances.py`, deux instances isolées) : le plein écran
+  exclusif (`glfwSetWindowMonitor`, `GLFW_AUTO_ICONIFY` coupé) restait au-dessus de tout quand
+  la seconde instance prenait le clavier ; Alt+Entrée partait à celle-ci, cachée. Plusieurs
+  fenêtres d'une seule instance ne reproduisent pas le défaut (parcours
+  `fullscreen-many-windows`). Correction : perdre le clavier en plein écran rend la fenêtre ;
+  Alt+Entrée est lu avant la carte de chaleur et pose une demande au lieu de l'inverser.
+
 Débogueur :
 
 - **Édition sur place de la mémoire et des registres** (19 décembre 2026). À l'arrêt, un clic
