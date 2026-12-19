@@ -420,7 +420,23 @@ CASES = {
               + ["item Paint editor>##canvas", "wait 2", "drag left 40 0 10", "wait 4", "state paint-native",
                  "shot {shots}/" + name, "key ctrl+alt+p", "wait 10"],
               ["[paint] stroke line:", "[paint] preview: 1 lines shown, 0 left"], [])
-       for name in ("paint-tt-256", "paint-falcon-256", "paint-falcon-truecolor")},
+       for name in ("paint-tt-256", "paint-falcon-256", "paint-falcon-truecolor", "paint-tt-smear",
+                    "paint-falcon-doubled", "paint-falcon-rgb-80", "paint-falcon-st-vga")},
+    # Degas et NEOchrome sur TT et Falcon, dans une résolution compatible ST : export Degas de
+    # l'écran du TT (palette ST = banque TT), import d'une image appliquée au Falcon en basse ST
+    # sur VGA (registres ST du VIDEL), annulée puis refaite. Vérifié par paint_st_format_checks.
+    "paint-tt-export": (["wait 700"] + palette("open paint editor") + ["wait 20"]
+                        + click("Paint editor>*##pause") + click("Paint editor>Export...") + click("Degas")
+                        + ["state paint-exported", "key ctrl+alt+p", "wait 6"],
+                        ["[paint] Saved "], []),
+    "paint-falcon-import": (["wait 700"] + palette("open paint editor") + ["wait 20"]
+                            + click("Paint editor>Import...") + ["wait 90"]
+                            + click("Apply to RAM") + ["state paint-applied", "shot {shots}/paint-falcon-import",
+                                                       "key ctrl+z", "wait 6", "state paint-reverted",
+                                                       "key ctrl+shift+z", "wait 6", "state paint-restored",
+                                                       "key ctrl+alt+p", "wait 6"],
+                            ["[paint] preview 320x200 indexed", "[paint] Picture and palette applied.",
+                             "[paint] undo:", "[paint] redo:"], []),
     # À l'arrêt, un trait de crayon sur un écran au défilement fin du STE (scroll_336) et sur des
     # bordures ouvertes (overscan_top) : les lignes touchées sont repeintes là où la trame les
     # montre (journal du faisceau), aucune n'attend la reprise. Vérifié par paint_shift_checks.
@@ -487,7 +503,18 @@ CASE_CFG = {"net-disk-port-taken": f"machine=st\nuiVersion=5\ncart={ROOT / 'disk
 # (EsetShift $0700 = TT basse résolution, 8 plans ; Vsetmode $13 = VGA 320 × 480 en 8 plans,
 # $14 = la même en vrai-couleur), puis un motif de mots écrit dans Physbase, et une boucle.
 VIDEO_PRG = {"paint-tt-256": ("tt", 80, 0x0700), "paint-falcon-256": ("falcon", 88, 0x13),
-             "paint-falcon-truecolor": ("falcon", 88, 0x14)}
+             "paint-falcon-truecolor": ("falcon", 88, 0x14),
+             # TT : EsetSmear(1) (XBIOS 87), mode « smear » dans la résolution de démarrage ;
+             # Falcon : VsetMode(VERTFLAG | VGA | 256 couleurs), 320 × 240 en lignes doublées.
+             "paint-tt-smear": ("tt", 87, 1), "paint-falcon-doubled": ("falcon", 88, 0x113),
+             # Moniteur RGB : 640 × 200 en 256 couleurs, un point d'une seule horloge (demi-point, y doublé
+             # à l'affichage) ; VGA : basse résolution ST compatible, lignes doublées.
+             "paint-falcon-rgb-80": ("falcon", 88, 0x0B), "paint-falcon-st-vga": ("falcon", 88, 0x92),
+             "paint-tt-export": ("tt", 87, 0), "paint-falcon-import": ("falcon", 88, 0x92)}
+# Réglages ajoutés au neost.cfg de ces parcours.
+VIDEO_CFG = {"paint-falcon-rgb-80": "falcon_monitor=rgb\n"}
+# Plans attendus par parcours d'image native (8 par défaut).
+VIDEO_PLANES = {"paint-falcon-truecolor": "16", "paint-tt-smear": "4", "paint-falcon-st-vga": "4"}
 
 
 def video_prg(func, arg):
@@ -500,7 +527,7 @@ def video_prg(func, arg):
 
 
 # Trames émulées, en temps réel : les parcours longs d'abord nommés, 420 pour les autres.
-FRAMES = {"paint-ste-scroll": 700, "paint-overscan": 700, "paint-tt-256": 2000, "paint-falcon-256": 2000, "paint-falcon-truecolor": 2000, "paint-spectrum": 840, "paint-import": 800, "paint-editor": 900, "paint-raster": 700, "rewind-timeline": 700, "wakestate-state": 900, "wakestate-rewind-reset": 1300, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
+FRAMES = {"paint-tt-export": 2000, "paint-falcon-import": 2000, "paint-tt-smear": 2000, "paint-falcon-doubled": 2000, "paint-falcon-rgb-80": 2000, "paint-falcon-st-vga": 2000, "paint-ste-scroll": 700, "paint-overscan": 700, "paint-tt-256": 2000, "paint-falcon-256": 2000, "paint-falcon-truecolor": 2000, "paint-spectrum": 840, "paint-import": 800, "paint-editor": 900, "paint-raster": 700, "rewind-timeline": 700, "wakestate-state": 900, "wakestate-rewind-reset": 1300, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
           "record-video": 520, "game-setup": 650, "saved-game-setup": 520, "mounted-media-lock": 520,
           # Le rendu logiciel sous Xvfb peut présenter moins de trames que l’Atari en 4K.
           "interface-zoom": 1200}
@@ -571,7 +598,8 @@ def run(gui, name, commands, expected, forbidden):
             (gem / "T.PRG").write_bytes(video_prg(func, arg))
             (Path(tmp) / "neost").mkdir()
             (Path(tmp) / "neost" / "neost.cfg").write_text(
-                f"machine={model}\nrom={ROOT / 'roms' / 'etos512uk.img'}\ngemdos={gem}\nuiVersion=5\n")
+                f"machine={model}\nrom={ROOT / 'roms' / 'etos512uk.img'}\ngemdos={gem}\nuiVersion=5\n"
+                + VIDEO_CFG.get(name, ""))
             args.remove("--no-config")
             args[:2] = [str(Path(gui).resolve()), "--auto", "C:\\T.PRG"]
             cwd = Path(tmp)
@@ -629,7 +657,7 @@ def run(gui, name, commands, expected, forbidden):
             data = bytearray(disk.read_bytes())
             data[-1] ^= 0x01
             disk.write_bytes(bytes(data))
-        if name == "paint-import":
+        if name in ("paint-import", "paint-falcon-import"):
             disk = ROOT / "neostmegademo/pilot.png"  # réponse au sélecteur d’images
         if name == "paint-spectrum":
             # Un plan rempli et la couleur 1 rouge à chaque recharge de palette.
@@ -648,6 +676,7 @@ def run(gui, name, commands, expected, forbidden):
                          and spc[0].read_bytes().startswith(b"SP") and disks[0].stat().st_size == 737280
                          and disks[0].name in done.stderr.split("state paint-cancelled:")[-1])
         shots = list(Path(tmp).glob("neost-harness/screenshots/*.png"))
+        pictures = {p.name: p.read_bytes() for p in Path(tmp).glob("neost-harness/pictures/*")}
         videos = list(Path(tmp).glob("neost-harness/recordings/*.avi"))
         video = videos[0].read_bytes() if len(videos) == 1 else b""
         states = sorted(p.name for p in Path(tmp).glob("neost-harness/states/*"))
@@ -686,8 +715,10 @@ def run(gui, name, commands, expected, forbidden):
                 errors.append(f"import {tag} : historique ou pause incorrects")
     if name == "paint-editor":
         errors += paint_checks(log)
-    if name in VIDEO_PRG:
+    if name in VIDEO_PRG and any("state paint-native" in c for c in commands):
         errors += paint_native_checks(log, name)
+    if name in ("paint-tt-export", "paint-falcon-import"):
+        errors += paint_st_format_checks(log, name, pictures)
     if name == "debugger-keys":
         errors += debugger_checks(log)
     if name == "beam-inspector" and log.count("[beam] stop (reached)") != 4:
@@ -842,7 +873,7 @@ def paint_native_checks(log, name):
     st = paint_states(log).get("paint-native")
     if not st:
         return ["état paint-native absent"]
-    want = "16" if name.endswith("truecolor") else "8"
+    want = VIDEO_PLANES.get(name, "8")
     e = []
     if st["planes"] != want or st["machine"] != VIDEO_PRG[name][0]:
         e.append(f"image de {st['planes']} plans sur {st['machine']}")
@@ -850,6 +881,26 @@ def paint_native_checks(log, name):
         e.append(f"trait absent : undo={st['undo']} px={st['px']}")
     if st["shown"] != st["argb"] or st["preview"] != "1/0":
         e.append(f"écran à l'arrêt : {st['shown']} au lieu de {st['argb']} (aperçu {st['preview']})")
+    return e
+
+
+def paint_st_format_checks(log, name, pictures):
+    """TT et Falcon en résolution ST : le Degas exporté porte la palette montrée ; l'image importée
+    s'applique, s'annule et revient, palette comprise."""
+    e = []
+    if name == "paint-tt-export":
+        pi1 = [data for n, data in pictures.items() if n.endswith(".PI1")]
+        if len(pi1) != 1 or len(pi1[0]) != 32034 or pi1[0][:2] != b"\0\0":
+            return [f"Degas du TT absent ou mal formé : {sorted(pictures)}"]
+        words = struct.unpack(">16H", pi1[0][2:34])
+        if len(set(words)) < 4:
+            e.append(f"palette Degas du TT sans couleurs : {words}")
+        return e
+    states = paint_states(log)
+    for tag, undo, redo, paused in [("applied", 1, 0, 1), ("reverted", 0, 1, 1), ("restored", 1, 0, 1)]:
+        state = states.get("paint-" + tag, {})
+        if tuple(state.get(k) for k in ("undo", "redo", "paused", "machine")) != (str(undo), str(redo), str(paused), "falcon"):
+            e.append(f"import Falcon {tag} : {state}")
     return e
 
 

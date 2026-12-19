@@ -220,7 +220,7 @@ void exportRam(App& app, const Surface& s, bool neo) {
     auto& m = *app.machine;
     Indexed indexed;
     indexed.planes = s.planes;
-    indexed.palette = m.shifter.palette;
+    for (unsigned i=0;i<16;++i) indexed.palette[i] = m.bus.stPaletteWord(i);
     BusMemory mem(m.bus,&m.cpu);
     Stroke none;
     Canvas canvas(mem,s,none);
@@ -385,11 +385,34 @@ std::string pollPaintFile(App& app) {
     }
     return std::exchange(files.boot,{});
 }
-// Palette du Shifter ($FF8240) : les formats Degas et NEOchrome la décrivent. Sur TT et
-// Falcon, la palette est ailleurs ; l'éditeur y dessine mais n'importe ni n'exporte.
-static bool stPalette(const App& app) {
-    const MachineType t=app.machine->machineType();
-    return t!=MachineType::Tt && t!=MachineType::Falcon;
+// Formats Degas et NEOchrome : une image des résolutions ST et les 16 couleurs de la palette
+// ST ($FF8240, Bus::stPaletteWord). ST et STE : toujours. TT : modes ST basse, moyenne et
+// haute ($FF8262 bits 10-8 = 0, 1, 2), où la palette ST est la banque TT choisie par $FF8263
+// ([B] TT030 Hardware Reference Manual § III.8.1 et § V). Falcon : modes compatibles ST (dernière
+// écriture en $FF8260), où le VIDEL lit ses registres ST de 12 bits ([D] Hatari, [C] EmuTOS
+// use_ste_palette : docs/FALCON_BRINGUP.md § VIDEL). Ailleurs (TT moyenne, basse 256 couleurs,
+// haute 1280 × 960 ; modes Falcon), ni la géométrie ni la palette n'entrent dans ces formats.
+// Rend la raison du refus, ou nullptr.
+static const char* stFormatRefusal(App& app) {
+    Machine& m=*app.machine;
+    if (m.machineType()==MachineType::Tt) {
+        const unsigned res=(m.bus.ttVideoMode()>>8)&7u;
+        return res<=2 ? nullptr
+                      : "Degas and NEOchrome pictures are ST low, medium or high resolution pictures. "
+                        "Switch the TT to an ST resolution to import or export them.";
+    }
+    if (m.machineType()==MachineType::Falcon)
+        return m.bus.videl().stCompatible() ? nullptr
+                      : "Degas and NEOchrome pictures are ST low, medium or high resolution pictures. "
+                        "Switch the Falcon to an ST-compatible mode to import or export them.";
+    return nullptr;
+}
+static bool stPalette(App& app) { return stFormatRefusal(app)==nullptr; }
+// Palette ST de 4096 couleurs (format STE) : STE et Mega STE ; TT, dont la conversion vers la
+// banque TT garde les 12 bits ([B] TT030 HRM § V, Bus::wrShifter) ; Falcon, registres ST de
+// 12 bits ([D] Hatari Videl_ColorReg_WriteWord @ a03cd7c3, cf. Videl::write8).
+static bool palette4096(const Machine& m) {
+    return enhanced(m) || m.machineType()==MachineType::Tt || m.machineType()==MachineType::Falcon;
 }
 bool drawPaintFiles(App& app,const Surface& target,bool drawing,Indexed& result) {
     auto& f=files;
@@ -399,7 +422,7 @@ bool drawPaintFiles(App& app,const Surface& target,bool drawing,Indexed& result)
     ImGui::SameLine();
     ImGui::BeginDisabled(!validTarget(target) || !stPalette(app));
     if (ImGui::Button("Export...")) ImGui::OpenPopup("Export picture");
-    if (!stPalette(app)) theme::tooltip("Degas and NEOchrome pictures use the ST palette: ST and STE only");
+    if (const char* why=stFormatRefusal(app)) theme::tooltip(why);
     if (ImGui::BeginPopup("Export picture")) {
         if (ImGui::MenuItem("Degas")) exportRam(app,target,false);
         if (ImGui::MenuItem("NEOchrome",nullptr,false,target.planes==4)) exportRam(app,target,true);
@@ -436,10 +459,10 @@ bool drawPaintFiles(App& app,const Surface& target,bool drawing,Indexed& result)
             if (f.opt.spectrum) spectrumActions(app);
             else {
                 const bool fits=validTarget(target) && stPalette(app) && target.planes==f.opt.planes &&
-                    (!f.opt.ste || enhanced(*app.machine) || f.opt.planes==1);
+                    (!f.opt.ste || palette4096(*app.machine) || f.opt.planes==1);
                 ImGui::TextWrapped("Target $%06X, %d planes. Applying pauses the Atari and replaces pixels and palette.",
                                    unsigned(target.base),target.planes);
-                if (!stPalette(app)) ImGui::TextWrapped("Applying uses the ST palette: ST and STE only.");
+                if (const char* why=stFormatRefusal(app)) ImGui::TextWrapped("%s",why);
                 else if (!fits) ImGui::TextWrapped("Match the current screen resolution and machine to apply.");
                 ImGui::BeginDisabled(!fits);
                 if (ImGui::Button("Apply to RAM")) {

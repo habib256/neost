@@ -302,10 +302,11 @@ void undoRedo(Machine& m, const Surface& s, bool redo, bool paused) {
     if (!r.done) return;
     if (r.palette) {
         const auto& change = *r.palette;
+        // Palette ST ($FF8240) : registres du Shifter, banque TT ou registres ST du VIDEL.
         for (size_t i=0;i<change.before.size();++i) {
-            auto& current=m.shifter.palette[i];
+            const uint16_t current=m.bus.stPaletteWord(unsigned(i));
             if (current==(redo ? change.before[i] : change.after[i]))
-                current=redo ? change.after[i] : change.before[i];
+                m.bus.setStPaletteWord(unsigned(i),redo ? change.after[i] : change.before[i]);
         }
         P.previewDirty=true;
     }
@@ -1008,12 +1009,13 @@ static void applyPicture(App& app, Machine& m, const Surface& s, const Indexed& 
         for (int i=0;i<row;i+=2*s.planes) mem.remember(s.base+uint32_t(y*s.strideBytes+i));
         for (int x=0;x<width;++x) canvas.setPixel(x,y,picture.pixels[size_t(y*width+x)]);
     }
-    auto& pal=m.shifter.palette;
-    PaletteEdit change{pal,pal};
+    PaletteEdit change{};
+    for (unsigned i=0;i<16;++i) change.before[i]=change.after[i]=m.bus.stPaletteWord(i);
     std::copy_n(picture.palette.begin(),1<<s.planes,change.after.begin());
     if (change.before!=change.after) {
         stroke.palette=change;
-        pal=change.after;
+        for (unsigned i=0;i<16;++i) m.bus.setStPaletteWord(i,change.after[i]);
+        P.previewDirty=true;
     }
     P.history.push(std::move(stroke));
     say("Picture and palette applied. Atari paused.");
@@ -1148,12 +1150,14 @@ const uint32_t* paintScreenPreview(App& A, Machine& machine, int& width, int& he
         const uint32_t mask = machine.bus.addressMask();
         uint32_t now[256];
         shownPalette(machine, now);
+        // TT en mode « smear » : l'index 0 répète la couleur précédente de la ligne, tenue depuis
+        // la couleur 0 au début de chaque ligne ([B] Manuel TT030 § V ; [F] remise à zéro au
+        // retour horizontal, même règle que Shifter::renderTtLine). Une ligne se compare et se
+        // repeint donc d'un seul tenant, depuis son premier pixel.
+        const bool hold = ttHold(machine);
         if (planes == 0 || lay.strideBytes <= 0) {
             P.skipped = 1;
             P.previewWhy = "no picture";
-        } else if (ttHold(machine)) {
-            P.skipped = 1;                     // couleur tenue : une ligne dépend de ses pixels précédents
-            P.previewWhy = "TT smear mode";
         } else {
             const int groupBytes = 2 * planes;  // 16 pixels ; 32 octets en vrai-couleur
             std::vector<uint8_t> oldBytes, newBytes;
@@ -1200,6 +1204,28 @@ const uint32_t* paintScreenPreview(App& A, Machine& machine, int& width, int& he
                 auto after = [&](int x, unsigned v) {
                     return perColumn ? newArgb[std::size_t(x)][v & 15u] : colorOf(planes, now, v);
                 };
+                if (hold) {
+                    // Couleur tenue : la ligne entière, à sa place nominale (le TT n'a ni bordure
+                    // ouverte ni défilement fin), ancienne image d'abord.
+                    const uint32_t* src = raw + std::size_t(L.row) * std::size_t(W);
+                    const int from = std::max({L.winL, L.x0, 0}), to = std::min({L.winR, L.x0 + n, W});
+                    uint32_t heldOld = P.originalArgb[0], heldNew = now[0];
+                    bool same = from < to && from == L.x0;
+                    for (int x = L.x0; x < to && same; ++x) {
+                        const unsigned v = neost::bitmapPixelIndex(oldBytes.data(), planes, x - L.x0);
+                        if (v) heldOld = P.originalArgb[v & 255u];
+                        same = x < from || src[x] == heldOld;
+                    }
+                    if (!same) { ++P.skipped; continue; }
+                    uint32_t* dst = P.previewPixels.data() + std::size_t(L.row) * std::size_t(W);
+                    for (int x = L.x0; x < to; ++x) {
+                        const unsigned v = neost::bitmapPixelIndex(newBytes.data(), planes, x - L.x0);
+                        if (v) heldNew = now[v & 255u];
+                        if (x >= from) dst[x] = heldNew;
+                    }
+                    ++P.patched;
+                    continue;
+                }
                 // La trame doit montrer l'ancien contenu de la ligne, pixel pour pixel, avec la
                 // palette de chaque colonne : sinon elle vient d'ailleurs (autre tampon, pixels
                 // doublés, rendu moyenné) et la ligne attend la reprise.

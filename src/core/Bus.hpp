@@ -191,6 +191,13 @@ public:
         const std::size_t off = std::size_t(index) * 2;
         return uint16_t((ttPalette_[off] << 8) | ttPalette_[off + 1]);
     }
+    // Palette ST $FF8240 + 2i (16 mots, format STE Rrrr) telle qu'un programme ST la lit et
+    // l'écrit, sans délai d'accès ni effet sur l'ordonnancement : outils du bureau (éditeur
+    // de dessin, formats Degas et NEOchrome). ST et STE : registres du Shifter. TT : la banque
+    // de palette TT choisie par $FF8263, convertie ([B] TT030 Hardware Reference Manual § V,
+    // même conversion que wrShifter). Falcon : registres ST du VIDEL ($FF8240, 12 bits).
+    uint16_t stPaletteWord(unsigned index) const;
+    void setStPaletteWord(unsigned index, uint16_t st);
 
     // Save-state : pour l'instant la RAM (le gros bloc). ROM/cartouche NON sérialisées
     // (rechargées depuis leurs fichiers). L'état MMIO complet du Bus viendra ensuite.
