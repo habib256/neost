@@ -1,60 +1,60 @@
 # Community 244
 
-> 48 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **make_hd_image.py** (26 connections) — `tools/make_hd_image.py`
-- **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
-- **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
-- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
-- **root_sector()** (12 connections) — `tools/make_hd_image.py`
-- **main()** (10 connections) — `tools/run_falcon_ide.py`
-- **generate()** (9 connections) — `tools/make_hd_image.py`
-- **fat16_volume()** (9 connections) — `tools/run_falcon_ide.py`
-- **main()** (9 connections) — `tools/run_falcon_scsi.py`
-- **part_type()** (8 connections) — `tools/make_hd_image.py`
-- **write_image()** (8 connections) — `tools/make_hd_image.py`
-- **ide_disk()** (8 connections) — `tools/run_falcon_ide.py`
-- **run()** (7 connections) — `tools/make_hd_image.py`
-- **scsi_disk()** (7 connections) — `tools/run_falcon_scsi.py`
-- **find_donor()** (6 connections) — `tools/make_hd_image.py`
-- **probe_donor()** (6 connections) — `tools/make_hd_image.py`
-- **run_batched()** (6 connections) — `tools/make_hd_image.py`
-- **main()** (6 connections) — `tools/run_tt_scsi.py`
-- **native_boot()** (6 connections) — `tools/run_tt_scsi.py`
-- **read_fat16_file()** (5 connections) — `tools/make_hd_image.py`
-- **probed()** (5 connections) — `tools/run_falcon_ide.py`
-- **first_partition_offset()** (4 connections) — `tools/make_hd_image.py`
-- **main()** (4 connections) — `tools/make_hd_image.py`
-- **word_sum()** (4 connections) — `tools/make_hd_image.py`
-- **swap_pairs()** (4 connections) — `tools/run_falcon_ide.py`
-- *... and 23 more nodes in this community*
+- **testBareBus()** (24 connections) — `tests/heatmap_logic.cpp`
+- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
+- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
+- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
+- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
+- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
+- **.setHeatSink()** (8 connections) — `src/core/Bus.hpp`
+- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
+- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
+- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
+- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
+- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
+- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
+- **check()** (4 connections) — `tests/heatmap_logic.cpp`
+- **program()** (3 connections) — `tests/heatmap_logic.cpp`
+- **vector** (3 connections)
+- **R** (3 connections) — `tests/heatmap_logic.cpp`
+- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
+- **size_t** (2 connections)
+- **unique_ptr** (2 connections)
+- **HeatMap** (2 connections)
+- **Kind** (2 connections)
+- **Machine** (2 connections)
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (31 shared connections)
-- [Community 204](Community_204.md) (12 shared connections)
-- [Community 696](Community_696.md) (11 shared connections)
-- [Community 672](Community_672.md) (8 shared connections)
-- [Community 23](Community_23.md) (7 shared connections)
-- [Community 52](Community_52.md) (4 shared connections)
-- [Community 318](Community_318.md) (3 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 121](Community_121.md) (10 shared connections)
+- [Community 18](Community_18.md) (7 shared connections)
+- [Community 20](Community_20.md) (7 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 592](Community_592.md) (3 shared connections)
+- [Community 468](Community_468.md) (2 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 383](Community_383.md) (1 shared connections)
+- [Community 745](Community_745.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_hd_image.py`
-- `tools/run_falcon_ide.py`
-- `tools/run_falcon_scsi.py`
-- `tools/run_tt_scsi.py`
+- `src/core/Bus.hpp`
+- `tests/heatmap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 170 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 70 (65%)
+- INFERRED: 38 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

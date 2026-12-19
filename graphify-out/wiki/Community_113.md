@@ -1,67 +1,72 @@
 # Community 113
 
-> 45 nodes
+> 102 nodes
 
 ## Key Concepts
 
-- **main()** (102 connections) — `src/headless/main_headless.cpp`
-- **Tracer** (23 connections) — `src/core/Tracer.hpp`
-- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
-- **Tracer.cpp** (9 connections) — `src/core/Tracer.cpp`
-- **parseFalconCpu()** (8 connections) — `src/core/MachineType.hpp`
-- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
-- **falconCpuName()** (7 connections) — `src/core/MachineType.hpp`
-- **falconCpuIs040()** (6 connections) — `src/core/MachineType.hpp`
-- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **.falcon040()** (5 connections) — `src/core/Bus.hpp`
-- **.falconCpuConfig_()** (5 connections) — `src/core/Machine.hpp`
-- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
-- **.close()** (4 connections) — `src/core/Tracer.hpp`
-- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
-- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
-- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
-- **Cpu68k** (3 connections) — `src/core/Tracer.hpp`
-- **.mfpPhaseForSeed()** (3 connections) — `src/core/Machine.hpp`
-- **Cpu68k::falconCpu()** (3 connections) — `src/core/Cpu68k.cpp`
-- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
-- **argFrame()** (3 connections) — `src/headless/main_headless.cpp`
-- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
-- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
-- *... and 20 more nodes in this community*
+- **run_stcpu_shifter.py** (28 connections) — `tools/run_stcpu_shifter.py`
+- **P** (26 connections) — `tools/make_stcpu_rom.py`
+- **run_stcpu_lines.py** (22 connections) — `tools/run_stcpu_lines.py`
+- **run_stcpu_raster.py** (21 connections) — `tools/run_stcpu_raster.py`
+- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
+- **run_stcpu_counter.py** (18 connections) — `tools/run_stcpu_counter.py`
+- **make_stcpu_rom.py** (17 connections) — `tools/make_stcpu_rom.py`
+- **movebi()** (16 connections) — `tools/make_stcpu_rom.py`
+- **audit_vbl_witness.py** (16 connections) — `tools/audit_vbl_witness.py`
+- **make_stcpu_raster.py** (14 connections) — `tools/make_stcpu_raster.py`
+- **run_stcpu_bench.py** (14 connections) — `tools/run_stcpu_bench.py`
+- **run_stcpu_counter_write.py** (14 connections) — `tools/run_stcpu_counter_write.py`
+- **run_vbl_entry_probe.py** (14 connections) — `tools/run_vbl_entry_probe.py`
+- **main()** (11 connections) — `tools/audit_vbl_witness.py`
+- **build_stcpu_bench.py** (11 connections) — `tools/build_stcpu_bench.py`
+- **capture()** (10 connections) — `tools/run_stcpu_shifter.py`
+- **main()** (9 connections) — `tools/run_stcpu_bench.py`
+- **main()** (9 connections) — `tools/run_stcpu_raster.py`
+- **test_stcpu_driver.py** (9 connections) — `tools/test_stcpu_driver.py`
+- **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
+- **build()** (8 connections) — `tools/make_stcpu_raster.py`
+- **verdict()** (8 connections) — `tools/run_stcpu_lines.py`
+- **read_ppm()** (8 connections) — `tools/run_stcpu_raster.py`
+- **build()** (7 connections) — `tools/build_stcpu_bench.py`
+- **one()** (7 connections) — `tools/run_stcpu_raster.py`
+- *... and 77 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (17 shared connections)
-- [Community 10](Community_10.md) (12 shared connections)
-- [Community 575](Community_575.md) (11 shared connections)
-- [Community 820](Community_820.md) (7 shared connections)
-- [Community 47](Community_47.md) (7 shared connections)
-- [Community 163](Community_163.md) (7 shared connections)
-- [Community 27](Community_27.md) (6 shared connections)
-- [Community 541](Community_541.md) (6 shared connections)
-- [Community 220](Community_220.md) (5 shared connections)
-- [Community 100](Community_100.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 632](Community_632.md) (4 shared connections)
+- [Community 3](Community_3.md) (51 shared connections)
+- [Community 23](Community_23.md) (34 shared connections)
+- [Community 696](Community_696.md) (18 shared connections)
+- [Community 49](Community_49.md) (17 shared connections)
+- [Community 195](Community_195.md) (9 shared connections)
+- [Community 557](Community_557.md) (4 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiInHost.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.cpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
-- `src/gui/App.cpp`
-- `src/headless/main_headless.cpp`
+- `tools/audit_vbl_witness.py`
+- `tools/build_stcpu_bench.py`
+- `tools/make_rtl_screen.py`
+- `tools/make_stcpu_raster.py`
+- `tools/make_stcpu_rom.py`
+- `tools/make_stcpu_snd.py`
+- `tools/run_gstmcu_bench.py`
+- `tools/run_stcpu_bench.py`
+- `tools/run_stcpu_counter.py`
+- `tools/run_stcpu_counter_write.py`
+- `tools/run_stcpu_lines.py`
+- `tools/run_stcpu_raster.py`
+- `tools/run_stcpu_shifter.py`
+- `tools/run_vbl_entry_probe.py`
+- `tools/test_stcpu_driver.py`
 
 ## Audit Trail
 
-- EXTRACTED: 111 (54%)
-- INFERRED: 95 (46%)
+- EXTRACTED: 347 (97%)
+- INFERRED: 10 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

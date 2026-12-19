@@ -1,6 +1,6 @@
 # Community 40
 
-> 73 nodes
+> 71 nodes
 
 ## Key Concepts
 
@@ -24,27 +24,27 @@
 - **build()** (7 connections) — `tools/make_usatan_hd.py`
 - **build_prg()** (7 connections) — `tools/make_usatan_test.py`
 - **.l32()** (6 connections) — `tools/make_usatan_test.py`
-- **error()** (6 connections) — `tools/neost_mcp.py`
 - **Session** (5 connections) — `tools/check_server_media.py`
 - **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
 - **prg()** (5 connections) — `tools/make_mfp_iack_probe.py`
 - **build_prg()** (5 connections) — `tools/make_net_test.py`
-- *... and 48 more nodes in this community*
+- **write_fs()** (5 connections) — `tools/make_usatan_test.py`
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
 - [Community 696](Community_696.md) (20 shared connections)
-- [Community 3](Community_3.md) (19 shared connections)
-- [Community 23](Community_23.md) (12 shared connections)
-- [Community 87](Community_87.md) (5 shared connections)
-- [Community 672](Community_672.md) (4 shared connections)
-- [Community 327](Community_327.md) (4 shared connections)
+- [Community 23](Community_23.md) (17 shared connections)
+- [Community 3](Community_3.md) (11 shared connections)
+- [Community 557](Community_557.md) (6 shared connections)
+- [Community 195](Community_195.md) (5 shared connections)
+- [Community 87](Community_87.md) (4 shared connections)
 - [Community 30](Community_30.md) (3 shared connections)
-- [Community 557](Community_557.md) (3 shared connections)
 - [Community 204](Community_204.md) (3 shared connections)
 - [Community 252](Community_252.md) (3 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,14 +56,12 @@
 - `tools/make_reloc_probe.py`
 - `tools/make_usatan_hd.py`
 - `tools/make_usatan_test.py`
-- `tools/neost_mcp.py`
-- `tools/run_nat_sting.py`
 - `tools/run_netusbee_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 217 (93%)
-- INFERRED: 17 (7%)
+- EXTRACTED: 216 (95%)
+- INFERRED: 12 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

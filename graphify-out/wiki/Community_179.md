@@ -4,60 +4,57 @@
 
 ## Key Concepts
 
-- **Crossbar.cpp** (60 connections) — `src/core/Crossbar.cpp`
-- **.slotDmaPlay()** (16 connections) — `src/core/Crossbar.hpp`
-- **.dspRecvStart()** (14 connections) — `src/core/Crossbar.hpp`
-- **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
-- **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
-- **.event()** (12 connections) — `src/core/FalconTrace.hpp`
-- **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
-- **.slotDspXmit()** (10 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::reconfigure()** (10 connections) — `src/core/Crossbar.cpp`
-- **.dspXmitLoad()** (9 connections) — `src/core/Crossbar.hpp`
-- **.sourceWords()** (9 connections) — `src/core/Crossbar.hpp`
-- **.toDspRecv()** (9 connections) — `src/core/Crossbar.hpp`
-- **.rate()** (8 connections) — `src/core/Crossbar.hpp`
-- **.sourceClock()** (8 connections) — `src/core/Crossbar.hpp`
-- **.playRefill()** (7 connections) — `src/core/Crossbar.hpp`
-- **.recordWord()** (7 connections) — `src/core/Crossbar.hpp`
-- **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
-- **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.slotAdc()** (6 connections) — `src/core/Crossbar.hpp`
-- **.toDac()** (6 connections) — `src/core/Crossbar.hpp`
-- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
-- **.dspRecvConnected()** (6 connections) — `src/core/Crossbar.hpp`
-- **Source** (6 connections)
-- **dspSync_** (6 connections) — `src/core/Crossbar.hpp`
-- **.divisorFor()** (5 connections) — `src/core/Crossbar.hpp`
+- **Dsp56001** (53 connections) — `src/io/Dsp56001.hpp`
+- **dspTab()** (19 connections) — `src/gui/ChipWindows.cpp`
+- **drawChipsWindow()** (9 connections) — `src/gui/ChipWindows.cpp`
+- **nvramTab()** (6 connections) — `src/gui/ChipWindows.cpp`
+- **reportText()** (6 connections) — `src/gui/ChipWindows.cpp`
+- **Run** (5 connections) — `src/io/Dsp56001.hpp`
+- **.disassemble()** (5 connections) — `src/io/Dsp56001.hpp`
+- **.ssiRxWordStart()** (5 connections) — `src/io/Dsp56001.hpp`
+- **Space** (4 connections) — `src/io/Dsp56001.hpp`
+- **.ssiMatrixDrives()** (4 connections) — `src/io/Dsp56001.hpp`
+- **.ssiNetworkSlots()** (4 connections) — `src/io/Dsp56001.hpp`
+- **hexField()** (4 connections) — `src/gui/ChipWindows.cpp`
+- **Machine** (4 connections)
+- **.breakHitPc()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.breakpoints()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.hasBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.setBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.setHreqListener()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.warnings()** (3 connections) — `src/io/Dsp56001.hpp`
+- **viewLabel()** (3 connections) — `src/gui/ChipWindows.cpp`
+- **.clearBreakpoints()** (2 connections) — `src/io/Dsp56001.hpp`
+- **.interruptVector()** (2 connections) — `src/io/Dsp56001.hpp`
+- **.reset()** (2 connections) — `src/io/Dsp56001.hpp`
+- **.ssiPlayRequestHeld()** (2 connections) — `src/io/Dsp56001.hpp`
+- **string** (2 connections)
 - *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (47 shared connections)
-- [Community 461](Community_461.md) (18 shared connections)
-- [Community 163](Community_163.md) (9 shared connections)
-- [Community 197](Community_197.md) (8 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 475](Community_475.md) (6 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 138](Community_138.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 771](Community_771.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 590](Community_590.md) (2 shared connections)
+- [Community 163](Community_163.md) (28 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
+- [Community 241](Community_241.md) (5 shared connections)
+- [Community 133](Community_133.md) (5 shared connections)
+- [Community 77](Community_77.md) (5 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 197](Community_197.md) (3 shared connections)
+- [Community 719](Community_719.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 665](Community_665.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
-- `src/core/FalconTrace.hpp`
+- `src/gui/ChipWindows.cpp`
 - `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 123 (57%)
-- INFERRED: 93 (43%)
+- EXTRACTED: 88 (73%)
+- INFERRED: 33 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

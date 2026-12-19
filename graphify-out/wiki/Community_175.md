@@ -1,6 +1,6 @@
 # Community 175
 
-> 66 nodes
+> 67 nodes
 
 ## Key Concepts
 
@@ -28,8 +28,8 @@
 - **staticAddresses()** (4 connections) — `src/core/M68kOperand.cpp`
 - **trim()** (4 connections) — `src/core/M68kOperand.cpp`
 - **ReadLong** (3 connections) — `src/core/M68kOperand.hpp`
-- **accessesOperand()** (2 connections) — `src/core/M68kOperand.cpp`
-- *... and 41 more nodes in this community*
+- **.view()** (2 connections) — `tests/operand_flow_logic.cpp`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
@@ -42,10 +42,11 @@
 
 - `src/core/M68kOperand.cpp`
 - `src/core/M68kOperand.hpp`
+- `tests/operand_flow_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 128 (100%)
+- EXTRACTED: 129 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

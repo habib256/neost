@@ -1,26 +1,25 @@
 # Community 871
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_fastforwarding_override** (5 connections) — `src/libretro/libretro.h`
-- **fastforward** (1 connections) — `src/libretro/libretro.h`
-- **inhibit_toggle** (1 connections) — `src/libretro/libretro.h`
-- **notification** (1 connections) — `src/libretro/libretro.h`
-- **ratio** (1 connections) — `src/libretro/libretro.h`
+- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **count** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_absent_track_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/stx_absent_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

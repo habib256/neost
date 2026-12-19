@@ -1,11 +1,10 @@
 # Community 102
 
-> 36 nodes
+> 41 nodes
 
 ## Key Concepts
 
 - **.reset()** (70 connections) — `src/core/Machine.hpp`
-- **.hardReset()** (60 connections) — `src/core/Machine.hpp`
 - **bus030_logic.cpp** (21 connections) — `tests/bus030_logic.cpp`
 - **stepTimes()** (19 connections) — `tests/bus030_logic.cpp`
 - **testBus030Cycles()** (18 connections) — `tests/bus030_logic.cpp`
@@ -13,6 +12,7 @@
 - **expect()** (15 connections) — `tests/bus030_logic.cpp`
 - **testFalconDspStreamResume()** (12 connections) — `tests/bus030_logic.cpp`
 - **testFalconMoveCache()** (11 connections) — `tests/bus030_logic.cpp`
+- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
 - **testTtSubroutineStack()** (10 connections) — `tests/bus030_logic.cpp`
 - **Mega ST / Mega STE — RTC, SCU, cache, SCC** (10 connections) — `docs/IMPLEMENTED.md`
 - **testFalconDspWordRead()** (9 connections) — `tests/bus030_logic.cpp`
@@ -26,25 +26,25 @@
 - **testTtCompareDisplacement()** (8 connections) — `tests/bus030_logic.cpp`
 - **testTtMovepStRam()** (8 connections) — `tests/bus030_logic.cpp`
 - **testFalconDspWordWrite()** (7 connections) — `tests/bus030_logic.cpp`
-- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.powerOnDsp()** (4 connections) — `src/core/Machine.hpp`
-- *... and 11 more nodes in this community*
+- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
+- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (30 shared connections)
-- [Community 592](Community_592.md) (15 shared connections)
-- [Community 27](Community_27.md) (11 shared connections)
-- [Community 419](Community_419.md) (9 shared connections)
-- [Community 14](Community_14.md) (7 shared connections)
-- [Community 26](Community_26.md) (7 shared connections)
-- [Community 575](Community_575.md) (6 shared connections)
-- [Community 85](Community_85.md) (5 shared connections)
-- [Community 163](Community_163.md) (5 shared connections)
-- [Community 133](Community_133.md) (4 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 100](Community_100.md) (4 shared connections)
+- [Community 10](Community_10.md) (18 shared connections)
+- [Community 592](Community_592.md) (16 shared connections)
+- [Community 14](Community_14.md) (8 shared connections)
+- [Community 27](Community_27.md) (8 shared connections)
+- [Community 203](Community_203.md) (7 shared connections)
+- [Community 419](Community_419.md) (6 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 268](Community_268.md) (5 shared connections)
+- [Community 575](Community_575.md) (5 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 225](Community_225.md) (3 shared connections)
 
 ## Source Files
 
@@ -52,6 +52,9 @@
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/IMPLEMENTED.md`
 - `extern/moira/NEOST_VENDOR.md`
+- `src/core/Blitter.cpp`
+- `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
 - `src/core/Machine.hpp`
 - `src/io/Scc.hpp`
 - `src/io/Scu.hpp`
@@ -59,8 +62,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 107 (38%)
-- INFERRED: 177 (62%)
+- EXTRACTED: 114 (47%)
+- INFERRED: 131 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

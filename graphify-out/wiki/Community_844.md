@@ -1,27 +1,25 @@
 # Community 844
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Touched** (6 connections) — `src/gui/PaintEditor.cpp`
-- **orig** (1 connections) — `src/gui/PaintEditor.cpp`
-- **planes** (1 connections) — `src/gui/PaintEditor.cpp`
-- **x** (1 connections) — `src/gui/PaintEditor.cpp`
-- **y** (1 connections) — `src/gui/PaintEditor.cpp`
+- **Checks** (4 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **.equal()** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **count** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
 
 ## Relationships
 
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/PaintEditor.cpp`
+- `tests/acsi_large_bounds_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

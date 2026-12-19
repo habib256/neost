@@ -1,38 +1,40 @@
 # Community 779
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
-- **2026-12-05 — Frontends du TT et du Falcon essayés pour de vrai** (2 connections) — `CHANGELOG.md`
-- **2026-12-05 — Obnoxious tranchée, remise fiea du 68030, Audio In au banc, TT-RAM partout** (2 connections) — `CHANGELOG.md`
-- **ROM et trace** (2 connections) — `docs/TT_BRINGUP.md`
+- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
+- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (6 connections) — `CHANGELOG.md`
+- **.destinations()** (4 connections) — `src/audio/MidiOutHost.hpp`
+- **shortMessageLength()** (4 connections) — `src/audio/MidiMessageParser.hpp`
+- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
+- **dataBytesFor()** (3 connections) — `src/audio/MidiMessageParser.hpp`
 
 ## Relationships
 
-- [Community 364](Community_364.md) (2 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 97](Community_97.md) (1 shared connections)
-- [Community 803](Community_803.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 286](Community_286.md) (1 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 220](Community_220.md) (3 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/TT_BRINGUP.md`
-- `src/core/MachineType.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (29%)
-- INFERRED: 12 (71%)
+- EXTRACTED: 10 (43%)
+- INFERRED: 13 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

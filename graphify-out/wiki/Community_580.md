@@ -1,37 +1,41 @@
 # Community 580
 
-> 11 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
-- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
-- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
-- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
-- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
-- **string** (3 connections)
-- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
-- **map** (1 connections)
-- **time_point** (1 connections)
-- **asked** (1 connections) — `src/net/NatBackend.cpp`
-- **on** (1 connections) — `src/net/NatBackend.cpp`
+- **FloppyCatalog** (16 connections) — `src/io/FloppyCatalog.hpp`
+- **FloppyEntry** (7 connections) — `src/io/FloppyCatalog.hpp`
+- **string** (2 connections)
+- **2026-11-25 — Libretro : campagne de compatibilité, autorun et machine automatique revus** (2 connections) — `CHANGELOG.md`
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **autoFolder** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **bootable** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **folders** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **foldersTruncated** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **root** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **attr** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **name** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **size** (1 connections) — `src/io/FloppyCatalog.hpp`
 
 ## Relationships
 
-- [Community 69](Community_69.md) (4 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
+- [Community 621](Community_621.md) (4 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
+- [Community 246](Community_246.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
+- `CHANGELOG.md`
+- `src/io/FloppyCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 22 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

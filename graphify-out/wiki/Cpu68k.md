@@ -63,9 +63,9 @@
 - .read8Slow() `INFERRED`
 - drawHeatMapWindow() `INFERRED`
 - drawMenuBar() `INFERRED`
+- logState() `INFERRED`
 - Machine::onHbl() `INFERRED`
 - .stepInstruction() `INFERRED`
-- logState() `INFERRED`
 - Machine::wireCrossbar() `INFERRED`
 - *…and 140 more `references` connection(s) not listed (lowest-degree first to go)*
 

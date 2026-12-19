@@ -1,28 +1,35 @@
 # Community 691
 
-> 6 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Discipline de release — NeoST** (6 connections) — `docs/RELEASE.md`
-- **Ce que la machine vérifie déjà** (1 connections) — `docs/RELEASE.md`
-- **Ce qui BLOQUE encore une release publique** (1 connections) — `docs/RELEASE.md`
-- **Dossiers des versions passées** (1 connections) — `docs/RELEASE.md`
-- **La procédure** (1 connections) — `docs/RELEASE.md`
-- **Pourquoi ce fichier** (1 connections) — `docs/RELEASE.md`
+- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
+- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
+- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
+- **vector** (2 connections)
+- **Bus** (1 connections)
+- **DmaSound** (1 connections)
+- **Scheduler** (1 connections)
+- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 419](Community_419.md) (3 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/RELEASE.md`
+- `tests/dmasound_mono_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

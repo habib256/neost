@@ -1,50 +1,57 @@
 # Community 470
 
-> 18 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Ne2000.cpp** (35 connections) — `src/io/Ne2000.cpp`
-- **.readReg()** (7 connections) — `src/io/Ne2000.hpp`
-- **.writeReg()** (7 connections) — `src/io/Ne2000.hpp`
-- **.page3Write()** (4 connections) — `src/io/Ne2000.hpp`
-- **.cartRead()** (3 connections) — `src/io/Ne2000.hpp`
-- **.loadConfig()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page0Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page0Write()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page1Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page1Write()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page3Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::powerUpConfig()** (3 connections) — `src/io/Ne2000.cpp`
-- **.remoteDmaReadByte()** (2 connections) — `src/io/Ne2000.hpp`
-- **.transmit()** (2 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::advanceRemoteDma()** (2 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::loadConfig()** (2 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::loadProm()** (2 connections) — `src/io/Ne2000.cpp`
+- **.device()** (27 connections) — `src/core/NfHostFs.cpp`
+- **.xfs()** (24 connections) — `src/core/NfHostFs.cpp`
+- **.list()** (21 connections) — `src/core/NfHostFs.cpp`
+- **.ctrl()** (18 connections) — `src/core/NfHostFs.cpp`
+- **NfArgs** (16 connections)
+- **.statPath()** (13 connections) — `src/core/NfHostFs.cpp`
+- **.timestamps()** (11 connections) — `src/core/NfHostFs.cpp`
+- **.writeCookie()** (11 connections) — `src/core/NfHostFs.cpp`
+- **hostError()** (11 connections) — `src/core/NfHostFs.cpp`
+- **writeMem()** (11 connections) — `src/core/NfHostFs.cpp`
+- **.call()** (10 connections) — `src/core/NfHostFs.hpp`
+- **.writeStat()** (10 connections) — `src/core/NfHostFs.cpp`
+- **readMem()** (10 connections) — `src/core/NfHostFs.cpp`
+- **.childPath()** (9 connections) — `src/core/NfHostFs.cpp`
+- **.findChild()** (9 connections) — `src/core/NfHostFs.cpp`
+- **.init()** (9 connections) — `src/core/NfHostFs.cpp`
+- **readName()** (9 connections) — `src/core/NfHostFs.cpp`
+- **writeName()** (8 connections) — `src/core/NfHostFs.cpp`
+- **get()** (7 connections) — `src/core/NfHostFs.cpp`
+- **put()** (7 connections) — `src/core/NfHostFs.cpp`
+- **writeLong()** (7 connections) — `src/core/NfHostFs.cpp`
+- **component()** (6 connections) — `src/core/NfHostFs.cpp`
+- **cookie** (5 connections) — `src/core/NfHostFs.cpp`
+- **.releaseCookie()** (4 connections) — `src/core/NfHostFs.cpp`
+- **clamp32()** (4 connections) — `src/core/NfHostFs.cpp`
 
 ## Relationships
 
-- [Community 89](Community_89.md) (17 shared connections)
-- [Community 579](Community_579.md) (9 shared connections)
-- [Community 319](Community_319.md) (4 shared connections)
-- [Community 660](Community_660.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 771](Community_771.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 497](Community_497.md) (50 shared connections)
+- [Community 363](Community_363.md) (18 shared connections)
+- [Community 62](Community_62.md) (10 shared connections)
+- [Community 256](Community_256.md) (5 shared connections)
+- [Community 683](Community_683.md) (4 shared connections)
+- [Community 2](Community_2.md) (3 shared connections)
+- [Community 504](Community_504.md) (3 shared connections)
+- [Community 655](Community_655.md) (2 shared connections)
+- [Community 537](Community_537.md) (1 shared connections)
+- [Community 398](Community_398.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/io/Ne2000.hpp`
+- `src/core/NfHostFs.cpp`
+- `src/core/NfHostFs.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (82%)
-- INFERRED: 12 (18%)
+- EXTRACTED: 171 (91%)
+- INFERRED: 16 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

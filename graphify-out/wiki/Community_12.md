@@ -1,6 +1,6 @@
 # Community 12
 
-> 174 nodes
+> 168 nodes
 
 ## Key Concepts
 
@@ -16,7 +16,6 @@
 - **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
 - **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
 - **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
-- **.executeCommand()** (13 connections) — `src/io/Fdc.hpp`
 - **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
 - **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
 - **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
@@ -29,22 +28,23 @@
 - **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
 - **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
 - **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
-- *... and 149 more nodes in this community*
+- **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
+- *... and 143 more nodes in this community*
 
 ## Relationships
 
-- [Community 51](Community_51.md) (122 shared connections)
-- [Community 314](Community_314.md) (46 shared connections)
-- [Community 419](Community_419.md) (35 shared connections)
-- [Community 575](Community_575.md) (11 shared connections)
-- [Community 782](Community_782.md) (11 shared connections)
+- [Community 51](Community_51.md) (116 shared connections)
+- [Community 782](Community_782.md) (42 shared connections)
+- [Community 419](Community_419.md) (34 shared connections)
+- [Community 314](Community_314.md) (24 shared connections)
 - [Community 206](Community_206.md) (11 shared connections)
-- [Community 76](Community_76.md) (9 shared connections)
-- [Community 67](Community_67.md) (9 shared connections)
 - [Community 230](Community_230.md) (8 shared connections)
-- [Community 771](Community_771.md) (7 shared connections)
-- [Community 57](Community_57.md) (6 shared connections)
-- [Community 103](Community_103.md) (6 shared connections)
+- [Community 268](Community_268.md) (7 shared connections)
+- [Community 103](Community_103.md) (7 shared connections)
+- [Community 575](Community_575.md) (6 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 57](Community_57.md) (5 shared connections)
+- [Community 207](Community_207.md) (4 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 523 (76%)
-- INFERRED: 164 (24%)
+- EXTRACTED: 520 (78%)
+- INFERRED: 145 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,43 +1,40 @@
 # Community 640
 
-> 15 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **libretro_frontend.py** (17 connections) — `tools/libretro_frontend.py`
-- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
-- **read_controller_info()** (4 connections) — `tools/libretro_frontend.py`
-- **read_option_defs()** (4 connections) — `tools/libretro_frontend.py`
-- **._env()** (3 connections) — `tools/libretro_frontend.py`
-- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
-- **DiskControlExt** (1 connections) — `tools/libretro_frontend.py`
-- **Timing** (1 connections) — `tools/libretro_frontend.py`
-- **Variable** (1 connections) — `tools/libretro_frontend.py`
-- **midi_flush()** (1 connections) — `tools/libretro_frontend.py`
-- **midi_read()** (1 connections) — `tools/libretro_frontend.py`
-- **midi_write()** (1 connections) — `tools/libretro_frontend.py`
-- **Frontend libretro minimal, sans fenêtre, pour éprouver neost_libretro. Charge…** (1 connections) — `tools/libretro_frontend.py`
-- **retro_core_options_v2 → {clé: [valeurs]} (retro_core_option_v2_definition : six…** (1 connections) — `tools/libretro_frontend.py`
-- **retro_controller_info[] (terminé par types NULL) → {port: [(libellé, id)]}.** (1 connections) — `tools/libretro_frontend.py`
+- **MoiraInfo_cpp.h** (11 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::availabilityMask()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::isAvailable()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::getAddrMask()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Mode** (3 connections)
+- **Moira::getCacrMask()** (2 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasCPI()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasExternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasInternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasMMU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
 
 ## Relationships
 
-- [Community 39](Community_39.md) (5 shared connections)
-- [Community 19](Community_19.md) (3 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
-- [Community 803](Community_803.md) (1 shared connections)
+- [Community 2](Community_2.md) (8 shared connections)
+- [Community 0](Community_0.md) (3 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_frontend.py`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraInfo_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (90%)
-- INFERRED: 3 (10%)
+- EXTRACTED: 27 (87%)
+- INFERRED: 4 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

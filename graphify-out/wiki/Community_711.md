@@ -1,29 +1,31 @@
 # Community 711
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **ComposeStats** (8 connections) — `src/core/HeatMapView.hpp`
-- **missingDetail** (1 connections) — `src/core/HeatMapView.hpp`
-- **pagesSkipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **pageVisits** (1 connections) — `src/core/HeatMapView.hpp`
-- **rowsComposed** (1 connections) — `src/core/HeatMapView.hpp`
-- **stampCells** (1 connections) — `src/core/HeatMapView.hpp`
-- **valueCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **Workstation** (10 connections) — `src/Workstation.hpp`
+- **string** (1 connections)
+- **clipboard** (1 connections) — `src/Workstation.hpp`
+- **ethernet** (1 connections) — `src/Workstation.hpp`
+- **hostfs** (1 connections) — `src/Workstation.hpp`
+- **hostfsWrite** (1 connections) — `src/Workstation.hpp`
+- **natfeats** (1 connections) — `src/Workstation.hpp`
+- **nova** (1 connections) — `src/Workstation.hpp`
+- **vdi** (1 connections) — `src/Workstation.hpp`
 
 ## Relationships
 
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 416](Community_416.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 575](Community_575.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/Workstation.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

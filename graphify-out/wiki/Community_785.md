@@ -1,25 +1,27 @@
 # Community 785
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
-- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
-- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
-- **saved** (1 connections) — `src/core/Bus.cpp`
+- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **time_point** (2 connections)
+- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

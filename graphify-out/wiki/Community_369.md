@@ -1,52 +1,50 @@
 # Community 369
 
-> 21 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
-- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
-- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
-- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
-- **string** (1 connections)
-- **barrel** (1 connections) — `src/gui/CrtParams.h`
-- **brightness** (1 connections) — `src/gui/CrtParams.h`
-- **centerLighting** (1 connections) — `src/gui/CrtParams.h`
-- **contrast** (1 connections) — `src/gui/CrtParams.h`
-- **hue** (1 connections) — `src/gui/CrtParams.h`
-- **luminanceGain** (1 connections) — `src/gui/CrtParams.h`
-- **persistence** (1 connections) — `src/gui/CrtParams.h`
-- **phosphorGamma** (1 connections) — `src/gui/CrtParams.h`
-- **saturation** (1 connections) — `src/gui/CrtParams.h`
-- **scanlines** (1 connections) — `src/gui/CrtParams.h`
-- **Aperture** (1 connections) — `src/gui/CrtParams.h`
-- **Dot** (1 connections) — `src/gui/CrtParams.h`
-- **Off** (1 connections) — `src/gui/CrtParams.h`
-- **Triad** (1 connections) — `src/gui/CrtParams.h`
-- **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
-- **sharpness** (1 connections) — `src/gui/CrtParams.h`
+- **MemEditUi** (11 connections) — `src/gui/App.hpp`
+- **WorkstationInstallJob** (11 connections) — `src/gui/App.hpp`
+- **UiMessage** (9 connections) — `src/gui/App.hpp`
+- **string** (6 connections)
+- **.~WorkstationInstallJob()** (1 connections) — `src/gui/App.hpp`
+- **atomic** (1 connections)
+- **thread** (1 connections)
+- **time_t** (1 connections)
+- **active** (1 connections) — `src/gui/App.hpp`
+- **addr** (1 connections) — `src/gui/App.hpp`
+- **ascii** (1 connections) — `src/gui/App.hpp`
+- **buf** (1 connections) — `src/gui/App.hpp`
+- **cursor** (1 connections) — `src/gui/App.hpp`
+- **focusReq** (1 connections) — `src/gui/App.hpp`
+- **hasCursor** (1 connections) — `src/gui/App.hpp`
+- **status** (1 connections) — `src/gui/App.hpp`
+- **statusError** (1 connections) — `src/gui/App.hpp`
+- **destination** (1 connections) — `src/gui/App.hpp`
+- **done** (1 connections) — `src/gui/App.hpp`
+- **error** (1 connections) — `src/gui/App.hpp`
+- **ok** (1 connections) — `src/gui/App.hpp`
+- **preset** (1 connections) — `src/gui/App.hpp`
+- **worker** (1 connections) — `src/gui/App.hpp`
+- **count** (1 connections) — `src/gui/App.hpp`
+- **frames** (1 connections) — `src/gui/App.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 43](Community_43.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 483](Community_483.md) (1 shared connections)
-- [Community 823](Community_823.md) (1 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
+- [Community 1](Community_1.md) (5 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtEffectStack.h`
-- `src/gui/CrtParams.h`
-- `src/gui/CrtUi.cpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (90%)
-- INFERRED: 3 (10%)
+- EXTRACTED: 34 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

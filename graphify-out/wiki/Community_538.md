@@ -1,20 +1,16 @@
 # Community 538
 
-> 14 nodes
+> 10 nodes
 
 ## Key Concepts
 
 - **DebugLaunch.cpp** (7 connections) — `src/core/DebugLaunch.cpp`
 - **LoadSpec** (5 connections) — `src/core/DebugLaunch.hpp`
-- **inject()** (5 connections) — `src/core/DebugLaunch.cpp`
 - **resolveAddress()** (4 connections) — `src/core/DebugLaunch.cpp`
 - **parseHex()** (3 connections) — `src/core/DebugLaunch.cpp`
 - **parseLoadSpec()** (3 connections) — `src/core/DebugLaunch.cpp`
 - **string** (3 connections)
-- **size_t** (1 connections)
-- **vector** (1 connections)
 - **string** (1 connections)
-- **Memory** (1 connections)
 - **SymbolLookup** (1 connections)
 - **path** (1 connections) — `src/core/DebugLaunch.hpp`
 - **where** (1 connections) — `src/core/DebugLaunch.hpp`
@@ -22,7 +18,7 @@
 ## Relationships
 
 - [Community 757](Community_757.md) (4 shared connections)
-- [Community 435](Community_435.md) (1 shared connections)
+- [Community 819](Community_819.md) (1 shared connections)
 
 ## Source Files
 
@@ -31,8 +27,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 20 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 17 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

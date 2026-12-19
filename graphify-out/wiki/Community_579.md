@@ -1,37 +1,47 @@
 # Community 579
 
-> 12 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **.deliverFrame()** (8 connections) — `src/io/Ne2000.hpp`
-- **.setIsr()** (7 connections) — `src/io/Ne2000.hpp`
-- **.remoteDmaWriteByte()** (6 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::transmit()** (6 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::remoteDmaReadByte()** (5 connections) — `src/io/Ne2000.cpp`
-- **.localDmaOff()** (4 connections) — `src/io/Ne2000.hpp`
-- **.advanceRemoteDma()** (3 connections) — `src/io/Ne2000.hpp`
-- **.multicastHit()** (3 connections) — `src/io/Ne2000.hpp`
-- **.trace()** (3 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::countMissed()** (3 connections) — `src/io/Ne2000.cpp`
-- **.poweredDown()** (3 connections) — `src/io/Ne2000.hpp`
-- **.countMissed()** (2 connections) — `src/io/Ne2000.hpp`
+- **.loadOverlayBytes()** (14 connections) — `src/io/StxImage.hpp`
+- **.findTrack()** (11 connections) — `src/io/StxImage.hpp`
+- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
+- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **Track** (8 connections)
+- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
+- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
+- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
+- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
+- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
+- **Sector** (4 connections)
+- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
+- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
+- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
+- **rd32be()** (2 connections) — `src/io/StxImage.cpp`
+- **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 89](Community_89.md) (12 shared connections)
-- [Community 470](Community_470.md) (9 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
+- [Community 284](Community_284.md) (22 shared connections)
+- [Community 67](Community_67.md) (10 shared connections)
+- [Community 51](Community_51.md) (3 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 314](Community_314.md) (2 shared connections)
+- [Community 574](Community_574.md) (2 shared connections)
+- [Community 684](Community_684.md) (2 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/io/Ne2000.hpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (74%)
-- INFERRED: 10 (26%)
+- EXTRACTED: 47 (65%)
+- INFERRED: 25 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

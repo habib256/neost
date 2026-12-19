@@ -1,29 +1,32 @@
 # Community 733
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **BreakCompare** (8 connections) — `src/core/Cpu68k.hpp`
-- **Equal** (1 connections) — `src/core/Cpu68k.hpp`
-- **Greater** (1 connections) — `src/core/Cpu68k.hpp`
-- **GreaterEqual** (1 connections) — `src/core/Cpu68k.hpp`
-- **Less** (1 connections) — `src/core/Cpu68k.hpp`
-- **LessEqual** (1 connections) — `src/core/Cpu68k.hpp`
-- **NotEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **LevelEntry** (12 connections) — `src/core/EmulationLevels.hpp`
+- **group** (1 connections) — `src/core/EmulationLevels.hpp`
+- **id** (1 connections) — `src/core/EmulationLevels.hpp`
+- **level** (1 connections) — `src/core/EmulationLevels.hpp`
+- **modelled** (1 connections) — `src/core/EmulationLevels.hpp`
+- **name** (1 connections) — `src/core/EmulationLevels.hpp`
+- **note** (1 connections) — `src/core/EmulationLevels.hpp`
+- **presence** (1 connections) — `src/core/EmulationLevels.hpp`
 
 ## Relationships
 
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 588](Community_588.md) (2 shared connections)
+- [Community 742](Community_742.md) (1 shared connections)
+- [Community 306](Community_306.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `src/core/EmulationLevels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

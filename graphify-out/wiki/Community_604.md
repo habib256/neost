@@ -1,38 +1,39 @@
 # Community 604
 
-> 11 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **DateTime** (2 connections)
-- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **Rtc** (1 connections)
+- **NoticeState** (10 connections) — `src/gui/NetDiskNotice.cpp`
+- **NetCardAdvice** (6 connections) — `src/io/FloppyCatalog.hpp`
+- **netDiskLogState()** (3 connections) — `src/gui/NetDiskNotice.cpp`
+- **string** (2 connections)
+- **set** (1 connections)
+- **advice** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **asked** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **card** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **declined** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **driver** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **path** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **None** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **Offer** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **PortTaken** (1 connections) — `src/io/FloppyCatalog.hpp`
 
 ## Relationships
 
-- [Community 233](Community_233.md) (4 shared connections)
-- [Community 791](Community_791.md) (3 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 587](Community_587.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/rtc_long_elapsed_logic.cpp`
+- `src/gui/NetDiskNotice.cpp`
+- `src/io/FloppyCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (65%)
-- INFERRED: 9 (35%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

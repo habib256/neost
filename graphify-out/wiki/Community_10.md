@@ -1,78 +1,75 @@
 # Community 10
 
-> 273 nodes
+> 181 nodes
 
 ## Key Concepts
 
 - **Machine** (357 connections) — `src/core/Machine.hpp`
-- **Machine.cpp** (119 connections) — `src/core/Machine.cpp`
-- **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
-- **Machine::Machine()** (26 connections) — `src/core/Machine.cpp`
-- **.stateMatchesSession_()** (24 connections) — `src/core/Machine.hpp`
-- **.loadState()** (23 connections) — `src/core/Machine.hpp`
-- **.loadStateBody_()** (23 connections) — `src/core/Machine.hpp`
-- **.loadStateWithMedia()** (22 connections) — `src/core/Machine.hpp`
-- **.parkedInInstruction()** (22 connections) — `src/core/Machine.hpp`
-- **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
-- **size_t** (18 connections)
-- **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
-- **.setTtRamSize()** (16 connections) — `src/core/Machine.hpp`
-- **.falconFastRam()** (15 connections) — `src/core/Bus.hpp`
-- **.adjustMachineForTos()** (14 connections) — `src/core/Machine.hpp`
-- **loadAdoptingWakeState()** (14 connections) — `src/gui/AppLoop.cpp`
-- **.peek16()** (13 connections) — `src/core/Bus.hpp`
-- **.appendState_()** (12 connections) — `src/core/Machine.hpp`
-- **.stateWithMediaConfig()** (12 connections) — `src/core/Machine.hpp`
-- **Quartz** (11 connections) — `src/core/Pacing.hpp`
-- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
-- **.resolveQuartz()** (11 connections) — `src/core/Machine.hpp`
-- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
-- **stateCrc32()** (11 connections) — `src/core/Machine.cpp`
-- **machineHasBlitter()** (11 connections) — `src/core/MachineType.hpp`
-- *... and 248 more nodes in this community*
+- **2026-12-04 — TT030 et Falcon030 : restes des lots** (19 connections) — `CHANGELOG.md`
+- **string** (14 connections)
+- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
+- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
+- **Machine::runFrame()** (10 connections) — `src/core/Machine.cpp`
+- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
+- **.syncDsp()** (8 connections) — `src/core/Machine.hpp`
+- **.syncPrinterLine_()** (8 connections) — `src/core/Machine.hpp`
+- **printerApply()** (8 connections) — `src/gui/PrinterWindow.cpp`
+- **.setTtRingIndicator()** (7 connections) — `src/core/Machine.hpp`
+- **.loadCart()** (7 connections) — `src/core/Machine.hpp`
+- **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
+- **8. Sonolumineszenz dans le GUI d'un MacBook Air (2026-12-10)** (7 connections) — `docs/PERFORMANCE.md`
+- **Machine::abortParked_()** (6 connections) — `src/core/Machine.cpp`
+- **Machine::applyDspReset()** (6 connections) — `src/core/Machine.cpp`
+- **.loadDisk()** (6 connections) — `src/core/Machine.hpp`
+- **timing()** (6 connections) — `src/core/VideoGlue.hpp`
+- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
+- **.addStateMsg()** (5 connections) — `src/gui/App.hpp`
+- **.changeIdeCdRom()** (5 connections) — `src/core/Machine.hpp`
+- **.frameRelCycle()** (5 connections) — `src/core/Machine.hpp`
+- **Machine::powerOnDsp()** (5 connections) — `src/core/Machine.cpp`
+- **.setRs232LineSink()** (5 connections) — `src/core/Machine.hpp`
+- **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
+- *... and 156 more nodes in this community*
 
 ## Relationships
 
-- [Community 575](Community_575.md) (59 shared connections)
-- [Community 6](Community_6.md) (39 shared connections)
-- [Community 207](Community_207.md) (38 shared connections)
-- [Community 292](Community_292.md) (36 shared connections)
-- [Community 592](Community_592.md) (34 shared connections)
-- [Community 102](Community_102.md) (30 shared connections)
-- [Community 14](Community_14.md) (24 shared connections)
-- [Community 27](Community_27.md) (19 shared connections)
-- [Community 541](Community_541.md) (16 shared connections)
-- [Community 212](Community_212.md) (14 shared connections)
-- [Community 197](Community_197.md) (13 shared connections)
-- [Community 113](Community_113.md) (12 shared connections)
+- [Community 268](Community_268.md) (55 shared connections)
+- [Community 575](Community_575.md) (28 shared connections)
+- [Community 359](Community_359.md) (23 shared connections)
+- [Community 13](Community_13.md) (18 shared connections)
+- [Community 102](Community_102.md) (18 shared connections)
+- [Community 592](Community_592.md) (12 shared connections)
+- [Community 464](Community_464.md) (9 shared connections)
+- [Community 47](Community_47.md) (8 shared connections)
+- [Community 545](Community_545.md) (8 shared connections)
+- [Community 207](Community_207.md) (8 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
+- [Community 541](Community_541.md) (6 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/TT_BRINGUP.md`
+- `docs/PERFORMANCE.md`
 - `src/core/Blitter.hpp`
-- `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/EmuFiber.cpp`
 - `src/core/EmuFiber.hpp`
-- `src/core/FalconTrace.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/Pacing.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/StateArchive.hpp`
+- `src/core/VideoGlue.hpp`
 - `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
-- `src/gui/AppLoop.cpp`
+- `src/gui/App.hpp`
+- `src/gui/PrinterWindow.cpp`
 - `src/headless/TtLan.cpp`
-- `src/io/CdRom.hpp`
+- `src/io/Dsp56001.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Mfp.hpp`
+- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 683 (61%)
-- INFERRED: 434 (39%)
+- EXTRACTED: 406 (72%)
+- INFERRED: 161 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

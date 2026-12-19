@@ -1,6 +1,6 @@
 # Community 52
 
-> 58 nodes
+> 66 nodes
 
 ## Key Concepts
 
@@ -20,28 +20,28 @@
 - **case_scsi_targets()** (6 connections) — `tools/run_libretro.py`
 - **case_unicode_hard_disk()** (6 connections) — `tools/run_libretro.py`
 - **case_zip_hard_disk_state()** (6 connections) — `tools/run_libretro.py`
+- **writer_prg()** (6 connections) — `tools/run_libretro.py`
 - **bconout_midi()** (5 connections) — `tools/run_libretro.py`
+- **case_archive_empty_dir()** (5 connections) — `tools/run_libretro.py`
+- **case_archive_stale_parts()** (5 connections) — `tools/run_libretro.py`
+- **case_content_folder_empty_dir()** (5 connections) — `tools/run_libretro.py`
 - **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
 - **case_midi_hidden()** (5 connections) — `tools/run_libretro.py`
 - **case_midi_loopback()** (5 connections) — `tools/run_libretro.py`
 - **case_midi_out()** (5 connections) — `tools/run_libretro.py`
-- **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
-- **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_av_query_after_frequency_change()** (4 connections) — `tools/run_libretro.py`
-- **drvmap()** (4 connections) — `tools/run_libretro.py`
-- *... and 33 more nodes in this community*
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (59 shared connections)
-- [Community 9](Community_9.md) (17 shared connections)
-- [Community 19](Community_19.md) (16 shared connections)
+- [Community 646](Community_646.md) (66 shared connections)
+- [Community 19](Community_19.md) (15 shared connections)
+- [Community 9](Community_9.md) (14 shared connections)
 - [Community 65](Community_65.md) (6 shared connections)
+- [Community 696](Community_696.md) (6 shared connections)
+- [Community 3](Community_3.md) (5 shared connections)
 - [Community 394](Community_394.md) (4 shared connections)
-- [Community 244](Community_244.md) (4 shared connections)
 - [Community 350](Community_350.md) (4 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 252](Community_252.md) (3 shared connections)
+- [Community 120](Community_120.md) (3 shared connections)
 - [Community 80](Community_80.md) (2 shared connections)
 - [Community 104](Community_104.md) (2 shared connections)
 - [Community 204](Community_204.md) (2 shared connections)
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 215 (100%)
+- EXTRACTED: 230 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

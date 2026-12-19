@@ -1,39 +1,47 @@
 # Community 573
 
-> 12 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Ext** (14 connections) — `src/io/Fpu.hpp`
-- **.genOp()** (14 connections) — `src/io/Fpu.hpp`
-- **.dToExt()** (5 connections) — `src/io/Fpu.hpp`
-- **.romConstant()** (5 connections) — `src/io/Fpu.hpp`
-- **.toE()** (5 connections) — `src/io/Fpu.hpp`
-- **.toF()** (4 connections) — `src/io/Fpu.hpp`
-- **11. FPU 68881 — opérations et conversions (actualisé le 2026-10-18)** (4 connections) — `docs/HATARI_MAPPING.md`
-- **.extToD()** (3 connections) — `src/io/Fpu.hpp`
-- **.Ext()** (1 connections) — `src/io/Fpu.hpp`
-- **man** (1 connections) — `src/io/Fpu.hpp`
-- **pad_** (1 connections) — `src/io/Fpu.hpp`
-- **se** (1 connections) — `src/io/Fpu.hpp`
+- **Surface** (10 connections) — `src/core/PaintModel.hpp`
+- **Memory** (7 connections) — `src/core/PaintModel.hpp`
+- **Selection** (7 connections) — `src/gui/PaintEditor.cpp`
+- **stampText()** (6 connections) — `src/gui/PaintEditor.cpp`
+- **.Canvas()** (4 connections) — `src/core/PaintModel.hpp`
+- **.surface()** (3 connections) — `src/core/PaintModel.hpp`
+- **Point** (3 connections)
+- **.~Memory()** (1 connections) — `src/core/PaintModel.hpp`
+- **Canvas** (1 connections)
+- **addrMask** (1 connections) — `src/core/PaintModel.hpp`
+- **base** (1 connections) — `src/core/PaintModel.hpp`
+- **height** (1 connections) — `src/core/PaintModel.hpp`
+- **planes** (1 connections) — `src/core/PaintModel.hpp`
+- **strideBytes** (1 connections) — `src/core/PaintModel.hpp`
+- **width** (1 connections) — `src/core/PaintModel.hpp`
+- **end** (1 connections) — `src/gui/PaintEditor.cpp`
+- **start** (1 connections) — `src/gui/PaintEditor.cpp`
+- **surface** (1 connections) — `src/gui/PaintEditor.cpp`
 
 ## Relationships
 
-- [Community 428](Community_428.md) (17 shared connections)
-- [Community 153](Community_153.md) (7 shared connections)
-- [Community 15](Community_15.md) (2 shared connections)
-- [Community 802](Community_802.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
+- [Community 485](Community_485.md) (5 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 435](Community_435.md) (2 shared connections)
+- [Community 182](Community_182.md) (2 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
+- [Community 686](Community_686.md) (1 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `src/io/Fpu.hpp`
+- `src/core/PaintModel.hpp`
+- `src/gui/PaintEditor.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (65%)
-- INFERRED: 15 (35%)
+- EXTRACTED: 32 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

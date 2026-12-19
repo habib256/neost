@@ -19,10 +19,10 @@
 ## Relationships
 
 - [Community 56](Community_56.md) (3 shared connections)
-- [Community 467](Community_467.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
-- [Community 621](Community_621.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 

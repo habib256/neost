@@ -1,11 +1,12 @@
 # Community 59
 
-> 48 nodes
+> 64 nodes
 
 ## Key Concepts
 
 - **EmuFiber** (40 connections) — `src/core/EmuFiber.hpp`
 - **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
 - **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
 - **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
 - **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
@@ -22,29 +23,28 @@
 - **.yield()** (2 connections) — `src/core/EmuFiber.hpp`
 - **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
 - **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
+- **.parked()** (2 connections) — `src/core/EmuFiber.hpp`
 - **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
 - **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
 - **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
 - **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
 - **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **emscripten** (2 connections)
-- **.requestAbort()** (1 connections) — `src/core/EmuFiber.hpp`
-- *... and 23 more nodes in this community*
+- *... and 39 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (11 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 631](Community_631.md) (2 shared connections)
+- [Community 47](Community_47.md) (6 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
 - [Community 64](Community_64.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 459](Community_459.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
 - [Community 16](Community_16.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 79 (85%)
-- INFERRED: 14 (15%)
+- EXTRACTED: 93 (86%)
+- INFERRED: 15 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,41 +1,37 @@
 # Community 650
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **machineSummary()** (10 connections) — `src/gui/MachineSummary.hpp`
-- **readTosInfo()** (9 connections) — `src/core/TosChoice.cpp`
-- **tosHeaderIsEmuTos()** (7 connections) — `src/core/MachineType.hpp`
-- **tosHeaderVersion()** (6 connections) — `src/core/MachineType.hpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **string** (1 connections)
-- **Machine** (1 connections)
+- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 575](Community_575.md) (4 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
+- [Community 207](Community_207.md) (2 shared connections)
 - [Community 359](Community_359.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 207](Community_207.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/MachineType.hpp`
-- `src/core/TosChoice.cpp`
-- `src/gui/MachineSummary.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (44%)
-- INFERRED: 15 (56%)
+- EXTRACTED: 17 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

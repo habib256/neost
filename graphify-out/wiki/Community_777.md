@@ -1,29 +1,31 @@
 # Community 777
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **main()** (5 connections) — `tools/run_printer.py`
-- **read_png()** (4 connections) — `tools/run_printer.py`
-- **program()** (3 connections) — `tools/run_printer.py`
-- **check()** (1 connections) — `tools/run_printer.py`
-- **ink()** (1 connections) — `tools/run_printer.py`
-- **Path** (1 connections)
-- **Programme GEMDOS : Bconout(PRN, octet) pour chaque octet de `payload`, puis…** (1 connections) — `tools/run_printer.py`
-- **(largeur, hauteur, rangées RVB) d'un PNG 8 bits RVB non entrelacé (util/Png).** (1 connections) — `tools/run_printer.py`
+- **wsNotify()** (8 connections) — `src/web/main_web.cpp`
+- **neost_ws_set_fast()** (4 connections) — `src/web/main_web.cpp`
+- **neost_ws_shutdown()** (4 connections) — `src/web/main_web.cpp`
+- **wsSetFast()** (4 connections) — `src/web/main_web.cpp`
+- **wsXaaesUp()** (4 connections) — `src/web/main_web.cpp`
+- **neost_ws_shutdown_answer()** (3 connections) — `src/web/main_web.cpp`
+- **wsGuestUp()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (3 shared connections)
+- [Community 68](Community_68.md) (10 shared connections)
+- [Community 660](Community_660.md) (1 shared connections)
+- [Community 666](Community_666.md) (1 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_printer.py`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 21 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

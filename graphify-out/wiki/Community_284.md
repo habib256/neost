@@ -1,60 +1,59 @@
 # Community 284
 
-> 80 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **MMU040** (44 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **MMU** (18 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **MMU040.cpp** (17 connections) — `extern/moira/Moira/MMU/MMU040.cpp`
-- **Atc040Entry** (12 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.translate()** (11 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcFind()** (9 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **MMU.h** (9 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **MMU040.h** (8 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **MMUModel** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.translateSlow()** (7 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.peek()** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.translate()** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.peek()** (6 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.testTT()** (6 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **TTResult** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcInsert()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.test()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.pageMask()** (5 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.atcAccess()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcSet()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.pageMask()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcFlushPage()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.reset()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.walk()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.isEnabled()** (4 connections) — `extern/moira/Moira/MMU/MMU.h`
-- *... and 55 more nodes in this community*
+- **StxImage.cpp** (58 connections) — `src/io/StxImage.cpp`
+- **.parse()** (12 connections) — `src/io/StxImage.hpp`
+- **vector** (12 connections)
+- **.replaceSttTrack()** (10 connections) — `src/io/StxImage.hpp`
+- **.writeSttSector()** (10 connections) — `src/io/StxImage.hpp`
+- **.hasSttSignature()** (8 connections) — `src/io/StxImage.hpp`
+- **SttField** (7 connections) — `src/io/StxImage.cpp`
+- **.writeSttTrack()** (7 connections) — `src/io/StxImage.hpp`
+- **.isStt()** (6 connections) — `src/io/StxImage.hpp`
+- **rd16le()** (6 connections) — `src/io/StxImage.cpp`
+- **sttRecord()** (6 connections) — `src/io/StxImage.cpp`
+- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
+- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
+- **StxImage::parseStt()** (5 connections) — `src/io/StxImage.cpp`
+- **crc16()** (5 connections) — `src/io/StxImage.cpp`
+- **sttDataField()** (5 connections) — `src/io/StxImage.cpp`
+- **sttTrackFromTable()** (5 connections) — `src/io/StxImage.cpp`
+- **data** (5 connections) — `src/io/StxImage.cpp`
+- **StxImage::sides()** (4 connections) — `src/io/StxImage.cpp`
+- **StxImage::tracksPerSide()** (4 connections) — `src/io/StxImage.cpp`
+- **put16le()** (4 connections) — `src/io/StxImage.cpp`
+- **rd32le()** (4 connections) — `src/io/StxImage.cpp`
+- **sttMatches()** (4 connections) — `src/io/StxImage.cpp`
+- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
+- **put32le()** (3 connections) — `src/io/StxImage.cpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (23 shared connections)
-- [Community 16](Community_16.md) (15 shared connections)
-- [Community 28](Community_28.md) (9 shared connections)
-- [Community 770](Community_770.md) (4 shared connections)
-- [Community 63](Community_63.md) (2 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 579](Community_579.md) (22 shared connections)
+- [Community 67](Community_67.md) (10 shared connections)
+- [Community 684](Community_684.md) (7 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
+- [Community 782](Community_782.md) (1 shared connections)
+- [Community 574](Community_574.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
-- `extern/moira/Moira/MMU/MMU.h`
-- `extern/moira/Moira/MMU/MMU030.h`
-- `extern/moira/Moira/MMU/MMU040.cpp`
-- `extern/moira/Moira/MMU/MMU040.h`
-- `extern/moira/Moira/Moira.cpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 167 (90%)
-- INFERRED: 18 (10%)
+- EXTRACTED: 117 (87%)
+- INFERRED: 17 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,24 +1,30 @@
 # Community 795
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **IoSpan** (3 connections) — `src/core/Bus.cpp`
-- **addr** (1 connections) — `src/core/Bus.cpp`
-- **span** (1 connections) — `src/core/Bus.cpp`
+- **drawTrueColors()** (5 connections) — `src/gui/PaintEditor.cpp`
+- **drawPalette()** (4 connections) — `src/gui/PaintEditor.cpp`
+- **rgb565ToArgb()** (4 connections) — `src/gui/PaintEditor.cpp`
+- **toImU32()** (4 connections) — `src/gui/PaintEditor.cpp`
+- **argbToRgb565()** (2 connections) — `src/gui/PaintEditor.cpp`
+- **ImU32** (1 connections)
 
 ## Relationships
 
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 182](Community_182.md) (3 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 485](Community_485.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
+- `src/gui/PaintEditor.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

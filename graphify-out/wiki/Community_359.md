@@ -1,59 +1,78 @@
 # Community 359
 
-> 21 nodes
+> 166 nodes
 
 ## Key Concepts
 
-- **TosInfo** (20 connections) — `src/core/TosChoice.hpp`
-- **drawRomsWindow()** (13 connections) — `src/gui/RomsWindow.cpp`
-- **tosRunsMachine()** (12 connections) — `src/core/TosChoice.cpp`
-- **chosen()** (7 connections) — `src/gui/RomsWindow.cpp`
-- **romMachines()** (6 connections) — `src/core/FirmwareCatalog.cpp`
-- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
-- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
-- **Terminal sobre ; la page ROM choisit le modèle (2026-11-13)** (5 connections) — `CHANGELOG.md`
-- **refillThreshold()** (3 connections) — `src/core/Pacing.hpp`
-- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
-- **fadeStereo()** (2 connections) — `src/core/Pacing.hpp`
-- **firmwareRow()** (2 connections) — `src/gui/RomsWindow.cpp`
-- **vector** (1 connections)
-- **size_t** (1 connections)
-- **country** (1 connections) — `src/core/TosChoice.hpp`
-- **emuTos** (1 connections) — `src/core/TosChoice.hpp`
-- **ntsc** (1 connections) — `src/core/TosChoice.hpp`
-- **size** (1 connections) — `src/core/TosChoice.hpp`
-- **ver** (1 connections) — `src/core/TosChoice.hpp`
-- **App** (1 connections)
-- **ConfigUi** (1 connections)
+- **MachineType** (94 connections) — `src/core/MachineType.hpp`
+- **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
+- **drawConfigWindow()** (52 connections) — `src/gui/ConfigWindow.cpp`
+- **MachineType.hpp** (52 connections) — `src/core/MachineType.hpp`
+- **machineHas68030()** (50 connections) — `src/core/MachineType.hpp`
+- **machineIsSte()** (32 connections) — `src/core/MachineType.hpp`
+- **Machine::Machine()** (26 connections) — `src/core/Machine.cpp`
+- **TosInfo** (21 connections) — `src/core/TosChoice.hpp`
+- **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
+- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
+- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
+- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
+- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
+- **drawRomsWindow()** (14 connections) — `src/gui/RomsWindow.cpp`
+- **.setClocks()** (13 connections) — `src/core/Machine.hpp`
+- **tosRunsMachine()** (13 connections) — `src/core/TosChoice.cpp`
+- **Quartz** (11 connections) — `src/core/Pacing.hpp`
+- **.resolveQuartz()** (11 connections) — `src/core/Machine.hpp`
+- **machineHasBlitter()** (11 connections) — `src/core/MachineType.hpp`
+- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
+- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
+- **CpuCore** (10 connections) — `src/core/Cpu68k.hpp`
+- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
+- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
+- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
+- *... and 141 more nodes in this community*
 
 ## Relationships
 
-- [Community 207](Community_207.md) (7 shared connections)
-- [Community 37](Community_37.md) (6 shared connections)
-- [Community 273](Community_273.md) (5 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 459](Community_459.md) (4 shared connections)
-- [Community 575](Community_575.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
-- [Community 771](Community_771.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 575](Community_575.md) (50 shared connections)
+- [Community 14](Community_14.md) (47 shared connections)
+- [Community 757](Community_757.md) (44 shared connections)
+- [Community 268](Community_268.md) (44 shared connections)
+- [Community 207](Community_207.md) (25 shared connections)
+- [Community 541](Community_541.md) (25 shared connections)
+- [Community 10](Community_10.md) (23 shared connections)
+- [Community 27](Community_27.md) (22 shared connections)
+- [Community 592](Community_592.md) (21 shared connections)
+- [Community 37](Community_37.md) (15 shared connections)
+- [Community 47](Community_47.md) (12 shared connections)
+- [Community 13](Community_13.md) (10 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/FirmwareCatalog.cpp`
+- `docs/HATARI_MAPPING.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `src/audio/MidiOutHost.cpp`
+- `src/audio/Mt32Synth.cpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/MachinePresets.cpp`
+- `src/core/MachineType.hpp`
 - `src/core/Pacing.hpp`
+- `src/core/ShifterMixed.cpp`
 - `src/core/TosChoice.cpp`
 - `src/core/TosChoice.hpp`
-- `src/gui/RomsWindow.cpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (72%)
-- INFERRED: 19 (28%)
+- EXTRACTED: 454 (53%)
+- INFERRED: 396 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

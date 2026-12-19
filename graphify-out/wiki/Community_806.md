@@ -1,25 +1,27 @@
 # Community 806
 
-> 2 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
-- **StateArchive** (1 connections)
+- **Held** (5 connections) — `src/audio/GmSynth.hpp`
+- **.Held()** (1 connections) — `src/audio/GmSynth.hpp`
+- **bend** (1 connections) — `src/audio/GmSynth.hpp`
+- **cc** (1 connections) — `src/audio/GmSynth.hpp`
+- **program** (1 connections) — `src/audio/GmSynth.hpp`
 
 ## Relationships
 
-- [Community 106](Community_106.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StePads.hpp`
+- `src/audio/GmSynth.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

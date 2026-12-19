@@ -1,38 +1,43 @@
 # Community 631
 
-> 15 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
-- **condition_variable** (1 connections)
-- **mutex** (1 connections)
-- **size_t** (1 connections)
-- **pthread_t** (1 connections)
-- **cv** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
-- **host** (1 connections) — `src/core/EmuFiber.cpp`
-- **m** (1 connections) — `src/core/EmuFiber.cpp`
-- **map** (1 connections) — `src/core/EmuFiber.cpp`
-- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
-- **quit** (1 connections) — `src/core/EmuFiber.cpp`
-- **thread** (1 connections) — `src/core/EmuFiber.cpp`
-- **ucontext_t** (1 connections)
+- **pickBootRom()** (6 connections) — `src/web/main_web.cpp`
+- **presetAt()** (6 connections) — `src/web/main_web.cpp`
+- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
+- **neost_pick_boot_rom()** (5 connections) — `src/web/main_web.cpp`
+- **Builds spécialisés** (5 connections) — `DEV.md`
+- **neost_preset_query()** (4 connections) — `src/web/main_web.cpp`
+- **0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17)** (4 connections) — `CHANGELOG.md`
+- **neost_midi_ready()** (3 connections) — `src/web/main_web.cpp`
+- **neost_preset_id()** (3 connections) — `src/web/main_web.cpp`
+- **neost_preset_label()** (3 connections) — `src/web/main_web.cpp`
+- **neost_preset_note()** (3 connections) — `src/web/main_web.cpp`
+- **MachinePreset** (3 connections)
+- **string** (2 connections)
 
 ## Relationships
 
-- [Community 59](Community_59.md) (2 shared connections)
+- [Community 68](Community_68.md) (16 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 173](Community_173.md) (2 shared connections)
+- [Community 575](Community_575.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `CHANGELOG.md`
+- `DEV.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 29 (74%)
+- INFERRED: 10 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,65 +1,56 @@
 # Community 154
 
-> 50 nodes
+> 75 nodes
 
 ## Key Concepts
 
-- **import_atari_legend.py** (19 connections) — `tools/import_atari_legend.py`
-- **stat** (16 connections)
-- **inspect_badmood.py** (15 connections) — `tools/inspect_badmood.py`
-- **LegendCases** (14 connections) — `tools/check_atari_legend.py`
-- **import_demozoo.py** (14 connections) — `tools/import_demozoo.py`
-- **.export()** (13 connections) — `tools/check_atari_legend.py`
-- **gzip** (12 connections)
-- **csv** (11 connections)
-- **main()** (9 connections) — `tools/import_atari_legend.py`
-- **prepare_measurements.py** (9 connections) — `tools/prepare_measurements.py`
-- **inspect()** (8 connections) — `tools/inspect_badmood.py`
-- **make_catalogue()** (7 connections) — `tools/import_atari_legend.py`
-- **main()** (7 connections) — `tools/import_demozoo.py`
-- **read_export()** (6 connections) — `tools/import_atari_legend.py`
-- **recognise()** (5 connections) — `tools/import_atari_legend.py`
-- **read_export()** (5 connections) — `tools/import_demozoo.py`
-- **prepare()** (5 connections) — `tools/prepare_measurements.py`
-- **mkinitrd.py** (5 connections) — `linux/src/mkinitrd.py`
-- **.test_zip_contains_second_mountable_disk()** (4 connections) — `tools/check_atari_legend.py`
-- **game_label()** (4 connections) — `tools/import_atari_legend.py`
-- **label()** (4 connections) — `tools/import_atari_legend.py`
-- **decode()** (4 connections) — `tools/import_demozoo.py`
-- **.test_archive_and_raw_image_agree()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_failed_publication_cleans_temp()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_literal_null_title()** (3 connections) — `tools/check_atari_legend.py`
-- *... and 25 more nodes in this community*
+- **MeasurementCases** (47 connections) — `tools/check_compare_titles.py`
+- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
+- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
+- **read_smf()** (10 connections) — `tools/midi_compare.py`
+- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
+- **parse()** (10 connections) — `tools/midi_simplify.py`
+- **.smf()** (9 connections) — `tools/check_compare_titles.py`
+- **build()** (9 connections) — `tools/midi_simplify.py`
+- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
+- **compare()** (8 connections) — `tools/midi_compare.py`
+- **read_log()** (7 connections) — `tools/midi_compare.py`
+- **wr_vlq()** (7 connections) — `tools/midi_compare.py`
+- **main()** (7 connections) — `tools/midi_simplify.py`
+- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
+- **.assert_sound_option_rejected()** (6 connections) — `tools/check_compare_titles.py`
+- **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
+- **smf_track_events()** (6 connections) — `tools/midi_compare.py`
+- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
+- **.test_simplifier_keeps_trailing_rest()** (5 connections) — `tools/check_compare_titles.py`
+- **main()** (5 connections) — `tools/midi_compare.py`
+- **rd_vlq()** (5 connections) — `tools/midi_compare.py`
+- **smf_tracks()** (5 connections) — `tools/midi_compare.py`
+- **to_smf()** (5 connections) — `tools/midi_compare.py`
+- **clamp_tempo()** (5 connections) — `tools/midi_simplify.py`
+- **short_name()** (5 connections) — `tools/midi_simplify.py`
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (18 shared connections)
-- [Community 23](Community_23.md) (13 shared connections)
-- [Community 565](Community_565.md) (7 shared connections)
-- [Community 672](Community_672.md) (6 shared connections)
-- [Community 557](Community_557.md) (6 shared connections)
-- [Community 327](Community_327.md) (4 shared connections)
-- [Community 204](Community_204.md) (3 shared connections)
-- [Community 276](Community_276.md) (2 shared connections)
-- [Community 65](Community_65.md) (2 shared connections)
-- [Community 459](Community_459.md) (2 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 497](Community_497.md) (1 shared connections)
+- [Community 49](Community_49.md) (17 shared connections)
+- [Community 23](Community_23.md) (9 shared connections)
+- [Community 696](Community_696.md) (7 shared connections)
+- [Community 195](Community_195.md) (5 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
 
 ## Source Files
 
-- `linux/src/mkinitrd.py`
-- `tools/check_atari_legend.py`
-- `tools/check_demozoo.py`
-- `tools/import_atari_legend.py`
-- `tools/import_demozoo.py`
-- `tools/inspect_badmood.py`
-- `tools/prepare_measurements.py`
+- `tools/check_compare_titles.py`
+- `tools/midi_compare.py`
+- `tools/midi_simplify.py`
 
 ## Audit Trail
 
-- EXTRACTED: 162 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 186 (97%)
+- INFERRED: 6 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,28 +1,33 @@
 # Community 728
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Stats** (7 connections) — `src/net/MidiRing.hpp`
-- **accepted** (1 connections) — `src/net/MidiRing.hpp`
-- **duplicate** (1 connections) — `src/net/MidiRing.hpp`
-- **foreign** (1 connections) — `src/net/MidiRing.hpp`
-- **lost** (1 connections) — `src/net/MidiRing.hpp`
-- **malformed** (1 connections) — `src/net/MidiRing.hpp`
-- **overflow** (1 connections) — `src/net/MidiRing.hpp`
+- **grade_census.py** (15 connections) — `tools/grade_census.py`
+- **main()** (7 connections) — `tools/grade_census.py`
+- **census()** (4 connections) — `tools/grade_census.py`
+- **annotations()** (3 connections) — `tools/grade_census.py`
+- **sources()** (3 connections) — `tools/grade_census.py`
+- **comments()** (2 connections) — `tools/grade_census.py`
+- **component()** (2 connections) — `tools/grade_census.py`
+- **totals()** (2 connections) — `tools/grade_census.py`
+- **Inventaire des marqueurs de preuve dans les commentaires C++ et Objective-C++.** (1 connections) — `tools/grade_census.py`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 23](Community_23.md) (4 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.hpp`
+- `tools/grade_census.py`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

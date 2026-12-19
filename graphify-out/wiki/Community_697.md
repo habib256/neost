@@ -1,35 +1,30 @@
 # Community 697
 
-> 13 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **FileHandle** (14 connections) — `src/io/GemdosHd.hpp`
-- **FILE** (2 connections)
-- **actualName** (1 connections) — `src/io/GemdosHd.hpp`
-- **aliasOf** (1 connections) — `src/io/GemdosHd.hpp`
-- **basepage** (1 connections) — `src/io/GemdosHd.hpp`
-- **datime** (1 connections) — `src/io/GemdosHd.hpp`
-- **datimeSet** (1 connections) — `src/io/GemdosHd.hpp`
-- **deleted** (1 connections) — `src/io/GemdosHd.hpp`
-- **fp** (1 connections) — `src/io/GemdosHd.hpp`
-- **mode** (1 connections) — `src/io/GemdosHd.hpp`
-- **readOnly** (1 connections) — `src/io/GemdosHd.hpp`
-- **used** (1 connections) — `src/io/GemdosHd.hpp`
-- **written** (1 connections) — `src/io/GemdosHd.hpp`
+- **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
+- **report()** (3 connections) — `src/audio/Mt32Synth.cpp`
+- **.printDebug()** (2 connections) — `src/audio/Mt32Synth.cpp`
+- **.showLCDMessage()** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **ReportHandler** (1 connections)
+- **va_list** (1 connections)
+- **foreignSysexSeen_** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **last_** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **repeats_** (1 connections) — `src/audio/Mt32Synth.cpp`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (2 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
+- [Community 360](Community_360.md) (3 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.hpp`
+- `src/audio/Mt32Synth.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

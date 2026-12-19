@@ -1,28 +1,31 @@
 # Community 760
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
-- **encode()** (2 connections) — `src/io/Mc146818.hpp`
-- **encodeHour()** (2 connections) — `src/io/Mc146818.hpp`
-- **alarmMatches()** (1 connections) — `src/io/Mc146818.hpp`
-- **periodicTicks()** (1 connections) — `src/io/Mc146818.hpp`
+- **retro_log_level** (8 connections) — `src/libretro/libretro.h`
+- **osdAllows()** (2 connections) — `src/libretro/PlayerOptions.cpp`
+- **RETRO_LOG_DEBUG** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_LOG_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_LOG_ERROR** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_LOG_INFO** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_LOG_WARN** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
+- [Community 576](Community_576.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Mc146818.hpp`
+- `src/libretro/PlayerOptions.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

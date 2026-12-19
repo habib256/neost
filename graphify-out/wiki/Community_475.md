@@ -1,53 +1,47 @@
 # Community 475
 
-> 17 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **mixEmulatedFrame()** (21 connections) — `src/core/AudioMix.cpp`
-- **.render()** (11 connections) — `src/core/Crossbar.hpp`
-- **Output** (7 connections) — `src/core/Crossbar.hpp`
-- **.adcConvert()** (5 connections) — `src/core/Crossbar.hpp`
-- **.applyHeadphoneResponse()** (5 connections) — `src/core/Crossbar.hpp`
-- **.discardAudio()** (5 connections) — `src/core/Crossbar.hpp`
-- **.codecMuted()** (3 connections) — `src/core/Crossbar.hpp`
-- **micLevel** (3 connections) — `src/core/Crossbar.hpp`
-- **psgLevel** (2 connections) — `src/core/Crossbar.hpp`
-- **2026-12-04 — Falcon030 : socle, disquette HD, COMBEL, DSP56001 et Crossbar dans la machine** (2 connections) — `CHANGELOG.md`
-- **Page Sound : mixeur par source + choix MT-32 / CM-32L (2026-08-21)** (2 connections) — `CHANGELOG.md`
-- **Matériel et limites du jalon** (2 connections) — `docs/FALCON_BRINGUP.md`
-- **DmaSound** (1 connections)
-- **YM2149** (1 connections)
-- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
-- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
-- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
+- **SoftFloatDecimal.hpp** (20 connections) — `src/io/SoftFloatDecimal.hpp`
+- **toDecimalRaw()** (18 connections) — `src/io/SoftFloatDecimal.hpp`
+- **fromDecimalRaw()** (13 connections) — `src/io/SoftFloatDecimal.hpp`
+- **Status** (11 connections)
+- **div128by128()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
+- **getDecimalExponent()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
+- **mul128by128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
+- **tentoint128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
+- **mul128by128round()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
+- **toPacked()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
+- **clz64()** (6 connections) — `src/io/SoftFloatX80.hpp`
+- **fromDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
+- **fromPacked()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
+- **toDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
+- **float128toint64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
+- **round128to64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
+- **shift128RightJamming()** (4 connections) — `src/io/SoftFloatX80.hpp`
+- **mul128To256()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
+- **setRoundingMode()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
+- **mul128By64To192()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
+- **tentointdec()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (9 shared connections)
-- [Community 179](Community_179.md) (6 shared connections)
-- [Community 13](Community_13.md) (4 shared connections)
-- [Community 496](Community_496.md) (2 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 719](Community_719.md) (2 shared connections)
-- [Community 823](Community_823.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 15](Community_15.md) (38 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 672](Community_672.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/FALCON_BRINGUP.md`
-- `src/core/AudioMix.cpp`
-- `src/core/Crossbar.hpp`
+- `src/io/SoftFloatDecimal.hpp`
+- `src/io/SoftFloatX80.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (49%)
-- INFERRED: 28 (51%)
+- EXTRACTED: 64 (67%)
+- INFERRED: 31 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

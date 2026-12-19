@@ -1,56 +1,56 @@
 # Community 287
 
-> 32 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **PixelMap** (20 connections) — `src/core/BeamInspect.hpp`
-- **LineState** (11 connections) — `src/core/BeamInspect.hpp`
-- **Borders** (6 connections) — `src/core/BeamInspect.hpp`
-- **.inspectLine()** (6 connections) — `src/core/Shifter.hpp`
-- **addressAt()** (5 connections) — `src/core/BeamInspect.cpp`
-- **bordersOf()** (4 connections) — `src/core/BeamInspect.cpp`
-- **fineScroll()** (3 connections) — `src/core/BeamInspect.cpp`
-- **beamToPixel()** (2 connections) — `src/core/BeamInspect.cpp`
-- **pixelToBeam()** (2 connections) — `src/core/BeamInspect.cpp`
-- **bottom** (1 connections) — `src/core/BeamInspect.hpp`
-- **left** (1 connections) — `src/core/BeamInspect.hpp`
-- **right** (1 connections) — `src/core/BeamInspect.hpp`
-- **top** (1 connections) — `src/core/BeamInspect.hpp`
-- **borderMask** (1 connections) — `src/core/BeamInspect.hpp`
-- **deEnd** (1 connections) — `src/core/BeamInspect.hpp`
-- **deStart** (1 connections) — `src/core/BeamInspect.hpp`
-- **displayed** (1 connections) — `src/core/BeamInspect.hpp`
-- **known** (1 connections) — `src/core/BeamInspect.hpp`
-- **scrollSnap** (1 connections) — `src/core/BeamInspect.hpp`
-- **bytesPer16Pixels** (1 connections) — `src/core/BeamInspect.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/BeamInspect.hpp`
-- **deEndCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **deStartCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **displayLines** (1 connections) — `src/core/BeamInspect.hpp`
-- **firstLine** (1 connections) — `src/core/BeamInspect.hpp`
-- *... and 7 more nodes in this community*
+- **Éditeur de dessin (`core/PaintModel`, `gui/PaintEditor`)** (20 connections) — `DEV.md`
+- **ShownLine** (11 connections) — `src/gui/PaintEditor.cpp`
+- **.inspectLine()** (8 connections) — `src/core/Shifter.hpp`
+- **loggedLines()** (8 connections) — `src/gui/PaintEditor.cpp`
+- **.pixelMap()** (3 connections) — `src/core/Shifter.hpp`
+- **.shownFrameBase()** (3 connections) — `src/core/Shifter.hpp`
+- **vector** (3 connections)
+- **.flushCache()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.paletteChangedInDisplay()** (2 connections) — `src/core/Shifter.hpp`
+- **.frameBase()** (2 connections) — `src/core/Videl.hpp`
+- **Import et export** (2 connections) — `DEV.md`
+- **Shifter** (1 connections)
+- **base** (1 connections) — `src/gui/PaintEditor.cpp`
+- **bytes** (1 connections) — `src/gui/PaintEditor.cpp`
+- **exact** (1 connections) — `src/gui/PaintEditor.cpp`
+- **row** (1 connections) — `src/gui/PaintEditor.cpp`
+- **winL** (1 connections) — `src/gui/PaintEditor.cpp`
+- **winR** (1 connections) — `src/gui/PaintEditor.cpp`
+- **x0** (1 connections) — `src/gui/PaintEditor.cpp`
 
 ## Relationships
 
-- [Community 165](Community_165.md) (5 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 546](Community_546.md) (2 shared connections)
-- [Community 5](Community_5.md) (2 shared connections)
+- [Community 5](Community_5.md) (5 shared connections)
+- [Community 357](Community_357.md) (4 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 182](Community_182.md) (3 shared connections)
+- [Community 223](Community_223.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 434](Community_434.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 - [Community 719](Community_719.md) (1 shared connections)
-- [Community 483](Community_483.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
-- `src/core/BeamInspect.hpp`
+- `DEV.md`
 - `src/core/Shifter.hpp`
+- `src/core/Videl.hpp`
+- `src/gui/PaintEditor.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (94%)
-- INFERRED: 3 (6%)
+- EXTRACTED: 27 (51%)
+- INFERRED: 26 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

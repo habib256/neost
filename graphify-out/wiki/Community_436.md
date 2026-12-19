@@ -1,41 +1,58 @@
 # Community 436
 
-> 19 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **DebugView** (19 connections) — `src/io/Ncr5380.hpp`
-- **array** (2 connections)
-- **arbitration** (1 connections) — `src/io/Ncr5380.hpp`
-- **busyError** (1 connections) — `src/io/Ncr5380.hpp`
-- **cdb** (1 connections) — `src/io/Ncr5380.hpp`
-- **endOfDma** (1 connections) — `src/io/Ncr5380.hpp`
-- **icr** (1 connections) — `src/io/Ncr5380.hpp`
-- **initiatorMask** (1 connections) — `src/io/Ncr5380.hpp`
-- **input** (1 connections) — `src/io/Ncr5380.hpp`
-- **irq** (1 connections) — `src/io/Ncr5380.hpp`
-- **mode** (1 connections) — `src/io/Ncr5380.hpp`
-- **offset** (1 connections) — `src/io/Ncr5380.hpp`
-- **opcode** (1 connections) — `src/io/Ncr5380.hpp`
-- **output** (1 connections) — `src/io/Ncr5380.hpp`
-- **phase** (1 connections) — `src/io/Ncr5380.hpp`
-- **selectEnable** (1 connections) — `src/io/Ncr5380.hpp`
-- **selecting** (1 connections) — `src/io/Ncr5380.hpp`
-- **target** (1 connections) — `src/io/Ncr5380.hpp`
-- **tcr** (1 connections) — `src/io/Ncr5380.hpp`
+- **debugger_logic.cpp** (13 connections) — `tests/debugger_logic.cpp`
+- **DebuggerKeys.hpp** (11 connections) — `src/gui/DebuggerKeys.hpp`
+- **BeamPos.hpp** (10 connections) — `src/core/BeamPos.hpp`
+- **BeamZone** (7 connections) — `src/core/BeamPos.hpp`
+- **testDebuggerLogic()** (6 connections) — `tests/debugger_logic.cpp`
+- **Mods** (5 connections) — `src/gui/DebuggerKeys.hpp`
+- **actionFor()** (5 connections) — `src/gui/DebuggerKeys.hpp`
+- **Binding** (4 connections) — `src/gui/DebuggerKeys.hpp`
+- **check()** (4 connections) — `tests/debugger_logic.cpp`
+- **testKeys()** (4 connections) — `tests/debugger_logic.cpp`
+- **beamZone()** (3 connections) — `src/core/BeamPos.hpp`
+- **bindings()** (3 connections) — `src/gui/DebuggerKeys.hpp`
+- **testMachineBeam()** (3 connections) — `tests/debugger_logic.cpp`
+- **testZones()** (3 connections) — `tests/debugger_logic.cpp`
+- **beamZoneName()** (2 connections) — `src/core/BeamPos.hpp`
+- **composeInProgress()** (1 connections) — `src/core/BeamPos.hpp`
+- **size_t** (1 connections)
+- **Display** (1 connections) — `src/core/BeamPos.hpp`
+- **Horizontal** (1 connections) — `src/core/BeamPos.hpp`
+- **Unknown** (1 connections) — `src/core/BeamPos.hpp`
+- **Vertical** (1 connections) — `src/core/BeamPos.hpp`
+- **keys** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **what** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **alt** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **ctrl** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 548](Community_548.md) (2 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 333](Community_333.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 165](Community_165.md) (2 shared connections)
+- [Community 583](Community_583.md) (2 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `src/core/BeamPos.hpp`
+- `src/gui/DebuggerKeys.hpp`
+- `tests/debugger_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 55 (95%)
+- INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

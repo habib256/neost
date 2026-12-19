@@ -47,8 +47,8 @@
 - .peekMapped8() `EXTRACTED`
 - .read8Slow() `EXTRACTED`
 - .normalizeAddress() `EXTRACTED`
-- .mmuTranslate() `EXTRACTED`
 - .videl() `EXTRACTED`
+- .mmuTranslate() `EXTRACTED`
 - .wide32() `EXTRACTED`
 - .busFault() `EXTRACTED`
 - .peek8() `EXTRACTED`

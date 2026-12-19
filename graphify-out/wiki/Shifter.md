@@ -1,6 +1,6 @@
 # Shifter
 
-> God node · 330 connections · `src/core/Shifter.hpp`
+> God node · 333 connections · `src/core/Shifter.hpp`
 
 **Community:** [Community 5](Community_5.md)
 
@@ -18,21 +18,21 @@
 - beamClock_ `EXTRACTED`
 - Mode `EXTRACTED`
 - hblShorten_ `EXTRACTED`
+- ttDrawLine_ `EXTRACTED`
+- ttDrawPixel_ `EXTRACTED`
+- ttFrameBase_ `EXTRACTED`
+- ttHeldColor_ `EXTRACTED`
+- ttScreenReadable_ `EXTRACTED`
+- ttRaster_ `EXTRACTED`
+- nativeHeight_ `EXTRACTED`
+- nativeWidth_ `EXTRACTED`
+- nativeActiveH_ `EXTRACTED`
+- nativeActiveW_ `EXTRACTED`
+- nativeActiveX_ `EXTRACTED`
+- nativeActiveY_ `EXTRACTED`
+- nativeVidelColumnUnits_ `EXTRACTED`
+- nativeVidelRowUnits_ `EXTRACTED`
 - nativeVidelLeft_ `EXTRACTED`
-- nativeVidelRight_ `EXTRACTED`
-- curH_ `EXTRACTED`
-- curW_ `EXTRACTED`
-- curAH_ `EXTRACTED`
-- activeX_ `EXTRACTED`
-- activeY_ `EXTRACTED`
-- frameMode_ `EXTRACTED`
-- frameStartRes_ `EXTRACTED`
-- frameSync_ `EXTRACTED`
-- nativeFrame_ `EXTRACTED`
-- lineGeom_ `EXTRACTED`
-- kFalconMaxWidth `EXTRACTED`
-- kFalconMaxHeight `EXTRACTED`
-- videoBase `EXTRACTED`
 - *…and 75 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### inherits
@@ -40,8 +40,8 @@
 
 ### method
 - .geometry() `EXTRACTED`
-- Shifter::glueSelfTest() `EXTRACTED`
 - .hasNativeFrame() `EXTRACTED`
+- Shifter::glueSelfTest() `EXTRACTED`
 - .width() `EXTRACTED`
 - Shifter::renderGlueFrame() `EXTRACTED`
 - .height() `EXTRACTED`
@@ -52,14 +52,14 @@
 - .read8() `EXTRACTED`
 - .serialize() `EXTRACTED`
 - .renderLine() `EXTRACTED`
+- .stColorToArgb() `EXTRACTED`
 - Shifter::finishFrame() `EXTRACTED`
 - .presentVidelFrame() `EXTRACTED`
 - .serializeVidelFrame() `EXTRACTED`
-- .stColorToArgb() `EXTRACTED`
+- .rowPalettes() `EXTRACTED`
 - Shifter::writeVideoCounterByte() `EXTRACTED`
 - Shifter::beginFrame() `EXTRACTED`
-- .resizeFor() `EXTRACTED`
-- *…and 174 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 176 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - appInit() `INFERRED`
@@ -82,7 +82,7 @@
 - beginDraw() `INFERRED`
 - Machine::finalizeFrame_() `INFERRED`
 - loadAdoptingWakeState() `INFERRED`
-- *…and 16 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 17 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

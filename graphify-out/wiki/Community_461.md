@@ -1,48 +1,56 @@
 # Community 461
 
-> 18 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
-- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
-- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
-- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
-- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
-- **.hsDspShift()** (6 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::reset()** (6 connections) — `src/core/Crossbar.cpp`
-- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
-- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
-- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::codecReset()** (3 connections) — `src/core/Crossbar.cpp`
-- **onSndint** (3 connections) — `src/core/Crossbar.hpp`
-- **onSoundint** (3 connections) — `src/core/Crossbar.hpp`
-- **.codecReset()** (2 connections) — `src/core/Crossbar.hpp`
-- **.reconfigure()** (2 connections) — `src/core/Crossbar.hpp`
-- **writeByte** (2 connections) — `src/core/Crossbar.hpp`
-- **Channel** (1 connections)
+- **media_ui_logic.cpp** (26 connections) — `tests/media_ui_logic.cpp`
+- **testMediaUi()** (7 connections) — `tests/media_ui_logic.cpp`
+- **MediaTitle** (6 connections) — `src/util/MediaTitle.hpp`
+- **check()** (6 connections) — `tests/media_ui_logic.cpp`
+- **SettingEntry** (5 connections) — `src/gui/SettingsIndex.hpp`
+- **groupByRegex()** (5 connections) — `tests/media_ui_logic.cpp`
+- **MediaTitle.hpp** (5 connections) — `src/util/MediaTitle.hpp`
+- **settingMatches()** (4 connections) — `src/gui/SettingsIndex.hpp`
+- **mediaTitle()** (4 connections) — `src/util/MediaTitle.hpp`
+- **le32()** (4 connections) — `tests/media_ui_logic.cpp`
+- **tag()** (4 connections) — `tests/media_ui_logic.cpp`
+- **testLibraryGroupingOracle()** (4 connections) — `tests/media_ui_logic.cpp`
+- **testSettings()** (4 connections) — `tests/media_ui_logic.cpp`
+- **testTitles()** (4 connections) — `tests/media_ui_logic.cpp`
+- **testGameDisks()** (3 connections) — `tests/media_ui_logic.cpp`
+- **size_t** (3 connections)
+- **vector** (3 connections)
+- **string** (2 connections)
+- **string** (1 connections)
+- **label** (1 connections) — `src/gui/SettingsIndex.hpp`
+- **page** (1 connections) — `src/gui/SettingsIndex.hpp`
+- **words** (1 connections) — `src/gui/SettingsIndex.hpp`
+- **rest** (1 connections) — `src/util/MediaTitle.hpp`
+- **title** (1 connections) — `src/util/MediaTitle.hpp`
+- **regex** (1 connections)
 
 ## Relationships
 
-- [Community 133](Community_133.md) (18 shared connections)
-- [Community 179](Community_179.md) (18 shared connections)
-- [Community 197](Community_197.md) (2 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 448](Community_448.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 218](Community_218.md) (1 shared connections)
+- [Community 757](Community_757.md) (13 shared connections)
+- [Community 325](Community_325.md) (5 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
+- `src/gui/SettingsIndex.hpp`
+- `src/util/MediaTitle.hpp`
+- `tests/media_ui_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (49%)
-- INFERRED: 35 (51%)
+- EXTRACTED: 62 (94%)
+- INFERRED: 4 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

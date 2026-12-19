@@ -1,32 +1,33 @@
 # Community 723
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **PresetMonitor** (8 connections) — `src/core/MachinePresets.hpp`
-- **presetFalconMonitorId()** (2 connections) — `src/core/MachinePresets.cpp`
-- **Color** (1 connections) — `src/core/MachinePresets.hpp`
-- **Mono** (1 connections) — `src/core/MachinePresets.hpp`
-- **Rgb** (1 connections) — `src/core/MachinePresets.hpp`
-- **Tv** (1 connections) — `src/core/MachinePresets.hpp`
-- **Vga** (1 connections) — `src/core/MachinePresets.hpp`
+- **Rig** (12 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.bootDue()** (2 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **scheduler** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 472](Community_472.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 273](Community_273.md) (1 shared connections)
+- [Community 419](Community_419.md) (3 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/MachinePresets.cpp`
-- `src/core/MachinePresets.hpp`
+- `tests/ikbd_sci_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

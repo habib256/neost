@@ -1,6 +1,6 @@
 # Community 75
 
-> 37 nodes
+> 36 nodes
 
 ## Key Concepts
 
@@ -26,22 +26,22 @@
 - **makeAbsolute()** (4 connections) — `src/util/HostPath.cpp`
 - **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
 - **A36 — `neost.cfg` sait où il habite, y compris installé dans `/usr` (2026-08-28)** (3 connections) — `CHANGELOG.md`
-- **Sur macOS, un fichier accentué du lecteur GEMDOS était introuvable (2026-09-02)** (3 connections) — `CHANGELOG.md`
 - **direct** (3 connections)
 - **neost::hostpath::precomposeUtf8()** (2 connections) — `src/util/HostPath.cpp`
-- *... and 12 more nodes in this community*
+- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 459](Community_459.md) (9 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
+- [Community 757](Community_757.md) (12 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
 - [Community 419](Community_419.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
 - [Community 38](Community_38.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 91 (94%)
-- INFERRED: 6 (6%)
+- EXTRACTED: 90 (95%)
+- INFERRED: 5 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

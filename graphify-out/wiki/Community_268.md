@@ -1,60 +1,78 @@
 # Community 268
 
-> 24 nodes
+> 135 nodes
 
 ## Key Concepts
 
-- **TtScsi** (39 connections) — `src/io/TtScsi.hpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
-- **.read()** (6 connections) — `src/io/TtScsi.hpp`
-- **.serializeIdentity()** (6 connections) — `src/io/TtScsi.hpp`
-- **.unmount()** (6 connections) — `src/io/TtScsi.hpp`
-- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
-- **.reset()** (4 connections) — `src/io/TtScsi.hpp`
-- **Bus** (4 connections)
-- **StateArchive** (2 connections) — `src/io/TtScsi.hpp`
-- **.dmaControlReg()** (2 connections) — `src/io/TtScsi.hpp`
-- **.dmaCount()** (2 connections) — `src/io/TtScsi.hpp`
-- **.dmaPointer()** (2 connections) — `src/io/TtScsi.hpp`
-- **TtScsi::resetDmac()** (2 connections) — `src/io/TtScsi.cpp`
-- **2026-12-04 — Falcon030 : SCSI 5380 par le DMA ST ; TT : MC68881 au choix** (2 connections) — `CHANGELOG.md`
-- **array** (1 connections)
-- **string** (1 connections)
-- **Ncr5380** (1 connections)
-- **count_** (1 connections) — `src/io/TtScsi.hpp`
-- **dmaControl_** (1 connections) — `src/io/TtScsi.hpp`
-- **pointer_** (1 connections) — `src/io/TtScsi.hpp`
-- **residue_** (1 connections) — `src/io/TtScsi.hpp`
+- **Machine.cpp** (119 connections) — `src/core/Machine.cpp`
+- **.serializeState()** (78 connections) — `src/core/Machine.hpp`
+- **.restartLostSession_()** (40 connections) — `src/core/Machine.hpp`
+- **StateArchive** (37 connections) — `src/core/StateArchive.hpp`
+- **drawStatusBar()** (26 connections) — `src/gui/AppLoop.cpp`
+- **.stateMatchesSession_()** (24 connections) — `src/core/Machine.hpp`
+- **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
+- **.loadStateBody_()** (23 connections) — `src/core/Machine.hpp`
+- **.loadStateWithMedia()** (22 connections) — `src/core/Machine.hpp`
+- **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
+- **.wakestate()** (19 connections) — `src/core/Shifter.hpp`
+- **size_t** (18 connections)
+- **.raw()** (17 connections) — `src/core/StateArchive.hpp`
+- **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
+- **present()** (16 connections) — `src/gui/LevelsWindow.cpp`
+- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
+- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
+- **.adjustMachineForTos()** (14 connections) — `src/core/Machine.hpp`
+- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
+- **.arr()** (14 connections) — `src/core/StateArchive.hpp`
+- **loadAdoptingWakeState()** (14 connections) — `src/gui/AppLoop.cpp`
+- **.enabled()** (13 connections) — `src/io/Ne2000.hpp`
+- **machineHasWakeState()** (13 connections) — `src/core/MachineType.hpp`
+- **.appendState_()** (12 connections) — `src/core/Machine.hpp`
+- **.stateWithMediaConfig()** (12 connections) — `src/core/Machine.hpp`
+- *... and 110 more nodes in this community*
 
 ## Relationships
 
-- [Community 548](Community_548.md) (8 shared connections)
-- [Community 10](Community_10.md) (8 shared connections)
-- [Community 575](Community_575.md) (6 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 464](Community_464.md) (4 shared connections)
-- [Community 771](Community_771.md) (4 shared connections)
-- [Community 172](Community_172.md) (4 shared connections)
-- [Community 592](Community_592.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 207](Community_207.md) (2 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
+- [Community 10](Community_10.md) (55 shared connections)
+- [Community 359](Community_359.md) (44 shared connections)
+- [Community 592](Community_592.md) (34 shared connections)
+- [Community 575](Community_575.md) (31 shared connections)
+- [Community 541](Community_541.md) (27 shared connections)
+- [Community 13](Community_13.md) (20 shared connections)
+- [Community 757](Community_757.md) (19 shared connections)
+- [Community 207](Community_207.md) (19 shared connections)
+- [Community 51](Community_51.md) (16 shared connections)
+- [Community 47](Community_47.md) (15 shared connections)
+- [Community 464](Community_464.md) (14 shared connections)
+- [Community 292](Community_292.md) (12 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/DebugReport.cpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
+- `docs/CYCLE_ACCURACY.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/NatFeats.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/StateArchive.hpp`
+- `src/gui/App.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/LevelsWindow.cpp`
+- `src/gui/NetDiskNotice.cpp`
+- `src/io/Acsi.hpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Isp1160.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (46%)
-- INFERRED: 52 (54%)
+- EXTRACTED: 419 (48%)
+- INFERRED: 449 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

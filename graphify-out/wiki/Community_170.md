@@ -1,6 +1,6 @@
 # Community 170
 
-> 39 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -24,27 +24,27 @@
 - **testRegisters()** (11 connections) — `tests/videl_logic.cpp`
 - **w16()** (11 connections) — `tests/videl_logic.cpp`
 - **.read8()** (10 connections) — `src/core/Videl.hpp`
+- **.serialize()** (10 connections) — `src/core/Videl.hpp`
 - **.pictureWidth()** (10 connections) — `src/core/Videl.hpp`
 - **checkMode()** (10 connections) — `tests/videl_logic.cpp`
 - **testFraming()** (10 connections) — `tests/videl_logic.cpp`
 - **w8()** (9 connections) — `tests/videl_logic.cpp`
-- **.setMonitor()** (8 connections) — `src/core/Videl.hpp`
-- *... and 14 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 82](Community_82.md) (26 shared connections)
-- [Community 127](Community_127.md) (20 shared connections)
+- [Community 82](Community_82.md) (25 shared connections)
+- [Community 127](Community_127.md) (18 shared connections)
 - [Community 592](Community_592.md) (10 shared connections)
 - [Community 714](Community_714.md) (8 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 373](Community_373.md) (3 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 373](Community_373.md) (4 shared connections)
+- [Community 510](Community_510.md) (4 shared connections)
 - [Community 357](Community_357.md) (3 shared connections)
-- [Community 212](Community_212.md) (3 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
+- [Community 182](Community_182.md) (3 shared connections)
 - [Community 710](Community_710.md) (3 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 771](Community_771.md) (3 shared connections)
-- [Community 5](Community_5.md) (2 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 140 (54%)
-- INFERRED: 117 (46%)
+- EXTRACTED: 143 (54%)
+- INFERRED: 121 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

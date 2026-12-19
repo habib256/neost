@@ -20,8 +20,7 @@
 
 ## Relationships
 
-- [Community 98](Community_98.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
 
 ## Source Files
 

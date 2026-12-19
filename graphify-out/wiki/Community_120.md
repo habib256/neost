@@ -1,10 +1,12 @@
 # Community 120
 
-> 34 nodes
+> 38 nodes
 
 ## Key Concepts
 
+- **joy_core()** (14 connections) — `tools/run_libretro.py`
 - **press()** (14 connections) — `tools/run_libretro.py`
+- **case_ikbd_real_joystick()** (12 connections) — `tools/run_libretro.py`
 - **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
 - **case_input_devices()** (7 connections) — `tools/run_libretro.py`
 - **case_input_keys()** (7 connections) — `tools/run_libretro.py`
@@ -27,16 +29,15 @@
 - **text_mask()** (1 connections) — `tools/run_libretro.py`
 - **Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste…** (1 connections) — `tools/run_libretro.py`
 - **Le clavier et un bouton de manette tiennent la même touche Atari.** (1 connections) — `tools/run_libretro.py`
-- **Le Shift du clavier virtuel est indépendant de la touche physique.** (1 connections) — `tools/run_libretro.py`
-- **Les mesures du frontend restent hors des états et séparent les appels cachés.** (1 connections) — `tools/run_libretro.py`
-- *... and 9 more nodes in this community*
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (21 shared connections)
-- [Community 19](Community_19.md) (11 shared connections)
+- [Community 646](Community_646.md) (23 shared connections)
+- [Community 19](Community_19.md) (9 shared connections)
 - [Community 104](Community_104.md) (7 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
+- [Community 52](Community_52.md) (3 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
 - [Community 394](Community_394.md) (1 shared connections)
 
 ## Source Files
@@ -45,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 83 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 95 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

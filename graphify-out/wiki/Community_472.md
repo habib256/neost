@@ -1,11 +1,13 @@
 # Community 472
 
-> 16 nodes
+> 23 nodes
 
 ## Key Concepts
 
 - **MachinePreset** (19 connections) — `src/core/MachinePresets.hpp`
+- **PresetMonitor** (8 connections) — `src/core/MachinePresets.hpp`
 - **isWorkstationPreset()** (3 connections) — `src/core/MachinePresets.hpp`
+- **presetFalconMonitorId()** (2 connections) — `src/core/MachinePresets.cpp`
 - **emuTosOnly** (1 connections) — `src/core/MachinePresets.hpp`
 - **falconBootMode** (1 connections) — `src/core/MachinePresets.hpp`
 - **falconCpu** (1 connections) — `src/core/MachinePresets.hpp`
@@ -20,23 +22,26 @@
 - **monitor** (1 connections) — `src/core/MachinePresets.hpp`
 - **note** (1 connections) — `src/core/MachinePresets.hpp`
 - **workstationDir** (1 connections) — `src/core/MachinePresets.hpp`
+- **Color** (1 connections) — `src/core/MachinePresets.hpp`
+- **Mono** (1 connections) — `src/core/MachinePresets.hpp`
+- **Rgb** (1 connections) — `src/core/MachinePresets.hpp`
+- **Tv** (1 connections) — `src/core/MachinePresets.hpp`
+- **Vga** (1 connections) — `src/core/MachinePresets.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 207](Community_207.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
-- [Community 723](Community_723.md) (1 shared connections)
-- [Community 273](Community_273.md) (1 shared connections)
+- [Community 359](Community_359.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
 
 ## Source Files
 
+- `src/core/MachinePresets.cpp`
 - `src/core/MachinePresets.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

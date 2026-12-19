@@ -1,52 +1,63 @@
 # Community 189
 
-> 37 nodes
+> 67 nodes
 
 ## Key Concepts
 
-- **Registers** (19 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Restart** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::disassembleSR()** (2 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
-- **caar** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **cacr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **dfc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **ipl** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **isp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **msp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pc0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **prev_pc0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **sfc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **sr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **usp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **vbr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **entrySsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **entryUsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **fault** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **framePC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **frameSp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **frameSr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pre** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- *... and 12 more nodes in this community*
+- **DriveSoundMix** (40 connections) — `src/audio/DriveSoundMix.hpp`
+- **testMediaState()** (27 connections) — `tests/libretro_frontier_logic.cpp`
+- **DriveSoundMix.cpp** (24 connections) — `src/audio/DriveSoundMix.cpp`
+- **.load()** (11 connections) — `src/audio/DriveSoundMix.hpp`
+- **DriveSound.cpp** (10 connections) — `src/audio/DriveSound.cpp`
+- **Set** (9 connections) — `src/audio/DriveSoundMix.hpp`
+- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
+- **.detect()** (6 connections) — `src/audio/DriveSoundMix.hpp`
+- **Voice** (5 connections) — `src/audio/DriveSoundMix.hpp`
+- **.render()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.onEvent()** (5 connections) — `src/audio/DriveSoundMix.hpp`
+- **makeMachine()** (5 connections) — `tests/libretro_frontier_logic.cpp`
+- **writeFile()** (5 connections) — `tests/libretro_frontier_logic.cpp`
+- **string** (5 connections)
+- **size_t** (5 connections)
+- **.fromName()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **.mix()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **.setMotor()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **.setSeekStepMs()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **readFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
+- **.folder()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.name()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.setInterval()** (3 connections) — `src/core/Rewind.hpp`
+- **.setPictures()** (3 connections) — `src/core/Rewind.hpp`
+- **.clickFrames()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 16](Community_16.md) (4 shared connections)
-- [Community 2](Community_2.md) (4 shared connections)
-- [Community 8](Community_8.md) (3 shared connections)
-- [Community 412](Community_412.md) (1 shared connections)
+- [Community 757](Community_757.md) (15 shared connections)
+- [Community 47](Community_47.md) (11 shared connections)
+- [Community 645](Community_645.md) (7 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 575](Community_575.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
+- [Community 294](Community_294.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraDasm_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `src/audio/DriveSound.cpp`
+- `src/audio/DriveSound.hpp`
+- `src/audio/DriveSoundMix.cpp`
+- `src/audio/DriveSoundMix.hpp`
+- `src/core/Rewind.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 128 (80%)
+- INFERRED: 32 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,57 +1,60 @@
 # Community 89
 
-> 45 nodes
+> 84 nodes
 
 ## Key Concepts
 
 - **Ne2000** (91 connections) — `src/io/Ne2000.hpp`
+- **Ne2000.cpp** (35 connections) — `src/io/Ne2000.cpp`
+- **.deliverFrame()** (8 connections) — `src/io/Ne2000.hpp`
+- **.serialize()** (8 connections) — `src/io/Ne2000.hpp`
+- **.readReg()** (7 connections) — `src/io/Ne2000.hpp`
+- **.setIsr()** (7 connections) — `src/io/Ne2000.hpp`
+- **.writeReg()** (7 connections) — `src/io/Ne2000.hpp`
+- **.remoteDmaWriteByte()** (6 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::transmit()** (6 connections) — `src/io/Ne2000.cpp`
+- **Ne2000::powerCycle()** (5 connections) — `src/io/Ne2000.cpp`
+- **Ne2000::remoteDmaReadByte()** (5 connections) — `src/io/Ne2000.cpp`
 - **NetBackend** (4 connections) — `src/io/Ne2000.hpp`
-- **.backend()** (2 connections) — `src/io/Ne2000.hpp`
-- **.irqAsserted()** (2 connections) — `src/io/Ne2000.hpp`
-- **.poll()** (1 connections) — `src/io/Ne2000.hpp`
-- **.powerCycle()** (1 connections) — `src/io/Ne2000.hpp`
-- **.mac()** (1 connections) — `src/io/Ne2000.hpp`
-- **vector** (1 connections)
-- **bnry_** (1 connections) — `src/io/Ne2000.hpp`
-- **bpage_** (1 connections) — `src/io/Ne2000.hpp`
-- **clda_** (1 connections) — `src/io/Ne2000.hpp`
-- **cntr_** (1 connections) — `src/io/Ne2000.hpp`
-- **config0_** (1 connections) — `src/io/Ne2000.hpp`
-- **config1_** (1 connections) — `src/io/Ne2000.hpp`
-- **config2_** (1 connections) — `src/io/Ne2000.hpp`
-- **config3_** (1 connections) — `src/io/Ne2000.hpp`
-- **cr_** (1 connections) — `src/io/Ne2000.hpp`
-- **cr9346_** (1 connections) — `src/io/Ne2000.hpp`
-- **curr_** (1 connections) — `src/io/Ne2000.hpp`
-- **dcr_** (1 connections) — `src/io/Ne2000.hpp`
-- **imr_** (1 connections) — `src/io/Ne2000.hpp`
-- **irq_** (1 connections) — `src/io/Ne2000.hpp`
-- **isr_** (1 connections) — `src/io/Ne2000.hpp`
-- **kDefaultMac** (1 connections) — `src/io/Ne2000.hpp`
-- **kMemSize** (1 connections) — `src/io/Ne2000.hpp`
-- *... and 20 more nodes in this community*
+- **.loadProm()** (4 connections) — `src/io/Ne2000.hpp`
+- **.page3Write()** (4 connections) — `src/io/Ne2000.hpp`
+- **.localDmaOff()** (4 connections) — `src/io/Ne2000.hpp`
+- **.advanceRemoteDma()** (3 connections) — `src/io/Ne2000.hpp`
+- **.cartRead()** (3 connections) — `src/io/Ne2000.hpp`
+- **.loadConfig()** (3 connections) — `src/io/Ne2000.hpp`
+- **.multicastHit()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page0Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page0Write()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page1Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page1Write()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page3Read()** (3 connections) — `src/io/Ne2000.hpp`
+- *... and 59 more nodes in this community*
 
 ## Relationships
 
-- [Community 470](Community_470.md) (17 shared connections)
-- [Community 579](Community_579.md) (12 shared connections)
-- [Community 660](Community_660.md) (7 shared connections)
-- [Community 100](Community_100.md) (7 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
+- [Community 69](Community_69.md) (7 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 291](Community_291.md) (4 shared connections)
+- [Community 268](Community_268.md) (3 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 645](Community_645.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 97](Community_97.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
+- `src/io/Ne2000.cpp`
 - `src/io/Ne2000.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 89 (94%)
-- INFERRED: 6 (6%)
+- EXTRACTED: 139 (80%)
+- INFERRED: 34 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---
