@@ -476,6 +476,19 @@ CASES = {
                     ["[tos] dropped opened_a.img: EmuTOS 192 KB UK, unlisted checksum, copied to ",
                      "[tos] dropped opened_a.img: EmuTOS 192 KB UK, unlisted checksum, already in ",
                      "neost-harness/roms/opened_a.img on st", "live reconfigure"], ["apply refused"]),
+    # TOS rangé par « Install a TOS » dans le roms/ de l'utilisateur (ici EmuTOS 512 Ko, dernier octet
+    # changé ; le roms/ du banc n'a qu'EmuTOS 256 Ko) : la page ROM le liste sous « Your TOS images »,
+    # et le Falcon de la barre d'outils le prend (avant : « No TOS for the Falcon 030 in roms/ »).
+    "user-rom-selector": (["wait 30", "key ctrl+alt+o", "wait 10"] + click("Install a TOS>Not now")
+                          + palette("rom and tos")
+                          + ["shot {shots}/user-rom-selector"] + click("Configuration>##opened_a.img")
+                          + click("Configuration>*Apply and restart") + ["wait 30"],
+                          ["[tos] dropped opened_a.img: EmuTOS 512 KB UK", "neost-harness/roms/opened_a.img (512 KB", "live reconfigure"],
+                          ["apply refused"]),
+    "user-rom-preset": (["wait 30", "key ctrl+alt+o", "wait 10"] + click("Install a TOS>Not now")
+                        + palette("falcon 030 (restarts)") + ["wait 60"],
+                        ["[tos] dropped opened_a.img: EmuTOS 512 KB UK", "[main] model falcon: falcon, 4m, opened_a.img"],
+                        ["no TOS in roms/"]),
     # Bandes Spectrum 512 : la palette change à chaque ligne, l'éditeur prévient.
     # Puis à l'arrêt, un trait : l'écran le montre avec la palette de chaque colonne (rasters).
     "paint-raster": (["key ctrl+alt+o", "wait 400"] + palette("open paint editor") + ["wait 20", "state paint-raster"]
@@ -492,7 +505,8 @@ CASE_ROM = {name: "roms/etos192uk.img" for name in ("wakestate-st", "wakestate-w
                                                     "debugger-dwarf", "debugger-dwarf-gcc")}
 CASE_ENV = {"wakestate-ws1": {"NEOST_WS": "1"}}
 # Disquette ouverte par Ctrl+Alt+O (disks/etalons/), cuddly_demos.msa sinon.
-CASE_DISK = {"tos-install": "../../roms/etos192uk.img", "net-disk-decline": "../sting_ethernec.st", "net-disk-plug": "../sting_ethernec.st",
+CASE_DISK = {"tos-install": "../../roms/etos192uk.img", "user-rom-selector": "../../roms/etos512uk.img",
+             "user-rom-preset": "../../roms/etos512uk.img", "net-disk-decline": "../sting_ethernec.st", "net-disk-plug": "../sting_ethernec.st",
              "net-disk-port-taken": "../sting_ethernec.st", "paint-raster": "spec512_bands.st", "paint-ste-scroll": "scroll_336.st", "paint-overscan": "overscan_top.st"}
 # Configuration lue au lieu de --no-config (le modèle par défaut est le ST, même sous EmuTOS 256 Ko).
 CASE_CFG = {"net-disk-port-taken": f"machine=st\nuiVersion=5\ncart={ROOT / 'disks' / 'etalons' / 'selftest_cart.bin'}\n",
@@ -652,7 +666,13 @@ def run(gui, name, commands, expected, forbidden):
         if name == "saved-game-setup":
             (Path(tmp) / "neost").mkdir()
             (Path(tmp) / "neost" / "neost.cfg").write_text('library_boot="' + str(disk).replace("\\", "\\\\") + '" "roms/etos256uk.img"\n')
-        if name == "tos-install":
+        if name in ("user-rom-selector", "user-rom-preset"):
+            # roms/ du banc : EmuTOS 256 Ko seulement (aucun TOS de Falcon).
+            cwd = Path(tmp)
+            (cwd / "roms").mkdir()
+            shutil.copy(ROOT / "roms" / "etos256uk.img", cwd / "roms")
+            args[:2] = [str(Path(gui).resolve()), str(cwd / "roms" / "etos256uk.img")]
+        if name in ("tos-install", "user-rom-selector", "user-rom-preset"):
             # Une image absente des dossiers roms/ : EmuTOS dont le dernier octet de remplissage change.
             data = bytearray(disk.read_bytes())
             data[-1] ^= 0x01

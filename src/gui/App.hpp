@@ -38,6 +38,7 @@
 #include <ctime>
 #include <deque>
 #include <filesystem>
+#include <functional>
 #include <map>
 #include <memory>
 #include <optional>
@@ -594,11 +595,16 @@ struct App {
         bool banner = false;               // bandeau de démarrage affiché (journal : vu, puis retiré)
         bool help = false;                 // message d'aide de l'arrivée au bureau, ouvert
         bool helpShown = false;            // déjà montré par ce processus
-        enum class Then : uint8_t { None, Stay, Quit, Model };
-        Then ask = Then::None;             // question ouverte : fermeture ou changement de modèle
+        // Quit : fermeture de la fenêtre ; Model : modèle de la barre d'outils ; State : reprise
+        // d'un état sauvegardé ; Apply : réglages appliqués (redémarrage) ; Rom : autre TOS
+        // (fenêtre ROMs, ROM déposée puis « Install a TOS », page ROM de la configuration).
+        enum class Then : uint8_t { None, Stay, Quit, Model, State, Apply, Rom };
+        Then ask = Then::None;             // question ouverte : fermeture, modèle, état, réglages
         Then then = Then::None;            // ce qui suit l'arrêt demandé
         int thenPreset = -1;               // modèle à ouvrir après l'arrêt
         int resumePreset = -1;             // modèle à appliquer au tour suivant, sans reposer la question
+        std::function<void()> resume;      // State, Apply, Rom : la demande retenue, rejouée après l'arrêt
+        bool passOnce = false;             // la demande rejouée passe une fois sans reposer la question
         bool closeConfirmed = false;       // fermeture déjà décidée : ne plus intercepter
         bool poweredOff = false;           // l'invité s'est éteint : la machine ne tourne plus
         bool restartReq = false;           // « Start again » : remise sous tension en fin de tour
@@ -766,7 +772,8 @@ std::vector<std::string> archiveDisks(App& A, const std::string& archive, std::s
 std::string mountableFloppy(App& A, const std::string& path, std::string* gemdosDir = nullptr);
 // ROM par défaut d'un modèle : EmuTOS 256 Ko pour STE/MegaSTE, 192 Ko sinon.
 std::string pickTosForMachine(const std::string& machine, const std::string& current,
-                              const std::string& exeDir, const std::string& romsDir);
+                              const std::string& exeDir, const std::string& romsDir,
+                              const std::string& userRomsDir = {});
 // Clé ide_order= / ide2_order= → ordre des octets d'une unité IDE (auto si inconnue).
 FalconIde::ByteOrder ideByteOrder(const std::string& v);
 void loadRtcFromConfig(Machine& m, const neost::appconfig::Config& c);
@@ -782,6 +789,9 @@ bool loadStateAdopting(App& A, const std::string& path);
 // ─── Session Workstation (gui/WorkstationSession.cpp) ───────────────────────
 void onWindowClose(GLFWwindow* w);                 // bouton de fermeture, Cmd+Q : question si FreeMiNT tourne
 bool workstationHoldModelChange(App& A, int preset);   // vrai : question posée, changement retenu
+// State, Apply, Rom : vrai si FreeMiNT tourne, la question est posée et `resume` retenue ; elle
+// sera rejouée après l'arrêt propre ou l'extinction, et passera alors sans question.
+bool workstationHold(App& A, App::WorkstationRun::Then kind, std::function<void()> resume);
 bool workstationFastPacing(App& A);                // vrai : ce tour joue au rythme de l'hôte
 void workstationBeforeFrame(App& A);               // avant chaque trame émulée (touches de l'arrêt)
 void workstationAfterFrame(App& A);                // après chaque trame émulée (suivi, arrêt)

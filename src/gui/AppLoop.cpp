@@ -778,6 +778,11 @@ bool loadStateAdopting(App& A, const std::string& path) {
 // l'en-tête porte la clé, les ports et le FDC rapide (v60), un état se refuse pour bien
 // des raisons, et l'utilisateur ne pouvait pas savoir laquelle corriger.
 static bool loadQuickState(App& A, const char* okText, int slot = 0) {
+    // Workstation en marche : la question d'abord (arrêt propre, extinction, annulation) ; la
+    // reprise retenue revient ici après l'arrêt ou l'extinction, sans la reposer.
+    if (workstationHold(A, App::WorkstationRun::Then::State,
+                        [&A, text = std::string(okText), slot] { loadQuickState(A, text.c_str(), slot); }))
+        return false;
     Machine& machine = *A.machine;
     const std::string path = stateSlotPath(A, slot);
     // loadStateFile ne touche pas au motif quand le fichier manque ou ne se lit pas :
@@ -795,6 +800,7 @@ static bool loadQuickState(App& A, const char* okText, int slot = 0) {
             return false;
         }
         if (ok)                                    A.stateMsg = okText;
+        if (ok) A.ws.poweredOff = false;          // Workstation éteinte : l'état repris tourne
         else if (!machine.lastStateError().empty()) A.stateMsg = "State refused: " + machine.lastStateError();
         else                                       A.stateMsg = "State file unreadable";
     }
@@ -988,6 +994,9 @@ static void prepareConfigUi(App& A, Frame& F) {
     // ouvertures de la fenêtre.
     static ConfigUi cfgUi;
     cfgUi.disksDir = disksDir; cfgUi.cartsDir = cartsDir; cfgUi.romsDir = romsDir;
+    // roms/ de l'utilisateur (« Install a TOS ») : chemin seulement, rien n'est créé ici.
+    static const std::string userRoms = userRomsDirPath(A);
+    cfgUi.userRomsDir = userRoms;
     cfgUi.compDisks = &A.compDisks;
     cfgUi.hdDir    = hdDir;    cfgUi.gemdosDir = gemdosDir;
     // Résolu à la PREMIÈRE trame, donc après le saveConfig de démarrage : c'est lui
@@ -2166,6 +2175,18 @@ static void consumeApplyRequests(App& A, Frame& F) {
     const std::string& romsDir = A.romsDir;
     bool& reqRebuild = F.reqRebuild;
     ConfigUi& cfgUi = *F.cfgUi;
+    // Workstation en marche : réglages et TOS passent par la question (arrêt propre,
+    // extinction, annulation) ; la demande retenue revient après l'arrêt, sans la reposer.
+    // Un TOS déposé sur la fenêtre arrive ici par « Install a TOS » (reqApply).
+    if (cfgUi.reqWorkstation
+        && workstationHold(A, App::WorkstationRun::Then::Apply, [&cfgUi] { cfgUi.reqWorkstation = true; }))
+        cfgUi.reqWorkstation = false;
+    if (cfgUi.reqApply) {
+        const bool otherRom = !sameRom(cfgUi.pendRom, cfg.rom, exeDir);
+        if (workstationHold(A, otherRom ? App::WorkstationRun::Then::Rom : App::WorkstationRun::Then::Apply,
+                            [&cfgUi] { cfgUi.reqApply = true; }))
+            cfgUi.reqApply = false;
+    }
     if (cfgUi.reqWorkstation) {
         cfgUi.reqWorkstation = false;
         auto next = cfgUi.pendWorkstation;
@@ -2206,7 +2227,7 @@ static void consumeApplyRequests(App& A, Frame& F) {
     if (cfgUi.reqApply) {
         cfgUi.reqApply = false;
         std::string rom = cfgUi.pendRom;
-        const std::string autoRom = pickTosForMachine(cfgUi.pendMachine, rom, exeDir, romsDir);
+        const std::string autoRom = pickTosForMachine(cfgUi.pendMachine, rom, exeDir, romsDir, cfgUi.userRomsDir);
         if (!autoRom.empty()) rom = autoRom;
         // ROM vérifiée AVANT de toucher à cfg : un préréglage dont aucun candidat n'est
         // installé (pickPresetRom rend alors le premier) ou une ROM retirée depuis la
@@ -3967,10 +3988,12 @@ static void applyRequests(App& A, Frame& F) {
             const neost::MachinePreset& p = all[F.reqMachinePreset];
             std::string rom = F.presetRom;
             if (rom.empty() || !romLoadable(rom, p.machine))
-                rom = pickRomForPreset(F.cfgUi ? F.cfgUi->romsDir : std::string("roms"), resolveData(cfg.rom, exeDir), p);
+                rom = pickRomForPreset(F.cfgUi ? F.cfgUi->romsDir : std::string("roms"), resolveData(cfg.rom, exeDir), p,
+                                       F.cfgUi ? F.cfgUi->userRomsDir : std::string());
             if (rom.empty()) {
-                A.stateMsg = std::string("No TOS for the ") + p.label + " in roms/"
+                A.stateMsg = std::string("No TOS for the ") + p.label + " in roms/ or your roms folder"
                            + (p.emuTosOnly ? " (needs EmuTOS 512 KB)" : "");
+                std::fprintf(stderr, "[main] model %s: no TOS in roms/ nor in the user roms folder\n", p.id);
                 A.stateMsgFrames = 300;
             } else if (const bool fromWorkstation = bool(A.workstationLock); A.leaveWorkstationPreset()) {
                 if (fromWorkstation) F.reqPeripherals = true;

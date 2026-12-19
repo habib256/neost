@@ -141,8 +141,23 @@ static std::vector<fs::path> tosPaths(const std::string& romsDir) {
     return paths;
 }
 
-static void scanRoms(const std::string& romsDir, std::vector<fs::path>& ok, std::vector<neost::TosInfo>& infos) {
-    for (const auto& p : tosPaths(romsDir)) {
+// Les deux dossiers de TOS : roms/ (paquet ou dépôt) d'abord, puis celui de l'utilisateur, où
+// « Install a TOS » range les images déposées. À égalité, pickTosForMachine garde le premier.
+static bool distinctRomsDir(const std::string& romsDir, const std::string& userDir) {
+    std::error_code ec;
+    if (userDir.empty() || !fs::is_directory(userDir, ec)) return false;
+    return !fs::equivalent(romsDir, userDir, ec);
+}
+static std::vector<fs::path> tosPaths(const std::string& romsDir, const std::string& userDir) {
+    std::vector<fs::path> paths = tosPaths(romsDir);
+    if (distinctRomsDir(romsDir, userDir))
+        for (fs::path& p : tosPaths(userDir)) paths.push_back(std::move(p));
+    return paths;
+}
+
+static void scanRoms(const std::string& romsDir, const std::string& userDir, std::vector<fs::path>& ok,
+                     std::vector<neost::TosInfo>& infos) {
+    for (const auto& p : tosPaths(romsDir, userDir)) {
         neost::TosInfo t;
         if (neost::readTosInfo(p.string(), t)) { infos.push_back(t); ok.push_back(p); }
     }
@@ -151,12 +166,12 @@ static void scanRoms(const std::string& romsDir, std::vector<fs::path>& ok, std:
 // TOS d'un modèle de la barre d'outils : la règle est dans le cœur (pickTosForPreset :
 // TOS d'Atari d'origine, à défaut l'EmuTOS de sa taille, pays de la ROM courante).
 std::string pickRomForPreset(const std::string& romsDir, const std::string& curRom,
-                             const neost::MachinePreset& p) {
+                             const neost::MachinePreset& p, const std::string& userRomsDir) {
     neost::TosInfo cur;
     const bool haveCur = neost::readTosInfo(curRom, cur);
     std::vector<fs::path> ok;
     std::vector<neost::TosInfo> infos;
-    scanRoms(romsDir, ok, infos);
+    scanRoms(romsDir, userRomsDir, ok, infos);
     const int i = neost::pickTosForPreset(p, haveCur ? &cur : nullptr, infos);
     return i < 0 ? std::string() : ok[static_cast<std::size_t>(i)].string();
 }
@@ -169,10 +184,12 @@ static void pickRomForMachine(ConfigUi& ui, const std::string& machineId, const 
     if (haveCur && neost::tosRunsMachine(cur, m)) return;
     std::vector<fs::path> ok;
     std::vector<neost::TosInfo> infos;
-    scanRoms(ui.romsDir, ok, infos);
+    scanRoms(ui.romsDir, ui.userRomsDir, ok, infos);
     const int i = neost::pickTosForMachine(m, haveCur ? &cur : nullptr, infos);
     if (i < 0) {
-        ui.romAutoNote = "No TOS for this model in " + ui.romsDir + "/ - ROM left unchanged.";
+        ui.romAutoNote = "No TOS for this model in " + ui.romsDir + "/"
+                       + (distinctRomsDir(ui.romsDir, ui.userRomsDir) ? " or " + ui.userRomsDir + "/" : std::string())
+                       + " - ROM left unchanged.";
         return;
     }
     ui.pendRom = ok[static_cast<std::size_t>(i)].string();
@@ -623,48 +640,63 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     case kCfgRom: {
         if (!ui.romAutoNote.empty())
             ImGui::TextColored(theme::palette().info, ICON_FA_INFO_CIRCLE " %s", ui.romAutoNote.c_str());
-        ImGui::TextDisabled("TOS images in %s/", fs::path(ui.romsDir).lexically_normal().string().c_str());
-        std::error_code ec;
-        if (fs::is_directory(ui.romsDir, ec)) {
-            for (const auto& p : tosPaths(ui.romsDir)) {
-                const std::string name = p.filename().string();
-                const bool selected = sameRom(ui.pendRom, p.string(), A.exeDir);
-                // RadioButton ne replie pas son libellé. Séparer le nom cliquable
-                // pour que les noms longs restent lisibles dans le panneau ancré.
-                ImGui::PushID(name.c_str());
-                const bool clicked = ImGui::RadioButton("##tos", selected);
-                ImGui::SameLine();
-                ImGui::AlignTextToFramePadding();
-                const float available = ImGui::GetContentRegionAvail().x;
-                ImGui::TextUnformatted(name.c_str());
-                if ((clicked || ImGui::IsItemClicked()) && !selected) {
-                    ui.pendRom = p.string();
-                    pickMachineForRom(ui);
-                }
-                ImGui::PopID();
-
-                neost::TosInfo info;
-                const auto model = parseMachine(ui.pendMachine);
-                std::string note;
-                ImVec4 color = ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
-                if (!neost::readTosInfo(p.string(), info)) note = "Unreadable TOS header";
-                else if (const char* tgt = tosUnsupportedMachine(info.ver, info.emuTos, info.size, model)) {
-                    note = std::string("Requires ") + tgt + " hardware";
-                    color = theme::palette().danger;
-                } else if (!machineHas68030(model)) {
-                    note = info.ntsc ? "60 Hz NTSC" : "50 Hz PAL";
-                    if (info.ntsc) color = theme::palette().warn;
-                }
-                if (!note.empty()) {
-                    // SameLine au-delà de la limite de repli mettait un caractère par ligne.
-                    if (ImGui::CalcTextSize(name.c_str()).x + ImGui::GetStyle().ItemSpacing.x
-                        + ImGui::CalcTextSize(note.c_str()).x <= available)
-                        ImGui::SameLine();
-                    ImGui::TextColored(color, "%s", note.c_str());
-                }
+        // Une ligne par image : roms/ (paquet ou dépôt), puis le roms/ de l'utilisateur, où
+        // « Install a TOS » range les images déposées.
+        auto romRow = [&](const fs::path& p) {
+            const std::string name = p.filename().string();
+            const bool selected = sameRom(ui.pendRom, p.string(), A.exeDir);
+            // RadioButton ne replie pas son libellé. Séparer le nom cliquable
+            // pour que les noms longs restent lisibles dans le panneau ancré.
+            ImGui::PushID(name.c_str());
+            const bool clicked = ImGui::RadioButton(("##" + name).c_str(), selected);   // libellé : harnais
+            ImGui::SameLine();
+            ImGui::AlignTextToFramePadding();
+            const float available = ImGui::GetContentRegionAvail().x;
+            ImGui::TextUnformatted(name.c_str());
+            if ((clicked || ImGui::IsItemClicked()) && !selected) {
+                ui.pendRom = p.string();
+                pickMachineForRom(ui);
             }
+            ImGui::PopID();
+
+            neost::TosInfo info;
+            const auto model = parseMachine(ui.pendMachine);
+            std::string note;
+            ImVec4 color = ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
+            if (!neost::readTosInfo(p.string(), info)) note = "Unreadable TOS header";
+            else if (const char* tgt = tosUnsupportedMachine(info.ver, info.emuTos, info.size, model)) {
+                note = std::string("Requires ") + tgt + " hardware";
+                color = theme::palette().danger;
+            } else if (!machineHas68030(model)) {
+                note = info.ntsc ? "60 Hz NTSC" : "50 Hz PAL";
+                if (info.ntsc) color = theme::palette().warn;
+            }
+            if (!note.empty()) {
+                // SameLine au-delà de la limite de repli mettait un caractère par ligne.
+                if (ImGui::CalcTextSize(name.c_str()).x + ImGui::GetStyle().ItemSpacing.x
+                    + ImGui::CalcTextSize(note.c_str()).x <= available)
+                    ImGui::SameLine();
+                ImGui::TextColored(color, "%s", note.c_str());
+            }
+        };
+        std::error_code ec;
+        ImGui::TextDisabled("TOS images in %s/", fs::path(ui.romsDir).lexically_normal().string().c_str());
+        if (fs::is_directory(ui.romsDir, ec)) {
+            for (const auto& p : tosPaths(ui.romsDir)) romRow(p);
         } else {
             ImGui::TextDisabled("(roms/ folder not found)");
+        }
+        if (distinctRomsDir(ui.romsDir, ui.userRomsDir)) {
+            const std::vector<fs::path> mine = tosPaths(ui.userRomsDir);
+            if (!mine.empty()) {
+                ImGui::Spacing();
+                ImGui::TextDisabled("Your TOS images in %s/", ui.userRomsDir.c_str());
+                for (const auto& p : mine) {
+                    ImGui::PushID("user");
+                    romRow(p);
+                    ImGui::PopID();
+                }
+            }
         }
         ImGui::Separator();
         if (machineHas68030(parseMachine(ui.pendMachine)))

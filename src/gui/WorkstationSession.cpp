@@ -2,8 +2,9 @@
 //  WorkstationSession.cpp — la NeoST Workstation vue du bureau :
 //    · démarrage accéléré jusqu'au bureau, et son bandeau de progression ;
 //    · message d'aide à l'arrivée du bureau (une fois) ;
-//    · arrêt propre de FreeMiNT : menu Machine, palette, fermeture de la fenêtre et
-//      changement de modèle, avec le choix « Shut down cleanly / Power off now / Cancel ».
+//    · arrêt propre de FreeMiNT : menu Machine, palette, fermeture de la fenêtre,
+//      changement de modèle, reprise d'un état, réglages appliqués et autre TOS (dont une
+//      ROM déposée), avec le choix « Shut down cleanly / Power off now / Cancel ».
 //
 //  Le suivi et la séquence d'arrêt sont dans src/WorkstationBoot.hpp (sources et grades).
 //  Seul le RYTHME change pendant le démarrage accéléré : les mêmes trames s'exécutent,
@@ -16,6 +17,8 @@
 #include <chrono>
 #include <cstdio>
 #include <cstring>
+#include <functional>
+#include <utility>
 
 #include "core/Machine.hpp"
 #include "core/MachinePresets.hpp"
@@ -46,6 +49,33 @@ void carryOn(App& A, Run::Then then, int preset) {
         glfwSetWindowShouldClose(A.window, GLFW_TRUE);
     } else if (then == Run::Then::Model) {
         A.ws.resumePreset = preset;
+    } else if (then == Run::Then::State || then == Run::Then::Apply || then == Run::Then::Rom) {
+        std::function<void()> resume = std::move(A.ws.resume);
+        A.ws.resume = nullptr;
+        if (resume) {
+            A.ws.passOnce = true;                      // consommé par workstationHold
+            resume();
+        }
+    }
+}
+
+const char* questionText(Run::Then t) {
+    switch (t) {
+    case Run::Then::Quit: return "Close NeoST?";
+    case Run::Then::Model: return "Change the model?";
+    case Run::Then::State: return "Load the saved state?";
+    case Run::Then::Apply: return "Apply the settings and restart?";
+    case Run::Then::Rom: return "Restart with another TOS?";
+    default: return "";
+    }
+}
+
+const char* logText(Run::Then t) {
+    switch (t) {
+    case Run::Then::State: return "state load";
+    case Run::Then::Apply: return "settings applied";
+    case Run::Then::Rom: return "TOS change";
+    default: return "request";
     }
 }
 
@@ -140,6 +170,7 @@ void drawStuck(App& A) {
         if (ImGui::Button("Cancel")) {
             ws.shutdown.cancel();
             ws.then = Run::Then::None;
+            ws.resume = nullptr;
         }
     }
     ImGui::End();
@@ -148,13 +179,16 @@ void drawStuck(App& A) {
 void drawQuestion(App& A) {
     Run& ws = A.ws;
     if (ws.ask == Run::Then::None) return;
-    if (!A.workstationGuestUp() || ws.shutdown.active()) { ws.ask = Run::Then::None; return; }
-    const bool quit = ws.ask == Run::Then::Quit;
+    if (!A.workstationGuestUp() || ws.shutdown.active()) {
+        ws.ask = Run::Then::None;
+        ws.resume = nullptr;
+        return;
+    }
     ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
     ImGui::SetNextWindowFocus();
     bool open = true;
     if (ImGui::Begin("NeoST Workstation is running", &open, kDialog)) {
-        ImGui::TextUnformatted(quit ? "Close NeoST?" : "Change the model?");
+        ImGui::TextUnformatted(questionText(ws.ask));
         ImGui::PushTextWrapPos(ImGui::GetFontSize() * 30.0f);
         ImGui::TextWrapped("FreeMiNT is still running. Shut it down cleanly so that it writes its disk. "
                            "Powering off now may lose recent changes and leaves the disk marked as unchecked.");
@@ -175,7 +209,10 @@ void drawQuestion(App& A) {
         if (ImGui::Button("Cancel")) open = false;
     }
     ImGui::End();
-    if (!open) ws.ask = Run::Then::None;
+    if (!open) {
+        ws.ask = Run::Then::None;
+        ws.resume = nullptr;
+    }
 }
 
 void drawPoweredOff(App& A) {
@@ -225,7 +262,8 @@ void drawHelp(App& A) {
             theme::dimWrapped("A middle click or Ctrl+Alt+G gives the mouse to the Atari, and takes it back.");
         theme::heading("Shutting down");
         theme::dimWrapped("Before you close NeoST, choose Machine > Shut down Workstation: FreeMiNT then writes its "
-                          "disk. NeoST also offers it when you close the window or change the model.");
+                          "disk. NeoST also offers it when you close the window, change the model, the TOS or the "
+                          "settings, or load a saved state.");
         ImGui::PopTextWrapPos();
         if (ImGui::Button("OK")) open = false;
     }
@@ -244,6 +282,7 @@ void App::workstationBootBegin() {
     ws.boot.start(*machine);
     ws.shutdown.cancel();
     ws.then = ws.ask = Run::Then::None;
+    ws.resume = nullptr;
     ws.fast = fastBootOverride >= 0 ? fastBootOverride == 1 : cfg.workstationFastBoot;
     ws.userInput = false;
     ws.poweredOff = false;
@@ -316,6 +355,20 @@ bool workstationHoldModelChange(App& A, int preset) {
     A.ws.ask = Run::Then::Model;
     A.ws.thenPreset = preset;
     std::fprintf(stderr, "[workstation] model change requested while FreeMiNT runs: asking\n");
+    return true;
+}
+
+bool workstationHold(App& A, Run::Then kind, std::function<void()> resume) {
+    if (std::exchange(A.ws.passOnce, false)) return false;   // demande rejouée : elle passe
+    if (A.kiosk || !A.workstationGuestUp() || A.ws.closeConfirmed) return false;
+    if (A.ws.shutdown.active()) {                      // arrêt déjà en cours : rien ne s'intercale
+        A.stateMsg = "The Workstation is shutting down. Try again once it is off.";
+        A.stateMsgFrames = 300;
+        return true;
+    }
+    A.ws.ask = kind;
+    A.ws.resume = std::move(resume);
+    std::fprintf(stderr, "[workstation] %s requested while FreeMiNT runs: asking\n", logText(kind));
     return true;
 }
 

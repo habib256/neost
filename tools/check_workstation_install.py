@@ -20,6 +20,11 @@ util/ConfigPath place alors neost.cfg et les bureaux dans ce dossier, comme pour
   4. Graphite, choisi à son tour, s'installe à côté et démarre en 1920 × 1080.
   5. Sans disque de départ : un dossier qui ne correspond pas n'est jamais remplacé, et
      « Open existing... » ouvre le profil installé.
+  6. FreeMiNT en marche, la même question que pour la fermeture garde la reprise d'un état
+     (Ctrl+Alt+F7), un TOS déposé sur la fenêtre puis choisi dans « Install a TOS », et les
+     réglages appliqués (page Workstation) : « Cancel » n'en exécute aucun ; « Shut down cleanly »
+     arrête FreeMiNT puis reprend l'état demandé ; « Power off now » applique le TOS aussitôt.
+     Seule cette étape : --only-guards.
 
   python3 tools/check_workstation_install.py [--gui build/neost] [--starter build/workstation] [--keep DIR]
 """
@@ -295,12 +300,56 @@ def check(args, work):
     print("PASS existing folder kept, Open existing... starts an installed Workstation")
 
 
+def guards(args, work):
+    exe = fake_package(work / "pkg", args.gui.resolve(), args.starter.resolve())
+    config = work / "config"
+    config.mkdir()
+    image = config / "neost" / "workstations" / "Ocean" / "workstation.img"
+    # TOS déposé : EmuTOS 192 Ko au dernier octet changé (absent des roms/ du paquet).
+    tos = work / "dropped.img"
+    data = bytearray((ROOT / "roms" / "etos192uk.img").read_bytes())
+    data[-1] ^= 1
+    tos.write_bytes(bytes(data))
+    env = {"NEOST_OPEN_FILE": str(tos)}
+    ask = "NeoST Workstation is running>"
+    log = launch(exe, config, palette("1440x900 ocean") + [DESKTOP_WAIT]
+                 + ["key ctrl+alt+f7", "wait 4", "shot " + str(work / "q_state"), f"item {ask}Cancel", "click left", "wait 6"]
+                 + ["key ctrl+alt+o", "wait 10", "item Install a TOS>ST", "click left", "wait 4",
+                    "shot " + str(work / "q_rom"), f"item {ask}Cancel", "click left", "wait 6"]
+                 + palette("workstation") + ["item Configuration>NatFeats", "wait 2", "click left", "wait 6",
+                                             "item Configuration>*Apply and restart", "wait 2", "click left", "wait 6",
+                                             "shot " + str(work / "q_apply"), f"item {ask}Cancel", "click left", "wait 6"]
+                 + palette("close configuration")
+                 + ["key ctrl+alt+f7", "wait 4", f"item {ask}Shut down cleanly", "click left", "wait 600"],
+                 20000, extra_env=env)
+    require(log, "[workstation] state load requested while FreeMiNT runs: asking",
+            "[workstation] TOS change requested while FreeMiNT runs: asking",
+            "[workstation] settings applied requested while FreeMiNT runs: asking",
+            "[workstation] FreeMiNT shut down cleanly", "[state] load ",
+            absent=("[workstation] settings applied; restarting machine", "| machine st |"))
+    if log.count("[workstation] state load requested while FreeMiNT runs: asking") != 2:
+        raise ValueError("Ctrl+Alt+F7 did not ask twice")
+    if log.count("[state] load ") != 1 or log.find("[state] load ") < log.find("[workstation] FreeMiNT shut down cleanly"):
+        raise ValueError("the state was loaded before the clean shutdown, or more than once")
+    if not fat_clean(image):
+        raise ValueError("C: not marked clean after Load state, Shut down cleanly")
+    print("PASS Load state, a dropped TOS and Apply ask first; Cancel keeps FreeMiNT running; "
+          "Shut down cleanly then loads the state, C: clean")
+    log = launch(exe, config, palette("1440x900 ocean") + [DESKTOP_WAIT]
+                 + ["key ctrl+alt+o", "wait 10", "item Install a TOS>ST", "click left", "wait 4",
+                    f"item {ask}Power off now", "click left", "wait 60"], 20000, extra_env=env)
+    require(log, "[workstation] TOS change requested while FreeMiNT runs: asking",
+            "[workstation] powered off without a clean shutdown", "dropped.img (192 KB", "| machine st |")
+    print("PASS a dropped TOS, Power off now: the machine restarts on that TOS at once")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--gui", type=Path, default=ROOT / "build" / ("neost.exe" if os.name == "nt" else "neost"))
     parser.add_argument("--starter", type=Path, default=ROOT / "build" / "workstation")
     parser.add_argument("--frames", type=int, default=4200)
     parser.add_argument("--keep", type=Path, help="new directory that keeps the package, profile and captures")
+    parser.add_argument("--only-guards", action="store_true", help="step 6 only: Load state, TOS and Apply ask first")
     args = parser.parse_args()
     if not (args.starter / "starter.lzma").is_file():
         print(f"SKIP: no starter disk in {args.starter} (python3 tools/build_workstation_starter.py)")
@@ -312,10 +361,14 @@ def main():
     try:
         if args.keep:
             args.keep.mkdir(parents=True)
-            check(args, args.keep.resolve())
+            (guards if args.only_guards else check)(args, args.keep.resolve())
         else:
             with tempfile.TemporaryDirectory(prefix="neost-ws-install-") as directory:
-                check(args, Path(directory).resolve())
+                (guards if args.only_guards else check)(args, Path(directory).resolve())
+                if not args.only_guards:
+                    guard_dir = Path(directory) / "guards"
+                    guard_dir.mkdir()
+                    guards(args, guard_dir.resolve())
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(f"FAIL: {error}", file=sys.stderr)
         return 1
