@@ -389,7 +389,7 @@ std::string pollPaintFile(App& app) {
 // ST ($FF8240, Bus::stPaletteWord). ST et STE : toujours. TT : modes ST basse, moyenne et
 // haute ($FF8262 bits 10-8 = 0, 1, 2), où la palette ST est la banque TT choisie par $FF8263
 // ([B] TT030 Hardware Reference Manual § III.8.1 et § V). Falcon : modes compatibles ST (dernière
-// écriture en $FF8260), où le VIDEL lit ses registres ST de 12 bits ([D] Hatari, [C] EmuTOS
+// écriture en $FF8260), où le VIDEL lit ses registres ST de 12 bits ([D] Hatari videl.c @ a03cd7c3, [C] EmuTOS
 // use_ste_palette : docs/FALCON_BRINGUP.md § VIDEL). Ailleurs (TT moyenne, basse 256 couleurs,
 // haute 1280 × 960 ; modes Falcon), ni la géométrie ni la palette n'entrent dans ces formats.
 // Rend la raison du refus, ou nullptr.
