@@ -349,7 +349,9 @@ jobs:
   sanitizers:
     name: Debug + ASan/UBSan (palier fast)
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    # Le 20 décembre, le job progressait encore dans les tests de retour
+    # arrière à 45 min. Garder la compilation Debug et tout le palier rapide.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
 

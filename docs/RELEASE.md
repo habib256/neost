@@ -65,6 +65,8 @@ le reste est ci-dessous.
    gh run list --workflow tests.yml   --branch main -L1
    ```
 
+   Le job Debug ASan/UBSan dispose de 90 minutes pour compiler et exécuter
+   le palier rapide. Une annulation sur délai laisse la publication bloquée.
    Le run doit porter sur le commit qu'on tague et conclure `success` (un run
    `cancelled` a été chassé par un push suivant : regarder le suivant). Un rouge de
    paquet se corrige avant le tag, car c'est le même workflow qui publiera : un aléa de
