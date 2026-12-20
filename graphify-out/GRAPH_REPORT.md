@@ -1,7 +1,7 @@
 # Graph Report - neost  (2026-12-20)
 
 ## Corpus Check
-- 1110 files · ~2,955,199 words
+- 1110 files · ~2,955,471 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 134 file(s) not represented in the graph (top: .ppm 24, .gz 18, (none) 11)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2e2d6bad`
+- Built from commit: `24375a04`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -4026,16 +4026,16 @@ Nodes (46): Terminal sobre ; la page ROM choisit le modèle (2026-11-13), StateA
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Dsp56001::Core` connect `Dsp56001::Core` to `Dsp56001Ops.cpp`, `u32`, `Dsp56001Sci.cpp`, `SpinKey`, `Ssi`, `Dsp56001.cpp`, `Dsp56001::Core::write_memory`, `cstdint`, `State`, `.read_memory`, `Dsp56001::Core::dsp_update_rn_bitreverse`, `runSeed`?**
-  _High betweenness centrality (0.068) - this node is a cross-community bridge._
+  _High betweenness centrality (0.064) - this node is a cross-community bridge._
 - **Are the 22 inferred relationships involving `App` (e.g. with `appInit()` and `appLoop()`) actually correct?**
   _`App` has 22 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `DMA_A0`, `DMA_A1`, `DMA_CSACSI` to the rest of the system?**
   _8262 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Instr` be split into smaller, more focused modules?**
   _Cohesion score 0.006734006734006734 - nodes in this community are weakly interconnected._
-- **Why does `Mfp` connect `Mfp` to `cstdio`, `appInit`, `Machine`, `Steem SSE 4.2.1 (SVN r1514) contre NeoST et Hatari : MFP, interruptions, 68000, blitter`, `Fdc`, `MidiAcia`, `Frame`, `PortDevices`, `Ncr5380`, `MachineType`, `FalconIde`, `Rig`, `Bus::peripheralReset`, `.runTo`, `main`, `.reset`, `Rig`, `Machine::wireCrossbar`, `Divergences NeoST ↔ Hatari — inventaire par sous-système`?**
-  _High betweenness centrality (0.046) - this node is a cross-community bridge._
+- **Why does `u32` connect `u32` to `MoiraDebugger.cpp`, `Cache`, `MoiraTypes.h`, `Moira`, `MoiraExceptions_cpp.h`, `.write16`, `MoiraDataflow_cpp.h`, `Cpu68k`, `MFloat80.cpp`, `u64`, `u8`, `MoiraALU_cpp.h`, `BareMoira`, `MFloat80`, `FpuEnvMath.cpp`, `Registers`, `StrWriter::operator<<`, `StrWriter.h`, `MoiraExec_cpp.h`?**
+  _High betweenness centrality (0.040) - this node is a cross-community bridge._
 - **Should `App` be split into smaller, more focused modules?**
   _Cohesion score 0.006042296072507553 - nodes in this community are weakly interconnected._
-- **Why does `u32` connect `u32` to `MoiraDebugger.cpp`, `Cache`, `MoiraTypes.h`, `Moira`, `MoiraExceptions_cpp.h`, `.write16`, `MoiraDataflow_cpp.h`, `Cpu68k`, `MFloat80.cpp`, `u64`, `u8`, `MoiraALU_cpp.h`, `BareMoira`, `MFloat80`, `FpuEnvMath.cpp`, `Registers`, `StrWriter::operator<<`, `StrWriter.h`, `MoiraExec_cpp.h`?**
-  _High betweenness centrality (0.045) - this node is a cross-community bridge._
+- **Why does `Ncr5380` connect `Ncr5380` to `consumeMediaRequests`, `Acsi`, `.runTo`, `CdRom`, `cstdint`, `Tt`, `DebugView`?**
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
