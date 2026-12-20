@@ -1242,6 +1242,30 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   sauvegardés en v43 (+8 octets, fins de phases réinterprétées). Le reset FDC
   conserve ce compteur et les phases selon le contrat NeoST existant ; cela
   ne revendique pas l’équivalence du reset global vidéo Hatari.
+- **Remplacement par l’hôte pendant une lecture**. Si la disquette sélectionnée
+  change avant le transfert, `READ SECTOR`, `READ ADDRESS` et la vérification
+  de piste de `RESTORE`, `SEEK` ou `STEP` recherchent un nouvel identifiant.
+  NeoST conserve le nombre de tours déjà comptés. Un identifiant de l’ancienne
+  disquette ne peut donc plus valider une piste vierge.
+  [F] Si le transfert du secteur, de l’adresse ou de la piste est déjà engagé,
+  NeoST signale `LOST DATA` et cesse d’alimenter le DMA. Les octets déjà écrits
+  en RAM restent en place. Pour vérifier ce comportement sur ST, relever DRQ,
+  INTRQ, le statut et l’adresse DMA lors d’une éjection en cours de lecture.
+  Le banc `tests/fdc_media_change_logic.cpp` couvre les deux phases.
+- **Remplacement par l’hôte pendant une écriture**. Une fois un ID mis en attente
+  pour `WRITE SECTOR` ou le transfert de `WRITE TRACK` commencé, NeoST abandonne
+  l’écriture si l’hôte éjecte ou remplace la disquette sélectionnée, même si
+  le chemin reste identique. Cela couvre aussi le délai du CRC après le dernier
+  octet du secteur. La sélection du lecteur et de la face via le PSG reste
+  dynamique, comme le vérifie `tests/fdc_sector_size_switch_logic.cpp`.
+  Le DMA conserve l’adresse atteinte. Un montage refusé ou sur l’autre lecteur
+  laisse la commande se poursuivre. La reprise d’un état machine restaure
+  ensemble le média, la commande et son tampon.
+  [F] NeoST abandonne le secteur ou la piste en bloc et signale `LOST DATA`,
+  ou `WPRT` si la nouvelle cible est protégée. Pour vérifier le statut, le
+  moment de l’interruption et les éventuelles écritures partielles, relever
+  WG, DRQ et INTRQ lors d’une éjection en cours d’écriture sur ST puis relire
+  le support de test. Banc de régression dans `tests/fdc_media_change_logic.cpp`.
 - **WRITE TRACK (formatage) sur image .ST**. NeoST relit le flux MFM et vérifie les ID,
   les données et leurs CRC. Une piste complète de secteurs sains de 512 octets, numérotés
   de 1 à `spt` sur la bonne piste et la bonne face, rejoint immédiatement l’image.
@@ -1387,12 +1411,53 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   Speed » mesure ~200 ms/tour (300 RPM) ; **débloque Arkanoid** (le gel `$31736` exigeait le
   spin-up + le débit MFM réels — cf. [[arkanoid-freeze-investigation]], comme Hatari sans
   `--fastfdc`). Déterminisme headless préservé (PRNG reproductible pour la phase d'index).
+- **Index moteur lancé**. Au montage d’une STX ou à la reprise isolée d’une
+  disquette, NeoST initialise la phase de rotation après application des pistes
+  du compagnon ou de la copie. Si le PSG change à la fois le lecteur et la face,
+  la longueur du tour et la densité viennent de la face sélectionnée. Une reprise
+  de la machine entière conserve la phase sauvegardée.
+  [F] Sur le même lecteur STX, chaque changement de face et chaque pas physique
+  de `STEP`, `SEEK` ou `RESTORE` conserve la fraction de tour écoulée après
+  décompte des tours terminés sur la piste de départ. Sans cette conversion,
+  une piste plus courte pouvait provoquer un index immédiat et une piste plus
+  longue retarder le prochain index. À vérifier sur un vrai lecteur en capturant
+  ensemble STEP, la sélection de face et l’index. Le banc
+  `tests/fdc_selection_logic.cpp` couvre les deux sens de déplacement et la
+  sélection de face sous `Force Interrupt`.
+- **Attente du prochain index**. Lors d’un changement de phase ou de période,
+  NeoST recalcule aussi l’échéance en attente dans l’ordonnanceur. La montée
+  en régime, l’arrêt moteur et l’interruption sur index suivent ainsi la face
+  sélectionnée, même sans accès ultérieur aux registres WD. Si le lecteur est
+  désélectionné ou la disquette éjectée pendant l’attente de `READ TRACK` ou
+  `WRITE TRACK`, le transfert attend le premier index après le retour du média.
+  La recherche d’un champ ID sur plusieurs tours garde sa propre échéance.
+  [F] Vérifier le départ du transfert sur matériel en relevant sélection du
+  lecteur, index, DRQ et INTRQ pendant la commande. Cas de régression dans
+  `tests/fdc_selection_logic.cpp`, y compris un changement de face un cycle
+  avant l’index.
 - Accès indirect via DMA (`$FF8600`). Sélection face/lecteur via PSG port A. INTRQ → **GPIP5**
   (+ canal 7). Statut type I avec bits TR00/INDEX/WPRT en temps réel ; remplacement de
   commande pendant prepare+spin-up ; Force Interrupt (`$Dx`) immédiat/sur-index.
-- **Adresse DMA relisible** (`$FF8609/0B/0D`, incrémente par blocs de 16 o pendant le transfert
-  — corrige « DMA count error »). FIFO/compteur de secteurs, bit erreur DMA. **Lecteur B**
+- **Adresse DMA relisible** (`$FF8609/0B/0D`). En lecture de disquette, la FIFO
+  écrit en RAM par rafales de 16 octets. [F] Après une réponse courte du disque
+  dur sans réinitialisation du DMA, une rafale qui franchit la limite d’un bloc
+  de 512 octets entame le bloc suivant. La dernière rafale s’arrête à épuisement
+  du compteur. Par exemple, après 36 octets d’`INQUIRY` sur un bloc, il reste
+  476 octets, soit 29 rafales de 16 octets et une de 12. Les octets excédentaires
+  du FDC positionnent l’erreur DMA. Pour confirmer sur ST, enchaîner `INQUIRY`
+  et `READ SECTOR` sans basculer WRBIT et relever BGACK, l’adresse, le statut
+  et la RAM à la limite du bloc. Banc dans `tests/fdc_acsi_logic.cpp`.
+  **Lecteur B**
   (`--diskb`, PSG port A bits 1/2).
+- **Réinitialisation du DMA pendant une écriture**. Une bascule de WRBIT
+  (bit 8 de `$FF8606`) réinitialise la FIFO. [F] Si `WRITE SECTOR` ou
+  `WRITE TRACK` attend encore des octets, NeoST abandonne le tampon incomplet
+  et signale `LOST DATA`. Une fois le dernier octet reçu par le contrôleur,
+  le secteur ou la piste reste à valider normalement. L’adresse DMA seule
+  ne distingue pas ces deux cas, car la FIFO lit la RAM par blocs de 16 octets.
+  Le banc `tests/fdc_register_logic.cpp` bascule WRBIT après 1, 511 et 512
+  octets puis relit le secteur entier. Pour confirmer sur ST, basculer WRBIT
+  pendant WG et relever INTRQ, le statut et le contenu de la piste de test.
 - **FDC rapide** (équivalent `hatari --fastfdc`) : divise les délais de **commande/transfert**
   par 10 → accès disque ~10× plus courts (ex. Arkanoid charge son `.PRG` à la trame ~300 au
   lieu de ~1000). La **rotation** (index, spin-up, arrêt moteur) reste au rythme réel, comme
@@ -1407,6 +1472,15 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   La protection imposée par le montage reste active. La languette survit au reset
   avec le média en place. Elle est remise à zéro lors d'un nouveau montage et ne
   figure ni dans les préférences ni dans les états sauvegardés.
+  [F] Pendant `WRITE SECTOR` et `WRITE TRACK`, NeoST vérifie la protection du
+  lecteur sélectionné avant chaque octet demandé au DMA. Si elle est active,
+  la commande se termine avec WPRT et le tampon du secteur ou de la piste en
+  cours est abandonné. Les rafales DMA déjà effectuées restent comptées.
+  Déverrouiller ensuite la disquette ne relance pas la commande. Le signal
+  WPRT temporaire de changement de média reste distinct de cette protection.
+  Pour vérifier le moment de l’arrêt sur ST, relever WPRT, DRQ, WG et INTRQ
+  lors d’une bascule en cours d’écriture. Le banc `tests/fdc_media_change_logic.cpp`
+  contrôle le statut, l’adresse DMA et le secteur relu.
 - Formats : `.st` (brut), `.msa` (décompression RLE), `.dim` (en-tête 32 o retiré, port
   `floppies/dim.c` : ID 'BB', non compressé), `.stx` (Pasti) et `.ipf` (SPS/CAPS).
   Détection par CONTENU (indépendante de l'extension). Écritures recopiées dans le `.st`,
@@ -1556,6 +1630,21 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
     la densité courante (`MFM_BIT/dens`, `MFM_BYTE/dens`). En **DD (dens=1) : valeurs
     inchangées** (32/256) → **non-régression byte-identique** (Tower Toppler, Eliminator,
     Rick Dangerous, Bubble Ghost re-vérifiés à l'écran).
+  - **Positions longues**. Pour une piste simple ou reformatée, NeoST garde la
+    position calculée des secteurs sur 32 bits. Auparavant, tous les ID après
+    65 535 bits partageaient la même position. Le contrôleur pouvait manquer
+    les derniers secteurs et la relecture du compagnon pouvait attribuer une
+    écriture au premier secteur de cette zone.
+    Dans le compagnon `.wd1772` et le calque des états autonomes, une telle
+    écriture utilise un bloc `NSCT` avec la position réservée `$FFFE`. Après
+    les données et le supplément `NDAM` éventuel, `NPOS` précède la position
+    en bits sur quatre octets, poids fort en tête. L’ID complet et la position
+    doivent correspondre. Les positions ordinaires gardent leur codage antérieur.
+    Un ancien lecteur ne sait pas appliquer ces écritures longues.
+    Pour une ancienne position écrêtée à `$FFFF`, NeoST récupère le secteur
+    si un seul ID complet correspond au-delà de cette limite. En cas d’ambiguïté,
+    le montage conserve le bloc sans l’appliquer et la reprise d’état le refuse.
+    Tests dans `tests/stx_writetrack_test.cpp` et `tests/stx_data_crc_write_logic.cpp`.
   - **WRITE TRACK ré-interprété en LECTURE** : Hatari conserve le flux écrit
     (`pDataWrite`) mais laisse `pDataRead` à `NULL` (TODO « convert pDataWrite into
     pDataRead ») → les lectures voient toujours l'original. NeoST PARSE désormais le flux
@@ -1591,6 +1680,36 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   `MOIRA_EMULATE_ADDRESS_ERROR`, l'ancien `M68K_EMULATE_ADDRESS_ERROR` de Musashi étant retiré) — requises par les
   anti-debug de certaines protections. Boot EmuTOS byte-identique, batterie Z des
   diagnostics inchangée.
+- **Compteur DMA ACSI et réponses courtes**. [F] Recharger le compteur de
+  secteurs sans basculer WRBIT conserve la position dans le bloc DMA courant.
+  Après une réponse `INQUIRY` de 36 octets, un compte de 1 autorise encore
+  476 octets, un compte de 2 en autorise 988. NeoST utilise cette limite pour
+  contrôler la plage de RAM, copier les données et avancer l’adresse. Une
+  bascule de WRBIT réinitialise la FIFO et rend les 512 octets disponibles.
+  Le banc `tests/fdc_acsi_logic.cpp` couvre aussi une copie se terminant
+  exactement en fin de RAM. Pour vérifier sur ST, enchaîner `INQUIRY` et
+  `READ(6)` avec et sans bascule de WRBIT, puis relever l’adresse DMA,
+  le bit 1 de `$FF8606` et les derniers octets modifiés.
+- **Lecture de disquette suivie d’une lecture ACSI**. [F] Sans bascule de
+  WRBIT, NeoST copie d’abord les octets en attente dans la FIFO du FDC, puis
+  les données ACSI. Les deux utilisent le même compteur. Avec un seul bloc
+  disponible, les six octets de `READ ADDRESS` laissent donc 506 octets à
+  `READ(6)`. À vérifier sur ST en comparant l’adresse DMA et le contenu de la
+  RAM après ces deux commandes, avec et sans bascule de WRBIT.
+  Si le compteur est nul, l’acquittement du paquet ACSI conserve l’erreur
+  DMA, même quand le DMA est déjà activé à la réception du dernier octet.
+  Recharger le compteur puis rouvrir le DMA permet de reprendre le transfert.
+  Ces enchaînements sont testés dans `tests/fdc_acsi_logic.cpp`.
+- **Écriture de disquette interrompue puis écriture ACSI**. [F] Quand
+  `FORCE INTERRUPT` arrête `WRITE SECTOR` sans bascule de WRBIT, les octets
+  déjà lus en RAM et encore dans la FIFO alimentent le prochain `WRITE(6)`.
+  Seules les nouvelles lectures en RAM avancent l’adresse et consomment le
+  compteur DMA. Si la commande se termine au milieu d’un mot, le deuxième
+  octet reste en FIFO. Une bascule de WRBIT vide toujours cette dernière.
+  Pour vérifier sur ST, interrompre l’écriture après 1, 2, 15 ou 16 octets,
+  enchaîner deux `WRITE(6)` puis relever l’adresse DMA et relire les deux
+  blocs. Le banc `tests/fdc_acsi_logic.cpp` compare ces séquences avec et
+  sans réinitialisation de la FIFO.
 - **Disque dur ACSI complet** (`io/Acsi`, port de `hdc.c` ; routage DMA via `Fdc`,
   `$FF8604/06` bit `DMA_CSACSI`) : boot et lecture/écriture depuis une **vraie image
   de disque dur** (dump de secteurs brut, `--acsi`/`--hd` ou `NEOST_ACSI_IMG`),

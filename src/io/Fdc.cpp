@@ -921,7 +921,6 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
         // seule par l'utilisateur restait inscriptible — et son .wd1772 grossissait.
         dk.writeProtect = !hostFileWritable(path);
         dk.writeProtectTab = false;
-        updateFloppyDensity(drive & 1);
         // Fichier compagnon des écritures (cf. Hatari STX_FileNameToSave) : on
         // remplace l'extension .stx (ou .ipf) par .wd1772 et on recharge les
         // overlays d'une session précédente s'il existe. L'IPF elle-même n'est
@@ -931,11 +930,14 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
             neost::log::err("[FDC] writes restored: %s (%zu sector(s), %zu track(s))\n",
                             dk.wd1772Path.c_str(), dk.stx->saveSectors.size(), dk.stx->saveTracks.size());
         dk.host->companion = dk.stx->hostCompanion();
-        // Un bloc NTRK a pu recréer une face 1 formatée lors d'une session précédente.
+        // TRCK/NTRK peut changer la longueur du tour ou recréer une face.
+        // La phase d'index doit utiliser la densité de cette vue finale.
         dk.sides = dk.stx->sides();
+        updateFloppyDensity(drive & 1);
         // Hatari FDC_InsertFloppy : chaque nouveau média reçoit sa propre phase, même
         // lors d'un remplacement à chaud moteur déjà lancé (même bloc que la branche .ST).
         if ((drive & 1) == driveSel_) {
+            invalidateMediaTransfer();
             indexTime_ = 0;
             if (str_ & STR_MOTOR) indexInit();
         }
@@ -1064,6 +1066,7 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
     // Hatari FDC_InsertFloppy : chaque nouveau média reçoit sa propre phase,
     // même lors d'un remplacement à chaud moteur déjà lancé.
     if ((drive & 1) == driveSel_) {
+        invalidateMediaTransfer();
         indexTime_ = 0;
         if (str_ & STR_MOTOR) indexInit();
     }
@@ -1093,7 +1096,10 @@ void Fdc::eject(int drive) {
     dk.writeProtectTab = false;
     // FDC_EjectFloppy coupe immédiatement l'index du lecteur éjecté.
     // Sans cela, STR expose encore le créneau de la dernière impulsion.
-    if ((drive & 1) == driveSel_) indexTime_ = 0;
+    if ((drive & 1) == driveSel_) {
+        invalidateMediaTransfer();
+        indexTime_ = 0;
+    }
     // Éjection à chaud : on force WPRT pendant la fenêtre de transition (cf. Hatari
     // Floppy_DriveTransitionSetState, STATE_EJECT). Une éjection « à vide » n'arme rien.
     if (wasPresent && sched_) {
@@ -1405,25 +1411,111 @@ void Fdc::updateTtDiskChange() {
     if (bus_.mfpTt->setTtGpipLine(4, changed) && bus_.cpu) bus_.cpu->updateIpl();
 }
 
-void Fdc::ttDriveStep() {
+void Fdc::stepHead(int direction) {
+    // onFdcEvent a déjà compté les tours échus sur la piste de départ.
+    auto& disk = drive_[driveSel_];
+    const int64_t oldPeriod = disk.stx && indexTime_ > 0 && (str_ & STR_MOTOR) ? cyclesPerRev() : 0;
+    disk.headTrack += direction;
+    updateFloppyDensity(driveSel_);
+    rescaleIndex(oldPeriod);
+
+    // Sur TT, un pas physique acquitte le changement de disquette.
     if (!bus_.mfpTt || driveSel_ != 0 || !drive_[0].present() || !ttDiskChanged_) return;
     ttDiskChanged_ = false;
     updateTtDiskChange();
 }
 
+void Fdc::invalidateMediaTransfer() {
+    // Remplacement par l’hôte uniquement. La sélection PSG reste dynamique
+    // (tests/fdc_sector_size_switch_logic.cpp et tests/fdc_live_media_logic.cpp).
+    // L’ID anticipé n’existe pas forcément sur la nouvelle disquette.
+    // Reprendre la recherche en conservant les tours déjà décomptés.
+    switch (commandState_) {
+    case RUN_RE_VERIFY_CHECK: commandState_ = RUN_RE_VERIFY_NEXT; break;
+    case RUN_SE_VERIFY_CHECK: commandState_ = RUN_SE_VERIFY_NEXT; break;
+    case RUN_ST_VERIFY_CHECK: commandState_ = RUN_ST_VERIFY_NEXT; break;
+    case RUN_RA_TRANSFER_START: commandState_ = RUN_RA_NEXT; break;
+    case RUN_RS_CHECK: case RUN_RS_TRANSFER_START:
+        commandState_ = RUN_RS_NEXT;
+        break;
+    case RUN_RS_TRANSFER_LOOP: case RUN_RS_CRC:
+    case RUN_RA_TRANSFER_LOOP: case RUN_RT_TRANSFER_LOOP:
+        // [F] Ne plus alimenter le DMA depuis la piste mise en mémoire.
+        // Mesurer DRQ, INTRQ et le statut sur ST lors d’une éjection en lecture.
+        updateStr(0, STR_LOST);
+        cmdComplete(true);
+        return;
+    case RUN_WS_CHECK: case RUN_WS_TRANSFER_START: case RUN_WS_TRANSFER_LOOP:
+    case RUN_WS_CRC: case RUN_WT_TRANSFER_LOOP:
+        // [F] Abandon atomique du secteur ou de la piste. Vérifier le statut et
+        // la date d’INTRQ sur ST en éjectant sous WG, DRQ observée.
+        updateStr(STR_CRC, driveSel_ >= 0 && diskWriteProtected(driveSel_) ? STR_WPRT : STR_LOST);
+        cmdComplete(true);
+        return;
+    default:
+        return; // notamment READ TRACK et WRITE TRACK avant l’index
+    }
+    // Ne pas attendre la position de l’ancien ID. Le prochain événement
+    // relira la géométrie et la phase une fois le montage terminé.
+    delayIndexPaced_ = false;
+    if (sched_) sched_->schedule(Scheduler::FDC, nowCyc() + 1);
+}
+
 void Fdc::refreshDriveSide() {
     const int nd = selectedDrive();
     const uint8_t ns = uint8_t(currentSide());
-    if (nd != driveSel_) {
+    const bool changed = nd != driveSel_;
+    const bool switchFace = !changed && nd >= 0 && ns != side_ && indexTime_ > 0
+                         && (str_ & STR_MOTOR) && drive_[nd].stx;
+    // Compter les tours réellement échus sur l'ancienne face avant de changer
+    // de période. Une face plus courte ne doit pas créer un front à elle seule.
+    const int64_t oldPeriod = switchFace ? cyclesPerRev() : 0;
+    if (switchFace) indexCheckUpdate();
+    if (changed) {
         indexTime_ = 0;                          // arrête le comptage d'index courant
         driveSel_ = nd;
         updateTtDiskChange();
-        if (nd >= 0 && drive_[nd].present() && (str_ & STR_MOTOR)) indexInit();
     }
     side_ = ns;
     // Densité du média sous la tête (cf. Hatari FDC_SetDriveSide → UpdateFloppyDensity) :
     // dépend de la piste/face pour les STX, du spt pour les .ST.
     if (driveSel_ >= 0) updateFloppyDensity(driveSel_);
+    // Le même accès PSG peut changer à la fois le lecteur et la face.
+    if (changed && nd >= 0 && drive_[nd].present() && (str_ & STR_MOTOR)) indexInit();
+    rescaleIndex(oldPeriod);
+}
+
+void Fdc::rescaleIndex(int64_t oldPeriod) {
+    // [F] Conserver la fraction du tour entre pistes STX de longueurs différentes.
+    // À vérifier en capturant ensemble STEP, la sélection de face et l'index.
+    if (oldPeriod <= 0) return;
+    const int64_t now = nowCyc();
+    const int64_t elapsed = now - indexTime_;
+    if (elapsed > 0 && elapsed < oldPeriod)
+        indexTime_ = std::max<int64_t>(1, now - elapsed * cyclesPerRev() / oldPeriod);
+    rearmIndexWait();
+}
+
+void Fdc::rearmIndexWait() {
+    // Une nouvelle phase invalide le réveil sur l’ancien index. Laisser au
+    // répartiteur les événements déjà échus, y compris au cycle de sélection.
+    if (!sched_ || sched_->rawCyclesUntil(Scheduler::FDC) <= 0) return;
+    // La recherche d’un ID sur plusieurs tours utilise aussi delayIndexPaced_,
+    // mais son échéance vise un champ ID, pas le prochain front d’index.
+    switch (commandState_) {
+    case RUN_RE_SEEK0_SPINUP: case RUN_SE_TOTRACK_SPINUP: case RUN_ST_ONCE_SPINUP:
+    case RUN_RS_SPINUP: case RUN_WS_SPINUP: case RUN_RA_SPINUP:
+    case RUN_RT_SPINUP: case RUN_WT_SPINUP: case RUN_MOTOR_STOP_WAIT:
+        if (!delayIndexPaced_) return;
+        break;
+    case RUN_RT_INDEX: case RUN_WT_INDEX:
+        // Après une désélection, remplacer aussi la sonde WAIT_NO_DRIVE.
+        break;
+    default:
+        return;
+    }
+    const int64_t delay = nextIndexCycles();
+    if (delay > 0) sched_->schedule(Scheduler::FDC, nowCyc() + delay);
 }
 
 Fdc::FloppyActivity Fdc::floppyActivity(int drive) const {
@@ -1453,6 +1545,7 @@ void Fdc::indexInit() {
     int64_t t = nowCyc() - off;
     if (t <= 0) t = 1;
     indexTime_ = t;
+    rearmIndexWait();
 }
 
 void Fdc::indexCheckUpdate() {
@@ -1506,7 +1599,7 @@ int64_t Fdc::nextIndexCycles() const {
     int64_t res = rev - (nowCyc() - indexTime_);
     // res > rev : l'index daté dans le FUTUR (état forgé). Le délai, tronqué en int par
     // spinWaitDelay, planifiait l'événement dans le passé et figeait le lecteur.
-    if (res <= 1 || res > rev) res = rev;
+    if (res <= 0 || res > rev) res = rev;
     return res;
 }
 
@@ -1604,6 +1697,16 @@ void Fdc::clearHdcIrq() {
 // =============================================================================
 //  Tampon FDC↔DMA et FIFO 16 octets.
 // =============================================================================
+// Le compteur inclut le bloc en cours. Une réponse courte (INQUIRY…)
+// en consomme une partie, même si le logiciel recharge ensuite le compteur
+// sans réinitialiser la FIFO. Zéro octet restant est aussi l’état laissé
+// par fifoPull à la limite du bloc avant le rechargement suivant.
+static int diskDmaCapacity(uint16_t count, int16_t remaining) {
+    if (!count) return 0;
+    const int first = remaining > 0 && remaining <= 512 ? remaining : 512;
+    return (int(count) - 1) * 512 + first;
+}
+
 // Coût du transfert FIFO↔RAM : 4 cycles par MOT, 16 octets = 8 mots = 32 cycles
 // (port de `4 * FDC_DMA_FIFO_SIZE / 2` chez Hatari).
 static constexpr int kDmaFlushCycles = 4 * 16 / 2;
@@ -1669,17 +1772,23 @@ void Fdc::fifoPush(uint8_t b) {
     if (dmaSectorCount_ == 0) { dmaError_ = true; return; }   // DMA off → octet perdu
     dmaError_ = false;
     fifo_[fifoSize_++] = b;
-    if (fifoSize_ < 16) return;                                // FIFO pas encore pleine
+    // [F] Après une réponse courte ACSI/SCSI, le dernier bloc peut finir
+    // avant la seizième demande. Mesurer adresse, RAM et BGACK sur ST après
+    // INQUIRY puis READ SECTOR sans bascule de WRBIT.
+    const int bytes = std::min(16, diskDmaCapacity(dmaSectorCount_, dmaBytesInSector_));
+    if (fifoSize_ < bytes) return;
     bus_.megaSteCacheFlushIfEnabled();   // DMA via BGACK → cache Mega STE invalidé
-    for (int j = 0; j < 16; ++j)                               // flush 16 o → RAM
+    for (int j = 0; j < bytes; ++j)
         bus_.dmaWrite8(dmaAddr_ + uint32_t(j), fifo_[j]);      // via le plan mémoire (MMU)
-    dmaAddr_ = (dmaAddr_ + 16) & dmaAddressMask(bus_.ram.size());
+    dmaAddr_ = (dmaAddr_ + uint32_t(bytes)) & dmaAddressMask(bus_.ram.size());
     fifoSize_ = 0;
     noteFifoFlush();
-    billDmaCycles(kDmaFlushCycles);   // D3
-    ff8604recent_ = uint16_t((fifo_[14] << 8) | fifo_[15]);
-    dmaBytesInSector_ -= 16;
-    if (dmaBytesInSector_ <= 0) { dmaSectorCount_--; dmaBytesInSector_ = 512; }
+    billDmaCycles(4 * ((bytes + 1) / 2));   // quatre cycles par mot, même incomplet
+    if (bytes >= 2) ff8604recent_ = uint16_t((fifo_[bytes - 2] << 8) | fifo_[bytes - 1]);
+    // Une rafale à cheval sur deux blocs consomme aussi le début du suivant.
+    if (dmaBytesInSector_ <= 0) dmaBytesInSector_ = 512;
+    dmaBytesInSector_ -= bytes;
+    if (dmaBytesInSector_ <= 0) { dmaSectorCount_--; dmaBytesInSector_ += 512; }
 }
 
 // Compteur de secteurs en écriture (RAM → disque) : décrémenté au 33ᵉ rechargement de 16 o,
@@ -1720,7 +1829,18 @@ void Fdc::dmaResetFifo() {
     fifoSize_ = 0;
     dmaBytesInSector_ = 512;
     dmaSectorCount_ = 0;            // après reset, compteur = 0 (vérifié sur STF réel)
-    dmaBytesToTransfer_ = 0;        // interrompt aussi la boucle WRITE SECTOR/TRACK
+    // Une bascule de WRBIT écourte le transfert. Mettre seulement le reste
+    // à zéro envoyait le préfixe du tampon au CRC ou au formatage comme si
+    // tout le secteur ou toute la piste avait été reçu. La dernière rafale
+    // DMA peut déjà être chargée alors que le WD attend encore des octets.
+    // [F] Abandon du tampon incomplet avec LOST DATA. À vérifier sur ST en
+    // basculant WRBIT sous WG, puis en relevant INTRQ, le statut et la piste.
+    if (dmaBytesToTransfer_ > 0 &&
+        (commandState_ == RUN_WS_TRANSFER_LOOP || commandState_ == RUN_WT_TRANSFER_LOOP)) {
+        updateStr(0, STR_LOST);
+        cmdComplete(true);
+    }
+    dmaBytesToTransfer_ = 0;
     // FDC_ResetDMA conserve Status : seul un transfert suivant actualise l'erreur,
     // ou un reset matériel FDC_Reset la remet à « pas d'erreur ».
     acsi_.resetCommand();          // purge le statut ACSI (le paquet en vol continue)
@@ -1799,10 +1919,8 @@ uint8_t Fdc::readSectorST(uint8_t track, uint8_t sector, uint8_t side, int* pSiz
 }
 
 uint8_t Fdc::writeSectorST(uint8_t track, uint8_t sector, uint8_t side, int size) {
-    // WPRT n'est échantillonné qu'au démarrage de la commande : une sélection live d'un
-    // lecteur protégé (PSG en plein transfert) ou une insertion à chaud d'une image en
-    // lecture seule arrivait ici et altérait l'image en mémoire, écriture annoncée
-    // réussie puis perdue au remontage.
+    // Vérifier encore la protection à la validation. Le lecteur ou la languette
+    // peuvent changer pendant le CRC, après le dernier octet transféré.
     // [B] WD177X-00 p. 1-4 : sur disque protégé l'écriture est interdite et la commande
     //     se termine avec le bit WRITE PROTECT — pas RNF.
     // [D] Hatari floppy.c:962 @ f0736b24 — Floppy_WriteSectors refuse aussi, mais sa
@@ -2683,7 +2801,7 @@ uint8_t Fdc::readTrackStx(int track, int side) {
     if (t->writeReinterpreted && t->saveTrackIndex >= 0
             && size_t(t->saveTrackIndex) < dk.stx->saveTracks.size()) {
         // TRCK/NTRK garde le flux de formatage, même sans champ ID. Reprendre
-        // l'ordre de reinterpretSaveTrack : la position en bits sature en HD.
+        // l'ordre de reinterpretSaveTrack pour distinguer aussi les ID répétés.
         const auto& flux = dk.stx->saveTracks[t->saveTrackIndex].data;
         const int length = bytesPerTrackStx(track, side);
         std::vector<wdtrack::Sector> fields;
@@ -2949,11 +3067,7 @@ int Fdc::updateRestore() {
         if (driveSel_ < 0 || drive_[driveSel_].headTrack != 0) {
             updateStr(STR_TR00, 0);
             tr_--;
-            if (driveSel_ >= 0) {
-                ttDriveStep();
-                drive_[driveSel_].headTrack--;                // déplace la tête physique
-                updateFloppyDensity(driveSel_);               // densité de la nouvelle piste (STX)
-            }
+            if (driveSel_ >= 0) stepHead(-1);
             fdcCycles = STEP_RATE_MS[cr_ & 3] * 1000 * 8;
         } else {                                              // tête sur la piste 0 ([B] WD177X-00 p. 1-8 : TR ← 0)
             updateStr(0, STR_TR00);
@@ -3026,11 +3140,7 @@ int Fdc::updateSeek() {
                     commandState_ = RUN_SE_VERIFY; fdcCycles = CMD_IMMEDIATE;
                 } else if (ht == 0 && stepDir_ == -1) {       // butée piste 0 ([B] WD177X-00 p. 1-7 : 0 → TR, sans pas ni délai)
                     tr_ = 0; commandState_ = RUN_SE_VERIFY; fdcCycles = CMD_IMMEDIATE;
-                } else {
-                    ttDriveStep();
-                    ht += stepDir_;                           // déplace la tête physique
-                    updateFloppyDensity(driveSel_);           // densité de la nouvelle piste (STX)
-                }
+                } else stepHead(stepDir_);
                 if (ht == 0) updateStr(0, STR_TR00);
             }
         }
@@ -3096,7 +3206,7 @@ int Fdc::updateStep() {
             int& ht = drive_[driveSel_].headTrack;
             if (ht == MAX_TRACK && stepDir_ == 1)       fdcCycles = CMD_IMMEDIATE;
             else if (ht == 0 && stepDir_ == -1)         { tr_ = 0; fdcCycles = CMD_IMMEDIATE; }
-            else { ht += stepDir_; ttDriveStep(); updateFloppyDensity(driveSel_); }  // densité de la nouvelle piste (STX)
+            else stepHead(stepDir_);
             if (ht == 0) updateStr(0, STR_TR00);
         }
         commandState_ = RUN_ST_VERIFY;
@@ -3321,6 +3431,14 @@ int Fdc::updateWriteSectors() {
         fdcCycles = CMD_IMMEDIATE;
         break;
      case RUN_WS_TRANSFER_LOOP:
+        // [F] Échantillonner la protection réelle avant chaque octet DMA.
+        // Une réouverture avant le CRC ne doit pas valider le tampon refusé.
+        // À mesurer sur ST en capturant WPRT, DRQ, WG et INTRQ pendant l’écriture.
+        if (driveSel_ >= 0 && diskWriteProtected(driveSel_)) {
+            updateStr(0, STR_WPRT);
+            fdcCycles = cmdComplete(true);
+            break;
+        }
         if (dmaBytesToTransfer_-- > 0) {
             bufferAdd(fifoPull());                            // 1 octet ← FIFO DMA
             fdcCycles = transferDelay(1);
@@ -3451,7 +3569,7 @@ int Fdc::updateReadTrack() {
         }
         break;
      case RUN_RT_INDEX:
-        if (driveSel_ < 0) { fdcCycles = WAIT_NO_DRIVE; break; }
+        if (driveSel_ < 0 || !drive_[driveSel_].present()) { fdcCycles = WAIT_NO_DRIVE; break; }
         bufferReset();
         // Face inexistante OU densité non lisible ($FF860E, Mega STE) → bruit ([D] fdc.c:3855-3863 @ f0736b24).
         if (!selectedHeadPresent() || (side_ == 1 && drive_[driveSel_].sides != 2) || !canHandleDensity()) {
@@ -3518,7 +3636,7 @@ int Fdc::updateWriteTrack() {
         }
         break;
      case RUN_WT_INDEX:
-        if (driveSel_ < 0) { fdcCycles = WAIT_NO_DRIVE; break; }
+        if (driveSel_ < 0 || !drive_[driveSel_].present()) { fdcCycles = WAIT_NO_DRIVE; break; }
         if (!canHandleDensity()) {            // densité ≠ mode $FF860E (Mega STE) ; [D] fdc.c:3966-3974 @ f0736b24
             updateStr(0, STR_LOST);
             fdcCycles = cmdComplete(true);
@@ -3538,6 +3656,13 @@ int Fdc::updateWriteTrack() {
      // [B] p. 1-15 : $F7 écrit deux octets de CRC pour une seule DRQ. [D] fdc.c:3996-4005 @ f0736b24 le compte
      // pour un octet, et l'adresse DMA finale d'un format 9 secteurs y dépasse d'environ 18 octets : la fiche prime.
      case RUN_WT_TRANSFER_LOOP:
+        // [F] Même règle que RUN_WS_TRANSFER_LOOP, y compris au premier
+        // octet si la protection a changé pendant l’attente de l’index.
+        if (driveSel_ >= 0 && diskWriteProtected(driveSel_)) {
+            updateStr(0, STR_WPRT);
+            fdcCycles = cmdComplete(true);
+            break;
+        }
         if (dmaBytesToTransfer_-- > 0) {
             const uint8_t b = fifoPull();
             bufferAdd(b);
@@ -4030,6 +4155,7 @@ void Fdc::writeAcsi(uint32_t /*addr*/, uint8_t v) {
         dmaFixtureTransfer((v & 0x3F) == 0x10);
         return;
     }
+    bool transfer = false;
     if (!a1 && acsi_.byteCount() != 1) {
         acsi_.selectTarget(uint8_t((v >> 5) & 7));        // cible = bits 7-5
         if ((v & 0x1F) != 0x1F)                           // octet ordinaire (pas marqueur ICD)
@@ -4037,17 +4163,14 @@ void Fdc::writeAcsi(uint32_t /*addr*/, uint8_t v) {
         else
             acsi_.setIcdOk();                             // marqueur ICD étendu : statut OK
     } else {
-        if (acsi_.feedByte(v) && acsi_.status() == 0 && acsi_.dataLen())
-            acsiDmaTransfer();                            // commande complète → transfert immédiat
+        transfer = acsi_.feedByte(v) && acsi_.status() == 0 && acsi_.dataLen();
     }
-    // Acquittement : IRQ HDC (INTRQ/GPIP5) + statut DMA si la cible est peuplée → le
-    // pilote envoie l'octet suivant ; cible vide → pas d'IRQ → « pas de disque ».
+    // Publier le statut du paquet avant la copie. Si le DMA est déjà ouvert,
+    // son propre verdict (notamment le compteur nul) doit rester visible.
+    if (acsi_.targetEnabled()) dmaError_ = acsi_.dmaError();
+    if (transfer) acsiDmaTransfer();
+    // L’acquittement immédiat de la cible reste postérieur au départ du DMA.
     if (acsi_.targetEnabled()) {
-        // FDC_SetDMAStatus(AcsiBus.bDmaError) : dmaError_ (« erreur ») = l'erreur
-        // ACSI TELLE QUELLE — le `!` inversé (jumeau du bug corrigé dans
-        // acsiDmaTransfer) rapportait « erreur » au bit0 de $FF8606 après chaque
-        // octet de commande accepté, y compris juste APRÈS un transfert réussi.
-        dmaError_ = acsi_.dmaError();
         fdcSetIrq(IRQ_HDC);                // FDC_SetIRQ(FDC_IRQ_SOURCE_HDC) : source datée
     }
 }
@@ -4112,8 +4235,21 @@ void Fdc::acsiDmaTransfer() {
     // Service vérifie $8606 bit1 = 0 après transfert (cf. dmaFixtureTransfer).
     if (dmaSectorCount_ == 0) { dmaError_ = true; return; }
     bus_.megaSteCacheFlushIfEnabled();   // DMA disque dur via BGACK → cache Mega STE invalidé
-    // Au plus count×512 octets : au-delà, le DMA cesse d'acquitter.
-    const int len = std::min(acsi_.dataLen(), int(dmaSectorCount_) * 512);
+    // Borner la copie avant le contrôle de plage, y compris en fin de RAM.
+    // [F] En lecture, les octets déjà reçus du FDC précèdent la réponse
+    // ACSI. Vérifier la RAM et l’adresse DMA après READ ADDRESS puis READ(6)
+    // sans basculer WRBIT sur ST. Le préfixe compte dans la même capacité.
+    const int capacity = diskDmaCapacity(dmaSectorCount_, dmaBytesInSector_);
+    const int prefix = modeWrite ? 0 : std::min(fifoSize_, capacity);
+    // [F] Dans le sens RAM → disque, le DMA a déjà décompté les octets
+    // préchargés dans la FIFO. Seuls les nouveaux accès avancent l’adresse.
+    // Vérifier sur ST par WRITE SECTOR interrompu puis deux WRITE(6) sans
+    // bascule de WRBIT, en comparant l’adresse DMA et le contenu des blocs.
+    const int queued = modeWrite ? std::min(fifoSize_, acsi_.dataLen()) : 0;
+    const int needed = std::min(acsi_.dataLen() - queued, capacity - prefix);
+    // La RAM est lue par mots. Garder l’octet voisin pour la demande suivante.
+    const bool spare = modeWrite && (needed & 1) && needed < capacity;
+    const int len = prefix + needed + int(spare);
     // Plage RAM invalide → erreur DMA, transfert sauté ; l'adresse avance quand
     // même et l'IRQ part (port Acsi_DmaTransfer, [D] hdc.c:1125-1160 @ f0736b24 :
     // STMemory_CheckAreaType/SafeCopy en échec → bDmaError = true).
@@ -4122,13 +4258,23 @@ void Fdc::acsiDmaTransfer() {
         acsi_.markDmaRangeError();
         neost::log::err("[ACSI] DMA outside RAM: $%06x+%d — transfer skipped\n", dmaAddr_, len);
     } else if (acsi_.isWrite()) {                                    // RAM → image
-        std::vector<uint8_t> tmp(len);
-        for (int i = 0; i < len; ++i) tmp[i] = bus_.dmaRead8(dmaAddr_ + uint32_t(i));
-        acsi_.writeToDisk(tmp.data(), len);
+        std::vector<uint8_t> tmp(queued + needed);
+        std::copy_n(fifo_ + 16 - fifoSize_, queued, tmp.begin());
+        for (int i = 0; i < needed; ++i) tmp[queued + i] = bus_.dmaRead8(dmaAddr_ + uint32_t(i));
+        acsi_.writeToDisk(tmp.data(), queued + needed);
     } else {                                                         // image → RAM
+        for (int i = 0; i < prefix; ++i) bus_.dmaWrite8(dmaAddr_ + uint32_t(i), fifo_[i]);
         const uint8_t* src = acsi_.readBuffer();
-        for (int i = 0; i < len; ++i) bus_.dmaWrite8(dmaAddr_ + uint32_t(i), src[i]);
+        for (int i = prefix; i < len; ++i) bus_.dmaWrite8(dmaAddr_ + uint32_t(i), src[i - prefix]);
     }
+    // Comme l’adresse, la FIFO avance même si la plage RAM est refusée.
+    if (modeWrite) {
+        fifoSize_ -= queued;
+        if (rangeOk && spare) {
+            fifo_[15] = bus_.dmaRead8(dmaAddr_ + uint32_t(needed));
+            fifoSize_ = 1;
+        }
+    } else fifoSize_ = 0;
     dmaAddr_ = (dmaAddr_ + uint32_t(len)) & dmaAddressMask(bus_.ram.size());
     // Décompte par bloc de 512 o, comme fifoPush : un transfert complet ramène le
     // compteur à zéro ($8606 bit1 = 0) ; une queue < 512 o (INQUIRY…) le laisse.
@@ -4208,8 +4354,7 @@ void Fdc::falconScsiDma() {
     if (!falconScsiDmaReady(send)) return;
     if (!sched_) { onFalconScsiEvent(); return; }   // contrôleur isolé : fin synchrone
     if (sched_->rawCyclesUntil(Scheduler::SCSI_F) != INT64_MIN) return;   // déjà en vol
-    const int inSector = dmaBytesInSector_ > 0 ? dmaBytesInSector_ : 512;
-    const uint32_t capacity = uint32_t(dmaSectorCount_ - 1) * 512u + uint32_t(inSector);
+    const uint32_t capacity = uint32_t(diskDmaCapacity(dmaSectorCount_, dmaBytesInSector_));
     const uint32_t len = std::min(scsi_->dmaBytesLeft(), capacity);
     sched_->schedule(Scheduler::SCSI_F, nowCyc() + int64_t(len) * kFalconScsiUnitsPerByte);
 }
@@ -4217,8 +4362,7 @@ void Fdc::falconScsiDma() {
 void Fdc::onFalconScsiEvent() {
     bool send = false;
     if (!falconScsiDmaReady(send)) return;          // DMA refermé entre-temps : rien ne passe
-    const int inSector = dmaBytesInSector_ > 0 ? dmaBytesInSector_ : 512;
-    const uint32_t capacity = uint32_t(dmaSectorCount_ - 1) * 512u + uint32_t(inSector);
+    const uint32_t capacity = uint32_t(diskDmaCapacity(dmaSectorCount_, dmaBytesInSector_));
     const uint32_t len = std::min(scsi_->dmaBytesLeft(), capacity);
     const uint32_t start = dmaAddr_;
     // [C] EmuTOS scsi_rw : « the Falcon SCSI hardware requires that the buffer be
@@ -4592,14 +4736,14 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
                 // les transitions et la phase d'index viennent déjà du corps restauré.
                 if (sched_ && wasPresent) transitionSetState(d, FloppyDisk::TRANS_EJECT);
                 if (sched_ && dk.present()) transitionSetState(d, FloppyDisk::TRANS_INSERT);
-                if (d == driveSel_) {
-                    indexTime_ = 0;
-                    if (dk.present() && (str_ & STR_MOTOR)) indexInit();
-                }
+                if (d == driveSel_) indexTime_ = 0;
             }
             touchMedia(dk);
         }
         if (!next.copy) continue;
+        // La reprise machine restaure aussi la commande et son tampon.
+        if (!loadState && d == driveSel_ && (next.mount || next.setImage || next.overlay))
+            invalidateMediaTransfer();
         const MediaCopy& copy = *next.copy;
         if (!copy.path.empty()) dk.hostWriteBack = next.hostWriteBack;
         const bool local = copy.session == mediaSession_;
@@ -4631,6 +4775,10 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
         if (dk.raw && (dk.writePending || !hostWriteBack_ || !dk.hostWriteBack))
             dk.writePending = dk.image != dk.host->image;
         if (next.mount || next.setImage || copy.stx) updateFloppyDensity(d);
+        // Attendre que la piste de la copie ait remplacé celle du fichier.
+        // Une reprise machine conserve la phase et la graine du corps d'état.
+        if (next.mount && !loadState && d == driveSel_ && dk.present() && (str_ & STR_MOTOR))
+            indexInit();
         // Après remontage explicite, l'anneau doit capturer la nouvelle
         // référence hôte, même quand les octets invités sont identiques.
         if (local && (!copy.host || copy.host == dk.host)) dk.gen = copy.gen;

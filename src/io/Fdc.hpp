@@ -556,7 +556,10 @@ private:
     // 250 kbit/s, à 8 MHz (p. 1-2) : la fiche est muette sur HD et ED.
     int      computeFloppyDensity(const FloppyDisk& dk, int track, int side) const;
     void     updateTtDiskChange();
-    void     ttDriveStep();
+    void     stepHead(int direction);
+    void     rescaleIndex(int64_t oldPeriod);
+    void     rearmIndexWait();
+    void     invalidateMediaTransfer();
     void     updateFloppyDensity(int drive);    // rafraîchit FloppyDisk::density (sélection, seek/step)
     int      densityFactor() const;             // facteur du lecteur sélectionné (1 si aucun)
     bool     canHandleDensity() const;          // accord entre lecteur, contrôleur et média

@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <cstdio>
 #include <filesystem>
+#include <fstream>
 #include <vector>
 
 namespace {
@@ -197,6 +198,186 @@ int testFdcMediaChange() {
         c.equal("la protection imposée quitte le lecteur vide", r.fdc.diskWriteProtectForced(0), false);
         c.equal("réinsertion de A", r.fdc.loadImage(path.string(), 0), true);
         c.equal("la nouvelle disquette démarre déverrouillée", r.fdc.diskWriteProtected(0), false);
+    }
+    auto beginWrite = [](Rig& r, int cmd, bool started) {
+        r.select(5);
+        std::fill(r.bus.ram.begin() + 0x2000, r.bus.ram.begin() + 0x4000, 0xCC);
+        r.reg(4, 2);
+        r.mode(0x190); r.data(16);
+        r.fdc.write8(0xFF860D, 0); r.fdc.write8(0xFF860B, 0x20); r.fdc.write8(0xFF8609, 0);
+        r.mode(0x180); r.data(uint8_t(cmd));
+        r.next(); // préparation terminée, média encore accessible
+        if (started) {
+            for (int i = 0; i < 32 && !r.irq() && r.address() == 0x2000; ++i) r.next();
+        }
+    };
+    // Verrouiller après le contrôle initial, soit pendant la recherche
+    // de l’ID ou de l’index, soit après la première rafale de 16 octets.
+    for (int cmd : {0xA8, 0xF8}) {
+        for (bool started : {false, true}) {
+            Rig r;
+            c.equal("verrou tardif : montage", r.fdc.loadImage(path.string()), true);
+            const auto generation = r.fdc.mediaGeneration(0);
+            beginWrite(r, cmd, started);
+            const uint32_t before = r.address();
+            c.equal("verrou tardif : position initiale DMA", before, started ? 0x2010 : 0x2000);
+            r.fdc.setDiskWriteProtectTab(0, true);
+            // Rouvrir dès le refus ou dès la première rafale indue. Un contrôle
+            // limité à la validation finale laisserait alors passer l’écriture.
+            for (int i = 0; i < 64 && !r.irq() && r.address() == before; ++i) r.next();
+            r.fdc.setDiskWriteProtectTab(0, false);
+            c.equal("verrou tardif : fin de commande", r.finish(), true);
+            c.equal("verrou tardif : WPRT seul", r.reg(0) & 0x5D, 0x40);
+            c.equal("verrou tardif : aucune rafale supplémentaire", r.address(), before);
+            c.equal("verrou tardif : média intact", r.fdc.mediaGeneration(0), generation);
+            r.read(2);
+            c.equal("verrou tardif : relecture terminée", r.finish(), true);
+            c.equal("verrou tardif : secteur lisible", r.reg(0) & 0x1D, 0);
+            c.equal("verrou tardif : contenu initial",
+                    std::equal(image.begin() + 512, image.begin() + 1024, r.bus.ram.begin() + 0x2000), true);
+        }
+    }
+    // Après la première rafale, un nouveau montage ne doit pas hériter du tampon.
+    enum class Change { Replace, Eject, Remount, Restore, Protected, Other };
+    for (int cmd : {0xA8, 0xF8}) {
+        for (Change change : {Change::Replace, Change::Eject, Change::Remount,
+                              Change::Restore, Change::Protected, Change::Other}) {
+            Rig r;
+            c.equal("cible : montage initial", r.fdc.loadImage(path.string()), true);
+            beginWrite(r, cmd, true);
+            c.equal("cible : première rafale", r.address(), 0x2010);
+            switch (change) {
+            case Change::Eject:
+                r.fdc.eject();
+                [[fallthrough]];
+            case Change::Replace:
+                c.equal("cible : remplacement", r.fdc.loadImage(pathB.string()), true);
+                break;
+            case Change::Remount:
+                c.equal("cible : même chemin remonté", r.fdc.loadImage(path.string()), true);
+                break;
+            case Change::Restore: {
+                Rig source;
+                c.equal("cible : montage de la copie", source.fdc.loadImage(pathB.string()), true);
+                const auto copy = source.fdc.copyMedia(0);
+                c.equal("cible : reprise isolée", copy && r.fdc.restoreMedia(0, *copy), true);
+                break;
+            }
+            case Change::Protected:
+                c.equal("cible : remplacement protégé", r.fdc.loadImage(ro.string()), true);
+                break;
+            case Change::Other:
+                c.equal("cible : montage refusé", r.fdc.loadImage((work / "missing.st").string()), false);
+                c.equal("cible : autre lecteur", r.fdc.loadImage(pathB.string(), 1), true);
+                break;
+            }
+            const auto a = r.fdc.mediaGeneration(0), b = r.fdc.mediaGeneration(1);
+            c.equal("cible : fin de commande", r.finish(), true);
+            const bool interrupted = change != Change::Other;
+            const int expected = change == Change::Protected ? 0x40 : (interrupted ? 4 : 0);
+            c.equal("cible : statut de fin", r.reg(0) & 0x5D, expected);
+            c.equal("cible : génération A préservée", r.fdc.mediaGeneration(0) == a, interrupted);
+            c.equal("cible : génération B préservée", r.fdc.mediaGeneration(1), b);
+            if (!interrupted) continue;
+            c.equal("cible : DMA arrêté", r.address(), 0x2010);
+            r.read(2);
+            c.equal("cible : relecture terminée", r.finish(), true);
+            c.equal("cible : secteur lisible", r.reg(0) & 0x1D, 0);
+            c.equal("cible : secteur intact",
+                    std::equal(image.begin() + 512, image.begin() + 1024, r.bus.ram.begin() + 0x2000), true);
+        }
+    }
+    {
+        Rig r;
+        c.equal("CRC : montage initial", r.fdc.loadImage(path.string()), true);
+        beginWrite(r, 0xA8, true);
+        // Le premier octet est parti. Les 511 suivants puis l’entrée dans
+        // l’attente du CRC précèdent encore la validation du secteur.
+        for (int i = 0; i < 512; ++i) r.next();
+        c.equal("CRC : DMA terminé", r.address(), 0x2200);
+        c.equal("CRC : validation en attente", r.irq(), false);
+        c.equal("CRC : remplacement", r.fdc.loadImage(pathB.string()), true);
+        const auto generation = r.fdc.mediaGeneration(0);
+        c.equal("CRC : commande terminée", r.finish(), true);
+        c.equal("CRC : données perdues", r.reg(0) & 0x5D, 4);
+        c.equal("CRC : aucun secteur recopié", r.fdc.mediaGeneration(0), generation);
+    }
+    // La graine 18 place la tête entre les ID 1 et 2 de la première
+    // disquette. La seconde ne porte que le secteur 1 sur chaque face.
+    const auto single = work / "single.st";
+    auto one = image;
+    one[0x18] = 1;
+    FILE* file = std::fopen(single.string().c_str(), "wb");
+    if (!file) return 1;
+    const bool written = std::fwrite(one.data(), 1, one.size(), file) == one.size();
+    if (std::fclose(file) != 0 || !written) return 1;
+    for (int phase : {0, 1, 2}) {
+        const int cmd = phase == 0 ? 0xC8 : 0x88;
+        Rig r;
+        c.equal("ID : disque à deux secteurs", r.fdc.loadImage(path.string()), true);
+        r.live = 10000000;
+        r.fdc.setIndexSeed(18);
+        r.select(5);
+        r.read(2, uint8_t(cmd));
+        r.next(); // prochain ID déjà calculé
+        if (phase == 2) r.next(); // ID validé, attente de la marque de données
+        c.equal("ID : remplacement", r.fdc.loadImage(single.string()), true);
+        if (cmd == 0xC8) {
+            // Les six octets de READ ADDRESS ne remplissent pas la FIFO.
+            // Observer directement le troisième octet (numéro de secteur).
+            std::vector<uint8_t> dr;
+            for (int i = 0; i < 16 && !r.irq(); ++i) {
+                r.next();
+                if (!r.irq()) dr.push_back(r.reg(6));
+            }
+            c.equal("ID : six octets servis", dr.size() >= 6, true);
+            if (dr.size() >= 6) c.equal("ID : secteur de la nouvelle piste", dr[dr.size() - 4], 1);
+        }
+        c.equal("ID : commande terminée", r.finish(), true);
+        c.equal("ID : statut du nouveau disque", r.reg(0) & 0x1D, cmd == 0x88 ? 0x10 : 0);
+        if (cmd == 0x88) c.equal("ID : recherche pendant cinq tours", r.pulses, 5);
+    }
+    {
+        Rig r;
+        c.equal("adresse : montage", r.fdc.loadImage(path.string()), true);
+        r.select(5);
+        r.read(2, 0xC8);
+        r.next(); // recherche
+        r.next(); // début du champ ID
+        r.next(); // premier octet
+        c.equal("adresse : remplacement en cours de champ", r.fdc.loadImage(single.string()), true);
+        c.equal("adresse : commande terminée", r.finish(), true);
+        c.equal("adresse : champ incomplet", r.reg(0) & 0x1D, 4);
+    }
+    const auto blank = work / "blank.stx";
+    const uint8_t track[] = {'R','S','Y',0,3,0,0,0,0,0,1,0,0,0,0,0,
+                             16,0,0,0, 0,0,0,0, 0,0,1,0, 0x7C,0x18,0,0};
+    std::ofstream(blank, std::ios::binary).write(reinterpret_cast<const char*>(track), sizeof track);
+    for (int cmd : {0x0C, 0x1C, 0x6C}) {
+        Rig r;
+        c.equal("vérification : montage initial", r.fdc.loadImage(path.string()), true);
+        r.select(5);
+        r.reg(6, 0);
+        r.reg(0, uint8_t(cmd));
+        r.next();
+        r.next(); // fin du délai de stabilisation, ID en attente
+        c.equal("vérification : piste vierge", r.fdc.loadImage(blank.string()), true);
+        c.equal("vérification : commande terminée", r.finish(), true);
+        c.equal("vérification : aucun ID sur la nouvelle piste", r.reg(0) & 0x10, 0x10);
+    }
+    for (int cmd : {0x88, 0xE8}) {
+        Rig r;
+        c.equal("lecture : disque initial", r.fdc.loadImage(path.string()), true);
+        r.select(5);
+        std::fill(r.bus.ram.begin() + 0x2000, r.bus.ram.begin() + 0x2200, 0xCC);
+        r.read(2, uint8_t(cmd));
+        for (int i = 0; i < 64 && r.address() == 0x2000 && !r.irq(); ++i) r.next();
+        c.equal("lecture : une rafale en RAM", r.address(), 0x2010);
+        r.fdc.eject();
+        c.equal("lecture : fin après éjection", r.finish(), true);
+        c.equal("lecture : transfert incomplet", r.reg(0) & 0x1D, 4);
+        c.equal("lecture : DMA arrêté", r.address(), 0x2010);
+        c.equal("lecture : RAM suivante intacte", r.bus.ram[0x2010], 0xCC);
     }
     std::fprintf(stderr,"[fdc-media-change] %d checks, %d FAIL\n",c.count,c.failures);return c.failures;
 }

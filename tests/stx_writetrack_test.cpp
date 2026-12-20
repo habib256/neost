@@ -66,7 +66,82 @@ static std::vector<uint8_t> forgeStx(uint8_t track, int nSectors) {
     return v;
 }
 
+// Deux ID après le 8192e octet. Le compagnon doit rattacher l'écriture au
+// second, y compris si les deux champs ID sont identiques.
+static void checkLongTrack(bool duplicate, bool legacy, bool simple) {
+    StxImage image;
+    const auto base = forgeStx(5, simple ? 18 : 1);
+    assert(image.parse(base));
+    auto* track = image.findTrack(5, 0);
+    if (!simple) {
+        auto flux = forgeFlux(5, duplicate ? 1 : 2);
+        if (duplicate) {
+            const auto second = flux;
+            flux.insert(flux.end(), second.begin(), second.end());
+        }
+        flux.insert(flux.begin(), 9000, 0x4E);
+        flux.resize(12536, 0x4E);
+        image.saveTracks.emplace_back();
+        image.saveTracks.back().track = 5;
+        image.saveTracks.back().data = std::move(flux);
+        track->saveTrackIndex = 0;
+        image.reinterpretSaveTrack(*track);
+    }
+    const auto& fields = track->sectorsView();
+    assert(fields.size() == (simple ? 18u : 2u));
+    const auto& last = fields.back();
+    StxImage::SaveSector write;
+    write.track = 5;
+    write.bitPos = legacy ? 0xFFFF : last.bitPosition;
+    write.idTrack = last.idTrack;
+    write.idHead = last.idHead;
+    write.idSector = last.idSector;
+    write.idSize = last.idSize;
+    write.idCrc = last.idCrc;
+    write.dataMark = 0xF8;
+    write.data.assign(512, 0xD7);
+    image.saveSectors.push_back(write);
+    StxImage restored;
+    assert(restored.parse(base));
+    std::vector<uint8_t> skipped;
+    bool whole = false;
+    const bool loaded = restored.loadOverlayBytes(image.overlayBytes(), "long.stx", &skipped, &whole);
+    const auto& sectors = restored.findTrack(5, 0)->sectorsView();
+    assert(whole);
+    for (size_t i = 0; i + 1 < sectors.size(); ++i) assert(sectors[i].saveIndex == -1);
+    if (duplicate && legacy) {
+        assert(!skipped.empty() && sectors.back().saveIndex == -1);
+    } else {
+        assert(loaded && skipped.empty() && sectors.back().saveIndex == 0);
+        assert(restored.saveSectors.front().dataMark == 0xF8 && restored.saveSectors.front().data == write.data);
+        assert(restored.saveSectors.front().bitPos == last.bitPosition);
+    }
+    assert(last.bitPosition > 65535 && fields[fields.size() - 2].bitPosition < last.bitPosition);
+    if (!legacy && simple) {
+        // Un supplément tronqué ou une position visant un autre ID ne doit
+        // jamais déplacer l'écriture sur le voisin.
+        auto bytes = image.overlayBytes();
+        assert(bytes.size() > 8 && std::string(bytes.end() - 8, bytes.end() - 4) == "NPOS");
+        StxImage broken;
+        assert(broken.parse(base));
+        bytes.back() |= 1;
+        assert(!broken.loadOverlayBytes(bytes, "unaligned.stx", nullptr, &whole) && !whole);
+        bytes.pop_back();
+        --bytes[23];  // réduire aussi la longueur du bloc NSCT, sans emprunt
+        assert(!broken.loadOverlayBytes(bytes, "short.stx", nullptr, &whole) && !whole);
+        image.saveSectors.front().bitPos = fields[fields.size() - 2].bitPosition;
+        skipped.clear();
+        assert(!broken.loadOverlayBytes(image.overlayBytes(), "wrong-id.stx", &skipped, &whole));
+        assert(whole && !skipped.empty());
+    }
+}
+
 int main(int argc, char** argv) {
+    for (bool legacy : {false, true}) {
+        checkLongTrack(false, legacy, false);
+        checkLongTrack(true, legacy, false);
+        checkLongTrack(false, legacy, true);
+    }
     const char* path = argc > 1 ? argv[1] : nullptr;
 
     std::vector<uint8_t> raw;

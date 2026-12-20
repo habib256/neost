@@ -66,9 +66,8 @@ void StxImage::buildSectorsSimple(Track& trk, const uint8_t* p) {
         Sector& sec = trk.sectors[s];
         sec.saveIndex   = -1;
         sec.dataOffset  = 0;
-        // Écrêté (pas de wrap uint16) : une piste HD/ED simple dépasse 65535 bits —
-        // le wrap inversait l'ordre angulaire (nextSectorIDStx suppose croissant).
-        sec.bitPosition = uint16_t(std::min(bytePos * 8, 0xFFFF));
+        // Position calculée en mémoire, sans la limite du champ Pasti sur 16 bits.
+        sec.bitPosition = uint32_t(bytePos) * 8;
         sec.readTime    = 0;
         sec.idTrack  = uint8_t(trk.trackNumber & 0x7f);
         sec.idHead   = uint8_t((trk.trackNumber >> 7) & 0x01);
@@ -632,7 +631,7 @@ StxImage::Track* StxImage::addTrack(int track, int side) {
 
 // Retrouve un secteur par sa position angulaire — c'est la clé d'association des
 // blocs SECT d'un fichier .wd1772 (cf. Hatari STX_FindSector_By_Position).
-StxImage::Sector* StxImage::findSectorByPosition(int track, int side, uint16_t bitPos) {
+StxImage::Sector* StxImage::findSectorByPosition(int track, int side, uint32_t bitPos) {
     Track* t = findTrack(track, side);
     if (!t) return nullptr;
     // sectorsView() et non t->sectors : sur une piste déjà réinterprétée par un
@@ -664,8 +663,26 @@ static StxImage::Sector* matchCaptureSector(StxImage::Track& track, const StxIma
 
 StxImage::Sector* StxImage::findOverlaySector(const SaveSector& write) {
     auto* base = findTrack(write.track, write.side);
-    if (!base || base->captureTurns == 1 || base->writeReinterpreted)
-        return findSectorByPosition(write.track, write.side, write.bitPos);
+    if (!base) return nullptr;
+    auto sameId = [&](const Sector& sec) {
+        return sec.idTrack == write.idTrack && sec.idHead == write.idHead
+            && sec.idSector == write.idSector && sec.idSize == write.idSize && sec.idCrc == write.idCrc;
+    };
+    if (base->captureTurns == 1 || base->writeReinterpreted) {
+        auto* exact = findSectorByPosition(write.track, write.side, write.bitPos);
+        if (write.bitPos > 0xFFFF) return exact && sameId(*exact) ? exact : nullptr;
+        if (exact || write.bitPos != 0xFFFF) return exact;
+        // Les anciens compagnons écrêtaient les positions longues à FFFF.
+        // N'appliquer le bloc que si son ID complet lève toute ambiguïté.
+        Sector* match = nullptr;
+        for (auto& sec : base->sectorsView()) {
+            if (sec.bitPosition <= 0xFFFF || !sameId(sec)) continue;
+            if (match) return nullptr;
+            match = &sec;
+        }
+        return match;
+    }
+    if (write.bitPos > 0xFFFF) return nullptr;   // les tours CTR capturés ont des positions Pasti
     for (unsigned turn = 0; turn < base->captureTurns; ++turn)
         if (auto* capture = capturedTrack(*base, turn))
             if (auto* sector = matchCaptureSector(*capture, write, 0)) return sector;
@@ -762,10 +779,8 @@ void StxImage::reinterpretSaveTrack(Track& t) {
         sec.fdcStatus  = st;
         sec.sectorSize = uint16_t(f.data.size());
         if (f.idCrcOk && f.hasData) t.writeData[s] = f.data;
-        // « Juste après l'IDAM » (octet ID piste). Écrêté : un flux WRITE TRACK
-        // HD/ED (~12,5/25 Ko) dépasse 65535 bits — le wrap uint16 cassait l'ordre
-        // angulaire croissant supposé par nextSectorIDStx (secteurs masqués/RNF).
-        sec.bitPosition = uint16_t(std::min<uint32_t>(uint32_t(f.idPos + 1) * 8, 0xFFFF));
+        // Juste après l'IDAM, y compris au-delà du 8192e octet en HD/ED.
+        sec.bitPosition = uint32_t(f.idPos + 1) * 8;
         sec.readTime    = 0;
         sec.dataOffset  = 0;
         sec.pFuzzy = nullptr; sec.pTiming = nullptr;
@@ -797,7 +812,8 @@ void StxImage::reinterpretSaveTrack(Track& t) {
 //     position n'est pas celle d'un secteur D'ORIGINE de sa piste — piste ajoutée,
 //     ou piste existante réécrite par WRITE TRACK, dont les secteurs sont ceux de la
 //     piste RÉINTERPRÉTÉE (Track::writeSectors) et n'ont pas leurs positions dans
-//     l'image Pasti.
+//     l'image Pasti. Au-delà de 65535 bits, le champ position vaut FFFE et
+//     le supplément NPOS + u32BE suit les données et le NDAM éventuel.
 //  Ni l'un ni l'autre ne compte dans les nombres de l'en-tête. Raison : [D] Hatari
 //  stx.c:677-685 et 648-657 @ f0736b24 (STX_LoadSaveFile) rejette le fichier ENTIER
 //  — SECT/TRCK des autres pistes compris, avec une alerte — dès qu'un TRCK ne trouve
@@ -841,7 +857,7 @@ std::vector<uint8_t> StxImage::overlayBytes() const {
     // celle d'un secteur de l'image ([D] STX_FindSector_By_Position @ f0736b24).
     auto hatariSect = [this](const SaveSector& ss) {
         const Track* t = findTrack(ss.track, ss.side);
-        if (!t || t->added || t->saveTrackIndex >= 0 || t->writeReinterpreted) return false;
+        if (ss.bitPos > 0xFFFF || !t || t->added || t->saveTrackIndex >= 0 || t->writeReinterpreted) return false;
         for (const Sector& sec : t->sectors)
             if (sec.bitPosition == ss.bitPos) return true;
         return false;
@@ -865,10 +881,13 @@ std::vector<uint8_t> StxImage::overlayBytes() const {
         if (hatariSect(ss)) out.insert(out.end(), {'S','E','C','T'});
         else                out.insert(out.end(), {'N','S','C','T'});
         const bool deleted = ss.dataMark == 0xF8;
-        wr32be(out, uint32_t(16 + ss.data.size() + (deleted ? 5 : 0)));
+        const bool wide = ss.bitPos > 0xFFFF;
+        wr32be(out, uint32_t(16 + ss.data.size() + (deleted ? 5 : 0) + (wide ? 8 : 0)));
         out.push_back(ss.track);
         out.push_back(ss.side);
-        wr16be(out, ss.bitPos);
+        // FFFE ne peut pas désigner un ID aligné sur un octet. Un ancien
+        // lecteur ne confondra pas cette position avec le premier ID écrêté.
+        wr16be(out, wide ? 0xFFFE : uint16_t(ss.bitPos));
         out.push_back(ss.idTrack);
         out.push_back(ss.idHead);
         out.push_back(ss.idSector);
@@ -880,6 +899,10 @@ std::vector<uint8_t> StxImage::overlayBytes() const {
         // BlockLen, donc conserve les données et ignore ce trailer optionnel.
         // Un ancien lecteur qui réécrit le fichier peut perdre cette DAM.
         if (deleted) out.insert(out.end(), {'N','D','A','M', ss.dataMark});
+        if (wide) {
+            out.insert(out.end(), {'N','P','O','S'});
+            wr32be(out, ss.bitPos);
+        }
     }
     for (const SaveTrack& st : saveTracks) {
         if (added(st.track, st.side)) out.insert(out.end(), {'N','T','R','K'});
@@ -1097,10 +1120,19 @@ bool StxImage::loadOverlayBytes(const std::vector<uint8_t>& in, const std::strin
             // Sans extension (anciens SECT), le WRITE SECTOR était normal.
             // Ignorer tout trailer inconnu, incomplet ou non FB/F8, sans lire
             // au-delà de BlockLen ni transformer un octet en flags arbitraires.
-            if (std::size_t(blockLen) - 16 - size >= 5) {
-                const uint8_t* extra = q + 12 + size;
-                if (std::memcmp(extra, "NDAM", 4) == 0 &&
-                    (extra[4] == 0xFB || extra[4] == 0xF8)) ss.dataMark = extra[4];
+            const uint8_t* extra = q + 12 + size;
+            size_t remaining = size_t(blockLen) - 16 - size;
+            if (remaining >= 5 && std::memcmp(extra, "NDAM", 4) == 0 &&
+                    (extra[4] == 0xFB || extra[4] == 0xF8)) {
+                ss.dataMark = extra[4];
+                extra += 5;
+                remaining -= 5;
+            }
+            if (ss.bitPos == 0xFFFE && in[p] == 'N' && remaining >= 4
+                    && std::memcmp(extra, "NPOS", 4) == 0) {
+                if (remaining < 8) { complete = false; break; }
+                ss.bitPos = rd32be(extra + 4);
+                if (ss.bitPos <= 0xFFFF || (ss.bitPos & 7)) { complete = false; break; }
             }
             Sector* sec = findOverlaySector(ss);
             // ID sans champ de données (RNF seul) réécrit par Write Sector : il a pris la
@@ -1117,12 +1149,13 @@ bool StxImage::loadOverlayBytes(const std::vector<uint8_t>& in, const std::strin
                                 ss.data.size(), sec->sectorSize, ss.track, ss.side);
                 keep(p, next, "NSCT");
             } else if (sec) {                             // associe l'overlay à son secteur
+                if (ss.bitPos == 0xFFFF && sec->bitPosition > 0xFFFF) ss.bitPos = sec->bitPosition;
                 saveSectors.push_back(std::move(ss));
                 sec->saveIndex = int(saveSectors.size()) - 1;
                 bindCapturedWrite(sec->saveIndex);
             } else {
                 neost::log::err("[STX] %s: SECT block with no sector (track %d side %d "
-                                "bitpos %d) — not applied\n", path.c_str(), ss.track, ss.side, ss.bitPos);
+                                "bitpos %u) — not applied\n", path.c_str(), ss.track, ss.side, ss.bitPos);
                 keep(p, next, "NSCT");
             }
         } else if (isTrck && blockLen >= 8 && wantTrack) {

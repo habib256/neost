@@ -3,12 +3,14 @@
 #include "core/Bus.hpp"
 #include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/Scheduler.hpp"
+#include "core/StateArchive.hpp"
 #include "core/YM2149.hpp"
 #include "io/Fdc.hpp"
 #include "io/Mfp.hpp"
 #include <algorithm>
 #include <cstdio>
 #include <filesystem>
+#include <fstream>
 #include <vector>
 
 namespace {
@@ -108,6 +110,157 @@ int testFdcSelection() {
         const bool closed = std::fclose(file) == 0;
         c.equal("image complète", written && closed, true);
         if (!written || !closed) return c.failures;
+    }
+    // Changement de média moteur lancé. La graine 7 donne un décalage
+    // de 1 892 583 cycles, entre les périodes des pistes DD de 6268 et 8000
+    // octets. Une phase calculée sur la mauvaise piste crée un index immédiat.
+    const auto mixed = work / "mixed.stx";
+    const auto wd = work / "mixed.wd1772";
+    std::vector<uint8_t> base = {'R','S','Y',0,3,0,0,0,0,0,2,0,0,0,0,0};
+    for (int face : {0, 1}) {
+        const int length = face ? 6268 : 8000;
+        base.insert(base.end(), {16,0,0,0, 0,0,0,0, 0,0,1,0,
+                                uint8_t(length), uint8_t(length >> 8), uint8_t(face << 7), 0});
+    }
+    std::ofstream(mixed, std::ios::binary).write(reinterpret_cast<const char*>(base.data()), base.size());
+    StxImage image;
+    if (!image.parse(base)) return 1;
+    image.saveTracks.emplace_back();
+    image.saveTracks.back().data.assign(12536, 0x4E);
+    if (!image.saveWd1772(wd.string())) return 1;
+    std::vector<uint8_t> state;
+    for (int scenario : {0, 1, 2}) {
+        Rig r;
+        c.equal("index : montage initial", r.fdc.loadImage(paths[0].string()), true);
+        r.live = 10000000;
+        r.armIndex();
+        r.fdc.setIndexSeed(7);
+        if (scenario == 0) {
+            c.equal("index : compagnon HD sur base DD", r.fdc.loadImage(mixed.string()), true);
+            auto ar = StateArchive::saver(state);
+            r.fdc.writeMedia(ar, 0);
+            std::filesystem::remove(wd);
+        } else if (scenario == 1) {
+            c.equal("index : montage lecteur B", r.fdc.loadImage(mixed.string(), 1), true);
+            r.select(2); // lecteur B et face 1 en une seule écriture PSG
+        } else {
+            auto ar = StateArchive::loader(state.data(), state.size());
+            const auto copy = Fdc::readMediaCopy(ar);
+            c.equal("index : remontage par la copie", copy && r.fdc.restoreMedia(0, *copy), true);
+        }
+        (void)r.reg(2);
+        c.equal("index : aucune impulsion au changement", r.pulses, 0);
+        c.equal("index : aucune IRQ au changement", r.irq(), false);
+        r.live += 1500000;
+        (void)r.reg(2);
+        c.equal("index : première impulsion sur le nouveau tour", r.pulses, 1);
+    }
+    {
+        Rig r;
+        c.equal("index : deux faces de longueurs différentes", r.fdc.loadImage(mixed.string()), true);
+        r.live = 10000000;
+        r.fdc.setIndexSeed(7);
+        r.armIndex();
+        r.select(4); // même lecteur, face plus courte
+        (void)r.reg(2);
+        c.equal("index : le changement de face seul ne boucle pas le tour", r.pulses, 0);
+        r.live += 180000;
+        (void)r.reg(2);
+        c.equal("index : fin du tour sur la face courte", r.pulses, 1);
+    }
+    // Aucun accès WD après la sélection. Seul le réveil de l’ordonnanceur
+    // peut signaler l’index ou démarrer le transfert de piste.
+    for (int cmd : {0xD4, 0xE8, 0xF8, 0x00}) {
+        for (bool shorter : {true, false}) {
+            Rig r;
+            c.equal("attente : montage des deux faces", r.fdc.loadImage(mixed.string()), true);
+            r.live = 10000000;
+            r.fdc.setIndexSeed(shorter ? 7 : 5);
+            r.select(shorter ? 5 : 4);
+            r.reg(0, uint8_t(cmd));
+            r.next();
+            if (cmd == 0) r.next(); // première sonde de montée en régime
+            const int64_t oldDue = r.sched.nextDue();
+            r.select(shorter ? 4 : 5);
+            const int64_t due = r.sched.nextDue();
+            c.equal("attente : échéance suit la face", shorter ? due < oldDue : due > oldDue, true);
+            r.advance(due - 1);
+            c.equal("attente : aucun front avant échéance", r.pulses, 0);
+            r.advance(due);
+            c.equal("attente : réveil sur le premier index", r.pulses, 1);
+            if (cmd == 0xD4) c.equal("attente : IRQ sans lecture WD", r.irq(), true);
+        }
+    }
+    {
+        Rig r;
+        c.equal("dernier cycle : montage STX", r.fdc.loadImage(mixed.string()), true);
+        r.live = 10000000;
+        const int64_t due = r.armIndex();
+        r.advance(due - 1);
+        r.select(4);
+        c.equal("dernier cycle : ne pas sauter un tour", r.sched.nextDue(), due);
+        r.advance(due);
+        c.equal("dernier cycle : IRQ à l’index", r.irq(), true);
+    }
+    {
+        Rig r;
+        c.equal("réinsertion : lecteur initial", r.fdc.loadImage(paths[0].string()), true);
+        r.live = 10000000;
+        r.fdc.setIndexSeed(1);
+        r.armIndex();
+        r.fdc.setIndexSeed(7);
+        c.equal("réinsertion : piste longue", r.fdc.loadImage(mixed.string()), true);
+        r.advance(r.live + 180000);
+        c.equal("réinsertion : IRQ sans lecture WD", r.irq(), true);
+    }
+    for (int cmd : {0xE8, 0xF8}) {
+        for (bool eject : {false, true}) {
+            Rig r;
+            c.equal("piste : montage initial", r.fdc.loadImage(paths[0].string()), true);
+            r.live = 10000000;
+            r.select(5);
+            r.reg(0, uint8_t(cmd));
+            r.next();
+            if (eject) r.fdc.eject();
+            else r.select(7);
+            r.next(); // échéance de l’ancien index, sans disquette sélectionnée
+            c.equal("piste : aucun index sans média", r.pulses, 0);
+            r.fdc.setIndexSeed(1);
+            if (eject) c.equal("piste : réinsertion", r.fdc.loadImage(paths[0].string()), true);
+            else r.select(5);
+            c.equal("piste : attendre le vrai front après retour", r.sched.nextDue() - r.live > 1000000, true);
+            r.next();
+            c.equal("piste : reprise au premier index", r.pulses, 1);
+        }
+    }
+    // Deux cylindres sur la même face. La graine 7 place la tête en fin
+    // de piste longue, la graine 5 à environ 84 % de la piste courte.
+    const auto stepped = work / "stepped.stx";
+    auto tracks = base;
+    tracks[16 + 16 + 14] = 1; // deuxième descripteur, cylindre 1 face 0
+    std::ofstream(stepped, std::ios::binary).write(reinterpret_cast<const char*>(tracks.data()), tracks.size());
+    const struct { uint8_t command, start; } moves[] = {
+        {0x58, 0}, {0x18, 0}, {0x78, 1}, {0x18, 1}, {0x08, 1}
+    };
+    for (const auto& move : moves) {
+        Rig r;
+        r.live = 10000000;
+        r.select(5);
+        r.reg(0, move.start ? 0x58 : 0x08); // placer la tête avant insertion
+        c.equal("pas : position initiale", r.finish(), true);
+        (void)r.reg(0);
+        r.fdc.setIndexSeed(move.start ? 5 : 7);
+        c.equal("pas : montage moteur lancé", r.fdc.loadImage(stepped.string()), true);
+        r.pulses = 0;
+        r.reg(6, 1 - move.start);
+        r.reg(0, move.command);
+        c.equal("pas : commande terminée", r.finish(), true);
+        (void)r.reg(0);
+        c.equal("pas : cylindre atteint", r.reg(2), 1 - move.start);
+        c.equal("pas : aucun index anticipé", r.pulses, 0);
+        r.live += move.start ? 400000 : 150000;
+        (void)r.reg(2);
+        c.equal("pas : premier index à la nouvelle période", r.pulses, 1);
     }
     const struct { uint8_t porta, expected; } selections[] = {
         {5, 0xA2}, {4, 0xA3}, {3, 0xB2}, {2, 0xB3}, {1, 0xA2}, {0, 0xA3}

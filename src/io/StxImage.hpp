@@ -39,7 +39,7 @@ public:
     // octets bruts conservés dans buf_ (stable après parse) ou une table statique.
     struct Sector {
         uint32_t dataOffset  = 0;
-        uint16_t bitPosition = 0;       // position angulaire (en BITS depuis l'index)
+        uint32_t bitPosition = 0;       // position angulaire (en BITS depuis l'index)
         uint16_t readTime    = 0;       // ms (0 = standard)
         uint8_t  idTrack = 0, idHead = 0, idSector = 0, idSize = 0;
         uint16_t idCrc = 0;
@@ -146,7 +146,7 @@ public:
     // sur une piste réécrite par WRITE TRACK va en NSCT, cf. saveWd1772).
     struct SaveSector {
         uint8_t  track = 0, side = 0;
-        uint16_t bitPos = 0;
+        uint32_t bitPos = 0;
         uint8_t  idTrack = 0, idHead = 0, idSector = 0, idSize = 0;  // champ ID (bloc SECT)
         uint16_t idCrc = 0;
         bool     used = true;           // false = invalidé par un WRITE TRACK ultérieur
@@ -195,7 +195,7 @@ public:
                           std::vector<uint8_t>* kept = nullptr, bool* whole = nullptr);
     // Reconstitue dans out l'image d'origine, sans écriture et avec les durées de tour IPF.
     bool copyBaseTo(StxImage& out) const;
-    Sector* findSectorByPosition(int track, int side, uint16_t bitPos);
+    Sector* findSectorByPosition(int track, int side, uint32_t bitPos);
     void bindCapturedWrite(int index);
     void clearTrackWrites(Track& track);
 

@@ -224,6 +224,134 @@ int testAcsiIrqTiming() {
     c.expect("compte tardif : données livrées", r.bus.ram[0x2000], 0x66);
     c.expect("compte tardif : bit1 compteur nul", dmaStatus() & 2, 0);
 
+    // INQUIRY consomme 36 octets du premier bloc DMA. Réécrire le
+    // compteur sans basculer WRBIT conserve la position dans ce bloc.
+    for (int count : {1, 2}) {
+        r.reset();
+        r.prepare(0x12, false, false, 1, 36); r.start();
+        c.expect("INQUIRY : 36 octets livrés", r.address(), 0x2024);
+        r.advance(1000); r.ack();
+        std::fill_n(r.bus.ram.begin() + 0x2000, 1024, uint8_t(0xCC));
+        r.prepare(8, false, false, uint8_t(count), 2); r.start();
+        const int end = 0x2000 + count * 512 - 36;
+        c.expect("bloc entamé : adresse finale", r.address(), end);
+        c.expect("bloc entamé : dernier octet", r.bus.ram[end - 1], count == 1 ? 0x66 : 0xA5);
+        c.expect("bloc entamé : RAM suivante intacte", r.bus.ram[end], 0xCC);
+        c.expect("bloc entamé : compteur épuisé sans erreur", dmaStatus() & 3, 1);
+    }
+
+    // Les 476 octets restants tiennent exactement en fin de RAM.
+    // Un contrôle de plage sur 512 octets refuserait toute la copie.
+    r.reset(); r.prepare(0x12, false, false, 1, 36); r.start();
+    r.advance(1000); r.ack();
+    r.prepare();
+    const uint32_t start = uint32_t(r.bus.ram.size()) - 476;
+    r.fdc.write8(0xFF860D, uint8_t(start));
+    r.fdc.write8(0xFF860B, uint8_t(start >> 8));
+    r.fdc.write8(0xFF8609, uint8_t(start >> 16));
+    r.bus.ram.back() = 0xCC;
+    r.start();
+    c.expect("fin de RAM : adresse exacte", r.address(), r.bus.ram.size());
+    c.expect("fin de RAM : dernier octet copié", r.bus.ram.back(), 0x66);
+    c.expect("fin de RAM : aucune erreur DMA", dmaStatus() & 3, 1);
+
+    r.reset(); r.prepare(0x12, false, false, 1, 36); r.start();
+    r.advance(1000); r.ack();
+    r.mode(0x190); // bascule de WRBIT, puis retour en lecture dans prepare
+    r.prepare(); r.start();
+    c.expect("après reset FIFO : bloc entier disponible", r.address(), 0x2200);
+    c.expect("après reset FIFO : compteur épuisé", dmaStatus() & 3, 1);
+
+    // Le DMA est commun à l’ACSI et au FDC. Sans bascule de WRBIT,
+    // READ SECTOR doit respecter le bloc déjà entamé par INQUIRY.
+    const auto floppy = work / "mixed.st";
+    std::vector<uint8_t> sector(512, 0x5A);
+    sector[0x13] = sector[0x18] = sector[0x1A] = 1;
+    sector[0x14] = sector[0x19] = sector[0x1B] = 0;
+    fp = std::fopen(floppy.string().c_str(), "wb");
+    if (!fp) return 1;
+    const bool saved = std::fwrite(sector.data(), 1, sector.size(), fp) == sector.size();
+    if (std::fclose(fp) != 0 || !saved) return 1;
+    c.expect("DMA partagé : montage disquette", r.fdc.loadImage(floppy.string()), true);
+    for (int prefix : {2, 15, 16, 30, 36}) {
+        for (int blocks : {1, 2}) {
+            r.reset();
+            std::fill_n(r.bus.ram.begin() + 0x2000, 1040, uint8_t(0xCC));
+            r.prepare(0x12, false, false, uint8_t(blocks), uint8_t(prefix));
+            r.start(); r.advance(1000); r.ack();
+            c.expect("DMA partagé : adresse après INQUIRY", r.address(), 0x2000 + (prefix & ~1));
+            r.psg.write8(0xFF8800, 14); r.psg.write8(0xFF8802, 5);
+            for (int n = 0; n < blocks; ++n) {
+                r.mode(0x84); r.data(1);
+                r.mode(0x80); r.data(0x88);
+                for (int j = 0; j < 2000 && !r.irq() && r.sched.nextDue() >= 0; ++j)
+                    r.advance(r.sched.nextDue());
+                c.expect("DMA partagé : fin de lecture", r.irq(), true);
+                c.expect("DMA partagé : statut WD", r.fdc.read8(0xFF8605) & 0x1D, 0);
+            }
+            // L’adresse DMA est paire, même après une réponse de taille impaire.
+            const int end = 0x2000 + (prefix & ~1) + blocks * 512 - prefix;
+            c.expect("DMA partagé : adresse à épuisement", r.address(), end & ~1);
+            c.expect("DMA partagé : dernier octet", r.bus.ram[end - 1], 0x5A);
+            c.expect("DMA partagé : RAM suivante intacte", r.bus.ram[end], 0xCC);
+            c.expect("DMA partagé : octets excédentaires refusés", dmaStatus() & 3, 0);
+        }
+    }
+
+    // READ ADDRESS laisse six octets en FIFO. Un READ(6) qui suit sans
+    // réinitialisation ne doit ni les doubler ni les faire passer après lui.
+    const struct { bool toggle; uint8_t count; } cases[] = {{false, 1}, {false, 2}, {true, 2}};
+    for (const auto& [toggle, count] : cases) {
+        for (bool immediate : {false, true}) {
+            r.reset();
+            r.psg.write8(0xFF8800, 14); r.psg.write8(0xFF8802, 5);
+            r.mode(0x90); r.data(1);
+            r.fdc.write8(0xFF860B, 0x20);
+            r.mode(0x80); r.data(0xC8);
+            for (int j = 0; j < 32 && !r.irq() && r.sched.nextDue() >= 0; ++j)
+                r.advance(r.sched.nextDue());
+            c.expect("FIFO : READ ADDRESS terminé", r.irq(), true);
+            c.expect("FIFO : six octets en attente", r.address(), 0x2000);
+            c.expect("FIFO : adresse valide", r.fdc.read8(0xFF8605) & 0x1D, 0);
+            if (toggle) r.mode(0x190);
+            std::fill_n(r.bus.ram.begin() + 0x2000, 1040, uint8_t(0xCC));
+            r.prepare(8, false, immediate, count);
+            if (!immediate) r.start();
+            const int prefix = toggle ? 0 : 6;
+            const int end = count == 1 ? 0x2200 : 0x2200 + prefix;
+            c.expect("FIFO : adresse cumulée", r.address(), end);
+            if (!toggle) {
+                c.expect("FIFO : piste avant données ACSI", r.bus.ram[0x2000], 0);
+                c.expect("FIFO : secteur avant données ACSI", r.bus.ram[0x2002], 1);
+                c.expect("FIFO : taille avant données ACSI", r.bus.ram[0x2003], 2);
+            }
+            c.expect("FIFO : données ACSI jusqu’à la limite", std::all_of(r.bus.ram.begin() + 0x2000 + prefix,
+                     r.bus.ram.begin() + end, [](uint8_t b) { return b == 0x66; }), true);
+            c.expect("FIFO : octet suivant intact", r.bus.ram[end], 0xCC);
+            c.expect("FIFO : compteur de secteurs", dmaStatus() & 2, count == 1 ? 0 : 2);
+            if (count == 1) continue;
+            r.advance(r.live + 1000); r.ack();
+            r.mode(0x84); r.data(1); r.mode(0x80); r.data(0x88);
+            for (int j = 0; j < 2000 && !r.irq() && r.sched.nextDue() >= 0; ++j)
+                r.advance(r.sched.nextDue());
+            c.expect("FIFO : lecture suivante terminée", r.irq(), true);
+            c.expect("FIFO : pas de décalage du secteur suivant",
+                     std::equal(sector.begin(), sector.end() - prefix, r.bus.ram.begin() + 0x2200 + prefix), true);
+            c.expect("FIFO : deux blocs consommés", r.address(), 0x2400);
+            c.expect("FIFO : limite des deux blocs", r.bus.ram[0x2400], 0xCC);
+        }
+    }
+
+    for (bool immediate : {false, true}) {
+        r.reset(); r.prepare(8, false, immediate, 0);
+        if (!immediate) r.start();
+        c.expect("compte nul : erreur DMA même après acquittement", dmaStatus() & 3, 0);
+        c.expect("compte nul : aucune copie", r.address(), 0x2000);
+        r.mode(0x90); r.data(1); r.start();
+        c.expect("compte rechargé : adresse finale", r.address(), 0x2200);
+        c.expect("compte rechargé : erreur effacée", dmaStatus() & 3, 1);
+    }
+
     for (bool cold : {false, true}) {
         r.reset(); r.prepare(); r.start(); r.advance(400); r.fdc.reset(cold);
         c.expect("reset annule l'échéance ACSI", r.sched.nextDue(), -1);
@@ -268,6 +396,54 @@ int testAcsiIrqTiming() {
         const bool hit = m.bus.megaSteCacheRead(0x2000, 2, v, true);
         c.expect("cache : pas de ligne rance après DMA", !hit || v == ramWord, true);
     }
+    // Après interruption de WRITE SECTOR, la première rafale a déjà
+    // avancé l’adresse de 16 octets. Vérifier deux WRITE(6) consécutifs,
+    // notamment le mot partagé entre commandes quand le préfixe est impair.
+    for (int consumed : {1, 2, 15, 16}) {
+        for (bool toggle : {false, true}) {
+            r.reset();
+            r.psg.write8(0xFF8800, 14); r.psg.write8(0xFF8802, 5);
+            std::vector<uint8_t> source(1056);
+            for (size_t i = 0; i < source.size(); ++i)
+                source[i] = uint8_t(7 + consumed + (toggle ? 64 : 0) + 37 * i + i / 512);
+            std::copy(source.begin(), source.end(), r.bus.ram.begin() + 0x2000);
+            r.mode(0x190); r.data(3);
+            r.fdc.write8(0xFF860D, 0); r.fdc.write8(0xFF860B, 0x20); r.fdc.write8(0xFF8609, 0);
+            r.mode(0x184); r.data(1);
+            r.mode(0x180); r.data(0xA8);
+            for (int j = 0; j < 32 && r.address() == 0x2000 && r.sched.nextDue() >= 0; ++j)
+                r.advance(r.sched.nextDue());
+            for (int i = 1; i < consumed; ++i) r.advance(r.sched.nextDue());
+            c.expect("écriture : une rafale préchargée", r.address(), 0x2010);
+            r.data(0xD0); // FORCE INTERRUPT sans bascule de WRBIT
+            std::fill_n(r.bus.ram.begin() + 0x2000, 16, uint8_t(0xCC));
+            if (toggle) { r.mode(0x90); r.mode(0x190); r.data(3); }
+            const int offset = toggle ? 16 : consumed;
+            for (int block : {1, 2}) {
+                r.mode(0x188); r.data(0x0A); r.mode(0x18A);
+                r.data(0); r.data(0); r.data(uint8_t(block)); r.data(1); r.data(0);
+                r.start(true);
+                r.advance(r.live + 1000);
+                c.expect("écriture : fin DMA", r.irq(), true);
+                r.mode(0x188);
+                c.expect("écriture : statut ACSI", r.fdc.read8(0xFF8605), 0);
+                const int next = 0x2000 + offset + block * 512;
+                c.expect("écriture : adresse au mot suivant", r.address(), (next + 1) & ~1);
+                if (offset & 1) r.bus.ram[next] = 0xCC; // l’octet voisin est déjà en FIFO
+            }
+            fp = std::fopen(path.string().c_str(), "rb");
+            if (!fp) return 1;
+            const auto bytes = std::fread(image.data(), 1, image.size(), fp);
+            if (std::fclose(fp) != 0 || bytes != image.size()) return 1;
+            c.expect("écriture : bloc précédent intact", image[511], 0xA5);
+            c.expect("écriture : bloc suivant intact", image[1536], 0xA5);
+            c.expect("écriture : premier bloc exact",
+                     std::equal(image.begin() + 512, image.begin() + 1024, source.begin() + offset), true);
+            c.expect("écriture : deuxième bloc sans décalage",
+                     std::equal(image.begin() + 1024, image.begin() + 1536, source.begin() + offset + 512), true);
+        }
+    }
+
     std::printf("[selftest-acsi] %d checks, %d FAIL\n", c.count, c.failures);
     return c.failures;
 }

@@ -157,17 +157,35 @@ int testFdcRegisters() {
                     cold ? r.dmaStatus() : (r.dmaStatus() & 3), 1);
         }
     }
-    {
-        Rig r;
-        c.equal("montage pour écriture interrompue", r.fdc.loadImage(path.string()), true);
-        std::fill_n(r.bus.ram.begin() + 0x2000, 512, uint8_t(0x6A));
-        r.address(0x2000); r.command(0xA8, 1, true);
-        unsigned events = 0;
-        while (r.address() == 0x2000 && r.busy() && ++events < 100000)
-            r.sched.runTo(r.sched.nextDue());
-        c.equal("écriture a commencé le transfert FIFO", r.address(), 0x2010);
-        r.mode(0x80); // toggle WRBIT pendant TRANSFER_LOOP
-        c.equal("reset DMA termine les octets restants", r.finish(4000), true);
+    for (int cmd : {0xA8, 0xF8}) {
+        // La première rafale de 16 octets ne livre qu’un octet au FDC.
+        // Couper également juste avant et juste après le dernier octet secteur.
+        for (int bytes : {1, 511, 512}) {
+            Rig r;
+            c.equal("montage pour écriture interrompue", r.fdc.loadImage(path.string()), true);
+            const auto generation = r.fdc.mediaGeneration(0);
+            std::fill_n(r.bus.ram.begin() + 0x2000, 512, uint8_t(0x6A));
+            r.address(0x2000); r.command(uint8_t(cmd), 13, true);
+            unsigned events = 0;
+            while (r.address() == 0x2000 && r.busy() && ++events < 100000)
+                r.sched.runTo(r.sched.nextDue());
+            c.equal("écriture a commencé le transfert FIFO", r.address(), 0x2010);
+            for (int i = 1; i < bytes && r.busy(); ++i) r.sched.runTo(r.sched.nextDue());
+            const bool complete = cmd == 0xA8 && bytes == 512;
+            c.equal("commande encore active avant reset DMA", r.busy(), true);
+            r.mode(0x80); // bascule de WRBIT pendant TRANSFER_LOOP
+            c.equal("reset DMA termine les octets restants", r.finish(4000), true);
+            c.equal("reset DMA : statut WD", r.fdc.read8(0xFF8605) & 0x5D, complete ? 0 : 4);
+            c.equal("reset DMA : seule une écriture complète modifie le disque",
+                    r.fdc.mediaGeneration(0) != generation, complete);
+            r.address(0x4000); r.command(0x88, 1);
+            c.equal("reset DMA : relecture terminée", r.finish(), true);
+            c.equal("reset DMA : secteur lisible", r.fdc.read8(0xFF8605) & 0x1D, 0);
+            const auto first = r.bus.ram.begin() + 0x4000;
+            c.equal("reset DMA : contenu intégral du secteur",
+                    complete ? std::all_of(first, first + 512, [](uint8_t b) { return b == 0x6A; })
+                             : std::equal(image.begin(), image.end(), first), true);
+        }
     }
     {
         Rig r;

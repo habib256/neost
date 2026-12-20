@@ -170,6 +170,42 @@ int testStxDataCrcWrite() {
         c.equal("READ HD : secteur suivant sans tour perdu", end2 - end1 < 200000, true);
         c.equal("READ HD : écart au moins la durée d'un secteur HD", end2 - end1 >= 512 * 128, true);
     }
+    for (int length : {12536, 25072}) {
+        const auto path = work / (length == 12536 ? "long-hd.stx" : "long-ed.stx");
+        if (!writeStx(path, uint16_t(length), {800}, 0)) return 1;
+        Rig r;
+        r.fdc.setHostWriteBack(true);
+        c.equal("piste longue : montage", r.fdc.loadImage(path.string()), true);
+        r.select(5);
+        // Deux secteurs en fin de tour, tous deux au-delà des 16 bits de Pasti.
+        std::vector<uint8_t> flux(size_t(length - 1800), 0x4E);
+        for (uint8_t id : {1, 2}) {
+            flux.insert(flux.end(), {0xF5,0xF5,0xF5,0xFE,0,0,id,2,0xF7});
+            flux.insert(flux.end(), 34, 0);
+            flux.insert(flux.end(), {0xF5,0xF5,0xF5,0xFB});
+            flux.insert(flux.end(), 512, id);
+            flux.push_back(0xF7);
+            flux.insert(flux.end(), 60, 0x4E);
+        }
+        flux.resize(50 * 512, 0x4E);
+        std::copy(flux.begin(), flux.end(), r.bus.ram.begin() + 0x2000);
+        r.command(1, 0xF8, 50, true);
+        c.equal("piste longue : formatage", r.finish() && !(r.reg(0) & 0x5C), true);
+        std::fill_n(r.bus.ram.begin() + 0x2000, 512, 0xD7);
+        r.command(2, 0xA8, 1, true);
+        c.equal("piste longue : écriture du second secteur", r.finish() && !(r.reg(0) & 0x5C), true);
+        Rig fresh;
+        c.equal("piste longue : remontage", fresh.fdc.loadImage(path.string()), true);
+        fresh.select(5);
+        for (uint8_t id : {1, 2}) {
+            fresh.command(id, 0x88, 1, false);
+            c.equal("piste longue : lecture après remontage", fresh.finish() && !(fresh.reg(0) & 0x1C), true);
+            const uint8_t expected = id == 1 ? 1 : 0xD7;
+            c.equal("piste longue : contenu du bon secteur",
+                    std::all_of(fresh.bus.ram.begin() + 0x2000, fresh.bus.ram.begin() + 0x2200,
+                                [expected](uint8_t b) { return b == expected; }), true);
+        }
+    }
     std::fprintf(stderr, "[stx-data-crc-write] %d checks, %d FAIL\n", c.count, c.failures);
     return c.failures;
 }
