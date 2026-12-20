@@ -6,8 +6,67 @@ l'ordre inverse. Version courante : **0.7.9**.
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
 
-## Après 0.7.9
+## 0.7.9 — Débogueur complet, Paint editor, Workstation en un clic, serveur MCP (2026-12-20)
 
+- **2026-12-20 — Plein écran.** Sur le Web, le bouton **Full screen** et Alt+Entrée
+  demandent le plein écran natif du navigateur. Sur le bureau, NeoST vérifie aussi
+  les deux touches Alt et tolère les brèves pertes de focus pendant la bascule.
+
+- **Écriture ACSI après une disquette (2026-12-20)**. Après interruption
+  d’une écriture de disquette, une commande ACSI pouvait sauter les octets
+  déjà lus en RAM et décaler les blocs écrits sur le disque dur. NeoST
+  utilise désormais ces octets avant de poursuivre la lecture en RAM.
+
+- **Lecture ACSI après une disquette (2026-12-20)**. Une lecture du disque
+  dur pouvait passer devant les octets de disquette encore en attente dans
+  la FIFO. NeoST respecte désormais leur ordre et les décompte ensemble.
+  L’acquittement ACSI ne masque plus l’erreur de compteur DMA nul.
+
+- **DMA partagé entre disque dur et disquette (2026-12-20)**. Après une
+  réponse ACSI courte, une lecture de disquette pouvait écraser jusqu’à
+  15 octets de RAM au-delà du compteur. NeoST limite la dernière rafale et
+  décompte les octets déjà copiés dans le bloc suivant.
+
+- **DMA ACSI après une réponse courte (2026-12-20)**. Après une commande
+  `INQUIRY`, une lecture pouvait écraser des octets au-delà du compteur DMA
+  ou échouer à tort en fin de RAM. NeoST tient désormais compte des octets
+  déjà transférés dans le bloc courant.
+
+- **Écriture interrompue par le DMA (2026-12-20)**. Changer le sens du DMA
+  pendant une écriture pouvait modifier une partie du secteur ou rendre la
+  piste illisible tout en signalant une réussite. NeoST abandonne le tampon
+  incomplet et signale `LOST DATA`. Une écriture déjà complète reste valide.
+
+- **Changement de disquette pendant une lecture (2026-12-20)**. Après un
+  remplacement par l’hôte, le contrôleur pouvait renvoyer un numéro de secteur
+  de l’ancienne disquette ou valider une piste vierge. Il recherche désormais
+  l’identifiant sur la nouvelle disquette. Une éjection en cours de transfert
+  arrête la copie des données de l’ancien disque vers la RAM.
+
+- **Changement de disquette pendant une écriture (2026-12-20)**. Un secteur
+  ou une piste en cours d’écriture pouvait être recopié sur une disquette
+  nouvellement montée. NeoST interrompt le transfert si l’hôte éjecte ou
+  remplace la disquette active, même pendant le CRC du secteur. La sélection
+  du lecteur par le logiciel Atari reste dynamique.
+
+- **Protection en écriture des disquettes (2026-12-20)**. Verrouiller puis
+  déverrouiller une disquette pendant une écriture pouvait laisser la commande
+  modifier le secteur ou reformater la piste. Dès que le transfert détecte la
+  protection, il s’arrête avec WPRT et abandonne les données en attente.
+
+- **Index disquette (2026-12-20)**. Moteur lancé, un changement de lecteur,
+  de face ou de piste STX au remontage pouvait produire une impulsion d’index
+  et une interruption immédiates. NeoST calcule la phase sur la piste active
+  après application des écritures sauvegardées. Lors d’un déplacement de tête
+  entre pistes STX de longueurs différentes, `STEP`, `SEEK` et `RESTORE`
+  conservent la phase du tour pour éviter un index prématuré ou tardif.
+  Les commandes déjà en attente suivent la nouvelle échéance, même sans lecture
+  des registres. Après éjection ou désélection pendant l’attente, la lecture et
+  l’écriture de piste démarrent au premier index du média de retour.
+- **Pistes STX HD et ED (2026-12-20)**. Une écriture en fin de piste pouvait
+  réapparaître sur un autre secteur au remontage. NeoST conserve désormais
+  la position complète et récupère les anciennes écritures si l’ID est unique.
+  Les anciennes versions ne savent pas relire les nouvelles positions longues.
 - **Pistes STX reformatées (2026-12-20)**. READ TRACK conserve les écarts entre
   secteurs, les CRC volontairement faux et les octets des pistes sans identifiant.
   Les réécritures de secteurs restent visibles après reprise ou remontage du compagnon.
@@ -49,7 +108,6 @@ l'ordre inverse. Version courante : **0.7.9**.
   active en cas d’échec, même après retour à la taille initiale. Le catalogue tient
   compte des pistes déjà réécrites pendant un formatage partiel.
 
-## 0.7.9 — Débogueur complet, Paint editor, Workstation en un clic, serveur MCP (2026-12-19)
 
 Limites du bureau levées avant la sortie (19 décembre 2026) :
 
@@ -371,21 +429,14 @@ Bureau :
 
 Page web :
 
-- **Plein écran dans la fenêtre, sans bandeau du navigateur** (19 décembre 2026). Le bouton
-  **Full screen** du bureau n'appelle plus `requestFullscreen` : l'image couvre la fenêtre
-  (cadre « immersif », jusque-là repli de Safari sur iPhone), et le bandeau « Press Esc to exit
-  full screen » de Chrome ne couvre plus le haut de l'écran du ST. Un seul Échap en sort, même
-  souris capturée (le navigateur garde ce premier Échap pour rendre la souris : la page le
-  reconnaît à la capture perdue alors que le cœur tenait la souris, `Module.neostMouseCaptured`),
-  et cet Échap n'atteint pas le ST, ni l'appui ni le relâchement ; ✕ dans le coin (caché tant
-  que la souris est capturée) sort aussi. Ctrl+Alt+G ou le bouton du milieu rendent la souris
-  sans quitter. L'aide indique le plein écran du navigateur lui-même (Ctrl+Cmd+F, F11), sans
-  bandeau. Écrans tactiles inchangés : vrai plein écran (barre d'adresse, orientation). Le
-  verrou clavier (Keyboard Lock) essayé d'abord est abandonné : il ne vaut qu'en vrai plein
-  écran, et dans Chrome sans écran l'Échap livré à la page quittait quand même le plein écran
-  0,3 à 0,5 s plus tard. Banc `check_web_jspi.mjs --only fullscreen` (pas de
-  `fullscreenElement`, cadre à la taille de la fenêtre, un Échap souris capturée ou non, aucune
-  touche transmise, ✕), vert avec `touch`.
+- **Plein écran natif** (20 décembre 2026). Le cadre immersif prend le relais quand
+  le navigateur refuse le plein écran. Échap quitte le mode. Ctrl+Alt+G ou le bouton
+  du milieu rendent la souris sans quitter. Les répétitions d’Entrée restent destinées
+  au premier destinataire même si Alt change en cours d’appui. Une réponse tardive
+  du navigateur ne rouvre plus le cadre après la sortie.
+- **Banc des démos**. Le contrôle réessaie aussi quand le bureau vert apparaît
+  pendant le démarrage. Sur un hôte lent, Closure dispose de deux minutes pour
+  présenter une image non uniforme et distincte du bureau.
 - **Choix des bruits du lecteur** (19 décembre 2026). Menu **Drive:** à côté de **Drive sound**,
   comme au bureau et dans libretro : Steem SSE (défaut) ou MAME (lecteur 3"½, CC0, avec le
   bruit de l'arrêt du moteur ; déplacement de tête de 6 ms, défaut de `DriveSoundMix`). Seul le

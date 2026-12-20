@@ -879,7 +879,7 @@ jobs:
       # et démos embarquées. Le contrôle de Doom a échoué quatre jours sans que la CI le
       # voie (2026-12-11 → 15) : la vitrine publique se vérifie ici, sur le bundle livré.
       - name: Banc web — disques GEMDOS et démos embarquées
-        run: node tools/check_web_jspi.mjs --only hdkeep,hdui,gemdos,demos
+        run: node tools/check_web_jspi.mjs --only hdkeep,hdui,gemdos,demos,fullscreen
 
       - name: Joindre les sources du disque Ocean
         run: |
@@ -1354,7 +1354,8 @@ jobs:
     uses: ./.github/workflows/tests.yml
 
   publish:
-    needs: [tests, workstation-disk, linux-bionic, linux-arm64, raspberry, pi400, macos, wasm, windows, android]
+    # Les trois variantes libretro doivent aussi réussir avant la publication.
+    needs: [tests, workstation-disk, linux-bionic, linux-arm64, raspberry, pi400, macos, wasm, windows, android, libretro, libretro-windows, libretro-android]
     runs-on: ubuntu-latest
     if: github.ref_type == 'tag'
     permissions:
@@ -1385,8 +1386,12 @@ jobs:
           test "$COUNT" -eq 9 || { echo "ERREUR : $COUNT fichier(s) au lieu de 9"; exit 1; }
           sha256sum -- * > SHA256SUMS.txt
           cat SHA256SUMS.txt
+          # Lire les notes anglaises au commit testé, y compris si main a avancé.
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$GH_REPO/contents/docs/release-notes/${TAG#v}.md?ref=$GITHUB_SHA" > ../notes.md
+          test -s ../notes.md
           if gh release view "$TAG" >/dev/null 2>&1; then
               gh release upload "$TAG" * --clobber
           else
-              gh release create "$TAG" * --generate-notes --title "NeoST $TAG"
+              gh release create "$TAG" * --verify-tag --notes-file ../notes.md --title "NeoST $TAG"
           fi

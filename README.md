@@ -23,7 +23,7 @@ macOS · Windows · Linux · Raspberry Pi · Android · WebAssembly · libretro 
 [Bundled disks](#bundled-disks) · [Controls](#using-it) · [Build it](#build-it) ·
 [Documentation](#documentation)**
 
-> Latest release **0.7.9** (19 December 2026): [What's new](docs/release-notes/0.7.9.md) ·
+> Latest release **0.7.9** (20 December 2026): [What's new](docs/release-notes/0.7.9.md) ·
 > [Downloads and checksums](https://github.com/habib256/neost/releases/latest) ·
 > [`CHANGELOG.md`](CHANGELOG.md)
 
