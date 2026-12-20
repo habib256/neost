@@ -343,14 +343,29 @@ chaque modèle) ; `--slow4g` ajoute la mesure en « Slow 4G » de Chrome (CDP). 
 une fois choisi dans le menu « Drive: », choix gardé dans `neost.driveSoundSet`) et l'avis donné
 à un navigateur sans JSPI (simulé en retirant `WebAssembly.Suspending`).
 
-**Plein écran de la page.** Sur ordinateur, le bouton **Full screen** couvre la fenêtre
-(cadre `#bezel.immersive`) sans `requestFullscreen` : pas de bandeau du navigateur. Échap en
-sort en un appui sans atteindre le ST (écouteurs en capture sur `window`, posés avant ceux de
-GLFW) ; souris capturée, le navigateur garde ce premier Échap pour rendre la souris, et la page
-le reconnaît à la capture perdue alors que le cœur la tenait encore
-(`Module.neostMouseCaptured`, posé par `setMouseCaptured`). Les écrans tactiles gardent le vrai
-plein écran (`#fsEnter`). Banc `--only fullscreen` ; dans Chrome sans écran, l'onglet reste
-« hidden » après un Échap envoyé par CDP : `Page.bringToFront` avant la page suivante.
+**Plein écran.** Sur le Web, **Full screen** et Alt+Entrée (Option+Retour sur Mac)
+demandent le plein écran natif du cadre `#bezel` pendant le geste utilisateur. Le navigateur
+peut afficher un bandeau de sortie. Si l’API manque ou refuse la demande, le cadre
+`#bezel.immersive` occupe la fenêtre. Alt+Entrée, y compris au pavé numérique, ou Échap
+permettent de revenir à la page. La sortie libère la souris. Le banc `--only fullscreen`
+vérifie aussi le changement de résolution du TT. Dans Chrome sans écran, rappeler
+`Page.bringToFront` après Échap pour que la page suivante reçoive ses trames.
+
+Le raccourci Web réserve le premier appui et son relâchement. Modifier Alt ou Ctrl
+pendant une répétition ne change pas le destinataire de la touche. Une nouvelle
+pression sans Alt efface la trace d’un relâchement perdu. La page ne quitte que
+le plein écran de son propre cadre et ignore un refus reçu après la sortie.
+
+Pour reproduire le contrôle Web de Closure, lancer
+`node tools/check_web_jspi.mjs --only closure` sur la version compilée. La première
+capture intervient après 20 s. Le banc réessaie chaque seconde pendant 100 s
+au plus si l’image est uniforme ou si le vert du bureau occupe au moins 30 % de
+la capture. Les autres démos disposent de 40 s de reprises après leur délai initial.
+
+Sur le bureau, Alt+Entrée bascule la fenêtre sur son moniteur. Hors kiosque, NeoST
+revient en fenêtre après 300 ms de perte continue du focus clavier pour tolérer les
+transitions brèves. Sur macOS, `python3 tools/check_fullscreen_two_instances.py build/neost`
+essaie les bascules successives et le passage à une seconde instance.
 
 **Navigateurs.** Essayés le 2026-12-19 sur macOS : Chrome 159 et Firefox 162 par le banc
 (`--browser firefox`), Safari 27.2 par une page sonde servie en local (Safari n'est pas

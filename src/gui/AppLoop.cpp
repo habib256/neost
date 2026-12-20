@@ -4238,10 +4238,22 @@ static void sleepUntilNextFrame(App& A) {
 // l'ancienne boucle d'un seul tenant.
 void appLoop(App& A) {
     GLFWwindow* const window = A.window;
+    using FocusClock = std::chrono::steady_clock;
+    auto focusDeadline = FocusClock::time_point::max();
     while (!glfwWindowShouldClose(window) || !A.confirmTrackLoss(true, true)) {
         Frame F;                               // état du tour (cf. struct Frame)
         glfwPollEvents();                      // les transitions de boutons → onMouseButton
 
+        // Un changement de moniteur peut faire perdre brièvement le clavier.
+        // Après la livraison des événements, confirmer la perte avant de sortir.
+        if (!A.fullscreen || A.kiosk || hostWindowFocused(window)) {
+            focusDeadline = FocusClock::time_point::max();
+        } else if (focusDeadline == FocusClock::time_point::max()) {
+            focusDeadline = FocusClock::now() + std::chrono::milliseconds(300);
+        } else if (FocusClock::now() >= focusDeadline) {
+            A.fullscreenToggleReq = true;
+            std::fprintf(stderr, "[display] full screen left: another window took the keyboard\n");
+        }
         applyHostRequests(A);
         feedMouse(A);
         pollHotkeys(A);
@@ -4303,10 +4315,6 @@ void appLoop(App& A) {
             if (focused != A.hadFocus && neost::log::verbose())
                 std::fprintf(stderr, "[display] keyboard focus %s%s\n", focused ? "gained" : "lost",
                              A.fullscreen ? " (full screen)" : "");
-            if (A.fullscreen && !A.kiosk && A.hadFocus && !focused) {
-                A.fullscreenToggleReq = true;
-                std::fprintf(stderr, "[display] full screen left: another window took the keyboard\n");
-            }
             A.hadFocus = focused;
         }
         handleOpenFile(A, F);

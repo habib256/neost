@@ -83,7 +83,7 @@
       width: 100vw; height: 100vh; height: 100dvh;
     }
     html.immersive, html.immersive body { overflow: hidden; }
-    /* Sortie du plein écran dans la fenêtre sur ordinateur (la barre tactile y est cachée) :
+    /* Sortie du plein écran sur ordinateur (la barre tactile y est cachée) :
        discrète dans le coin, nette au survol. */
     #fsLeave { display: none; }
     html.fs:not(.fs-ui) #fsLeave {
@@ -423,7 +423,7 @@
       <span class="badge" id="machineBadge">—</span>
       <button class="iconbtn" id="btnEnableAudio" hidden>Enable sound</button>
       <button class="iconbtn" id="btnMouseCapture" aria-pressed="false" disabled>Use Atari mouse</button>
-      <button class="iconbtn" id="btnFullscreen" title="Fill the window with the picture, with Atari mouse control (Esc to return). For a screen without tabs, put the browser itself in full screen (Ctrl+Cmd+F on a Mac, F11 elsewhere)">⛶ Full screen</button>
+      <button class="iconbtn" id="btnFullscreen" title="Full screen (Alt+Enter). Press Esc or Alt+Enter to return." aria-keyshortcuts="Alt+Enter">⛶ Full screen</button>
     </div>
     <div id="browserNotice" role="note" hidden></div>
     <div id="wsBar" role="status" hidden>
@@ -654,7 +654,7 @@
   <details>
     <summary>Help &amp; shortcuts</summary>
     <ul>
-      <li><b>Mouse</b>: choose <b>Use Atari mouse</b>, click the middle button (usually the wheel), or press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>, to <b>capture or release</b> it (GEM cursor). While it is captured, <kbd>Esc</kbd> belongs to the browser and releases it (a browser rule the page cannot change); otherwise <kbd>Esc</kbd> and <kbd>Del</kbd> are sent to the ST. <b>⛶ Full screen</b> fills the browser window with the picture and captures the mouse; <kbd>Esc</kbd>, the <b>✕</b> in the corner or the button again return (<kbd>Esc</kbd> is then not sent to the ST). For a screen without tabs or address bar, put the browser itself in full screen (<kbd>Ctrl</kbd>+<kbd>Cmd</kbd>+<kbd>F</kbd> on a Mac, <kbd>F11</kbd> elsewhere): the browser shows no banner then.</li>
+      <li><b>Mouse</b>: choose <b>Use Atari mouse</b>, click the middle button (usually the wheel), or press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>, to <b>capture or release</b> it (GEM cursor). While it is captured, <kbd>Esc</kbd> belongs to the browser and releases it (a browser rule the page cannot change); otherwise <kbd>Esc</kbd> and <kbd>Del</kbd> are sent to the ST. Choose <b>⛶ Full screen</b> or press <kbd>Alt</kbd>+<kbd>Enter</kbd> (<kbd>Option</kbd>+<kbd>Return</kbd> on Mac) to hide the browser controls and capture the mouse. Press the shortcut again, press <kbd>Esc</kbd> or click <b>✕</b> to return. If the browser blocks full screen, the picture fills the window.</li>
       <li><b>Keyboard</b>: routed to the IKBD; letters follow your keyboard layout and the TOS language (AZERTY under a French TOS), other keys are positional (US layout). <b>Keyboard joystick</b>: arrows + <kbd>right Alt</kbd> (right Option on a Mac) = fire, on the port picked in <b>More settings → Joystick &amp; touch</b> (port 1 by default).</li>
       <li><b>USB pads</b>: detected automatically — first pad on port 1, second on port 0. The <b>dead zone</b> slider only affects analog sticks, not the D-pad.</li>
       <li><b>Keys the browser would take</b> (F1–F12, arrows, Space, Page Up/Down, Ctrl/Alt+letter) go to the ST while the screen has the focus or the mouse is captured: click the screen first.</li>
@@ -2428,42 +2428,72 @@
     // le repli CSS immersif applique le même cadrage et couvre la fenêtre.
     function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
     function isFullscreen() {
-      return !!fsElement() || document.getElementById('bezel').classList.contains('immersive');
+      var bezel = document.getElementById('bezel');
+      return fsElement() === bezel || bezel.classList.contains('immersive');
     }
     function setImmersive(on) {
       document.getElementById('bezel').classList.toggle('immersive', on);
       document.documentElement.classList.toggle('immersive', on);
       onFullscreenChange();
     }
+    // Une promesse ancienne ne doit pas rouvrir le cadre après une sortie.
+    var fullscreenRequest = 0;
     function enterFullscreen() {
+      var request = ++fullscreenRequest;
       var bezel = document.getElementById('bezel');
       focusScreen();
       // Le plein écran consomme le geste utilisateur : demander la souris d’abord.
       if (ready && !isTouchDevice && canvasEl.requestPointerLock && !document.pointerLockElement)
         Module.ccall('neost_set_mouse_capture', null, ['number'], [1]);
-      // Ordinateur (0.7.9) : plein écran DANS LA FENÊTRE (cadre immersif), sans
-      // requestFullscreen, donc sans le bandeau du navigateur (« Press Esc to exit full
-      // screen ») qui couvrait le haut de l'image. Pour masquer aussi les onglets, le
-      // navigateur se met lui-même en plein écran (Ctrl+Cmd+F, F11), sans bandeau.
-      // Écran tactile : vrai plein écran (barre d'adresse, orientation), repli immersif
-      // là où l'API manque (Safari sur iPhone).
-      if (!isTouchDevice) { setImmersive(true); return; }
+      // Appel synchrone depuis le clic ou la touche pour conserver le geste
+      // utilisateur. Le cadre CSS reste le repli si le navigateur refuse.
       var req = bezel.requestFullscreen || bezel.webkitRequestFullscreen;
       if (!req) { setImmersive(true); return; }
       try {
         var p = req.call(bezel);
-        if (p && p.catch) p.catch(function () { setImmersive(true); });
+        if (p && p.catch) p.catch(function () {
+          if (request === fullscreenRequest && !fsElement()) setImmersive(true);
+        });
       } catch (e) { setImmersive(true); }
     }
     function leaveFullscreen() {
-      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
-      else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+      ++fullscreenRequest;
+      if (fsElement() === document.getElementById('bezel')) {
+        if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
       setImmersive(false);
     }
-    document.getElementById('btnFullscreen').addEventListener('click', function () {
+    function toggleFullscreen() {
       if (isFullscreen()) leaveFullscreen(); else enterFullscreen();
-      document.getElementById('canvas').focus();
-    });
+      focusScreen();
+    }
+    document.getElementById('btnFullscreen').addEventListener('click', toggleFullscreen);
+    // Avant GLFW, intercepter aussi le relâchement si Alt est déjà remonté.
+    var fullscreenKeys = new Set();
+    window.addEventListener('keydown', function (e) {
+      var code = e.code || e.key;
+      if (code !== 'Enter' && code !== 'NumpadEnter') return;
+      // La répétition appartient au destinataire du premier appui, même
+      // quand les modificateurs changent. Un appui neuf remplace un keyup perdu.
+      if (e.repeat) {
+        if (!fullscreenKeys.has(code)) return;
+      } else {
+        fullscreenKeys.delete(code);
+        if (!ready || !e.altKey || e.isComposing || e.metaKey || e.ctrlKey ||
+            (e.target && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)))) return;
+        fullscreenKeys.add(code);
+      }
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (!e.repeat) toggleFullscreen();
+    }, true);
+    window.addEventListener('keyup', function (e) {
+      if (!fullscreenKeys.delete(e.code || e.key)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }, true);
+    window.addEventListener('blur', function () { fullscreenKeys.clear(); });
     document.getElementById('fsExit').addEventListener('click', function () {
       leaveFullscreen();
       focusScreen();
@@ -2476,18 +2506,20 @@
     var wasFullscreen = false;
     function onFullscreenChange() {
       var active = isFullscreen();
-      if (wasFullscreen && !active && document.pointerLockElement === canvasEl)
-        document.exitPointerLock();
+      if (wasFullscreen && !active) {
+        ++fullscreenRequest;
+        if (document.pointerLockElement === canvasEl) document.exitPointerLock();
+      }
       wasFullscreen = active;
       relayoutSoon();                           // disposition des commandes tactiles
     }
 
-    // Échap quitte le cadre immersif en un appui, et n'atteint pas le ST : ni l'appui ni
+    // Échap quitte le plein écran en un appui, et n'atteint pas le ST : ni l'appui ni
     // son relâchement (pas de touche Échap restée enfoncée chez l'Atari). Écouteurs posés
     // avant ceux de GLFW (main), en capture sur window : ils passent les premiers.
     var escSwallowUp = false;
     window.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape' || !document.getElementById('bezel').classList.contains('immersive')) return;
+      if (e.key !== 'Escape' || !isFullscreen()) return;
       e.preventDefault();
       e.stopImmediatePropagation();
       escSwallowUp = true;

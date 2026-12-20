@@ -497,7 +497,7 @@ CASES = {
     # Deux instances : tools/check_fullscreen_two_instances.py (macOS, fenêtres réelles).
     "fullscreen-many-windows": (palette("open debugger") + palette("open paint editor") + palette("open memory heat map")
                                 + palette("open configuration") + ["wait 10", "key alt+enter", "wait 20",
-                                                                   "state fs-on", "key alt+enter", "wait 20", "state fs-off"],
+                                                                   "state fs-on", "key alt+kpenter", "wait 20", "state fs-off"],
                                 ["[display] Alt+Enter received", "[display] full screen on", "[display] full screen off"],
                                 []),
     # Bandes Spectrum 512 : la palette change à chaque ligne, l'éditeur prévient.

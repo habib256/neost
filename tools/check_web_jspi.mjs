@@ -39,6 +39,7 @@
 //               « Retrying… » restant, copie périmée du cache HTTP redemandée, file:// expliqué ;
 //               bruits du lecteur : Steem SSE par défaut, MAME téléchargé seulement une fois
 //               choisi, choix gardé à la visite suivante (0.7.9) ;
+//    closure  : isoler le démarrage de Closure et le bouton de lancement.
 //    demos    : chaque démo embarquée dans sa configuration (ROM, disquette, machine,
 //               RAM au journal du cœur ; écran autre que le bureau EmuTOS), bouton Run demo ;
 //    machines : TT030 et Falcon030 (?machine=tt|falcon, ?mem=, ?monitor=) jusqu'au
@@ -85,9 +86,8 @@
 //               44 px ; paysage court, encoche (safe-area) et texte agrandi ;
 //               direction + FIRE + 2 ensemble et relâchements. Sous Firefox, la
 //               disposition seule (pointeur grossier déclaré dans le profil) ;
-//    fullscreen : le plein écran dans la fenêtre (0.7.9 : sans requestFullscreen, donc
-//               sans bandeau du navigateur) suit un changement de résolution du TT ; un seul
-//               Échap en sort, souris capturée ou non, sans touche transmise au ST ; ✕ ;
+//    fullscreen : plein écran natif, bouton et Alt+Entrée, changement de résolution du TT,
+//               Échap avec et sans capture de la souris, repli si le navigateur refuse.
 ////    ?fiber=0 : pas de JSPI, le blit d'un seul tenant (un tour rAF de plusieurs secondes) ;
 //    exception : la page le dit et reste vivante, la machine s'arrête, et le bouton
 //               Reset la relance (parked_ remis).
@@ -2415,7 +2415,7 @@ async function main() {
         check(ok, `model ${id}: boots on its ROM`);
       }
     }
-    if (want('demos')) {
+    if (want('demos') || only.includes('closure')) {
       // Démos embarquées (table DEMOS de web/shell.html) : chacune dans SA configuration,
       // comme la page la lance. Contrôles : le cœur a bien chargé la ROM, la disquette, la
       // machine et la RAM de la démo (journal), et après son temps de démarrage l'écran
@@ -2423,12 +2423,15 @@ async function main() {
       // bureau vert) ou qu'un écran uni. Bundle de production attendu (NEOST_WEB_FREE_ONLY).
       await loadPage(cdp, base, '', {});
       const demos = await cdp.ev('DEMOS');
+      check(demos.some(d => d.id === 'closure'), 'demo list includes Closure');
       // Secondes avant la capture : le premier écran parlant de chaque démo (relevé au headless ;
       // Doom : titre BadMooD vers 20 s, page de commande vers 45 s, relevé dans la page le 2026-12-15).
       // Démos Falcon (champ hd, 2026-12-10) : archive téléchargée, C: monté par un démarrage
       // à froid, bureau d'EmuTOS 512 Ko puis programme (autostart) : bien plus long.
       const wait = { megademo: 35, doom: 25, suretrip: 35, sono: 60, lockup: 90, electric: 60 };
       for (const d of demos) {
+        if (!want('demos') && d.id !== 'closure') continue;
+        if (browser === 'chrome') await cdp.send('Page.bringToFront');
         const mon = d.monitor ? `&monitor=${d.monitor}` : '';
         await loadPage(cdp, base, `?machine=${d.machine}&mem=${d.mem}${mon}&demo=${d.id}`, {});
         const page = await cdp.ev(`[document.getElementById('romSel').value, driveA,
@@ -2460,9 +2463,17 @@ async function main() {
         })`);
         // Un écran uni n'est pas un verdict : une démo passe par un fond vide pendant un
         // décompactage ou entre deux tableaux, et le délai fixe peut y tomber selon la
-        // vitesse du serveur (NeoST Megademo, 2026-12-18). Reprendre jusqu'à 40 s.
+        // vitesse du serveur. Closure a encore un écran uni à 60 s sur un
+        // hôte lent (CI 0.7.9). Le bureau vert peut aussi être transitoire.
+        // Garder le même verdict final et borner les reprises en temps réel.
         let shot = await capture();
-        for (let i = 0; i < 40 && shot.colors < 2; i++) { await sleep(1000); shot = await capture(); }
+        const deadline = Date.now() + (d.id === 'closure' ? 100000 : 40000);
+        const running = () => shot.colors >= 2 && shot.green < 0.3;
+        while (!running() && Date.now() < deadline) {
+          if (logsHave(/Aborted\(|RuntimeError:|unreachable executed/)) break;
+          await sleep(1000);
+          shot = await capture();
+        }
         if (d.id === 'cubase') {
           // Empreinte du titre « ARRANGE - CUBASE-LITE » en 640×400 mono,
           // indépendante du pointeur et des compteurs de transport.
@@ -2497,7 +2508,7 @@ async function main() {
                     `${(shot.green * 100).toFixed(0)} % desktop green`);
         if (verbose && !ok) console.log(page, logs.split('\n').filter((l) => /TOS|drive A|machine/.test(l)));
         check(ok, `demo ${d.id}: booted with its ROM, disk, machine and RAM`);
-        check(shot.colors >= 2 && shot.green < 0.3, `demo ${d.id}: running, not the EmuTOS desktop`);
+        check(running(), `demo ${d.id}: running, not the EmuTOS desktop`);
       }
       // Le bouton : il recharge la page dans la configuration de la démo choisie.
       await loadPage(cdp, base, '', {});
@@ -3424,25 +3435,39 @@ async function main() {
       await cdp.send('Runtime.evaluate', {
         expression: "document.getElementById('btnFullscreen').click()", userGesture: true,
       });
-      // Plein écran DANS LA FENÊTRE (0.7.9) : aucun requestFullscreen, donc aucun bandeau du
-      // navigateur ; l'image couvre la fenêtre, ✕ dans le coin.
+      const native = "document.fullscreenElement === document.getElementById('bezel')";
       const immersive = "document.getElementById('bezel').classList.contains('immersive')";
-      check(await waitFor(() => cdp.ev(`!document.fullscreenElement && ${immersive} && document.pointerLockElement === Module.canvas`), true),
-            'full screen: one click captures the mouse and fills the window (no browser full screen)');
+      const active = "isFullscreen()";
+      check(await waitFor(() => cdp.ev(`${native} && !${immersive} && document.pointerLockElement === Module.canvas`), true),
+            'full screen: one click enters browser full screen and captures the mouse');
       check(await cdp.ev(`(() => { const r = document.getElementById('bezel').getBoundingClientRect();
               return Math.round(r.width) === innerWidth && Math.round(r.height) === innerHeight &&
                      getComputedStyle(document.getElementById('fsBar')).display === 'none' &&
                      getComputedStyle(document.getElementById('fsLeave')).display === 'none'; })()`),
             'full screen: the picture covers the window, touch bar and ✕ hidden while the mouse is captured');
-      await pageShot('fullscreen-1-in-window');
+      await pageShot('fullscreen-1-native');
       // La capture mesure la vue émulée indépendamment du canevas du navigateur.
       await cdp.ev("window.neostProbeSize = ''; window.neostOnScreenshot = (_, w, h) => { window.neostProbeSize = w + 'x' + h; }");
       const guestSize = () => cdp.ev("Module._neost_screenshot(); window.neostProbeSize");
       if (!await waitFor(guestSize, '640x480')) throw new Error('TT Medium probe did not switch modes');
       const fullscreenSize = await size();
       console.log('[web-jspi] fullscreen: canvas after TT Medium: ' + fullscreenSize);
-      check(fullscreenSize === '640x480' && await cdp.ev(immersive),
+      check(fullscreenSize === '640x480' && await cdp.ev(native),
             'full screen: canvas grows to 640x480 without leaving fullscreen');
+      // Un geste clavier réel (CDP) doit suffire, même sans clic préalable.
+      const chord = async (code, repeat = false) => {
+        const key = { code, key: 'Enter', windowsVirtualKeyCode: 13, isKeypad: code === 'NumpadEnter' };
+        await cdp.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', modifiers: 1, ...key });
+        if (repeat) await cdp.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', modifiers: 1, autoRepeat: true, ...key });
+        await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', ...key });
+      };
+      await cdp.ev("window.__enterSeen = []; ['keydown','keyup'].forEach(t => window.addEventListener(t, e => { if (e.key === 'Enter') __enterSeen.push(t); }, true)), 1");
+      await chord('NumpadEnter');
+      check(await waitFor(() => cdp.ev(`!${active} && !document.pointerLockElement`), true),
+            'Alt+keypad Enter leaves full screen and releases the mouse');
+      await chord('Enter', true);
+      check(await waitFor(() => cdp.ev(native), true), 'Alt+Enter enters browser full screen once');
+      check(await cdp.ev('__enterSeen.length') === 0, 'shortcut and release are consumed before GLFW');
       // Échap : un seul appui quitte le mode, souris capturée ou non, et n'atteint pas le ST.
       // Le témoin est posé APRÈS la page, en capture sur window comme le port GLFW : s'il ne
       // voit pas la touche, GLFW ne la voit pas non plus (aucune touche Échap tenue au ST).
@@ -3454,29 +3479,58 @@ async function main() {
       };
       await cdp.ev("window.__escSeen = []; ['keydown', 'keyup'].forEach((t) => window.addEventListener(t, (e) => { if (e.key === 'Escape') __escSeen.push(t); }, true)), 1");
       await pressEsc();
-      const afterEsc = await cdp.ev(`[${immersive}, !!document.pointerLockElement, __escSeen.join(',')]`);
+      const afterEsc = await cdp.ev(`[${active}, !!document.pointerLockElement, __escSeen.join(',')]`);
       console.log(`[web-jspi] fullscreen: Esc with the mouse captured -> ${JSON.stringify(afterEsc)}`);
       check(afterEsc[0] === false && afterEsc[1] === false,
-            'full screen: one Esc releases the mouse and leaves the in-window full screen');
+            'full screen: one Esc releases the mouse and leaves full screen');
       check(await waitFor(size, '640x480'), 'full screen: windowed canvas keeps the current resolution');
       await pressEsc();
       check(await cdp.ev("__escSeen.join(',')") === 'keydown,keyup', 'full screen: outside it, Esc goes to the ST again');
+      await cdp.send('Page.bringToFront');
+      await cdp.ev("document.getElementById('bezel').requestFullscreen = () => Promise.reject(new Error('blocked')), 1");
+      await chord('Enter');
+      check(await waitFor(() => cdp.ev(immersive), true), 'full screen: CSS fallback on denied request');
+      await chord('Enter');
+      check(await waitFor(() => cdp.ev(`!${active} && !document.pointerLockElement`), true),
+            'Alt+Enter also leaves the fallback');
+
       // Sans capture : Échap quitte aussi, sans rien transmettre au ST.
       await cdp.send('Runtime.evaluate', { expression: "document.getElementById('btnFullscreen').click()", userGesture: true });
       await waitFor(() => cdp.ev(immersive), true);
       await cdp.ev("Module.ccall('neost_set_mouse_capture', null, ['number'], [0]), 1");
       await sleep(500);
-      check(await cdp.ev(`${immersive} && getComputedStyle(document.getElementById('fsLeave')).display === 'block'`),
+      check(await cdp.ev(`${active} && getComputedStyle(document.getElementById('fsLeave')).display === 'block'`),
             'full screen: releasing the mouse from the page (Ctrl+Alt+G, middle button) stays in it, ✕ shown');
       await cdp.ev("__escSeen.length = 0, 1");
       await pressEsc();
-      const noCapture = await cdp.ev(`[${immersive}, __escSeen.join(',')]`);
+      const noCapture = await cdp.ev(`[${active}, __escSeen.join(',')]`);
       check(noCapture[0] === false && noCapture[1] === '', 'full screen: Esc leaves it and is not sent to the ST (no key held)');
       // ✕ dans le coin.
       await cdp.send('Runtime.evaluate', { expression: "document.getElementById('btnFullscreen').click()", userGesture: true });
       await waitFor(() => cdp.ev(immersive), true);
       await cdp.ev("document.getElementById('fsLeave').click(), 1");
-      check(await waitFor(() => cdp.ev(`!${immersive} && !document.pointerLockElement`), true), 'full screen: ✕ leaves it and releases the mouse');
+      check(await waitFor(() => cdp.ev(`!${active} && !document.pointerLockElement`), true), 'full screen: ✕ leaves it and releases the mouse');
+
+      // Changer les modificateurs au milieu d’un appui ne transfère pas la touche.
+      check(await cdp.ev(`(() => {
+        const send = (type, options = {}) => !window.dispatchEvent(new KeyboardEvent(type,
+          { code: 'Enter', key: 'Enter', bubbles: true, cancelable: true, ...options }));
+        const normal = [send('keydown'), send('keydown', {altKey:true, repeat:true}), send('keyup')];
+        const shortcut = [send('keydown', {altKey:true}), send('keydown', {ctrlKey:true, repeat:true})];
+        // Le relâchement du raccourci s’est perdu. Entrée seule doit parvenir au ST.
+        const fresh = [send('keydown'), send('keyup')];
+        return !normal.some(Boolean) && shortcut.every(Boolean) && !fresh.some(Boolean);
+      })()`), 'Enter keeps its initial destination until release or a fresh press');
+      await cdp.ev("leaveFullscreen(), 1");
+      // Un refus tardif de l’API ne doit pas annuler une sortie plus récente.
+      await cdp.ev(`(() => {
+        document.getElementById('bezel').requestFullscreen = () => new Promise((_, reject) => window.rejectFS = reject);
+        document.getElementById('btnFullscreen').click();
+        leaveFullscreen();
+        window.rejectFS(new Error('late refusal'));
+        return 1;
+      })()`);
+      check(!await cdp.ev(active), 'late refusal cannot reopen full screen');
 
       // Chrome sans écran laisse l'onglet « hidden » après l'Échap envoyé par CDP (relevé le
       // 2026-12-19, Chrome 159) : sans premier plan, plus de rAF, la page suivante ne démarre pas.
@@ -3490,7 +3544,7 @@ async function main() {
       await cdp.send('Runtime.evaluate', {
         expression: "document.getElementById('btnFullscreen').click()", userGesture: true,
       });
-      check(await waitFor(() => cdp.ev("document.getElementById('bezel').classList.contains('immersive')"), true),
+      check(await waitFor(() => cdp.ev(native), true),
             'Falcon RGB: enters fullscreen with auto zoom off');
       check(await waitFor(width, 840, 4), 'Falcon RGB: fullscreen respects auto zoom off');
       await cdp.ev("document.getElementById('btnZoom').click()");

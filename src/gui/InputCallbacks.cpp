@@ -115,7 +115,7 @@ void onMouseButton(GLFWwindow* w, int button, int action, int /*mods*/) {
 
 // Callback clavier GLFW → IKBD. Les touches Atari, dont Suppr et Échap, sont
 // transmises au ST (beaucoup de jeux/applications s'en servent).
-void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
+void onKey(GLFWwindow* window, int key, int scancode, int action, int mods) {
     if (!A.ikbd) return;
     if (action == GLFW_PRESS) A.ws.userInput = true;   // démarrage accéléré : la main revient au rythme réel
     static bool rewindChordHeld = false;
@@ -136,7 +136,11 @@ void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
     // Alt+Entrée : le plein écran de CETTE fenêtre, avant toute autre lecture de la touche
     // (carte de chaleur, fenêtres de l'interface, Atari). Une demande, jamais une bascule de
     // la demande : deux appuis entre deux trames ne s'annulent plus.
-    if ((key == GLFW_KEY_ENTER || key == GLFW_KEY_KP_ENTER) && (mods & GLFW_MOD_ALT)) {
+    // Accepter aussi l’état physique des deux touches Alt (Option sur Mac)
+    // si le rappel Entrée ne porte pas le masque des modificateurs.
+    if ((key == GLFW_KEY_ENTER || key == GLFW_KEY_KP_ENTER) &&
+        ((mods & GLFW_MOD_ALT) || (window && (hostKeyDown(window, GLFW_KEY_LEFT_ALT) ||
+                                             hostKeyDown(window, GLFW_KEY_RIGHT_ALT))))) {
         if (action != GLFW_PRESS) return;
         if (neost::log::verbose()) std::fprintf(stderr, "[display] Alt+Enter received\n");
         if (A.kiosk && A.kioskDiskMenu) A.resumeAtariReq = true;

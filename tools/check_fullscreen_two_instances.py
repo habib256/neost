@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def osa(script):
-    return subprocess.run(["osascript", "-e", script], capture_output=True, text=True, timeout=20).stdout.strip()
+    return subprocess.run(["osascript", "-e", script], capture_output=True, text=True, timeout=20, check=True).stdout.strip()
 
 
 def front_pid():
@@ -41,10 +41,22 @@ def activate(pid):
 
 
 def alt_enter(expect_pid):
-    if front_pid() != str(expect_pid):
-        raise RuntimeError(f"front process is {front_pid()}, not {expect_pid}: no key sent")
-    osa('tell application "System Events" to key code 36 using option down')
+    # Vérifier le destinataire dans le même AppleScript que la frappe.
+    sent = osa(f"""tell application "System Events"
+        if (unix id of first process whose frontmost is true) is not {expect_pid} then return "skip"
+        key code 36 using option down
+        return "sent"
+    end tell""")
+    if sent != "sent":
+        raise RuntimeError(f"process {expect_pid} lost focus: no key sent")
     time.sleep(2)
+
+
+def check_mode(log, expected, label):
+    display = [line for line in log.read_text().splitlines() if line.startswith("[display]")]
+    modes = [line for line in display if line in ("[display] full screen on", "[display] full screen off")]
+    if not modes or modes[-1] != "[display] full screen " + expected:
+        raise RuntimeError(f"{label}: expected full screen {expected}, got {display}")
 
 
 def launch(gui, tmp, name):
@@ -72,8 +84,11 @@ def main():
         try:
             activate(a.pid)
             alt_enter(a.pid)
-            if "[display] full screen on" not in log_a.read_text():
-                raise RuntimeError("the first instance did not go full screen")
+            check_mode(log_a, "on", "first Alt+Enter")
+            alt_enter(a.pid)
+            check_mode(log_a, "off", "second Alt+Enter")
+            alt_enter(a.pid)
+            check_mode(log_a, "on", "third Alt+Enter")
             b, log_b = launch(gui, tmp, "b")
             front = front_pid()
             print(f"front after the second start: {'second' if front == str(b.pid) else 'first' if front == str(a.pid) else front}")
@@ -84,10 +99,12 @@ def main():
             if still_full and front != str(a.pid):
                 errors.append("the first instance covers the screen while the second has the keyboard")
             # Alt+Entrée à ce qu'on voit : l'instance au premier plan doit le recevoir et basculer.
+            if front not in (str(a.pid), str(b.pid)):
+                raise RuntimeError("another application took focus: no key sent")
             target = int(front)
-            alt_enter(target)
             got = log_a if target == a.pid else log_b
-            print(f"Alt+Enter received by the front instance: {'[display] Alt+Enter received' in got.read_text()}")
+            alt_enter(target)
+            check_mode(got, "off" if target == a.pid and still_full else "on", "front instance")
         finally:
             for p in (a, b):
                 if p and p.poll() is None:
