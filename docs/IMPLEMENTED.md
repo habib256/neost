@@ -1413,17 +1413,17 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   `--fastfdc`). Déterminisme headless préservé (PRNG reproductible pour la phase d'index).
 - **Index moteur lancé**. Au montage d’une STX ou à la reprise isolée d’une
   disquette, NeoST initialise la phase de rotation après application des pistes
-  du compagnon ou de la copie. Si le PSG change à la fois le lecteur et la face,
-  la longueur du tour et la densité viennent de la face sélectionnée. Une reprise
-  de la machine entière conserve la phase sauvegardée.
-  [F] Sur le même lecteur STX, chaque changement de face et chaque pas physique
-  de `STEP`, `SEEK` ou `RESTORE` conserve la fraction de tour écoulée après
-  décompte des tours terminés sur la piste de départ. Sans cette conversion,
-  une piste plus courte pouvait provoquer un index immédiat et une piste plus
-  longue retarder le prochain index. À vérifier sur un vrai lecteur en capturant
-  ensemble STEP, la sélection de face et l’index. Le banc
-  `tests/fdc_selection_logic.cpp` couvre les deux sens de déplacement et la
-  sélection de face sous `Force Interrupt`.
+  du compagnon ou de la copie. Une reprise de la machine entière
+  conserve la phase sauvegardée.
+  [F] Une sélection simultanée par le PSG donne la même échéance que le choix
+  du lecteur puis de la face au même cycle. Lors d’un changement de face ou
+  d’un pas de tête, NeoST garde la date du dernier index si l’écart entre les
+  deux périodes est inférieur au temps restant. Si cet écart atteint le temps
+  restant, il conserve la fraction de tour pour éviter une impulsion immédiate
+  ou un délai au moins doublé. Le banc `tests/fdc_selection_logic.cpp` couvre
+  les deux sens de déplacement, deux faces séparées d’un octet MFM et
+  l’interruption sur index. Une capture simultanée de STEP, de la sélection
+  de face et de l’index sur lecteur réel reste nécessaire pour vérifier ce modèle.
 - **Attente du prochain index**. Lors d’un changement de phase ou de période,
   NeoST recalcule aussi l’échéance en attente dans l’ordonnanceur. La montée
   en régime, l’arrêt moteur et l’interruption sur index suivent ainsi la face

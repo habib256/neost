@@ -57,9 +57,10 @@ l'ordre inverse. Version courante : **0.7.9**.
 - **Index disquette (2026-12-20)**. Moteur lancé, un changement de lecteur,
   de face ou de piste STX au remontage pouvait produire une impulsion d’index
   et une interruption immédiates. NeoST calcule la phase sur la piste active
-  après application des écritures sauvegardées. Lors d’un déplacement de tête
-  entre pistes STX de longueurs différentes, `STEP`, `SEEK` et `RESTORE`
-  conservent la phase du tour pour éviter un index prématuré ou tardif.
+  après application des écritures sauvegardées. Les petites variations de
+  longueur entre pistes STX ne déplacent plus la date du dernier index.
+  Choisir ensemble lecteur et face revient à les sélectionner successivement
+  au même cycle.
   Les commandes déjà en attente suivent la nouvelle échéance, même sans lecture
   des registres. Après éjection ou désélection pendant l’attente, la lecture et
   l’écriture de piste démarrent au premier index du média de retour.

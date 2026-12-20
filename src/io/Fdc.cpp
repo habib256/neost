@@ -1465,34 +1465,40 @@ void Fdc::refreshDriveSide() {
     const int nd = selectedDrive();
     const uint8_t ns = uint8_t(currentSide());
     const bool changed = nd != driveSel_;
-    const bool switchFace = !changed && nd >= 0 && ns != side_ && indexTime_ > 0
-                         && (str_ & STR_MOTOR) && drive_[nd].stx;
-    // Compter les tours réellement échus sur l'ancienne face avant de changer
-    // de période. Une face plus courte ne doit pas créer un front à elle seule.
-    const int64_t oldPeriod = switchFace ? cyclesPerRev() : 0;
-    if (switchFace) indexCheckUpdate();
     if (changed) {
-        indexTime_ = 0;                          // arrête le comptage d'index courant
+        indexTime_ = 0;
         driveSel_ = nd;
         updateTtDiskChange();
+        // [F] Même phase qu’en sélectionnant le lecteur puis la face au
+        // même cycle. Toujours prendre la densité du lecteur entrant.
+        if (nd >= 0 && drive_[nd].present() && (str_ & STR_MOTOR)) {
+            updateFloppyDensity(nd);
+            indexInit();
+        }
     }
+    const bool switchFace = nd >= 0 && ns != side_ && indexTime_ > 0
+                         && (str_ & STR_MOTOR) && drive_[nd].stx;
+    const int64_t oldPeriod = switchFace ? cyclesPerRev() : 0;
+    if (switchFace) indexCheckUpdate();
     side_ = ns;
     // Densité du média sous la tête (cf. Hatari FDC_SetDriveSide → UpdateFloppyDensity) :
     // dépend de la piste/face pour les STX, du spt pour les .ST.
     if (driveSel_ >= 0) updateFloppyDensity(driveSel_);
-    // Le même accès PSG peut changer à la fois le lecteur et la face.
-    if (changed && nd >= 0 && drive_[nd].present() && (str_ & STR_MOTOR)) indexInit();
     rescaleIndex(oldPeriod);
 }
 
 void Fdc::rescaleIndex(int64_t oldPeriod) {
-    // [F] Conserver la fraction du tour entre pistes STX de longueurs différentes.
+    // [F] Garder la date du dernier index quand les longueurs capturées
+    // fluctuent. Sinon chaque pas déplace un front déjà observé. Si la
+    // différence atteint le temps restant, conserver la fraction de tour
+    // pour éviter un index immédiat ou un délai au moins doublé.
     // À vérifier en capturant ensemble STEP, la sélection de face et l'index.
     if (oldPeriod <= 0) return;
     const int64_t now = nowCyc();
     const int64_t elapsed = now - indexTime_;
-    if (elapsed > 0 && elapsed < oldPeriod)
-        indexTime_ = std::max<int64_t>(1, now - elapsed * cyclesPerRev() / oldPeriod);
+    const int64_t period = cyclesPerRev();
+    if (elapsed > 0 && elapsed < oldPeriod && oldPeriod - elapsed <= std::abs(period - oldPeriod))
+        indexTime_ = std::max<int64_t>(1, now - elapsed * period / oldPeriod);
     rearmIndexWait();
 }
 

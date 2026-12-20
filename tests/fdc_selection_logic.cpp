@@ -168,6 +168,31 @@ int testFdcSelection() {
         (void)r.reg(2);
         c.equal("index : fin du tour sur la face courte", r.pulses, 1);
     }
+    // Deux pistes dont les mesures ne diffèrent que d’un octet MFM.
+    // Le changement de face décale la fin du tour d’un octet entier.
+    {
+        const auto close = work / "close.stx";
+        auto tracks = base;
+        tracks[16 + 12] = uint8_t(6269 & 255);
+        tracks[16 + 13] = uint8_t(6269 >> 8);
+        std::ofstream(close, std::ios::binary).write(reinterpret_cast<const char*>(tracks.data()), tracks.size());
+        int64_t due[2] = {};
+        for (int split : {0, 1}) {
+            Rig r;
+            c.equal("phase : lecteur A", r.fdc.loadImage(paths[0].string()), true);
+            c.equal("phase : lecteur B", r.fdc.loadImage(close.string(), 1), true);
+            r.live = 10000000;
+            r.armIndex();
+            r.fdc.setIndexSeed(5);
+            if (split) r.select(3);
+            const int64_t first = r.sched.nextDue();
+            r.select(2);
+            due[split] = r.sched.nextDue();
+            if (split) c.equal("phase : un octet de moins", first - due[split], 256);
+            c.equal("phase : pas de front à la sélection", r.pulses, 0);
+        }
+        c.equal("phase : sélection simultanée ou au même cycle", due[0], due[1]);
+    }
     // Aucun accès WD après la sélection. Seul le réveil de l’ordonnanceur
     // peut signaler l’index ou démarrer le transfert de piste.
     for (int cmd : {0xD4, 0xE8, 0xF8, 0x00}) {
