@@ -168,6 +168,26 @@ int testFdcSelection() {
         (void)r.reg(2);
         c.equal("index : fin du tour sur la face courte", r.pulses, 1);
     }
+    // Sans I2, la surveillance du moteur au repos garde sa sonde
+    // lors d’une nouvelle sélection. Avec I2, viser le premier front.
+    for (bool interrupt : {false, true}) {
+        Rig r;
+        c.equal("repos : montage", r.fdc.loadImage(paths[0].string()), true);
+        r.live = 10000000;
+        r.select(5);
+        r.fdc.setIndexSeed(1);
+        r.reg(0, interrupt ? 0xD4 : 0xD0);
+        r.next();
+        const int64_t probe = r.sched.nextDue();
+        r.select(7);
+        r.fdc.setIndexSeed(7);
+        r.select(5);
+        c.equal("repos : seule I2 recale la sonde", r.sched.nextDue() != probe, interrupt);
+        for (int i = 0; i < 12 && r.fdc.motorOn(); ++i) r.next();
+        c.equal("repos : arrêt après neuf tours", r.pulses, 9);
+        c.equal("repos : moteur arrêté", r.fdc.motorOn(), false);
+        c.equal("repos : interruption conditionnelle", r.irq(), interrupt);
+    }
     // Deux pistes dont les mesures ne diffèrent que d’un octet MFM.
     // Le changement de face décale la fin du tour d’un octet entier.
     {

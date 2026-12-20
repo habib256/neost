@@ -1551,7 +1551,12 @@ void Fdc::indexInit() {
     int64_t t = nowCyc() - off;
     if (t <= 0) t = 1;
     indexTime_ = t;
-    rearmIndexWait();
+    // [F] Une nouvelle phase ne déplace pas la sonde d’inactivité déjà
+    // armée. Au réveil, indexCheckUpdate compte les tours écoulés. Avec
+    // I2, l’IRQ doit au contraire suivre immédiatement le prochain front.
+    // À mesurer sur lecteur réel en alternant les sélections moteur lancé.
+    if (commandState_ != RUN_MOTOR_STOP_WAIT || (interruptCond_ & INT_COND_IP))
+        rearmIndexWait();
 }
 
 void Fdc::indexCheckUpdate() {

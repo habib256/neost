@@ -61,6 +61,8 @@ l'ordre inverse. Version courante : **0.7.9**.
   longueur entre pistes STX ne déplacent plus la date du dernier index.
   Choisir ensemble lecteur et face revient à les sélectionner successivement
   au même cycle.
+  Au repos, une nouvelle sélection conserve le réveil de surveillance du moteur
+  sauf si le contrôleur attend une interruption sur index.
   Les commandes déjà en attente suivent la nouvelle échéance, même sans lecture
   des registres. Après éjection ou désélection pendant l’attente, la lecture et
   l’écriture de piste démarrent au premier index du média de retour.

@@ -1425,8 +1425,12 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   l’interruption sur index. Une capture simultanée de STEP, de la sélection
   de face et de l’index sur lecteur réel reste nécessaire pour vérifier ce modèle.
 - **Attente du prochain index**. Lors d’un changement de phase ou de période,
-  NeoST recalcule aussi l’échéance en attente dans l’ordonnanceur. La montée
-  en régime, l’arrêt moteur et l’interruption sur index suivent ainsi la face
+  NeoST recalcule l’échéance en attente dans l’ordonnanceur. [F] Au repos,
+  sans interruption sur index (I2), initialiser une nouvelle phase conserve
+  le réveil de surveillance du moteur. Les tours écoulés sont décomptés au
+  réveil et le moteur s’arrête après neuf tours. Avec I2, la première impulsion
+  reste prioritaire. À mesurer sur le lecteur réel en alternant les sélections.
+  La montée en régime et l’interruption sur index suivent ainsi la face
   sélectionnée, même sans accès ultérieur aux registres WD. Si le lecteur est
   désélectionné ou la disquette éjectée pendant l’attente de `READ TRACK` ou
   `WRITE TRACK`, le transfert attend le premier index après le retour du média.
