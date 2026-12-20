@@ -1,40 +1,36 @@
 # Community 474
 
-> 14 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **DebugLaunch.hpp** (9 connections) — `src/core/DebugLaunch.hpp`
-- **DebugLaunch.hpp** (8 connections) — `src/core/DebugLaunch.hpp`
-- **DebugLaunch.cpp** (7 connections) — `src/core/DebugLaunch.cpp`
-- **LoadSpec** (6 connections) — `src/core/DebugLaunch.hpp`
-- **resolveAddress()** (4 connections) — `src/core/DebugLaunch.cpp`
-- **parseHex()** (3 connections) — `src/core/DebugLaunch.cpp`
-- **parseLoadSpec()** (3 connections) — `src/core/DebugLaunch.cpp`
-- **string** (3 connections)
-- **Memory** (2 connections) — `src/core/DebugLaunch.hpp`
-- **SymbolLookup** (2 connections) — `src/core/DebugLaunch.hpp`
-- **string** (1 connections)
-- **SymbolLookup** (1 connections)
-- **path** (1 connections) — `src/core/DebugLaunch.hpp`
-- **where** (1 connections) — `src/core/DebugLaunch.hpp`
+- **WatchSpec.hpp** (13 connections) — `src/core/WatchSpec.hpp`
+- **Spec** (6 connections) — `src/core/WatchSpec.hpp`
+- **parse()** (4 connections) — `src/core/WatchSpec.hpp`
+- **parseHex()** (4 connections) — `src/core/WatchSpec.hpp`
+- **parseAddressOrSymbol()** (3 connections) — `src/core/WatchSpec.hpp`
+- **string_view** (3 connections)
+- **kindText()** (1 connections) — `src/core/WatchSpec.hpp`
+- **hi** (1 connections) — `src/core/WatchSpec.hpp`
+- **kind** (1 connections) — `src/core/WatchSpec.hpp`
+- **lo** (1 connections) — `src/core/WatchSpec.hpp`
+- **range** (1 connections) — `src/core/WatchSpec.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 795](Community_795.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
 - [Community 405](Community_405.md) (2 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 315](Community_315.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DebugLaunch.cpp`
-- `src/core/DebugLaunch.hpp`
+- `src/core/WatchSpec.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (100%)
+- EXTRACTED: 23 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

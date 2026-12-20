@@ -1,25 +1,27 @@
 # Community 836
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_transfer_logic.cpp`
-- **.expect()** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **count** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
+- **AudioIn** (1 connections) — `src/core/Machine.hpp`
+- **Line** (1 connections) — `src/core/Machine.hpp`
+- **Mic** (1 connections) — `src/core/Machine.hpp`
+- **Off** (1 connections) — `src/core/Machine.hpp`
 
 ## Relationships
 
-- [Community 795](Community_795.md) (1 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_transfer_logic.cpp`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,14 +1,15 @@
 # Community 813
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **retro_camera_buffer** (5 connections) — `src/libretro/libretro.h`
-- **RETRO_CAMERA_BUFFER_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_CAMERA_BUFFER_OPENGL_TEXTURE** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_CAMERA_BUFFER_PLANAR** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_CAMERA_BUFFER_RAW_FRAMEBUFFER** (1 connections) — `src/libretro/libretro.h`
+- **retro_vr_pose** (6 connections) — `src/libretro/libretro.h`
+- **angular_velocity** (1 connections) — `src/libretro/libretro.h`
+- **flags** (1 connections) — `src/libretro/libretro.h`
+- **linear_velocity** (1 connections) — `src/libretro/libretro.h`
+- **orientation** (1 connections) — `src/libretro/libretro.h`
+- **position** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
@@ -20,7 +21,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

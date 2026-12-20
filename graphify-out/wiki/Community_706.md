@@ -1,30 +1,34 @@
 # Community 706
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Transfer** (8 connections) — `src/core/NfVdi.cpp`
-- **.clip()** (2 connections) — `src/core/NfVdi.cpp`
-- **dx** (1 connections) — `src/core/NfVdi.cpp`
-- **dy** (1 connections) — `src/core/NfVdi.cpp`
-- **height** (1 connections) — `src/core/NfVdi.cpp`
-- **sx** (1 connections) — `src/core/NfVdi.cpp`
-- **sy** (1 connections) — `src/core/NfVdi.cpp`
-- **width** (1 connections) — `src/core/NfVdi.cpp`
+- **Rig** (10 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **.run()** (3 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **scheduler** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 58](Community_58.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfVdi.cpp`
+- `tests/ikbd_irq_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (83%)
+- INFERRED: 2 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

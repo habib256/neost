@@ -1,43 +1,26 @@
 # Community 555
 
-> 12 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **.mouseEvent()** (10 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
-- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
-- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
-- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
-- **.sendAutoInput()** (5 connections) — `src/io/Ikbd.hpp`
-- **.sendOnMouseAction()** (5 connections) — `src/io/Ikbd.hpp`
-- **.effectiveButtons()** (4 connections) — `src/io/Ikbd.hpp`
-- **.lineFree()** (4 connections) — `src/io/Ikbd.hpp`
-- **.updateInternalAbsPos()** (3 connections) — `src/io/Ikbd.hpp`
-- **.mcuMouse()** (2 connections) — `src/io/Ikbd.hpp`
+- **VidelPixelUnits** (4 connections) — `src/core/Shifter.cpp`
+- **x** (1 connections) — `src/core/Shifter.cpp`
+- **y** (1 connections) — `src/core/Shifter.cpp`
 
 ## Relationships
 
-- [Community 508](Community_508.md) (18 shared connections)
-- [Community 7](Community_7.md) (12 shared connections)
-- [Community 438](Community_438.md) (2 shared connections)
-- [Community 698](Community_698.md) (1 shared connections)
-- [Community 694](Community_694.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
 - [Community 284](Community_284.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `src/core/Shifter.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (65%)
-- INFERRED: 19 (35%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

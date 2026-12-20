@@ -1,48 +1,44 @@
 # Community 435
 
-> 17 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **.journalRestore()** (13 connections) — `src/io/GemdosHd.hpp`
-- **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
-- **.extraAttrOf()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.hostJournalSettle()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.journalTouch()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.hostJournalRollback()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.journalRename()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.journalTrim()** (4 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
-- **GemdosHd::hostJournalMark()** (4 connections) — `src/io/GemdosHd.cpp`
-- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.unforceFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
-- **Machine::diskSettle()** (3 connections) — `src/core/Machine.cpp`
-- **hostAttrRead()** (3 connections) — `src/io/GemdosHd.cpp`
-- **.closeInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.forgetInfHandles()** (2 connections) — `src/io/GemdosHd.hpp`
-- **errno2gemdos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **VideoWriteLog** (18 connections) — `src/core/VideoWriteLog.hpp`
+- **.setWriteLog()** (5 connections) — `src/core/Shifter.hpp`
+- **Inspecteur du faisceau (`gui/BeamInspector`, `core/BeamInspect`)** (4 connections) — `DEV.md`
+- **.attached()** (3 connections) — `src/core/VideoWriteLog.hpp`
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **dropped** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **fromFrameStart** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **kMaxLines** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **kMaxWrites** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **lines** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **writes** (1 connections) — `src/core/VideoWriteLog.hpp`
 
 ## Relationships
 
-- [Community 118](Community_118.md) (14 shared connections)
-- [Community 17](Community_17.md) (14 shared connections)
-- [Community 483](Community_483.md) (8 shared connections)
-- [Community 576](Community_576.md) (3 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 509](Community_509.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 454](Community_454.md) (4 shared connections)
+- [Community 5](Community_5.md) (3 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.cpp`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `DEV.md`
+- `src/core/Shifter.hpp`
+- `src/core/VideoWriteLog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (65%)
-- INFERRED: 23 (35%)
+- EXTRACTED: 20 (77%)
+- INFERRED: 6 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

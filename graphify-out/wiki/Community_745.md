@@ -1,33 +1,38 @@
 # Community 745
 
-> 6 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
-- **Relecture adversariale pré-release (2026-08-01)** (4 connections) — `CHANGELOG.md`
-- **ABS** (1 connections) — `src/io/Ikbd.hpp`
-- **CURSOR** (1 connections) — `src/io/Ikbd.hpp`
-- **OFF** (1 connections) — `src/io/Ikbd.hpp`
-- **REL** (1 connections) — `src/io/Ikbd.hpp`
+- **printTop()** (10 connections) — `src/headless/HeatReport.hpp`
+- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
+- **symbolSuffix()** (5 connections) — `src/headless/HeatReport.hpp`
+- **displayAddress()** (4 connections) — `src/headless/HeatReport.hpp`
+- **Bus** (2 connections)
+- **HeatMap** (2 connections)
+- **SymbolTable** (2 connections)
+- **string** (1 connections)
+- **Machine** (1 connections)
+- **Options** (1 connections)
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 508](Community_508.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 121](Community_121.md) (3 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Ikbd.hpp`
+- `src/headless/HeatReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (70%)
-- INFERRED: 3 (30%)
+- EXTRACTED: 17 (74%)
+- INFERRED: 6 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

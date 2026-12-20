@@ -1,56 +1,62 @@
 # Community 193
 
-> 22 nodes
+> 49 nodes
 
 ## Key Concepts
 
-- **testPacing()** (23 connections) — `tests/selftest_logic.cpp`
-- **FramePacer** (17 connections) — `src/core/Pacing.hpp`
-- **.resync()** (8 connections) — `src/core/Pacing.hpp`
-- **.runDue()** (7 connections) — `src/core/Pacing.hpp`
-- **.runStep()** (7 connections) — `src/core/Pacing.hpp`
-- **frameMillis()** (7 connections) — `src/core/Pacing.hpp`
-- **.due()** (6 connections) — `src/core/Pacing.hpp`
-- **.maxCatchUp()** (4 connections) — `src/core/Pacing.hpp`
-- **.setSpeed()** (4 connections) — `src/core/Pacing.hpp`
-- **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
-- **.advance()** (3 connections) — `src/core/Pacing.hpp`
-- **.dueNow()** (2 connections) — `src/core/Pacing.hpp`
-- **.nextDueMs()** (2 connections) — `src/core/Pacing.hpp`
-- **guestAudioRate()** (2 connections) — `src/core/Pacing.hpp`
-- **validMachineSpeed()** (2 connections) — `src/core/Pacing.hpp`
-- **Restes de la chasse : fiches, horloge GEMDOS, STX, Android ; format d'état v65 (2026-11-12)** (2 connections) — `CHANGELOG.md`
-- **armed_** (1 connections) — `src/core/Pacing.hpp`
-- **kMaxCatchUp** (1 connections) — `src/core/Pacing.hpp`
-- **nextMs_** (1 connections) — `src/core/Pacing.hpp`
-- **speed_** (1 connections) — `src/core/Pacing.hpp`
-- **streak_** (1 connections) — `src/core/Pacing.hpp`
-- **streakStartMs_** (1 connections) — `src/core/Pacing.hpp`
+- **MidiOutHost.cpp** (50 connections) — `src/audio/MidiOutHost.cpp`
+- **.setDestinations()** (15 connections) — `src/audio/MidiOutHost.hpp`
+- **DWORD** (9 connections) — `extern/lzma/7zTypes.h`
+- **.closeDest_()** (8 connections) — `src/audio/MidiOutHost.hpp`
+- **SysExJob** (7 connections) — `src/audio/MidiOutHost.cpp`
+- **.emit()** (7 connections) — `src/audio/MidiOutHost.hpp`
+- **.sendTo()** (7 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::destinations()** (7 connections) — `src/audio/MidiOutHost.cpp`
+- **.panicTo_()** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **.parse()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.reapSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.releasePort_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.sendSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::closeDestinations()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **displayName()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **uniqueId()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **vector** (5 connections)
+- **MidiOutHost::openDestinations()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::openEndpoints()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::openVirtualPort()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::workerLoop()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **hostAttrWrite()** (4 connections) — `src/io/GemdosHd.cpp`
+- **.ensurePort_()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **.updateTimerRes_()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::closeVirtualPort()** (3 connections) — `src/audio/MidiOutHost.cpp`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 613](Community_613.md) (5 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 605](Community_605.md) (4 shared connections)
-- [Community 185](Community_185.md) (3 shared connections)
-- [Community 428](Community_428.md) (2 shared connections)
-- [Community 771](Community_771.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 372](Community_372.md) (1 shared connections)
-- [Community 663](Community_663.md) (1 shared connections)
+- [Community 44](Community_44.md) (32 shared connections)
+- [Community 541](Community_541.md) (7 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 105](Community_105.md) (4 shared connections)
+- [Community 220](Community_220.md) (4 shared connections)
+- [Community 664](Community_664.md) (3 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 562](Community_562.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Pacing.hpp`
-- `tests/selftest_logic.cpp`
+- `extern/lzma/7zTypes.h`
+- `src/audio/MidiOutHost.cpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/io/GemdosHd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (61%)
-- INFERRED: 26 (39%)
+- EXTRACTED: 126 (84%)
+- INFERRED: 24 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

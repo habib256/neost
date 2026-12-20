@@ -1,55 +1,49 @@
 # Community 430
 
-> 43 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **Rig** (23 connections) — `tests/gemdos_content_logic.cpp`
 - **.call()** (19 connections) — `tests/gemdos_content_logic.cpp`
-- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
-- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
 - **string** (11 connections)
-- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
 - **.w()** (9 connections) — `tests/gemdos_content_logic.cpp`
 - **.l()** (9 connections) — `tests/gemdos_content_logic.cpp`
 - **.write()** (9 connections) — `tests/gemdos_content_logic.cpp`
 - **.text()** (8 connections) — `tests/gemdos_content_logic.cpp`
 - **.read()** (8 connections) — `tests/gemdos_content_logic.cpp`
-- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
-- **path** (8 connections)
 - **.create()** (7 connections) — `tests/gemdos_content_logic.cpp`
 - **.rename()** (7 connections) — `tests/gemdos_content_logic.cpp`
 - **.seek()** (7 connections) — `tests/gemdos_content_logic.cpp`
-- **Lines** (6 connections) — `tests/gemdos_content_logic.cpp`
 - **Arg** (6 connections) — `tests/gemdos_content_logic.cpp`
 - **.open()** (6 connections) — `tests/gemdos_content_logic.cpp`
 - **.remove()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- *... and 18 more nodes in this community*
+- **.close()** (5 connections) — `tests/gemdos_content_logic.cpp`
+- **initializer_list** (1 connections)
+- **unique_ptr** (1 connections)
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **Machine** (1 connections)
+- **isLong** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **value** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **machine** (1 connections) — `tests/gemdos_content_logic.cpp`
 
 ## Relationships
 
-- [Community 800](Community_800.md) (12 shared connections)
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 460](Community_460.md) (5 shared connections)
-- [Community 605](Community_605.md) (4 shared connections)
-- [Community 423](Community_423.md) (3 shared connections)
-- [Community 576](Community_576.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
+- [Community 574](Community_574.md) (20 shared connections)
+- [Community 20](Community_20.md) (10 shared connections)
+- [Community 778](Community_778.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/StateArchive.hpp`
 - `tests/gemdos_content_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 134 (88%)
-- INFERRED: 18 (12%)
+- EXTRACTED: 82 (90%)
+- INFERRED: 9 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

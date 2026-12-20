@@ -1,30 +1,36 @@
 # Community 736
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **DateTime** (8 connections) — `src/io/Rtc.hpp`
-- **day** (1 connections) — `src/io/Rtc.hpp`
-- **hour** (1 connections) — `src/io/Rtc.hpp`
-- **min** (1 connections) — `src/io/Rtc.hpp`
-- **month** (1 connections) — `src/io/Rtc.hpp`
-- **sec** (1 connections) — `src/io/Rtc.hpp`
-- **wday** (1 connections) — `src/io/Rtc.hpp`
-- **year** (1 connections) — `src/io/Rtc.hpp`
+- **fdc_sector_size_switch_logic.cpp** (16 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **sourceImage()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.equal()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **vector** (2 connections)
+- **path** (1 connections)
+- **count** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Relationships
 
-- [Community 70](Community_70.md) (1 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Rtc.hpp`
+- `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

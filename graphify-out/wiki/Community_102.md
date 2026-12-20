@@ -1,64 +1,69 @@
 # Community 102
 
-> 50 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **.code()** (77 connections) — `tools/run_falcon_dsp.py`
-- **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
-- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
-- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
-- **make_spec512_test.py** (9 connections) — `tools/make_spec512_test.py`
-- **make_vblank_test.py** (8 connections) — `tools/make_vblank_test.py`
-- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
-- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
-- **w()** (5 connections) — `tools/make_vblank_test.py`
-- **delay()** (4 connections) — `tools/make_blankline_test.py`
-- **relative()** (4 connections) — `tools/make_blankline_test.py`
-- **w()** (4 connections) — `tools/make_poll_entry_test.py`
-- **w()** (4 connections) — `tools/make_poll_test.py`
-- **delay()** (4 connections) — `tools/make_vblank_test.py`
-- **relative()** (4 connections) — `tools/make_vblank_test.py`
-- **label()** (3 connections) — `tools/make_blankline_test.py`
-- **w()** (3 connections) — `tools/make_blankline_test.py`
-- **dbra()** (3 connections) — `tools/make_freqswitch_test.py`
-- **w()** (3 connections) — `tools/make_freqswitch_test.py`
-- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
-- **dbra()** (3 connections) — `tools/make_poll_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_test.py`
-- **delay()** (3 connections) — `tools/make_rtl_screen.py`
-- **w()** (3 connections) — `tools/make_rtl_screen.py`
-- *... and 25 more nodes in this community*
+- **TtScsi** (45 connections) — `src/io/TtScsi.hpp`
+- **.mount()** (12 connections) — `src/io/TtScsi.hpp`
+- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
+- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.serializeIdentity()** (10 connections) — `src/io/Ncr5380.hpp`
+- **.cdRomId()** (10 connections) — `src/io/Ncr5380.hpp`
+- **.serializeIdentity()** (9 connections) — `src/io/FalconIde.hpp`
+- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
+- **.imageFingerprint()** (7 connections) — `src/io/Acsi.hpp`
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **.isCdRom()** (7 connections) — `src/io/FalconIde.hpp`
+- **Machine::wireCdRoms()** (7 connections) — `src/core/Machine.cpp`
+- **.falconAudioIn()** (6 connections) — `src/core/Machine.hpp`
+- **.read()** (6 connections) — `src/io/TtScsi.hpp`
+- **Machine::cdAudioPlaying()** (6 connections) — `src/core/Machine.cpp`
+- **.serializeIdentity()** (6 connections) — `src/io/TtScsi.hpp`
+- **.reset()** (5 connections) — `src/io/TtScsi.hpp`
+- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
+- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
+- **Bus** (4 connections)
+- **.writeOverlay()** (3 connections) — `src/io/Acsi.hpp`
+- **.acsiImageFingerprint()** (3 connections) — `src/io/Fdc.hpp`
+- **.audioActive()** (2 connections) — `src/io/CdRom.hpp`
+- **.imageFingerprint()** (2 connections) — `src/io/FalconIde.hpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 9](Community_9.md) (47 shared connections)
-- [Community 128](Community_128.md) (11 shared connections)
-- [Community 3](Community_3.md) (6 shared connections)
-- [Community 108](Community_108.md) (4 shared connections)
-- [Community 720](Community_720.md) (4 shared connections)
-- [Community 726](Community_726.md) (4 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
-- [Community 740](Community_740.md) (2 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
-- [Community 809](Community_809.md) (1 shared connections)
+- [Community 541](Community_541.md) (21 shared connections)
+- [Community 10](Community_10.md) (19 shared connections)
+- [Community 548](Community_548.md) (11 shared connections)
+- [Community 405](Community_405.md) (7 shared connections)
+- [Community 64](Community_64.md) (6 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 226](Community_226.md) (5 shared connections)
+- [Community 53](Community_53.md) (4 shared connections)
+- [Community 678](Community_678.md) (3 shared connections)
+- [Community 76](Community_76.md) (3 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/make_blankline_test.py`
-- `tools/make_freqswitch_test.py`
-- `tools/make_poll_entry_test.py`
-- `tools/make_poll_test.py`
-- `tools/make_rtl_screen.py`
-- `tools/make_spec512_test.py`
-- `tools/make_vblank_test.py`
-- `tools/run_falcon_dsp.py`
+- `CHANGELOG.md`
+- `src/core/DebugReport.cpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/CdRom.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/io/TtScsi.cpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (53%)
-- INFERRED: 76 (47%)
+- EXTRACTED: 78 (45%)
+- INFERRED: 94 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

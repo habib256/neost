@@ -1,48 +1,43 @@
 # Community 360
 
-> 22 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/ipf_image_logic.cpp`
-- **.reg()** (7 connections) — `tests/ipf_image_logic.cpp`
-- **.dma()** (7 connections) — `tests/ipf_image_logic.cpp`
-- **.mode()** (6 connections) — `tests/ipf_image_logic.cpp`
-- **.data()** (6 connections) — `tests/ipf_image_logic.cpp`
-- **.writeSector()** (5 connections) — `tests/ipf_image_logic.cpp`
-- **.readSector()** (4 connections) — `tests/ipf_image_logic.cpp`
-- **.finish()** (4 connections) — `tests/ipf_image_logic.cpp`
-- **.irq()** (3 connections) — `tests/ipf_image_logic.cpp`
-- **.readTrack()** (3 connections) — `tests/ipf_image_logic.cpp`
-- **.select()** (2 connections) — `tests/ipf_image_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/ipf_image_logic.cpp`
-- **fdc** (1 connections) — `tests/ipf_image_logic.cpp`
-- **live** (1 connections) — `tests/ipf_image_logic.cpp`
-- **mfp** (1 connections) — `tests/ipf_image_logic.cpp`
-- **psg** (1 connections) — `tests/ipf_image_logic.cpp`
-- **sched** (1 connections) — `tests/ipf_image_logic.cpp`
+- **LineTiming** (29 connections) — `src/core/Videl.hpp`
+- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **deEnd** (1 connections) — `src/core/Videl.hpp`
+- **deStart** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **flags** (1 connections) — `src/core/Videl.hpp`
+- **hEnd** (1 connections) — `src/core/Videl.hpp`
+- **hStart** (1 connections) — `src/core/Videl.hpp`
+- **pixDen** (1 connections) — `src/core/Videl.hpp`
+- **pixels** (1 connections) — `src/core/Videl.hpp`
+- **pixNum** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **visEnd** (1 connections) — `src/core/Videl.hpp`
+- **visStart** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (4 shared connections)
-- [Community 206](Community_206.md) (4 shared connections)
-- [Community 795](Community_795.md) (1 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 78](Community_78.md) (1 shared connections)
+- [Community 245](Community_245.md) (7 shared connections)
+- [Community 314](Community_314.md) (2 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
+- [Community 225](Community_225.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ipf_image_logic.cpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (83%)
-- INFERRED: 8 (17%)
+- EXTRACTED: 28 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

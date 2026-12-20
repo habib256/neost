@@ -1,64 +1,60 @@
 # Community 41
 
-> 54 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **MidiRing** (43 connections) — `src/net/MidiRing.hpp`
-- **main()** (12 connections) — `tests/midi_ring_logic.cpp`
-- **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
-- **Stats** (7 connections) — `src/net/MidiRing.hpp`
-- **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
-- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
-- **.setMidiSinkTimed()** (7 connections) — `src/io/MidiAcia.hpp`
-- **.encode()** (6 connections) — `src/net/MidiRing.hpp`
-- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
-- **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
-- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
-- **.poll()** (5 connections) — `src/net/MidiRing.hpp`
-- **App::midiRingApply()** (5 connections) — `src/gui/App.cpp`
-- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
-- **.open()** (4 connections) — `src/net/MidiRing.hpp`
-- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
-- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
-- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
-- **string** (3 connections)
-- **be32()** (2 connections) — `src/net/MidiRing.cpp`
-- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
-- **Sorties MIDI hôte : synthé GM, port CoreMIDI, Roland MT-32/CM-32L (Munt) — livraison sans gigue (2026-08-21)** (2 connections) — `CHANGELOG.md`
-- **.close()** (1 connections) — `src/net/MidiRing.hpp`
-- **.close()** (1 connections) — `src/net/MidiRing.hpp`
-- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
-- *... and 29 more nodes in this community*
+- **DriveSound** (30 connections) — `src/audio/DriveSound.hpp`
+- **FdcSound** (14 connections) — `src/io/Fdc.hpp`
+- **.init()** (7 connections) — `src/audio/DriveSound.hpp`
+- **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.~DriveSound()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.setGain()** (2 connections) — `src/audio/DriveSound.hpp`
+- **.setMotor()** (2 connections) — `src/audio/DriveSound.hpp`
+- **.setSpeed()** (2 connections) — `src/audio/DriveSound.hpp`
+- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
+- **.DriveSound()** (1 connections) — `src/audio/DriveSound.hpp`
+- **.operator=()** (1 connections) — `src/audio/DriveSound.hpp`
+- **string** (1 connections)
+- **array** (1 connections)
+- **atomic** (1 connections)
+- **device_** (1 connections) — `src/audio/DriveSound.hpp`
+- **enabled_** (1 connections) — `src/audio/DriveSound.hpp`
+- **events_** (1 connections) — `src/audio/DriveSound.hpp`
+- **gain_** (1 connections) — `src/audio/DriveSound.hpp`
+- **kEventCapacity** (1 connections) — `src/audio/DriveSound.hpp`
+- **mixer_** (1 connections) — `src/audio/DriveSound.hpp`
+- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
+- **read_** (1 connections) — `src/audio/DriveSound.hpp`
+- **speed_** (1 connections) — `src/audio/DriveSound.hpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 196](Community_196.md) (9 shared connections)
-- [Community 69](Community_69.md) (5 shared connections)
-- [Community 25](Community_25.md) (5 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 65](Community_65.md) (3 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 541](Community_541.md) (8 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 96](Community_96.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/gui/App.cpp`
-- `src/io/MidiAcia.hpp`
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
-- `tests/midi_ring_logic.cpp`
+- `src/audio/DriveSound.cpp`
+- `src/audio/DriveSound.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 77 (70%)
-- INFERRED: 33 (30%)
+- EXTRACTED: 46 (78%)
+- INFERRED: 13 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

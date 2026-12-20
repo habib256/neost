@@ -1,11 +1,10 @@
 # Community 3
 
-> 192 nodes
+> 156 nodes
 
 ## Key Concepts
 
 - **sys** (204 connections)
-- **pathlib** (178 connections)
 - **json** (126 connections)
 - **check_compare_titles.py** (33 connections) — `tools/check_compare_titles.py`
 - **io** (31 connections)
@@ -17,45 +16,44 @@
 - **run_game_replay.py** (18 connections) — `tools/run_game_replay.py`
 - **run_spec512_truth.py** (18 connections) — `tools/run_spec512_truth.py`
 - **collections** (17 connections)
-- **check_shell_tools.py** (16 connections) — `tools/check_shell_tools.py`
 - **check_suite_result.py** (16 connections) — `tools/check_suite_result.py`
 - **run_previous_states.py** (16 connections) — `tools/run_previous_states.py`
 - **suite_result.py** (16 connections) — `tools/suite_result.py`
-- **stat** (16 connections)
 - **unittest** (16 connections)
 - **check_fetch_disk.py** (15 connections) — `tools/check_fetch_disk.py`
-- **inspect_badmood.py** (15 connections) — `tools/inspect_badmood.py`
 - **run_cyclebench.py** (15 connections) — `tools/run_cyclebench.py`
 - **main()** (14 connections) — `tools/run_spec512_truth.py`
-- **import_demozoo.py** (14 connections) — `tools/import_demozoo.py`
 - **check_atari_legend.py** (13 connections) — `tools/check_atari_legend.py`
-- *... and 167 more nodes in this community*
+- **check_doc_claims.py** (13 connections) — `tools/check_doc_claims.py`
+- **fetch_etalons.py** (13 connections) — `tools/fetch_etalons.py`
+- **check_cyclebench.py** (12 connections) — `tools/check_cyclebench.py`
+- **check_demozoo.py** (12 connections) — `tools/check_demozoo.py`
+- **check_floppy_dats.py** (12 connections) — `tools/check_floppy_dats.py`
+- *... and 131 more nodes in this community*
 
 ## Relationships
 
-- [Community 733](Community_733.md) (119 shared connections)
-- [Community 557](Community_557.md) (62 shared connections)
-- [Community 195](Community_195.md) (54 shared connections)
-- [Community 565](Community_565.md) (50 shared connections)
-- [Community 9](Community_9.md) (48 shared connections)
-- [Community 207](Community_207.md) (42 shared connections)
-- [Community 696](Community_696.md) (36 shared connections)
-- [Community 327](Community_327.md) (29 shared connections)
-- [Community 38](Community_38.md) (28 shared connections)
-- [Community 39](Community_39.md) (24 shared connections)
-- [Community 104](Community_104.md) (21 shared connections)
-- [Community 48](Community_48.md) (19 shared connections)
+- [Community 696](Community_696.md) (178 shared connections)
+- [Community 327](Community_327.md) (48 shared connections)
+- [Community 557](Community_557.md) (40 shared connections)
+- [Community 780](Community_780.md) (34 shared connections)
+- [Community 565](Community_565.md) (32 shared connections)
+- [Community 42](Community_42.md) (22 shared connections)
+- [Community 104](Community_104.md) (17 shared connections)
+- [Community 120](Community_120.md) (16 shared connections)
+- [Community 268](Community_268.md) (11 shared connections)
+- [Community 36](Community_36.md) (11 shared connections)
+- [Community 200](Community_200.md) (9 shared connections)
+- [Community 466](Community_466.md) (8 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `linux/src/mkinitrd.py`
-- `tools/audit_citations.py`
 - `tools/check_atari_legend.py`
 - `tools/check_compare_titles.py`
 - `tools/check_cyclebench.py`
 - `tools/check_demozoo.py`
-- `tools/check_doc_anchors.py`
+- `tools/check_doc_claims.py`
 - `tools/check_env_locks.py`
 - `tools/check_fetch_disk.py`
 - `tools/check_floppy_dats.py`
@@ -63,15 +61,17 @@
 - `tools/check_gemdos_ab.py`
 - `tools/check_hd_image.py`
 - `tools/check_perfbench.py`
-- `tools/check_ppm_nonuniform.py`
-- `tools/check_shell_tools.py`
 - `tools/check_spec512_verdicts.py`
 - `tools/check_suite_result.py`
-- `tools/compare_titles.py`
+- `tools/check_warum_dsp_trace.py`
+- `tools/drive.py`
+- `tools/escp_model_table.py`
+- `tools/fetch_etalons.py`
+- `tools/run_all.py`
 
 ## Audit Trail
 
-- EXTRACTED: 1148 (99%)
+- EXTRACTED: 868 (99%)
 - INFERRED: 8 (1%)
 - AMBIGUOUS: 0 (0%)
 

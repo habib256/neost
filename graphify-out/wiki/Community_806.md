@@ -1,29 +1,32 @@
 # Community 806
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
-- **.sel()** (4 connections) — `src/io/StePads.hpp`
-- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
-- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
-- **.stickData()** (2 connections) — `src/io/StePads.hpp`
+- **retro_log_level** (8 connections) — `src/libretro/libretro.h`
+- **osdAllows()** (2 connections) — `src/libretro/PlayerOptions.cpp`
+- **RETRO_LOG_DEBUG** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_LOG_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_LOG_ERROR** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_LOG_INFO** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_LOG_WARN** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 106](Community_106.md) (5 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 678](Community_678.md) (1 shared connections)
+- [Community 701](Community_701.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StePads.hpp`
+- `src/libretro/PlayerOptions.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (82%)
-- INFERRED: 2 (18%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

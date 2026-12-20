@@ -1,63 +1,63 @@
 # Community 624
 
-> 41 nodes
+> 56 nodes
 
 ## Key Concepts
 
-- **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
-- **state_lost_logic.cpp** (19 connections) — `tests/state_lost_logic.cpp`
-- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
-- **follow()** (8 connections) — `tests/hog_rig.hpp`
-- **unpark()** (7 connections) — `tests/hog_rig.hpp`
-- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
-- **park()** (6 connections) — `tests/hog_rig.hpp`
-- **isLoad()** (6 connections) — `tests/state_lost_logic.cpp`
-- **isRollback()** (6 connections) — `tests/state_lost_logic.cpp`
-- **provoke()** (6 connections) — `tests/state_lost_logic.cpp`
-- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
-- **How** (5 connections) — `tests/state_lost_logic.cpp`
-- **.backup()** (5 connections) — `src/core/StateArchive.hpp`
-- **bare()** (5 connections) — `tests/hog_rig.hpp`
-- **boot()** (5 connections) — `tests/hog_rig.hpp`
-- **Machine** (5 connections)
-- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
-- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
-- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
-- **.fail()** (3 connections) — `src/core/StateArchive.hpp`
-- **.trial()** (3 connections) — `src/core/StateArchive.hpp`
-- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
-- **resign()** (3 connections) — `tests/hog_rig.hpp`
-- **vector** (3 connections)
-- **StateArchive** (3 connections)
-- *... and 16 more nodes in this community*
+- **zipfile** (47 connections)
+- **check_headless_options.py** (31 connections) — `tools/check_headless_options.py`
+- **main()** (19 connections) — `tools/check_headless_options.py`
+- **rc_of()** (18 connections) — `tools/check_headless_options.py`
+- **check()** (17 connections) — `tools/check_headless_options.py`
+- **run_coremark.py** (16 connections) — `tools/run_coremark.py`
+- **run_nembench.py** (14 connections) — `tools/run_nembench.py`
+- **lot_2026_11_12()** (11 connections) — `tools/check_headless_options.py`
+- **run_dspbench.py** (11 connections) — `tools/run_dspbench.py`
+- **check_floppy_companion_destinations()** (8 connections) — `tools/check_headless_options.py`
+- **check_output_errors()** (8 connections) — `tools/check_headless_options.py`
+- **lot_2026_12_03()** (8 connections) — `tools/check_headless_options.py`
+- **write_tt_placement_disks()** (8 connections) — `tools/run_coremark.py`
+- **main()** (8 connections) — `tools/run_dspbench.py`
+- **check_media_destinations()** (7 connections) — `tools/check_headless_options.py`
+- **check_state_file_writes()** (7 connections) — `tools/check_headless_options.py`
+- **lot_2026_12_04_debug()** (7 connections) — `tools/check_headless_options.py`
+- **check_cli_edge_cases()** (6 connections) — `tools/check_headless_options.py`
+- **check_debugger_completion()** (6 connections) — `tools/check_headless_options.py`
+- **check_input_scripts()** (6 connections) — `tools/check_headless_options.py`
+- **check_libretro_runner()** (6 connections) — `tools/check_headless_options.py`
+- **lot_2026_12_04()** (6 connections) — `tools/check_headless_options.py`
+- **launcher()** (6 connections) — `tools/run_coremark.py`
+- **run_case()** (6 connections) — `tools/run_libretro.py`
+- **run_video_benchmark()** (6 connections) — `tools/run_nembench.py`
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 292](Community_292.md) (9 shared connections)
-- [Community 800](Community_800.md) (6 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 605](Community_605.md) (4 shared connections)
-- [Community 795](Community_795.md) (3 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 423](Community_423.md) (2 shared connections)
-- [Community 576](Community_576.md) (2 shared connections)
-- [Community 604](Community_604.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 698](Community_698.md) (1 shared connections)
+- [Community 696](Community_696.md) (45 shared connections)
+- [Community 565](Community_565.md) (15 shared connections)
+- [Community 327](Community_327.md) (8 shared connections)
+- [Community 3](Community_3.md) (7 shared connections)
+- [Community 424](Community_424.md) (7 shared connections)
+- [Community 780](Community_780.md) (5 shared connections)
+- [Community 268](Community_268.md) (4 shared connections)
+- [Community 42](Community_42.md) (3 shared connections)
+- [Community 118](Community_118.md) (2 shared connections)
+- [Community 113](Community_113.md) (2 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
+- [Community 120](Community_120.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/core/StateArchive.hpp`
-- `tests/hog_rig.hpp`
-- `tests/state_lost_logic.cpp`
-- `tests/state_refusal_logic.cpp`
+- `tools/check_headless_options.py`
+- `tools/run_coremark.py`
+- `tools/run_dspbench.py`
+- `tools/run_libretro.py`
+- `tools/run_nembench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 74 (64%)
-- INFERRED: 41 (36%)
+- EXTRACTED: 233 (99%)
+- INFERRED: 3 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

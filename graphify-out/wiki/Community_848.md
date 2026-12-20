@@ -1,20 +1,22 @@
 # Community 848
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **PrecSave** (5 connections) — `src/io/SoftFloatFpsp.hpp`
-- **mode** (1 connections) — `src/io/SoftFloatFpsp.hpp`
-- **prec** (1 connections) — `src/io/SoftFloatFpsp.hpp`
+- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
+- **file** (1 connections) — `src/android/AndroidRoms.hpp`
+- **label** (1 connections) — `src/android/AndroidRoms.hpp`
+- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 95](Community_95.md) (3 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 808](Community_808.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/SoftFloatFpsp.hpp`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 

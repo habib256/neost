@@ -27,11 +27,11 @@
 
 ## Relationships
 
-- [Community 795](Community_795.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 593](Community_593.md) (2 shared connections)
 - [Community 20](Community_20.md) (1 shared connections)
-- [Community 663](Community_663.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 764](Community_764.md) (1 shared connections)
 
 ## Source Files
 

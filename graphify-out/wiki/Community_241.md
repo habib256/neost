@@ -1,52 +1,44 @@
 # Community 241
 
-> 26 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Touch** (18 connections) — `src/android/main_android.cpp`
-- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
-- **Finger** (6 connections) — `src/android/main_android.cpp`
-- **2026-11-18 — Web : commandes tactiles et plein écran sur iPhone** (4 connections) — `CHANGELOG.md`
-- **.slotOf()** (3 connections) — `src/android/main_android.cpp`
-- **SDL_FingerID** (3 connections)
-- **.freeSlot()** (2 connections) — `src/android/main_android.cpp`
-- **.promote()** (2 connections) — `src/android/main_android.cpp`
-- **Chasse round 3 : trois axes rendent ZÉRO, et la lentille de régression démolit deux de mes correctifs (2026-09-01)** (2 connections) — `CHANGELOG.md`
-- **SDL_Event** (1 connections)
-- **active** (1 connections) — `src/android/main_android.cpp`
-- **count** (1 connections) — `src/android/main_android.cpp`
-- **f** (1 connections) — `src/android/main_android.cpp`
-- **id** (1 connections) — `src/android/main_android.cpp`
-- **used** (1 connections) — `src/android/main_android.cpp`
-- **x** (1 connections) — `src/android/main_android.cpp`
-- **y** (1 connections) — `src/android/main_android.cpp`
-- **kMax** (1 connections) — `src/android/main_android.cpp`
-- **mover** (1 connections) — `src/android/main_android.cpp`
-- **moverOk** (1 connections) — `src/android/main_android.cpp`
-- **peak** (1 connections) — `src/android/main_android.cpp`
-- **remX** (1 connections) — `src/android/main_android.cpp`
-- **remY** (1 connections) — `src/android/main_android.cpp`
-- **startMs** (1 connections) — `src/android/main_android.cpp`
-- **travel** (1 connections) — `src/android/main_android.cpp`
-- *... and 1 more nodes in this community*
+- **Dsp56001::Core::write_memory()** (13 connections) — `src/io/Dsp56001.cpp`
+- **Dsp56001::Core::read_memory()** (9 connections) — `src/io/Dsp56001.cpp`
+- **Dsp56001::Core::sciIrq()** (4 connections) — `src/io/Dsp56001Sci.cpp`
+- **.dsp_set_interrupt_mask()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiClearSeqAccess()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_hostport_dspread()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_hostport_dspwrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_setPortCDataRegister()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_readRX()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_writeTSR()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_writeTX()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_setInterruptIPL()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciRead()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciWrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiReadSr()** (2 connections) — `src/io/Dsp56001Core.hpp`
 
 ## Relationships
 
-- [Community 428](Community_428.md) (4 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 698](Community_698.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 31](Community_31.md) (17 shared connections)
+- [Community 77](Community_77.md) (5 shared connections)
+- [Community 119](Community_119.md) (1 shared connections)
+- [Community 386](Community_386.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/main_android.cpp`
+- `src/io/Dsp56001.cpp`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Sci.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (89%)
-- INFERRED: 4 (11%)
+- EXTRACTED: 40 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,39 +1,42 @@
 # Community 654
 
-> 12 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Then** (13 connections) — `src/gui/App.hpp`
-- **workstationHold()** (8 connections) — `src/gui/WorkstationSession.cpp`
-- **logText()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **questionText()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **function** (1 connections)
-- **Apply** (1 connections) — `src/gui/App.hpp`
-- **Model** (1 connections) — `src/gui/App.hpp`
-- **None** (1 connections) — `src/gui/App.hpp`
-- **Quit** (1 connections) — `src/gui/App.hpp`
-- **Rom** (1 connections) — `src/gui/App.hpp`
-- **State** (1 connections) — `src/gui/App.hpp`
-- **Stay** (1 connections) — `src/gui/App.hpp`
+- **FloppyCatalog** (16 connections) — `src/io/FloppyCatalog.hpp`
+- **FloppyEntry** (7 connections) — `src/io/FloppyCatalog.hpp`
+- **string** (2 connections)
+- **2026-11-25 — Libretro : campagne de compatibilité, autorun et machine automatique revus** (2 connections) — `CHANGELOG.md`
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **autoFolder** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **bootable** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **folders** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **foldersTruncated** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **root** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **attr** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **name** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **size** (1 connections) — `src/io/FloppyCatalog.hpp`
 
 ## Relationships
 
-- [Community 381](Community_381.md) (7 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 674](Community_674.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 676](Community_676.md) (1 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
+- [Community 246](Community_246.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
-- `src/gui/WorkstationSession.cpp`
+- `CHANGELOG.md`
+- `src/io/FloppyCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (87%)
-- INFERRED: 3 (13%)
+- EXTRACTED: 22 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

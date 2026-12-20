@@ -1,40 +1,40 @@
 # Community 546
 
-> 14 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Rig** (13 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.due()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.data()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **Cond** (18 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **BF** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **BT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **CC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **CS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **EQ** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **GE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **GT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **HI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **LE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **LS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **LT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **MI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **NE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **PL** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **VC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **VS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 508](Community_508.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 215](Community_215.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_mouse_monitor_logic.cpp`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (79%)
-- INFERRED: 4 (21%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,23 +4,33 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **count** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (6 connections) — `CHANGELOG.md`
+- **shortMessageLength()** (4 connections) — `src/audio/MidiMessageParser.hpp`
+- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
+- **.portAvailable()** (2 connections) — `src/audio/MidiOutHost.hpp`
 
 ## Relationships
 
-- [Community 795](Community_795.md) (1 shared connections)
+- [Community 220](Community_220.md) (2 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 562](Community_562.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_force_interrupt_logic.cpp`
+- `CHANGELOG.md`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (50%)
+- INFERRED: 6 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

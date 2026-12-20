@@ -1,38 +1,33 @@
 # Community 771
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (8 connections) — `CHANGELOG.md`
-- **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
-- **cpuHzInt()** (4 connections) — `src/core/Pacing.hpp`
-- **.fps()** (3 connections) — `src/core/Pacing.hpp`
-- **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
-- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
+- **After** (9 connections) — `src/io/Fpu.hpp`
+- **.armIn()** (5 connections) — `src/io/Fpu.hpp`
+- **.restoreHeader()** (5 connections) — `src/io/Fpu.hpp`
+- **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
+- **GenOp** (1 connections) — `src/io/Fpu.hpp`
+- **MovemIn** (1 connections) — `src/io/Fpu.hpp`
+- **MoveOutDone** (1 connections) — `src/io/Fpu.hpp`
+- **None** (1 connections) — `src/io/Fpu.hpp`
+- **RestoreIn** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 823](Community_823.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 193](Community_193.md) (2 shared connections)
-- [Community 613](Community_613.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
+- [Community 153](Community_153.md) (5 shared connections)
+- [Community 415](Community_415.md) (3 shared connections)
+- [Community 739](Community_739.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Pacing.hpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (50%)
-- INFERRED: 11 (50%)
+- EXTRACTED: 13 (76%)
+- INFERRED: 4 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

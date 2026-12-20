@@ -1,27 +1,27 @@
 # Community 856
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.beginFrame_()** (3 connections) — `src/core/Machine.hpp`
-- **Reset à chaud : la trame reste sur la grille du bus (2026-11-13)** (2 connections) — `CHANGELOG.md`
+- **BeamInspector.hpp** (3 connections) — `src/gui/BeamInspector.hpp`
+- **BeamInspector.hpp** (3 connections) — `src/gui/BeamInspector.hpp`
+- **App** (2 connections) — `src/gui/BeamInspector.hpp`
+- **Machine** (2 connections) — `src/gui/BeamInspector.hpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Machine.hpp`
+- `src/gui/BeamInspector.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (50%)
-- INFERRED: 2 (50%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,33 +1,40 @@
 # Community 725
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
-- **.claimsFpu()** (2 connections) — `src/core/Bus.hpp`
-- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (2 connections) — `TODO.md`
-- **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
-- **3.2 MFP 68901** (1 connections) — `TODO.md`
-- **3.3 Blitter** (1 connections) — `TODO.md`
-- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (1 connections) — `TODO.md`
-- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
+- **.startWorkstationProfile()** (15 connections) — `src/gui/App.hpp`
+- **.openWorkstationPreset()** (12 connections) — `src/gui/App.hpp`
+- **.chooseExistingWorkstation()** (8 connections) — `src/gui/App.hpp`
+- **workstationTheme()** (4 connections) — `src/gui/App.cpp`
+- **MachinePreset** (4 connections)
+- **App::pollWorkstationInstall()** (3 connections) — `src/gui/App.cpp`
+- **.applyConfig()** (2 connections) — `src/gui/App.hpp`
+- **.applyPeripherals()** (2 connections) — `src/gui/App.hpp`
+- **.midiOutApply()** (2 connections) — `src/gui/App.hpp`
+- **.workstationBootBegin()** (2 connections) — `src/gui/App.hpp`
+- **.workstationStarterDir()** (2 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
+- [Community 1](Community_1.md) (9 shared connections)
+- [Community 541](Community_541.md) (8 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 321](Community_321.md) (4 shared connections)
+- [Community 151](Community_151.md) (2 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `src/core/Bus.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 26 (60%)
+- INFERRED: 17 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

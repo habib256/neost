@@ -1,43 +1,39 @@
 # Community 416
 
-> 18 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **FdcRig** (22 connections) — `tests/fuzz_diskimage.cpp`
-- **.data()** (6 connections) — `tests/fuzz_diskimage.cpp`
-- **.mode()** (5 connections) — `tests/fuzz_diskimage.cpp`
-- **.reg()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **.dma()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **.cmd()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **.select()** (2 connections) — `tests/fuzz_diskimage.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **fdc** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **live** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **mfp** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **psg** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **sched** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **UiCommand** (11 connections) — `src/gui/InfoWindows.hpp`
+- **drawCommandPalette()** (7 connections) — `src/gui/HelpWindows.cpp`
+- **lower()** (4 connections) — `src/gui/HelpWindows.cpp`
+- **rank()** (4 connections) — `src/gui/HelpWindows.cpp`
+- **string** (2 connections)
+- **vector** (1 connections)
+- **function** (1 connections)
+- **string** (1 connections)
+- **checked** (1 connections) — `src/gui/InfoWindows.hpp`
+- **enabled** (1 connections) — `src/gui/InfoWindows.hpp`
+- **group** (1 connections) — `src/gui/InfoWindows.hpp`
+- **keys** (1 connections) — `src/gui/InfoWindows.hpp`
+- **label** (1 connections) — `src/gui/InfoWindows.hpp`
+- **run** (1 connections) — `src/gui/InfoWindows.hpp`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (4 shared connections)
-- [Community 206](Community_206.md) (4 shared connections)
-- [Community 122](Community_122.md) (3 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fuzz_diskimage.cpp`
+- `src/gui/HelpWindows.cpp`
+- `src/gui/InfoWindows.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (86%)
-- INFERRED: 5 (14%)
+- EXTRACTED: 21 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

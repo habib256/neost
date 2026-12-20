@@ -1,26 +1,30 @@
 # Community 820
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
-- **file** (1 connections) — `src/android/AndroidRoms.hpp`
-- **label** (1 connections) — `src/android/AndroidRoms.hpp`
-- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
+- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
+- **retro_load_game_special()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **data** (1 connections) — `src/libretro/libretro.h`
+- **meta** (1 connections) — `src/libretro/libretro.h`
+- **path** (1 connections) — `src/libretro/libretro.h`
+- **size** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 663](Community_663.md) (1 shared connections)
-- [Community 579](Community_579.md) (1 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 837](Community_837.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

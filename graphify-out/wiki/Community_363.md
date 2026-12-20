@@ -1,44 +1,52 @@
 # Community 363
 
-> 20 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Sector** (22 connections) — `src/io/StxImage.hpp`
-- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
-- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
-- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
-- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
-- **idCrc** (1 connections) — `src/io/StxImage.hpp`
-- **idHead** (1 connections) — `src/io/StxImage.hpp`
-- **idSector** (1 connections) — `src/io/StxImage.hpp`
-- **idSize** (1 connections) — `src/io/StxImage.hpp`
-- **idTrack** (1 connections) — `src/io/StxImage.hpp`
-- **pData** (1 connections) — `src/io/StxImage.hpp`
-- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
-- **pTiming** (1 connections) — `src/io/StxImage.hpp`
-- **readTime** (1 connections) — `src/io/StxImage.hpp`
-- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
-- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
-- **sttDataLength** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
+- **Rig** (26 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **live** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
 
 ## Relationships
 
-- [Community 674](Community_674.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `tests/fdc_force_interrupt_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

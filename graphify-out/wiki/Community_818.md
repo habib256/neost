@@ -1,25 +1,27 @@
 # Community 818
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **View** (4 connections) — `src/core/DisasmNav.hpp`
-- **cursor** (1 connections) — `src/core/DisasmNav.hpp`
-- **rows** (1 connections) — `src/core/DisasmNav.hpp`
-- **top** (1 connections) — `src/core/DisasmNav.hpp`
+- **Rect** (8 connections) — `src/core/NfVdi.cpp`
+- **.contains()** (1 connections) — `src/core/NfVdi.cpp`
+- **bottom** (1 connections) — `src/core/NfVdi.cpp`
+- **left** (1 connections) — `src/core/NfVdi.cpp`
+- **right** (1 connections) — `src/core/NfVdi.cpp`
+- **top** (1 connections) — `src/core/NfVdi.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 58](Community_58.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/DisasmNav.hpp`
+- `src/core/NfVdi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

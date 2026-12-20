@@ -1,54 +1,41 @@
 # Community 189
 
-> 34 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **ColumnImage** (21 connections) — `src/core/HeatMapView.hpp`
-- **HeatCell** (10 connections) — `src/core/HeatMapView.hpp`
-- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
-- **testPalette()** (7 connections) — `tests/heatmapview_logic.cpp`
-- **glowImage()** (6 connections) — `src/core/HeatMapView.cpp`
-- **glowColor()** (5 connections) — `src/core/HeatMapView.cpp`
-- **kindColor()** (4 connections) — `src/core/HeatMapView.cpp`
-- **lumaRun()** (4 connections) — `src/core/HeatMapView.cpp`
-- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
-- **glowBounds()** (3 connections) — `src/core/HeatMapView.cpp`
-- **wordLuma()** (3 connections) — `src/core/HeatMapView.cpp`
-- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
-- **size_t** (2 connections)
-- **Rgb** (1 connections)
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **column** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty0** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty1** (1 connections) — `src/core/HeatMapView.hpp`
-- **h** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledX** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledY** (1 connections) — `src/core/HeatMapView.hpp`
-- **px** (1 connections) — `src/core/HeatMapView.hpp`
-- **w** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
-- **x1** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 9 more nodes in this community*
+- **DebugView** (19 connections) — `src/io/Ncr5380.hpp`
+- **array** (2 connections)
+- **arbitration** (1 connections) — `src/io/Ncr5380.hpp`
+- **busyError** (1 connections) — `src/io/Ncr5380.hpp`
+- **cdb** (1 connections) — `src/io/Ncr5380.hpp`
+- **endOfDma** (1 connections) — `src/io/Ncr5380.hpp`
+- **icr** (1 connections) — `src/io/Ncr5380.hpp`
+- **initiatorMask** (1 connections) — `src/io/Ncr5380.hpp`
+- **input** (1 connections) — `src/io/Ncr5380.hpp`
+- **irq** (1 connections) — `src/io/Ncr5380.hpp`
+- **mode** (1 connections) — `src/io/Ncr5380.hpp`
+- **offset** (1 connections) — `src/io/Ncr5380.hpp`
+- **opcode** (1 connections) — `src/io/Ncr5380.hpp`
+- **output** (1 connections) — `src/io/Ncr5380.hpp`
+- **phase** (1 connections) — `src/io/Ncr5380.hpp`
+- **selectEnable** (1 connections) — `src/io/Ncr5380.hpp`
+- **selecting** (1 connections) — `src/io/Ncr5380.hpp`
+- **target** (1 connections) — `src/io/Ncr5380.hpp`
+- **tcr** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 46](Community_46.md) (13 shared connections)
-- [Community 18](Community_18.md) (8 shared connections)
-- [Community 183](Community_183.md) (4 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 146](Community_146.md) (1 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (90%)
-- INFERRED: 6 (10%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

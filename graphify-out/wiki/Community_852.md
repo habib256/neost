@@ -1,25 +1,27 @@
 # Community 852
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_variable** (3 connections) — `src/libretro/libretro.h`
-- **key** (1 connections) — `src/libretro/libretro.h`
-- **value** (1 connections) — `src/libretro/libretro.h`
+- **inject()** (5 connections) — `src/core/DebugLaunch.cpp`
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **Memory** (1 connections)
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 746](Community_746.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/DebugLaunch.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 4 (80%)
+- INFERRED: 1 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

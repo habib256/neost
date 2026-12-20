@@ -1,47 +1,58 @@
 # Community 349
 
-> 22 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **live** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **bus030_logic.cpp** (21 connections) — `tests/bus030_logic.cpp`
+- **stepTimes()** (19 connections) — `tests/bus030_logic.cpp`
+- **testBus030Cycles()** (18 connections) — `tests/bus030_logic.cpp`
+- **romWith()** (17 connections) — `tests/bus030_logic.cpp`
+- **expect()** (15 connections) — `tests/bus030_logic.cpp`
+- **testFalconMoveCache()** (11 connections) — `tests/bus030_logic.cpp`
+- **testTtSubroutineStack()** (10 connections) — `tests/bus030_logic.cpp`
+- **testFalconDspWordRead()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFieaCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFullFormatCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconOperands()** (9 connections) — `tests/bus030_logic.cpp`
+- **testTtImmediateRegister()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalcon()** (8 connections) — `tests/bus030_logic.cpp`
+- **testFalconCacheCase()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTt()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTtCompareDisplacement()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTtMovepStRam()** (8 connections) — `tests/bus030_logic.cpp`
+- **testFalconDspWordWrite()** (7 connections) — `tests/bus030_logic.cpp`
+- **MC68030, comparaisons et appels de sous-programmes (2026-12-11)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **vector** (2 connections)
+- **2026-12-04 — Cycles de bus du 68030 sur le Falcon et le TT** (2 connections) — `CHANGELOG.md`
+- **initializer_list** (1 connections)
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 206](Community_206.md) (5 shared connections)
-- [Community 593](Community_593.md) (4 shared connections)
-- [Community 645](Community_645.md) (1 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
+- [Community 764](Community_764.md) (18 shared connections)
+- [Community 10](Community_10.md) (15 shared connections)
+- [Community 690](Community_690.md) (8 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 225](Community_225.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
+- [Community 97](Community_97.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `CHANGELOG.md`
+- `extern/moira/NEOST_VENDOR.md`
+- `tests/bus030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 83 (61%)
+- INFERRED: 53 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

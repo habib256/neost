@@ -1,50 +1,62 @@
 # Community 127
 
-> 41 nodes
+> 61 nodes
 
 ## Key Concepts
 
-- **program_load()** (23 connections) — `tools/run_falcon_dsp.py`
-- **program_streams()** (18 connections) — `tools/run_falcon_dsp.py`
-- **M68** (17 connections) — `tools/run_falcon_dsp.py`
-- **program_misc()** (17 connections) — `tools/run_falcon_dsp.py`
-- **program_adc()** (14 connections) — `tools/run_falcon_sound.py`
-- **program_ssi()** (13 connections) — `tools/run_falcon_sound.py`
-- **.emit()** (11 connections) — `tools/run_falcon_dsp.py`
-- **program_burst()** (9 connections) — `tools/run_falcon_dsp.py`
-- **m68_epilogue()** (8 connections) — `tools/run_falcon_dsp.py`
-- **m68_prologue()** (8 connections) — `tools/run_falcon_dsp.py`
-- **.rel()** (8 connections) — `tools/run_falcon_dsp.py`
-- **.label()** (7 connections) — `tools/run_falcon_dsp.py`
-- **.push_l()** (7 connections) — `tools/run_falcon_dsp.py`
-- **.xbios()** (7 connections) — `tools/run_falcon_dsp.py`
-- **m68_exec_lod()** (6 connections) — `tools/run_falcon_dsp.py`
-- **.l()** (6 connections) — `tools/run_falcon_dsp.py`
-- **m68_name()** (6 connections) — `tools/run_falcon_dsp.py`
-- **m68_wait_until()** (6 connections) — `tools/run_falcon_dsp.py`
-- **.words()** (2 connections) — `tools/run_falcon_dsp.py`
-- **exec_lod()** (2 connections) — `tools/run_falcon_dsp.py`
-- **wait_until()** (2 connections) — `tools/run_falcon_dsp.py`
-- **.__init__()** (1 connections) — `tools/run_falcon_dsp.py`
-- **cond3()** (1 connections) — `tools/run_falcon_dsp.py`
-- **cond4()** (1 connections) — `tools/run_falcon_dsp.py`
-- **cond5()** (1 connections) — `tools/run_falcon_dsp.py`
-- *... and 16 more nodes in this community*
+- **.write8()** (90 connections) — `src/io/Fdc.hpp`
+- **Rig** (23 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **FdcRig** (22 connections) — `tests/fuzz_diskimage.cpp`
+- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.falconScsiWrite()** (6 connections) — `src/io/Fdc.hpp`
+- **.data()** (6 connections) — `tests/fuzz_diskimage.cpp`
+- **.data()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.mode()** (5 connections) — `tests/fuzz_diskimage.cpp`
+- **.reg()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.reg()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.dma()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.cmd()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.mode()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.dma()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.falconScsiDma()** (3 connections) — `src/io/Fdc.hpp`
+- **.advance()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.select()** (2 connections) — `tests/fuzz_diskimage.cpp`
+- **.select()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- *... and 36 more nodes in this community*
 
 ## Relationships
 
-- [Community 128](Community_128.md) (15 shared connections)
-- [Community 543](Community_543.md) (10 shared connections)
+- [Community 51](Community_51.md) (11 shared connections)
+- [Community 292](Community_292.md) (9 shared connections)
+- [Community 12](Community_12.md) (6 shared connections)
+- [Community 593](Community_593.md) (5 shared connections)
+- [Community 122](Community_122.md) (3 shared connections)
+- [Community 296](Community_296.md) (3 shared connections)
+- [Community 471](Community_471.md) (3 shared connections)
+- [Community 140](Community_140.md) (3 shared connections)
+- [Community 464](Community_464.md) (3 shared connections)
+- [Community 363](Community_363.md) (3 shared connections)
+- [Community 353](Community_353.md) (3 shared connections)
+- [Community 242](Community_242.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_dsp.py`
-- `tools/run_falcon_sound.py`
+- `src/io/Fdc.hpp`
+- `tests/fdc_mount_guard_logic.cpp`
+- `tests/fdc_sector_size_switch_logic.cpp`
+- `tests/fuzz_diskimage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 84 (69%)
-- INFERRED: 37 (31%)
+- EXTRACTED: 96 (49%)
+- INFERRED: 100 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

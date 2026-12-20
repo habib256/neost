@@ -1,39 +1,51 @@
 # Community 503
 
-> 14 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.pending()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.vector()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.overflow()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.ErrorIrqRig()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **Scc** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.journalRestore()** (13 connections) — `src/io/GemdosHd.hpp`
+- **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
+- **.extraAttrOf()** (7 connections) — `src/io/GemdosHd.hpp`
+- **.hostJournalSettle()** (7 connections) — `src/io/GemdosHd.hpp`
+- **.journalTouch()** (7 connections) — `src/io/GemdosHd.hpp`
+- **.setExtraAttr()** (7 connections) — `src/io/GemdosHd.hpp`
+- **.hostJournalRollback()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.journalRename()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.renameHostEntry()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.journalTrim()** (4 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
+- **GemdosHd::hostJournalMark()** (4 connections) — `src/io/GemdosHd.cpp`
+- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.unforceFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
+- **Machine::diskSettle()** (3 connections) — `src/core/Machine.cpp`
+- **hostAttrRead()** (3 connections) — `src/io/GemdosHd.cpp`
+- **.closeInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.forgetInfHandles()** (2 connections) — `src/io/GemdosHd.hpp`
+- **errno2gemdos()** (2 connections) — `src/io/GemdosHd.cpp`
 
 ## Relationships
 
-- [Community 664](Community_664.md) (7 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 605](Community_605.md) (3 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 483](Community_483.md) (16 shared connections)
+- [Community 17](Community_17.md) (16 shared connections)
+- [Community 95](Community_95.md) (7 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 485](Community_485.md) (1 shared connections)
+- [Community 702](Community_702.md) (1 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_rx_error_irq_logic.cpp`
+- `src/core/Machine.cpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (75%)
-- INFERRED: 9 (25%)
+- EXTRACTED: 49 (67%)
+- INFERRED: 24 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

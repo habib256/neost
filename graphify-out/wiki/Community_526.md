@@ -1,37 +1,46 @@
 # Community 526
 
-> 12 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **.deliverFrame()** (8 connections) — `src/io/Ne2000.hpp`
-- **.setIsr()** (7 connections) — `src/io/Ne2000.hpp`
-- **.remoteDmaWriteByte()** (6 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::transmit()** (6 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::remoteDmaReadByte()** (5 connections) — `src/io/Ne2000.cpp`
-- **.localDmaOff()** (4 connections) — `src/io/Ne2000.hpp`
-- **.advanceRemoteDma()** (3 connections) — `src/io/Ne2000.hpp`
-- **.multicastHit()** (3 connections) — `src/io/Ne2000.hpp`
-- **.trace()** (3 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::countMissed()** (3 connections) — `src/io/Ne2000.cpp`
-- **.poweredDown()** (3 connections) — `src/io/Ne2000.hpp`
-- **.countMissed()** (2 connections) — `src/io/Ne2000.hpp`
+- **Surface** (11 connections) — `src/core/PaintModel.hpp`
+- **Memory** (8 connections) — `src/core/PaintModel.hpp`
+- **Selection** (7 connections) — `src/gui/PaintEditor.cpp`
+- **stampText()** (6 connections) — `src/gui/PaintEditor.cpp`
+- **.Canvas()** (4 connections) — `src/core/PaintModel.hpp`
+- **.surface()** (3 connections) — `src/core/PaintModel.hpp`
+- **Point** (3 connections)
+- **.~Memory()** (1 connections) — `src/core/PaintModel.hpp`
+- **Canvas** (1 connections)
+- **addrMask** (1 connections) — `src/core/PaintModel.hpp`
+- **base** (1 connections) — `src/core/PaintModel.hpp`
+- **height** (1 connections) — `src/core/PaintModel.hpp`
+- **planes** (1 connections) — `src/core/PaintModel.hpp`
+- **strideBytes** (1 connections) — `src/core/PaintModel.hpp`
+- **width** (1 connections) — `src/core/PaintModel.hpp`
+- **end** (1 connections) — `src/gui/PaintEditor.cpp`
+- **start** (1 connections) — `src/gui/PaintEditor.cpp`
+- **surface** (1 connections) — `src/gui/PaintEditor.cpp`
 
 ## Relationships
 
-- [Community 89](Community_89.md) (12 shared connections)
-- [Community 415](Community_415.md) (9 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
+- [Community 185](Community_185.md) (6 shared connections)
+- [Community 136](Community_136.md) (5 shared connections)
+- [Community 182](Community_182.md) (3 shared connections)
+- [Community 746](Community_746.md) (2 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/io/Ne2000.hpp`
+- `src/core/PaintModel.hpp`
+- `src/gui/PaintEditor.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (74%)
-- INFERRED: 10 (26%)
+- EXTRACTED: 34 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,55 +1,64 @@
 # Community 268
 
-> 24 nodes
+> 42 nodes
 
 ## Key Concepts
 
-- **cpu_swap_gate.py** (29 connections) — `tools/cpu_swap_gate.py`
-- **main()** (11 connections) — `tools/cpu_swap_gate.py`
-- **Scenario** (7 connections) — `tools/cpu_swap_gate.py`
-- **scenarios()** (7 connections) — `tools/cpu_swap_gate.py`
-- **megaste_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
-- **replay_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
-- **collection_scenarios()** (5 connections) — `tools/cpu_swap_gate.py`
-- **run()** (5 connections) — `tools/cpu_swap_gate.py`
-- **assemble_at_speed()** (4 connections) — `tools/cpu_swap_gate.py`
-- **etalon_scenarios()** (4 connections) — `tools/cpu_swap_gate.py`
-- **build()** (4 connections) — `tools/cpu_swap_gate.py`
-- **__init__()** (3 connections) — `tools/cpu_swap_gate.py`
-- **compare()** (3 connections) — `tools/cpu_swap_gate.py`
-- **build()** (3 connections) — `tools/cpu_swap_gate.py`
-- **self_blit()** (3 connections) — `tools/cpu_swap_gate.py`
-- **suite_of()** (2 connections) — `tools/cpu_swap_gate.py`
-- **build()** (1 connections) — `tools/cpu_swap_gate.py`
-- **diag()** (1 connections) — `tools/cpu_swap_gate.py`
-- **build()** (1 connections) — `tools/cpu_swap_gate.py`
-- **Assemble une sonde pour le Mega STE : `move.b #$40,$FF8E0D` (SCU : MFP…** (1 connections) — `tools/cpu_swap_gate.py`
-- **Le blitter écrit sa RAM de demi-teinte ($FF8A00), le CPU la relit, puis le…** (1 connections) — `tools/cpu_swap_gate.py`
-- **(id, statut, empreintes). Statut : 'ok', ou 'skip: …', ou 'error: …'.** (1 connections) — `tools/cpu_swap_gate.py`
-- **None si accord ; sinon la description de la première divergence.** (1 connections) — `tools/cpu_swap_gate.py`
-- **typing** (1 connections)
+- **import_atari_legend.py** (19 connections) — `tools/import_atari_legend.py`
+- **stat** (16 connections)
+- **LegendCases** (14 connections) — `tools/check_atari_legend.py`
+- **import_demozoo.py** (14 connections) — `tools/import_demozoo.py`
+- **.export()** (13 connections) — `tools/check_atari_legend.py`
+- **csv** (11 connections)
+- **main()** (9 connections) — `tools/import_atari_legend.py`
+- **prepare_measurements.py** (9 connections) — `tools/prepare_measurements.py`
+- **make_catalogue()** (7 connections) — `tools/import_atari_legend.py`
+- **main()** (7 connections) — `tools/import_demozoo.py`
+- **read_export()** (6 connections) — `tools/import_atari_legend.py`
+- **recognise()** (5 connections) — `tools/import_atari_legend.py`
+- **read_export()** (5 connections) — `tools/import_demozoo.py`
+- **prepare()** (5 connections) — `tools/prepare_measurements.py`
+- **mkinitrd.py** (5 connections) — `linux/src/mkinitrd.py`
+- **.test_zip_contains_second_mountable_disk()** (4 connections) — `tools/check_atari_legend.py`
+- **game_label()** (4 connections) — `tools/import_atari_legend.py`
+- **label()** (4 connections) — `tools/import_atari_legend.py`
+- **decode()** (4 connections) — `tools/import_demozoo.py`
+- **.test_archive_and_raw_image_agree()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_failed_publication_cleans_temp()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_literal_null_title()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_sql_whitespace_escapes()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_unterminated_final_insert()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_uppercase_dump_format()** (3 connections) — `tools/check_atari_legend.py`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 733](Community_733.md) (6 shared connections)
-- [Community 3](Community_3.md) (6 shared connections)
-- [Community 557](Community_557.md) (3 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 207](Community_207.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 104](Community_104.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
+- [Community 696](Community_696.md) (14 shared connections)
+- [Community 3](Community_3.md) (11 shared connections)
+- [Community 565](Community_565.md) (6 shared connections)
+- [Community 327](Community_327.md) (4 shared connections)
+- [Community 624](Community_624.md) (4 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 204](Community_204.md) (3 shared connections)
+- [Community 276](Community_276.md) (2 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
+- [Community 497](Community_497.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/cpu_swap_gate.py`
+- `linux/src/mkinitrd.py`
+- `tools/check_atari_legend.py`
+- `tools/check_demozoo.py`
+- `tools/import_atari_legend.py`
+- `tools/import_demozoo.py`
+- `tools/prepare_measurements.py`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (87%)
-- INFERRED: 9 (13%)
+- EXTRACTED: 131 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,12 +1,13 @@
 # Fdc
 
-> God node · 332 connections · `src/io/Fdc.hpp`
+> God node · 385 connections · `src/io/Fdc.hpp`
 
 **Community:** [Community 12](Community_12.md)
 
 ## Connections by Relation
 
 ### contains
+- Fdc.hpp `EXTRACTED`
 - Fdc.hpp `EXTRACTED`
 - FloppyDisk `EXTRACTED`
 - HostMedia `EXTRACTED`
@@ -44,18 +45,18 @@
 - .setHostWriteBack() `EXTRACTED`
 - .restoreMediaPair() `EXTRACTED`
 - Fdc::mediaSelfTest() `EXTRACTED`
+- Fdc::acsiDmaTransfer() `EXTRACTED`
 - .writeAcsi() `EXTRACTED`
+- .nowCyc() `EXTRACTED`
 - Fdc::updateReadTrack() `EXTRACTED`
 - Fdc::updateWriteTrack() `EXTRACTED`
 - Fdc::onFdcEvent() `EXTRACTED`
-- Fdc::acsiDmaTransfer() `EXTRACTED`
 - .writeBack() `EXTRACTED`
 - .setSoundSink() `EXTRACTED`
-- .nextSectorID() `EXTRACTED`
-- Fdc::updateReadSectors() `EXTRACTED`
-- Fdc::updateReadAddress() `EXTRACTED`
 - .readMediaCopy() `EXTRACTED`
-- *…and 209 more `method` connection(s) not listed (lowest-degree first to go)*
+- .updateStr() `EXTRACTED`
+- .nextSectorID() `EXTRACTED`
+- *…and 261 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - Acsi `EXTRACTED`

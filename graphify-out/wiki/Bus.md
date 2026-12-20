@@ -72,8 +72,8 @@
 - .reconfigure() `INFERRED`
 - FalconNvram `EXTRACTED`
 - TtScsi `EXTRACTED`
-- drawStatusBar() `INFERRED`
 - testMmuMapping() `INFERRED`
+- drawStatusBar() `INFERRED`
 - .stateMatchesSession_() `INFERRED`
 - FalconTrace `EXTRACTED`
 - testFalconScsi() `INFERRED`

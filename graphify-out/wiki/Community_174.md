@@ -1,51 +1,48 @@
 # Community 174
 
-> 17 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
-- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
-- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
-- **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
-- **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
+- **Rig** (23 connections) — `tests/ipf_image_logic.cpp`
+- **.reg()** (7 connections) — `tests/ipf_image_logic.cpp`
+- **.dma()** (7 connections) — `tests/ipf_image_logic.cpp`
+- **.mode()** (6 connections) — `tests/ipf_image_logic.cpp`
+- **.data()** (6 connections) — `tests/ipf_image_logic.cpp`
+- **.writeSector()** (5 connections) — `tests/ipf_image_logic.cpp`
+- **.readSector()** (4 connections) — `tests/ipf_image_logic.cpp`
+- **.readTrack()** (3 connections) — `tests/ipf_image_logic.cpp`
+- **.select()** (2 connections) — `tests/ipf_image_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
 - **YM2149** (1 connections)
-- **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **accN_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **dc_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **kHpfPerStep** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **kMaxStepsPerSample** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **last_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **step_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **ym_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **bus** (1 connections) — `tests/ipf_image_logic.cpp`
+- **fdc** (1 connections) — `tests/ipf_image_logic.cpp`
+- **live** (1 connections) — `tests/ipf_image_logic.cpp`
+- **mfp** (1 connections) — `tests/ipf_image_logic.cpp`
+- **psg** (1 connections) — `tests/ipf_image_logic.cpp`
+- **sched** (1 connections) — `tests/ipf_image_logic.cpp`
 
 ## Relationships
 
-- [Community 605](Community_605.md) (2 shared connections)
-- [Community 133](Community_133.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 795](Community_795.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
-- [Community 140](Community_140.md) (1 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 - [Community 593](Community_593.md) (1 shared connections)
 - [Community 802](Community_802.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 78](Community_78.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/PsgAdcTap.hpp`
+- `tests/ipf_image_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (69%)
-- INFERRED: 11 (31%)
+- EXTRACTED: 37 (88%)
+- INFERRED: 5 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

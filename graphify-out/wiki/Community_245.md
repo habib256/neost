@@ -1,27 +1,60 @@
 # Community 245
 
-> 2 nodes
+> 48 nodes
 
 ## Key Concepts
 
-- **Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **writePpm()** (2 connections) — `src/headless/Observe.hpp`
+- **Videl.cpp** (64 connections) — `src/core/Videl.cpp`
+- **LineMode** (14 connections) — `src/core/Videl.hpp`
+- **.renderPixels()** (14 connections) — `src/core/Videl.hpp`
+- **.renderRow()** (12 connections) — `src/core/Videl.hpp`
+- **.currentMode()** (10 connections) — `src/core/Videl.hpp`
+- **.read8()** (10 connections) — `src/core/Videl.hpp`
+- **.borderColor()** (9 connections) — `src/core/Videl.hpp`
+- **.lineFetch()** (8 connections) — `src/core/Videl.hpp`
+- **.lineSpan()** (8 connections) — `src/core/Videl.hpp`
+- **.ramWait16()** (8 connections) — `src/core/Videl.hpp`
+- **.reg16()** (8 connections) — `src/core/Videl.hpp`
+- **Videl::counter()** (8 connections) — `src/core/Videl.cpp`
+- **Videl::paintBorders()** (8 connections) — `src/core/Videl.cpp`
+- **.bppOf()** (7 connections) — `src/core/Videl.hpp`
+- **.lineIsFrame()** (7 connections) — `src/core/Videl.hpp`
+- **fill()** (7 connections) — `src/core/Videl.cpp`
+- **.lineAdvance()** (6 connections) — `src/core/Videl.hpp`
+- **.lineDisplayed()** (6 connections) — `src/core/Videl.hpp`
+- **.locate()** (6 connections) — `src/core/Videl.hpp`
+- **.pictureHorizontalSpan()** (6 connections) — `src/core/Videl.hpp`
+- **.renderAll()** (6 connections) — `src/core/Videl.hpp`
+- **beam_** (6 connections) — `src/core/Videl.hpp`
+- **.beamInDe()** (5 connections) — `src/core/Videl.hpp`
+- **.lineAddress()** (5 connections) — `src/core/Videl.hpp`
+- **.lineBordersAsFrame()** (5 connections) — `src/core/Videl.hpp`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 352](Community_352.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
+- [Community 82](Community_82.md) (44 shared connections)
+- [Community 284](Community_284.md) (19 shared connections)
+- [Community 360](Community_360.md) (7 shared connections)
+- [Community 314](Community_314.md) (6 shared connections)
+- [Community 225](Community_225.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 183](Community_183.md) (3 shared connections)
+- [Community 800](Community_800.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 357](Community_357.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/headless/Observe.hpp`
+- `src/core/Videl.cpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (50%)
-- INFERRED: 2 (50%)
+- EXTRACTED: 148 (71%)
+- INFERRED: 59 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

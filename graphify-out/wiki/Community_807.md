@@ -1,36 +1,30 @@
 # Community 807
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **9. 🔁 Validation du port et questions du 68000** (5 connections) — `TODO.md`
-- **Questions du 68000** (5 connections) — `TODO.md`
-- **.coreChecksum()** (3 connections) — `src/core/Cpu68k.hpp`
-- **2026-11-30 — Moira amont : `67e7a468` → `57a7035f`** (2 connections) — `CHANGELOG.md`
-- **Dette de l'adaptateur CPU** (1 connections) — `TODO.md`
+- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **DateTime** (2 connections)
+- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Rtc** (1 connections)
 
 ## Relationships
 
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 640](Community_640.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `TODO.md`
-- `src/core/Cpu68k.hpp`
+- `tests/rtc_long_elapsed_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (42%)
-- INFERRED: 7 (58%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

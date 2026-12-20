@@ -1,63 +1,65 @@
 # Community 42
 
-> 73 nodes
+> 71 nodes
 
 ## Key Concepts
 
-- **run_os_judges.py** (38 connections) — `tools/run_os_judges.py`
-- **check_workstation_install.py** (28 connections) — `tools/check_workstation_install.py`
-- **run_nova_xaaes.py** (22 connections) — `tools/run_nova_xaaes.py`
-- **check_workstation.py** (18 connections) — `tools/check_workstation.py`
-- **check()** (15 connections) — `tools/check_workstation_install.py`
-- **case_mint_netusbee()** (14 connections) — `tools/run_os_judges.py`
-- **mget()** (13 connections) — `tools/run_os_judges.py`
-- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
-- **workstation_wallpaper.py** (12 connections) — `tools/workstation_wallpaper.py`
-- **mint_tree()** (10 connections) — `tools/run_os_judges.py`
-- **probe_program()** (9 connections) — `tools/check_workstation_install.py`
-- **case_mint()** (9 connections) — `tools/run_os_judges.py`
-- **verify()** (8 connections) — `tools/check_workstation.py`
-- **make_image()** (8 connections) — `tools/run_os_judges.py`
-- **headless()** (7 connections) — `tools/run_os_judges.py`
-- **guards()** (7 connections) — `tools/check_workstation_install.py`
-- **main()** (7 connections) — `tools/run_nova_xaaes.py`
-- **run()** (7 connections) — `tools/run_nova_xaaes.py`
-- **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
-- **landscape()** (7 connections) — `tools/workstation_wallpaper.py`
-- **prepare_disk()** (6 connections) — `tools/run_nova_xaaes.py`
-- **main()** (6 connections) — `tools/run_os_judges.py`
-- **media()** (6 connections) — `tools/run_os_judges.py`
-- **prg()** (6 connections) — `tools/run_os_judges.py`
-- **TcpPeer** (5 connections) — `tools/run_os_judges.py`
-- *... and 48 more nodes in this community*
+- **compare_screenshot.py** (31 connections) — `tools/compare_screenshot.py`
+- **run_cyprian_blitter.py** (27 connections) — `tools/run_cyprian_blitter.py`
+- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
+- **stage_web_data.py** (17 connections) — `tools/stage_web_data.py`
+- **zlib** (14 connections)
+- **main()** (11 connections) — `tools/run_cyprian_blitter.py`
+- **stage()** (11 connections) — `tools/stage_web_data.py`
+- **compare()** (10 connections) — `tools/compare_screenshot.py`
+- **parse_p6()** (9 connections) — `tools/check_ppm_nonuniform.py`
+- **_load_image()** (9 connections) — `tools/compare_screenshot.py`
+- **photo_report()** (9 connections) — `tools/run_cyprian_blitter.py`
+- **load_member()** (7 connections) — `tools/run_cyprian_blitter.py`
+- **check_ppm_nonuniform.py** (7 connections) — `tools/check_ppm_nonuniform.py`
+- **write_png()** (6 connections) — `tools/run_cyprian_blitter.py`
+- **main()** (6 connections) — `tools/run_gstmcu_bench.py`
+- **write_ref()** (6 connections) — `tools/run_gstmcu_bench.py`
+- **finalize()** (6 connections) — `tools/stage_web_data.py`
+- **make_rtl_screen.py** (6 connections) — `tools/make_rtl_screen.py`
+- **_align_buffer()** (5 connections) — `tools/compare_screenshot.py`
+- **main()** (5 connections) — `tools/compare_screenshot.py`
+- **_read_png()** (5 connections) — `tools/compare_screenshot.py`
+- **screen_words()** (5 connections) — `tools/make_rtl_screen.py`
+- **capture()** (5 connections) — `tools/run_cyprian_blitter.py`
+- **fetch()** (5 connections) — `tools/run_cyprian_blitter.py`
+- **sha256()** (5 connections) — `tools/run_cyprian_blitter.py`
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [Community 733](Community_733.md) (24 shared connections)
-- [Community 195](Community_195.md) (19 shared connections)
-- [Community 207](Community_207.md) (13 shared connections)
-- [Community 3](Community_3.md) (10 shared connections)
-- [Community 157](Community_157.md) (9 shared connections)
-- [Community 9](Community_9.md) (7 shared connections)
-- [Community 557](Community_557.md) (7 shared connections)
-- [Community 38](Community_38.md) (6 shared connections)
-- [Community 565](Community_565.md) (5 shared connections)
-- [Community 232](Community_232.md) (3 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
+- [Community 696](Community_696.md) (44 shared connections)
+- [Community 3](Community_3.md) (22 shared connections)
+- [Community 780](Community_780.md) (6 shared connections)
+- [Community 157](Community_157.md) (5 shared connections)
+- [Community 327](Community_327.md) (5 shared connections)
+- [Community 557](Community_557.md) (3 shared connections)
+- [Community 624](Community_624.md) (3 shared connections)
+- [Community 36](Community_36.md) (3 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 424](Community_424.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_workstation.py`
-- `tools/check_workstation_install.py`
-- `tools/run_nova_xaaes.py`
-- `tools/run_os_judges.py`
-- `tools/workstation_wallpaper.py`
+- `tools/check_compare_titles.py`
+- `tools/check_ppm_nonuniform.py`
+- `tools/compare_screenshot.py`
+- `tools/make_rtl_screen.py`
+- `tools/run_cyprian_blitter.py`
+- `tools/run_gstmcu_bench.py`
+- `tools/stage_web_data.py`
 
 ## Audit Trail
 
-- EXTRACTED: 257 (98%)
-- INFERRED: 5 (2%)
+- EXTRACTED: 221 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

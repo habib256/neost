@@ -1,32 +1,32 @@
 # Community 723
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **case_audio_output_filter()** (8 connections) — `tools/run_libretro.py`
-- **case_audio_sample_callback()** (5 connections) — `tools/run_libretro.py`
-- **batch()** (2 connections) — `tools/run_libretro.py`
-- **batch()** (1 connections) — `tools/run_libretro.py`
-- **capture()** (1 connections) — `tools/run_libretro.py`
-- **swing()** (1 connections) — `tools/run_libretro.py`
-- **sample()** (1 connections) — `tools/run_libretro.py`
-- **Le rappel échantillon rend les mêmes paires PCM que le rappel par blocs.** (1 connections) — `tools/run_libretro.py`
-- **Les filtres agissent sur le PCM et conservent leur phase à la reprise.** (1 connections) — `tools/run_libretro.py`
+- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
+- **.operator==()** (1 connections) — `src/io/GemdosContent.hpp`
+- **ctime** (1 connections) — `src/io/GemdosContent.hpp`
+- **dev** (1 connections) — `src/io/GemdosContent.hpp`
+- **ino** (1 connections) — `src/io/GemdosContent.hpp`
+- **mtime** (1 connections) — `src/io/GemdosContent.hpp`
+- **ok** (1 connections) — `src/io/GemdosContent.hpp`
+- **size** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (4 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
+- [Community 410](Community_410.md) (1 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (77%)
-- INFERRED: 3 (23%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

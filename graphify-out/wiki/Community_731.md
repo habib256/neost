@@ -1,39 +1,28 @@
 # Community 731
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **TosInstall.cpp** (19 connections) — `src/gui/TosInstall.cpp`
-- **drawTosInstall()** (6 connections) — `src/gui/TosInstall.cpp`
-- **installDroppedTos()** (5 connections) — `src/gui/TosInstall.cpp`
-- **userRomsDir()** (5 connections) — `src/gui/TosInstall.cpp`
-- **userRomsDirPath()** (5 connections) — `src/gui/TosInstall.cpp`
-- **string** (4 connections)
-- **App** (4 connections)
-- **modelLabel()** (3 connections) — `src/gui/TosInstall.cpp`
-- **ConfigUi** (1 connections)
+- **JoystickMode** (6 connections) — `src/io/Ikbd.hpp`
+- **JOY_AUTO** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_FIRE** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_KEYCODE** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_MONITOR** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_OFF** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (7 shared connections)
-- [Community 604](Community_604.md) (3 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 531](Community_531.md) (2 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
-- [Community 663](Community_663.md) (1 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/TosInstall.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (89%)
-- INFERRED: 4 (11%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

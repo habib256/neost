@@ -1,52 +1,76 @@
 # Community 49
 
-> 18 nodes
+> 153 nodes
 
 ## Key Concepts
 
-- **FirmwareCatalog.cpp** (19 connections) — `src/core/FirmwareCatalog.cpp`
+- **MachineType** (94 connections) — `src/core/MachineType.hpp`
+- **drawConfigWindow()** (53 connections) — `src/gui/ConfigWindow.cpp`
+- **TosInfo** (21 connections) — `src/core/TosChoice.hpp`
+- **RomImage** (19 connections) — `src/core/FirmwareCatalog.hpp`
+- **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
+- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
+- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
+- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
+- **tosRunsMachine()** (13 connections) — `src/core/TosChoice.cpp`
+- **drawRomsWindow()** (13 connections) — `src/gui/RomsWindow.cpp`
+- **Pending** (12 connections) — `src/gui/TosInstall.cpp`
 - **testLevels()** (11 connections) — `tests/levels_logic.cpp`
+- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
+- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
+- **machineSummary()** (10 connections) — `src/gui/MachineSummary.hpp`
+- **TosChoice.cpp** (10 connections) — `src/core/TosChoice.cpp`
+- **size_t** (10 connections)
 - **inspectRom()** (9 connections) — `src/core/FirmwareCatalog.cpp`
-- **planRomInstall()** (8 connections) — `src/core/FirmwareCatalog.cpp`
-- **machinesForTos()** (7 connections) — `src/core/FirmwareCatalog.cpp`
-- **expectedTosSize()** (6 connections) — `src/core/FirmwareCatalog.cpp`
-- **romLabel()** (6 connections) — `src/core/FirmwareCatalog.cpp`
-- **romMachines()** (6 connections) — `src/core/FirmwareCatalog.cpp`
-- **scanRoms()** (6 connections) — `src/core/FirmwareCatalog.cpp`
-- **string** (6 connections)
-- **write()** (4 connections) — `tests/levels_logic.cpp`
-- **lower()** (3 connections) — `src/core/FirmwareCatalog.cpp`
-- **check()** (3 connections) — `tests/levels_logic.cpp`
-- **vector** (3 connections)
-- **tosCountryName()** (2 connections) — `src/core/FirmwareCatalog.cpp`
-- **string** (2 connections)
-- **size_t** (1 connections)
-- **vector** (1 connections)
+- **machineHasScc()** (9 connections) — `src/core/MachineType.hpp`
+- **tosUnsupportedMachine()** (9 connections) — `src/core/MachineType.hpp`
+- **readTosInfo()** (9 connections) — `src/core/TosChoice.cpp`
+- **scanRoms()** (9 connections) — `src/gui/ConfigWindow.cpp`
+- **tosPaths()** (9 connections) — `src/gui/ConfigWindow.cpp`
+- **string** (9 connections)
+- **Types de machine & mémoire** (9 connections) — `docs/IMPLEMENTED.md`
+- *... and 128 more nodes in this community*
 
 ## Relationships
 
-- [Community 620](Community_620.md) (7 shared connections)
-- [Community 800](Community_800.md) (7 shared connections)
-- [Community 197](Community_197.md) (5 shared connections)
-- [Community 810](Community_810.md) (2 shared connections)
-- [Community 604](Community_604.md) (2 shared connections)
-- [Community 663](Community_663.md) (1 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
-- [Community 531](Community_531.md) (1 shared connections)
-- [Community 588](Community_588.md) (1 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 757](Community_757.md) (50 shared connections)
+- [Community 541](Community_541.md) (48 shared connections)
+- [Community 14](Community_14.md) (28 shared connections)
+- [Community 10](Community_10.md) (27 shared connections)
+- [Community 899](Community_899.md) (15 shared connections)
+- [Community 678](Community_678.md) (9 shared connections)
+- [Community 764](Community_764.md) (8 shared connections)
+- [Community 85](Community_85.md) (8 shared connections)
+- [Community 76](Community_76.md) (7 shared connections)
+- [Community 4](Community_4.md) (6 shared connections)
+- [Community 875](Community_875.md) (6 shared connections)
+- [Community 290](Community_290.md) (6 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
 - `src/core/FirmwareCatalog.cpp`
+- `src/core/FirmwareCatalog.hpp`
+- `src/core/MachinePresets.cpp`
+- `src/core/MachineType.hpp`
+- `src/core/TosChoice.cpp`
+- `src/core/TosChoice.hpp`
+- `src/gui/ConfigWindow.cpp`
+- `src/gui/MachineSummary.hpp`
+- `src/gui/MediaPages.cpp`
+- `src/gui/RomsWindow.cpp`
+- `src/gui/TosInstall.cpp`
 - `tests/levels_logic.cpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (78%)
-- INFERRED: 15 (22%)
+- EXTRACTED: 388 (68%)
+- INFERRED: 181 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

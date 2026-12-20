@@ -1,47 +1,43 @@
 # Community 752
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **disasm_nav_logic.cpp** (14 connections) — `tests/disasm_nav_logic.cpp`
-- **testRealCode()** (10 connections) — `tests/disasm_nav_logic.cpp`
-- **testDisasmNav()** (5 connections) — `tests/disasm_nav_logic.cpp`
-- **Synth** (4 connections) — `tests/disasm_nav_logic.cpp`
-- **check()** (3 connections) — `tests/disasm_nav_logic.cpp`
-- **testSynthetic()** (3 connections) — `tests/disasm_nav_logic.cpp`
-- **Exec** (2 connections) — `tests/disasm_nav_logic.cpp`
-- **.operator()()** (2 connections) — `tests/disasm_nav_logic.cpp`
-- **initializer_list** (1 connections)
-- **map** (1 connections)
-- **size_t** (1 connections)
-- **Insn** (1 connections)
-- **len** (1 connections) — `tests/disasm_nav_logic.cpp`
-- **starts** (1 connections) — `tests/disasm_nav_logic.cpp`
+- **Branch** (14 connections) — `src/core/M68kOperand.hpp`
+- **M68kOperand.hpp** (14 connections) — `src/core/M68kOperand.hpp`
+- **Regs** (11 connections) — `src/core/M68kOperand.hpp`
+- **indexValue()** (4 connections) — `src/core/M68kOperand.cpp`
+- **ReadLong** (3 connections) — `src/core/M68kOperand.hpp`
+- **optional** (2 connections)
+- **is** (1 connections) — `src/core/M68kOperand.hpp`
+- **taken** (1 connections) — `src/core/M68kOperand.hpp`
+- **target** (1 connections) — `src/core/M68kOperand.hpp`
+- **a** (1 connections) — `src/core/M68kOperand.hpp`
+- **cpu030** (1 connections) — `src/core/M68kOperand.hpp`
+- **d** (1 connections) — `src/core/M68kOperand.hpp`
+- **sr** (1 connections) — `src/core/M68kOperand.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (2 shared connections)
+- [Community 175](Community_175.md) (10 shared connections)
+- [Community 287](Community_287.md) (6 shared connections)
+- [Community 680](Community_680.md) (2 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
-- [Community 795](Community_795.md) (2 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
-- [Community 663](Community_663.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 683](Community_683.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/disasm_nav_logic.cpp`
+- `src/core/M68kOperand.cpp`
+- `src/core/M68kOperand.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (81%)
-- INFERRED: 6 (19%)
+- EXTRACTED: 41 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

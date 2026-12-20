@@ -1,27 +1,31 @@
 # Community 775
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **JoystickMode** (6 connections) — `src/io/Ikbd.hpp`
-- **JOY_AUTO** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_FIRE** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_KEYCODE** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_MONITOR** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_OFF** (1 connections) — `src/io/Ikbd.hpp`
+- **Workstation** (10 connections) — `src/Workstation.hpp`
+- **string** (1 connections)
+- **clipboard** (1 connections) — `src/Workstation.hpp`
+- **ethernet** (1 connections) — `src/Workstation.hpp`
+- **hostfs** (1 connections) — `src/Workstation.hpp`
+- **hostfsWrite** (1 connections) — `src/Workstation.hpp`
+- **natfeats** (1 connections) — `src/Workstation.hpp`
+- **nova** (1 connections) — `src/Workstation.hpp`
+- **vdi** (1 connections) — `src/Workstation.hpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 875](Community_875.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `src/Workstation.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

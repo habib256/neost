@@ -1,38 +1,26 @@
 # Community 653
 
-> 11 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **stx_sector_rewrite_logic.cpp** (17 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **testStxSectorRewrite()** (7 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **main()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **failures** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **statvfs** (2 connections) — `src/core/NfHostFs.cpp`
+- **0.5.1 — Windows, et le vrai paquet Pi 400 (2026-08-10)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 795](Community_795.md) (5 shared connections)
-- [Community 605](Community_605.md) (3 shared connections)
-- [Community 72](Community_72.md) (2 shared connections)
-- [Community 800](Community_800.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
+- [Community 497](Community_497.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_sector_rewrite_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/NfHostFs.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 2 (67%)
+- INFERRED: 1 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

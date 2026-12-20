@@ -1,40 +1,39 @@
 # Community 531
 
-> 14 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Pending** (12 connections) — `src/gui/TosInstall.cpp`
-- **RomInstall** (8 connections) — `src/core/FirmwareCatalog.hpp`
-- **string** (2 connections)
-- **vector** (1 connections)
-- **copy** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **ok** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **target** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **why** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **error** (1 connections) — `src/gui/TosInstall.cpp`
-- **from** (1 connections) — `src/gui/TosInstall.cpp`
-- **machines** (1 connections) — `src/gui/TosInstall.cpp`
-- **open** (1 connections) — `src/gui/TosInstall.cpp`
-- **plan** (1 connections) — `src/gui/TosInstall.cpp`
-- **rom** (1 connections) — `src/gui/TosInstall.cpp`
+- **Options** (19 connections) — `src/core/HeatMapView.hpp`
+- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
+- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
+- **fadeFrames** (1 connections) — `src/core/HeatMapView.hpp`
+- **fill** (1 connections) — `src/core/HeatMapView.hpp`
+- **glow** (1 connections) — `src/core/HeatMapView.hpp`
+- **inspector** (1 connections) — `src/core/HeatMapView.hpp`
+- **minimap** (1 connections) — `src/core/HeatMapView.hpp`
+- **regions** (1 connections) — `src/core/HeatMapView.hpp`
+- **rowCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **show** (1 connections) — `src/core/HeatMapView.hpp`
+- **showCartIo** (1 connections) — `src/core/HeatMapView.hpp`
+- **showRom** (1 connections) — `src/core/HeatMapView.hpp`
+- **showTtRam** (1 connections) — `src/core/HeatMapView.hpp`
+- **stRamBanks** (1 connections) — `src/core/HeatMapView.hpp`
+- **symbols** (1 connections) — `src/core/HeatMapView.hpp`
+- **trail** (1 connections) — `src/core/HeatMapView.hpp`
+- **video** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 731](Community_731.md) (2 shared connections)
-- [Community 620](Community_620.md) (2 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 663](Community_663.md) (1 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/FirmwareCatalog.hpp`
-- `src/gui/TosInstall.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
+- EXTRACTED: 19 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

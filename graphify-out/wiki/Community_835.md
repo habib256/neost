@@ -1,25 +1,28 @@
 # Community 835
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Base** (5 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **E** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **TEN** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **TWO** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **Stop** (7 connections) — `src/core/BreakList.hpp`
+- **index** (1 connections) — `src/core/BreakList.hpp`
+- **known** (1 connections) — `src/core/BreakList.hpp`
+- **reason** (1 connections) — `src/core/BreakList.hpp`
+- **resume** (1 connections) — `src/core/BreakList.hpp`
 
 ## Relationships
 
-- [Community 202](Community_202.md) (2 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- `src/core/BreakList.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

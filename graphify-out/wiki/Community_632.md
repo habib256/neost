@@ -1,33 +1,35 @@
 # Community 632
 
-> 11 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Options** (13 connections) — `src/gui/PaintFiles.cpp`
-- **crop** (1 connections) — `src/gui/PaintFiles.cpp`
-- **dither** (1 connections) — `src/gui/PaintFiles.cpp`
-- **optimize** (1 connections) — `src/gui/PaintFiles.cpp`
-- **planes** (1 connections) — `src/gui/PaintFiles.cpp`
-- **spc** (1 connections) — `src/gui/PaintFiles.cpp`
-- **spectrum** (1 connections) — `src/gui/PaintFiles.cpp`
-- **ste** (1 connections) — `src/gui/PaintFiles.cpp`
-- **x** (1 connections) — `src/gui/PaintFiles.cpp`
-- **y** (1 connections) — `src/gui/PaintFiles.cpp`
-- **zoom** (1 connections) — `src/gui/PaintFiles.cpp`
+- **Key** (15 connections) — `src/gui/DebuggerKeys.hpp`
+- **A** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Down** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **F5** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **F7** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **F8** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **G** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Left** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **PageDown** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **PageUp** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Right** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Space** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Tab** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Up** (1 connections) — `src/gui/DebuggerKeys.hpp`
 
 ## Relationships
 
-- [Community 289](Community_289.md) (2 shared connections)
-- [Community 693](Community_693.md) (1 shared connections)
+- [Community 454](Community_454.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/PaintFiles.cpp`
+- `src/gui/DebuggerKeys.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,37 +1,45 @@
 # Community 636
 
-> 11 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **WatchSpec.hpp** (13 connections) — `src/core/WatchSpec.hpp`
-- **Spec** (6 connections) — `src/core/WatchSpec.hpp`
-- **parse()** (4 connections) — `src/core/WatchSpec.hpp`
-- **parseHex()** (4 connections) — `src/core/WatchSpec.hpp`
-- **parseAddressOrSymbol()** (3 connections) — `src/core/WatchSpec.hpp`
-- **string_view** (3 connections)
-- **kindText()** (1 connections) — `src/core/WatchSpec.hpp`
-- **hi** (1 connections) — `src/core/WatchSpec.hpp`
-- **kind** (1 connections) — `src/core/WatchSpec.hpp`
-- **lo** (1 connections) — `src/core/WatchSpec.hpp`
-- **range** (1 connections) — `src/core/WatchSpec.hpp`
+- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
+- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
+- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
+- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
+- **.bootRom()** (6 connections) — `src/io/Ikbd.hpp`
+- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
+- **.ocfTick()** (5 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoInput()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::removeMcu()** (5 connections) — `src/io/IkbdMcu.cpp`
+- **.keycodeTenths()** (4 connections) — `src/io/Ikbd.hpp`
+- **.addOcfDelay()** (3 connections) — `src/io/Ikbd.hpp`
+- **.mcuClock()** (3 connections) — `src/io/Ikbd.hpp`
+- **.clockBcd()** (3 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 795](Community_795.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
-- [Community 315](Community_315.md) (1 shared connections)
+- [Community 117](Community_117.md) (14 shared connections)
+- [Community 7](Community_7.md) (14 shared connections)
+- [Community 707](Community_707.md) (7 shared connections)
+- [Community 764](Community_764.md) (2 shared connections)
+- [Community 560](Community_560.md) (2 shared connections)
+- [Community 551](Community_551.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 760](Community_760.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/WatchSpec.hpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/IkbdMcu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 37 (63%)
+- INFERRED: 22 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

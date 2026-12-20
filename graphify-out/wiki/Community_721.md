@@ -1,31 +1,34 @@
 # Community 721
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **FloatFlags** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **ALL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **DIV_BY_ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **INEXACT** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **OVFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **SIG_NAN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **UNFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **HostDir** (13 connections) — `src/core/NfHostFs.win.hpp`
+- **hostReadDir()** (5 connections) — `src/core/NfHostFs.win.hpp`
+- **Entry** (3 connections) — `src/core/NfHostFs.win.hpp`
+- **hostRewindDir()** (3 connections) — `src/core/NfHostFs.win.hpp`
+- **array** (1 connections)
+- **buffer** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **cursor** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **d_name** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **fetch** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **handle** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **restart** (1 connections) — `src/core/NfHostFs.win.hpp`
 
 ## Relationships
 
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 411](Community_411.md) (1 shared connections)
+- [Community 62](Community_62.md) (7 shared connections)
+- [Community 497](Community_497.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnv.h`
+- `src/core/NfHostFs.win.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 18 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

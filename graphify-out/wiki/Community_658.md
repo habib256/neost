@@ -1,27 +1,40 @@
 # Community 658
 
-> 4 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **BeamInspector.hpp** (3 connections) — `src/gui/BeamInspector.hpp`
-- **BeamInspector.hpp** (3 connections) — `src/gui/BeamInspector.hpp`
-- **App** (2 connections) — `src/gui/BeamInspector.hpp`
-- **Machine** (2 connections) — `src/gui/BeamInspector.hpp`
+- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.BrgControlRig()** (6 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **vector** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
+- [Community 167](Community_167.md) (5 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/BeamInspector.hpp`
+- `tests/scc_echo_brg_control_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (72%)
+- INFERRED: 8 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

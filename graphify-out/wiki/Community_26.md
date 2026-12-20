@@ -1,59 +1,55 @@
 # Community 26
 
-> 152 nodes
+> 80 nodes
 
 ## Key Concepts
 
 - **MoiraDataflow_cpp.h** (73 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira — copie vendorisée (fork NeoST)** (42 connections) — `extern/moira/NEOST_VENDOR.md`
 - **dsack()** (16 connections) — `src/core/Cpu68k.cpp`
 - **.addrMask()** (14 connections) — `extern/moira/Moira/Moira.h`
 - **.getFC()** (14 connections) — `extern/moira/Moira/Moira.h`
-- **willInterrupt()** (13 connections) — `src/core/Cpu68k.cpp`
-- **DataCycle** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **NeostMoira** (12 connections) — `src/core/Cpu68k.cpp`
 - **Moira::readInstr()** (12 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::readBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::writeBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **didReachWatchpoint()** (11 connections) — `src/core/Cpu68k.cpp`
-- **illegalOpcodeHook()** (10 connections) — `extern/moira/Moira/MoiraInterface.h`
-- **Patches de NeoST à vérifier à chaque import** (10 connections) — `docs/CPU_SWAP_GATE.md`
-- **Convergence Moira ↔ WinUAE — chantier « full timing-engine » (beam-sync)** (10 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
 - **willAccessBus()** (9 connections) — `extern/moira/Moira/MoiraInterface.h`
 - **portSize()** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Méthodes surchargées** (9 connections) — `docs/CPU_SWAP_GATE.md`
 - **.instrStreamRead()** (8 connections) — `extern/moira/Moira/Moira.h`
 - **.watchAccessRead()** (8 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::makeFrame()** (8 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **5.c Ce que NeoST a dû patcher pour le 68030 et ce qui serait à refaire** (8 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **Import pour la 0.7.0** (8 connections) — `extern/moira/NEOST_VENDOR.md`
 - **.setFC()** (7 connections) — `extern/moira/Moira/Moira.h`
-- **cback()** (7 connections) — `src/core/Cpu68k.cpp`
-- *... and 127 more nodes in this community*
+- **Moira::completeBusError()** (7 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Moira::write()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **didAccessBus()** (6 connections) — `extern/moira/Moira/MoiraInterface.h`
+- **Mode** (6 connections)
+- **i8** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Watchpoints sur adresses normalisées, flux d'instructions strict (2026-11-30, chasse)** (6 connections) — `extern/moira/NEOST_VENDOR.md`
+- **.translate()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::read()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Moira::readAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Moira::writeAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Moira::writeLongSplit()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (56 shared connections)
-- [Community 19](Community_19.md) (17 shared connections)
-- [Community 16](Community_16.md) (16 shared connections)
-- [Community 112](Community_112.md) (14 shared connections)
-- [Community 27](Community_27.md) (13 shared connections)
-- [Community 391](Community_391.md) (12 shared connections)
-- [Community 8](Community_8.md) (11 shared connections)
-- [Community 28](Community_28.md) (10 shared connections)
-- [Community 97](Community_97.md) (10 shared connections)
-- [Community 140](Community_140.md) (7 shared connections)
-- [Community 134](Community_134.md) (5 shared connections)
-- [Community 605](Community_605.md) (4 shared connections)
+- [Community 2](Community_2.md) (54 shared connections)
+- [Community 112](Community_112.md) (17 shared connections)
+- [Community 19](Community_19.md) (12 shared connections)
+- [Community 16](Community_16.md) (8 shared connections)
+- [Community 8](Community_8.md) (7 shared connections)
+- [Community 690](Community_690.md) (7 shared connections)
+- [Community 28](Community_28.md) (7 shared connections)
+- [Community 391](Community_391.md) (5 shared connections)
+- [Community 97](Community_97.md) (4 shared connections)
+- [Community 134](Community_134.md) (3 shared connections)
+- [Community 411](Community_411.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/CPU_SWAP_GATE.md`
 - `docs/FALCON_BRINGUP.md`
-- `docs/IMPLEMENTED.md`
-- `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraALU_cpp.h`
 - `extern/moira/Moira/MoiraDataflow_cpp.h`
@@ -61,12 +57,11 @@
 - `extern/moira/Moira/MoiraTypes.h`
 - `extern/moira/NEOST_VENDOR.md`
 - `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 262 (58%)
-- INFERRED: 187 (42%)
+- EXTRACTED: 162 (59%)
+- INFERRED: 112 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

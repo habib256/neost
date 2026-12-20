@@ -1,52 +1,63 @@
 # Community 24
 
-> 27 nodes
+> 104 nodes
 
 ## Key Concepts
 
-- **BareMoira** (28 connections) — `tools/moira_bare_bench.cpp`
-- **.read16()** (9 connections) — `tools/moira_bare_bench.cpp`
-- **.write16()** (8 connections) — `tools/moira_bare_bench.cpp`
-- **.emit()** (8 connections) — `tools/moira_bare_bench.cpp`
-- **.read8()** (7 connections) — `tools/moira_bare_bench.cpp`
-- **.write8()** (7 connections) — `tools/moira_bare_bench.cpp`
-- **.berrWindow()** (6 connections) — `tools/moira_bare_bench.cpp`
-- **.busError()** (6 connections) — `tools/moira_bare_bench.cpp`
-- **.fc()** (5 connections) — `tools/moira_bare_bench.cpp`
-- **IrqEv** (4 connections) — `tools/moira_bare_bench.cpp`
-- **.readIrqVector()** (4 connections) — `tools/moira_bare_bench.cpp`
-- **.read16OnReset()** (4 connections) — `tools/moira_bare_bench.cpp`
-- **.read32()** (3 connections) — `tools/moira_bare_bench.cpp`
-- **.write32()** (3 connections) — `tools/moira_bare_bench.cpp`
-- **.BareMoira()** (1 connections) — `tools/moira_bare_bench.cpp`
-- **vector** (1 connections)
-- **done** (1 connections) — `tools/moira_bare_bench.cpp`
-- **level** (1 connections) — `tools/moira_bare_bench.cpp`
-- **t** (1 connections) — `tools/moira_bare_bench.cpp`
-- **irqIdx** (1 connections) — `tools/moira_bare_bench.cpp`
-- **irqs** (1 connections) — `tools/moira_bare_bench.cpp`
-- **nEmit** (1 connections) — `tools/moira_bare_bench.cpp`
-- **out** (1 connections) — `tools/moira_bare_bench.cpp`
-- **ram** (1 connections) — `tools/moira_bare_bench.cpp`
-- **tOrigin** (1 connections) — `tools/moira_bare_bench.cpp`
-- *... and 2 more nodes in this community*
+- **Scc** (117 connections) — `src/io/Scc.hpp`
+- **Scc.cpp** (69 connections) — `src/io/Scc.cpp`
+- **.writeControl()** (33 connections) — `src/io/Scc.hpp`
+- **.onSerialEvent()** (27 connections) — `src/io/Scc.hpp`
+- **.updateSerial()** (22 connections) — `src/io/Scc.hpp`
+- **.updateRR0()** (18 connections) — `src/io/Scc.hpp`
+- **.queueSdlcFrame()** (17 connections) — `src/io/Scc.hpp`
+- **.receiveByte()** (17 connections) — `src/io/Scc.hpp`
+- **.onBrgEvent()** (16 connections) — `src/io/Scc.hpp`
+- **.setLoopback()** (15 connections) — `src/io/Scc.hpp`
+- **.processTX()** (14 connections) — `src/io/Scc.hpp`
+- **.sdlcMode()** (12 connections) — `src/io/Scc.hpp`
+- **.updateBrg()** (12 connections) — `src/io/Scc.hpp`
+- **.updateIRQ()** (12 connections) — `src/io/Scc.hpp`
+- **.writeDataReg()** (12 connections) — `src/io/Scc.hpp`
+- **.deliverByte()** (11 connections) — `src/io/Scc.hpp`
+- **.serialPeriod()** (11 connections) — `src/io/Scc.hpp`
+- **.receiveAllowed()** (10 connections) — `src/io/Scc.hpp`
+- **.updateRR3()** (10 connections) — `src/io/Scc.hpp`
+- **Scc::advanceSdlcRx()** (10 connections) — `src/io/Scc.cpp`
+- **.finishSdlcFrame()** (9 connections) — `src/io/Scc.hpp`
+- **.readControl()** (9 connections) — `src/io/Scc.hpp`
+- **.refreshRx()** (9 connections) — `src/io/Scc.hpp`
+- **.resetChannel()** (9 connections) — `src/io/Scc.hpp`
+- **.setDcdInput()** (8 connections) — `src/io/Scc.hpp`
+- *... and 79 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (14 shared connections)
-- [Community 28](Community_28.md) (5 shared connections)
-- [Community 112](Community_112.md) (2 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 167](Community_167.md) (35 shared connections)
+- [Community 707](Community_707.md) (21 shared connections)
+- [Community 764](Community_764.md) (7 shared connections)
+- [Community 56](Community_56.md) (6 shared connections)
+- [Community 510](Community_510.md) (5 shared connections)
+- [Community 226](Community_226.md) (4 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 183](Community_183.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/moira_bare_bench.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/MAME_DIVERGENCES.md`
+- `src/io/Scc.cpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 69 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 227 (50%)
+- INFERRED: 225 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,40 +4,32 @@
 
 ## Key Concepts
 
-- **produceAudioFrame()** (9 connections) — `src/web/main_web.cpp`
-- **mainLoopBody()** (7 connections) — `src/web/main_web.cpp`
-- **neost_web_parked_frame()** (7 connections) — `src/web/main_web.cpp`
-- **runDueFrames()** (7 connections) — `src/web/main_web.cpp`
-- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
-- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
-- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
-- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
-- **wsAfterFrame()** (4 connections) — `src/web/main_web.cpp`
-- **wsBeforeFrame()** (3 connections) — `src/web/main_web.cpp`
-- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
-- **function** (2 connections)
+- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
+- **main()** (7 connections) — `tools/drive_memdiff.py`
+- **Server** (6 connections) — `tools/drive_memdiff.py`
+- **runs()** (3 connections) — `tools/drive_memdiff.py`
+- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
+- **.dump()** (3 connections) — `tools/drive_memdiff.py`
+- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
+- **read_word()** (2 connections) — `tools/drive_memdiff.py`
+- **.close()** (2 connections) — `tools/drive_memdiff.py`
+- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
+- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
+- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (17 shared connections)
-- [Community 668](Community_668.md) (2 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 259](Community_259.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 701](Community_701.md) (1 shared connections)
+- [Community 696](Community_696.md) (4 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `tools/drive_memdiff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (84%)
-- INFERRED: 7 (16%)
+- EXTRACTED: 23 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

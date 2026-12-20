@@ -1,36 +1,40 @@
 # Community 638
 
-> 12 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/ikbd_autosend_logic.cpp`
-- **.due()** (3 connections) — `tests/ikbd_autosend_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
-- **.warm()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
+- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.BrgEchoRig()** (6 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **vector** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **Scc** (1 connections)
 - **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_autosend_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_autosend_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_autosend_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_autosend_logic.cpp`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 167](Community_167.md) (5 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_autosend_logic.cpp`
+- `tests/scc_echo_brg_config_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (81%)
-- INFERRED: 3 (19%)
+- EXTRACTED: 21 (72%)
+- INFERRED: 8 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

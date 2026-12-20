@@ -1,6 +1,6 @@
 # App
 
-> God node · 447 connections · `src/gui/App.hpp`
+> God node · 445 connections · `src/gui/App.hpp`
 
 **Community:** [Community 1](Community_1.md)
 
@@ -62,12 +62,11 @@
 - .chooseExistingWorkstation() `EXTRACTED`
 - App::midiInApply() `EXTRACTED`
 - .memViewOpen() `EXTRACTED`
-- *…and 63 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 62 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - Config `EXTRACTED`
 - appInit() `INFERRED`
-- consumeMediaRequests() `INFERRED`
 - drawConfigWindow() `INFERRED`
 - CrtEffectStack `EXTRACTED`
 - Rewind `EXTRACTED`
@@ -85,7 +84,8 @@
 - FramingLatch `EXTRACTED`
 - autoDongleSync() `EXTRACTED`
 - Store `EXTRACTED`
-- *…and 58 more `references` connection(s) not listed (lowest-degree first to go)*
+- Snapshot `EXTRACTED`
+- *…and 57 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

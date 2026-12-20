@@ -1,29 +1,31 @@
 # Community 735
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
-- **Command** (1 connections) — `src/io/Ncr5380.hpp`
-- **DataIn** (1 connections) — `src/io/Ncr5380.hpp`
-- **DataOut** (1 connections) — `src/io/Ncr5380.hpp`
-- **Free** (1 connections) — `src/io/Ncr5380.hpp`
-- **MessageIn** (1 connections) — `src/io/Ncr5380.hpp`
-- **MessageOut** (1 connections) — `src/io/Ncr5380.hpp`
-- **Status** (1 connections) — `src/io/Ncr5380.hpp`
+- **wsNotify()** (8 connections) — `src/web/main_web.cpp`
+- **neost_ws_set_fast()** (4 connections) — `src/web/main_web.cpp`
+- **neost_ws_shutdown()** (4 connections) — `src/web/main_web.cpp`
+- **wsSetFast()** (4 connections) — `src/web/main_web.cpp`
+- **wsXaaesUp()** (4 connections) — `src/web/main_web.cpp`
+- **neost_ws_shutdown_answer()** (3 connections) — `src/web/main_web.cpp`
+- **wsGuestUp()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 68](Community_68.md) (10 shared connections)
+- [Community 711](Community_711.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 21 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

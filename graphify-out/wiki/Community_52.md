@@ -1,18 +1,15 @@
 # Community 52
 
-> 52 nodes
+> 39 nodes
 
 ## Key Concepts
 
 - **run()** (40 connections) — `src/headless/Server.cpp`
 - **Debugger** (18 connections) — `src/headless/Server.cpp`
-- **Options** (13 connections) — `src/headless/Server.hpp`
-- **.describe()** (11 connections) — `src/headless/Server.cpp`
 - **string** (11 connections)
 - **Machine** (9 connections)
 - **Slot** (8 connections) — `src/headless/Server.cpp`
 - **frameOrStop()** (7 connections) — `src/headless/Server.cpp`
-- **.watchRangeHit()** (6 connections) — `src/core/Cpu68k.hpp`
 - **applyJoy()** (6 connections) — `src/headless/Server.cpp`
 - **StopInfo** (5 connections) — `src/headless/Server.cpp`
 - **arity()** (5 connections) — `src/headless/Server.cpp`
@@ -29,33 +26,34 @@
 - **splitFirst()** (3 connections) — `src/headless/Server.cpp`
 - **data** (2 connections) — `src/headless/Server.cpp`
 - **.indexOf()** (1 connections) — `src/headless/Server.cpp`
-- *... and 27 more nodes in this community*
+- **size_t** (1 connections)
+- **unique_ptr** (1 connections)
+- **HeatMap** (1 connections)
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (16 shared connections)
-- [Community 98](Community_98.md) (8 shared connections)
-- [Community 27](Community_27.md) (8 shared connections)
-- [Community 186](Community_186.md) (5 shared connections)
-- [Community 698](Community_698.md) (3 shared connections)
-- [Community 182](Community_182.md) (3 shared connections)
-- [Community 576](Community_576.md) (2 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
-- [Community 315](Community_315.md) (1 shared connections)
-- [Community 213](Community_213.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 899](Community_899.md) (15 shared connections)
+- [Community 186](Community_186.md) (8 shared connections)
+- [Community 98](Community_98.md) (7 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 160](Community_160.md) (3 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 764](Community_764.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 707](Community_707.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
 - `src/headless/Server.cpp`
-- `src/headless/Server.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 96 (70%)
-- INFERRED: 41 (30%)
+- EXTRACTED: 82 (71%)
+- INFERRED: 33 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

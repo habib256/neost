@@ -1,11 +1,10 @@
 # Community 213
 
-> 43 nodes
+> 42 nodes
 
 ## Key Concepts
 
 - **Profiler** (20 connections) — `src/core/Profiler.hpp`
-- **.nameFor()** (15 connections) — `src/core/Symbols.hpp`
 - **drawProfilerWindow()** (15 connections) — `src/gui/ProfilerWindow.cpp`
 - **testProfilerPure()** (11 connections) — `tests/debugger_tools_logic.cpp`
 - **Row** (10 connections) — `src/core/Profiler.hpp`
@@ -29,36 +28,32 @@
 - **vector** (3 connections)
 - **App** (3 connections)
 - **unordered_map** (2 connections)
-- *... and 18 more nodes in this community*
+- **Profiler** (2 connections)
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 120](Community_120.md) (8 shared connections)
-- [Community 757](Community_757.md) (7 shared connections)
-- [Community 98](Community_98.md) (6 shared connections)
-- [Community 604](Community_604.md) (3 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 467](Community_467.md) (6 shared connections)
+- [Community 98](Community_98.md) (4 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
-- [Community 608](Community_608.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/Cpu68k.hpp`
 - `src/core/Profiler.cpp`
 - `src/core/Profiler.hpp`
-- `src/core/Symbols.hpp`
 - `src/gui/ProfilerWindow.cpp`
 - `tests/debugger_tools_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (65%)
-- INFERRED: 41 (35%)
+- EXTRACTED: 72 (70%)
+- INFERRED: 31 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

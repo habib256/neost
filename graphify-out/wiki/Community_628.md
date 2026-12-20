@@ -1,63 +1,58 @@
 # Community 628
 
-> 46 nodes
+> 41 nodes
 
 ## Key Concepts
 
 - **run_server_equiv.py** (19 connections) — `tools/run_server_equiv.py`
-- **random** (15 connections)
 - **run_mcp_bridge.py** (14 connections) — `tools/run_mcp_bridge.py`
+- **make_icon.py** (13 connections) — `packaging/make_icon.py`
 - **main()** (11 connections) — `tools/run_mcp_bridge.py`
 - **Bridge** (9 connections) — `tools/run_mcp_bridge.py`
 - **debug_checks()** (9 connections) — `tools/run_server_equiv.py`
-- **Server** (8 connections) — `tools/drive_explore.py`
-- **main()** (8 connections) — `tools/drive_explore.py`
 - **main()** (8 connections) — `tools/run_server_equiv.py`
 - **run_bin()** (7 connections) — `tools/run_server_equiv.py`
-- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
 - **build_prg()** (6 connections) — `tools/make_debug_prg.py`
 - **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
-- **build()** (5 connections) — `tools/make_blitter_programs.py`
+- **main()** (5 connections) — `packaging/make_icon.py`
 - **.request()** (5 connections) — `tools/run_mcp_bridge.py`
 - **run_cli()** (5 connections) — `tools/run_server_equiv.py`
 - **make_debug_prg.py** (5 connections) — `tools/make_debug_prg.py`
-- **.cmd()** (4 connections) — `tools/drive_explore.py`
+- **render_tile()** (4 connections) — `packaging/make_icon.py`
 - **.send_raw()** (4 connections) — `tools/run_mcp_bridge.py`
 - **check()** (4 connections) — `tools/run_server_equiv.py`
 - **fuzz_checks()** (4 connections) — `tools/run_server_equiv.py`
 - **run_server()** (4 connections) — `tools/run_server_equiv.py`
-- **.fields()** (3 connections) — `tools/drive_explore.py`
+- **base64** (4 connections)
+- **fuji_exposure()** (3 connections) — `packaging/make_icon.py`
+- **update_web_icons()** (3 connections) — `packaging/make_icon.py`
 - **.call()** (3 connections) — `tools/run_mcp_bridge.py`
 - **.notify()** (3 connections) — `tools/run_mcp_bridge.py`
-- *... and 21 more nodes in this community*
+- **.read()** (3 connections) — `tools/run_mcp_bridge.py`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (7 shared connections)
-- [Community 733](Community_733.md) (5 shared connections)
-- [Community 38](Community_38.md) (4 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 73](Community_73.md) (3 shared connections)
-- [Community 207](Community_207.md) (3 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 800](Community_800.md) (2 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
+- [Community 696](Community_696.md) (12 shared connections)
+- [Community 3](Community_3.md) (5 shared connections)
+- [Community 780](Community_780.md) (3 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 200](Community_200.md) (2 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/drive_explore.py`
-- `tools/make_blitter_programs.py`
+- `packaging/make_icon.py`
 - `tools/make_debug_prg.py`
 - `tools/run_mcp_bridge.py`
 - `tools/run_server_equiv.py`
 
 ## Audit Trail
 
-- EXTRACTED: 117 (95%)
-- INFERRED: 6 (5%)
+- EXTRACTED: 100 (94%)
+- INFERRED: 6 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

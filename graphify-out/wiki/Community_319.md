@@ -1,38 +1,57 @@
 # Community 319
 
-> 13 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **setMouseCaptured()** (7 connections) — `src/web/main_web.cpp`
-- **wsUserInput()** (7 connections) — `src/web/main_web.cpp`
-- **neost_touch_tap()** (6 connections) — `src/web/main_web.cpp`
-- **neost_touch_buttons()** (5 connections) — `src/web/main_web.cpp`
-- **onKey()** (5 connections) — `src/web/main_web.cpp`
-- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
-- **touchRight()** (5 connections) — `src/web/main_web.cpp`
-- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
-- **onMouseButton()** (4 connections) — `src/web/main_web.cpp`
-- **onPointerLockChange()** (4 connections) — `src/web/main_web.cpp`
-- **GLFWwindow** (3 connections)
-- **EM_BOOL** (1 connections)
-- **EmscriptenPointerlockChangeEvent** (1 connections)
+- **VideoRecorder** (36 connections) — `src/gui/VideoRecorder.hpp`
+- **toggleRecording()** (16 connections) — `src/gui/AppLoop.cpp`
+- **Item** (9 connections) — `src/gui/VideoRecorder.hpp`
+- **.ok()** (4 connections) — `src/audio/Audio.hpp`
+- **.failed()** (4 connections) — `src/gui/VideoRecorder.hpp`
+- **.rate()** (3 connections) — `src/audio/Audio.hpp`
+- **.file()** (3 connections) — `src/gui/VideoRecorder.hpp`
+- **.seconds()** (3 connections) — `src/gui/VideoRecorder.hpp`
+- **VideoRecorder::stop()** (3 connections) — `src/gui/VideoRecorder.cpp`
+- **.stop()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **.bytes()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **.repeated()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **.~VideoRecorder()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **string** (2 connections)
+- **.run()** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **atomic** (1 connections)
+- **condition_variable** (1 connections)
+- **deque** (1 connections)
+- **mutex** (1 connections)
+- **thread** (1 connections)
+- **vector** (1 connections)
+- **base_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **den_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **framesDue_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **h_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 68](Community_68.md) (17 shared connections)
-- [Community 719](Community_719.md) (2 shared connections)
-- [Community 241](Community_241.md) (1 shared connections)
-- [Community 259](Community_259.md) (1 shared connections)
+- [Community 541](Community_541.md) (13 shared connections)
+- [Community 325](Community_325.md) (4 shared connections)
+- [Community 160](Community_160.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/audio/Audio.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/VideoRecorder.cpp`
+- `src/gui/VideoRecorder.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 54 (75%)
+- INFERRED: 18 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

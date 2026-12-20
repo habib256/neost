@@ -1,43 +1,39 @@
 # Community 674
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
-- **CompanionContents** (7 connections) — `src/io/StxImage.hpp`
-- **vector** (7 connections)
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **.baseBytes()** (2 connections) — `src/io/StxImage.hpp`
-- **data** (2 connections) — `src/io/StxImage.hpp`
-- **bytes** (1 connections) — `src/io/StxImage.hpp`
-- **present** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
+- **FloppyCatalog.cpp** (13 connections) — `src/io/FloppyCatalog.cpp`
+- **pickAutoStartProgram()** (7 connections) — `src/io/FloppyCatalog.cpp`
+- **readFloppyCatalog()** (6 connections) — `src/io/FloppyCatalog.cpp`
+- **upper()** (6 connections) — `src/io/FloppyCatalog.cpp`
+- **string** (5 connections)
+- **isProgram()** (4 connections) — `src/io/FloppyCatalog.cpp`
+- **isUtility()** (4 connections) — `src/io/FloppyCatalog.cpp`
+- **parseEntry()** (3 connections) — `src/io/FloppyCatalog.cpp`
+- **le16()** (2 connections) — `src/io/FloppyCatalog.cpp`
+- **SectorReader** (2 connections) — `src/io/FloppyCatalog.hpp`
+- **bitset** (1 connections)
 
 ## Relationships
 
-- [Community 67](Community_67.md) (5 shared connections)
-- [Community 152](Community_152.md) (2 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
-- [Community 767](Community_767.md) (1 shared connections)
-- [Community 363](Community_363.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 661](Community_661.md) (1 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
+- [Community 654](Community_654.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 676](Community_676.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 663](Community_663.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/io/FloppyCatalog.cpp`
+- `src/io/FloppyCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (81%)
-- INFERRED: 5 (19%)
+- EXTRACTED: 31 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

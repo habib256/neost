@@ -1,25 +1,26 @@
 # Community 737
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **retro_calendar_time** (4 connections) — `src/libretro/libretro.h`
-- **nsec** (1 connections) — `src/libretro/libretro.h`
-- **sec** (1 connections) — `src/libretro/libretro.h`
-- **utc_offset** (1 connections) — `src/libretro/libretro.h`
+- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
+- **.chaosRead()** (2 connections) — `src/io/Ikbd.hpp`
+- **.transbeauce2Read()** (2 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 117](Community_117.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

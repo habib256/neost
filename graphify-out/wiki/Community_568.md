@@ -1,39 +1,52 @@
 # Community 568
 
-> 12 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **stx_data_crc_write_logic.cpp** (16 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **writeStx()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **Checks** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **testStxDataCrcWrite()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **crc16()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **main()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **initializer_list** (1 connections)
-- **path** (1 connections)
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **failures** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.isMcuRom()** (7 connections) — `src/io/Ikbd.hpp`
+- **Builds spécialisés** (7 connections) — `DEV.md`
+- **pickBootRom()** (6 connections) — `src/web/main_web.cpp`
+- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
+- **neost_pick_boot_rom()** (5 connections) — `src/web/main_web.cpp`
+- **Ce qui se bascule** (5 connections) — `docs/LLE_HLE.md`
+- **neost_screenshot()** (4 connections) — `src/web/main_web.cpp`
+- **0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17)** (4 connections) — `CHANGELOG.md`
+- **LLE ou HLE : à quel niveau NeoST émule chaque partie** (4 connections) — `docs/LLE_HLE.md`
+- **.serializeMcu()** (3 connections) — `src/io/Ikbd.hpp`
+- **neost_midi_ready()** (3 connections) — `src/web/main_web.cpp`
+- **MachinePreset** (3 connections)
+- **string** (2 connections)
+- **Classer une partie** (1 connections) — `docs/LLE_HLE.md`
+- **L'échelle** (1 connections) — `docs/LLE_HLE.md`
 
 ## Relationships
 
-- [Community 795](Community_795.md) (5 shared connections)
-- [Community 800](Community_800.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 68](Community_68.md) (12 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 173](Community_173.md) (2 shared connections)
+- [Community 760](Community_760.md) (1 shared connections)
+- [Community 767](Community_767.md) (1 shared connections)
+- [Community 538](Community_538.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 668](Community_668.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_data_crc_write_logic.cpp`
+- `CHANGELOG.md`
+- `DEV.md`
+- `docs/LLE_HLE.md`
+- `src/io/Ikbd.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 27 (59%)
+- INFERRED: 19 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

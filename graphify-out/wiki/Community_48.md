@@ -1,65 +1,61 @@
 # Community 48
 
-> 95 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **MeasurementCases** (47 connections) — `tools/check_compare_titles.py`
-- **compare_sound.py** (27 connections) — `tools/compare_sound.py`
-- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
-- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
-- **compare()** (14 connections) — `tools/compare_sound.py`
-- **read_smf()** (10 connections) — `tools/midi_compare.py`
-- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
-- **parse()** (10 connections) — `tools/midi_simplify.py`
-- **.smf()** (9 connections) — `tools/check_compare_titles.py`
-- **build()** (9 connections) — `tools/midi_simplify.py`
-- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
-- **compare()** (8 connections) — `tools/midi_compare.py`
-- **read_log()** (7 connections) — `tools/midi_compare.py`
-- **wr_vlq()** (7 connections) — `tools/midi_compare.py`
-- **main()** (7 connections) — `tools/midi_simplify.py`
-- **.assert_sound_option_rejected()** (6 connections) — `tools/check_compare_titles.py`
-- **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
-- **envelope()** (6 connections) — `tools/compare_sound.py`
-- **run_hatari()** (6 connections) — `tools/compare_sound.py`
-- **smf_track_events()** (6 connections) — `tools/midi_compare.py`
-- **error()** (6 connections) — `tools/neost_mcp.py`
-- **Path** (6 connections)
-- **check_sound_capture()** (5 connections) — `tools/check_compare_titles.py`
-- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
-- **.test_simplifier_keeps_trailing_rest()** (5 connections) — `tools/check_compare_titles.py`
-- *... and 70 more nodes in this community*
+- **string** (14 connections)
+- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
+- **.loadTos()** (12 connections) — `src/core/Bus.hpp`
+- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
+- **printerApply()** (8 connections) — `src/gui/PrinterWindow.cpp`
+- **.loadCart()** (7 connections) — `src/core/Machine.hpp`
+- **.loadCart()** (6 connections) — `src/core/Bus.hpp`
+- **.loadDisk()** (6 connections) — `src/core/Machine.hpp`
+- **.loadTos()** (6 connections) — `src/core/Machine.hpp`
+- **.changeIdeCdRom()** (5 connections) — `src/core/Machine.hpp`
+- **.pagePrinter()** (4 connections) — `src/core/Machine.hpp`
+- **.printerModel()** (4 connections) — `src/core/Machine.hpp`
+- **printerPagesDefaultDir()** (4 connections) — `src/gui/PrinterWindow.cpp`
+- **.printerPagesDir()** (3 connections) — `src/core/Machine.hpp`
+- **string** (3 connections)
+- **App** (3 connections)
+- **string** (2 connections)
+- **Machine** (2 connections)
+- **string** (1 connections)
+- **cart** (1 connections) — `src/core/Machine.hpp`
+- **colorMonitor** (1 connections) — `src/core/Machine.hpp`
+- **falconBattery** (1 connections) — `src/core/Machine.hpp`
+- **falconMonitor** (1 connections) — `src/core/Machine.hpp`
+- **fpu** (1 connections) — `src/core/Machine.hpp`
+- **fpu68881** (1 connections) — `src/core/Machine.hpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (19 shared connections)
-- [Community 557](Community_557.md) (13 shared connections)
-- [Community 9](Community_9.md) (7 shared connections)
-- [Community 157](Community_157.md) (3 shared connections)
-- [Community 38](Community_38.md) (3 shared connections)
-- [Community 733](Community_733.md) (3 shared connections)
-- [Community 200](Community_200.md) (2 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 104](Community_104.md) (1 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
+- [Community 10](Community_10.md) (16 shared connections)
+- [Community 541](Community_541.md) (13 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 764](Community_764.md) (3 shared connections)
+- [Community 49](Community_49.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
+- [Community 837](Community_837.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/compare_sound.py`
-- `tools/midi_compare.py`
-- `tools/midi_simplify.py`
-- `tools/neost_mcp.py`
-- `tools/run_nat_sting.py`
-- `tools/title_cmd.py`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/PrinterWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 237 (94%)
-- INFERRED: 15 (6%)
+- EXTRACTED: 56 (64%)
+- INFERRED: 31 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

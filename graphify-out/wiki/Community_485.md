@@ -1,40 +1,47 @@
 # Community 485
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.BrgControlRig()** (6 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **vector** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
+- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
+- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.setAutoStart()** (4 connections) — `src/io/GemdosHd.hpp`
+- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
+- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **time_t** (3 connections)
+- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
+- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 664](Community_664.md) (5 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 605](Community_605.md) (3 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 17](Community_17.md) (7 shared connections)
+- [Community 483](Community_483.md) (5 shared connections)
+- [Community 764](Community_764.md) (2 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 767](Community_767.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_brg_control_logic.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (72%)
-- INFERRED: 8 (28%)
+- EXTRACTED: 21 (60%)
+- INFERRED: 14 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

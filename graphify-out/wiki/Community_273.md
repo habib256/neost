@@ -1,50 +1,54 @@
 # Community 273
 
-> 24 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
-- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
-- **Blitter** (2 connections)
-- **Bus** (2 connections)
-- **Cpu68k** (2 connections)
-- **Scheduler** (2 connections)
-- **Mfp** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **CrtEffectStack.cpp** (20 connections) — `src/gui/CrtEffectStack.cpp`
+- **OpenGLShader.cpp** (17 connections) — `src/gui/OpenGLShader.cpp`
+- **compileShaderProgram()** (6 connections) — `src/gui/OpenGLShader.cpp`
+- **GlslDialect** (4 connections) — `src/gui/OpenGLShader.cpp`
+- **CrtEffectStack::initialize()** (4 connections) — `src/gui/CrtEffectStack.cpp`
+- **framebufferTexture2DCompat()** (4 connections) — `src/gui/CrtEffectStack.cpp`
+- **glslDialects()** (4 connections) — `src/gui/OpenGLShader.cpp`
+- **GLuint** (4 connections)
+- **bindFramebufferCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
+- **deleteFramebuffersCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
+- **genFramebuffersCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
+- **compileOne()** (3 connections) — `src/gui/OpenGLShader.cpp`
+- **OpenGLShader.h** (3 connections) — `src/gui/OpenGLShader.h`
+- **GLenum** (3 connections)
+- **gl** (3 connections)
+- **glext** (3 connections)
+- **checkFramebufferStatusCompat()** (2 connections) — `src/gui/CrtEffectStack.cpp`
+- **loadEntryPoints()** (2 connections) — `src/gui/CrtEffectStack.cpp`
+- **loadEntryPoints()** (2 connections) — `src/gui/OpenGLShader.cpp`
+- **string** (2 connections)
+- **GLsizei** (2 connections)
+- **gl3** (2 connections)
+- **CrtEffectStack::CrtEffectStack()** (1 connections) — `src/gui/CrtEffectStack.cpp`
+- **shaderRunningOnGLES()** (1 connections) — `src/gui/OpenGLShader.cpp`
+- **vector** (1 connections)
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 593](Community_593.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 757](Community_757.md) (11 shared connections)
+- [Community 43](Community_43.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_rmw_logic.cpp`
+- `src/gui/CrtEffectStack.cpp`
+- `src/gui/OpenGLShader.cpp`
+- `src/gui/OpenGLShader.h`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 61 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

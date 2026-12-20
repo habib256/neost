@@ -1,62 +1,66 @@
 # Community 36
 
-> 75 nodes
+> 68 nodes
 
 ## Key Concepts
 
-- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **Écarts voulus — ne pas réaligner** (17 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
-- **.readTrackStx()** (15 connections) — `src/io/Fdc.hpp`
-- **.writeSectorST()** (15 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
-- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
-- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
-- **.readTrackST()** (13 connections) — `src/io/Fdc.hpp`
-- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
-- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
-- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
-- **.fifoPush()** (12 connections) — `src/io/Fdc.hpp`
-- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
-- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
-- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
-- **.tryReformat()** (10 connections) — `src/io/Fdc.hpp`
-- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
-- **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
-- *... and 50 more nodes in this community*
+- **socket** (20 connections)
+- **check_net_helpers.py** (19 connections) — `tools/check_net_helpers.py`
+- **run_tt_serial.py** (17 connections) — `tools/run_tt_serial.py`
+- **threading** (17 connections)
+- **run_tt_lan.py** (15 connections) — `tools/run_tt_lan.py`
+- **net_gateway80.py** (14 connections) — `tools/net_gateway80.py`
+- **modem_check()** (10 connections) — `tools/run_tt_serial.py`
+- **appimage_ls.py** (9 connections) — `tools/appimage_ls.py`
+- **net_localdns.py** (9 connections) — `tools/net_localdns.py`
+- **handle()** (8 connections) — `tools/net_gateway80.py`
+- **main()** (8 connections) — `tools/run_tt_lan.py`
+- **write_boot_rom()** (8 connections) — `tools/run_tt_probes.py`
+- **names_of()** (7 connections) — `tools/appimage_ls.py`
+- **quiet()** (7 connections) — `tools/check_net_helpers.py`
+- **main()** (7 connections) — `tools/run_tt_serial.py`
+- **DnsCases** (6 connections) — `tools/check_net_helpers.py`
+- **metadata()** (6 connections) — `tools/appimage_ls.py`
+- **.names()** (6 connections) — `tools/check_net_helpers.py`
+- **squashfs()** (6 connections) — `tools/check_net_helpers.py`
+- **AppImageCases** (5 connections) — `tools/check_net_helpers.py`
+- **GatewayCases** (5 connections) — `tools/check_net_helpers.py`
+- **query()** (5 connections) — `tools/check_net_helpers.py`
+- **local_peer()** (5 connections) — `tools/net_gateway80.py`
+- **read_head()** (5 connections) — `tools/net_gateway80.py`
+- **serve()** (5 connections) — `tools/net_gateway80.py`
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (82 shared connections)
-- [Community 91](Community_91.md) (69 shared connections)
-- [Community 51](Community_51.md) (4 shared connections)
-- [Community 57](Community_57.md) (4 shared connections)
-- [Community 605](Community_605.md) (2 shared connections)
-- [Community 206](Community_206.md) (2 shared connections)
-- [Community 451](Community_451.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 357](Community_357.md) (1 shared connections)
-- [Community 678](Community_678.md) (1 shared connections)
-- [Community 674](Community_674.md) (1 shared connections)
+- [Community 696](Community_696.md) (17 shared connections)
+- [Community 204](Community_204.md) (12 shared connections)
+- [Community 780](Community_780.md) (11 shared connections)
+- [Community 3](Community_3.md) (11 shared connections)
+- [Community 196](Community_196.md) (5 shared connections)
+- [Community 565](Community_565.md) (4 shared connections)
+- [Community 252](Community_252.md) (4 shared connections)
+- [Community 42](Community_42.md) (3 shared connections)
+- [Community 120](Community_120.md) (2 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 424](Community_424.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `tools/appimage_ls.py`
+- `tools/check_net_helpers.py`
+- `tools/net_gateway80.py`
+- `tools/net_localdns.py`
+- `tools/run_libretro.py`
+- `tools/run_tt_lan.py`
+- `tools/run_tt_probes.py`
+- `tools/run_tt_serial.py`
 
 ## Audit Trail
 
-- EXTRACTED: 268 (71%)
-- INFERRED: 109 (29%)
+- EXTRACTED: 200 (97%)
+- INFERRED: 6 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

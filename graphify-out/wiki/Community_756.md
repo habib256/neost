@@ -1,39 +1,26 @@
 # Community 756
 
-> 12 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **paint_image_logic.cpp** (16 connections) — `tests/paint_image_logic.cpp`
-- **testAtariFiles()** (7 connections) — `tests/paint_image_logic.cpp`
-- **testPaintImage()** (6 connections) — `tests/paint_image_logic.cpp`
-- **testResize()** (6 connections) — `tests/paint_image_logic.cpp`
-- **check()** (5 connections) — `tests/paint_image_logic.cpp`
-- **solid()** (5 connections) — `tests/paint_image_logic.cpp`
-- **testQuantize()** (5 connections) — `tests/paint_image_logic.cpp`
-- **channel()** (4 connections) — `tests/paint_image_logic.cpp`
-- **testImport()** (4 connections) — `tests/paint_image_logic.cpp`
-- **Image** (2 connections)
-- **stb_image_write** (2 connections)
-- **appendBytes()** (1 connections) — `tests/paint_image_logic.cpp`
+- **case_mouse_source_tuning()** (5 connections) — `tools/run_libretro.py`
+- **cursor()** (2 connections) — `tools/run_libretro.py`
+- **move()** (2 connections) — `tools/run_libretro.py`
+- **Mesure le mouvement reçu par GEM sur les deux manettes et la souris hôte.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 191](Community_191.md) (5 shared connections)
-- [Community 604](Community_604.md) (4 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 587](Community_587.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/paint_image_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (84%)
-- INFERRED: 6 (16%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

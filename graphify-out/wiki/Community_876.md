@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **retro_savestate_lifetime** (4 connections) — `src/libretro/libretro.h`
-- **retro_savestate_release_t** (1 connections)
-- **release** (1 connections) — `src/libretro/libretro.h`
-- **version** (1 connections) — `src/libretro/libretro.h`
+- **Checks** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **count** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/fdc_force_interrupt_logic.cpp`
 
 ## Audit Trail
 

@@ -1,6 +1,6 @@
 # Community 228
 
-> 65 nodes
+> 81 nodes
 
 ## Key Concepts
 
@@ -10,52 +10,54 @@
 - **Anchor** (15 connections) — `src/core/StepBack.hpp`
 - **.anchor()** (13 connections) — `src/core/StepBack.hpp`
 - **StepBack.cpp** (13 connections) — `src/core/StepBack.cpp`
+- **.applyHostInput()** (12 connections) — `src/core/Machine.hpp`
+- **testStepBack()** (10 connections) — `tests/debugger_tools_logic.cpp`
 - **Machine** (10 connections)
+- **.archHash()** (8 connections) — `src/core/Machine.hpp`
+- **.detach()** (8 connections) — `src/core/StepBack.hpp`
 - **.feed()** (8 connections) — `src/core/StepBack.hpp`
 - **.loadAnchor()** (8 connections) — `src/core/StepBack.hpp`
 - **.record()** (8 connections) — `src/core/StepBack.hpp`
+- **testStepBackGemdos()** (8 connections) — `tests/debugger_tools_logic.cpp`
 - **Kind** (7 connections) — `src/core/Machine.hpp`
 - **Latch** (6 connections) — `src/core/StepBack.cpp`
+- **.setStePadInput()** (6 connections) — `src/core/Bus.hpp`
+- **.setInputTap()** (6 connections) — `src/core/Machine.hpp`
 - **.anchorBytes()** (6 connections) — `src/core/StepBack.hpp`
 - **where()** (6 connections) — `src/core/StepBack.cpp`
 - **Position** (5 connections) — `src/core/StepBack.cpp`
 - **Input** (5 connections) — `src/core/StepBack.hpp`
-- **programHash()** (4 connections) — `src/core/StepBack.cpp`
-- **size_t** (4 connections)
-- **.apply()** (3 connections) — `src/core/StepBack.cpp`
-- **.inputsSinceLastPause()** (3 connections) — `src/core/StepBack.hpp`
-- **sameHeld()** (3 connections) — `src/core/StepBack.cpp`
-- **.of()** (2 connections) — `src/core/StepBack.cpp`
-- **string** (2 connections)
-- **.operator==()** (1 connections) — `src/core/StepBack.cpp`
-- **function** (1 connections)
-- *... and 40 more nodes in this community*
+- **.setStePads()** (5 connections) — `src/core/Machine.hpp`
+- **.clear()** (5 connections) — `src/core/StepBack.hpp`
+- *... and 56 more nodes in this community*
 
 ## Relationships
 
-- [Community 120](Community_120.md) (10 shared connections)
-- [Community 576](Community_576.md) (6 shared connections)
-- [Community 141](Community_141.md) (4 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 698](Community_698.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
+- [Community 10](Community_10.md) (18 shared connections)
+- [Community 541](Community_541.md) (13 shared connections)
+- [Community 764](Community_764.md) (5 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 467](Community_467.md) (5 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
-- [Community 605](Community_605.md) (2 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
-- [Community 462](Community_462.md) (1 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 707](Community_707.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/Bus.hpp`
 - `src/core/Machine.hpp`
 - `src/core/StepBack.cpp`
 - `src/core/StepBack.hpp`
+- `tests/debugger_tools_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 102 (76%)
-- INFERRED: 33 (24%)
+- EXTRACTED: 129 (66%)
+- INFERRED: 65 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

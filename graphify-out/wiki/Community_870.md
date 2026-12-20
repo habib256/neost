@@ -1,27 +1,26 @@
 # Community 870
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.onVbl()** (3 connections) — `src/core/Machine.hpp`
-- **Fidélité matérielle, suite : Mediach en VBL réels et reset PSG (2026-10-19)** (2 connections) — `CHANGELOG.md`
+- **Checks** (4 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.expect()** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **count** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_write_destination_logic.cpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Machine.hpp`
+- `tests/acsi_write_destination_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (50%)
-- INFERRED: 2 (50%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

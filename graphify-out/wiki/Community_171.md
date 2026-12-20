@@ -1,60 +1,50 @@
 # Community 171
 
-> 30 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **StxImage.cpp** (59 connections) — `src/io/StxImage.cpp`
-- **vector** (13 connections)
-- **.parse()** (12 connections) — `src/io/StxImage.hpp`
-- **.replaceSttTrack()** (10 connections) — `src/io/StxImage.hpp`
-- **.writeSttSector()** (10 connections) — `src/io/StxImage.hpp`
-- **.hasSttSignature()** (8 connections) — `src/io/StxImage.hpp`
-- **SttField** (7 connections) — `src/io/StxImage.cpp`
-- **.writeSttTrack()** (7 connections) — `src/io/StxImage.hpp`
-- **.isStt()** (6 connections) — `src/io/StxImage.hpp`
-- **rd16le()** (6 connections) — `src/io/StxImage.cpp`
-- **sttRecord()** (6 connections) — `src/io/StxImage.cpp`
-- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
-- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
-- **StxImage::parseStt()** (5 connections) — `src/io/StxImage.cpp`
-- **crc16()** (5 connections) — `src/io/StxImage.cpp`
-- **sttDataField()** (5 connections) — `src/io/StxImage.cpp`
-- **sttTrackFromTable()** (5 connections) — `src/io/StxImage.cpp`
-- **data** (5 connections) — `src/io/StxImage.cpp`
-- **StxImage::sides()** (4 connections) — `src/io/StxImage.cpp`
-- **StxImage::tracksPerSide()** (4 connections) — `src/io/StxImage.cpp`
-- **put16le()** (4 connections) — `src/io/StxImage.cpp`
-- **rd32le()** (4 connections) — `src/io/StxImage.cpp`
-- **sttMatches()** (4 connections) — `src/io/StxImage.cpp`
-- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
-- **put32le()** (3 connections) — `src/io/StxImage.cpp`
-- *... and 5 more nodes in this community*
+- **program_load()** (23 connections) — `tools/run_falcon_dsp.py`
+- **program_streams()** (18 connections) — `tools/run_falcon_dsp.py`
+- **M68** (17 connections) — `tools/run_falcon_dsp.py`
+- **program_misc()** (17 connections) — `tools/run_falcon_dsp.py`
+- **program_adc()** (14 connections) — `tools/run_falcon_sound.py`
+- **program_ssi()** (13 connections) — `tools/run_falcon_sound.py`
+- **.emit()** (11 connections) — `tools/run_falcon_dsp.py`
+- **program_burst()** (9 connections) — `tools/run_falcon_dsp.py`
+- **m68_epilogue()** (8 connections) — `tools/run_falcon_dsp.py`
+- **m68_prologue()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.rel()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.label()** (7 connections) — `tools/run_falcon_dsp.py`
+- **.push_l()** (7 connections) — `tools/run_falcon_dsp.py`
+- **.xbios()** (7 connections) — `tools/run_falcon_dsp.py`
+- **m68_exec_lod()** (6 connections) — `tools/run_falcon_dsp.py`
+- **.l()** (6 connections) — `tools/run_falcon_dsp.py`
+- **m68_name()** (6 connections) — `tools/run_falcon_dsp.py`
+- **m68_wait_until()** (6 connections) — `tools/run_falcon_dsp.py`
+- **.words()** (2 connections) — `tools/run_falcon_dsp.py`
+- **exec_lod()** (2 connections) — `tools/run_falcon_dsp.py`
+- **wait_until()** (2 connections) — `tools/run_falcon_dsp.py`
+- **.__init__()** (1 connections) — `tools/run_falcon_dsp.py`
+- **cond3()** (1 connections) — `tools/run_falcon_dsp.py`
+- **cond4()** (1 connections) — `tools/run_falcon_dsp.py`
+- **cond5()** (1 connections) — `tools/run_falcon_dsp.py`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 451](Community_451.md) (22 shared connections)
-- [Community 67](Community_67.md) (12 shared connections)
-- [Community 767](Community_767.md) (7 shared connections)
-- [Community 604](Community_604.md) (5 shared connections)
-- [Community 795](Community_795.md) (3 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
-- [Community 800](Community_800.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 674](Community_674.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 181](Community_181.md) (15 shared connections)
+- [Community 689](Community_689.md) (10 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 119 (88%)
-- INFERRED: 17 (12%)
+- EXTRACTED: 84 (69%)
+- INFERRED: 37 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

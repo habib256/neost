@@ -1,41 +1,43 @@
 # Community 621
 
-> 12 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
-- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
-- **verilated** (4 connections)
-- **halfCycle()** (3 connections) — `tools/stblitter_bench.cpp`
-- **observe()** (3 connections) — `tools/stblitter_bench.cpp`
-- **main()** (3 connections) — `tools/stcpu_bench.cpp`
-- **main()** (2 connections) — `tools/stblitter_bench.cpp`
-- **ramWord()** (2 connections) — `tools/stblitter_bench.cpp`
-- **tick()** (2 connections) — `tools/stcpu_bench.cpp`
-- **unsignedArg()** (2 connections) — `tools/stcpu_bench.cpp`
-- **vstblitter_bench_top** (1 connections)
-- **vstcpu_bench_top** (1 connections)
+- **Performance du cœur NeoST — profil, optimisations, recette de build** (13 connections) — `docs/PERFORMANCE.md`
+- **2. Le profil de départ (boot TOS 1.62, 300 trames)** (6 connections) — `docs/PERFORMANCE.md`
+- **3. Les optimisations, et ce qu'elles paient** (6 connections) — `docs/PERFORMANCE.md`
+- **3.5 `busDiag` — un diagnostic éteint qui coûtait à chaque accès bus** (2 connections) — `docs/PERFORMANCE.md`
+- **5. La recette de build : PGO + LTO** (2 connections) — `docs/PERFORMANCE.md`
+- **6. Ce qui reste sur la table** (2 connections) — `docs/PERFORMANCE.md`
+- **CoreMark du TT030 en ST-RAM** (2 connections) — `docs/PERFORMANCE.md`
+- **1. Refaire le profil** (1 connections) — `docs/PERFORMANCE.md`
+- **3.3 `busFaultN` — sortie anticipée pour la RAM ordinaire** (1 connections) — `docs/PERFORMANCE.md`
+- **3.4 Shifter — deux tables au lieu de deux boucles** (1 connections) — `docs/PERFORMANCE.md`
+- **4. Résultat des optimisations de code** (1 connections) — `docs/PERFORMANCE.md`
+- **BadMooD 2.01 sur DFB1 à 50 MHz** (1 connections) — `docs/PERFORMANCE.md`
+- **Influence de la pile et des données** (1 connections) — `docs/PERFORMANCE.md`
+- **⚠ Le piège du PGO, qui coûte le gain sans rien dire** (1 connections) — `docs/PERFORMANCE.md`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 795](Community_795.md) (3 shared connections)
-- [Community 604](Community_604.md) (3 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 190](Community_190.md) (1 shared connections)
-- [Community 132](Community_132.md) (1 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 542](Community_542.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/stblitter_bench.cpp`
-- `tools/stcpu_bench.cpp`
+- `docs/PERFORMANCE.md`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (74%)
+- INFERRED: 7 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

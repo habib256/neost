@@ -1,31 +1,29 @@
 # Community 793
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Mode** (7 connections) — `src/util/PaintImage.cpp`
-- **Span** (6 connections) — `src/util/PaintImage.cpp`
-- **.pixels()** (2 connections) — `src/util/PaintImage.cpp`
-- **size_t** (2 connections)
-- **height** (1 connections) — `src/util/PaintImage.cpp`
-- **planes** (1 connections) — `src/util/PaintImage.cpp`
-- **width** (1 connections) — `src/util/PaintImage.cpp`
-- **count** (1 connections) — `src/util/PaintImage.cpp`
-- **first** (1 connections) — `src/util/PaintImage.cpp`
-- **offset** (1 connections) — `src/util/PaintImage.cpp`
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **.cmd()** (4 connections) — `tools/drive_explore.py`
+- **.fields()** (3 connections) — `tools/drive_explore.py`
+- **.close()** (2 connections) — `tools/drive_explore.py`
+- **.tail()** (2 connections) — `tools/drive_explore.py`
+- **.__init__()** (1 connections) — `tools/drive_explore.py`
+- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
+- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
 
 ## Relationships
 
-- [Community 191](Community_191.md) (5 shared connections)
+- [Community 696](Community_696.md) (2 shared connections)
 
 ## Source Files
 
-- `src/util/PaintImage.cpp`
+- `tools/drive_explore.py`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

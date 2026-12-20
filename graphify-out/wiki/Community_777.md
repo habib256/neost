@@ -1,33 +1,35 @@
 # Community 777
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **.clear()** (6 connections) — `src/io/ImageUndo.hpp`
-- **.attach()** (5 connections) — `src/io/UsbDevice.hpp`
-- **.setOn()** (4 connections) — `src/io/ImageUndo.hpp`
-- **.setUndo()** (2 connections) — `src/io/UsbDevice.hpp`
-- **string** (2 connections)
-- **Kind** (2 connections)
+- **fdc_track_id_location_logic.cpp** (15 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **testFdcTrackIdLocation()** (6 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **trackImage()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.equal()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
 
 ## Relationships
 
-- [Community 147](Community_147.md) (3 shared connections)
-- [Community 22](Community_22.md) (2 shared connections)
-- [Community 69](Community_69.md) (2 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/ImageUndo.hpp`
-- `src/io/UsbDevice.hpp`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (73%)
-- INFERRED: 4 (27%)
+- EXTRACTED: 22 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

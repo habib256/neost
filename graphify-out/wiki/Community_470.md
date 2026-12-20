@@ -1,42 +1,49 @@
 # Community 470
 
-> 16 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.EchoClockRig()** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **state_lost_logic.cpp** (19 connections) — `tests/state_lost_logic.cpp`
+- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
+- **How** (5 connections) — `tests/state_lost_logic.cpp`
+- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
+- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
+- **new** (3 connections)
+- **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
+- **logged()** (2 connections) — `tests/state_lost_logic.cpp`
+- **string** (2 connections)
+- **.LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.~LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.~Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **capture()** (1 connections) — `tests/state_lost_logic.cpp`
 - **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **path** (1 connections)
+- **Eat** (1 connections) — `tests/state_lost_logic.cpp`
+- **Fail** (1 connections) — `tests/state_lost_logic.cpp`
+- **Throw** (1 connections) — `tests/state_lost_logic.cpp`
+- **dir** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 664](Community_664.md) (5 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 605](Community_605.md) (3 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 645](Community_645.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_tx_clock_logic.cpp`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (75%)
-- INFERRED: 8 (25%)
+- EXTRACTED: 37 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

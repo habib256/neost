@@ -1,68 +1,58 @@
 # Community 181
 
-> 29 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **TtScsi** (45 connections) — `src/io/TtScsi.hpp`
-- **.mount()** (12 connections) — `src/io/TtScsi.hpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
-- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
-- **changeCd()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
-- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
-- **.isCdRom()** (7 connections) — `src/io/FalconIde.hpp`
-- **Machine::wireCdRoms()** (7 connections) — `src/core/Machine.cpp`
-- **.unmount()** (7 connections) — `src/io/TtScsi.hpp`
-- **.falconAudioIn()** (6 connections) — `src/core/Machine.hpp`
-- **Machine::cdAudioPlaying()** (6 connections) — `src/core/Machine.cpp`
-- **.reset()** (5 connections) — `src/io/TtScsi.hpp`
-- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
-- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
-- **.audioActive()** (2 connections) — `src/io/CdRom.hpp`
-- **.dmaControlReg()** (2 connections) — `src/io/TtScsi.hpp`
-- **.dmaCount()** (2 connections) — `src/io/TtScsi.hpp`
-- **.dmaPointer()** (2 connections) — `src/io/TtScsi.hpp`
-- **TtScsi::resetDmac()** (2 connections) — `src/io/TtScsi.cpp`
-- **2026-12-04 — Falcon030 : SCSI 5380 par le DMA ST ; TT : MC68881 au choix** (2 connections) — `CHANGELOG.md`
-- **array** (1 connections)
-- **string** (1 connections)
-- **Ncr5380** (1 connections)
-- *... and 4 more nodes in this community*
+- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
+- **D56** (28 connections) — `tools/run_falcon_dsp.py`
+- **main()** (20 connections) — `tools/run_falcon_dsp.py`
+- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
+- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
+- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
+- **.jmp()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.alu()** (10 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
+- **.to_htx()** (9 connections) — `tools/run_falcon_dsp.py`
+- **.from_hrx()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.movei()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.do()** (6 connections) — `tools/run_falcon_dsp.py`
+- **check_load()** (5 connections) — `tools/run_falcon_dsp.py`
+- **check_streams()** (4 connections) — `tools/run_falcon_dsp.py`
+- **.here()** (4 connections) — `tools/run_falcon_dsp.py`
+- **.movep_to()** (4 connections) — `tools/run_falcon_dsp.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 576](Community_576.md) (13 shared connections)
-- [Community 76](Community_76.md) (10 shared connections)
-- [Community 10](Community_10.md) (8 shared connections)
-- [Community 428](Community_428.md) (7 shared connections)
-- [Community 40](Community_40.md) (7 shared connections)
-- [Community 548](Community_548.md) (6 shared connections)
-- [Community 81](Community_81.md) (5 shared connections)
-- [Community 226](Community_226.md) (5 shared connections)
-- [Community 64](Community_64.md) (4 shared connections)
-- [Community 795](Community_795.md) (3 shared connections)
-- [Community 53](Community_53.md) (3 shared connections)
-- [Community 68](Community_68.md) (3 shared connections)
+- [Community 171](Community_171.md) (15 shared connections)
+- [Community 9](Community_9.md) (11 shared connections)
+- [Community 689](Community_689.md) (6 shared connections)
+- [Community 696](Community_696.md) (5 shared connections)
+- [Community 780](Community_780.md) (4 shared connections)
+- [Community 845](Community_845.md) (2 shared connections)
+- [Community 118](Community_118.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/DebugReport.cpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/io/CdRom.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
-- `src/libretro/neost_libretro.cpp`
-- `src/web/main_web.cpp`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (49%)
-- INFERRED: 69 (51%)
+- EXTRACTED: 97 (53%)
+- INFERRED: 86 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

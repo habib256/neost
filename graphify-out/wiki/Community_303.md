@@ -1,56 +1,52 @@
 # Community 303
 
-> 78 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **Spectrum512.cpp** (42 connections) — `src/util/Spectrum512.cpp`
-- **testSpectrum512()** (17 connections) — `tests/spectrum512_logic.cpp`
-- **convert()** (15 connections) — `src/util/Spectrum512.cpp`
-- **Candidates** (13 connections) — `src/util/Spectrum512.cpp`
-- **spectrum512_logic.cpp** (13 connections) — `tests/spectrum512_logic.cpp`
-- **Rgb** (12 connections) — `src/util/Spectrum512.cpp`
-- **choosePalette()** (12 connections) — `src/util/Spectrum512.cpp`
-- **SlotTable** (11 connections) — `src/util/Spectrum512.hpp`
-- **checkSte()** (11 connections) — `tests/spectrum512_logic.cpp`
-- **Picture** (10 connections)
-- **Point** (9 connections) — `src/util/Spectrum512.cpp`
-- **encodeSpc()** (9 connections) — `src/util/Spectrum512.cpp`
-- **render()** (9 connections) — `src/util/Spectrum512.cpp`
-- **vector** (9 connections)
-- **decodeSpc()** (8 connections) — `src/util/Spectrum512.cpp`
-- **encodeSpu()** (8 connections) — `src/util/Spectrum512.cpp`
-- **refineIndices()** (8 connections) — `src/util/Spectrum512.cpp`
-- **assign()** (7 connections) — `src/util/Spectrum512.cpp`
-- **decodeSpu()** (7 connections) — `src/util/Spectrum512.cpp`
-- **latticePoints()** (7 connections) — `src/util/Spectrum512.cpp`
-- **refineRegisters()** (7 connections) — `src/util/Spectrum512.cpp`
-- **main()** (7 connections) — `tools/spectrum512.cpp`
-- **quantize()** (6 connections) — `src/util/Spectrum512.cpp`
-- **toWord()** (6 connections) — `src/util/Spectrum512.cpp`
-- **checkSpc()** (6 connections) — `tests/spectrum512_logic.cpp`
-- *... and 53 more nodes in this community*
+- **BareMoira** (28 connections) — `tools/moira_bare_bench.cpp`
+- **.read16()** (9 connections) — `tools/moira_bare_bench.cpp`
+- **.write16()** (8 connections) — `tools/moira_bare_bench.cpp`
+- **.emit()** (8 connections) — `tools/moira_bare_bench.cpp`
+- **.read8()** (7 connections) — `tools/moira_bare_bench.cpp`
+- **.write8()** (7 connections) — `tools/moira_bare_bench.cpp`
+- **.berrWindow()** (6 connections) — `tools/moira_bare_bench.cpp`
+- **.busError()** (6 connections) — `tools/moira_bare_bench.cpp`
+- **.fc()** (5 connections) — `tools/moira_bare_bench.cpp`
+- **IrqEv** (4 connections) — `tools/moira_bare_bench.cpp`
+- **.readIrqVector()** (4 connections) — `tools/moira_bare_bench.cpp`
+- **.read16OnReset()** (4 connections) — `tools/moira_bare_bench.cpp`
+- **.read32()** (3 connections) — `tools/moira_bare_bench.cpp`
+- **.write32()** (3 connections) — `tools/moira_bare_bench.cpp`
+- **.BareMoira()** (1 connections) — `tools/moira_bare_bench.cpp`
+- **vector** (1 connections)
+- **done** (1 connections) — `tools/moira_bare_bench.cpp`
+- **level** (1 connections) — `tools/moira_bare_bench.cpp`
+- **t** (1 connections) — `tools/moira_bare_bench.cpp`
+- **irqIdx** (1 connections) — `tools/moira_bare_bench.cpp`
+- **irqs** (1 connections) — `tools/moira_bare_bench.cpp`
+- **nEmit** (1 connections) — `tools/moira_bare_bench.cpp`
+- **out** (1 connections) — `tools/moira_bare_bench.cpp`
+- **ram** (1 connections) — `tools/moira_bare_bench.cpp`
+- **tOrigin** (1 connections) — `tools/moira_bare_bench.cpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 604](Community_604.md) (8 shared connections)
-- [Community 406](Community_406.md) (6 shared connections)
-- [Community 802](Community_802.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 401](Community_401.md) (1 shared connections)
+- [Community 2](Community_2.md) (14 shared connections)
+- [Community 28](Community_28.md) (5 shared connections)
+- [Community 112](Community_112.md) (2 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Spectrum512.cpp`
-- `src/util/Spectrum512.hpp`
-- `tests/spectrum512_logic.cpp`
-- `tools/spectrum512.cpp`
+- `tools/moira_bare_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 190 (88%)
-- INFERRED: 25 (12%)
+- EXTRACTED: 69 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

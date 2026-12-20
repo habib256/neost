@@ -35,12 +35,13 @@
 
 - [Community 151](Community_151.md) (11 shared connections)
 - [Community 446](Community_446.md) (5 shared connections)
-- [Community 40](Community_40.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
 - [Community 11](Community_11.md) (1 shared connections)
 - [Community 290](Community_290.md) (1 shared connections)
 - [Community 541](Community_541.md) (1 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files

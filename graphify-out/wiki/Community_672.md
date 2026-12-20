@@ -1,36 +1,40 @@
 # Community 672
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **.at()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **.status()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **.response()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **k** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **m** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **s** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **drawLevelsWindow()** (12 connections) — `src/gui/LevelsWindow.cpp`
+- **details()** (6 connections) — `src/gui/LevelsWindow.cpp`
+- **levelEntries()** (5 connections) — `src/core/EmulationLevels.cpp`
+- **levelColor()** (5 connections) — `src/gui/LevelsWindow.cpp`
+- **EmulationLevels.cpp** (5 connections) — `src/core/EmulationLevels.cpp`
+- **levelName()** (4 connections) — `src/core/EmulationLevels.cpp`
+- **levelTitle()** (4 connections) — `src/core/EmulationLevels.cpp`
+- **levelHelp()** (3 connections) — `src/core/EmulationLevels.cpp`
+- **ConfigUi** (2 connections)
+- **size_t** (1 connections)
+- **App** (1 connections)
+- **ImVec4** (1 connections)
 
 ## Relationships
 
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 803](Community_803.md) (4 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 784](Community_784.md) (2 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_acia_format_logic.cpp`
+- `src/core/EmulationLevels.cpp`
+- `src/gui/LevelsWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 23 (72%)
+- INFERRED: 9 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

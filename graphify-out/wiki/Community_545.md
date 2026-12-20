@@ -1,63 +1,50 @@
 # Community 545
 
-> 96 nodes
+> 47 nodes
 
 ## Key Concepts
 
-- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
 - **Source** (52 connections) — `src/core/Scheduler.hpp`
-- **.stepInstruction()** (24 connections) — `src/core/Machine.hpp`
-- **Machine::runFrameBody_()** (11 connections) — `src/core/Machine.cpp`
-- **.syncTo()** (9 connections) — `src/core/Scheduler.hpp`
-- **Rig** (8 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.Rig()** (7 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.addStolenCycles()** (6 connections) — `src/core/Scheduler.hpp`
-- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
-- **.frameRelCycle()** (5 connections) — `src/core/Machine.hpp`
-- **.endRun()** (5 connections) — `src/core/Scheduler.hpp`
-- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
-- **function** (5 connections)
-- **.beginFrame_()** (4 connections) — `src/core/Machine.hpp`
-- **.finalizeFrame_()** (4 connections) — `src/core/Machine.hpp`
-- **.Rig()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.beginRun()** (3 connections) — `src/core/Scheduler.hpp`
-- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
-- **.video()** (2 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
-- **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
-- **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
-- **.setEndSlice()** (2 connections) — `src/core/Scheduler.hpp`
-- **Callback** (2 connections)
-- **endSlice_** (2 connections) — `src/core/Scheduler.hpp`
-- *... and 71 more nodes in this community*
+- **SRC_COUNT** (2 connections) — `src/core/Scheduler.hpp`
+- **ACSI_IRQ** (1 connections) — `src/core/Scheduler.hpp`
+- **BLITTER** (1 connections) — `src/core/Scheduler.hpp`
+- **DMA_TAI** (1 connections) — `src/core/Scheduler.hpp`
+- **DMASND** (1 connections) — `src/core/Scheduler.hpp`
+- **DSP** (1 connections) — `src/core/Scheduler.hpp`
+- **FDC** (1 connections) — `src/core/Scheduler.hpp`
+- **FDC_INDEX** (1 connections) — `src/core/Scheduler.hpp`
+- **HBL** (1 connections) — `src/core/Scheduler.hpp`
+- **IDE** (1 connections) — `src/core/Scheduler.hpp`
+- **IKBD** (1 connections) — `src/core/Scheduler.hpp`
+- **IKBD_AUTOSEND** (1 connections) — `src/core/Scheduler.hpp`
+- **IKBD_MONITOR** (1 connections) — `src/core/Scheduler.hpp`
+- **IKBD_RX** (1 connections) — `src/core/Scheduler.hpp`
+- **IKBD_TX** (1 connections) — `src/core/Scheduler.hpp`
+- **MFP_IRQ** (1 connections) — `src/core/Scheduler.hpp`
+- **MICROWIRE** (1 connections) — `src/core/Scheduler.hpp`
+- **MIDI_RX** (1 connections) — `src/core/Scheduler.hpp`
+- **MIDI_TX** (1 connections) — `src/core/Scheduler.hpp`
+- **RENDER** (1 connections) — `src/core/Scheduler.hpp`
+- **SCC_BRG_A** (1 connections) — `src/core/Scheduler.hpp`
+- **SCC_BRG_B** (1 connections) — `src/core/Scheduler.hpp`
+- **SCC_RX_A** (1 connections) — `src/core/Scheduler.hpp`
+- **SCC_RX_B** (1 connections) — `src/core/Scheduler.hpp`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 593](Community_593.md) (23 shared connections)
-- [Community 6](Community_6.md) (21 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 71](Community_71.md) (5 shared connections)
-- [Community 27](Community_27.md) (5 shared connections)
-- [Community 605](Community_605.md) (5 shared connections)
-- [Community 163](Community_163.md) (4 shared connections)
-- [Community 576](Community_576.md) (2 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 59](Community_59.md) (2 shared connections)
-- [Community 795](Community_795.md) (1 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
+- [Community 707](Community_707.md) (5 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
 - `src/core/Scheduler.hpp`
-- `tests/machine_fdc_media_vbl_logic.cpp`
-- `tests/machine_timer_b_aer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 145 (74%)
-- INFERRED: 51 (26%)
+- EXTRACTED: 53 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

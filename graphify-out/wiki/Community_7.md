@@ -1,21 +1,20 @@
 # Community 7
 
-> 162 nodes
+> 161 nodes
 
 ## Key Concepts
 
 - **Ikbd** (327 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
 - **.desktopMouseReady()** (3 connections) — `src/io/Ikbd.hpp`
 - **.setJoystickProbe()** (3 connections) — `src/io/Ikbd.hpp`
-- **.chaosRead()** (2 connections) — `src/io/Ikbd.hpp`
 - **.mcuMouseReady()** (2 connections) — `src/io/Ikbd.hpp`
 - **.onMcuSlice()** (2 connections) — `src/io/Ikbd.hpp`
 - **.onResetResponse()** (2 connections) — `src/io/Ikbd.hpp`
-- **.transbeauce2Read()** (2 connections) — `src/io/Ikbd.hpp`
+- **.sciFramingError()** (2 connections) — `src/io/Ikbd.hpp`
 - **.clearJoystickAsked()** (2 connections) — `src/io/Ikbd.hpp`
 - **.joystickAsked()** (2 connections) — `src/io/Ikbd.hpp`
 - **function** (2 connections)
+- **Scheduler** (2 connections)
 - **.aciaFrameBits()** (1 connections) — `src/io/Ikbd.hpp`
 - **.armCommonBootForTest()** (1 connections) — `src/io/Ikbd.hpp`
 - **.armCommonBootForTest()** (1 connections) — `src/io/Ikbd.hpp`
@@ -29,32 +28,32 @@
 - **.irqActive()** (1 connections) — `src/io/Ikbd.hpp`
 - **.irqActive()** (1 connections) — `src/io/Ikbd.hpp`
 - **.liftPause()** (1 connections) — `src/io/Ikbd.hpp`
-- *... and 137 more nodes in this community*
+- **.lineFree()** (1 connections) — `src/io/Ikbd.hpp`
+- *... and 136 more nodes in this community*
 
 ## Relationships
 
-- [Community 508](Community_508.md) (63 shared connections)
-- [Community 593](Community_593.md) (24 shared connections)
-- [Community 284](Community_284.md) (17 shared connections)
-- [Community 314](Community_314.md) (16 shared connections)
-- [Community 6](Community_6.md) (12 shared connections)
-- [Community 555](Community_555.md) (12 shared connections)
+- [Community 117](Community_117.md) (49 shared connections)
+- [Community 593](Community_593.md) (22 shared connections)
+- [Community 760](Community_760.md) (16 shared connections)
+- [Community 636](Community_636.md) (14 shared connections)
+- [Community 560](Community_560.md) (14 shared connections)
+- [Community 707](Community_707.md) (13 shared connections)
+- [Community 551](Community_551.md) (9 shared connections)
 - [Community 428](Community_428.md) (4 shared connections)
+- [Community 737](Community_737.md) (3 shared connections)
 - [Community 301](Community_301.md) (3 shared connections)
 - [Community 438](Community_438.md) (3 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 795](Community_795.md) (2 shared connections)
-- [Community 259](Community_259.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
 - `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 308 (91%)
-- INFERRED: 31 (9%)
+- EXTRACTED: 305 (91%)
+- INFERRED: 32 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

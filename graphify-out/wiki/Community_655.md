@@ -1,29 +1,26 @@
 # Community 655
 
-> 7 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **File** (8 connections) — `src/core/NfHostFs.cpp`
-- **address** (1 connections) — `src/core/NfHostFs.cpp`
-- **append** (1 connections) — `src/core/NfHostFs.cpp`
-- **fd** (1 connections) — `src/core/NfHostFs.cpp`
-- **node** (1 connections) — `src/core/NfHostFs.cpp`
-- **position** (1 connections) — `src/core/NfHostFs.cpp`
-- **writable** (1 connections) — `src/core/NfHostFs.cpp`
+- **.traceClockNow()** (2 connections) — `src/core/Cpu68k.hpp`
+- **Horodatage MFP clarifié, sondes vidéo/FDC/blitter ajoutées (2026-10-19)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 497](Community_497.md) (2 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.cpp`
+- `CHANGELOG.md`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (67%)
+- INFERRED: 1 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

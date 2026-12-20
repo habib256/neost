@@ -1,61 +1,55 @@
 # Community 197
 
-> 29 nodes
+> 46 nodes
 
 ## Key Concepts
 
-- **TosInfo** (21 connections) — `src/core/TosChoice.hpp`
-- **tosRunsMachine()** (13 connections) — `src/core/TosChoice.cpp`
-- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
-- **TosChoice.cpp** (10 connections) — `src/core/TosChoice.cpp`
-- **readTosInfo()** (9 connections) — `src/core/TosChoice.cpp`
-- **matchMachinePreset()** (8 connections) — `src/core/MachinePresets.cpp`
-- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
-- **MachinePreset** (8 connections)
-- **nativeEmuTos()** (7 connections) — `src/core/MachinePresets.cpp`
-- **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
-- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
-- **atariRank()** (5 connections) — `src/core/MachinePresets.cpp`
-- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
-- **presetHasFpuSocket()** (4 connections) — `src/core/MachinePresets.cpp`
-- **findMachinePreset()** (3 connections) — `src/core/MachinePresets.cpp`
-- **machinePresets()** (3 connections) — `src/core/MachinePresets.cpp`
-- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
-- **size_t** (3 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
-- **size_t** (1 connections)
-- **country** (1 connections) — `src/core/TosChoice.hpp`
-- *... and 4 more nodes in this community*
+- **joy_core()** (14 connections) — `tools/run_libretro.py`
+- **press()** (14 connections) — `tools/run_libretro.py`
+- **case_ikbd_real_joystick()** (12 connections) — `tools/run_libretro.py`
+- **case_ikbd_real_mouse()** (8 connections) — `tools/run_libretro.py`
+- **case_ikbd_state_modes()** (7 connections) — `tools/run_libretro.py`
+- **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
+- **case_input_devices()** (7 connections) — `tools/run_libretro.py`
+- **case_input_keys()** (7 connections) — `tools/run_libretro.py`
+- **joy_log()** (7 connections) — `tools/run_libretro.py`
+- **put_ikbd_rom()** (7 connections) — `tools/run_libretro.py`
+- **case_input_direction_routes()** (6 connections) — `tools/run_libretro.py`
+- **case_input_ports()** (6 connections) — `tools/run_libretro.py`
+- **case_input_profile()** (6 connections) — `tools/run_libretro.py`
+- **case_performance_counters()** (6 connections) — `tools/run_libretro.py`
+- **ikbd_rom()** (6 connections) — `tools/run_libretro.py`
+- **osk_flags()** (6 connections) — `tools/run_libretro.py`
+- **case_ikbd_netplay()** (5 connections) — `tools/run_libretro.py`
+- **case_input_generic_analog()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_media_menu()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_shared_key()** (5 connections) — `tools/run_libretro.py`
+- **descriptor()** (5 connections) — `tools/run_libretro.py`
+- **fire()** (5 connections) — `tools/run_libretro.py`
+- **case_playlist_hotkey_single_image()** (3 connections) — `tools/run_libretro.py`
+- **show_performance()** (2 connections) — `tools/run_libretro.py`
+- **moved()** (1 connections) — `tools/run_libretro.py`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 40](Community_40.md) (7 shared connections)
-- [Community 49](Community_49.md) (5 shared connections)
-- [Community 663](Community_663.md) (5 shared connections)
-- [Community 620](Community_620.md) (4 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 800](Community_800.md) (4 shared connections)
-- [Community 117](Community_117.md) (3 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 377](Community_377.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
+- [Community 646](Community_646.md) (30 shared connections)
+- [Community 54](Community_54.md) (11 shared connections)
+- [Community 170](Community_170.md) (6 shared connections)
+- [Community 125](Community_125.md) (2 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 824](Community_824.md) (1 shared connections)
+- [Community 816](Community_816.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/MachinePresets.cpp`
-- `src/core/TosChoice.cpp`
-- `src/core/TosChoice.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (78%)
-- INFERRED: 20 (22%)
+- EXTRACTED: 114 (97%)
+- INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

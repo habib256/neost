@@ -1,78 +1,58 @@
 # Community 40
 
-> 141 nodes
+> 51 nodes
 
 ## Key Concepts
 
-- **appInit()** (111 connections) — `src/gui/AppInit.cpp`
-- **.hardReset()** (62 connections) — `src/core/Machine.hpp`
-- **consumeMediaRequests()** (55 connections) — `src/gui/AppLoop.cpp`
-- **.reconfigure()** (54 connections) — `src/core/Machine.hpp`
-- **App::applyConfig()** (44 connections) — `src/gui/App.cpp`
-- **.restartLostSession_()** (40 connections) — `src/core/Machine.hpp`
-- **string** (22 connections)
-- **resolveData()** (20 connections) — `src/gui/App.cpp`
-- **machineName()** (19 connections) — `src/core/MachineType.hpp`
-- **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
-- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
-- **.setTtRamSize()** (16 connections) — `src/core/Machine.hpp`
-- **.falconFastRam()** (15 connections) — `src/core/Bus.hpp`
-- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
-- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
-- **.resolvePath()** (14 connections) — `src/gui/App.hpp`
-- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
-- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
-- **machineHasDmaScsi()** (14 connections) — `src/core/MachineType.hpp`
-- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
-- **consumeStorageRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **CpuCore** (11 connections) — `src/core/Cpu68k.hpp`
-- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
-- **romLoadable()** (11 connections) — `src/gui/App.cpp`
-- **parseCommandLine()** (11 connections) — `src/gui/AppInit.cpp`
-- *... and 116 more nodes in this community*
+- **MidiRing** (43 connections) — `src/net/MidiRing.hpp`
+- **main()** (12 connections) — `tests/midi_ring_logic.cpp`
+- **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
+- **Stats** (7 connections) — `src/net/MidiRing.hpp`
+- **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
+- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
+- **.encode()** (6 connections) — `src/net/MidiRing.hpp`
+- **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
+- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
+- **.poll()** (5 connections) — `src/net/MidiRing.hpp`
+- **App::midiRingApply()** (5 connections) — `src/gui/App.cpp`
+- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
+- **.open()** (4 connections) — `src/net/MidiRing.hpp`
+- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
+- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
+- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
+- **string** (3 connections)
+- **be32()** (2 connections) — `src/net/MidiRing.cpp`
+- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
+- **.close()** (1 connections) — `src/net/MidiRing.hpp`
+- **.close()** (1 connections) — `src/net/MidiRing.hpp`
+- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
+- **vector** (1 connections)
+- **deque** (1 connections)
+- **string** (1 connections)
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (82 shared connections)
-- [Community 757](Community_757.md) (51 shared connections)
-- [Community 10](Community_10.md) (41 shared connections)
-- [Community 27](Community_27.md) (28 shared connections)
-- [Community 605](Community_605.md) (28 shared connections)
-- [Community 69](Community_69.md) (24 shared connections)
-- [Community 1](Community_1.md) (23 shared connections)
-- [Community 14](Community_14.md) (21 shared connections)
-- [Community 76](Community_76.md) (18 shared connections)
-- [Community 576](Community_576.md) (17 shared connections)
-- [Community 6](Community_6.md) (16 shared connections)
-- [Community 37](Community_37.md) (13 shared connections)
+- [Community 196](Community_196.md) (12 shared connections)
+- [Community 541](Community_541.md) (7 shared connections)
+- [Community 875](Community_875.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 25](Community_25.md) (3 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `src/Workstation.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
 - `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppConfig.hpp`
-- `src/gui/AppInit.cpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/ConfigWindow.cpp`
-- `src/gui/HeatMapHarness.cpp`
-- `src/gui/MachineSummary.hpp`
-- `src/gui/OpenDocuments.hpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Acsi.hpp`
+- `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
+- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 347 (36%)
-- INFERRED: 619 (64%)
+- EXTRACTED: 73 (73%)
+- INFERRED: 27 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

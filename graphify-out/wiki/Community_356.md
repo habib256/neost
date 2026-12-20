@@ -1,44 +1,59 @@
 # Community 356
 
-> 17 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **stx_raw_track_overlay_logic.cpp** (24 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **testStxRawTrackOverlay()** (9 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **Checks** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **checkDump()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **writeImage()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **vector** (5 connections)
-- **dumpTrack()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **put16()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **put32()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **writeSector()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **checksum()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **fieldChecksum()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.equal()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **main()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **path** (1 connections)
-- **count** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **failures** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **7zDec.c** (21 connections) — `extern/lzma/7zDec.c`
+- **SzFolder_Decode2()** (14 connections) — `extern/lzma/7zDec.c`
+- **SzAr_DecodeFolder()** (11 connections) — `extern/lzma/7zDec.c`
+- **SzDecodeLzma()** (11 connections) — `extern/lzma/7zDec.c`
+- **SzDecodeLzma2()** (10 connections) — `extern/lzma/7zDec.c`
+- **Bcj2.h** (9 connections) — `extern/lzma/Bcj2.h`
+- **UInt64** (9 connections) — `extern/lzma/7zTypes.h`
+- **Byte** (7 connections)
+- **SzDecodeCopy()** (6 connections) — `extern/lzma/7zDec.c`
+- **ILookInStreamPtr** (6 connections)
+- **IS_MAIN_METHOD()** (5 connections) — `extern/lzma/7zDec.c`
+- **IS_SUPPORTED_CODER()** (5 connections) — `extern/lzma/7zDec.c`
+- **CheckSupportedFolder()** (4 connections) — `extern/lzma/7zDec.c`
+- **Bcj2.c** (4 connections) — `extern/lzma/Bcj2.c`
+- **ReadByte()** (3 connections) — `extern/lzma/7zDec.c`
+- **Bcj2Dec_Init()** (3 connections) — `extern/lzma/Bcj2.c`
+- **CSzFolder** (2 connections)
+- **UInt32** (2 connections)
+- **CBcj2Dec** (2 connections) — `extern/lzma/Bcj2.h`
+- **CSzCoderInfo** (1 connections)
+- **CSzAr** (1 connections)
+- **CBcj2Enc** (1 connections) — `extern/lzma/Bcj2.h`
+- **CBcj2Enc_ip_signed** (1 connections) — `extern/lzma/Bcj2.h`
+- **CBcj2Enc_ip_unsigned** (1 connections) — `extern/lzma/Bcj2.h`
+- **CBcj2Prob** (1 connections) — `extern/lzma/Bcj2.h`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 795](Community_795.md) (5 shared connections)
-- [Community 229](Community_229.md) (4 shared connections)
-- [Community 800](Community_800.md) (4 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
+- [Community 164](Community_164.md) (11 shared connections)
+- [Community 394](Community_394.md) (9 shared connections)
+- [Community 74](Community_74.md) (7 shared connections)
+- [Community 305](Community_305.md) (5 shared connections)
+- [Community 101](Community_101.md) (5 shared connections)
+- [Community 263](Community_263.md) (2 shared connections)
+- [Community 285](Community_285.md) (2 shared connections)
+- [Community 704](Community_704.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_overlay_logic.cpp`
+- `extern/lzma/7zDec.c`
+- `extern/lzma/7zTypes.h`
+- `extern/lzma/Bcj2.c`
+- `extern/lzma/Bcj2.h`
 
 ## Audit Trail
 
-- EXTRACTED: 50 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 83 (89%)
+- INFERRED: 10 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

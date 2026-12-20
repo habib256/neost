@@ -1,30 +1,52 @@
 # Community 702
 
-> 4 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **pickBootRom()** (6 connections) — `src/web/main_web.cpp`
-- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
-- **MachinePreset** (3 connections)
-- **string** (2 connections)
+- **JournalEntry** (16 connections) — `src/io/GemdosHd.hpp`
+- **JournalInterval** (12 connections) — `src/io/GemdosHd.hpp`
+- **string** (11 connections)
+- **InternalDta** (10 connections) — `src/io/GemdosHd.hpp`
+- **EmuDrive** (6 connections) — `src/io/GemdosHd.hpp`
+- **vector** (5 connections)
+- **.stateRebase()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.setHostJournalKeep()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.autoStartProgram()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.takeHostJournalKept()** (2 connections) — `src/io/GemdosHd.hpp`
+- **pair** (2 connections)
+- **set** (2 connections)
+- **size_t** (2 connections)
+- **set** (2 connections)
+- **file_time_type** (1 connections)
+- **file_time_type** (1 connections)
+- **perms** (1 connections)
+- **driveNumber** (1 connections) — `src/io/GemdosHd.hpp`
+- **fsCurrPath** (1 connections) — `src/io/GemdosHd.hpp`
+- **hdEmuDir** (1 connections) — `src/io/GemdosHd.hpp`
+- **used** (1 connections) — `src/io/GemdosHd.hpp`
+- **addr** (1 connections) — `src/io/GemdosHd.hpp`
+- **atari** (1 connections) — `src/io/GemdosHd.hpp`
+- **centry** (1 connections) — `src/io/GemdosHd.hpp`
+- **dta_attrib** (1 connections) — `src/io/GemdosHd.hpp`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 68](Community_68.md) (4 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 173](Community_173.md) (1 shared connections)
-- [Community 663](Community_663.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
+- [Community 17](Community_17.md) (14 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (77%)
-- INFERRED: 3 (23%)
+- EXTRACTED: 61 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

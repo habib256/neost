@@ -1,26 +1,35 @@
 # Community 786
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **4. Disquette : WD1772 + DMA, captures de préservation, mesures de timing** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **DisasmNav.hpp** (16 connections) — `src/core/DisasmNav.hpp`
+- **View** (4 connections) — `src/core/DisasmNav.hpp`
+- **Step** (3 connections) — `src/core/DisasmNav.hpp`
+- **addr** (1 connections) — `src/core/DisasmNav.hpp`
+- **sure** (1 connections) — `src/core/DisasmNav.hpp`
+- **cursor** (1 connections) — `src/core/DisasmNav.hpp`
+- **rows** (1 connections) — `src/core/DisasmNav.hpp`
+- **top** (1 connections) — `src/core/DisasmNav.hpp`
 
 ## Relationships
 
-- [Community 692](Community_692.md) (1 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 298](Community_298.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 587](Community_587.md) (2 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 839](Community_839.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- `src/core/DisasmNav.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 21 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,72 +1,47 @@
 # Community 141
 
-> 88 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **runDueFrames()** (63 connections) — `src/gui/AppLoop.cpp`
-- **VideoRecorder** (36 connections) — `src/gui/VideoRecorder.hpp`
-- **DriveSound** (30 connections) — `src/audio/DriveSound.hpp`
-- **toggleRecording()** (16 connections) — `src/gui/AppLoop.cpp`
-- **FdcSound** (13 connections) — `src/io/Fdc.hpp`
-- **.recording()** (10 connections) — `src/gui/VideoRecorder.hpp`
-- **beamRunStep()** (10 connections) — `src/gui/BeamInspector.cpp`
-- **Item** (9 connections) — `src/gui/VideoRecorder.hpp`
-- **passBreak()** (9 connections) — `src/gui/AppLoop.cpp`
-- **.init()** (7 connections) — `src/audio/DriveSound.hpp`
-- **.breakHit()** (7 connections) — `src/io/Dsp56001.hpp`
-- **.selectedFloppyInserted()** (6 connections) — `src/io/Fdc.hpp`
-- **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.frame()** (5 connections) — `src/gui/VideoRecorder.hpp`
-- **.clearEvents()** (5 connections) — `src/core/DmaSound.hpp`
-- **.debugBreakHit()** (5 connections) — `src/core/Machine.hpp`
-- **.depth()** (5 connections) — `src/core/StepBack.hpp`
-- **.clearEvents()** (5 connections) — `src/core/YM2149.hpp`
-- **.resumeFromBreak()** (4 connections) — `src/io/Dsp56001.hpp`
-- **.ok()** (4 connections) — `src/audio/Audio.hpp`
-- **.dropped()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **.failed()** (4 connections) — `src/gui/VideoRecorder.hpp`
-- **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
-- *... and 63 more nodes in this community*
+- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
+- **.fixBools()** (8 connections) — `src/core/StateArchive.hpp`
+- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
+- **.fixSerializedBools()** (4 connections) — `src/io/Fpu.hpp`
+- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
+- **tag** (1 connections) — `src/core/Bus.hpp`
+- **valid** (1 connections) — `src/core/Bus.hpp`
+- **value** (1 connections) — `src/core/Bus.hpp`
+- **StateArchive** (1 connections)
+- **StateArchive** (1 connections)
 
 ## Relationships
 
-- [Community 541](Community_541.md) (15 shared connections)
-- [Community 32](Community_32.md) (8 shared connections)
-- [Community 40](Community_40.md) (7 shared connections)
-- [Community 98](Community_98.md) (7 shared connections)
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 604](Community_604.md) (6 shared connections)
-- [Community 94](Community_94.md) (6 shared connections)
-- [Community 223](Community_223.md) (6 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 182](Community_182.md) (5 shared connections)
-- [Community 325](Community_325.md) (4 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
+- [Community 415](Community_415.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 106](Community_106.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 560](Community_560.md) (1 shared connections)
+- [Community 258](Community_258.md) (1 shared connections)
+- [Community 764](Community_764.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.hpp`
-- `src/audio/DriveSound.cpp`
-- `src/audio/DriveSound.hpp`
-- `src/audio/MidiInHost.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.hpp`
-- `src/core/StepBack.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/BeamInspector.cpp`
-- `src/gui/VideoRecorder.cpp`
-- `src/gui/VideoRecorder.hpp`
-- `src/io/Dsp56001.hpp`
-- `src/io/Fdc.hpp`
+- `CHANGELOG.md`
+- `src/core/Bus.hpp`
+- `src/core/StateArchive.hpp`
+- `src/io/Fpu.hpp`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 127 (51%)
-- INFERRED: 122 (49%)
+- EXTRACTED: 10 (37%)
+- INFERRED: 17 (63%)
 - AMBIGUOUS: 0 (0%)
 
 ---

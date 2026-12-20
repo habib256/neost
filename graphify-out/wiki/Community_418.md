@@ -1,63 +1,53 @@
 # Community 418
 
-> 118 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **PaintModel.cpp** (33 connections) — `src/core/PaintModel.cpp`
 - **Stroke** (27 connections) — `src/core/PaintModel.hpp`
 - **History** (26 connections) — `src/core/PaintModel.hpp`
-- **paint_model_logic.cpp** (20 connections) — `tests/paint_model_logic.cpp`
-- **Canvas** (19 connections) — `src/core/PaintModel.hpp`
-- **makeSurface()** (14 connections) — `src/core/PaintModel.cpp`
-- **testPaintModel()** (13 connections) — `tests/paint_model_logic.cpp`
-- **check()** (12 connections) — `tests/paint_model_logic.cpp`
-- **testUndo()** (12 connections) — `tests/paint_model_logic.cpp`
-- **Surface** (11 connections) — `src/core/PaintModel.hpp`
 - **PixelBlock** (10 connections) — `src/core/PaintModel.hpp`
-- **.setPixel()** (10 connections) — `src/core/PaintModel.hpp`
-- **.revert()** (10 connections) — `src/core/PaintModel.hpp`
-- **testBus()** (10 connections) — `tests/paint_model_logic.cpp`
-- **testCopyPaste()** (10 connections) — `tests/paint_model_logic.cpp`
-- **testHistoryBound()** (10 connections) — `tests/paint_model_logic.cpp`
-- **ArrayMemory** (9 connections) — `tests/paint_model_logic.cpp`
-- **.paste()** (9 connections) — `src/core/PaintModel.hpp`
-- **.redo()** (9 connections) — `src/core/PaintModel.hpp`
-- **.undo()** (9 connections) — `src/core/PaintModel.hpp`
-- **testTtFalconFormats()** (9 connections) — `tests/paint_model_logic.cpp`
-- **Memory** (8 connections) — `src/core/PaintModel.hpp`
-- **.push()** (8 connections) — `src/core/PaintModel.hpp`
 - **Result** (7 connections) — `src/core/PaintModel.hpp`
-- **.ellipse()** (7 connections) — `src/core/PaintModel.hpp`
-- *... and 93 more nodes in this community*
+- **.empty()** (7 connections) — `src/core/PaintModel.hpp`
+- **size_t** (6 connections)
+- **.clear()** (4 connections) — `src/core/PaintModel.hpp`
+- **.canRedo()** (3 connections) — `src/core/PaintModel.hpp`
+- **.edits()** (3 connections) — `src/core/PaintModel.hpp`
+- **.empty()** (3 connections) — `src/core/PaintModel.hpp`
+- **vector** (3 connections)
+- **.redoCount()** (2 connections) — `src/core/PaintModel.hpp`
+- **History::trim()** (2 connections) — `src/core/PaintModel.cpp`
+- **Stroke::finish()** (2 connections) — `src/core/PaintModel.cpp`
+- **.refuse()** (2 connections) — `src/core/PaintModel.hpp`
+- **optional** (2 connections)
+- **.trim()** (1 connections) — `src/core/PaintModel.hpp`
+- **.trim()** (1 connections) — `src/core/PaintModel.hpp`
+- **.finish()** (1 connections) — `src/core/PaintModel.hpp`
+- **.finish()** (1 connections) — `src/core/PaintModel.hpp`
+- **.History()** (1 connections) — `src/core/PaintModel.hpp`
+- **deque** (1 connections)
+- **unordered_map** (1 connections)
+- **unordered_set** (1 connections)
+- **unordered_set** (1 connections)
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (19 shared connections)
-- [Community 182](Community_182.md) (15 shared connections)
-- [Community 79](Community_79.md) (4 shared connections)
-- [Community 604](Community_604.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 795](Community_795.md) (3 shared connections)
-- [Community 727](Community_727.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 474](Community_474.md) (1 shared connections)
-- [Community 289](Community_289.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
+- [Community 746](Community_746.md) (17 shared connections)
+- [Community 136](Community_136.md) (9 shared connections)
+- [Community 185](Community_185.md) (8 shared connections)
+- [Community 79](Community_79.md) (3 shared connections)
+- [Community 526](Community_526.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DebugLaunch.cpp`
 - `src/core/PaintModel.cpp`
 - `src/core/PaintModel.hpp`
-- `src/gui/PaintEditor.cpp`
-- `tests/paint_model_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 236 (74%)
-- INFERRED: 83 (26%)
+- EXTRACTED: 78 (92%)
+- INFERRED: 7 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

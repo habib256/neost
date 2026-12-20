@@ -1,33 +1,43 @@
 # Community 697
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Line** (10 connections) — `src/core/M68kOperand.hpp`
-- **optional** (2 connections)
-- **string** (2 connections)
-- **vector** (1 connections)
-- **mnemonic** (1 connections) — `src/core/M68kOperand.hpp`
-- **ok** (1 connections) — `src/core/M68kOperand.hpp`
-- **ops** (1 connections) — `src/core/M68kOperand.hpp`
-- **pcResolved** (1 connections) — `src/core/M68kOperand.hpp`
-- **size** (1 connections) — `src/core/M68kOperand.hpp`
+- **ShownLine** (11 connections) — `src/gui/PaintEditor.cpp`
+- **.inspectLine()** (8 connections) — `src/core/Shifter.hpp`
+- **loggedLines()** (8 connections) — `src/gui/PaintEditor.cpp`
+- **vector** (3 connections)
+- **Shifter** (1 connections)
+- **base** (1 connections) — `src/gui/PaintEditor.cpp`
+- **bytes** (1 connections) — `src/gui/PaintEditor.cpp`
+- **exact** (1 connections) — `src/gui/PaintEditor.cpp`
+- **row** (1 connections) — `src/gui/PaintEditor.cpp`
+- **winL** (1 connections) — `src/gui/PaintEditor.cpp`
+- **winR** (1 connections) — `src/gui/PaintEditor.cpp`
+- **x0** (1 connections) — `src/gui/PaintEditor.cpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
+- [Community 182](Community_182.md) (6 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 454](Community_454.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
+- [Community 625](Community_625.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/M68kOperand.hpp`
+- `src/core/Shifter.hpp`
+- `src/gui/PaintEditor.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (74%)
+- INFERRED: 7 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

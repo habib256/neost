@@ -1,58 +1,64 @@
 # Community 284
 
-> 22 nodes
+> 47 nodes
 
 ## Key Concepts
 
-- **.resetHw()** (13 connections) — `src/io/Ikbd.hpp`
-- **.catchUpCpuTx()** (12 connections) — `src/io/Ikbd.hpp`
-- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.clockSciRx()** (7 connections) — `src/io/Ikbd.hpp`
-- **.bootRom()** (6 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::removeMcu()** (5 connections) — `src/io/IkbdMcu.cpp`
-- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.advanceTx()** (4 connections) — `src/io/Ikbd.hpp`
-- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
-- **.scheduleCpuTx()** (4 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBit()** (3 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBits()** (3 connections) — `src/io/Ikbd.hpp`
-- **.bootRom()** (3 connections) — `src/io/Ikbd.hpp`
-- **.mcuClock()** (3 connections) — `src/io/Ikbd.hpp`
-- **.clockBcd()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
-- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.mcuLineLow()** (2 connections) — `src/io/Ikbd.hpp`
-- **.sciFramingError()** (2 connections) — `src/io/Ikbd.hpp`
-- **.sciFramingError()** (2 connections) — `src/io/Ikbd.hpp`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **videl_logic.cpp** (34 connections) — `tests/videl_logic.cpp`
+- **.videl()** (30 connections) — `src/core/Bus.hpp`
+- **testVerticalLive()** (23 connections) — `tests/videl_logic.cpp`
+- **testScan()** (21 connections) — `tests/videl_logic.cpp`
+- **program()** (19 connections) — `tests/videl_logic.cpp`
+- **testBorders()** (19 connections) — `tests/videl_logic.cpp`
+- **testCounter()** (15 connections) — `tests/videl_logic.cpp`
+- **testGeometry()** (15 connections) — `tests/videl_logic.cpp`
+- **.beginFrame()** (14 connections) — `src/core/Videl.hpp`
+- **.renderLine()** (14 connections) — `src/core/Videl.hpp`
+- **.frameLayout()** (14 connections) — `src/core/Videl.hpp`
+- **testRender()** (14 connections) — `tests/videl_logic.cpp`
+- **testSerialize()** (14 connections) — `tests/videl_logic.cpp`
+- **.presentVidelFrame()** (13 connections) — `src/core/Shifter.hpp`
+- **testVidel()** (12 connections) — `tests/videl_logic.cpp`
+- **.frameTiming()** (11 connections) — `src/core/Videl.hpp`
+- **.picture()** (11 connections) — `src/core/Videl.hpp`
+- **check()** (11 connections) — `tests/videl_logic.cpp`
+- **testRegisters()** (11 connections) — `tests/videl_logic.cpp`
+- **w16()** (11 connections) — `tests/videl_logic.cpp`
+- **.serialize()** (10 connections) — `src/core/Videl.hpp`
+- **Shifter::videlFrameShown()** (10 connections) — `src/core/Shifter.cpp`
+- **.pictureWidth()** (10 connections) — `src/core/Videl.hpp`
+- **checkMode()** (10 connections) — `tests/videl_logic.cpp`
+- **testFraming()** (10 connections) — `tests/videl_logic.cpp`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (17 shared connections)
-- [Community 508](Community_508.md) (14 shared connections)
-- [Community 6](Community_6.md) (9 shared connections)
-- [Community 593](Community_593.md) (3 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 314](Community_314.md) (2 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
-- [Community 140](Community_140.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 555](Community_555.md) (1 shared connections)
+- [Community 82](Community_82.md) (32 shared connections)
+- [Community 245](Community_245.md) (19 shared connections)
+- [Community 85](Community_85.md) (9 shared connections)
+- [Community 183](Community_183.md) (7 shared connections)
+- [Community 292](Community_292.md) (7 shared connections)
+- [Community 5](Community_5.md) (5 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 222](Community_222.md) (5 shared connections)
+- [Community 225](Community_225.md) (4 shared connections)
+- [Community 182](Community_182.md) (4 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 226](Community_226.md) (3 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdMcu.cpp`
+- `CHANGELOG.md`
+- `src/core/Bus.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/Videl.hpp`
+- `tests/videl_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (48%)
-- INFERRED: 41 (52%)
+- EXTRACTED: 160 (53%)
+- INFERRED: 144 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,46 +1,48 @@
 # Community 510
 
-> 20 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **ArchState** (15 connections) — `src/core/Cpu68k.hpp`
-- **ArchState** (12 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::beginStepOut()** (6 connections) — `src/core/Cpu68k.cpp`
-- **Cpu68k::beginStepOver()** (6 connections) — `src/core/Cpu68k.cpp`
-- **.runToAddress()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.clearBreakpointHit()** (4 connections) — `src/core/Cpu68k.hpp`
-- **.skipBreakpointOnce()** (4 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::archState()** (4 connections) — `src/core/Cpu68k.cpp`
-- **isStopped()** (4 connections) — `src/core/Cpu68k.cpp`
-- **a** (2 connections) — `src/core/Cpu68k.hpp`
-- **busClock** (2 connections) — `src/core/Cpu68k.hpp`
-- **d** (2 connections) — `src/core/Cpu68k.hpp`
-- **halted** (2 connections) — `src/core/Cpu68k.hpp`
-- **irc** (2 connections) — `src/core/Cpu68k.hpp`
-- **ird** (2 connections) — `src/core/Cpu68k.hpp`
-- **pc0** (2 connections) — `src/core/Cpu68k.hpp`
-- **sr** (2 connections) — `src/core/Cpu68k.hpp`
-- **ssp** (2 connections) — `src/core/Cpu68k.hpp`
-- **stopped** (2 connections) — `src/core/Cpu68k.hpp`
-- **usp** (2 connections) — `src/core/Cpu68k.hpp`
+- **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
+- **.SdlcRig()** (7 connections) — `tests/tt_sdlc_logic.cpp`
+- **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.drain()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **function** (5 connections)
+- **.rr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
+- **.setSdlcSink()** (4 connections) — `src/io/Scc.hpp`
+- **.setTtClock()** (4 connections) — `src/io/Scc.hpp`
+- **.wr()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **.tx()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **.pop()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **vector** (3 connections)
+- **.setDmaRequestSink()** (2 connections) — `src/io/Scc.hpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **scc** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **sched** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **wire** (1 connections) — `tests/tt_sdlc_logic.cpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (14 shared connections)
-- [Community 383](Community_383.md) (2 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 2](Community_2.md) (1 shared connections)
+- [Community 167](Community_167.md) (6 shared connections)
+- [Community 24](Community_24.md) (5 shared connections)
+- [Community 707](Community_707.md) (3 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 764](Community_764.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
+- `src/io/Scc.hpp`
+- `tests/tt_sdlc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (92%)
-- INFERRED: 4 (8%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,32 +1,28 @@
 # Community 738
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **WrittenTrack.cpp** (7 connections) — `src/io/WrittenTrack.cpp`
-- **decode()** (6 connections) — `src/io/WrittenTrack.cpp`
-- **parseReadback()** (5 connections) — `src/io/WrittenTrack.cpp`
-- **readback()** (5 connections) — `src/io/WrittenTrack.cpp`
-- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
-- **vector** (4 connections)
-- **Sector** (4 connections)
-- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **Image** (5 connections) — `src/util/PaintImage.hpp`
+- **vector** (2 connections)
+- **height** (1 connections) — `src/util/PaintImage.hpp`
+- **rgb** (1 connections) — `src/util/PaintImage.hpp`
+- **width** (1 connections) — `src/util/PaintImage.hpp`
 
 ## Relationships
 
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
-- [Community 795](Community_795.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/WrittenTrack.cpp`
+- `src/util/PaintImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

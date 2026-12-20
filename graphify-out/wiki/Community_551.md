@@ -1,41 +1,37 @@
 # Community 551
 
-> 14 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.edge()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.deadline()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.selectStart()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.arm()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.count()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.cycle()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **unique_ptr** (1 connections)
-- **Geometry** (1 connections)
-- **Machine** (1 connections)
-- **frameStart** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **geometry** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **live** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **machine** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.catchUpCpuTx()** (12 connections) — `src/io/Ikbd.hpp`
+- **.clockSciRx()** (7 connections) — `src/io/Ikbd.hpp`
+- **.advanceTx()** (4 connections) — `src/io/Ikbd.hpp`
+- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
+- **.scheduleCpuTx()** (4 connections) — `src/io/Ikbd.hpp`
+- **.aciaFrameBit()** (3 connections) — `src/io/Ikbd.hpp`
+- **.aciaFrameBits()** (3 connections) — `src/io/Ikbd.hpp`
+- **.mcuLineLow()** (2 connections) — `src/io/Ikbd.hpp`
+- **.sciFramingError()** (2 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 423](Community_423.md) (3 shared connections)
-- [Community 730](Community_730.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 7](Community_7.md) (9 shared connections)
+- [Community 117](Community_117.md) (6 shared connections)
+- [Community 707](Community_707.md) (3 shared connections)
+- [Community 593](Community_593.md) (3 shared connections)
+- [Community 764](Community_764.md) (2 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 636](Community_636.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/machine_timer_b_aer_logic.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (76%)
-- INFERRED: 5 (24%)
+- EXTRACTED: 17 (52%)
+- INFERRED: 16 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,47 +1,53 @@
 # Community 397
 
-> 18 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **WorkstationShutdown** (22 connections) — `src/WorkstationBoot.hpp`
-- **drawStuck()** (9 connections) — `src/gui/WorkstationSession.cpp`
-- **workstationGuestExited()** (9 connections) — `src/gui/WorkstationSession.cpp`
-- **.stuck()** (4 connections) — `src/WorkstationBoot.hpp`
-- **.cancel()** (3 connections) — `src/WorkstationBoot.hpp`
-- **.keepWaiting()** (3 connections) — `src/WorkstationBoot.hpp`
-- **.stop()** (2 connections) — `src/WorkstationBoot.hpp`
-- **.start()** (2 connections) — `src/WorkstationBoot.hpp`
-- **.beforeFrame()** (1 connections) — `src/WorkstationBoot.hpp`
-- **.seconds()** (1 connections) — `src/WorkstationBoot.hpp`
-- **drawn_** (1 connections) — `src/WorkstationBoot.hpp`
-- **drawnBefore_** (1 connections) — `src/WorkstationBoot.hpp`
-- **first_** (1 connections) — `src/WorkstationBoot.hpp`
-- **frame_** (1 connections) — `src/WorkstationBoot.hpp`
-- **kAlertSeconds** (1 connections) — `src/WorkstationBoot.hpp`
-- **kAnswerSeconds** (1 connections) — `src/WorkstationBoot.hpp`
-- **kSettleSeconds** (1 connections) — `src/WorkstationBoot.hpp`
-- **quiet_** (1 connections) — `src/WorkstationBoot.hpp`
+- **cpu_swap_gate.py** (29 connections) — `tools/cpu_swap_gate.py`
+- **main()** (11 connections) — `tools/cpu_swap_gate.py`
+- **Scenario** (7 connections) — `tools/cpu_swap_gate.py`
+- **scenarios()** (7 connections) — `tools/cpu_swap_gate.py`
+- **megaste_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
+- **replay_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
+- **collection_scenarios()** (5 connections) — `tools/cpu_swap_gate.py`
+- **run()** (5 connections) — `tools/cpu_swap_gate.py`
+- **assemble_at_speed()** (4 connections) — `tools/cpu_swap_gate.py`
+- **etalon_scenarios()** (4 connections) — `tools/cpu_swap_gate.py`
+- **build()** (4 connections) — `tools/cpu_swap_gate.py`
+- **__init__()** (3 connections) — `tools/cpu_swap_gate.py`
+- **compare()** (3 connections) — `tools/cpu_swap_gate.py`
+- **build()** (3 connections) — `tools/cpu_swap_gate.py`
+- **self_blit()** (3 connections) — `tools/cpu_swap_gate.py`
+- **suite_of()** (2 connections) — `tools/cpu_swap_gate.py`
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **diag()** (1 connections) — `tools/cpu_swap_gate.py`
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **Assemble une sonde pour le Mega STE : `move.b #$40,$FF8E0D` (SCU : MFP…** (1 connections) — `tools/cpu_swap_gate.py`
+- **Le blitter écrit sa RAM de demi-teinte ($FF8A00), le CPU la relit, puis le…** (1 connections) — `tools/cpu_swap_gate.py`
+- **(id, statut, empreintes). Statut : 'ok', ou 'skip: …', ou 'error: …'.** (1 connections) — `tools/cpu_swap_gate.py`
+- **None si accord ; sinon la description de la première divergence.** (1 connections) — `tools/cpu_swap_gate.py`
+- **typing** (1 connections)
 
 ## Relationships
 
-- [Community 381](Community_381.md) (8 shared connections)
-- [Community 382](Community_382.md) (5 shared connections)
-- [Community 739](Community_739.md) (1 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 690](Community_690.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
+- [Community 696](Community_696.md) (12 shared connections)
+- [Community 3](Community_3.md) (5 shared connections)
+- [Community 120](Community_120.md) (2 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 104](Community_104.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
 
 ## Source Files
 
-- `src/WorkstationBoot.hpp`
-- `src/gui/WorkstationSession.cpp`
+- `tools/cpu_swap_gate.py`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (73%)
-- INFERRED: 11 (27%)
+- EXTRACTED: 58 (87%)
+- INFERRED: 9 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

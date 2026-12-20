@@ -1,24 +1,25 @@
 # Community 850
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_message** (3 connections) — `src/libretro/libretro.h`
-- **frames** (1 connections) — `src/libretro/libretro.h`
-- **msg** (1 connections) — `src/libretro/libretro.h`
+- **Event** (4 connections) — `src/audio/GmSynth.hpp`
+- **cycle** (1 connections) — `src/audio/GmSynth.hpp`
+- **len** (1 connections) — `src/audio/GmSynth.hpp`
+- **msg** (1 connections) — `src/audio/GmSynth.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/audio/GmSynth.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

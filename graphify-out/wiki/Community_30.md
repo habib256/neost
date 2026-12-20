@@ -1,6 +1,6 @@
 # Community 30
 
-> 58 nodes
+> 57 nodes
 
 ## Key Concepts
 
@@ -11,7 +11,6 @@
 - **mk_main()** (13 connections) — `tools/gemdos_ab/cases_main.py`
 - **mk_host()** (11 connections) — `tools/gemdos_ab/cases_host.py`
 - **mk_rel()** (11 connections) — `tools/gemdos_ab/cases_host.py`
-- **main()** (11 connections) — `tools/run_gemdos_clock.py`
 - **mk_leak()** (9 connections) — `tools/gemdos_ab/cases_main.py`
 - **build()** (9 connections) — `tools/gemdos_ab/gen.py`
 - **floppy()** (9 connections) — `tools/gemdos_ab/gen.py`
@@ -29,20 +28,18 @@
 - **cases_main.py** (6 connections) — `tools/gemdos_ab/cases_main.py`
 - **.table()** (5 connections) — `tools/gemdos_ab/gen.py`
 - **SW()** (5 connections) — `tools/gemdos_ab/gen.py`
-- *... and 33 more nodes in this community*
+- **enc_table()** (4 connections) — `tools/gemdos_ab/gen.py`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 9](Community_9.md) (8 shared connections)
-- [Community 733](Community_733.md) (8 shared connections)
+- [Community 696](Community_696.md) (23 shared connections)
+- [Community 780](Community_780.md) (8 shared connections)
 - [Community 3](Community_3.md) (7 shared connections)
-- [Community 38](Community_38.md) (7 shared connections)
-- [Community 557](Community_557.md) (4 shared connections)
-- [Community 207](Community_207.md) (3 shared connections)
 - [Community 565](Community_565.md) (2 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
-- [Community 481](Community_481.md) (1 shared connections)
+- [Community 578](Community_578.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,7 +51,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 135 (78%)
+- EXTRACTED: 130 (78%)
 - INFERRED: 37 (22%)
 - AMBIGUOUS: 0 (0%)
 

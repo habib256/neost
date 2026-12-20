@@ -1,53 +1,54 @@
 # Community 233
 
-> 37 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **Registers** (19 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Restart** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::disassembleSR()** (2 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
-- **caar** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **cacr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **dfc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **ipl** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **isp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **msp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pc0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **prev_pc0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **sfc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **sr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **usp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **vbr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **entrySsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **entryUsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **fault** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **framePC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **frameSp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **frameSr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pre** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- *... and 12 more nodes in this community*
+- **state_** (42 connections) — `src/core/NfHostFs.hpp`
+- **.move()** (22 connections) — `src/core/NfHostFs.cpp`
+- **string** (15 connections)
+- **.openFile()** (13 connections) — `src/core/NfHostFs.cpp`
+- **Fd** (12 connections) — `src/core/NfHostFs.cpp`
+- **.findChild()** (11 connections) — `src/core/NfHostFs.cpp`
+- **.mount()** (9 connections) — `src/core/NfHostFs.hpp`
+- **.openDirectory()** (8 connections) — `src/core/NfHostFs.cpp`
+- **.parentOf()** (8 connections) — `src/core/NfHostFs.cpp`
+- **toAtari()** (8 connections) — `src/core/NfHostFs.cpp`
+- **component()** (7 connections) — `src/core/NfHostFs.cpp`
+- **.detach()** (6 connections) — `src/core/NfHostFs.cpp`
+- **subtree()** (5 connections) — `src/core/NfHostFs.cpp`
+- **string_view** (5 connections)
+- **string_view** (5 connections)
+- **.Fd()** (4 connections) — `src/core/NfHostFs.cpp`
+- **hostOpenRoot()** (4 connections) — `src/core/NfHostFs.cpp`
+- **.operator=()** (3 connections) — `src/core/NfHostFs.cpp`
+- **.~Fd()** (2 connections) — `src/core/NfHostFs.cpp`
+- **optional** (2 connections)
+- **.State()** (1 connections) — `src/core/NfHostFs.cpp`
+- **unordered_map** (1 connections)
+- **val** (1 connections) — `src/core/NfHostFs.cpp`
+- **cookies** (1 connections) — `src/core/NfHostFs.cpp`
+- **dev** (1 connections) — `src/core/NfHostFs.cpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (4 shared connections)
-- [Community 8](Community_8.md) (3 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 694](Community_694.md) (1 shared connections)
+- [Community 497](Community_497.md) (57 shared connections)
+- [Community 491](Community_491.md) (5 shared connections)
+- [Community 62](Community_62.md) (5 shared connections)
+- [Community 537](Community_537.md) (4 shared connections)
+- [Community 504](Community_504.md) (2 shared connections)
+- [Community 619](Community_619.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraDasm_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `src/core/NfHostFs.cpp`
+- `src/core/NfHostFs.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 133 (95%)
+- INFERRED: 7 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

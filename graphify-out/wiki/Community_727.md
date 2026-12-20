@@ -1,33 +1,30 @@
 # Community 727
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **BusMemory** (11 connections) — `src/core/PaintModel.hpp`
-- **Bus** (4 connections) — `src/core/PaintModel.hpp`
-- **Cpu68k** (4 connections) — `src/core/PaintModel.hpp`
-- **.read()** (3 connections) — `src/core/PaintModel.hpp`
-- **.BusMemory()** (3 connections) — `src/core/PaintModel.hpp`
-- **.flushed()** (1 connections) — `src/core/PaintModel.hpp`
-- **cpu_** (1 connections) — `src/core/PaintModel.hpp`
+- **.write()** (5 connections) — `src/io/Hd6301.hpp`
+- **.push()** (5 connections) — `src/io/Hd6301.hpp`
+- **.push16()** (4 connections) — `src/io/Hd6301.hpp`
+- **.ioWrite()** (3 connections) — `src/io/Hd6301.hpp`
+- **Hd6301::stackAll()** (3 connections) — `src/io/Hd6301.cpp`
+- **.write16()** (3 connections) — `src/io/Hd6301.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 418](Community_418.md) (2 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
+- [Community 402](Community_402.md) (6 shared connections)
+- [Community 111](Community_111.md) (5 shared connections)
 
 ## Source Files
 
-- `src/core/PaintModel.hpp`
+- `src/io/Hd6301.cpp`
+- `src/io/Hd6301.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 11 (65%)
+- INFERRED: 6 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

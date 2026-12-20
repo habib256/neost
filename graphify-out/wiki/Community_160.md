@@ -1,52 +1,63 @@
 # Community 160
 
-> 41 nodes
+> 47 nodes
 
 ## Key Concepts
 
-- **JournalEntry** (16 connections) — `src/io/GemdosHd.hpp`
-- **JournalInterval** (12 connections) — `src/io/GemdosHd.hpp`
-- **string** (11 connections)
-- **InternalDta** (10 connections) — `src/io/GemdosHd.hpp`
-- **EmuDrive** (6 connections) — `src/io/GemdosHd.hpp`
-- **vector** (5 connections)
-- **.stateRebase()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.setHostJournalKeep()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.autoStartProgram()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.takeHostJournalKept()** (2 connections) — `src/io/GemdosHd.hpp`
-- **pair** (2 connections)
-- **set** (2 connections)
-- **size_t** (2 connections)
-- **set** (2 connections)
-- **file_time_type** (1 connections)
-- **file_time_type** (1 connections)
-- **perms** (1 connections)
-- **driveNumber** (1 connections) — `src/io/GemdosHd.hpp`
-- **fsCurrPath** (1 connections) — `src/io/GemdosHd.hpp`
-- **hdEmuDir** (1 connections) — `src/io/GemdosHd.hpp`
-- **used** (1 connections) — `src/io/GemdosHd.hpp`
-- **addr** (1 connections) — `src/io/GemdosHd.hpp`
-- **atari** (1 connections) — `src/io/GemdosHd.hpp`
-- **centry** (1 connections) — `src/io/GemdosHd.hpp`
-- **dta_attrib** (1 connections) — `src/io/GemdosHd.hpp`
-- *... and 16 more nodes in this community*
+- **StateSlots.cpp** (48 connections) — `src/gui/StateSlots.cpp`
+- **.width()** (23 connections) — `src/core/Shifter.hpp`
+- **.height()** (20 connections) — `src/core/Shifter.hpp`
+- **.pixels()** (18 connections) — `src/core/Shifter.hpp`
+- **App** (17 connections)
+- **beginDraw()** (16 connections) — `src/gui/AppLoop.cpp`
+- **string** (16 connections)
+- **Machine::finalizeFrame_()** (14 connections) — `src/core/Machine.cpp`
+- **noteStateSaved()** (12 connections) — `src/gui/StateSlots.cpp`
+- **stateSlotPath()** (11 connections) — `src/gui/StateSlots.cpp`
+- **autoMediaPicture()** (10 connections) — `src/gui/StateSlots.cpp`
+- **userFileBase()** (10 connections) — `src/gui/StateSlots.cpp`
+- **writeScreenPng()** (10 connections) — `src/gui/StateSlots.cpp`
+- **Card** (9 connections) — `src/gui/StateSlots.cpp`
+- **mediaPicturePath()** (8 connections) — `src/gui/StateSlots.cpp`
+- **sidecar()** (8 connections) — `src/gui/StateSlots.cpp`
+- **Picture** (7 connections) — `src/gui/StateSlots.cpp`
+- **drawStatesWindow()** (7 connections) — `src/gui/StateSlots.cpp`
+- **loadCard()** (7 connections) — `src/gui/StateSlots.cpp`
+- **mediaPicture()** (7 connections) — `src/gui/StateSlots.cpp`
+- **stateSetupPath()** (7 connections) — `src/gui/StateSlots.cpp`
+- **userDir()** (7 connections) — `src/gui/StateSlots.cpp`
+- **stateSlotSummary()** (6 connections) — `src/gui/StateSlots.cpp`
+- **subject()** (6 connections) — `src/gui/StateSlots.cpp`
+- **takeScreenshot()** (6 connections) — `src/gui/StateSlots.cpp`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 17](Community_17.md) (14 shared connections)
-- [Community 435](Community_435.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
+- [Community 541](Community_541.md) (25 shared connections)
+- [Community 757](Community_757.md) (12 shared connections)
+- [Community 447](Community_447.md) (10 shared connections)
+- [Community 182](Community_182.md) (8 shared connections)
+- [Community 899](Community_899.md) (7 shared connections)
+- [Community 223](Community_223.md) (6 shared connections)
+- [Community 5](Community_5.md) (5 shared connections)
+- [Community 4](Community_4.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 428](Community_428.md) (3 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Shifter.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/StateSlots.cpp`
+- `src/headless/Observe.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 61 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 145 (59%)
+- INFERRED: 99 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---
