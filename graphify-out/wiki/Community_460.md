@@ -1,46 +1,50 @@
 # Community 460
 
-> 16 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **GemdosContent** (27 connections) — `src/io/GemdosContent.hpp`
-- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
-- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
-- **string** (3 connections)
-- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
-- **GemdosContent::replacedAll()** (2 connections) — `src/io/GemdosContent.cpp`
-- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
-- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
-- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
-- **map** (1 connections)
-- **size_t** (1 connections)
-- **clock_** (1 connections) — `src/io/GemdosContent.hpp`
-- **files_** (1 connections) — `src/io/GemdosContent.hpp`
-- **path_** (1 connections) — `src/io/GemdosContent.hpp`
-- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
-- **kMaxFiles** (1 connections) — `src/io/GemdosContent.hpp`
+- **Bus::peripheralReset()** (15 connections) — `src/core/Bus.cpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **.read()** (6 connections) — `src/io/TtScsi.hpp`
+- **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
+- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
+- **.reset()** (5 connections) — `src/io/TtScsi.hpp`
+- **Bus::syncTtSccDmaIrq()** (4 connections) — `src/core/Bus.cpp`
+- **Bus** (4 connections)
+- **.resetTtSccDma()** (3 connections) — `src/core/Bus.hpp`
+- **TtRtc::updateIrq()** (3 connections) — `src/io/TtRtc.cpp`
 
 ## Relationships
 
-- [Community 369](Community_369.md) (10 shared connections)
-- [Community 410](Community_410.md) (2 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 723](Community_723.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 354](Community_354.md) (1 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
+- [Community 102](Community_102.md) (7 shared connections)
+- [Community 296](Community_296.md) (5 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 247](Community_247.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.cpp`
-- `src/io/GemdosContent.hpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Shifter.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/TtRtc.cpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (91%)
-- INFERRED: 3 (9%)
+- EXTRACTED: 30 (49%)
+- INFERRED: 31 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,58 +1,56 @@
 # Community 10
 
-> 325 nodes
+> 285 nodes
 
 ## Key Concepts
 
 - **Machine** (419 connections) — `src/core/Machine.hpp`
 - **Machine.cpp** (125 connections) — `src/core/Machine.cpp`
-- **App::applyConfig()** (44 connections) — `src/gui/App.cpp`
-- **.restartLostSession_()** (40 connections) — `src/core/Machine.hpp`
-- **Machine::Machine()** (26 connections) — `src/core/Machine.cpp`
+- **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
+- **EmuFiber** (40 connections) — `src/core/EmuFiber.hpp`
+- **.saveState()** (25 connections) — `src/core/Machine.hpp`
+- **.loadState()** (24 connections) — `src/core/Machine.hpp`
 - **.loadStateBody_()** (24 connections) — `src/core/Machine.hpp`
 - **.stateMatchesSession_()** (24 connections) — `src/core/Machine.hpp`
+- **.stepInstruction()** (24 connections) — `src/core/Machine.hpp`
 - **.loadStateWithMedia()** (22 connections) — `src/core/Machine.hpp`
 - **.parkedInInstruction()** (22 connections) — `src/core/Machine.hpp`
-- **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
-- **machineName()** (19 connections) — `src/core/MachineType.hpp`
-- **Modèle d'horloge (`Machine::runFrame`)** (19 connections) — `DEV.md`
 - **size_t** (18 connections)
-- **.diskRollback()** (16 connections) — `src/core/Machine.hpp`
-- **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
 - **.setTtRamSize()** (16 connections) — `src/core/Machine.hpp`
-- **switchRom()** (16 connections) — `src/android/main_android.cpp`
 - **.falconFastRam()** (15 connections) — `src/core/Bus.hpp`
-- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
-- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
 - **.adjustMachineForTos()** (14 connections) — `src/core/Machine.hpp`
-- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
-- **.appendState_()** (13 connections) — `src/core/Machine.hpp`
-- **.setClocks()** (13 connections) — `src/core/Machine.hpp`
-- **.enabled()** (13 connections) — `src/io/Isp1160.hpp`
-- *... and 300 more nodes in this community*
+- **.stateWithMediaConfig()** (12 connections) — `src/core/Machine.hpp`
+- **.loadTos()** (12 connections) — `src/core/Bus.hpp`
+- **string** (12 connections)
+- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
+- **.switchTos()** (11 connections) — `src/core/Machine.hpp`
+- **Machine::runFrameBody_()** (11 connections) — `src/core/Machine.cpp`
+- **stateCrc32()** (11 connections) — `src/core/Machine.cpp`
+- **.abortParked_()** (10 connections) — `src/core/Machine.hpp`
+- **.desktopMouseMove()** (10 connections) — `src/core/Machine.hpp`
+- **.setPrinterFile()** (10 connections) — `src/core/Machine.hpp`
+- *... and 260 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (87 shared connections)
-- [Community 764](Community_764.md) (71 shared connections)
-- [Community 292](Community_292.md) (48 shared connections)
-- [Community 707](Community_707.md) (42 shared connections)
-- [Community 49](Community_49.md) (27 shared connections)
-- [Community 27](Community_27.md) (27 shared connections)
-- [Community 14](Community_14.md) (23 shared connections)
-- [Community 102](Community_102.md) (19 shared connections)
-- [Community 228](Community_228.md) (18 shared connections)
-- [Community 85](Community_85.md) (18 shared connections)
-- [Community 76](Community_76.md) (17 shared connections)
-- [Community 48](Community_48.md) (16 shared connections)
+- [Community 102](Community_102.md) (48 shared connections)
+- [Community 49](Community_49.md) (47 shared connections)
+- [Community 292](Community_292.md) (42 shared connections)
+- [Community 6](Community_6.md) (38 shared connections)
+- [Community 349](Community_349.md) (38 shared connections)
+- [Community 541](Community_541.md) (33 shared connections)
+- [Community 775](Community_775.md) (30 shared connections)
+- [Community 85](Community_85.md) (23 shared connections)
+- [Community 20](Community_20.md) (19 shared connections)
+- [Community 27](Community_27.md) (17 shared connections)
+- [Community 76](Community_76.md) (15 shared connections)
+- [Community 228](Community_228.md) (13 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `DEV.md`
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/TT_BRINGUP.md`
-- `src/android/main_android.cpp`
 - `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
@@ -60,19 +58,18 @@
 - `src/core/EmuFiber.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/NatFeats.hpp`
-- `src/core/Pacing.hpp`
+- `src/core/Scheduler.hpp`
 - `src/core/Shifter.hpp`
-- `src/core/StateArchive.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
+- `src/io/Dsp56001.hpp`
+- `src/io/Mfp.hpp`
+- `tests/selftest_logic.cpp`
+- `tests/shared_probe.cpp`
+- `tests/shared_probe_run.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 791 (59%)
-- INFERRED: 551 (41%)
+- EXTRACTED: 713 (63%)
+- INFERRED: 413 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

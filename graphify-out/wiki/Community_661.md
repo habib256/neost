@@ -1,33 +1,33 @@
 # Community 661
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
-- **Relecture adversariale pré-release (2026-08-01)** (4 connections) — `CHANGELOG.md`
-- **ABS** (1 connections) — `src/io/Ikbd.hpp`
-- **CURSOR** (1 connections) — `src/io/Ikbd.hpp`
-- **OFF** (1 connections) — `src/io/Ikbd.hpp`
-- **REL** (1 connections) — `src/io/Ikbd.hpp`
+- **run()** (10 connections) — `tests/blitter_share_gap_logic.cpp`
+- **Slice** (5 connections) — `tests/blitter_share_gap_logic.cpp`
+- **testBlitterShareGap()** (3 connections) — `tests/blitter_share_gap_logic.cpp`
+- **vector** (1 connections)
+- **accesses** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **last** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **start** (1 connections) — `tests/blitter_share_gap_logic.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Ikbd.hpp`
+- `tests/blitter_share_gap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (70%)
-- INFERRED: 3 (30%)
+- EXTRACTED: 10 (67%)
+- INFERRED: 5 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

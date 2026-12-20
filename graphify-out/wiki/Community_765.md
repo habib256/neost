@@ -1,27 +1,27 @@
 # Community 765
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.beginFrame_()** (3 connections) — `src/core/Machine.hpp`
-- **Reset à chaud : la trame reste sur la grille du bus (2026-11-13)** (2 connections) — `CHANGELOG.md`
+- **ByteOrder** (6 connections) — `src/io/FalconIde.hpp`
+- **Ata** (1 connections) — `src/io/FalconIde.hpp`
+- **Auto** (1 connections) — `src/io/FalconIde.hpp`
+- **Cpu** (1 connections) — `src/io/FalconIde.hpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 764](Community_764.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Machine.hpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (50%)
-- INFERRED: 2 (50%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

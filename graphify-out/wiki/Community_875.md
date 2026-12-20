@@ -1,27 +1,19 @@
 # Community 875
 
-> 43 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **main()** (102 connections) — `src/headless/main_headless.cpp`
 - **Tracer** (25 connections) — `src/core/Tracer.hpp`
-- **.configure()** (9 connections) — `src/Workstation.hpp`
-- **argKeys()** (6 connections) — `src/headless/main_headless.cpp`
-- **stScancode()** (6 connections) — `src/headless/main_headless.cpp`
+- **Tracer.cpp** (9 connections) — `src/core/Tracer.cpp`
+- **Tracer.hpp** (8 connections) — `src/core/Tracer.hpp`
 - **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
 - **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
-- **EmuFiber::supported()** (4 connections) — `src/core/EmuFiber.cpp`
-- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
-- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
-- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
-- **.mfpPhaseForSeed()** (3 connections) — `src/core/Machine.hpp`
+- **Tracer.hpp** (5 connections) — `src/core/Tracer.hpp`
+- **Cpu68k** (4 connections) — `src/core/Tracer.hpp`
 - **.close()** (3 connections) — `src/core/Tracer.hpp`
 - **.close()** (3 connections) — `src/core/Tracer.hpp`
 - **.~Tracer()** (3 connections) — `src/core/Tracer.hpp`
-- **argFrame()** (3 connections) — `src/headless/main_headless.cpp`
-- **argKey()** (3 connections) — `src/headless/main_headless.cpp`
 - **Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)** (3 connections) — `CHANGELOG.md`
 - **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
 - **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
@@ -29,38 +21,42 @@
 - **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
 - **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
 - **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
-- *... and 18 more nodes in this community*
+- **writePpm()** (2 connections) — `src/headless/Observe.hpp`
+- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
+- **string** (1 connections)
+- **FILE** (1 connections)
+- **count_** (1 connections) — `src/core/Tracer.hpp`
+- **cpu_** (1 connections) — `src/core/Tracer.hpp`
+- **f_** (1 connections) — `src/core/Tracer.hpp`
+- **logIrq_** (1 connections) — `src/core/Tracer.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (14 shared connections)
-- [Community 541](Community_541.md) (13 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 290](Community_290.md) (7 shared connections)
-- [Community 56](Community_56.md) (7 shared connections)
-- [Community 32](Community_32.md) (7 shared connections)
-- [Community 49](Community_49.md) (6 shared connections)
-- [Community 183](Community_183.md) (4 shared connections)
-- [Community 40](Community_40.md) (4 shared connections)
-- [Community 69](Community_69.md) (4 shared connections)
-- [Community 163](Community_163.md) (4 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
+- [Community 100](Community_100.md) (6 shared connections)
+- [Community 183](Community_183.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 66](Community_66.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/Workstation.hpp`
-- `src/core/EmuFiber.cpp`
-- `src/core/Machine.hpp`
 - `src/core/Tracer.cpp`
 - `src/core/Tracer.hpp`
 - `src/headless/Observe.hpp`
-- `src/headless/main_headless.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 97 (55%)
-- INFERRED: 80 (45%)
+- EXTRACTED: 49 (80%)
+- INFERRED: 12 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

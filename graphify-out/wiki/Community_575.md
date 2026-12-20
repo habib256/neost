@@ -1,10 +1,11 @@
 # Community 575
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
 - **NfClipboard.hpp** (8 connections) — `src/gui/NfClipboard.hpp`
+- **nfclipboard_mac.mm** (5 connections) — `tests/nfclipboard_mac.mm`
 - **connectNfClipboard()** (4 connections) — `src/gui/NfClipboard.hpp`
 - **appkit** (3 connections)
 - **GLFWwindow** (2 connections) — `src/gui/NfClipboard.hpp`
@@ -15,19 +16,20 @@
 ## Relationships
 
 - [Community 757](Community_757.md) (3 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
 - [Community 541](Community_541.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/NfClipboard.hpp`
 - `src/gui/NfClipboard_mac.mm`
+- `tests/nfclipboard_mac.mm`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 16 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

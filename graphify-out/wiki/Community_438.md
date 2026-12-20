@@ -1,60 +1,58 @@
 # Community 438
 
-> 24 nodes
+> 65 nodes
 
 ## Key Concepts
 
 - **Rig** (19 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.keyEvent()** (13 connections) — `src/io/Ikbd.hpp`
-- **.restore()** (5 connections) — `tests/ikbd_held_logic.cpp`
+- **Rig** (17 connections) — `tests/ikbd_held_logic.cpp`
+- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
+- **Rig** (15 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.serialize()** (15 connections) — `src/io/Ikbd.hpp`
+- **.load()** (6 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.load()** (6 connections) — `tests/ikbd_response_logic.cpp`
+- **.load()** (5 connections) — `tests/ikbd_held_logic.cpp`
+- **.save()** (5 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.save()** (5 connections) — `tests/ikbd_response_logic.cpp`
 - **.advance()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
 - **.next()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
 - **.due()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.customReadDispatch()** (3 connections) — `src/io/Ikbd.hpp`
+- **.save()** (4 connections) — `tests/ikbd_held_logic.cpp`
 - **.cmd()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
 - **.data()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.queued()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
 - **.fullRdr()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.keys()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **vector** (3 connections)
+- **.at()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
 - **.drainKeys()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.keys()** (2 connections) — `tests/ikbd_pause_logic.cpp`
-- **.froggies()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **Fenêtre « Keyboard » : le clavier ST en photo, toutes ses touches cliquables (2026-08-21)** (2 connections) — `CHANGELOG.md`
-- **initializer_list** (1 connections)
-- **Held** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **.status()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- *... and 40 more nodes in this community*
 
 ## Relationships
 
-- [Community 560](Community_560.md) (3 shared connections)
-- [Community 7](Community_7.md) (3 shared connections)
-- [Community 707](Community_707.md) (3 shared connections)
+- [Community 593](Community_593.md) (18 shared connections)
+- [Community 7](Community_7.md) (8 shared connections)
+- [Community 85](Community_85.md) (8 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
 - [Community 505](Community_505.md) (3 shared connections)
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 117](Community_117.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 760](Community_760.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 259](Community_259.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `src/io/Ikbd.hpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
 - `tests/ikbd_held_logic.cpp`
 - `tests/ikbd_output_capacity_logic.cpp`
-- `tests/ikbd_pause_logic.cpp`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (65%)
-- INFERRED: 18 (35%)
+- EXTRACTED: 91 (73%)
+- INFERRED: 33 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

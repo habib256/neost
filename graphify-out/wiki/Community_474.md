@@ -1,37 +1,35 @@
 # Community 474
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **WatchSpec.hpp** (13 connections) — `src/core/WatchSpec.hpp`
-- **Spec** (6 connections) — `src/core/WatchSpec.hpp`
-- **parse()** (4 connections) — `src/core/WatchSpec.hpp`
-- **parseHex()** (4 connections) — `src/core/WatchSpec.hpp`
-- **parseAddressOrSymbol()** (3 connections) — `src/core/WatchSpec.hpp`
-- **string_view** (3 connections)
-- **kindText()** (1 connections) — `src/core/WatchSpec.hpp`
-- **hi** (1 connections) — `src/core/WatchSpec.hpp`
-- **kind** (1 connections) — `src/core/WatchSpec.hpp`
-- **lo** (1 connections) — `src/core/WatchSpec.hpp`
-- **range** (1 connections) — `src/core/WatchSpec.hpp`
+- **Rig** (12 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.due()** (3 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.warm()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_autosend_logic.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
+- [Community 593](Community_593.md) (4 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
-- [Community 315](Community_315.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/WatchSpec.hpp`
+- `tests/ikbd_autosend_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (81%)
+- INFERRED: 3 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

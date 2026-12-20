@@ -1,11 +1,12 @@
 # Community 286
 
-> 24 nodes
+> 27 nodes
 
 ## Key Concepts
 
 - **Atari TT030** (16 connections) — `docs/TT_BRINGUP.md`
 - **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
+- **Disque SCSI** (5 connections) — `docs/TT_BRINGUP.md`
 - **Affichage TT-medium et TT-low** (4 connections) — `docs/TT_BRINGUP.md`
 - **Carte mémoire et expiration du bus** (3 connections) — `docs/TT_BRINGUP.md`
 - **Interruptions et horloge** (3 connections) — `docs/TT_BRINGUP.md`
@@ -14,32 +15,33 @@
 - **Amorçage avec EmuTOS** (2 connections) — `docs/TT_BRINGUP.md`
 - **ROM et trace** (2 connections) — `docs/TT_BRINGUP.md`
 - **Son DMA et cache des E/S** (2 connections) — `docs/TT_BRINGUP.md`
-- **Trames SDLC sur le port LAN** (2 connections) — `docs/TT_BRINGUP.md`
 - **Balayage TT, moniteur et palette** (1 connections) — `docs/TT_BRINGUP.md`
 - **Bureau GEM en TT-low** (1 connections) — `docs/TT_BRINGUP.md`
 - **Bureau GEM en TT-medium** (1 connections) — `docs/TT_BRINGUP.md`
+- **Commandes et messages de la cible** (1 connections) — `docs/TT_BRINGUP.md`
 - **Coprocesseur** (1 connections) — `docs/TT_BRINGUP.md`
 - **Cycles de bus du 68030** (1 connections) — `docs/TT_BRINGUP.md`
 - **DMA du SCC** (1 connections) — `docs/TT_BRINGUP.md`
 - **Frontends et paquets** (1 connections) — `docs/TT_BRINGUP.md`
+- **Lecteur de CD-ROM** (1 connections) — `docs/TT_BRINGUP.md`
 - **Lecteur de disquette DD ou HD** (1 connections) — `docs/TT_BRINGUP.md`
+- **Registre de contrôle du DMAC et cibles multiples** (1 connections) — `docs/TT_BRINGUP.md`
 - **Relever les alias sur une carte 2 + 2 Mio** (1 connections) — `docs/TT_BRINGUP.md`
 - **Sauvegarde et vérification de la reprise** (1 connections) — `docs/TT_BRINGUP.md`
 - **Sources** (1 connections) — `docs/TT_BRINGUP.md`
-- **Stimuli de mesure pour vidéo, DMA et interruptions** (1 connections) — `docs/TT_BRINGUP.md`
-- **Systèmes et pilotes réels** (1 connections) — `docs/TT_BRINGUP.md`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 808](Community_808.md) (2 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
 - [Community 151](Community_151.md) (2 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 875](Community_875.md) (1 shared connections)
+- [Community 808](Community_808.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 - [Community 76](Community_76.md) (1 shared connections)
 - [Community 97](Community_97.md) (1 shared connections)
-- [Community 272](Community_272.md) (1 shared connections)
+- [Community 779](Community_779.md) (1 shared connections)
 - [Community 133](Community_133.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 427](Community_427.md) (1 shared connections)
@@ -52,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (67%)
-- INFERRED: 14 (33%)
+- EXTRACTED: 31 (69%)
+- INFERRED: 14 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

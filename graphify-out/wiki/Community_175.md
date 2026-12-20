@@ -1,9 +1,10 @@
 # Community 175
 
-> 14 nodes
+> 19 nodes
 
 ## Key Concepts
 
+- **Branch** (14 connections) — `src/core/M68kOperand.hpp`
 - **effectiveAddress()** (10 connections) — `src/core/M68kOperand.cpp`
 - **Words** (9 connections) — `src/core/M68kOperand.hpp`
 - **followTarget()** (9 connections) — `src/core/M68kOperand.cpp`
@@ -12,17 +13,23 @@
 - **briefExtAddress()** (5 connections) — `src/core/M68kOperand.cpp`
 - **optional** (5 connections)
 - **staticAddresses()** (4 connections) — `src/core/M68kOperand.cpp`
+- **ReadLong** (3 connections) — `src/core/M68kOperand.hpp`
 - **.view()** (2 connections) — `tests/operand_flow_logic.cpp`
 - **accessesOperand()** (2 connections) — `src/core/M68kOperand.cpp`
 - **vector** (1 connections)
+- **is** (1 connections) — `src/core/M68kOperand.hpp`
+- **taken** (1 connections) — `src/core/M68kOperand.hpp`
+- **target** (1 connections) — `src/core/M68kOperand.hpp`
 - **addr** (1 connections) — `src/core/M68kOperand.hpp`
 - **n** (1 connections) — `src/core/M68kOperand.hpp`
 - **w** (1 connections) — `src/core/M68kOperand.hpp`
 
 ## Relationships
 
-- [Community 287](Community_287.md) (11 shared connections)
-- [Community 752](Community_752.md) (10 shared connections)
+- [Community 287](Community_287.md) (13 shared connections)
+- [Community 752](Community_752.md) (4 shared connections)
+- [Community 596](Community_596.md) (3 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
 - [Community 680](Community_680.md) (1 shared connections)
 
 ## Source Files
@@ -33,7 +40,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 43 (100%)
+- EXTRACTED: 53 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

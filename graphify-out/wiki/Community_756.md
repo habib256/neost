@@ -4,22 +4,22 @@
 
 ## Key Concepts
 
-- **case_mouse_source_tuning()** (5 connections) — `tools/run_libretro.py`
-- **cursor()** (2 connections) — `tools/run_libretro.py`
-- **move()** (2 connections) — `tools/run_libretro.py`
-- **Mesure le mouvement reçu par GEM sur les deux manettes et la souris hôte.** (1 connections) — `tools/run_libretro.py`
+- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
+- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **saved** (1 connections) — `src/core/Bus.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/Bus.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,41 +1,28 @@
 # Community 800
 
-> 7 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **videlBitmapPalette()** (11 connections) — `src/core/BitmapView.cpp`
-- **videlBitmapLayout()** (9 connections) — `src/core/BitmapView.cpp`
-- **.stCompatible()** (5 connections) — `src/core/Videl.hpp`
-- **2026-12-04 — GUI, configuration et paquets du TT et du Falcon** (5 connections) — `CHANGELOG.md`
-- **.falconPaletteByte()** (4 connections) — `src/core/Videl.hpp`
-- **Interfaces** (3 connections) — `docs/FALCON_BRINGUP.md`
-- **Videl** (2 connections)
+- **.state()** (4 connections) — `src/io/CartridgeKey.hpp`
+- **Chasse aux bugs en quatre vagues ; format d'état v60 (2026-11-11)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 357](Community_357.md) (7 shared connections)
-- [Community 82](Community_82.md) (4 shared connections)
-- [Community 284](Community_284.md) (2 shared connections)
-- [Community 245](Community_245.md) (2 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 226](Community_226.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
-- [Community 225](Community_225.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/FALCON_BRINGUP.md`
-- `src/core/BitmapView.cpp`
-- `src/core/Videl.hpp`
+- `src/io/CartridgeKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (40%)
-- INFERRED: 18 (60%)
+- EXTRACTED: 2 (40%)
+- INFERRED: 3 (60%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,42 +1,34 @@
 # Community 574
 
-> 13 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
-- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
-- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
-- **path** (8 connections)
-- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
-- **get()** (4 connections) — `tests/gemdos_content_logic.cpp`
-- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
+- **testStxSectorDam()** (9 connections) — `tests/stx_sector_dam_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.equal()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **main()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **failures** (1 connections) — `tests/stx_sector_dam_logic.cpp`
 
 ## Relationships
 
-- [Community 430](Community_430.md) (20 shared connections)
-- [Community 899](Community_899.md) (10 shared connections)
-- [Community 369](Community_369.md) (4 shared connections)
+- [Community 899](Community_899.md) (6 shared connections)
 - [Community 85](Community_85.md) (3 shared connections)
-- [Community 764](Community_764.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 158](Community_158.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_content_logic.cpp`
+- `tests/stx_sector_dam_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (88%)
-- INFERRED: 9 (12%)
+- EXTRACTED: 20 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

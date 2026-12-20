@@ -4,44 +4,47 @@
 
 ## Key Concepts
 
-- **parseCommandLine()** (11 connections) — `src/gui/AppInit.cpp`
-- **prepareWorkstation()** (10 connections) — `src/gui/AppInit.cpp`
-- **workstationProfileMatches()** (6 connections) — `src/gui/App.cpp`
-- **readWorkstationManifest()** (5 connections) — `src/gui/App.cpp`
-- **workstationManifestPreset()** (4 connections) — `src/gui/App.cpp`
-- **lockProfile()** (4 connections) — `src/gui/AppInit.cpp`
-- **clampAudioLatencyMs()** (3 connections) — `src/gui/AppConfig.hpp`
-- **string** (3 connections)
-- **App** (3 connections)
-- **heatMapScriptCommandValid()** (2 connections) — `src/gui/HeatMapHarness.cpp`
-- **shared_ptr** (2 connections)
-- **path** (2 connections)
-- **Workstation** (2 connections)
-- **path** (1 connections)
-- **vector** (1 connections)
+- **MediaScan.cpp** (20 connections) — `src/io/MediaScan.cpp`
+- **areSiblingImages()** (10 connections) — `src/io/MediaScan.cpp`
+- **string** (9 connections)
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
+- **sameGameOtherDisk()** (7 connections) — `src/io/MediaScan.cpp`
+- **gameDisks()** (6 connections) — `src/io/MediaScan.cpp`
+- **groupLibraryDisks()** (6 connections) — `src/io/MediaScan.cpp`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **lowerOf()** (5 connections) — `src/io/MediaScan.cpp`
+- **diskMarker()** (4 connections) — `src/io/MediaScan.cpp`
+- **size_t** (4 connections)
+- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
+- **diskIndexToken()** (3 connections) — `src/io/MediaScan.cpp`
+- **vector** (3 connections)
+- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 541](Community_541.md) (8 shared connections)
-- [Community 757](Community_757.md) (7 shared connections)
-- [Community 725](Community_725.md) (4 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 183](Community_183.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.cpp`
-- `src/gui/AppConfig.hpp`
-- `src/gui/AppInit.cpp`
-- `src/gui/HeatMapHarness.cpp`
+- `CHANGELOG.md`
+- `src/android/AndroidMenu.cpp`
+- `src/io/MediaScan.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (76%)
-- INFERRED: 10 (24%)
+- EXTRACTED: 49 (83%)
+- INFERRED: 10 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

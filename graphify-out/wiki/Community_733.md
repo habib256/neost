@@ -1,31 +1,26 @@
 # Community 733
 
-> 9 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
-- **fullFrame()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **quarterFrameData()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **rateCode()** (3 connections) — `src/audio/MidiTimecode.hpp`
-- **.operator==()** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **f** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **h** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **m** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **s** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **retro_fastforwarding_override** (5 connections) — `src/libretro/libretro.h`
+- **fastforward** (1 connections) — `src/libretro/libretro.h`
+- **inhibit_toggle** (1 connections) — `src/libretro/libretro.h`
+- **notification** (1 connections) — `src/libretro/libretro.h`
+- **ratio** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 105](Community_105.md) (3 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiTimecode.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

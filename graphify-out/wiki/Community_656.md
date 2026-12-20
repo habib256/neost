@@ -1,13 +1,11 @@
 # Community 656
 
-> 16 nodes
+> 14 nodes
 
 ## Key Concepts
 
 - **Scope** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **Precision** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.setPrecision()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.precision()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.serialize()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.serialize()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **.Scope()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
@@ -23,9 +21,9 @@
 
 ## Relationships
 
-- [Community 63](Community_63.md) (7 shared connections)
-- [Community 169](Community_169.md) (5 shared connections)
-- [Community 411](Community_411.md) (3 shared connections)
+- [Community 63](Community_63.md) (5 shared connections)
+- [Community 169](Community_169.md) (3 shared connections)
+- [Community 411](Community_411.md) (2 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
 - [Community 154](Community_154.md) (1 shared connections)
 
@@ -36,8 +34,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 26 (81%)
-- INFERRED: 6 (19%)
+- EXTRACTED: 24 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

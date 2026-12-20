@@ -1,27 +1,26 @@
 # Community 778
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Lines** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.count()** (2 connections) — `tests/gemdos_content_logic.cpp`
-- **.Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
-- **.~Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
-- **all** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **Checks** (4 connections) — `tests/ipf_image_logic.cpp`
+- **.equal()** (2 connections) — `tests/ipf_image_logic.cpp`
+- **count** (1 connections) — `tests/ipf_image_logic.cpp`
+- **failures** (1 connections) — `tests/ipf_image_logic.cpp`
 
 ## Relationships
 
-- [Community 430](Community_430.md) (2 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
+- [Community 78](Community_78.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_content_logic.cpp`
+- `tests/ipf_image_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,19 +1,28 @@
 # Community 259
 
-> 16 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **NeoSTActivity.java** (10 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
 - **NeoSTActivity** (8 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
+- **.isMcuRom()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ce qui se bascule** (5 connections) — `docs/LLE_HLE.md`
 - **.onActivityResult()** (4 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
+- **LLE ou HLE : à quel niveau NeoST émule chaque partie** (4 connections) — `docs/LLE_HLE.md`
+- **.serializeMcu()** (3 connections) — `src/io/Ikbd.hpp`
 - **.copyKeyboardRom()** (3 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
+- **La ROM système** (3 connections) — `packaging/android/README.md`
+- **Vrai processeur du clavier** (3 connections) — `packaging/android/README.md`
 - **.getLibraries()** (2 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
 - **android.content.Intent** (2 connections)
 - **android.net.Uri** (2 connections)
 - **org.libsdl.app.SDLActivity** (2 connections)
 - **Override** (2 connections)
 - **.pickKeyboardRom()** (1 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
+- **Classer une partie** (1 connections) — `docs/LLE_HLE.md`
+- **L'échelle** (1 connections) — `docs/LLE_HLE.md`
+- **Réglages du TT030 et du Falcon030** (1 connections) — `packaging/android/README.md`
 - **activitynotfoundexception** (1 connections)
 - **file** (1 connections)
 - **fileoutputstream** (1 connections)
@@ -23,17 +32,26 @@
 
 ## Relationships
 
-- [Community 568](Community_568.md) (1 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 668](Community_668.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 - [Community 538](Community_538.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/LLE_HLE.md`
+- `packaging/android/README.md`
 - `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 31 (78%)
+- INFERRED: 9 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

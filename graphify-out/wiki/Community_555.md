@@ -1,25 +1,32 @@
 # Community 555
 
-> 3 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **VidelPixelUnits** (4 connections) — `src/core/Shifter.cpp`
-- **x** (1 connections) — `src/core/Shifter.cpp`
-- **y** (1 connections) — `src/core/Shifter.cpp`
+- **WebWorkstation** (12 connections) — `src/web/main_web.cpp`
+- **boot** (1 connections) — `src/web/main_web.cpp`
+- **clean** (1 connections) — `src/web/main_web.cpp`
+- **fast** (1 connections) — `src/web/main_web.cpp`
+- **fastWanted** (1 connections) — `src/web/main_web.cpp`
+- **poweredOff** (1 connections) — `src/web/main_web.cpp`
+- **shutdown** (1 connections) — `src/web/main_web.cpp`
+- **shutT0** (1 connections) — `src/web/main_web.cpp`
+- **t0** (1 connections) — `src/web/main_web.cpp`
+- **userInput** (1 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
+- [Community 382](Community_382.md) (2 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

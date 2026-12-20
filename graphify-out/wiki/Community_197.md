@@ -1,55 +1,53 @@
 # Community 197
 
-> 46 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **joy_core()** (14 connections) — `tools/run_libretro.py`
-- **press()** (14 connections) — `tools/run_libretro.py`
-- **case_ikbd_real_joystick()** (12 connections) — `tools/run_libretro.py`
-- **case_ikbd_real_mouse()** (8 connections) — `tools/run_libretro.py`
-- **case_ikbd_state_modes()** (7 connections) — `tools/run_libretro.py`
-- **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
-- **case_input_devices()** (7 connections) — `tools/run_libretro.py`
-- **case_input_keys()** (7 connections) — `tools/run_libretro.py`
-- **joy_log()** (7 connections) — `tools/run_libretro.py`
-- **put_ikbd_rom()** (7 connections) — `tools/run_libretro.py`
-- **case_input_direction_routes()** (6 connections) — `tools/run_libretro.py`
-- **case_input_ports()** (6 connections) — `tools/run_libretro.py`
-- **case_input_profile()** (6 connections) — `tools/run_libretro.py`
-- **case_performance_counters()** (6 connections) — `tools/run_libretro.py`
-- **ikbd_rom()** (6 connections) — `tools/run_libretro.py`
-- **osk_flags()** (6 connections) — `tools/run_libretro.py`
-- **case_ikbd_netplay()** (5 connections) — `tools/run_libretro.py`
-- **case_input_generic_analog()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_media_menu()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_shared_key()** (5 connections) — `tools/run_libretro.py`
-- **descriptor()** (5 connections) — `tools/run_libretro.py`
-- **fire()** (5 connections) — `tools/run_libretro.py`
-- **case_playlist_hotkey_single_image()** (3 connections) — `tools/run_libretro.py`
-- **show_performance()** (2 connections) — `tools/run_libretro.py`
-- **moved()** (1 connections) — `tools/run_libretro.py`
-- *... and 21 more nodes in this community*
+- **Audio** (21 connections) — `docs/IMPLEMENTED.md`
+- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (12 connections) — `CHANGELOG.md`
+- **.resbReset()** (6 connections) — `src/core/DmaSound.hpp`
+- **.fifoRefill()** (5 connections) — `src/core/DmaSound.hpp`
+- **.liveCounter()** (5 connections) — `src/core/DmaSound.hpp`
+- **.lmcYmFactor()** (4 connections) — `src/core/DmaSound.hpp`
+- **.onHbl()** (4 connections) — `src/core/DmaSound.hpp`
+- **.startNewFrame()** (4 connections) — `src/core/DmaSound.hpp`
+- **.setOutputScale()** (3 connections) — `src/core/YM2149.hpp`
+- **2026-12-05 — DSP56001 : erreurs du SSI d'après le manuel, rustine d'Hatari retirée** (3 connections) — `CHANGELOG.md`
+- **Le fetch du son DMA se mesure enfin — et c'est l'oracle qui ne se reproduit pas (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.fifoSetStereo()** (2 connections) — `src/core/DmaSound.hpp`
+- **.updateDac()** (2 connections) — `src/core/DmaSound.hpp`
+- **.dacTable()** (2 connections) — `src/core/YM2149.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (30 shared connections)
-- [Community 54](Community_54.md) (11 shared connections)
-- [Community 170](Community_170.md) (6 shared connections)
-- [Community 125](Community_125.md) (2 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
-- [Community 824](Community_824.md) (1 shared connections)
-- [Community 816](Community_816.md) (1 shared connections)
+- [Community 13](Community_13.md) (8 shared connections)
+- [Community 802](Community_802.md) (5 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
+- [Community 230](Community_230.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 779](Community_779.md) (3 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
+- [Community 764](Community_764.md) (2 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/DmaSound.hpp`
+- `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 114 (97%)
-- INFERRED: 4 (3%)
+- EXTRACTED: 16 (22%)
+- INFERRED: 57 (78%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,26 +1,28 @@
 # Community 640
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **retro_camera_buffer** (5 connections) — `src/libretro/libretro.h`
-- **RETRO_CAMERA_BUFFER_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_CAMERA_BUFFER_OPENGL_TEXTURE** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_CAMERA_BUFFER_PLANAR** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_CAMERA_BUFFER_RAW_FRAMEBUFFER** (1 connections) — `src/libretro/libretro.h`
+- **Kind** (7 connections) — `src/core/Machine.hpp`
+- **Joysticks** (1 connections) — `src/core/Machine.hpp`
+- **Key** (1 connections) — `src/core/Machine.hpp`
+- **Mouse** (1 connections) — `src/core/Machine.hpp`
+- **ParallelJoysticks** (1 connections) — `src/core/Machine.hpp`
+- **StePadAnalog** (1 connections) — `src/core/Machine.hpp`
+- **StePads** (1 connections) — `src/core/Machine.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

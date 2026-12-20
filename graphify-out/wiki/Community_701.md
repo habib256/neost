@@ -19,13 +19,12 @@
 
 ## Relationships
 
-- [Community 899](Community_899.md) (2 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
 - [Community 368](Community_368.md) (2 shared connections)
 - [Community 329](Community_329.md) (2 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 - [Community 223](Community_223.md) (1 shared connections)
 - [Community 83](Community_83.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
 - [Community 183](Community_183.md) (1 shared connections)
 - [Community 806](Community_806.md) (1 shared connections)
 

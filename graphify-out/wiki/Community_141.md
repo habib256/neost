@@ -1,47 +1,52 @@
 # Community 141
 
-> 10 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
-- **.fixBools()** (8 connections) — `src/core/StateArchive.hpp`
-- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
-- **.fixSerializedBools()** (4 connections) — `src/io/Fpu.hpp`
-- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
-- **tag** (1 connections) — `src/core/Bus.hpp`
-- **valid** (1 connections) — `src/core/Bus.hpp`
-- **value** (1 connections) — `src/core/Bus.hpp`
-- **StateArchive** (1 connections)
-- **StateArchive** (1 connections)
+- **FirmwareCatalog.cpp** (19 connections) — `src/core/FirmwareCatalog.cpp`
+- **testLevels()** (11 connections) — `tests/levels_logic.cpp`
+- **inspectRom()** (9 connections) — `src/core/FirmwareCatalog.cpp`
+- **planRomInstall()** (8 connections) — `src/core/FirmwareCatalog.cpp`
+- **machinesForTos()** (7 connections) — `src/core/FirmwareCatalog.cpp`
+- **expectedTosSize()** (6 connections) — `src/core/FirmwareCatalog.cpp`
+- **romLabel()** (6 connections) — `src/core/FirmwareCatalog.cpp`
+- **romMachines()** (6 connections) — `src/core/FirmwareCatalog.cpp`
+- **scanRoms()** (6 connections) — `src/core/FirmwareCatalog.cpp`
+- **string** (6 connections)
+- **write()** (4 connections) — `tests/levels_logic.cpp`
+- **lower()** (3 connections) — `src/core/FirmwareCatalog.cpp`
+- **check()** (3 connections) — `tests/levels_logic.cpp`
+- **vector** (3 connections)
+- **tosCountryName()** (2 connections) — `src/core/FirmwareCatalog.cpp`
+- **string** (2 connections)
+- **size_t** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 415](Community_415.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 106](Community_106.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
+- [Community 899](Community_899.md) (8 shared connections)
+- [Community 49](Community_49.md) (6 shared connections)
+- [Community 464](Community_464.md) (4 shared connections)
+- [Community 436](Community_436.md) (3 shared connections)
+- [Community 731](Community_731.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 410](Community_410.md) (1 shared connections)
+- [Community 672](Community_672.md) (1 shared connections)
 - [Community 85](Community_85.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 560](Community_560.md) (1 shared connections)
-- [Community 258](Community_258.md) (1 shared connections)
-- [Community 764](Community_764.md) (1 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Bus.hpp`
-- `src/core/StateArchive.hpp`
-- `src/io/Fpu.hpp`
-- `src/io/StePads.hpp`
+- `src/core/FirmwareCatalog.cpp`
+- `tests/levels_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (37%)
-- INFERRED: 17 (63%)
+- EXTRACTED: 52 (78%)
+- INFERRED: 15 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

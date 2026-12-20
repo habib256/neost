@@ -1,52 +1,55 @@
 # Community 170
 
-> 39 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **osk_typed()** (18 connections) — `tools/run_libretro.py`
-- **osk_core()** (17 connections) — `tools/run_libretro.py`
-- **osk_parts()** (12 connections) — `tools/run_libretro.py`
-- **play()** (11 connections) — `tools/run_libretro.py`
-- **case_osk_runahead()** (8 connections) — `tools/run_libretro.py`
-- **osk_script()** (8 connections) — `tools/run_libretro.py`
-- **case_osk_help_release()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_one_shot()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_state()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_timing()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_type()** (6 connections) — `tools/run_libretro.py`
-- **case_state_callback_key()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_closed_image()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_help_pause()** (5 connections) — `tools/run_libretro.py`
-- **case_keyboard_shared_make()** (4 connections) — `tools/run_libretro.py`
-- **case_osk_layout()** (4 connections) — `tools/run_libretro.py`
-- **show_and_type()** (4 connections) — `tools/run_libretro.py`
-- **case_osk_pointer()** (4 connections) — `tools/run_libretro.py`
-- **case_mouse_held_across_reset()** (3 connections) — `tools/run_libretro.py`
-- **after()** (2 connections) — `tools/run_libretro.py`
-- **block()** (2 connections) — `tools/run_libretro.py`
-- **hold()** (2 connections) — `tools/run_libretro.py`
-- **Un bouton et la touche hôte qui se recouvrent ne tapent qu'un seul caractère.** (1 connections) — `tools/run_libretro.py`
-- **Caractères rangés par le programme témoin (la plus longue des copies en RAM).** (1 connections) — `tools/run_libretro.py`
-- **Machine (NSTM, sa taille est en tête) et bloc du clavier virtuel d'un état.** (1 connections) — `tools/run_libretro.py`
-- *... and 14 more nodes in this community*
+- **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
+- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
+- **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
+- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
+- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
+- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
+- **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
+- **.~SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
+- **.dtr()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
+- **.dtrAsserted()** (3 connections) — `src/io/Scc.hpp`
+- **function** (3 connections)
+- **Scc** (3 connections)
+- **ring_** (3 connections) — `src/net/HayesModem.cpp`
+- **unique_ptr** (2 connections)
+- **ch_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (21 shared connections)
-- [Community 197](Community_197.md) (6 shared connections)
-- [Community 54](Community_54.md) (4 shared connections)
-- [Community 113](Community_113.md) (3 shared connections)
-- [Community 125](Community_125.md) (2 shared connections)
+- [Community 48](Community_48.md) (12 shared connections)
+- [Community 585](Community_585.md) (4 shared connections)
+- [Community 100](Community_100.md) (4 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 499](Community_499.md) (2 shared connections)
+- [Community 56](Community_56.md) (2 shared connections)
+- [Community 69](Community_69.md) (2 shared connections)
+- [Community 775](Community_775.md) (1 shared connections)
+- [Community 543](Community_543.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/gui/App.cpp`
+- `src/io/Scc.hpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 99 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 43 (68%)
+- INFERRED: 20 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

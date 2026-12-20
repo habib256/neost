@@ -1,59 +1,46 @@
 # Community 118
 
-> 55 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **write_floppy()** (51 connections) — `tools/run_libretro.py`
-- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
-- **case_floppy_writes_conflict()** (7 connections) — `tools/run_libretro.py`
-- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
-- **boot_failure_floppy()** (6 connections) — `tools/run_libretro.py`
-- **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
-- **case_disk_control_state()** (6 connections) — `tools/run_libretro.py`
-- **case_autorun()** (5 connections) — `tools/run_libretro.py`
-- **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
-- **case_playlist_hatarib()** (5 connections) — `tools/run_libretro.py`
-- **case_tos_fallback()** (5 connections) — `tools/run_libretro.py`
-- **case_tos_fallback_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_touch_pointer()** (5 connections) — `tools/run_libretro.py`
-- **case_archive_as_disk()** (4 connections) — `tools/run_libretro.py`
-- **setup()** (4 connections) — `tools/run_libretro.py`
-- **case_aspect_tv()** (4 connections) — `tools/run_libretro.py`
-- **case_netplay_join_after_restart()** (4 connections) — `tools/run_libretro.py`
-- **case_netplay_join_after_tos_fallback()** (4 connections) — `tools/run_libretro.py`
-- **case_video_doubling()** (4 connections) — `tools/run_libretro.py`
-- **_flopwr_twice_prg()** (4 connections) — `tools/run_libretro.py`
-- **case_fast_floppy()** (3 connections) — `tools/run_libretro.py`
-- **frames_to_title()** (3 connections) — `tools/run_libretro.py`
-- **floppy()** (3 connections) — `tools/run_libretro.py`
-- **alloc()** (2 connections) — `tools/run_libretro.py`
-- *... and 30 more nodes in this community*
+- **ArchState** (15 connections) — `src/core/Cpu68k.hpp`
+- **ArchState** (12 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k::beginStepOut()** (6 connections) — `src/core/Cpu68k.cpp`
+- **Cpu68k::beginStepOver()** (6 connections) — `src/core/Cpu68k.cpp`
+- **.runToAddress()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.clearBreakpointHit()** (4 connections) — `src/core/Cpu68k.hpp`
+- **.skipBreakpointOnce()** (4 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k::archState()** (4 connections) — `src/core/Cpu68k.cpp`
+- **isStopped()** (4 connections) — `src/core/Cpu68k.cpp`
+- **a** (2 connections) — `src/core/Cpu68k.hpp`
+- **busClock** (2 connections) — `src/core/Cpu68k.hpp`
+- **d** (2 connections) — `src/core/Cpu68k.hpp`
+- **halted** (2 connections) — `src/core/Cpu68k.hpp`
+- **irc** (2 connections) — `src/core/Cpu68k.hpp`
+- **ird** (2 connections) — `src/core/Cpu68k.hpp`
+- **pc0** (2 connections) — `src/core/Cpu68k.hpp`
+- **sr** (2 connections) — `src/core/Cpu68k.hpp`
+- **ssp** (2 connections) — `src/core/Cpu68k.hpp`
+- **stopped** (2 connections) — `src/core/Cpu68k.hpp`
+- **usp** (2 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (39 shared connections)
-- [Community 125](Community_125.md) (12 shared connections)
-- [Community 696](Community_696.md) (7 shared connections)
-- [Community 816](Community_816.md) (6 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
-- [Community 244](Community_244.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 624](Community_624.md) (2 shared connections)
-- [Community 204](Community_204.md) (2 shared connections)
-- [Community 181](Community_181.md) (2 shared connections)
-- [Community 689](Community_689.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
+- [Community 27](Community_27.md) (14 shared connections)
+- [Community 383](Community_383.md) (2 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 2](Community_2.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 141 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 46 (92%)
+- INFERRED: 4 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

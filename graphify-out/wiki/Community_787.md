@@ -1,30 +1,24 @@
 # Community 787
 
-> 8 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Panel** (11 connections) — `src/gui/Panels.hpp`
-- **App** (1 connections) — `src/gui/Panels.hpp`
-- **group** (1 connections) — `src/gui/Panels.hpp`
-- **icon** (1 connections) — `src/gui/Panels.hpp`
-- **id** (1 connections) — `src/gui/Panels.hpp`
-- **label** (1 connections) — `src/gui/Panels.hpp`
-- **tip** (1 connections) — `src/gui/Panels.hpp`
-- **window** (1 connections) — `src/gui/Panels.hpp`
+- **BorderChange** (3 connections) — `src/core/Videl.hpp`
+- **argb** (1 connections) — `src/core/Videl.hpp`
+- **t** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/Panels.hpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

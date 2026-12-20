@@ -1,39 +1,28 @@
 # Community 641
 
-> 16 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **unicode_core()** (9 connections) — `tools/run_libretro.py`
-- **assert_bars()** (5 connections) — `tools/run_libretro.py`
-- **case_program()** (4 connections) — `tools/run_libretro.py`
-- **case_unicode_program()** (4 connections) — `tools/run_libretro.py`
-- **case_zip_program()** (4 connections) — `tools/run_libretro.py`
-- **case_unicode_archive()** (3 connections) — `tools/run_libretro.py`
-- **case_unicode_floppy()** (3 connections) — `tools/run_libretro.py`
-- **case_unicode_playlist()** (3 connections) — `tools/run_libretro.py`
-- **Le programme généré tourne : ses seize couleurs à l'écran, sans redémarrage.** (1 connections) — `tools/run_libretro.py`
-- **Un jeu GEMDOS zippé : l'arbre extrait une fois, le programme démarre sur C:.** (1 connections) — `tools/run_libretro.py`
-- **Un .TOS démarre seul depuis son dossier, monté en C:.** (1 connections) — `tools/run_libretro.py`
-- **Dossiers system et saves sous un nom non ASCII, médias de même.** (1 connections) — `tools/run_libretro.py`
-- **Disquette à nom accentué et japonais : copie privée sous saves/ non ASCII, état…** (1 connections) — `tools/run_libretro.py`
-- **Liste .m3u non ASCII qui nomme des disquettes non ASCII.** (1 connections) — `tools/run_libretro.py`
-- **Archive .zip non ASCII, disquette non ASCII dedans : extraite sous saves/ non…** (1 connections) — `tools/run_libretro.py`
-- **Programme dans un dossier non ASCII : monté en C:, il démarre.** (1 connections) — `tools/run_libretro.py`
+- **File** (8 connections) — `src/core/NfHostFs.cpp`
+- **address** (1 connections) — `src/core/NfHostFs.cpp`
+- **append** (1 connections) — `src/core/NfHostFs.cpp`
+- **fd** (1 connections) — `src/core/NfHostFs.cpp`
+- **node** (1 connections) — `src/core/NfHostFs.cpp`
+- **position** (1 connections) — `src/core/NfHostFs.cpp`
+- **writable** (1 connections) — `src/core/NfHostFs.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (10 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
+- [Community 497](Community_497.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/NfHostFs.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

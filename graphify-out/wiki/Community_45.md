@@ -1,11 +1,10 @@
 # Community 45
 
-> 78 nodes
+> 76 nodes
 
 ## Key Concepts
 
 - **Isp1160** (83 connections) — `src/io/Isp1160.hpp`
-- **Isp1160.cpp** (25 connections) — `src/io/Isp1160.cpp`
 - **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
 - **.attach()** (9 connections) — `src/io/Isp1160.hpp`
 - **.cartRead()** (7 connections) — `src/io/Isp1160.hpp`
@@ -29,22 +28,23 @@
 - **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
 - **.poll()** (2 connections) — `src/io/Isp1160.hpp`
 - **.updateIrq()** (2 connections) — `src/io/Isp1160.hpp`
-- *... and 53 more nodes in this community*
+- **Isp1160::softReset()** (2 connections) — `src/io/Isp1160.cpp`
+- *... and 51 more nodes in this community*
 
 ## Relationships
 
-- [Community 69](Community_69.md) (5 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 85](Community_85.md) (4 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 183](Community_183.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 53](Community_53.md) (2 shared connections)
+- [Community 183](Community_183.md) (16 shared connections)
+- [Community 100](Community_100.md) (9 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 526](Community_526.md) (2 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 - [Community 22](Community_22.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 - [Community 378](Community_378.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 - [Community 222](Community_222.md) (1 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 120 (82%)
-- INFERRED: 27 (18%)
+- EXTRACTED: 111 (81%)
+- INFERRED: 26 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

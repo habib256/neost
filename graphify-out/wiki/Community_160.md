@@ -1,9 +1,10 @@
 # Community 160
 
-> 47 nodes
+> 62 nodes
 
 ## Key Concepts
 
+- **machineHas68030()** (50 connections) — `src/core/MachineType.hpp`
 - **StateSlots.cpp** (48 connections) — `src/gui/StateSlots.cpp`
 - **.width()** (23 connections) — `src/core/Shifter.hpp`
 - **.height()** (20 connections) — `src/core/Shifter.hpp`
@@ -13,51 +14,53 @@
 - **string** (16 connections)
 - **Machine::finalizeFrame_()** (14 connections) — `src/core/Machine.cpp`
 - **noteStateSaved()** (12 connections) — `src/gui/StateSlots.cpp`
+- **frameRect()** (12 connections) — `src/libretro/neost_libretro.cpp`
 - **stateSlotPath()** (11 connections) — `src/gui/StateSlots.cpp`
 - **autoMediaPicture()** (10 connections) — `src/gui/StateSlots.cpp`
 - **userFileBase()** (10 connections) — `src/gui/StateSlots.cpp`
 - **writeScreenPng()** (10 connections) — `src/gui/StateSlots.cpp`
+- **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
 - **Card** (9 connections) — `src/gui/StateSlots.cpp`
+- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **mediaPicturePath()** (8 connections) — `src/gui/StateSlots.cpp`
 - **sidecar()** (8 connections) — `src/gui/StateSlots.cpp`
+- **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
 - **Picture** (7 connections) — `src/gui/StateSlots.cpp`
 - **drawStatesWindow()** (7 connections) — `src/gui/StateSlots.cpp`
-- **loadCard()** (7 connections) — `src/gui/StateSlots.cpp`
-- **mediaPicture()** (7 connections) — `src/gui/StateSlots.cpp`
-- **stateSetupPath()** (7 connections) — `src/gui/StateSlots.cpp`
-- **userDir()** (7 connections) — `src/gui/StateSlots.cpp`
-- **stateSlotSummary()** (6 connections) — `src/gui/StateSlots.cpp`
-- **subject()** (6 connections) — `src/gui/StateSlots.cpp`
-- **takeScreenshot()** (6 connections) — `src/gui/StateSlots.cpp`
-- *... and 22 more nodes in this community*
+- *... and 37 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (25 shared connections)
+- [Community 541](Community_541.md) (19 shared connections)
 - [Community 757](Community_757.md) (12 shared connections)
-- [Community 447](Community_447.md) (10 shared connections)
-- [Community 182](Community_182.md) (8 shared connections)
+- [Community 223](Community_223.md) (12 shared connections)
+- [Community 182](Community_182.md) (10 shared connections)
+- [Community 49](Community_49.md) (10 shared connections)
+- [Community 447](Community_447.md) (9 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 775](Community_775.md) (7 shared connections)
 - [Community 899](Community_899.md) (7 shared connections)
-- [Community 223](Community_223.md) (6 shared connections)
+- [Community 94](Community_94.md) (6 shared connections)
+- [Community 296](Community_296.md) (6 shared connections)
 - [Community 5](Community_5.md) (5 shared connections)
-- [Community 4](Community_4.md) (5 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 428](Community_428.md) (3 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
 
 ## Source Files
 
 - `src/core/Machine.cpp`
+- `src/core/MachineType.hpp`
 - `src/core/Shifter.hpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/StateSlots.cpp`
 - `src/headless/Observe.hpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 145 (59%)
-- INFERRED: 99 (41%)
+- EXTRACTED: 192 (56%)
+- INFERRED: 152 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

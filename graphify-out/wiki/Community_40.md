@@ -1,6 +1,6 @@
 # Community 40
 
-> 51 nodes
+> 50 nodes
 
 ## Key Concepts
 
@@ -14,7 +14,6 @@
 - **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
 - **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
 - **.poll()** (5 connections) — `src/net/MidiRing.hpp`
-- **App::midiRingApply()** (5 connections) — `src/gui/App.cpp`
 - **.flush()** (4 connections) — `src/net/MidiRing.hpp`
 - **.open()** (4 connections) — `src/net/MidiRing.hpp`
 - **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
@@ -29,30 +28,31 @@
 - **vector** (1 connections)
 - **deque** (1 connections)
 - **string** (1 connections)
-- *... and 26 more nodes in this community*
+- **vector** (1 connections)
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
 - [Community 196](Community_196.md) (12 shared connections)
-- [Community 541](Community_541.md) (7 shared connections)
-- [Community 875](Community_875.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 128](Community_128.md) (4 shared connections)
+- [Community 100](Community_100.md) (4 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.cpp`
 - `src/net/MidiRing.cpp`
 - `src/net/MidiRing.hpp`
 - `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 73 (73%)
-- INFERRED: 27 (27%)
+- EXTRACTED: 71 (74%)
+- INFERRED: 25 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,30 +1,27 @@
 # Community 727
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **.write()** (5 connections) — `src/io/Hd6301.hpp`
-- **.push()** (5 connections) — `src/io/Hd6301.hpp`
-- **.push16()** (4 connections) — `src/io/Hd6301.hpp`
-- **.ioWrite()** (3 connections) — `src/io/Hd6301.hpp`
-- **Hd6301::stackAll()** (3 connections) — `src/io/Hd6301.cpp`
-- **.write16()** (3 connections) — `src/io/Hd6301.hpp`
+- **StKeyboardLayout.cpp** (3 connections) — `src/gui/StKeyboardLayout.cpp`
+- **keyCount()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
+- **keys()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
+- **size_t** (1 connections)
+- **Key** (1 connections)
 
 ## Relationships
 
-- [Community 402](Community_402.md) (6 shared connections)
-- [Community 111](Community_111.md) (5 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Hd6301.cpp`
-- `src/io/Hd6301.hpp`
+- `src/gui/StKeyboardLayout.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (65%)
-- INFERRED: 6 (35%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

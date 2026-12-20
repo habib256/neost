@@ -1,18 +1,24 @@
 # Community 252
 
-> 81 nodes
+> 117 nodes
 
 ## Key Concepts
 
 - **run_steem.py** (35 connections) — `tools/run_steem.py`
 - **run_fat32.py** (25 connections) — `tools/run_fat32.py`
+- **threading** (17 connections)
 - **steem()** (15 connections) — `tools/run_steem.py`
+- **net_gateway80.py** (14 connections) — `tools/net_gateway80.py`
 - **steem_timing.py** (14 connections) — `tools/steem_timing.py`
+- **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
 - **Asm** (12 connections) — `tools/steem_timing.py`
 - **main()** (11 connections) — `tools/run_fat32.py`
 - **main()** (11 connections) — `tools/run_steem.py`
+- **main()** (9 connections) — `tools/run_closure_intro_guard.py`
 - **test_program()** (9 connections) — `tools/run_fat32.py`
 - **probe()** (9 connections) — `tools/run_steem.py`
+- **net_localdns.py** (9 connections) — `tools/net_localdns.py`
+- **handle()** (8 connections) — `tools/net_gateway80.py`
 - **dismiss_dialogs()** (8 connections) — `tools/run_steem.py`
 - **pil** (8 connections)
 - **build_disk()** (7 connections) — `tools/run_fat32.py`
@@ -22,34 +28,31 @@
 - **driver()** (6 connections) — `tools/run_fat32.py`
 - **hatari()** (6 connections) — `tools/run_steem.py`
 - **signature()** (6 connections) — `tools/steem_timing.py`
-- **fsck()** (5 connections) — `tools/run_fat32.py`
-- **prg()** (5 connections) — `tools/run_fat32.py`
-- **bars_program()** (5 connections) — `tools/run_libretro.py`
-- **neost()** (5 connections) — `tools/run_steem.py`
-- **report_timing()** (5 connections) — `tools/run_steem.py`
-- **watchdog()** (5 connections) — `tools/run_steem.py`
-- **run()** (4 connections) — `tools/run_fat32.py`
-- *... and 56 more nodes in this community*
+- **GatewayCases** (5 connections) — `tools/check_net_helpers.py`
+- *... and 92 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (27 shared connections)
-- [Community 780](Community_780.md) (9 shared connections)
-- [Community 54](Community_54.md) (8 shared connections)
-- [Community 3](Community_3.md) (6 shared connections)
-- [Community 36](Community_36.md) (4 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 646](Community_646.md) (2 shared connections)
-- [Community 125](Community_125.md) (2 shared connections)
-- [Community 120](Community_120.md) (2 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
+- [Community 696](Community_696.md) (33 shared connections)
+- [Community 646](Community_646.md) (11 shared connections)
+- [Community 204](Community_204.md) (8 shared connections)
+- [Community 39](Community_39.md) (8 shared connections)
+- [Community 557](Community_557.md) (8 shared connections)
+- [Community 42](Community_42.md) (7 shared connections)
+- [Community 424](Community_424.md) (6 shared connections)
+- [Community 565](Community_565.md) (5 shared connections)
+- [Community 780](Community_780.md) (5 shared connections)
+- [Community 38](Community_38.md) (4 shared connections)
+- [Community 268](Community_268.md) (2 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/check_compare_titles.py`
-- `tools/libretro_frontend.py`
+- `tools/check_net_helpers.py`
+- `tools/net_gateway80.py`
+- `tools/net_localdns.py`
+- `tools/run_closure_intro_guard.py`
 - `tools/run_fat32.py`
 - `tools/run_libretro.py`
 - `tools/run_steem.py`
@@ -57,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 200 (94%)
-- INFERRED: 12 (6%)
+- EXTRACTED: 290 (95%)
+- INFERRED: 15 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

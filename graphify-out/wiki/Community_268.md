@@ -1,64 +1,71 @@
 # Community 268
 
-> 42 nodes
+> 93 nodes
 
 ## Key Concepts
 
+- **hashlib** (102 connections)
+- **zipfile** (47 connections)
 - **import_atari_legend.py** (19 connections) — `tools/import_atari_legend.py`
-- **stat** (16 connections)
+- **run_coremark.py** (16 connections) — `tools/run_coremark.py`
+- **bench_badmood_dfb1.py** (15 connections) — `tools/bench_badmood_dfb1.py`
+- **grade_census.py** (15 connections) — `tools/grade_census.py`
+- **make_private_archives.py** (15 connections) — `tools/make_private_archives.py`
+- **run_nova.py** (15 connections) — `tools/run_nova.py`
 - **LegendCases** (14 connections) — `tools/check_atari_legend.py`
-- **import_demozoo.py** (14 connections) — `tools/import_demozoo.py`
+- **run_nembench.py** (14 connections) — `tools/run_nembench.py`
 - **.export()** (13 connections) — `tools/check_atari_legend.py`
+- **run_dspbench.py** (11 connections) — `tools/run_dspbench.py`
 - **csv** (11 connections)
+- **audit_tos_patches.py** (10 connections) — `tools/audit_tos_patches.py`
 - **main()** (9 connections) — `tools/import_atari_legend.py`
+- **make_badmood_shareware.py** (9 connections) — `tools/make_badmood_shareware.py`
 - **prepare_measurements.py** (9 connections) — `tools/prepare_measurements.py`
+- **measure()** (8 connections) — `tools/bench_badmood_dfb1.py`
+- **main()** (8 connections) — `tools/make_private_archives.py`
+- **write_tt_placement_disks()** (8 connections) — `tools/run_coremark.py`
+- **main()** (8 connections) — `tools/run_dspbench.py`
+- **main()** (7 connections) — `tools/audit_tos_patches.py`
+- **main()** (7 connections) — `tools/grade_census.py`
 - **make_catalogue()** (7 connections) — `tools/import_atari_legend.py`
-- **main()** (7 connections) — `tools/import_demozoo.py`
-- **read_export()** (6 connections) — `tools/import_atari_legend.py`
-- **recognise()** (5 connections) — `tools/import_atari_legend.py`
-- **read_export()** (5 connections) — `tools/import_demozoo.py`
-- **prepare()** (5 connections) — `tools/prepare_measurements.py`
-- **mkinitrd.py** (5 connections) — `linux/src/mkinitrd.py`
-- **.test_zip_contains_second_mountable_disk()** (4 connections) — `tools/check_atari_legend.py`
-- **game_label()** (4 connections) — `tools/import_atari_legend.py`
-- **label()** (4 connections) — `tools/import_atari_legend.py`
-- **decode()** (4 connections) — `tools/import_demozoo.py`
-- **.test_archive_and_raw_image_agree()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_failed_publication_cleans_temp()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_literal_null_title()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_sql_whitespace_escapes()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_unterminated_final_insert()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_uppercase_dump_format()** (3 connections) — `tools/check_atari_legend.py`
-- *... and 17 more nodes in this community*
+- **run()** (7 connections) — `tools/run_nova.py`
+- *... and 68 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (14 shared connections)
-- [Community 3](Community_3.md) (11 shared connections)
-- [Community 565](Community_565.md) (6 shared connections)
-- [Community 327](Community_327.md) (4 shared connections)
-- [Community 624](Community_624.md) (4 shared connections)
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 204](Community_204.md) (3 shared connections)
-- [Community 276](Community_276.md) (2 shared connections)
-- [Community 244](Community_244.md) (2 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
-- [Community 497](Community_497.md) (1 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
+- [Community 696](Community_696.md) (65 shared connections)
+- [Community 557](Community_557.md) (41 shared connections)
+- [Community 424](Community_424.md) (25 shared connections)
+- [Community 565](Community_565.md) (15 shared connections)
+- [Community 157](Community_157.md) (10 shared connections)
+- [Community 39](Community_39.md) (9 shared connections)
+- [Community 244](Community_244.md) (9 shared connections)
+- [Community 646](Community_646.md) (8 shared connections)
+- [Community 38](Community_38.md) (8 shared connections)
+- [Community 42](Community_42.md) (7 shared connections)
+- [Community 327](Community_327.md) (7 shared connections)
+- [Community 780](Community_780.md) (6 shared connections)
 
 ## Source Files
 
-- `linux/src/mkinitrd.py`
+- `tools/audit_tos_patches.py`
+- `tools/bench_badmood.py`
+- `tools/bench_badmood_dfb1.py`
 - `tools/check_atari_legend.py`
-- `tools/check_demozoo.py`
+- `tools/grade_census.py`
 - `tools/import_atari_legend.py`
-- `tools/import_demozoo.py`
+- `tools/make_badmood_shareware.py`
+- `tools/make_private_archives.py`
 - `tools/prepare_measurements.py`
+- `tools/run_coremark.py`
+- `tools/run_dspbench.py`
+- `tools/run_nembench.py`
+- `tools/run_nova.py`
 
 ## Audit Trail
 
-- EXTRACTED: 131 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 405 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

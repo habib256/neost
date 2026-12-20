@@ -1,64 +1,57 @@
 # Community 117
 
-> 62 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Ikbd.cpp** (90 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
-- **.firmwareEventTime()** (17 connections) — `src/io/Ikbd.hpp`
-- **.receiveSerialByte()** (15 connections) — `src/io/Ikbd.hpp`
-- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
-- **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
-- **.trace()** (9 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onRxDeliver()** (9 connections) — `src/io/Ikbd.cpp`
-- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
-- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
-- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
-- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
-- **.selectMouseMode()** (6 connections) — `src/io/Ikbd.hpp`
-- **.sendAbsMousePos()** (6 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::onResetResponse()** (6 connections) — `src/io/Ikbd.cpp`
-- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
-- **.cmdLength()** (5 connections) — `src/io/Ikbd.hpp`
-- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
-- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
-- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
-- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
-- **.statusReply()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::sciFramingError()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
-- *... and 37 more nodes in this community*
+- **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
+- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
+- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
+- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.setSndintLevel()** (4 connections) — `src/io/Mfp.hpp`
+- **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
+- **.adcSamplesPsg()** (3 connections) — `src/core/Crossbar.hpp`
+- **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
+- **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
+- **YM2149** (1 connections)
+- **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **accN_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **dc_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **kHpfPerStep** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **kMaxStepsPerSample** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **last_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **step_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **ym_** (1 connections) — `src/core/PsgAdcTap.hpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (49 shared connections)
-- [Community 560](Community_560.md) (21 shared connections)
-- [Community 707](Community_707.md) (19 shared connections)
-- [Community 636](Community_636.md) (14 shared connections)
-- [Community 505](Community_505.md) (6 shared connections)
-- [Community 551](Community_551.md) (6 shared connections)
-- [Community 593](Community_593.md) (4 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 183](Community_183.md) (3 shared connections)
-- [Community 737](Community_737.md) (2 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 133](Community_133.md) (3 shared connections)
+- [Community 802](Community_802.md) (3 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 764](Community_764.md) (1 shared connections)
+- [Community 448](Community_448.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `tests/ikbd_monitor_logic.cpp`
-- `tests/ikbd_pause_logic.cpp`
-- `tests/ikbd_response_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/Crossbar.hpp`
+- `src/core/Machine.cpp`
+- `src/core/PsgAdcTap.hpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 207 (78%)
-- INFERRED: 60 (22%)
+- EXTRACTED: 34 (56%)
+- INFERRED: 27 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

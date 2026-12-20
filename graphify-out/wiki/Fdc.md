@@ -1,13 +1,12 @@
 # Fdc
 
-> God node · 385 connections · `src/io/Fdc.hpp`
+> God node · 336 connections · `src/io/Fdc.hpp`
 
 **Community:** [Community 12](Community_12.md)
 
 ## Connections by Relation
 
 ### contains
-- Fdc.hpp `EXTRACTED`
 - Fdc.hpp `EXTRACTED`
 - FloppyDisk `EXTRACTED`
 - HostMedia `EXTRACTED`
@@ -56,7 +55,7 @@
 - .readMediaCopy() `EXTRACTED`
 - .updateStr() `EXTRACTED`
 - .nextSectorID() `EXTRACTED`
-- *…and 261 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 213 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - Acsi `EXTRACTED`

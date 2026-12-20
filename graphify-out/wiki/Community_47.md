@@ -1,29 +1,63 @@
 # Community 47
 
-> 7 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
-- **.run_case()** (4 connections) — `tools/test_stcpu_driver.py`
-- **.setUp()** (2 connections) — `tools/test_stcpu_driver.py`
-- **.test_bad_arguments()** (2 connections) — `tools/test_stcpu_driver.py`
-- **.test_halted_cpu()** (2 connections) — `tools/test_stcpu_driver.py`
-- **.test_short_rom()** (2 connections) — `tools/test_stcpu_driver.py`
-- **skipUnless** (1 connections)
+- **MoiraALU_cpp.h** (42 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **i64** (26 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **NBIT()** (19 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **ZERO()** (17 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **CLIP()** (15 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::shift()** (8 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::execBitFieldEa()** (7 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
+- **Moira::addsub()** (6 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::execDivLong()** (6 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
+- **Moira::bitfield()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::cmp()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mulls()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mullu()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::bcd()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divlu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divs()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::logic()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::muls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mulu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::setMoveFlags()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::setUndefinedDIVS()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::bit()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::readA()** (3 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (3 shared connections)
+- [Community 2](Community_2.md) (30 shared connections)
+- [Community 112](Community_112.md) (15 shared connections)
+- [Community 411](Community_411.md) (9 shared connections)
+- [Community 203](Community_203.md) (6 shared connections)
+- [Community 26](Community_26.md) (6 shared connections)
+- [Community 16](Community_16.md) (5 shared connections)
+- [Community 215](Community_215.md) (4 shared connections)
+- [Community 28](Community_28.md) (3 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
+- [Community 125](Community_125.md) (2 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
+- [Community 134](Community_134.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/test_stcpu_driver.py`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraALU_cpp.h`
+- `extern/moira/Moira/MoiraDataflow_cpp.h`
+- `extern/moira/Moira/MoiraExec_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 154 (88%)
+- INFERRED: 22 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

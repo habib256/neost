@@ -1,58 +1,68 @@
 # Community 352
 
-> 40 nodes
+> 67 nodes
 
 ## Key Concepts
 
+- **Server.cpp** (35 connections) — `src/headless/Server.cpp`
 - **Observe.hpp** (20 connections) — `src/headless/Observe.hpp`
+- **HeatReport.hpp** (19 connections) — `src/headless/HeatReport.hpp`
 - **JoyScript.hpp** (16 connections) — `src/util/JoyScript.hpp`
 - **Options** (13 connections) — `src/headless/Server.hpp`
+- **WatchSpec.hpp** (13 connections) — `src/core/WatchSpec.hpp`
 - **ProbeSet** (11 connections) — `src/headless/Observe.hpp`
+- **Png.hpp** (10 connections) — `src/util/Png.hpp`
 - **ProbeSpec** (9 connections) — `src/headless/Observe.hpp`
+- **makeDisk()** (9 connections) — `src/util/SpectrumDisk.cpp`
 - **probeFields()** (8 connections) — `src/headless/Observe.hpp`
+- **SpectrumDisk.cpp** (8 connections) — `src/util/SpectrumDisk.cpp`
 - **Server.hpp** (8 connections) — `src/headless/Server.hpp`
+- **Spec** (6 connections) — `src/core/WatchSpec.hpp`
 - **parse()** (6 connections) — `src/util/JoyScript.hpp`
 - **Machine** (6 connections)
 - **probeValue()** (5 connections) — `src/headless/Observe.hpp`
 - **read8()** (5 connections) — `src/headless/Observe.hpp`
 - **parseHexU32()** (5 connections) — `src/util/JoyScript.hpp`
+- **make_disk.cpp** (5 connections) — `tools/paint512/make_disk.cpp`
+- **parse()** (4 connections) — `src/core/WatchSpec.hpp`
+- **parseHex()** (4 connections) — `src/core/WatchSpec.hpp`
 - **addProbe()** (4 connections) — `src/headless/Observe.hpp`
 - **emitProbeLine()** (4 connections) — `src/headless/Observe.hpp`
 - **ramHash()** (4 connections) — `src/headless/Observe.hpp`
-- **string** (4 connections)
-- **parseProbeSpec()** (3 connections) — `src/headless/Observe.hpp`
-- **bitFor()** (2 connections) — `src/util/JoyScript.hpp`
-- **hexDigit()** (2 connections) — `src/util/JoyScript.hpp`
-- **isBlank()** (2 connections) — `src/util/JoyScript.hpp`
-- **string** (2 connections)
-- **vector** (1 connections)
-- **function** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
-- *... and 15 more nodes in this community*
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (10 shared connections)
-- [Community 899](Community_899.md) (8 shared connections)
-- [Community 160](Community_160.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
+- [Community 899](Community_899.md) (18 shared connections)
+- [Community 52](Community_52.md) (16 shared connections)
+- [Community 757](Community_757.md) (15 shared connections)
+- [Community 405](Community_405.md) (14 shared connections)
+- [Community 160](Community_160.md) (4 shared connections)
+- [Community 136](Community_136.md) (4 shared connections)
+- [Community 221](Community_221.md) (4 shared connections)
 - [Community 85](Community_85.md) (2 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 875](Community_875.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 150](Community_150.md) (2 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
+- [Community 693](Community_693.md) (2 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
 
 ## Source Files
 
+- `src/core/WatchSpec.hpp`
+- `src/headless/HeatReport.hpp`
 - `src/headless/Observe.hpp`
+- `src/headless/Server.cpp`
 - `src/headless/Server.hpp`
 - `src/util/JoyScript.hpp`
+- `src/util/Png.hpp`
+- `src/util/SpectrumDisk.cpp`
+- `src/util/SpectrumDisk.hpp`
+- `tools/paint512/make_disk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 194 (97%)
+- INFERRED: 6 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

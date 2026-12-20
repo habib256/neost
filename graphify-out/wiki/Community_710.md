@@ -1,36 +1,39 @@
 # Community 710
 
-> 14 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Entry** (16 connections) — `tests/videl_logic.cpp`
-- **hbb** (1 connections) — `tests/videl_logic.cpp`
-- **hbe** (1 connections) — `tests/videl_logic.cpp`
-- **hdb** (1 connections) — `tests/videl_logic.cpp`
-- **hde** (1 connections) — `tests/videl_logic.cpp`
-- **hht** (1 connections) — `tests/videl_logic.cpp`
-- **hss** (1 connections) — `tests/videl_logic.cpp`
-- **mode** (1 connections) — `tests/videl_logic.cpp`
-- **vbb** (1 connections) — `tests/videl_logic.cpp`
-- **vbe** (1 connections) — `tests/videl_logic.cpp`
-- **vdb** (1 connections) — `tests/videl_logic.cpp`
-- **vde** (1 connections) — `tests/videl_logic.cpp`
-- **vft** (1 connections) — `tests/videl_logic.cpp`
-- **vss** (1 connections) — `tests/videl_logic.cpp`
+- **testAcsiPartitions()** (14 connections) — `tests/acsi_partitions_logic.cpp`
+- **.unmountTarget()** (12 connections) — `src/io/Acsi.hpp`
+- **.mount()** (11 connections) — `src/io/Acsi.hpp`
+- **.replaceImage()** (9 connections) — `src/io/Acsi.hpp`
+- **string** (3 connections)
+- **main()** (2 connections) — `tests/acsi_partitions_logic.cpp`
 
 ## Relationships
 
-- [Community 284](Community_284.md) (3 shared connections)
+- [Community 103](Community_103.md) (17 shared connections)
+- [Community 548](Community_548.md) (3 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 775](Community_775.md) (2 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 834](Community_834.md) (2 shared connections)
+- [Community 57](Community_57.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 53](Community_53.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/videl_logic.cpp`
+- `src/io/Acsi.hpp`
+- `tests/acsi_partitions_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (29%)
+- INFERRED: 30 (71%)
 - AMBIGUOUS: 0 (0%)
 
 ---

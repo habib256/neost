@@ -1,12 +1,13 @@
 # Community 434
 
-> 24 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **** (28 connections) — `src/io/JoystickInput.hpp`
 - **** (15 connections) — `src/io/StJoyBits.hpp`
 - **compose()** (7 connections) — `src/io/JoystickInput.hpp`
+- **JoyMap.cpp** (7 connections) — `src/gui/JoyMap.cpp`
 - **debug()** (4 connections) — `src/io/JoystickInput.hpp`
 - **readStick()** (4 connections) — `src/io/JoystickInput.hpp`
 - **resolveAssign()** (4 connections) — `src/io/JoystickInput.hpp`
@@ -31,29 +32,30 @@
 
 ## Relationships
 
-- [Community 757](Community_757.md) (4 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
 - [Community 405](Community_405.md) (2 shared connections)
 - [Community 899](Community_899.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
 - [Community 68](Community_68.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 775](Community_775.md) (2 shared connections)
 - [Community 98](Community_98.md) (1 shared connections)
-- [Community 588](Community_588.md) (1 shared connections)
 - [Community 428](Community_428.md) (1 shared connections)
 - [Community 294](Community_294.md) (1 shared connections)
 - [Community 223](Community_223.md) (1 shared connections)
 - [Community 85](Community_85.md) (1 shared connections)
-- [Community 299](Community_299.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `src/gui/JoyMap.cpp`
 - `src/io/JoystickInput.hpp`
 - `src/io/StJoyBits.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 50 (89%)
-- INFERRED: 6 (11%)
+- EXTRACTED: 56 (90%)
+- INFERRED: 6 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

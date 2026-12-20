@@ -1,61 +1,53 @@
 # Community 37
 
-> 71 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **Écarts voulus — ne pas réaligner** (17 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
-- **.updateStr()** (16 connections) — `src/io/Fdc.hpp`
-- **.cmdComplete()** (15 connections) — `src/io/Fdc.hpp`
-- **.readTrackStx()** (15 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
-- **.fifoPush()** (13 connections) — `src/io/Fdc.hpp`
-- **.readTrackST()** (13 connections) — `src/io/Fdc.hpp`
-- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
-- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
-- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
-- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
-- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
-- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
-- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateRestore()** (10 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateSeek()** (10 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateStep()** (10 connections) — `src/io/Fdc.cpp`
-- **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
-- **.stOverrideFromBuffer()** (9 connections) — `src/io/Fdc.hpp`
-- **.stepHead()** (9 connections) — `src/io/Fdc.hpp`
-- *... and 46 more nodes in this community*
+- **** (60 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80** (39 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float_status** (37 connections) — `src/io/SoftFloatFpsp.hpp`
+- **packFloatx80()** (27 connections) — `src/io/SoftFloatFpsp.hpp`
+- **propagateFloatx80NaNOneArg()** (25 connections) — `src/io/SoftFloatFpsp.hpp`
+- **extractFloatx80Exp()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
+- **extractFloatx80Frac()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
+- **extractFloatx80Sign()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float_raise()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_etox()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_logn()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float64_to_floatx80()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_lognp1()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_sinh()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **resetPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **setPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float32_to_floatx80()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_add()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_etoxm1()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_mul()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_tan()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_acos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_asin()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_atan()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_cos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (74 shared connections)
-- [Community 91](Community_91.md) (63 shared connections)
-- [Community 51](Community_51.md) (10 shared connections)
-- [Community 296](Community_296.md) (8 shared connections)
-- [Community 57](Community_57.md) (2 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 389](Community_389.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 357](Community_357.md) (1 shared connections)
+- [Community 15](Community_15.md) (15 shared connections)
+- [Community 790](Community_790.md) (3 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `src/io/SoftFloatFpsp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 258 (72%)
-- INFERRED: 101 (28%)
+- EXTRACTED: 469 (97%)
+- INFERRED: 15 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

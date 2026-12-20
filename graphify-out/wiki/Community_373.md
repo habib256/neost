@@ -1,36 +1,44 @@
 # Community 373
 
-> 12 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **VideoGeometry** (10 connections) — `src/core/Shifter.hpp`
-- **Frame** (6 connections) — `src/core/Shifter.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
-- **displayLines** (1 connections) — `src/core/Shifter.hpp`
-- **dispStartLine** (1 connections) — `src/core/Shifter.hpp`
-- **lineEndCycle** (1 connections) — `src/core/Shifter.hpp`
-- **linesPerFrame** (1 connections) — `src/core/Shifter.hpp`
-- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
-- **geo** (1 connections) — `src/core/Shifter.hpp`
-- **mode** (1 connections) — `src/core/Shifter.hpp`
-- **startRes** (1 connections) — `src/core/Shifter.hpp`
-- **sync** (1 connections) — `src/core/Shifter.hpp`
+- **LineMode** (14 connections) — `src/core/Videl.hpp`
+- **.renderPixels()** (14 connections) — `src/core/Videl.hpp`
+- **.borderColor()** (9 connections) — `src/core/Videl.hpp`
+- **.lineFetch()** (8 connections) — `src/core/Videl.hpp`
+- **.bppOf()** (7 connections) — `src/core/Videl.hpp`
+- **.lineAdvance()** (6 connections) — `src/core/Videl.hpp`
+- **.falconArgb()** (4 connections) — `src/core/Videl.hpp`
+- **Videl::currentMode()** (3 connections) — `src/core/Videl.cpp`
+- **steToArgb()** (3 connections) — `src/core/Videl.cpp`
+- **lwd** (1 connections) — `src/core/Videl.hpp`
+- **prefetch** (1 connections) — `src/core/Videl.hpp`
+- **scroll** (1 connections) — `src/core/Videl.hpp`
+- **spshift** (1 connections) — `src/core/Videl.hpp`
+- **stShift** (1 connections) — `src/core/Videl.hpp`
+- **stShifter** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
+- [Community 245](Community_245.md) (12 shared connections)
+- [Community 82](Community_82.md) (8 shared connections)
+- [Community 413](Community_413.md) (5 shared connections)
+- [Community 284](Community_284.md) (2 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `src/core/Videl.cpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 36 (69%)
+- INFERRED: 16 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

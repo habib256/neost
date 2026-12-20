@@ -1,38 +1,27 @@
 # Community 745
 
-> 10 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **printTop()** (10 connections) — `src/headless/HeatReport.hpp`
-- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
-- **symbolSuffix()** (5 connections) — `src/headless/HeatReport.hpp`
-- **displayAddress()** (4 connections) — `src/headless/HeatReport.hpp`
-- **Bus** (2 connections)
-- **HeatMap** (2 connections)
-- **SymbolTable** (2 connections)
-- **string** (1 connections)
-- **Machine** (1 connections)
-- **Options** (1 connections)
+- **Steem SSE, second témoin** (5 connections) — `docs/STEEM_DIVERGENCES.md`
+- **Corrigé dans NeoST** (1 connections) — `docs/STEEM_DIVERGENCES.md`
+- **À instruire** (1 connections) — `docs/STEEM_DIVERGENCES.md`
+- **Écarté** (1 connections) — `docs/STEEM_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 121](Community_121.md) (3 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/HeatReport.hpp`
+- `docs/STEEM_DIVERGENCES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (74%)
-- INFERRED: 6 (26%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

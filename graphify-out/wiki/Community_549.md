@@ -1,10 +1,9 @@
 # Community 549
 
-> 17 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **stx_raw_track_overlay_logic.cpp** (24 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 - **testStxRawTrackOverlay()** (9 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 - **Checks** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 - **checkDump()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
@@ -24,11 +23,9 @@
 
 ## Relationships
 
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 229](Community_229.md) (4 shared connections)
+- [Community 899](Community_899.md) (11 shared connections)
+- [Community 229](Community_229.md) (3 shared connections)
 - [Community 85](Community_85.md) (1 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
 
 ## Source Files
 
@@ -36,8 +33,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 50 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 37 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

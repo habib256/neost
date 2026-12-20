@@ -1,6 +1,6 @@
 # Community 104
 
-> 50 nodes
+> 49 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,23 @@
 - **digest()** (4 connections) — `tools/run_video_sequences.py`
 - **signature()** (4 connections) — `tools/run_video_sequences.py`
 - **.test_video_detects_single_bad_frame_and_missing_frame()** (3 connections) — `tools/check_compare_titles.py`
-- *... and 25 more nodes in this community*
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (20 shared connections)
-- [Community 3](Community_3.md) (17 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
+- [Community 696](Community_696.md) (17 shared connections)
+- [Community 557](Community_557.md) (13 shared connections)
+- [Community 424](Community_424.md) (5 shared connections)
+- [Community 38](Community_38.md) (3 shared connections)
+- [Community 268](Community_268.md) (2 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 - [Community 253](Community_253.md) (1 shared connections)
 - [Community 397](Community_397.md) (1 shared connections)
 - [Community 252](Community_252.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `tools/check_compare_titles.py`
 - `tools/check_suite_result.py`
 - `tools/run_etalons.py`
@@ -52,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 144 (97%)
+- EXTRACTED: 143 (97%)
 - INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 

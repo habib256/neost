@@ -1,6 +1,6 @@
 # Community 244
 
-> 65 nodes
+> 72 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,8 @@
 - **workstation_media.py** (12 connections) — `tools/workstation_media.py`
 - **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
 - **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
+- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
+- **extract()** (8 connections) — `tools/demo_corpus.py`
 - **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
 - **fetch()** (7 connections) — `tools/demo_corpus.py`
 - **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
@@ -27,35 +29,34 @@
 - **main()** (5 connections) — `tools/run_falcon_demos.py`
 - **Archive** (4 connections) — `tools/workstation_media.py`
 - **fat12_root_files()** (4 connections) — `tools/demo_corpus.py`
-- **msa_to_st()** (4 connections) — `tools/demo_corpus.py`
-- **resolve()** (4 connections) — `tools/demo_corpus.py`
-- *... and 40 more nodes in this community*
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (31 shared connections)
-- [Community 327](Community_327.md) (9 shared connections)
-- [Community 125](Community_125.md) (6 shared connections)
+- [Community 696](Community_696.md) (21 shared connections)
+- [Community 646](Community_646.md) (10 shared connections)
+- [Community 268](Community_268.md) (9 shared connections)
+- [Community 424](Community_424.md) (7 shared connections)
 - [Community 565](Community_565.md) (5 shared connections)
-- [Community 780](Community_780.md) (3 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 120](Community_120.md) (2 shared connections)
-- [Community 118](Community_118.md) (2 shared connections)
-- [Community 268](Community_268.md) (2 shared connections)
+- [Community 38](Community_38.md) (4 shared connections)
+- [Community 42](Community_42.md) (3 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
 - [Community 254](Community_254.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/demo_corpus.py`
 - `tools/run_falcon_demos.py`
+- `tools/run_libretro.py`
 - `tools/workstation_media.py`
 
 ## Audit Trail
 
-- EXTRACTED: 166 (97%)
-- INFERRED: 6 (3%)
+- EXTRACTED: 178 (96%)
+- INFERRED: 7 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

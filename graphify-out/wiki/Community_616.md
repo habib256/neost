@@ -1,36 +1,29 @@
 # Community 616
 
-> 13 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **case_load_unload_cycles()** (7 connections) — `tools/run_libretro.py`
-- **case_halt_recovery()** (5 connections) — `tools/run_libretro.py`
-- **diagnostic_cartridge()** (5 connections) — `tools/run_libretro.py`
-- **case_megaste_coprocessor()** (4 connections) — `tools/run_libretro.py`
-- **_live_heap_kb()** (3 connections) — `tools/run_libretro.py`
-- **_fd_count()** (2 connections) — `tools/run_libretro.py`
-- **restarts()** (1 connections) — `tools/run_libretro.py`
-- **cycle()** (1 connections) — `tools/run_libretro.py`
-- **ROM de diagnostic Atari, code superviseur à $FA0004.** (1 connections) — `tools/run_libretro.py`
-- **Un double bus fault arrête le MPU. STOP reste une instruction d'attente normale.** (1 connections) — `tools/run_libretro.py`
-- **Le CIR du 68881 répond à l'invité uniquement avec le socket peuplé.** (1 connections) — `tools/run_libretro.py`
-- **Octets alloués et non rendus (pas la mémoire résidente, que l'allocateur garde)…** (1 connections) — `tools/run_libretro.py`
-- **Chargements, déchargements, deinit et init répétés : ni descripteur de fichier…** (1 connections) — `tools/run_libretro.py`
+- **Phase** (8 connections) — `src/WorkstationBoot.hpp`
+- **Alert** (1 connections) — `src/WorkstationBoot.hpp`
+- **Confirm** (1 connections) — `src/WorkstationBoot.hpp`
+- **Idle** (1 connections) — `src/WorkstationBoot.hpp`
+- **Keys** (1 connections) — `src/WorkstationBoot.hpp`
+- **NoAlert** (1 connections) — `src/WorkstationBoot.hpp`
+- **NoAnswer** (1 connections) — `src/WorkstationBoot.hpp`
+- **Waiting** (1 connections) — `src/WorkstationBoot.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (9 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 382](Community_382.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/WorkstationBoot.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

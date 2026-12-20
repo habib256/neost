@@ -1,53 +1,64 @@
 # Community 299
 
-> 17 nodes
+> 34 nodes
 
 ## Key Concepts
 
 - **DEV.md — Guide développeur NeoST** (18 connections) — `DEV.md`
-- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (9 connections) — `docs/HATARI_MAPPING.md`
+- **Scu** (17 connections) — `src/io/Scu.hpp`
+- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
+- **Architecture** (8 connections) — `DEV.md`
+- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
 - **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
-- **Le CPU (Moira, cycle-exact)** (6 connections) — `DEV.md`
+- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
 - **Disque dur GEMDOS (`GemdosHd`)** (5 connections) — `DEV.md`
-- **.serialize()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.wrScu()** (4 connections) — `src/core/Bus.hpp`
 - **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.disassemble()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **.rdScu()** (3 connections) — `src/core/Bus.hpp`
+- **.read8()** (3 connections) — `src/io/Scu.hpp`
 - **Le Bus** (3 connections) — `DEV.md`
-- **Ajouter / modifier un composant** (1 connections) — `DEV.md`
-- **Bisect** (1 connections) — `DEV.md`
-- **Campagnes locales ST et STE** (1 connections) — `DEV.md`
-- **Chaîne d'interruption (subtile)** (1 connections) — `DEV.md`
-- **Pièges matériels (vérifiés en debug)** (1 connections) — `DEV.md`
-- **Tester sans interrompre le bureau** (1 connections) — `DEV.md`
-- **IKBD — cadence commune et monitoring (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
-- **IKBD — PAUSE et octet SCI engagé (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
+- **.read8()** (2 connections) — `src/core/MmuGlue.hpp`
+- **.write8()** (2 connections) — `src/core/MmuGlue.hpp`
+- **.write8()** (2 connections) — `src/io/Scu.hpp`
+- **tag** (1 connections) — `src/core/Bus.hpp`
+- **valid** (1 connections) — `src/core/Bus.hpp`
+- **value** (1 connections) — `src/core/Bus.hpp`
+- **memConfig_** (1 connections) — `src/core/MmuGlue.hpp`
+- **gpr1** (1 connections) — `src/io/Scu.hpp`
+- **gpr2** (1 connections) — `src/io/Scu.hpp`
+- **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
+- **sysIntMask** (1 connections) — `src/io/Scu.hpp`
+- **sysIntState** (1 connections) — `src/io/Scu.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 17](Community_17.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 764](Community_764.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
-- [Community 690](Community_690.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 767](Community_767.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 296](Community_296.md) (6 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 153](Community_153.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
+- [Community 103](Community_103.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 197](Community_197.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `DEV.md`
-- `docs/HATARI_MAPPING.md`
-- `extern/moira/Moira/Moira.h`
+- `src/core/Bus.hpp`
+- `src/core/MmuGlue.hpp`
 - `src/io/GemdosHd.hpp`
+- `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (52%)
-- INFERRED: 25 (48%)
+- EXTRACTED: 50 (58%)
+- INFERRED: 36 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

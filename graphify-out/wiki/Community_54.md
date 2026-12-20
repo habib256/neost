@@ -1,61 +1,55 @@
 # Community 54
 
-> 66 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Core** (55 connections) — `tools/libretro_frontend.py`
-- **.load()** (22 connections) — `tools/libretro_frontend.py`
-- **.run()** (22 connections) — `tools/libretro_frontend.py`
-- **sandbox()** (22 connections) — `tools/run_libretro.py`
-- **case_ikbd_real_keyboard()** (17 connections) — `tools/run_libretro.py`
-- **case_gemdos_second_instance()** (14 connections) — `tools/run_libretro.py`
-- **.close()** (13 connections) — `tools/libretro_frontend.py`
-- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
-- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
-- **.load_state()** (12 connections) — `tools/libretro_frontend.py`
-- **.save_state()** (12 connections) — `tools/libretro_frontend.py`
-- **case_autostart_state_new_instance()** (12 connections) — `tools/run_libretro.py`
-- **case_gemdos_manual_load_keeps()** (12 connections) — `tools/run_libretro.py`
-- **case_second_instance_media()** (12 connections) — `tools/run_libretro.py`
-- **run_one()** (10 connections) — `tools/libretro_corpus.py`
-- **append_prg()** (10 connections) — `tools/run_libretro.py`
-- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
-- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
-- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
-- **case_gemdos_state_other_player()** (9 connections) — `tools/run_libretro.py`
-- **case_state_other_tos()** (9 connections) — `tools/run_libretro.py`
-- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
-- **sysvars()** (7 connections) — `tools/run_libretro.py`
-- **free_program()** (7 connections) — `tools/run_libretro.py`
-- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
-- *... and 41 more nodes in this community*
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
+- **IoBlock** (6 connections) — `src/core/Bus.hpp`
+- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
+- **MmioRange** (5 connections) — `src/core/Bus.hpp`
+- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
+- **Bus::machineIoBlocks()** (4 connections) — `src/core/Bus.cpp`
+- **.mbit()** (4 connections) — `src/core/Bus.hpp`
+- **.mmioChipAt()** (4 connections) — `src/core/Bus.hpp`
+- **size_t** (4 connections)
+- **vector** (3 connections)
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **longName** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **machines** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (23 shared connections)
-- [Community 125](Community_125.md) (15 shared connections)
-- [Community 197](Community_197.md) (11 shared connections)
-- [Community 113](Community_113.md) (8 shared connections)
-- [Community 252](Community_252.md) (8 shared connections)
-- [Community 39](Community_39.md) (7 shared connections)
-- [Community 696](Community_696.md) (6 shared connections)
-- [Community 729](Community_729.md) (6 shared connections)
-- [Community 170](Community_170.md) (4 shared connections)
-- [Community 118](Community_118.md) (3 shared connections)
-- [Community 120](Community_120.md) (2 shared connections)
-- [Community 641](Community_641.md) (2 shared connections)
+- [Community 14](Community_14.md) (10 shared connections)
+- [Community 296](Community_296.md) (9 shared connections)
+- [Community 49](Community_49.md) (3 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 299](Community_299.md) (1 shared connections)
+- [Community 779](Community_779.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_corpus.py`
-- `tools/libretro_frontend.py`
-- `tools/run_libretro.py`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 167 (65%)
-- INFERRED: 89 (35%)
+- EXTRACTED: 43 (78%)
+- INFERRED: 12 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

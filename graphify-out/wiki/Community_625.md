@@ -1,6 +1,6 @@
 # Community 625
 
-> 20 nodes
+> 18 nodes
 
 ## Key Concepts
 
@@ -11,7 +11,6 @@
 - **.resumeFromBreak()** (4 connections) — `src/io/Dsp56001.hpp`
 - **.frameInProgress()** (4 connections) — `src/core/Machine.hpp`
 - **crosshair()** (4 connections) — `src/gui/BeamInspector.cpp`
-- **stColour()** (4 connections) — `src/gui/BeamInspector.cpp`
 - **array** (4 connections)
 - **.frameStartPaletteView()** (3 connections) — `src/core/Shifter.hpp`
 - **App** (3 connections)
@@ -22,23 +21,22 @@
 - **on** (1 connections) — `src/core/Shifter.hpp`
 - **ImDrawList** (1 connections)
 - **ImVec2** (1 connections)
-- **ImVec4** (1 connections)
 - **Target** (1 connections)
 
 ## Relationships
 
 - [Community 5](Community_5.md) (5 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
 - [Community 131](Community_131.md) (2 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
 - [Community 160](Community_160.md) (2 shared connections)
 - [Community 447](Community_447.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
 - [Community 98](Community_98.md) (2 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
 - [Community 52](Community_52.md) (1 shared connections)
+- [Community 645](Community_645.md) (1 shared connections)
 - [Community 88](Community_88.md) (1 shared connections)
-- [Community 697](Community_697.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 32 (62%)
-- INFERRED: 20 (38%)
+- EXTRACTED: 29 (59%)
+- INFERRED: 20 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,65 +1,61 @@
 # Community 51
 
-> 37 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **.read8()** (64 connections) — `src/io/Fdc.hpp`
-- **Rig** (19 connections) — `tests/fdc_register_logic.cpp`
-- **FDC WD1772 et DMA** (14 connections) — `docs/MAME_DIVERGENCES.md`
-- **.executeCommand()** (13 connections) — `src/io/Fdc.hpp`
-- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (12 connections) — `docs/HATARI_DIVERGENCES.md`
-- **3. FDC WD1772, DMA, STX, IPF — `Fdc.cpp`, `StxImage.cpp`, `WrittenTrack.cpp`, `IpfImage.cpp` ↔ `fdc.c`, `floppies/stx.c`, `msa.c`, `dim.c`, `ipf.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
-- **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
-- **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
-- **.refreshDriveSide()** (6 connections) — `src/io/Fdc.hpp`
-- **.registerWait()** (6 connections) — `src/io/Fdc.hpp`
-- **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
-- **.applyFastFdc()** (4 connections) — `src/io/Fdc.hpp`
-- **.dmaResetFifo()** (4 connections) — `src/io/Fdc.hpp`
-- **.dmaStatusWord()** (3 connections) — `src/io/Fdc.hpp`
-- **.fdcClearIrq()** (3 connections) — `src/io/Fdc.hpp`
-- **.updateMotorStop()** (3 connections) — `src/io/Fdc.hpp`
-- **.mode()** (3 connections) — `tests/fdc_register_logic.cpp`
-- **.data()** (3 connections) — `tests/fdc_register_logic.cpp`
-- **.address()** (3 connections) — `tests/fdc_register_logic.cpp`
-- **.command()** (3 connections) — `tests/fdc_register_logic.cpp`
-- **.busy()** (3 connections) — `tests/fdc_register_logic.cpp`
-- **.setPclkHz()** (3 connections) — `src/io/Scc.hpp`
-- **cmdType()** (3 connections) — `src/io/Fdc.cpp`
-- **.indexState()** (2 connections) — `src/io/Fdc.hpp`
-- *... and 12 more nodes in this community*
+- **drawConfigWindow()** (53 connections) — `src/gui/ConfigWindow.cpp`
+- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
+- **archiveCacheRoot()** (9 connections) — `src/gui/App.cpp`
+- **scanRoms()** (9 connections) — `src/gui/ConfigWindow.cpp`
+- **tosPaths()** (9 connections) — `src/gui/ConfigWindow.cpp`
+- **string** (9 connections)
+- **pickMachineForRom()** (8 connections) — `src/gui/ConfigWindow.cpp`
+- **falconBootRezUi()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **pickRomForMachine()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **drawDiskLibraryWindow()** (6 connections) — `src/gui/ConfigWindow.cpp`
+- **sameRom()** (6 connections) — `src/gui/ConfigWindow.cpp`
+- **ConfigUi** (6 connections)
+- **distinctRomsDir()** (5 connections) — `src/gui/ConfigWindow.cpp`
+- **machineLabel()** (5 connections) — `src/gui/ConfigWindow.cpp`
+- **pickRomForPreset()** (5 connections) — `src/gui/ConfigWindow.cpp`
+- **drawNetworkPage()** (5 connections) — `src/gui/MediaPages.cpp`
+- **MidiOutHost::portAvailable()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **seedPendingHardware()** (4 connections) — `src/gui/ConfigWindow.cpp`
+- **falconRezLabel()** (3 connections) — `src/gui/ConfigWindow.cpp`
+- **falconRezMode()** (2 connections) — `src/gui/ConfigWindow.cpp`
+- **vector** (2 connections)
+- **App** (2 connections)
+- **path** (2 connections)
+- **MachinePreset** (1 connections)
 
 ## Relationships
 
-- [Community 12](Community_12.md) (20 shared connections)
-- [Community 127](Community_127.md) (11 shared connections)
-- [Community 37](Community_37.md) (10 shared connections)
-- [Community 91](Community_91.md) (9 shared connections)
-- [Community 296](Community_296.md) (6 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 593](Community_593.md) (3 shared connections)
-- [Community 764](Community_764.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 471](Community_471.md) (2 shared connections)
-- [Community 140](Community_140.md) (2 shared connections)
-- [Community 464](Community_464.md) (2 shared connections)
+- [Community 541](Community_541.md) (20 shared connections)
+- [Community 757](Community_757.md) (16 shared connections)
+- [Community 49](Community_49.md) (12 shared connections)
+- [Community 775](Community_775.md) (7 shared connections)
+- [Community 290](Community_290.md) (6 shared connections)
+- [Community 100](Community_100.md) (4 shared connections)
+- [Community 4](Community_4.md) (4 shared connections)
+- [Community 44](Community_44.md) (3 shared connections)
+- [Community 151](Community_151.md) (3 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 160](Community_160.md) (2 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/Scc.hpp`
-- `tests/fdc_register_logic.cpp`
+- `src/audio/MidiOutHost.cpp`
+- `src/core/MachineType.hpp`
+- `src/gui/App.cpp`
+- `src/gui/ConfigWindow.cpp`
+- `src/gui/MediaPages.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 61 (35%)
-- INFERRED: 111 (65%)
+- EXTRACTED: 77 (57%)
+- INFERRED: 59 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

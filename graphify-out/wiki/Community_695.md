@@ -4,27 +4,28 @@
 
 ## Key Concepts
 
-- **Fault** (7 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::lastFault()** (3 connections) — `src/core/Cpu68k.cpp`
-- **addr** (1 connections) — `src/core/Cpu68k.hpp`
-- **pc** (1 connections) — `src/core/Cpu68k.hpp`
-- **valid** (1 connections) — `src/core/Cpu68k.hpp`
-- **vector** (1 connections) — `src/core/Cpu68k.hpp`
-- **write** (1 connections) — `src/core/Cpu68k.hpp`
+- **make_blitter_test.py** (8 connections) — `tools/make_blitter_test.py`
+- **dbra()** (3 connections) — `tools/make_blitter_test.py`
+- **w()** (3 connections) — `tools/make_blitter_test.py`
+- **bra_s()** (2 connections) — `tools/make_blitter_test.py`
+- **l()** (2 connections) — `tools/make_blitter_test.py`
+- **label()** (2 connections) — `tools/make_blitter_test.py`
+- **wsum()** (2 connections) — `tools/make_blitter_test.py`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (3 shared connections)
+- [Community 42](Community_42.md) (4 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
+- `tools/make_blitter_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

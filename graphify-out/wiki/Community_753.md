@@ -20,13 +20,12 @@
 ## Relationships
 
 - [Community 191](Community_191.md) (5 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
 - [Community 85](Community_85.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
 - [Community 183](Community_183.md) (1 shared connections)
 - [Community 587](Community_587.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 

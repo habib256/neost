@@ -25,9 +25,10 @@
 
 ## Relationships
 
-- [Community 175](Community_175.md) (11 shared connections)
-- [Community 752](Community_752.md) (6 shared connections)
+- [Community 175](Community_175.md) (13 shared connections)
 - [Community 683](Community_683.md) (2 shared connections)
+- [Community 752](Community_752.md) (2 shared connections)
+- [Community 596](Community_596.md) (2 shared connections)
 - [Community 486](Community_486.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 - [Community 183](Community_183.md) (1 shared connections)

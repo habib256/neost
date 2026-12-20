@@ -1,35 +1,24 @@
 # Community 786
 
-> 8 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **DisasmNav.hpp** (16 connections) — `src/core/DisasmNav.hpp`
-- **View** (4 connections) — `src/core/DisasmNav.hpp`
-- **Step** (3 connections) — `src/core/DisasmNav.hpp`
-- **addr** (1 connections) — `src/core/DisasmNav.hpp`
-- **sure** (1 connections) — `src/core/DisasmNav.hpp`
-- **cursor** (1 connections) — `src/core/DisasmNav.hpp`
-- **rows** (1 connections) — `src/core/DisasmNav.hpp`
-- **top** (1 connections) — `src/core/DisasmNav.hpp`
+- **retro_log_callback** (3 connections) — `src/libretro/libretro.h`
+- **retro_log_printf_t** (1 connections)
+- **log** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 298](Community_298.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 587](Community_587.md) (2 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 839](Community_839.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DisasmNav.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

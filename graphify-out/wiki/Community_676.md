@@ -1,11 +1,10 @@
 # Community 676
 
-> 10 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **Les extensions, une par une** (10 connections) — `docs/EXTENSIONS.md`
-- **etherNecDriverOnFloppy()** (4 connections) — `src/io/FloppyCatalog.cpp`
 - **Clé Steinberg — dongle Cubase sur le port cartouche (`--dongle`, GUI Dongles)** (4 connections) — `docs/EXTENSIONS.md`
 - **Modem Hayes sur RS-232 (`--modem`, GUI Network)** (3 connections) — `docs/EXTENSIONS.md`
 - **EtherNEC — NE2000 sur le port cartouche (`--ethernec`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
@@ -17,27 +16,25 @@
 
 ## Relationships
 
-- [Community 674](Community_674.md) (2 shared connections)
-- [Community 654](Community_654.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 93](Community_93.md) (1 shared connections)
 - [Community 25](Community_25.md) (1 shared connections)
 - [Community 290](Community_290.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 674](Community_674.md) (1 shared connections)
 - [Community 100](Community_100.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/EXTENSIONS.md`
-- `src/io/FloppyCatalog.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (71%)
-- INFERRED: 6 (29%)
+- EXTRACTED: 12 (67%)
+- INFERRED: 6 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

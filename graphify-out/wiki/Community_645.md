@@ -1,41 +1,40 @@
 # Community 645
 
-> 12 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
-- **follow()** (8 connections) — `tests/hog_rig.hpp`
-- **unpark()** (7 connections) — `tests/hog_rig.hpp`
-- **park()** (6 connections) — `tests/hog_rig.hpp`
-- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
-- **bare()** (5 connections) — `tests/hog_rig.hpp`
-- **boot()** (5 connections) — `tests/hog_rig.hpp`
-- **Machine** (5 connections)
-- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
-- **resign()** (3 connections) — `tests/hog_rig.hpp`
-- **vector** (3 connections)
-- **unique_ptr** (2 connections)
+- **.stColorToArgb()** (14 connections) — `src/core/Shifter.hpp`
+- **preview()** (5 connections) — `src/gui/PaintFiles.cpp`
+- **stColour()** (4 connections) — `src/gui/BeamInspector.cpp`
+- **spectrumPen()** (4 connections) — `src/gui/PaintFiles.cpp`
+- **.decode()** (3 connections) — `src/gui/PaintFiles.cpp`
+- **.pixels()** (2 connections) — `src/gui/PaintFiles.cpp`
+- **ImVec4** (1 connections)
 
 ## Relationships
 
-- [Community 899](Community_899.md) (6 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 764](Community_764.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 470](Community_470.md) (1 shared connections)
+- [Community 248](Community_248.md) (5 shared connections)
+- [Community 693](Community_693.md) (3 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
+- [Community 182](Community_182.md) (2 shared connections)
+- [Community 289](Community_289.md) (2 shared connections)
 - [Community 183](Community_183.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 625](Community_625.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/hog_rig.hpp`
-- `tests/state_refusal_logic.cpp`
+- `src/core/Shifter.hpp`
+- `src/gui/BeamInspector.cpp`
+- `src/gui/PaintFiles.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (65%)
-- INFERRED: 15 (35%)
+- EXTRACTED: 24 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

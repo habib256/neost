@@ -1,51 +1,36 @@
 # Community 503
 
-> 19 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **.journalRestore()** (13 connections) — `src/io/GemdosHd.hpp`
-- **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
-- **.extraAttrOf()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.hostJournalSettle()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.journalTouch()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.setExtraAttr()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.hostJournalRollback()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.journalRename()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.renameHostEntry()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.journalTrim()** (4 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
-- **GemdosHd::hostJournalMark()** (4 connections) — `src/io/GemdosHd.cpp`
-- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.unforceFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
-- **Machine::diskSettle()** (3 connections) — `src/core/Machine.cpp`
-- **hostAttrRead()** (3 connections) — `src/io/GemdosHd.cpp`
-- **.closeInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.forgetInfHandles()** (2 connections) — `src/io/GemdosHd.hpp`
-- **errno2gemdos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **fpu_decimal_oracle.cpp** (14 connections) — `tests/fpu_decimal_oracle.cpp`
+- **check()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **main()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **packedOutput()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **raw()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **oracleStatus()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
+- **packedInput()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
+- **flags()** (4 connections) — `tests/fpu_decimal_oracle.cpp`
+- **random64()** (2 connections) — `tests/fpu_decimal_oracle.cpp`
+- **softfloat** (1 connections)
 
 ## Relationships
 
-- [Community 483](Community_483.md) (16 shared connections)
-- [Community 17](Community_17.md) (16 shared connections)
-- [Community 95](Community_95.md) (7 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 485](Community_485.md) (1 shared connections)
-- [Community 702](Community_702.md) (1 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 193](Community_193.md) (1 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 183](Community_183.md) (2 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.cpp`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `tests/fpu_decimal_oracle.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (67%)
-- INFERRED: 24 (33%)
+- EXTRACTED: 32 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

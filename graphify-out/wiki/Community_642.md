@@ -1,10 +1,11 @@
 # Community 642
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
 - **Visibilité et contacts** (12 connections) — `docs/outreach.md`
+- **outreach.md** (4 connections) — `docs/outreach.md`
 - **Vidéos NeoST 0.7.6 — premier montage du 12 décembre 2026** (3 connections) — `docs/outreach.md`
 - **A. Wikis techniques** (1 connections) — `docs/outreach.md`
 - **Avant de proposer un lieu** (1 connections) — `docs/outreach.md`
@@ -21,7 +22,8 @@
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 232](Community_232.md) (2 shared connections)
+- [Community 110](Community_110.md) (1 shared connections)
 
 ## Source Files
 
@@ -29,7 +31,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
+- EXTRACTED: 17 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

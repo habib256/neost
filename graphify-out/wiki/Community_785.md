@@ -1,31 +1,27 @@
 # Community 785
 
-> 8 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **DiskKeep** (11 connections) — `src/core/Machine.hpp`
-- **UndoKeep** (1 connections)
-- **acsi** (1 connections) — `src/core/Machine.hpp`
-- **gemdos** (1 connections) — `src/core/Machine.hpp`
-- **ide** (1 connections) — `src/core/Machine.hpp`
-- **scsi** (1 connections) — `src/core/Machine.hpp`
-- **usb** (1 connections) — `src/core/Machine.hpp`
-- **UndoKeep** (1 connections)
+- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
+- **delay()** (3 connections) — `tools/make_rtl_screen.py`
+- **w()** (3 connections) — `tools/make_rtl_screen.py`
+- **trick()** (2 connections) — `tools/make_rtl_screen.py`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 147](Community_147.md) (1 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
+- `tools/make_rtl_screen.py`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 7 (88%)
+- INFERRED: 1 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

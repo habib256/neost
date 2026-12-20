@@ -1,61 +1,59 @@
 # Community 48
 
-> 26 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **string** (14 connections)
-- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **.loadTos()** (12 connections) — `src/core/Bus.hpp`
-- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
-- **printerApply()** (8 connections) — `src/gui/PrinterWindow.cpp`
-- **.loadCart()** (7 connections) — `src/core/Machine.hpp`
-- **.loadCart()** (6 connections) — `src/core/Bus.hpp`
-- **.loadDisk()** (6 connections) — `src/core/Machine.hpp`
-- **.loadTos()** (6 connections) — `src/core/Machine.hpp`
-- **.changeIdeCdRom()** (5 connections) — `src/core/Machine.hpp`
-- **.pagePrinter()** (4 connections) — `src/core/Machine.hpp`
-- **.printerModel()** (4 connections) — `src/core/Machine.hpp`
-- **printerPagesDefaultDir()** (4 connections) — `src/gui/PrinterWindow.cpp`
-- **.printerPagesDir()** (3 connections) — `src/core/Machine.hpp`
-- **string** (3 connections)
-- **App** (3 connections)
-- **string** (2 connections)
-- **Machine** (2 connections)
-- **string** (1 connections)
-- **cart** (1 connections) — `src/core/Machine.hpp`
-- **colorMonitor** (1 connections) — `src/core/Machine.hpp`
-- **falconBattery** (1 connections) — `src/core/Machine.hpp`
-- **falconMonitor** (1 connections) — `src/core/Machine.hpp`
-- **fpu** (1 connections) — `src/core/Machine.hpp`
-- **fpu68881** (1 connections) — `src/core/Machine.hpp`
-- *... and 1 more nodes in this community*
+- **HayesModem.cpp** (37 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
+- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
+- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
+- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
+- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
+- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
+- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
+- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
+- **.out()** (7 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
+- **string** (7 connections)
+- **dial_** (6 connections) — `src/net/HayesModem.hpp`
+- **.dropIncoming()** (6 connections) — `src/net/HayesModem.hpp`
+- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
+- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
+- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
+- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
+- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
+- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::~HayesModem()** (3 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (16 shared connections)
-- [Community 541](Community_541.md) (13 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 764](Community_764.md) (3 shared connections)
-- [Community 49](Community_49.md) (3 shared connections)
+- [Community 56](Community_56.md) (22 shared connections)
+- [Community 170](Community_170.md) (12 shared connections)
+- [Community 499](Community_499.md) (4 shared connections)
+- [Community 100](Community_100.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
 - [Community 757](Community_757.md) (3 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
-- [Community 823](Community_823.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
-- [Community 837](Community_837.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 827](Community_827.md) (2 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/gui/PrinterWindow.cpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 56 (64%)
-- INFERRED: 31 (36%)
+- EXTRACTED: 93 (73%)
+- INFERRED: 35 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

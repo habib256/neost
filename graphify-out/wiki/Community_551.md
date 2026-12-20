@@ -1,37 +1,36 @@
 # Community 551
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **.catchUpCpuTx()** (12 connections) — `src/io/Ikbd.hpp`
-- **.clockSciRx()** (7 connections) — `src/io/Ikbd.hpp`
-- **.advanceTx()** (4 connections) — `src/io/Ikbd.hpp`
-- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
-- **.scheduleCpuTx()** (4 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBit()** (3 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBits()** (3 connections) — `src/io/Ikbd.hpp`
-- **.mcuLineLow()** (2 connections) — `src/io/Ikbd.hpp`
-- **.sciFramingError()** (2 connections) — `src/io/Ikbd.hpp`
+- **HostFile.cpp** (12 connections) — `src/util/HostFile.cpp`
+- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
+- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
+- **string** (4 connections)
+- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
+- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
+- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
+- **error_code** (1 connections)
+- **size_t** (1 connections)
+- **path** (1 connections)
 
 ## Relationships
 
-- [Community 7](Community_7.md) (9 shared connections)
-- [Community 117](Community_117.md) (6 shared connections)
-- [Community 707](Community_707.md) (3 shared connections)
-- [Community 593](Community_593.md) (3 shared connections)
-- [Community 764](Community_764.md) (2 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 636](Community_636.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `src/util/HostFile.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (52%)
-- INFERRED: 16 (48%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
