@@ -1038,7 +1038,7 @@
     }
     function demoUrl(d) {
       var p = new URLSearchParams(location.search);
-      ['profile', 'falconcpu', 'mhz', 'ttram', 'vmode', 'mono', 'fpu', 'hd', 'boot'].forEach(function (k) { p.delete(k); });
+      ['profile', 'falconcpu', 'mhz', 'ttram', 'vmode', 'mono', 'fpu', 'hd', 'boot', 'disk', 'rom'].forEach(function (k) { p.delete(k); });
       p.set('machine', d.machine); p.set('mem', d.mem); p.set('demo', d.id);
       if (d.monitor) p.set('monitor', d.monitor); else p.delete('monitor');
       Object.keys(d.params || {}).forEach(function (k) { p.set(k, d.params[k]); });
@@ -1055,6 +1055,29 @@
       // Démo sur disque dur (Falcon) : la disquette par défaut en A:, C: monté à « prêt ».
       demoArgs = [demo.rom, demo.file || '/disks/diskA.st'];
     }
+    // Lien vers une disquette : ?disk=<image .st, .msa…> (servie par le même site, ou par un
+    // autre qui l'autorise — CORS ; raw.githubusercontent.com le fait), dans A: dès la mise
+    // sous tension. ?rom=<EmuTOS de la page> au besoin : etos192fr.img donne 50 Hz sur ST,
+    // l'EmuTOS US par défaut tourne à 60 Hz. Exemple :
+    // index.html?machine=st&mem=1m&rom=etos192fr.img&disk=game.st
+    // Traitée comme une démo : A: ne vaut que pour cette séance, sans toucher aux disquettes
+    // gardées dans le navigateur. « Download A: » garde ce que le ST y écrit.
+    if (!demoArgs && !ocean && !urlParams.get('demo') && urlParams.get('disk')) (function () {
+      var url, name;
+      try {
+        url = new URL(urlParams.get('disk'), location.href);
+        name = decodeURIComponent(url.pathname.split('/').pop()).replace(/[^\w .()-]/g, '_');
+      } catch (e) { return; }
+      if (!/^https?:$/.test(url.protocol) || !/\.(st|msa|dim|stt|stx|ipf)$/i.test(name)) {
+        console.warn('[web] ?disk= ignored: expected an http(s) address of a floppy image');
+        return;
+      }
+      // Seulement un EmuTOS servi par la page, jamais une ROM venue d'ailleurs.
+      var rom = /^etos\d{3}[a-z]{2}\.img$/.test(urlParams.get('rom') || '') ? '/roms/' + urlParams.get('rom') : '';
+      demo = { id: '', link: url.href, title: name, file: '/linked/' + name, rom: rom,
+               hint: 'Changes last for this session: Download A: keeps them.' };
+      demoArgs = [rom, demo.file];
+    })();
     var isSteFamily = (machineParam === 'ste' || machineParam === 'megaste');
 
     var MACHINE_LABELS = { st: 'ST', megast: 'Mega ST 16 MHz', ste: 'STE', megaste: 'Mega STE 16 MHz',
@@ -1281,7 +1304,8 @@
     // Démarrage : la ROM que main() chargera et la disquette de boot, rien d'autre. Le
     // téléchargement part tout de suite, en parallèle du module, sur la ROM probable ; le
     // cœur tranche ensuite (neost_pick_boot_rom : un modèle choisi peut prendre un autre TOS).
-    var bootRomGuess = demo ? demo.rom : ocean || is68030 ? '/roms/etos512us.img'
+    if (demo && demo.link && !neostFiles.known(demo.rom)) demo.rom = demoArgs[0] = '';
+    var bootRomGuess = demo && demo.rom ? demo.rom : ocean || is68030 ? '/roms/etos512us.img'
       : (machineParam === 'ste' || machineParam === 'megaste') ? '/roms/etos256us.img' : '/roms/etos192us.img';
     var bootDisk = ocean ? null : demo && demo.id === 'cubase' ? '/disks/cubase_lite.st'
       : demo && demo.file ? demo.file : '/disks/diskA.st';
@@ -1302,8 +1326,9 @@
       printErr: function (text) { console.warn(text); },
       setStatus: function (text) {
         // Une fois prêt, on ignore les setStatus('') tardifs d'Emscripten qui
-        // effaceraient notre message "Prêt".
-        if (ready && !text) return;
+        // effaceraient notre message "Prêt" ; de même le message d'un téléchargement
+        // échoué avant eux, tant que Retry est proposé.
+        if (!text && (ready || !document.getElementById('btnRetry').hidden)) return;
         if (statusEl) { statusEl.textContent = text || ''; statusEl.className = ''; }
       },
       // Un abort() du runtime figeait l'image en laissant « Ready » en vert : la
@@ -1665,6 +1690,22 @@
     // Le FS virtuel existe dès preRun : les fichiers déjà arrivés peuvent y être écrits.
     (Module.preRun = Module.preRun || []).unshift(function () { neostFiles.fsIsReady(); });
 
+    // Image d'un lien ?disk= : une seule requête, écrite dans le FS avant main(). Une page
+    // d'erreur ou un fichier démesuré n'est jamais monté.
+    function linkedDisk() {
+      if (Module.FS.analyzePath(demo.file).exists) return Promise.resolve();
+      return fetch(demo.link).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.arrayBuffer();
+      }).then(function (b) {
+        if (b.byteLength < 512 || b.byteLength > 8 * 1024 * 1024) throw new Error('not a floppy image');
+        Module.FS.mkdirTree('/linked');
+        Module.FS.writeFile(demo.file, new Uint8Array(b));
+      }).catch(function (err) {
+        throw err instanceof TypeError ? new Error('network error') : err;
+      });
+    }
+
     // main() démarre quand ses fichiers sont là : la ROM choisie par le cœur, la disquette
     // de boot et, pour une ROM hors manifeste, l'EmuTOS 192 Ko de son repli. Démo demandée :
     // ROM et disquette en argv (main de main_web.cpp). Échec réseau : message et Retry.
@@ -1676,10 +1717,11 @@
       if (!neostFiles.known(rom) && !neostFiles.has(rom)) need.push('/roms/etos192us.img');
       Module.setStatus('Loading ' + rom.split('/').pop() + '…');
       Promise.all(need.map(function (p) {
-        return neostFiles.ensure(p).catch(function (err) { err.file = p; throw err; });
+        return (demo && demo.link && p === demo.file ? linkedDisk() : neostFiles.ensure(p)).catch(function (err) { err.file = p; throw err; });
       })).then(function () {
         if (demo && demo.id === 'cubase') patchCubase();
         Module.setStatus('Starting…');
+        if (demo && demo.link) demo.rom = demoArgs[0] = rom;   // ROM choisie par le cœur
         Module.callMain(demoArgs || []);
       }, function (err) {
         fileFailed((err.file || rom).split('/').pop(), err, bootMain);
@@ -1754,7 +1796,7 @@
         if (!confirmReload('model')) { sel.value = cur < 0 ? '' : String(cur); focusScreen(); return; }
         var q = new URLSearchParams(Module.ccall('neost_preset_query', 'string', ['number'], [parseInt(sel.value, 10)]));
         var p = new URLSearchParams(location.search);
-        ['demo', 'machine', 'mem', 'ttram', 'monitor', 'mono', 'falconcpu', 'mhz', 'fpu', 'vmode', 'profile']
+        ['demo', 'rom', 'machine', 'mem', 'ttram', 'monitor', 'mono', 'falconcpu', 'mhz', 'fpu', 'vmode', 'profile']
           .forEach(function (k) { p.delete(k); });
         if (q.get('profile') === 'ws-ocean') p.delete('hd');
         q.forEach(function (v, k) { p.set(k, v); });
@@ -1790,7 +1832,7 @@
       if (demo) {
         // La ROM de la démo est un choix : « Boot from A: » ne doit pas la remplacer.
         romUserChosen = true;
-        setStatusOk('Demo: ' + demo.title + (demo.hint ? ' — ' + demo.hint : ''));
+        setStatusOk((demo.link ? 'Floppy: ' : 'Demo: ') + demo.title + (demo.hint ? ' — ' + demo.hint : ''));
       }
       ensureAudioCtx();  // un seul AudioContext pour la page (son de la machine, lecteur)
       // Bruits du lecteur : en arrière-plan, une fois la machine partie (rien ne doit
@@ -2353,6 +2395,7 @@
         var p = new URLSearchParams(location.search);
         p.delete('demo');                 // un choix à la main quitte la config de la démo
         p.delete('profile');              // le choix de ROM doit suivre la nouvelle machine
+        p.delete('rom');
         p.set('machine', sel.value);
         // Passage vers ou depuis un 68030 : la RAM courante n'a plus de sens (1 Mo
         // d'un ST sur un Falcon, 14 Mo d'un Falcon sur un ST) → la taille usuelle.

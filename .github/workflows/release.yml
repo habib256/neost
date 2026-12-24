@@ -879,7 +879,7 @@ jobs:
       # et démos embarquées. Le contrôle de Doom a échoué quatre jours sans que la CI le
       # voie (2026-12-11 → 15) : la vitrine publique se vérifie ici, sur le bundle livré.
       - name: Banc web — disques GEMDOS et démos embarquées
-        run: node tools/check_web_jspi.mjs --only hdkeep,hdui,gemdos,demos,fullscreen
+        run: node tools/check_web_jspi.mjs --only disklink,hdkeep,hdui,gemdos,demos,fullscreen
 
       - name: Joindre les sources du disque Ocean
         run: |

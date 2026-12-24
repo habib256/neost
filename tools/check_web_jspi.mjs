@@ -62,6 +62,9 @@
 //               (déchets macOS écartés, « .. » contenu), archive en échec à mi-copie
 //               sans effet sur les lecteurs ; lien de cours
 //               ?mono=1&hd=…&boot=… et signal neostReady / neost-ready ;
+//    disklink : lien vers une disquette (?disk=, ?rom=) : image servie montée dans A: sous
+//               l'EmuTOS demandé, ROM étrangère à la page ignorée, téléchargement en échec
+//               (message, Retry), fichier qui n'est pas une disquette laissé de côté ;
 //    hdkeep   : C:/D: gardés dans IndexedDB : fichier écrit par le ST rendu à la visite
 //               suivante avec le programme du boot, fichier récrit en place (date
 //               gardée) aussi, deux onglets (le second ne garde rien), lien de cours qui
@@ -1798,6 +1801,53 @@ async function main() {
             'Kept drives: unticking erases them, the next visit starts without drives');
       if (verbose) console.log(cdp.logs.join('\n'));
     }
+    if (want('disklink')) {
+      const served = path.join(wasmDir, 'neost-link-test.st');
+      fs.copyFileSync(path.join(wasmDir, 'data/disks/diskA.st'), served);
+      const seen = () => cdp.ev(`[driveA, document.getElementById('romSel').value,
+        document.getElementById('status').textContent, fdKeep.usable]`);
+      try {
+        await loadPage(cdp, base, '?machine=st&mem=2m&rom=etos192fr.img&disk=neost-link-test.st', {});
+        const ok = await seen();
+        console.log(`[web-jspi] disklink: ${JSON.stringify(ok)}`);
+        check(ok[0] === '/linked/neost-link-test.st' && ok[1] === '/roms/etos192fr.img' &&
+              /^Floppy: neost-link-test\.st/.test(ok[2]) && ok[3] === false,
+              'Floppy link: ?disk= is in A: at power-on, with the EmuTOS asked by ?rom=');
+
+        await loadPage(cdp, base, '?machine=st&mem=1m&rom=../tos104uk.img&disk=neost-link-test.st', {});
+        const def = await seen();
+        check(def[0] === '/linked/neost-link-test.st' && def[1] === '/roms/etos192us.img',
+              'Floppy link: a ROM the page does not serve is ignored, the default EmuTOS boots');
+
+        await loadPage(cdp, base, '?machine=st&mem=1m&disk=index.html', {});
+        check((await seen())[0] === '/disks/diskA.st', 'Floppy link: an address that is not a floppy image is ignored');
+
+        let failing = true;
+        srv.hook = (rel, rsp, e) => {
+          if (!/neost-link-test/.test(rel) || !failing) return false;
+          e.status = 503; rsp.writeHead(503); rsp.end('busy'); return true;
+        };
+        try {
+          await cdp.navigate(`${base}/index.html?machine=st&mem=1m&disk=neost-link-test.st`);
+          let shown = ['', true];
+          for (const end = Date.now() + 20000; Date.now() < end; await sleep(100)) {
+            try {
+              shown = await cdp.ev(`[document.getElementById('status').textContent,
+                document.getElementById('btnRetry').hidden]`);
+            } catch {}
+            if (/^Could not download/.test(shown[0])) break;
+          }
+          check(/^Could not download neost-link-test\.st \(HTTP 503\)/.test(shown[0]) && !shown[1],
+                'Floppy link: a failed download says so and offers Retry');
+          failing = false;
+          await cdp.ev("document.getElementById('btnRetry').click()");
+          for (const end = Date.now() + 20000; Date.now() < end; await sleep(100))
+            if (await cdp.ev('ready === true')) break;
+          check((await seen())[0] === '/linked/neost-link-test.st', 'Floppy link: Retry downloads the image and boots');
+        } finally { srv.hook = null; }
+      } finally { fs.rmSync(served, { force: true }); }
+    }
+
     if (want('hdui')) {
       await loadPage(cdp, base, '?machine=st&mem=1m', {});
       const status = () => cdp.ev("document.getElementById('status').textContent");

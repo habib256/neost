@@ -427,6 +427,21 @@ hand in or move to another computer.
 </details>
 
 <details>
+<summary><b>A link that boots a floppy</b></summary>
+
+```
+https://habib256.github.io/neost/?machine=st&mem=2m&rom=etos192fr.img&disk=https://raw.githubusercontent.com/habib256/neostgames/main/releases/Valbrume.st
+```
+
+`disk=` downloads a `.st`, `.msa`, `.dim`, `.stt`, `.stx` or `.ipf` image from the same site,
+or from one that allows it through CORS, as raw.githubusercontent.com does, and boots it in A:.
+`rom=` picks one of the EmuTOS ROMs of the page: `etos192fr.img` runs an ST at 50 Hz, the
+default `etos192us.img` at 60 Hz. Use `etos256fr.img` on an STE. What the ST writes lasts for the
+session: **⤓ Download A:** keeps it. Link only to disks you may distribute.
+
+</details>
+
+<details>
 <summary><b>GEMDOS drives for pages embedding NeoST</b> (JavaScript)</summary>
 
 Wait until NeoST is running, then populate the WebAssembly file system with `Module.FS`.
