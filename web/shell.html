@@ -987,11 +987,13 @@
     // (STE 2 Mo) en est sortie le 2026-11-25 à la demande du mainteneur. what.if.game (SYNC,
     // 2022, ST 4 Mo) y entre le 2026-11-26 : jouée sous EmuTOS 192 Ko FR jusqu'au moteur.
     var DEMOS = [
-      { id: 'megademo', title: 'NeoST Megademo — NeoST (ST)', file: '/disks/neost_megademo.st',
+      // Productions de NeoSTGames, lues à la demande dans leur publication sur GitHub (champ
+      // link) : la page suit leurs mises à jour.
+      { id: 'megademo', title: 'NeoST Megademo — NeoST (ST)', file: '/linked/Megademo.st',
+        link: 'https://raw.githubusercontent.com/habib256/neostgames/main/releases/Megademo.st',
         machine: 'st', mem: '1m', rom: '/roms/etos192fr.img',
         hint: 'Runs for ten minutes, then loops. Press Space to exit.' },
-      // Jeu de NeoSTGames, lu à la demande dans sa publication sur GitHub (champ link) : la
-      // page ne l'embarque pas et suit ses mises à jour. 2 Mo : EmuTOS laisse trop peu sur 1 Mo.
+      // 2 Mo : EmuTOS laisse trop peu à Valbrume sur 1 Mo.
       { id: 'valbrume', title: 'Valbrume: The Goblin Raid — NeoST (ST)', file: '/linked/Valbrume.st',
         link: 'https://raw.githubusercontent.com/habib256/neostgames/main/releases/Valbrume.st',
         machine: 'st', mem: '2m', rom: '/roms/etos192fr.img',
