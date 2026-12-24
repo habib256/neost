@@ -2478,7 +2478,7 @@ async function main() {
       // Doom : titre BadMooD vers 20 s, page de commande vers 45 s, relevé dans la page le 2026-12-15).
       // Démos Falcon (champ hd, 2026-12-10) : archive téléchargée, C: monté par un démarrage
       // à froid, bureau d'EmuTOS 512 Ko puis programme (autostart) : bien plus long.
-      const wait = { megademo: 35, doom: 25, suretrip: 35, sono: 60, lockup: 90, electric: 60 };
+      const wait = { megademo: 35, valbrume: 60, doom: 25, suretrip: 35, sono: 60, lockup: 90, electric: 60 };
       for (const d of demos) {
         if (!want('demos') && d.id !== 'closure') continue;
         if (browser === 'chrome') await cdp.send('Page.bringToFront');
@@ -2559,6 +2559,23 @@ async function main() {
         if (verbose && !ok) console.log(page, logs.split('\n').filter((l) => /TOS|drive A|machine/.test(l)));
         check(ok, `demo ${d.id}: booted with its ROM, disk, machine and RAM`);
         check(running(), `demo ${d.id}: running, not the EmuTOS desktop`);
+      }
+      // Adresse courte, avec le paramètre que Facebook ajoute aux liens partagés.
+      if (want('demos')) {
+        try { await cdp.ev('session.leaving = true'); } catch {}   // cf. loadPage
+        await cdp.navigate(`${base}/index.html?valbrume&fbclid=test`);
+        let short = [];
+        for (const end = Date.now() + 40000; Date.now() < end; await sleep(200)) {
+          try {
+            short = await cdp.ev(`[typeof ready !== 'undefined' && ready === true, location.search, driveA, document.getElementById('memSel').value,
+              document.getElementById('romSel').value]`) || [];
+          } catch {}
+          if (short[0] && /demo=valbrume/.test(short[1])) break;
+        }
+        console.log(`[web-jspi] demos: ?valbrume -> ${JSON.stringify(short)}`);
+        check(short[0] && /demo=valbrume/.test(short[1]) && short[2] === '/linked/Valbrume.st' &&
+              short[3] === '2m' && short[4] === '/roms/etos192fr.img',
+              'Short link: ?valbrume boots the game with its machine, RAM and EmuTOS');
       }
       // Le bouton : il recharge la page dans la configuration de la démo choisie.
       await loadPage(cdp, base, '', {});
