@@ -429,6 +429,9 @@ hand in or move to another computer.
 <details>
 <summary><b>A link that boots a floppy</b></summary>
 
+Every title of the demo list has a short address: `https://habib256.github.io/neost/?valbrume`
+starts [Valbrume](https://github.com/habib256/neostgames) from its released disk. For any other floppy:
+
 ```
 https://habib256.github.io/neost/?machine=st&mem=2m&rom=etos192fr.img&disk=https://raw.githubusercontent.com/habib256/neostgames/main/releases/Valbrume.st
 ```

@@ -990,6 +990,12 @@
       { id: 'megademo', title: 'NeoST Megademo — NeoST (ST)', file: '/disks/neost_megademo.st',
         machine: 'st', mem: '1m', rom: '/roms/etos192fr.img',
         hint: 'Runs for ten minutes, then loops. Press Space to exit.' },
+      // Jeu de NeoSTGames, lu à la demande dans sa publication sur GitHub (champ link) : la
+      // page ne l'embarque pas et suit ses mises à jour. 2 Mo : EmuTOS laisse trop peu sur 1 Mo.
+      { id: 'valbrume', title: 'Valbrume: The Goblin Raid — NeoST (ST)', file: '/linked/Valbrume.st',
+        link: 'https://raw.githubusercontent.com/habib256/neostgames/main/releases/Valbrume.st',
+        machine: 'st', mem: '2m', rom: '/roms/etos192fr.img',
+        hint: 'Loading takes about 40 seconds. Ctrl or joystick fire to start, arrows to move.' },
       { id: 'cuddly', title: 'The Cuddly Demos — The Carebears', file: '/disks/cuddly_demos.msa',
         machine: 'st', mem: '512k', rom: '/roms/etos192fr.img' },
       { id: 'nocooper', title: 'No Cooper — 1984', file: '/disks/nocooper.msa',
@@ -1039,11 +1045,19 @@
     function demoUrl(d) {
       var p = new URLSearchParams(location.search);
       ['profile', 'falconcpu', 'mhz', 'ttram', 'vmode', 'mono', 'fpu', 'hd', 'boot', 'disk', 'rom'].forEach(function (k) { p.delete(k); });
+      DEMOS.forEach(function (o) { p.delete(o.id); });      // adresse courte (?valbrume)
       p.set('machine', d.machine); p.set('mem', d.mem); p.set('demo', d.id);
       if (d.monitor) p.set('monitor', d.monitor); else p.delete('monitor');
       Object.keys(d.params || {}).forEach(function (k) { p.set(k, d.params[k]); });
       return '?' + p.toString();
     }
+    // Adresse courte à partager : ?valbrume vaut ?demo=valbrume, pour chaque titre de la liste.
+    if (!urlParams.get('demo')) DEMOS.some(function (d) {
+      if (urlParams.get(d.id) !== '') return false;
+      urlParams.delete(d.id);
+      urlParams.set('demo', d.id);
+      return true;
+    });
     // La démo demandée ne vaut que dans SA configuration : une URL retouchée à la main
     // (autre machine ou RAM) est ramenée à la bonne avant que le module ne démarre.
     var demo = findDemo(urlParams.get('demo'));
@@ -1832,7 +1846,7 @@
       if (demo) {
         // La ROM de la démo est un choix : « Boot from A: » ne doit pas la remplacer.
         romUserChosen = true;
-        setStatusOk((demo.link ? 'Floppy: ' : 'Demo: ') + demo.title + (demo.hint ? ' — ' + demo.hint : ''));
+        setStatusOk((demo.link && !demo.id ? 'Floppy: ' : 'Demo: ') + demo.title + (demo.hint ? ' — ' + demo.hint : ''));
       }
       ensureAudioCtx();  // un seul AudioContext pour la page (son de la machine, lecteur)
       // Bruits du lecteur : en arrière-plan, une fois la machine partie (rien ne doit
