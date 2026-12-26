@@ -13,6 +13,9 @@
 //      SHA-256 f076d01b522d5fb4f7c68493b90d4d26eb4558de855f44ca84ee0ec178db4787,
 //      rapatrié par tools/setup_silicon_refs.sh). Les pages citées dans EscpPrinter.cpp
 //      sont celles imprimées en pied de page (C-nn).
+//  [B] Epson, « FX-80/FX-100 User's Manual, Volume 1 Tutorial », © 1984, P8294017
+//      (Epson_FX-80_User_Manual_1984.pdf, SHA-256 31acdd7e…) : le manuel de l'imprimante
+//      modélisée. Page du PDF, puis page imprimée (PDF moins 17).
 //
 //  LA FEUILLE. Une trame de 240 points par pouce en largeur (la densité graphique la
 //  plus fine, ESC Z) sur 216 en hauteur (le pas d'avance le plus fin, ESC J), soit une
@@ -21,19 +24,22 @@
 //
 //  CE QUI N'EST PAS L'FX-80.
 //  [F] Les caractères : une matrice 5 × 7 générique, pas la police de la ROM de
-//      l'imprimante (sous droit d'auteur, et non relevée). Tranché par : le dump de la
-//      ROM de caractères d'une FX-80.
+//      l'imprimante (sous droit d'auteur, et non relevée). [B] Manuel FX-80, p. PDF 66-68
+//      (49-51) : la vraie matrice a neuf rangées et onze positions en largeur (six colonnes
+//      et cinq intermédiaires). Tranché par : le volume 2 du manuel (annexe A, dessin des
+//      caractères) ou le dump de la ROM de caractères d'une FX-80.
 //  [F] Le diamètre du point (une aiguille de 1/72 de pouce, d'où un pâté de 3 × 3 cases)
 //      et le noircissement d'un double passage. Tranché par : une page imprimée, scannée.
-//  [F] Le temps : l'impression est instantanée, BUSY ne dure pas. Une FX-80 imprime
-//      environ 160 caractères par seconde.
+//  [F] Le temps : l'impression est instantanée, BUSY ne dure pas. [B] Une FX-80 imprime
+//      160 caractères par seconde (manuel FX-80, p. PDF 19, 2 ; ESC/P 1997, F-90).
 //  [F] La qualité courrier (ESC x) : la même matrice, frappée deux fois avec un décalage
 //      d'une demi-case. Une vraie imprimante y emploie une police plus fine.
 //  Non servis : caractères définis par l'utilisateur (ESC &), jeux internationaux (ESC R,
 //  consommé et ignoré), tabulations verticales, espacement proportionnel, code-barres.
 //
 //  LES MODÈLES. L'FX-80 par défaut ; setModel() en choisit un autre (io/EscpModels.hpp).
-//  Chaque modèle n'accepte que les commandes de sa colonne du tableau d'Epson.
+//  Chaque modèle n'accepte que les commandes de sa colonne du tableau d'Epson ; l'FX-80 y
+//  ajoute celles de son propre manuel (1984) et en suit les règles de style.
 //  [F] Une commande que le modèle n'a pas : ESC et l'octet de commande sont perdus, les
 //      paramètres qui suivent s'impriment comme du texte. Tranché par : la même séquence
 //      envoyée à une vraie imprimante.
@@ -114,6 +120,9 @@ private:
     void defaultTabs();
     void setTabs();
     void horizontalTab();
+    void beginChar() { chars_.push_back({journal_.size(), x_}); }
+    void rewindTo(std::size_t mark);       // ôte de la feuille ce qui suit ce point du journal
+    void endLine();                        // la ligne est frappée : plus rien à effacer
 
     const EscpModel* model_ = &kEscpModels[0];
     Page page_;
@@ -133,6 +142,7 @@ private:
     int leftMargin_ = 0, rightMargin_ = kPrintW;
     bool elite_ = false, condensed_ = false, wide_ = false, wideLine_ = false;
     bool bold_ = false, doubleStrike_ = false, italic_ = false, underline_ = false;
+    bool highPrintable_ = false;           // ESC 6 / ESC 7 : $80-$9F et $FF imprimables
     uint8_t script_ = 0;                   // 0 normal, 1 exposant, 2 indice
     int reassign_[4] = {0, 1, 2, 3};       // ESC ? : densité de ESC K, L, Y, Z
     bool nlq_ = false;                     // ESC x
@@ -140,6 +150,16 @@ private:
     int extraSpace_ = 0;                   // ESC SP, en cases
     int bottomMargin_ = 0;                 // ESC N, en cases de 1/216
     std::vector<int> tabs_;                // taquets, en cases depuis la marge gauche
+
+    // Tampon de ligne, pour DEL et CAN. Les points vont droit sur la feuille ; ce journal
+    // garde l'état antérieur des cases touchées depuis le dernier CR, LF ou FF, et le départ
+    // de chaque caractère que DEL peut encore ôter.
+    struct Touched { uint32_t cell; uint8_t ink, band; };
+    struct CharStart { std::size_t mark; double x; };
+    static constexpr std::size_t kJournalMax = 1u << 20;   // au-delà, la ligne est tenue pour frappée
+    std::vector<Touched> journal_;
+    std::vector<CharStart> chars_;
+    bool dirtyBeforeLine_ = false;
 
     // Décodage.
     Wait wait_ = Wait::None;

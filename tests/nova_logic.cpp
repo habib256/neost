@@ -54,10 +54,38 @@ int testNova() {
         equal("lecture banque écrite", bus.read8(mem), 0x34);
         put(0x3CD, 0x00);
 
+        // KEY ([B] Tseng ET4000, 1990, p. 102-103, 105, 111, 136 et 158 ; page du PDF + 1).
         put(0x3C3, 1);
         put(0x3C2, 1);
+        put(0x3D4, 0x36);
+        equal("CRTC 36 au reset, lu sans KEY", get(0x3D5), 0x40);
+        put(0x3D5, 0xD3);
+        equal("CRTC 36 : écriture sans KEY refusée", get(0x3D5), 0x40);
+        crtc(0x33, 3);
+        equal("CRTC 33 : écriture sans KEY", get(0x3D5), 3);
+        crtc(0x35, 4);
+        equal("CRTC 35 : écriture sans KEY", get(0x3D5), 4);
+        crtc(0x11, 0x80);
+        crtc(0x35, 0);
+        equal("CRTC 35 protégé par CRTC 11 bit 7", get(0x3D5), 4);
+        crtc(0x11, 0);
+        crtc(0x35, 0);
+        crtc(0x33, 0);
+        attr(0x16, 0x20);
+        equal("ATC 16 : écriture sans KEY refusée", get(0x3C1), 0);
+        equal("3C2 sans KEY", get(0x3C2), 0x10);
         put(0x3BF, 3);
+        equal("3D8 bit 6 = bit 1 de 3BF", get(0x3D8), 0x40);
         put(0x3D8, 0xA0);
+        equal("3D8 relu, KEY posée", get(0x3D8), 0xE0);
+        equal("3C2 avec KEY : bits 5-6 à 1", get(0x3C2), 0x70);
+        attr(0x16, 0x20);
+        equal("ATC 16 : écriture avec KEY", get(0x3C1), 0x20);
+        attr(0x16, 0);
+        {
+            const uint8_t status = get(0x3DA);
+            equal("3DA : bit 7 complément du bit 3", (status >> 7) ^ ((status >> 3) & 1), 1);
+        }
         crtc(0x36, 0xD3);
         bus.write16(io + 0x3D4, 0x120E);
         equal("mot I/O ordonné par ISA", get(0x3D5), 0x12);
@@ -94,6 +122,33 @@ int testNova() {
             equal("premier pixel de la palette", pixels[0], 0xFFFF0000);
             equal("deuxième pixel de la palette", pixels[1], 0xFF000000);
             equal("pas de ligne", pixels[8], 0xFFFF0000);
+        }
+        // Retour vidéo de 3DA, bits 4-5, choisi par ATC 12 bits 4-5 (p. 103).
+        {
+            Nova feedback;
+            feedback.setEnabled(true);
+            const auto set = [&](unsigned p, uint8_t i, uint8_t v) { feedback.writePort(p, i); feedback.writePort(p + 1, v); };
+            const auto setAttr = [&](uint8_t i, uint8_t v) {
+                feedback.readPort(0x3DA, 0);
+                feedback.writePort(0x3C0, i);
+                feedback.writePort(0x3C0, v);
+            };
+            feedback.writePort(0x3C3, 1);
+            feedback.writePort(0x3C2, 1);
+            set(0x3C4, 0, 3);
+            set(0x3C4, 1, 1);
+            set(0x3D4, 0x13, 1);
+            set(0x3D4, 0x17, 0xC3);
+            setAttr(0x10, 0x41);
+            feedback.writeMemory(0, 0x64);            // P6, P5 et P2
+            const uint8_t expected[4] = {0xA0, 0xA0, 0x80, 0x90};
+            for (unsigned mux = 0; mux < 4; ++mux) {
+                setAttr(0x12, uint8_t(mux << 4));
+                feedback.readPort(0x3DA, 0);
+                feedback.writePort(0x3C0, 0x20);
+                equal("retour vidéo", feedback.readPort(0x3DA, 0), expected[mux]);
+            }
+            equal("retour vidéo nul en retrace", feedback.readPort(0x3DA, 254 * 490), 0x09);
         }
 
         // Sauver le DAC au milieu de l'accès au registre caché.

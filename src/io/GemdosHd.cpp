@@ -159,6 +159,7 @@ namespace hostpath = neost::hostpath;
 
 // -----------------------------------------------------------------------------
 //  Constantes GEMDOS (gemdos_defines.h) et helpers de chemin/conversion.
+//  [B] Codes −32 à −66 : GEMDOS Reference Manual (Atari, 7 mars 1990), p. PDF 14.
 // -----------------------------------------------------------------------------
 namespace {
 [[maybe_unused]] constexpr int GEMDOS_EOK=0, GEMDOS_ERROR=-1, GEMDOS_E_SEEK=-6,
@@ -2340,7 +2341,8 @@ bool GemdosHd::gemRead(uint32_t p) {
     uint32_t addr = readLong(p + 6);
     if ((handle = getValidFileHandle(handle)) < 0) return false;
     // [F] Fichier détruit pendant qu'il était ouvert (cf. FileHandle::deleted) : le TOS
-    // lit encore un OFD délié dont les clusters sont libérés — résultat indéfini.
+    // lit encore un OFD délié dont les clusters sont libérés — résultat indéfini. [B] Rainbow TOS
+    // Release Notes, p. PDF 33 : TOS 1.04 ferme le fichier mais oublie son handle, qui survit.
     // EINTRN ici, comme son Fclose. Tranché par : le même appel sur un vrai TOS.
     if (fileHandles_[handle].deleted) { setD0(cpu_, GEMDOS_EINTRN); return true; }
 
@@ -2453,6 +2455,8 @@ bool GemdosHd::gemFDelete(uint32_t p) {
     if (drive == -1) return false;
     if (writeProtect_) { setD0(cpu_, GEMDOS_EWRPRO); return true; }
     std::string host; createHostFileName(drive, name, host);
+    // [B] Rainbow TOS Release Notes (Atari, 7 août 1989), p. PDF 32 : lecture seule « Denies delete
+    // and open for write ».
     // [C] TOS 1.04, TOS 2.06 et EmuTOS exécutés (même programme depuis une disquette .st, vrai GEMDOS) : Fdelete d'un fichier en
     //     lecture seule rend EACCDN (−36). unlink() ne regarde que les droits du DOSSIER
     //     et détruisait le fichier. [D] Hatari gemdos.c:2560 @ f0736b24 a le même défaut.
@@ -2463,6 +2467,7 @@ bool GemdosHd::gemFDelete(uint32_t p) {
     // exécutés (banc A/B). [D] Hatari rend l'errno d'unlink (EACCDN) : écart voulu.
     { struct stat st;
       if (neost::u8::stat(host.c_str(), &st) == 0 && S_ISDIR(st.st_mode)) { setD0(cpu_, GEMDOS_EFILNF); return true; } }
+    // [B] Fichier ouvert par un autre processus : refusé (mêmes notes, p. PDF 33).
     if (openByOther(host)) { setD0(cpu_, GEMDOS_EACCDN); return true; }
     const ParentDirTime keep(host, !hostTime_);
     journalTouch(host);
@@ -2576,7 +2581,8 @@ int GemdosHd::gemForce(uint32_t p) {
     // Mots SIGNÉS : un handle BIOS (CON = −1, AUX = −2, PRN = −3) est négatif.
     int std_ = (int16_t)readWord(p);
     int own = (int16_t)readWord(p + 2);
-    if (own >= 0 && std_ > own) std::swap(std_, own);   // [D] Hatari : arguments inversés
+    if (own >= 0 && std_ > own) std::swap(std_, own);   // arguments inversés, comme Hatari (grade D)
+    // [B] Ordre documenté, Fforce(stdh, nonstdh) : GEMDOS Reference Manual (Atari, 7 mars 1990), p. PDF 32.
     if (std_ < 0 || std_ >= FORCED_HANDLES) return false;  // le TOS rend EIHNDL
     if (own >= 0 && own < 6) return false;   // handle standard : EIHNDL, rien ne change ([C] ixforce)
     const int idx = own >= BASE_FILEHANDLE ? getValidFileHandle(own) : -1;
@@ -2686,8 +2692,9 @@ GemdosHd::DtaResult GemdosHd::populateDTA(InternalDta& iDTA, const std::string& 
     if (!S_ISDIR(st.st_mode)) nFileAttr |= extraAttrOf(tempstr);
     // Règle du TOS : une entrée d'attribut nul passe toujours, les autres doivent
     // partager un bit avec le masque augmenté d'archive et lecture seule — d'où le
-    // fichier caché ET archivé listé par un masque 0. [C] EmuTOS fsdir.c match() et
-    // ixsfirst @ 5679730f.
+    // fichier caché ET archivé listé par un masque 0. [B] Rainbow TOS Release Notes (Atari,
+    // 7 août 1989), p. PDF 32 (p. 40) : « (!fa && (ia != 8)) || ((ia | 0x21) & fa) ». [C] EmuTOS
+    // fsdir.c match() et ixsfirst @ 5679730f.
     int nAttrMask = iDTA.dta_attrib | IGNORED_FILE_ATTRIBS;
     if (nFileAttr != 0 && !(nAttrMask & nFileAttr)) return DtaResult::Skip;
 
@@ -2839,6 +2846,7 @@ bool GemdosHd::gemSFirst(uint32_t p) {
     gemSNext(false);
     // Tous les noms écartés par leurs attributs (fichier système, masque 0) : pour
     // Fsfirst c'est « aucun fichier » (EFILNF), pas « plus de fichier » (ENMFIL).
+    // [B] GEMDOS Reference Manual (Atari, 7 mars 1990), p. PDF 37 et 38.
     // [C] TOS 1.04, 2.06 et EmuTOS exécutés (banc A/B, Fattrib système puis Fsfirst).
     if ((int32_t)reg(0) == GEMDOS_ENMFIL) setD0(cpu_, GEMDOS_EFILNF);
     return true;
@@ -2852,7 +2860,8 @@ bool GemdosHd::gemRename(uint32_t p) {
     int oldDrive = fileName2HardDriveID(oldName);
     if (newDrive == -1 && oldDrive == -1) return false;
     if (findDriveNumber(oldName) != findDriveNumber(newName)) {
-        // Deux lecteurs différents : ENSAME (−48), jamais de copie. [C] EmuTOS fsdir.c
+        // Deux lecteurs différents : ENSAME (−48), jamais de copie. [B] GEMDOS Reference Manual
+        // (Atari, 7 mars 1990), p. PDF 38, Frename. [C] EmuTOS fsdir.c
         // xrename @ 5679730f (dmd1 != dmd2), après les contrôles de la source. Vaut aussi
         // entre deux lecteurs hôtes d'un même système de fichiers, où rename() aurait
         // réussi, et entre un lecteur hôte et un lecteur du TOS (qui ne voyait pas C:).
@@ -2875,6 +2884,8 @@ bool GemdosHd::gemRename(uint32_t p) {
     std::string newHost, oldHost;
     createHostFileName(newDrive, newName, newHost);
     createHostFileName(oldDrive, oldName, oldHost);
+    // [B] Destination existante → EACCDN (même manuel, p. PDF 38). Il annonce EPTHNF pour une source
+    // absente ; les ROM exécutées rendent EFILNF (ci-dessous), et elles priment.
     // EmuTOS teste la DESTINATION d'abord : existante → EACCDN, même si la source
     // manque ([C] EmuTOS fsdir.c xrename @ 5679730f ; exécuté). Atari TOS rend alors
     // EFILNF (TOS 1.04, 2.06 exécutés, banc A/B).

@@ -2,11 +2,13 @@
 //  MachinePresets.cpp — Table des modèles (cf. MachinePresets.hpp).
 //
 //  Mémoires et moniteurs :
-//  [E] Nom commercial Atari : le nombre donne la RAM livrée (520 = 512 Ko, 1040 =
-//      1 Mo) ; Mega ST et Mega STE en 4 Mo, leur plus grande version (Mega ST4, Mega STE 4).
-//      Tranché par : un catalogue Atari daté.
+//  [B] Atari 520ST/1040ST Field Service Manual, janv. 1987, p. PDF 5 (impr. 1.1) : 520ST
+//      512 Ko, 1040ST 1 Mo ; STe Field Service Manual rév. A § 2.0, p. 5 : idem 520/1040 STE.
+//  [B] Schéma Atari Mega ST4 C100166 rév. 9, feuille 6 (p. PDF 8) : 32 puces de 1 Mbit, 4 Mo.
+//  [B] Mega STE Owner's Manual rév. B, 1991, p. PDF 4 (impr. 1-1) : 2 ou 4 Mo selon le modèle.
+//      NeoST prend la plus grande version de ces deux machines (choix du profil).
 //  [B] TT030 Field Service Manual § 2.2.4 : ST-RAM de 2, 4 ou 10 Mo (repris de
-//      web/shell.html). TT-RAM de 16 Mo : [E] carte Atari de 4 ou 16 Mo, idem.
+//      web/shell.html). TT-RAM de 16 Mo : même §, p. PDF 7 (impr. 6), carte de 4 ou 16 Mo.
 //  [B] Falcon030 Service Guide C303062-001 § 1.0-1.1 : 1, 4 ou 14 Mo (idem).
 //  Choix du profil NeoST. SC1224 couleur pour les ST/STE et VGA pour
 //  le TT et le Falcon030. Les autres sorties restent dans la page Screen.
@@ -14,11 +16,13 @@
 //  [B] TT030 Field Service Manual rév. B § 2.2.2 : MC68882 de série (docs/TT_BRINGUP.md).
 //  [B] Atari Falcon030 Service Guide C303062-001 § 1.0-1.1 : FPU optionnelle, support PLCC
 //      vide à la livraison (docs/FALCON_BRINGUP.md) ; le DSP56001 est de série.
-//  [E] Mega STE : support du MC68881/68882 vide, la FPU vendue en option avec sa PAL
-//      (Wikipedia « Atari MEGA STE », computinghistory.org.uk, consultés le 2026-12-09).
-//      Tranché par : le manuel de l'utilisateur du Mega STE.
-//  [E] ST, STE et Mega ST : aucun support ; le Mega ST prenait la carte SFP004 sur son bus
-//      d'extension (forum AtariAge t=192508), que NeoST n'émule pas.
+//  [B] Mega STE : FPU 68881/68882 en option (Owner's Manual rév. B, p. PDF 77, impr. E-1),
+//      vendue en kit avec sa PAL C301903-001 (Coprocessor Installation Kit, 1991, p. PDF 3,
+//      impr. 1). Une nomenclature Atari (Techpubs, MSTEADDE.BOM, fichier du 29 juin 1992)
+//      liste aussi des cartes mères avec coprocesseur : le support vide du profil est le cas de base.
+//  [B] Mega ST : carte SFP004 (68881 à 16 MHz) sur le connecteur d'extension interne, posée
+//      par un revendeur (feuille SFP004, 1988, p. PDF 9) ; NeoST ne l'émule pas.
+//  [E] ST et STE : aucun support de FPU.
 //  [B] M68040 User's Manual : FPU intégrée au 68040.
 //  Résolution de démarrage du Falcon sur VGA : 640 × 480 en 16 couleurs, mot $001A
 //  ([C] EmuTOS desk/deskrez.c:60-81 @ 05285e51, VIDEL_80COL|VIDEL_4BPP, plus VGA). Le profil
@@ -92,11 +96,15 @@ const MachinePreset* matchMachinePreset(MachineType m, std::size_t ramBytes, int
     return nullptr;
 }
 
-// [E] Versions de TOS livrées par famille, de la plus récente à la plus ancienne (mêmes
-// préférences que core/TosChoice.hpp, « TOS d'origine de la machine ») : ST et Mega ST
-// 1.04, 1.02, 1.00 ; STE 1.62, 1.06 ; Mega STE 2.06, 2.05 ; TT 3.06, 3.05, 3.01 ; Falcon
-// 4.04, 4.02, 4.01, 4.00. Un autre TOS qui démarre le modèle (2.06 sur un STE) vient après.
-// Tranché par : les catalogues Atari datés de chaque modèle.
+// Versions de TOS livrées par famille, de la plus récente à la plus ancienne (mêmes
+// préférences que core/TosChoice.hpp, « TOS d'origine de la machine »). Un autre TOS qui
+// démarre le modèle (2.06 sur un STE) vient après.
+// [B] Atari TT030 TOS Release Notes, 3e éd., 6 sept. 1991, p. 12 : « Mega TOS 1.02 », « Rainbow
+//     TOS 1.04 », « STE TOS 1.06 », « STE TOS 1.62 », « TT TOS 3.01 » (première version du TT).
+// [B] Documents de travail Atari (Techpubs) : Mega STE, TOS 2.05 dans MSTEADDE.BOM (fichier du
+//     29 juin 1992), 2.06 par l'ECO 1413 (15 janv. 1992, MSTEADDE.ECO) ; TT, 3.05 dans TOS_DIAG.DOC
+//     (23 avr. 1991), 3.06 dans TT304.DOC.
+// [E] ST 1.00 ; Falcon 4.04, 4.02, 4.01, 4.00. Tranché par : une nomenclature Atari datée.
 static int atariRank(const MachinePreset& p, const TosInfo& t) {
     if (p.emuTosOnly || t.emuTos || !tosRunsMachine(t, p.machine)) return -1;
     static constexpr uint16_t kSt[] = {0x104, 0x102, 0x100}, kSte[] = {0x162, 0x106},

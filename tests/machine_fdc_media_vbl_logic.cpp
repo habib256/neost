@@ -39,7 +39,7 @@ struct Rig {
         return true;
     }
     bool wprt() {
-        machine->bus.write8(0xFF8800, 14);
+        machine->bus.write8(0xFF8800, 7); machine->bus.write8(0xFF8802, 0xC0); machine->bus.write8(0xFF8800, 14);
         machine->bus.write8(0xFF8802, 5);
         machine->bus.write16(0xFF8606, 0x80);
         machine->bus.write16(0xFF8604, 0xD0);

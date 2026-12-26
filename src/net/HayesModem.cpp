@@ -1,11 +1,12 @@
 // =============================================================================
 //  HayesModem.cpp — Modem Hayes émulé (cf. HayesModem.hpp).
 //
-//  Les comportements Hayes ci-dessous (AT&Dn, abandon de la numérotation) sont
-//  ceux du jeu de commandes Hayes tel que le reprennent les modems compatibles et
-//  la recommandation ITU-T V.250 ; aucun de ces textes n'est dans
-//  extern/datasheets, d'où le grade [E] des commentaires. Tranché par : le manuel
-//  d'un modem Hayes (Smartmodem 2400, Accura) ou V.250, rouvert à la section.
+//  [B] Hayes, « Technical Reference for Hayes Modem Users », réf. 44-012, © 1990, 1993
+//  (sha256 18b5ad38…, extern/datasheets) : référence commune à la famille Hayes, pas la
+//  fiche d'un modèle précis ; NeoST n'en émule aucun. Cité « Hayes 44-012 », page du PDF
+//  puis page imprimée. Il ne donne pas toutes les valeurs d'usine, propres à chaque modem.
+//  La recommandation UIT-T V.250 (07/2003) est citée à part, là où elle a été lue ; elle
+//  n'est pas dans extern/datasheets.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
@@ -115,8 +116,8 @@ void HayesModem::dropIncoming() {
     ringPolls_ = rings_ = 0;
 }
 
-// [E] Jeu de commandes Hayes (commande A, registre S0 ; V.250 non relue ici) : la ligne sonne,
-// le modem rend RING à chaque sonnerie, ATA décroche ; S0 ≠ 0 décroche à la S0-ième.
+// [B] Hayes 44-012, p. PDF 12 (1-1), 40 (1-29) et 45 (1-34) : le modem rend RING quand la ligne
+// sonne, ATA décroche ; S0 est le numéro de la sonnerie à laquelle il décroche seul, 0 = jamais.
 void HayesModem::answer() {
     const neonet::SocketHandle fd = incoming_;
     incoming_ = neonet::kInvalidSocket;
@@ -124,17 +125,18 @@ void HayesModem::answer() {
     if (neonet::socketValid(fd_)) neonet::sockClose(fd_);
     fd_ = fd;
     dataMode_ = true;
+    answered_ = true; offHook_ = false;
     plusCount_ = 0; escArmed_ = false;
     mtrace("answered", "incoming call");
-    const int baud = port_->baud() > 0 ? port_->baud() : 9600;
-    sendStr("CONNECT " + std::to_string(baud));
+    sendConnect();
     port_->setDcd(true);
 }
 
 void HayesModem::pollRing() {
-    // Un appel en cours, ou une numérotation, laisse le suivant en file d'attente TCP.
+    // Un appel en cours, une numérotation ou une ligne prise par ATH1 laisse le suivant en
+    // file d'attente TCP.
     if (!neonet::socketValid(incoming_)) {
-        if (neonet::socketValid(fd_) || dial_ || !neonet::socketValid(listen_)) return;
+        if (busy() || offHook_ || !neonet::socketValid(listen_)) return;
         incoming_ = neonet::sockAcceptPending(listen_);
         if (!neonet::socketValid(incoming_)) return;
         mtrace("incoming call on port", std::to_string(listenPort_));
@@ -144,8 +146,8 @@ void HayesModem::pollRing() {
         if (rings_ == kMaxRings) { mtrace("incoming call", "not answered"); dropIncoming(); return; }
         ++rings_;
         port_->setRi(true);
-        sendStr("RING");
-        if (s0_ > 0 && rings_ >= s0_) { answer(); return; }
+        sendResult(Result::Ring);
+        if (sreg_[0] > 0 && rings_ >= sreg_[0]) { answer(); return; }
     } else if (ringPolls_ == kRingOnPolls) {
         port_->setRi(false);
     }
@@ -157,10 +159,61 @@ void HayesModem::out(uint8_t b) {
     else port_->toSt(b);
 }
 
-void HayesModem::sendStr(const std::string& s) {
+// [B] Hayes 44-012, p. PDF 39 (1-28), table des formats. Code de résultat : sous V1
+// <CR><LF>texte<CR><LF>, sous V0 numéro<CR>. Texte d'information : sous V1
+// <CR><LF>texte<CR><LF>, sous V0 texte<CR><LF>.
+void HayesModem::sendInfo(const std::string& s) {
+    if (verbose_) { out('\r'); out('\n'); }
     for (char c : s) out(uint8_t(c));
     out('\r');
     out('\n');
+}
+
+void HayesModem::sendResult(Result r, int baud) {
+    // [B] Hayes 44-012, p. PDF 24 (1-13) : Q1 coupe tous les codes ; Q2 coupe RING et, en mode
+    // réponse, CONNECT et NO CARRIER.
+    if (quiet_ == 1) return;
+    if (quiet_ == 2 && (r == Result::Ring
+                        || (answered_ && (r == Result::Connect || r == Result::NoCarrier)))) return;
+    static const char* const kText[] = {"OK", "CONNECT", "RING", "NO CARRIER", "ERROR"};
+    std::string text = kText[int(r)];
+    int code = int(r);
+    // [B] p. PDF 26 (1-15) : X0 rend CONNECT sans débit. P. PDF 40-41 (1-29, 1-30) : sous X1 à
+    // X4, CONNECT seul vaut de 0 à 300 bit/s ; un numéro par débit au-delà.
+    if (r == Result::Connect && extended_ > 0 && baud > 300) {
+        text += " " + std::to_string(baud);
+        switch (baud) {
+        case 1200:  code = 5;  break;
+        case 2400:  code = 10; break;
+        case 4800:  code = 11; break;
+        case 7200:  code = 24; break;
+        case 9600:  code = 12; break;
+        case 12000: code = 25; break;
+        case 14400: code = 13; break;
+        case 19200: code = 14; break;
+        case 38400: code = 28; break;
+        default:    break;                       // [F] débit sans numéro dans le manuel : 1
+        }
+    }
+    if (verbose_) { sendInfo(text); return; }
+    for (char c : std::to_string(code)) out(uint8_t(c));
+    out('\r');
+}
+
+void HayesModem::sendConnect() {
+    sendResult(Result::Connect, port_->baud() > 0 ? port_->baud() : 9600);
+}
+
+// Valeurs d'usine des registres S. [B] Hayes 44-012, p. PDF 45-47 (1-34 à 1-36), pour S0, S2 à
+// S5, S9, S25 et S26 ; les autres viennent du profil donné en exemple p. PDF 44 (1-33), qui
+// s'accorde avec ces pages mais varie selon le modèle. S0 et S25 agissent ; les autres se
+// relisent sans effet. Un registre absent du manuel se relit à 0.
+std::array<uint8_t, 256> HayesModem::factorySRegs() {
+    std::array<uint8_t, 256> s{};
+    s[2] = 43; s[3] = 13; s[4] = 10; s[5] = 8; s[6] = 2; s[7] = 30; s[8] = 2; s[9] = 6;
+    s[10] = 14; s[11] = 70; s[12] = 50; s[25] = 5; s[26] = 1; s[36] = 5; s[38] = 20;
+    s[44] = 3; s[46] = 2; s[48] = 7; s[49] = 8; s[50] = 16;
+    return s;
 }
 
 void HayesModem::cancelDial() {
@@ -179,7 +232,7 @@ void HayesModem::cancelDial() {
 }
 
 void HayesModem::hangup(bool notify) {
-    const bool hadCall = dial_ != nullptr || neonet::socketValid(fd_);
+    const bool hadCall = busy();
     cancelDial();
     if (neonet::socketValid(fd_)) {
         neonet::sockClose(fd_);
@@ -187,15 +240,20 @@ void HayesModem::hangup(bool notify) {
     }
     dataMode_ = false;
     plusCount_ = 0; escArmed_ = false;
+    offHook_ = false;
     port_->setDcd(false);                        // porteuse tombée
-    if (notify && hadCall) sendStr("NO CARRIER");
+    if (notify && hadCall) sendResult(Result::NoCarrier);
+    answered_ = false;
 }
 
 void HayesModem::resetProfile() {                // ATZ / AT&F : profil d'usine
     hangup(false);
     echo_ = true;
     dtrMode_ = 2;
-    s0_ = 0;
+    verbose_ = true;
+    quiet_ = 0;
+    extended_ = 4;
+    sreg_ = factorySRegs();
 }
 
 bool HayesModem::setAllowedDomains(const std::string& text) {
@@ -223,7 +281,7 @@ void HayesModem::dial(const std::string& target) {
         port = !p.empty() && p.size() <= 5
                && p.find_first_not_of("0123456789") == std::string::npos ? std::stoi(p) : 0;
     }
-    if (host.empty() || port <= 0 || port > 65535) { sendStr("ERROR"); return; }
+    if (host.empty() || port <= 0 || port > 65535) { sendResult(Result::Error); return; }
     // Liste blanche (2026-11-12) : refus AVANT toute résolution — un nom hors
     // liste ne part pas au résolveur de l'hôte. Le journal le dit toujours, pas
     // seulement sous NEOST_NET_TRACE ; l'ST lit un NO CARRIER ordinaire, que tous
@@ -232,7 +290,7 @@ void HayesModem::dial(const std::string& target) {
         std::fprintf(stderr, "[WARN] Net: modem dial to %s refused — %s "
                              "allowlist (net_allow_domains)\n", host.c_str(),
                      barred_ ? "invalid domain" : "not in the domain");
-        sendStr("NO CARRIER");
+        sendResult(Result::NoCarrier);
         return;
     }
 
@@ -243,11 +301,12 @@ void HayesModem::dial(const std::string& target) {
     if (gDialThreads.load() >= kMaxDialThreads) {
         std::fprintf(stderr, "[WARN] Net: modem dial to %s refused — %d earlier dials still pending\n",
                      host.c_str(), kMaxDialThreads);
-        sendStr("NO CARRIER");
+        sendResult(Result::NoCarrier);
         return;
     }
-    // [E] Usage Hayes : numéroter prend la ligne, un appel entrant ne peut plus sonner.
-    // L'appelant est rejeté ; sans cela RING arrivait dans le flux de l'appel sortant, et
+    // [B] Hayes 44-012, p. PDF 148 (D-13, § D.4.4) : dès la commande D, le modem décroche.
+    // Déduit : la ligne est prise, un appel entrant ne peut plus sonner. L'appelant est rejeté
+    // ([F] un vrai central lui rend l'occupation) ; sans cela RING arrivait dans le flux de l'appel sortant, et
     // sous ATS0 la sonnerie suivante décrochait en fermant l'appel établi.
     dropIncoming();
 
@@ -275,7 +334,7 @@ void HayesModem::dial(const std::string& target) {
     } catch (const std::system_error&) {
         --gDialThreads;
         mtrace("dial failed:", "cannot start the dial thread");
-        sendStr("NO CARRIER");
+        sendResult(Result::NoCarrier);
         return;
     }
     dial_ = std::move(job);
@@ -317,63 +376,79 @@ void HayesModem::execute(const std::string& line) {
             return;
         case 'A':                                // ATA : décroche l'appel qui sonne
             if (neonet::socketValid(incoming_)) answer();
-            else sendStr("NO CARRIER");
+            else sendResult(Result::NoCarrier);
             return;
         case 'O':                                // ATO : retour en ligne
             digits(0);
-            if (neonet::socketValid(fd_)) { dataMode_ = true; sendStr("CONNECT"); }
-            else sendStr("NO CARRIER");
+            // [B] Hayes 44-012, p. PDF 24 (1-13) : modem raccroché et au repos, ERROR ; décroché
+            // (ATH1), il tente l'établissement. Déduit : personne au bout, NO CARRIER.
+            if (neonet::socketValid(fd_)) { dataMode_ = true; sendResult(Result::Connect); }
+            else sendResult(offHook_ ? Result::NoCarrier : Result::Error);
             return;
-        case 'H':                                // ATH : raccrocher
-            digits(0);
-            hangup(false);
+        case 'H': {
+            // [B] Hayes 44-012, p. PDF 17 (1-6) : H0 raccroche, H1 décroche sans établir. H2 n'existe
+            // que sur certains Smartmodem 1200 : ERROR. [F] Un appel qui sonne est rejeté, comme par D.
+            const int h = digits(0);
+            if (h > 1) { sendResult(Result::Error); return; }
+            if (h == 0) { hangup(false); break; }
+            if (!busy()) { dropIncoming(); offHook_ = true; }
             break;
-        case 'Z':                                // ATZ : profil d'usine
+        }
+        case 'Z':
+            // [B] Hayes 44-012, p. PDF 26 (1-15) : raccroche, rend le profil, et le reste de la
+            // ligne est ignoré. Aucun profil enregistré ici : celui d'usine.
             digits(0);
             resetProfile();
+            sendResult(Result::Ok);
+            return;
+        case 'V': case 'Q': case 'X': {          // [B] Hayes 44-012, p. PDF 24 à 26 (1-13 à 1-15)
+            const int n = digits(0);
+            if (n > (c == 'V' ? 1 : c == 'Q' ? 2 : 4)) { sendResult(Result::Error); return; }
+            if (c == 'V') verbose_ = n != 0;
+            else if (c == 'Q') quiet_ = n;
+            else extended_ = n;
             break;
+        }
         case 'E': {                              // [B] UIT-T V.250 (07/2003), § 6.2.4
             const int e = digits(0);
-            if (e > 1) { sendStr("ERROR"); return; }
+            if (e > 1) { sendResult(Result::Error); return; }
             echo_ = e != 0;
             break;
         }
         case 'I':                                // ATI : identification
             digits(0);
-            sendStr("NeoST virtual Hayes modem (TCP bridge)");
+            sendInfo("NeoST virtual Hayes modem (TCP bridge)");
             break;
-        case 'S': {                              // Sn=v / Sn? : S0 tenu, les autres tolérés
+        case 'S': {                              // Sn=v / Sn? (cf. factorySRegs)
             const int reg = digits(0);
             if (i < body.size() && body[i] == '=') {
                 ++i;
                 const int v = digits(0);
-                if (reg == 0) {
-                    if (v > 255) { sendStr("ERROR"); return; }
-                    s0_ = v;
-                }
+                if (v > 255) { sendResult(Result::Error); return; }
+                if (reg < int(sreg_.size())) sreg_[std::size_t(reg)] = uint8_t(v);
             } else if (i < body.size() && body[i] == '?') {
                 ++i;
                 char buf[8];
-                std::snprintf(buf, sizeof buf, "%03d", reg == 0 ? s0_ : 0);
-                sendStr(buf);
+                std::snprintf(buf, sizeof buf, "%03d", reg < int(sreg_.size()) ? sreg_[std::size_t(reg)] : 0);
+                sendInfo(buf);
             }
             break;
         }
         case '&': {                              // &Dn, &F ; le reste est toléré
             skipSpaces();
-            if (i >= body.size()) { sendStr("ERROR"); return; }
+            if (i >= body.size()) { sendResult(Result::Error); return; }
             const char e = char(std::toupper(uint8_t(body[i++])));
             const int n = digits(-1);
             if (e == 'F') { resetProfile(); break; }
             if (e == 'D') {
                 const int mode = n < 0 ? 0 : n;
-                if (mode > 3) { sendStr("ERROR"); return; }
+                if (mode > 3) { sendResult(Result::Error); return; }
                 dtrMode_ = mode;
             }
             break;
         }
         default:
-            // V, X, Q, M, L, B, C… : tolérés, argument numérique compris. Commandes
+            // M, L, B, C… : tolérés, argument numérique compris. Commandes
             // étendues (+FCLASS=0, \N3, %C…) : tolérées jusqu'au « ; » suivant, comme
             // l'ancienne réponse OK à toute ligne inconnue.
             if (std::isalpha(uint8_t(c))) { digits(0); break; }
@@ -382,7 +457,7 @@ void HayesModem::execute(const std::string& line) {
             break;
         }
     }
-    sendStr("OK");
+    sendResult(Result::Ok);
 }
 
 void HayesModem::onPortA(uint8_t a) {
@@ -393,31 +468,42 @@ void HayesModem::onDtr(bool dtr) {
     const bool fell = dtrKnown_ && dtrOn_ && !dtr;
     dtrOn_ = dtr;
     dtrKnown_ = true;
+    if (dtr) dtrDropPolls_ = -1;                 // revenue avant S25 : chute ignorée
     if (!fell) return;
-    // [E] Jeu de commandes Hayes, AT&D (cf. en-tête) : sur un front DTR active → inactive,
-    // &D0 ignore, &D1 repasse en mode commande en gardant l'appel, &D2 raccroche et
-    // repasse en mode commande, &D3 réinitialise le modem. [F] Défaut &D2 (celui des
-    // modems compatibles courants, pas forcément du Smartmodem d'origine) et résultat
-    // NO CARRIER émis quand un appel tombe. Seul un FRONT agit : un logiciel qui ne
-    // touche jamais à DTR (le TOS la laisse au repos) garde un modem utilisable.
+    // [B] Hayes 44-012, p. PDF 29 (1-18) : &D1 et &D2 n'agissent qu'en ligne ou pendant
+    // l'établissement, et si DTR reste basse plus longtemps que S25 ; &D3 agit
+    // « immediately […] regardless of state ». P. PDF 47 (1-36) : S25 en 1/100 s.
+    if (dtrMode_ == 3 || (busy() && sreg_[25] == 0)) dtrDropped();
+    else if (busy()) dtrDropPolls_ = 0;          // poll() conclut
+}
+
+void HayesModem::dtrDropped() {
+    dtrDropPolls_ = -1;
+    // [B] Hayes 44-012, p. PDF 29 (1-18), table de &D sous &Q0 : sur un front DTR active →
+    // inactive, &D0 ignore, &D1 repasse en mode commande en gardant l'appel (OK), &D2
+    // raccroche et repasse en mode commande (OK), &D3 réinitialise le modem (aucun code).
+    // [F] NO CARRIER émis ici sous &D2 : contraire à cette table, mais la p. PDF 40 (1-29)
+    // dit que ce code suit aussi un raccroché voulu. Tranché par : un modem Hayes.
+    // [F] Défaut &D2 : le manuel renvoie à la notice de chaque modem. Seul un FRONT agit : un
+    // logiciel qui ne touche jamais à DTR (le TOS la laisse au repos) garde un modem utilisable.
     // Le reset du ST remet le port A du PSG au repos ($FF) : DTR retombe comme sur le
     // fer, et un appel en cours est raccroché sous &D2.
     mtrace("DTR dropped, &D", std::to_string(dtrMode_));
     switch (dtrMode_) {
     case 1:
-        if (dataMode_) { dataMode_ = false; plusCount_ = 0; escArmed_ = false; sendStr("OK"); }
+        if (dataMode_) {
+            dataMode_ = false; plusCount_ = 0; escArmed_ = false;
+            sendResult(Result::Ok);
+        }
         break;
     case 2:
         hangup(true);
         cmd_.clear();
         break;
-    case 3: {
-        const bool hadCall = dial_ != nullptr || neonet::socketValid(fd_);
+    case 3:
         resetProfile();
         cmd_.clear();
-        if (hadCall) sendStr("NO CARRIER");
         break;
-    }
     default:
         break;
     }
@@ -425,20 +511,23 @@ void HayesModem::onDtr(bool dtr) {
 
 void HayesModem::onTx(uint8_t b) {
     if (dial_) {
-        // [E] V.250, commande D : tout caractère reçu pendant l'établissement abandonne
-        // l'appel (NO CARRIER) et n'est pas interprété. Le LF qui suit le CR de la ligne
+        // [B] Hayes 44-012, p. PDF 148 (D-13) : tout caractère reçu pendant l'établissement
+        // abandonne l'appel, en général avec NO CARRIER ; p. PDF 101 (A-6) : OK pendant la
+        // composition des chiffres, NO CARRIER ensuite. Une connexion TCP n'a pas de
+        // composition : NO CARRIER toujours. [F] Choix de NeoST, sans source : le LF qui suit le CR de la ligne
         // ATD (terminaux en CRLF) et NUL sont ignorés, sans quoi « ATDT…\r\n »
         // s'annulerait lui-même. ATH ou « +++ » annulent donc par leur premier octet.
         if (b == '\n' || b == 0) return;
         cancelDial();
         cmd_.clear();
-        sendStr("NO CARRIER");
+        sendResult(Result::NoCarrier);
         return;
     }
     if (dataMode_) {
-        // Échappement « +++ » AVEC temps de garde (2026-11-12). [E] Usage Hayes (brevet
-        // US 4 549 302, Heatherington, non relu ici ; registre S12 = 50 × 1/50 s) : une
-        // seconde de silence, trois '+' rapprochés, une seconde de silence — poll() conclut.
+        // Échappement « +++ » AVEC temps de garde (2026-11-12). [B] Hayes 44-012,
+        // p. PDF 64 (1-53) et 47 (1-36, registre S12) : une seconde de silence par défaut,
+        // trois '+' espacés de moins que ce délai, une seconde de silence, puis OK. Brevet
+        // US 4 549 302, cité par le manuel, non relu. poll() conclut.
         // Sans garde, tout « +++ » d'un transfert binaire (ZMODEM, archive, image)
         // basculait en mode commande, avalait les trois octets et répondait « OK » au
         // milieu du flux. Le temps se compte en appels de poll() (une trame émulée,
@@ -471,7 +560,7 @@ void HayesModem::onTx(uint8_t b) {
             && std::toupper(uint8_t(line[1])) == 'T') {
             // [B] UIT-T V.250 (07/2003), § 5.5 : ERROR à la terminaison si la
             // ligne a débordé. Exécuter le préfixe tronqué modifiait le profil.
-            if (line.size() > maxLine) sendStr("ERROR");
+            if (line.size() > maxLine) sendResult(Result::Error);
             else execute(line);
         }
         return;
@@ -496,13 +585,17 @@ void HayesModem::flushPlus() {
 void HayesModem::poll() {
     // DTR relevée par le port (canal du SCC) : un front par trame au plus.
     if (const int d = port_->dtr(); d >= 0) onDtr(d != 0);
+    // Chute de DTR en attente de S25, comptée en trames comme le temps de garde : à 50 Hz une
+    // trame vaut deux unités. La trame entamée au moment de la chute ne compte pas.
+    if (!busy()) dtrDropPolls_ = -1;
+    if (dtrDropPolls_ >= 0 && ++dtrDropPolls_ > (sreg_[25] + 1) / 2) dtrDropped();
     // Temps de garde de « +++ » (cf. onTx) : une trame de plus sans octet émis.
     if (idlePolls_ < kGuardPolls) ++idlePolls_;
     if (dataMode_ && plusCount_ > 0 && idlePolls_ >= kGuardPolls) {
         if (escArmed_) {                         // « +++ » encadré de silence : échappement
             dataMode_ = false;
             plusCount_ = 0; escArmed_ = false;
-            sendStr("OK");
+            sendResult(Result::Ok);
         } else {
             flushPlus();                         // un ou deux '+' isolés : données
         }
@@ -526,16 +619,16 @@ void HayesModem::poll() {
             if (!neonet::socketValid(fd)) {
                 // L'appel courant (mis en attente par « +++ ») est conservé.
                 mtrace("dial failed:", err);
-                sendStr("NO CARRIER");
+                sendResult(Result::NoCarrier);
             } else {
                 // Une nouvelle numérotation après +++ remplace la porteuse courante.
                 if (neonet::socketValid(fd_)) neonet::sockClose(fd_);
                 fd_ = fd;
                 dataMode_ = true;
+                answered_ = false; offHook_ = false;
                 plusCount_ = 0; escArmed_ = false;
                 mtrace("connected to", dialLabel_);
-                const int baud = port_->baud() > 0 ? port_->baud() : 9600;
-                sendStr("CONNECT " + std::to_string(baud));
+                sendConnect();
             }
         }
     }

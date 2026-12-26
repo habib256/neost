@@ -8,12 +8,13 @@ namespace neost::lr {
 
 // Horloges « pixels carrés » d'un téléviseur 4:3 : la fréquence d'échantillonnage pour
 // laquelle un pixel est aussi large qu'une ligne de l'image ENTRELACÉE est haute.
-// [E] 14,75 MHz en 625/50 et 12 3/11 MHz (SMPTE 244M) en 525/59,94, relevés dans le
-//     Lurker's Guide (lurkertech.com, « Square and Non-Square Pixels » et « Non-Square
-//     Pixel Aspect Ratio Derivation », consultés le 2026-12-02) ; ni la norme SMPTE 244M
-//     ni une recommandation UIT n'ont été relues ici. Tranché par : la norme, puis une
-//     capture d'un ST branché en Péritel sur un téléviseur 4:3 (rapport largeur/hauteur
-//     de la zone active 320 × 200, attendu ≈ 1,47 à 50 Hz et ≈ 1,23 à 60 Hz).
+// [B] Texas Instruments, TVP5146 Data Manual, SLES084C, août 2007, p. PDF 27, tableau 2-2,
+//     « Square sampling » : 14,75 MHz en 625 lignes (944 points par ligne, 768 utiles) et
+//     12,2727 MHz en 525 lignes (780 et 640). 12 3/11 : valeur exacte, déduite de
+//     780 × 15,73426 kHz. La norme SMPTE 244M n'a pas été relue.
+// [F] Rapport vu sur un téléviseur. Tranché par : une capture d'un ST branché en Péritel sur un
+//     téléviseur 4:3 (rapport largeur/hauteur de la zone active 320 × 200, attendu ≈ 1,47
+//     à 50 Hz et ≈ 1,23 à 60 Hz).
 constexpr double kSquareHz625 = 14750000.0;
 constexpr double kSquareHz525 = 12000000.0 + 3000000.0 / 11.0;
 

@@ -193,9 +193,19 @@ HBL. Le listing vertical n’est pas publié. Notre cartouche ouvre le haut en
 passant à 60 Hz avant la ligne 34, rétablit le PAL, puis ouvre le bas. Elle
 change la couleur 0 pendant la bande supérieure et remplit la mémoire vidéo
 d’une couleur distincte. Sur STfm WS1–4 et STE, le banc exige neuf lignes de
-fond, 274 lignes graphiques (29 + 200 + 45) et deux lignes de fond en bas.
-L’OSSC 0.79 coupait l’image à 273 lignes ; DHS attribue la fin du bas à
-d’autres essais. Les captures portent sur le champ PAL de 285 lignes et le
+fond, 274 lignes graphiques (29 + 200 + 45) et deux lignes noires en bas.
+
+⚠ **Les deux dernières lignes sont en litige.** DHS les décrit de la couleur du fond, sur STfm comme sur STE.
+Mais l’OSSC 0.79 coupait l’image avant elles, et la page l’écrit elle-même : « from other tests we’ve seen […]
+two more lines with background colour, which we will assume is right ». NeoST les a peintes ainsi jusqu’au
+2026-12-26. Elles sont noires depuis, pour trois raisons :
+
+- [B] Atari, ST-4081 rév. A, feuille 30, porte PU008 : VBLANK s’active en PAL après la ligne 307 ;
+- [B] les schémas des ST et du STE tirent R, G et B à la masse pendant BLANK ;
+- la fenêtre verticale reste ouverte jusqu’à VSYNC, ligne 310, quand le bas est ouvert : sans BLANK, on verrait
+  du graphisme sur ces lignes, pas du fond (déduit). Le fond est ce que dessine Hatari.
+
+Sur ST, la ligne exacte vient d’Hatari [D], faute de schéma du GLUE. Tranché par `OSSCVERT.ST`, ci-dessous. Les captures portent sur le champ PAL de 285 lignes et le
 banc vérifie que le cadrage adaptatif montre la bande peinte. Bordures fermées,
 deux témoins STfm et STE gardent le même cadre et retrouvent les 200 lignes actives. Les comparaisons
 aux anciens étalons de 276 lignes utilisent leur champ commun.

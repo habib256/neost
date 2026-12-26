@@ -166,8 +166,8 @@ void Bus::serialize(StateArchive& ar) {
 void Bus::peripheralReset() {
     resetNova(false);
     gameCart = false;                      // GAMECART effacé par RESB (netlist 4081P10)
-    stePads.resetSelect();                 // JOYWE remis à 1 par le reset (gstmcu.v:352)
-    if (ikbd)    ikbd->resetHw();          // IKBD_Reset(false) : SCI + boot ROM
+    stePads.resetSelect();                 // JOYWE remis à 1 par le reset (cf. StePads.hpp)
+    if (ikbd && machineHasKeyboardReset(machine)) ikbd->resetHw();   // IKBD_Reset(false) : SCI + boot ROM
     // Fréquence + résolution posées EN DIRECT, sans repasser par le bus. C'est bien ce
     // que fait Hatari : Video_Reset_Glue appelle IoMem_WriteByte, documenté « write 8-bit
     // byte into IO memory space WITHOUT interception » ([D] includes/ioMem.h:86 @ f0736b24) — un simple
@@ -341,6 +341,8 @@ namespace {
     constexpr uint32_t BANK_2M  = 2048u * 1024;
 
     // 2 bits de $FF8001 → taille d'une banque MMU (00=128K, 01=512K, 10=2M, 11=invalide).
+    // [B] Atari ST Engineering Hardware Specification, 7 janv. 1986, § 9, p. PDF 29 (impr. 27) :
+    // « 11 » y est « Reserved » pour l'une et l'autre banque.
     uint32_t mmuConfSize(uint8_t c) {
         switch (c & 3) { case 0: return BANK_128; case 1: return BANK_512; case 2: return BANK_2M; }
         return 0;
@@ -434,9 +436,9 @@ int64_t Bus::mmuTranslate(uint32_t addr) const {
                                : mmuB0;
     uint32_t ramB0, ramB1; ramBanks(ram.size(), ramB0, ramB1);
 
-    // Trou de décodage MMU (port de memory_map_Standard_RAM, cpu/memory.c) : la
+    // Trou de décodage MMU ([A] rapporté : Hatari stMemory.c:1047-1050 @ 36a8acf0) : la
     // combinaison bank0 = 128 Ko + bank1 = 2 Mo ne sélectionne AUCUNE puce sur
-    // $40000-$7FFFF (mesuré sur STF) — lecture flottante, écriture perdue. Ne peut
+    // $40000-$7FFFF (« as seen on a real STF ») — lecture flottante, écriture perdue. Ne peut
     // se produire que sur ST/Mega ST (les STE calquent bank1 sur bank0).
     if (mmuB0 == BANK_128 && mmuB1 == BANK_2M
         && addr >= 0x40000 && addr < 0x80000) return -1;
@@ -654,10 +656,9 @@ uint8_t Bus::read8Slow(uint32_t addr) {
 
     // Vecteurs reset $0-$7 : la GLUE sélectionne la ROM pour TOUTE lecture CPU de
     // ces 8 octets, pas seulement le temps du reset ; la RAM n'y est jamais choisie.
-    // [D] gstmcu.v:189-195 @ 4a6db7cc (MiSTery a00deb5b) — `rvec = irwz & ~overlap
-    //     & ifc2z & fcx & ixdmab` alimente /ROM2 sur A[23:16]=0, et `iramc = overlap
-    //     & …` (l. 224) écarte la RAM de $0-$7. Bloc d'adresse dérivé du schéma du
-    //     GST MCU.
+    // [B] STE : ST-4081 feuille 2 (ST4081S.PDF, sha256 935c4dd9), « Reset Vector », porte P2015 : lecture CPU en
+    //     superviseur, hors DMA, A15-A3 nuls ; elle abaisse /ROM2 (P2044), et P2004 écarte alors la RAM.
+    // [F] ST : même règle supposée, faute de schéma du GLUE.
     // [D] Hatari cpu/memory.c @ f0736b24 lit au contraire la copie RAM (SysMem_*get)
     //     — écrasable par un alias MMU (banque sur-déclarée qui replie $20000 sur $0)
     //     ou par un DMA : ce que lisait le CPU divergeait alors de la ROM.
@@ -674,7 +675,7 @@ uint8_t Bus::read8Slow(uint32_t addr) {
     // [F] Bus ouvert : trois conventions coexistent selon la zone, faute de source
     //     primaire sur la valeur d'un bus de données que rien ne pilote — $00 ici
     //     (tampon ROM d'Hatari), dernier mot transité dans une banque RAM vide
-    //     (ramSpaceRead8, VoidMem d'Hatari), $FF sur le port cartouche vide et les
+    //     (ramSpaceRead8, relevé sur STF), $FF sur le port cartouche vide et les
     //     octets pairs du MFP (Hatari IoMem_BusErrorEven*). MAME atarist.cpp @
     //     ce391499d37d (`unmap_value_high`) rend $FF partout. Tranché par : lecture
     //     sur un vrai STE de $E40000 (/ROM1 sans puce), d'une banque MMU vide et du
@@ -982,7 +983,9 @@ bool Bus::busFault(uint32_t addr) const {
 
     // Tout le reste — trous $400000-$F9FFFF (RAM absente, ROM cartouche basse,
     // IDE, VME...) et $FF0000-$FF7FFF (sous l'espace IO) — n'est décodé par aucun
-    // circuit → bus error sur le vrai ST (Hatari BusErrMem_bank). C'est notamment
+    // circuit → bus error sur le vrai ST (Hatari BusErrMem_bank).
+    // [B] STe Field Service Manual rév. A § 2.5, p. 7 : BERR si rien ne répond « within 64 cycles
+    // of the 8 MHz clock ». C'est notamment
     // ce que sondent les cartouches de diagnostic pour valider la gestion d'erreur.
     return true;
 }
@@ -1223,7 +1226,9 @@ uint8_t Bus::ramSpaceRead8(uint32_t addr) {
     // données → on relit le dernier mot qui y a transité (cf. Hatari
     // VoidMem_bget/wget → regs.db). Pour un accès MOT (assemblé ici octet
     // par octet), l'adresse paire porte l'octet fort : le mot relu vaut
-    // exactement cpuDb, comme VoidMem_wget. [F] valeur du bus ouvert, cf. read8Slow.
+    // exactement cpuDb, comme VoidMem_wget.
+    // [A] rapporté : Hatari cpu/memory.c:904-908 @ 36a8acf0, sur STF : « always return the last data word on
+    // the bus read by the CPU ». [F] STE : le mot lu par le Shifter pourrait aussi compter ; cf. read8Slow.
     // Sensibilité mesurée le 2026-11-27 (tools/sensitivity_unknown.py, 57 runs de la collection
     // et du CD LGD) : $FF ou $00 à la place ne changent l'image que de The Union Demo (phase de
     // l'animation d'intro, avec $FF seulement) et d'E605 sur ST (114 pixels).
@@ -1513,7 +1518,7 @@ void Bus::setStPaletteWord(unsigned index, uint16_t st) {
 // $FF8800-$FF88FF (le matériel ne décode que A1, cf. Hatari IoMem_Init shadow PSG) :
 // psg->read8 décode par (addr & 3), donc le miroir est géré tel quel.
 uint8_t Bus::rdPsg(uint32_t a) {
-    if (cpu) cpu->addPsgWaitCycles(a);     // wait state YM2149 (4 cyc / 1er accès instr.)
+    if (cpu) cpu->addPsgWaitCycles(a);     // attente du YM2149, cf. Cpu68k
     return psg->read8(a);
 }
 void Bus::wrPsg(uint32_t a, uint8_t v) {
@@ -1590,9 +1595,8 @@ void Bus::wrMfp(uint32_t a, uint8_t v) {
 
 // --- ACIA 6850 clavier ($FFFC00/02) et MIDI ($FFFC04/06) -----------------------
 // Octets impairs $FFFC01/03/05/07 : la puce est câblée sur D8-D15 seulement.
-// STE — [D] gstmcu.v:175,181 @ 4a6db7cc (RTL du GST MCU dérivé de son schéma, arbitre
-//     avant Hatari) : N6850 = idev & ivma & A[15:3] == $FC0, SANS UDS/LDS, et VPA_N couvre
-//     tout $FFFC00-$FFFDFF. [D] MiSTery atarist_sdram.sv:697-704,727-731 @ a00deb5b câble
+// STE — [B] ST-4081 feuille 3 (ST4081S.PDF, sha256 935c4dd9), porte P3027 : N6850 = IDEV, IAS, IVMA et
+//     A[15:3] = $FC0, SANS UDS/LDS ; P3025 et P3083 : /VPA couvre tout $FFFC00-$FFFDFF. [D] MiSTery atarist_sdram.sv:697-704,727-731 @ a00deb5b câble
 //     cs = n6850 & ±A2, rs = A1, din = D15:8. Un accès octet impair est donc un vrai cycle
 //     de la puce (cycle VPA, attente E-clock) :
 //       · en ÉCRITURE, le 68000 recopie l'octet sur les deux moitiés du bus — [D] fx68k
@@ -1767,7 +1771,7 @@ void    Bus::wrFpu(uint32_t a, uint8_t v) { fpu.write8(a, v); }
 uint8_t Bus::rdScu(uint32_t a) { return scu.read8(a); }
 void    Bus::wrScu(uint32_t a, uint8_t v) {
     // Écrire un masque (dé)masque des IRQ → on recalcule l'IPL CPU (gating conditionnel).
-    if (scu.write8(a, v, machine == MachineType::Tt) && cpu) cpu->updateIpl();
+    if (scu.write8(a, v) && cpu) cpu->updateIpl();
 }
 
 // SCC Z85C30 ($FF8C80-$FF8C87) — Mega STE. Lecture comme écriture peuvent (dé)masquer
@@ -1979,8 +1983,8 @@ const Bus::MmioSlot* Bus::mmioSlotFor(uint32_t addr) const {
     return nullptr;
 }
 
-// STE : $FFFC08-$FFFDFF ne sélectionne aucune puce mais reste un cycle VPA ([D] gstmcu.v:175
-// @ 4a6db7cc, VPA_N sur tout $FFFC00-$FFFDFF) : le 68000 attend l'E-clock comme pour l'ACIA.
+// STE : $FFFC08-$FFFDFF ne sélectionne aucune puce mais reste un cycle VPA ([B] ST-4081
+// feuille 3, P3083, /VPA sur tout $FFFC00-$FFFDFF) : le 68000 attend l'E-clock comme pour l'ACIA.
 // Un cycle bus = un octet seul, ou l'octet pair d'un mot. Pas pour le blitter (pas de VPA).
 void Bus::steVpaVoidWait(uint32_t addr) {
     if (machine != MachineType::Ste || !cpu || blitterMasterAccess) return;

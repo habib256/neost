@@ -18,6 +18,10 @@
 //       3ae0fbbd4aa8) : « SG § n ».
 //   [B] Schéma Falcon030 rév. A (Atari Microsystems Dallas), archive.org
 //       « Atari_Falcon030_Schematic_Rev_A_undated » (sha256 4b376495…), lu sur image.
+//   [B] Atari, « SDMA.TXT » (techpubs, PGSTREAM/TEXT, SHA-256 5572072f…), spécification du SDMA,
+//       texte sans pagination : « SDMA.TXT l. n ».
+//   [B] Crystal, CS4216, fiche DS83F2 (Audio Databook 1994, SHA-256 59e163fa…) : « CS4216 p. n »,
+//       pages imprimées ; p. 4-77 = p. PDF 341.
 //   [C] EmuTOS bios/dmasound.c @ 05285e51 (reproduit les écritures de TOS 4.04).
 //   [D] Hatari src/falcon/crossbar.c et src/ioMemTabFalcon.c @ a03cd7c3.
 //   [D] falconfpga Falcon030_rtl/hdl/peri/falcon_dmasnd.v @ 93cc0eb9 (dave-1024, GPL-3).
@@ -34,15 +38,18 @@ namespace {
 
 // [D] Hatari crossbar.c:193-197 @ a03cd7c3 (Crossbar_ADC_volume_table) : gain de l'ADC en
 // pas de 1,5 dB, × 65536 × 2,66/4. Le pas est [B] (Toolkit Sound.2, LTGAIN : « Gain is
-// measured in 1.5Db increments »). L'échelle absolue (PSG × 2,66 au gain 15, × 0,2 au
-// gain 0) est un étalonnage de Hatari : [F] tranché par une mesure du niveau casque d'un
-// son PSG à chaque gain sur un Falcon.
+// measured in 1.5Db increments » ; CS4216 p. 4-88 : 0000 = « no gain », 1111 = +22,5 dB).
+// L'échelle absolue (PSG × 2,66 au gain 15, × 0,2 au gain 0) est un étalonnage de Hatari.
+// [B] Schéma Falcon030 C303007-001 rév. L, f. 9 (Service Guide, p. PDF 163) : le PSG arrive au
+// codec par un diviseur R155 9,1 kΩ / R156 1 kΩ, soit environ 1/10 (déduit) ; CS4216 p. 4-78 :
+// pleine échelle à 2,8 Vcc. Un gain 0 faible est donc attendu. [F] Valeur exacte tranchée par
+// une mesure du niveau casque d'un son PSG à chaque gain sur un Falcon.
 constexpr uint16_t kAdcGain[16] = {
     3276, 3894, 4628, 5500, 6537, 7769, 9234, 10975,
     13043, 15502, 18424, 21897, 26025, 30931, 36761, 43691,
 };
 // [D] Hatari crossbar.c:200-204 @ a03cd7c3 (Crossbar_DAC_volume_table) : atténuation
-// × 65536, pas de -1,5 dB ([B] Toolkit Sound.2, LTATTEN).
+// × 65536, pas de -1,5 dB ([B] Toolkit Sound.2, LTATTEN ; CS4216 p. 4-88, 1111 = -22,5 dB).
 constexpr uint16_t kDacAtten[16] = {
     65535, 55142, 46396, 39037, 32846, 27636, 23253, 19565,
     16462, 13851, 11654, 9806, 8250, 6942, 5841, 4915,
@@ -74,6 +81,9 @@ void Crossbar::reset() {
     // falcon_dmasnd.v:234-245 @ 93cc0eb9, qui s'accordent sur : $8900 = $05, $8937 = 3
     // (additionneur : ADC et matrice), $8938 = 3 (PSG sur les deux voies de l'ADC),
     // gain 0, atténuation 0, $893C = $2401.
+    // [B] SDMA.TXT l. 512 et 517 : « 01 - play (default) » pour les deux lignes, d'où $8900 = $05.
+    // [B] CS4216 p. 4-86 : au reset, tous les bits de contrôle à zéro (gain, atténuation) ;
+    // p. 4-89 : dans $2401, bit 10 = ADV (ADC valide), quartet bas 1 = version « B », « C »…
     // $8921 = $03 (50 kHz STE) : Hatari pose steFreq = 3 en interne sans l'écrire dans le
     // registre ; falconfpga l'écrit. [F] Sans cela, le codec serait muet au départ
     // ($8935 = 0 et $8921 = 0 → « mute condition », Toolkit Sound.10) et le PSG
@@ -96,7 +106,7 @@ void Crossbar::reset() {
     dacL_ = dacR_ = dacPendL_ = 0;
     ringW_ = ringR_ = 0; outL_ = outR_ = 0;
     headphoneLow_.fill(0.0f);
-    // Lignes au repos ([D] Hatari crossbar.c:368-372 : SNDINT et SOUNDINT hauts).
+    // Lignes au repos ([D] Hatari crossbar.c:368-372 @ 36a8acf0 : SNDINT et SOUNDINT hauts).
     const bool wasS = sndint_, wasT = soundint_;
     sndint_ = soundint_ = true;
     if (!wasS && onSndint) onSndint(true, now_);
@@ -161,8 +171,8 @@ unsigned Crossbar::divisorFor(Clock c) const {
         case Clock::Mhz25:
         case Clock::Mhz32: return (div35_ & 0x0f) + 1u;
         // [F] $8934 divise l'horloge externe comme $8935 les internes ([C] EmuTOS
-        // devconnect : « if (clk & 1) freq_ext = prescale »). Sa valeur 0 n'est décrite
-        // nulle part : ici, aucune horloge.
+        // devconnect : « if (clk & 1) freq_ext = prescale »). [B] SDMA.TXT l. 684-696 : même
+        // table pour les horloges interne et externe, 0000 = « off », 0001 = « Divide by 2 ».
         case Clock::External: return (div34_ & 0x0f) ? (div34_ & 0x0f) + 1u : 0u;
         default: return 0;
     }
@@ -170,7 +180,7 @@ unsigned Crossbar::divisorFor(Clock c) const {
 
 // Horloge d'une source. Champs de $8930 : [D] Hatari crossbar.c:1042-1072 @ a03cd7c3 ;
 // [C] EmuTOS devconnect_falcon (bits 2-1 DMA, 6-5 DSP, 10-9 externe). En compatibilité
-// STE tout passe par 25,175 MHz ([D] Hatari Crossbar_InterruptHandler_25Mhz).
+// STE tout passe par 25,175 MHz ([D] Hatari crossbar.c @ 36a8acf0, Crossbar_InterruptHandler_25Mhz).
 // L'ADC : [B] Hardware.20 « The Codec can only use the Internal 25.175MHz, or External
 // clock » ; [C] EmuTOS (comme TOS 4.04) écrit $6000 dans $8930 pour l'horloge externe.
 Crossbar::Clock Crossbar::sourceClock(Source s) const {
@@ -211,7 +221,7 @@ bool Crossbar::codecMuted() const {
 // between them. The number of words per sample period is determined by the source
 // device. » Le mot k est donc reçu à la fin de son 16ᵉ bit : (k+1)·32·N périodes du
 // maître après le début de la trame. [D] Hatari étale les mots sur toute la période
-// (crossbar.c:1286, un mot toutes les période/(2·pistes)) : non retenu.
+// (crossbar.c:1286 @ 36a8acf0, un mot toutes les période/(2·pistes)) : non retenu.
 // [F] Phase : un domaine qui démarre (ou change de diviseur) ouvre sa trame à la date
 // courante. Le vrai diviseur tourne en continu ; sa phase n'est pas observable sans
 // mesure.
@@ -370,7 +380,7 @@ void Crossbar::processSlot(unsigned domain, unsigned edge, int64_t date) {
     const Clock c = Clock(dom_[domain].clock);
     if (edge >= 1) {
         const unsigned slot = edge - 1;
-        // Ordre à date égale : [D] Hatari Crossbar_InterruptHandler_25Mhz (ADC, DSP, DMA).
+        // Ordre à date égale : [D] Hatari @ 36a8acf0, Crossbar_InterruptHandler_25Mhz (ADC, DSP, DMA).
         if (sourceClock(Adc) == c && slot < 2 && sourceNeedsClock(Adc)) slotAdc(slot, date);
         if (sourceClock(DspXmit) == c && slot < sourceWords(DspXmit) && sourceNeedsClock(DspXmit))
             slotDspXmit(slot, date);
@@ -522,11 +532,11 @@ void Crossbar::dspXmitLoad(unsigned slot, int64_t date) {
     if (recordHandshakeFromDsp()) return;
     if (dspSync_) dspSync_(date);
     dsp_->ssiTxFrameSync(slot == 0);
-    // [D] Hatari garde les 16 bits faibles du mot émis (cast int16).
+    // [D] Hatari falcon/crossbar.c:1539-1545 et 1943 @ 36a8acf0 garde les 16 bits faibles du mot émis (paramètre int16_t).
     // Créneau désactivé (TSR) : STD du DSP en haute impédance. [B] Schéma Falcon030 rév. A
     // f. 8 : le net STD (comme SC0-SC2, SCK, SRD, RECDATA, RECCLK, RECSYNC) passe par le
     // réseau RP3, dont la broche commune va à la masse : tiré au niveau bas, la matrice lit
-    // des zéros. [F] Valeur du réseau (« 47K », illisible) et seuil de l'entrée du Crossbar
+    // des zéros. [F] Valeur du réseau (« 47K » sur le scan) et seuil de l'entrée du Crossbar
     // non relevés ; tranché par un relevé de la matrice sur un créneau désactivé.
     const uint32_t t = dsp_->ssiTransmit();
     if (trace_) trace_->event(neost::FalconTrace::Dsp, neost::FalconTrace::DspTransmit, date, slot, t);
@@ -563,9 +573,11 @@ void Crossbar::slotAdc(unsigned slot, int64_t date) {
 // Saturation : [B] Sound.8 (sndstatus) « Left (L) or Right (R) clipping is indicated if it
 // has occured during the A/D conversion » ; [C] EmuTOS bios/dmasound.c:766 @ 05285e51
 // (sndstatus) rend (($893C) >> 4) & $3F, L au bit 5 et R au bit 4 : bits 9 et 8 du
-// registre. Posés à la saturation, effacés par le reset du codec (codecReset).
-// [F] Mot de 16 bits = niveau × 32768 arrondi, sans le filtre anti-repliement ni le
-// délai de groupe du codec (non documentés) ; bits de saturation collants jusqu'au reset.
+// registre ; [B] CS4216 p. 4-89, bits 23 (LCL) et 24 (RCL) de la sous-trame. Posés à la
+// saturation, effacés par le reset du codec (codecReset).
+// [B] CS4216 p. 4-89 : mot de 16 bits en complément à deux, poids fort d'abord.
+// [F] Mot = niveau × 32768 arrondi, sans le filtre anti-repliement ni le délai de groupe du
+// codec ; bits de saturation collants jusqu'au reset.
 void Crossbar::adcConvert(int64_t date, int16_t& l, int16_t& r) {
     float micL = 0.0f, micR = 0.0f;
     const bool psgL = (adc38_ & 2) != 0, psgR = (adc38_ & 1) != 0;
@@ -585,7 +597,7 @@ void Crossbar::adcConvert(int64_t date, int16_t& l, int16_t& r) {
     if (clipR) status3c_ |= 0x0100;
 }
 
-// Routage : chaque destination lit sa source dans $8932 ([D] Hatari crossbar.c:1086-1161,
+// Routage : chaque destination lit sa source dans $8932 ([D] Hatari crossbar.c:1086-1161 @ 36a8acf0,
 // [C] EmuTOS devconnect_falcon). Une source peut alimenter plusieurs destinations
 // ([B] Hardware.20 : « It can send it's data to any (or all) receiving devices »).
 void Crossbar::deliver(Source s, uint16_t word, unsigned slot, bool frame, int64_t date) {
@@ -612,7 +624,7 @@ void Crossbar::toDspRecv(uint16_t word, bool frame, int64_t date) {
 
 void Crossbar::toDac(uint16_t word, unsigned slot, Source s, int64_t date) {
     // Piste écoutée : [B] Toolkit Sound.5 setmontracks ; bits 5-4 de $8920 ([C] EmuTOS ;
-    // [D] Hatari crossbar.c:1023 masque avec 30 décimal = $1E et perd les pistes 2-3).
+    // [D] Hatari crossbar.c:1023 @ 36a8acf0 masque avec 30 décimal = $1E et perd les pistes 2-3).
     const unsigned base = (s == DmaPlay || s == DspXmit) ? 2 * monitorTrack() : 0;
     if (slot == base) dacPendL_ = int16_t(word);
     else if (slot == base + 1) dacPush(date, dacPendL_, int16_t(word));
@@ -688,12 +700,12 @@ void Crossbar::playRefill(int64_t date, bool force) {
     }
 }
 
-// Fin de trame d'un canal. [D] mesure relayée par Hatari (crossbar.c:96-98 et 117-118,
+// Fin de trame d'un canal. [A] rapporté par Hatari (crossbar.c:96-98 et 117-118 @ 36a8acf0,
 // notes [NP] d'un vrai Falcon) : la boucle est figée au départ ; en boucle, la ligne
 // passe brièvement au repos puis redevient active, ce qui permet une interruption au
 // début ou à la fin de chaque trame selon l'AER. Les deux fronts sont émis à la même
 // date, comme Hatari ([F] largeur réelle de l'impulsion : falconfpga prend 2 µs).
-// La nouvelle trame relit les registres de début et de fin courants ([D] Hatari
+// La nouvelle trame relit les registres de début et de fin courants ([D] Hatari @ 36a8acf0,
 // Crossbar_setDmaPlay_Settings).
 void Crossbar::endOfFrame(Channel& c, int64_t date) {
     c.active = false;
@@ -707,7 +719,7 @@ void Crossbar::endOfFrame(Channel& c, int64_t date) {
         return;
     }
     c.running = false;
-    // Le matériel efface le bit de marche ([D] Hatari crossbar.c:1729-1730 et 1815-1816 ;
+    // Le matériel efface le bit de marche ([D] Hatari crossbar.c:1729-1730 et 1815-1816 @ 36a8acf0 ;
     // [B] Toolkit Sound.6 : « check to see if the record enable (RE) bit was cleared by
     // the hardware »).
     ctrl01_ &= uint8_t(&c == &play_ ? ~0x01 : ~0x10);
@@ -799,11 +811,12 @@ void Crossbar::recordFlush(int64_t date, bool all) {
 
 // Lignes SNDINT (GPIP7) et SOUNDINT (TAI). [B] SG broches du SDMA : « This output is low
 // when sound DMA is active and high otherwise […] This signal can be programmed to come
-// from either the record or play channels ». [D] mesure relayée par Hatari (crossbar.c:
-// 100-115, notes [NP]) : bit 0 de $8900 = lecture → SNDINT, bit 1 = enregistrement →
+// from either the record or play channels ». [A] rapporté par Hatari (crossbar.c:
+// 100-115 @ 36a8acf0, notes [NP]) : bit 0 de $8900 = lecture → SNDINT, bit 1 = enregistrement →
 // SNDINT, bit 2 = lecture → SOUNDINT, bit 3 = enregistrement → SOUNDINT ; bit à 0 → ligne
-// toujours haute. [C] EmuTOS setinterrupt : même codage. [F] Les deux canaux activés à
-// la fois : OU des deux (falconfpga) ; Hatari ne suit que le dernier canal qui a changé.
+// toujours haute. [C] EmuTOS setinterrupt : même codage. [B] SDMA.TXT l. 497-519 : même codage,
+// et les deux canaux activés à la fois donnent « play OR record » (de même falconfpga) ;
+// Hatari ne suit que le dernier canal qui a changé.
 // [F] SOUNDINT est « similar to SINT but wider » : largeur non modélisée.
 void Crossbar::frameLines(int64_t date) {
     const bool p = play_.active, r = rec_.active;
@@ -814,8 +827,13 @@ void Crossbar::frameLines(int64_t date) {
 }
 
 // Reset du codec par le bit 3 de $8937. [C] EmuTOS sndstatus (« TOS does this, so do
-// we ») : TOS 4.04 pose puis efface ce bit pour remettre le son à zéro. [E] Effets d'après
-// le commentaire d'EmuTOS : $8920, $8921, $8930-$893B à zéro, $8937 sauf le bit 3.
+// we ») : TOS 4.04 pose puis efface ce bit pour remettre le son à zéro.
+// [B] SDMA.TXT l. 721-723 : « Global Sound Reset », 1 remet à zéro la section son, « Not self
+// clearing ». ⚠ La section reste donc en reset tant que le bit vaut 1 (déduit) ; ici, seul le
+// front montant agit : écart non corrigé.
+// [C] Liste des registres touchés, d'après le commentaire d'EmuTOS : $8920, $8921, $8930-$893B
+// à zéro, $8937 sauf le bit 3 ; SDMA.TXT ne la donne pas. [F] Tranché par : une relecture de
+// ces registres sur un Falcon, bit 3 posé.
 // [B] Toolkit Sound.8 décrit l'état après sndstatus(1) : DSP déconnecté, gain et
 // atténuation nuls, connexions remises à zéro, additionneur coupé, 8 bits stéréo, pistes
 // 0 — cohérent avec ces effets.
@@ -865,10 +883,10 @@ uint8_t Crossbar::regRead(uint32_t addr) const {
         case 0x20: return trk20_;
         case 0x21: return mode21_;
         // [D] Hatari ioMemTabFalcon.c:332 @ a03cd7c3 : « Microwire data - n/a on Falcon,
-        // always read 0 ».
+        // always read 0 ». [B] SDMA.TXT l. 348-349 et 571-572 : registre factice, relu 0.
         case 0x22: case 0x23: return 0x00;
         case 0x24: case 0x25: {
-            const uint16_t m = now_ < mwUntil_ ? uint16_t(~mwMask_) : mwMask_;
+            const uint16_t m = mwInvert_() ? uint16_t(~mwMask_) : mwMask_;
             return o == 0x24 ? uint8_t(m >> 8) : uint8_t(m);
         }
         case 0x30: return uint8_t(src_ >> 8);
@@ -908,7 +926,9 @@ uint8_t Crossbar::peek8(uint32_t addr) const { return regRead(addr); }
 
 uint8_t Crossbar::read8(uint32_t addr) {
     runTo(liveDate());
-    return regRead(addr);
+    const uint8_t v = regRead(addr);
+    if ((addr & 0xff) == 0x25) mwUntil_ = 0;       // première lecture du masque finie
+    return v;
 }
 
 void Crossbar::write8(uint32_t addr, uint8_t v) {
@@ -916,7 +936,7 @@ void Crossbar::write8(uint32_t addr, uint8_t v) {
     runTo(date);
     Channel& c = (ctrl01_ & 0x80) ? rec_ : play_;
     auto setByte = [](uint32_t& r, unsigned shift, uint8_t b) {
-        r = ((r & ~(0xffu << shift)) | uint32_t(b) << shift) & 0xfffffe;   // [D] Hatari « addr & ~1 »
+        r = ((r & ~(0xffu << shift)) | uint32_t(b) << shift) & 0xfffffe;   // [D] Hatari @ 36a8acf0 « addr & ~1 »
     };
     switch (addr & 0xff) {
         case 0x00:
@@ -925,7 +945,7 @@ void Crossbar::write8(uint32_t addr, uint8_t v) {
             break;
         case 0x01: {
             ctrl01_ = v;
-            // [D] mesure relayée par Hatari (crossbar.c:96-98) : la boucle n'est lue qu'au
+            // [A] rapporté par Hatari (crossbar.c:96-98 @ 36a8acf0) : la boucle n'est lue qu'au
             // départ ; écrire $8901 pendant la marche ne la change pas.
             if (!play_.running && (v & 0x01)) startPlay(date);
             else if (play_.running && !(v & 0x01)) stopPlay(date);
@@ -936,16 +956,19 @@ void Crossbar::write8(uint32_t addr, uint8_t v) {
         case 0x03: setByte(c.regStart, 16, v); break;
         case 0x05: setByte(c.regStart, 8, v); break;
         case 0x07: setByte(c.regStart, 0, v); break;
-        // $8909-$890D : [D] Hatari mémorise l'écriture sans s'en servir ; ignorée ici.
+        // $8909-$890D : [D] Hatari @ 36a8acf0 mémorise l'écriture sans s'en servir ; ignorée ici.
         case 0x0f: setByte(c.regEnd, 16, v); break;
         case 0x11: setByte(c.regEnd, 8, v); break;
         case 0x13: setByte(c.regEnd, 0, v); break;
         case 0x20: trk20_ = v; dirty_ = true; break;
         case 0x21: mode21_ = v; dirty_ = true; break;
-        // $8924 : [D] Hatari Crossbar_Microwire_WriteWord (crossbar.c:584-612 @ a03cd7c3) :
-        // le mot est inversé, puis rétabli 8 cycles CPU (16 MHz) plus tard, soit 4 unités.
-        case 0x24: mwMask_ = uint16_t((mwMask_ & 0x00ff) | v << 8); mwUntil_ = date + 4; break;
-        case 0x25: mwMask_ = uint16_t((mwMask_ & 0xff00) | v); mwUntil_ = date + 4; break;
+        // [B] SDMA.TXT, UWIRE : « returns !MASK on the first read after a write to the data register. Then on
+        // subsequent mask reads it returns MASK ». Une boucle d'attente écrite pour le STE voit donc le
+        // masque bouger puis revenir. [D] Hatari (crossbar.c:584-612 @ a03cd7c3) l'inverse pendant 8 cycles
+        // après une écriture du masque : la spécification prime.
+        case 0x22: case 0x23: mwUntil_ = kMwArmed; break;
+        case 0x24: mwMask_ = uint16_t((mwMask_ & 0x00ff) | v << 8); break;
+        case 0x25: mwMask_ = uint16_t((mwMask_ & 0xff00) | v); break;
         case 0x30: case 0x31: {
             const bool wasLink = hsDspShift();
             src_ = (addr & 1) ? uint16_t((src_ & 0xff00) | v) : uint16_t((src_ & 0x00ff) | v << 8);
@@ -957,7 +980,7 @@ void Crossbar::write8(uint32_t addr, uint8_t v) {
         {
             const bool wasLink = hsDspShift();
             dst_ = (addr & 1) ? uint16_t((dst_ & 0xff00) | v) : uint16_t((dst_ & 0x00ff) | v << 8);
-            // [D] Hatari crossbar.c:1156-1158 : nouvelle matrice → handshake réarmé.
+            // [D] Hatari crossbar.c:1156-1158 @ 36a8acf0 : nouvelle matrice → handshake réarmé.
             playHsFrame_ = playHandshakeToDsp();
             playHsMaster_ = false;
             if (!wasLink && hsDspShift()) hsPrimed_ = false;   // cf. slotDmaPlay
@@ -977,17 +1000,14 @@ void Crossbar::write8(uint32_t addr, uint8_t v) {
         case 0x39: gain39_ = v; break;
         case 0x3a: atten3a_ = uint16_t((atten3a_ & 0x00ff) | v << 8); break;
         case 0x3b: atten3a_ = uint16_t((atten3a_ & 0xff00) | v); break;
-        // $893C (état du codec) : [D] Hatari le laisse inscriptible et relisible.
-        // [F] Les bits de débordement (Sound.8 sndstatus : « L/R clipping ») ne sont pas
-        // produits : l'ADC n'est pas simulé en analogique.
-        case 0x3c: status3c_ = uint16_t((status3c_ & 0x00ff) | v << 8); break;
-        case 0x3d: status3c_ = uint16_t((status3c_ & 0xff00) | v); break;
-        case 0x3e: reg3e_ = uint16_t((reg3e_ & 0x00ff) | v << 8); break;
-        case 0x3f: reg3e_ = uint16_t((reg3e_ & 0xff00) | v); break;
+        // $893C (état du codec) et $893E : lecture seule, « AUX A/B Input Field (R) » ([B] SDMA.TXT) ; les bits
+        // de saturation viennent d'adcConvert. [D] Hatari les laisse inscriptibles
+        // (ioMemTabFalcon.c:344-345 @ 36a8acf0).
+        case 0x3c: case 0x3d: case 0x3e: case 0x3f: break;
         // GPIO : [C] TOS 4.04 $E0003E initialise la direction ; [B] Toolkit Sound.6 gpio :
         // trois bits, « At reset these three lines are programmed as outputs and driven
-        // low by TOS ». Latches comme Hatari ([D] ioMemTabFalcon.c:346-347) ; les broches
-        // en entrée ne sont pas modélisées.
+        // low by TOS ». Latches comme Hatari ([D] ioMemTabFalcon.c:346-347 @ 36a8acf0) ; les broches
+        // en entrée ne sont pas modélisées. [B] SDMA.TXT l. 227 : entrées après un reset.
         case 0x40: case 0x41: case 0x42: case 0x43: gpio_[(addr & 0xff) - 0x40] = v; break;
         default: break;
     }

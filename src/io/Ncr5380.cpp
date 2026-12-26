@@ -81,6 +81,8 @@ bool Ncr5380::unmount() {
 
 void Ncr5380::resetChip() {
     disks_.reset();
+    // [B] Schéma TT030/32 C301762-001 (sha256 e9c28f0e…) f. 10 : RESET du 5380 (UA02, br. 31) = XRES,
+    //     donc aussi l'instruction RESET ; il n'atteint pas le bus SCSI.
     cd_.abortCommand();     // [F] comme les disques : la cible reprend au repos, sans RST du bus
     phase_ = Phase::Free;
     direction_ = Direction::None;
@@ -94,8 +96,10 @@ bool Ncr5380::phaseMatch() const {
     return phase_ != Phase::Free && (tcr_ & 7) == uint8_t(phase_);
 }
 
-// [B] NCR5380 Design Manual (mars 1986) §10.5.2 : phase inadéquate avec REQ
-// en mode DMA initiateur, y compris quand le mode est activé après le CDB.
+// [B] NCR 5380 Design Manual (mars 1986), p. PDF 24 (22), § 8.5 : IRQ si la phase diffère du TCR
+// en mode DMA « when REQ (pin 20) transitions from false to true ».
+// [F] Le manuel parle d'un front de REQ ; NeoST lève aussi l'IRQ quand le mode DMA ou le TCR est
+// écrit alors que REQ est déjà haut (après le CDB). Tranché par : ce cas sur un TT ou un Falcon.
 void Ncr5380::checkPhaseInterrupt() {
     if ((mode_ & (kModeDma | kModeTarget)) == kModeDma && phase_ != Phase::Free &&
         !(icr_ & kIcrAck) && !phaseMatch())
@@ -105,11 +109,44 @@ void Ncr5380::checkPhaseInterrupt() {
 void Ncr5380::changePhase(Phase phase) {
     phase_ = phase;
     checkPhaseInterrupt();
-    if (phase == Phase::Free && (mode_ & kModeBusy)) {
-        irq_ = busyError_ = true;
-        mode_ &= uint8_t(~kModeDma);
-        direction_ = Direction::None;
-    }
+    checkBusyMonitor();
+    startArbitration();               // ARBITRATE posé pendant que le bus était pris
+}
+
+bool Ncr5380::busBusy() const {
+    return phase_ != Phase::Free || selecting_ || arbitration_ || (icr_ & kIcrBsy);
+}
+
+// [B] NCR 5380 Design Manual (mars 1986), p. PDF 18 (16), BUSY ERROR : verrou sensible au niveau,
+//     posé dès que MONITOR BUSY est vrai et BSY faux ; il coupe le mode DMA. P. PDF 15 (13),
+//     MONITOR BUSY : « the lower 6 bits of the Initiator Command Register are reset ».
+// [F] Le délai de 400 ns du § 8.6 (p. PDF 24) n'est pas compté : appelé après chaque accès.
+void Ncr5380::checkBusyMonitor() {
+    if (!(mode_ & kModeBusy) || busBusy()) return;
+    irq_ = busyError_ = true;
+    mode_ &= uint8_t(~kModeDma);
+    direction_ = Direction::None;
+    endOfDma_ = false;                // p. PDF 17 (15) : effacé avec le mode DMA
+    icr_ &= 0xC0;
+}
+
+// [B] Même manuel, p. PDF 16 (14), ARBITRATE : la puce « will wait for a bus free condition before
+//     entering the arbitration phase » ; § 7, p. PDF 20 (18) : il faut aussi SEL inactif.
+void Ncr5380::startArbitration() {
+    if (!(mode_ & kModeArb) || arbitration_ || busBusy() || (icr_ & kIcrSel)) return;
+    initiatorMask_ = output_;
+    arbitration_ = true;
+}
+
+// [B] Même manuel, p. PDF 10 (8) : « Data parity is odd », toujours produite par qui tient le bus de
+//     données. Personne ne le tient : ligne au repos, 0.
+// [F] Pendant l'arbitrage la parité n'est pas garantie (même page) : elle suit ici l'octet.
+bool Ncr5380::dataParity() {
+    const bool target = phase_ == Phase::DataIn || phase_ == Phase::Status || phase_ == Phase::MessageIn;
+    if (!target && !(icr_ & kIcrData) && !arbitration_) return false;
+    unsigned v = acknowledged_ ? input_ : data();
+    v ^= v >> 4; v ^= v >> 2; v ^= v >> 1;
+    return !(v & 1);
 }
 
 // [B] NCR5380 Design Manual, § 7 (la section 9 est celle des resets). Sélection avec ou
@@ -118,9 +155,11 @@ void Ncr5380::changePhase(Phase phase) {
 // Cible absente : rien ne répond, BSY reste au repos ; c'est le pilote qui abandonne
 // après son délai de sélection ([B] SCSI-2, X3T9.2/375D rév. 10L, § 5.7.17 : « selection
 // time-out delay », 250 ms recommandés à qui sélectionne ; § 6.1.3.1 : procédure
-// d'abandon ; [C] EmuTOS bios/scsi.c, SELECTION_TIMEOUT = CLOCKS_PER_SEC/4). La puce n'en a
-// pas : [B] Design Manual § 7, « clockless device », les délais du protocole sont à la charge
-// du pilote.
+// d'abandon ; [C] EmuTOS bios/scsi.c, SELECTION_TIMEOUT = CLOCKS_PER_SEC/4). Le manuel de la
+// puce n'en décrit aucun. [B] Design Manual, p. PDF 20 (18), § 7 : « clockless device », les délais
+// de bus libre et de stabilisation viennent de portes internes ; seul le délai d'arbitrage de
+// 2,2 µs est laissé au pilote. § 11.10, p. PDF 35 (33) : arbitrage 1,2 à 2,2 µs après BSY relâché,
+// ici immédiat.
 void Ncr5380::select() {
     if (!(icr_ & kIcrData) || (icr_ & kIcrBsy) || selecting_ || phase_ != Phase::Free) return;
     unsigned candidates = output_;
@@ -281,18 +320,23 @@ uint8_t Ncr5380::readReg(unsigned reg) {
     case 3: return tcr_;
     case 4: {
         uint8_t status = (icr_ & kIcrRst) | ((icr_ & kIcrSel) ? 0x02 : 0) |
-                         ((icr_ & kIcrBsy) || arbitration_ || selecting_ ? 0x40 : 0);
+                         (busBusy() ? 0x40 : 0) | (dataParity() ? 0x01 : 0);
         if (phase_ != Phase::Free) status |= uint8_t(0x40 | (!(icr_ & kIcrAck) ? 0x20 : 0) | (uint8_t(phase_) << 2));
         return status;
     }
-    case 5:
+    case 5: {
+        // [B] Design Manual, p. PDF 24 (22), § 8.5 : PHASE MATCH compare en permanence les lignes
+        //     MSG, C/D et I/O au TCR. Bus libre, déduit : les trois sont inactives, donc 0.
+        const bool match = phase_ == Phase::Free ? !(tcr_ & 7) : phaseMatch();
         return uint8_t((endOfDma_ ? 0x80 : 0) |
                        ((mode_ & kModeDma) && direction_ != Direction::None && phaseMatch() && !acknowledged_ && !endOfDma_ ? 0x40 : 0) |
-                       (irq_ ? 0x10 : 0) | (phaseMatch() ? 0x08 : 0) | (busyError_ ? 0x04 : 0) |
+                       (irq_ ? 0x10 : 0) | (match ? 0x08 : 0) | (busyError_ ? 0x04 : 0) |
                        ((icr_ & kIcrAtn) ? 0x02 : 0) | ((icr_ & kIcrAck) ? 0x01 : 0));
+    }
     case 6: return acknowledged_ ? input_ : data();
     default:
         irq_ = busyError_ = false;
+        checkBusyMonitor();           // verrou sensible au niveau : il se repose aussitôt
         return 0;
     }
 }
@@ -313,10 +357,14 @@ void Ncr5380::writeReg(unsigned reg, uint8_t value) {
                 // § 9.2.4 c : elle lève aussi PREVENT.
                 cd_.powerOn();
                 phase_ = Phase::Free;
+                // [B] NCR 5380 Design Manual, p. PDF 14 (12) et 25 (23), § 9.3 : tout est effacé
+                //     sauf le verrou d'IRQ et le bit ASSERT RST.
+                icr_ = kIcrRst;
+                output_ = 0;
                 mode_ = tcr_ = selectEnable_ = initiatorMask_ = 0;
                 arbitration_ = selecting_ = acknowledged_ = endOfDma_ = busyError_ = false;
                 direction_ = Direction::None;
-                irq_ = true; // [B] NCR5380 Design Manual §8.4
+                irq_ = true; // [B] NCR 5380 Design Manual, p. PDF 23 (21), § 8.3 (et § 9.3)
             }
             break;
         }
@@ -337,16 +385,19 @@ void Ncr5380::writeReg(unsigned reg, uint8_t value) {
                 checkPhaseInterrupt();
             }
         }
+        checkBusyMonitor();
+        startArbitration();
         break;
     }
     case 2: {
-        const bool enableDma = (value & kModeDma) && !(mode_ & kModeDma);
-        if ((value & kModeArb) && !(mode_ & kModeArb) && phase_ == Phase::Free) {
-            initiatorMask_ = output_;
-            arbitration_ = true;
-        }
         if (!(value & kModeArb)) arbitration_ = false;
+        // [B] NCR 5380 Design Manual, p. PDF 16 (14), DMA MODE : « BSY must be active in order to
+        //     set the DMA Mode bit ».
+        if (!busBusy()) value &= uint8_t(~kModeDma);
+        const bool enableDma = (value & kModeDma) && !(mode_ & kModeDma);
         mode_ = value;
+        startArbitration();
+        checkBusyMonitor();
         if (enableDma) checkPhaseInterrupt();
         if (!(mode_ & kModeDma)) {
             direction_ = Direction::None;

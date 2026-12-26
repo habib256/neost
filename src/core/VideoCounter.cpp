@@ -105,8 +105,8 @@ void Shifter::endVideoLine() {
             if (glue_.lines[sl].displayStartCycle >= 0)
                 fetchStart = glue_.lines[sl].displayStartCycle - glue::timing(bus_.machine, wakestate()).inc;
             if (hwScrollCount && hwScrollPrefetch) fetchStart -= 16;
-            // [D] GSTMCU mcucontrol.v:190-195 @ 4a6db7cc (MiSTery a00deb5b) :
-            // le premier front montant LOAD est à DE+6 cycles, puis tous les 4 cycles.
+            // [B] ST-4081 feuille 21 (ST4081S.PDF, sha256 935c4dd9), PL025 à PL030 : DCYC = TIME1,
+            // ADDRSELB et VIDEN, un par créneau vidéo. [D] GSTMCU mcucontrol.v:190-195 @ 4a6db7cc : le premier front montant LOAD est à DE+6 cycles, puis tous les 4 cycles.
             // Relevé par tools/probe_video_load.py. [F] phase sur silicium ST
             // à mesurer ; le RTL configuré ST/STE et l'exemple de tIn fournissent le témoin.
             // La date ne sert qu'hors RAM (Bus::videoRead16At : la RAM se relit au commit) ;
@@ -237,7 +237,7 @@ uint32_t Shifter::videoCounter() {
     const uint32_t cur = vc_.read(fc, *this, lineLenAttrEnv());
     if (vc_.delayedOffset == 0 && vc_.delayedAddr < 0) return cur;
     // Compteur réécrit pendant cette ligne : la relecture rend la nouvelle valeur aussitôt. [B] STE Developer
-    // Addendum, « Video Modifications ». Exhibiteur : POV 136, qui reconnaît ainsi un STE ; Hatari l'annonce
+    // Addendum, « Video Modifications », p. PDF 7. Exhibiteur : POV 136, qui reconnaît ainsi un STE ; Hatari l'annonce
     // non géré (doc/compatibility.html).
     int line = 0, cyc = 0;
     if (!beamPos(line, cyc) || line - glue_.liveStartHBL != vc_.lineY) return cur;
@@ -256,8 +256,10 @@ uint32_t Shifter::ttVideoCounter(int64_t fc) const {
     const int active = std::clamp(cycle, g.lineStartCycle, g.lineEndCycle) - g.lineStartCycle;
     // [B] Atari TT030 Hardware Reference Manual §III.8.2 et V : lectures
     // par blocs de 64 bits, les trois bits bas du compteur sont à zéro.
-    // [F] Répartition uniforme des créneaux de lecture dans le DE. La phase
-    // du premier accès et l'avance du FIFO demandent un relevé sur TT.
+    // [B] § II.4, p. PDF 7 : la RAM alterne processeur et vidéo par tranches de 250 ns. Déduit : 320 octets
+    // en 160 cycles font une lecture toutes les 500 ns, un créneau vidéo sur un ; la répartition est donc
+    // uniforme dans les modes de 153 600 octets. [F] Modes ST à 32 000 octets : supposée uniforme aussi.
+    // [F] La phase du premier accès et l'avance du FIFO demandent un relevé sur TT.
     const int bytes = (active * ttPitch_ / (g.lineEndCycle - g.lineStartCycle)) & ~7;
     return (ttFrameBase_ + static_cast<uint32_t>(line) * ttPitch_ + bytes) & kTtVideoAddrMask;
 }
@@ -320,7 +322,8 @@ uint32_t VideoCounter::read(int64_t fc, GlueView& glue, bool lineLenRead) const 
     }
     // VSYNC maintient le rechargement actif : les changements de la base
     // restent visibles jusqu'à sa fin, ce n'est pas un latch sur son seul front.
-    // [D] GSTMCU 4a6db7cc, gstmcu.v:1071-1081, mcucontrol.v:61-75.
+    // [B] ST-4081 (ST4081S.PDF, sha256 935c4dd9), feuille 20 : FRAME = IVSYNC relu par PK005 ;
+    //     feuille 15 : FRAME tient les entrées de chargement du compteur (PF062, PF067, PF072).
     if (restartBase >= 0 && line >= restartLine)
         return static_cast<uint32_t>(restartBase) & kAddrMask;
     int dispStart = glue.liveStartHBL();
@@ -531,7 +534,7 @@ void Shifter::writeVideoCounterByte(uint32_t addr, uint8_t v) {
 
     // Mots déjà comptés à l'instant de l'écriture. Le compteur est une bascule que chaque LOAD incrémente :
     // écrit, il repart de la nouvelle valeur, compte les mots RESTANTS de la ligne, puis ajoute LINEWID.
-    // [B] Atari, STE Developer Addendum, 25 mai 1989, « Video Modifications » : l'écriture agit aussitôt.
+    // [B] Atari, STE Developer Addendum, 25 mai 1989, « Video Modifications », p. PDF 7 : l'écriture agit aussitôt.
     // [D-RTL] fx68k + GSTMCU @ 4a6db7cc, image aléatoire : les mots restants valent (380 − c)/4 sur une ligne
     // ordinaire, (468 − c)/4 sur une ligne de 230 octets, c = date de l'écriture ; plus rien ensuite.
     // [D] Hatari video.c:5177 @ f0736b24 garde l'adresse absolue dès la fin nominale du DE (376, 460).
@@ -543,7 +546,7 @@ void Shifter::writeVideoCounterByte(uint32_t addr, uint8_t v) {
     if (addr == 0xFF8205)      an = (an & 0x00FFFFu) | (uint32_t(v) << 16);
     else if (addr == 0xFF8207) an = (an & 0xFF00FFu) | (uint32_t(v) << 8);
     else                       an = (an & 0xFFFF00u) | uint32_t(v);
-    an &= ~1u;      // bit 0 forcé à 0 (compteur aligné mot — Hatari [D] video.c:5179 @ f0736b24 addr_new &= ~1)
+    an &= ~1u;      // bit 0 forcé à 0 (compteur aligné mot — [B] ST-4081 feuille 15, PF009 ; Hatari [D] video.c:5179 @ f0736b24 addr_new &= ~1)
 
     const int counted = static_cast<int>((cur - vc_.lineBase) & kVideoAddrMask);
     const int total   = here ? glueLineBytes(line) + scrollCounterAdvance(line) : 0;

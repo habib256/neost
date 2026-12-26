@@ -4,7 +4,12 @@
 //  Sur Mega STE, le 68000 ne possède pas le protocole coprocesseur des 68020+ :
 //  le 68881 (socket interne, ou carte SFP004 sur Mega ST) est câblé en
 //  PÉRIPHÉRIQUE, ses registres d'interface coprocesseur (CIR) étant mappés en
-//  $FFFA40-$FFFA5F. Le logiciel dialogue « à la main » : écrire le mot de
+//  $FFFA40-$FFFA5F.
+//  [B] Schéma Mega STE rév. 2 (avril 1990, sha256 db281030…) f. 11 : support UB02 MC68881,
+//      CLK = CLK16 quelle que soit la vitesse du 68000 (Atari MegaSTe Service Manual § 2.2.2,
+//      techpubs PGSTREAM/MEGASTE/MEGASERV.TXT, sha256 255b1a59…), SIZE = VCC et A0 = GND :
+//      bus de 16 bits. DSACK1 seul câblé, aucune ligne d'interruption.
+//  Le logiciel dialogue « à la main » : écrire le mot de
 //  commande F-line dans le Command CIR ($FFFA4A), scruter le Response CIR
 //  ($FFFA40) tant qu'il vaut $8900 (« null, come again » = occupé), puis
 //  transférer les opérandes via l'Operand CIR ($FFFA50). Réf. : MC68881/MC68882

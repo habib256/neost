@@ -83,6 +83,14 @@ bool testPsgReset() {
         for (float sample : audio) silent &= std::isfinite(sample) && sample == 0.0f;
         check(silent, "reset clears audio state and queued writes without changing R7");
 
+        // R7 bit 6 = 0 : le port A atteint quand même ses lignes. what.if.game (Sync) choisit ainsi ses lecteurs.
+        const int before = rig.portACalls;
+        rig.write(7, 0x00);
+        rig.write(14, 0xfd);
+        check(rig.psg.portALines() == 0xfd && rig.portACalls == before + 1 && rig.read(14) == 0xfd,
+              "port A drives its lines whatever R7 says");
+        rig.psg.reset();
+
         // LastStrobe=0 au reset, même si R14 relu vaut FF.
         rig.write(15, 0x66);
         rig.write(14, 0xdf);

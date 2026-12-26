@@ -123,6 +123,7 @@ private:
 
     // [B] Ricoh EK-086-9908 p6 : CLKOUT, ADJ, alarmes2..8, réservé9,
     // sélection12/24, compteur bissextile, réservéC. Défaut24h pour l'API hôte.
-    // Pas de signal CLKOUT/ALARM synthétique ; ALARM n'est pas câblé sur Mega ST.
+    // Pas de signal CLKOUT/ALARM synthétique : sur Mega ST, ALARM n'est pas câblé et CLKOUT ne va qu'à un point de
+    // test ([B] C100166 rév. 9, f. 3, Atari_Mega_ST_Schematic.pdf, PDF p. 5, sha256 40e9e827).
     uint8_t bank1_[13] = {0,0,0,0,0,0,0,0,0,0,1,0,0};
 };

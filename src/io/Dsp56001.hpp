@@ -164,7 +164,7 @@ public:
     // Lève l'arrêt ; l'instruction au PC courant s'exécutera une fois sans redéclencher.
     void resumeFromBreak();
 
-    void serialize(StateArchive& ar);
+    void serialize(StateArchive& ar, bool withSramOff = true);   // withSramOff : états v101 et plus
 
     // État interne (src/io/Dsp56001Core.hpp) : débogueur et banc tools/dsp_lockstep.
     struct Core;

@@ -1,6 +1,7 @@
 // =============================================================================
 // SCC BRG / Zero Count et miroirs : puce nue et Scheduler, MMIO public uniquement.
 // Référence : Zilog UM0109 p.57/p.71/p.177 : compteur avant /2 et WR4.
+// [B] UM0109 p.73 et p.172 : au départ du BRG, le premier Zero Count a deux coups de retard.
 // =============================================================================
 #include "io/Scc.hpp"
 #include "core/Pacing.hpp"
@@ -50,38 +51,38 @@ bool testSccBrg() {
         Rig r;
         c.equal("reset: no event", r.sched.nextDue(), -1);
         r.wr(0, 2, 0x40); r.wr(0, 9, 9); r.arm(0);
-        c.equal("PCLK TC0 x1: 2 cycles", r.sched.nextDue(), 2);
-        r.sched.runTo(1); c.equal("no IRQ before count zero", r.scc.irqActive(), false);
-        r.sched.runTo(2);
+        c.equal("PCLK TC0 x1: start delay + 2 cycles", r.sched.nextDue(), 4);
+        r.sched.runTo(3); c.equal("no IRQ before count zero", r.scc.irqActive(), false);
+        r.sched.runTo(4);
         c.equal("A zero count: IRQ", r.scc.irqActive(), true);
         c.equal("A zero count: external IP", r.rr(0, 3), 8);
         c.equal("RR0 current zero count pulse", r.rr(0, 0) & 2, 2);
         c.equal("vector A external", r.scc.processIack(), 0x4A);
         c.equal("IACK hides IRQ through IUS", r.scc.irqActive(), false);
-        r.sched.runTo(4);
+        r.sched.runTo(6);
         c.equal("IUS blocks next zero count", r.scc.irqActive(), false);
         r.command(0, 0x38);
         c.equal("release IUS reveals pending IP", r.scc.irqActive(), true);
         r.command(0, 0x10);
         c.equal("reset external status clears IP", r.rr(0, 3), 0);
         c.equal("reset external status clears IRQ", r.scc.irqActive(), false);
-        r.sched.runTo(6);
+        r.sched.runTo(8);
         c.equal("later zero count retriggers", r.scc.irqActive(), true);
     }
     {
         Rig r;
         r.wr(0, 9, 8); r.arm(0);
         r.wr(0, 1, 0);
-        r.sched.runTo(2);
+        r.sched.runTo(4);
         c.equal("WR1 masks zero count", r.rr(0, 3), 0);
         c.equal("masked BRG still runs", r.events[0], 1);
         r.wr(0, 1, 1); r.wr(0, 15, 0);
         // WR1 réactive la cause déjà verrouillée ; la servir avant de tester WR15.
         r.command(0, 0x10);
-        r.sched.runTo(4);
+        r.sched.runTo(6);
         c.equal("WR15 masks zero count", r.rr(0, 3), 0);
         r.wr(0, 15, 2); r.wr(0, 9, 0);
-        r.sched.runTo(6);
+        r.sched.runTo(8);
         c.equal("MIE off preserves external IP", r.rr(0, 3), 8);
         c.equal("MIE off masks IRQ", r.scc.irqActive(), false);
         r.wr(0, 9, 8);
@@ -95,18 +96,18 @@ bool testSccBrg() {
     {
         Rig r;
         r.arm(0, 0x44);
-        c.equal("WR4 x16 does not divide Zero Count", r.sched.nextDue(), 2);
+        c.equal("WR4 x16 does not divide Zero Count", r.sched.nextDue(), 4);
         r.sched.runTo(1); r.wr(0, 12, 10); r.wr(0, 13, 1);
-        c.equal("TC writes preserve active counter", r.sched.nextDue(), 2);
-        r.sched.runTo(2);
-        c.equal("new TC applied at reload", r.sched.nextDue(), 270);
+        c.equal("TC writes preserve active counter", r.sched.nextDue(), 4);
+        r.sched.runTo(4);
+        c.equal("new TC applied at reload", r.sched.nextDue(), 272);
         r.wr(0, 4, 0xC4); r.wr(0, 11, 0xF8);
-        c.equal("WR4 and WR11 leave counter phase", r.sched.nextDue(), 270);
+        c.equal("WR4 and WR11 leave counter phase", r.sched.nextDue(), 272);
         r.wr(0, 14, 1);
-        c.equal("RTxC source restarts with exact fraction", r.sched.nextDue(), 588);
+        c.equal("RTxC source restarts with exact fraction", r.sched.nextDue(), 590);
         r.wr(0, 14, 0); r.wr(0, 12, 255); r.wr(0, 13, 255); r.wr(0, 14, 1);
         c.equal("TC max counter has no baud clamp", r.sched.nextDue(),
-                2 + (neost::pacing::kCpuHzInt*65537 + 3671999)/3672000);
+                4 + (neost::pacing::kCpuHzInt*65539 + 3671999)/3672000);
     }
     {
         Rig r;
@@ -129,14 +130,14 @@ bool testSccBrg() {
         r.arm(1, 0x44);
         r.sched.runTo(1);
         r.wr(0, 9, 0x80);           // reset canal A : BRG enable/source conservés
-        c.equal("channel reset preserves BRG phase", r.sched.nextDue(), 2);
-        r.sched.runTo(2);
-        c.equal("channel reset preserves counter cadence", r.sched.nextDue(), 4);
+        c.equal("channel reset preserves BRG phase", r.sched.nextDue(), 4);
+        r.sched.runTo(4);
+        c.equal("channel reset preserves counter cadence", r.sched.nextDue(), 6);
         c.equal("channel reset clears WR1 interrupt enable", r.rr(0, 3) & 8, 0);
         r.wr(0, 14, 2);
-        c.equal("A disabled leaves B event", r.sched.nextDue(), 4);
+        c.equal("A disabled leaves B event", r.sched.nextDue(), 6);
         r.wr(1, 9, 0x40);
-        c.equal("channel B reset preserves BRG phase", r.sched.nextDue(), 4);
+        c.equal("channel B reset preserves BRG phase", r.sched.nextDue(), 6);
         r.wr(0, 9, 0xC0);
         c.equal("WR9 full hardware reset cancels both BRGs", r.sched.nextDue(), -1);
         r.arm(0); r.scc.reset();
@@ -152,20 +153,20 @@ bool testSccBrg() {
         r.scc.serialize(load); r.sched.serialize(load);
         c.equal("save-state valid", load.ok(), true);
         c.equal("save-state restores clock", r.sched.now(), 1);
-        c.equal("save-state preserves remaining BRG phase", r.sched.nextDue(), 2);
-        r.sched.runTo(1); c.equal("restored BRG not early", r.scc.irqActive(), false);
-        r.sched.runTo(2); c.equal("restored BRG IRQ", r.scc.irqActive(), true);
-        c.equal("restored BRG next period", r.sched.nextDue(), 4);
+        c.equal("save-state preserves remaining BRG phase", r.sched.nextDue(), 4);
+        r.sched.runTo(3); c.equal("restored BRG not early", r.scc.irqActive(), false);
+        r.sched.runTo(4); c.equal("restored BRG IRQ", r.scc.irqActive(), true);
+        c.equal("restored BRG next period", r.sched.nextDue(), 6);
     }
     {
         Rig r;
         int64_t live = 100;
         r.sched.setLiveClock([&live] { return live; });
         r.arm(0);
-        c.equal("programming uses live CPU clock", r.sched.nextDue(), 102);
+        c.equal("programming uses live CPU clock", r.sched.nextDue(), 104);
         live = 106;
         r.sched.runTo(106);
-        c.equal("dispatch overshoot does not drift", r.sched.nextDue(), 104);
+        c.equal("dispatch overshoot does not drift", r.sched.nextDue(), 106);
     }
     {
         Rig r;
@@ -234,14 +235,14 @@ bool testSccBrg() {
     }
     {   // Falcon030 : PCLK = CLK8 du SDMA, 32 MHz (U37) / 4 = 8 000 000 Hz, pas le bus
         // (cpuHzInt, 8 021 248 au quartz PAL). [B] SG C303062-001 schéma rév. L f. 10, 7, 14
-        // et § 2.1.6 (p. PDF 30). TC = 1000 : 1002 coups de PCLK = 1004,66 cycles du bus.
+        // et § 2.1.6 (p. PDF 30). TC = 1000 : 1004 coups de PCLK (départ compris) = 1006,67 cycles du bus.
         for (int falcon = 0; falcon < 2; ++falcon) {
             Rig r;
             if (falcon) r.scc.setPclkHz(8000000);
             r.wr(0, 15, 2); r.wr(0, 1, 1); r.wr(0, 4, 0x44);
             r.wr(0, 12, 0xE8); r.wr(0, 13, 0x03); r.wr(0, 14, 3);
             const int64_t bus = neost::pacing::cpuHzInt();
-            const int64_t want = falcon ? (bus * 1002 + 8000000 - 1) / 8000000 : 1002;
+            const int64_t want = falcon ? (bus * 1004 + 8000000 - 1) / 8000000 : 1004;
             c.equal(falcon ? "Falcon PCLK 8 MHz: BRG TC 1000" : "bus PCLK: BRG TC 1000", r.sched.nextDue(), want);
             r.wr(0, 11, 0x50); r.wr(0, 12, 24); r.wr(0, 13, 0);   // horloges du BRG, TC 24 en x16
             c.equal(falcon ? "Falcon PCLK 8 MHz: 9615 bauds" : "bus PCLK: async baud",

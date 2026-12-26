@@ -5,11 +5,12 @@
 //  n'échange plus que des octets série avec l'ACIA, et les programmes 6301 envoyés par les jeux s'exécutent. La
 //  ROM appartient à Atari et reste locale ; sans elle, le modèle d'Ikbd.cpp sert seul.
 //
-//  Câblage [D-RTL] ikbd.sv (MiSTery @ a00deb5), recoupé par la ROM ([C], adresses citées) :
+//  Câblage : [B] clavier Mega ST C100264 rév. 2 (Atari_Mega_ST_Schematic.pdf, PDF p. 2, sha256 40e9e827), lu sur
+//  image ; ikbd.sv (MiSTery @ a00deb5) et la ROM ([C], adresses citées) concordent :
 //    - colonnes 1 à 15 sur P31-P37 et P40-P47, actives à 0 ; rangées sur P10-P17 ($F08C-$F09F) ;
 //    - P20 à 1 coupe le 74LS244 qui pose les directions sur P40-P47 ($F1B7) : port 0 (souris) en bits bas, port 1
 //      en bits hauts ; P21 et P22 : feu du port 0 ou bouton gauche, feu du port 1 ou bouton droit ($F186) ;
-//    - SCI à E/128, 7812,5 bauds avec le résonateur de 4 MHz ($F026).
+//    - SCI à E/128, 7812,5 bauds avec le quartz Y1 de 4 MHz ($F026).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST. GPL v3.
 // =============================================================================
@@ -53,7 +54,8 @@ struct Ikbd::Mcu final : Hd6301::Board {
         return mcu / kMcuHz * hz + (mcu % kMcuHz * hz + kMcuHz - 1) / kMcuHz;
     }
 
-    // [C] ROM $F2F7-$F310 : table $F311. Colonnes 5 à 15 : (colonne - 4) * 8 + rangée ; colonnes 2 à 4, rangée 0 : F1
+    // [C] ROM $F2F7-$F310 : table $F311, conforme aux 95 touches du schéma [B] C100264. Colonnes 5 à 15 :
+    // (colonne - 4) * 8 + rangée ; colonnes 2 à 4, rangée 0 : F1
     // à F3 ; colonnes 1 à 4 : Control, Shift gauche, Alternate, Shift droit ($F1FE-$F209, rangées 4 à 7).
     void readMatrix() {
         const uint8_t* rom = cpu.rom();

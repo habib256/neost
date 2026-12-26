@@ -57,7 +57,8 @@ public:
     // que 0 ou 1 dans un bool est un COMPORTEMENT INDÉFINI, pas une valeur vraie.
     void fixSerializedBools(StateArchive& ar) { ar.fixBools(megaSte_, hasAnalog_[0], hasAnalog_[1], oe_); }
 
-    // Validation des sorties de sélection (netlist du GST MCU via gstmcu.v:352-360) :
+    // Validation des sorties de sélection ([B] ST-4081 feuille 10,
+    // ST4081S.PDF, sha256 935c4dd9, portes PA004, PA007, PA008 et PA012) :
     // bascule JOYWE_N mise à 1 au RESET et par toute LECTURE de l'octet bas $FF9203,
     // remise à 0 seulement par une ÉCRITURE de cet octet. Inactive, aucune rangée
     // n'est sélectionnée : tout se lit au repos. STE seulement (pas de netlist Mega STE).

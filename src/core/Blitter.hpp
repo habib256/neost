@@ -10,7 +10,11 @@
 //  PARTAGE DE BUS (port du modèle cycle-exact d'Hatari, blitter.c) :
 //   - mode HOG (bit6 de $FF8A3C) : le blitter garde le bus jusqu'à y_count = 0 ;
 //     le CPU est arrêté pendant toute la durée (4 cycles par accès bus, comptés
-//     pendant le transfert et facturés via Cpu68k::addBusWaitCycles) ;
+//     pendant le transfert et facturés via Cpu68k::addBusWaitCycles).
+//     [B] Atari, manuel du BLiTTER, 17 juin 1987, § 4.6, p. PDF 16 (impr. 14) : dans les deux
+//     modes, « the BLiTTER will yield to other DMA devices ». Le DMA disque est servi entre
+//     deux accès (Scheduler::addStolenCycles) ; [F] l'instant exact de la cession, à trancher
+//     par une trace de BGACK et de DMARQ sur un vrai ST ;
 //   - mode NON-HOG : le blitter transfère par TRANCHES de 64 accès bus exactement
 //     (suspension MID-WORD comme BLITTER_CONTINUE_LATER_IF_MAX_BUS_REACHED [D] blitter.c:476 @ f0736b24 — l'état
 //     du mot en cours survit à la coupure), puis rend le bus au CPU pour 64 accès

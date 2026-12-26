@@ -76,7 +76,7 @@ void Mfp::updateTimers() {
 
 // RESET matériel du MC68901 (port de MFP_Reset, [D] mfp.c:519-569 @ f0736b24). Le MFP a sa broche
 // RESET, qui initialise registres, timers, GPIP et USART ([B] MC68901 § 2.1.3.7 p. 2-3, § 2.2.3 p. 2-8) ;
-// sur le ST, /RESET du 68000 la pilote ([D] hatari-glue.c:50-54 @ f0736b24 et [D] reset.c:77 @ f0736b24, AVANT
+// sur le ST, /RESET du 68000 la pilote ([B] schéma 520ST, br. 21 ; ordre : [D] reset.c:77 @ f0736b24, AVANT
 // M68000_Reset). NeoST l'omettait → des IRQ
 // Timer A / GPIP7 pouvaient survivre à un reset à chaud (musique chip qui s'emballe ou
 // notes parasites après Ctrl+reset). On remet ici tout l'état d'interruption et les
@@ -139,7 +139,7 @@ void Mfp::reset() {
     for (uint8_t& b : timer_) b = 0;      // + données des timers, UDR et TSR à la mise sous tension
     tbReload_ = tbCounter_ = taReload_ = taCounter_ = tcCounter_ = tdCounter_ = 0;
     xsint_ = false;                       // ligne XSINT son DMA (re-synchronisée ensuite par DmaSound::reset)
-    tai_ = false;                         // TAI (= XSINT sur STE), gardée par resetChip
+    tai_ = taiIsBusy_;                    // TAI, gardée par resetChip : XSINT sur STE, BUSY (rappel au +5 V) sur ST
     // CTS/DCD REVIENNENT à leur valeur de repos ACTIVE : ce sont des entrées, pas de
     // l'état machine. Chez Hatari elles sont recalculées à CHAQUE lecture GPIP
     // (RS232_Get_DCD_CTS, [D] mfp.c:1968 @ f0736b24) et ne peuvent donc pas rester coincées ; ici, sans cette
@@ -583,7 +583,7 @@ void Mfp::write8(uint32_t addr, uint8_t v) {
         // TxCR : changement de mode (port des MFP_TimerXCtrl_WriteByte, [D] mfp.c:3176-3187 @ f0736b24) — une valeur
         // INCHANGÉE ne redate pas le timer ; un arrêt fige le compteur courant ; un
         // démarrage part du compteur (continuation), pas de la recharge.
-        case 0x19: writeTimerCtrl(0, uint8_t(v & 0x0F)); break;           // TACR (bit4 : reset de TAO, [B] MC68901 § 5.2.2 p. 5-5 ; ignoré, TAO non câblée, [D] mfp.c:200,3174 @ f0736b24)
+        case 0x19: writeTimerCtrl(0, uint8_t(v & 0x0F)); break;           // TACR (bit4 : reset de TAO, [B] MC68901 § 5.2.2 p. 5-5 ; ignoré, TAO non câblée, [B] schéma 520ST)
         case 0x1B: writeTimerCtrl(1, uint8_t(v & 0x0F)); break;           // TBCR (0x08 = event-count ; 1-7 = délai)
         case 0x1D: writeTimerCtrl(2, uint8_t((v >> 4) & 0x07));           // TCDCR : C bits 4-6, D bits 0-2
                    writeTimerCtrl(3, uint8_t(v & 0x07));
@@ -693,8 +693,8 @@ void Mfp::write8(uint32_t addr, uint8_t v) {
 // -----------------------------------------------------------------------------
 //  [B] MC68901 § 2.1.6.3 p. 2-4, Fig. 7-3 p. 7-3, Fig. 6-2 p. 6-3 ; MC68HC901 § 7.1.3.
 //  [D] MAME mc68901.cpp:175, 233-258, 1248, 1455-1463 @ ce391499d37d (PRESCALER, timer_count,
-//  /16 de rx_clock et tx_clock) ; horloge 2,4576 MHz et TDO relié à TC et RC :
-//  [D] MAME atarist.cpp:85, 1373-1376 @ ce391499d37d. [D] TDO relié à TC et RC : Hatari mfp.c:203 @ f0736b24.
+//  /16 de rx_clock et tx_clock). [B] Horloge 2,4576 MHz, TDO relié à TC et RC : schémas 520ST, 1040ST, Mega ST,
+//  STE (cf. Mfp.hpp) ; Spéc. ST 1986 § 5.4, PDF p. 18 (p. 16).
 //  Timer D : 2,4576 MHz / prescaler / données ; sortie basculée à chaque
 //  expiration (/2). UCR bit7 choisit
 //  /16 ou /1. Mode synchrone non modélisé : repli de transport 8N1 /16.
@@ -743,7 +743,7 @@ void Mfp::updateSerialConfig() {
 
 // -----------------------------------------------------------------------------
 //  Timers en mode DÉLAI (A/C/D) datés sur l'ordonnanceur (cf. docs/CYCLE_ACCURACY).
-//  [B] MC68901 Fig. 7-3 p. 7-3 : 2,4576 MHz. [D] CPU et ratio : Hatari cycInt.c:38-45 @ f0736b24.
+//  [B] Quartz de 2,4576 MHz : schémas 520ST, 1040ST, Mega ST, STE, Mega STE. [D] CPU et ratio : Hatari cycInt.c:38-45 @ f0736b24.
 //  Le MFP tourne à 2457600 Hz, le CPU à 8021248 Hz : ratio EXACT 31333/9600
 //  (même conversion entière qu'Hatari cycInt.c, sans flottant). Ce rapport est celui du
 //  quartz PAL par défaut ; un autre quartz CPU (setClock) donne cpuHz/2 457 600, réduit.
@@ -791,7 +791,8 @@ bool Mfp::pulseGateActive(int timer) const {
 // [D] mfp.v:387 @ a00deb5b et Hatari mfp.c @ f0736b24 aussi. MC68901 (Jan 1984) § 2.1.6.2 p. 2-4 et § 5.1.3
 // p. 5-3 dit l'inverse : ce document d'« Advance Information » est le seul de son avis, et il couperait
 // l'IRQ clavier de tout programme en Timer A event-count.
-// [F] Tranché par une IRQ clavier reçue ou non en Timer A event-count sur vrai STE.
+// [B] Addendum STE p. 24 : il propose Timer A en event-count sans signaler de gêne pour l'IRQ clavier ; indice, pas
+// preuve. [F] Tranché par une IRQ clavier reçue ou non en Timer A event-count sur vrai STE.
 uint8_t Mfp::gpipIrqView(uint8_t gpip) const {
     const int a = timerCtrl(0), b = timerCtrl(1);
     if (a == 8) NEOST_F("mfp.ta_eventcount_i4_irq");
@@ -1250,7 +1251,7 @@ void Mfp::hblankAt(int64_t when) {
 
 void Mfp::timerA_setLineInput(bool bit) {
     // [B] MC68901 § 5.1.3 p. 5-4 : front selon AER GPIP4.
-    // [D] Port de MFP_TimerA_Set_Line_Input, mfp.c:1228-1262 @ f0736b24 ; TAI et AER par défaut : [D] dmaSnd.c:294-303 @ f0736b24.
+    // [D] Port de MFP_TimerA_Set_Line_Input, mfp.c:1228-1262 @ f0736b24. [B] TAI et AER par défaut : Addendum STE p. 24.
     // La ligne TAI (XSINT du son DMA sur STE) est
     // associée à l'AER GPIP4. On ne compte que sur le FRONT actif : transition vers le
     // niveau égal au bit4 de l'AER (par défaut AER bit4=0, partagé avec l'ACIA active
@@ -1283,7 +1284,7 @@ void Mfp::countTimerAEvent() {
     }
 }
 
-// [B] MC68901 § 4.2.2 p. 4-1 et sa note p. 4-2. [D] XOR : mfp.c:1906-1908 @ f0736b24.
+// [B] MC68901 § 4.2.2 p. 4-1 et sa note p. 4-2. [B] XOR : Addendum STE p. 25-26 ; schémas STE et Mega STE.
 // Ligne XSINT du son DMA STE → GPIP7. La valeur du pin GPIP7 est (moniteur XOR XSINT)
 // ; on applique la règle de front d'Hatari ([D] MFP_GPIP_Update_Interrupt, mfp.c:1142-1170 @ f0736b24) : un canal GPIP
 // se lève sur une transition de la ligne quand sa nouvelle valeur égale le bit AER
@@ -1534,9 +1535,9 @@ uint8_t Mfp::gpipInput() const {
     if (secondTtMfp_) return ttGpipInput_;
     // Repos des lignes, d'après le MATÉRIEL (et non plus d'après Hatari) :
     //
-    //  · bit6 = RS-232 RI. [B] Atari STe Field Service Manual (C302481-001, §2.12.5), non rouvert en A43 :
-    //    CTS, DCD et RI entrent au MFP via des récepteurs 1489 (U207 « 1489A RS-232
-    //    receiver »). Le MC1489 INVERSE et, entrée ouverte, sort HAUT ([B] fiche TI, non rouverte en A43 :
+    //  · bit6 = RS-232 RI. [B] Schémas 520ST, 1040ST, Mega ST, STE (U207) :
+    //    CTS, DCD et RI entrent au MFP via des récepteurs 1489. Le MC1489 INVERSE et,
+    //    entrée ouverte, sort HAUT ([B] fiche TI, non rouverte en A43 :
     //    SLLS095, VOH « Input open » ≥ 2,6 V) ; un RI désasserté (−12 V, marque) sort
     //    haut aussi. Sans câble, ou avec tout câble dont RI ne sonne pas : bit6 = 1.
     //    Concordants : [D] MAME rs232.cpp:89, 99 et atarist.cpp:1383 @ ce391499d37d (rs232_port_device : RI = 1
@@ -1545,12 +1546,11 @@ uint8_t Mfp::gpipInput() const {
     //    artefact : MFP_Reset pose GPIP = 0 ([D] mfp.c:523 @ f0736b24) et rien ne pilote jamais le
     //    bit 6. RI reste ACTIVE BASSE (assertion → 0, front descendant sous AER=0) :
     //    la cartouche Field Service teste « S9 RI-DTR » comme « SA DCD-DTR ».
-    //  · bit3 = GPU_DONE. [F] Sources secondaires, tranché par le schéma ou une mesure sur Mega ST/STE.
-    //    SANS blitter (ST) : seule la résistance de rappel R4 tire
-    //    la ligne (4K7 sur ST, 1K sur STFM/Mega/STE — agranlund/STBlitter_RevA,
-    //    README) → 1, conforme à la lecture $E9 ci-dessus. AVEC blitter : l'INT
-    //    recopie BUSY (Atari Compendium) → 0 au repos, 1 pendant le blit — inchangé.
-    //    ⚠ Incertitude : aucune mesure publiée sur Mega ST/STE au repos trouvée.
+    //  · bit3 = GPU_DONE. SANS blitter : [B] seule la résistance de rappel tire la
+    //    ligne (R4, 4,7 k, schéma 520ST) → 1, conforme à la lecture $E9 ci-dessus. AVEC blitter :
+    //    [B] l'INT recopie BUSY (BLiTTER Manual § 4.6, cf. setBlitterLine) → 0 au
+    //    repos, 1 pendant le blit. ⚠ [A] tiers : l'inverse sur un STE ou Mega STE à
+    //    blitter intégré (atari-forum p=506829, TODO.md). Non modélisé.
     //
     // Conséquence (moniteur couleur, CTS/DCD au repos actif à la Hatari) : $FFFA01
     // au repos vaut $F9 sur ST et $F1 sur Mega ST/STE/Mega STE, contre $B1 chez

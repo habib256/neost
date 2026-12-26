@@ -25,16 +25,16 @@ parlent du même signal.
 
 | Fichier et lignes | Nombre | Question et pièce à obtenir |
 | --- | ---: | --- |
-| Videl.cpp 22, 248, 257, 261, 279 | 5 | Retrouver la description des bits et unités de HDB/HDE. Balayer les valeurs sur Falcon en modes compatibles et natifs, enregistrer les fronts et le début du premier pixel. Distinguer nom du bit et effet observé. |
-| Videl.cpp 118 | 1 | Retrouver la version originale de RAM_DEBI.TXT et mesurer longueur et coût des rafales sur Falcon. |
+| ~~Videl.cpp, HDB/HDE~~ | 0 | Fait le 2026-12-26 : [B] VIDEL.A05, COMBO.A07 et VTG Cook Book (techpubs Sparrow, préliminaires). |
+| Videl.cpp, coût des rafales | 1 | Longueur trouvée ([B] Sparrow Specification) ; reste à mesurer le coût des rafales sur Falcon. |
 | Videl.cpp 977 | 1 | Relever la polarité mono sur le connecteur avec une mire noire puis blanche. |
 | Crossbar.cpp 817 | 1 | Comparer les registres avant et après reset sur Falcon, avant que le TOS ne les initialise. |
-| Cpu68k.cpp 1386 | 1 | Recouper les numéros de broches JB01B du redessin avec un schéma Atari lisible ou une mesure de continuité. |
-| Machine.hpp 200, 959 | 2 | Vérifier le brochage du port cartouche sur schéma Atari et le niveau BUSY au repos dans le manuel de l'imprimante. |
+| ~~Cpu68k.cpp, JB01B~~ | 0 | Fait le 2026-12-26 : schéma C301762-001 f. 11, CLK16G en broche 54. |
+| ~~Machine.hpp~~ | 0 | Fait le 2026-12-26 : schémas ST, Mega ST et STE. |
 | YM2149.hpp 249 | 1 | Mesurer la sortie au repos et pour trois codes fixes du convertisseur. Distinguer polarité et réseau de résistances. |
 | CartridgeKey.cpp 61 | 1 | Retrouver le relevé TPH et contrôler la séquence FEEDB1 sur la cartouche. |
-| MachinePresets.cpp 5, 9, 18, 21, 97 | 5 | Catalogues Atari datés pour les capacités ST et TT, notices de montage des FPU Mega STE et SFP004, ROM identifiées par famille et marché pour les TOS livrés. |
-| StKeyboardLayout.cpp 23, Osk.cpp 9, 162 | 3 | Mesurer les deux représentations sur une photo cotée du clavier. Pour les caractères hors Keytbl, confronter les glyphes à la fonte du TOS identifiée par version et adresse. |
+| MachinePresets.cpp | 3 | Capacités et kits FPU sourcés le 2026-12-26. Restent TOS 1.00, TOS 4.0x et l'absence de support FPU sur ST et STE. |
+| Osk.cpp, caractères $80-$FF | 1 | Largeurs du clavier : dessin du Mega STE Owner's Manual rév. B, p. PDF 16. Reste à confronter les glyphes hors Keytbl à la fonte du TOS. |
 | Aspect.cpp 11 | 1 | Relever les fréquences et zones actives dans les éditions pertinentes des normes vidéo. |
 | MidiAcia.hpp 92 | 1 | Retrouver le paragraphe électrique de la spécification MIDI et mesurer un octet complet sur le câble. |
 | CdImage.cpp 5 | 1 | Vérifier la syntaxe des pistes et index sur le manuel CDRWIN daté et un couple BIN/CUE produit par cette version. |

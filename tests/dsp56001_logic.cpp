@@ -619,6 +619,33 @@ void testResetAndBootstrap() {
         check("bootstrap : PBC (port B = HI)", d.peek(Dsp56001::X, 0xffe0), 1);
         check("bootstrap : P:$0000 en RAM", d.peek(Dsp56001::P, 0), enc::movei(X0));
     }
+    {   // Reset à chaud, bit 23 de P:$C000 laissé à 1 : le bootstrap reste sur le port hôte.
+        // [B] Schéma rév. L f. 14 : SRAM coupées (U40), D23 à la masse (R176).
+        Fresh f; Dsp56001& d = f.d;
+        d.poke(Dsp56001::P, 0xc000, 0x800000);
+        check("reset à chaud : SRAM en service avant", d.peek(Dsp56001::P, 0xc000), 0x800000);
+        d.setResetLine(true); d.setResetLine(false);
+        check("reset à chaud : D23 lu à 0", d.peek(Dsp56001::P, 0xc000), 0);
+        d.runUntil(d.cycles() + 200);
+        writeWord(d, enc::movei(X0));
+        check("reset à chaud : SRAM rendues par l'écriture hôte", d.peek(Dsp56001::P, 0xc000), 0x800000);
+        writeWord(d, 0x123456);
+        writeWord(d, enc::jmp(2));
+        d.runUntil(d.cycles() + 64);
+        d.hostWrite8(Dsp56001::ICR, 0x08);
+        d.runUntil(d.cycles() + 400);
+        check("reset à chaud : programme chargé par le port hôte", d.reg(X0), 0x123456);
+        check("reset à chaud : PC", d.pc(), 2);
+    }
+    {   // Y:$FFC0-$FFFF : la SRAM, repliée en Y:$3FC0 et P:$3FC0 ([B] même feuille, déduction).
+        Fresh f; Dsp56001& d = f.d;
+        load(d, {enc::xy(1, false, X0, true, 0x30), 0xffc5, enc::jmp(2)});
+        d.setReg(X0, 0x5aa55a);
+        d.setPc(0); d.step();
+        check("Y:$FFC5 relu en Y:$3FC5", d.peek(Dsp56001::Y, 0x3fc5), 0x5aa55a);
+        check("Y:$FFC5 relu en P:$3FC5", d.peek(Dsp56001::P, 0x3fc5), 0x5aa55a);
+        check("Y:$FFC5 relu sur place", d.peek(Dsp56001::Y, 0xffc5), 0x5aa55a);
+    }
     {   // Bootstrap complet de 512 mots, sortie sans HF0.
         Dsp56001 d;
         d.runUntil(100);
@@ -1175,7 +1202,7 @@ void testFalconWiring() {
     check("Falcon : IVR ignoré pendant le reset", m.dsp.hostPeek8(3), 0x0F);
     check("Falcon : TXL ignoré pendant le reset (TXDE, TRDY)", m.dsp.hostPeek8(2) & 0x87, 0x06);
     check("Falcon : ICR ignoré pendant le reset", m.dsp.hostPeek8(0), 0x00);
-    m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xEF);          // IOA4 = 0
+    m.bus.write8(0xFF8800, 7); m.bus.write8(0xFF8802, 0xC0); m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xEF);          // IOA4 = 0
     check("Falcon : IOA4 = 0 libère le DSP", uint64_t(m.dsp.runState()), uint64_t(Dsp56001::Run::Normal));
     m.bus.write8(0xFFA203, 0x40);
     check("Falcon : IVR par $FFA203", m.bus.read8(0xFFA203), 0x40);
@@ -1207,11 +1234,11 @@ void testFalconWiring() {
     check("Falcon : mot reçu du DSP", rx, 0x123456);
     check("Falcon : HREQ retombe après lecture de RXL", m.dsp.hreq(), 0);
     m.bus.write8(0xFFA200, 0x00);
-    m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xFF);          // IOA4 = 1
+    m.bus.write8(0xFF8800, 7); m.bus.write8(0xFF8802, 0xC0); m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xFF);          // IOA4 = 1
     check("Falcon : IOA4 = 1 remet le DSP en reset", uint64_t(m.dsp.runState()), uint64_t(Dsp56001::Run::Reset));
     // Reconfiguration Falcon → STE avec une tranche DSP en vol : l'échéance est annulée
     // (relecture du 2026-12-04 : elle tirait une fois après la bascule).
-    m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xEF);          // IOA4 = 0
+    m.bus.write8(0xFF8800, 7); m.bus.write8(0xFF8802, 0xC0); m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xEF);          // IOA4 = 0
     m.bus.write8(0xFFA200, 0x01);                                      // ICR : RREQ → tranche armée
     check("Falcon : tranche DSP armée", m.sched.rawCyclesUntil(Scheduler::DSP) != INT64_MIN, 1);
     m.reconfigure(512u * 1024, CpuCore::Moira, MachineType::Ste);
@@ -1231,7 +1258,7 @@ void testFalconWiring() {
 void testFalconSsiOrder() {
     Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
     m.hardReset();
-    m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xEF);          // IOA4 = 0 : DSP libéré
+    m.bus.write8(0xFF8800, 7); m.bus.write8(0xFF8802, 0xC0); m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xEF);          // IOA4 = 0 : DSP libéré
     m.dsp.skipBootstrap();
     auto put = [&](uint16_t at, std::initializer_list<uint32_t> ws) {
         for (uint32_t w : ws) m.dsp.poke(Dsp56001::P, at++, w);
@@ -1579,7 +1606,7 @@ void testFalconHostBusCycles() {
     Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
     m.bus.rom = rom; m.bus.romBase = 0xE00000;
     m.reset();                                                 // vecteurs relus : PC = $E00030
-    m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xEF);  // IOA4 = 0 : DSP libéré
+    m.bus.write8(0xFF8800, 7); m.bus.write8(0xFF8802, 0xC0); m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xEF);  // IOA4 = 0 : DSP libéré
     m.stepInstruction();                                       // move #$2700,sr
     std::vector<int64_t> syncs;
     auto sync = m.bus.dspSync;
@@ -1627,7 +1654,7 @@ void testFalconLevel6Order() {
         put32(m, 0x100, 0x2000); put32(m, 0x300, 0x2100);
         const uint16_t hm[] = { 0x31FC, 0xAAAA, 0x1100, 0x60FE }, hd[] = { 0x31FC, 0xBBBB, 0x1100, 0x60FE };
         for (int i = 0; i < 4; ++i) { put16(m, 0x2000 + 2 * i, hm[i]); put16(m, 0x2100 + 2 * i, hd[i]); }
-        m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xEF);  // IOA4 = 0 : DSP libéré
+        m.bus.write8(0xFF8800, 7); m.bus.write8(0xFF8802, 0xC0); m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xEF);  // IOA4 = 0 : DSP libéré
         m.bus.write8(0xFFA203, 0xC0);                              // IVR
         m.bus.write8(0xFFA200, 0x02);                              // ICR : TREQ → HREQ
         if (mfpToo) {

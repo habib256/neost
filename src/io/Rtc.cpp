@@ -163,7 +163,8 @@ void Rtc::write8(uint32_t addr, uint8_t v) {
     else if (i == 14) test_  = v;
     else {            reset_ = v;
         // RESET bit0 efface seulement les sept registres d'alarme, quelle que
-        // soit la banque sélectionnée. ALARM n'est pas câblé sur les Mega ST.
+        // soit la banque sélectionnée. ALARM n'est pas câblé sur les Mega ST ([B] C100166 rév. 9, f. 3, U25 br. 15 :
+        // Atari_Mega_ST_Schematic.pdf, PDF p. 5, sha256 40e9e827).
         if (v & 1) for (int alarm = 2; alarm <= 8; ++alarm) bank1_[alarm] = 0;
         // Registre RESET du RP5C15 : bit1 = reset du diviseur sous-seconde. Remet la
         // phase du 1 Hz à zéro → le prochain top tombe EXACTEMENT 1 s plus tard. Le

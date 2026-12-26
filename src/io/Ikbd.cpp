@@ -23,16 +23,13 @@ enum : uint8_t {
     ACIA_OVRN = 0x20,   // [B] MC6850 § Receiver Overrun p. 8-9 : octet(s) perdu(s), posé à la lecture RDR
     ACIA_IRQ  = 0x80,   // [B] MC6850 § Status Register p. 9 : état de la sortie IRQ (vers GPIP4 du MFP)
 };
-// [D] DCD/CTS à la masse sur le ST : Hatari acia.c:38-39 @ f0736b24, mais :123,408,422 disent « not
-// connected ». Hatari se contredit. [B] MC6850 § Peripheral/Modem Control p. 7, § Status Register p. 8 : CTS
-// haut inhiberait TDRE et DCD haut le récepteur ; or la liaison clavier fonctionne, donc les deux sont
-// bas et les bits 2/3 toujours 0. [F] Le câblage exact : tranché par le schéma de la carte ST, absent
-// d'extern/datasheets.
+// [B] DCD et CTS des deux ACIA à la masse : schémas 520ST, 1040ST, Mega ST, STE (cf. Mfp.hpp). Les bits 2/3 restent
+// donc à 0 ([B] MC6850 § Peripheral/Modem Control p. 7, § Status Register p. 8).
 // [B] MC6850 § Status Register p. 8-9 : FE signale l'absence du premier stop, PE une parité fausse. Ils
 // n'arrivent jamais ici : la liaison émulée ne produit ni erreur de trame ni erreur de parité.
 
-// Liaison CPU → IKBD : grille 7812,5 bauds, 8N1. [D] Hatari acia.c:126,465 @ f0736b24 : 500 kHz/64, 16 cycles
-// CPU par tic, soit 1024 cycles par bit. ACIA_Write_TDR /
+// Liaison CPU → IKBD : grille 7812,5 bauds, 8N1. [B] ACIA à 500 kHz, diviseur 64 : Spéc. ST 1986 § 5.1, PDF p. 14
+// (p. 12). [D] Hatari acia.c:126,465 @ f0736b24 : 16 cycles CPU par tic, soit 1024 par bit. ACIA_Write_TDR /
 // ACIA_Clock_TX ([B] MC6850 § Transmit Data Register p. 7) : TDRE remonte au transfert TDR→TSR ; ikbd.c
 // SCI_Get_Line_RX ne livre la commande qu'au bit de stop.
 // ⚠ [B] MC6850 § Counter Divide Select Bits, § Word Select Bits p. 8 : CR0-4 régissent l'émetteur ET le
@@ -221,44 +218,44 @@ uint8_t Ikbd::read8(uint32_t addr) {
 }
 
 int Ikbd::cmdLength(uint8_t opcode) {
-    // Table portée de Hatari ikbd.c KeyboardCommands[] : nombre TOTAL d'octets
-    // (opcode inclus) que l'IKBD attend avant d'exécuter la commande. On ne
-    // référence que les commandes que NeoST encadre ; les autres opcodes sont
-    // traités comme des commandes mono-octet ignorées (NOP, cf. Hatari).
+    // Nombre TOTAL d'octets (opcode inclus) attendu avant d'exécuter la commande.
+    // [B] IKBD § 9, à la page donnée sur chaque ligne ; noms de Hatari ikbd.c KeyboardCommands[].
+    // [B] IKBD § 9 p. 6 : un code non spécifié ne fait rien (NOP). NeoST le traite en
+    // commande mono-octet ignorée.
     switch (opcode) {
-        case 0x07: return 2;   // MouseAction
-        case 0x08: return 1;   // RelMouseMode
-        case 0x09: return 5;   // AbsMouseMode
-        case 0x0A: return 3;   // MouseCursorKeycodes
-        case 0x0B: return 3;   // SetMouseThreshold
-        case 0x0C: return 3;   // SetMouseScale
-        case 0x0D: return 1;   // ReadAbsMousePos
-        case 0x0E: return 6;   // SetInternalMousePos
-        case 0x0F: return 1;   // SetYAxisDown
-        case 0x10: return 1;   // SetYAxisUp
-        case 0x11: return 1;   // StartKeyboardTransfer (RESUME)
-        case 0x12: return 1;   // DisableMouse
-        case 0x13: return 1;   // StopKeyboardTransfer (PAUSE OUTPUT)
-        case 0x14: return 1;   // JoystickAuto
-        case 0x15: return 1;   // StopJoystick
-        case 0x16: return 1;   // InterrogateJoystick
-        case 0x17: return 2;   // SetJoystickMonitoring
-        case 0x18: return 1;   // SetJoystickFireDuration (Hatari) = « fire button
+        case 0x07: return 2;   // § 9.2 p. 7 : MouseAction
+        case 0x08: return 1;   // § 9.3 p. 7 : RelMouseMode
+        case 0x09: return 5;   // § 9.4 p. 8 : AbsMouseMode
+        case 0x0A: return 3;   // § 9.5 p. 8 : MouseCursorKeycodes
+        case 0x0B: return 3;   // § 9.6 p. 8 : SetMouseThreshold
+        case 0x0C: return 3;   // § 9.7 p. 9 : SetMouseScale
+        case 0x0D: return 1;   // § 9.8 p. 9 : ReadAbsMousePos
+        case 0x0E: return 6;   // § 9.9 p. 10 : SetInternalMousePos
+        case 0x0F: return 1;   // § 9.10 p. 10 : SetYAxisDown
+        case 0x10: return 1;   // § 9.11 p. 10 : SetYAxisUp
+        case 0x11: return 1;   // § 9.12 p. 10 : StartKeyboardTransfer (RESUME)
+        case 0x12: return 1;   // § 9.13 p. 11 : DisableMouse
+        case 0x13: return 1;   // § 9.14 p. 11 : StopKeyboardTransfer (PAUSE OUTPUT)
+        case 0x14: return 1;   // § 9.15 p. 12 : JoystickAuto
+        case 0x15: return 1;   // § 9.16 p. 12 : StopJoystick
+        case 0x16: return 1;   // § 9.17 p. 12 : InterrogateJoystick
+        case 0x17: return 2;   // § 9.18 p. 12 : SetJoystickMonitoring
+        case 0x18: return 1;   // § 9.19 p. 13 : SetJoystickFireDuration (Hatari) = « fire button
                                // monitoring » de la doc Atari — mono-octet
         // A39 (2026-08-29) : ce commentaire disait « SetJoystickFireDuration », le nom
         // que Hatari donne à $18. $19 est le mode KEYCODE manette
         // (IKBD_Cmd_SetCursorForJoystick) : 6 octets de paramètres, RX/RY/TX/TY/VX/VY.
         // Les longueurs étaient justes — seule l'étiquette trompait le lecteur.
-        case 0x19: return 7;   // SetCursorForJoystick : mode keycode manette (6 param.)
-        case 0x1A: return 1;   // DisableJoysticks
-        case 0x1B: return 7;   // SetClock
-        case 0x1C: return 1;   // ReadClock
-        case 0x20: return 4;   // LoadMemory (en-tête $20 ADRMSB ADRLSB NUM ; NUM octets suivent)
-        case 0x21: return 3;   // ReadMemory (anti-désync : 2 octets d'adresse)
-        case 0x22: return 3;   // Execute (adresse de sous-routine custom)
-        case 0x80: return 2;   // Reset
+        case 0x19: return 7;   // § 9.20 p. 13 : SetCursorForJoystick : mode keycode manette (6 param.)
+        case 0x1A: return 1;   // § 9.21 p. 14 : DisableJoysticks
+        case 0x1B: return 7;   // § 9.22 p. 15 : SetClock
+        case 0x1C: return 1;   // § 9.23 p. 15 : ReadClock
+        case 0x20: return 4;   // § 9.24 p. 16 : LoadMemory (en-tête $20 ADRMSB ADRLSB NUM ; NUM octets suivent)
+        case 0x21: return 3;   // § 9.25 p. 16 : ReadMemory (anti-désync : 2 octets d'adresse)
+        case 0x22: return 3;   // § 9.26 p. 16 : Execute (adresse de sous-routine custom)
+        case 0x80: return 2;   // § 9.1 p. 6 : Reset
         // Commandes de RAPPORT d'état (bit7 mis, cf. table Hatari) : réponse
-        // $F6 + 7 octets décrivant le réglage interrogé.
+        // $F6 + 7 octets décrivant le réglage interrogé. [B] IKBD § 9.27 p. 17-18.
         case 0x87: case 0x88: case 0x89: case 0x8A: case 0x8B: case 0x8C:
         case 0x8F: case 0x90: case 0x92: case 0x94: case 0x95: case 0x99:
         case 0x9A: return 1;
@@ -462,8 +459,8 @@ void Ikbd::dispatchCommand() {
             // MaxY sont inclusives (octets MSB/LSB). Plus de paquet $F8 émis.
             selectMouseMode(ABS);
             // ROM $FACB : seules les bornes ($AA-$AD) sont copiées. La position
-            // ($B6-$B9) n'est PAS remise à zéro, contrairement à ce que dit la doc
-            // du protocole (Hatari avait raison) ; un $09 qui ne change que les
+            // ($B6-$B9) n'est PAS remise à zéro, contrairement à ce que dit [B] IKBD § 9.4 p. 8,
+            // « Resets the ikbd maintained X and Y coordinates » : la ROM l'emporte. Un $09 qui ne change que les
             // bornes ne ramène pas le curseur à l'origine.
             absMaxX_ = uint16_t((inBuf_[1] << 8) | inBuf_[2]);
             absMaxY_ = uint16_t((inBuf_[3] << 8) | inBuf_[4]);
@@ -532,7 +529,8 @@ void Ikbd::dispatchCommand() {
             break;
         case 0x1B:
             // $1B = SET CLOCK (cf. Hatari IKBD_Cmd_SetClock) : 6 octets BCD
-            // (YY MM DD hh mm ss). Les octets non BCD sont ignorés, les autres pris.
+            // (YY MM DD hh mm ss). [C] ROM $FA6B-$FA86 : un octet dont un quartet n'est pas BCD est ignoré entier ;
+            // [B] IKBD § 9.22 p. 15 parle, lui, de chaque chiffre.
             for (int i = 1; i <= 6; ++i)
                 if (bcdCheck(inBuf_[i])) clock_[i - 1] = inBuf_[i];
             clockMicro_ = 0;                  // ROM $FA88 : compteur de ms rechargé
@@ -742,7 +740,7 @@ void Ikbd::dispatchCommand() {
         // --- Commandes de RAPPORT d'état $87-$9A (ROM $FC59-$FCFB) ---
         // Réponse : $F6 + octet du réglage + paramètres, bourrée à 8 octets. Ignorées
         // (sans réponse, $F90A/$F90F) pendant la pause et pendant les surveillances
-        // $17/$18 ($CA bits 0-1).
+        // $17/$18 ($CA bits 0-1 ; [B] IKBD § 9.27 p. 18 : « not valid » dans ces deux modes).
         case 0x87: case 0x88: case 0x89: case 0x8A: case 0x8B: case 0x8C:
         case 0x8F: case 0x90: case 0x92: case 0x94: case 0x95: case 0x99:
         case 0x9A: {
@@ -867,7 +865,8 @@ void Ikbd::bootRom() {
     // commun au reset logiciel $80,$01 et à la sortie du mode Execute
     // (exitExeMode). Le reset à froid = état de construction (défauts du .hpp,
     // alignés sur IKBD_Boot_ROM), horloge comprise : à zéro et arrêtée (cf. Ikbd.hpp, clock_).
-    // L'IKBD fait son auto-test puis renvoie $F1 APRÈS ~502000 cycles (valeur
+    // L'IKBD fait son auto-test puis renvoie $F1 ([B] IKBD § 8 p. 5 : $F0 pour la première version, $F1 pour une
+    // deuxième ; § 9.1 p. 6 : réponse sous 300 ms) APRÈS ~502000 cycles (valeur
     // Hatari IKBD_RESET_CYCLES). Répondre INSTANTANÉMENT casse les diagnostics
     // qui arment l'IRQ ACIA puis attendent la réponse : l'IRQ serait levée
     // avant l'armement (donc perdue) → « Keyboard not responding ». On diffère
@@ -1606,7 +1605,7 @@ void Ikbd::pushRxDelayed(uint8_t b, int delayCycles) {
 
 void Ikbd::armRx(int64_t baseCycle) {
     // Date la livraison du prochain octet de la file : ~1 octet série (10 bits à
-    // 7812,5 bauds = 10240 cycles à 8 MHz, cadence du SCI d'Hatari, [D] ikbd.c:1035 @ f0736b24). Le SCI de
+    // 7812,5 bauds, [B] Spéc. ST 1986 § 5.1 ; 10240 cycles à 8 MHz, [D] ikbd.c:1035 @ f0736b24). Le SCI de
     // l'IKBD shifte EN CONTINU, que le RDR soit lu ou non — c'est onRxDeliver qui
     // constate l'overrun si RDR est encore plein. PAUSE OUTPUT ($13) bloque
     // le prochain départ, sans interrompre une trame. Sans ordonnanceur (tests
@@ -1714,7 +1713,7 @@ void Ikbd::raiseIfReady(int64_t when) {
     // [B] MC6850 § Interrupt Request p. 6 : l'ACIA active sa ligne d'IRQ dès qu'une cause (RX ou TX) est
     // active, en drain ouvert, d'où le wire-OR avec le MIDI. La retombée prend au plus 1,2 µs
     // (§ Serial Data Timing p. 3, tIR), non modélisé : elle est immédiate ici, dans la borne.
-    // [D] Hatari acia.c:369-370 @ f0736b24 : les deux ACIA partagent GPIP4. On la
+    // [B] Les deux ACIA partagent GPIP4 : schémas 520ST, 1040ST, Mega ST, STE (cf. Mfp.hpp). On la
     // publie sur GPIP4 (lue par _int_acia pour vider l'ACIA) ; le canal 6 du MFP
     // est levé par le détecteur de FRONT du setter (règle AER, wire-OR avec le
     // MIDI) — pas de raise() manuel, sinon IPR reposé sans front réel (octet

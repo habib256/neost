@@ -499,6 +499,90 @@ int testCdRom() {
         check("multisession : lecture dans la 2e session", rd.size() == 2048 && rd[5] == pat(1000, 5), 1);
         run(msd, {0x28, 0, 0, 0, 0, 30, 0, 0, 1, 0, 0, 0});
         check("multisession : intervalle entre sessions illisible", sense(msd), 0x056400);
+        // À cheval sur deux modes : les blocs valides, puis ILLEGAL MODE au premier autre bloc
+        // ([B] MMC § 5.1.8, p. 36, PDF 49). Le statut reste GOOD jusqu'au dernier octet valide.
+        const auto infoOf = [&](CdRom& cd) {
+            const auto s = run(cd, {0x03, 0, 0, 0, 18, 0});
+            return s.size() == 18 ? ((long long)(s[0] & 0x80) << 24 | s[2] << 16 | s[12] << 8 | s[6]) : -1;
+        };
+        run(atapi, {0x45, 0, 0, 0, 0, 30, 0, 0, 100, 0, 0, 0});
+        {
+            const uint8_t c[12] = {0x28, 0, 0, 0, 0, 18, 0, 0, 4, 0, 0, 0};
+            atapi.execute(c, 12);
+            check("READ à cheval : deux blocs annoncés, GOOD", atapi.dataLength() << 8 | atapi.status(), 4096 << 8);
+            std::vector<uint8_t> b3;
+            { StateArchive ar = StateArchive::saver(b3); atapi.serialize(ar); }
+            CdRom half(CdRom::Transport::Atapi);
+            half.insert((dir / "mixed.cue").string());
+            StateArchive ar = StateArchive::loader(b3.data(), b3.size());
+            half.serialize(ar);
+            check("READ à cheval : état relu", ar.ok(), 1);
+            for (CdRom* d : {&atapi, &half}) {
+                bool good = true;
+                for (uint32_t i = 0; i < 4096; ++i) {
+                    good = good && d->status() == CdRom::kGood;
+                    good = d->dataIn(i) == pat(18 + i / 2048, i % 2048) && good;
+                }
+                check("READ à cheval : blocs 18 et 19 rendus", good, 1);
+                check("READ à cheval : CHECK après le dernier octet", d->status(), CdRom::kCheckCondition);
+                check("READ à cheval : transfert annoncé intact", d->dataLength(), 4096);
+                check("READ à cheval : ILLEGAL MODE, bloc 20", infoOf(*d), 0x80056414LL);
+            }
+        }
+        check("READ à cheval (SCSI) : BLANK CHECK",
+              (run(scsi, {0x28, 0, 0, 0, 0, 19, 0, 0, 2, 0}).size() << 8) | uint8_t(scsi.senseKey()), 2048 << 8 | 8);
+        check("READ CD à cheval : un bloc audio", run(atapi, {0xBE, 0, 0, 0, 1, 0x0D, 0, 0, 3, 0x10, 0, 0}).size(), 2352);
+        check("READ CD à cheval : ILLEGAL MODE, bloc 270", infoOf(atapi), 0x8005640ELL);
+        // Commandes qui arrêtent la lecture audio ([B] SFF table 74, p. 127, PDF 141).
+        const auto play = [&] { run(atapi, {0x45, 0, 0, 0, 0, 30, 0, 0, 100, 0, 0, 0}); return atapi.audioActive(); };
+        check("lecture audio lancée", play(), 1);
+        run(atapi, {0x1B, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0});
+        check("START UNIT arrête la lecture", atapi.audioActive(), 0);
+        play();
+        run(atapi, {0x44, 0, 0, 0, 0, 30, 0, 0, 8, 0, 0, 0});
+        check("READ HEADER refusé : la lecture continue", atapi.audioActive(), 1);
+        run(atapi, {0x44, 0, 0, 0, 0, 3, 0, 0, 8, 0, 0, 0});
+        check("READ HEADER arrête la lecture", atapi.audioActive(), 0);
+        // SET CD SPEED ([B] SFF § 10.8.23, p. 193, PDF 207) ; vitesse courante en page 2Ah.
+        const auto speed = [&](uint8_t pc) {
+            const auto p = run(atapi, {0x5A, 0, uint8_t(pc << 6 | 0x2A), 0, 0, 0, 0, 0, 64, 0, 0, 0});
+            return p.size() == 30 ? (p[16] << 24 | p[17] << 16 | p[22] << 8 | p[23]) : -1;
+        };
+        check("vitesse au départ : 353 sur 353", speed(0), 353 << 16 | 353);
+        play();
+        run(atapi, {0xBB, 0, 0, 175, 0, 0, 0, 0, 0, 0, 0, 0});
+        check("SET CD SPEED sous 1X : refusé", sense(atapi), 0x052400);
+        check("SET CD SPEED refusé : lecture et vitesse gardées", atapi.audioActive() && speed(0) == (353 << 16 | 353), 1);
+        run(atapi, {0xBB, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0});
+        check("SET CD SPEED 256 : GOOD, lecture arrêtée", atapi.status() << 8 | uint8_t(atapi.audioActive()), 0);
+        check("SET CD SPEED 256 : 1X retenu", speed(0), 353 << 16 | 176);
+        check("page 2Ah par défaut : 353", speed(2), 353 << 16 | 353);
+        {
+            std::vector<uint8_t> b4;
+            { StateArchive ar = StateArchive::saver(b4); atapi.serialize(ar); }
+            run(atapi, {0xBB, 0, 0xFF, 0xFF, 0, 0, 0, 0, 0, 0, 0, 0});
+            check("SET CD SPEED FFFFh : maximum", speed(0), 353 << 16 | 353);
+            StateArchive ar = StateArchive::loader(b4.data(), b4.size());
+            atapi.serialize(ar);
+            check("état : vitesse relue", ar.ok() ? speed(0) : -1, 353 << 16 | 176);
+        }
+        // Éjection sous PREVENT en ATAPI : 02h/53h/02h ([B] SFF tables 84 et 85, p. 136, PDF 150).
+        run(atapi, {0x1E, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0});
+        run(atapi, {0x1B, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0});
+        check("ATAPI : éjection sous PREVENT", sense(atapi), 0x025302);
+        run(atapi, {0x1E, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0});
+        // Dernier secteur audio incomplet, complété de zéros ([B] CDRWIN, p. PDF 236, B-6).
+        {
+            const std::string pcm(2352 + 100, '\x11');
+            std::ofstream(dir / "tail.bin", std::ios::binary).write(pcm.data(), std::streamsize(pcm.size()));
+            std::ofstream(dir / "tail.cue") << "FILE \"tail.bin\" BINARY\n  TRACK 01 AUDIO\n    INDEX 01 00:00:00\n";
+            CdImage tailed;
+            check("audio incomplet : image acceptée", tailed.open((dir / "tail.cue").string()), 1);
+            check("audio incomplet : deux secteurs", tailed.leadOut(), 2);
+            uint8_t raw[CdImage::kRaw];
+            check("audio incomplet : lecture sans erreur", tailed.readRaw(1, raw), 1);
+            check("audio incomplet : données puis zéros", raw[99] << 16 | raw[100] << 8 | raw[2351], 0x110000);
+        }
         // Relecture : PLAY AUDIO TRACK INDEX jusqu'à l'index 0 de la piste 3 s'arrête au dernier
         // bloc de cet index (LBA 179), [B] SCSI-2 § 14.2.5.
         scsi.powerOn();

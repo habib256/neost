@@ -26,7 +26,7 @@ bool testSccExtStatus(){
         wr(0,0x10);auto load=StateArchive::loader(state.data(),state.size());s.serialize(load);wr(1,1);
         check(load.ok()&&s.irqActive()&&(rr()&0x20),"snapshot preserves masked-master latch");
         wr(0,0x10);wr(0,0x10);wr(15,2);wr(1,0);wr(12,0);wr(13,0);wr(14,3);
-        sched.runTo(2);sched.runTo(3);check(!(rr()&2)&&!s.irqActive(),"ZC pulse unlatched with WR1 disabled");
+        sched.runTo(4);sched.runTo(5);check(!(rr()&2)&&!s.irqActive(),"ZC pulse unlatched with WR1 disabled");
         wr(1,1);check(s.irqActive(),"ZC closes latch even when WR1 disabled");wr(0,0x10);
         check(!s.irqActive(),"expired ZC does not relatch on external reset");
     }

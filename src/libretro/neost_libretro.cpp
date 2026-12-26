@@ -3792,9 +3792,8 @@ bool loadContent(const char* path) {
     // son oscillateur unique de 32,215905 MHz, que resolveQuartz rend sans lire la région.
     using VStd = neost::lr::PlayerOptions::VideoStd;
     g_videoStd = machineHas68030(machine) ? VStd::Auto : neost::lr::g_player.videoStd;
-    if (g_videoStd == VStd::Pal) quartz = neost::pacing::Quartz::Pal;
-    else if (g_videoStd == VStd::Ntsc)
-        quartz = machineIsSte(machine) ? neost::pacing::Quartz::Q32216 : neost::pacing::Quartz::Q32042;
+    if (g_videoStd != VStd::Auto)
+        quartz = Machine::quartzForRegion(machine, g_videoStd == VStd::Ntsc);
     neost::pacing::setQuartzGlobal(quartz);
     // Redémarrage dans la session : un état par référence d'avant (anticipation) retrouve sa base.
     if (g_s.machine) {
@@ -4300,7 +4299,7 @@ bool bootPhase(Machine& m) {
 // puis à vide, en comparant la diode aux lignes MOTOR et SELECT.
 void updateDriveLeds(Machine& m) {
     if (!g_led) return;
-    const uint8_t pa = m.psg.regs_[14];
+    const uint8_t pa = m.psg.portALines();
     const bool motor = m.fdc.motorOn();
     const bool a = motor && !(pa & 0x02) && m.fdc.inserted(0);
     const bool b = motor && (pa & 0x02) && !(pa & 0x04) && m.fdc.inserted(1);

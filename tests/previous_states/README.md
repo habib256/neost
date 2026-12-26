@@ -9,6 +9,13 @@ Le lecteur courant reprend chaque état pendant 60 trames. Le contrôle compare 
 Pour 0.7.5 et 0.7.6, les références sont les reprises des mêmes fichiers par le lecteur 0.7.7.
 Les anciens formats n’enregistraient pas tous les champs actuels et la cadence du 68030 a changé.
 
+Depuis le 2026-12-26, cinq corrections matérielles séparent NeoST de ce témoin : lignes de VBLANK noires (image
+ST et STE), attente d’un cycle par accès au YM2149 (CPU et état des ST et STE), bit de parité du 5380 (CPU du Falcon),
+format d’état 101, et départ du générateur de bauds du SCC (état complet du TT et du Falcon). Avec l’ancienne attente
+du YM, les seize trajectoires redeviennent celles d’avant. `CHANGED`, dans le script, nomme ces grandeurs ; toutes les autres restent comparées
+au lecteur 0.7.7 ou au démarrage neuf. Chaque trajectoire est aussi comparée à `migration-v101.json`, enregistré
+par le lecteur courant avec `--record-current` : c’est une garde de non-régression, pas un témoin indépendant.
+
 Pour reproduire le corpus, compiler chaque tag séparément puis utiliser ses propres binaires.
 
 ```sh

@@ -14,7 +14,7 @@
       ],
       "max_diff": 0,
       "scene_hashes": {
-        "300": "c65ff1b2b455ce0100280188f716196f6b7167717c498857b95f580306f37ed3",
+        "300": "3360ce1e006daf5a030220132093c6b0333e3c905757c58c11ade23a36d95d74",
         "1200": "21726d704ca9f682705463555ec6c1a2af4cf8b0442340a9325e6c3564897921"
       }
     },
@@ -32,7 +32,7 @@
       ],
       "max_diff": 0,
       "scene_hashes": {
-        "300": "d88218a80e65a4a19b8fd70f3d500018af2ebb9223eab9a2926a1739acf39ce8",
+        "300": "0d27947f3cf903c6395c9cc3fc28890819145feabe39e4d3fb9ede8ccce82a7c",
         "1200": "21726d704ca9f682705463555ec6c1a2af4cf8b0442340a9325e6c3564897921"
       }
     },
@@ -86,8 +86,8 @@
       ],
       "max_diff": 0,
       "scene_hashes": {
-        "300": "4589355d98743c35870cda85caf29faa59799ff479d1e50e66ad887cb3429714",
-        "1200": "1e974c0e7a63fcc327cc2b52ce6d08cc9b40015692ab4d42eb0fea947bfb054d"
+        "300": "b2fc0a5f893474e05c048d352df9e26447708095d8f8a4274e6e93e4d9ef86c7",
+        "1200": "8d08f95534a235837fae65427dcac29eac98b29d351088e973fb5243da73033c"
       }
     },
     {
@@ -104,8 +104,8 @@
       ],
       "max_diff": 0,
       "scene_hashes": {
-        "300": "4589355d98743c35870cda85caf29faa59799ff479d1e50e66ad887cb3429714",
-        "1200": "1e974c0e7a63fcc327cc2b52ce6d08cc9b40015692ab4d42eb0fea947bfb054d"
+        "300": "b2fc0a5f893474e05c048d352df9e26447708095d8f8a4274e6e93e4d9ef86c7",
+        "1200": "8d08f95534a235837fae65427dcac29eac98b29d351088e973fb5243da73033c"
       }
     },
     {
@@ -122,8 +122,8 @@
       ],
       "max_diff": 0,
       "scene_hashes": {
-        "300": "c65ff1b2b455ce0100280188f716196f6b7167717c498857b95f580306f37ed3",
-        "1200": "eee7ebd47b4754f98c0c7e7d8f99850193bbe8fa0000af1084547e3d7d08c827"
+        "300": "3360ce1e006daf5a030220132093c6b0333e3c905757c58c11ade23a36d95d74",
+        "1200": "66a710f3291266ffe628dc698e919ead42f43cbeb4fa66e685fd89b2f8d2bc56"
       }
     },
     {
@@ -140,8 +140,8 @@
       ],
       "max_diff": 0,
       "scene_hashes": {
-        "300": "d88218a80e65a4a19b8fd70f3d500018af2ebb9223eab9a2926a1739acf39ce8",
-        "1200": "eee7ebd47b4754f98c0c7e7d8f99850193bbe8fa0000af1084547e3d7d08c827"
+        "300": "0d27947f3cf903c6395c9cc3fc28890819145feabe39e4d3fb9ede8ccce82a7c",
+        "1200": "66a710f3291266ffe628dc698e919ead42f43cbeb4fa66e685fd89b2f8d2bc56"
       }
     }
   ]

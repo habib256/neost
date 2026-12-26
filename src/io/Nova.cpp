@@ -20,6 +20,9 @@ void Nova::setEnabled(bool enabled) {
 
 void Nova::reset(bool cold) {
     regs_ = {};
+    // [B] Tseng, CRTC 36, p. 136 (PDF 137) : bit 6 (mémoire sur 16 bits) à 1 à la mise sous
+    // tension, bit 7 (ports sur 16 bits) à 0.
+    regs_.crtc[0x36] = 0x40;
     if (cold) std::fill(vram_.begin(), vram_.end(), 0);
 }
 
@@ -54,7 +57,8 @@ void Nova::serialize(StateArchive& ar, bool withLatches) {
     }
 }
 
-// [B] Tseng ET4000 Data Book (1990), § 4, port 3CD et CRTC 36.
+// [B] Tseng ET4000 Data Book (1990), § 4, port 3CD, p. 144 (PDF 145) : banque d'écriture
+// aux bits 0-3, de lecture aux bits 4-7 ; CRTC 36 bit 4 (adressage linéaire), p. 136 (PDF 137).
 // [F] Fenêtre de bank : A0..15 de l'ouverture Nova, couvert par une sonde
 // synthétique ; le décodage des cycles hors plage reste à mesurer sur le GAL.
 uint32_t Nova::memoryOffset(uint32_t offset, bool write) const {
@@ -145,7 +149,9 @@ uint8_t Nova::readPort(uint32_t port, int64_t busClock) {
     switch (port) {
     case 0x3C0: return r.attrIndex;
     case 0x3C1: return r.attr[r.attrIndex & 0x1F];
-    case 0x3C2: return 0x10;
+    // [B] Tseng, p. 102-103 (PDF 103-104) : bits 5-6, entrées du connecteur au reset, 11 sans
+    // résistance de rappel, et lisibles seulement KEY posée. [F] Bit 4 (interrupteur) à 1.
+    case 0x3C2: return unlocked() ? 0x70 : 0x10;
     case 0x3C3: return r.subsystem;
     case 0x3C4: return r.seqIndex;
     case 0x3C5: return r.seq[r.seqIndex];
@@ -171,16 +177,25 @@ uint8_t Nova::readPort(uint32_t port, int64_t busClock) {
     case 0x3CF: return r.gdc[r.gdcIndex];
     case 0x3D4: return r.crtcIndex;
     case 0x3D5:
-        return r.crtcIndex < 0x30 || unlocked() ? r.crtc[r.crtcIndex] : 0;
-    case 0x3D8: return r.modeControl;
+        return r.crtc[r.crtcIndex];     // [B] Tseng, p. 111 (PDF 112) : KEY ne garde que l'écriture
+    // [B] Tseng, p. 105 (PDF 106) : bit 6 = bit 1 de 3BF, en lecture seule.
+    case 0x3D8: return uint8_t((r.modeControl & ~0x40) | ((r.key & 2) << 5));
     case 0x3DA: {
         r.attrData = false;
-        // [F] Horloge indépendante à ~60 Hz pour l'attente de retrace du pilote.
+        // [F] Horloge indépendante à ~60 Hz pour l'attente de retrace du pilote. [B] Tseng,
+        // p. 25 (PDF 26) : seuls les modes 11h et 12h du BIOS sont à 60 Hz, les autres à 70.
         // Un relevé des quatre fronts VGA et du quartz par mode lèverait cette approximation.
         const uint64_t phase = uint64_t(std::max<int64_t>(0, busClock)) % (254 * 525);
         const bool retrace = phase / 254 >= 490 && phase / 254 < 492;
         const bool blank = phase / 254 >= 480 || phase % 254 >= 203;
-        return uint8_t((retrace ? 8 : 0) | (blank ? 1 : 0));
+        // [B] Tseng, p. 103 (PDF 104) : bit 7 = complément de la retrace ; bits 4-5 = deux des huit
+        // sorties couleur, choisies par ATC 12 bits 4-5 (P2/P0, P5/P4, P3/P1, P7/P6).
+        // [F] Le pixel vient de la même horloge à 60 Hz, et vaut 0 hors de la zone affichée.
+        const uint8_t color = blank ? 0 : outputColor(unsigned(phase % 254), unsigned(phase / 254));
+        static constexpr uint8_t kPairs[4][2] = {{0, 2}, {4, 5}, {1, 3}, {6, 7}};
+        const uint8_t* pair = kPairs[(r.attr[0x12] >> 4) & 3];
+        return uint8_t((retrace ? 8 : 0x80) | (blank ? 1 : 0) |
+                       (((color >> pair[0]) & 1) << 4) | (((color >> pair[1]) & 1) << 5));
     }
     default: return 0xFF;
     }
@@ -197,8 +212,9 @@ void Nova::writePort(uint32_t port, uint8_t value) {
     switch (port) {
     case 0x3BF: r.key = value; break;
     case 0x3C0:
-        if (r.attrData) r.attr[r.attrIndex & 0x1F] = value;
-        else r.attrIndex = value & 0x3F;
+        // [B] Tseng, ATC 16, p. 158 (PDF 159) : écriture protégée par KEY.
+        if (!r.attrData) r.attrIndex = value & 0x3F;
+        else if ((r.attrIndex & 0x1F) != 0x16 || unlocked()) r.attr[r.attrIndex & 0x1F] = value;
         r.attrData = !r.attrData;
         break;
     case 0x3C2: r.misc = value; break;
@@ -232,7 +248,10 @@ void Nova::writePort(uint32_t port, uint8_t value) {
     case 0x3CF: r.gdc[r.gdcIndex] = value; break;
     case 0x3D4: r.crtcIndex = value & 0x3F; break;
     case 0x3D5:
-        if (r.crtcIndex >= 0x30 && !unlocked()) break;
+        // [B] Tseng, p. 111 (PDF 112) : KEY protège les index au-delà de 18h, sauf 33h et 35h ; ce
+        // dernier dépend du bit 7 de CRTC 11.
+        if (r.crtcIndex > 0x18 && r.crtcIndex != 0x33 && r.crtcIndex != 0x35 && !unlocked()) break;
+        if (r.crtcIndex == 0x35 && (r.crtc[0x11] & 0x80)) break;
         if ((r.crtc[0x11] & 0x80) && r.crtcIndex < 8) {
             if (r.crtcIndex == 7) r.crtc[7] = uint8_t((r.crtc[7] & ~0x10) | (value & 0x10));
             break;
@@ -251,7 +270,7 @@ uint8_t Nova::attributeColor(uint8_t index) const {
     return uint8_t(color | ((r.attr[0x14] & 0x0C) << 4));
 }
 
-bool Nova::render(std::vector<uint32_t>& pixels, int& width, int& height) const {
+bool Nova::geometry(Geometry& g) const {
     const auto& r = regs_;
     const auto& crtc = r.crtc;
     if (!enabled() || !(r.subsystem & 1) || !(r.attrIndex & 0x20) ||
@@ -259,12 +278,13 @@ bool Nova::render(std::vector<uint32_t>& pixels, int& width, int& height) const 
         !(crtc[0x17] & 0x80)) return false;
 
     const bool hiColor = (r.dacCommand & 0x80) != 0;
-    const bool rgb565 = (r.dacCommand & 0x40) != 0;
     const bool planar = !packed();
     if (planar && (!planarAccess() || (r.gdc[5] & 0x20))) return false;
 
     // [B] Tseng ET4000 Data Book (1990), § 4 : CRTC 01/07/12/33/35.
-    // [D] DOSBox-X vga_draw.cpp:6615–6631 : pas de huit octets par unité CRTC en SVGA.
+    // Pas de huit octets par unité CRTC en SVGA : déduit de [B] la table 3.2.4-3, p. 95
+    // (PDF 96), où le Row Offset vaut 50h en 640 × 480 et 64h en 800 × 600, 256 couleurs
+    // (modes 2Eh et 30h). DOSBox-X fait de même (grade D, vga_draw.cpp:6615-6631).
     const unsigned dots = (r.seq[1] & 1) ? 8 : 9;
     const unsigned programmedWidth = (unsigned(crtc[1]) + 1) * dots;
     // [B] Sierra SC11487, « HiCOLOR Modes », p. 3-68 : le DAC consomme deux
@@ -276,9 +296,42 @@ bool Nova::render(std::vector<uint32_t>& pixels, int& width, int& height) const 
                                        ((crtc[7] & 0x40) << 3) | ((crtc[0x35] & 4) << 8));
     const unsigned addressSize = !planar || (crtc[0x14] & 0x40) ? 4 : (crtc[0x17] & 0x40) ? 1 : 2;
     const unsigned stride = unsigned(crtc[0x13]) * 2 * addressSize * (planar ? 4 : 1);
+    g.width = visibleWidth;
+    g.height = visibleHeight;
+    g.stride = stride;
+    g.hiColor = hiColor;
+    g.planar = planar;
     if (!stride || !visibleWidth || visibleWidth > 2048) return false;
     const unsigned start = (crtc[0x0D] | (crtc[0x0C] << 8) | ((crtc[0x33] & 3) << 16)) *
                            addressSize * (planar ? 4 : 1);
+    g.start = start;
+    return true;
+}
+
+// Indice couleur du plan à (x, y) en mode planaire.
+uint8_t Nova::planarColor(unsigned line, unsigned x) const {
+    const unsigned group = (line + (x / 8) * 4) & (kVramSize - 1);
+    uint8_t index = 0;
+    for (unsigned plane = 0; plane < 4; ++plane)
+        index |= uint8_t(((vram_[group + plane] >> (7 - x % 8)) & 1) << plane);
+    return attributeColor(index & regs_.attr[0x12] & 0xF);
+}
+
+// Octet P7-P0 à la position (point, ligne) d'une trame de 203 × 480 unités.
+uint8_t Nova::outputColor(unsigned point, unsigned row) const {
+    Geometry g;
+    if (!geometry(g)) return 0;
+    const unsigned x = point * g.width / 203, line = g.start + row * g.height / 480 * g.stride;
+    return g.planar ? planarColor(line, x)
+                    : vram_[(line + (g.hiColor ? 2 * x : x)) & (kVramSize - 1)];
+}
+
+bool Nova::render(std::vector<uint32_t>& pixels, int& width, int& height) const {
+    const auto& r = regs_;
+    Geometry g;
+    if (!geometry(g)) return false;
+    const auto [visibleWidth, visibleHeight, stride, start, hiColor, planar] = g;
+    const bool rgb565 = (r.dacCommand & 0x40) != 0;
 
     std::array<uint32_t, 256> colors;
     for (unsigned i = 0; i < colors.size(); ++i) {
@@ -293,11 +346,7 @@ bool Nova::render(std::vector<uint32_t>& pixels, int& width, int& height) const 
         for (unsigned x = 0; x < visibleWidth; ++x) {
             uint32_t color;
             if (planar) {
-                const unsigned group = (line + (x / 8) * 4) & (kVramSize - 1);
-                uint8_t index = 0;
-                for (unsigned plane = 0; plane < 4; ++plane)
-                    index |= uint8_t(((vram_[group + plane] >> (7 - x % 8)) & 1) << plane);
-                color = colors[attributeColor(index & r.attr[0x12])];
+                color = colors[planarColor(line, x)];
             } else if (hiColor) {
                 const unsigned address = line + 2 * x;
                 const unsigned word = vram_[address & (kVramSize - 1)] |

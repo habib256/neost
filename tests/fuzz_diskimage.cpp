@@ -238,7 +238,7 @@ struct FdcRig {
         psg.reset(); fdc.reset(true); mfp.reset();
         mfp.write8(0xFFFA09, 0x80);
     }
-    void select(uint8_t v) { psg.write8(0xFF8800, 14); psg.write8(0xFF8802, v); }
+    void select(uint8_t v) { psg.write8(0xFF8800, 7); psg.write8(0xFF8802, 0xC0); psg.write8(0xFF8800, 14); psg.write8(0xFF8802, v); }
     void mode(uint16_t v) { fdc.write8(0xFF8606, uint8_t(v >> 8)); fdc.write8(0xFF8607, uint8_t(v)); }
     void data(uint8_t v) { fdc.write8(0xFF8604, 0); fdc.write8(0xFF8605, v); }
     uint8_t reg(uint16_t a) { mode(uint16_t(0x80 | a)); return fdc.read8(0xFF8605); }

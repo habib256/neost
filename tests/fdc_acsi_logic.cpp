@@ -224,28 +224,30 @@ int testAcsiIrqTiming() {
     c.expect("compte tardif : données livrées", r.bus.ram[0x2000], 0x66);
     c.expect("compte tardif : bit1 compteur nul", dmaStatus() & 2, 0);
 
-    // INQUIRY consomme 36 octets du premier bloc DMA. Réécrire le
+    // [B] Guide ACSI 1991 p. 14 et 18 : la RAM ne reçoit que des blocs de 16 octets. Une INQUIRY de 36
+    // octets en livre 32 ; les 4 derniers attendent dans la FIFO.
+    // INQUIRY consomme 32 octets du premier bloc DMA. Réécrire le
     // compteur sans basculer WRBIT conserve la position dans ce bloc.
     for (int count : {1, 2}) {
         r.reset();
         r.prepare(0x12, false, false, 1, 36); r.start();
-        c.expect("INQUIRY : 36 octets livrés", r.address(), 0x2024);
+        c.expect("INQUIRY : 32 octets livrés sur 36", r.address(), 0x2020);
         r.advance(1000); r.ack();
         std::fill_n(r.bus.ram.begin() + 0x2000, 1024, uint8_t(0xCC));
         r.prepare(8, false, false, uint8_t(count), 2); r.start();
-        const int end = 0x2000 + count * 512 - 36;
+        const int end = 0x2000 + count * 512 - 32;
         c.expect("bloc entamé : adresse finale", r.address(), end);
         c.expect("bloc entamé : dernier octet", r.bus.ram[end - 1], count == 1 ? 0x66 : 0xA5);
         c.expect("bloc entamé : RAM suivante intacte", r.bus.ram[end], 0xCC);
         c.expect("bloc entamé : compteur épuisé sans erreur", dmaStatus() & 3, 1);
     }
 
-    // Les 476 octets restants tiennent exactement en fin de RAM.
+    // Les 480 octets restants tiennent exactement en fin de RAM.
     // Un contrôle de plage sur 512 octets refuserait toute la copie.
     r.reset(); r.prepare(0x12, false, false, 1, 36); r.start();
     r.advance(1000); r.ack();
     r.prepare();
-    const uint32_t start = uint32_t(r.bus.ram.size()) - 476;
+    const uint32_t start = uint32_t(r.bus.ram.size()) - 480;
     r.fdc.write8(0xFF860D, uint8_t(start));
     r.fdc.write8(0xFF860B, uint8_t(start >> 8));
     r.fdc.write8(0xFF8609, uint8_t(start >> 16));
@@ -279,8 +281,8 @@ int testAcsiIrqTiming() {
             std::fill_n(r.bus.ram.begin() + 0x2000, 1040, uint8_t(0xCC));
             r.prepare(0x12, false, false, uint8_t(blocks), uint8_t(prefix));
             r.start(); r.advance(1000); r.ack();
-            c.expect("DMA partagé : adresse après INQUIRY", r.address(), 0x2000 + (prefix & ~1));
-            r.psg.write8(0xFF8800, 14); r.psg.write8(0xFF8802, 5);
+            c.expect("DMA partagé : adresse après INQUIRY", r.address(), 0x2000 + (prefix & ~15));
+            r.psg.write8(0xFF8800, 7); r.psg.write8(0xFF8802, 0xC0); r.psg.write8(0xFF8800, 14); r.psg.write8(0xFF8802, 5);
             for (int n = 0; n < blocks; ++n) {
                 r.mode(0x84); r.data(1);
                 r.mode(0x80); r.data(0x88);
@@ -289,9 +291,9 @@ int testAcsiIrqTiming() {
                 c.expect("DMA partagé : fin de lecture", r.irq(), true);
                 c.expect("DMA partagé : statut WD", r.fdc.read8(0xFF8605) & 0x1D, 0);
             }
-            // L’adresse DMA est paire, même après une réponse de taille impaire.
-            const int end = 0x2000 + (prefix & ~1) + blocks * 512 - prefix;
-            c.expect("DMA partagé : adresse à épuisement", r.address(), end & ~1);
+            // La queue de l’INQUIRY précède les octets de la disquette, dans la même FIFO.
+            const int end = 0x2000 + blocks * 512;
+            c.expect("DMA partagé : adresse à épuisement", r.address(), end);
             c.expect("DMA partagé : dernier octet", r.bus.ram[end - 1], 0x5A);
             c.expect("DMA partagé : RAM suivante intacte", r.bus.ram[end], 0xCC);
             c.expect("DMA partagé : octets excédentaires refusés", dmaStatus() & 3, 0);
@@ -304,7 +306,7 @@ int testAcsiIrqTiming() {
     for (const auto& [toggle, count] : cases) {
         for (bool immediate : {false, true}) {
             r.reset();
-            r.psg.write8(0xFF8800, 14); r.psg.write8(0xFF8802, 5);
+            r.psg.write8(0xFF8800, 7); r.psg.write8(0xFF8802, 0xC0); r.psg.write8(0xFF8800, 14); r.psg.write8(0xFF8802, 5);
             r.mode(0x90); r.data(1);
             r.fdc.write8(0xFF860B, 0x20);
             r.mode(0x80); r.data(0xC8);
@@ -318,7 +320,7 @@ int testAcsiIrqTiming() {
             r.prepare(8, false, immediate, count);
             if (!immediate) r.start();
             const int prefix = toggle ? 0 : 6;
-            const int end = count == 1 ? 0x2200 : 0x2200 + prefix;
+            const int end = 0x2200;     // blocs de 16 octets : les `prefix` derniers restent en FIFO
             c.expect("FIFO : adresse cumulée", r.address(), end);
             if (!toggle) {
                 c.expect("FIFO : piste avant données ACSI", r.bus.ram[0x2000], 0);
@@ -402,7 +404,7 @@ int testAcsiIrqTiming() {
     for (int consumed : {1, 2, 15, 16}) {
         for (bool toggle : {false, true}) {
             r.reset();
-            r.psg.write8(0xFF8800, 14); r.psg.write8(0xFF8802, 5);
+            r.psg.write8(0xFF8800, 7); r.psg.write8(0xFF8802, 0xC0); r.psg.write8(0xFF8800, 14); r.psg.write8(0xFF8802, 5);
             std::vector<uint8_t> source(1056);
             for (size_t i = 0; i < source.size(); ++i)
                 source[i] = uint8_t(7 + consumed + (toggle ? 64 : 0) + 37 * i + i / 512);

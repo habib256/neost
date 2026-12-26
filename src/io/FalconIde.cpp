@@ -45,8 +45,10 @@ constexpr uint8_t IR_COD = 0x01, IR_IO = 0x02;
 // [F] Durées des phases BSY. Une unité réelle met des millisecondes à se positionner et
 // jusqu'à des secondes à sortir d'un reset ; on garde des délais courts, suffisants pour
 // que BSY et l'interruption soient VISIBLES et datés (les pilotes attendent l'un ou
-// l'autre), sans ralentir le démarrage. Tranché par : une capture DIOR-/INTRQ d'un disque
-// d'époque sur le connecteur P6 d'un Falcon.
+// l'autre), sans ralentir le démarrage. [B] ATA-1 § 7.2.13 p. 34 et § 9 p. 39 ne donnent que
+// des bornes : BSY en 400 ns, reset en 31 s au plus (recommandé), DRQ d'une écriture en 700 µs
+// (classe 2) ou 20 ms (classe 3). Tranché par : une capture DIOR-/INTRQ d'un disque d'époque
+// sur le connecteur P6 d'un Falcon.
 constexpr int64_t kCommandUs = 20;     // commande sans données, IDENTIFY, erreurs
 constexpr int64_t kBlockUs   = 50;     // bloc lu ou écrit
 constexpr int64_t kResetUs   = 2000;   // reset logiciel, diagnostic, DEVICE RESET → signature
@@ -532,7 +534,7 @@ void FalconIde::complete(int unit, uint8_t error) {
     u.status = uint8_t(readyStatus(unit) | (error ? ST_ERR : 0));
     // [B] ATA-1 § 10.1.2 p. 57 : une commande PIO data-in avortée lève DRQ avec INTRQ,
     // « Although DRQ=1, there is no data to be transferred » ; DRQ retombe à la lecture de
-    // Status. [D] Hatari (ide_abort_command) ne pose pas DRQ : écart, la norme prime.
+    // Status. [D] Hatari ide.c:1143-1147 @ 36a8acf0 (ide_abort_command) ne pose pas DRQ : écart, la norme prime.
     // [F] Pas pour le refus à signature d'une unité ATAPI (IDENTIFY DEVICE, READ SECTOR(S),
     // ATA/ATAPI-4 § 8.12.5.2 et § 8.27.5.2) : ATA-1 ne connaissait pas l'ATAPI.
     const uint8_t c = u.command;
@@ -556,7 +558,9 @@ void FalconIde::abort(int unit, uint8_t error) {
 void FalconIde::defaultGeometry(int unit, uint16_t& cyls, uint8_t& heads, uint8_t& sectors) const {
     // [F] Traduction par défaut d'une image brute : 16 têtes et 63 secteurs (plafond des
     // champs CHS d'ATA-1, § 7.2.8 et § 7.2.12), cylindres tronqués ; le reste n'est
-    // atteint qu'en LBA. Les petites images descendent jusqu'à 1 tête.
+    // atteint qu'en LBA. Les petites images descendent jusqu'à 1 tête. [B] ATA/ATAPI-4 § 6.2.1
+    // p. 20 : mots 3 et 6 entre 1 et 16 têtes, 1 et 63 secteurs ; en deçà du plafond, le choix
+    // du disque est libre.
     const uint32_t total = disks_.sectorCount(unit);
     sectors = uint8_t(std::min<uint32_t>(63, std::max<uint32_t>(1, total)));
     heads = uint8_t(std::min<uint32_t>(16, std::max<uint32_t>(1, total / sectors)));
@@ -742,7 +746,8 @@ void FalconIde::startPacketCommand(int unit, uint8_t cmd) {
         break;
     case 0xEF:                                     // SET FEATURES (obligatoire, § 6.3.2)
         // [F] Sous-commandes d'un lecteur sans cache d'écriture modélisé : cache, mode de
-        // transfert (03h), lecture anticipée, retour aux réglages d'usine ; toute autre → ABRT.
+        // transfert (03h), lecture anticipée, retour aux réglages d'usine ; toute autre → ABRT ([B]
+        // § 8.37.6 p. 161 : sous-commande non prise en charge → « command aborted »).
         switch (u.feature) {
         case 0x02: case 0x03: case 0x55: case 0x66: case 0x82: case 0xAA: case 0xCC:
             schedule(unit, Action::Complete, cycles(kCommandUs));
@@ -824,8 +829,10 @@ void FalconIde::startCommand(int unit, uint8_t cmd) {
         break;
     case 0x91: {                                   // INITIALIZE DRIVE PARAMETERS
         // [B] ATA-1 § 9.12 p. 48 : Sector Count = secteurs par piste, Drive/Head bits 3-0 =
-        // têtes − 1 ; [B] ATA-3 § 6.2 p. 29 : l'unité en déduit les cylindres. [F] Une
-        // traduction sans secteur est refusée (ABRT).
+        // têtes − 1 ; [B] ATA-3 § 6.2 p. 29 : l'unité en déduit les cylindres. [B]
+        // ATA/ATAPI-4 § 6.2.1 p. 20 : 1 à 255 secteurs par piste, 0 est donc invalide ; § 8.16.6
+        // p. 109 : ABRT si la traduction n'est pas prise en charge. ≠ ATA-1 tableau 8 p. 38,
+        // qui n'attribue pas d'ABRT à cette commande.
         if (!u.count) { abort(unit, ER_ABRT); break; }
         u.curSectors = u.count;
         u.curHeads = uint8_t((u.head & 0x0F) + 1);
@@ -835,7 +842,8 @@ void FalconIde::startCommand(int unit, uint8_t cmd) {
     case 0xC6:                                     // SET MULTIPLE MODE
         // [B] ATA-1 § 9.23 p. 52 : taille non prise en charge → ABRT et MULTIPLE désactivé ;
         // 0 le désactive. [B] ATA-3 § 7.29 p. 84 : 2, 4, … 128 ; ici les puissances de deux
-        // jusqu'au mot 47 (1 compris [F]).
+        // jusqu'au mot 47. ATA-1, même § : 2, 4, 8 et 16 dus avec un tampon de 8 Kio, « may also
+        // support other block sizes » : 1 est donc permis, sans être exigé.
         if (u.count && (u.count > kMaxMultiple || (u.count & (u.count - 1)))) { u.multiple = 0; abort(unit, ER_ABRT); break; }
         u.multiple = u.count;
         schedule(unit, Action::Complete, cycles(kCommandUs));
@@ -852,6 +860,8 @@ void FalconIde::startCommand(int unit, uint8_t cmd) {
     case 0xE0: case 0xE1: case 0xE2: case 0xE3:    // STANDBY/IDLE (IMMEDIATE)
     case 0x94: case 0x95: case 0x96: case 0x97:
     case 0xE6: case 0x99:                          // SLEEP [F] : pas d'état de veille
+        // [B] ATA-1 § 9.24 p. 52 : après SLEEP l'interface devient inactive et seul un reset
+        // matériel ou logiciel la réveille. ≠ NeoST, qui répond encore.
         schedule(unit, Action::Complete, cycles(kCommandUs));
         break;
     case 0xE5: case 0x98:                          // CHECK POWER MODE : FFh = Idle (§ 9.4)
@@ -860,7 +870,7 @@ void FalconIde::startCommand(int unit, uint8_t cmd) {
         break;
     case 0xEF:                                     // SET FEATURES
         // [B] ATA-1 § 9.22 table 12 p. 51-52 : sous-commandes définies acceptées (sans effet
-        // modélisé [F]) ; toute autre → ABRT.
+        // modélisé [F]) ; toute autre → ABRT ([B] ATA/ATAPI-4 § 8.37.6 p. 161).
         switch (u.feature) {
         case 0x01: case 0x02: case 0x03: case 0x33: case 0x44: case 0x54: case 0x55: case 0x66:
         case 0x77: case 0x81: case 0x82: case 0x88: case 0x99: case 0xAA: case 0xAB: case 0xBB:
@@ -1023,7 +1033,10 @@ uint16_t FalconIde::readCycle(bool cs1, int da) {
     const int r = responder();
     if (r < 0) {
         // [D] Hatari ide.c:2380-2440 @ a03cd7c3 : sans aucune unité, registres lus 00h.
-        // [F] Bus flottant sur le vrai Falcon (pas de rappel sur DD0-15, feuille 4).
+        // [F] Bus flottant sur le vrai Falcon : 56 Ω en série et aucun rappel sur DD0-15 ([B]
+        // schéma rév. A f. 4 et rév. L f. 5, SG p. PDF 159). [B] ATA-3 tableau 4, note 3, p. 8 :
+        // rappel de DD7 à la masse seulement recommandé à l'hôte, pour que BSY se lise à 0.
+        // [C] Diagnostic d'Atari (techpubs WP/SPARROW/DIAGS/RWH_AT.S, _slave) : DRDY à 0 = absent.
         // Tranché par : une lecture de $F0001D sur un Falcon sans disque.
         return da == 0 && !cs1 ? 0xFFFF : 0x0000;
     }
@@ -1038,7 +1051,9 @@ uint16_t FalconIde::readCycle(bool cs1, int da) {
             return uint16_t(0xFF00 | 0x80 | 0x40 | ((~u.head & 0x0F) << 2)
                             | (sel == 1 ? 0x01 : 0x02));
         }
-        return 0xFFFF;                             // [F] adresses non affectées, flottantes
+        // [B] ATA-1 § 7.2, tableau 6, p. 29 : CS3FX- avec DA2-0 = 0xx ou 10x, « Data bus high
+        // imped » : personne ne pilote. [F] Valeur lue, $FFFF ici.
+        return 0xFFFF;
     }
     if (da == 0) return readData();
     if (da == 7) {

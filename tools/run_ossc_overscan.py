@@ -145,14 +145,19 @@ def check_vertical(machine, ws, open_borders=True):
     green, blue, red = (0, 238, 0), (0, 0, 238), (238, 0, 0)
     first, end = (9, 283) if open_borders else (38, 238)
     top = column[:9]
+    # Les deux dernières lignes (308 et 309) sont sous VBLANK, donc noires : [B] ST-4081 feuille 30, porte PU008, et
+    # schémas cités dans Shifter::renderGlueFrame. ⚠ La page DHS y voit la couleur de fond, mais « we will
+    # assume is right » : son OSSC coupait l'image avant (docs/HARDWARE_SOURCES.md). Tranché par OSSCVERT.ST.
+    last = 283
     ok = (set(top) == {green, blue} and top == [green] * top.count(green) + [blue] * top.count(blue)
           and column[9:first] == [blue] * (first - 9)
-          and column[first:end] == [red] * (end - first) and column[end:] == [blue] * (285 - end))
+          and column[first:end] == [red] * (end - first) and column[end:last] == [blue] * (last - end)
+          and column[last:] == [(0, 0, 0)] * 2)
     last_frame = [line for line in log.read_text().splitlines() if line.startswith('[frm]')][-1]
     view = ' -> top=0 h=285 ' if open_borders else ' -> top=38 h=200 '
     ok &= 'act=38+200' in last_frame and view in last_frame
     print(f'{name}: {first} background rows above, {column.count(red)} graphics, '
-          f'{285 - end} background rows below: {"OK" if ok else "FAIL"}')
+          f'{last - end} background rows below, 2 blanked: {"OK" if ok else "FAIL"}')
     return ok
 
 

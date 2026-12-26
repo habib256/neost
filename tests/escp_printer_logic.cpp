@@ -109,7 +109,7 @@ int testEscpPrinter() {
     {   // Styles : chacun dépose plus d'encre que le caractère nu, au même endroit.
         auto inked = [&](std::initializer_list<int> before) {
             EscpPrinter p;
-            p.setModel("ex800");                     // ESC ! n'existe pas sur l'FX-80 (T-24)
+            p.setModel("ex800");                     // ESC ! y souligne ; pas sur l'FX-80 (manuel, table 5-1)
             send(p, before);
             text(p, "H");
             return area(p, 0, 0, 60, 30);
@@ -190,7 +190,6 @@ int testEscpPrinter() {
         check("marges incohérentes ignorées", int(m.headX()), 24);
         // Caractères définis par l'utilisateur : leurs données ne s'impriment pas.
         EscpPrinter u;
-        u.setModel("ex800");                         // ESC & : absent de l'FX-80
         send(u, {0x1B, '&', 0, 'A', 'A'});
         for (int i = 0; i < 12; ++i) u.put(0xFF);
         check("ESC & : données consommées, rien d'imprimé", u.pageDirty(), 0);
@@ -204,7 +203,8 @@ int testEscpPrinter() {
         check("clé inconnue refusée", EscpPrinter().setModel("lq500"), 0);
         struct Has { const char* key; char cmd; bool want; };
         const Has table[] = {
-            {"fx80", '!', false}, {"fx80", '$', false}, {"fx80", 'D', true},  {"fx80", 'j', true},
+            {"fx80", '!', true}, {"fx80", '#', true}, {"fx80", '%', true}, {"fx80", '&', true},
+            {"jx80", '!', false}, {"fx80", '$', false}, {"fx80", 'D', true},  {"fx80", 'j', true},
             {"fx80", 'x', false}, {"fx80", 'r', false}, {"fx80", '3', true},  {"fx80", 'K', true},
             {"rx80", 'D', false}, {"rx80", 'f', true},  {"rx80", 'e', true},  {"rx80", '^', false},
             {"jx80", 'r', true},  {"jx80", 'x', false}, {"lx800", 'x', true}, {"lx800", 'r', false},
@@ -218,9 +218,9 @@ int testEscpPrinter() {
             check(name, EscpPrinter::findModel(h.key)->hasEsc(uint8_t(h.cmd)), h.want);
         }
         // Commande absente : ESC et l'octet de commande sont perdus, le paramètre s'imprime.
-        EscpPrinter f;
+        EscpPrinter f; f.setModel("jx80");
         send(f, {0x1B, '!', 'A'});
-        check("FX-80 : ESC ! ignoré, son paramètre s'imprime", int(f.headX()), 24);
+        check("JX-80 : ESC ! ignoré, son paramètre s'imprime", int(f.headX()), 24);
         check("… comme un caractère", f.pageDirty(), 1);
         EscpPrinter e; e.setModel("ex800");
         send(e, {0x1B, '!', 0x01}); text(e, "A");
@@ -240,6 +240,72 @@ int testEscpPrinter() {
         check("… la nouvelle est blanche", c.pageDirty(), 0);
         text(c, "A"); c.eject();
         check("… la numérotation continue", ejected, 2);
+    }
+    {   // Règles du manuel FX-80 de 1984 (pages citées dans io/EscpPrinter.cpp).
+        auto inked = [&](const char* model, std::initializer_list<int> before) {
+            EscpPrinter p; p.setModel(model);
+            send(p, before);
+            text(p, "H");
+            return area(p, 0, 0, 60, 34);
+        };
+        EscpPrinter p;
+        send(p, {0x1B, '!', 'A'}); text(p, "A");
+        check("FX-80 : ESC ! A = élite, 12 cpi (table 5-1)", int(p.headX()), 20);
+        check("FX-80 : ESC ! @ = pica simple, sans italique", inked("fx80", {0x1B, '!', '@'}), inked("fx80", {}));
+        check("FX-80 : ESC ! H = gras", inked("fx80", {0x1B, '!', 'H'}), inked("fx80", {0x1B, 'E'}));
+        send(p, {0x0D, 0x1B, '!', 0, 0x1B, '%', 0, 0}); text(p, "A");
+        check("FX-80 : ESC % prend deux paramètres", int(p.headX()), 24);
+        EscpPrinter e; e.setModel("ex800");
+        send(e, {0x1B, '%', 0}); text(e, "A");
+        check("EX-800 : ESC % n'en prend qu'un", int(e.headX()), 24);
+        send(p, {0x0D, 0x1B, 'M', 0x0F}); text(p, "A");
+        check("FX-80 : l'élite masque le condensé", int(p.headX()), 20);
+        send(e, {0x0D, 0x1B, 'M', 0x0F}); text(e, "A");
+        check("EX-800 : élite et condensé, 20 cpi", int(e.headX()), 12);
+        check("FX-80 : pas de gras en élite", inked("fx80", {0x1B, 'M', 0x1B, 'E'}), inked("fx80", {0x1B, 'M'}));
+        check("FX-80 : pas de gras en condensé", inked("fx80", {0x0F, 0x1B, 'E'}), inked("fx80", {0x0F}));
+        check("FX-80 : exposant en double frappe",
+              inked("fx80", {0x1B, 'S', 0}), inked("fx80", {0x1B, 'S', 0, 0x1B, 'G'}));
+        EscpPrinter u;
+        send(u, {0x1B, '-', 1}); text(u, " ");
+        check("FX-80 : souligné sous la neuvième rangée", ink(u, 10, 27) > 0 && ink(u, 10, 24) == 0, 1);
+        EscpPrinter v; v.setModel("ex800");
+        send(v, {0x1B, '-', 1}); text(v, " ");
+        check("EX-800 : souligné sur la neuvième aiguille", ink(v, 10, 24) > 0 && ink(v, 10, 27) == 0, 1);
+        // DEL, $FF, CAN.
+        EscpPrinter one, d;
+        text(one, "A"); text(d, "AB");
+        send(d, {0x7F});
+        check("DEL : le B est ôté", d.page().ink == one.page().ink, 1);
+        check("DEL : la tête recule", int(d.headX()), 24);
+        text(d, "C"); send(d, {0xFF});
+        check("$FF vaut DEL", d.page().ink == one.page().ink && int(d.headX()) == 24, 1);
+        send(d, {0x7F, 0x7F});
+        check("tout effacé : feuille blanche", d.pageDirty(), 0);
+        check("tout effacé : tête à la marge", int(d.headX()), 0);
+        text(d, "A"); send(d, {0x09, 0x7F});
+        check("DEL sans effet après HT", int(d.headX()), 192);
+        check("… le A reste", d.pageDirty(), 1);
+        EscpPrinter k;
+        text(k, "A"); send(k, {0x0D, 0x1B, 'M'}); text(k, "XY"); send(k, {0x1B, 'K', 1, 0, 0xFF, 0x18});
+        check("CAN : la ligne non frappée disparaît, la frappée reste", k.page().ink == one.page().ink, 1);
+        check("CAN : retour à la marge", int(k.headX()), 0);
+        text(k, "A");
+        check("CAN ne touche pas aux réglages", int(k.headX()), 20);
+        EscpPrinter j; j.setModel("jx80");
+        send(j, {0x1B, 'r', 4}); text(j, "A"); send(j, {0x18});
+        bool clean = true;
+        for (uint8_t b : j.page().bands) clean = clean && b == 0;
+        check("CAN efface aussi les bandes de couleur", clean, 1);
+        // ESC 6 / ESC 7.
+        EscpPrinter h;
+        send(h, {0x1B, '6', 0x8D, 0x80, 0xFF});
+        check("ESC 6 : $80-$9F et $FF sont des caractères", int(h.headX()), 72);
+        send(h, {0x1B, '7', 0x8D});
+        check("ESC 7 : $8D redevient CR", int(h.headX()), 0);
+        EscpPrinter l; l.setModel("lx800");
+        send(l, {0x1B, '6'}); text(l, "A"); send(l, {0x8D});
+        check("LX-800 : ESC 6 sans effet avec la table italique", int(l.headX()), 0);
     }
     {   // Couleur (ESC r, C-194) : JX-80 et EX-800.
         EscpPrinter p; p.setModel("jx80");

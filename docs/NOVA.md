@@ -16,7 +16,8 @@ Ce modèle couvre le volet ET4000 de « Cartes graphiques VME : Nova, ET4000, Ma
 ## Image et limites
 
 - Le cœur produit une image monochrome compatible avec l’initialisation EmuTOS, des graphismes VGA planaires en 16 couleurs, une image indexée à 256 couleurs et du RGB555/565. Les dimensions, le départ et le pas de ligne viennent du CRTC. Le masque et la palette RAMDAC s’appliquent aux modes indexés. [Tseng Labs, § 4](https://www.bitsavers.org/components/tsengLabs/Tseng_Labs_ET4000_Graphics_Controller_1990.pdf#page=100), [Sierra SC11487, p. 3-68–69](https://www.dosdays.co.uk/media/sierra_semi/SC11485_11487_11489.pdf#page=6)
-- [D] Le pas SVGA prend huit octets par unité de CRTC `$13`, d’après les observations rapportées dans DOSBox-X. [DOSBox-X, VGA_CheckScanLength](https://github.com/joncampbell123/dosbox-x/blob/master/src/hardware/vga_draw.cpp)
+- [B] Le pas SVGA prend huit octets par unité de CRTC `$13` (déduit de Tseng Labs ET4000, 1990, table 3.2.4-3, p. 95) ; [D] DOSBox-X fait de même. [DOSBox-X, VGA_CheckScanLength](https://github.com/joncampbell123/dosbox-x/blob/master/src/hardware/vga_draw.cpp)
+- [B] KEY protège l'écriture des CRTC au-delà de 18h (sauf 33h et 35h) et de l'ATC 16h, pas leur lecture. [F] Le port `$3CD` s'écrit ici sans KEY, contre la fiche (p. 144) : à trancher avec le pilote Joebar.
 - [F] Le statut de retrace utilise une cadence fixe d’environ 60 Hz. Les horloges VGA, les attentes du VME et l’entrelacement demandent des mesures sur carte. Les latches VGA sont lus et réutilisés par les modes planaires. Le texte VGA, les modes VGA à adressage pair/impair, les effets de balayage, la ROM ISA, les autres RAMDAC, Mach32 et Mach64 restent hors de ce modèle.
 
 Le banc `testNova` du self-test vérifie le décodage, l’ordre des octets, les banques, le DAC, les trois formats d’image, les resets et la restauration des registres et de la VRAM. C’est une sonde synthétique de régression.

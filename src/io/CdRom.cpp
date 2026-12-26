@@ -30,6 +30,8 @@ constexpr uint8_t ASC_INVALID_OPCODE = 0x20, ASC_LBA_OUT_OF_RANGE = 0x21,
                   ASC_ILLEGAL_MODE = 0x64;
 // [B] SCSI-2 § 14.2.10.1, table 255 : ADR 1, la position courante.
 constexpr uint8_t kAdrPosition = 0x10;
+// [B] MMC table 105, p. 82 (PDF 95), en milliers d'octets par seconde.
+constexpr uint32_t kSpeed1x = 176, kSpeed2x = 353;
 constexpr uint32_t kNone = std::numeric_limits<uint32_t>::max();
 
 uint32_t be32(const uint8_t* p) { return uint32_t(p[0]) << 24 | uint32_t(p[1]) << 16 | uint32_t(p[2]) << 8 | p[3]; }
@@ -107,6 +109,7 @@ uint32_t CdRom::imageFingerprint() const {
 
 void CdRom::powerOn() {
     abortCommand();
+    singleSpeed_ = false;
     prevent_ = false;
     key_ = kNoSense; asc_ = ascq_ = 0; infoValid_ = false; info_ = 0;
     lastLba_ = 0;
@@ -137,6 +140,7 @@ void CdRom::clearTransfer() {
     rawFrom_ = 16; rawTo_ = 16 + kBlock;
     streamTail_ = 0;
     readLba_ = 0;
+    cut_ = false;
     resp_.clear();
 }
 
@@ -146,6 +150,13 @@ void CdRom::stopAudio() {
     playLba_ = playEnd_ = 0;
     playEndError_ = false;
     anchor_ = 0;
+}
+
+void CdRom::endAudio() {
+    // [B] SFF table 74, p. 127 (PDF 141), et MMC table C.1, p. 150 (PDF 163) : commandes qui
+    // arrêtent une lecture ; une commande refusée pour un champ invalide la laisse continuer.
+    advanceAudio();
+    if (audio_ == kAudioPlaying || audio_ == kAudioPaused) stopAudio();
 }
 
 void CdRom::putAddress(uint8_t* p, uint32_t lba, bool msf) const {
@@ -162,7 +173,19 @@ void CdRom::fail(uint8_t key, uint8_t asc, uint8_t ascq, bool info, uint32_t lba
     dataOut_ = false;
     streaming_ = false;
     rawStream_ = false;
+    cut_ = false;
     resp_.clear();
+}
+
+void CdRom::finishCut() {
+    // Dernier octet valide remis à l'hôte : la commande finit en erreur, le champ d'information
+    // porte le premier bloc non transféré. Le transfert annoncé (dataLen_) reste entier.
+    const uint32_t len = dataLen_;
+    const bool raw = rawStream_;
+    failIllegalMode(readLba_ + len / streamBlock_);
+    dataLen_ = len;
+    streaming_ = true;
+    rawStream_ = raw;
 }
 
 void CdRom::failIllegalMode(uint32_t lba) {
@@ -370,6 +393,7 @@ void CdRom::executeCommand(const uint8_t* cdb, unsigned len) {
     streamBlock_ = kBlock;
     rawFrom_ = 16; rawTo_ = 16 + kBlock;
     streamTail_ = 0;
+    cut_ = false;
     resp_.clear();
     const bool scsi = transport_ == Transport::Scsi;
     if (opcode_ == 0x03) { cmdRequestSense(c.data()); return; }
@@ -406,9 +430,7 @@ void CdRom::executeCommand(const uint8_t* cdb, unsigned len) {
         if (!ready()) break;
         const uint32_t lba = opcode_ == 0x0B ? (uint32_t(c[1] & 0x1F) << 16 | uint32_t(c[2]) << 8 | c[3]) : be32(&c[2]);
         if (lba >= blocks()) { fail(kIllegalRequest, ASC_LBA_OUT_OF_RANGE, 0, true, lba); break; }
-        // [F] Une tête optique : le déplacement arrête la lecture audio.
-        advanceAudio();
-        if (audio_ == kAudioPlaying || audio_ == kAudioPaused) stopAudio();
+        endAudio();
         lastLba_ = lba;
         break;
     }
@@ -418,7 +440,8 @@ void CdRom::executeCommand(const uint8_t* cdb, unsigned len) {
         prevent_ = c[4] & 1;
         break;
     case 0x25: {                                          // READ CD-ROM CAPACITY
-        // [B] SCSI-2 § 14.2.8 : dernier LBA et longueur de bloc. [F] PMI et RelAdr ignorés.
+        // [B] SCSI-2 § 14.2.8 : dernier LBA et longueur de bloc. PMI et RelAdr ignorés :
+        // [B] MMC § 5.1.10, p. 45 (PDF 58), l'hôte doit les mettre à 0 ; [F] réponse sinon.
         if (!ready()) break;
         uint8_t b[8];
         put32(b, blocks() - 1);
@@ -471,8 +494,17 @@ void CdRom::executeCommand(const uint8_t* cdb, unsigned len) {
             stopAudio();
         }
         break;
-    case 0xBB:                                            // SET CD SPEED : [F] sans effet
+    case 0xBB: {                                          // SET CD SPEED
+        // [B] SFF § 10.8.23, p. 193 (PDF 207) : la vitesse demandée ou une plus lente, FFFFh =
+        // maximum, plus vite que le lecteur n'est pas une erreur ; sous 1X, commande refusée et
+        // vitesse gardée. 1X = 176 ([B] MMC table 105, p. 82, PDF 95). La vitesse retenue se relit
+        // en page 2Ah. [F] Elle ne change pas le débit des lectures.
+        const uint32_t speed = be16(&c[2]);
+        if (speed < kSpeed1x) { fail(kIllegalRequest, ASC_INVALID_FIELD_CDB); break; }
+        singleSpeed_ = speed < kSpeed2x;
+        endAudio();
         break;
+    }
     case 0xBD: cmdMechanismStatus(c.data()); break;
     case 0xBE: cmdReadCd(c.data(), false); break;
     case 0xB9: cmdReadCd(c.data(), true); break;
@@ -549,12 +581,14 @@ void CdRom::cmdRead(uint32_t lba, uint32_t count) {
     }
     if (!count) return;
     // [B] SCSI-2 § 14.1.7 : un bloc hors d'une piste de données (audio, intervalle entre
-    // sessions) → ILLEGAL MODE FOR THIS TRACK. [F] Le transfert est refusé d'emblée, sans
-    // les blocs qui précèdent.
-    if (const uint32_t bad = firstNonData(lba, count); bad != kNone) { failIllegalMode(bad); return; }
-    // [F] Une tête optique : une lecture de données arrête la lecture audio.
-    advanceAudio();
-    if (audio_ == kAudioPlaying || audio_ == kAudioPaused) stopAudio();
+    // sessions) → ILLEGAL MODE FOR THIS TRACK. Les blocs qui le précèdent sont transférés :
+    // déduit de READ CD, [B] MMC § 5.1.8, p. 36 (PDF 49).
+    if (const uint32_t bad = firstNonData(lba, count); bad != kNone) {
+        if (bad == lba) { failIllegalMode(bad); return; }
+        count = bad - lba;
+        cut_ = true;
+    }
+    endAudio();                                           // déduit pour READ(6), absente de l'ATAPI
     streaming_ = true;
     rawStream_ = false;
     streamBlock_ = kBlock;
@@ -568,11 +602,19 @@ void CdRom::cmdStartStop(const uint8_t* c) {
     // [B] SCSI-2 § 9.2.17, table 141 : LoEj à 1 décharge (Start 0) ou charge (Start 1) ;
     // § 9.2.4 : l'éjection est refusée sous PREVENT (ASC 53h/02h, table 71).
     const bool start = c[4] & 1, loej = c[4] & 2;
-    // [F] L'arrêt du moteur (Start 0) arrête la lecture audio.
-    if (!start && !(loej && prevent_)) stopAudio();
-    if (!loej) return;                                    // [F] arrêt du moteur sans autre effet
+    // START STOP UNIT arrête la lecture audio (cf. endAudio), Start 1 compris : les tables ne
+    // distinguent pas. [F] Une éjection refusée la laisse continuer.
+    if (start) endAudio();
+    else if (!(loej && prevent_)) stopAudio();
+    // [B] SFF § 8.5, p. 77 (PDF 91) : un accès au support relance le moteur, sans erreur.
+    if (!loej) return;                                    // arrêt du moteur sans autre effet
     if (!start) {
-        if (prevent_) { fail(kIllegalRequest, ASC_REMOVAL_PREVENTED, 0x02); return; }
+        // [B] SFF tables 84 et 85, p. 136 (PDF 150) : clé 02h NOT READY en ATAPI. [F] Clé 05h
+        // en SCSI.
+        if (prevent_) {
+            fail(transport_ == Transport::Atapi ? kNotReady : kIllegalRequest, ASC_REMOVAL_PREVENTED, 0x02);
+            return;
+        }
         if (disc_.isOpen()) trayOpen_ = true;
         cacheLba_ = -1;
     } else {
@@ -618,16 +660,17 @@ void CdRom::cmdModeSense(const uint8_t* c, bool ten) {
     // [B] MMC § 5.2.3.4, table 103 : lecture audio et sous-canal (octet 4 : Audio Play, multi
     // session ; octet 5 : commandes CD-DA, flux exact, ISRC, UPC), tiroir (001b), éjection par
     // START STOP, verrouillage par PREVENT et son état ; volume et coupure par voie (octet 7),
-    // 256 niveaux. [F] Débits d'un lecteur double vitesse (353 Kio/s), tampon de 128 Kio.
+    // 256 niveaux. [F] Choix d'un lecteur double vitesse, tampon de 128 Kio ; [B] sa
+    // valeur, 353, est celle de MMC table 105, p. 82 (PDF 95).
     uint8_t p2a[22] = {0x2A, 0x14};
     p2a[4] = 0x01 | 0x40;
     p2a[5] = 0x01 | 0x02 | 0x20 | 0x40;
     p2a[6] = uint8_t(0x20 | 0x08 | 0x01 | (prevent_ ? 0x02 : 0));
     p2a[7] = 0x03;
-    put16(p2a + 8, 353);
+    put16(p2a + 8, kSpeed2x);
     put16(p2a + 10, 256);
     put16(p2a + 12, 128);
-    put16(p2a + 14, 353);
+    put16(p2a + 14, singleSpeed_ && !defaults ? kSpeed1x : kSpeed2x);     // vitesse courante
     switch (page) {
     case 0x01: add(p01, sizeof p01); break;
     case 0x0D: add(p0d, sizeof p0d); break;
@@ -895,6 +938,7 @@ void CdRom::cmdReadHeader(const uint8_t* c) {
     if (lba >= blocks()) { fail(kIllegalRequest, ASC_LBA_OUT_OF_RANGE, 0, true, lba); return; }
     const CdImage::Track* t = disc_.trackAt(lba);
     if (!t || t->mode == CdImage::Mode::Audio) { failIllegalMode(lba); return; }
+    endAudio();
     uint8_t b[8] = {uint8_t(t->mode == CdImage::Mode::Mode2 ? 0x02 : 0x01)};
     putAddress(b + 4, lba, msf);
     reply(b, 8, be16(c + 7));
@@ -936,13 +980,14 @@ void CdRom::cmdReadCd(const uint8_t* c, bool msf) {
         return;
     }
     if (!count) return;
-    // [F] Un transfert reste dans des pistes du même mode : un changement de mode dans
-    // l'intervalle finit en ILLEGAL MODE FOR THIS TRACK au premier bloc différent.
+    // [B] MMC § 5.1.8, p. 36 (PDF 49) : un changement de mode dans l'intervalle finit en ILLEGAL
+    // MODE FOR THIS TRACK au premier bloc différent, qui seul n'est pas transféré.
     const CdImage::Track* t = disc_.trackAt(lba);
     if (!t) { failIllegalMode(lba); return; }
+    bool cut = false;
     for (uint64_t at = t->end; at < uint64_t(lba) + count;) {
         const CdImage::Track* u = disc_.trackAt(uint32_t(at));
-        if (!u || u->mode != t->mode) { failIllegalMode(uint32_t(at)); return; }
+        if (!u || u->mode != t->mode) { count = uint32_t(at) - lba; cut = true; break; }
         at = u->end;
     }
     const CdImage::Mode m = t->mode;
@@ -973,9 +1018,12 @@ void CdRom::cmdReadCd(const uint8_t* c, bool msf) {
     const bool q = sub == 2;
     const uint8_t tail = err == 0 ? (q ? 1 : 0) : uint8_t(err + 1 + (q ? 2 : 0));
     const uint32_t block = uint32_t(to - from) + tailBytes(tail);
-    if (!block) return;                                    // [B] MMC § 5.1.8 : rien de demandé
-    advanceAudio();
-    if (audio_ == kAudioPlaying || audio_ == kAudioPaused) stopAudio();
+    if (!block) {                                          // [B] MMC § 5.1.8 : rien de demandé
+        if (cut) failIllegalMode(lba + count);
+        return;
+    }
+    endAudio();
+    cut_ = cut;
     streaming_ = true;
     rawStream_ = true;
     rawFrom_ = from; rawTo_ = to;
@@ -1027,6 +1075,7 @@ uint8_t CdRom::dataIn(uint32_t offset) {
         // ERROR, mais le statut n'est plus modifiable une fois la phase de données ouverte.
         buildStreamBlock(uint32_t(lba));
     }
+    if (cut_ && offset == dataLen_ - 1) finishCut();
     return cache_[offset % streamBlock_];
 }
 
@@ -1055,7 +1104,13 @@ void CdRom::serialize(StateArchive& ar) {
     ar(opcode_); ar(status_); ar(key_); ar(asc_); ar(ascq_); ar(infoValid_); ar(info_);
     ar(ua_); ar(prevent_); ar(trayOpen_); ar(lastLba_);
     ar(dataLen_); ar(dataOut_); ar(streaming_); ar(readLba_);
-    ar(streamBlock_); ar(rawFrom_); ar(rawTo_); ar(streamTail_); ar(rawStream_);
+    ar(streamBlock_); ar(rawFrom_); ar(rawTo_);
+    // Bits 7 et 6 de l'octet de streamTail_ (0 à 5) : cut_ et singleSpeed_ (v101). Ils étaient
+    // nuls dans les états 91 à 100, qui se relisent donc sans connaître leur version.
+    uint8_t tail = uint8_t(streamTail_ | (cut_ ? 0x80 : 0) | (singleSpeed_ ? 0x40 : 0));
+    ar(tail);
+    if (ar.loading()) { streamTail_ = tail & 0x3F; cut_ = tail & 0x80; singleSpeed_ = tail & 0x40; }
+    ar(rawStream_);
     ar.vec(resp_);
     // Lecture audio (v79).
     ar(audio_); ar(playLba_); ar(playEnd_); ar(playEndError_); ar(anchor_);
@@ -1073,7 +1128,7 @@ void CdRom::serialize(StateArchive& ar) {
     ar.check((ua_ == 0 || ua_ == ASC_MEDIUM_CHANGED || ua_ == ASC_POWER_ON_RESET)
                  && (status_ == kGood || status_ == kCheckCondition) && key_ <= 0x0F
                  && !(streaming_ && dataOut_) && streamBlock_ > 0 && rawOk && audioOk
-                 && (rawStream_ || streamBlock_ == kBlock)
+                 && (rawStream_ || streamBlock_ == kBlock) && (!cut_ || streaming_)
                  && (streaming_ ? (disc_.isOpen() && resp_.empty() && dataLen_ % streamBlock_ == 0
                                    && readLba_ <= blocks() && dataLen_ / streamBlock_ <= blocks() - readLba_)
                                 : dataLen_ == resp_.size() && resp_.size() <= 0x10000u),

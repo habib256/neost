@@ -37,6 +37,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #pragma once
+#include <array>
 #include <cstdint>
 #include <functional>
 #include <memory>
@@ -114,9 +115,10 @@ private:
     int  listenPort_ = 0;
     int  ringPolls_ = 0;        // trames écoulées depuis le début de la sonnerie
     int  rings_ = 0;            // sonneries déjà émises pour cet appel
-    int  s0_ = 0;               // ATS0 : décroché automatique après n sonneries (0 = jamais)
     // [E] Cadence de sonnerie nord-américaine (2 s de sonnerie, 4 s de silence), comptée en
-    // trames (poll) comme le temps de garde de « +++ ». Un appel qui sonne dix fois sans
+    // trames (poll) comme le temps de garde de « +++ ». [B] 47 CFR § 68.306 (d)(3), éd. du
+    // 1er octobre 1998, p. 297, n'en donne que les bornes : silences d'au moins 1 s, séparés
+    // d'au plus 5 s. Tranché par : AT&T/Bellcore, « Notes on the Network » (SR-2275). Un appel qui sonne dix fois sans
     // réponse est rejeté.
     static constexpr int kRingOnPolls = 100, kRingCyclePolls = 300, kMaxRings = 10;
     neonet::SocketHandle fd_ = neonet::kInvalidSocket;
@@ -125,11 +127,18 @@ private:
     bool dataMode_ = false;
     bool echo_ = true;
     int  dtrMode_ = 2;          // AT&Dn
+    bool verbose_ = true;       // ATVn : V1 = codes en toutes lettres, V0 = numériques
+    int  quiet_ = 0;            // ATQn : 1 = aucun code, 2 = pas de RING ni de code en réponse
+    int  extended_ = 4;         // ATXn : 0 = CONNECT sans débit
+    bool answered_ = false;     // appel courant pris par ATA ou S0 (cf. Q2)
+    bool offHook_ = false;      // ATH1 : ligne prise sans appel
+    std::array<uint8_t, 256> sreg_ = factorySRegs();
     bool dtrOn_ = false;        // dernier DTR vu (vrai = assertée)
     bool dtrKnown_ = false;     // aucun front tant que le premier état n'est pas connu
+    int  dtrDropPolls_ = -1;    // trames depuis une chute de DTR pas encore confirmée (S25), -1 = aucune
     int  plusCount_ = 0;
-    // Temps de garde de « +++ » : 50 appels de poll() (une trame chacun) = S12 par
-    // défaut (50 × 1/50 s) à 50 Hz. Le modem part « au silence » : un « +++ » tapé
+    // Temps de garde de « +++ » : 50 appels de poll() (une trame chacun), soit à 50 Hz la
+    // seconde que S12 vaut par défaut ([B] Hayes 44-012, p. PDF 64, 1-53). Le modem part « au silence » : un « +++ » tapé
     // avant toute trame est encadré de silence.
     static constexpr int kGuardPolls = 50;
     int  idlePolls_ = kGuardPolls;   // trames écoulées depuis le dernier octet émis (saturé)
@@ -139,7 +148,14 @@ private:
     bool barred_ = false;                // liste invalide : toute numérotation refusée
 
     void out(uint8_t b);
-    void sendStr(const std::string& s);       // → ST (ajoute CRLF)
+    // Codes de résultat, au numéro qu'ils portent sous V0 ([B] Hayes 44-012, p. PDF 40, 1-29).
+    enum class Result { Ok = 0, Connect = 1, Ring = 2, NoCarrier = 3, Error = 4 };
+    static std::array<uint8_t, 256> factorySRegs();
+    void sendResult(Result r, int baud = 0);  // baud > 0 : débit annoncé par CONNECT
+    void sendInfo(const std::string& s);      // texte d'information (ATI, Sr?)
+    void sendConnect();                       // CONNECT au débit du port
+    bool busy() const { return dial_ != nullptr || neonet::socketValid(fd_); }
+    void dtrDropped();                        // effet de &Dn, chute de DTR confirmée
     void execute(const std::string& line);
     void dial(const std::string& target);
     void cancelDial();

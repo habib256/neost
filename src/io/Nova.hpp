@@ -28,8 +28,14 @@ private:
     bool packed() const;
     bool planarAccess() const;
     uint8_t readPlanes(const std::array<uint8_t, 4>& planes) const;
+    // [B] Tseng ET4000 Data Book (1990), § 4, « KEY », p. 102 (PDF 103) : 03h dans 3BF, puis A0h
+    // dans 3D8 (ou 3B8).
     bool unlocked() const { return regs_.key == 3 && regs_.modeControl == 0xA0; }
     uint8_t attributeColor(uint8_t index) const;
+    struct Geometry { unsigned width = 0, height = 0, stride = 0, start = 0; bool hiColor = false, planar = false; };
+    bool geometry(Geometry& g) const;              // faux : aucune image affichable
+    uint8_t planarColor(unsigned line, unsigned x) const;
+    uint8_t outputColor(unsigned point, unsigned row) const;
 
     struct Registers {
         std::array<uint8_t, 0x40> crtc{};

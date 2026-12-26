@@ -56,9 +56,11 @@ inline bool isNaN(f80 a) { return (a.high & 0x7FFF) == 0x7FFF && (a.low << 1) !=
 inline bool isSNaN(f80 a){ return isNaN(a) && !(a.low & 0x4000000000000000ull); }
 inline f80  defaultNaN() { return f80{ 0x7FFF, 0xFFFFFFFFFFFFFFFFull }; }     // QNaN 68881
 // Encodage INVALIDE (« unnormal ») : exposant ni 0 ni $7FFF alors que le bit entier
-// explicite du significande est à 0. Le 68881 refuse ces motifs — Hatari les garde en
+// explicite du significande est à 0. Hatari les refuse en
 // tête de CHAQUE opération (floatx80_invalid_encoding, [D] softfloat.c:1862 @ f0736b24, 1912, 2475,
 // 2500, 2527, 2645, 2806, 3097) et rend un NaN par défaut avec OPERR.
+// [B] Le 68881, lui, les accepte et les normalise (cf. normalizeUnnormal) : Fpu::genOp le fait
+//     avant chaque opération. Les gardes ci-dessous ne restent que comme filet.
 // ⚠ Sans cette garde, sqrt_ GELAIT l'émulateur : estimateSqrt32 recevait une mantisse
 // dont le bit 63 est nul, l'estimation initiale partait à côté, et la boucle de
 // correction décrémentait le significande UN PAR UN — jusqu'à 1,7 MILLIARD d'itérations
@@ -94,6 +96,16 @@ inline f80 propagateNaN1(Status& s, f80 a) {
 
 // --- Leaf multi-mots (via __uint128_t) -----------------------------------------
 inline int clz64(uint64_t a) { return a ? __builtin_clzll(a) : 64; }
+// [B] MC68881/MC68882 User's Manual (1987), § 3.5.1, p. 3-8 (p. PDF 53) : un opérande « unnormal » est
+// normalisé avant l'emploi ; mantisse nulle → zéro signé ; exposant épuisé → dénormalisé.
+inline f80 normalizeUnnormal(f80 a) {
+    if (!invalidEncoding(a)) return a;
+    const int32_t e = expOf(a);
+    const uint64_t sig = fracOf(a);
+    if (sig == 0) return pack(signOf(a), 0, 0);
+    const int sc = clz64(sig) < e ? clz64(sig) : int(e);
+    return pack(signOf(a), e - sc, sig << sc);
+}
 
 inline void shift64RightJamming(uint64_t a, int count, uint64_t& z) {
     if (count == 0)        z = a;

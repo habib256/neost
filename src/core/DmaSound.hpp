@@ -78,15 +78,16 @@ public:
     // [B] Schéma STE C300780-001 rév. A (3 oct. 1989, feuille 5, sha256 408a1394) : chaque voie
     //     passe par un registre 74F374 (U500/U501) chargé par XLD, venu du Shifter, puis un
     //     DAC0802 (U502/U503), un tampon LF347, une liaison 47 µF (C586/C587, scan peu lisible) sur
-    //     100 kΩ (R545/R546) et un filtre MF4 ; le YM (GIL/GIR) entre au LMC1992 par ses
-    //     propres liaisons 47 µF (C544/C547).
+    //     100 kΩ (R545/R546) et un filtre MF4. Le YM va d'abord à INPUT 1 du LMC1992
+    //     (C541), en ressort par SELECT OUT (C544/C547, nets GIL/GIR), puis s'ajoute au DMA au
+    //     sommateur U507 ; la somme revient au LMC1992 par SELECT IN (C508, 47 µF).
     //     Le registre garde son octet entre deux XLD : sans nouvelle impulsion, le DAC tient le
     //     dernier échantillon, et la liaison capacitive en efface la composante continue.
     // [F] Inconnu : le GST Shifter cesse-t-il d'émettre XLD quand sa FIFO est vide ou SNDON
     //     tombé, ou charge-t-il une valeur neutre ? Sa netlist manque.
     // [D] Hatari dmaSnd.c:547-574 @ f0736b24 et MiSTery gstshifter.v:436-455 @ 4a6db7cc tiennent
     //     tous deux le dernier échantillon. Hatari applique aussi le routage LMC au repos (YM
-    //     coupé si mixing ≠ 1), ce que confirme [B] l'addendum STE d'Atari de 1989 (« Set Mix »,
+    //     coupé si mixing ≠ 1), ce que confirme [B] l'addendum STE d'Atari de 1989 (« Set Mix », p. PDF 28,
     //     cf. DmaSound::lmcYmFactor) : NeoST l'applique depuis le 2026-11-27.
     // NeoST garde le zéro au repos, en attente d'arbitrage (TODO.md, « Tenue du dernier
     // échantillon DMA »).
@@ -296,7 +297,7 @@ private:
     // fige début/fin à l'ouverture de la trame ; réécrire $FF8903+ pendant la
     // lecture ne vaut que pour la trame SUIVANTE). frameEndAddr_ = comparateur
     // d'ÉGALITÉ du fetch (début == fin, repeat ON → trame 2^22 octets, le fetch
-    // traverse tout l'espace d'adressage — Hatari [D] dmaSnd.c:336-341 @ f0736b24, démo « A
+    // traverse tout l'espace d'adressage — [A] rapporté, Hatari dmaSnd.c:341-345 @ 36a8acf0, démo « A
     // Little Bit Insane » de Lazer).
     uint32_t frameStartAddr_  = 0;   // adresse de début latchée
     uint32_t frameEndAddr_    = 0;   // adresse de fin latchée
@@ -328,7 +329,7 @@ private:
     int      mwMaster_ = 40;         // 0..40 → -80..0 dB (volume maître)
     int      mwLeft_   = 20;         // 0..20 → -40..0 dB
     int      mwRight_  = 20;
-    int      mwBass_   = 6;          // stockés ; filtrage tonalité = TODO
+    int      mwBass_   = 6;          // 0..12 → -12..+12 dB, rendus par applyTone
     int      mwTreble_ = 6;
     int      mwMixing_ = 1;              // cf. reset (défaut audible) et lmcYmFactor
     // Part du YM2149 dans la sortie du LMC1992 selon la commande de mixage (cf. lmcYmFactor).

@@ -232,6 +232,22 @@ def pixel_difference(a: Image.Image, b: Image.Image) -> float:
     return 100.0 * (sum(hist) - hist[0]) / sum(hist)
 
 
+def mask_vblank(ref: Image.Image, other: Image.Image) -> Image.Image:
+    """Lignes 308 et 309 du champ PAL, sous VBLANK : noires chez NeoST ([B] schémas, cf. Shifter::renderGlueFrame),
+    de la couleur 0 chez Hatari ([D] video.c:4008-4009, « really display a black line » à faire). Écart voulu : elles
+    ne comptent pas, si NeoST les sort noires et si Hatari y peint une couleur unie par ligne. Sinon, comparées."""
+    if ref.size != (416, 276) or other.size != ref.size:
+        return other
+    black = Image.new("RGB", (416, 2))
+    if ref.crop((0, 274, 416, 276)).tobytes() != black.tobytes():
+        return other
+    if any(other.crop((0, y, 416, y + 1)).getcolors(1) is None for y in (274, 275)):
+        return other
+    other = other.copy()
+    other.paste(black, (0, 274))
+    return other
+
+
 def best_match(shots: Path, frame: int, args, ref: Image.Image):
     # Hatari capture à partir de la première ligne graphique du plein écran.
     # Garder le PNG NeoST entier ; comparer uniquement le champ commun.
@@ -243,7 +259,7 @@ def best_match(shots: Path, frame: int, args, ref: Image.Image):
         path = shots / f"{vbl:06d}.png"
         if not path.exists():
             continue
-        small = reduce_2x(Image.open(path).convert("RGB"), ref.size)
+        small = mask_vblank(ref, reduce_2x(Image.open(path).convert("RGB"), ref.size))
         pct = pixel_difference(ref, small)
         if best_vbl is None or pct < best:
             best, best_img, best_vbl = pct, small.copy(), vbl

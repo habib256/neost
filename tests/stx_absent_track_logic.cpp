@@ -48,7 +48,7 @@ struct Rig {
         mfp.write8(0xFFFA09, 0x80);
     }
     // Lecteur A ; face 0 (5) ou face 1 (4) — bit 0 du port A du YM, actif bas.
-    void select(int side) { psg.write8(0xFF8800, 14); psg.write8(0xFF8802, side ? 4 : 5); }
+    void select(int side) { psg.write8(0xFF8800, 7); psg.write8(0xFF8802, 0xC0); psg.write8(0xFF8800, 14); psg.write8(0xFF8802, side ? 4 : 5); }
     void mode(uint16_t value) {
         fdc.write8(0xFF8606, uint8_t(value >> 8)); fdc.write8(0xFF8607, uint8_t(value));
     }

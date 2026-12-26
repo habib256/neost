@@ -62,7 +62,8 @@ public:
     // Le plafond inclut $F0 et $F7 et correspond au tampon de l'encodeur ALSA.
     // Si le dump dépasse ce plafond, on le rejette en entier : recoller $F7
     // sur les premiers octets transmettrait un dump aux données incomplètes.
-    // [B] MIDI 1.0, System Exclusive : aucune longueur maximale.
+    // [B] MIDI 1.0 Detailed Specification 4.2, « EOX », p. PDF 61 (29) : « can continue for any
+    // number of bytes », et tout statut autre que temps réel y met fin.
     static constexpr std::size_t kMaxSysex = 65536;
 
     template <typename Emit>

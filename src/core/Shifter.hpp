@@ -23,6 +23,8 @@
 // Géométrie verrouillée d'une trame (A32 : sortie du Shifter pour être partagée avec VideoGlue).
 struct VideoGeometry {
     int cyclesPerLine;    // 512 (50 Hz) / 508 (60 Hz) / 224 (71 Hz mono)
+    // [B] STE : ST-4081 rév. A feuille 27, compteur rechargé à 200 en PAL, 250 en NTSC et 12 en mono, puis compté
+    //     jusqu'à 511, plus une ligne de rechargement (déduit ; concorde avec le RTL gstmcu simulé en 50 et 60 Hz).
     int linesPerFrame;    // 313 / 263 / 501
     int displayLines;     // scanlines affichées (= height) : 200 couleur / 400 mono
     int lineStartCycle;   // début Display-Enable : 56 / 52 / 0
@@ -35,6 +37,9 @@ struct VideoGeometry {
     // bordures (les manipulations 50/60 Hz se font DANS les bordures haut/bas) et
     // corrige le décalage dLine du spec512. La fin d'affichage = dispStartLine +
     // displayLines (VDE_Off : 263 / 234 / 434).
+    // [B] Monochrome : SM124 Service Manual, châssis MT-9, p. PDF 9 (Timing Chart) : VSYNC 1 ligne,
+    // puis 34, 400 et 66 lignes, soit 501 ; ligne de 3 + 25 µs, 224 cycles à 8 MHz, dont 20 µs d'image
+    // (160 cycles). L'origine de la ligne 0 par rapport à VSYNC n'y est pas : elle vient d'Hatari (grade D).
     int dispStartLine;
 };
 
@@ -234,7 +239,7 @@ struct VideoCounter {
     // calculs qui dépendent de la Glue et du faisceau (octets lus par ligne, position, fenêtre
     // verticale) restent au Shifter, qui passe des valeurs : ces signatures dessinent
     // l'interface vers la Glue que le VIDEL et la vidéo du TT réutiliseront.
-    // Le compteur matériel n'a que A1..A21 ([D] video.c:4423 @ f0736b24 « pVideoRaster & VideoMask »).
+    // Le compteur matériel n'a que A1..A21 ([B] STE : ST-4081 feuille 15, PF010 à PF059 ; ST : [D] video.c:4423 @ f0736b24 « pVideoRaster & VideoMask »).
     static constexpr uint32_t kAddrMask = 0x3FFFFFu;
     enum class WriteMode { Immediate, DelayedAbsolute, DelayedRelative };
 
@@ -627,6 +632,8 @@ public:
     std::array<uint16_t, 16> palette{};     // 16 registres couleur $FF8240 ($0RGB, 3 bits/canal)
     Mode mode = Mode::Low;                  // moniteur couleur → basse résolution par défaut
     // Registre de synchro $FF820A : bit1 = 50/60 Hz (1 = 50 Hz), bit0 = sync externe.
+    // [B] Atari, Engineering Hardware Specification of the ST, 7 janvier 1986, p. PDF 29 ;
+    // STE Developer Addendum, 1989, p. PDF 4 (Genlock).
     // NeoST cadence une trame PAL 50 Hz (313 lignes, cf. Machine), donc ce registre
     // doit refléter 50 Hz (bit1=1) — sinon un logiciel qui LIT la fréquence ici
     // (diagnostics : « 50/60 Hz ») la croit 60 Hz et ses mesures timer/VBL faussent.
@@ -709,7 +716,8 @@ private:
     // Largeur RÉELLE du compteur/de la base vidéo : 22 bits (A1..A21, 4 Mo) sur
     // TOUTES les machines émulées — ST, Mega ST, STE, Mega STE plafonnent à 4 Mo et
     // leur MMU n'a pas de lignes d'adresse au-delà ($FF8201/$FF8205 n'ont que 6 bits
-    // utiles). Hatari : Video_GetAddrMask() = DMA_MaskAddressHigh()<<16 | $FFFF =
+    // utiles). [B] pour le STE : ST-4081 feuilles 12 et 15, bits 6 et 7 relus à 0. Le ST n'a pas de netlist
+    // de MMU, et la spécification du 7 janvier 1986 (p. PDF 29) dessine huit bits. Hatari : Video_GetAddrMask() = DMA_MaskAddressHigh()<<16 | $FFFF =
     // $3FFFFF pour ST/STE ≤ 4 Mo ([D] m68000.c:958 @ f0736b24 « same as real HW ») ; les masques
     // $7F/$FF n'existent que pour la RAM « fictive » > 4 Mo ou TT/Falcon (24 bits),
     // non émulés ici. Le compteur se REPLIE donc modulo 4 Mo quand il avance, et

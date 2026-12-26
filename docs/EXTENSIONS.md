@@ -45,7 +45,7 @@ transparent octets ↔ socket) ; interactivement, `UNITERM.PRG` fait la même ch
 **Numérotation asynchrone** (2026-11-11) : résolution DNS et connexion (délai 5 s) tournent
 sur un fil hôte ; `CONNECT` ou `NO CARRIER` arrive à la trame qui suit l'issue, sans geler
 le fil d'émulation ni le GUI. Tout caractère reçu pendant la numérotation l'abandonne
-(`NO CARRIER`, ITU-T V.250), sauf le LF d'une ligne terminée en CRLF : un `ATH` ou un `+++`
+(`NO CARRIER`, [B] Hayes 44-012, p. D-13), sauf le LF d'une ligne terminée en CRLF : un `ATH` ou un `+++`
 annulent donc par leur premier octet. Le fil hôte d'une numérotation abandonnée vit jusqu'à
 l'issue de sa connexion : au-delà de quatre numérotations en vol (2026-12-08), `ATD` répond
 `NO CARRIER` et le journal le dit. **DTR** (PSG port A bit 4, actif bas) est suivi par
@@ -59,13 +59,17 @@ modem utilisable. **Échappement `+++` avec temps de garde** (2026-11-12) : sile
 `+++` d'un transfert binaire (ZMODEM, archive) avalait ses trois octets et passait en mode
 commande au milieu du flux. Les `+` d'un échappement avorté repartent comme données, dans
 l'ordre. Les lignes `AT` enchaînent plusieurs commandes (`AT&FE0&D2`) ; `Sn?`
-répond `000` (sauf `S0`, cf. appel entrant). Les espaces sont admis dans les commandes de base. `ATE` accepte
+rend la valeur gardée, d'usine au départ ; seuls `S0` et `S25` agissent. `V0/V1`, `Q0` à `Q2` et
+`X0` à `X4` règlent les codes de résultat, encadrés de CR LF sous `V1`. `ATZ` ignore le reste de la
+ligne, `ATO` sans appel répond `ERROR`, `ATH1` décroche. `&D1` et `&D2` attendent `S25` ; `&D3`
+réinitialise aussitôt et sans code ([B] Hayes 44-012, p. 1-6, 1-13 à 1-15, 1-18, 1-28 à 1-36). Les espaces sont admis dans les commandes de base. `ATE` accepte
 0 ou 1. Au-delà de 200 caractères (préfixe compris), le modem répond `ERROR` au
 retour chariot et écarte la ligne entière. NeoST fixe la limite à 200 ; les espaces,
 la commande d’écho et le traitement du dépassement sont de grade [B].
 [UIT-T V.250 (07/2003), §§ 5.2.1, 5.5 et 6.2.4](https://www.itu.int/rec/T-REC-V.250-200307-I/en).
-Les autres comportements Hayes ci-dessus sont de grade [E], le défaut `&D2`
-de grade [F]. Contrôle local : `tests/hayes_modem_logic.cpp`
+Les autres comportements Hayes ci-dessus sont de grade [B] : Hayes, *Technical Reference for
+Hayes Modem Users*, réf. 44-012 (1993), p. 1-18 (`&D`), 1-34 (`S0`), 1-53 (`+++`), D-13
+(abandon) ; c'est la référence d'une famille, pas d'un modèle. Le défaut `&D2` reste [F]. Contrôle local : `tests/hayes_modem_logic.cpp`
 (cible `neost-modem-test`, palier `fast`, écouteur TCP sur 127.0.0.1).
 
 **Ports** (2026-12-04, headless) : `--modem-port st` (USART du MFP, défaut), `serial1`
@@ -80,7 +84,7 @@ clé, et le GUI le dit.
 
 **Appel entrant** (2026-12-04, `--modem-listen [127.0.0.1:|0.0.0.0:]PORT`, local par
 défaut) : une connexion TCP au port fait sonner le modem — `RING`, et RI assertée pendant
-100 trames sur 300 (2 s sur 6 à 50 Hz, cadence nord-américaine, [E]) ; `ATA` décroche,
+100 trames sur 300 (2 s sur 6 à 50 Hz, cadence nord-américaine, [E] ; [B] 47 CFR § 68.306 (d)(3), éd. 1998, n'en donne que les bornes) ; `ATA` décroche,
 `ATS0=n` décroche seul à la n-ième sonnerie, `ATS0?` relit le registre. Un appel
 non décroché au bout de dix sonneries est rejeté. Un appel en cours laisse le suivant en
 file d'attente TCP. Numéroter pendant qu'un appel sonne prend la ligne : l'appelant est
@@ -554,8 +558,7 @@ dans la livraison horodatée vers **toutes** les sorties hôtes (port virtuel co
 - **Format** : Quarter Frames `F1 0nnn dddd` (quatre par image, huit pièces sur deux
   images, le temps codé est celui de la pièce 0) et Full Frame `F0 7F 7F 01 01 hh mm ss
   ff F7` à chaque repositionnement. Cadences 24, 25, 29,97 *drop-frame*, 30.
-  [B] MMA, *MIDI Time Code* (1987), lu à travers deux transcriptions concordantes —
-  l'original n'est pas dans `extern/datasheets`.
+  [B] MMA, *MIDI 1.0 Detailed Specification* 96.1, chapitre *MIDI Time Code* (Doc 4.2), p. PDF 116-120.
 - **Temps** : le temps **émulé** écoulé depuis le départ, exact quel que soit le tempo ;
   le départ est la première horloge `$F8` qui suit Start/Continue. Un Song Position
   Pointer se convertit par l'historique des doubles-croches jouées (exact pour un retour

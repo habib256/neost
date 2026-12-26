@@ -37,7 +37,7 @@ def cart():
 
     def command(cdb):
         ncr(0, 0x81); ncr(1, 5)       # sélection sans arbitrage, initiateur 7 + cible 0
-        check_byte(NCR + 8, 0x42)     # BSY|SEL
+        check_byte(NCR + 8, 0x43)     # BSY|SEL|DBP : parité impaire de $81
         ncr(1, 1)
         ncr(3, 2)
         for byte in cdb:
@@ -85,11 +85,11 @@ def cart():
 
     def finish():
         ncr(3, 3)
-        check_byte(NCR + 8, 0x6C)     # phase STATUS, REQ
+        check_byte(NCR + 8, 0x6D)     # phase STATUS, REQ, DBP (octet 0 : parité impaire à 1)
         check_byte(NCR, 0)
         ncr(1, 0x10); ncr(1, 0)
         ncr(3, 7)
-        check_byte(NCR + 8, 0x7C)     # MESSAGE IN, REQ
+        check_byte(NCR + 8, 0x7D)     # MESSAGE IN, REQ, DBP
         check_byte(NCR, 0)
         ncr(1, 0x10); ncr(1, 0)
         check_byte(NCR + 8, 0)

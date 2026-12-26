@@ -2,6 +2,8 @@
 //  StKeyboardLayout.cpp — cf. StKeyboardLayout.hpp.
 //
 //  Scancodes :
+//  [B] Atari, Intelligent Keyboard (ikbd) Protocol, 26 février 1985, annexe A p. 19-21 (sha256 7259088e) : codes
+//      $01 à $72, $60 compris (touche ISO).
 //  [C] EmuTOS bios/ikbd.c @ 65582fa6, l. 50-92 : KEY_F1 $3B … KEY_F10 $44,
 //      KEY_UNDO $61, KEY_HELP $62, KEY_INSERT $52, KEY_HOME $47, KEY_DELETE $53,
 //      flèches haut $48, gauche $4B, droite $4D, bas $50, KEY_ENTER $72,
@@ -15,15 +17,14 @@
 //  [C] Ordre de balayage de la ROM du HD6301 (src/io/Ikbd.cpp, kResetScanOrder) :
 //      les 95 scancodes de la matrice, $60 compris ; la table en porte exactement
 //      le même ensemble.
-//  Non consulté : le document primaire d'Atari, « Intelligent Keyboard (ikbd)
-//  Protocol » (1985), absent d'extern/datasheets. Il monterait ces valeurs en [B].
 //
 //  Géométrie : celle du clavier virtuel du cœur libretro (src/libretro/Osk.cpp),
 //  en quarts de touche.
-//  [E] Largeurs dessinées de mémoire d'après les photos du clavier du 520/1040 ST ;
-//      Return y tient sur une rangée alors que la vraie touche en couvre deux.
-//      Tranché par : une photo cotée du clavier (TODO.md, « Clavier virtuel :
-//      géométrie cotée et légendes »).
+//  [B] Ordre et position des touches : dessin du clavier américain, Mega STE Owner's Manual rév. B (1991), PDF
+//      p. 16 (p. 2-8), sha256 85eceba6. Le clavier du 520/1040 ST n'y figure pas.
+//  [F] Largeurs approchées. Mesurées sur ce dessin, en touches : espace 8,5 (ici 10), Shift droit 1,6 (3,25),
+//      Alternate 1,8 (1,5), F1-F10 1,55 (1,25) ; Return y couvre deux rangées, une ici. Tranché par : une photo cotée
+//      du clavier du 520/1040 ST (TODO.md, « Clavier virtuel : géométrie cotée et légendes »).
 //  La touche $60 (à gauche de Z) n'existe que sur les claviers non américains
 //  ([C] absente de keytbl_us_norm, présente des tables UK, DE, FR, ES — relevé de
 //  src/libretro/Osk.cpp). Elle est toujours proposée : le TOS chargé décide de ce

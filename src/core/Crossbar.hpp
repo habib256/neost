@@ -47,7 +47,7 @@ public:
     // Destinations (bits de devconnect : DMAREC 1, DSPRECV 2, EXTOUT 4, DAC 8).
     enum Dest : uint8_t { DmaRecord = 0, DspRecv = 1, ExtOut = 2, Dac = 3 };
     // Horloges d'une source (champ de $FF8930, [B] Toolkit Sound.7 : 0 = 25,175 MHz,
-    // 1 = externe, 2 = 32 MHz). 3 n'est pas documenté : aucune horloge.
+    // 1 = externe, 2 = 32 MHz). 3 = « Reserved » ([B] SDMA.TXT l. 588) : aucune horloge.
     enum class Clock : uint8_t { Mhz25 = 0, External = 1, Mhz32 = 2, None = 3 };
     // Sortie analogique rendue vers l'hôte. [B] Service Guide § 2.2.2.2 : les deux voies
     // sont mélangées vers le haut-parleur interne et celui du moniteur ; [B] Toolkit
@@ -267,7 +267,11 @@ private:
     // ---- État sérialisé ----
     uint8_t irq00_ = 0, ctrl01_ = 0;
     uint8_t trk20_ = 0, mode21_ = 0;
-    uint16_t mwMask_ = 0; int64_t mwUntil_ = 0;          // $8924 inversé jusqu'à mwUntil_
+    // $8924 inversé à la première lecture qui suit une écriture de $8922 : mwUntil_ = kMwArmed (une date dans
+    // les états d'avant le 2026-12-26, lue comme « pas armé »).
+    static constexpr int64_t kMwArmed = INT64_MAX;
+    uint16_t mwMask_ = 0; int64_t mwUntil_ = 0;
+    bool mwInvert_() const { return mwUntil_ == kMwArmed; }
     uint16_t src_ = 0, dst_ = 0;
     uint8_t div34_ = 0, div35_ = 0, rec36_ = 0, adder37_ = 0, adc38_ = 0, gain39_ = 0;
     uint16_t atten3a_ = 0, status3c_ = 0, reg3e_ = 0;

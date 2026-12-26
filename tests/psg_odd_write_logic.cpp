@@ -14,6 +14,8 @@ struct PsgBusRig {
     PsgBusRig() {
         bus.psg = &psg;
         psg.reset();
+        psg.write8(0xff8800, 7); psg.write8(0xff8802, 0xc0);   // ports A et B en sortie
+        psg.write8(0xff8800, 0);
         psg.setPortASink([&](uint8_t value) { portA.push_back(value); });
         psg.setPortBSink([&](uint8_t value) { portB.push_back(value); });
         psg.setPrinterSink([&](uint8_t value) { printed.push_back(value); });

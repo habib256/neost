@@ -8,7 +8,8 @@
 //  du YM2149 (actif bas). La fin de commande est signalée par l'INTRQ du FDC,
 //  câblé sur GPIP5 du MFP (actif bas), qu'EmuTOS poll via timeout_gpip.
 //  [B] WD177X-00 p. 1-3 (broche 28) : INTRQ est actif HAUT en sortie de puce.
-//  [D] Hatari fdc.c:2240-2242 @ f0736b24 : le signal est inversé avant GPIP5.
+//  [B] Schéma 1040ST C070787 rév. C, p. PDF 1 : INTRQ et l'inverse de l'IRQ ACSI entrent dans un NOR
+//  74LS02 (U32), sortie sur I5 du MFP : la ligne est basse dès que l'une des deux est active.
 //
 //  Modèle ROTATIONNEL dérivé d'Hatari (fdc.c, chemin « _ST ») : machine à états
 //  par commande, datée au cycle FDC (≈ cycle CPU à ~8 MHz). On modélise la
@@ -92,7 +93,8 @@ public:
     // Lecteur BRANCHÉ ou non (port de Hatari FDC_Drive_Set_Enable, option
     // `--drive-b off`). Un lecteur débranché se comporte comme « aucun lecteur
     // sélectionné » : pas d'index, TR00/INDEX/WPRT éteints, Restore qui n'atteint
-    // jamais la piste 0 ([D] fdc.c:1597, 2670-2679, 4856-4857 @ f0736b24). C'est ce que
+    // jamais la piste 0 ([D] fdc.c:1597, 2670-2679, 4856-4857 @ f0736b24 ; [B] ces trois entrées, actives
+    // basses, sont tirées au +5 V par 1 kΩ : schéma 1040ST C070787, p. PDF 1). C'est ce que
     // sonde le TOS au boot pour compter ses lecteurs : B débranché → _nflops ($4A6) = 1,
     // et GEMDOS demande « Insert disk B: » dans A.
     // [F] Sonde TOS non relue dans une ROM ici : tranché par son désassemblage.
@@ -571,7 +573,7 @@ private:
     void     indexIncrease(int64_t ipTime);     // valide une impulsion (compteur + son + force-int)
     int      indexCurrentPosBytes() const;      // position tête depuis l'index, en octets (−1 si pas de média)
     int      indexCurrentPosCycles() const;     // position tête depuis l'index, en cycles FDC (STX)
-    bool     indexState() const;                // signal d'index actif ([D] fdc.c:422-423 @ f0736b24 : ≈ 3,71 ms/tour)
+    bool     indexState() const;                // signal d'index actif (cf. INDEX_PULSE_LEN)
     int64_t  nextIndexCycles() const;           // cycles BUS avant la prochaine impulsion (−1 si pas de média)
 
     // --- Machine à états des commandes (cf. Hatari FDC_Update*Cmd) -------------
@@ -706,8 +708,9 @@ private:
     // Horloge FDC = horloge CPU « live » (sous-instruction si dispo), absolue et
     // continue. La conversion cycles-FDC ↔ cycles-CPU est l'identité sur ST (le
     // WD1772 tourne à ~8,021 MHz, comme le CPU).
-    // [D] fdc.c:385, 394 @ f0736b24 : 8,021247 MHz sur ST. [B] WD177X-00 p. 1-2 (broche 18)
-    // veut 8 MHz à 0,1 % près : le ST est à +0,27 %, et les délais de la fiche valent à 8 MHz.
+    // [B] Schéma 1040ST C070787, p. PDF 3 : 32,084988 MHz ÷ 4 = 8,021247 MHz en PAL. [B] WD177X-00 p. 1-2 (broche 18)
+    // veut 8 MHz à 0,1 % près (1 % dans la fiche préliminaire, cf. Fdc.cpp) : le ST est à +0,27 %,
+    // et les délais de la fiche valent à 8 MHz.
     int64_t  nowCyc() const { return sched_ ? sched_->liveNow() : 0; }
 
     std::function<void(FdcSound)> soundSink_;    // bruits mécaniques (cosmétique)
@@ -755,13 +758,13 @@ private:
     uint8_t  side_ = 0;      // face sélectionnée (0/1)
     int      driveSel_ = -1; // lecteur sélectionné (0/1) ou −1
     uint8_t  irqSignal_ = 0; // sources d'IRQ actives (cf. IRQ_SOURCE_*)
-    uint16_t densityMode_ = 0; // $FF860E : bits 0-1 = mode FDC (0x00 DD, 0x03 HD) — porte Mega STE ([D] fdc.c:131-134 @ f0736b24)
+    uint16_t densityMode_ = 0; // $FF860E : bits 0-1 = mode FDC (0x00 DD, 0x03 HD) — porte Mega STE ([D] fdc.c:131-134 @ f0736b24) ; TT, [B] : cf. canHandleDensity
 
     // État de la machine à états.
     int      command_ = 0;            // commande en cours (CMD_*) ; 0 = inactif
     int      commandState_ = 0;       // sous-état (RUN_*)
     uint8_t  commandType_ = 1;        // 1/2/3/4
-    // ⚠ [B] WD177X-00 p. 1-5 : hors Force Interrupt, aucune commande n'est chargée tant que BUSY
+    // ⚠ [B] WD177X-00 p. 1-5, 1772-02 p. 1-31 : hors Force Interrupt, aucune commande n'est chargée tant que BUSY
     // est levé. [D] fdc.c:161-168, 4567 @ f0736b24 : remplaçable pendant prepare+spinup. Écart non corrigé, cf. write8.
     bool     replaceCommandPossible_ = false; // remplaçable pendant prepare+spinup
     // Date du dernier $Dx, pour le seul compteur NEOST_F (fdc.force_int_nullified) : non

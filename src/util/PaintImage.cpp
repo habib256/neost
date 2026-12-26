@@ -172,7 +172,7 @@ Palette colorsOf(const Indexed& image) {
     Palette colors{};
     if (image.planes == 1) {
         // Même polarité que bitmapPalette et Shifter::renderLine en mono.
-        const bool whiteZero = (image.palette[0] & 0x777) != 0;
+        const bool whiteZero = (image.palette[0] & 1) != 0;
         colors[whiteZero ? 0 : 1] = {255.f, 255.f, 255.f};
     } else {
         for (int i = 0; i < (1 << image.planes); ++i) colors[i] = wordColor(image.palette[i]);

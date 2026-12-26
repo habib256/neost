@@ -43,12 +43,13 @@ int testTtSccClock() {
         // BRG sur /RTxC, constante 2 : 307 200 / (2 × 4) / 16 = 2400 bauds.
         r.wr(1, 12, 2); r.wr(1, 13, 0); r.wr(1, 11, 0x50); r.wr(1, 14, 0x01);
         check(r.s.asyncBaud(1) == 2400, "BRG fed by TCCLK = 2400 baud");
-        // Période du BRG : (TC + 2) coups de TCCLK, soit 4 × 8 coups de BCLK.
-        const int64_t first = (hz * 4 * 8 + 2457599) / 2457600;
+        // Période du BRG : (TC + 2) coups de TCCLK de 8 coups de BCLK, plus deux coups au départ
+        // ([B] UM0109 p.172).
+        const int64_t first = (hz * 6 * 8 + 2457599) / 2457600;
         r.sched.runTo(first - 1);
         check(r.brgEvents == 0, "TCCLK BRG zero count not early");
         r.sched.runTo(first);
-        check(r.brgEvents == 1, "TCCLK BRG zero count after (TC+2) Timer C periods");
+        check(r.brgEvents == 1, "TCCLK BRG zero count after start delay + (TC+2) Timer C periods");
         // Un état sauvé avec ce diviseur se relit.
         std::vector<uint8_t> state;
         auto save = StateArchive::saver(state); r.s.serialize(save);

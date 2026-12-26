@@ -213,7 +213,7 @@ int testFdcTiming() {
         psg.setPortASink([&](uint8_t) { fdc.refreshDriveSide(); });
         psg.reset(); fdc.reset(true); mfp.reset();
         c.equal("Falcon : montage .st", fdc.loadImage(path.string()), true);
-        psg.write8(0xFF8800, 14); psg.write8(0xFF8802, 5);              // lecteur A, face 0
+        psg.write8(0xFF8800, 7); psg.write8(0xFF8802, 0xC0); psg.write8(0xFF8800, 14); psg.write8(0xFF8802, 5);              // lecteur A, face 0
         auto mode = [&](uint16_t v) { fdc.write8(0xFF8606, uint8_t(v >> 8)); fdc.write8(0xFF8607, uint8_t(v)); };
         auto data = [&](uint8_t v) { fdc.write8(0xFF8604, 0); fdc.write8(0xFF8605, v); };
         mode(0x90); data(13);

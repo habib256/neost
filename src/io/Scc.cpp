@@ -163,11 +163,11 @@ void Scc::reset() {
 // il n'empêche PAS le BRG de tourner. Seul le débit BRG
 // est porté ici ; les transferts utilisent des événements caractère séparés.
 // -----------------------------------------------------------------------------
-int64_t Scc::nextBrgPeriod(int c) {
+int64_t Scc::nextBrgPeriod(int c, int startDelay) {
     auto& ch = chn_[c];
     // [B] UM0109 p.72-73, p.168 : le compteur repasse à zéro toutes les TC+2 horloges.
     const int tc = (int(ch.WR[13]) << 8) | ch.WR[12];
-    const int64_t total = neost::pacing::cpuHzInt() * (tc + 2) * int64_t(ch.brgSourceDiv) + ch.brgFraction;
+    const int64_t total = neost::pacing::cpuHzInt() * (tc + 2 + startDelay) * int64_t(ch.brgSourceDiv) + ch.brgFraction;
     const uint32_t fraction = uint32_t(total % ch.brgSource);
     const int64_t period = total / ch.brgSource + (fraction != 0) - (ch.brgFraction != 0);
     ch.brgFraction = fraction;
@@ -182,8 +182,8 @@ void Scc::updateBrg(int c) {
         return;
     }
     // [B] UM0109 WR14 D1 p.172 : source du BRG = PCLK si 1, sinon /RTxC.
-    // [D] Hatari scc.c:40-41,108 @ f0736b24 — sur Mega STE, PCLK = CLK8 et /RTxC = 3,672 MHz.
-    //     Tranché par : le schéma du Mega STE.
+    // [B] Schéma Mega STE rév. 2 (avril 1990, sha256 db281030…) f. 10 : PCLK (br. 23) = CLK8,
+    //     /RTxCA et /RTxCB = PCLK4, oscillateur UA12 « 3.672MHZ ».
     // Falcon030 : PCLK = CLK8 du SDMA, 8,000 MHz (cf. Scc.hpp, setPclkHz). RTxC :
     // [B] SG C303062-001 schéma rév. L (8/06/93, SHA-256 05c2d222…) f. 10 (p. PDF 164) : oscillateur U12
     //     « 3.672MHZ » → PCLK4 → R39 33 Ω → RTxCA (br. 13) et RTxCB (br. 32), réunies.
@@ -201,13 +201,19 @@ void Scc::updateBrg(int c) {
     // [B] UM0109 p.72, WR12 p.167 : une nouvelle constante n'entre au compteur qu'au
     // prochain rechargement.
     // [B] UM0109 WR14 D0 p.172 : l'activation « is not reflected by the output of the BRG for
-    // two counts of the counter ». [F] Deux lectures : départ du compteur retardé de deux coups,
-    // ou sortie seule masquée deux coups. Ici le premier ZC tombe après TC+2, sans délai.
-    // Tranché par : la date du premier ZC après WR14 D0 sur un vrai 85C30.
+    // two counts of the counter ».
+    // [B] UM0109 p.73 (p. PDF 80), texte et figure « Baud Rate Generator Start Up » : c'est le
+    // compteur qui part en retard, WR14 D0 étant synchronisé sur l'horloge source ; premier
+    // décompte au 2e front descendant après une coupure, au 3e après un reset matériel.
+    // Premier ZC à TC+2, plus les deux coups de la p.172. Un changement d'horloge BRG en marche
+    // n'est pas un départ. [F] La figure n'est pas cotée et donne un coup de plus après un reset
+    // matériel, non compté ici ; un Timer C du TT rallumé est aussi traité en départ. Tranché
+    // par : la date du premier ZC après WR14 D0 sur un vrai 85C30.
     if (ch.brgSource == source && ch.brgSourceDiv == uint32_t(clk.div) && brgPeriod_[c]) return;
+    const int startDelay = ch.brgSource ? 0 : 2;
     ch.brgSource = source; ch.brgSourceDiv = uint32_t(clk.div); ch.brgFraction = 0;
     ch.brgPulseStart = ch.brgPulseEnd = -1;
-    brgPeriod_[c] = nextBrgPeriod(c);
+    brgPeriod_[c] = nextBrgPeriod(c, startDelay);
     if (sched_) sched_->schedule(brgSource(c), sched_->liveNow() + brgPeriod_[c]);
 }
 
@@ -238,25 +244,63 @@ void Scc::onBrgEvent(int c) {
 // -----------------------------------------------------------------------------
 //  RR0 / RR2 / RR3
 // -----------------------------------------------------------------------------
-// Lignes de modem en ENTRÉE. Sans rien de branché : au repos = assertées.
-// [D] Hatari scc.c:811,837 @ f0736b24 — cts = dcd = 1 sans TTY.
-// [F] Inconnu : repos réel de ces entrées, port débranché, sur Mega STE. Tranché par :
-//     le schéma des récepteurs RS-232/RS-422, ou RR0 lu sur la machine sans câble.
+// Lignes de modem en ENTRÉE. Un appareil branché tient CTS et pilote DCD (setDcdInput).
+// Sans rien de branché, le repos de la carte :
+// [B] Récepteurs 1489 : entrée ouverte = sortie haute (TI SN75189, SLLS095D, 1998, p. 4,
+//     sha256 994cc9c3…). Schémas : Mega STE f. 10 et TT f. 9, DCD des deux voies tiré au +12 V
+//     par 12 kΩ → /DCD bas, assertée ; CTS sans rappel → /CTS haut, NON assertée. Falcon rév. L
+//     f. 10 (p. PDF 164) : voie B, ni DCD ni CTS n'ont de rappel → toutes deux au repos.
+// [F] Falcon, voie A : CTS et DCD sortent du récepteur RS-422 U16 (même feuille), dont la sortie à
+//     entrées ouvertes n'est pas donnée. CTS y est prise au repos, DCD présente comme avant.
+//     Tranché par : RR0 de la voie A lu sur un Falcon sans câble LAN.
+// [D] Hatari scc.c:811,837 @ f0736b24 — cts = dcd = 1 sans TTY : écart voulu.
 // [F] Prise de bouclage Field Service branchée (setLoopback) : CTS
 // suit la sortie /RTS réelle et DCD suit DTR (WR5 bit7) du MÊME canal — c'est ce que le
 // test « I SCC » du diagnostic MegaSTE bascule pour détecter la prise. Cf. Scc.hpp.
-uint16_t Scc::getCTS(int c) const { return extLoopback_ ? (chn_[c].rtsAsserted ? 1 : 0) : 1; }
-uint16_t Scc::getDCD(int c) const { return extLoopback_ ? ((chn_[c].WR[5] & 0x80) ? 1 : 0) : (dcdIn_[c] ? 1 : 0); }
+uint16_t Scc::getCTS(int c) const {
+    return extLoopback_ ? (chn_[c].rtsAsserted ? 1 : 0) : (cablePlugged(c) ? 1 : 0);
+}
+uint16_t Scc::getDCD(int c) const {
+    if (extLoopback_) return (chn_[c].WR[5] & 0x80) ? 1 : 0;
+    return dcdIn_[c] && (cablePlugged(c) || dcdPullUp_[c]) ? 1 : 0;
+}
+
+void Scc::refreshModemInputs(int c) {
+    if (extLoopback_) return;                    // la prise de bouclage tient les lignes
+    updateRR0(c);
+    updateSerial(c);
+    updateIRQ();
+}
+// Sans cet alignement, le prochain recalcul verrait un front sur CTS et lèverait une fausse
+// External/Status. Une image fermée par les latches (WR15) reste telle quelle.
+void Scc::alignModemInputs() {
+    for (int c = 0; c < 2; ++c) {
+        auto& ch = chn_[c];
+        if (!getCTS(c) && !(ch.rr0Latched && (ch.WR[15] & WR15_CTS_IE))) ch.RR[0] &= ~RR0_CTS;
+        if (!getDCD(c) && !(ch.rr0Latched && (ch.WR[15] & WR15_DCD_IE))) ch.RR[0] &= ~RR0_DCD;
+    }
+}
+void Scc::setSerialSink(std::function<void(int ch, uint8_t b)> fn, unsigned channels) {
+    sink_ = std::move(fn);
+    for (int c = 0; c < 2; ++c) {
+        const bool plugged = sink_ && ((channels >> c) & 1);
+        if (plugged_[c] == plugged) continue;
+        plugged_[c] = plugged;
+        refreshModemInputs(c);
+    }
+}
+void Scc::setSdlcSink(std::function<void(const std::vector<uint8_t>&)> sink) {
+    const bool changed = bool(sink) != bool(sdlcSink_);
+    sdlcSink_ = std::move(sink);
+    if (changed) refreshModemInputs(0);
+}
 
 // [B] UM0109 RR0 D3 p.176-177 : D3 suit /DCD, verrouillée si WR15 D3 en fait une source
 // External/Status. Même recalcul que setLoopback, pour un seul canal.
 void Scc::setDcdInput(int c, bool asserted) {
     if (c < 0 || c > 1 || dcdIn_[c] == asserted) return;
     dcdIn_[c] = asserted;
-    if (extLoopback_) return;                    // la prise de bouclage tient la ligne
-    updateRR0(c);
-    updateSerial(c);
-    updateIRQ();
+    refreshModemInputs(c);
 }
 
 // Débit du récepteur, pour l'affichage (« CONNECT 9600 » du modem) : même choix d'horloge
@@ -515,9 +559,10 @@ void Scc::copyTdrTsr(int c, uint8_t tdr) {
     ch.tsrBits = ch.txBits;
     // [B] UM0109 p.94/p.153 : en mode « cinq ou moins », les bits hauts du
     // caractère encodent la longueur, puis seuls les bits bas sont émis.
-    // [F] Le format est pris au chargement TSR, pas à sa sortie : le manuel ne le dit pas
-    // (p.115 décrit le format, p.154 ne date au chargement que le CRC ; l'ancienne citation
-    // p.114 parle du SDLC). Tranché par : WR5 D6-D5 changé en cours de caractère sur un 85C30.
+    // [B] UM0109 p.115 (p. PDF 122) : la longueur « must be selected before the character is
+    // loaded into the Transmit Shift register », donc prise ici. La phrase est dans la section
+    // SDLC ; [F] même règle supposée en asynchrone. Tranché par : WR5 D6-D5 changé en cours
+    // de caractère asynchrone sur un 85C30.
     if (ch.txBits == 5) {
         if (!(tdr & 0x80)) ch.tsrBits = 5;
         else if (!(tdr & 0x40)) ch.tsrBits = 4;
@@ -906,19 +951,17 @@ int64_t Scc::serialPeriod(int c, bool tx, bool advance) {
         : 2 * (bits + 1 + ch.parityBits) + ((!tx && selectedStops) ? 2 : stops2[selectedStops]);
     if (source == 3 || (source == 2 && !(ch.WR[14] & 1))) return 0;
     // [B] UM0109 WR11 p.165-167, WR14 D1 p.172 : sélecteurs d'horloge.
-    // [D] Hatari scc.c:40-43,108-109 @ f0736b24 — /RTxC = 3,672 MHz, /TRxCB = BCLK 2,4576 MHz.
+    // [B] Mega STE, schéma rév. 2 (sha256 db281030…) f. 10 et 3 : /RTxC = 3,672 MHz, /TRxCB =
+    //     BCLK 2,4576 MHz ; f. 9 et 10 : /TRxCA = LCLK, horloge du LAN (cf. Scc.hpp, trxcClock).
     // Falcon030 : [B] SG C303062-001 schéma rév. L (8/06/93, SHA-256 05c2d222…) f. 10 (p. PDF 164) : TRxCB (br. 30)
     //     ← BCLKA inversé par U25 (br. 11 → 10) ; f. 3 (p. 157) : BCLKA = XTAL2 du MFP, quartz
     //     Y1 2,4576 MHz. TRxCA (br. 15) : rappel R40 4,7 k au +5 V, ligne vers le récepteur
-    //     RS-422 U16 DS34F86 du connecteur LAN J3 « SCC CON. » (broche d'arrivée non lue à
-    //     400 ppp) : horloge externe du LAN, pas BCLK.
-    // [F] /TRxCA suit ici le repli de Hatari au lieu du rappel haut sans appareil LAN :
-    //     [D] Hatari scc.c:60 et 1004-1006 @ f0736b24 pour le Falcon (« TRxCA : connected to
-    //     SYNCA on the SCC », puis BCLK « TODO : use SYNCA ») — autre lecture du câblage, qui ne
-    //     voit pas le récepteur RS-422 ; scc.c:42 et 1001-1003 pour le Mega STE (LCLK, même
-    //     repli BCLK), non tranché faute de schéma relu. Tranché par : TRxCA choisi comme
-    //     horloge sur un Falcon sans LAN.
-    // TT : /RTxCB = TCCLK (Timer C du MFP-TT), /TRxCB = BCLK, /TRxCA sans horloge : cf.
+    //     RS-422 U16 DS34F86 (br. 14 → 13), depuis la br. 2 « SYNC1 » du connecteur LAN J3
+    //     « SCC CON. » : horloge externe du LAN, pas BCLK.
+    // /TRxCA n'a donc pas d'horloge sans appareil LAN, sur aucune machine : rien ne part ni
+    //     n'arrive sur la voie A cadencée par elle. Écart voulu avec [D] Hatari scc.c:42, 60 et
+    //     1001-1006 @ f0736b24, qui la replie sur BCLK (« TODO : use SYNCA »).
+    // TT : /RTxCB = TCCLK (Timer C du MFP-TT), /TRxCB = BCLK : cf.
     //     Scc.hpp, rtxcClock et trxcClock. [F] TCCLK est pris comme une horloge de fréquence
     //     moyenne, sans la phase des passages à zéro du Timer C ; tranché par : un caractère
     //     émis sur /RTxCB juste après une écriture de TCDR, sur un vrai TT.
@@ -1447,7 +1490,9 @@ void Scc::writeControl(int c, uint8_t value) {
 
 // -----------------------------------------------------------------------------
 //  Décodage MMIO $FF8C80-$FF8C87 (port de SCC_handleRead/Write + IoMem)
-//  [D] Hatari scc.c:1630-1647,1939-1951,2458-2482 @ f0736b24 — bit2 = canal, bit1 = donnée.
+//  [B] Schéma Mega STE rév. 2 (sha256 db281030…) f. 10 : A/B = A2 inversée, D/C = A1, octets
+//  impairs ; adresses du TT en tête de Scc.hpp. [D] Hatari scc.c:1630-1647,1939-1951,2458-2482
+//  @ f0736b24, même décodage.
 // -----------------------------------------------------------------------------
 uint8_t Scc::handleRead(uint32_t addr) {
     int channel = (addr >> 2) & 1;               // bit2 : 0 = A, 1 = B

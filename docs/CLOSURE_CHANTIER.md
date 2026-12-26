@@ -664,7 +664,7 @@ mais le modèle du Shifter ne recevait aucun mot sur ces lignes. [D-RTL] Dans
 `gstshifter.v:207-221, 263-265 @ 4a6db7cc`, `LOAD` alimente les registres et `BLANK_N`
 masque séparément les sorties RGB. Le modèle reçoit désormais les mots même sous `BLANK`.
 Les lignes sans DE et le VBlank gardent leur traitement. Le niveau RGB exact pendant le
-masquage reste une question distincte (voir le TODO, « Couleur pendant BLANK »).
+masquage reste une question distincte (noir depuis le 2026-12-26, [B] schémas ; cf. `docs/HATARI_DIVERGENCES.md`).
 
 Sur les trois trames TOS 1.62 FR ci-dessus, l'écart avec la recopie passe de 3 393, 58 850
 et 33 756 pixels à 0, 0 et 84. Les empreintes CPU relevées toutes les 100 trames jusqu'à

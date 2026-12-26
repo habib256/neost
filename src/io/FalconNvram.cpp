@@ -50,7 +50,9 @@ bool FalconNvram::loadBatteryImage(std::string_view hex) {
 // nul (octet 24, en secondes, attendu en $E00986-$E00A4E ; la table de reset et Hatari y
 // mettent $20 = 32 s, que NeoST épargne aux bancs).
 // [F] Le contenu d'une NVRAM sortie d'usine (programmée en usine ou vierge) n'est pas
-// relevé ; une lecture des octets $0E-$3F d'un Falcon neuf le trancherait.
+// relevé ; une lecture des octets $0E-$3F d'un Falcon neuf le trancherait. [C] Le diagnostic
+// d'Atari (techpubs WP/SPARROW/DIAGS/NVRAM.S) y range des résultats d'essai et un numéro de
+// série : elle pouvait donc ne pas être vierge.
 std::array<uint8_t, 64> FalconNvram::factoryImage() {
     std::array<uint8_t, 64> b{};
     b[22] = 0x11;  // format de date et d'heure

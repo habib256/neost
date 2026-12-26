@@ -123,10 +123,11 @@ def modem_program(port):
     a.w(0x0838, 0, SCC_B_CONTROL)         # BTST #0 : All Sent
     a.branch(0x6700, "all_sent")
     scc(5, 0x68)                          # DTR retombe : &D2 raccroche
-    recv_until(ord("\n"))                # NO CARRIER
+    # [B] Hayes 44-012, p. PDF 39 (1-28), V1 : chaque code de résultat est entre deux CR LF.
+    recv_until(ord("\n")); recv_until(ord("\n"))    # NO CARRIER
     store_rr0(2)
     scc(5, 0xE8)                          # DTR revient
-    recv_until(ord("\n"))                # RING
+    recv_until(ord("\n")); recv_until(ord("\n"))    # RING
     store_gpip(3)                         # RI assertée : GPIP3 bas
     send("ata")
     recv_until(ord("!"))                  # écho, CONNECT, puis BYE! de l'appelant

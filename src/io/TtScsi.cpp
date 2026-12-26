@@ -45,7 +45,12 @@ void TtScsi::runDma(Bus& bus) {
 
     // [B] Atari TT030 Computer Field Service Manual, C302483-001 rev. B, §2.2.7.1 : assemble des longs, avec voie byte.
     // [C] Linux v6.1, atari_scsi_fetch_restbytes : octets partiels repris par le pilote.
-    // [F] Transfert bloc synchrone. Les arbitrages du double tampon ne sont pas datés.
+    // [B] Atari, « Design Specification for the TT DMAC », texte non daté (techpubs,
+    //     PGSTREAM/TEXT/TTDMA.TXT, sha256 ca6389ff…) : en entrée, le DMAC demande le bus dès
+    //     qu'un mot long est assemblé et en transfère un, ou deux si le suivant est prêt ; en
+    //     sortie, il en lit deux d'emblée, puis recharge dès qu'une place se libère. Un à trois
+    //     octets de fin restent dans le registre de résidu.
+    // [F] Transfert bloc synchrone : cette suite de demandes n'est pas datée ici.
     // [B] Atari Microsystems, reprises TT030, dessin CA400961 rév. K, f. 1 « REWORK PROCEDURE »
     //     (TT030_Board_Rework_Schematic_undated.pdf p. 3, SHA-256 01cec25e…) : ECO 1322 (fab
     //     B.1), l'octroi du MCU (U206-43) passe par U110 (74F04) et la bascule U712 (74LS74,

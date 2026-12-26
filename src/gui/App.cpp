@@ -467,7 +467,7 @@ void App::modemApply(bool on) {
         if (t == MachineType::Tt) ring = [&machine](bool r) { machine.setTtRingIndicator(r); };
         hayesModem = std::make_unique<HayesModem>(makeSccModemPort(machine.scc, 1, std::move(ring)));
         HayesModem* m = hayesModem.get();
-        machine.scc.setSerialSink([m](int ch, uint8_t b) { if (ch == 1) m->onTx(b); });
+        machine.scc.setSerialSink([m](int ch, uint8_t b) { if (ch == 1) m->onTx(b); }, 2);   // voie B
     } else if (port == "serial1") {
         // [B] même manuel, § III.4 : Serial 1 = USART du MFP-2, trois fils (ni DTR ni DCD).
         hayesModem = std::make_unique<HayesModem>(makeMfpModemPort(machine.mfpTt, false));

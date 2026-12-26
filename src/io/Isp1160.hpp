@@ -42,7 +42,10 @@ public:
     static constexpr uint32_t DATA_READ      = 0xFA8000;   // mot 16 bits
     static constexpr uint32_t MSB_DATA_WRITE = 0xFB8000;   // + (b<<1), 512 octets
     static constexpr uint32_t MSB_CMD_WRITE  = 0xFBC000;   // mot, sans décalage
-    static constexpr uint16_t CHIP_ID        = 0x6120;     // ISP1160 (masque $FF00 = $6100)
+    // [B] ISP1160 Rev. 07, § 10.5.1 et table 46, p. 60-61 : l'octet haut $61 désigne le produit,
+    // l'octet bas la révision de la puce, $23 dans cette fiche. [F] La révision montée sur le
+    // NetUSBee n'est pas relevée. Tranché par : HcChipID relu sur une carte.
+    static constexpr uint16_t CHIP_ID        = 0x6123;     // le pilote ne compare que $61xx
 
     // Index de registre (isp116x.h) — exposés pour les auto-tests.
     enum Reg : uint8_t {
@@ -121,6 +124,8 @@ private:
     uint16_t dataPortRead();
     void     dataPortWrite(uint16_t w);
     void     softReset();
+    void     hostReset();
+    bool     operational() const;
     void     updateIrq();
     void     finishFifo(bool writing);
     void     portPower(unsigned port, bool on);

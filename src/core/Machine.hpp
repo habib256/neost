@@ -194,21 +194,22 @@ public:
         shifter.reset();           // Video_Reset : scroll/linewidth/offset différé STE, glue
         fdc.reset(/*cold=*/false); // FDC_Reset : commande/DMA en vol annulés
         blitter.reset();           // Blitter_Reset : blit en vol annulé, BUSY retombe
-        ikbd.resetHw();            // IKBD_Reset (chaud) : SCI + modes aux défauts, $F1 différé
+        // IKBD_Reset (chaud) : SCI + modes aux défauts, $F1 différé ; Mega ST, Mega STE et TT : pas de ligne RESET.
+        if (machineHasKeyboardReset(machineType_)) ikbd.resetHw();
+        else                                       ikbd.republishAcia();
         bus.megaSteReset(); cpu.setMegaSteSpeed(false); bus.fpu.reset(); bus.scu.reset(/*cold=*/false, machineType_ == MachineType::Tt);
         // Port A du PSG au repos ($FF) : IOA7 haut, RESET- des unités IDE tenue.
         if (machineType_ == MachineType::Falcon) ide.setResetLine(true);
         gemdos.reset();    // ferme les fichiers HD GEMDOS ouverts (no-op si inactif)
         scc.reset();       // SCC série (Mega STE) au repos
         midi.warmReset();  // ACIA MIDI : pas de broche de reset ([B] MC6850 p. 1), cf. MidiAcia::warmReset
-        // Clé cartouche : PAS remise à zéro. [E] Le port cartouche n'a pas de ligne /RESET :
+        // Clé cartouche : PAS remise à zéro. [B] Le port cartouche n'a pas de ligne /RESET :
         // ses 40 broches sont toutes prises (+5 V ×2, D0-D15, A1-A15, /ROM3, /ROM4, /UDS,
-        // /LDS, masse ×3) — G. Stewart Beal, « The Cartridge Slot », START vol. 1 n° 3
-        // (hiver 1986), d'après Abacus « ST Internals » ; même liste dans ST-Log n° 27
-        // (janv. 1989) p. 38. La clé garde donc ses bascules ; le TOS qui redémarre les fait
+        // /LDS, masse ×3) — Atari ST Engineering Hardware Specification, 7 janv. 1986, § 7,
+        // p. PDF 26 (impr. 24), et schéma 520ST C070231 rév. M, feuille 2, J1.
+        // La clé garde donc ses bascules ; le TOS qui redémarre les fait
         // évoluer par ses propres cycles (/UDS, lecture $FA0000 qui désarme la Notator),
-        // comme sur le fer. Seule la mise sous tension (hardReset) les met à 0. Tranché au
-        // grade B par : un schéma Atari de la carte mère (C070112 pour le 520ST).
+        // comme sur le fer. Seule la mise sous tension (hardReset) les met à 0.
         bus.refreshUds();
         ports.reset();
         bus.seedResetVectors();    // vecteurs SSP/PC $0-$7 : miroir ROM en RAM (stMemory.c)
@@ -324,6 +325,7 @@ public:
         if (machine == MachineType::Tt) scc.setTtClock([this] { return mfpTt.timerCOutputDivider(); });
         else scc.setTtClock({});
         scc.setPclkHz(machine == MachineType::Falcon ? 8000000 : 0);   // CLK8 du SDMA (cf. Scc.hpp)
+        scc.setDcdBPullUp(machine != MachineType::Falcon);   // DCD B sans rappel (cf. Scc::getDCD)
         glue.memConfig_ = memConfigForBytes(ramBytes);
         bus.megaSteReset();                // $FF8E21 → 0 (8 MHz, cache invalidé)
         cpu.setMegaSteSpeed(false);
@@ -1056,13 +1058,16 @@ private:
     std::string printerModel_ = "fx80";
     bool printerPageFailed_ = false;     // une feuille n'a pas pu être écrite
     // Ligne BUSY du port parallèle (GPIP0) selon qu'une imprimante est branchée.
-    // [E] Centronics : une imprimante en ligne qui attend un octet tient BUSY bas ; sans
-    //     imprimante, l'entrée reste haute et le TOS la voit occupée. Tranché par : la
-    //     description de l'interface dans le manuel de l'FX-80, ou un relevé sur un ST.
+    // [B] Imprimante prête : BUSY bas — Epson ESC/P Reference Manual, 1997, p. PDF 549-550
+    //     (impr. A-31 et A-32), interface Centronics commune, pas propre à la FX-80.
+    // [B] Sans imprimante, l'entrée reste haute (occupée) : rappel de 1 kΩ au +5 V, Atari ST
+    //     Engineering Hardware Specification, 7 janv. 1986, § 5.3, p. PDF 18 (impr. 16), et
+    //     schéma 520ST C070231 rév. M, feuille 1, R107.
     // La ligne n'était posée qu'au premier strobe : un système qui la teste AVANT
     // d'émettre (EmuTOS, Bcostat et Bconout sur PRN) attendait sans fin une imprimante
     // pourtant branchée, et rien ne s'imprimait. Reposée après chaque reset du MFP.
     void syncPrinterLine_() {
+        mfp.setTaiIsBusy(machineType_ == MachineType::St || machineType_ == MachineType::MegaSt);
         if (mfp.loopback()) return;      // fixture de diagnostic : BUSY suit le port B
         mfp.setBusyLine(printerFile_ != nullptr || pagePrinter_ != nullptr);
     }

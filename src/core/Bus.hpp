@@ -348,8 +348,8 @@ public:
     // Cycle RAM du MCU (vidéo, son DMA STE) : adresse 22 bits posée sur le bus RAM,
     // décodée par le seul MMU — ni ROM, ni cartouche, ni MMIO, ni rabattement des
     // vecteurs $0-$7 sur la ROM (réservé aux lectures CPU).
-    // [D] gstmcu.v:132-138 @ 4a6db7cc (MiSTery a00deb5b) — mux ADDR : vidéo et son
-    //     posent { 2'b0, snd } / vid_reg, toujours en cycle RAM (addrselb = 1).
+    // [B] ST-4081 feuilles 23 à 25 (ST4081S.PDF, sha256 935c4dd9), « Memory addr mux », table de la feuille 23 :
+    //     ADDRSELB = 1 pose l'adresse vidéo, son ou de rafraîchissement, 0 celle du DMA ou du CPU.
     // ⚠ Ces cycles n'enregistrent RIEN dans la carte de chaleur et gardent
     // mmuFastLimit(), jamais fermé : la vidéo y passe à chaque mot affiché et
     // n'est pas enregistrée. Le son DMA et les DMA disque se notent chez leur
@@ -376,9 +376,9 @@ public:
     }
 
     // Accès mémoire des contrôleurs DMA (FDC, ACSI ; le son STE passe par ramCycleRead8).
-    // [D] gstmcu.v:226 @ 4a6db7cc (MiSTery a00deb5b, RTL dérivé du schéma du GST MCU) :
-    //     « iram = … | ~ixdmab | … » — TOUT cycle DMA sélectionne la RAM ; `rom` et `rvec`
-    //     exigent ixdmab (:190-191), donc ni ROM, ni cartouche, ni vecteurs $0-$7 servis
+    // [B] ST-4081 feuille 2 (ST4081S.PDF, sha256 935c4dd9), porte P2008 : IXDMAB actif suffit à
+    //     sélectionner la RAM — TOUT cycle DMA la vise ; ROM (P2021) et RVEC (P2015)
+    //     l'exigent inactif, donc ni ROM, ni cartouche, ni vecteurs $0-$7 servis
     //     par la ROM, ni MMIO. L'adresse posée est le compteur DMA (`ADDR = dma_reg`,
     //     :134), 22 bits sans RAM étendue (:1137) — ce que dmaAddressMask garantit déjà
     //     jusqu'à 4 Mo. [D] Hatari stMemory.c:748,762 @ f0736b24 (STMemory_DMA_ReadByte/
@@ -472,7 +472,6 @@ public:
     //     cartouche n'y voit aucun cycle, rien n'y rend DTACK (porte AF8 P2057),
     //     d'où la bus error du compteur BERR. ROM n'est vrai qu'en lecture (NA3
     //     P2021 sur IRWZ) : une écriture faute dans les deux fenêtres.
-    // [D] gstmcu.v:197-198 @ 4a6db7cc (MiSTery a00deb5b) — irom3/irom4, idem.
     bool cartPortSelect(uint32_t addr, uint32_t& port) const {
         if (steCartRelocated()) {
             if (addr < 0xD80000u || addr >= 0xE00000u) return false;
@@ -777,7 +776,10 @@ public:
     bool bootOverlay = true;
 
     // Registre Cache/CPU MegaSTE $FF8E21 (octet) : bit0 = cache 16 Ko (0=off),
-    // bit1 = vitesse CPU (0=8 MHz, 1=16 MHz). Latché et relisible (cf. Hatari
+    // bit1 = vitesse CPU (0=8 MHz, 1=16 MHz).
+    // [B] Atari, brouillon du manuel de service Mega STE, fichier du 21 févr. 1992
+    // (Techpubs, MEGASERV.TXT) § 2.2.6.4 : « Bit 0 enables the cache and bit 1 selects
+    // the processor speed ». Latché et relisible (cf. Hatari
     // IoMemTabMegaSTE_CacheCpuCtrl_WriteByte). L'écriture applique l'EFFET réel :
     // bascule du débit cycles via Cpu68k::setMegaSteSpeed + invalidation du cache
     // si bit0 retombe. Reset = 0 (8 MHz, sans cache) — cf. megaSteReset().

@@ -145,8 +145,11 @@ constexpr Timing stTiming(int ws) {
     };
 }
 inline constexpr Timing kStf[] = {stTiming(1), stTiming(2), stTiming(3), stTiming(4)};
-// [D] Valeurs STE recoupées par simulation de gstmcu @ 4a6db7cc (tools/run_gstmcu_bench.py) :
-//     HSync, fin de HBlank, HDE On/Off et longueurs de ligne, à 50 et 60 Hz.
+// [B] Atari, schéma ST-4081 rév. A (27 octobre 1988), feuilles 26 et 29 : compteurs à 2 MHz, un pas = 4 cycles.
+//     HSYNC de 101 à 111 (PQ002, PQ009), soit −52 → −12. Le compteur suivant part de HSYNC : fin de HBLANK à 8
+//     en NTSC et 9 en PAL (PT008, PT015), DE de 11 à 95 et de 12 à 96 (PT009, PT029, PT016, PT033), de 2 à 43 en
+//     mono (PT025, PT037). Le rechargement (PQ026 à PQ028) ôte un pas en NTSC : 508 cycles au lieu de 512.
+// [D] Les cycles, étages de bascules compris : simulation de gstmcu @ 4a6db7cc (tools/run_gstmcu_bench.py).
 //     Détail : docs/REFERENCE_LADDER.md.
 inline const Timing kSte = {
     0,
@@ -174,10 +177,16 @@ inline const Timing kSte = {
 inline const Timing& timing(MachineType m, int wake) {
     return machineIsSte(m) ? kSte : kStf[machineHasWakeState(m) ? wake - 1 : 2];
 }
+// [B] Haute résolution : ligne de 28 µs, SM124 Service Manual (châssis MT-9), p. PDF 9 ; cf. VideoGeometry.
 constexpr int CyclesLine_Hi  = 224;
 constexpr int CyclesLine_60  = 508;
 constexpr int CyclesLine_50  = 512;
 // Positions verticales (lignes) : VDE_On/Off par fréquence.
+// [B] STE : ST-4081 rév. A feuille 30 (« Vertical DE / Blank Counter ») : le compteur part de VSYNC et VDE bascule
+//     après 62 et 262 en PAL (PU015, PU032), 33 et 233 en NTSC (PU020, PU038), 35 et 435 en mono (PU013, PU025).
+//     Feuille 27 : VSYNC tombe à 508 en couleur (PR005) et à 510 en mono (PR001), deux lignes plus tard ; d'où 34
+//     et 434 en mono dans la grille d'ici (déduit). Sans fin de VDE, seul VSYNC l'éteint (PU017, PU028).
+// [D] STF : mêmes valeurs, Hatari video.h @ f0736b24. Aucun schéma du GLUE C025912 connu.
 constexpr int VDE_On_50 = 63, VDE_On_60 = 34, VDE_On_Hi = 34;
 constexpr int VDE_Off_50 = 263, VDE_Off_60 = 234, VDE_Off_Hi = 434;
 constexpr int VDE_Off_NoBottom_50 = 310;   // 263 + 47 (VIDEO_HEIGHT_BOTTOM_50HZ)

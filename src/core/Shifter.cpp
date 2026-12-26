@@ -315,7 +315,8 @@ void Shifter::resizeFor(Mode m) {
 //    Video_Reset_Glue ([D] video.c:906 @ f0736b24, appelé par customreset,
 //    cpu/hatari-glue.c:54 @ f0736b24). [B] ST-4081 feuille 10 : PAL (PA027), synchro
 //    externe (PA034) et MDE0/MDE1 (PA033/PA024) ont leur XR tiré de NA2(RESB, PORB) (PA039).
-//    La palette n'a pas d'entrée de reset (Video_Reset ne la touche pas non plus).
+//    La palette n'est pas touchée : [B] Atari, Engineering Hardware Specification of the ST, 7 janvier 1986,
+//    p. PDF 10 (§ 3.2) : « reset: not affected » ; « all zeros » pour la résolution, et pour $FF820A p. PDF 16.
 //  • STE seulement — le GST MCU efface aussi, sur la même ligne :
 //    - la largeur de ligne $FF820F et la base vidéo $FF8201/03/0D : [B] ST-4081 feuille 12,
 //      bascules HOFF (PC075…) et base (PC085…, PC094…, PC102…) remises par LRESB
@@ -325,8 +326,10 @@ void Shifter::resizeFor(Mode m) {
 //    Hatari (customreset) ne touche à aucun des trois : écart voulu, la netlist prime.
 //    Le DÉCALAGE de pixels du Shifter ($FF8265, 4 bits) est GARDÉ : [D] gstshifter.v:142-146
 //    @ a00deb5b l'efface, mais ce Shifter de MiSTery est une conception propre, pas un relevé
-//    du GST Shifter ; Hatari le garde. [F] Inconnu : le GST Shifter reçoit-il RESET ? Tranché
-//    par : son schéma ou une mesure ($FF8265=5, RESET, relecture et image) sur un STE.
+//    du GST Shifter ; Hatari le garde. [B] Le GST Shifter n'a pas de broche RESET : schémas Atari
+//    STe C300780-001 rév. A, feuille 4 (U401), et Mega STE rév. 2 du 25 avril 1990, feuille 5 (U502).
+//    ⚠ Le Shifter du ST non plus (C070231, feuille 2, U31, 40 broches) : sa copie de la résolution
+//    ne peut pas tomber avec la broche, malgré le « reset: all zeros » de 1986. NeoST la remet à 0.
 //    Le compteur vidéo continue (il n'est pas dans ces latches) ; le TOS reprogramme la base
 //    à l'amorçage, pas $FF820F ni $FF8264/65 (TOS 1.62/2.06 : aucune écriture relevée).
 //  • Le son DMA n'est PAS coupé : [B] feuille 13, le latch SNDON (PD105) n'a pour reset que
@@ -570,6 +573,8 @@ int Shifter::steBorderBytes(uint32_t bm) {
 // Octets de plus lus par le scroll fin avec prefetch ($FF8265) : un mot par plan. Le retrait
 // gauche ouvre la ligne en haute résolution, où un mot suffit : 2 octets, pas 8 (ligne de
 // 230 + 2 = 232 octets).
+// [B] STE Developer Addendum, 1989, p. PDF 8 : une lecture de plus, quatre mots en basse résolution, un en
+//     monochrome ; deux en moyenne : déduit. Le cas du retrait gauche n'y est pas.
 // [D] Hatari video.c:4233-4240 @ 36a8acf0 (« we don't add 8 bytes (see above), but 2 », limité à
 //     la ligne de 230 octets) ; [D] Steem SSE 4.2.1 glue.cpp:712 @ SVN r1514 (haute résolution au
 //     début de DE, bordure droite ouverte ou non).
@@ -636,13 +641,15 @@ void Shifter::renderLine(int y) {
 
     // Émet W pixels à partir de l'offset `scroll`. En haute résolution = moniteur
     // MONOCHROME : seule la polarité vient du registre 0 de la palette — reg0
-    // sans bit couleur ($000) = vidéo INVERSE, blanc sur noir (Hatari conv_st.c,
-    // « HBLPalettes[0] & 0x777 »). palette[1] reste ignoré (sinon un palette[1]
-    // non noir — ex. rouge sous TOS 1.02 — colorerait l'écran à tort).
+    // bit 0 nul = blanc sur noir. [B] Engineering Hardware Specification du 7 janvier 1986,
+    // p. PDF 10 et 29 : l'inverseur suit ce SEUL bit. ⚠ Hatari teste tout le registre
+    // ([D] conv_st.c:526 @ 36a8acf0, « HBLPalettes[0] & 0x777 ») : écart voulu sur $770.
+    // palette[1] reste ignoré (sinon un palette[1] non noir — ex. rouge sous TOS 1.02 —
+    // colorerait l'écran à tort).
     if (stopped) {
         for (int c = 0; c < W; ++c) dst[c] = 0xFF000000u;
     } else if (hi) {
-        const uint8_t inv = (palette[0] & 0x777) ? 0 : 1;
+        const uint8_t inv = (palette[0] & 1) ? 0 : 1;
         for (int c = 0; c < W; ++c)
             dst[c] = ((idx[c + scroll] ^ inv) & 1) ? 0xFF000000u : 0xFFFFFFFFu;
     } else {
@@ -687,13 +694,14 @@ void Shifter::configureTtFrame() {
     // 960 lignes actives, 4 lignes de VSYNC, 36 de retour vertical.
     // [B] TT030/32 C301762-001 feuille 12 : CLK8 puis PLL DP8530 et
     // sérialiseur DP8516 à 16 voies (16 points par cycle, 112 cycles/ligne).
-    // [F] Origine HDE (12), phases DE/HSYNC et temps de propagation du Timer B
-    // à relever au connecteur et sur la carte mère avec un analyseur logique.
+    // [B] Même schéma, feuille 2 : TTVIDEO (U204) sort lui-même DE, HSYNC et VSYNC, broches 7, 8 et 9.
+    // [F] Origine HDE (12), phases DE/HSYNC et temps de propagation du Timer B : ni le manuel
+    // matériel ni celui de maintenance ne les donnent. Tranché par un analyseur logique sur ces broches.
     if (ttResolution_ == 6) ttGeometry_ = {112, 1004, 960, 12, 92, 40};
     // [B] Fiche Atari PTC1426 : 31,46 kHz sur l'entrée couleur. [B] Schéma TT030/32
     // C301762-001 feuille 2 : oscillateur unique U203 de 32,215905 MHz, soit 8 053 976 Hz
     // sur la grille (Machine::resolveQuartz) ; 256 cycles par ligne donnent 31,46 kHz.
-    // [F] Le total de 526 lignes (59,81 Hz) reste à relever. Les modes ST à 200 lignes sont doublés sur le connecteur (FAQ TT,
+    // [F] Le total de 526 lignes (59,81 Hz) reste à relever : aucun document Atari lu ne le donne. Les modes ST à 200 lignes sont doublés sur le connecteur (FAQ TT,
     // The Paranoid), ici modélisés par une ligne logique sur deux. Les phases
     // et le total de lignes VGA demandent un relevé de TTVIDEO.
     else if (ttResolution_ <= 1) ttGeometry_ = {512, 263, 200, 28, 188, 34};
@@ -719,7 +727,9 @@ void Shifter::renderTtLine(int y, int endPixel) {
     if (!ttScreenReadable_ || ttRaster_.empty() ||
         y < 0 || y >= ttGeometry_.displayLines || y < ttDrawLine_) return;
     const uint16_t mode = bus_.ttVideoMode();
-    // [B] Manuel TT030 §V, Atari Compendium p.4.62 (EsetSmear).
+    // [B] Bit 15 : « sample and hold mode », TT030 Hardware Reference Manual § V, p. PDF 24. Effet : TT030 TOS
+    // Release Notes, 6 septembre 1991, p. 19 (EsetSmear), « repeat (smear) the last non-zero color encountered
+    // whenever zero values are retrieved ». [F] Sans effet en 1280 × 960 : aucun des deux ne le dit.
     const bool hold = ttResolution_ != 6 && (mode & 0x8000);
     if (y == ttDrawLine_ && endPixel <= ttDrawPixel_) return;
     std::array<uint32_t, 256> colors;
@@ -727,7 +737,8 @@ void Shifter::renderTtLine(int y, int endPixel) {
     if (y != ttDrawLine_) {
         ttDrawLine_ = y;
         ttDrawPixel_ = 0;
-        // [F] Réinitialisation au retour horizontal, à vérifier sur TTVIDEO.
+        // [F] Réinitialisation au retour horizontal : les deux documents ci-dessus n'en parlent pas. Tranché par une
+        // ligne qui commence par des index 0 sous une ligne finie en couleur, sur un vrai TT.
         ttHeldColor_ = colors[0];
     }
 
@@ -824,8 +835,10 @@ void Shifter::serializeTtVideo(StateArchive& ar) {
 // [B] Spécification Falcon 1992 § 4.4.2 (registres verticaux en demi-lignes) ; [D] Hatari
 //     VIDEL_getScreenHeight @ a03cd7c3 et [C] EmuTOS get_videl_height : hauteur divisée par
 //     2 hors entrelacé puis par 2 en lignes doublées — les mêmes sources que Videl::layout.
-//     Le facteur 15 kHz reprend la règle des 200 lignes du ST (cf. displayScale). [F] Le
-//     seuil de 22 kHz entre moniteurs 15 et 31 kHz est choisi ici, entre les deux familles.
+//     Le facteur 15 kHz reprend la règle des 200 lignes du ST (cf. displayScale). [B] Les deux
+//     familles : VTG Cook Book rév. A2 (Atari, 12-12-91, préliminaire), exemples 1 et 3 : ligne de 64 µs
+//     (15,6 kHz) en couleur, 800 points à 25 MHz (31,3 kHz) en VGA. [F] Le seuil de 22 kHz est choisi ici,
+//     entre elles ; seul un mode programmé entre les deux en dépend.
 // Sonolumineszenz (Avena) : 384 × 100 doublé sur RGB, soit 200 lignes de balayage ;
 // l'image sortait aplatie de moitié (bandeau) tant que l'affichage ignorait le doublement.
 namespace {
@@ -971,8 +984,9 @@ void Shifter::beginVidelFrame() {
 
 // Couche du VIDEL invalide (LWD = 0, largeur nulle) avec une cadence valide : aucune
 // donnée lue. L'image ST du Shifter, jamais rendue sur Falcon, ne doit pas réapparaître
-// (relecture du 2026-12-04). [F] Écran noir de 640 × 480 : la couleur réelle de la bordure
-// dans ce cas n'est pas relevée. Taille fixe, pour qu'une reprise d'état (l'image n'est
+// (relecture du 2026-12-04). [F] Écran noir de 640 × 480. ⚠ [B] La spécification Falcon du 26 août 1992
+// (§ 4.1, antérieure au VIDEL livré) donne à la bordure une entrée de la palette : sans donnée lue, l'écran
+// prendrait cette couleur (déduit). Tranché par une capture avec LWD = 0. Taille fixe, pour qu'une reprise d'état (l'image n'est
 // pas dans l'état) rende la même chose que l'exécution continue.
 void Shifter::blankVidelFrame() {
     constexpr int w = 640, h = 480;
@@ -1058,12 +1072,14 @@ void Shifter::finishFrame() {
         // register is stored in both the GLUE and the SHIFTER ») : la trame tourne donc
         // bien à 71 Hz, et le compteur vidéo comme les lignes rendues plus haut restent
         // ceux du mode mono. Mais l'image mono sort sur la broche MONO, que le moniteur
-        // couleur ne lit pas, et ses synchros (35,7 kHz) sont hors de sa plage : il n'a
-        // pas d'image exploitable. On présente donc une trame NOIRE, à la géométrie mono
+        // couleur ne lit pas, et ses synchros sont hors de sa plage : il n'a
+        // pas d'image exploitable. [B] MONO est une broche à part (schéma 520ST/260ST C070231,
+        // feuille 2, U31 br. 30) ; [B] 35,7 kHz : SM124 Service Manual, châssis MT-9, p. PDF 3. On présente donc une trame NOIRE, à la géométrie mono
         // pour que le cadre ne change pas de forme.
         // [F] Ce que portent les broches RGB du Shifter en mode mono, et ce que montre un
-        // vrai SC1224 qui décroche (noir, image qui roule ?), reste inconnu. Tranché par :
-        // le schéma des sorties du Shifter, ou une capture sur un moniteur couleur.
+        // vrai SC1224 qui décroche (noir, image qui roule ?), reste inconnu : le schéma montre
+        // les broches, pas leur contenu. Tranché par : la logique de sortie interne du Shifter,
+        // ou une capture sur un moniteur couleur.
         // ≠ Hatari (grade D) : il rend ces lignes en BASSE résolution avec la palette, un
         // repli qu'il commente lui-même comme incertain (video.c:3734 @ f0736b24) ; sur
         // Transbeauce 2 cela donne une image presque noire.
@@ -1153,6 +1169,15 @@ void Shifter::finishFrame() {
         || !glue_.phaseEvents.empty() || !scrollWrites_.empty() || counterSplit_ || resolutionReplay
         || glue_.vblankAtLine(vg.dispStartLine + vg.displayLines - 1))
         renderGlueFrame();
+    else if (bordered() && frameMode_ != Mode::High)
+        // Écran sans astuce : le fond de trame a peint la couleur 0 partout, lignes de VBLANK
+        // comprises. Le fer y sort du noir ([B] schémas cités dans renderGlueFrame).
+        for (int y = 0; y < curH_; ++y) {
+            if (y >= activeY_ && y < activeY_ + curAH_) continue;
+            if (!glue_.vblankAtLine(vg.dispStartLine - activeY_ + y)) continue;
+            const auto row = frame_.begin() + std::ptrdiff_t(y) * curW_;
+            std::fill(row, row + curW_, 0xFF000000u);
+        }
 
     // Snapshot Glue stable pour le zoom kiosk : capturé ICI, après glue_.replayGlue() /
     // renderGlueFrame(), AVANT que beginFrame_() du cycle suivant ne remette à zéro
@@ -1535,18 +1560,19 @@ void Shifter::renderGlueFrame() {
         }
         const bool lineHasDE = displayed && !(bm & glue::NO_DE) && de > ds;
         // Ligne BLANK (bascule 60/50 près du blanking) : le shifter LIT ses octets
-        // (le compteur avance, cf. glueLineBytes) mais le signal vidéo est coupé —
-        // Hatari efface la ligne à l'index couleur 0 APRÈS l'avoir copiée. On rend donc
-        // pal[0] sur toute la ligne, sans décoder.
-        // [D] Hatari video.c:4113-4114 @ f0736b24 — effacement à la couleur 0 ;
-        //     video.c:4008-4009 @ f0736b24 — le « really display a black line » reste à faire.
+        // (le compteur avance, cf. glueLineBytes) mais le signal vidéo est coupé. On rend du NOIR
+        // sur toute la ligne, sans décoder.
+        // ⚠ Hatari efface à la couleur 0 ([D] video.c:4113-4114 @ f0736b24) et note lui-même
+        //     « really display a black line » comme restant à faire (video.c:4008-4009).
         // [D] gstshifter.v:263-265 @ 4a6db7cc force le noir pendant BLANK, ce que le banc
         //     tools/run_gstmcu_bench.py confirme à l'exécution.
-        // [F] Noir ou pal[0] sur le fer ? Tranché par : un relevé sur STE réel, aucun
-        //     schéma du Shifter ST n'étant disponible.
+        // [B] Pendant BLANK le fer sort du NOIR, pas pal[0] : le circuit tire les nœuds R, G et B à la masse, quelle
+        //     que soit la palette. 520ST/260ST C070231 feuille 2 : diodes CR1 à CR3 ; 1040ST C070787
+        //     rév. C feuille 3 : Q13, Q14, CR7 à CR9. Mega ST C100166 (p. PDF 5 et 6) et STE
+        //     C300780-001 feuille 4 : broche BLANK du Shifter, sauf le Shifter C025914 (diodes D9 à D11).
+        //     STe Field Service Manual, p. 10 : « BLANK shuts off the video output ».
         const bool vblank = glue_.vblankAtLine(sl);
         const bool lineBlank = vblank || (lineHasDE && (bm & glue::BLANK) != 0);
-        if (lineHasDE && (bm & glue::BLANK) != 0) NEOST_F("shifter.blank_colour");
         // Shifter arrêté (res 3) sur toute la fenêtre DE de CETTE ligne (bit 7 posé
         // au commit par lineStoppedOver) : aire active noire (cf. renderLine). La lecture RAM/compteur n'est pas affectée (le MMU continue).
         const bool lineStopped = scrollSnapped && (lineScrollSnap_[sl] & 0x80) != 0;
@@ -1977,6 +2003,7 @@ void Shifter::renderGlueFrame() {
         }
         std::fill(dst, dst + blackLeft, 0xFF000000u);
         std::fill(dst + blackRight, dst + W, 0xFF000000u);
+        if (lineBlank) std::fill(dst, dst + W, 0xFF000000u);   // BLANK : noir, quelle que soit la palette
         // Adresse vidéo ACCUMULÉE : avance par NOMBRES D'OCTETS FIXES selon les
         // drapeaux de bordure (port de Video_CopyScreenLineColor / BORDERBYTES_*,
         // [D] video.h:111-115 @ f0736b24) et NON par (DE_end-DE_start)/2 : la fenêtre RIGHT_OFF
@@ -2219,14 +2246,18 @@ uint8_t Shifter::read8(uint32_t addr) {
         if (addr == 0xFF8207) return static_cast<uint8_t>(vc >> 8);
         return static_cast<uint8_t>(vc);
     }
-    // Synchro $FF820A : bits inutilisés 2-7 forcés à 1 (ST et STE), cf. Hatari
-    // Video_Sync_ReadByte (IoMem[0xff820a] |= 0xfc). On NE masque PAS le champ
+    // Synchro $FF820A : bits inutilisés 2-7 lus à 1 (ST et STE), cf. Hatari
+    // Video_Sync_ReadByte (IoMem[0xff820a] |= 0xfc). [B] Déduit des schémas : la puce ne pilote que
+    // D8 et D9 (STE : ST-4081 feuille 6, UDENB ; ST : C070231 feuille 2, GLUE U12 br. 48 et 49), et
+    // 10 kΩ tirent D0-D15 au +5 V (C300780-001 feuille 1, P104 et P105 ; C070231 feuille 2, RP3
+    // et RP6). On NE masque PAS le champ
     // stocké `sync` : videoCounter() s'en sert toujours via `sync & 2`.
     // Le bit 0 (synchro externe) est MÉMORISÉ et relu sur STE : [B] ST-4081 feuille 10
     // (ST4081S.PDF, sha256 935c4dd9), bascule DPR PA034 (D = ID8, horloge SYNCSEL en
     // écriture, sortie EXTS) relue sur ID8 par le tampon trois états PA037, à côté de PAL
     // (PA027 → PA030 sur ID9). [D] gstmcu.v:375-380 @ 4a6db7cc relit {pal, 0} : MiSTery n'a
-    // pas de synchro externe, il omet EXTS — ne pas s'aligner sur lui. ST : pas de netlist.
+    // pas de synchro externe, il omet EXTS — ne pas s'aligner sur lui. ST : [B] Engineering Hardware
+    // Specification du 7 janvier 1986, p. PDF 29 : R/W, bit 0 « External/_Internal Sync ».
     // (Falcon : le VIDEL répond à sa place, cf. Videl.cpp.)
     if (addr == 0xFF820A) return static_cast<uint8_t>((sync & 0x03) | 0xFC);
     // Largeur de ligne STE $FF820F : sur ST/MegaST le registre n'existe pas —
@@ -2358,6 +2389,8 @@ void Shifter::write8Impl(uint32_t addr, uint8_t v) {
     const bool cpu030 = machineHas68030(bus_.machine);
     switch (addr) {
         case 0xFF8201:
+            // [B] STE : six bascules seulement, A16 à A21, bits 6 et 7 relus à 0 (ST-4081 feuille 12,
+            // PC102 à PC107, PC064, PC065).
             // Octet haut masqué comme le compteur $FF8205 (port Hatari [D] video.c:5117 @ f0736b24
             // DMA_MaskAddressHigh) : sans lui, une base $FFxxxx ferait fetcher la
             // MMIO par le rendu (lectures à effets de bord — UDR MFP, STR FDC… —
@@ -2367,7 +2400,8 @@ void Shifter::write8Impl(uint32_t addr, uint8_t v) {
             if (!cpu030) v &= 0x3F;
             videoBase = (videoBase & 0x00FF00) | (uint32_t(v) << 16);
             // STE/TT : écrire l'octet haut/milieu remet à 0 l'octet bas $FF820D
-            // (cf. Hatari Video_ScreenBase_WriteByte).
+            // (cf. Hatari Video_ScreenBase_WriteByte). [B] STE : ST-4081 feuille 12, porte PC093,
+            // WVIDBHB et WVIDBMB sur le reset des bascules PC085 à PC091.
             if (ste || cpu030) videoBase &= 0xFFFF00;
             vc_.baseWritten(videoBase);
             return;
@@ -2393,12 +2427,15 @@ void Shifter::write8Impl(uint32_t addr, uint8_t v) {
         case 0xFF820A:
             if (bus_.machine != MachineType::Tt) recordSyncWrite(false, v);
             sync = v; return;
-        // Compteur vidéo $FF8205/07/09 inscriptible sur STE. [B] Manuel TT §V : RO.
+        // Compteur vidéo $FF8205/07/09 inscriptible sur STE. [B] STE Developer Addendum, 25 mai 1989,
+        // p. PDF 7 : « Now read/write ». ST : lecture seule, [B] Engineering Hardware Specification du
+        // 7 janvier 1986, p. PDF 29. [B] Manuel TT §V : RO.
         case 0xFF8205: case 0xFF8207: case 0xFF8209:
             if (ste) writeVideoCounterByte(addr, v);
             return;
         // [B] Atari TT030 Hardware Reference Manual § V : les trois bits bas
-        // de $FF820D sont nuls sur TT. Le STE impose un alignement pair.
+        // de $FF820D sont nuls sur TT. Le STE impose un alignement pair :
+        // [B] ST-4081 feuille 12, pas de bascule pour le bit 0, relu à 0 (PC026).
         case 0xFF820D:
             if (ste || cpu030) {
                 const uint32_t mask = bus_.machine == MachineType::Tt ? 0xF8u : 0xFEu;
@@ -2410,6 +2447,8 @@ void Shifter::write8Impl(uint32_t addr, uint8_t v) {
         // IMMÉDIATEMENT si le Display-Enable de la ligne courante n'est pas terminé
         // (ou faisceau hors zone affichée) ; sinon DIFFÉRÉ à la fin de la ligne
         // (NewLineWidth, cf. endVideoLine). Étalon : Pacemaker (bump mapping).
+        // [B] STE Developer Addendum, 1989, p. PDF 9 : l'écrire avant que la lecture de la ligne
+        // affichée soit finie suffit. Le cycle limite, lui, n'y est pas (cf. ci-dessous).
         case 0xFF820F:
             if (ste) {
                 commitLinesBeforeBeam();
@@ -2540,6 +2579,10 @@ void Shifter::write8Impl(uint32_t addr, uint8_t v) {
         }
         // La couleur est STOCKÉE masquée — palette ST 512 couleurs ($777) ou STE
         // 4096 ($FFF) : des jeux écrivent $FFFF et RELISENT pour détecter le STE.
+        // [B] Trois bits par couleur sur ST : Engineering Hardware Specification du 7 janvier 1986,
+        // p. PDF 10 et 29 ; quatre sur STE, le bit faible au-dessus des trois anciens : STE Developer Addendum,
+        // p. PDF 7. Bits 3, 7 et 11 relus sur ST : non garantis (« always mask out unused field bits »,
+        // p. PDF 29) ; [D] Hatari video.c:5578-5592 @ 36a8acf0 y met du hasard si le PC est en RAM, NeoST 0.
         palette[i] = col & (ste ? 0x0FFF : 0x0777);
         recordColorWrite(i);   // spec512 : date l'écriture au cycle ALIGNÉ (palette intra-ligne)
     }

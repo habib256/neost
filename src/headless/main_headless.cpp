@@ -438,7 +438,7 @@ int serialLoopbackSelfTest(Machine& machine) {
     };
     machine.mfp.setLoopback(true);
     auto portA = [&](uint8_t v) {
-        machine.psg.write8(0xFF8800, 14);
+        machine.psg.write8(0xFF8800, 7); machine.psg.write8(0xFF8802, 0xC0); machine.psg.write8(0xFF8800, 14);
         machine.psg.write8(0xFF8802, v);
         return machine.bus.read8(0xFFFA01);          // GPIP : CTS=bit2, DCD=bit1 (0 = assertée)
     };
@@ -857,7 +857,10 @@ int usatanSelfTest(Machine& machine) {
     };
 
     // --- 1. INQUIRY des deux slots : « JOOKIE  UltraSatan », n° de slot, RMB -----
-    uint8_t st = sendScsi(2, {0x12, 0, 0, 0, 44, 0});
+    // La RAM ne reçoit que des blocs de 16 octets ([B] ACSI/DMA Integration Guide, 1991, p. 14 et 18) et
+    // le firmware ne complète pas ([C] atarijookie/us_fw1 @ 1ae221b8, scsi6.c, SCSI_Inquiry : boucle
+    // jusqu'à cmd[4]) : demander 48 octets pour lire les 44 utiles.
+    uint8_t st = sendScsi(2, {0x12, 0, 0, 0, 48, 0});
     check(st == 0 && ramStr(kDmaBuf + 8, "JOOKIE  UltraSatan")
           && bus.ram[kDmaBuf + 27] == '1' && bus.ram[kDmaBuf + 1] == 0x80
           && ramStr(kDmaBuf + 32, "1.20") && ramStr(kDmaBuf + 36, "01/28/14"),
@@ -876,9 +879,15 @@ int usatanSelfTest(Machine& machine) {
     // --- 3. Slot avec carte : TEST UNIT READY, READ CAPACITY, READ(6) -------------
     const bool turOk = sendScsi(3, {0x00, 0, 0, 0, 0, 0}) == 0;
     st = sendScsi(3, {0x25, 0, 0, 0, 0, 0, 0, 0, 0, 0});       // READ CAPACITY (classe 1, ICD)
+    // Réponse de 8 octets, sans complément ([C] scsi_icd.c, SCSI_ReadCapacity @ 1ae221b8) : elle reste
+    // dans la FIFO, et une seconde commande sans bascule du sens la pousse en RAM.
+    const bool held = !(bus.ram[kDmaBuf + 2] == 1 && bus.ram[kDmaBuf + 3] == 0x2B);
+    w16(0xFF8606, 0x0088); w16(0xFF8604, uint16_t((3 << 5) | 0x1F)); w16(0xFF8606, 0x008A);
+    for (uint8_t b : {0x25, 0, 0, 0, 0, 0, 0, 0, 0}) { w16(0xFF8604, b); w16(0xFF8606, 0x008A); }
+    w16(0xFF8604, 0); w16(0xFF8606, 0); w16(0xFF8606, 0x008A);
     const uint32_t last = (uint32_t(bus.ram[kDmaBuf]) << 24) | (uint32_t(bus.ram[kDmaBuf + 1]) << 16)
                         | (uint32_t(bus.ram[kDmaBuf + 2]) << 8) | bus.ram[kDmaBuf + 3];
-    check(mounted && turOk && st == 0 && last == 299, "SD slot: TEST UNIT READY + READ CAPACITY");
+    check(mounted && turOk && st == 0 && held && last == 299, "SD slot: TEST UNIT READY + READ CAPACITY");
     st = sendScsi(3, {0x08, 0, 0, 5, 1, 0});                   // READ(6) secteur 5
     bool pat = st == 0;
     for (int i = 0; pat && i < 512; ++i) pat = bus.ram[kDmaBuf + i] == uint8_t((5 * 7 + i) & 0xFF);
@@ -1004,8 +1013,18 @@ int netusbeeSelfTest(Machine& machine) {
     // --- 3. Reset logiciel : HCSWRES $F6 + HCR auto-effacé -----------------------
     wr16(Isp1160::HCSWRES, 0x00F6);
     wr32(Isp1160::HCCMDSTAT, 1);
-    check((rd32(Isp1160::HCCMDSTAT) & 1) == 0 && rd16(Isp1160::HCSCRATCH) == 0x1234,
-          "sw reset: HCR self-clears, scratch kept");
+    // [B] ISP1160 Rev. 07 : $F6 remet tous les registres à leur valeur de reset (§ 10.5.3, p. 61),
+    // dont HcHardwareConfiguration = 0028h (table 36, p. 56).
+    check((rd32(Isp1160::HCCMDSTAT) & 1) == 0 && rd16(Isp1160::HCSCRATCH) == 0
+          && rd16(Isp1160::HCHWCFG) == 0x0028, "sw reset: HCR self-clears, ISP registers reset");
+    // Largeur du bus figée à 01 (table 37, p. 56).
+    wr16(Isp1160::HCHWCFG, 0x0010);
+    check(rd16(Isp1160::HCHWCFG) == 0x0008, "HcHardwareConfiguration: bus width fixed at 16 bits");
+    // Hub racine en écriture seulement en USBOperational (§ 10.3, p. 47).
+    wr32(Isp1160::HCRHSTATUS, 0x8000);
+    wr32(Isp1160::HCRHPORT1, 0x10);
+    check(rd32(Isp1160::HCRHSTATUS) == 0 && rd32(Isp1160::HCRHPORT1) == 0,
+          "root hub status ignored outside USBOperational");
     // --- 4. Registres 32 bits : HcRhDescriptorA (NDP=2 figé), HcControl ----------
     wr32(Isp1160::HCRHDESCA, 0x19000000u | 0x200u | 0x1000u);
     const uint32_t desca = rd32(Isp1160::HCRHDESCA);
@@ -1017,6 +1036,13 @@ int netusbeeSelfTest(Machine& machine) {
     const uint32_t p1 = rd32(Isp1160::HCRHPORT1);
     check((p1 & 1) == 0 && (p1 & 0x100) != 0 && (rd32(Isp1160::HCRHPORT2) & 1) == 0,
           "root hub: no device, port power");
+    // HCR remet HcControl et garde le hub racine et HcScratch (table 13, p. 39).
+    wr16(Isp1160::HCSCRATCH, 0x1234);
+    wr32(Isp1160::HCCMDSTAT, 1);
+    check(rd32(Isp1160::HCCONTROL) == 0 && rd32(Isp1160::HCRHPORT1) == p1
+          && rd32(Isp1160::HCRHDESCA) == desca && rd16(Isp1160::HCSCRATCH) == 0x1234,
+          "HCR: controller reset, root hub untouched");
+    wr32(Isp1160::HCCONTROL, 0x80);
     // --- 6. ATL : écrire un PTD, poll → ATL_DONE, CC = DeviceNotResponding -------
     wr16(Isp1160::HCATLBUFLEN, 16);
     wr16(Isp1160::HCXFERCTR, 16);
@@ -3565,7 +3591,7 @@ int main(int argc, char** argv) {
         modem = std::make_unique<HayesModem>(makeSccModemPort(machine.scc, 1, std::move(ring)));
         HayesModem* m = modem.get();
         // Le puits du SCC chaîne les captures --scc-dump/--scc-a-dump (posées plus bas).
-        machine.scc.setSerialSink([m](int ch, uint8_t b) { if (ch == 1) m->onTx(b); });
+        machine.scc.setSerialSink([m](int ch, uint8_t b) { if (ch == 1) m->onTx(b); }, 2);   // voie B
         if (!m->setAllowedDomains(netAllowDomains)) {
             std::fprintf(stderr, "[headless] --net-allow-domains: invalid list '%s'\n",
                          netAllowDomains.c_str());
@@ -3828,7 +3854,7 @@ int main(int argc, char** argv) {
             } else if (tt && !((machine.psg.regs_[7] & 0x40) && (machine.psg.portALines() & 0x80) == 0)) {
                 sccADump.push_back(char(b));
             }
-        });
+        }, (sccADumpPath.empty() ? 0u : 1u) | (sccDumpPath.empty() && !sccModemTx ? 0u : 2u));   // voies capturées
     }
     if (!serial1DumpPath.empty()) {
         if (machine.bus.machine != MachineType::Tt) {
