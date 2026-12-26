@@ -1,26 +1,27 @@
 # Community 750
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **FillStyle** (4 connections) — `src/gui/PaintEditor.cpp`
-- **Pattern** (2 connections)
-- **name** (1 connections) — `src/gui/PaintEditor.cpp`
-- **pattern** (1 connections) — `src/gui/PaintEditor.cpp`
+- **JoystickMode** (6 connections) — `src/io/Ikbd.hpp`
+- **JOY_AUTO** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_FIRE** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_KEYCODE** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_MONITOR** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_OFF** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/PaintEditor.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

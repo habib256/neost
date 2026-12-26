@@ -1,49 +1,52 @@
 # Community 194
 
-> 18 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Ne2000.cpp** (35 connections) — `src/io/Ne2000.cpp`
-- **.readReg()** (7 connections) — `src/io/Ne2000.hpp`
-- **.writeReg()** (7 connections) — `src/io/Ne2000.hpp`
-- **.page3Write()** (4 connections) — `src/io/Ne2000.hpp`
-- **.cartRead()** (3 connections) — `src/io/Ne2000.hpp`
-- **.loadConfig()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page0Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page0Write()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page1Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page1Write()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page3Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::powerUpConfig()** (3 connections) — `src/io/Ne2000.cpp`
-- **.remoteDmaReadByte()** (2 connections) — `src/io/Ne2000.hpp`
-- **.transmit()** (2 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::advanceRemoteDma()** (2 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::loadConfig()** (2 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::loadProm()** (2 connections) — `src/io/Ne2000.cpp`
+- **Rig** (27 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **live** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **psg** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **sched** (1 connections) — `tests/stx_deleted_track_logic.cpp`
 
 ## Relationships
 
-- [Community 89](Community_89.md) (17 shared connections)
-- [Community 471](Community_471.md) (9 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 183](Community_183.md) (3 shared connections)
-- [Community 531](Community_531.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 264](Community_264.md) (5 shared connections)
+- [Community 593](Community_593.md) (5 shared connections)
+- [Community 740](Community_740.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 661](Community_661.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/io/Ne2000.hpp`
+- `tests/stx_deleted_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (82%)
-- INFERRED: 12 (18%)
+- EXTRACTED: 36 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

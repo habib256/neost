@@ -1,12 +1,14 @@
 # Community 638
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **Palette** (8 connections) — `src/core/HeatMapView.cpp`
+- **kindColor()** (4 connections) — `src/core/HeatMapView.cpp`
 - **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
 - **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
+- **Rgb** (1 connections)
 - **bg** (1 connections) — `src/core/HeatMapView.cpp`
 - **bgOnly** (1 connections) — `src/core/HeatMapView.cpp`
 - **flash** (1 connections) — `src/core/HeatMapView.cpp`
@@ -15,6 +17,7 @@
 ## Relationships
 
 - [Community 46](Community_46.md) (3 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
@@ -22,7 +25,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

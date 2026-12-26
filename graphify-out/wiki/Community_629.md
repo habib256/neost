@@ -1,34 +1,31 @@
 # Community 629
 
-> 11 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Rig** (13 connections) — `tests/touch_hold_logic.cpp`
-- **.fireSeen()** (1 connections) — `tests/touch_hold_logic.cpp`
-- **vector** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/touch_hold_logic.cpp`
-- **live** (1 connections) — `tests/touch_hold_logic.cpp`
-- **mfp** (1 connections) — `tests/touch_hold_logic.cpp`
-- **out** (1 connections) — `tests/touch_hold_logic.cpp`
-- **sched** (1 connections) — `tests/touch_hold_logic.cpp`
+- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
+- **.ParentDirTime()** (2 connections) — `src/io/GemdosHd.cpp`
+- **.~ParentDirTime()** (1 connections) — `src/io/GemdosHd.cpp`
+- **.operator=()** (1 connections) — `src/io/GemdosHd.cpp`
+- **file_time_type** (1 connections)
+- **path** (1 connections)
+- **dir_** (1 connections) — `src/io/GemdosHd.cpp`
+- **ok_** (1 connections) — `src/io/GemdosHd.cpp`
+- **time_** (1 connections) — `src/io/GemdosHd.cpp`
 
 ## Relationships
 
-- [Community 173](Community_173.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/touch_hold_logic.cpp`
+- `src/io/GemdosHd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

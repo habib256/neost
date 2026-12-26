@@ -1,27 +1,33 @@
 # Community 730
 
-> 2 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.onVbl()** (3 connections) — `src/core/Machine.hpp`
-- **Fidélité matérielle, suite : Mediach en VBL réels et reset PSG (2026-10-19)** (2 connections) — `CHANGELOG.md`
+- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
+- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
+- **vector** (3 connections)
+- **main()** (2 connections) — `tests/stx_absent_track_logic.cpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 899](Community_899.md) (6 shared connections)
+- [Community 442](Community_442.md) (2 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 - [Community 85](Community_85.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Machine.hpp`
+- `tests/stx_absent_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (50%)
-- INFERRED: 2 (50%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

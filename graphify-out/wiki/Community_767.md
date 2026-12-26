@@ -1,16 +1,19 @@
 # Community 767
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **retro_vfs_authorized_location** (4 connections) — `src/libretro/libretro.h`
-- **flags** (1 connections) — `src/libretro/libretro.h`
-- **label** (1 connections) — `src/libretro/libretro.h`
-- **path** (1 connections) — `src/libretro/libretro.h`
+- **retro_game_geometry** (7 connections) — `src/libretro/libretro.h`
+- **aspect_ratio** (1 connections) — `src/libretro/libretro.h`
+- **base_height** (1 connections) — `src/libretro/libretro.h`
+- **base_width** (1 connections) — `src/libretro/libretro.h`
+- **max_height** (1 connections) — `src/libretro/libretro.h`
+- **max_width** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
+- [Community 423](Community_423.md) (1 shared connections)
 - [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
@@ -19,7 +22,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

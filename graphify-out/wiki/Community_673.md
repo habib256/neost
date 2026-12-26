@@ -1,34 +1,35 @@
 # Community 673
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (8 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.Rig()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.vbl()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.video()** (2 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **unique_ptr** (1 connections)
-- **Machine** (1 connections)
-- **machine** (1 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **drawTosInstall()** (6 connections) — `src/gui/TosInstall.cpp`
+- **installDroppedTos()** (5 connections) — `src/gui/TosInstall.cpp`
+- **userRomsDir()** (5 connections) — `src/gui/TosInstall.cpp`
+- **userRomsDirPath()** (5 connections) — `src/gui/TosInstall.cpp`
+- **string** (4 connections)
+- **App** (4 connections)
+- **modelLabel()** (3 connections) — `src/gui/TosInstall.cpp`
+- **ConfigUi** (1 connections)
 
 ## Relationships
 
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 410](Community_410.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/machine_fdc_media_vbl_logic.cpp`
+- `src/gui/TosInstall.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (64%)
-- INFERRED: 5 (36%)
+- EXTRACTED: 18 (82%)
+- INFERRED: 4 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

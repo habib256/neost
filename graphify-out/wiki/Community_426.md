@@ -1,18 +1,11 @@
 # Community 426
 
-> 21 nodes
+> 12 nodes
 
 ## Key Concepts
 
 - **CellTrack** (21 connections) — `src/io/IpfImage.hpp`
-- **Stream** (16 connections) — `src/io/IpfImage.cpp`
-- **.wrap()** (4 connections) — `src/io/IpfImage.cpp`
-- **.cell()** (4 connections) — `src/io/IpfImage.cpp`
-- **.weak()** (3 connections) — `src/io/IpfImage.cpp`
-- **.byte()** (3 connections) — `src/io/IpfImage.cpp`
 - **.Stream()** (2 connections) — `src/io/IpfImage.cpp`
-- **.raw16()** (2 connections) — `src/io/IpfImage.cpp`
-- **.timeAt()** (2 connections) — `src/io/IpfImage.cpp`
 - **CellTrack::totalNs()** (2 connections) — `src/io/IpfImage.cpp`
 - **.totalNs()** (1 connections) — `src/io/IpfImage.hpp`
 - **capturedDensity** (1 connections) — `src/io/IpfImage.hpp`
@@ -23,16 +16,15 @@
 - **otherTurns** (1 connections) — `src/io/IpfImage.hpp`
 - **sampleDensity** (1 connections) — `src/io/IpfImage.hpp`
 - **timeNs** (1 connections) — `src/io/IpfImage.hpp`
-- **n** (1 connections) — `src/io/IpfImage.cpp`
-- **start** (1 connections) — `src/io/IpfImage.cpp`
 
 ## Relationships
 
-- [Community 610](Community_610.md) (11 shared connections)
+- [Community 610](Community_610.md) (5 shared connections)
+- [Community 631](Community_631.md) (2 shared connections)
 - [Community 78](Community_78.md) (2 shared connections)
 - [Community 267](Community_267.md) (1 shared connections)
 - [Community 361](Community_361.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
@@ -41,8 +33,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 42 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 22 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

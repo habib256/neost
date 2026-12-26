@@ -1,47 +1,34 @@
 # Community 596
 
-> 13 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **breaklist_logic.cpp** (19 connections) — `tests/breaklist_logic.cpp`
-- **M68kOperand.hpp** (14 connections) — `src/core/M68kOperand.hpp`
-- **runUntilStop()** (8 connections) — `tests/breaklist_logic.cpp`
-- **testBeamRun()** (8 connections) — `tests/breaklist_logic.cpp`
-- **testBreakList()** (7 connections) — `tests/breaklist_logic.cpp`
-- **boot()** (5 connections) — `tests/breaklist_logic.cpp`
-- **check()** (5 connections) — `tests/breaklist_logic.cpp`
-- **testOperands()** (3 connections) — `tests/breaklist_logic.cpp`
-- **testWatchList()** (3 connections) — `tests/breaklist_logic.cpp`
-- **Machine** (2 connections)
-- **unique_ptr** (1 connections)
-- **List** (1 connections)
-- **Stop** (1 connections)
+- **Options** (13 connections) — `src/gui/PaintFiles.cpp`
+- **crop** (1 connections) — `src/gui/PaintFiles.cpp`
+- **dither** (1 connections) — `src/gui/PaintFiles.cpp`
+- **optimize** (1 connections) — `src/gui/PaintFiles.cpp`
+- **planes** (1 connections) — `src/gui/PaintFiles.cpp`
+- **spc** (1 connections) — `src/gui/PaintFiles.cpp`
+- **spectrum** (1 connections) — `src/gui/PaintFiles.cpp`
+- **ste** (1 connections) — `src/gui/PaintFiles.cpp`
+- **x** (1 connections) — `src/gui/PaintFiles.cpp`
+- **y** (1 connections) — `src/gui/PaintFiles.cpp`
+- **zoom** (1 connections) — `src/gui/PaintFiles.cpp`
 
 ## Relationships
 
-- [Community 98](Community_98.md) (6 shared connections)
-- [Community 899](Community_899.md) (6 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
-- [Community 175](Community_175.md) (3 shared connections)
-- [Community 68](Community_68.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 287](Community_287.md) (2 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
+- [Community 289](Community_289.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/M68kOperand.hpp`
-- `tests/breaklist_logic.cpp`
+- `src/gui/PaintFiles.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (88%)
-- INFERRED: 7 (12%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

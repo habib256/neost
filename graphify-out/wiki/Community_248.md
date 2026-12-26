@@ -1,65 +1,47 @@
 # Community 248
 
-> 60 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Shifter::glueSelfTest()** (28 connections) — `src/core/VideoGlue.cpp`
-- **Shifter::renderGlueFrame()** (21 connections) — `src/core/Shifter.cpp`
-- **.renderLine()** (15 connections) — `src/core/Shifter.hpp`
-- **Shifter::finishFrame()** (13 connections) — `src/core/Shifter.cpp`
-- **.rowPalettes()** (12 connections) — `src/core/Shifter.hpp`
-- **.resizeFor()** (11 connections) — `src/core/Shifter.hpp`
-- **Shifter::beginFrame()** (11 connections) — `src/core/Shifter.cpp`
-- **FrameGeometry** (10 connections) — `src/core/Shifter.hpp`
-- **.bordered()** (10 connections) — `src/core/Shifter.hpp`
-- **.decodeLineIndices()** (9 connections) — `src/core/Shifter.hpp`
-- **.scrollCounterAdvance()** (9 connections) — `src/core/Shifter.hpp`
-- **Shifter::spec512SelfTest()** (9 connections) — `src/core/Shifter.cpp`
-- **.syncGlueFrame()** (8 connections) — `src/core/Shifter.hpp`
-- **Shifter::glueBenchReplay()** (7 connections) — `src/core/VideoGlue.cpp`
-- **.rasterWidth()** (7 connections) — `src/core/Shifter.hpp`
-- **Shifter::renderFrame()** (7 connections) — `src/core/Shifter.cpp`
-- **Écarts ouverts** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.prefetchBytes()** (6 connections) — `src/core/Shifter.hpp`
-- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
-- **2. Le profil de départ (boot TOS 1.62, 300 trames)** (6 connections) — `docs/PERFORMANCE.md`
-- **.commitAnchor()** (5 connections) — `src/core/Shifter.hpp`
-- **.endVideoLine()** (5 connections) — `src/core/Shifter.hpp`
-- **.renderLineStart()** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::Shifter()** (5 connections) — `src/core/Shifter.cpp`
-- **Shifter::commitScanline()** (5 connections) — `src/core/VideoCounter.cpp`
-- *... and 35 more nodes in this community*
+- **run_fx68k_bench.py** (22 connections) — `tools/run_fx68k_bench.py`
+- **main()** (14 connections) — `tools/run_fx68k_bench.py`
+- **build()** (8 connections) — `tools/make_fx68k_programs.py`
+- **ipl_sweep()** (7 connections) — `tools/run_fx68k_bench.py`
+- **compare()** (5 connections) — `tools/run_fx68k_bench.py`
+- **run_one()** (5 connections) — `tools/run_fx68k_bench.py`
+- **build_fx68k()** (4 connections) — `tools/run_fx68k_bench.py`
+- **parse()** (4 connections) — `tools/run_fx68k_bench.py`
+- **main()** (3 connections) — `tools/make_fx68k_programs.py`
+- **first_frame_write()** (3 connections) — `tools/run_fx68k_bench.py`
+- **cut()** (2 connections) — `tools/run_fx68k_bench.py`
+- **fmt()** (2 connections) — `tools/run_fx68k_bench.py`
+- **need_rebuild()** (2 connections) — `tools/run_fx68k_bench.py`
+- **signature()** (2 connections) — `tools/run_fx68k_bench.py`
+- **skip()** (2 connections) — `tools/run_fx68k_bench.py`
+- **variants()** (2 connections) — `tools/run_fx68k_bench.py`
+- **Path** (2 connections)
+- **Même suite d'accès, puis mêmes INTERVALLES entre accès consécutifs. Comparer…** (1 connections) — `tools/run_fx68k_bench.py`
+- **(PC empilé, date de la 1re écriture de trame), la date étant relative au 1er…** (1 connections) — `tools/run_fx68k_bench.py`
+- **Pour chaque instant T de montée de la broche : quelle frontière prend l'IRQ,…** (1 connections) — `tools/run_fx68k_bench.py`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (41 shared connections)
-- [Community 183](Community_183.md) (20 shared connections)
-- [Community 176](Community_176.md) (14 shared connections)
-- [Community 447](Community_447.md) (13 shared connections)
-- [Community 779](Community_779.md) (6 shared connections)
-- [Community 222](Community_222.md) (5 shared connections)
-- [Community 645](Community_645.md) (5 shared connections)
-- [Community 296](Community_296.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 155](Community_155.md) (3 shared connections)
-- [Community 396](Community_396.md) (3 shared connections)
+- [Community 107](Community_107.md) (6 shared connections)
+- [Community 696](Community_696.md) (6 shared connections)
+- [Community 562](Community_562.md) (3 shared connections)
+- [Community 42](Community_42.md) (3 shared connections)
+- [Community 268](Community_268.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/PERFORMANCE.md`
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoCounter.cpp`
-- `src/core/VideoGlue.cpp`
+- `tools/make_fx68k_programs.py`
+- `tools/run_fx68k_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 167 (72%)
-- INFERRED: 64 (28%)
+- EXTRACTED: 56 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

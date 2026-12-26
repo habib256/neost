@@ -1,26 +1,24 @@
 # Community 864
 
-> 5 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **PalWrite** (5 connections) — `src/core/Videl.hpp`
-- **after** (1 connections) — `src/core/Videl.hpp`
-- **before** (1 connections) — `src/core/Videl.hpp`
-- **slot** (1 connections) — `src/core/Videl.hpp`
-- **x** (1 connections) — `src/core/Videl.hpp`
+- **retro_variable** (3 connections) — `src/libretro/libretro.h`
+- **key** (1 connections) — `src/libretro/libretro.h`
+- **value** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

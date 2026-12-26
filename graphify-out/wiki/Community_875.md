@@ -1,62 +1,66 @@
 # Community 875
 
-> 28 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **Tracer** (25 connections) — `src/core/Tracer.hpp`
-- **Tracer.cpp** (9 connections) — `src/core/Tracer.cpp`
-- **Tracer.hpp** (8 connections) — `src/core/Tracer.hpp`
-- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
+- **main()** (102 connections) — `src/headless/main_headless.cpp`
+- **Tracer** (23 connections) — `src/core/Tracer.hpp`
+- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
+- **falconCpuIs040()** (6 connections) — `src/core/MachineType.hpp`
 - **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **Tracer.hpp** (5 connections) — `src/core/Tracer.hpp`
-- **Cpu68k** (4 connections) — `src/core/Tracer.hpp`
-- **.close()** (3 connections) — `src/core/Tracer.hpp`
-- **.close()** (3 connections) — `src/core/Tracer.hpp`
-- **.~Tracer()** (3 connections) — `src/core/Tracer.hpp`
-- **Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **.falcon040()** (5 connections) — `src/core/Bus.hpp`
+- **.falconCpuConfig_()** (5 connections) — `src/core/Machine.hpp`
+- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
+- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
+- **.close()** (4 connections) — `src/core/Tracer.hpp`
+- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
+- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
+- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
+- **Cpu68k** (3 connections) — `src/core/Tracer.hpp`
+- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
+- **argFrame()** (3 connections) — `src/headless/main_headless.cpp`
 - **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
 - **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
 - **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
 - **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
 - **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
 - **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
-- **writePpm()** (2 connections) — `src/headless/Observe.hpp`
-- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
-- **string** (1 connections)
-- **FILE** (1 connections)
-- **count_** (1 connections) — `src/core/Tracer.hpp`
-- **cpu_** (1 connections) — `src/core/Tracer.hpp`
-- **f_** (1 connections) — `src/core/Tracer.hpp`
-- **logIrq_** (1 connections) — `src/core/Tracer.hpp`
-- *... and 3 more nodes in this community*
+- **.~Tracer()** (2 connections) — `src/core/Tracer.hpp`
+- **.shapeWrites()** (2 connections) — `src/core/YM2149.hpp`
+- **.YmDump()** (2 connections) — `src/headless/YmDump.hpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 100](Community_100.md) (6 shared connections)
+- [Community 757](Community_757.md) (11 shared connections)
+- [Community 102](Community_102.md) (9 shared connections)
+- [Community 49](Community_49.md) (8 shared connections)
+- [Community 290](Community_290.md) (8 shared connections)
+- [Community 69](Community_69.md) (7 shared connections)
+- [Community 36](Community_36.md) (6 shared connections)
+- [Community 98](Community_98.md) (5 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 163](Community_163.md) (5 shared connections)
+- [Community 40](Community_40.md) (4 shared connections)
 - [Community 183](Community_183.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 66](Community_66.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 - `src/core/Tracer.cpp`
 - `src/core/Tracer.hpp`
-- `src/headless/Observe.hpp`
+- `src/core/YM2149.hpp`
+- `src/headless/YmDump.hpp`
+- `src/headless/main_headless.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (80%)
-- INFERRED: 12 (20%)
+- EXTRACTED: 94 (54%)
+- INFERRED: 80 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

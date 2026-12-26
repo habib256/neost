@@ -1,61 +1,57 @@
 # Community 226
 
-> 41 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **DebugReport.cpp** (34 connections) — `src/core/DebugReport.cpp`
-- **Out** (22 connections) — `src/core/DebugReport.cpp`
-- **report()** (19 connections) — `src/core/DebugReport.cpp`
-- **Machine** (17 connections)
-- **dspView()** (16 connections) — `src/core/DebugReport.cpp`
-- **videlView()** (11 connections) — `src/core/DebugReport.cpp`
-- **ideView()** (10 connections) — `src/core/DebugReport.cpp`
-- **mmuView()** (10 connections) — `src/core/DebugReport.cpp`
-- **rtcView()** (10 connections) — `src/core/DebugReport.cpp`
-- **sccView()** (10 connections) — `src/core/DebugReport.cpp`
-- **views()** (9 connections) — `src/core/DebugReport.cpp`
-- **cpuView()** (8 connections) — `src/core/DebugReport.cpp`
-- **nvramLoad()** (8 connections) — `src/core/DebugReport.cpp`
-- **nvramStore()** (8 connections) — `src/core/DebugReport.cpp`
-- **string** (8 connections)
-- **NvramImage** (8 connections) — `src/core/DebugReport.hpp`
-- **mfpView()** (6 connections) — `src/core/DebugReport.cpp`
-- **available()** (5 connections) — `src/core/DebugReport.cpp`
-- **fpuView()** (5 connections) — `src/core/DebugReport.cpp`
-- **scuView()** (5 connections) — `src/core/DebugReport.cpp`
-- **translationLine()** (5 connections) — `src/core/DebugReport.cpp`
-- **parseHex()** (4 connections) — `src/core/DebugReport.cpp`
-- **toHex()** (4 connections) — `src/core/DebugReport.cpp`
-- **falconModeText()** (3 connections) — `src/core/DebugReport.cpp`
-- **nvramChecksumOk()** (3 connections) — `src/core/DebugReport.cpp`
-- *... and 16 more nodes in this community*
+- **CompDisks.cpp** (28 connections) — `src/io/CompDisks.cpp`
+- **string** (22 connections)
+- **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
+- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
+- **.find()** (9 connections) — `src/io/CompDisks.hpp`
+- **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
+- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
+- **.load()** (7 connections) — `src/io/CompDisks.hpp`
+- **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
+- **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
+- **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
+- **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
+- **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
+- **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
+- **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
+- **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
+- **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
+- **readText()** (4 connections) — `src/io/CompDisks.cpp`
+- **LocalIndex** (1 connections)
 
 ## Relationships
 
-- [Community 163](Community_163.md) (7 shared connections)
-- [Community 102](Community_102.md) (6 shared connections)
-- [Community 541](Community_541.md) (6 shared connections)
-- [Community 24](Community_24.md) (5 shared connections)
-- [Community 133](Community_133.md) (4 shared connections)
-- [Community 131](Community_131.md) (4 shared connections)
-- [Community 64](Community_64.md) (4 shared connections)
-- [Community 775](Community_775.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 49](Community_49.md) (3 shared connections)
-- [Community 284](Community_284.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
+- [Community 300](Community_300.md) (15 shared connections)
+- [Community 413](Community_413.md) (11 shared connections)
+- [Community 102](Community_102.md) (5 shared connections)
+- [Community 85](Community_85.md) (5 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DebugReport.cpp`
-- `src/core/DebugReport.hpp`
-- `src/io/Scc.hpp`
+- `src/io/CompDisks.cpp`
+- `src/io/CompDisks.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 120 (69%)
-- INFERRED: 54 (31%)
+- EXTRACTED: 91 (81%)
+- INFERRED: 21 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,39 +1,37 @@
 # Community 710
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **testAcsiPartitions()** (14 connections) — `tests/acsi_partitions_logic.cpp`
-- **.unmountTarget()** (12 connections) — `src/io/Acsi.hpp`
-- **.mount()** (11 connections) — `src/io/Acsi.hpp`
-- **.replaceImage()** (9 connections) — `src/io/Acsi.hpp`
-- **string** (3 connections)
-- **main()** (2 connections) — `tests/acsi_partitions_logic.cpp`
+- **Hypothèses ST dans le code — ce que le TT et le Falcon remettent en cause** (10 connections) — `docs/HYPOTHESES_ST.md`
+- **3. Types de machine** (4 connections) — `docs/HYPOTHESES_ST.md`
+- **5. Vidéo, par classe** (4 connections) — `docs/HYPOTHESES_ST.md`
+- **1. Masques d'adresse 24 bits** (3 connections) — `docs/HYPOTHESES_ST.md`
+- **Chiffrage** (2 connections) — `docs/HYPOTHESES_ST.md`
+- **4. Le 68000, hors du cœur** (1 connections) — `docs/HYPOTHESES_ST.md`
+- **6. Divers** (1 connections) — `docs/HYPOTHESES_ST.md`
 
 ## Relationships
 
-- [Community 103](Community_103.md) (17 shared connections)
-- [Community 548](Community_548.md) (3 shared connections)
-- [Community 64](Community_64.md) (2 shared connections)
-- [Community 775](Community_775.md) (2 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
 - [Community 834](Community_834.md) (2 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 53](Community_53.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 219](Community_219.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Acsi.hpp`
-- `tests/acsi_partitions_logic.cpp`
+- `docs/HYPOTHESES_ST.md`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (29%)
-- INFERRED: 30 (71%)
+- EXTRACTED: 9 (47%)
+- INFERRED: 10 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

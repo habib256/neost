@@ -1,18 +1,19 @@
 # Community 185
 
-> 43 nodes
+> 55 nodes
 
 ## Key Concepts
 
 - **PaintModel.cpp** (33 connections) — `src/core/PaintModel.cpp`
-- **Canvas** (19 connections) — `src/core/PaintModel.hpp`
-- **Surface** (11 connections) — `src/core/PaintModel.hpp`
+- **Canvas** (18 connections) — `src/core/PaintModel.hpp`
 - **beginStroke()** (11 connections) — `src/gui/PaintEditor.cpp`
 - **previewShape()** (11 connections) — `src/gui/PaintEditor.cpp`
+- **Surface** (10 connections) — `src/core/PaintModel.hpp`
+- **BusMemory** (10 connections) — `src/core/PaintModel.hpp`
 - **.setPixel()** (10 connections) — `src/core/PaintModel.hpp`
 - **.paste()** (9 connections) — `src/core/PaintModel.hpp`
 - **continueStroke()** (9 connections) — `src/gui/PaintEditor.cpp`
-- **Memory** (8 connections) — `src/core/PaintModel.hpp`
+- **Memory** (7 connections) — `src/core/PaintModel.hpp`
 - **.ellipse()** (7 connections) — `src/core/PaintModel.hpp`
 - **.fill()** (7 connections) — `src/core/PaintModel.hpp`
 - **.paintSpan()** (7 connections) — `src/core/PaintModel.hpp`
@@ -27,24 +28,21 @@
 - **.line()** (5 connections) — `src/core/PaintModel.hpp`
 - **.rect()** (5 connections) — `src/core/PaintModel.hpp`
 - **.read()** (5 connections) — `src/core/PaintModel.hpp`
-- **fillPattern()** (5 connections) — `src/gui/PaintEditor.cpp`
-- **strokeColor()** (5 connections) — `src/gui/PaintEditor.cpp`
-- *... and 18 more nodes in this community*
+- **commitStroke()** (5 connections) — `src/gui/PaintEditor.cpp`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 182](Community_182.md) (19 shared connections)
-- [Community 746](Community_746.md) (18 shared connections)
-- [Community 136](Community_136.md) (8 shared connections)
-- [Community 418](Community_418.md) (7 shared connections)
-- [Community 770](Community_770.md) (2 shared connections)
-- [Community 183](Community_183.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 645](Community_645.md) (1 shared connections)
-- [Community 750](Community_750.md) (1 shared connections)
+- [Community 746](Community_746.md) (25 shared connections)
+- [Community 757](Community_757.md) (16 shared connections)
+- [Community 182](Community_182.md) (14 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
 - [Community 79](Community_79.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 120 (75%)
-- INFERRED: 40 (25%)
+- EXTRACTED: 137 (77%)
+- INFERRED: 41 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,53 +1,51 @@
 # Community 197
 
-> 16 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Audio** (21 connections) — `docs/IMPLEMENTED.md`
-- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (12 connections) — `CHANGELOG.md`
-- **.resbReset()** (6 connections) — `src/core/DmaSound.hpp`
-- **.fifoRefill()** (5 connections) — `src/core/DmaSound.hpp`
-- **.liveCounter()** (5 connections) — `src/core/DmaSound.hpp`
-- **.lmcYmFactor()** (4 connections) — `src/core/DmaSound.hpp`
-- **.onHbl()** (4 connections) — `src/core/DmaSound.hpp`
-- **.startNewFrame()** (4 connections) — `src/core/DmaSound.hpp`
-- **.setOutputScale()** (3 connections) — `src/core/YM2149.hpp`
-- **2026-12-05 — DSP56001 : erreurs du SSI d'après le manuel, rustine d'Hatari retirée** (3 connections) — `CHANGELOG.md`
-- **Le fetch du son DMA se mesure enfin — et c'est l'oracle qui ne se reproduit pas (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.fifoSetStereo()** (2 connections) — `src/core/DmaSound.hpp`
-- **.updateDac()** (2 connections) — `src/core/DmaSound.hpp`
-- **.dacTable()** (2 connections) — `src/core/YM2149.hpp`
+- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **live** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **psg** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **sched** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 
 ## Relationships
 
-- [Community 13](Community_13.md) (8 shared connections)
-- [Community 802](Community_802.md) (5 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 49](Community_49.md) (4 shared connections)
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 779](Community_779.md) (3 shared connections)
-- [Community 85](Community_85.md) (3 shared connections)
-- [Community 764](Community_764.md) (2 shared connections)
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 95](Community_95.md) (2 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
+- [Community 264](Community_264.md) (5 shared connections)
+- [Community 593](Community_593.md) (5 shared connections)
+- [Community 34](Community_34.md) (3 shared connections)
+- [Community 661](Community_661.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/DmaSound.hpp`
-- `src/core/YM2149.hpp`
+- `tests/stx_raw_track_wrap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (22%)
-- INFERRED: 57 (78%)
+- EXTRACTED: 37 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

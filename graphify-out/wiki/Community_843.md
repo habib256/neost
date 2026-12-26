@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Result** (4 connections) — `src/io/UsbDevice.hpp`
-- **Ack** (1 connections) — `src/io/UsbDevice.hpp`
-- **Nak** (1 connections) — `src/io/UsbDevice.hpp`
-- **Stall** (1 connections) — `src/io/UsbDevice.hpp`
+- **Precomp** (4 connections) — `src/util/HostPath.cpp`
+- **base** (1 connections) — `src/util/HostPath.cpp`
+- **comb** (1 connections) — `src/util/HostPath.cpp`
+- **pre** (1 connections) — `src/util/HostPath.cpp`
 
 ## Relationships
 
-- [Community 22](Community_22.md) (1 shared connections)
+- [Community 75](Community_75.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/UsbDevice.hpp`
+- `src/util/HostPath.cpp`
 
 ## Audit Trail
 

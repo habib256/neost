@@ -1,42 +1,38 @@
 # Community 413
 
-> 14 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **.currentMode()** (10 connections) — `src/core/Videl.hpp`
-- **.read8()** (10 connections) — `src/core/Videl.hpp`
-- **.ramWait16()** (8 connections) — `src/core/Videl.hpp`
-- **Videl::counter()** (8 connections) — `src/core/Videl.cpp`
-- **.lineDisplayed()** (6 connections) — `src/core/Videl.hpp`
-- **.locate()** (6 connections) — `src/core/Videl.hpp`
-- **beam_** (6 connections) — `src/core/Videl.hpp`
-- **.beamInDe()** (5 connections) — `src/core/Videl.hpp`
-- **.lineAddress()** (5 connections) — `src/core/Videl.hpp`
-- **Videl::logBorder()** (5 connections) — `src/core/Videl.cpp`
-- **.logPalette()** (4 connections) — `src/core/Videl.hpp`
-- **Videl::bpp()** (4 connections) — `src/core/Videl.cpp`
-- **Videl::latchMode()** (4 connections) — `src/core/Videl.cpp`
-- **.counter()** (3 connections) — `src/core/Videl.hpp`
+- **Reader** (17 connections) — `src/io/CompDisks.cpp`
+- **.skipValue()** (8 connections) — `src/io/CompDisks.cpp`
+- **.eat()** (6 connections) — `src/io/CompDisks.cpp`
+- **.str()** (6 connections) — `src/io/CompDisks.cpp`
+- **.ws()** (6 connections) — `src/io/CompDisks.cpp`
+- **.take()** (4 connections) — `src/io/CompDisks.cpp`
+- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
+- **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
+- **.atEnd()** (3 connections) — `src/io/CompDisks.cpp`
+- **.isSpace()** (2 connections) — `src/io/CompDisks.cpp`
+- **.Reader()** (2 connections) — `src/io/CompDisks.cpp`
+- **.fail()** (2 connections) — `src/io/CompDisks.cpp`
+- **.digits()** (2 connections) — `src/io/CompDisks.cpp`
+- **.hex4()** (2 connections) — `src/io/CompDisks.cpp`
+- **size_t** (1 connections)
+- **i_** (1 connections) — `src/io/CompDisks.cpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (14 shared connections)
-- [Community 245](Community_245.md) (13 shared connections)
-- [Community 284](Community_284.md) (10 shared connections)
-- [Community 373](Community_373.md) (5 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 360](Community_360.md) (1 shared connections)
+- [Community 226](Community_226.md) (11 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.cpp`
-- `src/core/Videl.hpp`
+- `src/io/CompDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (58%)
-- INFERRED: 27 (42%)
+- EXTRACTED: 40 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

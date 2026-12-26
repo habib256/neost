@@ -1,43 +1,52 @@
 # Community 711
 
-> 11 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **produceAudioFrame()** (9 connections) — `src/web/main_web.cpp`
+- **mainLoopBody()** (7 connections) — `src/web/main_web.cpp`
 - **neost_web_parked_frame()** (7 connections) — `src/web/main_web.cpp`
 - **runDueFrames()** (7 connections) — `src/web/main_web.cpp`
-- **neost_touch_tap()** (6 connections) — `src/web/main_web.cpp`
-- **neost_touch_buttons()** (5 connections) — `src/web/main_web.cpp`
+- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
+- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
 - **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
-- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
-- **touchRight()** (5 connections) — `src/web/main_web.cpp`
-- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
+- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
 - **wsAfterFrame()** (4 connections) — `src/web/main_web.cpp`
+- **.normalizeAutoStartProgram()** (3 connections) — `src/io/GemdosHd.hpp`
+- **neost_web_park_due()** (3 connections) — `src/web/main_web.cpp`
+- **pollHostInput()** (3 connections) — `src/web/main_web.cpp`
 - **wsBeforeFrame()** (3 connections) — `src/web/main_web.cpp`
+- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
+- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
+- **function** (2 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (16 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
+- [Community 68](Community_68.md) (21 shared connections)
 - [Community 668](Community_668.md) (2 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
-- [Community 834](Community_834.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 568](Community_568.md) (1 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
 - [Community 735](Community_735.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `src/io/GemdosHd.hpp`
 - `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (84%)
-- INFERRED: 7 (16%)
+- EXTRACTED: 49 (89%)
+- INFERRED: 6 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

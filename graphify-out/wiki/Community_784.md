@@ -1,32 +1,38 @@
 # Community 784
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **LevelEntry** (12 connections) — `src/core/EmulationLevels.hpp`
-- **group** (1 connections) — `src/core/EmulationLevels.hpp`
-- **id** (1 connections) — `src/core/EmulationLevels.hpp`
-- **level** (1 connections) — `src/core/EmulationLevels.hpp`
-- **modelled** (1 connections) — `src/core/EmulationLevels.hpp`
-- **name** (1 connections) — `src/core/EmulationLevels.hpp`
-- **note** (1 connections) — `src/core/EmulationLevels.hpp`
-- **presence** (1 connections) — `src/core/EmulationLevels.hpp`
+- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
+- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
+- **tag** (1 connections) — `src/core/Bus.hpp`
+- **valid** (1 connections) — `src/core/Bus.hpp`
+- **value** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 672](Community_672.md) (3 shared connections)
-- [Community 306](Community_306.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 203](Community_203.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 258](Community_258.md) (1 shared connections)
+- [Community 299](Community_299.md) (1 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 212](Community_212.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmulationLevels.hpp`
+- `CHANGELOG.md`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (33%)
+- INFERRED: 10 (67%)
 - AMBIGUOUS: 0 (0%)
 
 ---

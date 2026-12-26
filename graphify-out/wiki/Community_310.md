@@ -1,10 +1,10 @@
 # Community 310
 
-> 36 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **State** (38 connections) — `src/io/Dsp56001Core.hpp`
+- **State** (39 connections) — `src/io/Dsp56001Core.hpp`
 - **access_to_ext_memory** (1 connections) — `src/io/Dsp56001Core.hpp`
 - **agu_move_indirect_instr** (1 connections) — `src/io/Dsp56001Core.hpp`
 - **agu_pipeline_reg** (1 connections) — `src/io/Dsp56001Core.hpp`
@@ -29,7 +29,7 @@
 - **interrupt_pipeline_count** (1 connections) — `src/io/Dsp56001Core.hpp`
 - **interrupt_save_pc** (1 connections) — `src/io/Dsp56001Core.hpp`
 - **interrupt_state** (1 connections) — `src/io/Dsp56001Core.hpp`
-- *... and 11 more nodes in this community*
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
@@ -43,7 +43,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 38 (100%)
+- EXTRACTED: 39 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,32 +1,33 @@
 # Community 632
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
-- **w()** (4 connections) — `tools/make_poll_entry_test.py`
-- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
-- **bra_s()** (2 connections) — `tools/make_poll_entry_test.py`
-- **l()** (2 connections) — `tools/make_poll_entry_test.py`
-- **label()** (2 connections) — `tools/make_poll_entry_test.py`
-- **wsum()** (2 connections) — `tools/make_poll_entry_test.py`
+- **Rig** (12 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.bootDue()** (2 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **scheduler** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 42](Community_42.md) (4 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
+- [Community 593](Community_593.md) (3 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 661](Community_661.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_poll_entry_test.py`
+- `tests/ikbd_sci_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

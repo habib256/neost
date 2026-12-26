@@ -1,72 +1,54 @@
 # Community 349
 
-> 48 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **.reset()** (72 connections) — `src/core/Machine.hpp`
-- **.hardReset()** (62 connections) — `src/core/Machine.hpp`
-- **bus030_logic.cpp** (21 connections) — `tests/bus030_logic.cpp`
-- **stepTimes()** (19 connections) — `tests/bus030_logic.cpp`
-- **testBus030Cycles()** (18 connections) — `tests/bus030_logic.cpp`
-- **romWith()** (17 connections) — `tests/bus030_logic.cpp`
-- **expect()** (15 connections) — `tests/bus030_logic.cpp`
-- **.reset()** (14 connections) — `src/core/Blitter.hpp`
-- **testFalconDspStreamResume()** (12 connections) — `tests/bus030_logic.cpp`
-- **testFalconMoveCache()** (11 connections) — `tests/bus030_logic.cpp`
-- **.resetFalconIo()** (10 connections) — `src/core/Bus.hpp`
-- **.setBlitterLine()** (10 connections) — `src/io/Mfp.hpp`
-- **testTtSubroutineStack()** (10 connections) — `tests/bus030_logic.cpp`
-- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (10 connections) — `docs/IMPLEMENTED.md`
-- **.setMegaSteSpeed()** (9 connections) — `src/core/Cpu68k.hpp`
-- **testFalconDspWordRead()** (9 connections) — `tests/bus030_logic.cpp`
-- **testFalconFieaCache()** (9 connections) — `tests/bus030_logic.cpp`
-- **testFalconFullFormatCache()** (9 connections) — `tests/bus030_logic.cpp`
-- **testFalconOperands()** (9 connections) — `tests/bus030_logic.cpp`
-- **testTtImmediateRegister()** (9 connections) — `tests/bus030_logic.cpp`
-- **testFalcon()** (8 connections) — `tests/bus030_logic.cpp`
-- **testFalconCacheCase()** (8 connections) — `tests/bus030_logic.cpp`
-- **testTt()** (8 connections) — `tests/bus030_logic.cpp`
-- **testTtCompareDisplacement()** (8 connections) — `tests/bus030_logic.cpp`
-- **testTtMovepStRam()** (8 connections) — `tests/bus030_logic.cpp`
-- *... and 23 more nodes in this community*
+- **testDebuggerTools()** (15 connections) — `tests/debugger_tools_logic.cpp`
+- **check()** (12 connections) — `tests/debugger_tools_logic.cpp`
+- **testStepBack()** (10 connections) — `tests/debugger_tools_logic.cpp`
+- **.detach()** (8 connections) — `src/core/StepBack.hpp`
+- **testStepBackGemdos()** (8 connections) — `tests/debugger_tools_logic.cpp`
+- **0.7.9 — Débogueur complet, Paint editor, Workstation en un clic, serveur MCP (2026-12-20)** (7 connections) — `CHANGELOG.md`
+- **.setInputTap()** (6 connections) — `src/core/Machine.hpp`
+- **.clear()** (5 connections) — `src/core/StepBack.hpp`
+- **fileText()** (4 connections) — `tests/debugger_tools_logic.cpp`
+- **hashOf()** (4 connections) — `tests/debugger_tools_logic.cpp`
+- **testExpr()** (3 connections) — `tests/debugger_tools_logic.cpp`
+- **testHandWritten()** (3 connections) — `tests/debugger_tools_logic.cpp`
+- **testRoundTrip()** (3 connections) — `tests/debugger_tools_logic.cpp`
+- **.initFromHostTime()** (2 connections) — `src/io/Rtc.hpp`
+- **string** (2 connections)
+- **path** (1 connections)
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 10](Community_10.md) (38 shared connections)
-- [Community 27](Community_27.md) (12 shared connections)
-- [Community 71](Community_71.md) (10 shared connections)
-- [Community 6](Community_6.md) (10 shared connections)
-- [Community 85](Community_85.md) (10 shared connections)
-- [Community 49](Community_49.md) (8 shared connections)
-- [Community 26](Community_26.md) (8 shared connections)
-- [Community 20](Community_20.md) (7 shared connections)
-- [Community 593](Community_593.md) (7 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 24](Community_24.md) (5 shared connections)
-- [Community 775](Community_775.md) (5 shared connections)
+- [Community 228](Community_228.md) (10 shared connections)
+- [Community 757](Community_757.md) (9 shared connections)
+- [Community 98](Community_98.md) (8 shared connections)
+- [Community 213](Community_213.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 147](Community_147.md) (2 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `extern/moira/NEOST_VENDOR.md`
-- `src/core/Blitter.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Crossbar.hpp`
 - `src/core/Machine.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/Scc.hpp`
-- `src/io/Scu.hpp`
-- `tests/bus030_logic.cpp`
-- `tests/fdc_timing_logic.cpp`
+- `src/core/StepBack.hpp`
+- `src/io/Rtc.hpp`
+- `tests/debugger_tools_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 132 (39%)
-- INFERRED: 205 (61%)
+- EXTRACTED: 45 (65%)
+- INFERRED: 24 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

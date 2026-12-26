@@ -1,36 +1,37 @@
 # Community 559
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
-- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
-- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
-- **vector** (2 connections)
-- **Bus** (1 connections)
-- **DmaSound** (1 connections)
-- **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **.control()** (8 connections) — `src/io/EscpPrinter.hpp`
+- **.printChar()** (8 connections) — `src/io/EscpPrinter.hpp`
+- **.lineFeed()** (7 connections) — `src/io/EscpPrinter.hpp`
+- **EscpPrinter::finishArgs()** (6 connections) — `src/io/EscpPrinter.cpp`
+- **.charAdvance()** (5 connections) — `src/io/EscpPrinter.hpp`
+- **.carriageReturn()** (4 connections) — `src/io/EscpPrinter.hpp`
+- **.newPage()** (4 connections) — `src/io/EscpPrinter.hpp`
+- **.beginGraphics()** (3 connections) — `src/io/EscpPrinter.hpp`
+- **.horizontalTab()** (2 connections) — `src/io/EscpPrinter.hpp`
+- **.beginChar()** (2 connections) — `src/io/EscpPrinter.hpp`
+- **EscpPrinter::eject()** (2 connections) — `src/io/EscpPrinter.cpp`
+- **EscpPrinter::setTabs()** (2 connections) — `src/io/EscpPrinter.cpp`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 149](Community_149.md) (11 shared connections)
+- [Community 115](Community_115.md) (9 shared connections)
+- [Community 648](Community_648.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dmasound_mono_logic.cpp`
+- `src/io/EscpPrinter.cpp`
+- `src/io/EscpPrinter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 16 (43%)
+- INFERRED: 21 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

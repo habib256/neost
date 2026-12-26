@@ -1,69 +1,78 @@
 # Community 27
 
-> 223 nodes
+> 250 nodes
 
 ## Key Concepts
 
-- **Cpu68k** (388 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k** (334 connections) — `src/core/Cpu68k.hpp`
 - **Cpu68k.cpp** (182 connections) — `src/core/Cpu68k.cpp`
 - **.getClock()** (20 connections) — `extern/moira/Moira/Moira.h`
+- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
 - **.addBusWaitCycles()** (15 connections) — `src/core/Cpu68k.hpp`
 - **busOfClock()** (15 connections) — `src/core/Cpu68k.cpp`
 - **.activate()** (14 connections) — `src/core/Cpu68k.hpp`
 - **neostUpdateIpl()** (14 connections) — `src/core/Cpu68k.cpp`
+- **.serialize()** (13 connections) — `src/core/Cpu68k.hpp`
+- **willInterrupt()** (13 connections) — `src/core/Cpu68k.cpp`
+- **NeostMoira** (12 connections) — `src/core/Cpu68k.cpp`
+- **.MegaSteRig()** (12 connections) — `tests/blitter_rmw_logic.cpp`
+- **serialize030()** (12 connections) — `src/core/Cpu68k.cpp`
+- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
 - **syncElapsed()** (11 connections) — `src/core/Cpu68k.cpp`
-- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
+- **CpuCore** (10 connections) — `src/core/Cpu68k.hpp`
 - **.busClockNow()** (10 connections) — `src/core/Cpu68k.hpp`
-- **.normalizeWatchRange()** (9 connections) — `src/core/Cpu68k.hpp`
-- **Fault** (7 connections) — `src/core/Cpu68k.hpp`
-- **HeatAccess** (7 connections) — `src/core/Cpu68k.hpp`
-- **IrqMode** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.setBusSpeed()** (7 connections) — `src/core/Cpu68k.hpp`
-- **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::raiseHbl()** (7 connections) — `src/core/Cpu68k.cpp`
-- **Cpu68k::raiseVbl()** (7 connections) — `src/core/Cpu68k.cpp`
-- **cpuTicks()** (7 connections) — `src/core/Cpu68k.cpp`
-- **recomputePinNextDue()** (7 connections) — `src/core/Cpu68k.cpp`
-- **.armHblPinAt()** (6 connections) — `src/core/Cpu68k.hpp`
-- **.armVblPinAt()** (6 connections) — `src/core/Cpu68k.hpp`
-- **.setScheduler()** (6 connections) — `src/core/Cpu68k.hpp`
-- **pinsAtCycle()** (6 connections) — `src/core/Cpu68k.cpp`
-- **readIrqVector()** (6 connections) — `src/core/Cpu68k.cpp`
-- *... and 198 more nodes in this community*
+- **Patches de NeoST à vérifier à chaque import** (10 connections) — `docs/CPU_SWAP_GATE.md`
+- **Convergence Moira ↔ WinUAE — chantier « full timing-engine » (beam-sync)** (10 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
+- **.parseCore()** (9 connections) — `src/core/Cpu68k.hpp`
+- **serialize040()** (9 connections) — `src/core/Cpu68k.cpp`
+- **serializeState()** (9 connections) — `src/core/Cpu68k.cpp`
+- **Méthodes surchargées** (9 connections) — `docs/CPU_SWAP_GATE.md`
+- **.addPsgWaitCycles()** (8 connections) — `src/core/Cpu68k.hpp`
+- *... and 225 more nodes in this community*
 
 ## Relationships
 
-- [Community 98](Community_98.md) (46 shared connections)
-- [Community 20](Community_20.md) (31 shared connections)
-- [Community 26](Community_26.md) (21 shared connections)
-- [Community 10](Community_10.md) (17 shared connections)
-- [Community 296](Community_296.md) (16 shared connections)
-- [Community 775](Community_775.md) (14 shared connections)
-- [Community 118](Community_118.md) (14 shared connections)
-- [Community 6](Community_6.md) (14 shared connections)
-- [Community 14](Community_14.md) (13 shared connections)
-- [Community 49](Community_49.md) (12 shared connections)
-- [Community 349](Community_349.md) (12 shared connections)
-- [Community 66](Community_66.md) (12 shared connections)
+- [Community 98](Community_98.md) (66 shared connections)
+- [Community 14](Community_14.md) (54 shared connections)
+- [Community 71](Community_71.md) (47 shared connections)
+- [Community 10](Community_10.md) (42 shared connections)
+- [Community 20](Community_20.md) (39 shared connections)
+- [Community 102](Community_102.md) (21 shared connections)
+- [Community 899](Community_899.md) (19 shared connections)
+- [Community 66](Community_66.md) (13 shared connections)
+- [Community 2](Community_2.md) (13 shared connections)
+- [Community 5](Community_5.md) (11 shared connections)
+- [Community 292](Community_292.md) (10 shared connections)
+- [Community 475](Community_475.md) (8 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `DEV.md`
+- `docs/CPU_SWAP_GATE.md`
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/IMPLEMENTED.md`
+- `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- `docs/PERFORMANCE.md`
+- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
 - `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/gui/App.cpp`
 - `src/io/Fdc.cpp`
-- `tests/fdc_force_interrupt_logic.cpp`
+- `tests/blitter_rmw_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 525 (66%)
-- INFERRED: 272 (34%)
+- EXTRACTED: 580 (59%)
+- INFERRED: 399 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

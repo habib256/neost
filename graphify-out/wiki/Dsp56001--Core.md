@@ -1,6 +1,6 @@
 # Dsp56001::Core
 
-> God node · 873 connections · `src/io/Dsp56001Core.hpp`
+> God node · 875 connections · `src/io/Dsp56001Core.hpp`
 
 **Community:** [Community 31](Community_31.md)
 
@@ -53,9 +53,9 @@
 - .dsp_abs56() `EXTRACTED`
 - Dsp56001::Core::opcode8h_0() `EXTRACTED`
 - .dsp_stack_pop() `EXTRACTED`
-- .dsp_asl56() `EXTRACTED`
 - Dsp56001::Core::read_memory() `EXTRACTED`
-- *…and 818 more `method` connection(s) not listed (lowest-degree first to go)*
+- .dsp_asl56() `EXTRACTED`
+- *…and 820 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - Op `EXTRACTED`

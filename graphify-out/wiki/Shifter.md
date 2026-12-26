@@ -1,13 +1,12 @@
 # Shifter
 
-> God node · 357 connections · `src/core/Shifter.hpp`
+> God node · 334 connections · `src/core/Shifter.hpp`
 
 **Community:** [Community 5](Community_5.md)
 
 ## Connections by Relation
 
 ### contains
-- Shifter.hpp `EXTRACTED`
 - Shifter.hpp `EXTRACTED`
 - GlueProbe `EXTRACTED`
 - ColorWrite `EXTRACTED`
@@ -19,6 +18,11 @@
 - beamClock_ `EXTRACTED`
 - Mode `EXTRACTED`
 - hblShorten_ `EXTRACTED`
+- ttGeometry_ `EXTRACTED`
+- ttResolution_ `EXTRACTED`
+- ttDepth_ `EXTRACTED`
+- ttPitch_ `EXTRACTED`
+- ttWidth_ `EXTRACTED`
 - ttDrawLine_ `EXTRACTED`
 - ttDrawPixel_ `EXTRACTED`
 - ttFrameBase_ `EXTRACTED`
@@ -29,11 +33,6 @@
 - nativeWidth_ `EXTRACTED`
 - nativeActiveH_ `EXTRACTED`
 - nativeActiveW_ `EXTRACTED`
-- nativeActiveX_ `EXTRACTED`
-- nativeActiveY_ `EXTRACTED`
-- nativeVidelColumnUnits_ `EXTRACTED`
-- nativeVidelRowUnits_ `EXTRACTED`
-- nativeVidelLeft_ `EXTRACTED`
 - *…and 75 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### inherits
@@ -60,7 +59,7 @@
 - .rowPalettes() `EXTRACTED`
 - Shifter::writeVideoCounterByte() `EXTRACTED`
 - Shifter::beginFrame() `EXTRACTED`
-- *…and 197 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 176 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - appInit() `INFERRED`
@@ -83,7 +82,7 @@
 - beginDraw() `INFERRED`
 - Machine::finalizeFrame_() `INFERRED`
 - loadAdoptingWakeState() `INFERRED`
-- *…and 19 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 18 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

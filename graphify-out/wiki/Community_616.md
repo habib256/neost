@@ -1,30 +1,39 @@
 # Community 616
 
-> 8 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Phase** (8 connections) — `src/WorkstationBoot.hpp`
-- **Alert** (1 connections) — `src/WorkstationBoot.hpp`
-- **Confirm** (1 connections) — `src/WorkstationBoot.hpp`
-- **Idle** (1 connections) — `src/WorkstationBoot.hpp`
-- **Keys** (1 connections) — `src/WorkstationBoot.hpp`
-- **NoAlert** (1 connections) — `src/WorkstationBoot.hpp`
-- **NoAnswer** (1 connections) — `src/WorkstationBoot.hpp`
-- **Waiting** (1 connections) — `src/WorkstationBoot.hpp`
+- **HayesModem::poll()** (15 connections) — `src/net/HayesModem.cpp`
+- **.onDtr()** (6 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::answer()** (6 connections) — `src/net/HayesModem.cpp`
+- **.busy()** (6 connections) — `src/net/HayesModem.hpp`
+- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
+- **.dtrDropped()** (3 connections) — `src/net/HayesModem.hpp`
+- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
+- **.sendConnect()** (3 connections) — `src/net/HayesModem.hpp`
+- **.pollRing()** (2 connections) — `src/net/HayesModem.hpp`
 
 ## Relationships
 
-- [Community 382](Community_382.md) (1 shared connections)
+- [Community 48](Community_48.md) (15 shared connections)
+- [Community 56](Community_56.md) (9 shared connections)
+- [Community 170](Community_170.md) (2 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
+- [Community 875](Community_875.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
 
 ## Source Files
 
-- `src/WorkstationBoot.hpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 33 (79%)
+- INFERRED: 9 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

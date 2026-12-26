@@ -1,63 +1,43 @@
 # Community 467
 
-> 39 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **SymbolTable** (30 connections) — `src/core/Symbols.hpp`
-- **Symbols.cpp** (22 connections) — `src/core/Symbols.cpp`
-- **.lookup()** (18 connections) — `src/core/Symbols.hpp`
-- **.nameFor()** (15 connections) — `src/core/Symbols.hpp`
-- **applyDebugLaunch()** (14 connections) — `src/gui/AppInit.cpp`
-- **.load()** (13 connections) — `src/core/Symbols.hpp`
-- **testElfDwarf()** (10 connections) — `tests/debugger_tools_logic.cpp`
-- **string** (9 connections)
-- **.count()** (8 connections) — `src/core/Symbols.hpp`
-- **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
-- **testRealElf()** (7 connections) — `tests/debugger_tools_logic.cpp`
-- **.lineFor()** (6 connections) — `src/core/Symbols.hpp`
-- **charconv** (6 connections)
-- **Sym** (5 connections) — `src/core/Symbols.hpp`
-- **.addressOfLine()** (5 connections) — `src/core/Symbols.hpp`
-- **.loadElf()** (5 connections) — `src/core/Symbols.hpp`
-- **.loadSymText()** (5 connections) — `src/core/Symbols.hpp`
-- **.all()** (5 connections) — `src/core/Symbols.hpp`
-- **.lastError()** (5 connections) — `src/core/Symbols.hpp`
-- **lower()** (5 connections) — `src/core/Symbols.cpp`
-- **Débogueur du bureau : démarrer sur une scène, dispositions** (5 connections) — `DEV.md`
-- **.finalize()** (4 connections) — `src/core/Symbols.hpp`
-- **SymbolTable::finalize()** (3 connections) — `src/core/Symbols.cpp`
-- **string** (3 connections)
-- **SymbolTable::clear()** (2 connections) — `src/core/Symbols.cpp`
-- *... and 14 more nodes in this community*
+- **run_bus030_bench.py** (20 connections) — `tools/run_bus030_bench.py`
+- **main()** (7 connections) — `tools/run_bus030_bench.py`
+- **bus030_prg()** (5 connections) — `tools/run_bus030_bench.py`
+- **entracte_prg()** (5 connections) — `tools/run_bus030_bench.py`
+- **prg()** (4 connections) — `tools/run_bus030_bench.py`
+- **w()** (4 connections) — `tools/run_bus030_bench.py`
+- **dsp_width_cases()** (3 connections) — `tools/run_bus030_bench.py`
+- **falcon_nvram_hex()** (3 connections) — `tools/run_bus030_bench.py`
+- **run()** (3 connections) — `tools/run_bus030_bench.py`
+- **machines()** (2 connections) — `tools/run_bus030_bench.py`
+- **run_hatari_widths()** (2 connections) — `tools/run_bus030_bench.py`
+- **En-tête GEMDOS $601A ; drapeaux 7 (chargement, Malloc et pile en TT-RAM) si…** (1 connections) — `tools/run_bus030_bench.py`
+- **Copie la routine sur une adresse multiple de 16 (comme $1F400), vide les…** (1 connections) — `tools/run_bus030_bench.py`
+- **Banc des cycles de bus du 68030 (Falcon, TT) : boucles chronométrées par la…** (1 connections) — `tools/run_bus030_bench.py`
+- **NVRAM d'usine de NeoST, mode de démarrage `boot_mode` (cf. run_falcon_demos.py).** (1 connections) — `tools/run_bus030_bench.py`
 
 ## Relationships
 
-- [Community 98](Community_98.md) (19 shared connections)
-- [Community 121](Community_121.md) (6 shared connections)
-- [Community 136](Community_136.md) (5 shared connections)
-- [Community 100](Community_100.md) (4 shared connections)
-- [Community 85](Community_85.md) (4 shared connections)
-- [Community 228](Community_228.md) (4 shared connections)
-- [Community 52](Community_52.md) (3 shared connections)
-- [Community 775](Community_775.md) (3 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 213](Community_213.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
+- [Community 696](Community_696.md) (4 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/core/Symbols.cpp`
-- `src/core/Symbols.hpp`
-- `src/gui/AppInit.cpp`
-- `tests/debugger_tools_logic.cpp`
+- `tools/run_bus030_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (59%)
-- INFERRED: 63 (41%)
+- EXTRACTED: 35 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,13 +1,12 @@
 # Bus
 
-> God node · 358 connections · `src/core/Bus.hpp`
+> God node · 344 connections · `src/core/Bus.hpp`
 
 **Community:** [Community 14](Community_14.md)
 
 ## Connections by Relation
 
 ### contains
-- Bus.hpp `EXTRACTED`
 - Bus.hpp `EXTRACTED`
 - MmioSlot `EXTRACTED`
 - IoBlock `EXTRACTED`
@@ -46,8 +45,8 @@
 - .addressMask() `EXTRACTED`
 - .read16() `EXTRACTED`
 - .peekMapped8() `EXTRACTED`
-- .videl() `EXTRACTED`
 - .read8Slow() `EXTRACTED`
+- .videl() `EXTRACTED`
 - .normalizeAddress() `EXTRACTED`
 - .mmuTranslate() `EXTRACTED`
 - .wide32() `EXTRACTED`
@@ -55,11 +54,11 @@
 - .peek8() `EXTRACTED`
 - .read32() `EXTRACTED`
 - .write8Slow() `EXTRACTED`
+- Bus::peripheralReset() `EXTRACTED`
 - .dmaWrite8() `EXTRACTED`
 - .busFaultN() `EXTRACTED`
 - .mmioWrite8() `EXTRACTED`
-- .ttRtc() `EXTRACTED`
-- *…and 207 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 194 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - main() `EXTRACTED`
@@ -67,13 +66,13 @@
 - .serializeState() `INFERRED`
 - .reset() `INFERRED`
 - testTosImageLoad() `INFERRED`
-- TtRtc `EXTRACTED`
 - .hardReset() `INFERRED`
+- TtRtc `EXTRACTED`
 - .reconfigure() `INFERRED`
-- FalconNvram `EXTRACTED`
 - TtScsi `EXTRACTED`
-- testMmuMapping() `INFERRED`
+- FalconNvram `EXTRACTED`
 - drawStatusBar() `INFERRED`
+- testMmuMapping() `INFERRED`
 - .stateMatchesSession_() `INFERRED`
 - FalconTrace `EXTRACTED`
 - testFalconScsi() `INFERRED`

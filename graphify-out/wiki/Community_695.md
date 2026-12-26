@@ -1,31 +1,32 @@
 # Community 695
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **make_blitter_test.py** (8 connections) — `tools/make_blitter_test.py`
-- **dbra()** (3 connections) — `tools/make_blitter_test.py`
-- **w()** (3 connections) — `tools/make_blitter_test.py`
-- **bra_s()** (2 connections) — `tools/make_blitter_test.py`
-- **l()** (2 connections) — `tools/make_blitter_test.py`
-- **label()** (2 connections) — `tools/make_blitter_test.py`
-- **wsum()** (2 connections) — `tools/make_blitter_test.py`
+- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
+- **.operator==()** (1 connections) — `src/io/GemdosContent.hpp`
+- **ctime** (1 connections) — `src/io/GemdosContent.hpp`
+- **dev** (1 connections) — `src/io/GemdosContent.hpp`
+- **ino** (1 connections) — `src/io/GemdosContent.hpp`
+- **mtime** (1 connections) — `src/io/GemdosContent.hpp`
+- **ok** (1 connections) — `src/io/GemdosContent.hpp`
+- **size** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 42](Community_42.md) (4 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
+- [Community 364](Community_364.md) (1 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_blitter_test.py`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

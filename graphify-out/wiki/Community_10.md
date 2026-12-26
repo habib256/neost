@@ -1,75 +1,78 @@
 # Community 10
 
-> 285 nodes
+> 324 nodes
 
 ## Key Concepts
 
-- **Machine** (419 connections) — `src/core/Machine.hpp`
+- **Machine** (377 connections) — `src/core/Machine.hpp`
 - **Machine.cpp** (125 connections) — `src/core/Machine.cpp`
-- **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
-- **EmuFiber** (40 connections) — `src/core/EmuFiber.hpp`
-- **.saveState()** (25 connections) — `src/core/Machine.hpp`
+- **.reset()** (72 connections) — `src/core/Machine.hpp`
+- **Machine::Machine()** (27 connections) — `src/core/Machine.cpp`
 - **.loadState()** (24 connections) — `src/core/Machine.hpp`
-- **.loadStateBody_()** (24 connections) — `src/core/Machine.hpp`
-- **.stateMatchesSession_()** (24 connections) — `src/core/Machine.hpp`
 - **.stepInstruction()** (24 connections) — `src/core/Machine.hpp`
+- **.loadStateBody_()** (23 connections) — `src/core/Machine.hpp`
 - **.loadStateWithMedia()** (22 connections) — `src/core/Machine.hpp`
 - **.parkedInInstruction()** (22 connections) — `src/core/Machine.hpp`
+- **bus030_logic.cpp** (21 connections) — `tests/bus030_logic.cpp`
+- **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
+- **stepTimes()** (19 connections) — `tests/bus030_logic.cpp`
+- **testBus030Cycles()** (18 connections) — `tests/bus030_logic.cpp`
 - **size_t** (18 connections)
+- **2026-12-04 — TT030 et Falcon030 : restes des lots** (18 connections) — `CHANGELOG.md`
+- **romWith()** (17 connections) — `tests/bus030_logic.cpp`
+- **.diskRollback()** (16 connections) — `src/core/Machine.hpp`
+- **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
 - **.setTtRamSize()** (16 connections) — `src/core/Machine.hpp`
-- **.falconFastRam()** (15 connections) — `src/core/Bus.hpp`
-- **.adjustMachineForTos()** (14 connections) — `src/core/Machine.hpp`
-- **.stateWithMediaConfig()** (12 connections) — `src/core/Machine.hpp`
-- **.loadTos()** (12 connections) — `src/core/Bus.hpp`
-- **string** (12 connections)
-- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
-- **.switchTos()** (11 connections) — `src/core/Machine.hpp`
-- **Machine::runFrameBody_()** (11 connections) — `src/core/Machine.cpp`
-- **stateCrc32()** (11 connections) — `src/core/Machine.cpp`
-- **.abortParked_()** (10 connections) — `src/core/Machine.hpp`
-- **.desktopMouseMove()** (10 connections) — `src/core/Machine.hpp`
-- **.setPrinterFile()** (10 connections) — `src/core/Machine.hpp`
-- *... and 260 more nodes in this community*
+- **expect()** (15 connections) — `tests/bus030_logic.cpp`
+- **.setClocks()** (13 connections) — `src/core/Machine.hpp`
+- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
+- **runToward()** (13 connections) — `src/core/BeamInspect.cpp`
+- **testFalconHostBusCycles()** (13 connections) — `tests/dsp56001_logic.cpp`
+- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
+- *... and 299 more nodes in this community*
 
 ## Relationships
 
-- [Community 102](Community_102.md) (48 shared connections)
-- [Community 49](Community_49.md) (47 shared connections)
-- [Community 292](Community_292.md) (42 shared connections)
-- [Community 6](Community_6.md) (38 shared connections)
-- [Community 349](Community_349.md) (38 shared connections)
-- [Community 541](Community_541.md) (33 shared connections)
-- [Community 775](Community_775.md) (30 shared connections)
-- [Community 85](Community_85.md) (23 shared connections)
-- [Community 20](Community_20.md) (19 shared connections)
-- [Community 27](Community_27.md) (17 shared connections)
-- [Community 76](Community_76.md) (15 shared connections)
-- [Community 228](Community_228.md) (13 shared connections)
+- [Community 71](Community_71.md) (83 shared connections)
+- [Community 102](Community_102.md) (64 shared connections)
+- [Community 20](Community_20.md) (52 shared connections)
+- [Community 27](Community_27.md) (42 shared connections)
+- [Community 541](Community_541.md) (29 shared connections)
+- [Community 292](Community_292.md) (23 shared connections)
+- [Community 98](Community_98.md) (19 shared connections)
+- [Community 69](Community_69.md) (19 shared connections)
+- [Community 593](Community_593.md) (19 shared connections)
+- [Community 49](Community_49.md) (16 shared connections)
+- [Community 899](Community_899.md) (13 shared connections)
+- [Community 5](Community_5.md) (13 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/TT_BRINGUP.md`
+- `docs/CYCLE_ACCURACY.md`
+- `docs/FALCON_BRINGUP.md`
+- `docs/IMPLEMENTED.md`
+- `docs/PERFORMANCE.md`
+- `extern/moira/NEOST_VENDOR.md`
+- `src/core/BeamInspect.cpp`
+- `src/core/Blitter.cpp`
 - `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
 - `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
+- `src/core/NatFeats.hpp`
+- `src/core/PsgAdcTap.hpp`
 - `src/core/Scheduler.hpp`
 - `src/core/Shifter.hpp`
-- `src/io/Dsp56001.hpp`
-- `src/io/Mfp.hpp`
-- `tests/selftest_logic.cpp`
-- `tests/shared_probe.cpp`
-- `tests/shared_probe_run.cpp`
+- `src/core/StateArchive.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 713 (63%)
-- INFERRED: 413 (37%)
+- EXTRACTED: 793 (58%)
+- INFERRED: 566 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

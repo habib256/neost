@@ -1,33 +1,45 @@
 # Community 485
 
-> 11 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **HostReg** (11 connections) — `src/io/Dsp56001.hpp`
-- **CVR** (1 connections) — `src/io/Dsp56001.hpp`
-- **ICR** (1 connections) — `src/io/Dsp56001.hpp`
-- **ISR** (1 connections) — `src/io/Dsp56001.hpp`
-- **IVR** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXH** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXL** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXM** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXH** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXL** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXM** (1 connections) — `src/io/Dsp56001.hpp`
+- **.firmwareEventTime()** (17 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
+- **.trace()** (9 connections) — `src/io/Ikbd.hpp`
+- **.runMcu()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onResetResponse()** (6 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::sciFramingError()** (5 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::startAutoSend()** (5 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::mcuLineLow()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::mcuMouse()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::receiveMcu()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **.receiveMcu()** (3 connections) — `src/io/Ikbd.hpp`
+- **.startAutoSend()** (3 connections) — `src/io/Ikbd.hpp`
+- **kbdTraceEnabled()** (3 connections) — `src/io/Ikbd.cpp`
+- **.onResetResponse()** (2 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 131](Community_131.md) (1 shared connections)
+- [Community 7](Community_7.md) (13 shared connections)
+- [Community 54](Community_54.md) (13 shared connections)
+- [Community 71](Community_71.md) (8 shared connections)
+- [Community 176](Community_176.md) (5 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 558](Community_558.md) (2 shared connections)
+- [Community 438](Community_438.md) (2 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.hpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/IkbdMcu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 47 (72%)
+- INFERRED: 18 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---
