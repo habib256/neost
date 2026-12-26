@@ -32,11 +32,12 @@
 
 ## Relationships
 
-- [Community 7](Community_7.md) (3 shared connections)
-- [Community 668](Community_668.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 205](Community_205.md) (1 shared connections)
+- [Community 568](Community_568.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 - [Community 834](Community_834.md) (1 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 - [Community 541](Community_541.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 538](Community_538.md) (1 shared connections)

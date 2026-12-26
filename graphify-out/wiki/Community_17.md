@@ -1,27 +1,22 @@
 # Community 17
 
-> 164 nodes
+> 137 nodes
 
 ## Key Concepts
 
-- **GemdosHd** (282 connections) — `src/io/GemdosHd.hpp`
-- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
-- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **GemdosHd** (258 connections) — `src/io/GemdosHd.hpp`
 - **.reg()** (5 connections) — `src/io/GemdosHd.hpp`
 - **function** (5 connections)
-- **.setAutoStart()** (4 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::partitionCount()** (3 connections) — `src/io/GemdosHd.cpp`
 - **.setAutoStartFilter()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.setClockProvider()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.setFloppyProvider()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
+- **Bus** (2 connections) — `src/io/GemdosHd.hpp`
+- **Cpu68k** (2 connections) — `src/io/GemdosHd.hpp`
 - **.installSystemCart()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.setDeskResolution()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.areg()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.dreg()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.writeProtected()** (2 connections) — `src/io/GemdosHd.hpp`
 - **partitionCountProvider_** (2 connections) — `src/io/GemdosHd.hpp`
 - **.atariPathForHost()** (1 connections) — `src/io/GemdosHd.hpp`
 - **.boot()** (1 connections) — `src/io/GemdosHd.hpp`
@@ -29,33 +24,37 @@
 - **.captureConsole()** (1 connections) — `src/io/GemdosHd.hpp`
 - **.clampToSandbox()** (1 connections) — `src/io/GemdosHd.hpp`
 - **.clampToSandboxUnchecked()** (1 connections) — `src/io/GemdosHd.hpp`
-- *... and 139 more nodes in this community*
+- **.clearAutoStart()** (1 connections) — `src/io/GemdosHd.hpp`
+- **.createHostFileName()** (1 connections) — `src/io/GemdosHd.hpp`
+- **.findFreeFileHandle()** (1 connections) — `src/io/GemdosHd.hpp`
+- **.firstMappedDrive()** (1 connections) — `src/io/GemdosHd.hpp`
+- **.forceAccepted()** (1 connections) — `src/io/GemdosHd.hpp`
+- *... and 112 more nodes in this community*
 
 ## Relationships
 
-- [Community 483](Community_483.md) (59 shared connections)
-- [Community 95](Community_95.md) (23 shared connections)
-- [Community 702](Community_702.md) (14 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
-- [Community 102](Community_102.md) (4 shared connections)
-- [Community 136](Community_136.md) (4 shared connections)
-- [Community 354](Community_354.md) (4 shared connections)
-- [Community 76](Community_76.md) (4 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 775](Community_775.md) (3 shared connections)
-- [Community 605](Community_605.md) (2 shared connections)
-- [Community 349](Community_349.md) (2 shared connections)
+- [Community 483](Community_483.md) (44 shared connections)
+- [Community 245](Community_245.md) (17 shared connections)
+- [Community 702](Community_702.md) (13 shared connections)
+- [Community 95](Community_95.md) (9 shared connections)
+- [Community 354](Community_354.md) (8 shared connections)
+- [Community 451](Community_451.md) (7 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 76](Community_76.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
 - `src/io/GemdosHd.cpp`
 - `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 285 (92%)
-- INFERRED: 25 (8%)
+- EXTRACTED: 261 (95%)
+- INFERRED: 14 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

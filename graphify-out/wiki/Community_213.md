@@ -1,10 +1,10 @@
 # Community 213
 
-> 42 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **Profiler** (20 connections) — `src/core/Profiler.hpp`
+- **Profiler** (19 connections) — `src/core/Profiler.hpp`
 - **drawProfilerWindow()** (15 connections) — `src/gui/ProfilerWindow.cpp`
 - **testProfilerPure()** (11 connections) — `tests/debugger_tools_logic.cpp`
 - **Row** (10 connections) — `src/core/Profiler.hpp`
@@ -12,7 +12,6 @@
 - **profilerStop()** (9 connections) — `src/gui/ProfilerWindow.cpp`
 - **.byAddress()** (8 connections) — `src/core/Profiler.hpp`
 - **Sort** (7 connections) — `src/core/Profiler.hpp`
-- **.setProfiler()** (7 connections) — `src/core/Cpu68k.hpp`
 - **.entries()** (7 connections) — `src/core/Profiler.hpp`
 - **testProfilerObservation()** (7 connections) — `tests/debugger_tools_logic.cpp`
 - **sortRows()** (6 connections) — `src/core/Profiler.cpp`
@@ -28,24 +27,21 @@
 - **vector** (3 connections)
 - **App** (3 connections)
 - **unordered_map** (2 connections)
-- **Profiler** (2 connections)
-- *... and 17 more nodes in this community*
+- **Machine** (2 connections)
+- **string** (1 connections)
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 136](Community_136.md) (7 shared connections)
-- [Community 98](Community_98.md) (4 shared connections)
-- [Community 228](Community_228.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
+- [Community 757](Community_757.md) (9 shared connections)
+- [Community 98](Community_98.md) (5 shared connections)
+- [Community 349](Community_349.md) (4 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 - [Community 49](Community_49.md) (1 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
 - `src/core/Profiler.cpp`
 - `src/core/Profiler.hpp`
 - `src/gui/ProfilerWindow.cpp`
@@ -53,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 72 (70%)
-- INFERRED: 31 (30%)
+- EXTRACTED: 67 (70%)
+- INFERRED: 29 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

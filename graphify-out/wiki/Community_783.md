@@ -1,28 +1,30 @@
 # Community 783
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **makeMachine()** (5 connections) — `tests/libretro_frontier_logic.cpp`
-- **testMachineReconstruct()** (3 connections) — `tests/libretro_frontier_logic.cpp`
-- **unique_ptr** (1 connections)
-- **Machine** (1 connections)
+- **case_video_formats()** (7 connections) — `tools/run_libretro.py`
+- **_env()** (4 connections) — `tools/run_libretro.py`
+- **_env()** (2 connections) — `tools/run_libretro.py`
+- **frames()** (1 connections) — `tools/run_libretro.py`
+- **_video()** (1 connections) — `tools/run_libretro.py`
+- **Frontends 16 bits : pixels, pas de ligne et clavier virtuel, y compris sans…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/libretro_frontier_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

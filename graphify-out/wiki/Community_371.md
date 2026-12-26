@@ -1,52 +1,43 @@
 # Community 371
 
-> 26 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Touch** (18 connections) — `src/android/main_android.cpp`
-- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
-- **Finger** (6 connections) — `src/android/main_android.cpp`
-- **2026-11-18 — Web : commandes tactiles et plein écran sur iPhone** (4 connections) — `CHANGELOG.md`
-- **.slotOf()** (3 connections) — `src/android/main_android.cpp`
-- **SDL_FingerID** (3 connections)
-- **.freeSlot()** (2 connections) — `src/android/main_android.cpp`
-- **.promote()** (2 connections) — `src/android/main_android.cpp`
-- **Chasse round 3 : trois axes rendent ZÉRO, et la lentille de régression démolit deux de mes correctifs (2026-09-01)** (2 connections) — `CHANGELOG.md`
-- **SDL_Event** (1 connections)
-- **active** (1 connections) — `src/android/main_android.cpp`
-- **count** (1 connections) — `src/android/main_android.cpp`
-- **f** (1 connections) — `src/android/main_android.cpp`
-- **id** (1 connections) — `src/android/main_android.cpp`
-- **used** (1 connections) — `src/android/main_android.cpp`
-- **x** (1 connections) — `src/android/main_android.cpp`
-- **y** (1 connections) — `src/android/main_android.cpp`
-- **kMax** (1 connections) — `src/android/main_android.cpp`
-- **mover** (1 connections) — `src/android/main_android.cpp`
-- **moverOk** (1 connections) — `src/android/main_android.cpp`
-- **peak** (1 connections) — `src/android/main_android.cpp`
-- **remX** (1 connections) — `src/android/main_android.cpp`
-- **remY** (1 connections) — `src/android/main_android.cpp`
-- **startMs** (1 connections) — `src/android/main_android.cpp`
-- **travel** (1 connections) — `src/android/main_android.cpp`
-- *... and 1 more nodes in this community*
+- **state_diff()** (15 connections) — `tools/run_libretro.py`
+- **case_state_audio_phase()** (5 connections) — `tools/run_libretro.py`
+- **case_state_input_edges()** (5 connections) — `tools/run_libretro.py`
+- **case_state_touch_replay()** (5 connections) — `tools/run_libretro.py`
+- **case_state_line_a_lookup()** (4 connections) — `tools/run_libretro.py`
+- **case_state_save_dir_form()** (4 connections) — `tools/run_libretro.py`
+- **state_tail()** (3 connections) — `tools/run_libretro.py`
+- **next_blocks()** (1 connections) — `tools/run_libretro.py`
+- **press()** (1 connections) — `tools/run_libretro.py`
+- **replay()** (1 connections) — `tools/run_libretro.py`
+- **Les entrées passent au ST par leurs fronts : un état porte ceux que…** (1 connections) — `tools/run_libretro.py`
+- **Dossier des sauvegardes sous une forme non normale (« …/saves/. » ici ; sous…** (1 connections) — `tools/run_libretro.py`
+- **Un toucher avant une reprise d'état ne change pas la trame rejouée : le…** (1 connections) — `tools/run_libretro.py`
+- **Le tableau Line-A du bureau se cherche dans la RAM à chaque appel : une copie…** (1 connections) — `tools/run_libretro.py`
+- **Tiroir et fraction d'échantillon portés en fin d'état.** (1 connections) — `tools/run_libretro.py`
+- **Ce qui diffère entre deux états : la machine (NSTM) ou la fin du tampon.** (1 connections) — `tools/run_libretro.py`
+- **La fraction d'échantillon au moment de la sauvegarde survit au retour arrière.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 428](Community_428.md) (4 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 711](Community_711.md) (1 shared connections)
+- [Community 646](Community_646.md) (12 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 113](Community_113.md) (2 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/main_android.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (89%)
-- INFERRED: 4 (11%)
+- EXTRACTED: 35 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

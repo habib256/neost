@@ -1,22 +1,23 @@
 # Community 765
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **ByteOrder** (6 connections) — `src/io/FalconIde.hpp`
-- **Ata** (1 connections) — `src/io/FalconIde.hpp`
-- **Auto** (1 connections) — `src/io/FalconIde.hpp`
-- **Cpu** (1 connections) — `src/io/FalconIde.hpp`
+- **retro_av_enable_flags** (6 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_AUDIO** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_FAST_SAVESTATES** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_HARD_DISABLE_AUDIO** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_VIDEO** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 64](Community_64.md) (2 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FalconIde.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 

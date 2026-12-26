@@ -22,6 +22,7 @@ bool testSccClock() {
     const int mults[]={1,16,32,64};
     // TRxC x64, 1.5 stop : le reste revient exactement à zéro au 100e caractère.
     for(int c=0;c<2;++c)for(int source=0;source<2;++source)for(int div=0;div<4;++div){
+        if(!c&&source)continue; // /TRxCA : horloge du LAN, absente sans appareil (cf. scc_board_lines_logic.cpp).
         Rig r(c);r.wr(4,(div?8:4)+64*div);r.wr(11,(source<<3)|((1-source)<<5));r.tx(0x55);r.tx(0x55);
         for(int n=0;n<128;++n)r.s.receiveByte(c,0x66);
         const int txFreq=source?2457600:3672000;
@@ -50,11 +51,11 @@ bool testSccClock() {
         Rig restored(c);auto load=StateArchive::loader(state.data(),state.size());restored.s.serialize(load);restored.sched.serialize(load);
         restored.sched.runTo(65);check(restored.out.size()==1,"snapshot preserves next fractional deadline");
         restored.sched.runTo(66);check(load.ok() && restored.out.size()==2 && restored.out[1]==0x13,"snapshot preserves cumulative clock remainder");
-        Rig config(c);config.tx(0x21);config.tx(0x22);config.sched.runTo(10);config.wr(11,8);
+        if(c){Rig config(c);config.tx(0x21);config.tx(0x22);config.sched.runTo(10);config.wr(11,8);
         config.sched.runTo(21);check(config.out.empty(),"clock reconfiguration preserves active frame deadline");
         config.sched.runTo(22);check(config.out.size()==1,"active old-clock frame finishes");
         config.sched.runTo(54);check(config.out.size()==1,"new source starts with fresh fractional phase");
-        config.sched.runTo(55);check(config.out.size()==2,"queued frame uses new source rational period");
+        config.sched.runTo(55);check(config.out.size()==2,"queued frame uses new source rational period");}
         Rig paused(c);paused.tx(0x41);paused.tx(0x42);paused.sched.runTo(10);paused.wr(5,0x78);
         paused.sched.runTo(100);paused.wr(5,0x68);paused.sched.runTo(133);
         check(paused.out.empty(),"BREAK remainder resumes without consuming clock fraction twice");

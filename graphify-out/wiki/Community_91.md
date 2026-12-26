@@ -1,47 +1,57 @@
 # Community 91
 
-> 21 nodes
+> 46 nodes
 
 ## Key Concepts
 
-- **SoftFloatDecimal.hpp** (20 connections) — `src/io/SoftFloatDecimal.hpp`
-- **toDecimalRaw()** (18 connections) — `src/io/SoftFloatDecimal.hpp`
-- **fromDecimalRaw()** (13 connections) — `src/io/SoftFloatDecimal.hpp`
-- **Status** (11 connections)
-- **div128by128()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
-- **getDecimalExponent()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
-- **mul128by128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
-- **tentoint128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
-- **mul128by128round()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
-- **toPacked()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
-- **clz64()** (6 connections) — `src/io/SoftFloatX80.hpp`
-- **fromDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
-- **fromPacked()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
-- **toDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
-- **float128toint64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
-- **round128to64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
-- **shift128RightJamming()** (4 connections) — `src/io/SoftFloatX80.hpp`
-- **mul128To256()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
-- **setRoundingMode()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
-- **mul128By64To192()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
-- **tentointdec()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
+- **media_writeback_logic.cpp** (35 connections) — `tests/media_writeback_logic.cpp`
+- **path** (18 connections)
+- **Checks** (17 connections) — `tests/media_writeback_logic.cpp`
+- **Rig** (16 connections) — `tests/media_writeback_logic.cpp`
+- **writeFile()** (16 connections) — `tests/media_writeback_logic.cpp`
+- **readFile()** (15 connections) — `tests/media_writeback_logic.cpp`
+- **testMediaWriteback()** (15 connections) — `tests/media_writeback_logic.cpp`
+- **stImage()** (11 connections) — `tests/media_writeback_logic.cpp`
+- **testAtomicRewrite()** (11 connections) — `tests/media_writeback_logic.cpp`
+- **.mount()** (9 connections) — `tests/media_writeback_logic.cpp`
+- **stxImage()** (9 connections) — `tests/media_writeback_logic.cpp`
+- **testChangedCompanion()** (9 connections) — `tests/media_writeback_logic.cpp`
+- **.writeSector()** (8 connections) — `tests/media_writeback_logic.cpp`
+- **.mode()** (8 connections) — `tests/media_writeback_logic.cpp`
+- **testStateCompanionAliasedToImage()** (8 connections) — `tests/media_writeback_logic.cpp`
+- **testStateHostContents()** (8 connections) — `tests/media_writeback_logic.cpp`
+- **testStateMountedFile()** (8 connections) — `tests/media_writeback_logic.cpp`
+- **testStateSharedFile()** (8 connections) — `tests/media_writeback_logic.cpp`
+- **.data()** (7 connections) — `tests/media_writeback_logic.cpp`
+- **msaImage()** (7 connections) — `tests/media_writeback_logic.cpp`
+- **testCompanion()** (7 connections) — `tests/media_writeback_logic.cpp`
+- **testProtectedCompanion()** (7 connections) — `tests/media_writeback_logic.cpp`
+- **testStateRecreateGeometry()** (7 connections) — `tests/media_writeback_logic.cpp`
+- **testStateSize()** (7 connections) — `tests/media_writeback_logic.cpp`
+- **testStateWriteBackRange()** (7 connections) — `tests/media_writeback_logic.cpp`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 15](Community_15.md) (38 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
+- [Community 899](Community_899.md) (8 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
+- [Community 78](Community_78.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/SoftFloatDecimal.hpp`
-- `src/io/SoftFloatX80.hpp`
+- `tests/media_writeback_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (67%)
-- INFERRED: 31 (33%)
+- EXTRACTED: 177 (94%)
+- INFERRED: 11 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

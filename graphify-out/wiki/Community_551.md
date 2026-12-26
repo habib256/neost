@@ -1,36 +1,38 @@
 # Community 551
 
-> 10 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **HostFile.cpp** (12 connections) — `src/util/HostFile.cpp`
-- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
-- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
-- **string** (4 connections)
-- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
-- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
-- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
-- **error_code** (1 connections)
-- **size_t** (1 connections)
-- **path** (1 connections)
+- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **scc_rx_error_irq_logic.cpp** (6 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.overflow()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.ErrorIrqRig()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **scc** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 24](Community_24.md) (8 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/HostFile.cpp`
+- `tests/scc_rx_error_irq_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (86%)
+- INFERRED: 5 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -326,6 +326,10 @@ void testRegisters() {
     check("$FF8260 = 1 en VGA : VMD", r16(v, 0xC2), 0x09);
     check("$FF8260 = 1 : 2 plans", v.bpp(), 2);
     v.setMonitor(Videl::Monitor::Rgb);
+    v.setMonitor(Videl::Monitor::Mono);
+    w8(v, 0x60, 2);
+    check("$FF8260 = 2 en mono : VMD (VIDEL.A05 § 2, DIAGS/VIDEO.S)", r16(v, 0xC2), 0x08);
+    v.setMonitor(Videl::Monitor::Rgb);
     w8(v, 0x60, 2);
     check("$FF8260 = 2 en RGB : LWD", r16(v, 0x10), 0x28);
     check("$FF8260 = 2 en RGB : VMD entrelacé", r16(v, 0xC2), 0x06);

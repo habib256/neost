@@ -19,11 +19,12 @@
 //
 //  Modèle : le Falcon monté porte un vrai DSP56001 ([B] Service Guide C303062-001,
 //  nomenclature), donc le SCI du silicium : registres, minuterie et interruptions
-//  fonctionnent comme le manuel les décrit. Broches non reliées :
+//  fonctionnent comme le manuel les décrit. Broches non reliées ([B] Service Guide
+//  § 2.3.11.1, p. PDF 62 : RXD, TXD et SCLK « Not connected in the FALCON030 system ») :
 //   - [F] RXD au repos (niveau haut, « mark ») : rien n'est reçu, IDLE monte une trame
 //     après la mise en service du récepteur. Une entrée CMOS en l'air n'a pas de niveau
-//     défini ; le schéma (feuille 13, tirage de PC0) ou une lecture de SSR sur un Falcon
-//     le trancherait ;
+//     défini, et le schéma rév. A (feuille 13) ne dessine pas ces broches ; une lecture de
+//     SSR sur un Falcon le trancherait ;
 //   - [F] SCLK n'apporte aucune horloge : un émetteur ou un récepteur sur horloge
 //     externe (TCM, RCM) ne progresse pas ;
 //   - TXD n'est lu par personne ; un banc peut le reboucler sur RXD (Core::sciLoopback).

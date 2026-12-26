@@ -22,6 +22,8 @@ namespace {
     constexpr bool LOP_USES_HOP[16] = {0,1,1,1,1,0,1,1,1,1,0,1,1,1,1,0};   // sauf 0,5,A,F
     constexpr bool LOP_USES_DST[16] = {0,1,1,0,1,1,1,1,1,1,1,1,0,1,1,0};   // sauf 0,3,C,F
 
+    // [B] Atari, manuel du BLiTTER, 17 juin 1987, § 4.6, p. PDF 16 (impr. 14) : HOG à 0,
+    // « each will get 64 bus cycles while the other is halted ».
     // Partage de bus non-hog (blitter.c BLITTER_NONHOG_BUS_*) : 64 accès bus pour
     // le blitter (4 cycles chacun), puis 64 accès bus CPU RÉELS (comptés par les
     // callbacks mémoire de Moira — modèle CE d'Hatari, pas un forfait en cycles).
@@ -39,7 +41,7 @@ namespace {
     // [D] stBlitter.sv:238-250 @ a00deb5b, avec fx68k @ 0602ee46 : un CPU à 2 cycles internes (EXG)
     // est arrêté avant de poser AS. tools/run_stblitter_bench.py, programmes gap* : 63 accès à
     // +0, 64 à +2, +4, +6, +8. [B] M68000UM Rev 8 § 5.2.2 p. 5-15 donne le mécanisme, sans chiffre.
-    // [D] Hatari [D] blitter.c:69 @ f0736b24-79 @ f0736b24 dit 4 cycles, et précise « my guess » : non retenu.
+    // [D] Hatari blitter.c:69-79 @ f0736b24 dit 4 cycles, et précise « my guess » : non retenu.
     // [F] La largeur reste sans relevé. Tranché par : compter les accès d'une tranche sur un STE.
     constexpr int kResumeCountWindow = 2;
     constexpr int kArbOut           = 4;
@@ -58,12 +60,14 @@ namespace {
     // Blitter::billCycles.
     constexpr int kCyclesPerBusAccess = 4;
 
+    // [B] Atari, manuel du BLiTTER, 17 juin 1987, § 4.1, p. PDF 10 (impr. 8) : largeur de
+    // chaque registre ci-dessous, et « all unused bits read back as zeros ».
     // Masques matériels appliqués À L'ÉCRITURE des registres (la relecture montre
     // la valeur masquée, comme Hatari) : HOP & 3 (Blitter_HalftoneOp_WriteByte [D] blitter.c:1373 @ f0736b24,
     // « h/ware reg masks out the top 6 bits »), LOP & 0xF (Blitter_LogOp_WriteByte [D] blitter.c:1383 @ f0736b24,
     // [D] blitter.c:1386 @ f0736b24), contrôle $FF8A3C & 0xEF (bit 4 non câblé,
-    // Blitter_Control_WriteByte [D] blitter.c:1421 @ f0736b24). Le skew ($FF8A3D) garde ses 8 bits :
-    // Hatari stocke l'octet ENTIER (Blitter_Skew_WriteByte [D] blitter.c:1489 @ f0736b24, pas de masque).
+    // Blitter_Control_WriteByte [D] blitter.c:1421 @ f0736b24). Skew ($FF8A3D) & 0xCF, bits 4-5
+    // absents ; Hatari, lui, stocke l'octet entier (Blitter_Skew_WriteByte [D] blitter.c:1489 @ f0736b24).
     // Bit 0 des incréments non câblé (& 0xFFFE, Blitter_SourceXInc_WriteWord [D] blitter.c:1224 @ f0736b24
     // [D] blitter.c:1229 @ f0736b24) → octets faibles $FF8A21/23/2F/31 masqués 0xFE. Adresses
     // src/dst : 24 bits pairs (& 0x00FFFFFE, Blitter_SourceAddr_WriteLong [D] blitter.c:1248 @ f0736b24
@@ -121,7 +125,7 @@ void Blitter::reset(bool cold) {
 // [B] MC68901 (Motorola, janv. 1984) § 2.1.3.2 et 2.1.3.4, extern/datasheets/
 //     MC68901_Jan84.pdf (sha256 5441a092…) — DS câblé sur LDS, registres sur octets
 //     impairs, DTACK émis dès que CS est actif ;
-// [D] gstmcu.v:176 @ 4a6db7cc — MFPCS_N décodé sur A[15:6] sans UDS ni LDS.
+// [B] ST-4081 feuille 3 (ST4081S.PDF, sha256 935c4dd9), porte P3008 — /MFPCS décodé sur A[15:6], sans UDS ni LDS.
 // Hors espace IO, les deux octets d'un mot aligné tombent dans la même zone.
 static bool blitWordFault(const Bus& bus, uint32_t addr) {
     return bus.busFault(addr) && bus.busFault(addr + 1);
@@ -300,6 +304,8 @@ void Blitter::write32(uint32_t addr, uint32_t v) {
         controlWritten(wasBusy);
 }
 
+// [B] Atari, manuel du BLiTTER, § 4.6, p. PDF 16 (impr. 14) : la ligne d'interruption est « a
+// duplicate of this bit » (BUSY). Le détail pendant l'écriture n'y est pas.
 // Écriture CPU de l'octet de contrôle ($FF8A3C). Ligne INT (GPIP3) d'après le RTL
 // de J. Cwik ([D] MiSTery stBlitter.sv:185-190 @ a00deb5b, « INTn = rBusy & !ctrlWr ») : elle suit
 // BUSY, et BUSY est vu à 0 PENDANT l'écriture — une écriture en plein blit (relance
@@ -316,6 +322,8 @@ void Blitter::controlWritten(bool wasBusy) {
 //  64 accès, suivie de fenêtres CPU/blitter alternées via l'ordonnanceur.
 // -----------------------------------------------------------------------------
 void Blitter::start() {
+    // [B] Atari, manuel du BLiTTER, § 4.2, p. PDF 12 (impr. 10) : X COUNT et Y COUNT,
+    // « the maximum is 65536 designated by zero ».
     // Compteur X écrit à 0 = 65536 (cf. Hatari Blitter_WordsPerLine_WriteWord [D] blitter.c:1338 @ f0736b24) via
     // le bouclage 16 bits (fin de ligne à xCount==1) quand xReset_=0 ; la recharge
     // xReset_ (x_count_reset) est latchée À L'ÉCRITURE du registre $FF8A36, PAS

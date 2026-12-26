@@ -14,7 +14,8 @@
 //
 //  Le STF : quatre puces au lieu d'une. Le Shifter reçoit le 32 MHz et fournit le 16 MHz au MMU, qui le divise à
 //  son tour : à la mise sous tension, le diviseur par quatre du Shifter tombe donc sur l'une de deux phases.
-//  [B] schéma du 1040 STf (horloge 16 MHz sortie du Shifter). Deux constantes, déduites de trois témoins :
+//  [B] schéma du 1040 STf ; de même 520ST/260ST C070231, feuille 2 (U31 br. 2, 32 MHz ; br. 39, 16 MHz sortie).
+//  Deux constantes, déduites de trois témoins :
 //    - l'écriture de résolution atteint le Shifter deux périodes plus tard que sur le STE (195 + 4c) ;
 //    - la phase du Shifter vaut 1 ou 3 au début de ligne (état 1 ou 2, NEOST_SHIFTER_STATE, défaut 2).
 //  [A] rapporté : {Closure} juste en WS1, WS3 et WS4, « WS2 – but depending on Shifter state » (Troed, STNICCC 2015,

@@ -40,9 +40,14 @@
 //     ROM TOS 1.00-2.06 US, $0000, contre UK $0007 et FR $0005 ; EmuTOS us/fr idem). C'est
 //     la fréquence que la ROM programme au boot (CLAUDE.md : « us → 60 Hz »).
 // [A] HWTST (cf. core/Pacing.hpp) : Mega STE NTSC à 8,0540 MHz → quartz 32,215905 MHz.
-// [D] Hatari clocks_timings.c:138,144 @ f0736b24 : STF NTSC à 32 042 400 Hz. [A] HWTST : des
-//     Mega ST4 et STF tournent à 8,0097-8,0101 MHz — y compris des machines PAL, que « auto »
-//     ne peut pas deviner : pour elles, choisir « 32042 » explicitement.
+// [B] Schémas Atari 520ST C070231 rév. M et 1040ST C070787 rév. C, feuille 3 : quartz Y2 de
+//     32,0424 MHz en NTSC, 32,084988 MHz en PAL. Mega ST4 C100166 rév. 9, feuilles 3 et 4 :
+//     un seul oscillateur OSC1, « 32.04245 MHz » (une vue porte « 32.04254 »), sans variante PAL.
+// [B] STe Field Service Manual rév. A, p. 12 : 32,215905 MHz (NTSC), 32,084988 MHz (PAL).
+//     « auto » donne donc 32,0424 MHz à tout Mega ST. Le Mega ST2 partage cette carte d'après
+//     son nom commercial seulement : [F], à trancher par le marquage d'OSC1 sur un Mega ST2.
+// [A] HWTST : des Mega ST4 et STF tournent à 8,0097-8,0101 MHz — y compris des STF PAL, que
+//     « auto » ne peut pas deviner : pour eux, choisir « 32042 » explicitement.
 // [B] Atari, schéma TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…),
 //     feuille 2 : un seul oscillateur U203, « 32215905Hz », dont la sortie CLK32 entre dans
 //     TTVIDEO (U204, br. 32). TTVIDEO sort CLK16 (br. 29), CLK4 (br. 30) et CLK2 (br. 31) ;
@@ -82,6 +87,7 @@ bool Machine::resolveQuartz(const std::string& spec, MachineType machine,
 neost::pacing::Quartz Machine::quartzForRegion(MachineType machine, bool ntsc) {
     using neost::pacing::Quartz;
     if (machine == MachineType::Tt) return Quartz::Q32216;
+    if (machine == MachineType::MegaSt) return Quartz::Q32042;   // un seul oscillateur, sans variante PAL
     return !ntsc ? Quartz::Pal
         : (machineIsSte(machine) || machine == MachineType::Falcon) ? Quartz::Q32216
         : Quartz::Q32042;
@@ -171,7 +177,8 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     bus.machine  = machine;         // profil matériel (gating MMIO / bus errors)
     mfp.setHasBlitter(machineHasBlitter(machine));   // GPIP3 : pull-up R4 sans blitter
     mfp.setFalconWiring(machine == MachineType::Falcon);   // GPIP3/5/7 du Falcon (cf. Mfp.hpp)
-    psg.setFalconClk2(machine == MachineType::Falcon);     // grille du PSG sur CLK2 (cf. YM2149.hpp)
+    psg.setClk2Hz(machine == MachineType::Falcon ? YM2149::kFalconClk2Hz      // grille du PSG (cf. YM2149.hpp)
+                  : machineIsSte(machine) ? YM2149::kSteClk2Hz : 0);
     glue.memConfig_ = memConfigForBytes(bus.ram.size());   // $FF8001 cohérent (EmuTOS recalcule)
     // Branchement des puces sur le bus (le bus ne possède pas les composants).
     bus.shifter = &shifter;
@@ -451,6 +458,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
         scc.setTtClock([this] { return mfpTt.timerCOutputDivider(); });
     // [B] SG C303062-001 schéma rév. L f. 10, 7, 14 : PCLK du Falcon = CLK8 du SDMA (U37 / 4).
     scc.setPclkHz(machine == MachineType::Falcon ? 8000000 : 0);
+    scc.setDcdBPullUp(machine != MachineType::Falcon);   // f. 10 : DCD B sans rappel (cf. Scc::getDCD)
     blitter.setScheduler(&sched);  // tranches non-hog du blitter (cf. Scheduler::BLITTER)
     dmasnd.setScheduler(&sched);   // le son DMA date sa consommation DAC (FIFO → Timer A)
     dmasnd.setMfp(&mfp);
@@ -1143,7 +1151,7 @@ void Machine::onHbl() {
         // Video_StartHBL + Video_HBL_GetDefaultPos, [D] video.c:3541/3134 @ f0736b24), et non la
         // géométrie verrouillée à beginFrame. Matériel : le compteur hsc du GST MCU se
         // recharge à (ntsc ? 1 : 0) par un mux combinatoire sur le registre pal
-        // (gstmcu.v:779-801) → 508/512 dès la ligne suivante. Sans cela, une trame
+        // ([B] ST-4081 feuille 26, sha256 935c4dd9) → 508/512 dès la ligne suivante. Sans cela, une trame
         // verrouillée 60 Hz dont le programme passe en 50 Hz (1ʳᵉ trame après reset :
         // $FF820A = 0 au reset) gardait ses HBL à 508 cyc pendant que le Timer B suivait
         // la grille Glue réelle à 512 : dérive −4 cyc/ligne, HBL non pendante au `stop`
@@ -1569,7 +1577,7 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 100; // v100 : verrous VGA de Nova, v99 : écrans fVDI et Nova
+static constexpr uint16_t kStateVersion = 101; // v101 : SRAM du DSP coupées après RESET ; v100 : verrous VGA de Nova, v99 : écrans fVDI et Nova
 // v98 : échéance du front de TAI sur STE et Mega STE
 static bool supportedStateVersion(uint16_t version) {
     return version >= 91 && version <= kStateVersion;
@@ -1912,6 +1920,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     fdc.serialize(ar, machineType_ == MachineType::Tt);
     mapAt("scc", ar.saveSize());   // inclut l'ACSI
     scc.serialize(ar);                                          // SCC Z85C30
+    if (ar.loading() && version < 101) scc.alignModemInputs();  // CTS sans appareil (cf. Scc::getCTS)
     if (machineType_ == MachineType::Tt) bus.ttScsi.serialize(ar);
     if (machineType_ == MachineType::Falcon) {
         // Sections du Falcon, dans cet ordre (lot K) : « falcon-dsp », « falcon-bus »
@@ -1920,7 +1929,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
         // « sched ». L'adresse et le compteur du DMA du SCSI sont dans « fdc ».
         mapAt("falcon-dsp", ar.saveSize());
         ar(dspEpoch_);
-        dsp.serialize(ar);
+        dsp.serialize(ar, version >= 101);
         // Horloge du DSP : un repère forgé loin dans le passé ferait exécuter des milliards
         // d'instructions au premier rattrapage. Le retard légitime tient en une trame
         // (rattrapage à la VBL) ; deux secondes de DSP bornent l'absurde seulement.

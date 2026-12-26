@@ -613,7 +613,8 @@ def judge(mem: bytes, iso: bytes, witness: bytes, blocks: int, atapi: bool) -> l
     want("12 PREVENT", status(12), good)
     want("13 eject while prevented: refused", status(13), check)
     s2 = at(SENSE2, 18)
-    want("14 sense: ILLEGAL REQUEST, MEDIUM REMOVAL PREVENTED", (s2[2], s2[12], s2[13]), (5, 0x53, 0x02))
+    # [B] SFF-8020i, tables 84 et 85, p. 136 (PDF 150) : clé 02h en ATAPI ; [F] 05h en SCSI.
+    want("14 sense: MEDIUM REMOVAL PREVENTED", (s2[2], s2[12], s2[13]), (2 if atapi else 5, 0x53, 0x02))
     want("15-16 ALLOW then eject", (status(15), status(16)), (good, good))
     want("17 TEST UNIT READY without a disc", status(17), check)
     s3 = at(SENSE3, 18)

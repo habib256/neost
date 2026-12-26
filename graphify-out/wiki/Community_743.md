@@ -1,25 +1,27 @@
 # Community 743
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **WatchKind** (4 connections) — `src/core/Cpu68k.hpp`
-- **WatchRead** (1 connections) — `src/core/Cpu68k.hpp`
-- **WatchReadWrite** (1 connections) — `src/core/Cpu68k.hpp`
-- **WatchWrite** (1 connections) — `src/core/Cpu68k.hpp`
+- **CustomR** (6 connections) — `src/io/Ikbd.hpp`
+- **CR_AS_COLOR** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_AS_MONO** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_NONE** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_TRANSB2** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

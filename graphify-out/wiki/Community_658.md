@@ -8,8 +8,8 @@
 - **testStxDataCrcWrite()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
 - **crc16()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
 - **main()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **path** (1 connections)
 - **initializer_list** (1 connections)
+- **path** (1 connections)
 - **vector** (1 connections)
 
 ## Relationships

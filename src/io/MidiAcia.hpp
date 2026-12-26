@@ -10,12 +10,12 @@
 //    midi.c:10,13-16 @ f0736b24 traite l'octet entier et ignore la plupart des bits. Une citation d'acia.c
 //    pour cette ACIA vaut donc par analogie avec le clavier d'Hatari.
 //  [B] MC6850 § Register Select p. 6, Table 1 p. 7 : RS bas = contrôle/statut, RS haut = données.
-//  [D] Hatari acia.c:72-73 @ f0736b24 : ces deux adresses sur le ST.
+//  [B] Ces deux adresses sur le ST : Spéc. ST 1986 (cf. Mfp.hpp), PDF p. 32 (p. 30).
 //
-//  [D] Hatari acia.c:70-73 @ f0736b24 : le port MIDI ST est une seconde ACIA 6850, distincte
+//  [B] Schémas 520ST, 1040ST, Mega ST, STE (cf. Mfp.hpp) : le port MIDI ST est une seconde ACIA 6850, distincte
 //  du clavier. Le diagnostic
 //  « M MIDI » émet un octet sur MIDI OUT, active l'interruption de réception (RIE)
-//  et attend l'IRQ ACIA ([D] GPIP4 : Hatari acia.c:369-370 @ f0736b24 ; [B] canal 6 : MC68901
+//  et attend l'IRQ ACIA ([B] GPIP4 : mêmes schémas ; [B] canal 6 : MC68901
 //  Table 3-1 p. 3-1) prouvant qu'il a RELU l'octet
 //  sur MIDI IN — ce qui suppose un câble de bouclage OUT→IN branché. NeoST émule
 //  ce câble : tout octet achevé sur TX est ré-injecté dans le registre de
@@ -26,14 +26,14 @@
 //      transfert à moins d'un temps de bit de l'écriture, sinon à la fin du caractère en cours ;
 //      TDRE remonte à ce transfert.
 //  [B] MC6850 § Control Register p. 8 : formats 7/8 bits, parité et 1/2 stops ; diviseurs /1 /16 /64.
-//  [D] Hatari acia.c:40-41,465 @ f0736b24 : horloge 500 kHz, 16 cycles CPU par tic, d'où
-//      16/256/1024 cycles par bit. Aucun schéma de carte ST dans extern/datasheets.
+//  [B] Horloge 500 kHz : Spéc. ST 1986 § 5.5, PDF p. 19 (p. 17), et schéma 520ST. [D] 16 cycles CPU par tic,
+//      d'où 16/256/1024 cycles par bit : Hatari acia.c:40-41,465 @ f0736b24.
 //  Sortie par octet au dernier stop : choix d'implémentation, la ligne n'est pas modélisée.
 //  [D] Hatari acia.c:917-918 @ f0736b24 : format capturé au chargement TSR.
 //  ⚠ [B] MC6850 § Word Select Bits p. 8 : CR2-4 « not buffered and therefore become effective
 //      immediately ». Un changement pendant un caractère le modifierait ; ici non : écart non corrigé.
 //  [B] MC6850 § Transmitter Control Bits p. 8 : parmi les effets de CR5-6, TIE ne commande que
-//      l'IRQ. [D] RTS n'est pas câblé sur ST : Hatari acia.c:123,436 @ f0736b24.
+//      l'IRQ. [B] RTS n'est pas câblé sur ST : schémas 520ST, 1040ST, Mega ST, STE.
 //  [D] Hatari acia.c:893-899 @ f0736b24 : les écritures prématurées écrasent TDR. La fiche (§ Transmit
 //      p. 5) demande seulement d'attendre TDRE et ne décrit pas ce cas.
 //  [B] MC6850 § Transmitter Control Bits p. 8 : CR6=CR5=1 émet un Break, IRQ d'émission coupée.
@@ -89,8 +89,8 @@ public:
     // 10 bits à 31250 bauds), pas une
     // fois par trame : c'est la différence entre 3125 o/s (un vrai câble) et
     // 2 octets/trame (~143 o/s en mono), plafond mesuré de l'ancienne injection.
-    // [E] Cette source reste un câble MIDI physique 31250 bauds 8N1 (spécification MIDI 1.0, absente
-    // d'extern/datasheets, non relue) : les formats
+    // [B] Câble MIDI physique, 31250 bauds 8N1, 320 µs par octet : MIDI 1.0 Detailed Specification 4.2 (96-1-3),
+    // § Hardware, PDF p. 33 (p. 1), sha256 e08bc18b ; Spéc. ST 1986 § 5.5, PDF p. 19 (p. 17). Les formats
     // TX ne changent ni sa phase ni son débit ; décodage RX bit/parité hors modèle.
     // ⚠ [B] MC6850 § Counter Divide Select Bits et § Word Select Bits p. 8 : CR0-4 régissent aussi le
     // récepteur. Sous un autre réglage, un vrai 6850 décoderait autre chose ou lèverait FE/PE : écart

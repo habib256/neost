@@ -1,48 +1,40 @@
 # Community 314
 
-> 20 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **HLine** (21 connections) — `src/core/Videl.hpp`
-- **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
-- **.divider()** (5 connections) — `src/core/Videl.hpp`
-- **.baseHz()** (4 connections) — `src/core/Videl.hpp`
-- **.cyclesPerPixel()** (4 connections) — `src/core/Videl.hpp`
-- **.unitToCycle()** (4 connections) — `src/core/Videl.hpp`
-- **Videl::layout()** (4 connections) — `src/core/Videl.cpp`
-- **Layout** (1 connections)
-- **clk25** (1 connections) — `src/core/Videl.hpp`
-- **cpp** (1 connections) — `src/core/Videl.hpp`
-- **cycles** (1 connections) — `src/core/Videl.hpp`
-- **div** (1 connections) — `src/core/Videl.hpp`
-- **half** (1 connections) — `src/core/Videl.hpp`
-- **hbb** (1 connections) — `src/core/Videl.hpp`
-- **hbe** (1 connections) — `src/core/Videl.hpp`
-- **len** (1 connections) — `src/core/Videl.hpp`
-- **start** (1 connections) — `src/core/Videl.hpp`
-- **uc** (1 connections) — `src/core/Videl.hpp`
-- **units** (1 connections) — `src/core/Videl.hpp`
-- **valid** (1 connections) — `src/core/Videl.hpp`
+- **Options** (18 connections) — `src/core/HeatMapView.hpp`
+- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
+- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
+- **fadeFrames** (1 connections) — `src/core/HeatMapView.hpp`
+- **fill** (1 connections) — `src/core/HeatMapView.hpp`
+- **glow** (1 connections) — `src/core/HeatMapView.hpp`
+- **inspector** (1 connections) — `src/core/HeatMapView.hpp`
+- **minimap** (1 connections) — `src/core/HeatMapView.hpp`
+- **regions** (1 connections) — `src/core/HeatMapView.hpp`
+- **rowCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **show** (1 connections) — `src/core/HeatMapView.hpp`
+- **showCartIo** (1 connections) — `src/core/HeatMapView.hpp`
+- **showRom** (1 connections) — `src/core/HeatMapView.hpp`
+- **showTtRam** (1 connections) — `src/core/HeatMapView.hpp`
+- **stRamBanks** (1 connections) — `src/core/HeatMapView.hpp`
+- **symbols** (1 connections) — `src/core/HeatMapView.hpp`
+- **trail** (1 connections) — `src/core/HeatMapView.hpp`
+- **video** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (7 shared connections)
-- [Community 245](Community_245.md) (5 shared connections)
-- [Community 233](Community_233.md) (2 shared connections)
-- [Community 360](Community_360.md) (2 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.cpp`
-- `src/core/Videl.hpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (72%)
-- INFERRED: 11 (28%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

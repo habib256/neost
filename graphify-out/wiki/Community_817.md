@@ -1,27 +1,26 @@
 # Community 817
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
-- **time_point** (2 connections)
-- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **Entry** (5 connections) — `src/util/AviWriter.hpp`
+- **flags** (1 connections) — `src/util/AviWriter.hpp`
+- **id** (1 connections) — `src/util/AviWriter.hpp`
+- **offset** (1 connections) — `src/util/AviWriter.hpp`
+- **size** (1 connections) — `src/util/AviWriter.hpp`
 
 ## Relationships
 
-- [Community 44](Community_44.md) (2 shared connections)
+- [Community 325](Community_325.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.hpp`
+- `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

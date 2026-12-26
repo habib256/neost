@@ -1,15 +1,11 @@
 # Community 225
 
-> 20 nodes
+> 16 nodes
 
 ## Key Concepts
 
 - **Falcon030** (18 connections) — `docs/FALCON_BRINGUP.md`
-- **testFalconHostBusCycles()** (13 connections) — `tests/dsp56001_logic.cpp`
-- **Cycles de bus du 68030** (4 connections) — `docs/FALCON_BRINGUP.md`
 - **Falcon à 68040 générique** (4 connections) — `docs/FALCON_BRINGUP.md`
-- **2026-12-04 — Falcon030 : le port hôte du DSP au rythme du 68030** (3 connections) — `CHANGELOG.md`
-- **Port hôte vu du 68030** (3 connections) — `docs/FALCON_BRINGUP.md`
 - **Audio CD** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Démarrer jusqu’au bureau** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Lecteur de CD-ROM** (2 connections) — `docs/FALCON_BRINGUP.md`
@@ -27,29 +23,24 @@
 
 ## Relationships
 
-- [Community 163](Community_163.md) (3 shared connections)
-- [Community 349](Community_349.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 114](Community_114.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
 - [Community 102](Community_102.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 357](Community_357.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `docs/FALCON_BRINGUP.md`
-- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (65%)
-- INFERRED: 15 (35%)
+- EXTRACTED: 23 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

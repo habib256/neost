@@ -92,6 +92,7 @@ inline bool mmioNeedsBetterMachine(uint32_t addr, MachineType cur, MissingHw& ou
     // SCU et SCC sur Mega STE parmi les machines 68000.
     if (a >= 0xFF8E00u && a <= 0xFF8E0Fu && cur != MachineType::MegaSte) { out = {"Mega STE SCU", "megaste"}; return true; }
     if (a >= 0xFF8C80u && a <= 0xFF8C87u && cur != MachineType::MegaSte) { out = {"SCC 85C30", "megaste"}; return true; }
+    // [B] Rôle du registre : cf. Bus.hpp, megaSteCacheCtrl.
     // [D] Hatari ioMem.c:206-212 @ f0736b24 — registre cache/CPU du Mega STE ($FF8E21,
     // octets voisins $FF8E20,22,23 void), absent du STE ; c'est le premier accès d'un TOS 2.x
     // ou d'un programme qui règle les 16 MHz.
@@ -169,9 +170,13 @@ inline MachineType parseMachine(const std::string& s) {
 }
 
 // --- Taille de ST-RAM (256 Ko .. 4 Mo) --------------------------------------
-// Les tailles exposées sont les combinaisons RÉELLES des deux banques MMU
+// Les tailles exposées sont des combinaisons des deux banques MMU
 // (128K/512K/2M chacune, cf. Bus.cpp ramBanks / STMemory_RAM_SetBankSize) :
-// 2176k = 2M + 128K et 2560k = 2M + 512K (extensions courantes à barrettes mixtes).
+// 2176k = 2M + 128K et 2560k = 2M + 512K (extensions à barrettes mixtes).
+// [B] Atari ST Engineering Hardware Specification, 7 janv. 1986, § 9, p. PDF 29 (impr. 27) :
+// codes de $FF8001 pour ces couples, 128K + 128K (256k) compris ; ce sont les codes admis, pas
+// des machines livrées. [B] STe Field Service Manual rév. A § 2.6, p. 7 : sur STE, « All of
+// the SIMMs in the system must be the same size » — 2176k et 2560k y sortent des règles d'Atari.
 // Choisie avant le boot ; EmuTOS la détecte en sondant la mémoire (la RAM répond
 // jusqu'à sa taille, échoue au-delà → phystop correct, validé en headless).
 inline std::size_t parseRamBytesOrZero(const std::string& s) {
@@ -274,6 +279,15 @@ inline bool machineHasBlitter(MachineType t) {
 // (cf. Hatari STMemory_MMU_Translate_Addr_STE vs _STF).
 inline bool machineIsSte(MachineType t) {
     return t == MachineType::Ste || t == MachineType::MegaSte;
+}
+// La ligne /RESET de la carte atteint-elle le 6301 du clavier ?
+// [B] 520ST C070231 rév. M f. 1 : J12 br. 16 = RESET ; 1040ST et STE de même.
+// [B] Mega ST4 C100166 rév. 9 (PDF p. 4), J5, et Mega STE rév. 2, J303 : le clavier détaché ne reçoit
+//     que +5 V, TXD, RXD et la masse ; il se remet à zéro à sa mise sous tension ou par $80 $01.
+// [B] TT030/32 C301762-001 rév. 1 f. 3, J302 (RJ11C) : même brochage, sans RESET.
+// [B] Falcon030 rév. A f. 2 (Atari_Falcon030_Schematic_RevA.pdf, PDF p. 2), connecteur KEYBOARD : XRESET y arrive.
+inline bool machineHasKeyboardReset(MachineType t) {
+    return t != MachineType::MegaSt && t != MachineType::MegaSte && t != MachineType::Tt;
 }
 inline bool machineHasWakeState(MachineType t) {
     return t == MachineType::St || t == MachineType::MegaSt;

@@ -1,33 +1,36 @@
 # Community 555
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **WebWorkstation** (12 connections) — `src/web/main_web.cpp`
-- **boot** (1 connections) — `src/web/main_web.cpp`
-- **clean** (1 connections) — `src/web/main_web.cpp`
-- **fast** (1 connections) — `src/web/main_web.cpp`
-- **fastWanted** (1 connections) — `src/web/main_web.cpp`
-- **poweredOff** (1 connections) — `src/web/main_web.cpp`
-- **shutdown** (1 connections) — `src/web/main_web.cpp`
-- **shutT0** (1 connections) — `src/web/main_web.cpp`
-- **t0** (1 connections) — `src/web/main_web.cpp`
-- **userInput** (1 connections) — `src/web/main_web.cpp`
+- **VideoGeometry** (9 connections) — `src/core/Shifter.hpp`
+- **Frame** (6 connections) — `src/core/Shifter.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
+- **displayLines** (1 connections) — `src/core/Shifter.hpp`
+- **dispStartLine** (1 connections) — `src/core/Shifter.hpp`
+- **lineEndCycle** (1 connections) — `src/core/Shifter.hpp`
+- **linesPerFrame** (1 connections) — `src/core/Shifter.hpp`
+- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
+- **geo** (1 connections) — `src/core/Shifter.hpp`
+- **mode** (1 connections) — `src/core/Shifter.hpp`
+- **startRes** (1 connections) — `src/core/Shifter.hpp`
+- **sync** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 382](Community_382.md) (2 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 531](Community_531.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

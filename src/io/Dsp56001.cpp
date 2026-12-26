@@ -210,8 +210,10 @@ constexpr uint32_t kFalconResetMode = 1;
 // [F] Contenu des RAM à la mise sous tension : indéterminé sur le silicium (SRAM).
 // Tout est mis à zéro pour le déterminisme. Conséquence visible : P:$C000 (= RAM
 // externe $4000 sur le Falcon) a son bit 23 à 0, d'où un bootstrap par le port hôte.
-// Tranché par : la feuille DSP du schéma Falcon rév. A (tirage de D23, décodage de
-// P:$8000-$FFFF), ou une lecture de P:$C000 sur un Falcon froid.
+// [B] Schémas Falcon030 rév. A f. 13 et rév. L f. 14 (SG p. PDF 168), lus sur image : sur la
+// machine ce choix ne dépend pas de la RAM. La bascule U40, mise à 1 par XDSPRESET, tient E1
+// des SRAM haut jusqu'à la première écriture du 68030 au port hôte ; R176 (39 kΩ à la masse)
+// tire alors D23 à 0 (cf. extRam).
 void Dsp56001::Core::powerOnClear() {
     S = State{};
     S.run = uint8_t(Run::Reset);
@@ -240,6 +242,7 @@ void Dsp56001::Core::hardwareReset() {
 	S.registers[DSP_REG_OMR] = 0;
 	S.loop_rep = 0;
 	S.pc_on_rep = 0;
+	S.sramOff = 1;   // [B] SG C303062-001 schéma rév. L f. 14, U40 (cf. extRam)
 
 	/* Interruptions */
 	S.interrupt_state = DSP_INTERRUPT_NONE;
@@ -458,10 +461,9 @@ void Dsp56001::Core::dsp56k_execute_instruction()
 		   ($FFC0-$FFFF) » de Y, X:$FFC0-$FFFF étant interne (§ 3.2.1, fig. 3-1 « NOT available
 		   externally ») ; tableau A-14 note 1, « wio = external I/O memory access wait
 		   states » : un accès à Y:$FFC0-$FFFF paie wio et compte comme un accès externe.
-		   [F] Le Falcon n'a aucun périphérique à cet endroit : ce que décode alors le port A
-		   (sa SRAM, repliée ?) n'est pas relevé ; NeoST garde le tableau de registres de
-		   Hatari (periph[Y]). Tranché par les équations de décodage du port A du DSP sur le
-		   schéma (feuille 13) ou une lecture sur un Falcon. TOS 4.04
+		   [B] Schéma rév. A, feuille 13 : ni DS ni A15 ne vont aux SRAM, A14 y est remplacé
+		   par X/Y hors de P ; déduit : Y:$FFC0-$FFFF y tombe sur Y:$3FC0-$3FFF, ce que fait NeoST depuis
+		   le 2026-12-26. TOS 4.04
 		   met BCR à 0 dans ses chargeurs ([C] cinq « movep #0,x:$fffe », 08F4BE 000000,
 		   de $E4AA99 à $E4ABC5) : seul un programme qui écrit BCR, ou qui tourne avant ce
 		   chargeur (Dsp_ExecBoot), le voit. Hatari n'en tient pas compte. */
@@ -815,9 +817,10 @@ void Dsp56001::Core::dsp_postexecute_interrupts()
  *	Read/Write memory functions
  **********************************/
 
-// Plan mémoire du Falcon : [D] Hatari dsp_cpu.c:21-66 @ a03cd7c3 (32 Ki mots de RAM
-// externe sans état d'attente ; P couvre les 32 Ki mots, X et Y en voient chacun 16 Ki,
-// X dans la moitié haute). Le schéma Falcon (rév. A) en ferait un B : non relu.
+// Plan mémoire du Falcon : 32 Ki mots de RAM externe sans état d'attente ; P couvre les
+// 32 Ki mots, X et Y en voient chacun 16 Ki, X dans la moitié haute. [B] Developer
+// Documentation Hardware.25 et schéma rév. A feuille 13 (cf. DSP_RAMSIZE, Dsp56001Core.hpp) ;
+// [D] Hatari dsp_cpu.c:21-66 @ a03cd7c3, idem.
 //
 // NeoST : en mode 1, [B] UM § 3.3.5.2 p. 3-10, point 2 — les lectures de P:$0000-$01FF
 // viennent de la ROM de bootstrap (seuls les bits 4-0 de l'adresse comptent), les
@@ -836,7 +839,20 @@ uint32_t Dsp56001::Core::read_memory_p(uint16_t address)
 	S.access_to_ext_memory |= 1 << DSP_SPACE_P;
 
 	/* External RAM, mask address to available ram size */
-	return S.ramext[address & (DSP_RAMSIZE-1)] & BITMASK(24);
+	return extRam(address & (DSP_RAMSIZE-1));
+}
+
+// SRAM externe du Falcon, adresse déjà repliée sur 32 K mots.
+// [B] Falcon030 Service Guide C303062-001, schéma rév. L f. 14 (rév. A f. 13) : la bascule U40, armée par
+//     XDSPRESET, tient E1 des trois SRAM haut jusqu'à la première écriture du 68030 au port hôte. D23 est tiré
+//     à la masse par R176 (39 kΩ) : le bootstrap lit donc 0 au bit 23 de P:$C000, qui choisit le port hôte,
+//     même si un programme y a laissé un 1. [F] Bits 22-0 : bus flottant ; la RAM y est rendue faute de mesure.
+// [B] Mêmes feuilles : ni DS ni A15 ne vont aux SRAM, A14 y est remplacé par X/Y. Déduction, non mesurée :
+//     Y:$FFC0-$FFFF tombe dans la SRAM, en Y:$3FC0-$3FFF. [D] Hatari en fait 64 registres à part
+//     (dsp_cpu.c @ a03cd7c3).
+uint32_t Dsp56001::Core::extRam(uint32_t address) const
+{
+	return S.ramext[address] & (S.sramOff ? 0x7fffffu : 0xffffffu);
 }
 
 uint32_t Dsp56001::Core::read_memory(int space, uint16_t address)
@@ -862,10 +878,11 @@ uint32_t Dsp56001::Core::read_memory(int space, uint16_t address)
 
 	/* Peripheral address ? */
 	if (address >= 0xffc0) {
-		value = S.periph[space][address-0xffc0] & BITMASK(24);
 		if (space == DSP_SPACE_Y) {
 			S.access_to_ext_memory |= kExtIo;   /* NeoST : E/S externes (wio) */
+			return extRam(address & 0x3fff);
 		}
+		value = S.periph[space][address-0xffc0] & BITMASK(24);
 		if (space == DSP_SPACE_X) {
 			if (address >= 0xffc0+DSP_SSI_CRA && address <= 0xffc0+DSP_SSI_RX)
 				ssiClearSeqAccess(address - 0xffc0, false);
@@ -901,7 +918,7 @@ uint32_t Dsp56001::Core::read_memory(int space, uint16_t address)
 	}
 
 	/* Falcon: External RAM, finally map X,Y to P */
-	return S.ramext[address & (DSP_RAMSIZE-1)] & BITMASK(24);
+	return extRam(address & (DSP_RAMSIZE-1));
 }
 
 // Lecture sans effet de bord (débogueur, tests) : reprend read_memory_disasm de
@@ -913,7 +930,7 @@ uint32_t Dsp56001::Core::peek_memory(int space, uint16_t address) const
 			return S.bootMapped ? kBootRom[address & 0x1f]
 			                    : S.ramint[DSP_SPACE_P][address] & BITMASK(24);
 		}
-		return S.ramext[address & (DSP_RAMSIZE-1)] & BITMASK(24);
+		return extRam(address & (DSP_RAMSIZE-1));
 	}
 	if (address < 0x100) {
 		return S.ramint[space][address] & BITMASK(24);
@@ -931,13 +948,14 @@ uint32_t Dsp56001::Core::peek_memory(int space, uint16_t address) const
 		if ((space == DSP_SPACE_X) && (address == 0xffc0+DSP_SCI_SSR || (address >= 0xfff3 && address <= 0xfff6))) {
 			return sciPeek(address - 0xffc0);
 		}
+		if (space == DSP_SPACE_Y) return extRam(address & 0x3fff);
 		return S.periph[space][address-0xffc0] & BITMASK(24);
 	}
 	address &= (DSP_RAMSIZE>>1) - 1;
 	if (space == DSP_SPACE_X) {
 		address |= DSP_RAMSIZE>>1;
 	}
-	return S.ramext[address & (DSP_RAMSIZE-1)] & BITMASK(24);
+	return extRam(address & (DSP_RAMSIZE-1));
 }
 
 void Dsp56001::Core::write_memory(int space, uint16_t address, uint32_t value)
@@ -1028,8 +1046,8 @@ void Dsp56001::Core::write_memory(int space, uint16_t address, uint32_t value)
 			return;
 		}
 		else if (space == DSP_SPACE_Y) {
-			S.periph[DSP_SPACE_Y][address-0xffc0] = value;
 			S.access_to_ext_memory |= kExtIo;   /* NeoST : E/S externes (wio) */
+			if (!S.sramOff) S.ramext[address & 0x3fff] = value;
 			return;
 		}
 	}
@@ -1071,6 +1089,7 @@ void Dsp56001::Core::write_memory(int space, uint16_t address, uint32_t value)
 	}
 
 	/* Falcon: External RAM, map X,Y to P */
+	if (S.sramOff) return;
 	S.ramext[address & (DSP_RAMSIZE-1)] = value;
 }
 
@@ -2218,6 +2237,7 @@ void Dsp56001::hostWrite8(unsigned reg, uint8_t v) {
     if (core_->S.run == uint8_t(Run::Reset)) return;
     // Vu du 68030, RXH/M/L et TXH/M/L partagent les index 5-7 ; Hatari range les
     // registres d'émission à 9-11 de hostport[] (dsp_core.h:36-49).
+    core_->S.sramOff = 0;                // première écriture hôte : U40 rend les SRAM (cf. extRam)
     core_->dsp_core_write_host(int(reg & 7), v);
 }
 
@@ -2306,7 +2326,7 @@ void Dsp56001::poke(Space space, uint16_t address, uint32_t value) {
         else c.S.ramext[address & (DSP_RAMSIZE - 1)] = value;
         return;
     }
-    if (address >= 0xffc0) {
+    if (address >= 0xffc0 && space == X) {
         c.S.periph[space][address - 0xffc0] = value;
         return;
     }
@@ -2325,6 +2345,7 @@ void Dsp56001::skipBootstrap() {
     c.S.bootMapped = 0;
     c.S.bootMapTarget = 0;
     c.S.bootMapDelay = 0;
+    c.S.sramOff = 0;
     c.S.pc = 0;
     c.S.run = uint8_t(Run::Normal);
 }
@@ -2369,7 +2390,7 @@ void Dsp56001::resumeFromBreak() {
 }
 uint64_t Dsp56001::spinSkips() const { return core_->spinSkips; }
 
-void Dsp56001::serialize(StateArchive& ar) {
+void Dsp56001::serialize(StateArchive& ar, bool withSramOff) {
     Core::State& s = core_->S;
     ar(s.instr_cycle); ar(s.pc);
     ar.raw(s.registers, sizeof s.registers);
@@ -2401,6 +2422,8 @@ void Dsp56001::serialize(StateArchive& ar) {
     ar(k.preamble); ar(k.ssrRead); ar(k.idleArmed);
     ar.check(k.txKind <= 3 && k.stxAddr <= 1 && k.txShiftAddr <= 1 && k.preamble <= 1
              && k.ssrRead <= 1 && k.idleArmed <= 1, "Dsp56001: SCI flags");
+    if (withSramOff) { ar(s.sramOff); ar.check(s.sramOff <= 1, "Dsp56001: SRAM enable latch"); }   // v101
+    else if (ar.loading()) s.sramOff = 0;
     ar(s.loop_rep); ar(s.pc_on_rep);
     ar(s.interrupt_state); ar(s.interrupt_instr_fetch); ar(s.interrupt_save_pc);
     ar(s.interrupt_IplToRaise); ar(s.interrupt_pipeline_count);

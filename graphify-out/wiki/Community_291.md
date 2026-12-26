@@ -26,15 +26,11 @@
 
 ## Relationships
 
+- [Community 89](Community_89.md) (5 shared connections)
 - [Community 757](Community_757.md) (3 shared connections)
-- [Community 504](Community_504.md) (2 shared connections)
-- [Community 471](Community_471.md) (2 shared connections)
-- [Community 531](Community_531.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
+- [Community 504](Community_504.md) (3 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
-- [Community 194](Community_194.md) (1 shared connections)
-- [Community 89](Community_89.md) (1 shared connections)
 
 ## Source Files
 

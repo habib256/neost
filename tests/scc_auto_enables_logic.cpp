@@ -65,8 +65,9 @@ bool testSccAutoEnables() {
             check((r.rr(0)&0x28)==0x28, "External/Status latches asserted pins");
             r.tx(0x71); r.s.receiveByte(c, 0x72); r.sched.runTo(80);
             check(!(r.rr(0)&1) && !(r.rr(0)&4), "qualification uses raw pins despite RR0 latch");
+            r.s.setSerialSink([](int, uint8_t) {}); // un appareil prend la place de la prise : CTS et DCD assertées
             r.s.setLoopback(false); r.sched.runTo(120);
-            check(r.rr(0)&4, "disconnect restores idle asserted pins and resumes TX");
+            check(r.rr(0)&4, "device pins resume TX after the plug is removed");
         }
         {
             Rig r(c); r.wr(5, 0xea); r.s.receiveByte(c, 0x81); r.s.receiveByte(c, 0x82);

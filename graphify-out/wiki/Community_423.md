@@ -1,40 +1,49 @@
 # Community 423
 
-> 14 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.edge()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.deadline()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.selectStart()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.arm()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.count()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.cycle()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **unique_ptr** (1 connections)
-- **Geometry** (1 connections)
-- **Machine** (1 connections)
-- **frameStart** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **geometry** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **live** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **machine** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **aspectFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **Rect** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
+- **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **geometry** (1 connections) — `src/libretro/libretro.h`
+- **timing** (1 connections) — `src/libretro/libretro.h`
+- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 223](Community_223.md) (11 shared connections)
+- [Community 412](Community_412.md) (10 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 834](Community_834.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 767](Community_767.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
+- [Community 837](Community_837.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/machine_timer_b_aer_logic.cpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (76%)
-- INFERRED: 5 (24%)
+- EXTRACTED: 48 (81%)
+- INFERRED: 11 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

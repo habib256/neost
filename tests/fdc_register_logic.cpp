@@ -32,7 +32,7 @@ struct Rig {
         sched.setCallback(Scheduler::FDC, [this] { fdc.onFdcEvent(); });
         fdc.setHostWriteBack(false);
         fdc.reset(true);
-        psg.write8(0xFF8800, 14); psg.write8(0xFF8802, 5); // A, face0
+        psg.write8(0xFF8800, 7); psg.write8(0xFF8802, 0xC0); psg.write8(0xFF8800, 14); psg.write8(0xFF8802, 5); // A, face0
     }
     void mode(uint16_t v) {
         fdc.write8(0xFF8606, uint8_t(v >> 8)); fdc.write8(0xFF8607, uint8_t(v));
@@ -138,11 +138,12 @@ int testFdcRegisters() {
         r.mode(0x90);
         c.equal("sans toggle : compteur et erreur conservés", r.dmaStatus() & 3, 2);
         r.mode(0x190);
-        c.equal("toggle vers écriture : erreur conservée", r.dmaStatus() & 3, 0);
+        // [B] HW Spec 1986 p. PDF 7 : statut « cleared by toggling Write/_Read ».
+        c.equal("toggle vers écriture : erreur effacée", r.dmaStatus() & 3, 1);
         c.equal("toggle conserve la rémanence", r.dmaStatus() & 0xFFF8, 0x80);
         c.equal("toggle conserve l'adresse", r.address(), 0x2000);
         r.mode(0x90);
-        c.equal("toggle vers lecture : erreur conservée", r.dmaStatus() & 3, 0);
+        c.equal("toggle vers lecture : erreur effacée", r.dmaStatus() & 3, 1);
         r.command(0x88, 1);
         c.equal("nouvelle lecture DMA terminée", r.finish(), true);
         c.equal("transfert réussi efface l'erreur", r.dmaStatus() & 3, 1);

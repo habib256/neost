@@ -1,50 +1,43 @@
 # Community 460
 
-> 12 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Bus::peripheralReset()** (15 connections) — `src/core/Bus.cpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
-- **.read()** (6 connections) — `src/io/TtScsi.hpp`
-- **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
-- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
-- **.reset()** (5 connections) — `src/io/TtScsi.hpp`
-- **Bus::syncTtSccDmaIrq()** (4 connections) — `src/core/Bus.cpp`
-- **Bus** (4 connections)
-- **.resetTtSccDma()** (3 connections) — `src/core/Bus.hpp`
-- **TtRtc::updateIrq()** (3 connections) — `src/io/TtRtc.cpp`
+- **ConfigPath.cpp** (12 connections) — `src/util/ConfigPath.cpp`
+- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
+- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
+- **string** (6 connections)
+- **profilesDirFor()** (5 connections) — `src/util/ConfigPath.cpp`
+- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
+- **dirOf()** (4 connections) — `src/util/ConfigPath.cpp`
+- **workstationsDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
+- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
+- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
+- **function** (1 connections)
+- **string** (1 connections)
+- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
+- **env** (1 connections) — `src/util/ConfigPath.hpp`
+- **exists** (1 connections) — `src/util/ConfigPath.hpp`
 
 ## Relationships
 
-- [Community 102](Community_102.md) (7 shared connections)
-- [Community 296](Community_296.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 247](Community_247.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 548](Community_548.md) (2 shared connections)
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 124](Community_124.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 75](Community_75.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/Shifter.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/TtRtc.cpp`
-- `src/io/TtScsi.hpp`
+- `src/util/ConfigPath.cpp`
+- `src/util/ConfigPath.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (49%)
-- INFERRED: 31 (51%)
+- EXTRACTED: 35 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

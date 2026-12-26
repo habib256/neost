@@ -95,7 +95,8 @@ int testDmaSoundMono() {
     }
     {
         // [B] Addendum STE 1989, « Set Mix » : YM à −12 dB (00), mixé (01), coupé (10), DMA au repos.
-        for (unsigned code : {0u, 1u, 2u}) {
+        // Codes 3 et 4 : entrées 3 et 4 du LMC1992, non câblées sur STE ([B] TL/H/10789 p. 10, trois bits).
+        for (unsigned code : {0u, 1u, 2u, 3u, 4u}) {
             Bus bus; Scheduler sched; DmaSound snd{bus};
             bus.machine = MachineType::Ste; bus.dmasnd = &snd;
             snd.setScheduler(&sched);
@@ -111,6 +112,34 @@ int testDmaSoundMono() {
             check(m[0] == 0.5f * want && m[1] == -0.5f * want, "idle DMA: LMC mix code scales YM (mono)");
             check(st[0] == 0.5f * want && st[5] == 0.5f * want, "idle DMA: LMC mix code scales YM (stereo)");
         }
+    }
+    {
+        // [B] LMC1992 TL/H/10789 p. 10, note 2 : 2 dB par pas à 100 Hz (graves) et 10 kHz (aigus), C = 8,2 nF.
+        // [B] Mega STE rév. 2 f. 6 : C = 4,7 nF, donc un grave plus relevé à 100 Hz, un aigu moins à 10 kHz.
+        auto toneDb = [](MachineType machine, unsigned reg, unsigned code, double hz) {
+            Bus bus; Scheduler sched; DmaSound snd{bus};
+            bus.machine = machine; bus.dmasnd = &snd;
+            snd.setScheduler(&sched);
+            sched.setCallback(Scheduler::MICROWIRE, [&snd] { snd.onMicrowireShift(); });
+            bus.write16(0xFF8924, 0x07FF);
+            bus.write16(0xFF8922, uint16_t(0x0400 | reg << 6 | code));
+            sched.runTo(128);
+            constexpr uint32_t kRate = 192000, kFrames = kRate;
+            std::vector<float> st(2 * kFrames);
+            for (uint32_t i = 0; i < kFrames; ++i)
+                st[2 * i] = st[2 * i + 1] = float(0.1 * std::sin(6.283185307179586 * hz * i / kRate));
+            snd.applyToneStereo(st.data(), kFrames, kRate);
+            double e = 0;
+            for (uint32_t i = kFrames / 2; i < kFrames; ++i) e += double(st[2 * i]) * st[2 * i];
+            return 10.0 * std::log10(e / (kFrames / 2) / 0.005);
+        };
+        for (unsigned code = 0; code <= 12; ++code) {
+            const double want = (int(code) - 6) * 2.0;
+            check(std::fabs(toneDb(MachineType::Ste, 1, code, 100.0) - want) < 0.05, "LMC bass: 2 dB per step at 100 Hz");
+            check(std::fabs(toneDb(MachineType::Ste, 2, code, 10000.0) - want) < 0.15, "LMC treble: 2 dB per step at 10 kHz");
+        }
+        check(toneDb(MachineType::MegaSte, 1, 12, 100.0) > 12.5, "Mega STE: bass turnover moved up (4.7 nF)");
+        check(toneDb(MachineType::MegaSte, 2, 12, 10000.0) < 11.0, "Mega STE: treble turnover moved up (4.7 nF)");
     }
     {
         Rig whole(3, true), split(3, true);

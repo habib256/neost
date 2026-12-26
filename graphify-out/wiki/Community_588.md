@@ -1,33 +1,34 @@
 # Community 588
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
-- **.atcLines()** (5 connections) — `src/core/Cpu68k.hpp`
-- **busError** (1 connections) — `src/core/Cpu68k.hpp`
-- **ci** (1 connections) — `src/core/Cpu68k.hpp`
-- **fc** (1 connections) — `src/core/Cpu68k.hpp`
-- **logical** (1 connections) — `src/core/Cpu68k.hpp`
-- **modified** (1 connections) — `src/core/Cpu68k.hpp`
-- **physical** (1 connections) — `src/core/Cpu68k.hpp`
-- **wp** (1 connections) — `src/core/Cpu68k.hpp`
+- **HostDir** (13 connections) — `src/core/NfHostFs.win.hpp`
+- **hostReadDir()** (5 connections) — `src/core/NfHostFs.win.hpp`
+- **Entry** (3 connections) — `src/core/NfHostFs.win.hpp`
+- **hostRewindDir()** (3 connections) — `src/core/NfHostFs.win.hpp`
+- **array** (1 connections)
+- **buffer** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **cursor** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **d_name** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **fetch** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **handle** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **restart** (1 connections) — `src/core/NfHostFs.win.hpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 226](Community_226.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
+- [Community 62](Community_62.md) (7 shared connections)
+- [Community 193](Community_193.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `src/core/NfHostFs.win.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 18 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

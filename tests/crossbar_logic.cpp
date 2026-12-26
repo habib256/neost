@@ -881,11 +881,18 @@ void testRegisters() {
     check("octet pair $8902 (cf. testEvenBytes)", b.r8(0x02), 0x00);
     b.w8(0x22, 0x12); b.w8(0x23, 0x34);
     check("microwire $8922 relu 0", b.r8(0x22) | b.r8(0x23), 0);
+    // [B] SDMA.TXT, UWIRE : !MASK à la première lecture qui suit une écriture de la donnée.
     b.t = 100;
+    b.r8(0x24); b.r8(0x25);
     b.w8(0x24, 0x0f); b.w8(0x25, 0xf0);
-    check("$8924 inversé", b.r8(0x24) << 8 | b.r8(0x25), 0xf00f);
-    b.run(104);
-    check("$8924 rétabli après 4 unités", b.r8(0x24) << 8 | b.r8(0x25), 0x0ff0);
+    check("$8924 relu tel quel après sa propre écriture", b.r8(0x24) << 8 | b.r8(0x25), 0x0ff0);
+    b.w8(0x22, 0x04); b.w8(0x23, 0xd5);
+    check("$8924 inversé après la donnée", b.r8(0x24) << 8 | b.r8(0x25), 0xf00f);
+    check("$8924 rétabli à la lecture suivante", b.r8(0x24) << 8 | b.r8(0x25), 0x0ff0);
+    b.w8(0x3c, 0xff); b.w8(0x3d, 0xff);
+    check("$893C en lecture seule", b.r8(0x3c) << 8 | b.r8(0x3d), 0x2401);
+    b.w8(0x3e, 0xff); b.w8(0x3f, 0xff);
+    check("$893E en lecture seule", b.r8(0x3e) << 8 | b.r8(0x3f), 0);
     // Jeu enregistrement / lecture des registres de trame.
     b.setFrame(0x123456, 0x234567, false);
     b.setFrame(0x0a0b0c, 0x0d0e0f, true);

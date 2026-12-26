@@ -26,7 +26,7 @@ int testMachineScc() {
         m->reset();
         check(m->bus.scc == &m->scc, "SCC mapped after switching to Mega STE");
         arm();
-        const int64_t due = m->sched.liveNow() + 2; // TC=0 : ZC après TC+2 clocks PCLK
+        const int64_t due = m->sched.liveNow() + 4; // TC=0 : premier ZC après TC+2 clocks PCLK, plus deux au départ
         check(m->sched.rawCyclesUntil(Scheduler::SCC_BRG_A) > 0, "BRG scheduled after model switch");
         m->sched.runTo(due - 1);
         check(!m->scc.irqActive(), "Zero Count waits for counter expiry");

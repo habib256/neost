@@ -23,14 +23,17 @@
 #include "io/UltraSatan.hpp"
 
 namespace {
-// Opcodes (hdc.h)
+// Opcodes (noms de hdc.h). [B] $00, $08, $0A, $0B, $1A : « ACSI » (Atari, notes préliminaires, 27 sept.
+// 1985), p. PDF 13 (p. 9) ; HW Spec du ST, 7 janv. 1986, p. PDF 22, ajoute $15 ; « ACSI/DMA
+// Integration Guide » (Atari, 28 juin 1991), p. 32, ajoute $03, $04 et $12.
 constexpr uint8_t HD_TEST_UNIT_RDY = 0x00, HD_REQ_SENSE = 0x03, HD_FORMAT_DRIVE = 0x04,
     HD_READ_SECTOR = 0x08, HD_WRITE_SECTOR = 0x0A, HD_SEEK = 0x0B, HD_INQUIRY = 0x12,
     HD_MODESELECT = 0x15, HD_MODESENSE = 0x1A, HD_SHIP = 0x1B, HD_READ_CAPACITY1 = 0x25,
     HD_READ_SECTOR1 = 0x28, HD_WRITE_SECTOR1 = 0x2A, HD_VERIFY = 0x2F, HD_REPORT_LUNS = 0xa0;
-// Statuts
+// Statuts. [B] Integration Guide, p. 34 : bit 1 = Check Condition.
 constexpr int HD_STATUS_OK = 0x00, HD_STATUS_ERROR = 0x02;
-// Codes REQUEST SENSE
+// Codes REQUEST SENSE. [B] $03, $20, $21, $24, $25 : Integration Guide, p. 38. ⚠ $01 y est « No Index » ;
+// un secteur introuvable y est $14.
 constexpr uint8_t HD_REQSENS_OK = 0x00, HD_REQSENS_NOSECTOR = 0x01, HD_REQSENS_WRITEERR = 0x03,
     HD_REQSENS_OPCODE = 0x20, HD_REQSENS_INVADDR = 0x21, HD_REQSENS_INVARG = 0x24,
     HD_REQSENS_INVLUN = 0x25;

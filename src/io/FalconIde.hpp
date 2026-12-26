@@ -12,7 +12,8 @@
 //      4…18), ADDR2/3/4 → DA0/1/2 (35, 33, 36), IDECS0/1 → CS0-/CS1- (37, 38),
 //      IDEIOR/IDEIOW → DIOR-/DIOW- (25, 23), INTRQ (31) → IDEIRQ avec résistance de
 //      rappel à la masse, DASP- (39) → IDE_ACT ; IORDY, DMARQ, DMACK-, CSEL : non câblés ;
-//      IDERST → inverseur U25 (74HCT04) → RESET- (1).
+//      IDERST → inverseur U25 (74HCT04) → RESET- (1). [B] SG § 2.3.12.1, p. PDF 64 (58) :
+//      broches 32 (IOCS16-) et 34 (PDIAG-) non connectées non plus.
 //    feuille 2 : IDEIRQ → U25 (inversé) → ET U26 avec XDISKINT → I/O5 du MFP (U31) ;
 //      IOA7 du YM-3439 (U17) → IDERST.
 //  [B] Atari Falcon030 Service Guide C303062-001 (1er oct. 1992) § 2.3.12 : « Four
@@ -59,8 +60,9 @@ class StateArchive;
 class FalconIde final : public FalconIdePort {
 public:
     static constexpr int kUnits = 2;
-    // [F] Taille de bloc maximale des READ/WRITE MULTIPLE, annoncée au mot 47 d'IDENTIFY.
-    // Valeur d'un disque de l'époque, celle de Hatari (MAX_MULT_SECTORS, ide.c:846).
+    // Taille de bloc maximale des READ/WRITE MULTIPLE, annoncée au mot 47 d'IDENTIFY. [B] ATA-1
+    // § 9.23 p. 52 : 2, 4, 8 et 16 secteurs dus si le tampon fait au moins 8 192 octets. [F] Pas
+    // plus de 16 : choix du disque ([D] Hatari de même, MAX_MULT_SECTORS, ide.c:846 @ 36a8acf0).
     static constexpr int kMaxMultiple = 16;
 
     FalconIde();
@@ -129,7 +131,8 @@ public:
     uint8_t ideRead8(uint32_t addr) override;
     void ideWrite8(uint32_t addr, uint8_t v) override;
     // Un cycle IDE 16 bits : CS1 (A5), registre DA (A4-A2). Les registres 8 bits sont
-    // sur DD7-0 ; DD15-8 ne sont alors pilotées par personne ([F] lues $FF).
+    // sur DD7-0 ; DD15-8 ne sont alors pilotées par personne ([F] lues $FF : aucun rappel sur
+    // le schéma, 56 Ω en série seulement, [B] rév. L f. 5, SG p. PDF 159).
     uint16_t readCycle(bool cs1, int da);
     void writeCycle(bool cs1, int da, uint16_t v);
 

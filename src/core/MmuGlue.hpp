@@ -34,5 +34,6 @@ public:
     }
 
     // $FF8001 : 2 bits par banque (00=128Ko, 01=512Ko, 10=2Mo). Défaut : 512 Ko.
+    // [B] Atari ST Engineering Hardware Specification, 7 janv. 1986, § 9, p. PDF 29 (impr. 27).
     uint8_t memConfig_ = 0b0100;
 };

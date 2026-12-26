@@ -1,8 +1,11 @@
 // =============================================================================
 //  Isp1160.cpp — Modèle ISP1160 du NetUSBee (cf. Isp1160.hpp).
 //
-//  Références : datasheet ISP1160 (protocole commande/données, registres $20-$41),
-//  OHCI 1.0a (registres < $20), isp116x-hcd (FreeMiNT/Linux, lus, non copiés).
+//  [B] ISP1160/01, « Product data sheet », Rev. 07, 29 septembre 2009 (sha256 a799abc8…,
+//  extern/datasheets) : accès commande/données (§ 8.3, p. 10), PTD (tables 4 et 5, p. 19-21),
+//  tampons (§ 9.4, p. 21-24), registres (table 7, p. 35-36, puis § 10). Page du PDF = page
+//  imprimée. Les citations « Rev.05 » plus bas ont le même numéro de § en Rev. 07.
+//  Aussi : OHCI 1.0a, isp116x-hcd (FreeMiNT/Linux, lus, non copiés).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
@@ -20,13 +23,16 @@ namespace {
 // HcCommandStatus
 constexpr uint32_t HCCMDSTAT_HCR = 1u << 0;
 // HcControl : HCFS (bits 6-7)
-constexpr uint32_t HCCONTROL_HCFS = 3u << 6, HCCONTROL_USB_OPER = 2u << 6;
+constexpr uint32_t HCCONTROL_HCFS = 3u << 6, HCCONTROL_USB_OPER = 2u << 6,
+    HCCONTROL_RWC = 1u << 9;
 // HcInterruptStatus/Enable
 constexpr uint32_t HCINT_SF = 1u << 2, HCINT_RHSC = 1u << 6, HCINT_MIE = 1u << 31;
 // HcuPInterrupt
 constexpr uint16_t UPINT_SOF = 1 << 0, UPINT_ATL = 1 << 1, UPINT_OPR = 1 << 4, UPINT_CLKRDY = 1 << 6;
 // HcHardwareConfiguration
 constexpr uint16_t HWCFG_INT_ENABLE = 1 << 0;
+// [B] Rev. 07, tables 36 et 37, p. 56 : 0028h au reset, DataBusWidth (bits 4-3) figé à 01.
+constexpr uint16_t HWCFG_RESET = 0x0028, HWCFG_WIDTH_MASK = 0x0018, HWCFG_WIDTH_16 = 0x0008;
 // HcBufferStatus
 constexpr uint16_t BUFSTAT_ATL_FULL = 1 << 2, BUFSTAT_ATL_DONE = 1 << 5;
 // HcRhPortStatus : bits d'état et de changement (W1C)
@@ -40,7 +46,7 @@ constexpr uint32_t RH_A_NDP_MASK = 0xFFu;
 constexpr uint32_t RH_HS_LPS = 1u << 0, RH_HS_LPSC = 1u << 16;
 // HcSoftwareReset
 constexpr uint16_t HCSWRES_MAGIC = 0x00F6;
-// PTD : mot 0 = ActualBytes[9:0] | Toggle<<10 | Active<<11 | CC<<12
+// PTD ([B] Rev. 07, table 4, p. 19) : mot 0 = ActualBytes[9:0] | Toggle<<10 | Active<<11 | CC<<12
 constexpr uint16_t PTD_ACTIVE = 1 << 11, PTD_CC_MASK = 0xF << 12, PTD_CC_NOTRESP = 5 << 12;
 } // namespace
 
@@ -52,25 +58,38 @@ void Isp1160::trace(const char* what, unsigned a, unsigned b) const {
 void Isp1160::reset() {
     lastCycle_ = clock_ ? clock_() : 0; framePhase_ = 0;
     latch_ = 0; cmd_ = 0; cmdIsWrite_ = false; wordIdx_ = 0; readLo_ = 0; wdata_ = 0;
-    hwcfg_ = 0; dmacfg_ = 0; xferctr_ = 0; upintenb_ = 0; scratch_ = 0;
-    upint_ = UPINT_CLKRDY;                   // horloge interne prête (le pilote l'attend)
+    std::fill(atl_.begin(), atl_.end(), uint8_t(0));
     softReset();
 }
 
-// Reset logiciel (HcSoftwareReset $F6 / HcCommandStatus.HCR) : registres OHCI au
-// repos, hub racine vide, FIFO purgées. hwcfg/scratch survivent (registres ISP).
+// HcSoftwareReset $F6 : [B] Rev. 07, § 10.5.3, p. 61, tous les registres sauf la mémoire tampon.
 void Isp1160::softReset() {
-    control_ = 0; cmdstat_ = 0; intstat_ = 0; intenb_ = 0;
-    fmintvl_ = 0x2EDF; fmrem_ = 0; fmnum_ = 0; lsthresh_ = 0x0628;
+    control_ = 0;
+    hostReset();
+    hwcfg_ = HWCFG_RESET; dmacfg_ = 0; xferctr_ = 0; upintenb_ = 0; scratch_ = 0;
+    upint_ = UPINT_CLKRDY;                   // horloge interne prête (le pilote l'attend)
     rhdesca_ = 0x02; rhdescb_ = 0; rhstatus_ = 0;
     rhport_[0] = rhport_[1] = 0;
     for (unsigned i = 0; i < 2; ++i) { devices_[i].reset(); portResetMs_[i] = 0; }
     itlbuflen_ = 0; atlbuflen_ = 0; bufstat_ = 0;
     atlWr_ = atlRd_ = 0; atlPending_ = false;
     fifoRemaining_ = 0;
-    std::fill(atl_.begin(), atl_.end(), uint8_t(0));
     irq_ = false;
 }
+
+// HcCommandStatus.HCR : [B] Rev. 07, table 13, p. 39, « most of the operational registers are
+// reset », jamais le hub racine ; table 11, p. 38, RWC (bit 9) gardé et état USBReset. La table 13
+// dit USBSuspend. [F] USBReset retenu ; HcControl relu sur la puce après HCR trancherait.
+// Les registres propres à l'ISP1160 (20h et plus) et la mémoire tampon ne bougent pas : déduit,
+// ils ne sont pas des registres opérationnels.
+void Isp1160::hostReset() {
+    control_ &= HCCONTROL_RWC; cmdstat_ = 0; intstat_ = 0; intenb_ = 0;
+    fmintvl_ = 0x2EDF; fmrem_ = 0; fmnum_ = 0; lsthresh_ = 0x0628;
+    updateIrq();
+}
+
+// [B] Rev. 07, § 10.3, p. 47 : HcRhStatus et HcRhPortStatus ne s'écrivent que dans cet état.
+bool Isp1160::operational() const { return (control_ & HCCONTROL_HCFS) == HCCONTROL_USB_OPER; }
 
 void Isp1160::updateIrq() {
     // OPR (OHCI interrupt) reflète HcInterruptStatus & Enable (MIE requis).
@@ -187,7 +206,7 @@ void Isp1160::finishFifo(bool writing) {
 // -----------------------------------------------------------------------------
 uint32_t Isp1160::readReg(uint8_t idx, bool /*is32*/) {
     switch (idx) {
-    case HCREVISION:  return 0x10;                 // OHCI 1.0
+    case HCREVISION:  return 0x10;                 // OHCI 1.0 ([B] Rev. 07, table 9, p. 37)
     case HCCONTROL:   return control_;
     case HCCMDSTAT:   return cmdstat_;
     case HCINTSTAT:   return intstat_;
@@ -224,7 +243,7 @@ void Isp1160::writeReg(uint8_t idx, uint32_t v, bool /*is32*/) {
         control_ = v;
         break;
     case HCCMDSTAT:
-        if (v & HCCMDSTAT_HCR) softReset();    // HCR se remet à 0 de lui-même (« < 1 ms »)
+        if (v & HCCMDSTAT_HCR) hostReset();    // HCR se remet à 0 de lui-même ([B] Rev. 07, table 13, p. 39 : en 10 µs)
         break;
     case HCINTSTAT: intstat_ &= ~v; updateIrq(); break;            // W1C
     case HCINTENB:  intenb_ |= v;  updateIrq(); break;
@@ -238,6 +257,7 @@ void Isp1160::writeReg(uint8_t idx, uint32_t v, bool /*is32*/) {
         break;
     case HCRHDESCB: rhdescb_ = v; break;
     case HCRHSTATUS:
+        if (!operational()) break;
         // [B] ISP1160 Rev.05 §10.3.3-4 : commandes globales ou par port
         // selon PSM/PPCM ; NPS laisse l'alimentation toujours active.
         if (v & 0x80000000u) rhstatus_ &= ~0x8000u;
@@ -250,6 +270,7 @@ void Isp1160::writeReg(uint8_t idx, uint32_t v, bool /*is32*/) {
         break;
     case HCRHPORT1:
     case HCRHPORT2: {
+        if (!operational()) break;
         uint32_t& p = rhport_[idx - HCRHPORT1];
         const unsigned port = idx - HCRHPORT1;
         p &= ~(v & RH_PS_CHANGE);
@@ -272,7 +293,10 @@ void Isp1160::writeReg(uint8_t idx, uint32_t v, bool /*is32*/) {
         if (p & RH_PS_CHANGE) { intstat_ |= HCINT_RHSC; updateIrq(); }
         break;
     }
-    case HCHWCFG:     hwcfg_ = uint16_t(v); updateIrq(); break;
+    case HCHWCFG:
+        hwcfg_ = uint16_t((v & ~uint32_t(HWCFG_WIDTH_MASK)) | HWCFG_WIDTH_16);
+        updateIrq();
+        break;
     case HCDMACFG:    dmacfg_ = uint16_t(v); break;
     case HCXFERCTR:   xferctr_ = uint16_t(v); break;
     case HCuPINT:
@@ -347,7 +371,7 @@ void Isp1160::sync() {
 // -----------------------------------------------------------------------------
 void Isp1160::poll() {
     if (!enabled_) return;
-    if ((control_ & HCCONTROL_HCFS) != HCCONTROL_USB_OPER) return;
+    if (!operational()) return;
     fmnum_ = (fmnum_ + 1) & 0xFFFF;
     intstat_ |= HCINT_SF;
     upint_ |= UPINT_SOF;

@@ -2,7 +2,8 @@
 //  EscpPrinter.cpp — cf. EscpPrinter.hpp (modèle, références, limites).
 //
 //  Les pages « C-nn » sont celles de [B] Epson, « ESC/P Reference Manual », éd. de
-//  décembre 1997, colonne « 9-Pin ESC/P » (empreinte dans EscpPrinter.hpp).
+//  décembre 1997, colonne « 9-Pin ESC/P » (empreinte dans EscpPrinter.hpp). « FX-80 »
+//  suivi d'une page renvoie au manuel de l'imprimante modélisée (référence au même endroit).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
@@ -66,6 +67,7 @@ bool EscpPrinter::setModel(const char* key) {
     if (!m) return false;
     eject();
     model_ = m;
+    endLine();
     page_.bands.assign(m->color ? page_.ink.size() : 0, 0);
     wait_ = Wait::None;
     dataLeft_ = 0;
@@ -97,6 +99,7 @@ void EscpPrinter::powerOn() {
     page_.ink.assign(std::size_t(kPageW) * kPageH, 0);
     page_.bands.assign(model_->color ? page_.ink.size() : 0, 0);
     dirty_ = false;
+    endLine();
     ejected_ = 0;
     bytes_ = 0;
     ++revision_;
@@ -117,12 +120,32 @@ void EscpPrinter::initialize() {
     elite_ = condensed_ = wide_ = wideLine_ = false;
     bold_ = doubleStrike_ = italic_ = underline_ = false;
     script_ = 0;
+    highPrintable_ = false;
     nlq_ = false;
     band_ = kBlack;
     extraSpace_ = 0;
     bottomMargin_ = 0;
     defaultTabs();
+    endLine();
     x_ = 0;
+}
+
+void EscpPrinter::endLine() {
+    journal_.clear();
+    chars_.clear();
+    dirtyBeforeLine_ = dirty_;
+}
+
+void EscpPrinter::rewindTo(std::size_t mark) {
+    if (journal_.size() == mark) return;
+    while (journal_.size() > mark) {
+        const Touched& t = journal_.back();
+        page_.ink[t.cell] = t.ink;
+        if (!page_.bands.empty()) page_.bands[t.cell] = t.band;
+        journal_.pop_back();
+    }
+    if (journal_.empty()) dirty_ = dirtyBeforeLine_;
+    ++revision_;
 }
 
 // Taquets par défaut : toutes les huit colonnes (C-62), comptées à 10 cpi.
@@ -150,7 +173,7 @@ void EscpPrinter::setTabs() {
 void EscpPrinter::horizontalTab() {
     for (int t : tabs_) {
         if (leftMargin_ + t > x_ + 0.5) {
-            if (leftMargin_ + t <= rightMargin_) x_ = leftMargin_ + t;
+            if (leftMargin_ + t <= rightMargin_) { x_ = leftMargin_ + t; chars_.clear(); }
             return;
         }
     }
@@ -158,10 +181,11 @@ void EscpPrinter::horizontalTab() {
 
 // Avance d'un caractère, en cases de 1/240 de pouce : 10 cpi (ESC P, C-101), 12 cpi
 // (ESC M, C-103), condensé (SI, C-134 : 17,14 cpi depuis 10, 20 depuis 12), largeur double
-// (SO, ESC W ; C-140, C-146).
+// (SO, ESC W ; C-140, C-146). [B] Manuel FX-80, p. PDF 76 (59) : sur cette imprimante l'élite
+// masque le condensé, « which has a higher priority ».
 double EscpPrinter::charAdvance() const {
     double a = elite_ ? 20.0 : 24.0;
-    if (condensed_) a = elite_ ? 12.0 : 14.0;
+    if (condensed_ && !(elite_ && model_->fx80Manual)) a = elite_ ? 12.0 : 14.0;
     a += extraSpace_;                      // ESC SP (C-109), doublé en largeur double
     if (wide_ || wideLine_) a *= 2;
     return a;
@@ -171,15 +195,18 @@ void EscpPrinter::dot(double x, int y) {
     // [F] Un pâté de 3 × 3 cases, plus dense au centre (cf. en-tête).
     static constexpr uint8_t kBlob[3][3] = {{110, 215, 110}, {215, 255, 215}, {110, 215, 110}};
     const int cx = kLeftEdge + int(std::lround(x)), cy = y;
+    if (journal_.size() + 9 > kJournalMax) endLine();
     for (int dy = -1; dy <= 1; ++dy) {
         const int py = cy + dy;
         if (py < 0 || py >= kPageH) continue;
         for (int dx = -1; dx <= 1; ++dx) {
             const int px = cx + dx;
             if (px < 0 || px >= kPageW) continue;
-            uint8_t& cell = page_.ink[std::size_t(py) * kPageW + std::size_t(px)];
+            const std::size_t at = std::size_t(py) * kPageW + std::size_t(px);
+            uint8_t& cell = page_.ink[at];
+            journal_.push_back({uint32_t(at), cell, page_.bands.empty() ? uint8_t(0) : page_.bands[at]});
             cell = uint8_t(std::min(255, int(cell) + kBlob[dy + 1][dx + 1]));
-            if (!page_.bands.empty()) page_.bands[std::size_t(py) * kPageW + std::size_t(px)] |= band_;
+            if (!page_.bands.empty()) page_.bands[at] |= band_;
         }
     }
     dirty_ = true;
@@ -195,6 +222,7 @@ void EscpPrinter::newPage() {
         dirty_ = false;
         ++revision_;
     }
+    endLine();
     y_ = 0;
 }
 
@@ -206,6 +234,7 @@ void EscpPrinter::eject() {
 // LF (C-27), ESC J (C-41) : avance verticale. Passé le bas de la feuille, la suivante
 // arrive (C-42).
 void EscpPrinter::lineFeed(int units) {
+    endLine();
     y_ += units;
     wideLine_ = false;                     // SO ne vaut que pour la ligne (C-140)
     if (y_ < 0) y_ = 0;
@@ -214,20 +243,30 @@ void EscpPrinter::lineFeed(int units) {
 }
 
 void EscpPrinter::carriageReturn() {       // CR (C-25)
+    endLine();
     x_ = leftMargin_;
 }
 
 void EscpPrinter::printChar(uint8_t c) {
     const double advance = charAdvance();
-    // [E] Codes $A0 à $FE : les mêmes caractères en italique (table italique, celle d'une
-    // FX-80 sortie d'usine). Tranché par : le manuel de l'FX-80, table des caractères.
+    // [B] FX-80, p. PDF 59 (42), table 2-3 : les codes 160 à 254 sont le jeu italique, 32 à
+    // 126 le jeu romain ; 128 à 159 et 255 répètent les codes de commande 0 à 31 et 127 (put).
+    // Rendus imprimables par ESC 6, ces derniers sont des lettres internationales italiques
+    // (p. PDF 226, 209). [F] La matrice générique ne les a pas : une case blanche. Tranché
+    // par : le volume 2 du manuel, annexe A.
     const bool italic = italic_ || c >= 0xA0;
-    const uint8_t ch = c & 0x7F;
-    if (ch < 0x20 || ch > 0x7E) { x_ += advance; return; }
+    const uint8_t ch = (c & 0x7F) < 0x20 || (c & 0x7F) > 0x7E ? 0x20 : c & 0x7F;
     if (x_ + advance > rightMargin_ + 0.5) {       // fin de ligne : retour et saut (C-21)
         carriageReturn();
         lineFeed(lineSpacing_);
     }
+    beginChar();
+    // [B] Manuel FX-80, p. PDF 80 (63) : le gras n'existe qu'en pica, « can never be combined
+    // with either the Elite or the Compressed Mode » ; p. PDF 89 (72) : exposant et indice
+    // sortent toujours en double frappe.
+    const bool fx80 = model_->fx80Manual;
+    const bool bold = bold_ && !(fx80 && (elite_ || condensed_));
+    const bool twice = doubleStrike_ || (fx80 && script_ != 0);
     const uint8_t* glyph = kFont[ch - 0x20];
     // Cinq colonnes et un blanc ; l'espace de ESC SP s'ajoute après le caractère.
     const double column = (advance - extraSpace_ * ((wide_ || wideLine_) ? 2 : 1)) / 6.0;
@@ -236,7 +275,8 @@ void EscpPrinter::printChar(uint8_t c) {
         for (int row = 0; row < 7; ++row) {
             if (!(glyph[col] >> row & 1)) continue;
             // Exposant et indice (ESC S, C-129) : caractère écrasé aux deux tiers, en haut
-            // ou en bas de la ligne. [F] Forme exacte non relevée.
+            // ou en bas de la ligne. Le manuel FX-80, p. PDF 88 (71), dit « about half ».
+            // [F] Forme exacte non relevée.
             const int py = script_ == 0 ? y_ + row * kPinPitch
                          : script_ == 1 ? y_ + row * 2
                                         : y_ + 4 * kPinPitch + row * 2;
@@ -245,22 +285,26 @@ void EscpPrinter::printChar(uint8_t c) {
                 const double px = x_ + col * column + pass * column / 2 + slant;
                 dot(px, py);
                 // Gras (ESC E, C-110) : chaque point répété un demi-pas plus loin.
-                if (bold_) dot(px + 2, py);
-                // Double frappe (ESC G, C-121) : second passage décalé de 1/216 de pouce.
+                if (bold) dot(px + 2, py);
+                // Double frappe (ESC G, C-121) : second passage décalé de 1/216 de pouce,
+                // soit un tiers de point ([B] FX-80, p. PDF 89, 72).
                 // Pas de double frappe en qualité courrier (C-94).
-                if (doubleStrike_ && !nlq_) dot(px, py + 1);
+                if (twice && !nlq_) dot(px, py + 1);
                 // [F] Qualité courrier (ESC x) : second passage décalé d'une demi-case.
                 if (nlq_) dot(px + 1, py + 1);
             }
         }
     }
-    if (underline_)                                 // ESC - (C-125) : neuvième aiguille
-        for (double px = x_; px < x_ + advance; px += 2) dot(px, y_ + 8 * kPinPitch);
+    // ESC - (C-125) : neuvième aiguille. [B] Manuel FX-80, p. PDF 88 (71) : l'FX-80 avance le
+    // papier d'une rangée et souligne sous le dernier point possible d'un caractère.
+    if (underline_)
+        for (double px = x_; px < x_ + advance; px += 2) dot(px, y_ + (fx80 ? 9 : 8) * kPinPitch);
     x_ += advance;
 }
 
 // Colonne d'image : bit 7 = aiguille du haut (C-177). `ninth` : neuvième aiguille de ESC ^.
 void EscpPrinter::graphicsColumn(uint8_t top, bool ninth) {
+    chars_.clear();                                 // DEL n'ôte que des caractères (C-202)
     if (x_ < rightMargin_ + 0.5) {                  // au-delà de la marge : ignoré (C-191)
         for (int pin = 0; pin < 8; ++pin)
             if (top & (0x80 >> pin)) dot(x_, y_ + pin * kPinPitch);
@@ -279,7 +323,7 @@ void EscpPrinter::beginGraphics(int dpi, unsigned columns, bool ninePin) {
 
 void EscpPrinter::control(uint8_t c) {
     switch (c) {
-    case 0x08: x_ = std::max<double>(leftMargin_, x_ - charAdvance()); break;      // BS (C-48)
+    case 0x08: chars_.clear(); x_ = std::max<double>(leftMargin_, x_ - charAdvance()); break;      // BS (C-48)
     case 0x09: horizontalTab(); break;                                             // HT (C-43)
     case 0x0A: lineFeed(lineSpacing_); break;                                      // LF (C-27)
     case 0x0B: lineFeed(lineSpacing_); break;       // VT sans taquets : un saut de ligne (C-45)
@@ -289,9 +333,20 @@ void EscpPrinter::control(uint8_t c) {
     case 0x0F: condensed_ = true; break;                                           // SI (C-134)
     case 0x12: condensed_ = false; break;                                          // DC2 (C-138)
     case 0x14: wideLine_ = false; break;                                           // DC4 (C-144)
-    case 0x18: break;                               // CAN : la ligne est déjà sur la feuille
+    // [B] Manuel FX-80, p. PDF 63 (46) : DEL ôte le dernier caractère du tampon, CAN tout son
+    // texte ; ni l'un ni l'autre ne touche aux réglages. ESC/P 1997 : CAN ôte aussi les images et
+    // ramène la tête à la marge gauche (C-200) ; DEL est sans effet après ESC $, ESC \ ou HT
+    // (C-202).
+    case 0x18: rewindTo(0); chars_.clear(); x_ = leftMargin_; break;
+    case 0x7F:
+        if (!chars_.empty()) {
+            rewindTo(chars_.back().mark);
+            x_ = chars_.back().x;
+            chars_.pop_back();
+        }
+        break;
     case ESC: wait_ = Wait::Esc; break;
-    default: break;                                 // BEL, DC1, DC3, NUL, DEL : sans effet ici
+    default: break;                                 // BEL, DC1, DC3, NUL : sans effet ici
     }
 }
 
@@ -317,14 +372,24 @@ void EscpPrinter::escape(uint8_t c) {
     case 'O': bottomMargin_ = 0; break;                                            // C-20
     case 0x0E: wideLine_ = true; break;             // ESC SO (C-142)
     case 0x0F: condensed_ = true; break;            // ESC SI (C-136)
-    case '6': case '7': case '8': case '9': case '<': case '=': case '>': case '#':
+    // ESC 6 rend imprimables $80-$9F et $FF, ESC 7 en refait des commandes ([B] manuel FX-80,
+    // p. PDF 225-226, 208-209). ESC/P 1997, C-152 : sans effet quand la table italique est
+    // choisie, la seule servie ici pour les autres modèles.
+    case '6': highPrintable_ = model_->fx80Manual; break;
+    case '7': highPrintable_ = false; break;
+    case '8': case '9': case '<': case '=': case '>': case '#':
         break;                                      // sans paramètre, sans effet sur la feuille
     // Un octet de paramètre.
     case '3': case 'A': case 'J': case 'j': case '-': case 'W': case 'S': case '!':
     case 'C': case 'N': case 'Q': case 'l': case 'R': case 'U': case 's': case 'x':
     case 'k': case 'p': case ' ': case 'a': case 't': case 'I': case 'm': case 'i':
-    case 0x19: case '%': case '/': case 'w': case 'g': case 'r':
+    case 0x19: case '/': case 'w': case 'g': case 'r':
         need(1);
+        break;
+    // [B] Manuel FX-80, p. PDF 222 (205) : ESC % n1 n2, n2 = zone de RAM ; un seul octet dans
+    // l'ESC/P de 1997 (C-92).
+    case '%':
+        need(model_->fx80Manual ? 2 : 1);
         break;
     // Deux octets.
     case '$': case '\\': case 'K': case 'L': case 'Y': case 'Z': case '?': case 'e': case 'f':
@@ -370,6 +435,7 @@ void EscpPrinter::finishArgs() {
     case 'f':                                                   // ESC f m n (C-47)
         if (args_[1] > 127) break;
         if (a == 0) {                                           // n espaces au pas du moment
+            chars_.clear();
             x_ = std::min<double>(rightMargin_, x_ + args_[1] * charAdvance());
         } else if (a == 1) {                                    // n sauts de ligne, puis la marge
             for (unsigned i = 0; i < args_[1]; ++i) lineFeed(lineSpacing_);
@@ -388,11 +454,15 @@ void EscpPrinter::finishArgs() {
         }
         break;
     case '!':                                                   // sélection groupée (C-118)
+        // [B] Manuel FX-80, p. PDF 90 (73) et table 5-1, p. PDF 93 (76) : seuls la largeur et
+        // le poids sont choisis, « 16 unique combinations » ; « @ » (64) y est le pica simple,
+        // sans italique. Les bits 6 et 7 ne valent que pour l'ESC/P de 1997.
         elite_ = a & 0x01;
         condensed_ = a & 0x04;
         bold_ = a & 0x08;
         doubleStrike_ = a & 0x10;
         wide_ = a & 0x20;
+        if (model_->fx80Manual) break;
         italic_ = a & 0x40;
         underline_ = a & 0x80;
         break;
@@ -409,9 +479,10 @@ void EscpPrinter::finishArgs() {
     case 'l':                                                   // marge gauche, en colonnes (C-23)
         if (a * charAdvance() < rightMargin_) { leftMargin_ = int(a * charAdvance()); x_ = std::max<double>(x_, leftMargin_); }
         break;
-    case '$': x_ = std::min<double>(rightMargin_, leftMargin_ + word * 4.0); break;   // × 1/60 (C-31)
+    case '$': chars_.clear(); x_ = std::min<double>(rightMargin_, leftMargin_ + word * 4.0); break;   // × 1/60 (C-31)
     case '\\': {                                                // relatif, × 1/120, signé (C-33, C-34)
         const int rel = int(int16_t(uint16_t(word)));
+        chars_.clear();
         x_ = std::clamp<double>(x_ + rel * 2.0, leftMargin_, rightMargin_);
         break;
     }
@@ -442,8 +513,8 @@ void EscpPrinter::finishArgs() {
     }
     case '&': {
         // Caractères définis par l'utilisateur (C-86) : non servis, mais leurs données
-        // sont consommées. [E] Douze octets par caractère en brouillon (attribut et onze
-        // colonnes). Tranché par : le manuel de l'FX-80, commande ESC &.
+        // sont consommées. [B] FX-80, p. PDF 222 (205) et 229 (212) : douze octets par
+        // caractère, un attribut puis onze colonnes.
         const unsigned first = args_[1], last = args_[2];
         dataLeft_ = last >= first ? (last - first + 1) * 12u : 0;
         dataStep_ = -1;                                         // repère : données à jeter
@@ -495,7 +566,10 @@ void EscpPrinter::put(uint8_t byte) {
     case Wait::None:
         break;
     }
+    // Codes de commande hauts : $80-$9F (C-153) et $FF, soit DEL ([B] manuel FX-80, table 2-3,
+    // p. PDF 59, 42).
+    const bool high = (byte >= 0x80 && byte < 0xA0) || byte == 0xFF;
     if (byte < 0x20 || byte == 0x7F) control(byte);
-    else if (byte >= 0x80 && byte < 0xA0) control(byte & 0x7F);   // codes de commande hauts (C-153)
+    else if (high && !highPrintable_) control(byte & 0x7F);
     else printChar(byte);
 }

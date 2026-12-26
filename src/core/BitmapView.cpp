@@ -65,7 +65,7 @@ void videlBitmapPalette(const Videl& videl, int planes, uint32_t* out) {
     const int colors = 1 << planes;
     const uint16_t spshift = videl.reg16(0x66);
     if (videl.monitor() == Videl::Monitor::Mono && planes == 1) {
-        const bool inv = (videl.reg16(0x40) & 0x777) == 0;
+        const bool inv = (videl.reg16(0x40) & 1) == 0;   // même bit que Videl::renderFrame
         out[0] = inv ? 0xFF000000u : 0xFFFFFFFFu;
         out[1] = inv ? 0xFFFFFFFFu : 0xFF000000u;
         return;
@@ -117,8 +117,8 @@ void bitmapPalette(const uint16_t stPal[16], int planes, bool mono, bool gray,
     }
     if (mono && planes == 1) {
         // Moniteur monochrome : seule la polarité vient du registre 0, comme
-        // Shifter::renderLine (« inv = (palette[0] & 0x777) ? 0 : 1 »).
-        const bool inv = (stPal[0] & 0x777) == 0;
+        // Shifter::renderLine : bit 0 seul ([B] HW Spec 1986 p. PDF 10 et 29).
+        const bool inv = (stPal[0] & 1) == 0;
         const uint32_t white = 0xFFFFFFFFu, black = 0xFF000000u;
         for (int i = 0; i < 16; ++i) out[i] = ((i & 1) ^ (inv ? 1 : 0)) ? black : white;
         return;

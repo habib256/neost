@@ -1,12 +1,10 @@
 # Community 181
 
-> 38 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
 - **D56** (28 connections) — `tools/run_falcon_dsp.py`
-- **main()** (20 connections) — `tools/run_falcon_dsp.py`
 - **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
 - **.label()** (12 connections) — `tools/run_falcon_dsp.py`
 - **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
@@ -25,23 +23,19 @@
 - **.from_hrx()** (8 connections) — `tools/run_falcon_dsp.py`
 - **.movei()** (8 connections) — `tools/run_falcon_dsp.py`
 - **.do()** (6 connections) — `tools/run_falcon_dsp.py`
-- **check_load()** (5 connections) — `tools/run_falcon_dsp.py`
-- **check_streams()** (4 connections) — `tools/run_falcon_dsp.py`
 - **.here()** (4 connections) — `tools/run_falcon_dsp.py`
 - **.movep_to()** (4 connections) — `tools/run_falcon_dsp.py`
-- *... and 13 more nodes in this community*
+- **.movep_imm()** (3 connections) — `tools/run_falcon_dsp.py`
+- **.wait_pp()** (3 connections) — `tools/run_falcon_dsp.py`
+- **.__init__()** (1 connections) — `tools/run_falcon_dsp.py`
+- **._target()** (1 connections) — `tools/run_falcon_dsp.py`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 171](Community_171.md) (15 shared connections)
+- [Community 171](Community_171.md) (19 shared connections)
 - [Community 9](Community_9.md) (11 shared connections)
-- [Community 689](Community_689.md) (6 shared connections)
-- [Community 696](Community_696.md) (5 shared connections)
-- [Community 42](Community_42.md) (4 shared connections)
-- [Community 646](Community_646.md) (3 shared connections)
-- [Community 845](Community_845.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
+- [Community 689](Community_689.md) (3 shared connections)
 
 ## Source Files
 
@@ -50,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 97 (53%)
-- INFERRED: 86 (47%)
+- EXTRACTED: 47 (35%)
+- INFERRED: 86 (65%)
 - AMBIGUOUS: 0 (0%)
 
 ---

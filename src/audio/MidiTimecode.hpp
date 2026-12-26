@@ -11,15 +11,15 @@
 //  ST et émet du MTC sur les sorties MIDI de l'hôte. Rien n'entre dans la machine.
 //
 //  ── Le format ──────────────────────────────────────────────────────────────
-//  [B] MMA, « MIDI Time Code » (1987), repris dans MIDI 1.0 Detailed Specification
-//      4.2 — lu à travers deux transcriptions concordantes (Wikipedia « MIDI
-//      timecode » ; techref « MIDI Time Code », pic.hallikainen.org) : l'original
-//      n'est pas dans extern/datasheets.
+//  [B] MMA, « Complete MIDI 1.0 Detailed Specification » 96.1, 3e éd. (sha256 e08bc18b…,
+//      extern/datasheets), chapitre « MIDI Time Code (Doc 4.2) », p. PDF 116-120 (1 à 5) :
 //    · Quarter Frame : F1 0nnn dddd. nnn = pièce 0-7 ; pièces 0/1 = images (bas, haut),
 //      2/3 = secondes, 4/5 = minutes, 6/7 = heures ; la pièce 7 porte aussi le code de
 //      cadence (bits 2-1) : 0 = 24, 1 = 25, 2 = 29,97 drop-frame, 3 = 30 i/s.
 //    · Quatre Quarter Frames par image ; les huit pièces couvrent DEUX images, et le
 //      temps codé est celui où la pièce 0 a été émise (le récepteur ajoute 2 images).
+//      À 24 et 30 i/s, le numéro d'image envoyé y est toujours pair (p. PDF 119, 4) :
+//      les Quarter Frames partent alors de la première image paire.
 //    · Full Frame (après un saut) : F0 7F 7F 01 01 hh mm ss ff F7, hh = cadence<<5 | h.
 //
 //  ── Le transport du ST → un temps ─────────────────────────────────────────
@@ -27,15 +27,15 @@
 //    · Le temps de la chanson est le temps ÉMULÉ écoulé depuis le départ : exact
 //      quel que soit le tempo et ses changements, puisqu'un code temporel est un
 //      temps absolu.
-//    · [B] MIDI 1.0 Detailed Specification 4.2, System Real Time (même réserve de
-//      lecture) : après Start ($FA) ou Continue ($FB), l'esclave part à l'horloge
+//    · [B] MIDI 1.0 Detailed Specification 4.2, System Real Time Messages, p. PDF 62
+//      (30) : après Start ($FA) ou Continue ($FB), l'esclave part à l'horloge
 //      SUIVANTE. Le temps 0 est donc daté par le premier $F8 qui suit $FA.
 //    · Un Song Position Pointer ($F2, en doubles-croches) se convertit en temps par
 //      l'HISTORIQUE des doubles-croches déjà jouées ; au-delà de ce qui a été joué, par
 //      extrapolation au dernier tempo mesuré (120 BPM faute de mesure). Exact pour un
 //      retour en arrière ; approché pour un saut en avant avec changement de tempo.
 //    · Un Full Frame est émis à chaque repositionnement (SPP, Start, Continue), puis
-//      les Quarter Frames à partir de la frontière d'image suivante.
+//      les Quarter Frames à partir de la frontière d'image suivante, paire hors 25 i/s.
 //    · Origine 00:00:00:00 : pas de décalage de départ (le 01:00:00:00 de la
 //      post-production reste à régler côté récepteur).
 //
@@ -74,7 +74,9 @@ struct Timecode {
 // Nombre d'images écoulées depuis 00:00:00:00 → étiquette. En 29,97 drop-frame, les
 // numéros d'image 0 et 1 sont SAUTÉS au début de chaque minute, sauf les minutes
 // multiples de 10 — 17 982 images par tranche de dix minutes, 1 798 par minute après
-// la première (règle SMPTE 12M du drop-frame, telle qu'appliquée par le MTC).
+// la première. [E] Règle SMPTE 12M du drop-frame, non relue : la spécification MIDI ne dit
+// que « 30 Frames/Second (Drop-Frame) » (p. PDF 117, 2), ni 29,97 ni les numéros sautés.
+// Tranché par : SMPTE 12M.
 inline Timecode fromFrames(int64_t n, int rate) {
     if (n < 0) n = 0;
     int fps = rate == 29 ? 30 : rate;
@@ -302,6 +304,9 @@ private:
         const double fps = realFps(rate_);
         const double now = running_ ? songAt(cycle) : songAtStop_;
         qfBaseFrame_ = int64_t(std::ceil(now * fps - kFrameSlack));
+        // Image paire hors 25 i/s (cf. en-tête). En 29,97, l'étiquette a la parité du rang de
+        // l'image, puisque la règle saute deux numéros à la fois.
+        if (rate_ != 25) qfBaseFrame_ += qfBaseFrame_ & 1;
         qfIndex_ = 0;
     }
 

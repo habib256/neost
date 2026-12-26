@@ -12,16 +12,17 @@
 //   MAME   = src/devices/machine/z80scc.cpp @ ce391499d37d (extern/mame, épinglé par
 //            tools/setup_silicon_refs.sh) ; lignes vérifiées à cette révision.
 //
-//  [D] Hatari scc.c:31 @ f0736b24 — le Mega STE porte ce Zilog 85C30 à deux canaux.
-//  [D] Hatari ioMem.c:225 @ f0736b24 — plage $FF8C80-$FF8C87.
-//  [D] Hatari scc.c:36-39 @ f0736b24 — canal A = port « LAN » (ou « Serial 2 » par câble
-//      interne vers le slot VME) ; canal B = « Modem 2 » (RS-232).
-//  [D] Hatari scc.c:2278, scu_vme.c:58,156-161 @ f0736b24 — IRQ de NIVEAU 5, gatée par
-//      le SCU (VmeIntMask). [D] Hatari scc.c:2444-2453 @ f0736b24 — IACK vectorisé.
-//  [D] Hatari scc.c:1635,1639,2465-2468,2479-2480 @ f0736b24 — décodage, octets impairs
-//      seulement : $..81 = ctrl A, $..83 = data A, $..85 = ctrl B, $..87 = data B.
-//  [F] Inconnu : aucune de ces affectations de carte n'a de source primaire ici.
-//      Tranché par : le schéma du Mega STE ou un relevé sur la machine.
+//   SCH MS = Atari, schéma Mega STE rév. 2 (11 feuilles, avril 1990), lu sur image,
+//            sha256 db281030….
+//
+//  [B] SCH MS f. 10, UA04 : le Mega STE porte ce Z85C30 à deux canaux. Canal A = port LAN JA01
+//      ou connecteur série interne JA02 (« Serial 2 »), selon XLAN ; canal B = DB9 JA03 (« Modem 2 »).
+//  [B] SCH MS f. 10 : A/B = A2 inversée, D/C = A1, données sur DATA0-7, donc octets impairs :
+//      $..81 = ctrl A, $..83 = data A, $..85 = ctrl B, $..87 = data B.
+//  [D] Hatari ioMem.c:225 @ f0736b24 — plage $FF8C80-$FF8C87 (décodée par le PAL UA02,
+//      équations absentes du schéma).
+//  [B] SCH MS f. 10 et 8 : /INT = XSCCIRQ, entrée SIR5 du SCU, rebouclée sur XIRQ5 ; /INTACK =
+//      XIACK5. IRQ de niveau 5, vectorisée, gatée par VmeIntMask (cf. Scu.hpp).
 //  [B] Sur TT : Atari TT030 Hardware Reference Manual, juin 1990, § V, p. 22 du PDF
 //      (« 8C80-8C87 OB SCC ») et p. 29 (niveau 5 : « SCC & IRQ5 ») ; § III.3, p. 13 : canal
 //      A = LAN ou RS-232 selon PA7 du PSG, canal B = port RS-232 « Modem 2 ».
@@ -55,6 +56,9 @@ public:
     // [B] UM0109 p.34 : le reset matériel de la puce est /WR et /RD bas ensemble.
     // [D] Hatari scc.c:638-639 @ f0736b24 — non câblé sur Mega STE/TT/Falcon ; le reset
     //     machine qui équivaut à un reset matériel est une convention d'émulation.
+    // [B] SCH MS f. 10 : /RD et /WR sortent du PAL UA03, qui reçoit XRESET (br. 6) ; schéma TT
+    //     f. 9 : ils sortent du DMAC U900, qui le reçoit aussi. Le reset matériel y est donc
+    //     possible ; les équations et la fiche du DMAC ne disent pas s'il a lieu.
     // [F] Inconnu : état réel du SCC après un reset machine. Tranché par : lecture des
     //     registres sur un Mega STE après RESET, avant que le TOS force WR9=$C0.
     void reset();
@@ -95,13 +99,18 @@ public:
     int  processIack();
 
     // Puits série en sortie (TX) — optionnel ; ch = 0 (A) / 1 (B). Comme le MFP.
-    void setSerialSink(std::function<void(int ch, uint8_t b)> fn) { sink_ = std::move(fn); }
+    // `channels` : voies où un appareil est branché (bit 0 = A, bit 1 = B). Un appareil branché
+    // tient CTS assertée, comme un modem prêt ; sans lui, la ligne est ouverte (cf. getCTS).
+    void setSerialSink(std::function<void(int ch, uint8_t b)> fn, unsigned channels = 3);
+    // Falcon : l'entrée DCD de la voie B n'a pas de rappel au +12 V (cf. getDCD). Propriété du
+    // modèle, hors snapshot.
+    void setDcdBPullUp(bool on) { dcdPullUp_[1] = on; }
     // Injection d'un octet hôte de données (RX), sans bit de parité physique.
     // Seuls les bouclages du TSR possèdent les métadonnées de parité émises.
     void receiveByte(int ch, uint8_t b);
     // Canal A du TT : trames SDLC sur le fil logique, bits 0/1 après décodage
     // de ligne. Le vecteur contient drapeaux, bourrage et FCS.
-    void setSdlcSink(std::function<void(const std::vector<uint8_t>&)> sink) { sdlcSink_ = std::move(sink); }
+    void setSdlcSink(std::function<void(const std::vector<uint8_t>&)> sink);
     bool receiveSdlcFrame(const std::vector<uint8_t>& bits);
     // [F] Connecteurs de bouclage EXTERNES du kit Field Service (test « I SCC » : prises
     // Port A / Port B / LAN) : TxD→RxD, RTS→CTS, DTR→DCD et DTR→DSR (/SYNC) sur
@@ -114,7 +123,7 @@ public:
     // Appareil branché sur le connecteur du canal (modem Hayes sur Modem 2) : entrée /DCD
     // pilotée de l'extérieur, sortie DTR (WR5 D7) relevée, débit asynchrone estimé.
     // Propriété du câble, comme extLoopback_ : non sérialisée ; l'appareil la repose à chaque
-    // trame. Sans appareil, DCD reste présente (cf. getDCD).
+    // trame. Sans appareil, DCD prend le repos de la carte (cf. getDCD).
     void setDcdInput(int chn, bool asserted);
     // [B] UM0109 WR5 D7 p.152 : bit à 1 → /DTR bas (assertée) ; ignoré quand WR14 D2 fait de
     // la broche une /REQ de DMA. [F] Le niveau de /REQ vu par un modem n'est pas modélisé :
@@ -132,6 +141,9 @@ public:
     uint8_t debugRr(int chn, int r) const { return chn_[chn & 1].RR[r & 15]; }
     int     debugRxQueued(int chn) const { return chn_[chn & 1].rxCount; }
 
+    // États d'avant la version 101 : RR0 y portait CTS assertée sans appareil. L'aligner sur le
+    // câblage, en silence.
+    void alignModemInputs();
     // Sérialisation save-state (SYMÉTRIQUE). `Chn` est POD (trivially-copyable) →
     // copie brute. On saute `sink_` (callback re-lié à la construction) et `trace_`
     // (drapeau de débogage, pas de l'état machine).
@@ -245,6 +257,10 @@ private:
     bool    trace_ = false;
     bool    extLoopback_ = false;   // prises de bouclage Field Service branchées (cf. setLoopback)
     bool    dcdIn_[2] = {true, true};   // /DCD du connecteur (cf. setDcdInput), câblage hôte
+    bool    dcdPullUp_[2] = {true, true};   // rappel de l'entrée DCD au +12 V (cf. getDCD)
+    bool    plugged_[2] = {false, false};   // appareil branché sur la voie (cf. setSerialSink)
+    bool    cablePlugged(int c) const { return plugged_[c] || (c == 0 && sdlcSink_); }
+    void    refreshModemInputs(int c);
 
     // --- Cœur (port des SCC_*) -------------------------------------------------
     uint8_t handleRead(uint32_t addr);
@@ -278,7 +294,7 @@ private:
     void    copyTdrTsr(int chn, uint8_t tdr);
     void    processTX(int chn);
     void    updateBrg(int channel);
-    int64_t nextBrgPeriod(int channel);
+    int64_t nextBrgPeriod(int channel, int startDelay = 0);
     std::function<int()> ttClock_;
     int64_t pclkHz_ = 0;
     std::function<void()> dmaRequestSink_;
@@ -304,7 +320,8 @@ private:
     void serializeSdlc(StateArchive& ar);
     // Horloge d'une broche d'entrée = hz / div ; div = 0 : aucune horloge (Timer C arrêté).
     struct PinClock { uint32_t hz; int div; };
-    // /RTxC. Mega STE : [D] Hatari scc.c:40-41 @ 36a8acf0 — 3,672 MHz sur les deux voies.
+    // /RTxC. Mega STE : [B] SCH MS f. 10 — RTxCA (br. 13) et RTxCB (br. 32) réunies sur PCLK4,
+    //     oscillateur UA12 « 3.672MHZ ».
     // Falcon : [B] schéma rév. L f. 10, cf. updateBrg — 3,672 MHz sur les deux voies.
     // TT : [B] Atari, schéma TT030/32 C301762-001 (cartouche REV « 1 », 7 mai 1990),
     //     SHA-256 e9c28f0e…, f. 9 : RTxCA (br. 13) = PCLK4, oscillateur Y900 « 3,672MHZ » ;
@@ -322,14 +339,14 @@ private:
         if (ttClock_ && channel == 1) return {2457600, ttClock_()};
         return {3672000, 1};
     }
-    // /TRxC. [B] SCH TT f. 9 : TRxCB (br. 30) = BCLK, 2,4576 MHz ; TRxCA (br. 15) = LCLK,
-    //     sortie du PAL U702 (f. 7) : horloge externe du LAN, rien de branché ici → 0.
-    //     [D] Hatari scc.c:52-53, 993-1009 @ 36a8acf0 — TRxCB = BCLK sur toutes les machines,
-    //     TRxCA replié sur BCLK hors TT (cf. serialPeriod).
-    PinClock trxcClock(int channel) const {
-        if (ttClock_ && channel == 0) return {2457600, 0};
-        return {2457600, 1};
-    }
+    // /TRxC. /TRxCB = BCLK, /TRxCA = horloge du LAN, sans rien de branché ici → 0, sur les trois
+    //     machines. [B] SCH TT f. 9 : TRxCB (br. 30) = BCLK, 2,4576 MHz ; TRxCA (br. 15) = LCLK,
+    //     sortie du PAL U702 (f. 7).
+    //     [B] Mega STE, SCH MS f. 10 et 3 : TRxCB (br. 30) = BCLK, quartz Y301 de 2,4576 MHz ;
+    //     f. 9 et 10 : TRxCA (br. 15) = LCLK, rappel RA04 au +5 V, horloge du LAN ou du PAL U903,
+    //     qui ne reçoit pas BCLK. Falcon : cf. serialPeriod.
+    //     [D] Hatari scc.c:52-53, 993-1009 @ 36a8acf0 replie TRxCA sur BCLK hors TT : écart voulu.
+    PinClock trxcClock(int channel) const { return {2457600, channel == 0 ? 0 : 1}; }
     int64_t serialPeriod(int channel, bool tx, bool advance = false);
     void updateSerial(int channel);
     bool receiveAllowed(int channel) const;

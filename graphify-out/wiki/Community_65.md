@@ -1,59 +1,60 @@
 # Community 65
 
-> 58 nodes
+> 49 nodes
 
 ## Key Concepts
 
-- **GmSynth** (50 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth.cpp** (19 connections) — `src/audio/GmSynth.cpp`
-- **testGmSynth()** (13 connections) — `tests/selftest_logic.cpp`
-- **.open()** (7 connections) — `src/audio/GmSynth.hpp`
-- **.byteAt()** (6 connections) — `src/audio/GmSynth.hpp`
-- **Held** (5 connections) — `src/audio/GmSynth.hpp`
-- **.apply()** (5 connections) — `src/audio/GmSynth.hpp`
-- **.render()** (5 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth::available()** (5 connections) — `src/audio/GmSynth.cpp`
-- **.lastError()** (5 connections) — `src/audio/GmSynth.hpp`
-- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
-- **Event** (4 connections) — `src/audio/GmSynth.hpp`
-- **.hold()** (4 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth::panic()** (4 connections) — `src/audio/GmSynth.cpp`
-- **.soundFont()** (4 connections) — `src/audio/GmSynth.hpp`
-- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::replayHeld()** (3 connections) — `src/audio/GmSynth.cpp`
-- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
-- **string** (3 connections)
-- **.replayHeld()** (2 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
-- **.heldControl()** (2 connections) — `src/audio/GmSynth.hpp`
-- **.heldProgram()** (2 connections) — `src/audio/GmSynth.hpp`
-- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
-- *... and 33 more nodes in this community*
+- **EmuFiber** (40 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
+- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::supported()** (4 connections) — `src/core/EmuFiber.cpp`
+- **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
+- **Abort** (3 connections) — `src/core/EmuFiber.hpp`
+- **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
+- **.switchToHost()** (3 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::runJobs()** (3 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::yield()** (3 connections) — `src/core/EmuFiber.cpp`
+- **Blit HOG : la trame continue, l'hôte reprend la main (2026-11-11)** (3 connections) — `CHANGELOG.md`
+- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
+- **.onFiber()** (2 connections) — `src/core/EmuFiber.hpp`
+- **.parked()** (2 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
+- **.takeAborted()** (2 connections) — `src/core/EmuFiber.hpp`
+- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **emscripten** (2 connections)
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 128](Community_128.md) (8 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 85](Community_85.md) (3 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 775](Community_775.md) (2 shared connections)
-- [Community 562](Community_562.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 183](Community_183.md) (2 shared connections)
+- [Community 875](Community_875.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.cpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiMessageParser.hpp`
-- `tests/selftest_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 89 (77%)
-- INFERRED: 26 (23%)
+- EXTRACTED: 79 (85%)
+- INFERRED: 14 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

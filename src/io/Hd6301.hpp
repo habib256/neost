@@ -8,8 +8,10 @@
 //  [B] HD6301/HD6303 Series Handbook (Hitachi, 1989), sha256 dbee534e… : instructions et cycles, tables 3-2-1 à
 //      3-2-5 p. 171-175 ; erreurs de code et d'adresse, § 2.13 p. 167 ; SCI, p. 151-155.
 //  [D-RTL] HD63701.v (T. Hasegawa, MiSTery @ a00deb5) : bits de la SCI alignés sur un diviseur libre.
-//  [F] Durée de l'entrée en interruption : 12 cycles, comme SWI. Le masque levé par CLI agit aussitôt.
-//      Tranché par : le relevé d'un 6301 réel.
+//  [B] Durée de l'entrée en interruption : 12 cycles, comptés sur la figure 2-7-1 p. 159 (deux lectures d'opcode, une
+//      lecture nulle, sept empilements, deux lectures du vecteur).
+//  [F] Le masque levé par CLI agit aussitôt, alors que p. 241 demande deux cycles machine entre CLI et SEI pour
+//      qu'une interruption passe. Tranché par : le relevé d'un 6301 réel.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST. GPL v3.
 // =============================================================================

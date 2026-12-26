@@ -178,6 +178,7 @@ struct Dsp56001::Core {
         uint8_t bootMapTarget;              // valeur après le délai de remappage
         uint8_t bootMapDelay;               // instructions restantes avant remappage
         uint8_t hreqLine;                   // dernier niveau signalé de HREQ
+        uint8_t sramOff;                    // U40 : SRAM externes coupées depuis RESET (v101)
         uint64_t cycles;                    // cycles DSP écoulés
         // SCI (Dsp56001Sci.cpp). Dates en cycles DSP ; kSciNever = pas d'échéance.
         struct Sci {
@@ -270,6 +271,7 @@ struct Dsp56001::Core {
     uint32_t read_memory_p(uint16_t address);
     uint32_t read_memory(int space, uint16_t address);
     uint32_t peek_memory(int space, uint16_t address) const;
+    uint32_t extRam(uint32_t address) const;
     void write_memory(int space, uint16_t address, uint32_t value);
     void dsp_write_reg(uint32_t numreg, uint32_t value);
     void omrChanged();

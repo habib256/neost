@@ -17,8 +17,9 @@
 #include <cstdlib>
 
 // Fréquences d'échantillonnage STE, bits 0-1 de $FF8921 : SCLK / 1280, 640, 320, 160.
-// [D] Hatari clocks_timings.c @ f0736b24 — SCLK = oscillateur U303 à 8 010 613 Hz,
-//     distinct du quartz vidéo : 8 010 613 / 160 = 50 066,3 Hz.
+// [B] Atari, schéma STE C300780-001 rév. A, f. 3 et 4 (SHA-256 408a1394…) : SCLK = oscillateur
+//     U303 à 8,010613 MHz, distinct du quartz vidéo, br. 33 du GST Shifter.
+// [D] Hatari clocks_timings.c @ f0736b24, pour les diviseurs : 8 010 613 / 160 = 50 066,3 Hz.
 // [A] Relevés HWTST de tiers (atari-forum t=24862, relu par web.archive.org, 2013) : son
 //     DMA à 50 065-50 068 Hz (±4 Hz) sur un 1040 STE (Jungsi), un STE et un Mega STE PAL
 //     (Cyprian), un Mega STE NTSC (bullis1) et un Mega STE PAL (AtariZoll). La même cadence en
@@ -64,8 +65,9 @@ static double dacHz(const Bus& bus, uint8_t mode) {
 // l'échelle DEMI du YM STE (outScale_ 0.5, marge anti-saturation) parce que les
 // gains LMC sont DOUBLÉS en compensation (cf. gainLeft/gainRight). Objectif : un
 // rapport DMA/YM de ¾ après ces gains, comme Hatari (module exact ci-dessous).
-// NÉGATIF : le LMC1992 INVERSE le signal DMA (le YM ressort en +1 : −1 ampli-op ×
-// −1 LMC). Port du « Multiply DMA sound by -1 » d'Hatari ([D] dmaSnd.c:520-535 @ f0736b24, formule
+// NÉGATIF : le DMA et le YM sortent en opposition. [B] déduit du schéma STE C300780-001 rév. A,
+// f. 5 : le sommateur U507 inverse les deux, et le DMA a déjà été inversé une fois avant lui
+// (étage R503/R501) ; le LMC1992, commun aux deux, n'y est pour rien. Port du « Multiply DMA sound by -1 » d'Hatari ([D] dmaSnd.c:520-535 @ f0736b24, formule
 // −((256×¾)/4)/4). Module 0.1875 = ¾ × ¼ : le ÷4 d'Hatari couvre À LA FOIS la table
 // YM demi-amplitude STE (≙ outScale_ 0.5) ET la pré-compensation du ×2 kLmcMakeup
 // des gains — gains appliqués ensuite au MIX ENTIER, DMA compris ([D] dmaSnd.c:699/706 @ f0736b24).
@@ -100,8 +102,10 @@ void DmaSound::setMfp(Mfp* m) {
 // le comptage sur le front descendant lorsque AER bit 4 vaut 0.
 // [B] Atari Mega STE rév. 2 (20 avr. 1990), f. 3, copie Wizztronics SHA-256 eda181ef… :
 // U309A inverse XSINT et alimente A, B et /CLR de U307 (74LS164), ainsi que le XOR U308D
-// pour GPIP7. CLK2 cadence U307, QH rejoint TAI (U306, broche 22). Même délai sur la grille
-// du bus à 8 MHz, quelle que soit la vitesse du CPU du Mega STE.
+// pour GPIP7. CLK2 cadence U307, QH rejoint TAI (U306, broche 22), quelle que soit la vitesse
+// du CPU du Mega STE.
+// ⚠ [B] STE, f. 3 : CLK2 = SCLK / 4 (oscillateur U303), donc asynchrone du bus. Le délai est
+// compté ici sur la grille du bus à 8 MHz : même durée à 0,13 % près, phase arbitraire.
 // TT : le TAI du MFP-ST ne reçoit pas XSINT directement.
 // [B] Schéma TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuille 3 :
 //     registre à décalage U309 (74LS164),
@@ -190,8 +194,8 @@ void DmaSound::startNewFrame() {
 // Le fetch est un cycle RAM du MCU : compteur de 22 bits posé sur le bus RAM et
 // décodé par le seul MMU (traduction, aliasing de banques), jamais la ROM ni la
 // cartouche — Bus::ramCycleRead8.
-// [D] sndcnt.v:8-9 @ 4a6db7cc (MiSTery a00deb5b) — `sfb`/`snd` sur [21:1] ;
-//     gstmcu.v:137 — ADDR = { 2'b0, snd } en cycle son. Une fin de trame inférieure
+// [B] ST-4081 (ST4081S.PDF, sha256 935c4dd9), feuille 13 : SFB<21:1> ; feuilles 23 à 25 :
+//     SND 1 à 21 posé sur le bus RAM en cycle son. Une fin de trame inférieure
 //     au début fait donc boucler le compteur de $3FFFFE à $000000.
 // [D] Hatari dmaSnd.c:353-361 @ f0736b24 lit par STMemory_DMA_ReadByte sur 32 bits :
 //     la même trame y traverse ROM et cartouche. Ne pas réaligner.
@@ -214,7 +218,8 @@ void DmaSound::fifoRefill() {
         curAddr_ = (curAddr_ + 2) & bus_.ramCycleMask();
         if (curAddr_ == frameEndAddr_) {               // fin de trame atteinte AU FETCH
             // Cas « début == fin, repeat ON » (trame 2^22 octets) : sur STE réel
-            // AUCUNE interruption de fin de trame n'est générée ([D] dmaSnd.c:336-341 @ f0736b24)
+            // AUCUNE interruption de fin de trame n'est générée ([A] rapporté : Hatari
+            // dmaSnd.c:341-345 @ 36a8acf0, « verified on real STE »)
             // — le fetch vient de wrapper sur début, on continue SANS pulser XSINT.
             if ((ctrl_ & 0x02) && frameEndAddr_ == frameStartAddr_) continue;
             static const bool traceEvents = neost::env::get("NEOST_DMASND_EVENTS") != nullptr;
@@ -333,7 +338,6 @@ void DmaSound::onHbl() {
 //     SREQ (PK024) — le MCU cherche un mot dès que la FIFO du Shifter a de la place, sur les
 //     créneaux hors DE horizontal. La fin de trame (STOFF, SINTSB → SFRAME, PK054-PK063) suit le
 //     comparateur SND = SFT, donc le fetch du dernier mot.
-// [D] gstmcu mcucontrol.v:94-113 et sndcnt.v @ 4a6db7cc : même chaîne.
 // [D] Hatari dmaSnd.c:727-741 @ f0736b24 ne refait le plein qu'au HBL (cycle 508) : la fin de
 //     trame y arrive jusqu'à 132 cycles (50 Hz, DE fini à 376) ou 136 cycles (60 Hz, 372) trop
 //     tard. Non retenu sur STE ; le Mega STE (sans netlist) garde ce modèle.
@@ -419,10 +423,11 @@ void DmaSound::reset(bool cold) {
         sched_->cancel(Scheduler::DMA_TAI);
         sched_->cancel(Scheduler::DMASND); // plus de fin de trame à dater
     }
-    // Le LMC1992/Microwire n'a PAS de broche de reset : ses registres (volumes, basses/
-    // aigus, mixage) PERSISTENT au reset à chaud (cf. Hatari, bloc `if (bCold)`). On ne
-    // les réinitialise qu'à FROID. NeoST garde des défauts à 0 dB (et non muets comme le
-    // vrai HW/Hatari) pour rester audible si l'OS ne programme pas le LMC.
+    // [B] LMC1992, National TL/H/10789 (déc. 1994), p. 5 : aucune broche de reset parmi les 28. Ses
+    // registres (volumes, basses/aigus, mixage) PERSISTENT donc au reset à chaud (cf. Hatari, bloc
+    // `if (bCold)`). On ne les réinitialise qu'à FROID. NeoST garde des défauts à 0 dB, pour rester
+    // audible si l'OS ne programme pas le LMC ; [B] même fiche p. 1, à la mise sous tension :
+    // « Volume and fader are at minimum and tone controls are flat ».
     if (cold) {
         mwMaster_ = 40; mwLeft_ = 20; mwRight_ = 20;   // LMC1992 à 0 dB
         // Mixage 1 (YM mixé) : ce que les TOS 1.62/2.06 et EmuTOS programment au boot
@@ -490,6 +495,10 @@ void DmaSound::resbReset() {
     armFrameEnd();                                     // plus de trame en cours
 }
 
+// [B] LMC1992, TL/H/10789, p. 10, Table I : adresse 10, trois bits de fonction, six de donnée ;
+// 000 entrée, 001 graves, 010 aigus, 011 volume, 100 avant droit, 101 avant gauche, 110 et 111
+// faders arrière, ignorés ici. ⚠ L'entrée a trois bits (D2-D0) : le masque 0x03 perd le code 4
+// (INPUT 4, non câblée sur STE), rendu comme 0 au lieu du silence.
 // Décode une commande LMC1992 reçue par microwire (port dmaSnd.c:DmaSnd_InterruptHandler_Microwire).
 // Une commande = un run CONTIGU de bits à 1 dans le masque ($FF8924) ; les bits à 0 du masque
 // terminent la commande. Si le run ne forme pas une adresse LMC valide (%10 + ≥9 bits), on
@@ -522,7 +531,7 @@ void DmaSound::decodeMicrowire() {
         neost::log::err("Microwire command=%03x len=%d (data=%04x mask=%04x)\n",
                         unsigned(cmd & 0x7FF), cmdLen, mwData_, mwMask_);
     switch ((cmd >> 6) & 0x07) {
-        case 0: mwMixing_ = cmd & 0x03; break;
+        case 0: mwMixing_ = cmd & 0x07; break;   // [B] LMC1992 TL/H/10789 p. 10, Table I : trois bits
         case 1: mwBass_   = cmd & 0x0F; break;
         case 2: mwTreble_ = cmd & 0x0F; break;
         case 3: mwMaster_ = cmd & 0x3F; break;   // 0..40 → -80..0 dB
@@ -537,9 +546,16 @@ void DmaSound::decodeMicrowire() {
 // « 00 -12 dB / 01 Mix GI sound chip output / 10 Do not mix GI sound chip output / 11 reserved ».
 // Le LMC1992 est en aval du DAC : la commande vaut que le DMA joue ou non, comme chez [D] Hatari
 // dmaSnd.c:557-577 @ 36a8acf0, qui coupe aussi le YM au repos. Hatari rend 00 en « DMA seul » : la
-// note d'Atari dit −12 dB, elle prime. [F] 11 « reserved » : traité comme 10 (Hatari idem).
+// note d'Atari dit −12 dB, elle prime.
+// ⚠ [B] La fiche et le schéma contredisent ces −12 dB : LMC1992 TL/H/10789 p. 10, Table I, code 0 =
+// « OPEN », aucune entrée ; STE C300780-001 rév. A, f. 5, INPUT 1 = YM, INPUT 2 = Audio In du
+// moniteur, 3 et 4 non câblées. Déduit : 00 coupe le YM, comme chez Hatari. Écart non corrigé.
+// Gardé à −12 dB : *Pacemaker* laisse ce code en place et joue son YM (Steem SSE 4.2.1, psg.cpp:784-796, grade D), et le
+// logiciel réel l'emporte. [F] Tranché par le niveau du YM mesuré sur un STE après la commande 00.
+// [B] Mêmes sources : 010 choisit Audio In, donc YM coupé ; 011 et 100 des entrées en l'air, muettes ;
+// 101 à 111 ne sont pas définis (note 3), rendus muets [F].
 float DmaSound::lmcYmFactor() const {
-    switch (mwMixing_ & 3) {
+    switch (mwMixing_ & 7) {
         case 0:  return 0.25118864f;             // −12 dB = 10^(−12/20)
         case 1:  return 1.0f;
         default: return 0.0f;
@@ -600,12 +616,24 @@ void DmaSound::advanceMicrowire(int64_t nextEdge, int64_t now) {
     if (sched_) sched_->schedule(Scheduler::MICROWIRE, nextEdge);
 }
 
-// Plateaux (shelving) 1er ORDRE du correcteur LMC1992 — port EXACT de Hatari
-// DmaSnd_Bass_Shelf / DmaSnd_Treble_Shelf ([D] dmaSnd.c:1366-1404 @ f0736b24, méthode Savinkoff),
-// coupures MESURÉES 118.2763 Hz (basses) / 8438.756 Hz (aigus). L'ancien modèle
-// (RBJ 2e ordre 200/8000 Hz) donnait une réponse différente dès que basses/aigus
-// quittaient 0 dB. À 0 dB (g = 1) : b0 = 1, b1 = a1 → transfert identité, d'où le
-// bypass exact des appelants quand les deux codes valent 6.
+// Plateaux (shelving) 1er ORDRE du correcteur LMC1992 — forme de Hatari DmaSnd_Bass_Shelf /
+// DmaSnd_Treble_Shelf ([D] dmaSnd.c:1366-1404 @ f0736b24, méthode Savinkoff).
+// [B] LMC1992 TL/H/10789 p. 8 : points d'inflexion 1/(2π·C·164,1 kΩ) et 1/(2π·C·2,3 kΩ). C = 8,2 nF sur STE
+//     et TT (schémas C300780-001 f. 5 et C301762-001 f. 8) : 118 et 8439 Hz. C = 4,7 nF sur Mega STE
+//     (schéma rév. 2 du 25 avr. 1990, f. 6) : 206 Hz et 14,7 kHz.
+// [B] Même fiche p. 10, note 2 : « 2 dB/step @ 100 Hz and 10 kHz », courbes p. 5 prises avec 8,2 nF. Le code
+//     donne donc le niveau À CES DEUX FRÉQUENCES, et le plateau va au-delà : ±14,2 dB pour ±12 (déduit).
+//     [D] Hatari arrête le plateau à ±12 dB (dmaSnd.c:82-92 @ 36a8acf0), soit 9,9 dB à 100 Hz : écart voulu.
+// À 0 dB (g = 1) : b0 = 1, b1 = a1 → transfert identité, d'où le bypass des appelants à 6/6.
+static constexpr double kToneBassHz = 118.2763, kToneTrebleHz = 8438.756;   // avec C = 8,2 nF
+
+// Plateau (dB) d'un étage d'inflexion f0 dont le gain vaut `dB` à la fréquence de référence fRef.
+static double shelfPlateauDb(double dB, double fRef, double f0, bool lowShelf) {
+    const double r = lowShelf ? fRef / f0 : f0 / fRef, r2 = r * r;
+    const double g2 = std::pow(10.0, std::fabs(dB) / 10.0);        // boost ; la coupe est son inverse
+    return std::copysign(10.0 * std::log10(g2 * (1.0 + r2) - r2), dB);
+}
+
 static void shelf1(bool lowShelf, double dB, double f0, double fs,
                    double& b0, double& b1, double& a1) {
     // M_PI n'est PAS standard (POSIX seulement) : MinGW ne le définit pas sans
@@ -629,14 +657,16 @@ void DmaSound::applyTone(float* out, uint32_t frames, uint32_t sampleRate) {
     if ((mwBass_ == 6 && mwTreble_ == 6) || sampleRate == 0) return;   // 0/0 dB → bypass
     // Codes 0-12 → -12..+12 dB (pas de 2 dB) ; codes 13-15 SATURENT à +12 dB, comme la
     // table LMC1992_Bass_Treble_Table de Hatari ([D] dmaSnd.c:211-214 @ f0736b24) — sans ça les codes
-    // 13-15 donnaient +14/+16/+18 dB.
+    // 13-15 donnaient +14/+16/+18 dB. [B] LMC1992 TL/H/10789 p. 10, note 3 : hors table, « may
+    // result in erroneous results » ; la fiche ne définit pas ces codes.
     const int bassCode = mwBass_   < 12 ? mwBass_   : 12;
     const int trebCode = mwTreble_ < 12 ? mwTreble_ : 12;
-    const double bassDb = (bassCode - 6) * 2.0;
-    const double trebDb = (trebCode - 6) * 2.0;
+    const double bassDb = shelfPlateauDb((bassCode - 6) * 2.0, 100.0, kToneBassHz, true);
+    const double trebDb = shelfPlateauDb((trebCode - 6) * 2.0, 10000.0, kToneTrebleHz, false);
+    const double cap = bus_.machine == MachineType::MegaSte ? 8.2 / 4.7 : 1.0;
     double bb0, bb1, ba1, tb0, tb1, ta1;
-    shelf1(true,  bassDb, 118.2763,  sampleRate, bb0, bb1, ba1);   // basses (Savinkoff)
-    shelf1(false, trebDb, 8438.756, sampleRate, tb0, tb1, ta1);    // aigus
+    shelf1(true,  bassDb, kToneBassHz * cap, sampleRate, bb0, bb1, ba1);   // basses (Savinkoff)
+    shelf1(false, trebDb, kToneTrebleHz * cap, sampleRate, tb0, tb1, ta1);    // aigus
 
     for (uint32_t i = 0; i < frames; ++i) {
         const double x = out[i];
@@ -655,11 +685,12 @@ void DmaSound::applyToneStereo(float* st, uint32_t frames, uint32_t sampleRate) 
     if ((mwBass_ == 6 && mwTreble_ == 6) || sampleRate == 0) return;   // 0/0 dB → bypass
     const int bassCode = mwBass_   < 12 ? mwBass_   : 12;
     const int trebCode = mwTreble_ < 12 ? mwTreble_ : 12;
-    const double bassDb = (bassCode - 6) * 2.0;
-    const double trebDb = (trebCode - 6) * 2.0;
+    const double bassDb = shelfPlateauDb((bassCode - 6) * 2.0, 100.0, kToneBassHz, true);
+    const double trebDb = shelfPlateauDb((trebCode - 6) * 2.0, 10000.0, kToneTrebleHz, false);
+    const double cap = bus_.machine == MachineType::MegaSte ? 8.2 / 4.7 : 1.0;
     double bb0, bb1, ba1, tb0, tb1, ta1;
-    shelf1(true,  bassDb, 118.2763,  sampleRate, bb0, bb1, ba1);
-    shelf1(false, trebDb, 8438.756, sampleRate, tb0, tb1, ta1);
+    shelf1(true,  bassDb, kToneBassHz * cap, sampleRate, bb0, bb1, ba1);
+    shelf1(false, trebDb, kToneTrebleHz * cap, sampleRate, tb0, tb1, ta1);
 
     for (uint32_t i = 0; i < frames; ++i) {
         // Canal gauche (état sans suffixe).
@@ -684,6 +715,8 @@ void DmaSound::applyToneStereo(float* st, uint32_t frames, uint32_t sampleRate) 
 // gains + tonalité ([D] dmaSnd.c:699,706 @ f0736b24). Sur ST le HPF reste DANS la chaîne YM
 // ([D] sound.c:1744 @ f0736b24) ; sur STE le YM entre BRUT dans le mix (YM2149::setHpfBypass) et
 // c'est le MÉLANGE — composante continue du DMA comprise — qui est filtré ici.
+// ⚠ [B] Schéma STE C300780-001 rév. A, f. 5 : les vraies liaisons coupent plus bas (déduit : 47 µF
+// sur 1,8 kΩ, vers 2 Hz pour le YM ; 47 µF sur 100 kΩ, 0,03 Hz pour le DMA).
 // États NON sérialisés : transitoire de rendu (<0,1 s), format save-state inchangé.
 void DmaSound::applyHpfStereo(float* st, uint32_t frames) {
     constexpr double pole = 1.0 - 64.0 / 32768.0;
@@ -714,6 +747,9 @@ void DmaSound::applyHpfMono(float* out, uint32_t frames) {
 // ×2, le YM STE jouait 6 dB sous le ST (S3, cf. docs/HATARI_DIVERGENCES.md).
 static constexpr double kLmcMakeup = 2.0;
 
+// [B] LMC1992 TL/H/10789 p. 10, Table I : volume 000000 = −80 dB, 10100X = 0 dB ; faders X00000 =
+// −40 dB, X1010X = 0 dB ; 2 dB par pas. Ordre des étages (Fig. 3) : sélecteur, tonalité, volume,
+// faders ; au-delà de 41 et de 21, codes non définis, rendus à 0 dB.
 float DmaSound::masterGain() const {
     // Pas de 2 dB ; valeurs au-delà du max = 0 dB. Sortie mono → moyenne G/D.
     const double mdB = (mwMaster_ >= 40 ? 0 : (mwMaster_ - 40) * 2);
@@ -964,6 +1000,9 @@ void DmaSound::write8(uint32_t addr, uint8_t v) {
 // sans lui, le repliement siffle). Filtre coupé : simple retard d'un échantillon
 // (×4), pour garder gain et latence constants — le /4 est appliqué au mixage,
 // comme le « Divide by 4 to account for DmaSnd_LowPassFilter » d'Hatari.
+// ⚠ STE : [B] Addendum STE d'Atari (25 mai 1989), p. PDF 22 : quatre pôles commutés à 40 % de la
+//     fréquence d'échantillonnage, puis deux pôles à 16 kHz ; schéma C300780-001 rév. A, f. 5 :
+//     MF4, puis deux étages 10 kΩ ∥ 1 nF. Le FIR ne les reproduit pas : écart voulu (TODO).
 // TT : [B] Atari, schéma TT030/32 C301762-001 (cartouche REV « 1 », 7 mai 1990), SHA-256
 //     e9c28f0e…, f. 8 : chaque voie passe du DAC0802 (U801/U808) au convertisseur courant →
 //     tension (LF347 U803A/D), puis par un MF4-100 (U802/U809, filtre passe-bas Butterworth du

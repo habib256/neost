@@ -133,8 +133,7 @@ vecteur parasite `$60` qu'Hatari laisse en TODO.
 - **Quartz maître au choix** · extension · basse · 2026-11-12 — NeoST permet le quartz STF NTSC
   (32 042 400 Hz) ou STE NTSC (32 215 905 Hz) ; Hatari définit ces valeurs
   (`clocks_timings.c:138,144 @ f0736b24`) mais garde le PAL (`:178`). Au défaut, aucun écart. Le YM
-  du STE reste sur l'horloge bus chez NeoST, sur SCLK chez Hatari (−2,3 cents, TODO « YM du STE sur
-  SCLK ? »).
+  du STE et du Mega STE suit SCLK chez les deux depuis le 2026-12-26 ([B] schéma STE C300780-001 f. 2 et 3).
 
 - **Lecture du compteur dans le dernier cycle MFP fractionnaire** · voulu [B] · basse ·
   2026-11-12 — `Mfp::liveTimerCount` (`Mfp.cpp:885`) rend `ceil(reste / prescaler)` sur le
@@ -618,8 +617,23 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp:329` ≙ `ShifterFrame.F
   temporaire d'Hatari restaure les origines et périodes de NeoST. À phases d'index imposées
   identiques, 60 cycles d'écart restent à AUTO ; la collision de pile TOS 2.06 n'est pas fermée
   (§ 14, `docs/CASE_STUDIES.md`).
-- **Couleur des lignes masquées** · assumé [F] — palette 0 pour NO_DE/BLANK/STOP_MIDDLE est une
-  convention d'émulateur ; la couleur physique du blanking attend une mesure.
+- **Sens du port A du PSG** · pas d'écart, essai retiré le 2026-12-26 — la fiche met le port en entrée quand R7 bit 6 = 0
+  ([B] YM2149 § (3) p. 6), mais `what.if.game` choisit ses lecteurs avec R7 = 0 et charge sur le fer. NeoST pilote donc
+  les lignes quel que soit R7, comme Hatari (`psg.c:370-420 @ f0736b24`) :
+  [le cas](CASE_STUDIES.md).
+- **Couleur des lignes masquées** · voulu · 2026-12-26 — BLANK et VBLANK sortent NOIRS chez NeoST ([B] schémas
+  C070231 f. 2, C070787 f. 3, C300780-001 f. 4 ; STe Field Service Manual p. 10), couleur 0 chez Hatari, qui note
+  lui-même « really display a black line » à faire. NO_DE et STOP_MIDDLE gardent la palette 0 ([F]).
+  ⚠ La page OSSC de DHS suppose du fond sur les lignes 308 et 309 :
+  [le litige](HARDWARE_SOURCES.md#les-captures-ossc-des-bordures-doverscan).
+- **Polarité monochrome** · voulu · 2026-12-26 — bit 0 du registre 0 seul ([B] Engineering Hardware
+  Specification 1986, p. PDF 10 et 29) ; Hatari teste `& 0x777`. Écart visible sur une valeur comme `$770`.
+- **Opérandes « unnormal » du 68881** · voulu · 2026-12-26 — normalisés avant l'opération ([B] MC68881/82 UM
+  § 3.5.1) ; Hatari les traite en encodage invalide.
+- **Queue ACSI de moins de 16 octets** · voulu · 2026-12-26 — elle reste dans la FIFO ([B] ACSI/DMA Integration
+  Guide, 1991, p. 14 et 18) ; Hatari l'écrit tout de suite en RAM.
+- **Bus error du Mega STE** · voulu · 2026-12-26 — 256 coups de 16 MHz comptés par le SCU ([B] schéma rév. 2
+  f. 5 et 8), aucun chez Hatari.
 
 ### Refermés
 
@@ -1105,7 +1119,7 @@ resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
   `DmaSound.cpp:531`, case `0x22`).
 - **Passe-bas du STF sans la garde `nAudioFrequency ≥ 40000`** · ouvert · basse — sans effet
   à 48 kHz.
-- **Mixage LMC1992 `00`** · voulu [B] · basse · 2026-11-27 — Atari (STE Developer Information
+- **Mixage LMC1992 `00`** · voulu, contesté : [B] addendum contre [B] fiche (p. 10, « OPEN ») et schéma STE f. 5 · basse · 2026-11-27 — Atari (STE Developer Information
   Addendum, 1989, « Set Mix ») : `00` = YM à −12 dB, `01` = YM mixé, `10` = YM coupé, DMA en
   cours ou non. NeoST suit la note (`DmaSound::lmcYmFactor`) ; Hatari (`dmaSnd.c:557-577
   @ 36a8acf0`) rend `00` en « DMA seul ». Au repos, `10` coupe le YM des deux côtés.
@@ -1115,6 +1129,16 @@ resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
 
 ### Écarts voulus — ne pas réaligner
 
+- **Attente de l'E-Clock à chaque accès ACIA** · voulu [B] · 2026-12-26 — sur 68000 à 8 MHz, chaque cycle VPA attend E
+  (M68000UM Rev. 8, annexe B, p. B-3 et B-4) ; Hatari (`acia.c:128-142 @ 36a8acf0`) ne le fait qu'au premier accès de
+  l'instruction. Mêmes durées pour `move` et `movep`, dont les accès se suivent ; `clr.b` et `bset` diffèrent.
+  Garde : `tests/acia_vpa_wait_logic.cpp`.
+- **Attentes du YM2149 sur machine à 68000** · voulu [B] · 2026-12-26 — NeoST compte un cycle par cycle de bus
+  (ST-4081 f. 8, P8015 et P8016 ; f. 3, P3018), puis l'accès RAM suivant se réaligne
+  (`Cpu68k::addPsgWaitCycles`). Hatari (`psg.c:PSG_WaitState @ 36a8acf0`) compte quatre cycles par
+  instruction, puis quatre tous les quatre accès d'un MOVEM. Les deux donnent les mêmes durées en RAM, sauf
+  `clr.b` et `tas`, que la table d'Hatari relève elle-même à 20 et 16 cycles : NeoST les retrouve. Un code en
+  ROM, sans créneau, n'attend plus qu'un cycle. TT et Falcon gardent l'ancien compte ([F]).
 - **Haut-parleur interne du TT** · voulu [B] · basse · 2026-12-05 — NeoST rend le haut-parleur
   (mono, moyenne G+D) coupé quand PA6 du PSG vaut 1 ([B] schéma C301762-001 f. 3 : IOA6 →
   XSPKON ; f. 8 : U306B en inverseur → Q802 ; [C] TOS 3.06 $E000BA pose PA6 = 0,
@@ -1229,7 +1253,7 @@ resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
   pré-compensation du ×2 de `kLmcMakeup`, appliqué ensuite au mix entier. L'étape du
   2026-07-07 (0,375, « 3/4 level ») laissait le DMA +6 dB au-dessus d'Hatari ; sa validation
   mesurait NeoST contre sa propre lecture du commentaire, pas contre un WAV oracle. Le signe
-  ×−1 (le LMC1992 inverse le canal DMA) date du 2026-08-07.
+  ×−1 (les amplis op du STE mettent YM et DMA en opposition, [B] schéma f. 5) date du 2026-08-07.
 - **[S4] Table DAC** · moyenne · 2026-07-07 — la table MESURÉE est le défaut, comme
   `YM_TABLE_MIXING` (`configuration.c:807`) : mesures de Paulo Simoes 16³ vendorisées
   (`ym2149_fixed_vol.h`) et interpolées en 32³ (≙ `interpolate_volumetable`,
@@ -1245,7 +1269,8 @@ resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
   8 438,756 Hz du 1ᵉʳ ordre, au lieu d'un RBJ 2ᵉ ordre 200/8000 Hz ; identité exacte à 0 dB.
 - **Horloge YM 250 663 Hz** · 2026-08-07 — `YM_250_HZ` (`YM2149.hpp:367`) = MCLK
   32 084 988 ÷ 2 ÷ 2 ÷ 4 ÷ 8, même MCLK sur ST et STE chez Hatari (`clocks_timings.c`) ;
-  l'ancien 250 000 jouait ~4,6 cents trop bas, et le « 250 332 STE » de la 5ᵉ passe était faux.
+  l'ancien 250 000 jouait ~4,6 cents trop bas, et le « 250 332 STE » de la 5ᵉ passe était juste :
+  STE et Mega STE sont à 250 331 Hz depuis le 2026-12-26.
 - **Écritures YM rejouées sur la grille 250 kHz** · moyenne · 2026-09-02 — `synthesizeFrame`
   (`YM2149.cpp:410`) datait chaque écriture en échantillons hôte, d'où une décimation des
   digidrums (Super Hang-On : 897 instants sonores par trame, 61 % perdus). Grille 250 kHz comme
@@ -1931,7 +1956,13 @@ des adresses impaires. Référence matérielle : Zilog UM0109 (UM010902-0609) ; 
 - **[SC3] `$FF8E07` (VME Interrupter)** · voulu (défaut d'Hatari) · basse — NeoST rend
   `vmeInterrupter` (`Scu.hpp:34`) ; Hatari rend `SCU.SysInterrupter` (copier-coller,
   `scu_vme.c:282-286`).
-- **SCU : IRQ1 logicielle sur le bit 1** · voulu · basse — Hatari utilise le bit 0.
+- **CTS et DCD sans câble, horloge /TRxCA** · voulu · 2026-12-26 — au repos sans appareil ([B] récepteur 1489 ouvert, SN75189 SLLS095D
+  p. 4 ; schémas Mega STE f. 10, TT f. 9, Falcon rév. L f. 10), assertés chez Hatari (`scc.c:811,837 @ f0736b24`). /TRxCA vient du
+  LAN, donc sans horloge ici ; Hatari la replie sur BCLK (`scc.c:1001-1006 @ f0736b24`).
+- **IRQ3 de `$FF8E07` sur Mega STE** · voulu · 2026-12-26 — [B] schéma Mega STE rév. 2 f. 8, même boucle que sur TT ; Hatari
+  l'ignore (`scu_vme.c:288-306 @ 36a8acf0`).
+- **SCU : IRQ1 logicielle** · voulu · basse — [B] spécification du SCU (techpubs) : le bit 0 de `$FF8E05` lève
+  l'IRQ1, et `$FF8E07` est un registre propre.
 
 ### Refermés
 
@@ -2592,7 +2623,7 @@ Détail et sources dans `src/core/Crossbar.cpp` ; banc `tools/crossbar_diff`.
 - **[XB5] FIFO de 32 octets par canal** · [B] Hardware.21-23, Sound.6 — compteur = adresse de
   fetch ou d'écriture, vidange de la FIFO d'enregistrement à l'arrêt.
 - **[XB6] 8 bits dans l'octet haut du mot** · cadrage [F] — +12 dB par rapport à Hatari (×64).
-- **[XB7] Reset du codec par le bit 3 de `$FF8937`** · [C] TOS, [E] effets. Absent de Hatari.
+- **[XB7] Reset du codec par le bit 3 de `$FF8937`** · [B] SDMA.TXT, [C] effets. Absent de Hatari.
 - **[XB8] Mono en boucle** · banc — Hatari teste la fin à chaque mot et relance la trame entre
   L et R du dernier échantillon (perdu à chaque tour).
 - **[XB10] Émission du SSI chargée au début du créneau** · [B] UM § 11.3.2.3.7, fig. 11-86 —

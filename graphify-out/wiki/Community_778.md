@@ -1,26 +1,27 @@
 # Community 778
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/ipf_image_logic.cpp`
-- **.equal()** (2 connections) — `tests/ipf_image_logic.cpp`
-- **count** (1 connections) — `tests/ipf_image_logic.cpp`
-- **failures** (1 connections) — `tests/ipf_image_logic.cpp`
+- **Dir** (6 connections) — `src/util/Utf8Io.hpp`
+- **.Dir()** (2 connections) — `src/util/Utf8Io.hpp`
+- **string** (2 connections)
+- **.next()** (1 connections) — `src/util/Utf8Io.hpp`
+- **.operator=()** (1 connections) — `src/util/Utf8Io.hpp`
+- **handle_** (1 connections) — `src/util/Utf8Io.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 78](Community_78.md) (1 shared connections)
+- [Community 459](Community_459.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/ipf_image_logic.cpp`
+- `src/util/Utf8Io.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

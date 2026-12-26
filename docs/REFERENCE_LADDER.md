@@ -8,6 +8,11 @@ accord avec Hatari comme un verdict de vérité.
 **Un vert ne vaut que ce que vaut son échelon.** Un étalon `hatari` vert veut dire
 « d'accord avec Hatari », et un `snapshot` vert veut dire « n'a pas bougé ».
 
+Dans le code, **« [A] rapporté »** désigne une mesure sur machine réelle connue par un tiers, le plus souvent une note
+d'Hatari (« verified on a real STF »). Elle passe avant une fiche qui la contredit, mais son protocole n'est pas
+rejouable : la citation nomme la ligne, la révision et la machine quand la note le fait. Une phrase d'Hatari qui ne dit pas
+avoir mesuré reste [D].
+
 ## Les échelons
 
 Du plus fort au plus faible. Les chiffres sont recomptés par `tools/check_doc_claims.py`.
@@ -31,7 +36,7 @@ Du plus fort au plus faible. Les chiffres sont recomptés par `tools/check_doc_c
 | `run_hwtst_loop.py`, son DMA (STE et Mega STE) | `hardware` | Le compteur de lecture DMA mono avance de 50 066,4 et 50 066,0 octets/s, sur 240 périodes du Timer A (5 s). Relevés HWTST sur sept machines, 50 065 à 50 068 Hz, précision annoncée ±4 Hz. |
 | `testYmFixedVolume` (selftest) | `hardware` | Une voie à volume fixe, 16 niveaux normalisés au maximum. Relevé de gwEm sur Mega ST 2 (*Alive* 9). Écart maximal de NeoST +0,0176 de la pleine échelle au niveau 13. Le budget de régression de 0,020 est propre au banc. |
 | `run_nembench.py` | `hardware` | Lecture, écriture et copie en ST-RAM, en Mio/s, mesurées par le programme de Douglas Little. Sur TT : 7,876 / 7,876 / 3,947 (référence 7,867 / 7,867 / 3,947). Sur Falcon : les rapports True Color / 2 couleurs en RGB 640 × 400 sont 0,835 / 0,792 / 0,803 ; sur la machine de Xerus il vaut 0,748 à 0,751. Le mode est relu avant le lancement. `--strict` impose le budget de 2 % choisi pour le banc. |
-| `run_ossc_overscan.py` | `hardware` | Six comparaisons horizontales et cinq verticales aux relevés OSSC de DHS sur STfm WS1–4 et STE. Huit lignes à 230 ou 224 octets, deux bords graphiques, phase du motif modulo 16, coupure du fond sur STE. Deux recouvrements vérifiés en horizontal. En vertical, la cartouche marque les neuf lignes supérieures et vérifie le cadre de 285 lignes. Le bas est rapporté par DHS d’après d’autres essais. |
+| `run_ossc_overscan.py` | `hardware` | Six comparaisons horizontales et cinq verticales aux relevés OSSC de DHS sur STfm WS1–4 et STE. Huit lignes à 230 ou 224 octets, deux bords graphiques, phase du motif modulo 16, coupure du fond sur STE. Deux recouvrements vérifiés en horizontal. En vertical, la cartouche marque les neuf lignes supérieures et vérifie le cadre de 285 lignes. Le bas est rapporté par DHS d’après d’autres essais ; les lignes 308 et 309 y sont une supposition, NeoST les rend noires ([B] ST-4081 f. 30). |
 | `run_cyprian_blitter.py`, `BLIT_H6A`, `BLiT_H6a4f`, `BLT_STE`, `BLT_STE2` (STE, au pixel) | `hardware` | [A] tiers : photos du STE réel de Cyprian (exxosforum t=79, `BLIT_TST.zip` sha256 `d3f631d0…`). Premiers tests du blitter à cet échelon. La référence est une capture NeoST : son grade vient de l'accord mesuré avec la photo (`--photos`, 1 à 2 px ST près). Sur `BLT_STE2`, la photo départage NeoST et Hatari (139 px, `HATARI_DIVERGENCES.md`). |
 | `run_cyprian_blitter.py`, `BLiT_H6a4h`, `BLiT_R1` | `hatari` | Pas d'image de machine réelle : l'image jointe de `BLiT_H6a4h` est une capture d'Hatari, celle de `BLiT_R1` une capture d'émulateur. |
 | `run_hatari_suite.py`, `cycles`, `blitter`, `cpu`, `gemdos`, `serial` (MFP, MIDI, SCC) (7) | `hatari` | Aucun readme ne donne la provenance de l'attendu. |
@@ -89,9 +94,20 @@ gitignoré car sous copyright.
 | ACIA 6850 | `MC6850.pdf` | Copie hébergée par un tiers |
 | SCC 85C30 | `Zilog_SCC_ESCC_UM.pdf`, `Zilog_PS0117.pdf` | |
 | GAL du Falcon030 | `F030_GALs_Czuba.zip` | Pas un document Atari. `U44.JED` est un relevé de la puce (lu par L. Amsdon) : grade C, comme un dump de ROM, une fois décodé avec la table du GAL20V8. `U44.LCR`, les sources `U62/U63/U68.GAL` (dont les `.JED` sont assemblés) et `U67` sont des listings reconstruits par R. Czuba (1997) : grade D ; `U44.LCR` omet des négations que le relevé montre |
+| Cartes ST, Mega ST, Mega STE | `Atari_520ST_Schematic_1985.pdf` (C070231), `Atari_1040ST_Schematic_RevC_C070787.pdf`, `Atari_Mega_ST_Schematic.pdf`, `Atari_Mega_STE_Schematic_Rev2_1990-04-25.pdf` | Câblage entre puces, pas leur logique ; scans à lire en image |
+| Machine ST | `Atari_ST_Engineering_HW_Spec_1986-01-07.pdf`, et l'édition préliminaire de 1985 | L'intention d'Atari : la netlist et le logiciel réel l'emportent |
+| Blitter | `Atari_BLiTTER_Manual_1987-06-17.pdf`, `Atari_BLiTTER_Manual_1990-01-25.pdf` | |
+| DMA et ACSI | `Atari_ACSI_DMA_Integration_Guide_1991-06-28.pdf` | Côté périphérique ; la fiche du C025913 manque toujours |
+| WD1772-02 | `WD1772-02_Handbook_1986/`, 25 pages | Quatre règles gênent de vrais logiciels (cf. plus bas) |
+| Clavier | `HD6301_HD6303_Handbook_1989.pdf`, `Atari_IKBD_Protocol_1985-02-26.pdf` | La ROM l'emporte sur le protocole pour `$09` et `$1B` |
+| Volume STE | `LMC1992_TLH10789_1994-12.pdf` | Contredit l'addendum STE sur le mixage `00` |
+| Codec du Falcon | `Crystal_Audio_Databook_1994.pdf` (CS4216) | |
+| Falcon, puces du TT | `Atari_Techpubs_Sparrow.zip` : VIDEL, COMBEL, SDMA, SCU, MCU, DMAC ; schémas et spécifications Sparrow et Falcon | Préliminaires : ils décrivent une intention, pas la puce livrée |
+| Moniteur SM124 | `Atari_SM124_Service_Manual_MT9.pdf` | |
+| Extensions | Hayes 44-012, MIDI 1.0 (96.1), Tseng ET4000, ISP1160 rév. 07, Epson FX-80, CDRWIN | Un document par famille, pas par modèle |
 
-**Non trouvés** : RP5C15 (RTC), HD6301 (IKBD), schéma du GLUE/MMU du ST et du Mega STE, schéma
-du Shifter ST.
+**Non trouvés** : logique interne du GLUE et de la MMU du ST, équations des PAL du Mega STE et du TT, schéma
+du Shifter ST, fiche du contrôleur DMA C025913.
 
 ⚠ **`4118_GAME_SHIFTER` n'est pas le Shifter du ST** : le README de Zietz le donne pour le
 « 68K Game Shifter », probablement celui de la console Panther. Il ne prouve rien sur le ST
@@ -102,6 +118,9 @@ sans autre source.
 Modèle GSTMCU (STE, 2026-11-03) contre `kSte` et `vblankAtLine`. Cycle = tick de 32 MHz ÷ 4 − 52 :
 l'origine est imposée par HSync, qui commence à −52, et toutes les autres valeurs en découlent.
 Lignes = ligne depuis VSYNC − 2.
+[B] Toutes ces valeurs ont été relues porte par porte sur le plan d'Atari ST-4081 rév. A (27 octobre 1988,
+`ST4081S.PDF`, sha256 935c4dd9…) : feuille 26 pour HSYNC, 27 pour VSYNC, 29 pour DE et HBLANK, 30 pour la fenêtre
+verticale et VBLANK (2026-12-26).
 
 | Valeur | Modèle 50 / 60 Hz | NeoST 50 / 60 Hz |
 |---|---|---|
@@ -114,8 +133,8 @@ Lignes = ligne depuis VSYNC − 2.
 | Lignes hors VBLANK | 25 → 307 / 16 → 257 | 25 → 307 / 16 → 257 |
 
 Le pixel (`rtl_low_*`) : 0 pixel actif faux, au même emplacement du buffer. Bordures égales en
-PAL, sauf les lignes sous BLANK : noires dans le modèle, couleur 0 chez NeoST et Hatari. NeoST et
-Hatari sont identiques entre eux sur ces écrans, à 0 pixel sur tout le buffer.
+PAL. Les lignes sous BLANK sont noires dans le modèle et, depuis le 2026-12-26, chez NeoST : ce noir est
+celui du fer ([B] C070231 f. 2). Hatari y peint la couleur 0.
 
 ⚠ Écran statique : ces étalons ne disent rien des écritures en cours de ligne. Ces lignes
 comparent des modèles entre eux, pas au silicium, et NeoST a pris ces valeurs chez Hatari.

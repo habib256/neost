@@ -1,20 +1,22 @@
 # Community 790
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **PrecSave** (5 connections) — `src/io/SoftFloatFpsp.hpp`
-- **mode** (1 connections) — `src/io/SoftFloatFpsp.hpp`
-- **prec** (1 connections) — `src/io/SoftFloatFpsp.hpp`
+- **4. Disquette : WD1772 + DMA, captures de préservation, mesures de timing** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Relationships
 
-- [Community 37](Community_37.md) (3 shared connections)
+- [Community 692](Community_692.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/SoftFloatFpsp.hpp`
+- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Audit Trail
 

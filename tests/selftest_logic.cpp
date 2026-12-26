@@ -191,6 +191,7 @@ int testFdcMediaChange(); // première et dernière actions de changement de mé
 bool testSccEomReset(); // commande WR0 de remise à zéro du latch EOM
 int testCpuStopIrq(); // réveil STOP indépendant des événements sans effet
 int testYmMovemWait(); // attentes du YM par instruction, MOVEM compris
+int testAciaVpaWait(); // attentes des ACIA : chaque cycle VPA se cale sur E
 int testMachineTimerBAer(); // recalage immédiat Timer B après changement AER3
 int testMfpMmioDecode(); // pairs fautifs, mots partiels et impairs void MFP
 bool testPsgOddWrite(); // ombres impaires PSG selon largeur du Bus
@@ -275,9 +276,13 @@ int testFalconBlitterCpu030(); // blits HOG enchaînés par le 68030 : le CPU at
 int testTtScsiDmac(); // DMAC SCSI : b et z effacés à la lecture, DMA coupé
 int testTtRingIndicator(); // RI du port Modem 2 sur GPIP3 du MFP2
 int testTtFpuModel(); // coprocesseur du TT : MC68882 ou MC68881 (tests/tt_fpu_model_logic.cpp)
+int testSccBoardLines(); // CTS/DCD au repos, /TRxCA, IRQ3 du VME
+int testNcr5380Registers(); // 5380 : BSY, RST, mode DMA, PHASE MATCH, arbitrage, parité
 int testTtScsiTarget(); // cible SCSI-2 : VERIFY, START STOP UNIT, MODE SENSE, MESSAGE REJECT
 int testTtMmu030(); // 68030 sous PMMU : DF effacé puis RTE, sonde VME et PTESTR
 int testBlitterResetInstruction(); // RESET du 68000 coupe un blit en cours
+int testFpuUnnormal(); // 68881 : opérandes « unnormal » normalisés
+int testBoardWiring(); // BUSY sur TAI, RESET du clavier : câblage par modèle
 int testIkbdClockRate(); // horloge IKBD en temps réel
 int testMfpModeChange(); // compteur vivant gardé hors du mode délai
 int testDmaSoundStateBounds(); // dates du son DMA relues d'un état
@@ -1295,6 +1300,7 @@ static void testPrinterCapture() {
     checkBool("imprimante : ouvre un fichier existant", machine.setPrinterFile(file.string()), true);
     checkBool("imprimante : autre destination refusée", machine.setPrinterFile((file / "absent").string()), false);
     // Front de strobe avec 'B' sur le port parallèle après le refus.
+    machine.bus.write8(0xff8800, 7); machine.bus.write8(0xff8802, 0xc0);
     machine.bus.write8(0xff8800, 15); machine.bus.write8(0xff8802, 'B');
     machine.bus.write8(0xff8800, 14); machine.bus.write8(0xff8802, 0xff);
     machine.bus.write8(0xff8802, 0xdf);
@@ -1549,9 +1555,9 @@ static void testTosImageLoad() {
         {   // Hauteur rendue : TP = 64 sur la voie A, 250 000 / 128 = 1 953,125 Hz sur Falcon,
             // 250 663 / 128 = 1 958,30 Hz sur ST (bus PAL ÷ 32). Fréquence entre le premier et le
             // dernier front montant d'une seconde rendue à 48 kHz.
-            auto pitch = [](bool falconClk2) {
+            auto pitch = [](int clk2Hz) {
                 YM2149 ym;
-                ym.setFalconClk2(falconClk2);
+                ym.setClk2Hz(clk2Hz);
                 static const std::pair<int, int> kTone[] = {{0, 64}, {1, 0}, {7, 0xFE}, {8, 15}};
                 for (auto [reg, val] : kTone) {
                     ym.write8(0, uint8_t(reg));
@@ -1564,9 +1570,11 @@ static void testTosImageLoad() {
                     if (out[i] < 0.0f && out[i + 1] >= 0.0f) ups.push_back(i + 1);
                 return ups.size() < 2 ? 0.0 : double(ups.size() - 1) * 48000.0 / double(ups.back() - ups.front());
             };
-            const double falconHz = pitch(true), stHz = pitch(false);
+            const double falconHz = pitch(YM2149::kFalconClk2Hz), stHz = pitch(0), steHz = pitch(YM2149::kSteClk2Hz);
             checkBool("Falcon : TP 64 rend 1 953,1 Hz (CLK2)", std::fabs(falconHz / 1953.125 - 1.0) < 0.001, true);
             checkBool("ST : TP 64 rend 1 958,3 Hz (bus ÷ 32)", std::fabs(stHz / (250663.0 / 128.0) - 1.0) < 0.001, true);
+            // [B] STE C300780-001 rév. A f. 2 et 3 : CLK2 = U303 (8,010613 MHz) ÷ 4.
+            checkBool("STE : TP 64 rend 1 955,7 Hz (SCLK ÷ 32)", std::fabs(steHz / (250331.0 / 128.0) - 1.0) < 0.0005, true);
         }
         // Tout mode que Videl::timing déclare valide se sauve et se recharge (relecture du
         // 2026-12-04) : trame de 7,6 kHz (HHT 11, VFT 63, 25 MHz / 4), et ligne de
@@ -2871,6 +2879,12 @@ static void testBitmapView() {
     neost::bitmapPalette(st, 1, true, false, pal);   // reg0 non nul : fond blanc
     checkHex("mono normal : 0 blanc", pal[0], 0xFFFFFFFFu);
     checkHex("mono normal : 1 noir", pal[1], 0xFF000000u);
+    st[0] = 0x770;                                    // [B] HW Spec 1986 : bit 0 seul
+    neost::bitmapPalette(st, 1, true, false, pal);
+    checkHex("mono $770 : 0 noir", pal[0], 0xFF000000u);
+    st[0] = 0x001;
+    neost::bitmapPalette(st, 1, true, false, pal);
+    checkHex("mono $001 : 0 blanc", pal[0], 0xFFFFFFFFu);
     st[0] = 0x000;                                    // reg0 nul : vidéo inverse
     neost::bitmapPalette(st, 1, true, false, pal);
     checkHex("mono inverse : 0 noir", pal[0], 0xFF000000u);
@@ -3860,13 +3874,18 @@ static void testMidiTimecode() {
         pause.observe(0xFB, 120100, emit);
         pause.observe(0xF8, 120600, emit);
         pause.advance(120600, emit);
-        checkBool("mtc : après une pause, Full Frame et Quarter Frame repartent à l'image 1",
-                  sortie.size() == 2 && sortie[0].b.size() == 10 && sortie[0].b[8] == 1
-                  && sortie[1].b == std::vector<uint8_t>{0xF1, 1} && sortie[1].c == 120600, true);
-        pause.observe(0xFC, 120601, emit);
-        pause.observe(0xF2, 120602, emit);
-        pause.observe(1, 120603, emit);
-        pause.observe(0, 120604, emit);
+        // À 24 i/s, le numéro envoyé est toujours pair ([B] MIDI 1.0 96.1, p. PDF 119) : le Full
+        // Frame dit 1, le premier Quarter Frame part une image plus tard, à l'image 2.
+        checkBool("mtc : après une pause, Full Frame à l'image 1",
+                  sortie.size() == 1 && sortie[0].b.size() == 10 && sortie[0].b[8] == 1, true);
+        pause.advance(121600, emit);
+        checkBool("mtc : à 24 i/s, premier Quarter Frame à l'image 2",
+                  sortie.size() == 2 && sortie[1].b == std::vector<uint8_t>{0xF1, 2}
+                  && sortie[1].c == 121600, true);
+        pause.observe(0xFC, 121601, emit);
+        pause.observe(0xF2, 121602, emit);
+        pause.observe(1, 121603, emit);
+        pause.observe(0, 121604, emit);
         checkBool("mtc : le silence conserve le tempo du SPP (une double-croche = 3 images)",
                   sortie.back().b.size() == 10 && sortie.back().b[7] == 0 && sortie.back().b[8] == 3, true);
     }
@@ -4655,7 +4674,7 @@ static void testFdcTruthTable() {
     // INDEX et WPRT (fdc.c : `updateStr(TR00|INDEX|WPRT, 0)`), pas les forcer — une
     // polarité qu'on inverse sans s'en apercevoir, et que seul un programme lisant
     // le statut sans disquette distingue.
-    r.psg.write8(0xFF8800, 14);                       // sélection registre 14 (port A)
+    r.psg.write8(0xFF8800, 7); r.psg.write8(0xFF8802, 0xC0); r.psg.write8(0xFF8800, 14);                       // sélection registre 14 (port A)
     r.psg.write8(0xFF8802, 0x07);                     // face 0 + les DEUX lecteurs OFF
     r.setMode(0x0080);
     r.fdc.write8(FDCR + 0x04, 0x00);
@@ -4716,7 +4735,7 @@ static void testFdcTruthTable() {
     };
     auto sector = [&](bool write, uint8_t side, uint8_t number,
                       uint8_t command = 0, uint8_t count = 1) {
-        g.psg.write8(0xFF8800, 14);
+        g.psg.write8(0xFF8800, 7); g.psg.write8(0xFF8802, 0xC0); g.psg.write8(0xFF8800, 14);
         g.psg.write8(0xFF8802, uint8_t(0x05 & ~side));
         g.fdc.refreshDriveSide();
         g.setMode(write ? 0x0080 : 0x0180); // bascule WRBIT : reset FIFO/compteur
@@ -5005,7 +5024,9 @@ static void testPacing() {
                 const bool ok = Machine::resolveQuartz("auto", k.machine, rom.string(), got);
                 char label[96];
                 std::snprintf(label, sizeof label, "quartz auto %s %s", k.label, pal ? "PAL" : "NTSC");
-                checkBool(label, ok && got == (pal ? Quartz::Pal : k.ntsc), true);
+                // [B] Mega ST4 C100166 rév. 9 f. 4 : OSC1 de 32,04245 MHz, sans variante PAL.
+                const Quartz palQuartz = k.machine == MachineType::MegaSt ? Quartz::Q32042 : Quartz::Pal;
+                checkBool(label, ok && got == (pal ? palQuartz : k.ntsc), true);
             }
         }
         std::error_code quartzEc;
@@ -7493,6 +7514,7 @@ int main() {
     if (testSccEomReset()) ++g_ok; else ++g_fail;
     if (const int failures = testCpuStopIrq()) g_fail += failures; else ++g_ok;
     if (const int failures = testYmMovemWait()) g_fail += failures; else ++g_ok;
+    if (const int failures = testAciaVpaWait()) g_fail += failures; else ++g_ok;
     if (const int failures = testMachineTimerBAer()) g_fail += failures; else ++g_ok;
     if (const int failures = testMfpMmioDecode()) g_fail += failures; else ++g_ok;
     if (testPsgOddWrite()) ++g_ok; else ++g_fail;
@@ -7578,9 +7600,13 @@ int main() {
     if (const int failures = testTtScsiDmac()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtRingIndicator()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtScsiTarget()) g_fail += failures; else ++g_ok;
+    if (const int failures = testSccBoardLines()) g_fail += failures; else ++g_ok;
+    if (const int failures = testNcr5380Registers()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtFpuModel()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtMmu030()) g_fail += failures; else ++g_ok;
     if (const int failures = testBlitterResetInstruction()) g_fail += failures; else ++g_ok;
+    if (const int failures = testFpuUnnormal()) g_fail += failures; else ++g_ok;
+    if (const int failures = testBoardWiring()) g_fail += failures; else ++g_ok;
     if (const int failures = testIkbdClockRate()) g_fail += failures; else ++g_ok;
     if (const int failures = testMfpModeChange()) g_fail += failures; else ++g_ok;
     if (const int failures = testDmaSoundStateBounds()) g_fail += failures; else ++g_ok;

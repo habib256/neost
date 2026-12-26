@@ -1,6 +1,6 @@
 # Changelog — NeoST
 
-> God node · 518 connections · `CHANGELOG.md`
+> God node · 519 connections · `CHANGELOG.md`
 
 **Community:** [Community 130](Community_130.md)
 
@@ -27,7 +27,7 @@
 - Bug hunt multi-agents (2026-07-29) `EXTRACTED`
 - 0.7.9 — Débogueur complet, Paint editor, Workstation en un clic, serveur MCP (2026-12-20) `EXTRACTED`
 - Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31) `EXTRACTED`
-- *…and 498 more `contains` connection(s) not listed (lowest-degree first to go)*
+- *…and 499 more `contains` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

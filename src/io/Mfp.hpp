@@ -1,7 +1,7 @@
 // =============================================================================
 //  Mfp.hpp — MC68901 (Multi-Function Peripheral) de l'Atari ST.
 //
-//  [B] MC68901 § 1 p. 1-2 : 4 timers, GPIP, USART. [D] IPL 6 sur ST : Hatari mfp.c:904 @ f0736b24.
+//  [B] MC68901 § 1 p. 1-2 : 4 timers, GPIP, USART. [B] IPL 6 sur ST : Spéc. ST 1986 § 10, PDF p. 33 (p. 31).
 //  Le MFP est le contrôleur d'interruptions vectorisées du ST (4 timers, GPIP,
 //  USART). Toutes les IRQ "intelligentes" passent par lui et ressortent en
 //  IPL 6 vers le 68000. Le modèle est quasi 1:1 avec `mfp.c` d'Hatari :
@@ -27,6 +27,14 @@
 //  Ces documents se contredisent sur trois points, signalés sur place : VR au reset,
 //  canaux I3/I4 en event-count, premier délai après un changement de prescaler.
 //
+//  Câblage des cartes, lu sur image, dans extern/datasheets sauf mention (sha256 entre parenthèses) :
+//    « Spéc. ST 1986 » : Atari, Engineering Hardware Specification, 7 janvier 1986 (93b1670a) ;
+//    « schéma 520ST » : C070231 rév. M, f. 1 (cabf194b) ; « 1040ST » : C070787 rév. C, f. 1 (fbb75588) ;
+//    « Mega ST » : C100166 rév. 9, f. 2, PDF p. 4 (40e9e827) ;
+//    « STE » : C300780-001 rév. A, f. 2, extern/mistery/doc (408a1394) ;
+//    « Mega STE » : rév. 2, 25 avril 1990, f. 3 (db281030) ;
+//    « Addendum STE » : STE Developer Addendum, 25 mai 1989 (e7797ba8).
+//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #pragma once
@@ -41,7 +49,8 @@
 class Mfp {
 public:
     // [B] MC68901 Table 3-1 p. 3-1 : numéro et priorité de chaque canal.
-    // [D] Câblage ST des lignes GPIP : Hatari mfp.c:327-339 @ f0736b24.
+    // [B] Câblage ST des lignes GPIP : Spéc. ST 1986 § 10, PDF p. 33 (p. 31), I0 à I7 ; mêmes entrées sur les
+    // schémas 520ST, 1040ST, Mega ST et STE.
     static constexpr int SRC_DCD    = 1;   // RS232 DCD (GPIP1)
     static constexpr int SRC_CTS    = 2;   // RS232 CTS (GPIP2)
     static constexpr int SRC_GPU    = 3;   // Blitter GPU_DONE (GPIP3) — Mega ST/STE/Mega STE
@@ -67,7 +76,7 @@ public:
     // l'ancien front DE puis repositionner le prochain ([D] mfp.c:2742-2813 @ f0736b24).
     void setTimerBEdgeSink(std::function<void(bool)> sink) { timerBEdgeSink_ = std::move(sink); }
     // [B] MC68901 Fig. 5-3 p. 5-6 : mode pulse des timers A/B (TxCR 9-15).
-    // [D] TBI = DE : Hatari mfp.c:207 @ f0736b24. Machine pilote TBI tant que le sink est à vrai.
+    // [B] TBI = DE : schémas 520ST, 1040ST, Mega ST, STE. Machine pilote TBI tant que le sink est à vrai.
     void setTbiPulseSink(std::function<void(bool)> sink) { tbiPulseSink_ = std::move(sink); }
     bool timerPulseMode(int timer) const;
     bool tbiTracked() const { return tbiTracked_; }
@@ -154,8 +163,9 @@ public:
 
     // Événement HBLANK (une fois par ligne) : fait décompter Timer B en mode
     // event-count. TOS 1.x s'en sert pour se synchroniser à l'écran au boot.
-    // [D] Le signal compté est DE (TBI) : Hatari mfp.c:207,1302 @ f0736b24.
-    // [F] Usage par TOS 1.x non revérifié : tranché par le désassemblage de la ROM.
+    // [B] Le signal compté est DE (TBI) : Spéc. ST 1986 § 5.2, PDF p. 16 (p. 14).
+    // [C] TOS 1.04 UK $FC0DC2-$FC0DFA : TBDR = $F0, TBCR = 8, attend le compte 1 puis 616 lectures égales ;
+    // même séquence en TOS 1.00 UK $FC0CE4 et 1.62 UK $E00F5E.
     void hblank();
     void hblankAt(int64_t when);
     // Mode event-count du Timer B ($FFFA1B bits 0-3 = 8) : DE est alors compté.
@@ -170,7 +180,8 @@ public:
     bool timerBStartOfLine() const { return (aer & 0x08) != 0; }
 
     // [B] MC68901 § 5.1.3 p. 5-3 et p. 5-4 : front selon AER GPIP4, recharge au passage par 01 ;
-    // § 5.1.1 p. 5-2 : 00 vaut 256. [D] Hatari mfp.c:1228-1262 @ f0736b24, TAI : [D] mfp.c:206 @ f0736b24 et [D] dmaSnd.c:294-303 @ f0736b24.
+    // § 5.1.1 p. 5-2 : 00 vaut 256. [B] TAI = « DMA sound active » sur STE, front partagé avec I4 : Addendum STE p. 24.
+    // [D] Hatari mfp.c:1228-1262 @ f0736b24.
     // Ligne d'entrée TAI du Timer A (sur STE = ligne XSINT du son DMA, niveau HAUT
     // pendant une trame). Port de MFP_TimerA_Set_Line_Input : en event-count (TACR
     // bits0-3 == 0x08), on compte sur le FRONT sélectionné par l'AER GPIP4 (bit4) —
@@ -284,6 +295,8 @@ public:
         // --- Timer A event-count (ligne TAI = XSINT son DMA STE) ---------------------
         ar(taReload_); ar(taCounter_);
         ar(tai_); ar(tbi_); ar(tbiTracked_);
+        // Un état d'avant ce câblage porte TAI à 0 sur ST : la broche suit BUSY, relu plus haut.
+        if (ar.loading() && taiIsBusy_) tai_ = !busyLine_;
 
         // --- Backing store des registres timer/USART ($FF..) -------------------------
         ar(timer_);   // C-array uint8_t[0x40]
@@ -361,16 +374,16 @@ public:
     }
 
     // Lignes d'interruption des DEUX ACIA (clavier ET MIDI), câblées en WIRE-OR
-    // sur la MÊME entrée GPIP4 (active BAS). [D] Hatari mfp.c:1921 @ f0736b24 et [D] acia.c:369 @ f0736b24
-    // (« the 2 ACIA's IRQ pins are connected to the same MFP input »).
+    // sur la MÊME entrée GPIP4 (active BAS). [B] Schémas 520ST, 1040ST, Mega ST, STE : IRQ des deux 6850 réunies
+    // vers I4, rappel au +5 V.
     // TT : [B] schéma TT030/32 C301762-001 (7 mai 1990, SHA-256 e9c28f0e…), f. 3 : IRQ (br. 7)
     // de U300 (MIDI) et de U301 (clavier) réunies, R306 2,2 k au +5 V, vers IO4 (br. 29) du
     // MFP-ST, sans autre destination.
     // Chaque ACIA a sa propre ligne : GPIP4 reste asserté (bit4=0) tant que l'UNE
     // OU l'AUTRE a un octet en attente — sinon un MIDI inactif effaçait une IRQ
     // clavier pendante (clobber).
-    // [F] Non revérifié, tranché par la source d'EmuTOS : son handler _int_acia lit GPIP bit4 pour
-    // savoir quand cesser de vider l'ACIA, AVANT d'effacer son bit in-service.
+    // [C] TOS 1.04 UK $FC3AEC-$FC3B10 : le traitant sert les deux ACIA, recommence tant que GPIP bit 4 = 0, et
+    // n'efface son bit in-service qu'ensuite.
     // [B] MC68901 § 2.1.5 p. 2-3, § 4.2.2 p. 4-1 ; MK68901 p. 18 : canaux déclenchés par front.
     // Chaque setter applique la règle de FRONT d'Hatari ([D] MFP_GPIP_Set_Line_Input, mfp.c:1180 @ f0736b24) :
     // le canal GPIP correspondant n'est levé QUE sur une transition du pin dont le
@@ -396,35 +409,36 @@ public:
     // Alias de compatibilité (l'ancienne API ne pilotait qu'une seule ligne).
     void setAciaLine(bool active) { setAciaLineKbd(active); }
 
-    // [D] Ligne d'interruption du FDC sur GPIP5 (active BAS) : Hatari mfp.c:333 @ f0736b24.
-    // [F] Non revérifié, tranché par la source d'EmuTOS : il attend la fin
-    // d'une commande disque en pollant GPIP bit5 (timeout_gpip).
+    // [B] Ligne d'interruption du FDC sur GPIP5 (active BAS), NON-OU de INTRQ et de l'IRQ du disque dur : schémas
+    // 520ST, 1040ST, Mega ST.
+    // [C] TOS 1.04 UK $FC156A : attend la fin d'une commande disque en pollant GPIP bit 5.
     void setFdcLine(bool active) { gpipSetLine(fdcLine_, active); }
 
     // Ligne GPU_DONE du blitter sur GPIP3 (active BAS). Le blitter la met HAUT au
-    // démarrage puis BAS à la fin du transfert ([D] blitter.c:895,916 @ f0736b24). N'existe
-    // que sur Mega ST/STE/Mega STE (le blitter n'est câblé au bus que sur ces modèles).
-    // [F] Liste des modèles et copie de BUSY sur INT au repos : non revérifiées, tranchées par le
-    // schéma des cartes (extern/datasheets/asic) ou une mesure.
+    // démarrage puis BAS à la fin du transfert. [B] BLiTTER Manual (Atari, 17 juin 1987) § 4.6, PDF p. 16
+    // (p. 14) : « The interrupt line is a duplicate of this bit » (BUSY). [B] Reliée à I3 : schémas Mega ST, STE,
+    // Mega STE ; en option sur 1040ST rév. C (f. 2, U66).
+    // ⚠ [A] tiers (BLITBUG.PRG, atari-forum p=506829, TODO.md) : niveau inversé sur les STE et Mega STE à blitter
+    // intégré au GSTMCU. Non modélisé.
     // `done` est INVERSÉ vers le niveau de registre : gpuLine_ = 1 pendant le blit
     // (comme le bit 3 du GPIP d'Hatari), 0 au repos/fini — le front 1→0 de la fin
     // lève le canal 3 sous AER=0. Reset : 0 tant qu'aucun blit n'a tourné (INT du
     // blitter = copie du bit BUSY, au repos bas). Sans blitter : cf. hasBlitter_.
     void setBlitterLine(bool done) { gpipSetLine(gpuLine_, !done); }
 
-    // [D] Hatari mfp.c:1901-1904 @ f0736b24 :
+    // [B] Détection mono active basse : Spéc. ST 1986 § 5.2, PDF p. 16-17 (p. 14-15).
     // Type de moniteur lu sur GPIP bit7 : couleur (basse rés) ou mono (haute rés).
     // À changer AVANT un reset pour que TOS détecte la bonne résolution au boot.
     void setColorMonitor(bool c) { colorMonitor_ = c; }
 
     // Présence du son DMA (STE / Mega STE) : seul ce drapeau autorise le XOR de la
-    // ligne XSINT dans GPIP7 ([D] MFP_Main_Compute_GPIP7, mfp.c:1906-1908 @ f0736b24, réservé aux STE/TT).
+    // ligne XSINT dans GPIP7 ([B] Addendum STE p. 25-26 ; schémas STE et Mega STE, 74LS86).
     // Posé par DmaSound::setMfp ; sur un ST sans son DMA il reste faux → GPIP7 ne
     // dépend QUE du moniteur, exactement comme avant.
     void setHasDmaSound(bool h) { hasDmaSound_ = h; }
     // Présence du blitter (dérivée du modèle, cf. machineHasBlitter) : sans blitter,
     // GPIP3 n'est tirée que par la résistance de rappel R4 → lue à 1 (cf. gpipInput).
-    // [F] R4 : README tiers seulement, tranché par le schéma de la carte ST.
+    // [B] R4 = 4,7 k au +5 V, seule sur I3 : schéma 520ST.
     void setHasBlitter(bool h) { hasBlitter_ = h; }
     // --- Entrées du MFP du Falcon030 ---------------------------------------------
     // [B] Atari Falcon030 Service Guide C303062-001 § 2.3.3.2 (brochage du 68901) :
@@ -464,7 +478,7 @@ public:
     void restoreFalconLines(bool sndintLevel, bool ide, bool scsi) {
         sndintLow_ = !sndintLevel; ideLine_ = ide; scsiLine_ = scsi;
     }
-    // [D] Ligne XSINT du son DMA STE (DmaSnd_Update_XSINT_Line, dmaSnd.c:294-309 @ f0736b24) : HAUT pendant
+    // [B] Ligne XSINT, « DMA sound active » de l'Addendum STE p. 24-26 : HAUT pendant
     // la lecture d'une trame, BAS sinon. Sur STE elle est XORée avec la détection
     // moniteur pour former GPIP7. Toute transition peut lever le canal GPIP7 (I7) si
     // armé (IERA bit7) et que le front correspond à l'AER — comme une entrée GPIP
@@ -485,7 +499,7 @@ public:
 
     // Config EFFECTIVE de l'USART (port de rs232.c RS232_SetBaudRateFromTimerD +
     // RS232_HandleUCR, [D] rs232.c:345-353,468-490 @ f0736b24) : bauds dérivés du Timer D
-    // ([D] TDO relié à TC et RC : mfp.c:203 @ f0736b24 ; prescaler /16 ou /1 de l'UCR :
+    // ([B] TDO relié à TC et RC : schémas 520ST, 1040ST, Mega ST, STE ; prescaler /16 ou /1 de l'UCR :
     // [B] MC68901 Fig. 6-2 p. 6-3) et format du mot depuis l'UCR. Chez Hatari c'est de la
     // pure CONFIGURATION du tty hôte ; ici le facteur cadence aussi TX et RX sous
     // Scheduler, le TX instantané ne restant que sans lui. Recalculée
@@ -493,9 +507,9 @@ public:
     int     serialBaud() const { return serialBaud_; }   // 0 = jamais configurée
     uint8_t serialUcr()  const { return serialUcr_; }
 
-    // [D] Hatari mfp.c:1984-1994 @ f0736b24 :
     // Lignes de contrôle RS232 en ENTRÉE (vues sur le GPIP, actives BAS) :
     //   CTS = GPIP2, DCD = GPIP1, RI = GPIP6.
+    // [B] Chacune passe par un récepteur 1489, inverseur : schémas 520ST, 1040ST, Mega ST, STE.
     // Sur l'ST elles sont pilotées par un périphérique externe ; avec un connecteur
     // de BOUCLAGE elles recopient les sorties RTS/DTR du PSG (cf. Machine). On lève
     // aussi le canal MFP correspondant si la ligne s'active (le test série peut
@@ -505,14 +519,25 @@ public:
     // front choisi par l'AER (cf. gpipSetLine plus bas). Ces setters ne sont appelés que
     // quand le connecteur est branché (cf. Machine, gardé par loopback()), donc jamais
     // au boot où cela parasiterait le canal ACIA du clavier.
-    // Ligne BUSY Centronics (GPIP0, active BAS). Sous fixture de bouclage, recopie
+    // Ligne BUSY Centronics (GPIP0). `true` = imprimante PRÊTE, broche BASSE. Sous fixture de bouclage, recopie
     // (inversée) le bit7 du port parallèle (cf. Machine, test « Printer/Joystick »).
-    // [F] Polarité : [D] Hatari mfp.c:327 @ f0736b24 dit 0 = libre, 1 = occupé, soit l'inverse de
-    // ce commentaire. Tranché par le schéma du port parallèle ST ou une mesure.
+    // [B] BUSY est active HAUTE, rappel de 1 k (Spéc. ST 1986 § 5.3, PDF p. 18, p. 16), reliée à I0 sans inverseur
+    // (schéma 520ST) : 1 = occupé ou débranché. [C] TOS 1.04 UK $FC3392 : prêt si le bit 0 vaut 0.
+    // [B] Sur 520ST, 1040ST et Mega ST, le même fil attaque aussi TAI, broche 19 (schémas C070231 rév. M f. 1 et
+    // C100166 rév. 9, PDF p. 4) : le Timer A en event-count y compte les fronts de BUSY. Sur STE, TAI = XSINT.
     // [D] Hatari psg.c:390 @ f0736b24 : le strobe imprimante passe par le détecteur GPIP0,
     // avec qualification AER/DDR comme les autres broches
     // ([B] MC68901 § 2.1.5 p. 2-3, § 4.2.2 p. 4-1 ; MC68HC901 § 5.1.2 p. 5-1).
-    void setBusyLine(bool a) { gpipSetLine(busyLine_, a); }
+    void setBusyLine(bool a) {
+        gpipSetLine(busyLine_, a);
+        if (taiIsBusy_) timerA_setLineInput(!a);
+    }
+    // Câblage de la carte, posé par Machine : vrai sur ST et Mega ST. Pas un état : non sérialisé.
+    void setTaiIsBusy(bool on) {
+        if (taiIsBusy_ == on) return;
+        taiIsBusy_ = on;
+        tai_ = on && !busyLine_;
+    }
     // [B] MC68901 § 2.1.5 p. 2-3, § 4.2.2 p. 4-1 :
     // gpipSetLine (et non raise() direct) : il n'y a de front actif QUE dans le sens
     // choisi par l'AER, et seulement si la ligne est en ENTRÉE. Lever le canal sur les
@@ -560,7 +585,7 @@ public:
     int iack();
 
     // Registres exposés au débogueur.
-    // GPIP : bit7 = détection moniteur ([D] mfp.c:337-338 @ f0736b24 ; cf. EmuTOS shifter_get_monitor_type) :
+    // GPIP : bit7 = détection moniteur ([B] Spéc. ST 1986 PDF p. 16-17 ; Addendum STE p. 26) :
     // bit7=1 → moniteur COULEUR (basse résolution, bureau couleur), bit7=0 → mono.
     uint8_t gpip = 0xFF, aer = 0, ddr = 0;
     uint8_t iera = 0, ierb = 0;   // enable
@@ -575,14 +600,14 @@ public:
     bool    colorMonitor_ = true; // GPIP bit7 : true = couleur (basse rés)
     bool    hasDmaSound_  = false;// machine avec son DMA (STE/Mega STE) → XOR XSINT sur GPIP7
     bool    xsint_        = false;// ligne XSINT du son DMA STE (HAUT = trame en cours)
-    bool    busyLine_ = false;    // Centronics BUSY (GPIP0, actif bas) — bouclage port parallèle
+    bool    busyLine_ = false;    // Centronics BUSY (GPIP0) : true = prête, broche basse — bouclage port parallèle
     // CTS et DCD sont ASSERTÉES au repos, donc GPIP bits 2 et 1 lus à 0 (« signal
     // actif ») : c'est la valeur par défaut d'Hatari quand aucun vrai port série n'est
     // branché ([D] rs232.c:516-520 @ f0736b24 pose dcd = cts = 1, que [D] mfp.c:1984-1994 @ f0736b24 traduit en bits
     // EFFACÉS). Les laisser désassertées faisait lire $FFFA01 = FF au lieu de A1, et un
     // logiciel qui attend CTS avant d'émettre aurait bouclé indéfiniment.
-    // [F] Le raisonnement MC1489 de gpipInput donnerait 1 sur CTS/DCD à entrée ouverte, or le
-    // relevé $E9 qu'il cite les lit à 0. Tranché par une lecture de $FFFA01 sur ST sans câble.
+    // [F] Le raisonnement MC1489 de gpipInput donnerait 1 sur CTS/DCD à entrée ouverte (câblage [B], schéma 520ST),
+    // or le relevé $E9 qu'il cite les lit à 0. Tranché par une lecture de $FFFA01 sur ST sans câble.
     bool    ctsLine_  = true;     // RS232 CTS (GPIP2, actif bas) — bouclage RTS
     bool    dcdLine_  = true;     // RS232 DCD (GPIP1, actif bas) — bouclage DTR
     // RI : ACTIVE BASSE comme CTS/DCD, mais repos DÉSASSERTÉ (bit6 = 1) — récepteur
@@ -658,12 +683,13 @@ private:
     // [D] Reprise : commentaire de mfp.c:3178-3181 @ f0736b24, TC/TD_MAINCOUNTER.
     uint8_t tcCounter_ = 0, tdCounter_ = 0;
 
-    // [D] TAI = ligne XSINT : Hatari dmaSnd.c:294 @ f0736b24.
+    // [B] TAI = XSINT sur STE : Addendum STE p. 24. Sur ST et Mega ST, TAI = BUSY (cf. setBusyLine).
     // Timer A en event-count (TAI = ligne XSINT son DMA sur STE). Compteur courant
     // + valeur de recharge, chargés à l'écriture de TADR ($FFFA1F). tai_ = dernier
     // niveau de la ligne TAI (pour détecter les fronts, cf. timerA_setLineInput).
     uint8_t taReload_ = 0, taCounter_ = 0;
     bool    tai_ = false;
+    bool    taiIsBusy_ = false;    // ST et Mega ST : TAI = BUSY (cf. setTaiIsBusy)
     bool    tbi_ = false;   // TBI : DE de la vidéo, tenu à jour seulement quand il sert
     bool    tbiTracked_ = false;   // Machine suit les fronts de DE (cf. updateTbiTracking)
     void    updateTbiTracking();
@@ -678,9 +704,8 @@ private:
     // fraction MFP→CPU n'est perdue d'une période à l'autre.
     int64_t timerDueSub_[4] = {};
 
-    // Backing store des autres registres timer/USART : TOS les écrit puis relit
-    // pour vérifier la présence du MFP, donc ils doivent renvoyer ce qu'on y a mis.
-    // [F] Usage par TOS non revérifié : tranché par le désassemblage de la ROM.
+    // Backing store des autres registres timer/USART : TOS relit ce qu'il écrit dans les données des timers.
+    // [C] TOS 1.04 UK $FC370A-$FC3712 : écriture répétée tant que la relecture diffère.
     uint8_t timer_[0x40] = {};
 
 private:

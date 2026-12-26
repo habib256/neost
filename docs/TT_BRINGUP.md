@@ -224,12 +224,12 @@ donnent 71,624 Hz, les valeurs des deux documents.
 [F] Le total de 526 lignes VGA et la phase des synchros restent à relever.
 Le modèle regroupe deux lignes
 physiques pour une ligne logique en ST-basse et ST-moyenne. La phase
-du DE, les créneaux exacts du FIFO, les écritures de mode en cours de
+du DE (broches 7 à 9 de U204 : DE, HSYNC, VSYNC, [B] schéma), les créneaux exacts du FIFO (tranches de 250 ns, [B] Hardware Reference Manual p. PDF 7), les écritures de mode en cours de
 balayage et la réinitialisation de sample-and-hold au retour horizontal
 demandent des relevés sur la carte TT.
 [Manuel du TTM195, §3](https://www.atarimania.com/documents/Atari-TTM195-Monitor-Service-Manual.pdf) ·
 [Fiche Atari PTC1426](https://www.atari-computermuseum.de/archiv/archiv/werbung/st/PTM_144_PTC_1426.pdf) ·
-[Atari Compendium, §4.62](https://info-coach.fr/atari/software/_development/Atari-Compendium.pdf)
+[B] TT030 TOS Release Notes, 6 septembre 1991, p. 19 (`EsetSmear`)
 
 Pas de défilement fin ni de décalage de ligne STE sur le TT : [B] le manuel matériel du TT
 (p. 22-24 du PDF, relu par OCR le 2026-12-04) donne `$8200-$8263` à la vidéo TT et
@@ -319,7 +319,7 @@ chaque cycle physique paie sa durée moins ce que la table de Moira en compte. H
 | --- | ---: | --- |
 | ST-RAM | attente du créneau du processeur, puis 8 horloges (250 ns) | [B] Field Service Manual § 2.2.4, manuel matériel § II.4 : tranches de 250 ns partagées avec la vidéo ; [F] alternance permanente, créneau sur la première moitié de chaque période de 500 ns |
 | TT-RAM | 4 horloges, 2 par battement de rafale | [F] DRAM de 100 ns en mode quartet ([B] § II.4) ; équations de U111/U112 (XSTERM, feuille 1) absentes |
-| ROM | 4 horloges | [B] Field Service Manual, test des ROM : une attente qu'un bit du MCU peut ôter ; [F] base de 3 |
+| ROM | 4 horloges | [B] Field Service Manual, test des ROM : une attente qu'un bit du MCU peut ôter ; [B] spécification du MCU : ROM de 200 ns ou mieux, plus que les 125 ns comptés ; [F] durée réelle |
 | E/S | 4 horloges, plus les attentes du MFP, du PSG et de l'ACIA | [F] |
 
 Hors affichage, le texte laisse le processeur prendre deux tranches de suite : non

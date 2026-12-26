@@ -1,10 +1,13 @@
 // =============================================================================
 //  CdImage.cpp — cf. CdImage.hpp.
 //
-//  Feuille CDRWIN (`.cue`) : la syntaxe (FILE, TRACK, INDEX, PREGAP, POSTGAP, FLAGS, CATALOG,
-//  ISRC, REM SESSION) n'a pas de norme publiée ; [E] elle est lue telle que la décrivent le
-//  manuel de CDRWIN (Golden Hawk Technology) et les images qui circulent. Les règles d'adressage
-//  qui en découlent sont celles du disque : [B] SCSI-2 X3T9.2/375D rév. 10L § 14.1.1 (pistes,
+//  Feuille CDRWIN (`.cue`) : pas de norme, mais la documentation de l'auteur du format.
+//  [B] Golden Hawk Technology, « CDRWIN User's Guide », version 3.8, 1er novembre 2000 (sha256
+//  37155b02…, extern/datasheets), annexe A « Cuesheet Commands », p. PDF 231-247 (B-1 à B-17) :
+//  CATALOG (B-3), FILE (B-5), FLAGS (B-6), INDEX (B-8), ISRC (B-9), POSTGAP (B-11), PREGAP
+//  (B-12), REM (B-13), TRACK (B-16). [E] « REM SESSION nn » n'y est pas : REM n'y est qu'un
+//  commentaire ; la forme vient des images qui circulent. Tranché par : la documentation de
+//  l'outil qui l'a introduite. Les règles d'adressage qui en découlent sont celles du disque : [B] SCSI-2 X3T9.2/375D rév. 10L § 14.1.1 (pistes,
 //  index 0 du pré-gap, LBA 0 = 00:02:00), [B] MMC X3T10/1048D rév. 10A § 5.1.13.4 (sessions).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
@@ -315,7 +318,10 @@ bool CdImage::openCue(const std::string& path) {
             // Compté sur 64 bits avant d'être borné : tronqué à 32 bits, un fichier de plus
             // de 2^32 secteurs donnait un disque de quelques blocs, et la somme des pistes
             // pouvait repasser sous kMaxLba.
-            const uint64_t sectors = end > p.offset ? (end - p.offset) / t.size : 0;
+            // [B] CDRWIN User's Guide, p. PDF 236 (B-6) : le dernier secteur d'une piste AUDIO
+            // incomplète est complété de zéros. Une piste de données garde ses secteurs entiers.
+            const uint64_t bytes = end > p.offset ? end - p.offset : 0;
+            const uint64_t sectors = (bytes + (t.mode == Mode::Audio ? kRaw - 1 : 0)) / t.size;
             if (sectors > kMaxLba) return fail("cue sheet: disc longer than 99 minutes");
             p.flen = uint32_t(sectors);
         } else {
@@ -437,7 +443,10 @@ bool CdImage::readRaw(uint32_t lba, uint8_t* out) {
     const uint64_t at = t->fileOffset + uint64_t(lba - t->fileLba) * t->sectorSize;
     if (t->mode == Mode::Audio) {
         if (!stored) return true;                                 // pré-gap ajouté : silence
-        const bool ok = readFile(t->file, at, out, kRaw);
+        // Dernier secteur incomplet : la suite reste à zéro (cf. openCue).
+        const File& f = files_[std::size_t(t->file)];
+        const uint64_t left = f.dataOffset + f.size - std::min(at, f.dataOffset + f.size);
+        const bool ok = readFile(t->file, at, out, uint32_t(std::min<uint64_t>(left, kRaw)));
         if (t->bigEndianAudio)
             for (uint32_t i = 0; i + 1 < kRaw; i += 2) std::swap(out[i], out[i + 1]);
         return ok;

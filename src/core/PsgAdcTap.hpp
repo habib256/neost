@@ -14,11 +14,12 @@
 //
 //  Niveau rendu : moyenne de la table du DAC (YM2149::dacTable, 0..1, trois voies à fond
 //  = 1) sur les pas écoulés depuis la conversion précédente, moins sa composante
-//  continue. [F] La moyenne tient lieu du filtre anti-repliement du codec, et la
-//  composante continue est ôtée par un passe-haut du premier ordre à 20 Hz (couplage
-//  capacitif supposé à l'entrée du codec, valeur non relevée) : un schéma de l'étage
-//  d'entrée du codec ou un relevé de l'enregistrement d'un PSG sur un Falcon les
-//  trancheraient. Gain du PSG avant l'ADC : 1 (celui de la voie YM au rendu).
+//  continue. [B] Schéma Falcon030 C303007-001 rév. L, f. 9 (Service Guide, p. PDF 163) : AUDIOS
+//  traverse R155 9,1 kΩ, R156 1 kΩ à la masse, R154 150 Ω, C140 10 nF, puis C133 et C139,
+//  0,47 µF, vers RIN2 et LIN2 ; CS4216 p. 4-78 : au moins 20 kΩ par entrée. Déduit : passe-haut
+//  à 17 Hz au plus, passe-bas vers 15 kHz, niveau divisé par 10. Le code s'en tient à un
+//  passe-haut de 20 Hz et à un gain de 1 (celui de la voie YM au rendu). [F] La moyenne tient
+//  lieu du passe-bas et du filtre du codec ; tranché par un PSG enregistré sur un Falcon.
 //
 //  La sonde n'avance que pendant que l'ADC numérise le PSG (Crossbar::adcSamplesPsg) ;
 //  sinon les écritures ne font que poser les registres et la date (rien à observer).

@@ -1,13 +1,20 @@
 # Community 195
 
-> 27 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **MemoryMap** (22 connections) — `src/core/HeatMapView.hpp`
-- **ComposeParams** (22 connections) — `src/core/HeatMapView.hpp`
-- **RegionSpan** (11 connections) — `src/core/HeatMapView.hpp`
-- **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
+- **ComposeParams** (21 connections) — `src/core/HeatMapView.hpp`
+- **LevelTable** (15 connections) — `src/core/HeatMapView.hpp`
+- **Layout** (12 connections) — `src/core/HeatMapView.hpp`
+- **vector** (9 connections)
+- **Axis** (7 connections) — `src/core/HeatMapView.hpp`
+- **.rebuilds()** (2 connections) — `src/core/HeatMapView.hpp`
+- **.trail()** (2 connections) — `src/core/HeatMapView.hpp`
+- **bounds** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooled** (1 connections) — `src/core/HeatMapView.hpp`
+- **s0** (1 connections) — `src/core/HeatMapView.hpp`
+- **s1** (1 connections) — `src/core/HeatMapView.hpp`
 - **changed** (1 connections) — `src/core/HeatMapView.hpp`
 - **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
 - **heat** (1 connections) — `src/core/HeatMapView.hpp`
@@ -21,23 +28,18 @@
 - **viewH** (1 connections) — `src/core/HeatMapView.hpp`
 - **viewW** (1 connections) — `src/core/HeatMapView.hpp`
 - **HeatMap** (1 connections)
-- **addressDigits** (1 connections) — `src/core/HeatMapView.hpp`
-- **falconFastRam** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **base2** (1 connections) — `src/core/HeatMapView.hpp`
-- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **data** (1 connections) — `src/core/HeatMapView.hpp`
-- **dataBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 2 more nodes in this community*
+- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 18](Community_18.md) (10 shared connections)
-- [Community 61](Community_61.md) (8 shared connections)
-- [Community 121](Community_121.md) (5 shared connections)
+- [Community 18](Community_18.md) (11 shared connections)
+- [Community 61](Community_61.md) (4 shared connections)
 - [Community 46](Community_46.md) (2 shared connections)
+- [Community 162](Community_162.md) (2 shared connections)
 - [Community 60](Community_60.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 146](Community_146.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 53 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 58 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

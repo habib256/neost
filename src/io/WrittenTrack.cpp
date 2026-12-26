@@ -24,14 +24,14 @@ uint16_t crc16(const uint8_t* buf, int n) {
 // Écriture ([B] WD177X-00 p. 1-13, table MFM) : $F5 → A1 sans horloge (synchro) et
 // préchargement du CRC, $F6 → C2 sans horloge, $F7 → deux octets de CRC ; tout autre
 // octet, $FE/$FB/$F8 compris, s'écrit avec son horloge normale : ce n'est pas une marque.
-// ⚠ [F] La fiche dit que CHAQUE $F5 précharge le CRC ; on ne précharge qu'au premier d'une
-// suite, faute de quoi les 3 $F5 du format recommandé donneraient un CRC que la lecture
+// ⚠ [F] La fiche (et 1772-02, WD 1986, p. 1-39 et 1-41) dit que CHAQUE $F5 précharge le CRC ;
+// on ne précharge qu'au premier d'une suite, faute de quoi les 3 $F5 du format recommandé donneraient un CRC que la lecture
 // (qui le précharge au premier A1, [D] MAME wd_fdc.cpp:1840 @ ce391499d37d, crc = 0x443b
 // après un A1) refuserait. Même convention que readTrackST. Tranché par un format à 1 ou
 // 2 $F5 relu sur un vrai 1772.
 //
-// Lecture : une marque d'ID est $FE derrière trois A1 de synchro ([B] p. 1-18 : « 3 bytes
-// of A1 must be used in MFM » ; [D] MAME wd_fdc.cpp:1853-1880 @ ce391499d37d exige les trois).
+// Lecture : une marque d'ID est $FE derrière trois A1 de synchro ([B] p. 1-18 et 1772-02 p. 1-44 :
+// « 3 bytes of A1 must be used in MFM » ; [D] MAME wd_fdc.cpp:1853-1880 @ ce391499d37d exige les trois).
 // Le CRC d'ID est comparé à ce qui est sur la piste ([B] p. 1-10). La marque de données
 // est cherchée dans les 43 octets qui suivent le dernier octet de CRC d'ID ([B] p. 1-9) :
 // la première synchro rencontrée tranche — $FB/$F8 derrière, champ données ; autre chose,

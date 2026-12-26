@@ -165,6 +165,8 @@ private:
     void cmdPlayTrackIndex(const uint8_t* c);
     void cmdPauseResume(const uint8_t* c);
     void stopAudio();
+    void endAudio();                                   // arrête une lecture ou une pause
+    void finishCut();                                  // erreur due après les blocs valides
     void resetAudioPage();
     void applyAudioPage(const uint8_t* p, std::size_t n);
     int64_t now() const { return now_ ? now_() : 0; }
@@ -202,6 +204,9 @@ private:
     // READ CD : 0 rien, 1 Q (16), 2 C2 (294), 3 C2+bloc (296), 4 C2 puis Q, 5 C2+bloc puis Q.
     uint8_t streamTail_ = 0;
     bool rawStream_ = false;            // vrai : READ CD (tranche du secteur brut)
+    // Premier bloc d'un autre mode : le transfert s'arrête juste avant, puis finit en erreur.
+    bool cut_ = false;
+    bool singleSpeed_ = false;          // SET CD SPEED : 1X retenu au lieu de 2X
     std::vector<uint8_t> resp_;         // réponse (ou paramètres reçus), dataLen_ octets
     // Lecture audio.
     uint8_t audio_ = kAudioNone;        // statut (table 254)

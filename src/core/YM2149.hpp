@@ -14,8 +14,8 @@
 //
 //  Synthèse : la classe produit directement des échantillons (synthesize) que
 //  le backend miniaudio tire depuis le thread audio. Le mixage des 3 voies passe
-//  par la table DAC non linéaire de dacTable() ([D] sound.c:575-581 @ f0736b24 : les trois
-//  sorties liées sur une charge commune de 1 kΩ, d'après le schéma du ST), suivie des
+//  par la table DAC non linéaire de dacTable() ([B] schéma 1040ST C070787
+//  rév. C, f. 1 : ANALOG A, B et C reliées, R8 1 kΩ à la masse), suivie des
 //  filtres de sortie du ST (passe-haut anti-DC + passe-bas selon la machine, cf.
 //  setStfLowPass). Ton et bruit sont combinés par ET logique (porte), pas en somme
 //  ([D] sound.c:1100-1111 @ f0736b24 ; [B] YM2149 § (3) p. 6 écrit « combined » sans nommer
@@ -35,7 +35,8 @@
 class YM2149 {
 public:
     // Horloge nominale du PSG sur Atari ST : 2 MHz, constante que rien ne lit (fréquence
-    // réelle : cf. ym250Hz()). [D] psg.c:94,98 @ f0736b24 : CLOCK à 2 MHz, SEL en l'air.
+    // réelle : cf. ym250Hz()). [B] Schéma 1040ST C070787 rév. C, f. 1 : CLOCK = net « 2MHZ »,
+    // broche SEL non dessinée.
     // [B] YM2149 Broches § 5 p. 3 : SEL a un pull-up, et SEL haut prend l'horloge d'entrée
     // comme horloge maître, sans la diviser.
     // [B] YM2149 § (1) p. 5 : la fréquence d'une voie vaut fMaster / (16·TP).
@@ -43,10 +44,12 @@ public:
 
     // Grille interne du générateur (pas de ton, de bruit et d'enveloppe) : cf. le long
     // commentaire « Cadence du compteur YM » plus bas. Falcon030 : CLK2 = 2,000 MHz, d'où
-    // 250 000 pas par seconde ; ST, STE et TT : bus ÷ 32.
-    static constexpr int kFalconYm250Hz = 2'000'000 / 8;
-    void setFalconClk2(bool on) { falconClk2_ = on; }
-    int ym250Hz() const { return falconClk2_ ? kFalconYm250Hz : int(neost::pacing::busHzExact() / 32); }
+    // 250 000 pas par seconde ; STE et Mega STE : CLK2 = SCLK / 4 ; ST, Mega ST et TT : bus ÷ 32.
+    static constexpr int kFalconClk2Hz = 2'000'000;
+    static constexpr int kFalconYm250Hz = kFalconClk2Hz / 8;
+    static constexpr int kSteClk2Hz = 8'010'613 / 4;
+    void setClk2Hz(int hz) { clk2Hz_ = hz; }       // 0 : CLK2 suit le quartz de la machine
+    int ym250Hz() const { return clk2Hz_ ? clk2Hz_ / 8 : int(neost::pacing::busHzExact() / 32); }
 
     // --- Interface MMIO (appelée par le Bus) --------------------------------
     uint8_t read8(uint32_t addr) {
@@ -55,7 +58,8 @@ public:
         // ([D] psg.c:529-535 @ f0736b24). $FF8800 renvoie le registre sélectionné.
         // ⚠ [D] psg.c:104,529-535 @ f0736b24 : $FF8802 lu renvoie 0xFF. [B] YM2149 Table 2 p. 3 : le
         // mode Read exige BC1 = 1, et hors de ce mode DA passe en haute impédance (Broches § 6 p. 3) ;
-        // BC1 suivrait donc A1, câblage que la fiche ne donne pas. Ici $FF8802 relit le registre pour
+        // [B] BC1 ne monte que pour A1 = 0 : schéma 1040ST C070787 rév. C, f. 1 (U32, BC1 = ¬(/SNDCS + A1)) ;
+        // sur STE, netlist ST-4081 rév. A, f. 3 (P3017 → SNDCS). Ici $FF8802 relit le registre pour
         // les RMW des cartouches de diagnostic (bclr/bset port A R14) : écart non corrigé, choix
         // délibéré NeoST, cf. docs/IMPLEMENTED.md « $FF8802 relisible ».
         // Sélecteur ≥16 → 0xFF : [D] psg.c:286-287 @ f0736b24 ; [B] YM2149 p. 5 : bus en haute
@@ -122,10 +126,13 @@ public:
                 }
                 // R14 = port A (I/O). [D] psg.c:93-99 @ f0736b24 : pilote sélection lecteur/face, strobe
                 // Centronics, et les sorties RS232 RTS (bit3)/DTR (bit4). Notifie l'abonné éventuel.
-                // ⚠ [B] YM2149 § (3) p. 6 : R7 bit 6 = 0 met le port A en entrée, bit 7 de même pour le
-                // port B ; § (7) p. 8 : R14/R15 ne font que garder la donnée écrite. Ici l'écriture atteint
-                // les lignes quel que soit R7, et la lecture rend le registre : écart non corrigé.
-                // [D] psg.c:370-420 @ f0736b24 ignore R7 de la même façon.
+                // ⚠ L'écriture atteint les lignes quel que soit R7, contre la fiche : [B] YM2149 § (3) p. 6, R7 bit 6 = 0
+                // met le port A en entrée, et Broches § 8 p. 4, des résistances de rappel tiennent alors les lignes
+                // hautes. Un logiciel écrit pour le fer dit le contraire : what.if.game (Sync, Silly Venture 2022,
+                // « does not run in any emulators ») met R7 à 0, puis choisit ses lecteurs par R14 et charge.
+                // Avec la règle de la fiche, elle attend le lecteur sans fin (essai du 2026-12-26, étalon whatifgame).
+                // [D] Hatari psg.c:370-420 @ f0736b24 ignore R7 aussi. [F] Mécanisme électrique inconnu : tranché
+                // par la tension d'IOA1 sur un vrai ST, R7 = 0 et R14 = $FD.
                 if (selected_ == 14) {
                     // Strobe Centronics (bit5) : un FRONT DESCENDANT envoie l'octet du port B
                     // (R15) à l'imprimante (port de [D] psg.c:382-397 @ f0736b24 : test LastStrobe → 0). Sans
@@ -133,8 +140,7 @@ public:
                     const bool strobe = v & 0x20;
                     if (lastStrobe_ && !strobe && printerSink_) printerSink_(regs_[15]);
                     lastStrobe_ = strobe;
-                    if (portAsink_) portAsink_(v);
-                    if (portALineSink_) portALineSink_(v);
+                    notifyPortA();
                 }
                 // R15 = port B = données du port parallèle ([D] psg.c:85-92 @ f0736b24). Abonné éventuel
                 // (fixture de bouclage parallèle→BUSY/joystick du diagnostic).
@@ -149,6 +155,10 @@ public:
     // les sorties RS232 RTS (bit3)/DTR (bit4) ([D] psg.c:96-97 @ f0736b24) sur les entrées de contrôle du MFP via
     // un connecteur de bouclage (cf. Machine).
     void setPortASink(std::function<void(uint8_t)> s) { portAsink_ = std::move(s); }
+    void notifyPortA() {
+        if (portAsink_) portAsink_(portALines());
+        if (portALineSink_) portALineSink_(portALines());
+    }
     void setPortBSink(std::function<void(uint8_t)> s) { portBsink_ = std::move(s); }
     // Lecture de R14/R15 par $FF8800 : un appareil branché sur les ports peut y imposer
     // ses lignes (cf. Machine::parallelPortRead). Sans effet tant qu'il n'y touche pas.
@@ -157,6 +167,7 @@ public:
     // écriture de R14, et $FF au reset — lignes au repos, cf. reset(). Distinct de
     // portAsink_, que le reset ne notifie pas (lecteur, bouclage, adaptateurs : inchangés).
     void setPortALineSink(std::function<void(uint8_t)> s) { portALineSink_ = std::move(s); }
+    // Niveau des broches IOA : le registre, même avec R7 bit 6 à 0 (cf. write8).
     uint8_t portALines() const { return regs_[14]; }
     // Abonné « imprimante Centronics » : reçoit l'octet du port B sur chaque FRONT DESCENDANT
     // du strobe (R14 bit5), cf. write8. Optionnel. [D] psg.c:372-385 @ f0736b24, qu'Hatari qualifie
@@ -177,11 +188,10 @@ public:
         // registres sonores ([D] MAME ay8910.cpp:1321-1322 @ ce391499d37d, ay8910_reset_ym, de même). Les
         // volumes R8–R10 à zéro assurent le silence sans altérer le registre mixeur visible
         // par le processeur.
-        // ⚠ [B] YM2149 Broches § 3 p. 3 : R14 revient à 0 lui aussi. R7 = 0 met alors le port en entrée
-        // (§ (3) p. 6) et les pull-ups tiennent ses lignes hautes (Broches § 8 p. 4). Le $FF ci-dessous
-        // représente ces lignes, pas le registre : écart non corrigé. Le vrai YM sortirait 0 au
-        // passage de R7 bit 6 à 1 si R14 n'a pas été écrit avant ; R15, ici à 0, a les mêmes pull-ups.
-        regs_[14]   = 0xFF;     // port A au repos : lignes I/O (actives bas) toutes inactives — cf. [D] psg.c:223 @ f0736b24
+        // ⚠ [B] YM2149 Broches § 3 p. 3 : R14 revient à 0 lui aussi. Le $FF ci-dessous représente les lignes au repos,
+        // tenues hautes par les rappels (Broches § 8 p. 4), pas le registre : écart gardé, faute de savoir
+        // comment les broches suivent R7 (cf. write8). R15, ici à 0, a les mêmes rappels.
+        regs_[14]   = 0xFF;     // aucun lecteur choisi, comme [D] psg.c:223 @ f0736b24
         selected_   = 0;
         tonePer_.fill(0); toneCnt_.fill(0); toneVal_.fill(0);
         noisePer_ = noiseCnt_ = 0; noiseVal_ = 0;
@@ -201,7 +211,7 @@ public:
         events_.clear();                  // jette les écritures horodatées en attente
         // Les lignes repassent au repos ($FF) : un appareil branché sur la prise RS-232 voit
         // DTR et RTS retomber ([B] YM2149 Broches § 8 p. 4, pull-ups, cf. ci-dessus).
-        if (portALineSink_) portALineSink_(regs_[14]);
+        if (portALineSink_) portALineSink_(portALines());
     }
 
     // Branche l'horloge frame-relative (cycles CPU depuis le début de la trame), posée
@@ -238,7 +248,10 @@ public:
     // Échelle de sortie selon la machine : 0.5 sur STE/Mega STE, 1.0 sur ST/Mega ST (pas de son DMA).
     // [D] sound.c:782-786 @ f0736b24 : `YM_OUTPUT_LEVEL>>1`, « to avoid overflow with DMA sound », soit
     // une marge de mixage d'émulateur, pas la description d'un mixeur.
-    // [F] Le rapport réel YM/DMA du STE n'est pas établi ici. Tranché par : une capture de la sortie
+    // [B] Schéma STE C300780-001 rév. A, f. 5 : au sommateur U507, le YM entre par 1,8 kΩ (gain 5,6)
+    // et le DMA par 10 kΩ (gain 1) ; YM2149 p. 9 : 0,96 à 1,35 Vcc par voie sous 1 kΩ. Déduit :
+    // DMA/YM une voie entre 0,55 et 0,77, ce que le ¾ d'Hatari ne contredit pas.
+    // [F] Le rapport réel à trois voies n'est pas établi. Tranché par : une capture de la sortie
     // d'un STE, YM et DMA à pleine échelle. Posée par `Machine` selon le type machine ;
     // NON remise à zéro par reset() (c'est une propriété figée du matériel, pas de l'état).
     void setOutputScale(float s) { outScale_ = s; }
@@ -269,7 +282,7 @@ public:
     //  • STF/Mega ST  → LowPassFilter (condensateur C10, [D] sound.c:419,432-452 @ f0736b24, d'après
     //    le schéma STF de déc. 1986 qu'Hatari cite : filtre LES DEUX fronts),
     //  • STE/Mega STE/TT → PWMaliasFilter (front montant passe-tout, [D] sound.c:468-494 @ f0736b24 :
-    //    anti-repliement d'émulateur, sans composant qui lui corresponde).
+    //    anti-repliement d'émulateur ; le vrai STE a un pôle à 15,9 kHz, cf. applyPwm250).
     // Hatari retient PWMaliasFilter sous 40 kHz de sortie ([D] sound.c:1948 @ f0736b24), pas NeoST.
     // Le STF doit utiliser le passe-bas C10, sinon le contenu HF des carrés se replie
     // (aliasing) au rééchantillonnage → « bruit blanc » audible (ex. Super Hang-On).
@@ -427,14 +440,20 @@ private:
     // d'enveloppe, soit une bascule ou un pas tous les 8 coups de fMaster, d'où le ÷ 8.
     // [F] Machines NTSC : [D] clocks_timings.c:138,144 @ f0736b24 définit 32042400 Hz (STF) et 32215905 Hz
     // (STE), qu'Hatari ne retient pas ([D] clocks_timings.c:178 @ f0736b24) ; la hauteur bougerait de
-    // −2,3 ou +7,1 cents. Tranché par : la fréquence de sortie mesurée sur une machine NTSC.
+    // −2,3 ou +7,1 cents. [B] Les deux quartz existent : schéma 1040ST C070787 rév. C, f. 3 (« NTSC
+    // 32.0424 MHz ») ; STe Field Service Manual p. 12 (« 32.215905 MHz (NTSC) »). Sur STE le YM n'en
+    // dépend pas (ci-dessous). Tranché par : la fréquence de sortie mesurée sur un ST NTSC.
     // L'ancien 250 000 rond jouait ~4,6 cents trop bas sur toutes les machines.
     // Le quartz se choisit désormais en option (neost::pacing::Quartz) : la grille suit
     // l'horloge bus exacte (mclk/4) ÷ 32 — 250 663 au défaut, 250 331 à 32,0424 MHz, 251 686 à
     // 32,215905 MHz. Le YM reste ainsi à 32 cycles bus par pas, quel que soit le quartz.
-    // ⚠ [D] clocks_timings.c:222-223,243 @ f0736b24 : sur STE, Hatari tire CLK2 du YM de SCLK
-    // (oscillateur U303, 8 010 613 Hz) et non du quartz vidéo — soit 250 331 au lieu de 250 663,
-    // −2,3 cents. NeoST garde le YM sur l'horloge bus pour ST et STE ; écart non tranché.
+    // ⚠ [B] Schéma STE C300780-001 rév. A (3 oct. 1989, SHA-256 408a1394…), f. 3 : CLK2 sort des
+    // bascules U304A/U304B, qui divisent par 4 SCLK, l'oscillateur U303 de 8,010613 MHz ; f. 2 : CLK2
+    // cadence le YM U202. La grille du STE est donc SCLK ÷ 32 = 250 331 Hz, en PAL comme en NTSC
+    // ([D] Hatari de même, clocks_timings.c:222-223,243 @ f0736b24) : kSteClk2Hz. Jusqu'au 2026-12-26,
+    // NeoST suivait le bus, 250 663 Hz en PAL, soit +2,3 cents.
+    // [F] Mega STE : son oscillateur U408 donne 16,021226 MHz, le double de SCLK (schéma rév. 2 f. 4), mais
+    // CLK2 sort du PAL U407 dont les équations manquent ; ÷ 8 est déduit. Tranché par CLK2 mesuré en br. 22 du YM.
     // Falcon030 : grille propre, 250 000 Hz, indépendante du quartz vidéo.
     // [B] Atari Falcon030 Service Guide C303062-001 (1ᵉʳ oct. 1992), SHA-256 05c2d222…,
     //     schéma C303007-001 rév. L du 8/06/93 — f. 3 (p. PDF 157) : CLK (br. 19) du YM-3439
@@ -447,13 +466,13 @@ private:
     // [D] Hatari clocks_timings.c:334-354 @ 36a8acf0 : YM_Freq = CLK2 = DSP_Freq / 16, DSP_Freq
     //     pris sur le quartz vidéo : 2,005 MHz, grille 250 663 Hz (sound.c:235-236) : écart
     //     voulu (docs/HATARI_DIVERGENCES.md, FS13).
-    // [F] Broche SEL (23) du YM-3439 : tracé non suivi sur la f. 3 ; tirée bas, elle diviserait
-    //     l'horloge interne par deux (une octave plus bas, que le TOS 4 n'entend pas : ses bips
-    //     sont ceux du ST). Tranché par : la f. 3 relue au tracé de la broche 23, ou la hauteur
-    //     d'une note mesurée sur un Falcon.
-    // (kFalconYm250Hz, setFalconClk2 et ym250Hz sont déclarés dans la partie publique.)
+    // [B] Même f. 3, relue à 300 ppp : SEL (br. 23) du YM-3439 n'a aucun net, comme TEST (br. 37).
+    // [F] Le YM-3439 a-t-il sur SEL le pull-up du YM2149 (fiche YM2149, Broches § 5 p. 3) ? Admis
+    //     ici : pas de division par deux. Tranché par : la fiche du YM-3439, ou la hauteur d'une
+    //     note mesurée sur un Falcon.
+    // (kFalconClk2Hz, setClk2Hz et ym250Hz sont déclarés dans la partie publique.)
     static constexpr uint32_t YM_SQUARE_UP = 0x1f;
-    bool falconClk2_ = false;         // Falcon030 : grille sur CLK2 = 2,000 MHz (configuration, hors état)
+    int  clk2Hz_ = 0;                 // CLK2 indépendant du quartz vidéo, 0 = bus ÷ 4 (configuration, hors état)
 
     std::array<uint16_t, 3> tonePer_{}, toneCnt_{};
     std::array<uint16_t, 3> toneVal_{};

@@ -1,13 +1,12 @@
 # Machine
 
-> God node · 419 connections · `src/core/Machine.hpp`
+> God node · 377 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
 ## Connections by Relation
 
 ### contains
-- Machine.hpp `EXTRACTED`
 - Machine.hpp `EXTRACTED`
 - HostInput `EXTRACTED`
 - SessionConfig `EXTRACTED`
@@ -51,15 +50,15 @@
 - .stepInstruction() `EXTRACTED`
 - .loadState() `EXTRACTED`
 - .stateMatchesSession_() `EXTRACTED`
-- .loadStateBody_() `EXTRACTED`
 - Machine::wireCrossbar() `EXTRACTED`
 - .mouseEvent() `EXTRACTED`
+- .loadStateBody_() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
 - .loadStateWithMedia() `EXTRACTED`
 - .appendMediaState_() `EXTRACTED`
 - .keyEvent() `EXTRACTED`
 - .scheduleFrameEvents() `EXTRACTED`
-- *…and 210 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 177 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - appInit() `INFERRED`
@@ -79,10 +78,10 @@
 - drawBeamInspector() `INFERRED`
 - adoptStateMachine() `INFERRED`
 - beginDraw() `INFERRED`
-- FalconAudio `EXTRACTED`
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
-- *…and 75 more `references` connection(s) not listed (lowest-degree first to go)*
+- testDataCycleNested030() `INFERRED`
+- *…and 67 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

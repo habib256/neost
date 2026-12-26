@@ -15,14 +15,31 @@
 //      sha256 a2b267094ec9af10c0f4d68fbc5c6ea94ec873897ad9b129a2ff607ad7fe8388.
 //      Pagination imprimée : « p. 1-7 » = page 7 du PDF. Elle couvre les 1770/1772/1773 :
 //      l'état du 1772 est p. 1-18, le tableau p. 1-19 ne vaut que pour le 1773.
+//  [B] « WD1772-02 Floppy Disk Formatter/Controller » (Western Digital, Storage Management
+//      Products Handbook, 1986, p. imprimées 1-27 à 1-51), fiche du seul 1772 :
+//      extern/datasheets/WD1772-02_Handbook_1986.pdf (sha256 7d66246a…, 25 pages assemblées depuis
+//      archive.org), p. PDF = p. imprimée − 26. Citée « 1772-02 p. ».
+//  [B] « WD1770/1772 » préliminaire (Western Digital, p. imprimées 43 à 60), relié dans
+//      Atari_ACSI_AppNotes_1985.pdf (sha256 a027f606…), p. PDF 131 à 148.
+//  [B] « Engineering Hardware Specification » du ST (Atari, 7 janv. 1986), citée « HW Spec 1986 » :
+//      Atari_ST_Engineering_HW_Spec_1986-01-07.pdf (sha256 93b1670a…), p. PDF = p. imprimée + 2.
+//  [B] « Atari ACSI/DMA Integration Guide » (Atari, 28 juin 1991), cité « Guide ACSI 1991 » :
+//      Atari_ACSI_DMA_Integration_Guide_1991-06-28.pdf (sha256 04b48f6c…), p. PDF = p. imprimée.
+//  [B] « Schematic Diagram 1040ST » C070787 rév. C (Atari Japan, déc. 1986), citée « schéma 1040ST » :
+//      Atari_1040ST_Schematic_RevC_C070787.pdf, p. PDF 1 (WD1772 U15, DMA U31, MFP U43) et 3 (quartz).
+//  [B] « Sparrow DMA ASIC Description » (Atari, 30 juil. 1992), citée « SDMA.TXT » :
+//      extern/datasheets/techpubs/PGSTREAM/TEXT/SDMA.TXT, par numéro de ligne.
 //  [D] Hatari = extern/hatari @ f0736b24, chemins relatifs à src/ (floppy.h dans src/includes/).
 //      Ses notes « [NP] tested on STF » sont des relevés d'un tiers, rapportés sans
-//      protocole : ils restent [D] ici. La fiche prime sur Hatari.
-//  [F] La fiche se contredit elle-même sur quatre points, tranchés seulement par une mesure
-//      sur WD1772 : pas 2/3/8/12 ms (p. 1-1) contre 6/12/2/3 ms (p. 1-6) ; recherche d'ID sur
-//      4 tours (p. 1-9), 5 (p. 1-7, 1-9, 1-10) ou 6 (organigramme p. 1-8) ; polarité de h,
-//      h=0 → spin-up (p. 1-6) contre h=1 (organigrammes p. 1-9, 1-14) ; date du type
-//      d'enregistrement, fin de lecture (p. 1-9) contre marque de données (p. 1-11).
+//      protocole : ils restent de grade D ici. La fiche prime sur Hatari.
+//  Contradictions internes de WD177X-00 :
+//      - polarité de h, h=0 → spin-up (p. 1-6) contre h=1 (organigrammes p. 1-9, 1-14) : tranchée par
+//        [B] 1772-02 p. 1-51, bit 3 à 0 → spin-up pour les types I, II et III ;
+//      - recherche d'ID en type II, 4 tours (p. 1-9) ou 5 (p. 1-9, 1-10) : [B] 1772-02 p. 1-35, 1-36 dit
+//        partout 5 ;
+//      - [F] verify type I, 5 tours (texte p. 1-7) ou 6 index (organigramme p. 1-8) ; type
+//        d'enregistrement posé en fin de lecture (p. 1-9) ou à la marque de données (p. 1-11). La
+//        1772-02 garde les deux (p. 1-32 et 1-34 ; p. 1-35 et 1-37) : à mesurer sur un WD1772.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
@@ -54,7 +71,10 @@
 #include <filesystem>
 #include <chrono>
 
-// --- Bits DMA control ($FF8606), cf. EmuTOS bios/dma.h -----------------------
+// --- Bits DMA control ($FF8606), noms d'EmuTOS bios/dma.h --------------------
+// [B] HW Spec 1986 p. PDF 30 (p. 28), écriture de FF8606 : bit 1 A0, 2 A1, 3 HDC/_FDC, 4 Sector Count,
+// 5 réservé (0), 6 Disable/_Enable DMA, 7 FDC/_HDC, 8 Write/_Read. Guide ACSI 1991 p. 16-17 : de même,
+// mais 5 et 6 réservés.
 enum : uint16_t {
     DMA_A0     = 0x0002, DMA_A1   = 0x0004,
     DMA_CSACSI = 0x0008,        // 1 = ACSI, 0 = disquette
@@ -65,7 +85,8 @@ enum : uint16_t {
 
 // Masque d'adresse DMA (port de Hatari m68000.c:DMA_MaskAddressHigh + fdc.c:FDC_WriteDMAAddress).
 // Octet haut limité selon la RAM (≤4 Mo → 0x3f, ≤8 Mo → 0x7f, >8 Mo → 0xff) ; bit0 du
-// bas forcé à 0 (alignement mot). move.b #$ff,$ff8609 → relu $3f ; move.b #$ff,$ff860d → $fe.
+// bas forcé à 0 (alignement mot). [A] rapporté : Hatari fdc.c:5160-5166 @ 36a8acf0, « verified on
+// real STF » : move.b #$ff,$ff8609 → relu $3f ; move.b #$ff,$ff860d → $fe. Au-delà de 4 Mo : [D] Hatari m68000.c:955-970 @ 36a8acf0.
 namespace {
 uint32_t dmaMaskAddressHigh(std::size_t ramBytes) {
     const std::size_t kb = ramBytes / 1024;
@@ -163,37 +184,42 @@ enum {
 };
 
 // --- Constantes de temps en cycles FDC (conversion BUS à l'ordonnancement) --
-// [B] WD177X-00 p. 1-5 : horloge de 8 MHz, base des délais de la fiche. [D] fdc.c:385 @ f0736b24 :
-// 8,021247 MHz sur ST, hors de la tolérance de 0,1 % de la p. 1-2.
+// [B] WD177X-00 p. 1-5 : horloge de 8 MHz, base des délais de la fiche. [B] Schéma 1040ST,
+// p. PDF 3 : quartz Y2 de 32,084988 MHz en PAL, soit 8,021247 MHz ; 32,0424 en NTSC, soit 8,0106. C'est
+// hors de la tolérance de 0,1 % de la p. 1-2 (et 1772-02 p. 1-28), mais dans les 1 % de la fiche
+// préliminaire (p. PDF 132).
 static constexpr int64_t MFM_BYTE         = 4 * 8 * 8;     // 256 cyc : 4µs/bit × 8 bits × 8 MHz ([B] p. 1-1 : 250 kbit/s en MFM)
 // Tour de disquette : 300 tr/min ([B] p. 1-7), soit 1/5 s d'horloge bus — 1 604 249 cycles à
 // 8,021247 MHz ([D] fdc.c:385 @ f0736b24). La rotation est MÉCANIQUE : elle suit le temps réel,
 // donc le quartz choisi (neost::pacing::busHzExact, cf. cyclesPerRev).
-// [D] fdc.c:405, 422-423 @ f0736b24 : 3710 µs × 8 = 29680, à l'horloge STANDARD 8 MHz d'Hatari, PAS
+// [A] rapporté : Hatari fdc.c:422-423 @ 36a8acf0 : 3710 µs × 8 = 29680, à l'horloge STANDARD 8 MHz d'Hatari, PAS
 // au 8,021 MHz machine. Relevé d'un tiers sur STF rapporté par Hatari, 1,5 à 4 ms selon le lecteur.
 // [B] p. 1-23 n'exige que tIP ≥ 20 µs : la durée vient du lecteur, la fiche ne la fixe pas.
-static constexpr int64_t INDEX_PULSE_LEN  = 29680;         // 3,71 ms : durée du signal d'index
+static constexpr int64_t INDEX_PULSE_LEN  = 29680;         // 3,71 ms
 static constexpr int     IP_SPIN_UP       = 6;             // tours pour atteindre la vitesse ([B] p. 1-7)
-static constexpr int     IP_MOTOR_OFF     = 9;             // tours d'inactivité → moteur off ([B] p. 1-7)
-// [B] p. 1-7 (type I), p. 1-9 (exemple) et p. 1-10 (organigramme type II) disent 5 tours ; mais p. 1-9
-// dit aussi « four revolutions » et l'organigramme type I p. 1-8 « 6 index holes ». [D] fdc.c:416 : 5.
-// [F] Contradiction de la fiche, tranchée par la durée d'un RNF ou d'un verify raté sur un vrai 1772.
+// [B] p. 1-7, 1772-02 p. 1-32 : 9 tours ; la préliminaire disait 10 (p. PDF 136).
+static constexpr int     IP_MOTOR_OFF     = 9;             // tours d'inactivité → moteur off
+// [B] Type II : 5 tours, 1772-02 p. 1-35 (texte) et 1-36 (organigramme). Type I : 5 tours dans le texte
+// (p. 1-7, 1772-02 p. 1-32), mais « 6 index holes » dans l'organigramme (p. 1-8, 1772-02 p. 1-34).
+// [D] fdc.c:416 @ 36a8acf0 : 5 partout. [F] Verify type I : tranché par la durée d'un verify raté sur un vrai 1772.
 static constexpr int     IP_ADDRESS_ID    = 5;             // tours max pour trouver un champ ID
-static constexpr int     MAX_TRACK        = 90;            // butée physique de la tête ([D] fdc.c:449 ; fiche muette, c'est le lecteur)
-// [B] p. 1-6 : « 1772 Add 15ms Delay » pour E=1. Le settling du verify type I y est écrit « *30 msec »,
-// astérisque sans note dans ce scan. [D] fdc.c:420, 2694 : 15 ms aussi pour le verify.
+static constexpr int     MAX_TRACK        = 90;            // butée physique de la tête ([D] Hatari fdc.c:449 @ 36a8acf0 ; fiche muette, c'est le lecteur)
+// [B] 1772-02 p. 1-32 : 15 ms pour E=1 et pour le verify type I (« additional 15 msec of head settling
+// time »). Ses organigrammes (p. 1-35, 1-40) gardent « 30 MS », valeur du 1770 en p. 1-6 de WD177X-00 :
+// déduit, un reste de cette fiche.
 static constexpr int64_t HEAD_LOAD        = 8 * 15000;     // 15 ms (réf. 8 MHz : 8 cyc/µs)
-// [B] p. 1-6 (colonne WD1772-00, r1 r0 = 00, 01, 10, 11). La p. 1-1 écrit « 2, 3, 8 et 12 msec »,
-// contredite par ce tableau qui prime ici. [D] fdc.c:454 : mêmes valeurs.
+// [B] p. 1-6 (colonne WD1772-00) et 1772-02 p. 1-32, r1 r0 = 00, 01, 10, 11 ; les p. 1-1 et 1-27 listent
+// les mêmes 2, 3, 6 et 12 ms. La préliminaire annonçait 2, 3, 5, 6 (p. PDF 136).
 static constexpr int     STEP_RATE_MS[4]  = {6, 12, 2, 3};
-// Délais de préparation : la fiche ne les donne pas.
-static constexpr int     PREPARE_TYPE_I   = 90 * 8;        // ≥ 0,09 ms ([D] fdc.c:427-428 : relevé d'un tiers sur 520 STF rapporté par Hatari)
-static constexpr int     PREPARE_TYPE_II  = 1 * 8;         // [D] fdc.c:430
-static constexpr int     PREPARE_TYPE_III = 1 * 8;         // [D] fdc.c:431
+// Délais de préparation : la fiche ne les donne pas. [B] 1772-02 p. 1-32 : seulement DIRC valide 24 µs
+// avant le premier pas ; p. 1-42 : BUSY lisible 24 µs après l'écriture d'une commande (MFM).
+static constexpr int     PREPARE_TYPE_I   = 90 * 8;        // ≥ 0,09 ms ([A] rapporté : Hatari fdc.c:427-429 @ 36a8acf0, un 520 STF)
+static constexpr int     PREPARE_TYPE_II  = 1 * 8;         // [D] Hatari fdc.c:430 @ 36a8acf0
+static constexpr int     PREPARE_TYPE_III = 1 * 8;         // [D] Hatari fdc.c:431 @ 36a8acf0
 // [F] Inconnu, Hatari aussi ([D] fdc.c:432 @ f0736b24 : « FIXME [NP] : this was not measured »).
 // Tranché par une mesure de BUSY/INTRQ après $D0 sur un vrai ST.
 static constexpr int     PREPARE_TYPE_IV  = 100 * 8;
-static constexpr int     CMD_COMPLETE     = 1 * 8;         // [D] fdc.c:433
+static constexpr int     CMD_COMPLETE     = 1 * 8;         // [D] Hatari fdc.c:433 @ 36a8acf0
 static constexpr int     CMD_IMMEDIATE    = 0;
 static constexpr int     WAIT_NO_DRIVE    = 50000;         // attente d'un lecteur/disque valide
 static constexpr int     REFRESH_INDEX    = 500;           // pas de mise à jour de l'index
@@ -206,10 +232,10 @@ static constexpr int GAP1  = 60;   // pré-gap piste (0x4e)
 static constexpr int GAP2  = 12;   // pré-gap ID secteur (0x00)
 static constexpr int GAP3a = 22;   // post-gap ID (0x4e)
 static constexpr int GAP3b = 12;   // pré-gap données (0x00)
-static constexpr int GAP4  = 40;   // post-gap données (0x4e) ; [D] fdc.h:30, [B] p. 1-18 : 24 au format 256 o, minimum 16
+static constexpr int GAP4  = 40;   // post-gap données (0x4e) ; [D] fdc.h:30 @ 36a8acf0, [B] p. 1-18 : 24 au format 256 o, minimum 16
 // Secteur brut 512 o (ID + données + gaps) : 614 octets.
 static constexpr int RAW_SECTOR_512 = GAP2 + 3 + 1 + 6 + GAP3a + GAP3b + 3 + 1 + 512 + 2 + GAP4;
-static constexpr int BYTES_PER_TRACK = 6268;  // piste DD standard ([D] fdc.c:394, 409-410 ; 6250 d'après [B] p. 1-1 et 1-7 à 8 MHz)
+static constexpr int BYTES_PER_TRACK = 6268;  // piste DD standard ([D] Hatari fdc.c:392-411 @ 36a8acf0 ; 6250 d'après [B] p. 1-1 et 1-7 à 8 MHz)
 static constexpr uint8_t SECTOR_SIZE_512 = 2; // code « taille » 512 o dans le champ ID ([B] p. 1-5)
 
 // CRC16 CCITT (poly 0x1021, init 0xFFFF) du WD1772.
@@ -1113,7 +1139,11 @@ void Fdc::eject(int drive) {
 //  machine à états, IRQ et DMA/FIFO remis au repos. Les images montées et la
 //  position PHYSIQUE des têtes (headTrack) survivent, comme sur le vrai matériel.
 //  [B] WD177X-00 p. 1-2 : MR réinitialise la puce et le registre d'état, rien de plus précis ;
-//  CR=0, SR=1 et TR/DR gardés à chaud viennent d'Hatari. Tête : mécanique, fiche muette.
+//  [A] rapporté : STR=0 et SR=1 après un reset, Hatari fdc.c:1192 @ 36a8acf0 (« verified on a real STF ») ;
+//  CR=0 et TR/DR gardés à chaud viennent d'Hatari sans mesure. Tête : mécanique, fiche muette.
+//  [B] DMA au reset, HW Spec 1986 p. PDF 7 (§ 2.3) : adresse et compteur de secteurs à zéro, statut à un,
+//  registre de mode « not affected ». ⚠ Ici le mode passe à 0, comme chez Hatari (grade D) : écart sans effet visible, le
+//  registre est en écriture seule.
 // =============================================================================
 void Fdc::reset(bool cold) {
     // Un reset machine annule aussi le paquet et la phase de données ACSI en
@@ -1162,9 +1192,9 @@ void Fdc::reset(bool cold) {
     indexTime_    = 0;
 
     // DMA : statut « pas d'erreur, compteur 0 », mode 0, FIFO et tampon vidés.
-    dmaError_ = false;             // FDC_Reset force Status=1, à froid ET à chaud
-    dmaResetFifo();
+    dmaResetFifo();                // efface aussi l'erreur DMA
     dmaMode_ = 0;
+    dmaAddr_ = 0;                  // [B] HW Spec 1986 p. PDF 7 (§ 2.3) : adresse à zéro au reset
     bufferReset();
 
     // Une commande datée en vol ne doit pas survivre au reset (sinon la machine à
@@ -1187,16 +1217,17 @@ void Fdc::reset(bool cold) {
 //  Sélection lecteur/face (port A du PSG) et géométrie.
 // =============================================================================
 int Fdc::currentSide() const {
-    // Port A du PSG (registre 14), bit0 actif bas : 0 = face 1, 1 = face 0 ([D] fdc.c:1745 @ f0736b24).
-    return (psg_.regs_[14] & 0x01) ? 0 : 1;
+    // Port A du PSG (registre 14), bit0 actif bas : 0 = face 1, 1 = face 0 ([B] HW Spec 1986 p. PDF 31).
+    return (psg_.portALines() & 0x01) ? 0 : 1;
 }
-// Sélection lecteur : port A du PSG bit1 = A (actif bas), bit2 = B (actif bas) ([D] fdc.c:1750-1755 @ f0736b24).
+// Sélection lecteur : port A du PSG bit1 = A (actif bas), bit2 = B (actif bas) ([B] HW Spec 1986 p. PDF 31).
+// A prioritaire si les deux : [D] fdc.c:1750-1755 @ f0736b24.
 // Un lecteur débranché vaut « aucun » : Hatari teste `DriveSelSignal < 0 ||
 // !Enabled` à chaque endroit où le lecteur compte (fdc.c, index, TR00, statut type I).
 int Fdc::selectedDrive() const {
     int d = -1;
-    if ((psg_.regs_[14] & 0x02) == 0) d = 0;        // A prioritaire si les deux
-    else if ((psg_.regs_[14] & 0x04) == 0) d = 1;
+    if ((psg_.portALines() & 0x02) == 0) d = 0;        // A prioritaire si les deux
+    else if ((psg_.portALines() & 0x04) == 0) d = 1;
     return (d >= 0 && !driveEnabled_[d]) ? -1 : d;
 }
 
@@ -1293,13 +1324,23 @@ void Fdc::bufferAdd(uint8_t b) {
 // Falcon : [B] Atari Falcon030 Service Guide C303062-001 § 2.1.6 (p. PDF 30), broche 112
 // du SDMA : « FCCLK — 32 Mhz clock divided by 1, 2, or 4 as selected by the floppy density
 // select register » ; § 2.3.2 : AJAX 1,44 Mo. [D] Hatari fdc.c:1968-1995 @ a03cd7c3 : même
-// règle que le Mega STE (DD ⇔ $FF860E & 3 = 0, HD et ED ⇔ 3). [F] Valeur de $FF860E qui
-// choisirait /1 (ED, U57 segment 5 « Quad Density ») : non documentée, ED traité comme HD.
+// règle que le Mega STE (DD ⇔ $FF860E & 3 = 0, HD et ED ⇔ 3). [B] SDMA.TXT l. 599-627 : FCCLK suit
+// fs1 (bit 4) et fs0 (bit 0) : 00 = 8 MHz, 01 = 16, 10 = 32 (/1, ED), 11 = arrêt ; le bit 1 n'est que la
+// sortie MODE1.
+// TT : [B] techpubs PGSTREAM/TEXT/MCU.TXT l. 391-418 : D0 choisit FCCLK (0 = 8, 1 = 16 MHz), D1 la
+// broche FDDS ; les deux bas au reset.
 bool Fdc::canHandleDensity() const {
     const bool tt = bus_.machine == MachineType::Tt;
     if (!tt && bus_.machine != MachineType::MegaSte && bus_.machine != MachineType::Falcon) return true;
     if (driveSel_ < 0) return true;
     if (tt && !bus_.ttHdFloppy()) return drive_[driveSel_].density == 1;
+    if (bus_.machine == MachineType::Falcon) {
+        const int fs = densityMode_ & 0x11;                      // fs1, fs0
+        const int d = drive_[driveSel_].density;
+        // [F] ED accepté à 16 MHz comme à 32 : le Falcon n'a pas de lecteur ED, aucun document ne dit
+        //     ce qu'y ferait une telle disquette.
+        return d == 1 ? fs == 0 : d == 2 ? fs == 0x01 : fs != 0 && fs != 0x11;
+    }
     if (drive_[driveSel_].density == 1) return (densityMode_ & 0x03) == 0x00;
     // [B] Kit Atari C302563-001 : lecteur 1,44 Mo et AJAX, sans mode ED.
     return (!tt || drive_[driveSel_].density == 2) && (densityMode_ & 0x03) == 0x03;
@@ -1406,7 +1447,8 @@ void Fdc::updateTtDiskChange() {
     // [B] TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuilles 4 et 6 : DCH du lecteur
     // interne J401 broche 34 arrive inversé sur GPIP4 de MFP-2.
     // [D] Hatari fdc.c:1654–1668,4473 @ 36a8acf0 : le lecteur sélectionné
-    // affirme le changement jusqu'au premier pas avec média inséré.
+    // affirme le changement jusqu'au premier pas avec média inséré. [B] Même règle, écrite pour le
+    // Falcon : techpubs WP/FALCON/FALCON.TXT l. 1066-1085 (posé à la mise sous tension ou au retrait).
     const bool changed = selectedDrive() == 0 && ttDiskChanged_;
     if (bus_.mfpTt->setTtGpipLine(4, changed) && bus_.cpu) bus_.cpu->updateIpl();
 }
@@ -1657,7 +1699,7 @@ int Fdc::spinWaitDelay() {
 }
 
 // =============================================================================
-//  IRQ / INTRQ (câblée sur GPIP5 + canal 7 du MFP, [D] fdc.c:2240-2242 @ f0736b24).
+//  IRQ / INTRQ (câblée sur GPIP5 + canal 7 du MFP, [B] HW Spec 1986 p. PDF 33).
 // =============================================================================
 void Fdc::setIntrqLine(bool on) {
     static const bool fdcDebug = neost::env::get("NEOST_FDC_DEBUG") != nullptr;
@@ -1720,6 +1762,9 @@ static int diskDmaCapacity(uint16_t count, int16_t remaining) {
 
 // Coût du transfert FIFO↔RAM : 4 cycles par MOT, 16 octets = 8 mots = 32 cycles
 // (port de `4 * FDC_DMA_FIFO_SIZE / 2` chez Hatari).
+// [B] Guide ACSI 1991 p. 11 : « two 16 byte FIFO buffers » ; HW Spec 1986 p. PDF 7 : 32 octets. Un seul
+// banc est modélisé, ce que la p. 18 du Guide admet pour le logiciel (« logically looks like a sixteen
+// byte FIFO »).
 static constexpr int kDmaFlushCycles = 4 * 16 / 2;
 
 // Facture au CPU les cycles de bus pris par le DMA du FDC — port de
@@ -1783,6 +1828,7 @@ void Fdc::fifoPush(uint8_t b) {
     if (dmaSectorCount_ == 0) { dmaError_ = true; return; }   // DMA off → octet perdu
     dmaError_ = false;
     fifo_[fifoSize_++] = b;
+    // [B] Guide ACSI 1991 p. 14 et 18 : la RAM n'est écrite que par blocs complets de 16 octets.
     // [F] Après une réponse courte ACSI/SCSI, le dernier bloc peut finir
     // avant la seizième demande. Mesurer adresse, RAM et BGACK sur ST après
     // INQUIRY puis READ SECTOR sans bascule de WRBIT.
@@ -1808,10 +1854,10 @@ void Fdc::fifoPush(uint8_t b) {
 // [D] Hatari fdc.c:1421-1426 @ f0736b24 (FDC_DMA_FIFO_Pull) : idem, `< 0`.
 // [D] MiSTery atarist/dma.v:342-387 @ a00deb5b : décrément après 256 accès mot à la RAM dans
 //     les deux sens, soit au 32ᵉ bloc — et une FIFO double (32 o) préchargée en écriture.
-// [F] Aucune source primaire : l'archive des ASIC Atari (extern/datasheets/asic, chzsoft
-//     2016) contient le blitter ST, le GST MCU du STE et des puces hors ST, pas la puce DMA
-//     C025913 ; le manuel matériel du TT n'en donne que la carte des registres. Gardé. Tranché par $FF8606 bit 1 et le compteur relus pendant un Write Sector de deux
-//     secteurs sur un vrai ST, ou par la documentation Atari de la puce DMA.
+// [F] Aucune source primaire lue ne date ce décompte : ni HW Spec 1986 (p. PDF 7, 20-22, 30), ni le Guide
+//     ACSI 1991 (p. 11, 14, 17-18), ni SDMA.TXT ; l'archive des ASIC Atari (extern/datasheets/asic,
+//     chzsoft 2016) n'a pas la puce DMA C025913. Gardé. Tranché par $FF8606 bit 1 et le compteur relus
+//     pendant un Write Sector de deux secteurs sur un vrai ST.
 uint8_t Fdc::fifoPull() {
     if (dmaSectorCount_ == 0) { NEOST_F("fdc.ws_dma_zero"); dmaError_ = true; return 0; }  // DMA off → '0'
     dmaError_ = false;
@@ -1839,7 +1885,7 @@ uint8_t Fdc::fifoPull() {
 void Fdc::dmaResetFifo() {
     fifoSize_ = 0;
     dmaBytesInSector_ = 512;
-    dmaSectorCount_ = 0;            // après reset, compteur = 0 (vérifié sur STF réel)
+    dmaSectorCount_ = 0;            // [B] Guide ACSI 1991 p. 17 : la bascule vide la FIFO et le compteur (vérifié sur STF réel)
     // Une bascule de WRBIT écourte le transfert. Mettre seulement le reste
     // à zéro envoyait le préfixe du tampon au CRC ou au formatage comme si
     // tout le secteur ou toute la piste avait été reçu. La dernière rafale
@@ -1852,8 +1898,10 @@ void Fdc::dmaResetFifo() {
         cmdComplete(true);
     }
     dmaBytesToTransfer_ = 0;
-    // FDC_ResetDMA conserve Status : seul un transfert suivant actualise l'erreur,
-    // ou un reset matériel FDC_Reset la remet à « pas d'erreur ».
+    // [B] HW Spec 1986 p. PDF 7 : le statut est « cleared by toggling Write/_Read » (de même, notes ACSI
+    // de 1985, p. PDF 15). [D] Hatari garde l'erreur jusqu'au transfert suivant (FDC_ResetDMA,
+    // fdc.c:1255-1278 @ 36a8acf0) : le document prime.
+    dmaError_ = false;
     acsi_.resetCommand();          // purge le statut ACSI (le paquet en vol continue)
 }
 
@@ -1872,15 +1920,21 @@ void Fdc::writeDmaAddressByte(uint32_t addr, uint8_t value) {
     dmaAddr_ = address & dmaAddressMask(bus_.ram.size());
 }
 
+// [B] HW Spec 1986 p. PDF 30, lecture de FF8606 : bit 0 _Error, 1 _Sector Count Zero, 2 _Data Request
+// Inactive. Le bit 2 se lit toujours 0 ici. [A] rapporté : Hatari fdc.c:5046-5050 @ 36a8acf0, sur STF : il
+// ne passe à 1 que quelques cycles, le temps que le DMA lise le registre de données.
+// ⚠ Falcon : [B] SDMA.TXT l. 557-581 : bits 15-5 nuls, bit 4 FIFO non vide, bit 3 sens ; non modélisé.
 uint16_t Fdc::dmaStatusWord() const {
     uint16_t s = 0;
     if (!dmaError_)            s |= 0x1;   // bit0 = pas d'erreur
     if (dmaSectorCount_ != 0) s |= 0x2;   // bit1 = compteur de secteurs ≠ 0
-    // Bits 3-15 = dernier accès $FF8604 (vérifié sur STF réel, cf. Hatari FDC_DmaStatus_ReadWord).
+    // Bits 3-15 = dernier accès $FF8604 ([A] rapporté : Hatari fdc.c:5052 @ 36a8acf0, STF).
     return uint16_t(s | (ff8604recent_ & 0xfff8));
 }
 
 void Fdc::registerWait() {
+    // [A] rapporté : Hatari fdc.c:179-198 @ 36a8acf0, sur STF : quatre cycles de plus à chaque accès, sauf la
+    // lecture du statut DMA et celle du compteur de secteurs.
     // Hatari M68000_WaitState(4) ajoute des cycles CPU, avant l'action du
     // registre. addBusWaitCycles reçoit des cycles BUS : 4 à 8 MHz, 2 à 16 MHz.
     // Cette conversion suit la source, sans prétendre à une mesure Mega STE.
@@ -2934,6 +2988,7 @@ int Fdc::nextSectorID(int* pFdcCycles) {
     // [B] WD177X-00 p. 1-6 : le 1772 n'a pas de comparaison de face (C/S : 1773 seul).
     // [B] WD177X-00, organigramme type II p. 1-10 (sha256 a2b26709) : une piste
     // sans ID attend cinq index. Vérifié après WRITE TRACK de $4E (testFdcTrackIdLocation).
+    // Confirmé par [B] 1772-02 p. 1-35 et 1-36.
     // [F] La face absente d'un .st ne dit pas si le disque d'origine avait des IDs :
     // la synthèse héritée d'Hatari reste une convention de média, pas une propriété du 1772.
     // Si cette face était vierge, le RNF synthétique arrive trop tôt. Trancher demande
@@ -3026,7 +3081,7 @@ int Fdc::updateMotorStop() {
      case RUN_MOTOR_STOP_COMPLETE:
         indexCounter_ = 0;
         indexTime_ = 0;                                        // arrête le comptage d'index
-        updateStr(STR_MOTOR, 0);                               // coupe le moteur (garde le bit spin-up, [D] fdc.c:2604 @ f0736b24)
+        updateStr(STR_MOTOR, 0);                               // coupe le moteur (garde le bit spin-up : [A] rapporté, fdc.c:2600 @ 36a8acf0, « verified on a real STF »)
         emitSound(FdcSound::MotorOff);
         command_ = CMD_NULL;                                   // dernier état : FDC inactif
         fdcCycles = 0;
@@ -3442,7 +3497,8 @@ int Fdc::updateWriteSectors() {
         fdcCycles = CMD_IMMEDIATE;
         break;
      case RUN_WS_TRANSFER_LOOP:
-        // [F] Échantillonner la protection réelle avant chaque octet DMA.
+        // [F] Échantillonner la protection réelle avant chaque octet DMA. ⚠ [B] 1772-02 p. 1-28 (broche 25)
+        // ne parle que d'un échantillonnage à la réception de la commande.
         // Une réouverture avant le CRC ne doit pas valider le tampon refusé.
         // À mesurer sur ST en capturant WPRT, DRQ, WG et INTRQ pendant l’écriture.
         if (driveSel_ >= 0 && diskWriteProtected(driveSel_)) {
@@ -3716,9 +3772,9 @@ void Fdc::executeCommand(uint8_t cmd) {
     // Nouvelle commande : on efface l'IRQ du FDC (sauf « force interrupt immediate »).
     // [B] WD177X-00 p. 1-5, p. 1-16 ; [D] fdc.c:4538-4548 @ f0736b24.
     // ⚠ [B] p. 1-16 : « The Hex D0 is the only command » qui rend effaçable l'interruption de $D8.
-    // [D] fdc.c:4550-4555 @ f0736b24 efface la condition à toute commande, « not just when the new command is D0 ».
-    // Essai du 2026-11-04 : la fiche à la lettre fait diverger Super Hang-On (99 % d'écart à la trame 500,
-    // 0,0 % sinon). Écart gardé. Tranché par : un relevé d'INTRQ après $D8 puis une autre commande.
+    // [A] rapporté : Hatari fdc.c:4557-4563 @ 36a8acf0, « as verified on a real STF and contrary to what is
+    // written in the WD1772 doc, any new command will reset the InterruptCond ». Le relevé l'emporte sur la
+    // fiche ; Super Hang-On aussi (la fiche à la lettre : 99 % d'écart à la trame 500, 0,0 % sinon, 2026-11-04).
     if ((irqSignal_ & IRQ_FORCED) && !(interruptCond_ & INT_COND_IMMEDIATE))
         irqSignal_ &= ~IRQ_FORCED;
     if (type != 4) fdcClearIrq();
@@ -3776,12 +3832,12 @@ void Fdc::executeCommand(uint8_t cmd) {
         commandType_ = 4;
         forceIntClock_ = nowCyc();
         // [B] WD177X-00 p. 1-16 : au repos, l'état reflète un type I. Moteur ON et spin-up à 0 : fiche
-        // muette (p. 1-7 exclut seulement Force Interrupt du flag h) ; [D] fdc.c:4381-4382 @ f0736b24,
-        // « verified on STF », relevé d'un tiers.
+        // muette (p. 1-7 exclut seulement Force Interrupt du flag h) ; [A] rapporté : Hatari fdc.c:4415
+        // @ 36a8acf0, « verified on STF ».
         // [B] p. 1-16 : au repos, « the rest of the status bits are updated or cleared ». TR00, Index et WPRT se
         // rafraîchissent à la lecture ; RNF et CRC tombent ici. [D] Hatari garde RNF : la fiche prime.
         if (!(str_ & STR_BUSY)) {                             // FDC inactif → statut type I, moteur ON
-            NEOST_F("fdc.force_int_prepare");                 // moteur ON au repos : le [D] ci-dessus
+            NEOST_F("fdc.force_int_prepare");                 // moteur ON au repos : le relevé ci-dessus
             statusTypeI_ = true;
             updateStr(STR_SPINUP | STR_RNF | STR_CRC, STR_MOTOR);
         }
@@ -3963,7 +4019,10 @@ uint8_t Fdc::read8(uint32_t addr) {
                     // [B] WD177X-00 p. 1-18 : S2 reflète TR00 et S1 le signal IP sur type I.
                     // [D] fdc.c:4851-4853 @ f0736b24 : WPRT aussi, « contrary to the doc » selon
                     // Hatari, qui nomme Procopy ; la p. 1-18 n'en parle pas pour le 1772, la p. 1-19
-                    // le dit pour le 1773. Sans lecteur, ces entrées sont au repos : [D] fdc.c:4856-4857.
+                    // le dit pour le 1773 ; 1772-02 p. 1-44 ne cite que les écritures. Sans lecteur, ces entrées
+                    // sont au repos : [D] fdc.c:4856-4857 @ f0736b24 ; [B] Track 00 et Write Protect, actifs bas, ont un
+                    // rappel de 1 kΩ au +5 V (HW Spec 1986 p. PDF 23 ; schéma 1040ST p. PDF 1, R16, R37 et R38,
+                    // Index compris).
                     // [B] p. 1-5, p. 1-16 : la lecture du même registre doit attendre 16 µs après
                     // une écriture, celle de BUSY 24 µs et des bits 1-7 32 µs après une commande
                     // (MFM). La fiche ne dit pas ce qu'on lit avant : ici, l'état est immédiat.
@@ -3997,8 +4056,8 @@ uint8_t Fdc::read8(uint32_t addr) {
                 case DMA_A1: noteFf8604(sr_); return sr_;               // FDC_SR
                 default:     noteFf8604(dr_); return dr_;               // FDC_DR
             }
-        // Statut DMA : les bits 8-15 rejouent le dernier accès $8604 (vérifié STF
-        // réel — Hatari FDC_DmaStatus_ReadWord renvoie le MOT complet, [D] fdc.c:5040 @ f0736b24).
+        // Statut DMA : les bits 3-15 rejouent le dernier accès $8604 ([A] rapporté : Hatari
+        // fdc.c:5052 @ 36a8acf0, « verified on real STF »).
         case 0x6: return uint8_t(dmaStatusWord() >> 8);   // status, octet haut
         case 0x7: return uint8_t(dmaStatusWord());        // status, octet bas
         // Adresse DMA ($FF8609/0B/0D) : RELISIBLE — le compteur incrémente pendant le
@@ -4025,8 +4084,10 @@ uint8_t Fdc::read8(uint32_t addr) {
         // bios/scsi.c setup_falcon_dma) fait de même avant un DMA SCSI. Il se lit 0 ici :
         // [F] la durée pendant laquelle le SDMA le tient à 1 n'est pas modélisée.
         // [D] Hatari FDC_DensityMode_ReadWord (fdc.c:5617-5630 @ a03cd7c3) relit le mot
-        // écrit. [F] Place et sens de DISKCHNG et MDET1/2 : non publiés ; le latch écrit est
-        // rendu. Tranché par : une lecture de $FF860E sur un Falcon, disquette HD et DD.
+        // écrit. [B] SDMA.TXT l. 599-627, $FF860F du bit 7 au bit 0 : DISKCHNG, MDET2, MODE2, fs1, état du
+        // DMA, MDET1, MODE1, fs0 ; les bits 7, 6 et 2 sont l'état des broches. ⚠ Ici ils rendent le latch
+        // écrit : écart non corrigé. [F] Niveau de ces broches selon la disquette : tranché par une
+        // lecture de $FF860E sur un Falcon, disquette HD et DD.
         case 0xE:
             if (bus_.machine == MachineType::Falcon) {
                 if (bus_.ioAccessWidth() == 1) registerWait();
@@ -4047,6 +4108,8 @@ uint8_t Fdc::read8(uint32_t addr) {
 
 void Fdc::write8(uint32_t addr, uint8_t v) {
     // Écriture octet de $FF8604-07 : bus error sur toutes les machines, Falcon compris.
+    // [B] Accès par mot seulement : HW Spec 1986 p. PDF 7 et, pour le Falcon, SDMA.TXT (« must be accessed as
+    // words ») ; aucun des deux ne dit que l'octet faute.
     // [D] Hatari fdc.c:4759-4762 et 5008-5011 @ a03cd7c3, sans exception Falcon.
     // [F] Les relevés fal_*_b ne couvrent que les lectures. Tranché par : buserr_b.s
     //     modifié pour écrire, exécuté sur un Falcon.
@@ -4063,9 +4126,9 @@ void Fdc::write8(uint32_t addr, uint8_t v) {
             // SCREG AVANT le stockage de ff8604recent_ : Hatari retourne sans le
             // mettre à jour ([D] fdc.c:4741-4748 @ f0736b24, store à :4748 seulement après) — le
             // compteur de secteurs reste NON relisible via les bits rémanents.
-            // Falcon : compteur sur 14 bits. [C] EmuTOS bios/scsi.c (MAXSECS_PER_FSCSI_IO =
-            // 16383, « Falcon DMA chip limitation ») ; [D] Hatari fdc.c:4617-4620 @ a03cd7c3,
-            // masque $3FFF. ST, STE, TT : 8 bits.
+            // Falcon : compteur sur 14 bits, en écriture seule. [B] SDMA.TXT l. 500-512 (« 14 bits ») ;
+            // concordants, [C] EmuTOS bios/scsi.c (MAXSECS_PER_FSCSI_IO = 16383) et [D] Hatari
+            // fdc.c:4617-4620 @ a03cd7c3. ST, STE, TT : 8 bits ([B] Guide ACSI 1991 p. 11).
             if (dmaMode_ & DMA_SCREG) {
                 const unsigned mask = bus_.machine == MachineType::Falcon ? 0x3fff : 0xff;
                 dmaSectorCount_ = uint16_t(((dataHi_ << 8) | v) & mask);
@@ -4086,12 +4149,12 @@ void Fdc::write8(uint32_t addr, uint8_t v) {
                     // after issuing a forced interrupt. Loading a new command sooner than this nullifies the
                     // forced interrupt. » Non modélisé, ni chez Hatari. [F] Ce que devient alors la commande en
                     // cours et la nouvelle : fiche muette. Compté ici, là seulement où la règle changerait le
-                    // résultat (128 cycles à 8 MHz, MFM : DDEN est à la masse sur ST).
+                    // résultat (128 cycles à 8 MHz, MFM : DDEN est à la masse sur ST, [B] schéma 1040ST p. PDF 1).
                     if (cmdType(v) != 4 && forceIntClock_ != INT64_MIN && nowCyc() - forceIntClock_ < 128)
                         NEOST_F("fdc.force_int_nullified");
                     // [B] WD177X-00 p. 1-5 : BUSY levé, seul un Force Interrupt est chargé.
-                    // ⚠ [B] p. 1-3, p. 1-5 : aucun remplacement prévu. [D] fdc.c:161-168, 4608-4632
-                    // @ f0736b24 : Hatari l'admet pendant prepare+spinup d'après un logiciel réel
+                    // ⚠ [B] p. 1-3, p. 1-5 et 1772-02 p. 1-29, 1-31 : aucun remplacement prévu.
+                    // [D] fdc.c:161-168, 4608-4632 @ f0736b24 : Hatari l'admet pendant prepare+spinup d'après un logiciel réel
                     // (Overdrive Demos), type II non testé selon lui. Écart non corrigé, voulu.
                     if (str_ & STR_BUSY) {           // FDC occupé : seuls force-int / remplacement
                         const uint8_t tn = cmdType(v);
@@ -4106,7 +4169,10 @@ void Fdc::write8(uint32_t addr, uint8_t v) {
                 // ⚠ [B] WD177X-00 p. 1-3 : TR et SR ne se chargent pas quand la puce est occupée. Ici
                 // ils se chargent toujours : écart non corrigé, voulu. [D] fdc.c:4654-4656, 4681-4683
                 // @ f0736b24 : « contrary to the doc », et le chargeur de Delirious Demo IV écrit SR
-                // après sa commande. Tranché par une relecture de TR/SR pendant BUSY sur un vrai ST.
+                // après sa commande. [B] La fiche préliminaire (p. PDF 133) dit seulement qu'ils ne
+                // devraient pas l'être (« should not be loaded ») : le chargement n'y est pas
+                // bloqué, mais 1772-02 p. 1-29 reprend « is not loaded ».
+                // Tranché par une relecture de TR/SR pendant BUSY sur un vrai ST.
                 case DMA_A0: tr_ = v; return;        // FDC_TR
                 case DMA_A1: sr_ = v; return;        // FDC_SR
                 default:     dr_ = v; return;        // FDC_DR
@@ -4168,7 +4234,7 @@ void Fdc::writeAcsi(uint32_t /*addr*/, uint8_t v) {
     }
     bool transfer = false;
     if (!a1 && acsi_.byteCount() != 1) {
-        acsi_.selectTarget(uint8_t((v >> 5) & 7));        // cible = bits 7-5
+        acsi_.selectTarget(uint8_t((v >> 5) & 7));        // cible = bits 7-5 ([B] notes ACSI 1985, p. PDF 13)
         if ((v & 0x1F) != 0x1F)                           // octet ordinaire (pas marqueur ICD)
             acsi_.feedByte(uint8_t(v & 0x1F));            // opcode (1er octet ne termine jamais)
         else
@@ -4260,7 +4326,13 @@ void Fdc::acsiDmaTransfer() {
     const int needed = std::min(acsi_.dataLen() - queued, capacity - prefix);
     // La RAM est lue par mots. Garder l’octet voisin pour la demande suivante.
     const bool spare = modeWrite && (needed & 1) && needed < capacity;
-    const int len = prefix + needed + int(spare);
+    // [B] Guide ACSI 1991 p. 14 et 18 : la RAM ne reçoit que des blocs complets de 16 octets ; une queue
+    // plus courte (REQUEST SENSE de 4 octets…) attend dans la FIFO le transfert suivant, ou s'y perd à la
+    // bascule de WRBIT. [C] De vrais appareils en tiennent compte : le firmware UltraSatan n'envoie que les
+    // octets demandés (atarijookie/us_fw1 @ 1ae221b8, scsi6.c), celui du CosmosEx complète à 16
+    // (atarijookie/ce-atari @ 9b8e19d1, padDataToMul16). [D] Hatari la copie tout de suite (hdc.c:1211 @ 36a8acf0) : le document prime.
+    const int tail = modeWrite ? 0 : (prefix + needed) & 15;
+    const int len = prefix + needed - tail + int(spare);
     // Plage RAM invalide → erreur DMA, transfert sauté ; l'adresse avance quand
     // même et l'IRQ part (port Acsi_DmaTransfer, [D] hdc.c:1125-1160 @ f0736b24 :
     // STMemory_CheckAreaType/SafeCopy en échec → bDmaError = true).
@@ -4274,9 +4346,14 @@ void Fdc::acsiDmaTransfer() {
         for (int i = 0; i < needed; ++i) tmp[queued + i] = bus_.dmaRead8(dmaAddr_ + uint32_t(i));
         acsi_.writeToDisk(tmp.data(), queued + needed);
     } else {                                                         // image → RAM
-        for (int i = 0; i < prefix; ++i) bus_.dmaWrite8(dmaAddr_ + uint32_t(i), fifo_[i]);
         const uint8_t* src = acsi_.readBuffer();
-        for (int i = prefix; i < len; ++i) bus_.dmaWrite8(dmaAddr_ + uint32_t(i), src[i - prefix]);
+        uint8_t rest[16] = {};
+        for (int i = 0; i < len + tail; ++i) {
+            const uint8_t b = i < prefix ? fifo_[i] : src[i - prefix];
+            if (i < len) bus_.dmaWrite8(dmaAddr_ + uint32_t(i), b);
+            else         rest[i - len] = b;
+        }
+        std::copy_n(rest, 16, fifo_);
     }
     // Comme l’adresse, la FIFO avance même si la plage RAM est refusée.
     if (modeWrite) {
@@ -4285,7 +4362,7 @@ void Fdc::acsiDmaTransfer() {
             fifo_[15] = bus_.dmaRead8(dmaAddr_ + uint32_t(needed));
             fifoSize_ = 1;
         }
-    } else fifoSize_ = 0;
+    } else fifoSize_ = rangeOk ? tail : 0;
     dmaAddr_ = (dmaAddr_ + uint32_t(len)) & dmaAddressMask(bus_.ram.size());
     // Décompte par bloc de 512 o, comme fifoPush : un transfert complet ramène le
     // compteur à zéro ($8606 bit1 = 0) ; une queue < 512 o (INQUIRY…) le laisse.

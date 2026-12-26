@@ -113,7 +113,7 @@ bornées (V1, S2, D3, M1…) sont cataloguées dans [`HATARI_DIVERGENCES.md`](HA
 | Blitter : comparaison globale Mega STE 16 MHz/IRQ | « Résidu blitter/IRQ Mega STE 16 MHz », « Mega STE à 16 MHz dans le filet » | démos CPU+blitter simultanés |
 | Son DMA STE : quantification HBL du refill, fin de trame | « IRQ de fin de trame du son DMA » | STE_Test, sync zik/raster |
 | Restes vidéo : `VIDEO_ENDLINE`, VBL au cycle exact, phase Timer C | « Restes vidéo au cycle » | démos fullscreen |
-| Bord final STOP_MIDDLE, couleur physique du blanking | « Bord de fin STOP_MIDDLE », « Couleur pendant BLANK » | sondes `blankline_*` |
+| Bord final STOP_MIDDLE | « Bord de fin STOP_MIDDLE » | sondes `blankline_*` |
 | WS1-4 (WS3 par défaut), overscan med-res, NO_SYNC/SYNC_HIGH au fer | « Wakestate WS3 par défaut », « Vidéo — mesures sur Atari », « Closure : ligne stabilisée en haute résolution » | démos « extrêmes » (Closure en WS2 : étalon `closure_ws2`, seul étalon hors WS3) |
 | Fréquences exactes centralisées | « Fréquences exactes centralisées » | dérive long terme |
 

@@ -1,53 +1,62 @@
 # Community 37
 
-> 55 nodes
+> 64 nodes
 
 ## Key Concepts
 
-- **** (60 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80** (39 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float_status** (37 connections) — `src/io/SoftFloatFpsp.hpp`
-- **packFloatx80()** (27 connections) — `src/io/SoftFloatFpsp.hpp`
-- **propagateFloatx80NaNOneArg()** (25 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Exp()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Frac()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Sign()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float_raise()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_etox()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_logn()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float64_to_floatx80()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_lognp1()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_sinh()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **resetPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **setPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float32_to_floatx80()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_add()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_etoxm1()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_mul()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_tan()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_acos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_asin()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_atan()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_cos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- *... and 30 more nodes in this community*
+- **Core** (57 connections) — `tools/libretro_frontend.py`
+- **.load()** (22 connections) — `tools/libretro_frontend.py`
+- **.run()** (22 connections) — `tools/libretro_frontend.py`
+- **sandbox()** (22 connections) — `tools/run_libretro.py`
+- **case_ikbd_real_keyboard()** (17 connections) — `tools/run_libretro.py`
+- **steem()** (15 connections) — `tools/run_steem.py`
+- **case_gemdos_second_instance()** (14 connections) — `tools/run_libretro.py`
+- **.close()** (13 connections) — `tools/libretro_frontend.py`
+- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
+- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
+- **.load_state()** (12 connections) — `tools/libretro_frontend.py`
+- **.save_state()** (12 connections) — `tools/libretro_frontend.py`
+- **case_autostart_state_new_instance()** (12 connections) — `tools/run_libretro.py`
+- **case_gemdos_manual_load_keeps()** (12 connections) — `tools/run_libretro.py`
+- **case_second_instance_media()** (12 connections) — `tools/run_libretro.py`
+- **run_one()** (10 connections) — `tools/libretro_corpus.py`
+- **append_prg()** (10 connections) — `tools/run_libretro.py`
+- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
+- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
+- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
+- **case_gemdos_state_other_player()** (9 connections) — `tools/run_libretro.py`
+- **case_state_other_tos()** (9 connections) — `tools/run_libretro.py`
+- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
+- **sysvars()** (7 connections) — `tools/run_libretro.py`
+- **free_program()** (7 connections) — `tools/run_libretro.py`
+- *... and 39 more nodes in this community*
 
 ## Relationships
 
-- [Community 15](Community_15.md) (15 shared connections)
-- [Community 790](Community_790.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
+- [Community 646](Community_646.md) (24 shared connections)
+- [Community 32](Community_32.md) (15 shared connections)
+- [Community 125](Community_125.md) (9 shared connections)
+- [Community 39](Community_39.md) (8 shared connections)
+- [Community 113](Community_113.md) (7 shared connections)
+- [Community 252](Community_252.md) (7 shared connections)
+- [Community 562](Community_562.md) (6 shared connections)
+- [Community 729](Community_729.md) (6 shared connections)
+- [Community 118](Community_118.md) (4 shared connections)
+- [Community 87](Community_87.md) (4 shared connections)
+- [Community 139](Community_139.md) (3 shared connections)
+- [Community 783](Community_783.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/SoftFloatFpsp.hpp`
+- `tools/libretro_corpus.py`
+- `tools/libretro_frontend.py`
+- `tools/run_libretro.py`
+- `tools/run_steem.py`
 
 ## Audit Trail
 
-- EXTRACTED: 469 (97%)
-- INFERRED: 15 (3%)
+- EXTRACTED: 175 (66%)
+- INFERRED: 89 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,46 +1,57 @@
 # Community 118
 
-> 20 nodes
+> 44 nodes
 
 ## Key Concepts
 
-- **ArchState** (15 connections) — `src/core/Cpu68k.hpp`
-- **ArchState** (12 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::beginStepOut()** (6 connections) — `src/core/Cpu68k.cpp`
-- **Cpu68k::beginStepOver()** (6 connections) — `src/core/Cpu68k.cpp`
-- **.runToAddress()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.clearBreakpointHit()** (4 connections) — `src/core/Cpu68k.hpp`
-- **.skipBreakpointOnce()** (4 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::archState()** (4 connections) — `src/core/Cpu68k.cpp`
-- **isStopped()** (4 connections) — `src/core/Cpu68k.cpp`
-- **a** (2 connections) — `src/core/Cpu68k.hpp`
-- **busClock** (2 connections) — `src/core/Cpu68k.hpp`
-- **d** (2 connections) — `src/core/Cpu68k.hpp`
-- **halted** (2 connections) — `src/core/Cpu68k.hpp`
-- **irc** (2 connections) — `src/core/Cpu68k.hpp`
-- **ird** (2 connections) — `src/core/Cpu68k.hpp`
-- **pc0** (2 connections) — `src/core/Cpu68k.hpp`
-- **sr** (2 connections) — `src/core/Cpu68k.hpp`
-- **ssp** (2 connections) — `src/core/Cpu68k.hpp`
-- **stopped** (2 connections) — `src/core/Cpu68k.hpp`
-- **usp** (2 connections) — `src/core/Cpu68k.hpp`
+- **write_hard_disk()** (20 connections) — `tools/run_libretro.py`
+- **hd_writer_prg()** (12 connections) — `tools/run_libretro.py`
+- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
+- **unicode_core()** (9 connections) — `tools/run_libretro.py`
+- **case_hard_disk_runahead()** (7 connections) — `tools/run_libretro.py`
+- **case_hard_disk_state()** (7 connections) — `tools/run_libretro.py`
+- **case_load_unload_cycles()** (7 connections) — `tools/run_libretro.py`
+- **case_hard_disk_restart_runahead()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disk_standalone()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disks_write_back()** (6 connections) — `tools/run_libretro.py`
+- **case_unicode_hard_disk()** (6 connections) — `tools/run_libretro.py`
+- **case_zip_hard_disk_state()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
+- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
+- **2026-11-25 — Libretro : disques durs, toucher, un invité rejoint l'hôte** (4 connections) — `CHANGELOG.md`
+- **case_unicode_archive()** (3 connections) — `tools/run_libretro.py`
+- **case_unicode_floppy()** (3 connections) — `tools/run_libretro.py`
+- **case_unicode_playlist()** (3 connections) — `tools/run_libretro.py`
+- **_live_heap_kb()** (3 connections) — `tools/run_libretro.py`
+- **alloc()** (2 connections) — `tools/run_libretro.py`
+- **fat()** (2 connections) — `tools/run_libretro.py`
+- **_fd_count()** (2 connections) — `tools/run_libretro.py`
+- **play()** (1 connections) — `tools/run_libretro.py`
+- **disk_copy()** (1 connections) — `tools/run_libretro.py`
+- **cycle()** (1 connections) — `tools/run_libretro.py`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (14 shared connections)
-- [Community 383](Community_383.md) (2 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 2](Community_2.md) (1 shared connections)
+- [Community 646](Community_646.md) (29 shared connections)
+- [Community 32](Community_32.md) (10 shared connections)
+- [Community 139](Community_139.md) (6 shared connections)
+- [Community 37](Community_37.md) (4 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
+- `CHANGELOG.md`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (92%)
-- INFERRED: 4 (8%)
+- EXTRACTED: 103 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

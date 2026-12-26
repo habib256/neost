@@ -90,7 +90,7 @@ uint8_t Hd6301::ioRead(uint8_t a) {
         trcsr_ &= uint8_t(~seen); trcsrRead_ &= uint8_t(~seen);
         return rdr_;
     }
-    case 0x14: return 0x7F;                                  // [F] contrôle de la RAM, non lu par la ROM
+    case 0x14: return 0x7F;                                  // [B] Handbook § 2.11 p. 162 : RAME (bit 6) à 1 après RES. [F] Autres bits ; non lu par la ROM
     default: return 0xFF;                                    // DDR et registres en écriture seule
     }
 }

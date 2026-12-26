@@ -827,8 +827,9 @@ static bool maskShortCaptureGaps(const Stream& s, int64_t first, std::vector<uin
 }
 
 // Champ données associé à l'ID dont le dernier octet de CRC finit à la cellule
-// `idEnd` : fenêtre de synchro 28..43 octets ([D] MAME wd_fdc.cpp:1943-1953 @ ce391499d37d,
-// SEARCH_ADDRESS_MARK_DATA ; fiche WD1772 : DAM dans les 43 octets MFM qui suivent le CRC de l'ID).
+// `idEnd` : fenêtre de synchro 28..43 octets. [B] Borne haute : DAM dans les 43 octets MFM qui suivent
+// le CRC de l'ID (WD177X-00 p. 1-9 ; WD1772-02, WD 1986, p. 1-35). [D] Borne basse, 28 :
+// MAME wd_fdc.cpp:1943-1953 @ ce391499d37d, SEARCH_ADDRESS_MARK_DATA.
 void readDataField(const Stream& s, int64_t idEnd, FoundSector& fs, StxStats* st) {
     uint16_t sr = 0;
     int64_t sync = -1;

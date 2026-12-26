@@ -229,6 +229,10 @@ void VideoGlue::liveGlueCatchUp(int targetLine) {
 // Video_Update_Glue_State mémorise FreqHz aux quatre comparaisons VBlank ;
 // Video_EndHBL applique le résultat à la ligne SUIVANTE (cycle de test fixe502,
 // indépendant du wakestate). Le même réducteur sert au compteur live et au rendu.
+// [B] STE : ST-4081 rév. A feuille 30, comparateurs 15 et 24 (PU004, PU001), 257 et 307 (PU011, PU008), remise par
+//     VSYNC (PU057) ; feuille 29, /BLANK ne sort que de HBLANK et VBLANK (PT062). STF : mêmes lignes,
+//     [D] Hatari video.c @ 36a8acf0.
+// ⚠ La page OSSC de DHS décrit 308 et 309 comme du fond, mais l'écrit en supposition : docs/HARDWARE_SOURCES.md.
 bool VideoGlue::vblankAtLine(int scanline) const {
     if (frame.mode == kHigh) return false;   // CopyScreenLineMono ignore VBlank
     struct Check { int line, cycle, freq; bool signal, vsync; };
@@ -1590,7 +1594,7 @@ bool Shifter::glueSelfTest() {
         chk("word lo=3 offset", hwScrollCount, 3);
         chk("word lo=3 prefetch", hwScrollPrefetch, true);
         // RESET (RESB) : NOSCROLL à 1, largeur de ligne et base vidéo à 0 ; le décalage du
-        // Shifter reste ([F], cf. resetGlue). Puis $FF820A garde la synchro externe (bit 0).
+        // Shifter reste ([B], cf. resetGlue). Puis $FF820A garde la synchro externe (bit 0).
         write8(0xFF820F, 0x55); write8(0xFF8203, 0x12); write8(0xFF8265, 0); write8(0xFF8264, 0);
         write8(0xFF8265, 5); write8(0xFF8264, 0);
         chk("pre-RESET 336", steBorderFlag_, true);
@@ -1885,6 +1889,12 @@ bool Shifter::glueSelfTest() {
         const int row = activeY_ + 280 - geometry().dispStartLine;
         chk("bottom pixels survive erase", frame_[row * curW_ + activeX_ + 32],
             stColorToArgb(openBottom ? 0x0700 : 0x0070));
+        // VBLANK : noir de la ligne 308 à la fin du tampon, par les deux chemins de rendu
+        // (écran ordinaire et rendu fenêtré). La ligne 307 garde sa bordure.
+        const int off = activeY_ + 308 - geometry().dispStartLine;
+        chk("vblank black", frame_[off * curW_ + 5], 0xFF000000u);
+        chk("vblank black to the end", frame_[curH_ * curW_ - 1], 0xFF000000u);
+        chk("last border line", frame_[(off - 1) * curW_ + 5], stColorToArgb(0x0070));
     }
     // Sans écriture palette ni bordure élargie, les lignes NO_DE et STOP_MIDDLE
     // doivent quand même être masquées par le rendu final. BLANK consomme la
@@ -1907,7 +1917,9 @@ bool Shifter::glueSelfTest() {
         for (int y = 0; y < curAH_; ++y) renderLine(y);
         finishFrame();
         const int row = activeY_ + 100 - geometry().dispStartLine;
-        chk("masked line pixels", frame_[row * curW_ + activeX_ + 250], stColorToArgb(0x0070));
+        // BLANK coupe la vidéo : noir. Sans DE, la bordure sort la couleur 0.
+        chk("masked line pixels", frame_[row * curW_ + activeX_ + 250],
+            trick == 0 ? 0xFF000000u : stColorToArgb(0x0070));
         if (trick != 0) chk("masked no expanded border", glue_.bordersTrick, false);
     }
     // NO_SYNC/SYNC_HIGH : une ligne sans DE inhibe l'avance vidéo et Timer B,

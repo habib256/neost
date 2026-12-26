@@ -120,8 +120,9 @@ sf::Status Fpu::sfStatus() const {
         case 0:  s.roundingPrecision = sf::prec_extended; break; // étendu
         case 1:  s.roundingPrecision = sf::prec_single;   break; // simple
         // Le motif RÉSERVÉ (11) tombe sur DOUBLE, pas sur étendu : c'est là qu'Hatari
-        // place son `default:` ([D] fpp_softfloat.c:56-66 @ f0736b24), et le silicium 6888x se comporte
-        // ainsi. NeoST rendait 80 bits là où la référence en rend 64.
+        // place son `default:` ([D] fpp_softfloat.c:56-66 @ f0736b24). [B] MC68881/MC68882 User's
+        // Manual (1987), fig. 2-3, p. 2-3 (p. PDF 40) : 11 = « undefined, reserved ». [F] Son effet
+        // sur la puce ; tranché par : un FDIV sous FPCR = $C0 sur un vrai 68881.
         default: s.roundingPrecision = sf::prec_double;   break; // double (10) / réservé (11)
     }
     return s;
@@ -515,16 +516,16 @@ void Fpu::command(uint16_t cmd) {
             startMoveOut(cmd);
             break;
         case 4: {                                // opclass 100 : <ea> → FPCR/FPSR/FPIAR
-            // Masque VIDE = FPIAR (quirk 68881, cf. Hatari [D] fpp.c:3317 @ f0736b24 « No control
-            // register bits set: FPIAR ») — l'ancien no-op laissait l'instruction
-            // sans transfert.
+            // Masque VIDE = FPIAR. [B] MC68881/MC68882 User's Manual (1987), tableau 4-17, note 2,
+            // p. 4-127 (p. PDF 184) : codage réservé, mais « it selects the FPIAR as the only
+            // register to be moved ». Même choix dans Hatari ([D] fpp.c:3317 @ f0736b24).
             if (!(cmd & 0x1C00)) cmd_ = cmd = uint16_t(cmd | 0x0400);
             const int n = !!(cmd & 0x1000) + !!(cmd & 0x0800) + !!(cmd & 0x0400);
             if (n) armIn(4 * n, After::CtrlIn);
             break;
         }
         case 5: {                                // opclass 101 : FPCR/FPSR/FPIAR → <ea>
-            if (!(cmd & 0x1C00)) cmd = uint16_t(cmd | 0x0400);   // masque vide = FPIAR ([D] fpp.c:3366 @ f0736b24)
+            if (!(cmd & 0x1C00)) cmd = uint16_t(cmd | 0x0400);   // masque vide = FPIAR ([B] même note)
             int p = 0;
             if (cmd & 0x1000) { put32(buf_ + p, fpcr_);  p += 4; }
             if (cmd & 0x0800) { put32(buf_ + p, fpsr_);  p += 4; }
@@ -673,7 +674,7 @@ void Fpu::genOp(uint16_t cmd, Ext src) {
     // à FMOVECR, roundAndPack réduit AUSSI la plage d'exposant en simple/double.
     if (op == 0x00 || op == 0x18 || op == 0x1A) {
         sf::Status st = sfStatus();
-        sf::f80 f = toF(src);
+        sf::f80 f = sf::normalizeUnnormal(toF(src));
         if (sf::isNaN(f)) {
             // NaN : payload et signe préservés, même sur FABS/FNEG ; SNaN quiété.
             f = sf::propagateNaN1(st, f);
@@ -701,24 +702,14 @@ void Fpu::genOp(uint16_t cmd, Ext src) {
     // la réduction d'argument du FPSP (REDUCEX) ne converge jamais dessus et gelait
     // l'émulateur — atteignable par FMOVECR #9/#10 puis FSIN, ou par un FMOVE.X de
     // 12 octets arbitraires. Le 6888x normalise l'opérande avant d'opérer.
+    // [B] MC68881/MC68882 User's Manual (1987), § 3.5.1, p. 3-8 (p. PDF 53) : « the number is
+    //     normalized before it is used in an arithmetic operation », FMOVE vers FPn compris.
     // [D] Hatari fpp.c:1460-1470 (fpp_normalize sur la source) et
     //     softfloat.c:2129-2151 (floatx80_normalize) @ f0736b24.
-    // Les opérations arithmétiques gardent leur propre garde (sf::invalidEncoding).
-    auto fpspOperand = [op](sf::f80 a) {
-        const bool transcendental =
-            op == 0x02 || op == 0x06 || (op >= 0x08 && op <= 0x0A) || (op >= 0x0C && op <= 0x12)
-            || (op >= 0x14 && op <= 0x16) || op == 0x19 || op == 0x1C || op == 0x1D
-            || (op >= 0x30 && op <= 0x37);
-        if (!transcendental || !sf::invalidEncoding(a)) return a;
-        const int sign = sf::signOf(a);
-        int32_t e = sf::expOf(a);
-        uint64_t sig = sf::fracOf(a);
-        if (sig == 0) return sf::pack(sign, 0, 0);
-        int sc = sf::clz64(sig);
-        if (sc > e) sc = e;
-        return sf::pack(sign, e - sc, sig << sc);
-    };
-    const sf::f80 s = fpspOperand(toF(src)), d = toF(fp_[dn]);
+    // [F] Le manuel ne parle que d'opérandes externes : la même règle est étendue au registre
+    //     FPn, que FMOVEM ou FMOVECR peuvent laisser « unnormal ». Trancherait : FMOVEM d'un tel motif
+    //     puis FADD sur un vrai 68881.
+    const sf::f80 s = sf::normalizeUnnormal(toF(src)), d = sf::normalizeUnnormal(toF(fp_[dn]));
     bool handled = true, store = true;
     sf::f80 rf{};
     switch (op) {
@@ -736,7 +727,8 @@ void Fpu::genOp(uint16_t cmd, Ext src) {
         }
         case 0x1F: rf = sf::getMan(s, st);              break;                 // FGETMAN
         case 0x1E: {                                                           // FGETEXP
-            // Ordre d'Hatari ([D] softfloat.c:3201 @ f0736b24) : le NaN passe par propagateNaN1, qui
+            // [B] MC68881/MC68882 User's Manual (1987), p. 4-44 (p. PDF 101) : ±∞ → NaN et OPERR,
+            // ±0 → ±0. Ordre d'Hatari ([D] softfloat.c:3201 @ f0736b24) : le NaN passe par propagateNaN1, qui
             // QUIÈTE un SNaN et lève flag_signaling → FPSR.SNAN + AEXC.IOP (vecteur 54
             // si armé). L'ancien code rendait l'opérande BRUT : le SNaN restait
             // signalant et aucun drapeau n'était posé — cf. le même correctif déjà
@@ -751,7 +743,8 @@ void Fpu::genOp(uint16_t cmd, Ext src) {
         }
         case 0x26: {                                                          // FSCALE : d × 2^trunc(s)
             // NaN → propagation ; exposant ±∞ → OPERR + NaN par défaut ; d = ±∞/±0
-            // inchangé (port floatx80_scale, [D] softfloat.c:3258 @ f0736b24).
+            // inchangé ([B] MC68881/MC68882 User's Manual (1987), p. 4-90, p. PDF 147 ; port de
+            // floatx80_scale, [D] softfloat.c:3258 @ f0736b24).
             if (sf::isNaN(s) || sf::isNaN(d)) { rf = sf::propagateNaN(st, d, s); break; }
             if (sf::expOf(s) == 0x7FFF) { rf = sf::defaultNaN(); st.exceptionFlags |= sf::flag_invalid; break; }
             if (sf::expOf(d) == 0x7FFF ||
@@ -784,6 +777,8 @@ void Fpu::genOp(uint16_t cmd, Ext src) {
         case 0x24: rf = sf::sgldiv(d, s, st); break;   // FSGLDIV (cf. SoftFloatX80.hpp)
         case 0x27: rf = sf::sglmul(d, s, st); break;   // FSGLMUL (cf. SoftFloatX80.hpp)
         case 0x38: case 0x39: {                                               // FCMP (0x39 alias)
+            // [B] MC68881/MC68882 User's Manual (1987), p. 4-30 (p. PDF 87) : −0 contre ±0 et −∞
+            // contre −∞ posent N et Z.
             // Port de floatx80_cmp ([D] softfloat.c:3345 @ f0736b24) : les CC dérivent du RÉSULTAT
             // symbolique pack(sign,…) — en particulier Z **et** N pour −0 vs ±0 et
             // −∞ vs −∞ (l'ancien compare() ne posait que Z), et une entrée SNaN

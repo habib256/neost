@@ -4,41 +4,44 @@
 
 ## Key Concepts
 
-- **LineTiming** (29 connections) — `src/core/Videl.hpp`
-- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
-- **clk25** (1 connections) — `src/core/Videl.hpp`
-- **cycles** (1 connections) — `src/core/Videl.hpp`
-- **deEnd** (1 connections) — `src/core/Videl.hpp`
-- **deStart** (1 connections) — `src/core/Videl.hpp`
-- **div** (1 connections) — `src/core/Videl.hpp`
-- **flags** (1 connections) — `src/core/Videl.hpp`
-- **hEnd** (1 connections) — `src/core/Videl.hpp`
-- **hStart** (1 connections) — `src/core/Videl.hpp`
-- **pixDen** (1 connections) — `src/core/Videl.hpp`
-- **pixels** (1 connections) — `src/core/Videl.hpp`
-- **pixNum** (1 connections) — `src/core/Videl.hpp`
-- **start** (1 connections) — `src/core/Videl.hpp`
-- **units** (1 connections) — `src/core/Videl.hpp`
-- **visEnd** (1 connections) — `src/core/Videl.hpp`
-- **visStart** (1 connections) — `src/core/Videl.hpp`
+- **debugger_logic.cpp** (13 connections) — `tests/debugger_logic.cpp`
+- **DebuggerKeys.hpp** (11 connections) — `src/gui/DebuggerKeys.hpp`
+- **testDebuggerLogic()** (6 connections) — `tests/debugger_logic.cpp`
+- **Mods** (5 connections) — `src/gui/DebuggerKeys.hpp`
+- **actionFor()** (5 connections) — `src/gui/DebuggerKeys.hpp`
+- **Binding** (4 connections) — `src/gui/DebuggerKeys.hpp`
+- **check()** (4 connections) — `tests/debugger_logic.cpp`
+- **testKeys()** (4 connections) — `tests/debugger_logic.cpp`
+- **bindings()** (3 connections) — `src/gui/DebuggerKeys.hpp`
+- **testMachineBeam()** (3 connections) — `tests/debugger_logic.cpp`
+- **testZones()** (3 connections) — `tests/debugger_logic.cpp`
+- **size_t** (1 connections)
+- **keys** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **what** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **alt** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **ctrl** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **shift** (1 connections) — `src/gui/DebuggerKeys.hpp`
 
 ## Relationships
 
-- [Community 245](Community_245.md) (6 shared connections)
-- [Community 314](Community_314.md) (2 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 413](Community_413.md) (1 shared connections)
-- [Community 222](Community_222.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
+- [Community 333](Community_333.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 481](Community_481.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 454](Community_454.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.hpp`
+- `src/gui/DebuggerKeys.hpp`
+- `tests/debugger_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 39 (93%)
+- INFERRED: 3 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

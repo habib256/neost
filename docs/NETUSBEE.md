@@ -78,6 +78,7 @@ ne sont pas rembobinés par un save-state.
 
 ## Preuves et reproduction
 
+- `[B]` ISP1160/01, Rev. 07, 29/09/2009 (`extern/datasheets/ISP1160_Rev07_2009.pdf`, sha256 `a799abc8…`) : mêmes paragraphes que la Rev. 05 ci-dessous. F6h remet tous les registres sauf la mémoire tampon (p. 61) ; HCR épargne le hub racine (p. 39), qui ne s'écrit qu'en USBOperational (p. 47).
 - `[B]` Philips **ISP1160**, Rev.05, 24/12/2004, §9.3–9.4 (PTD/FIFO), §10.3
   (hub), §10.4.3 et §10.6.7 (compteur/EOT). Copie dans l'[archive du concepteur](https://hardware.atari.org/files/netusbee.zip),
   `netusbee/datasheets/ISP1160-05.pdf`, SHA-256
@@ -95,7 +96,7 @@ ne sont pas rembobinés par un save-state.
   L'ancienne documentation qui le décrivait comme une écriture du CR était erronée.
 
 `./build/neost-headless --netusbee-selftest` couvre le protocole cartouche, les
-périphériques, les erreurs, les images, le save-state et l'horloge USB (39 contrôles).
+périphériques, les erreurs, les images, le save-state et l'horloge USB (42 contrôles).
 Ce test est dans le palier fast ; il ne prétend pas constituer une mesure matérielle.
 
 Le banc logiciel utilise l'[archive officielle USB4TOS 098f002a](https://atari.joska.no/snapshots/freemint/usb4tos/usb4tos-1-19-098f002a.zip),

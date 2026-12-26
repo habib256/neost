@@ -626,7 +626,10 @@ add_executable(neost-selftest tests/selftest_logic.cpp
     tests/fdc_acsi_logic.cpp tests/fdc_register_logic.cpp tests/machine_scc_logic.cpp
     tests/cpu_stop_irq_logic.cpp
     tests/ym_movem_wait_logic.cpp
+    tests/acia_vpa_wait_logic.cpp
     tests/scc_state_pulse_logic.cpp
+    tests/scc_board_lines_logic.cpp
+    tests/ncr5380_registers_logic.cpp
     tests/tt_scc_clock_logic.cpp
     tests/scc_tx_ip_edge_logic.cpp
     tests/tt_audio_level_logic.cpp
@@ -640,6 +643,8 @@ add_executable(neost-selftest tests/selftest_logic.cpp
     tests/tt_scsi_target_logic.cpp
     tests/tt_mmu030_logic.cpp
     tests/blitter_reset_instruction_logic.cpp
+    tests/board_wiring_logic.cpp
+    tests/fpu_unnormal_logic.cpp
     tests/ikbd_clock_rate_logic.cpp
     tests/mfp_mode_change_logic.cpp
     tests/dmasound_state_bounds_logic.cpp

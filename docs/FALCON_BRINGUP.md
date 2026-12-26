@@ -115,8 +115,8 @@ Interruptions et entrées du MFP :
 - Le SCC est branché avec les horloges du Mega STE ([B] § 2.3.4 : PCLK à 8 MHz, RTxC à
   3,672 MHz, TRxCB à 2,4576 MHz), sauf PCLK : [B] rév. L f. 10 (p. 164), PCLK = CLK8 du
   SDMA, 32 MHz de U37 divisés par 4, soit 8,000 MHz exacts et non l’horloge du bus
-  (2026-12-05, état v82). [F] TRxCA garde le repli BCLK de Hatari, alors que le schéma la
-  tire haut et la mène au récepteur du LAN.
+  (2026-12-05, état v82). TRxCA est tirée haut et menée au récepteur du LAN ([B] rév. L f. 10, U16,
+  broche 2 de J3) : sans LAN, pas d'horloge (2026-12-26 ; Hatari la replie sur BCLK).
 
 Registres du COMBEL :
 
@@ -519,14 +519,14 @@ Image :
   Hatari en mode ST et en true color, mais 2 pixels de moins en plans Falcon ; [C] avec
   lui, et la fin du DE à HDE + d3 (§ 6 du Cook Book), le DE couvre exactement LWD dans
   toutes les tables de TOS 4.04 à bordure, sauf `$0010` (VGA deux couleurs, 3 pixels,
-  [F]). La rafale de 4 µs correspond au bit 8 de VCO à 0 ([D] Falcon_MiSTer ; [C] TOS ne
+  [F]). La rafale de 4 µs correspond au bit 8 de VCO à 0 ([B] Sparrow Specification rév. A10, préliminaire, « 4us Burst Time » ; [C] TOS ne
   laisse ce bit à 0 qu’en ST compatible RGB et TV, où seul ce retard remplit LWD).
   La droite est le reste de la fenêtre. Une unité vaut diviseur / (horloges par pixel)
   pixels. Bureau ST basse en VGA : 8 + 320 + 8 ; RGB 320 × 200 : 38 + 320 + 62 ; ST
-  basse sur RGB : 44 + 320 + 56 ; VGA 640 × 480 sans bordure. Aucune bordure en mono ([D]).
+  basse sur RGB : 44 + 320 + 56 ; VGA 640 × 480 sans bordure. Aucune bordure en mono ([B] Cook Book, exemple 2 : HBB = HBE = VBB = VBE = 0).
 - Moniteur mono : la broche 4 sort le mono en ST haute et le bit 5 (overlay) de chaque
   pixel en true color ([B] Toolkit Hardware.12) ; NeoST montre ce bit en blanc. Les
-  autres profondeurs sortent noires ([F], la fiche ne dit rien).
+  autres profondeurs sortent noires ([F] ; le Service Guide § 2.2.1.6 dit la broche monochrome hors XGA, sans décrire le signal).
 - Synchro externe : `$FF820A` bit 0 (horloge externe) et SPSHIFT bits 5-6 (VSYNC et
   HSYNC externes) se relisent ([C] EmuTOS `vsetsync`, [B] Toolkit Video.5). Sans genlock,
   la broche 15 tirée au +5 V ne donne aucune horloge ([B] Hardware.14) : image noire, prise
@@ -536,6 +536,8 @@ Image :
 - Compteur `$FF8205/07/09` : début de la ligne affichée plus la part lue du DE
   ([F] paquets de 4 octets), inscriptible ; rechargé depuis la base au début de trame
   (repli du compteur vertical, [B] spécification 1992 § 4.2).
+- ⚠ [B] Schémas rév. A f. 3 et rév. L f. 4 : la VBL vient de VSYNC (VSS), non de VBB. NeoST garde VBB, 3 lignes
+  plus tôt en RGB et 11 en VGA (TODO « Balayage VIDEL »).
 - VBL (2026-12-09, `Videl::vblAtLine`) : au début de la première ligne où le compteur
   vertical atteint VBB, donc dans la trame qui précède, avant ce rechargement ([D]
   Falcon_MiSTer `03d7ec28`) ; au début de la trame si le champ n'atteint pas VBB (VBB > VFT,
@@ -1083,7 +1085,7 @@ lecteur nu, de l’ATAPI et de la cible SCSI.
 Une feuille `.cue` (CDRWIN) décrit un disque mixte : `FILE` BINARY, MOTOROLA ou WAVE (PCM
 16 bits stéréo à 44 100 Hz), pistes `AUDIO`, `MODE1/2048`, `MODE1/2352`, `MODE2/2336` et
 `MODE2/2352`, `INDEX` 00 à 99, `PREGAP`, `POSTGAP`, `FLAGS`, `CATALOG`, `ISRC` et sessions
-(`REM SESSION nn`, `io/CdImage`). Le lecteur joue les pistes audio :
+(`REM SESSION nn` : [E], absent du guide CDRWIN 3.8 ; `io/CdImage`). Le lecteur joue les pistes audio :
 
 - [B] SCSI-2 rév. 10L § 14.2 et MMC rév. 10A : PLAY AUDIO(10), PLAY AUDIO(12), PLAY AUDIO
   MSF (départ `FF:FF:FF` = position courante), PAUSE/RESUME, STOP PLAY/SCAN ; PLAY AUDIO

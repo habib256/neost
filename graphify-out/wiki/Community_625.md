@@ -1,54 +1,37 @@
 # Community 625
 
-> 18 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **drawBeamInspector()** (20 connections) — `src/gui/BeamInspector.cpp`
-- **PixelFeed** (6 connections) — `src/core/Shifter.hpp`
-- **startRun()** (6 connections) — `src/gui/BeamInspector.cpp`
-- **.snapBordersOpen()** (5 connections) — `src/core/Shifter.hpp`
-- **.resumeFromBreak()** (4 connections) — `src/io/Dsp56001.hpp`
-- **.frameInProgress()** (4 connections) — `src/core/Machine.hpp`
-- **crosshair()** (4 connections) — `src/gui/BeamInspector.cpp`
-- **array** (4 connections)
-- **.frameStartPaletteView()** (3 connections) — `src/core/Shifter.hpp`
-- **App** (3 connections)
-- **resName()** (2 connections) — `src/gui/BeamInspector.cpp`
-- **bytes** (1 connections) — `src/core/Shifter.hpp`
-- **count** (1 connections) — `src/core/Shifter.hpp`
-- **off** (1 connections) — `src/core/Shifter.hpp`
-- **on** (1 connections) — `src/core/Shifter.hpp`
-- **ImDrawList** (1 connections)
-- **ImVec2** (1 connections)
-- **Target** (1 connections)
+- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
+- **.addMfpWaitCycles()** (4 connections) — `src/core/Cpu68k.hpp`
+- **.claimsFpu()** (2 connections) — `src/core/Bus.hpp`
+- **3.2 MFP 68901** (2 connections) — `TODO.md`
+- **3.3 Blitter** (2 connections) — `TODO.md`
+- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (2 connections) — `TODO.md`
+- **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
+- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (1 connections) — `TODO.md`
+- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (5 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 131](Community_131.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 160](Community_160.md) (2 shared connections)
-- [Community 447](Community_447.md) (2 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 645](Community_645.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 764](Community_764.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
-- `src/gui/BeamInspector.cpp`
-- `src/io/Dsp56001.hpp`
+- `TODO.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (59%)
-- INFERRED: 20 (41%)
+- EXTRACTED: 10 (67%)
+- INFERRED: 5 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -24,6 +24,15 @@ CORPUS = ROOT / "tests" / "previous_states"
 CURRENT = ROOT / "build" / ("neost-headless.exe" if sys.platform == "win32" else "neost-headless")
 VERSIONS = ("0.7.5", "0.7.6", "0.7.7", "0.7.8")
 CASES = {"st": 192, "ste": 256, "tt": 512, "falcon": 512}
+# Écarts voulus depuis le 2026-12-26 : (grandeur, machine, comparée à un démarrage neuf ?).
+CHANGED = {
+    ("screen", "st", False), ("screen", "ste", False),          # lignes de VBLANK noires
+    ("CPU", "falcon", False),                                   # registre 4 du 5380 : bit de parité
+    # Un cycle d'attente par accès au YM (ST-4081 f. 8) : EmuTOS y accède depuis la ROM, sa phase change avant la reprise.
+    *((grandeur, m, neuf) for grandeur in ("CPU", "full state") for m in ("st", "ste") for neuf in (False, True)),
+    *(("full state", m, False) for m in CASES),                 # format 101
+    ("full state", "tt", True), ("full state", "falcon", True), # premier Zero Count du SCC, 2 coups plus tard
+}
 
 
 def trajectory(base, work, state=None, binary=CURRENT):
@@ -48,6 +57,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--generate", nargs=2, metavar=("VERSION", "BINARY"))
     parser.add_argument("--reference-reader", type=Path, help="Record migration hashes with the 0.7.7 reader")
+    parser.add_argument("--record-current", action="store_true",
+                        help="Record the current reader's trajectories, once every difference is explained")
     args = parser.parse_args()
     records = CORPUS / "migration-0.7.7.json"
     if args.reference_reader:
@@ -55,6 +66,10 @@ def main():
         if args.generate or ident.split()[:2] != ["neost-headless", "0.7.7"]:
             parser.error("Expected the 0.7.7 reference reader alone")
     expected = {} if args.generate or args.reference_reader else json.loads(records.read_text())
+    # Le témoin 0.7.7 reste comparé là où aucune correction voulue n'a changé la trajectoire. Le reste se
+    # compare à l'enregistrement du lecteur courant (format 101 et corrections du 2026-12-26, README).
+    current = CORPUS / "migration-v101.json"
+    recorded = {} if args.record_current or not current.exists() else json.loads(current.read_text())
     versions = VERSIONS
     if args.generate:
         version, binary = args.generate
@@ -88,10 +103,17 @@ def main():
                     got = trajectory(base, tmp, state)
                     # Le 68030 a changé de cadence en 0.7.6. Une ancienne partie
                     # ne suit donc pas toujours un démarrage neuf du cœur actuel.
-                    want = reference if version in ("0.7.7", "0.7.8") else expected[path.name]
+                    fresh = version in ("0.7.7", "0.7.8")
+                    want = reference if fresh else expected[path.name]
                     for name, actual, target in zip(("CPU", "screen", "full state"), got, want, strict=True):
+                        if (name, machine, fresh) in CHANGED:
+                            continue
                         if actual != target:
                             raise ValueError(f"{name} mismatch")
+                    if args.record_current:
+                        recorded[path.name] = got
+                    elif [list(got[0]), got[1], list(got[2])] != recorded[path.name]:
+                        raise ValueError("recorded trajectory mismatch")
                     print(f"PASS {path.name}")
                 except (ValueError, OSError, subprocess.CalledProcessError) as exc:
                     print(f"FAIL {path.name}: {exc} {getattr(exc, 'stderr', '')[-500:]}")
@@ -99,6 +121,8 @@ def main():
     if args.reference_reader and not failed:
         records.write_text(json.dumps(expected, indent=2, sort_keys=True) + "\n")
     elif not args.generate:
+        if args.record_current and not failed:
+            current.write_text(json.dumps(recorded, indent=2, sort_keys=True) + "\n")
         report_cases(len(versions) * len(CASES), 0)
     return int(bool(failed))
 

@@ -122,6 +122,10 @@ private:
     void transferByte(uint8_t value);
     void checkPhaseInterrupt();
     void changePhase(Phase phase);
+    bool busBusy() const;             // BSY sur le bus, tenu par la cible ou par l'initiateur
+    void checkBusyMonitor();
+    void startArbitration();
+    bool dataParity();                // ligne DBP, vraie = 1
     bool phaseMatch() const;
     uint8_t data();
 

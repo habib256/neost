@@ -400,6 +400,9 @@ public:
         // 68000 échantillonne IPL sur SA propre horloge, pas sur celle du bus — même
         // valeur à 16 MHz.
         // [D] fx68k.sv:222-223 @ 0602ee46 — rIpl puis iIpl sur enPhi2, deux étages.
+        // [B] M68000 User's Manual, Rev. 8 (1993), p. PDF 91 (5-38), fig. 5-37, synchroniseurs
+        //     d'entrée de la famille : « The three latches require one cycle of CLK ». Le manuel
+        //     ne date pas l'échantillon dans l'instruction : g_iplFetch* reste au grade ci-dessus.
         if (g_iplFetch) setIplDelay(g_iplFetch4, g_iplFetch2);
     }
 
@@ -692,8 +695,9 @@ public:
     // Cas concret : Stardust (jeu STE) lancé sur ST lit $FFFF8900 (son DMA STE,
     // absent du ST) → bus error ; le handler du TOS recharge ensuite un A7 IMPAIR
     // depuis une pile utilisateur corrompue et le push suivant prend une erreur
-    // d'adresse avec SSP impair = double faute (porte Hatari [D] newcpu.c:3087-3091 @ f0736b24,
-    // porte Moira MoiraExceptions_cpp.h:281-282). Le halt lui-même est FIDÈLE
+    // d'adresse avec SSP impair = double faute ([B] M68000UM Rev 8 § 6.3.10, p. 6-19 : erreur
+    // d'adresse pendant l'exception d'une bus error, « the processor is halted » ; porte Hatari
+    // [D] newcpu.c:3087-3091 @ f0736b24, porte Moira MoiraExceptions_cpp.h:281-282). Le halt lui-même est FIDÈLE
     // (mesuré : même instruction que Hatari) — seule l'observabilité manquait.
     //
     // La dernière faute conserve le PC de l'instruction et l'adresse du
@@ -765,6 +769,8 @@ public:
         f.sr   = getSR();
         // [D] fx68k @ 0602ee46, double_fault_vec : pour MOVE.W absolu long,
         // le PC empilé désigne la suite du flux (IRC), ici $103C.
+        // [B] M68000 User's Manual, Rev. 8 (1993), p. PDF 109 (6-16), § 6.3.9.1 : PC empilé
+        //     « advanced 2–10 bytes beyond the address of the first word » ; il ne fixe pas la valeur.
         f.pc   = reg.pc;
         f.fc   = getFC();
         f.ssw  = f.fc;
@@ -795,8 +801,13 @@ public:
         // sans terminaison. 256 cycles SCU = 128 cycles du bus d'émulation.
         // Un refus de protection ou une faute logicielle externe n'attend pas.
         // La PMMU lève ses propres exceptions avant l'appel du cycle physique.
-        if (!external && g_cur->bus->machine == MachineType::Tt &&
-            !g_cur->bus->protectedBusCycle(a, write))
+        // [B] Mega STE : même SCU, sources plus bas. [F] Fautes de protection : /BERR du GSTMCU n'étant
+        // pas relié, elles viendraient aussi du SCU et dureraient autant ; tranché par une écriture en
+        // ROM chronométrée au Timer A sur un Mega STE.
+        // Sur Mega STE, une faute levée par un registre (octet en $FF8604) est la même absence de /DTACK.
+        const bool scuTimeout = g_cur->bus->machine == MachineType::MegaSte ||
+                                (g_cur->bus->machine == MachineType::Tt && !external);
+        if (scuTimeout && !g_cur->bus->protectedBusCycle(a, write))
             const_cast<NeostMoira*>(this)->sync(cpuTicks(g_cur->cpuMul, 128));
         if (g_cur->inBusError) {
             g_cur->faultAddr = a;
@@ -813,8 +824,12 @@ public:
         // selon la phase). STE : netlist. ST et Mega ST : [B] Atari, « Atari MegaST Bus »
         // (texte du 9 mai 1991, DOIT_ST § 3.11, mikrosk.github.io/doitarchive/doit_st/030b.htm,
         // relu le 2026-11-11) : « The ST will automatically generate this signal [BERR] if a
-        // bus cycle does not complete within 64 clock cycles. » Mega STE : [F], pas de source —
-        // attente non comptée. Hatari ne compte aucune attente.
+        // bus cycle does not complete within 64 clock cycles. »
+        // Mega STE : [B] schéma rév. 2 (sha256 db281030…) f. 5 et 8 : /BERR du GSTMCU n'atteint pas
+        // le 68000, le SCU U801 (CLK16) tient XBERR ; Atari, spécification du SCU (techpubs,
+        // PGSTREAM/TEXT/SCU.TXT, sha256 0648ebfa…) : bas après 256 horloges d'/AS bas, soit
+        // environ 128 cycles de bus, comptés plus haut avec le TT. [D] Hatari n'en compte aucune
+        // (M68000_BusError, m68000.c:630 @ 36a8acf0).
         if (g_cur->bus->machine != MachineType::MegaSte && !machineHas68030(g_cur->bus->machine))
             const_cast<NeostMoira*>(this)->sync(kBerrTimeoutWait);
         raiseBusError(a, write, external);            // [[noreturn]] : lève moira::BusError
@@ -829,6 +844,11 @@ public:
     // + 4 cycles additionnels, sauf hit du cache 16 Ko (RAM rapide dédiée, 4 cycles
     // = rien à ajouter). ROM/cartouche/IO sont « FAST » (aucun wait state, mesuré
     // sur vrai matériel par Hatari) → plein débit 16 MHz.
+    // [B] Schéma Mega STE rév. 2 (sha256 db281030…) f. 1 : données U004/U005 (deux 8 K × 8,
+    //     adressées par A1-A13), étiquettes U008/U009 (A14-A23) : 8192 lignes d'un mot, à
+    //     correspondance directe. Atari MegaSTe Service Manual § 2.2.5 (techpubs,
+    //     PGSTREAM/MEGASTE/MEGASERV.TXT, sha256 255b1a59…) : un hit se fait « at zero wait
+    //     states and without taking a cycle on the system bus » à 16 MHz.
     bool superNow() const { return (getSR() & 0x2000) != 0; }
 
     moira::u16 readMste16Mhz(moira::u32 a, int size) const {
@@ -891,8 +911,10 @@ public:
         // Hors RAM, seuls $FF8920-$FF893F du STE passent par le même créneau (SMAPB). $FF8240-7F
         // aussi (VMAPB), mais Shifter::syncCpuBus l'aligne lui-même, à la date qu'il observe.
         // [B] ST-4081 feuilles 19 et 21 (ST4081S.PDF, sha256 935c4dd9) : CMAP cadencé par CYCSEL, comme RAMSEL.
-        // [D] gstmcu.v:282 @ 4a6db7cc, smapb ; latence relevée par Vste_tb --dtack. [D] Hatari @ f0736b24 ne
-        // l'aligne pas. [F] Mega STE sans netlist : suit le STE.
+        // Feuille 5, porte P5068 : SMAPB = FF8XXX, A11, A8 et A5 à 1, A10, A9, A7 et A6 à 0.
+        // Latence relevée sur le RTL (gstmcu @ 4a6db7cc) par Vste_tb --dtack. [D] Hatari @ f0736b24 ne
+        // l'aligne pas. [F] Mega STE sans netlist : suit le STE ([B] schéma rév. 2, sha256 db281030…,
+        // f. 5 : il porte aussi un GSTMCU, U501 ; rien n'y dit si c'est la même révision).
         if (a >= 0x400000u && ((a & 0xFFFFE0u) != 0xFF8920u || !machineIsSte(g_cur->bus->machine))) return;
         const int slot = int((getClock() + g_cur->cpuBias + g_ramSlotPhase) & 3);
         if (slot) {
@@ -1163,7 +1185,8 @@ public:
             return ((16 - phase) & 15) + 8;
         }
         case Bus030Region::TtRam:
-            // [B] Manuel TT § II.4 : DRAM de 100 ns en mode quartet, pour les rafales.
+            // [B] Manuel TT § II.4 : DRAM de 100 ns en mode quartet, pour les rafales ; confirmé
+            //   par la spécification du « TT Fast MCU » (techpubs, PGSTREAM/TEXT/FMCU.TXT, sha256 555ae6f1…).
             // [F] 4 horloges le premier mot long, 2 par battement de rafale : un cycle
             //   synchrone de 2 horloges ([B] UM § 7.3.4) ne laisse que 47 ns entre l'adresse
             //   et la prise de la donnée ; il faut des attentes devant une DRAM de 100 ns,
@@ -1176,7 +1199,9 @@ public:
             return burstBeat ? 2 : 4;
         case Bus030Region::Rom:
             // [B] Field Service Manual § 3 (test des ROM) : le MCU met une attente sur les
-            //   lectures de ROM, qu'un bit peut ôter. [F] Base de 3 horloges (cycle
+            //   lectures de ROM, qu'un bit peut ôter. Atari, « Design Specification for TT MCU »
+            //   (techpubs, PGSTREAM/TEXT/MCU.TXT, sha256 40d321e2…) : ROM système sur 32 bits, de 200 ns ou mieux.
+            //   200 ns dépassent les 4 horloges (125 ns) comptées ici. [F] Base de 3 horloges (cycle
             //   asynchrone) : 4. Tranché par : le registre du MCU et sa valeur sous TOS.
             return 4;
         case Bus030Region::Io:
@@ -1200,8 +1225,12 @@ public:
     //   ec2a2e6c…), § 7.7 : le bus n'a qu'un maître à la fois, le processeur cède le bus
     //   à la fin de son cycle en cours ; § 7.5.3 : HALT ne touche que les cycles externes,
     //   un programme servi par le cache d'instructions, sans écriture ni lecture manquant
-    //   le cache de données, continue de s'exécuter. [F] Le manuel le dit de HALT ; NeoST
-    //   l'étend au bus cédé au blitter (même partage entre cycles externes et caches).
+    //   le cache de données, continue de s'exécuter. Même manuel pour un bus partagé avec un
+    //   autre maître : p. PDF 139 (6-1), les caches libèrent le bus « without degrading the
+    //   performance of the MC68030 » ; p. PDF 468-469 (11-4, 11-5), § 11.2.5 : bus et
+    //   microséquenceur travaillent de front, un cycle impossible aussitôt est mis en file.
+    //   [F] Le tampon d'écriture (§ 11.2.5.2, une entrée) laisserait encore l'exécution
+    //   continuer après une première écriture ; NeoST la fait attendre.
     //   D'où le modèle : le crédit couvre les instructions servies par les caches (aucun
     //   appel ici), il tombe au premier cycle physique, qui attend la fin du blit. Tranché
     //   par : une boucle en cache chronométrée pendant un blit HOG sur un Falcon.
@@ -1540,9 +1569,10 @@ public:
     // [B] Schéma TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuilles 1 et 11
     //     (lues sur image) : XCBRQ part du 68030 U100 vers le connecteur JB01B de la carte
     //     « TT FAST RAM », et XCBACK n'a pas d'autre source que ce connecteur. JB01B porte FC0-2,
-    //     XAS, XDS, RXW, SZ0-1, XSTM (STERM), XPOR, XCBRQ, XCBACK et CLK16G (br. 41-55 ; les
-    //     numéros 51 XCBRQ, 52 XCBACK, 55 CLK16G se lisent sur le redessin [E] de la p. 13 du jeu
-    //     « 2 extra pages », SHA-256 a289b039…), sans DSACK ni BERR : la carte ne termine que
+    //     XAS, XDS, RXW, SZ0-1, XSTM (STERM), XPOR, XCBRQ, XCBACK et CLK16G (br. 41-52 et 54 ;
+    //     51 XCBRQ, 52 XCBACK, 54 CLK16G, le numéro étant imprimé au-dessus de son trait ; le
+    //     redessin p. 13 du jeu « 2 extra pages », SHA-256 a289b039…, dit de même), sans DSACK ni
+    //     BERR : la carte ne termine que
     //     par STERM. [B] Atari, *TT030 Hardware Reference Manual*,
     //     juin 1990, § II.4 « RAM », p. 7 du PDF : la RAM simple (TT-RAM) est en mode
     //     quartet « pour faciliter le remplissage en rafale des caches du 68030 » ; rien de
@@ -1984,6 +2014,13 @@ public:
     // vis-à-vis du faisceau trame à trame. willInterrupt est appelé AVANT
     // l'empilement de trame (MoiraExceptions_cpp.h:508) → latence d'entrée PURE,
     // le timing des instructions reste intact.
+    // [B] M68000 User's Manual, Rev. 8 (1993) : p. PDF 43 (3-8), E vaut dix horloges du 68000 (six
+    //     bas, quatre haut), sans phase garantie à la mise sous tension ; p. PDF 205 (B-4), § B.2 :
+    //     l'IACK autovectorisé est un « normal M6800 read cycle », donc calé sur E, et l'attente est
+    //     un nombre entier d'horloges. Le motif {0,8,6,4,2} et la phase gardent le grade D donné ci-dessus.
+    // ⚠ E suit l'horloge du 68000, pas celle du bus : [B] schéma Mega STE rév. 2 (sha256 db281030…)
+    //     f. 1 et 3, la broche E du 68000 attaque les deux 6850, notées « MC68B50 (2MHZ) ». À 16 MHz,
+    //     E vaut donc 1,6 MHz ; NeoST la garde à bus/10 dans cette fonction, iackSync* et l'ACIA.
     void willInterrupt(moira::u8 level) override {
         if (cpu32()) return;
         static const bool blitDiag = neost::env::get("NEOST_BLIT_START_DIAG") != nullptr;
@@ -2194,9 +2231,8 @@ void neostUpdateIpl(bool commit) {
     if (g_cur->bus && (g_cur->bus->machine == MachineType::MegaSte ||
                        g_cur->bus->machine == MachineType::Tt)) {
         const bool scc5 = g_cur->bus->scc && g_cur->bus->scc->irqActive();  // SCC série niveau 5
-        const bool tt = g_cur->bus->machine == MachineType::Tt;
-        g_cur->bus->scu.syncState(mfp6, scc5, g_cur->vblPending, g_cur->hblPending, tt);
-        lvl = g_cur->bus->scu.gatedLevel(tt);                            // plus haut niveau autorisé
+        g_cur->bus->scu.syncState(mfp6, scc5, g_cur->vblPending, g_cur->hblPending);
+        lvl = g_cur->bus->scu.gatedLevel();                              // plus haut niveau autorisé
     } else if (g_cur->bus && g_cur->bus->machine == MachineType::Falcon) {
         // [B] Atari Falcon030 Service Guide C303062-001 § 2.1.5.2 : 6 = MFP et DSP,
         //     5 = SCC 85C30, 4 = VSYNC, 2 = HSYNC ; 7, 3 et 1 sur le bus d'extension.
@@ -2426,7 +2462,7 @@ void Cpu68k::reset() {
     state_->hblPinDue = state_->vblPinDue = state_->pinNextDue = -1;
     state_->bus->bootOverlay = true;
     state_->bus->gameCart = false;             // RESB/PORB (netlist 4081P10)
-    state_->bus->stePads.resetSelect();        // JOYWE (gstmcu.v:352)
+    state_->bus->stePads.resetSelect();        // JOYWE, cf. StePads.hpp
     state_->inReset = true;                    // sync() n'avance pas l'ordonnanceur pendant le reset
     state_->blitterOverlap = 0;
     state_->megaSteAccessHit = false;
@@ -2666,14 +2702,24 @@ void Cpu68k::addBusWaitCycles(int n) {
     state_->moira->setClock(state_->moira->getClock() + cpuTicks(state_->cpuMul, n));
 }
 
-// Wait states YM2149 PSG : 4 cycles au PREMIER accès de l'instruction. MOVEM en paie 4 de
-// plus tous les quatre mots ; les autres instructions n'en touchent pas plus de quatre.
+// Attentes du YM2149.
+// 68000 (ST, Mega ST, STE, Mega STE) : UN cycle de 8 MHz par cycle de bus. Le réalignement du
+// prochain accès RAM sur son créneau de quatre cycles fait le reste ; un code en ROM ne l'a pas
+// ([A] rapporté : Hatari cpu/memory.c:1778 @ 36a8acf0, « tested on real STF, no bus wait from ROM »).
+// [B] ST-4081 (ST4081S.PDF, sha256 935c4dd9), feuille 8 : /DTACK du YM passe par deux bascules à
+//     8 MHz (P8015, P8016), donc un cycle trop tard pour S4 ; feuille 3, P3018 : la sélection ne
+//     dépend que d'/AS et de A23-A8, en lecture comme en écriture. ST et Mega ST : pas de schéma du GLUE.
 // [A] rapporté, sans machine nommée : Hatari psg.c:118-148 et :469 @ 36a8acf0 (« verified wait
-//     states », « measured on real STF ») — movem.l d1,(a1) 16+4 … movem.l d0-d7,(a1) 72+16.
-// Logiciels concernés (opcode MOVEM vers $FF8800 trouvé dans leurs disques) : Stormlord, Wings
-// of Death, Rick Dangerous II, Enchanted Land.
-// [F] Non modélisé : clr.b (a1) y est relevé à 12+8 (4 en lecture, 4 en écriture).
+//     states », « measured on real STF »). Un cycle par accès, réaligné, redonne les quinze durées
+//     relevées, clr.b (12+8) et tas (16) compris (tests/ym_movem_wait_logic.cpp).
+// [F] TT et Falcon : quatre cycles par instruction, héritage du ST ; à trancher par la mesure
+//     d'une suite de move.b vers $FF8800 au Timer A sur chacune des deux machines.
 void Cpu68k::addPsgWaitCycles(uint32_t addr) {
+    if (!machineHas68030(state_->bus->machine)) {
+        if ((addr & 1) && state_->bus->ioAccessWidth() >= 2) return;   // second octet du même cycle
+        addBusWaitCycles(1);
+        return;
+    }
     if (instrStartClock_ != psgPrevInstrClock_) {         // nouvelle instruction → 4 cyc
         psgPrevInstrClock_ = instrStartClock_;
         psgInstrWords_ = 1;
@@ -2688,20 +2734,34 @@ void Cpu68k::addPsgWaitCycles(uint32_t addr) {
 
 // Wait state MFP 68901 (port Hatari mfp.c : M68000_WaitState(4) sur CHAQUE handler de
 // lecture/écriture de registre). 4 cycles à chaque accès, sans dédup par instruction.
+// [B] MK68901 (SGS-Thomson), p. 21 et fig. 21-22 p. 24 : /CS reconnu sur un front descendant de CLK (50 ns avant),
+//     /DTACK au plus 220 ns après le front descendant suivant. Déduit, CLK à 4 MHz : 4 cycles d'attente au moins, 5 ou 6
+//     selon la phase de CLK et le délai réel de la puce.
+// [D] La valeur 4 vient d'Hatari (mfp.c @ 36a8acf0), sans mesure citée. [F] Tranché par : une suite de
+//     move.b $FFFA01 chronométrée depuis la RAM, puis depuis la ROM, sur un ST et un STE.
 void Cpu68k::addMfpWaitCycles() {
     addBusWaitCycles(4);
 }
 
-// Wait states ACIA 6850 (port Hatari acia.c:ACIA_AddWaitCycles). 6 cycles à chaque accès,
-// plus la synchro sur l'E-Clock (1 MHz = CPU/10) UNIQUEMENT au premier accès de
-// l'instruction : on patiente jusqu'au prochain multiple de 10 cycles (0..8 cyc, motif
-// [0 8 6 4 2] ; port M68000_WaitEClock).
+// Wait states ACIA 6850 (port Hatari acia.c:ACIA_AddWaitCycles).
+// [A] rapporté : Hatari acia.c:128-142 @ 36a8acf0, sur un 520 STF : move.b, move.w, move.l, movep.w et movep.l
+//     durent 8, 8, 12, 16 et 24 cycles, plus 6 par octet lu, plus l'attente de l'E-Clock. 6 cycles à chaque accès,
+// plus la synchro sur l'E-Clock (0,8 MHz = CPU/10 à 8 MHz) : on patiente jusqu'au prochain multiple
+// de 10 cycles (0..8 cyc, motif [0 8 6 4 2] ; port M68000_WaitEClock).
+// [B] M68000UM Rev. 8 (sha256 e41cbe7e), annexe B, p. B-3 et B-4 (PDF 204-205) : CHAQUE cycle VPA attend que E
+//     soit bas et finit sur son front descendant. Un accès enchaîné (movep, move.l) retombe donc sur la grille sans
+//     attente, 10 cycles après le précédent : c'est le « plus 6 par octet » relevé. Un accès séparé par un autre
+//     cycle de bus (clr.b, bset : lecture, préchargement, écriture) attend le front suivant.
+// [F] Mega STE à 16 MHz, TT, Falcon : synchro gardée au premier accès de l'instruction (TODO, « Horloge E du Mega STE »).
 void Cpu68k::addAciaWaitCycles() {
     int cycles = 6;                                       // coût de base par accès
-    if (instrStartClock_ != aciaPrevInstrClock_) {        // 1er accès ACIA de l'instruction
+    const bool eachCycle = !machineHas68030(state_->bus->machine) && state_->cpuMul == 1;
+    if (eachCycle || instrStartClock_ != aciaPrevInstrClock_) {
         aciaPrevInstrClock_ = instrStartClock_;
-        // E-Clock = horloge BUS / 10 (1 MHz), indépendante du 8/16 MHz CPU MegaSTE
+        // E-Clock modélisée à horloge BUS / 10 (0,8 MHz), même à 16 MHz sur Mega STE
         // (Hatari M68000_WaitEClock travaille sur CyclesGlobalClockCounter).
+        // ⚠ [B] M68000 User's Manual, Rev. 8 (1993), p. PDF 43 (3-8) : dix horloges du 68000, donc
+        //     1,6 MHz à 16 MHz ; cf. willInterrupt.
         // [D] Hatari m68000.c:810-822 @ f0736b24 lit l'horloge au début du cycle bus. Ici, ce rappel tombe 2 cycles
         // plus tard, après le SYNC(2) de Moira : sans ce retrait, l'attente sort décalée de 2 cycles face à celle de l'IACK,
         // et la VBL de l'intro de Vroom [cr Elite] entre trop tard sur STE, ce qui fige ce jeu.

@@ -118,7 +118,7 @@ int testFalconScsi() {
     m->reset();
 
     // --- READ(6) LBA 1, un bloc, par DMA -------------------------------------------------
-    check("sélection : BSY|SEL", select(), 0x42);
+    check("sélection : BSY|SEL, DBP (parité impaire de $81)", select(), 0x43);
     command({0x08, 0x00, 0x00, 0x01, 0x01, 0x00});
     check("phase DATA IN annoncée", (get(4) >> 2) & 7, 1);
     reg(3, 1);

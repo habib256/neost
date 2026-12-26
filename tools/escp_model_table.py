@@ -123,6 +123,10 @@ def main():
         #     Tranché par : le manuel de l'utilisateur de la LX-800, liste des commandes.
         if ord("G") in esc:
             esc.add(ord("H"))
+        # [B] Epson, « FX-80/FX-100 User's Manual, Volume 1 », © 1984, p. PDF 90 (73),
+        #     259 (242), 222 (205) et 217 (200) : quatre commandes que le tableau de 1997 omet.
+        if key == "fx80":
+            esc.update(map(ord, "!#%&"))
         if dens & 8:
             esc.add(ord("Z"))
         lo = sum(1 << c for c in esc if c < 64)

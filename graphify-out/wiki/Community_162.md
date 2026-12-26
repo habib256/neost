@@ -1,13 +1,13 @@
 # Community 162
 
-> 38 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **HotList** (23 connections) — `src/core/HeatMapView.hpp`
-- **NavHistory** (17 connections) — `src/core/HeatMapView.hpp`
-- **NavSpot** (13 connections) — `src/core/HeatMapView.hpp`
-- **HotCell** (10 connections) — `src/core/HeatMapView.hpp`
+- **HotList** (21 connections) — `src/core/HeatMapView.hpp`
+- **NavHistory** (16 connections) — `src/core/HeatMapView.hpp`
+- **NavSpot** (12 connections) — `src/core/HeatMapView.hpp`
+- **HotCell** (9 connections) — `src/core/HeatMapView.hpp`
 - **.back()** (4 connections) — `src/core/HeatMapView.hpp`
 - **.forward()** (4 connections) — `src/core/HeatMapView.hpp`
 - **.jumped()** (4 connections) — `src/core/HeatMapView.hpp`
@@ -21,7 +21,6 @@
 - **.canBack()** (2 connections) — `src/core/HeatMapView.hpp`
 - **.canForward()** (2 connections) — `src/core/HeatMapView.hpp`
 - **.restart()** (1 connections) — `src/core/HeatMapView.hpp`
-- **.restart()** (1 connections) — `src/core/HeatMapView.hpp`
 - **.HotList()** (1 connections) — `src/core/HeatMapView.hpp`
 - **.NavHistory()** (1 connections) — `src/core/HeatMapView.hpp`
 - **cell** (1 connections) — `src/core/HeatMapView.hpp`
@@ -29,17 +28,18 @@
 - **region** (1 connections) — `src/core/HeatMapView.hpp`
 - **epoch_** (1 connections) — `src/core/HeatMapView.hpp`
 - **heap_** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 13 more nodes in this community*
+- **kDefault** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
 - [Community 18](Community_18.md) (11 shared connections)
-- [Community 61](Community_61.md) (10 shared connections)
-- [Community 46](Community_46.md) (6 shared connections)
+- [Community 46](Community_46.md) (7 shared connections)
+- [Community 61](Community_61.md) (4 shared connections)
 - [Community 221](Community_221.md) (3 shared connections)
+- [Community 195](Community_195.md) (2 shared connections)
 - [Community 60](Community_60.md) (2 shared connections)
 - [Community 121](Community_121.md) (2 shared connections)
-- [Community 677](Community_677.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 70 (90%)
-- INFERRED: 8 (10%)
+- EXTRACTED: 65 (89%)
+- INFERRED: 8 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

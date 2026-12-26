@@ -1,55 +1,61 @@
 # Community 54
 
-> 23 nodes
+> 56 nodes
 
 ## Key Concepts
 
-- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
-- **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
-- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
-- **IoBlock** (6 connections) — `src/core/Bus.hpp`
-- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
-- **MmioRange** (5 connections) — `src/core/Bus.hpp`
-- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
-- **Bus::machineIoBlocks()** (4 connections) — `src/core/Bus.cpp`
-- **.mbit()** (4 connections) — `src/core/Bus.hpp`
-- **.mmioChipAt()** (4 connections) — `src/core/Bus.hpp`
-- **size_t** (4 connections)
-- **vector** (3 connections)
-- **hi** (1 connections) — `src/core/Bus.hpp`
-- **lo** (1 connections) — `src/core/Bus.hpp`
-- **longName** (1 connections) — `src/core/Bus.hpp`
-- **name** (1 connections) — `src/core/Bus.hpp`
-- **hi** (1 connections) — `src/core/Bus.hpp`
-- **lo** (1 connections) — `src/core/Bus.hpp`
-- **name** (1 connections) — `src/core/Bus.hpp`
-- **hi** (1 connections) — `src/core/Bus.hpp`
-- **lo** (1 connections) — `src/core/Bus.hpp`
-- **machines** (1 connections) — `src/core/Bus.hpp`
-- **name** (1 connections) — `src/core/Bus.hpp`
+- **Ikbd.cpp** (90 connections) — `src/io/Ikbd.cpp`
+- **.firingDue()** (24 connections) — `src/core/Scheduler.hpp`
+- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
+- **.catchUpCpuTx()** (12 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::onRxDeliver()** (9 connections) — `src/io/Ikbd.cpp`
+- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
+- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
+- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
+- **.clockSciRx()** (7 connections) — `src/io/Ikbd.hpp`
+- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
+- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onAutoSend()** (7 connections) — `src/io/Ikbd.cpp`
+- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
+- **.raiseIfReady()** (6 connections) — `src/io/Ikbd.hpp`
+- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
+- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
+- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
+- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
+- **.ocfTick()** (5 connections) — `src/io/Ikbd.hpp`
+- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoInput()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onTxEmpty()** (5 connections) — `src/io/Ikbd.cpp`
+- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (10 shared connections)
-- [Community 296](Community_296.md) (9 shared connections)
-- [Community 49](Community_49.md) (3 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 299](Community_299.md) (1 shared connections)
-- [Community 779](Community_779.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 7](Community_7.md) (53 shared connections)
+- [Community 176](Community_176.md) (29 shared connections)
+- [Community 71](Community_71.md) (26 shared connections)
+- [Community 485](Community_485.md) (13 shared connections)
+- [Community 661](Community_661.md) (7 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
+- [Community 505](Community_505.md) (4 shared connections)
+- [Community 558](Community_558.md) (4 shared connections)
+- [Community 183](Community_183.md) (3 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
+- `src/core/Scheduler.hpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (78%)
-- INFERRED: 12 (22%)
+- EXTRACTED: 181 (67%)
+- INFERRED: 88 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,10 @@
 # Community 115
 
-> 55 nodes
+> 60 nodes
 
 ## Key Concepts
 
-- **EscpPrinter** (82 connections) — `src/io/EscpPrinter.hpp`
+- **EscpPrinter** (93 connections) — `src/io/EscpPrinter.hpp`
 - **testEscpPrinter()** (3 connections) — `tests/escp_printer_logic.cpp`
 - **.setPageSink()** (2 connections) — `src/io/EscpPrinter.hpp`
 - **PageSink** (2 connections)
@@ -22,26 +22,27 @@
 - **bold_** (1 connections) — `src/io/EscpPrinter.hpp`
 - **bottomMargin_** (1 connections) — `src/io/EscpPrinter.hpp`
 - **bytes_** (1 connections) — `src/io/EscpPrinter.hpp`
+- **chars_** (1 connections) — `src/io/EscpPrinter.hpp`
 - **command_** (1 connections) — `src/io/EscpPrinter.hpp`
 - **condensed_** (1 connections) — `src/io/EscpPrinter.hpp`
 - **dataLeft_** (1 connections) — `src/io/EscpPrinter.hpp`
 - **dataNinePin_** (1 connections) — `src/io/EscpPrinter.hpp`
 - **dataSecond_** (1 connections) — `src/io/EscpPrinter.hpp`
 - **dataStep_** (1 connections) — `src/io/EscpPrinter.hpp`
-- **dataTop_** (1 connections) — `src/io/EscpPrinter.hpp`
-- *... and 30 more nodes in this community*
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 149](Community_149.md) (15 shared connections)
-- [Community 828](Community_828.md) (4 shared connections)
-- [Community 648](Community_648.md) (2 shared connections)
+- [Community 149](Community_149.md) (12 shared connections)
+- [Community 559](Community_559.md) (9 shared connections)
+- [Community 648](Community_648.md) (3 shared connections)
 - [Community 433](Community_433.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 835](Community_835.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 649](Community_649.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
 - [Community 495](Community_495.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 836](Community_836.md) (1 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
 - [Community 85](Community_85.md) (1 shared connections)
 
@@ -52,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 83 (98%)
+- EXTRACTED: 94 (98%)
 - INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 

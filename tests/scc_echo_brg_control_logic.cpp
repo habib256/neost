@@ -39,6 +39,7 @@ bool testSccEchoBrgControl() {
     const int second[] = {44, 66};
     for (int channel = 0; channel < 2; ++channel) {
         for (int rxSource = 0; rxSource < 2; ++rxSource) {
+            if (!channel && rxSource == 1) continue; // /TRxCA : horloge du LAN, absente ici
             for (int changedBits : {1, 2, 3}) {
                 BrgControlRig rig(channel);
                 rig.write(11, uint8_t((rxSource << 5) | 0x10));

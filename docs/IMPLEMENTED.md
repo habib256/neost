@@ -77,8 +77,9 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
     le test `PrevClock != CyclesGlobalClockCounter` de Hatari). Le surcoût movem `+4/4ᵉ accès`
     est omis (aucun logiciel réel n'accède au PSG via movem).
   - **MFP 68901** : **4 cyc** à CHAQUE accès registre (lecture ou écriture ; `M68000_WaitState(4)`).
-  - **ACIA 6850** (clavier + MIDI) : **6 cyc** par accès **+ synchro E-Clock** (1 MHz = CPU/10 ;
-    `10 − clock%10`, motif `[0 8 6 4 2]`, port `M68000_WaitEClock`) au seul 1ᵉʳ accès de l'instruction.
+  - **ACIA 6850** (clavier + MIDI) : **6 cyc** par accès **+ synchro E-Clock** (0,8 MHz = CPU/10 ;
+    `10 − clock%10`, motif `[0 8 6 4 2]`, port `M68000_WaitEClock`) à chaque accès sur 68000 à 8 MHz ([B] M68000UM Rev. 8, annexe B),
+    au seul 1ᵉʳ accès de l'instruction à 16 MHz et sur 68030.
     Sur STE (2026-11-11), un octet impair `$FFFC01-07` est un cycle de la puce (écriture sur le
     registre pair, lecture `$FF`) et l'attente vaut pour toute la zone `$FFFC00-$FFFDFF` ([D] GST MCU).
   Non-régression vérifiée : boot EmuTOS/TOS propre, **glue self-test 19/19** (géométrie bordures
@@ -251,13 +252,16 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   - Sortie son écoutée au choix (casque, moniteur, haut-parleur coupé par XSPKON ; headless `--falcon-output`, page Sound du GUI et clé `falcon_output=` relue par `--from-cfg`).
 - **Falcon030, SCSI** (2026-12-04) :
   - Le 53C80 sert de port disque dur par le DMA ST en mode HDC. Le registre vient des bits 2-0 de `$FF8606` ([B] schéma rév. A, feuille 7). Sept cibles sur images brutes (`--scsi [N:]IMG` en headless).
-  - DMA par l'adresse et le compteur du DMA disquette, sur 14 bits ([C] EmuTOS), débit plafonné à 2 Mo/s ([B] SG § 2.3.1). IRQ de phase vers GPIP5 en ET avec le FDC et l'IDE, EOP inactif, reset par XRESET. Adresse de fin +16 quand DATA IN est coupée ([D] Hatari).
+  - DMA par l'adresse et le compteur du DMA disquette, sur 14 bits ([B] SDMA.TXT l. 500-512), débit plafonné à 2 Mo/s ([B] SG § 2.3.1). IRQ de phase vers GPIP5 en ET avec le FDC et l'IDE, EOP inactif, reset par XRESET. Adresse de fin +16 quand DATA IN est coupée ([D] Hatari).
   - `$FF860E/F` relisible, bit 3 à 0 : TOS 4 et EmuTOS y bouclent avant un DMA SCSI ou une écriture disquette ([C]).
   - TOS 4.04 amorce le secteur racine de la cible 0 ; EmuTOS 512k monte C: et lance son dossier AUTO (`tools/run_falcon_scsi.py`).
   - Section d'état `falcon-scsi` (5380 et protocole), identité des médias dans l'en-tête.
   - GPIP1 et GPIP2 ne suivent plus DCD et CTS ([B] SG § 2.3.3.2 : ACK de l'imprimante, « MIDI »). Repos haut, [F].
   - [Détail](FALCON_BRINGUP.md#disque-scsi)
 - **Lecteur de CD-ROM, TT et Falcon** (2026-12-04) :
+  - Depuis le 2026-12-26 : READ et READ CD à cheval sur deux modes rendent les blocs valides, puis une erreur ; SET CD
+    SPEED retient 1X ou 2X, relu en page 2Ah, sans effet sur le débit [F] ; le dernier secteur audio incomplet d'une
+    `.cue` est complété de zéros ([B] MMC p. PDF 49, SFF 8020 p. PDF 207, guide CDRWIN p. PDF 236).
   - Jeu de commandes MMC commun (`io/CdRom`) sur image ISO 9660 en lecture seule : TEST UNIT READY, REQUEST SENSE, INQUIRY, READ CAPACITY, READ(10/12), READ CD, SEEK, READ TOC (formats 0, 1, 2), READ SUB-CHANNEL, READ HEADER, MODE SENSE/SELECT, PREVENT, START STOP, MECHANISM STATUS ; unit attention à la mise sous tension, au RST du bus SCSI et au changement de disque ([B] SCSI-2 10L, SFF-8020i 2.6, MMC 10A).
   - Audio CD (2026-12-04) : feuilles `.cue` (`io/CdImage` : pistes audio et données, MODE1/2048, MODE1/2352, MODE2, index, pré-gap, sessions), PLAY AUDIO(10)/(12)/MSF, PLAY AUDIO TRACK INDEX (SCSI), PAUSE/RESUME, STOP, READ SUB-CHANNEL (statut 11h-15h, MCN, ISRC), READ TOC multipiste et multisession, READ CD par tranches du secteur brut, page 0Eh. Son : sortie ligne mêlée côté hôte (TT, Falcon) ou prise micro du Falcon par l'ADC ([B] Toolkit Hardware.33), ou entrée « Audio In » mêlée au PSG (2026-12-05 : `cd_audio=audioin` et la liste du GUI aussi), `--cd-audio`, `cd_audio=`. Juge : `run_cdrom.py` (sinus au dump son, sous-canal, reprise en pleine lecture). [Détail](FALCON_BRINGUP.md#audio-cd)
   - ATAPI sur l'IDE du Falcon (`--ide-cd ID=ISO`) : signature 14h/EBh, IDENTIFY PACKET DEVICE, PACKET et blocs DRQ bornés par le compte d'octets, raison d'interruption, DEVICE RESET ([B] ATA/ATAPI-4 r18).
@@ -707,7 +711,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 - **GLUE du STE** (2026-11-04) : confrontée au modèle GSTMCU, impulsion par impulsion, à chaque phase de la ligne : 2546 sur 2560 en accord à 50 Hz, 2518 sur 2560 sur un écran entier à 60 Hz. → `docs/GLUE_SWEEP.md`
 
 - **TT030** (2026-11-28). Six résolutions, moniteurs VGA et ECL, palette en cours de ligne et compteur vidéo. La TT-RAM se règle dans le GUI, le headless et libretro. Le 68030, son ATC, ses caches et le 68882 se restaurent avec la machine. TOS 3.06 UK et DE et le rejeu des interruptions invitées sont exercés par le palier complet. Horloge unique de 32,215905 MHz quelle que soit la région du TOS (2026-12-04, [B] schéma C301762-001 f. 2) : 31,46 kHz par ligne VGA, 71,624 Hz en ECL. TAI du MFP-ST derrière le 74LS164 U309 (montée au 8ᵉ front de CLK2, descente immédiate, [B] f. 3) ; TT-RAM de 4 à 1024 Mio par pas de 4 au headless, dans `neost.cfg`, la page Memory du GUI et libretro (cartes tierces, [D] Hatari ; grammaire commune `parseTtRamMiB`, 2026-12-05), et depuis le même jour dans le menu Android (`tt_fast_ram=` de `machine.cfg`) et la page web (`?ttram=`, plafonnée à 256 Mio par le tas wasm de 2 Gio, [F]). [Configuration et validations](TT_BRINGUP.md)
-- **Périphériques TT** (2026-11-28). Deux MFP, SCC, SCU, calendrier MC146818A et NVRAM sur pile. Le NCR5380 amorce une image SCSI AHDI et transfère des secteurs en TT-RAM. Le SCC échange des trames SDLC entre deux invités ; sa voie B prend /RTxCB sur la sortie du Timer C du MFP-TT et /TRxCB sur BCLK ([B] schéma C301762-001 f. 9, 2026-12-05). Le contrôleur AJAX lit les disquettes HD et le profil historique accepte les disquettes DD. [Preuves et bancs](TT_BRINGUP.md)
+- **Périphériques TT** (2026-11-28). Deux MFP, SCC, SCU, calendrier MC146818A et NVRAM sur pile. Le NCR5380 amorce une image SCSI AHDI et transfère des secteurs en TT-RAM. Le SCC échange des trames SDLC entre deux invités ; sa voie B prend /RTxCB sur la sortie du Timer C du MFP-TT et /TRxCB sur BCLK ([B] schéma C301762-001 f. 9, 2026-12-05). Le contrôleur AJAX lit les disquettes HD et le profil historique accepte les disquettes DD. Depuis le 2026-12-26, le 5380 suit son Design Manual ([B] NCR, mars 1986) : perte de BSY verrouillée au niveau, arbitrage qui attend le bus libre, parité impaire des données, PHASE MATCH permanent. [Preuves et bancs](TT_BRINGUP.md)
 - **TT-medium et TT-low** (2026-11-28). Le profil TT affiche les modes couleur natifs 640 × 480 à quatre plans et 320 × 480 à huit plans. TOS 3.06 UK atteint le bureau GEM dans chacun des deux modes. [Recette et comparaisons](TT_BRINGUP.md)
 - **Son DMA du TT** (2026-12-04). Cadencé par le quartz maître : 50 337 Hz et ses divisions par 2, 4 et 8. [Preuves](TT_BRINGUP.md#son-dma-et-cache-des-es)
 - **Haut-parleur interne du TT** (2026-12-04). Sortie mono choisissable (`--tt-output speaker`, libretro, page Sound du GUI et clé `tt_output=`), coupée quand PA6 du PSG vaut 1 (XSPKON actif bas, [B] schéma C301762-001 f. 3 et 8, [C] TOS 3.06 le laisse à 0 ; polarité corrigée le 2026-12-05). [Source](TT_BRINGUP.md#son-dma-et-cache-des-es)
@@ -1278,7 +1282,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   et `$F7` écrits par secteur restent littéraux. La marque `$FB` ou `$F8` et le CRC
   suivent le secteur réécrit. Un CRC faux sur un secteur voisin reste faux.
   Si la marque manquait, NeoST place les données après les 22 octets d’écart,
-  12 zéros et la synchro ([B] WD177X-00, p. 1-10 et 1-12, empreinte dans `Fdc.cpp`).
+  12 zéros et la synchro ([B] WD177X-00, p. 1-10 et 1-12, empreinte dans `Fdc.cpp` ; WD1772-02, p. 1-36 et 1-38).
   [F] Pour un écart atypique, NeoST conserve la position d’une marque existante.
   Si le champ empiète sur l’ID suivant ou franchit l’index, READ TRACK garde
   le flux initial à cet endroit. Une capture avant et après WRITE SECTOR sur
@@ -1928,7 +1932,10 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 
 ## Audio
 
-- **Reset PSG** : R7 vaut zéro, comme les autres registres hors R14=$FF.
+- **Reset PSG** : R7 vaut zéro, comme les autres registres hors R14=$FF. La fiche met aussi R14 à 0
+  ([B] YM2149, Broches § 3 p. 3) : écart gardé, cf. `YM2149::reset`.
+- **Port A du PSG** : il pilote ses lignes quel que soit R7, contre la fiche ([B] YM2149 § (3) p. 6), parce que
+  `what.if.game` charge ainsi sur le fer.
   Le silence vient des volumes nuls ; latch, sélecteur, strobe et files audio
   réinitialisés sans callback de données.
 - **Filtre de sortie YM par machine câblé** (`Machine` → `YM2149::setStfLowPass(!STE)`) : ST/Mega ST
@@ -2003,7 +2010,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   **`YM2149::reset()`** remet tous les registres à 0 (volumes 0 = SILENCE) et est appelé par
   `Machine::reset()/hardReset()` → le son ne PERSISTE plus après un reset (soft/hard), qui
   laissait sinon une tonalité bipée. Port A (R14) remis à `0xFF` au reset (lignes I/O actives
-  bas toutes inactives, cf. `psg.c:223`) → plus de sélection lecteur/face parasite au boot.
+  bas toutes inactives, cf. `psg.c:223`) → pas de sélection lecteur/face parasite au boot.
 - **DAC non linéaire + porte ton/bruit + filtres de sortie** (port fidèle de Hatari `sound.c`,
   suite à l'analyse comparative de l'époque, `SOUND_HATARI_DIFF.md` — doc
   depuis supprimé, verdicts repris dans [`HATARI_DIVERGENCES.md`](HATARI_DIVERGENCES.md)). Trois corrections dans `synthesize` :
@@ -2018,7 +2025,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
     rendus correctement. Voie désactivée ⇒ terme toujours haut.
   - **Filtres de sortie analogiques du ST** : passe-haut sous-sonique ~15 Hz anti-DC
     (`Subsonic_IIR_HPF`, sound.c:384-411 — indispensable car la table DAC est unipolaire :
-    couplage AC du vrai HW) + passe-bas PWM par défaut de Hatari (`PWMaliasFilter`, sound.c:481-494,
+    couplage AC du vrai HW ; 15 Hz est un choix d'émulateur, le fer coupe sous 2 Hz, [B] schéma STE f. 5) + passe-bas PWM par défaut de Hatari (`PWMaliasFilter`, sound.c:481-494,
     réduit l'aliasing des aiguës). État des filtres remis à zéro au reset.
   - Niveau de sortie aligné sur Hatari (`YM_OUTPUT_LEVEL=0x7fff` → float) : ~6 dB sous l'ancien
     modèle linéaire mais c'est le vrai niveau du DAC ST ; jamais clampé (3 voies pleines crêtent
@@ -2154,7 +2161,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   `ESC ?`. [B] Epson, « ESC/P Reference Manual », éd. de décembre 1997, colonne
   « 9-Pin ESC/P ». [F] Caractères en matrice 5 × 7 générique (pas la ROM de l'FX-80),
   forme du point, impression instantanée. Non servis : `ESC &`, `ESC R`, taquets verticaux
-  (`ESC B`), espacement proportionnel, code-barres. Juges : `neost-selftest` (135 contrôles
+  (`ESC B`), espacement proportionnel, code-barres. Juges : `neost-selftest` (165 contrôles
   commande par commande) et `tools/run_printer.py` (un programme GEMDOS imprime par le BIOS
   sous EmuTOS ; octets bruts comparés, feuille relue à la case près, en noir puis en couleur).
 - **Sept modèles d'imprimantes Epson 9 aiguilles** (2026-12-08, `io/EscpModels.hpp`,
@@ -2162,7 +2169,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   (défaut), RX-80, JX-80, LX-800, EX-800, LX-810 et ActionPrinter 2000 — les modèles dont MAME
   décrit le firmware. Chacun n'accepte que les commandes de sa colonne du tableau d'Epson
   ([B] « ESC/P Reference Manual », « Command Table », « 9-Pin Printers », p. T-22 à T-37,
-  dépouillé par `tools/escp_model_table.py`) : l'FX-80 de 1983 n'a ni `ESC !` ni `ESC $`, la
+  dépouillé par `tools/escp_model_table.py`) : l'FX-80 n'a pas `ESC $` ; ses `ESC ! # % &`, absentes du tableau, viennent de son manuel de 1984 [B], la
   RX-80 pas de taquets réglables mais `ESC e/f`, la densité 144 dpi n'existe que sur l'EX-800.
   Apports : ruban de couleur `ESC r` (JX-80, EX-800 ; sept teintes, mélange soustractif des
   passages, feuilles PNG en couleur), qualité courrier `ESC x` (LX-800, EX-800, LX-810,
@@ -2172,7 +2179,8 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   LX). Aucun firmware d'imprimante n'est exécuté ni requis.
 - **Miroir matériel du YM2149** : tout `$FF8800-$FF88FF` (et plus seulement `$FF8800-03`) est routé
   vers le PSG (décodage `addr & 3`, wait-states inclus), comme le shadow PSG d'Hatari (`ioMem.c`
-  `IoMem_Init`). Cf. `docs/HATARI_DIVERGENCES.md` (BU1).
+  `IoMem_Init`). Cf. `docs/HATARI_DIVERGENCES.md` (BU1). Sur 68000, chaque cycle de bus attend un cycle
+  ([B] ST-4081 f. 8) : les 15 durées relevées sur STF sont retrouvées, `clr.b` et `tas` compris.
 - **Son — S3 : le YM STE ressort à pleine amplitude (×2 LMC porté)** : Hatari compense la
   demi-amplitude du YM en STE (`YM_OUTPUT_LEVEL>>1`, marge anti-saturation DMA) en DOUBLANT
   les gains LMC1992 (`left/right_gain × 2`, dmaSnd.c:1152-1153/1460-1461) — NeoST ne le
@@ -2221,7 +2229,8 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 - **Microwire DATA octet** : l’autre octet vient du registre visible décalé,
   sans réutiliser l’ancienne commande terminée. Déclenchement octet haut/bas,
   staging mot/long, rejet occupé, rattrapage tardif et commandes LMC conservés.
-- **PSG `$FF8802` relisible** (read-modify-write `bclr/bset` du port A).
+- **PSG `$FF8802` relisible** (read-modify-write `bclr/bset` du port A). ⚠ Choix délibéré : [B] BC1 = 0 à cette
+  adresse (1040ST f. 1, ST-4081 f. 3), le fer ne relit donc pas le registre.
 - **Son DMA STE** (2026-10-20) : les événements sont repérés par cycle ET par l'index d'écriture de
   l'anneau de capture (`DmaEvent.capW`). Un PLAY ou un changement de MODE en milieu de
   trame prend effet à son échantillon exact.
@@ -2447,8 +2456,8 @@ fidèles à Hatari, pas des bugs.
 - **SCC Z85C30 — contrôleur série Mega STE** (`io/Scc`, port de `scc.c`,
   `$FF8C80-$FF8C87`) : deux canaux A/B, jeu complet WR0-15 / RR0-15 par canal
   (pointeur de registre via WR0, commandes WR0/WR9, reset matériel/canal), statut RR0
-  (TX buffer empty, RX char available, CTS/DCD au repos = assertés comme Hatari sans
-  TTY), vecteur RR2A/RR2B (+ statut, Status High/Low, VIS/NV), IP RR3 + sources
+  (TX buffer empty, RX char available, CTS au repos sans appareil, [B] récepteur 1489 ouvert ; un
+  modem ou une capture branchés l'assertent), vecteur RR2A/RR2B (+ statut, Status High/Low, VIS/NV), IP RR3 + sources
   d'interruption, **IRQ niveau 5 vectorisée gatée par le SCU** (VmeIntState bit 5,
   IACK → vecteur, IUS, `Reset Highest IUS`). Décodage des accès façon Hatari (octets
   IMPAIRS seulement ; `$..81/85` = ctrl A/B, `$..83/87` = data A/B). TX cadencé
@@ -2580,7 +2589,7 @@ fidèles à Hatari, pas des bugs.
   Hatari. ST/STE/Mega ST inchangés (gating MegaSTE seul). ⚠ L'EmuTOS 192 Ko est un build
   « Atari ST » (TOS 1.4) qu'Hatari refuse aussi sur MegaSTE → utiliser `etos256us/fr` ou TOS 2.06.
 - **Registre Cache/CPU MegaSTE `$FF8E21` relisible** (port `IoMemTabMegaSTE_CacheCpuCtrl_WriteByte`) :
-  octet latché (bit0 = cache, bit1 = vitesse 8/16 MHz) avec la contrainte matérielle « cache
+  octet latché (bit0 = cache, bit1 = vitesse 8/16 MHz, [B] Atari MegaSTe Service Manual § 2.2.6.4) avec la contrainte matérielle « cache
   impossible à 8 MHz » (bit0 forcé à 0 si bit1=0). Reset = 0.
 - **SCU réinitialisé au reset** (port `SCU_Reset`) : `Scu::reset(bool cold)` remet `SysIntMask`/
   `VmeIntMask`/états à 0 (le SCU masque tout jusqu'à reprogrammation par l'OS), GPR1=0x01, GPR2

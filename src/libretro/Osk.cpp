@@ -6,9 +6,10 @@
 //  part et d'autre de l'espace, Return d'une rangée, \ à sa droite), bloc curseur
 //  surmonté de Help et Undo, pavé numérique à parenthèses. Scancodes : ceux de la table
 //  du GUI (src/gui/KeyboardWindow.cpp) et de l'adaptateur (scancodeFor).
-//  [E] Géométrie dessinée de mémoire d'après les photos du clavier ST (largeurs
-//      arrondies au quart de touche) ; seule la POSITION relative des touches compte
-//      pour la navigation, pas leurs cotes. Tranché par : une photo cotée du clavier.
+//  [B] Ordre et position des touches : dessin du clavier américain, Mega STE Owner's Manual rév. B (1991), PDF p. 16
+//      (p. 2-8), sha256 85eceba6. [F] Largeurs approchées, arrondies au quart de touche (écarts : cf.
+//      src/gui/StKeyboardLayout.cpp) ; seule la POSITION relative compte pour la navigation. Tranché par : une photo
+//      cotée du clavier du 520/1040 ST.
 //  La touche ISO $60 (< > à gauche de Z) n'existe que si la ROM lui donne un caractère :
 //  absente des tables US, présente des tables UK, DE, FR, ES (relevé ci-dessous).
 //

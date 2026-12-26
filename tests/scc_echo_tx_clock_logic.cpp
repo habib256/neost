@@ -42,6 +42,7 @@ bool testSccEchoTxClock() {
     const int second[] = {44, 66, 80};
     for (int channel = 0; channel < 2; ++channel) {
         for (int rxSource = 0; rxSource < 3; ++rxSource) {
+            if (!channel && rxSource == 1) continue; // /TRxCA : horloge du LAN, absente ici
             for (int txSource = 0; txSource < 4; ++txSource) {
                 EchoClockRig rig(channel);
                 rig.write(11, uint8_t((rxSource << 5) | (((txSource + 1) % 4) << 3)));
@@ -75,6 +76,7 @@ bool testSccEchoTxClock() {
             }
         }
 
+        if (!channel) continue; // la suite reçoit sur /TRxC
         // Un vrai changement RX invalide toujours l'écho engagé, pas le suivant.
         EchoClockRig changed(channel);
         changed.write(11, 0x50);

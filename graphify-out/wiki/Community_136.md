@@ -1,78 +1,53 @@
 # Community 136
 
-> 108 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **App.hpp** (90 connections) — `src/gui/App.hpp`
-- **App.hpp** (62 connections) — `src/gui/App.hpp`
-- **debugger_tools_logic.cpp** (32 connections) — `tests/debugger_tools_logic.cpp`
-- **PaintModel.hpp** (28 connections) — `src/core/PaintModel.hpp`
-- **deque** (28 connections)
-- **PaintModel.hpp** (26 connections) — `src/core/PaintModel.hpp`
-- **map** (26 connections)
-- **GemdosHd.hpp** (24 connections) — `src/io/GemdosHd.hpp`
-- **optional** (20 connections)
-- **GemdosHd.hpp** (18 connections) — `src/io/GemdosHd.hpp`
-- **DisasmNav.hpp** (16 connections) — `src/core/DisasmNav.hpp`
-- **Symbols.hpp** (15 connections) — `src/core/Symbols.hpp`
-- **CompDisks.hpp** (15 connections) — `src/io/CompDisks.hpp`
-- **unordered_map** (15 connections)
-- **WatchList.hpp** (14 connections) — `src/core/WatchList.hpp`
-- **BreakList.hpp** (13 connections) — `src/core/BreakList.hpp`
-- **Rewind.hpp** (12 connections) — `src/core/Rewind.hpp`
-- **StepBack.hpp** (12 connections) — `src/core/StepBack.hpp`
-- **VideoRecorder.hpp** (12 connections) — `src/gui/VideoRecorder.hpp`
-- **GemdosContent.hpp** (12 connections) — `src/io/GemdosContent.hpp`
 - **debug_launch_logic.cpp** (11 connections) — `tests/debug_launch_logic.cpp`
-- **Rewind.hpp** (11 connections) — `src/core/Rewind.hpp`
-- **BreakList.hpp** (11 connections) — `src/core/BreakList.hpp`
-- **CartridgeKey.hpp** (10 connections) — `src/io/CartridgeKey.hpp`
-- **ElfDebug.hpp** (10 connections) — `src/core/ElfDebug.hpp`
-- *... and 83 more nodes in this community*
+- **DebugLaunch.hpp** (10 connections) — `src/core/DebugLaunch.hpp`
+- **UserLayouts.hpp** (9 connections) — `src/gui/UserLayouts.hpp`
+- **DebugLaunch.cpp** (7 connections) — `src/core/DebugLaunch.cpp`
+- **SmallRam** (6 connections) — `tests/debug_launch_logic.cpp`
+- **LoadSpec** (5 connections) — `src/core/DebugLaunch.hpp`
+- **resolveAddress()** (4 connections) — `src/core/DebugLaunch.cpp`
+- **testDebugLaunch()** (4 connections) — `tests/debug_launch_logic.cpp`
+- **parseHex()** (3 connections) — `src/core/DebugLaunch.cpp`
+- **parseLoadSpec()** (3 connections) — `src/core/DebugLaunch.cpp`
+- **string** (3 connections)
+- **check()** (2 connections) — `tests/debug_launch_logic.cpp`
+- **Memory** (1 connections) — `src/core/DebugLaunch.hpp`
+- **.read()** (1 connections) — `tests/debug_launch_logic.cpp`
+- **.write()** (1 connections) — `tests/debug_launch_logic.cpp`
+- **string** (1 connections)
+- **map** (1 connections)
+- **paint::Memory** (1 connections)
+- **SymbolLookup** (1 connections)
+- **path** (1 connections) — `src/core/DebugLaunch.hpp`
+- **where** (1 connections) — `src/core/DebugLaunch.hpp`
+- **SymbolLookup** (1 connections) — `src/core/DebugLaunch.hpp`
+- **bytes** (1 connections) — `tests/debug_launch_logic.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (95 shared connections)
-- [Community 405](Community_405.md) (72 shared connections)
-- [Community 899](Community_899.md) (68 shared connections)
-- [Community 1](Community_1.md) (18 shared connections)
-- [Community 228](Community_228.md) (11 shared connections)
-- [Community 185](Community_185.md) (8 shared connections)
-- [Community 418](Community_418.md) (7 shared connections)
-- [Community 98](Community_98.md) (7 shared connections)
-- [Community 213](Community_213.md) (7 shared connections)
-- [Community 85](Community_85.md) (6 shared connections)
-- [Community 275](Community_275.md) (6 shared connections)
-- [Community 770](Community_770.md) (6 shared connections)
+- [Community 757](Community_757.md) (12 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
+- [Community 392](Community_392.md) (4 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 746](Community_746.md) (1 shared connections)
 
 ## Source Files
 
-- `src/WorkstationBoot.hpp`
-- `src/core/BreakList.hpp`
 - `src/core/DebugLaunch.cpp`
-- `src/core/DisasmNav.hpp`
-- `src/core/ElfDebug.hpp`
-- `src/core/PaintModel.hpp`
-- `src/core/Profiler.cpp`
-- `src/core/Profiler.hpp`
-- `src/core/Rewind.hpp`
-- `src/core/StepBack.hpp`
-- `src/core/Symbols.hpp`
-- `src/core/WatchList.hpp`
-- `src/gui/App.hpp`
+- `src/core/DebugLaunch.hpp`
 - `src/gui/UserLayouts.hpp`
-- `src/gui/VideoRecorder.hpp`
-- `src/io/CartridgeKey.hpp`
-- `src/io/CompDisks.hpp`
-- `src/io/GemdosContent.hpp`
-- `src/io/GemdosHd.hpp`
-- `src/util/DesktopPointer.hpp`
+- `tests/debug_launch_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 611 (100%)
-- INFERRED: 2 (0%)
+- EXTRACTED: 49 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -304,8 +304,9 @@ def photo_report(cache: Path) -> int:
     cap = OUT_DIR / "h6a_etos.ppm"
     if cap.exists():
         e = capture_in_reference_frame(cap).convert("L"); ep = e.load()
-        t = trans(ep, 120, 36, 276, half=8)
-        stripes = trans(ep, 60, 36, 276, half=8)[-1]
+        # Jusqu'à la rangée 273 : les deux suivantes sont sous VBLANK, donc noires.
+        t = trans(ep, 120, 36, 274, half=8)
+        stripes = trans(ep, 60, 36, 274, half=8)[-1]
         print(f"  NeoST          : {(stripes - 34) / (t[2] - t[0]):.2f}  (period {t[2] - t[0]} lines)")
     return 0
 

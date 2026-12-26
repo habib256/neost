@@ -1,11 +1,12 @@
 # Community 431
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
 - **Banc différentiel Moira ↔ fx68k — le 68000 nu contre le RTL** (10 connections) — `docs/FX68K_BENCH.md`
 - **Migration vers Moira 6 : fautes de groupe 0** (4 connections) — `docs/FX68K_BENCH.md`
+- **Bus prêté à un DMA, BR/BG (2026-11-11)** (3 connections) — `docs/FX68K_BENCH.md`
 - **Autovecteur par VPA et E-clock (2026-11-04)** (1 connections) — `docs/FX68K_BENCH.md`
 - **Bus error et double faute (2026-11-10)** (1 connections) — `docs/FX68K_BENCH.md`
 - **Ce qui manque au banc** (1 connections) — `docs/FX68K_BENCH.md`
@@ -20,7 +21,8 @@
 ## Relationships
 
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 690](Community_690.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
@@ -28,8 +30,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (87%)
+- INFERRED: 2 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

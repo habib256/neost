@@ -1,26 +1,29 @@
 # Community 759
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.operator()()** (3 connections) — `src/core/NfHostFs.cpp`
-- **CloseDirectory** (2 connections) — `src/core/NfHostFs.cpp`
-- **HostDir** (2 connections) — `src/core/NfHostFs.cpp`
+- **keysFor()** (6 connections) — `src/libretro/InputMap.cpp`
+- **addDirectionKeys()** (4 connections) — `src/libretro/InputMap.cpp`
+- **keysBefore()** (4 connections) — `src/libretro/InputMap.cpp`
+- **array** (4 connections)
+- **saveState()** (3 connections) — `src/libretro/InputMap.cpp`
+- **put32()** (2 connections) — `src/libretro/InputMap.cpp`
 
 ## Relationships
 
-- [Community 497](Community_497.md) (2 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
+- [Community 294](Community_294.md) (5 shared connections)
+- [Community 425](Community_425.md) (4 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.cpp`
+- `src/libretro/InputMap.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

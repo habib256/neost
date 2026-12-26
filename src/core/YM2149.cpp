@@ -40,8 +40,10 @@ const std::array<uint8_t, 16> YM2149::kVolume4to5 = {
 // Hatari (Subsonic_IIR_HPF, [D] sound.c:379-396 @ f0736b24) : pôle = 1 - 64/32768 ≈ 0.99805, soit
 // fc ≈ 15 Hz à 48 kHz. Recentre le signal DAC unipolaire.
 // [B] YM2149 § 2 p. 8 : la sortie porte une composante continue d'environ 2 V.
-// [F] Le couplage AC du ST et sa coupure réelle ne sont pas établis ici. Tranché par : le schéma
-// de l'étage audio du ST, absent de extern/datasheets.
+// [B] Atari, schéma 1040ST C070787 rév. C, f. 1 (SHA-256 fbb75588…) : le ST l'ôte par C11, 100 µF
+// vers la base de Q1 (R10 5,1 kΩ, R9 10 kΩ), puis par C12, 47 µF. Déduit de C11 : coupure vers
+// 0,5 Hz ; sur STE (C300780-001 f. 5, 47 µF sur R507 1,8 kΩ), vers 2 Hz. Les 15 Hz restent donc un
+// choix d'émulateur ([D] Hatari sound.c:385-411 @ 36a8acf0).
 static constexpr double kHpfPole = 1.0 - 64.0 / 32768.0;
 
 namespace {
@@ -71,8 +73,11 @@ uint16_t tonePeriod(uint8_t hi, uint8_t lo) {
     return uint16_t(((hi & 0x0f) << 8) | lo);
 }
 
-// Bruit blanc : LFSR 17 étages, 2 taps (17,14) — YM2149_RndCompute, [D] sound.c:965-980 @ f0736b24,
-// qui les donne pour mesurés par D. Savinkoff. [B] YM2149 p. 4 dit seulement « pseudo-random ».
+// Bruit blanc : LFSR 17 étages, 2 taps (17,14) — [A] rapporté : Hatari sound.c:965-968 @ 36a8acf0,
+// « as measured by David Savinkoff » (YM2149, montage non décrit). [B] YM2149 p. 4 dit seulement « pseudo-random ».
+// [D] Même récurrence dans l'AY-3-8910, relevé au transistor sur des photos de la puce ouverte
+// (deathsoft et lvd, github.com/lvd2/ay-3-8910_reverse_engineered @ cf8d14db, rtl/ay_model.v,
+// `noise_reg[16] ^ noise_reg[13]`) : relevé de tiers, sur l'AY et non sur le YM2149.
 uint32_t rndCompute(uint32_t& rack) {
     if (rack & 1u) {
         rack = (rack >> 1) ^ 0x12000u;
@@ -100,6 +105,8 @@ float fixedToSample(int64_t v) {
 //  l'ancien modèle de circuit (YM2149_BuildModelVolumeTable) pour A/B à l'oreille.
 //  [B] YM2149 § 2 Fig. 1 p. 8 : pour une voie seule, loi logarithmique (.841 par pas de 5 bits,
 //  .707 par niveau fixe) ; rien sur le mélange des voies, que seul le câblage du ST détermine.
+//  [B] Ce câblage : schéma 1040ST C070787 rév. C, f. 1, ANALOG A, B et C reliées entre elles, R8
+//  1 kΩ à la masse ; STE C300780-001 rév. A, f. 2, même montage (R220 1 kΩ).
 //  Indexation identique des deux côtés : idx = A | B<<5 | C<<10 (≙ ymout5[Tone3Voices]),
 //  la table d'Hatari étant volumetable[C][B][A] → recopie plate 1:1.
 // -----------------------------------------------------------------------------
@@ -241,6 +248,8 @@ void YM2149::updateFromRegs(const uint8_t* r) {
 
 // PWMaliasFilter ([D] sound.c:468-494 @ f0736b24) : anti-repliement d'émulateur, signé D. Savinkoff,
 // sans composant du ST qui lui corresponde.
+// ⚠ [B] Schéma STE C300780-001 rév. A (SHA-256 408a1394…), f. 5 : le vrai STE filtre le YM par
+// R502 10 kΩ ∥ C506 1 nF, soit 15,9 kHz au premier ordre (déduit) : écart non corrigé.
 float YM2149::applyPwm250(float x0) {
     float y;
     if (x0 >= lpf250Y0_) {
@@ -255,12 +264,13 @@ float YM2149::applyPwm250(float x0) {
 
 // Passe-bas du condensateur C10 du STF. Il lisse les deux fronts, avec une coupure pour chacun : le YM tire
 // vers le haut à travers 207 ohms, R8 vers le bas à travers 759 ohms.
-// [D] sound.c:439-440 @ f0736b24 : C10 = 0,1 µF, 7693,7 Hz et 2096,6 Hz, calculés sur le schéma STF de déc. 1986.
+// [B] Atari, schéma 1040ST C070787 rév. C, f. 1 : C10 = 0,1 µF en parallèle sur R8 = 1 kΩ.
+// [D] sound.c:439-440 @ f0736b24 : 207 et 759 ohms, 7693,7 Hz et 2096,6 Hz, calculés sur ce schéma.
 // [D] sound.c:458,461 @ f0736b24 écrit ces coupures en coefficients pour Fs = 44,1 kHz, et sound.c:1117 @ f0736b24 les
 // applique à 250 kHz : ils y coupent vers 43 et 11 kHz. Ne pas réaligner : on garde le circuit, pas ses coefficients.
 // Ici, transposition bilinéaire à 250 kHz : K = tan(π·fc/Fs), b = K/(1+K), a = (1-K)/(1+K).
-// [F] Schéma lu de seconde main, et Hatari juge « a slightly lower frequency » plausible. Tranché par : le
-// spectre d'un créneau en sortie d'un vrai STF.
+// [F] L'impédance de sortie du YM n'est pas dans sa fiche, et Hatari juge « a slightly lower frequency »
+// plausible. Tranché par : le spectre d'un créneau en sortie d'un vrai STF.
 float YM2149::applyLpfStf250(float x0) {
     constexpr float kUpB = 0.08840989f, kUpA = 0.82318022f;       // 7693,7 Hz
     constexpr float kDownB = 0.02567611f, kDownA = 0.94864777f;   // 2096,6 Hz
@@ -316,7 +326,8 @@ uint16_t YM2149::tick250() {
         }
 
         // [B] YM2149 § (1) p. 5 : fT = fMaster / (16·TP), soit une bascule tous les TP pas 250 kHz ; TP = 0
-        // n'y est pas défini. [D] sound.c:1045-1048 @ f0736b24 : per=0 donné pour mesuré égal à per=1.
+        // n'y est pas défini. [A] rapporté : Hatari sound.c:27-28 @ 36a8acf0, « as measured on a real STF » :
+        // per=0 sonne comme per=1 pour la tonalité, le bruit et l'enveloppe.
         for (int ch = 0; ch < 3; ++ch) {
             toneCnt_[ch]++;
             if (toneCnt_[ch] >= tonePer_[ch]) {

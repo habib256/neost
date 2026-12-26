@@ -1,31 +1,39 @@
 # Community 597
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **ArrayMemory** (9 connections) — `tests/paint_model_logic.cpp`
-- **.ArrayMemory()** (2 connections) — `tests/paint_model_logic.cpp`
-- **.write()** (2 connections) — `tests/paint_model_logic.cpp`
-- **.read()** (1 connections) — `tests/paint_model_logic.cpp`
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **bytes** (1 connections) — `tests/paint_model_logic.cpp`
-- **romFrom** (1 connections) — `tests/paint_model_logic.cpp`
-- **Memory** (1 connections)
+- **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
+- **.attach()** (9 connections) — `src/io/Isp1160.hpp`
+- **.keyEvent()** (4 connections) — `src/io/Isp1160.hpp`
+- **.mouseEvent()** (4 connections) — `src/io/Isp1160.hpp`
+- **.setClock()** (4 connections) — `src/io/Isp1160.hpp`
+- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
+- **main()** (3 connections) — `tests/fuzz_devices.cpp`
+- **function** (2 connections)
+- **path** (2 connections)
+- **string** (1 connections)
+- **Kind** (1 connections)
 
 ## Relationships
 
-- [Community 746](Community_746.md) (3 shared connections)
+- [Community 45](Community_45.md) (7 shared connections)
+- [Community 503](Community_503.md) (5 shared connections)
+- [Community 69](Community_69.md) (5 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 53](Community_53.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/paint_model_logic.cpp`
+- `src/io/Isp1160.hpp`
+- `tests/fuzz_devices.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 18 (55%)
+- INFERRED: 15 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

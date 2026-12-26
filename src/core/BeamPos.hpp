@@ -6,8 +6,8 @@
 //  compteur vidéo (Shifter::beamPos) : (horloge − début de trame) ÷ cycles par ligne.
 //  Une ligne dure 512 cycles à 50 Hz, 508 à 60 Hz, 224 en haute résolution :
 //    [D] Hatari src/includes/video.h:47-48 @ 36a8acf0 (CYCLES_PER_LINE_50HZ 512, _60HZ 508) ;
-//    [D] MiSTery gstmcu/hdl/gstmcu.v:796-816 @ a00deb5 : compteur horizontal `hsc` à
-//        2 MHz (m2clock_en_p, 4 cycles CPU), rechargé à 127 depuis 0 (PAL) ou 1 (NTSC),
+//    [B] ST-4081 feuille 26 (ST4081S.PDF, sha256 935c4dd9) : compteur horizontal à
+//        2 MHz (4 cycles CPU), rechargé à 127 depuis 0 (PAL) ou 1 (NTSC),
 //        soit 128 ou 127 positions : 512 ou 508 cycles.
 //  La fenêtre affichée est la géométrie NOMINALE de la trame (Shifter::Geometry : début
 //  et fin de Display-Enable, première ligne affichée) ; une bordure ouverte par le

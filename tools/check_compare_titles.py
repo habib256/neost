@@ -109,6 +109,21 @@ class MeasurementCases(unittest.TestCase):
         diff, _, _ = compare_titles.best_match(self.work, 1, args, ref)
         self.assertEqual(diff, 100 / 40000)
 
+    def test_vblank_rows_do_not_count_when_blanked(self):
+        args = SimpleNamespace(offset=0, window=0, step=1)
+        ref = Image.new("RGB", (416, 276), (10, 20, 30))
+        other = ref.copy()
+        ref.paste((0, 0, 0), (0, 274, 416, 276))
+        other.save(self.work / "000001.png")
+        self.assertEqual(compare_titles.best_match(self.work, 1, args, ref)[0], 0)
+        # Un dessin dans ces lignes, ou une rangée 273 noire, reste un écart.
+        other.putpixel((5, 275), (0, 0, 9))
+        other.save(self.work / "000001.png")
+        self.assertGreater(compare_titles.best_match(self.work, 1, args, ref)[0], 0)
+        Image.new("RGB", (416, 276), (10, 20, 30)).save(self.work / "000001.png")
+        ref.paste((0, 0, 0), (0, 273, 416, 274))
+        self.assertEqual(compare_titles.best_match(self.work, 1, args, ref)[0], 100 / 276)
+
     def test_replay_requires_measurable_frames(self):
         for frames, metrics, limit in (([], {}, 0), ([1], {"1": {"diff": float("nan")}}, 0),
                                        ([1], {"1": {"diff": 100}}, float("nan"))):

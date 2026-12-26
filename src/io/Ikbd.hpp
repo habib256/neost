@@ -5,12 +5,15 @@
 //    « MC6850 § x p. n » : MC6850 ACIA (Motorola, DS9493R4, 1985), extern/datasheets/MC6850.pdf
 //      (sha256 294a8b9f557d03a2a7f4d736d060244f39216dad2d5479d2e47954feb4f34655).
 //      Page du PDF = page imprimée.
+//    « IKBD § x p. n » : Atari, Intelligent Keyboard (ikbd) Protocol, 26 février 1985,
+//      extern/datasheets/Atari_IKBD_Protocol_1985-02-26.pdf (sha256 7259088e). Page du PDF = page imprimée.
+//    « Spéc. ST 1986 » et schémas des cartes : cf. Mfp.hpp.
 //
 //  Le clavier ST est un micro-contrôleur intelligent (IKBD) relié au 68000 par
-//  une liaison série à travers une ACIA 6850 ([D] Hatari acia.c:70-71 @ f0736b24 : $FFFC00
-//  contrôle/statut, $FFFC02 données). L'IKBD envoie des scancodes : "make" à l'appui, make|0x80
+//  une liaison série à travers une ACIA 6850 ([B] Spéc. ST 1986, PDF p. 32 (p. 30) : $FFFC00
+//  contrôle/statut, $FFFC02 données). [B] IKBD § 3 p. 1 : scancodes "make" à l'appui, make|0x80
 //  au relâchement. [B] MC6850 § Interrupt Request p. 6 : quand un octet est reçu et que RIE est armé,
-//  l'ACIA tire sa ligne d'IRQ. [D] Elle aboutit à GPIP4 du MFP : Hatari acia.c:369-370 @ f0736b24.
+//  l'ACIA tire sa ligne d'IRQ. [B] Elle aboutit à GPIP4 du MFP : schémas 520ST, 1040ST, Mega ST, STE.
 //  [B] GPIP4 = canal 6 : MC68901 Table 3-1 p. 3-1 → interruption niveau 6.
 //
 //  NeoST modélise : la file de réception, les bits de statut ACIA, et juste ce
@@ -69,6 +72,9 @@ public:
     // IKBD_Boot_ROM) ne vide que le tampon de sortie du firmware : un octet déjà
     // engagé dans le registre à décalage arrivait quand même APRÈS le reset.
     void    resetHw(bool cold = false);
+    // Reset de la machine sans ligne vers le clavier (Mega ST, Mega STE, TT) : ni le 6301 ni l'ACIA
+    // ne bougent, seule la ligne IRQ de l'ACIA est republiée au MFP qui vient d'être remis.
+    void    republishAcia() { raiseIfReady(); }
 
     // Échéance CPU→IKBD : transfert TDR→TSR ou réception du bit de stop.
     void    onTxEmpty();
@@ -80,11 +86,12 @@ public:
     // Échéance : un octet série IKBD → ACIA est arrivé (~10240 cycles après son
     // départ de la file) → il devient le RDR courant ([B] MC6850 § Receive Data Register p. 7 :
     // RDRF=1 au caractère complet, IRQ ACIA). Cette
-    // CADENCE est celle du SCI d'Hatari ([D] ikbd.c:1035 @ f0736b24 : 1024 cycles/bit à 7812,5 bauds) ; des
+    // CADENCE est celle du SCI d'Hatari ([D] ikbd.c:1035 @ f0736b24 : 1024 cycles/bit à 7812,5 bauds).
     // [B] HD6301/HD6303 Series Handbook (Hitachi, 1989), table 2-6-1 p. 153, sha256 dbee534e… : avec
     // un quartz de 4,0 MHz, E÷128 donne 128 µs par bit, soit 1026,7 cycles du CPU PAL et non 1024
-    // (Hatari suppose un CPU à 8 MHz tout rond). [F] Le quartz de l'IKBD n'est pas sourcé ici :
-    // tranché par le schéma de la carte ST ou le document Atari du protocole IKBD.
+    // (Hatari suppose un CPU à 8 MHz tout rond). [B] Le quartz de l'IKBD est de 4 MHz : clavier Mega ST C100264
+    // rév. 2, Y1 (Atari_Mega_ST_Schematic.pdf, PDF p. 2, sha256 40e9e827) ; « 1 MHz HD6301V1 », soit E, sur le ST :
+    // Spéc. ST 1986 § 5.1, PDF p. 14 (p. 12). La valeur exacte est donc 1026,7 ; 1024 reste une approximation. Des
     // jeux (Vroom) synchronisent leur parseur de paquets souris dessus — une
     // livraison instantanée des 3 octets leur fait confondre dx et dy.
     // [F] La fiche ne date pas RDRF : le suréchantillonnage /64 (§ Receive p. 6) et § Receiver Overrun p. 8

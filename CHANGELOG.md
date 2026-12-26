@@ -6,6 +6,39 @@ l'ordre inverse. Version courante : **0.7.9**.
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
 
+## Après la 0.7.9
+
+- **Le matériel d'après les documents d'Atari (2026-12-26)**. Une trentaine de
+  schémas, fiches et manuels d'époque ont été relus en image, et leurs
+  empreintes ajoutées à `tools/setup_silicon_refs.sh`. Là où ils
+  contredisaient NeoST, le code a changé :
+  - *Vidéo* : les lignes sous BLANK et VBLANK sortent noires, quelle que soit
+    la palette (deux lignes en bas en 50 Hz, 34 en 60 Hz). En monochrome, seul
+    le bit 0 de la couleur 0 inverse l'image.
+  - *Son* : le YM du STE et du Mega STE tourne à 250 331 Hz au lieu de 250 663.
+    Graves et aigus du LMC1992 suivent sa fiche ; ceux du Mega STE, ses
+    condensateurs de 4,7 nF. Un accès au YM coûte un cycle d'attente, d'après les
+    plans du STE, et non quatre par instruction : `CLR` et `TAS` retrouvent leur
+    durée relevée sur STF. Chaque accès aux ACIA attend l'horloge E du 68000, et
+    non le premier de l'instruction seulement.
+  - *Cartes* : la ligne BUSY de l'imprimante atteint l'entrée du Timer A sur ST
+    et Mega ST. L'instruction RESET n'atteint plus le clavier des Mega ST,
+    Mega STE et TT. Une adresse vide du Mega STE coûte 128 cycles de bus.
+    Le réglage « auto » donne au Mega ST son unique quartz.
+  - *Disques* : après une lecture ACSI, les octets qui ne remplissent pas un
+    bloc de 16 restent dans la FIFO. La bascule du sens efface l'erreur DMA.
+    Le 5380 suit sa fiche sur la perte de BSY, RST et le mode DMA.
+  - *Falcon* : la SRAM du DSP reste coupée après un reset jusqu'à la première
+    écriture de l'hôte, et Y:$FFC0-$FFFF y retombe. Masque Microwire,
+    `$FF893C-$FF893F` et `$FF82C2` en mono suivent les notes d'Atari.
+  - *FPU* : les nombres « unnormal » du 68881 sont normalisés avant le calcul.
+  - *Série* : CTS est au repos sans câble, /TRxCA n'a plus d'horloge fictive et le
+    premier Zero Count du SCC part deux coups plus tard. L'interrupteur VME du
+    Mega STE lève l'IRQ3.
+  - *Périphériques* : codes de résultat, `ATZ`, `ATH1` et S25 du modem Hayes ;
+    `ESC ! # % &`, DEL et CAN de la FX-80 ; CD-ROM, Nova, NetUSBee et MTC.
+  Les affirmations sans source passent de 33 à 9 dans le code.
+
 ## 0.7.9 — Débogueur complet, Paint editor, Workstation en un clic, serveur MCP (2026-12-20)
 
 - **2026-12-20 — Plein écran.** Sur le Web, le bouton **Full screen** et Alt+Entrée

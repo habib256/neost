@@ -1,43 +1,30 @@
 # Community 697
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **ShownLine** (11 connections) — `src/gui/PaintEditor.cpp`
-- **.inspectLine()** (8 connections) — `src/core/Shifter.hpp`
-- **loggedLines()** (8 connections) — `src/gui/PaintEditor.cpp`
-- **vector** (3 connections)
-- **Shifter** (1 connections)
-- **base** (1 connections) — `src/gui/PaintEditor.cpp`
-- **bytes** (1 connections) — `src/gui/PaintEditor.cpp`
-- **exact** (1 connections) — `src/gui/PaintEditor.cpp`
-- **row** (1 connections) — `src/gui/PaintEditor.cpp`
-- **winL** (1 connections) — `src/gui/PaintEditor.cpp`
-- **winR** (1 connections) — `src/gui/PaintEditor.cpp`
-- **x0** (1 connections) — `src/gui/PaintEditor.cpp`
+- **CustomW** (8 connections) — `src/io/Ikbd.hpp`
+- **CW_AS** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_BOOT** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_DRAGONNELS** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_FROGGIES** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_IGNORE** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_NONE** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 182](Community_182.md) (6 shared connections)
-- [Community 357](Community_357.md) (2 shared connections)
-- [Community 5](Community_5.md) (2 shared connections)
-- [Community 454](Community_454.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
-- [Community 625](Community_625.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
-- `src/gui/PaintEditor.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (74%)
-- INFERRED: 7 (26%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

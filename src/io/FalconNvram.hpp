@@ -22,8 +22,9 @@ public:
     // Broche RESET : mise sous tension seulement (cf. ci-dessus).
     void reset();
     uint8_t index() const { return index_; }
-    // [F] Les six bits d'adresse utiles sont décodés ; les miroirs au-delà
-    // de $3F restent à mesurer sur la carte Falcon.
+    // [B] Dallas DS12887 rév. 022798, p. 1 : ses 64 octets de plus que le DS1287 se
+    // choisissent par AD6 ; déduit : le DS1287 n'a que six bits d'adresse utiles. [F] Les
+    // miroirs au-delà de $3F restent à mesurer sur la carte Falcon.
     void select(uint8_t index) { index_ = index & 0x3F; }
     uint8_t read(Rtc* clock);
     void write(uint8_t value, Rtc* clock);
