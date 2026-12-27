@@ -1,27 +1,29 @@
 # Community 824
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **inject()** (5 connections) — `src/core/DebugLaunch.cpp`
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **Memory** (1 connections)
+- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
+- **encode()** (2 connections) — `src/io/Mc146818.hpp`
+- **encodeHour()** (2 connections) — `src/io/Mc146818.hpp`
+- **alarmMatches()** (1 connections) — `src/io/Mc146818.hpp`
+- **periodicTicks()** (1 connections) — `src/io/Mc146818.hpp`
 
 ## Relationships
 
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 746](Community_746.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DebugLaunch.cpp`
+- `src/io/Mc146818.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

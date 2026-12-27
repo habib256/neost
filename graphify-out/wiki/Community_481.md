@@ -29,9 +29,10 @@
 
 - [Community 182](Community_182.md) (8 shared connections)
 - [Community 757](Community_757.md) (4 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
 - [Community 185](Community_185.md) (3 shared connections)
 - [Community 746](Community_746.md) (2 shared connections)
+- [Community 756](Community_756.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 - [Community 593](Community_593.md) (1 shared connections)
 - [Community 98](Community_98.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)

@@ -1,30 +1,33 @@
 # Community 778
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **FrameGeometry** (10 connections) — `src/core/Shifter.hpp`
-- **ah** (1 connections) — `src/core/Shifter.hpp`
-- **h** (1 connections) — `src/core/Shifter.hpp`
-- **w** (1 connections) — `src/core/Shifter.hpp`
-- **x** (1 connections) — `src/core/Shifter.hpp`
-- **y** (1 connections) — `src/core/Shifter.hpp`
+- **Scan** (8 connections) — `src/gui/RomsWindow.cpp`
+- **rescan()** (4 connections) — `src/gui/RomsWindow.cpp`
+- **string** (2 connections)
+- **vector** (1 connections)
+- **dir** (1 connections) — `src/gui/RomsWindow.cpp`
+- **done** (1 connections) — `src/gui/RomsWindow.cpp`
+- **keyboard** (1 connections) — `src/gui/RomsWindow.cpp`
+- **roms** (1 connections) — `src/gui/RomsWindow.cpp`
 
 ## Relationships
 
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `src/gui/RomsWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

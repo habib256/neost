@@ -1,34 +1,36 @@
 # Community 683
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
-- **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **printed** (1 connections) — `tests/psg_reset_logic.cpp`
-- **psg** (1 connections) — `tests/psg_reset_logic.cpp`
+- **quantize()** (11 connections) — `src/util/PaintImage.cpp`
+- **resizeImage()** (11 connections) — `src/util/PaintImage.cpp`
+- **loadImage()** (7 connections) — `src/util/PaintImage.cpp`
+- **Image** (7 connections)
+- **mapPixels()** (6 connections) — `src/util/PaintImage.cpp`
+- **validImage()** (5 connections) — `src/util/PaintImage.cpp`
+- **linearLevels()** (4 connections) — `src/util/PaintImage.cpp`
+- **validSize()** (4 connections) — `src/util/PaintImage.cpp`
+- **toSrgb()** (3 connections) — `src/util/PaintImage.cpp`
+- **array** (1 connections)
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
+- [Community 191](Community_191.md) (17 shared connections)
+- [Community 575](Community_575.md) (5 shared connections)
+- [Community 289](Community_289.md) (1 shared connections)
+- [Community 753](Community_753.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/psg_reset_logic.cpp`
+- `src/util/PaintImage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 40 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

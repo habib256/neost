@@ -1147,3 +1147,45 @@ RTS. JSR ajoute au temps d’opération de 4 horloges le calcul de cible du
 index bref). Le format indexé complet reste à vérifier. Les tests
 `testTtCompareDisplacement` et `testTtSubroutineStack` chronomètrent
 les comparaisons et les allers-retours sur une pile alignée en TT-RAM.
+
+## MC68030, autres familles au tableau du manuel (2026-12-27)
+
+Même défaut que MOVE le 2026-12-10 : la colonne 68020 compte une horloge de plus par accès mémoire.
+[B] MC68030 UM, 3e éd. (sha256 `ec2a2e6c…`), cas cache, tableaux relus en image. Quand le modèle est M68030 ou
+M68EC030, le gestionnaire remplace sa table par `CYCLES_68020(adresse + opération)` ; les autres modèles gardent la leur.
+
+| Adresse (`Moira.h`) | Tableau | Gestionnaires |
+| --- | --- | --- |
+| `feaCache030` | § 11.6.1 | ADD, SUB, AND, OR, EOR, CMP, ADDA, SUBA, CMPA, ADDQ, SUBQ, NEG, NEGX, NOT, TST, bits `Dn,<ea>`, décalages en mémoire, MOVE vers CCR et SR |
+| `fieaCache030` | § 11.6.2 | ADDI, SUBI, ANDI, ORI, EORI, CMPI, bits `#,<ea>` |
+| `ceaCache030` | § 11.6.3 | CLR, Scc, TAS, LEA, PEA, MOVE depuis CCR et SR |
+| `cieaWord030` | § 11.6.4 | MOVEM |
+| `jeaCache030` | § 11.6.5 | JMP |
+| durée fixe | § 11.6.7, 11.6.10, 11.6.16 | ABCD, SBCD, ADDX, SUBX et CMPM en mémoire, EXG, LINK, UNLK, RTR, MOVE USP |
+
+Trois écarts étaient d'une autre nature :
+
+- **Décalages de registre** (§ 11.6.12, p. 11-45) : Moira ajoutait le nombre de bits à la durée. Le manuel dit qu'elle n'en
+  dépend pas, sauf LSd et ASR quand le compte dépasse la taille de la donnée. `LSL.L D0,D1` vaut 6 horloges pour tout compte
+  jusqu'à 32. Avec un compte immédiat : LSd et ASR 4, ASL et ROd 6, ROXd 12.
+- **Adressages doublement indirects** (§ 11.6.1, p. 11-27) : `penaltyCycles` comptait une horloge de trop par indirection.
+  `eaFull` retient le format complet pour les tableaux cea et ciea, dont la base y vaut 2 horloges de plus.
+- **MOVEM** : le calcul d'adresse, que `Cpu68k.cpp` ajoutait au premier accès du bus, est dans la durée. Une lecture de la
+  pile servie par le cache de données le paie donc aussi (12 + 4n pour `(An)+`). En écriture, `-(An)` coûte 2 et non 4.
+
+`cmpEaAdjustment030` disparaît, CMP et CMPA passant par `feaCache030`. CHK, CHK2, CMP2, champs de bits, CAS et MOVES
+restent sur la colonne 68020.
+
+**Multiplications et divisions** (§ 11.6.8, p. 11-41) : MUL.L 44, DIVS.W 56, DIVU.W 44, DIVS.L 90 et DIVU.L 78 (la colonne 68020
+comptait 84 pour les deux), plus `feaCache030` en `.W` ou `fieaCache030` en `.L`. [B] Le manuel donne des maxima, le temps réel dépend
+des données. MUL.W y vaut 28 ; un Falcon de série en met 26 pour `MULU.W D1,Dn` avec D1 = 2 ([A] rapporté : NemBench 2.1, 0,616 Mips
+et 8,007 Mips pour une instruction de 2 horloges, Xerus, atari-forum p. 212022). [F] `mulWord030` = 27, entre les deux
+(`TODO.md`, « 68030 : durée réelle des multiplications et divisions »).
+
+Garde : `testFalconFamilies` (`tests/bus030_logic.cpp`), 27 instructions en cache. `syncCyclePenalty` n'avance l'horloge que
+d'un nombre pair : une durée impaire se mesure sur deux exécutions, et cinq anciennes attentes ont été reprises ainsi.
+
+Mesures, avant → après : GEMBench 6 ([A] rapporté, exxos), Falcon VDI Graphics +7,1 → +2,1 % et Enquire +3,6 → +2,3 % ; TT
+Blitting +13,1 → +3,3 % sans cache et +17,2 → −3,7 % avec. En sens inverse, Falcon Dialog −1,0 → −2,4 %, VDI Text
+0 → −2,1 % et RAM −3,6 → −4,7 % ; TT RAM +0,7 → +3,9 % sans cache. Entracte : 16 795 tours, dans sa fenêtre. CoreMark Falcon
+16 MHz ST haute : 6,099 → 6,003, puis 6,041 avec les multiplications et divisions (fer 6,49).

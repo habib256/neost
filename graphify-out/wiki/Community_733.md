@@ -1,30 +1,31 @@
 # Community 733
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- **GemdosHd** (1 connections)
-- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Stream** (16 connections) — `src/io/IpfImage.cpp`
+- **.wrap()** (4 connections) — `src/io/IpfImage.cpp`
+- **.cell()** (4 connections) — `src/io/IpfImage.cpp`
+- **.weak()** (3 connections) — `src/io/IpfImage.cpp`
+- **.byte()** (3 connections) — `src/io/IpfImage.cpp`
+- **.raw16()** (2 connections) — `src/io/IpfImage.cpp`
+- **.timeAt()** (2 connections) — `src/io/IpfImage.cpp`
+- **n** (1 connections) — `src/io/IpfImage.cpp`
+- **start** (1 connections) — `src/io/IpfImage.cpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
+- [Community 610](Community_610.md) (6 shared connections)
+- [Community 426](Community_426.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_directory_entries_logic.cpp`
+- `src/io/IpfImage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 22 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

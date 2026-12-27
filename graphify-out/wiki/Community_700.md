@@ -1,40 +1,35 @@
 # Community 700
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
-- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
-- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
-- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
-- **hostKeyName()** (3 connections) — `src/gui/StKeys.cpp`
-- **setCountryFromTos()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
-- **utf8First()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
-- **positionalScancode()** (2 connections) — `src/gui/StKeys.cpp`
-- **setKeyNameHook()** (2 connections) — `src/gui/StKeys.cpp`
-- **symbolicDefault()** (2 connections) — `src/gui/StKeysSymbolic.cpp`
-- **KeyNameHook** (2 connections) — `src/gui/StKeys.hpp`
-- **vector** (1 connections)
+- **workstation_wallpaper.py** (12 connections) — `tools/workstation_wallpaper.py`
+- **landscape()** (7 connections) — `tools/workstation_wallpaper.py`
+- **relative_path()** (5 connections) — `tools/workstation_wallpaper.py`
+- **write()** (5 connections) — `tools/workstation_wallpaper.py`
+- **mix()** (3 connections) — `tools/workstation_wallpaper.py`
+- **palette()** (3 connections) — `tools/workstation_wallpaper.py`
+- **rgb()** (2 connections) — `tools/workstation_wallpaper.py`
+- **Path** (2 connections)
+- **span()** (1 connections) — `tools/workstation_wallpaper.py`
+- **Paysage original NeoST, au format MFDB natif de XaAES (mots 00RRGGBB).** (1 connections) — `tools/workstation_wallpaper.py`
+- **Crépuscule, reliefs et reflet. La partie haute gauche reste libre pour les…** (1 connections) — `tools/workstation_wallpaper.py`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 85](Community_85.md) (3 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 696](Community_696.md) (6 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
 - [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StKeys.cpp`
-- `src/gui/StKeys.hpp`
-- `src/gui/StKeysSymbolic.cpp`
+- `tools/workstation_wallpaper.py`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (76%)
-- INFERRED: 6 (24%)
+- EXTRACTED: 24 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

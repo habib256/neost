@@ -1,44 +1,45 @@
 # Community 485
 
-> 20 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
+- **vector** (7 connections)
+- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
+- **.baseBytes()** (2 connections) — `src/io/StxImage.hpp`
+- **data** (2 connections) — `src/io/StxImage.hpp`
+- **bitPos** (1 connections) — `src/io/StxImage.hpp`
+- **data** (1 connections) — `src/io/StxImage.hpp`
+- **dataMark** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
+- **used** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 264](Community_264.md) (5 shared connections)
-- [Community 593](Community_593.md) (4 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
+- [Community 546](Community_546.md) (2 shared connections)
+- [Community 764](Community_764.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_write_destination_logic.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

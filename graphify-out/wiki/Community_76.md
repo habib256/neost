@@ -1,60 +1,62 @@
 # Community 76
 
-> 71 nodes
+> 74 nodes
 
 ## Key Concepts
 
 - **loadContent()** (100 connections) — `src/libretro/neost_libretro.cpp`
 - **string** (54 connections)
-- **notify()** (33 connections) — `src/libretro/neost_libretro.cpp`
 - **mountHardDisk()** (26 connections) — `src/libretro/neost_libretro.cpp`
-- **optionValue()** (25 connections) — `src/libretro/neost_libretro.cpp`
 - **unpackArchive()** (22 connections) — `src/libretro/neost_libretro.cpp`
-- **logf()** (19 connections) — `src/libretro/neost_libretro.cpp`
 - **adoptStateMachine()** (18 connections) — `src/libretro/neost_libretro.cpp`
 - **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **checkMissingHardware()** (17 connections) — `src/libretro/neost_libretro.cpp`
 - **chooseTos()** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **Machine** (17 connections)
 - **extOf()** (16 connections) — `src/libretro/neost_libretro.cpp`
 - **floppyFile()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- **checkBootFailed()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **privateFolder()** (14 connections) — `src/libretro/neost_libretro.cpp`
 - **readM3u()** (13 connections) — `src/libretro/neost_libretro.cpp`
 - **vector** (13 connections)
-- **checkMissingMemory()** (12 connections) — `src/libretro/neost_libretro.cpp`
 - **lower()** (12 connections) — `src/libretro/neost_libretro.cpp`
 - **mountCd()** (12 connections) — `src/libretro/neost_libretro.cpp`
 - **mountInstalledDisks()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **privateCopy()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **path** (12 connections)
 - **mountPlayerFolder()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **neostSaveDir()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
 - **firmwarePath()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **tosLabel()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **firmwareInfo()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 46 more nodes in this community*
+- **mountGemDirectory()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **selectCartridge()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 49 more nodes in this community*
 
 ## Relationships
 
-- [Community 223](Community_223.md) (105 shared connections)
-- [Community 477](Community_477.md) (30 shared connections)
-- [Community 59](Community_59.md) (27 shared connections)
-- [Community 834](Community_834.md) (18 shared connections)
+- [Community 223](Community_223.md) (77 shared connections)
+- [Community 212](Community_212.md) (44 shared connections)
+- [Community 837](Community_837.md) (24 shared connections)
+- [Community 49](Community_49.md) (14 shared connections)
+- [Community 541](Community_541.md) (13 shared connections)
 - [Community 10](Community_10.md) (13 shared connections)
-- [Community 49](Community_49.md) (10 shared connections)
-- [Community 472](Community_472.md) (10 shared connections)
-- [Community 334](Community_334.md) (9 shared connections)
-- [Community 541](Community_541.md) (9 shared connections)
-- [Community 14](Community_14.md) (9 shared connections)
-- [Community 17](Community_17.md) (4 shared connections)
-- [Community 290](Community_290.md) (4 shared connections)
+- [Community 477](Community_477.md) (13 shared connections)
+- [Community 834](Community_834.md) (5 shared connections)
+- [Community 239](Community_239.md) (4 shared connections)
+- [Community 471](Community_471.md) (4 shared connections)
+- [Community 64](Community_64.md) (4 shared connections)
+- [Community 103](Community_103.md) (4 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/io/GemdosHd.hpp`
 - `src/libretro/neost_libretro.cpp`
+- `src/util/ImageKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 420 (81%)
-- INFERRED: 98 (19%)
+- EXTRACTED: 383 (80%)
+- INFERRED: 94 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

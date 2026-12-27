@@ -1,64 +1,65 @@
 # Community 86
 
-> 48 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **Cas tranchés — diagnostics de terrain** (35 connections) — `docs/CASE_STUDIES.md`
-- **.runFrame()** (18 connections) — `src/core/Machine.hpp`
 - **DEV.md — Guide développeur NeoST** (18 connections) — `DEV.md`
+- **Scu** (17 connections) — `src/io/Scu.hpp`
 - **Architecture** (8 connections) — `DEV.md`
+- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
 - **Framing** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **Démos Falcon et TT (2026-12-04)** (6 connections) — `docs/CASE_STUDIES.md`
-- **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
-- **Random** (5 connections) — `src/util/Spectrum512.cpp`
-- **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (4 connections) — `docs/CASE_STUDIES.md`
-- **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)** (2 connections) — `CHANGELOG.md`
-- **Pirates : l'écart d'intro est un tirage au hasard (2026-11-04)** (2 connections) — `CHANGELOG.md`
-- **Cubase Lite « figé » au chargement d'un morceau : le câble MIDI de bouclage (2026-08-21)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Switchblade : une VBL du TOS acquitte le READ TRACK du chargeur (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Systematic Error : le masque Microwire écrit en plein décalage (2026-11-11)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Vroom sous TOS 2.06 : la VBL désélectionne le lecteur pendant le chargement (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
-- **.next()** (1 connections) — `src/util/Spectrum512.cpp`
-- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Crop240** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Crop270** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Full** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **state** (1 connections) — `src/util/Spectrum512.cpp`
-- **Ajouter / modifier un composant** (1 connections) — `DEV.md`
-- **Bisect** (1 connections) — `DEV.md`
-- *... and 23 more nodes in this community*
+- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
+- **Disque dur GEMDOS (`GemdosHd`)** (5 connections) — `DEV.md`
+- **.wrScu()** (4 connections) — `src/core/Bus.hpp`
+- **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.rdScu()** (3 connections) — `src/core/Bus.hpp`
+- **.read8()** (3 connections) — `src/io/Scu.hpp`
+- **.syncState()** (3 connections) — `src/io/Scu.hpp`
+- **.read8()** (2 connections) — `src/core/MmuGlue.hpp`
+- **.write8()** (2 connections) — `src/core/MmuGlue.hpp`
+- **.write8()** (2 connections) — `src/io/Scu.hpp`
+- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.gatedLevel()** (1 connections) — `src/io/Scu.hpp`
+- **memConfig_** (1 connections) — `src/core/MmuGlue.hpp`
+- **gpr1** (1 connections) — `src/io/Scu.hpp`
+- **gpr2** (1 connections) — `src/io/Scu.hpp`
+- **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
+- **sysIntMask** (1 connections) — `src/io/Scu.hpp`
+- **sysIntState** (1 connections) — `src/io/Scu.hpp`
+- **vmeInterrupter** (1 connections) — `src/io/Scu.hpp`
+- **vmeIntMask** (1 connections) — `src/io/Scu.hpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 85](Community_85.md) (3 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 756](Community_756.md) (4 shared connections)
 - [Community 71](Community_71.md) (2 shared connections)
-- [Community 350](Community_350.md) (2 shared connections)
-- [Community 412](Community_412.md) (2 shared connections)
-- [Community 834](Community_834.md) (2 shared connections)
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 232](Community_232.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
+- [Community 594](Community_594.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 103](Community_103.md) (2 shared connections)
+- [Community 203](Community_203.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 143](Community_143.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `DEV.md`
-- `docs/CASE_STUDIES.md`
-- `src/core/Machine.hpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Bus.hpp`
+- `src/core/MmuGlue.hpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Scu.hpp`
 - `src/libretro/neost_libretro.cpp`
-- `src/util/Spectrum512.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (59%)
-- INFERRED: 43 (41%)
+- EXTRACTED: 52 (66%)
+- INFERRED: 27 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

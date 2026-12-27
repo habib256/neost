@@ -1,6 +1,6 @@
 # Community 94
 
-> 84 nodes
+> 80 nodes
 
 ## Key Concepts
 
@@ -8,9 +8,7 @@
 - **FalconAudio** (14 connections) — `src/core/AudioMix.hpp`
 - **.start()** (8 connections) — `src/audio/Audio.hpp`
 - **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
-- **FrameMixBuffers** (7 connections) — `src/core/AudioMix.hpp`
 - **.setLatencyMs()** (5 connections) — `src/audio/Audio.hpp`
-- **Mode kiosk — invariants d'implémentation (`gui/AppInit.cpp`, `gui/AppLoop.cpp`, `gui/KioskMenu.cpp`)** (5 connections) — `DEV.md`
 - **2. Installation** (5 connections) — `packaging/raspberry/README.md`
 - **Audio::Audio()** (4 connections) — `src/audio/Audio.cpp`
 - **.effectiveLatencyMs()** (4 connections) — `src/audio/Audio.hpp`
@@ -29,27 +27,28 @@
 - **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
 - **Crossbar** (2 connections) — `src/core/AudioMix.hpp`
 - **DmaSound** (2 connections) — `src/audio/Audio.hpp`
-- *... and 59 more nodes in this community*
+- **YM2149** (2 connections) — `src/audio/Audio.hpp`
+- **.stop()** (2 connections) — `src/audio/Audio.hpp`
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 49](Community_49.md) (10 shared connections)
-- [Community 541](Community_541.md) (6 shared connections)
-- [Community 128](Community_128.md) (5 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
+- [Community 541](Community_541.md) (17 shared connections)
+- [Community 757](Community_757.md) (10 shared connections)
+- [Community 128](Community_128.md) (6 shared connections)
 - [Community 486](Community_486.md) (4 shared connections)
-- [Community 822](Community_822.md) (3 shared connections)
-- [Community 183](Community_183.md) (3 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 350](Community_350.md) (2 shared connections)
 - [Community 225](Community_225.md) (2 shared connections)
+- [Community 555](Community_555.md) (2 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 875](Community_875.md) (1 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `DEV.md`
 - `packaging/raspberry/README.md`
 - `src/audio/Audio.cpp`
 - `src/audio/Audio.hpp`
@@ -59,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 119 (82%)
-- INFERRED: 26 (18%)
+- EXTRACTED: 112 (82%)
+- INFERRED: 24 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

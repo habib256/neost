@@ -1,58 +1,59 @@
 # Community 389
 
-> 37 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **import_atari_legend.py** (19 connections) — `tools/import_atari_legend.py`
-- **inspect_badmood.py** (15 connections) — `tools/inspect_badmood.py`
-- **LegendCases** (14 connections) — `tools/check_atari_legend.py`
-- **.export()** (13 connections) — `tools/check_atari_legend.py`
-- **csv** (11 connections)
-- **main()** (9 connections) — `tools/import_atari_legend.py`
-- **prepare_measurements.py** (9 connections) — `tools/prepare_measurements.py`
-- **inspect()** (8 connections) — `tools/inspect_badmood.py`
-- **make_catalogue()** (7 connections) — `tools/import_atari_legend.py`
-- **read_export()** (6 connections) — `tools/import_atari_legend.py`
-- **recognise()** (5 connections) — `tools/import_atari_legend.py`
-- **prepare()** (5 connections) — `tools/prepare_measurements.py`
-- **.test_zip_contains_second_mountable_disk()** (4 connections) — `tools/check_atari_legend.py`
-- **game_label()** (4 connections) — `tools/import_atari_legend.py`
-- **label()** (4 connections) — `tools/import_atari_legend.py`
-- **.test_archive_and_raw_image_agree()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_failed_publication_cleans_temp()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_literal_null_title()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_sql_whitespace_escapes()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_unterminated_final_insert()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_uppercase_dump_format()** (3 connections) — `tools/check_atari_legend.py`
-- **read_values()** (3 connections) — `tools/import_atari_legend.py`
-- **sql_tokens()** (3 connections) — `tools/import_atari_legend.py`
-- **buffer_changes()** (3 connections) — `tools/inspect_badmood.py`
-- **cpu_sample()** (3 connections) — `tools/inspect_badmood.py`
-- *... and 12 more nodes in this community*
+- **TosInfo** (21 connections) — `src/core/TosChoice.hpp`
+- **tosRunsMachine()** (13 connections) — `src/core/TosChoice.cpp`
+- **drawRomsWindow()** (13 connections) — `src/gui/RomsWindow.cpp`
+- **chosen()** (7 connections) — `src/gui/RomsWindow.cpp`
+- **romMachines()** (6 connections) — `src/core/FirmwareCatalog.cpp`
+- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
+- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
+- **Terminal sobre ; la page ROM choisit le modèle (2026-11-13)** (5 connections) — `CHANGELOG.md`
+- **refillThreshold()** (3 connections) — `src/core/Pacing.hpp`
+- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
+- **fadeStereo()** (2 connections) — `src/core/Pacing.hpp`
+- **firmwareRow()** (2 connections) — `src/gui/RomsWindow.cpp`
+- **vector** (1 connections)
+- **size_t** (1 connections)
+- **country** (1 connections) — `src/core/TosChoice.hpp`
+- **emuTos** (1 connections) — `src/core/TosChoice.hpp`
+- **ntsc** (1 connections) — `src/core/TosChoice.hpp`
+- **size** (1 connections) — `src/core/TosChoice.hpp`
+- **ver** (1 connections) — `src/core/TosChoice.hpp`
+- **App** (1 connections)
+- **ConfigUi** (1 connections)
 
 ## Relationships
 
-- [Community 562](Community_562.md) (14 shared connections)
-- [Community 41](Community_41.md) (8 shared connections)
-- [Community 557](Community_557.md) (4 shared connections)
-- [Community 327](Community_327.md) (4 shared connections)
-- [Community 565](Community_565.md) (4 shared connections)
-- [Community 696](Community_696.md) (3 shared connections)
-- [Community 204](Community_204.md) (3 shared connections)
-- [Community 244](Community_244.md) (2 shared connections)
+- [Community 49](Community_49.md) (8 shared connections)
+- [Community 141](Community_141.md) (8 shared connections)
+- [Community 608](Community_608.md) (5 shared connections)
+- [Community 604](Community_604.md) (5 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 212](Community_212.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
+- [Community 778](Community_778.md) (1 shared connections)
+- [Community 751](Community_751.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_atari_legend.py`
-- `tools/import_atari_legend.py`
-- `tools/inspect_badmood.py`
-- `tools/prepare_measurements.py`
+- `CHANGELOG.md`
+- `src/core/FirmwareCatalog.cpp`
+- `src/core/Pacing.hpp`
+- `src/core/TosChoice.cpp`
+- `src/core/TosChoice.hpp`
+- `src/gui/RomsWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 112 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 49 (71%)
+- INFERRED: 20 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

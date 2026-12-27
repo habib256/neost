@@ -1,41 +1,48 @@
 # Community 546
 
-> 16 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Row** (10 connections) — `src/core/Profiler.hpp`
-- **.byRoutine()** (10 connections) — `src/core/Profiler.hpp`
-- **.byAddress()** (8 connections) — `src/core/Profiler.hpp`
-- **Sort** (7 connections) — `src/core/Profiler.hpp`
-- **sortRows()** (6 connections) — `src/core/Profiler.cpp`
-- **vector** (3 connections)
-- **string** (1 connections)
-- **SymbolTable** (1 connections)
-- **addr** (1 connections) — `src/core/Profiler.hpp`
-- **count** (1 connections) — `src/core/Profiler.hpp`
-- **cycles** (1 connections) — `src/core/Profiler.hpp`
-- **lines** (1 connections) — `src/core/Profiler.hpp`
-- **name** (1 connections) — `src/core/Profiler.hpp`
-- **Address** (1 connections) — `src/core/Profiler.hpp`
-- **Count** (1 connections) — `src/core/Profiler.hpp`
-- **Cycles** (1 connections) — `src/core/Profiler.hpp`
+- **.loadOverlayBytes()** (14 connections) — `src/io/StxImage.hpp`
+- **.findTrack()** (11 connections) — `src/io/StxImage.hpp`
+- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
+- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **Track** (8 connections)
+- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
+- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
+- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
+- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
+- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
+- **Sector** (4 connections)
+- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
+- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
+- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
+- **rd32be()** (2 connections) — `src/io/StxImage.cpp`
+- **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 213](Community_213.md) (8 shared connections)
-- [Community 604](Community_604.md) (3 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
+- [Community 222](Community_222.md) (22 shared connections)
+- [Community 67](Community_67.md) (10 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 764](Community_764.md) (2 shared connections)
+- [Community 485](Community_485.md) (2 shared connections)
+- [Community 787](Community_787.md) (2 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Profiler.cpp`
-- `src/core/Profiler.hpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 47 (65%)
+- INFERRED: 25 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

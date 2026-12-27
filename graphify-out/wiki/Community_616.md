@@ -1,44 +1,40 @@
 # Community 616
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **HayesModem::poll()** (15 connections) — `src/net/HayesModem.cpp`
-- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
-- **.out()** (8 connections) — `src/net/HayesModem.hpp`
-- **.onDtr()** (6 connections) — `src/net/HayesModem.hpp`
-- **.busy()** (6 connections) — `src/net/HayesModem.hpp`
-- **.dtrDropped()** (3 connections) — `src/net/HayesModem.hpp`
-- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
-- **.sendConnect()** (3 connections) — `src/net/HayesModem.hpp`
-- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtr()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtrAsserted()** (3 connections) — `src/io/Scc.hpp`
-- **.pollRing()** (2 connections) — `src/net/HayesModem.hpp`
-- **toSt_** (2 connections) — `src/net/HayesModem.hpp`
+- **Pending** (12 connections) — `src/gui/TosInstall.cpp`
+- **RomInstall** (8 connections) — `src/core/FirmwareCatalog.hpp`
+- **string** (2 connections)
+- **vector** (1 connections)
+- **copy** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **ok** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **target** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **why** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **error** (1 connections) — `src/gui/TosInstall.cpp`
+- **from** (1 connections) — `src/gui/TosInstall.cpp`
+- **machines** (1 connections) — `src/gui/TosInstall.cpp`
+- **open** (1 connections) — `src/gui/TosInstall.cpp`
+- **plan** (1 connections) — `src/gui/TosInstall.cpp`
+- **rom** (1 connections) — `src/gui/TosInstall.cpp`
 
 ## Relationships
 
-- [Community 48](Community_48.md) (16 shared connections)
-- [Community 56](Community_56.md) (12 shared connections)
-- [Community 170](Community_170.md) (4 shared connections)
-- [Community 499](Community_499.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 875](Community_875.md) (1 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
+- [Community 141](Community_141.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 673](Community_673.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `src/core/FirmwareCatalog.hpp`
+- `src/gui/TosInstall.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (63%)
-- INFERRED: 20 (37%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

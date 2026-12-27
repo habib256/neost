@@ -1,30 +1,38 @@
 # Community 645
 
-> 8 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Transfer** (8 connections) — `src/core/NfVdi.cpp`
-- **.clip()** (2 connections) — `src/core/NfVdi.cpp`
-- **dx** (1 connections) — `src/core/NfVdi.cpp`
-- **dy** (1 connections) — `src/core/NfVdi.cpp`
-- **height** (1 connections) — `src/core/NfVdi.cpp`
-- **sx** (1 connections) — `src/core/NfVdi.cpp`
-- **sy** (1 connections) — `src/core/NfVdi.cpp`
-- **width** (1 connections) — `src/core/NfVdi.cpp`
+- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **vector** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 58](Community_58.md) (2 shared connections)
+- [Community 593](Community_593.md) (5 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 585](Community_585.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfVdi.cpp`
+- `tests/scc_echo_brg_config_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (84%)
+- INFERRED: 4 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

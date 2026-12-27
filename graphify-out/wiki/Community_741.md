@@ -1,28 +1,30 @@
 # Community 741
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **CPpmd7_Context_** (7 connections) — `extern/lzma/Ppmd7.h`
-- **CPpmd7_Context_Ref** (1 connections)
-- **NumStats** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Suffix** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Union2** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Union4** (1 connections) — `extern/lzma/Ppmd7.h`
-- **UInt16** (1 connections)
+- **Stage** (10 connections) — `src/WorkstationBoot.hpp`
+- **.label()** (2 connections) — `src/WorkstationBoot.hpp`
+- **Desktop** (1 connections) — `src/WorkstationBoot.hpp`
+- **EmuTos** (1 connections) — `src/WorkstationBoot.hpp`
+- **FreeMint** (1 connections) — `src/WorkstationBoot.hpp`
+- **GaveUp** (1 connections) — `src/WorkstationBoot.hpp`
+- **Off** (1 connections) — `src/WorkstationBoot.hpp`
+- **Ready** (1 connections) — `src/WorkstationBoot.hpp`
+- **Xaaes** (1 connections) — `src/WorkstationBoot.hpp`
 
 ## Relationships
 
-- [Community 305](Community_305.md) (1 shared connections)
+- [Community 381](Community_381.md) (3 shared connections)
 
 ## Source Files
 
-- `extern/lzma/Ppmd7.h`
+- `src/WorkstationBoot.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

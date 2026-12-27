@@ -204,5 +204,6 @@ Détail et preuves → `extern/moira/NEOST_VENDOR.md`. Origine des adaptations �
 | 2026-12-10 | MC68030, TT0/TT1.CI pris en compte avec TC.E à zéro avant tout accès aux tables. MC68030UM § 9.7.3, contrôle par le compteur MFP du Falcon et DSPBench 3.0b. |
 | 2026-12-11 | MC68030, immédiats arithmétiques, logiques et CMPI vers Dn, durée de lecture de l’opérande selon sa taille (MC68030 UM § 11.6.2 et 11.6.9). |
 | 2026-12-11 | Épingle `990e3d57`, PR #63 à #67. Les cinq nouveaux cas amont passent sur le cœur intégré (260 assertions). Les empreintes CPU, machine et état complet concordent avec le binaire précédent toutes les 20 trames pendant 200 trames sur ST (TOS 1.04 FR), TT (3.06 UK) et Falcon (4.04). |
+| 2026-12-27 | MC68030, autres familles au tableau du manuel (`feaCache030`, `fieaCache030`, `ceaCache030`, `cieaWord030`, `jeaCache030`, `eaFull`), multiplications et divisions (`mulWord030`), décalages de registre sans le nombre de bits, adressages doublement indirects ([B] MC68030 UM § 11.6). Tout est gardé par `C68020` et `is68030()` : le 68000 et le 68010 ne changent pas. |
 
 Le moyen le plus sûr : un `diff` de `extern/moira/Moira` contre le pin officiel, en mode 68000.

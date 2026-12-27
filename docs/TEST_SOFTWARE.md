@@ -440,13 +440,13 @@ Ika et shforstv démarrent sans disque dur virtuel; exécutables inchangés.
 | Production | Étalon(s) | Portée du verdict |
 |---|---|---|
 | Blue Period | `blue_period` | Effet observé identique à Hatari, grade D ; retour visuel utilisateur positif dans NeoST le 2026-11-15 |
-| Infinite Live of the Blitter | `infinite_live_blitter` | Capture isolée identique à Hatari, grade D ; utilisateur signale un nuage de points suspect et un clignotement du scroll final, à investiguer ; EmuTOS revient au bureau |
+| Infinite Live of the Blitter | `infinite_live_blitter` | Capture isolée identique à Hatari, grade D ; le nuage de points et le clignotement du scroll final viennent d'une interruption de la démo qui écrase A0 pendant les copies logicielles du TOS, et disparaissent quand le blitter est actif ([étude de cas](CASE_STUDIES.md#infinite-live--un-registre-écrasé-par-linterruption-de-la-démo-2026-12-27)) ; EmuTOS revient au bureau |
 | The Overscan Demos | `overscan_demos` | Menu/scroller comparé à Hatari (grade D). Les 244 pixels de fond en colonnes 410–411 des bandes stabilisées suivent le bord mesuré sur STfm WS3. |
 | Suretrip 49% | `suretrip49_tunnel` | Tunnel comparé à Hatari (grade D). Les colonnes 410 et 411 du bord stabilisé reprennent le fond (224 pixels différents hors LED). |
 | The LoSTE Screens | `loste_sowatt_st`, `loste_newyear_ste` | Fullscreens atteints sous TOS Atari, comparaison Hatari non tranchée ; EmuTOS bloque le chargement |
 | Ika I Compofylla | `ika_compofylla` | Motifs busdisplay et scroll après correction de l’historique CPU ; snapshot, phase matérielle à confirmer |
 | shforstv | `shforstv` | Forêt en mouvement depuis disquette AUTO, Espace à 2020 et capture à 2400. Accord avec Hatari hors des deux colonnes du bord stabilisé (520 pixels de fond sur STfm WS3). |
-| Punish Your Machine | `punish_your_machine`, `punish_your_machine_stcnx` | Crédits du menu ; écran ST Connexion (F8 du menu HELP, disque B à 10200) identique à Hatari au pixel, grade D, depuis le décompte engagé à l'arrêt du MFP (2026-12-05) ; autres parties non couvertes |
+| Punish Your Machine | `punish_your_machine`, `punish_your_machine_stcnx` | Crédits du menu ; logo devant le texte voulu par la démo ([étude de cas](CASE_STUDIES.md#punish-your-machine--le-logo-devant-le-texte-est-voulu-2026-12-27)) ; écran ST Connexion (F8 du menu HELP, disque B à 10200) identique à Hatari au pixel, grade D, depuis le décompte engagé à l'arrêt du MFP (2026-12-05) ; autres parties non couvertes |
 | what.if.game (SYNC, 2022) | `whatifgame` | Moteur à défilement de 4 pixels par la résolution 3 du Shifter (horloge arrêtée), identique à Hatari @ 36a8acf0 sur 17 points de 2600 à 9000, grade D ; ST 4 Mo, Espace à 700, capture à 4600 ; tourne aussi sous EmuTOS 192 Ko (page web) |
 
 Un snapshot vert signifie uniquement « comportement inchangé », même lorsque le

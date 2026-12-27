@@ -133,7 +133,18 @@ Moira::execShiftRg(u16 opcode)
         (I == Instr::ROL || I == Instr::ROR || I == Instr::ASL) ? 8 :
         (I == Instr::ROXL || I == Instr::ROXR) ? 12 : 6;
 
-        CYCLES(base + cnt);
+        // NEOST : [B] MC68030 UM 3e éd. § 11.6.12 p. 11-45, cas cache : la durée ne suit pas le
+        // nombre de bits, sauf LSd et ASR, plus longs quand il dépasse la taille de la donnée.
+        constexpr int in030 =
+        (I == Instr::ROL || I == Instr::ROR || I == Instr::ASL) ? 8 :
+        (I == Instr::ROXL || I == Instr::ROXR) ? 12 : 6;
+        constexpr int over030 = I == Instr::ASR ? 10 : (I == Instr::LSL || I == Instr::LSR) ? 8 : in030;
+
+        if (C == Core::C68020 && is68030()) {
+            CYCLES_68020((cnt > 8 * int(S) ? over030 : in030))
+        } else {
+            CYCLES(base + cnt);
+        }
     }
 
     FINALIZE
@@ -169,7 +180,16 @@ Moira::execShiftIm(u16 opcode)
         (I == Instr::ROL || I == Instr::ROR || I == Instr::ASL) ? 8 :
         (I == Instr::ROXL || I == Instr::ROXR) ? 12 : 6;
 
-        CYCLES(cycles);
+        // NEOST : [B] MC68030 UM 3e éd. § 11.6.12 p. 11-45, cas cache.
+        constexpr int cycles030 =
+        (I == Instr::ROL || I == Instr::ROR || I == Instr::ASL) ? 6 :
+        (I == Instr::ROXL || I == Instr::ROXR) ? 12 : 4;
+
+        if (C == Core::C68020 && is68030()) {
+            CYCLES_68020(cycles030)
+        } else {
+            CYCLES(cycles);
+        }
     }
 
     FINALIZE
@@ -188,6 +208,11 @@ Moira::execShiftEa(u16 opcode)
     u32 result = shift<C, I, S>(1, data);
     looping<I>() ? noPrefetch<C>(4) : fetchIrc<C, POLL>();
     writeM<C, M, S, COMMIT_IRD>(ea, result);
+
+    // NEOST : MC68030, cas cache du tableau § 11.6.12 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((feaCache030<M, S>() + ((I == Instr::ASL || I == Instr::ROL || I == Instr::ROR) ? 6 : 4)))
+    } else {
 
     if constexpr (I == Instr::ROR || I == Instr::ROL) {
 
@@ -224,6 +249,7 @@ Moira::execShiftEa(u16 opcode)
         CYCLES_IX   ( 0,  0,  0,       18, 18, 12,        0,  0,  0)
         CYCLES_AW   ( 0,  0,  0,       16, 16,  9,        0,  0,  0)
         CYCLES_AL   ( 0,  0,  0,       20, 20,  9,        0,  0,  0)
+    }
     }
 
     FINALIZE
@@ -267,9 +293,15 @@ Moira::execAbcdEa(u16 opcode)
     looping<I>() ? noPrefetch<C>(4) : fetchIrc<C>();
     writeM<C, M, Byte, COMMIT_IRD>(ea2, result);
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.10 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((13))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_PD   (18, 18, 16,        0,  0,  0,        0,  0,  0)
+    }
 
     FINALIZE
 }
@@ -322,6 +354,11 @@ Moira::execAddEaRg(u16 opcode)
         looping<I>() ? noPrefetch<C>(6) : prefetch<C>();
     }
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.8 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((feaCache030<M, S>() + 2))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_DN   ( 4,  4,  2,        4,  4,  2,        8,  6,  2)
@@ -336,6 +373,7 @@ Moira::execAddEaRg(u16 opcode)
     CYCLES_DIPC (12, 12,  7,       12, 12,  7,       18, 18,  7)
     CYCLES_IXPC (14, 14,  9,       14, 14,  9,       20, 20,  9)
     CYCLES_IM   ( 8,  8,  4,        8,  8,  4,       16, 14,  6)
+    }
 
     FINALIZE
 }
@@ -362,6 +400,11 @@ Moira::execAddRgEa(u16 opcode)
 
     writeM<C, M, S, REVERSE | COMMIT_IRD>(ea, result);
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.8 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((feaCache030<M, S>() + 3))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_AI   (12, 12,  8,       12, 12,  8,       20, 20,  8)
@@ -371,6 +414,7 @@ Moira::execAddRgEa(u16 opcode)
     CYCLES_IX   (18, 18, 11,       18, 18, 11,       26, 26, 11)
     CYCLES_AW   (16, 16,  8,       16, 16,  8,       24, 24,  8)
     CYCLES_AL   (20, 20,  8,       20, 20,  8,       28, 28,  8)
+    }
 
     FINALIZE
 }
@@ -413,6 +457,11 @@ Moira::execAdda(u16 opcode)
         looping<I>() ? noPrefetch<C>(loopDelay) : prefetch<C>();
     }
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.8 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((feaCache030<M, S>() + (S == Word ? 4 : 2)))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_DN   ( 0,  0,  0,        8,  8,  2,        8,  6,  2)
@@ -427,6 +476,7 @@ Moira::execAdda(u16 opcode)
     CYCLES_DIPC ( 0,  0,  0,       16, 16,  7,       18, 18,  7)
     CYCLES_IXPC ( 0,  0,  0,       18, 18,  9,       20, 20,  9)
     CYCLES_IM   ( 0,  0,  0,       12, 12,  4,       16, 14,  6)
+    }
 
     FINALIZE
 }
@@ -501,6 +551,11 @@ Moira::execAddiEa(u16 opcode)
 
     writeOp<C, M, S, POLL | REVERSE | COMMIT_IRD>(dst, ea, result);
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.9 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((fieaCache030<M, S>() + 3))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_DN   (8,   8,  2,        8,  8,  2,       16, 14,  2)
@@ -512,6 +567,7 @@ Moira::execAddiEa(u16 opcode)
     CYCLES_AW   (20, 20,  8,       20, 20,  8,       32, 32,  8)
     CYCLES_AL   (24, 24,  8,       24, 24,  8,       36, 36,  8)
     CYCLES_IM   (22, 22, 11,       22, 22, 11,       34, 34, 11)
+    }
 
     FINALIZE
 }
@@ -596,6 +652,11 @@ Moira::execAddqEa(u16 opcode)
 
     writeOp<C, M, S, REVERSE | COMMIT_IRD>(dst, ea, result);
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.9 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((feaCache030<M, S>() + 3))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_AI   (12, 12,  8,       12, 12,  8,       20, 20,  8)
@@ -605,6 +666,7 @@ Moira::execAddqEa(u16 opcode)
     CYCLES_IX   (18, 18, 11,       18, 18, 11,       26, 26, 11)
     CYCLES_AW   (16, 16,  8,       16, 16,  8,       24, 24,  8)
     CYCLES_AL   (20, 20,  8,       20, 20,  8,       28, 28,  8)
+    }
 
     FINALIZE
 }
@@ -723,9 +785,15 @@ Moira::execAddxEa(u16 opcode)
         writeM<C, M, S, COMMIT_IRD>(ea2, result);
     }
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.10 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((9))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_PD   (18, 18, 12,       18, 18, 12,       30, 30, 12)
+    }
 
     FINALIZE
 }
@@ -782,6 +850,11 @@ Moira::execAndEaRg(u16 opcode)
         looping<I>() ? noPrefetch<C>(6) : prefetch<C>();
     }
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.8 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((feaCache030<M, S>() + 2))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_DN   ( 4,  4,  2,        4,  4,  2,        8,  6,  2)
@@ -795,6 +868,7 @@ Moira::execAndEaRg(u16 opcode)
     CYCLES_DIPC (12, 12,  7,       12, 12,  7,       18, 18,  7)
     CYCLES_IXPC (14, 14,  9,       14, 14,  9,       20, 20,  9)
     CYCLES_IM   ( 8,  8,  4,        8,  8,  4,       16, 14,  6)
+    }
 
     FINALIZE
 }
@@ -856,6 +930,11 @@ Moira::execAndRgEa(u16 opcode)
     
     writeOp<C, M, S, REVERSE | COMMIT_IRD>(dst, ea, result);
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.8 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((feaCache030<M, S>() + 3))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_AI   (12, 12,  8,       12, 12,  8,       20, 20,  8)
@@ -865,6 +944,7 @@ Moira::execAndRgEa(u16 opcode)
     CYCLES_IX   (18, 18, 11,       18, 18, 11,       26, 26, 11)
     CYCLES_AW   (16, 16,  8,       16, 16,  8,       24, 24,  8)
     CYCLES_AL   (20, 20,  8,       20, 20,  8,       28, 28,  8)
+    }
 
     FINALIZE
 }
@@ -932,6 +1012,11 @@ Moira::execAndiEa(u16 opcode)
 
     writeOp<C, M, S, REVERSE | COMMIT_IRD>(dst, ea, result);
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.9 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((fieaCache030<M, S>() + 3))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_AI   (16, 16,  8,       16, 16,  8,       28, 28,  8)
@@ -941,6 +1026,7 @@ Moira::execAndiEa(u16 opcode)
     CYCLES_IX   (22, 22, 11,       22, 22, 11,       34, 34, 11)
     CYCLES_AW   (20, 20,  8,       20, 20,  8,       32, 32,  8)
     CYCLES_AL   (24, 24,  8,       24, 24,  8,       36, 36,  8)
+    }
 
     FINALIZE
 }
@@ -1119,9 +1205,16 @@ Moira::execBitDxDy(u16 opcode)
     SYNC(c);
     if constexpr (I != Instr::BTST) writeD(dst, data);
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.13 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020(((I == Instr::BTST ? 4 : 6)))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_DN   (4+c,4+c, 4,        0,  0,  0,        0,  0,  0)
+    }
+
     FINALIZE
 }
 
@@ -1171,6 +1264,11 @@ Moira::execBitDxEa(u16 opcode)
 
     [[maybe_unused]] auto c = I == Instr::BTST ? 0 : I == Instr::BCLR && C == Core::C68010 ? 6 : 4;
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.13 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((feaCache030<M, S>() + (I == Instr::BTST ? 4 : 6)))
+    } else {
+
     //             00    10    20        00  10  20        00  10  20
     //             .b    .b    .b        .w  .w  .w        .l  .l  .l
     CYCLES_AI   ( 8+c,  8+c,    8,        0,  0,  0,        0,  0,  0)
@@ -1183,6 +1281,7 @@ Moira::execBitDxEa(u16 opcode)
     CYCLES_DIPC (12+c, 12+c,    9,        0,  0,  0,        0,  0,  0)
     CYCLES_IXPC (14+c, 14+c,   11,        0,  0,  0,        0,  0,  0)
     CYCLES_IM   ( 8+c,  8+c,    6,        0,  0,  0,        0,  0,  0)
+    }
 
     FINALIZE
 }
@@ -1210,9 +1309,16 @@ Moira::execBitImDy(u16 opcode)
     SYNC(c);
     if constexpr (I != Instr::BTST) writeD(dst, data);
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.13 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020(((I == Instr::BTST ? 4 : 6)))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_DN   (8+c,8+c, 4,        0,  0,  0,        0,  0,  0)
+    }
+
     FINALIZE
 }
 
@@ -1249,6 +1355,11 @@ Moira::execBitImEa(u16 opcode)
 
     [[maybe_unused]] auto c = I == Instr::BTST ? 0 : 4;
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.13 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((fieaCache030<M, Word>() + (I == Instr::BTST ? 4 : 6)))
+    } else {
+
     //             00    10    20        00  10  20        00  10  20
     //             .b    .b    .b        .w  .w  .w        .l  .l  .l
     CYCLES_AI   (12+c, 12+c,    8,        0,  0,  0,        0,  0,  0)
@@ -1260,6 +1371,8 @@ Moira::execBitImEa(u16 opcode)
     CYCLES_AL   (20+c, 20+c,    8,        0,  0,  0,        0,  0,  0)
     CYCLES_DIPC (16+c, 16+c,    9,        0,  0,  0,        0,  0,  0)
     CYCLES_IXPC (18+c, 18+c,   11,        0,  0,  0,        0,  0,  0)
+    }
+
     FINALIZE
 }
 
@@ -1997,6 +2110,11 @@ Moira::execClr(u16 opcode)
         writeOp<C, M, S>(dst, ea, 0);
     }
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.11 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((isRegMode(M) ? 2 : ceaCache030<M>() + 3))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_DN   ( 4,  4,  2,        4,  4,  2,        6,  6,  2)
@@ -2007,6 +2125,7 @@ Moira::execClr(u16 opcode)
     CYCLES_IX   (18, 14, 11,       18, 14, 11,       26, 20, 11)
     CYCLES_AW   (16, 12,  8,       16, 12,  8,       24, 16,  8)
     CYCLES_AL   (20, 14,  8,       20, 14,  8,       28, 20,  8)
+    }
 
     FINALIZE
 }
@@ -2018,8 +2137,6 @@ Moira::execCmp(u16 opcode)
 
     int src = _____________xxx(opcode);
     int dst = ____xxx_________(opcode);
-
-    if constexpr (C == Core::C68020) budget.penalty += cmpEaAdjustment030<M>();
 
     u32 ea, data;
     readOp<C, M, S, STD_AE_FRAME>(src, &ea, &data);
@@ -2040,6 +2157,11 @@ Moira::execCmp(u16 opcode)
         looping<I>() ? noPrefetch<C>(S == Long ? 4 : 2) : prefetch<C>();
     }
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.8 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((feaCache030<M, S>() + 2))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_DN   ( 4,  4,  2,        4,  4,  2,        6,  6,  2)
@@ -2054,6 +2176,7 @@ Moira::execCmp(u16 opcode)
     CYCLES_DIPC (12, 12,  7,       12, 12,  7,       18, 18,  7)
     CYCLES_IXPC (14, 14,  9,       14, 14,  9,       20, 20,  9)
     CYCLES_IM   ( 8,  8,  4,        8,  8,  4,       14, 14,  6)
+    }
 
     FINALIZE
 }
@@ -2065,8 +2188,6 @@ Moira::execCmpa(u16 opcode)
 
     int src = _____________xxx(opcode);
     int dst = ____xxx_________(opcode);
-
-    if constexpr (C == Core::C68020) budget.penalty += cmpEaAdjustment030<M>();
 
     u32 ea, data;
     readOp<C, M, S, STD_AE_FRAME>(src, &ea, &data);
@@ -2086,6 +2207,11 @@ Moira::execCmpa(u16 opcode)
         looping<I>() ? noPrefetch<C>(2) : prefetch<C>();
     }
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.8 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((feaCache030<M, S>() + 4))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_DN   ( 0,  0,  0,        6,  6,  4,        6,  6,  4)
@@ -2100,6 +2226,7 @@ Moira::execCmpa(u16 opcode)
     CYCLES_DIPC ( 0,  0,  0,       14, 14,  9,       18, 18,  9)
     CYCLES_IXPC ( 0,  0,  0,       16, 16, 11,       20, 20, 11)
     CYCLES_IM   ( 0,  0,  0,       10, 10,  6,       14, 14,  8)
+    }
 
     FINALIZE
 }
@@ -2154,6 +2281,11 @@ Moira::execCmpiEa(u16 opcode)
     cmp<C, S>(src, data);
     prefetch<C, POLL>();
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.9 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((fieaCache030<M, S>() + 2))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_DN   (8,   8,  2,        8,  8,  2,       14, 12,  2)
@@ -2166,6 +2298,7 @@ Moira::execCmpiEa(u16 opcode)
     CYCLES_AL   (20, 20,  6,       20, 20,  6,       28, 28,  6)
     CYCLES_DIPC ( 0, 16,  7,        0, 16,  7,        0, 24,  7)
     CYCLES_IXPC ( 0, 18,  9,        0, 18,  9,        0, 26,  9)
+    }
 
     FINALIZE
 }
@@ -2231,9 +2364,15 @@ Moira::execCmpm(u16 opcode)
         looping<I>() ? noPrefetch<C>(S == Long ? 2 : 0) : prefetch<C>();
     }
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.10 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((8))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_PI   (12, 12,  9,       12, 12,  9,       20, 20,  9)
+    }
 
     FINALIZE
 }
@@ -2566,9 +2705,15 @@ Moira::execExgDxDy(u16 opcode)
     prefetchLate<C, POLL>();
     SYNC(2);
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.7 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((4))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_IP   ( 0,  0,  0,        0,  0,  0,        6,  6,  2)
+    }
 
     FINALIZE
 }
@@ -2585,9 +2730,15 @@ Moira::execExgAxDy(u16 opcode)
     prefetchLate<C, POLL>();
     SYNC(2);
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.7 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((4))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_IP   ( 0,  0,  0,        0,  0,  0,        6,  6,  2)
+    }
 
     FINALIZE
 }
@@ -2604,9 +2755,15 @@ Moira::execExgAxAy(u16 opcode)
     prefetchLate<C, POLL>();
     SYNC(2);
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.7 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((4))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_IP   ( 0,  0,  0,        0,  0,  0,        6,  6,  2)
+    }
 
     FINALIZE
 }
@@ -2680,6 +2837,11 @@ Moira::execJmp(u16 opcode)
 
     changeOfFlow<C>();
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.5 et 11.6.16 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((jeaCache030<M>() + 4))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_AI   ( 0,  0,  0,        0,  0,  0,        8,  8,  4)
@@ -2689,6 +2851,7 @@ Moira::execJmp(u16 opcode)
     CYCLES_AL   ( 0,  0,  0,        0,  0,  0,       12, 12,  4)
     CYCLES_DIPC ( 0,  0,  0,        0,  0,  0,       10, 10,  5)
     CYCLES_IXPC ( 0,  0,  0,        0,  0,  0,       14, 14,  7)
+    }
 
     FINALIZE
 }
@@ -2854,6 +3017,11 @@ Moira::execLea(u16 opcode)
     if (isIdxMode(M)) SYNC(2);
     prefetch<C, POLL>();
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.16 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((ceaCache030<M>() + 2))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_DN   ( 0,  0,  0,        0,  0,  0,        0,  0,  0)
@@ -2867,6 +3035,7 @@ Moira::execLea(u16 opcode)
     CYCLES_AL   ( 0,  0,  0,        0,  0,  0,       12, 12,  6)
     CYCLES_DIPC ( 0,  0,  0,        0,  0,  0,        8,  8,  7)
     CYCLES_IXPC ( 0,  0,  0,        0,  0,  0,       12, 12,  9)
+    }
 
     FINALIZE
 }
@@ -2912,9 +3081,15 @@ Moira::execLink(u16 opcode)
 
     prefetch<C>();
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.16 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((S == Long ? 6 : 4))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_IP   ( 0,  0,  0,       16, 16,  5,        0,  0,  6)
+    }
 
     FINALIZE
 }
@@ -3783,6 +3958,11 @@ Moira::execMovemEaRg(u16 opcode)
     int cnt = std::popcount(mask);
     auto c = (C == Core::C68020 || S == Word) ? 4 * cnt : 8 * cnt;
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.7 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((cieaWord030<M>() + 8 + 4 * cnt))
+    } else {
+
     //           00  10  20        00    10    20        00    10    20
     //           .b  .b  .b        .w    .w    .w        .l    .l    .l
     CYCLES_AI   ( 0,  0,  0,     12+c, 12+c, 12+c,     12+c, 12+c, 12+c)
@@ -3793,6 +3973,7 @@ Moira::execMovemEaRg(u16 opcode)
     CYCLES_AL   ( 0,  0,  0,     20+c, 20+c, 12+c,     20+c, 20+c, 12+c)
     CYCLES_DIPC ( 0,  0,  0,     16+c, 16+c,  9+c,     16+c, 16+c,  9+c)
     CYCLES_IXPC ( 0,  0,  0,     18+c, 18+c, 11+c,     18+c, 18+c, 11+c)
+    }
 
     FINALIZE
 }
@@ -3897,6 +4078,11 @@ Moira::execMovemRgEa(u16 opcode)
     int cnt = std::popcount(mask);
     auto c = (C == Core::C68020 || S == Word) ? 4 * cnt : 8 * cnt;
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.7 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((cieaWord030<M>() + 2 + 4 * cnt))
+    } else {
+
     //           00  10  20        00    10    20        00    10    20
     //           .b  .b  .b        .w    .w    .w        .l    .l    .l
     CYCLES_AI   ( 0,  0,  0,      8+c,  8+c,  8+c,      8+c,  8+c,  8+c)
@@ -3905,6 +4091,7 @@ Moira::execMovemRgEa(u16 opcode)
     CYCLES_IX   ( 0,  0,  0,     14+c, 14+c, 11+c,     14+c, 14+c, 11+c)
     CYCLES_AW   ( 0,  0,  0,     12+c, 12+c,  8+c,     12+c, 12+c,  8+c)
     CYCLES_AL   ( 0,  0,  0,     16+c, 16+c,  8+c,     16+c, 16+c,  8+c)
+    }
 
     FINALIZE
 }
@@ -4155,6 +4342,11 @@ Moira::execMoveCcrEa(u16 opcode)
 
     writeStatusEa<C, M, S, AE_WRITE|AE_INC_PC>(dst, getCCR());
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.7 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((ceaCache030<M>() + 4))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_AI   ( 0,  0,  0,        0, 12,  8,        0,  0,  0)
@@ -4164,6 +4356,7 @@ Moira::execMoveCcrEa(u16 opcode)
     CYCLES_IX   ( 0,  0,  0,        0, 18, 11,        0,  0,  0)
     CYCLES_AW   ( 0,  0,  0,        0, 16,  8,        0,  0,  0)
     CYCLES_AL   ( 0,  0,  0,        0, 20,  8,        0,  0,  0)
+    }
 
     FINALIZE
 }
@@ -4189,6 +4382,11 @@ Moira::execMoveToCcr(u16 opcode)
         prefetch<C, POLL>();
     }
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.7 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((feaCache030<M, S>() + 4))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_DN   ( 0,  0,  0,       12, 12,  4,        0,  0,  0)
@@ -4202,6 +4400,7 @@ Moira::execMoveToCcr(u16 opcode)
     CYCLES_DIPC ( 0,  0,  0,       20, 20,  9,        0,  0,  0)
     CYCLES_IXPC ( 0,  0,  0,       22, 22, 11,        0,  0,  0)
     CYCLES_IM   ( 0,  0,  0,       16, 16,  6,        0,  0,  0)
+    }
 
     FINALIZE
 }
@@ -4223,9 +4422,15 @@ Moira::execMoveSrRg(u16 opcode)
     if constexpr (C == Core::C68000) SYNC(2);
     writeD<S>(dst, getSR());
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.7 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((4))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_DN   ( 0,  0,  0,        6,  4,  8,        0,  0,  0)
+    }
 
     FINALIZE
 }
@@ -4254,6 +4459,11 @@ Moira::execMoveSrEa(u16 opcode)
         writeStatusEa<C, M, S, AE_WRITE>(dst, getSR());
     }
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.7 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((ceaCache030<M>() + 4))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_DN   ( 0,  0,  0,        6,  4,  8,        0,  0,  0)
@@ -4264,6 +4474,7 @@ Moira::execMoveSrEa(u16 opcode)
     CYCLES_IX   ( 0,  0,  0,       18, 18, 15,        0,  0,  0)
     CYCLES_AW   ( 0,  0,  0,       16, 16, 12,        0,  0,  0)
     CYCLES_AL   ( 0,  0,  0,       20, 20, 12,        0,  0,  0)
+    }
 
     FINALIZE
 }
@@ -4297,6 +4508,11 @@ Moira::execMoveToSr(u16 opcode)
         prefetch<C, POLL>();
     }
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.7 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((feaCache030<M, S>() + 8))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_DN   ( 0,  0,  0,       12, 12,  8,        0,  0,  0)
@@ -4310,6 +4526,7 @@ Moira::execMoveToSr(u16 opcode)
     CYCLES_DIPC ( 0,  0,  0,       20, 20, 13,        0,  0,  0)
     CYCLES_IXPC ( 0,  0,  0,       22, 22, 15,        0,  0,  0)
     CYCLES_IM   ( 0,  0,  0,       16, 16, 10,        0,  0,  0)
+    }
 
     FINALIZE
 }
@@ -4329,9 +4546,15 @@ Moira::execMoveUspAn(u16 opcode)
     }
     writeA(an, getUSP());
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.7 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((4))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_IP   ( 0,  0,  0,        0,  0,  0,        4,  6,  2)
+    }
 
     FINALIZE
 }
@@ -4349,9 +4572,15 @@ Moira::execMoveAnUsp(u16 opcode)
     setUSP(readA(an));
     prefetch<C, POLL>();
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.7 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((4))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_IP   ( 0,  0,  0,        0,  0,  0,        4,  6,  2)
+    }
 
     FINALIZE
 }
@@ -4363,6 +4592,9 @@ Moira::execMuls(u16 opcode)
 
     execMulWord<C, I, M, S>(opcode);
 
+    if (C == Core::C68020 && is68030()) {   // NEOST : MC68030 UM § 11.6.8, cf. Moira.h
+        CYCLES_68020((mulWord030 + feaCache030<M, S>()))
+    } else {
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_DN   ( 0,  0,  0,       54,  32,  27,      0,  0,  0)
@@ -4376,6 +4608,7 @@ Moira::execMuls(u16 opcode)
     CYCLES_DIPC ( 0,  0,  0,       62,  40,  32,      0,  0,  0)
     CYCLES_IXPC ( 0,  0,  0,       64,  42,  34,      0,  0,  0)
     CYCLES_IM   ( 0,  0,  0,       58,  36,  29,      0,  0,  0)
+    }
 
     FINALIZE
 }
@@ -4387,6 +4620,9 @@ Moira::execMulu(u16 opcode)
 
     execMulWord<C, I, M, S>(opcode);
 
+    if (C == Core::C68020 && is68030()) {   // NEOST : MC68030 UM § 11.6.8, cf. Moira.h
+        CYCLES_68020((mulWord030 + feaCache030<M, S>()))
+    } else {
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_DN   ( 0,  0,  0,       54,  30,  27,      0,  0,  0)
@@ -4400,6 +4636,7 @@ Moira::execMulu(u16 opcode)
     CYCLES_DIPC ( 0,  0,  0,       62,  38,  32,      0,  0,  0)
     CYCLES_IXPC ( 0,  0,  0,       64,  40,  34,      0,  0,  0)
     CYCLES_IM   ( 0,  0,  0,       58,  34,  29,      0,  0,  0)
+    }
 
     FINALIZE
 }
@@ -4497,6 +4734,9 @@ Moira::execMull(u16 opcode)
             break;
     }
 
+    if (C == Core::C68020 && is68030()) {   // NEOST : MC68030 UM § 11.6.8, cf. Moira.h
+        CYCLES_68020((44 + (M == Mode::IM ? 6 : fieaCache030<M, Word>())))
+    } else {
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_DN   ( 0,  0,  0,        0,  0, 43,        0,  0, 43)
@@ -4510,6 +4750,7 @@ Moira::execMull(u16 opcode)
     CYCLES_DIPC ( 0,  0,  0,        0,  0, 48,        0,  0, 48)
     CYCLES_IXPC ( 0,  0,  0,        0,  0, 50,        0,  0, 50)
     CYCLES_IM   ( 0,  0,  0,        0,  0, 47,        0,  0, 47)
+    }
 
     FINALIZE
 }
@@ -4529,6 +4770,9 @@ Moira::execDivs(u16 opcode)
 
     } else {
 
+        if (C == Core::C68020 && is68030()) {   // NEOST : MC68030 UM § 11.6.8, cf. Moira.h
+            CYCLES_68020((56 + feaCache030<M, S>()))
+        } else {
         //           00  10  20        00  10  20        00  10  20
         //           .b  .b  .b        .w  .w  .w        .l  .l  .l
         CYCLES_DN   ( 0,  0,  0,      158,122, 56,        0,  0,  0)
@@ -4542,6 +4786,7 @@ Moira::execDivs(u16 opcode)
         CYCLES_DIPC ( 0,  0,  0,      166,130, 61,        0,  0,  0)
         CYCLES_IXPC ( 0,  0,  0,      168,132, 63,        0,  0,  0)
         CYCLES_IM   ( 0,  0,  0,      162,126, 58,        0,  0,  0)
+        }
     }
 
     FINALIZE
@@ -4562,6 +4807,9 @@ Moira::execDivu(u16 opcode)
 
     } else {
 
+        if (C == Core::C68020 && is68030()) {   // NEOST : MC68030 UM § 11.6.8, cf. Moira.h
+            CYCLES_68020((44 + feaCache030<M, S>()))
+        } else {
         //           00  10  20        00  10  20        00  10  20
         //           .b  .b  .b        .w  .w  .w        .l  .l  .l
         CYCLES_DN   ( 0,  0,  0,      140,108, 44,       0,  0,  0)
@@ -4575,6 +4823,7 @@ Moira::execDivu(u16 opcode)
         CYCLES_DIPC ( 0,  0,  0,      148,116, 49,       0,  0,  0)
         CYCLES_IXPC ( 0,  0,  0,      150,118, 51,       0,  0,  0)
         CYCLES_IM   ( 0,  0,  0,      144,112, 46,       0,  0,  0)
+        }
     }
 
     FINALIZE
@@ -4656,10 +4905,14 @@ Moira::execDivl(u16 opcode)
 {
     AVAILABILITY(Core::C68020)
 
+    const bool divlSigned = queue.irc & 0x0800;     // mot d'extension : DIVS.L ou DIVU.L
     bool divByZero = execDivLong<C, I, M, S>(opcode);
 
     if (!divByZero) {
 
+        if (C == Core::C68020 && is68030()) {   // NEOST : MC68030 UM § 11.6.8, cf. Moira.h
+            CYCLES_68020(((divlSigned ? 90 : 78) + (M == Mode::IM ? 6 : fieaCache030<M, Word>())))
+        } else {
         //           00  10  20        00  10  20        00  10  20
         //           .b  .b  .b        .w  .w  .w        .l  .l  .l
         CYCLES_DN   ( 0,  0,  0,        0,  0,  0,        0,  0, 84)
@@ -4673,6 +4926,7 @@ Moira::execDivl(u16 opcode)
         CYCLES_DIPC ( 0,  0,  0,        0,  0,  0,        0,  0, 89)
         CYCLES_IXPC ( 0,  0,  0,        0,  0,  0,        0,  0, 91)
         CYCLES_IM   ( 0,  0,  0,        0,  0,  0,        0,  0, 88)
+        }
 
     } else {
 
@@ -4866,6 +5120,11 @@ Moira::execNegEa(u16 opcode)
 
     writeOp<C, M, S, REVERSE | COMMIT_IRD>(dst, ea, result);
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.11 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((feaCache030<M, S>() + 3))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_AI   (12, 12,  8,       12, 12,  8,       20, 20,  8)
@@ -4875,6 +5134,7 @@ Moira::execNegEa(u16 opcode)
     CYCLES_IX   (18, 18, 11,       18, 18, 11,       26, 26, 11)
     CYCLES_AW   (16, 16,  8,       16, 16,  8,       24, 24,  8)
     CYCLES_AL   (20, 20,  8,       20, 20,  8,       28, 28,  8)
+    }
 
     FINALIZE
 }
@@ -5027,6 +5287,11 @@ Moira::execPea(u16 opcode)
         }
     }
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.16 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((ceaCache030<M>() + 4))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_AI   ( 0,  0,  0,        0,  0,  0,       12, 12,  9)
@@ -5036,6 +5301,7 @@ Moira::execPea(u16 opcode)
     CYCLES_AL   ( 0,  0,  0,        0,  0,  0,       20, 20,  9)
     CYCLES_DIPC ( 0,  0,  0,        0,  0,  0,       16, 16, 10)
     CYCLES_IXPC ( 0,  0,  0,        0,  0,  0,       20, 20, 12)
+    }
 
     FINALIZE
 }
@@ -5406,9 +5672,15 @@ Moira::execRtr(u16 opcode)
 
     changeOfFlow<C>();
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.16 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((12))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_IP   ( 0,  0,  0,        0,  0,  0,       20, 20, 14)
+    }
 
     FINALIZE
 }
@@ -5515,6 +5787,11 @@ Moira::execSccEa(u16 opcode)
         writeOp<C, M, S, COMMIT_IRD>(dst, ea, data);
     }
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.11 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((ceaCache030<M>() + 5))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_AI   (12, 12, 10,        0,  0,  0,        0,  0,  0)
@@ -5524,6 +5801,7 @@ Moira::execSccEa(u16 opcode)
     CYCLES_IX   (18, 18, 13,        0,  0,  0,        0,  0,  0)
     CYCLES_AW   (16, 16, 10,        0,  0,  0,        0,  0,  0)
     CYCLES_AL   (20, 20, 10,        0,  0,  0,        0,  0,  0)
+    }
 
     FINALIZE
 }
@@ -5690,6 +5968,11 @@ Moira::execTasEa(u16 opcode)
         SYNC(2);
     }
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.11 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((ceaCache030<M>() + 12))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_AI   (18, 18, 18,        0,  0,  0,        0,  0,  0)
@@ -5699,6 +5982,7 @@ Moira::execTasEa(u16 opcode)
     CYCLES_IX   (24, 24, 24,        0,  0,  0,        0,  0,  0)
     CYCLES_AW   (22, 22, 22,        0,  0,  0,        0,  0,  0)
     CYCLES_AL   (26, 26, 26,        0,  0,  0,        0,  0,  0)
+    }
 
     FINALIZE
 }
@@ -5843,6 +6127,11 @@ Moira::execTst(u16 opcode)
     looping<I>() ? noPrefetch<C>(S == Long ? 4 : 2) : prefetch<C, POLL>();
     if (looping<I>() && S == Long) loopModeDelay = 0;
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.11 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((feaCache030<M, S>() + 2))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_DN   ( 4,  4,  2,        4,  4,  2,        4,  4,  2)
@@ -5857,6 +6146,7 @@ Moira::execTst(u16 opcode)
     CYCLES_DIPC ( 0,  0,  7,        0,  0,  7,        0,  0,  7)
     CYCLES_IXPC ( 0,  0,  9,        0,  0,  9,        0,  0,  9)
     CYCLES_IM   ( 0,  0,  6,        0,  0,  6,        0,  0,  6)
+    }
 
     FINALIZE
 }
@@ -5886,9 +6176,15 @@ Moira::execUnlk(u16 opcode)
     if (an != 7) reg.sp += 4;
     prefetch<C>();
 
+    // NEOST : MC68030, cas cache du tableau § 11.6.16 (cf. Moira::feaCache030).
+    if (C == Core::C68020 && is68030()) {
+        CYCLES_68020((5))
+    } else {
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_IP   ( 0,  0,  0,       12, 12,  6,        0,  0,  0)
+    }
 
     FINALIZE
 }

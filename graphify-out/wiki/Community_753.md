@@ -1,10 +1,9 @@
 # Community 753
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **testAtariFiles()** (7 connections) — `tests/paint_image_logic.cpp`
 - **testPaintImage()** (6 connections) — `tests/paint_image_logic.cpp`
 - **testResize()** (6 connections) — `tests/paint_image_logic.cpp`
 - **check()** (5 connections) — `tests/paint_image_logic.cpp`
@@ -16,9 +15,10 @@
 
 ## Relationships
 
-- [Community 183](Community_183.md) (8 shared connections)
-- [Community 191](Community_191.md) (5 shared connections)
+- [Community 183](Community_183.md) (7 shared connections)
+- [Community 191](Community_191.md) (4 shared connections)
 - [Community 85](Community_85.md) (1 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
 
 ## Source Files
 
@@ -26,8 +26,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 23 (79%)
-- INFERRED: 6 (21%)
+- EXTRACTED: 22 (88%)
+- INFERRED: 3 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

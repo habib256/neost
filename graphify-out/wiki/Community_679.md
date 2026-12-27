@@ -1,37 +1,36 @@
 # Community 679
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Memo** (12 connections) — `src/core/DisasmNav.hpp`
-- **Listing::Listing()** (4 connections) — `src/core/DisasmNav.cpp`
-- **.clear()** (4 connections) — `src/core/DisasmNav.hpp`
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **Decoder** (1 connections)
-- **dataWords** (1 connections) — `src/core/DisasmNav.hpp`
-- **kCap** (1 connections) — `src/core/DisasmNav.hpp`
-- **known** (1 connections) — `src/core/DisasmNav.hpp`
-- **uncertain** (1 connections) — `src/core/DisasmNav.hpp`
+- **WatchSpec.hpp** (13 connections) — `src/core/WatchSpec.hpp`
+- **Spec** (6 connections) — `src/core/WatchSpec.hpp`
+- **parse()** (4 connections) — `src/core/WatchSpec.hpp`
+- **parseHex()** (4 connections) — `src/core/WatchSpec.hpp`
+- **parseAddressOrSymbol()** (3 connections) — `src/core/WatchSpec.hpp`
+- **string_view** (3 connections)
+- **kindText()** (1 connections) — `src/core/WatchSpec.hpp`
+- **hi** (1 connections) — `src/core/WatchSpec.hpp`
+- **kind** (1 connections) — `src/core/WatchSpec.hpp`
+- **lo** (1 connections) — `src/core/WatchSpec.hpp`
+- **range** (1 connections) — `src/core/WatchSpec.hpp`
 
 ## Relationships
 
-- [Community 587](Community_587.md) (2 shared connections)
-- [Community 406](Community_406.md) (2 shared connections)
-- [Community 822](Community_822.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 - [Community 98](Community_98.md) (1 shared connections)
+- [Community 315](Community_315.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DisasmNav.cpp`
-- `src/core/DisasmNav.hpp`
+- `src/core/WatchSpec.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 23 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,51 +1,62 @@
 # Community 59
 
-> 21 nodes
+> 54 nodes
 
 ## Key Concepts
 
-- **privateFolder()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- **privateCopy()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **path** (12 connections)
-- **neostSaveDir()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
-- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **hashImageBytes()** (9 connections) — `src/util/ImageKey.hpp`
-- **insideSaveDir()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **makeStage()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **provisionSaveFloppy()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **carryGameFiles()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **imageKey()** (6 connections) — `src/util/ImageKey.hpp`
-- **imageNameHash()** (6 connections) — `src/util/ImageKey.hpp`
-- **writeSaveFloppy()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **contentHash()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **sweepStaleParts()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **2026-11-30 — libretro : reprise d'état sous Windows** (3 connections) — `CHANGELOG.md`
-- **path** (2 connections)
-- **string** (2 connections)
-- **error_code** (1 connections)
-- **size_t** (1 connections)
+- **make_hd_image.py** (26 connections) — `tools/make_hd_image.py`
+- **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
+- **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
+- **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
+- **root_sector()** (12 connections) — `tools/make_hd_image.py`
+- **main()** (10 connections) — `tools/run_falcon_ide.py`
+- **scenarios()** (10 connections) — `tools/run_falcon_state.py`
+- **generate()** (9 connections) — `tools/make_hd_image.py`
+- **fat16_volume()** (9 connections) — `tools/run_falcon_ide.py`
+- **main()** (9 connections) — `tools/run_falcon_scsi.py`
+- **part_type()** (8 connections) — `tools/make_hd_image.py`
+- **write_image()** (8 connections) — `tools/make_hd_image.py`
+- **ide_disk()** (8 connections) — `tools/run_falcon_ide.py`
+- **run()** (7 connections) — `tools/make_hd_image.py`
+- **scsi_disk()** (7 connections) — `tools/run_falcon_scsi.py`
+- **find_donor()** (6 connections) — `tools/make_hd_image.py`
+- **probe_donor()** (6 connections) — `tools/make_hd_image.py`
+- **run_batched()** (6 connections) — `tools/make_hd_image.py`
+- **read_fat16_file()** (5 connections) — `tools/make_hd_image.py`
+- **probed()** (5 connections) — `tools/run_falcon_ide.py`
+- **judge()** (5 connections) — `tools/run_falcon_state.py`
+- **main()** (5 connections) — `tools/run_falcon_state.py`
+- **first_partition_offset()** (4 connections) — `tools/make_hd_image.py`
+- **main()** (4 connections) — `tools/make_hd_image.py`
+- **word_sum()** (4 connections) — `tools/make_hd_image.py`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 76](Community_76.md) (27 shared connections)
-- [Community 223](Community_223.md) (17 shared connections)
-- [Community 822](Community_822.md) (4 shared connections)
-- [Community 165](Community_165.md) (4 shared connections)
-- [Community 334](Community_334.md) (1 shared connections)
-- [Community 477](Community_477.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 696](Community_696.md) (35 shared connections)
+- [Community 3](Community_3.md) (9 shared connections)
+- [Community 562](Community_562.md) (7 shared connections)
+- [Community 268](Community_268.md) (6 shared connections)
+- [Community 204](Community_204.md) (6 shared connections)
+- [Community 118](Community_118.md) (6 shared connections)
+- [Community 318](Community_318.md) (3 shared connections)
+- [Community 646](Community_646.md) (3 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 181](Community_181.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/libretro/neost_libretro.cpp`
-- `src/util/ImageKey.hpp`
+- `tools/make_hd_image.py`
+- `tools/run_falcon_ide.py`
+- `tools/run_falcon_scsi.py`
+- `tools/run_falcon_state.py`
 
 ## Audit Trail
 
-- EXTRACTED: 80 (82%)
-- INFERRED: 17 (18%)
+- EXTRACTED: 189 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

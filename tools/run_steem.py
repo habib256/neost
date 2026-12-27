@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Second témoin vidéo, Steem SSE 4.2.1 R2. Mires libres communes, un cœur par processus.
+"""Second témoin vidéo, Steem SSE 4.2.1 R4. Mires libres communes, un cœur par processus.
 
 Steem juge la mire des barres de couleur (palette, verdict bloquant). La mire de timing
 (tools/steem_timing.py : dates du Timer B et de la HBL lues dans l'image) se compare à

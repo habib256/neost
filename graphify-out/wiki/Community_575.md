@@ -1,38 +1,39 @@
 # Community 575
 
-> 10 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **NfClipboard.hpp** (8 connections) — `src/gui/NfClipboard.hpp`
-- **OpenDocuments_mac.mm** (6 connections) — `src/gui/OpenDocuments_mac.mm`
-- **nfclipboard_mac.mm** (5 connections) — `tests/nfclipboard_mac.mm`
-- **connectNfClipboard()** (4 connections) — `src/gui/NfClipboard.hpp`
-- **appkit** (3 connections)
-- **GLFWwindow** (2 connections) — `src/gui/NfClipboard.hpp`
-- **NfClipboard_mac.mm** (2 connections) — `src/gui/NfClipboard_mac.mm`
-- **NSPasteboard** (1 connections) — `src/gui/NfClipboard.hpp`
-- **NatFeats** (1 connections)
-- **runtime** (1 connections)
+- **fitPalette()** (9 connections) — `src/util/PaintImage.cpp`
+- **Color** (9 connections) — `src/util/PaintImage.cpp`
+- **Sample** (8 connections) — `src/util/PaintImage.cpp`
+- **PaletteFit** (6 connections) — `src/util/PaintImage.cpp`
+- **makeHistogram()** (6 connections) — `src/util/PaintImage.cpp`
+- **nearest()** (6 connections) — `src/util/PaintImage.cpp`
+- **colorWord()** (4 connections) — `src/util/PaintImage.cpp`
+- **distance()** (4 connections) — `src/util/PaintImage.cpp`
+- **wordColor()** (4 connections) — `src/util/PaintImage.cpp`
+- **.mean()** (3 connections) — `src/util/PaintImage.cpp`
+- **.add()** (2 connections) — `src/util/PaintImage.cpp`
+- **colors** (1 connections) — `src/util/PaintImage.cpp`
+- **count** (1 connections) — `src/util/PaintImage.cpp`
+- **error** (1 connections) — `src/util/PaintImage.cpp`
+- **color** (1 connections) — `src/util/PaintImage.cpp`
+- **count** (1 connections) — `src/util/PaintImage.cpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
+- [Community 191](Community_191.md) (15 shared connections)
+- [Community 683](Community_683.md) (5 shared connections)
 
 ## Source Files
 
-- `src/gui/NfClipboard.hpp`
-- `src/gui/NfClipboard_mac.mm`
-- `src/gui/OpenDocuments_mac.mm`
-- `tests/nfclipboard_mac.mm`
+- `src/util/PaintImage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 43 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

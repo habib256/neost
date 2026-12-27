@@ -1,6 +1,6 @@
 # Community 4
 
-> 86 nodes
+> 85 nodes
 
 ## Key Concepts
 
@@ -29,34 +29,33 @@
 - **cdImageExtension()** (4 connections) — `src/gui/MediaPages.cpp`
 - **hardDiskDriveLetters()** (4 connections) — `src/gui/MediaPages.cpp`
 - **hardDiskImageExtension()** (4 connections) — `src/gui/MediaPages.cpp`
-- *... and 61 more nodes in this community*
+- *... and 60 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (28 shared connections)
-- [Community 541](Community_541.md) (10 shared connections)
-- [Community 49](Community_49.md) (8 shared connections)
-- [Community 102](Community_102.md) (6 shared connections)
-- [Community 875](Community_875.md) (4 shared connections)
+- [Community 757](Community_757.md) (27 shared connections)
+- [Community 541](Community_541.md) (18 shared connections)
+- [Community 49](Community_49.md) (11 shared connections)
 - [Community 160](Community_160.md) (4 shared connections)
-- [Community 472](Community_472.md) (3 shared connections)
 - [Community 300](Community_300.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 548](Community_548.md) (2 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 - [Community 359](Community_359.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
 - [Community 371](Community_371.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/MachineType.hpp`
 - `src/gui/MediaPages.cpp`
 - `src/gui/MediaPages.hpp`
-- `src/gui/StateSlots.cpp`
 - `src/gui/UiCommon.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 158 (79%)
+- EXTRACTED: 156 (79%)
 - INFERRED: 41 (21%)
 - AMBIGUOUS: 0 (0%)
 

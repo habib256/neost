@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **CLAUDE.md** (43 connections) — `CLAUDE.md`
-- **TODO.md** (41 connections) — `TODO.md`
+- **TODO.md** (42 connections) — `TODO.md`
 - **CHANGELOG.md** (39 connections) — `CHANGELOG.md`
 - **README.md** (23 connections) — `README.md`
 - **FALCON_BRINGUP.md** (19 connections) — `docs/FALCON_BRINGUP.md`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 561](Community_561.md) (5 shared connections)
+- [Community 283](Community_283.md) (5 shared connections)
 - [Community 695](Community_695.md) (4 shared connections)
-- [Community 424](Community_424.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 755](Community_755.md) (2 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 272](Community_272.md) (2 shared connections)
+- [Community 424](Community_424.md) (2 shared connections)
 - [Community 396](Community_396.md) (2 shared connections)
 - [Community 71](Community_71.md) (2 shared connections)
+- [Community 696](Community_696.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 400](Community_400.md) (1 shared connections)
+- [Community 755](Community_755.md) (1 shared connections)
 - [Community 502](Community_502.md) (1 shared connections)
+- [Community 869](Community_869.md) (1 shared connections)
+- [Community 567](Community_567.md) (1 shared connections)
 
 ## Source Files
 
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 305 (100%)
+- EXTRACTED: 306 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

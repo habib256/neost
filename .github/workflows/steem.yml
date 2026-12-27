@@ -54,15 +54,15 @@ jobs:
         with:
           name: neo-bars
           path: frames
-      - name: Steem SSE 4.2.1 R2
+      - name: Steem SSE 4.2.1 R4
         shell: pwsh
         # Chaque appel au cœur a son chien de garde (run_steem.py, 240 s) : en cas de
         # blocage, le journal dit l'étape, les fenêtres ouvertes et la pile Python.
         timeout-minutes: 12
         run: |
           python -m pip install Pillow
-          curl.exe -fL --retry 3 'https://downloads.sourceforge.net/project/steemsse/Steem%20SSE%204.2/v4.2.1/libretro_steemsse_421R2.7z' -o core.7z
-          if ((Get-FileHash core.7z).Hash -ne 'a17be1c38f0c7a5a1550b92f83098e54ca5b286e2089035fbbe4c88f3caab6db') {
+          curl.exe -fL --retry 3 'https://downloads.sourceforge.net/project/steemsse/Steem%20SSE%204.2/v4.2.1/libretro_steemsse_421R4.7z' -o core.7z
+          if ((Get-FileHash core.7z).Hash -ne 'bb0a7576bb33fae252009ef8c1dcfe971ada70acd8ff78a3daf8508fbdeb2518') {
             throw 'Unexpected Steem archive'
           }
           7z x core.7z

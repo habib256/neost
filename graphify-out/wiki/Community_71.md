@@ -1,15 +1,18 @@
 # Community 71
 
-> 112 nodes
+> 135 nodes
 
 ## Key Concepts
 
 - **Blitter** (57 connections) — `src/core/Blitter.hpp`
+- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
 - **Divergences NeoST ↔ Hatari — inventaire par sous-système** (21 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.reset()** (14 connections) — `src/core/Blitter.hpp`
+- **.Rig()** (14 connections) — `tests/blitter_rmw_logic.cpp`
 - **Refermés** (14 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.billCycles()** (13 connections) — `src/core/Blitter.hpp`
 - **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
+- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
 - **.onSlice()** (11 connections) — `src/core/Blitter.hpp`
 - **.write8()** (10 connections) — `src/core/Blitter.hpp`
 - **.setBlitterLine()** (10 connections) — `src/io/Mfp.hpp`
@@ -20,31 +23,28 @@
 - **.rebaseQuantumAndSync()** (9 connections) — `src/core/Cpu68k.hpp`
 - **Blitter::start()** (9 connections) — `src/core/Blitter.cpp`
 - **.inRun()** (9 connections) — `src/core/Cpu68k.hpp`
+- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (9 connections) — `docs/HATARI_MAPPING.md`
 - **.controlWritten()** (8 connections) — `src/core/Blitter.hpp`
 - **.noteCpuBusAccess()** (8 connections) — `src/core/Blitter.hpp`
 - **.write16()** (8 connections) — `src/core/Blitter.hpp`
 - **.write32()** (8 connections) — `src/core/Blitter.hpp`
 - **Blitter::onSlice()** (8 connections) — `src/core/Blitter.cpp`
-- **Écarts voulus — ne pas réaligner** (8 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.runSlice()** (7 connections) — `src/core/Blitter.hpp`
-- **.copyToOperand()** (7 connections) — `tests/blitter_rmw_logic.cpp`
-- **12. CPU 68000 et intégration — `Cpu68k.cpp`, `extern/moira` ↔ `cpu/newcpu.c`, `gencpu.c`, `hatari-glue.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- *... and 87 more nodes in this community*
+- *... and 110 more nodes in this community*
 
 ## Relationships
 
-- [Community 183](Community_183.md) (22 shared connections)
-- [Community 593](Community_593.md) (13 shared connections)
-- [Community 6](Community_6.md) (11 shared connections)
+- [Community 6](Community_6.md) (25 shared connections)
+- [Community 183](Community_183.md) (21 shared connections)
 - [Community 27](Community_27.md) (11 shared connections)
-- [Community 13](Community_13.md) (9 shared connections)
-- [Community 14](Community_14.md) (8 shared connections)
-- [Community 7](Community_7.md) (7 shared connections)
-- [Community 54](Community_54.md) (6 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 264](Community_264.md) (5 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
+- [Community 48](Community_48.md) (9 shared connections)
+- [Community 85](Community_85.md) (9 shared connections)
+- [Community 143](Community_143.md) (9 shared connections)
+- [Community 593](Community_593.md) (7 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 678](Community_678.md) (5 shared connections)
+- [Community 130](Community_130.md) (5 shared connections)
+- [Community 802](Community_802.md) (5 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,6 @@
 - `docs/CPU_SWAP_GATE.md`
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/HATARI_MAPPING.md`
-- `docs/HYPOTHESES_ST.md`
 - `docs/IMPLEMENTED.md`
 - `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 - `src/core/Blitter.cpp`
@@ -62,14 +61,15 @@
 - `src/core/EmuFiber.hpp`
 - `src/core/Machine.hpp`
 - `src/core/Scheduler.hpp`
+- `src/io/GemdosHd.hpp`
 - `src/io/Mfp.hpp`
 - `tests/blitter_rmw_logic.cpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 181 (52%)
-- INFERRED: 164 (48%)
+- EXTRACTED: 216 (54%)
+- INFERRED: 182 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

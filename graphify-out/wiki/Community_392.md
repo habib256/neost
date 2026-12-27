@@ -1,6 +1,6 @@
 # Community 392
 
-> 70 nodes
+> 73 nodes
 
 ## Key Concepts
 
@@ -16,6 +16,7 @@
 - **Panel** (10 connections) — `src/gui/Panels.hpp`
 - **applyLayout()** (10 connections) — `src/gui/Panels.cpp`
 - **startUserLayouts()** (10 connections) — `src/gui/Panels.cpp`
+- **.count()** (9 connections) — `src/core/Rewind.hpp`
 - **Undo** (8 connections) — `src/gui/UserLayouts.hpp`
 - **.save()** (8 connections) — `src/gui/UserLayouts.hpp`
 - **applyUserLayout()** (8 connections) — `src/gui/Panels.cpp`
@@ -25,29 +26,30 @@
 - **openExtraView()** (8 connections) — `src/gui/Panels.cpp`
 - **saveUserLayout()** (8 connections) — `src/gui/Panels.cpp`
 - **.load()** (7 connections) — `src/gui/UserLayouts.hpp`
+- **.dasmViewOpen()** (7 connections) — `src/gui/App.hpp`
+- **.memViewOpen()** (7 connections) — `src/gui/App.hpp`
 - **deleteUserLayout()** (7 connections) — `src/gui/Panels.cpp`
-- **previousLayout()** (7 connections) — `src/gui/Panels.cpp`
-- **userLayoutNames()** (7 connections) — `src/gui/Panels.cpp`
-- **parse()** (7 connections) — `src/gui/UserLayouts.cpp`
-- *... and 45 more nodes in this community*
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (19 shared connections)
-- [Community 757](Community_757.md) (16 shared connections)
-- [Community 49](Community_49.md) (8 shared connections)
-- [Community 98](Community_98.md) (6 shared connections)
-- [Community 604](Community_604.md) (6 shared connections)
-- [Community 1](Community_1.md) (5 shared connections)
-- [Community 160](Community_160.md) (5 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 693](Community_693.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
+- [Community 541](Community_541.md) (24 shared connections)
+- [Community 757](Community_757.md) (17 shared connections)
+- [Community 1](Community_1.md) (7 shared connections)
+- [Community 160](Community_160.md) (6 shared connections)
+- [Community 98](Community_98.md) (4 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 120](Community_120.md) (3 shared connections)
+- [Community 604](Community_604.md) (3 shared connections)
+- [Community 216](Community_216.md) (2 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 228](Community_228.md) (2 shared connections)
 
 ## Source Files
 
+- `src/core/Rewind.hpp`
+- `src/gui/App.hpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/Panels.cpp`
 - `src/gui/Panels.hpp`
@@ -56,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 191 (75%)
-- INFERRED: 64 (25%)
+- EXTRACTED: 195 (72%)
+- INFERRED: 75 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

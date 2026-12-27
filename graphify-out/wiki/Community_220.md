@@ -7,6 +7,7 @@
 - **MidiInHost** (68 connections) — `src/audio/MidiInHost.hpp`
 - **MidiInHost.cpp** (34 connections) — `src/audio/MidiInHost.cpp`
 - **.setDevices()** (15 connections) — `src/audio/MidiInHost.hpp`
+- **.pushForTest()** (10 connections) — `src/audio/MidiInHost.hpp`
 - **.feed()** (8 connections) — `src/audio/MidiInHost.hpp`
 - **MidiInHost::sources()** (8 connections) — `src/audio/MidiInHost.cpp`
 - **vector** (7 connections)
@@ -19,7 +20,6 @@
 - **App::midiLearnUids()** (4 connections) — `src/gui/App.cpp`
 - **MidiInHost::openEndpoints()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **MidiInHost::openNames()** (4 connections) — `src/audio/MidiInHost.cpp`
-- **MidiInHost::readerLoop()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **size_t** (4 connections)
 - **Device** (4 connections)
 - **.enqueue()** (3 connections) — `src/audio/MidiInHost.hpp`
@@ -33,17 +33,17 @@
 
 ## Relationships
 
-- [Community 85](Community_85.md) (8 shared connections)
-- [Community 172](Community_172.md) (7 shared connections)
+- [Community 172](Community_172.md) (8 shared connections)
+- [Community 44](Community_44.md) (7 shared connections)
 - [Community 757](Community_757.md) (6 shared connections)
-- [Community 44](Community_44.md) (5 shared connections)
-- [Community 287](Community_287.md) (3 shared connections)
+- [Community 128](Community_128.md) (5 shared connections)
+- [Community 85](Community_85.md) (4 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
 - [Community 531](Community_531.md) (3 shared connections)
-- [Community 875](Community_875.md) (3 shared connections)
-- [Community 128](Community_128.md) (2 shared connections)
 - [Community 541](Community_541.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
 - [Community 93](Community_93.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
 - [Community 604](Community_604.md) (2 shared connections)
 
 ## Source Files
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 142 (88%)
-- INFERRED: 20 (12%)
+- EXTRACTED: 143 (87%)
+- INFERRED: 22 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

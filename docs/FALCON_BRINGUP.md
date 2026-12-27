@@ -410,7 +410,7 @@ la suite du premier, 2 horloges de trop.
 
 MOVEM suit sa ligne du manuel depuis le 2026-12-26 ([B] UM § 11.6.7, p. 11-39) : 8 + 4n en lecture, deux
 attentes par registre absorbées par le calcul interne ; 4 + 2n plus les attentes en écriture. Moira compte
-4 + 4n : l'adaptateur corrige, sans toucher au cœur.
+4 + 4n : l'adaptateur corrige les attentes du bus. Le calcul d'adresse est dans la table du cœur depuis le 2026-12-27.
 
 ### Coprocesseur : durée des instructions
 
@@ -426,18 +426,20 @@ par têtes et queues du § 8.5.1.3. `tests/fpu_timing_logic.cpp` rejoue l'exempl
 ### GEMBench 6
 
 `python3 tools/run_gembench.py` joue GEMBench 6.08 sous les ROM d'Atari et compare ses temps à ceux d'exxos ([A] rapporté,
-[sources](HARDWARE_SOURCES.md#gembench-6--les-machines-dorigine-dexxos)). Falcon de série, TOS 4.04, 2026-12-26 :
+[sources](HARDWARE_SOURCES.md#gembench-6--les-machines-dorigine-dexxos)). Falcon de série, TOS 4.04, 2026-12-27 (« avant » : 2026-12-26) :
 
 | Essai | Fer | NeoST | Écart | Écart avant |
 | --- | ---: | ---: | ---: | ---: |
-| ROM | 47,88 s | 48,34 s | +1,0 % | −11,1 % |
-| RAM | 18,83 s | 18,15 s | −3,6 % | +12,2 % |
-| Virgule flottante | 7,33 s | 7,19 s | −2,0 % | −98 % |
-| VDI Graphics | 10,72 s | 11,48 s | +7,1 % | +6,3 % |
-| VDI Enquire | 13,22 s | 13,69 s | +3,6 % | +2,6 % |
-| Neuf autres essais | | | 2 % au plus | 1,5 % au plus |
+| ROM | 47,88 s | 48,34 s | +1,0 % | +1,0 % |
+| RAM | 18,83 s | 17,96 s | −4,7 % | −3,6 % |
+| Virgule flottante | 7,33 s | 7,19 s | −2,0 % | −2,0 % |
+| GEM Dialog Box | 9,37 s | 9,15 s | −2,4 % | −1,0 % |
+| VDI Text | 9,70 s | 9,49 s | −2,2 % | 0,0 % |
+| VDI Graphics | 10,72 s | 10,94 s | +2,1 % | +7,1 % |
+| VDI Enquire | 13,22 s | 13,53 s | +2,3 % | +3,6 % |
+| Sept autres essais | | | 2 % au plus | 2 % au plus |
 
-VDI Graphics et Enquire, déjà trop lents, le restent : du code en ROM qui manque le cache d'instructions, où l'absence de
+VDI Graphics et Enquire restent un peu trop lents : du code en ROM qui manque le cache d'instructions, où l'absence de
 recouvrement pèse. [F] tranché par la chronologie des lectures d'instructions d'un 68030 hors cache.
 
 Deux écarts de la table de Moira au UM du 68030 sont corrigés dans le cœur vendorisé
@@ -457,8 +459,9 @@ servi par le cache de données 34,18 → 30,16 (4 horloges par lecture, nouveaux
 `dc_rl4`) ; cache de données coupé, `move.w` 52,29 → 48,27 et `move.l` 68,37 → 64,34 ;
 4 × `move.l d2,(a1)` 54,28 → 50,26 ; 4 × `move.w d2,(a1)` 38,20 → 34,18. Entracte : 16 793 tours,
 dans sa fenêtre. Le calage initial du port DSP a ensuite été affiné ([Port hôte vu du
-68030](#port-hôte-vu-du-68030)). Les autres familles d'instructions gardent la colonne du 68020
-(`TODO.md`, « Autres familles d'instructions du 68030 au tableau du manuel »).
+68030](#port-hôte-vu-du-68030)). Les autres familles courantes ont suivi le 2026-12-27
+(`extern/moira/NEOST_VENDOR.md`, « MC68030, autres familles au tableau du manuel ») ; multiplications
+et divisions prennent les maxima du manuel, MUL.W excepté (`TODO.md`, « 68030 : durée réelle des multiplications et divisions »).
 
 Juge du fer : la démo Entracte (EXA, 1996) compte une boucle `tst.w $468.w / bne.w /
 addq.w / bra.b` sur une trame RGB, caches actifs, et repart au bureau hors de 16 641 à

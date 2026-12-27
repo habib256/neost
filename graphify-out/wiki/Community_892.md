@@ -1,26 +1,24 @@
 # Community 892
 
-> 5 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Synth** (4 connections) — `tests/disasm_nav_logic.cpp`
-- **.operator()()** (2 connections) — `tests/disasm_nav_logic.cpp`
-- **map** (1 connections)
-- **Insn** (1 connections)
-- **starts** (1 connections) — `tests/disasm_nav_logic.cpp`
+- **retro_message** (3 connections) — `src/libretro/libretro.h`
+- **frames** (1 connections) — `src/libretro/libretro.h`
+- **msg** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 604](Community_604.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/disasm_nav_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

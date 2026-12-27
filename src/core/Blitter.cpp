@@ -588,6 +588,14 @@ bool Blitter::runSlice(int maxBusAccesses) {
         // avec OP pour autre entrée. [D] stBlitter.sv bltControl @ a00deb5b, noHopSrc : idem.
         // [D] Hatari blitter.c @ f0736b24 ne lit pas la source en HOP 0 : écart consigné.
         const bool needSrc = LOP_USES_HOP[lop] && ((hop & 2) || smudge);
+
+        // NFSR n'entre pas dans cette condition. [B] ST-4082, feuille 4 : la demande /FDR (P4022) ne
+        // vient que des verrous « masque différent de $FFFF » des trois ENDMASK (P4009, P4018, P4024) ;
+        // feuille 1, elle rejoint les XOR d'OP (P1004), et NFSR n'y supprime que la lecture de la
+        // source (P1060, P1008). [D] stBlitter.sv @ a00deb5b, haveRmDest : idem ; banc `nfsr` de
+        // run_stblitter_bench.py. Le manuel du BLiTTER (17 juin 1987, § 3, p. PDF 9) annonce un
+        // read-modify-write au dernier mot même sous un masque plein : le schéma, postérieur
+        // (15 sept. 1988) et plus près du silicium, ne le montre pas.
         const bool needDst = LOP_USES_DST[lop] || (endMask != 0xFFFF);
 
         // --- ProcessWord --- (chaque accès bus est suivi du test de budget : la

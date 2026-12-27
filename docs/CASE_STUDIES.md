@@ -1299,14 +1299,60 @@ seize trames consécutives (11996 à 12011), STE, 2 Mo, TOS 1.62 UK, disquette A
 Avec un décalage **fixe** de −2 VBL, chaque image NeoST est identique à Hatari ;
 aucun choix de meilleure trame ni compensation variable. Les baisses périodiques
 de pixels clairs sont communes aux deux émulateurs. Cela écarte une divergence
-sur cette séquence, sans prouver la fidélité matérielle. Le nuage de points
-et les autres instants restent à confronter au matériel (voir le TODO).
+sur cette séquence. La cause du clignotement et du nuage de points est établie
+depuis (section suivante).
 
 Recette : `tools/compare_titles.py` avec un chemin de sortie absolu,
 `--frames 11996,11997,11998,11999,12000,12001,12002,12003,12004,12005,12006,12007,12008,12009,12010,12011`
 et `--offset -2 --window 0 --step 1`. Le fichier de
 résultats local n'a pas été conservé.
 
+
+## Infinite Live : un registre écrasé par l'interruption de la démo (2026-12-27)
+
+Symptômes signalés le 15 novembre : un nuage de points dans la quatrième colonne de la scène des O, et un scroll
+final qui clignote. NeoST et Hatari les montrent à l'identique.
+
+**Le nuage est du code 68000.** Le vidage de la RAM à la trame 8400 montre `$A5AA $3618 $4E75 $4E71` dans le deuxième
+plan de l'écran, copie de la mémoire autour de `$B226` : le programme de la démo lui-même.
+
+**La démo écrase A0.** Son interruption de Timer B, à `$B7A0`, commence ainsi (`--trace`, `--regs`) :
+
+```
+$B7A0  lea    $B7DE(PC),A0    ; A0 perdu
+$B7A4  move.l A0,$120.w
+   …
+$B7BA  move.l A0,-(A7)        ; sauve $B7DE, pas l'A0 du programme interrompu
+```
+
+Elle rend donc A0 = `$B7DE`. Si elle tombe pendant la copie logicielle du TOS (`$E1249E`, `move.w (A0),(A1)`, appelée
+par la Line-A `$A007`), la boucle finit en lisant le code de la démo, une ligne d'écran plus bas à chaque tour, jusqu'à
+`$B226`. Un vrai STE fait la même chose : la faute est dans le programme et la boucle dans la ROM ([C] TOS 1.62 UK).
+
+**Pourquoi un STE montre la scène propre depuis le bureau.** Avec le blitter, le processeur ne tient pas l'adresse source.
+Or TOS 1.62 ne l'active qu'au bureau, et notre disquette lance la démo depuis le dossier AUTO, donc avant.
+
+**Contrôle.** Un programme de 16 octets (`3F3C 0001 3F3C 0040 4E4E 588F 4267 4E41`) placé, dans une copie de travail, avant `DEMO.PRG` appelle `Blitmode(1)` (XBIOS 64) puis rend la main ;
+la démo n'est pas modifiée. La scène des O est propre, l'animation plus rapide, et la démo revient au bureau vers la trame
+11200 sans double faute. Le scroll final ne clignote plus : le nombre de pixels de texte croît régulièrement sur seize
+trames, alors que sans blitter il perd de 43 à 64 % de sa valeur une trame sur cinq ou six.
+
+NeoST n'est pas en cause et n'a pas changé. L'étalon `infinite_live_blitter` garde la disquette d'origine.
+
+## Punish Your Machine : le logo devant le texte est voulu (2026-12-27)
+
+Question du 15 novembre : l'ordre des plans après deux appuis sur Espace. À la trame 9000 (ST, TOS 1.04 UK), le texte
+défile derrière le logo. La boucle de lignes de la démo le programme ainsi, A0 valant `$FF8242` :
+
+```
+$1B84  move.l  (A4)+,D0
+$1B86  move.l  D0,D1          ; puis D2 et D3
+$1B8E  movem.l D0-D3,14(A0)   ; $FF8250 à $FF825E : couleurs 8 à 15
+```
+
+Les deux mots de chaque long relevé sont égaux (`$0FF80FF8`, `$0FF00FF0`…) : les couleurs 8 à 15 sont identiques sur chaque
+ligne. Un pixel dont le plan 3 est à 1 prend donc la couleur du logo, quels que soient les trois autres plans, dont celui
+du texte. L'ordre affiché vient du programme, pas du Shifter de NeoST.
 
 ## shforstv : flash après Espace en STF (2026-11-15)
 

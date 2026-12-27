@@ -1,38 +1,46 @@
 # Community 608
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Rig** (17 connections) — `tests/ikbd_held_logic.cpp`
-- **.save()** (4 connections) — `tests/ikbd_held_logic.cpp`
-- **vector** (3 connections)
-- **.has()** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **.lastMouseHeader()** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **out** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
+- **matchMachinePreset()** (8 connections) — `src/core/MachinePresets.cpp`
+- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
+- **MachinePreset** (8 connections)
+- **nativeEmuTos()** (7 connections) — `src/core/MachinePresets.cpp`
+- **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
+- **atariRank()** (5 connections) — `src/core/MachinePresets.cpp`
+- **presetHasFpuSocket()** (4 connections) — `src/core/MachinePresets.cpp`
+- **findMachinePreset()** (3 connections) — `src/core/MachinePresets.cpp`
+- **machinePresets()** (3 connections) — `src/core/MachinePresets.cpp`
+- **size_t** (3 connections)
+- **2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon** (3 connections) — `CHANGELOG.md`
+- **string** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 593](Community_593.md) (3 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 389](Community_389.md) (5 shared connections)
+- [Community 49](Community_49.md) (5 shared connections)
+- [Community 472](Community_472.md) (2 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
+- [Community 604](Community_604.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_held_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/MachinePresets.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 34 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

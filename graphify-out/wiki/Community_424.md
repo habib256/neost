@@ -1,71 +1,71 @@
 # Community 424
 
-> 109 nodes
+> 117 nodes
 
 ## Key Concepts
 
-- **shutil** (149 connections)
+- **hashlib** (102 connections)
+- **zipfile** (49 connections)
 - **run_os_judges.py** (38 connections) — `tools/run_os_judges.py`
-- **check_workstation_install.py** (28 connections) — `tools/check_workstation_install.py`
-- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
-- **run_nova_xaaes.py** (22 connections) — `tools/run_nova_xaaes.py`
-- **check_workstation.py** (18 connections) — `tools/check_workstation.py`
-- **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
-- **check()** (15 connections) — `tools/check_workstation_install.py`
-- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
+- **import_atari_legend.py** (19 connections) — `tools/import_atari_legend.py`
+- **run_gembench.py** (19 connections) — `tools/run_gembench.py`
+- **run_coremark.py** (17 connections) — `tools/run_coremark.py`
+- **bench_badmood_dfb1.py** (15 connections) — `tools/bench_badmood_dfb1.py`
+- **make_private_archives.py** (15 connections) — `tools/make_private_archives.py`
+- **LegendCases** (14 connections) — `tools/check_atari_legend.py`
 - **case_mint_netusbee()** (14 connections) — `tools/run_os_judges.py`
-- **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
-- **mget()** (13 connections) — `tools/run_os_judges.py`
+- **run_nembench.py** (14 connections) — `tools/run_nembench.py`
+- **.export()** (13 connections) — `tools/check_atari_legend.py`
 - **run_natfeats.py** (13 connections) — `tools/run_natfeats.py`
 - **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
-- **main()** (11 connections) — `tools/run_stblitter_bench.py`
-- **default_module()** (10 connections) — `tools/run_libretro.py`
+- **run_dspbench.py** (11 connections) — `tools/run_dspbench.py`
+- **csv** (11 connections)
+- **run()** (10 connections) — `tools/run_gembench.py`
 - **mint_tree()** (10 connections) — `tools/run_os_judges.py`
-- **probe_program()** (9 connections) — `tools/check_workstation_install.py`
-- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
+- **main()** (9 connections) — `tools/import_atari_legend.py`
 - **case_mint()** (9 connections) — `tools/run_os_judges.py`
-- **verify()** (8 connections) — `tools/check_workstation.py`
-- **main()** (8 connections) — `tools/libretro_netplay.py`
-- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
-- **make_image()** (8 connections) — `tools/run_os_judges.py`
-- **run_midi_sequencer.py** (8 connections) — `tools/run_midi_sequencer.py`
-- *... and 84 more nodes in this community*
+- **make_badmood_shareware.py** (9 connections) — `tools/make_badmood_shareware.py`
+- **prepare_measurements.py** (9 connections) — `tools/prepare_measurements.py`
+- **measure()** (8 connections) — `tools/bench_badmood_dfb1.py`
+- **main()** (8 connections) — `tools/make_private_archives.py`
+- **launcher()** (8 connections) — `tools/run_coremark.py`
+- *... and 92 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (58 shared connections)
-- [Community 562](Community_562.md) (38 shared connections)
-- [Community 557](Community_557.md) (36 shared connections)
-- [Community 41](Community_41.md) (31 shared connections)
-- [Community 42](Community_42.md) (17 shared connections)
+- [Community 696](Community_696.md) (110 shared connections)
+- [Community 562](Community_562.md) (31 shared connections)
+- [Community 565](Community_565.md) (23 shared connections)
 - [Community 268](Community_268.md) (16 shared connections)
-- [Community 565](Community_565.md) (14 shared connections)
 - [Community 3](Community_3.md) (12 shared connections)
-- [Community 327](Community_327.md) (12 shared connections)
-- [Community 157](Community_157.md) (9 shared connections)
-- [Community 37](Community_37.md) (8 shared connections)
-- [Community 39](Community_39.md) (7 shared connections)
+- [Community 127](Community_127.md) (7 shared connections)
+- [Community 244](Community_244.md) (7 shared connections)
+- [Community 327](Community_327.md) (7 shared connections)
+- [Community 466](Community_466.md) (7 shared connections)
+- [Community 557](Community_557.md) (6 shared connections)
+- [Community 204](Community_204.md) (3 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/check_workstation.py`
-- `tools/check_workstation_install.py`
-- `tools/libretro_corpus.py`
-- `tools/libretro_netplay.py`
-- `tools/libretro_sync_campaign.py`
-- `tools/make_blitter_programs.py`
-- `tools/run_libretro.py`
-- `tools/run_megaste_diag.py`
-- `tools/run_midi_sequencer.py`
+- `tools/bench_badmood.py`
+- `tools/bench_badmood_dfb1.py`
+- `tools/check_atari_legend.py`
+- `tools/import_atari_legend.py`
+- `tools/make_badmood_shareware.py`
+- `tools/make_private_archives.py`
+- `tools/prepare_measurements.py`
+- `tools/run_coremark.py`
+- `tools/run_dspbench.py`
+- `tools/run_gembench.py`
 - `tools/run_natfeats.py`
-- `tools/run_nova_xaaes.py`
+- `tools/run_nembench.py`
 - `tools/run_os_judges.py`
-- `tools/run_stblitter_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 537 (99%)
-- INFERRED: 6 (1%)
+- EXTRACTED: 501 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

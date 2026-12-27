@@ -1,66 +1,64 @@
 # Community 268
 
-> 59 nodes
+> 67 nodes
 
 ## Key Concepts
 
-- **workstation.py** (27 connections) — `tools/workstation.py`
-- **check_workstation_gui.py** (17 connections) — `tools/check_workstation_gui.py`
+- **os** (123 connections)
+- **compare_screenshot.py** (31 connections) — `tools/compare_screenshot.py`
+- **run_cyprian_blitter.py** (27 connections) — `tools/run_cyprian_blitter.py`
+- **stage_web_data.py** (17 connections) — `tools/stage_web_data.py`
 - **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
-- **install()** (12 connections) — `tools/workstation.py`
-- **workstation_media.py** (12 connections) — `tools/workstation_media.py`
-- **workstation_wallpaper.py** (12 connections) — `tools/workstation_wallpaper.py`
-- **build_workstation_starter.py** (11 connections) — `tools/build_workstation_starter.py`
+- **zlib** (14 connections)
+- **main()** (11 connections) — `tools/run_cyprian_blitter.py`
+- **stage()** (11 connections) — `tools/stage_web_data.py`
+- **compare()** (10 connections) — `tools/compare_screenshot.py`
+- **parse_p6()** (9 connections) — `tools/check_ppm_nonuniform.py`
+- **_load_image()** (9 connections) — `tools/compare_screenshot.py`
 - **capture()** (9 connections) — `tools/make_ref_traces.py`
-- **configure()** (9 connections) — `tools/workstation.py`
-- **build_web_ocean.py** (9 connections) — `tools/build_web_ocean.py`
-- **main()** (8 connections) — `tools/build_web_ocean.py`
-- **main()** (8 connections) — `tools/build_workstation_starter.py`
-- **check_boot()** (7 connections) — `tools/check_workstation_gui.py`
-- **landscape()** (7 connections) — `tools/workstation_wallpaper.py`
-- **acquire_one()** (6 connections) — `tools/workstation_media.py`
+- **photo_report()** (9 connections) — `tools/run_cyprian_blitter.py`
+- **load_member()** (7 connections) — `tools/run_cyprian_blitter.py`
+- **check_ppm_nonuniform.py** (7 connections) — `tools/check_ppm_nonuniform.py`
 - **main()** (6 connections) — `tools/make_ref_traces.py`
-- **acquire()** (6 connections) — `tools/workstation_media.py`
-- **download()** (6 connections) — `tools/workstation_media.py`
-- **validate()** (6 connections) — `tools/workstation_media.py`
-- **profile_size()** (6 connections) — `tools/workstation.py`
-- **sha()** (6 connections) — `tools/workstation.py`
-- **relative_path()** (5 connections) — `tools/workstation_wallpaper.py`
-- **main()** (5 connections) — `tools/check_workstation_gui.py`
+- **write_png()** (6 connections) — `tools/run_cyprian_blitter.py`
+- **finalize()** (6 connections) — `tools/stage_web_data.py`
+- **_align_buffer()** (5 connections) — `tools/compare_screenshot.py`
+- **main()** (5 connections) — `tools/compare_screenshot.py`
+- **_read_png()** (5 connections) — `tools/compare_screenshot.py`
 - **entry_args()** (5 connections) — `tools/make_ref_traces.py`
 - **source()** (5 connections) — `tools/make_ref_traces.py`
-- *... and 34 more nodes in this community*
+- **capture()** (5 connections) — `tools/run_cyprian_blitter.py`
+- **fetch()** (5 connections) — `tools/run_cyprian_blitter.py`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
+- [Community 696](Community_696.md) (70 shared connections)
+- [Community 562](Community_562.md) (24 shared connections)
 - [Community 424](Community_424.md) (16 shared connections)
-- [Community 562](Community_562.md) (16 shared connections)
-- [Community 696](Community_696.md) (14 shared connections)
-- [Community 41](Community_41.md) (12 shared connections)
-- [Community 557](Community_557.md) (10 shared connections)
-- [Community 327](Community_327.md) (10 shared connections)
-- [Community 157](Community_157.md) (3 shared connections)
-- [Community 243](Community_243.md) (2 shared connections)
-- [Community 372](Community_372.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
+- [Community 3](Community_3.md) (12 shared connections)
+- [Community 157](Community_157.md) (8 shared connections)
+- [Community 557](Community_557.md) (7 shared connections)
+- [Community 30](Community_30.md) (7 shared connections)
+- [Community 176](Community_176.md) (6 shared connections)
+- [Community 127](Community_127.md) (6 shared connections)
+- [Community 59](Community_59.md) (6 shared connections)
+- [Community 565](Community_565.md) (5 shared connections)
+- [Community 466](Community_466.md) (5 shared connections)
 
 ## Source Files
 
-- `tools/audit_citations.py`
-- `tools/build_web_ocean.py`
-- `tools/build_workstation_starter.py`
-- `tools/check_workstation_gui.py`
+- `tools/check_compare_titles.py`
+- `tools/check_ppm_nonuniform.py`
+- `tools/compare_screenshot.py`
 - `tools/make_ref_traces.py`
-- `tools/workstation.py`
-- `tools/workstation_media.py`
-- `tools/workstation_wallpaper.py`
+- `tools/run_cyprian_blitter.py`
+- `tools/stage_web_data.py`
 
 ## Audit Trail
 
-- EXTRACTED: 192 (97%)
-- INFERRED: 5 (3%)
+- EXTRACTED: 327 (99%)
+- INFERRED: 3 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

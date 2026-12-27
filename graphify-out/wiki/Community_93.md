@@ -6,7 +6,6 @@
 
 - **Endpoint** (18 connections) — `src/audio/MidiEndpoint.hpp`
 - **OpenEndpoint** (15 connections) — `src/audio/MidiEndpoint.hpp`
-- **testMidiHomonymes()** (11 connections) — `tests/selftest_logic.cpp`
 - **needsReconnect()** (9 connections) — `src/audio/MidiEndpoint.hpp`
 - **Appareils MIDI de l'hôte — le câble DIN du ST vers du vrai matériel** (9 connections) — `docs/EXTENSIONS.md`
 - **Wanted** (7 connections) — `src/audio/MidiEndpoint.hpp`
@@ -21,6 +20,7 @@
 - **alsaBusAddress()** (5 connections) — `src/audio/MidiEndpoint.hpp`
 - **sameEndpoint()** (5 connections) — `src/audio/MidiEndpoint.hpp`
 - **vector** (5 connections)
+- **MidiOutHost::openEndpoints()** (4 connections) — `src/audio/MidiOutHost.cpp`
 - **endpoints()** (4 connections) — `src/audio/MidiAlsa.hpp`
 - **cardLongname()** (3 connections) — `src/audio/MidiAlsa.hpp`
 - **vector** (2 connections)
@@ -34,13 +34,12 @@
 ## Relationships
 
 - [Community 757](Community_757.md) (15 shared connections)
-- [Community 44](Community_44.md) (4 shared connections)
-- [Community 85](Community_85.md) (4 shared connections)
+- [Community 44](Community_44.md) (6 shared connections)
+- [Community 85](Community_85.md) (6 shared connections)
 - [Community 556](Community_556.md) (3 shared connections)
 - [Community 11](Community_11.md) (2 shared connections)
 - [Community 220](Community_220.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
-- [Community 531](Community_531.md) (1 shared connections)
 - [Community 676](Community_676.md) (1 shared connections)
 - [Community 151](Community_151.md) (1 shared connections)
 
@@ -49,12 +48,12 @@
 - `docs/EXTENSIONS.md`
 - `src/audio/MidiAlsa.hpp`
 - `src/audio/MidiEndpoint.hpp`
-- `tests/selftest_logic.cpp`
+- `src/audio/MidiOutHost.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 83 (83%)
-- INFERRED: 17 (17%)
+- EXTRACTED: 82 (84%)
+- INFERRED: 16 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---
