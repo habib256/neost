@@ -1,47 +1,50 @@
 # Community 451
 
-> 15 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
-- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.setAutoStart()** (4 connections) — `src/io/GemdosHd.hpp`
-- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
-- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- **time_t** (3 connections)
-- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
-- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
-- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Rig** (27 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **live** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **psg** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **sched** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (7 shared connections)
-- [Community 483](Community_483.md) (5 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 823](Community_823.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 95](Community_95.md) (1 shared connections)
+- [Community 593](Community_593.md) (6 shared connections)
+- [Community 264](Community_264.md) (5 shared connections)
+- [Community 604](Community_604.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `tests/stx_read_address_crc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (60%)
-- INFERRED: 14 (40%)
+- EXTRACTED: 36 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

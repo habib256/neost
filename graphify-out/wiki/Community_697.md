@@ -1,30 +1,37 @@
 # Community 697
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **CustomW** (8 connections) — `src/io/Ikbd.hpp`
-- **CW_AS** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_BOOT** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_DRAGONNELS** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_FROGGIES** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_IGNORE** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_NONE** (1 connections) — `src/io/Ikbd.hpp`
+- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
+- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
+- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.rom3Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.rom4Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.udsCycle()** (1 connections) — `src/core/CartDevice.hpp`
+- **.wantsUds()** (1 connections) — `src/core/CartDevice.hpp`
+- **.~CartDevice()** (1 connections) — `src/core/CartDevice.hpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 290](Community_290.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 822](Community_822.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (70%)
+- INFERRED: 7 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

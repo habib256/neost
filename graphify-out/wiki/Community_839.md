@@ -1,27 +1,25 @@
 # Community 839
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Insn** (6 connections) — `src/core/DisasmNav.hpp`
-- **data** (1 connections) — `src/core/DisasmNav.hpp`
-- **len** (1 connections) — `src/core/DisasmNav.hpp`
-- **likely** (1 connections) — `src/core/DisasmNav.hpp`
-- **valid** (1 connections) — `src/core/DisasmNav.hpp`
+- **Checks** (4 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.equal()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **count** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **failures** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
 
 ## Relationships
 
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DisasmNav.hpp`
+- `tests/machine_timer_b_aer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

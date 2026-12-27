@@ -1,33 +1,38 @@
 # Community 666
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
-- **epoch** (1 connections) — `src/core/Cpu68k.cpp`
-- **kLenSlots** (1 connections) — `src/core/Cpu68k.cpp`
-- **len** (1 connections) — `src/core/Cpu68k.cpp`
-- **pc** (1 connections) — `src/core/Cpu68k.cpp`
-- **pending** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotExt** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotLen** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotOp** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotPc** (1 connections) — `src/core/Cpu68k.cpp`
+- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **DateTime** (2 connections)
+- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Rtc** (1 connections)
 
 ## Relationships
 
-- [Community 66](Community_66.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 70](Community_70.md) (7 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
+- [Community 822](Community_822.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
+- `tests/rtc_long_elapsed_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (65%)
+- INFERRED: 9 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -18,9 +18,9 @@
 - [Community 757](Community_757.md) (5 shared connections)
 - [Community 541](Community_541.md) (2 shared connections)
 - [Community 98](Community_98.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
 - [Community 49](Community_49.md) (1 shared connections)
-- [Community 410](Community_410.md) (1 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 
 ## Source Files
 

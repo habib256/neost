@@ -1,30 +1,32 @@
 # Community 739
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **NavRepeat** (6 connections) — `src/gui/NavRepeat.hpp`
-- **.tick()** (3 connections) — `src/gui/NavRepeat.hpp`
-- **kFirstDelayMs** (1 connections) — `src/gui/NavRepeat.hpp`
-- **kRepeatMs** (1 connections) — `src/gui/NavRepeat.hpp`
-- **next_** (1 connections) — `src/gui/NavRepeat.hpp`
-- **previous_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
+- **w()** (4 connections) — `tools/make_overscan_lr.py`
+- **dbra()** (3 connections) — `tools/make_overscan_lr.py`
+- **lea_pc()** (3 connections) — `tools/make_overscan_lr.py`
+- **bra_s()** (2 connections) — `tools/make_overscan_lr.py`
+- **l()** (2 connections) — `tools/make_overscan_lr.py`
+- **label()** (2 connections) — `tools/make_overscan_lr.py`
+- **wsum()** (2 connections) — `tools/make_overscan_lr.py`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 562](Community_562.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NavRepeat.hpp`
+- `tools/make_overscan_lr.py`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (75%)
-- INFERRED: 2 (25%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

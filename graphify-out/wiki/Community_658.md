@@ -1,30 +1,35 @@
 # Community 658
 
-> 7 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **writeStx()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **testStxDataCrcWrite()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **crc16()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **main()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **initializer_list** (1 connections)
-- **path** (1 connections)
-- **vector** (1 connections)
+- **Rig** (12 connections) — `tests/ikbd_acia_reset_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_acia_reset_logic.cpp`
+- **.status()** (2 connections) — `tests/ikbd_acia_reset_logic.cpp`
+- **.data()** (2 connections) — `tests/ikbd_acia_reset_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_acia_reset_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_acia_reset_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_acia_reset_logic.cpp`
+- **scheduler** (1 connections) — `tests/ikbd_acia_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_data_crc_write_logic.cpp`
+- `tests/ikbd_acia_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

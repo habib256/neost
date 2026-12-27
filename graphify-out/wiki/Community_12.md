@@ -1,16 +1,11 @@
 # Community 12
 
-> 284 nodes
+> 219 nodes
 
 ## Key Concepts
 
 - **Fdc** (336 connections) — `src/io/Fdc.hpp`
 - **Fdc.cpp** (174 connections) — `src/io/Fdc.cpp`
-- **.loadImage()** (36 connections) — `src/io/Fdc.hpp`
-- **.restoreMediaPair()** (23 connections) — `src/io/Fdc.hpp`
-- **Fdc::mediaSelfTest()** (20 connections) — `src/io/Fdc.cpp`
-- **.nowCyc()** (18 connections) — `src/io/Fdc.hpp`
-- **.writeBack()** (17 connections) — `src/io/Fdc.hpp`
 - **Fdc::onFdcEvent()** (17 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
@@ -22,50 +17,52 @@
 - **.writeSectorST()** (15 connections) — `src/io/Fdc.hpp`
 - **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
-- **vector** (15 connections)
 - **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
-- **.eject()** (13 connections) — `src/io/Fdc.hpp`
 - **.executeCommand()** (13 connections) — `src/io/Fdc.hpp`
 - **.fifoPush()** (13 connections) — `src/io/Fdc.hpp`
 - **.readTrackST()** (13 connections) — `src/io/Fdc.hpp`
-- **.sameHostFile()** (13 connections) — `src/io/Fdc.hpp`
-- *... and 259 more nodes in this community*
+- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
+- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
+- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
+- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (12 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
+- **.fdcSetIrq()** (11 connections) — `src/io/Fdc.hpp`
+- **Refermés** (11 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
+- *... and 194 more nodes in this community*
 
 ## Relationships
 
-- [Community 661](Community_661.md) (38 shared connections)
-- [Community 264](Community_264.md) (26 shared connections)
-- [Community 57](Community_57.md) (23 shared connections)
-- [Community 103](Community_103.md) (23 shared connections)
-- [Community 71](Community_71.md) (20 shared connections)
-- [Community 899](Community_899.md) (17 shared connections)
-- [Community 102](Community_102.md) (16 shared connections)
-- [Community 548](Community_548.md) (13 shared connections)
-- [Community 837](Community_837.md) (11 shared connections)
-- [Community 834](Community_834.md) (11 shared connections)
-- [Community 302](Community_302.md) (11 shared connections)
-- [Community 292](Community_292.md) (11 shared connections)
+- [Community 248](Community_248.md) (94 shared connections)
+- [Community 593](Community_593.md) (40 shared connections)
+- [Community 264](Community_264.md) (31 shared connections)
+- [Community 7](Community_7.md) (25 shared connections)
+- [Community 452](Community_452.md) (22 shared connections)
+- [Community 57](Community_57.md) (14 shared connections)
+- [Community 604](Community_604.md) (14 shared connections)
+- [Community 14](Community_14.md) (12 shared connections)
+- [Community 67](Community_67.md) (11 shared connections)
+- [Community 292](Community_292.md) (10 shared connections)
+- [Community 102](Community_102.md) (9 shared connections)
+- [Community 6](Community_6.md) (9 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `TODO.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- `src/core/Machine.hpp`
+- `src/core/Bus.hpp`
 - `src/core/YM2149.hpp`
-- `src/gui/AppLoop.cpp`
 - `src/headless/TtLan.cpp`
-- `src/io/Acsi.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
 - `src/io/Mfp.hpp`
-- `src/io/StxImage.hpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 849 (72%)
-- INFERRED: 335 (28%)
+- EXTRACTED: 727 (76%)
+- INFERRED: 231 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

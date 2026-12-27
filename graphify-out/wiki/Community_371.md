@@ -1,43 +1,62 @@
 # Community 371
 
-> 17 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **state_diff()** (15 connections) — `tools/run_libretro.py`
-- **case_state_audio_phase()** (5 connections) — `tools/run_libretro.py`
-- **case_state_input_edges()** (5 connections) — `tools/run_libretro.py`
-- **case_state_touch_replay()** (5 connections) — `tools/run_libretro.py`
-- **case_state_line_a_lookup()** (4 connections) — `tools/run_libretro.py`
-- **case_state_save_dir_form()** (4 connections) — `tools/run_libretro.py`
-- **state_tail()** (3 connections) — `tools/run_libretro.py`
-- **next_blocks()** (1 connections) — `tools/run_libretro.py`
-- **press()** (1 connections) — `tools/run_libretro.py`
-- **replay()** (1 connections) — `tools/run_libretro.py`
-- **Les entrées passent au ST par leurs fronts : un état porte ceux que…** (1 connections) — `tools/run_libretro.py`
-- **Dossier des sauvegardes sous une forme non normale (« …/saves/. » ici ; sous…** (1 connections) — `tools/run_libretro.py`
-- **Un toucher avant une reprise d'état ne change pas la trame rejouée : le…** (1 connections) — `tools/run_libretro.py`
-- **Le tableau Line-A du bureau se cherche dans la RAM à chaque appel : une copie…** (1 connections) — `tools/run_libretro.py`
-- **Tiroir et fraction d'échantillon portés en fin d'état.** (1 connections) — `tools/run_libretro.py`
-- **Ce qui diffère entre deux états : la machine (NSTM) ou la fin du tampon.** (1 connections) — `tools/run_libretro.py`
-- **La fraction d'échantillon au moment de la sauvegarde survit au retour arrière.** (1 connections) — `tools/run_libretro.py`
+- **DebugReport.cpp** (34 connections) — `src/core/DebugReport.cpp`
+- **Out** (22 connections) — `src/core/DebugReport.cpp`
+- **report()** (19 connections) — `src/core/DebugReport.cpp`
+- **Machine** (17 connections)
+- **videlView()** (11 connections) — `src/core/DebugReport.cpp`
+- **ideView()** (10 connections) — `src/core/DebugReport.cpp`
+- **mmuView()** (10 connections) — `src/core/DebugReport.cpp`
+- **rtcView()** (10 connections) — `src/core/DebugReport.cpp`
+- **sccView()** (10 connections) — `src/core/DebugReport.cpp`
+- **views()** (9 connections) — `src/core/DebugReport.cpp`
+- **cpuView()** (8 connections) — `src/core/DebugReport.cpp`
+- **nvramLoad()** (8 connections) — `src/core/DebugReport.cpp`
+- **nvramStore()** (8 connections) — `src/core/DebugReport.cpp`
+- **string** (8 connections)
+- **NvramImage** (7 connections) — `src/core/DebugReport.hpp`
+- **available()** (5 connections) — `src/core/DebugReport.cpp`
+- **fpuView()** (5 connections) — `src/core/DebugReport.cpp`
+- **scuView()** (5 connections) — `src/core/DebugReport.cpp`
+- **translationLine()** (5 connections) — `src/core/DebugReport.cpp`
+- **parseHex()** (4 connections) — `src/core/DebugReport.cpp`
+- **toHex()** (4 connections) — `src/core/DebugReport.cpp`
+- **falconModeText()** (3 connections) — `src/core/DebugReport.cpp`
+- **nvramChecksumOk()** (3 connections) — `src/core/DebugReport.cpp`
+- **nvramFixChecksum()** (3 connections) — `src/core/DebugReport.cpp`
+- **onOff()** (3 connections) — `src/core/DebugReport.cpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (12 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 113](Community_113.md) (2 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
+- [Community 541](Community_541.md) (6 shared connections)
+- [Community 24](Community_24.md) (5 shared connections)
+- [Community 133](Community_133.md) (4 shared connections)
+- [Community 163](Community_163.md) (4 shared connections)
+- [Community 373](Community_373.md) (4 shared connections)
+- [Community 64](Community_64.md) (4 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 290](Community_290.md) (4 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/DebugReport.cpp`
+- `src/core/DebugReport.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 120 (75%)
+- INFERRED: 40 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

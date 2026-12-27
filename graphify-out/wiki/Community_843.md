@@ -1,21 +1,21 @@
 # Community 843
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Precomp** (4 connections) — `src/util/HostPath.cpp`
-- **base** (1 connections) — `src/util/HostPath.cpp`
-- **comb** (1 connections) — `src/util/HostPath.cpp`
-- **pre** (1 connections) — `src/util/HostPath.cpp`
+- **WatchSpan** (4 connections) — `src/core/HeatMapView.hpp`
+- **hi** (1 connections) — `src/core/HeatMapView.hpp`
+- **lo** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 75](Community_75.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/HostPath.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 

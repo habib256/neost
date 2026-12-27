@@ -1,31 +1,31 @@
 # Community 769
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
-- **retro_load_game_special()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **data** (1 connections) — `src/libretro/libretro.h`
-- **meta** (1 connections) — `src/libretro/libretro.h`
-- **path** (1 connections) — `src/libretro/libretro.h`
-- **size** (1 connections) — `src/libretro/libretro.h`
+- **PixelFeed** (6 connections) — `src/core/Shifter.hpp`
+- **array** (4 connections)
+- **.frameStartPaletteView()** (3 connections) — `src/core/Shifter.hpp`
+- **bytes** (1 connections) — `src/core/Shifter.hpp`
+- **count** (1 connections) — `src/core/Shifter.hpp`
+- **off** (1 connections) — `src/core/Shifter.hpp`
+- **on** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 223](Community_223.md) (2 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 837](Community_837.md) (1 shared connections)
+- [Community 5](Community_5.md) (3 shared connections)
+- [Community 287](Community_287.md) (1 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

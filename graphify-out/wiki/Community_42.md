@@ -1,10 +1,9 @@
 # Community 42
 
-> 101 nodes
+> 100 nodes
 
 ## Key Concepts
 
-- **shutil** (149 connections)
 - **run_stcpu_shifter.py** (28 connections) — `tools/run_stcpu_shifter.py`
 - **P** (26 connections) — `tools/make_stcpu_rom.py`
 - **run_stcpu_lines.py** (22 connections) — `tools/run_stcpu_lines.py`
@@ -29,22 +28,23 @@
 - **read_ppm()** (8 connections) — `tools/run_stcpu_raster.py`
 - **build()** (7 connections) — `tools/build_stcpu_bench.py`
 - **one()** (7 connections) — `tools/run_stcpu_raster.py`
-- *... and 76 more nodes in this community*
+- **probe_frame()** (7 connections) — `tools/run_stcpu_raster.py`
+- *... and 75 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (77 shared connections)
-- [Community 562](Community_562.md) (26 shared connections)
-- [Community 268](Community_268.md) (24 shared connections)
+- [Community 562](Community_562.md) (36 shared connections)
+- [Community 696](Community_696.md) (30 shared connections)
+- [Community 557](Community_557.md) (22 shared connections)
 - [Community 3](Community_3.md) (18 shared connections)
-- [Community 38](Community_38.md) (17 shared connections)
-- [Community 557](Community_557.md) (15 shared connections)
-- [Community 424](Community_424.md) (13 shared connections)
-- [Community 565](Community_565.md) (11 shared connections)
-- [Community 104](Community_104.md) (9 shared connections)
-- [Community 397](Community_397.md) (7 shared connections)
-- [Community 252](Community_252.md) (5 shared connections)
-- [Community 244](Community_244.md) (5 shared connections)
+- [Community 424](Community_424.md) (17 shared connections)
+- [Community 41](Community_41.md) (6 shared connections)
+- [Community 327](Community_327.md) (4 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
@@ -66,8 +66,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 474 (98%)
-- INFERRED: 10 (2%)
+- EXTRACTED: 342 (97%)
+- INFERRED: 10 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

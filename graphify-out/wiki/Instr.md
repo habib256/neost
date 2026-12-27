@@ -33,26 +33,26 @@
 - MoiraTypes.h `EXTRACTED`
 
 ### references
-- Moira::dasmFMove() `EXTRACTED`
-- Moira::dasmFMovem() `EXTRACTED`
 - InstrInfo `EXTRACTED`
 - Av `EXTRACTED`
+- Moira::dasmFDbcc() `EXTRACTED`
+- Moira::dasmFMove() `EXTRACTED`
+- Moira::dasmFMovem() `EXTRACTED`
+- Moira::dasmBcc() `EXTRACTED`
 - Moira::dasmBitFieldDn() `EXTRACTED`
 - Moira::dasmCas() `EXTRACTED`
+- Moira::dasmCas2() `EXTRACTED`
 - Moira::dasmChk() `EXTRACTED`
 - Moira::dasmChkCmp2() `EXTRACTED`
+- Moira::dasmCpBcc() `EXTRACTED`
+- Moira::dasmCpDbcc() `EXTRACTED`
 - Moira::dasmDivl() `EXTRACTED`
 - Moira::dasmMoves() `EXTRACTED`
 - Moira::dasmMull() `EXTRACTED`
-- Moira::dasmFDbcc() `EXTRACTED`
+- Moira::dasmFBcc() `EXTRACTED`
+- Moira::dasmFMovecr() `EXTRACTED`
 - Moira::dasmFScc() `EXTRACTED`
-- Moira::dasmPFlush() `EXTRACTED`
-- Moira::dasmPLoad() `EXTRACTED`
-- Moira::dasmPMove() `EXTRACTED`
-- Moira::dasmPTest() `EXTRACTED`
-- Moira::dasmAbcdEa() `EXTRACTED`
-- Moira::dasmAbcdRg() `EXTRACTED`
-- Moira::dasmAdda() `EXTRACTED`
+- Moira::dasmFTrapcc() `EXTRACTED`
 - *…and 142 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---

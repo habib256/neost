@@ -1,37 +1,47 @@
 # Community 486
 
-> 15 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **Mode** (15 connections) — `src/core/M68kOperand.hpp`
-- **AbsL** (1 connections) — `src/core/M68kOperand.hpp`
-- **AbsW** (1 connections) — `src/core/M68kOperand.hpp`
-- **AddrReg** (1 connections) — `src/core/M68kOperand.hpp`
-- **DataReg** (1 connections) — `src/core/M68kOperand.hpp`
-- **Disp** (1 connections) — `src/core/M68kOperand.hpp`
-- **Imm** (1 connections) — `src/core/M68kOperand.hpp`
-- **Ind** (1 connections) — `src/core/M68kOperand.hpp`
-- **Index** (1 connections) — `src/core/M68kOperand.hpp`
-- **Other** (1 connections) — `src/core/M68kOperand.hpp`
-- **PcDisp** (1 connections) — `src/core/M68kOperand.hpp`
-- **PcIndex** (1 connections) — `src/core/M68kOperand.hpp`
-- **PostInc** (1 connections) — `src/core/M68kOperand.hpp`
-- **PreDec** (1 connections) — `src/core/M68kOperand.hpp`
-- **Target** (1 connections) — `src/core/M68kOperand.hpp`
+- **SampleRing** (17 connections) — `src/audio/SampleRing.hpp`
+- **.render()** (7 connections) — `src/audio/Audio.hpp`
+- **StereoClock** (6 connections) — `src/audio/SampleRing.hpp`
+- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
+- **.pullAdaptiveStereo()** (4 connections) — `src/audio/SampleRing.hpp`
+- **.pull()** (3 connections) — `src/audio/SampleRing.hpp`
+- **.push()** (3 connections) — `src/audio/SampleRing.hpp`
+- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
+- **atomic** (1 connections)
+- **vector** (1 connections)
+- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
+- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
+- **r_** (1 connections) — `src/audio/SampleRing.hpp`
+- **gain** (1 connections) — `src/audio/SampleRing.hpp`
+- **phase** (1 connections) — `src/audio/SampleRing.hpp`
+- **speed** (1 connections) — `src/audio/SampleRing.hpp`
+- **w_** (1 connections) — `src/audio/SampleRing.hpp`
 
 ## Relationships
 
-- [Community 287](Community_287.md) (1 shared connections)
+- [Community 94](Community_94.md) (4 shared connections)
+- [Community 350](Community_350.md) (3 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/M68kOperand.hpp`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (71%)
+- INFERRED: 10 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

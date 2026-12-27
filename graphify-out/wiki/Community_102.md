@@ -1,78 +1,71 @@
 # Community 102
 
-> 137 nodes
+> 59 nodes
 
 ## Key Concepts
 
-- **appInit()** (111 connections) — `src/gui/AppInit.cpp`
-- **.machineType()** (67 connections) — `src/core/Machine.hpp`
 - **consumeMediaRequests()** (55 connections) — `src/gui/AppLoop.cpp`
-- **App::applyConfig()** (44 connections) — `src/gui/App.cpp`
-- **TtScsi** (43 connections) — `src/io/TtScsi.hpp`
-- **.restartLostSession_()** (40 connections) — `src/core/Machine.hpp`
-- **DebugReport.cpp** (34 connections) — `src/core/DebugReport.cpp`
-- **Out** (22 connections) — `src/core/DebugReport.cpp`
-- **machineName()** (21 connections) — `src/core/MachineType.hpp`
-- **report()** (19 connections) — `src/core/DebugReport.cpp`
-- **Machine** (17 connections)
-- **.falconFastRam()** (15 connections) — `src/core/Bus.hpp`
-- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
+- **present()** (16 connections) — `src/gui/LevelsWindow.cpp`
 - **.resolvePath()** (14 connections) — `src/gui/App.hpp`
-- **.adjustMachineForTos()** (14 connections) — `src/core/Machine.hpp`
-- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
-- **machineHasDmaScsi()** (14 connections) — `src/core/MachineType.hpp`
 - **string** (14 connections)
 - **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
-- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
-- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
+- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
+- **consumeStorageRequests()** (12 connections) — `src/gui/AppLoop.cpp`
 - **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
+- **CdRequest** (10 connections) — `src/gui/ConfigWindow.hpp`
 - **.configureWorkstation()** (10 connections) — `src/gui/App.hpp`
-- *... and 112 more nodes in this community*
+- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
+- **.mountedPath()** (10 connections) — `src/io/FalconIde.hpp`
+- **App::falconIdeApply()** (9 connections) — `src/gui/App.cpp`
+- **App::leaveWorkstationPreset()** (9 connections) — `src/gui/App.cpp`
+- **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
+- **.active()** (9 connections) — `src/io/GemdosHd.hpp`
+- **.changeScsiCdRom()** (9 connections) — `src/core/Machine.hpp`
+- **.mountedPath()** (9 connections) — `src/io/Ncr5380.hpp`
+- **string** (9 connections)
+- **.unmountAcsi()** (8 connections) — `src/io/Fdc.hpp`
+- **.connectScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
+- **neost_insert_cd()** (8 connections) — `src/web/main_web.cpp`
+- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
+- **.acsiMountedPath()** (7 connections) — `src/io/Fdc.hpp`
+- **.replaceAcsiImage()** (7 connections) — `src/io/Fdc.hpp`
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (64 shared connections)
-- [Community 541](Community_541.md) (49 shared connections)
-- [Community 49](Community_49.md) (45 shared connections)
-- [Community 757](Community_757.md) (23 shared connections)
-- [Community 14](Community_14.md) (22 shared connections)
-- [Community 27](Community_27.md) (21 shared connections)
-- [Community 64](Community_64.md) (21 shared connections)
-- [Community 428](Community_428.md) (17 shared connections)
-- [Community 69](Community_69.md) (17 shared connections)
-- [Community 12](Community_12.md) (16 shared connections)
-- [Community 76](Community_76.md) (15 shared connections)
-- [Community 548](Community_548.md) (13 shared connections)
+- [Community 541](Community_541.md) (25 shared connections)
+- [Community 10](Community_10.md) (24 shared connections)
+- [Community 49](Community_49.md) (24 shared connections)
+- [Community 64](Community_64.md) (13 shared connections)
+- [Community 757](Community_757.md) (12 shared connections)
+- [Community 103](Community_103.md) (10 shared connections)
+- [Community 12](Community_12.md) (9 shared connections)
+- [Community 1](Community_1.md) (8 shared connections)
+- [Community 428](Community_428.md) (7 shared connections)
+- [Community 4](Community_4.md) (6 shared connections)
+- [Community 548](Community_548.md) (6 shared connections)
+- [Community 248](Community_248.md) (6 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `src/Workstation.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/DebugReport.cpp`
-- `src/core/DebugReport.hpp`
-- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
-- `src/gui/AppInit.cpp`
 - `src/gui/AppLoop.cpp`
-- `src/gui/OpenDocuments.hpp`
+- `src/gui/ConfigWindow.hpp`
+- `src/gui/LevelsWindow.cpp`
 - `src/headless/main_headless.cpp`
 - `src/io/Acsi.hpp`
-- `src/io/CdRom.hpp`
 - `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 355 (40%)
-- INFERRED: 535 (60%)
+- EXTRACTED: 123 (41%)
+- INFERRED: 176 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

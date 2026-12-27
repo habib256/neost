@@ -1,6 +1,6 @@
 # Community 150
 
-> 91 nodes
+> 87 nodes
 
 ## Key Concepts
 
@@ -29,21 +29,19 @@
 - **main()** (7 connections) — `tools/spectrum512.cpp`
 - **quantize()** (6 connections) — `src/util/Spectrum512.cpp`
 - **toWord()** (6 connections) — `src/util/Spectrum512.cpp`
-- *... and 66 more nodes in this community*
+- *... and 62 more nodes in this community*
 
 ## Relationships
 
-- [Community 899](Community_899.md) (11 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 183](Community_183.md) (5 shared connections)
+- [Community 183](Community_183.md) (16 shared connections)
+- [Community 604](Community_604.md) (3 shared connections)
 - [Community 802](Community_802.md) (2 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
+- [Community 449](Community_449.md) (2 shared connections)
 - [Community 85](Community_85.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `src/util/Spectrum512.cpp`
 - `src/util/Spectrum512.hpp`
 - `src/util/SpectrumDisk.cpp`
@@ -53,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 205 (88%)
-- INFERRED: 28 (12%)
+- EXTRACTED: 202 (89%)
+- INFERRED: 26 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

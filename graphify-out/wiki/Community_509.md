@@ -1,47 +1,43 @@
 # Community 509
 
-> 21 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.reg()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.command()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.finish()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.select()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **FdcRig** (22 connections) — `tests/fuzz_diskimage.cpp`
+- **.data()** (6 connections) — `tests/fuzz_diskimage.cpp`
+- **.mode()** (5 connections) — `tests/fuzz_diskimage.cpp`
+- **.reg()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.dma()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.cmd()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.select()** (2 connections) — `tests/fuzz_diskimage.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
 - **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **live** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **psg** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **sched** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **bus** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **fdc** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **live** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **mfp** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **psg** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **sched** (1 connections) — `tests/fuzz_diskimage.cpp`
 
 ## Relationships
 
-- [Community 264](Community_264.md) (5 shared connections)
-- [Community 593](Community_593.md) (3 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 661](Community_661.md) (1 shared connections)
+- [Community 593](Community_593.md) (4 shared connections)
+- [Community 264](Community_264.md) (4 shared connections)
+- [Community 122](Community_122.md) (3 shared connections)
 - [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_data_crc_write_logic.cpp`
+- `tests/fuzz_diskimage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (76%)
-- INFERRED: 9 (24%)
+- EXTRACTED: 30 (86%)
+- INFERRED: 5 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

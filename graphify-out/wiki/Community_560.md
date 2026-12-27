@@ -1,37 +1,42 @@
 # Community 560
 
-> 12 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **vector** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
+- **Surface** (10 connections) — `src/core/PaintModel.hpp`
+- **Selection** (7 connections) — `src/gui/PaintEditor.cpp`
+- **stampText()** (6 connections) — `src/gui/PaintEditor.cpp`
+- **.surface()** (3 connections) — `src/core/PaintModel.hpp`
+- **Point** (3 connections)
+- **Canvas** (1 connections)
+- **addrMask** (1 connections) — `src/core/PaintModel.hpp`
+- **base** (1 connections) — `src/core/PaintModel.hpp`
+- **height** (1 connections) — `src/core/PaintModel.hpp`
+- **planes** (1 connections) — `src/core/PaintModel.hpp`
+- **strideBytes** (1 connections) — `src/core/PaintModel.hpp`
+- **width** (1 connections) — `src/core/PaintModel.hpp`
+- **end** (1 connections) — `src/gui/PaintEditor.cpp`
+- **start** (1 connections) — `src/gui/PaintEditor.cpp`
+- **surface** (1 connections) — `src/gui/PaintEditor.cpp`
 
 ## Relationships
 
-- [Community 24](Community_24.md) (5 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 182](Community_182.md) (4 shared connections)
+- [Community 185](Community_185.md) (3 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
+- [Community 481](Community_481.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_brg_config_logic.cpp`
+- `src/core/PaintModel.hpp`
+- `src/gui/PaintEditor.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (87%)
-- INFERRED: 3 (13%)
+- EXTRACTED: 23 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

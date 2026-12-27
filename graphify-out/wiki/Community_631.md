@@ -1,31 +1,35 @@
 # Community 631
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Stream** (16 connections) — `src/io/IpfImage.cpp`
-- **.wrap()** (4 connections) — `src/io/IpfImage.cpp`
-- **.cell()** (4 connections) — `src/io/IpfImage.cpp`
-- **.weak()** (3 connections) — `src/io/IpfImage.cpp`
-- **.byte()** (3 connections) — `src/io/IpfImage.cpp`
-- **.raw16()** (2 connections) — `src/io/IpfImage.cpp`
-- **.timeAt()** (2 connections) — `src/io/IpfImage.cpp`
-- **n** (1 connections) — `src/io/IpfImage.cpp`
-- **start** (1 connections) — `src/io/IpfImage.cpp`
+- **BreakCondition** (8 connections) — `src/core/Cpu68k.hpp`
+- **BreakCompare** (8 connections) — `src/core/Cpu68k.hpp`
+- **Equal** (1 connections) — `src/core/Cpu68k.hpp`
+- **Greater** (1 connections) — `src/core/Cpu68k.hpp`
+- **GreaterEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **Less** (1 connections) — `src/core/Cpu68k.hpp`
+- **LessEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **NotEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **op** (1 connections) — `src/core/Cpu68k.hpp`
+- **reg** (1 connections) — `src/core/Cpu68k.hpp`
+- **value** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 610](Community_610.md) (6 shared connections)
-- [Community 426](Community_426.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

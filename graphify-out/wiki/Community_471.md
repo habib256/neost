@@ -1,48 +1,44 @@
 # Community 471
 
-> 14 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
-- **matchMachinePreset()** (8 connections) — `src/core/MachinePresets.cpp`
-- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
-- **MachinePreset** (8 connections)
-- **nativeEmuTos()** (7 connections) — `src/core/MachinePresets.cpp`
-- **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
-- **atariRank()** (5 connections) — `src/core/MachinePresets.cpp`
-- **presetHasFpuSocket()** (4 connections) — `src/core/MachinePresets.cpp`
-- **findMachinePreset()** (3 connections) — `src/core/MachinePresets.cpp`
-- **machinePresets()** (3 connections) — `src/core/MachinePresets.cpp`
-- **size_t** (3 connections)
-- **2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon** (3 connections) — `CHANGELOG.md`
-- **string** (1 connections)
-- **vector** (1 connections)
+- **Stats** (23 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **map** (1 connections)
+- **classes** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **cycleMatch** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devCrbRearm** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devIllegalCycles** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devOriOmr** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devShfd** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devSsiNormalFs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **hostEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **insns** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **interrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **longInterrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatchClasses** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatching** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **runs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **ssiEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedMode1** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedSwiWaitStop** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedUndefined** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stuck** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Relationships
 
-- [Community 373](Community_373.md) (5 shared connections)
-- [Community 49](Community_49.md) (3 shared connections)
-- [Community 472](Community_472.md) (2 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 875](Community_875.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 799](Community_799.md) (2 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/MachinePresets.cpp`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 23 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

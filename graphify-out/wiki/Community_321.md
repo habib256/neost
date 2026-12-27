@@ -1,6 +1,6 @@
 # Community 321
 
-> 16 nodes
+> 14 nodes
 
 ## Key Concepts
 
@@ -13,39 +13,36 @@
 - **groupLibraryDisks()** (6 connections) — `src/io/MediaScan.cpp`
 - **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
 - **lowerOf()** (5 connections) — `src/io/MediaScan.cpp`
-- **2026-11-25 — Libretro : le cœur `neost_libretro`** (5 connections) — `CHANGELOG.md`
 - **diskMarker()** (4 connections) — `src/io/MediaScan.cpp`
 - **size_t** (4 connections)
 - **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
 - **diskIndexToken()** (3 connections) — `src/io/MediaScan.cpp`
 - **vector** (3 connections)
-- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (8 shared connections)
-- [Community 834](Community_834.md) (2 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
+- [Community 604](Community_604.md) (3 shared connections)
 - [Community 183](Community_183.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
 - [Community 92](Community_92.md) (1 shared connections)
 - [Community 508](Community_508.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
+- [Community 875](Community_875.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
 - [Community 223](Community_223.md) (1 shared connections)
 - [Community 76](Community_76.md) (1 shared connections)
 - [Community 237](Community_237.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `src/android/AndroidMenu.cpp`
 - `src/io/MediaScan.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 50 (79%)
-- INFERRED: 13 (21%)
+- EXTRACTED: 48 (84%)
+- INFERRED: 9 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

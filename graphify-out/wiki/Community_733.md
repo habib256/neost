@@ -1,38 +1,31 @@
 # Community 733
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **.setMfp()** (5 connections) — `src/core/DmaSound.hpp`
-- **.setHasDmaSound()** (4 connections) — `src/io/Mfp.hpp`
-- **mfp_gpip_composite_logic.cpp** (4 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **main()** (2 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **Mfp** (1 connections)
+- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (3 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 661](Community_661.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 604](Community_604.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.hpp`
-- `src/io/Mfp.hpp`
-- `tests/mfp_gpip_composite_logic.cpp`
+- `tests/gemdos_directory_entries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (45%)
-- INFERRED: 11 (55%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,44 +1,52 @@
 # Community 435
 
-> 16 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **PerfWindow** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **applyPolledKeys()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **array** (7 connections)
-- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **readKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **.add()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **count** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **.mean()** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **.peak()** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **next** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **samples** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **total** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **dc** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **highHz** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **low** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **lowHz** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Touch** (18 connections) — `src/android/main_android.cpp`
+- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
+- **Finger** (6 connections) — `src/android/main_android.cpp`
+- **2026-11-18 — Web : commandes tactiles et plein écran sur iPhone** (4 connections) — `CHANGELOG.md`
+- **.slotOf()** (3 connections) — `src/android/main_android.cpp`
+- **SDL_FingerID** (3 connections)
+- **.freeSlot()** (2 connections) — `src/android/main_android.cpp`
+- **.promote()** (2 connections) — `src/android/main_android.cpp`
+- **Chasse round 3 : trois axes rendent ZÉRO, et la lentille de régression démolit deux de mes correctifs (2026-09-01)** (2 connections) — `CHANGELOG.md`
+- **SDL_Event** (1 connections)
+- **Uint64** (1 connections)
+- **active** (1 connections) — `src/android/main_android.cpp`
+- **count** (1 connections) — `src/android/main_android.cpp`
+- **f** (1 connections) — `src/android/main_android.cpp`
+- **id** (1 connections) — `src/android/main_android.cpp`
+- **used** (1 connections) — `src/android/main_android.cpp`
+- **x** (1 connections) — `src/android/main_android.cpp`
+- **y** (1 connections) — `src/android/main_android.cpp`
+- **kMax** (1 connections) — `src/android/main_android.cpp`
+- **mover** (1 connections) — `src/android/main_android.cpp`
+- **moverOk** (1 connections) — `src/android/main_android.cpp`
+- **peak** (1 connections) — `src/android/main_android.cpp`
+- **remX** (1 connections) — `src/android/main_android.cpp`
+- **remY** (1 connections) — `src/android/main_android.cpp`
+- **startMs** (1 connections) — `src/android/main_android.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 223](Community_223.md) (8 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
-- [Community 477](Community_477.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 837](Community_837.md) (1 shared connections)
+- [Community 428](Community_428.md) (4 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 462](Community_462.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `CHANGELOG.md`
+- `src/android/main_android.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 33 (89%)
+- INFERRED: 4 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

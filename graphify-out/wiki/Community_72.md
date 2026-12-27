@@ -32,11 +32,9 @@
 
 ## Relationships
 
+- [Community 593](Community_593.md) (6 shared connections)
 - [Community 264](Community_264.md) (5 shared connections)
-- [Community 593](Community_593.md) (5 shared connections)
-- [Community 578](Community_578.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 661](Community_661.md) (1 shared connections)
+- [Community 604](Community_604.md) (2 shared connections)
 - [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files

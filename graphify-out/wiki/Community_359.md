@@ -1,6 +1,6 @@
 # Community 359
 
-> 26 nodes
+> 27 nodes
 
 ## Key Concepts
 
@@ -22,34 +22,37 @@
 - **testGameDisks()** (3 connections) — `tests/media_ui_logic.cpp`
 - **size_t** (3 connections)
 - **vector** (3 connections)
+- **.frames()** (2 connections) — `src/util/AviWriter.hpp`
 - **string** (2 connections)
 - **string** (1 connections)
 - **label** (1 connections) — `src/gui/SettingsIndex.hpp`
 - **page** (1 connections) — `src/gui/SettingsIndex.hpp`
 - **words** (1 connections) — `src/gui/SettingsIndex.hpp`
 - **rest** (1 connections) — `src/util/MediaTitle.hpp`
-- **title** (1 connections) — `src/util/MediaTitle.hpp`
-- *... and 1 more nodes in this community*
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (10 shared connections)
-- [Community 899](Community_899.md) (7 shared connections)
+- [Community 757](Community_757.md) (9 shared connections)
 - [Community 325](Community_325.md) (5 shared connections)
+- [Community 604](Community_604.md) (5 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
 - [Community 183](Community_183.md) (2 shared connections)
 - [Community 4](Community_4.md) (1 shared connections)
 - [Community 49](Community_49.md) (1 shared connections)
 - [Community 85](Community_85.md) (1 shared connections)
+- [Community 822](Community_822.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/SettingsIndex.hpp`
+- `src/util/AviWriter.hpp`
 - `src/util/MediaTitle.hpp`
 - `tests/media_ui_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 63 (88%)
+- EXTRACTED: 64 (88%)
 - INFERRED: 9 (12%)
 - AMBIGUOUS: 0 (0%)
 

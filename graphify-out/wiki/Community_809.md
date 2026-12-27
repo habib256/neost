@@ -1,29 +1,31 @@
 # Community 809
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_extended_read_logic.cpp`
-- **.extended()** (2 connections) — `tests/scc_extended_read_logic.cpp`
-- **.ExtendedRig()** (2 connections) — `tests/scc_extended_read_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_extended_read_logic.cpp`
+- **Isp1160::poll()** (5 connections) — `src/io/Isp1160.cpp`
+- **.trace()** (4 connections) — `src/io/Isp1160.hpp`
+- **.operational()** (3 connections) — `src/io/Isp1160.hpp`
+- **.updateIrq()** (3 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::hostReset()** (3 connections) — `src/io/Isp1160.cpp`
 
 ## Relationships
 
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 45](Community_45.md) (5 shared connections)
+- [Community 183](Community_183.md) (3 shared connections)
+- [Community 714](Community_714.md) (1 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_extended_read_logic.cpp`
+- `src/io/Isp1160.cpp`
+- `src/io/Isp1160.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 13 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

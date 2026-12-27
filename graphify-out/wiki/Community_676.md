@@ -16,11 +16,11 @@
 
 ## Relationships
 
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 93](Community_93.md) (1 shared connections)
-- [Community 698](Community_698.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 - [Community 290](Community_290.md) (1 shared connections)
 - [Community 593](Community_593.md) (1 shared connections)
 - [Community 674](Community_674.md) (1 shared connections)

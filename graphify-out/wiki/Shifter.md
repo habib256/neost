@@ -78,8 +78,8 @@
 - VideoWriteLog `EXTRACTED`
 - In `EXTRACTED`
 - .retargetTimerB() `INFERRED`
-- .mmioWrite8() `INFERRED`
 - beginDraw() `INFERRED`
+- .mmioWrite8() `INFERRED`
 - Machine::finalizeFrame_() `INFERRED`
 - loadAdoptingWakeState() `INFERRED`
 - *…and 18 more `references` connection(s) not listed (lowest-degree first to go)*

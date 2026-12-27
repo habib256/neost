@@ -1,57 +1,65 @@
 # Community 226
 
-> 22 nodes
+> 56 nodes
 
 ## Key Concepts
 
-- **CompDisks.cpp** (28 connections) — `src/io/CompDisks.cpp`
-- **string** (22 connections)
-- **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
-- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
-- **.find()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
-- **.load()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
-- **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
-- **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
-- **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
-- **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
-- **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
-- **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
-- **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
-- **readText()** (4 connections) — `src/io/CompDisks.cpp`
-- **LocalIndex** (1 connections)
+- **PixelMap** (20 connections) — `src/core/BeamInspect.hpp`
+- **VideoWriteLog** (18 connections) — `src/core/VideoWriteLog.hpp`
+- **LineState** (11 connections) — `src/core/BeamInspect.hpp`
+- **testPure()** (7 connections) — `tests/beam_inspect_logic.cpp`
+- **Borders** (6 connections) — `src/core/BeamInspect.hpp`
+- **.logWrite()** (6 connections) — `src/core/Shifter.hpp`
+- **.write8()** (6 connections) — `src/core/Shifter.hpp`
+- **testBeamInspect()** (6 connections) — `tests/beam_inspect_logic.cpp`
+- **VideoLineFetch** (5 connections) — `src/core/VideoWriteLog.hpp`
+- **.wrShifter()** (5 connections) — `src/core/Bus.hpp`
+- **.setWriteLog()** (5 connections) — `src/core/Shifter.hpp`
+- **addressAt()** (5 connections) — `src/core/BeamInspect.cpp`
+- **bordersOf()** (4 connections) — `src/core/BeamInspect.cpp`
+- **testObservation()** (4 connections) — `tests/beam_inspect_logic.cpp`
+- **Inspecteur du faisceau (`gui/BeamInspector`, `core/BeamInspect`)** (4 connections) — `DEV.md`
+- **.attached()** (3 connections) — `src/core/VideoWriteLog.hpp`
+- **.beginFrame()** (3 connections) — `src/core/VideoWriteLog.hpp`
+- **.record()** (3 connections) — `src/core/VideoWriteLog.hpp`
+- **fineScroll()** (3 connections) — `src/core/BeamInspect.cpp`
+- **check()** (3 connections) — `tests/beam_inspect_logic.cpp`
+- **lowMap()** (3 connections) — `tests/beam_inspect_logic.cpp`
+- **beamToPixel()** (2 connections) — `src/core/BeamInspect.cpp`
+- **pixelToBeam()** (2 connections) — `src/core/BeamInspect.cpp`
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 300](Community_300.md) (15 shared connections)
-- [Community 413](Community_413.md) (11 shared connections)
-- [Community 102](Community_102.md) (5 shared connections)
-- [Community 85](Community_85.md) (5 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 449](Community_449.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 454](Community_454.md) (6 shared connections)
+- [Community 822](Community_822.md) (5 shared connections)
+- [Community 5](Community_5.md) (5 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
+- [Community 189](Community_189.md) (3 shared connections)
+- [Community 95](Community_95.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 287](Community_287.md) (2 shared connections)
+- [Community 613](Community_613.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 357](Community_357.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
-- `src/io/CompDisks.hpp`
-- `tests/selftest_logic.cpp`
+- `DEV.md`
+- `src/core/BeamInspect.cpp`
+- `src/core/BeamInspect.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoWriteLog.hpp`
+- `tests/beam_inspect_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (81%)
-- INFERRED: 21 (19%)
+- EXTRACTED: 86 (83%)
+- INFERRED: 18 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

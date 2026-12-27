@@ -1,6 +1,6 @@
 # Community 75
 
-> 20 nodes
+> 23 nodes
 
 ## Key Concepts
 
@@ -14,40 +14,41 @@
 - **isAbsolute()** (6 connections) — `src/util/HostPath.cpp`
 - **rootPrefixLen()** (6 connections) — `src/util/HostPath.cpp`
 - **stripTrailingSep()** (6 connections) — `src/util/HostPath.cpp`
+- **Precomp** (4 connections) — `src/util/HostPath.cpp`
 - **currentDir()** (4 connections) — `src/util/HostPath.cpp`
 - **makeAbsolute()** (4 connections) — `src/util/HostPath.cpp`
-- **A36 — `neost.cfg` sait où il habite, y compris installé dans `/usr` (2026-08-28)** (3 connections) — `CHANGELOG.md`
 - **direct** (3 connections)
 - **neost::hostpath::atariToUtf8()** (2 connections) — `src/util/HostPath.cpp`
 - **neost::hostpath::precomposeUtf8()** (2 connections) — `src/util/HostPath.cpp`
 - **neost::hostpath::utf8ToAtari()** (2 connections) — `src/util/HostPath.cpp`
 - **size_t** (1 connections)
+- **base** (1 connections) — `src/util/HostPath.cpp`
+- **comb** (1 connections) — `src/util/HostPath.cpp`
+- **pre** (1 connections) — `src/util/HostPath.cpp`
 - **Posix** (1 connections) — `src/util/HostPath.hpp`
 - **Windows** (1 connections) — `src/util/HostPath.hpp`
 
 ## Relationships
 
 - [Community 460](Community_460.md) (4 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 95](Community_95.md) (1 shared connections)
-- [Community 843](Community_843.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 483](Community_483.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 - [Community 151](Community_151.md) (1 shared connections)
-- [Community 483](Community_483.md) (1 shared connections)
+- [Community 822](Community_822.md) (1 shared connections)
+- [Community 604](Community_604.md) (1 shared connections)
 - [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `src/util/HostPath.cpp`
 - `src/util/HostPath.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 65 (94%)
-- INFERRED: 4 (6%)
+- EXTRACTED: 67 (96%)
+- INFERRED: 3 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,44 +1,62 @@
 # Community 120
 
-> 20 nodes
+> 79 nodes
 
 ## Key Concepts
 
-- **Track** (21 connections) — `src/io/CdImage.hpp`
-- **Mode** (5 connections) — `src/io/CdImage.hpp`
-- **.rawStored()** (3 connections) — `src/io/CdImage.hpp`
-- **Audio** (1 connections) — `src/io/CdImage.hpp`
-- **Mode1** (1 connections) — `src/io/CdImage.hpp`
-- **Mode2** (1 connections) — `src/io/CdImage.hpp`
-- **bigEndianAudio** (1 connections) — `src/io/CdImage.hpp`
-- **control** (1 connections) — `src/io/CdImage.hpp`
-- **end** (1 connections) — `src/io/CdImage.hpp`
-- **fileLba** (1 connections) — `src/io/CdImage.hpp`
-- **fileOffset** (1 connections) — `src/io/CdImage.hpp`
-- **fileSectors** (1 connections) — `src/io/CdImage.hpp`
-- **indexes** (1 connections) — `src/io/CdImage.hpp`
-- **isrc** (1 connections) — `src/io/CdImage.hpp`
-- **mode** (1 connections) — `src/io/CdImage.hpp`
-- **number** (1 connections) — `src/io/CdImage.hpp`
-- **region** (1 connections) — `src/io/CdImage.hpp`
-- **sectorSize** (1 connections) — `src/io/CdImage.hpp`
-- **session** (1 connections) — `src/io/CdImage.hpp`
-- **start** (1 connections) — `src/io/CdImage.hpp`
+- **MMU040** (44 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **MMU** (18 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **MMU040.cpp** (17 connections) — `extern/moira/Moira/MMU/MMU040.cpp`
+- **Atc040Entry** (12 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.translate()** (11 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.atcFind()** (9 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **MMU.h** (9 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **MMU040.h** (8 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **MMUModel** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.translateSlow()** (7 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.peek()** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.translate()** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.peek()** (6 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.testTT()** (6 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **TTResult** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.atcInsert()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.test()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.pageMask()** (5 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.atcAccess()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.atcSet()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.pageMask()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.atcFlushPage()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.reset()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.walk()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.isEnabled()** (4 connections) — `extern/moira/Moira/MMU/MMU.h`
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [Community 129](Community_129.md) (5 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
+- [Community 2](Community_2.md) (22 shared connections)
+- [Community 303](Community_303.md) (12 shared connections)
+- [Community 28](Community_28.md) (9 shared connections)
+- [Community 183](Community_183.md) (4 shared connections)
+- [Community 16](Community_16.md) (3 shared connections)
+- [Community 63](Community_63.md) (1 shared connections)
+- [Community 579](Community_579.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CdImage.hpp`
+- `extern/moira/Moira/FPU/FPU.h`
+- `extern/moira/Moira/MMU/MMU.h`
+- `extern/moira/Moira/MMU/MMU030.h`
+- `extern/moira/Moira/MMU/MMU040.cpp`
+- `extern/moira/Moira/MMU/MMU040.h`
+- `extern/moira/Moira/Moira.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 165 (90%)
+- INFERRED: 18 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

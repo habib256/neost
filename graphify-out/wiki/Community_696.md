@@ -1,78 +1,78 @@
 # Community 696
 
-> 250 nodes
+> 160 nodes
 
 ## Key Concepts
 
-- **subprocess** (293 connections)
-- **tempfile** (231 connections)
-- **sys** (204 connections)
-- **pathlib** (178 connections)
-- **check_headless_options.py** (31 connections) — `tools/check_headless_options.py`
-- **io** (31 connections)
-- **test_timing_oracle.py** (23 connections) — `tools/test_timing_oracle.py`
-- **main()** (19 connections) — `tools/check_headless_options.py`
-- **check_net_helpers.py** (19 connections) — `tools/check_net_helpers.py`
+- **subprocess** (295 connections)
+- **os** (123 connections)
+- **time** (31 connections)
+- **run_perfbench.py** (22 connections) — `tools/run_perfbench.py`
+- **bench_badmood.py** (19 connections) — `tools/bench_badmood.py`
 - **run_tt_boot.py** (19 connections) — `tools/run_tt_boot.py`
-- **contextlib** (19 connections)
-- **rc_of()** (18 connections) — `tools/check_headless_options.py`
-- **check()** (17 connections) — `tools/check_headless_options.py`
-- **check_shell_tools.py** (16 connections) — `tools/check_shell_tools.py`
-- **check_suite_result.py** (16 connections) — `tools/check_suite_result.py`
-- **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
-- **unittest** (16 connections)
-- **check_fetch_disk.py** (15 connections) — `tools/check_fetch_disk.py`
+- **stage_web_data.py** (17 connections) — `tools/stage_web_data.py`
+- **bench_badmood_dfb1.py** (15 connections) — `tools/bench_badmood_dfb1.py`
+- **check_fullscreen_two_instances.py** (15 connections) — `tools/check_fullscreen_two_instances.py`
 - **regle.py** (15 connections) — `tools/paint512/regle.py`
 - **run_linux.py** (15 connections) — `tools/run_linux.py`
-- **run_falcon_boot.py** (14 connections) — `tools/run_falcon_boot.py`
-- **check_atari_legend.py** (13 connections) — `tools/check_atari_legend.py`
-- **fetch_etalons.py** (13 connections) — `tools/fetch_etalons.py`
-- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
-- **check_cyclebench.py** (12 connections) — `tools/check_cyclebench.py`
-- *... and 225 more nodes in this community*
+- **zlib** (14 connections)
+- **main()** (13 connections) — `tools/bench_badmood.py`
+- **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
+- **main()** (11 connections) — `tools/drive_oracle.py`
+- **stage()** (11 connections) — `tools/stage_web_data.py`
+- **test_fpu_transcendental_oracle.py** (11 connections) — `tools/test_fpu_transcendental_oracle.py`
+- **run_net()** (10 connections) — `tools/run_linux.py`
+- **host_info()** (10 connections) — `tools/run_perfbench.py`
+- **audit_tos_patches.py** (10 connections) — `tools/audit_tos_patches.py`
+- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
+- **drive_oracle.py** (10 connections) — `tools/drive_oracle.py`
+- **main()** (9 connections) — `tools/paint512/regle.py`
+- **main()** (9 connections) — `tools/run_closure_intro_guard.py`
+- **main()** (9 connections) — `tools/run_tt_boot.py`
+- *... and 135 more nodes in this community*
 
 ## Relationships
 
-- [Community 268](Community_268.md) (104 shared connections)
-- [Community 42](Community_42.md) (77 shared connections)
-- [Community 565](Community_565.md) (75 shared connections)
-- [Community 562](Community_562.md) (74 shared connections)
-- [Community 38](Community_38.md) (68 shared connections)
+- [Community 562](Community_562.md) (96 shared connections)
+- [Community 41](Community_41.md) (69 shared connections)
+- [Community 557](Community_557.md) (61 shared connections)
 - [Community 424](Community_424.md) (58 shared connections)
-- [Community 3](Community_3.md) (44 shared connections)
-- [Community 327](Community_327.md) (43 shared connections)
-- [Community 557](Community_557.md) (41 shared connections)
-- [Community 104](Community_104.md) (36 shared connections)
-- [Community 204](Community_204.md) (35 shared connections)
-- [Community 397](Community_397.md) (31 shared connections)
+- [Community 565](Community_565.md) (35 shared connections)
+- [Community 3](Community_3.md) (31 shared connections)
+- [Community 42](Community_42.md) (30 shared connections)
+- [Community 327](Community_327.md) (24 shared connections)
+- [Community 157](Community_157.md) (19 shared connections)
+- [Community 39](Community_39.md) (15 shared connections)
+- [Community 268](Community_268.md) (14 shared connections)
+- [Community 204](Community_204.md) (14 shared connections)
 
 ## Source Files
 
-- `linux/src/ataboot/patch_ataboot.py`
-- `linux/src/mkinitrd.py`
-- `tools/audit_citations.py`
-- `tools/check_atari_legend.py`
-- `tools/check_cyclebench.py`
-- `tools/check_demozoo.py`
+- `tools/audit_tos_patches.py`
+- `tools/bench_badmood.py`
+- `tools/bench_badmood_dfb1.py`
 - `tools/check_disk_assets.py`
-- `tools/check_doc_anchors.py`
-- `tools/check_fetch_disk.py`
-- `tools/check_floppy_dats.py`
+- `tools/check_fmovecr_oracle.py`
 - `tools/check_frame_grid.py`
-- `tools/check_game_replays.py`
-- `tools/check_gemdos_ab.py`
-- `tools/check_gui_captures.py`
-- `tools/check_hd_image.py`
-- `tools/check_headless_options.py`
+- `tools/check_fullscreen_two_instances.py`
 - `tools/check_hog_park.py`
-- `tools/check_net_helpers.py`
-- `tools/check_perfbench.py`
-- `tools/check_shell_tools.py`
+- `tools/drive.py`
+- `tools/drive_oracle.py`
+- `tools/paint512/gen_prg.py`
+- `tools/paint512/regle.py`
+- `tools/probe_video_load.py`
+- `tools/run_closure_intro_guard.py`
+- `tools/run_fpu_oracles.py`
+- `tools/run_fullscreen_tabs.py`
+- `tools/run_linux.py`
+- `tools/run_perfbench.py`
+- `tools/run_sting_boot.py`
+- `tools/run_tt_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 1574 (100%)
-- INFERRED: 6 (0%)
+- EXTRACTED: 905 (99%)
+- INFERRED: 5 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

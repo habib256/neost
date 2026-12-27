@@ -1,55 +1,69 @@
 # Community 95
 
-> 21 nodes
+> 79 nodes
 
 ## Key Concepts
 
-- **string** (33 connections)
-- **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.atariNames()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.matchHostDirEntry()** (6 connections) — `src/io/GemdosHd.hpp`
-- **determineMaxPartitions()** (6 connections) — `src/io/GemdosHd.cpp`
-- **.fileName2HardDriveID()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.findDriveNumber()** (5 connections) — `src/io/GemdosHd.hpp`
-- **atariFormOf()** (4 connections) — `src/io/GemdosHd.cpp`
-- **dirExists()** (4 connections) — `src/io/GemdosHd.cpp`
-- **host2atari()** (4 connections) — `src/io/GemdosHd.cpp`
-- **.addRemainingPath()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.isDriveEmulated()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.markDeleted()** (3 connections) — `src/io/GemdosHd.hpp`
-- **clip_to_83()** (3 connections) — `src/io/GemdosHd.cpp`
-- **convertAttribute()** (3 connections) — `src/io/GemdosHd.cpp`
-- **hostFileReadOnly()** (3 connections) — `src/io/GemdosHd.cpp`
-- **Sur macOS, un fichier accentué du lecteur GEMDOS était introuvable (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **.currentDrive()** (2 connections) — `src/io/GemdosHd.hpp`
-- **pair** (1 connections)
-- **vector** (1 connections)
-- **mode_t** (1 connections)
+- **VideoCounter** (38 connections) — `src/core/Shifter.hpp`
+- **machineIsSte()** (32 connections) — `src/core/MachineType.hpp`
+- **.geometry()** (29 connections) — `src/core/Shifter.hpp`
+- **Shifter::endVideoLine()** (19 connections) — `src/core/VideoCounter.cpp`
+- **.write8Impl()** (18 connections) — `src/core/Shifter.hpp`
+- **.read8()** (16 connections) — `src/core/Shifter.hpp`
+- **lineLenAttrEnv()** (14 connections) — `src/core/ShifterInternal.hpp`
+- **Shifter::writeVideoCounterByte()** (12 connections) — `src/core/VideoCounter.cpp`
+- **.ioAccessWidth()** (10 connections) — `src/core/Bus.hpp`
+- **liveFrameClock_** (10 connections) — `src/core/Shifter.hpp`
+- **.recordColorWrite()** (9 connections) — `src/core/Shifter.hpp`
+- **Shifter::reset()** (8 connections) — `src/core/Shifter.cpp`
+- **Shifter::videoCounter()** (8 connections) — `src/core/VideoCounter.cpp`
+- **envFlag()** (7 connections) — `src/core/ShifterInternal.hpp`
+- **A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28)** (7 connections) — `CHANGELOG.md`
+- **Shifter::fetchWindowFrom()** (6 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::recordSyncWrite()** (6 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::timerBFrameCycleForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **WriteMode** (5 connections) — `src/core/Shifter.hpp`
+- **.realLinePos()** (5 connections) — `src/core/Shifter.hpp`
+- **Shifter::outsideHorizontalDe()** (5 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::writeShifterRes()** (5 connections) — `src/core/VideoGlue.cpp`
+- **beamClock_** (5 connections) — `src/core/Shifter.hpp`
+- **.syncCpuBus()** (4 connections) — `src/core/Shifter.hpp`
+- **Shifter::beamPos()** (4 connections) — `src/core/VideoCounter.cpp`
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [Community 483](Community_483.md) (20 shared connections)
-- [Community 17](Community_17.md) (9 shared connections)
-- [Community 245](Community_245.md) (8 shared connections)
-- [Community 354](Community_354.md) (4 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 629](Community_629.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 75](Community_75.md) (1 shared connections)
+- [Community 5](Community_5.md) (43 shared connections)
+- [Community 183](Community_183.md) (27 shared connections)
+- [Community 189](Community_189.md) (22 shared connections)
+- [Community 14](Community_14.md) (12 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
+- [Community 396](Community_396.md) (6 shared connections)
+- [Community 412](Community_412.md) (6 shared connections)
+- [Community 272](Community_272.md) (6 shared connections)
+- [Community 541](Community_541.md) (5 shared connections)
+- [Community 219](Community_219.md) (3 shared connections)
+- [Community 226](Community_226.md) (3 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.cpp`
+- `src/core/MachineType.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/ShifterInternal.hpp`
+- `src/core/ShifterMixed.cpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
+- `src/core/VideoWriteLog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 70 (89%)
-- INFERRED: 9 (11%)
+- EXTRACTED: 163 (56%)
+- INFERRED: 128 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,41 +1,55 @@
 # Community 364
 
-> 17 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **File** (20 connections) — `src/io/GemdosContent.hpp`
-- **deque** (1 connections)
-- **unordered_set** (1 connections)
-- **vector** (1 connections)
-- **File** (1 connections)
-- **anyDirty** (1 connections) — `src/io/GemdosContent.hpp`
-- **blocks** (1 connections) — `src/io/GemdosContent.hpp`
-- **dirty** (1 connections) — `src/io/GemdosContent.hpp`
-- **known** (1 connections) — `src/io/GemdosContent.hpp`
-- **last** (1 connections) — `src/io/GemdosContent.hpp`
-- **meta** (1 connections) — `src/io/GemdosContent.hpp`
-- **noticed** (1 connections) — `src/io/GemdosContent.hpp`
-- **order** (1 connections) — `src/io/GemdosContent.hpp`
-- **seen** (1 connections) — `src/io/GemdosContent.hpp`
-- **size** (1 connections) — `src/io/GemdosContent.hpp`
-- **sum** (1 connections) — `src/io/GemdosContent.hpp`
-- **used** (1 connections) — `src/io/GemdosContent.hpp`
+- **FpuTiming.hpp** (19 connections) — `src/io/FpuTiming.hpp`
+- **Cost** (11 connections) — `src/io/FpuTiming.hpp`
+- **Kind** (10 connections) — `src/io/FpuTiming.hpp`
+- **testFpuTiming()** (10 connections) — `tests/fpu_timing_logic.cpp`
+- **fpu_timing_logic.cpp** (10 connections) — `tests/fpu_timing_logic.cpp`
+- **arithmetic()** (9 connections) — `src/io/FpuTiming.hpp`
+- **Source** (8 connections) — `src/io/FpuTiming.hpp`
+- **example()** (7 connections) — `tests/fpu_timing_logic.cpp`
+- **Op** (6 connections) — `src/io/FpuTiming.hpp`
+- **typical()** (5 connections) — `tests/fpu_timing_logic.cpp`
+- **Timeline** (4 connections) — `src/io/FpuTiming.hpp`
+- **.issue()** (4 connections) — `src/io/FpuTiming.hpp`
+- **sourceOf()** (4 connections) — `src/io/FpuTiming.hpp`
+- **row()** (4 connections) — `tests/fpu_timing_logic.cpp`
+- **conversionExtra()** (3 connections) — `src/io/FpuTiming.hpp`
+- **dyadicSpecial()** (3 connections) — `src/io/FpuTiming.hpp`
+- **moveMultiple()** (3 connections) — `src/io/FpuTiming.hpp`
+- **opOf()** (3 connections) — `src/io/FpuTiming.hpp`
+- **store()** (3 connections) — `src/io/FpuTiming.hpp`
+- **equal()** (3 connections) — `tests/fpu_timing_logic.cpp`
+- **mem()** (3 connections) — `tests/fpu_timing_logic.cpp`
+- **reg()** (3 connections) — `tests/fpu_timing_logic.cpp`
+- **conditional()** (2 connections) — `src/io/FpuTiming.hpp`
+- **frame()** (2 connections) — `src/io/FpuTiming.hpp`
+- **kindOf()** (2 connections) — `src/io/FpuTiming.hpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 415](Community_415.md) (2 shared connections)
-- [Community 695](Community_695.md) (1 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 427](Community_427.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 604](Community_604.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 822](Community_822.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `src/io/FpuTiming.hpp`
+- `tests/fpu_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 77 (92%)
+- INFERRED: 7 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

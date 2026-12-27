@@ -4,58 +4,72 @@
 
 ## Key Concepts
 
-- **Ikbd.cpp** (90 connections) — `src/io/Ikbd.cpp`
-- **.firingDue()** (24 connections) — `src/core/Scheduler.hpp`
-- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
-- **.catchUpCpuTx()** (12 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::onRxDeliver()** (9 connections) — `src/io/Ikbd.cpp`
-- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
-- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
-- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
-- **.clockSciRx()** (7 connections) — `src/io/Ikbd.hpp`
-- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
-- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onAutoSend()** (7 connections) — `src/io/Ikbd.cpp`
-- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
-- **.raiseIfReady()** (6 connections) — `src/io/Ikbd.hpp`
-- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
-- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
-- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
-- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
-- **.ocfTick()** (5 connections) — `src/io/Ikbd.hpp`
-- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
-- **.sendAutoInput()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onTxEmpty()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
+- **.reset()** (71 connections) — `src/core/Machine.hpp`
+- **.hardReset()** (59 connections) — `src/core/Machine.hpp`
+- **.stepInstruction()** (24 connections) — `src/core/Machine.hpp`
+- **bus030_logic.cpp** (23 connections) — `tests/bus030_logic.cpp`
+- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (23 connections) — `CHANGELOG.md`
+- **stepTimes()** (20 connections) — `tests/bus030_logic.cpp`
+- **testBus030Cycles()** (19 connections) — `tests/bus030_logic.cpp`
+- **romWith()** (18 connections) — `tests/bus030_logic.cpp`
+- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
+- **expect()** (16 connections) — `tests/bus030_logic.cpp`
+- **testFalconDspStreamResume()** (12 connections) — `tests/bus030_logic.cpp`
+- **Machine::runFrameBody_()** (11 connections) — `src/core/Machine.cpp`
+- **testFalconMoveCache()** (11 connections) — `tests/bus030_logic.cpp`
+- **.abortParked_()** (10 connections) — `src/core/Machine.hpp`
+- **Machine::runFrame()** (10 connections) — `src/core/Machine.cpp`
+- **testTtSubroutineStack()** (10 connections) — `tests/bus030_logic.cpp`
+- **.setMegaSteSpeed()** (9 connections) — `src/core/Cpu68k.hpp`
+- **testAciaEClock()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconDspWordRead()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFieaCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFullFormatCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconOperands()** (9 connections) — `tests/bus030_logic.cpp`
+- **testTtImmediateRegister()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalcon()** (8 connections) — `tests/bus030_logic.cpp`
+- **testFalconCacheCase()** (8 connections) — `tests/bus030_logic.cpp`
 - *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (53 shared connections)
-- [Community 176](Community_176.md) (29 shared connections)
-- [Community 71](Community_71.md) (26 shared connections)
-- [Community 485](Community_485.md) (13 shared connections)
-- [Community 661](Community_661.md) (7 shared connections)
-- [Community 6](Community_6.md) (6 shared connections)
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 505](Community_505.md) (4 shared connections)
-- [Community 558](Community_558.md) (4 shared connections)
-- [Community 183](Community_183.md) (3 shared connections)
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
+- [Community 10](Community_10.md) (37 shared connections)
+- [Community 85](Community_85.md) (23 shared connections)
+- [Community 593](Community_593.md) (19 shared connections)
+- [Community 27](Community_27.md) (18 shared connections)
+- [Community 14](Community_14.md) (9 shared connections)
+- [Community 475](Community_475.md) (9 shared connections)
+- [Community 13](Community_13.md) (8 shared connections)
+- [Community 163](Community_163.md) (7 shared connections)
+- [Community 6](Community_6.md) (7 shared connections)
+- [Community 875](Community_875.md) (6 shared connections)
+- [Community 290](Community_290.md) (6 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
+- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/PsgAdcTap.hpp`
 - `src/core/Scheduler.hpp`
-- `src/io/Ikbd.cpp`
+- `src/io/GemdosHd.cpp`
 - `src/io/Ikbd.hpp`
+- `src/io/Scc.hpp`
+- `src/io/Scu.hpp`
+- `tests/bus030_logic.cpp`
+- `tests/machine_fdc_media_vbl_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 181 (67%)
-- INFERRED: 88 (33%)
+- EXTRACTED: 167 (40%)
+- INFERRED: 250 (60%)
 - AMBIGUOUS: 0 (0%)
 
 ---

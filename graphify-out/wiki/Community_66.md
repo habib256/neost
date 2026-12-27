@@ -1,16 +1,16 @@
 # Community 66
 
-> 93 nodes
+> 109 nodes
 
 ## Key Concepts
 
-- **CpuState** (104 connections) — `src/core/Cpu68k.cpp`
-- **function** (2 connections)
-- **Bus** (2 connections)
-- **NatFeats** (2 connections)
+- **CpuState** (108 connections) — `src/core/Cpu68k.cpp`
+- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
+- **StepRun** (5 connections) — `src/core/Cpu68k.cpp`
+- **A42 : un CPU halté le DIT enfin — et la réserve de No Cooper tombe (2026-08-30)** (3 connections) — `CHANGELOG.md`
+- **.lastFault()** (2 connections) — `src/core/Cpu68k.hpp`
 - **Profiler** (2 connections)
 - **Scheduler** (2 connections)
-- **Tracer** (2 connections)
 - **pair** (1 connections)
 - **unique_ptr** (1 connections)
 - **unordered_map** (1 connections)
@@ -29,25 +29,30 @@
 - **blitterRmw** (1 connections) — `src/core/Cpu68k.cpp`
 - **blitterStartedInAccess** (1 connections) — `src/core/Cpu68k.cpp`
 - **bpAddr** (1 connections) — `src/core/Cpu68k.cpp`
-- *... and 68 more nodes in this community*
+- *... and 84 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (13 shared connections)
+- [Community 27](Community_27.md) (11 shared connections)
 - [Community 47](Community_47.md) (1 shared connections)
-- [Community 800](Community_800.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 666](Community_666.md) (1 shared connections)
-- [Community 877](Community_877.md) (1 shared connections)
+- [Community 364](Community_364.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 631](Community_631.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 109 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 125 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

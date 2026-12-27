@@ -1,11 +1,10 @@
 # Community 1
 
-> 328 nodes
+> 324 nodes
 
 ## Key Concepts
 
 - **App** (427 connections) — `src/gui/App.hpp`
-- **App::workstationPersist()** (3 connections) — `src/gui/WorkstationSession.cpp`
 - **Audio** (2 connections) — `src/gui/App.hpp`
 - **DriveSound** (2 connections) — `src/gui/App.hpp`
 - **GLFWwindow** (2 connections) — `src/gui/App.hpp`
@@ -22,39 +21,39 @@
 - **NatBackend** (2 connections) — `src/gui/App.hpp`
 - **NetBackendNull** (2 connections) — `src/gui/App.hpp`
 - **Workstation** (2 connections) — `src/gui/App.hpp`
-- **.soundOutputApply()** (2 connections) — `src/gui/App.hpp`
 - **.cancelKioskInject()** (2 connections) — `src/gui/App.hpp`
-- **App::workstationBootBegin()** (2 connections) — `src/gui/WorkstationSession.cpp`
-- **App::workstationGuestUp()** (2 connections) — `src/gui/WorkstationSession.cpp`
 - **.cdRomApply()** (1 connections) — `src/gui/App.hpp`
 - **.falconIdeApply()** (1 connections) — `src/gui/App.hpp`
 - **.hardwareOptionsApply()** (1 connections) — `src/gui/App.hpp`
-- *... and 303 more nodes in this community*
+- **.keyboardApply()** (1 connections) — `src/gui/App.hpp`
+- **.leaveWorkstationPreset()** (1 connections) — `src/gui/App.hpp`
+- **.loadDongleTable()** (1 connections) — `src/gui/App.hpp`
+- **.midiInApply()** (1 connections) — `src/gui/App.hpp`
+- *... and 299 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (21 shared connections)
-- [Community 541](Community_541.md) (17 shared connections)
+- [Community 757](Community_757.md) (18 shared connections)
+- [Community 381](Community_381.md) (12 shared connections)
 - [Community 725](Community_725.md) (10 shared connections)
-- [Community 102](Community_102.md) (9 shared connections)
-- [Community 381](Community_381.md) (8 shared connections)
-- [Community 392](Community_392.md) (7 shared connections)
+- [Community 49](Community_49.md) (9 shared connections)
+- [Community 541](Community_541.md) (9 shared connections)
+- [Community 102](Community_102.md) (8 shared connections)
 - [Community 69](Community_69.md) (7 shared connections)
-- [Community 647](Community_647.md) (6 shared connections)
-- [Community 49](Community_49.md) (4 shared connections)
-- [Community 406](Community_406.md) (3 shared connections)
-- [Community 43](Community_43.md) (2 shared connections)
-- [Community 437](Community_437.md) (2 shared connections)
+- [Community 406](Community_406.md) (5 shared connections)
+- [Community 392](Community_392.md) (5 shared connections)
+- [Community 647](Community_647.md) (4 shared connections)
+- [Community 290](Community_290.md) (3 shared connections)
+- [Community 462](Community_462.md) (3 shared connections)
 
 ## Source Files
 
 - `src/gui/App.hpp`
-- `src/gui/WorkstationSession.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 424 (94%)
-- INFERRED: 25 (6%)
+- EXTRACTED: 420 (95%)
+- INFERRED: 24 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

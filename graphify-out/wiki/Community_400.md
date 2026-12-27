@@ -21,7 +21,8 @@
 
 ## Relationships
 
-- [Community 802](Community_802.md) (3 shared connections)
+- [Community 802](Community_802.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 - [Community 13](Community_13.md) (1 shared connections)
 - [Community 786](Community_786.md) (1 shared connections)
 - [Community 795](Community_795.md) (1 shared connections)
