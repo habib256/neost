@@ -32,7 +32,7 @@ Du plus fort au plus faible. Les chiffres sont recomptés par `tools/check_doc_c
 |---|---|---|
 | `run_hatari_suite.py`, `buserror-*` (14) | `hardware` | [A] tiers : relevés de `tests/buserror/results` @ `f0736b24`, protocole `buserr_b.s`/`buserr_w.s`. Chaque fichier nomme sa machine : 1040 STF (Ricoh), Mega ST4 (« likely with IMP chipset »), STE TOS 1.62 4 Mo, Mega STE TOS 2.06 avec carte VME Crazy Dots, TT sous TOS 3.06, Falcon en mode compatible et en mode normal. Révision exacte des puces non consignée. TT et Falcon rejoués depuis le 2026-12-10, sous EmuTOS 512 (mode compatible : programme AUTO qui efface le bit 5 de `$FF8007`). [E] Le relevé `fal_n` vient d'un Falcon à carte Magnum ; `$FF8060-$FF8063` y sont corrigés d'après un témoignage (Hatari `95ba6079`). Le rejeu a trouvé et fait corriger un écart : octets `$FF9200-$FF9203` et `$FF9220-$FF9223` lisibles sans faute sur Falcon. |
 | `run_coremark.py` (ST, Mega STE, TT et Falcon) | `hardware` | [A] tiers, scores de Christian Zietz et des contributeurs du wiki (`d9272da`), ±2 %. Les conditions du score TT de 8,70 précisent ST-RAM et cache actif. Les deux parcours du banc sous EmuTOS et TOS 3.06 UK donnent respectivement 10,225 et 8,274 it/s. TOS, placement et CACR du relevé restent inconnus. [Mesures](PERFORMANCE.md#coremark-du-tt030-en-st-ram) |
-| `run_hwtst_loop.py` (Mega STE, 8 / 16 / 16 MHz + cache) | `hardware` | [A] tiers : relevés HWTST de bullis1 (Mega STE NTSC) et d'AtariZoll (Mega STE PAL, TOS 2.06), atari-forum t=24862, ±2 cycles par VBL. Juge le rapport de vitesse (2,1815 avec cache, 0,9999 sans), pas la boucle elle-même : celle d'HWTST n'est pas publiée, la sonde en reconstruit une de 22 cycles nominaux [F]. |
+| `run_hwtst_loop.py` (Mega STE, 8 / 16 / 16 MHz + cache) | `hardware` | [A] tiers : relevés HWTST de bullis1 (Mega STE NTSC) et d'AtariZoll (Mega STE PAL, TOS 2.06), atari-forum t=24862, ±2 cycles par VBL. Le banc juge le rapport de vitesse (2,1815 avec cache, 0,9999 sans) sur une boucle de 22 cycles nominaux [F]. [Compteur identifié dans HWTST004 et essai sur douze VBL](ATARI_FORUM_MESURES.md#mega-ste-et-hwtst). |
 | `run_hwtst_loop.py`, son DMA (STE et Mega STE) | `hardware` | Le compteur de lecture DMA mono avance de 50 066,4 et 50 066,0 octets/s, sur 240 périodes du Timer A (5 s). Relevés HWTST sur sept machines, 50 065 à 50 068 Hz, précision annoncée ±4 Hz. |
 | `testYmFixedVolume` (selftest) | `hardware` | Une voie à volume fixe, 16 niveaux normalisés au maximum. Relevé de gwEm sur Mega ST 2 (*Alive* 9). Écart maximal de NeoST +0,0176 de la pleine échelle au niveau 13. Le budget de régression de 0,020 est propre au banc. |
 | `run_gembench.py` | `hardware` | [A] tiers, rapporté : temps de GEMBench 6 relevés par exxos sur huit configurations d'origine ([sources](HARDWARE_SOURCES.md#gembench-6--les-machines-dorigine-dexxos)). ST, STE et Mega STE (8 MHz, 16 MHz, 16 MHz et cache) : 65 essais, tous à 2 % près. TT et Falcon : écarts connus déclarés dans le script, à 1,5 point près. Exige l'archive et les ROM d'Atari, sinon sauté. |
@@ -88,11 +88,16 @@ gitignoré car sous copyright.
 | Blitter | `asic/…/4051/DWG/pdf/4051.pdf`, `4082.pdf` | Plusieurs révisions, sans repère de celle du ST |
 | MFP 68901 | `MC68901_Jan84.pdf`, `MK68901.pdf` | Motorola en « Advance Information » ; Mostek est une seconde source. `Mostek_MK68901_1982-12.pdf` et `TS68HC901_SGS-Thomson.pdf` se contredisent sur I3/I4 en event-count |
 | 68000 | `M68000UM_Rev8_1993.pdf` | |
+| 68000 en RAM sur STE | `atari-forum/21-68000/` | [A] [Dio](ATARI_FORUM_MESURES.md#68000-sur-ste), 979 couples durée et phase. Seules les durées ont été recoupées sur STFM. |
+| Exceptions du 68000 sur STE | `atari-forum/33-Dio/` | [A] [Dio](ATARI_FORUM_MESURES.md#exceptions-du-68000-sur-ste), 856 erreurs d’adresse et 863 de bus. Réserves sur le SR, le décalage de faute et les chronométrages extrêmes. |
+| BLITTER du Mega STE | `atari-forum/32-BLITTIME/` | [A] [DarkLord](ATARI_FORUM_MESURES.md#blittime-sur-mega-ste), 390 mesures à 60 Hz. Les fichiers HATREF et MMIOREF proviennent de simulations [D]. |
+| STF et Mega ST | `atari-forum/25-Atari/` | [B] [Manuels d’atelier](ATARI_FORUM_MESURES.md#timer-b-et-diagnostic-atari) de 1990 et 1988, tests du compteur vidéo et du MFP. |
 | 68000, microcode | `m68k_microcode_all.txt` | Transcription tierce, pas un document Motorola. Grade D : elle donne l'ordre des accès, et fx68k en dérive, donc elle ne le confirme pas de façon indépendante |
 | 68881 | `MC68881_MC68882_UM_1987.pdf` | |
 | YM2149, YM3439 | `YM2149_199209.pdf`, `YM3439_199106.pdf`, `GI_AY-3-8910_Data_Manual_1979-02.pdf` | L'AY-3-8910 est la puce d'origine, que cite le manuel du TT ; elle peut différer du YM |
 | Filtre du son DMA | `MF4_TLH5064_1994-12.pdf` | |
 | WD1772 | `WD177X-00.pdf` | Scan médiocre, OCR à revérifier sur l'image |
+| WD1772, silicium | `atari-forum/28-WD1772/` | [D] [Reconstruction de Galibert](ATARI_FORUM_MESURES.md#wd1772-et-glue), photographies des deux couches et schéma assemblé par x_angel. Révision à confirmer. |
 | ACIA 6850 | `MC6850.pdf`, `Hitachi_U70_Databook_1985.pdf` (HD6850) | La première est hébergée par un tiers ; la seconde décrit une puce compatible |
 | Horloge RP5C15 | `RP5C15_Ricoh.pdf`, `Ricoh_General_Purpose_IC_Databook_1993.pdf` | Le manuel d'application complète la fiche |
 | SCC 85C30 | `Zilog_SCC_ESCC_UM.pdf`, `Zilog_PS0117.pdf`, `Zilog_Z8530_Technical_Manual_1986-09.pdf`, `AMD_Am85C30_Technical_Manual_07513D_1992.pdf` | Le manuel UM0109 se contredit sur WR14 ; les deux éditions anciennes tranchent. AMD est une seconde source |
@@ -113,7 +118,7 @@ gitignoré car sous copyright.
 | Extensions | Hayes 44-012, MIDI 1.0 (96.1), Tseng ET4000, ISP1160 rév. 07, Epson FX-80 (1983 et 1984), CDRWIN, Bellcore SR-2275, UIT-R BR.780-2, AN-858, OpenHCI 1.0a, Pioneer CD-ROM SCSI-2 | Un document par famille, pas par modèle |
 
 **Non trouvés** : logique interne du GLUE et de la MMU du ST, équations des PAL du TT et de quatre PAL du Mega STE
-(UA02, U3, U6, U903), schéma du Shifter ST, fiche du contrôleur DMA C025913, lecture de puce du WD1772, du YM2149,
+(UA02, U3, U6, U903), schéma du Shifter ST, fiche du contrôleur DMA C025913, lecture de puce du YM2149,
 du 6850 et du 68901, fiche Logic L5380 de 1988.
 
 ⚠ **`4118_GAME_SHIFTER` n'est pas le Shifter du ST** : le README de Zietz le donne pour le
@@ -193,7 +198,8 @@ MC6850 § Receiver Overrun p. 8-9 : « The RDRF bit remains set until the Overru
 Le projet n'a pas d'accès à un vrai ST. Le sommet atteignable passe donc, dans l'ordre, par :
 
 1. **Les relevés de tiers** — déjà les bus errors, WSDETECT (Troed), HWTST et les photos des
-   tests BLiTTER de Cyprian ; à chercher : notes de Steven Tattersall. Un relevé compte en `hardware` s'il nomme sa machine et son
+   tests BLiTTER de Cyprian et les [prises YM de Steven Tattersall](ATARI_FORUM_MESURES.md#signaux-du-ym2149-sur-stfm-et-ste).
+   Un relevé compte en `hardware` s'il nomme sa machine et son
    protocole.
 2. **Les documents primaires** — ci-dessus, à lire avant le RTL.
 3. **Les ROM** — TOS et diagnostics exécutés sous NeoST.
