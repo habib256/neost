@@ -35,15 +35,16 @@ Constats d'agents, vérifiés dans les deux codes seulement quand c'est dit. Ord
 | Base vidéo écrite aux cycles 0 à 64 de la ligne 0 | prise en compte, Hatari aussi | perdue pour la trame (NeoST seul) | banc GSTMCU |
 | Vecteur MFP pendant l'IACK | lu à + 12 cycles | lu à + 0 | [B] MK68901 p. 9 ; [protocole IACK](MFP_IACK_MEASUREMENT.md) |
 | `STOP` qui efface S : PC empilé | STOP + 4, Hatari aussi | STOP + 2 (Moira) | banc fx68k ; *Audio Sculpture* |
-| ACIA : RDR lu seul | acquitte l'overrun | exige une lecture de SR | [B] MC6850 ; essai sur machine |
-| `WRITE TRACK` : `$F7` dans le CRC, octet suivant littéral | oui (`fdc.cpp:3684`) | non | piste écrite par un vrai WD1772 |
+| ACIA : RDR lu seul | acquitte l'overrun | comme Steem depuis le 2026-12-26 (Hatari exige SR) | réglé : [B] HD6850, Hitachi U70, 1985, p. 514 |
+| `WRITE TRACK` : `$F7` dans le CRC, octet suivant littéral | oui (`fdc.cpp:3684`) | comme Steem depuis le 2026-12-26 (Hatari non) | réglé : [A] rapporté, J. Louis-Guérin, pistes au KryoFlux |
 | Commande `$FF` du WD1772 | ignorée, « Infestation » (vérifié) | WRITE TRACK | [B] décodage des commandes ; trace du jeu |
 | Premier octet de synchro d'un `READ TRACK` sur image ST | $14 (vérifié) | $A1 | [A] sur STX, phase dépendante du flux |
 
 ## Écarté
 
-- Mixage LMC1992 = 00 : Steem laisse passer le YM (« hardware bug ») d'après *Pacemaker*, qui envoie une commande
-  invalide. [B] L'addendum STE donne −12 dB ; [B] la fiche du LMC1992 dit « OPEN ».
+- Mixage LMC1992 = 00 : Steem laisse passer le YM (« hardware bug ») d'après *Pacemaker*. NeoST le coupe depuis le
+  2026-12-26 : [B] fiche du LMC1992 (« OPEN ») et schéma STE f. 5. *Pacemaker* envoie `$401`, donc 01 ; son écriture de
+  masque `$C1FF` n'est pas une commande.
 - Transfert Microwire de 144 cycles, « quite the hack, TODO ».
 
 ## Comparer les images

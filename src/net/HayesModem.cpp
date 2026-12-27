@@ -231,7 +231,7 @@ void HayesModem::cancelDial() {
     dial_.reset();
 }
 
-void HayesModem::hangup(bool notify) {
+void HayesModem::hangUp(bool notify, Result code) {
     const bool hadCall = busy();
     cancelDial();
     if (neonet::socketValid(fd_)) {
@@ -242,14 +242,14 @@ void HayesModem::hangup(bool notify) {
     plusCount_ = 0; escArmed_ = false;
     offHook_ = false;
     port_->setDcd(false);                        // porteuse tombée
-    if (notify && hadCall) sendResult(Result::NoCarrier);
+    if (notify && hadCall) sendResult(code);
     answered_ = false;
 }
 
 void HayesModem::resetProfile() {                // ATZ / AT&F : profil d'usine
     hangup(false);
     echo_ = true;
-    dtrMode_ = 2;
+    dtrMode_ = 2;                                // cf. dtrDropped
     verbose_ = true;
     quiet_ = 0;
     extended_ = 4;
@@ -306,7 +306,7 @@ void HayesModem::dial(const std::string& target) {
     }
     // [B] Hayes 44-012, p. PDF 148 (D-13, § D.4.4) : dès la commande D, le modem décroche.
     // Déduit : la ligne est prise, un appel entrant ne peut plus sonner. L'appelant est rejeté
-    // ([F] un vrai central lui rend l'occupation) ; sans cela RING arrivait dans le flux de l'appel sortant, et
+    // ([B] un central lui rend l'occupation quand la ligne appelée est décrochée : Bellcore SR-2275, éd. 3, 1997, tableau 6-38, p. 6-219, p. PDF 375) ; sans cela RING arrivait dans le flux de l'appel sortant, et
     // sous ATS0 la sonnerie suivante décrochait en fermant l'appel établi.
     dropIncoming();
 
@@ -482,9 +482,11 @@ void HayesModem::dtrDropped() {
     // [B] Hayes 44-012, p. PDF 29 (1-18), table de &D sous &Q0 : sur un front DTR active →
     // inactive, &D0 ignore, &D1 repasse en mode commande en gardant l'appel (OK), &D2
     // raccroche et repasse en mode commande (OK), &D3 réinitialise le modem (aucun code).
-    // [F] NO CARRIER émis ici sous &D2 : contraire à cette table, mais la p. PDF 40 (1-29)
-    // dit que ce code suit aussi un raccroché voulu. Tranché par : un modem Hayes.
-    // [F] Défaut &D2 : le manuel renvoie à la notice de chaque modem. Seul un FRONT agit : un
+    // Le OK de &D2 est propre à cet événement (effets H et S de la table) : il l'emporte sur la p. PDF 40 (1-29),
+    // qui donne NO CARRIER pour un raccroché en général.
+    // Défaut &D2, choix de NeoST (2026-12-27) : un BBS ou un terminal qui raccroche par DTR marche sans rien régler.
+    // [B] Hayes livre &D0 (p. PDF 120, B-9 : « Modem ignores changes in DTR status (factory setting) » ; profil de &V,
+    // p. PDF 37, 1-26), mais les profils varient d'un modem à l'autre (même page). Seul un FRONT agit : un
     // logiciel qui ne touche jamais à DTR (le TOS la laisse au repos) garde un modem utilisable.
     // Le reset du ST remet le port A du PSG au repos ($FF) : DTR retombe comme sur le
     // fer, et un appel en cours est raccroché sous &D2.
@@ -497,7 +499,7 @@ void HayesModem::dtrDropped() {
         }
         break;
     case 2:
-        hangup(true);
+        hangUp(true, Result::Ok);
         cmd_.clear();
         break;
     case 3:

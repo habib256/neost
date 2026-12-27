@@ -51,17 +51,17 @@ uint8_t MidiAcia::read8(uint32_t addr) {
         // [B] MC6850 § Interrupt Request p. 6 et § Counter Divide Select Bits p. 8 : TDRE inhibé
         // sous master reset (CR0-1=11), relu à 1 à sa sortie. Divergence avec [D] Hatari acia.c:681 @ f0736b24.
         uint8_t s = (tdre_ && (control_ & 0x03) != 0x03) ? ACIA_TDRE : 0;
-        if (rdrf_) s |= ACIA_RDRF;
+        if (rdrf_ || ovrn_) s |= ACIA_RDRF;
         if (ovrn_) s |= ACIA_OVRN;
-        if ((control_ & 0x03) != 0x03 && (((rdrf_ || rxOverrun_) && (control_ & 0x80)) || (txEnableInt_ && tdre_)))
+        if ((control_ & 0x03) != 0x03 && (((rdrf_ || rxOverrun_ || ovrn_) && (control_ & 0x80)) || (txEnableInt_ && tdre_)))
             s |= ACIA_IRQ;
         srRead_ = true;
         return s;
     }
-    // acia.c Read_RDR : acquitte l'ancien OVRN avant de publier la perte
-    // pendante. Une lecture à vide conserve RDR mais effectue aussi ce protocole.
+    // Acquitte l'ancien OVRN, puis publie la perte pendante : la lecture de RDR suffit ([B] HD6850, Hitachi Data
+    // Book U70, 1985, fig. 14 et p. 514 ; cf. Ikbd::read8). Une lecture à vide conserve RDR et acquitte aussi.
     rdrf_ = false;
-    if (srRead_) { srRead_ = false; ovrn_ = false; }
+    srRead_ = false; ovrn_ = false;
     if (rxOverrun_) { ovrn_ = true; rxOverrun_ = false; }
     raiseIfReady();
     return rdr_;
@@ -263,7 +263,7 @@ void MidiAcia::raiseIfReady(int64_t when) {
     // (TDRE + TIE) est active → canal 6 du MFP via GPIP4 (cf. ACIA_UpdateIRQ).
     // [B] MC6850 § Master Reset p. 5 : IRQ tenue haute en master reset ; [D] gen_uart.v:347-348 @ a00deb5b aussi.
     const bool active = (control_ & 0x03) != 0x03
-                     && (((rdrf_ || rxOverrun_) && (control_ & 0x80)) || (txEnableInt_ && tdre_));
+                     && (((rdrf_ || rxOverrun_ || ovrn_) && (control_ & 0x80)) || (txEnableInt_ && tdre_));
     // Le canal 6 est levé par le détecteur de FRONT du setter (wire-OR avec le
     // clavier : si GPIP4 est déjà bas, pas de nouveau front → pas d'IRQ, comme
     // sur le vrai MFP). Pas de raise() manuel.

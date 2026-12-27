@@ -71,8 +71,9 @@ public:
                 // registre au moment du choix ($FF8800 write), MAIS la valeur NON masquée après une
                 // écriture donnée ($FF8802) — d'où le latch séparé de regs_[] (qui, lui, est masqué).
                 // [F] [B] YM2149 Broches § 6 p. 4 dit seulement que le mode Read sort le contenu du
-                // registre adressé, sans parler des bits « Not used » ni d'un latch. Tranché par : relire
-                // $FF8800 sur un vrai ST après avoir écrit $FF dans R1.
+                // registre adressé, sans parler des bits « Not used » ni d'un latch. [A] déduit : D. Curran (Tynemouth
+                // Software, 8 janv. 2023), YM2149F sur carte RC2014 : R1 relit 31 juste après l'écriture de 31, mais 15
+                // après 255 et une resélection ; un AY-3-8910 relit 15. Tranché sur ST par : $FF dans R1, relu aussitôt.
                 if (selected_ < 16 && regReadData_ != regs_[selected_]) NEOST_F("ym.read_latch_unmasked");
                 if ((selected_ == 14 || selected_ == 15) && portReadHook_) {
                     // Lignes d'E/S tirées de l'extérieur (adaptateur joystick parallèle).
@@ -178,7 +179,8 @@ public:
     // à 0 → volumes 0 = SILENCE immédiat ([B] § (4) p. 7, Fig. 1 p. 8 : niveau minimal). Ton et bruit
     // restent validés par R7 = 0, mais à niveau nul. Réarme l'état de synthèse.
     // [F] La fiche ne dit rien des compteurs internes ni du LFSR au reset ; le code les remet à zéro
-    // (LFSR à 1 : [D] sound.c:948-957 @ f0736b24). Tranché par : une capture de la sortie après RESET.
+    // (LFSR à 1 : [D] sound.c:948-957 @ f0736b24 ; puce voisine, même effet : [D] netlist de l'AY-3-8910,
+    // lvd2 et deathsoft @ cf8d14db, ay_model.v:614-652). Tranché par : une capture de la sortie après RESET.
     // Indispensable pour que le son ne PERSISTE PAS après un reset (soft/hard, [D] reset.c:109 @ f0736b24) :
     // un YM2149 laissé en tonalité continue de « biper » sinon (cf. retour utilisateur).
     // regs_ est lu par le thread audio ; le mettre à 0 le rend silencieux aussitôt.
@@ -250,7 +252,7 @@ public:
     // une marge de mixage d'émulateur, pas la description d'un mixeur.
     // [B] Schéma STE C300780-001 rév. A, f. 5 : au sommateur U507, le YM entre par 1,8 kΩ (gain 5,6)
     // et le DMA par 10 kΩ (gain 1) ; YM2149 p. 9 : 0,96 à 1,35 Vcc par voie sous 1 kΩ. Déduit :
-    // DMA/YM une voie entre 0,55 et 0,77, ce que le ¾ d'Hatari ne contredit pas.
+    // DMA/YM entre 0,55 et 0,77 pour UNE voie. Le ¾ d'Hatari, lui, porte sur trois : NeoST suit le schéma, cf. kDmaGain.
     // [F] Le rapport réel à trois voies n'est pas établi. Tranché par : une capture de la sortie
     // d'un STE, YM et DMA à pleine échelle. Posée par `Machine` selon le type machine ;
     // NON remise à zéro par reset() (c'est une propriété figée du matériel, pas de l'état).
@@ -452,8 +454,8 @@ private:
     // cadence le YM U202. La grille du STE est donc SCLK ÷ 32 = 250 331 Hz, en PAL comme en NTSC
     // ([D] Hatari de même, clocks_timings.c:222-223,243 @ f0736b24) : kSteClk2Hz. Jusqu'au 2026-12-26,
     // NeoST suivait le bus, 250 663 Hz en PAL, soit +2,3 cents.
-    // [F] Mega STE : son oscillateur U408 donne 16,021226 MHz, le double de SCLK (schéma rév. 2 f. 4), mais
-    // CLK2 sort du PAL U407 dont les équations manquent ; ÷ 8 est déduit. Tranché par CLK2 mesuré en br. 22 du YM.
+    // [B] Mega STE : son oscillateur U408 donne 16,021226 MHz, le double de SCLK (schéma rév. 2 f. 4). CLK2 sort du
+    // PAL U407 (C301909-001), CLK16 ÷ 8 : équations d'Atari, CLKCTL16.DOC (archive.org, atari-hq-archive-1, sha256 5c387199…).
     // Falcon030 : grille propre, 250 000 Hz, indépendante du quartz vidéo.
     // [B] Atari Falcon030 Service Guide C303062-001 (1ᵉʳ oct. 1992), SHA-256 05c2d222…,
     //     schéma C303007-001 rév. L du 8/06/93 — f. 3 (p. PDF 157) : CLK (br. 19) du YM-3439
@@ -467,9 +469,8 @@ private:
     //     pris sur le quartz vidéo : 2,005 MHz, grille 250 663 Hz (sound.c:235-236) : écart
     //     voulu (docs/HATARI_DIVERGENCES.md, FS13).
     // [B] Même f. 3, relue à 300 ppp : SEL (br. 23) du YM-3439 n'a aucun net, comme TEST (br. 37).
-    // [F] Le YM-3439 a-t-il sur SEL le pull-up du YM2149 (fiche YM2149, Broches § 5 p. 3) ? Admis
-    //     ici : pas de division par deux. Tranché par : la fiche du YM-3439, ou la hauteur d'une
-    //     note mesurée sur un Falcon.
+    // [B] Yamaha, YM3439 SSGC (1991.06), p. 3 et 9 : /SEL a un rappel interne au niveau haut (60 à 600 kΩ) ;
+    //     broche en l'air, donc pas de division par deux.
     // (kFalconClk2Hz, setClk2Hz et ym250Hz sont déclarés dans la partie publique.)
     static constexpr uint32_t YM_SQUARE_UP = 0x1f;
     int  clk2Hz_ = 0;                 // CLK2 indépendant du quartz vidéo, 0 = bus ÷ 4 (configuration, hors état)

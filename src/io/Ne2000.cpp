@@ -35,9 +35,12 @@ constexpr uint8_t TSR_PTX = 0x01;
 // Receive Status (registre RSR, et octet d'état de l'en-tête de paquet de l'anneau)
 // — [B] DP8390D § 10.3 RSR, p. 26.
 constexpr uint8_t RSR_PRX = 0x01, RSR_MPA = 0x10, RSR_PHY = 0x20, RSR_DIS = 0x40;
-// [F] TSR bits 5 et 1, RSR bit 3 : la fiche RTL8019AS LS003.8 se contredit — texte
-// p. 14 « Always 1 », table p. 10 « 0 » (TSR bit 5, RSR bit 3) ou « - ». Gardés à 0,
-// comme la table et la DP8390D (p. 24 et 26). Tranché par : une relecture sur la puce.
+// La fiche RTL8019AS LS003.8 se contredit sur TSR bits 5 et 1 et RSR bit 3 : « Always 1 » dans le
+// texte p. 14, « 0 » ou « - » dans la table p. 10. [B] Ses propres essais départagent : § 6.6.2,
+// p. 47, TSR lu $03 après une émission réussie, $0E câble coupé, $53 sans MAU (bit 1 toujours à 1,
+// bit 5 toujours à 0) ; p. 46, RSR lu $01 ou $02 (bit 3 à 0). Valeurs relevées en bouclage.
+// Propre à la Realtek : la DP8390 lit $01 ([B] National AN-858, 10/1992, p. 5).
+constexpr uint8_t TSR_ONES = 0x02;
 // Receive Configuration — [B] DP8390D § 10.3 RCR, p. 25.
 constexpr uint8_t RCR_AR = 0x02, RCR_AB = 0x04, RCR_AM = 0x08, RCR_PRO = 0x10,
                   RCR_MON = 0x20;
@@ -436,13 +439,17 @@ void Ne2000::transmit() {
     // serial network interface and transceiver are turned off. All network
     // activities are ignored » — la trame ne part pas sur le câble. [F] Ce que le
     // cœur 8390 signale alors (PTX, CRS) n'est pas écrit : statut normal ici.
-    if (backend_ && len > 0 && !poweredDown()) backend_->send(&mem_[addr], len);
+    // [B] Bouclage interne (TCR LB1-0 = 01 ou 10) : la trame ne sort pas de la puce, seul le mode 3 la
+    // met sur le câble (RTL8019AS LS003.8 § 6.6.1, p. 44-45 ; National AN-858, p. 1-3).
+    const uint8_t loop = uint8_t((tcr_ >> 1) & 0x03);
+    const bool internalLoop = loop == 1 || loop == 2;
+    if (backend_ && len > 0 && !poweredDown() && !internalLoop) backend_->send(&mem_[addr], len);
     trace("tx", addr, unsigned(len));
     // La DMA locale a lu la trame de TPSR·256 à TPSR·256 + TBCR ([B] DP8390D § 10.5,
     // p. 27 : A7-A0 partent de 0). [F] Exact au préchargement de la FIFO près.
     clda_ = uint16_t(addr + uint32_t(len));
     cr_ &= ~CR_TXP;                  // TXP retombe : transmission « instantanée »
-    tsr_ = TSR_PTX;                  // ni collision ni sous-débit : PTX seul
+    tsr_ = TSR_PTX | TSR_ONES;       // ni collision ni sous-débit
     setIsr(ISR_PTX);                 // Packet Transmitted
 }
 

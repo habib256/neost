@@ -7,6 +7,7 @@
 //   § 2.1.4), 3 à 8 MHz ([F]). Un mot long y fait deux cycles, un mot un seul.
 // TT : la ST-RAM attend son créneau de 250 ns ([B] manuel TT § II.4), la TT-RAM non.
 #include "core/Machine.hpp"
+#include <algorithm>
 #include <cstdio>
 #include <vector>
 
@@ -139,37 +140,49 @@ void testFalconOperands() {
     // 16 bits) n'en a aucune. [B] MC68030 UM 3e éd. § 7.2.3, tableau 7-6 (cycles par
     // opérande selon le port) et § 11.6 (deux horloges par lecture dans la table).
     // Falcon 16 MHz, caches coupés, données en ST-RAM (4 horloges par cycle).
+    // Le rafraîchissement de la DRAM (Cpu68k.cpp, refreshWait16) allonge au hasard de la phase
+    // une instruction sur dix environ : chaque durée est la plus courte de trois exécutions
+    // décalées par `warmup` tours d'une boucle placée avant la mesure.
+    auto run = [](uint16_t warmup) {
     Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
     m.bus.rom = romWith({
         0x46FC, 0x2700,                     // E00030 move #$2700,sr
         0x11FC, 0x0021, 0x8007,             // E00034 move.b #$21,$ffff8007.w (16 MHz)
-        0x41F8, 0x1000,                     // E0003A lea $1000.w,a0
-        0x43F8, 0x2000,                     // E0003E lea $2000.w,a1
-        0x4E71,                             // E00042 nop
-        0xB148, 0xB148,                     // E00044 cmpm.w (a0)+,(a0)+ (deux fois)
-        0xB149, 0xB149,                     // E00048 cmpm.w (a1)+,(a0)+ (deux fois)
-        0x4CD0, 0x0003,                     // E0004C movem.l (a0),d0-d1
-        0x4CD0, 0x0007,                     // E00050 movem.l (a0),d0-d2
-        0x4C90, 0x0003,                     // E00054 movem.w (a0),d0-d1
-        0x4C90, 0x0007,                     // E00058 movem.w (a0),d0-d2
-        0x60FE,                             // E0005C bra *
+        0x323C, warmup,                     // E0003A move.w #warmup,d1
+        0x51C9, 0xFFFE,                     // E0003E dbf d1,*
+        0x41F8, 0x1000, 0x43F8, 0x2000,     // lea $1000.w,a0 ; lea $2000.w,a1
+        0x4E71,                             // nop
+        0xB148, 0xB148,                     // E0004C cmpm.w (a0)+,(a0)+ (deux fois)
+        0xB149, 0xB149,                     // E00050 cmpm.w (a1)+,(a0)+ (deux fois)
+        0x4CD0, 0x0003,                     // E00054 movem.l (a0),d0-d1
+        0x4CD0, 0x0007,                     // E00058 movem.l (a0),d0-d2
+        0x4C90, 0x0003,                     // E0005C movem.w (a0),d0-d1
+        0x4C90, 0x0007,                     // E00060 movem.w (a0),d0-d2
+        0x60FE,                             // E00064 bra *
     });
     m.bus.romBase = 0xE00000;
     m.freezeHostClocks();
     m.reset();
-    stepTimes(m, 5);
-    const auto d = stepTimes(m, 8);
-    expect(m.cpu.pc() == 0xE0005C, "Falcon opérandes : fin du programme", m.cpu.pc());
+    stepTimes(m, 3 + warmup + 1 + 3);
+    const auto times = stepTimes(m, 8);
+    expect(m.cpu.pc() == 0xE00064, "Falcon opérandes : fin du programme", m.cpu.pc());
+    return times;
+    };
+    auto d = run(0);
+    for (uint16_t warmup : {uint16_t(3), uint16_t(7)}) {
+        const auto other = run(warmup);
+        for (std::size_t i = 0; i < d.size(); ++i) d[i] = std::min(d[i], other[i]);
+    }
     // 16 MHz : 2 horloges par cycle d'ordonnanceur ; CMPM compte un nombre impair
     // d'horloges, d'où les paires. Avant le 2026-12-05, le second opérande de
     // CMPM (A0)+,(A0)+ passait pour la suite du premier : 2 horloges de plus chacun.
     expect(d[0] + d[1] == d[2] + d[3], "Falcon : 2 x CMPM.W (A0)+,(A0)+ = 2 x CMPM.W (A1)+,(A0)+",
            d[0] + d[1] - d[2] - d[3]);
-    // MOVEM.L : un registre de plus = 4 horloges de table + 2 cycles de 4 horloges - 2
-    // comptées = 10 horloges (12 avant).
-    expect(d[5] - d[4] == 5, "Falcon : MOVEM.L, un registre de plus = 10 horloges", d[5] - d[4]);
-    // MOVEM.W : 4 de table + un cycle de 4 - 2 comptées = 6 horloges (8 avant).
-    expect(d[7] - d[6] == 3, "Falcon : MOVEM.W, un registre de plus = 6 horloges", d[7] - d[6]);
+    // [B] MC68030 UM 3e éd. § 11.6.7, p. 11-39, MOVEM EA,RL : 8 + 4n, deux attentes au plus par
+    // registre absorbées par le calcul interne. Un registre de plus coûte donc ses seuls cycles
+    // de bus : deux de 4 horloges en .L, un en .W (10 et 6 avant le 2026-12-26).
+    expect(d[5] - d[4] == 4, "Falcon : MOVEM.L, un registre de plus = 8 horloges", d[5] - d[4]);
+    expect(d[7] - d[6] == 2, "Falcon : MOVEM.W, un registre de plus = 4 horloges", d[7] - d[6]);
 }
 
 void testFalconFullFormatCache() {
@@ -256,9 +269,11 @@ void testFalconFieaCache() {
 
 void testTtMovepStRam() {
     // Même phase initiale et même flux de mots d'instructions en ROM.
-    // Deux octets de plus : deux créneaux ST-RAM supplémentaires. Les
-    // quatre horloges de table en plus (14 contre 10) sont comprises dans
-    // ces transferts. Le registre de destination et le déplacement sont identiques.
+    // Deux octets de plus. En écriture : deux créneaux ST-RAM de 16 horloges, dont les
+    // quatre horloges de table en plus (14 contre 10) font partie. En lecture, l'octet de
+    // $1004 suit le mot long $1000 et sort des verrous de 64 bits en 4 horloges ([B] Atari,
+    // « TT MCU », 4133.TXT ; durée [F], cf. Cpu68k.cpp, bus030Clocks) : 4 + 16 - 4 = 16.
+    // Le registre de destination et le déplacement sont identiques.
     auto duration = [](uint16_t opcode) {
         Machine tt(2u << 20, CpuCore::Moira, MachineType::Tt);
         tt.bus.rom = romWith({
@@ -275,7 +290,7 @@ void testTtMovepStRam() {
     };
     const auto read = duration(0x0148) - duration(0x0108);
     const auto write = duration(0x01C8) - duration(0x0188);
-    expect(read == 8, "TT : deux lectures MOVEP de plus en 32 horloges", read);
+    expect(read == 4, "TT : deux lectures MOVEP de plus en 16 horloges, une des verrous", read);
     expect(write == 8, "TT : deux écritures MOVEP de plus en 32 horloges", write);
 }
 
@@ -297,10 +312,11 @@ void testTtSubroutineStack() {
     for (const char* label : {"TT : quatre JSR (A0) et RTS", "TT : quatre BSR et RTS"}) {
         const auto start = tt.sched.now();
         stepTimes(tt, 8);
-        // Code en cache, deux attentes par accès à la pile en TT-RAM.
-        // Quatre paires de (6+2) + (9+2) horloges, soit 19 cycles à 8 MHz.
+        // Code en cache, un cycle de 8 horloges par accès à la pile en TT-RAM ([F] ajusté sur
+        // [A] rapporté, GEMBench 6 « ALT RAM », cf. Cpu68k.cpp), dont deux dans la table.
+        // Quatre paires de (6+6) + (9+6) horloges, soit 27 cycles à 8 MHz (19 avant).
         const auto elapsed = tt.sched.now() - start;
-        expect(elapsed == 19, label, elapsed);
+        expect(elapsed == 27, label, elapsed);
     }
 }
 
@@ -462,8 +478,54 @@ void testFalconDspStreamResume() {
     expect(oldReader.ok() && oldReader.consumed() && old[0] == resumed[0] + 1,
            "Falcon DSP : le second mot gagne deux horloges CPU", old[0] - resumed[0]);
 }
+// Horloge E des 6850. [B] Falcon : CPUCLKB/8 (schéma rév. L f. 3 et 13), durées tirées des équations lues dans U62, U63 et
+// U67 ([C], cf. Cpu68k::addAciaWaitCycles) et refaites ici état par état. [B] TT : 1 MHz (Atari, « TT MCU »).
+void testAciaEClock() {
+    for (int start = 0; start < 8; ++start) {
+        int qa = 0, qb = 0, qc = 0;
+        auto tick = [&] {                    // U67, broches 17, 16 et 15
+            const int a = (!qb && !qc) || (qb && qc), b = (qa && !qc) || (!qa && qb), c = (qa && qc) || (!qa && qb);
+            qa = a; qb = b; qc = c;
+        };
+        for (int i = 0; i < start; ++i) tick();
+        bool p16 = false, z3a = false; int qd = 1, edges = 0;
+        for (;; ++edges) {                   // U62, broches 16 et 14, /VPA bas
+            p16 = (qa && !qc) || (qb && p16) || (qb && !qc && qd) || p16;
+            z3a = !qb && p16 && qc;
+            if (z3a) break;
+            tick(); qd = 0;
+        }
+        // Z3A au front n + 1/2, DSACK1 pris au suivant, fin du cycle une horloge et demie après.
+        expect(Cpu68k::falconAciaClocks(start) == edges + 3, "Falcon : cycle 6850 selon les équations des GAL",
+               Cpu68k::falconAciaClocks(start) * 100 + edges);
+    }
+    for (int start = 0; start < 32; ++start) {
+        const int n = Cpu68k::ttAciaClocks(start);
+        expect(n >= 22 && (start + n) % 32 == 0, "TT : le cycle finit sur un front de E", n);
+    }
+    // Quatre lectures à la suite : une fois calées, chacune dure un nombre entier de périodes de E.
+    const auto period = [](MachineType type, std::initializer_list<uint16_t> prog, int skip) {
+        Machine m(2u << 20, CpuCore::Moira, type);
+        m.bus.rom = romWith(prog);
+        m.bus.romBase = 0xE00000;
+        m.freezeHostClocks();
+        m.reset();
+        stepTimes(m, skip);
+        const auto d = stepTimes(m, 8);
+        int64_t sum = 0;
+        for (int64_t v : d) sum += v;
+        return sum;
+    };
+    const auto falcon = period(MachineType::Falcon, {0x46FC, 0x2700, 0x41F8, 0xFC00, 0x11FC, 0x0021, 0x8007, 0x4E71,
+        0x4A10, 0x4A10, 0x4A10, 0x4A10, 0x4A10, 0x4A10, 0x4A10, 0x4A10, 0x4A10, 0x4A10, 0x4A10, 0x4A10, 0x4A10, 0x60FE}, 8);
+    expect(falcon % 4 == 0 && falcon >= 8 * 4 && falcon <= 8 * 12, "Falcon : tst.b $FFFC00 au pas de E (2 MHz)", falcon);
+    const auto tt = period(MachineType::Tt, {0x46FC, 0x2700, 0x41F8, 0xFC00, 0x4E71, 0x4E71,
+        0x4A10, 0x4A10, 0x4A10, 0x4A10, 0x4A10, 0x4A10, 0x4A10, 0x4A10, 0x4A10, 0x4A10, 0x4A10, 0x4A10, 0x4A10, 0x60FE}, 8);
+    expect(tt % 8 == 0 && tt >= 8 * 8 && tt <= 8 * 16, "TT : tst.b $FFFC00 au pas de E (1 MHz)", tt);
+}
 int testBus030Cycles() {
     g_fail = 0;
+    testAciaEClock();
     testFalcon();
     testFalconCacheCase();
     testFalconOperands();

@@ -51,11 +51,11 @@ int testIkbdAciaReset() {
         equal("overrun latent avant reset", rig.status(), 0x83);
         rig.ikbd.resetHw();
         equal("RDR original avec overrun latent", rig.data(), 0x39);
-        equal("overrun publié après UDR", rig.status(), 0x22);
+        equal("overrun publié après UDR", rig.status(), 0xA3);   // RDRF lu = RDRF ou OVRN, IRQ tenue (cf. Ikbd::read8)
         rig.ikbd.resetHw();
-        equal("overrun visible conservé", rig.status(), 0x22);
+        equal("overrun visible conservé", rig.status(), 0xA3);
         (void)rig.data();
-        equal("séquence SR RDR acquitte toujours", rig.status(), 2);
+        equal("la lecture de RDR acquitte", rig.status(), 2);
     }
     {
         Rig rig;

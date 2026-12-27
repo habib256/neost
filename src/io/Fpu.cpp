@@ -706,9 +706,9 @@ void Fpu::genOp(uint16_t cmd, Ext src) {
     //     normalized before it is used in an arithmetic operation », FMOVE vers FPn compris.
     // [D] Hatari fpp.c:1460-1470 (fpp_normalize sur la source) et
     //     softfloat.c:2129-2151 (floatx80_normalize) @ f0736b24.
-    // [F] Le manuel ne parle que d'opérandes externes : la même règle est étendue au registre
-    //     FPn, que FMOVEM ou FMOVECR peuvent laisser « unnormal ». Trancherait : FMOVEM d'un tel motif
-    //     puis FADD sur un vrai 68881.
+    // [B] Registre FPn, que FMOVEM ou FMOVECR peuvent laisser « unnormal » : même manuel, tableau 8-13, p. 8-25
+    //     (p. PDF 318), une ligne « Destination : Unnormalized » compte 12 cycles de conversion de plus que
+    //     « Normalized ». Déduit : la conversion est la même normalisation que pour l'opérande externe.
     const sf::f80 s = sf::normalizeUnnormal(toF(src)), d = sf::normalizeUnnormal(toF(fp_[dn]));
     bool handled = true, store = true;
     sf::f80 rf{};

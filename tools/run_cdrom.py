@@ -508,7 +508,7 @@ def judge_sound(wav: Path, expect_on: bool, min_rms: float, in_phase: bool = Fal
     for k in range(len(left) // win):
         seg = left[k * win:(k + 1) * win]
         rms.append(math.sqrt(sum(v * v for v in seg) / win) / 32768.0)
-    on = [k for k, r in enumerate(rms) if r > 0.02]
+    on = [k for k, r in enumerate(rms) if r > (min(0.02, 0.4 * min_rms) if expect_on else 0.02)]
     errors = []
     if not expect_on:
         if on:
@@ -542,8 +542,10 @@ def judge_sound(wav: Path, expect_on: bool, min_rms: float, in_phase: bool = Fal
         errors.append(f"right channel should be the opposite of the left (correlation {corr:.3f})")
     level = math.sqrt(p_all / n) / 32768.0
     if level < min_rms:
-        errors.append(f"level {level:.3f} FS RMS, expected ≥ {min_rms}")
-    return errors, f"{dur:.2f} s of sine, 441 Hz share {share:.3f}, L/R correlation {corr:.3f}, {level:.3f} FS RMS"
+        errors.append(f"level {level:.4f} FS RMS, expected ≥ {min_rms:.4f}")
+    elif level > 1.6 * min_rms:
+        errors.append(f"level {level:.4f} FS RMS, expected ≤ {1.6 * min_rms:.4f}")
+    return errors, f"{dur:.2f} s of sine, 441 Hz share {share:.3f}, L/R correlation {corr:.3f}, {level:.4f} FS RMS"
 
 
 # --- Jugement ---------------------------------------------------------------------------------
@@ -700,6 +702,9 @@ def main() -> int:
         # Rapport à la limite du banc avant cet étage, à la fréquence du test.
         rc = 2 * math.pi * SINE_HZ * 33e-9
         headphone_rms = 0.05 * math.hypot(1, rc * 10000) / math.hypot(1, rc * 25000)
+        # [B] Atari Falcon030 Toolkit v1.1 (1er févr. 1993, sha256 312d19df…), Hardware.31 et .33 : nappe
+        # interne à √2/3 de la pleine échelle ; prise micro de 1,77 kΩ derrière 200 kΩ, saturée à 0,1 V.
+        falcon_line, falcon_mic = 2 ** 0.5 / 3, 1.77 / 201.77 / 0.1
         audio_cases = [
             ("TT SCSI target 3, line out", ["--machine", "tt", "--mem", "2m", "--scsi-cd", f"3={cue}"],
              scsi_cart(acmds, 3, False, audio_body(acmds)), False, True, line_rms),
@@ -707,10 +712,10 @@ def main() -> int:
              ["--machine", "tt", "--mem", "2m", "--scsi-cd", f"3={cue}", "--cd-audio", "off"],
              scsi_cart(acmds, 3, False, audio_body(acmds)), False, False, 0),
             ("Falcon ATAPI master, line out", ["--machine", "falcon", "--mem", "4m", "--ide-cd", f"0={cue}"],
-             atapi_cart(acmds, 0xA0, audio_body(acmds)), True, True, line_rms),
+             atapi_cart(acmds, 0xA0, audio_body(acmds)), True, True, line_rms * falcon_line),
             ("Falcon SCSI target 5, microphone jack through the codec ADC",
              ["--machine", "falcon", "--mem", "4m", "--scsi-cd", f"5={cue}", "--cd-audio", "mic"],
-             scsi_cart(acmds, 5, True, audio_body(acmds), falcon_mic_preamble), False, True, headphone_rms),
+             scsi_cart(acmds, 5, True, audio_body(acmds), falcon_mic_preamble), False, True, headphone_rms * falcon_mic),
             ("Falcon ATAPI, microphone jack while the ADC listens to the PSG (TOS default)",
              ["--machine", "falcon", "--mem", "4m", "--ide-cd", f"0={cue}", "--cd-audio", "mic"],
              atapi_cart(acmds, 0xA0, audio_body(acmds), falcon_unmute_preamble), True, False, 0),

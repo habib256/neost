@@ -91,6 +91,19 @@ int testNcr5380Registers() {
     rd(7); check(rd(5) & 0x04, "level latch sets again while MONITOR BUSY sees no BSY", rd(5));
     reg(2, 0); rd(7); check(!(rd(5) & 0x14), "clearing MONITOR BUSY then reading port 7 acknowledges", rd(5));
 
+    // [B] Logic Devices L5380/53C80 (LDS.5380-I, 1997), p. 5 et 7 : le mode DMA retombe au bus libre sans MONITOR BUSY,
+    // END OF DMA avec lui ; LAST BYTE SENT (TCR bit 7) suit EOP en émission.
+    command({0x0A, 0, 0, 0, 1, 0});                         // WRITE(6), un secteur
+    reg(3, 0); reg(2, 0x02); reg(5, 0);
+    for (int i = 0; i < 512; ++i) n.dmaOut(uint8_t(i));
+    check(!(rd(3) & 0x80), "no LAST BYTE SENT before EOP", rd(3));
+    n.endOfProcess();
+    check((rd(3) & 0x80) && (rd(5) & 0x80), "EOP sets END OF DMA and LAST BYTE SENT", rd(3));
+    reg(3, 3); ack(); reg(3, 7); ack();                     // STATUS, COMMAND COMPLETE
+    check(!(rd(2) & 0x02), "bus free clears DMA MODE without MONITOR BUSY", rd(2));
+    check(!(rd(5) & 0x84) && !(rd(3) & 0x80), "bus free clears END OF DMA, no BUSY ERROR", rd(5));
+    rd(7);
+
     std::fprintf(stderr, "[ncr5380-registers] %d checks, %d FAIL\n", checks, failures);
     return failures;
 }

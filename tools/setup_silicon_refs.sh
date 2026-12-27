@@ -132,7 +132,7 @@ doc DSP56000_DSP56001_UM_1990.pdf 036102ba475711350483c544d4f6cee05cfb711ee0c136
 doc DSP56001_Data_Sheet_1991.pdf 34d3bb2e26a8f5d30cf2b588e60e0a457147e9c49ed8cb273bbb0b6fad5c58d3 \
     "$BITS/motorola/56000/56000/DSP56001_Data_Sheet_1991.pdf"
 # NCR, 5380-53C80 SCSI Interface Chip Design Manual (SP-1051), mars 1986 : le SCSI du TT
-# (Atari y monte le LS5380 de Logic Devices, compatible ; cf. références du manuel TT).
+# (Atari cite la L5380 de Logic Devices, compatible, épinglée plus bas).
 doc NCR5380_53C80_Design_Manual_Mar86.pdf 8bf11ad5a6f25358917194b63f9c00d1f7ddaf3a76b3bae28bd9d721e9d19240 \
     "$BITS/ncr_symbios/scsi/5380/SP-1051_NCR_5380-53C80_SCSI_Interface_Chip_Design_Manual_Mar86.pdf"
 # Motorola, MC146818A Real-Time Clock Plus RAM, Advance Information : horloge et NVRAM du
@@ -221,6 +221,11 @@ doc Atari_Falcon030_Service_Guide_C303062-001_1992.pdf 05c2d222a9efa2d79d2fa3fde
 # ou de celui du MFP, validé par DLYAS ; U62 fait LDS/UDS combinatoires ; U44 fait HACK.
 doc F030_GALs_Czuba.zip bead7487ae15ca9834bea8eade6848f8313f958e74269866b9f5bf209cf27ed1 \
     "https://web.archive.org/web/20060508215118id_/http://www.czuba-tech.com/old/F030_GALs.zip"
+# Les cinq GAL lues dans les puces par Lyndon Amsdon (« GAL 16V8, gelesen », GABI 1.02), 2002 : [C]. U62, U63 et U67
+# confirment terme à terme les listings de Czuba. U68 porte la signature « F30_U68 », le nom que Czuba lui donne : peut-être
+# une copie reprogrammée. U44 est le même fichier que ci-dessus. Les .LCI sont des relectures partielles : [D].
+doc F030_GALs_Amsdon.zip 45f563b995068c8fa4761fb1d35b71839f2ffc4a0cbe11867a9815570bd65324 \
+    "https://hardware.atari.org/files/gals.zip"
 # Atari Corp., « Atari Computer System Interface (ACSI) », notes d'application, 27 sept. 1985
 # (recueil « Atari ST GEM Programming » 1986, bitsavers, p. 943-) : protocole et chronogrammes
 # du bus, dont l'IRQ de la cible relâchée au /CS suivant (p. 4-5 du document).
@@ -379,6 +384,95 @@ done <<'PAGES'
   74:bc97d638fa38172f86f1631b6dc6a65a63faa5b8bfdf19e496a03f06fc47f810
   75:17b9c1cec15da9beb3a63ebceb45b85c68dedd95f23aee9e67d2845530453257
 PAGES
+
+# Sources du 2026-12-26, lues page à page contre le code (docs/REFERENCE_LADDER.md).
+# Logic Devices, L5380/53C80 : le 5380 que cite Atari pour le TT et le Falcon.
+doc Logic_L5380_53C80_LDS5380-I_1997.pdf 54a869ac27d9e8db4ff269ab8ac9a1134dc329d786330f7bfcf144419400d334 \
+    "http://cholla.mmto.org/computers/reverse/maclab/53c80ds.pdf"
+# VLSI Technology, ASLP Data Book, 1988 : VL1772-02, p. 105-126.
+doc VLSI_ASLP_Databook_1988.pdf 6b15bbc0f94d02f119805e1c8ce9f814793c4c2fe55038c5910ae15983ea62fe \
+    "https://archive.org/download/1988vlsidatabookocrbm/1988_VLSI_Databook_ocrbm.pdf"
+# J. Louis-Guérin, Atari Floppy Disk Copy Protection rév. 1.4 : pistes relevées au KryoFlux.
+doc Atari_Copy_Protection_JLG_r1.4_2015.pdf d0847edc6c2db3f9a2bccf29473061b365e15d898ac74bfa29c5fdc556929c5c \
+    "http://info-coach.fr/atari/documents/_mydoc/Atari-Copy-Protection.pdf"
+# J. Cwik (ijor), ST DMA chip FIFO buffers, 2025 : lecture de microphotographies.
+doc Cwik_ST_DMA_FIFO_2025.pdf b4c4727e26f218a28e7f0b3754cd828c5a8becb22e71be17c537f208293f503e \
+    "https://www.exxosforum.co.uk/forum/download/file.php?id=39944"
+# Pioneer, CD-ROM SCSI-2 Command Set V3.1, 1997.
+doc Pioneer_CDROM_SCSI2_V3.1_1997.pdf 5aafd815c01087a14f7e99540d6bfd01f0431f275fe3e43a6fa8bd2f492f991e \
+    "http://bitsavers.informatik.uni-stuttgart.de/pdf/pioneer/cdrom/OB-U0077C_CD-ROM_SCSI-2_Command_Set_V3.1_19970626.pdf"
+# Atari, « Atari ST interfacing WD1772 Controller », non daté.
+doc Atari_Toolkit_B1-75a_WD1772_interfacing.pdf 18ec37f1c3945725788b04b20fef8df125bbd0e58415bb2884a220943541ee85 \
+    "https://archive.org/download/rearc_atari-st-e-tt-toolkit-b1-75a-atari-st-interfacing-wd-1772-controller-19xx/Atari%20ST(E)-TT%20Toolkit%20-%20B1-75a%20Atari%20ST%20interfacing%20WD1772%20Controller%20(19xx)(Atari)(US).pdf"
+# Yamaha, YM3439 SSGC, 1991.06 : le PSG du Falcon.
+doc YM3439_199106.pdf f3db2845d8de30d52dab128a2718a2130a6b3d8c9794e783d078c28e31da6e3b \
+    "http://bitsavers.informatik.uni-stuttgart.de/components/yamaha/YM3439_199106.pdf"
+# General Instrument, AY-3-8910/8912 PSG Data Manual, févr. 1979 : cité par le manuel du TT.
+doc GI_AY-3-8910_Data_Manual_1979-02.pdf 1a563c12d34f673843fbaa2b0999ddf7ebf2ac57c0b9477cf2db4fbd10bfe50f \
+    "https://archive.org/download/rearc_atari-st-e-tt-toolkit-b1-73-ay-3-8910-8912-psg-data-manual-1979-02/Atari%20ST(E)-TT%20Toolkit%20-%20B1-73%20AY-3-8910-8912%20Programmable%20Sound%20Generator%20Data%20Manual%20(1979-02)(General%20Instrument)(US).pdf"
+# National, MF4, TL/H/5064, déc. 1994 : filtre du son DMA.
+doc MF4_TLH5064_1994-12.pdf be8c939cb2639070214d15c531c6894e3700d722442e79e00416166e0e2165b3 \
+    "https://media.digikey.com/pdf/Data%20Sheets/National%20Semiconductor%20PDFs/MF4(Dec94).pdf"
+# Ricoh, General-Purpose IC Data Book, 1993 : manuel d’application du RP5C15.
+doc Ricoh_General_Purpose_IC_Databook_1993.pdf 128c28c72f864f3fdbf796c4a3b285e4149d90ba4c0854695583d874f50037de \
+    "https://archive.org/download/bitsavers_ricohdataBlPurposeICDataBook_22319823/1993_Ricoh_General-Purpose_IC_Data_Book.pdf"
+# AMD, Am8530H/Am85C30 SCC Technical Manual, 07513D, 1992.
+doc AMD_Am85C30_Technical_Manual_07513D_1992.pdf 4aae10b319e09a4069e0c40aa442c9b0fd5070e02fded525e20b8e00da0a9467 \
+    "https://archive.org/download/bitsavers_amddataShe85C30SCCTechnicalManual_8011299/1992_AMD_Am8530H_Am85C30_SCC_Technical_Manual.pdf"
+# Zilog, Z8530 SCC Technical Manual, 00-2057-03, sept. 1986.
+doc Zilog_Z8530_Technical_Manual_1986-09.pdf 82401324df9b5a587bf5c8d9ab8e4632595dd08906ffb9ff12372fdc81b0b33a \
+    "https://archive.org/download/bitsavers_zilogdataBUSSCCZ8530SCCSerialCommunicationsControl_13081094/00-2057-03_Z8030_Z-BUS_SCC_Z8530_SCC_Serial_Communications_Controller_Technical_Manual_Sep1986.pdf"
+# Hitachi, Data Book U70, 1985 : HD6850, schéma de l’overrun (fig. 14, p. 514).
+doc Hitachi_U70_Databook_1985.pdf e4fc73d8c2078bd0f0796d21a749f6f4e00b9abbcec60f94e8c960812e1534c5 \
+    "https://archive.org/download/bitsavers_hitachidati816BitMultiChipMicrocomputerDataBook_52200893/1985_U70_Hitachi_8_16-Bit_Multi-Chip_Microcomputer_Data_Book.pdf"
+# SGS-Thomson, TS68HC901.
+doc TS68HC901_SGS-Thomson.pdf a093254c4c850aa05462bd8195244b76c4739d117813c487bbacb4da221b4d62 \
+    "https://archive.org/download/manuallib-id-2634711/2634711.pdf"
+# Mostek, MK68901, déc. 1982.
+doc Mostek_MK68901_1982-12.pdf 3598c321d8530bcbbac26843dadeb308711463ce63e5130d576b226439b9ab15 \
+    "https://archive.org/download/rearc_atari-st-e-tt-toolkit-b1-71-mk-68901-mfp-1982-12/Atari%20ST(E)-TT%20Toolkit%20-%20B1-71%20Chip%20specifications%20MK68901%20MFP%20(1982-12)(Mostek)(US).pdf"
+# Epson, FX-80 User’s Manual, P8294014-0, 1983.
+doc Epson_FX-80_User_Manual_1983.pdf 217b874fb317958600c176d7c56ead5c5ccc18b598b785adee45709bd259053f \
+    "http://bitsavers.informatik.uni-stuttgart.de/pdf/epson/printer/P8294014-0_FX80_Users_Manual_1983.pdf"
+# Bellcore, SR-2275, 1997 : sonnerie et occupation du modem.
+doc Bellcore_SR-2275_Issue3_1997.pdf 2360d183380660457f8b7538ca9736ed1dc9d42bb9112b2d5d9790d2d1dba7b4 \
+    "https://archive.org/download/BellCore_BellCore_Notes_On_The_Network/BellCore_BellCore_Notes_On_The_Network.pdf"
+# UIT-R BR.780-2 : code temporel, pour le MTC.
+doc ITU-R_BR.780-2_2005.pdf 2d9da448b280e38ccd6d8c019e3500b8823c58f8a1805f9b995d2686d6f20ec7 \
+    "https://www.itu.int/dms_pubrec/itu-r/rec/br/R-REC-BR.780-2-200504-W!!PDF-E.pdf"
+# National, AN-858 : bouclages du DP8390.
+doc National_AN-858.pdf 035e3d9ac16928b85fbc70753225b450a2ecb03a331c03ec085fe8041d2964df \
+    "http://bitsavers.informatik.uni-stuttgart.de/components/national/_appNotes/AN-0858.pdf"
+# OpenHCI 1.0a : reset USB de l’ISP1160.
+doc OpenHCI_1.0a_1999.pdf 588a27e934e3fd17ade596321d482ffb2269db17576293cd646065abd59f2a98 \
+    "https://www.cs.usfca.edu/~cruse/cs698s10/hcir1_0a.pdf"
+# Atari, Monitor Summary Specifications, 14 mai 1986 : zones actives des SM124 et SC1224.
+doc Atari_Monitor_Summary_1986-05-14.pdf b543f7c754b606f560eca9b0e8c0078911c876dddfb7446fcffa1b746b722d5e \
+    "https://archive.org/download/rearc_atari-st-e-tt-toolkit-b1-76-atari-monitor-summary-specifications-1986-05-14/Atari%20ST(E)-TT%20Toolkit%20-%20B1-76%20Atari%20Monitor%20Summary%20Specifications%20(1986-05-14)(Atari)(US).pdf"
+# Atari, équations des PAL du Mega STE (Atari HQ Archive #1, TECHDOCS/MSTE/PALS) : U12, U407, UB01, U2, UA03, U11, U904.
+doc Atari_MegaSTE_PAL_CCTL.DOC be03e46ee6c7973aeb95d1ea9a9af12cb3c9dad7eedb3965047da1cf4e820822 \
+    "https://archive.org/download/atari-hq-archive-1/Atari%20HQ%20Archive%20%231.iso/Documents/Atari/TECHDOCS/MSTE/PALS/CCTL.DOC"
+doc Atari_MegaSTE_PAL_CLKCTL16.DOC 5c387199cf795a8f5c448b5d1e87f3aa9b9356efcff1c1b9c117e2539f1a27cb \
+    "https://archive.org/download/atari-hq-archive-1/Atari%20HQ%20Archive%20%231.iso/Documents/Atari/TECHDOCS/MSTE/PALS/CLKCTL16.DOC"
+doc Atari_MegaSTE_PAL_FPUCTL.DOC e8ba46d3814c160447dcefc0082a3f089acccca89b9308870fab2132ba63e347 \
+    "https://archive.org/download/atari-hq-archive-1/Atari%20HQ%20Archive%20%231.iso/Documents/Atari/TECHDOCS/MSTE/PALS/FPUCTL.DOC"
+doc Atari_MegaSTE_PAL_RSTBS.DOC 88e66a5971a40a385c70b3229b35e17d8739be05ad069a0a1b6ed591bcc479da \
+    "https://archive.org/download/atari-hq-archive-1/Atari%20HQ%20Archive%20%231.iso/Documents/Atari/TECHDOCS/MSTE/PALS/RSTBS.DOC"
+doc Atari_MegaSTE_PAL_SCCCTL.DOC ca57650bcd0eda3830453e15446ff3d375d64711db2ed864a45a8afbbb20f37e \
+    "https://archive.org/download/atari-hq-archive-1/Atari%20HQ%20Archive%20%231.iso/Documents/Atari/TECHDOCS/MSTE/PALS/SCCCTL.DOC"
+doc Atari_MegaSTE_PAL_SYSCTL.DOC ccf64bcf8541cdefd5d0656018092751c95dfef672d446ceba46ef089fe7cde7 \
+    "https://archive.org/download/atari-hq-archive-1/Atari%20HQ%20Archive%20%231.iso/Documents/Atari/TECHDOCS/MSTE/PALS/SYSCTL.DOC"
+doc Atari_MegaSTE_PAL_VME2.DOC f1c996e736eb9636697f841c588fdc3fdfa542445a4812c0e31955928296e6f9 \
+    "https://archive.org/download/atari-hq-archive-1/Atari%20HQ%20Archive%20%231.iso/Documents/Atari/TECHDOCS/MSTE/PALS/VME2.DOC"
+
+# Falcon030 : Toolkit développeur v1.1 (1er févr. 1993), état des ordres de modification (1993).
+doc Atari_Falcon030_Toolkit_v1.1_1993-02-01.pdf 312d19df21f764b8dfaf96f49e6283d14a8156cc5d6c652ab5702a7d343599f8 \
+    "https://archive.org/download/rear_atarifalcon030toolkitdeveloperdocumentationv1.1_19930201/Atari%20Falcon030%20Toolkit%20-%20Developer%20Documentation%20v1.1%20%281993-02-01%29%28Atari%29%28US%29.pdf"
+doc Atari_Falcon030_ECO_Status_1993.pdf e8ce301f8611e5a61d398068665437189f91d15f71700d5bd602a86efc2fd436 \
+    https://mikrosk.github.io/clockpatch/ECOSTATX.pdf
+# CD-R multi-vitesse : équivalent public du Livre Orange, partie II.
+doc ECMA-394_CD-R_2010.pdf a17af0914a55f09fb0a13daa150b1e5d714662e713fa7e0819895aeddc955a50 \
+    https://ecma-international.org/wp-content/uploads/ECMA-394_1st_edition_december_2010.pdf
 
 doc ASICs-new.zip 89512ee7d588b60d1ea964e048152a66c04672560c216862ff7e9f797ca06097 \
     https://www.chzsoft.de/asic-web/ASICs-new.zip

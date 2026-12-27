@@ -191,7 +191,8 @@ int main() {
         expect(r.modem.connected(), "&D2: call kept until S25 has elapsed");
         r.modem.poll();
         expect(!r.modem.connected(), "&D2: DTR drop hangs up");
-        expect(r.out == "\r\nNO CARRIER\r\n", "&D2: NO CARRIER reported");
+        // [B] Hayes 44-012, p. PDF 29 (1-18), effets H et S : « issue an OK result code ».
+        expect(r.out == "\r\nOK\r\n", "&D2: OK reported");
         expect(peerSeesEof(peer, 1000), "&D2: peer sees the connection closed");
         neonet::sockClose(peer);
     }

@@ -78,8 +78,9 @@ void Isp1160::softReset() {
 }
 
 // HcCommandStatus.HCR : [B] Rev. 07, table 13, p. 39, « most of the operational registers are
-// reset », jamais le hub racine ; table 11, p. 38, RWC (bit 9) gardé et état USBReset. La table 13
-// dit USBSuspend. [F] USBReset retenu ; HcControl relu sur la puce après HCR trancherait.
+// reset », jamais le hub racine ; table 11, p. 38, RWC (bit 9) gardé et état USBReset, que confirme la
+// fig. 14, p. 16 (« hardware or software reset » entre dans USBReset). La table 13 dit USBSuspend : phrase
+// reprise d'OpenHCI 1.0a (1999), dont la fig. 6-1 (p. 88) sépare les deux resets, à l'inverse de cette puce.
 // Les registres propres à l'ISP1160 (20h et plus) et la mémoire tampon ne bougent pas : déduit,
 // ils ne sont pas des registres opérationnels.
 void Isp1160::hostReset() {

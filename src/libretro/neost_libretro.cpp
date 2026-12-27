@@ -2225,8 +2225,8 @@ FrameScale frameScale() {
 }
 
 // Aspect du cadre (option « Aspect ratio », libretro/Aspect.hpp) : « moniteur », la règle
-// du bureau (src/gui/StScreenView.cpp, un pixel de basse résolution vaut 2 × 2 pixels
-// mono, zone active basse, moyenne et mono au même 1,6) ; « téléviseur », la géométrie
+// du bureau (src/gui/StScreenView.cpp : zone active à 1,40 en couleur, comme le SC1224, et à
+// 1,60 en mono, comme le SM124) ; « téléviseur », la géométrie
 // 4:3 de la norme PAL ou NTSC, choisie ou pilotée par la cadence (50 ou 60 Hz).
 float aspectFor(const Rect& r) {
     const Shifter& sh = g_s.machine->shifter;

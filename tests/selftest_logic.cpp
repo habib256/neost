@@ -190,6 +190,7 @@ int testMfpGpipLines(); // fronts BUSY/XSINT et qualification GPIO
 int testFdcMediaChange(); // première et dernière actions de changement de média
 bool testSccEomReset(); // commande WR0 de remise à zéro du latch EOM
 int testCpuStopIrq(); // réveil STOP indépendant des événements sans effet
+int testMegaStePal();  // PAL du Mega STE : cache, SCC, densité
 int testYmMovemWait(); // attentes du YM par instruction, MOVEM compris
 int testAciaVpaWait(); // attentes des ACIA : chaque cycle VPA se cale sur E
 int testMachineTimerBAer(); // recalage immédiat Timer B après changement AER3
@@ -270,6 +271,7 @@ int testTtAudioLevel(); // niveau du YM quand le mélange passe par le LMC1992
 int testTtDmaSoundClock(); // son DMA du TT cadencé par le quartz maître
 int testTtCiin(); // CIIN du 68030 : E/S jamais servies par le cache
 int testTtCback(); // CBACK du 68030 : rafale de remplissage depuis la TT-RAM seule
+int testFpuTiming();    // durée des instructions du MC68881/68882 : tables et exemple du manuel
 int testBus030Cycles(); // cycles de bus du 68030 : port de 16 bits du Falcon, créneau de la ST-RAM du TT
 int testFastRamFastPath(); // raccourci de la RAM rapide : mêmes valeurs, cycles et fautes que le chemin complet
 int testFalconBlitterCpu030(); // blits HOG enchaînés par le 68030 : le CPU attend la fin du blit au premier cycle de bus
@@ -4927,6 +4929,17 @@ static void testFramingLatch() {
         checkBool("fermeture continue", latch.updateOverscan(false), i < 30);
 }
 
+// [B] Atari Monitor Summary Specifications, 14 mai 1986, p. PDF 2 : SC1224 210 × 150 mm.
+static void testLineStretch() {
+    Bus bus;
+    Shifter sh(bus);
+    auto permille = [&](MachineType m) { return int(neost::lineStretch(sh, m) * 1000.0f + 0.5f); };
+    checkInt("couleur sur STE : lignes 8/7 plus hautes", permille(MachineType::Ste), 1143);
+    checkInt("zone active 320 × 200 à 1,40", int(320.0f / (200.0f * neost::kSc1224LineStretch) * 1000.0f + 0.5f), 1400);
+    checkInt("TT : inchangé", permille(MachineType::Tt), 1000);
+    checkInt("Falcon : inchangé", permille(MachineType::Falcon), 1000);
+}
+
 static void testPacing() {
     std::printf("Cadence & servo audio (neost::pacing)\n");
     using namespace neost::pacing;
@@ -7513,6 +7526,7 @@ int main() {
     if (const int failures = testFdcMediaChange()) g_fail += failures; else ++g_ok;
     if (testSccEomReset()) ++g_ok; else ++g_fail;
     if (const int failures = testCpuStopIrq()) g_fail += failures; else ++g_ok;
+    if (const int failures = testMegaStePal()) g_fail += failures; else ++g_ok;
     if (const int failures = testYmMovemWait()) g_fail += failures; else ++g_ok;
     if (const int failures = testAciaVpaWait()) g_fail += failures; else ++g_ok;
     if (const int failures = testMachineTimerBAer()) g_fail += failures; else ++g_ok;
@@ -7595,6 +7609,7 @@ int main() {
     if (const int failures = testTtCiin()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtCback()) g_fail += failures; else ++g_ok;
     if (const int failures = testBus030Cycles()) g_fail += failures; else ++g_ok;
+    if (const int failures = testFpuTiming()) g_fail += failures; else ++g_ok;
     if (const int failures = testFastRamFastPath()) g_fail += failures; else ++g_ok;
     if (const int failures = testFalconBlitterCpu030()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtScsiDmac()) g_fail += failures; else ++g_ok;
@@ -7616,6 +7631,7 @@ int main() {
     if (const int failures = testTouchHold()) g_fail += failures; else ++g_ok;
     if (const int failures = testIkbdHeld()) g_fail += failures; else ++g_ok;
     testFramingLatch();
+    testLineStretch();
     testPacing();
     testNavRepeat();
     testMmioTable();

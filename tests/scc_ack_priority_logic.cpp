@@ -7,7 +7,17 @@ namespace {
 struct PriorityRig {
     Scc scc;
     void command(int channel, uint8_t value) { scc.write8(0x81 + 4*channel, value); }
+    // [B] AMD Am85C30 (07513D, 1992), WR9 D5, p. 6-19 : D5=1 fait ignorer INTACK. Levé le temps du cycle matériel.
+    uint8_t wr9 = 0;
+    int hardwareAck() {
+        const uint8_t old = wr9;
+        write(0, 9, uint8_t(old & ~0x20));
+        const int vector = scc.processIack();
+        write(0, 9, old);
+        return vector;
+    }
     void write(int channel, int reg, uint8_t value) {
+        if (reg == 9) wr9 = value;
         command(channel, uint8_t(reg)); command(channel, value);
     }
     uint8_t read(int channel, int reg) {
@@ -16,7 +26,7 @@ struct PriorityRig {
     }
     uint8_t pop(int channel) { return scc.read8(0x83 + 4*channel); }
     void acknowledge(int path) {
-        if (path == 2) scc.processIack();
+        if (path == 2) hardwareAck();
         else read(path, 2);
     }
     PriorityRig() {
@@ -46,7 +56,7 @@ bool testSccAckPriority() {
         for (int servicedChannel = 0; servicedChannel < 2; ++servicedChannel) {
             PriorityRig rig;
             rig.scc.receiveByte(servicedChannel, 0x41);
-            rig.scc.processIack();
+            rig.hardwareAck();
             rig.pop(servicedChannel);
             if (servicedChannel == 0) rig.scc.receiveByte(1, 0x42);
             else rig.scc.write8(0x87, 0x55);
@@ -79,7 +89,7 @@ bool testSccAckPriority() {
         // Un IUS B n'empêche pas un RX A de priorité supérieure d'être acquitté.
         PriorityRig rig;
         rig.scc.receiveByte(1, 0x42);
-        rig.scc.processIack();
+        rig.hardwareAck();
         rig.pop(1);
         rig.scc.receiveByte(0, 0x41);
         check(rig.scc.irqActive(), "higher priority receive preempts existing IUS");
@@ -98,7 +108,7 @@ bool testSccAckPriority() {
         r.write(0, 9, 0x0a);                           // MIE et No Vector
         r.write(1, 5, 0x08);
         r.scc.write8(0x87, 0x51);                      // la donnée part : TX empty suit
-        r.scc.processIack();
+        r.hardwareAck();
         const uint8_t held = r.read(1, 2) & 0x0e;
         check(held == 0x00, "No Vector: IUS d'émission du canal B visible dans RR2B");
         r.command(1, 0x28);                            // Reset Tx IP

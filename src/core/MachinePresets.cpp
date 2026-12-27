@@ -22,7 +22,8 @@
 //      liste aussi des cartes mères avec coprocesseur : le support vide du profil est le cas de base.
 //  [B] Mega ST : carte SFP004 (68881 à 16 MHz) sur le connecteur d'extension interne, posée
 //      par un revendeur (feuille SFP004, 1988, p. PDF 9) ; NeoST ne l'émule pas.
-//  [E] ST et STE : aucun support de FPU.
+//  [B] ST et STE : aucun coprocesseur ni support dans le « Main System » (520ST/1040ST Service
+//      Manual, § 2, p. PDF 11 ; STe Field Service Manual C302481-001 rév. A, § 2.1, p. 5).
 //  [B] M68040 User's Manual : FPU intégrée au 68040.
 //  Résolution de démarrage du Falcon sur VGA : 640 × 480 en 16 couleurs, mot $001A
 //  ([C] EmuTOS desk/deskrez.c:60-81 @ 05285e51, VIDEL_80COL|VIDEL_4BPP, plus VGA). Le profil
@@ -104,7 +105,11 @@ const MachinePreset* matchMachinePreset(MachineType m, std::size_t ramBytes, int
 // [B] Documents de travail Atari (Techpubs) : Mega STE, TOS 2.05 dans MSTEADDE.BOM (fichier du
 //     29 juin 1992), 2.06 par l'ECO 1413 (15 janv. 1992, MSTEADDE.ECO) ; TT, 3.05 dans TOS_DIAG.DOC
 //     (23 avr. 1991), 3.06 dans TT304.DOC.
-// [E] ST 1.00 ; Falcon 4.04, 4.02, 4.01, 4.00. Tranché par : une nomenclature Atari datée.
+// [C] ST 1.00 : en-tête de la ROM, 20 nov. 1985 (« us », « uk »), avant la 1.02 du 22 avr. 1987.
+// [B] Falcon : état des ordres de modification d'Atari (ECOSTATX, 1993, sha256 e8ce301f…) : 4.02
+//     diffusée le 5 févr. 1993, 4.03 le 1er mars, 4.04 « BUG FIX TOS 4.03 » le 12 mars. [C] En-têtes :
+//     4.00 du 11 août 1992, 4.02 du 26 janv. 1993, 4.04 du 8 mars 1993. [F] 4.01 : place déduite
+//     de son numéro, ROM non lue ici.
 static int atariRank(const MachinePreset& p, const TosInfo& t) {
     if (p.emuTosOnly || t.emuTos || !tosRunsMachine(t, p.machine)) return -1;
     static constexpr uint16_t kSt[] = {0x104, 0x102, 0x100}, kSte[] = {0x162, 0x106},

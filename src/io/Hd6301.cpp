@@ -45,7 +45,7 @@ void Hd6301::reset() {
     rmcr_ = 0; trcsr_ = TDRE; trcsrRead_ = 0;
     txEnd_ = std::min(txEnd_, cycle_);                       // l'octet en cours d'émission est perdu
     lastLow_ = std::min(lastLow_, cycle_);
-    cc_ = 0xD0; halted_ = stacked_ = false;
+    cc_ = 0xD0; halted_ = stacked_ = false; maskUntil_ = 0;
     pc_ = read16(0xFFFE);
 }
 
@@ -176,6 +176,7 @@ bool Hd6301::serveInterrupt() {
     else if (((trcsr_ & (RDRF | ORFE)) && (trcsr_ & RIE)) || ((trcsr_ & TDRE) && (trcsr_ & TIE))) vector = 0xFFF0;
     if (!vector) return false;
     if (cc_ & I) { if (halted_ && !stacked_) halted_ = false; return false; }    // SLP reprend sans service
+    if (cycle_ < maskUntil_) return false;                   // CLI ou TAP trop récent (cf. en-tête)
     enter(vector);
     return true;
 }
@@ -343,7 +344,10 @@ int Hd6301::execute(uint8_t op) {
     case 0x04: { const uint16_t v = d(); setD(uint16_t(v >> 1)); flag(C, v & 1); nz16(d()); flag(V, v & 1); break; }
     case 0x05: { const uint16_t v = d(); setD(uint16_t(v << 1)); flag(C, v & 0x8000); nz16(d());
                  flag(V, ((cc_ & N) != 0) != ((cc_ & C) != 0)); break; }
-    case 0x06: cc_ = uint8_t(a_ | 0xC0); break;
+    case 0x06:                                               // TAP
+        if ((cc_ & I) && !(a_ & I)) maskUntil_ = cycle_ + cycles + 2;
+        cc_ = uint8_t(a_ | 0xC0);
+        break;
     case 0x07: a_ = uint8_t(cc_ | 0xC0); break;
     case 0x08: ++x_; flag(Z, x_ == 0); break;
     case 0x09: --x_; flag(Z, x_ == 0); break;
@@ -351,7 +355,10 @@ int Hd6301::execute(uint8_t op) {
     case 0x0B: flag(V, true); break;
     case 0x0C: flag(C, false); break;
     case 0x0D: flag(C, true); break;
-    case 0x0E: flag(I, false); break;
+    case 0x0E:                                               // CLI
+        if (cc_ & I) maskUntil_ = cycle_ + cycles + 2;
+        flag(I, false);
+        break;
     case 0x0F: flag(I, true); break;
     case 0x10: a_ = sub8(a_, b_, 0); break;
     case 0x11: sub8(a_, b_, 0); break;

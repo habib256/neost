@@ -238,7 +238,8 @@ BL5 pixel **clos**, `blitter_timer` à zéro pixel contre Hatari, promu en oracl
 **MegaSTE 16 MHz, complément** : alignement des misses avant le cycle CPU,
 choix du hit avant les cycles, donnée déjà lue conservée pendant une DMA et
 invalidation cache avant arbitration. Onze sondes CPU/cache sans IRQ ni DMA
-passent en égalité exacte contre Hatari (`run_megaste_bus_oracle.py`). Les
+passent contre Hatari (`run_megaste_bus_oracle.py`), à un écart voulu près depuis le
+2026-12-26 : la cartouche, la ROM et les E/S restent au rythme du bus de 8 MHz. Les
 intervalles Hatari en cycles CPU sont divisés par deux, jamais les dates de
 bascule. Tests locaux des quatre phases RAM et du chevauchement cache/DMA.
 **Complément global** : douze configurations NeoST passent les contrôles de

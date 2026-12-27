@@ -78,6 +78,8 @@ void TtScsi::runDma(Bus& bus) {
     if (!count_) {
         // [B] Même manuel, § II.6.1, p. 11 : « The DMA is automatically disabled by
         //     reaching the terminal count. »
+        // [B] TTDMA.TXT, « abc0 00de » : le bit 5 signale une demande reçue après le compte nul. Il
+        //     reste à 0 ici : le DMAC tire EOP sur le dernier octet, et le 5380 ne lève plus DRQ.
         dmaControl_ = uint8_t((dmaControl_ | kDmaComplete) & ~kDmaEnable);
         endOfProcess();
     }

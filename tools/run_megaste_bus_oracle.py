@@ -3,6 +3,11 @@
 
 Hatari date en cycles CPU 16 MHz, NeoST en cycles bus 8 MHz : comparer les
 intervalles après division exacte par deux, sans mélanger les dates de bascule.
+
+Un écart est voulu : le code des sondes est en cartouche, et NeoST lit ROM, cartouche et E/S au rythme du bus de
+8 MHz, comme les relevés GEMBench 6 d'exxos sur un vrai Mega STE ([A] rapporté, tools/run_gembench.py), quand Hatari
+les sert à 16 MHz. Chaque sonde lit un mot en cartouche : deux cycles bus de plus, sauf `write_long`, où l'attente du
+créneau de la RAM les absorbe.
 """
 import argparse
 import hashlib
@@ -18,6 +23,7 @@ from timing_extended import Assembler
 
 CASES = tuple(f"{size}_{mode}" for size in ("byte", "word", "long")
               for mode in ("off", "fill", "hit")) + ("write_word", "write_long")
+CARTRIDGE_WORD = {case: 0 if case == "write_long" else 2 for case in CASES}
 OUT = timing.ROOT / "tests/out/megaste_bus"
 REFERENCE = timing.ROOT / "tests/reference/megaste_bus_hatari.json"
 PROTOCOL = {"schema": 1, "frames": 4, "warmup": 8, "samples": 64,
@@ -106,9 +112,9 @@ def compare(case, actual, expected):
         raise ValueError(f"{case} : programme différent de la référence")
     if len(actual["bus_cycles"]) != 64 or len(expected["bus_cycles"]) != 64:
         raise ValueError(f"{case} : 64 observations requises")
-    ok = actual == expected
+    ok = actual["bus_cycles"] == [n + CARTRIDGE_WORD[case] for n in expected["bus_cycles"]]
     print(f"  {'OK' if ok else 'FAIL'} {case}: bus NeoST={sorted(set(actual['bus_cycles']))}, "
-          f"Hatari={sorted(set(expected['bus_cycles']))}, égalité exacte")
+          f"Hatari={sorted(set(expected['bus_cycles']))}, écart voulu {CARTRIDGE_WORD[case]}")
     return ok
 
 

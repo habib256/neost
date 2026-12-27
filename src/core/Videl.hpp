@@ -168,6 +168,9 @@ public:
 
     // Attente due à la lecture vidéo en ST-RAM, en horloges de 16 MHz.
     int ramWait16(int halfBusCycle) const;
+    // [F] Horloges de 16 MHz pendant lesquelles un cycle commencé peut encore être prolongé par DTACK (cycle de 4,
+    // DTACK échantillonné avant la dernière).
+    static constexpr int kStallableClocks = 3;
     uint32_t counter() const;                           // $FF8205/07/09 au faisceau courant
 
     void serialize(StateArchive& ar);

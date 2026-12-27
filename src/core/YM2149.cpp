@@ -28,7 +28,7 @@
 // volume5 = volume4*2+1, sauf 0 et 1 qui restent 0 et 1 → [0,15] mappé sur [0,31].
 // ⚠ [B] YM2149 § 2 Fig. 1 p. 8 : deux pas d'enveloppe par niveau fixe, L15 face à E31, L14 face à
 // E29 ; prolongée, la règle place L1 face à E3 et L0 face à E1 (étiquettes du bas illisibles sur
-// le scan). Ici L1 tient l'index 1 et L0 l'index 0 : écart non corrigé. Les niveaux fixes n'en
+// le scan, mais lisibles et conformes sur la même figure du YM3439, Yamaha, 1991.06, p. 8). Ici L1 tient l'index 1 et L0 l'index 0 : écart non corrigé. Les niveaux fixes n'en
 // souffrent pas, la table mesurée rangeant L1 à l'index 1 (cf. dacTable). Ce sont les pas bas de
 // l'enveloppe qui sortent trop forts (E1 = L1 au lieu de L0, E3 entre L1 et L2 au lieu de L1), vers
 // -50 dB du plein niveau.
@@ -101,7 +101,8 @@ float fixedToSample(int64_t v) {
 //  vrai ST ([D] sound.c:210-212 @ f0736b24 : relevé de tiers, Paulo Simoes, machine et protocole
 //  non documentés ; 16³ interpolée en 32³ par moyennes géométriques) — le
 //  YM_TABLE_MIXING par défaut d'Hatari ([D] configuration.c:807 @ f0736b24) : l'interaction
-//  NON-LINÉAIRE des 3 voies mesurée, pas modélisée. NEOST_YM_MIXING=model rebranche
+//  NON-LINÉAIRE des 3 voies mesurée, pas modélisée. [A] Une voie seule : G. Morris (gwEm), Alive 9 (nov. 2004), Mega ST 2
+//  à l'oscilloscope, même courbe à 0,8 dB près du niveau 2 au 14. NEOST_YM_MIXING=model rebranche
 //  l'ancien modèle de circuit (YM2149_BuildModelVolumeTable) pour A/B à l'oreille.
 //  [B] YM2149 § 2 Fig. 1 p. 8 : pour une voie seule, loi logarithmique (.841 par pas de 5 bits,
 //  .707 par niveau fixe) ; rien sur le mélange des voies, que seul le câblage du ST détermine.
@@ -348,8 +349,10 @@ uint16_t YM2149::tick250() {
 
         // [D] sound.c:1100-1111 @ f0736b24 : ton ET bruit, terme masqué toujours haut, puis ET avec le niveau.
         // ⚠ [B] YM2149 § (3) p. 6 : « Nothing is output » quand ton et bruit sont à 1. Ici la voie sort
-        // alors son niveau en continu : écart non corrigé. Les digidrums, joués en écrivant le volume
-        // voie masquée, n'existent qu'à ce prix ; § 2 p. 8 raisonne d'ailleurs hors composante continue.
+        // alors son niveau en continu. Les digidrums, joués en écrivant le volume
+        // voie masquée, n'existent qu'à ce prix, et [B] General Instrument le dit de l'AY-3-8910, puce voisine : « Disabling
+        // noise and tone does not turn off a channel » (PSG Data Manual, févr. 1979, p. 21,
+        // le manuel que cite le TT030 Hardware Reference Manual d'Atari, p. PDF 2) ; § 2 p. 8 raisonne d'ailleurs hors composante continue.
         uint16_t env3 = uint16_t(envW[envShape_][envPos_] & envMask3_);
         uint16_t tone3 = 0;
         for (int ch = 0; ch < 3; ++ch) {

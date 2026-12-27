@@ -135,9 +135,9 @@ Registres du COMBEL :
   `bus030Cycle`) ; une tranche non-hog rend la main après 64 cycles du 68030 ([F]).
 - `$FF8006` porte M1:M0 dans les bits 7-6 : mono, RGB, VGA ou TV ([B] Toolkit v1.1
   Hardware.14-15). Les bits 0-3 sont les ponts U46 du schéma rév. L f. 6, que le § 2.1.9
-  appelle DIP « U56 » ([B]) ; leur sens vient du § 2.1.9, leur polarité et la valeur `$x6`
-  de Hatari ([D], [F]). `$FF9200` (`$BF`) : ponts U47, « U57 » du § 2.1.9, numérotés 6-8
-  au schéma et 5-7 au texte ([F], cf. `Bus::rdStePads`).
+  appelle DIP « U56 » ([B]). `$x6` : ponts 1 et 4 soudés d'origine, soit une attente ROM ([A] Falcon
+  d'exxos, photo et GEMBench 5, 2018, cf. `Bus::rdFalconCfg`). `$FF9200` (`$BF`) : ponts U47, seul le 7
+  soudé ([A] même photo ; [B] procédure de production d'Atari, juillet 1992, cf. `Bus::rdStePads`).
 - `$FF8961` est en écriture seule ([B] § 2.1.7) et relit `$FF` ([F]). Les bits 2-7 de
   `$FF820A` sont à 0 ([D]).
 - [B] Service Guide § 1 : avec `--fpu`, TOS 4.04 pose le cookie `_FPU = $00020000`.
@@ -386,8 +386,11 @@ pour un port étroit). Le paiement a lieu avant l'accès.
 | Zone | Durée d'un cycle à 16 MHz | Grade |
 | --- | ---: | --- |
 | ST-RAM | 4 horloges | [B] Service Guide § 2.1.4 « usually four clock cycles », § 2.1.9 (U56-1 : 0 ou 1 attente) |
-| ROM | 4 horloges | [F] ROM de 125 ns ([B] § 2.1.3) : sans attente, 156 − 25 − 4 = 127 ns ne suffisent pas ([B] Data Sheet spécs 6 et 27, UM § 7.3.1) ; U56-3/4 non relevés |
-| E/S (COMBEL, VIDEL, MFP, PSG, IDE, cartouche) | 4 horloges, plus les attentes propres au MFP, au PSG et à l'ACIA | [D] listings des GAL U63/U68 reconstruits par R. Czuba, 1997 (`F030_GALs_Czuba.zip`, SHA-256 `bead7487…`) : DSACK1 = DTACK du COMBEL ou du MFP · DLYAS (AS retardé de deux fronts), combinatoire → 4 horloges au moins ([B] MC68030 UM 3e éd. § 7.3.1-7.3.2 : DSACK échantillonné fin S2 puis aux fronts descendants) ; [F] phase de CPUCLKB. Pour le MFP ([B] schéma rév. A f. 2 : U31 sur CLK4 ; MC68901 § 7.7 : DTACK ≤ 220 ns après le front descendant qui reconnaît CS) l'attente ne s'ajoute pas : max(4 horloges, DTACK), ~5 à 12 horloges selon la phase de CLK4 ; le modèle (4 horloges + 500 ns reprises du ST, [D] Hatari) en est une borne haute, non corrigée (chiffrage dans `Cpu68k.cpp`, 2026-12-05) |
+| ROM, données | 5 horloges par mot | [A] rapporté : GEMBench 5 d'exxos, 8,235 s avec l'attente d'origine et 6,935 s sans (une horloge par mot) ; GEMBench 6, 47,88 s, NeoST 48,34 s |
+| ROM, instructions | 4 horloges par mot | [F] la prélecture du 68030 recouvre l'exécution, NeoST non ; à 5, les essais de texte de GEMBench sortent 10 % trop lents |
+| Rafraîchissement de la DRAM | 8 horloges toutes les 250 | [B] COMBEL SPEC REV A07 § 2.1 : vidéo et rafraîchissement calent le maître du bus en retenant DTACK, cycle en cours compris ; [F] durée et période, ajustées sur NemBench en monochrome |
+| E/S (COMBEL, VIDEL, MFP, PSG, IDE, cartouche) | 4 horloges, plus les attentes propres au MFP, au PSG et à l'ACIA | [C] GAL U63/U68 lues dans les puces par L. Amsdon (`F030_GALs_Amsdon.zip`, SHA-256 `45f563b9…`), conformes aux listings de R. Czuba (1997) : DSACK1 = DTACK du COMBEL ou du MFP · DLYAS (AS retardé de deux fronts), combinatoire → 4 horloges au moins ([B] MC68030 UM 3e éd. § 7.3.1-7.3.2 : DSACK échantillonné fin S2 puis aux fronts descendants) ; [F] phase de CPUCLKB. Pour le MFP ([B] schéma rév. A f. 2 : U31 sur CLK4 ; MC68901 § 7.7 : DTACK ≤ 220 ns après le front descendant qui reconnaît CS) l'attente ne s'ajoute pas : max(4 horloges, DTACK), ~5 à 12 horloges selon la phase de CLK4, 4 de plus si l'on suit la fiche SGS-Thomson ; les 12 horloges du modèle (4 + 500 ns reprises du ST, [D] Hatari) sont entre les deux (`Cpu68k.cpp`) |
+| ACIA clavier et MIDI (6850) | 6 à 13 horloges, fin du cycle sur le front descendant de E | [B] schéma rév. L f. 3 et 13 : E = QC de U67 = CPUCLKB/8, 2 MHz, avec des 68B50 ; [C] U62, U63 et U67 lues dans les puces ; [F] phase de E (`Cpu68k::falconAciaClocks`, 2026-12-27) |
 | Port hôte du DSP | lecture 3, écriture 3 ou 5 puis 4 horloges selon le transfert | [B] minimum 3, répartition [F] ([Port hôte vu du 68030](#port-hôte-vu-du-68030)) |
 | Hors port DSP, processeur à 8 MHz | 3 horloges | [F] minimum du cycle asynchrone |
 
@@ -397,13 +400,45 @@ de Xerus, NemBench mesure en True Color environ 75 % du débit monochrome en lec
 les lectures du VIDEL, en fonction de la largeur lue et de la fenêtre horizontale
 de chaque ligne. [E] La longueur et le coût des rafales viennent de Czuba (17 longs,
 3 puis 1 horloge par long). [F] Leur phase est estimée. Le rapport mesuré passe
-de 1,000 à 0,835 en lecture, 0,792 en écriture et 0,803 en copie. Mesures et configurations dans [les sources matérielles](HARDWARE_SOURCES.md#nembench-21-le-plus-riche).
+de 1,000 à 0,831 en lecture, 0,789 en écriture et 0,799 en copie. Mesures et configurations dans [les sources matérielles](HARDWARE_SOURCES.md#nembench-21-le-plus-riche).
 
 Reste également [F] le recouvrement d'une écriture par l'instruction suivante
 ([B] UM § 11.5 règle 3a, compté en entier). Deux opérandes consécutifs en mémoire (MOVEM,
 CMPM `(An)+,(An)+`) comptent chacun leurs deux horloges de table depuis le 2026-12-05 : le
 cœur numérote ses transferts d'opérande (`Moira::operandSeq`) ; avant, le second passait pour
 la suite du premier, 2 horloges de trop.
+
+MOVEM suit sa ligne du manuel depuis le 2026-12-26 ([B] UM § 11.6.7, p. 11-39) : 8 + 4n en lecture, deux
+attentes par registre absorbées par le calcul interne ; 4 + 2n plus les attentes en écriture. Moira compte
+4 + 4n : l'adaptateur corrige, sans toucher au cœur.
+
+### Coprocesseur : durée des instructions
+
+Jusqu'au 2026-12-26, une instruction du MC68881 ou du MC68882 ne coûtait que ses cycles de bus. `src/io/FpuTiming.hpp`
+applique maintenant le chapitre 8 du manuel ([B] MC68881/MC68882 UM, 1987) : tables 8-2 et 8-3 par opération et format,
+8-13 à 8-15 pour les opérandes nuls, infinis ou NAN, 8-6 à 8-8 pour FMOVEM, les conditions et FSAVE, et le recouvrement
+par têtes et queues du § 8.5.1.3. `tests/fpu_timing_logic.cpp` rejoue l'exemple calculé de la table 8-5 (331 horloges).
+
+[A] rapporté, « Float Math » de GEMBench 6 : 7,33 s sur le Falcon d'exxos, 7,19 s dans NeoST (0,15 s avant). La boucle vaut
+321 horloges d'après les tables, 305 sur la machine. [F] NeoST retire deux horloges par instruction pour l'interface du
+68030 : le manuel (§ 8.5.1) dit seulement qu'il fait toujours mieux que ces tables, établies avec un 68020.
+
+### GEMBench 6
+
+`python3 tools/run_gembench.py` joue GEMBench 6.08 sous les ROM d'Atari et compare ses temps à ceux d'exxos ([A] rapporté,
+[sources](HARDWARE_SOURCES.md#gembench-6--les-machines-dorigine-dexxos)). Falcon de série, TOS 4.04, 2026-12-26 :
+
+| Essai | Fer | NeoST | Écart | Écart avant |
+| --- | ---: | ---: | ---: | ---: |
+| ROM | 47,88 s | 48,34 s | +1,0 % | −11,1 % |
+| RAM | 18,83 s | 18,15 s | −3,6 % | +12,2 % |
+| Virgule flottante | 7,33 s | 7,19 s | −2,0 % | −98 % |
+| VDI Graphics | 10,72 s | 11,48 s | +7,1 % | +6,3 % |
+| VDI Enquire | 13,22 s | 13,69 s | +3,6 % | +2,6 % |
+| Neuf autres essais | | | 2 % au plus | 1,5 % au plus |
+
+VDI Graphics et Enquire, déjà trop lents, le restent : du code en ROM qui manque le cache d'instructions, où l'absence de
+recouvrement pèse. [F] tranché par la chronologie des lectures d'instructions d'un 68030 hors cache.
 
 Deux écarts de la table de Moira au UM du 68030 sont corrigés dans le cœur vendorisé
 (`extern/moira/NEOST_VENDOR.md`) : BRA en 6 horloges au lieu de 10 ([B] § 11.6.15), et une
@@ -442,7 +477,7 @@ NVRAM partagée) :
 | 4 × `move.w (a0),d2`, cache de données coupé | 38,20 | 52,37 | 4 × 2 + 6 (`cmp.l`) | 26,47 |
 | 4 × `move.l (a0),d2`, cache de données coupé | 38,20 | 68,48 | 4 × 6 + 6 | 40,18 |
 | 4 × `move.l d2,(a1)` | 30,16 | 54,37 | 4 × 6 | 32,59 |
-| 4 × `move.w (a2),d2` en ROM | 38,20 | 52,37 | comme la ST-RAM | 24,11 |
+| 4 × `move.w (a2),d2` en ROM | 38,20 | 52,37 (56,95 depuis le 2026-12-26) | comme la ST-RAM | 24,11 |
 | `move.w d2,$ffff8240.w` | 18,10 | 20,14 | +2 | 12,66 |
 | `move.b $fffffa01.w,d2` | 28,15 | 30,21 | +2 | 12,05 |
 | vide, sans aucun cache | 32,20 | 44,38 | 4 mots × 1 + 6 + prélecture | 40,23 |
@@ -451,7 +486,7 @@ NVRAM partagée) :
 Falcon passe par EmuTOS 512 Kio. Le même banc forge la boucle de calibrage d'Entracte, copiée
 mot pour mot du code dépacké de la démo (`$1F400-$1F44B`, alignée sur 16 octets, CACR
 $3111) et jugée sur sa fenêtre : 16 792 tours sous TOS 4.04, 16 774 sous EmuTOS 512
-(2026-12-05). La démo elle-même compte 16 793 au `--break $1F2DA`.
+(2026-12-05) ; 16 794 sous TOS 4.04 avec le modèle du 2026-12-26. La démo elle-même compte 16 793 au `--break $1F2DA`.
 
 Gardes : `testBus030Cycles` (`tests/bus030_logic.cpp`, différences mot/mot long à 8 et
 16 MHz ; BRA et remise du cache de données au second tour d'une boucle, caches actifs ;
@@ -1128,9 +1163,10 @@ D’où quatre réglages, hors état (`--cd-audio`, `cd_audio=`, liste *CD audio
   écoute le micro (des voies opposées s’y annuleraient) ;
 - `off` : rien.
 
-Valeurs [F] : pleine échelle du CD égale à celle de la machine en sortie ligne, et à celle de
-l’ADC au gain 0 sur la prise micro ; la formule VMAX du Toolkit et une mesure les
-trancheraient. Pas de temps d’accès : la lecture part à la date de la commande. READ, SEEK et
+Niveaux du CD sur Falcon ([B] Toolkit v1.1, Hardware.31 et .33, lus en image le 2026-12-27) : un lecteur sort 1 V
+efficace et le casque 3 V crête à pleine échelle, soit −6,5 dB en `line` ; en `mic`, 200 kΩ devant 1,77 kΩ et un ADC
+qui sature à 0,1 V efficace au gain 0 donnent −21 dB, que le gain 14 du codec rattrape. Sur TT, la pleine échelle
+commune reste [F]. Pas de temps d’accès : la lecture part à la date de la commande. READ, SEEK et
 READ CD arrêtent la lecture audio, puisqu’un lecteur n’a qu’une tête. Une pause coupe le son à
 la date de la commande, et non à la fin du bloc. Entre deux sessions, l’intervalle est de
 11 400 blocs puis 6 900. Ces nombres viennent du Livre Orange, qui n’est pas archivé ici.

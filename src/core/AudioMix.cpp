@@ -64,8 +64,9 @@ float* mixEmulatedFrame(YM2149& psg, DmaSound* dma, bool dmaOn,
     }
     if (falcon && falcon->lineIn && falcon->output == 0 && falcon->t1 > falcon->t0) {
         // Sortie ligne d'un lecteur de CD externe, mêlée au même amplificateur que la sortie
-        // ligne (TT) ou casque (Falcon) de la machine. [F] Même pleine échelle que la machine ;
-        // tranché par : les niveaux de sortie ligne du lecteur et de la machine (V eff.).
+        // ligne (TT) ou casque (Falcon) de la machine. Falcon : niveaux du Toolkit, déjà appliqués par
+        // Machine::wireCdRoms. [F] TT : même pleine échelle que la machine ; tranché par : le niveau
+        // efficace de ses prises RCA.
         const int64_t span = falcon->t1 - falcon->t0;
         for (uint32_t i = 0; i < frames; ++i) {
             float l, r;

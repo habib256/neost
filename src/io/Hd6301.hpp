@@ -10,8 +10,10 @@
 //  [D-RTL] HD63701.v (T. Hasegawa, MiSTery @ a00deb5) : bits de la SCI alignés sur un diviseur libre.
 //  [B] Durée de l'entrée en interruption : 12 cycles, comptés sur la figure 2-7-1 p. 159 (deux lectures d'opcode, une
 //      lecture nulle, sept empilements, deux lectures du vecteur).
-//  [F] Le masque levé par CLI agit aussitôt, alors que p. 241 demande deux cycles machine entre CLI et SEI pour
-//      qu'une interruption passe. Tranché par : le relevé d'un 6301 réel.
+//  [B] CLI et TAP n'ouvrent la porte aux interruptions que deux cycles machine plus tard : p. 241, question posée sur
+//      le HD6301V1 (« two machine cycles are necessary between CLI and SEI ») ; fig. 3-12 p. 417 pour le HD6301X0 :
+//      CLI-NOP-SEI n'en laisse passer aucune, CLI-NOP-NOP-SEI si. Déduit : RTI, qui dépile CC bien avant sa fin,
+//      n'a pas ce retard.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST. GPL v3.
 // =============================================================================
@@ -50,7 +52,7 @@ public:
     uint16_t pc() const { return pc_; }
     uint32_t traps() const { return traps_; }
 
-    template <class Archive> void serialize(Archive& ar) {
+    template <class Archive> void serialize(Archive& ar, bool withMaskDelay = true) {
         ar(ram_);
         ar(a_); ar(b_); ar(x_); ar(sp_); ar(pc_); ar(cc_); ar(cycle_); ar(halted_); ar(stacked_);
         ar.arr(ddr_); ar.arr(latch_);
@@ -58,6 +60,10 @@ public:
         ar(rmcr_); ar(trcsr_); ar(rdr_); ar(tdr_); ar(trcsrRead_); ar(txEnd_); ar(lastLow_); ar(traps_);
         ar.check(cycle_ >= 0 && txEnd_ >= 0 && txEnd_ <= cycle_ + 20 * kBitCycles + 64 && lastLow_ <= cycle_,
                  "Hd6301: dates");
+        if (withMaskDelay) {                                 // v102
+            ar(maskUntil_);
+            ar.check(maskUntil_ >= 0 && maskUntil_ <= cycle_ + 2, "Hd6301: interrupt mask delay");
+        } else maskUntil_ = 0;
     }
 
 private:
@@ -108,5 +114,6 @@ private:
     uint8_t  trcsrRead_ = 0;                                 // idem pour TRCSR
     int64_t  txEnd_ = 0;                                     // fin de l'octet en cours d'émission
     int64_t  lastLow_ = 0;
+    int64_t  maskUntil_ = 0;                                 // aucune interruption masquable avant ce cycle (CLI, TAP)
     uint32_t traps_ = 0;
 };

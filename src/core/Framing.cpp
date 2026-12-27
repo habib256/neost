@@ -141,4 +141,9 @@ void displayScale(const Shifter& sh, int& sx, int& sy) {
     sy = rows > 0 ? rows : (sh.height() <= 300 ? 2 : 1);
 }
 
+// Un tampon de plus de 300 lignes vient du moniteur monochrome (SM124).
+float lineStretch(const Shifter& sh, MachineType machine) {
+    return !machineHas68030(machine) && sh.height() <= 300 ? kSc1224LineStretch : 1.0f;
+}
+
 }  // namespace neost

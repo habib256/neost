@@ -25,6 +25,7 @@ struct GlScreen {
     GLuint tex = 0;
     int w = 0, h = 0;
     int sx = 1, sy = 1;   // aspect : un point du tampon couvre sx × sy points (neost::displayScale)
+    float stretch = 1.f;  // hauteur de ligne du moniteur (neost::lineStretch), 1 pour une image native
 
     void init() {
         glGenTextures(1, &tex);

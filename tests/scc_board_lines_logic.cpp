@@ -96,6 +96,15 @@ int testSccBoardLines() {
         check(level() == 0, "VME mask 3 gates the input", t);
         m->bus.write8(0xFF8E0Du, 0x08); check(level() == 3, "level 3 stays until cleared", t);
         m->bus.write8(0xFF8E07u, 0); check(level() == 0, "clearing bit 0 removes level 3", t);
+
+        // Le bouton reset ne tire que XRES : le SCU n'écoute que XPOR ([B] sources : Scu.hpp, reset).
+        m->bus.write8(0xFF8E01u, 0x14); m->bus.write8(0xFF8E0Du, 0x60);
+        m->bus.write8(0xFF8E09u, 0x5A); m->bus.write8(0xFF8E0Bu, 0xA5);
+        m->reset();
+        check(scu.sysIntMask == 0x14 && scu.vmeIntMask == 0x60, "reset button keeps the SCU masks", t);
+        check(scu.gpr1 == 0x5A && scu.gpr2 == 0xA5, "reset button keeps the SCU GPRs", t);
+        m->hardReset();
+        check(!scu.sysIntMask && !scu.vmeIntMask && !scu.gpr2, "power-on clears the SCU", t);
     }
     std::fprintf(stderr, "[scc-board-lines] %d checks, %d FAIL\n", checks, failures);
     return failures;

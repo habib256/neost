@@ -1128,6 +1128,13 @@ bool Bus::busFaultNSlow(uint32_t addr, unsigned n, bool write) const {
 //  Cache externe 16 Ko du Mega STE — port fidèle de Hatari m68000.c
 //  (MegaSTE_Cache_Addr_Cacheable / _Read / _Update / _Flush). Données pures :
 //  la facturation des cycles est faite par le cœur Moira (cf. Cpu68k.cpp).
+//  [B] Équations d'Atari des PAL du Mega STE (archive.org, atari-hq-archive-1, TECHDOCS/MSTE/PALS ; des
+//  coquilles, et aucun relevé de puce) :
+//   · U12 (CCTL.DOC, sha256 be03e46e…), CAV : non cachés $A00000-$DFFFFF et $F00000-$FFFFFF ; mot écrit ou lu :
+//     ligne remplie ; octet écrit : son octet, et sur MATCH. Elle ne connaît ni la taille de la RAM ni FC2 : une RAM absente
+//     lue y serait cachée, et une ligne sous $800 déjà chargée y servirait un accès utilisateur. Filtres repris d'Hatari.
+//   · U11 et U2 (SYSCTL.DOC, sha256 ccf64bcf… ; RSTBS.DOC, sha256 88e66a59…) : étiquettes effacées sur BGACK, RESET,
+//     cache coupé ou BERR.
 // -----------------------------------------------------------------------------
 void Bus::megaSteCacheFlush() {
     std::memset(megaSteCache.valid, 0, sizeof megaSteCache.valid);
@@ -1679,11 +1686,13 @@ uint8_t Bus::rdStePads(uint32_t a) {
     //     Installed (1.44MB) / On = 1772 Installed (720K) », 7 « Off = No DMA Sound Hardware /
     //     On = DMA Sound Hardware Installed ». [D] Hatari ioMemTabFalcon.c:158-170 @ 36a8acf0
     //     suit le schéma : ponts 6-8, « connected » = 0 = l'état « Off » du texte.
-    //     $BF (seul le bit 6 à 0) se lit de deux façons, toutes deux « AJAX et son DMA » :
-    //     ponts 6-8 sur les bits 5-7 avec « Off » = pont fermé (schéma, Hatari), ou segments
-    //     5-7 sur les bits 4-6 avec « On » = pont fermé (texte, sens usuel d'un DIP), qui
-    //     ajoute « Quad Density Floppy ». [F] Numérotation et polarité : tranché par $FF9200
-    //     lu sur un Falcon de série, ou les ponts relevés sur une carte. Valeur de Hatari.
+    // [A] Position des ponts d'une carte de série : photo d'exxos (« The LaST upgrade, part 28, Falcon ROM
+    //     Wait States », 2018, exxosforum.co.uk/atari/last/FALCWS, FALCWS.JPG) : sur U47, seul le pont 7 est
+    //     soudé. [B] La même soudure, « U57 pin 7 to pin 10 », est la seule de U57 dans « Falcon 030 Production
+    //     Procedure » rév. 1 (techpubs, MFG_PROC/SP_MFG_4.DOC, juillet 1992). Pont fermé = 0, donc bit 6 seul à 0 :
+    //     $BF, déduit de ces deux relevés, le registre lui-même n'ayant pas été lu.
+    // [B] Sens des bits, source du diagnostic d'Atari (techpubs, DIAGS/SWITCHES.S, 1992) : bit 7 son DMA,
+    //     bit 6 disquette lente, bit 5 quad.
     if (machine == MachineType::Falcon && a == 0xFF9200) return 0xBF;
     // Accès OCTET interdits (port joy.c) : $FF9200 « n'aime pas être lu en octet »
     // à l'adresse PAIRE ($FF9201 reste lisible en octet), et les mots lightpen
@@ -1745,12 +1754,13 @@ void Bus::wrStePads(uint32_t a, uint8_t v) {
 }
 
 // Registre Cache/CPU MegaSTE $FF8E21, relisible (latch écrit par TOS 2.x). cf.
-// Bus.hpp megaSteCacheCtrl. $FF8E20/22/23 restent « void » (→ glue → 0xFF).
+// Bus.hpp megaSteCacheCtrl. [B] La PAL U11 ne pilote que D0 et D1 en lecture ; [F] bits 7-2 relus tels qu'écrits. $FF8E20/22/23 restent « void » (→ glue → 0xFF).
 uint8_t Bus::rdMsteCtl(uint32_t) { return megaSteCacheCtrl; }
 void Bus::wrMsteCtl(uint32_t, uint8_t v) {
     // Contrainte matérielle « le cache ne peut être actif qu'à 16 MHz » — si bit0
     // (cache) est demandé alors que bit1 (vitesse) = 0 (8 MHz), le matériel force
-    // bit0 à 0 (cf. Hatari IoMemTabMegaSTE_CacheCpuCtrl_WriteByte). EFFET réel (port
+    // bit0 à 0 ([B] PAL U11, SYSCTL.DOC, sha256 ccf64bcf… : CE n'est tenu que sous C8S, 16 MHz ; Hatari de même,
+    // IoMemTabMegaSTE_CacheCpuCtrl_WriteByte). EFFET réel (port
     // MegaSTE_CPU_Cache_Update) : cache désactivé → invalidation complète ; bit1 →
     // bascule du débit cycles 8/16 MHz du cœur CPU.
     if ((v & 0x02) == 0 && (v & 0x01)) v &= 0xFE;   // cache impossible à 8 MHz
@@ -1777,12 +1787,14 @@ void    Bus::wrScu(uint32_t a, uint8_t v) {
 // SCC Z85C30 ($FF8C80-$FF8C87) — Mega STE. Lecture comme écriture peuvent (dé)masquer
 // l'IRQ niveau 5.
 uint8_t Bus::rdScc(uint32_t a) {
+    if (cpu) cpu->addSccWaitCycles(a);
     const uint8_t v = scc->read8(a);
     if (machine == MachineType::Tt) runTtSccDma();
     if (cpu) cpu->updateIpl();
     return v;
 }
 void Bus::wrScc(uint32_t a, uint8_t v) {
+    if (cpu) cpu->addSccWaitCycles(a);
     scc->write8(a, v);
     if (machine == MachineType::Tt) runTtSccDma();
     if (cpu) cpu->updateIpl();
@@ -1809,22 +1821,19 @@ Bus::FalconMonitor Bus::falconMonitorType() const {
 //     (U56 est le COMBEL sur le schéma rév. L) : segment 1 « On = 1 Wait State DRAMs »,
 //     2 « On = 32-bit Video Bus / Off = 16-bit », 3-4 « Off Off = 0, Off On = 1, On Off = 2
 //     Wait State ROMs ». Ici texte et schéma s'accordent sur les numéros (ponts 1-4 = bits
-//     0-3) ; [F] polarité : « On » = pont fermé = 0 est le sens usuel d'un DIP, mais les ponts
-//     U47 voisins se lisent mieux à l'inverse (cf. rdStePads).
+//     0-3) ; polarité : cf. les bits 3-0 plus bas.
 //  · bits 7-6 = M1:M0 (cf. FalconMonitor, [B] Toolkit Hardware.14-15 ; V1:V0 du schéma).
 //  · bits 5-4 = DRAM1:DRAM0, taille de la ST-RAM. [B] SG § 2.1.5.1 : deux broches de
 //    configuration de la carte mémoire. [D] Codage : Hatari stMemory.c:421-445 @ 36a8acf0
 //    (« After some tests », relevé empirique) : TOS y lit aussi le bit 1 — 1 Mio $06, 4 Mio
 //    $16, 14 Mio $26 —, alors que le schéma met sur ce bit le pont « 16/32 VIDEO BUS ».
-//  · bits 3-0 = ponts U46 1-4. [D] Valeur $6 : Hatari stMemory.c:397-445 @ 36a8acf0, dont
-//    l'en-tête prête aux bits le sens « bit 1 = 1 : bus 32 bits », « bits 3-2 = 01 :
-//    2 attentes ROM ». Lue avec « On » = 0 et le § 2.1.9, $6 dit au contraire « 1 attente
-//    DRAM, bus vidéo 16 bits, ROM Off/On = 1 attente » (si le segment 3 est le bit 2) ;
-//    avec « Off » = 0, « 0 attente DRAM, bus 32 bits, ROM On/Off = 2 attentes », l'en-tête
-//    de Hatari. [F] Valeur d'un Falcon de série, polarité et ordre des segments 3-4. Tranché par : $FF8006 lu
-//    sur le fer, ou la position des ponts relevée sur une carte. Aucun état d'attente n'en
-//    dépend dans NeoST ; le schéma ne montre d'ailleurs aucune liaison de ces ponts vers le
-//    COMBEL : seule la valeur lue est établie, pas leur effet. Valeur gardée telle quelle.
+//  · bits 3-0 = ponts U46 1-4, $6. [A] Falcon de série d'exxos (« Falcon ROM Wait States », 2018, cf.
+//    rdStePads), ROM chronométrée à GEMBench 5 : 165 % ponts 1 et 4 soudés (réglage d'origine, déduit de la
+//    capture « avant »), 142 % avec 1 et 3, 196 % avec 1, 3 et 4 ou 1 seul. Pont fermé = 0 ([B] schéma), donc
+//    0110. « On » du § 2.1.9 est donc un pont soudé pour les segments 3 et 4 : 1 attente ROM d'origine, et non
+//    les 2 de l'en-tête de Hatari ([D] stMemory.c:397-445 @ 36a8acf0, même valeur). Le segment 2 est ouvert,
+//    alors que le bus vidéo du Falcon livré fait 32 bits : le guide s'y lit à l'inverse. Ces ponts agissent
+//    donc bien sur la ROM, liaison que le schéma ne montre pas. NeoST ne les fait pas varier.
 uint8_t Bus::rdFalconCfg(uint32_t a) {
     if (a == 0xFF8006)
         return uint8_t((unsigned(falconMonitorType()) << 6) |

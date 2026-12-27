@@ -17,7 +17,7 @@
 namespace {
 constexpr uint8_t ESC = 0x1B;
 
-// [F] Matrice 5 × 7 générique (cf. en-tête) : une colonne par octet, bit 0 = rangée du
+// Matrice 5 × 7 générique, par choix (cf. en-tête) : une colonne par octet, bit 0 = rangée du
 // haut. Codes $20 à $7E.
 constexpr uint8_t kFont[95][5] = {
     {0x00,0x00,0x00,0x00,0x00}, {0x00,0x00,0x5F,0x00,0x00}, {0x00,0x07,0x00,0x07,0x00}, {0x14,0x7F,0x14,0x7F,0x14},
@@ -192,7 +192,7 @@ double EscpPrinter::charAdvance() const {
 }
 
 void EscpPrinter::dot(double x, int y) {
-    // [F] Un pâté de 3 × 3 cases, plus dense au centre (cf. en-tête).
+    // Un pâté de 3 × 3 cases, plus dense au centre (cf. en-tête).
     static constexpr uint8_t kBlob[3][3] = {{110, 215, 110}, {215, 255, 215}, {110, 215, 110}};
     const int cx = kLeftEdge + int(std::lround(x)), cy = y;
     if (journal_.size() + 9 > kJournalMax) endLine();
@@ -252,8 +252,8 @@ void EscpPrinter::printChar(uint8_t c) {
     // [B] FX-80, p. PDF 59 (42), table 2-3 : les codes 160 à 254 sont le jeu italique, 32 à
     // 126 le jeu romain ; 128 à 159 et 255 répètent les codes de commande 0 à 31 et 127 (put).
     // Rendus imprimables par ESC 6, ces derniers sont des lettres internationales italiques
-    // (p. PDF 226, 209). [F] La matrice générique ne les a pas : une case blanche. Tranché
-    // par : le volume 2 du manuel, annexe A.
+    // (p. PDF 226, 209), dessinées p. 243-247 du manuel de 1983 (cf. en-tête). La matrice
+    // générique ne les a pas : une case blanche.
     const bool italic = italic_ || c >= 0xA0;
     const uint8_t ch = (c & 0x7F) < 0x20 || (c & 0x7F) > 0x7E ? 0x20 : c & 0x7F;
     if (x_ + advance > rightMargin_ + 0.5) {       // fin de ligne : retour et saut (C-21)
@@ -290,7 +290,7 @@ void EscpPrinter::printChar(uint8_t c) {
                 // soit un tiers de point ([B] FX-80, p. PDF 89, 72).
                 // Pas de double frappe en qualité courrier (C-94).
                 if (twice && !nlq_) dot(px, py + 1);
-                // [F] Qualité courrier (ESC x) : second passage décalé d'une demi-case.
+                // Qualité courrier (ESC x) : second passage 1/216 de pouce plus bas (cf. en-tête).
                 if (nlq_) dot(px + 1, py + 1);
             }
         }
@@ -443,13 +443,13 @@ void EscpPrinter::finishArgs() {
         }
         break;
     case 'e':
-        // ESC e m n (C-69) : taquets à intervalle fixe. [F] La page se contredit sur m
-        // (« Parameter range » : 0 = horizontal ; « Function » : 0 = vertical). On suit
-        // la plage des paramètres, dont les bornes de n dépendent du pas. Tranché par :
-        // le manuel de la RX-80. Les taquets verticaux ne sont pas tenus.
+        // ESC e m n (C-69) : taquets à intervalle fixe. La page se contredit sur m. [B] Epson,
+        // LX-800 User's Manual (1987), p. A-17 (p. PDF 93) : 0 = horizontal, au pas courant (21 en pica,
+        // 25 en élite, 36 en condensé au plus) ; 1 = vertical, non tenu ici. [B] Sur la RX-80, taquets en
+        // pica « regardless of the current pitch » (manuel FX-100, 1983, p. 293, p. PDF 48).
         if (a == 0 && args_[1] >= 1) {
             tabs_.clear();
-            const int step = int(args_[1] * charAdvance());
+            const int step = int(args_[1] * (std::strcmp(model_->key, "rx80") == 0 ? 24.0 : charAdvance()));
             for (int t = step; t < kPrintW && tabs_.size() < 32; t += step) tabs_.push_back(t);
         }
         break;

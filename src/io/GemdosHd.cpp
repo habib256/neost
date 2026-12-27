@@ -2464,7 +2464,7 @@ bool GemdosHd::gemFDelete(uint32_t p) {
     // Un DOSSIER n'est pas un fichier pour Fdelete : la recherche se fait avec
     // FA_NORM (sans FA_SUBDIR) et ne le trouve pas → EFILNF, pas EACCDN.
     // [C] EmuTOS fsopnclo.c ixunlink @ 5679730f ; TOS 1.04, 1.62, 2.06 et EmuTOS
-    // exécutés (banc A/B). [D] Hatari rend l'errno d'unlink (EACCDN) : écart voulu.
+    // exécutés (banc A/B). [D] Hatari rend l'errno d'unlink (EACCDN, gemdos.c:2566 @ 36a8acf0) : écart voulu.
     { struct stat st;
       if (neost::u8::stat(host.c_str(), &st) == 0 && S_ISDIR(st.st_mode)) { setD0(cpu_, GEMDOS_EFILNF); return true; } }
     // [B] Fichier ouvert par un autre processus : refusé (mêmes notes, p. PDF 33).
@@ -2865,7 +2865,7 @@ bool GemdosHd::gemRename(uint32_t p) {
         // xrename @ 5679730f (dmd1 != dmd2), après les contrôles de la source. Vaut aussi
         // entre deux lecteurs hôtes d'un même système de fichiers, où rename() aurait
         // réussi, et entre un lecteur hôte et un lecteur du TOS (qui ne voyait pas C:).
-        // [D] Hatari rend l'errno de rename (EXDEV → ERROR) ou laisse le TOS : écart voulu.
+        // [D] Hatari rend l'errno de rename (EXDEV → ERROR, gemdos.c:3307 @ 36a8acf0) ou laisse le TOS : écart voulu.
         if (newDrive != -1 && romIsEmuTos()) {          // EmuTOS : destination d'abord
             std::string newHost; createHostFileName(newDrive, newName, newHost);
             if (neost::u8::access(newHost.c_str(), F_OK) == 0) { setD0(cpu_, GEMDOS_EACCDN); return true; }

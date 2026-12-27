@@ -124,7 +124,7 @@ def modem_program(port):
     a.branch(0x6700, "all_sent")
     scc(5, 0x68)                          # DTR retombe : &D2 raccroche
     # [B] Hayes 44-012, p. PDF 39 (1-28), V1 : chaque code de résultat est entre deux CR LF.
-    recv_until(ord("\n")); recv_until(ord("\n"))    # NO CARRIER
+    recv_until(ord("\n")); recv_until(ord("\n"))    # OK
     store_rr0(2)
     scc(5, 0xE8)                          # DTR revient
     recv_until(ord("\n")); recv_until(ord("\n"))    # RING
@@ -231,7 +231,7 @@ def modem_check(binary, d):
     if not rr0_answer & 0x08: problems.append(f"DCD absent after ATA (RR0 ${rr0_answer:02X})")
     if not gpip_answer & 0x08: problems.append(f"RI still asserted after ATA (${gpip_answer:02X})")
     if seen.get("ping") != PING: problems.append(f"server received {seen.get('ping')!r}, not {PING!r}")
-    want = [b"CONNECT", HELLO, b"NO CARRIER", b"RING", b"ATA\r", BYE]
+    want = [b"CONNECT", HELLO, b"OK", b"RING", b"ATA\r", BYE]
     pos = 0
     for token in want:
         found = received.find(token, pos)

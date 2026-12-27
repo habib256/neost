@@ -632,6 +632,12 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp:329` ≙ `ShifterFrame.F
   § 3.5.1) ; Hatari les traite en encodage invalide.
 - **Queue ACSI de moins de 16 octets** · voulu · 2026-12-26 — elle reste dans la FIFO ([B] ACSI/DMA Integration
   Guide, 1991, p. 14 et 18) ; Hatari l'écrit tout de suite en RAM.
+- **Niveau du son DMA** · voulu · 2026-12-27 — `kDmaGain = −0,087` au lieu de −0,1875, soit 6,7 dB de moins qu'Hatari face au YM
+  (`dmaSnd.c:520-535` @ f0736b24, « 3/4 level »). [B] déduit : les schémas STE (f. 5), Mega STE (f. 6) et TT (f. 8) donnent
+  0,29 à 0,40 du YM à trois voies ; [F] valeur exacte. `compare_sound` (NeoST contre Hatari) le montre dans `level_ratio`.
+- **Mega STE à 16 MHz : ROM, cartouche et E/S** · voulu · 2026-12-26 — huit cycles CPU par accès, le bus restant à 8 MHz
+  ([A] rapporté : GEMBench 6 d'exxos, 26 temps à 1,1 % près ; `tools/run_gembench.py`). Hatari @ f0736b24 en compte quatre
+  (`m68000.c:1470`, banques `FAST`) et lit la ROM 41 % trop vite.
 - **Bus error du Mega STE** · voulu · 2026-12-26 — 256 coups de 16 MHz comptés par le SCU ([B] schéma rév. 2
   f. 5 et 8), aucun chez Hatari.
 
@@ -843,9 +849,10 @@ Hatari (2 cycles bus), sans mesure physique.
   `Fdc::parseWrittenTrack` (`Fdc.cpp:1738`) relit la piste comme la puce : CRC d'ID faux → ID
   ignoré (RNF+CRC), CRC de données faux → S3, marque hors fenêtre → ID sans données. Seule une
   piste entièrement saine va dans le `.st`, le reste en mémoire. `Flopfmt` + `Floprd` vérifiés
-  sous TOS 1.04 et EmuTOS (pistes 0-2 relues en `$E5`). [F] CRC préchargé au premier `$F5`
-  d'une suite seulement (la fiche dit « chaque ») : tranché par un format à 1 ou 2 `$F5` relu
-  sur un vrai 1772.
+  sous TOS 1.04 et EmuTOS (pistes 0-2 relues en `$E5`). Chaque `$F5` précharge `$CDB4` ; après `$F7` le CRC vaut 0 et
+  l'octet suivant s'écrit tel quel ; `$FC-$FF` valent un ID, `$F8-$FB` des données ([A] rapporté, 2026-12-26 : J. Louis-Guérin,
+  « Atari Floppy Disk Copy Protection » rév. 1.4, p. 10, 35 et 72, pistes relevées au KryoFlux). Dragonflight en dépend
+  pour ses sauvegardes, Z-Out pour ses pistes `$FD`.
 - **Registre de données relu** · voulu [B] · 2026-11-11 — WD177X-00 p. 1-3 : chaque octet
   transféré passe par le DR ; relu en `$FF8604` (A1A0 = 11), il rend le dernier octet lu ou
   écrit. NeoST (comme Hatari) le laissait à la dernière valeur écrite par le CPU.
@@ -1119,16 +1126,19 @@ resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
   `DmaSound.cpp:531`, case `0x22`).
 - **Passe-bas du STF sans la garde `nAudioFrequency ≥ 40000`** · ouvert · basse — sans effet
   à 48 kHz.
-- **Mixage LMC1992 `00`** · voulu, contesté : [B] addendum contre [B] fiche (p. 10, « OPEN ») et schéma STE f. 5 · basse · 2026-11-27 — Atari (STE Developer Information
-  Addendum, 1989, « Set Mix ») : `00` = YM à −12 dB, `01` = YM mixé, `10` = YM coupé, DMA en
-  cours ou non. NeoST suit la note (`DmaSound::lmcYmFactor`) ; Hatari (`dmaSnd.c:557-577
-  @ 36a8acf0`) rend `00` en « DMA seul ». Au repos, `10` coupe le YM des deux côtés.
 - **Dernier échantillon DMA au repos** · assumé · basse — non tenu en continu (Hatari,
   `dmaSnd.c:557-577 @ 36a8acf0`, ajoute l'offset `FrameLeft/Right` tenu). Item du TODO « Tenue du
   dernier échantillon DMA ». À trancher avant tout diff WAV au bit près.
 
 ### Écarts voulus — ne pas réaligner
 
+- **Overrun du 6850 (clavier et MIDI)** · voulu [B] · 2026-12-26 — HD6850 (Hitachi, Data Book U70, 1985, fig. 14 et p. 514) et
+  MC6850 p. 8-9 : le SR rend RDRF tant qu'OVRN est posé, l'IRQ RX tient, et la lecture de RDR seule acquitte. Hatari
+  (`acia.c:856-881 @ f0736b24`) rend OVRN sans RDRF et exige SR puis RDR.
+- **Horloge E propre à chaque machine** · voulu [B]/[C] · 2026-12-27 — Hatari garde bus/10 (0,8 MHz) partout
+  (`acia.c:546-561`, `m68000.c:810-822` @ f0736b24). NeoST : horloge du 68000 divisée par 10 sur Mega STE, donc 1,6 MHz à
+  16 MHz (M68000UM p. PDF 43, schéma rév. 2 f. 1 et 3), IACK autovectorisé compris ; 1 MHz libre sur TT (« TT MCU »,
+  techpubs) ; CPUCLKB/8 = 2 MHz sur Falcon (schéma rév. L f. 3 et 13, GAL U62, U63 et U67 lues dans les puces).
 - **Attente de l'E-Clock à chaque accès ACIA** · voulu [B] · 2026-12-26 — sur 68000 à 8 MHz, chaque cycle VPA attend E
   (M68000UM Rev. 8, annexe B, p. B-3 et B-4) ; Hatari (`acia.c:128-142 @ 36a8acf0`) ne le fait qu'au premier accès de
   l'instruction. Mêmes durées pour `move` et `movep`, dont les accès se suivent ; `clr.b` et `bset` diffèrent.
@@ -1249,11 +1259,12 @@ resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
   ST contre STE : rapport RMS 1,000. Le niveau du canal DMA a été corrigé ensuite (ligne
   suivante).
 - **Niveau et signe du canal DMA** · moyenne · 2026-08-07 — `kDmaGain = −0.1875`
-  (`DmaSound.cpp:38`) : le ÷4 d'Hatari (`dmaSnd.c:520-535`) couvre la demi-table STE et la
+  jusqu'au 2026-12-27 : le ÷4 d'Hatari (`dmaSnd.c:520-535`) couvre la demi-table STE et la
   pré-compensation du ×2 de `kLmcMakeup`, appliqué ensuite au mix entier. L'étape du
   2026-07-07 (0,375, « 3/4 level ») laissait le DMA +6 dB au-dessus d'Hatari ; sa validation
   mesurait NeoST contre sa propre lecture du commentaire, pas contre un WAV oracle. Le signe
-  ×−1 (les amplis op du STE mettent YM et DMA en opposition, [B] schéma f. 5) date du 2026-08-07.
+  ×−1 (les amplis op du STE mettent YM et DMA en opposition, [B] schéma f. 5) date du 2026-08-07. Le même schéma donne un DMA 5 à 8 dB plus faible
+  que ce ¾ : écart voulu depuis le 2026-12-27, voir « Niveau du son DMA ».
 - **[S4] Table DAC** · moyenne · 2026-07-07 — la table MESURÉE est le défaut, comme
   `YM_TABLE_MIXING` (`configuration.c:807`) : mesures de Paulo Simoes 16³ vendorisées
   (`ym2149_fixed_vol.h`) et interpolées en 32³ (≙ `interpolate_volumetable`,
@@ -1317,8 +1328,6 @@ supprimé : tout y était implémenté.
 
 ### Écarts ouverts
 
-- **RDRF tenu jusqu'à l'acquittement de l'overrun** · ouvert · basse · 2026-11-10 — l'essai
-  du 2026-11-04 bloque cinq jeux : il faut un relevé.
 - **Octet MIDI en vol au master reset ; format 7 bits + parité** · ouvert · basse ·
   2026-11-10.
 - **Phase SCI sortante sous l'octet ; cadence pour les autres diviseurs** · ouvert · basse —
@@ -1893,8 +1902,9 @@ des adresses impaires. Référence matérielle : Zilog UM0109 (UM010902-0609) ; 
   Hatari `SCC_WriteDataReg`/`SCC_Process_TX`, qui tronque `CPUFreq/baud` avant le caractère.
   Horloge du bus indépendante du 8/16 MHz CPU. Phase sous-bit non modélisée, précision sous-bit
   de BREAK absente (reste en cycles).
-- **[SC1b] Local Loopback et multiplexage** · voulu [B] — `WR14 = $30` au reset sélectionne le
-  bouclage interne (Zilog) ; TX livré à RX interne et au puits représentant TxD, RxD externe
+- **[SC1b] Local Loopback et multiplexage** · voulu [B] — WR14 D4 à 1 sélectionne le
+  bouclage interne (Zilog) ; il vaut 0 au reset matériel depuis le 2026-12-26 ([B] Zilog Z8530, sept. 1986, p. 3-9, et AMD
+  07513D, p. 2-13 : le `$30` d'UM0109 p. 35 est contredit par son propre texte p. 171) ; TX livré à RX interne et au puits représentant TxD, RxD externe
   ignoré (UM0109 p. 69, MAME `write_rx`) ; bascule en cours de réception : caractère hôte
   interrompu invalidé, FIFO déjà complétée conservée ; la prise externe occupe le puits sans
   doubler la réception ; priorité Auto Echo préservée.
@@ -1963,6 +1973,11 @@ des adresses impaires. Référence matérielle : Zilog UM0109 (UM010902-0609) ; 
   l'ignore (`scu_vme.c:288-306 @ 36a8acf0`).
 - **SCU : IRQ1 logicielle** · voulu · basse — [B] spécification du SCU (techpubs) : le bit 0 de `$FF8E05` lève
   l'IRQ1, et `$FF8E07` est un registre propre.
+- **SCU gardé au bouton reset** · voulu · 2026-12-27 — la seule entrée de remise à zéro du SCU est XPOR, la mise sous
+  tension ([B] spécification du SCU, techpubs ; schémas TT f. 1 et 6, Mega STE f. 2 et 8 ; brouillon « TT Spec » du
+  31 mars 1989, § 2.5). Masques et GPR survivent donc au bouton, et le TOS les reprogramme. Hatari efface les
+  masques à chaque reset (`SCU_Reset`, `scu_vme.c @ 36a8acf0`), comme le dit le *TT030 Hardware Reference Manual*
+  de juin 1990 § II.5, que sa propre table § V contredit.
 
 ### Refermés
 
@@ -1977,9 +1992,8 @@ des adresses impaires. Référence matérielle : Zilog UM0109 (UM010902-0609) ; 
   (`Scc::processIack`, `Scc.cpp:422`, rend −1), NeoST rendait l'auto-vecteur 29 au lieu du
   vecteur parasite 24 (`$60`) d'Hatari (`iack_cycle` : `vector < 0 → 24`) ; `Cpu68k.cpp` rend
   24. La branche MFP était déjà conforme.
-- **SCU jamais réinitialisé** · haute · 2026-06-15 — `Scu::reset` (`Scu.hpp:87` : masques et
-  états à 0, GPR1 = $01, GPR2 à froid seulement) appelé par `Machine::reset` et
-  `Machine::hardReset` (≙ `SCU_Reset`).
+- **SCU jamais réinitialisé** · haute · 2026-06-15 — `Scu::reset` (masques et états à 0, GPR1 = $01, GPR2 = 0)
+  appelé par `Machine::hardReset`. Depuis le 2026-12-27, le bouton reset ne l'efface plus : écart voulu ci-dessus.
 
 ### Faux positifs
 

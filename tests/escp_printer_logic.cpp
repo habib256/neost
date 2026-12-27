@@ -377,6 +377,9 @@ int testEscpPrinter() {
         check("… et revient à la marge", int(r.headX()), 0);
         send(r, {0x1B, 'e', 0, 4, 0x09});
         check("RX-80 : ESC e 0 4 pose un taquet toutes les quatre colonnes", int(r.headX()), 96);
+        // [B] Epson, manuel FX-100 (1983), p. 293 : toujours en pica, même en condensé (SI).
+        send(r, {0x0D, 0x0F, 0x1B, 'e', 0, 4, 0x09});
+        check("RX-80 : ESC e compte en pica quel que soit le pas", int(r.headX()), 96);
     }
     std::printf("[escp-printer] %d checks, %d FAIL\n", checks, failures);
     return failures;

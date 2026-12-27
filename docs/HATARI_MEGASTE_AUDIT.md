@@ -58,7 +58,8 @@ La table d'horloges du pin (`clocks_timings.c`, branche MegaSTE) donne BUS et
 BLITTER à CLK8, CPU à CLK16. Les constantes de `blitter.c` donnent quatre
 cycles par lecture/écriture et une arbitration MegaSTE de huit cycles à la
 prise, quatre à la restitution. Un hit CPU coûte quatre cycles CPU, comme les
-accès FAST (`m68000.c`, fonctions `mem_access_delay_*_megaste_16`).
+accès FAST (`m68000.c`, fonctions `mem_access_delay_*_megaste_16`). NeoST ne suit plus Hatari sur ces
+accès FAST depuis le 2026-12-26 : ROM, cartouche et E/S en coûtent huit ([A] rapporté, GEMBench 6).
 
 Pour N mots, s=1 en HOG, sinon s=ceil(2N/64), la borne en cycles bus est :
 
@@ -170,6 +171,8 @@ Le bloc MFP conservé vaut désormais `16 * cpuMul + 4` cycles CPU, au lieu de
 périphérique de 16 cycles bus est conservée ; ce correctif d'unités ne constitue
 pas une mesure matérielle de sa valeur exacte. La vidéo applique le même
 principe : dix cycles bus après l'attente E-clock, puis quatre cycles CPU.
+(Depuis le 2026-12-27, l'attente et ce bloc comptent en horloges du processeur à 16 MHz : E sort du 68000,
+[B] M68000UM p. PDF 43 et schéma Mega STE rév. 2 f. 1 et 3.)
 Le réglage diagnostique `NEOST_IACK_VIDEO=0` conserve un bloc nul.
 
 Avant correction : les huit configurations MFP à 16 MHz échouent au contrôle

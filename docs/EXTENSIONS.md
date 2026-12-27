@@ -50,7 +50,7 @@ annulent donc par leur premier octet. Le fil hôte d'une numérotation abandonn�
 l'issue de sa connexion : au-delà de quatre numérotations en vol (2026-12-08), `ATD` répond
 `NO CARRIER` et le journal le dit. **DTR** (PSG port A bit 4, actif bas) est suivi par
 `AT&Dn` sur un **front** active → inactive : `&D0` ignore, `&D1` repasse en mode commande,
-`&D2` (défaut) raccroche, `&D3` réinitialise. Le **reset du ST** remet le port A du PSG au
+`&D2` (défaut) raccroche et rend `OK`, `&D3` réinitialise. Le **reset du ST** remet le port A du PSG au
 repos : DTR retombe et un appel en cours est raccroché sous `&D2`, comme sur le fer — le
 modem lui-même n'a pas de ligne de reset. Un logiciel qui ne touche jamais à DTR garde un
 modem utilisable. **Échappement `+++` avec temps de garde** (2026-11-12) : silence, trois
@@ -69,7 +69,7 @@ la commande d’écho et le traitement du dépassement sont de grade [B].
 [UIT-T V.250 (07/2003), §§ 5.2.1, 5.5 et 6.2.4](https://www.itu.int/rec/T-REC-V.250-200307-I/en).
 Les autres comportements Hayes ci-dessus sont de grade [B] : Hayes, *Technical Reference for
 Hayes Modem Users*, réf. 44-012 (1993), p. 1-18 (`&D`), 1-34 (`S0`), 1-53 (`+++`), D-13
-(abandon) ; c'est la référence d'une famille, pas d'un modèle. Le défaut `&D2` reste [F]. Contrôle local : `tests/hayes_modem_logic.cpp`
+(abandon) ; c'est la référence d'une famille, pas d'un modèle. Le défaut `&D2` est un choix de NeoST, pour qu'un logiciel qui raccroche par DTR marche sans réglage ; Hayes livre `&D0` (p. 1-26 et B-9), que rend `AT&D0`. Contrôle local : `tests/hayes_modem_logic.cpp`
 (cible `neost-modem-test`, palier `fast`, écouteur TCP sur 127.0.0.1).
 
 **Ports** (2026-12-04, headless) : `--modem-port st` (USART du MFP, défaut), `serial1`

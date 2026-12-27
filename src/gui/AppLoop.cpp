@@ -920,10 +920,12 @@ static void beginDraw(App& A, Frame& F) {
     if (pixels) {
         screen.update(pixels, width, height);
         screen.sx = screen.sy = 1;
+        screen.stretch = 1.f;
     } else if (const uint32_t* painted = paintScreenPreview(A, machine, width, height)) {
         // À l'arrêt, les traits de l'éditeur de dessin sur la dernière trame (gui/PaintEditor).
         screen.update(painted, width, height);
         neost::displayScale(machine.shifter, screen.sx, screen.sy);
+        screen.stretch = neost::lineStretch(machine.shifter, machine.machineType());
     } else {
         // Arrêt du débogueur en milieu de trame (pas à pas, point d'arrêt) : beginFrame a
         // rempli le tampon du fond de bordure, et seules les lignes déjà passées sous le
@@ -954,6 +956,7 @@ static void beginDraw(App& A, Frame& F) {
         if (!keep && !last.empty()) { last.clear(); last.shrink_to_fit(); lastFrames = ~uint64_t(0); }
         screen.update(px, w, h);
         neost::displayScale(machine.shifter, screen.sx, screen.sy);
+        screen.stretch = neost::lineStretch(machine.shifter, machine.machineType());
     }
 
     // Session Workstation : FreeMiNT s'éteint (NF_SHUTDOWN) ; la machine reste là, éteinte,

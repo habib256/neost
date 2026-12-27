@@ -2,11 +2,9 @@
 //  Aspect.hpp — Rapport d'aspect annoncé au frontend (option « Aspect ratio »).
 //
 //  Modes liés au matériel :
-//   · Moniteur (défaut) : celle du bureau (src/gui/StScreenView.cpp). Un pixel de basse
-//     résolution vaut 2 × 2 pixels mono ; zone active basse, moyenne et mono donnent le
-//     même 1,6. [F] Convention : un moniteur SC1224 se règle à la main (amplitudes
-//     horizontale et verticale), il n'a pas d'aspect qui fasse foi. Tranché par : la
-//     mesure d'un SC1224 réglé d'usine (largeur et hauteur de la zone active).
+//   · Moniteur (défaut) : celle du bureau (src/gui/StScreenView.cpp). [B] Zone active à 1,60 sur le SM124
+//     monochrome et à 1,40 sur le SC1224 couleur des ST, STE et Mega (source : kSc1224LineStretch,
+//     core/Framing.hpp). TT et Falcon gardent la règle des 640 × 400 points.
 //   · Téléviseur automatique, PAL ou NTSC : un téléviseur 4:3 a une géométrie fixée par sa norme. Le pixel du ST
 //     y prend la largeur que donne son horloge face à l'horloge « pixels carrés » de la
 //     norme, et chaque ligne du ST (non entrelacée) la hauteur de deux lignes de l'image

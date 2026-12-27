@@ -253,7 +253,7 @@ copy to start afresh from its original.
   or Mega machine whatever the TOS says (after a restart; a state only loads
   under the standard it was made with).
 - **A TV or a monitor.** In **Video → Aspect ratio**, *Monitor* shows the active
-  ST image at 16:10. *Television (automatic)* follows the emulated refresh rate.
+  ST image like Atari's own screens: 1.40 for the color SC1224, 1.60 for the monochrome SM124. *Television (automatic)* follows the emulated refresh rate.
   *PAL television* and *NTSC television* select a display shape independently of
   that rate. **CRT width** fine-tunes the monitor or television modes from
   80% to 120% while playing, including with adaptive framing.

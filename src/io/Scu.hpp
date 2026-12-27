@@ -113,30 +113,28 @@ public:
         return 0;
     }
 
-    // Reset matériel : tous les masques/états remis à 0 — le vrai SCU masque TOUT
-    // jusqu'à reprogrammation par l'OS (cf. Hatari SCU_Reset). GPR1 forcé à 0x01
-    // (contournement « TOS v2/v3 crash »). GPR2 effacé au cold boot, conservé au warm.
-    void reset(bool cold, bool tt = false) {
+    // Remise à zéro : mise sous tension seulement. Le bouton (cold = false) n'atteint pas la puce.
+    // [B] SPEC : XPOR, « Power on reset », est sa seule entrée de remise à zéro et « clears all
+    //     internal registers and interrupt masks ». SCH TT f. 1 et 6, SCH MS f. 2 et 8 : XPOR ne
+    //     vient que de la mise sous tension, le bouton ne tire que XRES.
+    // [B] Atari, « TT Spec », brouillon du 31 mars 1989 (techpubs, PGSTREAM/TEXT/TTSPEC.TXT, sha256
+    //     d22d6c6b…), § 2.5 et 2.5.1 : registres et masques « not affected by the reset button » ;
+    //     § 2.5.2 : les GPR servent justement à passer un reset.
+    // Contre : HRM § II.5 (p. 8 du PDF) étend la remise à zéro au bouton, mais sa table § V (p. 27)
+    //     en exempte les GPR, ce qu'une puce à entrée unique ne permet pas. [D] Hatari
+    //     scu_vme.c:120-142 @ 36a8acf0 efface les masques à tout reset : écart voulu.
+    // Tranché sur le fer par : $FF8E01 relu après le bouton, avant que le TOS ne l'écrive.
+    void reset(bool cold) {
+        if (!cold) return;
         sysIntMask = sysIntState = sysInterrupter = 0;
         vmeIntMask = vmeIntState = vmeInterrupter = 0;
-        // [B] Atari TT030 Hardware Reference Manual § V, table SCU (p. 27 du PDF) :
-        // les deux GPR du TT ne sont remis à zéro qu'à la mise sous tension.
-        // Le même manuel, § II.5 (p. 8 du PDF), dit « All of the SCU registers are reset at
-        // power-on and by the reset pushbutton » : contradiction interne. La table, plus
-        // précise registre par registre, est suivie pour les GPR.
-        // [B] SPEC : la seule remise à zéro de la puce est XPOR, qui « clears all internal
-        // registers and interrupt masks » ; SCH TT f. 1 et 6, SCH MS f. 2 et 8 : XPOR ne vient
-        // que de la mise sous tension, le bouton ne tire que XRES. Les masques devraient donc
-        // survivre au bouton ; ils sont effacés ici, comme le disent HRM § II.5 et Hatari.
-        // Tranché par : les masques relus après le bouton, avant que le TOS ne les écrive.
-        // [D] Hatari scu_vme.c:120–142 @ 36a8acf0 : valeur initiale de
-        // GPR1 conservée pour le démarrage de TOS. SPEC la voudrait nulle à la mise sous
-        // tension. [F] Valeur brute à mesurer.
-        if (cold || !tt) gpr1 = 0x01;
-        if (cold) gpr2 = 0;
+        // [D] Hatari scu_vme.c:136 @ 36a8acf0 : GPR1 = $01 au départ, sans quoi « TOS v2/v3 crash ».
+        // SPEC le voudrait nul. [F] Valeur brute à mesurer.
+        gpr1 = 0x01;
+        gpr2 = 0;
     }
 
-    // Registres exposés (débogueur). GPR1 = 0x01 au reset : contournement Hatari
+    // Registres exposés (débogueur). GPR1 = 0x01 à froid : contournement Hatari
     // (« TOS v2/v3 crash sinon » sur MegaSTE/TT).
     uint8_t sysIntMask = 0, sysIntState = 0, sysInterrupter = 0;
     uint8_t vmeIntMask = 0, vmeIntState = 0, vmeInterrupter = 0;

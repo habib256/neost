@@ -24,6 +24,7 @@
 #include "core/NatFeats.hpp"
 #include "core/StateArchive.hpp"
 #include "core/Tracer.hpp"
+#include "io/FpuTiming.hpp"
 #include "io/Mfp.hpp"
 #include "io/GemdosHd.hpp"
 #include "io/Scc.hpp"
@@ -180,6 +181,11 @@ struct CpuState {
     moira::i64  b030Stamp    = -1;        // horloge du cœur à la fin du dernier cycle
     uint8_t     b030Kind     = 0;         // 1 lecture, 2 écriture, 3 lecture du flux d'instructions
     uint32_t    b030Op       = 0;         // Moira::operandSeq du dernier cycle (même opérande)
+    // TT : mot long que les verrous de 64 bits tiennent encore (cf. bus030Clocks) ; impair : aucun.
+    uint32_t    ttLatched    = 1;
+    // Coprocesseur (src/io/FpuTiming.hpp) : horloge du cœur à laquelle il finit, dernier FPn écrit (8 : aucun).
+    fpu_timing::Timeline fpuTime;
+    uint8_t     fpuLastDst   = 8;
 };
 
 namespace {
@@ -816,7 +822,7 @@ public:
             g_cur->faultValid = true;
             throw moira::DoubleFault();
         }
-        g_cur->bus->megaSteCacheFlushIfEnabled();   // une bus error invalide le cache Mega STE (Hatari)
+        g_cur->bus->megaSteCacheFlushIfEnabled();   // [B] PAL U2 : CTROUT = CTRIN * /CACHE_EN * BERR (RSTBS.DOC, sha256 88e66a59…, cf. Bus.cpp)
         g_cur->inBusError = true;
         // Chien de garde /BERR du GST MCU (netlist 4081P11) : compteur 7 bits à 8 MHz,
         // tenu à zéro tant que /AS est inactif ; /BERR tombe au 64ᵉ front après /AS.
@@ -842,14 +848,35 @@ public:
     // 8 MHz) APRÈS attente du créneau CPU/Shifter (le GSTMCU partage la RAM par
     // créneaux de 4 cycles bus = 8 cycles CPU 16 MHz). D'où : attente d'alignement
     // + 4 cycles additionnels, sauf hit du cache 16 Ko (RAM rapide dédiée, 4 cycles
-    // = rien à ajouter). ROM/cartouche/IO sont « FAST » (aucun wait state, mesuré
-    // sur vrai matériel par Hatari) → plein débit 16 MHz.
+    // = rien à ajouter).
+    // ROM, cartouche et E/S : cycle de bus à 8 MHz aussi, soit huit cycles CPU, sans le créneau de la RAM.
+    // [A] rapporté : exxos, GEMBench 6, jeux MSTEB16 et MSTEB16C (tools/run_gembench.py). La lecture de la ROM prend 74,58 s
+    //     à 16 MHz sans cache et 74,59 s à 8 MHz ; les 26 temps des deux jeux tombent à 1,1 % près, dont 22 à 0,5 %, contre
+    //     41 % d'écart au pire avec la ROM et les E/S à plein débit. Avec la ROM seule ralentie, les essais du VDI restent 1 à 2 %
+    //     trop rapides.
+    // [B] Équations d'Atari : aucune PAL n'écourte ces cycles. U12 (CCTL.DOC) ne sert que le cache ; XDTACK vient du
+    //     système à 8 MHz, ou de U407 (CLKCTL16.DOC) et UA03 (SCCCTL.DOC) pour leurs registres.
+    // [D] Hatari @ f0736b24, m68000.c:1470, les compte à quatre cycles : écart voulu, docs/HATARI_DIVERGENCES.md.
     // [B] Schéma Mega STE rév. 2 (sha256 db281030…) f. 1 : données U004/U005 (deux 8 K × 8,
     //     adressées par A1-A13), étiquettes U008/U009 (A14-A23) : 8192 lignes d'un mot, à
     //     correspondance directe. Atari MegaSTe Service Manual § 2.2.5 (techpubs,
     //     PGSTREAM/MEGASTE/MEGASERV.TXT, sha256 255b1a59…) : un hit se fait « at zero wait
     //     states and without taking a cycle on the system bus » à 16 MHz.
     bool superNow() const { return (getSR() & 0x2000) != 0; }
+
+    // Remplissage du cache par une lecture, RAM ou ROM. Le bus porte le MOT entier : la ligne reçoit le mot pair complet.
+    // [B] Équations d'Atari de la PAL U12 (C301905-001, CCTL.DOC, archive.org atari-hq-archive-1, sha256 be03e46e…) : toute
+    //     lecture, octet compris, écrit les deux octets et l'étiquette ; une écriture d'octet ne touche que le sien, et
+    //     seulement sur MATCH. Hatari @ f0736b24 ne remplit pas sur un octet lu en ROM : écart voulu.
+    void megaSteFill(moira::u32 a, int size, uint16_t v) const {
+        const bool super = superNow();
+        if (size == 2) { g_cur->bus->megaSteCacheUpdate(a, 2, v, false, super); return; }
+        if (!g_cur->bus->megaSteCacheable(a & ~1u, 2, false, super)) return;
+        // Relecture interne du mot, pas un second cycle bus : la carte de chaleur ne la compte pas.
+        uint16_t line;
+        { Bus::HeatPause pause(*g_cur->bus); line = g_cur->bus->read16(a & ~1u); }
+        g_cur->bus->megaSteCacheUpdate(a & ~1u, 2, line, false, super);
+    }
 
     moira::u16 readMste16Mhz(moira::u32 a, int size) const {
         a &= 0x00FFFFFF;
@@ -861,26 +888,14 @@ public:
             if (g_cur->bus->heatSink()) g_cur->bus->heatNoteAccess(a, unsigned(size), false, true);
             return g_cur->megaSteAccessValue;
         }
-        if (a >= 0x400000) {                 // ROM/cartouche/IO : « FAST », plein 16 MHz
+        if (a >= 0x400000) {                 // ROM, cartouche, E/S : bus à 8 MHz, sans créneau
             v = size == 2 ? g_cur->bus->read16(a) : g_cur->bus->read8(a);
-            if (g_cur->bus->megaSteCacheEnabled())
-                g_cur->bus->megaSteCacheUpdate(a, size, v, false, superNow());
+            if (g_cur->bus->megaSteCacheEnabled()) megaSteFill(a, size, v);
+            const_cast<NeostMoira*>(this)->sync(4);
             return v;
         }
-        const bool super = superNow();       // RAM ST, partagée avec le Shifter
-        v = size == 2 ? g_cur->bus->read16(a) : g_cur->bus->read8(a);
-        if (g_cur->bus->megaSteCacheEnabled()) {
-            if (size == 2) g_cur->bus->megaSteCacheUpdate(a, 2, v, false, super);
-            // Lecture octet : le bus porte le MOT entier à cette adresse → la ligne
-            // est remplie avec le mot pair complet (si cachable sans bus error).
-            else if (g_cur->bus->megaSteCacheable(a & ~1u, 2, false, super)) {
-                // Relecture interne du mot, pas un second cycle bus : la carte de
-                // chaleur ne la compte pas (l'octet lu l'a déjà été).
-                uint16_t line;
-                { Bus::HeatPause pause(*g_cur->bus); line = g_cur->bus->read16(a & ~1u); }
-                g_cur->bus->megaSteCacheUpdate(a & ~1u, 2, line, false, super);
-            }
-        }
+        v = size == 2 ? g_cur->bus->read16(a) : g_cur->bus->read8(a);   // RAM ST, partagée avec le Shifter
+        if (g_cur->bus->megaSteCacheEnabled()) megaSteFill(a, size, v);
         // Le cycle RAM dure huit cycles CPU, contre quatre pour un hit/FAST.
         // Le préalignement a déjà eu lieu avant SYNC(2) ; ces quatre cycles
         // supplémentaires passent par sync pour servir PRE_START à l'heure.
@@ -894,7 +909,7 @@ public:
         if (size == 2) g_cur->bus->write16(a, v); else g_cur->bus->write8(a, moira::u8(v));
         if (g_cur->bus->megaSteCacheEnabled())    // write-through : maj du mot déjà caché
             g_cur->bus->megaSteCacheUpdate(a, size, v, true, superNow());
-        if (a < 0x400000) const_cast<NeostMoira*>(this)->sync(4);
+        const_cast<NeostMoira*>(this)->sync(4);
     }
 
     // Chaque accès CPU abouti latche le « dernier mot du bus de données » dans
@@ -1113,19 +1128,20 @@ public:
     //   [B] Falcon030 Service Guide C303062-001 (1ᵉʳ oct. 1992, sha256 05c2d222) § 2.1.5.4 :
     //   le COMBO tire du 32 MHz les horloges de 16, 8, 4 MHz et 500 kHz ; § 2.1.8.2 : la PAL
     //   U63 produit le DTACK vers le système et DSACK1 (pas d'équations dans le guide).
-    //   [D] Listings des GAL du Falcon reconstruits par R. Czuba (1997), U63.GAL/U68.GAL/U62.GAL
-    //   (F030_GALs_Czuba.zip, SHA-256 bead7487 ; leurs .JED en sont assemblés, pas relevés) : U68 DLYAS = AS retardé de deux fronts d'horloge ; U63 DSACK1 = DTACK du
+    //   [C] GAL du Falcon lues dans les puces par L. Amsdon (F030_GALs_Amsdon.zip, SHA-256 45f563b9), qui
+    //   confirment les listings de R. Czuba (1997, F030_GALs_Czuba.zip, bead7487) : U68 DLYAS = AS retardé
+    //   de deux fronts d'horloge (réserve : ce relevé-là est peut-être une copie) ; U63 DSACK1 = DTACK du
     //   COMBEL ou du MFP (EDTACK) · DLYAS, COMBINATOIRE ; U62 LDS/UDS combinatoires. D'où un
     //   cycle d'E/S de 4 horloges au moins ([B] MC68030 UM § 7.3, DSACK échantillonné aux
     //   fronts descendants), et pour le MFP max(4 horloges, DTACK) : l'attente ne S'AJOUTE
     //   PAS sur le Falcon, contrairement au modèle ci-dessous (4 horloges + 500 ns = 12
     //   horloges). Chiffré le 2026-12-05 (notes r7) : lecture ~5 à 11 horloges, écriture ~6 à
     //   12 (DS en S3), selon la phase de CLK4 et le délai DTACK réel (max 220 ns, typique
-    //   inconnu). Non appliqué : la durée d'accès change le minutage de tout le Falcon ; à
-    //   trancher avec la grille CLK4 (phase [F]) et le banc bus030.
+    //   inconnu). La fiche SGS-Thomson du MK68901 (p. 21, fig. 21-22) compte le DTACK depuis le
+    //   front SUIVANT, soit 4 horloges de plus : les deux lectures encadrent les 12 gardées.
     //   [F] La valeur pour TT et Falcon (500 ns fixes au lieu de la phase de l'horloge du
-    //   MFP), celle du PSG (décodé par le COMBO ou le MCU, équations absentes) et la
-    //   synchronisation de l'ACIA sur l'horloge E (VMA du Falcon : structure [B], phase [F]).
+    //   MFP) et celle du PSG (décodé par le COMBO ou le MCU, équations absentes). L'ACIA a son
+    //   modèle depuis le 2026-12-27 (addAciaWaitCycles).
     //   Tranché par : les équations du MCU du TT, la phase de CLK4 du Falcon, ou une boucle
     //   `move.b $fffffa01.w,d0` chronométrée sur un vrai TT ou Falcon.
     enum class Bus030Region : uint8_t { StRam, TtRam, Rom, Io };
@@ -1138,7 +1154,7 @@ public:
         return Bus030Region::Io;
     }
     // Durée en horloges du 68030 d'un cycle physique, attente du créneau comprise.
-    int bus030Clocks(Bus030Region r, bool burstBeat, bool write) const {
+    int bus030Clocks(moira::u32 a, Bus030Region r, bool burstBeat, bool next, bool write) const {
         if (g_cur->bus->machine == MachineType::Falcon) {
             // [B] Atari Falcon030 Service Guide C303062-001 (oct. 1992), § 2.1.4 : « On-board
             //   accesses to RAM are usually four clock cycles long » ; § 2.1.9 : l'interrupteur
@@ -1146,16 +1162,20 @@ public:
             //   de trois horloges ([B] MC68030 UM § 7.2.8) et une attente. Schéma rév. A
             //   feuille 11 et rév. L f. 12 (p. PDF 166) : STERM tirée au +5 V par R199,
             //   aucun cycle synchrone.
-            // [F] ROM : 4. [B] Service Guide § 2.1.3 : ROM de 125 ns sur 16 bits ; § 2.1.9 :
-            //   U56-3/4 choisissent 0, 1 ou 2 attentes, position d'usine non dite. [B] MC68030
-            //   Data Sheet (1991), spécifications 6 et 27 à 20 MHz (25 ns et 4 ns) et UM
-            //   § 7.3.1 (donnée prise à la fin de S4, 2,5 horloges après S0) : sans attente, à
-            //   16 MHz, 156 − 25 − 4 = 127 ns, moins le décodage et les tampons, ne suffisent
-            //   pas à une ROM de 125 ns ; une attente au moins. Tranché par : la position de
-            //   U56-3/4 sur une carte, ou une boucle de lectures en ROM chronométrée.
-            // [F] E/S (COMBEL, VIDEL, MFP, PSG, IDE, cartouche) : 4, comme la DRAM. Aucun
-            //   document ne donne le délai de DSACK des puces décodées par U44/U63. Tranché
-            //   par : les équations des GAL U44/U63 ou une boucle d'accès chronométrée.
+            // ROM : 5 horloges, base de 4 et l'attente d'origine ; un mot long de données en prend 11. [B] Service Guide
+            //   § 2.1.3 et 2.1.9 : ROM de 125 ns sur 16 bits, U56-3/4 choisissent 0, 1 ou 2 attentes. [A] rapporté : exxos,
+            //   Falcon de série sous TOS 4.04. GEMBench 5 (2018, cf. Bus::rdFalconCfg), 8,235 s avec cette attente et
+            //   6,935 s sans : elle vaut une horloge par mot. GEMBench 6, jeu FALCON30 (tools/run_gembench.py) :
+            //   47,88 s pour 61 millions de mots longs lus par MOVEM.
+            // [F] Lecture d'instructions : 4. La prélecture du 68030 travaille pendant l'exécution, que NeoST ne
+            //   recouvre pas ; à 5, les essais de texte sortent 10 % trop lents, à 4 ils tombent à ±2 %. Tranché par :
+            //   une suite de NOP en ROM, cache coupé, chronométrée sur un Falcon.
+            // E/S (COMBEL, VIDEL, MFP, PSG, IDE, cartouche) : 4, comme la DRAM. [B] Toolkit Falcon030 v1.1
+            //   (2/1/93), Hardware.10 : le cycle du bus dure 4 CPUCLK, DTACK venant avant S5 ; qui en demande
+            //   plus doit tirer EXPAND avant la fin de S3. [C] U63, lue dans la puce
+            //   (F030_GALs_Amsdon.zip), ne rend DSACK1 qu'après DLYAS, soit deux fronts après AS : 4 est
+            //   le minimum. [F] Le DTACK du COMBEL peut l'allonger, puce par puce. Tranché par : sa
+            //   netlist (puce tracée, non publiée au 2026-12-27) ou une boucle d'accès chronométrée.
             // [F] Processeur à 8 MHz ($FF8007 bit 0 à 0) : 3 horloges, le minimum du cycle
             //   asynchrone ; les 250 ns de la DRAM y tiennent en deux horloges.
             if (g_cur->bus->falconDfb1()) {
@@ -1164,7 +1184,9 @@ public:
                 if (r == Bus030Region::TtRam) return (write || burstBeat) ? 4 : 5;
                 return (g_cur->bus->falconBusControl() & 1) ? 4 : 3; // unités XCPUCLK
             }
-            return g_cur->cpuMul == 1 ? 3 : 4;
+            if (g_cur->cpuMul == 1) return 3;
+            if (r == Bus030Region::Rom && !instrStreamRead()) return next ? 5 : 6;
+            return 4;
         }
         // TT030, processeur à 32 MHz : une horloge = 31,25 ns.
         switch (r) {
@@ -1173,21 +1195,24 @@ public:
             //   Manual (juin 1990), § II.4 : la ST-RAM est partagée entre le processeur et la
             //   vidéo par tranches de 250 ns ; pendant l'affichage le processeur attend la
             //   tranche suivante. 250 ns = 8 horloges.
-            // [F] Tranches alternées en permanence (comme le MMU du ST), créneau du processeur
-            //   sur la première moitié de chaque période de 500 ns de l'horloge de bus : le
-            //   cycle attend le début de son créneau et dure la tranche entière. Hors
-            //   affichage, le texte laisse entendre que le processeur peut prendre deux
-            //   tranches de suite ; non modélisé. Les transferts antérieurs de la même instruction
-            //   incluent leur part de table, que Moira ne facture qu’en fin d’instruction. Tranché
-            //   par : le chronogramme du MCU, ou
-            //   une boucle de lectures en ST-RAM chronométrée bordure contre affichage.
-            const int phase = int((getClock() + g_cur->cpuBias + g_cur->ttDeferredClocks) & 15);
-            return ((16 - phase) & 15) + 8;
+            // [A] rapporté : lectures et écritures en suite coûtent 500 ns chacune (NemBench, 7,867 des deux côtés,
+            //   tools/run_nembench.py ; GEMBench 6, jeux TT16MED et TTNOCACH d'exxos, tools/run_gembench.py). Un cycle
+            //   déborde donc sa tranche et manque la suivante. [F] 10 horloges ; tout entre 9 et 14 donne ces débits.
+            // [B] Atari, « TT MCU » (techpubs, PGSTREAM/TEXT/MCU.TXT et 4133.TXT) : la mémoire rend 64 bits, et une seconde
+            //   lecture à l'adresse suivante sort des verrous. [A] Mêmes relevés : l'effet se voit caches coupés
+            //   (14,73 s contre 17 sans verrous), pas cache actif. [F] La demande de rafale du cache en
+            //   serait la cause ; 4 horloges depuis les verrous. Les transferts antérieurs de l'instruction incluent leur
+            //   part de table, que Moira ne facture qu'en fin d'instruction. Tranché par : le chronogramme du MCU.
+            const bool cached = getCACR() & (instrStreamRead() ? 0x001 : 0x100);
+            if (!write && !cached && (a ^ 4) == g_cur->ttLatched) { g_cur->ttLatched = 1; return 4; }
+            g_cur->ttLatched = write ? 1 : a & ~3u;
+            const int phase = int((getClock() + g_cur->cpuBias + g_cur->ttDeferredClocks) & 7);
+            return ((8 - phase) & 7) + 10;
         }
         case Bus030Region::TtRam:
             // [B] Manuel TT § II.4 : DRAM de 100 ns en mode quartet, pour les rafales ; confirmé
             //   par la spécification du « TT Fast MCU » (techpubs, PGSTREAM/TEXT/FMCU.TXT, sha256 555ae6f1…).
-            // [F] 4 horloges le premier mot long, 2 par battement de rafale : un cycle
+            // [F] 2 horloges par battement de rafale. Mot long isolé : un cycle
             //   synchrone de 2 horloges ([B] UM § 7.3.4) ne laisse que 47 ns entre l'adresse
             //   et la prise de la donnée ; il faut des attentes devant une DRAM de 100 ns,
             //   qui ne figurent nulle part (XSTERM passe par les PAL U111/U112, feuille 1 du
@@ -1195,15 +1220,22 @@ public:
             //   [B] Même schéma, f. 11 : la carte TT-RAM reçoit CLK16G (16,1 MHz), pas CLK32 ;
             //   f. 1 : son STERM est rééchantillonné par U111-U116 sur CLK32 tamponné. Déduction :
             //   une rafale ne bat pas plus vite qu'un mot long toutes les 2 horloges du 68030.
-            //   Tranché par : ces équations, ou une boucle chronométrée en TT-RAM.
-            return burstBeat ? 2 : 4;
+            //   Le FMCU compte à 16 MHz ([B] FMCU.TXT, « Refresh time constant »). Mot long isolé : 8 horloges, calées
+            //   sur les siennes, [F] ajusté sur [A] rapporté, GEMBench 6 « ALT RAM », jeu TT16MED : 18,7 s, 16,1 ici, 11,4
+            //   avec les 4 horloges d'avant. Tranché par : ces équations, ou une boucle chronométrée en TT-RAM.
+            if (burstBeat) return 2;
+            return 8 + int((getClock() + g_cur->cpuBias + g_cur->ttDeferredClocks) & 1);
         case Bus030Region::Rom:
             // [B] Field Service Manual § 3 (test des ROM) : le MCU met une attente sur les
             //   lectures de ROM, qu'un bit peut ôter. Atari, « Design Specification for TT MCU »
             //   (techpubs, PGSTREAM/TEXT/MCU.TXT, sha256 40d321e2…) : ROM système sur 32 bits, de 200 ns ou mieux.
-            //   200 ns dépassent les 4 horloges (125 ns) comptées ici. [F] Base de 3 horloges (cycle
-            //   asynchrone) : 4. Tranché par : le registre du MCU et sa valeur sous TOS.
-            return 4;
+            //   [B] « TT MCU (rev B) Functional Description » (techpubs, CHIPDOCS/4133.DOC, sha256 6b9dce37…) : le bit 7 de
+            //   $FF8001 raccourcit XROM1 et XROM2 ; [C] TOS 3.06 UK $E00114, « move.b #$A,$FFFF8001.w », le laisse à 0.
+            //   MCU.TXT : ces cycles suivent « the ST timing », soit 500 ns par accès.
+            // [F] 14 horloges, calées sur les 16 MHz du MCU : ajusté sur [A] rapporté, GEMBench 6 d'exxos, essai ROM (32,73 s
+            //   caches actifs, 31,13 s coupés). Les treize autres essais, non ajustés, passent de -22…-39 % à ±5 % pour la
+            //   plupart. Tranché par : une boucle de lectures en ROM chronométrée sur un TT, bit 7 à 0 puis à 1.
+            return 14 + int((getClock() + g_cur->cpuBias + g_cur->ttDeferredClocks) & 1);
         case Bus030Region::Io:
         default:
             // [F] E/S ST et TT, sur le bus de 16 bits à 16 MHz (CLK16E) : un cycle de
@@ -1241,8 +1273,9 @@ public:
     //   deux modèles, le premier accès au bus du CPU suit la fin du blit, ce qui suffit à
     //   Beams ; seule la part recouverte diffère, et elle reste [F].
     // [F] Le partage non-hog compte ces cycles comme ceux du 68000 (64 accès du CPU par
-    //   tranche, noteCpuBusAccess) : le blitter du COMBEL n'a pas de document propre ;
-    //   avant, aucun cycle du 68030 n'était compté et une tranche non-hog ne reprenait
+    //   tranche, noteCpuBusAccess) : [B] Atari, COMBEL SPEC REV A07 (19 déc. 1991,
+    //   techpubs, PGSTREAM/TEXT/COMBO.A07, sha256 14fe4377…), § 2.1.1 et 2.2 : blitter « identical to the one in the STe
+    //   COMBO », arbitrage compris (préliminaire) ; un cycle du 68030 y compte-t-il pour un ? Non dit. Avant, aucun cycle du 68030 n'était compté et une tranche non-hog ne reprenait
     //   qu'à une réécriture de BUSY. [D] Hatari blitter.c:1013 @ 36a8acf0, hors 68000 CE :
     //   reprise après 64 × 4 cycles. Tranché par : un blit non-hog chronométré sur un Falcon.
     void bus030Cycle(moira::u32 a, int bytes, bool write) const {
@@ -1258,6 +1291,98 @@ public:
         bus030Wait(a, bytes, write, r);
         self->blitterAccessEnd();
     }
+    // Durée des instructions du MC68881/68882 (TT, Falcon). Moira ne compte que leurs cycles de bus. Lecture de
+    // l'instruction avant execute(), durée appliquée après : ses opérandes décident de la ligne des tables.
+    struct FpuStep {
+        bool valid = false, conflict = false, extended = true, null = false;
+        fpu_timing::Kind src = fpu_timing::Kind::Normal, dst = fpu_timing::Kind::Normal;
+        uint16_t op = 0, ext = 0;
+        int registers = 1;
+        moira::u32 pc = 0, sp = 0;
+    };
+    FpuStep fpuBefore() const {
+        FpuStep f;
+        f.op = getIRD();
+        if ((f.op & 0xFE00) != 0xF200) return f;
+        const auto model = getCPModel();
+        if (model != moira::CPModel::M68881 && model != moira::CPModel::M68882) return f;
+        f.valid = true;
+        f.ext = getIRC();
+        f.pc = getPC();
+        f.sp = getSP();
+        f.null = fpu.resetState;
+        f.extended = fpu.env.precision() == moira::Precision::EXTENDED;
+        const auto kind = [this](int n) { return fpu_timing::kindOf(fpu.fpr[n].signExp(), fpu.fpr[n].mantissa()); };
+        const int from = (f.ext >> 10) & 7, to = (f.ext >> 7) & 7;
+        const int cls = f.ext >> 13;
+        if (f.op & 0x01C0) return f;
+        if (cls >= 6) {
+            const unsigned list = f.ext & 0x0800 ? getD((f.ext >> 4) & 7) & 0xFF : f.ext & 0xFF;
+            f.registers = 0;
+            for (unsigned l = list; l; l &= l - 1) ++f.registers;
+        } else if (cls >= 4) {
+            f.registers = std::max(1, ((f.ext >> 10) & 1) + ((f.ext >> 11) & 1) + ((f.ext >> 12) & 1));
+        } else {
+            f.dst = kind(to);
+            if (cls == 0) f.src = kind(from);
+            f.conflict = g_cur->fpuLastDst == (cls == 0 ? from : to);
+        }
+        return f;
+    }
+    void fpuAfter(const FpuStep& f) {
+        // Hors de cette fenêtre : un FBcc ou un FDBcc pris, ou une exception, qui a empilé sa trame.
+        const moira::u32 advance = getPC() - f.pc;
+        const int type = (f.op >> 6) & 7;
+        const bool straight = advance >= 2 && advance <= 24;
+        if (!straight && (type < 1 || type > 3 || getSP() != f.sp)) return;
+        const bool mc68882 = getCPModel() == moira::CPModel::M68882;
+        const int mode = (f.op >> 3) & 7, reg = f.op & 7;
+        fpu_timing::Cost c;
+        uint8_t written = 8;
+        if (type == 0) {
+            const int cls = f.ext >> 13;
+            if (cls == 0 || cls == 2) {
+                c = fpu_timing::arithmetic(f.ext, mc68882, f.src, f.dst, f.conflict, f.extended);
+                if ((f.ext & 0x7F) != 0x38 && (f.ext & 0x7F) != 0x3A) written = uint8_t((f.ext >> 7) & 7);
+            } else if (cls == 3) {
+                c = fpu_timing::store(f.ext, mc68882, f.conflict);
+            } else if (cls >= 4) {
+                c = fpu_timing::moveMultiple(f.ext, mc68882, f.registers);
+            }
+            if (cls >= 2 && c.total) {
+                const int ea = fpu_timing::effectiveAddress(mode, reg);
+                c.total += ea;
+                if (c.head) c.head += ea;
+            }
+        } else if (type <= 3) {
+            c = fpu_timing::conditional(type != 1 && !(type == 2 && advance == 2) && !(type == 3 && advance == 4));
+        } else {
+            c = fpu_timing::frame(type == 4, mc68882, type == 4 ? f.null : bool(fpu.resetState));
+            c.total += fpu_timing::effectiveAddress(mode, reg);
+        }
+        if (!c.total) return;
+        // [B] UM § 8.5.1 : ces tables supposent un MC68020 ; le MC68030 « always yields better values ». [F] 2 horloges,
+        //   l'écart entre « Cache Case » et « Best Case » de la table 8-9 ; la boucle de GEMBench passe ainsi de 321 à
+        //   305 horloges, la valeur du Falcon. Tranché par : une suite de FADD chronométrée en cache sur un Falcon.
+        c.total -= 2;
+        if (c.head > c.total) c.head = c.total;
+        const moira::i64 now = getClock();
+        const moira::i64 release = g_cur->fpuTime.issue(now, c);
+        g_cur->fpuLastDst = written;
+        if (release > now) sync(int(release - now));
+    }
+
+    // Rafraîchissement de la DRAM du Falcon, en horloges de 16 MHz. [B] Atari, COMBEL SPEC REV A07 (techpubs, COMBO.A07)
+    //   § 2.1 : « refresh will get access to memory by stalling any bus master », le cycle en cours est prolongé par DTACK.
+    // [F] Une demande toutes les 250 horloges (15,6 µs, usage des DRAM) pendant 8 : ajusté sur [A] rapporté, NemBench de
+    //   Xerus en 640 × 400 monochrome, dont NeoST sortait 3 % trop vite en lecture comme en écriture. Tranché par : RAS
+    //   et CAS relevés sur un Falcon écran éteint.
+    static int refreshWait16(int64_t clk) {
+        constexpr int kPeriod = 250, kLength = 8;
+        const int phase = int(clk % kPeriod);
+        if (phase < kLength) return kLength - phase;
+        return kPeriod - phase < Videl::kStallableClocks ? kLength : 0;
+    }
     void bus030Wait(moira::u32 a, int bytes, bool write, Bus030Region r) const {
         CpuState& s = *g_cur;
         const bool fetch = !write && instrStreamRead();
@@ -1272,17 +1397,28 @@ public:
         if (s.bus->machine == MachineType::Tt &&
             (!s.inExecute || s.b030Seq != s.instrSeq || getClock() != s.b030Stamp))
             s.ttDeferredClocks = 0;
-        int clocks = bus030Clocks(r, beat, write);
+        int clocks = bus030Clocks(a, r, beat, next, write);
         if (r == Bus030Region::StRam && s.bus->machine == MachineType::Falcon) {
             const int half = s.cpuMul == kDfbClock ? int(((getClock() % kDfbHz) * (2 * neost::pacing::cpuHzInt()) / kDfbHz) & 1)
                            : s.cpuMul == 2 ? int((getClock() + s.cpuBias) & 1) : 0;
-            const int wait = s.bus->videl().ramWait16(half);
+            const int64_t clk = getClock() + s.cpuBias;
+            const int wait = s.cpuMul == kDfbClock ? s.bus->videl().ramWait16(half)
+                           : s.bus->videl().ramWait16(half) + refreshWait16(s.cpuMul == 2 ? clk : 2 * clk);
             clocks += s.cpuMul == kDfbClock ? ((s.bus->falconBusControl() & 1) ? wait : (wait + 1) / 2) : (wait * s.cpuMul + 1) / 2;
         }
         int counted;                       // horloges déjà comptées par Moira pour ce cycle
         if (beat) counted = 0;
         else if (fetch) counted = bytes == 4 ? 2 : 3;
         else counted = next ? 0 : 2;
+        // MOVEM, [B] MC68030 UM § 11.6.7, p. 11-39 : 8+4n en lecture, où deux attentes par registre se perdent dans le
+        // calcul interne ; 4+2n plus les attentes en écriture, là où Moira compte 4+4n. Un registre a donc déjà payé 4
+        // horloges. § 11.6.4, p. 11-32 : l'adresse (An)+ en coûte 4 de plus, que Moira ne compte pas.
+        // [F] En écriture, 2 : ces 4 moins les 2 que la formule retire.
+        const auto op = getIRD();
+        if (!fetch && !next && s.inExecute && (op & 0xFB80) == 0x4880 && (op & 0x38) >= 0x10) {
+            counted = 4;
+            if (s.b030Seq != s.instrSeq || s.b030Kind == 3) clocks += write ? 2 : 4;
+        }
         if (trace030Access()) {
             std::fprintf(stderr, "HT030 BUS clk=%lld addr=%08X %c bytes=%d duration=%d tableCredit=%d\n",
                          static_cast<long long>(getClock()), unsigned(a), write ? 'W' : fetch ? 'I' : 'R',
@@ -2020,7 +2156,8 @@ public:
     //     un nombre entier d'horloges. Le motif {0,8,6,4,2} et la phase gardent le grade D donné ci-dessus.
     // ⚠ E suit l'horloge du 68000, pas celle du bus : [B] schéma Mega STE rév. 2 (sha256 db281030…)
     //     f. 1 et 3, la broche E du 68000 attaque les deux 6850, notées « MC68B50 (2MHZ) ». À 16 MHz,
-    //     E vaut donc 1,6 MHz ; NeoST la garde à bus/10 dans cette fonction, iackSync* et l'ACIA.
+    //     E vaut donc 1,6 MHz : iackSync* et l'ACIA y comptent en horloges du processeur (2026-12-27).
+    //     Les deux modèles de diagnostic de cette fonction gardent bus/10.
     void willInterrupt(moira::u8 level) override {
         if (cpu32()) return;
         static const bool blitDiag = neost::env::get("NEOST_BLIT_START_DIAG") != nullptr;
@@ -2062,7 +2199,8 @@ public:
     //     bloc périphérique 10 bus + idle 4 CPU = g_iackVideo (14 à 8 MHz).
     //   MFP (niv 6) : vecteur lu immédiatement (comme MFP_ProcessIACK), puis
     //     bloc périphérique g_iackMfp bus (calibration 16) + idle 4 CPU.
-    //   Autres (dont SCC niv 5) : stock Moira 4/4 (inchangé).
+    //   SCC du Mega STE (niv 5) : stock Moira 4/4, plus l'attente de la PAL UA03 (cf. addSccWaitCycles).
+    //   Autres : stock Moira 4/4 (inchangé).
     // C'est CE placement qui fait émerger le motif mod-20 (E-clock mod-10 × créneau
     // bus mod-4) des positions d'entrée d'IRQ mesuré chez Hatari — l'ancien modèle
     // willInterrupt+lead le détruisait (positions uniformes mod 4). Cf.
@@ -2070,10 +2208,12 @@ public:
     int iackSyncBefore(moira::u8 level) override {
         if (!g_iackOn || !g_iackAt) return 4;                    // stock Moira
         if (level == 2 || level == 4) {                          // E-clock wait au cycle d'IACK
-            const int64_t busClk = busOfClock(static_cast<int64_t>(getClock())) + g_eclockPhase;
-            int wait = 10 - static_cast<int>(((busClk % 10) + 10) % 10);
+            // E = CLK/10 : cycles de bus à 8 MHz, horloges du processeur à 16 MHz (cf. willInterrupt).
+            const int64_t clk = (g_cur->cpuMul == 2 ? getClock() + g_cur->cpuBias
+                                                    : busOfClock(static_cast<int64_t>(getClock()))) + g_eclockPhase;
+            int wait = 10 - static_cast<int>(((clk % 10) + 10) % 10);
             if (wait == 10) wait = 0;
-            return cpuTicks(g_cur->cpuMul, wait);
+            return g_cur->cpuMul == 2 ? wait : cpuTicks(g_cur->cpuMul, wait);
         }
         if (level == 6) return 0;                                // MFP : vecteur immédiat
         return 4;
@@ -2085,10 +2225,12 @@ public:
         // multiplier aussi à 16 MHz ralentissait artificiellement le CPU.
         // g_iackVideo inclut historiquement ces quatre cycles à 8 MHz.
         if (level == 2 || level == 4) {
+            if (g_cur->cpuMul == 2) return g_iackVideo; // cycle VPA : une période de E, dix horloges du processeur
             const int idle = std::min(g_iackVideo, 4); // permet aussi le diagnostic _VIDEO=0
             return cpuTicks(g_cur->cpuMul, g_iackVideo - idle) + idle;
         }
         if (level == 6) return cpuTicks(g_cur->cpuMul, g_iackMfp) + 4;
+        if (level == 5 && g_cur->bus->machine == MachineType::MegaSte) return cpuTicks(g_cur->cpuMul, Cpu68k::kMegaSteSccWait) + 4;
         return 4;
     }
 
@@ -2452,6 +2594,9 @@ void Cpu68k::reset() {
     activate();   // A33 : cf. run()
     state_->moira->selectMachineModel();
     state_->dspStreamWord = 0;
+    state_->ttLatched = 1;
+    state_->fpuTime = {};
+    state_->fpuLastDst = 8;
     state_->faultValid = false;
     state_->grp0Vector = 0;
     state_->inBusError = false;
@@ -2596,7 +2741,9 @@ int Cpu68k::run(int cycles) {
         {
             state_->inExecute = true;
             struct ExecGuard { bool& f; ~ExecGuard() { f = false; } } execGuard{state_->inExecute};
+            const auto fpuStep = state_->bus030 ? state_->moira->fpuBefore() : NeostMoira::FpuStep{};
             state_->moira->execute();                      // instruction, IRQ ou attente STOP
+            if (fpuStep.valid) state_->moira->fpuAfter(fpuStep);
         }
         // Seul le retour de la sous-routine initiale (ou de l'exception, par RTE) dépile
         // au-delà de son A7, sur la pile du départ. Une arrivée à l'adresse de retour lue au
@@ -2732,6 +2879,17 @@ void Cpu68k::addPsgWaitCycles(uint32_t addr) {
     if (movem && psgInstrWords_++ % 4 == 0) addBusWaitCycles(4);
 }
 
+// SCC du Mega STE : trois cycles de 8 MHz d'attente par accès, IACK de niveau 5 compris.
+// [B] Équations d'Atari de la PAL UA03 (C301899-001, SCCCTL.DOC, archive.org atari-hq-archive-1, sha256 ca57650b…) :
+//     un séquenceur de trois bascules sur CLK8 part de la sélection sous /AS et rend /DTACK au 4e front ; XIACK5 suit la
+//     même séquence. Déduit : un cycle sans attente veut /DTACK dès le 1er front, d'où trois de plus.
+// [F] À 16 MHz s'ajoute la phase de CLK8, non comptée. Tranché par une suite de move.b $FF8C81 chronométrée sur Mega STE.
+void Cpu68k::addSccWaitCycles(uint32_t addr) {
+    if (state_->bus->machine != MachineType::MegaSte) return;
+    if (!(addr & 1) && state_->bus->ioAccessWidth() >= 2) return;      // l'octet impair du même cycle compte
+    addBusWaitCycles(kMegaSteSccWait);
+}
+
 // Wait state MFP 68901 (port Hatari mfp.c : M68000_WaitState(4) sur CHAQUE handler de
 // lecture/écriture de registre). 4 cycles à chaque accès, sans dédup par instruction.
 // [B] MK68901 (SGS-Thomson), p. 21 et fig. 21-22 p. 24 : /CS reconnu sur un front descendant de CLK (50 ns avant),
@@ -2752,8 +2910,49 @@ void Cpu68k::addMfpWaitCycles() {
 //     soit bas et finit sur son front descendant. Un accès enchaîné (movep, move.l) retombe donc sur la grille sans
 //     attente, 10 cycles après le précédent : c'est le « plus 6 par octet » relevé. Un accès séparé par un autre
 //     cycle de bus (clr.b, bset : lecture, préchargement, écriture) attend le front suivant.
-// [F] Mega STE à 16 MHz, TT, Falcon : synchro gardée au premier accès de l'instruction (TODO, « Horloge E du Mega STE »).
+// [B] Mega STE à 16 MHz : E suit le 68000 (1,6 MHz, schéma rév. 2 f. 1 et 3, « MC68B50 (2MHZ) »), donc mêmes comptes en
+//     horloges du processeur, à chaque accès. [F] Phase de E après la bascule 8/16 MHz.
+//
+// Falcon : E n'est pas celle du 68000 mais CPUCLKB/8, soit 2 MHz à 16 MHz.
+// [B] Service Guide C303062-001, schéma C303007-001 rév. L, f. 13 (p. PDF 167) : CPUCLKB cadence U62 et U63 et, inversée
+//     par U67, le compteur QA-QC de U67 ; f. 3 (p. 157) : QC devient ECLK (R233), broche E des deux 6850 ; nomenclature :
+//     « 68B50 », la version à 2 MHz.
+// [C] Relevés des puces U62, U63 et U67 (« GAL 16V8, gelesen durch Lyndon Amsdon », gals.zip, hardware.atari.org, sha256
+//     45f563b9…, décodés fusible par fusible) : QA, QB, QC suivent un code de Gray de huit états (E haut dans les quatre
+//     derniers) ; sous /VPA, U62 arme P16 aux états 1 à 3 puis abaisse Z3A à l'état 6 ; U63 en fait aussitôt DSACK1.
+//     Le 68030 l'échantillonne une horloge plus tard et prend la donnée à la suivante ([B] MC68030 UM § 7.3.1), donc sur le
+//     front descendant de E, ce qui recoupe le calcul. Un cycle dure 6 à 13 horloges, chacun resynchronisé.
+// [F] Phase du compteur face à l'horloge émulée et délai de /VPA dans le COMBEL (compté nul). Tranché par : XVPA et ECLK
+//     relevés ensemble sur un Falcon.
+//
+// TT : E est une horloge libre de 1 MHz du MCU, et le cycle s'y synchronise au timing d'un 6800 à 1 MHz.
+// [B] Atari, « TT MCU » (techpubs, PGSTREAM/TEXT/MCU.TXT, sha256 40d321e2…), « 6800 Periferals » et « CLOCKS ».
+// [B] MC6850 (294a8b9f…), p. 4 : adresse établie 160 ns avant E, E haut 450 ns au moins.
+// [F] Déduit : fin du cycle sur le front descendant de E, 22 horloges de 32 MHz (660 ns) au moins après son début ; phase
+//     de E inconnue. Tranché par : une suite de move.b $FFFFFC00 chronométrée au Timer A sur un TT.
 void Cpu68k::addAciaWaitCycles() {
+    const MachineType machine = state_->bus->machine;
+    if (machine == MachineType::Falcon) {
+        const int     mul = state_->cpuMul;
+        const int64_t clk = state_->moira->getClock() + state_->cpuBias;
+        // Horloges CPUCLKB : celles du processeur d'origine, la moitié de celles d'un 68040 à 32 MHz.
+        const int64_t e = mul <= 2 ? clk : mul == 4 ? clk >> 1 : 2 * busClockNow();
+        const int extra = falconAciaClocks(int(e & 7)) - (mul == 1 ? 3 : 4);   // bus030Clocks a payé le reste
+        state_->moira->setClock(state_->moira->getClock() + (mul == 1 ? extra : cpuTicks(mul, extra) / 2));
+        return;
+    }
+    if (machine == MachineType::Tt) {
+        const int64_t clk = state_->moira->getClock() + state_->cpuBias + state_->ttDeferredClocks;
+        const int64_t e = clk * 4 / state_->cpuMul;                           // en horloges de 32 MHz
+        state_->moira->setClock(state_->moira->getClock() + (ttAciaClocks(int(e & 31)) - 4) * state_->cpuMul / 4);
+        return;
+    }
+    if (machine == MachineType::MegaSte && state_->cpuMul == 2) {
+        const int64_t clk = state_->moira->getClock() + state_->cpuBias - 2;   // même retrait qu'à 8 MHz, ci-dessous
+        const int toE = int((10 - ((clk % 10) + 10) % 10) % 10);
+        state_->moira->setClock(state_->moira->getClock() + 6 + toE);
+        return;
+    }
     int cycles = 6;                                       // coût de base par accès
     const bool eachCycle = !machineHas68030(state_->bus->machine) && state_->cpuMul == 1;
     if (eachCycle || instrStartClock_ != aciaPrevInstrClock_) {
@@ -2967,7 +3166,7 @@ bool Cpu68k::watchRangeHit(uint32_t& lo, uint32_t& hi, uint8_t& kind, uint8_t* a
 }
 
 // Save-state : état du cœur Moira + timing du wrapper + vitesse Mega STE (g_cur->cpuMul).
-void Cpu68k::serialize(StateArchive& ar, bool hasDspStreamWord) {
+void Cpu68k::serialize(StateArchive& ar, bool hasDspStreamWord, bool hasV102Cpu) {
     state_->moira->serializeState(ar);
     ar(state_->cpuMul);
     // state_->cpuMul convertit entre les horloges bus et CPU (busOfClock/cpuClockForBus)
@@ -3008,6 +3207,27 @@ void Cpu68k::serialize(StateArchive& ar, bool hasDspStreamWord) {
             state_->dspStreamWord = next;
             state_->dspStreamSeq = state_->instrSeq + 1;
         }
+    }
+    if (state_->bus030) {   // v102 : temps qui reste au coprocesseur et dernier registre FP écrit
+        int64_t left = std::max<int64_t>(0, state_->fpuTime.busyUntil - state_->moira->getClock());
+        uint8_t last = state_->fpuLastDst;
+        if (hasV102Cpu) {
+            ar(left); ar(last);
+            ar.check(left >= 0 && left < 8192 && last <= 8, "FPU time left outside range");
+        } else {
+            left = 0; last = 8;
+        }
+        if (ar.loading()) { state_->fpuTime.busyUntil = state_->moira->getClock() + left; state_->fpuLastDst = last; }
+    }
+    if (tt) {   // v102 : verrous de lecture de la ST-RAM ; un état antérieur repart sans mot tenu.
+        uint32_t latched = state_->ttLatched;
+        if (hasV102Cpu) {
+            ar(latched);
+            ar.check(latched == 1 || !(latched & 3), "unaligned TT read latch");
+        } else {
+            latched = 1;
+        }
+        if (ar.loading()) state_->ttLatched = latched;
     }
     ar(state_->blitterOverlap);
     ar.check(state_->blitterOverlap >= 0 && state_->blitterOverlap <= (1LL << 40),

@@ -195,9 +195,6 @@ private:
     Mfp&    mfp_;
     Scheduler* sched_ = nullptr;
     // Écarts à la fiche non corrigés, code dans MidiAcia.cpp ; le clavier a les mêmes (Ikbd.cpp) :
-    // ⚠ [B] MC6850 § Receiver Overrun p. 8-9 : « The RDRF bit remains set until the Overrun is reset ».
-    //   read8 efface RDRF dès la lecture du caractère valide, comme [D] Hatari acia.c:858 @ f0736b24 ;
-    //   l'IRQ d'overrun retombe avec lui, comme [D] acia.c:721-724,869-873 @ f0736b24 : écart non corrigé.
     // [B] MC6850 § Interrupt Request p. 6 : TDRE inhibé « being maintained in the Reset condition ». write8 pose
     //   tdre_ (état interne), read8 masque TDRE sous CR0-1=11.
     // ⚠ [B] MC6850 § Counter Divide Select Bits p. 8 : le master reset initialise le récepteur.
@@ -214,9 +211,9 @@ private:
     // [F] Hatari lit « dernier bit » comme le stop (acia.c:1071-1075 @ f0736b24) ; NeoST date la fin de
     // trame. Tranché par : un overrun provoqué sur un vrai 6850, IRQ à l'oscilloscope.
     bool rxOverrun_ = false;
-    // [B] MC6850 § Interrupt Request p. 6 : acquitté par SR puis RDR ou master reset. § Receiver Overrun
-    // p. 9 ne cite que la lecture de RDR. [D] Hatari acia.c:861-864 @ f0736b24 exige SR puis RDR.
-    // [F] Tranché par : deux lectures de RDR sans lecture de SR après un overrun sur un vrai 6850.
+    // [B] HD6850 (Hitachi U70, 1985, p. 514) et MC6850 § Receiver Overrun p. 9 : acquitté par la lecture de RDR
+    // ou le master reset. MC6850 p. 6 et [D] Hatari acia.c:861-864 @ f0736b24 demandent SR puis RDR.
+    // [F] Motorola supposé identique à Hitachi. Tranché par : deux lectures de RDR sans lecture de SR après un overrun sur un vrai 6850.
     bool ovrn_ = false;
     bool srRead_ = false;                     // [D] Hatari acia.c:768 @ f0736b24
     uint8_t control_ = 0;                    // [B] MC6850 Table 1 p. 7 : bit7 = RX int enable

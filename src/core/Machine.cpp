@@ -605,10 +605,14 @@ void Machine::wireCrossbar() {
         l = r = 0.0f;
         if (cdRoute_ == CdAudioRoute::Mic) {
             // Sortie ligne des lecteurs de CD à la prise micro (cf. CdAudioRoute::Mic).
-            // [F] Pleine échelle du CD = pleine échelle de l'ADC au gain 0, à travers la
-            // résistance de 200 kΩ du Toolkit ; tranché par : la formule VMAX(RMS) du Toolkit
-            // Hardware.33 (illisible dans la copie OCR) et une mesure.
+            // [B] Toolkit Falcon030 v1.1 (2/1/93, sha256 312d19df…), Hardware.33, p. PDF 63 lue en
+            // image : l'entrée fait 1,77 kΩ et sature à 0,1 V efficace au gain 0 (VMAX = 10^(-0,075 N) / 10) ;
+            // un lecteur de CD sort 1 V efficace, à travers 200 kΩ. Soit 8,8 mV, 21 dB sous la pleine
+            // échelle : le gain 14 du codec la rétablit.
+            constexpr float kMicLine = 1.77f / (200.0f + 1.77f) / 0.1f;
             cdAnalogOut(date, l, r);
+            l *= kMicLine;
+            r *= kMicLine;
         }
         if (micLr_.empty() || micRate_ == 0 || date < 0) return;
         const int64_t ups = neost::pacing::busHzExact();
@@ -670,7 +674,13 @@ void Machine::wireCdRoms() {
         l = r = 0.0f;
         if (cdRoute_ == CdAudioRoute::Line) cdAnalogOut(date, l, r);
     };
-    falconAudio_.lineIn = line;
+    // [B] Toolkit Falcon030 v1.1 : le casque sort 3 V crête à pleine échelle (Hardware.31, VOUT = 3 IN),
+    // un lecteur de CD 1 V efficace (Hardware.33). Même amplificateur : rapport √2 / 3, soit -6,5 dB.
+    falconAudio_.lineIn = [line](int64_t date, float& l, float& r) {
+        line(date, l, r);
+        l *= 0.4714f;
+        r *= 0.4714f;
+    };
     ttAudio_.lineIn = line;
     falconAudio_.audioIn = [this](int64_t date) { return falconAudioIn(date); };
 }
@@ -1577,7 +1587,7 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 101; // v101 : SRAM du DSP coupées après RESET ; v100 : verrous VGA de Nova, v99 : écrans fVDI et Nova
+static constexpr uint16_t kStateVersion = 102; // v102 : délai de CLI du 6301 ; v101 : SRAM du DSP coupées après RESET ; v100 : verrous VGA de Nova, v99 : écrans fVDI et Nova
 // v98 : échéance du front de TAI sur STE et Mega STE
 static bool supportedStateVersion(uint16_t version) {
     return version >= 91 && version <= kStateVersion;
@@ -1865,7 +1875,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     };
     bus.serialize(ar);      mapAt("cpu",     ar.saveSize());
     if (!ar.loading()) cpuSectionBegin_ = ar.saveSize();
-    cpu.serialize(ar, version >= 92); mapAt("sched",   ar.saveSize());
+    cpu.serialize(ar, version >= 92, version >= 102); mapAt("sched",   ar.saveSize());
     if (!ar.loading()) cpuSectionEnd_ = ar.saveSize();
     sched.serialize(ar, machineType_ == MachineType::Falcon ? Scheduler::StateSources::Falcon
                         : machineType_ == MachineType::Tt ? Scheduler::StateSources::Tt
@@ -1914,7 +1924,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     dmasnd.serialize(ar, version >= 98 || machineType_ == MachineType::Tt);
     mapAt("blitter", ar.saveSize());
     blitter.serialize(ar);  mapAt("ikbd",    ar.saveSize());
-    ikbd.serialize(ar, version >= 96); mapAt("midi",    ar.saveSize());
+    ikbd.serialize(ar, version >= 96, version >= 102); mapAt("midi",    ar.saveSize());
     midi.serialize(ar);     mapAt("rtc",     ar.saveSize());
     rtc.serialize(ar);      mapAt("fdc",     ar.saveSize());
     fdc.serialize(ar, machineType_ == MachineType::Tt);

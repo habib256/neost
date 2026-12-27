@@ -102,7 +102,7 @@ vec4 neost_final_viewport()
     if (FinalViewportSize.x >= 1.0 && FinalViewportSize.y >= 1.0)
         return neost_size(FinalViewportSize);
     vec2 o = max(OrigInputSize, vec2(1.0));
-    return neost_size(o * vec2(o.x <= 480.0 ? 2.0 : 1.0, o.y <= 300.0 ? 2.0 : 1.0));
+    return neost_size(o * vec2(o.x <= 480.0 ? 2.0 : 1.0, o.y <= 300.0 ? 2.2857143 : 1.0));
 }
 
 vec4 neost_tex_Source(vec2 uv)

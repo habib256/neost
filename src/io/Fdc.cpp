@@ -202,6 +202,7 @@ static constexpr int     IP_MOTOR_OFF     = 9;             // tours d'inactivit�
 // [B] Type II : 5 tours, 1772-02 p. 1-35 (texte) et 1-36 (organigramme). Type I : 5 tours dans le texte
 // (p. 1-7, 1772-02 p. 1-32), mais « 6 index holes » dans l'organigramme (p. 1-8, 1772-02 p. 1-34).
 // [D] fdc.c:416 @ 36a8acf0 : 5 partout. [F] Verify type I : tranché par la durée d'un verify raté sur un vrai 1772.
+// [B] Seconde source, VLSI VL1772-02 (ASLP Data Book, 1988, p. 109 et 111) : la même contradiction, 5 et 6.
 static constexpr int     IP_ADDRESS_ID    = 5;             // tours max pour trouver un champ ID
 static constexpr int     MAX_TRACK        = 90;            // butée physique de la tête ([D] Hatari fdc.c:449 @ 36a8acf0 ; fiche muette, c'est le lecteur)
 // [B] 1772-02 p. 1-32 : 15 ms pour E=1 et pour le verify type I (« additional 15 msec of head settling
@@ -217,7 +218,8 @@ static constexpr int     PREPARE_TYPE_I   = 90 * 8;        // ≥ 0,09 ms ([A] r
 static constexpr int     PREPARE_TYPE_II  = 1 * 8;         // [D] Hatari fdc.c:430 @ 36a8acf0
 static constexpr int     PREPARE_TYPE_III = 1 * 8;         // [D] Hatari fdc.c:431 @ 36a8acf0
 // [F] Inconnu, Hatari aussi ([D] fdc.c:432 @ f0736b24 : « FIXME [NP] : this was not measured »).
-// Tranché par une mesure de BUSY/INTRQ après $D0 sur un vrai ST.
+// [A] rapporté : N. Pomarède, atari-forum t=27492 (28 janv. 2015), un STF : le STATUT est à jour 100 cycles CPU au
+// plus après $D0, ce que NeoST respecte (immédiat). Fin de commande tranchée par BUSY/INTRQ mesurés après $D0 sur un vrai ST.
 static constexpr int     PREPARE_TYPE_IV  = 100 * 8;
 static constexpr int     CMD_COMPLETE     = 1 * 8;         // [D] Hatari fdc.c:433 @ 36a8acf0
 static constexpr int     CMD_IMMEDIATE    = 0;
@@ -1159,19 +1161,13 @@ void Fdc::reset(bool cold) {
         tr_ = 0;
         dr_ = 0;
         ff8604recent_ = 0;
-        // [F] Densité $FF860E (Mega STE) repart en DD à la mise sous tension : sinon un
-        // mode HD posé par un programme survivait au hard reset et aux changements de
-        // profil. Hatari ne la remet jamais à zéro ([D] fdc.c:1189-1240 @ f0736b24).
-        // [B] Le latch (PAL22V10 U407) reçoit XRESET, que pilotent la mise sous tension
-        // ET le bouton reset (schéma Mega STE Rev 2, 25 avril 1990, f. 2 et 4/11) ; ses
-        // équations ne sont pas publiées, la valeur après XRESET reste [F]. Le registre
-        // étant en écriture seule (cf. read8), le logiciel ne peut pas l'observer, et le
-        // TOS le réécrit avant tout accès disquette ([C] TOS 2.06 floppy.S flopini,
-        // EmuTOS floppy.c set_density). À chaud : gardée. Tranché par : un dump JEDEC de
-        // U407, ou une lecture du FDC sans TOS après le bouton.
-        if (densityMode_ != 0) NEOST_F("fdc.density_cold_reset");
-        densityMode_ = 0;
     }
+    // Densité $FF860E du Mega STE : DD après tout reset, bouton et instruction RESET compris.
+    // [B] Équations d'Atari de la PAL U407 (C301909-001, CLKCTL16.DOC, archive.org atari-hq-archive-1, sha256
+    // 5c387199…) : « GLOBAL.RSTF = /XRESET » remet FDDS et FCCSEL à 0 ; XRESET suit la mise sous tension et le bouton
+    // (schéma Mega STE rév. 2, 25 avril 1990, f. 2 et 4/11). [D] Hatari ne la remet jamais à zéro (fdc.c:1189-1240
+    // @ f0736b24). TT et Falcon, dont le latch est ailleurs : à froid seulement.
+    if (cold || bus_.machine == MachineType::MegaSte) densityMode_ = 0;
     stepDir_ = 1;
     if (cold) ttDiskChanged_ = true;
     updateTtDiskChange();
@@ -1687,7 +1683,8 @@ int Fdc::applyFastFdc(int fdcCycles) const {
 }
 
 // [B] WD177X-00 p. 1-7 : le spin-up et l'arrêt du moteur se comptent en impulsions d'index, donc sans
-// disque aucun décompte n'avance. [D] fdc.c:156-159 @ f0736b24 : attente sans fin, relevé d'un tiers.
+// disque aucun décompte n'avance. [A] rapporté : N. Pomarède, atari-forum t=27492 (29 janv. 2015), STF : READ TRACK sans
+// disque ne finit jamais ; deux autres témoins, STF et STE. Selon le lecteur : un Cumana CSA354 externe en envoie à vide.
 // Attente de la prochaine impulsion d'index (spin-up, arrêt moteur). Si un média est
 // présent, on saute directement à l'impulsion (délai cadencé sur la rotation, NON
 // accéléré par le FDC rapide) ; sinon on sonde périodiquement (l'index n'arrivera que
@@ -1854,6 +1851,11 @@ void Fdc::fifoPush(uint8_t b) {
 // [D] Hatari fdc.c:1421-1426 @ f0736b24 (FDC_DMA_FIFO_Pull) : idem, `< 0`.
 // [D] MiSTery atarist/dma.v:342-387 @ a00deb5b : décrément après 256 accès mot à la RAM dans
 //     les deux sens, soit au 32ᵉ bloc — et une FIFO double (32 o) préchargée en écriture.
+// ⚠ [A] rapporté : C. Zietz, chzsoft.de, « A new Atari STE bad DMA investigation » (28 déc. 2025), analyseur logique
+//     sur STE : 32 octets sont lus d'avance en écriture. J. Cwik (ijor), « ST DMA chip FIFO buffers » (17 févr. 2025),
+//     lecture de microphotographies de la puce : deux FIFO de 16 octets, vidées une fois pleines, remises à zéro au
+//     changement de sens. NeoST n'en a qu'une, chargée au premier DRQ : l'adresse relue pendant une écriture n'y a que
+//     16 octets d'avance. Aucune des deux sources ne date le décompte.
 // [F] Aucune source primaire lue ne date ce décompte : ni HW Spec 1986 (p. PDF 7, 20-22, 30), ni le Guide
 //     ACSI 1991 (p. 11, 14, 17-18), ni SDMA.TXT ; l'archive des ASIC Atari (extern/datasheets/asic,
 //     chzsoft 2016) n'a pas la puce DMA C025913. Gardé. Tranché par $FF8606 bit 1 et le compteur relus
@@ -3265,7 +3267,7 @@ int Fdc::updateStep() {
         updateStr(STR_TR00, 0);
         // Tête déplacée dès qu'un lecteur activé est sélectionné, disque ou
         // pas (Hatari [D] fdc.c:3004-3021 @ f0736b24 — cf. commentaire RESTORE).
-        // [D] fdc.c:3006-3007 : butée de piste max, sans délai (fiche muette, c'est le lecteur).
+        // [D] Hatari fdc.c:3006-3007 @ f0736b24 : butée de piste max, sans délai (fiche muette, c'est le lecteur).
         // [B] WD177X-00 p. 1-7 : tête en piste 0 et sens sortant → 0 → TR, quel que soit u, sans pas ni délai.
         // [D] fdc.c:2998, 3009-3010 @ f0736b24 garde TR, voire le passe à $FF si u=1 : la fiche prime.
         if (driveSel_ >= 0) {
@@ -3732,9 +3734,13 @@ int Fdc::updateWriteTrack() {
         }
         if (dmaBytesToTransfer_-- > 0) {
             const uint8_t b = fifoPull();
+            // Un $F7 qui suit un $F7 interprété est un octet ordinaire (cf. WrittenTrack.cpp) : un sur deux dans une suite.
+            const size_t before = buf_.size();
+            size_t run = 0;
+            while (run < before && buf_[before - 1 - run] == 0xF7) ++run;
             bufferAdd(b);
             fdcCycles = transferDelay(1);
-            if (b == 0xF7 && dmaBytesToTransfer_ > 0) { --dmaBytesToTransfer_; fdcCycles = transferDelay(2); }
+            if (b == 0xF7 && !(run & 1) && dmaBytesToTransfer_ > 0) { --dmaBytesToTransfer_; fdcCycles = transferDelay(2); }
         } else {
             commandState_ = RUN_WT_COMPLETE; fdcCycles = CMD_IMMEDIATE;
         }
@@ -4073,8 +4079,9 @@ uint8_t Fdc::read8(uint32_t addr) {
         //   register: it's WRITE ONLY in Mega STE. It's shadowed anyway in the DSB » ; le
         //   latch est dans la PAL22V10 U407 ([B] schéma Mega STE Rev 2, 25 avril 1990,
         //   f. 4/11). [D] Hatari (ioMemTabMegaSTE @ f0736b24) relit la valeur écrite : grade
-        //   inférieur, non retenu. Ce que rend la lecture n'est pas documenté : [F] $FF,
-        //   comme les octets non pilotés de ce bloc. Tranché par : une lecture sur le fer.
+        //   inférieur, non retenu. [B] contraire : la PAL U407 (CLKCTL16.DOC, sha256 5c387199…) pilote
+        //   D0 et D1 en lecture avec le latch, si X86OE (PAL UA02, équations absentes) est alors actif. [F] $FF gardé, faute
+        //   de départager les deux. Tranché par : une lecture sur le fer.
         // Falcon : registre « mode/control » relisible. [B] SG C303062-001 p. 24 : le SDMA
         // y reçoit DISKCHNG et MDET1/2 (« status inputs for the floppy density select
         // register ») et en sort MODE1/2. [B] Source du TOS d'Atari, bios/sparrow/flop.s
@@ -4939,7 +4946,7 @@ void archOverrides(StateArchive& ar, Overrides& ov) {
             for (const auto& sc : track.secs) {
                 const size_t p = size_t(sc.idPos);
                 ar.check(sc.idPos >= 3 && sc.idPos > previous && p < bytes.size()
-                         && bytes.size() - p >= 7 && bytes[p] == 0xFE
+                         && bytes.size() - p >= 7 && wdtrack::isIdMark(bytes[p])
                          && bytes[p + 1] == sc.tr && bytes[p + 2] == sc.hd
                          && bytes[p + 3] == sc.sr && bytes[p + 4] == sc.sz,
                          "media: written-track ID");

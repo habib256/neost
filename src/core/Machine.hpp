@@ -197,7 +197,7 @@ public:
         // IKBD_Reset (chaud) : SCI + modes aux défauts, $F1 différé ; Mega ST, Mega STE et TT : pas de ligne RESET.
         if (machineHasKeyboardReset(machineType_)) ikbd.resetHw();
         else                                       ikbd.republishAcia();
-        bus.megaSteReset(); cpu.setMegaSteSpeed(false); bus.fpu.reset(); bus.scu.reset(/*cold=*/false, machineType_ == MachineType::Tt);
+        bus.megaSteReset(); cpu.setMegaSteSpeed(false); bus.fpu.reset(); bus.scu.reset(/*cold=*/false);
         // Port A du PSG au repos ($FF) : IOA7 haut, RESET- des unités IDE tenue.
         if (machineType_ == MachineType::Falcon) ide.setResetLine(true);
         gemdos.reset();    // ferme les fichiers HD GEMDOS ouverts (no-op si inactif)
@@ -243,7 +243,7 @@ public:
         fdc.reset(/*cold=*/true);
         blitter.reset(/*cold=*/true); // miroir MMIO brut effacé à la mise sous tension
         ikbd.resetHw(/*cold=*/true);
-        bus.megaSteReset(); cpu.setMegaSteSpeed(false); bus.fpu.reset(); bus.scu.reset(/*cold=*/true, machineType_ == MachineType::Tt);
+        bus.megaSteReset(); cpu.setMegaSteSpeed(false); bus.fpu.reset(); bus.scu.reset(/*cold=*/true);
         ide.powerOn();     // unités IDE : valeurs d'usine, RESET- tenue par le PSG au repos
         bus.ttScsi.powerOnTargets();   // lecteur de CD-ROM SCSI : unit attention de mise sous tension
         gemdos.reset();    // ferme les fichiers HD GEMDOS ouverts (no-op si inactif)
@@ -353,8 +353,8 @@ public:
     //     outputs are mixed together and sent to the volume and tone control chip » ; § III.9.2 : « The
     //     DMA sound subsystem is the same as the one in the STE ».
     // [D] Hatari sound.c:1728-1739 @ 36a8acf0 : « If Ste or TT emulation, DmaSnd does mixing and filtering ».
-    // [F] Rapport YM/DMA et filtre du PSG propres au TT : pris du STE. Tranché par : les résistances du
-    //     PSG et du DAC au schéma TT030/32 C301762-001, ou un relevé des deux niveaux aux prises RCA.
+    // [B] Rapport YM/DMA : le schéma TT030/32 C301762-001 f. 8 a les résistances du STE (cf. DmaSound.cpp,
+    //     kDmaGain). [F] Filtre du PSG propre au TT : pris du STE. Tranché par : un relevé aux prises RCA.
     void applyAudioPath() {
         const bool lmc = machineHasDmaSound(machineType_);
         psg.setOutputScale(lmc ? 0.5f : 1.0f);

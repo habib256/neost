@@ -27,6 +27,7 @@
 #include <deque>
 #include <array>
 #include <atomic>
+#include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <sys/stat.h>          // mkdir : le déballage vit dans un sous-dossier
@@ -171,6 +172,8 @@ void displaySize(int w, int h, int& dw, int& dh) {
     else { sx = (w <= 480) ? 2 : 1; sy = (h <= 300) ? 2 : 1; }
     dw = w * sx;
     dh = h * sy;
+    // Le SC1224 étire les lignes de 8/7 (neost::lineStretch) : 1,40 en couleur, 1,60 en mono.
+    if (g_machine) dh = int(std::lround(double(dh) * neost::lineStretch(g_machine->shifter, g_machine->machineType())));
 }
 
 // Dessine l'écran ST CENTRÉ, ratio conservé (letterbox) : un téléphone est bien

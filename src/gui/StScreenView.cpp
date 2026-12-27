@@ -71,8 +71,8 @@ struct ScreenFit {
 // Sur ST, on peut encore montrer les bordures latérales si l'espace le permet.
 ScreenFit fitScreen(const GlScreen& s, neost::ContentRegion r, float areaW, float areaH,
                     bool showSideBorders) {
-    const float scale = std::min(areaW / (r.w * s.sx), areaH / (r.h * s.sy));
-    const float stepX = s.sx * scale, stepY = s.sy * scale;
+    const float scale = std::min(areaW / (r.w * s.sx), areaH / (r.h * s.sy * s.stretch));
+    const float stepX = s.sx * scale, stepY = s.sy * s.stretch * scale;
     float left = float(r.x), width = float(r.w);
     if (showSideBorders) {
         width = std::clamp(areaW / stepX, width, float(s.w));
@@ -104,7 +104,8 @@ void drawStKiosk(App& A, const GlScreen& s, int fbw, int fbh, neost::ContentRegi
 // Placée sous les barres au 1er lancement, puis DÉPLAÇABLE par glissé de sa barre de
 // titre (ImGui mémorise sa position). La taille d'affichage suit la résolution
 // COURANTE du buffer en respectant l'aspect pixel ST : basse rés ×2/×2, moyenne
-// ×1/×2, mono ×1/×1 — l'écran actif occupe donc toujours ~640×400.
+// ×1/×2, mono ×1/×1 — l'écran actif occupe ~640×400 en mono, ~640×457 en couleur, dont
+// les lignes suivent le SC1224 (neost::lineStretch).
 // Le clic sur la molette ou Ctrl+Alt+G accroche/décroche la souris.
 //
 void drawStScreen(App& A, const GlScreen& s, bool captured, float topOffset,
@@ -115,7 +116,7 @@ void drawStScreen(App& A, const GlScreen& s, bool captured, float topOffset,
     static bool s_docked = false;
     const bool native = A.machine->shifter.hasNativeFrame();
     const float nativeW = float((native ? content.w : s.w) * s.sx);
-    const float nativeH = float(content.h * s.sy);
+    const float nativeH = float(content.h * s.sy) * s.stretch;
     const float aspect = nativeW / nativeH;
     static float s_aspect = aspect;   // capté pour le callback (mono/couleur → maj)
     s_aspect = aspect;

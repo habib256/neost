@@ -59,7 +59,9 @@ void CartridgeKey::rom4Listen(uint32_t addr, bool first) {
     // pourtant cadencée par la remontée de /ROM4, qui a lieu ici aussi : on l'applique
     // tout de suite. Avant, elle attendait le /UDS du cycle SUIVANT (un fetch), qui
     // cadençait d'abord les données avec la clé encore désarmée — un cycle de trop.
-    // [E] Équations EP600 (relevé TPH, cf. en-tête) : horloge de FEEDB1 = /ROM4 seul.
+    // [D] notator_dongle.equ @ sha256 409856d5 (UnnamedVillain, TPH ; EP600 relevé sur la puce ouverte), github
+    // robbrownsell/Atari-Notator-Dongle : « FEEDB1 … Clocked by ROM4 on pin01 ».
+    // Listing dérivé du relevé, pas le relevé lui-même. clockN() lui est égal sur les 65 536 cas (2026-12-26).
     if ((addr & 1) && first) { feedb1_ = s; rom4Pending_ = -1; return; }
     rom4Pending_ = s ? 1 : 0;
 }

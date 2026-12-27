@@ -97,6 +97,30 @@ int testHd6301() {
     b.cpu.run(0x80 + 20);
     check(b.cpu.pc() == 0xF800, "output compare wakes WAI through its vector");
 
+    // [B] Handbook p. 241 et fig. 3-12 p. 417 : une interruption en attente ne passe entre CLI (ou TAP) et SEI que si
+    // deux cycles les séparent. OCF est déjà levé ici (OCR = $0010, dépassé pendant les NOP).
+    const auto passes = [&b](std::initializer_list<int> tail) {
+        std::vector<int> p = {0x8E, 0, 0xFF, 0xCC, 0x00, 0x10, 0xDD, 0x0B, 0x86, 0x08, 0x97, 0x08};
+        for (int i = 0; i < 20; ++i) p.push_back(0x01);
+        p.insert(p.end(), tail);
+        for (uint8_t& r : b.rom) r = 0x01;
+        for (uint16_t v = 0xFFEE; v != 0; v = uint16_t(v + 2)) b.vector(v, 0xF800);
+        b.vector(0xFFFE, 0xF000);
+        uint16_t at = 0xF000;
+        for (int v : p) b.rom[at++ & 0xFFF] = uint8_t(v);
+        b.code(at, {0x20, 0xFE});
+        b.code(0xF800, {0x20, 0xFE});
+        b.cpu.setRom(b.rom);
+        b.cpu.powerOn(0);
+        b.cpu.run(200);
+        return b.cpu.pc() >= 0xF800;
+    };
+    check(!passes({0x0E, 0x0F}), "CLI SEI lets no interrupt in");
+    check(!passes({0x0E, 0x01, 0x0F}), "CLI NOP SEI lets no interrupt in");
+    check(passes({0x0E, 0x01, 0x01, 0x0F}), "CLI NOP NOP SEI lets the interrupt in");
+    check(!passes({0x86, 0x00, 0x06, 0x01, 0x0F}), "TAP NOP SEI lets no interrupt in");
+    check(passes({0x86, 0x00, 0x06, 0x01, 0x01, 0x0F}), "TAP NOP NOP SEI lets the interrupt in");
+
     std::printf("[hd6301] %d checks, %d FAIL\n", checks, failures);
     return failures;
 }
