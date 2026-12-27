@@ -215,11 +215,31 @@ ligne ci-dessus renseigne sur VREQ. Le coût CPU de ce mode reste à mesurer.
 compare les cellules d’E/S de deux puces du Falcon. Les originaux de `20-VIDEL/p494420/`
 montrent le polysilicium. Le câblage métallique complet du VIDEL reste à retrouver
 auprès du [projet de décapsulation](https://mikrosk.github.io/decap/).
-[D] [ijor, octobre 2025](https://www.atari-forum.com/viewtopic.php?p=486755#p486755)
-montre une simulation du VIDEL. En [octobre 2026](https://www.atari-forum.com/viewtopic.php?p=502401#p502401),
-il précise que le tracé est au niveau des portes. Son [offre au projet FPGA](https://www.atari-forum.com/viewtopic.php?p=502563#p502563)
-ne fournit aucun fichier. La [netlist SPICE publiée en novembre](https://www.atari-forum.com/viewtopic.php?p=504492#p504492)
-concerne le COMBEL.
+
+[D] [ijor, le 7 octobre 2025](https://www.atari-forum.com/viewtopic.php?p=486755#p486755),
+compare une ligne VGA réelle à la simulation d’une netlist extraite du VIDEL.
+Le [tracé du lendemain](https://www.atari-forum.com/viewtopic.php?p=486812#p486812)
+compte environ 2 300 portes, 20 000 segments et 16 000 vias. Pour les quatre blocs
+de RAM des angles, l’auteur décrit le décodage de l’interface et laisse de côté
+le tracé individuel des cellules répétées. Il indique que le [modèle de simulation](https://www.atari-forum.com/viewtopic.php?p=486814#p486814)
+est presque entièrement synthétisable et comporte de la logique asynchrone.
+Le [7 décembre 2025](https://github.com/mikrosk/mikrosk.github.io/blob/6ae26feedbe7805dc1ae2b20a58953fb14039430/decap/index.md#L257-L259),
+MiKRO signale une vérification encore à faire avant diffusion.
+
+Le [18 octobre 2026](https://www.atari-forum.com/viewtopic.php?p=502401#p502401),
+ijor confirme que le relevé du VIDEL s’arrête aux portes. Son [offre à apolkosnik](https://www.atari-forum.com/viewtopic.php?p=502563#p502563)
+porte sur des netlists du chipset sans désigner les puces. La [réponse du 21 octobre](https://www.atari-forum.com/viewtopic.php?p=502612#p502612)
+ne confirme aucune remise de fichier. La [netlist SPICE publiée le 8 novembre](https://www.atari-forum.com/viewtopic.php?p=504492#p504492)
+concerne le COMBEL. **Aucune netlist complète du VIDEL retrouvée dans les sources
+publiques vérifiées le 27 décembre 2026.**
+
+[D] Deux fichiers à distinguer du tracé d’ijor. Le [VIDEL de Falcon_MiSTer](https://github.com/apolkosnik/Falcon_MiSTer/blob/55f6a48f8c3661bb979ea06d06887c7025a89fc2/rtl/falcon/falcon_videl.sv#L10)
+cite Hatari comme référence comportementale. Celui d’[atarichips](https://github.com/fifteenhex/atarichips/blob/3ded9e33d6e4c91b9c1ad01ad5b1d16f804cfcf5/rtl/videl/videl.sv#L11-L16)
+reprend les interprétations de Hatari et du pilote Linux. Les révisions, empreintes et
+chemins vérifiés figurent dans `extern/datasheets/ct60/controleurs/lectures.tsv`.
+Pour exploiter un futur export, vérifier la présence des modèles de RAM et de la
+bibliothèque des cellules, puis comparer la ligne VGA de `p486755` en tenant compte
+du rôle du COMBEL dans la fin de VREQ.
 
 [B] Atari, *Sparrow Video Chip Specification*, A5, 19 décembre 1991, § 1,
 `20-VIDEL/VIDEL.A05.txt`, SHA-256 `c1d132b6bff271b35d0860e0e7fb71b93c3b7ccdd8eca25319d9cb4ff0851e3a`,

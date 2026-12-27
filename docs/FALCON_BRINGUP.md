@@ -133,7 +133,9 @@ Registres du COMBEL :
   réactivant le blitter avec ce bit à 1. [Signaux à mesurer](ATARI_FORUM_MESURES.md#registre-de-contrôle-et-contention). Pendant un blit, le 68030 continue sur ses caches
   et attend au premier cycle de bus ([B] MC68030 UM § 7.7 ; § 7.5.3 le dit de HALT,
   étendu au bus cédé [F] ; `Cpu68k.cpp`
-  `bus030Cycle`) ; une tranche non-hog rend la main après 64 cycles du 68030 ([F]).
+  `bus030Cycle`). [A] Dans la [copie continue de Cyprian](BUS_FALCON_MESURES.md#blitter-continu-avec-et-sans-cache),
+  BR est généralement redemandé après 64 accès externes. Un AS supplémentaire précède
+  les concessions de 63 accès observées sans cache. La phase de reprise reste à vérifier [F].
 - `$FF8006` porte M1:M0 dans les bits 7-6 : mono, RGB, VGA ou TV ([B] Toolkit v1.1
   Hardware.14-15). Les bits 0-3 sont les ponts U46 du schéma rév. L f. 6, que le § 2.1.9
   appelle DIP « U56 » ([B]). `$x6` : ponts 1 et 4 soudés d'origine, soit une attente ROM ([A] Falcon
@@ -347,9 +349,9 @@ Le port est de 8 bits et chaque octet est un cycle de bus du 68030 (`Cpu68k.cpp`
   feuille 11 tire STERM au +5 V (R199), il n'y a pas de cycle synchrone de deux horloges.
   Les tables du § 11.6, que suit Moira, comptent deux horloges par opérande ; le § 11.5 fait
   ajouter les attentes au temps de l'instruction.
-- Sur Falcon030 à 16 MHz, la lecture utilise trois horloges par octet [F]. DSPBench retrouve le débit brut mesuré sur mots de 16 et 24 bits. La répartition exacte des horloges attend une trace électrique.
+- Sur Falcon030 à 16 MHz, la lecture utilise trois horloges par octet [F]. DSPBench retrouve le débit brut mesuré sur mots de 16 et 24 bits. [A] Les [captures de Badwolf](SILICIUM_MESURES.md#port-hôte-du-falcon) montrent AS, DL1AS, DSPDS et DSPCS ensemble. Il manque R/W, l’adresse et DSACK0 pour attribuer les durées à chaque transfert.
 - À 16 MHz, les écritures MOVE.B/W/L Dn,(An) vers les données du DSP utilisent trois horloges par octet. Pour les MOVE.W indirects vers TXM/TXL, une lecture physique de ST-RAM juste avant l’écriture permet aussi ce coût. Les autres écritures conservent cinq horloges au premier octet puis quatre aux suivants. Cette répartition reste estimée [F]. Dans un flux de MOVE.W (An)+,(Am), la lecture du second mot de la même entrée du cache D peut recouvrir deux horloges de préparation au niveau du 68030 [F]. DSPBench atteint 2,337 Mo/s et le cas 5 restitue les 200 mots dans l’ordre. À 8 MHz et sur la carte 040, le port compte toujours cinq horloges par octet.
-- Le DSP est rattrapé à chaque octet. Les deux horloges déjà comptées dans la table 68030 sont retranchées une fois par opérande. L’emplacement des fronts HEN et DSACK0 reste à mesurer. [Comparaison des débits et des rafales](PERFORMANCE.md#correction-des-écritures-vers-le-dsp-du-falcon-de-série)
+- Le DSP est rattrapé à chaque octet. Les deux horloges déjà comptées dans la table 68030 sont retranchées une fois par opérande. Il reste à situer DSACK0 par rapport à HEN. [Comparaison des débits et des rafales](PERFORMANCE.md#correction-des-écritures-vers-le-dsp-du-falcon-de-série)
 - Relevés historiques avec le modèle précédent à cinq horloges par octet, en Tc du DSP (32 MHz) par mot :
 
   | Rafale | 68030 avant | 68030 après | DSP | Hatari a03cd7c3 |
@@ -389,8 +391,8 @@ pour un port étroit). Le paiement a lieu avant l'accès.
 | ST-RAM | 4 horloges | [B] Service Guide § 2.1.4 « usually four clock cycles », § 2.1.9 (U56-1 : 0 ou 1 attente) |
 | ROM, données | 5 horloges par mot | [A] rapporté : GEMBench 5 d'exxos, 8,235 s avec l'attente d'origine et 6,935 s sans (une horloge par mot) ; GEMBench 6, 47,88 s, NeoST 48,34 s |
 | ROM, instructions | 4 horloges par mot | [F] la prélecture du 68030 recouvre l'exécution, NeoST non ; à 5, les essais de texte de GEMBench sortent 10 % trop lents |
-| Rafraîchissement de la DRAM | 8 horloges toutes les 250 | [B] COMBEL SPEC REV A07 § 2.1 : vidéo et rafraîchissement calent le maître du bus en retenant DTACK, cycle en cours compris ; [F] durée et période, ajustées sur NemBench en monochrome |
-| E/S (COMBEL, VIDEL, MFP, PSG, IDE, cartouche) | 4 horloges, plus les attentes propres au MFP, au PSG et à l'ACIA | [C] GAL U63/U68 lues dans les puces par L. Amsdon (`F030_GALs_Amsdon.zip`, SHA-256 `45f563b9…`), conformes aux listings de R. Czuba (1997) : DSACK1 = DTACK du COMBEL ou du MFP · DLYAS (AS retardé de deux fronts), combinatoire → 4 horloges au moins ([B] MC68030 UM 3e éd. § 7.3.1-7.3.2 : DSACK échantillonné fin S2 puis aux fronts descendants) ; [F] phase de CPUCLKB. Pour le MFP ([B] schéma rév. A f. 2 : U31 sur CLK4 ; MC68901 § 7.7 : DTACK ≤ 220 ns après le front descendant qui reconnaît CS) l'attente ne s'ajoute pas : max(4 horloges, DTACK), ~5 à 12 horloges selon la phase de CLK4, 4 de plus si l'on suit la fiche SGS-Thomson ; les 12 horloges du modèle (4 + 500 ns reprises du ST, [D] Hatari) sont entre les deux (`Cpu68k.cpp`) |
+| Rafraîchissement de la DRAM | 8 horloges toutes les 250 dans NeoST [F] | [B] COMBEL SPEC REV A07 § 2.1, attente par DTACK pendant le cycle en cours. [A] [Mesure sur Falcon](BUS_FALCON_MESURES.md#rafraîchissement-en-st-ram), période moyenne de 192 horloges à 16 MHz et 96 à 8 MHz. Le coût marginal reste à isoler. |
+| E/S (COMBEL, VIDEL, MFP, PSG, IDE, cartouche) | 4 horloges, plus les attentes propres au MFP, au PSG et à l'ACIA | [C] GAL U63/U68 lues dans les puces par L. Amsdon (`F030_GALs_Amsdon.zip`, SHA-256 `45f563b9…`), pour le trajet de DLYAS et DSACK1. [Réserve sur DSPDS](SILICIUM_MESURES.md#deux-chemins-dans-u68). DSACK1 = DTACK du COMBEL ou du MFP · DLYAS (AS retardé de deux fronts), combinatoire → 4 horloges au moins ([B] MC68030 UM 3e éd. § 7.3.1-7.3.2 : DSACK échantillonné fin S2 puis aux fronts descendants) ; [F] phase de CPUCLKB. Pour le MFP ([B] schéma rév. A f. 2 : U31 sur CLK4 ; MC68901 § 7.7 : DTACK ≤ 220 ns après le front descendant qui reconnaît CS) l'attente ne s'ajoute pas : max(4 horloges, DTACK), ~5 à 12 horloges selon la phase de CLK4, 4 de plus si l'on suit la fiche SGS-Thomson ; les 12 horloges du modèle (4 + 500 ns reprises du ST, [D] Hatari) sont entre les deux (`Cpu68k.cpp`) |
 | ACIA clavier et MIDI (6850) | 6 à 13 horloges, fin du cycle sur le front descendant de E | [B] schéma rév. L f. 3 et 13 : E = QC de U67 = CPUCLKB/8, 2 MHz, avec des 68B50 ; [C] U62, U63 et U67 lues dans les puces ; [F] phase de E (`Cpu68k::falconAciaClocks`, 2026-12-27) |
 | Port hôte du DSP | lecture 3, écriture 3 ou 5 puis 4 horloges selon le transfert | [B] minimum 3, répartition [F] ([Port hôte vu du 68030](#port-hôte-vu-du-68030)) |
 | Hors port DSP, processeur à 8 MHz | 3 horloges | [F] minimum du cycle asynchrone |
@@ -399,8 +401,11 @@ pour un port étroit). Le paiement a lieu avant l'accès.
 de Xerus, NemBench mesure en True Color environ 75 % du débit monochrome en lecture,
 écriture et copie (640 × 400 RGB dans les deux modes). NeoST réserve le bus pendant
 les lectures du VIDEL, en fonction de la largeur lue et de la fenêtre horizontale
-de chaque ligne. [E] La longueur et le coût des rafales viennent de Czuba (17 longs,
-3 puis 1 horloge par long). [F] Leur phase est estimée. Le rapport mesuré passe
+de chaque ligne. [B] Le guide § 2.1.4 décrit les rafales de 17 longs. [A] Sur les
+[deux captures VGA](BUS_FALCON_MESURES.md#rafales-vidéo-en-st-ram), un second RAS
+ajoute trois horloges du premier au dernier CAS lors de certaines rafales.
+[F] La phase et le coût complet restent estimés (3 puis 1 horloge par long selon
+Czuba). Le rapport mesuré passe
 de 1,000 à 0,831 en lecture, 0,789 en écriture et 0,799 en copie. Mesures et configurations dans [les sources matérielles](HARDWARE_SOURCES.md#nembench-21-le-plus-riche).
 
 Reste également [F] le recouvrement d'une écriture par l'instruction suivante
@@ -1204,6 +1209,8 @@ Le profil représente la DFB1 révision 5, firmware `5db49bbc`, carte mère stan
 
 Le registre de version se lit par mot à `$00F1DFB0` sur D7..0. La configuration et le port SPI sans périphérique répondent aux décalages 2, 4 et 6. Les sauvegardes identifient la carte et la taille de sa RAM. Dans Hangar, avec DSP et DMA son actifs, le test de reprise retrouve le même écran et le même état sérialisé.
 
+[C] Le [JEDEC U68](SILICIUM_MESURES.md#deux-chemins-dans-u68) sélectionne DL1AS ou DL2AS selon HIGHZ pour produire DSPDS. Le listing texte de 1997 omet le second chemin. [A] La capture DFB1 de Badwolf montre un délai supplémentaire entre DL1AS et DSPDS. Sa révision et son firmware restent à identifier.
+
 **Précision du minutage [F].** NeoST compte les transactions, avec une estimation du front d'acquittement et du crédit de cycles déjà compté par Moira. La phase de rafraîchissement SDRAM, les délais de propagation électriques et l'arbitrage complet des broches du connecteur restent à confronter à une capture sur cette révision. Les options de flashage de la ROM et le branchement d'un périphérique SPI sortent de la configuration décrite ici. [Mesures dans Hangar et sur le port DSP](PERFORMANCE.md#badmood-201-sur-dfb1-à-50-mhz)
 
 ## Falcon à 68040 générique
@@ -1212,7 +1219,8 @@ Le registre de version se lit par mot à `$00F1DFB0` sur D7..0. La configuration
 68040 nu, avec un espace d'adresses de 32 bits et de la RAM rapide en `$01000000`, à la manière
 de `--cpulevel 4` d'Hatari. Ni Afterburner040 (aucun manuel, schéma ni registre publics) ni
 CT60 (68060, hors périmètre) : aucun registre de carte, aucune ROM de carte, aucun minutage
-relevé. Étude préalable : [`archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`](archive/ETUDE_ACCELERATEURS_FALCON_040_060.md).
+relevé. Voir l’[étude préalable](archive/ETUDE_ACCELERATEURS_FALCON_040_060.md) et les
+[sources et chronogrammes propres aux CT60 et CT63](CT60_SOURCES.md).
 
 ```sh
 ./build/neost-headless roms/etos512us.img --machine falcon --falcon-cpu 68040 \

@@ -79,8 +79,10 @@ décrit le STE.
 
 ## Les documents primaires
 
-Rapatriés et vérifiés par empreinte (`tools/setup_silicon_refs.sh`) dans `extern/datasheets`,
-gitignoré car sous copyright.
+Le dossier `extern/datasheets/` reste hors Git. `tools/setup_silicon_refs.sh` récupère
+et vérifie les références épinglées dans le script. Les [cinq catalogues locaux](HARDWARE_SOURCES.md#retrouver-une-preuve)
+ont leurs propres inventaires et empreintes. Le grade indiqué dans chaque ligne
+porte sur la pièce citée.
 
 | Puce | Document | Limite |
 |---|---|---|
@@ -101,17 +103,20 @@ gitignoré car sous copyright.
 | ACIA 6850 | `MC6850.pdf`, `Hitachi_U70_Databook_1985.pdf` (HD6850) | La première est hébergée par un tiers ; la seconde décrit une puce compatible |
 | Horloge RP5C15 | `RP5C15_Ricoh.pdf`, `Ricoh_General_Purpose_IC_Databook_1993.pdf` | Le manuel d'application complète la fiche |
 | SCC 85C30 | `Zilog_SCC_ESCC_UM.pdf`, `Zilog_PS0117.pdf`, `Zilog_Z8530_Technical_Manual_1986-09.pdf`, `AMD_Am85C30_Technical_Manual_07513D_1992.pdf` | Le manuel UM0109 se contredit sur WR14 ; les deux éditions anciennes tranchent. AMD est une seconde source |
-| SCSI 5380 | `Logic_L5380_53C80_LDS5380-I_1997.pdf`, `NCR5380_53C80_Design_Manual_Mar86.pdf` | Atari cite l'édition Logic de sept. 1988, non trouvée ; un schéma du TT dit « NMOS », la Logic est CMOS |
+| SCSI 5380 | `silicium/04-Atari/Logic_L5380_L53C80_rev1_1987.pdf`, `Logic_L5380_53C80_LDS5380-I_1997.pdf`, `NCR5380_53C80_Design_Manual_Mar86.pdf` | [B] [Fin de DMA et dernier octet](SILICIUM_MESURES.md#révisions-à-identifier-sur-la-machine). La Logic est CMOS, un schéma du TT mentionne NMOS. L’édition Logic de septembre 1988 citée par Atari manque encore |
 | PAL du Mega STE | `Atari_MegaSTE_PAL_*.DOC` (U12, U407, UB01, U2, UA03, U11, U904) | Équations de conception avec des coquilles, pas un relevé de puce. UA02, U3, U6 et U903 manquent |
-| GAL du Falcon030 | `F030_GALs_Amsdon.zip`, `F030_GALs_Czuba.zip` | Pas des documents Atari. Les cinq `.JED` d'Amsdon sont lus dans les puces : grade C, comme un dump de ROM, une fois décodés avec la table du GAL16V8 ou 20V8. Réserve sur `U68`, dont la signature porte le nom donné par Czuba : peut-être une copie. Les listings de R. Czuba (1997) sont reconstruits : grade D ; les relevés confirment `U62`, `U63` et `U67`, mais `U44.LCR` omet des négations |
+| GAL du Falcon030 | `F030_GALs_Amsdon.zip`, `F030_GALs_Czuba.zip` | [C] Relevés JEDEC à décoder avec la table du GAL16V8 ou 20V8. Signature U68 commune, copie possible. [D] Listings reconstruits en 1997. `U44.LCR` omet des négations et `U68.GAL` omet le chemin DL2AS. [Comparaison des fusibles et mesures de DSPDS](SILICIUM_MESURES.md#deux-chemins-dans-u68) |
 | Cartes ST, Mega ST, Mega STE | `Atari_520ST_Schematic_1985.pdf` (C070231), `Atari_1040ST_Schematic_RevC_C070787.pdf`, `Atari_Mega_ST_Schematic.pdf`, `Atari_Mega_STE_Schematic_Rev2_1990-04-25.pdf` | Câblage entre puces, pas leur logique ; scans à lire en image |
 | Machine ST | `Atari_ST_Engineering_HW_Spec_1986-01-07.pdf`, et l'édition préliminaire de 1985 | L'intention d'Atari : la netlist et le logiciel réel l'emportent |
 | Blitter | `Atari_BLiTTER_Manual_1987-06-17.pdf`, `Atari_BLiTTER_Manual_1990-01-25.pdf` | |
-| DMA et ACSI | `Atari_ACSI_DMA_Integration_Guide_1991-06-28.pdf` | Côté périphérique ; la fiche du C025913 manque toujours |
+| DMA et ACSI | `Atari_ACSI_DMA_Integration_Guide_1991-06-28.pdf`, `silicium/02-DMA/` | [A] [Accès longs et préchargement sur STE](SILICIUM_MESURES.md#dma-et-acsi), [B] historique du pilote AHDI. La fiche du C025913 manque toujours |
+| Diagnostics Falcon | `silicium/01-Falcon/diagnostic-121/`, `silicium/02-DMA/Atari/CHNLTST/` | [B] [Six couples de tables VIDEL](SILICIUM_MESURES.md#videl-et-diagnostic-de-production) et [accès simultanés sur Sparrow](SILICIUM_MESURES.md#accès-simultanés-sur-sparrow). Sources seules |
 | WD1772-02 | `WD1772-02_Handbook_1986/`, 25 pages, et `VLSI_ASLP_Databook_1988.pdf` (VL1772-02) | Quatre règles gênent de vrais logiciels (cf. plus bas) |
 | Clavier | `HD6301_HD6303_Handbook_1989.pdf`, `Atari_IKBD_Protocol_1985-02-26.pdf` | La ROM l'emporte sur le protocole pour `$09` et `$1B` |
 | Volume STE | `LMC1992_TLH10789_1994-12.pdf` | Avec le schéma f. 5, l'emporte sur l'addendum STE pour le mixage `00` |
 | Codec du Falcon | `Crystal_Audio_Databook_1994.pdf` (CS4216) | |
+| Rafraîchissement et blitter du Falcon | `exxos/mesures/`, acquisitions dans `atari-forum/` | [A] [Comptages reproductibles](BUS_FALCON_MESURES.md) sur le Falcon030 de redpixel. Ne pas généraliser les mesures avec carte fille. |
+| CT60 et CT63 | `ct60/CTHG.pdf`, `ct60/complements/`, `ct60/controleurs/versions.tsv` | [B] [Schémas et registres](CT60_SOURCES.md), [A] chronogrammes de Czuba, [C] routines du micrologiciel. Les [matrices JEDEC](CT60_SOURCES.md#identifier-les-fichiers-de-programmation) identifient les versions compilées. Les équations originales restent à retrouver. |
 | Falcon, puces du TT | `Atari_Techpubs_Sparrow.zip` : VIDEL, COMBEL, SDMA, SCU, MCU, DMAC ; schémas et spécifications Sparrow et Falcon | Préliminaires : ils décrivent une intention, pas la puce livrée |
 | Moniteurs | `Atari_SM124_Service_Manual_MT9.pdf`, `Atari_Monitor_Summary_1986-05-14.pdf` | Le second donne les zones actives à 60 Hz, sans rien dire du 50 Hz |
 | Relevés de tiers | `Atari_Copy_Protection_JLG_r1.4_2015.pdf`, `Cwik_ST_DMA_FIFO_2025.pdf` | Pas des documents Atari : [A] rapporté pour le premier, lecture de microphotographies pour le second |
@@ -213,8 +218,18 @@ Ce qui exige vraiment une machine reste inscrit comme tel au `TODO.md`, statut �
 
 `python3 tools/grade_census.py --json tests/out/grade-census.json` donne les effectifs par
 fichier, par composant (d’après le nom du fichier) et l’écart global au tag de référence.
-`--details` affiche les lignes à relire. Le périmètre couvre les commentaires de
+`--details` signale les citations D et les hypothèses F à relire. Le périmètre couvre les commentaires de
 `src/` et `extern/moira/Moira/` en C++ et Objective-C++. [D-RTL] est compté en D.
+
+Pour retrouver les affirmations sans source dans le code actuel, lancer depuis la racine
+
+```sh
+rg -n '\[E\]' src extern/moira/Moira -g '*.{cpp,h,hpp,mm}'
+```
+
+L’[audit de la 0.7.7](AUDIT_E_078.md) donne les essais proposés à cette date.
+Comparer le commentaire actuel aux [mesures disponibles](HARDWARE_SOURCES.md#retrouver-une-preuve)
+avant de reprendre un essai.
 
 Le contrôle rapide signale toute citation D nouvelle ou modifiée sans révision reconnue
 après le marqueur (par exemple `@ f0736b24`). Il accepte les lacunes historiques identifiées

@@ -1643,8 +1643,9 @@ dans les données remises au VIDEL.
 
 [B] Motorola *DSP56000/DSP56001 User's Manual* (1990), § 10.2.2.4 et
 § 10.2.6.5 p. 10-57 : RXDF annonce la disponibilité des trois octets. La
-GAL ne retient pas le bus en attendant RXDF ([C] `U44.JED`, [D] équations
-`DSPDS` dans `U68.GAL` de l'archive `F030_GALs_Czuba.zip`). La cause est
+GAL ne retient pas le bus en attendant RXDF ([C] `U44.JED` et
+[les deux chemins de DSPDS dans U68.JED](SILICIUM_MESURES.md#deux-chemins-dans-u68)).
+La cause est
 dans la prélecture du vecteur HTDE. Quand le premier saut sur bit
 périphérique consomme les deux mots de prélecture, le DSP reprend au
 vecteur dès la fin du saut ([B] § 8.2.3 et fig. 8-6). NeoST exécutait
