@@ -33,13 +33,17 @@ Sur l'Atari, Linux se pilote de l'intérieur : `run_linux.py ssh 'COMMANDE'` ex�
 commande en root et rend sa sortie, ce qui permet d'écrire des bancs qui sollicitent la MMU
 et les puces depuis Linux.
 
-- **Disque.** NeoST ne branche pas à la fois l'EtherNEC et la cartouche du lecteur GEMDOS :
-  les deux occupent le port cartouche (`Machine::enableEtherNec`). `--net` copie donc
+- **Disque.** Linux ne voit pas le lecteur GEMDOS, et Dropbear ne tient pas dans
+  l'initramfs du Falcon030 (voir SSH). `--net` copie donc
   `linux/hd` sur une image FAT16 temporaire de 32 Mio, montée en IDE sur le Falcon et en
   SCSI (cible 0) sur le TT. EmuTOS 512 Ko monte la partition sans pilote et lance
   `C:\AUTO\ATABOOT.PRG` ; TOS 4.04 et 3.06 n'ont pas ce pilote en ROM.
-- **Réseau.** Le noyau voit la NE2000 de l'EtherNEC (`CONFIG_ATARI_ETHERNEC`, interrogée
-  par le timer). `/init` lui donne l'adresse fixe 10.0.2.15 du NAT de NeoST (passerelle
+- **Réseau.** Le noyau voit l'Ethernet NatFeat (`CONFIG_NFETH`, `--nf-ethernet`), servi par
+  l'interruption 5, port cartouche libre. L'EtherNEC (`CONFIG_ATARI_ETHERNEC`, NE2000
+  interrogée par le timer) reste dans le noyau, pour `--ethernec --nat`. Essai du 2026-12-27
+  sur `falcon040`, 512 Kio par SSH en temps Atari : 7 à 12 s en émission et 8,5 s en
+  réception par NatFeat, 8 s et 8 s par l'EtherNEC ; ping moyen 11 ms contre 17 ms.
+  `/init` donne à `eth0` l'adresse fixe 10.0.2.15 du NAT de NeoST (passerelle
   10.0.2.2) et envoie un ping à la passerelle. Ce ping est nécessaire : le NAT n'accepte
   aucune connexion entrante avant d'avoir vu une trame de l'invité
   (`extern/nat/BuiltinNatBackend.cpp:683`).
@@ -73,7 +77,7 @@ FastRAM : c'est la taille retenue.
 
 | Fichier | Provenance | SHA-256 |
 |---|---|---|
-| `VMLINUX` | Linux 7.3 + 2 correctifs d'Hatari + `src/kernel.config` (EtherNEC compris), compilé par `src/build_kernel.sh` (m68k-elf-gcc 16.2), symboles retirés | `fed30a993241208b92478b070ecf0272c6bfd5fe0d1c606665a20282fdff7b4a` |
+| `VMLINUX` | Linux 7.3 + 2 correctifs d'Hatari + `src/kernel.config` (Ethernet NatFeat et EtherNEC compris), compilé par `src/build_kernel.sh` (m68k-elf-gcc 16.2), symboles retirés | `be4b7f07b8b86a7a065faec051178faff3c6bea7d2604ec50c56091c74f6631e` |
 | `INITRD.CPI` | `src/mkinitrd.py` : `/init` + BusyBox 1.38.0 statique | `7289a7200631cd631e9ab7ad0068c16ee7aaa8497dff045609068bcec506bb9b` |
 | `ATABOOT.TTP` | ataboot 3.3 (« 6.0snapshot ») du paquet Debian `atari-bootstrap` 3.3-6.1, corrigé par `src/ataboot/patch_ataboot.py` : `prgflags` à 0, `cpusha bc` avant de couper les caches | `da6b0b5f44bab521ef355d8bb90d2ac29ec60aceaedeba90fca74430e8f8b8c2` |
 | `SSH/` | Dropbear 2026.94 (`dropbear`, `dropbearkey`) et les bibliothèques qu'il charge (`ld.so.1`, `libc.so.6`, `libcrypt.so.1`, `libtomcrypt.so.1`, `libtommath.so.1`, `libgmp.so.10`, `libz.so.1`), extraits tels quels des paquets ci-dessous | `shasum -a 256 linux/hd/SSH/*` |

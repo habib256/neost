@@ -1226,7 +1226,9 @@ bool App::configureWorkstation(const Workstation& next) {
     Workstation effective = next;
     const auto model = machine->machineType();
     effective.nova = next.nova && (model == MachineType::Tt || model == MachineType::MegaSte);
-    if (!effective.configure(*machine, {cfg.natRestricted, false, {}, cfg.netAllowDomains})) return false;
+    // Un port hôte ne se publie qu'une fois : le NAT de la NE2000, s'il est actif, garde les publications.
+    if (!effective.configure(*machine, {cfg.natRestricted, false, cfg.slirp ? std::string() : cfg.natForwards,
+                                        cfg.netAllowDomains})) return false;
     if (next.clipboard && (runFrames > 0 || !heatAt.empty())) {
         // Parcours pilotés : un presse-papiers privé, jamais celui du bureau de l'utilisateur.
         auto text = std::make_shared<std::string>();

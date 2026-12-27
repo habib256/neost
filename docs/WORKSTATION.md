@@ -156,7 +156,7 @@ Le bureau propose ces réglages dans **Computer → Workstation**. **Apply and r
 | `--nf-clipboard` | Lecture et écriture du texte du presse-papiers de l'hôte, bureau uniquement | FreeMiNT et `aranym.xfs` |
 | `--hostfs DIR` | Un dossier en lecture seule sur P: | FreeMiNT avec HostFS v4 |
 | `--hostfs-write` | Autorise les modifications dans le dossier indiqué par `--hostfs DIR` | FreeMiNT avec HostFS v4 |
-| `--nf-ethernet` | Une interface Ethernet sur le NAT intégré | FreeMiNT avec `nfeth.xif` |
+| `--nf-ethernet` | Une interface Ethernet sur le NAT intégré | FreeMiNT avec `nfeth.xif`, [Linux/m68k](../linux/README.md) avec `CONFIG_NFETH` |
 
 ## Démarrer GEM en couleur
 
@@ -186,7 +186,7 @@ Le noyau doit intégrer `WITH_NATIVE_FEATURES`. Dans le paquet TT/Falcon/clones 
 
 - **HostFS** rend le dossier visible via `U:\P`. Les noms longs doivent être représentables dans le jeu Atari. Sur les hôtes POSIX, chaque composant est ouvert sous le répertoire sélectionné, sans suivre les liens symboliques. Sous Windows, le parcours utilise des handles relatifs et refuse les points de réanalyse. Sous Windows, le renommage ne remplace pas une destination existante et peut nécessiter la fermeture des fichiers dans le dossier. Le banc Windows est compilé avec MinGW. La validation native est confiée au job `hostfs-windows` de la CI. Le Web ne propose pas de montage. Avec **Allow HostFS writes**, l’invité peut créer, modifier, renommer et supprimer des fichiers dans le dossier. Toute application invitée peut lire les fichiers du partage. Réserver un répertoire à cet usage.
 - **Presse-papiers**. Le pilote expose `U:\HOST\CLIPBRD\SCRAP.TXT`. Le service convertit le texte Atari ST et UTF-8 ainsi que les fins de ligne. Il accepte au plus 1 Mio par transfert de texte et remplace les glyphes inconnus par `?`. Une fois activé, tout programme invité peut lire et remplacer le texte du bureau. La commande headless `--nf-clipboard-text TEXTE` initialise un presse-papiers en mémoire isolé du bureau pour le banc invité. La fermeture après une ouverture en écriture sans données vide le texte. Le pilote `aranym.xfs` effectue cette opération avant de rouvrir le fichier pour une redirection shell.
-- **Ethernet**. L'interface `eth0` utilise le NAT de NeoST. Elle fonctionne sans carte sur le port cartouche. L'activation permet les connexions sortantes. La boucle locale de l'hôte reste inaccessible par défaut. Le DNS virtuel est `10.0.2.3`. Dans le shell invité, configurer la route avant le ping.
+- **Ethernet**. L'interface `eth0` utilise le NAT de NeoST. Elle fonctionne sans carte sur le port cartouche. L'activation permet les connexions sortantes. Les ports publiés (`--nat-forwards`, page Network du bureau) s'y appliquent aussi, sauf si le NAT de la NE2000 est actif : il les garde. La boucle locale de l'hôte reste inaccessible par défaut. Le DNS virtuel est `10.0.2.3`. Dans le shell invité, configurer la route avant le ping.
 
 ```sh
 ifconfig eth0 addr 10.0.2.15 netmask 255.255.255.0 up
@@ -198,7 +198,9 @@ Le pilote acquitte chaque paquet avec `XIF_IRQ`. Le niveau 5, vecteur 29, permet
 
 ## Contrat et limites
 
-Le délégué des instructions illégales de Moira distribue `$7300` et `$7301` uniquement si les NatFeats sont actives. Les paramètres commencent à SP+4 et le résultat revient en D0. L'identifiant réserve 20 bits à la sous-fonction. Le cœur traduit les pages avec la MMU et ne donne accès qu'à la RAM et à la ROM en lecture. Les écritures sont limitées à la RAM. Un appel utilisateur à `NF_SHUTDOWN`, `HOSTFS` ou `ETHERNET` renvoie −36. Cette erreur diffère du vecteur 8 d'ARAnyM. Aucune commande hôte n'est exposée.
+Le délégué des instructions illégales de Moira distribue `$7300` et `$7301` uniquement si les NatFeats sont actives. Les paramètres commencent à SP+4 et le résultat revient en D0. L'identifiant réserve 20 bits à la sous-fonction. Le cœur ne donne accès qu'à la RAM et à la ROM en lecture. Les écritures sont limitées à la RAM. Un appel utilisateur à `NF_SHUTDOWN`, `HOSTFS` ou `ETHERNET` renvoie −36. Cette erreur diffère du vecteur 8 d'ARAnyM. Aucune commande hôte n'est exposée.
+
+**Adresses.** Les arguments se lisent sur la pile, en adresses logiques. En superviseur, les pointeurs du socle, du presse-papiers et d'Ethernet sont physiques : [D] ARAnyM `e71f71f0`, `src/include/natfeats.h:38` (`NATFEAT_PHYS_ADDR`) ; [C] Linux/m68k, `arch/m68k/emu/natfeat.c`, `nfcon.c` et `nfeth.c`, qui passent `virt_to_phys()`. Ceux de fVDI et de HostFS restent logiques ([D] même révision, `src/natfeat/hostfs.cpp:624-637`). En mode utilisateur, tout pointeur passe par la MMU, pour garder la protection entre processus : écart voulu avec ARAnyM. Avant `paging_init`, `virt_to_phys()` de Linux rend encore l'adresse logique ([C] `arch/m68k/include/asm/page_mm.h`) et `debug=nfcon` appelle déjà : NeoST essaie donc le nom en physique puis en logique, et la convention qui trouve un service vaut pour les appels suivants. Elle n'est pas sauvegardée dans un état : au chargement dans une machine neuve, elle redevient physique.
 
 Le socle fournit `NF_NAME`, `NF_VERSION`, `NF_STDERR`, `NF_CYCLES`, `NF_SHUTDOWN`, `NF_EXIT`, `NF_DEBUGGER` et `NF_FASTFORWARD`. En mode bureau, les deux derniers demandent la pause et la vitesse 400 %. Le headless journalise la demande de débogage et continue à pleine vitesse. Un invité peut arrêter sa session et fournir son code de sortie au lanceur.
 

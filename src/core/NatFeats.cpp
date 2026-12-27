@@ -104,6 +104,7 @@ void NatFeats::reset() {
     if (network) network->nicReset();
     packet.clear();
     started = exiting = debugger = false;
+    physicalPointers = true;
     exitCode = reboot = 0;
     clip = Clip::Closed;
     buffer.clear();
@@ -149,14 +150,14 @@ const uint32_t* NatFeats::display(int& w, int& h) {
 
 // Valider toute la plage avant la première écriture. Les pages 030 peuvent
 // mesurer seulement 256 octets. Aucun passage par les E/S ou les miroirs.
-bool NatFeats::transfer(uint32_t addr, void* data, size_t size, bool write, bool super) {
+bool NatFeats::transfer(uint32_t addr, void* data, size_t size, bool write, bool super, bool physical) {
     if (size > 16u * 1024 * 1024 || (size && size - 1 > UINT32_MAX - addr)) return false;
     struct Part { uint8_t* mem; size_t len; };
     std::vector<Part> parts;
     auto* bytes = static_cast<uint8_t*>(data);
     while (size) {
-        uint32_t p;
-        if (!cpu.translate(addr, super ? 5 : 1, write, p)) return false;
+        uint32_t p = addr;
+        if (!physical && !cpu.translate(addr, super ? 5 : 1, write, p)) return false;
         p = bus.normalizeAddress(p);
         const size_t n = std::min<size_t>(256 - (addr & 255), size);
         uint8_t* mem = nullptr;
@@ -184,10 +185,13 @@ int32_t NatFeats::invoke(bool lookup, uint32_t sp, bool super, uint32_t cycles) 
     NfArgs a;
     a.base = sp + 4;
     a.read = [&](uint32_t addr, void* data, size_t size) {
-        return !a.fault && transfer(addr, data, size, false, super);
+        return !a.fault && transfer(addr, data, size, false, super, a.physical);
+    };
+    a.stack = [&](uint32_t addr, void* data, size_t size) {
+        return !a.fault && transfer(addr, data, size, false, super, false);
     };
     a.write = [&](uint32_t addr, const void* data, size_t size) {
-        return !a.fault && transfer(addr, const_cast<void*>(data), size, true, super);
+        return !a.fault && transfer(addr, const_cast<void*>(data), size, true, super, a.physical);
     };
     const auto value = dispatch(lookup, super, cycles, a);
     return a.fault ? -1 : value;
@@ -201,15 +205,40 @@ int32_t NatFeats::dispatch(bool lookup, bool super, uint32_t cycles, NfArgs& a) 
         "NF_SHUTDOWN", "NF_CYCLES", "NF_DEBUGGER", "NF_FASTFORWARD",
         vdi ? "FVDI" : nullptr, getText && putText ? "CLIPBRD" : nullptr,
         fs ? "HOSTFS" : nullptr, network ? "ETHERNET" : nullptr};
+    // Les pointeurs du socle, du presse-papiers et d'Ethernet sont PHYSIQUES :
+    // [D] ARAnyM src/include/natfeats.h:38 @ e71f71f0 (NATFEAT_PHYS_ADDR) ; [C] Linux/m68k,
+    // arch/m68k/emu/natfeat.c et nfeth.c, qui passent virt_to_phys(). Un noyau logé en
+    // TT-RAM a une adresse logique différente. fVDI et les structures de HostFS restent
+    // logiques ([D] ARAnyM src/natfeat/hostfs.cpp:624-637 @ e71f71f0), comme tout appel en mode utilisateur : la MMU y
+    // garde la protection entre processus (écart voulu avec ARAnyM).
+    //
+    // [C] Linux, arch/m68k/include/asm/page_mm.h (m68k_fixup_memoffset) : avant
+    // paging_init, virt_to_phys() rend encore l'adresse logique, et `debug=nfcon` cherche
+    // NF_STDERR à ce moment. La recherche d'un nom dit donc quelle convention est en cours :
+    // celle qui trouve un service vaut pour les appels suivants. nf_init() la refait après
+    // paging_init. ARAnyM n'a pas ce repli.
+    const unsigned service = arg >> 20;
     if (lookup) {
-        std::string name;
-        if (!readString(a, arg, name, 80)) return 0;
-        for (auto& c : name) if (c >= 'a' && c <= 'z') c -= 32;
-        for (unsigned i = 1; i <= Ethernet; ++i)
-            if (names[i] && name == names[i]) return int32_t(i << 20);
+        auto find = [&](bool physical) -> int32_t {
+            a.physical = physical;
+            a.fault = false;
+            std::string name;
+            if (!readString(a, arg, name, 80)) return 0;
+            for (auto& c : name) if (c >= 'a' && c <= 'z') c -= 32;
+            for (unsigned i = 1; i <= Ethernet; ++i)
+                if (names[i] && name == names[i]) return int32_t(i << 20);
+            return 0;
+        };
+        if (!super) return find(false);
+        for (bool physical : {true, false})
+            if (const int32_t id = find(physical)) {
+                physicalPointers = physical;
+                return id;
+            }
         return 0;
     }
-    const unsigned id = arg >> 20, sub = arg & 0xfffff;
+    a.physical = super && physicalPointers && service != Vdi && service != HostFS;
+    const unsigned id = service, sub = arg & 0xfffff;
     if (id > Ethernet || !names[id]) return 0;
     if (!super && (id == Shutdown || id == HostFS || id == Ethernet)) return -36;
     switch (id) {

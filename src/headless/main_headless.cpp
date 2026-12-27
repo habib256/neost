@@ -293,6 +293,7 @@ void usage() {
         "                    (STinG + ENEC.STX). --nat-restricted = virtual services only\n"
         "  --nat-allow-loopback  allow connections to host loopback (off by default)\n"
         "  --nat-forwards F  publish TCP/UDP ports: tcp:127.0.0.1:6502:23;udp:0.0.0.0:6503:6502\n"
+        "                    (also with --nf-ethernet when no NE2000 is plugged)\n"
         "  --net-allow-domains L  outbound allowlist for --nat and --modem (off by default):\n"
         "                    domains (subdomains included) or IPv4 addresses, comma-separated;\n"
         "                    other names get DNS REFUSED / NO CARRIER, other addresses are dropped\n"
@@ -3083,7 +3084,9 @@ int main(int argc, char** argv) {
         machine.shifter.setWakeState(ws);
         if (machineHasWakeState(machType) && ws != 3) std::fprintf(stderr, "[headless] video wake state WS%d\n", ws);
     }
-    if (!ws.configure(machine, {slirpRestricted, natAllowLoopback, {}, netAllowDomains})) return 2;
+    // Un port hôte ne se publie qu'une fois : la NE2000, si elle est branchée, garde les publications.
+    if (!ws.configure(machine, {slirpRestricted, natAllowLoopback,
+                                ethernecFlag || netusbeeFlag ? std::string() : natForwards, netAllowDomains})) return 2;
     if (ws.clipboard) {
         machine.nf.getText = [&nfText] { return nfText; };
         machine.nf.putText = [&nfText](const std::string& text) {

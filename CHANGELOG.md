@@ -8,6 +8,16 @@ l'ordre inverse. Version courante : **0.7.9**.
 
 ## Après la 0.7.9
 
+- **NatFeats : adresses physiques du noyau (2026-12-27)**. NeoST traduisait par la
+  MMU des pointeurs que Linux/m68k donne déjà en physique ([D] ARAnyM
+  `NATFEAT_PHYS_ADDR`). Sur TT et sur Falcon à 68040, où le noyau loge en TT-RAM,
+  la console `debug=nfcon` se taisait ; elle suit maintenant le démarrage jusqu'à
+  `/init`. `--nat-forwards` et les ports publiés du bureau atteignent aussi
+  l'Ethernet NatFeat, qui les ignorait.
+- **Linux/m68k : Ethernet NatFeat (2026-12-27)**. Le noyau fourni active
+  `CONFIG_NFETH` et `run_linux.py --net` s'en sert à la place de l'EtherNEC :
+  réception par interruption, port cartouche libre. SSH vérifié sur Falcon030,
+  Falcon à 68040 et TT.
 - **Durées du 68030 au tableau du manuel (2026-12-27)**. Après MOVE, les autres
   instructions courantes du TT et du Falcon quittent la colonne du 68020, qui
   comptait une horloge de trop par accès mémoire : ADD, SUB, AND, OR, EOR, CMP,

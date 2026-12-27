@@ -56,6 +56,8 @@ else
     HOSTFLAGS=""
 fi
 
+# La bannière du noyau est publiée : ni le nom de l'utilisateur, ni celui de sa machine.
+export KBUILD_BUILD_USER=neost KBUILD_BUILD_HOST=neost
 make ARCH=m68k CROSS_COMPILE="$CROSS" "$HOST" HOSTCFLAGS="$HOSTFLAGS" olddefconfig
 make ARCH=m68k CROSS_COMPILE="$CROSS" "$HOST" HOSTCFLAGS="$HOSTFLAGS" -j"${JOBS:-2}" vmlinux
 "${CROSS}strip" -o "$OUT" vmlinux

@@ -9,9 +9,9 @@
 #   python3 tools/run_linux.py falcon030 --net --serve   # headless, tourne jusqu'à Ctrl-C
 #   python3 tools/run_linux.py ssh 'cat /proc/cpuinfo'   # commande dans l'Atari (root, sans mot de passe)
 #
-# --net : NeoST ne peut pas brancher l'EtherNEC ET la cartouche du lecteur GEMDOS (même
-# port cartouche). linux/hd est donc copié sur une image disque FAT16 temporaire (IDE sur
-# le Falcon, SCSI sur le TT), qu'EmuTOS monte en C: et dont il lance AUTO\ATABOOT.PRG.
+# --net : interface Ethernet NatFeat (CONFIG_NFETH), servie par interruption. Linux ne voit
+# pas le lecteur GEMDOS : linux/hd est donc copié sur une image disque FAT16 temporaire (IDE
+# sur le Falcon, SCSI sur le TT), qu'EmuTOS monte en C: et dont il lance AUTO\ATABOOT.PRG.
 # /init configure eth0 (10.0.2.15) et démarre Dropbear depuis /dev/sda1 (linux/hd/SSH) ;
 # le NAT de NeoST publie le port 22 sur 127.0.0.1 seulement.
 #
@@ -129,8 +129,9 @@ def run_gui(name: str, net: bool, port: int) -> int:
         cfg = {"rom": str(rom), "disk": "", "diskb": "", "midi_out_port": "0", **m["cfg"]}
         argv = [str(gui)]
         if net:
-            cfg.update({"gemdos": "", m["disk"]: str(make_disk(Path(tmp), debug=False)), "ethernec": "1",
-                        "nat": "1", "nat_forwards": f"tcp:127.0.0.1:{port}:22"})
+            argv += ["--nf-ethernet"]
+            cfg.update({"gemdos": "", m["disk"]: str(make_disk(Path(tmp), debug=False)), "ethernec": "0",
+                        "nat": "0", "nat_forwards": f"tcp:127.0.0.1:{port}:22"})
         else:
             cfg.update({"gemdos": str(HD), "gemdos_ro": "1"})
             argv += ["--auto", AUTO]
@@ -181,7 +182,7 @@ def run_net(name: str, port: int, keep: Path | None, serve: bool) -> bool:
     with tempfile.TemporaryDirectory(prefix="neost-linux-net-") as tmp:
         img = make_disk(Path(tmp), debug=True)
         log = Path(tmp) / "kernel.log"
-        cmd = [str(headless), str(rom), *m["args"], f"--{m['disk']}", str(img), "--ethernec", "--nat",
+        cmd = [str(headless), str(rom), *m["args"], f"--{m['disk']}", str(img), "--nf-ethernet",
                "--nat-forwards", f"tcp:127.0.0.1:{port}:22", "--printer", str(log), "--frames", "100000000"]
         proc = subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
@@ -233,7 +234,7 @@ def main() -> int:
     ap.add_argument("--frames", type=int, help="headless frame budget (default per machine)")
     ap.add_argument("--keep", type=Path, help="with --check: copy kernel logs and screenshots here")
     ap.add_argument("--net", action="store_true",
-                    help="boot from an IDE/SCSI disk with the EtherNEC and SSH (EmuTOS)")
+                    help="boot from an IDE/SCSI disk with the NatFeat Ethernet and SSH (EmuTOS)")
     ap.add_argument("--serve", action="store_true", help="with --net: headless, run until Ctrl-C")
     ap.add_argument("--port", type=int, default=SSH_PORT, help="host port for SSH (127.0.0.1)")
     a = ap.parse_args()
