@@ -1,40 +1,37 @@
 # Community 571
 
-> 15 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Rig** (10 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **mfp_rx_overrun_logic.cpp** (6 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **testMfpRxOverrun()** (5 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **Checks** (4 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **.clearPending()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **main()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **.equal()** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **count** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **failures** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **live** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **mfp** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **route** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **scheduler** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **stx_deleted_track_logic.cpp** (17 connections) — `tests/stx_deleted_track_logic.cpp`
+- **testStxDeletedTrack()** (7 connections) — `tests/stx_deleted_track_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **main()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_deleted_track_logic.cpp`
 
 ## Relationships
 
+- [Community 183](Community_183.md) (5 shared connections)
 - [Community 593](Community_593.md) (3 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 194](Community_194.md) (2 shared connections)
+- [Community 604](Community_604.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/mfp_rx_overrun_logic.cpp`
+- `tests/stx_deleted_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 29 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

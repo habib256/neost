@@ -1,6 +1,6 @@
 # Community 6
 
-> 310 nodes
+> 290 nodes
 
 ## Key Concepts
 
@@ -8,11 +8,10 @@
 - **.liveNow()** (103 connections) — `src/core/Scheduler.hpp`
 - **Mfp.cpp** (75 connections) — `src/io/Mfp.cpp`
 - **.schedule()** (60 connections) — `src/core/Scheduler.hpp`
-- **.rawCyclesUntil()** (52 connections) — `src/core/Scheduler.hpp`
 - **.cancel()** (50 connections) — `src/core/Scheduler.hpp`
 - **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
-- **IkbdMcu.cpp** (26 connections) — `src/io/IkbdMcu.cpp`
 - **.firingDue()** (24 connections) — `src/core/Scheduler.hpp`
+- **testMfpGpipLines()** (22 connections) — `tests/mfp_gpip_lines_logic.cpp`
 - **.raiseAt()** (21 connections) — `src/io/Mfp.hpp`
 - **Audit Hatari, 5ᵉ passe : statuts remis en phase, chantiers Super Hang-On et Rick Dangerous (2026-07-07, complétée le 2026-07-08)** (21 connections) — `CHANGELOG.md`
 - **.gpipSetLine()** (20 connections) — `src/io/Mfp.hpp`
@@ -29,50 +28,51 @@
 - **.setXsint()** (14 connections) — `src/core/DmaSound.hpp`
 - **.timerA_setLineInput()** (14 connections) — `src/io/Mfp.hpp`
 - **.gpipInput()** (13 connections) — `src/io/Mfp.hpp`
-- *... and 285 more nodes in this community*
+- **.readTimerData()** (13 connections) — `src/io/Mfp.hpp`
+- *... and 265 more nodes in this community*
 
 ## Relationships
 
-- [Community 593](Community_593.md) (84 shared connections)
-- [Community 7](Community_7.md) (68 shared connections)
-- [Community 48](Community_48.md) (65 shared connections)
-- [Community 13](Community_13.md) (39 shared connections)
-- [Community 10](Community_10.md) (37 shared connections)
-- [Community 71](Community_71.md) (25 shared connections)
-- [Community 85](Community_85.md) (23 shared connections)
-- [Community 5](Community_5.md) (22 shared connections)
-- [Community 25](Community_25.md) (19 shared connections)
-- [Community 143](Community_143.md) (19 shared connections)
-- [Community 705](Community_705.md) (14 shared connections)
-- [Community 802](Community_802.md) (13 shared connections)
+- [Community 48](Community_48.md) (138 shared connections)
+- [Community 10](Community_10.md) (46 shared connections)
+- [Community 20](Community_20.md) (33 shared connections)
+- [Community 13](Community_13.md) (32 shared connections)
+- [Community 38](Community_38.md) (27 shared connections)
+- [Community 71](Community_71.md) (19 shared connections)
+- [Community 24](Community_24.md) (19 shared connections)
+- [Community 25](Community_25.md) (18 shared connections)
+- [Community 12](Community_12.md) (15 shared connections)
+- [Community 222](Community_222.md) (13 shared connections)
+- [Community 143](Community_143.md) (13 shared connections)
+- [Community 705](Community_705.md) (12 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/CASE_STUDIES.md`
-- `docs/CYCLE_ACCURACY.md`
+- `docs/FALCON_BRINGUP.md`
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/HATARI_MAPPING.md`
-- `docs/IMPLEMENTED.md`
+- `docs/MAME_DIVERGENCES.md`
 - `docs/MOIRA_WINUAE_CONVERGENCE.md`
 - `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Bus.cpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/DebugReport.cpp`
 - `src/core/DmaSound.cpp`
 - `src/core/DmaSound.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/Scheduler.hpp`
 - `src/core/Shifter.hpp`
-- `src/io/Fdc.hpp`
+- `src/io/FalconIde.cpp`
 - `src/io/Ikbd.cpp`
 - `src/io/Ikbd.hpp`
 - `src/io/IkbdMcu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 600 (46%)
-- INFERRED: 714 (54%)
+- EXTRACTED: 557 (45%)
+- INFERRED: 670 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

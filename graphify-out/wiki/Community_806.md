@@ -1,29 +1,33 @@
 # Community 806
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_extended_read_logic.cpp`
-- **.extended()** (2 connections) — `tests/scc_extended_read_logic.cpp`
-- **.ExtendedRig()** (2 connections) — `tests/scc_extended_read_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_extended_read_logic.cpp`
+- **read16()** (8 connections) — `src/core/Cpu68k.cpp`
+- **.read16FastRam()** (4 connections) — `src/core/Bus.hpp`
+- **read32()** (3 connections) — `src/core/Cpu68k.cpp`
+- **.fastRamRead16()** (2 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 2](Community_2.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
+- [Community 97](Community_97.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_extended_read_logic.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 9 (64%)
+- INFERRED: 5 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

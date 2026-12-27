@@ -1,50 +1,43 @@
 # Community 620
 
-> 13 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **willInterrupt()** (13 connections) — `src/core/Cpu68k.cpp`
-- **NeostMoira** (12 connections) — `src/core/Cpu68k.cpp`
-- **Convergence Moira ↔ WinUAE — chantier « full timing-engine » (beam-sync)** (10 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- **Ports, cartouches et clés** (4 connections) — `docs/IMPLEMENTED.md`
-- **2. Carte des divergences (source-grounded, 3 agents — file:line des DEUX côtés)** (3 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- **4. Implémenté (RAM_SLOT+IACK DÉFAUT ON depuis 2026-06-17 ; toggle via `=0`)** (3 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- **Patch local : hooks d'IACK (`iackSyncBefore` / `iackSyncAfter`)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Clé Steinberg sur le port cartouche : `CubaseDongle` (2026-08-23)** (2 connections) — `CHANGELOG.md`
-- **1. L'outil n°1 — harnais différentiel de cycles (Moira ↔ WinUAE)** (2 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- **3. Vérités MESURÉES cette session (corrigent la mémoire)** (1 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- **5. ✅ CONVERGENCE INSTRUCTION — COMPLÈTE (validée par workflow 6 classes)** (1 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- **6. ✅ FONDATION CORRIGÉE — dispatch BLOC (Enchanted Land DÉBLOQUÉ)** (1 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- **8. 🎯 PLAN D'ATTAQUE COORDONNÉ (refonte beam-sync) — pour la prochaine passe** (1 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (10 connections) — `docs/HATARI_MAPPING.md`
+- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
+- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
+- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
+- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
+- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::armCommonBootForTest()** (3 connections) — `src/io/Ikbd.cpp`
+- **size_t** (2 connections)
 
 ## Relationships
 
-- [Community 27](Community_27.md) (6 shared connections)
+- [Community 38](Community_38.md) (7 shared connections)
+- [Community 7](Community_7.md) (4 shared connections)
 - [Community 6](Community_6.md) (3 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 676](Community_676.md) (1 shared connections)
-- [Community 671](Community_671.md) (1 shared connections)
-- [Community 448](Community_448.md) (1 shared connections)
-- [Community 756](Community_756.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
+- [Community 203](Community_203.md) (1 shared connections)
+- [Community 764](Community_764.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
-- `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- `extern/moira/NEOST_VENDOR.md`
-- `src/core/Cpu68k.cpp`
+- `docs/HATARI_MAPPING.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (46%)
-- INFERRED: 22 (54%)
+- EXTRACTED: 21 (66%)
+- INFERRED: 11 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

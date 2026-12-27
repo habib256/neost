@@ -1,34 +1,29 @@
 # Community 638
 
-> 13 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **OpenDest** (11 connections) — `src/audio/MidiOutHost.hpp`
-- **Dest** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **string** (3 connections)
-- **.destinationCount()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- **size_t** (2 connections)
-- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **configIndex** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **ep** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **Transfer** (8 connections) — `src/core/NfVdi.cpp`
+- **.clip()** (2 connections) — `src/core/NfVdi.cpp`
+- **dx** (1 connections) — `src/core/NfVdi.cpp`
+- **dy** (1 connections) — `src/core/NfVdi.cpp`
+- **height** (1 connections) — `src/core/NfVdi.cpp`
+- **sx** (1 connections) — `src/core/NfVdi.cpp`
+- **sy** (1 connections) — `src/core/NfVdi.cpp`
+- **width** (1 connections) — `src/core/NfVdi.cpp`
 
 ## Relationships
 
-- [Community 44](Community_44.md) (7 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.hpp`
+- `src/core/NfVdi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

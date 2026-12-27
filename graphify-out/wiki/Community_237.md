@@ -1,12 +1,12 @@
 # Community 237
 
-> 21 nodes
+> 20 nodes
 
 ## Key Concepts
 
 - **TODO — NeoST** (13 connections) — `TODO.md`
 - **1. Feuille de route du TT030 — mesures sur le fer** (5 connections) — `TODO.md`
-- **9. 🔁 Validation du port et questions du 68000** (5 connections) — `TODO.md`
+- **10. Suites du Falcon et travaux communs** (4 connections) — `TODO.md`
 - **Ordre de reprise au 15 décembre 2026** (4 connections) — `TODO.md`
 - **4. 🕹️ Logithèque — ce qui doit tourner comme sur la machine** (3 connections) — `TODO.md`
 - **6. 🔌 Extensions — matériel réel, OFF par défaut** (3 connections) — `TODO.md`
@@ -17,7 +17,6 @@
 - **Axes retenus par l'auteur *(2026-12-12)*** (1 connections) — `TODO.md`
 - **Bugs ouverts** (1 connections) — `TODO.md`
 - **Campagnes à mener** (1 connections) — `TODO.md`
-- **Dette de l'adaptateur CPU** (1 connections) — `TODO.md`
 - **Garde-fous (à NE PAS faire)** (1 connections) — `TODO.md`
 - **Mesures à recueillir dès que le matériel est disponible** (1 connections) — `TODO.md`
 - **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
@@ -28,13 +27,12 @@
 
 ## Relationships
 
+- [Community 133](Community_133.md) (2 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
 - [Community 548](Community_548.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 413](Community_413.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 - [Community 625](Community_625.md) (1 shared connections)
 - [Community 809](Community_809.md) (1 shared connections)
 - [Community 555](Community_555.md) (1 shared connections)
@@ -45,8 +43,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 26 (87%)
-- INFERRED: 4 (13%)
+- EXTRACTED: 24 (83%)
+- INFERRED: 5 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

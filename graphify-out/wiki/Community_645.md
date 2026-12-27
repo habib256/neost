@@ -1,38 +1,30 @@
 # Community 645
 
-> 13 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **vector** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
+- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
+- **Command** (1 connections) — `src/io/Ncr5380.hpp`
+- **DataIn** (1 connections) — `src/io/Ncr5380.hpp`
+- **DataOut** (1 connections) — `src/io/Ncr5380.hpp`
+- **Free** (1 connections) — `src/io/Ncr5380.hpp`
+- **MessageIn** (1 connections) — `src/io/Ncr5380.hpp`
+- **MessageOut** (1 connections) — `src/io/Ncr5380.hpp`
+- **Status** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (5 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 585](Community_585.md) (2 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_brg_config_logic.cpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (84%)
-- INFERRED: 4 (16%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

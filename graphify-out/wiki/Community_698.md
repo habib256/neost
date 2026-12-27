@@ -1,29 +1,31 @@
 # Community 698
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
-- **bytes** (1 connections) — `src/core/Shifter.hpp`
-- **end** (1 connections) — `src/core/Shifter.hpp`
-- **lineStart** (1 connections) — `src/core/Shifter.hpp`
-- **mask** (1 connections) — `src/core/Shifter.hpp`
-- **start** (1 connections) — `src/core/Shifter.hpp`
+- **.writeReg()** (6 connections) — `src/io/Isp1160.hpp`
+- **.hostReset()** (3 connections) — `src/io/Isp1160.hpp`
+- **.operational()** (3 connections) — `src/io/Isp1160.hpp`
+- **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
+- **.softReset()** (3 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
+- **Isp1160::softReset()** (3 connections) — `src/io/Isp1160.cpp`
 
 ## Relationships
 
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 45](Community_45.md) (7 shared connections)
+- [Community 462](Community_462.md) (5 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `src/io/Isp1160.cpp`
+- `src/io/Isp1160.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

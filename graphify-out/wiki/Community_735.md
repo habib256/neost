@@ -1,6 +1,6 @@
 # Community 735
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
@@ -9,11 +9,12 @@
 - **neost_ws_shutdown()** (4 connections) — `src/web/main_web.cpp`
 - **wsSetFast()** (4 connections) — `src/web/main_web.cpp`
 - **wsXaaesUp()** (4 connections) — `src/web/main_web.cpp`
+- **neost_ws_shutdown_answer()** (3 connections) — `src/web/main_web.cpp`
 - **wsGuestUp()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (9 shared connections)
+- [Community 68](Community_68.md) (10 shared connections)
 - [Community 711](Community_711.md) (1 shared connections)
 - [Community 461](Community_461.md) (1 shared connections)
 - [Community 293](Community_293.md) (1 shared connections)
@@ -24,7 +25,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
+- EXTRACTED: 21 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

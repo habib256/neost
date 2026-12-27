@@ -1,27 +1,26 @@
 # Community 775
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
-- **time_point** (2 connections)
-- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **retro_audio_callback** (5 connections) — `src/libretro/libretro.h`
+- **retro_audio_callback_t** (1 connections)
+- **retro_audio_set_state_callback_t** (1 connections)
+- **callback** (1 connections) — `src/libretro/libretro.h`
+- **set_state** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 44](Community_44.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

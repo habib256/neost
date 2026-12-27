@@ -1,46 +1,32 @@
 # Community 608
 
-> 14 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
-- **matchMachinePreset()** (8 connections) — `src/core/MachinePresets.cpp`
-- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
-- **MachinePreset** (8 connections)
-- **nativeEmuTos()** (7 connections) — `src/core/MachinePresets.cpp`
-- **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
-- **atariRank()** (5 connections) — `src/core/MachinePresets.cpp`
-- **presetHasFpuSocket()** (4 connections) — `src/core/MachinePresets.cpp`
-- **findMachinePreset()** (3 connections) — `src/core/MachinePresets.cpp`
-- **machinePresets()** (3 connections) — `src/core/MachinePresets.cpp`
-- **size_t** (3 connections)
-- **2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon** (3 connections) — `CHANGELOG.md`
-- **string** (1 connections)
+- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
+- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
+- **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
+- **string** (2 connections)
+- **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.~Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
 - **vector** (1 connections)
+- **path** (1 connections)
+- **dir** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 389](Community_389.md) (5 shared connections)
-- [Community 49](Community_49.md) (5 shared connections)
-- [Community 472](Community_472.md) (2 shared connections)
-- [Community 756](Community_756.md) (1 shared connections)
-- [Community 95](Community_95.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 604](Community_604.md) (2 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/MachinePresets.cpp`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,32 +1,34 @@
 # Community 733
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Stream** (16 connections) — `src/io/IpfImage.cpp`
-- **.wrap()** (4 connections) — `src/io/IpfImage.cpp`
-- **.cell()** (4 connections) — `src/io/IpfImage.cpp`
-- **.weak()** (3 connections) — `src/io/IpfImage.cpp`
-- **.byte()** (3 connections) — `src/io/IpfImage.cpp`
-- **.raw16()** (2 connections) — `src/io/IpfImage.cpp`
-- **.timeAt()** (2 connections) — `src/io/IpfImage.cpp`
-- **n** (1 connections) — `src/io/IpfImage.cpp`
-- **start** (1 connections) — `src/io/IpfImage.cpp`
+- **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
+- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
+- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
+- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
+- **string** (3 connections)
+- **be32()** (2 connections) — `src/net/MidiRing.cpp`
 
 ## Relationships
 
-- [Community 610](Community_610.md) (6 shared connections)
-- [Community 426](Community_426.md) (2 shared connections)
+- [Community 196](Community_196.md) (5 shared connections)
+- [Community 546](Community_546.md) (3 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.cpp`
+- `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
+- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (84%)
+- INFERRED: 3 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,47 +1,55 @@
 # Community 287
 
-> 12 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **drawBeamInspector()** (20 connections) — `src/gui/BeamInspector.cpp`
-- **.resumeFromBreak()** (7 connections) — `src/io/Dsp56001.hpp`
-- **startRun()** (6 connections) — `src/gui/BeamInspector.cpp`
-- **.frameInProgress()** (4 connections) — `src/core/Machine.hpp`
-- **crosshair()** (4 connections) — `src/gui/BeamInspector.cpp`
-- **stColour()** (4 connections) — `src/gui/BeamInspector.cpp`
-- **App** (3 connections)
-- **resName()** (2 connections) — `src/gui/BeamInspector.cpp`
-- **ImDrawList** (1 connections)
-- **ImVec2** (1 connections)
-- **ImVec4** (1 connections)
-- **Target** (1 connections)
+- **AvTracker** (16 connections) — `src/core/Pacing.hpp`
+- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (8 connections) — `CHANGELOG.md`
+- **Av** (6 connections) — `src/core/Pacing.hpp`
+- **Change** (4 connections) — `src/core/Pacing.hpp`
+- **.onFrame()** (3 connections) — `src/core/Pacing.hpp`
+- **.same()** (3 connections) — `src/core/Pacing.hpp`
+- **setSink()** (3 connections) — `src/util/Log.cpp`
+- **.announced()** (2 connections) — `src/core/Pacing.hpp`
+- **Sink** (2 connections) — `src/util/Log.hpp`
+- **.reset()** (1 connections) — `src/core/Pacing.hpp`
+- **armed_** (1 connections) — `src/core/Pacing.hpp`
+- **frameCycles** (1 connections) — `src/core/Pacing.hpp`
+- **height** (1 connections) — `src/core/Pacing.hpp`
+- **width** (1 connections) — `src/core/Pacing.hpp`
+- **candidate_** (1 connections) — `src/core/Pacing.hpp`
+- **Geometry** (1 connections) — `src/core/Pacing.hpp`
+- **None** (1 connections) — `src/core/Pacing.hpp`
+- **Timing** (1 connections) — `src/core/Pacing.hpp`
+- **kStable** (1 connections) — `src/core/Pacing.hpp`
+- **streak_** (1 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 128](Community_128.md) (3 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
-- [Community 131](Community_131.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 412](Community_412.md) (1 shared connections)
-- [Community 613](Community_613.md) (1 shared connections)
-- [Community 756](Community_756.md) (1 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
+- [Community 848](Community_848.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 555](Community_555.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/gui/BeamInspector.cpp`
-- `src/io/Dsp56001.hpp`
+- `CHANGELOG.md`
+- `src/core/Pacing.hpp`
+- `src/util/Log.cpp`
+- `src/util/Log.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (49%)
-- INFERRED: 21 (51%)
+- EXTRACTED: 26 (72%)
+- INFERRED: 10 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

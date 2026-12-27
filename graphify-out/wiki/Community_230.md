@@ -1,14 +1,18 @@
 # Community 230
 
-> 28 nodes
+> 32 nodes
 
 ## Key Concepts
 
 - **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
 - **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
 - **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
+- **.run()** (6 connections) — `tests/selftest_logic.cpp`
+- **.drain()** (5 connections) — `tests/selftest_logic.cpp`
 - **.send()** (4 connections) — `tests/selftest_logic.cpp`
 - **Scheduler** (4 connections)
+- **.settle()** (3 connections) — `tests/selftest_logic.cpp`
+- **vector** (3 connections)
 - **Bus** (3 connections)
 - **.poke16()** (2 connections) — `tests/selftest_logic.cpp`
 - **.peek16()** (2 connections) — `tests/selftest_logic.cpp`
@@ -25,22 +29,18 @@
 - **Ikbd** (1 connections)
 - **YM2149** (1 connections)
 - **bus** (1 connections) — `tests/selftest_logic.cpp`
-- **fdc** (1 connections) — `tests/selftest_logic.cpp`
-- **mfp** (1 connections) — `tests/selftest_logic.cpp`
-- **psg** (1 connections) — `tests/selftest_logic.cpp`
-- **sched** (1 connections) — `tests/selftest_logic.cpp`
-- *... and 3 more nodes in this community*
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 593](Community_593.md) (4 shared connections)
-- [Community 85](Community_85.md) (3 shared connections)
-- [Community 48](Community_48.md) (3 shared connections)
+- [Community 48](Community_48.md) (7 shared connections)
+- [Community 593](Community_593.md) (5 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
 - [Community 264](Community_264.md) (3 shared connections)
 - [Community 71](Community_71.md) (2 shared connections)
 - [Community 13](Community_13.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 578](Community_578.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 246](Community_246.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 42 (88%)
-- INFERRED: 6 (12%)
+- EXTRACTED: 46 (77%)
+- INFERRED: 14 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

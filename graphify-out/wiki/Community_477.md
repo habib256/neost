@@ -4,41 +4,43 @@
 
 ## Key Concepts
 
-- **size** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_init()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **systemNeostDir()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **.setFrameFiberDefault()** (6 connections) — `src/core/Machine.hpp`
-- **orderOptions()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **buildOptions()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **performanceEnabled()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_environment_t** (1 connections)
+- **Workstation** (10 connections) — `src/Workstation.hpp`
+- **.setNovaEnabled()** (8 connections) — `src/core/Bus.hpp`
+- **.configure()** (8 connections) — `src/Workstation.hpp`
+- **string** (1 connections)
+- **Machine** (1 connections)
+- **Options** (1 connections)
+- **clipboard** (1 connections) — `src/Workstation.hpp`
+- **ethernet** (1 connections) — `src/Workstation.hpp`
+- **hostfs** (1 connections) — `src/Workstation.hpp`
+- **hostfsWrite** (1 connections) — `src/Workstation.hpp`
+- **natfeats** (1 connections) — `src/Workstation.hpp`
+- **nova** (1 connections) — `src/Workstation.hpp`
+- **vdi** (1 connections) — `src/Workstation.hpp`
 
 ## Relationships
 
-- [Community 223](Community_223.md) (14 shared connections)
-- [Community 76](Community_76.md) (13 shared connections)
-- [Community 212](Community_212.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 834](Community_834.md) (3 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
-- [Community 329](Community_329.md) (1 shared connections)
-- [Community 837](Community_837.md) (1 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `src/Workstation.hpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (94%)
-- INFERRED: 4 (6%)
+- EXTRACTED: 14 (58%)
+- INFERRED: 10 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

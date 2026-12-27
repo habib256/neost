@@ -1,35 +1,29 @@
 # Community 700
 
-> 11 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **workstation_wallpaper.py** (12 connections) — `tools/workstation_wallpaper.py`
-- **landscape()** (7 connections) — `tools/workstation_wallpaper.py`
-- **relative_path()** (5 connections) — `tools/workstation_wallpaper.py`
-- **write()** (5 connections) — `tools/workstation_wallpaper.py`
-- **mix()** (3 connections) — `tools/workstation_wallpaper.py`
-- **palette()** (3 connections) — `tools/workstation_wallpaper.py`
-- **rgb()** (2 connections) — `tools/workstation_wallpaper.py`
-- **Path** (2 connections)
-- **span()** (1 connections) — `tools/workstation_wallpaper.py`
-- **Paysage original NeoST, au format MFDB natif de XaAES (mots 00RRGGBB).** (1 connections) — `tools/workstation_wallpaper.py`
-- **Crépuscule, reliefs et reflet. La partie haute gauche reste libre pour les…** (1 connections) — `tools/workstation_wallpaper.py`
+- **Stats** (7 connections) — `src/net/MidiRing.hpp`
+- **accepted** (1 connections) — `src/net/MidiRing.hpp`
+- **duplicate** (1 connections) — `src/net/MidiRing.hpp`
+- **foreign** (1 connections) — `src/net/MidiRing.hpp`
+- **lost** (1 connections) — `src/net/MidiRing.hpp`
+- **malformed** (1 connections) — `src/net/MidiRing.hpp`
+- **overflow** (1 connections) — `src/net/MidiRing.hpp`
 
 ## Relationships
 
-- [Community 696](Community_696.md) (6 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/workstation_wallpaper.py`
+- `src/net/MidiRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

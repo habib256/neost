@@ -1,42 +1,38 @@
 # Community 560
 
-> 15 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Surface** (10 connections) — `src/core/PaintModel.hpp`
-- **Selection** (7 connections) — `src/gui/PaintEditor.cpp`
-- **stampText()** (6 connections) — `src/gui/PaintEditor.cpp`
-- **.surface()** (3 connections) — `src/core/PaintModel.hpp`
-- **Point** (3 connections)
-- **Canvas** (1 connections)
-- **addrMask** (1 connections) — `src/core/PaintModel.hpp`
-- **base** (1 connections) — `src/core/PaintModel.hpp`
-- **height** (1 connections) — `src/core/PaintModel.hpp`
-- **planes** (1 connections) — `src/core/PaintModel.hpp`
-- **strideBytes** (1 connections) — `src/core/PaintModel.hpp`
-- **width** (1 connections) — `src/core/PaintModel.hpp`
-- **end** (1 connections) — `src/gui/PaintEditor.cpp`
-- **start** (1 connections) — `src/gui/PaintEditor.cpp`
-- **surface** (1 connections) — `src/gui/PaintEditor.cpp`
+- **follow()** (8 connections) — `tests/hog_rig.hpp`
+- **unpark()** (7 connections) — `tests/hog_rig.hpp`
+- **park()** (6 connections) — `tests/hog_rig.hpp`
+- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
+- **bare()** (5 connections) — `tests/hog_rig.hpp`
+- **boot()** (5 connections) — `tests/hog_rig.hpp`
+- **Machine** (5 connections)
+- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
+- **resign()** (3 connections) — `tests/hog_rig.hpp`
+- **vector** (3 connections)
+- **unique_ptr** (2 connections)
 
 ## Relationships
 
-- [Community 182](Community_182.md) (4 shared connections)
-- [Community 185](Community_185.md) (3 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
-- [Community 481](Community_481.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 604](Community_604.md) (8 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/PaintModel.hpp`
-- `src/gui/PaintEditor.cpp`
+- `tests/hog_rig.hpp`
+- `tests/state_refusal_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (92%)
-- INFERRED: 2 (8%)
+- EXTRACTED: 21 (58%)
+- INFERRED: 15 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

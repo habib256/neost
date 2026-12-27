@@ -1,6 +1,6 @@
 # Community 99
 
-> 30 nodes
+> 37 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,10 @@
 - **PerfWindow** (11 connections) — `src/libretro/neost_libretro.cpp`
 - **PerfCounters** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **MeasureCall** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **array** (7 connections)
+- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
 - **optional** (6 connections)
+- **resyncKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
 - **.add()** (2 connections) — `src/libretro/neost_libretro.cpp`
 - **.MeasureCall()** (2 connections) — `src/libretro/neost_libretro.cpp`
 - **count** (2 connections) — `src/libretro/neost_libretro.cpp`
@@ -26,19 +29,16 @@
 - **samples** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **total** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **driveA** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **driveAConnection** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **driveB** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 5 more nodes in this community*
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 223](Community_223.md) (6 shared connections)
+- [Community 223](Community_223.md) (9 shared connections)
+- [Community 239](Community_239.md) (3 shared connections)
 - [Community 76](Community_76.md) (3 shared connections)
-- [Community 837](Community_837.md) (2 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 477](Community_477.md) (1 shared connections)
+- [Community 837](Community_837.md) (3 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 44 (100%)
+- EXTRACTED: 57 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

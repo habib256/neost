@@ -1,66 +1,43 @@
 # Community 475
 
-> 63 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Moira — copie vendorisée (fork NeoST)** (43 connections) — `extern/moira/NEOST_VENDOR.md`
-- **DataCycle** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **illegalOpcodeHook()** (10 connections) — `extern/moira/Moira/MoiraInterface.h`
-- **ByteReader** (9 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **ByteWriter** (8 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`** (7 connections) — `extern/moira/NEOST_VENDOR.md`
-- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.coreChecksum()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
-- **Questions du 68000** (5 connections) — `TODO.md`
-- **.ByteReader()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.data()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.size()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **archiveBits()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **checkArchiveType()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **size_t** (4 connections)
-- **Patch local : instruction illégale délégable (`illegalOpcodeHook`) (2026-10-01)** (4 connections) — `extern/moira/NEOST_VENDOR.md`
-- **.checkForIrq()** (3 connections) — `extern/moira/Moira/Moira.h`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **vector** (3 connections)
-- **MC68030 : numéro du transfert d'opérande pour l'hôte (2026-12-05)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **MC68030 : trame de bus error autoportante et bit RM (2026-11-30)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Patch local : STOP niveau-sensible (2026-07-03)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- *... and 38 more nodes in this community*
+- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
+- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
+- **climits** (4 connections)
+- **verilated** (4 connections)
+- **halfCycle()** (3 connections) — `tools/stblitter_bench.cpp`
+- **observe()** (3 connections) — `tools/stblitter_bench.cpp`
+- **main()** (3 connections) — `tools/stcpu_bench.cpp`
+- **main()** (2 connections) — `tools/stblitter_bench.cpp`
+- **ramWord()** (2 connections) — `tools/stblitter_bench.cpp`
+- **tick()** (2 connections) — `tools/stcpu_bench.cpp`
+- **unsignedArg()** (2 connections) — `tools/stcpu_bench.cpp`
+- **vstblitter_bench_top** (1 connections)
+- **vstcpu_bench_top** (1 connections)
 
 ## Relationships
 
-- [Community 54](Community_54.md) (8 shared connections)
-- [Community 16](Community_16.md) (7 shared connections)
-- [Community 28](Community_28.md) (6 shared connections)
-- [Community 26](Community_26.md) (6 shared connections)
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 391](Community_391.md) (5 shared connections)
-- [Community 2](Community_2.md) (3 shared connections)
-- [Community 217](Community_217.md) (3 shared connections)
-- [Community 411](Community_411.md) (3 shared connections)
-- [Community 134](Community_134.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 620](Community_620.md) (2 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 183](Community_183.md) (3 shared connections)
+- [Community 604](Community_604.md) (1 shared connections)
+- [Community 169](Community_169.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
+- [Community 190](Community_190.md) (1 shared connections)
+- [Community 132](Community_132.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `TODO.md`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraInterface.h`
-- `extern/moira/Moira/MoiraSerialization.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/NEOST_VENDOR.md`
-- `src/core/Cpu68k.hpp`
+- `tools/stblitter_bench.cpp`
+- `tools/stcpu_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 99 (72%)
-- INFERRED: 39 (28%)
+- EXTRACTED: 33 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

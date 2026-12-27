@@ -1,27 +1,30 @@
 # Community 839
 
-> 5 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Entry** (5 connections) — `src/util/AviWriter.hpp`
-- **flags** (1 connections) — `src/util/AviWriter.hpp`
-- **id** (1 connections) — `src/util/AviWriter.hpp`
-- **offset** (1 connections) — `src/util/AviWriter.hpp`
-- **size** (1 connections) — `src/util/AviWriter.hpp`
+- **.attachUltraSatan()** (4 connections) — `src/io/Fdc.hpp`
+- **.enableUltraSatan()** (4 connections) — `src/core/Machine.hpp`
+- **UltraSatan** (1 connections)
 
 ## Relationships
 
-- [Community 325](Community_325.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/AviWriter.hpp`
+- `src/core/Machine.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 3 (43%)
+- INFERRED: 4 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,11 @@
 # Community 359
 
-> 25 nodes
+> 27 nodes
 
 ## Key Concepts
 
 - **media_ui_logic.cpp** (27 connections) — `tests/media_ui_logic.cpp`
+- **testAvi()** (10 connections) — `tests/media_ui_logic.cpp`
 - **testMediaUi()** (7 connections) — `tests/media_ui_logic.cpp`
 - **MediaTitle** (6 connections) — `src/util/MediaTitle.hpp`
 - **check()** (6 connections) — `tests/media_ui_logic.cpp`
@@ -21,36 +22,38 @@
 - **testGameDisks()** (3 connections) — `tests/media_ui_logic.cpp`
 - **size_t** (3 connections)
 - **vector** (3 connections)
+- **.frames()** (2 connections) — `src/util/AviWriter.hpp`
 - **string** (2 connections)
 - **string** (1 connections)
 - **label** (1 connections) — `src/gui/SettingsIndex.hpp`
 - **page** (1 connections) — `src/gui/SettingsIndex.hpp`
 - **words** (1 connections) — `src/gui/SettingsIndex.hpp`
 - **rest** (1 connections) — `src/util/MediaTitle.hpp`
-- **title** (1 connections) — `src/util/MediaTitle.hpp`
-- **regex** (1 connections)
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (10 shared connections)
+- [Community 757](Community_757.md) (9 shared connections)
 - [Community 325](Community_325.md) (5 shared connections)
-- [Community 604](Community_604.md) (4 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
+- [Community 604](Community_604.md) (5 shared connections)
 - [Community 183](Community_183.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
 - [Community 4](Community_4.md) (1 shared connections)
 - [Community 49](Community_49.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 628](Community_628.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/SettingsIndex.hpp`
+- `src/util/AviWriter.hpp`
 - `src/util/MediaTitle.hpp`
 - `tests/media_ui_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 63 (94%)
-- INFERRED: 4 (6%)
+- EXTRACTED: 64 (88%)
+- INFERRED: 9 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

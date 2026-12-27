@@ -27,10 +27,9 @@
 
 ## Relationships
 
-- [Community 133](Community_133.md) (4 shared connections)
-- [Community 114](Community_114.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 620](Community_620.md) (1 shared connections)
+- [Community 133](Community_133.md) (5 shared connections)
+- [Community 97](Community_97.md) (3 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
 - [Community 117](Community_117.md) (1 shared connections)
 - [Community 218](Community_218.md) (1 shared connections)
 

@@ -1,78 +1,78 @@
 # Community 183
 
-> 95 nodes
+> 218 nodes
 
 ## Key Concepts
 
+- **algorithm** (192 connections)
+- **Bus.cpp** (140 connections) — `src/core/Bus.cpp`
 - **cstring** (134 connections)
+- **Bus.hpp** (113 connections) — `src/core/Bus.hpp`
 - **cstdlib** (84 connections)
-- **Log.hpp** (65 connections) — `src/util/Log.hpp`
 - **Shifter.cpp** (63 connections) — `src/core/Shifter.cpp`
+- **StateArchive.hpp** (61 connections) — `src/core/StateArchive.hpp`
+- **Scheduler.hpp** (59 connections) — `src/core/Scheduler.hpp`
+- **Fdc.hpp** (49 connections) — `src/io/Fdc.hpp`
+- **YM2149.hpp** (48 connections) — `src/core/YM2149.hpp`
 - **Cpu68k.hpp** (41 connections) — `src/core/Cpu68k.hpp`
 - **VideoGlue.cpp** (38 connections) — `src/core/VideoGlue.cpp`
-- **Blitter.cpp** (32 connections) — `src/core/Blitter.cpp`
-- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **Isp1160.cpp** (27 connections) — `src/io/Isp1160.cpp`
+- **YM2149.cpp** (32 connections) — `src/core/YM2149.cpp`
+- **ipf_image_logic.cpp** (29 connections) — `tests/ipf_image_logic.cpp`
+- **NatFeats.cpp** (29 connections) — `src/core/NatFeats.cpp`
 - **Env.hpp** (27 connections) — `src/util/Env.hpp`
 - **Shifter.hpp** (26 connections) — `src/core/Shifter.hpp`
 - **VideoCounter.cpp** (25 connections) — `src/core/VideoCounter.cpp`
+- **stx_absent_track_logic.cpp** (24 connections) — `tests/stx_absent_track_logic.cpp`
 - **Unknowns.hpp** (24 connections) — `src/util/Unknowns.hpp`
-- **paint_image_logic.cpp** (16 connections) — `tests/paint_image_logic.cpp`
-- **fuzz_devices.cpp** (15 connections) — `tests/fuzz_devices.cpp`
-- **random** (15 connections)
-- **ShifterMixed.cpp** (12 connections) — `src/core/ShifterMixed.cpp`
-- **ShifterInternal.hpp** (11 connections) — `src/core/ShifterInternal.hpp`
-- **spectrum512.cpp** (10 connections) — `tools/spectrum512.cpp`
-- **Dsp56001Core.hpp** (10 connections) — `src/io/Dsp56001Core.hpp`
-- **crossbar_diff.cpp** (10 connections) — `tools/crossbar_diff/crossbar_diff.cpp`
-- **Isp1160.hpp** (10 connections) — `src/io/Isp1160.hpp`
-- **DriveSound.cpp** (10 connections) — `src/audio/DriveSound.cpp`
-- **cstdarg** (10 connections)
-- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- *... and 70 more nodes in this community*
+- **DmaSound.hpp** (22 connections) — `src/core/DmaSound.hpp`
+- **VideoGlue.hpp** (20 connections) — `src/core/VideoGlue.hpp`
+- **stx_sector_dam_logic.cpp** (19 connections) — `tests/stx_sector_dam_logic.cpp`
+- **fdc_timing_logic.cpp** (18 connections) — `tests/fdc_timing_logic.cpp`
+- **fdc_written_marks_logic.cpp** (17 connections) — `tests/fdc_written_marks_logic.cpp`
+- *... and 193 more nodes in this community*
 
 ## Relationships
 
-- [Community 899](Community_899.md) (86 shared connections)
-- [Community 757](Community_757.md) (76 shared connections)
-- [Community 604](Community_604.md) (35 shared connections)
-- [Community 95](Community_95.md) (32 shared connections)
-- [Community 189](Community_189.md) (23 shared connections)
-- [Community 71](Community_71.md) (21 shared connections)
-- [Community 45](Community_45.md) (20 shared connections)
-- [Community 5](Community_5.md) (17 shared connections)
-- [Community 799](Community_799.md) (16 shared connections)
-- [Community 248](Community_248.md) (8 shared connections)
-- [Community 756](Community_756.md) (7 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
+- [Community 899](Community_899.md) (173 shared connections)
+- [Community 757](Community_757.md) (141 shared connections)
+- [Community 604](Community_604.md) (119 shared connections)
+- [Community 593](Community_593.md) (46 shared connections)
+- [Community 14](Community_14.md) (37 shared connections)
+- [Community 802](Community_802.md) (23 shared connections)
+- [Community 27](Community_27.md) (18 shared connections)
+- [Community 756](Community_756.md) (18 shared connections)
+- [Community 189](Community_189.md) (18 shared connections)
+- [Community 71](Community_71.md) (17 shared connections)
+- [Community 13](Community_13.md) (17 shared connections)
+- [Community 42](Community_42.md) (17 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/audio/DriveSound.cpp`
-- `src/core/Blitter.cpp`
+- `src/core/AudioMix.cpp`
+- `src/core/Blitter.hpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/MmuGlue.hpp`
+- `src/core/NatFeats.cpp`
+- `src/core/PsgAdcTap.hpp`
+- `src/core/Scheduler.hpp`
 - `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
 - `src/core/ShifterInternal.hpp`
 - `src/core/ShifterMixed.cpp`
-- `src/core/ShifterPixels.hpp`
+- `src/core/StateArchive.hpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
 - `src/core/VideoCounter.cpp`
 - `src/core/VideoGlue.cpp`
-- `src/io/Dsp56001Core.hpp`
-- `src/io/Dsp56001Disasm.cpp`
-- `src/io/Isp1160.cpp`
-- `src/io/Isp1160.hpp`
-- `src/libretro/EnvGate.cpp`
-- `src/util/Env.cpp`
-- `src/util/Env.hpp`
-- `src/util/Log.cpp`
-- `src/util/Log.hpp`
+- `src/core/VideoGlue.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 765 (98%)
-- INFERRED: 13 (2%)
+- EXTRACTED: 1662 (99%)
+- INFERRED: 11 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

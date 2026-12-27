@@ -1,38 +1,34 @@
 # Community 658
 
-> 13 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **vector** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
+- **CoreLogLevel** (6 connections) — `src/libretro/LogLevel.hpp`
+- **LogLevel.hpp** (5 connections) — `src/libretro/LogLevel.hpp`
+- **coreLogLevel()** (3 connections) — `src/libretro/LogLevel.hpp`
+- **testLogSink()** (3 connections) — `tests/libretro_frontier_logic.cpp`
+- **Debug** (1 connections) — `src/libretro/LogLevel.hpp`
+- **Error** (1 connections) — `src/libretro/LogLevel.hpp`
+- **Info** (1 connections) — `src/libretro/LogLevel.hpp`
+- **Warn** (1 connections) — `src/libretro/LogLevel.hpp`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (5 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 585](Community_585.md) (2 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 604](Community_604.md) (2 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_brg_control_logic.cpp`
+- `src/libretro/LogLevel.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (84%)
-- INFERRED: 4 (16%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

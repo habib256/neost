@@ -1,40 +1,31 @@
 # Community 592
 
-> 15 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **ArrayMemory** (9 connections) — `tests/paint_model_logic.cpp`
+- **.ArrayMemory()** (2 connections) — `tests/paint_model_logic.cpp`
+- **.write()** (2 connections) — `tests/paint_model_logic.cpp`
+- **.read()** (1 connections) — `tests/paint_model_logic.cpp`
+- **size_t** (1 connections)
 - **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **bytes** (1 connections) — `tests/paint_model_logic.cpp`
+- **romFrom** (1 connections) — `tests/paint_model_logic.cpp`
+- **Memory** (1 connections)
 
 ## Relationships
 
-- [Community 593](Community_593.md) (5 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 585](Community_585.md) (2 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 746](Community_746.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_tx_clock_logic.cpp`
+- `tests/paint_model_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (86%)
-- INFERRED: 4 (14%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

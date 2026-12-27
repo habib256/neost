@@ -1,60 +1,59 @@
 # Community 45
 
-> 78 nodes
+> 50 nodes
 
 ## Key Concepts
 
 - **Isp1160** (87 connections) — `src/io/Isp1160.hpp`
-- **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
-- **.cartRead()** (7 connections) — `src/io/Isp1160.hpp`
-- **.writeReg()** (6 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
-- **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::poll()** (5 connections) — `src/io/Isp1160.cpp`
-- **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
-- **.keyEvent()** (4 connections) — `src/io/Isp1160.hpp`
-- **.mouseEvent()** (4 connections) — `src/io/Isp1160.hpp`
-- **.trace()** (4 connections) — `src/io/Isp1160.hpp`
-- **.setClock()** (4 connections) — `src/io/Isp1160.hpp`
-- **.hostReset()** (3 connections) — `src/io/Isp1160.hpp`
-- **.operational()** (3 connections) — `src/io/Isp1160.hpp`
-- **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
-- **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
-- **.softReset()** (3 connections) — `src/io/Isp1160.hpp`
-- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
-- **.updateIrq()** (3 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::hostReset()** (3 connections) — `src/io/Isp1160.cpp`
-- **.is32()** (3 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
-- **Isp1160::softReset()** (3 connections) — `src/io/Isp1160.cpp`
 - **Isp1160::sync()** (3 connections) — `src/io/Isp1160.cpp`
-- **main()** (3 connections) — `tests/fuzz_devices.cpp`
-- *... and 53 more nodes in this community*
+- **.poll()** (2 connections) — `src/io/Isp1160.hpp`
+- **.irqAsserted()** (2 connections) — `src/io/Isp1160.hpp`
+- **.reset()** (1 connections) — `src/io/Isp1160.hpp`
+- **vector** (1 connections)
+- **atl_** (1 connections) — `src/io/Isp1160.hpp`
+- **atlbuflen_** (1 connections) — `src/io/Isp1160.hpp`
+- **atlPending_** (1 connections) — `src/io/Isp1160.hpp`
+- **atlRd_** (1 connections) — `src/io/Isp1160.hpp`
+- **atlWr_** (1 connections) — `src/io/Isp1160.hpp`
+- **bufstat_** (1 connections) — `src/io/Isp1160.hpp`
+- **CHIP_ID** (1 connections) — `src/io/Isp1160.hpp`
+- **clock_** (1 connections) — `src/io/Isp1160.hpp`
+- **cmd_** (1 connections) — `src/io/Isp1160.hpp`
+- **cmdIsWrite_** (1 connections) — `src/io/Isp1160.hpp`
+- **cmdstat_** (1 connections) — `src/io/Isp1160.hpp`
+- **control_** (1 connections) — `src/io/Isp1160.hpp`
+- **DATA_READ** (1 connections) — `src/io/Isp1160.hpp`
+- **devices_** (1 connections) — `src/io/Isp1160.hpp`
+- **dmacfg_** (1 connections) — `src/io/Isp1160.hpp`
+- **fifoRemaining_** (1 connections) — `src/io/Isp1160.hpp`
+- **fmintvl_** (1 connections) — `src/io/Isp1160.hpp`
+- **fmnum_** (1 connections) — `src/io/Isp1160.hpp`
+- **fmrem_** (1 connections) — `src/io/Isp1160.hpp`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 183](Community_183.md) (20 shared connections)
-- [Community 69](Community_69.md) (10 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 53](Community_53.md) (2 shared connections)
+- [Community 462](Community_462.md) (14 shared connections)
+- [Community 552](Community_552.md) (7 shared connections)
+- [Community 698](Community_698.md) (7 shared connections)
+- [Community 100](Community_100.md) (5 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 22](Community_22.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 378](Community_378.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 756](Community_756.md) (1 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/Isp1160.cpp`
 - `src/io/Isp1160.hpp`
-- `tests/fuzz_devices.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 117 (82%)
-- INFERRED: 26 (18%)
+- EXTRACTED: 84 (93%)
+- INFERRED: 6 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

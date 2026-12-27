@@ -1,6 +1,6 @@
 # Community 98
 
-> 77 nodes
+> 75 nodes
 
 ## Key Concepts
 
@@ -29,40 +29,39 @@
 - **drawJoystickWindow()** (11 connections) — `src/gui/DebugWindows.cpp`
 - **drawSymbolTool()** (11 connections) — `src/gui/DebugWindows.cpp`
 - **requestDisassembly()** (11 connections) — `src/gui/DebugWindows.cpp`
-- *... and 52 more nodes in this community*
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 186](Community_186.md) (30 shared connections)
-- [Community 27](Community_27.md) (24 shared connections)
-- [Community 757](Community_757.md) (20 shared connections)
-- [Community 756](Community_756.md) (19 shared connections)
-- [Community 541](Community_541.md) (15 shared connections)
-- [Community 299](Community_299.md) (13 shared connections)
-- [Community 52](Community_52.md) (12 shared connections)
-- [Community 121](Community_121.md) (11 shared connections)
-- [Community 228](Community_228.md) (10 shared connections)
-- [Community 216](Community_216.md) (7 shared connections)
-- [Community 182](Community_182.md) (7 shared connections)
-- [Community 275](Community_275.md) (7 shared connections)
+- [Community 27](Community_27.md) (32 shared connections)
+- [Community 186](Community_186.md) (31 shared connections)
+- [Community 757](Community_757.md) (21 shared connections)
+- [Community 299](Community_299.md) (19 shared connections)
+- [Community 52](Community_52.md) (14 shared connections)
+- [Community 756](Community_756.md) (13 shared connections)
+- [Community 121](Community_121.md) (12 shared connections)
+- [Community 20](Community_20.md) (11 shared connections)
+- [Community 49](Community_49.md) (9 shared connections)
+- [Community 541](Community_541.md) (9 shared connections)
+- [Community 182](Community_182.md) (8 shared connections)
+- [Community 434](Community_434.md) (7 shared connections)
 
 ## Source Files
 
+- `DEV.md`
 - `src/core/BreakList.hpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/NatFeats.hpp`
 - `src/core/Symbols.hpp`
 - `src/gui/AppInit.cpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/DebugWindows.cpp`
 - `src/headless/Server.cpp`
-- `tests/disasm_nav_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 253 (51%)
-- INFERRED: 240 (49%)
+- EXTRACTED: 249 (50%)
+- INFERRED: 251 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

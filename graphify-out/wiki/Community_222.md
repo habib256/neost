@@ -1,60 +1,63 @@
 # Community 222
 
-> 32 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **StxImage.cpp** (59 connections) — `src/io/StxImage.cpp`
-- **vector** (13 connections)
-- **.parse()** (12 connections) — `src/io/StxImage.hpp`
-- **.replaceSttTrack()** (10 connections) — `src/io/StxImage.hpp`
-- **.writeSttSector()** (10 connections) — `src/io/StxImage.hpp`
-- **.hasSttSignature()** (8 connections) — `src/io/StxImage.hpp`
-- **SttField** (7 connections) — `src/io/StxImage.cpp`
-- **.writeSttTrack()** (7 connections) — `src/io/StxImage.hpp`
-- **.isStt()** (6 connections) — `src/io/StxImage.hpp`
-- **rd16le()** (6 connections) — `src/io/StxImage.cpp`
-- **sttRecord()** (6 connections) — `src/io/StxImage.cpp`
-- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
-- **.copyBaseTo()** (5 connections) — `src/io/StxImage.hpp`
-- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
-- **StxImage::parseStt()** (5 connections) — `src/io/StxImage.cpp`
-- **crc16()** (5 connections) — `src/io/StxImage.cpp`
-- **sttDataField()** (5 connections) — `src/io/StxImage.cpp`
-- **sttTrackFromTable()** (5 connections) — `src/io/StxImage.cpp`
-- **data** (5 connections) — `src/io/StxImage.cpp`
-- **.matchesHostOverlay()** (4 connections) — `src/io/StxImage.hpp`
-- **StxImage::sides()** (4 connections) — `src/io/StxImage.cpp`
-- **StxImage::tracksPerSide()** (4 connections) — `src/io/StxImage.cpp`
-- **put16le()** (4 connections) — `src/io/StxImage.cpp`
-- **rd32le()** (4 connections) — `src/io/StxImage.cpp`
-- **sttMatches()** (4 connections) — `src/io/StxImage.cpp`
-- *... and 7 more nodes in this community*
+- **machineIsSte()** (32 connections) — `src/core/MachineType.hpp`
+- **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
+- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
+- **.lineStartAt_()** (9 connections) — `src/core/Machine.hpp`
+- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
+- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlGrid()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
+- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
+- **Shifter::pixelModelFrame()** (4 connections) — `src/core/ShifterMixed.cpp`
+- **.videlVblAt()** (4 connections) — `src/core/Shifter.hpp`
+- **DmaSound::hasTaiShiftRegister()** (3 connections) — `src/core/DmaSound.cpp`
+- **Shifter::pixelClockPhase()** (3 connections) — `src/core/ShifterMixed.cpp`
+- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
+- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
+- **VideoGlue::updateGlueRes()** (3 connections) — `src/core/VideoGlue.cpp`
+- **VideoGlue::vblankAtLine()** (3 connections) — `src/core/VideoGlue.cpp`
+- **.retimeVidelLine_()** (2 connections) — `src/core/Machine.hpp`
+- **.claimsStePads()** (2 connections) — `src/core/Bus.hpp`
+- **VideoGlue::updateGlueState()** (2 connections) — `src/core/VideoGlue.cpp`
+- **border336At** (2 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 546](Community_546.md) (22 shared connections)
-- [Community 67](Community_67.md) (11 shared connections)
-- [Community 787](Community_787.md) (7 shared connections)
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 183](Community_183.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 248](Community_248.md) (2 shared connections)
-- [Community 604](Community_604.md) (2 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 485](Community_485.md) (1 shared connections)
+- [Community 5](Community_5.md) (14 shared connections)
+- [Community 6](Community_6.md) (13 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
+- [Community 183](Community_183.md) (7 shared connections)
+- [Community 752](Community_752.md) (5 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 848](Community_848.md) (5 shared connections)
+- [Community 189](Community_189.md) (5 shared connections)
+- [Community 543](Community_543.md) (5 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.cpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/ShifterMixed.cpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 121 (86%)
-- INFERRED: 20 (14%)
+- EXTRACTED: 55 (44%)
+- INFERRED: 70 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

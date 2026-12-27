@@ -1,6 +1,6 @@
 # Community 213
 
-> 42 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -14,7 +14,6 @@
 - **Sort** (7 connections) — `src/core/Profiler.hpp`
 - **.setProfiler()** (7 connections) — `src/core/Cpu68k.hpp`
 - **.entries()** (7 connections) — `src/core/Profiler.hpp`
-- **testProfilerObservation()** (7 connections) — `tests/debugger_tools_logic.cpp`
 - **sortRows()** (6 connections) — `src/core/Profiler.cpp`
 - **.clear()** (5 connections) — `src/core/Profiler.hpp`
 - **.cycles()** (5 connections) — `src/core/Profiler.hpp`
@@ -29,17 +28,17 @@
 - **App** (3 connections)
 - **unordered_map** (2 connections)
 - **Profiler** (2 connections)
-- *... and 17 more nodes in this community*
+- **Machine** (2 connections)
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (9 shared connections)
-- [Community 228](Community_228.md) (5 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
+- [Community 299](Community_299.md) (7 shared connections)
+- [Community 98](Community_98.md) (4 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
-- [Community 128](Community_128.md) (2 shared connections)
-- [Community 299](Community_299.md) (2 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 604](Community_604.md) (1 shared connections)
 - [Community 66](Community_66.md) (1 shared connections)
 
 ## Source Files
@@ -52,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 71 (70%)
-- INFERRED: 31 (30%)
+- EXTRACTED: 67 (68%)
+- INFERRED: 31 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

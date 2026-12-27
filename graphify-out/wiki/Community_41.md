@@ -1,36 +1,63 @@
 # Community 41
 
-> 12 nodes
+> 52 nodes
 
 ## Key Concepts
 
-- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
-- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
-- **headless_failed()** (6 connections) — `tools/run_hatari_suite.py`
-- **run_case()** (6 connections) — `tools/run_hatari_suite.py`
-- **run_console_case()** (6 connections) — `tools/run_hatari_suite.py`
-- **run_serial_case()** (6 connections) — `tools/run_hatari_suite.py`
-- **main()** (4 connections) — `tools/run_hatari_suite.py`
-- **expected_lines()** (3 connections) — `tools/run_hatari_suite.py`
-- **CompletedProcess** (2 connections)
-- **Path** (2 connections)
-- **Le headless a-t-il échoué ? Son code de sortie était ignoré : une capture…** (1 connections) — `tools/run_hatari_suite.py`
-- **serial/ : le programme émet sur son port, l'octet qui sort doit égaler…** (1 connections) — `tools/run_hatari_suite.py`
+- **MoiraExecFPU_cpp.h** (24 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- **FpuFormat** (18 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.notifyCPCycle()** (17 connections) — `extern/moira/Moira/Moira.h`
+- **.isValidExtFPU()** (13 connections) — `extern/moira/Moira/Moira.h`
+- **.hasExternalFPU()** (10 connections) — `extern/moira/Moira/Moira.h`
+- **CIR** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **IllegalInstruction** (8 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::execFDbcc()** (8 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- **Moira::execFMove()** (8 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- **Moira::execFRestore()** (7 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- **.hasInternalFPU()** (6 connections) — `extern/moira/Moira/Moira.h`
+- **.getPC0()** (6 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execFBcc()** (6 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- **Moira::execFSave()** (6 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- **Moira::execFScc()** (6 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- **Moira::isValidExtFPU()** (6 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- **Moira::execFMovecr()** (5 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- **Moira::execFTrapcc()** (5 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- **Moira::execFUnimplemented()** (5 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- **Moira::readFpuOpEa()** (5 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- **Moira::writeFpuOpRg()** (5 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- **Moira::execFGen()** (4 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- **Moira::execFGeneric()** (4 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- **Moira::execFNop()** (4 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- **Moira::readFpuOp()** (4 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (9 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 562](Community_562.md) (1 shared connections)
+- [Community 2](Community_2.md) (29 shared connections)
+- [Community 112](Community_112.md) (23 shared connections)
+- [Community 63](Community_63.md) (8 shared connections)
+- [Community 16](Community_16.md) (5 shared connections)
+- [Community 8](Community_8.md) (3 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 154](Community_154.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
+- [Community 631](Community_631.md) (1 shared connections)
+- [Community 0](Community_0.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_hatari_suite.py`
+- `extern/moira/Moira/FPU/FPU.h`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- `extern/moira/Moira/MoiraExec_cpp.h`
+- `extern/moira/Moira/MoiraInfo_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 98 (60%)
+- INFERRED: 65 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **Sources de test relevées sur le fer** (12 connections) — `docs/HARDWARE_SOURCES.md`
-- **Pour le TT et le Falcon, le débit mémoire est le seul juge du fer** (5 connections) — `docs/HARDWARE_SOURCES.md`
+- **Débits et mesures du TT et du Falcon** (5 connections) — `docs/HARDWARE_SOURCES.md`
 - **Trois relevés ST/STE nouveaux départagent déjà NeoST et Hatari** (4 connections) — `docs/HARDWARE_SOURCES.md`
 - **Relevés recueillis dans les fils (2026-12-10)** (3 connections) — `docs/HARDWARE_SOURCES.md`
 - **CENTEK, GemBench et les notes de crossbar.c** (2 connections) — `docs/HARDWARE_SOURCES.md`
@@ -29,7 +29,7 @@
 
 ## Relationships
 
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 817](Community_817.md) (1 shared connections)
 

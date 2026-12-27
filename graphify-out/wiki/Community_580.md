@@ -1,37 +1,40 @@
 # Community 580
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **case_ikbd_real_mouse()** (8 connections) — `tools/run_libretro.py`
-- **case_ikbd_state_modes()** (7 connections) — `tools/run_libretro.py`
-- **put_ikbd_rom()** (7 connections) — `tools/run_libretro.py`
-- **ikbd_rom()** (6 connections) — `tools/run_libretro.py`
-- **case_ikbd_netplay()** (5 connections) — `tools/run_libretro.py`
-- **moved()** (1 connections) — `tools/run_libretro.py`
-- **white()** (1 connections) — `tools/run_libretro.py`
-- **follow()** (1 connections) — `tools/run_libretro.py`
-- **Pose la ROM dans system/neost du bac à sable (créé par sandbox).** (1 connections) — `tools/run_libretro.py`
-- **Vrai 6301 : la souris relative déplace le pointeur GEM (image changée), rejouée…** (1 connections) — `tools/run_libretro.py`
-- **États et changement de mode : l'état du vrai 6301 est dans l'état sauvegardé…** (1 connections) — `tools/run_libretro.py`
-- **Netplay : l'hôte joue avec le vrai 6301 ; l'invité, réglé en simulé mais avec…** (1 connections) — `tools/run_libretro.py`
+- **.bootRom()** (8 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::removeMcu()** (5 connections) — `src/io/IkbdMcu.cpp`
+- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.mcuClock()** (3 connections) — `src/io/Ikbd.hpp`
+- **.clockBcd()** (3 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
+- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (9 shared connections)
-- [Community 125](Community_125.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 7](Community_7.md) (5 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 38](Community_38.md) (3 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 764](Community_764.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/IkbdMcu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (65%)
+- INFERRED: 9 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---
