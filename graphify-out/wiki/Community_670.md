@@ -1,34 +1,28 @@
 # Community 670
 
-> 12 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
-- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
-- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttFastRam** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttHd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- **CPpmd7_Context_** (7 connections) — `extern/lzma/Ppmd7.h`
+- **CPpmd7_Context_Ref** (1 connections)
+- **NumStats** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Suffix** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Union2** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Union4** (1 connections) — `extern/lzma/Ppmd7.h`
+- **UInt16** (1 connections)
 
 ## Relationships
 
-- [Community 808](Community_808.md) (7 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
+- [Community 305](Community_305.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
+- `extern/lzma/Ppmd7.h`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -128,8 +128,9 @@ Registres du COMBEL :
   `ori.b #$25,$FFFF8007.w` à `$E0008E`. Bit posé, un accès du blitter coûte cinq cycles de
   16 MHz ([B] Developer Hardware Release Notes du 29 avril 1992), soit 2,5 cycles du
   Scheduler (2 puis 3) ; bit à 0 : quatre cycles comme sur STE ([F]). L’arbitrage garde
-  ses valeurs de 8 MHz ([F]). Bit 3 (« Blitter Flag » selon un commentaire de Hatari) :
-  aucune source primaire, non modélisé. Pendant un blit, le 68030 continue sur ses caches
+  ses valeurs de 8 MHz ([F]). Bit 3 non modélisé. [A] Sur son Falcon sous EmuTOS,
+  [czietz](https://www.atari-forum.com/viewtopic.php?p=484169#p484169) observe un plantage en
+  réactivant le blitter avec ce bit à 1. [Signaux à mesurer](ATARI_FORUM_MESURES.md#registre-de-contrôle-et-contention). Pendant un blit, le 68030 continue sur ses caches
   et attend au premier cycle de bus ([B] MC68030 UM § 7.7 ; § 7.5.3 le dit de HALT,
   étendu au bus cédé [F] ; `Cpu68k.cpp`
   `bus030Cycle`) ; une tranche non-hog rend la main après 64 cycles du 68030 ([F]).
@@ -500,6 +501,12 @@ après le 2026-12-05 au banc : les boucles du tableau bougent d'au plus 2 tours 
 (aucune n'a de MOVEM ; seule la VBL de TOS raccourcit).
 
 ## VIDEL
+
+[A] [Falcon030 de redpixel en RGB](ATARI_FORUM_MESURES.md#fronts-du-videl-en-rgb).
+Sur 37 000 lignes où le créneau de G5 couvre la durée de DE à 12 ns près, le
+passage de DE à la couleur unie prend 19 fronts montants de DOTCK en 256 couleurs
+et un en couleurs directes. Les captures couvrent les largeurs de 320 et 640 pixels.
+Le motif, les seuils et les sondes limitent la portée de cette mesure.
 
 `core/Videl.cpp` prend toute la plage `$FF8200-$FF82FF` et la palette `$FF9800-$FF9BFF`.
 Le Shifter n’intervient plus sur Falcon : il passe la géométrie du VIDEL à la machine,

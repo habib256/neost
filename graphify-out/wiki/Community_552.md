@@ -1,32 +1,39 @@
 # Community 552
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portA** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portB** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **printed** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **psg** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
+- **.attach()** (9 connections) — `src/io/Isp1160.hpp`
+- **.keyEvent()** (4 connections) — `src/io/Isp1160.hpp`
+- **.mouseEvent()** (4 connections) — `src/io/Isp1160.hpp`
+- **.setClock()** (4 connections) — `src/io/Isp1160.hpp`
+- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
+- **main()** (3 connections) — `tests/fuzz_devices.cpp`
+- **function** (2 connections)
+- **path** (2 connections)
+- **string** (1 connections)
+- **Kind** (1 connections)
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 45](Community_45.md) (7 shared connections)
+- [Community 462](Community_462.md) (5 shared connections)
+- [Community 100](Community_100.md) (5 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 604](Community_604.md) (2 shared connections)
+- [Community 53](Community_53.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/psg_odd_write_logic.cpp`
+- `src/io/Isp1160.hpp`
+- `tests/fuzz_devices.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 18 (55%)
+- INFERRED: 15 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

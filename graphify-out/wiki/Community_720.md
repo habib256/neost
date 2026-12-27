@@ -1,30 +1,31 @@
 # Community 720
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **main()** (5 connections) — `tools/run_printer.py`
-- **read_png()** (4 connections) — `tools/run_printer.py`
-- **program()** (3 connections) — `tools/run_printer.py`
-- **check()** (1 connections) — `tools/run_printer.py`
-- **ink()** (1 connections) — `tools/run_printer.py`
-- **Path** (1 connections)
-- **Programme GEMDOS : Bconout(PRN, octet) pour chaque octet de `payload`, puis…** (1 connections) — `tools/run_printer.py`
-- **(largeur, hauteur, rangées RVB) d'un PNG 8 bits RVB non entrelacé (util/Png).** (1 connections) — `tools/run_printer.py`
+- **HeatPause** (5 connections) — `src/core/Bus.hpp`
+- **.heatSink()** (5 connections) — `src/core/Bus.hpp`
+- **.HeatPause()** (2 connections) — `src/core/Bus.hpp`
+- **HeatMap** (2 connections)
+- **.~HeatPause()** (1 connections) — `src/core/Bus.hpp`
+- **saved** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 696](Community_696.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_printer.py`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (73%)
+- INFERRED: 3 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

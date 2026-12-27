@@ -1,52 +1,47 @@
 # Community 373
 
-> 24 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **FalconNvram** (40 connections) — `src/io/FalconNvram.hpp`
-- **.loadBatteryImage()** (4 connections) — `src/io/FalconNvram.hpp`
-- **FalconNvram::batteryImage()** (3 connections) — `src/io/FalconNvram.cpp`
-- **FalconNvram::factoryImage()** (3 connections) — `src/io/FalconNvram.cpp`
-- **FalconNvram::running()** (3 connections) — `src/io/FalconNvram.cpp`
-- **.dividerRunning()** (2 connections) — `src/io/FalconNvram.hpp`
-- **.batteryImage()** (1 connections) — `src/io/FalconNvram.hpp`
-- **.reset()** (1 connections) — `src/io/FalconNvram.hpp`
-- **.byte()** (1 connections) — `src/io/FalconNvram.hpp`
-- **.index()** (1 connections) — `src/io/FalconNvram.hpp`
-- **array** (1 connections)
-- **string** (1 connections)
-- **string_view** (1 connections)
-- **array** (1 connections)
-- **bytes_** (1 connections) — `src/io/FalconNvram.hpp`
-- **fallBackYear_** (1 connections) — `src/io/FalconNvram.hpp`
-- **flags_** (1 connections) — `src/io/FalconNvram.hpp`
-- **held_** (1 connections) — `src/io/FalconNvram.hpp`
-- **lastSecond_** (1 connections) — `src/io/FalconNvram.hpp`
-- **lastTick_** (1 connections) — `src/io/FalconNvram.hpp`
-- **stopped_** (1 connections) — `src/io/FalconNvram.hpp`
-- **synced_** (1 connections) — `src/io/FalconNvram.hpp`
-- **userWritten_** (1 connections) — `src/io/FalconNvram.hpp`
-- **DateTime** (1 connections)
+- **ExtraView** (13 connections) — `src/gui/App.hpp`
+- **Memo** (12 connections) — `src/core/DisasmNav.hpp`
+- **.clear()** (4 connections) — `src/core/DisasmNav.hpp`
+- **View** (2 connections)
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **dataWords** (1 connections) — `src/core/DisasmNav.hpp`
+- **kCap** (1 connections) — `src/core/DisasmNav.hpp`
+- **known** (1 connections) — `src/core/DisasmNav.hpp`
+- **uncertain** (1 connections) — `src/core/DisasmNav.hpp`
+- **addr** (1 connections) — `src/gui/App.hpp`
+- **addrBuf** (1 connections) — `src/gui/App.hpp`
+- **error** (1 connections) — `src/gui/App.hpp`
+- **follow** (1 connections) — `src/gui/App.hpp`
+- **lastFollow** (1 connections) — `src/gui/App.hpp`
+- **memo** (1 connections) — `src/gui/App.hpp`
+- **view** (1 connections) — `src/gui/App.hpp`
+- **wheelRest** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 177](Community_177.md) (18 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 406](Community_406.md) (2 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 647](Community_647.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FalconNvram.cpp`
-- `src/io/FalconNvram.hpp`
+- `src/core/DisasmNav.hpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (94%)
-- INFERRED: 3 (6%)
+- EXTRACTED: 26 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

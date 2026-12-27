@@ -41,11 +41,21 @@ partage du bus avec la vidéo, les états d'attente. Les bancs CoreMark et NemBe
 Le critère « Cyprian » exige que l'attendu vienne du silicium et que le programme puisse être
 rejoué. Les cinq axes de recherche bloquent aux mêmes endroits.
 
-**Les sites de relevés.** Sur atari-forum, les pièces jointes sont réservées aux membres
-connectés : « You do not have the required permissions to view the files attached to this post »
-([atari-forum p=236046](https://www.atari-forum.com/viewtopic.php?p=236046)). Les fils les plus
-riches sont donc lisibles mais pas rejouables sans compte. C'est le cas d'HWTST, des programmes de
-hardscroll de ljbk, des captures NemBench et des schémas d'ijor.
+**Collecte locale du 27 décembre 2026.** Les pièces d’Atari-Forum sont réservées aux membres
+[connectés](https://www.atari-forum.com/viewtopic.php?p=236046). Les archives HWTST, les programmes
+de défilement, les captures de bus du Falcon et les schémas d’ijor sont maintenant accessibles dans
+`extern/datasheets/atari-forum/index.html`, hors Git. Les [mesures et contrôles](ATARI_FORUM_MESURES.md)
+complètent l’inventaire initial avec les relevés YM, DSP, BLITTER, VIDEL et Combel.
+Pour le [68000 sur STE](ATARI_FORUM_MESURES.md#68000-sur-ste), la section 21 donne les durées
+et les phases de Dio. Les [manuels de maintenance](ATARI_FORUM_MESURES.md#timer-b-et-diagnostic-atari)
+de la section 25 décrivent les tests de l’affichage et du MFP sur STF et Mega ST.
+Les sections 27 à 31 ajoutent [quatre modes RGB du Falcon](ATARI_FORUM_MESURES.md#fronts-du-videl-en-rgb),
+les [enregistrements du YM sur STFM et STE](ATARI_FORUM_MESURES.md#signaux-du-ym2149-sur-stfm-et-ste),
+le [tracé du WD1772 et les tables de Troed](ATARI_FORUM_MESURES.md#wd1772-et-glue) et les
+[chiffres de dspmark](ATARI_FORUM_MESURES.md#port-hôte-et-st-ram).
+La section 32 réunit le [banc BLITTIME et les 390 mesures du Mega STE](ATARI_FORUM_MESURES.md#blittime-sur-mega-ste).
+La section 33 contient les [quatre tables d’exceptions du STE](ATARI_FORUM_MESURES.md#exceptions-du-68000-sur-ste).
+La section 34 indique les recherches encore ouvertes et les versions écartées.
 
 **Les suites libres.** Leurs attendus viennent d'un émulateur.
 
@@ -82,8 +92,8 @@ dans le dépôt le 2026-12-10.
 |---|---|---|---|---|
 | Hatari `tests/buserror/results` : `st`, `mst4`, `ste`, `mste4` | 1040 STF, Mega ST4, STE, Mega STE (carte VME Crazy Dots) | [A] tiers, révision des puces non consignée | GPL-2.0+ | Rejoué de bout en bout : `tools/run_hatari_suite.py`, 8 cas `hardware` |
 | Hatari `tests/buserror/results` : `tt_{b,w}`, `fal_{c,n}_{b,w}` | TT sous TOS 3.06 ; Falcon en mode compatible et en mode normal | [A] tiers ; `fal_n` corrigé à la main en 2021 | GPL-2.0+ | Rejoué de bout en bout depuis le 2026-12-10 : `run_hatari_suite.py`, six cas `hardware` sous EmuTOS 512 ; le mode compatible passe par un programme AUTO qui efface le bit 5 de `$FF8007`. Le selftest garde aussi l'empreinte FNV-1a du décodage |
-| HWTST de ljbk, horloges CPU/MFP et rapport de vitesse du Mega STE | Mega STE, STE, STF, Mega ST4 | [A] tiers | Aucune ; pièce jointe réservée aux membres | `tools/run_hwtst_loop.py`, `hardware`. La boucle reconstruite est [F] |
-| Table YM 16×16×16 de Paulo Simoes | « real ST/STF » | [A] déclaré, transmis par [D] | GPL-2.0 (copie Hatari) | Table par défaut de `YM2149.cpp`, citée [D] |
+| HWTST de ljbk, horloges CPU/MFP et rapport de vitesse du Mega STE | Mega STE, STE, STF, Mega ST4 | [A] tiers | Exemplaires locaux | `tools/run_hwtst_loop.py`, `hardware` pour le rapport. [Boucle de la v004 et essai local](ATARI_FORUM_MESURES.md#mega-ste-et-hwtst) [F] |
+| Table YM 16×16×16 de Paulo Simoes | 1040 STF, TOS 1.0 UK | [A] tables brutes de ljbk | GPL-2.0 pour la copie Hatari | [4 096 niveaux ST Replay vérifiés](ATARI_FORUM_MESURES.md#ym2149) |
 | WSDETECT de Troed | ST, wakestates | Attendus tirés du source, échelon `rom` | CC0 | `tools/run_wsdetect.py`, 7 cas |
 | Images Pasti `.stx` | Lecture du WD1772 sur ST | [A] pour le contenu, [C] pour le format | Images surtout commerciales | Lecteur STX |
 | Cartouche Field Service du Mega STE | Mega STE | [C] | ROM Atari, média privé | `run_megaste_diag.py`, échelon `rom` |
@@ -270,8 +280,8 @@ ljbk décrit même un protocole pour forcer WS2 : tenir le reset à chaud pendan
 
 Aujourd'hui, NeoST ne juge ce hardscroll que contre le RTL GSTMCU (`rtl_lomedlo`, grade [D]).
 **Limite.** Les états « à bandes » ne sont modélisés par aucun émulateur connu : un étalon ne
-garderait que les cas stables, jugés qualitativement (plans décalés ou non). Les binaires
-demandent un compte du forum, et aucune licence n'est énoncée.
+garderait que les cas stables, jugés qualitativement (plans décalés ou non). Le lot de ljbk est conservé dans
+`02-Hardscroll/p236184/beeshft3.zip` avec sa [provenance](https://www.atari-forum.com/viewtopic.php?p=236184#p236184).
 
 Un fait isolé s'y ajoute, de grade [A] en une phrase. Steven Seagal a mis à 1 le bit 0 de
 `$FF820A` (synchro externe) sur un STE avec un moniteur CRT : « instant black display, reset
@@ -284,8 +294,7 @@ confirmer.
 
 **La loi de volume YM de gwEm.** Gareth Morris l'a mesurée « on my Atari Mega2 ST and a Tektronic
 digital oscilloscope », sur une voie seule, normalisée à $F = 1. Ses 16 valeurs vont de .000 à
-1.00 ($8 = .069, $C = .287, $E = .648). C'est le seul relevé YM publié avec sa machine et son
-instrument, grade [A], sans licence : versionnable avec attribution (règle du projet)
+1.00 ($8 = .069, $C = .287, $E = .648). Relevé de grade [A], sans licence : versionnable avec attribution (règle du projet)
 ([Alive 9](https://alive.atari.org/alive9/ymvolum.php)). Le selftest `testYmFixedVolume` compare les 16 niveaux via la sortie brute du générateur. Il ne juge pas le
 mélange des voies, que couvre la table Simoes déjà intégrée.
 
@@ -304,11 +313,11 @@ Pomarède restent de l'[A] déclaré, sans programme publié, transmis par [D]. 
 `fdc.c`, `acia.c` (« measured on a real 520 STF »), `ikbd.c` et `dmaSnd.c`
 ([Hatari](https://github.com/hatari/hatari)). Ils se transforment en sondes NeoST, pas en étalons.
 
-## Pour le TT et le Falcon, le débit mémoire est le seul juge du fer
+## Débits et mesures du TT et du Falcon
 
-Aucun programme de test VIDEL, DSP, Crossbar, SCSI, SCC ou PMMU n'a été trouvé avec une sortie
-relevée sur un TT ou un Falcon. Il ne reste que des **benchmarks chiffrés sur des machines
-nommées**. Ils sont grossiers, mais de grade A, et c'est précisément ce que NeoST n'a pas.
+Aux débits mémoire s’ajoutent les [chronogrammes Falcon](ATARI_FORUM_MESURES.md#falcon-et-combel)
+et les [relevés du DSP et du SSI](ATARI_FORUM_MESURES.md#dsp56001-et-ssi). Les conditions de
+chaque test déterminent les chiffres comparables, en particulier le mode vidéo et le cache.
 
 ### NemBench 2.1, le plus riche
 
@@ -405,9 +414,13 @@ SNDINT selon le bit 0 de `$FF8900` et sur le mode boucle verrouillé pendant le 
 l'[A] relayé sans programme, déjà citées [D] dans `Crossbar.cpp`
 ([crossbar.c @ 36a8acf0](https://github.com/hatari/hatari/blob/36a8acf02bb3f08749d1a4db165f85328e60793b/src/falcon/crossbar.c)).
 
-**Le prochain saut de grade (B, pas A)** viendra du décapsulage du VIDEL. Sa puce est délayée et le
-Combel est « fully traced » au 16 octobre 2026. La netlist est annoncée, mais pas encore publiée
-([mikrosk.github.io/decap](https://mikrosk.github.io/decap)).
+**Décapsulation.** [ijor a publié la netlist du Combel](https://www.atari-forum.com/viewtopic.php?p=504492#p504492)
+le 8 novembre 2026. Le fichier SPICE est une reconstruction [D], avec paramètres électriques
+génériques. [Brochage et contrôle sur le bus](ATARI_FORUM_MESURES.md#accès-ram).
+Pour le VIDEL, la collecte contient la photo du silicium, le tracé et des schémas partiels.
+La netlist reste à retrouver sur le [site du projet](https://mikrosk.github.io/decap/) ou auprès des auteurs.
+Les [relevés de DE, G5 et VREQ](ATARI_FORUM_MESURES.md#fronts-du-videl-en-rgb) permettent déjà de
+contrôler l’ordre des événements sur les lignes actives de quatre modes.
 
 ### Documents d'usine du Falcon et du TT (2026-12-27)
 
@@ -458,7 +471,7 @@ grade [E] sans licence
 | NemBench 2.1 | Falcon, TT | [A] | Freeware sans licence (D. Little) : avec attribution | Rejoué : lecture des trois débits sur la console TOS | Aucune |
 | GEMBench 6, jeux d'exxos | ST, STE, Mega STE, TT, Falcon | [A] rapporté | Usage personnel non lucratif : jamais versionné | Rejoué : `run_gembench.py`, huit relevés, quinze essais | Aucune pour les valeurs |
 | CENTEK `bench.zip` | Falcon | [A] « ORIGINAL F030 », [E] analyse | Publication interdite sans accord écrit | Comparaison de chiffres | R. Czuba, pour versionner |
-| Hardscroll de ljbk | STF WS1-4 | [A] texte | Aucune ; binaires réservés aux membres | Moyen : compte atari-forum ou réécriture | Aucune ; pièces jointes à rapatrier par l'auteur du projet |
+| Hardscroll de ljbk | STF WS1-4 | [A] texte | Lot de ljbk disponible localement | Moyen, qualifier les cas stables par wakestate | Aucune annoncée |
 | `$FF820A` bit 0 sur STE | STE | [A] une phrase | Fait citable | Très faible | Aucune |
 | cputest, cible Atari | ST à Falcon | [D] | GPL-2.0 | Moyen : générer les données, lire l'écran | Aucune |
 | `div68kCycleAccurate.c` | 68000 | [E] | GPL-2.0+ | Faible : oracle dans le selftest | Aucune |
@@ -534,8 +547,8 @@ between the two sections ».
 
 ## Relevés recueillis dans les fils (2026-12-10)
 
-Recueillis en invité dans le texte des fils d'atari-forum ; les pièces jointes (programmes,
-images) restent à rapatrier connecté (`TODO.md` § 5, « Pièces jointes atari-forum à rapatrier »).
+Les textes lus en invité ont été complétés le 27 décembre 2026 par les pièces accessibles sur
+le forum. Voir les [résultats du rejeu local](ATARI_FORUM_MESURES.md#mega-ste-et-hwtst).
 
 ### HWTST de Paulo Simoes (ljbk)
 
@@ -573,19 +586,20 @@ ne contient aucun programme de test.
 
 | Message | Date | Contenu | Résultats réels publiés |
 |---|---|---|---|
-| t=11630 **p=96197** | 2007-07-28 | Premier test CPU/BLiTTER : MULU préchargé pendant un blit lancé par `move.b`, `asl` ou `add.w`. « works properly the only on real STE! » | Capture d'un STE réel jointe (derrière connexion) |
+| t=11630 **p=96197** | 2007-07-28 | Premier test CPU/BLiTTER : MULU préchargé pendant un blit lancé par `move.b`, `asl` ou `add.w`. « works properly the only on real STE! » | Capture du STE dans `03-Blitter/p96197/` |
 | t=24488 p=224344 | 2013-01-22 | « simple blitter test » : halftone vers palette, barres colorées | Image jointe |
 | t=26988 p=259999 | 2014-10-14 | Test de débit HOG/BLIT ([A] texte) | **Falcon 030 16 MHz** : HOG 17,9 s, BLIT 69,7 s ; **1040 STE** : HOG 26,5 s, BLIT 58,5 s pour 52 Mo. Le fil complet est sur Google Groups pl.comp.sys.atari (`kuSUc8aS9xk`) |
 | t=30908 p=313060 | 2017-03-05 | PRG et capture d'un STE réel (MULU ∥ blit) | « Steem shows two more black stripes than real hardware » |
 | t=30908 p=313181 | 2017-03-06 | `BLiT_H6a.JPG` | « on the STE every BLiTTER pass starts every 130 bus cycles » |
-| t=30908 p=313292 | 2017-03-07 | `BLiT_H6a4c.png` (BLIT retardé par 30 × DIVS) | « delays the BLiTTER pass by about 8.5 raster lines (about 4456 CPU cycles) » ; p=313395 : « real hardware - 1040 STE ». **La variante `4c` manque à NeoST**, qui a `4f` et `4h` |
-| t=45254 **p=484606** | 2025-08-21 | `FalconBLiTTER.zip` : `BLT_HO_C.TOS`, `BLT_NH.TOS`, `BLT_NH_C.TOS`, **avec le source** | **Traces d'analyseur logique d'un Falcon réel** (redpixel, p=484654), sur des liens OneDrive publics (liste ci-dessous). ijor, p=484666 : « Blitter bus cycles take 5 clock cycles » sur Falcon. Capture `Logic_BLiTTER_HOG_Cache.png` en p=484661 |
+| t=30908 p=313292 | 2017-03-07 | `BLiT_H6a4c.png` (BLIT retardé par 30 × DIVS) | « delays the BLiTTER pass by about 8.5 raster lines (about 4456 CPU cycles) » ; p=313395 : « real hardware - 1040 STE ». Variante `4c` et images du STE et de Steem dans `03-Blitter/p313292/` |
+| t=45254 **p=484606** | 2025-08-21 | `FalconBLiTTER.zip` : `BLT_HO_C.TOS`, `BLT_NH.TOS`, `BLT_NH_C.TOS`, **avec le source** | **Traces d'analyseur logique d'un Falcon réel** (redpixel, p=484654), dans `04-Falcon-blitter/p484654/` ([corrections de mode](ATARI_FORUM_MESURES.md#corrections-de-câblage-et-de-mode)). ijor, p=484666 : « Blitter bus cycles take 5 clock cycles » sur Falcon. Capture `Logic_BLiTTER_HOG_Cache.png` en p=484661 |
 | t=40138 **p=412763** (ijor) | 2021-02-17 | « Blitter version test » : compte les mots d'une passe non-HOG | **0040 ou 003F selon le fondeur**, une vingtaine de machines réelles. 003F : blitters SGS-Thomson C101643-011 (czietz : 1040STfm datecode 9018 ; 1040STE datecode 8942), Mega STe, Mega ST 1. 0040 : National MM9092V, IST, la plupart des STE. Hatari rend 003F ; MiST et MiSTer 0040. Textes dans `atari-forum_t40138*_posts.txt` |
 | t=46862 **p=506829** (Darren Birks) | 2026-12-06 | `BLITBUG.PRG` : niveau de GPIP3 (fin de blit) avant, pendant et après un blit | **Ligne inversée sur les STE et Mega STE à GSTMCU+blitter intégré C302183-001** (DaveHarrison, czietz p=506923 sur Mega STE, neanderthal p=507017). Normale sur blitter externe. Cyprian (p=506896) : sans objet sur Falcon, où GPIP3 sert au DSP. Fil de décembre 2026, [A] tiers, **nouveau pour NeoST** |
 
 ## Dossier de mesure Falcon et STE
 
-Récupérer [DSPBench 3.0b](https://www.leonik.net/dml/sec_nemb.py) chez son auteur.
+Le kit est prêt dans `extern/datasheets/atari-forum/18-Bancs/terrain/`. Pour le régénérer,
+utiliser `18-Bancs/dspb300b.zip` ou [DSPBench 3.0b chez son auteur](https://www.leonik.net/dml/sec_nemb.py).
 La commande suivante crée un dossier local neuf, vérifie l’archive, extrait le programme
 et produit les deux disquettes STE, leurs empreintes et les feuilles de relevés vierges.
 

@@ -1,39 +1,36 @@
 # Community 575
 
-> 16 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **fitPalette()** (9 connections) — `src/util/PaintImage.cpp`
-- **Color** (9 connections) — `src/util/PaintImage.cpp`
-- **Sample** (8 connections) — `src/util/PaintImage.cpp`
-- **PaletteFit** (6 connections) — `src/util/PaintImage.cpp`
-- **makeHistogram()** (6 connections) — `src/util/PaintImage.cpp`
-- **nearest()** (6 connections) — `src/util/PaintImage.cpp`
-- **colorWord()** (4 connections) — `src/util/PaintImage.cpp`
-- **distance()** (4 connections) — `src/util/PaintImage.cpp`
-- **wordColor()** (4 connections) — `src/util/PaintImage.cpp`
-- **.mean()** (3 connections) — `src/util/PaintImage.cpp`
-- **.add()** (2 connections) — `src/util/PaintImage.cpp`
-- **colors** (1 connections) — `src/util/PaintImage.cpp`
-- **count** (1 connections) — `src/util/PaintImage.cpp`
-- **error** (1 connections) — `src/util/PaintImage.cpp`
-- **color** (1 connections) — `src/util/PaintImage.cpp`
-- **count** (1 connections) — `src/util/PaintImage.cpp`
+- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **DateTime** (2 connections)
+- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Rtc** (1 connections)
 
 ## Relationships
 
-- [Community 191](Community_191.md) (15 shared connections)
-- [Community 683](Community_683.md) (5 shared connections)
+- [Community 70](Community_70.md) (3 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/PaintImage.cpp`
+- `tests/rtc_long_elapsed_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

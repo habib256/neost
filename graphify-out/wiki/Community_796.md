@@ -1,32 +1,27 @@
 # Community 796
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Rig** (8 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.Rig()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.video()** (2 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **unique_ptr** (1 connections)
-- **Machine** (1 connections)
-- **machine** (1 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **retro_vr_hand** (5 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_HAND_COUNT** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_HAND_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_HAND_LEFT** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_HAND_RIGHT** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 604](Community_604.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 578](Community_578.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/machine_fdc_media_vbl_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (82%)
-- INFERRED: 2 (18%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

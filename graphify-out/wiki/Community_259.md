@@ -1,45 +1,50 @@
 # Community 259
 
-> 25 nodes
+> 27 nodes
 
 ## Key Concepts
 
 - **NeoSTActivity.java** (10 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
 - **NeoSTActivity** (8 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
 - **.isMcuRom()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::isMcuRom()** (6 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::setMcuRom()** (6 connections) — `src/io/IkbdMcu.cpp`
 - **Ce qui se bascule** (5 connections) — `docs/LLE_HLE.md`
 - **.onActivityResult()** (4 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
-- **LLE ou HLE : à quel niveau NeoST émule chaque partie** (4 connections) — `docs/LLE_HLE.md`
+- **.resetMcu()** (3 connections) — `src/io/Ikbd.hpp`
 - **.serializeMcu()** (3 connections) — `src/io/Ikbd.hpp`
 - **.copyKeyboardRom()** (3 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
 - **La ROM système** (3 connections) — `packaging/android/README.md`
 - **Vrai processeur du clavier** (3 connections) — `packaging/android/README.md`
+- **.readMatrix()** (2 connections) — `src/io/IkbdMcu.cpp`
 - **.getLibraries()** (2 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
+- **size_t** (2 connections)
 - **android.content.Intent** (2 connections)
 - **android.net.Uri** (2 connections)
 - **org.libsdl.app.SDLActivity** (2 connections)
 - **Override** (2 connections)
 - **.pickKeyboardRom()** (1 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
-- **Classer une partie** (1 connections) — `docs/LLE_HLE.md`
-- **L'échelle** (1 connections) — `docs/LLE_HLE.md`
 - **Réglages du TT030 et du Falcon030** (1 connections) — `packaging/android/README.md`
 - **activitynotfoundexception** (1 connections)
 - **file** (1 connections)
 - **fileoutputstream** (1 connections)
 - **inputstream** (1 connections)
-- **log** (1 connections)
-- **outputstream** (1 connections)
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (3 shared connections)
+- [Community 7](Community_7.md) (5 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
 - [Community 568](Community_568.md) (1 shared connections)
 - [Community 434](Community_434.md) (1 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 538](Community_538.md) (1 shared connections)
+- [Community 205](Community_205.md) (1 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 838](Community_838.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,11 +52,12 @@
 - `packaging/android/README.md`
 - `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
 - `src/io/Ikbd.hpp`
+- `src/io/IkbdMcu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (78%)
-- INFERRED: 9 (22%)
+- EXTRACTED: 41 (80%)
+- INFERRED: 10 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

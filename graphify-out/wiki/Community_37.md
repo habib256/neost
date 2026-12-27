@@ -1,6 +1,6 @@
 # Community 37
 
-> 69 nodes
+> 71 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
 - **sysvars()** (7 connections) — `tools/run_libretro.py`
 - **free_program()** (7 connections) — `tools/run_libretro.py`
-- *... and 44 more nodes in this community*
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (24 shared connections)
-- [Community 118](Community_118.md) (15 shared connections)
-- [Community 39](Community_39.md) (11 shared connections)
+- [Community 646](Community_646.md) (27 shared connections)
+- [Community 32](Community_32.md) (15 shared connections)
 - [Community 125](Community_125.md) (9 shared connections)
+- [Community 39](Community_39.md) (9 shared connections)
+- [Community 252](Community_252.md) (8 shared connections)
 - [Community 113](Community_113.md) (7 shared connections)
-- [Community 252](Community_252.md) (7 shared connections)
+- [Community 118](Community_118.md) (7 shared connections)
+- [Community 562](Community_562.md) (6 shared connections)
 - [Community 729](Community_729.md) (6 shared connections)
-- [Community 783](Community_783.md) (4 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
 - [Community 87](Community_87.md) (4 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 696](Community_696.md) (3 shared connections)
+- [Community 783](Community_783.md) (2 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
 
 ## Source Files
 
@@ -55,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 177 (66%)
+- EXTRACTED: 181 (66%)
 - INFERRED: 92 (34%)
 - AMBIGUOUS: 0 (0%)
 

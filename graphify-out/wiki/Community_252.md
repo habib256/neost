@@ -1,6 +1,6 @@
 # Community 252
 
-> 86 nodes
+> 84 nodes
 
 ## Key Concepts
 
@@ -25,39 +25,38 @@
 - **main()** (5 connections) — `packaging/make_icon.py`
 - **fsck()** (5 connections) — `tools/run_fat32.py`
 - **prg()** (5 connections) — `tools/run_fat32.py`
-- **bars_program()** (5 connections) — `tools/run_libretro.py`
 - **neost()** (5 connections) — `tools/run_steem.py`
 - **report_timing()** (5 connections) — `tools/run_steem.py`
 - **watchdog()** (5 connections) — `tools/run_steem.py`
-- *... and 61 more nodes in this community*
+- **render_tile()** (4 connections) — `packaging/make_icon.py`
+- *... and 59 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (26 shared connections)
+- [Community 696](Community_696.md) (23 shared connections)
 - [Community 3](Community_3.md) (9 shared connections)
-- [Community 37](Community_37.md) (7 shared connections)
-- [Community 562](Community_562.md) (6 shared connections)
+- [Community 37](Community_37.md) (8 shared connections)
+- [Community 176](Community_176.md) (7 shared connections)
+- [Community 349](Community_349.md) (5 shared connections)
 - [Community 565](Community_565.md) (3 shared connections)
 - [Community 268](Community_268.md) (3 shared connections)
 - [Community 51](Community_51.md) (3 shared connections)
-- [Community 176](Community_176.md) (2 shared connections)
-- [Community 424](Community_424.md) (2 shared connections)
-- [Community 646](Community_646.md) (2 shared connections)
-- [Community 118](Community_118.md) (2 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
 
 ## Source Files
 
 - `packaging/make_icon.py`
 - `tools/check_compare_titles.py`
 - `tools/run_fat32.py`
-- `tools/run_libretro.py`
 - `tools/run_steem.py`
 - `tools/steem_timing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 213 (97%)
+- EXTRACTED: 210 (97%)
 - INFERRED: 7 (3%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,62 +1,69 @@
 # Community 120
 
-> 52 nodes
+> 79 nodes
 
 ## Key Concepts
 
+- **main()** (102 connections) — `src/headless/main_headless.cpp`
 - **Rewind** (45 connections) — `src/core/Rewind.hpp`
+- **testMediaState()** (27 connections) — `tests/libretro_frontier_logic.cpp`
 - **.onFrame()** (18 connections) — `src/core/Rewind.hpp`
 - **.blocker()** (17 connections) — `src/core/Rewind.hpp`
+- **handleQuickState()** (15 connections) — `src/gui/AppLoop.cpp`
 - **Rewind.cpp** (15 connections) — `src/core/Rewind.cpp`
 - **.restore()** (14 connections) — `src/core/Rewind.hpp`
 - **.stepBack()** (12 connections) — `src/core/Rewind.hpp`
 - **drawRewindWindow()** (12 connections) — `src/gui/RewindWindow.cpp`
+- **consumeSessionRequests()** (11 connections) — `src/gui/AppLoop.cpp`
 - **Snap** (9 connections) — `src/core/Rewind.hpp`
 - **.stepTo()** (9 connections) — `src/core/Rewind.hpp`
+- **.count()** (9 connections) — `src/core/Rewind.hpp`
+- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
+- **parseFalconCpu()** (8 connections) — `src/core/MachineType.hpp`
+- **falconCpuName()** (7 connections) — `src/core/MachineType.hpp`
 - **Machine** (6 connections)
+- **.render()** (5 connections) — `src/audio/DriveSound.hpp`
 - **.dropIrreversible()** (5 connections) — `src/core/Rewind.hpp`
+- **.onEvent()** (5 connections) — `src/audio/DriveSoundMix.hpp`
 - **.enabled()** (5 connections) — `src/core/Rewind.hpp`
 - **.secondsAgo()** (5 connections) — `src/core/Rewind.hpp`
 - **.setBudget()** (5 connections) — `src/core/Rewind.hpp`
-- **.stxWrites()** (4 connections) — `src/io/Fdc.hpp`
-- **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
-- **.picture()** (4 connections) — `src/core/Rewind.hpp`
-- **pictureTexture()** (4 connections) — `src/gui/RewindWindow.cpp`
-- **size_t** (4 connections)
-- **size_t** (3 connections)
-- **string** (3 connections)
-- **.trim()** (2 connections) — `src/core/Rewind.hpp`
-- **.stxCommandActive()** (2 connections) — `src/io/Fdc.hpp`
-- **Rewind::clear()** (2 connections) — `src/core/Rewind.cpp`
-- **.taken()** (2 connections) — `src/core/Rewind.hpp`
-- *... and 27 more nodes in this community*
+- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (11 shared connections)
-- [Community 36](Community_36.md) (8 shared connections)
+- [Community 49](Community_49.md) (27 shared connections)
+- [Community 604](Community_604.md) (23 shared connections)
+- [Community 10](Community_10.md) (15 shared connections)
+- [Community 319](Community_319.md) (10 shared connections)
+- [Community 36](Community_36.md) (10 shared connections)
+- [Community 160](Community_160.md) (9 shared connections)
 - [Community 428](Community_428.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 49](Community_49.md) (5 shared connections)
-- [Community 160](Community_160.md) (5 shared connections)
-- [Community 65](Community_65.md) (4 shared connections)
-- [Community 392](Community_392.md) (3 shared connections)
-- [Community 248](Community_248.md) (3 shared connections)
-- [Community 604](Community_604.md) (2 shared connections)
-- [Community 423](Community_423.md) (2 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
+- [Community 100](Community_100.md) (7 shared connections)
+- [Community 290](Community_290.md) (7 shared connections)
+- [Community 875](Community_875.md) (6 shared connections)
+- [Community 248](Community_248.md) (4 shared connections)
 
 ## Source Files
 
+- `src/audio/DriveSound.hpp`
+- `src/audio/DriveSoundMix.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 - `src/core/Rewind.cpp`
 - `src/core/Rewind.hpp`
+- `src/gui/AppLoop.cpp`
 - `src/gui/RewindWindow.cpp`
+- `src/headless/main_headless.cpp`
 - `src/io/Fdc.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 89 (57%)
-- INFERRED: 67 (43%)
+- EXTRACTED: 180 (51%)
+- INFERRED: 173 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

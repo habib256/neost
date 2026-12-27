@@ -1,46 +1,42 @@
 # Community 296
 
-> 19 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **ColumnImage** (20 connections) — `src/core/HeatMapView.hpp`
-- **HeatCell** (9 connections) — `src/core/HeatMapView.hpp`
-- **glowBounds()** (3 connections) — `src/core/HeatMapView.cpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **column** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty0** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty1** (1 connections) — `src/core/HeatMapView.hpp`
-- **h** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledX** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledY** (1 connections) — `src/core/HeatMapView.hpp`
-- **px** (1 connections) — `src/core/HeatMapView.hpp`
-- **w** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
-- **x1** (1 connections) — `src/core/HeatMapView.hpp`
-- **y0** (1 connections) — `src/core/HeatMapView.hpp`
-- **y1** (1 connections) — `src/core/HeatMapView.hpp`
-- **bg** (1 connections) — `src/core/HeatMapView.hpp`
-- **flags** (1 connections) — `src/core/HeatMapView.hpp`
-- **k** (1 connections) — `src/core/HeatMapView.hpp`
+- **Mesures Atari-Forum pour NeoST** (11 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **Falcon et Combel** (7 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **68000 sur STE** (2 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **DSP56001 et SSI** (2 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **Mega STE et HWTST** (2 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **Accès RAM** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **Autres expériences à reproduire** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **BLITTIME sur Mega STE** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **Corrections de câblage et de mode** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **Exceptions du 68000 sur STE** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **Fronts du VIDEL en RGB** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **Port hôte et ST-RAM** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **Registre de contrôle et contention** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **Rejouer les contrôles** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **Retours de f030probe** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **Signaux du YM2149 sur STFM et STE** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **Timer B et diagnostic Atari** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **VIDEL et jeux de registres** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **WD1772 et GLUE** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **YM2149** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
 
 ## Relationships
 
-- [Community 46](Community_46.md) (5 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
-- [Community 146](Community_146.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `docs/ATARI_FORUM_MESURES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 # /init (ASCII : c'est un littéral bytes). Le réseau ne démarre que si NeoST a branché
-# l'EtherNEC et le disque (tools/run_linux.py --net), aux adresses fixes du NAT de NeoST
+# une interface Ethernet et le disque (tools/run_linux.py --net), aux adresses fixes du NAT de NeoST
 # (docs/EXTENSIONS.md) : invité 10.0.2.15, passerelle 10.0.2.2. dropbear -B accepte root
 # sans mot de passe : run_linux.py ne publie le port que sur 127.0.0.1 de l'hôte.
 # Le ping vers la passerelle fait connaître l'adresse MAC de l'invité au NAT, qui

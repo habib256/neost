@@ -585,64 +585,34 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
 - **Bordures OSSC : mesures à obtenir** · P2 ⏸ matériel · [F → A] — Avec `OSSC224.ST`, mesurer dans la même prise la gauche de la ligne à 224 octets et celle du fond juste au-dessus de ST-LOW. Avec `OSSCVERT.ST`, capturer le champ entier jusqu’au retour au noir. Les lignes 308 et 309 y sont noires chez NeoST depuis le 2026-12-26 ([B] ST-4081 f. 30), de la couleur du fond selon la supposition de DHS : c’est le point à lire en premier. Pour attribuer les délais internes ou étendre le modèle à d’autres stabilisateurs, dater RGB, DE et XBLANK sur la même ligne et noter la révision de carte. [Protocole et disquettes](docs/HARDWARE_SOURCES.md#refaire-les-deux-acquisitions-sur-ste)
 
 - **Kit de mesure pour les possesseurs de TT, Falcon et Mega STE** · P2 ⭘ *(proposé)* · [F → A] — réunir les cartouches de mesure du TT ([guide](docs/TT_BRINGUP.md#relever-les-alias-sur-une-carte-2--2-mio)) et le [protocole de l'IACK](docs/MFP_IACK_MEASUREMENT.md) en une image disque à lancer sur la machine, qui écrit un rapport (machine, révision, relevés) à renvoyer. Chaque relevé reçu monte des items du § 1 et du § 3 au grade A. Communication publique : constats et mode d'emploi, sans promesse.
-- **Pièces jointes atari-forum à rapatrier (connecté)** · P2 ⏸ utilisateur · → `hardware` — introuvables sur les
-  miroirs publics (Wayback compris) le 2026-12-10. Par priorité :
-  1. HWTST : t=24862 p=229310 (v004), p=229264 (v003), p=229221 (v2A), p=229120 ; t=24853
-     p=229092, p=229069, p=229063, p=229009 (photo du quartz 32,02840 MHz) ;
-  2. hardscroll de ljbk : t=24855 p=236184 d'abord, puis p=236047, 236038, 235998, 235590,
-     235571 (WAKE_UP), 233392 et 233406 (4bit.prg d'origine et V05), 236067, 235779, 235815 ;
-  3. tests blitter de Cyprian : t=30908 p=313060, 313181, 313292 (`BLiT_H6a4c`) ; t=11630 p=96197
-     (2007, capture d'un STE réel) ; t=24488 p=224344 ; t=26988 p=259999 (débit HOG/BLIT) ;
-  4. Falcon : t=45254 p=484606 (`FalconBLiTTER.zip`, source) et les traces OneDrive de p=484654 ;
-  5. t=40138 p=412763 (version du blitter, ijor) ; t=46862 p=506829 (`BLITBUG.PRG`) ;
-  6. GLUE et overscan : p=76105, fil « 68000 clock cycles table » (programmes de bascules
-     d'overscan et relevés sur STF et STE réels, par wakestate : « 44 cases… none of these 24
-     work on my STF ») ; p=238938 (début de ligne haute résolution 4 cycles plus tôt sur STE,
-     fil à lire : bloqué par Cloudflare en invité) ;
-  7. blitter : t=38994, « STE Blitter » (65 accès sur STE, 66 sur Mega STE, à lire) ;
-  8. NemBench : p=233999 et p=234074 (capture `Falcon 030 Magnum.jpg`, Falcon à carte Magnum) ;
-  9. YACHT (table de cycles du 68000 de Nemesis, 2013) : t=24710 ;
-  10. decap du Falcon (mikro) : t=45152, p=486755, p=502155 (photos et netlist du VIDEL et du
-      Combel, quand elles seront publiées) ; decap ST d'ijor : item « Pièces jointes des fils
-      decap d'atari-forum » ci-dessus (t=29658, t=30241).
-  Sans licence déclarée : versionnables tels quels avec attribution (règle ci-dessus). Une fois
-  rapatriés : `disks/etalons/<auteur>/` avec `README.txt` (source, empreinte), comme Cyprian.
-- **Hardscroll 4 px de Paulo Simoes** · P3 ⏸ utilisateur · `rtl` → `hardware` — fil t=24855, lot final TOSHIFT,
-  BEEMOVE0, BEESHFT1/2/3 en p=236184 (affichent le wakestate détecté), pièces jointes réservées
-  aux membres (liste ci-dessous) ;
-  relevés écrits, wakestate par wakestate, sur les STF de ljbk et de Nicolas Pomarède. Jugement
-  qualitatif possible (plans décalés, bandes). NeoST n'a ce sujet qu'en `rtl` (`rtl_lomedlo`).
-- **Pièces jointes des fils decap d'atari-forum** · P2 ⏸ utilisateur · [F → B] — l'auteur doit **s'inscrire
-  sur atari-forum.com** : les pièces jointes n'y sont visibles qu'une fois connecté, et le site
-  refuse les accès automatiques (Cloudflare). Le texte des deux fils est lu (2026-11-26), notes
-  dans `~/Downloads/atarist-silicon/atari_forum_decap_notes.md` (hors dépôt). À rapatrier :
-  t=29658 (ijor, *ST Chipset decap*) `ShifterReloadControl`, `ShifterClockGen`,
-  `ShiftArrayLogic`/`ShiftArrayDetail`, `ReloadCtrl-Low-Start/End`, `ReStabilize`, chronogrammes
-  `Low/Mono/Med-ok/bug` (`ShifterSchemWip.zip` est déjà dans `extern/mistery/doc/`) ;
-  t=30241 (*MMU schematics WIP*) `C025912-Top`, `MmuClock-075`, `Mmu-Cmpcs`, `Clock-Skew-*`,
-  `Shifter-Cs-Delay`, `Ricoh-5GH-Datasheet.pdf`. Ces fils ne traitent ni du bus ouvert ni du
-  retard d'IRQ du MFP ; ijor y promet un fil à part sur la gigue du Timer B, à chercher.
+- **Sources Atari-Forum encore manquantes** · P2 ⏸ source — retrouver [HWTST002 avant le
+  correctif 02A](docs/ATARI_FORUM_MESURES.md#mega-ste-et-hwtst), la [netlist du VIDEL](docs/ATARI_FORUM_MESURES.md#videl-et-jeux-de-registres)
+  et les [sorties brutes de f030probe](docs/ATARI_FORUM_MESURES.md#retours-de-f030probe) d’Anima.
+  Pour la [gigue du Timer B](docs/ATARI_FORUM_MESURES.md#timer-b-et-diagnostic-atari), déterminer
+  si ijor a conservé des traces brutes. Son message de 2016 évoque un futur fil explicatif.
+- **HWTST sur douze VBL** · P2 ⭘ · [F → A] — contrôler le placement de la boucle, la phase
+  d’entrée IRQ4 et le cache sur le même Mega STE PAL. L’indice diffère de −12 à 8 MHz
+  et de +28 à 16 MHz si le cache du relevé était actif. [Conditions](docs/ATARI_FORUM_MESURES.md#mega-ste-et-hwtst)
+- **Hardscroll 4 px de Paulo Simoes** · P3 ⭘ · `rtl` → `hardware` — comparer les cas stables
+  de `02-Hardscroll/p236184/beeshft3.zip` aux relevés des deux STF par wakestate, en distinguant
+  plans décalés et bandes. [Protocole](docs/HARDWARE_SOURCES.md#le-hardscroll-de-4-px-de-paulo-simoes-relevé-sur-deux-stf)
 - **Documents primaires manquants** · P2 ⏸ source · [F → B] — HD6301 rapatrié le 2026-11-10 (Hitachi, *HD6301/HD6303 Series Handbook*, 1989) ; restent les schémas GLUE/MMU ST et Mega STE,
   schéma du Shifter ST (⚠ le schéma 4118 est celui de la Panther). chzsoft.de consulté le 2026-11-10 : seul le GSTMCU du STE y est.
 - **Auteurs à solliciter** · P2 ⏸ utilisateur · → [A] — constats et demandes, sans engagement public :
-  Paulo Simoes (protocole et machine de la table YM 16³ ; ses programmes, sans licence, se
-  versionnent avec attribution) ; Cyprian (ses relevés NemBench du TT, ses « good test programs » remerciés par Steem SSE,
+  Paulo Simoes (HWTST002 et source de la v004), Cyprian (configuration précise de son TT,
   le kit de mesure TT/Falcon/Mega STE ci-dessus) ; Christian Zietz (configuration de ses machines, `blitemu` relevé ou non sur un STE) ; auteur de la page OSSC
   (révision des cartes et éventuelles acquisitions brutes) ; Rodolphe Czuba (accord
-  écrit exigé pour l'archive CENTEK) ; ijor (pièces jointes des schémas Shifter t=29658 et MMU
-  t=30241) ; Miro Kropáček
-  (netlist et photos du VIDEL et du Combel, https://mikrosk.github.io/decap) ; qq1975b et Xerus
+  écrit exigé pour l'archive CENTEK), ijor (mesures de gigue du Timer B), Miro Kropáček
+  (netlist du VIDEL, https://mikrosk.github.io/decap) ; qq1975b et Xerus
   (configuration exacte de leurs Falcon). Chaque relevé `hardware` nomme la machine exacte : les
   relevés connus viennent souvent de machines modifiées (Magnum, CT2A, Falcon à 95 MHz, VME).
-- **Recherches restées sans réponse** · P3 ⏸ source — binaires et licences de HWTST ; identité de `FRACTAL.PRG` v2 (CENTEK) ; relevés d’analyseur logique associés à la page
+- **Recherches restées sans réponse** · P3 ⏸ source — sources et licences de HWTST ; identité de `FRACTAL.PRG` v2 (CENTEK) ; relevés d’analyseur logique associés à la page
   `ST_STE_Scanlines` de Troed ; documentation des tests
   matériels de Steem SSE et notes de `SSEShifter.cpp` (piste la plus prometteuse) ; fils de mesures
-  d'exxosforum hors celui de Cyprian ; atari-forum p=238938 (début de ligne STE 4 cycles plus tôt) ;
-  pages de projets de chzsoft.de ; fil d'origine de la table YM de
-  Paulo Simoes ; fil EAB où Toni Wilen décrit la vérification de cputest sur le fer ; résultat du
+  d'exxosforum hors celui de Cyprian, pages de projets de chzsoft.de, fil EAB où Toni Wilen décrit la vérification de cputest sur le fer ; résultat du
   test de Cyprian sur la lecture du compteur DMA du STE (t=24853) ; relevés de `blitemu`. Aucune
-  source trouvée pour : VIDEL et vidéo TT sur moniteur réel, SCSI, IACK des MFP et du SCC, chronogrammes complets du blitter
-  et du port hôte du DSP sur Falcon, vecteurs de test du DSP56001, palette vidéo à l’oscilloscope, contention
+  source trouvée pour : VIDEL et vidéo TT sur moniteur réel, SCSI, IACK des MFP et du SCC, chronogrammes synchronisés
+  du port hôte du DSP sur Falcon, vecteurs de test du DSP56001, palette vidéo à l’oscilloscope, contention
   DMA/vidéo du ST, LMC1992, RP5C15, disquette libre relue sur un vrai WD1772.
 
 ### 5.4 Instruments du harnais
@@ -1348,7 +1318,7 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   - les valeurs [F] : débit de 2 Mo/s (plafond du Service Guide), rafales du SDMA, adresse de fin +16 reprise de Hatari, niveau de DISKCHNG et MDET1/2 dans `$FF860F` selon la disquette (bits 7, 6 et 2, [B] SDMA.TXT l. 599-627 ; le bit 3, état du DMA, est sourcé par le TOS d'Atari mais sa durée à 1 n'est pas modélisée) ;
 - **Systèmes réels sur TT et Falcon : restes** · P2 ◐ — HDDRIVER démo, FreeMiNT et NetBSD 11.1 tournent ([guide TT](docs/TT_BRINGUP.md#systèmes-et-pilotes-réels), [guide Falcon](docs/FALCON_BRINGUP.md#systèmes-et-pilotes-réels), `tools/run_os_judges.py`). Restent : NetBSD sur Falcon charge son ramdisk à un secteur par tour de disquette, et le TT en perd un sur douze (le pilote relance READ SECTOR 1,29 ms après l'IRQ au Falcon, 0,54 ms au TT, contre 0,9 ms entre deux secteurs au format de TOS ; cause instruite le 2026-12-05, [guide Falcon](docs/FALCON_BRINGUP.md#systèmes-et-pilotes-réels) ; tranché par le temps de chargement sur un vrai Falcon avec une disquette formatée par TOS) et sonde 27 s l'esclave IDE absent ([F], Hatari 18,5 s) ; Le juge NetBSD du TT tape à dates fixes (marges d'au moins 300 trames depuis le 2026-12-05, 1 000 après la lecture du ramdisk) : il ne sait pas reconnaître une invite (texte dessiné en pixels, tampon des messages du noyau hors de la ST-RAM). AHDI, ICD et CBHD à essayer ; SysInfo et les tests FPU/PMMU de la scène non essayés.
 - **Lecteur B branché par défaut sur TT** · P3 ⏸ décision — un TT livré n'a qu'un lecteur interne ([B] Field Service Manual C302483-001 § 1.3 : prise externe pour un second). NeoST en branche deux ; NetBSD 11.1 panique alors dans `fddone()` (défaut de NetBSD, `--drive-b off` le contourne). Faut-il un seul lecteur par défaut sur TT ?
-- **Câblage d'entrées Falcon restant** · P3 ◐ — GPIP1 vaut l'ACK de l'imprimante ([B] schéma rév. A feuille 2, IO1 sur PRTACK), au repos haut faute de modèle d'imprimante. Bit 3 de `$FF8007` (« Blitter Flag » d'après un commentaire de Hatari) : aucune source primaire. Blitter à 8 MHz (bit 2 à 0) et arbitrage du blitter à 16 MHz : valeurs du STE ([F]) ; partage non-hog compté en cycles physiques du 68030, 64 par tranche comme le 68000 ([F], 2026-12-09, `Cpu68k.cpp` `bus030Cycle`) ; une boucle chronométrée sur un Falcon les trancherait.
+- **Câblage d'entrées Falcon restant** · P3 ◐ — GPIP1 vaut l'ACK de l'imprimante ([B] schéma rév. A feuille 2, IO1 sur PRTACK), au repos haut faute de modèle d'imprimante. Bit 3 de `$FF8007` — caractériser le blocage signalé par czietz sur Falcon sous EmuTOS en observant BR, BGACK, BUSY et BERR ([p484169](docs/ATARI_FORUM_MESURES.md#registre-de-contrôle-et-contention)). Blitter à 8 MHz (bit 2 à 0) et arbitrage du blitter à 16 MHz : valeurs du STE ([F]) ; partage non-hog compté en cycles physiques du 68030, 64 par tranche comme le 68000 ([F], 2026-12-09, `Cpu68k.cpp` `bus030Cycle`) ; une boucle chronométrée sur un Falcon les trancherait.
 - **Cadences du TT et du Falcon : écarts restants à GEMBench 6** · P3 ◐ · [F] — `tools/run_gembench.py`, écarts connus dans `KNOWN`. Falcon : RAM −4,7 %, Dialog −2,4 %, Enquire +2,3 %, VDI Text −2,1 %, VDI Graphics +2,1 %. TT : ROM +12 % sans cache et −9 % avec, Blitting +3,3 et −3,7 %, RAM +3,9 et +3,0 %, fenêtres −7 et +21 %, TT-RAM −15 %. Pistes : recouvrement de la prélecture du 68030 par l'exécution, chronogramme du MCU et équations de U111/U112. Coprocesseur du TT : les deux relevés d'exxos supposent l'un un 68882 à 16 MHz (W101), l'autre un 68881 à 32 MHz ; à confirmer auprès d'exxos.
 - **ACIA clavier du Falcon : horloge retenue (TOK, KHZ500W)** · P3 ⭘ — [B] schéma rév. L f. 3 et f. 4 : l'ACIA clavier U52 reçoit KHZ500W (broche 163 du COMBEL), distincte de KHZ500 de l'ACIA MIDI ; le COMBEL reçoit TOK (broche 150, net KROK du connecteur clavier) et TXD. [B] Service Guide § 2.1.5.10 : « Keyboard transmit OK holds a transmitted character to keyboard until TOK turns HI ». Non modélisé : NeoST cadence les deux ACIA à 500 kHz sans retenue. Sens exact de KTOK/KROK au connecteur J18 non établi.
 - **SCC du Falcon : TRxCA sans appareil LAN** · P3 ⭘ — [B] schéma rév. L f. 10 : TRxCA tirée haut par R40 et menée au récepteur RS-422 du LAN ; NeoST garde le repli BCLK (2,4576 MHz) de Hatari ([F]). Lire la broche d'arrivée sur U16 et ce que voit un 85C30 sur TRxCA flottante tirée haut.

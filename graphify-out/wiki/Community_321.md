@@ -1,50 +1,50 @@
 # Community 321
 
-> 15 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **MediaScan.cpp** (20 connections) — `src/io/MediaScan.cpp`
-- **areSiblingImages()** (10 connections) — `src/io/MediaScan.cpp`
-- **string** (9 connections)
-- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
-- **sameGameOtherDisk()** (7 connections) — `src/io/MediaScan.cpp`
-- **gameDisks()** (6 connections) — `src/io/MediaScan.cpp`
-- **groupLibraryDisks()** (6 connections) — `src/io/MediaScan.cpp`
-- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
-- **lowerOf()** (5 connections) — `src/io/MediaScan.cpp`
-- **diskMarker()** (4 connections) — `src/io/MediaScan.cpp`
-- **size_t** (4 connections)
-- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
-- **diskIndexToken()** (3 connections) — `src/io/MediaScan.cpp`
-- **vector** (3 connections)
-- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
+- **WorkstationBoot** (22 connections) — `src/WorkstationBoot.hpp`
+- **workstationAfterFrame()** (11 connections) — `src/gui/WorkstationSession.cpp`
+- **drawBootBanner()** (8 connections) — `src/gui/WorkstationSession.cpp`
+- **.booting()** (5 connections) — `src/WorkstationBoot.hpp`
+- **since()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **workstationFastPacing()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **.onFrame()** (3 connections) — `src/WorkstationBoot.hpp`
+- **.step()** (3 connections) — `src/WorkstationBoot.hpp`
+- **stepLabel()** (3 connections) — `src/gui/WorkstationSession.cpp`
+- **.frames()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.remember()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.seconds()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.start()** (2 connections) — `src/WorkstationBoot.hpp`
+- **time_point** (1 connections)
+- **kGuardSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **kQuietSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **kSteps** (1 connections) — `src/WorkstationBoot.hpp`
+- **last_** (1 connections) — `src/WorkstationBoot.hpp`
+- **lastIde_** (1 connections) — `src/WorkstationBoot.hpp`
+- **quiet_** (1 connections) — `src/WorkstationBoot.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (7 shared connections)
-- [Community 183](Community_183.md) (2 shared connections)
-- [Community 604](Community_604.md) (2 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
-- [Community 508](Community_508.md) (1 shared connections)
-- [Community 786](Community_786.md) (1 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
-- [Community 837](Community_837.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 555](Community_555.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 381](Community_381.md) (10 shared connections)
+- [Community 354](Community_354.md) (5 shared connections)
+- [Community 741](Community_741.md) (3 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
+- [Community 382](Community_382.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/AndroidMenu.cpp`
-- `src/io/MediaScan.cpp`
+- `src/WorkstationBoot.hpp`
+- `src/gui/WorkstationSession.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (83%)
-- INFERRED: 10 (17%)
+- EXTRACTED: 39 (75%)
+- INFERRED: 13 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

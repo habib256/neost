@@ -1,40 +1,36 @@
 # Community 616
 
-> 14 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Pending** (12 connections) — `src/gui/TosInstall.cpp`
-- **RomInstall** (8 connections) — `src/core/FirmwareCatalog.hpp`
-- **string** (2 connections)
-- **vector** (1 connections)
-- **copy** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **ok** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **target** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **why** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **error** (1 connections) — `src/gui/TosInstall.cpp`
-- **from** (1 connections) — `src/gui/TosInstall.cpp`
-- **machines** (1 connections) — `src/gui/TosInstall.cpp`
-- **open** (1 connections) — `src/gui/TosInstall.cpp`
-- **plan** (1 connections) — `src/gui/TosInstall.cpp`
-- **rom** (1 connections) — `src/gui/TosInstall.cpp`
+- **NfClipboard.hpp** (8 connections) — `src/gui/NfClipboard.hpp`
+- **nfclipboard_mac.mm** (5 connections) — `tests/nfclipboard_mac.mm`
+- **connectNfClipboard()** (4 connections) — `src/gui/NfClipboard.hpp`
+- **appkit** (3 connections)
+- **GLFWwindow** (2 connections) — `src/gui/NfClipboard.hpp`
+- **NfClipboard_mac.mm** (2 connections) — `src/gui/NfClipboard_mac.mm`
+- **NSPasteboard** (1 connections) — `src/gui/NfClipboard.hpp`
+- **NatFeats** (1 connections)
 
 ## Relationships
 
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 673](Community_673.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 604](Community_604.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/FirmwareCatalog.hpp`
-- `src/gui/TosInstall.cpp`
+- `src/gui/NfClipboard.hpp`
+- `src/gui/NfClipboard_mac.mm`
+- `tests/nfclipboard_mac.mm`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

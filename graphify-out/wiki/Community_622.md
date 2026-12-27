@@ -1,10 +1,12 @@
 # Community 622
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **build_kernel.sh** (1 connections) — `linux/src/build_kernel.sh`
+- **build_kernel.sh** (3 connections) — `linux/src/build_kernel.sh`
+- **KBUILD_BUILD_HOST** (1 connections) — `linux/src/build_kernel.sh`
+- **KBUILD_BUILD_USER** (1 connections) — `linux/src/build_kernel.sh`
 - **build_kernel.sh script** (1 connections) — `linux/src/build_kernel.sh`
 
 ## Relationships
@@ -17,7 +19,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

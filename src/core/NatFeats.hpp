@@ -44,6 +44,9 @@ private:
     std::unique_ptr<NfVdi> vdi;
     std::vector<uint32_t> novaPixels;
     bool started = false;
+    // Convention des pointeurs du noyau, apprise à la recherche d'un nom (cf. dispatch).
+    // Non sérialisée : un état relu ailleurs reprend « physique », celle d'un noyau démarré.
+    bool physicalPointers = true;
     std::vector<uint8_t> packet;
     enum class Clip { Closed, Read, Write };
     Clip clip = Clip::Closed;
@@ -52,6 +55,6 @@ private:
     static const char* expectedNote(const std::string& text);
     int32_t clipboard(unsigned, NfArgs&);
     int32_t ethernet(unsigned, NfArgs&);
-    bool transfer(uint32_t, void*, size_t, bool, bool);
+    bool transfer(uint32_t addr, void* data, size_t size, bool write, bool super, bool physical);
     int32_t dispatch(bool, bool, uint32_t, NfArgs&);
 };

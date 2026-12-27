@@ -1,12 +1,10 @@
 # Community 386
 
-> 48 nodes
+> 27 nodes
 
 ## Key Concepts
 
 - **Dsp56001Sci.cpp** (19 connections) — `src/io/Dsp56001Sci.cpp`
-- **Dsp56001::Core::write_memory()** (13 connections) — `src/io/Dsp56001.cpp`
-- **Dsp56001::Core::read_memory()** (10 connections) — `src/io/Dsp56001.cpp`
 - **Dsp56001::Core::sciRun()** (8 connections) — `src/io/Dsp56001Sci.cpp`
 - **Dsp56001::Core::sciWrite()** (8 connections) — `src/io/Dsp56001Sci.cpp`
 - **Dsp56001::Core::sciPccChanged()** (7 connections) — `src/io/Dsp56001Sci.cpp`
@@ -18,36 +16,36 @@
 - **Dsp56001::Core::sciIndividualReset()** (5 connections) — `src/io/Dsp56001Sci.cpp`
 - **Dsp56001::Core::sciRead()** (5 connections) — `src/io/Dsp56001Sci.cpp`
 - **Dsp56001::Core::sciSchedule()** (5 connections) — `src/io/Dsp56001Sci.cpp`
-- **.extRam()** (4 connections) — `src/io/Dsp56001Core.hpp`
 - **.sciIndividualReset()** (4 connections) — `src/io/Dsp56001Core.hpp`
 - **.sciTxNext()** (4 connections) — `src/io/Dsp56001Core.hpp`
-- **Dsp56001::Core::peek_memory()** (4 connections) — `src/io/Dsp56001.cpp`
-- **Dsp56001::Core::sciIrq()** (4 connections) — `src/io/Dsp56001Sci.cpp`
 - **Dsp56001::Core::sciReset()** (4 connections) — `src/io/Dsp56001Sci.cpp`
-- **.dsp_set_interrupt_mask()** (3 connections) — `src/io/Dsp56001Core.hpp`
 - **.sciAlign()** (3 connections) — `src/io/Dsp56001Core.hpp`
 - **.sciBit()** (3 connections) — `src/io/Dsp56001Core.hpp`
 - **.sciFrameBits()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **.sciPeek()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- *... and 23 more nodes in this community*
+- **Dsp56001::Core::sciBit()** (3 connections) — `src/io/Dsp56001Sci.cpp`
+- **Dsp56001::Core::sciStop()** (3 connections) — `src/io/Dsp56001Sci.cpp`
+- **.sciRxFrame()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **Dsp56001::Core::sciActive()** (2 connections) — `src/io/Dsp56001Sci.cpp`
+- **Dsp56001::Core::sciAlign()** (2 connections) — `src/io/Dsp56001Sci.cpp`
+- **Dsp56001::Core::sciClock()** (2 connections) — `src/io/Dsp56001Sci.cpp`
+- **Dsp56001::Core::sciFrameBits()** (2 connections) — `src/io/Dsp56001Sci.cpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 31](Community_31.md) (47 shared connections)
-- [Community 77](Community_77.md) (10 shared connections)
-- [Community 119](Community_119.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 31](Community_31.md) (26 shared connections)
+- [Community 77](Community_77.md) (5 shared connections)
 - [Community 183](Community_183.md) (1 shared connections)
+- [Community 814](Community_814.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.cpp`
 - `src/io/Dsp56001Core.hpp`
 - `src/io/Dsp56001Sci.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 129 (100%)
+- EXTRACTED: 80 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

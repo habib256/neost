@@ -1,6 +1,6 @@
 # Community 28
 
-> 186 nodes
+> 193 nodes
 
 ## Key Concepts
 
@@ -13,15 +13,15 @@
 - **MMU040.cpp** (17 connections) — `extern/moira/Moira/MMU/MMU040.cpp`
 - **AtcEntry** (13 connections) — `extern/moira/Moira/MMU/MMU030.h`
 - **.walk()** (13 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **Moira::execInterrupt()** (13 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
 - **Atc040Entry** (12 connections) — `extern/moira/Moira/MMU/MMU040.h`
 - **.lookupLong()** (11 connections) — `extern/moira/Moira/MMU/MMU030.h`
 - **.translate()** (11 connections) — `extern/moira/Moira/MMU/MMU030.h`
 - **.translate()** (11 connections) — `extern/moira/Moira/MMU/MMU040.h`
 - **.lookupShort()** (10 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **ByteReader** (9 connections) — `extern/moira/Moira/MoiraSerialization.h`
 - **.atcFind()** (9 connections) — `extern/moira/Moira/MMU/MMU040.h`
 - **MMU.h** (9 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **ByteWriter** (8 connections) — `extern/moira/Moira/MoiraSerialization.h`
 - **.atcInsert()** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
 - **.peek()** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
 - **MMU040.h** (8 connections) — `extern/moira/Moira/MMU/MMU040.h`
@@ -29,36 +29,37 @@
 - **MMUModel** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
 - **.atcFind()** (7 connections) — `extern/moira/Moira/MMU/MMU030.h`
 - **.translateSlow()** (7 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- *... and 161 more nodes in this community*
+- *... and 168 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (57 shared connections)
-- [Community 16](Community_16.md) (25 shared connections)
-- [Community 26](Community_26.md) (9 shared connections)
-- [Community 134](Community_134.md) (8 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 303](Community_303.md) (6 shared connections)
-- [Community 475](Community_475.md) (6 shared connections)
-- [Community 19](Community_19.md) (5 shared connections)
-- [Community 112](Community_112.md) (5 shared connections)
+- [Community 2](Community_2.md) (56 shared connections)
+- [Community 16](Community_16.md) (18 shared connections)
+- [Community 899](Community_899.md) (14 shared connections)
+- [Community 26](Community_26.md) (12 shared connections)
+- [Community 134](Community_134.md) (7 shared connections)
+- [Community 303](Community_303.md) (5 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
 - [Community 8](Community_8.md) (5 shared connections)
+- [Community 411](Community_411.md) (4 shared connections)
+- [Community 19](Community_19.md) (4 shared connections)
+- [Community 97](Community_97.md) (3 shared connections)
 - [Community 391](Community_391.md) (3 shared connections)
-- [Community 656](Community_656.md) (3 shared connections)
 
 ## Source Files
 
+- `extern/moira/Moira/FPU/FPU.h`
 - `extern/moira/Moira/MMU/MMU.h`
 - `extern/moira/Moira/MMU/MMU030.cpp`
 - `extern/moira/Moira/MMU/MMU030.h`
 - `extern/moira/Moira/MMU/MMU040.cpp`
 - `extern/moira/Moira/MMU/MMU040.h`
+- `extern/moira/Moira/Moira.cpp`
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraALU_cpp.h`
 - `extern/moira/Moira/MoiraDataflow_cpp.h`
 - `extern/moira/Moira/MoiraExceptions_cpp.h`
-- `extern/moira/Moira/MoiraInterface.h`
-- `extern/moira/Moira/MoiraMacros.h`
+- `extern/moira/Moira/MoiraSerialization.h`
 - `extern/moira/Moira/MoiraTypes.h`
 - `extern/moira/Moira/StrWriter.h`
 - `extern/moira/NEOST_VENDOR.md`
@@ -67,8 +68,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 422 (85%)
-- INFERRED: 73 (15%)
+- EXTRACTED: 440 (87%)
+- INFERRED: 68 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -21,6 +21,8 @@ struct Workstation {
         }
         std::unique_ptr<NetBackend> backend;
         if (ethernet) {
+            // Un port publié par l'ancien NAT serait occupé pour le nouveau.
+            if (!options.forwards.empty()) m.nf.network.reset();
             auto nat = std::make_unique<NatBackend>();
             if (!nat->open(options)) {
                 std::fprintf(stderr, "--nf-ethernet: %s\n", nat->lastError().c_str());

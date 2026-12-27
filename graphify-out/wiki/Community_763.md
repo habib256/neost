@@ -1,30 +1,28 @@
 # Community 763
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Z7_C_IFACE_DECL()** (8 connections) — `extern/lzma/7zTypes.h`
-- **ISeekInStream** (1 connections)
-- **IByteIn** (1 connections)
-- **IByteOut** (1 connections)
-- **ICompressProgress** (1 connections)
-- **ILookInStream** (1 connections)
-- **ISeqInStream** (1 connections)
-- **ISeqOutStream** (1 connections)
+- **6. Inventaire de synthèse** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Cited Findings** (2 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Relationships
 
-- [Community 164](Community_164.md) (1 shared connections)
+- [Community 692](Community_692.md) (1 shared connections)
+- [Community 400](Community_400.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zTypes.h`
+- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (83%)
+- INFERRED: 1 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

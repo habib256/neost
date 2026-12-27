@@ -1,34 +1,35 @@
 # Community 684
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **decode()** (8 connections) — `src/io/WrittenTrack.cpp`
-- **WrittenTrack.cpp** (7 connections) — `src/io/WrittenTrack.cpp`
-- **parseReadback()** (5 connections) — `src/io/WrittenTrack.cpp`
-- **readback()** (5 connections) — `src/io/WrittenTrack.cpp`
-- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
-- **vector** (4 connections)
-- **Sector** (4 connections)
-- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
-- **isDataMark()** (2 connections) — `src/io/WrittenTrack.hpp`
-- **isIdMark()** (2 connections) — `src/io/WrittenTrack.hpp`
+- **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
+- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
+- **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
+- **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **string** (2 connections)
+- **App** (2 connections)
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 561](Community_561.md) (1 shared connections)
+- [Community 43](Community_43.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/WrittenTrack.cpp`
-- `src/io/WrittenTrack.hpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/CrtUi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (88%)
-- INFERRED: 3 (12%)
+- EXTRACTED: 12 (67%)
+- INFERRED: 6 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

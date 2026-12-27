@@ -1,27 +1,28 @@
 # Community 843
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Disque SCSI** (5 connections) — `docs/TT_BRINGUP.md`
-- **Commandes et messages de la cible** (1 connections) — `docs/TT_BRINGUP.md`
-- **Lecteur de CD-ROM** (1 connections) — `docs/TT_BRINGUP.md`
-- **Registre de contrôle du DMAC et cibles multiples** (1 connections) — `docs/TT_BRINGUP.md`
+- **.bordersOpen()** (3 connections) — `src/core/Shifter.hpp`
+- **Le zoom auto cadrait Enchanted Land sur 416 px de large pour une image de 320 (2026-09-02)** (3 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 286](Community_286.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/TT_BRINGUP.md`
+- `CHANGELOG.md`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 2 (40%)
+- INFERRED: 3 (60%)
 - AMBIGUOUS: 0 (0%)
 
 ---
