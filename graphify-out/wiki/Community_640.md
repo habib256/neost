@@ -1,44 +1,35 @@
 # Community 640
 
-> 19 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **HostInput** (17 connections) — `src/core/Machine.hpp`
-- **Kind** (7 connections) — `src/core/Machine.hpp`
-- **a** (1 connections) — `src/core/Machine.hpp`
-- **b** (1 connections) — `src/core/Machine.hpp`
-- **btnA** (1 connections) — `src/core/Machine.hpp`
-- **btnB** (1 connections) — `src/core/Machine.hpp`
-- **dx** (1 connections) — `src/core/Machine.hpp`
-- **dy** (1 connections) — `src/core/Machine.hpp`
-- **Joysticks** (1 connections) — `src/core/Machine.hpp`
-- **Key** (1 connections) — `src/core/Machine.hpp`
-- **Mouse** (1 connections) — `src/core/Machine.hpp`
-- **ParallelJoysticks** (1 connections) — `src/core/Machine.hpp`
-- **StePadAnalog** (1 connections) — `src/core/Machine.hpp`
-- **StePads** (1 connections) — `src/core/Machine.hpp`
-- **left** (1 connections) — `src/core/Machine.hpp`
-- **on** (1 connections) — `src/core/Machine.hpp`
-- **right** (1 connections) — `src/core/Machine.hpp`
-- **x** (1 connections) — `src/core/Machine.hpp`
-- **y** (1 connections) — `src/core/Machine.hpp`
+- **Rig** (12 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **.ready()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **.data()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **scheduler** (1 connections) — `tests/ikbd_acia_init_logic.cpp`
 
 ## Relationships
 
-- [Community 228](Community_228.md) (2 shared connections)
-- [Community 533](Community_533.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
+- `tests/ikbd_acia_init_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

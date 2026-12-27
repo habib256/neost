@@ -1,25 +1,27 @@
 # Community 803
 
-> 2 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **onWindowClose()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **GLFWwindow** (1 connections)
+- **PalWrite** (5 connections) — `src/core/Videl.hpp`
+- **after** (1 connections) — `src/core/Videl.hpp`
+- **before** (1 connections) — `src/core/Videl.hpp`
+- **slot** (1 connections) — `src/core/Videl.hpp`
+- **x** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/WorkstationSession.cpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

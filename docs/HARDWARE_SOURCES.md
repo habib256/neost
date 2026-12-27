@@ -325,7 +325,7 @@ grade [A]). Le même relevé est fait en 640 × 400 True Color sur RGB :
 Les lectures en cache, elles, ne bougent pas. Ce **rapport de 0,75 est une mesure [A] de la
 contention vidéo de la ST-RAM**. Le banc `tools/run_nembench.py` reproduit la comparaison dans NeoST. Le relevé matériel est compatible
 avec l'analyse de Rodolphe Czuba : le VIDEL lit « par BURST de 17 LONG… 3, 1, 1, … 1 » et prend
-32 % du bus en True Color. Cette analyse reste de grade [E], affirmée sans relevé
+32 % du bus en True Color. Cette analyse vaut [F] : un calcul, sans relevé
 ([centek.free.fr bench.zip](http://centek.free.fr/atari/ct2/bench.zip), `RAM_DEBI.TXT`).
 
 **TT.** La ST-RAM donne **7,867 Mo/s en lecture comme en écriture**, sur deux machines.
@@ -383,7 +383,19 @@ donne aussi Fractal CPU/FPU/DSP en 39,7/63,5/4,3 s et un débit IDE de 2,5 Mo/s
 - **Licence** : elle interdit toute publication « sans l'autorisation écrite de l'Auteur ». On peut
   citer les chiffres, pas versionner les fichiers.
 
-**GemBench** ne donne que des pourcentages contre une référence interne
+#### GEMBench 6 : les machines d'origine d'exxos
+
+GEMBench 6.08 (`GB608B31.zip`, SHA-256 `a1c75dd2…`, [exxosforum](https://www.exxosforum.co.uk/atari/last/GB6/)) livre dans
+`SETS/*.GB6` les **temps en millisecondes** de quinze essais, relevés par exxos sur des machines nommées : ST, STE, Mega STE à
+8 et 16 MHz avec et sans cache, TT, Falcon. C'est l'étalon le plus large du dépôt pour les cadences du bus : CPU, RAM, ROM,
+blitter, coprocesseur. `tools/run_gembench.py` rejoue les huit relevés sous les ROM d'Atari. Le programme est « free for
+personal nonprofit usage only » : il reste local, non versionné. Réserves : relevés [A] rapportés, sans photo ; le jeu ne dit ni la
+révision des cartes, ni le modèle ou l'horloge du coprocesseur (un TT des deux semble avoir le sien à 16 MHz).
+
+Il a tranché ou révélé, le 2026-12-26 : la ROM et les E/S du Mega STE à 8 MHz quand le processeur est à 16, la ROM du Falcon à
+cinq horloges, la ST-RAM, la ROM et la TT-RAM du TT, et des instructions de FPU qui ne coûtaient rien.
+
+**Les GemBench antérieurs** ne donnent que des pourcentages contre une référence interne
 ([AtariAge t=286578](https://forums.atariage.com/topic/286578-atari-falcon-dram-wait-states/)).
 CENTEK le juge lui-même « not serious » (`CT2B_BNH.TXT`,
 [bench.zip](http://centek.free.fr/atari/ct2/bench.zip)).
@@ -396,6 +408,17 @@ l'[A] relayé sans programme, déjà citées [D] dans `Crossbar.cpp`
 **Le prochain saut de grade (B, pas A)** viendra du décapsulage du VIDEL. Sa puce est délayée et le
 Combel est « fully traced » au 16 octobre 2026. La netlist est annoncée, mais pas encore publiée
 ([mikrosk.github.io/decap](https://mikrosk.github.io/decap)).
+
+### Documents d'usine du Falcon et du TT (2026-12-27)
+
+| Document | Ce qu'il tranche |
+|---|---|
+| Équations des GAL du Falcon, S. Amsdon (`F030_GALs_Amsdon.zip`) | décodage et DTACK des E/S (U62, U63, U67, U68) : [C] |
+| *Falcon030 Toolkit* v1.1, 1er févr. 1993 (`Atari_Falcon030_Toolkit_v1.1_1993-02-01.pdf`) | cycle d'E/S de 4 horloges, niveaux audio, priorité du bus : [B] |
+| État des ordres de modification, 1993 (`Atari_Falcon030_ECO_Status_1993.pdf`) | ordre des TOS 4.02, 4.03 et 4.04 : [B] |
+| Brouillon « TT Spec », 31 mars 1989 (techpubs, `TTSPEC.TXT`) | remise à zéro du SCU, avec sa spécification et les schémas : [B] |
+
+Tous sont épinglés par `tools/setup_silicon_refs.sh`.
 
 ## Le CPU nu plafonne au grade D
 
@@ -433,6 +456,7 @@ grade [E] sans licence
 | Captures OSSC des bordures | STfm WS1-4, STe | [A] | Aucune | Rejoué pour huit lignes à 230 octets, phase et bords visibles | Aucune (sans licence : avec attribution) ; auteur à identifier |
 | CoreMark | ST à TT et Falcon | [A] (lignes réelles) | NOASSERTION | Faible : binaire en AUTO, lire le score | Aucune (sans licence : avec attribution) |
 | NemBench 2.1 | Falcon, TT | [A] | Freeware sans licence (D. Little) : avec attribution | Rejoué : lecture des trois débits sur la console TOS | Aucune |
+| GEMBench 6, jeux d'exxos | ST, STE, Mega STE, TT, Falcon | [A] rapporté | Usage personnel non lucratif : jamais versionné | Rejoué : `run_gembench.py`, huit relevés, quinze essais | Aucune pour les valeurs |
 | CENTEK `bench.zip` | Falcon | [A] « ORIGINAL F030 », [E] analyse | Publication interdite sans accord écrit | Comparaison de chiffres | R. Czuba, pour versionner |
 | Hardscroll de ljbk | STF WS1-4 | [A] texte | Aucune ; binaires réservés aux membres | Moyen : compte atari-forum ou réécriture | Aucune ; pièces jointes à rapatrier par l'auteur du projet |
 | `$FF820A` bit 0 sur STE | STE | [A] une phrase | Fait citable | Très faible | Aucune |
@@ -448,7 +472,8 @@ nouvelles est aussi mieux ciblée qu'il n'y paraît :
 
 - **les captures OSSC** visent précisément l'écart de 4 px que `TODO.md` déclare impossible à
   trancher sans capture réelle ;
-- **le rapport 0,75 de NemBench** remplace un [F] du Falcon par un [A].
+- **le rapport 0,75 de NemBench** remplace un [F] du Falcon par un [A] ;
+- **les temps de GEMBench 6** jugent cinq machines à 2 % près, et ont corrigé un [D] d'Hatari sur le Mega STE.
 
 Le CPU, lui, reste à l'échelon D tant qu'aucun possesseur de machine ne publie de journal
 d'exécution.

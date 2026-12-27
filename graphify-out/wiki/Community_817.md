@@ -4,19 +4,19 @@
 
 ## Key Concepts
 
-- **Entry** (5 connections) — `src/util/AviWriter.hpp`
-- **flags** (1 connections) — `src/util/AviWriter.hpp`
-- **id** (1 connections) — `src/util/AviWriter.hpp`
-- **offset** (1 connections) — `src/util/AviWriter.hpp`
-- **size** (1 connections) — `src/util/AviWriter.hpp`
+- **retro_fastforwarding_override** (5 connections) — `src/libretro/libretro.h`
+- **fastforward** (1 connections) — `src/libretro/libretro.h`
+- **inhibit_toggle** (1 connections) — `src/libretro/libretro.h`
+- **notification** (1 connections) — `src/libretro/libretro.h`
+- **ratio** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 325](Community_325.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/AviWriter.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 

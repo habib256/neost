@@ -30,7 +30,9 @@ CHANGED = {
     ("CPU", "falcon", False),                                   # registre 4 du 5380 : bit de parité
     # Un cycle d'attente par accès au YM (ST-4081 f. 8) : EmuTOS y accède depuis la ROM, sa phase change avant la reprise.
     *((grandeur, m, neuf) for grandeur in ("CPU", "full state") for m in ("st", "ste") for neuf in (False, True)),
-    *(("full state", m, False) for m in CASES),                 # format 101
+    # Cadence du bus du 68030 recalée sur GEMBench 6 et NemBench, et durées du 68882 : le démarrage d'avant n'a pas la même.
+    ("CPU", "tt", False), ("CPU", "tt", True), ("CPU", "falcon", True),
+    *(("full state", m, False) for m in CASES),                 # formats 101 et 102
     ("full state", "tt", True), ("full state", "falcon", True), # premier Zero Count du SCC, 2 coups plus tard
 }
 
@@ -67,8 +69,8 @@ def main():
             parser.error("Expected the 0.7.7 reference reader alone")
     expected = {} if args.generate or args.reference_reader else json.loads(records.read_text())
     # Le témoin 0.7.7 reste comparé là où aucune correction voulue n'a changé la trajectoire. Le reste se
-    # compare à l'enregistrement du lecteur courant (format 101 et corrections du 2026-12-26, README).
-    current = CORPUS / "migration-v101.json"
+    # compare à l'enregistrement du lecteur courant (format 102 et corrections du 2026-12-26, README).
+    current = CORPUS / "migration-v102.json"
     recorded = {} if args.record_current or not current.exists() else json.loads(current.read_text())
     versions = VERSIONS
     if args.generate:

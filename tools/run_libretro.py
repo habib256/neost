@@ -250,7 +250,7 @@ def case_boot_pal(module, work):
     assert abs(fps - 50.0527) < 0.01, f"fps {fps}"
     assert not c.av_infos, f"timing re-announced at boot: {c.av_infos}"
     assert c.frame[:2] == (320, 200), f"frame {c.frame[:2]}"
-    assert c.av[2] == 1.6, f"aspect {c.av[2]}"
+    assert c.av[2] == 1.4, f"aspect {c.av[2]}"      # SC1224
     assert c.lit_fraction() > 0.5, "desktop not drawn"
     assert "50 Hz" in c.messages[0], c.messages
     rate = c.audio_frames / 400
@@ -327,7 +327,7 @@ def case_framing(module, work):
 
 
 def case_mono(module, work):
-    """Moniteur mono : 640x400, 71 Hz, même aspect 1,6."""
+    """Moniteur mono : 640x400, 71 Hz, aspect 1,6 du SM124."""
     c, _ = core(module, work, {"neost_monitor": "mono"})
     assert c.load(None)
     c.run(300)
@@ -3670,7 +3670,7 @@ def case_aspect_tv(module, work):
     c.set_option("neost_crt_width", "100")
     c.set_option("neost_aspect", "monitor")
     c.run(5)
-    assert c.geometries and abs(c.geometries[-1][2] - 1.6) < 1e-3, c.geometries
+    assert c.geometries and abs(c.geometries[-1][2] - 1.4) < 1e-3, c.geometries
     c.lib.retro_unload_game()
     c.set_option("neost_aspect", "tv")
     c.set_option("neost_tos", "etos192us.img")

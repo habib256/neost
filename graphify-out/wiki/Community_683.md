@@ -1,33 +1,34 @@
 # Community 683
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Line** (10 connections) — `src/core/M68kOperand.hpp`
-- **optional** (2 connections)
-- **string** (2 connections)
+- **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
+- **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
 - **vector** (1 connections)
-- **mnemonic** (1 connections) — `src/core/M68kOperand.hpp`
-- **ok** (1 connections) — `src/core/M68kOperand.hpp`
-- **ops** (1 connections) — `src/core/M68kOperand.hpp`
-- **pcResolved** (1 connections) — `src/core/M68kOperand.hpp`
-- **size** (1 connections) — `src/core/M68kOperand.hpp`
+- **Bus** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/psg_reset_logic.cpp`
+- **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
+- **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
+- **printed** (1 connections) — `tests/psg_reset_logic.cpp`
+- **psg** (1 connections) — `tests/psg_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 287](Community_287.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/M68kOperand.hpp`
+- `tests/psg_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

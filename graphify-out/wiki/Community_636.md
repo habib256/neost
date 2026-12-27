@@ -1,31 +1,33 @@
 # Community 636
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **DmaEvent** (9 connections) — `src/core/DmaSound.hpp`
-- **capW** (1 connections) — `src/core/DmaSound.hpp`
-- **cycle** (1 connections) — `src/core/DmaSound.hpp`
-- **end** (1 connections) — `src/core/DmaSound.hpp`
-- **kind** (1 connections) — `src/core/DmaSound.hpp`
-- **mode** (1 connections) — `src/core/DmaSound.hpp`
-- **repeat** (1 connections) — `src/core/DmaSound.hpp`
-- **start** (1 connections) — `src/core/DmaSound.hpp`
+- **HostReg** (11 connections) — `src/io/Dsp56001.hpp`
+- **CVR** (1 connections) — `src/io/Dsp56001.hpp`
+- **ICR** (1 connections) — `src/io/Dsp56001.hpp`
+- **ISR** (1 connections) — `src/io/Dsp56001.hpp`
+- **IVR** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXH** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXL** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXM** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXH** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXL** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXM** (1 connections) — `src/io/Dsp56001.hpp`
 
 ## Relationships
 
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 782](Community_782.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.hpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (89%)
-- INFERRED: 1 (11%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

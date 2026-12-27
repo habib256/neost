@@ -19,11 +19,12 @@ CASES = {
 }
 
 
-# Limites de non-régression mesurées avec les rafales du VIDEL. En mode strict
-# seules les valeurs sur le fer font foi.
+# Limites de non-régression mesurées avec les rafales du VIDEL et le rafraîchissement
+# (2026-12-26). La copie en monochrome s'est éloignée (3,280 avant), les cinq autres
+# débits se sont rapprochés. En mode strict seules les valeurs sur le fer font foi.
 BASELINES = {
-    'falcon-mono': (5.679, 6.898, 3.280),
-    'falcon-tc': (4.742, 5.461, 2.634),
+    'falcon-mono': (5.493, 6.721, 3.212),
+    'falcon-tc': (4.566, 5.302, 2.566),
 }
 
 

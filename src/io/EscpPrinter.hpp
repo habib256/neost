@@ -23,17 +23,18 @@
 //  d'encre de 0 (papier) à 255 ; deux passages au même endroit noircissent davantage.
 //
 //  CE QUI N'EST PAS L'FX-80.
-//  [F] Les caractères : une matrice 5 × 7 générique, pas la police de la ROM de
-//      l'imprimante (sous droit d'auteur, et non relevée). [B] Manuel FX-80, p. PDF 66-68
-//      (49-51) : la vraie matrice a neuf rangées et onze positions en largeur (six colonnes
-//      et cinq intermédiaires). Tranché par : le volume 2 du manuel (annexe A, dessin des
-//      caractères) ou le dump de la ROM de caractères d'une FX-80.
-//  [F] Le diamètre du point (une aiguille de 1/72 de pouce, d'où un pâté de 3 × 3 cases)
-//      et le noircissement d'un double passage. Tranché par : une page imprimée, scannée.
+//  Les caractères : une matrice 5 × 7 générique, par choix, la police d'Epson étant sous
+//      droit d'auteur. [B] Les vraies formes sont publiées : « FX-80 User's Manual » (Epson, 1983,
+//      P8294014-0), annexe B, p. 243-247 (p. PDF 274-278), 256 codes sur neuf rangées et onze
+//      positions en largeur (six colonnes et cinq intermédiaires ; manuel de 1984, p. PDF 66-68).
+//  [B] Le diamètre du point, sur une LX-800 : aiguille de 0,29 mm (« LX-800 Technical Manual »,
+//      rév. A, § 1.3, p. 1-6, p. PDF 14), soit 2,7 × 2,5 cases, d'où le pâté de 3 × 3. [F] Le même sur
+//      une FX-80, et le noircissement d'un double passage. Tranché par : une page imprimée, scannée.
 //  [F] Le temps : l'impression est instantanée, BUSY ne dure pas. [B] Une FX-80 imprime
 //      160 caractères par seconde (manuel FX-80, p. PDF 19, 2 ; ESC/P 1997, F-90).
-//  [F] La qualité courrier (ESC x) : la même matrice, frappée deux fois avec un décalage
-//      d'une demi-case. Une vraie imprimante y emploie une police plus fine.
+//  [B] La qualité courrier (ESC x) d'une LX-800 : deux passages décalés de 1/216 de pouce, chacun
+//      portant la moitié d'un dessin de 11 × 18 points (même manuel, p. 2-35, p. PDF 67). Ici, la même
+//      matrice frappée deux fois ; [F] son demi-pas horizontal.
 //  Non servis : caractères définis par l'utilisateur (ESC &), jeux internationaux (ESC R,
 //  consommé et ignoré), tabulations verticales, espacement proportionnel, code-barres.
 //

@@ -59,10 +59,10 @@ void appendPlayerOptions(std::vector<retro_core_option_v2_definition>& defs, boo
     const char* off = T("Disabled", "Désactivé");
     // --- Image ------------------------------------------------------------------------
     defs.push_back(def("neost_aspect", T("Aspect ratio", "Rapport d'aspect"),
-        T("Monitor shows the active ST image at 16:10. Television (automatic) follows the ST's refresh rate. "
+        T("Monitor follows Atari's own screens: 1.40 for the color SC1224, 1.60 for the monochrome SM124. Television (automatic) follows the ST's refresh rate. "
           "PAL and NTSC choose a TV shape independently of the refresh rate. "
           "Square pixels follow the cropped image dimensions. Fixed 4:3 always fills a 4:3 frame.",
-          "Moniteur affiche la zone active du ST en 16:10. Téléviseur (automatique) suit la fréquence du ST. "
+          "Moniteur suit les écrans d'Atari : 1,40 pour le SC1224 couleur, 1,60 pour le SM124 monochrome. Téléviseur (automatique) suit la fréquence du ST. "
           "PAL et NTSC choisissent une géométrie de téléviseur indépendamment de la fréquence. "
           "En pixels carrés, le rapport suit les dimensions de l'image cadrée. "
           "Le mode 4:3 fixe conserve ce rapport quel que soit le cadrage."),

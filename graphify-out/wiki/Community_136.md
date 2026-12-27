@@ -1,12 +1,11 @@
 # Community 136
 
-> 23 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **debug_launch_logic.cpp** (11 connections) — `tests/debug_launch_logic.cpp`
 - **DebugLaunch.hpp** (10 connections) — `src/core/DebugLaunch.hpp`
-- **UserLayouts.hpp** (9 connections) — `src/gui/UserLayouts.hpp`
 - **DebugLaunch.cpp** (7 connections) — `src/core/DebugLaunch.cpp`
 - **SmallRam** (6 connections) — `tests/debug_launch_logic.cpp`
 - **LoadSpec** (5 connections) — `src/core/DebugLaunch.hpp`
@@ -30,24 +29,24 @@
 
 ## Relationships
 
-- [Community 757](Community_757.md) (12 shared connections)
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 392](Community_392.md) (4 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
+- [Community 604](Community_604.md) (3 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 822](Community_822.md) (2 shared connections)
 - [Community 85](Community_85.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 746](Community_746.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
+- [Community 824](Community_824.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/DebugLaunch.cpp`
 - `src/core/DebugLaunch.hpp`
-- `src/gui/UserLayouts.hpp`
 - `tests/debug_launch_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 41 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

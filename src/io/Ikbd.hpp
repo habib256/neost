@@ -187,7 +187,7 @@ public:
     // runtime de l'ACIA/IKBD. Ne touche PAS les liaisons (mfp_, sched_, joyProbe_)
     // ni la file rx_ (std::deque non sérialisable — voir note). Défini inline pour
     // l'accès aux membres privés.
-    void serialize(StateArchive& ar, bool withMcu = true) {
+    void serialize(StateArchive& ar, bool withMcu = true, bool withMcuMaskDelay = true) {
         // File de sortie IKBD→CPU (std::deque : pas d'aide StateArchive → longueur + octets).
         {
             uint32_t n = static_cast<uint32_t>(rx_.size());
@@ -397,7 +397,7 @@ public:
                  "Ikbd::response delay out of range");
         ar.check(!rxWaitingDelay_ || (rxPending_ && responseDelayBits_ > 0),
                  "Ikbd::response delay phase invalid");
-        serializeMcu(ar, withMcu);            // v96
+        serializeMcu(ar, withMcu, withMcuMaskDelay);   // v96, v102
     }
 
 private:
@@ -509,7 +509,7 @@ private:
     bool mcuMouseReady() const;
     void mcuClock(uint8_t out[6]) const;
     void rearmMcuClock();
-    void serializeMcu(StateArchive& ar, bool stored);
+    void serializeMcu(StateArchive& ar, bool stored, bool withMaskDelay);
 
     Mfp& mfp_;
     Scheduler* sched_ = nullptr;             // pour différer la réponse de reset
@@ -526,8 +526,7 @@ private:
     // arrive RDR plein est PERDU ([B] MC6850 § Receive Data Register p. 7 ; rxOverrun_ pendant, maintient
     // l'IRQ RX, [D] Hatari acia.c:721-724 @ f0736b24). Le bit
     // OVRN du SR (ovrn_) n'est posé qu'à la lecture de RDR ([B] MC6850 § Receiver Overrun p. 8-9), et
-    // acquitté par la séquence « lire SR (srRead_) puis RDR » ([B] MC6850 § Interrupt Request p. 6 ;
-    // [D] ACIA_Read_RDR, Hatari acia.c:856-881 @ f0736b24).
+    // acquitté par la lecture suivante de RDR ([B] HD6850, Hitachi U70, 1985, p. 514 ; cf. Ikbd::read8).
     // [F] La date de la perte : § Receiver Overrun p. 8 dit « midpoint of the last bit » du second
     // caractère ; Hatari lit le stop (acia.c:1071-1075 @ f0736b24), NeoST date la fin de trame. Tranché
     // par : un overrun provoqué sur un vrai 6850, IRQ à l'oscilloscope.
@@ -536,7 +535,7 @@ private:
     // non sérialisée, sans effet sur l'émulation.
     int64_t rdrReadClock_ = INT64_MIN;
     bool    ovrn_ = false;                   // [B] MC6850 Table 1 p. 7 : bit 5 du SR
-    bool    srRead_ = false;                 // [D] Hatari acia.c:768 @ f0736b24 : SR lu depuis la dernière lecture RDR
+    bool    srRead_ = false;                 // compteur NEOST_F seulement ; [D] Hatari acia.c:768 @ f0736b24 : SR lu depuis la dernière lecture RDR
     // [D] Hatari acia.c:285,343,801-804 @ f0736b24 : Clock_Divider != 0, conservé aux resets ACIA.
     // [F] Ce verrou n'existe pas dans la fiche, et Hatari note que l'émission fonctionne sur le fer avant
     // toute programmation ([D] acia.c:266-270 @ f0736b24). Tranché par : un octet IKBD envoyé avant la première

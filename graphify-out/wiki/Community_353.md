@@ -1,44 +1,60 @@
 # Community 353
 
-> 17 nodes
+> 47 nodes
 
 ## Key Concepts
 
-- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlush40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Mode** (1 connections)
+- **Videl.cpp** (64 connections) — `src/core/Videl.cpp`
+- **LineMode** (14 connections) — `src/core/Videl.hpp`
+- **.renderPixels()** (14 connections) — `src/core/Videl.hpp`
+- **.renderRow()** (12 connections) — `src/core/Videl.hpp`
+- **.currentMode()** (10 connections) — `src/core/Videl.hpp`
+- **.read8()** (10 connections) — `src/core/Videl.hpp`
+- **.borderColor()** (9 connections) — `src/core/Videl.hpp`
+- **.lineFetch()** (8 connections) — `src/core/Videl.hpp`
+- **.lineSpan()** (8 connections) — `src/core/Videl.hpp`
+- **.ramWait16()** (8 connections) — `src/core/Videl.hpp`
+- **.reg16()** (8 connections) — `src/core/Videl.hpp`
+- **Videl::counter()** (8 connections) — `src/core/Videl.cpp`
+- **Videl::paintBorders()** (8 connections) — `src/core/Videl.cpp`
+- **.bppOf()** (7 connections) — `src/core/Videl.hpp`
+- **.verticalFlags()** (7 connections) — `src/core/Videl.hpp`
+- **.lineIsFrame()** (7 connections) — `src/core/Videl.hpp`
+- **fill()** (7 connections) — `src/core/Videl.cpp`
+- **.lineAdvance()** (6 connections) — `src/core/Videl.hpp`
+- **.lineDisplayed()** (6 connections) — `src/core/Videl.hpp`
+- **.locate()** (6 connections) — `src/core/Videl.hpp`
+- **.pictureHorizontalSpan()** (6 connections) — `src/core/Videl.hpp`
+- **.renderAll()** (6 connections) — `src/core/Videl.hpp`
+- **beam_** (6 connections) — `src/core/Videl.hpp`
+- **.beamInDe()** (5 connections) — `src/core/Videl.hpp`
+- **.lineAddress()** (5 connections) — `src/core/Videl.hpp`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (19 shared connections)
-- [Community 112](Community_112.md) (4 shared connections)
-- [Community 28](Community_28.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 0](Community_0.md) (1 shared connections)
+- [Community 82](Community_82.md) (41 shared connections)
+- [Community 284](Community_284.md) (19 shared connections)
+- [Community 410](Community_410.md) (12 shared connections)
+- [Community 533](Community_533.md) (8 shared connections)
+- [Community 183](Community_183.md) (4 shared connections)
+- [Community 543](Community_543.md) (3 shared connections)
+- [Community 604](Community_604.md) (2 shared connections)
+- [Community 357](Community_357.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- `src/core/Videl.cpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (69%)
-- INFERRED: 16 (31%)
+- EXTRACTED: 147 (70%)
+- INFERRED: 62 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

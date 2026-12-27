@@ -24,13 +24,13 @@ uint16_t crc16(const uint8_t* buf, int n) {
 // Écriture ([B] WD177X-00 p. 1-13, table MFM) : $F5 → A1 sans horloge (synchro) et
 // préchargement du CRC, $F6 → C2 sans horloge, $F7 → deux octets de CRC ; tout autre
 // octet, $FE/$FB/$F8 compris, s'écrit avec son horloge normale : ce n'est pas une marque.
-// ⚠ [F] La fiche (et 1772-02, WD 1986, p. 1-39 et 1-41) dit que CHAQUE $F5 précharge le CRC ;
-// on ne précharge qu'au premier d'une suite, faute de quoi les 3 $F5 du format recommandé donneraient un CRC que la lecture
-// (qui le précharge au premier A1, [D] MAME wd_fdc.cpp:1840 @ ce391499d37d, crc = 0x443b
-// après un A1) refuserait. Même convention que readTrackST. Tranché par un format à 1 ou
-// 2 $F5 relu sur un vrai 1772.
+// [A] rapporté : J. Louis-Guérin (DrCoolZic), atari-forum t=27448 (janv. 2015) et « Atari Floppy Disk Copy
+// Protection » rév. 1.4 (24 juin 2015), p. 35 : pistes écrites sur un vrai Atari, relevées au KryoFlux. CHAQUE $F5
+// précharge $CDB4 ; $F7 écrit le CRC, qui passe dans son propre registre et vaut donc 0 ensuite ; l'octet qui
+// suit un $F7 interprété s'écrit tel quel ($F7 $F7 : le CRC, puis un octet $F7). Recoupé par le format de
+// sauvegarde de Dragonflight, F5 F5 F5 FE F7 01 03 F7 : son CRC d'ID ne se relit juste qu'à cette condition.
 //
-// Lecture : une marque d'ID est $FE derrière trois A1 de synchro ([B] p. 1-18 et 1772-02 p. 1-44 :
+// Lecture : une marque d'ID est $FE ($FC à $FF, cf. isIdMark) derrière trois A1 de synchro ([B] p. 1-18 et 1772-02 p. 1-44 :
 // « 3 bytes of A1 must be used in MFM » ; [D] MAME wd_fdc.cpp:1853-1880 @ ce391499d37d exige les trois).
 // Le CRC d'ID est comparé à ce qui est sur la piste ([B] p. 1-10). La marque de données
 // est cherchée dans les 43 octets qui suivent le dernier octet de CRC d'ID ([B] p. 1-9) :
@@ -53,12 +53,20 @@ std::vector<uint8_t> readback(const uint8_t* raw, int n, int trackLen, std::vect
             crc = (crc & 0x8000) ? uint16_t((crc << 1) ^ 0x1021) : uint16_t(crc << 1);
     };
     auto put = [&](uint8_t b, uint8_t s) { disk.push_back(b); sync.push_back(s); };
+    bool literal = false;                              // l'octet précédent était un $F7 interprété
     for (int i = 0; i < n && int(disk.size()) < trackLen; ++i) {
         const uint8_t b = raw[i];
-        if (b == 0xF5) { crc = kCrcAfterSync; put(0xA1, 1); continue; }
-        if (b == 0xF7) { const uint16_t c = crc; put(uint8_t(c >> 8), 0); put(uint8_t(c), 0); continue; }
-        const uint8_t v = (b == 0xF6) ? 0xC2 : b;
-        upd(v); put(v, b == 0xF6 ? 2 : 0);
+        if (!literal && b == 0xF5) { crc = kCrcAfterSync; put(0xA1, 1); continue; }
+        if (!literal && b == 0xF7) {
+            const uint16_t c = crc;
+            put(uint8_t(c >> 8), 0); put(uint8_t(c), 0);
+            crc = 0; literal = true;
+            continue;
+        }
+        const bool c2 = !literal && b == 0xF6;
+        literal = false;
+        const uint8_t v = c2 ? 0xC2 : b;
+        upd(v); put(v, c2 ? 2 : 0);
     }
     if (int(disk.size()) > trackLen) { disk.resize(size_t(trackLen)); sync.resize(size_t(trackLen)); }
     if (fields) *fields = decode(disk.data(), sync.data(), int(disk.size()));
@@ -82,7 +90,7 @@ static std::vector<Sector> decode(const uint8_t* disk, const uint8_t* sync, int 
     };
     constexpr int DAM_WINDOW = 43;                     // [B] p. 1-9, double densité
     for (int p = 0; p + 10 <= len; ++p) {
-        if (!syncRun(p) || disk[size_t(p + 3)] != 0xFE) continue;
+        if (!syncRun(p) || !isIdMark(disk[size_t(p + 3)])) continue;
         Sector s;
         s.tr = disk[size_t(p + 4)]; s.hd = disk[size_t(p + 5)];
         s.sr = disk[size_t(p + 6)]; s.sz = disk[size_t(p + 7)];
@@ -96,10 +104,10 @@ static std::vector<Sector> decode(const uint8_t* disk, const uint8_t* sync, int 
         for (int q = p + 10; q + 3 <= p + 9 + DAM_WINDOW && q + 3 < len; ++q) {
             if (!syncRun(q)) continue;
             const uint8_t mark = disk[size_t(q + 3)];
-            if (mark == 0xFB || mark == 0xF8) {
+            if (isDataMark(mark)) {
                 s.hasData = true;
                 s.dataPos = q + 3;
-                s.deleted = mark == 0xF8;
+                s.deleted = (mark & 0xFE) == 0xF8;
                 std::vector<uint8_t> rec(size_t(4 + dataLen));
                 for (int k = 0; k < 4 + dataLen; ++k) rec[size_t(k)] = at(q + k);
                 std::copy(rec.begin() + 4, rec.end(), s.data.begin());

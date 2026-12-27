@@ -393,7 +393,7 @@ FULL = FAST + [
      [sys.executable, str(TOOLS / "test_timing_oracle.py")]),
     ("timing-oracle", "Timings MFP, DMA et blitter (Hatari ; cadence FDC selon fiche WD1772)",
      [sys.executable, str(TOOLS / "run_timing_oracle.py")]),
-    ("megaste-bus-oracle", "MegaSTE 16 MHz : bus et cache (Hatari, égalité exacte)",
+    ("megaste-bus-oracle", "MegaSTE 16 MHz : bus et cache (Hatari, cartouche à 8 MHz voulue)",
      [sys.executable, str(TOOLS / "run_megaste_bus_oracle.py")]),
     ("megaste-blitter-checks", "MegaSTE blitter/IRQ : données, répétabilité et conservation des cycles bus",
      [sys.executable, str(TOOLS / "run_megaste_blitter_checks.py")]),
@@ -463,6 +463,8 @@ FULL = FAST + [
      [sys.executable, str(TOOLS / "run_ossc_overscan.py")]),
     ("nembench", "Débits ST-RAM du Falcon et du TT contre NemBench",
      [sys.executable, str(TOOLS / "run_nembench.py")]),
+    ("gembench", "GEMBench 6 contre les temps d'exxos (ST, STE, Mega STE à 8 et 16 MHz, TT, Falcon)",
+     [sys.executable, str(TOOLS / "run_gembench.py")]),
     ("coremark", "CoreMark contre les scores de machines de série (ST, Mega STE, Falcon, TT)",
      [sys.executable, str(TOOLS / "run_coremark.py")]),
     # Closure (Sync) trame par trame (EmuTOS, 8 s au repos) : le saut d'attente STOP gardait mal la

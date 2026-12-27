@@ -1,36 +1,35 @@
 # Community 698
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
-- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
-- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
-- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
-- **string** (3 connections)
-- **Anneau MIDI réseau — MIDIMaze en ligne (`--midi-net H:P[:L]`)** (3 connections) — `docs/EXTENSIONS.md`
-- **be32()** (2 connections) — `src/net/MidiRing.cpp`
+- **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
+- **.glueLineBytes()** (7 connections) — `src/core/Shifter.hpp`
+- **Shifter::glueBenchLine()** (4 connections) — `src/core/VideoGlue.cpp`
+- **.lineBytes()** (2 connections) — `src/core/Shifter.hpp`
+- **bytes** (1 connections) — `src/core/Shifter.hpp`
+- **end** (1 connections) — `src/core/Shifter.hpp`
+- **lineStart** (1 connections) — `src/core/Shifter.hpp`
+- **mask** (1 connections) — `src/core/Shifter.hpp`
+- **start** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 40](Community_40.md) (5 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 875](Community_875.md) (1 shared connections)
-- [Community 676](Community_676.md) (1 shared connections)
+- [Community 5](Community_5.md) (4 shared connections)
+- [Community 189](Community_189.md) (2 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/EXTENSIONS.md`
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
-- `tests/midi_ring_logic.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (81%)
-- INFERRED: 4 (19%)
+- EXTRACTED: 17 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

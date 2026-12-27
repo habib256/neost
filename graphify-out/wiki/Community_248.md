@@ -1,47 +1,62 @@
 # Community 248
 
-> 20 nodes
+> 54 nodes
 
 ## Key Concepts
 
-- **run_fx68k_bench.py** (22 connections) — `tools/run_fx68k_bench.py`
-- **main()** (14 connections) — `tools/run_fx68k_bench.py`
-- **build()** (8 connections) — `tools/make_fx68k_programs.py`
-- **ipl_sweep()** (7 connections) — `tools/run_fx68k_bench.py`
-- **compare()** (5 connections) — `tools/run_fx68k_bench.py`
-- **run_one()** (5 connections) — `tools/run_fx68k_bench.py`
-- **build_fx68k()** (4 connections) — `tools/run_fx68k_bench.py`
-- **parse()** (4 connections) — `tools/run_fx68k_bench.py`
-- **main()** (3 connections) — `tools/make_fx68k_programs.py`
-- **first_frame_write()** (3 connections) — `tools/run_fx68k_bench.py`
-- **cut()** (2 connections) — `tools/run_fx68k_bench.py`
-- **fmt()** (2 connections) — `tools/run_fx68k_bench.py`
-- **need_rebuild()** (2 connections) — `tools/run_fx68k_bench.py`
-- **signature()** (2 connections) — `tools/run_fx68k_bench.py`
-- **skip()** (2 connections) — `tools/run_fx68k_bench.py`
-- **variants()** (2 connections) — `tools/run_fx68k_bench.py`
-- **Path** (2 connections)
-- **Même suite d'accès, puis mêmes INTERVALLES entre accès consécutifs. Comparer…** (1 connections) — `tools/run_fx68k_bench.py`
-- **(PC empilé, date de la 1re écriture de trame), la date étant relative au 1er…** (1 connections) — `tools/run_fx68k_bench.py`
-- **Pour chaque instant T de montée de la broche : quelle frontière prend l'IRQ,…** (1 connections) — `tools/run_fx68k_bench.py`
+- **.loadImage()** (36 connections) — `src/io/Fdc.hpp`
+- **.restoreMediaPair()** (23 connections) — `src/io/Fdc.hpp`
+- **Fdc::mediaSelfTest()** (20 connections) — `src/io/Fdc.cpp`
+- **.writeBack()** (17 connections) — `src/io/Fdc.hpp`
+- **vector** (15 connections)
+- **.eject()** (13 connections) — `src/io/Fdc.hpp`
+- **.sameHostFile()** (13 connections) — `src/io/Fdc.hpp`
+- **string** (13 connections)
+- **.present()** (12 connections) — `src/io/Fdc.hpp`
+- **.touchMedia()** (12 connections) — `src/io/Fdc.hpp`
+- **.readLogicalSector()** (11 connections) — `src/io/Fdc.hpp`
+- **.updateFloppyDensity()** (11 connections) — `src/io/Fdc.hpp`
+- **.installSttWrite()** (10 connections) — `src/io/Fdc.hpp`
+- **.recreateMediaFile()** (10 connections) — `src/io/Fdc.hpp`
+- **.persistDisk()** (9 connections) — `src/io/Fdc.hpp`
+- **encodeMsa()** (9 connections) — `src/io/Fdc.cpp`
+- **MediaCopy** (9 connections)
+- **.copyMedia()** (8 connections) — `src/io/Fdc.hpp`
+- **.saveCompanion()** (8 connections) — `src/io/Fdc.hpp`
+- **.saveStt()** (8 connections) — `src/io/Fdc.hpp`
+- **.stxPersist()** (8 connections) — `src/io/Fdc.hpp`
+- **decodeMsa()** (8 connections) — `src/io/Fdc.cpp`
+- **.recreateMediaIfAllowed()** (7 connections) — `src/io/Fdc.hpp`
+- **.restoreMedia()** (7 connections) — `src/io/Fdc.hpp`
+- **.transitionSetState()** (7 connections) — `src/io/Fdc.hpp`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 107](Community_107.md) (6 shared connections)
-- [Community 696](Community_696.md) (6 shared connections)
-- [Community 562](Community_562.md) (3 shared connections)
-- [Community 42](Community_42.md) (3 shared connections)
-- [Community 268](Community_268.md) (2 shared connections)
+- [Community 12](Community_12.md) (94 shared connections)
+- [Community 57](Community_57.md) (11 shared connections)
+- [Community 223](Community_223.md) (7 shared connections)
+- [Community 302](Community_302.md) (6 shared connections)
+- [Community 102](Community_102.md) (6 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 593](Community_593.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 834](Community_834.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/make_fx68k_programs.py`
-- `tools/run_fx68k_bench.py`
+- `CHANGELOG.md`
+- `src/gui/AppLoop.cpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 56 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 192 (63%)
+- INFERRED: 111 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

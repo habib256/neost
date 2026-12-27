@@ -1,32 +1,35 @@
 # Community 638
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
-- **kindColor()** (4 connections) — `src/core/HeatMapView.cpp`
-- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
-- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
-- **Rgb** (1 connections)
-- **bg** (1 connections) — `src/core/HeatMapView.cpp`
-- **bgOnly** (1 connections) — `src/core/HeatMapView.cpp`
-- **flash** (1 connections) — `src/core/HeatMapView.cpp`
-- **kind** (1 connections) — `src/core/HeatMapView.cpp`
+- **Rig** (12 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **.at()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **.status()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **.response()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **k** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **m** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **s** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
 
 ## Relationships
 
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 593](Community_593.md) (3 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
+- `tests/ikbd_acia_format_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

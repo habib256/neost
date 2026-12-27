@@ -235,14 +235,14 @@ def translate_pass(p, alias, feedback_alias, aliases, rel_src):
     if need("FinalViewportSize"):
         glue_decl.append("uniform vec2 FinalViewportSize;")
         # Un RetroArch ancien ne fournit pas FinalViewportSize en GLSL : on retombe sur
-        # l'aspect que le cœur annonce (sx = 2 jusqu'à 480 points, sy = 2 jusqu'à 300
-        # lignes, src/gui/StScreenView.cpp), seul le rapport servant.
+        # l'aspect que le cœur annonce (sx = 2 jusqu'à 480 points ; sy = 16/7 jusqu'à 300
+        # lignes, le SC1224 des ST, src/libretro/Aspect.cpp), seul le rapport servant.
         glue_fn.append(
             "vec4 neost_final_viewport()\n{\n"
             "    if (FinalViewportSize.x >= 1.0 && FinalViewportSize.y >= 1.0)\n"
             "        return neost_size(FinalViewportSize);\n"
             "    vec2 o = max(OrigInputSize, vec2(1.0));\n"
-            "    return neost_size(o * vec2(o.x <= 480.0 ? 2.0 : 1.0, o.y <= 300.0 ? 2.0 : 1.0));\n}\n")
+            "    return neost_size(o * vec2(o.x <= 480.0 ? 2.0 : 1.0, o.y <= 300.0 ? 2.2857143 : 1.0));\n}\n")
     # Échantillonneurs : Source est toujours là (InputSize, TextureSize donnent vTexCoord).
     samplers = list(dict.fromkeys(["Source"] + p.samplers))
     alias_fallback = []

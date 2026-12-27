@@ -30,6 +30,15 @@ bool testSccStatusModes(){
             check(!(rr()&0x80),"changing mode forces low even with a previously latched BREAK");
             wr(0,0x10);wr(0,0x10);check(!s.irqActive(),"mode change discards invalid BREAK pending release without synthetic IRQ");
         }
+        // [B] AMD Am85C30 (07513D, 1992), § 3.8.2, p. 3-14 : sous latches fermés, début puis fin, deux IRQ ; un nouveau
+        // début efface une fin en attente.
+        wr(15,0);wr(4,4);wr(5,0x68);wr(0,0x10);wr(0,0x10);wr(15,0x80);
+        wr(5,0x78);check((rr()&0x80)&&s.irqActive(),"first BREAK closes the latches");
+        wr(5,0x68);wr(5,0x78);wr(5,0x68);wr(0,0x10);
+        check((rr()&0x80)&&s.irqActive(),"BREAK detection is served before its end");
+        wr(0,0x10);check(!(rr()&0x80)&&s.irqActive(),"End of BREAK follows");
+        wr(0,0x10);check(!s.irqActive(),"only two interrupts for repeated BREAKs");
+        wr(15,0);wr(0,0x10);
         for(int mode:{4,0x20}){
             wr(15,0);wr(4,mode);wr(5,0x68);wr(0,0x10);wr(0,0x10);wr(15,0x80);
             wr(5,0x78);check((rr()&0x80)&&s.irqActive(),"async and SDLC retain existing byte-model status path");

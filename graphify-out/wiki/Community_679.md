@@ -1,35 +1,37 @@
 # Community 679
 
-> 8 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **.parse()** (12 connections) — `src/io/StxImage.hpp`
-- **.hasSttSignature()** (8 connections) — `src/io/StxImage.hpp`
-- **rd16le()** (6 connections) — `src/io/StxImage.cpp`
-- **data** (5 connections) — `src/io/StxImage.cpp`
-- **StxImage::sides()** (4 connections) — `src/io/StxImage.cpp`
-- **StxImage::tracksPerSide()** (4 connections) — `src/io/StxImage.cpp`
-- **.parseStt()** (2 connections) — `src/io/StxImage.hpp`
+- **Memo** (12 connections) — `src/core/DisasmNav.hpp`
+- **Listing::Listing()** (4 connections) — `src/core/DisasmNav.cpp`
+- **.clear()** (4 connections) — `src/core/DisasmNav.hpp`
 - **size_t** (1 connections)
+- **vector** (1 connections)
+- **Decoder** (1 connections)
+- **dataWords** (1 connections) — `src/core/DisasmNav.hpp`
+- **kCap** (1 connections) — `src/core/DisasmNav.hpp`
+- **known** (1 connections) — `src/core/DisasmNav.hpp`
+- **uncertain** (1 connections) — `src/core/DisasmNav.hpp`
 
 ## Relationships
 
-- [Community 389](Community_389.md) (10 shared connections)
-- [Community 539](Community_539.md) (4 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 235](Community_235.md) (1 shared connections)
+- [Community 587](Community_587.md) (2 shared connections)
+- [Community 406](Community_406.md) (2 shared connections)
+- [Community 822](Community_822.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `src/core/DisasmNav.cpp`
+- `src/core/DisasmNav.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (71%)
-- INFERRED: 9 (29%)
+- EXTRACTED: 16 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

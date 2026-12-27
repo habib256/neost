@@ -1,21 +1,21 @@
 # Community 842
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **retro_core_option_v2_category** (4 connections) — `src/libretro/libretro.h`
-- **desc** (1 connections) — `src/libretro/libretro.h`
-- **info** (1 connections) — `src/libretro/libretro.h`
-- **key** (1 connections) — `src/libretro/libretro.h`
+- **CellSpan** (4 connections) — `src/core/HeatMapView.hpp`
+- **end** (1 connections) — `src/core/HeatMapView.hpp`
+- **first** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 

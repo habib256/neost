@@ -1,13 +1,11 @@
 # Community 641
 
-> 24 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **state_** (42 connections) — `src/core/NfHostFs.hpp`
-- **.editable()** (9 connections) — `src/core/NfHostFs.cpp`
 - **File** (8 connections) — `src/core/NfHostFs.cpp`
-- **.truncate()** (7 connections) — `src/core/NfHostFs.cpp`
 - **.State()** (1 connections) — `src/core/NfHostFs.cpp`
 - **unordered_map** (1 connections)
 - **cookies** (1 connections) — `src/core/NfHostFs.cpp`
@@ -31,9 +29,8 @@
 
 ## Relationships
 
-- [Community 193](Community_193.md) (18 shared connections)
-- [Community 497](Community_497.md) (14 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
+- [Community 497](Community_497.md) (12 shared connections)
+- [Community 193](Community_193.md) (12 shared connections)
 - [Community 491](Community_491.md) (2 shared connections)
 - [Community 537](Community_537.md) (1 shared connections)
 - [Community 619](Community_619.md) (1 shared connections)
@@ -45,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 60 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 49 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

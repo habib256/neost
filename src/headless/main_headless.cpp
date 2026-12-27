@@ -631,7 +631,8 @@ int enecSelfTest(Machine& machine) {
 
     // --- 8. Registres d'état de la page 0 ([B] DP8390D p. 17, 24, 26, 29) ------
     // TSR rendait TBCR0 ($20 = FU pour 32 octets), $0C-$0F rendaient RCR/TCR/DCR/IMR.
-    check(rd(0x04) == 0x01 && rd(0x05) == 0, "TSR = PTX, NCR = 0 after TX");
+    // [B] RTL8019AS LS003.8 § 6.6.2 p. 47 : TSR lu $03 après une émission réussie (la DP8390 lit $01).
+    check(rd(0x04) == 0x03 && rd(0x05) == 0, "TSR = PTX (RTL8019AS: $03), NCR = 0 after TX");
     wr(0x07, 0xFF);
     machine.ne2000.poll();                            // la trame broadcast revient
     check(rd(0x0C) == 0x21, "RSR = PRX|PHY (broadcast)");

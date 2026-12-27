@@ -60,21 +60,21 @@ static double dacHz(const Bus& bus, uint8_t mode) {
                                           : kRate[mode & 0x03];
 }
 
-// Gain du canal numérique AVANT les gains LMC — port de la comptabilité Hatari
-// ([D] dmaSnd.c:524-530 @ f0736b24) : « DMA sound is 3/4 level of YM sound », rapporté à
-// l'échelle DEMI du YM STE (outScale_ 0.5, marge anti-saturation) parce que les
-// gains LMC sont DOUBLÉS en compensation (cf. gainLeft/gainRight). Objectif : un
-// rapport DMA/YM de ¾ après ces gains, comme Hatari (module exact ci-dessous).
+// Gain du canal numérique AVANT les gains LMC : ¼ × rapport DMA/YM. Le ¼ vient de l'échelle DEMI du YM
+// (outScale_ 0.5, marge anti-saturation) et des gains LMC DOUBLÉS en compensation (cf. gainLeft/gainRight),
+// appliqués ensuite au MIX ENTIER, DMA compris.
 // NÉGATIF : le DMA et le YM sortent en opposition. [B] déduit du schéma STE C300780-001 rév. A,
 // f. 5 : le sommateur U507 inverse les deux, et le DMA a déjà été inversé une fois avant lui
-// (étage R503/R501) ; le LMC1992, commun aux deux, n'y est pour rien. Port du « Multiply DMA sound by -1 » d'Hatari ([D] dmaSnd.c:520-535 @ f0736b24, formule
-// −((256×¾)/4)/4). Module 0.1875 = ¾ × ¼ : le ÷4 d'Hatari couvre À LA FOIS la table
-// YM demi-amplitude STE (≙ outScale_ 0.5) ET la pré-compensation du ×2 kLmcMakeup
-// des gains — gains appliqués ensuite au MIX ENTIER, DMA compris ([D] dmaSnd.c:699/706 @ f0736b24).
-// L'ancien −0.375 (= ¾ × ½) ne retranchait que la demi-table : le ×2 des gains
-// s'appliquait une DEUXIÈME fois au canal DMA → +6 dB vs Hatari (à 0 dB LMC,
-// s=127 : Hatari 0.372 fs, NeoST sortait 0.744 fs — bug hunt 10ᵉ passe).
-static constexpr float kDmaGain = -0.1875f;
+// (étage R503/R501) ; le LMC1992, commun aux deux, n'y est pour rien.
+// Rapport, YM à TROIS voies. [B] déduit : DMA/YM = 0,55 à 0,77 pour UNE voie (cf. YM2149::setOutputScale), or une voie
+// vaut 0,529 des trois (table de P. Simoes) : 0,29 à 0,40, soit un gain de −0,073 à −0,101. Milieu retenu : 0,348.
+// Les trois cartes donnent le même rapport : [B] STE f. 5 et TT030/32 C301762-001 f. 8, YM par 1,8 kΩ, DMA par 10 kΩ,
+// DAC0802 chargé par 8,2 kΩ ; Mega STE rév. 2 f. 6, YM par 1,5 kΩ (R611), DAC chargé par 10 kΩ (R602), 2 % de plus.
+// [A] rapporté, même sens : P. Putnik, atari.8bitchip.info/STEamFix.html (2021), YM « about 6x louder than DMA ».
+// Hatari compte ¾ (−0,1875 ; [D] dmaSnd.c:520-535 @ f0736b24), 6,7 dB de plus : écart voulu depuis le 2026-12-27.
+// [F] Valeur exacte dans la fourchette, et écrêtage possible de U507 à trois voies. Tranché par une capture d'un STE,
+// YM et DMA à pleine échelle (TODO § 3.4).
+static constexpr float kDmaGain = -0.087f;
 
 // Horloge CPU (Hz) pour dater la consommation DAC en cycles (cf. Mfp / Scheduler) : le
 // quartz EN SERVICE, car SCLK est un oscillateur à part (cf. kRate) — un autre quartz CPU
@@ -431,7 +431,7 @@ void DmaSound::reset(bool cold) {
     if (cold) {
         mwMaster_ = 40; mwLeft_ = 20; mwRight_ = 20;   // LMC1992 à 0 dB
         // Mixage 1 (YM mixé) : ce que les TOS 1.62/2.06 et EmuTOS programment au boot
-        // (00 = −12 dB rendrait le YM plus faible jusque-là, cf. lmcYmFactor).
+        // (00 couperait le YM jusque-là, cf. lmcYmFactor).
         mwBass_ = 6; mwTreble_ = 6; mwMixing_ = 1;
     }
 }
@@ -545,18 +545,19 @@ void DmaSound::decodeMicrowire() {
 // (extern/datasheets/STE_Developer_Addendum_1989.pdf, sha256 e7797ba8…) : commande « Set Mix »,
 // « 00 -12 dB / 01 Mix GI sound chip output / 10 Do not mix GI sound chip output / 11 reserved ».
 // Le LMC1992 est en aval du DAC : la commande vaut que le DMA joue ou non, comme chez [D] Hatari
-// dmaSnd.c:557-577 @ 36a8acf0, qui coupe aussi le YM au repos. Hatari rend 00 en « DMA seul » : la
-// note d'Atari dit −12 dB, elle prime.
-// ⚠ [B] La fiche et le schéma contredisent ces −12 dB : LMC1992 TL/H/10789 p. 10, Table I, code 0 =
-// « OPEN », aucune entrée ; STE C300780-001 rév. A, f. 5, INPUT 1 = YM, INPUT 2 = Audio In du
-// moniteur, 3 et 4 non câblées. Déduit : 00 coupe le YM, comme chez Hatari. Écart non corrigé.
-// Gardé à −12 dB : *Pacemaker* laisse ce code en place et joue son YM (Steem SSE 4.2.1, psg.cpp:784-796, grade D), et le
-// logiciel réel l'emporte. [F] Tranché par le niveau du YM mesuré sur un STE après la commande 00.
+// dmaSnd.c:557-577 @ 36a8acf0, qui coupe aussi le YM au repos.
+// ⚠ 00 coupe le YM : les −12 dB de la note ne sont pas câblés. [B] LMC1992 TL/H/10789 p. 10, Table I :
+// code 0 = « OPEN », aucune entrée ; STE C300780-001 rév. A, f. 5 : INPUT 1 = YM, INPUT 2 = Audio In du
+// moniteur, 3 et 4 en l'air ; la sortie du sélecteur (br. 8 et 22, GIL/GIR) rejoint le DMA au sommateur U507,
+// qui revient en br. 9 et 21. Entrée ouverte : plus de YM, le DMA passe. [A] rapporté sur STE : temlib
+// (AtariForumWiki, « Atari STE and Mega STE sound fixes », 7 févr. 2017), « muted output » ; P. Putnik (atari-forum
+// t=27452, 26 janv. 2015) de même, mais il écrit l'inverse le 6 févr. 2017. Hatari le coupe aussi (dmaSnd.c:557-577 @ 36a8acf0).
+// *Pacemaker*, qu'invoque Steem SSE (psg.cpp:784-796), envoie $401, donc 01 ; son écriture de masque $C1FF, à trou,
+// n'est pas décodée comme une commande (essai du 2026-12-26).
 // [B] Mêmes sources : 010 choisit Audio In, donc YM coupé ; 011 et 100 des entrées en l'air, muettes ;
 // 101 à 111 ne sont pas définis (note 3), rendus muets [F].
 float DmaSound::lmcYmFactor() const {
     switch (mwMixing_ & 7) {
-        case 0:  return 0.25118864f;             // −12 dB = 10^(−12/20)
         case 1:  return 1.0f;
         default: return 0.0f;
     }
@@ -1012,9 +1013,9 @@ void DmaSound::write8(uint32_t addr, uint8_t v) {
 //     fréquence d'échantillonnage, puis deux pôles à 15 kHz.
 // [F] NeoST garde pour le TT le FIR (1,2,1)/4 d'Hatari, comme pour le STE (TODO « Filtre de
 //     sortie du son DMA », non modélisé par décision). La fréquence de FCLK selon le mode n'est
-//     écrite nulle part et le rapport FCLK/coupure du MF4-100 tient à sa fiche (National, non
-//     rapatriée). Tranché par : FCLK relevée à l'oscilloscope sur un TT à chaque fréquence
-//     d'échantillonnage, ou la netlist du SNDSHIFTR.
+//     écrite nulle part. [B] déduit : MF4-100 = horloge/coupure 100:1 (National, MF4, TL/H/5064, déc. 1994, p. 1),
+//     coupure à 40 % de fs, donc FCLK = 40 × fs, soit 2,0135 MHz à 50 337 Hz. Tranché par : FCLK relevée à
+//     l'oscilloscope sur un TT à chaque fréquence d'échantillonnage, ou la netlist du SNDSHIFTR.
 float DmaSound::lowPassPull(float in, bool enabled) {
     const float x = in;
     const float y = enabled ? (lpW0_ + 2.0f * lpW1_ + x) : (lpW1_ * 4.0f);

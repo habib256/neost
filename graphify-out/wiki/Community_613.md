@@ -1,36 +1,43 @@
 # Community 613
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **printTop()** (10 connections) — `src/headless/HeatReport.hpp`
-- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
-- **symbolSuffix()** (5 connections) — `src/headless/HeatReport.hpp`
-- **displayAddress()** (4 connections) — `src/headless/HeatReport.hpp`
-- **Bus** (2 connections)
-- **HeatMap** (2 connections)
-- **SymbolTable** (2 connections)
-- **string** (1 connections)
-- **Machine** (1 connections)
-- **Options** (1 connections)
+- **ShownLine** (11 connections) — `src/gui/PaintEditor.cpp`
+- **.inspectLine()** (8 connections) — `src/core/Shifter.hpp`
+- **loggedLines()** (8 connections) — `src/gui/PaintEditor.cpp`
+- **vector** (3 connections)
+- **Shifter** (1 connections)
+- **base** (1 connections) — `src/gui/PaintEditor.cpp`
+- **bytes** (1 connections) — `src/gui/PaintEditor.cpp`
+- **exact** (1 connections) — `src/gui/PaintEditor.cpp`
+- **row** (1 connections) — `src/gui/PaintEditor.cpp`
+- **winL** (1 connections) — `src/gui/PaintEditor.cpp`
+- **winR** (1 connections) — `src/gui/PaintEditor.cpp`
+- **x0** (1 connections) — `src/gui/PaintEditor.cpp`
 
 ## Relationships
 
-- [Community 221](Community_221.md) (4 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 182](Community_182.md) (6 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 287](Community_287.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/HeatReport.hpp`
+- `src/core/Shifter.hpp`
+- `src/gui/PaintEditor.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (74%)
-- INFERRED: 6 (26%)
+- EXTRACTED: 20 (74%)
+- INFERRED: 7 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **PhaseEvent** (4 connections) — `src/core/Shifter.hpp`
-- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
-- **line** (1 connections) — `src/core/Shifter.hpp`
-- **phase** (1 connections) — `src/core/Shifter.hpp`
+- **Result** (4 connections) — `src/io/UsbDevice.hpp`
+- **Ack** (1 connections) — `src/io/UsbDevice.hpp`
+- **Nak** (1 connections) — `src/io/UsbDevice.hpp`
+- **Stall** (1 connections) — `src/io/UsbDevice.hpp`
 
 ## Relationships
 
-- [Community 396](Community_396.md) (1 shared connections)
+- [Community 22](Community_22.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 

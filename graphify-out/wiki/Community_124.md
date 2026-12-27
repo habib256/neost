@@ -1,6 +1,6 @@
 # Community 124
 
-> 55 nodes
+> 54 nodes
 
 ## Key Concepts
 
@@ -24,27 +24,26 @@
 - **TtRtc::batteryImage()** (3 connections) — `src/io/TtRtc.cpp`
 - **TtRtc::disconnect()** (3 connections) — `src/io/TtRtc.cpp`
 - **TtRtc::now()** (3 connections) — `src/io/TtRtc.cpp`
-- **TtRtc::updateIrq()** (3 connections) — `src/io/TtRtc.cpp`
 - **Mfp** (2 connections) — `src/io/TtRtc.hpp`
 - **Scheduler** (2 connections) — `src/io/TtRtc.hpp`
 - **.advanceCalendar()** (2 connections) — `src/io/TtRtc.hpp`
 - **.decode()** (2 connections) — `src/io/TtRtc.hpp`
-- *... and 30 more nodes in this community*
+- **.encode()** (2 connections) — `src/io/TtRtc.hpp`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 70](Community_70.md) (5 shared connections)
+- [Community 70](Community_70.md) (6 shared connections)
 - [Community 14](Community_14.md) (4 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 71](Community_71.md) (4 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
+- [Community 822](Community_822.md) (4 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 594](Community_594.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 838](Community_838.md) (1 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 604](Community_604.md) (2 shared connections)
+- [Community 177](Community_177.md) (2 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 105 (84%)
-- INFERRED: 20 (16%)
+- EXTRACTED: 105 (85%)
+- INFERRED: 19 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

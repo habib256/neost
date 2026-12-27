@@ -40,6 +40,12 @@ uint16_t crc16(const uint8_t* buf, int n);
 //     rendrait faux le format à trois $F5 de la p. 1-18.
 constexpr uint16_t kCrcAfterSync = 0xCDB4;
 
+// Marques derrière trois A1. [A] rapporté : J. Louis-Guérin, « Atari Floppy Disk Copy Protection » rév. 1.4, p. 10 et
+// 72 : le WD1772 prend $FC à $FF pour un ID (Z-Out écrit $FD) et $F8 à $FB pour des données. La fiche ne nomme que
+// $FE, $FB et $F8 ([B] WD177X-00 p. 1-18). Le CRC couvre la marque lue. MAME (wd_fdc.cpp) masque aussi le bit 0 des données.
+inline bool isIdMark(uint8_t mark)   { return (mark & 0xFC) == 0xFC; }
+inline bool isDataMark(uint8_t mark) { return (mark & 0xFC) == 0xF8; }
+
 // Flux WRITE TRACK brut (`raw`, `n` octets tels qu'écrits par le programme) →
 // secteurs dans l'ordre angulaire. `trackLen` borne la piste relue (octets MFM d'un
 // tour) : ce qui dépasse n'a pas trouvé de place avant l'index.

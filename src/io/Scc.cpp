@@ -105,7 +105,11 @@ void Scc::resetChannel(int c, bool hw) {
         brgPeriod_[c] = 0;
         if (sched_) sched_->cancel(brgSource(c));
         chn_[0].WR[9] &= 0x03; chn_[0].WR[9] |= 0xC0; ius_ = 0;
-        ch.WR[10] = 0x00; ch.WR[11] = 0x08; ch.WR[14] &= 0xC0; ch.WR[14] |= 0x30;
+        ch.WR[10] = 0x00; ch.WR[11] = 0x08;
+        // [B] WR14 D4 = 0 : Z8530 SCC Technical Manual (Zilog, 00-2057-03, sept. 1986), fig. 3-8, p. 3-9, et
+        // Am8530H/Am85C30 SCC Technical Manual (AMD, 07513D, 1992), fig. 2-4, p. 2-13. UM0109 p.35 imprime
+        // 1, contre son propre texte p.171 (« reset by a channel or hardware reset »).
+        ch.WR[14] &= 0xC0; ch.WR[14] |= 0x20;
     } else {
         chn_[0].WR[9] &= 0xdf;
         ch.WR[10] &= 0x60; ch.WR[14] &= 0xC3; ch.WR[14] |= 0x20;
@@ -349,12 +353,9 @@ void Scc::updateRR0LatchOff(int c) {
     auto& ch = chn_[c];
     if (ch.breakPending && breakStatusAllowed(c) && (ch.WR[15] & WR15_BREAK_ABORT_IE)) {
         // [B] UM0109 p.58 : les deux transitions de Break/Abort ferment les latches.
-        // [F] Inconnu : l'ordre de service quand plusieurs sont en attente. Choix de NeoST,
-        // servir d'abord l'état opposé à l'image verrouillée. Les transitions
-        // alternent ; deux flags retiennent chaque polarité sans file illimitée.
-        // Tranché par : un break court sous latch fermé, RR0 relu sur un vrai 85C30.
-        const uint8_t next = (ch.RR[0] & RR0_BREAK_ABORT) ? 2 : 1;
-        const uint8_t edge = (ch.breakPending & next) ? next : ch.breakPending;
+        // [B] AMD Am85C30 (07513D, 1992), § 3.8.2, p. 3-14 : le début est servi au premier Reset
+        // Ext/Status, la fin au suivant ; deux IRQ au plus. Seconde source : UM0109 se tait sur l'ordre.
+        const uint8_t edge = (ch.breakPending & 1) ? 1 : 2;
         ch.breakPending &= ~edge;
         if (edge == 1) ch.RR[0] |= RR0_BREAK_ABORT;
         else ch.RR[0] &= ~RR0_BREAK_ABORT;
@@ -369,7 +370,7 @@ void Scc::updateRR0(int c) {
     Chn& ch = chn_[c];
     // [B] UM0109 p.58 : les deux fronts BREAK ferment les latches même si une
     // autre cause est déjà en service. Détecter les fronts bruts une seule fois,
-    // pas à chaque lecture RR0. Les cycles répétés coalescent par polarité.
+    // pas à chaque lecture RR0.
     const bool breakAllowed = breakStatusAllowed(c);
     const bool externalSync = (ch.WR[4] & 0x0c) || (ch.WR[4] & 0x30) == 0x30;
     const bool syncSuppressed = externalSync && (ch.WR[11] & 0x80);
@@ -378,8 +379,11 @@ void Scc::updateRR0(int c) {
     // Garder les niveaux bruts : enlever l'option restitue la broche courante.
     if (!breakAllowed) ch.breakPending = 0;
     const bool rawBreak = breakAllowed && (ch.rr0NoLatch & RR0_BREAK_ABORT) != 0;
-    if (breakAllowed && rawBreak != ch.breakRaw && ch.rr0Latched && (ch.WR[15] & WR15_BREAK_ABORT_IE))
-        ch.breakPending |= rawBreak ? 1 : 2;
+    if (breakAllowed && rawBreak != ch.breakRaw && ch.rr0Latched && (ch.WR[15] & WR15_BREAK_ABORT_IE)) {
+        // [B] Même page : « A BREAK/ABORT occurrence will clear an End of BREAK/ABORT that is waiting ».
+        if (rawBreak) ch.breakPending = 1;
+        else ch.breakPending |= 2;
+    }
     ch.breakRaw = rawBreak;
     uint8_t rr0New;
     bool updCTS = false, updDCD = false;
@@ -541,11 +545,13 @@ int Scc::doIACK(bool /*soft*/) {
 }
 
 int Scc::processIack() {
+    // [B] AMD Am85C30 (07513D, 1992), WR9 D5, p. 6-19 : « the INTACK cycle is ignored by the SCC » ; ni vecteur, ni
+    // IUS, que pose alors la lecture de RR2 (§ 3.5.5, p. 3-10). Seconde source : UM0109 se tait sur ce cas.
+    // Déduit : personne n'acquitte le cycle, d'où -1 (interruption parasite).
+    if (chn_[0].WR[9] & 0x20) return -1;
     int vector = doIACK(false);
     // [B] UM0109 WR9 D1 p.161 : No Vector laisse le bus flottant, -1 est la convention NeoST.
     // [B] UM0109 p.45 : VIS et NV sont ignorés quand WR9 D5=1, pour l'acquittement logiciel.
-    // [F] Le manuel se tait sur un INTACK matériel reçu avec WR9 D5=1 ; ici VIS et NV
-    //     restent appliqués. Tranché par : ce cas sur un Mega STE, WR9 D5=1 sous IRQ.
     if (chn_[0].WR[9] & WR9_NV) return -1;   // No Vector
     return vector;
 }
@@ -561,8 +567,7 @@ void Scc::copyTdrTsr(int c, uint8_t tdr) {
     // caractère encodent la longueur, puis seuls les bits bas sont émis.
     // [B] UM0109 p.115 (p. PDF 122) : la longueur « must be selected before the character is
     // loaded into the Transmit Shift register », donc prise ici. La phrase est dans la section
-    // SDLC ; [F] même règle supposée en asynchrone. Tranché par : WR5 D6-D5 changé en cours
-    // de caractère asynchrone sur un 85C30.
+    // SDLC ; [B] AMD Am85C30 (07513D, 1992), § 4.5.1, p. 4-11, la donne pour l'émetteur en général.
     if (ch.txBits == 5) {
         if (!(tdr & 0x80)) ch.tsrBits = 5;
         else if (!(tdr & 0x40)) ch.tsrBits = 4;
@@ -601,12 +606,7 @@ void Scc::serialWriteByte(int c, uint8_t v) {
     // transmetteur. La prise externe occupe le sink hôte, comme
     // hors bouclage local, mais ne doit pas doubler la réception interne.
     // [D] Hatari scc.c:610-611,619-620 @ f0736b24 — WR14 D4 posé, jamais lu : pas de bouclage local.
-    // ⚠ [B] UM0109 p.35 (et p.26 Z80X30) : le reset matériel met WR14=$30 (bit4=1). Mais WR14 D4
-    // p.171 dit « reset by a channel or hardware reset » : le manuel se contredit, et PS0117 ne
-    // tranche pas. Le code suit le tableau. Un programme qui transmet SANS
-    // reconfigurer WR14 boucle donc sur lui-même — NE PAS « corriger » sans preuve.
-    // [F] « Inoffensif, tout pilote réécrit WR14 (BRG, bit4=0) avant d'émettre » n'est pas
-    // vérifié. Tranché par : un octet émis sans écrire WR14 après reset, sur un vrai 85C30.
+    // Un reset matériel ouvre cette boucle (cf. resetChannel).
     // Parité connue seulement pour une boucle avec mêmes largeurs de données.
     // Les formats discordants nécessiteraient un véritable récepteur de bits.
     const auto& ch = chn_[c];
@@ -1064,8 +1064,8 @@ void Scc::updateSerial(int c) {
     for (bool tx : {true, false}) {
         const auto source = serialSource(c, tx);
         // [B] UM0109 WR5 D3 p.153 : TX Enable bas termine la trame déjà partie.
-        // [F] Comme /CTS, il ne retient que le prochain caractère dans le TDR : le manuel dit
-        // seulement que /CTS haut coupe le transmetteur (p.95). Tranché par : /CTS en cours de trame.
+        // [B] /CTS retiré en cours d'octet : « the SCC will still complete the byte transfer » (AMD
+        // Am85C30, 07513D, 1992, WR3 D5, p. 6-10) ; il ne retient que le caractère suivant dans le TDR.
         const bool pending = tx ? ch.tsrFull && !(ch.WR[5] & WR5_SEND_BREAK) && (ch.txActive || transmitAllowed(c))
                                 : (sdlcMode(c) ? sdlcRxPending() && receiveAllowed(c)
                                     : ch.rxCount && (receiveAllowed(c) || (ch.WR[14] & 8) || ch.rxEchoStarted));

@@ -305,6 +305,13 @@ class MegaSteBusComparison(unittest.TestCase):
         cls.bus = bus
         cls.reference = json.loads(bus.REFERENCE.read_text())["cases"]
 
+    def neost(self, case, factor=1, offset=0):
+        # Tracé attendu de NeoST : la référence Hatari, plus l'écart voulu des mots lus en cartouche.
+        actual = copy.deepcopy(self.reference[case])
+        gap = self.bus.CARTRIDGE_WORD[case]
+        actual["bus_cycles"] = [(v+gap)*factor+offset for v in actual["bus_cycles"]]
+        return actual
+
     def check(self, case, actual):
         with contextlib.redirect_stdout(io.StringIO()):
             return self.bus.compare(case, actual, self.reference[case])
@@ -313,18 +320,18 @@ class MegaSteBusComparison(unittest.TestCase):
         self.assertEqual(set(self.reference), set(self.bus.CASES))
         for case, ref in self.reference.items():
             with self.subTest(case=case):
-                self.assertTrue(self.check(case, ref))
+                self.assertTrue(self.check(case, self.neost(case)))
+                # La durée d'Hatari, sans l'écart voulu, est refusée.
+                self.assertEqual(self.check(case, ref), self.bus.CARTRIDGE_WORD[case] == 0)
                 data, _ = self.bus.build(case)
                 import hashlib
                 self.assertEqual(ref["probe_sha256"], hashlib.sha256(data).hexdigest())
 
     def test_one_cycle_and_clock_domain_errors_rejected(self):
-        for case, ref in self.reference.items():
+        for case in self.reference:
             for factor, offset in ((1, 1), (1, -1), (2, 0)):
                 with self.subTest(case=case, factor=factor, offset=offset):
-                    actual = copy.deepcopy(ref)
-                    actual["bus_cycles"] = [v*factor+offset for v in ref["bus_cycles"]]
-                    self.assertFalse(self.check(case, actual))
+                    self.assertFalse(self.check(case, self.neost(case, factor, offset)))
 
     def test_missing_sample_rejected(self):
         for case, ref in self.reference.items():

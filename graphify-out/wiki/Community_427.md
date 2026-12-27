@@ -7,10 +7,10 @@
 - **tt_mmu030_logic.cpp** (12 connections) — `tests/tt_mmu030_logic.cpp`
 - **Prog** (8 connections) — `tests/tt_mmu030_logic.cpp`
 - **testTtMmu030()** (5 connections) — `tests/tt_mmu030_logic.cpp`
+- **.store()** (4 connections) — `tests/tt_mmu030_logic.cpp`
 - **image()** (4 connections) — `tests/tt_mmu030_logic.cpp`
 - **targetImage()** (4 connections) — `tests/tt_mmu030_logic.cpp`
 - **.put()** (3 connections) — `tests/tt_mmu030_logic.cpp`
-- **.store()** (3 connections) — `tests/tt_mmu030_logic.cpp`
 - **testTtMmu030Targets()** (3 connections) — `tests/tt_mmu030_logic.cpp`
 - **vector** (3 connections)
 - **.putLong()** (2 connections) — `tests/tt_mmu030_logic.cpp`
@@ -22,6 +22,7 @@
 ## Relationships
 
 - [Community 899](Community_899.md) (6 shared connections)
+- [Community 364](Community_364.md) (1 shared connections)
 - [Community 85](Community_85.md) (1 shared connections)
 - [Community 183](Community_183.md) (1 shared connections)
 - [Community 286](Community_286.md) (1 shared connections)
@@ -33,8 +34,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 29 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 29 (91%)
+- INFERRED: 3 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

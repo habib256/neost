@@ -58,11 +58,12 @@ int testMachineMidi() {
               "overrun waits for RDR read before exposing OVRN");
         check((m->bus.read8(0xFFFA01) & 0x10) == 0, "MIDI receiver pulls shared GPIP4 low");
         check(m->bus.read8(0xFFFC06) == 0x61, "full RDR retains oldest completed byte");
-        check((m->bus.read8(0xFFFC04) & 0xA1) == 0x20,
-              "RDR read publishes overrun and releases receiver IRQ");
-        check((m->bus.read8(0xFFFA01) & 0x10) != 0, "RX acknowledgement releases GPIP4");
+        check((m->bus.read8(0xFFFC04) & 0xA1) == 0xA1,
+              "RDR read publishes overrun, receiver IRQ held");
+        check((m->bus.read8(0xFFFA01) & 0x10) == 0, "overrun keeps GPIP4 low");
         check(m->bus.read8(0xFFFC06) == 0x61 && !(m->bus.read8(0xFFFC04) & 0x21),
-              "SR then RDR clears OVRN without a phantom second byte");
+              "RDR clears OVRN without a phantom second byte");
+        check((m->bus.read8(0xFFFA01) & 0x10) != 0, "RX acknowledgement releases GPIP4");
     }
     std::printf("[machine-midi] %d checks, %d FAIL\n", checks, failures);
     return failures;

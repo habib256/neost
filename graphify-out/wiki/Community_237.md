@@ -1,6 +1,6 @@
 # Community 237
 
-> 28 nodes
+> 30 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **7. 📦 Livraison et interface** (7 connections) — `TODO.md`
 - **5. 🪜 Harnais et preuve — monter chaque verdict sur l'échelle** (6 connections) — `TODO.md`
 - **1. Feuille de route du TT030 — mesures sur le fer** (5 connections) — `TODO.md`
+- **9. 🔁 Validation du port et questions du 68000** (5 connections) — `TODO.md`
 - **Ordre de reprise au 15 décembre 2026** (4 connections) — `TODO.md`
 - **4. 🕹️ Logithèque — ce qui doit tourner comme sur la machine** (3 connections) — `TODO.md`
 - **6. 🔌 Extensions — matériel réel, OFF par défaut** (3 connections) — `TODO.md`
@@ -23,13 +24,12 @@
 - **Axes retenus par l'auteur *(2026-12-12)*** (1 connections) — `TODO.md`
 - **Bugs ouverts** (1 connections) — `TODO.md`
 - **Campagnes à mener** (1 connections) — `TODO.md`
+- **Dette de l'adaptateur CPU** (1 connections) — `TODO.md`
 - **Garde-fous (à NE PAS faire)** (1 connections) — `TODO.md`
 - **Mesures à recueillir dès que le matériel est disponible** (1 connections) — `TODO.md`
 - **Prochains chantiers de l'interface *(auteur, 2026-12-17, dans cet ordre)*** (1 connections) — `TODO.md`
 - **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
-- **Références du projet** (1 connections) — `TODO.md`
-- **Scène démo et outils de développement** (1 connections) — `TODO.md`
-- *... and 3 more nodes in this community*
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
@@ -38,10 +38,12 @@
 - [Community 350](Community_350.md) (1 shared connections)
 - [Community 49](Community_49.md) (1 shared connections)
 - [Community 321](Community_321.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
+- [Community 286](Community_286.md) (1 shared connections)
 - [Community 625](Community_625.md) (1 shared connections)
 
 ## Source Files
@@ -50,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 32 (86%)
-- INFERRED: 5 (14%)
+- EXTRACTED: 34 (83%)
+- INFERRED: 7 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

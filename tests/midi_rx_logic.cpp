@@ -23,13 +23,14 @@ int testMidiRx() {
     midi.receiveExternal(0x3C);
     eq("overrun deferred until RDR read", sr(), 0x83);
     eq("unread RDR survives second completion", rdr(), 0x90);
-    eq("overrun latched without RX IRQ", sr(), 0x22);
+    // [B] Hitachi HD6850 (Data Book U70, 1985) fig. 14, p. 514 ; MC6850 p. 8-9 : RDRF reste lu à 1 avec OVRN.
+    eq("overrun holds RDRF and the RX IRQ", sr(), 0xA3);
     eq("lost byte never queued", rdr(), 0x90);
-    eq("SR then RDR acknowledges OVRN", sr(), 2);
+    eq("RDR read acknowledges OVRN", sr(), 2);
     midi.receiveExternal(0x41); midi.receiveExternal(0x42);
     eq("RDR without SR retains oldest", rdr(), 0x41);
-    eq("OVRN survives repeated RDR without SR", rdr(), 0x41);
-    eq("OVRN remains latched", sr(), 0x22);
+    eq("repeated RDR returns the same byte", rdr(), 0x41);
+    eq("RDR read alone clears OVRN", sr(), 2);
     rdr(); eq("acknowledged", sr(), 2);
     midi.receiveExternal(0x51); midi.receiveExternal(0x52);
     std::vector<uint8_t> bytes;
@@ -38,7 +39,7 @@ int testMidiRx() {
     auto load = StateArchive::loader(bytes.data(), bytes.size()); midi.serialize(load);
     eq("snapshot valid", load.ok(), true);
     eq("snapshot keeps completed RDR", rdr(), 0x51);
-    eq("snapshot keeps pending overrun", sr(), 0x22);
+    eq("snapshot keeps pending overrun", sr(), 0xA3);
     midi.receiveExternal(0x61); midi.receiveExternal(0x62);
     midi.write8(0xFFFC04, 3);
     eq("master reset clears flags", sr(), 0);   // [B] MC6850 § Interrupt Request p. 6 : TDRE inhibé sous master reset, relu à 1 à sa sortie.
@@ -50,7 +51,8 @@ int testMidiRx() {
     eq("machine reset clears status", sr(), 2);
     midi.write8(0xFFFC04, 0xB5);
     midi.receiveExternal(0x71); midi.receiveExternal(0x72); rdr();
-    eq("TX IRQ survives RX acknowledgement", sr(), 0xA2);
+    eq("RX overrun and TX share the IRQ", sr(), 0xA3);
+    rdr(); eq("TX IRQ survives RX acknowledgement", sr(), 0x82);
     mfp.setAciaLineKbd(true); midi.write8(0xFFFC04, 0x15);
     eq("keyboard holds shared GPIP4", mfp.read8(0xFFFA01) & 0x10, 0);
     mfp.setAciaLineKbd(false);
@@ -68,7 +70,7 @@ int testMidiRx() {
     sched.runTo(5120);
     eq("source advances despite unread RDR", received, 2);
     eq("paced source retains first byte", paced.read8(0xFFFC06), 1);
-    eq("paced source signals overrun", paced.read8(0xFFFC04), 0x22);
+    eq("paced source signals overrun", paced.read8(0xFFFC04), 0x23);
     // SR_Read et OVRN visible doivent survivre ensemble au snapshot.
     bytes.clear();
     auto saveAck = StateArchive::saver(bytes); paced.serialize(saveAck);

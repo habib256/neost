@@ -4,24 +4,23 @@
 
 ## Key Concepts
 
-- **Output** (7 connections) — `src/core/Crossbar.hpp`
-- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
-- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
-- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
+- **ExportType** (6 connections) — `src/core/HeatMapView.hpp`
+- **Png** (1 connections) — `src/core/HeatMapView.hpp`
+- **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
+- **Unknown** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

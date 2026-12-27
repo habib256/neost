@@ -1,33 +1,31 @@
 # Community 736
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sourceImage()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.equal()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **vector** (2 connections)
-- **path** (1 connections)
-- **count** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Kind** (10 connections) — `tests/ipf_image_logic.cpp`
+- **BAD_DATA_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
+- **BAD_ID_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
+- **DELETED** (1 connections) — `tests/ipf_image_logic.cpp`
+- **NO_DAM** (1 connections) — `tests/ipf_image_logic.cpp`
+- **NORMAL** (1 connections) — `tests/ipf_image_logic.cpp`
+- **WEAK** (1 connections) — `tests/ipf_image_logic.cpp`
+- **WEAK_BYTE** (1 connections) — `tests/ipf_image_logic.cpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 78](Community_78.md) (2 shared connections)
+- [Community 604](Community_604.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `tests/ipf_image_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

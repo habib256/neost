@@ -1,33 +1,38 @@
 # Community 608
 
-> 10 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **GlueLine** (8 connections) — `src/core/Shifter.hpp`
-- **LateResolution** (5 connections) — `src/core/Shifter.hpp`
-- **borderMask** (1 connections) — `src/core/Shifter.hpp`
-- **displayEndCycle** (1 connections) — `src/core/Shifter.hpp`
-- **displayPixelShift** (1 connections) — `src/core/Shifter.hpp`
-- **displayStartCycle** (1 connections) — `src/core/Shifter.hpp`
-- **lateResolution** (1 connections) — `src/core/Shifter.hpp`
-- **Other** (1 connections) — `src/core/Shifter.hpp`
-- **Stabilized** (1 connections) — `src/core/Shifter.hpp`
-- **Unchanged** (1 connections) — `src/core/Shifter.hpp`
+- **Rig** (17 connections) — `tests/ikbd_held_logic.cpp`
+- **.save()** (4 connections) — `tests/ikbd_held_logic.cpp`
+- **vector** (3 connections)
+- **.has()** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **.lastMouseHeader()** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **out** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_held_logic.cpp`
 
 ## Relationships
 
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 782](Community_782.md) (1 shared connections)
+- [Community 593](Community_593.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `tests/ikbd_held_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 20 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

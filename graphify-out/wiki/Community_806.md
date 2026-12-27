@@ -1,31 +1,26 @@
 # Community 806
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **retro_log_level** (8 connections) — `src/libretro/libretro.h`
-- **osdAllows()** (2 connections) — `src/libretro/PlayerOptions.cpp`
-- **RETRO_LOG_DEBUG** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_LOG_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_LOG_ERROR** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_LOG_INFO** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_LOG_WARN** (1 connections) — `src/libretro/libretro.h`
+- **FingerprintCache** (6 connections) — `src/io/CompDisks.hpp`
+- **file_time_type** (1 connections)
+- **uintmax_t** (1 connections)
+- **checksum** (1 connections) — `src/io/CompDisks.hpp`
+- **modified** (1 connections) — `src/io/CompDisks.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 701](Community_701.md) (1 shared connections)
+- [Community 300](Community_300.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/PlayerOptions.cpp`
-- `src/libretro/libretro.h`
+- `src/io/CompDisks.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

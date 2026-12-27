@@ -1,61 +1,57 @@
 # Community 176
 
-> 32 nodes
+> 73 nodes
 
 ## Key Concepts
 
-- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
-- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
-- **.mouseEvent()** (10 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
-- **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
-- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
-- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
-- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
-- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
-- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
-- **.selectMouseMode()** (6 connections) — `src/io/Ikbd.hpp`
-- **.sendAbsMousePos()** (6 connections) — `src/io/Ikbd.hpp`
-- **.sendAutoJoysticks()** (5 connections) — `src/io/Ikbd.hpp`
-- **.sendOnMouseAction()** (5 connections) — `src/io/Ikbd.hpp`
-- **.statusReply()** (5 connections) — `src/io/Ikbd.hpp`
-- **.effectiveButtons()** (4 connections) — `src/io/Ikbd.hpp`
-- **.lineFree()** (4 connections) — `src/io/Ikbd.hpp`
-- **.sendAutoJoysticksMonitoring()** (4 connections) — `src/io/Ikbd.hpp`
-- **.syncMouseMode()** (4 connections) — `src/io/Ikbd.hpp`
-- **Relecture adversariale pré-release (2026-08-01)** (4 connections) — `CHANGELOG.md`
-- **.stopJoystickSampling()** (3 connections) — `src/io/Ikbd.hpp`
-- **.updateInternalAbsPos()** (3 connections) — `src/io/Ikbd.hpp`
-- **.port0ToJoystick()** (3 connections) — `src/io/Ikbd.hpp`
-- **joyProbe_** (3 connections) — `src/io/Ikbd.hpp`
-- *... and 7 more nodes in this community*
+- **MeasurementCases** (48 connections) — `tools/check_compare_titles.py`
+- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
+- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
+- **read_smf()** (10 connections) — `tools/midi_compare.py`
+- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
+- **parse()** (10 connections) — `tools/midi_simplify.py`
+- **.smf()** (9 connections) — `tools/check_compare_titles.py`
+- **build()** (9 connections) — `tools/midi_simplify.py`
+- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
+- **compare()** (8 connections) — `tools/midi_compare.py`
+- **read_log()** (7 connections) — `tools/midi_compare.py`
+- **wr_vlq()** (7 connections) — `tools/midi_compare.py`
+- **main()** (7 connections) — `tools/midi_simplify.py`
+- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
+- **.assert_sound_option_rejected()** (6 connections) — `tools/check_compare_titles.py`
+- **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
+- **smf_track_events()** (6 connections) — `tools/midi_compare.py`
+- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
+- **.test_simplifier_keeps_trailing_rest()** (5 connections) — `tools/check_compare_titles.py`
+- **main()** (5 connections) — `tools/midi_compare.py`
+- **rd_vlq()** (5 connections) — `tools/midi_compare.py`
+- **smf_tracks()** (5 connections) — `tools/midi_compare.py`
+- **to_smf()** (5 connections) — `tools/midi_compare.py`
+- **clamp_tempo()** (5 connections) — `tools/midi_simplify.py`
+- **short_name()** (5 connections) — `tools/midi_simplify.py`
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (29 shared connections)
-- [Community 7](Community_7.md) (26 shared connections)
-- [Community 71](Community_71.md) (5 shared connections)
-- [Community 485](Community_485.md) (5 shared connections)
-- [Community 438](Community_438.md) (3 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 784](Community_784.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 558](Community_558.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 557](Community_557.md) (18 shared connections)
+- [Community 562](Community_562.md) (12 shared connections)
+- [Community 3](Community_3.md) (7 shared connections)
+- [Community 157](Community_157.md) (3 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 696](Community_696.md) (2 shared connections)
+- [Community 104](Community_104.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `tools/check_compare_titles.py`
+- `tools/midi_compare.py`
+- `tools/midi_simplify.py`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (68%)
-- INFERRED: 41 (32%)
+- EXTRACTED: 184 (97%)
+- INFERRED: 6 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,22 +4,22 @@
 
 ## Key Concepts
 
-- **View** (4 connections) — `src/core/DisasmNav.hpp`
-- **cursor** (1 connections) — `src/core/DisasmNav.hpp`
-- **rows** (1 connections) — `src/core/DisasmNav.hpp`
-- **top** (1 connections) — `src/core/DisasmNav.hpp`
+- **FillStyle** (4 connections) — `src/gui/PaintEditor.cpp`
+- **Pattern** (2 connections)
+- **name** (1 connections) — `src/gui/PaintEditor.cpp`
+- **pattern** (1 connections) — `src/gui/PaintEditor.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 182](Community_182.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/DisasmNav.hpp`
+- `src/gui/PaintEditor.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

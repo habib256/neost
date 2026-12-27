@@ -1,40 +1,41 @@
 # Community 546
 
-> 17 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Cond** (18 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **BF** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **BT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **CC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **CS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **EQ** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **GE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **GT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **HI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **NE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **PL** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **VC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **VS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Row** (10 connections) — `src/core/Profiler.hpp`
+- **.byRoutine()** (10 connections) — `src/core/Profiler.hpp`
+- **.byAddress()** (8 connections) — `src/core/Profiler.hpp`
+- **Sort** (7 connections) — `src/core/Profiler.hpp`
+- **sortRows()** (6 connections) — `src/core/Profiler.cpp`
+- **vector** (3 connections)
+- **string** (1 connections)
+- **SymbolTable** (1 connections)
+- **addr** (1 connections) — `src/core/Profiler.hpp`
+- **count** (1 connections) — `src/core/Profiler.hpp`
+- **cycles** (1 connections) — `src/core/Profiler.hpp`
+- **lines** (1 connections) — `src/core/Profiler.hpp`
+- **name** (1 connections) — `src/core/Profiler.hpp`
+- **Address** (1 connections) — `src/core/Profiler.hpp`
+- **Count** (1 connections) — `src/core/Profiler.hpp`
+- **Cycles** (1 connections) — `src/core/Profiler.hpp`
 
 ## Relationships
 
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 215](Community_215.md) (1 shared connections)
+- [Community 213](Community_213.md) (8 shared connections)
+- [Community 604](Community_604.md) (3 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraTypes.h`
+- `src/core/Profiler.cpp`
+- `src/core/Profiler.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 28 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

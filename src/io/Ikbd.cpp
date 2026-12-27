@@ -164,33 +164,32 @@ uint8_t Ikbd::read8(uint32_t addr) {
         // $FFFC00 : statut, [B] MC6850 § Status Register p. 8-9.
         // TDRE = 0 de l'écriture de TDR au transfert vers TSR, 1 sinon, que TIE soit armé ou non ;
         // RDRF si un octet a été LIVRÉ (cadence série, cf. onRxDeliver) et pas
-        // encore lu ; OVRN si un overrun a été constaté à la lecture de RDR ;
+        // encore lu, OU si OVRN est posé ([B] HD6850, Hitachi Data Book U70, 1985, fig. 14 p. 514 ;
+        // MC6850 § Receiver Overrun p. 8-9) ; OVRN si un overrun a été constaté à la lecture de RDR ;
         // IRQ si une cause RX ou TX est active. Sous PAUSE OUTPUT ($13), la
-        // livraison est gelée → RDRF ne remonte plus (octets en file). Lire SR
-        // est mémorisé (srRead_) : la prochaine lecture de RDR effacera OVRN
-        // ([B] MC6850 § Interrupt Request p. 6 : séquence SR→RDR ; [D] Hatari acia.c:768 @ f0736b24).
+        // livraison est gelée → RDRF ne remonte plus (octets en file). srRead_ ne sert
+        // plus qu'au compteur ikbd.ovrn_clear_rdr_only.
         // [B] MC6850 § Interrupt Request p. 6 : TDRE est inhibé « being maintained in the Reset
         // condition » ; § Counter Divide Select Bits p. 8 : le master reset efface le SR. tdre_
         // reste vrai en interne : TDRE se relit à 1 dès la sortie du reset.
         uint8_t s = (tdre_ && (control_ & 0x03) != 0x03) ? ACIA_TDRE : 0;
-        if (rdrf_)       s |= ACIA_RDRF;
+        if (rdrf_ || ovrn_) s |= ACIA_RDRF;
         if (ovrn_)       s |= ACIA_OVRN;
         if (irqActive()) s |= ACIA_IRQ;
         srRead_ = true;
         return s;
     }
     // $FFFC02 : lecture de la donnée → consomme l'octet livré (efface RDRF) et
-    // gère l'overrun (port de Hatari ACIA_Read_RDR, [D] acia.c:856-881 @ f0736b24) : si SR a été lu avant, OVRN
-    // retombe ; si un overrun est PENDANT (octet perdu pendant que RDR était
+    // gère l'overrun : OVRN retombe ; si un overrun est PENDANT (octet perdu pendant que RDR était
     // plein, cf. onRxDeliver), OVRN se pose MAINTENANT — pas au moment de la
     // perte ([B] MC6850 § Receiver Overrun p. 8-9). À vide, le RDR conserve le dernier octet reçu
     // ([B] MC6850 § Receive Data Register p. 7).
-    // ⚠ [B] MC6850 § Receiver Overrun p. 8-9 : « The RDRF bit remains set until the Overrun is reset ».
-    // Effacer RDRF ici dès le caractère valide suit [D] Hatari acia.c:858 @ f0736b24. Essai du 2026-11-04 : RDRF
-    // tenu jusqu'à SR puis RDR, Enchanted Land, Lemmings, Dynamite Dux, Lethal Xcess et Magic Pockets restent
-    // bloqués sur leurs premiers écrans, l'IRQ clavier ne retombant plus. Ne pas appliquer sans relevé sur un 6850.
-    // [F] § Receiver Overrun p. 9 ne cite que la lecture de RDR pour remettre OVRN, § Interrupt Request
-    // p. 6 exige SR puis RDR. Tranché par : deux lectures de RDR sans SR après un overrun sur un vrai 6850.
+    // [B] HD6850 (Hitachi, Data Book U70, 1985, fig. 14 et p. 514), compatible MC6850 : la lecture de RDR suffit à effacer
+    // OVRN ; le SR rend RDRF tant qu'OVRN est posé. MC6850 § Receiver Overrun p. 8-9 dit de même ; son § Interrupt Request
+    // p. 6 demande SR puis RDR, ce que suit [D] Hatari acia.c:861-864 @ f0736b24 : écart voulu. L'essai du 2026-11-04, qui
+    // tenait RDRF jusqu'à SR puis RDR, bloquait cinq jeux ; ce montage-ci passe les 38 démarrages et parties enregistrés
+    // (2026-12-26). [F] Le 6850 de Motorola est supposé câblé comme celui d'Hitachi : à trancher par deux lectures de RDR
+    // sans SR après un overrun sur un ST.
     // NEOST_DEBUG_ACIA=1 : trace chaque lecture du data register.
     static const bool dbgRdr = neost::env::get("NEOST_DEBUG_ACIA") != nullptr;
     const uint8_t b = rdr_;          // RDR courant (conservé si relu à vide)
@@ -198,10 +197,8 @@ uint8_t Ikbd::read8(uint32_t addr) {
     rdrf_ = false;
     if (had && sched_) rdrReadClock_ = sched_->liveNow();
     if (ovrn_ && !srRead_) NEOST_F("ikbd.ovrn_clear_rdr_only");
-    if (srRead_) {                   // séquence SR puis RDR → OVRN acquitté
-        srRead_ = false;
-        ovrn_ = false;
-    }
+    srRead_ = false;
+    ovrn_ = false;
     if (rxOverrun_) {                // octet(s) perdu(s) depuis la dernière lecture
         ovrn_ = true;
         rxOverrun_ = false;
@@ -212,7 +209,6 @@ uint8_t Ikbd::read8(uint32_t addr) {
                         had ? "" : "EMPTY (", b, had ? "" : ")",
                         rx_.size(), sched_ ? (long long)sched_->now() : 0LL);
     armRx();                         // octet suivant éventuel → livraison datée
-    // ⚠ [B] MC6850 § Interrupt Request p. 6, § Receiver Overrun p. 8-9 : l'IRQ ne tomberait qu'à SR puis RDR. Écart gardé, cf. ci-dessus.
     raiseIfReady();                  // RDRF/overrun retombés → l'IRQ RX peut retomber
     return b;
 }
@@ -1706,7 +1702,7 @@ bool Ikbd::irqActive() const {
     // omis.
     // [B] MC6850 § Master Reset p. 5 : IRQ tenue haute en master reset ; [D] gen_uart.v:347-348 @ a00deb5b aussi.
     if ((control_ & 0x03) == 0x03) return false;
-    return ((rdrf_ || rxOverrun_) && (control_ & 0x80)) || (txEnableInt_ && tdre_);
+    return ((rdrf_ || rxOverrun_ || ovrn_) && (control_ & 0x80)) || (txEnableInt_ && tdre_);
 }
 
 void Ikbd::raiseIfReady(int64_t when) {

@@ -328,8 +328,9 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 
 ### 3.4 Son — YM2149, DMA STE, Microwire
 
-- **Mixage LMC `00`** · P3 ⭘ · [B] contre [B] — la fiche (p. 10) dit « OPEN » et le schéma STE f. 5 ne câble le YM que sur
-  INPUT 1 : muet ; l'addendum de 1989 dit −12 dB, valeur gardée. Rejouer *Pacemaker* avant de couper le YM.
+- **Niveau du son DMA face au YM : valeur exacte** · P3 ⏸ matériel · [F] — `kDmaGain` = −0,087 depuis le 2026-12-27, milieu de la
+  fourchette −0,073 à −0,101 que donnent les schémas ([B] déduit). La tranche : enregistrement d'un STE, YM (trois voies) et DMA à
+  pleine échelle, qui dirait aussi si U507 écrête.
 - **Filtre de sortie du son DMA** · P3 ⏸ voulu · [B] — l'addendum STE d'Atari (25 mai 1989,
   § « Overview » du son DMA) décrit un passe-bas à quatre pôles, à capacités commutées, coupant à
   40 % de la fréquence d'échantillonnage, puis un deux-pôles fixe à 16 kHz, avant le LMC1992 ; le
@@ -337,11 +338,11 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   (1,2,1)/4 d'anti-repliement : à 6 258 Hz, le vrai STE coupe vers 2,5 kHz. Changement audible de
   tout son DMA. Gardé comme possibilité, sans intérêt pour l'instant : décision de l'auteur
   (2026-11-27), le filtre dégrade la qualité du son. Si on y revient, le type de filtre se tranche
-  par la fiche du MF4 (National). Le TT a le même ([B] TT030 Field Service Manual C302483-001
+  par la fiche du MF4 ([B] National TL/H/5064, 1994, p. 1 : Butterworth d'ordre 4, horloge/coupure 100:1 pour le -100). Le TT a le même ([B] TT030 Field Service Manual C302483-001
   rév. B § 2.3.2.2 : quatre pôles à 40 % de la fréquence d'échantillonnage, puis deux pôles à
   15 kHz ; [B] schéma C301762-001 f. 8 : MF4-100 U802/U809 cadencés par FCLK, br. 25 du
-  SNDSHIFTR, puis deux étages LF347), non modélisé non plus. FCLK du TT : [F], à relever à
-  l'oscilloscope à chaque fréquence d'échantillonnage.
+  SNDSHIFTR, puis deux étages LF347), non modélisé non plus. FCLK du TT : [B] déduit, 40 × la fréquence
+  d'échantillonnage ; non mesurée.
 - **Filtres analogiques du STE** · P3 ⭘ · [B] schéma C300780-001 f. 5 — le YM passe un pôle à 15,9 kHz et les liaisons coupent
   sous 2 Hz ; NeoST a le filtre PWM de Hatari et un passe-haut à 15 Hz. À juger à l'oreille et sur un enregistrement de STE.
 - **TAI du STE sur la grille de SCLK** · P3 ⭘ · [B] schéma STE f. 2-3 — le 74LS164 U900 est cadencé par SCLK ; NeoST compte
@@ -349,7 +350,7 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 - **Bit 3 de `$FF8937` tenu à 1** · P3 ⏸ matériel · [B] SDMA.TXT l. 721-723, « Not self clearing » — NeoST n'agit qu'au front.
   Un programme qui laisse le bit à 1 resterait peut-être muet sur un Falcon.
 - **Gain du PSG vers l'ADC du Falcon** · P3 ⏸ matériel · [B] Service Guide p. PDF 163, division par 10 — NeoST n'applique que la table
-  de Hatari. À chiffrer par un enregistrement.
+  de Hatari. [B] déduit (YM3439 p. 9, CS4216 p. 4-78) : 0,058 à 0,101 de la pleine échelle pour trois voies ; NeoST rend 0,10, la borne haute. À chiffrer par un enregistrement.
 - **Mega STE : l'instruction RESET coupe-t-elle le son DMA ?** · P3 ⭘ · [F] — sur STE, oui
   (2026-12-05, `DmaSound::resbReset` : schéma C300780-001 f. 1 et 4, netlist ST-4081 f. 9, 7, 1,
   13, 14, 17). Le schéma du Mega STE (rév. 2 du 25 avril 1990, archive.org
@@ -371,15 +372,16 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 - **Préchargement DMA en écriture** · P3 ⏸ source · [F] — `dma.v:277 @ a00deb5b`, modèle comportemental :
   simple témoin. ST-4081 n'a que le compteur d'adresse (f. 16) ; la FIFO est dans la puce DMA, absente de
   l'archive ASIC. Tranche : netlist du DMA.
+- **FIFO DMA double en écriture** · P3 ⭘ · [A] rapporté — C. Zietz (chzsoft.de, 28 déc. 2025, analyseur logique sur STE) et
+  J. Cwik (févr. 2025, photos de la puce) : deux FIFO de 16 octets, 32 octets lus d'avance. NeoST en a une. Ne se voit que si
+  un programme relit l'adresse DMA pendant une écriture. Demande une seconde FIFO dans l'état sauvegardé.
 - **WRITE TRACK / READ TRACK sur ST et STX** · P3 ⭘ · [F] Mesurer la position de la
   marque après WRITE SECTOR sur une piste aux écarts atypiques et le comportement
   lorsque les données recouvrent l’ID suivant ou franchissent l’index. Comparer les
   captures de la même piste avant et après écriture sur un vrai WD1772.
-- **Densité `$FF860E` après XRESET** · P3 ⏸ source · [F] — registre en écriture seule sur Mega
-  STE ([B] TOS `bios/sparrow/flop.s`, Pratt 1990), latch dans la PAL22V10 U407 qui reçoit XRESET
-  (mise sous tension et bouton, schéma Mega STE Rev 2 f. 2 et 4/11) ; équations non publiées.
-  NeoST : DD au reset à froid, gardée à chaud, relue `$FF`. Inobservable par le logiciel, réécrite
-  par le TOS avant tout accès. Tranche : un dump JEDEC de U407/UA02.
+- **Relecture de `$FF860E` sur Mega STE** · P3 ⏸ matériel · [B] contre [B] — « WRITE ONLY » dans le source du TOS
+  (`bios/sparrow/flop.s`, Pratt 1990) ; les équations de la PAL U407 (`CLKCTL16.DOC`) pilotent D0 et D1 en lecture. NeoST rend
+  `$FF`. Tranche : une lecture sur le fer, ou les équations de la PAL UA02.
 - **ACSI : essai Idris OS** · P3 ⏸ média — délai de fin de DMA repris d'Hatari pour lui ; jamais tenté. Aucune
   image libre : le dépôt de préservation 9nut/IDRIS-OS-for-Atari-ST n'a pas de licence (vérifié le 2026-11-12).
   Relever sur un disque ACSI la fin du transfert, la phase de statut et le front d'IRQ, puis
@@ -409,7 +411,7 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 - **Vrai processeur du clavier, suites** · P3 ⭘ · 2026-12-13 — NeoST exécute la ROM du HD6301 quand l'image est là
   (`--ikbd-rom`, « Real keyboard processor », `src/io/IkbdMcu.cpp`). *Froggies Over the Fence*, *Transbeauce 2* et
   *Dragonnels* y tournent sans leur empreinte. Restent : *Chaos A.D.* et *Audio Sculpture*, dont aucune copie libre n'est
-  connue ; Utopos et Double Bubble (paquet de `$14`) ; l'effet immédiat de CLI ([F] ; le Handbook HD6301 p. 241 demande deux cycles entre CLI et SEI).
+  connue ; Utopos et Double Bubble (paquet de `$14`) .
   Retirer les empreintes du modèle par défaut demanderait une ROM libre du clavier : sans elle, il les garde.
 - **Firmware IKBD, restes face à la ROM** · P3 ⭘ — `$19` suit la ROM depuis le 2026-11-12. Restent, pour le modèle
   par défaut : code 6301 custom (`Execute`), exécuté avec la ROM seulement ; délais de `$18` comptés sur la ROM, pas mesurés sur un IKBD ; [F] latence
@@ -430,22 +432,26 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   suit le GST MCU depuis le 2026-11-11 (cycle de la puce, écriture sur le registre pair, attente
   E-clock sur `$FFFC00-$FFFDFF`). Tranche : la netlist du GLUE du ST, ou de la MCU du Mega STE.
 
+- **Aspect du SC1224 : restes** · P3 ◐ — l'image couleur des ST, STE et Mega s'affiche à 1,40 depuis le 2026-12-27
+  (`neost::lineStretch`). Restent : la hauteur des lignes à 50 Hz ([F], source à 60 Hz ; une photo d'un SC1224 en PAL la tranche) et le
+  Falcon réglé sur « RGB (SC1224 type) », gardé à 1,60 en 320 × 200.
+
 ### 3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache
 
 - **SCC, restes** · P3 ⭘ — caractère nul de fin de BREAK fait le 2026-11-12. Restent : délai de la détection BREAK
   et garde WR3 Rx Enable (le test « I SCC » du diagnostic s'en sert) ; parité RX (PE du caractère nul en parité
   impaire) ; autres fonctions de WR7', FIFO SDLC, DPLL, série hôte, X21, Hunt bit à bit, formats discordants.
-- **RTC, restes** · P3 ⏸ source — TEST (« LSI inspection », fiche EK-086-9908), relecture de Eh/Fh non définie
-  par la fiche, CLKOUT/ALARM sans câblage sourcé. Tranché par : le schéma Mega ST/STE, ou une relecture de
-  `$FFFC3D/3F` sur le fer.
+- **RTC, restes** · P3 ⏸ source — TEST (« LSI inspection », fiche EK-086-9908), CLKOUT/ALARM sans câblage sourcé, minuit en
+  12 heures (00 ici ; le RP5C62, puce voisine, compte 12). Tranché par : le schéma Mega ST/STE, ou un relevé sur RP5C15.
+- **SCC du Mega STE, attentes à 16 MHz** · P3 ⏸ matériel · [B] déduit — les équations de la PAL UA03 donnent trois attentes de
+  8 MHz par accès, comptées depuis le 2026-12-26 ; la phase de CLK8 à 16 MHz ne l'est pas. Tranche : une boucle de
+  `move.b $FF8C81` chronométrée.
 - **Matrice DD/HD × cache** · P3 ⭘ — balayage systématique si un titre l'exige.
 - **Carte SFP004 du Mega ST** · P3 ⭘ — le Mega ST n'a pas de support de FPU : Atari vendait la carte SFP004 (MC68881) pour son bus d'extension interne. [B] Feuille SFP004, 1988, p. PDF 9 : 68881 à 16 MHz, pose par revendeur, sans AUCUNE adresse. Atari n'atteste `$FFFA40-$FFFA5F` que dans la spécification Sparrow du 18 décembre 1991 (préliminaire). Le modèle de la FPU en périphérique existe déjà pour le support du Mega STE (`src/io/Fpu.hpp`, registres CIR en `$FFFA40-$FFFA5F`, que la glue SFP004 de la MiNTLib vise aussi) : reste à sourcer l'adresse sur Mega ST, à ouvrir `Bus::claimsFpu` au Mega ST, puis à proposer la carte dans la page Machine (le profil « Mega ST » reste sans FPU, comme livré).
 
 - **SCU : reset à chaud et états inversés** · P3 ⏸ matériel · [B] contre [B] — la spécification du SCU (techpubs) n'a que XPOR et
   dit `$FF8E03`/`$FF8E0F` « Inverse of the actual state » ; le manuel matériel du TT dit les masques effacés au reset et ne parle
   pas d'inversion. Tranche : une lecture au repos, à froid puis après un reset.
-- **Horloge E du Mega STE à 16 MHz** · P2 ⏸ matériel · [B] M68000UM p. PDF 43 et schéma f. 1 et 3 — E suit le CPU (1,6 MHz, 6850 de
-  2 MHz exigés). NeoST garde 0,8 MHz : IACK autovecteur et ACIA trop lents à 16 MHz. Recouper avec les traces IACK du § 9.
 - **`$FF8E21` bits 2-7** · P3 ⏸ matériel · [B] schéma Mega STE f. 1 — seuls DATA0 et DATA1 arrivent au PAL ; valeur relue inconnue.
 
 ### 3.8 TOS, GEMDOS, cartouche
@@ -634,8 +640,7 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
   (netlist et photos du VIDEL et du Combel, https://mikrosk.github.io/decap) ; qq1975b et Xerus
   (configuration exacte de leurs Falcon). Chaque relevé `hardware` nomme la machine exacte : les
   relevés connus viennent souvent de machines modifiées (Magnum, CT2A, Falcon à 95 MHz, VME).
-- **Recherches restées sans réponse** · P3 ⏸ source — binaires et licences de HWTST (GemBench 6 : obtenu, « free for personal nonprofit usage only » — joué en local depuis
-  `disks/st/gembench/`, non versionné) ; identité de `FRACTAL.PRG` v2 (CENTEK) ; relevés d’analyseur logique associés à la page
+- **Recherches restées sans réponse** · P3 ⏸ source — binaires et licences de HWTST ; identité de `FRACTAL.PRG` v2 (CENTEK) ; relevés d’analyseur logique associés à la page
   `ST_STE_Scanlines` de Troed ; documentation des tests
   matériels de Steem SSE et notes de `SSEShifter.cpp` (piste la plus prometteuse) ; fils de mesures
   d'exxosforum hors celui de Cyprian ; atari-forum p=238938 (début de ligne STE 4 cycles plus tôt) ;
@@ -706,13 +711,12 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
 - **Modem : S2 à S5 et S12** · P3 ⭘ · [B] Hayes 44-012 — gardés et relus, sans effet.
 - **Imprimante FX-80 : ce qui reste** · P3 ◐ — `io/EscpPrinter` rend le texte et les images
   ESC/P 9 aiguilles (cf. `docs/IMPLEMENTED.md`). Restent : la police de la ROM de l'FX-80 à la
-  place de la matrice 5 × 7 générique ([F] ; tranché par un dump de la ROM de caractères, ou le volume 2 du manuel FX-80, annexe A) ;
+  place de la matrice 5 × 7 générique (les formes sont publiées, [B] FX-80 User's Manual 1983, p. 243-247 ; police d'Epson, à lire d'un fichier local plutôt qu'à versionner) ;
   les glyphes internationaux, imprimés en blanc sous `ESC 6` ; les caractères accentués (jeux internationaux `ESC R`, table du ST contre table Epson) ;
   les taquets verticaux `ESC B` ; une vraie police de qualité courrier pour `ESC x` ;
   l'espacement proportionnel `ESC p` ; un débit réel optionnel (BUSY tenue le temps d'une
   ligne, à la vitesse `draftCps` du modèle) ; le comportement exact d'une commande absente
-  d'un modèle ([F]) ; les manuels de la LX-800 et de la RX-80 pour trancher les trois
-  contradictions du manuel de référence (`ESC H`, `ESC Z`, sens de `m` dans `ESC e`) ; l'ACK sur GPIP1 du Falcon ; la sortie PDF multipage ;
+  d'un modèle ([F]) ; les manuels des LX-810 et ActionPrinter 2000 pour `ESC H` et `ESC Z` ; l'ACK sur GPIP1 du Falcon ; la sortie PDF multipage ;
   l'imprimante dans le cœur libretro, le web et Android. À essayer sur de vrais logiciels :
   copie d'écran Alt+Help du TOS, 1st Word Plus, pilote `FX80.SYS` de GDOS.
 - **Clés cartouche au reset à chaud** · P3 ⏸ source · [E] — gardées depuis le 2026-11-11 sur la foi
@@ -1336,7 +1340,7 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   reprend son retard de deux bits (premier mot absorbé, [F], `Crossbar::slotDmaPlay` ; depuis le
   2026-12-05, chaque lecture qui démarre sur la liaison établie recommence comme la première,
   `Crossbar::startPlay`, [F] : aucun logiciel connu n'enchaîne deux lectures en handshake à 32 MHz).
-- **Cycles de bus du 68030 sur le Falcon et le TT** · P2 ◐ · [F → A/B] — Dater sur Falcon la ROM (U56-3/4), les E/S (U44/U63) et le port DSP (U44/U67/U68). Lockup fournit un flux graphique pour relever HEN, DSACK0 et les données du port à la suite du correctif de prélecture HTDE. Sur TT, dater les rafales TT-RAM (U111/U112), la ROM, les E/S et les tranches ST-RAM hors affichage. Mesurer aussi l’attente MFP, PSG et ACIA, actuellement estimée à 500 ns. Confronter les boucles au matériel ou aux équations des GAL et préserver le calage d’Entracte. [Banc](tools/run_bus030_bench.py)
+- **Cycles de bus du 68030 sur le Falcon et le TT** · P2 ◐ · [F → A/B] — Dater sur Falcon la ROM (U56-3/4), les E/S (DTACK du COMBEL et du MFP ; GAL lues, `F030_GALs_Amsdon.zip`) et le port DSP. Lockup fournit un flux graphique pour relever HEN, DSACK0 et les données du port à la suite du correctif de prélecture HTDE. Sur TT, dater les rafales TT-RAM (U111/U112), la ROM, les E/S et les tranches ST-RAM hors affichage. Mesurer aussi l’attente MFP et PSG, estimée à 500 ns, et la phase de l’horloge E de l’ACIA. Confronter les boucles au matériel ou aux équations des GAL et préserver le calage d’Entracte. [Banc](tools/run_bus030_bench.py)
 - **Autres familles d'instructions du 68030 au tableau du manuel** · P2 ⭘ — même défaut probable que MOVE : la colonne 68020 de Moira compte une horloge de plus par accès mémoire. Relever, comme pour MOVE (script de comparaison colonne 68020 contre fea § 11.6.1 + tableau de l'opération), les familles fréquentes : arithmétique et logique `<ea>,Dn` et `Dn,<ea>` (ADD, SUB, AND, OR, EOR, CMP : § 11.6.7-11.6.9), TST, CLR, NEG, NOT, Scc, immédiats en mémoire (§ 11.6.9, fiea), décalages en mémoire, LEA/PEA (§ 11.6.4), MOVEM. Juges : CoreMark Falcon 16 MHz ST haute (6,099 contre 6,49), NemBench « Integer multiply » (0,593 contre 0,616), Entracte (doit rester dans sa fenêtre). Garde au selftest par famille, comme `testFalconMoveCache`.
 - **Contention vidéo de la ST-RAM du Falcon** · P2 ◐ — les rafales du VIDEL retardent les accès du 68030 à la ST-RAM. NemBench 640 × 400 RGB donne en True Color 83,5 % du débit monochrome en lecture, 79,2 % en écriture et 80,3 % en copie, contre 75 % sur le Falcon de Xerus. Relever sur le matériel la phase des rafales par rapport à HDB, le remplissage du FIFO et les délais de reprise CPU avant d’affiner l’arbitrage.
 - **Écart CoreMark du TT en ST-RAM** · P2 ◐ — [A] CoreMark « TT, ran from ST-RAM » 8,70, NeoST 9,982 sous EmuTOS (+14,7 %) et 8,145 sous TOS 3.06 UK avec le lanceur officiel (−6,4 %) ; [A] NemBench, TT de dexterslab, lp, Moulinaie et Cyprian : ST-RAM 7,867 Mo/s en lecture et en écriture. Le banc NemBench donne 7,876 Mo/s en lecture et en écriture et 3,947 en copie, à 0,12 % près du fer. Comparer sur TT les [sondes de pile et de données](docs/PERFORMANCE.md#influence-de-la-pile-et-des-données), avec la même ROM et les mêmes caches.
@@ -1348,10 +1352,10 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   - le disque dur (SCSI 0 du TT, IDE maître du Falcon), le CD-ROM (SCSI ID 6) et la TT-RAM ont leur page DRIVES et leur réglage ROM sur Android, leurs contrôles sur la page web (2026-12-04 ; TT-RAM jusqu'à 1 024 Mio sur Android comme le GUI depuis le 2026-12-05, 256 Mio sur la page web tant qu'un état sauvegardé n'y a pas été mesuré au-delà, grammaire `parseTtRamMiB`) : l'APK n'a pas été reconstruit ni lancé avec ce code (vérifié par `-fsyntax-only` du NDK et le selftest ; le 2026-12-05, pas de JDK 17 sur ce Mac et son téléchargement refusé) ; la page web passe le scénario `drives` de `check_web_jspi.mjs` (MEMFS libéré des disques remplacés, refusés ou éjectés depuis le 2026-12-05), sans pilote réel ni image de disque dur formatée ;
 - **SCSI du Falcon** · P2 ◐ — le 5380 répond par le DMA ST ([guide](docs/FALCON_BRINGUP.md#disque-scsi), `run_falcon_scsi.py`). Restent :
   - les valeurs [F] : débit de 2 Mo/s (plafond du Service Guide), rafales du SDMA, adresse de fin +16 reprise de Hatari, niveau de DISKCHNG et MDET1/2 dans `$FF860F` selon la disquette (bits 7, 6 et 2, [B] SDMA.TXT l. 599-627 ; le bit 3, état du DMA, est sourcé par le TOS d'Atari mais sa durée à 1 n'est pas modélisée) ;
-- **Systèmes réels sur TT et Falcon : restes** · P2 ◐ — HDDRIVER démo, FreeMiNT et NetBSD 11.1 tournent ([guide TT](docs/TT_BRINGUP.md#systèmes-et-pilotes-réels), [guide Falcon](docs/FALCON_BRINGUP.md#systèmes-et-pilotes-réels), `tools/run_os_judges.py`). Restent : NetBSD sur Falcon charge son ramdisk à un secteur par tour de disquette, et le TT en perd un sur douze (le pilote relance READ SECTOR 1,29 ms après l'IRQ au Falcon, 0,54 ms au TT, contre 0,9 ms entre deux secteurs au format de TOS ; cause instruite le 2026-12-05, [guide Falcon](docs/FALCON_BRINGUP.md#systèmes-et-pilotes-réels) ; tranché par le temps de chargement sur un vrai Falcon avec une disquette formatée par TOS) et sonde 27 s l'esclave IDE absent ([F], Hatari 18,5 s) ; Le juge NetBSD du TT tape à dates fixes (marges d'au moins 300 trames depuis le 2026-12-05, 1 000 après la lecture du ramdisk) : il ne sait pas reconnaître une invite (texte dessiné en pixels, tampon des messages du noyau hors de la ST-RAM). AHDI, ICD et CBHD à essayer ; SysInfo, Gembench et les tests FPU/PMMU de la scène non essayés.
+- **Systèmes réels sur TT et Falcon : restes** · P2 ◐ — HDDRIVER démo, FreeMiNT et NetBSD 11.1 tournent ([guide TT](docs/TT_BRINGUP.md#systèmes-et-pilotes-réels), [guide Falcon](docs/FALCON_BRINGUP.md#systèmes-et-pilotes-réels), `tools/run_os_judges.py`). Restent : NetBSD sur Falcon charge son ramdisk à un secteur par tour de disquette, et le TT en perd un sur douze (le pilote relance READ SECTOR 1,29 ms après l'IRQ au Falcon, 0,54 ms au TT, contre 0,9 ms entre deux secteurs au format de TOS ; cause instruite le 2026-12-05, [guide Falcon](docs/FALCON_BRINGUP.md#systèmes-et-pilotes-réels) ; tranché par le temps de chargement sur un vrai Falcon avec une disquette formatée par TOS) et sonde 27 s l'esclave IDE absent ([F], Hatari 18,5 s) ; Le juge NetBSD du TT tape à dates fixes (marges d'au moins 300 trames depuis le 2026-12-05, 1 000 après la lecture du ramdisk) : il ne sait pas reconnaître une invite (texte dessiné en pixels, tampon des messages du noyau hors de la ST-RAM). AHDI, ICD et CBHD à essayer ; SysInfo et les tests FPU/PMMU de la scène non essayés.
 - **Lecteur B branché par défaut sur TT** · P3 ⏸ décision — un TT livré n'a qu'un lecteur interne ([B] Field Service Manual C302483-001 § 1.3 : prise externe pour un second). NeoST en branche deux ; NetBSD 11.1 panique alors dans `fddone()` (défaut de NetBSD, `--drive-b off` le contourne). Faut-il un seul lecteur par défaut sur TT ?
 - **Câblage d'entrées Falcon restant** · P3 ◐ — GPIP1 vaut l'ACK de l'imprimante ([B] schéma rév. A feuille 2, IO1 sur PRTACK), au repos haut faute de modèle d'imprimante. Bit 3 de `$FF8007` (« Blitter Flag » d'après un commentaire de Hatari) : aucune source primaire. Blitter à 8 MHz (bit 2 à 0) et arbitrage du blitter à 16 MHz : valeurs du STE ([F]) ; partage non-hog compté en cycles physiques du 68030, 64 par tranche comme le 68000 ([F], 2026-12-09, `Cpu68k.cpp` `bus030Cycle`) ; une boucle chronométrée sur un Falcon les trancherait.
-- **`$FF8006` du Falcon : bits 0-3** · P3 ⏸ matériel — [B] schéma rév. L f. 6 : ponts U46 1-4 lus par U42 (« RAM WAIT STATE », « 16/32 VIDEO BUS », « ROM WAIT STATE » ×2), pont fermé = 0. NeoST rend le `$x6` de Hatari ; lu avec le § 2.1.9 et « On » = pont fermé, il dirait « bus vidéo 16 bits, 1 attente ROM » (si le segment 3 est le bit 2), alors que l'en-tête de Hatari y lit « 32 bits, 2 attentes » (« Off » = pont fermé, la lecture qui rend cohérent le `$BF` de `$FF9200` avec les ponts U47 du schéma). Polarité, ordre des segments 3-4 et numérotation de U47 (bits 5-7 au schéma, 4-6 au texte) restent [F]. Tranché par `$FF8006` et `$FF9200` lus sur un Falcon de série, ou la position des ponts relevée sur une carte.
+- **Cadences du TT et du Falcon : écarts restants à GEMBench 6** · P3 ◐ · [F] — `tools/run_gembench.py`, écarts connus dans `KNOWN`. Falcon : VDI Graphics +7,1 %, Enquire +3,6 %, RAM −3,6 %. TT : ROM +12 % sans cache et −9 % avec, Blitting +13 et +17 %, fenêtres −7 et +21 %, TT-RAM −14 %. Pistes : recouvrement de la prélecture du 68030 par l'exécution, chronogramme du MCU et équations de U111/U112. Coprocesseur du TT : les deux relevés d'exxos supposent l'un un 68882 à 16 MHz (W101), l'autre un 68881 à 32 MHz ; à confirmer auprès d'exxos.
 - **ACIA clavier du Falcon : horloge retenue (TOK, KHZ500W)** · P3 ⭘ — [B] schéma rév. L f. 3 et f. 4 : l'ACIA clavier U52 reçoit KHZ500W (broche 163 du COMBEL), distincte de KHZ500 de l'ACIA MIDI ; le COMBEL reçoit TOK (broche 150, net KROK du connecteur clavier) et TXD. [B] Service Guide § 2.1.5.10 : « Keyboard transmit OK holds a transmitted character to keyboard until TOK turns HI ». Non modélisé : NeoST cadence les deux ACIA à 500 kHz sans retenue. Sens exact de KTOK/KROK au connecteur J18 non établi.
 - **SCC du Falcon : TRxCA sans appareil LAN** · P3 ⭘ — [B] schéma rév. L f. 10 : TRxCA tirée haut par R40 et menée au récepteur RS-422 du LAN ; NeoST garde le repli BCLK (2,4576 MHz) de Hatari ([F]). Lire la broche d'arrivée sur U16 et ce que voit un 85C30 sur TRxCA flottante tirée haut.
 - **Stockage Falcon** · P2 ◐ — l'IDE est fait ([guide](docs/FALCON_BRINGUP.md#disque-ide), `run_falcon_ide.py`). Restent :

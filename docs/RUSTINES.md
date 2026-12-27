@@ -40,7 +40,7 @@ Relevé du 2026-12-12 : Hatari @ `36a8acf0`, Steem SSE 4.2.1 @ SVN r1514 (branch
 | **Barbarian** (Psygnosis), **No Second Prize**, **Just Bugging** | Steem `ikbd.cpp:1294-1311` ; Hatari `ikbd.c:169` | réactive souris ou joystick selon la suite de commandes autour d'un reset | commandes reçues pendant le reset du 6301 | fenêtre de reset calée sur la ROM [C] |
 | **Time Slices** | Steem `shifter.cpp:326-345` | décale les pixels directement en mémoire vidéo | scroll fin du STE en haute résolution | scroll en haute résolution modélisé |
 | **NOBORDER** (mono) | Steem `glue.cpp:1668-1674` | seuil de 120 cycles « ad hoc » | bordure basse en haute résolution | à comparer |
-| **Pacemaker** | Steem `psg.cpp:784-796` | le mixage LMC1992 = 00 laisse passer le YM, « hardware bug » | commande Microwire invalide, décodée à tort | [B] addendum STE : −12 dB ; ne pas suivre |
+| **Pacemaker** | Steem `psg.cpp:784-796` | le mixage LMC1992 = 00 laisse passer le YM, « hardware bug » | commande Microwire invalide, décodée à tort | 00 coupe le YM ([B] fiche et schéma) ; ne pas suivre |
 
 ## Rustines sans titre
 

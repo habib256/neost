@@ -1,12 +1,15 @@
 # Community 45
 
-> 49 nodes
+> 52 nodes
 
 ## Key Concepts
 
 - **Isp1160** (87 connections) — `src/io/Isp1160.hpp`
 - **Isp1160::sync()** (3 connections) — `src/io/Isp1160.cpp`
 - **.poll()** (2 connections) — `src/io/Isp1160.hpp`
+- **.irqAsserted()** (2 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::operational()** (2 connections) — `src/io/Isp1160.cpp`
+- **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
 - **.reset()** (1 connections) — `src/io/Isp1160.hpp`
 - **vector** (1 connections)
 - **atl_** (1 connections) — `src/io/Isp1160.hpp`
@@ -26,21 +29,20 @@
 - **dmacfg_** (1 connections) — `src/io/Isp1160.hpp`
 - **fifoRemaining_** (1 connections) — `src/io/Isp1160.hpp`
 - **fmintvl_** (1 connections) — `src/io/Isp1160.hpp`
-- **fmnum_** (1 connections) — `src/io/Isp1160.hpp`
-- **fmrem_** (1 connections) — `src/io/Isp1160.hpp`
-- **framePhase_** (1 connections) — `src/io/Isp1160.hpp`
-- *... and 24 more nodes in this community*
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 503](Community_503.md) (14 shared connections)
-- [Community 597](Community_597.md) (7 shared connections)
-- [Community 714](Community_714.md) (7 shared connections)
+- [Community 503](Community_503.md) (8 shared connections)
+- [Community 714](Community_714.md) (6 shared connections)
+- [Community 809](Community_809.md) (5 shared connections)
 - [Community 69](Community_69.md) (5 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 183](Community_183.md) (4 shared connections)
+- [Community 53](Community_53.md) (3 shared connections)
+- [Community 597](Community_597.md) (2 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 462](Community_462.md) (1 shared connections)
 - [Community 22](Community_22.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
 - [Community 378](Community_378.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 
@@ -51,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 84 (94%)
-- INFERRED: 5 (6%)
+- EXTRACTED: 86 (93%)
+- INFERRED: 6 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

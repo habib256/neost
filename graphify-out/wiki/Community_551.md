@@ -1,38 +1,40 @@
 # Community 551
 
-> 13 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **scc_rx_error_irq_logic.cpp** (6 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.overflow()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.ErrorIrqRig()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **Scc** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **unicode_core()** (9 connections) — `tools/run_libretro.py`
+- **assert_bars()** (5 connections) — `tools/run_libretro.py`
+- **case_program()** (4 connections) — `tools/run_libretro.py`
+- **case_unicode_program()** (4 connections) — `tools/run_libretro.py`
+- **case_zip_program()** (4 connections) — `tools/run_libretro.py`
+- **case_unicode_archive()** (3 connections) — `tools/run_libretro.py`
+- **case_unicode_floppy()** (3 connections) — `tools/run_libretro.py`
+- **case_unicode_playlist()** (3 connections) — `tools/run_libretro.py`
+- **Le programme généré tourne : ses seize couleurs à l'écran, sans redémarrage.** (1 connections) — `tools/run_libretro.py`
+- **Un jeu GEMDOS zippé : l'arbre extrait une fois, le programme démarre sur C:.** (1 connections) — `tools/run_libretro.py`
+- **Un .TOS démarre seul depuis son dossier, monté en C:.** (1 connections) — `tools/run_libretro.py`
+- **Dossiers system et saves sous un nom non ASCII, médias de même.** (1 connections) — `tools/run_libretro.py`
+- **Disquette à nom accentué et japonais : copie privée sous saves/ non ASCII, état…** (1 connections) — `tools/run_libretro.py`
+- **Liste .m3u non ASCII qui nomme des disquettes non ASCII.** (1 connections) — `tools/run_libretro.py`
+- **Archive .zip non ASCII, disquette non ASCII dedans : extraite sous saves/ non…** (1 connections) — `tools/run_libretro.py`
+- **Programme dans un dossier non ASCII : monté en C:, il démarre.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 24](Community_24.md) (8 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 646](Community_646.md) (10 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_rx_error_irq_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (86%)
-- INFERRED: 5 (14%)
+- EXTRACTED: 28 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

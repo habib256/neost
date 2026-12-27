@@ -9,8 +9,8 @@
 - **GemdosHd::reset()** (7 connections) — `src/io/GemdosHd.cpp`
 - **.clearAllFileHandles()** (5 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::GemdosHd()** (5 connections) — `src/io/GemdosHd.cpp`
+- **.journalClear()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.clear()** (4 connections) — `src/io/GemdosContent.hpp`
-- **cleanFileName()** (4 connections) — `src/io/GemdosHd.cpp`
 - **.clearAllInternalDTAs()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.clearInfOverride()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.initCurPaths()** (3 connections) — `src/io/GemdosHd.hpp`
@@ -22,14 +22,12 @@
 
 ## Relationships
 
-- [Community 17](Community_17.md) (8 shared connections)
-- [Community 483](Community_483.md) (7 shared connections)
-- [Community 95](Community_95.md) (4 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 483](Community_483.md) (11 shared connections)
+- [Community 17](Community_17.md) (9 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 875](Community_875.md) (1 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
@@ -40,8 +38,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 34 (74%)
+- INFERRED: 12 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

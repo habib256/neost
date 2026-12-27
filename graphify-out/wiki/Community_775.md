@@ -1,31 +1,27 @@
 # Community 775
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Workstation** (10 connections) — `src/Workstation.hpp`
-- **string** (1 connections)
-- **clipboard** (1 connections) — `src/Workstation.hpp`
-- **ethernet** (1 connections) — `src/Workstation.hpp`
-- **hostfs** (1 connections) — `src/Workstation.hpp`
-- **hostfsWrite** (1 connections) — `src/Workstation.hpp`
-- **natfeats** (1 connections) — `src/Workstation.hpp`
-- **nova** (1 connections) — `src/Workstation.hpp`
-- **vdi** (1 connections) — `src/Workstation.hpp`
+- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **time_point** (2 connections)
+- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
 
 ## Source Files
 
-- `src/Workstation.hpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

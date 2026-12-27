@@ -1,70 +1,64 @@
 # Community 86
 
-> 70 nodes
+> 48 nodes
 
 ## Key Concepts
 
 - **Cas tranchés — diagnostics de terrain** (35 connections) — `docs/CASE_STUDIES.md`
-- **Modèle d'horloge (`Machine::runFrame`)** (19 connections) — `DEV.md`
-- **VideoWriteLog** (18 connections) — `src/core/VideoWriteLog.hpp`
 - **.runFrame()** (18 connections) — `src/core/Machine.hpp`
 - **DEV.md — Guide développeur NeoST** (18 connections) — `DEV.md`
-- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (8 connections) — `CHANGELOG.md`
 - **Architecture** (8 connections) — `DEV.md`
-- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
-- **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
-- **testPure()** (7 connections) — `tests/beam_inspect_logic.cpp`
-- **.rollFrameInInstruction_()** (6 connections) — `src/core/Machine.hpp`
-- **testBeamInspect()** (6 connections) — `tests/beam_inspect_logic.cpp`
+- **Framing** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **Démos Falcon et TT (2026-12-04)** (6 connections) — `docs/CASE_STUDIES.md`
 - **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
-- **Instruction garée (coroutine de `runFrame`)** (6 connections) — `docs/CPU_SWAP_GATE.md`
-- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
-- **.setWriteLog()** (5 connections) — `src/core/Shifter.hpp`
-- **Débogueur du bureau : démarrer sur une scène, dispositions** (5 connections) — `DEV.md`
-- **cpuHzInt()** (4 connections) — `src/core/Pacing.hpp`
-- **testObservation()** (4 connections) — `tests/beam_inspect_logic.cpp`
-- **Inspecteur du faisceau (`gui/BeamInspector`, `core/BeamInspect`)** (4 connections) — `DEV.md`
-- **.requestParkedAbort()** (3 connections) — `src/core/Machine.hpp`
-- **.attached()** (3 connections) — `src/core/VideoWriteLog.hpp`
-- **.beginFrame()** (3 connections) — `src/core/VideoWriteLog.hpp`
-- **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
-- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
-- *... and 45 more nodes in this community*
+- **Random** (5 connections) — `src/util/Spectrum512.cpp`
+- **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (4 connections) — `docs/CASE_STUDIES.md`
+- **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)** (2 connections) — `CHANGELOG.md`
+- **Pirates : l'écart d'intro est un tirage au hasard (2026-11-04)** (2 connections) — `CHANGELOG.md`
+- **Cubase Lite « figé » au chargement d'un morceau : le câble MIDI de bouclage (2026-08-21)** (2 connections) — `docs/CASE_STUDIES.md`
+- **Switchblade : une VBL du TOS acquitte le READ TRACK du chargeur (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
+- **Systematic Error : le masque Microwire écrit en plein décalage (2026-11-11)** (2 connections) — `docs/CASE_STUDIES.md`
+- **Vroom sous TOS 2.06 : la VBL désélectionne le lecteur pendant le chargement (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
+- **.next()** (1 connections) — `src/util/Spectrum512.cpp`
+- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Crop240** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Crop270** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Full** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **state** (1 connections) — `src/util/Spectrum512.cpp`
+- **Ajouter / modifier un composant** (1 connections) — `DEV.md`
+- **Bisect** (1 connections) — `DEV.md`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (13 shared connections)
-- [Community 899](Community_899.md) (10 shared connections)
-- [Community 14](Community_14.md) (7 shared connections)
-- [Community 71](Community_71.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 27](Community_27.md) (5 shared connections)
-- [Community 454](Community_454.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
-- [Community 350](Community_350.md) (4 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 823](Community_823.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 350](Community_350.md) (2 shared connections)
+- [Community 412](Community_412.md) (2 shared connections)
+- [Community 834](Community_834.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
+- [Community 232](Community_232.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `DEV.md`
 - `docs/CASE_STUDIES.md`
-- `docs/CPU_SWAP_GATE.md`
-- `src/core/EmuFiber.hpp`
 - `src/core/Machine.hpp`
-- `src/core/MmuGlue.hpp`
-- `src/core/Pacing.hpp`
-- `src/core/Scheduler.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoWriteLog.hpp`
-- `tests/beam_inspect_logic.cpp`
+- `src/libretro/neost_libretro.cpp`
+- `src/util/Spectrum512.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 107 (55%)
-- INFERRED: 87 (45%)
+- EXTRACTED: 62 (59%)
+- INFERRED: 43 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

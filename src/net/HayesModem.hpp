@@ -89,7 +89,7 @@ public:
     bool connected() const { return neonet::socketValid(fd_); }
     bool dialing() const { return dial_ != nullptr; }
     bool dataMode() const { return dataMode_; }
-    void hangup(bool notify);
+    void hangup(bool notify) { hangUp(notify, Result::NoCarrier); }
     // Liste blanche de domaines (net_allow_domains, syntaxe d'extern/nat/NatAllowlist.h) ;
     // vide = toute destination. Une numérotation hors liste répond NO CARRIER et le dit
     // au journal, sans toucher au réseau. Liste invalide : false, l'appel en cours est
@@ -115,10 +115,9 @@ private:
     int  listenPort_ = 0;
     int  ringPolls_ = 0;        // trames écoulées depuis le début de la sonnerie
     int  rings_ = 0;            // sonneries déjà émises pour cet appel
-    // [E] Cadence de sonnerie nord-américaine (2 s de sonnerie, 4 s de silence), comptée en
-    // trames (poll) comme le temps de garde de « +++ ». [B] 47 CFR § 68.306 (d)(3), éd. du
-    // 1er octobre 1998, p. 297, n'en donne que les bornes : silences d'au moins 1 s, séparés
-    // d'au plus 5 s. Tranché par : AT&T/Bellcore, « Notes on the Network » (SR-2275). Un appel qui sonne dix fois sans
+    // [B] Cadence de sonnerie nord-américaine : « 2 seconds on, 4 seconds off » (Bellcore, SR-2275, « Notes on the
+    // Networks », éd. 3, décembre 1997, § 6.17.3.1.2, p. 6-184, p. PDF 340), dans les bornes de 47 CFR § 68.306 (d)(3).
+    // Comptée en trames (poll) comme le temps de garde de « +++ ». Choix de NeoST : un appel qui sonne dix fois sans
     // réponse est rejeté.
     static constexpr int kRingOnPolls = 100, kRingCyclePolls = 300, kMaxRings = 10;
     neonet::SocketHandle fd_ = neonet::kInvalidSocket;
@@ -126,7 +125,7 @@ private:
     std::string dialLabel_;     // « hôte:port » de la numérotation en vol (journal)
     bool dataMode_ = false;
     bool echo_ = true;
-    int  dtrMode_ = 2;          // AT&Dn
+    int  dtrMode_ = 2;          // AT&Dn, &D2 par défaut (cf. dtrDropped)
     bool verbose_ = true;       // ATVn : V1 = codes en toutes lettres, V0 = numériques
     int  quiet_ = 0;            // ATQn : 1 = aucun code, 2 = pas de RING ni de code en réponse
     int  extended_ = 4;         // ATXn : 0 = CONNECT sans débit
@@ -155,6 +154,7 @@ private:
     void sendInfo(const std::string& s);      // texte d'information (ATI, Sr?)
     void sendConnect();                       // CONNECT au débit du port
     bool busy() const { return dial_ != nullptr || neonet::socketValid(fd_); }
+    void hangUp(bool notify, Result code);    // raccroche ; `code` seulement si un appel existait
     void dtrDropped();                        // effet de &Dn, chute de DTR confirmée
     void execute(const std::string& line);
     void dial(const std::string& target);

@@ -4,23 +4,24 @@
 
 ## Key Concepts
 
-- **Frame** (5 connections) — `src/core/Shifter.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
-- **displayLines** (1 connections) — `src/core/Shifter.hpp`
-- **hi** (1 connections) — `src/core/Shifter.hpp`
-- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
+- **Stop** (6 connections) — `src/core/BreakList.hpp`
+- **index** (1 connections) — `src/core/BreakList.hpp`
+- **known** (1 connections) — `src/core/BreakList.hpp`
+- **reason** (1 connections) — `src/core/BreakList.hpp`
+- **resume** (1 connections) — `src/core/BreakList.hpp`
 
 ## Relationships
 
-- [Community 219](Community_219.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `src/core/BreakList.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

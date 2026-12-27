@@ -4,6 +4,8 @@
 // =============================================================================
 #include "libretro/Aspect.hpp"
 
+#include "core/Framing.hpp"
+
 namespace neost::lr {
 
 // Horloges « pixels carrés » d'un téléviseur 4:3 : la fréquence d'échantillonnage pour
@@ -34,7 +36,8 @@ float stAspect(const AspectInput& in, AspectMode mode) {
     if (!tv) {
         const float sx = in.scaleX > 0 ? float(in.scaleX) : (in.bufferW <= 480 ? 2.0f : 1.0f);
         const float sy = in.scaleY > 0 ? float(in.scaleY) : (in.bufferH <= 300 ? 2.0f : 1.0f);
-        return (float(in.rectW) * sx * in.crtWidth) / (float(in.rectH) * sy);
+        const float line = in.stFamily && in.bufferH <= 300 ? neost::kSc1224LineStretch : 1.0f;
+        return (float(in.rectW) * sx * in.crtWidth) / (float(in.rectH) * sy * line);
     }
     // Horloge des pixels du tampon : basse résolution 8 MHz, moyenne 16 MHz (tampon de
     // 640 de large). Le tampon de NeoST garde un point par pixel de la résolution

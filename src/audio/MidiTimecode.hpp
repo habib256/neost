@@ -74,9 +74,9 @@ struct Timecode {
 // Nombre d'images écoulées depuis 00:00:00:00 → étiquette. En 29,97 drop-frame, les
 // numéros d'image 0 et 1 sont SAUTÉS au début de chaque minute, sauf les minutes
 // multiples de 10 — 17 982 images par tranche de dix minutes, 1 798 par minute après
-// la première. [E] Règle SMPTE 12M du drop-frame, non relue : la spécification MIDI ne dit
-// que « 30 Frames/Second (Drop-Frame) » (p. PDF 117, 2), ni 29,97 ni les numéros sautés.
-// Tranché par : SMPTE 12M.
+// la première. [B] UIT-R BR.780-2 (04/2005), annexe 1, § 1.3, p. 3 : les numéros 00 et 01 sont omis « at the
+// start of each minute except minutes 00, 10, 20, 30, 40 and 50 », à 30/1,001 images par seconde. La
+// spécification MIDI ne dit que « 30 Frames/Second (Drop-Frame) » (p. PDF 117, 2).
 inline Timecode fromFrames(int64_t n, int rate) {
     if (n < 0) n = 0;
     int fps = rate == 29 ? 30 : rate;

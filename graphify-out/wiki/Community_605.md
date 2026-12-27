@@ -4,33 +4,35 @@
 
 ## Key Concepts
 
-- **FileHandle** (14 connections) — `src/io/GemdosHd.hpp`
-- **FILE** (2 connections)
-- **actualName** (1 connections) — `src/io/GemdosHd.hpp`
-- **aliasOf** (1 connections) — `src/io/GemdosHd.hpp`
-- **basepage** (1 connections) — `src/io/GemdosHd.hpp`
-- **datime** (1 connections) — `src/io/GemdosHd.hpp`
-- **datimeSet** (1 connections) — `src/io/GemdosHd.hpp`
-- **deleted** (1 connections) — `src/io/GemdosHd.hpp`
-- **fp** (1 connections) — `src/io/GemdosHd.hpp`
-- **mode** (1 connections) — `src/io/GemdosHd.hpp`
-- **readOnly** (1 connections) — `src/io/GemdosHd.hpp`
-- **used** (1 connections) — `src/io/GemdosHd.hpp`
-- **written** (1 connections) — `src/io/GemdosHd.hpp`
+- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
+- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
+- **.shapeWrites()** (2 connections) — `src/core/YM2149.hpp`
+- **.YmDump()** (2 connections) — `src/headless/YmDump.hpp`
+- **.save()** (2 connections) — `src/headless/YmDump.hpp`
+- **YM2149** (2 connections)
+- **array** (1 connections)
+- **vector** (1 connections)
+- **changed_** (1 connections) — `src/headless/YmDump.hpp`
+- **clock_** (1 connections) — `src/headless/YmDump.hpp`
+- **frames_** (1 connections) — `src/headless/YmDump.hpp`
+- **rate_** (1 connections) — `src/headless/YmDump.hpp`
+- **writes_** (1 connections) — `src/headless/YmDump.hpp`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (2 shared connections)
-- [Community 702](Community_702.md) (1 shared connections)
+- [Community 802](Community_802.md) (2 shared connections)
+- [Community 875](Community_875.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.hpp`
+- `src/core/YM2149.hpp`
+- `src/headless/YmDump.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

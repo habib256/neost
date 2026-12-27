@@ -1,21 +1,23 @@
 # Community 480
 
-> 20 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **Sources de test relevées sur le fer** (12 connections) — `docs/HARDWARE_SOURCES.md`
-- **Pour le TT et le Falcon, le débit mémoire est le seul juge du fer** (4 connections) — `docs/HARDWARE_SOURCES.md`
+- **Pour le TT et le Falcon, le débit mémoire est le seul juge du fer** (5 connections) — `docs/HARDWARE_SOURCES.md`
 - **Trois relevés ST/STE nouveaux départagent déjà NeoST et Hatari** (4 connections) — `docs/HARDWARE_SOURCES.md`
 - **Relevés recueillis dans les fils (2026-12-10)** (3 connections) — `docs/HARDWARE_SOURCES.md`
+- **CENTEK, GemBench et les notes de crossbar.c** (2 connections) — `docs/HARDWARE_SOURCES.md`
 - **Le son : loi de volume YM et fréquence DMA** (2 connections) — `docs/HARDWARE_SOURCES.md`
 - **Les captures OSSC des bordures d'overscan** (2 connections) — `docs/HARDWARE_SOURCES.md`
 - **Autres tests du blitter, relevés sur le fer** (1 connections) — `docs/HARDWARE_SOURCES.md`
 - **Ce qui manque presque partout : le binaire, la licence ou le fer** (1 connections) — `docs/HARDWARE_SOURCES.md`
-- **CENTEK, GemBench et les notes de crossbar.c** (1 connections) — `docs/HARDWARE_SOURCES.md`
 - **Conclusion** (1 connections) — `docs/HARDWARE_SOURCES.md`
 - **CoreMark de Christian Zietz, le plus facile à lancer** (1 connections) — `docs/HARDWARE_SOURCES.md`
+- **Documents d'usine du Falcon et du TT (2026-12-27)** (1 connections) — `docs/HARDWARE_SOURCES.md`
 - **Dossier de mesure Falcon et STE** (1 connections) — `docs/HARDWARE_SOURCES.md`
+- **GEMBench 6 : les machines d'origine d'exxos** (1 connections) — `docs/HARDWARE_SOURCES.md`
 - **HWTST de Paulo Simoes (ljbk)** (1 connections) — `docs/HARDWARE_SOURCES.md`
 - **Le CPU nu plafonne au grade D** (1 connections) — `docs/HARDWARE_SOURCES.md`
 - **Le hardscroll de 4 px de Paulo Simoes, relevé sur deux STF** (1 connections) — `docs/HARDWARE_SOURCES.md`
@@ -29,7 +31,7 @@
 
 - [Community 85](Community_85.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 625](Community_625.md) (1 shared connections)
 
 ## Source Files
 
@@ -37,8 +39,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 21 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 23 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

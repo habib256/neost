@@ -1,75 +1,78 @@
 # Community 562
 
-> 117 nodes
+> 181 nodes
 
 ## Key Concepts
 
+- **sys** (205 connections)
+- **pathlib** (179 connections)
 - **json** (126 connections)
-- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
+- **check_compare_titles.py** (33 connections) — `tools/check_compare_titles.py`
+- **io** (31 connections)
+- **report_cases()** (23 connections) — `tools/suite_result.py`
+- **test_timing_oracle.py** (23 connections) — `tools/test_timing_oracle.py`
 - **run_all.py** (22 connections) — `tools/run_all.py`
-- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
-- **rank_unknowns.py** (17 connections) — `tools/rank_unknowns.py`
-- **sensitivity_unknown.py** (16 connections) — `tools/sensitivity_unknown.py`
-- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
-- **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
-- **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
+- **run_disk_campaign.py** (22 connections) — `tools/run_disk_campaign.py`
+- **contextlib** (19 connections)
+- **run_game_replay.py** (18 connections) — `tools/run_game_replay.py`
+- **run_spec512_truth.py** (18 connections) — `tools/run_spec512_truth.py`
+- **suite_result.py** (17 connections) — `tools/suite_result.py`
+- **collections** (17 connections)
+- **check_shell_tools.py** (16 connections) — `tools/check_shell_tools.py`
+- **check_suite_result.py** (16 connections) — `tools/check_suite_result.py`
+- **run_previous_states.py** (16 connections) — `tools/run_previous_states.py`
+- **stat** (16 connections)
+- **unittest** (16 connections)
+- **check_fetch_disk.py** (15 connections) — `tools/check_fetch_disk.py`
+- **run_cyclebench.py** (15 connections) — `tools/run_cyclebench.py`
+- **main()** (14 connections) — `tools/run_spec512_truth.py`
+- **import_demozoo.py** (14 connections) — `tools/import_demozoo.py`
+- **check_atari_legend.py** (13 connections) — `tools/check_atari_legend.py`
 - **check_doc_claims.py** (13 connections) — `tools/check_doc_claims.py`
-- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
-- **default_module()** (10 connections) — `tools/run_libretro.py`
-- **audit_tos_patches.py** (10 connections) — `tools/audit_tos_patches.py`
-- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
-- **capture()** (9 connections) — `tools/make_ref_traces.py`
-- **main()** (8 connections) — `tools/libretro_netplay.py`
-- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
-- **main()** (8 connections) — `tools/run_all.py`
-- **main()** (8 connections) — `tools/run_glue_sweep.py`
-- **main()** (8 connections) — `tools/trace_tos206_boot.py`
-- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
-- **main()** (7 connections) — `tools/audit_tos_patches.py`
-- **main()** (7 connections) — `tools/libretro_corpus.py`
-- **worker()** (7 connections) — `tools/libretro_sync_campaign.py`
-- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
-- *... and 92 more nodes in this community*
+- *... and 156 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (74 shared connections)
-- [Community 268](Community_268.md) (35 shared connections)
-- [Community 42](Community_42.md) (26 shared connections)
-- [Community 327](Community_327.md) (20 shared connections)
-- [Community 557](Community_557.md) (18 shared connections)
-- [Community 397](Community_397.md) (14 shared connections)
-- [Community 565](Community_565.md) (11 shared connections)
-- [Community 104](Community_104.md) (10 shared connections)
-- [Community 38](Community_38.md) (9 shared connections)
-- [Community 37](Community_37.md) (6 shared connections)
-- [Community 646](Community_646.md) (5 shared connections)
-- [Community 39](Community_39.md) (5 shared connections)
+- [Community 696](Community_696.md) (96 shared connections)
+- [Community 557](Community_557.md) (69 shared connections)
+- [Community 41](Community_41.md) (56 shared connections)
+- [Community 327](Community_327.md) (53 shared connections)
+- [Community 565](Community_565.md) (45 shared connections)
+- [Community 3](Community_3.md) (39 shared connections)
+- [Community 424](Community_424.md) (38 shared connections)
+- [Community 42](Community_42.md) (36 shared connections)
+- [Community 104](Community_104.md) (20 shared connections)
+- [Community 157](Community_157.md) (20 shared connections)
+- [Community 780](Community_780.md) (17 shared connections)
+- [Community 268](Community_268.md) (16 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `tools/audit_tos_patches.py`
+- `linux/src/mkinitrd.py`
+- `tools/audit_citations.py`
+- `tools/check_atari_legend.py`
+- `tools/check_compare_titles.py`
+- `tools/check_cyclebench.py`
+- `tools/check_demozoo.py`
+- `tools/check_disk_assets.py`
+- `tools/check_doc_anchors.py`
 - `tools/check_doc_claims.py`
 - `tools/check_env_locks.py`
-- `tools/check_suite_result.py`
-- `tools/libretro_corpus.py`
-- `tools/libretro_netplay.py`
-- `tools/libretro_sync_campaign.py`
-- `tools/make_ref_traces.py`
-- `tools/probe_vroom_intro_glue.py`
-- `tools/rank_unknowns.py`
-- `tools/run_all.py`
-- `tools/run_glue_sweep.py`
-- `tools/run_libretro.py`
-- `tools/sensitivity_unknown.py`
-- `tools/suite_result.py`
-- `tools/trace_tos206_boot.py`
+- `tools/check_fat12_structure.py`
+- `tools/check_fetch_disk.py`
+- `tools/check_floppy_dats.py`
+- `tools/check_game_replays.py`
+- `tools/check_gemdos_ab.py`
+- `tools/check_hd_image.py`
+- `tools/check_perfbench.py`
+- `tools/check_ppm_nonuniform.py`
+- `tools/check_shell_tools.py`
 
 ## Audit Trail
 
-- EXTRACTED: 454 (98%)
-- INFERRED: 7 (2%)
+- EXTRACTED: 1102 (99%)
+- INFERRED: 9 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

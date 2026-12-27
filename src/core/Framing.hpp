@@ -41,6 +41,8 @@
 // =============================================================================
 #pragma once
 
+#include "core/MachineType.hpp"
+
 class Shifter;
 
 namespace neost {
@@ -65,5 +67,14 @@ ContentRegion stContentRegion(const Shifter& sh, FramingLatch& latch);
 // écran de 640 × 400 (moniteur monochrome, VGA). Règle commune du GUI, de la borne, du web,
 // de l'APK et du cœur libretro.
 void displayScale(const Shifter& sh, int& sx, int& sy);
+
+// Moniteur couleur SC1224. [B] Atari, « Atari Monitor Summary Specifications », 14 mai 1986, p. PDF 2 (sha256 b543f7c7…),
+// à 60 Hz : image active réglée en usine à 210 × 150 mm, soit 1,40, contre 210 × 131 mm (1,60) pour le SM124. Une ligne
+// y est donc 8/7 plus haute que ne le dit displayScale.
+// [F] Même hauteur de ligne à 50 Hz (déflexion verticale de pente fixe). Tranché par : une photo d'un SC1224 en PAL.
+// Les captures et les enregistrements gardent des pixels entiers, sans cet étirement.
+constexpr float kSc1224LineStretch = (320.0f / 200.0f) / (210.0f / 150.0f);
+// Étirement vertical de l'image présentée : SC1224 en couleur sur ST, Mega ST, STE et Mega STE ; 1 en mono, TT et Falcon.
+float lineStretch(const Shifter& sh, MachineType machine);
 
 }  // namespace neost

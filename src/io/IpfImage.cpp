@@ -955,11 +955,11 @@ std::vector<FoundSector> findSectors(const Stream& s, StxStats* st) {
     for (int64_t i = 0; i < s.n; ++i) {
         sr = uint16_t((sr << 1) | s.cell(i));
         if (sr != kSyncA1) continue;
-        // 3 × $A1 consécutifs (le 1er vient d'être vu), puis l'IDAM $FE (ou $FF).
+        // 3 × $A1 consécutifs (le 1er vient d'être vu), puis l'IDAM : $FC à $FF (cf. wdtrack::isIdMark).
         if (s.raw16(i + 1) != kSyncA1) { i += 16; sr = s.raw16(i - 15); continue; }
         if (s.raw16(i + 17) != kSyncA1) { i += 32; sr = s.raw16(i - 15); continue; }
         const uint8_t mark = s.byte(i + 33);
-        if (mark != 0xFE && mark != 0xFF) { i += 48; sr = s.raw16(i - 15); continue; }
+        if ((mark & 0xFC) != 0xFC) { i += 48; sr = s.raw16(i - 15); continue; }
 
         FoundSector fs;
         uint8_t f[10] = { 0xA1, 0xA1, 0xA1, mark };

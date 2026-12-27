@@ -61,7 +61,7 @@ int testDmaSoundMono() {
         float out[4] = {};
         r.snd.mix(out, 4, 6258);
         check(out[0] == 0, "disabled FIR preserves one-sample latency");
-        check(out[1] == -0.1875f * 12.5f / 128.0f,
+        check(out[1] == -0.087f * 12.5f / 128.0f,
               "odd stereo pair retains half-sample in mono downmix");
     }
     for (uint8_t mode : {0u, 1u, 2u, 3u, 0x80u, 0x81u, 0x82u, 0x83u}) {
@@ -81,9 +81,9 @@ int testDmaSoundMono() {
                 check(same(a, st), "stopped mono drains same residual data as stereo");
                 check(std::any_of(a.begin(), a.end(), [](float x) { return x != 0.125f; }),
                       "PLAY off still renders residual samples");
-                // [B] STE Developer Information Addendum 1989, « Set Mix » : 00 = −12 dB, 01 = YM mixé ;
-                // le LMC1992 suit le DAC, la commande vaut DMA à l'arrêt aussi.
-                const float k = addYm ? 1.0f : 0.25118864f;
+                // [B] LMC1992 TL/H/10789 p. 10, Table I : 00 = entrée ouverte, YM coupé ; 01 = YM.
+                // Le LMC1992 suit le DAC, la commande vaut DMA à l'arrêt aussi.
+                const float k = addYm ? 1.0f : 0.0f;
                 check(a.back() == 0.125f * k, "drained stopped output returns to YM through the LMC mix");
                 const auto state = mono.save();
                 float quiet[] = {0.25f, -0.5f};
@@ -94,7 +94,7 @@ int testDmaSoundMono() {
         }
     }
     {
-        // [B] Addendum STE 1989, « Set Mix » : YM à −12 dB (00), mixé (01), coupé (10), DMA au repos.
+        // [B] LMC1992 et schéma STE C300780-001 f. 5 : YM coupé (00, 10), mixé (01), DMA au repos.
         // Codes 3 et 4 : entrées 3 et 4 du LMC1992, non câblées sur STE ([B] TL/H/10789 p. 10, trois bits).
         for (unsigned code : {0u, 1u, 2u, 3u, 4u}) {
             Bus bus; Scheduler sched; DmaSound snd{bus};
@@ -104,7 +104,7 @@ int testDmaSoundMono() {
             bus.write16(0xFF8924, 0x07FF);
             bus.write16(0xFF8922, 0x0400 | code);
             sched.runTo(128);
-            const float want = code == 0 ? 0.25118864f : code == 1 ? 1.0f : 0.0f;
+            const float want = code == 1 ? 1.0f : 0.0f;
             float m[2] = {0.5f, -0.5f};
             snd.mix(m, 2, 48000);
             std::vector<float> ym(3, 0.5f), st(6, 9.0f);

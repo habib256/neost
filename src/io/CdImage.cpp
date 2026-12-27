@@ -5,9 +5,10 @@
 //  [B] Golden Hawk Technology, « CDRWIN User's Guide », version 3.8, 1er novembre 2000 (sha256
 //  37155b02…, extern/datasheets), annexe A « Cuesheet Commands », p. PDF 231-247 (B-1 à B-17) :
 //  CATALOG (B-3), FILE (B-5), FLAGS (B-6), INDEX (B-8), ISRC (B-9), POSTGAP (B-11), PREGAP
-//  (B-12), REM (B-13), TRACK (B-16). [E] « REM SESSION nn » n'y est pas : REM n'y est qu'un
-//  commentaire ; la forme vient des images qui circulent. Tranché par : la documentation de
-//  l'outil qui l'a introduite. Les règles d'adressage qui en découlent sont celles du disque : [B] SCSI-2 X3T9.2/375D rév. 10L § 14.1.1 (pistes,
+//  (B-12), REM (B-13), TRACK (B-16). « REM SESSION nn » n'y est pas : REM n'y est qu'un
+//  commentaire. C'est une extension d'IsoBuster, reprise par ImgBurn (forum.imgburn.com,
+//  sujet 3433) : une convention de fichier, pas un fait du disque. Les règles d'adressage qui en
+//  découlent sont celles du disque : [B] SCSI-2 X3T9.2/375D rév. 10L § 14.1.1 (pistes,
 //  index 0 du pré-gap, LBA 0 = 00:02:00), [B] MMC X3T10/1048D rév. 10A § 5.1.13.4 (sessions).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
@@ -79,11 +80,13 @@ uint8_t bcd(unsigned v) { return uint8_t((v / 10) << 4 | (v % 10)); }
 uint32_t le32(const uint8_t* p) { return uint32_t(p[0]) | uint32_t(p[1]) << 8 | uint32_t(p[2]) << 16 | uint32_t(p[3]) << 24; }
 uint16_t le16(const uint8_t* p) { return uint16_t(p[0] | p[1] << 8); }
 
-// [F] Intervalle entre deux sessions, en blocs : sortie de la session précédente (6 750
-// blocs après la première, 2 250 ensuite), entrée de la suivante (4 500) et pré-gap de sa
-// première piste (150). Valeurs du Livre Orange, non relues dans le document (non archivé) ;
-// tranché par : le Livre Orange partie II, ou une image multisession dont le système de
-// fichiers de la 2e session référence ses propres LBA.
+// Intervalle entre deux sessions, en blocs de 1/75 s :
+// - sortie de la session précédente : [B] ECMA-394 (CD-R, 1re éd., déc. 2010, sha256 a17af091…)
+//   § 5.7.1 : 1 min 30 s après la première (6 750), 30 s après les suivantes (2 250) ;
+// - pré-gap de la première piste : [B] même norme § 5.6.5.1, 2 s (150) ;
+// - entrée de la session suivante : [F] 1 min (4 500). ECMA-394 § 11.3 renvoie à la « Multisession
+//   Compact Disc Specification », non publique. Tranché par : ce document, ou une image
+//   multisession dont le système de fichiers de la 2e session référence ses propres LBA.
 constexpr uint32_t kFirstSessionGap = 6750 + 4500 + 150;
 constexpr uint32_t kNextSessionGap = 2250 + 4500 + 150;
 // Fin de l'adressage MSF : 99:59:74, moins les 150 blocs du LBA 0.

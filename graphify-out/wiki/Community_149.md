@@ -31,11 +31,12 @@
 
 - [Community 115](Community_115.md) (12 shared connections)
 - [Community 559](Community_559.md) (11 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
 - [Community 648](Community_648.md) (2 shared connections)
 - [Community 433](Community_433.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 604](Community_604.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 183](Community_183.md) (1 shared connections)
+- [Community 822](Community_822.md) (1 shared connections)
 
 ## Source Files
 

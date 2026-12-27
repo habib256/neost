@@ -7,7 +7,17 @@ namespace {
 struct InterruptRig {
     Scc scc;
     void control(int channel, uint8_t value) { scc.write8(0x81 + 4*channel, value); }
+    // [B] AMD Am85C30 (07513D, 1992), WR9 D5, p. 6-19 : D5=1 fait ignorer INTACK. Levé le temps du cycle matériel.
+    uint8_t wr9 = 0;
+    int hardwareAck() {
+        const uint8_t old = wr9;
+        write(0, 9, uint8_t(old & ~0x20));
+        const int vector = scc.processIack();
+        write(0, 9, old);
+        return vector;
+    }
     void write(int channel, int reg, uint8_t value) {
+        if (reg == 9) wr9 = value;
         control(channel, uint8_t(reg));
         control(channel, value);
     }
@@ -61,7 +71,7 @@ bool testSccMieIus() {
                 const uint8_t pending = channel ? 4 : 0x20;
                 check(!rig.scc.irqActive() && rig.read(0, 3) == pending,
                       "masked RX remains pending without requesting IRQ");
-                const int vector = acknowledge == 2 ? rig.scc.processIack()
+                const int vector = acknowledge == 2 ? rig.hardwareAck()
                                                    : rig.read(acknowledge, 2);
                 const int status = channel ? (mode == 3 ? 3 : 2) : (mode == 3 ? 7 : 6);
                 check(vector == (acknowledge == 1 ? (0xa0 | (status << 1)) : 0xa0),
@@ -72,11 +82,19 @@ bool testSccMieIus() {
         }
     }
 
+    // [B] AMD Am85C30 (07513D, 1992), WR9 D5, p. 6-19 : INTACK ignoré, ni vecteur ni IUS.
+    {
+        InterruptRig rig;
+        rig.receive(0, 2);
+        check(rig.scc.processIack() == -1, "WR9 D5 ignores the hardware acknowledge");
+        check(rig.scc.irqActive(), "ignored acknowledge leaves no IUS");
+    }
+
     // Un IUS déjà acquis survit au masquage, aux lectures et à l'archive.
     for (int acknowledge = 0; acknowledge < 3; ++acknowledge) {
         InterruptRig rig;
         rig.receive(0, 2);
-        if (acknowledge == 2) rig.scc.processIack();
+        if (acknowledge == 2) rig.hardwareAck();
         else rig.read(acknowledge, 2);
         rig.pop(0);
         rig.receive(1, 2);
@@ -103,7 +121,7 @@ bool testSccMieIus() {
     {
         InterruptRig rig;
         rig.receive(0, 2);
-        rig.scc.processIack();
+        rig.hardwareAck();
         rig.pop(0);
         rig.receive(1, 2);
         rig.master(false);

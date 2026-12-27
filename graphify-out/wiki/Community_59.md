@@ -1,6 +1,6 @@
 # Community 59
 
-> 24 nodes
+> 21 nodes
 
 ## Key Concepts
 
@@ -17,7 +17,6 @@
 - **carryGameFiles()** (6 connections) — `src/libretro/neost_libretro.cpp`
 - **imageKey()** (6 connections) — `src/util/ImageKey.hpp`
 - **imageNameHash()** (6 connections) — `src/util/ImageKey.hpp`
-- **CarryReport** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **writeSaveFloppy()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **contentHash()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **sweepStaleParts()** (3 connections) — `src/libretro/neost_libretro.cpp`
@@ -26,16 +25,14 @@
 - **string** (2 connections)
 - **error_code** (1 connections)
 - **size_t** (1 connections)
-- **brought** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **left** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 76](Community_76.md) (24 shared connections)
+- [Community 76](Community_76.md) (27 shared connections)
 - [Community 223](Community_223.md) (17 shared connections)
-- [Community 837](Community_837.md) (5 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
+- [Community 822](Community_822.md) (4 shared connections)
 - [Community 165](Community_165.md) (4 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
 - [Community 477](Community_477.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
@@ -47,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 84 (83%)
-- INFERRED: 17 (17%)
+- EXTRACTED: 80 (82%)
+- INFERRED: 17 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

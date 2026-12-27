@@ -1,6 +1,6 @@
 # Community 204
 
-> 168 nodes
+> 163 nodes
 
 ## Key Concepts
 
@@ -15,7 +15,6 @@
 - **.label()** (20 connections) — `tools/timing_extended.py`
 - **.long()** (20 connections) — `tools/timing_extended.py`
 - **.byte()** (18 connections) — `tools/timing_extended.py`
-- **run_falcon040.py** (17 connections) — `tools/run_falcon040.py`
 - **run_tt_serial.py** (17 connections) — `tools/run_tt_serial.py`
 - **probe_cart()** (16 connections) — `tools/run_falcon_scsi.py`
 - **scsi_cart()** (15 connections) — `tools/run_cdrom.py`
@@ -29,21 +28,22 @@
 - **modem_program()** (14 connections) — `tools/run_tt_serial.py`
 - **build_extended()** (14 connections) — `tools/timing_extended.py`
 - **program()** (13 connections) — `tools/run_tt_lan.py`
-- *... and 143 more nodes in this community*
+- **run_hwtst_loop.py** (13 connections) — `tools/run_hwtst_loop.py`
+- *... and 138 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (35 shared connections)
+- [Community 3](Community_3.md) (26 shared connections)
 - [Community 327](Community_327.md) (23 shared connections)
 - [Community 139](Community_139.md) (20 shared connections)
-- [Community 3](Community_3.md) (17 shared connections)
-- [Community 268](Community_268.md) (16 shared connections)
-- [Community 38](Community_38.md) (14 shared connections)
+- [Community 557](Community_557.md) (14 shared connections)
+- [Community 696](Community_696.md) (14 shared connections)
+- [Community 562](Community_562.md) (14 shared connections)
 - [Community 51](Community_51.md) (7 shared connections)
-- [Community 557](Community_557.md) (5 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
+- [Community 118](Community_118.md) (6 shared connections)
+- [Community 41](Community_41.md) (6 shared connections)
+- [Community 389](Community_389.md) (3 shared connections)
 - [Community 780](Community_780.md) (3 shared connections)
-- [Community 646](Community_646.md) (2 shared connections)
 - [Community 565](Community_565.md) (2 shared connections)
 
 ## Source Files
@@ -68,8 +68,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 432 (75%)
-- INFERRED: 141 (25%)
+- EXTRACTED: 410 (74%)
+- INFERRED: 141 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

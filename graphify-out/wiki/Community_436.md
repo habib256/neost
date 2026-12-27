@@ -1,32 +1,47 @@
 # Community 436
 
-> 8 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Scan** (8 connections) — `src/gui/RomsWindow.cpp`
-- **rescan()** (4 connections) — `src/gui/RomsWindow.cpp`
-- **string** (2 connections)
-- **vector** (1 connections)
-- **dir** (1 connections) — `src/gui/RomsWindow.cpp`
-- **done** (1 connections) — `src/gui/RomsWindow.cpp`
-- **keyboard** (1 connections) — `src/gui/RomsWindow.cpp`
-- **roms** (1 connections) — `src/gui/RomsWindow.cpp`
+- **Registers** (25 connections) — `src/io/Nova.hpp`
+- **array** (1 connections)
+- **attr** (1 connections) — `src/io/Nova.hpp`
+- **attrData** (1 connections) — `src/io/Nova.hpp`
+- **attrIndex** (1 connections) — `src/io/Nova.hpp`
+- **crtc** (1 connections) — `src/io/Nova.hpp`
+- **crtcIndex** (1 connections) — `src/io/Nova.hpp`
+- **dacCommand** (1 connections) — `src/io/Nova.hpp`
+- **dacMaskReads** (1 connections) — `src/io/Nova.hpp`
+- **dacRead** (1 connections) — `src/io/Nova.hpp`
+- **dacReading** (1 connections) — `src/io/Nova.hpp`
+- **dacWrite** (1 connections) — `src/io/Nova.hpp`
+- **feature** (1 connections) — `src/io/Nova.hpp`
+- **gdc** (1 connections) — `src/io/Nova.hpp`
+- **gdcIndex** (1 connections) — `src/io/Nova.hpp`
+- **key** (1 connections) — `src/io/Nova.hpp`
+- **latches** (1 connections) — `src/io/Nova.hpp`
+- **misc** (1 connections) — `src/io/Nova.hpp`
+- **modeControl** (1 connections) — `src/io/Nova.hpp`
+- **palette** (1 connections) — `src/io/Nova.hpp`
+- **pelMask** (1 connections) — `src/io/Nova.hpp`
+- **segment** (1 connections) — `src/io/Nova.hpp`
+- **seq** (1 connections) — `src/io/Nova.hpp`
+- **seqIndex** (1 connections) — `src/io/Nova.hpp`
+- **subsystem** (1 connections) — `src/io/Nova.hpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/RomsWindow.cpp`
+- `src/io/Nova.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 25 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

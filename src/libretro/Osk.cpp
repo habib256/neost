@@ -160,7 +160,8 @@ Glyph glyphFor(uint32_t cp) {
 }
 
 // Jeu de caractères de l'Atari ST, $80-$FF → Unicode (0 : pas de glyphe).
-// [C] Recoupé par les tables Keytbl citées en tête ; le reste [E] (jeu Atari usuel).
+// [C] Relu glyphe par glyphe sur la police « 8x16 system font » de TOS 1.04 US (en-tête à $FEA922,
+// dessins à $FE9922), et recoupé par les tables Keytbl citées en tête.
 constexpr uint16_t kAtariHigh[128] = {
     0xC7,0xFC,0xE9,0xE2,0xE4,0xE0,0xE5,0xE7,0xEA,0xEB,0xE8,0xEF,0xEE,0xEC,0xC4,0xC5,   // $80
     0xC9,0xE6,0xC6,0xF4,0xF6,0xF2,0xFB,0xF9,0xFF,0xD6,0xDC,0xA2,0xA3,0xA5,0xDF,0,      // $90

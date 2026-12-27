@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **main_web.cpp** (140 connections) — `src/web/main_web.cpp`
+- **main_web.cpp** (141 connections) — `src/web/main_web.cpp`
 - **EMSCRIPTEN_KEEPALIVE** (66 connections)
 - **whenUnparked()** (20 connections) — `src/web/main_web.cpp`
 - **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
@@ -36,15 +36,15 @@
 - [Community 711](Community_711.md) (21 shared connections)
 - [Community 293](Community_293.md) (17 shared connections)
 - [Community 568](Community_568.md) (16 shared connections)
-- [Community 757](Community_757.md) (15 shared connections)
 - [Community 461](Community_461.md) (13 shared connections)
 - [Community 668](Community_668.md) (11 shared connections)
+- [Community 757](Community_757.md) (10 shared connections)
 - [Community 735](Community_735.md) (10 shared connections)
-- [Community 102](Community_102.md) (8 shared connections)
-- [Community 899](Community_899.md) (7 shared connections)
 - [Community 290](Community_290.md) (6 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
+- [Community 899](Community_899.md) (6 shared connections)
+- [Community 434](Community_434.md) (5 shared connections)
+- [Community 822](Community_822.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 240 (92%)
+- EXTRACTED: 241 (92%)
 - INFERRED: 20 (8%)
 - AMBIGUOUS: 0 (0%)
 

@@ -144,6 +144,22 @@ int testFdcWrittenMarks() {
             c.equal("synchro longue : un ID", int(ids.size()), 1);
             c.equal("synchro longue : CRC juste", !ids.empty() && ids[0].idCrcOk, true);
         }
+        // [A] rapporté : J. Louis-Guérin, « Atari Floppy Disk Copy Protection » rév. 1.4, p. 35 : $F7 laisse un CRC nul et
+        // l'octet suivant s'écrit tel quel. ID de sauvegarde de Dragonflight : piste $B2, face $30 = le premier CRC.
+        std::vector<uint8_t> dragon = {0x4E, 0xF5, 0xF5, 0xF5, 0xFE, 0xF7, 0x01, 0x03, 0xF7};
+        dragon.resize(200, 0x4E);
+        const auto dr = Fdc::parseWrittenTrack(dragon.data(), int(dragon.size()), 6250);
+        c.equal("Dragonflight : un ID juste", dr.size() == 1 && dr[0].idCrcOk && dr[0].tr == 0xB2
+                && dr[0].hd == 0x30 && dr[0].sr == 1 && dr[0].sz == 3, true);
+        const uint8_t pair[] = {0xF5, 0xF7, 0xF6, 0xF7, 0xF7, 0xF7};
+        const auto lit = wdtrack::readback(pair, 6, 100);
+        c.equal("$F6 après $F7 : littéral", lit.size() == 9 && lit[1] == 0xCD && lit[2] == 0xB4 && lit[3] == 0xF6, true);
+        c.equal("$F7 après $F7 : littéral, puis CRC", lit.size() == 9 && lit[6] == 0xF7, true);
+        // Même document, p. 10 et 72 : Z-Out écrit $FD pour marque d'ID.
+        std::vector<uint8_t> zout = {0x4E, 0xF5, 0xF5, 0xF5, 0xFD, 0, 1, 1, 2, 0xF7};
+        zout.resize(200, 0x4E);
+        const auto zo = Fdc::parseWrittenTrack(zout.data(), int(zout.size()), 6250);
+        c.equal("marque $FD : un ID juste", zo.size() == 1 && zo[0].idCrcOk, true);
         // Deux $F5 seulement : pas de marque ([B] p. 1-18, « exactly 3 bytes of A1 »).
         std::vector<uint8_t> two = {0x4E, 0xF5, 0xF5, 0xFE, 0, 0, 1, 2, 0xF7};
         two.resize(200, 0x4E);

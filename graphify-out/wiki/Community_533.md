@@ -1,37 +1,42 @@
 # Community 533
 
-> 13 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Anchor** (15 connections) — `src/core/StepBack.hpp`
-- **Input** (5 connections) — `src/core/StepBack.hpp`
-- **vector** (1 connections)
-- **clock** (1 connections) — `src/core/StepBack.hpp`
-- **disk** (1 connections) — `src/core/StepBack.hpp`
-- **inputs** (1 connections) — `src/core/StepBack.hpp`
-- **padButtons** (1 connections) — `src/core/StepBack.hpp`
-- **parAttached** (1 connections) — `src/core/StepBack.hpp`
-- **parJoy** (1 connections) — `src/core/StepBack.hpp`
-- **pc** (1 connections) — `src/core/StepBack.hpp`
-- **state** (1 connections) — `src/core/StepBack.hpp`
-- **clock** (1 connections) — `src/core/StepBack.hpp`
-- **in** (1 connections) — `src/core/StepBack.hpp`
+- **LineTiming** (29 connections) — `src/core/Videl.hpp`
+- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **deEnd** (1 connections) — `src/core/Videl.hpp`
+- **deStart** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **flags** (1 connections) — `src/core/Videl.hpp`
+- **hEnd** (1 connections) — `src/core/Videl.hpp`
+- **hStart** (1 connections) — `src/core/Videl.hpp`
+- **pixDen** (1 connections) — `src/core/Videl.hpp`
+- **pixels** (1 connections) — `src/core/Videl.hpp`
+- **pixNum** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **visEnd** (1 connections) — `src/core/Videl.hpp`
+- **visStart** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 228](Community_228.md) (5 shared connections)
-- [Community 640](Community_640.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 353](Community_353.md) (8 shared connections)
+- [Community 410](Community_410.md) (2 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/StepBack.hpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 28 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -14,8 +14,9 @@
 //      documente (Epson, « FX-80/FX-100 User's Manual, Volume 1 », © 1984, p. PDF 90 (73),
 //      259 (242), 222 (205) et 217 (200)). Le manuel de la machine l'emporte ; l'outil les
 //      ajoute. Il peut décrire une révision postérieure à 1983.
-//  [F] Deux cases corrigées, où le tableau se contredit (ESC H et ESC Z des LX-800,
-//      LX-810 et ActionPrinter 2000) : cf. tools/escp_model_table.py.
+//  [B] Deux cases corrigées, où le tableau se contredit (ESC H et ESC Z) : LX-800 User's Manual,
+//      1987, p. A-24 et A-31 (p. PDF 100 et 107). [F] De même pour les LX-810 et ActionPrinter 2000,
+//      dont le manuel n'a pas été lu : cf. tools/escp_model_table.py.
 //
 //  Ce sont les modèles dont MAME décrit le firmware (src/devices/bus/centronics/
 //  epson_*.cpp). NeoST n'exécute pas ces firmwares : il interprète le flux ESC/P.

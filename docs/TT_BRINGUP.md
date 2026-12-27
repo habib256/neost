@@ -317,10 +317,28 @@ chaque cycle physique paie sa durée moins ce que la table de Moira en compte. H
 
 | Zone | Durée | Grade |
 | --- | ---: | --- |
-| ST-RAM | attente du créneau du processeur, puis 8 horloges (250 ns) | [B] Field Service Manual § 2.2.4, manuel matériel § II.4 : tranches de 250 ns partagées avec la vidéo ; [F] alternance permanente, créneau sur la première moitié de chaque période de 500 ns |
-| TT-RAM | 4 horloges, 2 par battement de rafale | [F] DRAM de 100 ns en mode quartet ([B] § II.4) ; équations de U111/U112 (XSTERM, feuille 1) absentes |
-| ROM | 4 horloges | [B] Field Service Manual, test des ROM : une attente qu'un bit du MCU peut ôter ; [B] spécification du MCU : ROM de 200 ns ou mieux, plus que les 125 ns comptés ; [F] durée réelle |
-| E/S | 4 horloges, plus les attentes du MFP, du PSG et de l'ACIA | [F] |
+| ST-RAM | attente d'une tranche de 250 ns, puis 10 horloges : 500 ns par accès en suite | [B] Field Service Manual § 2.2.4, manuel matériel § II.4 : tranches de 250 ns ; [A] rapporté : 7,867 Mio/s en lecture comme en écriture (NemBench) ; [F] les 10 horloges (9 à 14 donnent ces débits) |
+| ST-RAM, seconde moitié des 64 bits, sans cache | 4 horloges | [B] Atari, « TT MCU » (techpubs, `MCU.TXT` et `4133.TXT`) : la lecture suivante sort des verrous ; [A] rapporté : GEMBench 6, visible caches coupés seulement ; [F] durée |
+| TT-RAM | 8 horloges calées sur 16 MHz, 2 par battement de rafale | [B] `FMCU.TXT` : contrôleur à 16 MHz ; [F] durée ajustée sur l'essai « ALT RAM » de GEMBench 6 ; équations de U111/U112 (XSTERM, feuille 1) absentes |
+| ROM | 14 horloges calées sur 16 MHz | [B] « TT MCU » : cycles au rythme du ST, que le bit 7 de `$FF8001` raccourcit ; [C] TOS 3.06 le laisse à 0 (`$E00114`) ; [F] durée ajustée sur l'essai ROM de GEMBench 6 |
+| E/S | 4 horloges, plus les attentes du MFP et du PSG | [F] |
+| ACIA clavier et MIDI (6850) | 22 à 53 horloges de 32 MHz, fin du cycle sur le front descendant de E | [B] « TT MCU » (techpubs, `MCU.TXT`) : E est une horloge libre de 1 MHz, le cycle s'y synchronise au timing 6800 ; [F] seuil de 22 horloges (déduit de la fiche du MC6850) et phase de E (`Cpu68k::ttAciaClocks`, 2026-12-27) |
+
+[A] rapporté, GEMBench 6 d'exxos (`python3 tools/run_gembench.py`, 2026-12-26). « Sans cache » : jeu TTNOCACH ; « avec » : TT16MED, programme en TT-RAM.
+
+| Essai | Sans cache : écart (avant) | Avec caches : écart (avant) |
+| --- | ---: | ---: |
+| Texte, effets, petits caractères, graphiques, défilement, texte justifié | −0,9 à −4,4 % (−32 à −39 %) | +2,3 à +4,2 % (−11 à −32 %) |
+| RAM | +0,7 % (+39,8 %) | +2,6 % (+13 %) |
+| ROM | +12,2 % (−36,9 %) | −9,0 % (−58,6 %) |
+| Fenêtres GEM | −7,4 % | +20,7 % |
+| Blitting | +13,1 % | +17,2 % |
+| ALT-RAM | | −13,9 % (−30 %) |
+| Virgule flottante | −22 % (−67 %) | −51 % (−99 %) |
+
+Les deux colonnes tirent la ROM en sens opposés : une durée fixe ne suffit pas ([F] recouvrement de la prélecture). La
+virgule flottante avec caches vaut le double de NeoST : le cavalier W101 de cette machine mettrait le coprocesseur à 16 MHz
+([F], voir « Coprocesseur »). Sans cache, 5,20 s irait à un MC68881 à 32 MHz (4,81 s) mieux qu'à un MC68882 (4,05 s).
 
 Hors affichage, le texte laisse le processeur prendre deux tranches de suite : non
 modélisé. Le mot long mal aligné `$466` coûte deux créneaux. Banc `BUS030.PRG` sous TOS
@@ -328,8 +346,8 @@ modélisé. Le mot long mal aligné `$466` coûte deux créneaux. Banc `BUS030.P
 données coupé, 37,8 → 111,8 horloges par tour ; `move.l (a3),(a4)` en TT-RAM 21,9 → 22,9 ;
 Hatari a03cd7c3 met la ST-RAM du TT sur 16 bits (`CE_MEMBANK_CHIP16`, `cpu/memory.c:1640`),
 contre le bus de 32 bits du manuel. `python3 tools/run_bus030_bench.py --machine tt` rejoue le
-banc (2026-12-05, TOS 3.06, 60 Hz) : 4 lectures de ST-RAM 112,9 horloges par tour,
-`move.l (a3),(a4)` en TT-RAM 23,2, `move.b $fffffa01.w,d2` 38,3 contre 20,1 pour
+banc (2026-12-26, TOS 3.06, 60 Hz) : 4 lectures de ST-RAM 105,1 horloges par tour (112,9 avant),
+`move.l (a3),(a4)` en TT-RAM 26,3 (23,2 avant), `move.b $fffffa01.w,d2` 38,3 contre 20,1 pour
 `move.w d2,$ffff8240.w`. [B] Field Service Manual § 2.2.8.5 : le MCU sélectionne 6850, 68901
 et PSG et attend le DTACK du MFP ; l'attente propre du MFP s'ajoute donc au cycle d'E/S
 (durée [F], 500 ns reprises du ST).
@@ -580,7 +598,7 @@ appel entrant (`--modem-listen PORT`) l’asserte pendant chaque sonnerie.
 Sur Modem 2, le modem pose l’entrée /DCD du canal B : RR0 D3 suit la porteuse
 ([B] Zilog UM010902-0609, RR0 p. 176-177 ; latch de WR15 rouvert par « Reset
 Ext/Status »). DTR se lit dans WR5 D7 ([B] même manuel, p. 152) à chaque trame :
-sa chute raccroche sous `&D2`. Le flux entrant ne dépasse jamais la file de
+sa chute raccroche sous `AT&D2` (défaut). Le flux entrant ne dépasse jamais la file de
 256 octets du canal. Débrancher le modem rend au connecteur son repos (DCD
 présente, pas de sonnerie).
 
@@ -590,12 +608,13 @@ python3 tools/run_tt_serial.py
 
 Le banc fait émettre par le 68030 trois octets sur Serial 1, puis sur le canal A
 avec PA7 haut, puis avec PA7 bas, et compare les captures. Un second cas joue le
-modem sur Modem 2 contre un serveur TCP local : `ATDT`, `CONNECT` et données
+modem sur Modem 2 contre un serveur TCP local : `AT&D2DT`, `CONNECT` et données
 du serveur, DCD absente puis présente dans RR0, émission vers le serveur, chute
-de DTR et `NO CARRIER`, puis rappel du serveur sur le port d’écoute : `RING`,
+de DTR et `OK`, puis rappel du serveur sur le port d’écoute : `RING`,
 GPIP3 du MFP2 bas, `ATA`, `CONNECT`, données de l’appelant et RI relâchée.
 Le cas sert de contrôle du câblage et du protocole, pas de preuve de fidélité :
-la cadence de sonnerie et le profil du modem sont de grade [E].
+la cadence de sonnerie et le profil du modem sont de grade [B] (Bellcore SR-2275, Hayes 44-012), mais
+d'une famille de modems, pas d'un modèle.
 
 ## Trames SDLC sur le port LAN
 
@@ -785,7 +804,7 @@ sur Falcon. Elle tourne à 32 MHz, sur CLK32 : [B] Atari Microsystems, « Sub As
 W101 broche 2 = CLK du 68882, broche 1 = branche non tamponnée de CLK32. Moira distingue les deux par le cadre FSAVE au repos : `$18` ou `$38` octets
 ([B] MC68881/MC68882 User’s Manual, § 6.4.2.2). Ce point est vérifié par
 `tests/tt_fpu_model_logic.cpp`. TOS 3.06 écrit `_FPU = $00020000` avec l’une ou l’autre :
-il ne les sépare pas.
+il ne les sépare pas. Durées des instructions : [guide Falcon](FALCON_BRINGUP.md#coprocesseur--durée-des-instructions).
 
 ## Sources
 

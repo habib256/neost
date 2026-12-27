@@ -1,6 +1,6 @@
 # Community 466
 
-> 32 nodes
+> 33 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **.fetch()** (10 connections) — `tools/check_fetch_disk.py`
 - **download()** (9 connections) — `tools/fetch_disk.py`
 - **main()** (6 connections) — `tools/fetch_disk.py`
+- **urllib_request** (6 connections)
 - **zip_of()** (5 connections) — `tools/check_fetch_disk.py`
 - **candidate_links()** (5 connections) — `tools/fetch_disk.py`
 - **find_download_links()** (5 connections) — `tools/fetch_disk.py`
@@ -28,16 +29,18 @@
 - **.test_oversized_download_is_refused()** (2 connections) — `tools/check_fetch_disk.py`
 - **.test_page_links_keep_http_only()** (2 connections) — `tools/check_fetch_disk.py`
 - **urllib_parse** (2 connections)
-- **.setUp()** (1 connections) — `tools/check_fetch_disk.py`
-- *... and 7 more nodes in this community*
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (8 shared connections)
-- [Community 38](Community_38.md) (3 shared connections)
-- [Community 424](Community_424.md) (2 shared connections)
+- [Community 562](Community_562.md) (9 shared connections)
+- [Community 696](Community_696.md) (3 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
 - [Community 565](Community_565.md) (1 shared connections)
 - [Community 244](Community_244.md) (1 shared connections)
+- [Community 157](Community_157.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 68 (100%)
+- EXTRACTED: 73 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

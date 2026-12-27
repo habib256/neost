@@ -241,13 +241,13 @@ void Ikbd::mcuClock(uint8_t out[6]) const {
     for (int i = 0; i < 6; ++i) out[i] = set ? mcu_->cpu.ram(uint8_t(0x82 + i)) : clock_[i];
 }
 
-void Ikbd::serializeMcu(StateArchive& ar, bool stored) {
+void Ikbd::serializeMcu(StateArchive& ar, bool stored, bool withMaskDelay) {
     bool present = stored && mcu_ != nullptr;               // avant la v96 : toujours le modèle de commandes
     if (stored) ar(present);
     ar.check(present == (mcu_ != nullptr), "keyboard processor: same ROM setting required");
     if (!present || !mcu_ || !ar.ok()) return;
     Mcu& m = *mcu_;
-    m.cpu.serialize(ar);
+    m.cpu.serialize(ar, withMaskDelay);
     ar(m.sentCount);
     ar.check(m.sentCount <= m.sent.size(), "Ikbd::Mcu::sentCount");
     for (Mcu::Sent& s : m.sent) { ar(s.value); ar(s.due); }

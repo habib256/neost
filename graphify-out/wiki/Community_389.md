@@ -1,58 +1,58 @@
 # Community 389
 
-> 24 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **StxImage.cpp** (59 connections) — `src/io/StxImage.cpp`
-- **.loadOverlayBytes()** (14 connections) — `src/io/StxImage.hpp`
-- **.findTrack()** (11 connections) — `src/io/StxImage.hpp`
-- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
-- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **Track** (8 connections)
-- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
-- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
-- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
-- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
-- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
-- **StxImage::parseStt()** (5 connections) — `src/io/StxImage.cpp`
-- **crc16()** (5 connections) — `src/io/StxImage.cpp`
-- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
-- **rd32le()** (4 connections) — `src/io/StxImage.cpp`
-- **sttMatches()** (4 connections) — `src/io/StxImage.cpp`
-- **Sector** (4 connections)
-- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
-- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
-- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
-- **rd32be()** (2 connections) — `src/io/StxImage.cpp`
-- **initializer_list** (1 connections)
-- **unique_ptr** (1 connections)
+- **import_atari_legend.py** (19 connections) — `tools/import_atari_legend.py`
+- **inspect_badmood.py** (15 connections) — `tools/inspect_badmood.py`
+- **LegendCases** (14 connections) — `tools/check_atari_legend.py`
+- **.export()** (13 connections) — `tools/check_atari_legend.py`
+- **csv** (11 connections)
+- **main()** (9 connections) — `tools/import_atari_legend.py`
+- **prepare_measurements.py** (9 connections) — `tools/prepare_measurements.py`
+- **inspect()** (8 connections) — `tools/inspect_badmood.py`
+- **make_catalogue()** (7 connections) — `tools/import_atari_legend.py`
+- **read_export()** (6 connections) — `tools/import_atari_legend.py`
+- **recognise()** (5 connections) — `tools/import_atari_legend.py`
+- **prepare()** (5 connections) — `tools/prepare_measurements.py`
+- **.test_zip_contains_second_mountable_disk()** (4 connections) — `tools/check_atari_legend.py`
+- **game_label()** (4 connections) — `tools/import_atari_legend.py`
+- **label()** (4 connections) — `tools/import_atari_legend.py`
+- **.test_archive_and_raw_image_agree()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_failed_publication_cleans_temp()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_literal_null_title()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_sql_whitespace_escapes()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_unterminated_final_insert()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_uppercase_dump_format()** (3 connections) — `tools/check_atari_legend.py`
+- **read_values()** (3 connections) — `tools/import_atari_legend.py`
+- **sql_tokens()** (3 connections) — `tools/import_atari_legend.py`
+- **buffer_changes()** (3 connections) — `tools/inspect_badmood.py`
+- **cpu_sample()** (3 connections) — `tools/inspect_badmood.py`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 539](Community_539.md) (19 shared connections)
-- [Community 67](Community_67.md) (15 shared connections)
-- [Community 679](Community_679.md) (10 shared connections)
-- [Community 705](Community_705.md) (8 shared connections)
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 183](Community_183.md) (3 shared connections)
-- [Community 614](Community_614.md) (2 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 782](Community_782.md) (1 shared connections)
-- [Community 78](Community_78.md) (1 shared connections)
+- [Community 562](Community_562.md) (14 shared connections)
+- [Community 41](Community_41.md) (8 shared connections)
+- [Community 557](Community_557.md) (4 shared connections)
+- [Community 327](Community_327.md) (4 shared connections)
+- [Community 565](Community_565.md) (4 shared connections)
+- [Community 696](Community_696.md) (3 shared connections)
+- [Community 204](Community_204.md) (3 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `tools/check_atari_legend.py`
+- `tools/import_atari_legend.py`
+- `tools/inspect_badmood.py`
+- `tools/prepare_measurements.py`
 
 ## Audit Trail
 
-- EXTRACTED: 103 (80%)
-- INFERRED: 26 (20%)
+- EXTRACTED: 112 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

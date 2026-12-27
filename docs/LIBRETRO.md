@@ -101,7 +101,7 @@ dans `packaging/libretro/shaders/`. Il est jugé sans RetroArch :
 - le job « Cœur libretro » de la CI fait les deux, et vérifie les exports ;
 - `tools/retroarch_try.sh` le lance dans un **vrai RetroArch**, configuration isolée. Passé
   le 2026-11-25 sous macOS (RetroArch 1.22.2 Metal, M1), pilotes Vulkan et Metal : autorun
-  de Bubble Ghost, options en français, 320 × 200 à 1,6 annoncés d'emblée, aucune annonce
+  de Bubble Ghost, options en français, 320 × 200 à 1,4 annoncés d'emblée, aucune annonce
   de géométrie ni de cadence ensuite, préréglage de cœur chargé seul et ses 5 passes
   compilées, image en jeu avec lignes de balayage et courbure (captures F8). RetroArch
   relance lui-même ses pilotes peu après le démarrage pour appliquer le préréglage ; le
@@ -455,8 +455,8 @@ Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 86 cas) :
   cachées comprises, hors de l'état : une reprise rend la RAM de l'état, la trame suivante
   réécrit les triches. Rien pendant la pause de l'aide (machine figée). Oubliées au
   déchargement du contenu. Cas `cheats`, `cheats_unload`.
-- **Les options du joueur** (`src/libretro/PlayerOptions.cpp`) : *Aspect ratio* (Monitor
-  1,6 sur la zone active du ST, convention de grade F. Téléviseur automatique, PAL ou
+- **Les options du joueur** (`src/libretro/PlayerOptions.cpp`) : *Aspect ratio* (Monitor :
+  1,40 en couleur, comme le SC1224, et 1,60 en mono, comme le SM124 ([B], `core/Framing.hpp`). Téléviseur automatique, PAL ou
   NTSC, environ 1,47 en PAL et 1,23 en NTSC sur l'image couleur de 320 × 200 du ST.
   Les préréglages PAL et NTSC s'appliquent à l'affichage seul). *Largeur CRT* ajuste
   à chaud la largeur du moniteur ou du téléviseur de 80 à 120 % par pas de 5 %.
@@ -782,8 +782,8 @@ Les règles qui en découlent :
   cadence (50, 60, 71 Hz), rare.
 - **L'aspect se calcule comme au bureau.** `aspect = (cW · sx) / (cH · sy)`, avec `sx = 2` si le
   tampon fait au plus 480 px de large et `sy = 2` s'il fait au plus 300 lignes
-  (`src/gui/StScreenView.cpp`). La zone active basse (320 × 200), moyenne (640 × 200) et mono
-  (640 × 400) donne alors le même 1,6 : un passage du bureau GEM en moyenne à un jeu en basse
+  (`src/gui/StScreenView.cpp`), puis `cH` est étirée de 8/7 en couleur sur ST, STE et Mega (SC1224, depuis le
+  2026-12-27). La zone active basse (320 × 200) et moyenne (640 × 200) donne alors le même 1,4 : un passage du bureau GEM en moyenne à un jeu en basse
   résolution ne fait pas sauter l'image. C'est le gain le plus visible face au cadre fixe.
 - **Le cadre ne suit que les trames montrées.** `stContentRegion` compte son hystérésis en
   trames : l'appeler sur les trames cachées de l'exécution anticipée

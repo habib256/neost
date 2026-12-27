@@ -125,7 +125,10 @@ Videl::LineMode Videl::currentMode() const {
 
 // [B] Falcon Service Guide § 2.1.8 : la vidéo retarde DTACK en ST-RAM.
 // [B] SG § 2.1.4, p. PDF 18 : « fast page mode in bursts of 17 32-bit words ».
-// [E] Coût d'une rafale, 3 horloges puis 1 par long : Czuba, RAM_DEBI.TXT.
+// [F] Coût d'une rafale, 3 horloges puis 1 par long : analyse de R. Czuba (CENTEK, RAM_DEBI.TXT rév. D,
+// janv. 1999, dans bench.zip, sha256 3f8f690b…), qui ne cite pas de relevé. Compatible avec les
+// 80 ns de la DRAM qu'il donne (cycle complet de 150 ns, soit 3 horloges de 62,5 ns) et avec le
+// rapport de 0,75 mesuré par NemBench (docs/HARDWARE_SOURCES.md). Tranché par : le même relevé.
 // [F] Phase des demandes : réparties selon les octets lus pendant le DE. [B] VIDEL rév. A5
 // § 4.1 (préliminaire) : une demande part quand un des deux tampons de lecture est vide.
 // Tranché par un relevé des accès à la ST-RAM sur un Falcon.
@@ -153,7 +156,12 @@ int Videl::ramWait16(int halfBusCycle) const {
     const int offset = (phase * bytes / span / burst) * burst;
     const int begin = (offset * span + bytes - 1) / bytes;
     const int clocks = 2 + (std::min(burst, bytes - offset) + 3) / 4;
-    return std::max(0, std::min(span, begin + clocks) - phase);
+    const int left = std::min(span, begin + clocks) - phase;
+    if (left > 0) return left;
+    // [B] COMBEL SPEC REV A07 § 2.1 : une demande de la vidéo prolonge aussi le cycle DÉJÀ en cours.
+    const int next = offset + burst;
+    if (next >= bytes || (next * span + bytes - 1) / bytes - phase >= kStallableClocks) return 0;
+    return 2 + (std::min(burst, bytes - next) + 3) / 4;
 }
 
 // Octets lus pendant le DE et pas d'une ligne affichée à la suivante. [D] Hatari

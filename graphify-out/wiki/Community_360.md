@@ -1,47 +1,49 @@
 # Community 360
 
-> 17 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **debugger_logic.cpp** (13 connections) — `tests/debugger_logic.cpp`
-- **DebuggerKeys.hpp** (11 connections) — `src/gui/DebuggerKeys.hpp`
-- **testDebuggerLogic()** (6 connections) — `tests/debugger_logic.cpp`
-- **Mods** (5 connections) — `src/gui/DebuggerKeys.hpp`
-- **actionFor()** (5 connections) — `src/gui/DebuggerKeys.hpp`
-- **Binding** (4 connections) — `src/gui/DebuggerKeys.hpp`
-- **check()** (4 connections) — `tests/debugger_logic.cpp`
-- **testKeys()** (4 connections) — `tests/debugger_logic.cpp`
-- **bindings()** (3 connections) — `src/gui/DebuggerKeys.hpp`
-- **testMachineBeam()** (3 connections) — `tests/debugger_logic.cpp`
-- **testZones()** (3 connections) — `tests/debugger_logic.cpp`
-- **size_t** (1 connections)
-- **keys** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **what** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **alt** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **ctrl** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **shift** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Op** (49 connections) — `src/core/NfHostFs.cpp`
+- **Chattr** (1 connections) — `src/core/NfHostFs.cpp`
+- **Chmod** (1 connections) — `src/core/NfHostFs.cpp`
+- **Chown** (1 connections) — `src/core/NfHostFs.cpp`
+- **CloseDir** (1 connections) — `src/core/NfHostFs.cpp`
+- **Create** (1 connections) — `src/core/NfHostFs.cpp`
+- **DevClose** (1 connections) — `src/core/NfHostFs.cpp`
+- **DevDatime** (1 connections) — `src/core/NfHostFs.cpp`
+- **DevIoctl** (1 connections) — `src/core/NfHostFs.cpp`
+- **DevOpen** (1 connections) — `src/core/NfHostFs.cpp`
+- **DevRead** (1 connections) — `src/core/NfHostFs.cpp`
+- **DevSeek** (1 connections) — `src/core/NfHostFs.cpp`
+- **DevSelect** (1 connections) — `src/core/NfHostFs.cpp`
+- **DevUnselect** (1 connections) — `src/core/NfHostFs.cpp`
+- **DevWrite** (1 connections) — `src/core/NfHostFs.cpp`
+- **Dfree** (1 connections) — `src/core/NfHostFs.cpp`
+- **DiskChange** (1 connections) — `src/core/NfHostFs.cpp`
+- **DriveBits** (1 connections) — `src/core/NfHostFs.cpp`
+- **DupCookie** (1 connections) — `src/core/NfHostFs.cpp`
+- **FsCntl** (1 connections) — `src/core/NfHostFs.cpp`
+- **GetDev** (1 connections) — `src/core/NfHostFs.cpp`
+- **GetName** (1 connections) — `src/core/NfHostFs.cpp`
+- **GetXattr** (1 connections) — `src/core/NfHostFs.cpp`
+- **Hardlink** (1 connections) — `src/core/NfHostFs.cpp`
+- **Init** (1 connections) — `src/core/NfHostFs.cpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 333](Community_333.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 481](Community_481.md) (2 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
-- [Community 454](Community_454.md) (1 shared connections)
+- [Community 193](Community_193.md) (3 shared connections)
+- [Community 497](Community_497.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/DebuggerKeys.hpp`
-- `tests/debugger_logic.cpp`
+- `src/core/NfHostFs.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (93%)
-- INFERRED: 3 (7%)
+- EXTRACTED: 49 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

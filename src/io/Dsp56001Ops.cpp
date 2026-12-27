@@ -1943,7 +1943,7 @@ void Dsp56001::Core::dsp_reset()
 	write_memory(DSP_SPACE_X, 0xffc0 + DSP_SSI_CRB, 0);
 
 	/* SSI_SR x:$FFEE : set the register to $40 */
-	/* NeoST : écrit directement. [D] Hatari passe par write_memory, où $FFEE est
+	/* NeoST : écrit directement. [D] Hatari passe par write_memory (dsp_cpu.c:1320 @ 36a8acf0), où $FFEE est
 	   l'adresse de TSR : l'écriture vide TDE au lieu de poser SR = $40. ROE et TUE
 	   effacés, séquences d'effacement oubliées, demandes recalculées (ssiResetFlags). */
 	ssiResetFlags();
@@ -2069,9 +2069,12 @@ void Dsp56001::Core::dsp_tcc()
 // jusqu'à une interruption démasquée ; si une interruption est déjà en attente,
 // « the effect will be the same as if the processor never entered the WAIT state ».
 // Le réveil est dans Dsp56001::Core::stepOne. [D] Hatari dsp_cpu.c:3560-3563
-// @ a03cd7c3 : NOP. [F] Durée de l'instruction elle-même : non donnée, 2 cycles.
+// @ a03cd7c3 : NOP. [B] Si une interruption attend déjà : « a minimum of 16 cycles » (p. A-221,
+// p. PDF 635), soit les huit NOP de la fig. 8-16 (p. 8-37). Ici 2 + 12, puis les 2 du réveil. Une
+// interruption déjà lancée dans le pipeline (interrupt_state) ne compte pas : le manuel n'en dit rien.
 void Dsp56001::Core::dsp_wait()
 {
+	if (S.interrupt_state != DSP_INTERRUPT_DISABLED && interruptPending()) S.instr_cycle += 12;
 	S.run = uint8_t(Dsp56001::Run::Wait);
 }
 

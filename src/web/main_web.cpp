@@ -26,6 +26,7 @@
 #include <emscripten/html5.h>
 
 #include <algorithm>
+#include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -69,7 +70,7 @@ float  g_joyDeadzone = 0.30f;            // zone morte centrale des sticks analo
 
 // --- État vidéo WebGL --------------------------------------------------------
 GLuint g_tex = 0, g_prog = 0, g_vbo = 0;
-GLint  g_locPos = -1, g_locUV = -1, g_locTex = -1;
+GLint  g_locPos = -1, g_locUV = -1, g_locTex = -1, g_locRows = -1;
 int    g_texW = 0, g_texH = 0;
 
 // --- Sortie audio : modèle « push », comme le frontend natif ------------------
@@ -281,11 +282,21 @@ const char* kVert =
     "}\n";
 
 const char* kFrag =
+    "#ifdef GL_FRAGMENT_PRECISION_HIGH\n"
+    "precision highp float;\n"
+    "#else\n"
     "precision mediump float;\n"
+    "#endif\n"
     "varying vec2 vUV;\n"
     "uniform sampler2D uTex;\n"
+    "uniform vec2 uRows;\n"        // lignes de la texture, rangées de canvas par ligne
     "void main() {\n"
-    "  vec4 c = texture2D(uTex, vUV);\n"
+    // Hauteur de ligne non entière (SC1224, 16/7) : la rangée à cheval sur deux lignes les mélange selon la part
+    // couverte, sinon une ligne sur 3 ou 4 sortirait plus épaisse. À hauteur entière, chaque rangée reste pure.
+    "  float y = vUV.y * uRows.x, edge = floor(y + 0.5);\n"
+    "  float k = clamp((y - edge) * uRows.y + 0.5, 0.0, 1.0);\n"
+    "  vec4 c = mix(texture2D(uTex, vec2(vUV.x, (edge - 0.5) / uRows.x)),\n"
+    "               texture2D(uTex, vec2(vUV.x, (edge + 0.5) / uRows.x)), k);\n"
     "  gl_FragColor = vec4(c.b, c.g, c.r, 1.0);\n"   // BGRA mémoire → RGB écran
     "}\n";
 
@@ -355,6 +366,7 @@ void initGl() {
     g_locPos = glGetAttribLocation(g_prog, "aPos");
     g_locUV  = glGetAttribLocation(g_prog, "aUV");
     g_locTex = glGetUniformLocation(g_prog, "uTex");
+    g_locRows = glGetUniformLocation(g_prog, "uRows");
 
     glGenTextures(1, &g_tex);
     glBindTexture(GL_TEXTURE_2D, g_tex);
@@ -471,6 +483,7 @@ void drawScreen(float u0, float v0, float u1, float v1, int width, int height) {
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, g_tex);
     glUniform1i(g_locTex, 0);
+    glUniform2f(g_locRows, float(g_texH), float(height) / std::max(1.f, (v1 - v0) * float(g_texH)));
     glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
 }
 
@@ -910,6 +923,9 @@ void presentFrame() {
     if (g_shotPending) deliverScreenshot();
     int dispW = 0, dispH = 0;
     displaySize(view.w, view.h, frame.native, dispW, dispH);
+    // Moniteur couleur des ST : lignes 8/7 plus hautes. La capture d'écran garde des pixels entiers.
+    if (!frame.native)
+        dispH = int(std::lround(double(dispH) * neost::lineStretch(g_machine->shifter, g_machine->machineType())));
     if (!syncCanvasSize(dispW, dispH)) return;
     updateMouseScale(frame);
     drawScreen(float(view.x) / w, float(view.y) / h,

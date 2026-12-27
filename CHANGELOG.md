@@ -38,6 +38,40 @@ l'ordre inverse. Version courante : **0.7.9**.
   - *Périphériques* : codes de résultat, `ATZ`, `ATH1` et S25 du modem Hayes ;
     `ESC ! # % &`, DEL et CAN de la FX-80 ; CD-ROM, Nova, NetUSBee et MTC.
   Les affirmations sans source passent de 33 à 9 dans le code.
+- **Le matériel au plus près du silicium, second passage (2026-12-26)**. Vingt-huit
+  documents de plus, dont les équations d'Atari pour sept PAL du Mega STE. Le code change :
+  - *Clavier et MIDI* : l'overrun du 6850 suit le schéma du HD6850 (Hitachi) : RDRF reste lu
+    à 1 et la lecture de la donnée suffit à l'acquitter. Sur le vrai 6301, `CLI` et `TAP`
+    n'ouvrent les interruptions que deux cycles plus tard.
+  - *Disquette* : `WRITE TRACK` écrit tel quel l'octet qui suit un `$F7` ; `$FC-$FF` valent
+    une marque d'ID et `$F8-$FB` une marque de données.
+  - *Mega STE* : un octet lu en ROM remplit la ligne de cache, chaque accès au SCC coûte trois
+    cycles d'attente, et tout reset remet le lecteur en double densité.
+  - *Son du STE* : le mélange `00` du LMC1992 coupe le YM au lieu de le baisser de 12 dB.
+  - *Série* : le SCC démarre bouclage coupé, ne répond plus à l'IACK si WR9 l'interdit, et
+    enchaîne deux BREAK sans perdre le second.
+  - *SCSI* : le 5380 quitte le mode DMA quand le bus se libère et rend LAST BYTE SENT.
+  - *Périphériques* : une chute de DTR raccroche le modem et rend `OK` (défaut `&D2`, comme en
+    0.7.9). Bouclage interne et TSR de la carte NE2000, `WAIT` du DSP, FX-80.
+  - *Cadences, d'après les temps de GEMBench 6 relevés par exxos* : à 16 MHz, le Mega STE lit sa
+    ROM et ses E/S au rythme du bus de 8 MHz (NeoST, comme Hatari, allait 20 à 40 % trop vite). Les
+    instructions du 68881 et du 68882 du TT et du Falcon prennent enfin leur temps, d'après les
+    tables de Motorola. ROM du Falcon, rafraîchissement de sa mémoire, ST-RAM, ROM et TT-RAM du
+    TT, `MOVEM` du 68030. `tools/run_gembench.py` rejoue la comparaison.
+  - *Niveau du son DMA* (2026-12-27) : 6,7 dB de moins face au YM sur STE, Mega STE et TT, d'après
+    leurs schémas. Hatari garde l'ancien rapport.
+  - *Forme de l'écran* (2026-12-27) : l'image couleur des ST, STE et Mega suit le SC1224 d'Atari, à
+    1,40 au lieu de 1,60, sur le bureau, en borne, sur le Web, Android et libretro (« Monitor »). Le
+    monochrome reste à 1,60 ; TT, Falcon, captures et vidéos ne changent pas.
+- **Le matériel au plus près du silicium, troisième passage (2026-12-27)**. Équations des GAL du
+  Falcon, manuel « Toolkit » v1.1 et ordres de modification d'Atari, norme du CD-R. Le code change :
+  - *ACIA* : chaque machine a son horloge E, 2 MHz sur Falcon, 1 MHz sur TT, 1,6 MHz sur Mega STE à
+    16 MHz. L'attente du processeur y est plus courte.
+  - *Mega STE et TT* : le bouton reset garde les masques d'interruption du SCU ; seule la mise sous
+    tension les efface.
+  - *CD audio du Falcon* : 21 dB de moins par l'entrée micro, 6,5 dB de moins par la carte mère,
+    d'après les niveaux publiés par Atari.
+  Format d'état sauvegardé 102 ; les états antérieurs se relisent.
 
 ## 0.7.9 — Débogueur complet, Paint editor, Workstation en un clic, serveur MCP (2026-12-20)
 

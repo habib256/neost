@@ -1,66 +1,37 @@
 # Community 38
 
-> 88 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **os** (121 connections)
-- **make_hd_image.py** (26 connections) — `tools/make_hd_image.py`
-- **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
-- **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
-- **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
-- **stage_web_data.py** (17 connections) — `tools/stage_web_data.py`
-- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
-- **zlib** (14 connections)
-- **root_sector()** (12 connections) — `tools/make_hd_image.py`
-- **main()** (11 connections) — `tools/drive_oracle.py`
-- **stage()** (11 connections) — `tools/stage_web_data.py`
-- **main()** (10 connections) — `tools/run_falcon_ide.py`
-- **scenarios()** (10 connections) — `tools/run_falcon_state.py`
-- **drive_oracle.py** (10 connections) — `tools/drive_oracle.py`
-- **generate()** (9 connections) — `tools/make_hd_image.py`
-- **fat16_volume()** (9 connections) — `tools/run_falcon_ide.py`
-- **main()** (9 connections) — `tools/run_falcon_scsi.py`
 - **Server** (8 connections) — `tools/drive_explore.py`
 - **main()** (8 connections) — `tools/drive_explore.py`
-- **part_type()** (8 connections) — `tools/make_hd_image.py`
-- **write_image()** (8 connections) — `tools/make_hd_image.py`
-- **ide_disk()** (8 connections) — `tools/run_falcon_ide.py`
-- **run()** (7 connections) — `tools/make_hd_image.py`
-- **scsi_disk()** (7 connections) — `tools/run_falcon_scsi.py`
 - **drive_explore.py** (7 connections) — `tools/drive_explore.py`
-- *... and 63 more nodes in this community*
+- **.cmd()** (4 connections) — `tools/drive_explore.py`
+- **.fields()** (3 connections) — `tools/drive_explore.py`
+- **.close()** (2 connections) — `tools/drive_explore.py`
+- **.tail()** (2 connections) — `tools/drive_explore.py`
+- **key_of()** (1 connections) — `tools/drive_explore.py`
+- **score_of()** (1 connections) — `tools/drive_explore.py`
+- **.__init__()** (1 connections) — `tools/drive_explore.py`
+- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
+- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
 
 ## Relationships
 
-- [Community 696](Community_696.md) (68 shared connections)
-- [Community 268](Community_268.md) (24 shared connections)
-- [Community 42](Community_42.md) (17 shared connections)
-- [Community 3](Community_3.md) (16 shared connections)
-- [Community 204](Community_204.md) (14 shared connections)
-- [Community 397](Community_397.md) (10 shared connections)
-- [Community 157](Community_157.md) (9 shared connections)
-- [Community 562](Community_562.md) (9 shared connections)
-- [Community 32](Community_32.md) (8 shared connections)
-- [Community 565](Community_565.md) (7 shared connections)
-- [Community 30](Community_30.md) (7 shared connections)
-- [Community 327](Community_327.md) (6 shared connections)
+- [Community 696](Community_696.md) (3 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 562](Community_562.md) (2 shared connections)
+- [Community 183](Community_183.md) (2 shared connections)
 
 ## Source Files
 
 - `tools/drive_explore.py`
-- `tools/drive_oracle.py`
-- `tools/make_hd_image.py`
-- `tools/run_falcon_ide.py`
-- `tools/run_falcon_scsi.py`
-- `tools/run_falcon_state.py`
-- `tools/run_tt_scsi.py`
-- `tools/stage_web_data.py`
 
 ## Audit Trail
 
-- EXTRACTED: 412 (99%)
-- INFERRED: 3 (1%)
+- EXTRACTED: 24 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

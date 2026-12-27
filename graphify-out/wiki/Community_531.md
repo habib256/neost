@@ -1,44 +1,51 @@
 # Community 531
 
-> 13 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **A32 clos : le Shifter en trois classes (2026-11-11)** (13 connections) — `CHANGELOG.md`
-- **VideoGlue::replayGlue()** (7 connections) — `src/core/VideoGlue.cpp`
-- **.updateGlueState()** (6 connections) — `src/core/Shifter.hpp`
-- **VideoGlue::liveGlueCatchUp()** (6 connections) — `src/core/VideoGlue.cpp`
-- **.liveGlueCatchUp()** (4 connections) — `src/core/Shifter.hpp`
-- **.startHBL()** (4 connections) — `src/core/Shifter.hpp`
-- **glueLineLenFor()** (4 connections) — `src/core/VideoGlue.cpp`
-- **.detectPhaseScroll()** (3 connections) — `src/core/Shifter.hpp`
-- **.updateLiveStartHBL()** (2 connections) — `src/core/Shifter.hpp`
-- **.vblankAtLine()** (2 connections) — `src/core/Shifter.hpp`
-- **VideoGlue::liveLineDisplayed()** (2 connections) — `src/core/VideoGlue.cpp`
-- **lineGeom** (2 connections) — `src/core/Shifter.hpp`
-- **V3 est CLOS : l'attribution de ligne à la grille réelle devient le défaut — et le verrou ne faisait rien (2026-09-01)** (2 connections) — `CHANGELOG.md`
+- **Parser** (13 connections) — `src/audio/MidiMessageParser.hpp`
+- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
+- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (6 connections) — `CHANGELOG.md`
+- **.destinations()** (4 connections) — `src/audio/MidiOutHost.hpp`
+- **shortMessageLength()** (4 connections) — `src/audio/MidiMessageParser.hpp`
+- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
+- **dataBytesFor()** (3 connections) — `src/audio/MidiMessageParser.hpp`
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **kMaxSysex** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **needed_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **status_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **sysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **sysexTooLong_** (1 connections) — `src/audio/MidiMessageParser.hpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (9 shared connections)
-- [Community 396](Community_396.md) (8 shared connections)
-- [Community 183](Community_183.md) (4 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
-- [Community 219](Community_219.md) (1 shared connections)
-- [Community 555](Community_555.md) (1 shared connections)
-- [Community 732](Community_732.md) (1 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 220](Community_220.md) (3 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 556](Community_556.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 562](Community_562.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (36%)
-- INFERRED: 27 (64%)
+- EXTRACTED: 22 (63%)
+- INFERRED: 13 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

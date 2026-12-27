@@ -204,7 +204,7 @@ int testBlitterRmw() {
         rig.cpu.setReg(1, 0);
         rig.bus.rom[0x1002] = 0x72; // MOVEQ #7,D1, remplace le NOP préfetché
         rig.bus.rom[0x1003] = 0x07;
-        check.equal("MOVE SR durée ROM", rig.step(), sixteen ? 6 : 12);
+        check.equal("MOVE SR durée ROM", rig.step(), sixteen ? 10 : 12);  // deux mots de ROM à 8 MHz
         rig.step();
         check.equal("MOVE SR recharge l'opcode suivant", rig.cpu.reg(1), 7);
     }
@@ -215,7 +215,7 @@ int testBlitterRmw() {
         rig.cpu.setReg(1, 0);
         rig.bus.rom[0x1002] = 0x72; // MOVEQ #7,D1, remplace le NOP préfetché
         rig.bus.rom[0x1003] = 0x07;
-        check.equal("MOVE CCR durée ROM", rig.step(), sixteen ? 6 : 12);
+        check.equal("MOVE CCR durée ROM", rig.step(), sixteen ? 10 : 12);
         check.equal("MOVE CCR écrit CCR", rig.cpu.sr() & 0x1F, 0x1F);
         rig.step();
         check.equal("MOVE CCR recharge l'opcode suivant", rig.cpu.reg(1), 7);
@@ -228,7 +228,7 @@ int testBlitterRmw() {
         rig.cpu.reset();                                          // re-préfetch de l'immédiat
         rig.scheduler.runTo(rig.cpu.busClockNow());
         rig.cpu.setReg(1, 0);
-        check.equal("ORI CCR durée ROM", rig.step(), sixteen ? 10 : 20);
+        check.equal("ORI CCR durée ROM", rig.step(), sixteen ? 16 : 20);  // trois mots de ROM
         check.equal("ORI CCR écrit CCR", rig.cpu.sr() & 0x1F, 0x15);
         rig.step();
         check.equal("ORI CCR enchaîne l'opcode suivant", rig.cpu.reg(1), 7);
@@ -344,12 +344,13 @@ int testBlitterRmw() {
         check.equal("BRA reprend avec même PC", restored.cpu.pc(), original.cpu.pc());
         check.equal("cible BRA réelle", original.cpu.pc(), 0xFC1006);
     }
-    // Miss RAM : huit cycles CPU par mot, hit : quatre. Vérifier les quatre
+    // Miss RAM : huit cycles CPU par mot, hit : quatre, comme le mot préfetché en ROM
+    // ([A] rapporté, GEMBench 6 d'exxos, cf. Cpu68k.cpp readMste16Mhz). Vérifier les quatre
     // phases bus, les voies octet et les deux mots d'un accès long réel.
     for (int phase = 0; phase < 4; ++phase) {
         MegaSteRig rig;
         rig.cpu.addBusWaitCycles(phase);
-        check.equal("16 MHz miss : alignement début", rig.step(), 6 + ((4 - phase) & 3));
+        check.equal("16 MHz miss : alignement début", rig.step(), 8 + ((4 - phase) & 3));
         check.equal("16 MHz miss : donnée", rig.cpu.reg(0), 0x1234);
     }
     for (uint16_t op : {uint16_t(0x1010), uint16_t(0x3010), uint16_t(0x2010)}) {
@@ -361,7 +362,7 @@ int testBlitterRmw() {
                 rig.bus.megaSteCacheUpdate(0x1000, 2, 0x1234, false, true);
                 rig.bus.megaSteCacheUpdate(0x1002, 2, 0x5678, false, true);
             }
-            check.equal("16 MHz coût byte/word/long", rig.step(), hit ? (isLong ? 6 : 4) : (isLong ? 10 : 6));
+            check.equal("16 MHz coût byte/word/long", rig.step(), hit ? (isLong ? 8 : 6) : (isLong ? 12 : 8));
             check.equal("16 MHz donnée byte/word/long", rig.cpu.reg(0), expected);
         }
     }
@@ -369,7 +370,7 @@ int testBlitterRmw() {
         MegaSteRig rig(0x3080, true); // MOVE.W D0,(A0), write-through
         rig.cpu.setReg(0, 0xBEEF);
         rig.bus.megaSteCacheUpdate(0x1000, 2, 0x1234, false, true);
-        check.equal("16 MHz écriture RAM", rig.step(), 6);
+        check.equal("16 MHz écriture RAM", rig.step(), 8);
         check.equal("write-through mémoire", rig.bus.read16(0x1000), 0xBEEF);
         uint16_t cached = 0;
         check.equal("write-through hit", rig.bus.megaSteCacheRead(0x1000, 2, cached, true), true);
@@ -473,8 +474,11 @@ int testBlitterRmw() {
                 check.equal("IACK vidéo observé entre les écritures de pile", pclo >= 0 && sr > pclo, true);
                 if (pclo >= 0 && sr > pclo) shortest = std::min(shortest, sr - pclo);
             }
-            // Deux demi-accès (4 CPU), IACK vidéo (10 bus), idle (4 CPU).
-            check.equal("IACK vidéo distingue horloges bus et CPU", shortest, sixteen ? 14 : 18);
+            // Fin de l'accès d'E/S (2 CPU et 4 d'attente à 16 MHz), IACK vidéo (cycle VPA : une période
+            // de E, dix horloges du processeur), idle (4 CPU), début du suivant (2 CPU).
+            // [B] M68000UM rév. 8, p. PDF 43 (E = CLK/10) et 205 (IACK autovectorisé = cycle M6800) ;
+            // schéma Mega STE rév. 2 f. 1 et 3 : E sort du 68000. Cinq cycles de bus de moins à 16 MHz.
+            check.equal("IACK vidéo distingue horloges bus et CPU", shortest, sixteen ? 11 : 18);
         }
     }
     std::printf("[blitter-rmw] %d checks, %d FAIL\n", check.count, check.failures);

@@ -116,11 +116,12 @@ def main():
                 esc.add(codes[token] if token in codes else ord(token[0]) if not token.startswith("( ") else ord("("))
             else:
                 ctrl.append(name)
-        # [F] Deux cases où le tableau se contredit pour les LX-800, LX-810 et
+        # [B]/[F] Deux cases où le tableau se contredit pour les LX-800, LX-810 et
         #     ActionPrinter 2000. Il leur donne ESC G sans ESC H, soit une double frappe
         #     qu'on ne pourrait plus annuler, et la densité 3 de ESC * (240 dpi) sans
         #     ESC Z, qui est la même image. On suit la ligne la plus large.
-        #     Tranché par : le manuel de l'utilisateur de la LX-800, liste des commandes.
+        #     [B] LX-800 : LX-800 User's Manual, 1987, p. A-24 (ESC H) et A-31 (ESC Z), p. PDF 100
+        #     et 107. [F] LX-810 et ActionPrinter 2000, supposées pareilles : leur manuel n'a pas été lu.
         if ord("G") in esc:
             esc.add(ord("H"))
         # [B] Epson, « FX-80/FX-100 User's Manual, Volume 1 », © 1984, p. PDF 90 (73),

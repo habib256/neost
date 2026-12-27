@@ -98,8 +98,11 @@ bool Ncr5380::phaseMatch() const {
 
 // [B] NCR 5380 Design Manual (mars 1986), p. PDF 24 (22), § 8.5 : IRQ si la phase diffère du TCR
 // en mode DMA « when REQ (pin 20) transitions from false to true ».
-// [F] Le manuel parle d'un front de REQ ; NeoST lève aussi l'IRQ quand le mode DMA ou le TCR est
-// écrit alors que REQ est déjà haut (après le CDB). Tranché par : ce cas sur un TT ou un Falcon.
+// [B] La puce d'Atari est la Logic Devices L5380/53C80, seule fiche SCSI citée par le TT030 Hardware Reference Manual
+// (p. PDF 2) et par la spécification du Falcon du 3 déc. 1991 (p. PDF 101). Fiche LDS.5380-I (11 mars 1997), p. 14,
+// point 8 : son IRQ se lève « when the later of REQ or DMAMODE become active », là où NCR et AMD la ratent.
+// ⚠ Le schéma TT C301762-001 f. 10 étiquette pourtant UA02 « 5380 PLCC NMOS », et la Logic est CMOS.
+// [F] Même effet à l'écriture du TCR, REQ déjà haut : non dit. Tranché par : ce cas sur un TT ou un Falcon.
 void Ncr5380::checkPhaseInterrupt() {
     if ((mode_ & (kModeDma | kModeTarget)) == kModeDma && phase_ != Phase::Free &&
         !(icr_ & kIcrAck) && !phaseMatch())
@@ -108,6 +111,13 @@ void Ncr5380::checkPhaseInterrupt() {
 
 void Ncr5380::changePhase(Phase phase) {
     phase_ = phase;
+    // [B] L5380, LDS.5380-I (1997), p. 5 : BSY perdu, le mode DMA retombe « regardless of the state of the Monitor Busy
+    // bit » ; p. 7 : END OF DMA et LAST BYTE SENT retombent avec lui.
+    if (phase == Phase::Free) {
+        mode_ &= uint8_t(~kModeDma);
+        direction_ = Direction::None;
+        endOfDma_ = false;
+    }
     checkPhaseInterrupt();
     checkBusyMonitor();
     startArbitration();               // ARBITRATE posé pendant que le bus était pris
@@ -120,7 +130,8 @@ bool Ncr5380::busBusy() const {
 // [B] NCR 5380 Design Manual (mars 1986), p. PDF 18 (16), BUSY ERROR : verrou sensible au niveau,
 //     posé dès que MONITOR BUSY est vrai et BSY faux ; il coupe le mode DMA. P. PDF 15 (13),
 //     MONITOR BUSY : « the lower 6 bits of the Initiator Command Register are reset ».
-// [F] Le délai de 400 ns du § 8.6 (p. PDF 24) n'est pas compté : appelé après chaque accès.
+// Écart : le délai du § 8.6 (p. PDF 24), 400 ns, 1200 au plus ([B] L5380, LDS.5380-I, p. 5), n'est pas
+//     compté : appelé après chaque accès.
 void Ncr5380::checkBusyMonitor() {
     if (!(mode_ & kModeBusy) || busBusy()) return;
     irq_ = busyError_ = true;
@@ -317,7 +328,9 @@ uint8_t Ncr5380::readReg(unsigned reg) {
     case 0: return acknowledged_ ? input_ : data();
     case 1: return uint8_t(icr_ | (arbitration_ ? 0x40 : 0));
     case 2: return mode_;
-    case 3: return tcr_;
+    // [B] L5380, LDS.5380-I (1997), p. 7 : bit 7, LAST BYTE SENT, absent de la NCR5380. L'envoi est synchrone ici :
+    //     le dernier octet est parti dès EOP.
+    case 3: return uint8_t(tcr_ | (endOfDma_ && direction_ == Direction::Send ? 0x80 : 0));
     case 4: {
         uint8_t status = (icr_ & kIcrRst) | ((icr_ & kIcrSel) ? 0x02 : 0) |
                          (busBusy() ? 0x40 : 0) | (dataParity() ? 0x01 : 0);

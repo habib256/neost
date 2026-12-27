@@ -496,8 +496,10 @@ void Crossbar::slotDmaPlay(unsigned slot, int64_t date) {
     deliver(DmaPlay, word, slot, slot == 0, date);
     playRefill(date, false);
     // Fin de vidange : une trame de zéros après le dernier échantillon, puis plus rien.
-    // [F] Le DAC retombe à 0 (Hatari : sortie nulle quand le DAC ne reçoit plus rien,
-    // crossbar.c:2025-2029) ; le comportement réel du codec n'est pas documenté.
+    // [B] CS4216 p. 4-86, 4-87 et 4-89 : le codec ne coupe sa sortie que sur commande (MUTE), sur une
+    // synchro fausse ou une SCLK hors limites ; sinon il convertit le mot reçu. [F] Le SDMA est
+    // supposé émettre des zéros une fois vide (de même Hatari, crossbar.c:2025-2029). Tranché
+    // par : un relevé de la ligne de données du codec après la fin d'une lecture.
     if (!play_.running && play_.fifoCount == 0 && slot + 1 >= sourceWords(DmaPlay)
         && !playFrameData_ && !playIdle_) {
         playIdle_ = true;

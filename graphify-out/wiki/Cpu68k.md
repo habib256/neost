@@ -1,6 +1,6 @@
 # Cpu68k
 
-> God node · 334 connections · `src/core/Cpu68k.hpp`
+> God node · 338 connections · `src/core/Cpu68k.hpp`
 
 **Community:** [Community 27](Community_27.md)
 
@@ -15,6 +15,7 @@
 - WatchKind `EXTRACTED`
 
 ### defines
+- kMegaSteSccWait `EXTRACTED`
 - state_ `EXTRACTED`
 - quantumStartClock_ `EXTRACTED`
 - quantumStartBus_ `EXTRACTED`
@@ -42,9 +43,9 @@
 - .breakpointCondition() `EXTRACTED`
 - .normalizeWatchRange() `EXTRACTED`
 - .parseCore() `EXTRACTED`
+- Cpu68k::addAciaWaitCycles() `EXTRACTED`
 - .addPsgWaitCycles() `EXTRACTED`
-- .translate() `EXTRACTED`
-- *…and 139 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 142 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - appInit() `INFERRED`

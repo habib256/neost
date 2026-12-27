@@ -33,7 +33,7 @@
 
 ## Relationships
 
-- [Community 579](Community_579.md) (2 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
 - [Community 93](Community_93.md) (2 shared connections)
 - [Community 446](Community_446.md) (2 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)

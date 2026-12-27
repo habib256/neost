@@ -100,7 +100,9 @@ void Mfp::resetChip() {
     isra = isrb = 0;                      // in-service
     // [B] MC68901 Fig. 3-2 p. 3-2 et MC68HC901 § 3.3 p. 3-4 : VR à zéro. La même fiche écrit pourtant
     // « initialized to a $0F » (§ 2.2.3 p. 2-8), soit S=1 et software-EOI.
-    // [F] Contradiction du document, sans doute le vecteur non initialisé $0F : tranché par VR relu après RESET.
+    // Deux camps : MK68901 (SGS-Thomson, déc. 1988, p. 3) efface tous les registres sauf timers, UDR et TSR ;
+    // TS68HC901 (SGS-Thomson, p. 8) excepte VR, « initialized to a 0Fh », comme ce § 2.2.3.
+    // [F] Tranché par VR relu après RESET.
     vr   = 0;                             // registre vecteur (mode auto, base 0)
     // [B] MC68901 § 2.2.3 p. 2-8, MK68901 p. 13 : tous les timers s'arrêtent, mais TADR..TDDR et les compteurs
     // restent. [D] mfp.c:538-546 @ f0736b24 et mfp_timer.v:112-113 @ a00deb5b les effacent : les trois documents
@@ -115,7 +117,7 @@ void Mfp::resetChip() {
     tbi_ = tbiTracked_ = false;           // TBI = 0 (entrée pulse)
     timer_[0x19] = timer_[0x1B] = timer_[0x1D] = 0;                 // TACR / TBCR / TCDCR
     // [B] MC68901 § 2.2.3 p. 2-8, MC68HC901 § 3.3 p. 3-3 : SCR, UCR, RSR effacés, récepteur et émetteur arrêtés.
-    // UDR et TSR restent, sauf TE (Fig. 6-4 p. 6-7). [D] Hatari MFP_Reset ne touche pas à l'USART.
+    // UDR et TSR restent, sauf TE (Fig. 6-4 p. 6-7). [D] Hatari MFP_Reset (mfp.c:528 @ 36a8acf0) ne touche pas à l'USART.
     timer_[0x27] = timer_[0x29] = timer_[0x2B] = 0;
     timer_[0x2D] &= uint8_t(~0x01);
     rxFull_ = rxOverrun_ = rxPendingOverrun_ = false;
@@ -275,8 +277,8 @@ void Mfp::receiveSerialBreakEnd(int64_t when) {
 }
 
 // [B] MC68901 Fig. 6-3 p. 6-5 : « An end of break interrupt will be generated when the bit is
-// cleared ». [F] Canal de cette interruption : celui des erreurs, comme le début du BREAK.
-// Tranché par : IPRA relu après une fin de BREAK sur un 68901.
+// cleared ». [B] MK68901 (SGS-Thomson, déc. 1988), p. 16 : le BREAK interrompt à son début et à sa fin,
+// par le canal d'erreur de réception.
 void Mfp::clearSerialBreak(int64_t when) {
     if (!(timer_[0x2B] & 0x08) || !(timer_[0x29] & 0x18)) return;
     NEOST_F("mfp.end_break_channel");
@@ -788,9 +790,10 @@ bool Mfp::pulseGateActive(int timer) const {
 // sur la transition opposée à celle que définit le bit d'AER, d'où l'entrée inversée. Les lectures du
 // GPIP gardent les vraies lignes I3/I4.
 // [B] MC68HC901 § 6.1.3 p. 6-3 et MK68901 p. 13 : en event-count, I3/I4 restent des entrées d'interruption.
+// Mostek MK68901 (déc. 1982), p. 10, le dit déjà.
 // [D] mfp.v:387 @ a00deb5b et Hatari mfp.c @ f0736b24 aussi. MC68901 (Jan 1984) § 2.1.6.2 p. 2-4 et § 5.1.3
-// p. 5-3 dit l'inverse : ce document d'« Advance Information » est le seul de son avis, et il couperait
-// l'IRQ clavier de tout programme en Timer A event-count.
+// p. 5-3 dit l'inverse, comme le TS68HC901 (SGS-Thomson, p. 6 et 19) : il couperait l'IRQ clavier de tout
+// programme en Timer A event-count.
 // [B] Addendum STE p. 24 : il propose Timer A en event-count sans signaler de gêne pour l'IRQ clavier ; indice, pas
 // preuve. [F] Tranché par une IRQ clavier reçue ou non en Timer A event-count sur vrai STE.
 uint8_t Mfp::gpipIrqView(uint8_t gpip) const {
