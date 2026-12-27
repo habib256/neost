@@ -5,14 +5,16 @@
 ## Key Concepts
 
 - **write_floppy()** (51 connections) — `tools/run_libretro.py`
-- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
+- **run_falcon040.py** (17 connections) — `tools/run_falcon040.py`
+- **sandbox()** (9 connections) — `tools/libretro_bench.py`
+- **main()** (9 connections) — `tools/run_falcon040.py`
 - **case_floppy_writes_conflict()** (7 connections) — `tools/run_libretro.py`
 - **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
 - **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
 - **case_disk_control_state()** (6 connections) — `tools/run_libretro.py`
+- **run()** (5 connections) — `tools/run_falcon040.py`
 - **case_autorun()** (5 connections) — `tools/run_libretro.py`
 - **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
 - **case_playlist_hatarib()** (5 connections) — `tools/run_libretro.py`
 - **case_tos_fallback()** (5 connections) — `tools/run_libretro.py`
 - **case_touch_pointer()** (5 connections) — `tools/run_libretro.py`
@@ -23,37 +25,37 @@
 - **case_fast_floppy()** (3 connections) — `tools/run_libretro.py`
 - **frames_to_title()** (3 connections) — `tools/run_libretro.py`
 - **floppy()** (3 connections) — `tools/run_libretro.py`
-- **alloc()** (2 connections) — `tools/run_libretro.py`
-- **fat()** (2 connections) — `tools/run_libretro.py`
+- **verdicts()** (2 connections) — `tools/run_falcon040.py`
 - **swap()** (1 connections) — `tools/run_libretro.py`
 - **legacy()** (1 connections) — `tools/run_libretro.py`
 - **tray()** (1 connections) — `tools/run_libretro.py`
-- **until()** (1 connections) — `tools/run_libretro.py`
 - *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (34 shared connections)
-- [Community 118](Community_118.md) (12 shared connections)
-- [Community 41](Community_41.md) (4 shared connections)
-- [Community 157](Community_157.md) (4 shared connections)
-- [Community 783](Community_783.md) (4 shared connections)
-- [Community 37](Community_37.md) (3 shared connections)
-- [Community 696](Community_696.md) (3 shared connections)
-- [Community 244](Community_244.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
+- [Community 646](Community_646.md) (35 shared connections)
+- [Community 696](Community_696.md) (15 shared connections)
+- [Community 118](Community_118.md) (11 shared connections)
+- [Community 39](Community_39.md) (5 shared connections)
+- [Community 204](Community_204.md) (5 shared connections)
+- [Community 37](Community_37.md) (4 shared connections)
+- [Community 424](Community_424.md) (3 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
 - [Community 181](Community_181.md) (2 shared connections)
 - [Community 689](Community_689.md) (2 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
+- [Community 157](Community_157.md) (2 shared connections)
 
 ## Source Files
 
+- `tools/libretro_bench.py`
+- `tools/run_falcon040.py`
 - `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 123 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 144 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

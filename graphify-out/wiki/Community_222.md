@@ -1,53 +1,60 @@
 # Community 222
 
-> 25 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
-- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.step()** (6 connections) — `tests/blitter_rmw_logic.cpp`
-- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
-- **Blitter** (2 connections)
-- **Bus** (2 connections)
-- **Cpu68k** (2 connections)
-- **Scheduler** (2 connections)
-- **Mfp** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **StxImage.cpp** (59 connections) — `src/io/StxImage.cpp`
+- **vector** (13 connections)
+- **.parse()** (12 connections) — `src/io/StxImage.hpp`
+- **.replaceSttTrack()** (10 connections) — `src/io/StxImage.hpp`
+- **.writeSttSector()** (10 connections) — `src/io/StxImage.hpp`
+- **.hasSttSignature()** (8 connections) — `src/io/StxImage.hpp`
+- **SttField** (7 connections) — `src/io/StxImage.cpp`
+- **.writeSttTrack()** (7 connections) — `src/io/StxImage.hpp`
+- **.isStt()** (6 connections) — `src/io/StxImage.hpp`
+- **rd16le()** (6 connections) — `src/io/StxImage.cpp`
+- **sttRecord()** (6 connections) — `src/io/StxImage.cpp`
+- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
+- **.copyBaseTo()** (5 connections) — `src/io/StxImage.hpp`
+- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
+- **StxImage::parseStt()** (5 connections) — `src/io/StxImage.cpp`
+- **crc16()** (5 connections) — `src/io/StxImage.cpp`
+- **sttDataField()** (5 connections) — `src/io/StxImage.cpp`
+- **sttTrackFromTable()** (5 connections) — `src/io/StxImage.cpp`
+- **data** (5 connections) — `src/io/StxImage.cpp`
+- **.matchesHostOverlay()** (4 connections) — `src/io/StxImage.hpp`
+- **StxImage::sides()** (4 connections) — `src/io/StxImage.cpp`
+- **StxImage::tracksPerSide()** (4 connections) — `src/io/StxImage.cpp`
+- **put16le()** (4 connections) — `src/io/StxImage.cpp`
+- **rd32le()** (4 connections) — `src/io/StxImage.cpp`
+- **sttMatches()** (4 connections) — `src/io/StxImage.cpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 593](Community_593.md) (4 shared connections)
-- [Community 822](Community_822.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 294](Community_294.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 546](Community_546.md) (22 shared connections)
+- [Community 67](Community_67.md) (11 shared connections)
+- [Community 787](Community_787.md) (7 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 183](Community_183.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
+- [Community 604](Community_604.md) (2 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 485](Community_485.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_rmw_logic.cpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (88%)
-- INFERRED: 5 (12%)
+- EXTRACTED: 121 (86%)
+- INFERRED: 20 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

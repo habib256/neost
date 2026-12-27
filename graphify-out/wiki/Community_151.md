@@ -1,6 +1,6 @@
 # Community 151
 
-> 48 nodes
+> 46 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **crtF()** (4 connections) — `src/gui/AppConfig.cpp`
 - **decodeRecords()** (4 connections) — `src/gui/AppConfig.cpp`
 - **formatChannelMask()** (4 connections) — `src/gui/AppConfig.cpp`
-- *... and 23 more nodes in this community*
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
 - [Community 85](Community_85.md) (18 shared connections)
-- [Community 49](Community_49.md) (13 shared connections)
+- [Community 541](Community_541.md) (13 shared connections)
 - [Community 21](Community_21.md) (11 shared connections)
 - [Community 757](Community_757.md) (9 shared connections)
-- [Community 130](Community_130.md) (7 shared connections)
-- [Community 541](Community_541.md) (4 shared connections)
-- [Community 604](Community_604.md) (4 shared connections)
-- [Community 183](Community_183.md) (4 shared connections)
-- [Community 725](Community_725.md) (2 shared connections)
+- [Community 130](Community_130.md) (6 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
+- [Community 725](Community_725.md) (3 shared connections)
+- [Community 183](Community_183.md) (3 shared connections)
+- [Community 604](Community_604.md) (3 shared connections)
 - [Community 286](Community_286.md) (2 shared connections)
 - [Community 434](Community_434.md) (2 shared connections)
-- [Community 290](Community_290.md) (2 shared connections)
+- [Community 446](Community_446.md) (2 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 148 (69%)
-- INFERRED: 68 (31%)
+- EXTRACTED: 146 (69%)
+- INFERRED: 67 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,36 +1,45 @@
 # Community 627
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Rig** (13 connections) — `tests/touch_hold_logic.cpp`
-- **.advance()** (3 connections) — `tests/touch_hold_logic.cpp`
-- **.fireSeen()** (1 connections) — `tests/touch_hold_logic.cpp`
-- **vector** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/touch_hold_logic.cpp`
-- **live** (1 connections) — `tests/touch_hold_logic.cpp`
-- **mfp** (1 connections) — `tests/touch_hold_logic.cpp`
-- **out** (1 connections) — `tests/touch_hold_logic.cpp`
-- **sched** (1 connections) — `tests/touch_hold_logic.cpp`
+- **Passes d'audit et chasses aux bugs** (10 connections) — `docs/IMPLEMENTED.md`
+- **DmaEvent** (9 connections) — `src/core/DmaSound.hpp`
+- **RegEvent** (5 connections) — `src/core/YM2149.hpp`
+- **capW** (1 connections) — `src/core/DmaSound.hpp`
+- **cycle** (1 connections) — `src/core/DmaSound.hpp`
+- **end** (1 connections) — `src/core/DmaSound.hpp`
+- **kind** (1 connections) — `src/core/DmaSound.hpp`
+- **mode** (1 connections) — `src/core/DmaSound.hpp`
+- **repeat** (1 connections) — `src/core/DmaSound.hpp`
+- **start** (1 connections) — `src/core/DmaSound.hpp`
+- **cycle** (1 connections) — `src/core/YM2149.hpp`
+- **reg** (1 connections) — `src/core/YM2149.hpp`
+- **val** (1 connections) — `src/core/YM2149.hpp`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 546](Community_546.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/touch_hold_logic.cpp`
+- `docs/IMPLEMENTED.md`
+- `src/core/DmaSound.hpp`
+- `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (87%)
-- INFERRED: 2 (13%)
+- EXTRACTED: 13 (59%)
+- INFERRED: 9 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

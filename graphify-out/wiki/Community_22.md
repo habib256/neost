@@ -33,10 +33,9 @@
 
 ## Relationships
 
-- [Community 288](Community_288.md) (10 shared connections)
-- [Community 147](Community_147.md) (5 shared connections)
-- [Community 782](Community_782.md) (2 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
+- [Community 288](Community_288.md) (11 shared connections)
+- [Community 147](Community_147.md) (6 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 414](Community_414.md) (1 shared connections)
 - [Community 758](Community_758.md) (1 shared connections)
 - [Community 45](Community_45.md) (1 shared connections)

@@ -1,6 +1,6 @@
 # Community 504
 
-> 63 nodes
+> 62 nodes
 
 ## Key Concepts
 
@@ -19,7 +19,6 @@
 - **readString()** (5 connections) — `src/core/NatFeats.cpp`
 - **NfArgs** (5 connections)
 - **.expectedNote()** (4 connections) — `src/core/NatFeats.hpp`
-- **.transfer()** (4 connections) — `src/core/NatFeats.hpp`
 - **.reset()** (4 connections) — `src/core/NfHostFs.hpp`
 - **.hasVdi()** (4 connections) — `src/core/NatFeats.hpp`
 - **.nicReset()** (4 connections) — `src/net/NetBackend.hpp`
@@ -29,22 +28,23 @@
 - **toGuest()** (3 connections) — `src/core/NatFeats.cpp`
 - **toHost()** (3 connections) — `src/core/NatFeats.cpp`
 - **speed** (3 connections) — `src/core/NatFeats.hpp`
-- *... and 38 more nodes in this community*
+- **Bus** (2 connections) — `src/core/NatFeats.hpp`
+- *... and 37 more nodes in this community*
 
 ## Relationships
 
-- [Community 822](Community_822.md) (6 shared connections)
+- [Community 604](Community_604.md) (7 shared connections)
 - [Community 88](Community_88.md) (6 shared connections)
-- [Community 899](Community_899.md) (6 shared connections)
 - [Community 58](Community_58.md) (4 shared connections)
 - [Community 291](Community_291.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
 - [Community 193](Community_193.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
 - [Community 497](Community_497.md) (2 shared connections)
-- [Community 290](Community_290.md) (2 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 604](Community_604.md) (2 shared connections)
+- [Community 69](Community_69.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 110 (72%)
-- INFERRED: 42 (28%)
+- EXTRACTED: 110 (73%)
+- INFERRED: 40 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

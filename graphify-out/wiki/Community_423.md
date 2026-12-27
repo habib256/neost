@@ -1,9 +1,12 @@
 # Community 423
 
-> 17 nodes
+> 19 nodes
 
 ## Key Concepts
 
+- **.width()** (23 connections) — `src/core/Shifter.hpp`
+- **.height()** (21 connections) — `src/core/Shifter.hpp`
+- **Machine::finalizeFrame_()** (14 connections) — `src/core/Machine.cpp`
 - **frameRect()** (12 connections) — `src/libretro/neost_libretro.cpp`
 - **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
 - **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
@@ -16,7 +19,6 @@
 - **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
 - **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **geometry** (1 connections) — `src/libretro/libretro.h`
 - **timing** (1 connections) — `src/libretro/libretro.h`
 - **x** (1 connections) — `src/libretro/neost_libretro.cpp`
@@ -24,27 +26,30 @@
 
 ## Relationships
 
-- [Community 223](Community_223.md) (13 shared connections)
-- [Community 160](Community_160.md) (8 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 412](Community_412.md) (3 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 477](Community_477.md) (2 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
-- [Community 767](Community_767.md) (1 shared connections)
-- [Community 875](Community_875.md) (1 shared connections)
+- [Community 223](Community_223.md) (14 shared connections)
+- [Community 412](Community_412.md) (9 shared connections)
+- [Community 182](Community_182.md) (7 shared connections)
+- [Community 160](Community_160.md) (6 shared connections)
+- [Community 541](Community_541.md) (6 shared connections)
+- [Community 5](Community_5.md) (4 shared connections)
+- [Community 756](Community_756.md) (4 shared connections)
+- [Community 428](Community_428.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 120](Community_120.md) (2 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 352](Community_352.md) (2 shared connections)
 
 ## Source Files
 
+- `src/core/Machine.cpp`
+- `src/core/Shifter.hpp`
 - `src/libretro/libretro.h`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (73%)
-- INFERRED: 18 (27%)
+- EXTRACTED: 52 (46%)
+- INFERRED: 61 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---

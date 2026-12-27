@@ -1,27 +1,31 @@
 # Community 787
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **3. MFP 68901 (timers, IACK, GPIP, USART), ACIA 6850, IKBD HD6301, boucles MIDI** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
+- **string** (7 connections)
+- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
+- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
+- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
+- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
+- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 692](Community_692.md) (1 shared connections)
+- [Community 222](Community_222.md) (7 shared connections)
+- [Community 67](Community_67.md) (7 shared connections)
+- [Community 546](Community_546.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (72%)
+- INFERRED: 8 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

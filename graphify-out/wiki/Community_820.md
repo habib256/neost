@@ -4,23 +4,24 @@
 
 ## Key Concepts
 
-- **retro_vr_hand** (5 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_COUNT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_LEFT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_RIGHT** (1 connections) — `src/libretro/libretro.h`
+- **Insn** (6 connections) — `src/core/DisasmNav.hpp`
+- **data** (1 connections) — `src/core/DisasmNav.hpp`
+- **len** (1 connections) — `src/core/DisasmNav.hpp`
+- **likely** (1 connections) — `src/core/DisasmNav.hpp`
+- **valid** (1 connections) — `src/core/DisasmNav.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/DisasmNav.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

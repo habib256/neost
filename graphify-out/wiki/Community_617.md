@@ -1,43 +1,39 @@
 # Community 617
 
-> 15 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **DockLayout.cpp** (18 connections) — `src/gui/DockLayout.cpp`
-- **renderDockSpace()** (6 connections) — `src/gui/DockLayout.cpp`
-- **App** (6 connections)
-- **keepOffStScreen()** (4 connections) — `src/gui/DockLayout.cpp`
-- **WinSettings_WriteAll()** (4 connections) — `src/gui/DockLayout.cpp`
-- **ImGuiSettingsHandler** (4 connections)
-- **ImGuiContext** (4 connections)
-- **applyDockLayout()** (3 connections) — `src/gui/DockLayout.cpp`
-- **registerWindowSettings()** (3 connections) — `src/gui/DockLayout.cpp`
-- **rememberFrontTabs()** (3 connections) — `src/gui/DockLayout.cpp`
-- **restoreFrontTabs()** (3 connections) — `src/gui/DockLayout.cpp`
-- **WinSettings_ApplyAll()** (3 connections) — `src/gui/DockLayout.cpp`
-- **WinSettings_ReadLine()** (3 connections) — `src/gui/DockLayout.cpp`
-- **WinSettings_ReadOpen()** (3 connections) — `src/gui/DockLayout.cpp`
-- **ImGuiTextBuffer** (1 connections)
+- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
+- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
+- **vector** (1 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **output** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scc** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_rx_stop_logic.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 462](Community_462.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
+- [Community 593](Community_593.md) (6 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 585](Community_585.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/DockLayout.cpp`
+- `tests/scc_rx_stop_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (85%)
-- INFERRED: 6 (15%)
+- EXTRACTED: 23 (82%)
+- INFERRED: 5 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,36 +1,40 @@
 # Community 503
 
-> 8 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **.cartRead()** (7 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
-- **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
-- **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
-- **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
-- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
-- **.is32()** (3 connections) — `src/io/Isp1160.hpp`
-- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
+- **Cond** (18 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **BF** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **BT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **CC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **CS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **EQ** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **GE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **GT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **HI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **LE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **LS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **LT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **MI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **NE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **PL** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **VC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **VS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 
 ## Relationships
 
-- [Community 45](Community_45.md) (8 shared connections)
-- [Community 183](Community_183.md) (5 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 53](Community_53.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 809](Community_809.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 215](Community_215.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Isp1160.cpp`
-- `src/io/Isp1160.hpp`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (68%)
-- INFERRED: 8 (32%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

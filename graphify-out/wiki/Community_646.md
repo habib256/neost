@@ -1,6 +1,6 @@
 # Community 646
 
-> 170 nodes
+> 163 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,10 @@
 - **core()** (143 connections) — `tools/run_libretro.py`
 - **Game** (11 connections) — `tools/libretro_frontend.py`
 - **writer_folder()** (9 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
+- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
 - **case_floppy_write_options()** (7 connections) — `tools/run_libretro.py`
 - **_be32()** (6 connections) — `tools/run_libretro.py`
 - **case_playlist_hardware()** (6 connections) — `tools/run_libretro.py`
@@ -24,27 +28,23 @@
 - **case_content_gem_folder()** (5 connections) — `tools/run_libretro.py`
 - **case_ctr_floppy()** (5 connections) — `tools/run_libretro.py`
 - **case_mouse_source_tuning()** (5 connections) — `tools/run_libretro.py`
-- **case_touch_mouse_handoff()** (5 connections) — `tools/run_libretro.py`
-- **case_archive_as_disk()** (4 connections) — `tools/run_libretro.py`
-- **setup()** (4 connections) — `tools/run_libretro.py`
-- **case_blitter_megast_fallback()** (4 connections) — `tools/run_libretro.py`
-- **case_blitter_ste()** (4 connections) — `tools/run_libretro.py`
-- *... and 145 more nodes in this community*
+- **case_personal_save_floppy()** (5 connections) — `tools/run_libretro.py`
+- *... and 138 more nodes in this community*
 
 ## Relationships
 
-- [Community 118](Community_118.md) (61 shared connections)
-- [Community 32](Community_32.md) (34 shared connections)
-- [Community 37](Community_37.md) (25 shared connections)
+- [Community 118](Community_118.md) (76 shared connections)
+- [Community 32](Community_32.md) (35 shared connections)
 - [Community 125](Community_125.md) (25 shared connections)
-- [Community 113](Community_113.md) (21 shared connections)
+- [Community 37](Community_37.md) (24 shared connections)
 - [Community 87](Community_87.md) (21 shared connections)
+- [Community 113](Community_113.md) (20 shared connections)
 - [Community 729](Community_729.md) (17 shared connections)
-- [Community 783](Community_783.md) (13 shared connections)
+- [Community 696](Community_696.md) (11 shared connections)
+- [Community 139](Community_139.md) (10 shared connections)
 - [Community 551](Community_551.md) (10 shared connections)
 - [Community 580](Community_580.md) (9 shared connections)
-- [Community 139](Community_139.md) (8 shared connections)
-- [Community 424](Community_424.md) (5 shared connections)
+- [Community 771](Community_771.md) (5 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 567 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 570 (100%)
+- INFERRED: 2 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,24 +1,18 @@
 # Community 661
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **run()** (10 connections) — `tests/blitter_share_gap_logic.cpp`
 - **Slice** (5 connections) — `tests/blitter_share_gap_logic.cpp`
-- **testBlitterShareGap()** (3 connections) — `tests/blitter_share_gap_logic.cpp`
-- **vector** (1 connections)
 - **accesses** (1 connections) — `tests/blitter_share_gap_logic.cpp`
 - **last** (1 connections) — `tests/blitter_share_gap_logic.cpp`
 - **start** (1 connections) — `tests/blitter_share_gap_logic.cpp`
 
 ## Relationships
 
-- [Community 822](Community_822.md) (3 shared connections)
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
@@ -26,8 +20,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 10 (67%)
-- INFERRED: 5 (33%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

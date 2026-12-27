@@ -1,25 +1,27 @@
 # Community 841
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **LLE ou HLE : à quel niveau NeoST émule chaque partie** (4 connections) — `docs/LLE_HLE.md`
-- **Classer une partie** (1 connections) — `docs/LLE_HLE.md`
-- **L'échelle** (1 connections) — `docs/LLE_HLE.md`
+- **Lines** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **.count()** (2 connections) — `tests/gemdos_content_logic.cpp`
+- **.Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **.~Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **all** (1 connections) — `tests/gemdos_content_logic.cpp`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 430](Community_430.md) (2 shared connections)
+- [Community 604](Community_604.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/LLE_HLE.md`
+- `tests/gemdos_content_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

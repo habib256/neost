@@ -1,27 +1,29 @@
 # Community 806
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **FingerprintCache** (6 connections) — `src/io/CompDisks.hpp`
-- **file_time_type** (1 connections)
-- **uintmax_t** (1 connections)
-- **checksum** (1 connections) — `src/io/CompDisks.hpp`
-- **modified** (1 connections) — `src/io/CompDisks.hpp`
+- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_extended_read_logic.cpp`
+- **.extended()** (2 connections) — `tests/scc_extended_read_logic.cpp`
+- **.ExtendedRig()** (2 connections) — `tests/scc_extended_read_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_extended_read_logic.cpp`
 
 ## Relationships
 
-- [Community 300](Community_300.md) (2 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.hpp`
+- `tests/scc_extended_read_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

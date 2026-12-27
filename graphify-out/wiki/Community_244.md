@@ -1,6 +1,6 @@
 # Community 244
 
-> 56 nodes
+> 50 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
 - **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
 - **extract()** (8 connections) — `tools/demo_corpus.py`
-- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
 - **fetch()** (7 connections) — `tools/demo_corpus.py`
 - **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
 - **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
@@ -25,25 +24,26 @@
 - **resolve()** (4 connections) — `tools/demo_corpus.py`
 - **unreadable()** (4 connections) — `tools/demo_corpus.py`
 - **dominant_share()** (4 connections) — `tools/run_falcon_demos.py`
-- **fread_all_program()** (4 connections) — `tools/run_falcon_demos.py`
 - **launcher_program()** (4 connections) — `tools/run_falcon_demos.py`
 - **digest()** (3 connections) — `tools/demo_corpus.py`
 - **case_desk_mode()** (3 connections) — `tools/run_falcon_demos.py`
-- *... and 31 more nodes in this community*
+- **case_user_inf()** (3 connections) — `tools/run_falcon_demos.py`
+- **mode_program()** (3 connections) — `tools/run_falcon_demos.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (9 shared connections)
-- [Community 41](Community_41.md) (9 shared connections)
-- [Community 327](Community_327.md) (7 shared connections)
-- [Community 118](Community_118.md) (6 shared connections)
-- [Community 424](Community_424.md) (5 shared connections)
-- [Community 565](Community_565.md) (5 shared connections)
-- [Community 562](Community_562.md) (4 shared connections)
+- [Community 696](Community_696.md) (21 shared connections)
+- [Community 424](Community_424.md) (7 shared connections)
+- [Community 118](Community_118.md) (5 shared connections)
+- [Community 565](Community_565.md) (4 shared connections)
+- [Community 721](Community_721.md) (4 shared connections)
 - [Community 3](Community_3.md) (3 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 389](Community_389.md) (2 shared connections)
+- [Community 268](Community_268.md) (3 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 466](Community_466.md) (2 shared connections)
+- [Community 562](Community_562.md) (2 shared connections)
 - [Community 254](Community_254.md) (1 shared connections)
 
 ## Source Files
@@ -53,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 138 (96%)
+- EXTRACTED: 129 (96%)
 - INFERRED: 6 (4%)
 - AMBIGUOUS: 0 (0%)
 

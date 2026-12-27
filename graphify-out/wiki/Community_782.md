@@ -1,33 +1,34 @@
 # Community 782
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **.clear()** (6 connections) — `src/io/ImageUndo.hpp`
-- **.attach()** (5 connections) — `src/io/UsbDevice.hpp`
-- **.setOn()** (4 connections) — `src/io/ImageUndo.hpp`
-- **.setUndo()** (2 connections) — `src/io/UsbDevice.hpp`
-- **string** (2 connections)
-- **Kind** (2 connections)
+- **stx_writetrack_test.cpp** (16 connections) — `tests/stx_writetrack_test.cpp`
+- **main()** (8 connections) — `tests/stx_writetrack_test.cpp`
+- **forgeFlux()** (6 connections) — `tests/stx_writetrack_test.cpp`
+- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
+- **checkLongTrack()** (4 connections) — `tests/stx_writetrack_test.cpp`
+- **forgeStx()** (4 connections) — `tests/stx_writetrack_test.cpp`
+- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **vector** (3 connections)
 
 ## Relationships
 
-- [Community 147](Community_147.md) (3 shared connections)
-- [Community 22](Community_22.md) (2 shared connections)
-- [Community 69](Community_69.md) (2 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
+- [Community 604](Community_604.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/ImageUndo.hpp`
-- `src/io/UsbDevice.hpp`
+- `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (73%)
-- INFERRED: 4 (27%)
+- EXTRACTED: 28 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 321
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
@@ -18,31 +18,33 @@
 - **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
 - **diskIndexToken()** (3 connections) — `src/io/MediaScan.cpp`
 - **vector** (3 connections)
+- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
 
 ## Relationships
 
 - [Community 757](Community_757.md) (7 shared connections)
-- [Community 604](Community_604.md) (3 shared connections)
 - [Community 183](Community_183.md) (2 shared connections)
+- [Community 604](Community_604.md) (2 shared connections)
 - [Community 92](Community_92.md) (1 shared connections)
 - [Community 508](Community_508.md) (1 shared connections)
-- [Community 412](Community_412.md) (1 shared connections)
-- [Community 834](Community_834.md) (1 shared connections)
-- [Community 875](Community_875.md) (1 shared connections)
+- [Community 786](Community_786.md) (1 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
 - [Community 434](Community_434.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
+- [Community 837](Community_837.md) (1 shared connections)
 - [Community 76](Community_76.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
+- [Community 555](Community_555.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/android/AndroidMenu.cpp`
 - `src/io/MediaScan.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (84%)
-- INFERRED: 9 (16%)
+- EXTRACTED: 49 (83%)
+- INFERRED: 10 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

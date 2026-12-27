@@ -4,39 +4,38 @@
 
 ## Key Concepts
 
-- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
-- **testIkbdResponses()** (7 connections) — `tests/ikbd_response_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
-- **.data()** (3 connections) — `tests/ikbd_response_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.due()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.froggies()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **main()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **File** (20 connections) — `src/io/GemdosContent.hpp`
+- **deque** (1 connections)
+- **unordered_set** (1 connections)
+- **vector** (1 connections)
+- **File** (1 connections)
+- **anyDirty** (1 connections) — `src/io/GemdosContent.hpp`
+- **blocks** (1 connections) — `src/io/GemdosContent.hpp`
+- **dirty** (1 connections) — `src/io/GemdosContent.hpp`
+- **known** (1 connections) — `src/io/GemdosContent.hpp`
+- **last** (1 connections) — `src/io/GemdosContent.hpp`
+- **meta** (1 connections) — `src/io/GemdosContent.hpp`
+- **noticed** (1 connections) — `src/io/GemdosContent.hpp`
+- **order** (1 connections) — `src/io/GemdosContent.hpp`
+- **seen** (1 connections) — `src/io/GemdosContent.hpp`
+- **size** (1 connections) — `src/io/GemdosContent.hpp`
+- **sum** (1 connections) — `src/io/GemdosContent.hpp`
+- **used** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (7 shared connections)
-- [Community 7](Community_7.md) (5 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 574](Community_574.md) (2 shared connections)
+- [Community 780](Community_780.md) (1 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_response_logic.cpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (78%)
-- INFERRED: 7 (22%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

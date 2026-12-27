@@ -1,15 +1,13 @@
 # Community 66
 
-> 109 nodes
+> 98 nodes
 
 ## Key Concepts
 
 - **CpuState** (108 connections) — `src/core/Cpu68k.cpp`
-- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
 - **StepRun** (5 connections) — `src/core/Cpu68k.cpp`
 - **A42 : un CPU halté le DIT enfin — et la réserve de No Cooper tombe (2026-08-30)** (3 connections) — `CHANGELOG.md`
 - **.lastFault()** (2 connections) — `src/core/Cpu68k.hpp`
-- **Profiler** (2 connections)
 - **Scheduler** (2 connections)
 - **pair** (1 connections)
 - **unique_ptr** (1 connections)
@@ -29,18 +27,22 @@
 - **blitterRmw** (1 connections) — `src/core/Cpu68k.cpp`
 - **blitterStartedInAccess** (1 connections) — `src/core/Cpu68k.cpp`
 - **bpAddr** (1 connections) — `src/core/Cpu68k.cpp`
-- *... and 84 more nodes in this community*
+- **bpConditions** (1 connections) — `src/core/Cpu68k.cpp`
+- **bpHit** (1 connections) — `src/core/Cpu68k.cpp`
+- *... and 73 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (11 shared connections)
+- [Community 27](Community_27.md) (9 shared connections)
 - [Community 47](Community_47.md) (1 shared connections)
 - [Community 364](Community_364.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 620](Community_620.md) (1 shared connections)
+- [Community 875](Community_875.md) (1 shared connections)
+- [Community 213](Community_213.md) (1 shared connections)
 - [Community 49](Community_49.md) (1 shared connections)
-- [Community 631](Community_631.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 708](Community_708.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
@@ -51,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 125 (98%)
+- EXTRACTED: 114 (98%)
 - INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 

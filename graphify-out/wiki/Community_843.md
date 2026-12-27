@@ -1,26 +1,27 @@
 # Community 843
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **WatchSpan** (4 connections) — `src/core/HeatMapView.hpp`
-- **hi** (1 connections) — `src/core/HeatMapView.hpp`
-- **lo** (1 connections) — `src/core/HeatMapView.hpp`
+- **Disque SCSI** (5 connections) — `docs/TT_BRINGUP.md`
+- **Commandes et messages de la cible** (1 connections) — `docs/TT_BRINGUP.md`
+- **Lecteur de CD-ROM** (1 connections) — `docs/TT_BRINGUP.md`
+- **Registre de contrôle du DMAC et cibles multiples** (1 connections) — `docs/TT_BRINGUP.md`
 
 ## Relationships
 
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 449](Community_449.md) (1 shared connections)
+- [Community 286](Community_286.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `docs/TT_BRINGUP.md`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 4 (80%)
+- INFERRED: 1 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

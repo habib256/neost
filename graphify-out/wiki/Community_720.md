@@ -1,10 +1,9 @@
 # Community 720
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **run_printer.py** (11 connections) — `tools/run_printer.py`
 - **main()** (5 connections) — `tools/run_printer.py`
 - **read_png()** (4 connections) — `tools/run_printer.py`
 - **program()** (3 connections) — `tools/run_printer.py`
@@ -16,12 +15,7 @@
 
 ## Relationships
 
-- [Community 696](Community_696.md) (2 shared connections)
-- [Community 562](Community_562.md) (2 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 424](Community_424.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 696](Community_696.md) (3 shared connections)
 
 ## Source Files
 
@@ -29,7 +23,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

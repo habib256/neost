@@ -1,30 +1,33 @@
 # Community 745
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Level** (12 connections) — `src/core/EmulationLevels.hpp`
-- **levelIsLow()** (2 connections) — `src/core/EmulationLevels.hpp`
-- **H1** (1 connections) — `src/core/EmulationLevels.hpp`
-- **H2** (1 connections) — `src/core/EmulationLevels.hpp`
-- **L0** (1 connections) — `src/core/EmulationLevels.hpp`
-- **L1** (1 connections) — `src/core/EmulationLevels.hpp`
-- **L2** (1 connections) — `src/core/EmulationLevels.hpp`
+- **grade_census.py** (15 connections) — `tools/grade_census.py`
+- **main()** (7 connections) — `tools/grade_census.py`
+- **census()** (4 connections) — `tools/grade_census.py`
+- **annotations()** (3 connections) — `tools/grade_census.py`
+- **sources()** (3 connections) — `tools/grade_census.py`
+- **comments()** (2 connections) — `tools/grade_census.py`
+- **component()** (2 connections) — `tools/grade_census.py`
+- **totals()** (2 connections) — `tools/grade_census.py`
+- **Inventaire des marqueurs de preuve dans les commentaires C++ et Objective-C++.** (1 connections) — `tools/grade_census.py`
 
 ## Relationships
 
-- [Community 672](Community_672.md) (4 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 723](Community_723.md) (1 shared connections)
+- [Community 696](Community_696.md) (5 shared connections)
+- [Community 562](Community_562.md) (3 shared connections)
+- [Community 424](Community_424.md) (2 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmulationLevels.hpp`
+- `tools/grade_census.py`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

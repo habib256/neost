@@ -4,50 +4,57 @@
 
 ## Key Concepts
 
-- **Registers** (19 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Restart** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::disassembleSR()** (2 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
-- **caar** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **cacr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **dfc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **ipl** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **isp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **msp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pc0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **prev_pc0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **sfc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **sr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **usp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **vbr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **entrySsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **entryUsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **fault** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **framePC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **frameSp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **frameSr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pre** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **notify()** (33 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_unserialize()** (20 connections) — `src/libretro/neost_libretro.cpp`
+- **logf()** (19 connections) — `src/libretro/neost_libretro.cpp`
+- **checkMissingHardware()** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **size_t** (14 connections)
+- **checkBootFailed()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **checkMissingMemory()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **convertKeyboardForState()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **applyKeyboardProcessor()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **tosLabel()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **firmwareInfo()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **undoRestartFor()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **embeddedTos()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **explainForeignRom()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **publishMemoryMap()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **restartSnapshot()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **readIkbdRom()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **CarryReport** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **loadContentOrDrop()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **noteOtherFolder()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (4 shared connections)
-- [Community 8](Community_8.md) (3 shared connections)
-- [Community 303](Community_303.md) (2 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 784](Community_784.md) (1 shared connections)
+- [Community 223](Community_223.md) (51 shared connections)
+- [Community 76](Community_76.md) (44 shared connections)
+- [Community 10](Community_10.md) (15 shared connections)
+- [Community 837](Community_837.md) (9 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
+- [Community 541](Community_541.md) (7 shared connections)
+- [Community 471](Community_471.md) (5 shared connections)
+- [Community 477](Community_477.md) (4 shared connections)
+- [Community 834](Community_834.md) (3 shared connections)
+- [Community 428](Community_428.md) (2 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraDasm_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `src/core/Bus.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 191 (82%)
+- INFERRED: 41 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

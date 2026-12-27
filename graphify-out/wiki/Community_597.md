@@ -1,26 +1,40 @@
 # Community 597
 
-> 2 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **.setClock()** (4 connections) — `src/io/Isp1160.hpp`
-- **function** (2 connections)
+- **stx_read_address_crc_logic.cpp** (22 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **testStxReadAddressCrc()** (7 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **writeImage()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **idBytes()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **put16()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **put32()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **readAddress()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **checksum()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **vector** (3 connections)
+- **.equal()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **main()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **path** (1 connections)
+- **count** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **failures** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
 
 ## Relationships
 
-- [Community 45](Community_45.md) (2 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 53](Community_53.md) (1 shared connections)
+- [Community 899](Community_899.md) (8 shared connections)
+- [Community 604](Community_604.md) (4 shared connections)
+- [Community 451](Community_451.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Isp1160.hpp`
+- `tests/stx_read_address_crc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (60%)
-- INFERRED: 2 (40%)
+- EXTRACTED: 41 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

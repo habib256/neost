@@ -1,35 +1,38 @@
 # Community 658
 
-> 11 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/ikbd_acia_reset_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_acia_reset_logic.cpp`
-- **.status()** (2 connections) — `tests/ikbd_acia_reset_logic.cpp`
-- **.data()** (2 connections) — `tests/ikbd_acia_reset_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
+- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **vector** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **Scc** (1 connections)
 - **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_acia_reset_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_acia_reset_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_acia_reset_logic.cpp`
-- **scheduler** (1 connections) — `tests/ikbd_acia_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 593](Community_593.md) (5 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 585](Community_585.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_acia_reset_logic.cpp`
+- `tests/scc_echo_brg_control_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 21 (84%)
+- INFERRED: 4 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

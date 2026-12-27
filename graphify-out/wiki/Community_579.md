@@ -1,44 +1,45 @@
 # Community 579
 
-> 13 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **FpuFrameType** (9 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **FPU.h** (9 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **FPUModel** (7 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **FpuFormats.h** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.getModel()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **BUSY** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **IDLE** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **NULL_FRAME** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **UNIMP** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **M68040** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **M68881** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **M68882** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **debugger_logic.cpp** (13 connections) — `tests/debugger_logic.cpp`
+- **BeamPos.hpp** (10 connections) — `src/core/BeamPos.hpp`
+- **BeamZone** (7 connections) — `src/core/BeamPos.hpp`
+- **testDebuggerLogic()** (6 connections) — `tests/debugger_logic.cpp`
+- **check()** (4 connections) — `tests/debugger_logic.cpp`
+- **testKeys()** (4 connections) — `tests/debugger_logic.cpp`
+- **beamZone()** (3 connections) — `src/core/BeamPos.hpp`
+- **testMachineBeam()** (3 connections) — `tests/debugger_logic.cpp`
+- **testZones()** (3 connections) — `tests/debugger_logic.cpp`
+- **beamZoneName()** (2 connections) — `src/core/BeamPos.hpp`
+- **composeInProgress()** (1 connections) — `src/core/BeamPos.hpp`
+- **Display** (1 connections) — `src/core/BeamPos.hpp`
+- **Horizontal** (1 connections) — `src/core/BeamPos.hpp`
+- **Unknown** (1 connections) — `src/core/BeamPos.hpp`
+- **Vertical** (1 connections) — `src/core/BeamPos.hpp`
 
 ## Relationships
 
-- [Community 63](Community_63.md) (7 shared connections)
-- [Community 120](Community_120.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
+- [Community 604](Community_604.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 454](Community_454.md) (2 shared connections)
+- [Community 333](Community_333.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
 - [Community 183](Community_183.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
-- [Community 411](Community_411.md) (1 shared connections)
-- [Community 154](Community_154.md) (1 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
-- `extern/moira/Moira/FPU/FpuFormats.h`
+- `src/core/BeamPos.hpp`
+- `tests/debugger_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 35 (92%)
+- INFERRED: 3 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

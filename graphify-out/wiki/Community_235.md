@@ -1,6 +1,6 @@
 # Community 235
 
-> 43 nodes
+> 44 nodes
 
 ## Key Concepts
 
@@ -12,12 +12,12 @@
 - **extractZip()** (10 connections) — `src/util/Archive.cpp`
 - **gunzip()** (10 connections) — `src/util/Archive.cpp`
 - **listZip()** (9 connections) — `src/util/Archive.cpp`
-- **Débogage headless (l'outil n°1)** (9 connections) — `DEV.md`
 - **MemInStream** (8 connections) — `src/util/Archive.cpp`
 - **string** (8 connections)
 - **fail()** (7 connections) — `src/util/Archive.cpp`
 - **inflateRaw()** (5 connections) — `src/util/Archive.cpp`
 - **utf16ToUtf8()** (5 connections) — `src/util/Archive.cpp`
+- **2026-11-27 — Restes de la chasse : TAI au RESET, états forgés, web, fuzz des archives** (5 connections) — `CHANGELOG.md`
 - **isGzip()** (4 connections) — `src/util/Archive.cpp`
 - **isZip()** (4 connections) — `src/util/Archive.cpp`
 - **le16()** (4 connections) — `src/util/Archive.cpp`
@@ -29,26 +29,26 @@
 - **decodePng()** (3 connections) — `src/util/Archive.cpp`
 - **is7z()** (3 connections) — `src/util/Archive.cpp`
 - **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
-- *... and 18 more nodes in this community*
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
 - [Community 165](Community_165.md) (7 shared connections)
-- [Community 164](Community_164.md) (6 shared connections)
+- [Community 164](Community_164.md) (5 shared connections)
 - [Community 166](Community_166.md) (4 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 285](Community_285.md) (2 shared connections)
+- [Community 248](Community_248.md) (3 shared connections)
 - [Community 122](Community_122.md) (2 shared connections)
+- [Community 285](Community_285.md) (2 shared connections)
 - [Community 183](Community_183.md) (2 shared connections)
-- [Community 248](Community_248.md) (2 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
-- [Community 74](Community_74.md) (1 shared connections)
-- [Community 704](Community_704.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 449](Community_449.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 356](Community_356.md) (1 shared connections)
+- [Community 123](Community_123.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
+- `CHANGELOG.md`
 - `extern/lzma/7zStream.c`
 - `extern/lzma/7zTypes.h`
 - `src/util/Archive.cpp`
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 108 (86%)
-- INFERRED: 18 (14%)
+- EXTRACTED: 107 (85%)
+- INFERRED: 19 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

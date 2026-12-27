@@ -1,6 +1,6 @@
 # Community 808
 
-> 19 nodes
+> 18 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **string** (10 connections)
 - **parseAndroidHw()** (7 connections) — `src/android/AndroidRoms.hpp`
 - **parseAndroidRomChoice()** (7 connections) — `src/android/AndroidRoms.hpp`
-- **AndroidMenu::refreshDrives()** (5 connections) — `src/android/AndroidMenu.cpp`
 - **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
 - **androidTrim()** (5 connections) — `src/android/AndroidRoms.hpp`
 - **androidCdExt()** (4 connections) — `src/android/AndroidRoms.hpp`
@@ -30,25 +29,23 @@
 - [Community 85](Community_85.md) (7 shared connections)
 - [Community 757](Community_757.md) (6 shared connections)
 - [Community 49](Community_49.md) (3 shared connections)
-- [Community 472](Community_472.md) (2 shared connections)
+- [Community 508](Community_508.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
 - [Community 286](Community_286.md) (2 shared connections)
-- [Community 508](Community_508.md) (1 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 822](Community_822.md) (1 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
 - [Community 428](Community_428.md) (1 shared connections)
+- [Community 848](Community_848.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.cpp`
 - `src/android/AndroidRoms.hpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (77%)
-- INFERRED: 18 (23%)
+- EXTRACTED: 57 (76%)
+- INFERRED: 18 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

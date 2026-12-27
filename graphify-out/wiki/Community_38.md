@@ -1,12 +1,11 @@
 # Community 38
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
 - **Server** (8 connections) — `tools/drive_explore.py`
 - **main()** (8 connections) — `tools/drive_explore.py`
-- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
 - **.cmd()** (4 connections) — `tools/drive_explore.py`
 - **.fields()** (3 connections) — `tools/drive_explore.py`
 - **.close()** (2 connections) — `tools/drive_explore.py`
@@ -20,9 +19,9 @@
 ## Relationships
 
 - [Community 696](Community_696.md) (3 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 562](Community_562.md) (2 shared connections)
-- [Community 183](Community_183.md) (2 shared connections)
+- [Community 562](Community_562.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
 
 ## Source Files
 
@@ -30,7 +29,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
+- EXTRACTED: 19 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

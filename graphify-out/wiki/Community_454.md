@@ -1,47 +1,47 @@
 # Community 454
 
-> 60 nodes
+> 79 nodes
 
 ## Key Concepts
 
 - **BeamInspect.cpp** (22 connections) — `src/core/BeamInspect.cpp`
+- **PixelMap** (20 connections) — `src/core/BeamInspect.hpp`
 - **BeamPosition** (20 connections) — `src/core/BeamPos.hpp`
-- **debugger_logic.cpp** (13 connections) — `tests/debugger_logic.cpp`
-- **BeamPos.hpp** (10 connections) — `src/core/BeamPos.hpp`
+- **runToward()** (13 connections) — `src/core/BeamInspect.cpp`
+- **LineState** (11 connections) — `src/core/BeamInspect.hpp`
 - **VideoWrite** (9 connections) — `src/core/VideoWriteLog.hpp`
 - **Machine::beamPosition()** (8 connections) — `src/core/Machine.cpp`
-- **BeamZone** (7 connections) — `src/core/BeamPos.hpp`
 - **Why** (7 connections) — `src/core/BeamInspect.hpp`
-- **testDebuggerLogic()** (6 connections) — `tests/debugger_logic.cpp`
+- **Borders** (6 connections) — `src/core/BeamInspect.hpp`
 - **Target** (6 connections)
 - **RunStop** (5 connections) — `src/core/BeamInspect.hpp`
+- **addressAt()** (5 connections) — `src/core/BeamInspect.cpp`
 - **writesInLine()** (5 connections) — `src/core/BeamInspect.cpp`
+- **bordersOf()** (4 connections) — `src/core/BeamInspect.cpp`
 - **nextLine()** (4 connections) — `src/core/BeamInspect.cpp`
 - **nextVbl()** (4 connections) — `src/core/BeamInspect.cpp`
 - **paletteAtLineStart()** (4 connections) — `src/core/BeamInspect.cpp`
 - **reached()** (4 connections) — `src/core/BeamInspect.cpp`
-- **check()** (4 connections) — `tests/debugger_logic.cpp`
-- **testKeys()** (4 connections) — `tests/debugger_logic.cpp`
+- **fineScroll()** (3 connections) — `src/core/BeamInspect.cpp`
 - **nextFrame()** (3 connections) — `src/core/BeamInspect.cpp`
 - **sortedByCycle()** (3 connections) — `src/core/BeamInspect.cpp`
 - **targetAhead()** (3 connections) — `src/core/BeamInspect.cpp`
-- **beamZone()** (3 connections) — `src/core/BeamPos.hpp`
-- **testMachineBeam()** (3 connections) — `tests/debugger_logic.cpp`
-- **testZones()** (3 connections) — `tests/debugger_logic.cpp`
 - **vector** (3 connections)
-- *... and 35 more nodes in this community*
+- **beamToPixel()** (2 connections) — `src/core/BeamInspect.cpp`
+- **pixelToBeam()** (2 connections) — `src/core/BeamInspect.cpp`
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [Community 899](Community_899.md) (7 shared connections)
-- [Community 226](Community_226.md) (6 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 822](Community_822.md) (5 shared connections)
-- [Community 604](Community_604.md) (3 shared connections)
-- [Community 333](Community_333.md) (2 shared connections)
-- [Community 183](Community_183.md) (2 shared connections)
-- [Community 875](Community_875.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 226](Community_226.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 579](Community_579.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 613](Community_613.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 - [Community 412](Community_412.md) (1 shared connections)
 - [Community 182](Community_182.md) (1 shared connections)
 - [Community 5](Community_5.md) (1 shared connections)
@@ -53,12 +53,11 @@
 - `src/core/BeamPos.hpp`
 - `src/core/Machine.cpp`
 - `src/core/VideoWriteLog.hpp`
-- `tests/debugger_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 113 (94%)
-- INFERRED: 7 (6%)
+- EXTRACTED: 121 (92%)
+- INFERRED: 11 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

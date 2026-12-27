@@ -1,14 +1,19 @@
 # Community 117
 
-> 16 nodes
+> 21 nodes
 
 ## Key Concepts
 
+- **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
 - **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
 - **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
 - **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.setSndintLevel()** (4 connections) — `src/io/Mfp.hpp`
 - **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
+- **.adcSamplesPsg()** (3 connections) — `src/core/Crossbar.hpp`
 - **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
+- **.setRegWriteHook()** (3 connections) — `src/core/YM2149.hpp`
 - **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
 - **YM2149** (1 connections)
 - **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
@@ -23,25 +28,32 @@
 
 ## Relationships
 
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 133](Community_133.md) (3 shared connections)
+- [Community 114](Community_114.md) (3 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
+- [Community 802](Community_802.md) (3 shared connections)
+- [Community 756](Community_756.md) (2 shared connections)
+- [Community 131](Community_131.md) (2 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 225](Community_225.md) (1 shared connections)
-- [Community 802](Community_802.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 764](Community_764.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `src/core/Crossbar.hpp`
+- `src/core/Machine.cpp`
 - `src/core/PsgAdcTap.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (75%)
-- INFERRED: 8 (25%)
+- EXTRACTED: 36 (57%)
+- INFERRED: 27 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

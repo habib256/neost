@@ -1,47 +1,62 @@
 # Community 127
 
-> 22 nodes
+> 46 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **live** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **time** (31 connections)
+- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
+- **run_perfbench.py** (22 connections) — `tools/run_perfbench.py`
+- **bench_badmood.py** (19 connections) — `tools/bench_badmood.py`
+- **check_fullscreen_two_instances.py** (15 connections) — `tools/check_fullscreen_two_instances.py`
+- **main()** (13 connections) — `tools/bench_badmood.py`
+- **host_info()** (10 connections) — `tools/run_perfbench.py`
+- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
+- **main()** (7 connections) — `tools/check_fullscreen_two_instances.py`
+- **run()** (7 connections) — `tools/run_perfbench.py`
+- **platform** (7 connections)
+- **prepare_hatari()** (6 connections) — `tools/bench_badmood.py`
+- **budget()** (6 connections) — `tools/run_perfbench.py`
+- **_cpu_name()** (6 connections) — `tools/run_perfbench.py`
+- **measure_load()** (6 connections) — `tools/run_perfbench.py`
+- **launch()** (5 connections) — `tools/check_fullscreen_two_instances.py`
+- **osa()** (5 connections) — `tools/check_fullscreen_two_instances.py`
+- **apply()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **h()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **run_runahead()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **execute()** (4 connections) — `tools/bench_badmood.py`
+- **activate()** (4 connections) — `tools/check_fullscreen_two_instances.py`
+- **alt_enter()** (4 connections) — `tools/check_fullscreen_two_instances.py`
+- **make_core()** (4 connections) — `tools/libretro_sync_campaign.py`
+- **run_plain()** (4 connections) — `tools/libretro_sync_campaign.py`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 264](Community_264.md) (5 shared connections)
-- [Community 593](Community_593.md) (4 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 696](Community_696.md) (40 shared connections)
+- [Community 562](Community_562.md) (14 shared connections)
+- [Community 424](Community_424.md) (7 shared connections)
+- [Community 39](Community_39.md) (7 shared connections)
+- [Community 268](Community_268.md) (6 shared connections)
+- [Community 565](Community_565.md) (3 shared connections)
+- [Community 37](Community_37.md) (3 shared connections)
+- [Community 192](Community_192.md) (2 shared connections)
+- [Community 604](Community_604.md) (2 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `tools/bench_badmood.py`
+- `tools/check_fullscreen_two_instances.py`
+- `tools/libretro_sync_campaign.py`
+- `tools/run_perfbench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 185 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

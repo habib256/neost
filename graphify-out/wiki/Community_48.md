@@ -1,56 +1,78 @@
 # Community 48
 
-> 22 nodes
+> 83 nodes
 
 ## Key Concepts
 
-- **HayesModem.cpp** (41 connections) — `src/net/HayesModem.cpp`
-- **.sendResult()** (13 connections) — `src/net/HayesModem.hpp`
-- **.execute()** (12 connections) — `src/net/HayesModem.hpp`
-- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
-- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::pollRing()** (8 connections) — `src/net/HayesModem.cpp`
-- **.dropIncoming()** (7 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::hangUp()** (7 connections) — `src/net/HayesModem.cpp`
-- **string** (7 connections)
-- **dial_** (6 connections) — `src/net/HayesModem.hpp`
-- **.sendInfo()** (6 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::answer()** (6 connections) — `src/net/HayesModem.cpp`
-- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
-- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::sendConnect()** (4 connections) — `src/net/HayesModem.cpp`
-- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::factorySRegs()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::~HayesModem()** (3 connections) — `src/net/HayesModem.cpp`
-- **Result** (2 connections)
-- **array** (1 connections)
+- **.setCallback()** (103 connections) — `src/core/Scheduler.hpp`
+- **.write8()** (74 connections) — `src/io/Mfp.hpp`
+- **.setLiveClock()** (69 connections) — `src/core/Scheduler.hpp`
+- **.reset()** (41 connections) — `src/io/Fdc.hpp`
+- **.reset()** (41 connections) — `src/core/YM2149.hpp`
+- **.write8()** (28 connections) — `src/io/Ikbd.hpp`
+- **.setScheduler()** (28 connections) — `src/io/Fdc.hpp`
+- **.setPortASink()** (26 connections) — `src/core/YM2149.hpp`
+- **.setHostWriteBack()** (23 connections) — `src/io/Fdc.hpp`
+- **.setScheduler()** (20 connections) — `src/io/Ikbd.hpp`
+- **testFdcTiming()** (18 connections) — `tests/fdc_timing_logic.cpp`
+- **.setSoundSink()** (17 connections) — `src/io/Fdc.hpp`
+- **Bus::peripheralReset()** (16 connections) — `src/core/Bus.cpp`
+- **.onVbl()** (12 connections) — `src/io/Ikbd.hpp`
+- **.MegaSteRig()** (12 connections) — `tests/blitter_rmw_logic.cpp`
+- **.FdcRig()** (12 connections) — `tests/fuzz_diskimage.cpp`
+- **.Rig()** (12 connections) — `tests/fdc_live_media_logic.cpp`
+- **.Rig()** (12 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.Rig()** (12 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **.Rig()** (12 connections) — `tests/stx_written_track_logic.cpp`
+- **.Rig()** (12 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.Rig()** (12 connections) — `tests/fdc_media_change_logic.cpp`
+- **.Rig()** (12 connections) — `tests/fdc_selection_logic.cpp`
+- **.Rig()** (12 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.Rig()** (12 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- *... and 58 more nodes in this community*
 
 ## Relationships
 
-- [Community 56](Community_56.md) (23 shared connections)
-- [Community 616](Community_616.md) (16 shared connections)
-- [Community 170](Community_170.md) (8 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 196](Community_196.md) (3 shared connections)
-- [Community 875](Community_875.md) (2 shared connections)
-- [Community 499](Community_499.md) (2 shared connections)
-- [Community 604](Community_604.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 827](Community_827.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
+- [Community 593](Community_593.md) (71 shared connections)
+- [Community 6](Community_6.md) (65 shared connections)
+- [Community 12](Community_12.md) (34 shared connections)
+- [Community 7](Community_7.md) (33 shared connections)
+- [Community 85](Community_85.md) (26 shared connections)
+- [Community 505](Community_505.md) (14 shared connections)
+- [Community 264](Community_264.md) (12 shared connections)
+- [Community 802](Community_802.md) (12 shared connections)
+- [Community 71](Community_71.md) (9 shared connections)
+- [Community 13](Community_13.md) (6 shared connections)
+- [Community 585](Community_585.md) (6 shared connections)
+- [Community 899](Community_899.md) (6 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `src/core/Bus.cpp`
+- `src/core/Machine.cpp`
+- `src/core/MachineType.hpp`
+- `src/core/Scheduler.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ikbd.hpp`
+- `src/io/Mfp.hpp`
+- `tests/acsi_transfer_logic.cpp`
+- `tests/acsi_write_destination_logic.cpp`
+- `tests/blitter_rmw_logic.cpp`
+- `tests/blitter_share_gap_logic.cpp`
+- `tests/cdrom_logic.cpp`
+- `tests/dmasound_microwire_byte_logic.cpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
+- `tests/falcon_ide_logic.cpp`
+- `tests/fdc_acsi_logic.cpp`
+- `tests/fdc_force_interrupt_logic.cpp`
+- `tests/fdc_live_media_logic.cpp`
+- `tests/fdc_media_change_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (78%)
-- INFERRED: 25 (22%)
+- EXTRACTED: 118 (16%)
+- INFERRED: 599 (84%)
 - AMBIGUOUS: 0 (0%)
 
 ---

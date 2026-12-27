@@ -1,14 +1,12 @@
 # Community 204
 
-> 163 nodes
+> 137 nodes
 
 ## Key Concepts
 
 - **Assembler** (45 connections) — `tools/timing_extended.py`
-- **run_cdrom.py** (32 connections) — `tools/run_cdrom.py`
 - **.w()** (28 connections) — `tools/timing_extended.py`
 - **run_ossc_overscan.py** (25 connections) — `tools/run_ossc_overscan.py`
-- **timing_extended.py** (23 connections) — `tools/timing_extended.py`
 - **cart()** (20 connections) — `tools/run_tt_scsi.py`
 - **.branch()** (20 connections) — `tools/timing_extended.py`
 - **.finish()** (20 connections) — `tools/timing_extended.py`
@@ -17,7 +15,6 @@
 - **.byte()** (18 connections) — `tools/timing_extended.py`
 - **run_tt_serial.py** (17 connections) — `tools/run_tt_serial.py`
 - **probe_cart()** (16 connections) — `tools/run_falcon_scsi.py`
-- **scsi_cart()** (15 connections) — `tools/run_cdrom.py`
 - **probe_cart()** (15 connections) — `tools/run_falcon_ide.py`
 - **hardware_disk()** (15 connections) — `tools/run_ossc_overscan.py`
 - **run_tt_lan.py** (15 connections) — `tools/run_tt_lan.py`
@@ -29,22 +26,25 @@
 - **build_extended()** (14 connections) — `tools/timing_extended.py`
 - **program()** (13 connections) — `tools/run_tt_lan.py`
 - **run_hwtst_loop.py** (13 connections) — `tools/run_hwtst_loop.py`
-- *... and 138 more nodes in this community*
+- **program()** (12 connections) — `tools/run_falcon040.py`
+- **measure_sound()** (12 connections) — `tools/run_hwtst_loop.py`
+- **program()** (12 connections) — `tools/run_tt_serial.py`
+- *... and 112 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (26 shared connections)
-- [Community 327](Community_327.md) (23 shared connections)
-- [Community 139](Community_139.md) (20 shared connections)
-- [Community 557](Community_557.md) (14 shared connections)
-- [Community 696](Community_696.md) (14 shared connections)
-- [Community 562](Community_562.md) (14 shared connections)
+- [Community 696](Community_696.md) (32 shared connections)
+- [Community 327](Community_327.md) (22 shared connections)
+- [Community 139](Community_139.md) (15 shared connections)
+- [Community 3](Community_3.md) (10 shared connections)
 - [Community 51](Community_51.md) (7 shared connections)
-- [Community 118](Community_118.md) (6 shared connections)
-- [Community 41](Community_41.md) (6 shared connections)
-- [Community 389](Community_389.md) (3 shared connections)
-- [Community 780](Community_780.md) (3 shared connections)
+- [Community 59](Community_59.md) (6 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
+- [Community 562](Community_562.md) (5 shared connections)
+- [Community 557](Community_557.md) (3 shared connections)
+- [Community 424](Community_424.md) (3 shared connections)
 - [Community 565](Community_565.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
 
 ## Source Files
 
@@ -68,8 +68,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 410 (74%)
-- INFERRED: 141 (26%)
+- EXTRACTED: 332 (70%)
+- INFERRED: 139 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

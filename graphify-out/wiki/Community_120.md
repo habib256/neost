@@ -1,62 +1,62 @@
 # Community 120
 
-> 79 nodes
+> 52 nodes
 
 ## Key Concepts
 
-- **MMU040** (44 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **MMU** (18 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **MMU040.cpp** (17 connections) — `extern/moira/Moira/MMU/MMU040.cpp`
-- **Atc040Entry** (12 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.translate()** (11 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcFind()** (9 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **MMU.h** (9 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **MMU040.h** (8 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **MMUModel** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.translateSlow()** (7 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.peek()** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.translate()** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.peek()** (6 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.testTT()** (6 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **TTResult** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcInsert()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.test()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.pageMask()** (5 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.atcAccess()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcSet()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.pageMask()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcFlushPage()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.reset()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.walk()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.isEnabled()** (4 connections) — `extern/moira/Moira/MMU/MMU.h`
-- *... and 54 more nodes in this community*
+- **Rewind** (45 connections) — `src/core/Rewind.hpp`
+- **.onFrame()** (18 connections) — `src/core/Rewind.hpp`
+- **.blocker()** (17 connections) — `src/core/Rewind.hpp`
+- **Rewind.cpp** (15 connections) — `src/core/Rewind.cpp`
+- **.restore()** (14 connections) — `src/core/Rewind.hpp`
+- **.stepBack()** (12 connections) — `src/core/Rewind.hpp`
+- **drawRewindWindow()** (12 connections) — `src/gui/RewindWindow.cpp`
+- **Snap** (9 connections) — `src/core/Rewind.hpp`
+- **.stepTo()** (9 connections) — `src/core/Rewind.hpp`
+- **Machine** (6 connections)
+- **.dropIrreversible()** (5 connections) — `src/core/Rewind.hpp`
+- **.enabled()** (5 connections) — `src/core/Rewind.hpp`
+- **.secondsAgo()** (5 connections) — `src/core/Rewind.hpp`
+- **.setBudget()** (5 connections) — `src/core/Rewind.hpp`
+- **.stxWrites()** (4 connections) — `src/io/Fdc.hpp`
+- **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
+- **.picture()** (4 connections) — `src/core/Rewind.hpp`
+- **pictureTexture()** (4 connections) — `src/gui/RewindWindow.cpp`
+- **size_t** (4 connections)
+- **size_t** (3 connections)
+- **string** (3 connections)
+- **.trim()** (2 connections) — `src/core/Rewind.hpp`
+- **.stxCommandActive()** (2 connections) — `src/io/Fdc.hpp`
+- **Rewind::clear()** (2 connections) — `src/core/Rewind.cpp`
+- **.taken()** (2 connections) — `src/core/Rewind.hpp`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (22 shared connections)
-- [Community 303](Community_303.md) (12 shared connections)
-- [Community 28](Community_28.md) (9 shared connections)
-- [Community 183](Community_183.md) (4 shared connections)
-- [Community 16](Community_16.md) (3 shared connections)
-- [Community 63](Community_63.md) (1 shared connections)
-- [Community 579](Community_579.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 541](Community_541.md) (11 shared connections)
+- [Community 36](Community_36.md) (8 shared connections)
+- [Community 428](Community_428.md) (7 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 49](Community_49.md) (5 shared connections)
+- [Community 160](Community_160.md) (5 shared connections)
+- [Community 65](Community_65.md) (4 shared connections)
+- [Community 392](Community_392.md) (3 shared connections)
+- [Community 248](Community_248.md) (3 shared connections)
+- [Community 604](Community_604.md) (2 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
-- `extern/moira/Moira/MMU/MMU.h`
-- `extern/moira/Moira/MMU/MMU030.h`
-- `extern/moira/Moira/MMU/MMU040.cpp`
-- `extern/moira/Moira/MMU/MMU040.h`
-- `extern/moira/Moira/Moira.cpp`
+- `src/core/Rewind.cpp`
+- `src/core/Rewind.hpp`
+- `src/gui/RewindWindow.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 165 (90%)
-- INFERRED: 18 (10%)
+- EXTRACTED: 89 (57%)
+- INFERRED: 67 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

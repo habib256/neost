@@ -1,25 +1,25 @@
 # Community 763
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **ComposeStats** (8 connections) — `src/core/HeatMapView.hpp`
-- **missingDetail** (1 connections) — `src/core/HeatMapView.hpp`
-- **pagesSkipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **pageVisits** (1 connections) — `src/core/HeatMapView.hpp`
-- **rowsComposed** (1 connections) — `src/core/HeatMapView.hpp`
-- **stampCells** (1 connections) — `src/core/HeatMapView.hpp`
-- **valueCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **Z7_C_IFACE_DECL()** (8 connections) — `extern/lzma/7zTypes.h`
+- **ISeekInStream** (1 connections)
+- **IByteIn** (1 connections)
+- **IByteOut** (1 connections)
+- **ICompressProgress** (1 connections)
+- **ILookInStream** (1 connections)
+- **ISeqInStream** (1 connections)
+- **ISeqOutStream** (1 connections)
 
 ## Relationships
 
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 449](Community_449.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `extern/lzma/7zTypes.h`
 
 ## Audit Trail
 

@@ -1,52 +1,63 @@
 # Community 594
 
-> 13 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **Bus::peripheralReset()** (16 connections) — `src/core/Bus.cpp`
+- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
 - **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
+- **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
 - **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **IoBlock** (6 connections) — `src/core/Bus.hpp`
+- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
+- **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
 - **.read()** (6 connections) — `src/io/TtScsi.hpp`
-- **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
+- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
+- **MmioRange** (5 connections) — `src/core/Bus.hpp`
+- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
 - **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
-- **machineHasKeyboardReset()** (5 connections) — `src/core/MachineType.hpp`
-- **Bus::syncTtSccDmaIrq()** (4 connections) — `src/core/Bus.cpp`
+- **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (5 connections) — `CHANGELOG.md`
+- **.writeTtSccDma()** (4 connections) — `src/core/Bus.hpp`
+- **Bus::Bus()** (4 connections) — `src/core/Bus.cpp`
+- **Bus::machineIoBlocks()** (4 connections) — `src/core/Bus.cpp`
+- **.mbit()** (4 connections) — `src/core/Bus.hpp`
+- **.mmioChipAt()** (4 connections) — `src/core/Bus.hpp`
 - **.reset()** (4 connections) — `src/io/TtScsi.hpp`
+- **size_t** (4 connections)
 - **Bus** (4 connections)
 - **.resetTtSccDma()** (3 connections) — `src/core/Bus.hpp`
-- **TtRtc::updateIrq()** (3 connections) — `src/io/TtRtc.cpp`
+- **vector** (3 connections)
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (9 shared connections)
-- [Community 373](Community_373.md) (5 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 822](Community_822.md) (3 shared connections)
-- [Community 593](Community_593.md) (3 shared connections)
-- [Community 247](Community_247.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 548](Community_548.md) (2 shared connections)
+- [Community 14](Community_14.md) (17 shared connections)
+- [Community 756](Community_756.md) (17 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 48](Community_48.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 802](Community_802.md) (2 shared connections)
 - [Community 124](Community_124.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `DEV.md`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/Shifter.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/TtRtc.cpp`
 - `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (48%)
-- INFERRED: 34 (52%)
+- EXTRACTED: 73 (60%)
+- INFERRED: 48 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,38 +1,48 @@
 # Community 576
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Rig** (15 connections) — `tests/ikbd_pause_logic.cpp`
-- **.cmd()** (3 connections) — `tests/ikbd_pause_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_pause_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_pause_logic.cpp`
-- **.data()** (2 connections) — `tests/ikbd_pause_logic.cpp`
-- **.due()** (2 connections) — `tests/ikbd_pause_logic.cpp`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_pause_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_pause_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_pause_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_pause_logic.cpp`
+- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
+- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.setAutoStart()** (4 connections) — `src/io/GemdosHd.hpp`
+- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
+- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **time_t** (3 connections)
+- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
+- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (4 shared connections)
-- [Community 593](Community_593.md) (3 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 17](Community_17.md) (7 shared connections)
+- [Community 483](Community_483.md) (5 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 464](Community_464.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 233](Community_233.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_pause_logic.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (76%)
-- INFERRED: 5 (24%)
+- EXTRACTED: 21 (60%)
+- INFERRED: 14 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

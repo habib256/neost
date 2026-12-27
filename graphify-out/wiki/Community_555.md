@@ -1,35 +1,49 @@
 # Community 555
 
-> 12 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **VideoGeometry** (9 connections) — `src/core/Shifter.hpp`
-- **Frame** (6 connections) — `src/core/Shifter.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
-- **displayLines** (1 connections) — `src/core/Shifter.hpp`
-- **dispStartLine** (1 connections) — `src/core/Shifter.hpp`
-- **lineEndCycle** (1 connections) — `src/core/Shifter.hpp`
-- **linesPerFrame** (1 connections) — `src/core/Shifter.hpp`
-- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
-- **geo** (1 connections) — `src/core/Shifter.hpp`
-- **mode** (1 connections) — `src/core/Shifter.hpp`
-- **startRes** (1 connections) — `src/core/Shifter.hpp`
-- **sync** (1 connections) — `src/core/Shifter.hpp`
+- **AudioPacer** (15 connections) — `src/core/Pacing.hpp`
+- **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
+- **7. 📦 Livraison et interface** (7 connections) — `TODO.md`
+- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
+- **.nominalSamplesForFrame()** (4 connections) — `src/core/Pacing.hpp`
+- **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
+- **.fps()** (3 connections) — `src/core/Pacing.hpp`
+- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
+- **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
+- **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
+- **.carry()** (1 connections) — `src/core/Pacing.hpp`
+- **kMaxAdjust** (1 connections) — `src/core/Pacing.hpp`
+- **kServoDivisor** (1 connections) — `src/core/Pacing.hpp`
+- **volSmooth_** (1 connections) — `src/core/Pacing.hpp`
+- **Prochains chantiers de l'interface *(auteur, 2026-12-17, dans cet ordre)*** (1 connections) — `TODO.md`
+- **Scène démo et outils de développement** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 822](Community_822.md) (1 shared connections)
+- [Community 350](Community_350.md) (7 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 128](Community_128.md) (3 shared connections)
+- [Community 834](Community_834.md) (3 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 143](Community_143.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `TODO.md`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 27 (66%)
+- INFERRED: 14 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

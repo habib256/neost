@@ -31,10 +31,12 @@
 
 ## Relationships
 
-- [Community 74](Community_74.md) (13 shared connections)
-- [Community 356](Community_356.md) (10 shared connections)
+- [Community 356](Community_356.md) (9 shared connections)
 - [Community 164](Community_164.md) (9 shared connections)
+- [Community 74](Community_74.md) (9 shared connections)
+- [Community 285](Community_285.md) (4 shared connections)
 - [Community 101](Community_101.md) (4 shared connections)
+- [Community 305](Community_305.md) (1 shared connections)
 - [Community 123](Community_123.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 

@@ -1,69 +1,52 @@
 # Community 373
 
-> 39 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **TtScsi** (43 connections) — `src/io/TtScsi.hpp`
-- **.diskRollback()** (16 connections) — `src/core/Machine.hpp`
-- **.disks()** (12 connections) — `src/io/FalconIde.hpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
-- **.acsi()** (11 connections) — `src/io/Fdc.hpp`
-- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
-- **Éditer, assembler, plusieurs vues, profiler, revenir en arrière, DWARF** (11 connections) — `DEV.md`
-- **DiskKeep** (10 connections) — `src/core/Machine.hpp`
-- **.diskRestore()** (10 connections) — `src/core/Machine.hpp`
-- **.setDiskUndo()** (10 connections) — `src/core/Machine.hpp`
-- **.device()** (10 connections) — `src/io/Isp1160.hpp`
-- **Machine::diskUndoMark()** (8 connections) — `src/core/Machine.cpp`
-- **.setProfiler()** (7 connections) — `src/core/Cpu68k.hpp`
-- **DiskMark** (6 connections) — `src/core/Machine.hpp`
-- **.writeStateBases()** (6 connections) — `src/core/Machine.hpp`
-- **Machine::stateBasesBytes()** (6 connections) — `src/core/Machine.cpp`
-- **.unmount()** (6 connections) — `src/io/TtScsi.hpp`
-- **Débogueur du bureau : démarrer sur une scène, dispositions** (5 connections) — `DEV.md`
-- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
-- **.dmaControlReg()** (2 connections) — `src/io/TtScsi.hpp`
-- **.dmaCount()** (2 connections) — `src/io/TtScsi.hpp`
-- **.dmaPointer()** (2 connections) — `src/io/TtScsi.hpp`
-- **TtScsi::resetDmac()** (2 connections) — `src/io/TtScsi.cpp`
-- **2026-12-04 — Falcon030 : SCSI 5380 par le DMA ST ; TT : MC68881 au choix** (2 connections) — `CHANGELOG.md`
+- **FalconNvram** (40 connections) — `src/io/FalconNvram.hpp`
+- **.loadBatteryImage()** (4 connections) — `src/io/FalconNvram.hpp`
+- **FalconNvram::batteryImage()** (3 connections) — `src/io/FalconNvram.cpp`
+- **FalconNvram::factoryImage()** (3 connections) — `src/io/FalconNvram.cpp`
+- **FalconNvram::running()** (3 connections) — `src/io/FalconNvram.cpp`
+- **.dividerRunning()** (2 connections) — `src/io/FalconNvram.hpp`
+- **.batteryImage()** (1 connections) — `src/io/FalconNvram.hpp`
+- **.reset()** (1 connections) — `src/io/FalconNvram.hpp`
+- **.byte()** (1 connections) — `src/io/FalconNvram.hpp`
+- **.index()** (1 connections) — `src/io/FalconNvram.hpp`
 - **array** (1 connections)
-- *... and 14 more nodes in this community*
+- **string** (1 connections)
+- **string_view** (1 connections)
+- **array** (1 connections)
+- **bytes_** (1 connections) — `src/io/FalconNvram.hpp`
+- **fallBackYear_** (1 connections) — `src/io/FalconNvram.hpp`
+- **flags_** (1 connections) — `src/io/FalconNvram.hpp`
+- **held_** (1 connections) — `src/io/FalconNvram.hpp`
+- **lastSecond_** (1 connections) — `src/io/FalconNvram.hpp`
+- **lastTick_** (1 connections) — `src/io/FalconNvram.hpp`
+- **stopped_** (1 connections) — `src/io/FalconNvram.hpp`
+- **synced_** (1 connections) — `src/io/FalconNvram.hpp`
+- **userWritten_** (1 connections) — `src/io/FalconNvram.hpp`
+- **DateTime** (1 connections)
 
 ## Relationships
 
-- [Community 10](Community_10.md) (22 shared connections)
-- [Community 292](Community_292.md) (8 shared connections)
-- [Community 102](Community_102.md) (6 shared connections)
-- [Community 228](Community_228.md) (6 shared connections)
-- [Community 594](Community_594.md) (5 shared connections)
-- [Community 428](Community_428.md) (4 shared connections)
-- [Community 76](Community_76.md) (4 shared connections)
-- [Community 462](Community_462.md) (4 shared connections)
-- [Community 371](Community_371.md) (4 shared connections)
-- [Community 98](Community_98.md) (4 shared connections)
-- [Community 548](Community_548.md) (3 shared connections)
-- [Community 36](Community_36.md) (3 shared connections)
+- [Community 177](Community_177.md) (18 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `src/core/Cpu68k.hpp`
-- `src/core/DebugReport.cpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Isp1160.hpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
+- `src/io/FalconNvram.cpp`
+- `src/io/FalconNvram.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 76 (45%)
-- INFERRED: 94 (55%)
+- EXTRACTED: 46 (94%)
+- INFERRED: 3 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

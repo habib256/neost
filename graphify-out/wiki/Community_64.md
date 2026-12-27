@@ -1,6 +1,6 @@
 # Community 64
 
-> 97 nodes
+> 99 nodes
 
 ## Key Concepts
 
@@ -10,11 +10,11 @@
 - **.mount()** (16 connections) — `src/io/FalconIde.hpp`
 - **.changeCdRom()** (13 connections) — `src/io/FalconIde.hpp`
 - **.updateIntrq()** (12 connections) — `src/io/FalconIde.hpp`
-- **.unmount()** (11 connections) — `src/io/FalconIde.hpp`
 - **cycles()** (11 connections) — `src/io/FalconIde.cpp`
 - **.loadBlock()** (10 connections) — `src/io/FalconIde.hpp`
 - **.powerOnUnit()** (10 connections) — `src/io/FalconIde.hpp`
-- **.dataLength()** (10 connections) — `src/io/CdRom.hpp`
+- **.serialize()** (10 connections) — `src/io/FalconIde.hpp`
+- **ideView()** (10 connections) — `src/core/DebugReport.cpp`
 - **.mountCdRom()** (9 connections) — `src/io/FalconIde.hpp`
 - **.present()** (9 connections) — `src/io/FalconIde.hpp`
 - **FalconIde::readData()** (9 connections) — `src/io/FalconIde.cpp`
@@ -29,35 +29,35 @@
 - **.readCycle()** (7 connections) — `src/io/FalconIde.hpp`
 - **.reschedule()** (7 connections) — `src/io/FalconIde.hpp`
 - **.writeData()** (7 connections) — `src/io/FalconIde.hpp`
-- *... and 72 more nodes in this community*
+- *... and 74 more nodes in this community*
 
 ## Relationships
 
-- [Community 102](Community_102.md) (13 shared connections)
-- [Community 53](Community_53.md) (12 shared connections)
-- [Community 103](Community_103.md) (11 shared connections)
-- [Community 292](Community_292.md) (8 shared connections)
+- [Community 541](Community_541.md) (14 shared connections)
+- [Community 548](Community_548.md) (10 shared connections)
+- [Community 103](Community_103.md) (9 shared connections)
+- [Community 53](Community_53.md) (8 shared connections)
+- [Community 6](Community_6.md) (8 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
 - [Community 80](Community_80.md) (7 shared connections)
-- [Community 548](Community_548.md) (6 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 899](Community_899.md) (6 shared connections)
 - [Community 217](Community_217.md) (4 shared connections)
-- [Community 371](Community_371.md) (4 shared connections)
-- [Community 593](Community_593.md) (4 shared connections)
-- [Community 76](Community_76.md) (4 shared connections)
-- [Community 13](Community_13.md) (4 shared connections)
-- [Community 604](Community_604.md) (4 shared connections)
+- [Community 728](Community_728.md) (4 shared connections)
+- [Community 48](Community_48.md) (4 shared connections)
 
 ## Source Files
 
 - `docs/HATARI_DIVERGENCES.md`
+- `src/core/DebugReport.cpp`
 - `src/io/Acsi.hpp`
-- `src/io/CdRom.hpp`
 - `src/io/FalconIde.cpp`
 - `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 223 (63%)
-- INFERRED: 133 (37%)
+- EXTRACTED: 227 (63%)
+- INFERRED: 132 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---
