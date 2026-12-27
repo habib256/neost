@@ -7,6 +7,10 @@ Bureau : GLFW, OpenGL et Dear ImGui.
 **Mode d’emploi** : lire les règles, trouver sa ligne dans « Router », ouvrir **ce** document (gros : viser la section par
 `grep -n '^#'`), puis lancer **ce** banc.
 
+**Correction de l’émulation ou révision d’un grade** — commencer par
+[les mesures et les cinq catalogues locaux](docs/HARDWARE_SOURCES.md#retrouver-une-preuve).
+Les originaux sous `extern/datasheets/` sont hors Git. Pour les chercher, utiliser `rg --no-ignore` dans ce dossier.
+
 ## Règles
 
 1. **Le silicium juge.** Un vrai Atari prime sur Hatari, Steem, MAME et le RTL. Deux émulateurs d’accord ne prouvent que
@@ -45,6 +49,8 @@ Avant d’instrumenter : le cas est-il déjà tranché ([études de cas](docs/CA
 | Mega STE : 16 MHz, cache | `core/Cpu68k`, `Blitter` | [Mega STE](docs/HATARI_MEGASTE_AUDIT.md) | `run_megaste_*` |
 | TT030 | `io/Tt*`, `Scc`, `Scu.hpp` | [TT030](docs/TT_BRINGUP.md), [héritages du ST](docs/HYPOTHESES_ST.md) | `run_tt_*` |
 | Falcon030 : VIDEL, DSP, crossbar | `core/Videl`, `Crossbar`, `io/Dsp56001*` | [Falcon030](docs/FALCON_BRINGUP.md), [héritages du ST](docs/HYPOTHESES_ST.md) | `run_falcon_*` |
+| Falcon030 de série, VIDEL, COMBEL, rafraîchissement, DMA et blitter | `core/Cpu68k`, `Videl`, `Blitter` | [Mesures Saleae et Exxos](docs/BUS_FALCON_MESURES.md), [tracé du VIDEL](docs/ATARI_FORUM_MESURES.md#videl-et-jeux-de-registres) | [Recompter les fronts](docs/BUS_FALCON_MESURES.md#refaire-les-comptages), `run_bus030_bench`, `run_nembench` |
+| Future CT60/CT63, 68060, ABE-60 et SDR-60 | [TODO](TODO.md) § 10 | [Schémas, chronogrammes et révisions](docs/CT60_SOURCES.md) | [Tests à préparer](docs/CT60_SOURCES.md#tests-du-68060-et-du-système) |
 | Linux/m68k, MMU, FPU | `core/Cpu68k`, `io/Fpu` | [linux/](linux/README.md) | `run_linux`, `run_fpu_oracles` |
 | Réseau, USB, MIDI, clés, imprimante | `io/Ne2000`, `Isp1160`, `src/net`, `audio/Midi*` | [extensions](docs/EXTENSIONS.md), [NetUSBee](docs/NETUSBEE.md) | `run_nat_sting`, `run_midi_sequencer`, `run_printer` |
 | « Ce titre plante ou s’affiche mal » | selon le diagnostic | [logiciels étalons](docs/TEST_SOFTWARE.md), [rustines](docs/RUSTINES.md) | `compare_titles`, `run_game_replay --only ID` |
@@ -63,6 +69,8 @@ Avant d’instrumenter : le cas est-il déjà tranché ([études de cas](docs/CA
 
 ### Je cherche une preuve ou un morceau de code
 
+- **Relevés sur machine** — [Atari-Forum](docs/ATARI_FORUM_MESURES.md) pour le 68000, le Mega STE, le YM et le Falcon.
+  [Bus et diagnostics Atari](docs/SILICIUM_MESURES.md) pour GLUE, DMA/ACSI, GAL et DSP.
 - **Code** : `graphify query "…"`, `graphify explain` ou `graphify path`, puis lire la source. La carte oriente, elle ne prouve
   rien. Vue d’ensemble : [index du wiki](graphify-out/wiki/index.md). [Commandes](docs/GRAPHIFY.md)
 - **Fiche, schéma, RTL** : `tools/setup_silicon_refs.sh` (dans `extern/`). **Mesures publiées** :
@@ -73,6 +81,10 @@ Avant d’instrumenter : le cas est-il déjà tranché ([études de cas](docs/CA
   [registre](docs/HW_VALIDATION.md).
 
 ## Grades
+
+Pour repérer les commentaires à relire, lancer `python3 tools/grade_census.py --details` et consulter
+[le recensement](docs/REFERENCE_LADDER.md#recensement-des-grades) et [le TODO](TODO.md) §§ 3, 5 et 10.
+Lire la pièce d’origine avant de relever un grade. Séparer la grandeur mesurée de l’explication qui reste à tester.
 
 | Grade | Source | Citer |
 | --- | --- | --- |

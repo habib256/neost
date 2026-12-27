@@ -4,6 +4,11 @@
 > chemins `/private/tmp/…` cités ci-dessous désignaient des brouillons de session qui
 > n'existent plus : les PDF se retrouvent par leur titre et leur SHA-256 (§ 3).
 
+> Complément du 27 décembre 2026. Les [sources CT60 et CT63](../CT60_SOURCES.md)
+> comprennent désormais les trois feuilles CT60 haute résolution, les treize
+> chronogrammes, les fiches de flash et les tests Motorola. Les mentions de
+> documents manquants ci-dessous décrivent la situation à la date de l’étude.
+
 Étude en lecture seule, 2026-12-05. Dépôt NeoST `main` @ `d8c74e9e` (0.7.1 préparée).
 Cœur : Moira vendorisé, épingle amont `5011f37ff0208e9d067494648c702f2d50cda5f1`
 (`extern/moira/NEOST_VENDOR.md:15-20`). Hatari local `extern/hatari` @ `36a8acf02bb3`

@@ -306,12 +306,16 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   logique d'un Falcon réel (redpixel, t=45254 p=484654, liens OneDrive publics) sur
   `FalconBLiTTER.zip` de Cyprian (p=484606, avec le source) ; ijor, p=484666 : « Blitter bus
   cycles take 5 clock cycles ». NeoST prend les valeurs du STE ([F], item « Câblage d'entrées
-  Falcon restant » du § 10). Rapatrier programme et traces, puis dater.
-- **Registre de version du blitter : $0040 ou $003F selon le fondeur** · P3 ⭘ — [A] tiers,
+  Falcon restant » du § 10). Programme et traces rapatriés. [A] [Relecture des trois copies continues](docs/BUS_FALCON_MESURES.md#blitter-continu-avec-et-sans-cache),
+  minimum et mode de 5 horloges entre AS, maximum de 58. Rejouer les trois cas dans NeoST
+  et confronter la reprise 65 + 63 sans cache aux fronts BR et BGACK.
+- **Première passe de BLITTST à 64 ou 63 accès** · P3 ⭘ — [A] tiers,
   ijor, t=40138 p=412763 (test qui compte les mots d'une passe non-HOG, une vingtaine de machines) :
   $003F sur les blitters SGS-Thomson C101643-011 (1040 STfm datecode 9018, 1040 STE datecode 8942,
   Mega STE, Mega ST 1), $0040 sur National MM9092V, IST et la plupart des STE. Hatari rend $003F,
-  MiST et MiSTer $0040. Choix du fondeur à exposer ou à documenter.
+  MiST et MiSTer $0040. [Le test lit le compteur X](docs/BUS_FALCON_MESURES.md#dma-et-blitter-du-st).
+  Sur un même STE, exxos obtient les deux résultats après échange du CPU. Vérifier la
+  phase BR après l’écriture de BUSY avant de lier le comportement à une référence de puce.
 - **Débit HOG/BLIT relevé par Cyprian** · P3 ⭘ — [A] tiers, t=26988 p=259999 (2014) : pour 52 Mo,
   Falcon 030 16 MHz HOG 17,9 s et BLIT 69,7 s ; 1040 STE HOG 26,5 s et BLIT 58,5 s. Rejouer avec
   son programme (à rapatrier) et comparer.
@@ -387,7 +391,9 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   (Hatari, NeoST) contre le 32ᵉ (MiSTery `dma.v`) ; ni l'archive des ASIC Atari ni le manuel TT ne
   décrivent la puce C025913. L'ID sans données relancé jusqu'au 5ᵉ index n'a pas encore été
   observé sur un titre (seul cas : Lethal Xcess disque 1, piste 79 face 1, jamais lu par la
-  recette). Tranche : la fiche ou le schéma du C025913.
+  recette). Les [traces ACSI de Zietz et le pilote AHDI](docs/SILICIUM_MESURES.md#dma-et-acsi)
+  permettent d’étudier le préchargement. Pour trancher le décompte, relever $FF8606 bit 1
+  pendant une écriture de deux secteurs sur ST ou retrouver le schéma du C025913.
 - **WD1772, restes de l'audit** · P3 ⭘ · [B] contre [D] — marqués `⚠ [B]` dans `src/io/Fdc.cpp` : $Dx annulé si une commande suit à moins de 16 µs. Deux écarts voulus protègent de vrais programmes : TR/SR écrits pendant BUSY (Delirious Demo IV) et commande remplacée pendant BUSY (Overdrive Demos). La fiche WD1772-02 (1986, p. 1-29, 1-31, 1-42) confirme ces trois écarts. (INTRQ de $D8 effaçable par toute commande : clos le 2026-12-26, relevé sur STF, Hatari `fdc.c:4557-4563`.) Même document, p. 1-28 : WPRT est échantillonné à la réception de la commande, NeoST le relit à chaque octet.
 - **DMA du ST, restes** · P3 ⏸ matériel · [B] contre [C] — bit 2 de `$FF8606` : _Data Request Inactive_ (HW Spec 1986, p. PDF 30), 0 chez NeoST parce que le diagnostic Field Service l'attend et qu'un STF ne le montre à 1 que quelques cycles ([A] rapporté, Hatari `fdc.c:5046-5050`) ; deux FIFO de 16 octets (Guide ACSI 1991 p. 11), une seule modélisée ; code d'erreur ACSI `$01` = « No Index » (p. 38), rendu pour un secteur introuvable.
 - **DMA du Falcon, lectures** · P3 ⭘ · [B] SDMA.TXT l. 522-627 — `$FF8606` (bits 15-5 nuls, état de la FIFO, sens), `$FF860F` (DISKCHNG, MDET), vidage par le bit 5 et octet haut `$FF8601` : non modélisés. À écrire avec un essai TOS 4 et NetBSD.
@@ -531,7 +537,7 @@ Récit, traces et recettes de chacun : [`docs/CASE_STUDIES.md`](docs/CASE_STUDIE
 ## 5. 🪜 Harnais et preuve — monter chaque verdict sur l'échelle
 
 Pour choisir un juge, consulter [l’échelle des références](docs/REFERENCE_LADDER.md)
-et [les relevés matériels et leur provenance](docs/HARDWARE_SOURCES.md).
+et [les cinq catalogues locaux et leur provenance](docs/HARDWARE_SOURCES.md#retrouver-une-preuve).
 **Règle du projet** : un programme ou un
 relevé publié librement sans licence se versionne tel quel, avec auteur, source et empreinte
 (`disks/etalons/<auteur>/README.txt`) ; exceptions : logiciel commercial, restriction écrite de
@@ -608,11 +614,11 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
   relevés connus viennent souvent de machines modifiées (Magnum, CT2A, Falcon à 95 MHz, VME).
 - **Recherches restées sans réponse** · P3 ⏸ source — sources et licences de HWTST ; identité de `FRACTAL.PRG` v2 (CENTEK) ; relevés d’analyseur logique associés à la page
   `ST_STE_Scanlines` de Troed ; documentation des tests
-  matériels de Steem SSE et notes de `SSEShifter.cpp` (piste la plus prometteuse) ; fils de mesures
-  d'exxosforum hors celui de Cyprian, pages de projets de chzsoft.de, fil EAB où Toni Wilen décrit la vérification de cputest sur le fer ; résultat du
+  matériels de Steem SSE et notes de `SSEShifter.cpp` (piste la plus prometteuse) ; données brutes
+  des [captures Exxos et de Zietz](docs/SILICIUM_MESURES.md), fil EAB où Toni Wilen décrit la vérification de cputest sur le fer ; résultat du
   test de Cyprian sur la lecture du compteur DMA du STE (t=24853) ; relevés de `blitemu`. Aucune
-  source trouvée pour : VIDEL et vidéo TT sur moniteur réel, SCSI, IACK des MFP et du SCC, chronogrammes synchronisés
-  du port hôte du DSP sur Falcon, vecteurs de test du DSP56001, palette vidéo à l’oscilloscope, contention
+  mesure trouvée pour le VIDEL et la vidéo TT sur moniteur réel, le SCSI, l’IACK des MFP et du SCC,
+  [le port hôte du Falcon avec adresse, R/W, HIGHZ et DSACK0 simultanés](docs/SILICIUM_MESURES.md#port-hôte-du-falcon), les vecteurs de test du DSP56001, la palette vidéo à l’oscilloscope, la contention
   DMA/vidéo du ST, LMC1992, RP5C15, disquette libre relue sur un vrai WD1772.
 
 ### 5.4 Instruments du harnais
@@ -632,14 +638,19 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
   the-st (122 identifiants stables) : un identifiant par document épinglé dans
   `setup_silicon_refs.sh`, et la liste des documents cités dans le code ou les docs mais jamais
   épinglés ni lus. Contrôle possible au palier fast, comme les ancres.
-- **Sources manquantes** · P2 ◐ — [annotations E restantes](docs/AUDIT_E_078.md). Commencer par le coût des rafales du VIDEL et la polarité mono sur Falcon.
+- **Sources manquantes** · P2 ◐ — reprendre le [recensement courant](docs/REFERENCE_LADDER.md#recensement-des-grades).
+  L’[audit de la 0.7.7](docs/AUDIT_E_078.md) conserve les essais proposés à l’époque.
+  Pour le DAC Pro Sound Designer [E] de [`setPortBDac`](src/core/YM2149.hpp), chercher un schéma
+  du réseau de résistances et mesurer la sortie au repos puis pour les codes 0, 128 et 255.
+  Pour le coût des rafales du VIDEL [F], partir des [captures du bus](docs/BUS_FALCON_MESURES.md#position-des-coupures).
 - **Octets et RAM absente sur ST** · P3 ⏸ matériel · [B] contre [B] — les manuels de service (STe § 2.5, 520/1040 p. PDF 12) donnent une bus error au-delà de la RAM et pour un octet dans un registre mot ; la Spec 1986 p. PDF 7 décrit un test de banque sans faute. NeoST ne faute pas. Tranche : une sonde sur un ST de 512 Kio.
 - **Citations à vérifier** · P2 ◐ — Relire les [D] et [F] signalés par `python3 tools/grade_census.py --details`.
   La recherche textuelle peut manquer une référence qui précède le marqueur ou une mesure formulée autrement.
 
 > **Les références se bâtissent** : `extern/hatari`, `extern/fx68k`, `extern/mistery`,
 > `extern/mame` (les seuls fichiers cités) et `extern/datasheets` sont gitignorés, absents d'une machine fraîche. `tools/setup_hatari.sh` et
-> `tools/setup_silicon_refs.sh` les rapatrient à leur épingle.
+> `tools/setup_silicon_refs.sh` rapatrient leurs références épinglées. Les [collectes locales](docs/HARDWARE_SOURCES.md#retrouver-une-preuve)
+> restent dans l’arbre de travail où elles ont été réunies.
 > → [`docs/HATARI_AUTOMATION.md`](docs/HATARI_AUTOMATION.md)
 
 ### 5.5 Tenue des grades — dette de preuve et méthode
@@ -1288,9 +1299,15 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   - ajouter les vues du 68040 au débogueur (registres MMU et ATC), les réglages CPU et fréquence à la page Machine du GUI, puis exposer le profil dans libretro et sur Android (la barre d'outils et la page web le proposent depuis le 2026-12-09, modèle « Falcon 040 ») ;
   - étendre le banc du cœur avec RandomUAE en mode 68040 et ajouter un programme flottant sous FPSP040 qui vérifie la reprise après une instruction émulée par le logiciel.
 - **Falcon à 68060 : socle Moira puis CT60/CT63** · P3 ⏸ cœur — reprendre les étapes de l'étude r9 dans cet ordre.
+  [Sources, schémas, chronogrammes et contrôles SPD](docs/CT60_SOURCES.md). Identifier les
+  versions ABE et SDR sur la machine de référence avant de régler le délai de TEA.
   1. Implémenter et valider dans Moira le modèle 68060, ses trames, sa MMU et son FPU, avec les tests Motorola et les tests différentiels disponibles.
   2. Démarrer EmuTOS 512 Kio sur un Falcon générique avec `060sp.prg` et vérifier la reprise d'état.
   3. Modéliser la carte CT60/CT63 selon le guide de Czuba [B] : plan mémoire, flash, SPD et bascule 030/060 ; vérifier le démarrage du CT60 TOS, puis dater les accès à la carte mère sur une carte réelle [F]. Cible demandée par l'auteur (2026-12-12) : une vraie CT60/CT63, avec ses registres, son horloge réglable, sa NVRAM et sa SDRAM, à la place du « Falcon + 68040 générique ». Dépend de l'étape 1, donc de Moira.
+- **Rafraîchissement DRAM du Falcon** · P2 ◐ — [A] [417 776 événements CBR](docs/BUS_FALCON_MESURES.md#rafraîchissement-en-st-ram)
+  donnent 192 horloges en moyenne à 16 MHz et 96 à 8 MHz. Dans `refreshWait16`, remplacer le modèle
+  8/250 [F] après avoir séparé le coût marginal du rafraîchissement et les attentes vidéo.
+  Rejouer les cas avec et sans attente DRAM, puis vérifier NemBench.
 - **Afterburner040** · P3 ⏸ source — obtenir un manuel, un schéma ou un relevé de carte pour établir le plan FastRAM, les registres et l'arbitrage du bus. Les pilotes `AB40_*.PRG` peuvent préciser le contrat logiciel [C].
 - **Démos Falcon et TT : titres restants du corpus** · P2 ⏸ matériel · [F → A] — mesurer la
   hauteur du premier plasma de Chaos A.D. sur un Falcon030 RGB. Capturer le champ entier
@@ -1307,6 +1324,9 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
 - **Cycles de bus du 68030 sur le Falcon et le TT** · P2 ◐ · [F → A/B] — Dater sur Falcon la ROM (U56-3/4), les E/S (DTACK du COMBEL et du MFP ; GAL lues, `F030_GALs_Amsdon.zip`) et le port DSP. Lockup fournit un flux graphique pour relever HEN, DSACK0 et les données du port à la suite du correctif de prélecture HTDE. Sur TT, dater les rafales TT-RAM (U111/U112), la ROM, les E/S et les tranches ST-RAM hors affichage. Mesurer aussi l’attente MFP et PSG, estimée à 500 ns, et la phase de l’horloge E de l’ACIA. Confronter les boucles au matériel ou aux équations des GAL et préserver le calage d’Entracte. [Banc](tools/run_bus030_bench.py)
 - **68030 : durée réelle des multiplications et divisions** · P3 ⭘ · [F] — les autres familles, MUL.L et DIV suivent le tableau du manuel depuis le 2026-12-27 ([noyau](extern/moira/NEOST_VENDOR.md)), mais il ne donne là que des maxima (§ 11.6.8, renvoi « + »). MUL.W vaut 27 horloges, entre les 28 du manuel et les 26 d'un Falcon de série pour MULU #2 ([A] rapporté, NemBench 2.1). Tranché par une boucle de MULU, MULS, DIVU et DIVS à opérandes choisis, chronométrée sur un Falcon. Restent sur la colonne 68020 : CHK, CHK2, CMP2, champs de bits, CAS et MOVES. CoreMark Falcon 16 MHz ST haute : 6,041 contre 6,49 sur le fer.
 - **Contention vidéo de la ST-RAM du Falcon** · P2 ◐ — les rafales du VIDEL retardent les accès du 68030 à la ST-RAM. NemBench 640 × 400 RGB donne en True Color 83,5 % du débit monochrome en lecture, 79,2 % en écriture et 80,3 % en copie, contre 75 % sur le Falcon de Xerus. Relever sur le matériel la phase des rafales par rapport à HDB, le remplissage du FIFO et les délais de reprise CPU avant d’affiner l’arbitrage.
+  [A] Deux captures VGA donnent chacune [3 600 rafales avec deux RAS](docs/BUS_FALCON_MESURES.md#position-des-coupures)
+  et trois horloges supplémentaires entre les CAS extrêmes. [F] Décaler la base vidéo
+  de quatre octets et vérifier la phase des coupures supposées tous les 4 Kio.
 - **Écart CoreMark du TT en ST-RAM** · P2 ◐ — [A] CoreMark « TT, ran from ST-RAM » 8,70, NeoST 10,379 sous EmuTOS (+19,3 %) et 8,362 sous TOS 3.06 UK avec le lanceur officiel (−3,9 %) ; [A] NemBench, TT de dexterslab, lp, Moulinaie et Cyprian : ST-RAM 7,867 Mo/s en lecture et en écriture. Le banc NemBench donne 7,876 Mo/s en lecture et en écriture et 3,947 en copie, à 0,12 % près du fer. Comparer sur TT les [sondes de pile et de données](docs/PERFORMANCE.md#influence-de-la-pile-et-des-données), avec la même ROM et les mêmes caches.
 - **Recouvrement tête/queue du 68030** · P3 ⭘ — [B] UM § 11.3 : la queue d'une instruction recouvre la tête de la suivante ; Moira compte en séquence. Effet attendu faible (le Falcon de série fait ~3,9 horloges par `move.w (a0),Dn` en cache, NeoST 4,0) ; à reprendre après les familles d'instructions.
 - **TT030 et Falcon030 hors du bureau : essais réels** · P3 ⭘ — proposés depuis le 2026-12-04 par l'APK, la page web, la borne et tous les paquets, avec l'EmuTOS 512 Kio ([guide](docs/FALCON_BRINGUP.md#interfaces)). Restent :

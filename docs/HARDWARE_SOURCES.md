@@ -1,9 +1,55 @@
 # Sources de test relevées sur le fer
 
-*Inventaire des sources de grade A (et de ce qui en tient lieu) pour l'Atari ST, STE, Mega ST,
-Mega STE, TT030 et Falcon030, au-delà des tests BLiTTER de Cyprian. Ce qui reste à faire avec
-elles vit au [`TODO.md`](../TODO.md) § 5, « Sources de grade A à exploiter ». Ce document décrit
-les sources ; il ne liste pas l'ouvert.*
+## Retrouver une preuve
+
+Pour corriger l’émulation ou réviser un [grade](../CLAUDE.md#grades), choisir la machine
+et le signal, puis ouvrir le relevé d’origine. Les cinq dossiers ci-dessous se trouvent
+sous `extern/datasheets/`. Chacun contient un `index.html` pour la lecture et des tables
+TSV pour la recherche. Les chemins des pièces se lisent depuis le dossier du catalogue.
+
+| Question | Étude et limites de la preuve | Dossier local et point d’entrée |
+|---|---|---|
+| 68000, exceptions, Timer B, HWTST, Mega STE, YM, WD1772 ou VIDEL en RGB | [Mesures Atari-Forum](ATARI_FORUM_MESURES.md) et [contrôles reproductibles](ATARI_FORUM_MESURES.md#rejouer-les-contrôles) | `atari-forum/` · `inventaire.tsv`, `complements.tsv`, `suite.tsv`, `silicium.tsv`, `retours.tsv` |
+| GLUE, DMA/ACSI du STE, GAL, DSP ou diagnostics Atari | [Signaux et diagnostics](SILICIUM_MESURES.md), dont [les deux chemins dans U68](SILICIUM_MESURES.md#deux-chemins-dans-u68) | `silicium/` · `inventaire.tsv` |
+| Arbitrage du Falcon, rafales VIDEL, rafraîchissement, blitter ou DMA du ST | [Mesures du bus](BUS_FALCON_MESURES.md) et [relecture des captures](BUS_FALCON_MESURES.md#refaire-les-comptages) | `exxos/` · `discussions.tsv`, `sources.tsv`, `mesures/sources.tsv` |
+| Future CT60 ou CT63, horloge, flash, SDRAM, cartes filles | [Architecture](CT60_SOURCES.md) et [chronogrammes de Czuba](CT60_SOURCES.md#arbitrage-et-chronogrammes) | `ct60/complements/` · `sources.tsv`, `fronts.tsv` |
+| Versions des CPLD et recherches des originaux | [Matrices JEDEC](CT60_SOURCES.md#identifier-les-fichiers-de-programmation), [recherche des sources ABE-60 et SDR-60](CT60_SOURCES.md#où-en-sont-les-sources-abe-60-et-sdr-60) et [état du tracé du VIDEL](ATARI_FORUM_MESURES.md#videl-et-jeux-de-registres) | `ct60/controleurs/` · `versions.tsv`, `provenances.tsv`, `depots.tsv`, `lectures.tsv` |
+
+Les originaux Saleae viennent d’Atari-Forum. Lire `atari-forum/15-Falcon-bus/captures.tsv`
+pour les corrections de câblage et `atari-forum/26-Saleae/canaux.tsv` pour les voies.
+Les chemins de `exxos/mesures/sources.tsv` sont relatifs à **`atari-forum/`**.
+Les pièces de la CT60 concernent une carte accélératrice. Pour le Falcon030 de série,
+partir des [mesures du bus](BUS_FALCON_MESURES.md).
+
+Depuis la racine de NeoST, ces trois commandes retrouvent les annotations à relire,
+les inventaires citant un auteur ou un fichier, puis les valeurs mesurées.
+
+```sh
+python3 tools/grade_census.py --details
+rg --no-ignore -il -g '*.tsv' 'redpixel|ABE_V7A' extern/datasheets/
+cat extern/datasheets/exxos/mesures/refresh.tsv
+```
+
+Les collectes restent **hors Git**. Si elles manquent dans un autre arbre de travail,
+repérer le dépôt qui les contient avec `git worktree list`. Le script
+`tools/setup_silicon_refs.sh` récupère les références qu’il énumère, sans recréer ces
+cinq catalogues. Pour contrôler un dossier, y lancer `shasum -a 256 -c SHA256SUMS`
+ou utiliser `SHA256SUMS.txt` dans `atari-forum/` et `silicium/`.
+
+### Avant de changer un grade
+
+Consulter le [TODO](../TODO.md) § 3 pour la puce, § 5 pour les preuves et § 10 pour
+le Falcon. Distinguer [le grade du commentaire et la référence du banc](REFERENCE_LADDER.md).
+Le [recensement](REFERENCE_LADDER.md#recensement-des-grades) aide à trouver les citations
+fragiles. Il ne valide ni le contenu de la source ni son application à une autre machine.
+
+| Point du code | Observation sur le Falcon030 de redpixel [A] | Ce qui reste à vérifier [F] |
+|---|---|---|
+| `refreshWait16` dans `src/core/Cpu68k.cpp` | [Période moyenne du rafraîchissement](BUS_FALCON_MESURES.md#rafraîchissement-en-st-ram) de 192 horloges à 16 MHz, 96 à 8 MHz | Isoler le coût pour le CPU avant de modifier le délai. `run_nembench.py` compare le débit global. |
+| `Videl::ramWait16` | [Trois horloges supplémentaires](BUS_FALCON_MESURES.md#position-des-coupures) entre les CAS extrêmes sur les rafales coupées | [Décaler la base vidéo](BUS_FALCON_MESURES.md#essai-discriminant-sur-la-base-vidéo) pour tester la frontière supposée de 4 Kio. |
+| `Blitter::noteCpuBusAccess` | [Séquences de 65 puis 63 accès](BUS_FALCON_MESURES.md#blitter-continu-avec-et-sans-cache) sans cache, copie continue | Dater la reprise par BR, BGACK et AS. Le [test du STE](BUS_FALCON_MESURES.md#dma-et-blitter-du-st) porte sur une autre machine. |
+
+## Inventaire initial
 
 Recherche du 2026-12-10, synthèse de cinq notes (vidéo et GLUE, CPU et bus, son et E/S, TT et
 Falcon, collections et communautés). Chaque affirmation sur le matériel porte son grade NeoST :
@@ -56,6 +102,22 @@ le [tracé du WD1772 et les tables de Troed](ATARI_FORUM_MESURES.md#wd1772-et-gl
 La section 32 réunit le [banc BLITTIME et les 390 mesures du Mega STE](ATARI_FORUM_MESURES.md#blittime-sur-mega-ste).
 La section 33 contient les [quatre tables d’exceptions du STE](ATARI_FORUM_MESURES.md#exceptions-du-68000-sur-ste).
 La section 34 indique les recherches encore ouvertes et les versions écartées.
+
+**Bus et diagnostics Atari.** Le [complément sur le silicium](SILICIUM_MESURES.md)
+réunit les chronogrammes du port hôte Falcon, de DTACK sur GLUE Ricoh et du DMA ACSI
+sur STE. Les sources Atari de CHNLTST et du diagnostic Falcon 1.21 complètent ces
+mesures. Ouvrir `extern/datasheets/silicium/index.html` pour retrouver les originaux.
+Le test SCSI de CHNLTST écrase les 254 derniers secteurs du disque.
+
+**Exxos et mesures du Falcon.** Le [dossier du bus](BUS_FALCON_MESURES.md) distingue
+les chronogrammes du forum, les corrections de câblage Atari et la relecture des treize
+captures Saleae de redpixel publiées sur Atari-Forum. Le dossier local
+`extern/datasheets/exxos/index.html` permet de retrouver les pièces.
+
+**CT60 et CT63.** Les [schémas, registres et tests de démarrage](CT60_SOURCES.md)
+s’appuient sur les guides successifs de Czuba et les sources de CT60TOS.
+Ouvrir `extern/datasheets/ct60/complements/index.html` pour les schémas et
+`extern/datasheets/ct60/controleurs/index.html` pour les versions compilées.
 
 **Les suites libres.** Leurs attendus viennent d'un émulateur.
 
@@ -506,7 +568,7 @@ un [A] masque un [E].
 
 Les étapes réalisables sans permission, les auteurs à solliciter (constats seulement, sans
 engagement public) et les recherches restées sans réponse sont au [`TODO.md`](../TODO.md) § 5,
-« Sources de grade A à exploiter ».
+« Harnais et preuve ».
 
 ## Vidéos de vrais Atari : VideoDB de DHS (2026-12-12)
 
