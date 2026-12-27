@@ -8,6 +8,26 @@ l'ordre inverse. Version courante : **0.7.9**.
 
 ## Après la 0.7.9
 
+- **Durées du 68030 au tableau du manuel (2026-12-27)**. Après MOVE, les autres
+  instructions courantes du TT et du Falcon quittent la colonne du 68020, qui
+  comptait une horloge de trop par accès mémoire : ADD, SUB, AND, OR, EOR, CMP,
+  TST, CLR, NEG, NOT, Scc, LEA, PEA, MOVEM, manipulations de bits. Les décalages ne
+  s'allongent plus avec le nombre de bits. GEMBench 6 sur TT : le blitting passe de
+  +13 et +17 % à +3 et −4 % du temps réel ; sur Falcon, VDI Graphics de +7 à +2 %.
+  Multiplications et divisions suivent les maxima du manuel, DIVS.L et DIVU.L
+  séparées. Quelques essais s'éloignent un peu du fer et CoreMark perd 1 % sur Falcon.
+- **CI de la page web (2026-12-27)**. Le contrôle des menus attendait huit démos
+  dans `/disks/` ; la Megademo est passée à un lien le 24 décembre et la CI échouait
+  depuis. La liste attendue vient maintenant du manifeste livré. L'étape portait le nom
+  de FreeMiNT, dont le disque démarrait pourtant : elle dit maintenant ce qu'elle teste.
+- **CI Steem SSE (2026-12-27)**. SourceForge a remplacé le module libretro 4.2.1 R2 par
+  le R4 : adresse et SHA-256 mis à jour. Les mesures publiées restent celles du R2.
+- **Trois questions closes sans changement (2026-12-27)**. NFSR du blitter : le
+  schéma ST-4082 donne raison à NeoST contre le manuel. *Infinite Live of the
+  Blitter* : le nuage de points et le scroll qui clignote viennent d'une
+  interruption de la démo. *Punish Your Machine* : le logo devant le texte est
+  voulu.
+
 - **Le matériel d'après les documents d'Atari (2026-12-26)**. Une trentaine de
   schémas, fiches et manuels d'époque ont été relus en image, et leurs
   empreintes ajoutées à `tools/setup_silicon_refs.sh`. Là où ils

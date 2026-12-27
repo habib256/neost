@@ -872,7 +872,7 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Démarrer FreeMiNT sur le disque livré par le Web
+      - name: Banc web — premier chargement, fichiers à la demande, FreeMiNT, profils
         run: node tools/check_web_jspi.mjs --only firstload,ondemand,ocean,stt,profiles
 
       # Disques GEMDOS de la page (C:/D: gardés dans IndexedDB, archives, liens de cours)

@@ -2184,10 +2184,14 @@ async function main() {
       await loadPage(cdp, base, '?machine=st&mem=1m', {});
       const menus = await cdp.ev(`[Array.from(document.getElementById('diskSel').options).map((o) => o.value),
         Array.from(document.getElementById('romSel').options).map((o) => o.value),
-        DEMOS.filter((d) => d.file && /^\\/disks\\//.test(d.file)).map((d) => d.file)]`);
+        DEMOS.filter((d) => d.file && /^\\/disks\\//.test(d.file)).map((d) => d.file),
+        Object.keys(NEOST_MANIFEST.files).filter((k) => k.startsWith('/disks/') && k !== '/disks/diskA.st')]`);
       const wantRoms = ['192', '256', '512'].flatMap((k) => ['us', 'fr'].map((c) => `/roms/etos${k}${c}.img`));
       console.log(`[web-jspi] ondemand: menus ${menus[0].length} floppies, ${menus[1].length} ROMs`);
-      check(menus[2].length >= 8 && menus[2].every((f) => menus[0].includes(f)) &&
+      // La liste attendue vient du manifeste livré, sans diskA.st que le menu écarte : le seuil écrit ici (8 démos) a périmé le
+      // 2026-12-24, quand la Megademo est passée de /disks/ à un lien.
+      check(menus[3].length > 0 && menus[3].every((f) => menus[0].includes(f)) &&
+            menus[2].length > 0 && menus[2].every((f) => menus[3].includes(f)) &&
             menus[0].includes('/disks/cubase_lite.st') && wantRoms.every((r) => menus[1].includes(r)),
             'menus list every bundled floppy and ROM before any download');
       const early = srv.log.map((e) => e.path);

@@ -51,7 +51,7 @@ Constats d'agents, vérifiés dans les deux codes seulement quand c'est dit. Ord
 
 Le cœur libretro de Steem dépend de Windows et de DirectX (« TODO: Linux core », `libretro-core.cpp`). Le workflow
 [Steem SSE](../.github/workflows/steem.yml) produit les mires NeoST sous Linux, puis les compare sous
-Windows avec le [module officiel 4.2.1 R2](https://sourceforge.net/projects/steemsse/files/Steem%20SSE%204.2/v4.2.1/).
+Windows avec le [module officiel 4.2.1 R4 (R2 jusqu'au 2026-12-25, retiré de SourceForge)](https://sourceforge.net/projects/steemsse/files/Steem%20SSE%204.2/v4.2.1/).
 Le SHA-256 de l’archive est contrôlé avant extraction. Chaque modèle a son propre processus.
 Le module utilise son EmuTOS intégré, NeoST celui du dépôt. Les deux lancent le même programme libre
 dans AUTO sur une disquette temporaire. Aucune ROM Atari nécessaire.

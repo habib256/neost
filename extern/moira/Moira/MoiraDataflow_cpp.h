@@ -1870,7 +1870,11 @@ Moira::penaltyCycles(u16 ext) const
 
     if constexpr (C == Core::C68020 && (M == Mode::IX || M == Mode::IXPC)) {
 
-        if (ext & 0x100) return delay[ext & 0x3F];
+        // NEOST : [B] MC68030 UM 3e éd. § 11.6.1 p. 11-27 et 11.6.3 p. 11-31, cas cache, au-delà
+        // de (B), 6 horloges : (d16,B) +2, (d32,B) +6, ([B]) +4, ([B],od) +6, ([d16,B]) +6, etc.
+        // La colonne 68020 compte une horloge de plus pour chaque indirection.
+        eaFull = ext & 0x100;
+        if (eaFull) return delay[ext & 0x3F] - (is68030() && (ext & 3) && delay[ext & 0x3F] ? 1 : 0);
     }
 
     return 0;

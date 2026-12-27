@@ -37,12 +37,14 @@ TOLERANCE = 2.0                                           # écart admis, en %
 # Écarts connus, en %, à 1,5 point près : ce qui reste à expliquer, docs/TT_BRINGUP.md et docs/FALCON_BRINGUP.md.
 KNOWN_MARGIN = 1.5
 KNOWN = {
-    "falcon": {"VDI Graphics": 7.1, "RAM Access": -3.6, "VDI Enquire": 3.6},
-    "tt": {"GEM Dialog Box": -3.2, "VDI Text Effects": -3.1, "GEM Window": -7.4, "Float Math": -22.2, "ROM Access": 12.2,
-           "Blitting": 13.1, "VDI Scroll": -2.4, "Justified Text": -4.4},
-    "ttcache": {"GEM Dialog Box": 4.1, "VDI Text": 3.7, "VDI Text Effects": 2.3, "VDI Small Text": 2.4, "VDI Graphics": 2.9,
-                "GEM Window": 20.7, "RAM Access": 2.6, "ROM Access": -9.0, "Blitting": 17.2, "VDI Scroll": 3.4,
-                "Justified Text": 4.2, "VDI Enquire": -2.2, "ALT RAM": -13.9,
+    # Relevé du 2026-12-27, durées du 68030 prises au tableau du manuel (extern/moira/NEOST_VENDOR.md).
+    "falcon": {"GEM Dialog Box": -2.4, "VDI Text": -2.1, "VDI Graphics": 2.1, "RAM Access": -4.7, "VDI Enquire": 2.3},
+    "tt": {"GEM Dialog Box": -3.2, "VDI Text": -2.7, "VDI Text Effects": -3.4, "VDI Small Text": -2.6, "VDI Graphics": -2.6,
+           "GEM Window": -7.4, "Float Math": -22.2, "RAM Access": 3.9, "ROM Access": 12.2, "Blitting": 3.3,
+           "VDI Scroll": -2.9, "Justified Text": -4.2},
+    "ttcache": {"GEM Dialog Box": 3.7, "VDI Text": 2.4, "VDI Graphics": 2.4, "GEM Window": 20.7, "RAM Access": 3.0,
+                "ROM Access": -9.0, "Blitting": -3.7, "VDI Scroll": 2.7, "Justified Text": 3.3, "VDI Enquire": -2.6,
+                "ALT RAM": -15.1,
                 # 7,29 s : le double de NeoST. Le cavalier W101 « SPEED » (CA400961 rév. K, note 3) met le coprocesseur à
                 # 16 ou 32 MHz ; à 16 MHz l'écart serait de -1,8 %, celui du Falcon. NeoST garde 32 MHz, le défaut d'Atari.
                 "Float Math": -50.9},

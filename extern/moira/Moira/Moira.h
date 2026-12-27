@@ -132,16 +132,6 @@ protected:
 
     CycleBudget budget {};
 
-    // Difference from the 68020 compare tables (MC68030UM 11.6.1 and 11.6.8).
-    // For indexed modes, the extension word is still in IRC before readOp.
-    template <Mode M> int cmpEaAdjustment030() const {
-        if (cpuModel != CPUModel::M68030 && cpuModel != CPUModel::M68EC030) return 0;
-        if constexpr (M == Mode::IX || M == Mode::IXPC) return (queue.irc & 0x0100) ? 0 : -1;
-        if constexpr (M == Mode::AI || M == Mode::PI || M == Mode::PD ||
-                      M == Mode::DI || M == Mode::DIPC) return -1;
-        return 0;
-    }
-    
     // Current value on the IPL (Interrupt Priority Level) pins
     u8 ipl {};
 
@@ -250,6 +240,51 @@ protected:
     template <Mode M, Size S> static constexpr int moveCache030(int fromReg, int fromEa) {
         return feaCache030<M, S>() + ((M == Mode::DN || M == Mode::AN) ? fromReg : fromEa);
     }
+    // NEOST : mêmes tableaux pour les autres familles (relevé du 2026-12-27, 23 gestionnaires).
+    // [B] MC68030 UM 3e éd., cas cache : fiea § 11.6.2 p. 11-28 (immédiat .B/.W, puis .L, devant
+    // l'adresse) et cea § 11.6.3 p. 11-31 (calcul d'adresse sans lecture). Le format complet de l'extension y
+    // ajoute la pénalité de penaltyCycles. [F] (d16,PC) suit (d16,An) dans fiea, que le tableau
+    // nomme seul.
+    template <Mode M, Size S> static constexpr int fieaCache030() {
+        constexpr bool l = S == Long;
+        if constexpr (M == Mode::DN || M == Mode::AN) return l ? 4 : 2;
+        else if constexpr (M == Mode::AI) return l ? 4 : 3;
+        else if constexpr (M == Mode::PI) return l ? 7 : 5;
+        else if constexpr (M == Mode::PD) return 4;
+        else if constexpr (M == Mode::DI || M == Mode::DIPC) return l ? 6 : 4;
+        else if constexpr (M == Mode::AW || M == Mode::AL) return l ? 8 : 6;
+        else if constexpr (M == Mode::IX || M == Mode::IXPC) return l ? 10 : 8;
+        else return feaCache030<M, S>();
+    }
+    template <Mode M> int ceaCache030() const {
+        if constexpr (M == Mode::DN || M == Mode::AN) return 0;
+        else if constexpr (M == Mode::IX || M == Mode::IXPC) return eaFull ? 6 : 4;
+        else if constexpr (M == Mode::AL) return 4;
+        else return 2;     // (An), (An)+, -(An), (d16,An), (d16,PC), (xxx).W
+    }
+    // ciea § 11.6.4 p. 11-33, second mot d'instruction (.W) devant l'adresse : MOVEM.
+    template <Mode M> int cieaWord030() const {
+        if constexpr (M == Mode::AI || M == Mode::PD) return 2;
+        else if constexpr (M == Mode::AL) return 6;
+        else if constexpr (M == Mode::IX || M == Mode::IXPC) return eaFull ? 8 : 6;
+        else return 4;     // (An)+, (d16,An), (d16,PC), (xxx).W
+    }
+    // jea § 11.6.5 p. 11-35 : JMP.
+    template <Mode M> static constexpr int jeaCache030() {
+        if constexpr (M == Mode::DI || M == Mode::DIPC) return 4;
+        else if constexpr (M == Mode::IX || M == Mode::IXPC) return 6;
+        else return 2;     // (An), (xxx).W, (xxx).L
+    }
+    // Multiplications et divisions, § 11.6.8 p. 11-41 : MUL.L 44, DIVS.W 56, DIVU.W 44, DIVS.L 90,
+    // DIVU.L 78, plus fea (.W) ou fiea (.L, second mot d'instruction). [B] Ce sont des maxima, le
+    // temps réel dépend des données ; la règle n'est pas publiée.
+    // MUL.W : 28 au plus d'après ce tableau, mais 26 sur un Falcon de série pour MULU.W #2 (NemBench 2.1,
+    // 0,616 Mips à 16 MHz, [A] rapporté, Xerus, atari-forum p. 212022). [F] 27, entre les deux :
+    // tranché par une boucle de MULU et MULS à opérandes choisis sur un Falcon.
+    static constexpr int mulWord030 = 27;
+    // Format complet de l'extension du dernier mode indexé calculé (penaltyCycles).
+    // Transitoire à une instruction, hors état.
+    mutable bool eaFull {};
     // NEOST : forme « fetch immediate effective address » (fiea, MC68030 UM § 11.6.2) de la
     // prochaine lecture d'opérande : 0 = fea (§ 11.6.1), 1 = immédiat .B/.W ou second mot
     // d'instruction (MULS.L, DIVS.L, CMP2…), 2 = immédiat .L. Posé par le gestionnaire juste

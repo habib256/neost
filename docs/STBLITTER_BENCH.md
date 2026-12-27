@@ -52,10 +52,16 @@ d'abord, puis le RTL d'un bloc « fort », à titre provisoire. La netlist est S
 |---|---|---|---|
 | SMUDGE en HOP 0 | Source non lue | Source lue, résultat inchangé | [B] feuille 1, HOP<1> OU SMUDGE |
 | Adresse source relue en plein mot | Avance en fin de mot | Avance avec la lecture | [D] `bltCounters` |
-
 | Fenêtre qui coûte un accès à la tranche | 4 cycles après le 64ᵉ accès CPU | 2 cycles : seul l'accès qui suit sans cycle interne compte | [D] fx68k + `stBlitter.sv` ; [B] feuille 1 pour le compteur, § 5.2.2 pour le mécanisme |
 | Accès CPU retenu par la prise de bus | Hors des 64 du CPU | Compté : tout front d'AS compte | [B] feuille 1, compteur cadencé par AS, remis à zéro par BUSY |
 | Crédit de cycles recouverts | Absorbait l'accès retenu, qui durait 0 cycle | Ne couvre que des cycles internes | [D] banc `gap2_exg` |
+
+**NFSR et lecture de la destination (2026-12-27).** Le manuel du BLiTTER (17 juin 1987, § 3, p. PDF 9) annonce,
+avec NFSR, un read-modify-write au dernier mot quel que soit ENDMASK. [B] ST-4082 ne le montre pas : feuille 4, la
+demande de lecture /FDR (P4022) ne vient que des verrous « masque différent de $FFFF » (P4009, P4018, P4024) ;
+feuille 1, NFSR ne supprime que la lecture de la source (P1060, P1008) ; feuille 2, il commande le décalage du
+tampon (P2021). NeoST et `stBlitter.sv` suivent le schéma, et le programme `nfsr` du banc garde ce cas. Réserve :
+une révision antérieure de la puce, que le manuel décrirait, n'est pas exclue.
 
 Le tableau qui en résulte, tranche après tranche, à +k cycles entre deux accès du CPU :
 

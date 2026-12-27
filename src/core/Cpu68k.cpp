@@ -1412,13 +1412,10 @@ public:
         else counted = next ? 0 : 2;
         // MOVEM, [B] MC68030 UM § 11.6.7, p. 11-39 : 8+4n en lecture, où deux attentes par registre se perdent dans le
         // calcul interne ; 4+2n plus les attentes en écriture, là où Moira compte 4+4n. Un registre a donc déjà payé 4
-        // horloges. § 11.6.4, p. 11-32 : l'adresse (An)+ en coûte 4 de plus, que Moira ne compte pas.
-        // [F] En écriture, 2 : ces 4 moins les 2 que la formule retire.
+        // horloges. Le calcul d'adresse (ciea, § 11.6.4, p. 11-33) est dans la colonne de Moira (patch NeoST du
+        // 2026-12-27), comme les 2 horloges que la formule d'écriture retire au-delà de deux attentes.
         const auto op = getIRD();
-        if (!fetch && !next && s.inExecute && (op & 0xFB80) == 0x4880 && (op & 0x38) >= 0x10) {
-            counted = 4;
-            if (s.b030Seq != s.instrSeq || s.b030Kind == 3) clocks += write ? 2 : 4;
-        }
+        if (!fetch && !next && s.inExecute && (op & 0xFB80) == 0x4880 && (op & 0x38) >= 0x10) counted = 4;
         if (trace030Access()) {
             std::fprintf(stderr, "HT030 BUS clk=%lld addr=%08X %c bytes=%d duration=%d tableCredit=%d\n",
                          static_cast<long long>(getClock()), unsigned(a), write ? 'W' : fetch ? 'I' : 'R',
