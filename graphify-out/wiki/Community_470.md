@@ -1,41 +1,45 @@
 # Community 470
 
-> 19 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **DebugView** (19 connections) — `src/io/Ncr5380.hpp`
-- **array** (2 connections)
-- **arbitration** (1 connections) — `src/io/Ncr5380.hpp`
-- **busyError** (1 connections) — `src/io/Ncr5380.hpp`
-- **cdb** (1 connections) — `src/io/Ncr5380.hpp`
-- **endOfDma** (1 connections) — `src/io/Ncr5380.hpp`
-- **icr** (1 connections) — `src/io/Ncr5380.hpp`
-- **initiatorMask** (1 connections) — `src/io/Ncr5380.hpp`
-- **input** (1 connections) — `src/io/Ncr5380.hpp`
-- **irq** (1 connections) — `src/io/Ncr5380.hpp`
-- **mode** (1 connections) — `src/io/Ncr5380.hpp`
-- **offset** (1 connections) — `src/io/Ncr5380.hpp`
-- **opcode** (1 connections) — `src/io/Ncr5380.hpp`
-- **output** (1 connections) — `src/io/Ncr5380.hpp`
-- **phase** (1 connections) — `src/io/Ncr5380.hpp`
-- **selectEnable** (1 connections) — `src/io/Ncr5380.hpp`
-- **selecting** (1 connections) — `src/io/Ncr5380.hpp`
-- **target** (1 connections) — `src/io/Ncr5380.hpp`
-- **tcr** (1 connections) — `src/io/Ncr5380.hpp`
+- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
+- **.data()** (3 connections) — `tests/acsi_transfer_logic.cpp`
+- **.ack()** (3 connections) — `tests/acsi_transfer_logic.cpp`
+- **.advance()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **.start()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **.irq()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **.address()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **fdc** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **live** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **mfp** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **psg** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **sched** (1 connections) — `tests/acsi_transfer_logic.cpp`
 
 ## Relationships
 
-- [Community 548](Community_548.md) (2 shared connections)
+- [Community 264](Community_264.md) (5 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `tests/acsi_transfer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

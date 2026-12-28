@@ -1,46 +1,38 @@
 # Community 677
 
-> 17 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **CellRef** (17 connections) — `src/core/HeatMapView.hpp`
-- **CellRange** (13 connections) — `src/core/HeatMapView.hpp`
-- **summarizeRange()** (8 connections) — `src/core/HeatMapView.cpp`
-- **RangeSummary** (7 connections) — `src/core/HeatMapView.hpp`
-- **spanCells()** (6 connections) — `src/core/HeatMapView.cpp`
-- **.cells()** (3 connections) — `src/core/HeatMapView.hpp`
-- **hi** (1 connections) — `src/core/HeatMapView.hpp`
-- **lo** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **valid** (1 connections) — `src/core/HeatMapView.hpp`
-- **cell** (1 connections) — `src/core/HeatMapView.hpp`
-- **column** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **anyTouched** (1 connections) — `src/core/HeatMapView.hpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **counts** (1 connections) — `src/core/HeatMapView.hpp`
-- **touched** (1 connections) — `src/core/HeatMapView.hpp`
+- **Entry** (12 connections) — `src/core/BreakList.hpp`
+- **Kind** (7 connections) — `src/core/BreakList.hpp`
+- **enabled** (1 connections) — `src/core/BreakList.hpp`
+- **hi** (1 connections) — `src/core/BreakList.hpp`
+- **hits** (1 connections) — `src/core/BreakList.hpp`
+- **kind** (1 connections) — `src/core/BreakList.hpp`
+- **lo** (1 connections) — `src/core/BreakList.hpp`
+- **pass** (1 connections) — `src/core/BreakList.hpp`
+- **Access** (1 connections) — `src/core/BreakList.hpp`
+- **Exec** (1 connections) — `src/core/BreakList.hpp`
+- **Read** (1 connections) — `src/core/BreakList.hpp`
+- **ReadWrite** (1 connections) — `src/core/BreakList.hpp`
+- **Write** (1 connections) — `src/core/BreakList.hpp`
 
 ## Relationships
 
-- [Community 18](Community_18.md) (12 shared connections)
-- [Community 121](Community_121.md) (5 shared connections)
-- [Community 46](Community_46.md) (4 shared connections)
-- [Community 60](Community_60.md) (3 shared connections)
-- [Community 61](Community_61.md) (3 shared connections)
-- [Community 221](Community_221.md) (3 shared connections)
-- [Community 162](Community_162.md) (1 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/core/BreakList.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (83%)
-- INFERRED: 8 (17%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,53 +1,41 @@
 # Community 481
 
-> 18 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **GuiMemory** (12 connections) — `src/gui/PaintEditor.cpp`
-- **BusMemory** (10 connections) — `src/core/PaintModel.hpp`
-- **.write()** (8 connections) — `src/core/PaintModel.hpp`
-- **.remember()** (8 connections) — `src/gui/PaintEditor.cpp`
-- **.timeline()** (5 connections) — `src/core/Machine.hpp`
-- **Bus** (3 connections) — `src/core/PaintModel.hpp`
-- **Cpu68k** (3 connections) — `src/core/PaintModel.hpp`
-- **.read()** (3 connections) — `src/core/PaintModel.hpp`
-- **.BusMemory()** (3 connections) — `src/core/PaintModel.hpp`
-- **.GuiMemory()** (2 connections) — `src/gui/PaintEditor.cpp`
-- **.write()** (2 connections) — `src/gui/PaintEditor.cpp`
-- **.read()** (1 connections) — `src/gui/PaintEditor.cpp`
-- **.flushed()** (1 connections) — `src/core/PaintModel.hpp`
-- **cpu_** (1 connections) — `src/core/PaintModel.hpp`
-- **Memory** (1 connections)
-- **bus** (1 connections) — `src/gui/PaintEditor.cpp`
-- **record** (1 connections) — `src/gui/PaintEditor.cpp`
-- **surf** (1 connections) — `src/gui/PaintEditor.cpp`
+- **CT60 et CT63 du Falcon030** (6 connections) — `docs/CT60_SOURCES.md`
+- **Arbitrage et chronogrammes** (5 connections) — `docs/CT60_SOURCES.md`
+- **Démarrage et adresses** (5 connections) — `docs/CT60_SOURCES.md`
+- **Cartes filles** (4 connections) — `docs/CT60_SOURCES.md`
+- **Identifier la carte** (2 connections) — `docs/CT60_SOURCES.md`
+- **Tests du 68060 et du système** (2 connections) — `docs/CT60_SOURCES.md`
+- **Blitter et tampons de la VDI** (1 connections) — `docs/CT60_SOURCES.md`
+- **CT60e et variantes du logiciel** (1 connections) — `docs/CT60_SOURCES.md`
+- **Distinguer les versions CTPCI** (1 connections) — `docs/CT60_SOURCES.md`
+- **Débits séparés des deux mémoires** (1 connections) — `docs/CT60_SOURCES.md`
+- **Détecter la SDRAM** (1 connections) — `docs/CT60_SOURCES.md`
+- **EtherNat** (1 connections) — `docs/CT60_SOURCES.md`
+- **Horloge programmable et remise à zéro** (1 connections) — `docs/CT60_SOURCES.md`
+- **Identifier les fichiers de programmation** (1 connections) — `docs/CT60_SOURCES.md`
+- **Où en sont les sources ABE-60 et SDR-60** (1 connections) — `docs/CT60_SOURCES.md`
+- **Quel maître reçoit BG** (1 connections) — `docs/CT60_SOURCES.md`
+- **Révision des contrôleurs** (1 connections) — `docs/CT60_SOURCES.md`
+- **SuperVidel** (1 connections) — `docs/CT60_SOURCES.md`
+- **Un identifiant de flash refusé** (1 connections) — `docs/CT60_SOURCES.md`
 
 ## Relationships
 
-- [Community 182](Community_182.md) (8 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 185](Community_185.md) (3 shared connections)
-- [Community 756](Community_756.md) (3 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 764](Community_764.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 613](Community_613.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/core/PaintModel.hpp`
-- `src/gui/PaintEditor.cpp`
+- `docs/CT60_SOURCES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (70%)
-- INFERRED: 14 (30%)
+- EXTRACTED: 19 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

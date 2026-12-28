@@ -1,35 +1,38 @@
 # Community 695
 
-> 7 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
-- **.clear()** (6 connections) — `src/io/ImageUndo.hpp`
-- **.attach()** (5 connections) — `src/io/UsbDevice.hpp`
-- **.setOn()** (4 connections) — `src/io/ImageUndo.hpp`
-- **.setUndo()** (2 connections) — `src/io/UsbDevice.hpp`
-- **string** (2 connections)
-- **Kind** (2 connections)
+- **drawKeyboardWindow()** (9 connections) — `src/gui/KeyboardWindow.cpp`
+- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **drawArrow()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **Machine** (4 connections)
+- **refreshLegends()** (3 connections) — `src/gui/KeyboardWindow.cpp`
+- **isArrow()** (2 connections) — `src/gui/KeyboardWindow.cpp`
+- **Machine** (1 connections)
+- **ImDrawList** (1 connections)
+- **ImU32** (1 connections)
+- **ImVec2** (1 connections)
 
 ## Relationships
 
-- [Community 22](Community_22.md) (3 shared connections)
-- [Community 147](Community_147.md) (3 shared connections)
-- [Community 288](Community_288.md) (2 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
-- [Community 120](Community_120.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/ImageUndo.hpp`
-- `src/io/UsbDevice.hpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/gui/KeyboardWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (80%)
-- INFERRED: 4 (20%)
+- EXTRACTED: 21 (72%)
+- INFERRED: 8 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

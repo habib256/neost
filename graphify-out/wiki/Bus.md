@@ -45,8 +45,8 @@
 - .addressMask() `EXTRACTED`
 - .read16() `EXTRACTED`
 - .peekMapped8() `EXTRACTED`
-- .read8Slow() `EXTRACTED`
 - .videl() `EXTRACTED`
+- .read8Slow() `EXTRACTED`
 - .normalizeAddress() `EXTRACTED`
 - .mmuTranslate() `EXTRACTED`
 - .wide32() `EXTRACTED`

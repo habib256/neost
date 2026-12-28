@@ -1,39 +1,59 @@
 # Community 140
 
-> 16 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **Steem SSE 4.2.1 (SVN r1514) contre NeoST et Hatari : MFP, interruptions, 68000, blitter** (16 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **mfp_cpu_blitter.md** (2 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **10. Interruption parasite (vecteur `$60`)** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **11. Quartz du MFP différent sur STE** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **12. Départ et arrêt des timers, délai vers l'IRQ** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **13. HBL et VBL : date d'effacement de la requête** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **14. Retard de TAI par le 74LS164** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **1. YM2149 : `MOVEM` vers `$FF8800`, attentes manquantes dans NeoST** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **2. Timer B en comptage d'événements : TBI échantillonnée par le quartz du MFP** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **4. Lecture de TxDR : le sens de l'écart est établi** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **5. Prescaler changé timer en marche** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **6. Accès du blitter : attentes de DTACK et bus error** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **7. Tranche du blitter sous EXG : Steem rend la valeur réglable** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **8. STOP qui efface S : PC empilé** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **9. Bus error : 4 cycles de plus dans Steem** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **Écarté : déjà tranché, ou sans apport** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **run_cdrom.py** (32 connections) — `tools/run_cdrom.py`
+- **iso_image()** (15 connections) — `tools/run_cdrom.py`
+- **main()** (15 connections) — `tools/run_cdrom.py`
+- **scsi_cart()** (15 connections) — `tools/run_cdrom.py`
+- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
+- **atapi_cart()** (10 connections) — `tools/run_cdrom.py`
+- **Cart** (9 connections) — `tools/run_cdrom.py`
+- **audio_track()** (8 connections) — `tools/run_cdrom.py`
+- **.copy()** (8 connections) — `tools/run_cdrom.py`
+- **.lea()** (7 connections) — `tools/run_cdrom.py`
+- **audio_body()** (6 connections) — `tools/run_cdrom.py`
+- **iso_walk()** (6 connections) — `tools/run_cdrom.py`
+- **judge()** (6 connections) — `tools/run_cdrom.py`
+- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
+- **judge_sound()** (6 connections) — `tools/run_cdrom.py`
+- **.mark()** (5 connections) — `tools/run_cdrom.py`
+- **default_body()** (5 connections) — `tools/run_cdrom.py`
+- **read_wav()** (5 connections) — `tools/run_cdrom.py`
+- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
+- **both16()** (4 connections) — `tools/run_cdrom.py`
+- **both32()** (4 connections) — `tools/run_cdrom.py`
+- **.data()** (4 connections) — `tools/run_cdrom.py`
+- **dir_record()** (4 connections) — `tools/run_cdrom.py`
+- **commands()** (3 connections) — `tools/run_cdrom.py`
+- **body()** (3 connections) — `tools/run_cdrom.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 802](Community_802.md) (1 shared connections)
+- [Community 204](Community_204.md) (13 shared connections)
+- [Community 3](Community_3.md) (10 shared connections)
+- [Community 646](Community_646.md) (8 shared connections)
+- [Community 118](Community_118.md) (5 shared connections)
+- [Community 327](Community_327.md) (3 shared connections)
+- [Community 696](Community_696.md) (3 shared connections)
+- [Community 783](Community_783.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
+- [Community 562](Community_562.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- `tools/run_cdrom.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 125 (88%)
+- INFERRED: 17 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

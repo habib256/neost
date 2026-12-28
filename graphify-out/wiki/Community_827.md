@@ -1,30 +1,31 @@
 # Community 827
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **HayesModem::DialJob** (9 connections) — `src/net/HayesModem.cpp`
-- **mutex** (1 connections)
-- **cancelled** (1 connections) — `src/net/HayesModem.cpp`
-- **done** (1 connections) — `src/net/HayesModem.cpp`
-- **err** (1 connections) — `src/net/HayesModem.cpp`
-- **fd** (1 connections) — `src/net/HayesModem.cpp`
-- **m** (1 connections) — `src/net/HayesModem.cpp`
+- **Mesures sur le bus et diagnostics Atari** (7 connections) — `docs/SILICIUM_MESURES.md`
+- **DMA et ACSI** (2 connections) — `docs/SILICIUM_MESURES.md`
+- **Port hôte du Falcon** (2 connections) — `docs/SILICIUM_MESURES.md`
+- **Accès simultanés sur Sparrow** (1 connections) — `docs/SILICIUM_MESURES.md`
+- **Deux chemins dans U68** (1 connections) — `docs/SILICIUM_MESURES.md`
+- **GLUE, MMU et Shifter du ST** (1 connections) — `docs/SILICIUM_MESURES.md`
+- **Révisions à identifier sur la machine** (1 connections) — `docs/SILICIUM_MESURES.md`
+- **VIDEL et diagnostic de production** (1 connections) — `docs/SILICIUM_MESURES.md`
 
 ## Relationships
 
-- [Community 139](Community_139.md) (2 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
+- `docs/SILICIUM_MESURES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (89%)
+- INFERRED: 1 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

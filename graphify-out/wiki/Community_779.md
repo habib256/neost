@@ -1,26 +1,32 @@
 # Community 779
 
-> 5 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
-- **Aperture** (1 connections) — `src/gui/CrtParams.h`
-- **Dot** (1 connections) — `src/gui/CrtParams.h`
-- **Off** (1 connections) — `src/gui/CrtParams.h`
-- **Triad** (1 connections) — `src/gui/CrtParams.h`
+- **MemEditUi** (11 connections) — `src/gui/App.hpp`
+- **active** (1 connections) — `src/gui/App.hpp`
+- **addr** (1 connections) — `src/gui/App.hpp`
+- **ascii** (1 connections) — `src/gui/App.hpp`
+- **buf** (1 connections) — `src/gui/App.hpp`
+- **cursor** (1 connections) — `src/gui/App.hpp`
+- **focusReq** (1 connections) — `src/gui/App.hpp`
+- **hasCursor** (1 connections) — `src/gui/App.hpp`
+- **status** (1 connections) — `src/gui/App.hpp`
+- **statusError** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 647](Community_647.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtParams.h`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

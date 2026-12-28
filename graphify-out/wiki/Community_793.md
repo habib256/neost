@@ -1,28 +1,34 @@
 # Community 793
 
-> 6 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **SmallRam** (6 connections) — `tests/debug_launch_logic.cpp`
-- **.read()** (1 connections) — `tests/debug_launch_logic.cpp`
-- **.write()** (1 connections) — `tests/debug_launch_logic.cpp`
-- **map** (1 connections)
-- **paint::Memory** (1 connections)
-- **bytes** (1 connections) — `tests/debug_launch_logic.cpp`
+- **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
+- **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
+- **vector** (1 connections)
+- **Bus** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/psg_reset_logic.cpp`
+- **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
+- **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
+- **printed** (1 connections) — `tests/psg_reset_logic.cpp`
+- **psg** (1 connections) — `tests/psg_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/debug_launch_logic.cpp`
+- `tests/psg_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

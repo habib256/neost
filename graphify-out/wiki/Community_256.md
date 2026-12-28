@@ -1,50 +1,54 @@
 # Community 256
 
-> 25 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/fdc_selection_logic.cpp`
-- **.reg()** (6 connections) — `tests/fdc_selection_logic.cpp`
-- **.data()** (5 connections) — `tests/fdc_selection_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_selection_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_selection_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/fdc_selection_logic.cpp`
-- **.select()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.pending()** (2 connections) — `tests/fdc_selection_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_selection_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_selection_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **live** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **VideoRecorder** (36 connections) — `src/gui/VideoRecorder.hpp`
+- **.failed()** (4 connections) — `src/gui/VideoRecorder.hpp`
+- **.file()** (3 connections) — `src/gui/VideoRecorder.hpp`
+- **VideoRecorder::stop()** (3 connections) — `src/gui/VideoRecorder.cpp`
+- **.stop()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **.bytes()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **.repeated()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **.~VideoRecorder()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **string** (2 connections)
+- **.run()** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **atomic** (1 connections)
+- **condition_variable** (1 connections)
+- **deque** (1 connections)
+- **mutex** (1 connections)
+- **thread** (1 connections)
+- **base_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **den_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **framesDue_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **h_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **mutex_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **num_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **queue_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **quit_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **rate_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **samples_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 48](Community_48.md) (6 shared connections)
-- [Community 264](Community_264.md) (5 shared connections)
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
+- [Community 541](Community_541.md) (7 shared connections)
+- [Community 325](Community_325.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 814](Community_814.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_selection_logic.cpp`
+- `src/gui/VideoRecorder.cpp`
+- `src/gui/VideoRecorder.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 40 (89%)
+- INFERRED: 5 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

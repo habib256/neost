@@ -1,30 +1,41 @@
 # Community 645
 
-> 8 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
-- **Command** (1 connections) — `src/io/Ncr5380.hpp`
-- **DataIn** (1 connections) — `src/io/Ncr5380.hpp`
-- **DataOut** (1 connections) — `src/io/Ncr5380.hpp`
-- **Free** (1 connections) — `src/io/Ncr5380.hpp`
-- **MessageIn** (1 connections) — `src/io/Ncr5380.hpp`
-- **MessageOut** (1 connections) — `src/io/Ncr5380.hpp`
-- **Status** (1 connections) — `src/io/Ncr5380.hpp`
+- **makeDisk()** (9 connections) — `src/util/SpectrumDisk.cpp`
+- **SpectrumDisk.cpp** (8 connections) — `src/util/SpectrumDisk.cpp`
+- **make_disk.cpp** (5 connections) — `tools/paint512/make_disk.cpp`
+- **SpectrumDisk.hpp** (4 connections) — `src/util/SpectrumDisk.hpp`
+- **clusterOffset()** (3 connections) — `src/util/SpectrumDisk.cpp`
+- **putLe16()** (3 connections) — `src/util/SpectrumDisk.cpp`
+- **setEntry()** (3 connections) — `src/util/SpectrumDisk.cpp`
+- **main()** (3 connections) — `tools/paint512/make_disk.cpp`
+- **setFat()** (2 connections) — `src/util/SpectrumDisk.cpp`
+- **iostream** (2 connections)
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **Picture** (1 connections)
 
 ## Relationships
 
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 183](Community_183.md) (3 shared connections)
+- [Community 150](Community_150.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 289](Community_289.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `src/util/SpectrumDisk.cpp`
+- `src/util/SpectrumDisk.hpp`
+- `tools/paint512/make_disk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (89%)
+- INFERRED: 3 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

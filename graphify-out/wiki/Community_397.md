@@ -1,55 +1,50 @@
 # Community 397
 
-> 24 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **cpu_swap_gate.py** (29 connections) — `tools/cpu_swap_gate.py`
-- **main()** (11 connections) — `tools/cpu_swap_gate.py`
-- **Scenario** (7 connections) — `tools/cpu_swap_gate.py`
-- **scenarios()** (7 connections) — `tools/cpu_swap_gate.py`
-- **megaste_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
-- **replay_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
-- **collection_scenarios()** (5 connections) — `tools/cpu_swap_gate.py`
-- **run()** (5 connections) — `tools/cpu_swap_gate.py`
-- **assemble_at_speed()** (4 connections) — `tools/cpu_swap_gate.py`
-- **etalon_scenarios()** (4 connections) — `tools/cpu_swap_gate.py`
-- **build()** (4 connections) — `tools/cpu_swap_gate.py`
-- **__init__()** (3 connections) — `tools/cpu_swap_gate.py`
-- **compare()** (3 connections) — `tools/cpu_swap_gate.py`
-- **build()** (3 connections) — `tools/cpu_swap_gate.py`
-- **self_blit()** (3 connections) — `tools/cpu_swap_gate.py`
-- **suite_of()** (2 connections) — `tools/cpu_swap_gate.py`
-- **build()** (1 connections) — `tools/cpu_swap_gate.py`
-- **diag()** (1 connections) — `tools/cpu_swap_gate.py`
-- **build()** (1 connections) — `tools/cpu_swap_gate.py`
-- **Assemble une sonde pour le Mega STE : `move.b #$40,$FF8E0D` (SCU : MFP…** (1 connections) — `tools/cpu_swap_gate.py`
-- **Le blitter écrit sa RAM de demi-teinte ($FF8A00), le CPU la relit, puis le…** (1 connections) — `tools/cpu_swap_gate.py`
-- **(id, statut, empreintes). Statut : 'ok', ou 'skip: …', ou 'error: …'.** (1 connections) — `tools/cpu_swap_gate.py`
-- **None si accord ; sinon la description de la première divergence.** (1 connections) — `tools/cpu_swap_gate.py`
-- **typing** (1 connections)
+- **Ea** (21 connections) — `src/core/Overlap030.hpp`
+- **Overlap030.hpp** (15 connections) — `src/core/Overlap030.hpp`
+- **head()** (8 connections) — `src/core/Overlap030.hpp`
+- **ea()** (6 connections) — `src/core/Overlap030.hpp`
+- **src()** (6 connections) — `src/core/Overlap030.hpp`
+- **cea()** (3 connections) — `src/core/Overlap030.hpp`
+- **fea()** (3 connections) — `src/core/Overlap030.hpp`
+- **fiea()** (3 connections) — `src/core/Overlap030.hpp`
+- **innerHead()** (3 connections) — `src/core/Overlap030.hpp`
+- **jea()** (3 connections) — `src/core/Overlap030.hpp`
+- **tail()** (3 connections) — `src/core/Overlap030.hpp`
+- **feaTail()** (2 connections) — `src/core/Overlap030.hpp`
+- **taken()** (2 connections) — `src/core/Overlap030.hpp`
+- **AI** (1 connections) — `src/core/Overlap030.hpp`
+- **AL** (1 connections) — `src/core/Overlap030.hpp`
+- **AN** (1 connections) — `src/core/Overlap030.hpp`
+- **AW** (1 connections) — `src/core/Overlap030.hpp`
+- **BAD** (1 connections) — `src/core/Overlap030.hpp`
+- **DI** (1 connections) — `src/core/Overlap030.hpp`
+- **DIPC** (1 connections) — `src/core/Overlap030.hpp`
+- **DN** (1 connections) — `src/core/Overlap030.hpp`
+- **IM** (1 connections) — `src/core/Overlap030.hpp`
+- **IX** (1 connections) — `src/core/Overlap030.hpp`
+- **IXPC** (1 connections) — `src/core/Overlap030.hpp`
+- **PD** (1 connections) — `src/core/Overlap030.hpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (8 shared connections)
-- [Community 176](Community_176.md) (4 shared connections)
-- [Community 562](Community_562.md) (3 shared connections)
-- [Community 268](Community_268.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 104](Community_104.md) (1 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/cpu_swap_gate.py`
+- `src/core/Overlap030.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (87%)
-- INFERRED: 9 (13%)
+- EXTRACTED: 47 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

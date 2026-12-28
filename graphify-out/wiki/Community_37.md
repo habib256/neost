@@ -1,6 +1,6 @@
 # Community 37
 
-> 71 nodes
+> 73 nodes
 
 ## Key Concepts
 
@@ -18,6 +18,7 @@
 - **.save_state()** (12 connections) — `tools/libretro_frontend.py`
 - **case_autostart_state_new_instance()** (12 connections) — `tools/run_libretro.py`
 - **case_gemdos_manual_load_keeps()** (12 connections) — `tools/run_libretro.py`
+- **case_ikbd_real_joystick()** (12 connections) — `tools/run_libretro.py`
 - **case_second_instance_media()** (12 connections) — `tools/run_libretro.py`
 - **run_one()** (10 connections) — `tools/libretro_corpus.py`
 - **append_prg()** (10 connections) — `tools/run_libretro.py`
@@ -28,23 +29,22 @@
 - **case_state_other_tos()** (9 connections) — `tools/run_libretro.py`
 - **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
 - **sysvars()** (7 connections) — `tools/run_libretro.py`
-- **free_program()** (7 connections) — `tools/run_libretro.py`
-- *... and 46 more nodes in this community*
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (27 shared connections)
-- [Community 32](Community_32.md) (15 shared connections)
-- [Community 125](Community_125.md) (9 shared connections)
+- [Community 646](Community_646.md) (26 shared connections)
+- [Community 118](Community_118.md) (16 shared connections)
 - [Community 39](Community_39.md) (9 shared connections)
+- [Community 349](Community_349.md) (8 shared connections)
+- [Community 125](Community_125.md) (8 shared connections)
 - [Community 252](Community_252.md) (8 shared connections)
-- [Community 113](Community_113.md) (7 shared connections)
-- [Community 118](Community_118.md) (7 shared connections)
-- [Community 562](Community_562.md) (6 shared connections)
+- [Community 113](Community_113.md) (6 shared connections)
 - [Community 729](Community_729.md) (6 shared connections)
+- [Community 783](Community_783.md) (4 shared connections)
+- [Community 720](Community_720.md) (4 shared connections)
 - [Community 87](Community_87.md) (4 shared connections)
-- [Community 783](Community_783.md) (2 shared connections)
-- [Community 349](Community_349.md) (2 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 181 (66%)
-- INFERRED: 92 (34%)
+- EXTRACTED: 189 (67%)
+- INFERRED: 92 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

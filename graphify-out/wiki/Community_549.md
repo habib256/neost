@@ -1,43 +1,44 @@
 # Community 549
 
-> 17 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **stx_raw_track_overlay_logic.cpp** (24 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **testStxRawTrackOverlay()** (9 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **Checks** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **checkDump()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **writeImage()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **vector** (5 connections)
-- **dumpTrack()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **put16()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **put32()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **writeSector()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **checksum()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **fieldChecksum()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.equal()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **main()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **path** (1 connections)
-- **count** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **failures** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **run_fx68k_bench.py** (22 connections) — `tools/run_fx68k_bench.py`
+- **main()** (14 connections) — `tools/run_fx68k_bench.py`
+- **ipl_sweep()** (7 connections) — `tools/run_fx68k_bench.py`
+- **compare()** (5 connections) — `tools/run_fx68k_bench.py`
+- **run_one()** (5 connections) — `tools/run_fx68k_bench.py`
+- **build_fx68k()** (4 connections) — `tools/run_fx68k_bench.py`
+- **parse()** (4 connections) — `tools/run_fx68k_bench.py`
+- **first_frame_write()** (3 connections) — `tools/run_fx68k_bench.py`
+- **cut()** (2 connections) — `tools/run_fx68k_bench.py`
+- **fmt()** (2 connections) — `tools/run_fx68k_bench.py`
+- **need_rebuild()** (2 connections) — `tools/run_fx68k_bench.py`
+- **signature()** (2 connections) — `tools/run_fx68k_bench.py`
+- **skip()** (2 connections) — `tools/run_fx68k_bench.py`
+- **variants()** (2 connections) — `tools/run_fx68k_bench.py`
+- **Path** (2 connections)
+- **Même suite d'accès, puis mêmes INTERVALLES entre accès consécutifs. Comparer…** (1 connections) — `tools/run_fx68k_bench.py`
+- **(PC empilé, date de la 1re écriture de trame), la date étant relative au 1er…** (1 connections) — `tools/run_fx68k_bench.py`
+- **Pour chaque instant T de montée de la broche : quelle frontière prend l'IRQ,…** (1 connections) — `tools/run_fx68k_bench.py`
 
 ## Relationships
 
-- [Community 183](Community_183.md) (5 shared connections)
-- [Community 229](Community_229.md) (4 shared connections)
-- [Community 604](Community_604.md) (4 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
+- [Community 349](Community_349.md) (6 shared connections)
+- [Community 107](Community_107.md) (4 shared connections)
+- [Community 696](Community_696.md) (3 shared connections)
+- [Community 562](Community_562.md) (3 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_overlay_logic.cpp`
+- `tools/run_fx68k_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 50 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 49 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

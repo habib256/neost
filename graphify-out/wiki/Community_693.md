@@ -1,56 +1,39 @@
 # Community 693
 
-> 23 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **drawPaintFiles()** (19 connections) — `src/gui/PaintFiles.cpp`
-- **App** (10 connections)
-- **load()** (9 connections) — `src/gui/PaintFiles.cpp`
-- **save()** (8 connections) — `src/gui/PaintFiles.cpp`
-- **stFormatRefusal()** (8 connections) — `src/gui/PaintFiles.cpp`
-- **saveIndexed()** (7 connections) — `src/gui/PaintFiles.cpp`
-- **enhanced()** (6 connections) — `src/gui/PaintFiles.cpp`
-- **requestPaintFile()** (6 connections) — `src/gui/PaintFiles.cpp`
-- **string** (6 connections)
-- **exportRam()** (5 connections) — `src/gui/PaintFiles.cpp`
-- **palette4096()** (5 connections) — `src/gui/PaintFiles.cpp`
-- **pollPaintFile()** (5 connections) — `src/gui/PaintFiles.cpp`
-- **spectrumActions()** (5 connections) — `src/gui/PaintFiles.cpp`
-- **stPalette()** (4 connections) — `src/gui/PaintFiles.cpp`
-- **Surface** (4 connections)
-- **.invalidate()** (3 connections) — `src/gui/PaintFiles.cpp`
-- **controls()** (3 connections) — `src/gui/PaintFiles.cpp`
-- **extension()** (3 connections) — `src/gui/PaintFiles.cpp`
-- **paintFileExtension()** (3 connections) — `src/gui/PaintFiles.cpp`
-- **validTarget()** (3 connections) — `src/gui/PaintFiles.cpp`
-- **pollConversion()** (2 connections) — `src/gui/PaintFiles.cpp`
-- **Bytes** (2 connections) — `src/gui/PaintFiles.cpp`
-- **Machine** (2 connections)
+- **Listing** (21 connections) — `src/core/DisasmNav.hpp`
+- **.at()** (5 connections) — `src/core/DisasmNav.hpp`
+- **fromDisassembly()** (3 connections) — `src/core/DisasmNav.cpp`
+- **plausible68k()** (2 connections) — `src/core/DisasmNav.cpp`
+- **Insn** (2 connections)
+- **Decoder** (2 connections) — `src/core/DisasmNav.hpp`
+- **decode_** (2 connections) — `src/core/DisasmNav.hpp`
+- **unordered_map** (1 connections)
+- **cache_** (1 connections) — `src/core/DisasmNav.hpp`
+- **lim_** (1 connections) — `src/core/DisasmNav.hpp`
+- **memo_** (1 connections) — `src/core/DisasmNav.hpp`
+- **own_** (1 connections) — `src/core/DisasmNav.hpp`
 
 ## Relationships
 
-- [Community 604](Community_604.md) (18 shared connections)
-- [Community 289](Community_289.md) (3 shared connections)
-- [Community 49](Community_49.md) (3 shared connections)
-- [Community 191](Community_191.md) (3 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 738](Community_738.md) (2 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 392](Community_392.md) (2 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
-- [Community 543](Community_543.md) (1 shared connections)
-- [Community 613](Community_613.md) (1 shared connections)
+- [Community 298](Community_298.md) (12 shared connections)
+- [Community 587](Community_587.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 747](Community_747.md) (1 shared connections)
+- [Community 820](Community_820.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/PaintFiles.cpp`
+- `src/core/DisasmNav.cpp`
+- `src/core/DisasmNav.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 68 (81%)
-- INFERRED: 16 (19%)
+- EXTRACTED: 29 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

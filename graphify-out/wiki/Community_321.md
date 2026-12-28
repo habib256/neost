@@ -30,7 +30,7 @@
 - [Community 381](Community_381.md) (10 shared connections)
 - [Community 354](Community_354.md) (5 shared connections)
 - [Community 741](Community_741.md) (3 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
+- [Community 228](Community_228.md) (2 shared connections)
 - [Community 437](Community_437.md) (1 shared connections)
 - [Community 382](Community_382.md) (1 shared connections)
 - [Community 88](Community_88.md) (1 shared connections)

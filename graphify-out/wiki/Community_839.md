@@ -1,30 +1,31 @@
 # Community 839
 
-> 3 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **.attachUltraSatan()** (4 connections) — `src/io/Fdc.hpp`
-- **.enableUltraSatan()** (4 connections) — `src/core/Machine.hpp`
-- **UltraSatan** (1 connections)
+- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
 
 ## Relationships
 
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/io/Fdc.hpp`
+- `tests/gemdos_directory_entries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (43%)
-- INFERRED: 4 (57%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

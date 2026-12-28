@@ -1,6 +1,6 @@
 # Community 1
 
-> 344 nodes
+> 343 nodes
 
 ## Key Concepts
 
@@ -14,7 +14,6 @@
 - **workstationTheme()** (4 connections) — `src/gui/App.cpp`
 - **MachinePreset** (4 connections)
 - **.confirmTrackLoss()** (3 connections) — `src/gui/App.hpp`
-- **App::confirmTrackLoss()** (3 connections) — `src/gui/AppLoop.cpp`
 - **App::pollWorkstationInstall()** (3 connections) — `src/gui/App.cpp`
 - **Audio** (2 connections) — `src/gui/App.hpp`
 - **DriveSound** (2 connections) — `src/gui/App.hpp`
@@ -29,33 +28,33 @@
 - **MidiOutHost** (2 connections) — `src/gui/App.hpp`
 - **MidiRing** (2 connections) — `src/gui/App.hpp`
 - **Mt32Synth** (2 connections) — `src/gui/App.hpp`
-- *... and 319 more nodes in this community*
+- **NatBackend** (2 connections) — `src/gui/App.hpp`
+- *... and 318 more nodes in this community*
 
 ## Relationships
 
-- [Community 49](Community_49.md) (33 shared connections)
-- [Community 757](Community_757.md) (26 shared connections)
+- [Community 757](Community_757.md) (25 shared connections)
+- [Community 541](Community_541.md) (22 shared connections)
+- [Community 49](Community_49.md) (19 shared connections)
 - [Community 381](Community_381.md) (11 shared connections)
-- [Community 541](Community_541.md) (9 shared connections)
-- [Community 100](Community_100.md) (8 shared connections)
-- [Community 392](Community_392.md) (7 shared connections)
-- [Community 647](Community_647.md) (6 shared connections)
-- [Community 248](Community_248.md) (3 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
+- [Community 334](Community_334.md) (6 shared connections)
+- [Community 69](Community_69.md) (6 shared connections)
+- [Community 392](Community_392.md) (5 shared connections)
+- [Community 647](Community_647.md) (4 shared connections)
+- [Community 57](Community_57.md) (4 shared connections)
+- [Community 120](Community_120.md) (2 shared connections)
 - [Community 406](Community_406.md) (2 shared connections)
-- [Community 437](Community_437.md) (2 shared connections)
-- [Community 290](Community_290.md) (2 shared connections)
+- [Community 43](Community_43.md) (2 shared connections)
 
 ## Source Files
 
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 448 (90%)
-- INFERRED: 50 (10%)
+- EXTRACTED: 447 (90%)
+- INFERRED: 49 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

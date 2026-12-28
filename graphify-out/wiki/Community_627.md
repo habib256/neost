@@ -1,69 +1,72 @@
 # Community 627
 
-> 57 nodes
+> 88 nodes
 
 ## Key Concepts
 
+- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
 - **Cas tranchés — diagnostics de terrain** (37 connections) — `docs/CASE_STUDIES.md`
+- **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
+- **.scheduleFrameEvents()** (19 connections) — `src/core/Machine.hpp`
+- **Modèle d'horloge (`Machine::runFrame`)** (19 connections) — `DEV.md`
+- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
 - **.runFrame()** (18 connections) — `src/core/Machine.hpp`
-- **Modèle d'horloge (`Machine::runFrame`)** (18 connections) — `DEV.md`
-- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
-- **Passes d'audit et chasses aux bugs** (10 connections) — `docs/IMPLEMENTED.md`
-- **DmaEvent** (9 connections) — `src/core/DmaSound.hpp`
-- **Cœur & boot** (8 connections) — `docs/IMPLEMENTED.md`
-- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (7 connections) — `CHANGELOG.md`
-- **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
-- **RegEvent** (5 connections) — `src/core/YM2149.hpp`
-- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
-- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
-- **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (4 connections) — `docs/CASE_STUDIES.md`
-- **3.1 Ordonnanceur — du balayage linéaire au minimum tenu à jour** (4 connections) — `docs/PERFORMANCE.md`
-- **.endTimeslice()** (3 connections) — `src/core/Cpu68k.hpp`
-- **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
-- **cpuHzInt()** (3 connections) — `src/core/Pacing.hpp`
-- **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **Réseau — extensions NeoST (INACTIVES par défaut, cf. `docs/EXTENSIONS.md`)** (3 connections) — `docs/IMPLEMENTED.md`
-- **.addAciaWaitCycles()** (2 connections) — `src/core/Cpu68k.hpp`
-- **.setWakeState()** (2 connections) — `src/core/Shifter.hpp`
-- **.lastRunFrames()** (2 connections) — `src/core/Machine.hpp`
-- **A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)** (2 connections) — `CHANGELOG.md`
-- **Cubase Lite « figé » au chargement d'un morceau : le câble MIDI de bouclage (2026-08-21)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
-- *... and 32 more nodes in this community*
+- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
+- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
+- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
+- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
+- **.lineStartAt_()** (9 connections) — `src/core/Machine.hpp`
+- **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
+- **Machine::onTbiEdge()** (9 connections) — `src/core/Machine.cpp`
+- **Machine::beginFrame_()** (8 connections) — `src/core/Machine.cpp`
+- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
+- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlGrid()** (8 connections) — `src/core/Shifter.hpp`
+- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (8 connections) — `CHANGELOG.md`
+- **.tbiLevelAt()** (7 connections) — `src/core/Machine.hpp`
+- **.timerBEdgeCycle()** (7 connections) — `src/core/Machine.hpp`
+- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
+- **kHblOff()** (7 connections) — `src/core/Machine.cpp`
+- **.armCrossbar()** (6 connections) — `src/core/Machine.hpp`
+- **.rollFrameInInstruction_()** (6 connections) — `src/core/Machine.hpp`
+- *... and 63 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (9 shared connections)
-- [Community 20](Community_20.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 71](Community_71.md) (4 shared connections)
-- [Community 752](Community_752.md) (4 shared connections)
-- [Community 48](Community_48.md) (4 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 396](Community_396.md) (3 shared connections)
-- [Community 802](Community_802.md) (2 shared connections)
-- [Community 834](Community_834.md) (2 shared connections)
+- [Community 10](Community_10.md) (48 shared connections)
+- [Community 6](Community_6.md) (24 shared connections)
+- [Community 7](Community_7.md) (19 shared connections)
+- [Community 5](Community_5.md) (16 shared connections)
+- [Community 13](Community_13.md) (12 shared connections)
+- [Community 27](Community_27.md) (11 shared connections)
+- [Community 42](Community_42.md) (11 shared connections)
+- [Community 593](Community_593.md) (8 shared connections)
+- [Community 151](Community_151.md) (6 shared connections)
+- [Community 49](Community_49.md) (6 shared connections)
+- [Community 752](Community_752.md) (5 shared connections)
+- [Community 17](Community_17.md) (5 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `DEV.md`
 - `docs/CASE_STUDIES.md`
-- `docs/IMPLEMENTED.md`
-- `docs/PERFORMANCE.md`
-- `src/core/Cpu68k.hpp`
-- `src/core/DmaSound.hpp`
+- `docs/CLOSURE_CHANTIER.md`
+- `docs/CPU_SWAP_GATE.md`
+- `src/core/EmuFiber.hpp`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/Pacing.hpp`
 - `src/core/Shifter.hpp`
-- `src/core/YM2149.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 77 (49%)
-- INFERRED: 80 (51%)
+- EXTRACTED: 157 (41%)
+- INFERRED: 226 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

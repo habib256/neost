@@ -1,52 +1,52 @@
 # Community 357
 
-> 21 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **BitmapView.cpp** (16 connections) — `src/core/BitmapView.cpp`
-- **BitmapView.hpp** (12 connections) — `src/core/BitmapView.hpp`
-- **BitmapLayout** (11 connections) — `src/core/BitmapView.hpp`
-- **bitmapPlanes()** (8 connections) — `src/core/BitmapView.cpp`
-- **screenBitmapLayout()** (7 connections) — `src/core/BitmapView.cpp`
-- **decodeBitmap()** (5 connections) — `src/core/BitmapView.cpp`
-- **bitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
-- **bitmapWidthPx()** (4 connections) — `src/core/BitmapView.cpp`
-- **bitmapBytes()** (3 connections) — `src/core/BitmapView.cpp`
-- **bitmapGrayPalette()** (3 connections) — `src/core/BitmapView.cpp`
-- **bitmapPixelIndex()** (3 connections) — `src/core/BitmapView.cpp`
-- **ttBitmapLayout()** (3 connections) — `src/core/BitmapView.cpp`
-- **Bus** (2 connections)
-- **Bus** (1 connections) — `src/core/BitmapView.hpp`
-- **Shifter** (1 connections) — `src/core/BitmapView.hpp`
-- **Videl** (1 connections) — `src/core/BitmapView.hpp`
-- **size_t** (1 connections)
-- **height** (1 connections) — `src/core/BitmapView.hpp`
-- **planes** (1 connections) — `src/core/BitmapView.hpp`
-- **strideBytes** (1 connections) — `src/core/BitmapView.hpp`
-- **Shifter** (1 connections)
+- **Touch** (18 connections) — `src/android/main_android.cpp`
+- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
+- **Finger** (6 connections) — `src/android/main_android.cpp`
+- **2026-11-18 — Web : commandes tactiles et plein écran sur iPhone** (4 connections) — `CHANGELOG.md`
+- **.slotOf()** (3 connections) — `src/android/main_android.cpp`
+- **SDL_FingerID** (3 connections)
+- **.freeSlot()** (2 connections) — `src/android/main_android.cpp`
+- **.promote()** (2 connections) — `src/android/main_android.cpp`
+- **Chasse round 3 : trois axes rendent ZÉRO, et la lentille de régression démolit deux de mes correctifs (2026-09-01)** (2 connections) — `CHANGELOG.md`
+- **SDL_Event** (1 connections)
+- **Uint64** (1 connections)
+- **active** (1 connections) — `src/android/main_android.cpp`
+- **count** (1 connections) — `src/android/main_android.cpp`
+- **f** (1 connections) — `src/android/main_android.cpp`
+- **id** (1 connections) — `src/android/main_android.cpp`
+- **used** (1 connections) — `src/android/main_android.cpp`
+- **x** (1 connections) — `src/android/main_android.cpp`
+- **y** (1 connections) — `src/android/main_android.cpp`
+- **kMax** (1 connections) — `src/android/main_android.cpp`
+- **mover** (1 connections) — `src/android/main_android.cpp`
+- **moverOk** (1 connections) — `src/android/main_android.cpp`
+- **peak** (1 connections) — `src/android/main_android.cpp`
+- **remX** (1 connections) — `src/android/main_android.cpp`
+- **remY** (1 connections) — `src/android/main_android.cpp`
+- **startMs** (1 connections) — `src/android/main_android.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 225](Community_225.md) (5 shared connections)
-- [Community 182](Community_182.md) (3 shared connections)
-- [Community 613](Community_613.md) (3 shared connections)
-- [Community 183](Community_183.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 746](Community_746.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
+- [Community 428](Community_428.md) (4 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BitmapView.cpp`
-- `src/core/BitmapView.hpp`
+- `CHANGELOG.md`
+- `src/android/main_android.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 33 (89%)
+- INFERRED: 4 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

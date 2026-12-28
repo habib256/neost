@@ -1,63 +1,59 @@
 # Community 244
 
-> 72 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **run_falcon_demos.py** (35 connections) — `tools/run_falcon_demos.py`
 - **demo_corpus.py** (22 connections) — `tools/demo_corpus.py`
-- **fetch_etalons.py** (13 connections) — `tools/fetch_etalons.py`
 - **workstation_media.py** (12 connections) — `tools/workstation_media.py`
-- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
-- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
 - **extract()** (8 connections) — `tools/demo_corpus.py`
 - **fetch()** (7 connections) — `tools/demo_corpus.py`
-- **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
-- **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
-- **fetch_corpus()** (7 connections) — `tools/run_falcon_demos.py`
-- **run()** (7 connections) — `tools/run_falcon_demos.py`
-- **run_title()** (7 connections) — `tools/run_falcon_demos.py`
 - **acquire_one()** (6 connections) — `tools/workstation_media.py`
-- **adopt_download()** (6 connections) — `tools/fetch_etalons.py`
 - **acquire()** (6 connections) — `tools/workstation_media.py`
 - **download()** (6 connections) — `tools/workstation_media.py`
 - **validate()** (6 connections) — `tools/workstation_media.py`
 - **urllib_request** (6 connections)
 - **download()** (5 connections) — `tools/demo_corpus.py`
-- **download_zip_member()** (5 connections) — `tools/fetch_etalons.py`
-- **fetch_entry()** (5 connections) — `tools/fetch_etalons.py`
-- **images_in()** (5 connections) — `tools/fetch_etalons.py`
-- **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
-- **frame_hash()** (5 connections) — `tools/run_falcon_demos.py`
-- *... and 47 more nodes in this community*
+- **Archive** (4 connections) — `tools/workstation_media.py`
+- **fat12_root_files()** (4 connections) — `tools/demo_corpus.py`
+- **msa_to_st()** (4 connections) — `tools/demo_corpus.py`
+- **Path** (4 connections)
+- **digest()** (3 connections) — `tools/demo_corpus.py`
+- **dataclasses** (2 connections)
+- **http_client** (2 connections)
+- **Écrit l'archive après vérification : un fichier présent sous `path` est…** (1 connections) — `tools/demo_corpus.py`
+- **Corpus des démos Falcon, TT et STE : téléchargement, vérification, extraction.…** (1 connections) — `tools/demo_corpus.py`
+- **Décode une image MSA : en-tête de cinq mots, puis par piste une longueur et des…** (1 connections) — `tools/demo_corpus.py`
+- **Fichiers de la racine d'une disquette FAT12 : {nom: octets}.** (1 connections) — `tools/demo_corpus.py`
+- **Extrait dans `dest`. `cmake -E tar` rend lisibles les archives faites sur…** (1 connections) — `tools/demo_corpus.py`
+- **Complète le corpus ; `names` limite aux archives nommées. Rend le nombre…** (1 connections) — `tools/demo_corpus.py`
+- **Acquisition locale des archives binaires utilisées par le poste de travail.** (1 connections) — `tools/workstation_media.py`
+- **Renvoie les deux archives épinglées après validation de leurs empreintes.** (1 connections) — `tools/workstation_media.py`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (25 shared connections)
-- [Community 327](Community_327.md) (9 shared connections)
-- [Community 349](Community_349.md) (5 shared connections)
-- [Community 268](Community_268.md) (5 shared connections)
-- [Community 32](Community_32.md) (5 shared connections)
-- [Community 424](Community_424.md) (4 shared connections)
-- [Community 565](Community_565.md) (4 shared connections)
-- [Community 721](Community_721.md) (4 shared connections)
+- [Community 696](Community_696.md) (10 shared connections)
+- [Community 172](Community_172.md) (5 shared connections)
+- [Community 562](Community_562.md) (4 shared connections)
+- [Community 349](Community_349.md) (3 shared connections)
 - [Community 3](Community_3.md) (3 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
 - [Community 39](Community_39.md) (2 shared connections)
-- [Community 562](Community_562.md) (2 shared connections)
-- [Community 176](Community_176.md) (2 shared connections)
+- [Community 104](Community_104.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_fetch_disk.py`
 - `tools/demo_corpus.py`
-- `tools/fetch_etalons.py`
-- `tools/run_falcon_demos.py`
 - `tools/workstation_media.py`
 
 ## Audit Trail
 
-- EXTRACTED: 190 (97%)
-- INFERRED: 6 (3%)
+- EXTRACTED: 75 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

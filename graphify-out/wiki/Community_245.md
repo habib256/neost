@@ -1,6 +1,6 @@
 # Community 245
 
-> 54 nodes
+> 53 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **testGmSynth()** (13 connections) — `tests/selftest_logic.cpp`
 - **.open()** (7 connections) — `src/audio/GmSynth.hpp`
 - **.byteAt()** (6 connections) — `src/audio/GmSynth.hpp`
-- **.isOpen()** (6 connections) — `src/audio/GmSynth.hpp`
 - **Held** (5 connections) — `src/audio/GmSynth.hpp`
 - **.apply()** (5 connections) — `src/audio/GmSynth.hpp`
 - **.render()** (5 connections) — `src/audio/GmSynth.hpp`
@@ -29,21 +28,19 @@
 - **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
 - **.heldControl()** (2 connections) — `src/audio/GmSynth.hpp`
 - **.heldProgram()** (2 connections) — `src/audio/GmSynth.hpp`
-- *... and 29 more nodes in this community*
+- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 128](Community_128.md) (12 shared connections)
-- [Community 49](Community_49.md) (5 shared connections)
-- [Community 593](Community_593.md) (3 shared connections)
+- [Community 128](Community_128.md) (11 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 151](Community_151.md) (3 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
-- [Community 392](Community_392.md) (1 shared connections)
-- [Community 531](Community_531.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [Community 531](Community_531.md) (2 shared connections)
+- [Community 183](Community_183.md) (2 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 83 (73%)
-- INFERRED: 30 (27%)
+- EXTRACTED: 83 (76%)
+- INFERRED: 26 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

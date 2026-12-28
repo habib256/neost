@@ -1,64 +1,78 @@
 # Community 151
 
-> 51 nodes
+> 156 nodes
 
 ## Key Concepts
 
-- **AppConfig.cpp** (53 connections) — `src/gui/AppConfig.cpp`
+- **main()** (286 connections) — `tests/selftest_logic.cpp`
+- **selftest_logic.cpp** (137 connections) — `tests/selftest_logic.cpp`
+- **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
+- **checkBool()** (58 connections) — `tests/selftest_logic.cpp`
+- **.write8()** (44 connections) — `src/core/YM2149.hpp`
+- **.run()** (37 connections) — `src/core/Cpu68k.hpp`
 - **parseConfigLine()** (32 connections) — `src/gui/AppConfig.cpp`
 - **string** (30 connections)
+- **checkStr()** (27 connections) — `tests/selftest_logic.cpp`
+- **.saveState()** (25 connections) — `src/core/Machine.hpp`
+- **Disquette (FDC WD1772 + DMA)** (24 connections) — `docs/IMPLEMENTED.md`
+- **checkInt()** (23 connections) — `tests/selftest_logic.cpp`
+- **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
+- **testFalcon040Profile()** (21 connections) — `tests/selftest_logic.cpp`
+- **testMidiZones()** (18 connections) — `tests/selftest_logic.cpp`
 - **testConfigParser()** (16 connections) — `tests/selftest_logic.cpp`
 - **writeConfigKeys()** (15 connections) — `src/gui/AppConfig.cpp`
-- **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
-- **cfgPath()** (12 connections) — `src/gui/AppConfig.cpp`
-- **writeConfigAtomic()** (11 connections) — `src/gui/AppConfig.cpp`
-- **trimConfigLine()** (9 connections) — `src/gui/AppConfig.cpp`
-- **loadProfileInto()** (8 connections) — `src/gui/AppConfig.cpp`
-- **testConfigWriteCreatesDir()** (8 connections) — `tests/selftest_logic.cpp`
-- **configFloat()** (7 connections) — `src/gui/AppConfig.cpp`
-- **loadStateSetup()** (7 connections) — `src/gui/AppConfig.cpp`
-- **loadConfig()** (6 connections) — `src/gui/AppConfig.cpp`
-- **parseRtcConfig()** (6 connections) — `src/gui/AppConfig.cpp`
-- **persistableConfig()** (6 connections) — `src/gui/AppConfig.cpp`
-- **saveProfile()** (6 connections) — `src/gui/AppConfig.cpp`
-- **stateSetupText()** (6 connections) — `src/gui/AppConfig.cpp`
-- **Profils de réglages nommés (2026-08-10)** (6 connections) — `CHANGELOG.md`
-- **completeNumber()** (5 connections) — `src/gui/AppConfig.cpp`
-- **configDecimal()** (5 connections) — `src/gui/AppConfig.cpp`
-- **mixGain()** (5 connections) — `src/gui/AppConfig.cpp`
-- **parseChannelMask()** (5 connections) — `src/gui/AppConfig.cpp`
-- **configInt()** (4 connections) — `src/gui/AppConfig.cpp`
-- **crtF()** (4 connections) — `src/gui/AppConfig.cpp`
-- *... and 26 more nodes in this community*
+- **testDataCycle030()** (15 connections) — `tests/selftest_logic.cpp`
+- **testDataCycleNested030()** (15 connections) — `tests/selftest_logic.cpp`
+- **testMfpTimerLiveRead()** (15 connections) — `tests/selftest_logic.cpp`
+- **testYmDacContinuity()** (13 connections) — `tests/selftest_logic.cpp`
+- **testTtCback()** (13 connections) — `tests/tt_ciin_logic.cpp`
+- **.setSecondCycles()** (12 connections) — `src/io/Rtc.hpp`
+- **testAciaResetHoldsTx()** (12 connections) — `tests/selftest_logic.cpp`
+- **testCoreChecksumWitness()** (12 connections) — `tests/selftest_logic.cpp`
+- *... and 131 more nodes in this community*
 
 ## Relationships
 
-- [Community 593](Community_593.md) (19 shared connections)
-- [Community 49](Community_49.md) (17 shared connections)
-- [Community 21](Community_21.md) (12 shared connections)
-- [Community 757](Community_757.md) (10 shared connections)
-- [Community 130](Community_130.md) (7 shared connections)
-- [Community 604](Community_604.md) (4 shared connections)
-- [Community 120](Community_120.md) (3 shared connections)
-- [Community 183](Community_183.md) (3 shared connections)
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 434](Community_434.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
+- [Community 593](Community_593.md) (97 shared connections)
+- [Community 20](Community_20.md) (42 shared connections)
+- [Community 899](Community_899.md) (38 shared connections)
+- [Community 778](Community_778.md) (35 shared connections)
+- [Community 183](Community_183.md) (35 shared connections)
+- [Community 49](Community_49.md) (33 shared connections)
+- [Community 757](Community_757.md) (30 shared connections)
+- [Community 802](Community_802.md) (24 shared connections)
+- [Community 27](Community_27.md) (21 shared connections)
+- [Community 48](Community_48.md) (21 shared connections)
+- [Community 10](Community_10.md) (15 shared connections)
+- [Community 541](Community_541.md) (11 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/TT_BRINGUP.md`
-- `src/core/MachineType.hpp`
+- `docs/IMPLEMENTED.md`
+- `docs/REFERENCE_LADDER.md`
+- `src/audio/MidiInHost.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/core/YM2149.hpp`
 - `src/gui/AppConfig.cpp`
-- `src/gui/AppConfig.hpp`
-- `tests/selftest_logic.cpp`
+- `src/gui/KioskMenu.hpp`
+- `src/gui/StKeysSymbolic.cpp`
+- `src/io/Rtc.hpp`
+- `tests/acia_vpa_wait_logic.cpp`
+- `tests/blitter_rmw_logic.cpp`
+- `tests/dio_ste_logic.cpp`
+- `tests/external_sync_logic.cpp`
+- `tests/ikbd_clock_rate_logic.cpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
+- `tests/ikbd_held_logic.cpp`
+- `tests/libretro_frontier_logic.cpp`
+- `tests/machine_mfp_tx_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 153 (66%)
-- INFERRED: 78 (34%)
+- EXTRACTED: 539 (45%)
+- INFERRED: 662 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

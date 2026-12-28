@@ -1,39 +1,37 @@
 # Community 721
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
-- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
-- **fread_all_program()** (4 connections) — `tools/run_falcon_demos.py`
-- **alloc()** (2 connections) — `tools/run_libretro.py`
-- **fat()** (2 connections) — `tools/run_libretro.py`
-- **one()** (1 connections) — `tools/run_falcon_demos.py`
-- **entry()** (1 connections) — `tools/run_libretro.py`
-- **TOS 4.0x : Fread avec une longueur de -1 lit jusqu'à la fin du fichier. [C] TOS…** (1 connections) — `tools/run_falcon_demos.py`
-- **Super(0) ; pour A:\\DATA.BIN (GEMDOS du TOS, disquette) puis C:\\DATA.BIN…** (1 connections) — `tools/run_falcon_demos.py`
-- **Volume FAT12 de 720 Kio ou 1 440 Kio, NON amorçable. `files` = {"NOM.EXT" ou…** (1 connections) — `tools/run_libretro.py`
+- **decode()** (8 connections) — `src/io/WrittenTrack.cpp`
+- **WrittenTrack.cpp** (7 connections) — `src/io/WrittenTrack.cpp`
+- **parseReadback()** (5 connections) — `src/io/WrittenTrack.cpp`
+- **readback()** (5 connections) — `src/io/WrittenTrack.cpp`
+- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
+- **vector** (4 connections)
+- **Sector** (4 connections)
+- **A4. READ TRACK : le premier $A1 d'une synchro ne se relit jamais $A1** (3 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **isDataMark()** (2 connections) — `src/io/WrittenTrack.hpp`
+- **isIdMark()** (2 connections) — `src/io/WrittenTrack.hpp`
 
 ## Relationships
 
-- [Community 244](Community_244.md) (4 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
+- [Community 183](Community_183.md) (4 shared connections)
+- [Community 561](Community_561.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_demos.py`
-- `tools/run_libretro.py`
+- `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- `src/io/WrittenTrack.cpp`
+- `src/io/WrittenTrack.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (90%)
-- INFERRED: 2 (10%)
+- EXTRACTED: 22 (85%)
+- INFERRED: 4 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

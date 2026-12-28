@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 379 connections · `src/core/Machine.hpp`
+> God node · 382 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -17,6 +17,7 @@
 ### defines
 - inputTap_ `EXTRACTED`
 - stateProbe `EXTRACTED`
+- tbScheduledAt_ `EXTRACTED`
 - frameStart_ `EXTRACTED`
 - frameStartInit_ `EXTRACTED`
 - frameEnd_ `EXTRACTED`
@@ -34,7 +35,6 @@
 - disp_ `EXTRACTED`
 - deEnd_ `EXTRACTED`
 - dispStart_ `EXTRACTED`
-- DE_END_CYCLE `EXTRACTED`
 - *…and 67 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
@@ -45,9 +45,9 @@
 - .reconfigure() `EXTRACTED`
 - Machine::installSchedulerCallbacks() `EXTRACTED`
 - .restartLostSession_() `EXTRACTED`
+- .stepInstruction() `EXTRACTED`
 - .saveState() `EXTRACTED`
 - Machine::onHbl() `EXTRACTED`
-- .stepInstruction() `EXTRACTED`
 - .loadState() `EXTRACTED`
 - .stateMatchesSession_() `EXTRACTED`
 - Machine::wireCrossbar() `EXTRACTED`
@@ -62,8 +62,8 @@
 
 ### references
 - appInit() `INFERRED`
-- loadContent() `INFERRED`
 - MachineType `EXTRACTED`
+- loadContent() `INFERRED`
 - EscpPrinter `EXTRACTED`
 - main() `INFERRED`
 - testTosImageLoad() `INFERRED`
@@ -81,7 +81,7 @@
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
 - testDataCycleNested030() `INFERRED`
-- *…and 69 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 72 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

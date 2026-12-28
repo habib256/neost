@@ -1,6 +1,6 @@
 # Fdc
 
-> God node · 336 connections · `src/io/Fdc.hpp`
+> God node · 338 connections · `src/io/Fdc.hpp`
 
 **Community:** [Community 12](Community_12.md)
 
@@ -55,7 +55,7 @@
 - .readMediaCopy() `EXTRACTED`
 - .updateStr() `EXTRACTED`
 - .nextSectorID() `EXTRACTED`
-- *…and 213 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 215 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - Acsi `EXTRACTED`
