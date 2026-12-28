@@ -576,7 +576,7 @@ def video_prg(func, arg):
 
 # Trames émulées, en temps réel : les parcours longs d'abord nommés, 420 pour les autres.
 FRAMES = {"picture-shape": 700, "language-falcon": 1500, "paint-tt-export": 2000, "paint-falcon-import": 2000, "paint-tt-smear": 2000, "paint-falcon-doubled": 2000, "paint-falcon-rgb-80": 2000, "paint-falcon-st-vga": 2000, "paint-ste-scroll": 700, "paint-overscan": 700, "paint-tt-256": 2000, "paint-falcon-256": 2000, "paint-falcon-truecolor": 2000, "paint-spectrum": 840, "paint-import": 800, "paint-editor": 900, "paint-raster": 700, "rewind-timeline": 700, "wakestate-state": 900, "wakestate-rewind-reset": 1300, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
-          "record-video": 520, "welcome-megademo": 1500, "game-setup": 650, "saved-game-setup": 520, "mounted-media-lock": 520,
+          "user-rom-preset": 750, "record-video": 520, "welcome-megademo": 1500, "game-setup": 650, "saved-game-setup": 520, "mounted-media-lock": 520,
           # Le rendu logiciel sous Xvfb peut présenter moins de trames que l’Atari en 4K.
           "interface-zoom": 1200}
 WORKERS = int(os.environ.get("NEOST_GUI_WORKERS", "4"))   # 1 sur une machine juste en mémoire
@@ -748,7 +748,9 @@ def run(gui, name, commands, expected, forbidden):
         megademo = megademo_check(Path(tmp)) if name == "welcome-megademo" else None
     log = done.stderr + done.stdout
     if os.environ.get("NEOST_GUI_LOG_DIR"):                 # journal complet de chaque parcours, pour enquêter
-        (Path(os.environ["NEOST_GUI_LOG_DIR"]) / f"{name}.log").write_text(log)
+        log_dir = Path(os.environ["NEOST_GUI_LOG_DIR"])
+        log_dir.mkdir(parents=True, exist_ok=True)
+        (log_dir / f"{name}.log").write_text(log)
     errors = [l for l in log.splitlines() if "FAILED" in l and not any(e in l for e in EXPECTED_FAILED)]
     if "[harness] offscreen rendering, virtual audio" not in log:
         errors.append("le harnais n'a pas activé le rendu hors écran")
