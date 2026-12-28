@@ -1,7 +1,7 @@
 # Graph Report - neost  (2026-12-28)
 
 ## Corpus Check
-- 1138 files · ~3,080,180 words
+- 1138 files · ~3,080,492 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 138 file(s) not represented in the graph (top: .ppm 24, .gz 22, (none) 11)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d9319cac`
+- Built from commit: `c926cc6f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -919,16 +919,16 @@
 10. `Fdc` - 338 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Audit doc↔code, compteur vidéo 22 bits, `$FF8261`/res 3, repos GPIP matériel, RAM 2,5 Mo (2026-10-20)` --references--> `ramBanks()`  [INFERRED]
-  CHANGELOG.md → src/core/Bus.cpp
+- `UltraSatan — interface SD/MMC sur le bus ACSI (`--ultrasatan`, GUI Hard disks)` --references--> `Acsi`  [INFERRED]
+  docs/EXTENSIONS.md → src/io/Acsi.hpp
+- `Réseau, stockage, ports` --references--> `Acsi`  [INFERRED]
+  TODO.md → src/io/Acsi.hpp
+- `Recette de capture matérielle (à faire quand une clé et un logiciel sont réunis)` --references--> `CartridgeKey`  [INFERRED]
+  docs/EXTENSIONS.md → src/io/CartridgeKey.hpp
 - `Ordre de livraison` --references--> `NeostMoira`  [INFERRED]
   docs/MIGRATION_MOIRA_070.md → src/core/Cpu68k.cpp
-- `5.b Le 68040 dans Moira, point par point` --references--> `dsack()`  [INFERRED]
-  docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md → src/core/Cpu68k.cpp
-- `3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI` --references--> `lineStretch()`  [INFERRED]
-  TODO.md → src/core/Framing.cpp
-- `Commentaires code (signalés au passage)` --references--> `kHblOff()`  [INFERRED]
-  docs/archive/HATARI_MAPPING_AUDIT_2026-07.md → src/core/Machine.cpp
+- `Actualisation du pin au 28 novembre 2026` --references--> `Unit`  [INFERRED]
+  docs/MIGRATION_MOIRA_070.md → src/io/FalconIde.hpp
 
 ## Import Cycles
 - None detected.
@@ -4240,24 +4240,24 @@ Cohesion: 0.50
 Nodes (4): Mesures à recueillir dès que le matériel est disponible, Ordre de reprise au 28 décembre 2026, TT030, À finir ou à tester pour la 0.8.0
 
 ## Knowledge Gaps
-- **8476 isolated node(s):** `cpuModel`, `cpModel`, `dasmModel`, `instrStyle`, `dataStyle` (+8471 more)
+- **8476 isolated node(s):** `setup_`, `ABCD`, `ABCD_LOOP`, `ADD`, `ADD_LOOP` (+8471 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 13543 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **85 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Dsp56001::Core` connect `Dsp56001::Core` to `Dsp56001Ops.cpp`, `Dsp56001Sci.cpp`, `SpinKey`, `Ssi`, `Dsp56001Core.hpp`, `Dsp56001.cpp`, `State`, `.read_memory`, `Dsp56001::Core::dsp_update_rn_bitreverse`, `runSeed`?**
-  _High betweenness centrality (0.054) - this node is a cross-community bridge._
+- **Why does `Machine` connect `Machine` to `cstdio`, `Shifter`, `Mfp`, `Ikbd`, `DmaSound`, `Bus`, `BorderChange`, `.write16`, `main`, `Cpu68k`, `StateSlots.cpp`, `PortDevices`, `dsp56001_logic.cpp`, `.serializeState`, `.reset`, `Disquette (FDC WD1772 + DMA)`, `main_android.cpp`, `testStateLost`, `MachineType`, `run`, `BeamInspect.cpp`, `.mouseEvent`, `File`, `watchrange_logic.cpp`, `EmuFiber`, `retro_run`, `NatBackend`, `stContentRegion`, `loadContent`, `RomImage`, `testSession`, `Cas tranchés — diagnostics de terrain`, `MachineType`, `hatari_side.c`, `SoftFloatDecimal.hpp`, `Frontend & outillage`, `appInit`, `RestartUndo`, `drawDebugger`, `.stepBack`, `BitmapView.cpp`, `main`, `4. Ce qui RESTE — l'angle « précision cycle »`, `crossbar_logic.cpp`, `Cas tranchés — diagnostics de terrain`, `Touch`, `Machine::wireCrossbar`, `EscpPrinter`?**
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._
 - **Are the 23 inferred relationships involving `App` (e.g. with `appInit()` and `appLoop()`) actually correct?**
   _`App` has 23 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `cpuModel`, `cpModel`, `dasmModel` to the rest of the system?**
+- **What connects `setup_`, `ABCD`, `ABCD_LOOP` to the rest of the system?**
   _8476 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Instr` be split into smaller, more focused modules?**
   _Cohesion score 0.006734006734006734 - nodes in this community are weakly interconnected._
-- **Why does `Shifter` connect `Shifter` to `cstdio`, `Mfp`, `Ikbd`, `Machine`, `VideoGlue`, `Chantier CLOSURE (Sync) — état de l'enquête`, `ShifterPixels`, `videl_logic.cpp`, `.videl`, `FrameGeometry`, `.serializeState`, `.reset`, `MachineType`, `File`, `AvTracker`, `VideoWriteLog`, `testStxSectorRewrite`, `NatBackend`, `stContentRegion`, `loadContent`, `Bus::peripheralReset`, `Videl`, `GlueView`, `Frontend & outillage`, `appInit`, `string`, `RestartUndo`, `drawDebugger`, `4. Ce qui RESTE — l'angle « précision cycle »`, `AccessWidth`?**
-  _High betweenness centrality (0.045) - this node is a cross-community bridge._
+- **Why does `Changelog — NeoST` connect `Changelog — NeoST` to `Shifter`, `Mfp`, `Ikbd`, `Machine`, `Fdc`, `DmaSound`, `Bus`, `src_io_softfloatfpsp`, `MidiAcia`, `MoiraDataflow_cpp.h`, `Cpu68k`, `Frame`, `DriveSoundMix`, `.reset`, `Disquette (FDC WD1772 + DMA)`, `MidiRing`, `HeldKeys`, `MidiOutHost`, `MachineType`, `subprocess`, `pickBootRom`, `EmuFiber`, `CpuState`, `main_web.cpp`, `NatBackend`, `Blitter`, `HostPath.cpp`, `loadContent`, `Cas tranchés — diagnostics de terrain`, `A11 — l'oracle Hatari entre en CI, et sa première exécution trouve deux références non re-dérivables (2026-09-01)`, `Endpoint`, `appInit`, `string`, `Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)`, `main`, `BitmapView.cpp`, `Acsi`, `run_etalons.py`, `crossbar_logic.cpp`, `Cas tranchés — diagnostics de terrain`, `Machine::wireCrossbar`, `AppConfig.cpp`, `Crossbar`, `PaintModel.hpp`, `FloppyCatalog`, `Horodatage MFP clarifié, sondes vidéo/FDC/blitter ajoutées (2026-10-19)`, `Le halt du 68000 s'annonce (double faute de bus/adresse) (2026-08-25)`, `presentFrame`, `Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC`, `Fdc.cpp`, `Log.hpp`, `SysExJob`, `Socket.cpp`, `.coreChecksum`, `.stepBack`, `CLAUDE.md`, `AccessWidth`, `Slirp : le « dernier pas » est clos — 5/5, le coupable était Little Snitch (2026-08-27)`, `.write8`, `videl_logic.cpp`, `YM2149`, `.serializeState`, `willInterrupt`, `string`, `Chasse aux P3 ; format d'état v67 (2026-11-12)`, `retro_run`, `stContentRegion`, `Frontend & outillage`, `testPacing`, `Tracer`, `Éditeur de dessin (`core/PaintModel`, `gui/PaintEditor`)`, `Évaluation d'architecture — regard extérieur après une journée dans le code (2026-08-28)`, `cstdio`, `Panels.cpp`, `VideoGlue`, `src_io_joystickinput`, `coldBoot`, `MachineType`?**
+  _High betweenness centrality (0.037) - this node is a cross-community bridge._
 - **Should `App` be split into smaller, more focused modules?**
   _Cohesion score 0.0059584859584859585 - nodes in this community are weakly interconnected._
-- **Why does `Instr` connect `Instr` to `u32`, `MoiraTypes.h`, `StrWriter.h`, `Moira`, `MoiraExceptions_cpp.h`, `Registers`, `MoiraExecFPU_cpp.h`, `MFloat80`?**
-  _High betweenness centrality (0.040) - this node is a cross-community bridge._
+- **Why does `u32` connect `u32` to `MoiraDebugger.cpp`, `Cache`, `MoiraTypes.h`, `Moira`, `MoiraExceptions_cpp.h`, `.write16`, `MoiraDataflow_cpp.h`, `Cpu68k`, `u64`, `u8`, `.reset`, `FpuEnv`, `MoiraALU_cpp.h`, `BareMoira`, `MFloat80`, `FpuEnvMath.cpp`, `Registers`, `StrWriter.h`, `MoiraExec_cpp.h`, `MoiraExecFPU_cpp.h`?**
+  _High betweenness centrality (0.033) - this node is a cross-community bridge._
