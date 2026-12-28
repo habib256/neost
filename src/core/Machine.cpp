@@ -171,11 +171,18 @@ int kHblOff(int ws) {
     return ws == 1 ? -4 : 0;
 } }
 
+// Comparaison des deux cartes STE, sans changer le blitter des autres machines.
+void Machine::configureBlitterPin(MachineType machine) {
+    const char* integrated = neost::env::get("NEOST_C302183");
+    mfp.setHasBlitter(machineHasBlitter(machine),
+                      machineIsSte(machine) && integrated && std::atoi(integrated) == 1);
+}
+
 Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     : bus(ramBytes, machine), cpu(bus, cpuCore) {
     machineType_ = machine;
     bus.machine  = machine;         // profil matériel (gating MMIO / bus errors)
-    mfp.setHasBlitter(machineHasBlitter(machine));   // GPIP3 : pull-up R4 sans blitter
+    configureBlitterPin(machine);
     mfp.setFalconWiring(machine == MachineType::Falcon);   // GPIP3/5/7 du Falcon (cf. Mfp.hpp)
     psg.setClk2Hz(machine == MachineType::Falcon ? YM2149::kFalconClk2Hz      // grille du PSG (cf. YM2149.hpp)
                   : machineIsSte(machine) ? YM2149::kSteClk2Hz : 0);

@@ -296,13 +296,9 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 - **DMA externe et blitter : instant de la cession** · P3 ⏸ matériel · [F] — le blitter cède aux autres DMA dans les deux
   modes ([B] manuel du BLiTTER § 4.6, p. PDF 16), et NeoST sert le DMA disque entre deux accès. Reste l'instant exact.
   Tranche : une trace de BGACK et DMARQ.
-- **Ligne GPIP3 du blitter inversée sur GSTMCU + blitter intégré** · P2 ⭘ — [A] tiers,
-  atari-forum t=46862 p=506829 (Darren Birks, `BLITBUG.PRG`, décembre 2026) : sur les STE et
-  Mega STE à GSTMCU et blitter intégrés C302183-001, le niveau de GPIP3 (fin de blit) est inversé
-  avant, pendant et après un blit (DaveHarrison ; Christian Zietz p=506923 sur Mega STE ;
-  neanderthal p=507017) ; normal avec un blitter externe. Sans objet sur Falcon (GPIP3 au DSP,
-  Cyprian p=506896). Programme à rapatrier (§ 5), puis modéliser selon la révision de carte.
-  Le défaut de NeoST reste le niveau normal : la révision du GSTMCU n'est pas un réglage de la machine.
+- **Front GPIP3 du blitter** · P3 ⏸ matériel · [A] [polarités des deux cartes](docs/ATARI_FORUM_MESURES.md#polarité-de-gpip3)
+  reproduites par BLITBUG sur STE et Mega STE. [F] Dater le front par rapport à la dernière écriture
+  sur une carte à blitter externe et une C302183-001. Vérifier l’IRQ avec les deux polarités d’AER.
 - **Blitter du Falcon : départ et 8 MHz** · P3 ⏸ matériel · [F → A] — accès de 5 horloges, prise et restitution du bus suivent les
   [captures de redpixel](docs/BUS_FALCON_MESURES.md#prise-et-restitution-du-bus) depuis le 2026-12-28. Restent : le délai entre l'écriture
   de BUSY et BGACK (une seule occurrence) et le blitter à 8 MHz (bit 2 de `$FF8007` à 0), qui garde les valeurs du ST.

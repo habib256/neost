@@ -11,6 +11,32 @@ int testMfpGpipLines() {
         m.setBusyLine(rising);eq("BUSY front opposé",m.iprb&1,0);
         m.setBusyLine(!rising);eq("BUSY front suivant",m.iprb&1,enabled&&!output);
     }
+    // [A] BLITBUG, trois lectures de GPIP3. [B] MC68901 § 4.2.2 : AER choisit le front.
+    for (bool integrated : {false,true}) for (bool rising : {false,true}) {
+        Mfp m;
+        m.setHasBlitter(true, integrated);
+        m.reset();
+        auto pin = [&] { return (m.read8(0xFFFA01) >> 3) & 1; };
+        m.write8(0xFFFA03, rising ? 8 : 0);
+        m.write8(0xFFFA09, 8);
+        eq("GPIP3 avant", pin(), integrated);
+        m.setBlitterLine(false);
+        eq("GPIP3 pendant", pin(), !integrated);
+        eq("IRQ au départ", m.iprb & 8, rising != integrated ? 8 : 0);
+        m.write8(0xFFFA0D, 0xF7);
+        std::vector<uint8_t> bytes;
+        auto save = StateArchive::saver(bytes);
+        m.serialize(save);
+        m.setBlitterLine(true);
+        eq("GPIP3 après", pin(), integrated);
+        eq("IRQ à la fin", m.iprb & 8, rising == integrated ? 8 : 0);
+        auto load = StateArchive::loader(bytes.data(), bytes.size());
+        m.serialize(load);
+        eq("GPIP3 reprise", load.ok() && pin() == !integrated, 1);
+        eq("GPIP3 aucun front à la reprise", m.iprb & 8, 0);
+        m.setBlitterLine(true);
+        eq("IRQ de fin après reprise", m.iprb & 8, rising == integrated ? 8 : 0);
+    }
     for(int pin=0;pin<2;++pin){
         Mfp m;m.setBusyLine(!pin);m.write8(0xFFFA03,!pin);m.write8(0xFFFA09,1);
         m.write8(0xFFFA03,pin);eq("AER produit front XOR",m.iprb&1,1);

@@ -414,16 +414,11 @@ public:
     // [C] TOS 1.04 UK $FC156A : attend la fin d'une commande disque en pollant GPIP bit 5.
     void setFdcLine(bool active) { gpipSetLine(fdcLine_, active); }
 
-    // Ligne GPU_DONE du blitter sur GPIP3 (active BAS). Le blitter la met HAUT au
-    // démarrage puis BAS à la fin du transfert. [B] BLiTTER Manual (Atari, 17 juin 1987) § 4.6, PDF p. 16
-    // (p. 14) : « The interrupt line is a duplicate of this bit » (BUSY). [B] Reliée à I3 : schémas Mega ST, STE,
-    // Mega STE ; en option sur 1040ST rév. C (f. 2, U66).
-    // ⚠ [A] tiers (BLITBUG.PRG, atari-forum p=506829, TODO.md) : niveau inversé sur les STE et Mega STE à blitter
-    // intégré au GSTMCU. Non modélisé.
-    // `done` est INVERSÉ vers le niveau de registre : gpuLine_ = 1 pendant le blit
-    // (comme le bit 3 du GPIP d'Hatari), 0 au repos/fini — le front 1→0 de la fin
-    // lève le canal 3 sous AER=0. Reset : 0 tant qu'aucun blit n'a tourné (INT du
-    // blitter = copie du bit BUSY, au repos bas). Sans blitter : cf. hasBlitter_.
+    // [B] BLiTTER Manual (Atari, 17 juin 1987) § 4.6 p.14 : INT recopie BUSY.
+    // Câblage I3 des schémas Mega ST, STE et Mega STE, option sur 1040ST rév. C (f.2, U66).
+    // [A] Sur GSTMCU C302183-001, I3 est inversée (czietz p=506923, neanderthal
+    // p=507017, docs/ATARI_FORUM_MESURES.md). Conserver BUSY dans l'état et
+    // appliquer la polarité dans gpipInput, en amont du détecteur de front.
     void setBlitterLine(bool done) { gpipSetLine(gpuLine_, !done); }
 
     // [B] Détection mono active basse : Spéc. ST 1986 § 5.2, PDF p. 16-17 (p. 14-15).
@@ -439,7 +434,10 @@ public:
     // Présence du blitter (dérivée du modèle, cf. machineHasBlitter) : sans blitter,
     // GPIP3 n'est tirée que par la résistance de rappel R4 → lue à 1 (cf. gpipInput).
     // [B] R4 = 4,7 k au +5 V, seule sur I3 : schéma 520ST.
-    void setHasBlitter(bool h) { hasBlitter_ = h; }
+    void setHasBlitter(bool present, bool integrated = false) {
+        hasBlitter_ = present;
+        invertedGpuPin_ = integrated;
+    }
     // --- Entrées du MFP du Falcon030 ---------------------------------------------
     // [B] Atari Falcon030 Service Guide C303062-001 § 2.3.3.2 (brochage du 68901) :
     //     I3 « interrupt input for the DSP », I5 « for IDE/SCSI », I7 « for Sound
@@ -596,7 +594,7 @@ public:
     bool    aciaLineKbd_  = false; // ligne ACIA clavier (true = octet dispo → GPIP4 bas)
     bool    aciaLineMidi_ = false; // ligne ACIA MIDI    (true = octet dispo → GPIP4 bas)
     bool    fdcLine_  = false;    // ligne FDC  (true = commande finie → GPIP5 bas)
-    bool    gpuLine_  = false;    // ligne blitter GPU_DONE (true = blit en cours → GPIP3 haut, cf. setBlitterLine)
+    bool    gpuLine_  = false;    // BUSY du blitter avant la polarité de carte
     bool    colorMonitor_ = true; // GPIP bit7 : true = couleur (basse rés)
     bool    hasDmaSound_  = false;// machine avec son DMA (STE/Mega STE) → XOR XSINT sur GPIP7
     bool    xsint_        = false;// ligne XSINT du son DMA STE (HAUT = trame en cours)
@@ -615,6 +613,7 @@ public:
     // RI : ACTIVE BASSE comme CTS/DCD, mais repos DÉSASSERTÉ (bit6 = 1) — récepteur
     // MC1489 à entrée ouverte = sortie haute, cf. Mfp::gpipInput.
     bool    riLine_   = false;    // RS232 RI (GPIP6) : ACTIF BAS, repos DÉSASSERTÉ
+    bool    invertedGpuPin_ = false;  // câblage de la carte, hors snapshot
     bool    hasBlitter_ = false;  // blitter câblé (Mega ST/STE/Mega STE) — sinon pull-up R4 sur GPIP3 (hors snapshot : dérivé du modèle)
     bool    monButton_ = false;   // Multiface : bouton freeze enfoncé → GPIP7 forcé à 0 (hors snapshot)
     // Falcon030 (cf. setFalconWiring) — propriété du modèle et niveaux de broches, hors snapshot.

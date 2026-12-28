@@ -474,6 +474,38 @@ analogique seul ne permet pas de dater les écritures du CPU.
   six tables sont dans `31-Scanlines/`. Distinguer les hypothèses du modèle des signaux
   observés. Les traces originales entre les circuits manquent encore.
 
+## Polarité de GPIP3
+
+[A] [czietz sur Mega STE C302183-001](https://www.atari-forum.com/viewtopic.php?p=506923#p506923)
+et [neanderthal sur deux STE](https://www.atari-forum.com/viewtopic.php?p=507017#p507017)
+observent l’inversion avec le BLITTER intégré au GSTMCU. Le témoin à blitter externe
+suit BUSY. [B] Atari, BLiTTER Manual § 4.6 p.14. Aucun de ces résultats ne concerne
+le Falcon, dont la ligne I3 est reliée au port DSP.
+
+Le [programme de Darren Birks](https://www.atari-forum.com/viewtopic.php?p=506829#p506829)
+lit 200 fois GPIP3 au repos, puis entre les tranches d’un blit partagé de 40 × 100 mots,
+puis 200 fois après. Le test de BUSY précède la lecture de GPIP3. La dernière lecture peut
+donc tomber après la fin du transfert. Le verdict retient la majorité stricte pendant le blit
+(`BLITBUG.S`, lignes 83–104 et 117–167). Archive locale `05-BLITTST-BLITBUG/p506829/BLITBUG.zip`,
+SHA-256 `45716f7b9c863a4fe08b91fe666c3f9e1b0ff70e3949899a3d685f3ed313ffeb`.
+
+Lectures hautes dans NeoST avec EmuTOS 256 UK et 4 Mo, par `python3 tools/check_blitbug.py`.
+Les nombres sont ceux de l’émulateur. Le verdict de polarité se compare aux relevés des cartes.
+
+| Machine | Blitter | Avant | Pendant | Après |
+|---|---|---:|---:|---:|
+| STE | externe | 0/200 | 304/304 | 0/200 |
+| STE | intégré | 200/200 | 1/282 | 200/200 |
+| Mega STE | externe | 0/200 | 338/338 | 0/200 |
+| Mega STE | intégré | 200/200 | 0/313 | 200/200 |
+
+`NEOST_C302183=1` sélectionne la polarité intégrée sur STE et Mega STE. Le défaut
+reste la carte à blitter externe. Conserver le même réglage à la reprise d'un état,
+qui mémorise BUSY. [B] MC68901 § 4.2.2, AER. La fin de copie correspond au front
+montant sur la carte intégrée et au front descendant sur la carte externe.
+`tests/mfp_gpip_lines_logic.cpp` vérifie les deux choix de front et la reprise.
+[F] Le décalage entre la dernière écriture et le front physique reste à relever sur les deux cartes.
+
 ## Autres expériences à reproduire
 
 - **BLITTER du STE et du Mega STE** — [A] [Cyprian](https://www.atari-forum.com/viewtopic.php?p=402257#p402257)
@@ -483,12 +515,6 @@ analogique seul ne permet pas de dater les écritures du CPU.
   bus de l’instruction de départ. Relever séparément le nombre de mots, les cycles d’arbitrage
   et le premier accès CPU. Les résultats de [BLITTST](https://www.atari-forum.com/viewtopic.php?p=412763#p412763)
   doivent rester associés à la référence de puce.
-- **Polarité de GPIP3** — [A] [czietz sur Mega STE C302183-001](https://www.atari-forum.com/viewtopic.php?p=506923#p506923)
-  et [neanderthal sur deux STE](https://www.atari-forum.com/viewtopic.php?p=507017#p507017)
-  observent l’inversion avec le BLITTER intégré au GSTMCU. Le STE à composant externe sert de
-  témoin. Relever GPIP3 avant, pendant et après la copie avec le protocole de
-  [Darren Birks](https://www.atari-forum.com/viewtopic.php?p=506829#p506829), puis comparer
-  l’interruption obtenue pour chaque polarité du registre AER.
 - **MFP et clavier** — [A] [chrhe sur STE](https://www.atari-forum.com/viewtopic.php?p=496638#p496638)
   observe une gigue avec le joystick et une séparation par Timer B à la ligne 184. [F] Tracer
   simultanément ACIA, GPIP4, DE, IPL et IACK, avec et sans mouvement. Séparer le réveil HBL

@@ -315,7 +315,7 @@ public:
         bus.machine     = machine;
         if (machine != MachineType::Tt && machine != MachineType::MegaSte) bus.setNovaEnabled(false);
         machineType_    = machine;
-        mfp.setHasBlitter(machineHasBlitter(machine));   // GPIP3 : pull-up R4 sans blitter
+        configureBlitterPin(machine);
         mfp.setFalconWiring(machine == MachineType::Falcon);
         bus.scc         = machineHasScc(machine) ? &scc : nullptr;
         bus.falconIde   = machineHasFalconIde(machine) ? &ide : nullptr;
@@ -1005,6 +1005,7 @@ private:
     int timerBPosLine(int line) { return shifter.timerBPosForLine(line, mfp.timerBStartOfLine()); }
     int64_t tbScheduledAt_ = 0;   // échéance PLANIFIÉE du tic Timer B courant (cf. onTimerB)
 
+    void configureBlitterPin(MachineType machine);
     MachineType machineType_ = MachineType::Ste;   // profil matériel (figé au boot)
 
     int64_t frameStart_ = 0;  // cycle (horloge continue) du début de la trame courante
