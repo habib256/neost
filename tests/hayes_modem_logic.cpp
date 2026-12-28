@@ -604,6 +604,47 @@ int main() {
         neonet::sockClose(peer);
     }
 
+    // 15) S2 à S5 et S12, [B] Hayes 44-012 p. PDF 45 (1-34) et 47 (1-36).
+    {
+        Rig r;
+        auto cmd = [&r](const char* s) { r.out.clear(); r.type(s); return r.out; };
+        auto frames = [&r](int n) { for (int i = 0; i < n; ++i) r.modem.poll(); };
+        r.type("ATE0\r");
+        expect(cmd("ATS3=128\r") == "\r\nERROR\r\n" && cmd("ATS4=200\r") == "\r\nERROR\r\n"
+               && cmd("ATS5=33\r") == "\r\nERROR\r\n" && cmd("ATS5=127\r") == "\r\nOK\r\n",
+               "S3, S4 and S5 ranges");
+        expect(cmd("ATS5=1\r") == "\r\nOK\r\n" && cmd("ATX9\x01" "4\r") == "\r\nOK\r\n", "S5 is the backspace character");
+        expect(cmd("ATS3=33S4=35\r") == "!#OK!#", "S3 and S4 frame the result code");
+        expect(cmd("AT\r").empty() && cmd("!") == "!#OK!#", "S3 terminates the command line");
+        r.type("ATDT127.0.0.1:" + std::to_string(srv.port) + "!#");
+        expect(r.modem.dialing(), "S4 after S3 does not cancel the dial");
+        expect(cmd("\n") == "!#NO CARRIER!#", "the old line feed now aborts the dial");
+        const auto aborted = srv.accept(500);
+        if (neonet::socketValid(aborted)) neonet::sockClose(aborted);
+        expect(cmd("ATZ!") == "\r\nOK\r\n", "ATZ restores S3 and S4");
+        r.type("ATE0S2=42S12=10\r");
+        r.type(dialCmd(srv.port));
+        expect(r.waitFor("CONNECT", 3000), "S2/S12: connected");
+        const neonet::SocketHandle peer = srv.accept(1000);
+        r.out.clear();
+        frames(10); r.type("+++"); frames(60);
+        expect(r.modem.dataMode() && r.out.empty(), "S2=42: +++ is data");
+        r.type("***"); frames(9);
+        expect(r.modem.dataMode(), "S12=10: guard not elapsed at frame 9");
+        frames(1);
+        expect(!r.modem.dataMode() && r.out == "\r\nOK\r\n", "S12=10: escapes at frame 10");
+        r.type("ATS2=43S12=0O\r");
+        r.out.clear();
+        r.type("a+++");
+        expect(!r.modem.dataMode() && r.out == "\r\nOK\r\n", "S12=0: timing is not a factor");
+        r.type("ATS2=128S12=10O\r");
+        r.out.clear();
+        frames(20); r.type("\x80\x80\x80"); frames(20);
+        expect(r.modem.dataMode() && r.out.empty(), "S2 above 127 disables the escape");
+        r.modem.hangup(false);
+        neonet::sockClose(peer);
+    }
+
     if (fails) return 1;
     std::fprintf(stderr, "[modem-test] AT chain, async dial, DTR &D2/&D0, dial abort, "
                          "PSG reset, domain allowlist, incoming call, ATS0, SCC port, dial over a ringing call, "

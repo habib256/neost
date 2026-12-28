@@ -208,5 +208,6 @@ Détail et preuves → `extern/moira/NEOST_VENDOR.md`. Origine des adaptations �
 | 2026-12-28 | MC68000 : `SYNC(2)` de `execAddressError` remis avant la trame, comme l'amont ; PC empilé par TAS sur une faute de lecture dans tous les modes, et un cycle avant sa trame ([A] tables de Dio sur STE) |
 | 2026-12-28 | MC68030 : `MOVE.L (An)[+],(An)[+]` recouvre une horloge de sa lecture, comme `MOVE.W` ([A] NemBench, copie sur Falcon) |
 | 2026-12-28 | MC68030, format complet : `(d16,An[,Xn])` et `([d16,An]…)` deux horloges sous la ligne `(d16,B)` (`penaltyCycles`, [B] MC68030 UM § 11.6.1 p. 11-27 et § 11.6.3 p. 11-31) |
+| 2026-12-28 | MC68030 : CHK, CHK2, CMP2, CAS, CAS2, MOVES et champs de bits au tableau du 68030 ([B] MC68030 UM § 11.6.7, 11.6.8, 11.6.14, 11.6.16) ; contrôles dans `testFalconFamilies` et `testFalconCasMovesChk` |
 
 Le moyen le plus sûr : un `diff` de `extern/moira/Moira` contre le pin officiel, en mode 68000.

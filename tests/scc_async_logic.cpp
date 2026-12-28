@@ -32,6 +32,7 @@ bool testSccAsync() {
             }
             Rig r;
             r.wr(channel, 4, 0); r.wr(channel, 3, uint8_t((format << 6) | 1));
+            r.s.receiveByte(channel, 0x00);          // caractère de synchronisation : WR7 vaut 0
             r.s.receiveByte(channel, 0x15);
             check(r.pop(channel) == 0x15, "synchronous receive preserves eight-bit section");
         }

@@ -164,7 +164,7 @@ void Ne2000::setIsr(uint8_t bits) {
 // lecture (ou une seule « écriture » encodée dans A1-A8), et la place sur D8-D15.
 //   [B] NetUSBee program_spec.txt (archive 11/2007), Network Data Reads : A15=0, la
 //       RTL8019 pilote D8-D15 (cité aussi à Bus::read8Slow).
-//   [D] MiSTery atarist/atarist_sdram.sv:247 (Till Harbaum, copie de
+//   [D] MiSTery atarist/atarist_sdram.sv:247 @ a00deb5 (Till Harbaum, copie de
 //       tools/setup_silicon_refs.sh) — sortie EtherNEC câblée
 //       « {eth_rd ? eth_data_out : 8'hff, 8'hff} » : octet fort piloté, octet faible
 //       à $FF ; ethernec.v ne joue son effet de bord qu'au front de rd/wr.

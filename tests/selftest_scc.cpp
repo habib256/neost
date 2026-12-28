@@ -173,8 +173,11 @@ bool testSccBrg() {
         r.arm(0, 0x44);
         std::vector<uint8_t> state;
         auto save = StateArchive::saver(state); r.scc.serialize(save);
-        // Les deux périodes sont les derniers champs sérialisés du SCC.
-        const std::size_t at = state.size() - 2 * sizeof(int64_t);
+        // Hors TT, les deux périodes terminent la partie commune aux formats 103 et 104.
+        // Retrouver leur position dans le préfixe, puis altérer l'état complet.
+        std::vector<uint8_t> prefix;
+        auto legacy = StateArchive::saver(prefix); r.scc.serialize(legacy, false);
+        const std::size_t at = prefix.size() - 2 * sizeof(int64_t);
         for (int64_t bad : {int64_t(-1), neost::pacing::kCpuHzInt + 1, int64_t(1)}) {
             auto damaged = state;
             std::memcpy(damaged.data() + at, &bad, sizeof(bad));

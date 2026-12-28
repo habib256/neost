@@ -472,6 +472,13 @@ void testFalconFamilies() {
         {{0x4C06, 0x2002}, 46, "MULU.L D6,D2"},        // fiea 2 + 44
         {{0x4C46, 0x2002}, 80, "DIVU.L D6,D2"},        // fiea 2 + 78
         {{0x4C46, 0x2802}, 92, "DIVS.L D6,D2"},        // fiea 2 + 90
+        {{0xE8C0, 8},      8, "BFTST D0{0:8}"},        // § 11.6.14
+        {{0xEDC0, 0x3008}, 20, "BFFFO D0{0:8},D3"},
+        {{0xE8D0, 8},      12, "BFTST (A0){0:8}"},     // ciea 2 + 10
+        {{0xE9D0, 0x3008}, 14, "BFEXTU (A0){0:8},D3"}, // ciea 2 + 12
+        {{0xE8D0, 0x0100}, 16, "BFTST (A0){4:32}"},    // ciea 2 + 14, cinq octets
+        {{0x4386},         8, "CHK.W D6,D1"},          // sans exception
+        {{0x02D0, 0},      22, "CMP2.W (A0),D0"},      // fiea 3 + 20 - 1
         {{0x3280},         0, "MOVE.W D0,(A1)"},       // témoin des écritures
         {{0x4251},         2, "CLR.W (A1)"},           // cea 2 + 3, contre 3
         {{0xD151},         2, "ADD.W D0,(A1)"},        // 3 + 3 - 1, contre 3
@@ -539,6 +546,81 @@ void testFalconFamilies() {
         const std::string label = std::string("Falcon caches, tableau 68030 : ") + cases[i].name;
         expect(pair - witness == cases[i].clocks, label.c_str(), pair - witness);
     }
+}
+
+// CAS, CAS2, MOVES et les exceptions de CHK et CHK2, seuls dans leur boucle : ils modifient registres, mémoire ou pile.
+// [B] MC68030UM § 11.6.7 et 11.6.16, colonne « cache ».
+void testFalconCasMovesChk() {
+    // Deux passages à 16 MHz, mesurés en cycles de bus à 8 MHz, donnent les horloges d'une instruction.
+    auto measure = [](const std::vector<uint16_t>& op) {
+        int64_t best = INT64_MAX;
+        for (const uint16_t shift : {uint16_t(0x4E71), uint16_t(0xC1C1), uint16_t(0x81C1), uint16_t(0xE3A8)}) {
+            std::vector<uint16_t> prog = {
+                0x46FC, 0x2700, 0x11FC, 0x0021, 0x8007,             // Falcon 16 MHz
+                0x7201, shift,
+                0x203C, 0x0000, 0x0101, 0x4E7B, 0x0002,             // caches d'instructions et de données
+                0x7005, 0x4E7B, 0x0000, 0x4E7B, 0x0001,             // SFC = DFC = 5
+                0x41F8, 0x1000, 0x4290,                             // lea $1000.w,a0 ; clr.l (a0)
+                0x43F8, 0x1002, 0x7800,                             // second mot de CAS2 à $1002, d4=0
+                0x21FC, 0x00E0, 0x0100, 0x0018,                     // vecteur CHK : rte en $E00100
+                0x7600, 0x7A07, 0x7C14, 0x7215, 0x7E03,             // d3=0, d5=7, d6=20, d1=21 ; quatre tours
+            };
+            const std::size_t loop = prog.size();
+            prog.push_back(0x7005);                                 // d0=5 : le premier CAS trouve toujours 0
+            for (int k = 0; k < 2; ++k) {
+                prog.insert(prog.end(), op.begin(), op.end());
+                prog.push_back(0x4E71);
+                if (!k) prog.push_back(0x7005);
+            }
+            prog.push_back(0x51CF);
+            prog.push_back(uint16_t(-int((prog.size() - loop) * 2)));
+            prog.push_back(0x60FE);
+            Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+            m.bus.rom = romWith({});
+            for (std::size_t i = 0; i < prog.size(); ++i) {
+                m.bus.rom[0x30 + 2 * i] = uint8_t(prog[i] >> 8);
+                m.bus.rom[0x31 + 2 * i] = uint8_t(prog[i]);
+            }
+            m.bus.rom[0x100] = 0x4E; m.bus.rom[0x101] = 0x73;       // rte
+            m.bus.romBase = 0xE00000;
+            m.freezeHostClocks();
+            m.reset();
+            const uint32_t size = uint32_t(2 * op.size());
+            const uint32_t first = 0xE00030 + uint32_t(2 * (loop + 1)), second = first + size + 4;
+            int64_t sum = 0;
+            for (int guard = 0; guard < 120 && m.cpu.pc() != second + size + 2; ++guard) m.stepInstruction();   // un tour à blanc
+            expect(m.cpu.pc() == second + size + 2, "Falcon : tour de chauffe terminé", m.cpu.pc());
+            for (int i = 0; i < 40; ++i) {
+                const uint32_t pc = m.cpu.pc();
+                const int64_t t = m.sched.now();
+                m.stepInstruction();
+                if (pc == first) sum = 0;
+                if (pc == first || pc == second || pc == first + size || pc == second + size) sum += m.sched.now() - t;
+                if (pc == second + size) best = std::min(best, sum);
+            }
+        }
+        return best - 2;                                            // NOP : deux horloges
+    };
+    // Attente d'un accès à la ST-RAM, que le tableau compte sans attente : MOVE.W D1,(A0) y vaut 3.
+    const int64_t wait = measure({0x3081}) - 3;
+    expect(wait == 2, "Falcon : attente d'une écriture en ST-RAM", wait);
+    struct Case { std::vector<uint16_t> op; int clocks, accesses; const char* name; };
+    for (const Case& c : std::vector<Case>{
+             {{0x0CD0, 0x0080}, 13, 1, "CAS.W D0,D2,(A0), différent"},   // lecture verrouillée, hors du cache
+             {{0x0CD0, 0x00C3}, 15, 2, "CAS.W D3,D3,(A0), égal"},
+             {{0x0CFC, 0x80C0, 0x9104}, 24, 2, "CAS2.W D0:D4,D3:D4,(A0):(A1), différent"},
+             {{0x0CFC, 0x80C3, 0x9104}, 24, 4, "CAS2.W D3:D4,D3:D4,(A0):(A1), égal"},
+             {{0x02D0, 0x3800}, 20, 0, "CHK2.W (A0),D3, sans exception"}, // fiea 3 + 18 - 1
+             {{0x0E50, 0x1000}, 9, 0, "MOVES.W (A0),D1"},
+             {{0x0E50, 0x1800}, 7, 1, "MOVES.W D1,(A0)"}}) {
+        const std::string label = std::string("Falcon caches, tableau 68030 : ") + c.name;
+        const int64_t got = measure(c.op) - c.accesses * wait;
+        expect(got == c.clocks, label.c_str(), got);
+    }
+    // Les deux exceptions empilent la même trame : leur écart ne dépend pas de la mémoire. 28 et 3 + 40 - 1.
+    const int64_t chk = measure({0x4386}), chk2 = measure({0x02D0, 0x5800});
+    expect(chk2 - chk == 14, "Falcon caches, tableau 68030 : exceptions CHK2.W et CHK.W, écart", chk2 - chk);
+    expect(chk >= 28, "Falcon caches, tableau 68030 : exception CHK.W, au moins 28", chk);
 }
 
 // DSPBench RX 16 bits : même boucle de MOVE.W port → RAM, sans le coût de DBF.
@@ -717,6 +799,7 @@ int testBus030Cycles() {
     testTtImmediateRegister();
     testFalconMoveCache();
     testFalconFamilies();
+    testFalconCasMovesChk();
     testFalconDspWordRead();
     testFalconDspWordWrite();
     testFalconDspStreamResume();

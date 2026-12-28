@@ -957,7 +957,7 @@ void Shifter::serializeVidelFrame(StateArchive& ar, bool hasPixelUnits) {
 // Timer B) vient des registres du VIDEL, verrouillés au début de trame : cf.
 // Videl::timing pour les sources et les [F]. Chaque ligne affichée est rendue à la fin de
 // son DE par Machine::onRender, avec la palette du moment (rasters par Timer B).
-// Repli [F] tant que les registres ne décrivent pas une trame plausible (mise sous
+// Repli, choix de NeoST, tant que les registres ne décrivent pas une trame plausible (mise sous
 // tension, programmation en cours) ou avec NEOST_VIDEL_CADENCE=0 (A/B) : trame ST tirée
 // de $FF8260/$FF820A, comme avant le lot A, et image rendue d'un bloc en fin de trame.
 void Shifter::beginVidelFrame() {

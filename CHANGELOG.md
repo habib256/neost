@@ -6,6 +6,26 @@ l'ordre inverse. Version courante : **0.8.0**.
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
 
+## Depuis la 0.8.0
+
+- **68030 : champs de bits, CHK, CHK2, CMP2, CAS, CAS2 et MOVES (2026-12-28)**. Leurs durées suivent les tableaux du manuel de Motorola, sur TT et
+  Falcon. Elles gardaient celles du 68020 : `BFTST` sur registre prenait 6 horloges au lieu de 8. Le manuel indique un maximum de 24 horloges en cache pour `CAS2`, que la comparaison réussisse ou échoue.
+
+- **Modem : registres S2 à S5 et S12 (2026-12-28)**. Caractère d'échappement, fin de ligne, saut de ligne, effacement et temps de garde
+  agissent comme dans le manuel Hayes ; ils étaient seulement relus. `neost-modem-test` les vérifie.
+
+- **ACIA MIDI : parité en 8E1 et 8O1 (2026-12-28)**. Un octet MIDI reçu dans ces formats signale l'erreur de parité quand la fiche MC6850
+  l'exige.
+
+- **SCC en mode synchrone (2026-12-28)**. Sur Mega STE, TT et Falcon, le récepteur cherche le motif Monosync ou Bisync
+  bit par bit. En synchronisation externe, il se cale sur le front descendant de `/SYNC` ou, selon le mode, sur WR7.
+  Le modem pilote cette entrée par DSR. Le SCC émet les caractères de remplissage et calcule les CRC en émission et en
+  réception. Sur la voie A du TT, un front de `/SYNC` peut aussi commencer ou terminer une trame SDLC. Le format d'état 104
+  conserve la position dans le flux et les CRC. Les états 103 restent lisibles.
+
+- **Clavier à l'écran (2026-12-28)**. F1 à F10 sont des parallélogrammes penchés, comme sur l'Atari, dans la fenêtre Keyboard et dans
+  RetroArch. La fenêtre Keyboard prend aussi les largeurs de touches du dessin d'Atari.
+
 ## 0.8.0 — Mesures de vrais Atari : Falcon, Mega STE et 68000 (2026-12-28)
 
 - **Mesures relevées sur de vraies machines (2026-12-28)**. Les captures logiques, tables et temps publiés

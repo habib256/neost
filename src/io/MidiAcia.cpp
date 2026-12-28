@@ -41,6 +41,12 @@ static bool parityRight(uint8_t control, uint8_t frame) {
     for (int b = 0; b < 8; ++b) ones += frame >> b & 1;
     return (ones & 1) == (control >> 2 & 1);
 }
+// PE d'une trame 8N1 reçue dans le format choisi : parité en huitième bit (7 bits) ou en neuvième, sur le stop (8E1, 8O1).
+static bool receivedParityWrong(uint8_t control, uint8_t frame) {
+    if (sevenBits(control)) return !parityRight(control, frame);
+    if (((control >> 2) & 7) < 6) return false;          // 8N2, 8N1
+    return parityRight(control, frame);                  // un « 1 » de plus change la parité
+}
 
 uint8_t MidiAcia::txData(uint8_t data) const {
     if (!sevenBits(control_)) return data;
@@ -65,9 +71,10 @@ uint8_t MidiAcia::read8(uint32_t addr) {
         uint8_t s = (tdre_ && (control_ & 0x03) != 0x03) ? ACIA_TDRE : 0;
         if (rdrf_ || ovrn_) s |= ACIA_RDRF;
         if (ovrn_) s |= ACIA_OVRN;
-        // [B] MC6850 § Status Register p. 9 : PE tient tant que le caractère fautif est dans RDR. [F] Les formats 8E1 et 8O1,
-        // dont la parité tomberait sur le stop du 8N1, ne la lèvent pas ici. Tranché par : un tel réglage sur un ST, câble bouclé.
-        if (rdrf_ && sevenBits(control_) && !parityRight(control_, rdr_)) s |= ACIA_PE;
+        // [B] MC6850 § Status Register p. 9 : PE tient tant que le caractère fautif est dans RDR. En 8E1 et 8O1, le neuvième
+        // bit du récepteur est la parité ; il tombe sur le stop du 8N1, toujours à 1 (déduit de la même fiche, table 1 p. 7).
+        // [F] Un caractère collé au précédent lèverait aussi FE, le stop attendu tombant sur le start suivant : non modélisé.
+        if (rdrf_ && receivedParityWrong(control_, rdr_)) s |= ACIA_PE;
         if ((control_ & 0x03) != 0x03 && (((rdrf_ || rxOverrun_ || ovrn_) && (control_ & 0x80)) || (txEnableInt_ && tdre_)))
             s |= ACIA_IRQ;
         srRead_ = true;

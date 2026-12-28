@@ -28,7 +28,7 @@
 //  Résolution de démarrage du Falcon sur VGA : 640 × 480 en 16 couleurs, mot $001A
 //  ([C] EmuTOS desk/deskrez.c:60-81 @ 05285e51, VIDEL_80COL|VIDEL_4BPP, plus VGA). Le profil
 //  choisit ce mode pour le confort de lecture, indépendamment de la NVRAM d'usine.
-//  [F] Falcon030 à 68040 : 68040 générique à 32 MHz, 14 Mo + 64 Mo de RAM rapide, ce
+//  Choix de NeoST, Falcon030 à 68040 : 68040 générique à 32 MHz, 14 Mo + 64 Mo de RAM rapide, ce
 //      qu'ataboot sonde sur ce profil (linux/README.md) ; ce n'est PAS un modèle de
 //      l'Afterburner040 (docs/FALCON_BRINGUP.md). Seul EmuTOS 512 Ko le démarre : un
 //      TOS 4 d'Atari attend le pilote de la carte (AB40_*.PRG).

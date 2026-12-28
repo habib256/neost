@@ -1827,9 +1827,9 @@ des adresses impaires. Référence matérielle : Zilog UM0109 (UM010902-0609) ; 
 - **Routage LAN / Serial 2 par le bit 7 du port A du PSG** · ouvert · basse — non modélisé
   (`psg.c:423-426` → `scc.c:402-416`, cartographie du 2026-07-08) ; le port A ne pilote dans
   NeoST que la sélection FDC et les lignes RS-232 du MFP.
-- **DPLL, FIFO SDLC, série hôte réelle** · ouvert · basse — non portés ; TRxC garde la
-  fréquence indicative d'Hatari. Hunt, synchronisation, détection d'abort physique, auto-clear
-  X21 et autres fonctions de WR7' hors périmètre.
+- **DPLL et série hôte réelle** · ouvert · basse — restent l'asservissement au signal, la détection physique
+  d'abandon, l'auto-clear X21 et d'autres fonctions de WR7'. Sur la voie A du TT, le débit nominal de la DPLL
+  et la FIFO de statut sont [émulés en SDLC](TT_BRINGUP.md#trames-sdlc-sur-le-port-lan).
 
 ### Écarts voulus — ne pas réaligner
 
@@ -1845,7 +1845,7 @@ des adresses impaires. Référence matérielle : Zilog UM0109 (UM010902-0609) ; 
   (`Scc.cpp`) force ce bit quand WR4 D3-D2 = 00 ; en asynchrone il suit l'émetteur. Hatari
   `scc.c:1969,2003 @ f0736b24` le fait retomber dans tous les modes. Test :
   `tests/scc_async_logic.cpp`. WR4 D7-D6 en External Sync choisissent une variante de
-  synchronisation, pas un multiplicateur (p. 150-151) : non modélisé, [F].
+  synchronisation, pas un multiplicateur (p. 150-151) : modélisé depuis le 2026-12-28 (`tests/scc_sync_logic.cpp`).
 - **Pointeur de registre** · voulu [B] · basse · 2026-11-04 — seule une lecture du port de
   contrôle le remet à zéro (UM010902-0609 p. 28 et 30). Hatari (`scc.c:1644 @ f0736b24`) le
   remet à toute lecture.
@@ -1857,7 +1857,7 @@ des adresses impaires. Référence matérielle : Zilog UM0109 (UM010902-0609) ; 
   adressé ; hors FIFO, RR6B lit RR2B et RR7B rend RR3B (= 0), sans dépendre du canal A ; vecteur
   actualisé, INTACK logiciel par le chemin RR2. UM0109 table Z85X30 p. 31-32, MAME
   `scc_register_read` (remappe RR6 avant `do_sccreg_rr2` FIFO désactivée). Hatari partageait le
-  défaut. La FIFO SDLC reste non implémentée.
+  défaut. Sur le TT, RR6 et RR7 donnent aussi accès à la FIFO de statut SDLC de la voie A.
 - **Priorité INTACK** · voulu [B] · 2026-10-19 — l'acquittement respecte la chaîne des IUS, y
   compris par lecture de RR2 (INTACK logiciel) : une source moins prioritaire déjà bloquée ne
   reçoit plus d'IUS fantôme, une source plus prioritaire reste acquittable (UM0109 p. 41-42) ;

@@ -1901,11 +1901,11 @@ int main(int argc, char** argv) {
         stringToUTF8(m, $0, 16);
     }, ttRamBuf);
     const std::string ttRamArg = ttRamBuf;
-    // [F] Plafond propre à la page : 256 Mio. Le tas wasm s'arrête à 2 Gio (plafond par défaut
+    // Choix de NeoST, plafond propre à la page : 256 Mio. Le tas wasm s'arrête à 2 Gio (plafond par défaut
     //     d'Emscripten, seul -sALLOW_MEMORY_GROWTH est posé) et un état sauvegardé recopie toute
     //     la TT-RAM dans un vecteur (Bus : ar.raw), sans rattrapage d'un bad_alloc ; à 1 024 Mio
-    //     la machine et un seul état dépasseraient le tas. Non mesuré au-delà de 48 Mio. Tranché
-    //     par : un état sauvegardé à chaque taille dans un navigateur, ou -sMAXIMUM_MEMORY=4GB.
+    //     la machine et un seul état dépasseraient le tas. Non mesuré au-delà de 48 Mio. À relever
+    //     après : un état sauvegardé à chaque taille dans un navigateur, ou -sMAXIMUM_MEMORY=4GB.
     constexpr int kWebTtRamMaxMiB = 256;
     int ttRamMiB = g_workstation ? g_workstation->fastRamMiB
                                 : ttRamArg.empty() ? 0 : parseTtRamMiB(ttRamArg);

@@ -11,7 +11,7 @@ Les anciens formats n’enregistraient pas tous les champs actuels et la cadence
 
 Depuis le 2026-12-26, six corrections matérielles séparent NeoST de ce témoin : lignes de VBLANK noires (image
 ST et STE), attente d’un cycle par accès au YM2149 (CPU et état des ST et STE), bit de parité du 5380 (CPU du Falcon),
-formats d’état 101 à 103, départ du générateur de bauds du SCC (état complet du TT et du Falcon), et cadence du bus du 68030
+formats d’état 101 à 104, départ du générateur de bauds du SCC (état complet du TT et du Falcon), et cadence du bus du 68030
 avec ses durées de 68882 (CPU du TT et du Falcon). Le 2026-12-27, les durées du 68030 suivent le tableau du manuel (`extern/moira/NEOST_VENDOR.md`) : les huit
 trajectoires TT et Falcon ont été réenregistrées (CPU et état ; image inchangée). Le binaire d’avant ce changement passe les
 seize cas de l’ancien enregistrement, et les huit cas ST et STE n’ont pas bougé. Avec l’ancienne attente
@@ -25,6 +25,10 @@ Le binaire d’avant ce changement passe les cas Falcon de l’ancien enregistre
 Le même jour, le recouvrement des instructions du 68030 (`src/core/Overlap030.hpp`) change la date des instructions du TT et du
 Falcon : CPU et état réenregistrés, image finale inchangée. ST et STE n’ont pas bougé.
 Le format 103 ajoute l'anti-rebond des manettes : seul l'état complet change dans les vingt cas, CPU et image sont identiques.
+
+Le format 104 ajoute la synchronisation et les CRC du SCC. Les vingt reprises ont été comparées au binaire de
+`d9319cac2` (format 103) avant de réenregistrer les empreintes. Seules les empreintes d'état complet ont changé.
+Le CPU aux trois points de contrôle et l'image finale concordent pour chaque reprise.
 
 Pour reproduire le corpus, compiler chaque tag séparément puis utiliser ses propres binaires.
 

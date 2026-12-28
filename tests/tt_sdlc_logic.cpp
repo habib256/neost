@@ -72,6 +72,27 @@ bool testTtSdlc() {
     const std::vector<uint8_t> checkString = {'1','2','3','4','5','6','7','8','9'};
     tx.send(checkString);
     check(!tx.wire.empty() && (tx.rr(0) & 0x40) != 0, "DPLL TX sends an SDLC frame and raises EOM");
+    // SDLC par /SYNC (WR4 = 1111 00xx) : [B] UM0109 WR4 D7-D6 p.151, AMD Am85C30 § 4.10.2.5.1 p. 4-41.
+    {
+        SdlcRig ext;
+        ext.wr(15, 0); ext.wr(4, 0xf0); ext.wr(3, 0xd1);
+        check(ext.rr(0) & 0x10, "SDLC external sync starts in Hunt");
+        check(!ext.scc.receiveSdlcFrame(tx.wire), "SDLC external sync ignores a frame before /SYNC");
+        ext.scc.setSyncInput(0, true);
+        check(!(ext.rr(0) & 0x10) && ext.scc.receiveSdlcFrame(tx.wire) && ext.drain().size() == checkString.size() + 2,
+              "SDLC external sync receives after /SYNC falls");
+        // Un second front arrête la trame sur le caractère en cours, avec EOF et CRC faux ; la trame suivante passe.
+        check(ext.scc.receiveSdlcFrame(tx.wire), "SDLC external sync accepts a second frame");
+        for (int i = 0; i < 3; ++i) { ext.event(Scheduler::SCC_RX_A); ext.pop(); }
+        ext.scc.setSyncInput(0, false); ext.scc.setSyncInput(0, true);
+        ext.event(Scheduler::SCC_RX_A);
+        check((ext.rr(1) & 0xc0) == 0xc0 && ext.pop() == '4' && ext.drain().empty(), "/SYNC edge ends the SDLC frame");
+        ext.cmd(0x30);
+        check(ext.scc.receiveSdlcFrame(tx.wire) && ext.drain().size() == checkString.size() + 2,
+              "SDLC external sync keeps receiving after a frame ended by /SYNC");
+        ext.send(checkString);
+        check(ext.wire == tx.wire, "SDLC external sync transmits like SDLC");
+    }
     check(rx.scc.receiveSdlcFrame(tx.wire), "receiver accepts an HDLC wire frame");
     check((rx.rr(0) & 0x10) == 0, "opening flag clears Hunt");
     auto expected = checkString;
@@ -120,6 +141,24 @@ bool testTtSdlc() {
     openAbort.resize(openAbort.size() - 8); // le réseau reste à un, sans drapeau
     check(rx.scc.receiveSdlcFrame(openAbort), "receive an unterminated abort");
     const auto prefix = rx.drain();
+    {
+        SdlcRig ext;
+        ext.wr(15, 0);
+        // Même WR4 D5-D2 : seuls D7-D6 font passer de la synchro à caractères au SDLC.
+        ext.wr(4, 0x30);
+        ext.scc.setSyncInput(0, true);
+        ext.wr(4, 0xf0);
+        check((ext.rr(0) & 0x10) && !ext.scc.receiveSdlcFrame(tx.wire),
+              "switching to external SDLC requires a fresh /SYNC edge");
+        ext.scc.setSyncInput(0, false); ext.scc.setSyncInput(0, true);
+        check(ext.scc.receiveSdlcFrame(flaggedAbort) && ext.scc.receiveSdlcFrame(flaggedAbort),
+              "queue two SDLC frames before an abort");
+        check(ext.drain() == prefix && (ext.rr(0) & 0x10) && !ext.scc.receiveSdlcFrame(flaggedAbort),
+              "after abort, queued flags cannot substitute for /SYNC");
+        ext.scc.setSyncInput(0, false); ext.scc.setSyncInput(0, true);
+        check(ext.scc.receiveSdlcFrame(flaggedAbort) && ext.drain() == prefix,
+              "a fresh /SYNC edge restarts reception after abort");
+    }
     check(prefix.size() >= 4 && prefix.size() <= interrupted.size() &&
           std::equal(prefix.begin(), prefix.end(), interrupted.begin()),
           "an abort preserves previously assembled data");

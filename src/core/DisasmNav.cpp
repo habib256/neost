@@ -38,7 +38,7 @@ bool plausible68k(uint16_t op, uint16_t ext) {
         if (byteImm && !highOk) return false;
         // Numéro de bit statique : 0-31 sur un registre, 0-7 en mémoire ([B] M68000PM/AD
         // rev. 1, BTST/BCHG/BCLR/BSET : « modulo 32 » et « modulo 8 ») ; plus grand, il
-        // ne sort pas d'un assembleur ([F] convention).
+        // ne sort pas d'un assembleur (convention retenue ici).
         if (kind == 4 && (ext & 0xFF) > ((op & 0x0038) ? 7u : 31u)) return false;
     }
     // MOVE.B #imm,<ea>

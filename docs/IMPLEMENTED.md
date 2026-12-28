@@ -2529,13 +2529,21 @@ fidèles à Hatari, pas des bugs.
   file illimitée ni erreur RX synthétique. État des fronts sauvegardé en v39.
   **Qualification des modes** : Sync/Hunt forcé à zéro sans fermeture de
   verrou quand la broche /SYNC est occupée par l’oscillateur en asynchrone
-  ou External Sync ; BREAK nul en synchrone hors SDLC. Cela ne modélise pas
-  la recherche de synchronisation ni la détection physique d’aborts SDLC.
+  ou External Sync. BREAK est nul en synchrone hors SDLC.
+  **Monosync et Bisync** (2026-12-28). Le récepteur cherche le motif de 6, 8, 12 ou 16 bits à chaque bit reçu.
+  L'émetteur remplit les intervalles avec WR6, puis WR7 en Bisync. Le SCC vérifie la parité et calcule le CRC-16
+  ou le CRC-CCITT. Le résultat du CRC reçu paraît dans RR1 deux caractères plus tard. Le format d'état 104 conserve
+  le décalage, le remplissage et les CRC des deux voies. [B] Zilog UM010902-0609, p. 100–111 et 148–152.
+  **Synchro externe**. Le front descendant de `/SYNC` cale la réception. Quand WR4 D7-D6 vaut 10, le motif de WR7
+  peut aussi la déclencher. Sur la voie A du TT, 11 sélectionne le [SDLC par /SYNC](TT_BRINGUP.md#trames-sdlc-sur-le-port-lan).
+  [B] UM010902-0609 p. 105, 151 et 176. Le modem tient DSR, reliée à `/SYNC` sur les deux voies du Mega STE et du TT
+  et sur la voie B du Falcon. La voie A du Falcon n'a qu'un rappel au +5 V ([B] schémas Mega STE rév. 2 f. 10,
+  TT C301762-001 f. 9 et Falcon rév. L f. 10). Contrôles dans `tests/scc_sync_logic.cpp` et `tests/tt_sdlc_logic.cpp`.
   **WR0 Reset Tx Underrun/EOM** : champ D7–D6 décodé indépendamment
   de la commande et du pointeur. Efface le statut brut EOM, même en asynchrone
   (exception explicitée dans Zilog p.176), sans créer de front IRQ descendant
   ni effacer l’image External/Status déjà verrouillée. Les commandes combinées
-  restent actives ; aucun moteur CRC/SDLC physique ajouté.
+  restent actives.
   **Auto Echo WR14 D3** : sortie TSR déconnectée du sink et des bouclages,
   avec priorité sur Local Loopback (Zilog p.69–70/p.172). TDR/TSR et IRQ
   continuent de fonctionner. Écho des octets hôtes RX huit bits sans parité
@@ -2578,18 +2586,17 @@ fidèles à Hatari, pas des bugs.
   pour 1..5 bits. Données et longueur fixées au chargement du TSR, durée selon
   cette longueur ; un TDR en attente prend le format courant à son transfert.
   **WR3 Sync Character Load Inhibit** : filtrage WR6 avant FIFO et IRQ dans
-  les modes non SDLC, y compris asynchrone ; exception Bisync 12 bits. Aucun
-  synchroniseur de bits ajouté (Zilog UM0109 p.149).
+  les modes non SDLC, y compris asynchrone, sauf en Bisync 12 bits (Zilog UM0109 p.149).
   Le câblage BRG suit aussi les changements de profil ST → Mega STE.
   **Miroirs RR6/RR7** : sélection WR15 locale au canal et lecture RR2/RR3 locale,
   vecteur actualisé et soft IACK compris (Zilog/MAME, correction du défaut partagé
-  avec Hatari). La FIFO SDLC reste non implémentée.
+  avec Hatari). La FIFO de statut SDLC est disponible sur la voie A du TT.
   Le reset matériel annule les événements dont WR14 a désactivé la source.
   **Caractères TX/RX cadencés** selon les horloges et formats SCC : TDR/TSR,
   IRQ au transfert TDR→TSR, All Sent en fin TX, RX mis en file. Bouclage à la
   fin TX. FIFO RX matérielle de trois octets : ordre, erreurs associées,
   débordement du dernier emplacement, modes premier/tous/spécial et Error Reset.
-  Restent FIFO SDLC, DPLL et série hôte réelle.
+  Restent l'asservissement de la DPLL au signal physique et la série hôte réelle.
 - **SCC No-Vector → vecteur spurious 24** (`NeostMoira::readIrqVector`) : sur IACK niveau 5 avec
   WR9 NV armé (`Scc::processIack()` = -1), le wrapper renvoie désormais le vecteur **spurious 24**
   ($60) — comme la branche MFP et `iack_cycle` d'Hatari (`vector<0 → 24`) — au lieu de

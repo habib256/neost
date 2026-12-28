@@ -124,8 +124,8 @@ public:
     //   [B] R. Czuba, CT60 Hardware Guide Rév. 5.2 (2004, SHA-256 fbc6dfac…, R1 de
     //   ttf-notes/r9) : sur une carte réelle (68060), carte mère en $00000000 et en image
     //   $FF000000 « FALCON 24-Bit SHADOW », SDRAM en $01000000.
-    //   [F] Le reste de l'espace d'une carte « générique » (E/S propres, slot) : rien,
-    //   erreur de bus. Tranché par : la carte qu'on voudrait modéliser.
+    //   Choix de NeoST : le reste de l'espace d'une carte « générique » (E/S propres, slot) est vide,
+    //   erreur de bus.
     bool wide32() const {
         return machine == MachineType::Tt || falconFastRam();
     }

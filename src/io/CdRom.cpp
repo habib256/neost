@@ -57,8 +57,8 @@ uint32_t tailBytes(uint8_t t) {
 
 void CdRom::resetAudioPage() {
     // [B] SFF table 60 p. 111 : SOTC 0, port 0 sur la voie 0 et port 1 sur la voie 1 au
-    // volume FFh ; ports 2 et 3 muets. [F] Choix des voies par défaut (« CDDA Output Port
-    // Channel Selection » sans défaut écrit) : gauche → port 0, droite → port 1.
+    // volume FFh ; ports 2 et 3 muets. [B] Pioneer, CD-ROM SCSI-2
+    // Command Reference V3.1 (1997), page 0Eh, p. 52 : port 0 = voie 1 (gauche), port 1 = voie 2 (droite), volumes FFh.
     sotc_ = false;
     portSel_ = {{1, 2, 0, 0}};
     portVol_ = {{0xFF, 0xFF, 0, 0}};
@@ -326,8 +326,9 @@ void CdRom::cmdPlay(uint32_t lba, uint32_t count) {
 
 void CdRom::cmdPlayTrackIndex(const uint8_t* c) {
     // [B] SCSI-2 § 14.2.5 et note 174 : index 1 = premier bloc après le pré-gap ; piste ou index
-    // de fin au-delà du disque : jusqu'à la fin de la dernière piste. [F] Un index de départ
-    // au-delà du dernier de la piste démarre à la piste suivante (SOTC 0).
+    // de fin au-delà du disque : jusqu'à la fin de la dernière piste. [B] Pioneer, CD-ROM SCSI-2
+    // Command Reference V3.1 (1997), § 2.14, p. 73 : un index de départ au-delà du dernier de la piste démarre à la
+    // piste suivante si SOTC vaut 0 ; sinon ILLEGAL REQUEST, sans lecture.
     if (!ready()) return;
     const unsigned t1 = c[4], i1 = c[5], t2 = c[7], i2 = c[8];
     const CdImage::Track* a = disc_.trackByNumber(t1);
@@ -646,7 +647,7 @@ void CdRom::cmdModeSense(const uint8_t* c, bool ten) {
     const uint8_t p0d[8] = {0x0D, 0x06, 0x00, 0x00, 0x00, 60, 0x00, 75};
     // [B] SCSI-2 § 14.3.3.1, table 268 ; SFF table 60 : Immed toujours 1 (l'ATAPI rend son
     // statut dès le départ de la lecture), SOTC, 75 blocs par seconde, ports et volumes.
-    // [F] Le lecteur SCSI se comporte de même (Immed 1 non modifiable) : un lecteur qui tient
+    // Écart au lecteur SCSI, voulu : Immed y est modifiable et 0 retient le statut jusqu'à la fin ([B] Pioneer V3.1, p. 53) ; un lecteur qui tient
     // le bus jusqu'à la fin du morceau n'est pas modélisé.
     uint8_t p0e[16] = {0x0E, 0x0E};
     const bool dflt = defaults;
@@ -660,7 +661,7 @@ void CdRom::cmdModeSense(const uint8_t* c, bool ten) {
     // [B] MMC § 5.2.3.4, table 103 : lecture audio et sous-canal (octet 4 : Audio Play, multi
     // session ; octet 5 : commandes CD-DA, flux exact, ISRC, UPC), tiroir (001b), éjection par
     // START STOP, verrouillage par PREVENT et son état ; volume et coupure par voie (octet 7),
-    // 256 niveaux. [F] Choix d'un lecteur double vitesse, tampon de 128 Kio ; [B] sa
+    // 256 niveaux. Choix de NeoST : lecteur double vitesse, tampon de 128 Kio ; [B] sa
     // valeur, 353, est celle de MMC table 105, p. 82 (PDF 95).
     uint8_t p2a[22] = {0x2A, 0x14};
     p2a[4] = 0x01 | 0x40;
@@ -1071,7 +1072,7 @@ uint8_t CdRom::dataIn(uint32_t offset) {
     const int64_t lba = int64_t(readLba_) + offset / streamBlock_;
     if (lba != cacheLba_) {
         cacheLba_ = lba;
-        // [F] Erreur de l'hôte en pleine lecture : zéros. Un vrai lecteur finirait en MEDIUM
+        // Choix de NeoST, erreur de l'hôte en pleine lecture : zéros. Un vrai lecteur finirait en MEDIUM
         // ERROR, mais le statut n'est plus modifiable une fois la phase de données ouverte.
         buildStreamBlock(uint32_t(lba));
     }

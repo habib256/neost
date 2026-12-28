@@ -34,8 +34,8 @@
 //  cf. note dans serialWriteByte) ; RX par injection externe mise en file et cadencée.
 //  BRG cadencé et interruption Zero Count portés de Hatari. FIFO RX matérielle
 //  de trois octets distincte de la file hôte ([B] UM0109 p.97 : trois octets sur
-//  NMOS/CMOS). Restent : série hôte réelle, DPLL, modes synchrones et SDLC (chasse,
-//  CRC, drapeaux, FIFO de statut), détection de parité et framing au récepteur.
+//  NMOS/CMOS). Restent : série hôte réelle, asservissement de la DPLL, émetteur aligné sur le récepteur (WR10 D1 et D4),
+//  détection de framing au récepteur.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
@@ -105,8 +105,8 @@ public:
     // Falcon : l'entrée DCD de la voie B n'a pas de rappel au +12 V (cf. getDCD). Propriété du
     // modèle, hors snapshot.
     void setDcdBPullUp(bool on) { dcdPullUp_[1] = on; }
-    // Injection d'un octet hôte de données (RX), sans bit de parité physique.
-    // Seuls les bouclages du TSR possèdent les métadonnées de parité émises.
+    // Injection RX. En asynchrone, l'hôte présente un caractère sans bit de parité physique.
+    // En synchrone à caractères, il fournit huit bits du flux, parité comprise, poids faible en premier.
     void receiveByte(int ch, uint8_t b);
     // Canal A du TT : trames SDLC sur le fil logique, bits 0/1 après décodage
     // de ligne. Le vecteur contient drapeaux, bourrage et FCS.
@@ -125,6 +125,10 @@ public:
     // Propriété du câble, comme extLoopback_ : non sérialisée ; l'appareil la repose à chaque
     // trame. Sans appareil, DCD prend le repos de la carte (cf. getDCD).
     void setDcdInput(int chn, bool asserted);
+    // Entrée /SYNC, vrai = basse. [B] C'est la ligne DSR du connecteur : schémas Mega STE rév. 2 f. 10 (DSRA*, DSRB*),
+    // TT C301762-001 f. 9 (idem) et Falcon rév. L f. 10 (DSRB* ; voie A : seul rappel R42 au +5 V), derrière un 1489
+    // inverseur, dont l'entrée ouverte sort haut. Propriété du câble, comme DCD.
+    void setSyncInput(int chn, bool low);
     // [B] UM0109 WR5 D7 p.152 : bit à 1 → /DTR bas (assertée) ; ignoré quand WR14 D2 fait de
     // la broche une /REQ de DMA. [F] Le niveau de /REQ vu par un modem n'est pas modélisé :
     // la ligne compte alors pour retombée.
@@ -147,7 +151,7 @@ public:
     // Sérialisation save-state (SYMÉTRIQUE). `Chn` est POD (trivially-copyable) →
     // copie brute. On saute `sink_` (callback re-lié à la construction) et `trace_`
     // (drapeau de débogage, pas de l'état machine).
-    void serialize(StateArchive& ar) {
+    void serialize(StateArchive& ar, bool withSync = true) {
         ar(chn_[0]); ar(chn_[1]);
         // `Chn` est copié EN BLOC : ses booléens échappent à la normalisation de
         // `operator()`, qui ne voit que le type de la struct. Relus dans les DEUX
@@ -213,6 +217,7 @@ public:
         // écrirait hors du tableau WR[16] (même convention de garde qu'Acsi::serialize).
         ar.check(activeReg_ >= 0 && activeReg_ <= 15);
         if (ttClock_) serializeSdlc(ar);
+        if (withSync || ar.loading()) serializeSync(ar, withSync);
     }
 
 private:
@@ -257,6 +262,50 @@ private:
     bool    trace_ = false;
     bool    extLoopback_ = false;   // prises de bouclage Field Service branchées (cf. setLoopback)
     bool    dcdIn_[2] = {true, true};   // /DCD du connecteur (cf. setDcdInput), câblage hôte
+    bool    syncIn_[2] = {false, false};    // /SYNC basse (cf. setSyncInput), câblage hôte
+    bool    hunt_[2] = {true, true};        // le récepteur chasse (modes à caractères, et SDLC par /SYNC)
+    // Modes synchrones à caractères : récepteur bit à bit, CRC, remplissage (cf. receiveSyncBits, loadSyncFill).
+    enum : uint8_t { TX_IDLE, TX_DATA, TX_CRC_LOW, TX_CRC_HIGH, TX_SYNC_LOW, TX_SYNC_HIGH };
+    struct SyncChn {
+        uint16_t shift = 0;             // registre de réception, bit le plus récent en D15
+        uint8_t  bits = 0;              // bits reçus depuis le début du caractère, ou de la chasse
+        uint8_t  pinBits = 0xff;        // bits déjà échantillonnés au front de /SYNC ; $FF = aucun front en attente
+        uint16_t rxCrc = 0, txCrc = 0;
+        uint8_t  crcChar[2] = {};       // les deux derniers caractères, le plus ancien en tête
+        uint8_t  crcChars = 0;
+        bool     crcOn = false;         // WR3 D3 au dernier chargement de la FIFO
+        uint8_t  tx = TX_IDLE;          // contenu du TSR
+        uint8_t  fills = 0;             // synchronisations émises de suite
+    } sync_[2];
+    // Avant la version 104, les modes à caractères recevaient tout. Une ancienne sauvegarde
+    // avec récepteur en marche est donc tenue pour synchronisée.
+    void serializeSync(StateArchive& ar, bool present);
+    bool charSync(int channel) const {
+        return !(chn_[channel].WR[4] & 0x0c) && (chn_[channel].WR[4] & 0x30) != 0x20 && !sdlcMode(channel);
+    }
+    bool bisync(int channel) const { return (chn_[channel].WR[4] & 0x3c) == 0x10; }
+    // [B] UM0109 RR0 D2 p.177 : tampon dit plein tant que le CRC part.
+    bool sendingCrc(int channel) const {
+        return charSync(channel) && (sync_[channel].tx == TX_CRC_LOW || sync_[channel].tx == TX_CRC_HIGH);
+    }
+    // [B] UM0109 p.59 et RR0 D4 p.176 : en asynchrone et en synchro externe, D4 suit la broche /SYNC, 1 = basse. Sinon, il
+    // suit la chasse.
+    bool syncHuntLevel(int channel) const {
+        return (chn_[channel].WR[4] & 0x0c) || externalSync(channel) ? syncPinLow(channel) : hunt_[channel];
+    }
+    void endSdlcFrameAtPin();
+    void enterHunt(int channel);
+    void leaveHunt(int channel);
+    bool syncMatch(int channel) const;
+    bool syncInhibited(int channel, uint8_t byte) const;
+    void receiveSyncBits(int channel, unsigned value, int count);
+    void receiveLine(int channel, uint8_t byte);
+    int  bitsInProgress(int channel);
+    void loadSyncFill(int channel);
+    bool fillUnfinished(int channel) const {
+        return sync_[channel].tx == TX_CRC_LOW || (sync_[channel].tx == TX_SYNC_LOW && bisync(channel));
+    }
+    uint8_t specialMask(int channel) const;
     bool    dcdPullUp_[2] = {true, true};   // rappel de l'entrée DCD au +12 V (cf. getDCD)
     bool    plugged_[2] = {false, false};   // appareil branché sur la voie (cf. setSerialSink)
     bool    cablePlugged(int c) const { return plugged_[c] || (c == 0 && sdlcSink_); }
@@ -310,6 +359,10 @@ private:
         bool dpllEnabled = false, dpllBrg = false, dpllFm = false;
     } sdlc_;
     bool sdlcMode(int channel) const;
+    // WR4 D5-D2 = 1100 : synchro externe ([B] UM0109 WR4 p.150-152).
+    bool externalSync(int channel) const { return (chn_[channel].WR[4] & 0x3c) == 0x30; }
+    bool syncPinLow(int channel) const { return extLoopback_ ? (chn_[channel].WR[5] & 0x80) != 0 : syncIn_[channel]; }
+    void syncPinFell(int channel);
     bool sdlcRxPending() const { return sdlc_.rxOffset < sdlc_.rxBytes.size(); }
     void sendSdlcByte();
     void finishSdlcFrame(bool explicitAbort);
@@ -348,6 +401,7 @@ private:
     //     [D] Hatari scc.c:52-53, 993-1009 @ 36a8acf0 replie TRxCA sur BCLK hors TT : écart voulu.
     PinClock trxcClock(int channel) const { return {2457600, channel == 0 ? 0 : 1}; }
     int64_t serialPeriod(int channel, bool tx, bool advance = false);
+    int     lineBits(int channel, bool tx) const;
     void updateSerial(int channel);
     bool receiveAllowed(int channel) const;
     bool localLoopbackOnly(int channel) const;

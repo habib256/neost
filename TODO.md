@@ -416,8 +416,8 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   restauré à la place.
 - **IKBD : Just Bugging (ACF)** · P3 ⏸ média — rejouer la démo : elle écrit au clavier pendant son reset. Le débordement est
   vérifié contre la ROM du 6301 (`tests/ikbd_reset_window_logic.cpp`).
-- **ACIA MIDI** · P3 ⭘ — la réception en 7 bits plus parité est faite le 2026-12-28. Restent PE en 8E1 et 8O1 ([F]) ; le format TX,
-  figé au chargement du TSR (comme Hatari) alors que la fiche le rend effectif immédiatement ; un BREAK venu de l'extérieur.
+- **ACIA MIDI** · P3 ⭘ — restent FE quand un octet 8N1 en suit un autre en 8E1 ou 8O1 ([F]) ; le format TX, figé au chargement
+  du TSR (comme Hatari) alors que la fiche le rend effectif immédiatement ; un BREAK venu de l'extérieur.
 - **ACIA : octets impairs sur ST** · P3 ⏸ source · [F] — vides comme Hatari ; STE et Mega STE suivent le GST MCU (cycle de la
   puce, écriture sur le registre pair, attente E-clock). Tranche : la netlist du GLUE du ST.
 
@@ -427,9 +427,10 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 
 ### 3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache
 
-- **SCC, restes** · P3 ⭘ — caractère nul de fin de BREAK fait le 2026-11-12. Restent : délai de la détection BREAK
-  et garde WR3 Rx Enable (le test « I SCC » du diagnostic s'en sert) ; autres
-  fonctions de WR7', FIFO SDLC, DPLL, série hôte, X21, Hunt bit à bit, formats discordants.
+- **SCC, restes** · P3 ⭘ — délai de détection de BREAK et garde WR3 Rx Enable (le test « I SCC » du diagnostic s'en sert),
+  autres fonctions de WR7', série hôte, X21, alignement de l'émetteur sur le récepteur et formats discordants. En SDLC,
+  relever sur TT le résidu et les derniers bits d'une trame coupée par `/SYNC`, la phase de la DPLL et la position
+  exacte de l'abandon. La FIFO de statut et le débit nominal de la DPLL ne sont émulés que sur la voie A du TT.
 - **RTC, restes** · P3 ⏸ matériel · [F] — registre TEST (« LSI inspection », fiche EK-086-9908) et minuit en 12 heures (00 ici ; le RP5C62, puce voisine, compte 12). Tranche : un relevé sur RP5C15.
 - **SCC du Mega STE, attentes à 16 MHz** · P3 ⏸ matériel · [B] déduit — les équations de la PAL UA03 donnent trois attentes de
   8 MHz par accès, comptées depuis le 2026-12-26 ; la phase de CLK8 à 16 MHz ne l'est pas. Tranche : une boucle de
@@ -663,7 +664,6 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
 
 - **Nova : KEY devant 3CD** · P3 ⭘ · [B] Tseng ET4000 p. 144, exigé après chaque reset. Coder, puis juger par `run_nova.py` et
   `run_nova_xaaes.py` avec les pilotes Joebar (absents de cette machine le 2026-12-26).
-- **Modem : S2 à S5 et S12** · P3 ⭘ · [B] Hayes 44-012 — gardés et relus, sans effet.
 - **Imprimante FX-80 : ce qui reste** · P3 ◐ — `io/EscpPrinter` rend le texte et les images
   ESC/P 9 aiguilles (cf. `docs/IMPLEMENTED.md`). Restent : la police de la ROM de l'FX-80 à la
   place de la matrice 5 × 7 générique (les formes sont publiées, [B] FX-80 User's Manual 1983, p. 243-247 ; police d'Epson, à lire d'un fichier local plutôt qu'à versionner) ;
@@ -1080,9 +1080,8 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   son pendant la pause de l'aide. Avec le Jagpad au joueur 1, L3 n'ouvre plus le clavier :
   il faut lui lier un bouton ; la section « On-screen keyboard » de l'aide dit toujours
   « Select, L3 : Close » quand L3 est relié à autre chose.
-- **Clavier virtuel : géométrie cotée** · P3 ⭘ — corriger les largeurs ([F])
-  d'après le dessin du Mega STE Owner's Manual rév. B, p. PDF 16 (espace à 8,5 touches, Shift droit à 1,6, Return sur
-  deux rangées) ; une photo cotée du 520/1040 trancherait pour ce clavier.
+- **Clavier virtuel : clavier du 520/1040 ST** · P3 ⏸ source · [F] — les largeurs du bureau suivent le dessin du Mega STE ; une photo
+  cotée du 520/1040 dirait si les siennes sont les mêmes. Dans RetroArch, les largeurs hors F1 à F10 restent approchées. Return reste sur une seule rangée.
 - **Shaders GLSL et `neost-rf` sur un vrai pilote** · P2 ⭘ — la branche GLES 2 des `.glsl`
   (la seule que RetroArch prend sous GLES, GLES 3 compris, depuis le retrait de `#version` le
   2026-12-05) n'est que compilée par glslang ; le job CI « Rendu slang contre GLSL » n'a jamais tourné ;
@@ -1301,7 +1300,7 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   l'écriture agisse sur ce pixel même est déduit ; une ligne à la géométrie propre (LWD ou HHT changé en cours de trame) garde sa fin.
   Tranché par un raster vertical filmé ou capturé.
 - **Cycles de bus du 68030 sur le Falcon et le TT** · P2 ◐ · [F → A/B] — Dater sur Falcon la ROM (U56-3/4), les E/S (DTACK du COMBEL et du MFP ; GAL lues, `F030_GALs_Amsdon.zip`) et le port DSP. Lockup fournit un flux graphique pour relever HEN, DSACK0 et les données du port à la suite du correctif de prélecture HTDE. Sur TT, dater les rafales TT-RAM (U111/U112), la ROM, les E/S et les tranches ST-RAM hors affichage. Mesurer aussi l’attente MFP et PSG, estimée à 500 ns, et la phase de l’horloge E de l’ACIA. Confronter les boucles au matériel ou aux équations des GAL et préserver le calage d’Entracte. [Banc](tools/run_bus030_bench.py)
-- **68030 : durée réelle des multiplications et divisions** · P3 ⭘ · [F] — les autres familles, MUL.L et DIV suivent le tableau du manuel depuis le 2026-12-27 ([noyau](extern/moira/NEOST_VENDOR.md)), mais il ne donne là que des maxima (§ 11.6.8, renvoi « + »). MUL.W vaut 27 horloges, entre les 28 du manuel et les 26 d'un Falcon de série pour MULU #2 ([A] rapporté, NemBench 2.1). Tranché par une boucle de MULU, MULS, DIVU et DIVS à opérandes choisis, chronométrée sur un Falcon. Restent sur la colonne 68020 : CHK, CHK2, CMP2, champs de bits, CAS et MOVES.
+- **68030 : durée réelle des multiplications et divisions** · P3 ⭘ · [F] — les autres familles, MUL.L et DIV suivent le tableau du manuel depuis le 2026-12-27 ([noyau](extern/moira/NEOST_VENDOR.md)), mais il ne donne là que des maxima (§ 11.6.8, renvoi « + »). MUL.W vaut 27 horloges, entre les 28 du manuel et les 26 d'un Falcon de série pour MULU #2 ([A] rapporté, NemBench 2.1). Tranché par une boucle de MULU, MULS, DIVU et DIVS à opérandes choisis, chronométrée sur un Falcon. Pour CAS2, CHK2 et les exceptions de CHK, mesurer aussi les durées réelles selon les opérandes, le manuel ne donnant que les maxima (§ 11.6.16).
 - **Écart CoreMark du TT en ST-RAM** · P2 ◐ — [A] CoreMark « TT, ran from ST-RAM » 8,70, NeoST 10,554 sous EmuTOS (+21,3 %) et 8,449 sous TOS 3.06 UK avec le lanceur officiel (−2,9 %) ; [A] NemBench, TT de dexterslab, lp, Moulinaie et Cyprian : ST-RAM 7,867 Mo/s en lecture et en écriture. Le banc NemBench donne 7,876 Mo/s en lecture et en écriture et 3,947 en copie, à 0,12 % près du fer. Comparer sur TT les [sondes de pile et de données](docs/PERFORMANCE.md#influence-de-la-pile-et-des-données), avec la même ROM et les mêmes caches.
 - **TT030 et Falcon030 hors du bureau : essais réels** · P3 ⭘ — proposés depuis le 2026-12-04 par l'APK, la page web, la borne et tous les paquets, avec l'EmuTOS 512 Kio ([guide](docs/FALCON_BRINGUP.md#interfaces)). Restent :
   - Web : mesurer l'empreinte mémoire à la sauvegarde et à la reprise au plafond actuel de 256 Mio dans `check_web_jspi.mjs`, puis vérifier le refus d'une allocation au-delà du budget. Toute hausse du plafond dépend de ces résultats.

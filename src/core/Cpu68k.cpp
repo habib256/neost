@@ -468,8 +468,8 @@ public:
         // 68040 générique : horloge propre à la carte, 16 MHz par défaut (32 sur demande),
         // insensible au bit 0 de $FF8007 (cf. setBusSpeed). [D] Hatari
         // src/ioMemTabFalcon.c:122-133 @ 36a8acf0 ne change la fréquence qu'en 68030.
-        // [F] Fréquence d'une carte « générique » : aucune ; 16 MHz garde le rapport du
-        // Falcon. Tranché par : rien, c'est un choix de profil indépendant des cartes réelles.
+        // Choix de NeoST : une carte « générique » n'a pas de fréquence réelle ; 16 MHz garde le rapport du
+        // Falcon.
         if (g_cur->bus->falconDfb1()) mul = kDfbClock;
         if (cpu040) mul = g_cur->falcon040Mul;
         if (mul != g_cur->cpuMul) {

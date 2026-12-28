@@ -45,8 +45,8 @@ transparent octets ↔ socket) ; interactivement, `UNITERM.PRG` fait la même ch
 **Numérotation asynchrone** (2026-11-11) : résolution DNS et connexion (délai 5 s) tournent
 sur un fil hôte ; `CONNECT` ou `NO CARRIER` arrive à la trame qui suit l'issue, sans geler
 le fil d'émulation ni le GUI. Tout caractère reçu pendant la numérotation l'abandonne
-(`NO CARRIER`, [B] Hayes 44-012, p. D-13), sauf le LF d'une ligne terminée en CRLF : un `ATH` ou un `+++`
-annulent donc par leur premier octet. Le fil hôte d'une numérotation abandonnée vit jusqu'à
+(`NO CARRIER`, [B] Hayes 44-012, p. D-13). NeoST tolère le caractère de saut de ligne S4 et NUL pour laisser
+passer les fins de ligne doubles. Le fil hôte d'une numérotation abandonnée vit jusqu'à
 l'issue de sa connexion : au-delà de quatre numérotations en vol (2026-12-08), `ATD` répond
 `NO CARRIER` et le journal le dit. **DTR** (PSG port A bit 4, actif bas) est suivi par
 `AT&Dn` sur un **front** active → inactive : `&D0` ignore, `&D1` repasse en mode commande,
@@ -54,7 +54,8 @@ l'issue de sa connexion : au-delà de quatre numérotations en vol (2026-12-08),
 repos : DTR retombe et un appel en cours est raccroché sous `&D2`, comme sur le fer — le
 modem lui-même n'a pas de ligne de reset. Un logiciel qui ne touche jamais à DTR garde un
 modem utilisable. **Échappement `+++` avec temps de garde** (2026-11-12) : silence, trois
-`+`, silence, chacun de 50 trames émulées (S12 par défaut, 1 s à 50 Hz, ~0,83 s à 60 Hz) ;
+`+`, silence, chacun de S12 trames émulées (50 par défaut, 1 s à 50 Hz, ~0,83 s à 60 Hz ; 0 : sans silence). S2 choisit le
+caractère, S3 à S5 la fin de ligne, le saut de ligne et l'effacement ;
 `OK` arrive à la fin du silence final. Avant, trois `+` consécutifs suffisaient : tout
 `+++` d'un transfert binaire (ZMODEM, archive) avalait ses trois octets et passait en mode
 commande au milieu du flux. Les `+` d'un échappement avorté repartent comme données, dans
@@ -74,7 +75,8 @@ Hayes Modem Users*, réf. 44-012 (1993), p. 1-18 (`&D`), 1-34 (`S0`), 1-53 (`+++
 
 **Ports** (2026-12-04, headless) : `--modem-port st` (USART du MFP, défaut), `serial1`
 (USART du second MFP du TT, trois fils) ou `modem2` (canal B du SCC du Mega STE, du TT
-et du Falcon). Sur `modem2`, la porteuse pose l'entrée /DCD du canal (RR0 D3), DTR se lit
+et du Falcon). Sur `modem2`, le modem maintient DSR active sur /SYNC (RR0 D4 en asynchrone).
+La porteuse pose l'entrée /DCD du canal (RR0 D3), DTR se lit
 dans WR5 D7 à chaque trame et le flux entrant s'arrête à la file de 256 octets du canal
 (4 096 côté MFP). RI n'est câblée que sur le TT (GPIP3 du MFP2) ; la broche du Mega STE
 et du Falcon reste [F]. Le GUI les offre sur la page Network (liste *Modem port*, les seuls

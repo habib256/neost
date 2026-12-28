@@ -629,7 +629,14 @@ Le banc `testTtSdlc` relie deux SCC, vérifie le FCS publié de
 `123456789`, un FCS corrompu, le broadcast, le bourrage, un abort, le
 bouclage et la reprise d’une trame RX en cours. Une trame interrompue
 conserve les octets déjà assemblés et inscrit leur nombre dans le FIFO de
-statut. Le premier zéro après l’abort efface Abort. Le drapeau suivant quitte Hunt.
+statut. Le premier zéro après l’abort efface Abort. En SDLC ordinaire, le drapeau suivant quitte Hunt.
+
+En SDLC à synchronisation externe (WR4 D7–D2 = 111100), un front descendant de `/SYNC` déclenche la réception
+ou termine la trame en cours ([B] UM010902-0609 p. 151 et AMD Am85C30, 07513D, 1992, § 4.10.2.5.1).
+Après un abandon, le récepteur attend un nouveau front. Les drapeaux déjà en file ne le remplacent pas.
+[F] Si le front coupe une trame de l'hôte, NeoST garde le caractère en cours, signale la fin avec une erreur de CRC
+et abandonne la suite de cette trame. Une capture de RxD et de `/SYNC` sur TT avec lecture de RR1 trancherait
+sur les derniers bits et le code de résidu.
 
 [B] Zilog *SCC/ESCC User Manual*, UM010902-0609, pp. 114–130 et 169–171.
 [F] Le débit nominal du DPLL cadence les octets complets, huit bits

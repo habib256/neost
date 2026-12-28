@@ -31,7 +31,7 @@
 //  décroche seul à la n-ième sonnerie.
 //
 //  Échappement « +++ » : avec temps de garde (depuis le 2026-11-12) — silence,
-//  trois '+', silence, comptés en trames (kGuardPolls appels de poll()). Un « +++ »
+//  trois '+', silence, comptés en trames (S12 appels de poll()). Un « +++ »
 //  au milieu d'un transfert binaire reste donc une donnée.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
@@ -139,8 +139,11 @@ private:
     // Temps de garde de « +++ » : 50 appels de poll() (une trame chacun), soit à 50 Hz la
     // seconde que S12 vaut par défaut ([B] Hayes 44-012, p. PDF 64, 1-53). Le modem part « au silence » : un « +++ » tapé
     // avant toute trame est encadré de silence.
-    static constexpr int kGuardPolls = 50;
-    int  idlePolls_ = kGuardPolls;   // trames écoulées depuis le dernier octet émis (saturé)
+    // S12 compte en 1/50 s : une trame à 50 Hz ([B] Hayes 44-012, p. PDF 47).
+    static constexpr int kMaxGuardPolls = 255;
+    int  guardPolls() const { return sreg_[12]; }
+    uint8_t plusChar_ = '+';         // caractère S2 retenu, à rendre si l'échappement avorte
+    int  idlePolls_ = kMaxGuardPolls;   // trames écoulées depuis le dernier octet émis (saturé)
     bool escArmed_ = false;          // trois '+' vus, en attente du silence final
     std::string cmd_;           // ligne AT en cours d'accumulation
     std::vector<std::string> allowed_;   // liste blanche de domaines (vide = OFF)

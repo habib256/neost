@@ -3161,11 +3161,17 @@ def case_osk_pointer(module, work):
     c.touch(28 / 320, 163.5 / 200, hold=3, after=10)
     got = osk_typed(c)
     assert got == b"q", f"touch typed {got!r}"
+    # La séparation oblique entre F1 et F2 passe de part et d'autre du même x.
+    # L'octet 11 du bloc LROSK2 contient l'indice de la dernière touche visée.
+    for y, index in ((138.5, 0), (144.5, 1)):
+        c.touch(24.5 / 320, y / 200, hold=3, after=3)
+        cursor = osk_parts(c.save_state())[1][11]
+        assert cursor == index, f"touch at y={y}: cursor {cursor}, expected F{index + 1}"
     c.fingers = 2
     c.touch(0.5, 0.2, hold=3, after=3)                          # deux doigts : fermé
     c.fingers = 1
     assert c.frame_hash() != opened
-    return "two-finger tap toggles the keyboard; touching Q typed 'q'"
+    return "two-finger tap toggles the keyboard, Q types 'q', F1 and F2 follow their slanted edges"
 
 
 def case_osk_help_pause(module, work):

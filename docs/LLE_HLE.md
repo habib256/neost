@@ -15,6 +15,9 @@ La question n'est pas « est-ce bien fait ? » mais « **à qui parle le logicie
 | **H1** | Imitated program | NeoST, qui joue un programme : celui d'une puce, ou un morceau du système | clavier sans sa ROM, dossier monté en C: |
 | **H2** | Host service | l'ordinateur hôte, sans équivalent matériel | synthé General MIDI, effets de moniteur, retour arrière |
 
+Le [SCC Z85C30](IMPLEMENTED.md#mega-st--mega-ste--rtc-scu-cache-scc) relève de L1. Il cherche les motifs de
+synchronisation bit par bit et calcule les CRC. Sur la voie A du TT, le [SDLC](TT_BRINGUP.md#trames-sdlc-sur-le-port-lan)
+gère la FIFO de statut et cadence les caractères au débit nominal de la DPLL. La phase du signal reste à mesurer.
 La [Nova ET4000](NOVA.md) relève de L1, avec un retour vertical approximatif. Les [NatFeats](WORKSTATION.md)
 relèvent de H2, y compris le pilote fVDI virtuel, le presse-papiers, HostFS et Ethernet.
 
