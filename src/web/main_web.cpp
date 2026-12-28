@@ -1524,10 +1524,15 @@ EMSCRIPTEN_KEEPALIVE void neost_audio_close() {
 // l'asservissement de débit. `underruns` = compteur cumulé, pour le diagnostic.
 EMSCRIPTEN_KEEPALIVE void neost_audio_set_queued(int frames, int underruns) {
     g_queuedFrames = frames < 0 ? 0 : frames;
-    if (uint32_t(underruns) != g_audioUnderruns) {
-        g_audioUnderruns = uint32_t(underruns);
-        std::fprintf(stderr, "[web] audio underrun (total %u) — the emulation loop is "
-                             "not keeping up with real time\n", g_audioUnderruns);
+    g_audioUnderruns = uint32_t(underruns);
+    // Garder le décompte exact, y compris le dernier incident d’une rafale.
+    static uint32_t reported = 0;
+    static double nextReport = 0;
+    if (reported != g_audioUnderruns && emscripten_get_now() >= nextReport) {
+        std::fprintf(stderr, "[web] audio underrun (total %u, +%u) — %d frames queued\n",
+                     g_audioUnderruns, g_audioUnderruns - reported, g_queuedFrames);
+        reported = g_audioUnderruns;
+        nextReport = emscripten_get_now() + 5000.0;
     }
 }
 
