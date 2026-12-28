@@ -109,7 +109,7 @@ résultat s'affiche sous la section. Le mode vit dans `files/data/keyboard.cfg` 
 `simulated`) ; une ROM absente ou refusée au lancement ramène le clavier simulé. Changer de mode
 redémarre le clavier et vide l'anneau du retour arrière (ses instantanés portent l'autre réglage).
 Avec le vrai processeur, un appui et son relâchement reçus avant qu'une trame ait tourné gardent
-la touche enfoncée six trames (sinon la ROM, qui lit la matrice, ne la voyait pas).
+la touche enfoncée trois trames (sinon la ROM, qui lit la matrice, ne la voyait pas).
 
 **Recette jouée le 2026-12-19** sur l'émulateur (APK debug de ce poste, JDK 17, ROM de l'auteur
 poussée dans `Download/` puis effacée) : un faux fichier de 4 Ko choisi au sélecteur est refusé

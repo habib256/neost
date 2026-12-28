@@ -144,20 +144,23 @@ int testFdcTiming() {
         EventRig r(fast, profile.machine);
         const bool ste = profile.machine == MachineType::Ste || profile.machine == MachineType::MegaSte;
         // [D] clocks_timings.c @ f0736b24 : SCLK STE=8010613, bus PAL=8021247.
-        // 500 cycles FDC -> 501 cycles bus ; le mode 16 MHz ne change pas le bus.
-        const int period = fast ? 50 : (ste ? 501 : 500);
+        // 500 cycles FDC -> 500,66 cycles bus, reste porté ; le mode 16 MHz ne change pas le bus.
+        const int64_t step = fast ? 50 : 500;
+        int64_t rem = ((fast ? 80 : 800) * int64_t(8021247) + 8010613 / 2) % 8010613;
         c.equal("préparation type IV convertie vers bus", r.sched.nextDue(),
                 fast ? 80 : (ste ? 801 : 800));
         for (int i = 0; i < 5; ++i) {
             const int64_t due = r.sched.nextDue();
             r.live = due + 37; // retard de dispatch inférieur à une période
             r.sched.runTo(r.live);
-            c.equal("réarmement depuis échéance, sans dérive", r.sched.nextDue(), due + period);
+            const int64_t num = step * 8021247 + rem;
+            rem = num % 8010613;
+            c.equal("réarmement depuis échéance, sans dérive", r.sched.nextDue(), due + (ste ? num / 8010613 : step));
         }
         // Appel direct sans firingDue : le repli doit rester l'horloge live.
         r.sched.cancel(Scheduler::FDC); r.live += 1000;
         r.fdc.onFdcEvent();
-        c.equal("appel direct réarme depuis live", r.sched.nextDue(), r.live + period);
+        c.equal("appel direct réarme depuis live", r.sched.nextDue(), r.live + (fast ? 50 : ste ? 501 : 500));
         r.fdc.reset(false);
         c.equal("reset annule l'échéance FDC", r.sched.nextDue(), -1);
     }
@@ -188,8 +191,10 @@ int testFdcTiming() {
         c.equal("Falcon : aucune dérive sur 10 tours", last,
                 ((800 + 32000 * 500) * bus + fdc / 2) / fdc);
     }
-    {   // Falcon : READ TRACK sur une .st vierge. Un octet MFM (256 FCCLK) dure 256 ou 257 cycles
-        // bus (256,68 en PAL) et 6 250 octets, un tour : busHzExact / 5 à un cycle près.
+    // READ TRACK sur une .st vierge. Un octet MFM (256 cycles FDC) dure 256 ou 257 cycles bus. Falcon (256,68 en PAL) :
+    // 6 250 octets font un tour, busHzExact / 5 à un cycle près. STE et TT (256,34) : SCLK, 8 010 613 Hz.
+    for (const auto& [machine, clock] : {std::pair{MachineType::Falcon, int64_t(8000000)},
+                                         std::pair{MachineType::Ste, int64_t(8010613)}, std::pair{MachineType::Tt, int64_t(8010613)}}) {
         // [B] WD177X-00 p. 1-1 (250 kbit/s à 8 MHz) et p. 1-13 (READ TRACK d'index à index).
         const auto path = neost::testtmp::root() / "neost_fdc_falcon_readtrack.st";
         std::vector<uint8_t> image(737280, 0);
@@ -205,7 +210,7 @@ int testFdcTiming() {
         Scheduler sched;
         Fdc fdc{bus, psg, mfp};
         int64_t live = 0;
-        bus.machine = MachineType::Falcon;
+        bus.machine = machine;
         sched.setLiveClock([&] { return live; });
         sched.setCallback(Scheduler::FDC, [&] { fdc.onFdcEvent(); });
         fdc.setScheduler(&sched);
@@ -236,10 +241,10 @@ int testFdcTiming() {
             if (i < 6250) turn += steps[i];
         }
         c.equal("Falcon : un octet MFM = 256 ou 257 cycles bus", byteOk, true);
-        const int64_t exactTurn = (6250LL * 256 * neost::pacing::busHzExact() + 4000000) / 8000000;
-        c.equal("Falcon : 6 250 octets = un tour à un cycle près",
+        const int64_t exactTurn = (6250LL * 256 * neost::pacing::busHzExact() + clock / 2) / clock;
+        c.equal("6 250 octets à l'horloge du FDC, à un cycle près",
                 std::llabs(turn - exactTurn) <= 1, true);
-        c.equal("Falcon : le tour mesuré est celui de cyclesPerRev",
+        if (machine == MachineType::Falcon) c.equal("Falcon : le tour mesuré est celui de cyclesPerRev",
                 std::llabs(turn - neost::pacing::busHzExact() / 5) <= 1, true);
         std::error_code ec;
         std::filesystem::remove(path, ec);

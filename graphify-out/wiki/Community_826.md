@@ -1,25 +1,31 @@
 # Community 826
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **case_mouse_source_tuning()** (5 connections) — `tools/run_libretro.py`
-- **cursor()** (2 connections) — `tools/run_libretro.py`
-- **move()** (2 connections) — `tools/run_libretro.py`
-- **Mesure le mouvement reçu par GEM sur les deux manettes et la souris hôte.** (1 connections) — `tools/run_libretro.py`
+- **Rig** (13 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **bus** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **cpu** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **gemdos** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **intercepted** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **partitions** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -54,13 +54,13 @@ public:
 
     // Reset matériel complet (SCC_Reset). Appelé au reset machine.
     // [B] UM0109 p.34 : le reset matériel de la puce est /WR et /RD bas ensemble.
-    // [D] Hatari scc.c:638-639 @ f0736b24 — non câblé sur Mega STE/TT/Falcon ; le reset
-    //     machine qui équivaut à un reset matériel est une convention d'émulation.
-    // [B] SCH MS f. 10 : /RD et /WR sortent du PAL UA03, qui reçoit XRESET (br. 6) ; schéma TT
-    //     f. 9 : ils sortent du DMAC U900, qui le reçoit aussi. Le reset matériel y est donc
-    //     possible ; les équations et la fiche du DMAC ne disent pas s'il a lieu.
-    // [F] Inconnu : état réel du SCC après un reset machine. Tranché par : lecture des
-    //     registres sur un Mega STE après RESET, avant que le TOS force WR9=$C0.
+    // [B] Mega STE : /RD et /WR sortent du PAL UA03 (schéma rév. 2, f. 10), dont les équations portent
+    //     toutes deux le terme « + /XRESET » (Atari, SCCCTL C301899, somme $5613) : XRESET bas les met
+    //     bas ensemble. Le reset machine est donc le reset matériel ; colonne « Hardware RESET », p. 35.
+    //     [D] Hatari scc.c:638-639 @ f0736b24 le dit non câblé : écart voulu.
+    // [F] TT : ils sortent du DMAC U900 (schéma f. 9), qui reçoit XRESET mais dont les équations
+    //     manquent ; même effet supposé, comme sur Falcon. Tranché par : lecture des registres sur un TT
+    //     après RESET, avant que le TOS force WR9=$C0.
     void reset();
 
     // Horloge bus du Mega STE : callbacks SCC_BRG_A/B branchés par Machine.

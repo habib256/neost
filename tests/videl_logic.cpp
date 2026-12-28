@@ -12,6 +12,7 @@
 //  fenêtre de blanking HBE…HBB, ce qui teste la conversion des unités en pixels.
 // =============================================================================
 #include "core/Bus.hpp"
+#include "core/FalconRam.hpp"
 #include "core/Framing.hpp"
 #include "core/Shifter.hpp"
 #include "core/StateArchive.hpp"
@@ -21,6 +22,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <string>
 #include <vector>
 
 namespace {
@@ -187,14 +189,14 @@ void checkMode(const Entry& p, Videl::Monitor mon) {
         // HDB → DE, hors bordure gauche rognée à 0 (VGA sans bordure).
         if (L.left > 0) {
             const int cyc = v.cyclesPerPixel(), div = v.divider();
-            const int d3 = bpp == 16 ? 0 : (128 / bpp) * cyc / div;
+            const int d3 = bpp == 16 ? 0 : (128 / bpp + 2) * cyc / div;
             const int deEnd = (p.hht & 0x1FF) + 2 + (p.hde & 0x1FF) + d3;
             const int deStart = L.left / ppu + (p.hbe & 0x1FF);
             // [F] Seul écart : $0010 (VGA 320 × 480, deux couleurs), 3 pixels de trop. La
             // table de TOS 4.04 de ce mode ne suit pas le Cook Book, ou le pipeline du mode
             // duochrome en VGA diffère (le Cook Book n'a pas de ligne pour lui) ; $0028 (RGB,
             // deux couleurs) tombe juste. Tranché par une capture sur un Falcon.
-            std::snprintf(label, sizeof label, "mode $%04x fin du DE = HDE + d3 (Cook Book)", mode);
+            std::snprintf(label, sizeof label, "mode $%04x fin de l'image = HDE + d3", mode);
             check(label, (deEnd - deStart) * ppu, L.xsize + (mode == 0x0010 ? 3 : 0));
         }
     }
@@ -213,6 +215,13 @@ void checkMode(const Entry& p, Videl::Monitor mon) {
     // Une ligne NeoST de la trame suivante a la même durée ; les deux trames d'une paire
     // couvrent ensemble toutes les demi-lignes.
     const auto t1 = v.timing(kBusPal, 1);
+    // [A] Falcon030 de redpixel (Atari-Forum p486989, p487001, p487008) : la broche DE dure 320 ou 640
+    // pixels exactement dans quatre modes RGB. Les tables de TOS donnent la même largeur partout ailleurs.
+    std::snprintf(label, sizeof label, "mode $%04x DE = largeur affichée", mode);
+    // Deux couleurs et True Color en VGA : 4 unités de plus dans la table de TOS 4.04 ([C]), 3 en $0010.
+    const int more = (mode & VGA) && (bpp == 1 || bpp == 16) ? (mode == 0x0010 ? 3 : 4) : 0;
+    const double wide = (double(L.xsize) * v.cyclesPerPixel() + more * v.divider()) * kBusPal / double(v.baseHz(kBusPal));
+    checkRange(label, t.lineEndCycle - t.lineStartCycle, wide - 1.01, wide + 1.01);
     std::snprintf(label, sizeof label, "mode $%04x lignes sur deux trames", mode);
     check(label, (t.linesPerFrame + t1.linesPerFrame) * 2 * t.dbl, ((p.vft & 0x7FF) + 1) * 2);
     std::snprintf(label, sizeof label, "mode $%04x DE dans la ligne", mode);
@@ -257,8 +266,8 @@ void testGeometry() {
     {   // RGB PAL 320 × 200 × 16 Falcon (mode $0022) : la trame 50 Hz du ST.
         Videl v; program(v, kPal[1], Videl::Monitor::Rgb);
         const auto L = v.layout(); const auto t = v.timing(kBusPal, 0);
-        // Retard HDB → DE du Cook Book (cf. Videl::layout) : 38, et non 40 avec celui de Hatari.
-        check("RGB 320x200 bordures", L.left * 1000 + L.right, 38 * 1000 + 62);
+        // 34 pixels entre DE et l'image (cf. Videl::layout) : 40, et non 38 avec les 32 du Cook Book.
+        check("RGB 320x200 bordures", L.left * 1000 + L.right, 40 * 1000 + 60);
         check("RGB 320x200 bordures haut/bas", L.top * 1000 + L.bottom, 40 * 1000 + 43);
         check("RGB 320x200 cycles par ligne", t.cyclesPerLine, 512);
         check("RGB 320x200 lignes par trame", t.linesPerFrame, 313);
@@ -358,9 +367,13 @@ void testCounter() {
     beam = int64_t(t.dispStartLine + 3) * t.cyclesPerLine;
     check("bus libre avant la lecture vidéo", v.ramWait16(0), 0);
     beam += t.lineStartCycle;
+    // 16 couleurs : 40 longs par ligne, donc trois rafales. La troisième part à 17 longs affichés, plus
+    // quatre horloges de 16 MHz jusqu'au RAS (docs/BUS_FALCON_MESURES.md, § « Dates des demandes »).
+    const int64_t third = 2 * int64_t(t.lineEndCycle - t.lineStartCycle) * 17 / 40 + 4;
+    beam += (third + 2) / 2;
     check("rafale vidéo en cours", v.ramWait16(0) > 0, 1);
     check("attente décrémentée à 16 MHz", v.ramWait16(1), v.ramWait16(0) - 1);
-    beam += t.lineEndCycle - t.lineStartCycle;
+    beam += t.lineEndCycle - t.lineStartCycle - (third + 2) / 2;
     check("bus libre en fin de lecture vidéo", v.ramWait16(0), 0);
     beam = 0;
     check("compteur avant l'affichage", v.counter(), 0x010000);
@@ -403,6 +416,71 @@ void testCounter() {
     }
     check("rafales du premier balayage VGA doublé", occupied[0] > 0, 1);
     check("rafales du second balayage VGA doublé", occupied[1], occupied[0]);
+}
+
+// Partage de la ST-RAM : dates des rafales et débit du blitter contre les captures de redpixel.
+// [A] Falcon030, Atari-Forum p486989, p487001, p487008 et p484654, relues le 2026-12-28.
+void testRamSharing() {
+    using namespace falcon_ram;
+    check("rafraîchissement : accès commencé avec le RAS", stall(0, kRefreshClocks, 4), 4);
+    check("rafraîchissement : accès commencé deux horloges avant", stall(-2, kRefreshClocks, 4), 6);
+    check("rafraîchissement : accès commencé trois horloges après", stall(3, kRefreshClocks, 4), 1);
+    check("rafraîchissement : libre quatre horloges après", stall(4, kRefreshClocks, 4), 0);
+
+    // Processeur à 8 MHz : [A] table relevée sur les captures ID 8 et 11 (date de l'AS↓ comptée depuis le RAS↓, attente en
+    // horloges de 16 MHz), docs/BUS_FALCON_MESURES.md § « Processeur à 8 MHz ».
+    const struct { int x, d, wait; } slow[] = {
+        {-3, 4, 6}, {-2, 4, 6}, {-1, 4, 4}, {0, 4, 4}, {1, 4, 2}, {2, 4, 2}, {3, 4, 0}, {-8, 4, 0},
+        {-1, 10, 10}, {1, 10, 8}, {3, 10, 6}, {9, 10, 0},
+        {-3, 20, 22}, {-2, 20, 22}, {-1, 20, 20}, {0, 20, 20}, {1, 20, 18}, {7, 20, 12}, {8, 20, 12}, {17, 20, 2}, {18, 20, 2}, {19, 20, 0},
+    };
+    for (const auto& s : slow)
+        check(("8 MHz, durée " + std::to_string(s.d) + ", accès à " + std::to_string(s.x)).c_str(), stall(s.x, s.d, 8), s.wait);
+
+    // Dates des VREQ servies, en µs depuis le front montant de DE (médianes de 600 lignes).
+    struct Rgb { const char* name; Entry e; std::vector<double> us; };
+    const Rgb modes[] = {
+        {"320 x 200 x 256", kPal[2], {-4.23, -2.49, 8.42, 16.90, 25.38}},
+        {"320 x 200 True Color", kPal[3], {-4.23, -2.49, 4.24, 8.48, 12.72, 16.96, 21.20, 25.44, 29.68, 33.92}},
+        {"640 x 200 x 256", kPal[6], {-3.11, -1.43, 4.22, 8.46, 12.70, 16.94, 21.17, 25.41, 29.65, 33.89}},
+    };
+    for (const Rgb& m : modes) {
+        Videl v;
+        program(v, m.e, Videl::Monitor::Rgb);
+        int64_t beam = 0;
+        v.setBeamClock([&] { return beam; });
+        v.beginFrame(kBusPal);
+        const auto& t = v.frameTiming();
+        const int64_t line = int64_t(t.dispStartLine + 20) * t.cyclesPerLine;
+        std::vector<double> got;
+        int last = 0;
+        for (int tick = 0; tick < 2 * t.cyclesPerLine; ++tick) {
+            beam = line + tick / 2;
+            const int w = v.ramWait16(tick & 1, 0, 1);       // accès d'une horloge : aucun effet d'avance
+            if (w > last) got.push_back((tick - 2 * t.lineStartCycle - 4) * 1e6 / (2.0 * kBusPal));
+            last = w;
+        }
+        check((std::string(m.name) + " : nombre de rafales").c_str(), int64_t(got.size()), int64_t(m.us.size()));
+        for (std::size_t i = 0; i < got.size() && i < m.us.size(); ++i)
+            checkRange((std::string(m.name) + " : date de la rafale " + std::to_string(i + 1)).c_str(),
+                       got[i], m.us[i] - 0.13, m.us[i] + 0.13);
+    }
+
+    // Blitter en HOG pendant l'affichage 640 x 480 x 256 en VGA : 8 619 164 CPUCLK pour 1 048 576 accès.
+    Videl v;
+    program(v, kVga[8], Videl::Monitor::Vga);
+    int64_t beam = 0;
+    v.setBeamClock([&] { return beam; });
+    v.beginFrame(kBusPal);
+    const auto& t = v.frameTiming();
+    const int64_t frame = 2 * int64_t(t.cyclesPerLine) * t.linesPerFrame;
+    int64_t accesses = 0, clk = 0;
+    while (clk < frame) {
+        beam = clk / 2;
+        clk += 5 + wait(clk, 5, [&](int ahead) { return v.ramOccupation(int(clk & 1), ahead, 5); });
+        ++accesses;
+    }
+    checkRange("blitter en HOG, horloges par accès", double(clk) / double(accesses), 8.220 * 0.99, 8.220 * 1.01);
 }
 
 uint32_t falconArgb(int r, int g, int b);
@@ -510,7 +588,9 @@ void testScan() {
         beam = at(0, t.lineEndCycle); v.renderLine(0, ram.data(), ram.size());
         beam = at(1, t.lineEndCycle); v.renderLine(1, ram.data(), ram.size());
         beam = at(2, (t.lineStartCycle + t.lineEndCycle) / 2);
-        const int cut = int(v.counter() - 2 * 160) * 2;       // pixel lu par le compteur (4 plans : 2 px/octet)
+        // Pixel qui sort : 35 derrière celui dont DE est au faisceau en 4 plans (128 / 4 + 2, plus un ; cf. Videl::logPalette).
+        constexpr int kLag = 35;
+        const int cut = int(v.counter() - 2 * 160) * 2 - kLag;       // compteur en 4 plans : 2 pixels par octet
         setColor(v, 0, 0, 0xFC, 0);
         // Reprise d'état au milieu de la ligne : le journal voyage avec l'état.
         std::vector<uint8_t> blob;
@@ -523,7 +603,7 @@ void testScan() {
         w.renderLine(2, ram.data(), ram.size());
         const uint32_t* row = v.picture().data() + size_t(L.top + 2) * v.pictureWidth();
         const uint32_t red = falconArgb(0xFC, 0, 0), green = falconArgb(0, 0xFC, 0);
-        check("palette : coupure au pixel du compteur", cut > 100 && cut < 220, 1);
+        check("palette : coupure au pixel qui sort", cut > 100 - kLag && cut < 220 - kLag, 1);
         int first = -1;
         for (int x = 0; x < L.xsize; ++x)
             if (row[L.left + x] == green) { first = x; break; }
@@ -548,6 +628,17 @@ void testScan() {
         beam = at(3, t.lineEndCycle); v.renderLine(3, ram.data(), ram.size());
         check("palette : écriture avant le DE, toute la ligne",
               v.picture()[size_t(L.top + 3) * v.pictureWidth() + L.left], falconArgb(0, 0, 0xFC));
+        // Écriture juste après la fin du DE : les derniers pixels de la ligne sortent encore.
+        beam = at(3, t.lineEndCycle + 2);
+        setColor(v, 0, 0xFC, 0, 0);
+        const uint32_t* tail = v.picture().data() + size_t(L.top + 3) * v.pictureWidth() + L.left;
+        int turned = 0;
+        for (int x = 0; x < L.xsize; ++x) turned += tail[x] == red;
+        check("palette : écriture après le DE, derniers pixels", turned > 0 && turned < kLag, 1);
+        check("palette : écriture après le DE, contigus à la fin", tail[L.xsize - turned] == red && tail[L.xsize - 1] == red, 1);
+        beam = at(3, t.lineEndCycle + 60);
+        setColor(v, 0, 0, 0xFC, 0);
+        check("palette : écriture une fois la ligne sortie", tail[L.xsize - 1], red);
     }
     {   // Mode entre deux lignes : VGA 640 × 480 4 plans ($001A), passage en 8 plans au milieu
         // du DE de la ligne 1 : la ligne 1 reste en 4 plans, la 2 est en 8 plans, et son
@@ -673,7 +764,7 @@ void testScan() {
         const uint32_t* row = v.picture().data() + size_t(L.top + 20) * v.pictureWidth();
         auto idxOf = [&](uint32_t c) { return int((c >> 16) & 0xFF) / 16; };
         bool step2 = true;
-        for (int x = L.left; x < L.left + 150; ++x) step2 = step2 && ((idxOf(row[x]) + 2) & 15) == idxOf(row[x + 1]);
+        for (int x = L.left; x < L.left + 140; ++x) step2 = step2 && ((idxOf(row[x]) + 2) & 15) == idxOf(row[x + 1]);
         check("VMD : deux pixels de la ligne par pixel de l'image", step2, 1);
         check("VMD : DE avancé dans la bordure gauche", row[L.left - 1] != row[0], 1);
         check("VMD : bordure après la moitié", row[L.left + 200], row[v.pictureWidth() - 1]);
@@ -816,7 +907,8 @@ void testBorders() {
         check("bordure haute : rangée coupée, droite", px(cutRow, W - 1), green);
         int cut = -1;
         for (int x = 0; x < W; ++x) if (px(cutRow, x) == green) { cut = x; break; }
-        check("bordure haute : coupure au pixel du faisceau", cut, L.left + L.xsize / 2);
+        // 4 plans : le pixel sort 35 pixels après DE (cf. Videl::logPalette).
+        check("bordure haute : coupure au pixel qui sort", cut, L.left + L.xsize / 2 - 35);
         check("bordure haute : après l'écriture", px(cutRow + 1, 0), green);
         check("zone active : couleur 0 du DE", px(L.top, L.left), green);
         check("bordure gauche, zone active", px(L.top + 5, 0), green);
@@ -1006,6 +1098,7 @@ int testVidel() {
     testGeometry();
     testRegisters();
     testCounter();
+    testRamSharing();
     testRender();
     testScan();
     testVerticalLive();

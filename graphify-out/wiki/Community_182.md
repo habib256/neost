@@ -1,6 +1,6 @@
 # Community 182
 
-> 60 nodes
+> 77 nodes
 
 ## Key Concepts
 
@@ -9,9 +9,9 @@
 - **paintScreenPreview()** (23 connections) — `src/gui/PaintEditor.cpp`
 - **drawPaintEditor()** (21 connections) — `src/gui/PaintEditor.cpp`
 - **paintLogState()** (17 connections) — `src/gui/PaintEditor.cpp`
-- **.ttVideoMode()** (15 connections) — `src/core/Bus.hpp`
 - **Surface** (15 connections)
 - **drawCanvas()** (13 connections) — `src/gui/PaintEditor.cpp`
+- **GuiMemory** (12 connections) — `src/gui/PaintEditor.cpp`
 - **App** (12 connections)
 - **applyPicture()** (11 connections) — `src/gui/PaintEditor.cpp`
 - **beginStroke()** (11 connections) — `src/gui/PaintEditor.cpp`
@@ -20,42 +20,43 @@
 - **nominalLines()** (11 connections) — `src/gui/PaintEditor.cpp`
 - **previewShape()** (11 connections) — `src/gui/PaintEditor.cpp`
 - **handleKeys()** (10 connections) — `src/gui/PaintEditor.cpp`
+- **.activeTop()** (9 connections) — `src/core/Shifter.hpp`
 - **continueStroke()** (9 connections) — `src/gui/PaintEditor.cpp`
 - **currentSurface()** (9 connections) — `src/gui/PaintEditor.cpp`
 - **readPicture()** (9 connections) — `src/gui/PaintEditor.cpp`
 - **shownBase()** (9 connections) — `src/gui/PaintEditor.cpp`
 - **surfacePalette()** (9 connections) — `src/gui/PaintEditor.cpp`
+- **.remember()** (8 connections) — `src/gui/PaintEditor.cpp`
+- **loggedLines()** (8 connections) — `src/gui/PaintEditor.cpp`
 - **say()** (8 connections) — `src/gui/PaintEditor.cpp`
-- **shownLayout()** (8 connections) — `src/gui/PaintEditor.cpp`
-- **ttHold()** (8 connections) — `src/gui/PaintEditor.cpp`
-- **undoRedo()** (8 connections) — `src/gui/PaintEditor.cpp`
-- *... and 35 more nodes in this community*
+- *... and 52 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (18 shared connections)
-- [Community 613](Community_613.md) (15 shared connections)
-- [Community 185](Community_185.md) (13 shared connections)
-- [Community 423](Community_423.md) (9 shared connections)
+- [Community 757](Community_757.md) (16 shared connections)
+- [Community 613](Community_613.md) (14 shared connections)
+- [Community 185](Community_185.md) (12 shared connections)
 - [Community 98](Community_98.md) (8 shared connections)
-- [Community 481](Community_481.md) (8 shared connections)
-- [Community 79](Community_79.md) (8 shared connections)
-- [Community 756](Community_756.md) (5 shared connections)
-- [Community 49](Community_49.md) (5 shared connections)
-- [Community 160](Community_160.md) (5 shared connections)
-- [Community 5](Community_5.md) (4 shared connections)
-- [Community 42](Community_42.md) (4 shared connections)
+- [Community 843](Community_843.md) (8 shared connections)
+- [Community 160](Community_160.md) (8 shared connections)
+- [Community 756](Community_756.md) (7 shared connections)
+- [Community 79](Community_79.md) (7 shared connections)
+- [Community 5](Community_5.md) (5 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
+- [Community 596](Community_596.md) (4 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
 
 ## Source Files
 
 - `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
 - `src/core/Shifter.hpp`
 - `src/gui/PaintEditor.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 261 (75%)
-- INFERRED: 85 (25%)
+- EXTRACTED: 280 (76%)
+- INFERRED: 87 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

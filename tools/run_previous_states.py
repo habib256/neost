@@ -22,7 +22,7 @@ from suite_result import report_cases
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "tests" / "previous_states"
 CURRENT = ROOT / "build" / ("neost-headless.exe" if sys.platform == "win32" else "neost-headless")
-VERSIONS = ("0.7.5", "0.7.6", "0.7.7", "0.7.8")
+VERSIONS = ("0.7.5", "0.7.6", "0.7.7", "0.7.8", "0.7.9")
 CASES = {"st": 192, "ste": 256, "tt": 512, "falcon": 512}
 # Écarts voulus depuis le 2026-12-26 : (grandeur, machine, comparée à un démarrage neuf ?).
 CHANGED = {
@@ -32,7 +32,7 @@ CHANGED = {
     *((grandeur, m, neuf) for grandeur in ("CPU", "full state") for m in ("st", "ste") for neuf in (False, True)),
     # Cadence du bus du 68030 recalée sur GEMBench 6 et NemBench, et durées du 68882 : le démarrage d'avant n'a pas la même.
     ("CPU", "tt", False), ("CPU", "tt", True), ("CPU", "falcon", True),
-    *(("full state", m, False) for m in CASES),                 # formats 101 et 102
+    *(("full state", m, False) for m in CASES),                 # formats 101 à 103
     ("full state", "tt", True), ("full state", "falcon", True), # premier Zero Count du SCC, 2 coups plus tard
 }
 
@@ -69,8 +69,8 @@ def main():
             parser.error("Expected the 0.7.7 reference reader alone")
     expected = {} if args.generate or args.reference_reader else json.loads(records.read_text())
     # Le témoin 0.7.7 reste comparé là où aucune correction voulue n'a changé la trajectoire. Le reste se
-    # compare à l'enregistrement du lecteur courant (format 102 et corrections du 2026-12-26, README).
-    current = CORPUS / "migration-v102.json"
+    # compare à l'enregistrement du lecteur courant (format 103 et corrections du 2026-12-26, README).
+    current = CORPUS / "migration-current.json"
     recorded = {} if args.record_current or not current.exists() else json.loads(current.read_text())
     versions = VERSIONS
     if args.generate:
@@ -98,14 +98,14 @@ def main():
                 try:
                     state.write_bytes(gzip.decompress(path.read_bytes()))
                     if args.reference_reader:
-                        if version in ("0.7.7", "0.7.8"):   # relus comme un démarrage neuf
+                        if version in ("0.7.7", "0.7.8", "0.7.9"):   # relus comme un démarrage neuf
                             continue
                         expected[path.name] = trajectory(base, tmp, state, args.reference_reader.resolve())
                         continue
                     got = trajectory(base, tmp, state)
                     # Le 68030 a changé de cadence en 0.7.6. Une ancienne partie
                     # ne suit donc pas toujours un démarrage neuf du cœur actuel.
-                    fresh = version in ("0.7.7", "0.7.8")
+                    fresh = version in ("0.7.7", "0.7.8", "0.7.9")
                     want = reference if fresh else expected[path.name]
                     for name, actual, target in zip(("CPU", "screen", "full state"), got, want, strict=True):
                         if (name, machine, fresh) in CHANGED:

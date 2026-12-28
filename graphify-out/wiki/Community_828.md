@@ -1,25 +1,29 @@
 # Community 828
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **FillStyle** (4 connections) — `src/gui/PaintEditor.cpp`
-- **Pattern** (2 connections)
-- **name** (1 connections) — `src/gui/PaintEditor.cpp`
-- **pattern** (1 connections) — `src/gui/PaintEditor.cpp`
+- **DioCycles** (8 connections) — `tests/dio_ste_logic.cpp`
+- **accepts** (1 connections) — `tests/dio_ste_logic.cpp`
+- **column** (1 connections) — `tests/dio_ste_logic.cpp`
+- **cycles** (1 connections) — `tests/dio_ste_logic.cpp`
+- **leaves** (1 connections) — `tests/dio_ste_logic.cpp`
+- **n** (1 connections) — `tests/dio_ste_logic.cpp`
+- **op** (1 connections) — `tests/dio_ste_logic.cpp`
+- **w** (1 connections) — `tests/dio_ste_logic.cpp`
 
 ## Relationships
 
-- [Community 182](Community_182.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/PaintEditor.cpp`
+- `tests/dio_ste_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -23,7 +23,7 @@
 #include <iterator>
 #include <vector>
 
-// Tranche d'exécution : bien moins qu'un octet série (10240 cycles), dont la fin se date donc toujours à l'avance.
+// Tranche d'exécution : bien moins qu'un octet série (10267 cycles), dont la fin se date donc toujours à l'avance.
 static constexpr int64_t kMcuSliceCycles = 4096;
 static constexpr int64_t kMcuHz = 1000000;                  // E = 4 MHz / 4
 static constexpr int32_t kMaxSteps = 400;                   // pas de souris en attente : quelques trames au plus

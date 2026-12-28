@@ -155,7 +155,9 @@ int testTouchHold() {
     }
     // Témoin : sans maintien, l'appui de la manette scrutée se perd (mesuré ici).
     eq("unheld pad press with no frame is lost", padSeenOf200(160256, 0, false), 0);
-    eq("unheld pad press for one 71 Hz frame is sometimes lost", padSeenOf200(112000, 1, false) < 200, 1);
+    // Une trame à 71 Hz (14 ms) dépasse les 10 ms de l'anti-rebond ([C] ROM $F186) ; 8 ms ne suffisent pas.
+    eq("unheld pad press for one 71 Hz frame is seen", padSeenOf200(112000, 1, false), 200);
+    eq("unheld pad press for 8 ms is filtered", padSeenOf200(64000, 1, false), 0);
     // Tir automatique : un relâchement bref est vu comme un appui bref. Avant la correction,
     // le maintien de l'appui masquait chaque relâchement : un seul appui vu, feu tenu.
     // Plafond : un changement toutes les deux trames, soit 11 appuis sur 44 trames.

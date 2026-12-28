@@ -608,6 +608,8 @@ public:
     // logiciel qui attend CTS avant d'émettre aurait bouclé indéfiniment.
     // [F] Le raisonnement MC1489 de gpipInput donnerait 1 sur CTS/DCD à entrée ouverte (câblage [B], schéma 520ST),
     // or le relevé $E9 qu'il cite les lit à 0. Tranché par une lecture de $FFFA01 sur ST sans câble.
+    // [B] TT, DCD : R313 (12 kΩ) tire CDC au +12 V, donc assertée sans câble, comme ici (schéma TT030/32
+    // C301762-001 f. 3). Aucun rappel sur CTS, ni sur les schémas 520ST C070231 et Mega ST C100166.
     bool    ctsLine_  = true;     // RS232 CTS (GPIP2, actif bas) — bouclage RTS
     bool    dcdLine_  = true;     // RS232 DCD (GPIP1, actif bas) — bouclage DTR
     // RI : ACTIVE BASSE comme CTS/DCD, mais repos DÉSASSERTÉ (bit6 = 1) — récepteur

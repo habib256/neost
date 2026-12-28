@@ -21,7 +21,7 @@
 //      impr. 1). Une nomenclature Atari (Techpubs, MSTEADDE.BOM, fichier du 29 juin 1992)
 //      liste aussi des cartes mères avec coprocesseur : le support vide du profil est le cas de base.
 //  [B] Mega ST : carte SFP004 (68881 à 16 MHz) sur le connecteur d'extension interne, posée
-//      par un revendeur (feuille SFP004, 1988, p. PDF 9) ; NeoST ne l'émule pas.
+//      par un revendeur (feuille SFP004, 1988, p. PDF 9) : en option (fpu=), absente du profil livré.
 //  [B] ST et STE : aucun coprocesseur ni support dans le « Main System » (520ST/1040ST Service
 //      Manual, § 2, p. PDF 11 ; STe Field Service Manual C302481-001 rév. A, § 2.1, p. 5).
 //  [B] M68040 User's Manual : FPU intégrée au 68040.
@@ -157,7 +157,7 @@ int pickTosForPreset(const MachinePreset& p, const TosInfo* cur, const std::vect
 }
 
 bool presetHasFpuSocket(const MachinePreset& p) {
-    return p.machine == MachineType::MegaSte
+    return p.machine == MachineType::MegaSte || p.machine == MachineType::MegaSt   // SFP004 sur Mega ST
         || (p.machine == MachineType::Falcon && !falconCpuIs040(p.falconCpu));
 }
 

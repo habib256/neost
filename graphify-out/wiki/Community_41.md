@@ -1,63 +1,68 @@
 # Community 41
 
-> 52 nodes
+> 78 nodes
 
 ## Key Concepts
 
-- **MoiraExecFPU_cpp.h** (24 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- **FpuFormat** (18 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.notifyCPCycle()** (17 connections) — `extern/moira/Moira/Moira.h`
-- **.isValidExtFPU()** (13 connections) — `extern/moira/Moira/Moira.h`
-- **.hasExternalFPU()** (10 connections) — `extern/moira/Moira/Moira.h`
-- **CIR** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **IllegalInstruction** (8 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::execFDbcc()** (8 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- **Moira::execFMove()** (8 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- **Moira::execFRestore()** (7 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- **.hasInternalFPU()** (6 connections) — `extern/moira/Moira/Moira.h`
-- **.getPC0()** (6 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execFBcc()** (6 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- **Moira::execFSave()** (6 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- **Moira::execFScc()** (6 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- **Moira::isValidExtFPU()** (6 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- **Moira::execFMovecr()** (5 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- **Moira::execFTrapcc()** (5 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- **Moira::execFUnimplemented()** (5 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- **Moira::readFpuOpEa()** (5 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- **Moira::writeFpuOpRg()** (5 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- **Moira::execFGen()** (4 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- **Moira::execFGeneric()** (4 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- **Moira::execFNop()** (4 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- **Moira::readFpuOp()** (4 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- *... and 27 more nodes in this community*
+- **os** (124 connections)
+- **workstation.py** (27 connections) — `tools/workstation.py`
+- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
+- **check_workstation_gui.py** (17 connections) — `tools/check_workstation_gui.py`
+- **stage_web_data.py** (17 connections) — `tools/stage_web_data.py`
+- **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
+- **zlib** (14 connections)
+- **install()** (12 connections) — `tools/workstation.py`
+- **stage()** (11 connections) — `tools/stage_web_data.py`
+- **build_workstation_starter.py** (11 connections) — `tools/build_workstation_starter.py`
+- **capture()** (9 connections) — `tools/make_ref_traces.py`
+- **configure()** (9 connections) — `tools/workstation.py`
+- **build_web_ocean.py** (9 connections) — `tools/build_web_ocean.py`
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **main()** (8 connections) — `tools/build_web_ocean.py`
+- **main()** (8 connections) — `tools/build_workstation_starter.py`
+- **main()** (8 connections) — `tools/drive_explore.py`
+- **check_boot()** (7 connections) — `tools/check_workstation_gui.py`
+- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
+- **main()** (6 connections) — `tools/make_ref_traces.py`
+- **main()** (6 connections) — `tools/run_gstmcu_bench.py`
+- **write_ref()** (6 connections) — `tools/run_gstmcu_bench.py`
+- **finalize()** (6 connections) — `tools/stage_web_data.py`
+- **profile_size()** (6 connections) — `tools/workstation.py`
+- **sha()** (6 connections) — `tools/workstation.py`
+- *... and 53 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (29 shared connections)
-- [Community 112](Community_112.md) (23 shared connections)
-- [Community 63](Community_63.md) (8 shared connections)
-- [Community 16](Community_16.md) (5 shared connections)
-- [Community 8](Community_8.md) (3 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 154](Community_154.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 631](Community_631.md) (1 shared connections)
-- [Community 0](Community_0.md) (1 shared connections)
+- [Community 696](Community_696.md) (43 shared connections)
+- [Community 349](Community_349.md) (39 shared connections)
+- [Community 3](Community_3.md) (27 shared connections)
+- [Community 562](Community_562.md) (22 shared connections)
+- [Community 172](Community_172.md) (14 shared connections)
+- [Community 424](Community_424.md) (12 shared connections)
+- [Community 268](Community_268.md) (10 shared connections)
+- [Community 39](Community_39.md) (9 shared connections)
+- [Community 59](Community_59.md) (8 shared connections)
+- [Community 176](Community_176.md) (6 shared connections)
+- [Community 30](Community_30.md) (5 shared connections)
+- [Community 104](Community_104.md) (4 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- `extern/moira/Moira/MoiraExec_cpp.h`
-- `extern/moira/Moira/MoiraInfo_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `tools/audit_citations.py`
+- `tools/build_web_ocean.py`
+- `tools/build_workstation_starter.py`
+- `tools/check_workstation_gui.py`
+- `tools/drive_explore.py`
+- `tools/make_ref_traces.py`
+- `tools/make_rtl_screen.py`
+- `tools/run_gstmcu_bench.py`
+- `tools/stage_web_data.py`
+- `tools/workstation.py`
 
 ## Audit Trail
 
-- EXTRACTED: 98 (60%)
-- INFERRED: 65 (40%)
+- EXTRACTED: 373 (99%)
+- INFERRED: 4 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

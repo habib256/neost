@@ -2947,6 +2947,7 @@ void applyInput() {
     const uint32_t raw0 = lrinput::readsPad(0) ? readPad(0) : 0;
     const bool kbdBefore = neost::lr::oskOpen(), helpBefore = neost::lr::helpOpen();
     const bool uiBefore = kbdBefore || helpBefore;
+    if (kbdBefore) neost::lr::oskFollowTos(m.bus.rom, m.bus.romBase, m.bus.ram);
     const neost::lr::OskFilter osk = neost::lr::oskInput(raw0, g_inputState);
     const bool uiChanged = kbdBefore != neost::lr::oskOpen() || helpBefore != neost::lr::helpOpen();
     lrinput::oskBindings(raw0, uiBefore, uiChanged);

@@ -462,9 +462,8 @@ void App::modemApply(bool on) {
     if (!on || hayesModem) return;
     if (port == "modem2") {
         // [B] Atari TT030 Hardware Reference Manual, juin 1990, § III.3 : le canal B du SCC
-        // est le port « Modem 2 ». RI n'entre qu'au MFP2 du TT (même câblage que le headless).
-        std::function<void(bool)> ring;
-        if (t == MachineType::Tt) ring = [&machine](bool r) { machine.setTtRingIndicator(r); };
+        // est le port « Modem 2 ». Sonnerie : même câblage que le headless.
+        std::function<void(bool)> ring = [&machine](bool r) { machine.setModem2RingIndicator(r); };
         hayesModem = std::make_unique<HayesModem>(makeSccModemPort(machine.scc, 1, std::move(ring)));
         HayesModem* m = hayesModem.get();
         machine.scc.setSerialSink([m](int ch, uint8_t b) { if (ch == 1) m->onTx(b); }, 2);   // voie B
@@ -856,10 +855,10 @@ static neost::pacing::Quartz quartzFromConfig(const std::string& spec, MachineTy
 void App::hardwareOptionsApply() {
     Machine& m = *machine;
     const MachineType t = m.machineType();
-    // Socket MC68881 du Mega STE (Fpu.hpp) ; coprocesseur facultatif du Falcon (--fpu du
+    // Socket MC68881 du Mega STE, carte SFP004 du Mega ST (Fpu.hpp) ; coprocesseur facultatif du Falcon (--fpu du
     // headless) ; le TT a toujours le sien.
     // Le 68040 générique du Falcon n'a pas d'interface coprocesseur (FPU intégrée).
-    m.bus.setFpuPresent(cfg.fpu && (t == MachineType::MegaSte
+    m.bus.setFpuPresent(cfg.fpu && (t == MachineType::MegaSte || t == MachineType::MegaSt
                                     || (t == MachineType::Falcon && !m.bus.falcon040())));
     m.cpu.setFpu68881(machineHas68030(t) && cfg.fpuModel == "68881");
     m.bus.falconMonitor = cfg.falconMonitor == "rgb" ? Bus::FalconMonitor::Rgb

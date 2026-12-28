@@ -1,10 +1,9 @@
 # Community 711
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **produceAudioFrame()** (9 connections) — `src/web/main_web.cpp`
 - **mainLoopBody()** (7 connections) — `src/web/main_web.cpp`
 - **neost_web_parked_frame()** (7 connections) — `src/web/main_web.cpp`
 - **runDueFrames()** (7 connections) — `src/web/main_web.cpp`
@@ -18,16 +17,12 @@
 
 ## Relationships
 
-- [Community 68](Community_68.md) (14 shared connections)
+- [Community 68](Community_68.md) (13 shared connections)
 - [Community 668](Community_668.md) (2 shared connections)
 - [Community 293](Community_293.md) (2 shared connections)
-- [Community 223](Community_223.md) (2 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 428](Community_428.md) (2 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
 - [Community 568](Community_568.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 848](Community_848.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
 - [Community 735](Community_735.md) (1 shared connections)
 
 ## Source Files
@@ -36,8 +31,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 33 (82%)
-- INFERRED: 7 (18%)
+- EXTRACTED: 32 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

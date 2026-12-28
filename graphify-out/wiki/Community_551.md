@@ -1,46 +1,48 @@
 # Community 551
 
-> 11 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **main()** (19 connections) — `tests/hayes_modem_logic.cpp`
-- **.setConnectorForTest()** (4 connections) — `src/net/HayesModem.hpp`
-- **.listenPort()** (4 connections) — `src/net/HayesModem.hpp`
-- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
-- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
-- **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
-- **.connected()** (2 connections) — `src/net/HayesModem.hpp`
-- **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
-- **.ringing()** (2 connections) — `src/net/HayesModem.hpp`
-- **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
-- **Connector** (1 connections)
+- **.loadOverlayBytes()** (14 connections) — `src/io/StxImage.hpp`
+- **.findTrack()** (11 connections) — `src/io/StxImage.hpp`
+- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
+- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **Track** (8 connections)
+- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
+- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
+- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
+- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
+- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
+- **Sector** (4 connections)
+- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
+- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
+- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
+- **rd32be()** (2 connections) — `src/io/StxImage.cpp`
+- **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 56](Community_56.md) (6 shared connections)
-- [Community 139](Community_139.md) (4 shared connections)
-- [Community 196](Community_196.md) (4 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 170](Community_170.md) (2 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 120](Community_120.md) (1 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 802](Community_802.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 778](Community_778.md) (18 shared connections)
+- [Community 67](Community_67.md) (10 shared connections)
+- [Community 12](Community_12.md) (4 shared connections)
+- [Community 579](Community_579.md) (4 shared connections)
+- [Community 698](Community_698.md) (2 shared connections)
+- [Community 855](Community_855.md) (2 shared connections)
+- [Community 151](Community_151.md) (2 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
+- [Community 785](Community_785.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
-- `tests/hayes_modem_logic.cpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (51%)
-- INFERRED: 17 (49%)
+- EXTRACTED: 47 (65%)
+- INFERRED: 25 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -20,7 +20,7 @@ struct Rig {
     int64_t due(){auto d=sched.rawCyclesUntil(Scheduler::IKBD_RX);return d==INT64_MIN?-1:live+d;}
     uint32_t queued(){std::vector<uint8_t> bytes;auto a=StateArchive::saver(bytes);ikbd.serialize(a);uint32_t n=0;std::memcpy(&n,bytes.data(),sizeof(n));return n;}
     void keys(int n){for(int i=0;i<n;++i)ikbd.keyEvent(0x3B,true);}
-    void fullRdr(){ikbd.keyEvent(0x39,true);advance(10240);}
+    void fullRdr(){ikbd.keyEvent(0x39,true);advance(10267);}
     int next(){auto d=due();if(d<0)return -1;advance(d);return data();}
     bool drainKeys(int n){bool good=true;for(int i=0;i<n;++i)good=(next()==0x3B)&&good;return good&&due()==-1;}
     void froggies(){ikbd.armFroggiesForTest();}  // vrai programme non versionné
@@ -40,7 +40,7 @@ int testIkbdOutputCapacity(){
     {
         Rig r;r.fullRdr();r.ikbd.keyEvent(0x3A,true);r.cmd({0x13});r.keys(22);
         eq("RDR and active SCI leave 21 firmware slots",r.queued(),21);
-        r.advance(20480);eq("SCI overrun preserves unread RDR",r.data(),0x39);
+        r.advance(20534);eq("SCI overrun preserves unread RDR",r.data(),0x39);
         eq("SCI overrun becomes visible downstream",r.ikbd.read8(0xFFFC00)&0x20,0x20);
         eq("SCI completion leaves firmware untouched under pause",r.queued(),21);
         r.cmd({0x11});eq("overrun does not consume queued bytes",r.drainKeys(21),1);
@@ -48,7 +48,7 @@ int testIkbdOutputCapacity(){
     {
         Rig r;r.fullRdr();r.cmd({0x13});r.keys(14);r.cmd({0x1C});
         eq("seven byte reply fits exactly despite full RDR",r.queued(),21);
-        r.data();r.advance(17408);
+        r.data();r.advance(17454);
         bool good=true;for(int i=0;i<14;++i)good=(r.next()==0x3B)&&good;
         eq("accepted packet follows all earlier keys",good,1);
         const uint8_t expected[]={0xFC,0x26,0x10,0x18,0x12,0x34,0x56};
@@ -80,10 +80,10 @@ int testIkbdOutputCapacity(){
         eq("status reply truncated to free room",r.queued(),21);
     }
     {
-        Rig r;r.froggies();r.cmd({1});r.advance(10240);
+        Rig r;r.froggies();r.cmd({1});r.advance(10267);
         for(int i=0;i<1026;++i)r.cmd({1});
         eq("custom raw pushes respect firmware capacity only",r.queued(),1024);
-        r.advance(20480);eq("custom overrun preserves old RDR",r.data(),0);
+        r.advance(20534);eq("custom overrun preserves old RDR",r.data(),0);
         bool good=true;for(int i=0;i<1024;++i)good=(r.next()==0)&&good;
         eq("custom pushes keep exactly 1024 waiting bytes",good&&r.due()==-1,1);
     }

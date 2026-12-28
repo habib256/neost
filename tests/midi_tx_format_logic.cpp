@@ -29,7 +29,7 @@ int testMidiTxFormat() {
         sched.runTo(done-1); eq("not before final stop",out.size(),0);
         sched.runTo(done); eq("one completion",out.size(),1);
         eq("completion cycle",out.empty()?-1:out[0].second,done);
-        eq("data width",out.empty()?-1:out[0].first,format<4?0x65:0xe5);
+        eq("data width",out.empty()?-1:out[0].first,format<4?(format&1?0xe5:0x65):0xe5);
     }
     Scheduler sched; Mfp mfp; MidiAcia midi(mfp); int64_t live=0;
     midi.setScheduler(&sched);sched.setLiveClock([&] {return live;});
@@ -47,7 +47,7 @@ int testMidiTxFormat() {
     if(!out.empty())eq("active width stable",out[0].first,0xe1);
     run(10540);eq("pending loads new divider",midi.read8(4)&2,2);
     run(20780);eq("pending completes 7E2 /64",out.size(),2);
-    if(out.size()>1){eq("pending width",out[1].first,0x62);eq("pending date",out[1].second,20780);}
+    if(out.size()>1){eq("pending width",out[1].first,0xe2);eq("pending date",out[1].second,20780);}
     {auto ar=StateArchive::loader(saved.data(),saved.size());sched.serialize(ar);midi.serialize(ar);eq("snapshot format valid",ar.ok(),true);}
     live=300;out.clear();run(20780);eq("snapshot latched format completes both",out.size(),2);
     if(out.size()>1)eq("snapshot pending date",out[1].second,20780);
@@ -63,6 +63,15 @@ int testMidiTxFormat() {
     run(16725+tailShift);eq("RX fixed MIDI pace",polls,1);
     midi.write8(6,0xaa);midi.write8(4,3);run(30000);
     eq("master reset aborts TX",sched.cyclesUntil(Scheduler::MIDI_TX),-1);
+    // Réception d'octets 8N1 en 7 bits plus parité : D7 rendu à 0, PE selon le huitième bit.
+    for(int format=0;format<4;++format) for(int byte:{0x00,0x41,0x43,0x80,0xc1,0xff}) {
+        Scheduler s; Mfp f; MidiAcia rx(f); rx.setScheduler(&s);
+        rx.write8(4,uint8_t(format<<2|1)); rx.receiveExternal(uint8_t(byte));
+        const bool odd=__builtin_popcount(unsigned(byte))&1;
+        eq("RX parity error",rx.read8(4)&0x40,odd==bool(format&1)?0:0x40);
+        eq("RX seven data bits",rx.read8(6),byte&0x7f);
+        eq("PE gone with the character",rx.read8(4)&0x40,0);
+    }
     std::fprintf(stderr,"[midi-tx-format] %d checks, %d failures\n",checks,failures);
     return failures;
 }

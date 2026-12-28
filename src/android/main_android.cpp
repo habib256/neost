@@ -665,14 +665,14 @@ int g_ctrlLetter = -1;                  // scancode SDL de la lettre qui tient c
 // recevoir un MAKE et un BREAK comme le modèle. Un appui et son relâchement venus dans le
 // même tour de boucle (émulation plus lente que le temps réel : APK -O0 sur l'émulateur Android,
 // 2026-12-19 : les deux relâchements différés au journal) ne laissaient aucune trame où la
-// touche était enfoncée. Le BREAK attend alors six trames émulées. [F] Six trames : marge, la
-// cadence de scrutation de la ROM n'est pas relevée ici ; à trancher par le désassemblage de sa
-// boucle de scrutation. Frappe par `input keyevent` (appuis de quelques ms) reçue entière.
+// touche était enfoncée. Le BREAK attend alors trois trames émulées. [C] ROM du 6301
+// exécutée (40 phases, 2026-12-28) : une touche tenue 28 ms est vue 37 fois sur 40, 30 ms toujours.
+// Trois trames durent 42 ms à 71 Hz, 60 ms à 50 Hz.
 // Les événements différés partent dans l'ordre : chacun attend `frames` trames émulées après
 // le précédent (0 : dans la même trame, juste après lui). Un Ctrl+lettre d'un seul événement
-// devient Ctrl enfoncé, la lettre six trames plus tard (le processeur du clavier voit Ctrl
+// devient Ctrl enfoncé, la lettre trois trames plus tard (le processeur du clavier voit Ctrl
 // d'abord), puis les deux relâchements.
-constexpr int kBreakFrames = 6;
+constexpr int kBreakFrames = 3;
 struct DeferredKey { uint8_t sc; bool down; int frames; };
 std::deque<DeferredKey> g_deferredKeys;
 std::array<bool, 128> g_makeUnseen{};   // MAKE posé, aucune trame émulée depuis
@@ -688,7 +688,7 @@ void sendDeferredKeys() {
     }
 }
 
-// Délai d'un BREAK mis en file : six trames après un MAKE pas encore vu (ou mis en file),
+// Délai d'un BREAK mis en file : trois trames après un MAKE pas encore vu (ou mis en file),
 // sinon juste derrière l'événement précédent.
 int breakDelay(uint8_t sc) {
     if (g_deferredKeys.empty()) return kBreakFrames;
@@ -1286,7 +1286,7 @@ int main(int argc, char* argv[]) {
                                              g_deferredKeys.end());
                         if (ctrlFirst && machine.ikbd.hasMcu()) {
                             // Vrai processeur du clavier : il scrute la matrice ; la lettre attend
-                            // qu'il ait vu Ctrl ([F] même marge de six trames que les relâchements).
+                            // qu'il ait vu Ctrl (même délai que les relâchements).
                             g_deferredKeys.push_back({sc, true, kBreakFrames});
                         } else {
                             machine.keyEvent(sc, true);
@@ -1493,6 +1493,7 @@ int main(int argc, char* argv[]) {
         } else {
             ran = framePacer.runDue(nowMs, [&] {
                 machine.runFrame();
+                neost::stkeys::followTos(machine.bus);
                 g_makeUnseen.fill(false);
                 sendDeferredKeys();
                 g_padHold.frameDone();

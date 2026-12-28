@@ -1,40 +1,43 @@
 # Community 503
 
-> 17 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Cond** (18 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **BF** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **BT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **CC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **CS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **EQ** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **GE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **GT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **HI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **NE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **PL** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **VC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **VS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **LibraryDrive** (15 connections) — `src/gui/MediaPages.cpp`
+- **LibraryMedia** (10 connections) — `src/gui/MediaPages.cpp`
+- **cd** (1 connections) — `src/gui/MediaPages.cpp`
+- **connect** (1 connections) — `src/gui/MediaPages.cpp`
+- **eject** (1 connections) — `src/gui/MediaPages.cpp`
+- **floppy** (1 connections) — `src/gui/MediaPages.cpp`
+- **locked** (1 connections) — `src/gui/MediaPages.cpp`
+- **media** (1 connections) — `src/gui/MediaPages.cpp`
+- **mount** (1 connections) — `src/gui/MediaPages.cpp`
+- **mounted** (1 connections) — `src/gui/MediaPages.cpp`
+- **name** (1 connections) — `src/gui/MediaPages.cpp`
+- **All** (1 connections) — `src/gui/MediaPages.cpp`
+- **Archive** (1 connections) — `src/gui/MediaPages.cpp`
+- **Cartridge** (1 connections) — `src/gui/MediaPages.cpp`
+- **Cd** (1 connections) — `src/gui/MediaPages.cpp`
+- **Floppy** (1 connections) — `src/gui/MediaPages.cpp`
+- **Gemdos** (1 connections) — `src/gui/MediaPages.cpp`
+- **HardDisk** (1 connections) — `src/gui/MediaPages.cpp`
 
 ## Relationships
 
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 215](Community_215.md) (1 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 852](Community_852.md) (1 shared connections)
+- [Community 620](Community_620.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraTypes.h`
+- `src/gui/MediaPages.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 24 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

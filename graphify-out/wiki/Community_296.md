@@ -1,12 +1,12 @@
 # Community 296
 
-> 20 nodes
+> 21 nodes
 
 ## Key Concepts
 
 - **Mesures Atari-Forum pour NeoST** (11 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Falcon et Combel** (7 connections) — `docs/ATARI_FORUM_MESURES.md`
-- **68000 sur STE** (2 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **68000 sur STE** (3 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **DSP56001 et SSI** (2 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Mega STE et HWTST** (2 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Accès RAM** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
@@ -19,6 +19,7 @@
 - **Registre de contrôle et contention** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Rejouer les contrôles** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Retours de f030probe** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **Résultats de NeoST sur les tables de Dio** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Signaux du YM2149 sur STFM et STE** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Timer B et diagnostic Atari** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **VIDEL et jeux de registres** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
@@ -35,7 +36,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
+- EXTRACTED: 21 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

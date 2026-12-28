@@ -62,7 +62,7 @@ vecteur 2) et la machine gèle. **Hatari HALTE PAREIL** sur la même configurati
 => CPU halted!`) : c'est **FIDÈLE**, pas un bug NeoST. **La cause est matérielle** : l'adresse fautive `$FF820F` est l'une des deux que le
 chipset **Ricoh** du ST simple laisse « void » et que le chipset **IMP** du Mega ST fait
 FAUTER (Hatari `IoMem_FixVoidAccessForST`/`ForMegaST`, ioMem.c:156-196 ; NeoST
-`Bus.cpp:535-542`). Le profil machine seul est donc en cause, pas la ROM — matrice
+`Bus.cpp`). Le profil machine seul est donc en cause, pas la ROM — matrice
 `{megast, st}` × `{tos104fr, etos192fr, tos102uk}` : halt sur les trois `megast`, aucun
 sur les trois `st`. Détail et recette d'injection clavier :
 [`CASE_STUDIES.md`](CASE_STUDIES.md).
@@ -443,7 +443,7 @@ Ika et shforstv démarrent sans disque dur virtuel; exécutables inchangés.
 | Infinite Live of the Blitter | `infinite_live_blitter` | Capture isolée identique à Hatari, grade D ; le nuage de points et le clignotement du scroll final viennent d'une interruption de la démo qui écrase A0 pendant les copies logicielles du TOS, et disparaissent quand le blitter est actif ([étude de cas](CASE_STUDIES.md#infinite-live--un-registre-écrasé-par-linterruption-de-la-démo-2026-12-27)) ; EmuTOS revient au bureau |
 | The Overscan Demos | `overscan_demos` | Menu/scroller comparé à Hatari (grade D). Les 244 pixels de fond en colonnes 410–411 des bandes stabilisées suivent le bord mesuré sur STfm WS3. |
 | Suretrip 49% | `suretrip49_tunnel` | Tunnel comparé à Hatari (grade D). Les colonnes 410 et 411 du bord stabilisé reprennent le fond (224 pixels différents hors LED). |
-| The LoSTE Screens | `loste_sowatt_st`, `loste_newyear_ste` | Fullscreens atteints sous TOS Atari, comparaison Hatari non tranchée ; EmuTOS bloque le chargement |
+| The LoSTE Screens | `loste_sowatt_st`, `loste_newyear_ste` | Fullscreens atteints sous TOS Atari, comparaison Hatari non tranchée ; EmuTOS bloque le chargement. Barre noire à droite de SOWATT : dessinée par la démo (couleur 15 après 384 pixels, vérifié en RAM le 2026-12-28) ; la bande à sa droite est la couleur de fond, limite d'après la capture OSSC d'un STE |
 | Ika I Compofylla | `ika_compofylla` | Motifs busdisplay et scroll après correction de l’historique CPU ; snapshot, phase matérielle à confirmer |
 | shforstv | `shforstv` | Forêt en mouvement depuis disquette AUTO, Espace à 2020 et capture à 2400. Accord avec Hatari hors des deux colonnes du bord stabilisé (520 pixels de fond sur STfm WS3). |
 | Punish Your Machine | `punish_your_machine`, `punish_your_machine_stcnx` | Crédits du menu ; logo devant le texte voulu par la démo ([étude de cas](CASE_STUDIES.md#punish-your-machine--le-logo-devant-le-texte-est-voulu-2026-12-27)) ; écran ST Connexion (F8 du menu HELP, disque B à 10200) identique à Hatari au pixel, grade D, depuis le décompte engagé à l'arrêt du MFP (2026-12-05) ; autres parties non couvertes |

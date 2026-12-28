@@ -137,7 +137,7 @@ void usage() {
         "                    \"Audio In\", mixed with the PSG before the codec (default: silence)\n"
         "  --tt-output O     TT030 sound heard: line (RCA jacks, stereo, default) or\n"
         "                    speaker (mono internal speaker, muted while PSG port A bit 6 is high)\n"
-        "  --fpu [MODEL]     populate the Mega STE MC68881 socket ($FFFA40, functional\n"
+        "  --fpu [MODEL]     fit the Mega ST SFP004 card or the Mega STE MC68881 ($FFFA40, functional\n"
         "                    emulation — absent by default: Hatari-faithful \"not found\")\n"
         "                    or the Falcon030 coprocessor socket. MODEL 68881 or 68882\n"
         "                    (default) picks the TT or Falcon030 coprocessor\n"
@@ -3134,10 +3134,10 @@ int main(int argc, char** argv) {
         fpuModel.clear();
     }
     if (fpuPresent) {
-        if (machType == MachineType::MegaSte || machType == MachineType::Falcon) machine.bus.setFpuPresent(true);
+        if (machType == MachineType::MegaSt || machType == MachineType::MegaSte || machType == MachineType::Falcon) machine.bus.setFpuPresent(true);
         else if (machType != MachineType::Tt)
             std::fprintf(stderr, "[headless] --fpu ignored: the FPU socket only exists "
-                                 "on the Mega STE and the Falcon030\n");
+                                 "on the Mega ST (SFP004 card), the Mega STE and the Falcon030\n");
     }
     // Modèle du coprocesseur : celui du TT est toujours là ; celui du Falcon seulement
     // avec --fpu (ou fpu=1 dans neost.cfg).
@@ -3586,12 +3586,9 @@ int main(int argc, char** argv) {
     }
     if (modemFlag && modemScc) {
         // [B] Atari TT030 Hardware Reference Manual, juin 1990, § III.3, p. 13 du PDF : le
-        //     canal B du SCC est le port RS-232 « Modem 2 ». RI n'entre qu'au MFP2 du TT
-        //     (Machine::setTtRingIndicator) ; [F] sur Mega STE et Falcon, la broche RI de ce
-        //     connecteur n'est pas suivie ici. Tranché par : leurs schémas.
-        std::function<void(bool)> ring;
-        if (machine.bus.machine == MachineType::Tt)
-            ring = [&machine](bool on) { machine.setTtRingIndicator(on); };
+        //     canal B du SCC est le port RS-232 « Modem 2 ». La sonnerie va au MFP2 du TT ou au MFP du
+        //     Falcon ; sur Mega STE elle n'est reliée à rien (Machine::setModem2RingIndicator).
+        std::function<void(bool)> ring = [&machine](bool on) { machine.setModem2RingIndicator(on); };
         modem = std::make_unique<HayesModem>(makeSccModemPort(machine.scc, 1, std::move(ring)));
         HayesModem* m = modem.get();
         // Le puits du SCC chaîne les captures --scc-dump/--scc-a-dump (posées plus bas).

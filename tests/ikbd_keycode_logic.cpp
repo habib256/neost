@@ -63,7 +63,7 @@ struct Rig {
 // Grille de l'interruption 1 ms (origine 0 dans ce banc) et indice du dernier tic <= t.
 int64_t tick(int64_t k) { return (k * neost::pacing::kCpuHzInt + 500) / 1000; }
 int64_t index(int64_t t) { int64_t k = t * 1000 / neost::pacing::kCpuHzInt; while (tick(k + 1) <= t) ++k; while (tick(k) > t) --k; return k; }
-constexpr int64_t kByte = 10240;   // une trame SCI : livraison au RDR 10 bits après le départ
+constexpr int64_t kByte = 10267;   // une trame SCI : livraison au RDR 10 bits après le départ
 }
 
 int testIkbdKeycode() {
@@ -139,6 +139,18 @@ int testIkbdKeycode() {
         const int64_t up = tick(index(down + 2 * kByte) + 9);
         r.runTo(up + 2 * kByte);
         c.equal("fire break after 9 ms", r.first(0xF4), up + kByte);
+    }
+    {
+        // [C] ROM $FA47-$FA53 : un feu et un manche tenus avant $19 repassent par l'anti-rebond.
+        Rig r;
+        r.ikbd.setJoystick(0x81, 0);
+        r.runTo(1000);
+        r.command({0x19, 0, 0, 0, 0, 0, 0});
+        r.runTo(tick(9) + 4 * kByte);
+        const int64_t entry = r.first(0x48) - kByte;   // direction acceptée 4 tics après l'entrée
+        c.equal("held stick goes through debounce", entry >= tick(4), 1);
+        c.equal("held fire goes through its 9 ms debounce", r.first(0x74) >= tick(9), 1);
+        c.equal("held fire make sent once", r.count(0x74), 1);
     }
     {
         // Un rebond plus court que la fenêtre n'émet rien.

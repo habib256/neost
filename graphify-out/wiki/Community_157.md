@@ -1,57 +1,52 @@
 # Community 157
 
-> 47 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **run_falcon_video.py** (34 connections) — `tools/run_falcon_video.py`
-- **_read_ppm()** (24 connections) — `tools/compare_screenshot.py`
-- **main()** (15 connections) — `tools/run_falcon_video.py`
-- **check_vscan()** (9 connections) — `tools/run_falcon_video.py`
-- **check_scan()** (8 connections) — `tools/run_falcon_video.py`
-- **program()** (8 connections) — `tools/run_falcon_video.py`
-- **raster_program()** (8 connections) — `tools/run_falcon_video.py`
-- **scan_program()** (8 connections) — `tools/run_falcon_video.py`
-- **check_raster()** (7 connections) — `tools/run_falcon_video.py`
-- **expected()** (7 connections) — `tools/run_falcon_video.py`
-- **image_bytes()** (7 connections) — `tools/run_falcon_video.py`
-- **palette_rgb()** (7 connections) — `tools/run_falcon_video.py`
-- **raster_color()** (7 connections) — `tools/run_falcon_video.py`
-- **vscan_program()** (7 connections) — `tools/run_falcon_video.py`
-- **find_active()** (6 connections) — `tools/run_falcon_video.py`
-- **index_at()** (6 connections) — `tools/run_falcon_video.py`
-- **raster_image()** (4 connections) — `tools/run_falcon_video.py`
-- **raster_index()** (4 connections) — `tools/run_falcon_video.py`
-- **want()** (3 connections) — `tools/run_falcon_video.py`
-- **at()** (3 connections) — `tools/run_falcon_video.py`
-- **image_row()** (3 connections) — `tools/run_falcon_video.py`
-- **uniform()** (3 connections) — `tools/run_falcon_video.py`
-- **expand6()** (3 connections) — `tools/run_falcon_video.py`
-- **run_hatari()** (3 connections) — `tools/run_falcon_video.py`
-- **run_neost()** (3 connections) — `tools/run_falcon_video.py`
-- *... and 22 more nodes in this community*
+- **run_gui_windows.py** (32 connections) — `tools/run_gui_windows.py`
+- **run()** (22 connections) — `tools/run_gui_windows.py`
+- **paint_states()** (7 connections) — `tools/run_gui_windows.py`
+- **dbg_states()** (5 connections) — `tools/run_gui_windows.py`
+- **paint_st_format_checks()** (5 connections) — `tools/run_gui_windows.py`
+- **debugger_checks()** (4 connections) — `tools/run_gui_windows.py`
+- **dwarf_elf()** (4 connections) — `tools/run_gui_windows.py`
+- **interface_zoom()** (4 connections) — `tools/run_gui_windows.py`
+- **keyboard_checks()** (4 connections) — `tools/run_gui_windows.py`
+- **labels_exist()** (4 connections) — `tools/run_gui_windows.py`
+- **main()** (4 connections) — `tools/run_gui_windows.py`
+- **megademo_check()** (4 connections) — `tools/run_gui_windows.py`
+- **paint_checks()** (4 connections) — `tools/run_gui_windows.py`
+- **paint_native_checks()** (4 connections) — `tools/run_gui_windows.py`
+- **shape_checks()** (4 connections) — `tools/run_gui_windows.py`
+- **views_checks()** (4 connections) — `tools/run_gui_windows.py`
+- **wake_setting()** (4 connections) — `tools/run_gui_windows.py`
+- **click()** (3 connections) — `tools/run_gui_windows.py`
+- **edit_checks()** (3 connections) — `tools/run_gui_windows.py`
+- **elf_section()** (3 connections) — `tools/run_gui_windows.py`
+- **palette()** (3 connections) — `tools/run_gui_windows.py`
+- **stepback_checks()** (3 connections) — `tools/run_gui_windows.py`
+- **video_prg()** (3 connections) — `tools/run_gui_windows.py`
+- **sh()** (1 connections) — `tools/run_gui_windows.py`
+- **Le trait est en RAM et à l'écran, il s'annule et revient ; les touches ne…** (1 connections) — `tools/run_gui_windows.py`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (11 shared connections)
-- [Community 424](Community_424.md) (10 shared connections)
-- [Community 3](Community_3.md) (7 shared connections)
-- [Community 268](Community_268.md) (6 shared connections)
-- [Community 176](Community_176.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 59](Community_59.md) (2 shared connections)
-- [Community 729](Community_729.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
+- [Community 696](Community_696.md) (14 shared connections)
+- [Community 349](Community_349.md) (4 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 562](Community_562.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/compare_screenshot.py`
-- `tools/run_falcon_video.py`
+- `tools/run_gui_windows.py`
 
 ## Audit Trail
 
-- EXTRACTED: 135 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 89 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,7 +1,7 @@
 // =============================================================================
 //  FirmwareCatalog — les images de ROM que NeoST sait reconnaître.
 //
-//  [D] Sommes des TOS : MAME, atarist.cpp (système par système), version d'extern/mame. Un TOS absent d'ici n'est pas
+//  [D] Sommes des TOS : MAME, atarist.cpp (système par système), extern/mame @ ce391499d37d. Un TOS absent d'ici n'est pas
 //  mauvais pour autant : MAME ne les a pas tous. Une taille fausse, elle, trahit une image abîmée.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.

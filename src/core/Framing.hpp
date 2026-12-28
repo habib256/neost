@@ -73,8 +73,28 @@ void displayScale(const Shifter& sh, int& sx, int& sy);
 // y est donc 8/7 plus haute que ne le dit displayScale.
 // [F] Même hauteur de ligne à 50 Hz (déflexion verticale de pente fixe). Tranché par : une photo d'un SC1224 en PAL.
 // Les captures et les enregistrements gardent des pixels entiers, sans cet étirement.
-constexpr float kSc1224LineStretch = (320.0f / 200.0f) / (210.0f / 150.0f);
-// Étirement vertical de l'image présentée : SC1224 en couleur sur ST, Mega ST, STE et Mega STE ; 1 en mono, TT et Falcon.
-float lineStretch(const Shifter& sh, MachineType machine);
+constexpr float kSc1224Ratio = 210.0f / 150.0f;
+constexpr float kSquareRatio = 320.0f / 200.0f;        // pixels carrés, et image du SM124
+constexpr float kSc1224LineStretch = kSquareRatio / kSc1224Ratio;
+constexpr float kRatioMin = 1.20f, kRatioMax = 1.80f;  // bornes du réglage du bureau
+
+// Formes proposées par le bureau : largeur / hauteur de la zone active 320 × 200.
+// Téléviseurs 4:3 : horloge « pixels carrés » de la norme (14,75 MHz en 625 lignes, 12 3/11 en 525) sur celle du ST,
+// [B] TVP5146 Data Manual SLES084C tableau 2-2, et la même incertitude [F] que libretro/Aspect.cpp, qui fait le calcul.
+struct PictureShape { const char* label; float ratio; const char* tip; };
+inline constexpr PictureShape kPictureShapes[] = {
+    {"Atari SC1224 monitor",  kSc1224Ratio, "Atari's own color monitor, as set at the factory (default)"},
+    {"NTSC television",       1.224f,       "A 4:3 television on a 60 Hz ST"},
+    {"4:3",                   4.0f / 3.0f,  "The 320x200 picture fills a 4:3 screen exactly"},
+    {"PAL television",        1.471f,       "A 4:3 television on a 50 Hz ST"},
+    {"In between",            1.50f,        "Halfway between the SC1224 and square pixels"},
+    {"Square pixels",         kSquareRatio, "Same width and height for every pixel, as on the monochrome SM124"},
+    {"Wide 16:9",             16.0f / 9.0f, "Fills a wide screen; stretched, no Atari monitor looked like this"},
+};
+
+// Vrai pour l'image couleur d'un ST, Mega ST, STE ou Mega STE, la seule dont la forme se règle.
+bool pictureShapeApplies(const Shifter& sh, MachineType machine);
+// Étirement vertical de l'image présentée, d'après la forme voulue (SC1224 par défaut) ; 1 en mono, TT et Falcon.
+float lineStretch(const Shifter& sh, MachineType machine, float ratio = kSc1224Ratio);
 
 }  // namespace neost

@@ -32,6 +32,7 @@ inline constexpr SettingEntry kSettings[] = {
     {kCfgScreen, "Atari monitor", "colour color monochrome mono vga rgb tv sm124"},
     {kCfgScreen, "Boot resolution", "falcon mode 640x480 overscan"},
     {kCfgScreen, "Auto zoom (adaptive framing)", "borders overscan crop fit size"},
+    {kCfgScreen, "Picture shape", "aspect ratio 4:3 16:9 pal ntsc square pixels stretch width height"},
     {kCfgScreen, "CRT look", "scanlines monitor effect shader curvature mask tv"},
     {kCfgSound, "Master volume", "loud mute sound audio"},
     {kCfgSound, "Floppy drive sound", "noise motor click head"},

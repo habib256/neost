@@ -1,6 +1,6 @@
 # Community 163
 
-> 73 nodes
+> 79 nodes
 
 ## Key Concepts
 
@@ -22,29 +22,29 @@
 - **testSerialize()** (19 connections) — `tests/dsp56001_logic.cpp`
 - **.setReg()** (17 connections) — `src/io/Dsp56001.hpp`
 - **testControl()** (17 connections) — `tests/dsp56001_logic.cpp`
+- **testFalconWiring()** (17 connections) — `tests/dsp56001_logic.cpp`
 - **testSciTimer()** (17 connections) — `tests/dsp56001_logic.cpp`
 - **.cycles()** (16 connections) — `src/io/Dsp56001.hpp`
 - **testSciTransfer()** (16 connections) — `tests/dsp56001_logic.cpp`
 - **testSpinSkip()** (16 connections) — `tests/dsp56001_logic.cpp`
 - **testSsi()** (16 connections) — `tests/dsp56001_logic.cpp`
-- **testNormLua()** (14 connections) — `tests/dsp56001_logic.cpp`
-- **.pc()** (13 connections) — `src/io/Dsp56001.hpp`
-- *... and 48 more nodes in this community*
+- **testHostileStates()** (15 connections) — `tests/dsp56001_logic.cpp`
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [Community 114](Community_114.md) (35 shared connections)
-- [Community 131](Community_131.md) (27 shared connections)
-- [Community 20](Community_20.md) (17 shared connections)
-- [Community 292](Community_292.md) (13 shared connections)
-- [Community 133](Community_133.md) (11 shared connections)
-- [Community 799](Community_799.md) (10 shared connections)
-- [Community 593](Community_593.md) (10 shared connections)
-- [Community 77](Community_77.md) (8 shared connections)
+- [Community 114](Community_114.md) (42 shared connections)
+- [Community 131](Community_131.md) (34 shared connections)
+- [Community 292](Community_292.md) (14 shared connections)
+- [Community 593](Community_593.md) (14 shared connections)
+- [Community 799](Community_799.md) (12 shared connections)
+- [Community 77](Community_77.md) (10 shared connections)
+- [Community 20](Community_20.md) (8 shared connections)
+- [Community 133](Community_133.md) (5 shared connections)
+- [Community 49](Community_49.md) (5 shared connections)
 - [Community 120](Community_120.md) (4 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 629](Community_629.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 545](Community_545.md) (4 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 303 (60%)
-- INFERRED: 205 (40%)
+- EXTRACTED: 308 (55%)
+- INFERRED: 247 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

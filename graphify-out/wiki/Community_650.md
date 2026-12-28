@@ -1,11 +1,10 @@
 # Community 650
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
 - **Échelle des références** (11 connections) — `docs/REFERENCE_LADDER.md`
-- **Les verdicts hors étalons pixel** (2 connections) — `docs/REFERENCE_LADDER.md`
 - **Ce que le modèle confirme déjà** (1 connections) — `docs/REFERENCE_LADDER.md`
 - **L'échelon `rtl`** (1 connections) — `docs/REFERENCE_LADDER.md`
 - **Les documents primaires** (1 connections) — `docs/REFERENCE_LADDER.md`
@@ -18,8 +17,8 @@
 
 ## Relationships
 
-- [Community 593](Community_593.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
 
 ## Source Files
 
@@ -27,8 +26,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

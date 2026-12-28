@@ -1,63 +1,52 @@
 # Community 248
 
-> 99 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **Fdc.cpp** (174 connections) — `src/io/Fdc.cpp`
-- **.loadImage()** (36 connections) — `src/io/Fdc.hpp`
-- **.restoreMediaPair()** (23 connections) — `src/io/Fdc.hpp`
-- **Fdc::mediaSelfTest()** (20 connections) — `src/io/Fdc.cpp`
-- **.writeBack()** (17 connections) — `src/io/Fdc.hpp`
-- **Écarts voulus — ne pas réaligner** (17 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.readTrackStx()** (15 connections) — `src/io/Fdc.hpp`
-- **.writeSectorST()** (15 connections) — `src/io/Fdc.hpp`
-- **vector** (15 connections)
-- **.eject()** (13 connections) — `src/io/Fdc.hpp`
-- **.readTrackST()** (13 connections) — `src/io/Fdc.hpp`
-- **.sameHostFile()** (13 connections) — `src/io/Fdc.hpp`
-- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
-- **string** (13 connections)
-- **.present()** (12 connections) — `src/io/Fdc.hpp`
-- **.touchMedia()** (12 connections) — `src/io/Fdc.hpp`
-- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (12 connections) — `CHANGELOG.md`
-- **.readLogicalSector()** (11 connections) — `src/io/Fdc.hpp`
-- **.updateFloppyDensity()** (11 connections) — `src/io/Fdc.hpp`
-- **.installSttWrite()** (10 connections) — `src/io/Fdc.hpp`
-- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
-- **.recreateMediaFile()** (10 connections) — `src/io/Fdc.hpp`
-- **.tryReformat()** (10 connections) — `src/io/Fdc.hpp`
-- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
-- **.portALines()** (10 connections) — `src/core/YM2149.hpp`
-- *... and 74 more nodes in this community*
+- **Device** (16 connections) — `src/audio/MidiInHost.hpp`
+- **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
+- **Want** (9 connections) — `src/audio/MidiInHost.hpp`
+- **formatZones()** (5 connections) — `src/audio/MidiZones.hpp`
+- **parseZones()** (5 connections) — `src/audio/MidiZones.hpp`
+- **routeVoice()** (3 connections) — `src/audio/MidiZones.hpp`
+- **string** (3 connections)
+- **vector** (3 connections)
+- **vector** (3 connections)
+- **string** (2 connections)
+- **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
+- **Parser** (1 connections)
+- **closing** (1 connections) — `src/audio/MidiInHost.hpp`
+- **configIndex** (1 connections) — `src/audio/MidiInHost.hpp`
+- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
+- **hdrs** (1 connections) — `src/audio/MidiInHost.hpp`
+- **name** (1 connections) — `src/audio/MidiInHost.hpp`
+- **owner** (1 connections) — `src/audio/MidiInHost.hpp`
+- **parser** (1 connections) — `src/audio/MidiInHost.hpp`
+- **src** (1 connections) — `src/audio/MidiInHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
+- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
+- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
+- **name** (1 connections) — `src/audio/MidiInHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (156 shared connections)
-- [Community 764](Community_764.md) (25 shared connections)
-- [Community 57](Community_57.md) (17 shared connections)
-- [Community 292](Community_292.md) (13 shared connections)
-- [Community 183](Community_183.md) (12 shared connections)
-- [Community 67](Community_67.md) (11 shared connections)
-- [Community 837](Community_837.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 264](Community_264.md) (5 shared connections)
-- [Community 120](Community_120.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
+- [Community 220](Community_220.md) (8 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 151](Community_151.md) (2 shared connections)
+- [Community 446](Community_446.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/YM2149.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiZones.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 429 (68%)
-- INFERRED: 199 (32%)
+- EXTRACTED: 47 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

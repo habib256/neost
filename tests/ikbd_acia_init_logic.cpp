@@ -34,20 +34,20 @@ int testIkbdAciaInit() {
         Rig rig;
         rig.ikbd.keyEvent(0x39, true);
         equal("pas de SCI avant initialisation", rig.scheduler.cyclesUntil(Scheduler::IKBD_RX), -1);
-        rig.advance(10240);
+        rig.advance(10267);
         equal("aucun octet avant initialisation", rig.ready(), false);
         rig.ikbd.write8(0xFFFC00, 3);
         rig.ikbd.keyEvent(0x3A, true);
-        rig.advance(20480);
+        rig.advance(20534);
         equal("master reset seul ne configure pas diviseur", rig.ready(), false);
         rig.ikbd.write8(0xFFFC00, 0x96);
         rig.ikbd.keyEvent(0x3B, true);
-        rig.advance(30720);
+        rig.advance(30801);
         equal("configuration usuelle permet réception", rig.ready(), true);
         equal("octets antérieurs jetés, pas différés", rig.data(), 0x3B);
         rig.ikbd.write8(0xFFFC00, 3);
         rig.ikbd.keyEvent(0x3C, true);
-        rig.advance(40960);
+        rig.advance(41068);
         // [B] MC6850 § Counter Divide Select Bits p. 8, § Interrupt Request p. 6 : le
         // récepteur est TENU en reset tant que CR1-0 = 11 — l'octet arrivé entre-temps
         // est perdu. (L'attendu précédent, « reçu pendant le reset », était celui
@@ -55,7 +55,7 @@ int testIkbdAciaInit() {
         equal("récepteur tenu en master reset : rien reçu", rig.ready(), false);
         rig.ikbd.write8(0xFFFC00, 0x96);
         rig.ikbd.keyEvent(0x3D, true);
-        rig.advance(51200);
+        rig.advance(51335);
         equal("master reset conserve diviseur déjà établi", rig.ready(), true);
         equal("donnée après master reset", rig.data(), 0x3D);
     }
@@ -71,13 +71,13 @@ int testIkbdAciaInit() {
         equal("archive état initialisation valide", load.ok(), true);
         restored.ikbd.keyEvent(0x40, true);
         equal("archive conserve garde émission", restored.scheduler.cyclesUntil(Scheduler::IKBD_RX),
-              initialized ? 10240 : -1);
+              initialized ? 10267 : -1);
 
         rig.ikbd.resetHw();
         rig.advance(502000);
         equal("reset matériel conserve état initialisation", rig.scheduler.cyclesUntil(Scheduler::IKBD_RX),
-              initialized ? 10240 : -1);
-        rig.advance(512240);
+              initialized ? 10267 : -1);
+        rig.advance(512267);
         equal("réponse boot selon initialisation conservée", rig.ready(), initialized);
         if (initialized) equal("réponse boot intacte", rig.data(), 0xF1);
     }
@@ -90,7 +90,7 @@ int testIkbdAciaInit() {
         rig.ikbd.write8(0xFFFC00, 0);
         rig.ikbd.keyEvent(0x42, true);
         // Qualifie seulement la garde. Le décodage physique /1 reste hors modèle.
-        equal("transition reset vers CR00 initialise la garde", rig.scheduler.nextDue(), 10240);
+        equal("transition reset vers CR00 initialise la garde", rig.scheduler.nextDue(), 10267);
     }
     {
         Mfp mfp;
@@ -110,7 +110,7 @@ int testIkbdAciaInit() {
         equal("réponse non initialisée ne pose aucun délai", rig.scheduler.cyclesUntil(Scheduler::IKBD_RX), -1);
         rig.ikbd.write8(0xFFFC00, 0x96);
         rig.ikbd.keyEvent(0x44, true);
-        equal("initialisation ne conserve pas ancien délai", rig.scheduler.cyclesUntil(Scheduler::IKBD_RX), 10240);
+        equal("initialisation ne conserve pas ancien délai", rig.scheduler.cyclesUntil(Scheduler::IKBD_RX), 10267);
     }
     std::fprintf(stderr, "[ikbd-acia-init] %d checks, %d FAIL\n", checks, failures);
     return failures;

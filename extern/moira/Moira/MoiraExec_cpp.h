@@ -3136,15 +3136,17 @@ Moira::execMove0(u16 opcode)
 template <Core C, Mode M, Size S> void
 Moira::readMoveSourceForIndirectDst(int n, u32 *ea, u32 *result)
 {
-    // Cas mesuré sur Falcon : un mot. Le transfert long en ST-RAM utilise deux cycles.
-    if constexpr (C == Core::C68020 && S == Word && (M == Mode::AI || M == Mode::PI)) {
+    // Cas mesurés sur Falcon : un mot, et un long que le port de 16 bits coupe en deux cycles.
+    if constexpr (C == Core::C68020 && (S == Word || S == Long) && (M == Mode::AI || M == Mode::PI)) {
         if (is68030() && iCache.active && !dataCycle.completed) {
             // MC68030 UM §11.3.4, équation 11-2 : dans le MOVE lui-même, la tête
             // de l'écriture (2) recouvre la queue de la lecture (1 + attentes).
             // Sur un hit du cache de données, cette queue tombe à zéro (§11.4).
             const auto start = getClock();
             readOp<C, M, S, STD_AE_FRAME>(n, ea, result);
-            if (!dataCacheHit) budget.penalty -= (getClock() > start ? 2 : 1);
+            // Long : une horloge, la queue du tableau sans attente. [A] NemBench 2.1, Falcon de Xerus (Atari-Forum
+            // p212022), copie 32 bits : 3,336 Mo/s, 3,336 ici ; 3,159 sans recouvrement et 3,515 avec deux horloges.
+            if (!dataCacheHit) budget.penalty -= (S == Word && getClock() > start ? 2 : 1);
             return;
         }
     }
@@ -5911,10 +5913,14 @@ Moira::execTasEa(u16 opcode)
 
                         // [B] M68000UM Rev 8 §5.1.3 et §6.3.9.1 : une faute
                         // de lecture annule le RMW avant l'écriture et garde R/W.
-                        // [D] Transcription 4AF9 (Kervella, abll3 puis tasm1) :
-                        // l'incrément du PC suit la lecture, comme dans fx68k @ 0602ee46.
-                        if constexpr (M == Mode::AL) {
-                            if (!e.custom) e.stackFrame.pc -= 2;
+                        // [A] Dio, STE réel (Atari-Forum p228068) : le PC empilé ne compte que l'opcode et
+                        // les adresses absolues, comme pour NBCD ; seul -(An) garde l'incrément. [D] Même
+                        // PC dans fx68k @ 0602ee46, et transcription 4AF9 (Kervella, abll3 puis tasm1).
+                        // Un cycle de plus avant la trame que pour les autres lectures : [D] fx68k @ 0602ee46, 15 cycles
+                        // contre 14 ; [A] même tableau, visible sur TAS -(An).
+                        SYNC(1);
+                        if constexpr (M != Mode::PD) {
+                            if (!e.custom) e.stackFrame.pc -= (M == Mode::DI || M == Mode::IX) ? 4 : 2;
                         }
 
                     } else if constexpr (compat != Compatibility::UAE) {

@@ -6,7 +6,8 @@
 //  suivante, sans qu'aucun temps émulé ne passe entre les deux. Or, en mode joystick
 //  ($12, $14, $15…), l'IKBD ne lit les boutons et le joystick qu'à sa scrutation :
 //  [D] src/io/Ikbd.cpp:1111-1119 @ 6d18c0fc8 (Ikbd::onAutoSend), toutes les
-//  150000 cycles (≈ 18,7 ms à 8 MHz). Mesuré le 2026-12-16 (Ikbd HLE, $12 + $14, 200 phases) : un appui bref du
+//  150000 cycles (≈ 18,7 ms à 8 MHz). Depuis le 2026-12-28, c'est encore vrai des boutons de la souris ;
+//  le joystick suit l'anti-rebond de la ROM (5 ms, 10 ms pour le feu). Mesuré le 2026-12-16 (Ikbd HLE, $12 + $14, 200 phases) : un appui bref du
 //  bouton 2 (= bouton de souris) était perdu 200 fois sur 200 ; FIRE, tenu une trame,
 //  l'était 16 fois sur 200 à 60 Hz (133600 cycles) et 38 fois sur 200 à 71 Hz.
 //

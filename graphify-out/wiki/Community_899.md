@@ -1,78 +1,78 @@
 # Community 899
 
-> 184 nodes
+> 207 nodes
 
 ## Key Concepts
 
-- **cstdio** (342 connections)
-- **vector** (302 connections)
-- **Mfp.hpp** (110 connections) — `src/io/Mfp.hpp`
+- **cstdio** (348 connections)
+- **vector** (305 connections)
+- **Machine.hpp** (138 connections) — `src/core/Machine.hpp`
+- **memory** (83 connections)
 - **Pacing.hpp** (70 connections) — `src/core/Pacing.hpp`
-- **Moira.cpp** (51 connections) — `extern/moira/Moira/Moira.cpp`
+- **cmath** (55 connections)
 - **Scc.hpp** (50 connections) — `src/io/Scc.hpp`
 - **utility** (44 connections)
 - **Ikbd.hpp** (37 connections) — `src/io/Ikbd.hpp`
-- **IkbdMcu.cpp** (26 connections) — `src/io/IkbdMcu.cpp`
+- **HeatMapCanvas.cpp** (25 connections) — `src/gui/HeatMapCanvas.cpp`
+- **map** (25 connections)
+- **GemdosHd.hpp** (24 connections) — `src/io/GemdosHd.hpp`
 - **MidiAcia.hpp** (21 connections) — `src/io/MidiAcia.hpp`
 - **initializer_list** (20 connections)
-- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
-- **Moira.h** (17 connections) — `extern/moira/Moira/Moira.h`
+- **Acsi.hpp** (19 connections) — `src/io/Acsi.hpp`
+- **AudioMix.hpp** (18 connections) — `src/core/AudioMix.hpp`
 - **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **NatFeats.hpp** (15 connections) — `src/core/NatFeats.hpp`
+- **Crossbar.hpp** (15 connections) — `src/core/Crossbar.hpp`
+- **disasm_nav_logic.cpp** (14 connections) — `tests/disasm_nav_logic.cpp`
 - **MoiraSerialization.h** (13 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **ikbd_monitor_logic.cpp** (12 connections) — `tests/ikbd_monitor_logic.cpp`
-- **ikbd_keycode_logic.cpp** (12 connections) — `tests/ikbd_keycode_logic.cpp`
-- **Quartz** (11 connections) — `src/core/Pacing.hpp`
-- **IkbdHeld.hpp** (11 connections) — `src/io/IkbdHeld.hpp`
-- **touch_hold_logic.cpp** (11 connections) — `tests/touch_hold_logic.cpp`
-- **ikbd_sci_reset_logic.cpp** (10 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **cpu_glue_logic.cpp** (10 connections) — `tests/cpu_glue_logic.cpp`
-- **ikbd_sci_framing_logic.cpp** (10 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **ikbd_response_logic.cpp** (10 connections) — `tests/ikbd_response_logic.cpp`
-- **natfeats_logic.cpp** (9 connections) — `tests/natfeats_logic.cpp`
-- *... and 159 more nodes in this community*
+- **spectrum512_logic.cpp** (13 connections) — `tests/spectrum512_logic.cpp`
+- **acsi_partitions_logic.cpp** (13 connections) — `tests/acsi_partitions_logic.cpp`
+- **acsi_capacity_limit_logic.cpp** (13 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **acsi_large_bounds_logic.cpp** (13 connections) — `tests/acsi_large_bounds_logic.cpp`
+- *... and 182 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (174 shared connections)
-- [Community 183](Community_183.md) (173 shared connections)
-- [Community 604](Community_604.md) (129 shared connections)
-- [Community 593](Community_593.md) (90 shared connections)
-- [Community 48](Community_48.md) (46 shared connections)
-- [Community 24](Community_24.md) (40 shared connections)
-- [Community 16](Community_16.md) (21 shared connections)
-- [Community 134](Community_134.md) (15 shared connections)
-- [Community 28](Community_28.md) (14 shared connections)
-- [Community 20](Community_20.md) (13 shared connections)
-- [Community 505](Community_505.md) (12 shared connections)
-- [Community 196](Community_196.md) (11 shared connections)
+- [Community 757](Community_757.md) (301 shared connections)
+- [Community 183](Community_183.md) (262 shared connections)
+- [Community 593](Community_593.md) (100 shared connections)
+- [Community 778](Community_778.md) (64 shared connections)
+- [Community 151](Community_151.md) (38 shared connections)
+- [Community 196](Community_196.md) (27 shared connections)
+- [Community 121](Community_121.md) (16 shared connections)
+- [Community 150](Community_150.md) (15 shared connections)
+- [Community 103](Community_103.md) (14 shared connections)
+- [Community 505](Community_505.md) (14 shared connections)
+- [Community 24](Community_24.md) (14 shared connections)
+- [Community 85](Community_85.md) (13 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.cpp`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraConfig.h`
-- `extern/moira/Moira/MoiraCore68000.cpp`
-- `extern/moira/Moira/MoiraCore68010.cpp`
-- `extern/moira/Moira/MoiraCore68020.cpp`
-- `extern/moira/Moira/MoiraCore_cpp.h`
 - `extern/moira/Moira/MoiraDebugger.h`
-- `extern/moira/Moira/MoiraMacros.h`
 - `extern/moira/Moira/MoiraSerialization.h`
+- `src/audio/MidiAlsa.hpp`
+- `src/core/AudioMix.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/FalconTrace.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MmuGlue.hpp`
+- `src/core/NatFeats.hpp`
+- `src/core/NfVdi.hpp`
 - `src/core/Pacing.hpp`
-- `src/core/ShifterPixels.hpp`
+- `src/core/Profiler.cpp`
+- `src/gui/HeatMapCanvas.cpp`
 - `src/headless/YmDump.hpp`
-- `src/io/Fpu.hpp`
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdHeld.hpp`
-- `src/io/IkbdMcu.cpp`
-- `src/io/Mfp.hpp`
-- `src/io/MidiAcia.hpp`
-- `src/io/Scc.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/Dsp56001.hpp`
+- `src/io/EscpModels.hpp`
+- `src/io/EscpPrinter.hpp`
+- `src/io/GemdosContent.hpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1494 (100%)
-- INFERRED: 6 (0%)
+- EXTRACTED: 1837 (99%)
+- INFERRED: 10 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

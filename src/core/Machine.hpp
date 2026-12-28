@@ -144,14 +144,19 @@ public:
         psg.setPortALineSink(s);
         if (s) s(psg.portALines());
     }
-    // Ring Indicator du port Modem 2 (canal B du SCC) du TT, vu par GPIP3 du MFP2.
+    // Ring Indicator du port du canal B du SCC. TT (Modem 2) : GPIP3 du MFP2.
     // [B] Atari, TT030 Hardware Reference Manual, juin 1990, § V p. 30 du PDF : « GPIP3 Ring
     //     Indicator (SCC B) ». [B] Schéma TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256
     //     e9c28f0e…), feuille 6 : XBRIRQ entre
     //     sur IO3 de U607 (feuille 9 : récepteur 1489, inverseur) ; la sonnerie tire la ligne à 0.
     //     La note du § III.4 (p. 14 du PDF, « bit 6 of the MFP-2 ») contredit la table et le
-    //     schéma : IO6 porte XRTCIRQ. Sans effet hors TT.
-    void setTtRingIndicator(bool ringing);
+    //     schéma : IO6 porte XRTCIRQ.
+    // Falcon : GPIP6 du MFP. [B] Service Guide C303062-001 (SHA-256 05c2d222…) § 2.3.3, broche 106 : « General
+    //     Purpose Input 6 is used as an interrupt input for RS232 Ring Indicator » ; schéma rév. L f. 10 : la
+    //     broche 9 de J2 sort en net RI.
+    // Mega STE : sans effet. [B] Schéma rév. 2 (sha256 db281030…) f. 10 : la broche 9 du port B entre dans le
+    //     récepteur UA10B, dont la sortie n'est reliée à rien.
+    void setModem2RingIndicator(bool ringing);
     // Imprimante Centronics : capture les octets du port parallèle (PSG port B, émis sur
     // FRONT de strobe) dans un fichier hôte (ajout binaire). Chemin vide = désactive.
     // Active aussi le handshake BUSY (GPIP0) à la Hatari (cf. ctor). Un refus
@@ -206,7 +211,8 @@ public:
         // Clé cartouche : PAS remise à zéro. [B] Le port cartouche n'a pas de ligne /RESET :
         // ses 40 broches sont toutes prises (+5 V ×2, D0-D15, A1-A15, /ROM3, /ROM4, /UDS,
         // /LDS, masse ×3) — Atari ST Engineering Hardware Specification, 7 janv. 1986, § 7,
-        // p. PDF 26 (impr. 24), et schéma 520ST C070231 rév. M, feuille 2, J1.
+        // p. PDF 26 (impr. 24), et schéma 520ST C070231 rév. M, feuille 2, J1 ;
+        // Mega STE, schéma rév. 2 (sha256 db281030…), feuille 2, J202 : de même.
         // La clé garde donc ses bascules ; le TOS qui redémarre les fait
         // évoluer par ses propres cycles (/UDS, lecture $FA0000 qui désarme la Notator),
         // comme sur le fer. Seule la mise sous tension (hardReset) les met à 0.
@@ -353,8 +359,9 @@ public:
     //     outputs are mixed together and sent to the volume and tone control chip » ; § III.9.2 : « The
     //     DMA sound subsystem is the same as the one in the STE ».
     // [D] Hatari sound.c:1728-1739 @ 36a8acf0 : « If Ste or TT emulation, DmaSnd does mixing and filtering ».
-    // [B] Rapport YM/DMA : le schéma TT030/32 C301762-001 f. 8 a les résistances du STE (cf. DmaSound.cpp,
-    //     kDmaGain). [F] Filtre du PSG propre au TT : pris du STE. Tranché par : un relevé aux prises RCA.
+    // [B] TT : schéma TT030/32 C301762-001. F. 3, les trois voies du YM sont réunies (AUDIOS) ; f. 8, elles
+    //     entrent au LMC1992 par C837 et ressortent (GIL, GIR) par 1,8 kΩ (R806, R816) sur le dernier étage du
+    //     son DMA (10 kΩ ∥ 1 nF, 15,9 kHz) : mêmes valeurs que le STE (cf. DmaSound.cpp, kDmaGain).
     void applyAudioPath() {
         const bool lmc = machineHasDmaSound(machineType_);
         psg.setOutputScale(lmc ? 0.5f : 1.0f);

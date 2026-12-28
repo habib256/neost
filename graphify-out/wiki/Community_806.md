@@ -1,33 +1,32 @@
 # Community 806
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **read16()** (8 connections) — `src/core/Cpu68k.cpp`
-- **.read16FastRam()** (4 connections) — `src/core/Bus.hpp`
-- **read32()** (3 connections) — `src/core/Cpu68k.cpp`
-- **.fastRamRead16()** (2 connections) — `src/core/Bus.hpp`
+- **RegionSpan** (10 connections) — `src/core/HeatMapView.hpp`
+- **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
+- **base** (1 connections) — `src/core/HeatMapView.hpp`
+- **base2** (1 connections) — `src/core/HeatMapView.hpp`
+- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **data** (1 connections) — `src/core/HeatMapView.hpp`
+- **dataBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **half** (1 connections) — `src/core/HeatMapView.hpp`
+- **window** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 756](Community_756.md) (1 shared connections)
-- [Community 97](Community_97.md) (1 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (64%)
-- INFERRED: 5 (36%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

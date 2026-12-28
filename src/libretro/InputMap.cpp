@@ -278,8 +278,9 @@ Bind defaultBind(unsigned port, unsigned btn, Dev dev) {
     if (dev == Dev::Mouse && btn == kA) return bindOf(Act::MouseR);
     // [B] STE Developer Addendum, 25 mai 1989, p. 5 « Paddles » : les gâchettes des
     //     palettes se lisent sur les lignes gauche et droite du joystick.
-    // [F] La fiche dit « bits one and two of FF9202 » : bits gauche/droite de NeoST (2, 3)
-    //     ou bas/gauche (1, 2) ? Tranché par : une palette branchée sur un STE.
+    // [B] Atari STe Field Service Manual rév. A § 2.12.8.2 (et sa source, techpubs WP/STE/STE_CH2.TXT) :
+    //     « bits one and two of FF9202 (JOY0 Left and Right) ». Les lignes sont nommées : on suit les
+    //     noms, et non les numéros, qui donneraient bas et gauche.
     if (dev == Dev::Paddles && btn == kB) return bindOf(Act::Left);
     if (dev == Dev::Paddles && btn == kA) return bindOf(Act::Right);
     if (btn == kB) return bindOf(Act::Fire);

@@ -1,43 +1,38 @@
 # Community 629
 
-> 8 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **.rdDsp()** (9 connections) — `src/core/Bus.hpp`
-- **.wrDsp()** (8 connections) — `src/core/Bus.hpp`
-- **.wrCrossbar()** (6 connections) — `src/core/Bus.hpp`
-- **.wrVidel()** (6 connections) — `src/core/Bus.hpp`
-- **.active()** (6 connections) — `src/core/FalconTrace.hpp`
-- **.hostRead8()** (5 connections) — `src/io/Dsp56001.hpp`
-- **dspHostChanged** (3 connections) — `src/core/Bus.hpp`
-- **dspSync** (3 connections) — `src/core/Bus.hpp`
+- **Arbitrage du Falcon et mesures de bus** (9 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Contrôles tirés du forum Exxos** (6 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Loi du retard** (2 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Rafraîchissement en ST-RAM** (2 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Accès sans acquittement sur Mega ST4** (1 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Acquittement des registres du VIDEL** (1 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Chemin du DSP et horloges** (1 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Deux mécanismes d’attente** (1 connections) — `docs/BUS_FALCON_MESURES.md`
+- **DMA et blitter du ST** (1 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Délai jusqu’à DTACK** (1 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Erreur du bus et sélection du DSP** (1 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Processeur à 8 MHz** (1 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Refaire les comptages** (1 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Test de réception du son par le DSP** (1 connections) — `docs/BUS_FALCON_MESURES.md`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 133](Community_133.md) (5 shared connections)
-- [Community 183](Community_183.md) (4 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 163](Community_163.md) (2 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 543](Community_543.md) (1 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
-- [Community 799](Community_799.md) (1 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 871](Community_871.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/FalconTrace.hpp`
-- `src/io/Dsp56001.hpp`
+- `docs/BUS_FALCON_MESURES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (35%)
-- INFERRED: 24 (65%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

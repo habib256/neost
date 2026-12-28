@@ -1,34 +1,37 @@
 # Community 733
 
-> 6 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
-- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
-- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
-- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
-- **string** (3 connections)
-- **be32()** (2 connections) — `src/net/MidiRing.cpp`
+- **Rig** (17 connections) — `tests/ikbd_held_logic.cpp`
+- **.has()** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **.lastMouseHeader()** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **out** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_held_logic.cpp`
 
 ## Relationships
 
-- [Community 196](Community_196.md) (5 shared connections)
-- [Community 546](Community_546.md) (3 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 120](Community_120.md) (1 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
-- `tests/midi_ring_logic.cpp`
+- `tests/ikbd_held_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (84%)
-- INFERRED: 3 (16%)
+- EXTRACTED: 17 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -30,14 +30,14 @@ int testIkbdCpuSerial() {
         r.at(1024); eq("TDR empty at start",r.status()&2,2);
         eq("start not command arrival",r.responseDue(),-1);
         r.at(10239); eq("no early stop",r.responseDue(),-1);
-        r.at(10240); eq("firmware delay starts at stop",r.responseDue(),17408);
+        r.at(10240); eq("firmware delay starts at stop",r.responseDue(),17427);
     }
     {
         Rig r; r.send(0); r.at(1024); r.send(0x16); r.send(0x1C);
         eq("queued TDR busy",r.status()&2,0);
         r.at(10240); eq("overwrite not parsed early",r.responseDue(),-1);
         r.at(11264); eq("queued TDR moves to TSR",r.status()&2,2);
-        r.at(20480); eq("latest queued byte wins",r.responseDue(),27648);
+        r.at(20480); eq("latest queued byte wins",r.responseDue(),27667);
     }
     {
         Rig r; r.send(0); r.at(1300);
@@ -49,20 +49,20 @@ int testIkbdCpuSerial() {
         r.at(11400);
         eq("late queued start preserves stop grid",
            r.s.now() + r.s.rawCyclesUntil(Scheduler::IKBD_TX), 20480);
-        r.at(20480); eq("queued byte delivered on original grid", r.responseDue(), 27648);
+        r.at(20480); eq("queued byte delivered on original grid", r.responseDue(), 27667);
     }
     {
         Rig r; r.k.write8(0,0xB6); r.send(0x1C);
         eq("TIE busy IRQ low",r.status()&0x80,0);
         r.at(1024); eq("TIE IRQ on TDR to TSR",r.status()&0x80,0x80);
         r.k.write8(0,0x96); eq("TIE off IRQ low",r.status()&0x80,0);
-        r.at(10240); eq("TIE off preserves transit",r.responseDue(),17408);
+        r.at(10240); eq("TIE off preserves transit",r.responseDue(),17427);
     }
     for (bool shifting : {false,true}) {
         Rig r; r.send(0x1C); r.at(shifting?1024:500);
         auto saved=r.save(); Rig restored; eq("load serial state",restored.load(saved),1);
         if(!shifting) restored.at(1024);
-        restored.at(10240); eq("restored stop deadline",restored.responseDue(),17408);
+        restored.at(10240); eq("restored stop deadline",restored.responseDue(),17427);
     }
     {
         Rig r; r.send(0x1C); r.at(1024); r.k.write8(0,3); r.at(10240);

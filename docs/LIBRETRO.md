@@ -673,10 +673,10 @@ présente sur ce qu'il fait le jour où il paraît.
 | Besoin libretro | Ce que NeoST offre | Verdict |
 |---|---|---|
 | `retro_run` : une trame, puis rendre la main | `Machine::runFrame`, joué sans la coroutine `EmuFiber` : chaque `retro_run` finit sur une frontière d'instruction, un blit HOG de plusieurs trames tient un seul `retro_run` plus longtemps | **Fait** (cf. « Anticipation et netplay sur la collection ») |
-| Image `RETRO_PIXEL_FORMAT_XRGB8888` | `Shifter::pixels()` est en ARGB8888 sur `uint32_t` (`src/core/Shifter.hpp:434`) : l'octet haut est ignoré par libretro | **Prêt** |
+| Image `RETRO_PIXEL_FORMAT_XRGB8888` | `Shifter::pixels()` est en ARGB8888 sur `uint32_t` (`src/core/Shifter.hpp`) : l'octet haut est ignoré par libretro | **Prêt** |
 | Recadrage des bordures | `neost::stContentRegion` (`src/core/Framing.hpp`), verrous dans un `FramingLatch` tenu par l'appelant | **Prêt** |
 | Annonce de taille et de cadence (`SET_GEOMETRY`, `SET_SYSTEM_AV_INFO`) | `neost::pacing::AvTracker` (`src/core/Pacing.hpp`) : annonce après trois trames identiques, distingue taille et cadence, `fps()` suit le quartz | **Prêt** |
-| Son `audio_sample_batch` en `int16` | `neost::mixEmulatedFrame` (`src/core/AudioMix.hpp`) rend du `float` stéréo ; `AudioPacer::samplesForFrame` avec coussin et file à 0 donne le débit exact sans asservissement (`src/core/Pacing.hpp:205`) | **Prêt** (conversion `float` → `int16` dans l'adaptateur) |
+| Son `audio_sample_batch` en `int16` | `neost::mixEmulatedFrame` (`src/core/AudioMix.hpp`) rend du `float` stéréo ; `AudioPacer::samplesForFrame` avec coussin et file à 0 donne le débit exact sans asservissement (`src/core/Pacing.hpp:210`) | **Prêt** (conversion `float` → `int16` dans l'adaptateur) |
 | Horodatage des écritures son | `Machine::armAudioClocks()`, contrat de drainage écrit dans `Machine.hpp` | **Prêt** |
 | Bruits du lecteur dans le même flux | `DriveSound` joue par son propre moteur miniaudio ; `audio/DriveSoundMix` rend du PCM | **Fait** pour libretro ; Android ouvert |
 | `retro_serialize` rapide | `saveState` 0,41 ms, `loadState` 0,52 ms ; avec les disquettes 0,66 et 0,76 ms ; une trame ≈ 1 ms (mesures ci-dessous) | **Prêt** |

@@ -47,7 +47,16 @@ int testBoardWiring() {
             check(m->ikbd.desktopMouseReady(), "mouse enabled after power-up", t);
             m->ikbd.receiveSerialByte(0x12);                   // souris coupée
             check(!m->ikbd.desktopMouseReady(), "mouse disabled by $12", t);
+            if (t == MachineType::MegaSte) {
+                b.write8(0xFF8E21, 0x03);                      // 16 MHz et cache
+                b.write8(0xFF8901, 0x03);                      // son DMA en boucle
+            }
             if (button) m->reset(); else b.peripheralReset();
+            if (t == MachineType::MegaSte) {
+                check((b.read8(0xFF8E21) & 3) == 0, "speed and cache cleared by XRESET", t);
+                check(!m->cpu.megaSte16Mhz(), "CPU back to 8 MHz", t);
+                check((b.read8(0xFF8901) & 3) == 0, "DMA sound stopped by XRESET", t);
+            }
             m->sched.runTo(m->sched.now() + 2000000);    // auto-test du clavier, puis $F1 lu
             b.read8(0xFFFC02);
             check(m->ikbd.desktopMouseReady() == wired, button ? "reset button" : "RESET instruction", t);

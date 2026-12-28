@@ -30,6 +30,8 @@
 #include <functional>
 #include <vector>
 
+#include "core/FalconRam.hpp"
+
 class StateArchive;
 
 class Videl {
@@ -166,11 +168,10 @@ public:
     // Base latchée au début de la trame : celle de l'image présentée (éditeur de dessin).
     uint32_t frameBase() const { return frame_.base; }
 
-    // Attente due à la lecture vidéo en ST-RAM, en horloges de 16 MHz.
-    int ramWait16(int halfBusCycle) const;
-    // [F] Horloges de 16 MHz pendant lesquelles un cycle commencé peut encore être prolongé par DTACK (cycle de 4,
-    // DTACK échantillonné avant la dernière).
-    static constexpr int kStallableClocks = 3;
+    // Attente due à la lecture vidéo en ST-RAM pour un accès de `cycle` horloges commencé `ahead`
+    // horloges après le faisceau, en horloges de 16 MHz (cf. core/FalconRam.hpp).
+    int ramWait16(int halfBusCycle, int ahead = 0, int cycle = 4) const;
+    falcon_ram::Occupation ramOccupation(int halfBusCycle, int ahead, int cycle) const;
     uint32_t counter() const;                           // $FF8205/07/09 au faisceau courant
 
     void serialize(StateArchive& ar);
@@ -229,6 +230,7 @@ private:
     // Position `u` (unités depuis le début vrai de la ligne `h`) en cycles de la ligne NeoST.
     double unitToCycle(const HLine& h, double u) const;
     HLine hline(int64_t busHz, int dbl) const;
+    int deDelay() const;                                // de HDB à la broche DE, horloges de base
     // Ligne du faisceau `fc` : numéro, position dans la ligne, latch de la ligne.
     bool locate(int64_t fc, int& line, int64_t& pos, LineTiming& lt) const;
     int linePixel(const LineTiming& lt, int64_t pos) const;   // pixel de la ligne à `pos`
@@ -262,7 +264,10 @@ private:
     uint32_t lineAdvance(const LineMode& m) const;      // octets d'une ligne affichée à la suivante
     bool beamInDe(int& y, int& x) const;                // faisceau dans le DE de la ligne à rendre
     void latchMode();                                   // avant une écriture de registre de mode
+    int pipelinePixels(int bpp) const;                  // pixels entre la broche DE et l'image
+    int paletteLag() const { return pipelinePixels(frame_.layout.bpp) + 1; }
     void logPalette(uint16_t slot, uint16_t before, uint16_t after);
+    void repaintLate();                                 // après l'écriture journalisée
     void renderRow(int py, uint32_t addr, const LineMode& m, bool replay, const uint8_t* ram,
                    std::size_t ramSize, const LineTiming* lt = nullptr);
     void renderPixels(uint32_t* dst, uint32_t addr, const LineMode& m, bool replay,
@@ -272,6 +277,7 @@ private:
     void paintBorders();
     void paintBorderSpan(uint32_t* row, int x0, int x1, int64_t t0) const;
     static uint32_t falconArgb(const uint8_t* fp, unsigned index);
+    void buildColors(const LineMode& m, const uint16_t* stp, const uint8_t* fp, std::array<uint32_t, 256>& colors) const;
     void writeSt8260(uint8_t v);
 
     Monitor monitor_ = Monitor::Vga;
@@ -304,6 +310,12 @@ private:
     LineMode latch_;
     int palLine_ = -1;
     std::vector<PalWrite> palLog_;
+    // Dernière ligne rendue : ses derniers pixels sortent encore après la fin du DE (cf. paletteLag), une écriture
+    // de palette les recolore. Hors état : une sauvegarde dans ces quelques cycles garde l'ancienne couleur.
+    struct {
+        int y = -1, py = 0, n = 0, from = -1;           // from : premier pixel à recolorer, -1 aucun
+        LineMode mode;
+    } late_;
     // Couleur de bordure au début de la trame, la dernière journalisée, et ses changements.
     uint32_t borderStart_ = 0xFF000000u;
     uint32_t borderNow_ = 0xFF000000u;
@@ -311,6 +323,7 @@ private:
     // Lignes commencées dans la trame (la 0 : celle de la trame), latchées à leur début.
     std::vector<LineTiming> lines_;
     static constexpr std::size_t kMaxLines = 4096;
+    std::array<uint8_t, 4096> lateIdx_{};               // indices de late_ (au moins kMaxWidth)
 
     // Trame verrouillée et image.
     Frame frame_;

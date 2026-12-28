@@ -37,14 +37,14 @@ int testIkbdMouseMonitor() {
         // traitement souris ($F371) — pas de touche $74 ; le bouton gauche n'est vu
         // que comme feu du joystick 0.
         r.ikbd.mouseEvent(7,9,true,false); r.advance(period);
-        eq("monitor sample first serial deadline",r.due(Scheduler::IKBD_RX),period+10240);
-        r.advance(period+10240); eq("monitor fire",r.data(),2);
-        r.advance(period+20480); eq("monitor directions",r.data(),0);
+        eq("monitor sample first serial deadline",r.due(Scheduler::IKBD_RX),period+10267);
+        r.advance(period+10267); eq("monitor fire",r.data(),2);
+        r.advance(period+20534); eq("monitor directions",r.data(),0);
         eq("no MouseAction key while monitoring",r.due(Scheduler::IKBD_RX),-1);
     }
     {
         Rig r; r.command({0x17,1}); r.ikbd.mouseEvent(7,9,false,false);
-        r.advance(period); r.advance(period+10240); r.data(); r.advance(period+20480); r.data();
+        r.advance(period); r.advance(period+10267); r.data(); r.advance(period+20534); r.data();
         // ROM $FB39 : $0D ne répond qu'en mode absolu (ici $17 tient le port 0).
         r.command({0x0D});
         eq("$0D outside absolute mode is ignored",r.due(Scheduler::IKBD_RX),-1);
@@ -52,9 +52,10 @@ int testIkbdMouseMonitor() {
     {
         // $14 quitte la surveillance : la scrutation normale reprend sur son tick.
         Rig r; r.command({0x17,1,0x14}); r.ikbd.setJoystick(1,0);
-        eq("exit stops monitor timer",r.due(Scheduler::IKBD_MONITOR),-1);
+        eq("exit leaves only the debounce",r.due(Scheduler::IKBD_MONITOR),32085);
         eq("exit hands its tick to the scan",r.due(Scheduler::IKBD_AUTOSEND),period);
-        r.advance(period); r.advance(period+10240); eq("exit reports auto joystick at retained tick",r.data(),0xFE);
+        r.advance(32085); r.advance(42352); eq("exit reports auto joystick after the debounce",r.data(),0xFE);
+        r.advance(period);
         std::vector<uint8_t> bytes; auto save=StateArchive::saver(bytes); r.ikbd.serialize(save); r.sched.serialize(save);
         Rig copy; auto load=StateArchive::loader(bytes.data(),bytes.size()); copy.ikbd.serialize(load); copy.sched.serialize(load); copy.live=copy.sched.now();
         eq("scan state loads",load.ok(),1);

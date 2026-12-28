@@ -30,7 +30,7 @@
 - [Community 757](Community_757.md) (3 shared connections)
 - [Community 504](Community_504.md) (3 shared connections)
 - [Community 183](Community_183.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files

@@ -1,28 +1,33 @@
 # Community 700
 
-> 7 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Stats** (7 connections) — `src/net/MidiRing.hpp`
-- **accepted** (1 connections) — `src/net/MidiRing.hpp`
-- **duplicate** (1 connections) — `src/net/MidiRing.hpp`
-- **foreign** (1 connections) — `src/net/MidiRing.hpp`
-- **lost** (1 connections) — `src/net/MidiRing.hpp`
-- **malformed** (1 connections) — `src/net/MidiRing.hpp`
-- **overflow** (1 connections) — `src/net/MidiRing.hpp`
+- **DioFault** (12 connections) — `tests/dio_ste_logic.cpp`
+- **bus** (1 connections) — `tests/dio_ste_logic.cpp`
+- **column** (1 connections) — `tests/dio_ste_logic.cpp`
+- **cycles** (1 connections) — `tests/dio_ste_logic.cpp`
+- **fc** (1 connections) — `tests/dio_ste_logic.cpp`
+- **ir** (1 connections) — `tests/dio_ste_logic.cpp`
+- **late** (1 connections) — `tests/dio_ste_logic.cpp`
+- **n** (1 connections) — `tests/dio_ste_logic.cpp`
+- **op** (1 connections) — `tests/dio_ste_logic.cpp`
+- **pc** (1 connections) — `tests/dio_ste_logic.cpp`
+- **read** (1 connections) — `tests/dio_ste_logic.cpp`
+- **w** (1 connections) — `tests/dio_ste_logic.cpp`
 
 ## Relationships
 
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.hpp`
+- `tests/dio_ste_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

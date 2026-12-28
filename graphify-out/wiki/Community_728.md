@@ -1,30 +1,45 @@
 # Community 728
 
-> 6 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **.write()** (5 connections) — `src/io/Hd6301.hpp`
-- **.push()** (5 connections) — `src/io/Hd6301.hpp`
-- **.push16()** (4 connections) — `src/io/Hd6301.hpp`
-- **.ioWrite()** (3 connections) — `src/io/Hd6301.hpp`
-- **Hd6301::stackAll()** (3 connections) — `src/io/Hd6301.cpp`
-- **.write16()** (3 connections) — `src/io/Hd6301.hpp`
+- **.nameFor()** (15 connections) — `src/core/Symbols.hpp`
+- **printTop()** (10 connections) — `src/headless/HeatReport.hpp`
+- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
+- **symbolSuffix()** (5 connections) — `src/headless/HeatReport.hpp`
+- **displayAddress()** (4 connections) — `src/headless/HeatReport.hpp`
+- **Bus** (2 connections)
+- **HeatMap** (2 connections)
+- **SymbolTable** (2 connections)
+- **string** (1 connections)
+- **Machine** (1 connections)
+- **Options** (1 connections)
 
 ## Relationships
 
-- [Community 402](Community_402.md) (6 shared connections)
-- [Community 111](Community_111.md) (5 shared connections)
+- [Community 221](Community_221.md) (4 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 299](Community_299.md) (3 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
+- [Community 213](Community_213.md) (2 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 778](Community_778.md) (1 shared connections)
+- [Community 843](Community_843.md) (1 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Hd6301.cpp`
-- `src/io/Hd6301.hpp`
+- `src/core/Symbols.hpp`
+- `src/headless/HeatReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (65%)
-- INFERRED: 6 (35%)
+- EXTRACTED: 20 (54%)
+- INFERRED: 17 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

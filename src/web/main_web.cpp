@@ -850,6 +850,7 @@ int runDueFrames() {
         if (g_ws.poweredOff) return g_machine->frameCycles();   // éteinte au cours de ce tour
         wsBeforeFrame();
         g_machine->runFrame();
+        neost::stkeys::followTos(g_machine->bus);
         wsAfterFrame();
         touchFrameDone();
         // Instruction garée déroulée (ordre de la page reçu pendant un blit HOG) :
@@ -2008,11 +2009,11 @@ int main(int argc, char** argv) {
             std::fprintf(stderr, "[web] Falcon boot mode %04lX\n", vm);
         }
     }
-    // Support de FPU du Mega STE et du Falcon030 (?fpu=1) : MC68881/68882 posée dans le
+    // Carte SFP004 du Mega ST, support de FPU du Mega STE et du Falcon030 (?fpu=1) : MC68881/68882 posée dans le
     // support, comme fpu= du GUI. Le TT a la sienne, le 68040 l'a dans la puce.
     {
         const int fpuOn = EM_ASM_INT({ return new URLSearchParams(location.search).get('fpu') === '1' ? 1 : 0; });
-        if (fpuOn && (machTypeAdj == MachineType::MegaSte
+        if (fpuOn && (machTypeAdj == MachineType::MegaSte || machTypeAdj == MachineType::MegaSt
                       || (machTypeAdj == MachineType::Falcon && !machine.bus.falcon040()))) {
             machine.bus.setFpuPresent(true);
             std::fprintf(stderr, "[web] FPU socket populated\n");

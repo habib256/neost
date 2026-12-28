@@ -42,6 +42,9 @@ bool readTosInfo(const uint8_t* image, std::size_t size, TosInfo& out);
 // CLAUDE.md (EmuTOS 256 Ko : STE/Mega STE), avec TOS 3.x pour le TT.
 bool tosRunsMachine(const TosInfo& t, MachineType m);
 
+// Rang du TOS d'origine de la machine : plus petit = préféré.
+int tosVersionRank(MachineType m, uint16_t ver);
+
 // Meilleur candidat pour `m` : indice dans `cands`, ou -1 si aucun ne convient.
 // Ordre de préférence, à partir du TOS courant `cur` (nullptr si inconnu) :
 //  1. la même famille (TOS Atari / EmuTOS) — on ne remplace pas un TOS Atari par

@@ -8,7 +8,7 @@ références `fichier:ligne` des deux côtés. Complète [`HATARI_DIVERGENCES.md
 
 **État au 2026-07-08**, sur l'**arbre de travail** (refactor dmaSnd + tranchage WS3
 **non commités** — plusieurs références de lignes diffèrent de HEAD, notamment
-`DmaSound.cpp`, `Shifter.cpp:102-149`, `Machine.cpp:49-63`). **Références NeoST resynchronisées le 2026-10-20** (§1-4 au moins) : vidéo éclatée en `VideoGlue.cpp`/`VideoGlue.hpp`/`VideoCounter.cpp`/`ShifterInternal.hpp`, dispatch MMIO par table dans `Bus.cpp` ; les références du sondage ci-dessous restent celles du 2026-07-08.
+`DmaSound.cpp`, `Shifter.cpp:102-149`, `Machine.cpp:49-63`). **Références NeoST resynchronisées le 2026-10-20** (§1-4 au moins) : vidéo éclatée en `VideoGlue.cpp`/`VideoGlue.hpp`/`VideoCounter.cpp`/`ShifterInternal.hpp`, dispatch MMIO par table dans `Bus.cpp` ; les références du sondage ci-dessous restent celles du 2026-07-08. Les numéros de ligne de NeoST ont bougé depuis : se fier au nom de la fonction.
 
 **Méthode** : 10 agents de cartographie (un par sous-système) + **vérification
 adversariale** de chaque écart et candidat (relecture indépendante des deux sources).
@@ -293,7 +293,7 @@ CPU revendiqué. Masques de largeur MMIO et rebouclage en RAM conservés.
 | ikbd.c:1783-1813, 1672-1729 (AutoSend timer 150000 cyc) | Ikbd.cpp (onAutoSend, sendAutoInput) | porté | Timer indépendant du VBL, phase conservée lors des resets rapprochés (2026-10-18). |
 | ikbd.c:2293-2312 (SetJoystickMonitoring, taux) | `Ikbd::onJoystickMonitor/sendAutoInput` | porté (2026-10-18) | Taux respecté, cadence commune conservée après changement de mode ; MouseAction avant monitoring. |
 | ikbd.c:1429-1437, 1344, 2219-2228 (joysticks, quirks reset) | Ikbd.cpp:764-788, 485-509, 370-380, 752-762 | porté | Barbarian/Hammerfist/$12+$1A. |
-| ikbd.c:1484 + $14 immédiat (Utopos) | Ikbd.cpp:776-788, 501-507 | porté | PrevJoyData même si tampon plein. |
+| ikbd.c:1484 + $14 immédiat (Utopos) | `Ikbd::sendAutoJoysticks`, `Ikbd::debounceJoysticks` | remplacé par la ROM (2026-12-28) | PrevJoyData même si tampon plein ; paquet de `$14` après l'anti-rebond. |
 | ikbd.c:1382-1422, 2050-2095 (paquets souris) | Ikbd.cpp:934-1056, 903-915 | porté | Seuil/échelle/axe Y/front sans mouvement (Vroom). |
 | ikbd.c:1118+ + 1065-1091 (horloge BCD 6301) | Ikbd.cpp:1058-1090, 122-139 | porté | Année 99→00 (Captain Blood). |
 | ikbd.c:386+, 3012+ (code 6301 custom, CRC) | `Ikbd::commonBoot`, `crc32AddByte` | porté (empreinte d'Hatari reprise à l'identique le 2026-10-20 : le vrai CRC32 ne reconnaissait aucun programme réel) | 6 programmes au CRC ; délai 7000 cyc du $83 Froggies porté (pushRxDelayed). |

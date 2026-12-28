@@ -36,6 +36,9 @@ enum : uint8_t {
 // récepteur. Format/diviseur restent ici bornés au protocole clavier ST usuel (CR=$96/$B6, soit /64 8N1) :
 // autre réglage, même débit et aucun effet sur RDR : écart non corrigé. Break inhibe les départs.
 static constexpr int64_t kAciaTxBitCycles = 1024;
+// Liaison IKBD → CPU : le SCI du 6301 sur son propre quartz, 128 µs par bit ([B], détail à Ikbd::onRxDeliver dans Ikbd.hpp).
+// 1026,72 cycles du bus au quartz PAL, 10267 par octet ; [D] Hatari ikbd.c:1035 @ f0736b24 en compte 1024 et 10240.
+static int64_t sciBits(int64_t bits) { return (bits * 128 * neost::pacing::busHzExact() + 500000) / 1000000; }
 // Milieux déterministes des fourchettes IKBD_Delay_Random d'Hatari ([D] ikbd.c:971 @ f0736b24). Le SCI
 // quantifie ensuite par division entière en bits de 1024 cycles ([D] ikbd.c:1035 @ f0736b24).
 static constexpr int kResponseDelayCycles = 7250;   // [7000,7500[
@@ -138,6 +141,12 @@ void Ikbd::onResetResponse() {
         trace("reset-window held=$%02X executed", held);
         receiveSerialByte(uint8_t(held));
     }
+    // La RAM est effacée : le premier balayage de la boucle principale voit les touches encore tenues comme de
+    // nouveaux appuis. [C] ROM HD6301V1 exécutée (tests/ikbd_reset_window_logic.cpp) ; [A] rapporté : C. Zietz, dans
+    // EmuTOS bios/ikbd.c @ 53a14a21 (ikbd_reset) : Ctrl+Alt+Suppr tenues → $9D $F1 $1D $38 $53.
+    for (uint8_t sc : kResetScanOrder)
+        if (hostKeys_[sc] && !scanState_[sc] && rxFree(1)) { scanState_[sc] = 1; pushRx(sc); }
+    debounceJoysticks();                      // une manette tenue est revue de même
 }
 
 // Horloge interne IKBD : l'octet est-il un nombre BCD valide ? (cf. Hatari
@@ -585,13 +594,12 @@ void Ikbd::dispatchCommand() {
             joyMode_ = JOY_AUTO;
             joysticksEnabled_ = true;         // toute commande de mode joystick les rallume
             port0ToJoystick();
-            // RAZ l'état joystick mémorisé, puis — hack des jeux Utopos/Double
-            // Bubble — émet AUSSITÔT un paquet $FE/$FF si l'état courant diffère
-            // (sans attendre la prochaine trame ni vérifier l'ACIA).
+            // [C] ROM $FA47-$FA55 : états acceptés et rapportés remis au repos. Une manette tenue
+            // repart donc dans un paquet $FE/$FF, 5 ms (direction) ou 10 ms (feu) plus tard : c'est
+            // ce paquet qu'attendent Utopos et Double Bubble 2000.
             prevJoy0_ = prevJoy1_ = 0;
-            uint8_t joy0 = 0, joy1 = 0;
-            readJoystickState(joy0, joy1);
-            sendAutoJoysticks(joy0, joy1);
+            resetJoyDebounce();
+            debounceJoysticks();
             break;
         }
         case 0x15:
@@ -604,6 +612,8 @@ void Ikbd::dispatchCommand() {
             joyMode_ = JOY_OFF;
             joysticksEnabled_ = true;
             port0ToJoystick();
+            resetJoyDebounce();               // même entrée $FA47 que $14
+            debounceJoysticks();
             break;
         case 0x1A:
             // $1A = DISABLE JOYSTICKS (ROM $FA41) : efface le seul bit 5 de $CA.
@@ -662,18 +672,11 @@ void Ikbd::dispatchCommand() {
             kjStart_[0] = kjStart_[1] = kjLast_[0] = kjLast_[1] = 0;
             kjFire_ = false;
             {
-                // $9B (feux) est tenu à jour dans tous les modes ($F186) : l'état courant
-                // est déjà accepté. $9F n'est suivi que lorsque le port 0 sert un
-                // joystick ($F681). [F] Quartet du joystick 0 pris au repos à l'entrée :
-                // un manche déjà tenu passe par l'anti-rebond de 4 ms. Tranché par la
-                // valeur de $9F laissée par le mode précédent, relevée sur un IKBD.
-                uint8_t j0 = 0, j1 = 0;
-                const bool wasJoy = port0Joy_;
-                port0Joy_ = true;
-                readJoystickState(j0, j1);
-                port0Joy_ = wasJoy;
-                if (j0 & 0x0F) NEOST_F("ikbd.kjoy_entry_held");
-                kjFireStable_ = kjFireCand_ = (j0 & 0x80) != 0;
+                // [C] ROM 6301 $FA47-$FA53 : la commande efface $9D, $9E et $9F et met les feux acceptés
+                // $9B à $06 (relâchés), quel que soit le mode précédent. Un manche ou un feu déjà tenu
+                // repasse donc par son anti-rebond (ROM exécutée dans sept modes, 2026-12-28 : même
+                // séquence ; le feu tenu partait ici 10 ms trop tôt).
+                kjFireStable_ = kjFireCand_ = false;
                 kjDirStable_ = kjDirCand_ = 0;
                 kjFireSince_ = kjDirSince_ = -1;
             }
@@ -895,6 +898,8 @@ void Ikbd::bootRom() {
     monitorContinuous_ = false;
     joysticksEnabled_ = true;
     prevJoy0_      = prevJoy1_ = 0;
+    resetJoyDebounce();
+    if (sched_) sched_->cancel(Scheduler::IKBD_MONITOR);
     xThreshold_    = yThreshold_ = 1;
     xScale_        = yScale_ = 1;            // ROM $F106
     yAxis_         = 1;
@@ -902,6 +907,9 @@ void Ikbd::bootRom() {
     keyCodeDeltaX_ = keyCodeDeltaY_ = 1;
     bOldL_         = bOldR_ = false;
     mouseDeltaX_   = mouseDeltaY_ = 0;
+    // [C] ROM $F04C-$F066 : toute la RAM interne est réécrite ; les cumuls lus par un programme 6301 n'y survivent pas.
+    mDeltaX_       = mDeltaY_ = 0;
+    mLatchDX_      = mLatchDY_ = 0;
     mouseLeft_     = mouseRight_ = false;
     // ROM : RAM $89-$FF effacée — position, bornes et événements à 0 (Hatari
     // pose des bornes 320/200, visibles seulement via $88).
@@ -978,6 +986,51 @@ void Ikbd::readJoystickState(uint8_t& joy0, uint8_t& joy1) const {
         joy0 = 0x00;
 }
 
+void Ikbd::resetJoyDebounce() {
+    joyDirStable_ = joyDirCand_ = joyFireStable_ = joyFireCand_ = 0;
+    joyDirSince_ = joyFireSince_ = -1;
+}
+
+// Seuls les modes événement ($14) et interrogation ($15) passent par ici : $17 garde sa cadence,
+// $18 lit la broche, $19 a son propre anti-rebond, et un programme 6301 remplace la ROM.
+bool Ikbd::joyDebounced() const {
+    return sched_ && joystickMonitorPeriod_ == 0 && !monitorContinuous_ && !exeMode_;
+}
+
+bool Ikbd::debounceJoysticks() {
+    // [C] ROM HD6301V1 $F186-$F1AD (feux : $9C candidat, $9B accepté, 10 tics de 1 ms) et $F681-$F6A1
+    // (directions des deux ports : $A0, $9F, 5 tics). La détection pose le compteur à 1, chaque
+    // interruption l'incrémente ($FE67-$FE73) ; à l'échéance, un bit n'est accepté que s'il vaut encore
+    // le candidat. Un appui plus court que le délai n'est donc jamais rapporté. ROM exécutée contre ce
+    // modèle : tests/ikbd_autosend_logic.cpp.
+    if (!joyDebounced() || duringResetCriticalTime_) return false;
+    uint8_t joy0 = 0, joy1 = 0;
+    readJoystickState(joy0, joy1);
+    const uint8_t dir  = uint8_t((joy0 & 0x0F) | (joy1 << 4));
+    const uint8_t fire = uint8_t((joy0 >> 7) | ((joy1 >> 7) << 1));
+    const int64_t now = firmwareEventTime(), kNow = ocfIndexAtOrBefore(now);
+    int64_t next = -1;
+    auto step = [&](uint8_t raw, uint8_t& stable, uint8_t& cand, int64_t& since, int ticks) {
+        const uint8_t before = stable;
+        if (since >= 0 && kNow - ocfIndexAtOrBefore(since) >= ticks) {
+            stable = uint8_t(((raw ^ cand) & stable) | (raw & cand));
+            since = -1;
+        }
+        if (since < 0 && raw != stable) { cand = raw; since = now; }
+        if (since >= 0) {
+            const int64_t at = ocfTick(ocfIndexAtOrBefore(since) + ticks);
+            if (next < 0 || at < next) next = at;
+        }
+        return stable != before;
+    };
+    const bool fireChanged = step(fire, joyFireStable_, joyFireCand_, joyFireSince_, 9);
+    const bool dirChanged  = step(dir, joyDirStable_, joyDirCand_, joyDirSince_, 4);
+    // Hors $17/$18/$19, IKBD_MONITOR est libre : il porte l'échéance, sans toucher à la grille d'AUTOSEND.
+    if (next >= 0) sched_->schedule(Scheduler::IKBD_MONITOR, next);
+    else           sched_->cancel(Scheduler::IKBD_MONITOR);
+    return fireChanged || dirChanged;
+}
+
 void Ikbd::sendAutoJoysticks(uint8_t joy0, uint8_t joy1) {
     // Émet un paquet par manette dont l'état a changé depuis la dernière fois
     // (cf. Hatari IKBD_SendAutoJoysticks) : $FE = joystick 0 / souris, $FF =
@@ -999,7 +1052,12 @@ void Ikbd::sendAutoJoysticksMonitoring(uint8_t joy0, uint8_t joy1) {
 }
 
 void Ikbd::onJoystickMonitor() {
-    if (!sched_ || joystickMonitorPeriod_ <= 0) return;
+    if (!sched_) return;
+    if (joyDebounced()) {                     // échéance d'un anti-rebond
+        if (debounceJoysticks()) sendAutoInput();
+        return;
+    }
+    if (joystickMonitorPeriod_ <= 0) return;
     const int64_t due = sched_->firingDue();
     sched_->schedule(Scheduler::IKBD_MONITOR,
                      (due >= 0 ? due : sched_->liveNow()) + joystickMonitorPeriod_);
@@ -1095,6 +1153,7 @@ void Ikbd::onAutoSend() {
         sched_->schedule(Scheduler::IKBD_AUTOSEND,
                          (due >= 0 ? due : sched_->liveNow()) + 150000);
     }
+    debounceJoysticks();                      // entrées sans date propre (bouclage du port parallèle)
     sendAutoInput();
 }
 
@@ -1120,6 +1179,10 @@ void Ikbd::sendAutoInput() {
     //    port 0, sauf mode « souris + joystick simultanés »).
     uint8_t joy0 = 0, joy1 = 0;
     readJoystickState(joy0, joy1);
+    if (joyDebounced()) {
+        joy0 = uint8_t((joyDirStable_ & 0x0F) | ((joyFireStable_ & 1) << 7));
+        joy1 = uint8_t((joyDirStable_ >> 4) | ((joyFireStable_ & 2) << 6));
+    }
 
     // 3) Duplication feu/boutons (cf. IKBD_DuplicateMouseFireButtons) : sur le
     //    vrai matériel le feu du joystick 1 et le bouton DROIT de la souris sont
@@ -1228,11 +1291,11 @@ void Ikbd::sendKeycodeJoystick(uint8_t joy0) {
     // interruptions) et à chaque changement de l'état hôte (cf. setJoystick) :
     // l'entrée ne change qu'à ces instants, la ROM ne verrait rien de plus en la
     // relisant à chaque tour.
-    // [F] Latence du tour de boucle après l'interruption ou le changement (quelques
-    // dizaines de µs, plus 128/215 µs de gestionnaire) non comptée. Tranché par le
-    // décompte des cycles de la boucle $F13A -> $F681 -> $F7A6 sur la ROM.
+    // [C] Latence du tour de boucle $F13A -> $F681 -> $F7A6 non comptée, écart voulu et chiffré : ROM
+    // exécutée contre ce modèle aux mêmes phases (2 x 48 appuis, 2026-12-28), première touche à
+    // 5,6 ms contre 4,8 en moyenne pour une direction, 10,6 contre 9,8 pour le feu (-0,3 à +1,9 ms
+    // selon la phase). Le vrai processeur (loadMcuRom) la rend exactement.
     if (!sched_) return;
-    NEOST_F("ikbd.kjoy_loop_latency");
     const int64_t now = firmwareEventTime();
     const int64_t kNow = ocfIndexAtOrBefore(now);
 
@@ -1306,6 +1369,8 @@ void Ikbd::setJoystick(uint8_t joy0, uint8_t joy1) {
     // vu tout de suite, sans attendre le prochain tic 1 ms.
     if (changed && sched_ && joyMode_ == JOY_KEYCODE && joystickMonitorPeriod_ > 0)
         sched_->schedule(Scheduler::IKBD_MONITOR, sched_->liveNow());
+    else if (changed && debounceJoysticks())
+        sendAutoInput();
 }
 
 void Ikbd::updateInternalAbsPos(int dx, int dy) {
@@ -1378,7 +1443,8 @@ bool Ikbd::lineFree() const {
 void Ikbd::effectiveButtons(bool& left, bool& right) const {
     // Feu du joystick 1 = bouton droit tant que la souris est active (même ligne).
     left = mouseLeft_;
-    right = mouseRight_ || (mouseMode_ != OFF && (hostJoy_[1] & 0x80));
+    const bool fire = joyDebounced() ? (joyFireStable_ & 2) != 0 : (hostJoy_[1] & 0x80) != 0;
+    right = mouseRight_ || (mouseMode_ != OFF && fire);
 }
 
 void Ikbd::onLineIdle() {
@@ -1590,7 +1656,7 @@ void Ikbd::pushRxDelayed(uint8_t b, int delayCycles) {
             // Le SCI attend encore (pas de start bit) : remplacer le délai
             // restant, sans additionner l'attente de la commande précédente.
             sched_->schedule(Scheduler::IKBD_RX,
-                             firmwareEventTime() + int64_t(responseDelayBits_) * 1024);
+                             firmwareEventTime() + sciBits(responseDelayBits_));
         }
     }
     pushRx(b);
@@ -1601,20 +1667,19 @@ void Ikbd::pushRxDelayed(uint8_t b, int delayCycles) {
 
 void Ikbd::armRx(int64_t baseCycle) {
     // Date la livraison du prochain octet de la file : ~1 octet série (10 bits à
-    // 7812,5 bauds, [B] Spéc. ST 1986 § 5.1 ; 10240 cycles à 8 MHz, [D] ikbd.c:1035 @ f0736b24). Le SCI de
+    // 7812,5 bauds, [B] Spéc. ST 1986 § 5.1 ; 10267 cycles du bus PAL, cf. sciBits). Le SCI de
     // l'IKBD shifte EN CONTINU, que le RDR soit lu ou non — c'est onRxDeliver qui
     // constate l'overrun si RDR est encore plein. PAUSE OUTPUT ($13) bloque
     // le prochain départ, sans interrompre une trame. Sans ordonnanceur (tests
     // unitaires), repli : livraison immédiate — qui ne peut PAS écraser un RDR
     // plein, sinon pushRx → perte immédiate (cf. garde rdrf_ dans onRxDeliver).
     if (rxPending_) return;
-    constexpr int64_t kAciaRxByteCycles = 10240;
     // Le SCI décrémente son attente même sans octet ou sous PAUSE OUTPUT.
     // L'événement distinct préserve aussi l'octet déjà engagé sur la liaison.
     if (sched_ && responseDelayBits_ > 0) {
         rxPending_ = rxWaitingDelay_ = true;
         const int64_t anchor = baseCycle >= 0 ? baseCycle : firmwareEventTime();
-        sched_->schedule(Scheduler::IKBD_RX, anchor + int64_t(responseDelayBits_) * 1024);
+        sched_->schedule(Scheduler::IKBD_RX, anchor + sciBits(responseDelayBits_));
         return;
     }
     if (rx_.empty() || outputBlocked()) return;
@@ -1629,7 +1694,7 @@ void Ikbd::armRx(int64_t baseCycle) {
         if (pauseOutput_ && pauseKeep_ > 0) --pauseKeep_;   // octet admis avant la pause
         rxPending_ = true;
         sched_->schedule(Scheduler::IKBD_RX,
-                         (baseCycle >= 0 ? baseCycle : firmwareEventTime()) + kAciaRxByteCycles);
+                         (baseCycle >= 0 ? baseCycle : firmwareEventTime()) + sciBits(10));
     } else if (!rdrf_) {
         onRxDeliver();
     }
@@ -1802,9 +1867,8 @@ void Ikbd::clockSciRx(bool bit) {
 void Ikbd::sciFramingError() {
     if (mcu_) { receiveMcu(sciRxByte_, false); return; }
     // Pendant l'initialisation (sei $F010 … cli $F139), l'interruption n'est pas servie.
-    // [F] ORFE resterait posé jusqu'au cli ; le caractère est simplement perdu ici.
-    // Tranché par : une erreur de trame provoquée pendant le reset d'un IKBD.
-    if (duringResetCriticalTime_) NEOST_F("ikbd.orfe_during_reset");
+    // [C] Le caractère est perdu sans autre effet : ROM exécutée avec un BREAK de 2,5 ms posé à 18 dates
+    // du reset, jusqu'à $F1 (2026-12-28) ; $F1, la touche et $16 qui suivent sortent comme ici.
     if (duringResetCriticalTime_ || exeMode_ || memLoadLeft_ > 0) return;
     sciWake_ = true;                       // $FF42 : WU
     sciOnes_ = 0;

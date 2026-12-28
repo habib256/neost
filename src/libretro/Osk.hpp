@@ -96,6 +96,9 @@ void oskSetTiming(unsigned pressFrames, unsigned repeatDelay, unsigned repeatPer
 // Nouveau contenu (ou nouvelle Machine) : clavier fermé, rien de tenu, légendes relues
 // dans la ROM du TOS (tables Keytbl, cf. Osk.cpp). Aucun événement envoyé.
 void oskReset(const std::vector<uint8_t>& rom);
+// À chaque trame, clavier ouvert : légendes de la table que le TOS a mise en service (core/TosLanguage). EmuTOS 512 Ko et
+// TOS 4 en contiennent plusieurs. Sans effet après oskSetLegends.
+void oskFollowTos(const std::vector<uint8_t>& rom, uint32_t romBase, const std::vector<uint8_t>& ram);
 // Remplace les légendes par les tables d'une autre ROM reconnue.
 bool oskSetLegends(const std::vector<uint8_t>& rom);
 

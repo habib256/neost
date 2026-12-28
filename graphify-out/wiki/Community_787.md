@@ -1,29 +1,36 @@
 # Community 787
 
-> 5 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
-- **.chaosRead()** (2 connections) — `src/io/Ikbd.hpp`
-- **.checkPressedKey()** (2 connections) — `src/io/Ikbd.hpp`
-- **.transbeauce2Read()** (2 connections) — `src/io/Ikbd.hpp`
+- **Rig** (12 connections) — `tests/dio_ste_logic.cpp`
+- **.emit()** (6 connections) — `tests/dio_ste_logic.cpp`
+- **.Rig()** (5 connections) — `tests/dio_ste_logic.cpp`
+- **.put16()** (4 connections) — `tests/dio_ste_logic.cpp`
+- **.put32()** (3 connections) — `tests/dio_ste_logic.cpp`
+- **.get16()** (2 connections) — `tests/dio_ste_logic.cpp`
+- **.get32()** (2 connections) — `tests/dio_ste_logic.cpp`
+- **Machine** (1 connections)
+- **m** (1 connections) — `tests/dio_ste_logic.cpp`
+- **pc** (1 connections) — `tests/dio_ste_logic.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (5 shared connections)
-- [Community 38](Community_38.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 545](Community_545.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `tests/dio_ste_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (83%)
-- INFERRED: 2 (17%)
+- EXTRACTED: 20 (91%)
+- INFERRED: 2 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

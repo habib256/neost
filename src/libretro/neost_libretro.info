@@ -6,7 +6,7 @@ corename = "NeoST"
 categories = "Emulator"
 license = "GPL-3.0-or-later"
 permissions = ""
-display_version = "0.7.9"
+display_version = "0.8.0"
 
 # Hardware Information
 manufacturer = "Atari"

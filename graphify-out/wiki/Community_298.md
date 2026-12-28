@@ -1,11 +1,10 @@
 # Community 298
 
-> 34 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **DisasmNav.cpp** (28 connections) — `src/core/DisasmNav.cpp`
-- **Listing** (21 connections) — `src/core/DisasmNav.hpp`
 - **.previous()** (9 connections) — `src/core/DisasmNav.hpp`
 - **page()** (8 connections) — `src/core/DisasmNav.cpp`
 - **moveCursor()** (7 connections) — `src/core/DisasmNav.cpp`
@@ -14,7 +13,6 @@
 - **rowOf()** (6 connections) — `src/core/DisasmNav.cpp`
 - **Listing** (6 connections)
 - **View** (6 connections)
-- **.at()** (5 connections) — `src/core/DisasmNav.hpp`
 - **.forward()** (5 connections) — `src/core/DisasmNav.hpp`
 - **center()** (5 connections) — `src/core/DisasmNav.cpp`
 - **insertSorted()** (5 connections) — `src/core/DisasmNav.cpp`
@@ -25,20 +23,20 @@
 - **remember()** (4 connections) — `src/core/DisasmNav.cpp`
 - **.chainTo()** (3 connections) — `src/core/DisasmNav.hpp`
 - **.next()** (3 connections) — `src/core/DisasmNav.hpp`
-- **fromDisassembly()** (3 connections) — `src/core/DisasmNav.cpp`
 - **vector** (3 connections)
-- **plausible68k()** (2 connections) — `src/core/DisasmNav.cpp`
-- **Insn** (2 connections)
-- *... and 9 more nodes in this community*
+- **wheelLines()** (1 connections) — `src/core/DisasmNav.cpp`
+- **Step** (1 connections)
 
 ## Relationships
 
-- [Community 587](Community_587.md) (5 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 183](Community_183.md) (2 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 820](Community_820.md) (1 shared connections)
+- [Community 693](Community_693.md) (12 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 587](Community_587.md) (2 shared connections)
 - [Community 221](Community_221.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 778](Community_778.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 747](Community_747.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 77 (83%)
-- INFERRED: 16 (17%)
+- EXTRACTED: 60 (80%)
+- INFERRED: 15 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -31,6 +31,8 @@
 #include <utility>
 #include <vector>
 
+class Bus;
+
 namespace neost::stkeys {
 
 // [interne] Conserve le scancode transmis par touche hôte. Deux touches
@@ -61,7 +63,7 @@ private:
 
 // Retient les touches pendant qu'un instantané de la machine est en attente, puis les
 // rend dans l'ordre une fois l'état restauré. Bascule bureau ⇄ borne : GLFW pompe les
-// événements DANS glfwSetWindowMonitor sous macOS ([D] GLFW 3.4, src/cocoa_window.m,
+// événements DANS glfwSetWindowMonitor sous macOS ([D] GLFW @ 3.4, src/cocoa_window.m,
 // _glfwSetWindowMonitorCocoa → _glfwPollEventsCocoa) ; le BREAK de Ctrl ou d'Alt livré là
 // atteignait l'IKBD, puis loadState l'effaçait — la touche restait collée côté ST.
 class KeyGate {
@@ -128,6 +130,9 @@ void setKeyNameHook(KeyNameHook hook);
 // Lit le pays du TOS chargé dans son en-tête ROM et arme les surcharges
 // symboliques. À rappeler à CHAQUE changement de ROM (le pays peut changer).
 void setCountryFromTos(const std::vector<uint8_t>& rom);
+// À appeler à chaque trame : reprend, deux fois par seconde, le clavier que ce TOS a mis en service (TOS 4 et EmuTOS
+// 512 Ko en contiennent plusieurs, core/TosLanguage).
+void followTos(const Bus& bus);
 
 // Exposés pour un futur auto-test (tables pures, sans GLFW à l'exécution) :
 // premier point de code d'une chaîne UTF-8, et mapping symbolique (0xFF = pas

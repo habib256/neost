@@ -412,8 +412,9 @@ void DmaSound::reset(bool cold) {
     //     efface donc SFB, la fin et le compteur SND (feuilles 13, 14, 17, cf. resbReset), et
     //     aussi SNDON et le contrôle (PD109 = AA2(PORB, ITESTB), feuille 13) : ctrl_ et
     //     playing_ ci-dessus. L'instruction RESET fait de même (resbReset).
-    // [F] Mega STE : même comportement supposé, sans netlist de son GST MCU ; tranché par son
-    //     schéma et la netlist de sa puce.
+    // Mega STE : même effet. [B] Schéma rév. 2 du 25 avril 1990 (sha256 db281030…) : f. 1 et 2, le bouton tire
+    //     XRESET ; f. 5, XRESET entre sur la broche RESET du GST MCU U501, la puce du STE. [F] Révision de cette
+    //     puce non écrite : tranché par $FF8901 et le compteur lus après un appui sur RESET en pleine lecture.
     if (!steNetlist && (startAddr_ | endAddr_ | curAddr_)) NEOST_F("dmasnd.warm_reset_megaste");
     startAddr_ = endAddr_ = curAddr_ = 0;
     mwShift_ = 0; mwSteps_ = 0;                     // transfert série Microwire éventuel annulé
@@ -467,19 +468,11 @@ void DmaSound::reset(bool cold) {
 // La FIFO, le DAC et le registre de mode ($FF8921) sont dans le GST Shifter, sans netlist :
 // [F] RESET les touche-t-il ? gstshifter.v:438-462 @ 4a6db7cc vide la FIFO sur resb, mais
 // ce Shifter est une conception propre. Gardés. Tranché par : le schéma du GST Shifter.
-// [F] Mega STE : son schéma (rév. 2 du 25 avril 1990, archive.org
-//     « Atari_Mega_STE_Schematic_Rev_2_Apr_25_1990 », PDF SHA-256 db281030…) montre, feuille
-//     2, un LM556 et des 74LS05/7406 qui tirent XRESET et un XPOR séparé, et, feuille 5,
-//     XRESET sur la broche RESET du GST MCU ; la broche RESET du 68000 (feuille 1) part vers
-//     les PAL du cache sans que le scan permette de la suivre jusqu'à XRESET. Le Mega STE
-//     garde donc Hatari (rien ne change) ; sonde dmasnd.reset_instr_megaste. Tranché par le
-//     tracé de cette broche sur le schéma, ou par un programme qui fait RESET en pleine
-//     lecture sur un Mega STE.
+// Mega STE : même effet. [B] Schéma rév. 2 du 25 avril 1990 (sha256 db281030…) : f. 1, la broche RESET du 68000 (br. 20) rejoint
+//     XRESET (jonction sous U003, puis U006 br. 7 et U011 br. 11) ; f. 2, ligne à collecteur ouvert (74LS05) ; f. 5, broche
+//     RESET du GST MCU. [F] La netlist de cette révision du GST MCU manque : on lui prête celle du STE. Tranché par un RESET
+//     en pleine lecture sur un Mega STE.
 void DmaSound::resbReset() {
-    if (!steNetlist) {
-        if (playing_ || (ctrl_ & 0x01)) NEOST_F("dmasnd.reset_instr_megaste");
-        return;
-    }
     if (fifoNb_ > 0 || playing_) NEOST_F("dmasnd.reset_fifo");
     updateDac();                                       // consommation due datée avant l'impulsion
     if (playing_) {

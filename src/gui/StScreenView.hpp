@@ -89,3 +89,5 @@ void drawStKiosk(App& A, const GlScreen& s, int fbw, int fbh, neost::ContentRegi
 // Rendu bureau : fenêtre ImGui de BASE, même zoom adaptatif cadré en UV.
 void drawStScreen(App& A, const GlScreen& s, bool captured, float topOffset,
                   neost::ContentRegion content);
+// Choix de la forme de l'image couleur (menu Display et page Display). Vrai quand il faut enregistrer.
+bool drawPictureShape(App& A);

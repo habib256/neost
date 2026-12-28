@@ -403,11 +403,13 @@ Moira::execAddressError(StackFrame frame, int delay)
     if constexpr (C == Core::C68000) {
 
         if constexpr (compat == Compatibility::DEFAULT) {
-            // [D] fx68k @ 0602ee46, sondes exceptions : le premier mot est
-            // daté comme avec l'attente à la fin de la trame. Le cycle sans
-            // strobe précédant l'erreur d'adresse n'est pas modélisé ici.
-            writeStackFrameAEBE<C>(frame);
+            // NeoST: the two idle cycles come before the frame, as upstream has it. The vector is then
+            // read right after the last frame word. [D] fx68k @ 0602ee46: same dates for 20 instructions
+            // (data, JMP, Bcc, BSR, RTS, DBcc, MOVEM). [A] Dio, real STE (Atari-Forum p228066, p228067):
+            // a wait after the frame costs four more cycles there than on the machine.
+            // The strobeless bus cycle that precedes the frame is not modelled.
             SYNC(2);
+            writeStackFrameAEBE<C>(frame);
         } else {
             // Laisser aux bancs de compatibilité le timing amont.
             SYNC(2);

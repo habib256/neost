@@ -103,7 +103,7 @@ private:
     bool runSlice(int maxBusAccesses);       // ≤ N accès bus (-1 = tout) ; true = terminé
     void finishTransfer();                   // y_count = 0 : BUSY/HOG effacés + IRQ GPIP3
     void billCycles(int n);                  // facture + dispatche n cyc volés (par accès)
-    int accessCycles() const;                // coût d'un accès (Falcon : horloge de $FF8007)
+    int accessCycles(uint32_t addr);         // coût d'un accès (Falcon : horloge de $FF8007, ST-RAM partagée)
     void controlWritten(bool wasBusy);       // écriture CPU de $FF8A3C : ligne INT + départ/pause
     void pauseTransfer();                    // BUSY effacé pendant un blit : tranche annulée
     // Fenêtre PRE_START avant chaque prise de bus (cf. .cpp) :
@@ -170,6 +170,7 @@ private:
     // un débordement signé (UB) sur int, et « busAccesses * 4 » débordait dès 5,4e8 —
     // le stall CPU devenait alors négatif et était silencieusement ignoré.
     int64_t  sliceBus_ = 0;                  // accès bus consommés par la tranche en cours
+    int      half16_ = 0;                    // Falcon : demi-cycle de 8 MHz reporté (0 à chaque tranche, hors état)
     int      cpuBusCnt_ = 0;                 // accès bus CPU consommés (fenêtre COUNT_CPU_BUS)
     bool     busCountError_ = false;         // accès CPU « volé » en PRE_START → tranche de 63
 };

@@ -112,9 +112,9 @@ int testFdcLiveMedia() {
         r.mode(write ? 0x180 : 0x80); r.data(write ? 0xA8 : 0x88);
         unsigned n = 0;
         while (++n < 10000 && r.next()) {
-            // Gap de 38 octets : 9728 cycles FDC, soit 9741 cycles BUS sur STE.
-            const int gap = machine == MachineType::St ? 9728 : 9741;
-            if (write ? r.address() >= 0x2010 : r.sched.nextDue() - r.live == gap) break;
+            // Gap de 38 octets : 9728 cycles FDC, soit 9740,91 cycles BUS sur STE (reste porté).
+            const int64_t gap = r.sched.nextDue() - r.live;
+            if (write ? r.address() >= 0x2010 : machine == MachineType::St ? gap == 9728 : gap == 9740 || gap == 9741) break;
         }
         c.equal("point de changement atteint", n < 10000, true);
         c.equal("commande encore busy", r.fdc.read8(0xFF8605) & 1, 1);

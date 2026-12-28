@@ -97,7 +97,9 @@ public:
     // basses, sont tirées au +5 V par 1 kΩ : schéma 1040ST C070787, p. PDF 1). C'est ce que
     // sonde le TOS au boot pour compter ses lecteurs : B débranché → _nflops ($4A6) = 1,
     // et GEMDOS demande « Insert disk B: » dans A.
-    // [F] Sonde TOS non relue dans une ROM ici : tranché par son désassemblage.
+    // [C] TOS 1.04 UK $FC16BA-$FC172C : la sonde appelle flopini pour les lecteurs 0 et 1 et n'augmente
+    //     $4A6 que s'il rend 0. flopini ($FC0EF0) fait un Restore et exige TR00 (bit 2 du statut,
+    //     $FC1528-$FC1532) ; sinon il va à la piste 10, réessaie une fois et rend l'erreur.
     void setDriveEnabled(int drive, bool on) { driveEnabled_[drive & 1] = on; refreshDriveSide(); }
     bool driveEnabled(int drive) const { return driveEnabled_[drive & 1]; }
     // [B] Atari SF354 Owner's Manual, « Connecting the Drive » : lecteur simple
@@ -650,6 +652,7 @@ private:
     // --- DMA FIFO 16 octets (cf. Hatari FDC_DMA_FIFO_Push/Pull) ----------------
     void     fifoPush(uint8_t b);               // octet lu du FDC → FIFO → RAM (par blocs de 16)
     uint8_t  fifoPull();                         // octet RAM → FIFO → FDC (par blocs de 16)
+    void     flushPartialFifo();                 // Falcon : bit 5 de $FF8606, FIFO incomplète → RAM
     void     dmaResetFifo();                     // bascule du bit 8 de $FF8606 : reset DMA
     void     writeDmaAddressByte(uint32_t addr, uint8_t value); // retenue CPU STF + masque
     uint16_t dmaStatusWord() const;

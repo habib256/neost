@@ -83,15 +83,15 @@ public:
     // Les tests du protocole peuvent injecter ici sans traverser l'ACIA.
     void receiveSerialByte(uint8_t v);
 
-    // Échéance : un octet série IKBD → ACIA est arrivé (~10240 cycles après son
+    // Échéance : un octet série IKBD → ACIA est arrivé (10267 cycles après son
     // départ de la file) → il devient le RDR courant ([B] MC6850 § Receive Data Register p. 7 :
     // RDRF=1 au caractère complet, IRQ ACIA). Cette
-    // CADENCE est celle du SCI d'Hatari ([D] ikbd.c:1035 @ f0736b24 : 1024 cycles/bit à 7812,5 bauds).
+    // CADENCE est celle du SCI du 6301 :
     // [B] HD6301/HD6303 Series Handbook (Hitachi, 1989), table 2-6-1 p. 153, sha256 dbee534e… : avec
-    // un quartz de 4,0 MHz, E÷128 donne 128 µs par bit, soit 1026,7 cycles du CPU PAL et non 1024
-    // (Hatari suppose un CPU à 8 MHz tout rond). [B] Le quartz de l'IKBD est de 4 MHz : clavier Mega ST C100264
+    // un quartz de 4,0 MHz, E÷128 donne 128 µs par bit, soit 1026,7 cycles du CPU PAL (1024 chez Hatari,
+    // qui suppose un CPU à 8 MHz tout rond ; NeoST de même jusqu'au 2026-12-28). [B] Le quartz de l'IKBD est de 4 MHz : clavier Mega ST C100264
     // rév. 2, Y1 (Atari_Mega_ST_Schematic.pdf, PDF p. 2, sha256 40e9e827) ; « 1 MHz HD6301V1 », soit E, sur le ST :
-    // Spéc. ST 1986 § 5.1, PDF p. 14 (p. 12). La valeur exacte est donc 1026,7 ; 1024 reste une approximation. Des
+    // Spéc. ST 1986 § 5.1, PDF p. 14 (p. 12). Des
     // jeux (Vroom) synchronisent leur parseur de paquets souris dessus — une
     // livraison instantanée des 3 octets leur fait confondre dx et dy.
     // [F] La fiche ne date pas RDRF : le suréchantillonnage /64 (§ Receive p. 6) et § Receiver Overrun p. 8
@@ -187,7 +187,7 @@ public:
     // runtime de l'ACIA/IKBD. Ne touche PAS les liaisons (mfp_, sched_, joyProbe_)
     // ni la file rx_ (std::deque non sérialisable — voir note). Défini inline pour
     // l'accès aux membres privés.
-    void serialize(StateArchive& ar, bool withMcu = true, bool withMcuMaskDelay = true) {
+    void serialize(StateArchive& ar, bool withMcu = true, bool withMcuMaskDelay = true, bool withJoyDebounce = true) {
         // File de sortie IKBD→CPU (std::deque : pas d'aide StateArchive → longueur + octets).
         {
             uint32_t n = static_cast<uint32_t>(rx_.size());
@@ -330,6 +330,17 @@ public:
         ar(kjFireStable_); ar(kjFireCand_); ar(kjFireSince_);
         ar.check(kjDirStable_ <= 0x0F && kjDirCand_ <= 0x0F && kjDirSince_ >= -1 && kjFireSince_ >= -1,
                  "Ikbd::anti-rebond $19 hors domaine");
+        if (withJoyDebounce) {                // v103 : anti-rebond de $14/$15
+            ar(joyDirStable_); ar(joyDirCand_); ar(joyDirSince_);
+            ar(joyFireStable_); ar(joyFireCand_); ar(joyFireSince_);
+            ar.check(joyFireStable_ <= 3 && joyFireCand_ <= 3 && joyDirSince_ >= -1 && joyFireSince_ >= -1,
+                     "Ikbd::anti-rebond $14 hors domaine");
+        } else if (ar.loading()) {            // l'ancien modèle rapportait l'état brut
+            resetJoyDebounce();
+            const uint8_t j0 = port0Joy_ ? hostJoy_[0] : uint8_t(0);
+            joyDirStable_  = uint8_t((j0 & 0x0F) | (hostJoy_[1] << 4));
+            joyFireStable_ = uint8_t((j0 >> 7) | ((hostJoy_[1] >> 7) << 1));
+        }
         ar(fireShift_);                       // v52 : surveillance du tir ($18)
         ar(fireCount_);
         ar(monitorContinuous_);
@@ -520,7 +531,7 @@ private:
     bool    rdrf_ = false;                   // [B] MC6850 § Status Register p. 8 : octet livré non encore lu
     uint8_t rxShiftData_ = 0;                // octet sorti de la file, engagé dans le SCI
     bool    rxPending_ = false;              // une livraison IKBD_RX est déjà datée
-    int     responseDelayBits_ = 0;          // SCI_TX_Delay global, 1024 cycles/bit
+    int     responseDelayBits_ = 0;          // SCI_TX_Delay global, en bits du SCI
     bool    rxWaitingDelay_ = false;         // IKBD_RX termine l'attente, pas un octet
     // Overrun récepteur (port acia.c) : le SCI livre EN CONTINU ; un octet qui
     // arrive RDR plein est PERDU ([B] MC6850 § Receive Data Register p. 7 ; rxOverrun_ pendant, maintient
@@ -731,6 +742,13 @@ private:
     int64_t kjDirSince_ = -1;
     bool    kjFireStable_ = false, kjFireCand_ = false;
     int64_t kjFireSince_ = -1;
+    // Le même anti-rebond pour $14/$15 (v103) : directions des deux ports (port 1 en quartet haut) et
+    // feux (bit 0 = port 0, bit 1 = port 1), actifs à 1. Les boutons de la souris n'y passent pas.
+    uint8_t joyDirStable_ = 0, joyDirCand_ = 0, joyFireStable_ = 0, joyFireCand_ = 0;
+    int64_t joyDirSince_ = -1, joyFireSince_ = -1;
+    void resetJoyDebounce();
+    bool joyDebounced() const;
+    bool debounceJoysticks();                 // vrai si un état accepté a changé
     int64_t ocfTick(int64_t k) const;
     int64_t ocfIndexAtOrBefore(int64_t t) const;
     int64_t keycodeTenths(int64_t since, int64_t t) const;

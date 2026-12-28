@@ -41,8 +41,8 @@
 - [Community 164](Community_164.md) (1 shared connections)
 - [Community 44](Community_44.md) (1 shared connections)
 - [Community 196](Community_196.md) (1 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 562](Community_562.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 

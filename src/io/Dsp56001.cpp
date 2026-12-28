@@ -455,6 +455,9 @@ void Dsp56001::Core::dsp56k_execute_instruction()
 		   one-half instruction cycle to each memory access », soit un cycle de
 		   l'oscillateur ; « On processor RESET, the BCR is preset to all ones ».
 		   [B] annexe A, tableau A-14 p. A-232 : +wx, +wy, +wp par accès externe.
+		   [A] Falcon030 d'Anima, DSPPROBE (Atari-Forum et F030MXDRV @ 2a740695) : BCR à $FFFF,
+		   17 cycles par mot en P, X et Y externes, 2 en P interne ; 2 partout à $0000. NeoST donne
+		   les huit mêmes coûts (docs/ATARI_FORUM_MESURES.md § DSP56001 et SSI).
 		   [F] Un accès compté par espace et par instruction (access_to_ext_memory ne
 		   compte pas les accès). E/S externes (wio, bits 3-0) : [B] UM § 3.2.2 p. 3-2, « The
 		   off-chip peripheral registers should be mapped into the top 64 locations

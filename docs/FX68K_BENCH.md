@@ -170,7 +170,7 @@ mémoire du cœur conserve une trame complète, avec le PC interne.
 
 | Variante | Arbitrage |
 |---|---|
-| `exceptions` | L'amont déplaçait deux cycles du départ vers le vecteur au début de l'empilement. Le report après la trame conserve les dates des sept écritures observées par fx68k. Reste un début de lecture sans strobe dans le RTL. |
+| `exceptions` | L'amont déplaçait deux cycles du départ vers le vecteur au début de l'empilement. NeoST les reportait après la trame ; ils sont revenus avant le 2026-12-28, un STE réel ([A] Dio) comptant quatre cycles de moins. Un seul intervalle diffère encore : le début de lecture sans strobe du RTL. |
 | `berr` | L'entrée de trame de l'amont prend 14 cycles depuis l'accès fautif, puis quatre du dernier mot empilé au vecteur. Le microcode transcrit `state_bus_error` enchaîne la dernière écriture `trap5` et la lecture `trap6`. Les trames contextuelles corrigent notamment les PC de `MOVEM` dans les deux sens. |
 | `double_fault` et `double_fault_vec` | L'arrêt, les mots écrits et les intervalles d'accès concordent avec fx68k. Le manuel Motorola Rev. 8 § 5.4.4 et § 6.3.9.1 impose l'arrêt à la seconde faute, y compris au premier préfetch du gestionnaire. Les dates de la broche HALT restent à mesurer. |
 | `double_fault_trap` | Après une faute sur la première écriture du TRAP, l'amont remet SP à sa valeur initiale. Le deuxième empilement recommence à la même adresse, comme dans fx68k. Hatari garde le SP décrémenté. Aucun relevé sur machine réelle ne distingue ici ces deux chemins. |
@@ -183,6 +183,10 @@ transfert de l'incrément du PC après `abll3`, la lecture de l'opérande. Le r�
 NeoST conserve le PC vu par fx68k, avec une avance d'un cycle sur l'entrée de
 trame. Hatari `cpuemu_13.c:44116-44121` et `newcpu.c:9077-9083` @ `36a8acf0`
 empile un PC avancé. Le banc actuel ne date pas un `TAS` fautif sur le silicium.
+
+[A] Dio l'a fait sur un STE ([tables](ATARI_FORUM_MESURES.md#résultats-de-neost-sur-les-tables-de-dio), 2026-12-28).
+Le PC empilé est celui de fx68k dans tous les modes, et NeoST le suit. `TAS -(An)` y durait un cycle de
+plus que dans NeoST, comme sur fx68k : corrigé le 2026-12-28, la variante `berr` s'accorde en entier.
 
 ### Démarrage TOS : prédécrément et PC sur BERR
 

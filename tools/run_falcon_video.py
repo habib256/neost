@@ -60,20 +60,20 @@ QUICK = {0x001A, 0x0014, 0x0119, 0x0192, 0x0022, 0x0064, 0x012A, 0x0028}
 # ce que le modèle rendait, pas une mesure sur un Falcon) ; les deux ROM donnent les mêmes.
 # Fréquence de trame : VGA 60 Hz ; RGB et TV 50 ou 60 Hz selon le bit PAL que Vsetmode
 # recopie du mode courant ([C] EmuTOS vfixmode).
-# Plans Falcon (2026-12-04, lot videl2) : 2 pixels plus à gauche, retard HDB → DE du VTG Cook
-# Book d'Atari ([B], cf. Videl::layout) au lieu de celui de Hatari.
+# Plans Falcon (2026-12-28) : 2 pixels plus à droite que le VTG Cook Book d'Atari, 18 pixels entre plans et couleurs
+# directes ([A] captures RGB du Falcon de redpixel, 256 couleurs, cf. Videl::layout). [F] Même écart supposé à 2, 4 et 16 couleurs.
 BORDERS = {("vga", 0x001A): (0, 0), ("vga", 0x0119): (16, 16), ("vga", 0x0192): (8, 8),
-           ("rgb", 0x0022): (38, 60), ("rgb", 0x002A): (78, 122), ("rgb", 0x0064): (8, 26),
-           ("rgb", 0x006B): (14, 58), ("rgb", 0x00A2): (44, 56), ("rgb", 0x0028): (80, 120),
-           ("tv", 0x0022): (38, 60)}
+           ("rgb", 0x0022): (40, 58), ("rgb", 0x002A): (80, 120), ("rgb", 0x0064): (8, 26),
+           ("rgb", 0x006B): (16, 56), ("rgb", 0x00A2): (44, 56), ("rgb", 0x0028): (82, 118),
+           ("tv", 0x0022): (40, 58)}
 # 59 : NTSC à 59,94 Hz arrondi par défaut dans « @ NN Hz » selon le mode.
 # Tables PAL de TOS 4.04 (RGB et TV à 50 Hz, NVRAM d'usine PAL) : HBB de la seconde
 # demi-ligne différent, bordure droite plus large de 1 à 2 pixels (relevé du 2026-12-04).
 # $00A2 (ST basse compatible, VCO $081, bit 8 à 0) : 44 + 320 + 56 depuis le terme du bit 8
 # de VCO ([D] Falcon_MiSTer @ 03d7ec28, cf. Videl::layout) ; 28 + 320 + 72 avant.
-BORDERS_PAL = {("rgb", 0x0022): (38, 62), ("rgb", 0x002A): (78, 123), ("rgb", 0x0064): (8, 28),
-               ("rgb", 0x006B): (14, 59), ("rgb", 0x00A2): (44, 56), ("rgb", 0x0028): (80, 121),
-               ("tv", 0x0022): (38, 62)}
+BORDERS_PAL = {("rgb", 0x0022): (40, 60), ("rgb", 0x002A): (80, 121), ("rgb", 0x0064): (8, 28),
+               ("rgb", 0x006B): (16, 57), ("rgb", 0x00A2): (44, 56), ("rgb", 0x0028): (82, 119),
+               ("tv", 0x0022): (40, 60)}
 RATES = {"vga": {60}, "rgb": {50, 59, 60}, "tv": {50, 59, 60}}
 
 
@@ -183,11 +183,12 @@ def program(mode, w, h, bpp):
 # Bordures, peintes au pixel daté : la haute est rouge (écrite en a., avant elle), la basse
 # verte ; sur la ligne R_LINE, la bordure gauche est rouge et la droite verte.
 # Vérité terrain : l'image écrite (4 plans puis 8 plans), la palette, et la coupure de la
-# ligne R_LINE. [F] Tolérance de la coupure : RASTER_TOL pixels après le pixel du compteur
-# (latence de la boucle d'attente ; le retard du pipeline du VIDEL n'est pas mesuré).
+# ligne R_LINE. [F] Tolérance de la coupure : RASTER_TOL pixels (latence de la boucle d'attente) après le pixel
+# qui sort quand le compteur atteint R_BYTE, RASTER_LAG derrière lui : 35 en 4 plans (cf. Videl::logPalette).
 RASTER_MODE, RASTER_W, RASTER_H = 0x0022, 320, 200
 R_LINE, R_BYTE, M_LINE = 50, 80, 120
 RASTER_TOL = 48
+RASTER_LAG = 35
 RED, GREEN = (0xFC, 0, 0), (0, 0xFC, 0)
 
 
@@ -286,7 +287,7 @@ def check_raster(path):
                 red, green = raster_color(0, RED), raster_color(0, GREEN)
                 cut = next((x for x, c in enumerate(row) if c != red), RASTER_W)
                 clean = all(c == red for c in row[:cut]) and all(c == green for c in row[cut:])
-                lo = 2 * R_BYTE
+                lo = 2 * R_BYTE - RASTER_LAG
                 ok = bad == 0 and clean and lo <= cut <= lo + RASTER_TOL
                 # Bordures : (rangée, x, couleur attendue) ; présentes seulement si l'image en a.
                 border = []
@@ -302,7 +303,7 @@ def check_raster(path):
                 wrong = sorted({name for name, good in border if not good})
                 ok = ok and not wrong and len(border) > 0
                 return ok, (f"active at ({ox},{oy}), {bad} wrong pixels outside line {R_LINE}, "
-                            f"line {R_LINE} red->green at x={cut} (counter pixel {lo}, "
+                            f"line {R_LINE} red->green at x={cut} (output pixel {lo}, "
                             f"tolerance +{RASTER_TOL}){'' if clean else ', not a single cut'}, "
                             f"borders {'ok' if not wrong else 'wrong: ' + ', '.join(wrong)}")
     return False, "active area not found"

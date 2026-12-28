@@ -30,6 +30,7 @@
 
 #include "audio/MidiTimecode.hpp"
 #include "audio/MidiZones.hpp"
+#include "core/Framing.hpp"
 #include "gui/CrtParams.h"
 #include "io/Rtc.hpp"
 
@@ -217,6 +218,7 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 float uiScale = 0.0f;          // 0 si aucun zoom d’interface n’a été enregistré
                 bool dock = true;              // mode ancré (dockspace ImGui) — cf. renderDockSpace
                 bool autoZoom = true;          // zoom adaptatif de l'écran ST — cf. g_autoZoom
+                float pictureRatio = neost::kSc1224Ratio;   // forme de l'image couleur du ST (core/Framing)
                 float mouseSpeed = 1.0f;       // sensibilité de la souris émulée — cf. App::mouseSpeed
                 bool desktopMouse = false;    // souris absolue GEM, sans capture
                 bool clickCapture = true;     // un clic sur l'écran donne la souris à l'Atari

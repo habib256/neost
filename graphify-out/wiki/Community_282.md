@@ -20,8 +20,8 @@
 ## Relationships
 
 - [Community 704](Community_704.md) (1 shared connections)
+- [Community 778](Community_778.md) (1 shared connections)
 - [Community 183](Community_183.md) (1 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
 
 ## Source Files
 

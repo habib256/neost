@@ -87,6 +87,8 @@ def wake_setting(reopen=False):
 OPEN_PADLOCK = "Disk Library>\uf3c1###WriteProtect"
 # Éditeur de dessin : le pointeur au départ du trait, en haut à gauche du centre de l'image.
 PAINT_SEEK = ["item Paint editor>##canvas", "wait 2", "drag middle -100 -60 5", "wait 2"]
+SHAPES = ["NTSC television (1.22)", "4:3 (1.33)", "PAL television (1.47)", "In between (1.50)", "Square pixels (1.60)",
+          "Wide 16:9 (1.78)", "Atari SC1224 monitor (1.40)"]
 CLOSED_PADLOCK = "Disk Library>\uf023###WriteProtect"
 CASES = {
     # nom : (ROM de départ, commandes, textes attendus sur stderr, textes interdits)
@@ -488,6 +490,26 @@ CASES = {
                           + click("Configuration>*Apply and restart") + ["wait 30"],
                           ["[tos] dropped opened_a.img: EmuTOS 512 KB UK", "neost-harness/roms/opened_a.img (512 KB", "live reconfigure"],
                           ["apply refused"]),
+    # Langue du TOS, à droite du modèle : la ROM change, et le clavier affiché porte les légendes de ses tables.
+    "language-menu": (palette("open atari keyboard") + ["wait 30"] + click("##toolbar>##language") + ["shot {shots}/language-menu", "key escape"]
+                      + palette("english (uk), emutos") + ["wait 60", "shot {shots}/language-uk"]
+                      + palette("french, emutos") + ["wait 60", "shot {shots}/language-fr"],
+                      ["[kbd] on-screen legends: AZERTY", "[main] language UK: etos192uk.img", "[kbd] on-screen legends: QWERTY",
+                       "[main] language FR: etos192fr.img"], ["apply refused"]),
+    # Forme de l'image couleur (menu Display) : à chaque choix, l'image reprend toute la largeur ou toute la hauteur
+    # (shape_checks), puis encore une fois sans Auto zoom.
+    "picture-shape": ([c for label in SHAPES for c in click("Display") + click("*Picture shape") + click(label) + click("Display")]
+                      + ["shot {shots}/picture-shape"]
+                      + click("Display") + click("*Auto zoom (adaptive framing)") + click("Display") + click("*Picture shape")
+                      + ["shot {shots}/picture-shape-menu"] + click("Square pixels (1.60)") + ["wait 4"],
+                      [], []),
+    # Falcon : EmuTOS 512 Ko garde la langue de son image et prend son clavier dans la NVRAM, que le menu écrit.
+    "language-falcon": (palette("open atari keyboard") + palette("falcon 030 (restarts)") + ["wait 250"]
+                        + palette("english (us), emutos") + ["wait 250"] + palette("french, emutos")
+                        + ["wait 250", "shot {shots}/language-falcon"],
+                        ["[main] language US: etos512us.img", "[main] language US written to NVRAM",
+                         "[main] language FR: etos512fr.img", "[main] language FR written to NVRAM",
+                         "[kbd] on-screen legends: AZERTY (key table 3 of 18)"], ["apply refused"]),
     "user-rom-preset": (["wait 30", "key ctrl+alt+o", "wait 10"] + click("Install a TOS>Not now")
                         + palette("falcon 030 (restarts)") + ["wait 60"],
                         ["[tos] dropped opened_a.img: EmuTOS 512 KB UK", "[main] model falcon: falcon, 4m, opened_a.img"],
@@ -514,7 +536,7 @@ CASE_ROM = {name: "roms/etos192uk.img" for name in ("wakestate-st", "wakestate-w
                                                     "wakestate-tos-st-page", "wakestate-rewind-reset",
                                                     "wakestate-broken-state", "debugger-launch",
                                                     "debugger-dwarf", "debugger-dwarf-gcc")}
-CASE_ENV = {"wakestate-ws1": {"NEOST_WS": "1"}}
+CASE_ENV = {"wakestate-ws1": {"NEOST_WS": "1"}, "picture-shape": {"NEOST_SCALE_DIAG": "1"}}
 # Disquette ouverte par Ctrl+Alt+O (disks/etalons/), cuddly_demos.msa sinon.
 CASE_DISK = {"tos-install": "../../roms/etos192uk.img", "user-rom-selector": "../../roms/etos512uk.img",
              "user-rom-preset": "../../roms/etos512uk.img", "net-disk-decline": "../sting_ethernec.st", "net-disk-plug": "../sting_ethernec.st",
@@ -552,7 +574,7 @@ def video_prg(func, arg):
 
 
 # Trames émulées, en temps réel : les parcours longs d'abord nommés, 420 pour les autres.
-FRAMES = {"paint-tt-export": 2000, "paint-falcon-import": 2000, "paint-tt-smear": 2000, "paint-falcon-doubled": 2000, "paint-falcon-rgb-80": 2000, "paint-falcon-st-vga": 2000, "paint-ste-scroll": 700, "paint-overscan": 700, "paint-tt-256": 2000, "paint-falcon-256": 2000, "paint-falcon-truecolor": 2000, "paint-spectrum": 840, "paint-import": 800, "paint-editor": 900, "paint-raster": 700, "rewind-timeline": 700, "wakestate-state": 900, "wakestate-rewind-reset": 1300, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
+FRAMES = {"picture-shape": 700, "language-falcon": 1500, "paint-tt-export": 2000, "paint-falcon-import": 2000, "paint-tt-smear": 2000, "paint-falcon-doubled": 2000, "paint-falcon-rgb-80": 2000, "paint-falcon-st-vga": 2000, "paint-ste-scroll": 700, "paint-overscan": 700, "paint-tt-256": 2000, "paint-falcon-256": 2000, "paint-falcon-truecolor": 2000, "paint-spectrum": 840, "paint-import": 800, "paint-editor": 900, "paint-raster": 700, "rewind-timeline": 700, "wakestate-state": 900, "wakestate-rewind-reset": 1300, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
           "record-video": 520, "welcome-megademo": 1500, "game-setup": 650, "saved-game-setup": 520, "mounted-media-lock": 520,
           # Le rendu logiciel sous Xvfb peut présenter moins de trames que l’Atari en 4K.
           "interface-zoom": 1200}
@@ -752,6 +774,8 @@ def run(gui, name, commands, expected, forbidden):
             state = states.get("paint-" + tag, {})
             if tuple(state.get(k) for k in ("undo","redo","paused")) != tuple(map(str, (undo,redo,paused))):
                 errors.append(f"import {tag} : historique ou pause incorrects")
+    if name == "picture-shape":
+        errors += shape_checks("\n".join(log.splitlines()).split("fenetre 12x", 1)[-1].split("\n", 1)[-1])
     if name == "paint-editor":
         errors += paint_checks(log)
     if name in VIDEO_PRG and any("state paint-native" in c for c in commands):
@@ -960,6 +984,23 @@ def paint_st_format_checks(log, name, pictures):
         if tuple(state.get(k) for k in ("undo", "redo", "paused", "machine")) != (str(undo), str(redo), str(paused), "falcon"):
             e.append(f"import Falcon {tag} : {state}")
     return e
+
+
+def shape_checks(log):
+    """Forme mesurée sur l'image affichée, et place reprise à chaque choix."""
+    errors, seen = [], []
+    for area_w, area_h, w, h, cols, rows in re.findall(
+            r"\[scale\] fenetre (\d+)x(\d+), image (\d+)x(\d+) px ecran pour ([\d.]+) colonnes et ([\d.]+) lignes", log):
+        area_w, area_h, w, h, cols, rows = map(float, (area_w, area_h, w, h, cols, rows))
+        ratio = (w / cols * (640 if cols > 480 else 320)) / (h / rows * 200)   # moyenne résolution : 640 colonnes
+        seen.append(round(ratio, 2))
+        if abs(w - area_w) > 1 and abs(h - area_h) > 1:
+            errors.append(f"forme {ratio:.2f} : image {w:.0f}x{h:.0f} plus petite que la place {area_w:.0f}x{area_h:.0f}")
+    seen = [r for i, r in enumerate(seen) if i == 0 or r != seen[i - 1]]        # changement de résolution : même forme
+    want = [1.40, 1.22, 1.33, 1.47, 1.50, 1.60, 1.78, 1.40, 1.60]
+    if len(seen) != len(want) or any(abs(a - b) > 0.011 for a, b in zip(seen, want)):
+        errors.append(f"formes affichées {seen} au lieu de {want}")
+    return errors
 
 
 def paint_checks(log):

@@ -1,6 +1,6 @@
 # Cpu68k
 
-> God node · 338 connections · `src/core/Cpu68k.hpp`
+> God node · 342 connections · `src/core/Cpu68k.hpp`
 
 **Community:** [Community 27](Community_27.md)
 
@@ -23,6 +23,7 @@
 - psgInstrWords_ `EXTRACTED`
 - psgPrevInstrClock_ `EXTRACTED`
 - aciaPrevInstrClock_ `EXTRACTED`
+- oneInstruction_ `EXTRACTED`
 
 ### method
 - .run() `EXTRACTED`
@@ -45,7 +46,7 @@
 - .parseCore() `EXTRACTED`
 - Cpu68k::addAciaWaitCycles() `EXTRACTED`
 - .addPsgWaitCycles() `EXTRACTED`
-- *…and 142 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 144 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - appInit() `INFERRED`
@@ -62,13 +63,13 @@
 - run() `INFERRED`
 - retro_run() `INFERRED`
 - .read8Slow() `INFERRED`
-- drawHeatMapWindow() `INFERRED`
 - drawMenuBar() `INFERRED`
+- drawHeatMapWindow() `INFERRED`
+- .stepInstruction() `INFERRED`
 - logState() `INFERRED`
 - Machine::onHbl() `INFERRED`
-- .stepInstruction() `INFERRED`
 - Machine::wireCrossbar() `INFERRED`
-- *…and 142 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 143 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

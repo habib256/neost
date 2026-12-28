@@ -1,60 +1,52 @@
 # Community 139
 
-> 31 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **HayesModem.cpp** (41 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::poll()** (15 connections) — `src/net/HayesModem.cpp`
-- **.sendResult()** (13 connections) — `src/net/HayesModem.hpp`
-- **.execute()** (12 connections) — `src/net/HayesModem.hpp`
-- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
-- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
-- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
-- **.out()** (8 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::pollRing()** (8 connections) — `src/net/HayesModem.cpp`
-- **.dropIncoming()** (7 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::hangUp()** (7 connections) — `src/net/HayesModem.cpp`
-- **.hangup()** (7 connections) — `src/net/HayesModem.hpp`
-- **string** (7 connections)
-- **dial_** (6 connections) — `src/net/HayesModem.hpp`
-- **.onDtr()** (6 connections) — `src/net/HayesModem.hpp`
-- **.sendInfo()** (6 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::answer()** (6 connections) — `src/net/HayesModem.cpp`
-- **.busy()** (6 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::dtrDropped()** (6 connections) — `src/net/HayesModem.cpp`
-- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
-- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
-- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
-- **.dtrDropped()** (3 connections) — `src/net/HayesModem.hpp`
-- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
-- *... and 6 more nodes in this community*
+- **** (60 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80** (39 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float_status** (37 connections) — `src/io/SoftFloatFpsp.hpp`
+- **packFloatx80()** (27 connections) — `src/io/SoftFloatFpsp.hpp`
+- **propagateFloatx80NaNOneArg()** (25 connections) — `src/io/SoftFloatFpsp.hpp`
+- **extractFloatx80Exp()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
+- **extractFloatx80Frac()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
+- **extractFloatx80Sign()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float_raise()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_etox()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_logn()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float64_to_floatx80()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_lognp1()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_sinh()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **resetPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **setPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float32_to_floatx80()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_add()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_etoxm1()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_mul()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_tan()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_acos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_asin()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_atan()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_cos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 56](Community_56.md) (31 shared connections)
-- [Community 170](Community_170.md) (13 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 551](Community_551.md) (4 shared connections)
-- [Community 120](Community_120.md) (3 shared connections)
-- [Community 196](Community_196.md) (3 shared connections)
-- [Community 183](Community_183.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 827](Community_827.md) (2 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
+- [Community 15](Community_15.md) (16 shared connections)
+- [Community 905](Community_905.md) (3 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 750](Community_750.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `src/io/SoftFloatFpsp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 114 (76%)
-- INFERRED: 36 (24%)
+- EXTRACTED: 469 (97%)
+- INFERRED: 15 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

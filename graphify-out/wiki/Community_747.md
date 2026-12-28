@@ -4,29 +4,36 @@
 
 ## Key Concepts
 
-- **Mode** (7 connections) — `src/util/PaintImage.cpp`
-- **Span** (6 connections) — `src/util/PaintImage.cpp`
-- **.pixels()** (2 connections) — `src/util/PaintImage.cpp`
-- **size_t** (2 connections)
-- **height** (1 connections) — `src/util/PaintImage.cpp`
-- **planes** (1 connections) — `src/util/PaintImage.cpp`
-- **width** (1 connections) — `src/util/PaintImage.cpp`
-- **count** (1 connections) — `src/util/PaintImage.cpp`
-- **first** (1 connections) — `src/util/PaintImage.cpp`
-- **offset** (1 connections) — `src/util/PaintImage.cpp`
+- **Memo** (12 connections) — `src/core/DisasmNav.hpp`
+- **Listing::Listing()** (4 connections) — `src/core/DisasmNav.cpp`
+- **.clear()** (4 connections) — `src/core/DisasmNav.hpp`
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **Decoder** (1 connections)
+- **dataWords** (1 connections) — `src/core/DisasmNav.hpp`
+- **kCap** (1 connections) — `src/core/DisasmNav.hpp`
+- **known** (1 connections) — `src/core/DisasmNav.hpp`
+- **uncertain** (1 connections) — `src/core/DisasmNav.hpp`
 
 ## Relationships
 
-- [Community 191](Community_191.md) (5 shared connections)
+- [Community 693](Community_693.md) (1 shared connections)
+- [Community 406](Community_406.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/PaintImage.cpp`
+- `src/core/DisasmNav.cpp`
+- `src/core/DisasmNav.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

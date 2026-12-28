@@ -58,6 +58,11 @@ bool testSccBreak() {
         check(!(loop.rr(0)&1) && !(loop.rr(0)&4),"interrupted frame omitted from RX and CTS retains TDR");
         loop.wr(5,0xea);loop.sched.runTo(170);
         check((loop.rr(0)&1),"CTS assertion resumes intact TDR after BREAK");
+        // [B] UM0109 p.98 : en parité impaire, ce caractère nul porte Parity Error (RR1 D4) ; paire ou sans, non.
+        for (int wr4 : {0x05, 0x07, 0x04}) {
+            Rig p(c);p.s.setLoopback(true);p.wr(4,wr4);p.wr(3,0xe1);p.wr(5,0xfa);p.wr(5,0xea);
+            check((p.rr(0)&1) && ((p.rr(1)&0x10)!=0)==(wr4==0x05),"BREAK end null flags parity error only with odd parity");
+        }
         Rig reset(c);reset.tx(0x71);reset.sched.runTo(10);reset.wr(5,0x78);reset.wr(9,c?0x40:0x80);reset.sched.runTo(100);
         check(reset.out.empty() && (reset.rr(0)&4),"reset clears suspended BREAK frame");
     }

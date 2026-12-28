@@ -1,27 +1,29 @@
 # Community 840
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Link** (6 connections) — `tests/dsp56001_logic.cpp`
-- **.dspSsiPlayRequest()** (1 connections) — `tests/dsp56001_logic.cpp`
-- **.dspSsiRecordFrame()** (1 connections) — `tests/dsp56001_logic.cpp`
-- **frames** (1 connections) — `tests/dsp56001_logic.cpp`
-- **play** (1 connections) — `tests/dsp56001_logic.cpp`
+- **Fault** (7 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k::lastFault()** (3 connections) — `src/core/Cpu68k.cpp`
+- **addr** (1 connections) — `src/core/Cpu68k.hpp`
+- **pc** (1 connections) — `src/core/Cpu68k.hpp`
+- **valid** (1 connections) — `src/core/Cpu68k.hpp`
+- **vector** (1 connections) — `src/core/Cpu68k.hpp`
+- **write** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 163](Community_163.md) (1 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/dsp56001_logic.cpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

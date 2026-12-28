@@ -1,6 +1,6 @@
 # Community 117
 
-> 22 nodes
+> 24 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,8 @@
 - **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
 - **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
 - **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.setSndintLevel()** (4 connections) — `src/io/Mfp.hpp`
 - **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
 - **.adcSamplesPsg()** (3 connections) — `src/core/Crossbar.hpp`
 - **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
@@ -30,15 +32,15 @@
 ## Relationships
 
 - [Community 133](Community_133.md) (7 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 764](Community_764.md) (2 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 151](Community_151.md) (3 shared connections)
 - [Community 77](Community_77.md) (2 shared connections)
 - [Community 131](Community_131.md) (2 shared connections)
 - [Community 114](Community_114.md) (2 shared connections)
+- [Community 334](Community_334.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
 - [Community 802](Community_802.md) (2 shared connections)
-- [Community 593](Community_593.md) (2 shared connections)
 - [Community 183](Community_183.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 
@@ -49,11 +51,12 @@
 - `src/core/Machine.cpp`
 - `src/core/PsgAdcTap.hpp`
 - `src/io/Dsp56001.hpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (60%)
-- INFERRED: 26 (40%)
+- EXTRACTED: 41 (58%)
+- INFERRED: 30 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

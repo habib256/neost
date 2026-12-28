@@ -8,6 +8,8 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "gui/StKeys.hpp"
+#include "core/Bus.hpp"
+#include "core/TosLanguage.hpp"
 #include "util/Log.hpp"
 
 #include <cstdio>
@@ -208,6 +210,16 @@ uint8_t symbolicForCountry(uint32_t cp) {
             break;
     }
     return symbolicDefault(cp);
+}
+
+void followTos(const Bus& bus) {
+    static int frames = 0;
+    if (++frames < 25) return;
+    frames = 0;
+    const int c = tosKeyboardCountry(bus);
+    if (c < 0 || c == g_kbdCountry) return;
+    g_kbdCountry = c;
+    std::fprintf(stderr, "[kbd] keyboard of the loaded TOS: %s, %s\n", languageName(c), keyboardName(c));
 }
 
 // Lit le pays du TOS chargé dans son en-tête ROM (mot os_conf à $1C, pays =

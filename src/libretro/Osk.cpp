@@ -18,9 +18,8 @@
 //      (relevé du 2026-12-02 sur roms/) : trois tables de 128 octets consécutives,
 //      non shiftée, shiftée, verrouillage majuscules (celles que rend Keytbl, XBIOS 16),
 //      reconnaissables à Esc ($1B) en 1, Backspace ($08) en $0E, Tab ($09) en $0F,
-//      Return ($0D) en $1C, espace en $39. La PREMIÈRE paire trouvée est la bonne sur
-//      tous ces TOS ; TOS 4.04 (multilingue) porte plusieurs claviers et la première
-//      paire est l'américaine — [F] le Falcon choisit le sien par la NVRAM, non lue ici.
+//      Return ($0D) en $1C, espace en $39. EmuTOS 512 Ko et TOS 4 portent plusieurs
+//      claviers : celui en service est désigné par le triplet Keytbl en RAM (oskFollowTos).
 //      Les codes 1 et 2 d'EmuTOS FR en $1A sont ses touches mortes (circonflexe, tréma :
 //      [C] même position que ^ et ¨ = $B9 dans TOS 1.04 FR).
 //  Caractères : jeu de l'Atari ST, converti en Unicode pour la police intégrée.
@@ -35,6 +34,8 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "libretro/Osk.hpp"
+
+#include "core/TosLanguage.hpp"
 
 #include <algorithm>
 #include <array>
@@ -291,9 +292,9 @@ bool looksLikeKeytbl(const std::vector<uint8_t>& b, std::size_t o) {
            b[o + 0x1C] == 0x0D && b[o + 0x39] == 0x20;
 }
 
-Legends readLegends(const std::vector<uint8_t>& rom) {
+Legends readLegends(const std::vector<uint8_t>& rom, std::size_t from = 0) {
     Legends l;
-    for (std::size_t o = 0; o + 256 <= rom.size(); ++o) {
+    for (std::size_t o = from; o + 256 <= rom.size(); ++o) {
         if (!looksLikeKeytbl(rom, o) || !looksLikeKeytbl(rom, o + 128)) continue;
         if (rom[o + 0x02] == rom[o + 128 + 0x02]) continue;   // pas une paire normal/shift
         std::copy_n(rom.begin() + std::ptrdiff_t(o), 128, l.norm.begin());
@@ -334,6 +335,8 @@ struct State {
 
 State g;
 Legends g_leg;
+std::vector<uint32_t> g_keySets;           // jeux de tables de la ROM, vide si les légendes sont imposées
+int g_keySet = -1;
 OskHost g_host;
 bool g_defaultBinding = true;
 bool g_pauseOnHelp = true;
@@ -771,6 +774,17 @@ void oskReset(const std::vector<uint8_t>& rom) {
     g_lastW = g_lastH = 0;
     g.cursor = uint8_t(kInitialCursor);
     g_leg = readLegends(rom);
+    g_keySets = findKeyTables(rom);
+    g_keySet = -1;
+    validateCursor();
+}
+
+void oskFollowTos(const std::vector<uint8_t>& rom, uint32_t romBase, const std::vector<uint8_t>& ram) {
+    if (g_keySets.size() < 2) return;
+    const int active = activeKeyTables(g_keySets, romBase, ram.data(), ram.size());
+    if (active < 0 || active == g_keySet) return;
+    g_keySet = active;
+    g_leg = readLegends(rom, g_keySets[std::size_t(active)]);
     validateCursor();
 }
 
@@ -778,6 +792,7 @@ bool oskSetLegends(const std::vector<uint8_t>& rom) {
     const Legends legends = readLegends(rom);
     if (!legends.fromRom) return false;
     g_leg = legends;
+    g_keySets.clear();
     validateCursor();
     return true;
 }

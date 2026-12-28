@@ -76,8 +76,8 @@
 - CompDiskCatalog `EXTRACTED`
 - consumeProfileRequests() `INFERRED`
 - drawMenuBar() `INFERRED`
-- DesktopPointer `EXTRACTED`
 - applyRequests() `INFERRED`
+- DesktopPointer `EXTRACTED`
 - CrtParams `EXTRACTED`
 - paletteCommands() `INFERRED`
 - VideoWriteLog `EXTRACTED`

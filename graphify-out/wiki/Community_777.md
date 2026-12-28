@@ -1,10 +1,11 @@
 # Community 777
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
+- **.atcLines()** (5 connections) — `src/core/Cpu68k.hpp`
 - **busError** (1 connections) — `src/core/Cpu68k.hpp`
 - **ci** (1 connections) — `src/core/Cpu68k.hpp`
 - **fc** (1 connections) — `src/core/Cpu68k.hpp`
@@ -15,8 +16,9 @@
 
 ## Relationships
 
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
 - [Community 26](Community_26.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
@@ -24,8 +26,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

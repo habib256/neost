@@ -6,9 +6,9 @@ Les valeurs de NeoST ci-dessous viennent de sondes locales, sans lancement des p
 
 | Question | Première référence | Ce qui permettrait de conclure |
 |---|---|---|
-| Le 68000 profite-t-il de la phase laissée par l’instruction précédente ? | [A] [Dio sur STE](#68000-sur-ste) | Comparer chaque paire en RAM à la somme des deux mesures isolées. |
-| Que place le 68000 sur la pile lors d’une faute ? | [A] [Quatre tables de Dio](#exceptions-du-68000-sur-ste) | Comparer le PC, le code de faute et l’IR pour la même instruction et le même opérande fautif. |
-| Quel est le coût des écritures du BLITTER sur Mega STE ? | [A] [Retour BLITTIME de DarkLord](#blittime-sur-mega-ste) | Comparer les témoins registres et RAM dans les trois modes du CPU. |
+| Le 68000 profite-t-il de la phase laissée par l’instruction précédente ? | [A] [Dio sur STE](#68000-sur-ste) | [Accord sur 957 cases](#résultats-de-neost-sur-les-tables-de-dio). Il reste à rejouer les paires. |
+| Que place le 68000 sur la pile lors d’une faute ? | [A] [Quatre tables de Dio](#exceptions-du-68000-sur-ste) | [Accord sur le PC, l’IR et le code de faute](#résultats-de-neost-sur-les-tables-de-dio), TAS corrigé. |
+| Quel est le coût des écritures du BLITTER sur Mega STE ? | [A] [Retour BLITTIME de DarkLord](#blittime-sur-mega-ste) | Accord sur les 390 mesures. Il reste les blits partagés, absents du banc. |
 | Combien de temps la RAM du Falcon occupe-t-elle le bus ? | [A] redpixel et ijor, [p484195](https://www.atari-forum.com/viewtopic.php?p=484195#p484195) | Comparer les fronts CPUCLK de début et fin, en séparant le cavalier, la fréquence et le maître du bus. |
 | Quand la couleur apparaît-elle après DE sur le Falcon ? | [A] [Quatre captures RGB de redpixel](#fronts-du-videl-en-rgb) | Compter les fronts montants de DOTCK entre DE et G5 sur une mire unie. |
 | Le Mega STE exécute-t-il la boucle du test à la bonne vitesse ? | [A] bullis1 et AtariZoll, [indices HWTST](#mega-ste-et-hwtst) | Relever la phase des VBL et l’état du cache avec la même boucle en RAM. |
@@ -75,6 +75,32 @@ Les valeurs extrêmes et les astérisques sont conservés. [F] Rejouer les deux 
 avec le même registre d’index, le même déplacement et le même point de faute avant
 de généraliser un écart. Le [source du testeur](https://www.atari-forum.com/viewtopic.php?p=243250#p243250)
 reste distinct des tables publiées.
+
+### Résultats de NeoST sur les tables de Dio
+
+`tests/dio_ste_logic.cpp` rejoue les tables dans `neost-selftest` depuis le 28 décembre 2026,
+sur un STE simulé. `tools/gen_dio_cases.py` produit les cas à partir des fichiers locaux.
+9 751 contrôles, aucun échec.
+
+| Table | Cas rejoués | Résultat |
+|---|---:|---|
+| Durées et phases | 957 | Même durée et même phase que sur le STE |
+| Erreurs d’adresse | 856 | Même PC, même IR, même code. Durée au même décalage constant de 4 cycles |
+| Erreurs de bus | 801 | Même PC, même IR, même code. Durée au même décalage constant de 4 cycles |
+
+[F] Ce décalage constant viendrait de l’étalonnage de Dio, qui soustrait un gestionnaire dont
+il ne donne pas la durée. Sa source le confirmerait.
+
+Trois défauts de NeoST sont apparus et ont été corrigés :
+
+- l’attente d’une erreur d’adresse suivait la trame au lieu de la précéder, d’où quatre cycles de trop ;
+- le PC empilé par `TAS` sur une faute de lecture comptait les mots d’extension ;
+- le délai de l’erreur de bus était de 60 horloges d’attente au lieu de 64.
+
+Hors du compte, parce que NeoST en diffère ou que le relevé n’est pas exploitable :
+
+- six opérations `.L` immédiates vers un opérande `.L` ;
+- 55 fautes tardives, où Dio signale un débordement de ligne dans son chronométrage ;
 
 ## Timer B et diagnostic Atari
 
@@ -333,6 +359,17 @@ et zéro NOP. Conversion avec la fréquence nominale de 12 288 coups MFP par sec
 | 63 · Mêmes écritures en RAM | 7,0234 | 6,5193 | 5,0068 |
 | 10 · Écritures de destination | 18,5470 | 18,0453 | 18,0354 |
 | 19 · Lecture-modification-écriture immédiate | 17,5461 | 17,5411 | 17,5362 |
+
+**Résultat de NeoST, 28 décembre 2026.** `python3 tools/run_blittime.py` lance le même programme
+([étalon](../disks/etalons/blittime/README.txt)) et compare les 390 mesures :
+
+| Régime | Pire écart |
+|---|---:|
+| Interruptions minimales, trois modes | 0,09 % |
+| Sous TOS, 8 MHz | 0,33 % |
+
+L’Hatari d’Anima s’en écarte de 23 % au pire, sur les écritures de registres à 16 MHz avec cache.
+Le banc est entièrement en HOG : il ne dit rien des blits partagés avec le CPU.
 
 Commencer par les deux témoins à vide pour isoler le coût des E/S. `32-BLITTIME/mesures.tsv`
 donne les comptes matériels et les deux colonnes de comparaison. Les [résultats d’Anima](https://github.com/AnimaInCorpore/STEArcade/blob/efcfad1c022b3e6190c349b5267c1c1c6ca46926/docs/blittime.md#L183-L210)

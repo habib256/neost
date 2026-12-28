@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **StrWriter.h** (58 connections) — `extern/moira/Moira/StrWriter.h`
-- **Ea** (31 connections) — `extern/moira/Moira/StrWriter.h`
+- **Ea** (30 connections) — `extern/moira/Moira/StrWriter.h`
 - **Av** (9 connections) — `extern/moira/Moira/StrWriter.h`
 - **Imu** (6 connections) — `extern/moira/Moira/StrWriter.h`
 - **ImPacked** (5 connections) — `extern/moira/Moira/StrWriter.h`
@@ -33,10 +33,11 @@
 
 ## Relationships
 
-- [Community 2](Community_2.md) (36 shared connections)
-- [Community 215](Community_215.md) (5 shared connections)
+- [Community 2](Community_2.md) (35 shared connections)
+- [Community 215](Community_215.md) (3 shared connections)
 - [Community 0](Community_0.md) (2 shared connections)
 - [Community 28](Community_28.md) (2 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
@@ -45,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 181 (100%)
+- EXTRACTED: 180 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

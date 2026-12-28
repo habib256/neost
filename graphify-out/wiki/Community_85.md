@@ -1,40 +1,66 @@
 # Community 85
 
-> 6 nodes
+> 63 nodes
 
 ## Key Concepts
 
-- **Disque dur GEMDOS (émulation HD façon Hatari)** (7 connections) — `docs/IMPLEMENTED.md`
-- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
-- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
-- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
-- **function** (2 connections)
+- **.read8()** (43 connections) — `src/io/Scc.hpp`
+- **.write8()** (39 connections) — `src/io/Scc.hpp`
+- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **Rig** (11 connections) — `tests/scc_serial_logic.cpp`
+- **ErrorModeRig** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **Rig** (11 connections) — `tests/selftest_scc.cpp`
+- **testSccRxErrorMode()** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
+- **testSccStatusModes()** (7 connections) — `tests/scc_status_modes_logic.cpp`
+- **testSccSync()** (6 connections) — `tests/scc_sync_logic.cpp`
+- **scc_rx_error_mode_logic.cpp** (6 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.lockError()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_extended_read_logic.cpp`
+- **.pending()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.pending()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.pop()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.vector()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.rr()** (4 connections) — `tests/scc_serial_logic.cpp`
+- **.wr()** (4 connections) — `tests/scc_serial_logic.cpp`
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [Community 68](Community_68.md) (7 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 834](Community_834.md) (1 shared connections)
-- [Community 461](Community_461.md) (1 shared connections)
-- [Community 711](Community_711.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 756](Community_756.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 233](Community_233.md) (1 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
+- [Community 24](Community_24.md) (22 shared connections)
+- [Community 899](Community_899.md) (13 shared connections)
+- [Community 242](Community_242.md) (9 shared connections)
+- [Community 593](Community_593.md) (9 shared connections)
+- [Community 510](Community_510.md) (4 shared connections)
+- [Community 151](Community_151.md) (4 shared connections)
+- [Community 167](Community_167.md) (3 shared connections)
+- [Community 609](Community_609.md) (3 shared connections)
+- [Community 632](Community_632.md) (3 shared connections)
+- [Community 580](Community_580.md) (3 shared connections)
+- [Community 377](Community_377.md) (3 shared connections)
+- [Community 401](Community_401.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
-- `src/web/main_web.cpp`
+- `src/io/Scc.hpp`
+- `tests/scc_extended_read_logic.cpp`
+- `tests/scc_rx_error_irq_logic.cpp`
+- `tests/scc_rx_error_mode_logic.cpp`
+- `tests/scc_serial_logic.cpp`
+- `tests/scc_status_modes_logic.cpp`
+- `tests/scc_sync_logic.cpp`
+- `tests/selftest_scc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (61%)
-- INFERRED: 9 (39%)
+- EXTRACTED: 102 (53%)
+- INFERRED: 90 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

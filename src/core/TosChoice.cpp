@@ -62,9 +62,7 @@ bool tosRunsMachine(const TosInfo& t, MachineType m) {
     return false;
 }
 
-namespace {
-// Rang du TOS d'origine de la machine : plus petit = préféré.
-int versionRank(MachineType m, uint16_t ver) {
+int tosVersionRank(MachineType m, uint16_t ver) {
     static const uint16_t kSt[]      = { 0x0104, 0x0102, 0x0100 };
     static const uint16_t kSte[]     = { 0x0162, 0x0106, 0x0206, 0x0205 };
     static const uint16_t kMegaSte[] = { 0x0206, 0x0205 };
@@ -76,7 +74,6 @@ int versionRank(MachineType m, uint16_t ver) {
     for (int i = 0; i < n; ++i) if (t[i] == ver) return i;
     return n;
 }
-}  // namespace
 
 int pickTosForMachine(MachineType m, const TosInfo* cur, const std::vector<TosInfo>& cands) {
     int best = -1;
@@ -93,7 +90,7 @@ int pickTosForMachine(MachineType m, const TosInfo* cur, const std::vector<TosIn
         } else if (c.ntsc) {
             s += 100;                       // inconnu : PAL, la référence des étalons
         }
-        s += versionRank(m, c.ver);
+        s += tosVersionRank(m, c.ver);
         if (best < 0 || s < bestScore) { best = static_cast<int>(i); bestScore = s; }
     }
     return best;

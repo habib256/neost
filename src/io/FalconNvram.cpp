@@ -46,7 +46,7 @@ bool FalconNvram::loadBatteryImage(std::string_view hex) {
 // et EmuTOS, qui prend le mot tel quel ([C] bios/screen.c screen_init_mode, master du
 // 2026-12-04), démarre aussi en ST basse au lieu d'un mode de 2 couleurs.
 // Les autres octets sont ceux d'une NVRAM configurée, pas ceux de la table de reset : format
-// de date $11 '.' et initiateur SCSI $87 ([D] Hatari, défaut de nvram.c), délai de démarrage
+// de date $11 '.' et initiateur SCSI $87 ([D] Hatari nvram.c:166 @ 36a8acf0), délai de démarrage
 // nul (octet 24, en secondes, attendu en $E00986-$E00A4E ; la table de reset et Hatari y
 // mettent $20 = 32 s, que NeoST épargne aux bancs).
 // [F] Le contenu d'une NVRAM sortie d'usine (programmée en usine ou vierge) n'est pas

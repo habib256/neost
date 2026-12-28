@@ -1,6 +1,6 @@
 # Community 576
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.setAutoStart()** (4 connections) — `src/io/GemdosHd.hpp`
 - **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
+- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
 - **time_t** (3 connections)
 - **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
@@ -23,11 +24,11 @@
 
 - [Community 17](Community_17.md) (7 shared connections)
 - [Community 464](Community_464.md) (6 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 705](Community_705.md) (2 shared connections)
 - [Community 98](Community_98.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
 - [Community 49](Community_49.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 764](Community_764.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
 
 ## Source Files
 
@@ -37,8 +38,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 21 (66%)
-- INFERRED: 11 (34%)
+- EXTRACTED: 21 (60%)
+- INFERRED: 14 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

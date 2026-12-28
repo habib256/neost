@@ -1,43 +1,45 @@
 # Community 620
 
-> 8 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (10 connections) — `docs/HATARI_MAPPING.md`
-- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
-- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
-- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
-- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::armCommonBootForTest()** (3 connections) — `src/io/Ikbd.cpp`
-- **size_t** (2 connections)
+- **LibraryEntry** (17 connections) — `src/gui/MediaPages.cpp`
+- **GameSetup** (11 connections) — `src/gui/MediaPages.hpp`
+- **optional** (2 connections)
+- **string** (1 connections)
+- **label** (1 connections) — `src/gui/MediaPages.hpp`
+- **machine** (1 connections) — `src/gui/MediaPages.hpp`
+- **mem** (1 connections) — `src/gui/MediaPages.hpp`
+- **compatibility** (1 connections) — `src/gui/MediaPages.cpp`
+- **compilation** (1 connections) — `src/gui/MediaPages.cpp`
+- **key** (1 connections) — `src/gui/MediaPages.cpp`
+- **media** (1 connections) — `src/gui/MediaPages.cpp`
+- **mountedAlias** (1 connections) — `src/gui/MediaPages.cpp`
+- **rel** (1 connections) — `src/gui/MediaPages.cpp`
+- **title** (1 connections) — `src/gui/MediaPages.cpp`
+- **titleKey** (1 connections) — `src/gui/MediaPages.cpp`
 
 ## Relationships
 
-- [Community 38](Community_38.md) (7 shared connections)
-- [Community 7](Community_7.md) (4 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 558](Community_558.md) (1 shared connections)
-- [Community 413](Community_413.md) (1 shared connections)
-- [Community 242](Community_242.md) (1 shared connections)
-- [Community 203](Community_203.md) (1 shared connections)
-- [Community 764](Community_764.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 4](Community_4.md) (5 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 878](Community_878.md) (1 shared connections)
+- [Community 300](Community_300.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `src/gui/MediaPages.cpp`
+- `src/gui/MediaPages.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (66%)
-- INFERRED: 11 (34%)
+- EXTRACTED: 27 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

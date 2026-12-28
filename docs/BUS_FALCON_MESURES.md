@@ -98,10 +98,10 @@ entre deux chargements. Voir `video-ram.tsv`, `coupures.tsv` et `histogrammes.ts
 [F] Une frontière de page tous les **4 Kio** expliquerait cette périodicité. La phase
 64 est relative au premier transfert observé. Pour trancher, décaler la base vidéo
 de quatre octets à largeur constante et rechercher une avance d’un long, en sondant
-également l’adresse. Dans `src/core/Videl.cpp`, `Videl::ramWait16` réserve deux horloges
-plus une par long, sans réouverture de page. Les 16 et 19 horloges ci-dessus excluent
-l’entrée et la sortie de la rafale. Relever DTACK en parallèle avant d’en déduire
-une pénalité pour le 68030.
+également l’adresse. Les 16 et 19 horloges ci-dessus excluent l’entrée et la sortie de
+la rafale. La pénalité pour le maître du bus se lit ailleurs, dans la [loi du retard](#loi-du-retard).
+Depuis le 28 décembre 2026, NeoST coupe une rafale à chaque multiple de 4 Kio et lui
+ajoute trois horloges (`src/core/FalconRam.hpp`).
 
 ### Essai discriminant sur la base vidéo
 
@@ -150,6 +150,16 @@ Le signal de demande seul conduirait à compter une rafale en trop par ligne.
 Les histogrammes bruts et `demandes.tsv` permettent de vérifier le filtrage.
 Sans HSYNC ou DE sur les mêmes voies, la phase absolue par rapport à HDB reste à mesurer.
 
+### Dates des demandes
+
+Le modèle de NeoST (`Videl::ramOccupation`) suit ces relevés depuis le 28 décembre 2026.
+La première demande précède le DE affiché, la deuxième vient 27 horloges de 16 MHz après.
+Les suivantes tombent tous les 17 longs affichés, soit environ 43 horloges ou 2,70 µs en
+VGA 256 couleurs. Le RAS suit la demande de 4 horloges.
+`testRamSharing` (`tests/videl_logic.cpp`) compare les dates du modèle à la capture, à
+0,13 µs près. [F] L’avance de la première demande sur DE vaut dans le modèle le retard de
+la broche DE sur HDB plus deux pixels. Une capture portant DE et VREQ en VGA la fixerait.
+
 ## Rafraîchissement en ST-RAM
 
 [A] redpixel, Falcon030, août 2025, [horloges et bus STE](https://www.atari-forum.com/viewtopic.php?p=484120#p484120),
@@ -194,11 +204,75 @@ précéder. Cette statistique conditionnelle donne une distance entre signaux. E
 mesure ni le surcoût isolé du rafraîchissement, ni la provenance de chaque accès.
 Les adresses et les demandes vidéo ne sont pas toutes présentes sur ces voies.
 
-Dans `src/core/Cpu68k.cpp`, `refreshWait16` utilise une période de 250 et une durée de
-8 horloges [F]. La période diffère des mesures. Pour régler la durée et les reports,
-comparer des accès identiques en décalant la phase du rafraîchissement, en présence
-puis en l’absence de rafales vidéo. Vérifier les histogrammes avant de rejouer NemBench.
-Remplacer seulement 250 par 192 augmenterait la charge du modèle sans valider le coût.
+Jusqu’à la 0.7.9, NeoST comptait 8 horloges toutes les 250 [F]. Il suit maintenant la
+période relevée et la loi ci-dessous.
+
+## Loi du retard
+
+[A] Relecture du 28 décembre 2026 de deux captures de redpixel : ID 7 pour les accès du
+68030, ID 15 pour le blitter en HOG. Soit `x` la date de l’AS↓ d’un accès, comptée en
+horloges de 16 MHz depuis le RAS↓ d’une occupation de la RAM, et `D` la durée de celle-ci.
+
+| Date de l’accès | Retard |
+|---|---|
+| `−2 ≤ x < D` | `D − x`, donc `D + 2` au plus |
+| Plus tôt | Aucun. L’occupation suit l’accès, et l’accès suivant attend `D + 1` ou `D + 2` |
+| Plus tard | Aucun |
+
+`D` vaut 4 pour un rafraîchissement, `n + 3` pour une rafale de `n` longs, et trois de
+plus si elle change de page. Une demande qui arrive pendant l’attente est servie à la
+suite, en entier, pour `D + 2` horloges de plus. Les intervalles entre deux AS↓ du
+blitter montrent ces sommes :
+
+| Occupations rencontrées | Intervalle relevé en horloges |
+|---|---|
+| Aucune | 5 |
+| Rafraîchissement | 10 à 11 |
+| Rafale de 7 longs | 16 à 17 |
+| Rafale de 7 et rafraîchissement | 22 à 23 |
+| Rafale de 17 longs | 26 à 27 |
+| Rafale de 17 et rafraîchissement | 32 à 33 |
+| Rafale de 17, rafraîchissement et rafale de 17 | 54 à 55 |
+
+Après un accès plus avancé, le suivant attend `D + 1` dans 81 % des 212 314 rafales
+isolées et 80 % des 38 963 rafraîchissements isolés. Le code est dans `src/core/FalconRam.hpp`.
+
+**Contrôles**
+
+| Banc | Falcon réel [A] | NeoST avant | NeoST |
+|---|---:|---:|---:|
+| Blitter en HOG, VGA 256 couleurs, horloges par accès | 8,220 | — | 8,166 |
+| NemBench, lecture, écart en 2 couleurs | 0 | — | −0,9 % |
+| NemBench, écriture, écart en 2 couleurs | 0 | — | +0,2 % |
+| NemBench, lecture, écart en True Color | 0 | +11,0 % | +1,2 % |
+| NemBench, écriture, écart en True Color | 0 | +6,4 % | +1,3 % |
+| NemBench, copie, écart en 2 couleurs et en True Color | 0 | — | 0,0 % et +1,0 % |
+
+La ligne du blitter n’est pas indépendante : la loi vient en partie de la même capture ID 15.
+En lecture et en écriture, NemBench l’est : aucun de ces temps n’a servi au réglage. La copie, elle, a choisi le
+recouvrement de `MOVE.L (An)+,(An)+` : une horloge, celle du manuel sans attente ([B] MC68030 UM § 11.3.4), entre 0
+(−5,3 %) et 2 (+5,4 %). La même horloge vaut pour les deux modes, et le TT ne bouge pas.
+
+### Processeur à 8 MHz
+
+[A] Même relecture sur les ID 8 et 11. Chaque capture isole environ 5 300 rafales de 17 longs, 2 700 de 7
+et 10 400 rafraîchissements. Les dates restent en horloges de 16 MHz.
+
+| Date de l’accès | Retard |
+|---|---|
+| `−3 ≤ x < D` | `D − x`, arrondi au nombre pair inférieur |
+| Plus tôt | Aucun. Le RAS↓ est reporté à 10 horloges au moins après l’AS↓, et l’accès enchaîné attend `D` |
+| Plus tard | Aucun |
+
+L’arrondi vient de l’horloge du processeur, qui vaut deux horloges de 16 MHz. Une demande arrivée pendant
+l’attente coûte encore `D + 2`. Aucun des 1,4 million d’accès de chaque capture ne dure moins de
+**quatre horloges de 8 MHz** entre deux AS↓ ; NeoST en comptait trois jusqu’à la 0.7.9.
+
+Le score CoreMark publié à 8 MHz (3,17 en 16 couleurs, [A] rapporté) est à −5 % en RGB 640 × 200, comme les quatre
+modes à plans à 16 MHz. Le relevé ne nomme pas le moniteur. RGB est déduit de cet accord [F] : en VGA 640 × 480,
+l’écart serait de −13 %. [Détail](PERFORMANCE.md#recouvrement-des-instructions-du-68030). Tranché par le même essai avec le mode vidéo noté.
+
+[F] Les deux lois viennent d’un seul Falcon, en VGA 256 couleurs.
 
 ## Blitter continu avec et sans cache
 
@@ -237,6 +311,25 @@ pour 64 AS↓, dans la boucle de scrutation de ce programme. Sans cache, les deu
 cas isolés restent dans la table. Le couple 65 + 63 donne une cible pour la fenêtre
 de reprise déjà prévue par `Blitter::noteCpuBusAccess` et `armPreStartWindow`.
 Il ne démontre ni sa durée exacte ni un changement du registre de version.
+
+### Prise et restitution du bus
+
+[A] Mêmes captures ID 16 et 17, relues le 28 décembre 2026 sur 24 346 concessions.
+Valeurs les plus fréquentes, en horloges de 16 MHz.
+
+| Intervalle | Horloges |
+|---|---:|
+| Dernier AS↓ du CPU → BR↓ | 3 |
+| Dernier AS↓ du CPU → BGACK↓ | 7 |
+| BGACK↓ → premier AS↓ du blitter | 5 |
+| BGACK↑ → premier AS↓ du CPU | 2 |
+
+Avec le cache, 64 accès du CPU alternent avec 64 du blitter. Sans cache, 75 % des
+concessions valent 63 accès après 65 du CPU. [F] Lecture proposée : le 68030 a déjà lancé un
+accès quand BR tombe, et le blitter le compte. NeoST applique ces délais au Falcon à 16 MHz
+(`Blitter::noteCpuBusAccess`, `src/core/Blitter.cpp`). Le délai entre l’écriture de BUSY et la
+prise du bus ne repose que sur une occurrence (ID 15). [F] À 8 MHz, les valeurs du ST
+restent en place, faute de capture.
 
 ## Contrôles tirés du forum Exxos
 
@@ -364,10 +457,15 @@ du CSV et comparer la sortie à `sans-dtack.tsv`.
 
 [B] Atari, [MegaST Bus](https://mikrosk.github.io/doitarchive/doit_st/030b.htm),
 9 mai 1991, section BERR. Le délai de 64 horloges concerne le déclenchement de BERR.
-La largeur d’AS inclut aussi la réaction du processeur. Elle ne justifie pas à elle
-seule de modifier les 60 horloges supplémentaires de `kBerrTimeoutWait` dans
-`src/core/Cpu68k.cpp`. Il reste à sonder BERR et CLK sur une carte saine et à
-programmer un accès connu. Ne pas généraliser cette mesure au Mega STE ou au Falcon.
+La largeur d’AS inclut aussi la réaction du processeur.
+
+Depuis le 28 décembre 2026, `kBerrTimeoutWait` (`src/core/Cpu68k.cpp`) vaut 64 horloges
+d’attente au lieu de 60, ce qui porte l’accès à 68. Cette capture n’en est pas la seule
+raison. [A] Les [801 erreurs de bus chronométrées par Dio](ATARI_FORUM_MESURES.md#résultats-de-neost-sur-les-tables-de-dio)
+sur STE tombent alors au même décalage constant que ses 856 erreurs d’adresse, qui ne
+comptent aucun délai de bus. Avec 60, les deux familles s’écartaient de quatre cycles.
+Il reste à sonder BERR et CLK sur une carte saine avec un accès connu. Ne pas
+généraliser cette mesure au Mega STE ou au Falcon.
 
 ## Refaire les comptages
 

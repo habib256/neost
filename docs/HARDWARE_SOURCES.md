@@ -45,9 +45,9 @@ fragiles. Il ne valide ni le contenu de la source ni son application à une autr
 
 | Point du code | Observation sur le Falcon030 de redpixel [A] | Ce qui reste à vérifier [F] |
 |---|---|---|
-| `refreshWait16` dans `src/core/Cpu68k.cpp` | [Période moyenne du rafraîchissement](BUS_FALCON_MESURES.md#rafraîchissement-en-st-ram) de 192 horloges à 16 MHz, 96 à 8 MHz | Isoler le coût pour le CPU avant de modifier le délai. `run_nembench.py` compare le débit global. |
-| `Videl::ramWait16` | [Trois horloges supplémentaires](BUS_FALCON_MESURES.md#position-des-coupures) entre les CAS extrêmes sur les rafales coupées | [Décaler la base vidéo](BUS_FALCON_MESURES.md#essai-discriminant-sur-la-base-vidéo) pour tester la frontière supposée de 4 Kio. |
-| `Blitter::noteCpuBusAccess` | [Séquences de 65 puis 63 accès](BUS_FALCON_MESURES.md#blitter-continu-avec-et-sans-cache) sans cache, copie continue | Dater la reprise par BR, BGACK et AS. Le [test du STE](BUS_FALCON_MESURES.md#dma-et-blitter-du-st) porte sur une autre machine. |
+| `falcon_ram::refreshAt` dans `src/core/FalconRam.hpp` | [192 horloges en moyenne](BUS_FALCON_MESURES.md#rafraîchissement-en-st-ram) à 16 MHz, 96 à 8 MHz, 4 horloges d’occupation | La gigue de 28 horloges au plus n’est pas modélisée. |
+| `falcon_ram::wait`, `Videl::ramOccupation` | [Loi du retard](BUS_FALCON_MESURES.md#loi-du-retard) et [coupures de page](BUS_FALCON_MESURES.md#position-des-coupures) | [Décaler la base vidéo](BUS_FALCON_MESURES.md#essai-discriminant-sur-la-base-vidéo) pour tester la frontière supposée de 4 Kio. |
+| `Blitter::noteCpuBusAccess` | [Prise et restitution du bus](BUS_FALCON_MESURES.md#prise-et-restitution-du-bus), séquences 64 + 64 et 65 + 63 | Le délai de départ n’a qu’une occurrence. À 8 MHz, aucune capture. |
 
 ## Inventaire initial
 
@@ -348,9 +348,8 @@ garderait que les cas stables, jugés qualitativement (plans décalés ou non). 
 Un fait isolé s'y ajoute, de grade [A] en une phrase. Steven Seagal a mis à 1 le bit 0 de
 `$FF820A` (synchro externe) sur un STE avec un moniteur CRT : « instant black display, reset
 necessary » ([atari-forum p=291746](https://www.atari-forum.com/viewtopic.php?p=291746)). NeoST
-mémorise et relit ce bit sur STE, d'après la feuille 10 du ST-4081 ([B], `Shifter.cpp:1997`). Je
-n'ai trouvé en revanche aucun effet de ce bit sur l'image ST/STE : c'est un écart probable, à
-confirmer.
+mémorise et relit ce bit sur STE, d'après la feuille 10 du ST-4081 ([B]). Depuis le 2026-12-28,
+un bit tenu toute la trame y donne un écran noir (`tests/external_sync_logic.cpp`).
 
 ### Le son : loi de volume YM et fréquence DMA
 
@@ -429,7 +428,8 @@ machines :
 
 - **ST, Mega ST et Mega STE** : 1,92 à 8 MHz ;
 - **Mega STE à 16 MHz** : 2,12 sans cache, 3,62 avec ;
-- **Falcon** : 3,17 à 8 MHz en 16 couleurs, 5,38 à 16 MHz en True Color, 6,49 à 16 MHz en ST haute ;
+- **Falcon** : 3,17 à 8 MHz en 16 couleurs, 6,35 à 16 MHz en 16 couleurs et 5,38 en True Color (Christian Zietz, message n° 79) ;
+  6,49 à 16 MHz en ST haute et 5,12 en 256 couleurs (Arthur, message n° 50). Aucun ne nomme le moniteur ;
 - **TT** : 7,80 sur la ligne « TT 68030 @ 16 MHz », 8,70 sur la ligne « Ran from ST-RAM »
   sur un TT sans carte Storm, cache activé. Le message ne précise ni CACR, ni TOS, ni fréquence pour ce second essai. [Relevé de Christian Zietz du 21 février 2019](https://forum.atari-home.de/index.php/topic,15024.msg237339.html)
 

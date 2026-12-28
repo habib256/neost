@@ -35,6 +35,7 @@
 //  voir packaging/licenses/THIRD-PARTY.txt.
 // =============================================================================
 #include "core/Videl.hpp"
+#include "core/FalconRam.hpp"
 #include "util/Env.hpp"
 
 #include <algorithm>
@@ -123,45 +124,71 @@ Videl::LineMode Videl::currentMode() const {
     return m;
 }
 
-// [B] Falcon Service Guide § 2.1.8 : la vidéo retarde DTACK en ST-RAM.
-// [B] SG § 2.1.4, p. PDF 18 : « fast page mode in bursts of 17 32-bit words ».
-// [F] Coût d'une rafale, 3 horloges puis 1 par long : analyse de R. Czuba (CENTEK, RAM_DEBI.TXT rév. D,
-// janv. 1999, dans bench.zip, sha256 3f8f690b…), qui ne cite pas de relevé. Compatible avec les
-// 80 ns de la DRAM qu'il donne (cycle complet de 150 ns, soit 3 horloges de 62,5 ns) et avec le
-// rapport de 0,75 mesuré par NemBench (docs/HARDWARE_SOURCES.md). Tranché par : le même relevé.
-// [F] Phase des demandes : réparties selon les octets lus pendant le DE. [B] VIDEL rév. A5
-// § 4.1 (préliminaire) : une demande part quand un des deux tampons de lecture est vide.
-// Tranché par un relevé des accès à la ST-RAM sur un Falcon.
+// Retard d'un accès à la ST-RAM par la lecture vidéo : loi et durée des rafales dans
+// core/FalconRam.hpp.
+// Dates des rafales d'une ligne. [A] Falcon030 de redpixel, Atari-Forum p486989, p487001, p487008
+// (RGB) et captures VGA du même fil, VREQ et DE relevés à 250 Méch/s, 600 lignes par mode, relus le
+// 2026-12-28 (docs/BUS_FALCON_MESURES.md, § « Dates des demandes ») :
+//   · première demande avant DE : 4,23 µs en 320 pixels RGB, 3,11 en 640, 3,29 en 640 VGA, soit
+//     64 + 18 × (horloges par pixel) de l'horloge de base, à une près, en plans comme en 16 bits.
+//     C'est le retard de DE sur HDB (deDelay) et deux pixels : la lecture part à HDB. [F] En mode ST
+//     et avec d1 = 4 µs, même règle supposée ;
+//   · la deuxième 1,68 à 1,74 µs après, dès que le second tampon est libre : 27 horloges de 16 MHz ;
+//   · les suivantes tous les 17 mots longs AFFICHÉS, comptés du début du DE ([B] VIDEL.A05 § 4.1 :
+//     un tampon vidé redemande) ; celle d'après la dernière rafale reste sans transfert.
+// [A] VLD↑ deux horloges après VREQ quand la mémoire est libre, RAS↓ deux horloges après VLD↑
+// (histogrammes de extern/datasheets/exxos/mesures). [F] ±1 horloge sur leur somme.
 // En mode doublé la grille du VIDEL regroupe deux balayages dans une ligne.
-int Videl::ramWait16(int halfBusCycle) const {
-    if (!beam_ || !frame_.timing.valid) return 0;
+int Videl::ramWait16(int halfBusCycle, int ahead, int cycle) const {
+    const falcon_ram::Occupation o = ramOccupation(halfBusCycle, ahead, cycle);
+    return o.d ? falcon_ram::stall(o.x, o.d, cycle) : 0;
+}
+
+falcon_ram::Occupation Videl::ramOccupation(int halfBusCycle, int ahead, int cycle) const {
+    if (!beam_ || !frame_.timing.valid) return {};
     int line;
     int64_t pos;
     LineTiming lt;
-    if (!locate(beam_(), line, pos, lt) || !lineDisplayed(line)) return 0;
+    if (!locate(beam_(), line, pos, lt)) return {};
     const int copies = frame_.timing.dbl;
-    const int period = 2 * lt.cycles / copies;
-    const int span = std::min(period, 2 * (lt.deEnd - lt.deStart));
+    const int length = 2 * lt.cycles, period = length / copies;
+    int phase = int(2 * pos + halfBusCycle) + ahead;
+    // L'attente cumulée peut franchir la fin de la ligne.
+    if (phase >= length) { phase -= length; lt = lineTiming(++line); }
     // Le DE est centré dans la ligne source pour les lignes doublées.
     const int start = 2 * lt.deStart - (copies - 1) * period / 2;
-    int phase = int(2 * pos + halfBusCycle) - start;
-    if (phase < 0) phase += 2 * lt.cycles;
-    if (phase >= period) phase %= period;
-    if (phase >= span) return 0;
+    const int64_t base = lt.clk25 ? kOsc25Hz : 4 * frame_.busHz;
+    const int cpp = cyclesPerPixel();
+    const int lead = base > 0 ? int((deDelay() + 2 * cpp) * (2 * frame_.busHz) / base) : 0;
+    int rel = phase - start;
+    // Les premières demandes d'un balayage tombent à la fin du précédent.
+    if (rel >= period - lead - cycle) {
+        rel -= period;
+        if (phase - start + lead + cycle >= length) ++line;
+    }
+    if (!lineDisplayed(line)) return {};
+    if (rel >= period - lead - cycle) rel -= period;
     const int y = line - frame_.timing.dispStartLine;
     const LineMode mode = latched_ && latchLine_ == y ? latch_ : currentMode();
-    const int bytes = int(lineFetch(mode));
-    if (!bytes) return 0;
-    constexpr int burst = 17 * 4;
-    const int offset = (phase * bytes / span / burst) * burst;
-    const int begin = (offset * span + bytes - 1) / bytes;
-    const int clocks = 2 + (std::min(burst, bytes - offset) + 3) / 4;
-    const int left = std::min(span, begin + clocks) - phase;
-    if (left > 0) return left;
-    // [B] COMBEL SPEC REV A07 § 2.1 : une demande de la vidéo prolonge aussi le cycle DÉJÀ en cours.
-    const int next = offset + burst;
-    if (next >= bytes || (next * span + bytes - 1) / bytes - phase >= kStallableClocks) return 0;
-    return 2 + (std::min(burst, bytes - next) + 3) / 4;
+    const int longs = int(lineFetch(mode) + 3) / 4;
+    if (longs <= 0) return {};
+    using namespace falcon_ram;
+    const int span = std::min(period, 2 * (lt.deEnd - lt.deStart));
+    const int bursts = (longs + kBurstLongs - 1) / kBurstLongs;
+    constexpr int kSecondRequest = 27, kRequestToRas = 4;
+    // Date de la rafale k, comptée du début du DE.
+    auto date = [&](int k) {
+        return kRequestToRas + (k == 0 ? -lead : k == 1 ? kSecondRequest - lead
+                                                       : int(int64_t(k - 1) * kBurstLongs * span / longs));
+    };
+    // Dernière rafale commencée au plus `cycle` horloges après l'accès.
+    int k = 1 + int(int64_t(std::max(0, rel + cycle - kRequestToRas)) * longs / (int64_t(kBurstLongs) * span));
+    k = std::min(k, bursts - 1);
+    while (k > 0 && date(k) >= rel + cycle) --k;
+    const int n = std::min(kBurstLongs, longs - k * kBurstLongs);
+    const uint32_t page = (lineAddress(std::max(y, linesDone_)) + uint32_t(k * kBurstLongs * 4)) & (kPageBytes - 1);
+    const int duration = n + kBurstOverhead + (page + uint32_t(n) * 4 > kPageBytes ? kPageBreak : 0);
+    return {rel - date(k), duration};
 }
 
 // Octets lus pendant le DE et pas d'une ligne affichée à la suivante. [D] Hatari
@@ -299,11 +326,13 @@ Videl::Layout Videl::layout() const {
     // d2 = 16 pixels (registre de défilement ; 2 µs en mode ST), d3 = 128 / bpp pixels (« 8
     // words » du pipeline, 0 en true color) ; HDE = d − fd − d3 : le DE finit d3 après HDE.
     // Ce tableau redonne exactement les décalages de Hatari en true color et en mode ST (17 et
-    // 21 unités de 2 MHz en ST basse, colonnes 2 et 4 µs), mais 16 pixels et non 18 pour d2 en
-    // plans Falcon : NeoST suit le Cook Book (2 pixels plus à gauche que Hatari). [C] Les tables
-    // de TOS 4.04 le confirment : début du DE ainsi calculé, fin à HDE + d3, le DE couvre
-    // exactement les LWD pixels dans tous les modes RGB, TV et VGA à bordure (selftest
-    // « fin du DE = HDE + d3 »), alors que le retard de Hatari en laisse 2 de moins. Les deux
+    // 21 unités de 2 MHz en ST basse, colonnes 2 et 4 µs), mais 16 pixels et non 18 en
+    // plans Falcon, où d3 compte 2 pixels de plus que le Cook Book. [A] Falcon030 de redpixel,
+    // Atari-Forum p486989, p487001 et p487008, relu le 2026-12-28 : entre DE et l'image, 19 pixels en
+    // 256 couleurs et 1 en True Color, soit 18 d'écart ; ces 18 pixels sont aussi l'écart des HDB
+    // de TOS ([C] $1C et $2E), et l'image tombe au même point des deux modes, 14,952 µs après
+    // HSYNC. NeoST suivait le Cook Book jusque-là, 2 pixels trop à gauche. [C] En 16 couleurs les
+    // HDB de TOS donnent 34 pixels, 128 / 4 + 2. Les deux
     // colonnes d1 et le choix de TOS (bit 8 posé partout sauf en ST compatible RGB/TV, où seul
     // le retard de 4 µs remplit LWD) rattachent le bit 8 de VCO à la rafale de 2 µs : [B]+[C]
     // pour le terme de 64 horloges comme pour le nom du bit ([C] mêmes « 4us Burst » et « 2us
@@ -315,11 +344,8 @@ Videl::Layout Videl::layout() const {
         const int half = (hreg_[1] & 0x1FF) + 2;
         const int hbb = hreg_[2] & 0x1FF, hbe = hreg_[3] & 0x1FF;
         const int hdb = hreg_[4] & 0x1FF;
-        const int base = ((vco_ & 0x100) ? 64 : 128) + (stShifter_ ? 64 : 0);
-        int hdbOff;
-        if (!stShifter_) hdbOff = L.bpp < 16 ? (base + (128 / L.bpp + 16) * cyc) / div + 1
-                                             : (base + 16 * cyc) / div + 1;
-        else hdbOff = (base + (128 / L.bpp + 2) * cyc) / div + 1;
+        const int pipeline = pipelinePixels(L.bpp);
+        const int hdbOff = (deDelay() + pipeline * cyc) / div + 1;
         const int left = hdb - hbe + hdbOff - ((hreg_[4] & 0x200) ? half : 0);
         const int window = (half + hbb - hbe) * ppu;
         // [F] HHT non programmé (moins de 8 unités, mise sous tension) ou fenêtre plus étroite
@@ -374,6 +400,15 @@ Videl::Layout Videl::layout() const {
 // hors DE. [B] SG § 2.2.1.6, p. PDF 38 : HINT- (broche 101) est le « horizontal display enable
 // signal used for Hsync interrupt generation » : le HBL suit donc le DE horizontal, mais le
 // guide ne dit pas quel front interrompt ; tranché par une mesure du HBL sur un Falcon.
+// Retard de la broche DE sur HDB, en horloges de base. [B] VTG Cook Book rév. A2 § 5 : d1, 2 ou 4 µs
+// selon le bit 8 de VCO, puis d2, 16 pixels (2 µs en mode ST). [A] cf. hline.
+int Videl::deDelay() const {
+    return ((vco_ & 0x100) ? 64 : 128) + (stShifter_ ? 64 : 16 * cyclesPerPixel());
+}
+
+// Pixels entre la broche DE et l'image, hors le pixel de sortie commun à tous les modes (sources : layout).
+int Videl::pipelinePixels(int bpp) const { return bpp > 0 && (bpp < 16 || stShifter_) ? 128 / bpp + 2 : 0; }
+
 // Partie horizontale : longueur de ligne et DE, d'après les registres du moment.
 Videl::HLine Videl::hline(int64_t busHz, int dbl) const {
     HLine h;
@@ -394,8 +429,14 @@ Videl::HLine Videl::hline(int64_t busHz, int dbl) const {
     // 1992 : HDB = compte − 1 où l'affichage commence ; HDE = compte où il finit. [D] Hatari :
     // HDE dans la seconde demi-ligne, HDB dans la première sauf bit 9 (seconde demi-ligne
     // de la ligne précédente).
+    // La broche DE monte après d1 + d2 (deDelay), et tombe à HDE. [A] Falcon030 de redpixel,
+    // Atari-Forum p486989, p487001, p487008, 37 000 lignes relues le 2026-12-28 : DE dure 320 ou
+    // 640 pixels exactement, et monte 33 unités (320) ou 49 (640) après HDB, HSS programmé selon TOS
+    // ([C]) et HSYNC pris pour origine. [C] Les tables de TOS 4.04 donnent ainsi un DE de la largeur
+    // affichée (selftest « DE = largeur affichée »), sauf en VGA à 2 couleurs et en True Color, plus larges de
+    // 4 unités (3 pour le mode $0010). Avant le 2026-12-28 le DE partait de HDB : 352 unités pour 320 pixels en 256 couleurs.
     const int hdb = hreg_[4];
-    h.start = (hdb & 0x1FF) + 1 - ((hdb & 0x200) ? half : 0);
+    h.start = (hdb & 0x1FF) + 1 + deDelay() / h.div - ((hdb & 0x200) ? half : 0);
     const int end = half + (hreg_[5] & 0x1FF);
     h.len = end - h.start;
     if (h.len <= 0 || h.len >= h.units) h.len = h.units * 3 / 4;   // [F] DE incohérent
@@ -786,6 +827,7 @@ void Videl::beginFrame(int64_t busHz) {
     latched_ = false;
     latchLine_ = palLine_ = -1;
     palLog_.clear();
+    late_ = {};
     borderStart_ = borderNow_ = borderColor(currentMode(), stPal_.data(), falconPal_.data());
     borderLog_.clear();
     // Horloge externe ($FF820A bit 0) : [C] EmuTOS bios/videl.c vsetsync @ 05285e5, [B]
@@ -872,11 +914,8 @@ void Videl::logBorder() {
 // pixel après pixel pendant l'affichage. [D] Falcon_MiSTer rtl/falcon/falcon_videl.sv
 // @ 03d7ec28 : copie vidéo de la palette lue à chaque pixel. [D] Hatari @ a03cd7c3 rend
 // toute l'image à la VBL (VIDEL_renderScreen) : aucun changement en cours de trame.
-// Position : proportionnelle au temps écoulé dans le DE, comme l'avance du compteur
-// vidéo (counter), si bien qu'un programme qui attend une valeur du compteur change la
-// couleur du pixel correspondant. [F] Retard du pipeline entre la lecture d'un mot et la
-// sortie de son pixel, et étincelle de la RAM simple port : non modélisés ; tranchés par une
-// capture sur un Falcon.
+// Position : proportionnelle au temps écoulé dans le DE, moins le retard entre DE et la sortie du pixel
+// (cf. logPalette). [F] Étincelle de la RAM simple port : non modélisée ; tranchée par une capture sur un Falcon.
 // Mode (profondeur, palette ST ou Falcon, banque, largeur lue $FF8210, défilement fin) :
 // latché au début du DE de chaque ligne ; une écriture pendant le DE vaut pour la ligne
 // suivante. [D] Falcon_MiSTer @ 03d7ec28 latche « all horizontal registers and the mode »
@@ -908,13 +947,47 @@ void Videl::latchMode() {
     latched_ = true;
 }
 
+// [A] Le pixel sort 19 horloges de pixel après DE en 256 couleurs et 1 en True Color (Falcon030 de redpixel,
+// Atari-Forum p486989 à p487008). La table de couleurs est lue en fin de chaîne : en True Color, sans table, il ne reste
+// qu'une horloge. Une écriture au cycle t colore donc le pixel qui sort à t, pas celui dont DE est à t.
+// [F] Que l'écriture agisse sur ce pixel même : tranché par un raster vertical capturé sur un Falcon.
 void Videl::logPalette(uint16_t slot, uint16_t before, uint16_t after) {
-    int y = 0, x = 0;
-    if (before == after || !beamInDe(y, x)) return;
+    late_.from = -1;
+    const Timing& t = frame_.timing;
+    const Layout& L = frame_.layout;
+    if (before == after || !beam_ || !t.valid || !L.valid || t.cyclesPerLine <= 0) return;
+    const int64_t fc = beam_();
+    if (fc < 0) return;
+    const int64_t de = t.lineEndCycle - t.lineStartCycle;
+    const int y = linesDone_;
+    // Pixel de la ligne active `line` qui sort maintenant.
+    auto pixel = [&](int line) {
+        const int64_t start = int64_t(t.dispStartLine + line) * t.cyclesPerLine + t.lineStartCycle;
+        return floorDiv64((fc - start) * L.xsize, de) - paletteLag();
+    };
+    // Ligne déjà rendue à la fin de son DE, dont la fin sort encore.
+    if (late_.y >= 0 && late_.y == y - 1) {
+        const int64_t x = pixel(late_.y);
+        if (x < late_.n) late_.from = int(std::max<int64_t>(x, 0));
+    }
+    // Ligne en cours : avant son premier pixel, l'écriture vaut pour toute la ligne.
+    if (y >= t.displayLines) return;
+    const int64_t x = pixel(y);
+    if (x < 0 || x >= L.xsize) return;
     if (palLine_ != y) { palLog_.clear(); palLine_ = y; }
     // Borne de sûreté : un 68030 à 16 MHz écrit au plus quelques centaines de registres
     // pendant un DE (128 µs au plus en mode doublé) ; au-delà, la ligne garde sa fin.
     if (palLog_.size() < kMaxPalWrites) palLog_.push_back({int16_t(x), slot, before, after});
+}
+
+void Videl::repaintLate() {
+    if (late_.from < 0) return;
+    const Layout& L = frame_.layout;
+    uint32_t* row = picture_.data() + size_t(L.top + late_.py) * size_t(picW_) + L.left;
+    std::array<uint32_t, 256> colors;
+    buildColors(late_.mode, stPal_.data(), falconPal_.data(), colors);
+    for (int x = late_.from; x < late_.n; ++x) row[x] = colors[lateIdx_[size_t(x)]];
+    late_.from = -1;
 }
 
 void Videl::renderLine(int y, const uint8_t* ram, std::size_t ramSize) {
@@ -962,10 +1035,16 @@ void Videl::renderRow(int py, uint32_t addr, const LineMode& m, bool replay, con
     // Ligne de la cadence de la trame : ses pixels sont ceux de l'image. Sinon (grille ligne à
     // ligne, cf. startLine) : la ligne est rendue à part puis posée au temps.
     const bool direct = !lt || lineIsFrame(*lt);
+    late_.y = -1;
+    late_.n = 0;
     std::array<uint32_t, kMaxWidth> buf;
     renderPixels(direct ? row + L.left : buf.data(), addr, m, replay, ram, ramSize,
                  direct ? -1 : std::clamp<int>(lt->pixels, 0, kMaxWidth));
-    if (direct) return;
+    // [F] Une ligne de géométrie propre (rendue à part) ne reprend pas ses derniers pixels.
+    if (direct) {
+        if (lt && late_.n > 0) { late_.y = L.interlace ? (py - field_) / 2 : py; late_.py = py; }
+        return;
+    }
     const Timing& t = frame_.timing;
     int x0 = 0, x1 = 0;
     lineSpan(*lt, x0, x1);
@@ -974,6 +1053,40 @@ void Videl::renderRow(int py, uint32_t addr, const LineMode& m, bool replay, con
     for (int x = x0; x < x1; ++x) {
         const int64_t i = floorDiv64((D + int64_t(x - L.left) * dl) * lt->pixDen, dl * lt->pixNum);
         row[x] = buf[size_t(std::clamp<int64_t>(i, 0, std::max(0, lt->pixels - 1)))];
+    }
+}
+
+// Couleur de chaque indice d'une ligne de mode `m`, hors True Color.
+void Videl::buildColors(const LineMode& m, const uint16_t* stp, const uint8_t* fp,
+                        std::array<uint32_t, 256>& colors) const {
+    const int bpp = bppOf(m);
+    const bool mono = monitor_ == Monitor::Mono;
+    // Banque de 16 couleurs (SPSHIFT bits 3-0). [B] « Sparrow video chip specification »
+    // rév. A5 (Atari, E. Dariel et M. Segal, 19-12-91, publiée par M. Kropáček, techpubs
+    // WP/SPARROW/VIDEL.A05), § 4.5 : « The Four Bank bits out of the SP Shift Mode register
+    // (FF8266), can be used in less than 8 color planes modes, for selecting one out of 16
+    // color groups » : 1 et 4 plans Falcon (le mode 2 plans passe par $FF8260 et la palette
+    // ST). [D] Falcon_MiSTer @ 03d7ec28 ne l'applique qu'en 4 plans, Hatari jamais. [F] La
+    // spécification précède le VIDEL livré.
+    const unsigned first = (bpp < 8 && !m.stShifter) ? (m.spshift & 15u) * 16 : 0;
+    if (mono) {
+        // [B] Toolkit v1.1 Hardware.12 : la broche 4 porte la sortie monochrome 1 bit du
+        // mode haute résolution ST, aux niveaux du ST. Polarité : [B] spécification du
+        // VIDEL rév. A5 § 4.5 : « Bit 0 of address 0 is used during MONO mode for
+        // Inverse/Normal mode selection » ; bit 0 du registre ST 0 à 1 (blanc de TOS,
+        // $777 ou $FFF) : fond blanc. ≠ [D] Hatari conv_st.c:526 @ 36a8acf0 (couleur 0 & $777, règle
+        // gardée par le Shifter du ST) ; les deux s'accordent sur $000 et $FFF. [B] SG
+        // § 2.2.1.3, p. PDF 35, le confirme sur la machine livrée : « inverter for inverse
+        // video controlled by bit 0 of palette register 0 ».
+        const bool inv = (stp[0] & 1) == 0;
+        colors[0] = inv ? 0xFF000000u : 0xFFFFFFFFu;
+        colors[1] = inv ? 0xFFFFFFFFu : 0xFF000000u;
+    } else if (m.stShifter && bpp <= 4) {
+        // [C] EmuTOS use_ste_palette : modes ST basse et 4 couleurs par la palette STE.
+        for (int i = 0; i < 16; ++i) colors[size_t(i)] = steToArgb(stp[i]);
+    } else {
+        // Banque : cf. `first`.
+        for (int i = 0; i < (1 << bpp); ++i) colors[size_t(i)] = falconArgb(fp, first + unsigned(i));
     }
 }
 
@@ -1052,35 +1165,7 @@ void Videl::renderPixels(uint32_t* dst, uint32_t addr, const LineMode& m, bool r
         return;
     }
     std::array<uint32_t, 256> colors;
-    // Banque de 16 couleurs (SPSHIFT bits 3-0). [B] « Sparrow video chip specification »
-    // rév. A5 (Atari, E. Dariel et M. Segal, 19-12-91, publiée par M. Kropáček, techpubs
-    // WP/SPARROW/VIDEL.A05), § 4.5 : « The Four Bank bits out of the SP Shift Mode register
-    // (FF8266), can be used in less than 8 color planes modes, for selecting one out of 16
-    // color groups » : 1 et 4 plans Falcon (le mode 2 plans passe par $FF8260 et la palette
-    // ST). [D] Falcon_MiSTer @ 03d7ec28 ne l'applique qu'en 4 plans, Hatari jamais. [F] La
-    // spécification précède le VIDEL livré.
-    const unsigned first = (bpp < 8 && !m.stShifter) ? (m.spshift & 15u) * 16 : 0;
-    auto build = [&] {
-        if (mono) {
-            // [B] Toolkit v1.1 Hardware.12 : la broche 4 porte la sortie monochrome 1 bit du
-            // mode haute résolution ST, aux niveaux du ST. Polarité : [B] spécification du
-            // VIDEL rév. A5 § 4.5 : « Bit 0 of address 0 is used during MONO mode for
-            // Inverse/Normal mode selection » ; bit 0 du registre ST 0 à 1 (blanc de TOS,
-            // $777 ou $FFF) : fond blanc. ≠ [D] Hatari conv_st.c:526 @ 36a8acf0 (couleur 0 & $777, règle
-            // gardée par le Shifter du ST) ; les deux s'accordent sur $000 et $FFF. [B] SG
-            // § 2.2.1.3, p. PDF 35, le confirme sur la machine livrée : « inverter for inverse
-            // video controlled by bit 0 of palette register 0 ».
-            const bool inv = (stp[0] & 1) == 0;
-            colors[0] = inv ? 0xFF000000u : 0xFFFFFFFFu;
-            colors[1] = inv ? 0xFFFFFFFFu : 0xFF000000u;
-        } else if (m.stShifter && bpp <= 4) {
-            // [C] EmuTOS use_ste_palette : modes ST basse et 4 couleurs par la palette STE.
-            for (int i = 0; i < 16; ++i) colors[size_t(i)] = steToArgb(stp[i]);
-        } else {
-            // Banque : cf. `first`.
-            for (int i = 0; i < (1 << bpp); ++i) colors[size_t(i)] = falconArgb(fp, first + unsigned(i));
-        }
-    };
+    auto build = [&] { buildColors(m, stp, fp, colors); };
     build();
 
     // Plans entrelacés par groupes de 16 pixels, bit 15 à gauche ([B] Toolkit v1.1
@@ -1088,7 +1173,8 @@ void Videl::renderPixels(uint32_t* dst, uint32_t addr, const LineMode& m, bool r
     // ensuite, pour rejouer la palette au pixel.
     const int groups = int(fetch) / (2 * bpp);
     const int scroll = bpp < 16 ? (m.scroll & 15) : 0;
-    std::array<uint8_t, kMaxWidth> idx;
+    static_assert(kMaxWidth <= int(std::tuple_size<decltype(lateIdx_)>::value), "lateIdx_ trop court");
+    auto& idx = lateIdx_;
     int n = 0;
     for (int g = scroll / 16; n < N && g < groups; ++g) {
         const uint8_t* p = src + size_t(g) * size_t(2 * bpp);
@@ -1112,6 +1198,8 @@ void Videl::renderPixels(uint32_t* dst, uint32_t addr, const LineMode& m, bool r
     }
     for (; x < n; ++x) dst[x] = colors[idx[size_t(x)]];
     fill(dst + n, N - n, bc);
+    late_.n = n;
+    late_.mode = m;
 }
 
 void Videl::finishFrame() {
@@ -1138,13 +1226,14 @@ int64_t floorDiv(int64_t a, int64_t b) {
 // ln × cycles par ligne + début du DE + (x − bordure gauche) × durée du DE / largeur.
 // Une couleur journalisée au cycle t colore les pixels dont le temps la suit, ce qui
 // prolonge la règle de la palette rejouée dans le DE (x = ⌊(t − début) × largeur / durée⌋).
-// [F] Retard du pipeline entre DE et pixel : celui de la zone active, non mesuré.
+// Le pixel sort paletteLag() pixels après DE (cf. logPalette) : même retard ici.
 void Videl::paintBorderSpan(uint32_t* row, int x0, int x1, int64_t t0) const {
     if (x1 <= x0) return;
     const Timing& t = frame_.timing;
     const Layout& L = frame_.layout;
     const int64_t de = t.lineEndCycle - t.lineStartCycle;
-    auto firstPixel = [&](int32_t te) { return L.left + floorDiv((int64_t(te) - t0) * L.xsize, de); };
+    const int lag = paletteLag();
+    auto firstPixel = [&](int32_t te) { return L.left - lag + floorDiv((int64_t(te) - t0) * L.xsize, de); };
     // Première entrée qui ne s'applique pas encore au pixel x0.
     auto it = std::partition_point(borderLog_.begin(), borderLog_.end(),
                                    [&](const BorderChange& c) { return firstPixel(c.t) <= x0; });
@@ -1359,6 +1448,7 @@ void Videl::write8(uint32_t a, uint8_t v, int width) {
         const uint8_t nv = (i & 3) == 2 ? 0 : uint8_t(v & 0xFC);
         logPalette(uint16_t(0x100 + i), falconPal_[i], nv);
         falconPal_[i] = nv;
+        repaintLate();
         if (i < 4) logBorder();
         return;
     }
@@ -1373,6 +1463,7 @@ void Videl::write8(uint32_t a, uint8_t v, int width) {
         else col = (o & 1) ? uint16_t((c & 0xFF00) | v) : uint16_t((c & 0x00FF) | (v << 8));
         logPalette(uint16_t((o - 0x40) / 2), c, uint16_t(col & 0x0FFF));
         c = col & 0x0FFF;
+        repaintLate();
         if (o < 0x42) logBorder();
         return;
     }
@@ -1482,6 +1573,7 @@ void Videl::serialize(StateArchive& ar) {
     ar(picW_); ar(picH_);
     ar.podVec(picture_);
     if (!ar.loading()) return;
+    late_ = {};
     ar.check(linesDone_ >= 0 && linesDone_ <= 4096 && latchLine_ >= -1 && latchLine_ <= 4096
                  && palLine_ >= -1 && palLine_ <= 4096 && latch_.stShift <= 3 && latch_.scroll <= 15
                  && palLog_.size() <= kMaxPalWrites && borderLog_.size() <= kMaxBorderChanges,

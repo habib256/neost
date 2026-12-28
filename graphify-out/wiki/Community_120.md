@@ -1,60 +1,60 @@
 # Community 120
 
-> 79 nodes
+> 110 nodes
 
 ## Key Concepts
 
 - **main()** (102 connections) — `src/headless/main_headless.cpp`
 - **Rewind** (45 connections) — `src/core/Rewind.hpp`
 - **testMediaState()** (27 connections) — `tests/libretro_frontier_logic.cpp`
+- **Tracer** (23 connections) — `src/core/Tracer.hpp`
 - **.onFrame()** (18 connections) — `src/core/Rewind.hpp`
 - **.blocker()** (17 connections) — `src/core/Rewind.hpp`
-- **handleQuickState()** (15 connections) — `src/gui/AppLoop.cpp`
 - **Rewind.cpp** (15 connections) — `src/core/Rewind.cpp`
 - **.restore()** (14 connections) — `src/core/Rewind.hpp`
 - **.stepBack()** (12 connections) — `src/core/Rewind.hpp`
 - **drawRewindWindow()** (12 connections) — `src/gui/RewindWindow.cpp`
-- **consumeSessionRequests()** (11 connections) — `src/gui/AppLoop.cpp`
+- **Workstation** (10 connections) — `src/Workstation.hpp`
 - **Snap** (9 connections) — `src/core/Rewind.hpp`
 - **.stepTo()** (9 connections) — `src/core/Rewind.hpp`
-- **.count()** (9 connections) — `src/core/Rewind.hpp`
 - **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
-- **parseFalconCpu()** (8 connections) — `src/core/MachineType.hpp`
-- **falconCpuName()** (7 connections) — `src/core/MachineType.hpp`
+- **.configure()** (8 connections) — `src/Workstation.hpp`
 - **Machine** (6 connections)
-- **.render()** (5 connections) — `src/audio/DriveSound.hpp`
 - **.dropIrreversible()** (5 connections) — `src/core/Rewind.hpp`
-- **.onEvent()** (5 connections) — `src/audio/DriveSoundMix.hpp`
+- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
+- **.open()** (5 connections) — `src/core/Tracer.hpp`
 - **.enabled()** (5 connections) — `src/core/Rewind.hpp`
 - **.secondsAgo()** (5 connections) — `src/core/Rewind.hpp`
 - **.setBudget()** (5 connections) — `src/core/Rewind.hpp`
 - **argInt()** (5 connections) — `src/headless/main_headless.cpp`
-- *... and 54 more nodes in this community*
+- **writeFile()** (5 connections) — `tests/libretro_frontier_logic.cpp`
+- **size_t** (5 connections)
+- *... and 85 more nodes in this community*
 
 ## Relationships
 
-- [Community 49](Community_49.md) (27 shared connections)
-- [Community 604](Community_604.md) (23 shared connections)
-- [Community 10](Community_10.md) (15 shared connections)
-- [Community 319](Community_319.md) (10 shared connections)
-- [Community 36](Community_36.md) (10 shared connections)
-- [Community 160](Community_160.md) (9 shared connections)
-- [Community 428](Community_428.md) (7 shared connections)
-- [Community 757](Community_757.md) (7 shared connections)
-- [Community 100](Community_100.md) (7 shared connections)
+- [Community 541](Community_541.md) (19 shared connections)
+- [Community 757](Community_757.md) (17 shared connections)
+- [Community 49](Community_49.md) (16 shared connections)
+- [Community 10](Community_10.md) (16 shared connections)
+- [Community 36](Community_36.md) (11 shared connections)
+- [Community 428](Community_428.md) (8 shared connections)
 - [Community 290](Community_290.md) (7 shared connections)
-- [Community 875](Community_875.md) (6 shared connections)
-- [Community 248](Community_248.md) (4 shared connections)
+- [Community 69](Community_69.md) (7 shared connections)
+- [Community 56](Community_56.md) (6 shared connections)
+- [Community 334](Community_334.md) (5 shared connections)
+- [Community 658](Community_658.md) (5 shared connections)
+- [Community 57](Community_57.md) (4 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.hpp`
+- `src/Workstation.hpp`
 - `src/audio/DriveSoundMix.hpp`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
 - `src/core/Rewind.cpp`
 - `src/core/Rewind.hpp`
-- `src/gui/AppLoop.cpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
 - `src/gui/RewindWindow.cpp`
 - `src/headless/main_headless.cpp`
 - `src/io/Fdc.hpp`
@@ -62,8 +62,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 180 (51%)
-- INFERRED: 173 (49%)
+- EXTRACTED: 204 (56%)
+- INFERRED: 159 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

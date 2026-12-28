@@ -43,6 +43,8 @@
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
 #endif
+#include <windows.h>
+#include <timeapi.h>              // timeBeginPeriod (cf. TimerResolution)
 #endif
 
 #include "core/Machine.hpp"
@@ -64,6 +66,7 @@
 #include "core/Framing.hpp"
 #include "gui/App.hpp"      // état du frontend (ex-globaux g_*)
 #include "gui/CodeWheel.hpp"
+#include "gui/LanguageMenu.hpp"
 #include "gui/ConfigWindow.hpp"   // fenêtre Configuration + fenêtre Disquettes
 #include "gui/CrtUi.hpp"          // presets et réglages des effets CRT
 #include "gui/DebugWindows.hpp"   // hexa, CPU, joystick, débogueur
@@ -152,6 +155,8 @@ struct Frame {
     std::string reqFalconMonitor;                 // Falcon : vga, rgb, tv ou mono
     int reqFalconBootMode = -1;                   // Falcon : mot Vsetmode de démarrage (NVRAM)
     int reqMachinePreset = -1;                    // modèle choisi dans la barre d'outils
+    int reqLanguage = -1;                         // langue choisie à côté (indice de languageMenu)
+    int presetLanguage = -1;                      // pays à écrire dans la NVRAM après la reconstruction
     std::string presetRom;                        // ROM imposée au modèle choisi (démos de l'accueil), vide = choix habituel
     int presetBootMode = -1;                      // Falcon : mot vidéo du modèle, posé après le rebuild
     // Chrome du bureau : posés par une barre, lus par la suivante.
@@ -925,7 +930,7 @@ static void beginDraw(App& A, Frame& F) {
         // À l'arrêt, les traits de l'éditeur de dessin sur la dernière trame (gui/PaintEditor).
         screen.update(painted, width, height);
         neost::displayScale(machine.shifter, screen.sx, screen.sy);
-        screen.stretch = neost::lineStretch(machine.shifter, machine.machineType());
+        screen.stretch = neost::lineStretch(machine.shifter, machine.machineType(), A.cfg.pictureRatio);
     } else {
         // Arrêt du débogueur en milieu de trame (pas à pas, point d'arrêt) : beginFrame a
         // rempli le tampon du fond de bordure, et seules les lignes déjà passées sous le
@@ -956,7 +961,7 @@ static void beginDraw(App& A, Frame& F) {
         if (!keep && !last.empty()) { last.clear(); last.shrink_to_fit(); lastFrames = ~uint64_t(0); }
         screen.update(px, w, h);
         neost::displayScale(machine.shifter, screen.sx, screen.sy);
-        screen.stretch = neost::lineStretch(machine.shifter, machine.machineType());
+        screen.stretch = neost::lineStretch(machine.shifter, machine.machineType(), A.cfg.pictureRatio);
     }
 
     // Session Workstation : FreeMiNT s'éteint (NF_SHUTDOWN) ; la machine reste là, éteinte,
@@ -1190,6 +1195,11 @@ static void drawMenuBar(App& A, Frame& F) {
                                 nullptr, &A.autoZoom)) {
                 cfg.autoZoom = A.autoZoom; saveConfig(A, exeDir, cfg, &machine);
             }
+            // La forme est comprise dans le calcul du zoom (fitScreen) : l'image reprend toute la place à chaque choix.
+            if (ImGui::BeginMenu(ICON_FA_DESKTOP " Picture shape")) {
+                if (drawPictureShape(A)) saveConfig(A, exeDir, cfg, &machine);
+                ImGui::EndMenu();
+            }
             panel("crt");
             settings("Display settings...", kCfgScreen);
             theme::heading("Full screen");
@@ -1404,7 +1414,10 @@ static void drawToolbar(App& A, Frame& F) {
     const float iconW = ImGui::CalcTextSize(ICON_FA_DESKTOP "  ").x;
     const float modelWidth = iconW + std::max(nameW, ImGui::CalcTextSize(model).x)
                            + h + style.FramePadding.x * 2;
-    const bool showModel = width >= pad * 2 + modelWidth + 4 * pitch + transportWidth + 2 * gap;
+    const float langWidth = languageComboWidth();
+    const bool showModel = width >= pad * 2 + modelWidth + gap + langWidth + 4 * pitch + transportWidth + 2 * gap;
+    // Fenêtre étroite : le menu des langues se réduit à sa flèche, comme celui des modèles, puis s'efface.
+    const bool showLang = showModel || width >= pad * 2 + 5 * pitch + transportWidth + 2 * gap;
 
     // À gauche, le modèle et les périphériques les plus utilisés. Choisir un modèle
     // reconstruit la machine et la relance ; la dernière entrée ouvre la page Machine.
@@ -1439,6 +1452,13 @@ static void drawToolbar(App& A, Frame& F) {
         ImGui::SetTooltip(curPreset ? "%s" : "%s (custom settings)", curPreset ? curPreset->note : model);
     if (machineClicked) { A.showCfg = true; A.cfgPage = kCfgMachine; A.cfgFocusReq = true; }
     ImGui::SameLine();
+    if (showLang) {
+        bool openRoms = false;
+        if (const int picked = drawLanguageCombo(A, showModel ? langWidth : buttonWidth, showModel, openRoms); picked >= 0)
+            F.reqLanguage = picked;
+        if (openRoms) { A.showCfg = true; A.cfgPage = kCfgRom; A.cfgFocusReq = true; }
+        ImGui::SameLine();
+    }
     panel(ICON_FA_COMPACT_DISC, "Disk Library", A.showFloppy);
     if (showModel) {
         ImGui::SameLine();
@@ -2582,6 +2602,14 @@ static std::vector<UiCommand> paletteCommands(App& A, Frame& F) {
         add("Model", std::string(preset.label) + " (restarts)", "", [&F, i] { F.reqMachinePreset = int(i); },
             true, A.workstationPreset == preset.id);
     }
+    if (A.workstationPreset.empty()) {
+        const LanguageMenu& languages = languageMenu(A);
+        for (std::size_t i = 0; i < languages.choices.size(); ++i) {
+            const neost::LanguageChoice& c = languages.choices[i];
+            add("Language", std::string(neost::languageName(c.country)) + (c.emuTos ? ", EmuTOS" : ", Atari TOS") + " (restarts)", "",
+                [&F, i] { F.reqLanguage = int(i); });
+        }
+    }
     for (const int percent : neost::pacing::kMachineSpeeds)
         add("Speed", std::to_string(percent) + " %", "", [&A, percent] {
             A.machineSpeed = percent; A.emuNext = std::chrono::steady_clock::now(); }, true, A.machineSpeed == percent);
@@ -3319,9 +3347,6 @@ static void consumeStartRequest(App& A, Frame& F) {
 // Glisser-déposer → requêtes de montage.
 static void handleDrops(App& A, Frame& F) {
     Machine& machine = *A.machine;
-    Config& cfg = A.cfg;
-    const std::string& exeDir = A.exeDir;
-    bool& reqRebuild = F.reqRebuild;
     std::string& reqMount = F.reqMount;
     std::string& reqMountB = F.reqMountB;
     std::string& reqMountCart = F.reqMountCart;
@@ -4046,9 +4071,10 @@ static void applyRequests(App& A, Frame& F) {
         if (F.reqMachinePreset >= 0 && std::size_t(F.reqMachinePreset) < n) {
             const neost::MachinePreset& p = all[F.reqMachinePreset];
             std::string rom = F.presetRom;
+            const int language = currentLanguage(machine);      // le nouveau modèle garde la langue du précédent
             if (rom.empty() || !romLoadable(rom, p.machine))
                 rom = pickRomForPreset(F.cfgUi ? F.cfgUi->romsDir : std::string("roms"), resolveData(cfg.rom, exeDir), p,
-                                       F.cfgUi ? F.cfgUi->userRomsDir : std::string());
+                                       F.cfgUi ? F.cfgUi->userRomsDir : std::string(), language);
             if (rom.empty()) {
                 A.stateMsg = std::string("No TOS for the ") + p.label + " in roms/ or your roms folder"
                            + (p.emuTosOnly ? " (needs EmuTOS 512 KB)" : "");
@@ -4069,6 +4095,8 @@ static void applyRequests(App& A, Frame& F) {
                 saveConfig(A, exeDir, cfg, &machine);
                 F.reqRebuild = true;
                 if (p.machine == MachineType::Falcon && p.falconBootMode) F.presetBootMode = p.falconBootMode;
+                if (neost::TosInfo t; neost::readTosInfo(rom, t) && neost::keyboardInNvram(t, p.machine))
+                    F.presetLanguage = language;
                 if (F.cfgUi) F.cfgUi->pendInit = false;   // la page Machine se recale
                 A.stateMsg = std::string(p.label) + " - " + fs::path(rom).filename().string();
                 A.stateMsgFrames = 240;
@@ -4078,6 +4106,29 @@ static void applyRequests(App& A, Frame& F) {
         }
     }
     F.reqMachinePreset = -1;
+    // Langue choisie : une autre image de ROM (même reconstruction que la page Machine), ou la NVRAM quand le TOS en
+    // service les contient toutes.
+    if (F.reqLanguage >= 0 && A.workstationPreset.empty()) {
+        const LanguageMenu& menu = languageMenu(A);
+        if (std::size_t(F.reqLanguage) < menu.choices.size()) {
+            const neost::LanguageChoice c = menu.choices[std::size_t(F.reqLanguage)];
+            const std::string rom = menu.paths[std::size_t(F.reqLanguage)];
+            std::error_code ec;
+            const bool sameImage = fs::equivalent(rom, resolveData(cfg.rom, exeDir), ec);
+            if (!sameImage) {
+                cfg.rom = rom;
+                F.reqRebuild = true;
+                if (F.cfgUi) F.cfgUi->pendInit = false;         // la page Machine se recale
+            }
+            if (c.nvram) F.presetLanguage = c.country;
+            else if (sameImage) F.reqReset = true;
+            saveConfig(A, exeDir, cfg, &machine);
+            A.stateMsg = std::string(neost::languageName(c.country)) + " - " + fs::path(rom).filename().string();
+            A.stateMsgFrames = 240;
+            std::fprintf(stderr, "[main] language %s: %s\n", neost::languageCode(c.country), fs::path(rom).filename().string().c_str());
+        }
+    }
+    F.reqLanguage = -1;
     // Application des requêtes (en fin de boucle, hors rendu ImGui) :
     if (reqRebuild)   A.applyConfig();       // modèle/RAM/cœur/ROM → reconfig à chaud
     // Résolution du modèle choisi (Falcon) : la reconstruction à froid vient de remettre la
@@ -4090,6 +4141,15 @@ static void applyRequests(App& A, Frame& F) {
         std::fprintf(stderr, "[video] model boot mode %04X written to NVRAM\n", unsigned(F.presetBootMode));
     }
     F.presetBootMode = -1;
+    // Langue de TOS 4 : dans la NVRAM, pour la même raison que le mode vidéo ci-dessus.
+    if (F.presetLanguage >= 0 && storeNvramLanguage(machine, F.presetLanguage)) {
+        machine.reset();
+        saveConfig(A, exeDir, cfg, &machine);
+        std::fprintf(stderr, "[main] language %s written to NVRAM\n", neost::languageCode(F.presetLanguage));
+    }
+    F.presetLanguage = -1;
+    // Clavier de l'hôte : TOS 4 annonce le sien au cours du démarrage.
+    neost::stkeys::followTos(machine.bus);
     // Profil chargé : réseau, clé et ports APRÈS le rebuild, qui vient de poser la
     // cartouche et les disques durs du profil (cf. App::applyPeripherals). Persisté
     // ensuite : un refus (cartouche contre réseau…) a pu remettre un réglage à faux.
@@ -4219,6 +4279,20 @@ static void captureWindow(App& A) {
     }
 }
 
+// Résolution de 1 ms du minuteur de Windows, tant que la boucle tourne. Par défaut Windows réveille un thread
+// endormi par pas d'environ 15,6 ms : sleepUntilNextFrame rentrait trop tard et une image sur deux sautait, environ
+// 30 images par seconde au lieu de 50 (issue n° 48). MidiOutHost fait la même demande pour ses sorties ; les demandes
+// s'additionnent, chacune rend la sienne.
+struct TimerResolution {
+#if defined(_WIN32)
+    const bool raised = ::timeBeginPeriod(1) == TIMERR_NOERROR;
+    TimerResolution() = default;
+    ~TimerResolution() { if (raised) ::timeEndPeriod(1); }
+    TimerResolution(const TimerResolution&) = delete;
+    TimerResolution& operator=(const TimerResolution&) = delete;
+#endif
+};
+
 // Présentation : sommeil jusqu'à l'échéance de la prochaine trame émulée.
 static void sleepUntilNextFrame(App& A) {
     using clock = std::chrono::steady_clock;
@@ -4240,6 +4314,7 @@ static void sleepUntilNextFrame(App& A) {
 // Chaque phase est une fonction ci-dessus ; l'ordre des appels EST celui de
 // l'ancienne boucle d'un seul tenant.
 void appLoop(App& A) {
+    [[maybe_unused]] const TimerResolution timerResolution;
     GLFWwindow* const window = A.window;
     using FocusClock = std::chrono::steady_clock;
     auto focusDeadline = FocusClock::time_point::max();

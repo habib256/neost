@@ -5,6 +5,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "gui/ConfigWindow.hpp"
+#include "gui/StScreenView.hpp"
 #include "gui/SettingsIndex.hpp"
 
 #include <algorithm>
@@ -163,12 +164,20 @@ static void scanRoms(const std::string& romsDir, const std::string& userDir, std
     }
 }
 
+void scanTosImages(const std::string& romsDir, const std::string& userDir, std::vector<std::string>& paths,
+                   std::vector<neost::TosInfo>& infos) {
+    std::vector<fs::path> ok;
+    scanRoms(romsDir, userDir, ok, infos);
+    for (const fs::path& p : ok) paths.push_back(p.string());
+}
+
 // TOS d'un modèle de la barre d'outils : la règle est dans le cœur (pickTosForPreset :
 // TOS d'Atari d'origine, à défaut l'EmuTOS de sa taille, pays de la ROM courante).
 std::string pickRomForPreset(const std::string& romsDir, const std::string& curRom,
-                             const neost::MachinePreset& p, const std::string& userRomsDir) {
+                             const neost::MachinePreset& p, const std::string& userRomsDir, int country) {
     neost::TosInfo cur;
     const bool haveCur = neost::readTosInfo(curRom, cur);
+    if (country >= 0) { cur.country = country; cur.ntsc = country == 0; }
     std::vector<fs::path> ok;
     std::vector<neost::TosInfo> infos;
     scanRoms(romsDir, userRomsDir, ok, infos);
@@ -488,16 +497,17 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         if (!ui.romAutoNote.empty())
             ImGui::TextColored(theme::palette().info, ICON_FA_INFO_CIRCLE " %s", ui.romAutoNote.c_str());
         ImGui::Separator();
-        // Socket MC68881 du Mega STE (cf. Fpu.hpp), coprocesseur facultatif du Falcon
+        // Carte SFP004 du Mega ST, socket MC68881 du Mega STE (cf. Fpu.hpp), coprocesseur facultatif du Falcon
         // (--fpu du headless) ; le TT a toujours le sien. Ailleurs il n'y a rien à
         // peupler et « not found » est le comportement fidèle.
-        const bool fpuSocket = ui.pendMachine == "megaste" || ui.pendMachine == "falcon";
+        const bool fpuSocket = ui.pendMachine == "megast" || ui.pendMachine == "megaste" || ui.pendMachine == "falcon";
         ImGui::BeginDisabled(!fpuSocket);
         ImGui::Checkbox(ui.pendMachine == "falcon" ? "Populate the FPU socket (Falcon030)"
-                                                   : "Populate the MC68881 FPU socket", &ui.pendFpu);
+                          : ui.pendMachine == "megast" ? "Fit the SFP004 card (MC68881, 16 MHz)"
+                                                       : "Populate the MC68881 FPU socket", &ui.pendFpu);
         ImGui::EndDisabled();
         if (!fpuSocket && ui.pendMachine != "tt")
-            ImGui::TextDisabled("(FPU socket: Mega STE and Falcon030 only)");
+            ImGui::TextDisabled("(FPU: Mega ST, Mega STE and Falcon030 only)");
         // Modèle du coprocesseur du 68030 : MC68882 par défaut, MC68881 au choix.
         if (ui.pendMachine == "tt" || ui.pendMachine == "falcon") {
             ImGui::BeginDisabled(ui.pendMachine == "falcon" && !ui.pendFpu);
@@ -820,6 +830,8 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         // hauteur disponible, les bordures inutilisées sortent du cadre, et une
         // ouverture de bordure (démo overscan) rend le cadre entier.
         if (ImGui::Checkbox("Auto zoom (adaptive framing)", &A.autoZoom)) ui.cfgDirty = true;
+        ImGui::TextDisabled("Picture shape");
+        if (drawPictureShape(A)) ui.cfgDirty = true;
         ImGui::Separator();
         ImGui::TextDisabled("CRT look");
         bool crtChanged = false;

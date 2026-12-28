@@ -465,6 +465,8 @@ FULL = FAST + [
      [sys.executable, str(TOOLS / "run_nembench.py")]),
     ("gembench", "GEMBench 6 contre les temps d'exxos (ST, STE, Mega STE à 8 et 16 MHz, TT, Falcon)",
      [sys.executable, str(TOOLS / "run_gembench.py")]),
+    ("blittime", "Blitter, bus et cache du Mega STE contre les 390 mesures BLITTIME de DarkLord",
+     [sys.executable, str(TOOLS / "run_blittime.py")]),
     ("coremark", "CoreMark contre les scores de machines de série (ST, Mega STE, Falcon, TT)",
      [sys.executable, str(TOOLS / "run_coremark.py")]),
     # Closure (Sync) trame par trame (EmuTOS, 8 s au repos) : le saut d'attente STOP gardait mal la

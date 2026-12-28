@@ -1,27 +1,35 @@
 # Community 730
 
-> 6 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **CustomR** (6 connections) — `src/io/Ikbd.hpp`
-- **CR_AS_COLOR** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_AS_MONO** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_NONE** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_TRANSB2** (1 connections) — `src/io/Ikbd.hpp`
+- **Key** (11 connections) — `src/libretro/Osk.cpp`
+- **keyLabel()** (7 connections) — `src/libretro/Osk.cpp`
+- **usTable()** (3 connections) — `src/libretro/Osk.cpp`
+- **atariToUnicode()** (2 connections) — `src/libretro/Osk.cpp`
+- **flags** (1 connections) — `src/libretro/Osk.cpp`
+- **h** (1 connections) — `src/libretro/Osk.cpp`
+- **label** (1 connections) — `src/libretro/Osk.cpp`
+- **row** (1 connections) — `src/libretro/Osk.cpp`
+- **sc** (1 connections) — `src/libretro/Osk.cpp`
+- **w** (1 connections) — `src/libretro/Osk.cpp`
+- **x** (1 connections) — `src/libretro/Osk.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 586](Community_586.md) (5 shared connections)
+- [Community 328](Community_328.md) (3 shared connections)
+- [Community 385](Community_385.md) (1 shared connections)
+- [Community 404](Community_404.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `src/libretro/Osk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 20 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

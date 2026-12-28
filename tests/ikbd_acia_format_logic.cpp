@@ -40,7 +40,7 @@ int testIkbdAciaFormat() {
     {
         Rig r; r.k.write8(2,0x1C); r.at(1024);
         r.k.write8(2,0x16); r.k.write8(0,0xF6);
-        r.at(10240); eq("active TSR finishes during break",r.response(),7168);
+        r.at(10240); eq("active TSR finishes during break",r.response(),7187);
         eq("queued TDR remains full",r.status()&2,0);
         eq("BREAK frame deadline, not a queued transmission",r.s.cyclesUntil(Scheduler::IKBD_TX),1024);
         r.k.write8(0,0x96); r.at(11264);
