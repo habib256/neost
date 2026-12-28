@@ -1319,7 +1319,9 @@ condition `792-795`) : **rien de cela n'est copié**. EmuTOS
 
 Construire `neost-headless` et le web avec l'archive libre de Lockup. Le banc
 utilise la même ROM EmuTOS 512 Ko, le même disque de démarrage, 14 Mio et le
-moniteur RGB pour le natif et Chrome.
+moniteur RGB pour le natif et le navigateur. Le banc initialise les calendriers
+au 1er janvier 2026 à midi, comme le headless. Les horloges avancent ensuite au
+rythme de la machine. Cette date ne s’applique pas à une session web ordinaire.
 
 ```sh
 node tools/check_web_jspi.mjs --only falcontrace --trace-out /tmp/lockup-traces
@@ -1327,9 +1329,13 @@ node tools/check_web_jspi.mjs --only falcontrace --trace-out /tmp/lockup-traces
 
 Ajouter `--trace-desktop` après compilation de `neost` pour faire tourner le
 frontend de bureau comme référence native. Il démarre avec une configuration
-temporaire. Le test Chromium refait ensuite le démarrage avec un rAF à 30 Hz et
+temporaire. Ajouter `--browser firefox` pour utiliser Firefox au lieu de Chrome.
+Le navigateur refait ensuite le démarrage avec un rAF à 30 Hz et
 des pauses de 95 ms sur le fil principal. Le débit de présentation et les
 sous-alimentations audio proviennent du navigateur et sont rapportés à part.
+`stretchedMs` mesure la durée ajoutée par recouvrement sur la sortie audio.
+Un compteur de coupures nul peut donc accompagner une émulation plus lente
+que le temps réel. Les deux navigateurs du banc tournent en sourdine.
 
 Les traces comparent, pour chaque trame émulée, les dates relatives en cycles
 de bus et les valeurs des écritures VIDEL, des transferts DMA audio et des

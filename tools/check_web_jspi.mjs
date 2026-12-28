@@ -323,6 +323,9 @@ function probeSource(cfg) {
     };
     window.addEventListener('neost-ready', () => {
       Module._neost_set_falcon_trace(cfg.falconTrace, cfg.detailFrame || 0);
+      // Les profils de test autorisent la lecture automatique en sourdine.
+      // Ouvrir à la même trame sans livrer de touche au Falcon.
+      unlockAudio();
     }, { once: true });
   }
   if (cfg.hostPauseMs) {
@@ -807,7 +810,7 @@ async function lockupTrace(cdp, base, wasmDir, frames, detail) {
         'rom=' + path.join(ROOT, 'roms/etos512us.img'), 'disk=' + disk,
         'gemdos=' + path.join(tmp, 'Demo'), '',
       ].join('\n'));
-      args = ['--auto', 'DEMO.TOS', '--run-frames', String(frames)];
+      args = ['--auto', 'DEMO.TOS', '--run-frames', String(frames), '--arch-hash-every', String(frames)];
     }
     const nativeLines = await childOutput(exe, args, env);
     const reportDir = argValue('--trace-out', '');
@@ -827,8 +830,6 @@ async function lockupTrace(cdp, base, wasmDir, frames, detail) {
     let same = true;
     for (const [name, host] of [['web', {}], ['web-stressed', { rafHz: 30, hostPauseMs: 95 }]]) {
       await loadPage(cdp, base, '?demo=lockup', { falconTrace: frames, detailFrame: detail, ...host });
-      // Aucun scancode dans la comparaison avec le natif sans entrée clavier.
-      await cdp.send('Runtime.evaluate', { expression: 'unlockAudio()', userGesture: true });
       const end = Date.now() + Math.ceil(frames / 15 + 20) * 1000;
       while (await cdp.ev('__jt.falconCount') < frames && Date.now() < end) await sleep(200);
       const lines = await cdp.ev('__jt.falconLines');
@@ -836,6 +837,8 @@ async function lockupTrace(cdp, base, wasmDir, frames, detail) {
       save(name, lines);
       const stats = await cdp.ev('({ audio: au.ctx?.state, underruns: au.underruns, stretchedMs: Math.round(1000 * au.stretched / au.ctx.sampleRate), pauses: __jt.hostPauses || 0, maxRafGapMs: __jt.ticks.reduce((m, t, i, a) => i ? Math.max(m, t - a[i - 1]) : m, 0) })');
       console.log(`[falcon-trace] ${name}: ${trace.length}/${frames} trames, hôte ${JSON.stringify(stats)}`);
+      if (stats.audio !== 'running' || !Number.isFinite(stats.stretchedMs))
+        throw new Error('Lockup: adaptive audio output did not start');
       const pixels = (line) => line?.split(' ')[6];
       const bootPixels = native.slice(0, active).map((line, i) => pixels(line) !== pixels(trace[i]) ? i + 1 : 0).filter(Boolean);
       if (bootPixels.length) {
@@ -1026,7 +1029,6 @@ async function main() {
       } finally { srvG.close(); }
     }
     if (only.includes('falcontrace')) {
-      if (browser !== 'chrome') throw new Error('the Lockup trace bench uses Chrome CDP');
       const frames = Number(argValue('--trace-frames', '1800'));
       const detail = Number(argValue('--trace-detail', '0'));
       if (!Number.isInteger(frames) || frames < 1 || frames > 100000 ||

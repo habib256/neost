@@ -1435,7 +1435,11 @@ EMSCRIPTEN_KEEPALIVE int neost_set_autostart(const char* program) {
 
 // Arme la trace pour le prochain démarrage. Aucun tampon alloué dans le moteur.
 EMSCRIPTEN_KEEPALIVE void neost_set_falcon_trace(unsigned frames, unsigned detail) {
-    if (g_machine && frames <= 100000) g_machine->bus.falconTrace.configure(frames, detail);
+    if (!g_machine || frames > 100000) return;
+    // Même origine des calendriers que dans main_headless, avant la première trame.
+    // Les secondes émulées continuent ensuite de défiler normalement.
+    if (frames) g_machine->freezeHostClocks();
+    g_machine->bus.falconTrace.configure(frames, detail);
 }
 
 // Émulation joystick au clavier (flèches + Alt droit) : enabled != 0 active,
