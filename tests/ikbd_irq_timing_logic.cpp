@@ -47,7 +47,7 @@ int testIkbdIrqTiming() {
     for (bool transmit : {false, true})
     for (int delay : {0, 1, 3, 4, 40}) {
         Rig rig(transmit);
-        const int64_t deadline = transmit ? 1024 : 10240;
+        const int64_t deadline = transmit ? 1024 : 10267;
         rig.run(deadline + delay);
         check.equal("front GPIP4", rig.mfp.iprb & 0x40, 0x40);
         check.equal("propagation depuis front série", rig.mfp.irqPending(), delay >= 4);
@@ -74,7 +74,7 @@ int testIkbdIrqTiming() {
         Rig rig(transmit);
         rig.mfp.setAciaLineMidi(true);
         rig.mfp.write8(0xFFFA0D, 0);
-        rig.run((transmit ? 1024 : 10240) + 40);
+        rig.run((transmit ? 1024 : 10267) + 40);
         check.equal("MIDI masque nouveau front clavier", rig.mfp.iprb & 0x40, 0);
         if (transmit) rig.ikbd.write8(0, 0x16);
         else rig.ikbd.read8(2);
@@ -85,14 +85,14 @@ int testIkbdIrqTiming() {
     for (bool transmit : {false, true}) {
         Rig rig(transmit);
         rig.mfp.write8(0xFFFA05, 0x10);
-        rig.run((transmit ? 1024 : 10240) + 40);
+        rig.run((transmit ? 1024 : 10267) + 40);
         check.equal("DDR sortie bloque front", rig.mfp.iprb & 0x40, 0);
         check.equal("DDR préserve IRQ ACIA", rig.ikbd.read8(0) & 0x80, 0x80);
     }
     for (bool transmit : {false, true}) {
         Rig rig(transmit);
         rig.ikbd.write8(0, 0x16); // le front série ne doit pas armer d'IRQ
-        rig.run((transmit ? 1024 : 10240) + 40);
+        rig.run((transmit ? 1024 : 10267) + 40);
         check.equal("interruptions ACIA désactivées", rig.mfp.iprb & 0x40, 0);
         rig.live += 20;
         const int64_t access = rig.live;
@@ -109,7 +109,7 @@ int testIkbdIrqTiming() {
         Rig rig(transmit);
         rig.mfp.write8(0xFFFA03, 0x10); // AER montant : IRQ à la lecture RDR
         rig.mfp.write8(0xFFFA0D, 0);
-        rig.run((transmit ? 1024 : 10240) + 40);
+        rig.run((transmit ? 1024 : 10267) + 40);
         check.equal("AER montant ignore assertion", rig.mfp.iprb & 0x40, 0);
         rig.live += 20;
         const int64_t access = rig.live;

@@ -98,8 +98,7 @@ float fixedToSample(int64_t v) {
 
 // -----------------------------------------------------------------------------
 //  Table de conversion DAC 32×32×32 → échantillon. DÉFAUT = table MESURÉE sur un
-//  vrai ST ([D] sound.c:210-212 @ f0736b24 : relevé de tiers, Paulo Simoes, machine et protocole
-//  non documentés ; 16³ interpolée en 32³ par moyennes géométriques) — le
+//  vrai ST ([A] Paulo Simoes, 1040 STF de 1986, protocole et source plus bas ; 16³ interpolée en 32³ par moyennes géométriques) — le
 //  YM_TABLE_MIXING par défaut d'Hatari ([D] configuration.c:807 @ f0736b24) : l'interaction
 //  NON-LINÉAIRE des 3 voies mesurée, pas modélisée. [A] Une voie seule : G. Morris (gwEm), Alive 9 (nov. 2004), Mega ST 2
 //  à l'oscilloscope, même courbe à 0,8 dB près du niveau 2 au 14. NEOST_YM_MIXING=model rebranche
@@ -112,7 +111,9 @@ float fixedToSample(int64_t v) {
 //  la table d'Hatari étant volumetable[C][B][A] → recopie plate 1:1.
 // -----------------------------------------------------------------------------
 namespace {
-// Mesures 4 bits × 3 voies ([D] ym2149_fixed_vol.h:4 @ f0736b24, vendorisé — GPL v2, © 2012 P. Simoes).
+// Mesures 4 bits × 3 voies (ym2149_fixed_vol.h:4 d'Hatari @ f0736b24, vendorisé — GPL v2, © 2012 P. Simoes).
+// [A] Paulo Simoes, 1040 STF de 1986, TOS 1.0, entrée ligne d'un PC : protocole et WAV, Atari-Forum p190278 ; tables brutes,
+// p182287. Ses 4 096 triplets « ST Replay » redonnent cette table à l'unité près (docs/ATARI_FORUM_MESURES.md § YM2149).
 const uint16_t kVolumeTableOriginal[16][16][16] =
 #include "core/ym2149_fixed_vol.h"
 ;

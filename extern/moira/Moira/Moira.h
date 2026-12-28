@@ -228,8 +228,8 @@ protected:
     // p. 11-37 (MOVE : registre ou EA vers Dn/An 2 ; registre vers (An)/(An)+ 3, EA 4 ;
     // vers -(An) 4 ; EA vers (d16,An) et (xxx).W 4, vers (xxx).L et (d8,An,Xn) 6, fea de la
     // source en plus). La colonne 68020 des tables de Moira compte une horloge de plus par
-    // accès mémoire (225 cases sur 9 gestionnaires, relevé du 2026-12-10). [F] Format complet
-    // de l'extension (bit 8) : compté comme le format bref, comme la colonne 68020.
+    // accès mémoire (225 cases sur 9 gestionnaires, relevé du 2026-12-10). Format complet
+    // de l'extension (bit 8) : même base de 6, penaltyCycles ajoute le reste.
     template <Mode M, Size S> static constexpr int feaCache030() {
         if constexpr (M == Mode::DN || M == Mode::AN) return 0;
         else if constexpr (M == Mode::AI || M == Mode::PI) return 3;

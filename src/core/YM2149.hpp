@@ -261,7 +261,7 @@ public:
     void setHpfBypass(bool b) { hpfBypass_ = b; }
     // DAC 8 bits sur le port parallèle (Pro Sound Designer, cf. io/PortDevices.hpp) :
     // les écritures de R15 sont horodatées et rejouées comme un niveau continu ajouté
-    // à la voie YM. [E] R-2R non signé, 128 = repos : affirmé sans source, ici comme dans
+    // à la voie YM. [F] Échelle non signée, 0 à 255 : déduite de sorties TTL, sans schéma du boîtier (tranché par lui), ici comme dans
     // io/PortDevices.hpp. Le HPF aval ôte la composante continue.
     void setPortBDac(bool on, bool fromLoad = false) {
         const bool wasOn = portBDac_;

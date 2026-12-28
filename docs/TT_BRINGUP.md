@@ -324,17 +324,19 @@ chaque cycle physique paie sa durée moins ce que la table de Moira en compte. H
 | E/S | 4 horloges, plus les attentes du MFP et du PSG | [F] |
 | ACIA clavier et MIDI (6850) | 22 à 53 horloges de 32 MHz, fin du cycle sur le front descendant de E | [B] « TT MCU » (techpubs, `MCU.TXT`) : E est une horloge libre de 1 MHz, le cycle s'y synchronise au timing 6800 ; [F] seuil de 22 horloges (déduit de la fiche du MC6850) et phase de E (`Cpu68k::ttAciaClocks`, 2026-12-27) |
 
-[A] rapporté, GEMBench 6 d'exxos (`python3 tools/run_gembench.py`, 2026-12-26). « Sans cache » : jeu TTNOCACH ; « avec » : TT16MED, programme en TT-RAM.
+[A] rapporté, GEMBench 6 d'exxos (`python3 tools/run_gembench.py`, 2026-12-28 ; « avant » : 2026-12-26). « Sans cache » : jeu TTNOCACH ; « avec » : TT16MED, programme en TT-RAM.
 
 | Essai | Sans cache : écart (avant) | Avec caches : écart (avant) |
 | --- | ---: | ---: |
-| Texte, effets, petits caractères, graphiques, défilement, texte justifié | −0,9 à −4,4 % (−32 à −39 %) | +2,3 à +4,2 % (−11 à −32 %) |
-| RAM | +0,7 % (+39,8 %) | +2,6 % (+13 %) |
+| Texte, effets, petits caractères, graphiques, défilement, texte justifié | −2,6 à −4,2 % (−32 à −39 %) | −3,6 à +1,2 % (−11 à −32 %) |
+| RAM | +3,9 % (+39,8 %) | +3,0 % (+13 %) |
 | ROM | +12,2 % (−36,9 %) | −9,0 % (−58,6 %) |
-| Fenêtres GEM | −7,4 % | +20,7 % |
-| Blitting | +13,1 % | +17,2 % |
-| ALT-RAM | | −13,9 % (−30 %) |
+| Fenêtres GEM | −7,4 % | +0,3 % (+20,7 %) |
+| Blitting | +3,3 % (+13,1 %) | −13,5 % (+17,2 %) |
+| ALT-RAM | | −15,1 % (−30 %) |
 | Virgule flottante | −22 % (−67 %) | −51 % (−99 %) |
+
+Le [recouvrement des instructions](PERFORMANCE.md#recouvrement-des-instructions-du-68030) ne joue qu'avec le cache.
 
 Les deux colonnes tirent la ROM en sens opposés : une durée fixe ne suffit pas ([F] recouvrement de la prélecture). La
 virgule flottante avec caches vaut le double de NeoST : le cavalier W101 de cette machine mettrait le coprocesseur à 16 MHz
@@ -589,7 +591,7 @@ sur le canal B du SCC, avec DCD, DTR et RI.
 [B] *TT030 Hardware Reference Manual*, § III.3 et III.4 (p. 13-15 du PDF).
 
 La ligne Ring Indicator du port Modem 2 entre sur GPIP3 du second MFP, active
-basse (`Machine::setTtRingIndicator`). [B] Manuel, p. 30 du PDF (« GPIP3 Ring
+basse (`Machine::setModem2RingIndicator`). [B] Manuel, p. 30 du PDF (« GPIP3 Ring
 Indicator (SCC B) ») ; schéma C301762-001 feuille 6, XBRIRQ sur IO3 de U607.
 La note du § III.3 (p. 14, « bit 6 of the MFP-2 ») contredit la table et le
 schéma, où IO6 porte XRTCIRQ. Le modem Hayes branché sur Modem 2 la pilote : un

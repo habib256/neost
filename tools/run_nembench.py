@@ -19,12 +19,13 @@ CASES = {
 }
 
 
-# Limites de non-régression mesurées avec les rafales du VIDEL et le rafraîchissement
-# (2026-12-26). La copie en monochrome s'est éloignée (3,280 avant), les cinq autres
-# débits se sont rapprochés. En mode strict seules les valeurs sur le fer font foi.
+# Limites de non-régression avec la loi du retard tirée des captures de redpixel (2026-12-28,
+# docs/BUS_FALCON_MESURES.md). Lecture et écriture tombent à 1,3 % du fer dans les deux modes. La copie
+# s'en éloigne (3,212 et 2,566 avant) : une horloge de trop par MOVE.L (An)+,(An)+, que l'ancienne
+# contention, trop faible, masquait. En mode strict seules les valeurs sur le fer font foi.
 BASELINES = {
-    'falcon-mono': (5.493, 6.721, 3.212),
-    'falcon-tc': (4.566, 5.302, 2.566),
+    'falcon-mono': (5.425, 6.673, 3.159),
+    'falcon-tc': (4.161, 5.048, 2.402),
 }
 
 

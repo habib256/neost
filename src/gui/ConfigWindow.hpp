@@ -223,6 +223,9 @@ void drawDiskLibraryWindow(App& A, ConfigUi& ui);
 void drawConfigWindow(App& A, ConfigUi& ui);
 // TOS de `romsDir`, puis du roms/ de l'utilisateur, pour un modèle de la barre d'outils
 // (core/MachinePresets.hpp, pickTosForPreset) : TOS d'Atari d'origine, à défaut l'EmuTOS de
-// sa taille ; "" si aucun.
+// sa taille ; "" si aucun. `country` : langue à garder, à la place du pays de `curRom` (TOS 4 les a toutes).
 std::string pickRomForPreset(const std::string& romsDir, const std::string& curRom,
-                             const neost::MachinePreset& p, const std::string& userRomsDir = {});
+                             const neost::MachinePreset& p, const std::string& userRomsDir = {}, int country = -1);
+// Images TOS lisibles de ces deux dossiers, ajoutées à `paths` et `infos`.
+void scanTosImages(const std::string& romsDir, const std::string& userDir, std::vector<std::string>& paths,
+                   std::vector<neost::TosInfo>& infos);

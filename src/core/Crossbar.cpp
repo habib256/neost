@@ -87,8 +87,9 @@ void Crossbar::reset() {
     // $8921 = $03 (50 kHz STE) : Hatari pose steFreq = 3 en interne sans l'écrire dans le
     // registre ; falconfpga l'écrit. [F] Sans cela, le codec serait muet au départ
     // ($8935 = 0 et $8921 = 0 → « mute condition », Toolkit Sound.10) et le PSG
-    // n'aurait pas de son avant que TOS ne programme le son. La valeur de mise sous
-    // tension se lirait sur le fer ; le moment où TOS 4.04 écrit $8921, dans la ROM.
+    // n'aurait pas de son avant que TOS ne programme le son. Tranché par : $8921
+    // lu à la mise sous tension d'un Falcon. [C] TOS 4.04 : dès la trame 66 du démarrage, $E06350 y pose 3
+    // (50 kHz), $E06406 le mode 0 et $E0661A $8935 = 0 : la valeur ne compte qu'avant.
     irq00_ = 0x05; ctrl01_ = 0;
     trk20_ = 0; mode21_ = 0x03;
     mwMask_ = 0; mwUntil_ = 0;
@@ -198,6 +199,8 @@ Crossbar::RateInfo Crossbar::rate(Source s) const {
     r.divisor = divisorFor(r.clock);
     const int64_t f = r.clock == Clock::Mhz25 ? kOsc25Hz : r.clock == Clock::Mhz32 ? kOsc32Hz
                     : r.clock == Clock::External ? extHz_ : 0;
+    // [A] Falcon030 d'Anima, RATETEST (F030MXDRV @ 2a740695) : prédiviseurs 3, 1 et 2, 24 585,5, 49 171,1 et 32 781 trames
+    // SSI par seconde sur dix secondes, contre 24 585, 49 170 et 32 780 ici.
     if (r.divisor && f) r.hz = double(f) / (256.0 * r.divisor);
     else r.divisor = f ? r.divisor : 0;
     return r;
@@ -552,7 +555,7 @@ void Crossbar::slotExtIn(unsigned slot, int64_t date) {
 
 void Crossbar::slotAdc(unsigned slot, int64_t date) {
     // [B] SG broches du codec : SDOUT porte les deux voies ; gauche d'abord ([D] Hatari
-    // crossbar.c:1904-1915 : synchro de trame sur le mot gauche).
+    // crossbar.c:1904-1915 @ 36a8acf0 : synchro de trame sur le mot gauche).
     if (slot == 0) {
         int16_t l = 0, r = 0;
         if (adcInput) adcInput(date, l, r);

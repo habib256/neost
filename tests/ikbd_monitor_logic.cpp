@@ -52,7 +52,7 @@ struct Rig {
     }
 };
 // Taux 0 : envoi continu (ROM $F778), au débit de la ligne — 2 octets par échantillon.
-constexpr int64_t period(int rate) { return rate ? int64_t(8021247) * rate / 100 : 2 * 10240; }
+constexpr int64_t period(int rate) { return rate ? int64_t(8021247) * rate / 100 : 2 * 10267; }
 }
 
 int testIkbdMonitor() {
@@ -63,10 +63,10 @@ int testIkbdMonitor() {
         Rig r; r.warm(); r.ikbd.setJoystick(0x89, 0x86);
         r.command({0x17, 0});
         c.equal("rate 0 uses no timer", r.monitorDue(), -1);
-        c.equal("rate 0 samples at once on a free line", r.rxDue(), 10240);
-        r.advance(10240); c.equal("rate 0 fire bits", r.data(), 3);
-        r.advance(20480); c.equal("rate 0 directions", r.data(), 0x96);
-        c.equal("rate 0 next sample when the line frees", r.rxDue(), 30720);
+        c.equal("rate 0 samples at once on a free line", r.rxDue(), 10267);
+        r.advance(10267); c.equal("rate 0 fire bits", r.data(), 3);
+        r.advance(20534); c.equal("rate 0 directions", r.data(), 0x96);
+        c.equal("rate 0 next sample when the line frees", r.rxDue(), 30801);
     }
     for (int rate : {1, 2, 10, 255}) {
         Rig r; r.warm(); r.live = 123;
@@ -78,10 +78,10 @@ int testIkbdMonitor() {
         r.ikbd.setJoystick(0x89, 0x86);
         r.advance(due - 1); c.equal("no sample before timer", r.rxDue(), -1);
         r.advance(due);
-        c.equal("timer immediately enqueues first byte", r.rxDue(), due + 10240);
+        c.equal("timer immediately enqueues first byte", r.rxDue(), due + 10267);
         c.equal("timer rearms on its grid", r.monitorDue(), due + period(rate));
-        r.advance(due + 10240); c.equal("fire bits combine both ports", r.data(), 3);
-        r.advance(due + 20480); c.equal("direction nibbles combine both ports", r.data(), 0x96);
+        r.advance(due + 10267); c.equal("fire bits combine both ports", r.data(), 3);
+        r.advance(due + 20534); c.equal("direction nibbles combine both ports", r.data(), 0x96);
     }
     {
         Rig r; r.warm(); r.command({0x17, 1}); r.advance(12345);
@@ -96,7 +96,7 @@ int testIkbdMonitor() {
         c.equal("first twenty VBL suppress samples", r.rxDue(), -1);
         c.equal("suppressed timer keeps phase", r.monitorDue(), period(1) * 2);
         r.ikbd.onVbl(20000); r.advance(period(1) * 2);
-        c.equal("sampling starts after twenty VBL", r.rxDue(), period(1) * 2 + 10240);
+        c.equal("sampling starts after twenty VBL", r.rxDue(), period(1) * 2 + 10267);
     }
     for (uint8_t exit : {uint8_t(0x14), uint8_t(0x15)}) {
         // $14/$15 quittent la surveillance : retour à la scrutation normale.
@@ -125,14 +125,14 @@ int testIkbdMonitor() {
         c.equal("paused samples are not queued", r.rxDue(), -1);
         r.ikbd.setJoystick(0x00, 0x81);
         r.advance(period(1) * 3);
-        c.equal("sampling resumes on its grid", r.rxDue(), period(1) * 3 + 10240);
-        r.advance(period(1) * 3 + 10240); c.equal("resumed sample is current fire", r.data(), 1);
-        r.advance(period(1) * 3 + 20480); c.equal("resumed sample is current direction", r.data(), 1);
+        c.equal("sampling resumes on its grid", r.rxDue(), period(1) * 3 + 10267);
+        r.advance(period(1) * 3 + 10267); c.equal("resumed sample is current fire", r.data(), 1);
+        r.advance(period(1) * 3 + 20534); c.equal("resumed sample is current direction", r.data(), 1);
     }
     {
         Rig r; r.warm(); r.command({0x17, 1});
         r.ikbd.mouseEvent(0, 0, true, true);
-        r.advance(period(1)); r.advance(period(1) + 10240);
+        r.advance(period(1)); r.advance(period(1) + 10267);
         c.equal("mouse buttons duplicate into joystick fires", r.data(), 3);
     }
     {
@@ -152,7 +152,7 @@ int testIkbdMonitor() {
         c.equal("monitor state loads", load.ok(), true);
         c.equal("load preserves remaining sample phase", restored.monitorDue(), period(1));
         restored.advance(period(1));
-        c.equal("restored timer enqueues sample", restored.rxDue(), period(1) + 10240);
+        c.equal("restored timer enqueues sample", restored.rxDue(), period(1) + 10267);
         c.equal("restored timer keeps period", restored.monitorDue(), period(1) * 2);
     }
     for (bool hardware : {false, true}) {
@@ -184,7 +184,7 @@ int testIkbdMonitor() {
         for (int i = 1; i <= 513; ++i) r.advance(period(1) * i);
         r.command({0x11});
         const int64_t base = r.live;
-        for (int i = 1; i <= 2; ++i) { r.advance(base + i * 10240); r.data(); }
+        for (int i = 1; i <= 2; ++i) { r.advance(base + i * 10267); r.data(); }
         c.equal("full queue does not stop monitoring timer", r.monitorDue(), period(1) * 514);
     }
     {

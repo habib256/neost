@@ -1434,13 +1434,13 @@ void Scc::writeControl(int c, uint8_t value) {
         // [B] UM0109 p.58 (RR0 D7) et p.98 (Asynchronous Mode) : « A single null character is left in
         //    the Receive FIFO each time that the break condition is terminated », sans framing error.
         //    Livré ici à la fin du BREAK bouclé, en asynchrone et récepteur validé.
-        //    [F] Le Parity Error que la p.98 annonce en parité impaire n'est pas posé : la FIFO
-        //    NeoST ne calcule aucune parité RX. Tranché par la même page une fois la parité RX modélisée.
+        //    Même p.98 : « if odd parity has been selected, the Parity Error bit is set ».
         if (extLoopback_ || (ch.WR[14] & 0x10)) {
             if (value & 0x10) updateRR0Set(c, RR0_BREAK_ABORT);
             else {
                 updateRR0Clear(c, RR0_BREAK_ABORT);
-                if ((oldWr5 & WR5_SEND_BREAK) && (ch.WR[4] & 0x0c)) deliverByte(c, 0x00);
+                if ((oldWr5 & WR5_SEND_BREAK) && (ch.WR[4] & 0x0c))
+                    deliverByte(c, 0x00, -1, (ch.WR[4] & 0x03) == WR4_PARITY_ENABLE ? RR1_PARITY_ERROR : 0);
             }
         }
         if (extLoopback_ && !sdlcMode(c)) {

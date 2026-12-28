@@ -1,12 +1,101 @@
 # Changelog — NeoST
 
 (c) 2026 VERHILLE Arnaud. **La chronologie** : releases, puis les chantiers datés dans
-l'ordre inverse. Version courante : **0.7.9**.
+l'ordre inverse. Version courante : **0.8.0**.
 
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
 
-## Après la 0.7.9
+## 0.8.0 — Mesures de vrais Atari : Falcon, Mega STE et 68000 (2026-12-28)
+
+- **Mesures relevées sur de vraies machines (2026-12-28)**. Les captures logiques, tables et temps publiés
+  sur Atari-Forum et Exxos ont été relus et confrontés à NeoST. Là où ils le contredisaient, le code a changé :
+  - *Mémoire du Falcon* : la vidéo et le rafraîchissement retardent le processeur selon la loi lue dans les
+    captures de redpixel. NemBench en True Color tombe à 1,3 % près du Falcon en lecture et en écriture, contre 11 et
+    6 % avant. GEMBench 6 : douze essais sur quatorze à 2 % près, contre neuf. En sens inverse, VDI Enquire passe de +2,3 à +3,4 %.
+  - *Copies du 68030* : `MOVE.L (An)+,(An)+` recouvre une horloge de sa lecture, comme `MOVE.W` déjà. Les copies de NemBench
+    tombent à 0,0 et 1,0 % du Falcon, contre 5,3 et 4,0 % trop lentes. Le TT ne change pas.
+  - *Recouvrement du 68030* : une instruction servie par le cache commence pendant que la précédente finit d'écrire, comme le
+    prévoit le manuel de Motorola. CoreMark sur Falcon gagne 2 à 3 % ; GEMBench 6 sur TT avec caches : huit essais sur quinze
+    à 2 % près, contre trois. En sens inverse, son essai Blitting passe de −3,7 à −13,5 %.
+    Le pas à pas exécute toujours une seule instruction, même quand le recouvrement la rend gratuite.
+  - *Blitter du Falcon* : cinq horloges par accès au lieu de quatre, prise et restitution du bus aux dates
+    relevées.
+  - *VIDEL* : en modes à plans, l'image se place deux pixels plus à droite, et le signal DE dure la
+    largeur affichée. Une couleur changée en cours de ligne apparaît au pixel qui sort à cet instant, 1 à 131 pixels
+    derrière DE selon la profondeur, bordures comprises.
+  - *Falcon à 8 MHz* : quatre horloges par accès mémoire au lieu de trois, et la loi du retard relevée à cette
+    vitesse. CoreMark, qui tombait juste par compensation, est à 5 % sous le score publié, comme à 16 MHz.
+  - *68000* : une erreur d'adresse coûtait quatre cycles de trop, une erreur de bus quatre de moins, et `TAS`
+    empilait un mauvais PC sur une faute de lecture, un cycle trop tôt. Les tables que Dio a relevées sur un STE passent :
+    957 durées, 1 657 exceptions.
+  - *Mega STE* : rien à corriger. Les 390 temps de BLITTIME relevés par DarkLord tombent à 0,33 % près au pire.
+  Deux bancs permanents s'ajoutent : `tools/run_blittime.py` et `tests/dio_ste_logic.cpp`. Grades relevés en [A] pour le YM, les
+  attentes du DSP, les cadences du SSI, le cache et le blitter du Mega STE.
+  [Loi du retard](docs/BUS_FALCON_MESURES.md#loi-du-retard) · [Tables de Dio](docs/ATARI_FORUM_MESURES.md#résultats-de-neost-sur-les-tables-de-dio)
+
+- **Langue du TOS et clavier (2026-12-28)**. À droite du modèle, un menu choisit la langue parmi les images TOS et EmuTOS
+  présentes, et parmi les langues que TOS 4 contient. NeoST change d'image ou écrit la NVRAM, puis redémarre. Changer de modèle
+  garde la langue. La fenêtre Keyboard porte les légendes lues dans le TOS chargé, au lieu de celles d'un clavier américain.
+  Chaque touche a été frappée, sans puis avec Shift, dans 46 images TOS et EmuTOS, et le caractère tapé est celui affiché.
+  Corrigé en passant : EmuTOS français gardait un clavier américain sur Falcon, et avec TOS 4 le clavier de l'hôte ignorait la
+  langue choisie. Le clavier virtuel de RetroArch montrait toujours la première table de la ROM, l'américaine, avec TOS 4 et
+  EmuTOS 512 Ko.
+
+- **Falcon : DMA disque (2026-12-28)**. `$FF8606` rend l'état que décrit Atari (FIFO non vide, sens, bits hauts nuls), et son
+  bit 5 écrit en mémoire une FIFO incomplète.
+
+- **Clavier : touches tenues pendant le reset (2026-12-28)**. Après `$F1`, l'IKBD renvoie l'appui des touches encore tenues, comme
+  la ROM du 6301 et le relevé de Christian Zietz.
+
+- **Clavier : joystick en touches, `$19` (2026-12-28)**. Un feu déjà tenu quand la commande arrive repasse par l'anti-rebond, comme
+  dans la ROM du 6301 ; il sortait 10 ms trop tôt. Sur Android, une frappe brève tient trois trames au lieu de six.
+
+- **Bureau : forme de l'image au choix (2026-12-28)**. Le menu Display › Picture shape et la page Screen proposent sept formes pour
+  l'image couleur des ST, STE et Mega : SC1224 (1,40, par défaut), téléviseur NTSC (1,22) ou PAL (1,47), 4:3, 1,50, pixels carrés (1,60)
+  et 16:9, plus un curseur de 1,20 à 1,80. L'image reprend toute la place à chaque choix, avec Auto zoom ou sans, en borne aussi.
+  Réglage gardé dans `neost.cfg` (`picture_ratio`). Parcours `picture-shape` de `run_gui_windows.py`.
+
+- **Étalons reposés (2026-12-28)**. Causes isolées en remettant chaque ancien modèle seul. L'octet du contrôleur de disquette, à 256,34 cycles au
+  lieu de 256, déplace la phase de `dmasnd_poll` et une trame de Vroom (TOS 1.62). Le rythme du clavier change Vroom (TOS 2.06) et Rainbow Islands :
+  joystick daté une trame plus tard, la partie s'accorde avec Hatari à 0,00 %, contre 0,02 %.
+
+- **Joystick : anti-rebond de la ROM du clavier (2026-12-28)**. Une direction part 4 à 5 ms après l'appui, un feu 9 à 10 ms
+  (de 0 à 19 ms auparavant, selon la phase), et un appui plus court est filtré, comme avec le vrai 6301. L'émission immédiate
+  propre à Utopos et Double Bubble 2000 disparaît. Format d'état 103 ; les états des versions publiées se relisent.
+
+- **Falcon : sonnerie du modem (2026-12-28)**. Un appel entrant sur le port série lève GPIP6 du MFP, comme le câble le Service Guide.
+  Sur Mega STE la broche n'est reliée à rien : aucun effet, d'après son schéma.
+
+- **68030 : adressages complets à déplacement de 16 bits (2026-12-28)**. `(d16,An,Xn)` et `([d16,An]…)` coûtaient deux horloges de
+  trop sur TT et Falcon, d'après les tableaux du manuel de Motorola.
+
+- **SCC : parité en fin de BREAK (2026-12-28)**. En parité impaire, le caractère nul laissé par un BREAK porte Parity Error (UM0109, p. 98).
+
+- **68000 : `STOP` pas à pas (2026-12-28)**. Un `STOP` exécuté sous trace, ou qui quitte le mode superviseur, prend son exception
+  aussitôt. Il attendait le prochain événement de la machine.
+
+- **Mega ST : carte SFP004 (2026-12-28)**. Un MC68881 à 16 MHz peut être posé sur le Mega ST (page Machine, `--fpu`, `fpu=1`). Le
+  modèle livré reste sans coprocesseur.
+
+- **Mega STE : octets impairs des ACIA (2026-12-28)**. Une écriture d'octet en `$FFFC01`, `03`, `05` ou `07` atteint la puce,
+  comme sur STE : la carte porte le même GSTMCU.
+
+- **Clavier : cadence de la liaison (2026-12-28)**. Un octet du clavier met 10 267 cycles du bus à arriver, selon le quartz de
+  4 MHz du 6301, au lieu de 10 240.
+
+- **Disquette sur STE, Mega STE et TT (2026-12-28)**. Un octet dure 256,34 cycles du bus, selon l'horloge du schéma, au lieu
+  de 256 : le reste de chaque conversion passe à l'événement suivant, comme déjà sur Falcon.
+
+- **Mega STE : instruction RESET (2026-12-28)**. Elle arrête le son DMA, remet le processeur à 8 MHz, coupe le cache et
+  réinitialise le SCC, d'après le schéma et les équations des PAL.
+
+- **STE et MIDI (2026-12-28)**. La synchro externe (bit 0 de `$FF820A`) rend l'écran noir sur STE et Mega STE, comme sur la
+  machine de Steven Seagal. L'ACIA MIDI réglée en 7 bits plus parité rend D7 à 0 et signale l'erreur de parité, selon la fiche MC6850.
+
+- **Windows : cadence du bureau (2026-12-28)**. NeoST demande une résolution de 1 ms au minuteur pendant toute la
+  session, et non plus seulement quand une sortie MIDI est ouverte. Sans elle, une image sur deux pouvait sauter
+  (issue n° 48, signalée par copsonit). Compilé pour Windows, pas encore essayé sur un PC.
 
 - **NatFeats : adresses physiques du noyau (2026-12-27)**. NeoST traduisait par la
   MMU des pointeurs que Linux/m68k donne déjà en physique ([D] ARAnyM

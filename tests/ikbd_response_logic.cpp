@@ -75,12 +75,12 @@ int testIkbdResponses() {
     }
     struct Case { uint8_t opcode, header; int delay, size; };
     const Case cases[] = {
-        {0x0D, 0xF7, 10240, 6}, {0x16, 0xFD, 8192, 3}, {0x1C, 0xFC, 7168, 7},
-        {0x21, 0xF6, 7168, 8}, {0x87, 0xF6, 7168, 8}, {0x88, 0xF6, 7168, 8},
-        {0x89, 0xF6, 7168, 8}, {0x8A, 0xF6, 7168, 8}, {0x8B, 0xF6, 7168, 8},
-        {0x8C, 0xF6, 7168, 8}, {0x8F, 0xF6, 7168, 8}, {0x90, 0xF6, 7168, 8},
-        {0x92, 0xF6, 7168, 8}, {0x94, 0xF6, 7168, 8}, {0x95, 0xF6, 7168, 8},
-        {0x99, 0xF6, 7168, 8}, {0x9A, 0xF6, 7168, 8},
+        {0x0D, 0xF7, 10267, 6}, {0x16, 0xFD, 8214, 3}, {0x1C, 0xFC, 7187, 7},
+        {0x21, 0xF6, 7187, 8}, {0x87, 0xF6, 7187, 8}, {0x88, 0xF6, 7187, 8},
+        {0x89, 0xF6, 7187, 8}, {0x8A, 0xF6, 7187, 8}, {0x8B, 0xF6, 7187, 8},
+        {0x8C, 0xF6, 7187, 8}, {0x8F, 0xF6, 7187, 8}, {0x90, 0xF6, 7187, 8},
+        {0x92, 0xF6, 7187, 8}, {0x94, 0xF6, 7187, 8}, {0x95, 0xF6, 7187, 8},
+        {0x99, 0xF6, 7187, 8}, {0x9A, 0xF6, 7187, 8},
     };
     for (const auto& tc : cases) {
         Rig r;
@@ -92,13 +92,13 @@ int testIkbdResponses() {
         c.equal("firmware wait uses live clock", r.due(), 100 + tc.delay);
         r.advance(100 + tc.delay);
         c.equal("wait ends before serial byte", r.ready(), 0);
-        c.equal("serial delay remains additive", r.due(), 100 + tc.delay + 10240);
-        r.advance(100 + tc.delay + 10239);
+        c.equal("serial delay remains additive", r.due(), 100 + tc.delay + 10267);
+        r.advance(100 + tc.delay + 10266);
         c.equal("header not one cycle early", r.ready(), 0);
-        r.advance(100 + tc.delay + 10240);
+        r.advance(100 + tc.delay + 10267);
         c.equal("header delivered", r.data(), tc.header);
         for (int i = 1; i < tc.size; ++i) {
-            r.advance(100 + tc.delay + (i + 1) * 10240);
+            r.advance(100 + tc.delay + (i + 1) * 10267);
             c.equal("payload byte at unchanged cadence", r.ready(), 1);
             const int b = r.data();
             if (tc.opcode == 0x1C) {
@@ -302,18 +302,18 @@ int testIkbdResponses() {
     {
         Rig r;
         r.command({0x1C}); r.advance(1000); r.command({0x16});
-        c.equal("new response replaces pending wait", r.due(), 1000 + 8192);
-        r.advance(9192); r.advance(19432);
+        c.equal("new response replaces pending wait", r.due(), 1000 + 8214);
+        r.advance(9214); r.advance(19481);
         c.equal("global wait preserves queue order", r.data(), 0xFC);
-        c.equal("replacement is not per packet", r.due(), 29672);
+        c.equal("replacement is not per packet", r.due(), 29748);
     }
     {
         Rig r;
         r.ikbd.keyEvent(0x39, true); r.advance(1000); r.command({0x1C});
-        c.equal("new response preserves byte in flight", r.due(), 10240);
-        r.advance(10240); c.equal("old byte arrives first", r.data(), 0x39);
-        c.equal("wait starts at next idle", r.due(), 10240 + 7168);
-        r.advance(17408); r.advance(27648);
+        c.equal("new response preserves byte in flight", r.due(), 10267);
+        r.advance(10267); c.equal("old byte arrives first", r.data(), 0x39);
+        c.equal("wait starts at next idle", r.due(), 10267 + 7187);
+        r.advance(17454); r.advance(27721);
         c.equal("reply follows global wait and serial byte", r.data(), 0xFC);
     }
     {
@@ -321,39 +321,39 @@ int testIkbdResponses() {
         // ROM $F9AF : $13 mémorise l'index d'écriture ; la réponse déjà en file
         // AVANT la pause sort quand même, un octet arrivé après attend $11.
         r.command({0x1C}); r.advance(1000); r.command({0x13});
-        r.advance(7168);
-        c.equal("bytes queued before pause still leave", r.due(), 7168 + 10240);
-        r.advance(17408); c.equal("pre-pause header delivered", r.data(), 0xFC);
-        for (int i = 1; i <= 6; ++i) { r.advance(17408 + i * 10240); r.data(); }
+        r.advance(7187);
+        c.equal("bytes queued before pause still leave", r.due(), 7187 + 10267);
+        r.advance(17454); c.equal("pre-pause header delivered", r.data(), 0xFC);
+        for (int i = 1; i <= 6; ++i) { r.advance(17454 + i * 10267); r.data(); }
         r.ikbd.keyEvent(0x39, true);
         c.equal("byte queued during pause waits", r.sched.cyclesUntil(Scheduler::IKBD_RX), -1);
         r.advance(100000); r.command({0x11});
-        c.equal("resume releases held byte", r.due(), 100000 + 10240);
-        r.advance(110240); c.equal("held byte after resume", r.data(), 0x39);
+        c.equal("resume releases held byte", r.due(), 100000 + 10267);
+        r.advance(110267); c.equal("held byte after resume", r.data(), 0x39);
     }
     {
         Rig r;
         r.command({0x1C}); r.advance(1000); r.command({0x13});
         r.advance(2000); r.command({0x16});
-        c.equal("reply resumes paused queue after new wait", r.due(), 2000 + 8192);
-        r.advance(10192); r.advance(20432);
+        c.equal("reply resumes paused queue after new wait", r.due(), 2000 + 8214);
+        r.advance(10214); r.advance(20481);
         c.equal("resumed old response keeps priority", r.data(), 0xFC);
     }
     {
         Rig r;
         r.command({0x1C}); r.advance(1000); r.ikbd.bootRom();
-        r.advance(7168);
+        r.advance(7187);
         c.equal("warm boot drains wait despite empty queue", r.sched.cyclesUntil(Scheduler::IKBD_RX), -1);
         r.advance(503000);
-        c.equal("reset reply has no leftover response wait", r.due(), 513240);
-        r.advance(513240); c.equal("warm reset response", r.data(), 0xF1);
+        c.equal("reset reply has no leftover response wait", r.due(), 513267);
+        r.advance(513267); c.equal("warm reset response", r.data(), 0xF1);
     }
     {
         Rig r;
         r.command({0x1C}); r.advance(1000); r.ikbd.resetHw();
         c.equal("hardware reset cancels wait", r.sched.cyclesUntil(Scheduler::IKBD_RX), -1);
         r.advance(503000);
-        c.equal("hardware reset reply starts normal serial", r.due(), 513240);
+        c.equal("hardware reset reply starts normal serial", r.due(), 513267);
     }
     {
         Rig r;
@@ -361,53 +361,53 @@ int testIkbdResponses() {
         const auto state = r.save();
         Rig restored;
         c.equal("waiting response state loads", restored.load(state), true);
-        c.equal("load preserves wait deadline", restored.due(), 7168);
-        restored.advance(7168); restored.advance(17408);
+        c.equal("load preserves wait deadline", restored.due(), 7187);
+        restored.advance(7187); restored.advance(17454);
         c.equal("load preserves waiting response", restored.data(), 0xFC);
         const auto serialState = restored.save();
         Rig serial;
         c.equal("serial phase state loads", serial.load(serialState), true);
-        serial.advance(27648); c.equal("serial phase resumes payload", serial.data(), 0x26);
+        serial.advance(27721); c.equal("serial phase resumes payload", serial.data(), 0x26);
     }
     {
         Rig r;
         r.command({0x1C}); r.advance(8000);
-        c.equal("late wait dispatch anchors serial to due", r.due(), 7168 + 10240);
+        c.equal("late wait dispatch anchors serial to due", r.due(), 7187 + 10267);
     }
     {
         Rig r;
         // Tampon exactement plein avant la réponse : le rejet ne pose aucun délai.
         for (int i = 0; i < 1024; ++i) r.ikbd.keyEvent(0x39, true);
         r.command({0x1C});
-        c.equal("full queue keeps current byte deadline", r.due(), 10240);
-        r.advance(10240); r.data();
-        c.equal("dropped reply does not delay old queue", r.due(), 20480);
+        c.equal("full queue keeps current byte deadline", r.due(), 10267);
+        r.advance(10267); r.data();
+        c.equal("dropped reply does not delay old queue", r.due(), 20534);
     }
     {
         Rig r;
         r.froggies(); r.command({4});
-        c.equal("Froggies four byte reply waits six bits", r.due(), 6144);
-        r.advance(6144); r.advance(16384);
+        c.equal("Froggies four byte reply waits six bits", r.due(), 6160);
+        r.advance(6160); r.advance(16427);
         // [C] programme de la démo exécuté sur le cœur HD6301 : $83 part avec le bit 7 = bouton gauche, ici relâché.
         c.equal("Froggies RAM83 header", r.data(), 0x7C);
         for (int i = 1; i < 4; ++i) {
-            r.advance(16384 + i * 10240);
+            r.advance(16427 + i * 10267);
             c.equal("Froggies remaining payload", r.data(), 0);
         }
         const int64_t now = r.live;
         r.command({1});
-        c.equal("Froggies one byte reply has no firmware wait", r.due(), now + 10240);
+        c.equal("Froggies one byte reply has no firmware wait", r.due(), now + 10267);
     }
     {
         Rig r;
         r.froggies();
         for (int i = 0; i < 1024; ++i) r.command({1});
         r.command({4});
-        c.equal("full custom queue preserves byte in flight", r.due(), 10240);
-        r.advance(10240); r.data();
-        c.equal("full custom reply still sets global wait", r.due(), 10240 + 6144);
-        r.advance(16384);
-        c.equal("full custom queue resumes serial after wait", r.due(), 26624);
+        c.equal("full custom queue preserves byte in flight", r.due(), 10267);
+        r.advance(10267); r.data();
+        c.equal("full custom reply still sets global wait", r.due(), 10267 + 6160);
+        r.advance(16427);
+        c.equal("full custom queue resumes serial after wait", r.due(), 26694);
     }
     {
         Rig r;

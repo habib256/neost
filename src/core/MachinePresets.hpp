@@ -73,7 +73,7 @@ const MachinePreset* matchMachinePreset(MachineType m, std::size_t ramBytes, int
 // fréquence (PAL/NTSC), puis l'ordre de `cands`. Le Falcon 040 ne prend qu'EmuTOS.
 int pickTosForPreset(const MachinePreset& p, const TosInfo* cur, const std::vector<TosInfo>& cands);
 
-// Le modèle a-t-il un support de FPU à peupler (Mega STE, Falcon030 à 68030) ?
+// Le modèle a-t-il un support ou une carte de FPU à peupler (Mega ST, Mega STE, Falcon030 à 68030) ?
 bool presetHasFpuSocket(const MachinePreset& p);
 
 // Identifiant du moniteur pour falcon_monitor= et ?monitor= (« vga », « rgb », « tv »),

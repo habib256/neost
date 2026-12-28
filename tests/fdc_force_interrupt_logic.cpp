@@ -169,7 +169,9 @@ int testFdcForceInterrupt() {
             if (nextAddress == address) continue;
             c.equal("bloc DMA de 16 octets", nextAddress - address, 16);
             if (lastFlush >= 0)
-                c.equal("cadence FDC indépendante du stall CPU", r.live - lastFlush, 16 * 256);
+                // STE : 16 × 256 cycles SCLK = 4101,44 cycles bus, reste porté d'un octet au suivant.
+                c.equal("cadence FDC indépendante du stall CPU",
+                        r.live - lastFlush == 4101 || r.live - lastFlush == 4102, true);
             lastFlush = r.live;
             address = nextAddress;
             ++flushes;

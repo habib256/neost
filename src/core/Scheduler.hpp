@@ -51,7 +51,7 @@ public:
     // Le MFP l'arme à irqTime+4 quand son IRQ monte ; le callback recalcule l'IPL.
     // Placé APRÈS les timers (à cycle égal, l'IPL est recalculé une fois les IRQ levées).
     // IKBD_RX = livraison cadencée IKBD → ACIA : un octet de la file ne devient
-    // visible (RDRF) qu'après ~1 octet série (10 bits à 7812,5 bauds = 10240
+    // visible (RDRF) qu'après ~1 octet série (10 bits à 7812,5 bauds = 10267
     // cycles), comme le SCI d'Hatari. Des jeux (Vroom) identifient les octets du
     // paquet souris à leur CADENCE d'arrivée : une livraison instantanée des 3
     // octets fait perdre la synchro de leur parseur (axes souris « tournés »).

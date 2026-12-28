@@ -78,15 +78,16 @@ armement→entrée du handler, sans tolérance ni décalage de compensation.
 
 Les douze configurations NeoST satisfont le protocole et les bornes. L'audit
 du pin Hatari ne constitue pas une référence temporelle globale valable pour
-cette matrice. Exemples de minima mesurés, en cycles bus :
+cette matrice. Exemples de minima mesurés, en cycles bus (colonne NeoST rejouée le 2026-12-28, ROM et E/S du Mega STE
+à la vitesse du bus de 8 MHz) :
 
 | Configuration | Borne | NeoST fin / IRQ | Hatari fin / IRQ |
 |---|---:|---:|---:|
-| HOG, CPU 8 MHz, code ROM | 1036 | 1242 / 1124 | 1238 / 1122 |
-| HOG, CPU 16 MHz, code ROM | 1036 | 1173 / 1100 | 645 / 573 |
+| HOG, CPU 8 MHz, code ROM | 1036 | 1238 / 1120 | 1238 / 1122 |
+| HOG, CPU 16 MHz, code ROM | 1036 | 1223 / 1112 | 645 / 573 |
 | Partagé, CPU 8 MHz, code ROM | 1840 | 2406 / 2288 | IRQ pendant BUSY : échec |
-| Partagé, CPU 16 MHz, code ROM | 1456 | 1789 / 1716 | IRQ pendant BUSY : échec |
-| HOG, CPU 16 MHz + cache, code RAM | 1036 | 1232 / 1124 | 696 / 588 |
+| Partagé, CPU 16 MHz, code ROM | 1456 | 2347 / 2236 | IRQ pendant BUSY : échec |
+| HOG, CPU 16 MHz + cache, code RAM | 1036 | 1224 / 1116 | 696 / 588 |
 
 Les six cas partagés Hatari rejoignent directement le piège invité
 `irq_while_busy`. Les quatre cas HOG à 16 MHz terminent trop tôt ; seuls les

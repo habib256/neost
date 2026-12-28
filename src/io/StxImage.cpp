@@ -294,7 +294,7 @@ static bool sttMatches(const StxImage::Sector& sector, const wdtrack::Sector& fi
 }
 
 bool StxImage::parseStt() {
-    // [D] Steem SSE 4.2.0 R10, diskman.cpp (STEM) et floppy_disk.cpp
+    // [D] Steem SSE @ 4.2.0 R10, diskman.cpp (STEM) et floppy_disk.cpp
     // (GetIDFields, GetRawTrackData, SeekSector). Le répertoire est ordonné
     // par face, les offsets de section sont relatifs au début de TRCK.
     // GetIDFields lit six octets d'ID/CRC puis quatre octets d'offset/taille.

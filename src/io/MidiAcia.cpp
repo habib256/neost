@@ -16,6 +16,7 @@ enum : uint8_t {
     ACIA_RDRF = 0x01,   // Receive Data Register Full
     ACIA_TDRE = 0x02,   // Transmit Data Register Empty
     ACIA_OVRN = 0x20,   // Receiver Overrun, visible après lecture de RDR
+    ACIA_PE   = 0x40,   // Parity Error
     ACIA_IRQ  = 0x80,   // ligne d'interruption (vers GPIP4 du MFP)
 };
 
@@ -32,8 +33,19 @@ int64_t MidiAcia::txBitCycles() const {
     return bits[control_ & 3];
 }
 
+// Formats à 7 bits ([B] MC6850 § Word Select Bits p. 8 : CR4-2 = 000 et 010 paire, 001 et 011 impaire). Le câble MIDI
+// et l'appareil de l'hôte sont en 8N1 : le huitième bit de la trame y est la parité. Vrai si elle est juste.
+static bool sevenBits(uint8_t control) { return ((control >> 2) & 7) < 4; }
+static bool parityRight(uint8_t control, uint8_t frame) {
+    int ones = 0;
+    for (int b = 0; b < 8; ++b) ones += frame >> b & 1;
+    return (ones & 1) == (control >> 2 & 1);
+}
+
 uint8_t MidiAcia::txData(uint8_t data) const {
-    return ((control_ >> 2) & 7) < 4 ? data & 0x7f : data;
+    if (!sevenBits(control_)) return data;
+    data &= 0x7f;
+    return parityRight(control_, data) ? data : uint8_t(data | 0x80);
 }
 
 int64_t MidiAcia::nextTxEdge(int64_t now) const {
@@ -53,6 +65,9 @@ uint8_t MidiAcia::read8(uint32_t addr) {
         uint8_t s = (tdre_ && (control_ & 0x03) != 0x03) ? ACIA_TDRE : 0;
         if (rdrf_ || ovrn_) s |= ACIA_RDRF;
         if (ovrn_) s |= ACIA_OVRN;
+        // [B] MC6850 § Status Register p. 9 : PE tient tant que le caractère fautif est dans RDR. [F] Les formats 8E1 et 8O1,
+        // dont la parité tomberait sur le stop du 8N1, ne la lèvent pas ici. Tranché par : un tel réglage sur un ST, câble bouclé.
+        if (rdrf_ && sevenBits(control_) && !parityRight(control_, rdr_)) s |= ACIA_PE;
         if ((control_ & 0x03) != 0x03 && (((rdrf_ || rxOverrun_ || ovrn_) && (control_ & 0x80)) || (txEnableInt_ && tdre_)))
             s |= ACIA_IRQ;
         srRead_ = true;
@@ -64,7 +79,8 @@ uint8_t MidiAcia::read8(uint32_t addr) {
     srRead_ = false; ovrn_ = false;
     if (rxOverrun_) { ovrn_ = true; rxOverrun_ = false; }
     raiseIfReady();
-    return rdr_;
+    // [B] MC6850 § Receive Data Register p. 6 : D7 vaut 0 en 7 bits plus parité.
+    return sevenBits(control_) ? rdr_ & 0x7F : rdr_;
 }
 
 void MidiAcia::write8(uint32_t addr, uint8_t v) {

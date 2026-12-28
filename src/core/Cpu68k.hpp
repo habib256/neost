@@ -117,6 +117,7 @@ public:
     // conversion est interne (cf. setMegaSteSpeed), l'ordonnanceur et toutes les
     // puces restent cadencés à 8 MHz comme sur le vrai matériel.
     int run(int cycles);
+    int runOne();                 // exactement une instruction (pas à pas) ; peut rendre 0 cycle
 
     // Bascule 8/16 MHz du Mega STE ($FF8E21 bit1) — port de Hatari
     // MegaSTE_CPU_Cache_Update / MegaSTE_CPU_Set_16Mhz. Appelé par le Bus à
@@ -481,4 +482,5 @@ private:
     // cyclesRunInQuantum() doit alors valoir 0 pour que liveNow() == now() (l'horloge
     // a déjà été avancée par l'ordonnanceur).
     bool inRun_ = false;
+    bool oneInstruction_ = false;  // runOne()
 };

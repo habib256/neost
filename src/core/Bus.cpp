@@ -178,8 +178,8 @@ void Bus::peripheralReset() {
     // + sur STE, ce que RESB efface aussi dans le GST MCU ($FF820F, base vidéo, NOSCROLL) :
     // [B] ST-4081 feuilles 10 et 12, détail dans Shifter::resetGlue. Le son DMA s'arrête :
     // PORB suit la broche RESET (feuilles 9, 7 et 1), SNDON, le contrôle, le début, la fin et
-    // le compteur tombent (feuilles 13, 14 et 17) : DmaSound::resbReset. Mega STE : [F], rien
-    // ne change (même fonction, sonde).
+    // le compteur tombent (feuilles 13, 14 et 17) : DmaSound::resbReset. Mega STE : même
+    // fil, même effet (tracé cité devant DmaSound::resbReset).
     if (shifter) shifter->resetGlue(mfp && !mfp->colorMonitor());   // $FF820A = 0 + $FF8260
     if (dmasnd && (machine == MachineType::Ste || machine == MachineType::MegaSte)) {
         dmasnd->steNetlist = machine == MachineType::Ste;
@@ -200,6 +200,15 @@ void Bus::peripheralReset() {
         if (scc) scc->reset();
     }
     if (fdc)     fdc->reset(/*cold=*/false);   // FDC_Reset(false)
+    // [B] Mega STE, schéma rév. 2 (sha256 db281030…) f. 1 : la broche RESET du 68000 est XRESET, aussi broche 11 de U011.
+    // SYSCTL.DOC (sha256 ccf64bcf…) : tous les termes de C8S et de CE portent RST, donc 8 MHz et cache coupé.
+    // SCCCTL.DOC (sha256 ca57650b…) : XRD et XWR tombent ensemble sous XRESET, le reset matériel du SCC.
+    // La FPU a son propre fil (XFPURST, f. 2) : elle garde son état. [D] Hatari customreset
+    // (cpu/hatari-glue.c:49-77 @ 36a8acf0) ne touche ni l'un ni l'autre.
+    if (machine == MachineType::MegaSte) {
+        wrMsteCtl(0xFF8E21, 0);
+        if (scc) scc->reset();
+    }
 }
 
 bool Bus::loadTos(const std::string& path, MachineType targetMachine) {
@@ -926,6 +935,9 @@ void Bus::buildIoFault() const {
                                      0xFF8208,0xFF820C,0xFF8608,0xFF860A,0xFF860C};
         for (uint32_t a : voidAddr) clear(a, 1);
         clear(0xFF8002, 0x0C);                   // $FF8002-$FF800D void
+        // Carte SFP004 (68881 à 16 MHz) : [B] feuille SFP004, 1988, p. PDF 9 ; adresse [C] EmuTOS 192 Ko $FC0310 et
+        // TOS 2.06 US $E004C0, qui sondent $FFFA40 depuis un 68000. Sans la carte, la sonde faute.
+        if (fpu.present) clear(Fpu::BASE, Fpu::END - Fpu::BASE);
     } else if (machine == MachineType::MegaSte) {
         // SCU MegaSTE (comme TT) : registres aux adresses IMPAIRES uniquement
         // ($FF8E01/03/…/0F) — même câblage que le MFP plus bas ; les octets PAIRS
@@ -1128,6 +1140,8 @@ bool Bus::busFaultNSlow(uint32_t addr, unsigned n, bool write) const {
 //  Cache externe 16 Ko du Mega STE — port fidèle de Hatari m68000.c
 //  (MegaSTE_Cache_Addr_Cacheable / _Read / _Update / _Flush). Données pures :
 //  la facturation des cycles est faite par le cœur Moira (cf. Cpu68k.cpp).
+//  [A] Durées confirmées par le Mega STE de DarkLord, 16 MHz avec cache : 130 mesures BLITTIME (Atari-Forum p504508) à
+//  0,06 % près, interruptions minimales (tools/run_blittime.py). Elles jugent les succès du flux d'instructions, pas les filtres.
 //  [B] Équations d'Atari des PAL du Mega STE (archive.org, atari-hq-archive-1, TECHDOCS/MSTE/PALS ; des
 //  coquilles, et aucun relevé de puce) :
 //   · U12 (CCTL.DOC, sha256 be03e46e…), CAV : non cachés $A00000-$DFFFFF et $F00000-$FFFFFF ; mot écrit ou lu :
@@ -1615,16 +1629,17 @@ void Bus::wrMfp(uint32_t a, uint8_t v) {
 //     Le schéma du Sparrow (Atari Israel, SPARROW MOTHERBOARD feuille 2/5, 12 mars 1991,
 //     extern/datasheets/asic/Atari_ASICs/PCB/Atari_Sparrow.pdf p. 5) montre le même câblage
 //     des deux MC6850 : D0-D7 de la puce sur D8-D15, RS sur A1, CS0 = N6850, CS1/CS2 sur A2.
+// Mega STE — [B] schéma rév. 2 (25 avril 1990, sha256 db281030…) : f. 5, U501 est un GSTMCU, broche 48 = N6850 ;
+//     f. 3, D0-D7 des deux MC6850 sur D8-D15, sélection sur N6850 et A2, RS sur A1. Même décodage que le STE.
 // ST / Mega ST — [F] pas de netlist du GLUE : on garde les octets impairs « void » d'Hatari
-//     ([D] ioMemTabST.c @ f0736b24, IoMem_VoidRead/Write, sans attente). Mega STE : idem, faute
-//     de netlist de sa MCU (même parti que StePads). Tranché par : la netlist du GLUE.
+//     ([D] ioMemTabST.c @ f0736b24, IoMem_VoidRead/Write, sans attente). Tranché par : la netlist du GLUE.
 // Un accès MOT n'est qu'UN cycle bus : son octet impair n'ajoute ni effet ni attente.
 bool Bus::aciaOddByteIsChipCycle(uint32_t a) const {
-    return (a & 1) && machine == MachineType::Ste && ioAccessWidth() == 1;
+    return (a & 1) && (machine == MachineType::Ste || machine == MachineType::MegaSte) && ioAccessWidth() == 1;
 }
 uint8_t Bus::rdIkbd(uint32_t a) {
     if (a & 1) {
-        if (!aciaOddByteIsChipCycle(a)) { NEOST_F("bus.st_acia_odd_a"); return 0xFF; }   // void (ST, Mega STE, octet bas d'un mot)
+        if (!aciaOddByteIsChipCycle(a)) { NEOST_F("bus.st_acia_odd_a"); return 0xFF; }   // void (ST, Mega ST, octet bas d'un mot)
         NEOST_F("bus.ste_acia_odd_a");
         if (cpu) cpu->addAciaWaitCycles();
         (void)ikbd->read8(a & ~1u);                     // la puce répond sur D8-D15
@@ -1924,7 +1939,7 @@ const Bus::MmioSlot* Bus::mmioTable(std::size_t& count) {
                                                                  &Bus::claimsStePads,  &Bus::rdStePads, &Bus::wrStePads, "stepads"   },
         { stmap::MFP_BASE,     stmap::MFP_BASE + 0x3F,      ALL, &Bus::claimsMfp,      &Bus::rdMfp,     &Bus::wrMfp,     "mfp"       },
         { 0xFFFA80u,          0xFFFABFu,                  mbit(M::Tt), &Bus::claimsMfpTt, &Bus::rdMfp,  &Bus::wrMfp,     "tt-mfp"    },
-        { Fpu::BASE,           Fpu::END - 1,                mbit(M::MegaSte), &Bus::claimsFpu, &Bus::rdFpu, &Bus::wrFpu,     "fpu"       },
+        { Fpu::BASE,           Fpu::END - 1,                mbit(M::MegaSt) | mbit(M::MegaSte), &Bus::claimsFpu, &Bus::rdFpu, &Bus::wrFpu,     "fpu"       },
         { stmap::ACIA_BASE,    stmap::ACIA_BASE + 3,        ALL, &Bus::claimsIkbd,     &Bus::rdIkbd,    &Bus::wrIkbd,    "acia-ikbd" },
         { 0xFFFC04,            0xFFFC07,                    ALL, &Bus::claimsMidi,     &Bus::rdMidi,    &Bus::wrMidi,    "acia-midi" },
         { 0xFFFC21,            0xFFFC3F,                    uint8_t(mbit(M::MegaSt) | mbit(M::MegaSte)),

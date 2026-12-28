@@ -214,7 +214,7 @@ HSYNC/VDE et la couleur du blanking restent à mesurer sur Atari.
   octet en `$FF8264` ne touche que le décalage. Obsession et Pacemaker posent le latch
   16 à 20 cycles après `$FF8265` : inchangés. `scroll_336_late` attend désormais 336 px.
 - **`RestartVideoCounter` ligne 310/260** : ✅ **PORTÉ (2026-07-02)** — événement
-  `Scheduler::VC_RESTART` (`src/core/Machine.cpp:385-389` callback, `:454-460` planification).
+  `Scheduler::VC_RESTART` (`src/core/Machine.cpp` callback, `:454-460` planification).
   Le couplage à la géométrie par-ligne (V3) pour les bascules 50/60 Hz en cours de trame est
   levé depuis la clôture de V3 (2026-09-01, attribution à la grille réelle par défaut).
   Étalon : ULM Dark Side of the Spoon.
@@ -224,7 +224,7 @@ HSYNC/VDE et la couleur du blanking restent à mesurer sur Atari.
 ✅ **PORTÉ le 2026-07-07** — le partage de bus non-hog est implémenté : tranches de 64 accès
 bus / 64 accès CPU **réels**, suspension MID-MOT (l'état du mot en cours survit à la coupure),
 et le bug matériel « +1 accès CPU compté blitter » (`busCountError_` → tranche de 63).
-Cf. `src/core/Blitter.cpp:22-26` (constantes), `:326-329` (`busCountError_` → tranche de 63)
+Cf. `src/core/Blitter.cpp:28-32` (constantes), `:326-329` (`busCountError_` → tranche de 63)
 et `:318-376` (`onSlice` + `noteCpuBusAccess` : tranche + comptage).
 
 **Port complémentaire du 2026-10-19** : reprise PRE_START pendant l'instruction,
@@ -251,11 +251,11 @@ corrections expérimentales. Aucun échec promu en référence. Voir
 
 ### P2 — Son DMA STE (`dmaSnd.c:737`)
 
-✅ **FIFO 8 octets PORTÉE** (`src/core/DmaSound.cpp:105` `fifoRefill`, `:142` `fifoPull`),
+✅ **FIFO 8 octets PORTÉE** (`src/core/DmaSound.cpp:202` `fifoRefill`, `:142` `fifoPull`),
 ainsi que le gain LMC ×2 (S3, `kLmcMakeup`, `:458-480`).
 
 ✅ **Compteur `$FF8909/0B/0D` au cycle PORTÉ (2026-08-06)** : `DmaSound::liveCounter`
-(`DmaSound.cpp:516`) est un port de `DmaSnd_GetFrameCount` — il appelle `updateDac`
+(`DmaSound.cpp`) est un port de `DmaSnd_GetFrameCount` — il appelle `updateDac`
 (≙ `Sound_Update`) à la lecture, et rend l'adresse de DÉBUT à l'arrêt. Il ne refill PAS la
 FIFO au passage : le refill reste quantifié au HBL (`onHbl`) ou déclenché à vide (`fifoPull`),
 ce qui est le comportement voulu — un poll serré dans une ligne doit voir l'adresse sauter par
@@ -307,8 +307,8 @@ armement) — mesure sur la course TOS 2.06 : `docs/CASE_STUDIES.md`.
 - **Fréquences exactes centralisées** (`clocks_timings.c` : CPU 8021248 Hz PAL, VBL ≈ 50,05 Hz) :
   seul impact réel = synchro audio long terme.
 - **Offsets de datation Moira vs Hatari** : `kVideoCounterReadOffsetCyc = −6`
-  (`ShifterInternal.hpp:37`), `kSyncWriteOffsetCyc = +2` (`ShifterInternal.hpp:41`) et
-  `kSpec512AlignCyc = −25` (`Shifter.cpp:36`) ne sont **pas** des constantes empiriques : ce
+  (`ShifterInternal.hpp:38`), `kSyncWriteOffsetCyc = +2` (`ShifterInternal.hpp:42`) et
+  `kSpec512AlignCyc = −25` (`Shifter.cpp:44`) ne sont **pas** des constantes empiriques : ce
   sont les valeurs fidèles dérivées de `Video_CalculateAddress` et
   `Cycles_GetInternalCycleOn{Read,Write}Access` (2026-07-03). ⚠ **read et write se déplacent
   PAR PAIRE** — bouger l'un seul casse Enchanted Land. Chaque nouveau mécanisme daté choisira

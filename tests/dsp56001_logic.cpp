@@ -1584,8 +1584,8 @@ void testHostileStates() {
 // un cycle de bus de 5 horloges ([B] MC68030 UM § 7.2.1 et § 7.2.8, schéma rév. A feuilles
 // 11 et 13 ; [F] deux attentes depuis le 2026-12-10, quand MOVE a pris le tableau du 68030),
 // la table de Moira en compte déjà 2 par opérande. Le DSP est rattrapé à la fin du cycle de
-// CHAQUE octet, pas au début de l'instruction : TXL d'un `move.l` arrive 18 horloges après le
-// début de l'instruction, l'octet seul d'un `tst.b` 3.
+// CHAQUE octet, pas au début de l'instruction : TXL d'un `move.l` arrive 20 horloges après le
+// début de l'instruction, l'octet seul d'un `tst.b` 5.
 // Les mêmes instructions vers la RAM servent d'étalon (Moira y compte la seule table). CPU à
 // 8 MHz ($FF8007 bit 0 à 0 au reset) : une horloge = une unité du Scheduler. Les dates
 // sont relevées par le rappel Bus::dspSync, celui qui amène le DSP à l'accès.
@@ -1619,14 +1619,15 @@ void testFalconHostBusCycles() {
     m.bus.dspSync = sync;
     check("hôte 68030 : PC au bout du programme", m.cpu.pc() & 0xFFFFFF, 0xE0004C);
     check("hôte 68030 : CPU à 8 MHz au reset", m.bus.falconBusControl() & 1, 0);
-    // Référence : la même instruction vers la ST-RAM, dont le cycle dure 3 horloges à 8 MHz
-    // (NeostMoira::bus030Cycle) : octet +1, mot +1, mot long (deux cycles) +4 sur la table.
-    check("hôte 68030 : octet du port, 5 horloges (+3 sur la table, RAM +1)", uint64_t((t[4] - t[3]) - (t[1] - t[0])), 2);
-    check("hôte 68030 : mot long, 4 octets × 5 horloges (+18, RAM +4)", uint64_t((t[5] - t[4]) - (t[2] - t[1])), 14);
-    check("hôte 68030 : mot, 2 octets × 5 horloges (+8, RAM +1)", uint64_t((t[6] - t[5]) - (t[3] - t[2])), 7);
+    // Référence : la même instruction vers la ST-RAM, dont le cycle dure 4 horloges à 8 MHz
+    // (NeostMoira::bus030Cycle) : octet +2, mot +2, mot long (deux cycles) +6 sur la table.
+    check("hôte 68030 : octet du port, 5 horloges (+3 sur la table, RAM +2)", uint64_t((t[4] - t[3]) - (t[1] - t[0])), 1);
+    check("hôte 68030 : mot long, 4 octets × 5 horloges (+18, RAM +6)", uint64_t((t[5] - t[4]) - (t[2] - t[1])), 12);
+    check("hôte 68030 : mot, 2 octets × 5 horloges (+8, RAM +2)", uint64_t((t[6] - t[5]) - (t[3] - t[2])), 6);
     // Une synchronisation par octet, datée à la fin de son cycle depuis le début de
-    // l'instruction : ISR +3 ; $A204, TXH, TXM, TXL +3, +8, +13, +18 ; TXM, TXL +3, +8.
-    const int64_t want[] = { t[3] + 3, t[4] + 3, t[4] + 8, t[4] + 13, t[4] + 18, t[5] + 3, t[5] + 8 };
+    // l'instruction. Les deux mots d'instruction lus en ROM coûtent d'abord une horloge chacun au-delà de la
+    // table (4 au lieu de 3) : ISR +5 ; $A204, TXH, TXM, TXL +5, +10, +15, +20 ; TXM, TXL +5, +10.
+    const int64_t want[] = { t[3] + 5, t[4] + 5, t[4] + 10, t[4] + 15, t[4] + 20, t[5] + 5, t[5] + 10 };
     check("hôte 68030 : un rattrapage du DSP par octet", syncs.size(), 7);
     for (std::size_t i = 0; i < 7 && i < syncs.size(); ++i)
         check("hôte 68030 : DSP rattrapé à la fin du cycle de l'octet", uint64_t(syncs[i]), uint64_t(want[i]));

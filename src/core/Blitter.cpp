@@ -10,6 +10,7 @@
 #include <algorithm>
 #include "core/Bus.hpp"
 #include "core/Cpu68k.hpp"
+#include "core/FalconRam.hpp"
 #include "io/Mfp.hpp"
 
 #include <cstdio>
@@ -42,7 +43,9 @@ namespace {
     // est arrêté avant de poser AS. tools/run_stblitter_bench.py, programmes gap* : 63 accès à
     // +0, 64 à +2, +4, +6, +8. [B] M68000UM Rev 8 § 5.2.2 p. 5-15 donne le mécanisme, sans chiffre.
     // [D] Hatari blitter.c:69-79 @ f0736b24 dit 4 cycles, et précise « my guess » : non retenu.
-    // [F] La largeur reste sans relevé. Tranché par : compter les accès d'une tranche sur un STE.
+    // [A] rapporté : Cyprian, sur STE et Mega STE, 63 accès de données dans une tranche (Atari-Forum p401998) ; ijor, p402066 :
+    // un accès du CPU y est compté, et seuls comptent les cycles internes de l'instruction, pas l'ordre de ses accès.
+    // [F] La fenêtre de 2 cycles reste sans relevé. Tranché par : compter les accès après EXG, NOP et MULU sur un STE.
     constexpr int kResumeCountWindow = 2;
     constexpr int kArbOut           = 4;
     // Délai avant la prise de bus au DÉMARRAGE d'un blit — port de
@@ -55,6 +58,9 @@ namespace {
     // `blitter_timer` (chantier BL5) : la dérive vs l'oracle est bien PAR BLIT et non par
     // tranche — doubler la taille du blit (4 → 8 tranches) ne la double pas.
     constexpr int kStartDelayCycles = 4 + 4;
+    // [A] Prise du bus, délai de départ, restitution et coût d'un accès sur Mega STE : machine de DarkLord, BLITTIME d'Anima
+    // (Atari-Forum p504508), blits HOG de 4 à 12 lignes lancés par mot, octet ou BSET. NeoST y tombe à 0,05 % près dans
+    // les trois modes (tools/run_blittime.py). C'est leur somme qui est mesurée, pas chacun.
     // Coût d'UN accès bus du blitter, lecture comme écriture — port de
     // BLITTER_CYCLES_PER_BUS_READ [D] blitter.c:254 @ f0736b24 / _WRITE (blitter.c). Facturé accès par accès, cf.
     // Blitter::billCycles.
@@ -143,15 +149,27 @@ static bool blitWordFault(const Bus& bus, uint32_t addr) {
 //  [B] « Falcon030 Developer Hardware Release Notes », 29 avril 1992 (HARDNOTE.DOC) :
 //      « Blitter, DMA and Sound DMA cycles all take five cycles on all machines » (cycles
 //      de 16 MHz, ceux du CPU en prenant quatre) : 2,5 cycles de 8 MHz par accès, facturés
-//      2 puis 3 (parité de l'accès dans la tranche, qui repart à chaque tranche).
-//  [F] Bit 2 à 0 (blitter à 8 MHz, jamais laissé ainsi par TOS) : l'accès de 4 cycles du
-//      ST. L'arbitrage (prise, restitution, PRE_START) garde ses valeurs de 8 MHz ; le bit 3
+//      en demi-cycles reportés d'un accès à l'autre dans la tranche.
+//  [A] Falcon030 de redpixel, Atari-Forum p484654, capture ID 15 : 5 horloges CPUCLK entre
+//      deux AS↓ de la même concession, minimum et mode (875 277 intervalles sur 1 048 575).
+//  Les accès en ST-RAM attendent la vidéo et le rafraîchissement comme ceux du CPU : loi [A]
+//      de core/FalconRam.hpp, tirée de cette capture. [A rapporté] Anima, f030probe, RGB
+//      640 × 400 × 16 (hatari 89b455f8) : 5,65 horloges par mot rempli, 11,25 copié, 16,90 en XOR.
+//  [A rapporté] Bit 2 à 0 (blitter à 8 MHz, jamais laissé ainsi par TOS) : même sonde, 17,80
+//      horloges par mot copié, soit deux accès de 4 cycles de 8 MHz et leurs attentes. L'arbitrage (prise, restitution, PRE_START) garde ses valeurs de 8 MHz ; le bit 3
 //      (« Blitter Flag », [D] commentaire de Hatari ioMemTabFalcon.c:104-110 @ a03cd7c3,
 //      sans effet chez lui) n'est pas modélisé.
-int Blitter::accessCycles() const {
-    if (bus_.machine == MachineType::Falcon && (bus_.falconBusControl() & 0x04))
-        return (sliceBus_ & 1) ? 3 : 2;
-    return kCyclesPerBusAccess;
+int Blitter::accessCycles(uint32_t addr) {
+    if (bus_.machine != MachineType::Falcon) return kCyclesPerBusAccess;
+    int clocks = (bus_.falconBusControl() & 0x04) ? 5 : 2 * kCyclesPerBusAccess;   // horloges de 16 MHz
+    if (sched_ && addr < bus_.ram.size()) {
+        const int64_t clk = 2 * sched_->liveNow() + half16_;
+        const Videl& videl = bus_.videl();
+        clocks += falcon_ram::wait(clk, clocks, [&](int ahead) { return videl.ramOccupation(half16_, ahead, clocks); });
+    }
+    clocks += half16_;
+    half16_ = clocks & 1;
+    return clocks >> 1;
 }
 
 uint16_t Blitter::readWord(uint32_t addr) {
@@ -165,7 +183,7 @@ uint16_t Blitter::readWord(uint32_t addr) {
     // PUIS ses 4 cycles sont facturés ET dispatchés (Blitter_AddCycles [D] blitter.c:342 @ f0736b24 suivi de
     // Blitter_FlushCycles [D] blitter.c:356 @ f0736b24). La facturation est inconditionnelle — une zone fautive
     // coûte le même temps de bus qu'une lecture normale.
-    billCycles(accessCycles());
+    billCycles(accessCycles(addr));
     return v;
 }
 void Blitter::writeWord(uint32_t addr, uint16_t v) {
@@ -175,7 +193,7 @@ void Blitter::writeWord(uint32_t addr, uint16_t v) {
     bus_.blitterMasterAccess = true;
     if (!blitWordFault(bus_, addr) && addr >= 0x8) bus_.write16(addr, v);
     bus_.blitterMasterAccess = false;
-    billCycles(accessCycles());   // cf. readWord (Blitter_WriteWord, [D] blitter.c:444-453 @ f0736b24)
+    billCycles(accessCycles(addr));   // cf. readWord (Blitter_WriteWord, [D] blitter.c:444-453 @ f0736b24)
 }
 
 // Facture le temps de bus volé par le blitter — port de Blitter_AddCycles [D] blitter.c:342 @ f0736b24 suivi de
@@ -378,12 +396,17 @@ void Blitter::start() {
         // de l'écriture. Le callback Moira est au milieu : il reste 2 cycles
         // CPU, soit 2 cycles bus à 8 MHz ou 1 à 16 MHz. Ne pas laisser les
         // quatre cycles d'écriture du CPU 8 MHz figés dans le domaine bus.
-        const int delay = bus_.cpu && bus_.cpu->inRun()
+        // [A] Falcon030 de redpixel, Atari-Forum p484654, capture ID 15 (une seule occurrence) : BR↓ 4 horloges de
+        // 16 MHz et BGACK↓ 8 après l'AS↓ de l'écriture de BUSY, donc 4 horloges après son cycle.
+        const bool falcon16 = bus_.machine == MachineType::Falcon && (bus_.falconBusControl() & 0x04);
+        const int delay = falcon16 && bus_.cpu && bus_.cpu->inRun() ? 2
+                        : bus_.cpu && bus_.cpu->inRun()
                         ? kPreStartCycles + (bus_.cpu->megaSte16Mhz() ? 1 : 2)
                         : kStartDelayCycles; // écriture directe du banc, sans cycle CPU
         // Fenêtre de comptage plus courte que la latence : kResumeCountWindow après la fin de
         // l'écriture, soit le reste du cycle d'écriture plus 2 cycles (cf. kResumeCountWindow).
-        const int window = bus_.cpu && bus_.cpu->inRun() && !bus_.cpu->megaSte16Mhz()
+        const int window = falcon16 ? delay
+                         : bus_.cpu && bus_.cpu->inRun() && !bus_.cpu->megaSte16Mhz()
                          ? 2 + kResumeCountWindow : delay;
         armPreStartWindow(sched_->liveNow(), window);
         sched_->schedule(Scheduler::BLITTER, sched_->liveNow() + delay);
@@ -407,7 +430,8 @@ void Blitter::onSlice() {
     // ne s'en remet pas à ce raisonnement : garde explicite, comme write8/write16.
     if (inSlice_) return;
     if (!(reg_[0x3C] & 0x80)) { clearPreStartWindow(); return; }   // pause/reset
-    const int arbIn  = (bus_.machine == MachineType::MegaSte) ? 8 : 4;
+    const bool falcon16 = bus_.machine == MachineType::Falcon && (bus_.falconBusControl() & 0x04);
+    const int arbIn  = (bus_.machine == MachineType::MegaSte) ? 8 : falcon16 ? 2 : 4;
     const int budget = (reg_[0x3C] & 0x40) ? -1
                      : kNonHogBusBlitter - (busCountError_ ? 1 : 0);
     busCountError_ = false;
@@ -422,13 +446,17 @@ void Blitter::onSlice() {
     bus_.megaSteCacheFlushIfEnabled();
     billCycles(arbIn);                     // prise du bus, AVANT les accès (cf. start)
     sliceBus_ = 0;
+    // [A] Falcon030 de redpixel, Atari-Forum p484654, captures ID 16 et 17, 24 346 concessions relues le
+    // 2026-12-28 : premier AS↓ du blitter 5 horloges de 16 MHz après BGACK↓ (2 cycles et demi), premier
+    // AS↓ du CPU 2 horloges après BGACK↑. [F] À 8 MHz (bit 2 de $FF8007 à 0), les valeurs du ST.
+    half16_ = falcon16 ? 1 : 0;
     inSlice_ = true;
     const bool done = runSlice(budget);
     inSlice_ = false;
     static const bool endDiag = neost::env::get("NEOST_BLIT_START_DIAG") != nullptr;
     if (endDiag && sched_)
         neost::log::err("[BLEND] %lld\n", (long long)sched_->liveNow());
-    billCycles(kArbOut);                   // restitution au CPU
+    billCycles(falcon16 ? 1 : kArbOut);    // restitution au CPU
     if (done) finishTransfer();            // Blitter_Start [D] blitter.c:871 @ f0736b24 : IRQ après arbitration
     if (!done) {
         // Part CPU non-hog : armer le comptage des accès bus CPU (port
@@ -450,9 +478,13 @@ void Blitter::noteCpuBusAccess(int64_t now) {
     bus_.blitterCountCpu = false;
     cpuBusCnt_ = 0;
     busCountError_ = false;
-    // Mega STE à 16 MHz : ni le RTL ni un relevé ne couvrent ce régime, Hatari reste le seul témoin.
+    // [D] Mega STE à 16 MHz en partagé : ni le RTL ni un relevé (BLITTIME est tout en HOG), Hatari reste le seul témoin
+    // (blitter.c:1603-1621 @ f0736b24).
     armPreStartWindow(now, bus_.cpu && bus_.cpu->megaSte16Mhz() ? kPreStartCycles : kResumeCountWindow);
-    if (sched_) sched_->schedule(Scheduler::BLITTER, now + kPreStartCycles);
+    // [A] Falcon (mêmes captures) : BR↓ 3 horloges et BGACK↓ 7 après le dernier AS↓ du CPU, dont le
+    // cycle en dure 4 ; il reste donc 3 horloges, arrondies à 2 cycles.
+    const bool falcon16 = bus_.machine == MachineType::Falcon && (bus_.falconBusControl() & 0x04);
+    if (sched_) sched_->schedule(Scheduler::BLITTER, now + (falcon16 ? 2 : kPreStartCycles));
     else onSlice();
 }
 

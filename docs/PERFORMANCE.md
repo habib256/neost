@@ -553,8 +553,9 @@ temps observés dans les modèles, avec caches et interruptions. Ces boucles
 courtes n'englobent ni le travail interne du DSP ni tous les transferts.
 
 [A] Sur le Falcon de Xerus, NemBench RGB conserve environ 75 % du débit
-ST-RAM monochrome en True Color. Avec la contention du VIDEL, NeoST passe de
-100 % à 83,5 % en lecture, 79,2 % en écriture et 80,3 % en copie sur les mêmes
+ST-RAM monochrome en True Color. (Depuis le 2026-12-28, NeoST en garde 76 à 77 %, d'après la
+[loi du retard](BUS_FALCON_MESURES.md#loi-du-retard) ; les chiffres qui suivent datent du 10 décembre.)
+Avec la contention du VIDEL, NeoST passe de 100 % à 83,5 % en lecture, 79,2 % en écriture et 80,3 % en copie sur les mêmes
 modes 640 × 400 RGB. Sur les 241 captures du parcours VGA ci-dessus, rejoué depuis
 le même état avec les attentes vidéo, les changements de base passent de 30 à 25,
 les changements du décor de 29 à 24 et l’intervalle médian de 8 à 9,5 VBL.
@@ -1041,6 +1042,29 @@ Dans un essai indépendant sous DSPBench 3.0b, MMU désactivée sur le profil
 DFB1, les transferts 16 bits donnent 1,826 Mo/s du DSP vers la ST-RAM et
 1,806 Mo/s en sens inverse. Le test de rafale reçoit les 200 mots dans l'ordre.
 
+
+## Recouvrement des instructions du 68030
+
+[B] MC68030 User's Manual, 3e éd., § 11.3.4 : le début d'une instruction s'exécute pendant que la précédente finit son écriture.
+Le gain vaut le plus petit de la tête de l'une et de la queue de l'autre, attentes d'écriture comprises (§ 11.5, règle 3a).
+Depuis le 2026-12-28, NeoST le retire après chaque instruction servie par le cache d'instructions (`src/core/Overlap030.hpp`).
+
+| Juge ([A] rapporté) | Fer | Avant | Après |
+|---|---:|---:|---:|
+| CoreMark, Falcon 16 MHz, ST haute, VGA (it/s) | 6,49 | −8,0 % | −5,5 % |
+| CoreMark, Falcon 16 MHz, 256 couleurs, VGA | 5,12 | −6,2 % | −4,3 % |
+| CoreMark, Falcon 16 MHz, 16 couleurs, RGB 640 × 200 | 6,35 | — | −4,9 % |
+| CoreMark, Falcon 8 MHz, 16 couleurs, RGB 640 × 200 | 3,17 | — | −5,1 % |
+| CoreMark, Falcon 16 MHz, True Color, RGB 640 × 200 | 5,38 | — | −2,0 % |
+| CoreMark, TT, TOS 3.06, ST-RAM | 8,70 | −3,9 % | −2,9 % |
+| GEMBench 6, TT avec caches, essais à 2 % près | 15 | 3 | 8 |
+| GEMBench 6, TT avec caches, fenêtres GEM | 5,90 s | +20,7 % | +0,3 % |
+| GEMBench 6, TT avec caches, Blitting | 3,64 s | −3,7 % | −13,5 % |
+| GEMBench 6, Falcon, VDI Graphics | 10,72 s | +2,9 % | +0,4 % |
+
+Deux écritures n'ouvrent pas de recouvrement. `MOVE` de mémoire à mémoire : avec lui, DSPBench lirait 2,98 Mo/s du DSP vers
+la ST-RAM, contre 2,758 sur un Falcon et 2,735 sans ([A] rapporté). `MOVEM` vers la mémoire [F] : l'essai RAM de GEMBench
+passerait de −1,5 à −4,1 %. Reste ouvert : environ 5 % sur CoreMark dans les modes à plans, et l'essai Blitting du TT.
 
 ## CoreMark du TT030 en ST-RAM
 

@@ -37,6 +37,9 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   `moira` depuis le retrait de Musashi (ci-dessus) — une ancienne valeur avertit et bascule.
   Moira (cycle-exact, VENDORISÉ dans `extern/moira`) boote EmuTOS pixel-identique et délivre
   les IRQ.
+- **68000 confronté à un STE réel** (2026-12-28) : tables de Dio rejouées par `tests/dio_ste_logic.cpp`, 957 durées et phases,
+  1 657 erreurs d'adresse et de bus ([A], [résultats](ATARI_FORUM_MESURES.md#résultats-de-neost-sur-les-tables-de-dio)). Corrigés : durée de
+  l'erreur d'adresse, PC empilé par TAS, délai de l'erreur de bus.
 - **Erreur d'adresse 68000 émulée** (`MOIRA_EMULATE_ADDRESS_ERROR = true`, appliqué
   comme PRECISE_TIMING sur la copie générée de MoiraConfig.h) : un accès word/long
   à adresse IMPAIRE déclenche l'exception 3, comme Hatari (`exception3_*`). Des
@@ -81,7 +84,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
     `10 − clock%10`, motif `[0 8 6 4 2]`, port `M68000_WaitEClock`) à chaque accès sur 68000 à 8 MHz ([B] M68000UM Rev. 8, annexe B),
     en horloges du processeur sur Mega STE (E = 1,6 MHz à 16 MHz). TT : E libre à 1 MHz ; Falcon : CPUCLKB/8, 2 MHz
     (2026-12-27, `Cpu68k::addAciaWaitCycles`).
-    Sur STE (2026-11-11), un octet impair `$FFFC01-07` est un cycle de la puce (écriture sur le
+    Sur STE (2026-11-11) et Mega STE (2026-12-28), un octet impair `$FFFC01-07` est un cycle de la puce (écriture sur le
     registre pair, lecture `$FF`) et l'attente vaut pour toute la zone `$FFFC00-$FFFDFF` ([D] GST MCU).
   Non-régression vérifiée : boot EmuTOS/TOS propre, **glue self-test 19/19** (géométrie bordures
   inchangée), **Spec512 stable** (diaporama : mêmes paires de flicker, mêmes magnitudes —
@@ -225,7 +228,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   d'etos192 sur MegaSTE (SCU non programmé). Pour le STE/Mega STE : EmuTOS 256 Ko ou TOS 1.62/2.06.
 
 - **Falcon030** (2026-11-28). Profil 68030, ST-RAM de 1, 4 ou 14 Mio, straps et contrôle de bus. Quatre balayages de lectures MMIO confrontés aux relevés matériels. NVRAM conservée dans la configuration de bureau, RTC et VIDEL. GPIP2 = IRQ de l'ACIA MIDI, blitter à 16 MHz selon le bit 2 de `$FF8007` (2026-12-04, [B]). TOS 4.02 et 4.04 atteignent le bureau GEM sans disque et réagissent à la souris. [Configuration et relevés](FALCON_BRINGUP.md)
-  - Cycles de bus du 68030 (2026-12-04) : port de 16 bits, cycle asynchrone de 4 horloges en ST-RAM ([B] Service Guide § 2.1.4), ROM et E/S en 4 ([F]) ; BRA en 6 horloges et remise du cache de données dans la table de Moira ([B] MC68030 UM § 11.6.15, § 11.4), sauf aux queues nulles des tableaux fea et fiea (format complet de l'extension ; `#,(d16,An)`, `#.L,(An)`, `#.L,-(An)` derrière un immédiat, 2026-12-05, § 11.6.1-11.6.2) ; chaque opérande compte pour lui-même, MOVEM et CMPM compris (2026-12-05, § 7.2.3) ; la boucle de calibrage d'Entracte (EXA) passe, forgée dans `tools/run_bus030_bench.py` ; MOVE et MOVEA au tableau du 68030 (2026-12-10, § 11.6.1 et 11.6.6, `Moira::moveCache030`), puis les autres familles courantes, les décalages et MOVEM (2026-12-27, § 11.6.1 à 11.6.16), multiplications et divisions aux maxima du manuel, MUL.W à 27 horloges ([F]), port hôte du DSP à 16 MHz, lecture en trois horloges par octet et écriture en cinq puis quatre horloges ([F]) ; rafales du VIDEL et rafraîchissement de la DRAM sur les accès physiques du 68030 à la ST-RAM, ROM à cinq horloges par mot de données, MOVEM au tableau du 68030 et durées du 68881/68882 (2026-12-26, `src/io/FpuTiming.hpp`) ; juges du fer GEMBench 6 (`tools/run_gembench.py`), CoreMark (`tools/run_coremark.py`) et NemBench (`disks/etalons/nembench/`). [Modèle et banc](FALCON_BRINGUP.md#cycles-de-bus-du-68030)
+  - Cycles de bus du 68030 (2026-12-04) : port de 16 bits, cycle asynchrone de 4 horloges en ST-RAM ([B] Service Guide § 2.1.4), ROM et E/S en 4 ([F]) ; BRA en 6 horloges et remise du cache de données dans la table de Moira ([B] MC68030 UM § 11.6.15, § 11.4), sauf aux queues nulles des tableaux fea et fiea (format complet de l'extension ; `#,(d16,An)`, `#.L,(An)`, `#.L,-(An)` derrière un immédiat, 2026-12-05, § 11.6.1-11.6.2) ; chaque opérande compte pour lui-même, MOVEM et CMPM compris (2026-12-05, § 7.2.3) ; la boucle de calibrage d'Entracte (EXA) passe, forgée dans `tools/run_bus030_bench.py` ; MOVE et MOVEA au tableau du 68030 (2026-12-10, § 11.6.1 et 11.6.6, `Moira::moveCache030`), puis les autres familles courantes, les décalages et MOVEM (2026-12-27, § 11.6.1 à 11.6.16), multiplications et divisions aux maxima du manuel, MUL.W à 27 horloges ([F]), port hôte du DSP à 16 MHz, lecture en trois horloges par octet et écriture en cinq puis quatre horloges ([F]) ; rafales du VIDEL et rafraîchissement de la DRAM sur les accès physiques du 68030 à la ST-RAM, ROM à cinq horloges par mot de données, MOVEM au tableau du 68030 et durées du 68881/68882 (2026-12-26, `src/io/FpuTiming.hpp`) ; partage de la ST-RAM selon la loi relevée au Saleae sur un Falcon ([A], 2026-12-28, `src/core/FalconRam.hpp`), ST-RAM et ROM en 4 horloges à 8 MHz ; recouvrement de deux instructions en cache après une écriture ([B] § 11.3.4 et 11.5, 2026-12-28, `src/core/Overlap030.hpp`) ; juges du fer GEMBench 6 (`tools/run_gembench.py`), CoreMark (`tools/run_coremark.py`) et NemBench (`disks/etalons/nembench/`). [Modèle et banc](FALCON_BRINGUP.md#cycles-de-bus-du-68030)
 - **Falcon de série, port DSP 16 bits** (2026-12-11). DSPBench 3.0b atteint 2,337 Mo/s en émission depuis la ST-RAM et 2,748 Mo/s en réception. Le banc d’intégrité vérifie chaque mot reçu. [Mesures](PERFORMANCE.md#flux-séquentiel-de-mots-vers-le-dsp)
 - **DFB1 pour Falcon030** (2026-12-11). Profil 68030 à 50 MHz, SDRAM locale de 64 ou 128 Mio, port DSP de 8 bits et bus carte mère séparé. Sélection dans le menu des modèles ou par `--falcon-cpu dfb1`. EmuTOS 512 Kio détecte la mémoire de la carte. [Configuration et limites](FALCON_BRINGUP.md#falcon030-avec-dfb1-à-50-mhz)
 - **Falcon030 + 68040 générique** (2026-12-05) : `--falcon-cpu 68040|68lc040`, `--falcon-cpu-mhz 16|32`, `falcon_cpu=` et `falcon_cpu_mhz=` de `neost.cfg` (GUI sans contrôle). Processeur nu, **pas une carte réelle** (ni Afterburner040 ni CT60) : 68040 de Moira (non cycle-exact), DSACK 32 bits et découpe vers le bus de 16 bits ([B] M68040UM § 7.2, durées [F]), espace de 32 bits avec RAM rapide en `$01000000` (`--tt-ram`) et image `$FFxxxxxx`, access error format `$7` reprise par relance, MMU 040, FPU intégrée (FSIN au vecteur 11), caches absents (cohérence parfaite, [F]), état v88. EmuTOS 512k démarre jusqu'au bureau (`_CPU` 40, `_FPU` `$00080000`, RAM rapide dans `ramtop` et `Mxalloc`, même jarre qu'Hatari `--cpulevel 4`) ; TOS 4.04 s'arrête sur son premier `PMOVE`. Juge : `tools/run_falcon040.py`. [Guide et limites](FALCON_BRINGUP.md#falcon-à-68040-générique)
@@ -253,6 +256,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   - Sortie son écoutée au choix (casque, moniteur, haut-parleur coupé par XSPKON ; headless `--falcon-output`, page Sound du GUI et clé `falcon_output=` relue par `--from-cfg`).
 - **Falcon030, SCSI** (2026-12-04) :
   - Le 53C80 sert de port disque dur par le DMA ST en mode HDC. Le registre vient des bits 2-0 de `$FF8606` ([B] schéma rév. A, feuille 7). Sept cibles sur images brutes (`--scsi [N:]IMG` en headless).
+  - Statut `$FF8606` : bits 15-5 nuls, FIFO non vide, sens ; bit 5 du mode : vidage de la FIFO incomplète ([B] SDMA.TXT l. 542-581).
   - DMA par l'adresse et le compteur du DMA disquette, sur 14 bits ([B] SDMA.TXT l. 500-512), débit plafonné à 2 Mo/s ([B] SG § 2.3.1). IRQ de phase vers GPIP5 en ET avec le FDC et l'IDE, EOP inactif, reset par XRESET. Adresse de fin +16 quand DATA IN est coupée ([D] Hatari).
   - `$FF860E/F` relisible, bit 3 à 0 : TOS 4 et EmuTOS y bouclent avant un DMA SCSI ou une écriture disquette ([C]).
   - TOS 4.04 amorce le secteur racine de la cible 0 ; EmuTOS 512k monte C: et lance son dossier AUTO (`tools/run_falcon_scsi.py`).
@@ -720,7 +724,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 - **CIIN du 68030 sur TT** (2026-12-04). E/S, cartouche et VME jamais servis par le cache de données. [Preuves](TT_BRINGUP.md#son-dma-et-cache-des-es)
 - **Cycles de bus du 68030 sur TT** (2026-12-04). La ST-RAM attend son créneau de 250 ns ([B] manuels TT), 500 ns par accès en suite, et sert la seconde moitié de ses 64 bits depuis les verrous du MCU ; ROM en 14 horloges, TT-RAM en 8 (2026-12-26, [F] ajustés sur GEMBench 6) ; E/S en 4 ([F]). [Modèle](TT_BRINGUP.md#cycles-de-bus-du-68030)
 - **DMAC SCSI du TT** (2026-12-04). b et z effacés à la lecture, DMA coupé sur erreur de bus et en fin de compte. [Banc](TT_BRINGUP.md#registre-de-contrôle-du-dmac-et-cibles-multiples)
-- **Ring Indicator du TT** (2026-12-04). GPIP3 du second MFP, actif bas, par `Machine::setTtRingIndicator`. [Source](TT_BRINGUP.md#ports-série-serial-1-serial-2-et-modem-2)
+- **Ring Indicator du TT** (2026-12-04). GPIP3 du second MFP, actif bas, par `Machine::setModem2RingIndicator`. [Source](TT_BRINGUP.md#ports-série-serial-1-serial-2-et-modem-2)
 - **Cible SCSI-2 du TT** (2026-12-04). START STOP UNIT, VERIFY(10), MODE SENSE 03h et 3Fh, MESSAGE REJECT des messages étendus. [Détail](TT_BRINGUP.md#commandes-et-messages-de-la-cible)
 - **Systèmes réels sur TT et Falcon** (2026-12-04). HDDRIVER 13.02 démo monte C: (TT SCSI, Falcon SCSI et IDE) ; FreeMiNT 1.19 avec protection mémoire jusqu'à XaAES ; NetBSD 11.1/atari jusqu'au shell de l'installeur sur TT, jusqu'au root device sur Falcon. Fautes de prefetch du 68030 sur la cible d'un RTE, RTR, RTS, RTD, JMP, JSR, BRA, BSR, Bcc, DBcc ou d'un gestionnaire d'exception prises après l'instruction ([C] NetBSD ; JSR, BSR, RTD et gestionnaires depuis le 2026-12-05), adresse de l'étage B toujours posée dans la trame $B, FC pour le mot en PC + 2 ([B] MC68030 UM § 8.2). Désassembleur et `--trace` à l'adresse logique (PMMU), `--regs030`. [Résultats](TT_BRINGUP.md#systèmes-et-pilotes-réels)
 - **Sept cibles SCSI** (2026-12-04). Headless, `neost.cfg`, interface et libretro (liste `.m3u`). [Détail](TT_BRINGUP.md#registre-de-contrôle-du-dmac-et-cibles-multiples)
@@ -954,12 +958,11 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   ($F000-$F009) et Hatari : plus d'heure de l'hôte (0.7.9 ; elle laissait `$39`, la barre
   d'espace, dans le RDR de l'ACIA quand EmuTOS lisait l'horloge à 39 s).
 - **Joystick** : auto-report (`$14`), stop (`$15`), monitoring (`$17`) ;
-  `$18` (monitoring du feu) et `$19` (keycode) sont reconnus mais non émulés,
-  comme dans Hatari. `$19` consomme ses six paramètres ; `$99` reste un alias
-  du rapport `$94/$95`, sans activer de mode keycode.
+  `$18` (feu échantillonné en continu) et `$19` (joystick 0 en touches fléchées, anti-rebond et
+  répétitions de la ROM $FA21-$F87E, manche et feu pris au repos à l'entrée) ; `$99` rend l'état du mode.
   Interrogation `$16` → `$FD,joy0,joy1` (les DEUX ports bruts, sans couper le port 0 — comme
   `IKBD_Cmd_ReturnJoystick`).
-- **Livraison série IKBD → ACIA cadencée** (`Scheduler::IKBD_RX`, ~10240 cyc/octet = 10 bits
+- **Livraison série IKBD → ACIA cadencée** (`Scheduler::IKBD_RX`, 10267 cycles par octet = 10 bits
   à 7812,5 bauds, la cadence du SCI d'Hatari) : un octet de la file ne lève RDRF/IRQ qu'à
   son tour, le suivant ~1,28 ms plus tard indépendamment de la lecture du RDR. **Corrige les axes souris « tournés de
   90° » de _Vroom_** (TODO historique) : le jeu identifie les octets du paquet `$F8,Δx,Δy`
@@ -977,7 +980,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   repos, même lorsque la réception empiète sur le caractère suivant.
 - **Overrun récepteur (bit OVRN, `$20` du SR)** — port de `acia.c` (`ACIA_Clock_RX`
   état STOP_BIT + `ACIA_Read_RDR`/`SR_Read`) : le SCI de l'IKBD livre EN CONTINU
-  (~10240 cyc/octet), que le CPU lise ou non — un octet qui arrive RDR plein est
+  (10267 cycles par octet), que le CPU lise ou non — un octet qui arrive RDR plein est
   **PERDU** (RDR conserve l'ancien) et `rxOverrun_` reste pendant (la cause d'IRQ RX
   reste active, comme `RX_Overrun` dans `ACIA_UpdateIRQ`). Le bit **OVRN** ne se pose
   qu'à la **lecture de RDR** (pas au moment de la perte) où RDRF reste lu à 1 et l'IRQ tenue ; la lecture suivante de RDR acquitte
@@ -1035,7 +1038,14 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 - **Fenêtre Keyboard** (*Devices → Keyboard*, 2026-12-08) : clavier du 520/1040 ST dessiné
   depuis `src/gui/StKeyboardLayout`, les 95 touches de la matrice de l'IKBD dont F1-F10,
   « \ » et la touche ISO `$60` ; Shift, Control et Alternate collants. Légendes
-  américaines fixes. [C] EmuTOS `bios/ikbd.c`, `bios/keyb_us.h` @ `65582fa6` ; [E] géométrie.
+  du TOS chargé (ci-dessous). [C] EmuTOS `bios/ikbd.c`, `bios/keyb_us.h` @ `65582fa6` ; [E] géométrie.
+- **Langue du TOS** (2026-12-28, `core/TosLanguage`, `gui/LanguageMenu`) : menu à droite du modèle. Il change d'image, ou écrit
+  les octets 20 et 21 de la NVRAM (TOS 4, EmuTOS 512 Ko sur TT et Falcon). La fenêtre Keyboard lit ses légendes dans les tables de
+  la ROM, celles que désigne le triplet `Keytbl` en RAM. `tests/tos_language_logic.cpp` frappe chaque touche des neuf EmuTOS et
+  compare au caractère rendu par `Bconin` ; même essai passé hors dépôt sur les TOS 1.00 à 4.04.
+  Le clavier virtuel de RetroArch, et le clavier physique sur le bureau, le web et Android, suivent la même table en service.
+  [C] TOS 4.00 traduit ses menus mais garde la table américaine. TOS 4.02 et 4.04 suivent la NVRAM. TOS 4.04 a des menus
+  anglais pour le suédois et les deux suisses, dont seul le clavier change.
 - Debug : `NEOST_KBD_TRACE=1` suit sur stderr les scancodes hôtes, CR/TDR,
   réception SCI, commandes et paramètres, file firmware/rejets, réception ACIA
   (overrun compris), lectures RDR et reset matériel, datés en cycles bus.
@@ -1955,8 +1965,8 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   et le **strobe Centronics** (port B). Chemin mono WASM inchangé. Boot ST/STE non régressé.
 - **RESET et fin de trame du son DMA (STE, 2026-11-12, RESET revu le 2026-12-05)** : l'instruction RESET
   arrête la lecture et remet SFB, les deux étages de la fin et le compteur à 0 (`DmaSound::resbReset`, [B]
-  schéma STe C300780-001 f. 1 et 4, ST-4081 f. 9, 7, 1, 13, 14, 17 : PORB suit la broche RESET) ; Mega STE
-  inchangé ([F]) ; fin de trame datée par `Scheduler::DMASND` au fetch du dernier mot, à la sortie de DE
+  schéma STe C300780-001 f. 1 et 4, ST-4081 f. 9, 7, 1, 13, 14, 17 : PORB suit la broche RESET) ; de même
+  sur Mega STE depuis le 2026-12-28, avec `$FF8E21` et le SCC ([B] schéma rév. 2 f. 1, 2 et 5) ; fin de trame datée par `Scheduler::DMASND` au fetch du dernier mot, à la sortie de DE
   ([B] f. 20) ; Mega STE au HBL.
 - **Bit PLAY ($FF8901) auto-effacé en fin de trame DMA one-shot** dans le MOTEUR DMA
   (fin de trame détectée AU FETCH dans `DmaSound::fifoRefill`, port
@@ -2338,6 +2348,11 @@ fidèles à Hatari, pas des bugs.
   68000 ; le recouvrement CPU/blitter ne couvre que des instructions servies par les caches
   ([B] MC68030 UM § 7.7 ; § 7.5.3, dit de HALT, étendu au bus cédé [F]) et le partage non-hog compte les accès du 68030 ([F]).
   Beams : [cas tranché](CASE_STUDIES.md).
+- **Blitter du Falcon : durées relevées** (2026-12-28) : 5 horloges par accès, prise et restitution du bus, 64 accès
+  contre 64 (65 et 63 sans cache), attentes de la vidéo et du rafraîchissement, d'après les captures de redpixel ([A]).
+  8,166 horloges par accès en HOG VGA, 8,220 sur la machine. [Mesures](BUS_FALCON_MESURES.md#prise-et-restitution-du-bus)
+- **Blitter du Mega STE jugé sur la machine** (2026-12-28) : 390 temps de BLITTIME à 0,33 % près au pire ([A], DarkLord,
+  `tools/run_blittime.py`), aux trois vitesses du CPU.
 - **Blitter — cycles d'arbitration + bug « 63 accès »** (port `Blitter_BusArbitration`
   + `Blitter_HOG_CPU_mem_access_before`, blitter.c:69-79, 395-421 et 1574-1593) : prendre le bus
   coûte **4 cycles (8 sur Mega STE**, avec flush du cache externe — déjà fait), le
@@ -2634,16 +2649,10 @@ fidèles à Hatari, pas des bugs.
   résiduels après correctifs expérimentaux (`HATARI_MEGASTE_AUDIT.md`).
 
 ## FPU MC68881
-- **MC68881 optionnel — sonde + trapping** (`src/io/Fpu.hpp`, `--fpu` headless /
-  case « FPU 68881 » du menu Modèle, `neost.cfg fpu=1`) : interface mémoire des
-  registres coprocesseur (CIR) du socket 68881 du Mega STE en `$FFFA40-$FFFA5F`.
-  Par défaut **absent** = fidèle Hatari (bus error, TOS/diagnostic concluent « FPU
-  not found », cf. `M68000_IsVerboseBusError` qui silence la sonde `$fffa42`). Avec
-  `--fpu` : la zone répond (Response CIR = `$0802` « null primitive, processing
-  finished », Save CIR = trame IDLE `$1F18`, autres registres latched) → **TOS 2.06
-  détecte le FPU** (lecture du Response CIR observée, cookie `_FPU`) et le dialogue
-  CIR est **journalisé** sur stderr (trapping : tout usage flottant réel est visible).
-  L'arithmétique 68881 n'est PAS émulée (cf. `TODO.md`).
+- **MC68881 optionnel, en périphérique** (`src/io/Fpu.hpp` ; `--fpu`, page Machine, `fpu=1`) : support du Mega STE et, depuis le
+  2026-12-28, carte SFP004 du Mega ST, registres d'interface en `$FFFA40-$FFFA5F`. [B] Feuille SFP004, 1988, p. PDF 9 : 68881 à
+  16 MHz. [C] Adresse sondée depuis un 68000 par l'EmuTOS 192 Ko (`$FC0310`) et le TOS 2.06 US (`$E004C0`). Absent par défaut :
+  la sonde faute et le TOS conclut « FPU not found ».
 - **MC68881 — mantisse 64 bits RÉELLE (softfloat) + livraison d'exception FP**
   (`src/io/SoftFloatX80.hpp`, `src/io/Fpu.{cpp,hpp}`) : l'arithmétique ALGÉBRIQUE
   (FADD/FSUB/FMUL/FDIV/FSQRT/FCMP/FINT/FINTRZ/FREM/FMOD/FSCALE/FGETEXP/FGETMAN/FSGLxxx) ne
@@ -2671,15 +2680,7 @@ fidèles à Hatari, pas des bugs.
   FCMP/FTST/FREM/FMOD/FSCALE/FGETEXP/FGETMAN/FINT/FINTRZ/FSGLMUL/FSGLDIV/FSINCOS +
   transcendantes via libm hôte), codes condition N/Z/I/NAN, octet quotient,
   exceptions OPERR/DZ/OVFL/BSUN en bits FPSR (pas d'IRQ : le socket se scrute).
-  **Limite documentée** : calculs en double hôte (53 bits de mantisse au lieu de
-  64). Validations : mini-ROM `tools/make_fpu_testrom.py` (dialogue SFP004 réel)
-  — FADD.S, FDIV.D, FMOVECR π **bit-exact**, FSQRT.D **bit-exact**, FINTRZ+
-  FMOVE.L, FCMP+Condition CIR, aller-retour FPCR → **7/7 PASS** ; diagnostic
-  cartouche MegaSTE (tos206us) : boot self-test « **FPU idle** » (détecté via la
-  trame Save CIR) avec `--fpu`, « FPU not found » fidèle Hatari sans (la
-  cartouche n'a pas de test FPU dédié au menu : F = Floppy, V = VME) ;
-  non-régression : écrans byte-identiques avec/sans `--fpu` (EmuTOS 256K,
-  TOS 2.06 megaste) et gate EmuTOS 192K/ST intact.
+  Banc : `tools/make_fpu_testrom.py`, étape `selftests`.
 - **MC68881 — fidélité NaN / SNaN / masques / FSGLMUL** (recoupé `cpu/fpp*.c` softfloat) :
   la **propagation des NaN** renvoie désormais l'opérande NaN réel quiété (signe + payload) au
   lieu d'un default-NaN ; une **entrée SNaN** lève `FPSR.SNAN` (vecteur 54) et non plus OPERR

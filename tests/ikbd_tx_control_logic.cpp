@@ -36,7 +36,7 @@ int testIkbdTxControl() {
         eq("MMIO rattrape TSR engagé",s.liveNow()+s.rawCyclesUntil(Scheduler::IKBD_TX),10240);
         eq("MMIO TDR état réel",k.read8(0)&2,controlWrite?2:0);
         live=10240;s.runTo(10240);
-        eq("ancienne commande livrée",s.liveNow()+s.rawCyclesUntil(Scheduler::IKBD_RX),17408);
+        eq("ancienne commande livrée",s.liveNow()+s.rawCyclesUntil(Scheduler::IKBD_RX),17427);
     }
     std::printf("[selftest-ikbd-tx-control] %d checks, %d FAIL\n",checks,failures);return failures;
 }

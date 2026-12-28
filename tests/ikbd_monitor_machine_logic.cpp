@@ -23,7 +23,7 @@ int testIkbdMonitorMachine() {
         m->ikbd.setJoystick(0, 0);
         m->reset();
         const int64_t resetDue = m->sched.liveNow() + 502000;
-        m->sched.runTo(resetDue); m->sched.runTo(resetDue + 10240);
+        m->sched.runTo(resetDue); m->sched.runTo(resetDue + 10267);
         (void)m->bus.read8(0xFFFC02); // vider le $F1 avant les paquets de monitoring
         // Les entrées hôte survivent au reset/reconfigure. Ne pas laisser le
         // joystick du profil précédent produire un paquet JOY_AUTO au 21e VBL.
@@ -43,14 +43,14 @@ int testIkbdMonitorMachine() {
         check(m->sched.cyclesUntil(Scheduler::IKBD_MONITOR) == samplePeriod,
               "command through Bus arms monitoring");
         m->sched.runTo(due);
-        check(m->sched.cyclesUntil(Scheduler::IKBD_RX) == 10240,
+        check(m->sched.cyclesUntil(Scheduler::IKBD_RX) == 10267,
               "Machine monitoring callback enqueues serial data");
         check((m->bus.read8(0xFFFC00) & 1) == 0, "sample waits for serial transfer");
-        m->sched.runTo(due + 10240);
+        m->sched.runTo(due + 10267);
         check(m->bus.read8(0xFFFC02) == 3, "Machine serial callback delivers fire byte");
-        m->sched.runTo(due + 20480);
+        m->sched.runTo(due + 20534);
         check(m->bus.read8(0xFFFC02) == 0x96, "Machine serial callback delivers direction byte");
-        check(m->sched.cyclesUntil(Scheduler::IKBD_MONITOR) == samplePeriod - 20480,
+        check(m->sched.cyclesUntil(Scheduler::IKBD_MONITOR) == samplePeriod - 20534,
               "monitoring phase survives serial callbacks");
         m->reset();
         check(m->sched.cyclesUntil(Scheduler::IKBD_MONITOR) < 0,
@@ -68,11 +68,11 @@ int testIkbdMonitorMachine() {
               "constructor arms normal autosend");
         // [C] ROM HD6301 $F56B-$F573 : le paquet $F8 part dès que la ligne est
         // libre, sans attendre la scrutation.
-        check(normal->sched.cyclesUntil(Scheduler::IKBD_RX) == 10240,
+        check(normal->sched.cyclesUntil(Scheduler::IKBD_RX) == 10267,
               "mouse packet starts on a free line");
-        normal->sched.runTo(10240);
+        normal->sched.runTo(10267);
         check(normal->bus.read8(0xFFFC02) == 0xF8, "normal packet header through Bus");
-        normal->sched.runTo(20480);
+        normal->sched.runTo(20534);
         check(normal->bus.read8(0xFFFC02) == 3, "normal mouse movement through Bus");
     }
     std::printf("[ikbd-monitor-machine] %d checks, %d FAIL\n", checks, failures);

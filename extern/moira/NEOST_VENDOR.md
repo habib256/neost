@@ -1096,11 +1096,13 @@ Warum, Autowaschen Verboten, Sonolumineszenz et Lockup : aucun écrasement. Gard
 Pour une source et une destination (An) ou (An)+, avec le cache d’instructions actif,
 `readMoveSourceForIndirectDst` compte le recouvrement entre la fin de la lecture et le début
 de l’écriture selon MC68030 UM § 11.3.4 (équation 11-2), § 11.5 et § 11.6.
-La tête de deux horloges recouvre une horloge de lecture, ou deux avec attente.
+La tête de deux horloges recouvre une horloge de lecture, ou deux avec attente. `MOVE.L` suit depuis le 2026-12-28, avec une
+horloge : [A] NemBench sur le Falcon de Xerus, copie 32 bits à 3,336 Mo/s, comme NeoST (3,159 avant, 3,515 avec deux). Sur un port
+de 32 bits (TT), la copie de NemBench ne change pas.
 Une lecture servie par le cache de données bénéficie déjà de sa remise. La reprise
 d’un cycle de donnée terminé suit le chemin habituel. Le test `testFalconDspWordRead`
-vérifie deux transferts par mot entre port DSP et RAM. La copie longue fait l’objet
-d’un contrôle indépendant avec NemBench.
+vérifie deux transferts par mot entre port DSP et RAM. La copie longue est jugée par
+`tools/run_nembench.py`.
 
 ## ~~MC68040 : écriture fautive terminée, pas relancée~~ et ~~MMU : accès à cheval sur deux pages~~ (2026-12-09)
 
@@ -1170,6 +1172,8 @@ Trois écarts étaient d'une autre nature :
   jusqu'à 32. Avec un compte immédiat : LSd et ASR 4, ASL et ROd 6, ROXd 12.
 - **Adressages doublement indirects** (§ 11.6.1, p. 11-27) : `penaltyCycles` comptait une horloge de trop par indirection.
   `eaFull` retient le format complet pour les tableaux cea et ciea, dont la base y vaut 2 horloges de plus.
+  Depuis le 2026-12-28, un déplacement de 16 bits sur An ou PC, sans index dans les crochets, coûte 2 horloges de
+  moins que `(d16,B)`, comme l'impriment les lignes `(d16,An)`, `(d16,An,Xn)` et `([d16,An]…)` des quatre tableaux.
 - **MOVEM** : le calcul d'adresse, que `Cpu68k.cpp` ajoutait au premier accès du bus, est dans la durée. Une lecture de la
   pile servie par le cache de données le paie donc aussi (12 + 4n pour `(An)+`). En écriture, `-(An)` coûte 2 et non 4.
 
@@ -1189,3 +1193,14 @@ Mesures, avant → après : GEMBench 6 ([A] rapporté, exxos), Falcon VDI Graphi
 Blitting +13,1 → +3,3 % sans cache et +17,2 → −3,7 % avec. En sens inverse, Falcon Dialog −1,0 → −2,4 %, VDI Text
 0 → −2,1 % et RAM −3,6 → −4,7 % ; TT RAM +0,7 → +3,9 % sans cache. Entracte : 16 795 tours, dans sa fenêtre. CoreMark Falcon
 16 MHz ST haute : 6,099 → 6,003, puis 6,041 avec les multiplications et divisions (fer 6,49).
+
+## MC68000, erreur d'adresse et TAS fautif d'après un STE réel (2026-12-28)
+
+[A] Tables de Dio, STE, 2013 (Atari-Forum p228066 à p228069), rejouées par `tests/dio_ste_logic.cpp`.
+
+- **`execAddressError`** : le `SYNC(2)` revient avant la trame, à la place que lui donne l'amont. Le patch du
+  2026-11-28 le reportait après, ce qui coûtait quatre cycles de trop sur le STE. [D] fx68k @ `0602ee46` donne les mêmes
+  dates sur vingt instructions. Un patch local de moins.
+- **`execTasEa`** : après une faute de lecture, le PC empilé ne compte que l'opcode et les adresses absolues. NeoST ne le
+  corrigeait qu'en absolu long ; la correction couvre tous les modes, sauf `-(An)` qui garde l'incrément.
+- `execTasEa` : `SYNC(1)` avant la trame d'une faute de lecture. [A] Dio, `TAS -(An)` ; [D] fx68k @ `0602ee46`, 15 cycles contre 14.

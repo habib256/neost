@@ -78,6 +78,33 @@ int testCpuStopIrq() {
         check(!candidate.halted && candidate.data == baseline.data,
               "no-op event before HBL leaves all 512 reads unchanged");
     }
+    // STOP sous T = 1 (trace) et STOP #$0700 (S effacé : privilège) : l'exception part aussitôt, sans attendre
+    // le prochain événement armé.
+    for (const bool trace : {true, false})
+    for (int pad = 0; pad < 120; pad += 30) {        // quatre phases dans la ligne de 512 cycles
+        auto m = std::make_unique<Machine>(1024 * 1024, CpuCore::Moira, MachineType::Ste);
+        std::vector<uint8_t> rom(256 * 1024, 0xFF);
+        size_t at = 0;
+        auto word = [&](uint16_t v) { rom[at++] = uint8_t(v >> 8); rom[at++] = uint8_t(v); };
+        word(0x602E); word(0x0206); word(0x00E0); word(0x0030);
+        while (at < 0x30) word(0);
+        word(0x46FC); word(0x2700);
+        word(0x4FF8); word(0x4000);                                      // lea $4000.w,sp
+        word(0x21FC); word(0x00E0); word(0x0400); word(trace ? 0x24 : 0x20); // vecteur → $E00400
+        for (int i = 0; i < pad; ++i) word(0x4E71);
+        if (trace) { word(0x46FC); word(0xA700); }
+        word(0x4E72); word(trace ? 0x2700 : 0x0700);
+        const uint32_t stop = 0xE00000 + uint32_t(at) - 4;
+        at = 0x400; word(0x60FE);
+        m->bus.rom = rom; m->bus.romBase = 0xE00000;
+        m->reset();
+        int guard = 0;
+        while (m->cpu.pc() != stop && ++guard < 200) m->stepInstruction();
+        const int64_t start = m->sched.liveNow();
+        for (int i = 0; i < 2; ++i) m->stepInstruction();
+        check(m->cpu.pc() == 0xE00400, trace ? "traced STOP takes the trace exception" : "STOP clearing S takes the privilege exception");
+        check(m->sched.liveNow() - start < 80, trace ? "traced STOP does not wait for an event" : "privilege does not wait for an event");
+    }
     std::printf("[cpu-stop-irq] %d checks, %d FAIL\n", checks, failures);
     return failures;
 }

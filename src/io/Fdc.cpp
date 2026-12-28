@@ -1366,8 +1366,8 @@ int Fdc::bytesPerTrackStx(int track, int side) const {
 // SHA-256 408a1394282157945447ede283a78b96050a256316e296e98b583a75fc1fed05.
 // [D] Hatari clocks_timings.c:137-146,218-241,270-276 @ f0736b24 : bus PAL
 // à 8 021 247 Hz ; même SCLK FDC sur Mega STE. Le Scheduler compte en cycles BUS.
-// Arrondi par événement comme FDC_FdcCyclesToCpuCycles (fdc.c:1009-1021), sauf sur Falcon
-// (reste porté, fdcToBusChained).
+// Le reste d'une conversion passe à l'événement suivant (fdcToBusChained) ; [D] Hatari
+// FDC_FdcCyclesToCpuCycles (fdc.c:1009-1021 @ f0736b24) arrondit chaque événement : écart voulu.
 // Horloge bus : celle du quartz en service (neost::pacing::busHzExact, 8 021 247 au défaut) ;
 // SCLK, oscillateur à part, ne la suit pas.
 // Falcon : FCCLK vient de l'oscillateur du DSP, pas du quartz vidéo qui cadence le bus.
@@ -1401,18 +1401,17 @@ int64_t Fdc::fdcToBusCycles(int64_t cycles) const {
     const int64_t bus = neost::pacing::busHzExact();
     return (cycles * bus + fdc / 2) / fdc;
 }
-// Falcon : un transfert enchaîne des événements de 256 cycles FCCLK (un octet MFM en DD)
-// réancrés sur l'échéance précédente. Arrondi séparément, chacun valait 257 cycles bus au
+// Un transfert enchaîne des événements de 256 cycles FDC (un octet MFM en DD)
+// réancrés sur l'échéance précédente. Arrondi séparément, chacun valait sur Falcon 257 cycles bus au
 // lieu de 256,68 (PAL) : +0,125 % par octet, et READ TRACK (6 250 octets) finissait 2 001
 // cycles après l'index suivant ([B] WD177X-00 p. 1-13 : il commence et finit sur l'index).
 // Le reste est donc porté d'un événement enchaîné au suivant : la durée cumulée est celle
 // des cycles FCCLK cumulés, à un cycle bus près. Une chaîne rompue (départ de commande,
 // délai cadencé sur l'index, appel sans échéance) repart de l'arrondi au plus près.
-// STE et TT gardent l'arrondi par événement (cf. l'en-tête), comme [D] Hatari
-// fdc.c:1009-1021 @ f0736b24 : leurs étalons en dépendent ; écart au matériel ouvert au TODO.
+// STE, Mega STE et TT depuis le 2026-12-28 : 256,34 cycles bus par octet au lieu de 256.
 int64_t Fdc::fdcToBusChained(int64_t cycles, bool chained) {
     const int64_t fdc = fdcClockHz(bus_.machine);
-    if (bus_.machine != MachineType::Falcon || fdc == 0) return fdcToBusCycles(cycles);
+    if (fdc == 0) return cycles;
     const int64_t bus = neost::pacing::busHzExact();
     if (!chained || fdcConvRem_ < 0 || fdcConvRem_ >= fdc) fdcConvRem_ = fdc / 2;
     const int64_t num = cycles * bus + fdcConvRem_;
@@ -1884,6 +1883,18 @@ uint8_t Fdc::fifoPull() {
     return b;
 }
 
+// Falcon, bit 5 du registre de mode. [B] SDMA.TXT l. 542 et 578-581 : « 1 causes fifo flush operation » ; il sert aux
+// transferts qui ne finissent pas sur 16 octets, avec le bit 4 du statut. [F] Un octet impair en fin de FIFO : écrit seul
+// ici, adresse arrondie au mot (elle n'a pas de bit 0). Tranché par une telle lecture sur un Falcon.
+void Fdc::flushPartialFifo() {
+    if (fifoSize_ <= 0) return;
+    const int bytes = fifoSize_;
+    for (int j = 0; j < bytes; ++j) bus_.dmaWrite8(dmaAddr_ + uint32_t(j), fifo_[j]);
+    dmaAddr_ = (dmaAddr_ + uint32_t((bytes + 1) & ~1)) & dmaAddressMask(bus_.ram.size());
+    fifoSize_ = 0;
+    billDmaCycles(4 * ((bytes + 1) / 2));
+}
+
 void Fdc::dmaResetFifo() {
     fifoSize_ = 0;
     dmaBytesInSector_ = 512;
@@ -1925,11 +1936,14 @@ void Fdc::writeDmaAddressByte(uint32_t addr, uint8_t value) {
 // [B] HW Spec 1986 p. PDF 30, lecture de FF8606 : bit 0 _Error, 1 _Sector Count Zero, 2 _Data Request
 // Inactive. Le bit 2 se lit toujours 0 ici. [A] rapporté : Hatari fdc.c:5046-5050 @ 36a8acf0, sur STF : il
 // ne passe à 1 que quelques cycles, le temps que le DMA lise le registre de données.
-// ⚠ Falcon : [B] SDMA.TXT l. 557-581 : bits 15-5 nuls, bit 4 FIFO non vide, bit 3 sens ; non modélisé.
+// Falcon : [B] SDMA.TXT l. 554-581 (techpubs PGSTREAM, sha256 5572072f…), bits 15-5 nuls, bit 4 FIFO non vide, bit 3
+// recopie du sens (bit 8 du registre de mode), bit 2 demande du port choisi, rendue à 0 comme ci-dessus.
 uint16_t Fdc::dmaStatusWord() const {
     uint16_t s = 0;
     if (!dmaError_)            s |= 0x1;   // bit0 = pas d'erreur
     if (dmaSectorCount_ != 0) s |= 0x2;   // bit1 = compteur de secteurs ≠ 0
+    if (bus_.machine == MachineType::Falcon)
+        return uint16_t(s | (dmaMode_ & DMA_WRBIT ? 0x08 : 0) | (fifoSize_ > 0 ? 0x10 : 0));
     // Bits 3-15 = dernier accès $FF8604 ([A] rapporté : Hatari fdc.c:5052 @ 36a8acf0, STF).
     return uint16_t(s | (ff8604recent_ & 0xfff8));
 }
@@ -4190,6 +4204,7 @@ void Fdc::write8(uint32_t addr, uint8_t v) {
             const uint16_t prev = dmaMode_;
             dmaMode_ = uint16_t((ctrlHi_ << 8) | v);
             if ((prev ^ dmaMode_) & 0x0100) dmaResetFifo();  // bascule du bit 8 → reset DMA
+            if (bus_.machine == MachineType::Falcon && (dmaMode_ & 0x0120) == 0x20) flushPartialFifo();
             // Fin de la phase « compteur de secteurs » → déclenche le transfert DMA
             // ACSI en attente (port de HDC_DmaTransfer, fdc.c:FDC_DmaModeControl).
             if ((prev & 0xC0) != 0 && (dmaMode_ & 0xC0) == 0) {

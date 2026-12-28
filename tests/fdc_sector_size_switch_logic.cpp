@@ -110,6 +110,32 @@ int testFdcSectorSizeSwitch() {
         ~Cleanup() { std::error_code ec; std::filesystem::remove_all(path, ec); }
     } cleanup{work};
 
+    // Falcon : READ ADDRESS laisse six octets dans la FIFO ; statut $FF8606 et vidage par le bit 5 ([B] SDMA.TXT l. 542-581).
+    {
+        const auto disk = work / "falcon.st";
+        std::vector<uint8_t> image(720 * 1024, 0xB6);
+        image[0x0C] = 2; image[0x13] = 0xA0; image[0x14] = 5; image[0x18] = 9; image[0x1A] = 2;
+        if (!saveImage(disk, image)) return 1;
+        Rig r;
+        r.bus.machine = MachineType::Falcon;
+        c.equal("montage Falcon", r.fdc.loadImage(disk.string(), 0), true);
+        r.select(5);
+        std::fill(r.bus.ram.begin() + 0x2000, r.bus.ram.begin() + 0x2010, 0xEE);
+        r.read(1, 0xC8);
+        c.equal("READ ADDRESS terminé", r.finish(), true);
+        c.equal("RAM pas encore écrite", r.bus.ram[0x2000], 0xEE);
+        const auto status = [&] { return r.fdc.read8(0xFF8606) << 8 | r.fdc.read8(0xFF8607); };
+        c.equal("statut : FIFO non vide, lecture, compteur non nul", status(), 0x13);
+        r.mode(0xA0);
+        c.equal("piste, face, secteur, taille", r.bus.ram[0x2000] << 24 | r.bus.ram[0x2001] << 16 | r.bus.ram[0x2002] << 8 | r.bus.ram[0x2003],
+                int64_t(r.bus.ram[0x2002]) << 8 | 2);
+        c.equal("octet suivant intact", r.bus.ram[0x2006], 0xEE);
+        c.equal("adresse avancée de six", r.address(), 0x2006);
+        c.equal("FIFO vide", status(), 0x03);
+        r.mode(0x180);
+        c.equal("bit 3 : sens vers le disque, compteur remis à zéro", status(), 0x09);
+    }
+
     // Secteur1 : voisin dans la piste ; secteur2 : fin de piste et d'image.
     for (uint8_t sector : {1, 2}) {
         const auto source = work / "source.stx";

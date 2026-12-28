@@ -388,25 +388,25 @@ pour un port étroit). Le paiement a lieu avant l'accès.
 
 | Zone | Durée d'un cycle à 16 MHz | Grade |
 | --- | ---: | --- |
-| ST-RAM | 4 horloges | [B] Service Guide § 2.1.4 « usually four clock cycles », § 2.1.9 (U56-1 : 0 ou 1 attente) |
+| ST-RAM | 4 horloges, plus les attentes du COMBEL ci-dessous | [B] Service Guide § 2.1.4 « usually four clock cycles », § 2.1.9 (U56-1 : 0 ou 1 attente) |
 | ROM, données | 5 horloges par mot | [A] rapporté : GEMBench 5 d'exxos, 8,235 s avec l'attente d'origine et 6,935 s sans (une horloge par mot) ; GEMBench 6, 47,88 s, NeoST 48,34 s |
 | ROM, instructions | 4 horloges par mot | [F] la prélecture du 68030 recouvre l'exécution, NeoST non ; à 5, les essais de texte de GEMBench sortent 10 % trop lents |
-| Rafraîchissement de la DRAM | 8 horloges toutes les 250 dans NeoST [F] | [B] COMBEL SPEC REV A07 § 2.1, attente par DTACK pendant le cycle en cours. [A] [Mesure sur Falcon](BUS_FALCON_MESURES.md#rafraîchissement-en-st-ram), période moyenne de 192 horloges à 16 MHz et 96 à 8 MHz. Le coût marginal reste à isoler. |
+| Rafraîchissement de la DRAM | 4 horloges toutes les 192, attente de 6 au plus | [B] COMBEL SPEC REV A07 § 2.1, attente par DTACK pendant le cycle en cours. [A] [Mesure sur Falcon](BUS_FALCON_MESURES.md#rafraîchissement-en-st-ram), période moyenne de 192 horloges à 16 MHz et 96 à 8 MHz, et [loi du retard](BUS_FALCON_MESURES.md#loi-du-retard) |
 | E/S (COMBEL, VIDEL, MFP, PSG, IDE, cartouche) | 4 horloges, plus les attentes propres au MFP, au PSG et à l'ACIA | [C] GAL U63/U68 lues dans les puces par L. Amsdon (`F030_GALs_Amsdon.zip`, SHA-256 `45f563b9…`), pour le trajet de DLYAS et DSACK1. [Réserve sur DSPDS](SILICIUM_MESURES.md#deux-chemins-dans-u68). DSACK1 = DTACK du COMBEL ou du MFP · DLYAS (AS retardé de deux fronts), combinatoire → 4 horloges au moins ([B] MC68030 UM 3e éd. § 7.3.1-7.3.2 : DSACK échantillonné fin S2 puis aux fronts descendants) ; [F] phase de CPUCLKB. Pour le MFP ([B] schéma rév. A f. 2 : U31 sur CLK4 ; MC68901 § 7.7 : DTACK ≤ 220 ns après le front descendant qui reconnaît CS) l'attente ne s'ajoute pas : max(4 horloges, DTACK), ~5 à 12 horloges selon la phase de CLK4, 4 de plus si l'on suit la fiche SGS-Thomson ; les 12 horloges du modèle (4 + 500 ns reprises du ST, [D] Hatari) sont entre les deux (`Cpu68k.cpp`) |
 | ACIA clavier et MIDI (6850) | 6 à 13 horloges, fin du cycle sur le front descendant de E | [B] schéma rév. L f. 3 et 13 : E = QC de U67 = CPUCLKB/8, 2 MHz, avec des 68B50 ; [C] U62, U63 et U67 lues dans les puces ; [F] phase de E (`Cpu68k::falconAciaClocks`, 2026-12-27) |
 | Port hôte du DSP | lecture 3, écriture 3 ou 5 puis 4 horloges selon le transfert | [B] minimum 3, répartition [F] ([Port hôte vu du 68030](#port-hôte-vu-du-68030)) |
-| Hors port DSP, processeur à 8 MHz | 3 horloges | [F] minimum du cycle asynchrone |
+| ST-RAM et ROM, processeur à 8 MHz | 4 horloges de 8 MHz | [A] captures de redpixel, ID 8, 9 et 11 ; 3 avant le 2026-12-28 |
 
 [B] Le VIDEL retient DTACK pendant ses accès à la ST-RAM (§ 2.1.8). [A] Sur le Falcon
 de Xerus, NemBench mesure en True Color environ 75 % du débit monochrome en lecture,
-écriture et copie (640 × 400 RGB dans les deux modes). NeoST réserve le bus pendant
-les lectures du VIDEL, en fonction de la largeur lue et de la fenêtre horizontale
-de chaque ligne. [B] Le guide § 2.1.4 décrit les rafales de 17 longs. [A] Sur les
-[deux captures VGA](BUS_FALCON_MESURES.md#rafales-vidéo-en-st-ram), un second RAS
-ajoute trois horloges du premier au dernier CAS lors de certaines rafales.
-[F] La phase et le coût complet restent estimés (3 puis 1 horloge par long selon
-Czuba). Le rapport mesuré passe
-de 1,000 à 0,831 en lecture, 0,789 en écriture et 0,799 en copie. Mesures et configurations dans [les sources matérielles](HARDWARE_SOURCES.md#nembench-21-le-plus-riche).
+écriture et copie (640 × 400 RGB dans les deux modes). NeoST date chaque rafale de 17 longs
+([B] guide § 2.1.4) et lui applique la [loi du retard](BUS_FALCON_MESURES.md#loi-du-retard) relevée
+sur le Falcon de redpixel ([A], 2026-12-28) : un accès arrivé pendant la rafale attend sa fin, un
+accès trop avancé se termine d'abord. Les rafales qui changent de page durent trois horloges de plus.
+Le rapport True Color sur monochrome passe à 0,767 en lecture, 0,756 en écriture et 0,760 en
+copie, contre 0,748 à 0,751 sur la machine (0,831, 0,789 et 0,799 avant). Les débits eux-mêmes sont à
+1,3 % près, sauf la copie, 4 à 5 % trop lente. Mesures et configurations dans
+[les sources matérielles](HARDWARE_SOURCES.md#nembench-21-le-plus-riche).
 
 Reste également [F] le recouvrement d'une écriture par l'instruction suivante
 ([B] UM § 11.5 règle 3a, compté en entier). Deux opérandes consécutifs en mémoire (MOVEM,
@@ -432,21 +432,22 @@ par têtes et queues du § 8.5.1.3. `tests/fpu_timing_logic.cpp` rejoue l'exempl
 ### GEMBench 6
 
 `python3 tools/run_gembench.py` joue GEMBench 6.08 sous les ROM d'Atari et compare ses temps à ceux d'exxos ([A] rapporté,
-[sources](HARDWARE_SOURCES.md#gembench-6--les-machines-dorigine-dexxos)). Falcon de série, TOS 4.04, 2026-12-27 (« avant » : 2026-12-26) :
+[sources](HARDWARE_SOURCES.md#gembench-6--les-machines-dorigine-dexxos)). Falcon de série, TOS 4.04, 2026-12-28 (« avant » : 2026-12-27, sans la loi du retard ni le
+[recouvrement des instructions](PERFORMANCE.md#recouvrement-des-instructions-du-68030)) :
 
 | Essai | Fer | NeoST | Écart | Écart avant |
 | --- | ---: | ---: | ---: | ---: |
 | ROM | 47,88 s | 48,34 s | +1,0 % | +1,0 % |
-| RAM | 18,83 s | 17,96 s | −4,7 % | −3,6 % |
+| RAM | 18,83 s | 18,55 s | −1,5 % | −4,7 % |
 | Virgule flottante | 7,33 s | 7,19 s | −2,0 % | −2,0 % |
-| GEM Dialog Box | 9,37 s | 9,15 s | −2,4 % | −1,0 % |
-| VDI Text | 9,70 s | 9,49 s | −2,2 % | 0,0 % |
-| VDI Graphics | 10,72 s | 10,94 s | +2,1 % | +7,1 % |
-| VDI Enquire | 13,22 s | 13,53 s | +2,3 % | +3,6 % |
+| GEM Dialog Box | 9,37 s | 9,18 s | −2,0 % | −2,4 % |
+| VDI Text | 9,70 s | 9,50 s | −2,1 % | −2,2 % |
+| VDI Graphics | 10,72 s | 10,76 s | +0,4 % | +2,1 % |
+| VDI Enquire | 13,22 s | 13,67 s | +3,4 % | +2,3 % |
 | Sept autres essais | | | 2 % au plus | 2 % au plus |
 
-VDI Graphics et Enquire restent un peu trop lents : du code en ROM qui manque le cache d'instructions, où l'absence de
-recouvrement pèse. [F] tranché par la chronologie des lectures d'instructions d'un 68030 hors cache.
+VDI Enquire reste trop lent : du code en ROM qui manque le cache d'instructions, où NeoST ne compte aucun
+recouvrement. [F] tranché par la chronologie des lectures d'instructions d'un 68030 hors cache.
 
 Deux écarts de la table de Moira au UM du 68030 sont corrigés dans le cœur vendorisé
 (`extern/moira/NEOST_VENDOR.md`) : BRA en 6 horloges au lieu de 10 ([B] § 11.6.15), et une
@@ -565,14 +566,14 @@ Image :
 - Bordures : la fenêtre visible va de HBE à HHT + 2 + HBB unités. La gauche suit HDB et
   le retard entre HDB et le DE du [B] « VTG Cook Book » rév. A2 d’Atari (12-12-91,
   publié par M. Kropáček) : d1 (deux rafales, 2 ou 4 µs) + d2 (16 pixels) + d3
-  (128 / bpp pixels, le pipeline de 8 mots) + 1 unité. Ce tableau redonne le décalage de
-  Hatari en mode ST et en true color, mais 2 pixels de moins en plans Falcon ; [C] avec
-  lui, et la fin du DE à HDE + d3 (§ 6 du Cook Book), le DE couvre exactement LWD dans
-  toutes les tables de TOS 4.04 à bordure, sauf `$0010` (VGA deux couleurs, 3 pixels,
-  [F]). La rafale de 4 µs correspond au bit 8 de VCO à 0 ([B] Sparrow Specification rév. A10, préliminaire, « 4us Burst Time » ; [C] TOS ne
+  (128 / bpp pixels, le pipeline de 8 mots) + 1 unité. En plans, d3 vaut 2 pixels de plus que
+  le Cook Book : [A] sur le Falcon de redpixel, 18 pixels séparent les plans des couleurs directes
+  en 256 couleurs ([relevé](ATARI_FORUM_MESURES.md#fronts-du-videl-en-rgb), 2026-12-28), comme chez Hatari.
+  La broche DE monte après d1 + d2 et dure la largeur affichée, 320 ou 640 pixels exactement
+  ([A], même relevé) ; [C] les tables de TOS 4.04 à bordure donnent la même largeur. La rafale de 4 µs correspond au bit 8 de VCO à 0 ([B] Sparrow Specification rév. A10, préliminaire, « 4us Burst Time » ; [C] TOS ne
   laisse ce bit à 0 qu’en ST compatible RGB et TV, où seul ce retard remplit LWD).
   La droite est le reste de la fenêtre. Une unité vaut diviseur / (horloges par pixel)
-  pixels. Bureau ST basse en VGA : 8 + 320 + 8 ; RGB 320 × 200 : 38 + 320 + 62 ; ST
+  pixels. Bureau ST basse en VGA : 8 + 320 + 8 ; RGB 320 × 200 : 40 + 320 + 60 ; ST
   basse sur RGB : 44 + 320 + 56 ; VGA 640 × 480 sans bordure. Aucune bordure en mono ([B] Cook Book, exemple 2 : HBB = HBE = VBB = VBE = 0).
 - Moniteur mono : la broche 4 sort le mono en ST haute et le bit 5 (overlay) de chaque
   pixel en true color ([B] Toolkit Hardware.12) ; NeoST montre ce bit en blanc. Les
@@ -604,10 +605,11 @@ Balayage (écritures en cours de trame) :
 
 - Palette ST ou Falcon : une écriture pendant le DE agit au pixel en cours. Le VIDEL
   date chaque écriture dans le DE de la ligne et la rejoue au rendu ; la position suit le
-  temps écoulé dans le DE, comme le compteur vidéo. [B] La spécification de 1992
+  temps écoulé dans le DE, moins le retard entre DE et la sortie du pixel ([A] 19 pixels en 256 couleurs, 1 en
+  couleurs directes, `Videl::logPalette`). [B] La spécification de 1992
   (§ 4.1.1) prévient qu’une palette changée « on the fly during active video » scintille :
   la table est lue pixel après pixel. [D] Falcon_MiSTer lit aussi sa palette au pixel ;
-  Hatari rend toute l’image à la VBL. [F] Retard du pipeline et scintillement non modélisés.
+  Hatari rend toute l’image à la VBL. [F] Scintillement non modélisé.
 - Mode de la ligne (profondeur, palette ST ou Falcon, banque, LWD, défilement fin) :
   latché au début du DE ; une écriture pendant le DE vaut pour la ligne suivante. Le pas
   d’une ligne à la suivante est celui de son propre mode, plus LOF pris à la fin de la

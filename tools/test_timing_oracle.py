@@ -24,7 +24,7 @@ def fdc_fixture(case, reference):
     period = 5000 if case == "fdc_read_stx" else 4096
     result["cycles"], result["polls"] = [0], []
     for i in range(1, 32):
-        polls = round((i * period - result["cycles"][-1] - overhead) / loop)
+        polls = round((i * period * timing.FDC_TO_BUS - result["cycles"][-1] - overhead) / loop)
         result["polls"].append(polls)
         result["cycles"].append(result["cycles"][-1] + polls * loop + overhead)
     result["completion"] += timing.ACCEPTED_COMPLETION.get(case, 0) - 32

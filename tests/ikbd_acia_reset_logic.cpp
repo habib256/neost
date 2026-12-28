@@ -32,7 +32,7 @@ int testIkbdAciaReset() {
     };
     {
         Rig rig;
-        rig.ikbd.keyEvent(0x39, true); rig.advance(10240);
+        rig.ikbd.keyEvent(0x39, true); rig.advance(10267);
         equal("RDR plein avant reset", rig.status(), 0x83);
         rig.ikbd.keyEvent(0x39, false);   // relâchée : pas de code de reset (cf. plus bas)
         rig.mfp.reset(); rig.ikbd.resetHw();
@@ -40,14 +40,14 @@ int testIkbdAciaReset() {
         equal("IRQ clavier republiée après reset MFP", rig.mfp.read8(0xFFFA01) & 0x10, 0);
         equal("ancienne donnée lisible", rig.data(), 0x39);
         equal("lecture acquitte RX", rig.status(), 2);
-        rig.advance(512240); rig.advance(522480);
+        rig.advance(512267); rig.advance(522534);
         equal("boot répond avec RIE conservé", rig.status(), 0x83);
         equal("réponse boot intacte", rig.data(), 0xF1);
     }
     {
         Rig rig;
         rig.ikbd.keyEvent(0x39, true); rig.ikbd.keyEvent(0x3A, true);
-        rig.advance(10240); rig.advance(20480);
+        rig.advance(10267); rig.advance(20534);
         equal("overrun latent avant reset", rig.status(), 0x83);
         rig.ikbd.resetHw();
         equal("RDR original avec overrun latent", rig.data(), 0x39);
@@ -104,20 +104,20 @@ int testIkbdAciaReset() {
         // PREMIÈRE du balayage (Ctrl avant Espace) part juste avant $F1.
         Rig rig;
         rig.ikbd.keyEvent(0x39, true); rig.ikbd.keyEvent(0x1D, true);
-        rig.advance(30000); rig.data(); rig.advance(30000 + 10240); rig.data();
+        rig.advance(30000); rig.data(); rig.advance(30000 + 10267); rig.data();
         rig.ikbd.resetHw();
         const int64_t t = rig.scheduler.now();
-        rig.advance(t + 502000 + 10240); equal("touche tenue : relâchement avant $F1", rig.data(), 0x9D);
-        rig.advance(t + 502000 + 20480); equal("puis $F1", rig.data(), 0xF1);
+        rig.advance(t + 502000 + 10267); equal("touche tenue : relâchement avant $F1", rig.data(), 0x9D);
+        rig.advance(t + 502000 + 20534); equal("puis $F1", rig.data(), 0xF1);
     }
     {
         Rig rig;
         rig.ikbd.keyEvent(0x39, true); rig.advance(1000); rig.ikbd.keyEvent(0x39, false);
         rig.ikbd.resetHw();
         equal("SCI sortant annulé", rig.scheduler.cyclesUntil(Scheduler::IKBD_RX), -1);
-        rig.advance(10240);
+        rig.advance(10267);
         equal("pas de caractère SCI obsolète", rig.status() & 1, 0);
-        rig.advance(503000); rig.advance(513240);
+        rig.advance(503000); rig.advance(513267);
         equal("nouveau boot reçu", rig.data(), 0xF1);
         equal("RIE survit pour prochain caractère", rig.status(), 2);
     }

@@ -116,12 +116,12 @@ int testIkbdSciReset() {
         rig.ikbd.receiveSerialByte(0x0F); // état témoin Y-down, après le boot ROM
         rig.ikbd.write8(2, 0x1C);
         rig.at(reset + 30*1024);
-        rig.at(reset + 502000); rig.at(reset + 512240);
+        rig.at(reset + 502000); rig.at(reset + 512267);
         checks.equal("réponse premier boot", rig.ikbd.read8(2), 0xF1);
         for (int i = 0; i < 21; ++i) rig.ikbd.onVbl(20000);
         rig.ikbd.mouseEvent(0, 3, false, false); rig.ikbd.onAutoSend();
         for (unsigned expected : {0xF8u, 0u, 3u}) {
-            rig.at(rig.live + 10240);
+            rig.at(rig.live + 10267);
             checks.equal("commande10 reconstruite change réellement axe Y", rig.ikbd.read8(2), expected);
         }
     }

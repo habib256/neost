@@ -103,7 +103,7 @@ inline bool mmioNeedsBetterMachine(uint32_t addr, MachineType cur, MissingHw& ou
     if (a >= 0xFF860Eu && a <= 0xFF860Fu && cur != MachineType::MegaSte) { out = {"floppy density (HD) register", "megaste"}; return true; }
     // MC68881 optionnel du Mega STE ($FFFA40-$FFFA5F, cf. io/Fpu.hpp). Il ne faute
     // QUE si le socket est vide : une faute ici, même sur Mega STE, veut dire « sans FPU ».
-    if (a >= 0xFFFA40u && a <= 0xFFFA5Fu) { out = {"MC68881 FPU", "megaste with the FPU fitted"}; return true; }
+    if (a >= 0xFFFA40u && a <= 0xFFFA5Fu) { out = {"MC68881 FPU", "megast or megaste with the FPU fitted"}; return true; }
     return false;
 }
 

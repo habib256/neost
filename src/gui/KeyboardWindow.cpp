@@ -21,6 +21,10 @@
 
 #include "imgui.h"
 #include "core/Machine.hpp"
+#include "core/TosLanguage.hpp"
+#include <array>
+#include <cstring>
+#include <string>
 
 namespace {
 using neost::stkbd::Key;
@@ -45,6 +49,41 @@ void drawArrow(ImDrawList* dl, uint8_t sc, const ImVec2& c, float r, ImU32 col) 
         default:   dl->AddTriangleFilled({c.x + r, c.y}, {c.x - r, c.y - r}, {c.x - r, c.y + r}, col); break;
     }
 }
+// Légendes du TOS chargé, lues dans ses tables de clavier (core/TosLanguage) : la touche porte ce qu'elle tape.
+struct Legends {
+    std::vector<uint32_t> sets;                    // jeux de tables de la ROM
+    int active = -1;
+    std::array<neost::KeyLegend, 128> keys;
+    std::array<uint8_t, 64> header{};              // la ROM lue
+    std::size_t romSize = 0;
+    double next = 0.0;
+};
+Legends g_legends;
+
+void refreshLegends(const Machine& m) {
+    Legends& l = g_legends;
+    const std::vector<uint8_t>& rom = m.bus.rom;
+    std::array<uint8_t, 64> header{};
+    std::copy_n(rom.begin(), std::min(rom.size(), header.size()), header.begin());
+    const bool newRom = rom.size() != l.romSize || header != l.header;
+    // Plusieurs jeux (EmuTOS 512 Ko, TOS 4) : le TOS choisit au démarrage, un programme peut en changer.
+    if (!newRom && (l.sets.size() < 2 || ImGui::GetTime() < l.next)) return;
+    if (newRom) {
+        l = {};
+        l.header = header;
+        l.romSize = rom.size();
+        l.sets = neost::findKeyTables(rom);
+    }
+    l.next = ImGui::GetTime() + 0.5;
+    const int active = neost::activeKeyTables(l.sets, m.bus.romBase, m.bus.ram.data(), m.bus.ram.size());
+    if (active < 0 || active == l.active) return;  // démarrage : garder les légendes d'avant
+    l.active = active;
+    for (int sc = 0; sc < 128; ++sc) l.keys[std::size_t(sc)] = neost::keyLegend(rom, l.sets[std::size_t(active)], uint8_t(sc));
+    std::string row;
+    for (int sc = 0x10; sc <= 0x15; ++sc) row += l.keys[std::size_t(sc)].base;
+    std::fprintf(stderr, "[kbd] on-screen legends: %s (key table %d of %zu)\n", row.c_str(), active + 1, l.sets.size());
+}
+
 bool isArrow(uint8_t sc) { return sc == 0x48 || sc == 0x50 || sc == 0x4B || sc == 0x4D; }
 } // namespace
 
@@ -60,10 +99,11 @@ void drawKeyboardWindow(bool* open, Machine& machine) {
         ImGui::End();
         return;
     }
+    refreshLegends(machine);
     ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
     ImGui::TextWrapped("Click a key (held while the mouse button is). Shift/Control/Alternate are "
                        "sticky: click to arm, released after the next clicked key (or a second click). "
-                       "US legends: the loaded TOS decides the character typed.");
+                       "%s", g_legends.active >= 0 ? "The legends are those of the loaded TOS." : "US legends.");
     ImGui::PopStyleColor();
     // Quart de touche à la largeur disponible ; une touche simple est carrée. La rangée
     // des fonctions est plus basse et détachée du bloc, comme sur la machine.
@@ -109,18 +149,39 @@ void drawKeyboardWindow(bool* open, Machine& machine) {
                     hovered ? 2.f : 1.f);
         const ImVec2 center((p0.x + p1.x) * 0.5f, (p0.y + p1.y) * 0.5f);
         const ImU32 ink = IM_COL32(235, 235, 235, 255);
+        const neost::KeyLegend& legend = g_legends.keys[k.sc & 0x7F];
+        // Insert et Clr/Home gardent leur nom : leurs tables ne donnent un caractère (0, 7) qu'avec Shift.
+        const bool typed = (!k.label[0] || !k.label[1]) && (!legend.base.empty() || !legend.shift.empty());
+        // Touche à caractère que ce TOS laisse muette ($60 d'un clavier américain).
+        const bool blank = g_legends.active >= 0 && !typed && k.label[0] && !k.label[1];
         if (isArrow(k.sc)) {
             drawArrow(dl, k.sc, center, std::min(p1.x - p0.x, p1.y - p0.y) * 0.2f, ink);
-        } else if (k.label[0]) {
+        } else {
             // La légende rétrécit avec la touche plutôt que de déborder sur la voisine.
-            const ImVec2 full = font->CalcTextSizeA(baseSize, FLT_MAX, 0.f, k.label);
-            const float fit = std::min({1.f, (p1.x - p0.x - 2.f) / std::max(full.x, 1.f),
-                                        (p1.y - p0.y - 2.f) / std::max(full.y, 1.f)});
-            const float size = baseSize * std::max(fit, 0.1f);
-            const ImVec2 ts = font->CalcTextSizeA(size, FLT_MAX, 0.f, k.label);
-            dl->AddText(font, size, ImVec2(center.x - ts.x * 0.5f, center.y - ts.y * 0.5f), ink, k.label);
+            const auto print = [&](const char* text, float cy, float maxH) {
+                const ImVec2 full = font->CalcTextSizeA(baseSize, FLT_MAX, 0.f, text);
+                const float fit = std::min({1.f, (p1.x - p0.x - 2.f) / std::max(full.x, 1.f), maxH / std::max(full.y, 1.f)});
+                const float size = baseSize * std::max(fit, 0.1f);
+                const ImVec2 ts = font->CalcTextSizeA(size, FLT_MAX, 0.f, text);
+                dl->AddText(font, size, ImVec2(center.x - ts.x * 0.5f, cy - ts.y * 0.5f), ink, text);
+            };
+            const float inner = p1.y - p0.y - 2.f;
+            if (!legend.base.empty() && !legend.shift.empty()) {   // comme sur la touche : Shift en haut
+                print(legend.shift.c_str(), p0.y + 1.f + inner * 0.27f, inner * 0.5f);
+                print(legend.base.c_str(), p0.y + 1.f + inner * 0.73f, inner * 0.5f);
+            } else if (typed) {
+                print(legend.base.empty() ? legend.shift.c_str() : legend.base.c_str(), center.y, inner);
+            } else if (!blank && k.label[0]) {
+                print(k.label, center.y, inner);
+            }
         }
-        if (hovered) ImGui::SetTooltip("%s  ($%02X)", k.name, k.sc);
+        if (hovered) {
+            const char* keypad = std::strstr(k.name, " (keypad)");
+            if (blank) ImGui::SetTooltip("No character with this TOS  ($%02X)", k.sc);
+            else if (typed) ImGui::SetTooltip("%s%s%s%s  ($%02X)", legend.base.c_str(), legend.shift.empty() ? "" : "   Shift: ",
+                                              legend.shift.c_str(), keypad ? keypad : "", k.sc);
+            else ImGui::SetTooltip("%s  ($%02X)", k.name, k.sc);
+        }
     }
     // Réserver la hauteur dessinée : les InvisibleButton ont déplacé le curseur.
     ImGui::SetCursorScreenPos(origin);

@@ -142,8 +142,12 @@ void displayScale(const Shifter& sh, int& sx, int& sy) {
 }
 
 // Un tampon de plus de 300 lignes vient du moniteur monochrome (SM124).
-float lineStretch(const Shifter& sh, MachineType machine) {
-    return !machineHas68030(machine) && sh.height() <= 300 ? kSc1224LineStretch : 1.0f;
+bool pictureShapeApplies(const Shifter& sh, MachineType machine) {
+    return !machineHas68030(machine) && sh.height() <= 300;
+}
+
+float lineStretch(const Shifter& sh, MachineType machine, float ratio) {
+    return pictureShapeApplies(sh, machine) ? kSquareRatio / std::clamp(ratio, kRatioMin, kRatioMax) : 1.0f;
 }
 
 }  // namespace neost

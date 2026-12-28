@@ -16,14 +16,14 @@ int testAciaOddByte() {
         std::fprintf(stderr, "[acia-odd-byte] FAIL %s: %02X != %02X\n", label, got, want);
     };
     for (MachineType m : {MachineType::St, MachineType::Ste, MachineType::MegaSte}) {
-        const bool ste = m == MachineType::Ste;
+        const bool ste = m != MachineType::St;       // Mega STE : même GSTMCU ([B] schéma rév. 2 f. 5, U501)
         Scheduler sched; Mfp mfp; MidiAcia midi(mfp); int64_t live = 0;
         midi.setScheduler(&sched); sched.setLiveClock([&] { return live; });
         Bus bus; bus.machine = m; bus.midi = &midi;
         bus.write8(0xFFFC04, 0x95);                       // /16 8N1, RIE : TDRE à 1
         eq("TDRE après CR pair", bus.read8(0xFFFC04) & 2, 2);
         bus.write8(0xFFFC05, 0x03);                       // octet impair : master reset ?
-        eq(ste ? "STE : $FFFC05 = master reset (TDRE inhibé)" : "ST/MSTE : $FFFC05 void",
+        eq(ste ? "STE/MSTE : $FFFC05 = master reset (TDRE inhibé)" : "ST : $FFFC05 void",
            bus.read8(0xFFFC04) & 2, ste ? 0 : 2);
         bus.write8(0xFFFC04, 0x95);
         bus.write16(0xFFFC04, 0x9503);                    // MOT : un seul cycle, octet pair seul

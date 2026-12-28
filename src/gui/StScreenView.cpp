@@ -8,12 +8,14 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 #include <cstdlib>
 
 #include "imgui.h"
 
 #include "core/Machine.hpp"
 #include "gui/App.hpp"
+#include "gui/Theme.hpp"
 #include "gui/UiCommon.hpp"
 
 // Applique la passe d'effets CRT si activée. Renvoie la texture à afficher :
@@ -161,11 +163,11 @@ void drawStScreen(App& A, const GlScreen& s, bool captured, float topOffset,
                                cur.y + (avail.y - dstH) * 0.5f));
     const ImTextureID id = (ImTextureID)(intptr_t)crtApply(A, s, fit.fullW, fit.fullH);
     { static const bool dz = std::getenv("NEOST_SCALE_DIAG") != nullptr;
-      static int n = 0;
-      if (dz && n < 6) { ++n;
+      static int lastW = 0, lastH = 0;                           // une ligne par taille nouvelle
+      if (dz && (dstW != lastW || dstH != lastH)) { lastW = dstW; lastH = dstH;
         const float srcRows = (fit.v1 - fit.v0) * (float)s.h;      // lignes SOURCE montrées
-        std::fprintf(stderr, "[scale] image %dx%d px ecran pour %.1f lignes source"
-                     " -> %.4f px/ligne (%s)\n", dstW, dstH, srcRows,
+        std::fprintf(stderr, "[scale] fenetre %.0fx%.0f, image %dx%d px ecran pour %.1f colonnes et %.1f lignes source"
+                     " -> %.4f px/ligne (%s)\n", avail.x, avail.y, dstW, dstH, (fit.u1 - fit.u0) * (float)s.w, srcRows,
                      srcRows > 0 ? dstH / srcRows : 0.f,
                      (srcRows > 0 && std::fabs(dstH / srcRows - std::round(dstH / srcRows)) < 0.01f)
                         ? "ENTIER" : "NON ENTIER -> lignes dupliquees inegalement");
@@ -187,4 +189,27 @@ void drawStScreen(App& A, const GlScreen& s, bool captured, float topOffset,
     pointer.hovered = screenShown && ImGui::IsItemHovered();
     A.stWindowHovered = screenShown && ImGui::IsWindowHovered();
     ImGui::End();
+}
+
+bool drawPictureShape(App& A) {
+    float& ratio = A.cfg.pictureRatio;
+    bool save = false;
+    int nativeW = 0, nativeH = 0;                      // écran fVDI affiché : pixels carrés de l'hôte
+    const bool applies = !A.machine->nf.display(nativeW, nativeH)
+                      && neost::pictureShapeApplies(A.machine->shifter, A.machine->machineType());
+    ImGui::BeginDisabled(!applies);
+    for (const auto& shape : neost::kPictureShapes) {
+        char label[64];
+        std::snprintf(label, sizeof label, "%s (%.2f)", shape.label, shape.ratio);
+        if (ImGui::RadioButton(label, std::fabs(ratio - shape.ratio) < 0.003f)) { ratio = shape.ratio; save = true; }
+        theme::tooltip(shape.tip);
+    }
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 12.0f);
+    ImGui::SliderFloat("Custom##pictureratio", &ratio, neost::kRatioMin, neost::kRatioMax, "%.2f",
+                       ImGuiSliderFlags_AlwaysClamp);
+    theme::tooltip("Width divided by height of the 320x200 picture. Ctrl+click to type a value");
+    save |= ImGui::IsItemDeactivatedAfterEdit();
+    ImGui::EndDisabled();
+    if (!applies) ImGui::TextDisabled("Color picture of an ST, STE or Mega only");
+    return save;
 }

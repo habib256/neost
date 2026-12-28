@@ -29,53 +29,53 @@ int testIkbdPause() {
     auto eq=[&](const char* label,int64_t got,int64_t want){++checks;if(got==want)return;++failures;std::fprintf(stderr,"[ikbd-pause] %s: %lld != %lld\n",label,(long long)got,(long long)want);};
     {
         Rig r;r.keys();r.advance(1000);r.cmd({0x13});
-        eq("pause preserves active deadline",r.due(),10240);
-        r.advance(10239);eq("active byte not early",r.ready(),0);
-        r.advance(10240);eq("active byte survives pause",r.ready(),1);eq("active payload",r.data(),0x39);
-        eq("pre-pause byte still starts",r.due(),20480);
-        r.advance(20480);eq("pre-pause second byte",r.data(),0x3A);
-        r.advance(30720);eq("pre-pause third byte",r.data(),0x3B);
+        eq("pause preserves active deadline",r.due(),10267);
+        r.advance(10266);eq("active byte not early",r.ready(),0);
+        r.advance(10267);eq("active byte survives pause",r.ready(),1);eq("active payload",r.data(),0x39);
+        eq("pre-pause byte still starts",r.due(),20534);
+        r.advance(20534);eq("pre-pause second byte",r.data(),0x3A);
+        r.advance(30801);eq("pre-pause third byte",r.data(),0x3B);
         r.ikbd.keyEvent(0x3C,true);eq("byte queued during pause waits",r.due(),-1);
         r.advance(40000);r.cmd({0x13,0x00});eq("repeat pause and unknown command keep queue stopped",r.due(),-1);
-        r.cmd({0x11});eq("resume dates next byte",r.due(),50240);
-        r.advance(50240);eq("held byte after resume",r.data(),0x3C);eq("no duplicate byte",r.due(),-1);
+        r.cmd({0x11});eq("resume dates next byte",r.due(),50267);
+        r.advance(50267);eq("held byte after resume",r.data(),0x3C);eq("no duplicate byte",r.due(),-1);
     }
     {
         Rig r;r.keys();r.advance(1000);r.cmd({0x13});r.advance(2000);r.cmd({0x11});
-        eq("resume during active byte preserves deadline",r.due(),10240);
-        r.advance(10240);eq("early resume preserves active byte",r.data(),0x39);
-        eq("early resume preserves following phase",r.due(),20480);
+        eq("resume during active byte preserves deadline",r.due(),10267);
+        r.advance(10267);eq("early resume preserves active byte",r.data(),0x39);
+        eq("early resume preserves following phase",r.due(),20534);
     }
     {
         Rig r;r.cmd({0x13});r.keys();r.advance(20000);eq("pause before start delivers nothing",r.ready(),0);eq("paused queue has no deadline",r.due(),-1);
         r.cmd({0x0B,2});eq("partial valid command cannot resume",r.due(),-1);
-        r.cmd({2});eq("completed valid command resumes",r.due(),30240);
+        r.cmd({2});eq("completed valid command resumes",r.due(),30267);
     }
     {
         // La réponse $1C était en file avant $13 : elle part après son attente.
-        Rig r;r.cmd({0x1C});r.advance(1000);r.cmd({0x13});r.advance(7168);
-        eq("pre-pause reply leaves after firmware wait",r.due(),7168+10240);eq("wait is not an active byte",r.ready(),0);
-        r.advance(17408);eq("response header delivered",r.data(),0xFC);
+        Rig r;r.cmd({0x1C});r.advance(1000);r.cmd({0x13});r.advance(7187);
+        eq("pre-pause reply leaves after firmware wait",r.due(),7187+10267);eq("wait is not an active byte",r.ready(),0);
+        r.advance(17454);eq("response header delivered",r.data(),0xFC);
     }
     {
         Rig r;r.ikbd.keyEvent(0x39,true);r.advance(1000);r.cmd({0x13});
         r.ikbd.keyEvent(0x3A,true);r.ikbd.keyEvent(0x3B,true);
         std::vector<uint8_t> bytes;auto save=StateArchive::saver(bytes);r.ikbd.serialize(save);r.sched.serialize(save);
         Rig copy;auto load=StateArchive::loader(bytes.data(),bytes.size());copy.ikbd.serialize(load);copy.sched.serialize(load);copy.live=copy.sched.now();
-        eq("paused active state loads",load.ok(),1);copy.advance(10240);eq("restored active byte",copy.data(),0x39);eq("restored queue stays paused",copy.due(),-1);
-        copy.cmd({0x11});copy.advance(20480);eq("restored queue order",copy.data(),0x3A);
+        eq("paused active state loads",load.ok(),1);copy.advance(10267);eq("restored active byte",copy.data(),0x39);eq("restored queue stays paused",copy.due(),-1);
+        copy.cmd({0x11});copy.advance(20534);eq("restored queue order",copy.data(),0x3A);
     }
     {
         Rig r;r.ikbd.keyEvent(0x39,true);r.advance(1000);r.cmd({0x13});r.ikbd.keyEvent(0x3A,true);
         r.ikbd.write8(0xFFFC00,3);r.ikbd.write8(0xFFFC00,0x96);
-        eq("ACIA master reset preserves SCI deadline",r.due(),10240);r.advance(10240);eq("ACIA master reset preserves SCI byte",r.data(),0x39);eq("master reset preserves firmware pause",r.due(),-1);
+        eq("ACIA master reset preserves SCI deadline",r.due(),10267);r.advance(10267);eq("ACIA master reset preserves SCI byte",r.data(),0x39);eq("master reset preserves firmware pause",r.due(),-1);
     }
     {
-        Rig r;r.keys();r.advance(1000);r.cmd({0x80,1});r.advance(10240);
+        Rig r;r.keys();r.advance(1000);r.cmd({0x80,1});r.advance(10267);
         eq("ROM boot preserves engaged byte",r.ready(),1);eq("ROM boot preserves engaged payload",r.data(),0x39);eq("ROM boot flushes queued bytes",r.due(),-1);
     }
     {
-        Rig r;r.keys();r.advance(1000);r.cmd({0x13});r.ikbd.resetHw();eq("hardware reset cancels active byte",r.due(),-1);r.advance(10240);eq("hardware reset delivers no stale byte",r.ready(),0);
+        Rig r;r.keys();r.advance(1000);r.cmd({0x13});r.ikbd.resetHw();eq("hardware reset cancels active byte",r.due(),-1);r.advance(10267);eq("hardware reset delivers no stale byte",r.ready(),0);
     }
     std::printf("[ikbd-pause] %d checks, %d FAIL\n",checks,failures);return failures;
 }

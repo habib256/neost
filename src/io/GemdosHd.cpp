@@ -847,7 +847,7 @@ bool GemdosHd::emulatedNow(time_t& t) {
 // Les adresses changent d'une construction à l'autre : on les retrouve ici dans la ROM
 // chargée — deux routines de cette forme dont les adresses figurent dans la ROM à
 // 12 octets d'écart (entrées $2A puis $2C de la table), sans table par version.
-// [F] TOS 4.0x (non émulé) et toute ROM où la recherche échoue : la puce d'horloge,
+// [F] TOS 4.02 et 4.04, où aucune de ces formes n'existe, et toute ROM où la recherche échoue : la puce d'horloge,
 // qui peut avancer de 2 s sur le compte du GEMDOS (EmuTOS 192 Ko sur ST : 12:00:06
 // contre 12:00:04) et ignore le report d'une date de ROM. Tranché par : la routine
 // de cette ROM, ajoutée aux formes ci-dessus.
@@ -2273,7 +2273,7 @@ bool GemdosHd::gemOpen(uint32_t p) {
     std::string host; createHostFileName(drive, name, host);
     // Fopen d'un DOSSIER : EFILNF, la recherche se fait avec FA_NORM ([C] EmuTOS
     // fsopnclo.c ixopen @ 5679730f ; TOS 1.04, 1.62, 2.06 et EmuTOS exécutés, banc
-    // A/B). fopen() rendait EISDIR → EACCDN, comme [D] Hatari : écart voulu.
+    // A/B). fopen() rendait EISDIR → EACCDN, comme [D] Hatari gemdos.c:2277-2281 @ 36a8acf0 : écart voulu.
     { struct stat st;
       if (neost::u8::stat(host.c_str(), &st) == 0 && S_ISDIR(st.st_mode)) { setD0(cpu_, GEMDOS_EFILNF); return true; } }
     // [C] TOS 1.04, TOS 2.06 et EmuTOS exécutés (même programme depuis une disquette .st, vrai GEMDOS) : ouvrir en écriture (mode 1
@@ -3557,8 +3557,9 @@ void GemdosHd::createInfOverride() {
     // bureau en ST basse, bit PAL du mode courant gardé). Le mode de démarrage de la NVRAM
     // n'y entre pas (il l'avait fait du 2026-12-04, 1ee68297, à tort). Un programme GEM qui
     // exige 640 points (EPlay 1.69) part, comme sur le fer, d'un NEWDESK.INF qui le demande.
-    // [F] 2ᵉ valeur : 01 chez Hatari (repris), 03 dans la ROM ; son sens pour le bureau de
-    // TOS 4.04 n'est pas établi, le bureau obtenu est le même (ST basse).
+    // 2ᵉ valeur : 01 chez Hatari (repris), 03 dans la ROM. Chiffre haut : blitter ; chiffre bas : ancien
+    // numéro de résolution, 1 = ST basse, 3 = ST haute (T. Hopper, Desktop Survival Kit, DOIT 1994).
+    // [C] TOS 4.04 exécuté avec l'une et l'autre : même bureau, les 5ᵉ et 6ᵉ valeurs l'emportent.
 
     // --desk-mode (TOS 4, hors EmuTOS) : mot Vsetmode posé aux 5ᵉ et 6ᵉ valeurs de #E, celles
     // que le bureau de TOS 4.04 suit (setDeskMode, plus haut).

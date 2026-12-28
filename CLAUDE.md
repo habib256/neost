@@ -40,7 +40,7 @@ Avant d’instrumenter : le cas est-il déjà tranché ([études de cas](docs/CA
 | Pixels, palette, Spectrum 512 | `core/Shifter*` | [CPU et GSTMCU](docs/STCPU_BENCH.md) | `run_spec512_truth`, `run_stcpu_raster`, `run_etalons` |
 | Cycles et IRQ du 68000 | `core/Cpu68k`, `extern/moira` | [fx68k](docs/FX68K_BENCH.md), [porte du cœur](docs/CPU_SWAP_GATE.md) | `run_fx68k_bench`, `run_cyclebench`, `cpu_swap_gate` |
 | Plan mémoire, bus errors, DMA | `core/Bus`, `MmuGlue.hpp` | [DEV § Le Bus](DEV.md#le-bus), [MAME](docs/MAME_DIVERGENCES.md) | `run_hatari_suite`, `run_gstmcu_bench` |
-| Blitter | `core/Blitter` | [blitter](docs/STBLITTER_BENCH.md) | `run_stblitter_bench`, `run_cyprian_blitter` |
+| Blitter | `core/Blitter` | [blitter](docs/STBLITTER_BENCH.md) | `run_stblitter_bench`, `run_cyprian_blitter`, `run_blittime` |
 | Timers, IACK | `io/Mfp` | [MFP et IACK](docs/MFP_IACK_MEASUREMENT.md) | `run_timing_oracle` |
 | Son YM, DMA, Microwire | `core/YM2149`, `DmaSound`, `AudioMix` | [IMPLEMENTED](docs/IMPLEMENTED.md) | `compare_sound`, `run_hwtst_loop` |
 | Clavier, souris, vrai 6301 | `io/Ikbd*`, `io/Hd6301` | [LLE ou HLE](docs/LLE_HLE.md) | `neost-selftest`, `run_game_replay` |

@@ -932,7 +932,7 @@ private:
     bool claimsRtc     (uint32_t a) const { return (a & 1) && rtc && machineIsMega(machine); }
     bool claimsStePads (uint32_t) const { return machineIsSte(machine) || machine == MachineType::Falcon; }
     bool claimsMsteCtrl(uint32_t) const { return machine == MachineType::MegaSte; }
-    bool claimsFpu     (uint32_t) const { return machine == MachineType::MegaSte && fpu.present; }
+    bool claimsFpu     (uint32_t) const { return (machine == MachineType::MegaSte || machine == MachineType::MegaSt) && fpu.present; }
     bool claimsScu     (uint32_t) const { return machine == MachineType::MegaSte || machine == MachineType::Tt; }
     bool claimsScc     (uint32_t) const { return machineHasScc(machine) && scc; }
     // Falcon030 : registres décodés par le COMBEL et le VIDEL hors des puces ST.

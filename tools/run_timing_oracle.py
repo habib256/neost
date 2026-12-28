@@ -36,7 +36,8 @@ LIMITS = {case: (512, 512) if case == "dma_sound" else (4, 4) for case in CASES}
 # change avec la cadence matérielle, indépendante du stall DMA. La conversion
 # SCLK STE vers BUS est maintenant appliquée aussi au délai CRC de NeoST.
 LIMITS.update(blitter_hog=(4, 4), blitter_shared=(4, 4), fdc_read=(24, 24), fdc_read_stx=(24, 24),
-              fdc_write=(24, 8))
+              fdc_write=(24, 22))   # fin comptée depuis la dernière détection : un tour de 22 cycles, comme en lecture
+FDC_TO_BUS = 8021247 / 8010613
 SOURCES = ("src/mfp.c", "src/dmaSnd.c", "src/cycInt.c", "src/video.c",
            "src/cpu/newcpu.c", "src/m68000.c", "src/fdc.c", "src/floppies/stx.c",
            "src/blitter.c")
@@ -257,9 +258,10 @@ def compare(case, actual, expected, strict=False):
         # [B] WD177X-00 p. 1-1,1-5 : un octet MFM toutes les 256 horloges,
         # sans pause pendant le DMA RAM. Hatari ajoute 32 cycles par bloc ;
         # sa dérive n'est donc PLUS la référence de cadence. STX : ReadTime
-        # de la fixture, exprimé en µs à 8 MHz (arrondi par octet conservé).
+        # de la fixture, exprimé en µs à 8 MHz. Sur STE, l'horloge du FDC est SCLK
+        # (8 010 613 Hz, schéma C300780-001 f. 3) face au bus PAL de 8 021 247 Hz.
         period = STX_READ_TIME * 8 // 32 if case.endswith("_stx") else 16 * 256
-        phase = max(abs(x - i * period) for i, x in enumerate(a))
+        phase = max(abs(x - round(i * period * FDC_TO_BUS)) for i, x in enumerate(a))
         # [B] WD177X-00 p. 1-12, 1-13 : INTRQ 24 µs après le dernier CRC d'un Write Sector. Hatari finit ~1 µs après.
         tail = abs(actual["completion"] - expected["completion"] - ACCEPTED_COMPLETION.get(case, 0) + 32)
         if len(actual["polls"]) != 31 or len(expected["polls"]) != 31:

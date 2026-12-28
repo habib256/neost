@@ -94,9 +94,8 @@ float* mixEmulatedFrame(YM2149& psg, DmaSound* dma, bool dmaOn,
         // Le TT030 Hardware Reference Manual (juin 1990) p. 25 du PDF, « *Speaker Disable
         //     (0 disables internal speaker) », dit l'inverse : écarté. [D] Hatari psg.c:422-460
         //     @ 36a8acf0 ne modélise pas cette coupure sur TT.
-        // [F] Un haut-parleur : la moyenne des deux voies ([B] f. 8, R827/R835 de 1 kΩ sur
-        //     C848) ; le niveau du port A est pris à la fin de la trame, pas à la date de
-        //     l'écriture. Tranché par : un relevé du basculement en cours de son.
+        // [B] Un haut-parleur : la moyenne des deux voies (f. 8, R827 et R835, 1 kΩ chacune, réunies sur C848).
+        // Approximation voulue : le niveau du port A est pris à la fin de la trame, pas à la date de l'écriture.
         const bool on = (psg.portALines() & 0x40) == 0;
         for (uint32_t i = 0; i < frames; ++i) {
             const float m = on ? 0.5f * (st[2 * i] + st[2 * i + 1]) : 0.0f;

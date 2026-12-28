@@ -1873,8 +1873,16 @@ Moira::penaltyCycles(u16 ext) const
         // NEOST : [B] MC68030 UM 3e éd. § 11.6.1 p. 11-27 et 11.6.3 p. 11-31, cas cache, au-delà
         // de (B), 6 horloges : (d16,B) +2, (d32,B) +6, ([B]) +4, ([B],od) +6, ([d16,B]) +6, etc.
         // La colonne 68020 compte une horloge de plus pour chaque indirection.
+        // Déplacement de 16 bits sur An ou PC (BS = 0), index absent ou hors des crochets : deux horloges de
+        // moins que la ligne (d16,B), aux quatre tableaux (fea, fiea p. 11-29, cea, ciea p. 11-33) :
+        // (d16,An[,Xn]) 6, ([d16,An][,Xn]) 10, ([d16,An][,Xn],od) 12.
         eaFull = ext & 0x100;
-        if (eaFull) return delay[ext & 0x3F] - (is68030() && (ext & 3) && delay[ext & 0x3F] ? 1 : 0);
+        if (eaFull) {
+            int result = delay[ext & 0x3F] - (is68030() && (ext & 3) && delay[ext & 0x3F] ? 1 : 0);
+            const bool preindexed = !(ext & 0x40) && (ext & 7) >= 1 && (ext & 7) <= 3;
+            if (is68030() && (ext & 0xB0) == 0x20 && !preindexed) result -= 2;
+            return result;
+        }
     }
 
     return 0;

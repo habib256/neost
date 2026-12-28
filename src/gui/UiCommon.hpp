@@ -34,6 +34,7 @@
 #define ICON_FA_SAVE          "\xef\x83\x87"
 #define ICON_FA_BOLT          "\xef\x83\xa7"
 #define ICON_FA_DESKTOP       "\xef\x84\x88"
+#define ICON_FA_GLOBE         "\xef\x82\xac"   // U+F0AC — langue du TOS
 #define ICON_FA_GAMEPAD       "\xef\x84\x9b"
 #define ICON_FA_KEYBOARD      "\xef\x84\x9c"
 #define ICON_FA_SERVER        "\xef\x88\xb3"

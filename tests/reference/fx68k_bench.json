@@ -52,7 +52,7 @@
    "fx": "fc5 R0 002000=00",
    "moira": "fc5 W2 007FFE=1052"
   },
-  "mismatches": 2,
+  "mismatches": 1,
   "swaps": 0,
   "access_mismatches": 0,
   "extra": [
@@ -1054,18 +1054,9 @@
   }
  },
  "berr": {
-  "status": "diverge",
-  "first": {
-   "index": 264,
-   "kind": "time",
-   "after": "fc5 R1 E00000=00",
-   "access": "fc5 W2 007FFE=10B2",
-   "delta": [
-    15,
-    14
-   ]
-  },
-  "mismatches": 1,
+  "status": "agree",
+  "first": null,
+  "mismatches": 0,
   "swaps": 0,
   "access_mismatches": 0,
   "extra": [
@@ -1074,7 +1065,7 @@
   ],
   "total": [
    2705,
-   2704
+   2705
   ]
  },
  "double_fault": {

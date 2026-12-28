@@ -1,4 +1,4 @@
-// Interface des pilotes invités [D] ARAnyM 657080fe, src/natfeats.cpp:19-69,
+// Interface des pilotes invités [D] ARAnyM @ 657080fe, src/natfeats.cpp:19-69,
 // nf_basicset.h:29-68, nfclipbrd.cpp:33-104 et ethernet_nfapi.h:37-52.
 #include "NatFeats.hpp"
 #include "Bus.hpp"

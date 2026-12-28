@@ -55,6 +55,7 @@
 #include "io/Fdc.hpp"
 #include "core/Pacing.hpp"
 #include "core/Framing.hpp"
+#include "libretro/Aspect.hpp"
 #include "gui/NavRepeat.hpp"
 #include "gui/KioskMenu.hpp"
 #include "io/StJoyBits.hpp"
@@ -200,6 +201,7 @@ int testDmaSoundMmioState(); // octet FF8920 relu à zéro, mode sauvegardé
 bool testPsgReset(); // image des registres et silence après reset PSG
 bool testYmC10Noise(); // filtre C10 aux coupures du circuit, bruit R6=0 égal à R6=1
 int testBlitterRmw(); // atomicité TAS devant une échéance blitter
+int testDioSte();          // durées, phases et exceptions du 68000 relevées par Dio sur STE
 int testBlitterShareGap(); // tranches du blitter selon l'instruction du CPU (banc stBlitter)
 int testSteCmapSlot(); // $FF8920-3F attend le créneau de la RAM sur STE (netlist ST-4081)
 int testMachineFdcMediaVbl(); // Mediach suit les vrais VBL malgré la fréquence vidéo
@@ -258,6 +260,8 @@ int testMediaUi();         // titres de la bibliothèque, AVI
 int testLevels();          // niveaux d'émulation et ROM connues
 int testIkbdResponses(); // délais firmware des réponses IKBD
 int testIkbdKeycode();   // $19 selon la ROM 6301 (anti-rebond, dixièmes de 101 ms)
+int testExternalSync();     // bit 0 de FF820A : écran noir sur STE
+int testTosLanguage();      // légendes du clavier contre les touches tapées, menu des langues
 int testStKeyboardLayout(); // fenêtre Keyboard : dix touches de fonction, scancodes, légendes
 int testIkbdSciFraming(); // ACIA→SCI : formats, erreur de trame, BREAK (ROM $FF40/$FE29)
 int testMfpBreakRx();     // USART MFP : BREAK reçu en bouclage (B, fin de BREAK)
@@ -286,6 +290,7 @@ int testBlitterResetInstruction(); // RESET du 68000 coupe un blit en cours
 int testFpuUnnormal(); // 68881 : opérandes « unnormal » normalisés
 int testBoardWiring(); // BUSY sur TAI, RESET du clavier : câblage par modèle
 int testIkbdClockRate(); // horloge IKBD en temps réel
+int testIkbdResetWindow(); // IKBD : octets et touches pendant le reset
 int testMfpModeChange(); // compteur vivant gardé hors du mode délai
 int testDmaSoundStateBounds(); // dates du son DMA relues d'un état
 int testDmaSoundMono(); // précision du repli mono et drainage après STOP
@@ -2666,7 +2671,7 @@ static void testConfigParser() {
         a.volume = 0.5f;             a.audioLatencyMs = 40;  a.driveSound = false;
         a.rewind = true;
         a.autoZoom = false;          a.crt = true;
-        a.crtParams.scanlines = 0.75f;
+        a.crtParams.scanlines = 0.75f; a.pictureRatio = 1.5f;
 
         std::ostringstream out;
         writeConfigKeys(out, a, /*full=*/true);
@@ -2703,6 +2708,9 @@ static void testConfigParser() {
         checkBool("aller-retour drivesound", b.driveSound == a.driveSound, true);
         checkBool("aller-retour rewind", b.rewind == a.rewind, true);
         checkBool("aller-retour autozoom", b.autoZoom == a.autoZoom, true);
+        checkBool("aller-retour picture_ratio", b.pictureRatio == a.pictureRatio, true);
+        parseConfigLine(b, "picture_ratio=9");   checkBool("picture_ratio borné", b.pictureRatio == neost::kRatioMax, true);
+        parseConfigLine(b, "picture_ratio=abc"); checkBool("picture_ratio illisible", b.pictureRatio == neost::kSc1224Ratio, true);
         checkBool("aller-retour crt",      b.crt      == a.crt,      true);
         checkBool("aller-retour crt_scanlines", b.crtParams.scanlines == a.crtParams.scanlines, true);
     }
@@ -3724,6 +3732,7 @@ static void testMidiZones() {
         midi.setScheduler(&sched);
         sched.setCallback(Scheduler::MIDI_RX, [&midi] { midi.onRxPace(); });
         midi.setRxSource([&in](uint8_t& b) { return in.tryPop(b); });
+        midi.write8(0xFFFC04, 0x03); midi.write8(0xFFFC04, 0x15);   // comme le TOS : master reset, puis 8N1
         const uint8_t s[] = {0x90, 48, 100, 0x90, 64, 90};
         in.pushForTest(0, s, sizeof s, 0, split);
         std::vector<uint8_t> recu;
@@ -3925,6 +3934,7 @@ static void testMidiInJitter() {
             midi.setScheduler(&sched);
             sched.setCallback(Scheduler::MIDI_RX, [this] { midi.onRxPace(); });
             midi.setRxSource([this](uint8_t& b) { return in.tryPop(b); });
+            midi.write8(kCtrl, 0x03); midi.write8(kCtrl, 0x15);   // comme le TOS : master reset, puis 8N1
         }
         bool rdrf() { return (midi.read8(kCtrl) & 0x01) != 0; }
     };
@@ -4936,6 +4946,12 @@ static void testLineStretch() {
     auto permille = [&](MachineType m) { return int(neost::lineStretch(sh, m) * 1000.0f + 0.5f); };
     checkInt("couleur sur STE : lignes 8/7 plus hautes", permille(MachineType::Ste), 1143);
     checkInt("zone active 320 × 200 à 1,40", int(320.0f / (200.0f * neost::kSc1224LineStretch) * 1000.0f + 0.5f), 1400);
+    for (const auto& shape : neost::kPictureShapes)
+        checkInt(shape.label, int(320.0f / (200.0f * neost::lineStretch(sh, MachineType::Ste, shape.ratio)) * 1000.0f + 0.5f),
+                 int(shape.ratio * 1000.0f + 0.5f));
+    checkInt("forme PAL = téléviseur de libretro", int(neost::lr::tvPixelAspect(8021247.0, false) * 1600.0 + 0.5), 1471);
+    checkInt("forme NTSC = téléviseur de libretro", int(neost::lr::tvPixelAspect(8021247.0, true) * 1600.0 + 0.5), 1224);
+    checkInt("TT : inchangé, même avec une forme choisie", int(neost::lineStretch(sh, MachineType::Tt, 1.6f) * 1000.0f + 0.5f), 1000);
     checkInt("TT : inchangé", permille(MachineType::Tt), 1000);
     checkInt("Falcon : inchangé", permille(MachineType::Falcon), 1000);
 }
@@ -7536,6 +7552,7 @@ int main() {
     if (testPsgReset()) ++g_ok; else ++g_fail;
     if (testYmC10Noise()) ++g_ok; else ++g_fail;
     if (const int failures = testBlitterRmw()) g_fail += failures; else ++g_ok;
+    if (const int failures = testDioSte()) g_fail += failures; else ++g_ok;
     if (const int failures = testBlitterShareGap()) g_fail += failures; else ++g_ok;
     if (const int failures = testSteCmapSlot()) g_fail += failures; else ++g_ok;
     if (const int failures = testMachineFdcMediaVbl()) g_fail += failures; else ++g_ok;
@@ -7594,6 +7611,8 @@ int main() {
     if (const int failures = testLevels()) g_fail += failures; else ++g_ok;
     if (const int failures = testIkbdResponses()) g_fail += failures; else ++g_ok;
     if (const int failures = testIkbdKeycode()) g_fail += failures; else ++g_ok;
+    if (const int failures = testExternalSync()) g_fail += failures; else ++g_ok;
+    if (const int failures = testTosLanguage()) g_fail += failures; else ++g_ok;
     if (const int failures = testStKeyboardLayout()) g_fail += failures; else ++g_ok;
     if (const int failures = testIkbdSciFraming()) g_fail += failures; else ++g_ok;
     if (const int failures = testMfpBreakRx()) g_fail += failures; else ++g_ok;
@@ -7623,6 +7642,7 @@ int main() {
     if (const int failures = testFpuUnnormal()) g_fail += failures; else ++g_ok;
     if (const int failures = testBoardWiring()) g_fail += failures; else ++g_ok;
     if (const int failures = testIkbdClockRate()) g_fail += failures; else ++g_ok;
+    if (const int failures = testIkbdResetWindow()) g_fail += failures; else ++g_ok;
     if (const int failures = testMfpModeChange()) g_fail += failures; else ++g_ok;
     if (const int failures = testDmaSoundStateBounds()) g_fail += failures; else ++g_ok;
     if (const int failures = testShifterStateGeometry()) g_fail += failures; else ++g_ok;

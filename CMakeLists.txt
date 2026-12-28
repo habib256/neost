@@ -15,7 +15,7 @@
 cmake_minimum_required(VERSION 3.20)
 
 project(NeoST
-    VERSION 0.7.9
+    VERSION 0.8.0
     DESCRIPTION "Emulateur Atari ST orienté transparence matérielle"
     LANGUAGES C CXX)
 
@@ -179,7 +179,7 @@ add_library(neost_core STATIC
     src/io/PortDevices.cpp
     src/io/DongleTable.cpp
     src/core/Framing.cpp
-    src/core/TosChoice.cpp src/core/FirmwareCatalog.cpp src/core/EmulationLevels.cpp    # TOS assorti à la machine choisie (page Machine)
+    src/core/TosChoice.cpp src/core/TosLanguage.cpp src/core/FirmwareCatalog.cpp src/core/EmulationLevels.cpp    # TOS assorti à la machine choisie (page Machine)
     src/core/MachinePresets.cpp  # modèles vendus (barre d'outils, page web)
     src/core/BitmapView.cpp   # explorateur de bitmaps : RAM en plans ST → ARGB
     src/core/PaintModel.cpp   # éditeur de dessin : pixels posés en RAM, annuler et rétablir
@@ -359,7 +359,7 @@ set_source_files_properties(
     src/io/FalconNvram.cpp src/io/TtRtc.cpp
     src/core/VideoCounter.cpp src/core/ShifterMixed.cpp src/core/YM2149.cpp src/core/DmaSound.cpp src/core/Crossbar.cpp src/core/Videl.cpp
     src/core/Blitter.cpp
-    src/core/Machine.cpp src/core/EmuFiber.cpp src/core/Rewind.cpp src/core/Tracer.cpp src/core/Symbols.cpp src/io/Mfp.cpp src/io/Ikbd.cpp src/io/IkbdMcu.cpp src/io/Hd6301.cpp src/io/Fdc.cpp src/io/StxImage.cpp src/io/WrittenTrack.cpp src/io/IpfImage.cpp src/io/Rtc.cpp src/io/MidiAcia.cpp src/io/Fpu.cpp src/io/GemdosHd.cpp src/io/GemdosContent.cpp src/io/Acsi.cpp src/io/ImageUndo.cpp src/io/Ncr5380.cpp src/io/TtScsi.cpp src/io/FalconIde.cpp src/io/CdRom.cpp src/io/CdImage.cpp src/io/EscpPrinter.cpp src/io/Scc.cpp src/io/MediaScan.cpp src/io/CompDisks.cpp src/io/FloppyCatalog.cpp src/audio/DriveSoundMix.cpp src/io/Ne2000.cpp src/io/UltraSatan.cpp src/io/Isp1160.cpp src/io/CartridgeKey.cpp src/io/PortDevices.cpp src/io/DongleTable.cpp src/core/Framing.cpp src/core/TosChoice.cpp src/core/MachinePresets.cpp src/core/BitmapView.cpp src/core/PaintModel.cpp src/core/HeatMapView.cpp src/util/HostPath.cpp src/util/HostFile.cpp src/util/Utf8Io.cpp src/util/Env.cpp src/util/Crc32.cpp src/util/Png.cpp src/util/AviWriter.cpp src/util/ArchiveDisks.cpp src/util/Log.cpp src/util/ConfigPath.cpp src/util/RomProbe.cpp src/gui/AppConfig.cpp src/core/DebugReport.cpp src/core/DisasmNav.cpp src/core/BreakList.cpp src/core/WatchList.cpp src/core/M68kOperand.cpp src/core/DebugLaunch.cpp src/core/BeamInspect.cpp src/core/DebugExpr.cpp src/core/M68kAsm.cpp src/core/Profiler.cpp src/core/StepBack.cpp src/core/ElfDebug.cpp
+    src/core/Machine.cpp src/core/EmuFiber.cpp src/core/Rewind.cpp src/core/Tracer.cpp src/core/Symbols.cpp src/io/Mfp.cpp src/io/Ikbd.cpp src/io/IkbdMcu.cpp src/io/Hd6301.cpp src/io/Fdc.cpp src/io/StxImage.cpp src/io/WrittenTrack.cpp src/io/IpfImage.cpp src/io/Rtc.cpp src/io/MidiAcia.cpp src/io/Fpu.cpp src/io/GemdosHd.cpp src/io/GemdosContent.cpp src/io/Acsi.cpp src/io/ImageUndo.cpp src/io/Ncr5380.cpp src/io/TtScsi.cpp src/io/FalconIde.cpp src/io/CdRom.cpp src/io/CdImage.cpp src/io/EscpPrinter.cpp src/io/Scc.cpp src/io/MediaScan.cpp src/io/CompDisks.cpp src/io/FloppyCatalog.cpp src/audio/DriveSoundMix.cpp src/io/Ne2000.cpp src/io/UltraSatan.cpp src/io/Isp1160.cpp src/io/CartridgeKey.cpp src/io/PortDevices.cpp src/io/DongleTable.cpp src/core/Framing.cpp src/core/TosChoice.cpp src/core/TosLanguage.cpp src/core/MachinePresets.cpp src/core/BitmapView.cpp src/core/PaintModel.cpp src/core/HeatMapView.cpp src/util/HostPath.cpp src/util/HostFile.cpp src/util/Utf8Io.cpp src/util/Env.cpp src/util/Crc32.cpp src/util/Png.cpp src/util/AviWriter.cpp src/util/ArchiveDisks.cpp src/util/Log.cpp src/util/ConfigPath.cpp src/util/RomProbe.cpp src/gui/AppConfig.cpp src/core/DebugReport.cpp src/core/DisasmNav.cpp src/core/BreakList.cpp src/core/WatchList.cpp src/core/M68kOperand.cpp src/core/DebugLaunch.cpp src/core/BeamInspect.cpp src/core/DebugExpr.cpp src/core/M68kAsm.cpp src/core/Profiler.cpp src/core/StepBack.cpp src/core/ElfDebug.cpp
     PROPERTIES COMPILE_OPTIONS "${NEOST_STRICT_OPTS}")
 
 # =============================================================================
@@ -619,7 +619,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp
     tests/mfp_internal_loopback_logic.cpp tests/fdc_sector_size_switch_logic.cpp
     tests/mfp_rx_overrun_logic.cpp tests/mfp_rx_irq_timing_logic.cpp
     tests/mfp_mmio_decode_logic.cpp tests/psg_odd_write_logic.cpp tests/dmasound_mmio_state_logic.cpp
-    tests/psg_reset_logic.cpp tests/ym_c10_noise_logic.cpp tests/blitter_rmw_logic.cpp tests/blitter_share_gap_logic.cpp tests/ste_cmap_slot_logic.cpp tests/machine_fdc_media_vbl_logic.cpp
+    tests/psg_reset_logic.cpp tests/ym_c10_noise_logic.cpp tests/blitter_rmw_logic.cpp tests/blitter_share_gap_logic.cpp tests/dio_ste_logic.cpp tests/ste_cmap_slot_logic.cpp tests/machine_fdc_media_vbl_logic.cpp
     tests/gemdos_drive_mapping_logic.cpp tests/acsi_partitions_logic.cpp
     tests/gemdos_directory_entries_logic.cpp tests/gemdos_dta_reuse_logic.cpp
     tests/gemdos_process_logic.cpp tests/gemdos_names_logic.cpp tests/gemdos_content_logic.cpp tests/media_writeback_logic.cpp tests/archive_total_logic.cpp tests/tt_scsi_overlay_logic.cpp
@@ -648,6 +648,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp
     tests/board_wiring_logic.cpp
     tests/fpu_unnormal_logic.cpp
     tests/ikbd_clock_rate_logic.cpp
+    tests/ikbd_reset_window_logic.cpp
     tests/mfp_mode_change_logic.cpp
     tests/dmasound_state_bounds_logic.cpp
     tests/mmu_logic.cpp tests/heatmap_logic.cpp tests/heatmapview_logic.cpp tests/watchrange_logic.cpp tests/disasm_nav_logic.cpp tests/debugger_logic.cpp tests/breaklist_logic.cpp tests/debug_launch_logic.cpp src/gui/UserLayouts.cpp tests/beam_inspect_logic.cpp tests/debugger_tools_logic.cpp tests/operand_flow_logic.cpp tests/png_logic.cpp tests/fdc_selection_logic.cpp tests/mmio_fidelity_logic.cpp tests/shifter_pixels_logic.cpp tests/hd6301_logic.cpp tests/levels_logic.cpp tests/media_ui_logic.cpp
@@ -656,9 +657,9 @@ add_executable(neost-selftest tests/selftest_logic.cpp
     tests/ikbd_monitor_machine_logic.cpp tests/ikbd_autosend_logic.cpp tests/touch_hold_logic.cpp tests/ikbd_held_logic.cpp tests/dmasound_mono_logic.cpp tests/shifter_state_geometry_logic.cpp
     tests/paint_model_logic.cpp tests/paint_image_logic.cpp src/util/PaintImage.cpp
     tests/host_frontend_logic.cpp src/audio/MidiInHost.cpp
-    tests/stkeyboard_layout_logic.cpp src/gui/StKeyboardLayout.cpp
+    tests/stkeyboard_layout_logic.cpp src/gui/StKeyboardLayout.cpp tests/tos_language_logic.cpp tests/external_sync_logic.cpp
     src/audio/GmSynth.cpp src/gui/AppConfig.cpp src/gui/StKeysSymbolic.cpp
-    src/libretro/InputMap.cpp src/libretro/Osk.cpp src/libretro/Cheats.cpp)
+    src/libretro/InputMap.cpp src/libretro/Osk.cpp src/libretro/Cheats.cpp src/libretro/Aspect.cpp)
 target_link_libraries(neost-selftest PRIVATE neost_core)
 target_include_directories(neost-selftest PRIVATE "${CMAKE_SOURCE_DIR}/src"
     "${CMAKE_SOURCE_DIR}/extern/tsf"
@@ -1104,6 +1105,7 @@ add_executable(neost
     src/gui/AppInit.cpp
     src/gui/AppLoop.cpp
     src/gui/ConfigWindow.cpp
+    src/gui/LanguageMenu.cpp
     src/gui/CrtUi.cpp
     src/gui/Theme.cpp src/gui/Panels.cpp src/gui/RomsWindow.cpp src/gui/LevelsWindow.cpp src/gui/HelpWindows.cpp
     src/gui/WelcomeWindow.cpp src/gui/MessagesWindow.cpp src/gui/StateSlots.cpp src/gui/FileDialog.cpp src/gui/VideoRecorder.cpp src/gui/RewindWindow.cpp src/gui/CodeWheel.cpp

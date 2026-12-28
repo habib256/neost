@@ -1179,6 +1179,11 @@ void Shifter::finishFrame() {
             std::fill(row, row + curW_, 0xFF000000u);
         }
 
+    // [A] rapporté : Steven Seagal, STE et moniteur CRT, bit 0 de $FF820A mis à 1 : « instant black display » (Atari-Forum
+    // p291746). La synchro vient alors de l'extérieur et rien ne la fournit ici. Bit tenu toute la trame seulement.
+    // [F] Une bascule plus courte, et le ST : sans effet, faute de relevé. Tranché par : le même essai sur ces deux cas.
+    if (machineIsSte(bus_.machine) && (frameSync_ & sync & 1)) std::fill(frame_.begin(), frame_.end(), 0xFF000000u);
+
     // Snapshot Glue stable pour le zoom kiosk : capturé ICI, après glue_.replayGlue() /
     // renderGlueFrame(), AVANT que beginFrame_() du cycle suivant ne remette à zéro
     // glue_.startHBL/glue_.endHBL. Le rendu GL lit snapLiveTop()/snapLiveHeight().

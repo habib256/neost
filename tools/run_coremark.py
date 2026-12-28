@@ -11,9 +11,11 @@ il juge la durée des instructions, les états d'attente et la contention vidéo
     « Falcon @ 8 MHz, 16 colors » 3.17 ; « Falcon @ 16 MHz in Truecolor » 5.38 ;
     « Falcon @ 16 MHz in ST high » 6.49 ; « TT, ran from ST-RAM » 8.70. Deux décimales :
     ±0,5 % d'arrondi, plus la configuration non dite (TOS, moniteur, résolution exacte).
-[F] Configurations reconstruites : moniteur VGA pour la ST haute, RGB 320×200 pour le True
-    Color, VGA 640×480 pour les 16 couleurs à 8 MHz ; TT sans TT-RAM. Tranché par : les
-    messages sources (topic 15024, msg237339 et msg253658).
+    Messages lus le 2026-12-28 : n° 50 (Arthur, 2019-03-02, « Standard Falcon030 ») 6.49 en ST haute, 5.12 en 256
+    couleurs ; n° 79 (czietz, 2020-12-13) 6.35 en 16 couleurs à 16 MHz, 3.17 à 8 MHz, 5.38 en True Color.
+[F] Moniteurs et définitions, que les messages ne disent pas : VGA pour le Falcon du n° 50, RGB 640×200 pour celui du
+    n° 79. Seul ce choix laisse le même écart, -4 à -5 %, aux quatre modes à plans ; en VGA 640×480, les 16 couleurs à
+    8 MHz tomberaient à -13 %. TT sans TT-RAM. Tranché par : les auteurs, ou un CoreMark au mode consigné.
 
 Programme : coremark-68k.zip de la release « atari_port » (disks/etalons/coremark/, Apache-2.0,
 portage de Christian Zietz). Sous EmuTOS, un lanceur en AUTO règle la vitesse
@@ -68,11 +70,17 @@ CASES = [
      ["--monitor", "vga", "--desk-mode", "0098"], FALCON_16MHZ, 6.49,
      "Falcon @ 16 MHz in ST high", True),
     ("falcon-16-truecolor", "roms/etos512us.img", "falcon", "4m",
-     ["--monitor", "rgb", "--desk-mode", "0024"], FALCON_16MHZ, 5.38,
+     ["--monitor", "rgb", "--desk-mode", "002C"], FALCON_16MHZ, 5.38,
      "Falcon @ 16 MHz in Truecolor", True),
+    ("falcon-16-16col", "roms/etos512us.img", "falcon", "4m",
+     ["--monitor", "rgb", "--desk-mode", "002A"], FALCON_16MHZ, 6.35,
+     "68030 @ 16 MHz, Videomodus 16 Farben", True),
+    ("falcon-16-256col", "roms/etos512us.img", "falcon", "4m",
+     ["--monitor", "vga", "--desk-mode", "001B"], FALCON_16MHZ, 5.12,
+     "Standard Falcon030, 256c", True),
     ("falcon-8-16col", "roms/etos512us.img", "falcon", "4m",
-     ["--monitor", "vga", "--desk-mode", "001A"], FALCON_8MHZ, 3.17,
-     "Falcon @ 8 MHz, 16 colors", False),
+     ["--monitor", "rgb", "--desk-mode", "002A"], FALCON_8MHZ, 3.17,
+     "Falcon @ 8 MHz, 16 colors", True),
     ("tt-stram", "roms/etos512us.img", "tt", "4m", [], [], 8.70,
      "TT, ran from ST-RAM", True),
     ("tt-stram-tos306", "roms/tos306uk.img", "tt", "4m",
