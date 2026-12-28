@@ -2537,6 +2537,10 @@ fidèles à Hatari, pas des bugs.
   **Qualification des modes** : Sync/Hunt forcé à zéro sans fermeture de
   verrou quand la broche /SYNC est occupée par l’oscillateur en asynchrone
   ou External Sync. BREAK est nul en synchrone hors SDLC.
+  En SDLC, RR0 D7 suit le flux reçu. [B] Zilog UM0109 pp.58,153,175. En NRZ,
+  SEND BREAK impose des zéros et ne produit donc pas les sept uns d’un abandon.
+  Réécrire WR5 ne termine pas un abandon en cours. Les niveaux physiques NRZI
+  et FM restent hors du modèle par trames.
   **Monosync et Bisync** (2026-12-28). Le récepteur cherche le motif de 6, 8, 12 ou 16 bits à chaque bit reçu.
   L'émetteur remplit les intervalles avec WR6, puis WR7 en Bisync. Le SCC vérifie la parité et calcule le CRC-16
   ou le CRC-CCITT. Le résultat du CRC reçu paraît dans RR1 deux caractères plus tard. Le format d'état 104 conserve

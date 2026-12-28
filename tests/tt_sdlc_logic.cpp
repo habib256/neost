@@ -209,6 +209,10 @@ bool testTtSdlc() {
     check((rx.rr(0) & 0x90) == 0x90 && rx.rr(7) == 0x40 && rx.rr(6) == prefix.size(),
           "an unterminated abort sets Abort/Hunt and records the delivered count");
     rx.rr(1);
+    rx.scc.setLoopback(true);
+    rx.wr(5, 0x69);
+    check(rx.rr(0) & 0x80, "rewriting WR5 cannot terminate a received Abort");
+    rx.scc.setLoopback(false);
     auto zeroAfterAbort = openAbort;
     zeroAfterAbort.push_back(0);
     check(rx.scc.receiveSdlcFrame(zeroAfterAbort) && rx.drain() == prefix &&

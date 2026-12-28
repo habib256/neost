@@ -1725,11 +1725,14 @@ void Scc::writeControl(int c, uint8_t value) {
         //    the Receive FIFO each time that the break condition is terminated », sans framing error.
         //    Livré ici à la fin du BREAK bouclé, en asynchrone et récepteur validé.
         //    Même p.98 : « if odd parity has been selected, the Parity Error bit is set ».
-        if (extLoopback_ || (ch.WR[14] & 0x10)) {
-            if (value & 0x10) updateRR0Set(c, RR0_BREAK_ABORT);
+        // [B] UM0109 pp.58,153,175 : en SDLC NRZ, les zéros de SEND BREAK ne
+        // constituent pas les sept « 1 » d'un abandon. Seul le flux reçu pilote
+        // Abort. Le modèle par trames ne décode pas les niveaux NRZI ou FM.
+        if ((ch.WR[4] & 0x0c) && (extLoopback_ || (ch.WR[14] & 0x10))) {
+            if (value & WR5_SEND_BREAK) updateRR0Set(c, RR0_BREAK_ABORT);
             else {
                 updateRR0Clear(c, RR0_BREAK_ABORT);
-                if ((oldWr5 & WR5_SEND_BREAK) && (ch.WR[4] & 0x0c))
+                if (oldWr5 & WR5_SEND_BREAK)
                     deliverByte(c, 0x00, -1, (ch.WR[4] & 0x03) == WR4_PARITY_ENABLE ? RR1_PARITY_ERROR : 0);
             }
         }

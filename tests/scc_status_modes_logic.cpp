@@ -39,9 +39,11 @@ bool testSccStatusModes(){
         wr(0,0x10);check(!(rr()&0x80)&&s.irqActive(),"End of BREAK follows");
         wr(0,0x10);check(!s.irqActive(),"only two interrupts for repeated BREAKs");
         wr(15,0);wr(0,0x10);
-        for(int mode:{4,0x20}){
+        for(int mode:{4,0x20,0xf0}){
             wr(15,0);wr(4,mode);wr(5,0x68);wr(0,0x10);wr(0,0x10);wr(15,0x80);
-            wr(5,0x78);check((rr()&0x80)&&s.irqActive(),"async and SDLC retain existing byte-model status path");
+            wr(5,0x78);
+            if(mode==4) check((rr()&0x80)&&s.irqActive(),"async BREAK raises status and IRQ");
+            else check(!(rr()&0x80)&&!s.irqActive(),"SDLC NRZ: BREAK zeros cannot signal Abort");
             wr(15,0);wr(5,0x68);wr(0,0x10);wr(0,0x10);
         }
     }
