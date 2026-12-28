@@ -1,65 +1,61 @@
 # Community 81
 
-> 88 nodes
+> 42 nodes
 
 ## Key Concepts
 
 - **Nova** (31 connections) — `src/io/Nova.hpp`
-- **.peekMapped8()** (31 connections) — `src/core/Bus.hpp`
-- **.read8Slow()** (30 connections) — `src/core/Bus.hpp`
-- **.normalizeAddress()** (29 connections) — `src/core/Bus.hpp`
-- **.wide32()** (24 connections) — `src/core/Bus.hpp`
-- **.busFault()** (23 connections) — `src/core/Bus.hpp`
-- **testNova()** (23 connections) — `tests/nova_logic.cpp`
 - **Nova.cpp** (23 connections) — `src/io/Nova.cpp`
-- **.peek8()** (22 connections) — `src/core/Bus.hpp`
-- **.write8Slow()** (20 connections) — `src/core/Bus.hpp`
-- **.busFaultN()** (16 connections) — `src/core/Bus.hpp`
-- **.ramAt()** (14 connections) — `src/core/Bus.hpp`
-- **.stRamWindowEnd()** (14 connections) — `src/core/Bus.hpp`
-- **.busFaultNSlow()** (13 connections) — `src/core/Bus.hpp`
-- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
-- **.pokeRam8()** (12 connections) — `src/core/Bus.hpp`
 - **Geometry** (11 connections) — `src/io/Nova.hpp`
-- **.novaMemorySelect()** (11 connections) — `src/core/Bus.hpp`
-- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
-- **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
-- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
-- **.serialize()** (9 connections) — `src/io/Nova.hpp`
-- **.cartPortSelect()** (9 connections) — `src/core/Bus.hpp`
-- **.dfbRegister()** (9 connections) — `src/core/Bus.hpp`
-- **Bus::heatLocate()** (9 connections) — `src/core/Bus.cpp`
-- *... and 63 more nodes in this community*
+- **.render()** (8 connections) — `src/io/Nova.hpp`
+- **.peekMemory()** (7 connections) — `src/io/Nova.hpp`
+- **.resetNova()** (7 connections) — `src/core/Bus.hpp`
+- **.planarAccess()** (6 connections) — `src/io/Nova.hpp`
+- **.readMemory()** (6 connections) — `src/io/Nova.hpp`
+- **.readPort()** (6 connections) — `src/io/Nova.hpp`
+- **.writeMemory()** (6 connections) — `src/io/Nova.hpp`
+- **.memoryOffset()** (5 connections) — `src/io/Nova.hpp`
+- **.planarColor()** (5 connections) — `src/io/Nova.hpp`
+- **.readPlanes()** (5 connections) — `src/io/Nova.hpp`
+- **.setEnabled()** (5 connections) — `src/io/Nova.hpp`
+- **.writePort()** (5 connections) — `src/io/Nova.hpp`
+- **.outputColor()** (4 connections) — `src/io/Nova.hpp`
+- **.attributeColor()** (3 connections) — `src/io/Nova.hpp`
+- **.packed()** (3 connections) — `src/io/Nova.hpp`
+- **.reset()** (3 connections) — `src/io/Nova.hpp`
+- **.enabled()** (3 connections) — `src/io/Nova.hpp`
+- **Nova::planarAccess()** (3 connections) — `src/io/Nova.cpp`
+- **.unlocked()** (3 connections) — `src/io/Nova.hpp`
+- **.wideIo()** (3 connections) — `src/io/Nova.hpp`
+- **Nova::packed()** (2 connections) — `src/io/Nova.cpp`
+- **argb()** (2 connections) — `src/io/Nova.cpp`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 41](Community_41.md) (45 shared connections)
-- [Community 14](Community_14.md) (41 shared connections)
-- [Community 20](Community_20.md) (28 shared connections)
-- [Community 98](Community_98.md) (13 shared connections)
-- [Community 9](Community_9.md) (11 shared connections)
-- [Community 67](Community_67.md) (10 shared connections)
-- [Community 292](Community_292.md) (9 shared connections)
-- [Community 27](Community_27.md) (8 shared connections)
-- [Community 18](Community_18.md) (5 shared connections)
-- [Community 182](Community_182.md) (5 shared connections)
-- [Community 357](Community_357.md) (4 shared connections)
-- [Community 461](Community_461.md) (4 shared connections)
+- [Community 876](Community_876.md) (8 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 897](Community_897.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
+- [Community 677](Community_677.md) (1 shared connections)
+- [Community 787](Community_787.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/PERFORMANCE.md`
-- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
 - `src/io/Nova.cpp`
 - `src/io/Nova.hpp`
-- `tests/nova_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 170 (37%)
-- INFERRED: 285 (63%)
+- EXTRACTED: 70 (65%)
+- INFERRED: 37 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

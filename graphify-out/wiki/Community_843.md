@@ -1,58 +1,32 @@
 # Community 843
 
-> 23 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **drawStScreen()** (13 connections) — `src/gui/StScreenView.cpp`
-- **ContentRegion** (11 connections) — `src/core/Framing.hpp`
-- **drawStKiosk()** (11 connections) — `src/gui/StScreenView.cpp`
-- **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
-- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
-- **fitScreen()** (6 connections) — `src/gui/StScreenView.cpp`
-- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
-- **GlScreen** (4 connections)
-- **App** (4 connections)
-- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **h** (1 connections) — `src/core/Framing.hpp`
-- **w** (1 connections) — `src/core/Framing.hpp`
-- **x** (1 connections) — `src/core/Framing.hpp`
-- **y** (1 connections) — `src/core/Framing.hpp`
-- **GLuint** (1 connections)
-- **fullH** (1 connections) — `src/gui/StScreenView.cpp`
-- **fullW** (1 connections) — `src/gui/StScreenView.cpp`
-- **h** (1 connections) — `src/gui/StScreenView.cpp`
-- **u0** (1 connections) — `src/gui/StScreenView.cpp`
-- **u1** (1 connections) — `src/gui/StScreenView.cpp`
-- **v0** (1 connections) — `src/gui/StScreenView.cpp`
-- **v1** (1 connections) — `src/gui/StScreenView.cpp`
-- **w** (1 connections) — `src/gui/StScreenView.cpp`
+- **Candidates** (13 connections) — `src/util/Spectrum512.cpp`
+- **array** (1 connections)
+- **count** (1 connections) — `src/util/Spectrum512.cpp`
+- **index** (1 connections) — `src/util/Spectrum512.cpp`
+- **slot** (1 connections) — `src/util/Spectrum512.cpp`
+- **window** (1 connections) — `src/util/Spectrum512.cpp`
+- **kWidth** (1 connections)
 
 ## Relationships
 
-- [Community 377](Community_377.md) (6 shared connections)
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 43](Community_43.md) (5 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 853](Community_853.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 483](Community_483.md) (1 shared connections)
-- [Community 668](Community_668.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
+- [Community 150](Community_150.md) (3 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 842](Community_842.md) (1 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Framing.hpp`
-- `src/gui/CrtEffectStack.h`
-- `src/gui/StScreenView.cpp`
+- `src/util/Spectrum512.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (72%)
-- INFERRED: 16 (28%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,22 +1,24 @@
 # Community 739
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Box** (7 connections) — `src/libretro/Osk.cpp`
-- **x0** (1 connections) — `src/libretro/Osk.cpp`
-- **x1** (1 connections) — `src/libretro/Osk.cpp`
-- **y0** (1 connections) — `src/libretro/Osk.cpp`
-- **y1** (1 connections) — `src/libretro/Osk.cpp`
+- **CPpmd7_Context_** (7 connections) — `extern/lzma/Ppmd7.h`
+- **CPpmd7_Context_Ref** (1 connections)
+- **NumStats** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Suffix** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Union2** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Union4** (1 connections) — `extern/lzma/Ppmd7.h`
+- **UInt16** (1 connections)
 
 ## Relationships
 
-- [Community 586](Community_586.md) (3 shared connections)
+- [Community 305](Community_305.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/Osk.cpp`
+- `extern/lzma/Ppmd7.h`
 
 ## Audit Trail
 

@@ -1,33 +1,49 @@
 # Community 552
 
-> 10 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
-- **epoch** (1 connections) — `src/core/Cpu68k.cpp`
-- **kLenSlots** (1 connections) — `src/core/Cpu68k.cpp`
-- **len** (1 connections) — `src/core/Cpu68k.cpp`
-- **pc** (1 connections) — `src/core/Cpu68k.cpp`
-- **pending** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotExt** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotLen** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotOp** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotPc** (1 connections) — `src/core/Cpu68k.cpp`
+- **Ne2000.cpp** (35 connections) — `src/io/Ne2000.cpp`
+- **.readReg()** (7 connections) — `src/io/Ne2000.hpp`
+- **.writeReg()** (7 connections) — `src/io/Ne2000.hpp`
+- **.page3Write()** (4 connections) — `src/io/Ne2000.hpp`
+- **.cartRead()** (3 connections) — `src/io/Ne2000.hpp`
+- **.loadConfig()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page0Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page0Write()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page1Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page1Write()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page3Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::powerUpConfig()** (3 connections) — `src/io/Ne2000.cpp`
+- **.remoteDmaReadByte()** (2 connections) — `src/io/Ne2000.hpp`
+- **.transmit()** (2 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::advanceRemoteDma()** (2 connections) — `src/io/Ne2000.cpp`
+- **Ne2000::loadConfig()** (2 connections) — `src/io/Ne2000.cpp`
+- **Ne2000::loadProm()** (2 connections) — `src/io/Ne2000.cpp`
 
 ## Relationships
 
-- [Community 66](Community_66.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 89](Community_89.md) (17 shared connections)
+- [Community 689](Community_689.md) (9 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 779](Community_779.md) (3 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 876](Community_876.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
+- `src/io/Ne2000.cpp`
+- `src/io/Ne2000.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 53 (82%)
+- INFERRED: 12 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

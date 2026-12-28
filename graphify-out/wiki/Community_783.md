@@ -1,29 +1,31 @@
 # Community 783
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **case_video_formats()** (6 connections) — `tools/run_libretro.py`
-- **_env()** (4 connections) — `tools/run_libretro.py`
-- **_env()** (2 connections) — `tools/run_libretro.py`
-- **frames()** (1 connections) — `tools/run_libretro.py`
-- **_video()** (1 connections) — `tools/run_libretro.py`
-- **Frontends 16 bits : pixels, pas de ligne et clavier virtuel, y compris sans…** (1 connections) — `tools/run_libretro.py`
+- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
+- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
+- **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
+- **string** (2 connections)
+- **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.~Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **vector** (1 connections)
+- **path** (1 connections)
+- **dir** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 268](Community_268.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

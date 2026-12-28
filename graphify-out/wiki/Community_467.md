@@ -1,38 +1,44 @@
 # Community 467
 
-> 14 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.cr()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.send()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.count()** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **pair** (1 connections)
-- **vector** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **got** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **k** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **m** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **s** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **Stats** (23 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **map** (1 connections)
+- **classes** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **cycleMatch** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devCrbRearm** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devIllegalCycles** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devOriOmr** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devShfd** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devSsiNormalFs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **hostEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **insns** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **interrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **longInterrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatchClasses** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatching** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **runs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **ssiEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedMode1** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedSwiWaitStop** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedUndefined** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stuck** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Relationships
 
-- [Community 48](Community_48.md) (3 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
+- [Community 799](Community_799.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_framing_logic.cpp`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 23 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

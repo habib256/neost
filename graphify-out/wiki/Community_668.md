@@ -8,7 +8,7 @@
 - **VideoFrame** (7 connections) — `src/web/main_web.cpp`
 - **currentVideo()** (7 connections) — `src/web/main_web.cpp`
 - **deliverScreenshot()** (5 connections) — `src/web/main_web.cpp`
-- **Plein écran WASM : zoom adaptatif (2026-08-11)** (4 connections) — `CHANGELOG.md`
+- **neost_screenshot()** (4 connections) — `src/web/main_web.cpp`
 - **displaySize()** (3 connections) — `src/web/main_web.cpp`
 - **syncCanvasSize()** (3 connections) — `src/web/main_web.cpp`
 - **updateMouseScale()** (3 connections) — `src/web/main_web.cpp`
@@ -22,20 +22,18 @@
 ## Relationships
 
 - [Community 68](Community_68.md) (11 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 843](Community_843.md) (1 shared connections)
+- [Community 609](Community_609.md) (2 shared connections)
+- [Community 568](Community_568.md) (1 shared connections)
 - [Community 377](Community_377.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (91%)
-- INFERRED: 3 (9%)
+- EXTRACTED: 32 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 406
 
-> 37 nodes
+> 38 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **ExtraView** (14 connections) — `src/gui/App.hpp`
 - **Memo** (12 connections) — `src/core/DisasmNav.hpp`
 - **.clear()** (4 connections) — `src/core/DisasmNav.hpp`
+- **recordStop()** (3 connections) — `src/gui/DebugWindows.cpp`
 - **array** (2 connections)
 - **View** (2 connections)
 - **View** (2 connections)
@@ -28,25 +29,27 @@
 - **mark** (1 connections) — `src/gui/App.hpp`
 - **memo** (1 connections) — `src/gui/App.hpp`
 - **stopClock** (1 connections) — `src/gui/App.hpp`
-- **stopPc** (1 connections) — `src/gui/App.hpp`
-- *... and 12 more nodes in this community*
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
 - [Community 98](Community_98.md) (3 shared connections)
 - [Community 1](Community_1.md) (3 shared connections)
-- [Community 298](Community_298.md) (2 shared connections)
-- [Community 779](Community_779.md) (2 shared connections)
-- [Community 853](Community_853.md) (1 shared connections)
+- [Community 658](Community_658.md) (2 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/DisasmNav.hpp`
 - `src/gui/App.hpp`
+- `src/gui/DebugWindows.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (98%)
+- EXTRACTED: 51 (98%)
 - INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 

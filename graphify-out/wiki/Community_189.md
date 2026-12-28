@@ -1,6 +1,6 @@
 # Community 189
 
-> 22 nodes
+> 25 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **.logWrite()** (6 connections) — `src/core/Shifter.hpp`
 - **.write8()** (6 connections) — `src/core/Shifter.hpp`
 - **testBeamInspect()** (6 connections) — `tests/beam_inspect_logic.cpp`
+- **VideoLineFetch** (5 connections) — `src/core/VideoWriteLog.hpp`
 - **.wrShifter()** (5 connections) — `src/core/Bus.hpp`
 - **.setWriteLog()** (5 connections) — `src/core/Shifter.hpp`
 - **testObservation()** (4 connections) — `tests/beam_inspect_logic.cpp`
@@ -20,6 +21,8 @@
 - **lowMap()** (3 connections) — `tests/beam_inspect_logic.cpp`
 - **size_t** (1 connections)
 - **vector** (1 connections)
+- **base** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **bytes** (1 connections) — `src/core/VideoWriteLog.hpp`
 - **dropped** (1 connections) — `src/core/VideoWriteLog.hpp`
 - **fromFrameStart** (1 connections) — `src/core/VideoWriteLog.hpp`
 - **kMaxLines** (1 connections) — `src/core/VideoWriteLog.hpp`
@@ -29,17 +32,17 @@
 
 ## Relationships
 
-- [Community 853](Community_853.md) (6 shared connections)
 - [Community 5](Community_5.md) (5 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
+- [Community 416](Community_416.md) (3 shared connections)
 - [Community 95](Community_95.md) (3 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 416](Community_416.md) (2 shared connections)
-- [Community 256](Community_256.md) (2 shared connections)
-- [Community 801](Community_801.md) (2 shared connections)
+- [Community 801](Community_801.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 876](Community_876.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
-- [Community 778](Community_778.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
@@ -52,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 40 (69%)
-- INFERRED: 18 (31%)
+- EXTRACTED: 44 (71%)
+- INFERRED: 18 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

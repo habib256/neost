@@ -1,40 +1,38 @@
 # Community 634
 
-> 13 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Rig** (17 connections) — `tests/ikbd_held_logic.cpp`
-- **.save()** (4 connections) — `tests/ikbd_held_logic.cpp`
-- **vector** (3 connections)
-- **.has()** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **.lastMouseHeader()** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **out** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
+- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **main()** (3 connections) — `tests/android_menu_preview.cpp`
+- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
+- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
+- **string** (1 connections)
+- **ImVec2** (1 connections)
+- **ImVec4** (1 connections)
 
 ## Relationships
 
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 290](Community_290.md) (3 shared connections)
+- [Community 92](Community_92.md) (3 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 576](Community_576.md) (1 shared connections)
+- [Community 571](Community_571.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_held_logic.cpp`
+- `src/android/AndroidMenu.cpp`
+- `src/android/AndroidMenu.hpp`
+- `tests/android_menu_preview.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 17 (77%)
+- INFERRED: 5 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

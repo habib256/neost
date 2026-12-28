@@ -1,71 +1,78 @@
 # Community 418
 
-> 48 nodes
+> 149 nodes
 
 ## Key Concepts
 
+- **MachineType** (101 connections) — `src/core/MachineType.hpp`
+- **MachineType.hpp** (63 connections) — `src/core/MachineType.hpp`
+- **machineHas68030()** (56 connections) — `src/core/MachineType.hpp`
 - **drawConfigWindow()** (54 connections) — `src/gui/ConfigWindow.cpp`
-- **drawStatusBar()** (26 connections) — `src/gui/AppLoop.cpp`
+- **.reconfigure()** (49 connections) — `src/core/Machine.hpp`
+- **App::applyConfig()** (44 connections) — `src/gui/App.cpp`
+- **machineIsSte()** (35 connections) — `src/core/MachineType.hpp`
+- **Machine::Machine()** (27 connections) — `src/core/Machine.cpp`
+- **TosInfo** (25 connections) — `src/core/TosChoice.hpp`
+- **machineName()** (23 connections) — `src/core/MachineType.hpp`
+- **testFalcon040Profile()** (21 connections) — `tests/selftest_logic.cpp`
 - **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
-- **present()** (16 connections) — `src/gui/LevelsWindow.cpp`
+- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
 - **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
-- **drawOverlays()** (15 connections) — `src/gui/AppLoop.cpp`
-- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
-- **readTosInfo()** (10 connections) — `src/core/TosChoice.cpp`
-- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
-- **scanRoms()** (10 connections) — `src/gui/ConfigWindow.cpp`
-- **machineSummary()** (10 connections) — `src/gui/MachineSummary.hpp`
-- **size_t** (10 connections)
-- **string** (10 connections)
-- **.active()** (9 connections) — `src/io/GemdosHd.hpp`
-- **.mountedPath()** (9 connections) — `src/io/Ncr5380.hpp`
-- **tosUnsupportedMachine()** (9 connections) — `src/core/MachineType.hpp`
-- **tosPaths()** (9 connections) — `src/gui/ConfigWindow.cpp`
-- **machineLabel()** (8 connections) — `src/gui/ConfigWindow.cpp`
-- **pickMachineForRom()** (8 connections) — `src/gui/ConfigWindow.cpp`
-- **2. Plan mémoire figé** (8 connections) — `docs/HYPOTHESES_ST.md`
-- **tosHeaderIsEmuTos()** (7 connections) — `src/core/MachineType.hpp`
-- **falconBootRezUi()** (7 connections) — `src/gui/ConfigWindow.cpp`
-- **machineForcedByTos()** (7 connections) — `src/gui/ConfigWindow.cpp`
-- **pickRomForMachine()** (7 connections) — `src/gui/ConfigWindow.cpp`
-- **.acsiActive()** (6 connections) — `src/io/Fdc.hpp`
-- *... and 23 more nodes in this community*
+- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
+- **.falconFastRam()** (14 connections) — `src/core/Bus.hpp`
+- **machineHasDmaScsi()** (14 connections) — `src/core/MachineType.hpp`
+- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
+- **tosRunsMachine()** (14 connections) — `src/core/TosChoice.cpp`
+- **machineHasWakeState()** (13 connections) — `src/core/MachineType.hpp`
+- **CpuCore** (11 connections) — `src/core/Cpu68k.hpp`
+- **Quartz** (11 connections) — `src/core/Pacing.hpp`
+- **.resolveQuartz()** (11 connections) — `src/core/Machine.hpp`
+- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
+- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
+- *... and 124 more nodes in this community*
 
 ## Relationships
 
-- [Community 49](Community_49.md) (22 shared connections)
-- [Community 757](Community_757.md) (22 shared connections)
-- [Community 206](Community_206.md) (18 shared connections)
-- [Community 541](Community_541.md) (11 shared connections)
-- [Community 853](Community_853.md) (10 shared connections)
-- [Community 141](Community_141.md) (9 shared connections)
-- [Community 371](Community_371.md) (8 shared connections)
-- [Community 76](Community_76.md) (8 shared connections)
-- [Community 41](Community_41.md) (7 shared connections)
-- [Community 4](Community_4.md) (7 shared connections)
-- [Community 357](Community_357.md) (7 shared connections)
-- [Community 9](Community_9.md) (6 shared connections)
+- [Community 10](Community_10.md) (66 shared connections)
+- [Community 541](Community_541.md) (57 shared connections)
+- [Community 67](Community_67.md) (33 shared connections)
+- [Community 76](Community_76.md) (25 shared connections)
+- [Community 27](Community_27.md) (22 shared connections)
+- [Community 14](Community_14.md) (22 shared connections)
+- [Community 876](Community_876.md) (22 shared connections)
+- [Community 677](Community_677.md) (17 shared connections)
+- [Community 9](Community_9.md) (17 shared connections)
+- [Community 171](Community_171.md) (16 shared connections)
+- [Community 49](Community_49.md) (14 shared connections)
+- [Community 371](Community_371.md) (12 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `TODO.md`
+- `docs/HATARI_MAPPING.md`
 - `docs/HYPOTHESES_ST.md`
 - `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Framing.cpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/MachinePresets.cpp`
 - `src/core/MachineType.hpp`
+- `src/core/Pacing.hpp`
+- `src/core/ShifterMixed.cpp`
 - `src/core/TosChoice.cpp`
-- `src/gui/App.cpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/ConfigWindow.cpp`
-- `src/gui/LevelsWindow.cpp`
-- `src/gui/MachineSummary.hpp`
-- `src/gui/StScreenView.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/GemdosHd.hpp`
-- `src/io/Ncr5380.hpp`
+- `src/core/TosChoice.hpp`
+- `src/core/TosLanguage.cpp`
+- `src/core/VideoGlue.cpp`
+- `src/core/VideoGlue.hpp`
+- `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 136 (46%)
-- INFERRED: 162 (54%)
+- EXTRACTED: 462 (50%)
+- INFERRED: 455 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

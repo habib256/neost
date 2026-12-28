@@ -1,39 +1,54 @@
 # Community 499
 
-> 12 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **Workstation** (10 connections) — `src/Workstation.hpp`
-- **.configure()** (8 connections) — `src/Workstation.hpp`
-- **string** (1 connections)
-- **Machine** (1 connections)
-- **Options** (1 connections)
-- **clipboard** (1 connections) — `src/Workstation.hpp`
-- **ethernet** (1 connections) — `src/Workstation.hpp`
-- **hostfs** (1 connections) — `src/Workstation.hpp`
-- **hostfsWrite** (1 connections) — `src/Workstation.hpp`
-- **natfeats** (1 connections) — `src/Workstation.hpp`
-- **nova** (1 connections) — `src/Workstation.hpp`
-- **vdi** (1 connections) — `src/Workstation.hpp`
+- **drawBeamInspector()** (20 connections) — `src/gui/BeamInspector.cpp`
+- **.resumeFromBreak()** (7 connections) — `src/io/Dsp56001.hpp`
+- **PixelFeed** (6 connections) — `src/core/Shifter.hpp`
+- **startRun()** (6 connections) — `src/gui/BeamInspector.cpp`
+- **.snapBordersOpen()** (5 connections) — `src/core/Shifter.hpp`
+- **crosshair()** (4 connections) — `src/gui/BeamInspector.cpp`
+- **stColour()** (4 connections) — `src/gui/BeamInspector.cpp`
+- **array** (4 connections)
+- **.frameStartPaletteView()** (3 connections) — `src/core/Shifter.hpp`
+- **App** (3 connections)
+- **resName()** (2 connections) — `src/gui/BeamInspector.cpp`
+- **bytes** (1 connections) — `src/core/Shifter.hpp`
+- **count** (1 connections) — `src/core/Shifter.hpp`
+- **off** (1 connections) — `src/core/Shifter.hpp`
+- **on** (1 connections) — `src/core/Shifter.hpp`
+- **ImDrawList** (1 connections)
+- **ImVec2** (1 connections)
+- **ImVec4** (1 connections)
+- **Target** (1 connections)
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
-- [Community 504](Community_504.md) (1 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
+- [Community 5](Community_5.md) (5 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
+- [Community 131](Community_131.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 377](Community_377.md) (2 shared connections)
+- [Community 177](Community_177.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 416](Community_416.md) (1 shared connections)
+- [Community 876](Community_876.md) (1 shared connections)
 
 ## Source Files
 
-- `src/Workstation.hpp`
+- `src/core/Shifter.hpp`
+- `src/gui/BeamInspector.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (71%)
-- INFERRED: 5 (29%)
+- EXTRACTED: 31 (60%)
+- INFERRED: 21 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

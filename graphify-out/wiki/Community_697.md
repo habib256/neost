@@ -1,34 +1,37 @@
 # Community 697
 
-> 10 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **build()** (10 connections) — `tools/make_selftest_cart.py`
-- **make_selftest_cart.py** (5 connections) — `tools/make_selftest_cart.py`
-- **raw()** (3 connections) — `tools/make_selftest_cart.py`
-- **stritem()** (3 connections) — `tools/make_selftest_cart.py`
-- **main()** (3 connections) — `tools/make_selftest_cart.py`
-- **lbl()** (2 connections) — `tools/make_selftest_cart.py`
-- **raw32()** (2 connections) — `tools/make_selftest_cart.py`
-- **br()** (1 connections) — `tools/make_selftest_cart.py`
-- **imm_addr()** (1 connections) — `tools/make_selftest_cart.py`
-- **vec()** (1 connections) — `tools/make_selftest_cart.py`
+- **AviWriter.cpp** (13 connections) — `src/util/AviWriter.cpp`
+- **.put()** (8 connections) — `src/util/AviWriter.hpp`
+- **.u32()** (6 connections) — `src/util/AviWriter.hpp`
+- **.chunk()** (5 connections) — `src/util/AviWriter.hpp`
+- **.video()** (5 connections) — `src/util/AviWriter.hpp`
+- **AviWriter::close()** (5 connections) — `src/util/AviWriter.cpp`
+- **AviWriter::header()** (5 connections) — `src/util/AviWriter.cpp`
+- **.u16()** (4 connections) — `src/util/AviWriter.hpp`
+- **size_t** (4 connections)
 
 ## Relationships
 
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 562](Community_562.md) (2 shared connections)
-- [Community 546](Community_546.md) (1 shared connections)
+- [Community 325](Community_325.md) (9 shared connections)
+- [Community 867](Community_867.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_selftest_cart.py`
+- `src/util/AviWriter.cpp`
+- `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (83%)
+- INFERRED: 6 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

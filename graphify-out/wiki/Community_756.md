@@ -1,34 +1,78 @@
 # Community 756
 
-> 7 nodes
+> 97 nodes
 
 ## Key Concepts
 
-- **CdRequest** (11 connections) — `src/gui/ConfigWindow.hpp`
-- **.pending()** (2 connections) — `src/gui/ConfigWindow.hpp`
-- **string** (2 connections)
-- **drive** (1 connections) — `src/gui/ConfigWindow.hpp`
-- **eject** (1 connections) — `src/gui/ConfigWindow.hpp`
-- **force** (1 connections) — `src/gui/ConfigWindow.hpp`
-- **insert** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **.setCallback()** (104 connections) — `src/core/Scheduler.hpp`
+- **.write8()** (75 connections) — `src/io/Mfp.hpp`
+- **.setLiveClock()** (69 connections) — `src/core/Scheduler.hpp`
+- **.reset()** (41 connections) — `src/io/Fdc.hpp`
+- **.reset()** (41 connections) — `src/core/YM2149.hpp`
+- **.write8()** (28 connections) — `src/io/Ikbd.hpp`
+- **.setScheduler()** (28 connections) — `src/io/Fdc.hpp`
+- **.setPortASink()** (26 connections) — `src/core/YM2149.hpp`
+- **.setHostWriteBack()** (23 connections) — `src/io/Fdc.hpp`
+- **.setScheduler()** (20 connections) — `src/io/Ikbd.hpp`
+- **testFdcTiming()** (18 connections) — `tests/fdc_timing_logic.cpp`
+- **.setSoundSink()** (17 connections) — `src/io/Fdc.hpp`
+- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **Bus::peripheralReset()** (16 connections) — `src/core/Bus.cpp`
+- **.onVbl()** (12 connections) — `src/io/Ikbd.hpp`
+- **.MegaSteRig()** (12 connections) — `tests/blitter_rmw_logic.cpp`
+- **.FdcRig()** (12 connections) — `tests/fuzz_diskimage.cpp`
+- **.Rig()** (12 connections) — `tests/fdc_live_media_logic.cpp`
+- **.Rig()** (12 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.Rig()** (12 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **.Rig()** (12 connections) — `tests/stx_written_track_logic.cpp`
+- **.Rig()** (12 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.Rig()** (12 connections) — `tests/fdc_media_change_logic.cpp`
+- **.Rig()** (12 connections) — `tests/fdc_selection_logic.cpp`
+- **.Rig()** (12 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- *... and 72 more nodes in this community*
 
 ## Relationships
 
-- [Community 11](Community_11.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 853](Community_853.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
+- [Community 505](Community_505.md) (77 shared connections)
+- [Community 6](Community_6.md) (65 shared connections)
+- [Community 12](Community_12.md) (38 shared connections)
+- [Community 7](Community_7.md) (25 shared connections)
+- [Community 9](Community_9.md) (22 shared connections)
+- [Community 363](Community_363.md) (12 shared connections)
+- [Community 558](Community_558.md) (12 shared connections)
+- [Community 244](Community_244.md) (10 shared connections)
+- [Community 802](Community_802.md) (10 shared connections)
+- [Community 899](Community_899.md) (7 shared connections)
+- [Community 13](Community_13.md) (7 shared connections)
+- [Community 541](Community_541.md) (6 shared connections)
 
 ## Source Files
 
-- `src/gui/ConfigWindow.hpp`
+- `src/core/Bus.cpp`
+- `src/core/MachineType.hpp`
+- `src/core/Scheduler.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ikbd.hpp`
+- `src/io/Mfp.hpp`
+- `tests/acsi_transfer_logic.cpp`
+- `tests/acsi_write_destination_logic.cpp`
+- `tests/blitter_rmw_logic.cpp`
+- `tests/blitter_share_gap_logic.cpp`
+- `tests/cdrom_logic.cpp`
+- `tests/dmasound_microwire_byte_logic.cpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
+- `tests/falcon_ide_logic.cpp`
+- `tests/fdc_acsi_logic.cpp`
+- `tests/fdc_force_interrupt_logic.cpp`
+- `tests/fdc_live_media_logic.cpp`
+- `tests/fdc_media_change_logic.cpp`
+- `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 128 (18%)
+- INFERRED: 596 (82%)
 - AMBIGUOUS: 0 (0%)
 
 ---

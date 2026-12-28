@@ -1,36 +1,38 @@
 # Community 631
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **FileHandle** (14 connections) — `src/io/GemdosHd.hpp`
-- **FILE** (2 connections)
-- **actualName** (1 connections) — `src/io/GemdosHd.hpp`
-- **aliasOf** (1 connections) — `src/io/GemdosHd.hpp`
-- **basepage** (1 connections) — `src/io/GemdosHd.hpp`
-- **datime** (1 connections) — `src/io/GemdosHd.hpp`
-- **datimeSet** (1 connections) — `src/io/GemdosHd.hpp`
-- **deleted** (1 connections) — `src/io/GemdosHd.hpp`
-- **fp** (1 connections) — `src/io/GemdosHd.hpp`
-- **mode** (1 connections) — `src/io/GemdosHd.hpp`
-- **readOnly** (1 connections) — `src/io/GemdosHd.hpp`
-- **used** (1 connections) — `src/io/GemdosHd.hpp`
-- **written** (1 connections) — `src/io/GemdosHd.hpp`
+- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.command()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.read()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.ErrorIrqRig()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.pending()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.vector()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.pop()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.overflow()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **scc** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (2 shared connections)
-- [Community 702](Community_702.md) (1 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.hpp`
+- `tests/scc_rx_error_irq_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 27 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

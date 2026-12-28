@@ -1,6 +1,6 @@
 # App
 
-> God node · 448 connections · `src/gui/App.hpp`
+> God node · 449 connections · `src/gui/App.hpp`
 
 **Community:** [Community 1](Community_1.md)
 
@@ -85,7 +85,7 @@
 - FramingLatch `EXTRACTED`
 - autoDongleSync() `EXTRACTED`
 - Store `EXTRACTED`
-- *…and 58 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 59 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

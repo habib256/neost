@@ -1,63 +1,77 @@
 # Community 37
 
-> 67 nodes
+> 108 nodes
 
 ## Key Concepts
 
-- **Core** (55 connections) — `tools/libretro_frontend.py`
-- **.load()** (22 connections) — `tools/libretro_frontend.py`
-- **.run()** (22 connections) — `tools/libretro_frontend.py`
-- **sandbox()** (22 connections) — `tools/run_libretro.py`
-- **case_ikbd_real_keyboard()** (17 connections) — `tools/run_libretro.py`
-- **steem()** (15 connections) — `tools/run_steem.py`
-- **case_gemdos_second_instance()** (14 connections) — `tools/run_libretro.py`
-- **joy_core()** (14 connections) — `tools/run_libretro.py`
-- **.close()** (13 connections) — `tools/libretro_frontend.py`
-- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
-- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
-- **.load_state()** (12 connections) — `tools/libretro_frontend.py`
-- **.save_state()** (12 connections) — `tools/libretro_frontend.py`
-- **case_autostart_state_new_instance()** (12 connections) — `tools/run_libretro.py`
-- **case_gemdos_manual_load_keeps()** (12 connections) — `tools/run_libretro.py`
-- **case_ikbd_real_joystick()** (12 connections) — `tools/run_libretro.py`
-- **case_second_instance_media()** (12 connections) — `tools/run_libretro.py`
-- **run_one()** (10 connections) — `tools/libretro_corpus.py`
-- **append_prg()** (10 connections) — `tools/run_libretro.py`
-- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
-- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
-- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
-- **case_gemdos_state_other_player()** (9 connections) — `tools/run_libretro.py`
-- **case_state_other_tos()** (9 connections) — `tools/run_libretro.py`
-- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
-- *... and 42 more nodes in this community*
+- **argparse** (232 connections)
+- **hashlib** (106 connections)
+- **zipfile** (54 connections)
+- **workstation.py** (27 connections) — `tools/workstation.py`
+- **run_gembench.py** (19 connections) — `tools/run_gembench.py`
+- **run_coremark.py** (17 connections) — `tools/run_coremark.py`
+- **bench_badmood_dfb1.py** (15 connections) — `tools/bench_badmood_dfb1.py`
+- **grade_census.py** (15 connections) — `tools/grade_census.py`
+- **make_private_archives.py** (15 connections) — `tools/make_private_archives.py`
+- **run_nova.py** (15 connections) — `tools/run_nova.py`
+- **run_falcon_boot.py** (14 connections) — `tools/run_falcon_boot.py`
+- **run_nembench.py** (14 connections) — `tools/run_nembench.py`
+- **run_natfeats.py** (13 connections) — `tools/run_natfeats.py`
+- **install()** (12 connections) — `tools/workstation.py`
+- **build_workstation_starter.py** (11 connections) — `tools/build_workstation_starter.py`
+- **run_dspbench.py** (11 connections) — `tools/run_dspbench.py`
+- **run()** (10 connections) — `tools/run_gembench.py`
+- **audit_tos_patches.py** (10 connections) — `tools/audit_tos_patches.py`
+- **check_blitbug.py** (10 connections) — `tools/check_blitbug.py`
+- **configure()** (9 connections) — `tools/workstation.py`
+- **make_badmood_shareware.py** (9 connections) — `tools/make_badmood_shareware.py`
+- **prepare_measurements.py** (9 connections) — `tools/prepare_measurements.py`
+- **measure()** (8 connections) — `tools/bench_badmood_dfb1.py`
+- **main()** (8 connections) — `tools/build_workstation_starter.py`
+- **main()** (8 connections) — `tools/make_private_archives.py`
+- *... and 83 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (30 shared connections)
-- [Community 32](Community_32.md) (11 shared connections)
-- [Community 125](Community_125.md) (11 shared connections)
-- [Community 113](Community_113.md) (10 shared connections)
-- [Community 118](Community_118.md) (7 shared connections)
-- [Community 39](Community_39.md) (7 shared connections)
-- [Community 252](Community_252.md) (6 shared connections)
-- [Community 729](Community_729.md) (6 shared connections)
-- [Community 268](Community_268.md) (4 shared connections)
-- [Community 87](Community_87.md) (4 shared connections)
-- [Community 549](Community_549.md) (2 shared connections)
-- [Community 740](Community_740.md) (1 shared connections)
+- [Community 546](Community_546.md) (121 shared connections)
+- [Community 614](Community_614.md) (46 shared connections)
+- [Community 424](Community_424.md) (38 shared connections)
+- [Community 562](Community_562.md) (31 shared connections)
+- [Community 51](Community_51.md) (29 shared connections)
+- [Community 565](Community_565.md) (24 shared connections)
+- [Community 204](Community_204.md) (18 shared connections)
+- [Community 549](Community_549.md) (18 shared connections)
+- [Community 39](Community_39.md) (17 shared connections)
+- [Community 172](Community_172.md) (13 shared connections)
+- [Community 327](Community_327.md) (13 shared connections)
+- [Community 735](Community_735.md) (12 shared connections)
 
 ## Source Files
 
-- `tools/libretro_corpus.py`
-- `tools/libretro_frontend.py`
-- `tools/libretro_fuzz.py`
-- `tools/run_libretro.py`
-- `tools/run_steem.py`
+- `tools/audit_tos_patches.py`
+- `tools/bench_badmood.py`
+- `tools/bench_badmood_dfb1.py`
+- `tools/build_workstation_starter.py`
+- `tools/check_blitbug.py`
+- `tools/check_warum_dsp_trace.py`
+- `tools/grade_census.py`
+- `tools/make_badmood_shareware.py`
+- `tools/make_private_archives.py`
+- `tools/prepare_measurements.py`
+- `tools/probe_video_load.py`
+- `tools/run_coremark.py`
+- `tools/run_dspbench.py`
+- `tools/run_falcon_boot.py`
+- `tools/run_gembench.py`
+- `tools/run_natfeats.py`
+- `tools/run_nembench.py`
+- `tools/run_nova.py`
+- `tools/workstation.py`
 
 ## Audit Trail
 
-- EXTRACTED: 190 (69%)
-- INFERRED: 87 (31%)
+- EXTRACTED: 696 (100%)
+- INFERRED: 2 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

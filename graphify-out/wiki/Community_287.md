@@ -1,50 +1,48 @@
 # Community 287
 
-> 14 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **drawBeamInspector()** (20 connections) — `src/gui/BeamInspector.cpp`
-- **.resumeFromBreak()** (7 connections) — `src/io/Dsp56001.hpp`
-- **startRun()** (6 connections) — `src/gui/BeamInspector.cpp`
-- **.snapBordersOpen()** (5 connections) — `src/core/Shifter.hpp`
-- **.frameInProgress()** (4 connections) — `src/core/Machine.hpp`
-- **crosshair()** (4 connections) — `src/gui/BeamInspector.cpp`
-- **stColour()** (4 connections) — `src/gui/BeamInspector.cpp`
-- **App** (3 connections)
-- **resName()** (2 connections) — `src/gui/BeamInspector.cpp`
-- **Machine** (2 connections)
-- **ImDrawList** (1 connections)
-- **ImVec2** (1 connections)
-- **ImVec4** (1 connections)
-- **Target** (1 connections)
+- **SampleRing** (17 connections) — `src/audio/SampleRing.hpp`
+- **.render()** (7 connections) — `src/audio/Audio.hpp`
+- **StereoClock** (6 connections) — `src/audio/SampleRing.hpp`
+- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
+- **.pullAdaptiveStereo()** (4 connections) — `src/audio/SampleRing.hpp`
+- **.pull()** (3 connections) — `src/audio/SampleRing.hpp`
+- **.push()** (3 connections) — `src/audio/SampleRing.hpp`
+- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
+- **atomic** (1 connections)
+- **vector** (1 connections)
+- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
+- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
+- **r_** (1 connections) — `src/audio/SampleRing.hpp`
+- **gain** (1 connections) — `src/audio/SampleRing.hpp`
+- **phase** (1 connections) — `src/audio/SampleRing.hpp`
+- **speed** (1 connections) — `src/audio/SampleRing.hpp`
+- **w_** (1 connections) — `src/audio/SampleRing.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 256](Community_256.md) (3 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
-- [Community 163](Community_163.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 357](Community_357.md) (2 shared connections)
-- [Community 377](Community_377.md) (2 shared connections)
-- [Community 5](Community_5.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 350](Community_350.md) (3 shared connections)
+- [Community 732](Community_732.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 410](Community_410.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
-- `src/gui/BeamInspector.cpp`
-- `src/io/Dsp56001.hpp`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (50%)
-- INFERRED: 23 (50%)
+- EXTRACTED: 25 (71%)
+- INFERRED: 10 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

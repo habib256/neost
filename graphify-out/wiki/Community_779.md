@@ -1,50 +1,34 @@
 # Community 779
 
-> 36 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **UiMessage** (11 connections) — `src/gui/App.hpp`
-- **MemEditUi** (11 connections) — `src/gui/App.hpp`
-- **WorkstationInstallJob** (11 connections) — `src/gui/App.hpp`
-- **DebugLaunchCli** (8 connections) — `src/gui/App.hpp`
-- **string** (6 connections)
-- **vector** (3 connections)
-- **.~WorkstationInstallJob()** (1 connections) — `src/gui/App.hpp`
-- **atomic** (1 connections)
-- **thread** (1 connections)
-- **time_t** (1 connections)
-- **time_t** (1 connections)
-- **breaks** (1 connections) — `src/gui/App.hpp`
-- **loads** (1 connections) — `src/gui/App.hpp`
-- **loadState** (1 connections) — `src/gui/App.hpp`
-- **stop** (1 connections) — `src/gui/App.hpp`
-- **symbols** (1 connections) — `src/gui/App.hpp`
-- **active** (1 connections) — `src/gui/App.hpp`
-- **addr** (1 connections) — `src/gui/App.hpp`
-- **ascii** (1 connections) — `src/gui/App.hpp`
-- **buf** (1 connections) — `src/gui/App.hpp`
-- **cursor** (1 connections) — `src/gui/App.hpp`
-- **focusReq** (1 connections) — `src/gui/App.hpp`
-- **hasCursor** (1 connections) — `src/gui/App.hpp`
-- **status** (1 connections) — `src/gui/App.hpp`
-- **statusError** (1 connections) — `src/gui/App.hpp`
-- *... and 11 more nodes in this community*
+- **.Ne2000()** (5 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::powerCycle()** (5 connections) — `src/io/Ne2000.cpp`
+- **.loadProm()** (4 connections) — `src/io/Ne2000.hpp`
+- **.powerUpConfig()** (3 connections) — `src/io/Ne2000.hpp`
+- **.setMac()** (3 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::reset()** (3 connections) — `src/io/Ne2000.cpp`
+- **.loadProm()** (2 connections) — `src/io/Ne2000.hpp`
+- **.powerUpConfig()** (2 connections) — `src/io/Ne2000.hpp`
+- **.reset()** (2 connections) — `src/io/Ne2000.hpp`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (6 shared connections)
-- [Community 853](Community_853.md) (2 shared connections)
-- [Community 406](Community_406.md) (2 shared connections)
+- [Community 89](Community_89.md) (9 shared connections)
+- [Community 552](Community_552.md) (3 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `src/io/Ne2000.cpp`
+- `src/io/Ne2000.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 19 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

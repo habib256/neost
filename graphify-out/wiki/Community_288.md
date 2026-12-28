@@ -1,11 +1,13 @@
 # Community 288
 
-> 19 nodes
+> 23 nodes
 
 ## Key Concepts
 
 - **UsbDevice.cpp** (24 connections) — `src/io/UsbDevice.cpp`
 - **.bulk()** (8 connections) — `src/io/UsbDevice.hpp`
+- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
+- **.attach()** (5 connections) — `src/io/UsbDevice.hpp`
 - **.report()** (5 connections) — `src/io/UsbDevice.hpp`
 - **.transfer()** (5 connections) — `src/io/UsbDevice.hpp`
 - **.descriptor()** (4 connections) — `src/io/UsbDevice.hpp`
@@ -21,17 +23,20 @@
 - **UsbDevice::tick()** (2 connections) — `src/io/UsbDevice.cpp`
 - **be32()** (2 connections) — `src/io/UsbDevice.cpp`
 - **put32()** (2 connections) — `src/io/UsbDevice.cpp`
+- **string** (2 connections)
 - **vector** (2 connections)
+- **Kind** (2 connections)
 - **UsbDevice::~UsbDevice()** (1 connections) — `src/io/UsbDevice.cpp`
 
 ## Relationships
 
-- [Community 22](Community_22.md) (10 shared connections)
+- [Community 22](Community_22.md) (12 shared connections)
+- [Community 147](Community_147.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
-- [Community 774](Community_774.md) (2 shared connections)
-- [Community 147](Community_147.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 - [Community 459](Community_459.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 
@@ -42,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 44 (88%)
-- INFERRED: 6 (12%)
+- EXTRACTED: 53 (88%)
+- INFERRED: 7 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

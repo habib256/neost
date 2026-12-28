@@ -1,57 +1,44 @@
 # Community 389
 
-> 22 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
-- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
-- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
-- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
-- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
-- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
-- **.hsDspShift()** (6 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::reset()** (6 connections) — `src/core/Crossbar.cpp`
-- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
-- **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
-- **.setExternalClockHz()** (4 connections) — `src/core/Crossbar.hpp`
-- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
-- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
-- **onSndint** (3 connections) — `src/core/Crossbar.hpp`
-- **onSoundint** (3 connections) — `src/core/Crossbar.hpp`
-- **.codecReset()** (2 connections) — `src/core/Crossbar.hpp`
-- **.reconfigure()** (2 connections) — `src/core/Crossbar.hpp`
-- **writeByte** (2 connections) — `src/core/Crossbar.hpp`
-- **function** (1 connections)
-- **Channel** (1 connections)
-- **Dsp56001** (1 connections)
+- **FdcRig** (22 connections) — `tests/fuzz_diskimage.cpp`
+- **.data()** (6 connections) — `tests/fuzz_diskimage.cpp`
+- **.mode()** (5 connections) — `tests/fuzz_diskimage.cpp`
+- **.reg()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.dma()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.cmd()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.select()** (2 connections) — `tests/fuzz_diskimage.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **fdc** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **live** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **mfp** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **psg** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **sched** (1 connections) — `tests/fuzz_diskimage.cpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (19 shared connections)
-- [Community 140](Community_140.md) (18 shared connections)
-- [Community 154](Community_154.md) (2 shared connections)
-- [Community 114](Community_114.md) (2 shared connections)
-- [Community 163](Community_163.md) (2 shared connections)
+- [Community 363](Community_363.md) (4 shared connections)
+- [Community 122](Community_122.md) (3 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 218](Community_218.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
-- `src/io/Dsp56001.hpp`
+- `tests/fuzz_diskimage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (49%)
-- INFERRED: 40 (51%)
+- EXTRACTED: 30 (86%)
+- INFERRED: 5 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

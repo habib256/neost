@@ -1,65 +1,59 @@
 # Community 38
 
-> 79 nodes
+> 81 nodes
 
 ## Key Concepts
 
-- **os** (124 connections)
-- **compare_screenshot.py** (31 connections) — `tools/compare_screenshot.py`
-- **run_cyprian_blitter.py** (27 connections) — `tools/run_cyprian_blitter.py`
-- **stage_web_data.py** (17 connections) — `tools/stage_web_data.py`
-- **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
-- **zlib** (14 connections)
-- **main()** (11 connections) — `tools/run_cyprian_blitter.py`
-- **stage()** (11 connections) — `tools/stage_web_data.py`
-- **compare()** (10 connections) — `tools/compare_screenshot.py`
-- **parse_p6()** (9 connections) — `tools/check_ppm_nonuniform.py`
-- **_load_image()** (9 connections) — `tools/compare_screenshot.py`
-- **capture()** (9 connections) — `tools/make_ref_traces.py`
-- **photo_report()** (9 connections) — `tools/run_cyprian_blitter.py`
-- **Server** (8 connections) — `tools/drive_explore.py`
-- **main()** (8 connections) — `tools/drive_explore.py`
-- **load_member()** (7 connections) — `tools/run_cyprian_blitter.py`
-- **check_ppm_nonuniform.py** (7 connections) — `tools/check_ppm_nonuniform.py`
-- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
-- **main()** (6 connections) — `tools/make_ref_traces.py`
-- **source()** (6 connections) — `tools/make_ref_traces.py`
-- **write_png()** (6 connections) — `tools/run_cyprian_blitter.py`
-- **finalize()** (6 connections) — `tools/stage_web_data.py`
-- **_align_buffer()** (5 connections) — `tools/compare_screenshot.py`
-- **main()** (5 connections) — `tools/compare_screenshot.py`
-- **_read_png()** (5 connections) — `tools/compare_screenshot.py`
-- *... and 54 more nodes in this community*
+- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
+- **Source** (52 connections) — `src/core/Scheduler.hpp`
+- **.syncTo()** (9 connections) — `src/core/Scheduler.hpp`
+- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
+- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
+- **function** (5 connections)
+- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
+- **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
+- **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
+- **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
+- **.setEndSlice()** (2 connections) — `src/core/Scheduler.hpp`
+- **Callback** (2 connections)
+- **endSlice_** (2 connections) — `src/core/Scheduler.hpp`
+- **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
+- **rollCb_** (2 connections) — `src/core/Scheduler.hpp`
+- **SRC_COUNT** (2 connections) — `src/core/Scheduler.hpp`
+- **.Scheduler()** (1 connections) — `src/core/Scheduler.hpp`
+- **array** (1 connections)
+- **armed_** (1 connections) — `src/core/Scheduler.hpp`
+- **cb_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchBegin_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchDepth_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchEnd_** (1 connections) — `src/core/Scheduler.hpp`
+- **due_** (1 connections) — `src/core/Scheduler.hpp`
+- **FALCON_SOURCE_END** (1 connections) — `src/core/Scheduler.hpp`
+- *... and 56 more nodes in this community*
 
 ## Relationships
 
-- [Community 562](Community_562.md) (46 shared connections)
-- [Community 546](Community_546.md) (34 shared connections)
-- [Community 549](Community_549.md) (18 shared connections)
-- [Community 424](Community_424.md) (12 shared connections)
-- [Community 327](Community_327.md) (10 shared connections)
-- [Community 39](Community_39.md) (9 shared connections)
-- [Community 268](Community_268.md) (8 shared connections)
-- [Community 136](Community_136.md) (8 shared connections)
-- [Community 30](Community_30.md) (8 shared connections)
-- [Community 104](Community_104.md) (7 shared connections)
-- [Community 51](Community_51.md) (7 shared connections)
-- [Community 61](Community_61.md) (6 shared connections)
+- [Community 505](Community_505.md) (14 shared connections)
+- [Community 6](Community_6.md) (11 shared connections)
+- [Community 756](Community_756.md) (6 shared connections)
+- [Community 244](Community_244.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 163](Community_163.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 912](Community_912.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/check_ppm_nonuniform.py`
-- `tools/compare_screenshot.py`
-- `tools/drive_explore.py`
-- `tools/make_ref_traces.py`
-- `tools/run_cyprian_blitter.py`
-- `tools/stage_web_data.py`
+- `src/core/Scheduler.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 350 (99%)
-- INFERRED: 4 (1%)
+- EXTRACTED: 122 (93%)
+- INFERRED: 9 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

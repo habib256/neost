@@ -1,35 +1,29 @@
 # Community 864
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **machineHasCrossbar()** (5 connections) — `src/core/MachineType.hpp`
-- **.claimsCrossbar()** (4 connections) — `src/core/Bus.hpp`
-- **.decodes()** (4 connections) — `src/core/Crossbar.hpp`
+- **assemble()** (7 connections) — `tools/run_falcon_dsp.py`
+- **emit()** (3 connections) — `tools/run_falcon_dsp.py`
+- **pcrel()** (3 connections) — `tools/run_falcon_dsp.py`
+- **xbios()** (2 connections) — `tools/run_falcon_dsp.py`
+- **Texte du PRG (mots 68000), adresses PC-relatives résolues ici.** (1 connections) — `tools/run_falcon_dsp.py`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 140](Community_140.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
-- [Community 206](Community_206.md) (1 shared connections)
-- [Community 853](Community_853.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 118](Community_118.md) (2 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/MachineType.hpp`
+- `tools/run_falcon_dsp.py`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (73%)
-- INFERRED: 3 (27%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

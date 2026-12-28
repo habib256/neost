@@ -1,36 +1,36 @@
 # Community 720
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **WatchSpec.hpp** (13 connections) — `src/core/WatchSpec.hpp`
-- **Spec** (6 connections) — `src/core/WatchSpec.hpp`
-- **parse()** (4 connections) — `src/core/WatchSpec.hpp`
-- **parseHex()** (4 connections) — `src/core/WatchSpec.hpp`
-- **parseAddressOrSymbol()** (3 connections) — `src/core/WatchSpec.hpp`
-- **string_view** (3 connections)
-- **kindText()** (1 connections) — `src/core/WatchSpec.hpp`
-- **hi** (1 connections) — `src/core/WatchSpec.hpp`
-- **kind** (1 connections) — `src/core/WatchSpec.hpp`
-- **lo** (1 connections) — `src/core/WatchSpec.hpp`
-- **range** (1 connections) — `src/core/WatchSpec.hpp`
+- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
+- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
+- **headless_failed()** (6 connections) — `tools/run_hatari_suite.py`
+- **run_case()** (6 connections) — `tools/run_hatari_suite.py`
+- **run_console_case()** (6 connections) — `tools/run_hatari_suite.py`
+- **run_serial_case()** (6 connections) — `tools/run_hatari_suite.py`
+- **main()** (4 connections) — `tools/run_hatari_suite.py`
+- **expected_lines()** (3 connections) — `tools/run_hatari_suite.py`
+- **CompletedProcess** (2 connections)
+- **Path** (2 connections)
+- **Le headless a-t-il échoué ? Son code de sortie était ignoré : une capture…** (1 connections) — `tools/run_hatari_suite.py`
+- **serial/ : le programme émet sur son port, l'octet qui sort doit égaler…** (1 connections) — `tools/run_hatari_suite.py`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 315](Community_315.md) (1 shared connections)
+- [Community 546](Community_546.md) (6 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 614](Community_614.md) (2 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/WatchSpec.hpp`
+- `tools/run_hatari_suite.py`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
+- EXTRACTED: 35 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

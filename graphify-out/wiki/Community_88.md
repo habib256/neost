@@ -1,6 +1,6 @@
 # Community 88
 
-> 32 nodes
+> 30 nodes
 
 ## Key Concepts
 
@@ -12,8 +12,6 @@
 - **.active()** (3 connections) — `src/core/NfVdi.hpp`
 - **.activity()** (3 connections) — `src/core/NfVdi.hpp`
 - **.width()** (3 connections) — `src/core/NfVdi.hpp`
-- **Démarrage accéléré, aide et arrêt propre** (3 connections) — `docs/WORKSTATION.md`
-- **.commandCount()** (2 connections) — `src/io/FalconIde.hpp`
 - **.height()** (2 connections) — `src/core/NfVdi.hpp`
 - **array** (2 connections)
 - **vector** (1 connections)
@@ -29,34 +27,34 @@
 - **depth_** (1 connections) — `src/core/NfVdi.hpp`
 - **dirty_** (1 connections) — `src/core/NfVdi.hpp`
 - **native_** (1 connections) — `src/core/NfVdi.hpp`
-- *... and 7 more nodes in this community*
+- **open_** (1 connections) — `src/core/NfVdi.hpp`
+- **palette_** (1 connections) — `src/core/NfVdi.hpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 58](Community_58.md) (9 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
+- [Community 58](Community_58.md) (10 shared connections)
+- [Community 897](Community_897.md) (4 shared connections)
 - [Community 504](Community_504.md) (3 shared connections)
-- [Community 321](Community_321.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 556](Community_556.md) (1 shared connections)
+- [Community 372](Community_372.md) (1 shared connections)
+- [Community 876](Community_876.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
-- [Community 357](Community_357.md) (1 shared connections)
-- [Community 256](Community_256.md) (1 shared connections)
-- [Community 287](Community_287.md) (1 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 608](Community_608.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/WORKSTATION.md`
 - `src/core/NatFeats.hpp`
 - `src/core/NfVdi.hpp`
-- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (75%)
-- INFERRED: 16 (25%)
+- EXTRACTED: 46 (75%)
+- INFERRED: 15 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

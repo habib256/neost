@@ -1,35 +1,39 @@
 # Community 575
 
-> 14 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Device** (15 connections) — `src/io/PortDevices.hpp`
-- **Bat2** (1 connections) — `src/io/PortDevices.hpp`
-- **Count** (1 connections) — `src/io/PortDevices.hpp`
-- **Cricket** (1 connections) — `src/io/PortDevices.hpp`
-- **JeanneDArc** (1 connections) — `src/io/PortDevices.hpp`
-- **LeaderBoard** (1 connections) — `src/io/PortDevices.hpp`
-- **Multiface** (1 connections) — `src/io/PortDevices.hpp`
-- **MusicMaster** (1 connections) — `src/io/PortDevices.hpp`
-- **None** (1 connections) — `src/io/PortDevices.hpp`
-- **ProSound** (1 connections) — `src/io/PortDevices.hpp`
-- **Rugby** (1 connections) — `src/io/PortDevices.hpp`
-- **Soccer** (1 connections) — `src/io/PortDevices.hpp`
-- **TenthFrame** (1 connections) — `src/io/PortDevices.hpp`
-- **Urc** (1 connections) — `src/io/PortDevices.hpp`
+- **unicode_core()** (9 connections) — `tools/run_libretro.py`
+- **assert_bars()** (5 connections) — `tools/run_libretro.py`
+- **case_program()** (4 connections) — `tools/run_libretro.py`
+- **case_unicode_program()** (4 connections) — `tools/run_libretro.py`
+- **case_zip_program()** (4 connections) — `tools/run_libretro.py`
+- **case_unicode_archive()** (3 connections) — `tools/run_libretro.py`
+- **case_unicode_floppy()** (3 connections) — `tools/run_libretro.py`
+- **case_unicode_playlist()** (3 connections) — `tools/run_libretro.py`
+- **Le programme généré tourne : ses seize couleurs à l'écran, sans redémarrage.** (1 connections) — `tools/run_libretro.py`
+- **Un jeu GEMDOS zippé : l'arbre extrait une fois, le programme démarre sur C:.** (1 connections) — `tools/run_libretro.py`
+- **Un .TOS démarre seul depuis son dossier, monté en C:.** (1 connections) — `tools/run_libretro.py`
+- **Dossiers system et saves sous un nom non ASCII, médias de même.** (1 connections) — `tools/run_libretro.py`
+- **Disquette à nom accentué et japonais : copie privée sous saves/ non ASCII, état…** (1 connections) — `tools/run_libretro.py`
+- **Liste .m3u non ASCII qui nomme des disquettes non ASCII.** (1 connections) — `tools/run_libretro.py`
+- **Archive .zip non ASCII, disquette non ASCII dedans : extraite sous saves/ non…** (1 connections) — `tools/run_libretro.py`
+- **Programme dans un dossier non ASCII : monté en C:, il démarre.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 290](Community_290.md) (2 shared connections)
+- [Community 646](Community_646.md) (10 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/PortDevices.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 28 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

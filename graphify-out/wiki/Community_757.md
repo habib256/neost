@@ -1,78 +1,78 @@
 # Community 757
 
-> 242 nodes
+> 173 nodes
 
 ## Key Concepts
 
-- **string** (248 connections)
 - **algorithm** (200 connections)
-- **AppLoop.cpp** (144 connections) — `src/gui/AppLoop.cpp`
-- **Machine.hpp** (138 connections) — `src/core/Machine.hpp`
 - **cstring** (135 connections)
-- **filesystem** (111 connections)
-- **App.cpp** (94 connections) — `src/gui/App.cpp`
-- **memory** (90 connections)
-- **AppInit.cpp** (87 connections) — `src/gui/AppInit.cpp`
-- **main_headless.cpp** (73 connections) — `src/headless/main_headless.cpp`
-- **fstream** (67 connections)
+- **cstdlib** (86 connections)
+- **DebugWindows.cpp** (65 connections) — `src/gui/DebugWindows.cpp`
 - **Log.hpp** (65 connections) — `src/util/Log.hpp`
-- **TestTemp.hpp** (63 connections) — `tests/TestTemp.hpp`
 - **cmath** (55 connections)
-- **MediaPages.cpp** (54 connections) — `src/gui/MediaPages.cpp`
-- **ConfigWindow.cpp** (47 connections) — `src/gui/ConfigWindow.cpp`
-- **chrono** (41 connections)
-- **cctype** (37 connections)
-- **Server.cpp** (35 connections) — `src/headless/Server.cpp`
+- **VideoGlue.cpp** (38 connections) — `src/core/VideoGlue.cpp`
 - **imgui** (34 connections)
-- **debugger_tools_logic.cpp** (32 connections) — `tests/debugger_tools_logic.cpp`
-- **libretro_frontier_logic.cpp** (32 connections) — `tests/libretro_frontier_logic.cpp`
-- **iterator** (31 connections)
-- **ConfigWindow.hpp** (30 connections) — `src/gui/ConfigWindow.hpp`
+- **Blitter.cpp** (33 connections) — `src/core/Blitter.cpp`
+- **YM2149.cpp** (32 connections) — `src/core/YM2149.cpp`
 - **Theme.hpp** (29 connections) — `src/gui/Theme.hpp`
-- *... and 217 more nodes in this community*
+- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **UiCommon.hpp** (28 connections) — `src/gui/UiCommon.hpp`
+- **Isp1160.cpp** (27 connections) — `src/io/Isp1160.cpp`
+- **Env.hpp** (27 connections) — `src/util/Env.hpp`
+- **VideoCounter.cpp** (25 connections) — `src/core/VideoCounter.cpp`
+- **HeatMapCanvas.cpp** (25 connections) — `src/gui/HeatMapCanvas.cpp`
+- **Unknowns.hpp** (25 connections) — `src/util/Unknowns.hpp`
+- **DriveSoundMix.cpp** (24 connections) — `src/audio/DriveSoundMix.cpp`
+- **Shifter.hpp** (24 connections) — `src/core/Shifter.hpp`
+- **BeamInspector.cpp** (22 connections) — `src/gui/BeamInspector.cpp`
+- **VideoGlue.hpp** (20 connections) — `src/core/VideoGlue.hpp`
+- **RomsWindow.cpp** (19 connections) — `src/gui/RomsWindow.cpp`
+- **TosInstall.cpp** (19 connections) — `src/gui/TosInstall.cpp`
+- **KioskMenu.cpp** (19 connections) — `src/gui/KioskMenu.cpp`
+- *... and 148 more nodes in this community*
 
 ## Relationships
 
-- [Community 899](Community_899.md) (281 shared connections)
-- [Community 853](Community_853.md) (199 shared connections)
-- [Community 67](Community_67.md) (194 shared connections)
-- [Community 778](Community_778.md) (65 shared connections)
-- [Community 541](Community_541.md) (46 shared connections)
-- [Community 49](Community_49.md) (39 shared connections)
-- [Community 9](Community_9.md) (34 shared connections)
-- [Community 160](Community_160.md) (28 shared connections)
-- [Community 196](Community_196.md) (26 shared connections)
-- [Community 4](Community_4.md) (24 shared connections)
-- [Community 76](Community_76.md) (24 shared connections)
-- [Community 585](Community_585.md) (23 shared connections)
+- [Community 67](Community_67.md) (207 shared connections)
+- [Community 899](Community_899.md) (172 shared connections)
+- [Community 98](Community_98.md) (30 shared connections)
+- [Community 541](Community_541.md) (26 shared connections)
+- [Community 95](Community_95.md) (22 shared connections)
+- [Community 897](Community_897.md) (20 shared connections)
+- [Community 36](Community_36.md) (20 shared connections)
+- [Community 244](Community_244.md) (20 shared connections)
+- [Community 45](Community_45.md) (20 shared connections)
+- [Community 121](Community_121.md) (20 shared connections)
+- [Community 802](Community_802.md) (19 shared connections)
+- [Community 799](Community_799.md) (13 shared connections)
 
 ## Source Files
 
-- `src/BuildInfo.hpp`
-- `src/Workstation.hpp`
-- `src/android/AndroidMenu.cpp`
-- `src/android/AndroidMenu.hpp`
+- `src/audio/Audio.cpp`
 - `src/audio/DriveSound.cpp`
-- `src/audio/DriveSound.hpp`
-- `src/audio/DriveSoundMix.hpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiDeviceProfiles.hpp`
-- `src/audio/Mt32Synth.hpp`
-- `src/core/BreakList.hpp`
+- `src/audio/DriveSoundMix.cpp`
+- `src/core/Blitter.cpp`
 - `src/core/DebugReport.hpp`
-- `src/core/ElfDebug.hpp`
-- `src/core/EmuFiber.hpp`
-- `src/core/EmulationLevels.hpp`
-- `src/core/Framing.hpp`
-- `src/core/M68kAsm.cpp`
-- `src/core/M68kOperand.hpp`
-- `src/core/Machine.hpp`
-- `src/core/NatFeats.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/ShifterInternal.hpp`
+- `src/core/ShifterMixed.cpp`
+- `src/core/Tracer.cpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
+- `src/core/VideoGlue.hpp`
+- `src/core/YM2149.cpp`
+- `src/gui/BeamInspector.cpp`
+- `src/gui/ChipWindows.cpp`
+- `src/gui/CrtUi.cpp`
+- `src/gui/DebugWindows.cpp`
+- `src/gui/DebugWindows.hpp`
+- `src/gui/DebuggerKeys.hpp`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2844 (100%)
-- INFERRED: 12 (0%)
+- EXTRACTED: 1473 (100%)
+- INFERRED: 2 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,25 +1,31 @@
 # Community 781
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **retro_device_power** (4 connections) — `src/libretro/libretro.h`
-- **percent** (1 connections) — `src/libretro/libretro.h`
-- **seconds** (1 connections) — `src/libretro/libretro.h`
-- **state** (1 connections) — `src/libretro/libretro.h`
+- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
+- **vector** (1 connections)
+- **Bus** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **portA** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **portB** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **printed** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **psg** (1 connections) — `tests/psg_odd_write_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/psg_odd_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

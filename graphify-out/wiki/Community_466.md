@@ -1,45 +1,53 @@
 # Community 466
 
-> 18 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Rig** (19 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.advance()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.next()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.due()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.cmd()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.data()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.queued()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.fullRdr()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.drainKeys()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.froggies()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.startWorkstationProfile()** (15 connections) — `src/gui/App.hpp`
+- **.openWorkstationPreset()** (12 connections) — `src/gui/App.hpp`
+- **prepareWorkstation()** (10 connections) — `src/gui/AppInit.cpp`
+- **.chooseExistingWorkstation()** (8 connections) — `src/gui/App.hpp`
+- **workstationProfileMatches()** (6 connections) — `src/gui/App.cpp`
+- **readWorkstationManifest()** (5 connections) — `src/gui/App.cpp`
+- **workstationManifestPreset()** (4 connections) — `src/gui/App.cpp`
+- **workstationTheme()** (4 connections) — `src/gui/App.cpp`
+- **lockProfile()** (4 connections) — `src/gui/AppInit.cpp`
+- **MachinePreset** (4 connections)
+- **.confirmTrackLoss()** (3 connections) — `src/gui/App.hpp`
+- **App::pollWorkstationInstall()** (3 connections) — `src/gui/App.cpp`
+- **.applyConfig()** (2 connections) — `src/gui/App.hpp`
+- **.applyPeripherals()** (2 connections) — `src/gui/App.hpp`
+- **.midiOutApply()** (2 connections) — `src/gui/App.hpp`
+- **.workstationBootBegin()** (2 connections) — `src/gui/App.hpp`
+- **.workstationStarterDir()** (2 connections) — `src/gui/App.hpp`
+- **shared_ptr** (2 connections)
+- **path** (2 connections)
+- **Workstation** (2 connections)
+- **path** (1 connections)
 
 ## Relationships
 
-- [Community 7](Community_7.md) (4 shared connections)
-- [Community 505](Community_505.md) (3 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 541](Community_541.md) (11 shared connections)
+- [Community 1](Community_1.md) (10 shared connections)
+- [Community 67](Community_67.md) (10 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_output_capacity_logic.cpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppInit.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 47 (70%)
+- INFERRED: 20 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,65 +1,69 @@
 # Community 207
 
-> 35 nodes
+> 60 nodes
 
 ## Key Concepts
 
-- **Crc32.hpp** (21 connections) — `src/util/Crc32.hpp`
+- **HeatMapView.hpp** (51 connections) — `src/core/HeatMapView.hpp`
+- **HeatMapView.hpp** (46 connections) — `src/core/HeatMapView.hpp`
+- **Server.cpp** (35 connections) — `src/headless/Server.cpp`
+- **HeatMapWindowState.hpp** (24 connections) — `src/gui/HeatMapWindowState.hpp`
+- **HeatReport.hpp** (19 connections) — `src/headless/HeatReport.hpp`
 - **png_logic.cpp** (18 connections) — `tests/png_logic.cpp`
-- **Archive.hpp** (17 connections) — `src/util/Archive.hpp`
-- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
-- **archive_total_logic.cpp** (14 connections) — `tests/archive_total_logic.cpp`
+- **HeatMap.hpp** (14 connections) — `src/core/HeatMap.hpp`
+- **WatchSpec.hpp** (13 connections) — `src/core/WatchSpec.hpp`
 - **Png.hpp** (10 connections) — `src/util/Png.hpp`
-- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
-- **follow()** (8 connections) — `tests/hog_rig.hpp`
-- **unpark()** (7 connections) — `tests/hog_rig.hpp`
-- **park()** (6 connections) — `tests/hog_rig.hpp`
+- **makeDisk()** (9 connections) — `src/util/SpectrumDisk.cpp`
+- **SpectrumDisk.cpp** (8 connections) — `src/util/SpectrumDisk.cpp`
+- **Spec** (6 connections) — `src/core/WatchSpec.hpp`
 - **testStructure()** (6 connections) — `tests/png_logic.cpp`
-- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
-- **bare()** (5 connections) — `tests/hog_rig.hpp`
-- **boot()** (5 connections) — `tests/hog_rig.hpp`
+- **ComposeTap** (5 connections) — `src/core/HeatMapView.hpp`
+- **Rgb** (5 connections) — `src/core/HeatMapView.hpp`
+- **CellSpan** (5 connections) — `src/core/HeatMapView.hpp`
+- **WatchSpan** (5 connections) — `src/core/HeatMapView.hpp`
 - **testEdges()** (5 connections) — `tests/png_logic.cpp`
 - **testPng()** (5 connections) — `tests/png_logic.cpp`
-- **Machine** (5 connections)
-- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
-- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
+- **make_disk.cpp** (5 connections) — `tools/paint512/make_disk.cpp`
+- **Scheduler** (4 connections) — `src/core/HeatMap.hpp`
+- **parse()** (4 connections) — `src/core/WatchSpec.hpp`
+- **parseHex()** (4 connections) — `src/core/WatchSpec.hpp`
 - **check()** (4 connections) — `tests/png_logic.cpp`
 - **roundTrip()** (4 connections) — `tests/png_logic.cpp`
-- **sample()** (4 connections) — `tests/png_logic.cpp`
-- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
-- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
-- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
-- *... and 10 more nodes in this community*
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (20 shared connections)
-- [Community 899](Community_899.md) (7 shared connections)
-- [Community 9](Community_9.md) (6 shared connections)
-- [Community 560](Community_560.md) (4 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 853](Community_853.md) (3 shared connections)
-- [Community 120](Community_120.md) (3 shared connections)
-- [Community 235](Community_235.md) (3 shared connections)
-- [Community 166](Community_166.md) (3 shared connections)
-- [Community 65](Community_65.md) (2 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
+- [Community 67](Community_67.md) (31 shared connections)
+- [Community 899](Community_899.md) (23 shared connections)
+- [Community 46](Community_46.md) (19 shared connections)
+- [Community 52](Community_52.md) (13 shared connections)
+- [Community 757](Community_757.md) (11 shared connections)
+- [Community 162](Community_162.md) (10 shared connections)
+- [Community 18](Community_18.md) (8 shared connections)
+- [Community 221](Community_221.md) (7 shared connections)
+- [Community 146](Community_146.md) (5 shared connections)
+- [Community 551](Community_551.md) (5 shared connections)
+- [Community 897](Community_897.md) (4 shared connections)
+- [Community 741](Community_741.md) (4 shared connections)
 
 ## Source Files
 
-- `src/util/Archive.hpp`
-- `src/util/Crc32.hpp`
+- `src/core/HeatMap.hpp`
+- `src/core/HeatMapView.hpp`
+- `src/core/WatchSpec.hpp`
+- `src/gui/HeatMapWindowState.hpp`
+- `src/headless/HeatReport.hpp`
+- `src/headless/Server.cpp`
 - `src/util/Png.hpp`
-- `tests/archive_total_logic.cpp`
-- `tests/hog_rig.hpp`
+- `src/util/SpectrumDisk.cpp`
+- `src/util/SpectrumDisk.hpp`
 - `tests/png_logic.cpp`
-- `tests/state_refusal_logic.cpp`
+- `tools/paint512/make_disk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 127 (88%)
-- INFERRED: 17 (12%)
+- EXTRACTED: 281 (99%)
+- INFERRED: 4 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

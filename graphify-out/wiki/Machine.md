@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 384 connections · `src/core/Machine.hpp`
+> God node · 385 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -38,8 +38,8 @@
 - *…and 67 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
-- .reset() `EXTRACTED`
 - .serializeState() `EXTRACTED`
+- .reset() `EXTRACTED`
 - .machineType() `EXTRACTED`
 - .hardReset() `EXTRACTED`
 - .reconfigure() `EXTRACTED`
@@ -50,15 +50,15 @@
 - Machine::onHbl() `EXTRACTED`
 - .loadState() `EXTRACTED`
 - .stateMatchesSession_() `EXTRACTED`
+- .loadStateBody_() `EXTRACTED`
 - Machine::wireCrossbar() `EXTRACTED`
 - .mouseEvent() `EXTRACTED`
-- .loadStateBody_() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
 - .loadStateWithMedia() `EXTRACTED`
 - .appendMediaState_() `EXTRACTED`
 - .keyEvent() `EXTRACTED`
 - .scheduleFrameEvents() `EXTRACTED`
-- *…and 177 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 178 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - appInit() `INFERRED`
@@ -68,8 +68,8 @@
 - main() `INFERRED`
 - runDueFrames() `INFERRED`
 - testTosImageLoad() `INFERRED`
-- PortDevices `EXTRACTED`
 - CartridgeKey `EXTRACTED`
+- PortDevices `EXTRACTED`
 - EmuFiber `EXTRACTED`
 - retro_run() `INFERRED`
 - testStateLost() `INFERRED`

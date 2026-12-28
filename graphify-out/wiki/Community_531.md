@@ -1,43 +1,31 @@
 # Community 531
 
-> 16 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Surface** (11 connections) — `src/core/PaintModel.hpp`
-- **Selection** (7 connections) — `src/gui/PaintEditor.cpp`
-- **stampText()** (6 connections) — `src/gui/PaintEditor.cpp`
-- **.Canvas()** (4 connections) — `src/core/PaintModel.hpp`
-- **.surface()** (3 connections) — `src/core/PaintModel.hpp`
-- **Point** (3 connections)
-- **Canvas** (1 connections)
-- **addrMask** (1 connections) — `src/core/PaintModel.hpp`
-- **base** (1 connections) — `src/core/PaintModel.hpp`
-- **height** (1 connections) — `src/core/PaintModel.hpp`
-- **planes** (1 connections) — `src/core/PaintModel.hpp`
-- **strideBytes** (1 connections) — `src/core/PaintModel.hpp`
-- **width** (1 connections) — `src/core/PaintModel.hpp`
-- **end** (1 connections) — `src/gui/PaintEditor.cpp`
-- **start** (1 connections) — `src/gui/PaintEditor.cpp`
-- **surface** (1 connections) — `src/gui/PaintEditor.cpp`
+- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
+- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
+- **Machine** (2 connections)
+- **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 879](Community_879.md) (4 shared connections)
-- [Community 182](Community_182.md) (4 shared connections)
-- [Community 585](Community_585.md) (3 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
-- [Community 746](Community_746.md) (1 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 153](Community_153.md) (3 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/PaintModel.hpp`
-- `src/gui/PaintEditor.cpp`
+- `tests/cpu_glue_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 13 (76%)
+- INFERRED: 4 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

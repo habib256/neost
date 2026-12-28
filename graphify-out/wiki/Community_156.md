@@ -25,8 +25,7 @@
 
 ## Relationships
 
-- [Community 853](Community_853.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
 
 ## Source Files
 

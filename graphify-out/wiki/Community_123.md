@@ -28,10 +28,10 @@
 
 - [Community 83](Community_83.md) (2 shared connections)
 - [Community 101](Community_101.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 - [Community 164](Community_164.md) (1 shared connections)
 - [Community 74](Community_74.md) (1 shared connections)
-- [Community 394](Community_394.md) (1 shared connections)
+- [Community 356](Community_356.md) (1 shared connections)
 
 ## Source Files
 

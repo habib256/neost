@@ -1,25 +1,26 @@
 # Community 838
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Space** (4 connections) — `src/io/Dsp56001.hpp`
-- **P** (1 connections) — `src/io/Dsp56001.hpp`
-- **X** (1 connections) — `src/io/Dsp56001.hpp`
-- **Y** (1 connections) — `src/io/Dsp56001.hpp`
+- **retro_vr_hand** (5 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_HAND_COUNT** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_HAND_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_HAND_LEFT** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_HAND_RIGHT** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 163](Community_163.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

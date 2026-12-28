@@ -1,6 +1,6 @@
 # Community 74
 
-> 35 nodes
+> 37 nodes
 
 ## Key Concepts
 
@@ -27,22 +27,22 @@
 - **SzFreeTemp()** (4 connections) — `extern/lzma/7zAlloc.c`
 - **LzmaDec_TryDummy()** (4 connections) — `extern/lzma/LzmaDec.c`
 - **7zAlloc.h** (4 connections) — `extern/lzma/7zAlloc.h`
+- **retro_memory_status** (3 connections) — `src/libretro/libretro.h`
 - **Print_Alloc()** (3 connections) — `extern/lzma/7zAlloc.c`
-- **Print_Free()** (3 connections) — `extern/lzma/7zAlloc.c`
-- *... and 10 more nodes in this community*
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 394](Community_394.md) (13 shared connections)
+- [Community 356](Community_356.md) (20 shared connections)
 - [Community 285](Community_285.md) (9 shared connections)
 - [Community 164](Community_164.md) (8 shared connections)
-- [Community 356](Community_356.md) (7 shared connections)
-- [Community 142](Community_142.md) (6 shared connections)
+- [Community 142](Community_142.md) (5 shared connections)
 - [Community 101](Community_101.md) (3 shared connections)
 - [Community 305](Community_305.md) (3 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
 - [Community 617](Community_617.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 - [Community 263](Community_263.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
 - [Community 123](Community_123.md) (1 shared connections)
 - [Community 235](Community_235.md) (1 shared connections)
 
@@ -57,7 +57,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 130 (90%)
+- EXTRACTED: 132 (90%)
 - INFERRED: 14 (10%)
 - AMBIGUOUS: 0 (0%)
 

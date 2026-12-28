@@ -1,55 +1,52 @@
 # Community 392
 
-> 34 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **UserLayouts.cpp** (23 connections) — `src/gui/UserLayouts.cpp`
-- **Store** (15 connections) — `src/gui/UserLayouts.hpp`
-- **Snapshot** (15 connections) — `src/gui/UserLayouts.hpp`
-- **string** (12 connections)
-- **Undo** (8 connections) — `src/gui/UserLayouts.hpp`
-- **.save()** (8 connections) — `src/gui/UserLayouts.hpp`
-- **.load()** (7 connections) — `src/gui/UserLayouts.hpp`
-- **parse()** (7 connections) — `src/gui/UserLayouts.cpp`
-- **trim()** (7 connections) — `src/gui/UserLayouts.cpp`
-- **validName()** (7 connections) — `src/gui/UserLayouts.cpp`
-- **.remove()** (6 connections) — `src/gui/UserLayouts.hpp`
-- **pathOf()** (6 connections) — `src/gui/UserLayouts.cpp`
-- **.swap()** (5 connections) — `src/gui/UserLayouts.hpp`
-- **Store::list()** (5 connections) — `src/gui/UserLayouts.cpp`
-- **serialize()** (5 connections) — `src/gui/UserLayouts.cpp`
-- **fileNameFor()** (4 connections) — `src/gui/UserLayouts.cpp`
-- **string** (4 connections)
-- **.setDirectory()** (3 connections) — `src/gui/UserLayouts.hpp`
-- **.remember()** (3 connections) — `src/gui/UserLayouts.hpp`
-- **cleanName()** (3 connections) — `src/gui/UserLayouts.cpp`
-- **.directory()** (2 connections) — `src/gui/UserLayouts.hpp`
-- **dropDanglingDockIds()** (2 connections) — `src/gui/UserLayouts.cpp`
-- **.list()** (1 connections) — `src/gui/UserLayouts.hpp`
-- **.usable()** (1 connections) — `src/gui/UserLayouts.hpp`
-- **optional** (1 connections)
-- *... and 9 more nodes in this community*
+- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
+- **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPFlush40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPTest40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **CRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **MMUSR** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **SRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TC** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TT0** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TT1** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **Mode** (1 connections)
 
 ## Relationships
 
-- [Community 160](Community_160.md) (11 shared connections)
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 853](Community_853.md) (4 shared connections)
-- [Community 1](Community_1.md) (3 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 181](Community_181.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 2](Community_2.md) (19 shared connections)
+- [Community 112](Community_112.md) (4 shared connections)
+- [Community 28](Community_28.md) (3 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 0](Community_0.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/UserLayouts.cpp`
-- `src/gui/UserLayouts.hpp`
+- `extern/moira/Moira/MMU/MMU030.h`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraExecMMU_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 89 (91%)
-- INFERRED: 9 (9%)
+- EXTRACTED: 43 (73%)
+- INFERRED: 16 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

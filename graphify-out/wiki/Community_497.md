@@ -1,6 +1,6 @@
 # Community 497
 
-> 81 nodes
+> 77 nodes
 
 ## Key Concepts
 
@@ -16,7 +16,6 @@
 - **string** (15 connections)
 - **.openFile()** (13 connections) — `src/core/NfHostFs.cpp`
 - **.statPath()** (13 connections) — `src/core/NfHostFs.cpp`
-- **Cookie** (12 connections) — `src/core/NfHostFs.cpp`
 - **Fd** (12 connections) — `src/core/NfHostFs.cpp`
 - **.findChild()** (11 connections) — `src/core/NfHostFs.cpp`
 - **.timestamps()** (11 connections) — `src/core/NfHostFs.cpp`
@@ -29,32 +28,34 @@
 - **readMem()** (10 connections) — `src/core/NfHostFs.cpp`
 - **NativeHandle** (10 connections) — `src/core/NfHostFs.cpp`
 - **.init()** (9 connections) — `src/core/NfHostFs.cpp`
-- *... and 56 more nodes in this community*
+- **.mount()** (9 connections) — `src/core/NfHostFs.hpp`
+- *... and 52 more nodes in this community*
 
 ## Relationships
 
 - [Community 62](Community_62.md) (27 shared connections)
-- [Community 504](Community_504.md) (12 shared connections)
+- [Community 491](Community_491.md) (11 shared connections)
 - [Community 619](Community_619.md) (9 shared connections)
-- [Community 491](Community_491.md) (6 shared connections)
-- [Community 757](Community_757.md) (6 shared connections)
+- [Community 67](Community_67.md) (9 shared connections)
+- [Community 504](Community_504.md) (7 shared connections)
 - [Community 360](Community_360.md) (5 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 853](Community_853.md) (3 shared connections)
+- [Community 726](Community_726.md) (5 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
 - [Community 645](Community_645.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 193](Community_193.md) (2 shared connections)
 - [Community 398](Community_398.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/NatFeats.cpp`
 - `src/core/NfHostFs.cpp`
 - `src/core/NfHostFs.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 333 (92%)
-- INFERRED: 29 (8%)
+- EXTRACTED: 330 (92%)
+- INFERRED: 30 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

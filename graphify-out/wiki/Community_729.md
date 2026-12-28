@@ -1,52 +1,40 @@
 # Community 729
 
-> 33 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **gemdos_asm()** (11 connections) — `tools/run_libretro.py`
-- **case_gemdos_runahead_writes()** (8 connections) — `tools/run_libretro.py`
-- **build()** (7 connections) — `tools/run_libretro.py`
-- **case_gemdos_accented_host_name()** (7 connections) — `tools/run_libretro.py`
-- **readback_prg()** (7 connections) — `tools/run_libretro.py`
-- **tree_prg()** (7 connections) — `tools/run_libretro.py`
-- **append_each_prg()** (6 connections) — `tools/run_libretro.py`
-- **big_and_small_prg()** (6 connections) — `tools/run_libretro.py`
-- **twonames_prg()** (6 connections) — `tools/run_libretro.py`
-- **case_gemdos_high_byte_names()** (5 connections) — `tools/run_libretro.py`
-- **case_gemdos_keep_nested()** (5 connections) — `tools/run_libretro.py`
-- **case_gemdos_rollback_all_or_nothing()** (5 connections) — `tools/run_libretro.py`
-- **W()** (3 connections) — `tools/run_libretro.py`
-- **readback_mismatches()** (3 connections) — `tools/run_libretro.py`
-- **build()** (3 connections) — `tools/run_libretro.py`
-- **pcrel()** (2 connections) — `tools/run_libretro.py`
-- **check()** (2 connections) — `tools/run_libretro.py`
-- **create_write()** (2 connections) — `tools/run_libretro.py`
-- **build()** (1 connections) — `tools/run_libretro.py`
-- **build()** (1 connections) — `tools/run_libretro.py`
-- **build()** (1 connections) — `tools/run_libretro.py`
-- **build()** (1 connections) — `tools/run_libretro.py`
-- **Petit assembleur : `build(W, pcrel)` pose les mots, `pcrel(op, label)` un…** (1 connections) — `tools/run_libretro.py`
-- **Sans fin : écrit le compteur d7 dans « CNT », deux Vsync, le relit ; un écart…** (1 connections) — `tools/run_libretro.py`
-- **`rounds` fois, un appel par trame : Dcreate(D), Fcreate(D\\F) + Fwrite +…** (1 connections) — `tools/run_libretro.py`
-- *... and 8 more nodes in this community*
+- **drawRomsWindow()** (13 connections) — `src/gui/RomsWindow.cpp`
+- **Scan** (8 connections) — `src/gui/RomsWindow.cpp`
+- **rescan()** (4 connections) — `src/gui/RomsWindow.cpp`
+- **verdictChip()** (4 connections) — `src/gui/RomsWindow.cpp`
+- **firmwareRow()** (2 connections) — `src/gui/RomsWindow.cpp`
+- **string** (2 connections)
+- **vector** (1 connections)
+- **App** (1 connections)
+- **ConfigUi** (1 connections)
+- **dir** (1 connections) — `src/gui/RomsWindow.cpp`
+- **done** (1 connections) — `src/gui/RomsWindow.cpp`
+- **keyboard** (1 connections) — `src/gui/RomsWindow.cpp`
+- **roms** (1 connections) — `src/gui/RomsWindow.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (17 shared connections)
-- [Community 37](Community_37.md) (6 shared connections)
-- [Community 32](Community_32.md) (5 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 268](Community_268.md) (1 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 141](Community_141.md) (3 shared connections)
+- [Community 415](Community_415.md) (2 shared connections)
+- [Community 418](Community_418.md) (2 shared connections)
+- [Community 677](Community_677.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/gui/RomsWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (86%)
-- INFERRED: 10 (14%)
+- EXTRACTED: 20 (71%)
+- INFERRED: 8 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

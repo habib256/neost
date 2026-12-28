@@ -1,58 +1,44 @@
 # Community 381
 
-> 23 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **CompDisks.cpp** (28 connections) — `src/io/CompDisks.cpp`
-- **string** (22 connections)
-- **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
-- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
-- **.find()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
-- **.load()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
-- **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
-- **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
-- **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
-- **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
-- **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
-- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
-- **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
-- **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
-- **readText()** (4 connections) — `src/io/CompDisks.cpp`
-- **LocalIndex** (1 connections)
+- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.data()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.dma()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **live** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 
 ## Relationships
 
-- [Community 300](Community_300.md) (15 shared connections)
-- [Community 555](Community_555.md) (11 shared connections)
-- [Community 49](Community_49.md) (5 shared connections)
-- [Community 9](Community_9.md) (5 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 181](Community_181.md) (1 shared connections)
-- [Community 853](Community_853.md) (1 shared connections)
-- [Community 207](Community_207.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 363](Community_363.md) (4 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 302](Community_302.md) (2 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
-- `src/io/CompDisks.hpp`
-- `tests/selftest_logic.cpp`
+- `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 93 (82%)
-- INFERRED: 21 (18%)
+- EXTRACTED: 30 (86%)
+- INFERRED: 5 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

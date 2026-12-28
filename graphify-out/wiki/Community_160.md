@@ -1,73 +1,61 @@
 # Community 160
 
-> 69 nodes
+> 51 nodes
 
 ## Key Concepts
 
-- **drawDesktopChrome()** (34 connections) — `src/gui/AppLoop.cpp`
 - **Panels.cpp** (30 connections) — `src/gui/Panels.cpp`
-- **drawMenuBar()** (29 connections) — `src/gui/AppLoop.cpp`
-- **paletteCommands()** (22 connections) — `src/gui/AppLoop.cpp`
-- **drawToolbar()** (17 connections) — `src/gui/AppLoop.cpp`
-- **.falconFastRam()** (15 connections) — `src/core/Bus.hpp`
-- **showPanel()** (14 connections) — `src/gui/Panels.cpp`
+- **UserLayouts.cpp** (23 connections) — `src/gui/UserLayouts.cpp`
+- **Store** (15 connections) — `src/gui/UserLayouts.hpp`
+- **Snapshot** (15 connections) — `src/gui/UserLayouts.hpp`
 - **App** (14 connections)
-- **consumeMachineRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **UiCommand** (11 connections) — `src/gui/InfoWindows.hpp`
-- **Panel** (11 connections) — `src/gui/Panels.hpp`
-- **centerOnce()** (11 connections) — `src/gui/UiCommon.cpp`
-- **applyLayout()** (10 connections) — `src/gui/Panels.cpp`
+- **string** (12 connections)
 - **startUserLayouts()** (10 connections) — `src/gui/Panels.cpp`
-- **.count()** (9 connections) — `src/core/Rewind.hpp`
-- **.setLoopback()** (8 connections) — `src/io/MidiAcia.hpp`
+- **Undo** (8 connections) — `src/gui/UserLayouts.hpp`
+- **.save()** (8 connections) — `src/gui/UserLayouts.hpp`
 - **applyUserLayout()** (8 connections) — `src/gui/Panels.cpp`
 - **captureLayout()** (8 connections) — `src/gui/Panels.cpp`
 - **layoutMenuItems()** (8 connections) — `src/gui/Panels.cpp`
-- **layouts()** (8 connections) — `src/gui/Panels.cpp`
-- **openExtraView()** (8 connections) — `src/gui/Panels.cpp`
 - **saveUserLayout()** (8 connections) — `src/gui/Panels.cpp`
-- **drawCommandPalette()** (7 connections) — `src/gui/HelpWindows.cpp`
+- **.load()** (7 connections) — `src/gui/UserLayouts.hpp`
 - **deleteUserLayout()** (7 connections) — `src/gui/Panels.cpp`
 - **previousLayout()** (7 connections) — `src/gui/Panels.cpp`
-- *... and 44 more nodes in this community*
+- **userLayoutNames()** (7 connections) — `src/gui/Panels.cpp`
+- **parse()** (7 connections) — `src/gui/UserLayouts.cpp`
+- **trim()** (7 connections) — `src/gui/UserLayouts.cpp`
+- **validName()** (7 connections) — `src/gui/UserLayouts.cpp`
+- **.remove()** (6 connections) — `src/gui/UserLayouts.hpp`
+- **drawLayoutDialogs()** (6 connections) — `src/gui/Panels.cpp`
+- **rememberCurrent()** (6 connections) — `src/gui/Panels.cpp`
+- **pathOf()** (6 connections) — `src/gui/UserLayouts.cpp`
+- **.swap()** (5 connections) — `src/gui/UserLayouts.hpp`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (28 shared connections)
-- [Community 541](Community_541.md) (26 shared connections)
-- [Community 120](Community_120.md) (13 shared connections)
-- [Community 392](Community_392.md) (11 shared connections)
-- [Community 49](Community_49.md) (9 shared connections)
-- [Community 98](Community_98.md) (7 shared connections)
-- [Community 36](Community_36.md) (6 shared connections)
-- [Community 418](Community_418.md) (6 shared connections)
-- [Community 256](Community_256.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
+- [Community 541](Community_541.md) (18 shared connections)
+- [Community 67](Community_67.md) (10 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
 - [Community 1](Community_1.md) (3 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 596](Community_596.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 96](Community_96.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/CASE_STUDIES.md`
-- `src/audio/Audio.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Rewind.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/HelpWindows.cpp`
-- `src/gui/InfoWindows.hpp`
-- `src/gui/LanguageMenu.cpp`
 - `src/gui/Panels.cpp`
-- `src/gui/Panels.hpp`
-- `src/gui/UiCommon.cpp`
+- `src/gui/UserLayouts.cpp`
 - `src/gui/UserLayouts.hpp`
-- `src/gui/WelcomeWindow.cpp`
-- `src/io/MidiAcia.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 169 (56%)
-- INFERRED: 135 (44%)
+- EXTRACTED: 154 (88%)
+- INFERRED: 22 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

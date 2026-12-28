@@ -1,37 +1,42 @@
 # Community 647
 
-> 11 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **fdc_sector_size_switch_logic.cpp** (16 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sourceImage()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.equal()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **vector** (2 connections)
-- **path** (1 connections)
-- **count** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Rig** (11 connections) — `tests/scc_serial_logic.cpp`
+- **.Rig()** (6 connections) — `tests/scc_serial_logic.cpp`
+- **.setScheduler()** (6 connections) — `src/io/Scc.hpp`
+- **.rr()** (4 connections) — `tests/scc_serial_logic.cpp`
+- **.wr()** (4 connections) — `tests/scc_serial_logic.cpp`
+- **.arm()** (3 connections) — `tests/scc_serial_logic.cpp`
+- **Scheduler** (2 connections)
+- **vector** (1 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **output** (1 connections) — `tests/scc_serial_logic.cpp`
+- **scc** (1 connections) — `tests/scc_serial_logic.cpp`
+- **sched** (1 connections) — `tests/scc_serial_logic.cpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (6 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 505](Community_505.md) (5 shared connections)
+- [Community 85](Community_85.md) (4 shared connections)
+- [Community 818](Community_818.md) (3 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 139](Community_139.md) (1 shared connections)
+- [Community 625](Community_625.md) (1 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `src/io/Scc.hpp`
+- `tests/scc_serial_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 15 (52%)
+- INFERRED: 14 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,60 +1,53 @@
 # Community 394
 
-> 28 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **SizeT** (19 connections) — `extern/lzma/7zTypes.h`
-- **Lzma2Dec.c** (14 connections) — `extern/lzma/Lzma2Dec.c`
-- **Lzma2Dec_DecodeToDic()** (13 connections) — `extern/lzma/Lzma2Dec.c`
-- **Lzma2Decode()** (10 connections) — `extern/lzma/Lzma2Dec.c`
-- **Byte** (9 connections)
-- **Lzma2Dec_AllocateProbs()** (8 connections) — `extern/lzma/Lzma2Dec.c`
-- **Lzma2Dec_DecodeToBuf()** (8 connections) — `extern/lzma/Lzma2Dec.c`
-- **CLzma2Dec** (7 connections)
-- **Lzma2Dec_Allocate()** (6 connections) — `extern/lzma/Lzma2Dec.c`
-- **Lzma2Dec_Parse()** (6 connections) — `extern/lzma/Lzma2Dec.c`
-- **Lzma2Dec_Init()** (5 connections) — `extern/lzma/Lzma2Dec.c`
-- **Lzma2Dec_UpdateState()** (5 connections) — `extern/lzma/Lzma2Dec.c`
-- **LzmaDec_UpdateWithUncompressed()** (5 connections) — `extern/lzma/Lzma2Dec.c`
-- **LzmaDec.h** (5 connections) — `extern/lzma/LzmaDec.h`
-- **Lzma2Dec.h** (5 connections) — `extern/lzma/Lzma2Dec.h`
-- **Delta.c** (5 connections) — `extern/lzma/Delta.c`
-- **Delta_Decode()** (3 connections) — `extern/lzma/Delta.c`
-- **Delta_Encode()** (3 connections) — `extern/lzma/Delta.c`
-- **Lzma2Dec_GetOldProps()** (3 connections) — `extern/lzma/Lzma2Dec.c`
-- **Byte** (3 connections)
-- **Delta.h** (3 connections) — `extern/lzma/Delta.h`
-- **ELzmaFinishMode** (3 connections)
-- **ELzmaStatus** (3 connections)
-- **Delta_Init()** (2 connections) — `extern/lzma/Delta.c`
-- **typedef()** (2 connections) — `extern/lzma/Lzma2Dec.h`
-- *... and 3 more nodes in this community*
+- **joy_core()** (14 connections) — `tools/run_libretro.py`
+- **press()** (14 connections) — `tools/run_libretro.py`
+- **case_ikbd_real_joystick()** (12 connections) — `tools/run_libretro.py`
+- **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
+- **case_input_devices()** (7 connections) — `tools/run_libretro.py`
+- **case_input_keys()** (7 connections) — `tools/run_libretro.py`
+- **joy_log()** (7 connections) — `tools/run_libretro.py`
+- **case_input_direction_routes()** (6 connections) — `tools/run_libretro.py`
+- **case_input_ports()** (6 connections) — `tools/run_libretro.py`
+- **case_input_profile()** (6 connections) — `tools/run_libretro.py`
+- **case_performance_counters()** (6 connections) — `tools/run_libretro.py`
+- **keyboard_modifiers()** (6 connections) — `tools/run_libretro.py`
+- **osk_flags()** (6 connections) — `tools/run_libretro.py`
+- **case_input_generic_analog()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_shared_key()** (5 connections) — `tools/run_libretro.py`
+- **descriptor()** (5 connections) — `tools/run_libretro.py`
+- **fire()** (5 connections) — `tools/run_libretro.py`
+- **case_keyboard_shared_sources()** (4 connections) — `tools/run_libretro.py`
+- **case_keyboard_alias()** (3 connections) — `tools/run_libretro.py`
+- **case_playlist_hotkey_single_image()** (3 connections) — `tools/run_libretro.py`
+- **show_performance()** (2 connections) — `tools/run_libretro.py`
+- **shift()** (1 connections) — `tools/run_libretro.py`
+- **text_mask()** (1 connections) — `tools/run_libretro.py`
+- **Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste…** (1 connections) — `tools/run_libretro.py`
+- **Le clavier et un bouton de manette tiennent la même touche Atari.** (1 connections) — `tools/run_libretro.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 74](Community_74.md) (13 shared connections)
-- [Community 164](Community_164.md) (9 shared connections)
-- [Community 356](Community_356.md) (9 shared connections)
-- [Community 101](Community_101.md) (4 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 305](Community_305.md) (1 shared connections)
-- [Community 123](Community_123.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 646](Community_646.md) (23 shared connections)
+- [Community 86](Community_86.md) (9 shared connections)
+- [Community 222](Community_222.md) (6 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
+- [Community 723](Community_723.md) (2 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zTypes.h`
-- `extern/lzma/Delta.c`
-- `extern/lzma/Delta.h`
-- `extern/lzma/Lzma2Dec.c`
-- `extern/lzma/Lzma2Dec.h`
-- `extern/lzma/LzmaDec.h`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 92 (93%)
-- INFERRED: 7 (7%)
+- EXTRACTED: 95 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

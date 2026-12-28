@@ -1,62 +1,61 @@
 # Community 86
 
-> 59 nodes
+> 60 nodes
 
 ## Key Concepts
 
-- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **Écarts voulus — ne pas réaligner** (17 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
-- **.updateStr()** (16 connections) — `src/io/Fdc.hpp`
-- **.cmdComplete()** (15 connections) — `src/io/Fdc.hpp`
-- **.readTrackStx()** (15 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
-- **.fifoPush()** (13 connections) — `src/io/Fdc.hpp`
-- **.readTrackST()** (13 connections) — `src/io/Fdc.hpp`
-- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
-- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
-- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
-- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
-- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
-- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateRestore()** (10 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateSeek()** (10 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateStep()** (10 connections) — `src/io/Fdc.cpp`
-- **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
-- **.stepHead()** (9 connections) — `src/io/Fdc.hpp`
-- **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
-- **.nextSectorIDStx()** (8 connections) — `src/io/Fdc.hpp`
-- *... and 34 more nodes in this community*
+- **Core** (55 connections) — `tools/libretro_frontend.py`
+- **.load()** (22 connections) — `tools/libretro_frontend.py`
+- **.run()** (22 connections) — `tools/libretro_frontend.py`
+- **sandbox()** (22 connections) — `tools/run_libretro.py`
+- **case_ikbd_real_keyboard()** (17 connections) — `tools/run_libretro.py`
+- **case_gemdos_second_instance()** (14 connections) — `tools/run_libretro.py`
+- **.close()** (13 connections) — `tools/libretro_frontend.py`
+- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
+- **.load_state()** (12 connections) — `tools/libretro_frontend.py`
+- **.save_state()** (12 connections) — `tools/libretro_frontend.py`
+- **case_autostart_state_new_instance()** (12 connections) — `tools/run_libretro.py`
+- **case_gemdos_manual_load_keeps()** (12 connections) — `tools/run_libretro.py`
+- **case_second_instance_media()** (12 connections) — `tools/run_libretro.py`
+- **run_one()** (10 connections) — `tools/libretro_corpus.py`
+- **append_prg()** (10 connections) — `tools/run_libretro.py`
+- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
+- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
+- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
+- **case_gemdos_state_other_player()** (9 connections) — `tools/run_libretro.py`
+- **case_state_other_tos()** (9 connections) — `tools/run_libretro.py`
+- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
+- **sysvars()** (7 connections) — `tools/run_libretro.py`
+- **free_program()** (7 connections) — `tools/run_libretro.py`
+- **.ram()** (5 connections) — `tools/libretro_frontend.py`
+- **case_first_contact()** (5 connections) — `tools/run_libretro.py`
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (82 shared connections)
-- [Community 683](Community_683.md) (60 shared connections)
-- [Community 264](Community_264.md) (4 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 508](Community_508.md) (3 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 462](Community_462.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 283](Community_283.md) (1 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 646](Community_646.md) (24 shared connections)
+- [Community 41](Community_41.md) (20 shared connections)
+- [Community 394](Community_394.md) (9 shared connections)
+- [Community 252](Community_252.md) (8 shared connections)
+- [Community 113](Community_113.md) (7 shared connections)
+- [Community 546](Community_546.md) (7 shared connections)
+- [Community 413](Community_413.md) (6 shared connections)
+- [Community 39](Community_39.md) (5 shared connections)
+- [Community 176](Community_176.md) (4 shared connections)
+- [Community 222](Community_222.md) (4 shared connections)
+- [Community 560](Community_560.md) (3 shared connections)
+- [Community 575](Community_575.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/StxImage.hpp`
+- `tools/libretro_corpus.py`
+- `tools/libretro_frontend.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 231 (70%)
-- INFERRED: 99 (30%)
+- EXTRACTED: 161 (65%)
+- INFERRED: 87 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,46 +1,45 @@
 # Community 241
 
-> 23 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **RuntimeOptions** (19 connections) — `src/libretro/neost_libretro.cpp`
-- **FloppyIndicators** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **VideoDouble** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **driveSound** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **driveVolume** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **fastFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Activity** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Status** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **haltResetRepeat** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **haltResetSeconds** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **highPass** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **hostKeyboard** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **hostMouse** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **lowPass** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **midiOut** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **mouseHostGain** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **mousePadGain** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **mouseStick** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **overscanMargin** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Both** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Medium** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Limits** (24 connections) — `src/core/DisasmNav.hpp`
+- **Listing::Listing()** (4 connections) — `src/core/DisasmNav.cpp`
+- **.limits()** (2 connections) — `src/core/DisasmNav.hpp`
+- **limitsFor68000()** (2 connections) — `src/core/DisasmNav.cpp`
+- **limitsFor68030()** (2 connections) — `src/core/DisasmNav.cpp`
+- **Decoder** (1 connections)
+- **hi** (1 connections) — `src/core/DisasmNav.hpp`
+- **knownReach** (1 connections) — `src/core/DisasmNav.hpp`
+- **lo** (1 connections) — `src/core/DisasmNav.hpp`
+- **maxLen** (1 connections) — `src/core/DisasmNav.hpp`
+- **minVotesInData** (1 connections) — `src/core/DisasmNav.hpp`
+- **window** (1 connections) — `src/core/DisasmNav.hpp`
 
 ## Relationships
 
-- [Community 594](Community_594.md) (1 shared connections)
-- [Community 157](Community_157.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 298](Community_298.md) (5 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
+- [Community 497](Community_497.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 53](Community_53.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 283](Community_283.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/core/DisasmNav.cpp`
+- `src/core/DisasmNav.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
+- EXTRACTED: 30 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

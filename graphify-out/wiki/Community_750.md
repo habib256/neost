@@ -1,27 +1,38 @@
 # Community 750
 
-> 4 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **inject()** (5 connections) — `src/core/DebugLaunch.cpp`
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **Memory** (1 connections)
+- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
+- **.hostRxPending()** (5 connections) — `src/io/Mfp.hpp`
+- **Mfp** (3 connections)
+- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
+- **.rxRoom()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
+- **size_t** (2 connections)
+- **lines_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 585](Community_585.md) (1 shared connections)
-- [Community 746](Community_746.md) (1 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 290](Community_290.md) (2 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
+- [Community 509](Community_509.md) (1 shared connections)
+- [Community 170](Community_170.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DebugLaunch.cpp`
+- `src/io/Mfp.hpp`
+- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 15 (71%)
+- INFERRED: 6 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

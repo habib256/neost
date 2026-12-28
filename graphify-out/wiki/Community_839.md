@@ -1,32 +1,32 @@
 # Community 839
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
-- **.ParentDirTime()** (2 connections) — `src/io/GemdosHd.cpp`
-- **.~ParentDirTime()** (1 connections) — `src/io/GemdosHd.cpp`
-- **.operator=()** (1 connections) — `src/io/GemdosHd.cpp`
-- **file_time_type** (1 connections)
-- **path** (1 connections)
-- **dir_** (1 connections) — `src/io/GemdosHd.cpp`
-- **ok_** (1 connections) — `src/io/GemdosHd.cpp`
-- **time_** (1 connections) — `src/io/GemdosHd.cpp`
+- **CdRequest** (11 connections) — `src/gui/ConfigWindow.hpp`
+- **.pending()** (2 connections) — `src/gui/ConfigWindow.hpp`
+- **string** (2 connections)
+- **drive** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **eject** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **force** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **insert** (1 connections) — `src/gui/ConfigWindow.hpp`
 
 ## Relationships
 
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 203](Community_203.md) (1 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 11](Community_11.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.cpp`
+- `src/gui/ConfigWindow.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

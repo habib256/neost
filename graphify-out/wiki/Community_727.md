@@ -1,38 +1,35 @@
 # Community 727
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **stkeyboard_layout_logic.cpp** (7 connections) — `tests/stkeyboard_layout_logic.cpp`
-- **StKeyboardLayout.hpp** (6 connections) — `src/gui/StKeyboardLayout.hpp`
-- **testStKeyboardLayout()** (3 connections) — `tests/stkeyboard_layout_logic.cpp`
-- **StKeyboardLayout.cpp** (3 connections) — `src/gui/StKeyboardLayout.cpp`
-- **keyCount()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
-- **keys()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
-- **check()** (2 connections) — `tests/stkeyboard_layout_logic.cpp`
-- **size_t** (1 connections)
-- **Key** (1 connections)
+- **HeldKeys** (9 connections) — `src/gui/StKeys.hpp`
+- **DesktopKeyboard** (7 connections) — `src/gui/StKeys.hpp`
+- **.event()** (5 connections) — `src/gui/StKeys.hpp`
+- **.onScreen()** (2 connections) — `src/gui/StKeys.hpp`
+- **.physical()** (2 connections) — `src/gui/StKeys.hpp`
+- **.press()** (2 connections) — `src/gui/StKeys.hpp`
+- **.held()** (1 connections) — `src/gui/StKeys.hpp`
+- **.release()** (1 connections) — `src/gui/StKeys.hpp`
+- **array** (1 connections)
+- **KeyCount** (1 connections)
+- **held_** (1 connections) — `src/gui/StKeys.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 853](Community_853.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 374](Community_374.md) (1 shared connections)
+- [Community 538](Community_538.md) (4 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StKeyboardLayout.cpp`
-- `src/gui/StKeyboardLayout.hpp`
-- `tests/stkeyboard_layout_logic.cpp`
+- `src/gui/StKeys.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 19 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

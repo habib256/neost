@@ -1,29 +1,31 @@
 # Community 867
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.onVbl()** (5 connections) — `src/core/Machine.hpp`
-- **Fidélité matérielle, suite : Mediach en VBL réels et reset PSG (2026-10-19)** (2 connections) — `CHANGELOG.md`
+- **VideoRecorder::run()** (9 connections) — `src/gui/VideoRecorder.cpp`
+- **.audio()** (6 connections) — `src/util/AviWriter.hpp`
+- **.isOpen()** (3 connections) — `src/util/AviWriter.hpp`
+- **.bytes()** (2 connections) — `src/util/AviWriter.hpp`
 
 ## Relationships
 
-- [Community 154](Community_154.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 325](Community_325.md) (5 shared connections)
+- [Community 697](Community_697.md) (3 shared connections)
+- [Community 140](Community_140.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Machine.hpp`
+- `src/gui/VideoRecorder.cpp`
+- `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (50%)
-- INFERRED: 3 (50%)
+- EXTRACTED: 8 (50%)
+- INFERRED: 8 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

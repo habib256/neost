@@ -1,53 +1,52 @@
 # Community 314
 
-> 27 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **Touch** (18 connections) — `src/android/main_android.cpp`
-- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
-- **Finger** (6 connections) — `src/android/main_android.cpp`
-- **injectClick()** (5 connections) — `src/android/main_android.cpp`
-- **2026-11-18 — Web : commandes tactiles et plein écran sur iPhone** (4 connections) — `CHANGELOG.md`
-- **.slotOf()** (3 connections) — `src/android/main_android.cpp`
-- **SDL_FingerID** (3 connections)
-- **.freeSlot()** (2 connections) — `src/android/main_android.cpp`
-- **.promote()** (2 connections) — `src/android/main_android.cpp`
-- **Chasse round 3 : trois axes rendent ZÉRO, et la lentille de régression démolit deux de mes correctifs (2026-09-01)** (2 connections) — `CHANGELOG.md`
-- **SDL_Event** (1 connections)
-- **active** (1 connections) — `src/android/main_android.cpp`
-- **count** (1 connections) — `src/android/main_android.cpp`
-- **f** (1 connections) — `src/android/main_android.cpp`
-- **id** (1 connections) — `src/android/main_android.cpp`
-- **used** (1 connections) — `src/android/main_android.cpp`
-- **x** (1 connections) — `src/android/main_android.cpp`
-- **y** (1 connections) — `src/android/main_android.cpp`
-- **kMax** (1 connections) — `src/android/main_android.cpp`
-- **mover** (1 connections) — `src/android/main_android.cpp`
-- **moverOk** (1 connections) — `src/android/main_android.cpp`
-- **peak** (1 connections) — `src/android/main_android.cpp`
-- **remX** (1 connections) — `src/android/main_android.cpp`
-- **remY** (1 connections) — `src/android/main_android.cpp`
-- **startMs** (1 connections) — `src/android/main_android.cpp`
-- *... and 2 more nodes in this community*
+- **Stroke** (27 connections) — `src/core/PaintModel.hpp`
+- **History** (26 connections) — `src/core/PaintModel.hpp`
+- **PixelBlock** (10 connections) — `src/core/PaintModel.hpp`
+- **Result** (7 connections) — `src/core/PaintModel.hpp`
+- **.empty()** (7 connections) — `src/core/PaintModel.hpp`
+- **size_t** (6 connections)
+- **.clear()** (4 connections) — `src/core/PaintModel.hpp`
+- **.canRedo()** (3 connections) — `src/core/PaintModel.hpp`
+- **.edits()** (3 connections) — `src/core/PaintModel.hpp`
+- **.empty()** (3 connections) — `src/core/PaintModel.hpp`
+- **vector** (3 connections)
+- **.redoCount()** (2 connections) — `src/core/PaintModel.hpp`
+- **History::trim()** (2 connections) — `src/core/PaintModel.cpp`
+- **Stroke::finish()** (2 connections) — `src/core/PaintModel.cpp`
+- **.refuse()** (2 connections) — `src/core/PaintModel.hpp`
+- **optional** (2 connections)
+- **.trim()** (1 connections) — `src/core/PaintModel.hpp`
+- **.trim()** (1 connections) — `src/core/PaintModel.hpp`
+- **.finish()** (1 connections) — `src/core/PaintModel.hpp`
+- **.finish()** (1 connections) — `src/core/PaintModel.hpp`
+- **.History()** (1 connections) — `src/core/PaintModel.hpp`
+- **deque** (1 connections)
+- **unordered_map** (1 connections)
+- **unordered_set** (1 connections)
+- **unordered_set** (1 connections)
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 428](Community_428.md) (6 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 234](Community_234.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
+- [Community 746](Community_746.md) (17 shared connections)
+- [Community 585](Community_585.md) (9 shared connections)
+- [Community 264](Community_264.md) (9 shared connections)
+- [Community 79](Community_79.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/main_android.cpp`
+- `src/core/PaintModel.cpp`
+- `src/core/PaintModel.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (88%)
-- INFERRED: 5 (12%)
+- EXTRACTED: 78 (92%)
+- INFERRED: 7 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

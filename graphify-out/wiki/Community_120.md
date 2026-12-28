@@ -1,62 +1,59 @@
 # Community 120
 
-> 49 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **StateSlots.cpp** (48 connections) — `src/gui/StateSlots.cpp`
-- **.colorMonitor()** (17 connections) — `src/io/Mfp.hpp`
-- **App** (17 connections)
-- **loadQuickState()** (16 connections) — `src/gui/AppLoop.cpp`
-- **string** (16 connections)
-- **handleQuickState()** (15 connections) — `src/gui/AppLoop.cpp`
-- **noteStateSaved()** (12 connections) — `src/gui/StateSlots.cpp`
-- **.lastStateError()** (11 connections) — `src/core/Machine.hpp`
-- **consumeSessionRequests()** (11 connections) — `src/gui/AppLoop.cpp`
-- **saveQuickState()** (11 connections) — `src/gui/AppLoop.cpp`
-- **stateSlotPath()** (11 connections) — `src/gui/StateSlots.cpp`
-- **autoMediaPicture()** (10 connections) — `src/gui/StateSlots.cpp`
-- **userFileBase()** (10 connections) — `src/gui/StateSlots.cpp`
-- **writeScreenPng()** (10 connections) — `src/gui/StateSlots.cpp`
-- **Card** (9 connections) — `src/gui/StateSlots.cpp`
-- **mediaPicturePath()** (8 connections) — `src/gui/StateSlots.cpp`
-- **sidecar()** (8 connections) — `src/gui/StateSlots.cpp`
-- **Picture** (7 connections) — `src/gui/StateSlots.cpp`
-- **drawStatesWindow()** (7 connections) — `src/gui/StateSlots.cpp`
-- **loadCard()** (7 connections) — `src/gui/StateSlots.cpp`
-- **mediaPicture()** (7 connections) — `src/gui/StateSlots.cpp`
-- **stateSetupPath()** (7 connections) — `src/gui/StateSlots.cpp`
-- **userDir()** (7 connections) — `src/gui/StateSlots.cpp`
-- **stateSlotSummary()** (6 connections) — `src/gui/StateSlots.cpp`
-- **subject()** (6 connections) — `src/gui/StateSlots.cpp`
-- *... and 24 more nodes in this community*
+- **HayesModem.cpp** (41 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::poll()** (16 connections) — `src/net/HayesModem.cpp`
+- **.onTx()** (13 connections) — `src/net/HayesModem.hpp`
+- **.sendResult()** (13 connections) — `src/net/HayesModem.hpp`
+- **.execute()** (12 connections) — `src/net/HayesModem.hpp`
+- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
+- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
+- **.out()** (8 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::pollRing()** (8 connections) — `src/net/HayesModem.cpp`
+- **.dropIncoming()** (7 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::hangUp()** (7 connections) — `src/net/HayesModem.cpp`
+- **.hangup()** (7 connections) — `src/net/HayesModem.hpp`
+- **string** (7 connections)
+- **dial_** (6 connections) — `src/net/HayesModem.hpp`
+- **.onDtr()** (6 connections) — `src/net/HayesModem.hpp`
+- **.sendInfo()** (6 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::answer()** (6 connections) — `src/net/HayesModem.cpp`
+- **.busy()** (6 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::dtrDropped()** (6 connections) — `src/net/HayesModem.cpp`
+- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
+- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (4 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::sendConnect()** (4 connections) — `src/net/HayesModem.cpp`
+- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
+- **.dtrDropped()** (3 connections) — `src/net/HayesModem.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (18 shared connections)
-- [Community 160](Community_160.md) (13 shared connections)
-- [Community 541](Community_541.md) (12 shared connections)
-- [Community 256](Community_256.md) (8 shared connections)
-- [Community 36](Community_36.md) (6 shared connections)
-- [Community 4](Community_4.md) (6 shared connections)
-- [Community 357](Community_357.md) (6 shared connections)
-- [Community 49](Community_49.md) (4 shared connections)
-- [Community 853](Community_853.md) (4 shared connections)
-- [Community 206](Community_206.md) (3 shared connections)
-- [Community 207](Community_207.md) (3 shared connections)
-- [Community 234](Community_234.md) (2 shared connections)
+- [Community 56](Community_56.md) (33 shared connections)
+- [Community 170](Community_170.md) (13 shared connections)
+- [Community 67](Community_67.md) (6 shared connections)
+- [Community 227](Community_227.md) (4 shared connections)
+- [Community 171](Community_171.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 777](Community_777.md) (2 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
+- [Community 750](Community_750.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/StateSlots.cpp`
-- `src/io/Mfp.hpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 162 (70%)
-- INFERRED: 70 (30%)
+- EXTRACTED: 119 (77%)
+- INFERRED: 36 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

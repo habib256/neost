@@ -28,8 +28,10 @@
 
 ## Relationships
 
-- [Community 321](Community_321.md) (3 shared connections)
 - [Community 1](Community_1.md) (2 shared connections)
+- [Community 608](Community_608.md) (1 shared connections)
+- [Community 556](Community_556.md) (1 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
 
 ## Source Files
 

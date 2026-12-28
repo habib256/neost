@@ -1,63 +1,52 @@
 # Community 151
 
-> 40 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **SymbolTable** (30 connections) — `src/core/Symbols.hpp`
-- **Symbols.cpp** (22 connections) — `src/core/Symbols.cpp`
-- **.lookup()** (18 connections) — `src/core/Symbols.hpp`
-- **.nameFor()** (15 connections) — `src/core/Symbols.hpp`
-- **applyDebugLaunch()** (14 connections) — `src/gui/AppInit.cpp`
-- **.load()** (13 connections) — `src/core/Symbols.hpp`
-- **Éditer, assembler, plusieurs vues, profiler, revenir en arrière, DWARF** (11 connections) — `DEV.md`
-- **testElfDwarf()** (10 connections) — `tests/debugger_tools_logic.cpp`
-- **string** (9 connections)
-- **.count()** (8 connections) — `src/core/Symbols.hpp`
-- **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
-- **testRealElf()** (7 connections) — `tests/debugger_tools_logic.cpp`
-- **.lineFor()** (6 connections) — `src/core/Symbols.hpp`
-- **Sym** (5 connections) — `src/core/Symbols.hpp`
-- **.addressOfLine()** (5 connections) — `src/core/Symbols.hpp`
-- **.loadElf()** (5 connections) — `src/core/Symbols.hpp`
-- **.loadSymText()** (5 connections) — `src/core/Symbols.hpp`
-- **.all()** (5 connections) — `src/core/Symbols.hpp`
-- **.lastError()** (5 connections) — `src/core/Symbols.hpp`
-- **.lineCount()** (5 connections) — `src/core/Symbols.hpp`
-- **lower()** (5 connections) — `src/core/Symbols.cpp`
-- **Débogueur du bureau : démarrer sur une scène, dispositions** (5 connections) — `DEV.md`
-- **.finalize()** (4 connections) — `src/core/Symbols.hpp`
-- **SymbolTable::finalize()** (3 connections) — `src/core/Symbols.cpp`
-- **string** (3 connections)
-- *... and 15 more nodes in this community*
+- **Fpu** (55 connections) — `src/io/Fpu.hpp`
+- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
+- **.trace()** (2 connections) — `src/io/Fpu.hpp`
+- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
+- **BASE** (1 connections) — `src/io/Fpu.hpp`
+- **buf_** (1 connections) — `src/io/Fpu.hpp`
+- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
+- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
+- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
+- **cmd_** (1 connections) — `src/io/Fpu.hpp`
+- **END** (1 connections) — `src/io/Fpu.hpp`
+- **excVector_** (1 connections) — `src/io/Fpu.hpp`
+- **fp_** (1 connections) — `src/io/Fpu.hpp`
+- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
+- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
+- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
+- **latch_** (1 connections) — `src/io/Fpu.hpp`
+- **pad0_** (1 connections) — `src/io/Fpu.hpp`
+- **pad1_** (1 connections) — `src/io/Fpu.hpp`
+- **pad2_** (1 connections) — `src/io/Fpu.hpp`
+- **pad3_** (1 connections) — `src/io/Fpu.hpp`
+- **present** (1 connections) — `src/io/Fpu.hpp`
+- **response_** (1 connections) — `src/io/Fpu.hpp`
+- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 98](Community_98.md) (17 shared connections)
-- [Community 757](Community_757.md) (9 shared connections)
-- [Community 121](Community_121.md) (6 shared connections)
-- [Community 228](Community_228.md) (6 shared connections)
-- [Community 171](Community_171.md) (4 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 52](Community_52.md) (3 shared connections)
-- [Community 213](Community_213.md) (3 shared connections)
-- [Community 49](Community_49.md) (3 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
-- [Community 853](Community_853.md) (1 shared connections)
+- [Community 153](Community_153.md) (27 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 594](Community_594.md) (2 shared connections)
+- [Community 747](Community_747.md) (1 shared connections)
+- [Community 897](Community_897.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 809](Community_809.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/core/Symbols.cpp`
-- `src/core/Symbols.hpp`
-- `src/gui/AppInit.cpp`
-- `tests/debugger_tools_logic.cpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (53%)
-- INFERRED: 74 (47%)
+- EXTRACTED: 53 (91%)
+- INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

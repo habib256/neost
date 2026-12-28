@@ -1,30 +1,37 @@
 # Community 809
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Kind** (8 connections) — `src/core/BreakList.hpp`
-- **Access** (1 connections) — `src/core/BreakList.hpp`
-- **Exec** (1 connections) — `src/core/BreakList.hpp`
-- **Read** (1 connections) — `src/core/BreakList.hpp`
-- **ReadWrite** (1 connections) — `src/core/BreakList.hpp`
-- **Write** (1 connections) — `src/core/BreakList.hpp`
+- **Architecture** (8 connections) — `DEV.md`
+- **Framing** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Crop240** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Crop270** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Full** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 853](Community_853.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 410](Community_410.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 876](Community_876.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BreakList.hpp`
+- `DEV.md`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 7 (50%)
+- INFERRED: 7 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

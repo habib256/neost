@@ -1,41 +1,39 @@
 # Community 568
 
-> 15 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.monitorDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.rxDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.warm()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **Builds spécialisés** (7 connections) — `DEV.md`
+- **pickBootRom()** (6 connections) — `src/web/main_web.cpp`
+- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
+- **neost_pick_boot_rom()** (5 connections) — `src/web/main_web.cpp`
+- **0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17)** (4 connections) — `CHANGELOG.md`
+- **neost_midi_ready()** (3 connections) — `src/web/main_web.cpp`
+- **MachinePreset** (3 connections)
+- **string** (2 connections)
 
 ## Relationships
 
-- [Community 505](Community_505.md) (4 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 68](Community_68.md) (9 shared connections)
+- [Community 418](Community_418.md) (4 shared connections)
+- [Community 173](Community_173.md) (2 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 410](Community_410.md) (1 shared connections)
+- [Community 259](Community_259.md) (1 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
+- [Community 668](Community_668.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_monitor_logic.cpp`
+- `CHANGELOG.md`
+- `DEV.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (74%)
-- INFERRED: 6 (26%)
+- EXTRACTED: 16 (57%)
+- INFERRED: 12 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

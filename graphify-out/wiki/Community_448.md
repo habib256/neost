@@ -1,44 +1,53 @@
 # Community 448
 
-> 20 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Sector** (22 connections) — `src/io/StxImage.hpp`
-- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
-- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
-- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
-- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
-- **idCrc** (1 connections) — `src/io/StxImage.hpp`
-- **idHead** (1 connections) — `src/io/StxImage.hpp`
-- **idSector** (1 connections) — `src/io/StxImage.hpp`
-- **idSize** (1 connections) — `src/io/StxImage.hpp`
-- **idTrack** (1 connections) — `src/io/StxImage.hpp`
-- **pData** (1 connections) — `src/io/StxImage.hpp`
-- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
-- **pTiming** (1 connections) — `src/io/StxImage.hpp`
-- **readTime** (1 connections) — `src/io/StxImage.hpp`
-- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
-- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
-- **sttDataLength** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
+- **GlueView** (26 connections) — `src/core/Shifter.hpp`
+- **VideoCounter::read()** (20 connections) — `src/core/VideoCounter.cpp`
+- **Frame** (5 connections) — `src/core/Shifter.hpp`
+- **.blankLines()** (2 connections) — `src/core/Shifter.hpp`
+- **.catchUp()** (2 connections) — `src/core/Shifter.hpp`
+- **.hasSyncWrites()** (2 connections) — `src/core/Shifter.hpp`
+- **.lineBytes()** (2 connections) — `src/core/Shifter.hpp`
+- **.lineCount()** (2 connections) — `src/core/Shifter.hpp`
+- **.lineStart()** (2 connections) — `src/core/Shifter.hpp`
+- **.lineStartCount()** (2 connections) — `src/core/Shifter.hpp`
+- **.lineState()** (2 connections) — `src/core/Shifter.hpp`
+- **.lineWidthWords()** (2 connections) — `src/core/Shifter.hpp`
+- **.liveLine()** (2 connections) — `src/core/Shifter.hpp`
+- **.liveStartHBL()** (2 connections) — `src/core/Shifter.hpp`
+- **.scrollAdvance()** (2 connections) — `src/core/Shifter.hpp`
+- **.scrollPrefetch()** (2 connections) — `src/core/Shifter.hpp`
+- **.steBorder()** (2 connections) — `src/core/Shifter.hpp`
+- **.traceSyncWrites()** (2 connections) — `src/core/Shifter.hpp`
+- **.vdeEnd()** (2 connections) — `src/core/Shifter.hpp`
+- **.vdeStart()** (2 connections) — `src/core/Shifter.hpp`
+- **.~GlueView()** (1 connections) — `src/core/Shifter.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
+- **displayLines** (1 connections) — `src/core/Shifter.hpp`
+- **hi** (1 connections) — `src/core/Shifter.hpp`
+- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 86](Community_86.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 579](Community_579.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 29 (59%)
+- INFERRED: 20 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

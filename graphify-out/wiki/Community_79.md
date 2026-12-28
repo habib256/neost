@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **PaintState** (80 connections) — `src/gui/PaintEditor.cpp`
-- **size_t** (2 connections)
+- **string** (3 connections)
 - **array** (1 connections)
 - **optional** (1 connections)
 - **unordered_map** (1 connections)
@@ -33,12 +33,11 @@
 
 ## Relationships
 
-- [Community 182](Community_182.md) (6 shared connections)
-- [Community 746](Community_746.md) (2 shared connections)
-- [Community 531](Community_531.md) (2 shared connections)
-- [Community 283](Community_283.md) (1 shared connections)
-- [Community 206](Community_206.md) (1 shared connections)
-- [Community 879](Community_879.md) (1 shared connections)
+- [Community 182](Community_182.md) (8 shared connections)
+- [Community 314](Community_314.md) (3 shared connections)
+- [Community 264](Community_264.md) (1 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 906](Community_906.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 81 (100%)
+- EXTRACTED: 82 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

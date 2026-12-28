@@ -4,29 +4,29 @@
 
 ## Key Concepts
 
-- **retro_log_level** (8 connections) — `src/libretro/libretro.h`
-- **osdAllows()** (2 connections) — `src/libretro/PlayerOptions.cpp`
-- **RETRO_LOG_DEBUG** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_LOG_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_LOG_ERROR** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_LOG_INFO** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_LOG_WARN** (1 connections) — `src/libretro/libretro.h`
+- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **Checks** (4 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **testMachineTimerBAer()** (3 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **main()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.equal()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **count** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **failures** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 701](Community_701.md) (1 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 578](Community_578.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/PlayerOptions.cpp`
-- `src/libretro/libretro.h`
+- `tests/machine_timer_b_aer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,18 +4,19 @@
 
 ## Key Concepts
 
-- **BeamInspector.hpp** (3 connections) — `src/gui/BeamInspector.hpp`
-- **BeamInspector.hpp** (3 connections) — `src/gui/BeamInspector.hpp`
-- **App** (2 connections) — `src/gui/BeamInspector.hpp`
-- **Machine** (2 connections) — `src/gui/BeamInspector.hpp`
+- **HardDiskSlots** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **acsi** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ide** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **scsi** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/BeamInspector.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 

@@ -1,78 +1,78 @@
 # Community 9
 
-> 116 nodes
+> 102 nodes
 
 ## Key Concepts
 
 - **main()** (286 connections) — `tests/selftest_logic.cpp`
 - **selftest_logic.cpp** (137 connections) — `tests/selftest_logic.cpp`
-- **testTosImageLoad()** (63 connections) — `tests/selftest_logic.cpp`
-- **.hardReset()** (58 connections) — `src/core/Machine.hpp`
 - **checkBool()** (58 connections) — `tests/selftest_logic.cpp`
 - **.write8()** (44 connections) — `src/core/YM2149.hpp`
-- **.run()** (37 connections) — `src/core/Cpu68k.hpp`
 - **checkStr()** (27 connections) — `tests/selftest_logic.cpp`
-- **.saveState()** (25 connections) — `src/core/Machine.hpp`
-- **Disquette (FDC WD1772 + DMA)** (24 connections) — `docs/IMPLEMENTED.md`
 - **checkInt()** (23 connections) — `tests/selftest_logic.cpp`
 - **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
-- **testFalcon040Profile()** (21 connections) — `tests/selftest_logic.cpp`
-- **Audio** (21 connections) — `docs/IMPLEMENTED.md`
-- **.read32()** (20 connections) — `src/core/Bus.hpp`
 - **testMidiZones()** (18 connections) — `tests/selftest_logic.cpp`
-- **.setTtRamSize()** (16 connections) — `src/core/Machine.hpp`
-- **switchRom()** (16 connections) — `src/android/main_android.cpp`
 - **testDataCycle030()** (15 connections) — `tests/selftest_logic.cpp`
 - **testDataCycleNested030()** (15 connections) — `tests/selftest_logic.cpp`
-- **.synthesizeFrame()** (14 connections) — `src/core/YM2149.hpp`
-- **.setClocks()** (13 connections) — `src/core/Machine.hpp`
+- **testMfpTimerLiveRead()** (15 connections) — `tests/selftest_logic.cpp`
 - **testYmDacContinuity()** (13 connections) — `tests/selftest_logic.cpp`
-- **testTtCback()** (13 connections) — `tests/tt_ciin_logic.cpp`
-- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
-- *... and 91 more nodes in this community*
+- **testAciaResetHoldsTx()** (12 connections) — `tests/selftest_logic.cpp`
+- **testCoreChecksumWitness()** (12 connections) — `tests/selftest_logic.cpp`
+- **testMidiInJitter()** (12 connections) — `tests/selftest_logic.cpp`
+- **.setBreakpoint()** (11 connections) — `src/core/Cpu68k.hpp`
+- **testYmEnvelopeRestartEdge()** (11 connections) — `tests/selftest_logic.cpp`
+- **testYmEventDomain()** (11 connections) — `tests/selftest_logic.cpp`
+- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **testDebuggerSymbols()** (10 connections) — `tests/selftest_logic.cpp`
+- **testYmFixedVolume()** (9 connections) — `tests/selftest_logic.cpp`
+- **.setCycleClock()** (8 connections) — `src/core/YM2149.hpp`
+- **testRtcSecond()** (8 connections) — `tests/selftest_logic.cpp`
+- **testYmEnvelopeShapes()** (8 connections) — `tests/selftest_logic.cpp`
+- **.tryPop()** (7 connections) — `src/audio/MidiInHost.hpp`
+- *... and 77 more nodes in this community*
 
 ## Relationships
 
-- [Community 593](Community_593.md) (64 shared connections)
-- [Community 505](Community_505.md) (47 shared connections)
-- [Community 899](Community_899.md) (39 shared connections)
-- [Community 20](Community_20.md) (36 shared connections)
-- [Community 10](Community_10.md) (34 shared connections)
-- [Community 757](Community_757.md) (34 shared connections)
-- [Community 802](Community_802.md) (29 shared connections)
-- [Community 27](Community_27.md) (25 shared connections)
-- [Community 48](Community_48.md) (21 shared connections)
-- [Community 102](Community_102.md) (20 shared connections)
-- [Community 292](Community_292.md) (19 shared connections)
-- [Community 127](Community_127.md) (18 shared connections)
+- [Community 505](Community_505.md) (102 shared connections)
+- [Community 899](Community_899.md) (54 shared connections)
+- [Community 67](Community_67.md) (27 shared connections)
+- [Community 756](Community_756.md) (22 shared connections)
+- [Community 802](Community_802.md) (19 shared connections)
+- [Community 20](Community_20.md) (18 shared connections)
+- [Community 418](Community_418.md) (17 shared connections)
+- [Community 127](Community_127.md) (17 shared connections)
+- [Community 10](Community_10.md) (16 shared connections)
+- [Community 627](Community_627.md) (10 shared connections)
+- [Community 13](Community_13.md) (10 shared connections)
+- [Community 283](Community_283.md) (9 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
 - `docs/REFERENCE_LADDER.md`
-- `src/android/main_android.cpp`
 - `src/audio/MidiInHost.hpp`
-- `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/Machine.hpp`
 - `src/core/YM2149.hpp`
+- `src/gui/NavRepeat.hpp`
 - `src/gui/StKeysSymbolic.cpp`
-- `src/io/Mfp.hpp`
 - `tests/acia_vpa_wait_logic.cpp`
-- `tests/blitter_rmw_logic.cpp`
-- `tests/blitter_share_gap_logic.cpp`
 - `tests/dio_ste_logic.cpp`
+- `tests/external_sync_logic.cpp`
 - `tests/ikbd_clock_rate_logic.cpp`
 - `tests/ikbd_cpu_serial_logic.cpp`
 - `tests/ikbd_held_logic.cpp`
 - `tests/libretro_frontier_logic.cpp`
+- `tests/machine_mfp_tx_logic.cpp`
+- `tests/machine_midi_logic.cpp`
+- `tests/megaste_pal_logic.cpp`
+- `tests/mfp_gpip_composite_logic.cpp`
+- `tests/mfp_mode_change_logic.cpp`
+- `tests/mfp_pulse_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 449 (39%)
-- INFERRED: 710 (61%)
+- EXTRACTED: 405 (49%)
+- INFERRED: 429 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

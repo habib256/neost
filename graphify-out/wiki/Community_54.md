@@ -1,63 +1,52 @@
 # Community 54
 
-> 61 nodes
+> 31 nodes
 
 ## Key Concepts
 
 - **Mt32Synth** (46 connections) — `src/audio/Mt32Synth.hpp`
-- **Mt32Synth.cpp** (21 connections) — `src/audio/Mt32Synth.cpp`
-- **syncConfigUi()** (19 connections) — `src/gui/AppLoop.cpp`
-- **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
-- **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
 - **Event** (5 connections) — `src/audio/Mt32Synth.hpp`
-- **.isOpen()** (5 connections) — `src/audio/Mt32Synth.hpp`
-- **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
-- **.delivered()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **Mt32Synth::available()** (4 connections) — `src/audio/Mt32Synth.cpp`
-- **.lastError()** (4 connections) — `src/audio/Mt32Synth.hpp`
-- **freeRom()** (4 connections) — `src/audio/Mt32Synth.cpp`
-- **.parse()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **.render()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **.lateBytes()** (3 connections) — `src/audio/MidiOutHost.hpp`
-- **Mt32Synth::close()** (3 connections) — `src/audio/Mt32Synth.cpp`
 - **.model()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **report()** (3 connections) — `src/audio/Mt32Synth.cpp`
 - **string** (3 connections)
-- **.printDebug()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- **Mt32Synth::clearEvents()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- **Mt32Synth::panic()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- **dataBytesFor()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- **string** (2 connections)
 - **vector** (2 connections)
-- *... and 36 more nodes in this community*
+- **.available()** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **.available()** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **.clearEvents()** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **.clearEvents()** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **.close()** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **.close()** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **.panic()** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **.panic()** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **data_** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **error_** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **cycle** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **msg** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **sysex** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **gain_** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **got_** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **inSysex_** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **needed_** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **outputRate_** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **pending_** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **romControl_** (1 connections) — `src/audio/Mt32Synth.hpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 128](Community_128.md) (9 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 94](Community_94.md) (4 shared connections)
-- [Community 49](Community_49.md) (4 shared connections)
-- [Community 541](Community_541.md) (4 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 160](Community_160.md) (3 shared connections)
-- [Community 220](Community_220.md) (2 shared connections)
-- [Community 256](Community_256.md) (2 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
+- [Community 454](Community_454.md) (6 shared connections)
+- [Community 541](Community_541.md) (5 shared connections)
+- [Community 128](Community_128.md) (5 shared connections)
+- [Community 732](Community_732.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/audio/Mt32Synth.cpp`
 - `src/audio/Mt32Synth.hpp`
-- `src/gui/AppLoop.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 93 (76%)
-- INFERRED: 30 (24%)
+- EXTRACTED: 46 (87%)
+- INFERRED: 7 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

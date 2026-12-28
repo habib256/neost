@@ -1,29 +1,30 @@
 # Community 817
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Rafales vidéo en ST-RAM** (5 connections) — `docs/BUS_FALCON_MESURES.md`
-- **Dates des demandes** (3 connections) — `docs/BUS_FALCON_MESURES.md`
-- **Essai discriminant sur la base vidéo** (1 connections) — `docs/BUS_FALCON_MESURES.md`
-- **Onze demandes pour dix chargements** (1 connections) — `docs/BUS_FALCON_MESURES.md`
-- **Position des coupures** (1 connections) — `docs/BUS_FALCON_MESURES.md`
+- **BreakCompare** (8 connections) — `src/core/Cpu68k.hpp`
+- **Equal** (1 connections) — `src/core/Cpu68k.hpp`
+- **Greater** (1 connections) — `src/core/Cpu68k.hpp`
+- **GreaterEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **Less** (1 connections) — `src/core/Cpu68k.hpp`
+- **LessEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **NotEqual** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 353](Community_353.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 629](Community_629.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/BUS_FALCON_MESURES.md`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (71%)
-- INFERRED: 2 (29%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

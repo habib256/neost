@@ -1,6 +1,6 @@
 # Bus
 
-> God node · 359 connections · `src/core/Bus.hpp`
+> God node · 360 connections · `src/core/Bus.hpp`
 
 **Community:** [Community 14](Community_14.md)
 
@@ -64,8 +64,8 @@
 ### references
 - main() `EXTRACTED`
 - MachineType `EXTRACTED`
-- .reset() `INFERRED`
 - .serializeState() `INFERRED`
+- .reset() `INFERRED`
 - TtRtc `EXTRACTED`
 - testTosImageLoad() `INFERRED`
 - .hardReset() `INFERRED`
@@ -82,7 +82,7 @@
 - namedRanges() `INFERRED`
 - CartDevice `EXTRACTED`
 - machineSummary() `INFERRED`
-- *…and 31 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 32 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

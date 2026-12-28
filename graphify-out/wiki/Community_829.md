@@ -1,24 +1,28 @@
 # Community 829
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **retro_memory_map** (3 connections) — `src/libretro/libretro.h`
-- **descriptors** (1 connections) — `src/libretro/libretro.h`
-- **num_descriptors** (1 connections) — `src/libretro/libretro.h`
+- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
+- **encode()** (2 connections) — `src/io/Mc146818.hpp`
+- **encodeHour()** (2 connections) — `src/io/Mc146818.hpp`
+- **alarmMatches()** (1 connections) — `src/io/Mc146818.hpp`
+- **periodicTicks()** (1 connections) — `src/io/Mc146818.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/io/Mc146818.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,6 +1,6 @@
 # Community 62
 
-> 60 nodes
+> 59 nodes
 
 ## Key Concepts
 
@@ -29,18 +29,17 @@
 - **hostMkdirAt()** (5 connections) — `src/core/NfHostFs.win.hpp`
 - **hostOpenAt()** (5 connections) — `src/core/NfHostFs.win.hpp`
 - **hostOpenRoot()** (5 connections) — `src/core/NfHostFs.win.hpp`
-- *... and 35 more nodes in this community*
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
 - [Community 497](Community_497.md) (27 shared connections)
 - [Community 201](Community_201.md) (7 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
 - [Community 193](Community_193.md) (1 shared connections)
 - [Community 164](Community_164.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
 - [Community 546](Community_546.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 164 (86%)
+- EXTRACTED: 163 (86%)
 - INFERRED: 27 (14%)
 - AMBIGUOUS: 0 (0%)
 

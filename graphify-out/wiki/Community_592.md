@@ -4,34 +4,44 @@
 
 ## Key Concepts
 
-- **writer_folder()** (9 connections) — `tools/run_libretro.py`
-- **case_content_folder_too_large()** (5 connections) — `tools/run_libretro.py`
-- **case_content_folder_untouched()** (5 connections) — `tools/run_libretro.py`
-- **case_content_gem_folder()** (5 connections) — `tools/run_libretro.py`
-- **case_content_folder_original_option()** (4 connections) — `tools/run_libretro.py`
-- **case_content_folder_updated()** (4 connections) — `tools/run_libretro.py`
-- **case_stale_copy_stages()** (4 connections) — `tools/run_libretro.py`
-- **folder_snapshot()** (4 connections) — `tools/run_libretro.py`
-- **Une copie privée interrompue (processus tué) laisse « <clé>.tmp-N » : effacé à…** (1 connections) — `tools/run_libretro.py`
-- **Un .PRG qui écrit : son dossier reste identique octet pour octet, le fichier va…** (1 connections) — `tools/run_libretro.py`
-- **Écritures du dossier du programme = Dossier d'origine : la conduite d'avant.** (1 connections) — `tools/run_libretro.py`
-- **Dossier trop gros pour une copie : C: en lecture seule, rien d'écrit, message à…** (1 connections) — `tools/run_libretro.py`
-- **Marqueur .gem : le dossier voisin est copié puis monté ; l'original reste tel…** (1 connections) — `tools/run_libretro.py`
-- **Le joueur met son dossier à jour : nouvelle copie, où passent les fichiers que…** (1 connections) — `tools/run_libretro.py`
+- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
+- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **emscripten** (2 connections)
+- **mman** (1 connections)
+- **pthread** (1 connections)
+- **ucontext** (1 connections)
 
 ## Relationships
 
-- [Community 646](Community_646.md) (14 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
+- [Community 65](Community_65.md) (7 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 903](Community_903.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 891](Community_891.md) (1 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 579](Community_579.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 38 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

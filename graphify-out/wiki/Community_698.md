@@ -1,33 +1,40 @@
 # Community 698
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
-- **.atcLines()** (5 connections) — `src/core/Cpu68k.hpp`
-- **busError** (1 connections) — `src/core/Cpu68k.hpp`
-- **ci** (1 connections) — `src/core/Cpu68k.hpp`
-- **fc** (1 connections) — `src/core/Cpu68k.hpp`
-- **logical** (1 connections) — `src/core/Cpu68k.hpp`
-- **modified** (1 connections) — `src/core/Cpu68k.hpp`
-- **physical** (1 connections) — `src/core/Cpu68k.hpp`
-- **wp** (1 connections) — `src/core/Cpu68k.hpp`
+- **Rig** (12 connections) — `tests/dio_ste_logic.cpp`
+- **.emit()** (6 connections) — `tests/dio_ste_logic.cpp`
+- **.Rig()** (5 connections) — `tests/dio_ste_logic.cpp`
+- **.time()** (5 connections) — `tests/dio_ste_logic.cpp`
+- **.put16()** (4 connections) — `tests/dio_ste_logic.cpp`
+- **.begin()** (4 connections) — `tests/dio_ste_logic.cpp`
+- **.put32()** (3 connections) — `tests/dio_ste_logic.cpp`
+- **.get16()** (2 connections) — `tests/dio_ste_logic.cpp`
+- **.get32()** (2 connections) — `tests/dio_ste_logic.cpp`
+- **Machine** (1 connections)
+- **m** (1 connections) — `tests/dio_ste_logic.cpp`
+- **pc** (1 connections) — `tests/dio_ste_logic.cpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 787](Community_787.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `tests/dio_ste_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 20 (74%)
+- INFERRED: 7 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,29 +4,31 @@
 
 ## Key Concepts
 
-- **LevelEntry** (12 connections) — `src/core/EmulationLevels.hpp`
-- **group** (1 connections) — `src/core/EmulationLevels.hpp`
-- **id** (1 connections) — `src/core/EmulationLevels.hpp`
-- **level** (1 connections) — `src/core/EmulationLevels.hpp`
-- **modelled** (1 connections) — `src/core/EmulationLevels.hpp`
-- **name** (1 connections) — `src/core/EmulationLevels.hpp`
-- **note** (1 connections) — `src/core/EmulationLevels.hpp`
-- **presence** (1 connections) — `src/core/EmulationLevels.hpp`
+- **Segment** (12 connections) — `src/core/HeatMapView.hpp`
+- **segmentOf()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
+- **cells** (1 connections) — `src/core/HeatMapView.hpp`
+- **firstCell** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **row0** (1 connections) — `src/core/HeatMapView.hpp`
+- **rows** (1 connections) — `src/core/HeatMapView.hpp`
+- **Layout** (1 connections)
 
 ## Relationships
 
-- [Community 672](Community_672.md) (2 shared connections)
-- [Community 737](Community_737.md) (1 shared connections)
-- [Community 306](Community_306.md) (1 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
+- [Community 207](Community_207.md) (2 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmulationLevels.hpp`
+- `src/core/HeatMapView.hpp`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

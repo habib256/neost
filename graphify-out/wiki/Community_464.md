@@ -1,6 +1,6 @@
 # Community 464
 
-> 65 nodes
+> 66 nodes
 
 ## Key Concepts
 
@@ -24,25 +24,25 @@
 - **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::flushCache()** (5 connections) — `src/io/GemdosHd.cpp`
 - **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
-- *... and 40 more nodes in this community*
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 17](Community_17.md) (47 shared connections)
-- [Community 203](Community_203.md) (35 shared connections)
-- [Community 757](Community_757.md) (12 shared connections)
-- [Community 233](Community_233.md) (10 shared connections)
-- [Community 20](Community_20.md) (9 shared connections)
+- [Community 17](Community_17.md) (51 shared connections)
+- [Community 203](Community_203.md) (43 shared connections)
+- [Community 20](Community_20.md) (10 shared connections)
+- [Community 67](Community_67.md) (7 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
 - [Community 710](Community_710.md) (4 shared connections)
-- [Community 81](Community_81.md) (3 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 853](Community_853.md) (3 shared connections)
-- [Community 778](Community_778.md) (3 shared connections)
+- [Community 876](Community_876.md) (3 shared connections)
+- [Community 233](Community_233.md) (3 shared connections)
 - [Community 459](Community_459.md) (3 shared connections)
 - [Community 14](Community_14.md) (2 shared connections)
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 210 (81%)
-- INFERRED: 50 (19%)
+- EXTRACTED: 211 (80%)
+- INFERRED: 53 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

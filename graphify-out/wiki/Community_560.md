@@ -1,49 +1,44 @@
 # Community 560
 
-> 17 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
-- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
-- **provoke()** (6 connections) — `tests/state_lost_logic.cpp`
-- **How** (5 connections) — `tests/state_lost_logic.cpp`
-- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
-- **.fail()** (3 connections) — `src/core/StateArchive.hpp`
-- **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
-- **logged()** (2 connections) — `tests/state_lost_logic.cpp`
-- **string** (2 connections)
-- **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
-- **.~Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
-- **vector** (1 connections)
-- **path** (1 connections)
-- **Eat** (1 connections) — `tests/state_lost_logic.cpp`
-- **Fail** (1 connections) — `tests/state_lost_logic.cpp`
-- **Throw** (1 connections) — `tests/state_lost_logic.cpp`
-- **dir** (1 connections) — `tests/state_lost_logic.cpp`
+- **libretro_frontend.py** (17 connections) — `tools/libretro_frontend.py`
+- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
+- **read_controller_info()** (4 connections) — `tools/libretro_frontend.py`
+- **read_option_defs()** (4 connections) — `tools/libretro_frontend.py`
+- **._env()** (3 connections) — `tools/libretro_frontend.py`
+- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
+- **DiskControlExt** (1 connections) — `tools/libretro_frontend.py`
+- **Geometry** (1 connections) — `tools/libretro_frontend.py`
+- **Timing** (1 connections) — `tools/libretro_frontend.py`
+- **Variable** (1 connections) — `tools/libretro_frontend.py`
+- **midi_flush()** (1 connections) — `tools/libretro_frontend.py`
+- **midi_read()** (1 connections) — `tools/libretro_frontend.py`
+- **midi_write()** (1 connections) — `tools/libretro_frontend.py`
+- **Frontend libretro minimal, sans fenêtre, pour éprouver neost_libretro. Charge…** (1 connections) — `tools/libretro_frontend.py`
+- **retro_core_options_v2 → {clé: [valeurs]} (retro_core_option_v2_definition : six…** (1 connections) — `tools/libretro_frontend.py`
+- **retro_controller_info[] (terminé par types NULL) → {port: [(libellé, id)]}.** (1 connections) — `tools/libretro_frontend.py`
 
 ## Relationships
 
-- [Community 292](Community_292.md) (8 shared connections)
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 207](Community_207.md) (4 shared connections)
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 120](Community_120.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
-- [Community 206](Community_206.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 39](Community_39.md) (5 shared connections)
+- [Community 86](Community_86.md) (3 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 546](Community_546.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/StateArchive.hpp`
-- `tests/state_lost_logic.cpp`
+- `tools/libretro_frontend.py`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (54%)
-- INFERRED: 21 (46%)
+- EXTRACTED: 26 (90%)
+- INFERRED: 3 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

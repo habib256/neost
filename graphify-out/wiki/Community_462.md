@@ -1,45 +1,56 @@
 # Community 462
 
-> 18 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
-- **vector** (7 connections)
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **.baseBytes()** (2 connections) — `src/io/StxImage.hpp`
-- **data** (2 connections) — `src/io/StxImage.hpp`
-- **bitPos** (1 connections) — `src/io/StxImage.hpp`
-- **data** (1 connections) — `src/io/StxImage.hpp`
-- **dataMark** (1 connections) — `src/io/StxImage.hpp`
-- **idCrc** (1 connections) — `src/io/StxImage.hpp`
-- **idHead** (1 connections) — `src/io/StxImage.hpp`
-- **idSector** (1 connections) — `src/io/StxImage.hpp`
-- **idSize** (1 connections) — `src/io/StxImage.hpp`
-- **idTrack** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
-- **used** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
+- **breaklist_logic.cpp** (19 connections) — `tests/breaklist_logic.cpp`
+- **BreakList.hpp** (13 connections) — `src/core/BreakList.hpp`
+- **testList()** (12 connections) — `tests/breaklist_logic.cpp`
+- **runUntilStop()** (8 connections) — `tests/breaklist_logic.cpp`
+- **testBeamRun()** (8 connections) — `tests/breaklist_logic.cpp`
+- **Stop** (7 connections) — `src/core/BreakList.hpp`
+- **testBreakList()** (7 connections) — `tests/breaklist_logic.cpp`
+- **boot()** (5 connections) — `tests/breaklist_logic.cpp`
+- **check()** (5 connections) — `tests/breaklist_logic.cpp`
+- **.setWatchpoint()** (4 connections) — `src/core/Cpu68k.hpp`
+- **testOperands()** (3 connections) — `tests/breaklist_logic.cpp`
+- **testWatchList()** (3 connections) — `tests/breaklist_logic.cpp`
+- **Cpu68k** (2 connections) — `src/core/BreakList.hpp`
+- **Machine** (2 connections)
+- **unique_ptr** (1 connections)
+- **index** (1 connections) — `src/core/BreakList.hpp`
+- **known** (1 connections) — `src/core/BreakList.hpp`
+- **reason** (1 connections) — `src/core/BreakList.hpp`
+- **resume** (1 connections) — `src/core/BreakList.hpp`
+- **List** (1 connections)
+- **Stop** (1 connections)
 
 ## Relationships
 
-- [Community 579](Community_579.md) (5 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 508](Community_508.md) (2 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
+- [Community 186](Community_186.md) (8 shared connections)
+- [Community 67](Community_67.md) (8 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 68](Community_68.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 416](Community_416.md) (1 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/core/BreakList.hpp`
+- `src/core/Cpu68k.hpp`
+- `tests/breaklist_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 57 (79%)
+- INFERRED: 15 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

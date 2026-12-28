@@ -1,6 +1,6 @@
 # Community 95
 
-> 79 nodes
+> 94 nodes
 
 ## Key Concepts
 
@@ -11,6 +11,8 @@
 - **.read8()** (16 connections) — `src/core/Shifter.hpp`
 - **lineLenAttrEnv()** (14 connections) — `src/core/ShifterInternal.hpp`
 - **Shifter::writeVideoCounterByte()** (12 connections) — `src/core/VideoCounter.cpp`
+- **Refermés** (12 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
 - **liveFrameClock_** (10 connections) — `src/core/Shifter.hpp`
 - **.recordColorWrite()** (9 connections) — `src/core/Shifter.hpp`
 - **.videoCounter()** (9 connections) — `src/core/Shifter.hpp`
@@ -19,37 +21,36 @@
 - **.beamPos()** (7 connections) — `src/core/Shifter.hpp`
 - **envFlag()** (7 connections) — `src/core/ShifterInternal.hpp`
 - **A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28)** (7 connections) — `CHANGELOG.md`
-- **.renderTtLine()** (6 connections) — `src/core/Shifter.hpp`
+- **Bug hunt multi-agents (2026-07-29)** (7 connections) — `CHANGELOG.md`
+- **.geometry()** (6 connections) — `src/core/Shifter.hpp`
 - **Shifter::fetchWindowFrom()** (6 connections) — `src/core/VideoGlue.cpp`
+- **.frameTimingChanged()** (6 connections) — `src/core/Shifter.hpp`
+- **.liveLineLength()** (6 connections) — `src/core/Shifter.hpp`
 - **Shifter::recordSyncWrite()** (6 connections) — `src/core/VideoGlue.cpp`
 - **Shifter::timerBFrameCycleForLine()** (6 connections) — `src/core/VideoGlue.cpp`
-- **WriteMode** (5 connections) — `src/core/Shifter.hpp`
-- **.realLinePos()** (5 connections) — `src/core/Shifter.hpp`
-- **.frame()** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::outsideHorizontalDe()** (5 connections) — `src/core/VideoGlue.cpp`
-- **Shifter::writeShifterRes()** (5 connections) — `src/core/VideoGlue.cpp`
-- **beamClock_** (5 connections) — `src/core/Shifter.hpp`
-- *... and 54 more nodes in this community*
+- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- *... and 69 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (38 shared connections)
-- [Community 778](Community_778.md) (26 shared connections)
-- [Community 801](Community_801.md) (22 shared connections)
-- [Community 206](Community_206.md) (10 shared connections)
-- [Community 272](Community_272.md) (6 shared connections)
-- [Community 154](Community_154.md) (5 shared connections)
+- [Community 5](Community_5.md) (51 shared connections)
+- [Community 801](Community_801.md) (31 shared connections)
+- [Community 757](Community_757.md) (22 shared connections)
+- [Community 10](Community_10.md) (15 shared connections)
+- [Community 418](Community_418.md) (10 shared connections)
+- [Community 396](Community_396.md) (9 shared connections)
+- [Community 377](Community_377.md) (8 shared connections)
+- [Community 130](Community_130.md) (6 shared connections)
 - [Community 27](Community_27.md) (5 shared connections)
-- [Community 396](Community_396.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 377](Community_377.md) (3 shared connections)
-- [Community 627](Community_627.md) (3 shared connections)
+- [Community 189](Community_189.md) (3 shared connections)
+- [Community 272](Community_272.md) (3 shared connections)
+- [Community 448](Community_448.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- `docs/CYCLE_ACCURACY.md`
+- `docs/HATARI_DIVERGENCES.md`
 - `src/core/Bus.hpp`
 - `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
@@ -61,8 +62,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 168 (62%)
-- INFERRED: 103 (38%)
+- EXTRACTED: 207 (62%)
+- INFERRED: 126 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

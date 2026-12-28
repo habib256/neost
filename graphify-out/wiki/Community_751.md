@@ -4,29 +4,34 @@
 
 ## Key Concepts
 
-- **Demo** (7 connections) — `src/gui/WelcomeWindow.cpp`
-- **demoFile()** (5 connections) — `src/gui/WelcomeWindow.cpp`
-- **string** (1 connections)
-- **path** (1 connections)
-- **by** (1 connections) — `src/gui/WelcomeWindow.cpp`
-- **packaged** (1 connections) — `src/gui/WelcomeWindow.cpp`
-- **source** (1 connections) — `src/gui/WelcomeWindow.cpp`
-- **title** (1 connections) — `src/gui/WelcomeWindow.cpp`
-- **what** (1 connections) — `src/gui/WelcomeWindow.cpp`
+- **stkeyboard_layout_logic.cpp** (7 connections) — `tests/stkeyboard_layout_logic.cpp`
+- **StKeyboardLayout.hpp** (6 connections) — `src/gui/StKeyboardLayout.hpp`
+- **testStKeyboardLayout()** (3 connections) — `tests/stkeyboard_layout_logic.cpp`
+- **StKeyboardLayout.cpp** (3 connections) — `src/gui/StKeyboardLayout.cpp`
+- **keyCount()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
+- **keys()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
+- **check()** (2 connections) — `tests/stkeyboard_layout_logic.cpp`
+- **size_t** (1 connections)
+- **Key** (1 connections)
 
 ## Relationships
 
+- [Community 67](Community_67.md) (4 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 374](Community_374.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/WelcomeWindow.cpp`
+- `src/gui/StKeyboardLayout.cpp`
+- `src/gui/StKeyboardLayout.hpp`
+- `tests/stkeyboard_layout_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

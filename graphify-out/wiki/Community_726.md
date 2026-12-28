@@ -4,31 +4,29 @@
 
 ## Key Concepts
 
-- **.queueSdlcFrame()** (18 connections) — `src/io/Scc.hpp`
-- **.finishSdlcFrame()** (9 connections) — `src/io/Scc.hpp`
-- **.receiveSdlcFrame()** (5 connections) — `src/io/Scc.hpp`
-- **vector** (4 connections)
-- **.advanceSdlcRx()** (3 connections) — `src/io/Scc.hpp`
-- **appendWireByte()** (3 connections) — `src/io/Scc.cpp`
-- **hasFlag()** (3 connections) — `src/io/Scc.cpp`
-- **sdlcSink_** (2 connections) — `src/io/Scc.hpp`
+- **NfHostFs** (12 connections) — `src/core/NfHostFs.hpp`
+- **.mounted()** (2 connections) — `src/core/NfHostFs.hpp`
+- **.unmount()** (2 connections) — `src/core/NfHostFs.hpp`
+- **.NfHostFs()** (1 connections) — `src/core/NfHostFs.hpp`
+- **.operator=()** (1 connections) — `src/core/NfHostFs.hpp`
+- **unique_ptr** (1 connections)
+- **nextId_** (1 connections) — `src/core/NfHostFs.hpp`
+- **State** (1 connections)
 
 ## Relationships
 
-- [Community 24](Community_24.md) (13 shared connections)
-- [Community 139](Community_139.md) (8 shared connections)
-- [Community 818](Community_818.md) (5 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
+- [Community 497](Community_497.md) (5 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.cpp`
-- `src/io/Scc.hpp`
+- `src/core/NfHostFs.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (46%)
-- INFERRED: 20 (54%)
+- EXTRACTED: 14 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

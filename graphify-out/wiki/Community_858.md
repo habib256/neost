@@ -1,22 +1,22 @@
 # Community 858
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Log** (5 connections) — `tools/libretro_fuzz.py`
-- **.__call__()** (1 connections) — `tools/libretro_fuzz.py`
-- **.__init__()** (1 connections) — `tools/libretro_fuzz.py`
-- **Journal de l'enfant : la dernière ligne dit où il est mort s'il plante.** (1 connections) — `tools/libretro_fuzz.py`
+- **Entry** (5 connections) — `src/util/AviWriter.hpp`
+- **flags** (1 connections) — `src/util/AviWriter.hpp`
+- **id** (1 connections) — `src/util/AviWriter.hpp`
+- **offset** (1 connections) — `src/util/AviWriter.hpp`
+- **size** (1 connections) — `src/util/AviWriter.hpp`
 
 ## Relationships
 
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
+- [Community 325](Community_325.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_fuzz.py`
+- `src/util/AviWriter.hpp`
 
 ## Audit Trail
 

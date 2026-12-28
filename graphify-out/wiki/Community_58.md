@@ -1,6 +1,6 @@
 # Community 58
 
-> 60 nodes
+> 62 nodes
 
 ## Key Concepts
 
@@ -11,6 +11,7 @@
 - **.put()** (10 connections) — `src/core/NfVdi.cpp`
 - **read()** (10 connections) — `src/core/NfVdi.cpp`
 - **Rect** (8 connections) — `src/core/NfVdi.cpp`
+- **.serialize()** (8 connections) — `src/core/NfVdi.hpp`
 - **.get()** (8 connections) — `src/core/NfVdi.cpp`
 - **decode()** (8 connections) — `src/core/NfVdi.cpp`
 - **getSurface()** (8 connections) — `src/core/NfVdi.cpp`
@@ -28,22 +29,21 @@
 - **workstation()** (6 connections) — `src/core/NfVdi.cpp`
 - **Point** (5 connections) — `src/core/NfVdi.cpp`
 - **writeValue()** (5 connections) — `src/core/NfVdi.cpp`
-- **.mouse()** (4 connections) — `src/core/NfVdi.hpp`
-- *... and 35 more nodes in this community*
+- *... and 37 more nodes in this community*
 
 ## Relationships
 
-- [Community 88](Community_88.md) (9 shared connections)
+- [Community 88](Community_88.md) (10 shared connections)
 - [Community 504](Community_504.md) (4 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
 - [Community 638](Community_638.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
-- [Community 778](Community_778.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 897](Community_897.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 - [Community 159](Community_159.md) (1 shared connections)
-- [Community 154](Community_154.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 160 (92%)
-- INFERRED: 13 (8%)
+- EXTRACTED: 162 (91%)
+- INFERRED: 17 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---
