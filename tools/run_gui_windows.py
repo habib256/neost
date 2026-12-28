@@ -159,7 +159,7 @@ CASES = {
     "welcome-demo": (palette("open welcome") + click("welcome>*The Cuddly Demos") + ["wait 20"],
                      ["model 1040st: st, 1m, etos192uk.img"], []),
     # Disposition d'un paquet : disks/ à plat, la Megademo sous son nom livré (packaging/stage_free_data.sh).
-    "welcome-megademo": (palette("open welcome") + click("welcome>*NeoST Megademo") + ["wait 1300", "shot {tmp}/megademo-"],
+    "welcome-megademo": (palette("open welcome") + click("welcome>*NeoST Megademo") + ["frame 1400", "shot {tmp}/megademo-"],
                          ["model 1040st: st, 1m, etos192uk.img"], []),
     # Un état fait sur le modèle de départ, rechargé depuis une Mega STE : refusé, puis accepté machine refaite.
     "state-from-another-machine": (palette("state in slot 4") + palette("mega ste") + ["wait 30"] + palette("from slot 4")
@@ -290,8 +290,10 @@ CASES = {
     # Ctrl+Alt+P (Ctrl et Alt vont à l'Atari) avec une touche tapée entre-temps : entrées relevées et
     # rejouées, le pas en arrière est servi. Vérifié par stepback_checks.
     "debugger-stepback": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 6", "state sb-start",
-                          "key space", "wait 4", "key space", "wait 4", "key space", "wait 4", "state sb-ahead",
-                          "key shift+f7", "wait 4", "key shift+f7", "wait 4", "key shift+f7", "wait 4", "state sb-back",
+                          "key space", "wait 4", "state sb-one", "key space", "wait 4", "state sb-two",
+                          "key space", "wait 4", "state sb-ahead",
+                          "key shift+f7", "wait 4", "state sb-two-back", "key shift+f7", "wait 4", "state sb-one-back",
+                          "key shift+f7", "wait 4", "state sb-back",
                           "key shift+f7", "wait 4"] + click("Debugger>*Continue") + ["wait 20"]
                           + click("Debugger>*Pause") + ["state sb-run"] + click("Debugger>Step Back") + ["wait 4", "state sb-run-back",
                           "shot {shots}/stepback", "key ctrl+alt+p", "wait 12", "key x", "wait 12", "key ctrl+alt+p",
@@ -919,9 +921,12 @@ def views_checks(log):
 def stepback_checks(log):
     st = {t: rest for t, rest in re.findall(r"\[heatmap\] dbgstate (\S+): (.*?) views=", log)}
     e = []
-    if not st.get("sb-start") or st.get("sb-start") != st.get("sb-back"):
-        e.append(f"trois pas en arrière ne rendent pas le départ : {st.get('sb-start')} / {st.get('sb-back')}")
-    if st.get("sb-start") == st.get("sb-ahead"):
+    # Trois instructions peuvent faire un tour de boucle et retrouver le PC de départ.
+    # Comparer aussi les arrêts intermédiaires dans les deux sens.
+    for step, back in (("sb-start", "sb-back"), ("sb-one", "sb-one-back"), ("sb-two", "sb-two-back")):
+        if not st.get(step) or st[step] != st.get(back):
+            e.append(f"retour sur {step} incorrect : {st.get(step)} / {st.get(back)}")
+    if not st.get("sb-ahead") or all(st.get("sb-start") == st.get(t) for t in ("sb-one", "sb-two", "sb-ahead")):
         e.append("les trois pas n'ont rien changé")
     backs = re.findall(r"\[debugger\] step back to pc=\$\w+ \((\d+) instructions replayed", log)
     if len(backs) != 5 or int(backs[-2]) < 100 or int(backs[-1]) < 100:
