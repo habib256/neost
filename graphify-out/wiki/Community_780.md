@@ -1,32 +1,33 @@
 # Community 780
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
-- **.operator==()** (1 connections) — `src/io/GemdosContent.hpp`
-- **ctime** (1 connections) — `src/io/GemdosContent.hpp`
-- **dev** (1 connections) — `src/io/GemdosContent.hpp`
-- **ino** (1 connections) — `src/io/GemdosContent.hpp`
-- **mtime** (1 connections) — `src/io/GemdosContent.hpp`
-- **ok** (1 connections) — `src/io/GemdosContent.hpp`
-- **size** (1 connections) — `src/io/GemdosContent.hpp`
+- **run()** (10 connections) — `tests/blitter_share_gap_logic.cpp`
+- **Slice** (5 connections) — `tests/blitter_share_gap_logic.cpp`
+- **testBlitterShareGap()** (3 connections) — `tests/blitter_share_gap_logic.cpp`
+- **vector** (1 connections)
+- **accesses** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **last** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **start** (1 connections) — `tests/blitter_share_gap_logic.cpp`
 
 ## Relationships
 
-- [Community 539](Community_539.md) (1 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `tests/blitter_share_gap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (67%)
+- INFERRED: 5 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

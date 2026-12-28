@@ -1,24 +1,25 @@
 # Community 903
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **IoSpan** (3 connections) — `src/core/Bus.cpp`
-- **addr** (1 connections) — `src/core/Bus.cpp`
-- **span** (1 connections) — `src/core/Bus.cpp`
+- **Ordre de reprise au 28 décembre 2026** (4 connections) — `TODO.md`
+- **Mesures à recueillir dès que le matériel est disponible** (1 connections) — `TODO.md`
+- **TT030** (1 connections) — `TODO.md`
+- **À finir ou à tester pour la 0.8.0** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 756](Community_756.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
+- `TODO.md`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,32 +1,47 @@
 # Community 608
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
-- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
-- **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
-- **string** (2 connections)
-- **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
-- **.~Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
-- **vector** (1 connections)
-- **path** (1 connections)
-- **dir** (1 connections) — `tests/state_lost_logic.cpp`
+- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
+- **.fixBools()** (8 connections) — `src/core/StateArchive.hpp`
+- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
+- **.fixSerializedBools()** (4 connections) — `src/io/Fpu.hpp`
+- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
+- **tag** (1 connections) — `src/core/Bus.hpp`
+- **valid** (1 connections) — `src/core/Bus.hpp`
+- **value** (1 connections) — `src/core/Bus.hpp`
+- **StateArchive** (1 connections)
+- **StateArchive** (1 connections)
 
 ## Relationships
 
-- [Community 183](Community_183.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 206](Community_206.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 106](Community_106.md) (2 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 818](Community_818.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 258](Community_258.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/state_lost_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/Bus.hpp`
+- `src/core/StateArchive.hpp`
+- `src/io/Fpu.hpp`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (37%)
+- INFERRED: 17 (63%)
 - AMBIGUOUS: 0 (0%)
 
 ---

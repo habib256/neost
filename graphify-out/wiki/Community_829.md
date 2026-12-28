@@ -1,30 +1,29 @@
 # Community 829
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.requestParkedAbort()** (3 connections) — `src/core/Machine.hpp`
-- **Blit HOG long sur le web et Android (2026-11-12)** (3 connections) — `CHANGELOG.md`
-- **.yield()** (2 connections) — `src/core/EmuFiber.hpp`
+- **Checks** (4 connections) — `tests/fdc_register_logic.cpp`
+- **testFdcRegisters()** (4 connections) — `tests/fdc_register_logic.cpp`
+- **.equal()** (2 connections) — `tests/fdc_register_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_register_logic.cpp`
+- **count** (1 connections) — `tests/fdc_register_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_register_logic.cpp`
 
 ## Relationships
 
-- [Community 65](Community_65.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/EmuFiber.hpp`
-- `src/core/Machine.hpp`
+- `tests/fdc_register_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (50%)
-- INFERRED: 3 (50%)
+- EXTRACTED: 8 (89%)
+- INFERRED: 1 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

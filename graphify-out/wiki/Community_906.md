@@ -1,27 +1,26 @@
 # Community 906
 
-> 2 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **.setDmaFixture()** (3 connections) — `src/io/Fdc.hpp`
-- **LE MEGASTE AU BANC FIELD SERVICE — suite Q 12/12, l'objectif de tête du TODO est ATTEINT (2026-08-27)** (2 connections) — `CHANGELOG.md`
+- **scc_auto_enables_logic.cpp** (4 connections) — `tests/scc_auto_enables_logic.cpp`
+- **testSccAutoEnables()** (3 connections) — `tests/scc_auto_enables_logic.cpp`
+- **main()** (2 connections) — `tests/scc_auto_enables_logic.cpp`
 
 ## Relationships
 
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
 - [Community 151](Community_151.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Fdc.hpp`
+- `tests/scc_auto_enables_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (50%)
-- INFERRED: 2 (50%)
+- EXTRACTED: 5 (83%)
+- INFERRED: 1 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

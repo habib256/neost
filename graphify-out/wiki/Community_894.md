@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **.equal()** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **count** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **failures** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **Checks** (4 connections) — `tests/ikbd_response_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **failures** (1 connections) — `tests/ikbd_response_logic.cpp`
 
 ## Relationships
 
-- [Community 183](Community_183.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_drive_mapping_logic.cpp`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 

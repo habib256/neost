@@ -1,6 +1,6 @@
 # Community 140
 
-> 50 nodes
+> 53 nodes
 
 ## Key Concepts
 
@@ -19,6 +19,7 @@
 - **judge()** (6 connections) — `tools/run_cdrom.py`
 - **judge_audio()** (6 connections) — `tools/run_cdrom.py`
 - **judge_sound()** (6 connections) — `tools/run_cdrom.py`
+- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
 - **.mark()** (5 connections) — `tools/run_cdrom.py`
 - **default_body()** (5 connections) — `tools/run_cdrom.py`
 - **read_wav()** (5 connections) — `tools/run_cdrom.py`
@@ -27,23 +28,22 @@
 - **both32()** (4 connections) — `tools/run_cdrom.py`
 - **.data()** (4 connections) — `tools/run_cdrom.py`
 - **dir_record()** (4 connections) — `tools/run_cdrom.py`
-- **commands()** (3 connections) — `tools/run_cdrom.py`
-- **body()** (3 connections) — `tools/run_cdrom.py`
-- *... and 25 more nodes in this community*
+- **case_playlist_cd_without_drive()** (4 connections) — `tools/run_libretro.py`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
 - [Community 204](Community_204.md) (13 shared connections)
-- [Community 3](Community_3.md) (10 shared connections)
-- [Community 646](Community_646.md) (8 shared connections)
-- [Community 118](Community_118.md) (5 shared connections)
+- [Community 646](Community_646.md) (10 shared connections)
+- [Community 3](Community_3.md) (9 shared connections)
+- [Community 562](Community_562.md) (6 shared connections)
+- [Community 118](Community_118.md) (4 shared connections)
 - [Community 327](Community_327.md) (3 shared connections)
-- [Community 696](Community_696.md) (3 shared connections)
 - [Community 783](Community_783.md) (1 shared connections)
 - [Community 627](Community_627.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
 - [Community 32](Community_32.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
-- [Community 562](Community_562.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 125 (88%)
-- INFERRED: 17 (12%)
+- EXTRACTED: 132 (89%)
+- INFERRED: 17 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

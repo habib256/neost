@@ -1,6 +1,6 @@
 # App
 
-> God node · 427 connections · `src/gui/App.hpp`
+> God node · 428 connections · `src/gui/App.hpp`
 
 **Community:** [Community 1](Community_1.md)
 
@@ -38,7 +38,7 @@
 - recorder `EXTRACTED`
 - nextDiskReq `EXTRACTED`
 - diskSource `EXTRACTED`
-- *…and 256 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 257 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - App::applyConfig() `EXTRACTED`

@@ -1,14 +1,10 @@
 # Community 67
 
-> 38 nodes
+> 34 nodes
 
 ## Key Concepts
 
 - **StxImage** (75 connections) — `src/io/StxImage.hpp`
-- **.copyBaseTo()** (5 connections) — `src/io/StxImage.hpp`
-- **.matchesHostOverlay()** (4 connections) — `src/io/StxImage.hpp`
-- **.overlayBytes()** (4 connections) — `src/io/StxImage.hpp`
-- **2026-11-25 — Écritures des disquettes protégées dans l'état** (4 connections) — `CHANGELOG.md`
 - **.hostCompanion()** (3 connections) — `src/io/StxImage.hpp`
 - **.adoptCompanion()** (2 connections) — `src/io/StxImage.hpp`
 - **shared_ptr** (2 connections)
@@ -29,33 +25,36 @@
 - **FLAG_FUZZY** (1 connections) — `src/io/StxImage.hpp`
 - **FLAG_LOST_DATA** (1 connections) — `src/io/StxImage.hpp`
 - **FLAG_RECORD_TYPE** (1 connections) — `src/io/StxImage.hpp`
-- *... and 13 more nodes in this community*
+- **FLAG_RNF** (1 connections) — `src/io/StxImage.hpp`
+- **FLAG_VARIABLE_TIME** (1 connections) — `src/io/StxImage.hpp`
+- **imagingTool_** (1 connections) — `src/io/StxImage.hpp`
+- **keptBlocks_** (1 connections) — `src/io/StxImage.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 551](Community_551.md) (10 shared connections)
-- [Community 778](Community_778.md) (7 shared connections)
+- [Community 579](Community_579.md) (13 shared connections)
+- [Community 551](Community_551.md) (6 shared connections)
 - [Community 855](Community_855.md) (6 shared connections)
 - [Community 785](Community_785.md) (5 shared connections)
-- [Community 579](Community_579.md) (5 shared connections)
-- [Community 57](Community_57.md) (3 shared connections)
-- [Community 151](Community_151.md) (3 shared connections)
-- [Community 834](Community_834.md) (3 shared connections)
-- [Community 183](Community_183.md) (2 shared connections)
+- [Community 698](Community_698.md) (5 shared connections)
 - [Community 86](Community_86.md) (2 shared connections)
-- [Community 698](Community_698.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 57](Community_57.md) (1 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
+- [Community 786](Community_786.md) (1 shared connections)
 - [Community 467](Community_467.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `docs/LIBRETRO.md`
 - `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 78 (86%)
-- INFERRED: 13 (14%)
+- EXTRACTED: 74 (94%)
+- INFERRED: 5 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

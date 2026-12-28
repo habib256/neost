@@ -1,36 +1,37 @@
 # Community 730
 
-> 11 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Key** (11 connections) — `src/libretro/Osk.cpp`
-- **keyLabel()** (7 connections) — `src/libretro/Osk.cpp`
-- **usTable()** (3 connections) — `src/libretro/Osk.cpp`
-- **atariToUnicode()** (2 connections) — `src/libretro/Osk.cpp`
-- **flags** (1 connections) — `src/libretro/Osk.cpp`
-- **h** (1 connections) — `src/libretro/Osk.cpp`
-- **label** (1 connections) — `src/libretro/Osk.cpp`
-- **row** (1 connections) — `src/libretro/Osk.cpp`
-- **sc** (1 connections) — `src/libretro/Osk.cpp`
-- **w** (1 connections) — `src/libretro/Osk.cpp`
-- **x** (1 connections) — `src/libretro/Osk.cpp`
+- **CellRange** (14 connections) — `src/core/HeatMapView.hpp`
+- **summarizeRange()** (8 connections) — `src/core/HeatMapView.cpp`
+- **spanCells()** (6 connections) — `src/core/HeatMapView.cpp`
+- **.cells()** (3 connections) — `src/core/HeatMapView.hpp`
+- **hi** (1 connections) — `src/core/HeatMapView.hpp`
+- **lo** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **valid** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 586](Community_586.md) (5 shared connections)
-- [Community 328](Community_328.md) (3 shared connections)
-- [Community 385](Community_385.md) (1 shared connections)
-- [Community 404](Community_404.md) (1 shared connections)
+- [Community 18](Community_18.md) (5 shared connections)
+- [Community 46](Community_46.md) (4 shared connections)
+- [Community 121](Community_121.md) (3 shared connections)
+- [Community 195](Community_195.md) (3 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 162](Community_162.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/Osk.cpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 19 (70%)
+- INFERRED: 8 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

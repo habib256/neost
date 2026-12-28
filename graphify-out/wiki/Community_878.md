@@ -1,29 +1,26 @@
 # Community 878
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **MediaTitle** (6 connections) — `src/util/MediaTitle.hpp`
-- **mediaTitle()** (4 connections) — `src/util/MediaTitle.hpp`
-- **string** (2 connections)
-- **rest** (1 connections) — `src/util/MediaTitle.hpp`
-- **title** (1 connections) — `src/util/MediaTitle.hpp`
+- **retro_vfs_authorized_location** (4 connections) — `src/libretro/libretro.h`
+- **flags** (1 connections) — `src/libretro/libretro.h`
+- **label** (1 connections) — `src/libretro/libretro.h`
+- **path** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 620](Community_620.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/MediaTitle.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (89%)
-- INFERRED: 1 (11%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

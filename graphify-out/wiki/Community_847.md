@@ -1,29 +1,27 @@
 # Community 847
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **AxisLabel** (8 connections) — `src/core/HeatMapView.hpp`
-- **focus** (1 connections) — `src/core/HeatMapView.hpp`
-- **moved** (1 connections) — `src/core/HeatMapView.hpp`
-- **row** (1 connections) — `src/core/HeatMapView.hpp`
-- **seg** (1 connections) — `src/core/HeatMapView.hpp`
-- **tick** (1 connections) — `src/core/HeatMapView.hpp`
-- **y** (1 connections) — `src/core/HeatMapView.hpp`
+- **NetDiskNotice.hpp** (6 connections) — `src/gui/NetDiskNotice.hpp`
+- **NetDiskNotice.hpp** (5 connections) — `src/gui/NetDiskNotice.hpp`
+- **App** (2 connections) — `src/gui/NetDiskNotice.hpp`
+- **ConfigUi** (2 connections) — `src/gui/NetDiskNotice.hpp`
+- **Machine** (2 connections) — `src/gui/NetDiskNotice.hpp`
 
 ## Relationships
 
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/gui/NetDiskNotice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

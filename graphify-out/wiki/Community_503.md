@@ -1,42 +1,36 @@
 # Community 503
 
-> 18 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **LibraryDrive** (15 connections) — `src/gui/MediaPages.cpp`
-- **LibraryMedia** (10 connections) — `src/gui/MediaPages.cpp`
-- **cd** (1 connections) — `src/gui/MediaPages.cpp`
-- **connect** (1 connections) — `src/gui/MediaPages.cpp`
-- **eject** (1 connections) — `src/gui/MediaPages.cpp`
-- **floppy** (1 connections) — `src/gui/MediaPages.cpp`
-- **locked** (1 connections) — `src/gui/MediaPages.cpp`
-- **media** (1 connections) — `src/gui/MediaPages.cpp`
-- **mount** (1 connections) — `src/gui/MediaPages.cpp`
-- **mounted** (1 connections) — `src/gui/MediaPages.cpp`
-- **name** (1 connections) — `src/gui/MediaPages.cpp`
-- **All** (1 connections) — `src/gui/MediaPages.cpp`
-- **Archive** (1 connections) — `src/gui/MediaPages.cpp`
-- **Cartridge** (1 connections) — `src/gui/MediaPages.cpp`
-- **Cd** (1 connections) — `src/gui/MediaPages.cpp`
-- **Floppy** (1 connections) — `src/gui/MediaPages.cpp`
-- **Gemdos** (1 connections) — `src/gui/MediaPages.cpp`
-- **HardDisk** (1 connections) — `src/gui/MediaPages.cpp`
+- **VideoWrite** (9 connections) — `src/core/VideoWriteLog.hpp`
+- **writesInLine()** (5 connections) — `src/core/BeamInspect.cpp`
+- **paletteAtLineStart()** (4 connections) — `src/core/BeamInspect.cpp`
+- **sortedByCycle()** (3 connections) — `src/core/BeamInspect.cpp`
+- **vector** (3 connections)
+- **array** (1 connections)
+- **pair** (1 connections)
+- **size_t** (1 connections)
+- **addr** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **frameCycle** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **pc** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **value** (1 connections) — `src/core/VideoWriteLog.hpp`
 
 ## Relationships
 
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 852](Community_852.md) (1 shared connections)
-- [Community 620](Community_620.md) (1 shared connections)
+- [Community 438](Community_438.md) (3 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 889](Community_889.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/MediaPages.cpp`
+- `src/core/BeamInspect.cpp`
+- `src/core/VideoWriteLog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
+- EXTRACTED: 18 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

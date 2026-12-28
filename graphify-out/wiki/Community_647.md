@@ -1,42 +1,33 @@
 # Community 647
 
-> 15 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **UiMessage** (9 connections) — `src/gui/App.hpp`
-- **DebugLaunchCli** (8 connections) — `src/gui/App.hpp`
-- **string** (6 connections)
-- **vector** (3 connections)
-- **time_t** (1 connections)
-- **breaks** (1 connections) — `src/gui/App.hpp`
-- **loads** (1 connections) — `src/gui/App.hpp`
-- **loadState** (1 connections) — `src/gui/App.hpp`
-- **stop** (1 connections) — `src/gui/App.hpp`
-- **symbols** (1 connections) — `src/gui/App.hpp`
-- **count** (1 connections) — `src/gui/App.hpp`
-- **frames** (1 connections) — `src/gui/App.hpp`
-- **text** (1 connections) — `src/gui/App.hpp`
-- **warning** (1 connections) — `src/gui/App.hpp`
-- **when** (1 connections) — `src/gui/App.hpp`
+- **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **sourceImage()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.equal()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **vector** (2 connections)
+- **path** (1 connections)
+- **count** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (4 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 784](Community_784.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 779](Community_779.md) (1 shared connections)
-- [Community 406](Community_406.md) (1 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 15 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

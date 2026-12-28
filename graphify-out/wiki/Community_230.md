@@ -1,6 +1,6 @@
 # Community 230
 
-> 35 nodes
+> 34 nodes
 
 ## Key Concepts
 
@@ -8,18 +8,17 @@
 - **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
 - **SndRig** (11 connections) — `tests/selftest_logic.cpp`
 - **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
-- **.send()** (4 connections) — `tests/selftest_logic.cpp`
 - **Scheduler** (4 connections)
 - **Bus** (3 connections)
 - **.poke16()** (2 connections) — `tests/selftest_logic.cpp`
 - **.peek16()** (2 connections) — `tests/selftest_logic.cpp`
+- **.SndRig()** (2 connections) — `tests/selftest_logic.cpp`
 - **.setStart()** (2 connections) — `tests/selftest_logic.cpp`
 - **.setEnd()** (2 connections) — `tests/selftest_logic.cpp`
 - **.setMode()** (2 connections) — `tests/selftest_logic.cpp`
 - **.setDmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
 - **.dmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
 - **Mfp** (2 connections)
-- **initializer_list** (1 connections)
 - **blit** (1 connections) — `tests/selftest_logic.cpp`
 - **bus** (1 connections) — `tests/selftest_logic.cpp`
 - **sched** (1 connections) — `tests/selftest_logic.cpp`
@@ -29,14 +28,14 @@
 - **Ikbd** (1 connections)
 - **YM2149** (1 connections)
 - **bus** (1 connections) — `tests/selftest_logic.cpp`
-- *... and 10 more nodes in this community*
+- **fdc** (1 connections) — `tests/selftest_logic.cpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
+- [Community 593](Community_593.md) (7 shared connections)
 - [Community 151](Community_151.md) (4 shared connections)
-- [Community 13](Community_13.md) (4 shared connections)
-- [Community 593](Community_593.md) (4 shared connections)
-- [Community 48](Community_48.md) (3 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
 - [Community 264](Community_264.md) (3 shared connections)
 - [Community 71](Community_71.md) (2 shared connections)
 - [Community 20](Community_20.md) (2 shared connections)
@@ -47,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 51 (86%)
+- EXTRACTED: 49 (86%)
 - INFERRED: 8 (14%)
 - AMBIGUOUS: 0 (0%)
 

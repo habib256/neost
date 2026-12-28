@@ -54,8 +54,8 @@
 - .peek8() `EXTRACTED`
 - .read32() `EXTRACTED`
 - .write8Slow() `EXTRACTED`
-- Bus::peripheralReset() `EXTRACTED`
 - .dmaWrite8() `EXTRACTED`
+- Bus::peripheralReset() `EXTRACTED`
 - .busFaultN() `EXTRACTED`
 - .mmioWrite8() `EXTRACTED`
 - *…and 194 more `method` connection(s) not listed (lowest-degree first to go)*
@@ -65,9 +65,9 @@
 - MachineType `EXTRACTED`
 - .serializeState() `INFERRED`
 - .reset() `INFERRED`
+- TtRtc `EXTRACTED`
 - testTosImageLoad() `INFERRED`
 - .hardReset() `INFERRED`
-- TtRtc `EXTRACTED`
 - .reconfigure() `INFERRED`
 - TtScsi `EXTRACTED`
 - FalconNvram `EXTRACTED`

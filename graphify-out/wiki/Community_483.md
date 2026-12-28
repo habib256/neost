@@ -1,54 +1,37 @@
 # Community 483
 
-> 34 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
-- **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
-- **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
-- **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
-- **.chainEntry()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.currentBasepage()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.procEntry()** (7 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::reapDead()** (7 connections) — `src/io/GemdosHd.cpp`
-- **ForcedHandle** (6 connections) — `src/io/GemdosHd.hpp`
-- **.effectiveState()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.freezeChildren()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.readByte()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
-- **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.currentPath()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::currentBasepage()** (4 connections) — `src/io/GemdosHd.cpp`
-- **.getValidFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
-- *... and 9 more nodes in this community*
+- **BeamPosition** (20 connections) — `src/core/BeamPos.hpp`
+- **cycle** (1 connections) — `src/core/BeamPos.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/BeamPos.hpp`
+- **deEnd** (1 connections) — `src/core/BeamPos.hpp`
+- **deStart** (1 connections) — `src/core/BeamPos.hpp`
+- **displayLines** (1 connections) — `src/core/BeamPos.hpp`
+- **drawnRows** (1 connections) — `src/core/BeamPos.hpp`
+- **firstDisplayLine** (1 connections) — `src/core/BeamPos.hpp`
+- **frames** (1 connections) — `src/core/BeamPos.hpp`
+- **hasCycle** (1 connections) — `src/core/BeamPos.hpp`
+- **line** (1 connections) — `src/core/BeamPos.hpp`
+- **linesPerFrame** (1 connections) — `src/core/BeamPos.hpp`
+- **valid** (1 connections) — `src/core/BeamPos.hpp`
 
 ## Relationships
 
-- [Community 464](Community_464.md) (29 shared connections)
-- [Community 17](Community_17.md) (27 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
-- [Community 756](Community_756.md) (3 shared connections)
-- [Community 702](Community_702.md) (1 shared connections)
-- [Community 576](Community_576.md) (1 shared connections)
+- [Community 438](Community_438.md) (5 shared connections)
+- [Community 889](Community_889.md) (2 shared connections)
+- [Community 843](Community_843.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `src/core/BeamPos.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 79 (65%)
-- INFERRED: 43 (35%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

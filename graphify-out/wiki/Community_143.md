@@ -1,64 +1,54 @@
 # Community 143
 
-> 45 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **MFloat80** (174 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **MFloat80.cpp** (11 connections) — `extern/moira/Moira/FPU/MFloat80.cpp`
-- **bit** (9 connections)
-- **.fromInt()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **.fromLongDouble()** (7 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **.reset()** (6 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **MFloat80.h** (5 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **FpuEnv::asin()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::atan()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::atanh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::cos()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::cosh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::etox()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::etoxm1()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::log10()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::log2()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::logn()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::lognp1()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::sin()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::sincos()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::sinh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::tan()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::tanh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::tentox()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::twotox()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- *... and 20 more nodes in this community*
+- **run_fat32.py** (25 connections) — `tools/run_fat32.py`
+- **Asm** (12 connections) — `tools/steem_timing.py`
+- **main()** (11 connections) — `tools/run_fat32.py`
+- **test_program()** (9 connections) — `tools/run_fat32.py`
+- **build_disk()** (7 connections) — `tools/run_fat32.py`
+- **mtools()** (7 connections) — `tools/run_fat32.py`
+- **driver()** (6 connections) — `tools/run_fat32.py`
+- **fsck()** (5 connections) — `tools/run_fat32.py`
+- **prg()** (5 connections) — `tools/run_fat32.py`
+- **run()** (4 connections) — `tools/run_fat32.py`
+- **skip()** (4 connections) — `tools/run_fat32.py`
+- **.w()** (4 connections) — `tools/steem_timing.py`
+- **child_program()** (3 connections) — `tools/run_fat32.py`
+- **mbr()** (3 connections) — `tools/run_fat32.py`
+- **put()** (3 connections) — `tools/run_fat32.py`
+- **read_back()** (3 connections) — `tools/run_fat32.py`
+- **string()** (3 connections) — `tools/run_fat32.py`
+- **.pcrel()** (3 connections) — `tools/steem_timing.py`
+- **.short()** (3 connections) — `tools/steem_timing.py`
+- **path()** (2 connections) — `tools/run_fat32.py`
+- **say()** (2 connections) — `tools/run_fat32.py`
+- **.dbra()** (2 connections) — `tools/steem_timing.py`
+- **check()** (1 connections) — `tools/run_fat32.py`
+- **.finish()** (1 connections) — `tools/steem_timing.py`
+- **.__init__()** (1 connections) — `tools/steem_timing.py`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 202](Community_202.md) (78 shared connections)
-- [Community 169](Community_169.md) (63 shared connections)
-- [Community 63](Community_63.md) (49 shared connections)
-- [Community 411](Community_411.md) (13 shared connections)
-- [Community 112](Community_112.md) (8 shared connections)
-- [Community 656](Community_656.md) (5 shared connections)
-- [Community 2](Community_2.md) (3 shared connections)
-- [Community 215](Community_215.md) (2 shared connections)
-- [Community 391](Community_391.md) (2 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
+- [Community 562](Community_562.md) (10 shared connections)
+- [Community 3](Community_3.md) (5 shared connections)
+- [Community 252](Community_252.md) (3 shared connections)
+- [Community 549](Community_549.md) (3 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
-- `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- `extern/moira/Moira/FPU/FpuFormats.h`
-- `extern/moira/Moira/FPU/MFloat80.cpp`
-- `extern/moira/Moira/FPU/MFloat80.h`
-- `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- `tools/run_fat32.py`
+- `tools/steem_timing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 273 (95%)
-- INFERRED: 13 (5%)
+- EXTRACTED: 80 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

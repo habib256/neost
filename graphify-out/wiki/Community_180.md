@@ -1,11 +1,22 @@
 # Community 180
 
-> 27 nodes
+> 38 nodes
 
 ## Key Concepts
 
 - **Regs030** (28 connections) — `src/core/Cpu68k.hpp`
+- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
+- **5.c Ce que NeoST a dû patcher pour le 68030 et ce qui serait à refaire** (8 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **willProcessFault()** (6 connections) — `extern/moira/Moira/MoiraInterface.h`
+- **.atcLines()** (5 connections) — `src/core/Cpu68k.hpp`
 - **Cpu68k::regs030()** (2 connections) — `src/core/Cpu68k.cpp`
+- **busError** (1 connections) — `src/core/Cpu68k.hpp`
+- **ci** (1 connections) — `src/core/Cpu68k.hpp`
+- **fc** (1 connections) — `src/core/Cpu68k.hpp`
+- **logical** (1 connections) — `src/core/Cpu68k.hpp`
+- **modified** (1 connections) — `src/core/Cpu68k.hpp`
+- **physical** (1 connections) — `src/core/Cpu68k.hpp`
+- **wp** (1 connections) — `src/core/Cpu68k.hpp`
 - **caar** (1 connections) — `src/core/Cpu68k.hpp`
 - **cacr** (1 connections) — `src/core/Cpu68k.hpp`
 - **cpu030** (1 connections) — `src/core/Cpu68k.hpp`
@@ -18,33 +29,31 @@
 - **fpSignExp** (1 connections) — `src/core/Cpu68k.hpp`
 - **fpsr** (1 connections) — `src/core/Cpu68k.hpp`
 - **fpu** (1 connections) — `src/core/Cpu68k.hpp`
-- **fpu68881** (1 connections) — `src/core/Cpu68k.hpp`
-- **fpValue** (1 connections) — `src/core/Cpu68k.hpp`
-- **isp** (1 connections) — `src/core/Cpu68k.hpp`
-- **mmuEnabled** (1 connections) — `src/core/Cpu68k.hpp`
-- **mmusr** (1 connections) — `src/core/Cpu68k.hpp`
-- **msp** (1 connections) — `src/core/Cpu68k.hpp`
-- **sfc** (1 connections) — `src/core/Cpu68k.hpp`
-- **srp** (1 connections) — `src/core/Cpu68k.hpp`
-- **tc** (1 connections) — `src/core/Cpu68k.hpp`
-- **tt0** (1 connections) — `src/core/Cpu68k.hpp`
-- **tt1** (1 connections) — `src/core/Cpu68k.hpp`
-- *... and 2 more nodes in this community*
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 97](Community_97.md) (2 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
 - [Community 26](Community_26.md) (1 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- `extern/moira/Moira/MoiraInterface.h`
 - `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 42 (79%)
+- INFERRED: 11 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -13,6 +13,7 @@
 - **.finish()** (20 connections) — `tools/timing_extended.py`
 - **.label()** (20 connections) — `tools/timing_extended.py`
 - **.long()** (20 connections) — `tools/timing_extended.py`
+- **socket** (20 connections)
 - **.byte()** (18 connections) — `tools/timing_extended.py`
 - **run_falcon040.py** (17 connections) — `tools/run_falcon040.py`
 - **run_tt_serial.py** (17 connections) — `tools/run_tt_serial.py`
@@ -28,26 +29,26 @@
 - **modem_program()** (14 connections) — `tools/run_tt_serial.py`
 - **build_extended()** (14 connections) — `tools/timing_extended.py`
 - **program()** (13 connections) — `tools/run_tt_lan.py`
-- **run_hwtst_loop.py** (13 connections) — `tools/run_hwtst_loop.py`
 - *... and 116 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (22 shared connections)
-- [Community 3](Community_3.md) (20 shared connections)
+- [Community 562](Community_562.md) (53 shared connections)
 - [Community 327](Community_327.md) (19 shared connections)
+- [Community 59](Community_59.md) (15 shared connections)
 - [Community 140](Community_140.md) (13 shared connections)
-- [Community 349](Community_349.md) (13 shared connections)
-- [Community 59](Community_59.md) (12 shared connections)
-- [Community 562](Community_562.md) (12 shared connections)
-- [Community 51](Community_51.md) (7 shared connections)
-- [Community 172](Community_172.md) (5 shared connections)
-- [Community 176](Community_176.md) (4 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
+- [Community 3](Community_3.md) (11 shared connections)
+- [Community 252](Community_252.md) (8 shared connections)
+- [Community 42](Community_42.md) (5 shared connections)
+- [Community 549](Community_549.md) (4 shared connections)
+- [Community 172](Community_172.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 196](Community_196.md) (3 shared connections)
 - [Community 118](Community_118.md) (2 shared connections)
 
 ## Source Files
 
+- `tools/make_timing_probe.py`
 - `tools/make_tt_ram_probe.py`
 - `tools/make_tt_timing_probe.py`
 - `tools/run_cdrom.py`
@@ -68,7 +69,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 377 (75%)
+- EXTRACTED: 392 (75%)
 - INFERRED: 128 (25%)
 - AMBIGUOUS: 0 (0%)
 

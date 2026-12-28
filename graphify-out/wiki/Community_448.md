@@ -1,48 +1,40 @@
 # Community 448
 
-> 20 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Bench** (16 connections) — `tests/crossbar_logic.cpp`
-- **.setClock()** (8 connections) — `src/core/Crossbar.hpp`
-- **Edge** (4 connections) — `tests/crossbar_logic.cpp`
-- **.w8()** (4 connections) — `tests/crossbar_logic.cpp`
-- **.r8()** (4 connections) — `tests/crossbar_logic.cpp`
-- **.setFrame()** (3 connections) — `tests/crossbar_logic.cpp`
-- **.Bench()** (2 connections) — `tests/crossbar_logic.cpp`
-- **.w16()** (2 connections) — `tests/crossbar_logic.cpp`
-- **.counter()** (2 connections) — `tests/crossbar_logic.cpp`
-- **function** (2 connections)
-- **vector** (1 connections)
-- **armed** (1 connections) — `tests/crossbar_logic.cpp`
-- **date** (1 connections) — `tests/crossbar_logic.cpp`
-- **level** (1 connections) — `tests/crossbar_logic.cpp`
-- **snd** (1 connections) — `tests/crossbar_logic.cpp`
-- **edges** (1 connections) — `tests/crossbar_logic.cpp`
-- **ram** (1 connections) — `tests/crossbar_logic.cpp`
-- **t** (1 connections) — `tests/crossbar_logic.cpp`
-- **x** (1 connections) — `tests/crossbar_logic.cpp`
-- **Crossbar** (1 connections)
+- **PixelMap** (21 connections) — `src/core/BeamInspect.hpp`
+- **bytesPer16Pixels** (1 connections) — `src/core/BeamInspect.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/BeamInspect.hpp`
+- **deEndCycle** (1 connections) — `src/core/BeamInspect.hpp`
+- **deStartCycle** (1 connections) — `src/core/BeamInspect.hpp`
+- **displayLines** (1 connections) — `src/core/BeamInspect.hpp`
+- **firstLine** (1 connections) — `src/core/BeamInspect.hpp`
+- **height** (1 connections) — `src/core/BeamInspect.hpp`
+- **linesPerFrame** (1 connections) — `src/core/BeamInspect.hpp`
+- **pixelsPerCycle** (1 connections) — `src/core/BeamInspect.hpp`
+- **topRow** (1 connections) — `src/core/BeamInspect.hpp`
+- **valid** (1 connections) — `src/core/BeamInspect.hpp`
+- **visFirstCycle** (1 connections) — `src/core/BeamInspect.hpp`
+- **width** (1 connections) — `src/core/BeamInspect.hpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (5 shared connections)
-- [Community 97](Community_97.md) (2 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 218](Community_218.md) (1 shared connections)
+- [Community 454](Community_454.md) (2 shared connections)
+- [Community 438](Community_438.md) (2 shared connections)
+- [Community 889](Community_889.md) (2 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
-- `tests/crossbar_logic.cpp`
+- `src/core/BeamInspect.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (76%)
-- INFERRED: 8 (24%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

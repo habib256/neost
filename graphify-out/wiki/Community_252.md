@@ -1,62 +1,68 @@
 # Community 252
 
-> 76 nodes
+> 101 nodes
 
 ## Key Concepts
 
 - **run_steem.py** (35 connections) — `tools/run_steem.py`
-- **run_fat32.py** (25 connections) — `tools/run_fat32.py`
+- **threading** (17 connections)
+- **steem()** (15 connections) — `tools/run_steem.py`
+- **net_gateway80.py** (14 connections) — `tools/net_gateway80.py`
 - **steem_timing.py** (14 connections) — `tools/steem_timing.py`
-- **Asm** (12 connections) — `tools/steem_timing.py`
-- **main()** (11 connections) — `tools/run_fat32.py`
+- **make_icon.py** (13 connections) — `packaging/make_icon.py`
+- **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
 - **main()** (11 connections) — `tools/run_steem.py`
-- **test_program()** (9 connections) — `tools/run_fat32.py`
+- **main()** (9 connections) — `tools/run_closure_intro_guard.py`
 - **probe()** (9 connections) — `tools/run_steem.py`
+- **net_localdns.py** (9 connections) — `tools/net_localdns.py`
+- **handle()** (8 connections) — `tools/net_gateway80.py`
 - **dismiss_dialogs()** (8 connections) — `tools/run_steem.py`
 - **pil** (8 connections)
-- **build_disk()** (7 connections) — `tools/run_fat32.py`
-- **mtools()** (7 connections) — `tools/run_fat32.py`
+- **quiet()** (7 connections) — `tools/check_net_helpers.py`
 - **scan()** (7 connections) — `tools/run_steem.py`
 - **windows_report()** (7 connections) — `tools/run_steem.py`
-- **driver()** (6 connections) — `tools/run_fat32.py`
+- **DnsCases** (6 connections) — `tools/check_net_helpers.py`
 - **hatari()** (6 connections) — `tools/run_steem.py`
 - **signature()** (6 connections) — `tools/steem_timing.py`
-- **fsck()** (5 connections) — `tools/run_fat32.py`
-- **prg()** (5 connections) — `tools/run_fat32.py`
-- **neost()** (5 connections) — `tools/run_steem.py`
-- **report_timing()** (5 connections) — `tools/run_steem.py`
-- **watchdog()** (5 connections) — `tools/run_steem.py`
-- **run()** (4 connections) — `tools/run_fat32.py`
-- **skip()** (4 connections) — `tools/run_fat32.py`
-- **compare()** (4 connections) — `tools/run_steem.py`
-- *... and 51 more nodes in this community*
+- **GatewayCases** (5 connections) — `tools/check_net_helpers.py`
+- **main()** (5 connections) — `packaging/make_icon.py`
+- **query()** (5 connections) — `tools/check_net_helpers.py`
+- **local_peer()** (5 connections) — `tools/net_gateway80.py`
+- **read_head()** (5 connections) — `tools/net_gateway80.py`
+- *... and 76 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (12 shared connections)
-- [Community 696](Community_696.md) (11 shared connections)
-- [Community 349](Community_349.md) (9 shared connections)
+- [Community 562](Community_562.md) (40 shared connections)
 - [Community 37](Community_37.md) (8 shared connections)
-- [Community 562](Community_562.md) (7 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 51](Community_51.md) (3 shared connections)
-- [Community 176](Community_176.md) (2 shared connections)
-- [Community 172](Community_172.md) (2 shared connections)
+- [Community 204](Community_204.md) (8 shared connections)
+- [Community 565](Community_565.md) (7 shared connections)
+- [Community 42](Community_42.md) (5 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
+- [Community 59](Community_59.md) (4 shared connections)
+- [Community 549](Community_549.md) (3 shared connections)
+- [Community 143](Community_143.md) (3 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
 - [Community 118](Community_118.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
 
 ## Source Files
 
+- `packaging/make_icon.py`
 - `tools/check_compare_titles.py`
-- `tools/run_fat32.py`
+- `tools/check_net_helpers.py`
+- `tools/libretro_frontend.py`
+- `tools/net_gateway80.py`
+- `tools/net_localdns.py`
+- `tools/run_closure_intro_guard.py`
+- `tools/run_libretro.py`
 - `tools/run_steem.py`
 - `tools/steem_timing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 190 (96%)
-- INFERRED: 7 (4%)
+- EXTRACTED: 253 (94%)
+- INFERRED: 16 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

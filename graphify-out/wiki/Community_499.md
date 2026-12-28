@@ -1,39 +1,36 @@
 # Community 499
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Then** (13 connections) — `src/gui/App.hpp`
-- **workstationHold()** (8 connections) — `src/gui/WorkstationSession.cpp`
-- **logText()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **questionText()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **function** (1 connections)
-- **Apply** (1 connections) — `src/gui/App.hpp`
-- **Model** (1 connections) — `src/gui/App.hpp`
-- **None** (1 connections) — `src/gui/App.hpp`
-- **Quit** (1 connections) — `src/gui/App.hpp`
-- **Rom** (1 connections) — `src/gui/App.hpp`
-- **State** (1 connections) — `src/gui/App.hpp`
-- **Stay** (1 connections) — `src/gui/App.hpp`
+- **FileHandle** (14 connections) — `src/io/GemdosHd.hpp`
+- **FILE** (2 connections)
+- **actualName** (1 connections) — `src/io/GemdosHd.hpp`
+- **aliasOf** (1 connections) — `src/io/GemdosHd.hpp`
+- **basepage** (1 connections) — `src/io/GemdosHd.hpp`
+- **datime** (1 connections) — `src/io/GemdosHd.hpp`
+- **datimeSet** (1 connections) — `src/io/GemdosHd.hpp`
+- **deleted** (1 connections) — `src/io/GemdosHd.hpp`
+- **fp** (1 connections) — `src/io/GemdosHd.hpp`
+- **mode** (1 connections) — `src/io/GemdosHd.hpp`
+- **readOnly** (1 connections) — `src/io/GemdosHd.hpp`
+- **used** (1 connections) — `src/io/GemdosHd.hpp`
+- **written** (1 connections) — `src/io/GemdosHd.hpp`
 
 ## Relationships
 
-- [Community 381](Community_381.md) (7 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 17](Community_17.md) (2 shared connections)
+- [Community 702](Community_702.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
-- `src/gui/WorkstationSession.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (87%)
-- INFERRED: 3 (13%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,18 +1,26 @@
 # Community 170
 
-> 18 nodes
+> 26 nodes
 
 ## Key Concepts
 
 - **ModemPort** (15 connections) — `src/net/HayesModem.hpp`
-- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
+- **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
+- **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
+- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
 - **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
-- **Mfp** (3 connections)
-- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
+- **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
+- **function** (3 connections)
+- **Scc** (3 connections)
+- **ring_** (3 connections) — `src/net/HayesModem.cpp`
+- **.~SccModemPort()** (2 connections) — `src/net/HayesModem.cpp`
+- **.rxRoom()** (2 connections) — `src/net/HayesModem.cpp`
+- **.baud()** (2 connections) — `src/net/HayesModem.cpp`
+- **.dtr()** (2 connections) — `src/net/HayesModem.cpp`
 - **.setDcd()** (2 connections) — `src/net/HayesModem.hpp`
+- **unique_ptr** (2 connections)
 - **unique_ptr** (2 connections)
 - **.baud()** (1 connections) — `src/net/HayesModem.hpp`
 - **.rxRoom()** (1 connections) — `src/net/HayesModem.hpp`
@@ -21,18 +29,19 @@
 - **.setRi()** (1 connections) — `src/net/HayesModem.hpp`
 - **.~ModemPort()** (1 connections) — `src/net/HayesModem.hpp`
 - **Mfp** (1 connections)
-- **lines_** (1 connections) — `src/net/HayesModem.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 56](Community_56.md) (6 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 290](Community_290.md) (2 shared connections)
+- [Community 207](Community_207.md) (7 shared connections)
+- [Community 56](Community_56.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 705](Community_705.md) (2 shared connections)
+- [Community 371](Community_371.md) (2 shared connections)
+- [Community 69](Community_69.md) (2 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 - [Community 114](Community_114.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 705](Community_705.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
+- [Community 690](Community_690.md) (1 shared connections)
 
 ## Source Files
 
@@ -41,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 30 (88%)
-- INFERRED: 4 (12%)
+- EXTRACTED: 50 (89%)
+- INFERRED: 6 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

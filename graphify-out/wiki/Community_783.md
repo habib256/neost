@@ -4,12 +4,12 @@
 
 ## Key Concepts
 
-- **case_drive_overlay()** (12 connections) — `tools/run_libretro.py`
+- **case_drive_overlay()** (11 connections) — `tools/run_libretro.py`
 - **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
 - **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
 - **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
 - **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
-- **case_video_formats()** (7 connections) — `tools/run_libretro.py`
+- **case_video_formats()** (6 connections) — `tools/run_libretro.py`
 - **case_personal_save_floppy()** (5 connections) — `tools/run_libretro.py`
 - **_floppy_probe_result()** (5 connections) — `tools/run_libretro.py`
 - **_env()** (4 connections) — `tools/run_libretro.py`
@@ -31,8 +31,8 @@
 
 - [Community 646](Community_646.md) (13 shared connections)
 - [Community 118](Community_118.md) (5 shared connections)
-- [Community 37](Community_37.md) (4 shared connections)
 - [Community 32](Community_32.md) (4 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
 - [Community 140](Community_140.md) (1 shared connections)
 
 ## Source Files
@@ -41,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 51 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 51 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

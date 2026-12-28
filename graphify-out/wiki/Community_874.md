@@ -1,29 +1,31 @@
 # Community 874
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **SettingEntry** (5 connections) — `src/gui/SettingsIndex.hpp`
-- **settingMatches()** (4 connections) — `src/gui/SettingsIndex.hpp`
-- **label** (1 connections) — `src/gui/SettingsIndex.hpp`
-- **page** (1 connections) — `src/gui/SettingsIndex.hpp`
-- **words** (1 connections) — `src/gui/SettingsIndex.hpp`
+- **VideoRecorder::run()** (9 connections) — `src/gui/VideoRecorder.cpp`
+- **.audio()** (6 connections) — `src/util/AviWriter.hpp`
+- **.isOpen()** (3 connections) — `src/util/AviWriter.hpp`
+- **.bytes()** (2 connections) — `src/util/AviWriter.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
+- [Community 325](Community_325.md) (5 shared connections)
+- [Community 819](Community_819.md) (3 shared connections)
+- [Community 256](Community_256.md) (2 shared connections)
 - [Community 359](Community_359.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/SettingsIndex.hpp`
+- `src/gui/VideoRecorder.cpp`
+- `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (75%)
-- INFERRED: 2 (25%)
+- EXTRACTED: 8 (50%)
+- INFERRED: 8 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -7,11 +7,11 @@
 - **MoiraALU_cpp.h** (42 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **i64** (26 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **StrWriter::operator<<()** (20 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **NBIT()** (19 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **NBIT()** (20 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **Cond** (18 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **ZERO()** (17 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **StrWriter_cpp.h** (16 connections) — `extern/moira/Moira/StrWriter_cpp.h`
 - **CLIP()** (15 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **ZERO()** (14 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **DasmNumberFormat** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **sprintx()** (9 connections) — `extern/moira/Moira/StrWriter_cpp.h`
 - **Moira::shift()** (8 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
@@ -34,16 +34,16 @@
 ## Relationships
 
 - [Community 2](Community_2.md) (28 shared connections)
-- [Community 112](Community_112.md) (16 shared connections)
 - [Community 411](Community_411.md) (15 shared connections)
-- [Community 16](Community_16.md) (8 shared connections)
-- [Community 215](Community_215.md) (7 shared connections)
+- [Community 112](Community_112.md) (14 shared connections)
+- [Community 16](Community_16.md) (9 shared connections)
+- [Community 215](Community_215.md) (8 shared connections)
 - [Community 26](Community_26.md) (7 shared connections)
 - [Community 169](Community_169.md) (6 shared connections)
 - [Community 8](Community_8.md) (5 shared connections)
 - [Community 28](Community_28.md) (3 shared connections)
-- [Community 134](Community_134.md) (3 shared connections)
 - [Community 109](Community_109.md) (2 shared connections)
+- [Community 134](Community_134.md) (2 shared connections)
 - [Community 303](Community_303.md) (2 shared connections)
 
 ## Source Files
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 226 (89%)
-- INFERRED: 27 (11%)
+- EXTRACTED: 226 (90%)
+- INFERRED: 25 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

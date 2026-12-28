@@ -1,39 +1,31 @@
 # Community 747
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Memo** (12 connections) — `src/core/DisasmNav.hpp`
-- **Listing::Listing()** (4 connections) — `src/core/DisasmNav.cpp`
-- **.clear()** (4 connections) — `src/core/DisasmNav.hpp`
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **Decoder** (1 connections)
-- **dataWords** (1 connections) — `src/core/DisasmNav.hpp`
-- **kCap** (1 connections) — `src/core/DisasmNav.hpp`
-- **known** (1 connections) — `src/core/DisasmNav.hpp`
-- **uncertain** (1 connections) — `src/core/DisasmNav.hpp`
+- **Level** (12 connections) — `src/core/EmulationLevels.hpp`
+- **levelIsLow()** (2 connections) — `src/core/EmulationLevels.hpp`
+- **H1** (1 connections) — `src/core/EmulationLevels.hpp`
+- **H2** (1 connections) — `src/core/EmulationLevels.hpp`
+- **L0** (1 connections) — `src/core/EmulationLevels.hpp`
+- **L1** (1 connections) — `src/core/EmulationLevels.hpp`
+- **L2** (1 connections) — `src/core/EmulationLevels.hpp`
 
 ## Relationships
 
-- [Community 693](Community_693.md) (1 shared connections)
-- [Community 406](Community_406.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 587](Community_587.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
+- [Community 672](Community_672.md) (4 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 725](Community_725.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DisasmNav.cpp`
-- `src/core/DisasmNav.hpp`
+- `src/core/EmulationLevels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

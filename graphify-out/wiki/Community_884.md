@@ -1,24 +1,26 @@
 # Community 884
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Point** (3 connections) — `src/core/PaintModel.hpp`
-- **x** (1 connections) — `src/core/PaintModel.hpp`
-- **y** (1 connections) — `src/core/PaintModel.hpp`
+- **HardDiskSlots** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **acsi** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ide** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **scsi** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/PaintModel.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

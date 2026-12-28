@@ -26,10 +26,8 @@
 
 ## Relationships
 
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 747](Community_747.md) (1 shared connections)
-- [Community 647](Community_647.md) (1 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
+- [Community 373](Community_373.md) (2 shared connections)
 - [Community 98](Community_98.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 

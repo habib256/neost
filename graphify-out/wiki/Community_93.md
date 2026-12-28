@@ -1,6 +1,6 @@
 # Community 93
 
-> 39 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -21,40 +21,44 @@
 - **alsaBusAddress()** (5 connections) — `src/audio/MidiEndpoint.hpp`
 - **sameEndpoint()** (5 connections) — `src/audio/MidiEndpoint.hpp`
 - **vector** (5 connections)
+- **Bug hunt sur les travaux du 27-30 août : quatre bugs, quatre correctifs, quatre tests (2026-08-30)** (5 connections) — `CHANGELOG.md`
 - **endpoints()** (4 connections) — `src/audio/MidiAlsa.hpp`
 - **cardLongname()** (3 connections) — `src/audio/MidiAlsa.hpp`
+- **.closeDestinations()** (2 connections) — `src/audio/MidiOutHost.hpp`
 - **vector** (2 connections)
 - **size_t** (2 connections)
 - **uintptr_t** (2 connections)
 - **string** (1 connections)
-- **snd_seq_t** (1 connections)
-- **client** (1 connections) — `src/audio/MidiAlsa.hpp`
-- *... and 14 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (11 shared connections)
-- [Community 151](Community_151.md) (5 shared connections)
-- [Community 44](Community_44.md) (4 shared connections)
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 556](Community_556.md) (3 shared connections)
+- [Community 757](Community_757.md) (15 shared connections)
+- [Community 556](Community_556.md) (4 shared connections)
+- [Community 151](Community_151.md) (4 shared connections)
+- [Community 664](Community_664.md) (3 shared connections)
 - [Community 11](Community_11.md) (2 shared connections)
 - [Community 220](Community_220.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
-- [Community 531](Community_531.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 - [Community 676](Community_676.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/EXTENSIONS.md`
 - `src/audio/MidiAlsa.hpp`
 - `src/audio/MidiEndpoint.hpp`
+- `src/audio/MidiOutHost.hpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 83 (83%)
-- INFERRED: 17 (17%)
+- EXTRACTED: 85 (81%)
+- INFERRED: 20 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

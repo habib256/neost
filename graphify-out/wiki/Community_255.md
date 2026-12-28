@@ -1,12 +1,12 @@
 # Community 255
 
-> 20 nodes
+> 19 nodes
 
 ## Key Concepts
 
 - **run_heatmap_gestures.py** (15 connections) — `tools/run_heatmap_gestures.py`
-- **checks()** (7 connections) — `tools/run_heatmap_gestures.py`
 - **checks_more()** (7 connections) — `tools/run_heatmap_gestures.py`
+- **checks()** (6 connections) — `tools/run_heatmap_gestures.py`
 - **fnum()** (6 connections) — `tools/run_heatmap_gestures.py`
 - **scenario()** (5 connections) — `tools/run_heatmap_gestures.py`
 - **main()** (4 connections) — `tools/run_heatmap_gestures.py`
@@ -17,7 +17,6 @@
 - **pair()** (2 connections) — `tools/run_heatmap_gestures.py`
 - **pair()** (2 connections) — `tools/run_heatmap_gestures.py`
 - **parse()** (2 connections) — `tools/run_heatmap_gestures.py`
-- **.setUpClass()** (2 connections) — `tools/test_timing_oracle.py`
 - **near()** (1 connections) — `tools/run_heatmap_gestures.py`
 - **near()** (1 connections) — `tools/run_heatmap_gestures.py`
 - **menu()** (1 connections) — `tools/run_heatmap_gestures.py`
@@ -27,22 +26,18 @@
 
 ## Relationships
 
-- [Community 696](Community_696.md) (4 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 562](Community_562.md) (1 shared connections)
+- [Community 562](Community_562.md) (5 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/run_heatmap_gestures.py`
-- `tools/test_timing_oracle.py`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 37 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,27 +1,36 @@
 # Community 875
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **writePpm()** (2 connections) — `src/headless/Observe.hpp`
+- **Dsp56001Core.hpp** (10 connections) — `src/io/Dsp56001Core.hpp`
+- **Dsp56001Disasm.cpp** (6 connections) — `src/io/Dsp56001Disasm.cpp`
+- **Dsp56001::disassemble()** (2 connections) — `src/io/Dsp56001Disasm.cpp`
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 352](Community_352.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 120](Community_120.md) (1 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 307](Community_307.md) (1 shared connections)
+- [Community 77](Community_77.md) (1 shared connections)
+- [Community 33](Community_33.md) (1 shared connections)
+- [Community 386](Community_386.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 799](Community_799.md) (1 shared connections)
+- [Community 31](Community_31.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/headless/Observe.hpp`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Disasm.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (50%)
-- INFERRED: 2 (50%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

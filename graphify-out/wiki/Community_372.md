@@ -1,11 +1,12 @@
 # Community 372
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
 - **Station de travail NeoST** (8 connections) — `docs/WORKSTATION.md`
 - **Profil NeoST Workstation** (6 connections) — `docs/WORKSTATION.md`
+- **Ocean dans le navigateur** (2 connections) — `docs/WORKSTATION.md`
 - **Provenance et vérification** (2 connections) — `docs/WORKSTATION.md`
 - **Bureau FreeMiNT avec XaAES** (1 connections) — `docs/WORKSTATION.md`
 - **Contrat et limites** (1 connections) — `docs/WORKSTATION.md`
@@ -29,8 +30,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 13 (87%)
+- INFERRED: 2 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

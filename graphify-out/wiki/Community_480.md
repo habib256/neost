@@ -1,18 +1,16 @@
 # Community 480
 
-> 25 nodes
+> 23 nodes
 
 ## Key Concepts
 
 - **Sources de test relevées sur le fer** (14 connections) — `docs/HARDWARE_SOURCES.md`
 - **Débits et mesures du TT et du Falcon** (5 connections) — `docs/HARDWARE_SOURCES.md`
-- **Avant de changer un grade** (4 connections) — `docs/HARDWARE_SOURCES.md`
 - **Trois relevés ST/STE nouveaux départagent déjà NeoST et Hatari** (4 connections) — `docs/HARDWARE_SOURCES.md`
 - **Relevés recueillis dans les fils (2026-12-10)** (3 connections) — `docs/HARDWARE_SOURCES.md`
 - **CENTEK, GemBench et les notes de crossbar.c** (2 connections) — `docs/HARDWARE_SOURCES.md`
 - **Le son : loi de volume YM et fréquence DMA** (2 connections) — `docs/HARDWARE_SOURCES.md`
 - **Les captures OSSC des bordures d'overscan** (2 connections) — `docs/HARDWARE_SOURCES.md`
-- **Retrouver une preuve** (2 connections) — `docs/HARDWARE_SOURCES.md`
 - **Autres tests du blitter, relevés sur le fer** (1 connections) — `docs/HARDWARE_SOURCES.md`
 - **Ce qui manque presque partout : le binaire, la licence ou le fer** (1 connections) — `docs/HARDWARE_SOURCES.md`
 - **Conclusion** (1 connections) — `docs/HARDWARE_SOURCES.md`
@@ -32,12 +30,10 @@
 
 ## Relationships
 
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
-- [Community 846](Community_846.md) (1 shared connections)
 - [Community 151](Community_151.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 203](Community_203.md) (1 shared connections)
+- [Community 677](Community_677.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 26 (87%)
-- INFERRED: 4 (13%)
+- EXTRACTED: 25 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,36 +1,40 @@
 # Community 418
 
-> 12 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Result** (7 connections) — `src/core/PaintModel.hpp`
-- **PaletteEdit** (6 connections) — `src/core/PaintModel.hpp`
-- **Pattern** (4 connections) — `src/core/PaintModel.hpp`
-- **array** (2 connections)
-- **optional** (2 connections)
-- **done** (1 connections) — `src/core/PaintModel.hpp`
-- **kept** (1 connections) — `src/core/PaintModel.hpp`
-- **palette** (1 connections) — `src/core/PaintModel.hpp`
-- **restored** (1 connections) — `src/core/PaintModel.hpp`
-- **after** (1 connections) — `src/core/PaintModel.hpp`
-- **before** (1 connections) — `src/core/PaintModel.hpp`
-- **rows** (1 connections) — `src/core/PaintModel.hpp`
+- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.ready()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.monitorDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.rxDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.warm()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **initializer_list** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_monitor_logic.cpp`
 
 ## Relationships
 
-- [Community 185](Community_185.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 746](Community_746.md) (1 shared connections)
+- [Community 593](Community_593.md) (5 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/PaintModel.hpp`
+- `tests/ikbd_monitor_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (74%)
+- INFERRED: 6 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

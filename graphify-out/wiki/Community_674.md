@@ -1,6 +1,6 @@
 # Community 674
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **readFloppyCatalog()** (6 connections) — `src/io/FloppyCatalog.cpp`
 - **upper()** (6 connections) — `src/io/FloppyCatalog.cpp`
 - **string** (5 connections)
-- **etherNecDriverOnFloppy()** (4 connections) — `src/io/FloppyCatalog.cpp`
 - **isProgram()** (4 connections) — `src/io/FloppyCatalog.cpp`
 - **isUtility()** (4 connections) — `src/io/FloppyCatalog.cpp`
 - **parseEntry()** (3 connections) — `src/io/FloppyCatalog.cpp`
@@ -19,11 +18,11 @@
 
 ## Relationships
 
-- [Community 654](Community_654.md) (4 shared connections)
+- [Community 654](Community_654.md) (3 shared connections)
 - [Community 757](Community_757.md) (3 shared connections)
-- [Community 676](Community_676.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
+- [Community 676](Community_676.md) (2 shared connections)
+- [Community 551](Community_551.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 - [Community 663](Community_663.md) (1 shared connections)
 
 ## Source Files
@@ -33,8 +32,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 32 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 31 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

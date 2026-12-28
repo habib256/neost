@@ -1,38 +1,35 @@
 # Community 538
 
-> 14 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Paquet Android** (14 connections) — `packaging/android/README.md`
-- **Le menu, décalqué de la borne** (3 connections) — `packaging/android/README.md`
-- **Ce que c'est (et ce que ce n'est pas)** (1 connections) — `packaging/android/README.md`
-- **Construire** (1 connections) — `packaging/android/README.md`
-- **Données embarquées, et la licence** (1 connections) — `packaging/android/README.md`
-- **Essayer sur l'émulateur Android** (1 connections) — `packaging/android/README.md`
-- **Mises à jour de l'APK et données déballées** (1 connections) — `packaging/android/README.md`
-- **Où mettre ses disquettes** (1 connections) — `packaging/android/README.md`
-- **Pages de 16 Ko (Android 15)** (1 connections) — `packaging/android/README.md`
-- **Reste à faire** (1 connections) — `packaging/android/README.md`
-- **Signature** (1 connections) — `packaging/android/README.md`
-- **Trois pièges rencontrés** (1 connections) — `packaging/android/README.md`
-- **Voir le menu sans téléphone** (1 connections) — `packaging/android/README.md`
-- **Vérifier sans appareil** (1 connections) — `packaging/android/README.md`
+- **HeldKeys** (8 connections) — `src/gui/StKeys.hpp`
+- **DesktopKeyboard** (6 connections) — `src/gui/StKeys.hpp`
+- **.event()** (5 connections) — `src/gui/StKeys.hpp`
+- **.onScreen()** (2 connections) — `src/gui/StKeys.hpp`
+- **.physical()** (2 connections) — `src/gui/StKeys.hpp`
+- **.press()** (2 connections) — `src/gui/StKeys.hpp`
+- **.held()** (1 connections) — `src/gui/StKeys.hpp`
+- **.release()** (1 connections) — `src/gui/StKeys.hpp`
+- **array** (1 connections)
+- **KeyCount** (1 connections)
+- **held_** (1 connections) — `src/gui/StKeys.hpp`
 
 ## Relationships
 
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 781](Community_781.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 556](Community_556.md) (1 shared connections)
 
 ## Source Files
 
-- `packaging/android/README.md`
+- `src/gui/StKeys.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 17 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

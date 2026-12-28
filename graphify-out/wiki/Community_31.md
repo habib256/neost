@@ -1,14 +1,19 @@
 # Community 31
 
-> 429 nodes
+> 435 nodes
 
 ## Key Concepts
 
 - **Dsp56001::Core** (875 connections) — `src/io/Dsp56001Core.hpp`
 - **Dsp56001::Core::opcode8h_0()** (12 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::ssiIntRun()** (8 connections) — `src/io/Dsp56001.cpp`
 - **Dsp56001::Core::dsp_pm_2()** (5 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::dsp_pm_4()** (4 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::dsp_update_rn()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **.dsp_core_ssi_Receive_SC0()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_Receive_SC1()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_Receive_SC2()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_Receive_SCK()** (3 connections) — `src/io/Dsp56001Core.hpp`
 - **.periphRun()** (3 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_enddo()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_illegal()** (2 connections) — `src/io/Dsp56001Core.hpp`
@@ -24,12 +29,7 @@
 - **.dsp_swi()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_undefined()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_update_rn_bitreverse()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_update_rn_modulo()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_wait()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.sciRun()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.ssiIntRun()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **Dsp56001::Core::dsp_add56()** (2 connections) — `src/io/Dsp56001Ops.cpp`
-- *... and 404 more nodes in this community*
+- *... and 410 more nodes in this community*
 
 ## Relationships
 
@@ -38,7 +38,7 @@
 - [Community 77](Community_77.md) (82 shared connections)
 - [Community 386](Community_386.md) (47 shared connections)
 - [Community 799](Community_799.md) (7 shared connections)
-- [Community 778](Community_778.md) (1 shared connections)
+- [Community 875](Community_875.md) (1 shared connections)
 - [Community 393](Community_393.md) (1 shared connections)
 - [Community 310](Community_310.md) (1 shared connections)
 - [Community 421](Community_421.md) (1 shared connections)
@@ -46,13 +46,14 @@
 
 ## Source Files
 
+- `src/io/Dsp56001.cpp`
 - `src/io/Dsp56001Core.hpp`
 - `src/io/Dsp56001Ops.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 947 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 954 (100%)
+- INFERRED: 4 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

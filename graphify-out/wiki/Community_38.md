@@ -1,71 +1,67 @@
 # Community 38
 
-> 96 nodes
+> 70 nodes
 
 ## Key Concepts
 
+- **.reset()** (76 connections) — `src/core/Machine.hpp`
 - **Moira — copie vendorisée (fork NeoST)** (44 connections) — `extern/moira/NEOST_VENDOR.md`
-- **willInterrupt()** (13 connections) — `src/core/Cpu68k.cpp`
-- **DataCycle** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **NeostMoira** (12 connections) — `src/core/Cpu68k.cpp`
-- **Patches de NeoST à vérifier à chaque import** (11 connections) — `docs/CPU_SWAP_GATE.md`
-- **illegalOpcodeHook()** (10 connections) — `extern/moira/Moira/MoiraInterface.h`
-- **Convergence Moira ↔ WinUAE — chantier « full timing-engine » (beam-sync)** (10 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- **ByteReader** (9 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **bus030_logic.cpp** (30 connections) — `tests/bus030_logic.cpp`
+- **stepTimes()** (23 connections) — `tests/bus030_logic.cpp`
+- **testBus030Cycles()** (23 connections) — `tests/bus030_logic.cpp`
+- **romWith()** (22 connections) — `tests/bus030_logic.cpp`
+- **expect()** (20 connections) — `tests/bus030_logic.cpp`
+- **Patches de NeoST à vérifier à chaque import** (13 connections) — `docs/CPU_SWAP_GATE.md`
+- **testFalconDspStreamResume()** (12 connections) — `tests/bus030_logic.cpp`
+- **testFalconCasMovesChk()** (11 connections) — `tests/bus030_logic.cpp`
+- **testFalconMoveCache()** (10 connections) — `tests/bus030_logic.cpp`
+- **testTtSubroutineStack()** (10 connections) — `tests/bus030_logic.cpp`
+- **testAciaEClock()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconDspWordRead()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFamilies()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFieaCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFullFormatCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconOperands()** (9 connections) — `tests/bus030_logic.cpp`
+- **testTtImmediateRegister()** (9 connections) — `tests/bus030_logic.cpp`
 - **Méthodes surchargées** (9 connections) — `docs/CPU_SWAP_GATE.md`
-- **ByteWriter** (8 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **Import pour la 0.7.0** (8 connections) — `extern/moira/NEOST_VENDOR.md`
-- **cback()** (7 connections) — `src/core/Cpu68k.cpp`
-- **Ce que NeoST attend du cœur** (7 connections) — `docs/CPU_SWAP_GATE.md`
-- **7. Le 68040 générique du Falcon (2026-12-05)** (7 connections) — `docs/HYPOTHESES_ST.md`
-- **MC68030 : délégué `cback`, rafale de remplissage acquittée par le système (2026-12-04)** (7 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`** (7 connections) — `extern/moira/NEOST_VENDOR.md`
-- **WriteBacks** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.execute()** (6 connections) — `extern/moira/Moira/Moira.h`
-- **Membres internes touchés** (6 connections) — `docs/CPU_SWAP_GATE.md`
-- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.coreChecksum()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
-- **ciin()** (5 connections) — `src/core/Cpu68k.cpp`
-- **watchAddress()** (5 connections) — `src/core/Cpu68k.cpp`
-- **9. 🔁 Suivi du cœur et questions du 68000** (5 connections) — `TODO.md`
-- *... and 71 more nodes in this community*
+- **testFalcon()** (8 connections) — `tests/bus030_logic.cpp`
+- **testFalconCacheCase()** (8 connections) — `tests/bus030_logic.cpp`
+- **testFalconFullFormatWordDisplacement()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTt()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTtCompareDisplacement()** (8 connections) — `tests/bus030_logic.cpp`
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [Community 26](Community_26.md) (11 shared connections)
-- [Community 27](Community_27.md) (10 shared connections)
-- [Community 292](Community_292.md) (9 shared connections)
-- [Community 2](Community_2.md) (8 shared connections)
-- [Community 16](Community_16.md) (8 shared connections)
-- [Community 54](Community_54.md) (8 shared connections)
-- [Community 28](Community_28.md) (7 shared connections)
-- [Community 391](Community_391.md) (6 shared connections)
-- [Community 19](Community_19.md) (5 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 411](Community_411.md) (3 shared connections)
+- [Community 10](Community_10.md) (30 shared connections)
+- [Community 27](Community_27.md) (16 shared connections)
+- [Community 151](Community_151.md) (10 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 26](Community_26.md) (6 shared connections)
+- [Community 7](Community_7.md) (5 shared connections)
+- [Community 593](Community_593.md) (5 shared connections)
+- [Community 97](Community_97.md) (5 shared connections)
+- [Community 16](Community_16.md) (5 shared connections)
+- [Community 391](Community_391.md) (5 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 2](Community_2.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `TODO.md`
 - `docs/CPU_SWAP_GATE.md`
-- `docs/HYPOTHESES_ST.md`
-- `docs/IMPLEMENTED.md`
-- `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraInterface.h`
-- `extern/moira/Moira/MoiraSerialization.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `docs/FALCON_BRINGUP.md`
 - `extern/moira/NEOST_VENDOR.md`
 - `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/io/Ikbd.hpp`
+- `tests/bus030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 140 (57%)
-- INFERRED: 107 (43%)
+- EXTRACTED: 183 (53%)
+- INFERRED: 161 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---
