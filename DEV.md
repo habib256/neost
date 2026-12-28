@@ -1239,7 +1239,10 @@ disquettes restent privés. Les parcours absents figurent au bilan.
 
 Pour tester les menus, préférer le serveur X virtuel de la CI. Avec `--run-frames N`
 positif et `--heat-at` ou `--no-config`, hors borne, GLFW crée une fenêtre invisible
-sans focus et miniaudio utilise un périphérique nul. Le rendu garde un contexte OpenGL
+sans focus. Avec `--run-frames N` positif ou `--heat-at`, même avec une fenêtre visible, le son de l’Atari
+alimente un périphérique nul. La capture vidéo conserve sa piste audio. Les bruits du lecteur ne prennent
+aucune sortie hôte, même après un changement de jeu d’échantillons. Le synthétiseur MIDI du système et les
+ports MIDI de sortie de l’hôte restent fermés. Le rendu garde un contexte OpenGL
 et demande encore un serveur graphique. Avec un binaire plus ancien, le même script
 peut ouvrir une fenêtre sur le bureau.
 

@@ -691,7 +691,9 @@ void App::midiOutApply() {
     uint32_t& audioRate = A.audioRate;
     // Synthé GM intégré : DLSMusicDevice quand l'OS en a un (macOS), sinon le
     // TinySoundFont vendorisé, mixé dans la sortie comme le MT-32 (cf. GmSynth.hpp).
-    if (cfg.midiOutGm) {
+    // Le synthé système et les ports MIDI ont une sortie indépendante de miniaudio.
+    // Le harnais conserve les réglages et laisse les synthés mixés en interne alimenter la capture.
+    if (cfg.midiOutGm && !(A.silentRun && MidiOutHost::synthAvailable())) {
         if (MidiOutHost::synthAvailable()) { if (!midiOut.openSynth()) cfg.midiOutGm = false; }
         else if (!gm.isOpen() && !gm.open(resolveData(cfg.gmSoundFont, exeDir), audioRate)) {
             A.addStateMsg("GM synth: " + gm.lastError(), 300);
@@ -699,7 +701,7 @@ void App::midiOutApply() {
             cfg.midiOutGm = false;
         }
     } else { midiOut.closeSynth(); gm.close(); }
-    if (cfg.midiOutPort) {
+    if (cfg.midiOutPort && !A.silentRun) {
         if (!midiOut.openVirtualPort()) {
             cfg.midiOutPort = false;
             A.addStateMsg("MIDI OUT: cannot create the CoreMIDI port (see console)", 300);
@@ -712,7 +714,8 @@ void App::midiOutApply() {
     {
         std::vector<MidiOutHost::Dest> want;
         want.reserve(cfg.midiOutDevices.size());
-        for (const auto& d : cfg.midiOutDevices) want.push_back({d.name, d.channels, d.uid});
+        if (!A.silentRun)
+            for (const auto& d : cfg.midiOutDevices) want.push_back({d.name, d.channels, d.uid});
         midiOut.setDestinations(want);
     }
     if (cfg.midiOutMt32) {

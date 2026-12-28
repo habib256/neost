@@ -745,6 +745,10 @@ def run(gui, name, commands, expected, forbidden):
     errors = [l for l in log.splitlines() if "FAILED" in l and not any(e in l for e in EXPECTED_FAILED)]
     if "[harness] offscreen rendering, virtual audio" not in log:
         errors.append("le harnais n'a pas activé le rendu hors écran")
+    if "(null output)" not in log or "(machine output)" in log:
+        errors.append("la sortie audio de l'Atari doit rester virtuelle")
+    if "[DriveSound] Silent run, no output device" not in log or "Independent mechanical effects output ready" in log:
+        errors.append("les bruits du lecteur doivent rester sans sortie hôte")
     if done.returncode:
         errors.append(f"code {done.returncode}")
     if "journey-end" not in log.replace("script: state journey-end", ""):

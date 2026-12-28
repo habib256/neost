@@ -8,6 +8,10 @@ l'ordre inverse. Version courante : **0.8.0**.
 
 ## Depuis la 0.8.0
 
+- **Tests silencieux (2026-12-28)**. Les parcours pilotés du bureau avec `--run-frames` ou `--heat-at` ne jouent
+  plus les bruits de disquette sur les haut-parleurs. Les sorties MIDI de l’hôte restent fermées et les captures
+  vidéo conservent le son de l’Atari.
+
 - **68030 : champs de bits, CHK, CHK2, CMP2, CAS, CAS2 et MOVES (2026-12-28)**. Leurs durées suivent les tableaux du manuel de Motorola, sur TT et
   Falcon. Elles gardaient celles du 68020 : `BFTST` sur registre prenait 6 horloges au lieu de 8. Le manuel indique un maximum de 24 horloges en cache pour `CAS2`, que la comparaison réussisse ou échoue.
 
