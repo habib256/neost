@@ -1,9 +1,10 @@
 # Community 673
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
+- **TosInstall.cpp** (19 connections) — `src/gui/TosInstall.cpp`
 - **drawTosInstall()** (6 connections) — `src/gui/TosInstall.cpp`
 - **installDroppedTos()** (5 connections) — `src/gui/TosInstall.cpp`
 - **userRomsDir()** (5 connections) — `src/gui/TosInstall.cpp`
@@ -15,12 +16,15 @@
 
 ## Relationships
 
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
+- [Community 853](Community_853.md) (4 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
 - [Community 98](Community_98.md) (1 shared connections)
 - [Community 49](Community_49.md) (1 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
+- [Community 679](Community_679.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
@@ -28,8 +32,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 18 (82%)
-- INFERRED: 4 (18%)
+- EXTRACTED: 32 (89%)
+- INFERRED: 4 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,60 +1,61 @@
 # Community 353
 
-> 34 nodes
+> 62 nodes
 
 ## Key Concepts
 
+- **Videl.cpp** (70 connections) — `src/core/Videl.cpp`
 - **.ramOccupation()** (16 connections) — `src/core/Videl.hpp`
 - **LineMode** (15 connections) — `src/core/Videl.hpp`
 - **.renderPixels()** (13 connections) — `src/core/Videl.hpp`
+- **.renderRow()** (12 connections) — `src/core/Videl.hpp`
 - **.currentMode()** (10 connections) — `src/core/Videl.hpp`
+- **.read8()** (10 connections) — `src/core/Videl.hpp`
 - **.borderColor()** (9 connections) — `src/core/Videl.hpp`
 - **.buildColors()** (9 connections) — `src/core/Videl.hpp`
+- **VIDEL — `Videl.cpp` ↔ `falcon/videl.c` @ a03cd7c3 (ne pas réaligner)** (9 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.bppOf()** (8 connections) — `src/core/Videl.hpp`
 - **.lineFetch()** (8 connections) — `src/core/Videl.hpp`
+- **.lineSpan()** (8 connections) — `src/core/Videl.hpp`
 - **Videl::counter()** (8 connections) — `src/core/Videl.cpp`
+- **Videl::paintBorders()** (8 connections) — `src/core/Videl.cpp`
+- **.cyclesPerPixel()** (7 connections) — `src/core/Videl.hpp`
+- **.logPalette()** (7 connections) — `src/core/Videl.hpp`
+- **fill()** (7 connections) — `src/core/Videl.cpp`
 - **beam_** (7 connections) — `src/core/Videl.hpp`
+- **.divider()** (6 connections) — `src/core/Videl.hpp`
 - **.lineAddress()** (6 connections) — `src/core/Videl.hpp`
 - **.lineAdvance()** (6 connections) — `src/core/Videl.hpp`
+- **.lineDisplayed()** (6 connections) — `src/core/Videl.hpp`
 - **.locate()** (6 connections) — `src/core/Videl.hpp`
-- **.ramWait16()** (5 connections) — `src/core/Videl.hpp`
-- **Videl::logBorder()** (5 connections) — `src/core/Videl.cpp`
-- **Rafales vidéo en ST-RAM** (5 connections) — `docs/BUS_FALCON_MESURES.md`
-- **.beamInDe()** (4 connections) — `src/core/Videl.hpp`
-- **.falconArgb()** (4 connections) — `src/core/Videl.hpp`
-- **Videl::bpp()** (4 connections) — `src/core/Videl.cpp`
-- **Videl::latchMode()** (4 connections) — `src/core/Videl.cpp`
-- **Videl::currentMode()** (3 connections) — `src/core/Videl.cpp`
-- **Videl::repaintLate()** (3 connections) — `src/core/Videl.cpp`
-- **steToArgb()** (3 connections) — `src/core/Videl.cpp`
-- **Dates des demandes** (3 connections) — `docs/BUS_FALCON_MESURES.md`
-- **array** (1 connections)
-- *... and 9 more nodes in this community*
+- **.paintBorderSpan()** (6 connections) — `src/core/Videl.hpp`
+- *... and 37 more nodes in this community*
 
 ## Relationships
 
-- [Community 533](Community_533.md) (26 shared connections)
-- [Community 82](Community_82.md) (22 shared connections)
-- [Community 284](Community_284.md) (10 shared connections)
-- [Community 543](Community_543.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 846](Community_846.md) (1 shared connections)
-- [Community 410](Community_410.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 834](Community_834.md) (1 shared connections)
-- [Community 629](Community_629.md) (1 shared connections)
+- [Community 82](Community_82.md) (50 shared connections)
+- [Community 284](Community_284.md) (18 shared connections)
+- [Community 533](Community_533.md) (15 shared connections)
+- [Community 539](Community_539.md) (7 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 543](Community_543.md) (3 shared connections)
+- [Community 613](Community_613.md) (3 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 410](Community_410.md) (2 shared connections)
+- [Community 846](Community_846.md) (2 shared connections)
+- [Community 154](Community_154.md) (2 shared connections)
+- [Community 778](Community_778.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/BUS_FALCON_MESURES.md`
+- `docs/HATARI_DIVERGENCES.md`
 - `src/core/Videl.cpp`
 - `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 78 (64%)
-- INFERRED: 43 (36%)
+- EXTRACTED: 175 (68%)
+- INFERRED: 82 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

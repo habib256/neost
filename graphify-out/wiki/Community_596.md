@@ -1,35 +1,43 @@
 # Community 596
 
-> 11 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/ikbd_acia_reset_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_acia_reset_logic.cpp`
-- **.status()** (2 connections) — `tests/ikbd_acia_reset_logic.cpp`
-- **.data()** (2 connections) — `tests/ikbd_acia_reset_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_acia_reset_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_acia_reset_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_acia_reset_logic.cpp`
-- **scheduler** (1 connections) — `tests/ikbd_acia_reset_logic.cpp`
+- **stx_raw_track_overlay_logic.cpp** (24 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **testStxRawTrackOverlay()** (9 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **Checks** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **checkDump()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **writeImage()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **vector** (5 connections)
+- **dumpTrack()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **put16()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **put32()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **writeSector()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **checksum()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **fieldChecksum()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.equal()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **main()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **path** (1 connections)
+- **count** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **failures** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 899](Community_899.md) (6 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 229](Community_229.md) (4 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_acia_reset_logic.cpp`
+- `tests/stx_raw_track_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 50 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

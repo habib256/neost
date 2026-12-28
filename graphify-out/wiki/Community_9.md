@@ -1,63 +1,78 @@
 # Community 9
 
-> 50 nodes
+> 116 nodes
 
 ## Key Concepts
 
-- **.code()** (77 connections) — `tools/run_falcon_dsp.py`
-- **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
-- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
-- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
-- **make_spec512_test.py** (9 connections) — `tools/make_spec512_test.py`
-- **make_vblank_test.py** (8 connections) — `tools/make_vblank_test.py`
-- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
-- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
-- **w()** (5 connections) — `tools/make_vblank_test.py`
-- **delay()** (4 connections) — `tools/make_blankline_test.py`
-- **relative()** (4 connections) — `tools/make_blankline_test.py`
-- **w()** (4 connections) — `tools/make_poll_entry_test.py`
-- **w()** (4 connections) — `tools/make_poll_test.py`
-- **delay()** (4 connections) — `tools/make_vblank_test.py`
-- **relative()** (4 connections) — `tools/make_vblank_test.py`
-- **label()** (3 connections) — `tools/make_blankline_test.py`
-- **w()** (3 connections) — `tools/make_blankline_test.py`
-- **dbra()** (3 connections) — `tools/make_freqswitch_test.py`
-- **w()** (3 connections) — `tools/make_freqswitch_test.py`
-- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
-- **dbra()** (3 connections) — `tools/make_poll_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_test.py`
-- **delay()** (3 connections) — `tools/make_rtl_screen.py`
-- **w()** (3 connections) — `tools/make_rtl_screen.py`
-- *... and 25 more nodes in this community*
+- **main()** (286 connections) — `tests/selftest_logic.cpp`
+- **selftest_logic.cpp** (137 connections) — `tests/selftest_logic.cpp`
+- **testTosImageLoad()** (63 connections) — `tests/selftest_logic.cpp`
+- **.hardReset()** (58 connections) — `src/core/Machine.hpp`
+- **checkBool()** (58 connections) — `tests/selftest_logic.cpp`
+- **.write8()** (44 connections) — `src/core/YM2149.hpp`
+- **.run()** (37 connections) — `src/core/Cpu68k.hpp`
+- **checkStr()** (27 connections) — `tests/selftest_logic.cpp`
+- **.saveState()** (25 connections) — `src/core/Machine.hpp`
+- **Disquette (FDC WD1772 + DMA)** (24 connections) — `docs/IMPLEMENTED.md`
+- **checkInt()** (23 connections) — `tests/selftest_logic.cpp`
+- **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
+- **testFalcon040Profile()** (21 connections) — `tests/selftest_logic.cpp`
+- **Audio** (21 connections) — `docs/IMPLEMENTED.md`
+- **.read32()** (20 connections) — `src/core/Bus.hpp`
+- **testMidiZones()** (18 connections) — `tests/selftest_logic.cpp`
+- **.setTtRamSize()** (16 connections) — `src/core/Machine.hpp`
+- **switchRom()** (16 connections) — `src/android/main_android.cpp`
+- **testDataCycle030()** (15 connections) — `tests/selftest_logic.cpp`
+- **testDataCycleNested030()** (15 connections) — `tests/selftest_logic.cpp`
+- **.synthesizeFrame()** (14 connections) — `src/core/YM2149.hpp`
+- **.setClocks()** (13 connections) — `src/core/Machine.hpp`
+- **testYmDacContinuity()** (13 connections) — `tests/selftest_logic.cpp`
+- **testTtCback()** (13 connections) — `tests/tt_ciin_logic.cpp`
+- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
+- *... and 91 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (48 shared connections)
-- [Community 181](Community_181.md) (11 shared connections)
-- [Community 562](Community_562.md) (6 shared connections)
-- [Community 108](Community_108.md) (4 shared connections)
-- [Community 739](Community_739.md) (4 shared connections)
-- [Community 740](Community_740.md) (4 shared connections)
-- [Community 424](Community_424.md) (2 shared connections)
-- [Community 794](Community_794.md) (2 shared connections)
-- [Community 845](Community_845.md) (1 shared connections)
+- [Community 593](Community_593.md) (64 shared connections)
+- [Community 505](Community_505.md) (47 shared connections)
+- [Community 899](Community_899.md) (39 shared connections)
+- [Community 20](Community_20.md) (36 shared connections)
+- [Community 10](Community_10.md) (34 shared connections)
+- [Community 757](Community_757.md) (34 shared connections)
+- [Community 802](Community_802.md) (29 shared connections)
+- [Community 27](Community_27.md) (25 shared connections)
+- [Community 48](Community_48.md) (21 shared connections)
+- [Community 102](Community_102.md) (20 shared connections)
+- [Community 292](Community_292.md) (19 shared connections)
+- [Community 127](Community_127.md) (18 shared connections)
 
 ## Source Files
 
-- `tools/make_blankline_test.py`
-- `tools/make_freqswitch_test.py`
-- `tools/make_poll_entry_test.py`
-- `tools/make_poll_test.py`
-- `tools/make_rtl_screen.py`
-- `tools/make_spec512_test.py`
-- `tools/make_vblank_test.py`
-- `tools/run_falcon_dsp.py`
+- `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
+- `docs/REFERENCE_LADDER.md`
+- `src/android/main_android.cpp`
+- `src/audio/MidiInHost.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/Machine.hpp`
+- `src/core/YM2149.hpp`
+- `src/gui/StKeysSymbolic.cpp`
+- `src/io/Mfp.hpp`
+- `tests/acia_vpa_wait_logic.cpp`
+- `tests/blitter_rmw_logic.cpp`
+- `tests/blitter_share_gap_logic.cpp`
+- `tests/dio_ste_logic.cpp`
+- `tests/ikbd_clock_rate_logic.cpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
+- `tests/ikbd_held_logic.cpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (53%)
-- INFERRED: 76 (47%)
+- EXTRACTED: 449 (39%)
+- INFERRED: 710 (61%)
 - AMBIGUOUS: 0 (0%)
 
 ---

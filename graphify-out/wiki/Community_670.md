@@ -1,29 +1,39 @@
 # Community 670
 
-> 7 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **CPpmd7_Context_** (7 connections) — `extern/lzma/Ppmd7.h`
-- **CPpmd7_Context_Ref** (1 connections)
-- **NumStats** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Suffix** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Union2** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Union4** (1 connections) — `extern/lzma/Ppmd7.h`
-- **UInt16** (1 connections)
+- **testFpuTiming()** (10 connections) — `tests/fpu_timing_logic.cpp`
+- **fpu_timing_logic.cpp** (10 connections) — `tests/fpu_timing_logic.cpp`
+- **example()** (7 connections) — `tests/fpu_timing_logic.cpp`
+- **typical()** (5 connections) — `tests/fpu_timing_logic.cpp`
+- **Timeline** (4 connections) — `src/io/FpuTiming.hpp`
+- **.issue()** (4 connections) — `src/io/FpuTiming.hpp`
+- **row()** (4 connections) — `tests/fpu_timing_logic.cpp`
+- **equal()** (3 connections) — `tests/fpu_timing_logic.cpp`
+- **mem()** (3 connections) — `tests/fpu_timing_logic.cpp`
+- **reg()** (3 connections) — `tests/fpu_timing_logic.cpp`
+- **busyUntil** (1 connections) — `src/io/FpuTiming.hpp`
 
 ## Relationships
 
-- [Community 305](Community_305.md) (1 shared connections)
+- [Community 364](Community_364.md) (7 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 427](Community_427.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/Ppmd7.h`
+- `src/io/FpuTiming.hpp`
+- `tests/fpu_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

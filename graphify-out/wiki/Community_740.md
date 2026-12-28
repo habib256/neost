@@ -1,32 +1,28 @@
 # Community 740
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
-- **w()** (4 connections) — `tools/make_respulse_test.py`
-- **dbra()** (3 connections) — `tools/make_respulse_test.py`
-- **lea_pc()** (3 connections) — `tools/make_respulse_test.py`
-- **bra_s()** (2 connections) — `tools/make_respulse_test.py`
-- **l()** (2 connections) — `tools/make_respulse_test.py`
-- **label()** (2 connections) — `tools/make_respulse_test.py`
-- **wsum()** (2 connections) — `tools/make_respulse_test.py`
+- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
+- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
+- **midi_flush()** (1 connections) — `tools/libretro_frontend.py`
+- **midi_read()** (1 connections) — `tools/libretro_frontend.py`
+- **midi_write()** (1 connections) — `tools/libretro_frontend.py`
 
 ## Relationships
 
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 562](Community_562.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_respulse_test.py`
+- `tools/libretro_frontend.py`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 3 (50%)
+- INFERRED: 3 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

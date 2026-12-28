@@ -1,30 +1,34 @@
 # Community 726
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (9 connections) — `tests/mfp_pulse_logic.cpp`
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **expiredA** (1 connections) — `tests/mfp_pulse_logic.cpp`
-- **expiredB** (1 connections) — `tests/mfp_pulse_logic.cpp`
-- **mfp** (1 connections) — `tests/mfp_pulse_logic.cpp`
-- **sched** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **.queueSdlcFrame()** (18 connections) — `src/io/Scc.hpp`
+- **.finishSdlcFrame()** (9 connections) — `src/io/Scc.hpp`
+- **.receiveSdlcFrame()** (5 connections) — `src/io/Scc.hpp`
+- **vector** (4 connections)
+- **.advanceSdlcRx()** (3 connections) — `src/io/Scc.hpp`
+- **appendWireByte()** (3 connections) — `src/io/Scc.cpp`
+- **hasFlag()** (3 connections) — `src/io/Scc.cpp`
+- **sdlcSink_** (2 connections) — `src/io/Scc.hpp`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 24](Community_24.md) (13 shared connections)
+- [Community 139](Community_139.md) (8 shared connections)
+- [Community 818](Community_818.md) (5 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_pulse_logic.cpp`
+- `src/io/Scc.cpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (46%)
+- INFERRED: 20 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---

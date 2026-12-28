@@ -1,13 +1,24 @@
 # Community 65
 
-> 46 nodes
+> 75 nodes
 
 ## Key Concepts
 
 - **EmuFiber** (40 connections) — `src/core/EmuFiber.hpp`
 - **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **.parkedInInstruction()** (22 connections) — `src/core/Machine.hpp`
+- **Modèle d'horloge (`Machine::runFrame`)** (19 connections) — `DEV.md`
+- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
+- **.rollFrameInInstruction_()** (6 connections) — `src/core/Machine.hpp`
+- **.setFrameFiber()** (6 connections) — `src/core/Machine.hpp`
+- **Machine::requestParkedAbort()** (6 connections) — `src/core/Machine.cpp`
 - **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
+- **.firstEdgeSubAtOrAfter()** (5 connections) — `src/io/Mfp.hpp`
 - **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **Blitter** (5 connections) — `docs/IMPLEMENTED.md`
+- **EmuFiber::supported()** (4 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::synchronous()** (4 connections) — `src/core/EmuFiber.cpp`
+- **Machine::canLoadNow_()** (4 connections) — `src/core/Machine.cpp`
 - **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
 - **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
 - **.switchToHost()** (3 connections) — `src/core/EmuFiber.hpp`
@@ -18,44 +29,39 @@
 - **Blit HOG long sur le web et Android (2026-11-12)** (3 connections) — `CHANGELOG.md`
 - **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
 - **.yield()** (2 connections) — `src/core/EmuFiber.hpp`
-- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **emscripten** (2 connections)
-- **.requestAbort()** (1 connections) — `src/core/EmuFiber.hpp`
-- **.runJobs()** (1 connections) — `src/core/EmuFiber.hpp`
-- **.supported()** (1 connections) — `src/core/EmuFiber.hpp`
-- *... and 21 more nodes in this community*
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (11 shared connections)
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 415](Community_415.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 10](Community_10.md) (16 shared connections)
+- [Community 154](Community_154.md) (6 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 36](Community_36.md) (3 shared connections)
+- [Community 350](Community_350.md) (3 shared connections)
 - [Community 64](Community_64.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 778](Community_778.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 207](Community_207.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 853](Community_853.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `DEV.md`
+- `docs/IMPLEMENTED.md`
 - `src/core/EmuFiber.cpp`
 - `src/core/EmuFiber.hpp`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 78 (88%)
-- INFERRED: 11 (12%)
+- EXTRACTED: 115 (67%)
+- INFERRED: 56 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

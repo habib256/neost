@@ -1,35 +1,26 @@
 # Community 718
 
-> 12 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
-- **hog_prg()** (8 connections) — `tools/check_hog_park.py`
-- **main()** (7 connections) — `tools/check_hog_park.py`
-- **run()** (5 connections) — `tools/check_hog_park.py`
-- **hashes()** (2 connections) — `tools/check_hog_park.py`
-- **Path** (2 connections)
-- **mvb()** (1 connections) — `tools/check_hog_park.py`
-- **mvl()** (1 connections) — `tools/check_hog_park.py`
-- **mvw()** (1 connections) — `tools/check_hog_park.py`
-- **check()** (1 connections) — `tools/check_hog_park.py`
-- **CompletedProcess** (1 connections)
-- **PRG superviseur : blit HOG xcount×ycount mots, puis compteur en $600.** (1 connections) — `tools/check_hog_park.py`
+- **Kind** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **FINITE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **INF** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **NaN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
 
 ## Relationships
 
-- [Community 562](Community_562.md) (7 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 59](Community_59.md) (1 shared connections)
+- [Community 169](Community_169.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_hog_park.py`
+- `extern/moira/Moira/FPU/FpuEnv.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

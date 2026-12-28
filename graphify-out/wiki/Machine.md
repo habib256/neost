@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 383 connections · `src/core/Machine.hpp`
+> God node · 384 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -38,8 +38,8 @@
 - *…and 67 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
-- .serializeState() `EXTRACTED`
 - .reset() `EXTRACTED`
+- .serializeState() `EXTRACTED`
 - .machineType() `EXTRACTED`
 - .hardReset() `EXTRACTED`
 - .reconfigure() `EXTRACTED`
@@ -78,10 +78,10 @@
 - drawBeamInspector() `INFERRED`
 - adoptStateMachine() `INFERRED`
 - beginDraw() `INFERRED`
+- FalconAudio `EXTRACTED`
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
-- testDataCycleNested030() `INFERRED`
-- *…and 73 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 74 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

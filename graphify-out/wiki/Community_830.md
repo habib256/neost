@@ -1,29 +1,27 @@
 # Community 830
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **main()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **count** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **.equal()** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **failures** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
+- **file** (1 connections) — `src/android/AndroidRoms.hpp`
+- **label** (1 connections) — `src/android/AndroidRoms.hpp`
+- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
+- [Community 485](Community_485.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_directory_entries_logic.cpp`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (89%)
-- INFERRED: 1 (11%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

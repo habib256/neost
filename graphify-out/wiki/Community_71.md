@@ -1,72 +1,67 @@
 # Community 71
 
-> 106 nodes
+> 56 nodes
 
 ## Key Concepts
 
-- **Blitter** (57 connections) — `src/core/Blitter.hpp`
-- **Blitter.cpp** (33 connections) — `src/core/Blitter.cpp`
-- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
-- **.reset()** (14 connections) — `src/core/Blitter.hpp`
-- **.Rig()** (14 connections) — `tests/blitter_rmw_logic.cpp`
-- **Refermés** (14 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.billCycles()** (13 connections) — `src/core/Blitter.hpp`
-- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.noteCpuBusAccess()** (12 connections) — `src/core/Blitter.hpp`
-- **.onSlice()** (11 connections) — `src/core/Blitter.hpp`
-- **.write8()** (10 connections) — `src/core/Blitter.hpp`
-- **Blitter::start()** (10 connections) — `src/core/Blitter.cpp`
-- **.setBlitterLine()** (10 connections) — `src/io/Mfp.hpp`
-- **Les cycles volés par le blitter avancent enfin l'horloge des timers (2026-08-25)** (10 connections) — `CHANGELOG.md`
-- **.readWord()** (9 connections) — `src/core/Blitter.hpp`
-- **.writeWord()** (9 connections) — `src/core/Blitter.hpp`
-- **Blitter::onSlice()** (9 connections) — `src/core/Blitter.cpp`
-- **.inRun()** (9 connections) — `src/core/Cpu68k.hpp`
-- **.accessCycles()** (8 connections) — `src/core/Blitter.hpp`
-- **.controlWritten()** (8 connections) — `src/core/Blitter.hpp`
-- **.write16()** (8 connections) — `src/core/Blitter.hpp`
-- **.write32()** (8 connections) — `src/core/Blitter.hpp`
-- **Écarts voulus — ne pas réaligner** (8 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.copyToOperand()** (7 connections) — `tests/blitter_rmw_logic.cpp`
-- **.falconBusControl()** (7 connections) — `src/core/Bus.hpp`
-- *... and 81 more nodes in this community*
+- **CartridgeKey** (58 connections) — `src/io/CartridgeKey.hpp`
+- **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
+- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
+- **.enabled()** (13 connections) — `src/io/Isp1160.hpp`
+- **.enabled()** (13 connections) — `src/io/Ne2000.hpp`
+- **CartridgeKey.cpp** (13 connections) — `src/io/CartridgeKey.cpp`
+- **.attached()** (12 connections) — `src/io/CartridgeKey.hpp`
+- **drawNetDiskNotice()** (9 connections) — `src/gui/NetDiskNotice.cpp`
+- **Model** (8 connections) — `src/io/CartridgeKey.hpp`
+- **.cartRead()** (7 connections) — `src/io/CartridgeKey.hpp`
+- **.replay()** (6 connections) — `src/io/CartridgeKey.hpp`
+- **.rom4Listen()** (6 connections) — `src/io/CartridgeKey.hpp`
+- **.udsCycle()** (6 connections) — `src/io/CartridgeKey.hpp`
+- **.setModel()** (6 connections) — `src/io/CartridgeKey.hpp`
+- **.clockN()** (5 connections) — `src/io/CartridgeKey.hpp`
+- **dongleFromId()** (5 connections) — `src/gui/App.cpp`
+- **.state()** (4 connections) — `src/io/CartridgeKey.hpp`
+- **.clock2()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.clock3()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.rom3Read()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.setLog()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.ster()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.wantsUds()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **Dongles, 2e passe : oracle de rejeu, un périphérique par port, port cartouche abstrait (2026-08-23)** (3 connections) — `CHANGELOG.md`
+- **.outputByte()** (2 connections) — `src/io/CartridgeKey.hpp`
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 593](Community_593.md) (13 shared connections)
-- [Community 899](Community_899.md) (12 shared connections)
-- [Community 6](Community_6.md) (11 shared connections)
-- [Community 27](Community_27.md) (11 shared connections)
-- [Community 7](Community_7.md) (10 shared connections)
-- [Community 292](Community_292.md) (8 shared connections)
-- [Community 20](Community_20.md) (7 shared connections)
-- [Community 151](Community_151.md) (4 shared connections)
-- [Community 683](Community_683.md) (4 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 756](Community_756.md) (3 shared connections)
-- [Community 778](Community_778.md) (3 shared connections)
+- [Community 292](Community_292.md) (16 shared connections)
+- [Community 373](Community_373.md) (8 shared connections)
+- [Community 290](Community_290.md) (7 shared connections)
+- [Community 9](Community_9.md) (7 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
+- [Community 428](Community_428.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 418](Community_418.md) (3 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 68](Community_68.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/BUS_FALCON_MESURES.md`
-- `docs/HARDWARE_SOURCES.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/LIBRETRO.md`
-- `src/core/Blitter.cpp`
-- `src/core/Blitter.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Scheduler.hpp`
-- `src/io/Mfp.hpp`
-- `tests/blitter_reset_retention_logic.cpp`
-- `tests/blitter_rmw_logic.cpp`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
+- `src/gui/NetDiskNotice.cpp`
+- `src/io/CartridgeKey.cpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/Isp1160.hpp`
+- `src/io/Ne2000.hpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 167 (51%)
-- INFERRED: 159 (49%)
+- EXTRACTED: 94 (54%)
+- INFERRED: 81 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

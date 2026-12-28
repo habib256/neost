@@ -1,54 +1,60 @@
 # Community 222
 
-> 22 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **size_t** (14 connections)
-- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **CarryReport** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **rememberJournalMark()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **brought** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **left** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **StrWriter::operator<<()** (20 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **StrWriter_cpp.h** (16 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **DasmNumberFormat** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **sprintx()** (9 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **sprintd()** (8 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **sprint()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **sprint_signed()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **sprintd_signed()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **sprintx_signed()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **decDigits()** (5 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **hexDigits()** (5 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **binDigits()** (4 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **uaeHex()** (4 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **uaeHexSigned()** (4 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **uaeDigits()** (3 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **uaeHexExt()** (3 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **Dfc** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **Sfc** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **.log10()** (2 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.log2()** (2 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **plainZero** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **prefix** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **radix** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **upperCase** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 
 ## Relationships
 
-- [Community 76](Community_76.md) (9 shared connections)
-- [Community 223](Community_223.md) (7 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 472](Community_472.md) (2 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 245](Community_245.md) (2 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 834](Community_834.md) (1 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
+- [Community 411](Community_411.md) (6 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
+- [Community 16](Community_16.md) (3 shared connections)
+- [Community 169](Community_169.md) (3 shared connections)
+- [Community 2](Community_2.md) (3 shared connections)
+- [Community 109](Community_109.md) (2 shared connections)
+- [Community 112](Community_112.md) (2 shared connections)
+- [Community 391](Community_391.md) (2 shared connections)
+- [Community 215](Community_215.md) (2 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/Moira/StrWriter.h`
+- `extern/moira/Moira/StrWriter_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (89%)
-- INFERRED: 6 (11%)
+- EXTRACTED: 69 (86%)
+- INFERRED: 11 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

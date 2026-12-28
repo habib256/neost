@@ -6,6 +6,7 @@
 
 - **Frame** (22 connections) — `src/core/Videl.hpp`
 - **Layout** (15 connections) — `src/core/Videl.hpp`
+- **timing** (2 connections) — `src/core/Videl.hpp`
 - **advance** (1 connections) — `src/core/Videl.hpp`
 - **base** (1 connections) — `src/core/Videl.hpp`
 - **busHz** (1 connections) — `src/core/Videl.hpp`
@@ -20,7 +21,6 @@
 - **refStart** (1 connections) — `src/core/Videl.hpp`
 - **scroll** (1 connections) — `src/core/Videl.hpp`
 - **stride** (1 connections) — `src/core/Videl.hpp`
-- **timing** (1 connections) — `src/core/Videl.hpp`
 - **vbb** (1 connections) — `src/core/Videl.hpp`
 - **vbe** (1 connections) — `src/core/Videl.hpp`
 - **vdb** (1 connections) — `src/core/Videl.hpp`
@@ -34,8 +34,8 @@
 ## Relationships
 
 - [Community 82](Community_82.md) (2 shared connections)
+- [Community 284](Community_284.md) (2 shared connections)
 - [Community 410](Community_410.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,8 +43,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 36 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 36 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

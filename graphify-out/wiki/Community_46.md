@@ -1,6 +1,6 @@
 # Community 46
 
-> 78 nodes
+> 100 nodes
 
 ## Key Concepts
 
@@ -15,36 +15,36 @@
 - **testLabelsAndMinimap()** (14 connections) — `tests/heatmapview_logic.cpp`
 - **vector** (13 connections)
 - **axisLabels()** (11 connections) — `src/core/HeatMapView.cpp`
+- **HeatCell** (10 connections) — `src/core/HeatMapView.hpp`
 - **clampPan()** (10 connections) — `src/core/HeatMapView.cpp`
 - **testZoom()** (10 connections) — `tests/heatmapview_logic.cpp`
 - **hitScreen()** (9 connections) — `src/core/HeatMapView.cpp`
+- **watchSpans()** (9 connections) — `src/core/HeatMapView.cpp`
+- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
 - **fitZoom()** (8 connections) — `src/core/HeatMapView.cpp`
 - **minimapToCanvas()** (8 connections) — `src/core/HeatMapView.cpp`
+- **pagesMaxCount()** (8 connections) — `src/core/HeatMapView.cpp`
 - **segmentOutline()** (8 connections) — `src/core/HeatMapView.cpp`
 - **visiblePages()** (8 connections) — `src/core/HeatMapView.cpp`
-- **PageSpan** (7 connections) — `src/core/HeatMapView.hpp`
 - **composeColor()** (7 connections) — `src/core/HeatMapView.cpp`
 - **finite()** (7 connections) — `src/core/HeatMapView.cpp`
 - **fit()** (7 connections) — `src/core/HeatMapView.cpp`
-- **placeMinimap()** (7 connections) — `src/core/HeatMapView.cpp`
-- **rangeOutline()** (7 connections) — `src/core/HeatMapView.cpp`
-- **CanvasPoint** (6 connections) — `src/core/HeatMapView.hpp`
-- *... and 53 more nodes in this community*
+- *... and 75 more nodes in this community*
 
 ## Relationships
 
-- [Community 18](Community_18.md) (89 shared connections)
-- [Community 195](Community_195.md) (22 shared connections)
-- [Community 723](Community_723.md) (14 shared connections)
-- [Community 121](Community_121.md) (6 shared connections)
+- [Community 18](Community_18.md) (105 shared connections)
+- [Community 195](Community_195.md) (29 shared connections)
+- [Community 730](Community_730.md) (12 shared connections)
+- [Community 221](Community_221.md) (7 shared connections)
 - [Community 162](Community_162.md) (6 shared connections)
-- [Community 376](Community_376.md) (5 shared connections)
-- [Community 221](Community_221.md) (5 shared connections)
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 61](Community_61.md) (4 shared connections)
-- [Community 730](Community_730.md) (4 shared connections)
+- [Community 121](Community_121.md) (4 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 146](Community_146.md) (3 shared connections)
 - [Community 724](Community_724.md) (3 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
+- [Community 60](Community_60.md) (2 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 261 (73%)
-- INFERRED: 98 (27%)
+- EXTRACTED: 297 (72%)
+- INFERRED: 116 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

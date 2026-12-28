@@ -1,29 +1,25 @@
 # Community 829
 
-> 6 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_register_logic.cpp`
-- **testFdcRegisters()** (4 connections) — `tests/fdc_register_logic.cpp`
-- **.equal()** (2 connections) — `tests/fdc_register_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_register_logic.cpp`
-- **count** (1 connections) — `tests/fdc_register_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_register_logic.cpp`
+- **retro_memory_map** (3 connections) — `src/libretro/libretro.h`
+- **descriptors** (1 connections) — `src/libretro/libretro.h`
+- **num_descriptors** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_register_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (89%)
-- INFERRED: 1 (11%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

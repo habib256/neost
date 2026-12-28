@@ -1,30 +1,31 @@
 # Community 741
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **main()** (5 connections) — `tools/run_printer.py`
-- **read_png()** (4 connections) — `tools/run_printer.py`
-- **program()** (3 connections) — `tools/run_printer.py`
-- **check()** (1 connections) — `tools/run_printer.py`
-- **ink()** (1 connections) — `tools/run_printer.py`
-- **Path** (1 connections)
-- **Programme GEMDOS : Bconout(PRN, octet) pour chaque octet de `payload`, puis…** (1 connections) — `tools/run_printer.py`
-- **(largeur, hauteur, rangées RVB) d'un PNG 8 bits RVB non entrelacé (util/Png).** (1 connections) — `tools/run_printer.py`
+- **PixelFeed** (6 connections) — `src/core/Shifter.hpp`
+- **array** (4 connections)
+- **.frameStartPaletteView()** (3 connections) — `src/core/Shifter.hpp`
+- **bytes** (1 connections) — `src/core/Shifter.hpp`
+- **count** (1 connections) — `src/core/Shifter.hpp`
+- **off** (1 connections) — `src/core/Shifter.hpp`
+- **on** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 562](Community_562.md) (3 shared connections)
+- [Community 5](Community_5.md) (3 shared connections)
+- [Community 287](Community_287.md) (1 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_printer.py`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

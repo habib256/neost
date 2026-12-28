@@ -1,32 +1,26 @@
 # Community 786
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
-- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **vector** (3 connections)
-- **main()** (2 connections) — `tests/stx_absent_track_logic.cpp`
+- **retro_vr_reference_space** (4 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_REFERENCE_SPACE_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_REFERENCE_SPACE_LOCAL** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_REFERENCE_SPACE_STAGE** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (6 shared connections)
-- [Community 151](Community_151.md) (3 shared connections)
-- [Community 442](Community_442.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_absent_track_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

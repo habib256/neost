@@ -1,56 +1,40 @@
 # Community 460
 
-> 22 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **CompDisks.cpp** (28 connections) — `src/io/CompDisks.cpp`
-- **string** (22 connections)
-- **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
-- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
-- **.find()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
-- **.load()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
-- **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
-- **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
-- **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
-- **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
-- **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
-- **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
-- **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
-- **readText()** (4 connections) — `src/io/CompDisks.cpp`
-- **LocalIndex** (1 connections)
+- **Options** (19 connections) — `src/core/HeatMapView.hpp`
+- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
+- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
+- **fadeFrames** (1 connections) — `src/core/HeatMapView.hpp`
+- **fill** (1 connections) — `src/core/HeatMapView.hpp`
+- **glow** (1 connections) — `src/core/HeatMapView.hpp`
+- **inspector** (1 connections) — `src/core/HeatMapView.hpp`
+- **minimap** (1 connections) — `src/core/HeatMapView.hpp`
+- **regions** (1 connections) — `src/core/HeatMapView.hpp`
+- **rowCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **show** (1 connections) — `src/core/HeatMapView.hpp`
+- **showCartIo** (1 connections) — `src/core/HeatMapView.hpp`
+- **showRom** (1 connections) — `src/core/HeatMapView.hpp`
+- **showTtRam** (1 connections) — `src/core/HeatMapView.hpp`
+- **stRamBanks** (1 connections) — `src/core/HeatMapView.hpp`
+- **symbols** (1 connections) — `src/core/HeatMapView.hpp`
+- **trail** (1 connections) — `src/core/HeatMapView.hpp`
+- **video** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 300](Community_300.md) (15 shared connections)
-- [Community 571](Community_571.md) (11 shared connections)
-- [Community 94](Community_94.md) (5 shared connections)
-- [Community 151](Community_151.md) (5 shared connections)
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 195](Community_195.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
-- `src/io/CompDisks.hpp`
-- `tests/selftest_logic.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (81%)
-- INFERRED: 21 (19%)
+- EXTRACTED: 19 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

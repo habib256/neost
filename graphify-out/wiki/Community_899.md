@@ -1,78 +1,78 @@
 # Community 899
 
-> 297 nodes
+> 229 nodes
 
 ## Key Concepts
 
-- **cstdio** (349 connections)
-- **vector** (323 connections)
-- **algorithm** (197 connections)
-- **Machine.hpp** (138 connections) — `src/core/Machine.hpp`
-- **cstring** (135 connections)
-- **Bus.hpp** (115 connections) — `src/core/Bus.hpp`
-- **Mfp.hpp** (110 connections) — `src/io/Mfp.hpp`
-- **filesystem** (109 connections)
-- **memory** (86 connections)
-- **Pacing.hpp** (75 connections) — `src/core/Pacing.hpp`
-- **fstream** (67 connections)
-- **TestTemp.hpp** (63 connections) — `tests/TestTemp.hpp`
-- **StateArchive.hpp** (62 connections) — `src/core/StateArchive.hpp`
-- **Scheduler.hpp** (59 connections) — `src/core/Scheduler.hpp`
-- **functional** (53 connections)
+- **cstdio** (351 connections)
+- **vector** (342 connections)
+- **Mfp.hpp** (106 connections) — `src/io/Mfp.hpp`
+- **Pacing.hpp** (80 connections) — `src/core/Pacing.hpp`
+- **Scheduler.hpp** (64 connections) — `src/core/Scheduler.hpp`
 - **Fdc.hpp** (50 connections) — `src/io/Fdc.hpp`
 - **Scc.hpp** (50 connections) — `src/io/Scc.hpp`
-- **YM2149.hpp** (49 connections) — `src/core/YM2149.hpp`
-- **utility** (45 connections)
-- **Cpu68k.hpp** (41 connections) — `src/core/Cpu68k.hpp`
-- **Ikbd.hpp** (37 connections) — `src/io/Ikbd.hpp`
-- **libretro_frontier_logic.cpp** (32 connections) — `tests/libretro_frontier_logic.cpp`
+- **utility** (49 connections)
+- **YM2149.hpp** (46 connections) — `src/core/YM2149.hpp`
+- **Ikbd.hpp** (36 connections) — `src/io/Ikbd.hpp`
 - **ipf_image_logic.cpp** (29 connections) — `tests/ipf_image_logic.cpp`
-- **Shifter.hpp** (26 connections) — `src/core/Shifter.hpp`
 - **IkbdMcu.cpp** (26 connections) — `src/io/IkbdMcu.cpp`
-- *... and 272 more nodes in this community*
+- **DmaSound.hpp** (21 connections) — `src/core/DmaSound.hpp`
+- **MidiAcia.hpp** (20 connections) — `src/io/MidiAcia.hpp`
+- **initializer_list** (20 connections)
+- **fdc_timing_logic.cpp** (18 connections) — `tests/fdc_timing_logic.cpp`
+- **fdc_written_marks_logic.cpp** (17 connections) — `tests/fdc_written_marks_logic.cpp`
+- **Audio.cpp** (17 connections) — `src/audio/Audio.cpp`
+- **stx_deleted_track_logic.cpp** (17 connections) — `tests/stx_deleted_track_logic.cpp`
+- **stx_sector_rewrite_logic.cpp** (17 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **midi_ring_logic.cpp** (17 connections) — `tests/midi_ring_logic.cpp`
+- **stx_data_crc_write_logic.cpp** (16 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **acsi_write_destination_logic.cpp** (16 connections) — `tests/acsi_write_destination_logic.cpp`
+- **fdc_selection_logic.cpp** (16 connections) — `tests/fdc_selection_logic.cpp`
+- **fdc_force_interrupt_logic.cpp** (15 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- *... and 204 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (458 shared connections)
-- [Community 151](Community_151.md) (156 shared connections)
-- [Community 889](Community_889.md) (69 shared connections)
-- [Community 778](Community_778.md) (69 shared connections)
-- [Community 593](Community_593.md) (55 shared connections)
-- [Community 782](Community_782.md) (35 shared connections)
-- [Community 679](Community_679.md) (27 shared connections)
-- [Community 20](Community_20.md) (25 shared connections)
-- [Community 756](Community_756.md) (24 shared connections)
-- [Community 7](Community_7.md) (22 shared connections)
-- [Community 183](Community_183.md) (20 shared connections)
-- [Community 27](Community_27.md) (19 shared connections)
+- [Community 757](Community_757.md) (281 shared connections)
+- [Community 67](Community_67.md) (185 shared connections)
+- [Community 593](Community_593.md) (96 shared connections)
+- [Community 853](Community_853.md) (67 shared connections)
+- [Community 505](Community_505.md) (57 shared connections)
+- [Community 9](Community_9.md) (39 shared connections)
+- [Community 778](Community_778.md) (37 shared connections)
+- [Community 7](Community_7.md) (18 shared connections)
+- [Community 150](Community_150.md) (15 shared connections)
+- [Community 85](Community_85.md) (13 shared connections)
+- [Community 428](Community_428.md) (12 shared connections)
+- [Community 20](Community_20.md) (12 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `src/audio/Audio.cpp`
-- `src/audio/DriveSound.cpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/Mt32Synth.hpp`
 - `src/core/AudioMix.cpp`
 - `src/core/Blitter.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Crossbar.hpp`
 - `src/core/DmaSound.hpp`
-- `src/core/HeatSession.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MmuGlue.hpp`
-- `src/core/NatFeats.hpp`
-- `src/core/NfArgs.hpp`
-- `src/core/NfHostFs.hpp`
 - `src/core/Pacing.hpp`
-- `src/core/PsgAdcTap.hpp`
-- `src/core/Rewind.hpp`
 - `src/core/Scheduler.hpp`
-- `src/core/Shifter.hpp`
+- `src/core/YM2149.hpp`
+- `src/gui/OpenDocuments_mac.mm`
+- `src/headless/YmDump.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ikbd.hpp`
+- `src/io/IkbdMcu.cpp`
+- `src/io/Mfp.hpp`
+- `src/io/MidiAcia.hpp`
+- `src/io/Scc.hpp`
+- `src/io/StxImage.hpp`
+- `src/io/WrittenTrack.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3208 (100%)
-- INFERRED: 16 (0%)
+- EXTRACTED: 1932 (99%)
+- INFERRED: 20 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

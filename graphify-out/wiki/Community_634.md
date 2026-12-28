@@ -1,28 +1,40 @@
 # Community 634
 
-> 6 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **HostSpace** (7 connections) — `src/core/NfHostFs.win.hpp`
-- **f_bavail** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **f_blocks** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **f_favail** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **f_files** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **f_frsize** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **Rig** (17 connections) — `tests/ikbd_held_logic.cpp`
+- **.save()** (4 connections) — `tests/ikbd_held_logic.cpp`
+- **vector** (3 connections)
+- **.has()** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **.lastMouseHeader()** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **out** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_held_logic.cpp`
 
 ## Relationships
 
-- [Community 62](Community_62.md) (2 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.win.hpp`
+- `tests/ikbd_held_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

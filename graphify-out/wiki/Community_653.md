@@ -1,34 +1,37 @@
 # Community 653
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **testStxSectorRewrite()** (7 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **main()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **failures** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **VideoWrite** (9 connections) — `src/core/VideoWriteLog.hpp`
+- **writesInLine()** (5 connections) — `src/core/BeamInspect.cpp`
+- **paletteAtLineStart()** (4 connections) — `src/core/BeamInspect.cpp`
+- **sortedByCycle()** (3 connections) — `src/core/BeamInspect.cpp`
+- **vector** (3 connections)
+- **array** (1 connections)
+- **pair** (1 connections)
+- **size_t** (1 connections)
+- **addr** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **frameCycle** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **pc** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **value** (1 connections) — `src/core/VideoWriteLog.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (6 shared connections)
-- [Community 151](Community_151.md) (3 shared connections)
-- [Community 72](Community_72.md) (1 shared connections)
+- [Community 416](Community_416.md) (3 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 853](Community_853.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_sector_rewrite_logic.cpp`
+- `src/core/BeamInspect.cpp`
+- `src/core/VideoWriteLog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

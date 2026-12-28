@@ -1,32 +1,27 @@
 # Community 739
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
-- **w()** (4 connections) — `tools/make_overscan_lr.py`
-- **dbra()** (3 connections) — `tools/make_overscan_lr.py`
-- **lea_pc()** (3 connections) — `tools/make_overscan_lr.py`
-- **bra_s()** (2 connections) — `tools/make_overscan_lr.py`
-- **l()** (2 connections) — `tools/make_overscan_lr.py`
-- **label()** (2 connections) — `tools/make_overscan_lr.py`
-- **wsum()** (2 connections) — `tools/make_overscan_lr.py`
+- **Box** (7 connections) — `src/libretro/Osk.cpp`
+- **x0** (1 connections) — `src/libretro/Osk.cpp`
+- **x1** (1 connections) — `src/libretro/Osk.cpp`
+- **y0** (1 connections) — `src/libretro/Osk.cpp`
+- **y1** (1 connections) — `src/libretro/Osk.cpp`
 
 ## Relationships
 
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 562](Community_562.md) (1 shared connections)
+- [Community 586](Community_586.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/make_overscan_lr.py`
+- `src/libretro/Osk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

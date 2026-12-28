@@ -4,24 +4,26 @@
 
 ## Key Concepts
 
-- **5. 🪜 Harnais et preuve — monter chaque verdict sur l'échelle** (6 connections) — `TODO.md`
-- **5.1 Juges du fer à brancher — sources A ou B en main, sans permission** (1 connections) — `TODO.md`
-- **5.2 Verdicts à monter d'échelon — étalons `snapshot`, `hatari`, `rtl`** (1 connections) — `TODO.md`
-- **5.3 Sources à obtenir — matériel, pièces jointes, documents, auteurs** (1 connections) — `TODO.md`
-- **5.4 Instruments du harnais** (1 connections) — `TODO.md`
-- **5.5 Tenue des grades — dette de preuve et méthode** (1 connections) — `TODO.md`
+- **Kind** (8 connections) — `src/core/BreakList.hpp`
+- **Access** (1 connections) — `src/core/BreakList.hpp`
+- **Exec** (1 connections) — `src/core/BreakList.hpp`
+- **Read** (1 connections) — `src/core/BreakList.hpp`
+- **ReadWrite** (1 connections) — `src/core/BreakList.hpp`
+- **Write** (1 connections) — `src/core/BreakList.hpp`
 
 ## Relationships
 
-- [Community 237](Community_237.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 853](Community_853.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
+- `src/core/BreakList.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

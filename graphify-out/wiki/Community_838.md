@@ -1,21 +1,21 @@
 # Community 838
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **LLE ou HLE : à quel niveau NeoST émule chaque partie** (4 connections) — `docs/LLE_HLE.md`
-- **Classer une partie** (1 connections) — `docs/LLE_HLE.md`
-- **L'échelle** (1 connections) — `docs/LLE_HLE.md`
+- **Space** (4 connections) — `src/io/Dsp56001.hpp`
+- **P** (1 connections) — `src/io/Dsp56001.hpp`
+- **X** (1 connections) — `src/io/Dsp56001.hpp`
+- **Y** (1 connections) — `src/io/Dsp56001.hpp`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/LLE_HLE.md`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 

@@ -1,38 +1,35 @@
 # Community 471
 
-> 14 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (13 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.due()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.data()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **VideoGeometry** (10 connections) — `src/core/Shifter.hpp`
+- **Frame** (6 connections) — `src/core/Shifter.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
+- **displayLines** (1 connections) — `src/core/Shifter.hpp`
+- **dispStartLine** (1 connections) — `src/core/Shifter.hpp`
+- **lineEndCycle** (1 connections) — `src/core/Shifter.hpp`
+- **linesPerFrame** (1 connections) — `src/core/Shifter.hpp`
+- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
+- **geo** (1 connections) — `src/core/Shifter.hpp`
+- **mode** (1 connections) — `src/core/Shifter.hpp`
+- **startRes** (1 connections) — `src/core/Shifter.hpp`
+- **sync** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (3 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_mouse_monitor_logic.cpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (79%)
-- INFERRED: 4 (21%)
+- EXTRACTED: 14 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

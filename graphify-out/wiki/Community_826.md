@@ -1,31 +1,24 @@
 # Community 826
 
-> 9 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Rig** (13 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- **GemdosHd** (1 connections)
-- **bus** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **cpu** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **gemdos** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **intercepted** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **partitions** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **PrecSave** (5 connections) — `src/io/SoftFloatFpsp.hpp`
+- **mode** (1 connections) — `src/io/SoftFloatFpsp.hpp`
+- **prec** (1 connections) — `src/io/SoftFloatFpsp.hpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 100](Community_100.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_drive_mapping_logic.cpp`
+- `src/io/SoftFloatFpsp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

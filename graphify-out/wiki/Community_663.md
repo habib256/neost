@@ -1,39 +1,38 @@
 # Community 663
 
-> 14 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **NoticeState** (10 connections) — `src/gui/NetDiskNotice.cpp`
-- **NetCardAdvice** (6 connections) — `src/io/FloppyCatalog.hpp`
-- **netDiskLogState()** (3 connections) — `src/gui/NetDiskNotice.cpp`
-- **string** (2 connections)
-- **set** (1 connections)
-- **advice** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **asked** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **card** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **declined** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **driver** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **path** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **None** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **Offer** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **PortTaken** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **IoBlock** (6 connections) — `src/core/Bus.hpp`
+- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
+- **MmioRange** (5 connections) — `src/core/Bus.hpp`
+- **Bus::machineIoBlocks()** (4 connections) — `src/core/Bus.cpp`
+- **vector** (3 connections)
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **longName** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 674](Community_674.md) (1 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NetDiskNotice.cpp`
-- `src/io/FloppyCatalog.hpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,41 +1,37 @@
 # Community 576
 
-> 11 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **HostFile.cpp** (12 connections) — `src/util/HostFile.cpp`
-- **system_error** (8 connections)
-- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
-- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
-- **string** (4 connections)
-- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
-- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
-- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
-- **error_code** (1 connections)
-- **size_t** (1 connections)
-- **path** (1 connections)
+- **Image** (10 connections) — `src/util/WorkstationStarter.hpp`
+- **Index** (9 connections) — `src/util/WorkstationStarter.hpp`
+- **string** (2 connections)
+- **vector** (1 connections)
+- **crc32** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **fvdiSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **mintSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **offset** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **resolution** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **size** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **theme** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **archive** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **archiveSize** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **images** (1 connections) — `src/util/WorkstationStarter.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 207](Community_207.md) (1 shared connections)
-- [Community 75](Community_75.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
+- [Community 142](Community_142.md) (3 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/HostFile.cpp`
+- `src/util/WorkstationStarter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

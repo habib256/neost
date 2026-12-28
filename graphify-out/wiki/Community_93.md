@@ -1,6 +1,6 @@
 # Community 93
 
-> 41 nodes
+> 43 nodes
 
 ## Key Concepts
 
@@ -23,28 +23,28 @@
 - **vector** (5 connections)
 - **Bug hunt sur les travaux du 27-30 août : quatre bugs, quatre correctifs, quatre tests (2026-08-30)** (5 connections) — `CHANGELOG.md`
 - **endpoints()** (4 connections) — `src/audio/MidiAlsa.hpp`
+- **.midiLearnUids()** (3 connections) — `src/gui/App.hpp`
 - **cardLongname()** (3 connections) — `src/audio/MidiAlsa.hpp`
 - **.closeDestinations()** (2 connections) — `src/audio/MidiOutHost.hpp`
 - **vector** (2 connections)
 - **size_t** (2 connections)
 - **uintptr_t** (2 connections)
-- **string** (1 connections)
-- *... and 16 more nodes in this community*
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (15 shared connections)
-- [Community 556](Community_556.md) (4 shared connections)
-- [Community 151](Community_151.md) (4 shared connections)
-- [Community 664](Community_664.md) (3 shared connections)
+- [Community 853](Community_853.md) (15 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
 - [Community 11](Community_11.md) (2 shared connections)
 - [Community 220](Community_220.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 676](Community_676.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 654](Community_654.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,12 +53,13 @@
 - `src/audio/MidiAlsa.hpp`
 - `src/audio/MidiEndpoint.hpp`
 - `src/audio/MidiOutHost.hpp`
+- `src/gui/App.hpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (81%)
-- INFERRED: 20 (19%)
+- EXTRACTED: 87 (81%)
+- INFERRED: 21 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

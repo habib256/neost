@@ -1,34 +1,39 @@
 # Community 588
 
-> 11 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **HostDir** (13 connections) — `src/core/NfHostFs.win.hpp`
-- **hostReadDir()** (5 connections) — `src/core/NfHostFs.win.hpp`
-- **Entry** (3 connections) — `src/core/NfHostFs.win.hpp`
-- **hostRewindDir()** (3 connections) — `src/core/NfHostFs.win.hpp`
-- **array** (1 connections)
-- **buffer** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **cursor** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **d_name** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **fetch** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **handle** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **restart** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **Rig** (15 connections) — `tests/ikbd_pause_logic.cpp`
+- **.cmd()** (3 connections) — `tests/ikbd_pause_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_pause_logic.cpp`
+- **.ready()** (2 connections) — `tests/ikbd_pause_logic.cpp`
+- **.data()** (2 connections) — `tests/ikbd_pause_logic.cpp`
+- **.due()** (2 connections) — `tests/ikbd_pause_logic.cpp`
+- **initializer_list** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_pause_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_pause_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_pause_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_pause_logic.cpp`
 
 ## Relationships
 
-- [Community 62](Community_62.md) (7 shared connections)
-- [Community 193](Community_193.md) (2 shared connections)
+- [Community 505](Community_505.md) (4 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.win.hpp`
+- `tests/ikbd_pause_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (90%)
-- INFERRED: 2 (10%)
+- EXTRACTED: 16 (76%)
+- INFERRED: 5 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

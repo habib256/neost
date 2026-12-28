@@ -1,32 +1,31 @@
 # Community 737
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **testFdcTrackIdLocation()** (6 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **trackImage()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.equal()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Level** (12 connections) — `src/core/EmulationLevels.hpp`
+- **levelIsLow()** (2 connections) — `src/core/EmulationLevels.hpp`
+- **H1** (1 connections) — `src/core/EmulationLevels.hpp`
+- **H2** (1 connections) — `src/core/EmulationLevels.hpp`
+- **L0** (1 connections) — `src/core/EmulationLevels.hpp`
+- **L1** (1 connections) — `src/core/EmulationLevels.hpp`
+- **L2** (1 connections) — `src/core/EmulationLevels.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 672](Community_672.md) (4 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 725](Community_725.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_track_id_location_logic.cpp`
+- `src/core/EmulationLevels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

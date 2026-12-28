@@ -1,30 +1,25 @@
 # Community 842
 
-> 7 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **BreakCompare** (8 connections) — `src/core/Cpu68k.hpp`
-- **Equal** (1 connections) — `src/core/Cpu68k.hpp`
-- **Greater** (1 connections) — `src/core/Cpu68k.hpp`
-- **GreaterEqual** (1 connections) — `src/core/Cpu68k.hpp`
-- **Less** (1 connections) — `src/core/Cpu68k.hpp`
-- **LessEqual** (1 connections) — `src/core/Cpu68k.hpp`
-- **NotEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
+- **StateArchive** (1 connections)
 
 ## Relationships
 
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (67%)
+- INFERRED: 1 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

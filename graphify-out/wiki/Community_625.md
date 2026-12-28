@@ -1,39 +1,31 @@
 # Community 625
 
-> 15 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (10 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **mfp_rx_overrun_logic.cpp** (6 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **testMfpRxOverrun()** (5 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **Checks** (4 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **.clearPending()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **main()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **.equal()** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **count** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **failures** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **live** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **mfp** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **route** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **scheduler** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (3 shared connections)
-- [Community 151](Community_151.md) (3 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 778](Community_778.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_rx_overrun_logic.cpp`
+- `tests/gemdos_directory_entries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

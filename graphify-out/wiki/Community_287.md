@@ -1,44 +1,50 @@
 # Community 287
 
-> 17 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
-- **Av** (6 connections) — `src/core/Pacing.hpp`
-- **Change** (4 connections) — `src/core/Pacing.hpp`
-- **.onFrame()** (3 connections) — `src/core/Pacing.hpp`
-- **.same()** (3 connections) — `src/core/Pacing.hpp`
-- **.announced()** (2 connections) — `src/core/Pacing.hpp`
-- **.reset()** (1 connections) — `src/core/Pacing.hpp`
-- **armed_** (1 connections) — `src/core/Pacing.hpp`
-- **frameCycles** (1 connections) — `src/core/Pacing.hpp`
-- **height** (1 connections) — `src/core/Pacing.hpp`
-- **width** (1 connections) — `src/core/Pacing.hpp`
-- **candidate_** (1 connections) — `src/core/Pacing.hpp`
-- **Geometry** (1 connections) — `src/core/Pacing.hpp`
-- **None** (1 connections) — `src/core/Pacing.hpp`
-- **Timing** (1 connections) — `src/core/Pacing.hpp`
-- **kStable** (1 connections) — `src/core/Pacing.hpp`
-- **streak_** (1 connections) — `src/core/Pacing.hpp`
+- **drawBeamInspector()** (20 connections) — `src/gui/BeamInspector.cpp`
+- **.resumeFromBreak()** (7 connections) — `src/io/Dsp56001.hpp`
+- **startRun()** (6 connections) — `src/gui/BeamInspector.cpp`
+- **.snapBordersOpen()** (5 connections) — `src/core/Shifter.hpp`
+- **.frameInProgress()** (4 connections) — `src/core/Machine.hpp`
+- **crosshair()** (4 connections) — `src/gui/BeamInspector.cpp`
+- **stColour()** (4 connections) — `src/gui/BeamInspector.cpp`
+- **App** (3 connections)
+- **resName()** (2 connections) — `src/gui/BeamInspector.cpp`
+- **Machine** (2 connections)
+- **ImDrawList** (1 connections)
+- **ImVec2** (1 connections)
+- **ImVec4** (1 connections)
+- **Target** (1 connections)
 
 ## Relationships
 
-- [Community 834](Community_834.md) (3 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 843](Community_843.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 256](Community_256.md) (3 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
+- [Community 163](Community_163.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
+- [Community 377](Community_377.md) (2 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Pacing.hpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/gui/BeamInspector.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (81%)
-- INFERRED: 5 (19%)
+- EXTRACTED: 23 (50%)
+- INFERRED: 23 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

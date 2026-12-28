@@ -1,39 +1,35 @@
 # Community 684
 
-> 15 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
-- **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
-- **androidTtRamBytes()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **size_t** (2 connections)
-- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
-- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttFastRam** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttHd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- **Rig** (13 connections) — `tests/touch_hold_logic.cpp`
+- **.fireSeen()** (1 connections) — `tests/touch_hold_logic.cpp`
+- **vector** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/touch_hold_logic.cpp`
+- **live** (1 connections) — `tests/touch_hold_logic.cpp`
+- **mfp** (1 connections) — `tests/touch_hold_logic.cpp`
+- **out** (1 connections) — `tests/touch_hold_logic.cpp`
+- **sched** (1 connections) — `tests/touch_hold_logic.cpp`
 
 ## Relationships
 
-- [Community 485](Community_485.md) (9 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
+- `tests/touch_hold_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (92%)
-- INFERRED: 2 (8%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

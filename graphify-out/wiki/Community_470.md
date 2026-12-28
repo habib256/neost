@@ -1,44 +1,49 @@
 # Community 470
 
-> 20 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.irq()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.address()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
+- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
+- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
+- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
+- **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
+- **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
 - **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **fdc** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **live** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **mfp** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **psg** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **sched** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **accN_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **dc_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **kHpfPerStep** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **kMaxStepsPerSample** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **last_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **step_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **ym_** (1 connections) — `src/core/PsgAdcTap.hpp`
 
 ## Relationships
 
-- [Community 264](Community_264.md) (5 shared connections)
-- [Community 593](Community_593.md) (4 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 154](Community_154.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_transfer_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/PsgAdcTap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 24 (69%)
+- INFERRED: 11 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

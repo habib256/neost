@@ -1,43 +1,36 @@
 # Community 690
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **main()** (16 connections) — `tests/hayes_modem_logic.cpp`
-- **.setConnectorForTest()** (4 connections) — `src/net/HayesModem.hpp`
-- **.listenPort()** (4 connections) — `src/net/HayesModem.hpp`
-- **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
-- **.connected()** (2 connections) — `src/net/HayesModem.hpp`
-- **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
-- **.ringing()** (2 connections) — `src/net/HayesModem.hpp`
-- **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
-- **Connector** (1 connections)
+- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
+- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
+- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
+- **vector** (2 connections)
+- **Bus** (1 connections)
+- **DmaSound** (1 connections)
+- **Scheduler** (1 connections)
+- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
 
 ## Relationships
 
-- [Community 56](Community_56.md) (6 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 207](Community_207.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.hpp`
-- `tests/hayes_modem_logic.cpp`
+- `tests/dmasound_mono_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (54%)
-- INFERRED: 13 (46%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

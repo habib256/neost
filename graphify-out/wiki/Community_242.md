@@ -1,55 +1,49 @@
 # Community 242
 
-> 23 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
-- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.refreshModemInputs()** (8 connections) — `src/io/Scc.hpp`
-- **.setSerialSink()** (7 connections) — `src/io/Scc.hpp`
-- **.StopRig()** (6 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.Rig()** (6 connections) — `tests/scc_serial_logic.cpp`
-- **.setScheduler()** (6 connections) — `src/io/Scc.hpp`
-- **.setSdlcSink()** (5 connections) — `src/io/Scc.hpp`
-- **.setDcdInput()** (4 connections) — `src/io/Scc.hpp`
-- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
-- **function** (2 connections)
-- **Scheduler** (2 connections)
-- **vector** (1 connections)
-- **Scc** (1 connections)
+- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
 - **Scheduler** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **output** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **live** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
 
 ## Relationships
 
-- [Community 24](Community_24.md) (7 shared connections)
-- [Community 818](Community_818.md) (6 shared connections)
-- [Community 139](Community_139.md) (6 shared connections)
-- [Community 85](Community_85.md) (5 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 151](Community_151.md) (3 shared connections)
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
+- [Community 355](Community_355.md) (3 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 264](Community_264.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `tests/scc_rx_stop_logic.cpp`
-- `tests/scc_serial_logic.cpp`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (60%)
-- INFERRED: 25 (40%)
+- EXTRACTED: 30 (77%)
+- INFERRED: 9 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

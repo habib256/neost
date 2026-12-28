@@ -1,41 +1,40 @@
 # Community 319
 
-> 19 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **DebugView** (19 connections) — `src/io/Ncr5380.hpp`
-- **array** (2 connections)
-- **arbitration** (1 connections) — `src/io/Ncr5380.hpp`
-- **busyError** (1 connections) — `src/io/Ncr5380.hpp`
-- **cdb** (1 connections) — `src/io/Ncr5380.hpp`
-- **endOfDma** (1 connections) — `src/io/Ncr5380.hpp`
-- **icr** (1 connections) — `src/io/Ncr5380.hpp`
-- **initiatorMask** (1 connections) — `src/io/Ncr5380.hpp`
-- **input** (1 connections) — `src/io/Ncr5380.hpp`
-- **irq** (1 connections) — `src/io/Ncr5380.hpp`
-- **mode** (1 connections) — `src/io/Ncr5380.hpp`
-- **offset** (1 connections) — `src/io/Ncr5380.hpp`
-- **opcode** (1 connections) — `src/io/Ncr5380.hpp`
-- **output** (1 connections) — `src/io/Ncr5380.hpp`
-- **phase** (1 connections) — `src/io/Ncr5380.hpp`
-- **selectEnable** (1 connections) — `src/io/Ncr5380.hpp`
-- **selecting** (1 connections) — `src/io/Ncr5380.hpp`
-- **target** (1 connections) — `src/io/Ncr5380.hpp`
-- **tcr** (1 connections) — `src/io/Ncr5380.hpp`
+- **Cond** (18 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **BF** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **BT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **CC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **CS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **EQ** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **GE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **GT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **HI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **LE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **LS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **LT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **MI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **NE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **PL** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **VC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **VS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 
 ## Relationships
 
-- [Community 548](Community_548.md) (2 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

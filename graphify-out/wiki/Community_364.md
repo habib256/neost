@@ -1,6 +1,6 @@
 # Community 364
 
-> 22 nodes
+> 34 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,8 @@
 - **Cost** (11 connections) — `src/io/FpuTiming.hpp`
 - **Kind** (10 connections) — `src/io/FpuTiming.hpp`
 - **arithmetic()** (9 connections) — `src/io/FpuTiming.hpp`
+- **Source** (8 connections) — `src/io/FpuTiming.hpp`
+- **Op** (6 connections) — `src/io/FpuTiming.hpp`
 - **sourceOf()** (4 connections) — `src/io/FpuTiming.hpp`
 - **conversionExtra()** (3 connections) — `src/io/FpuTiming.hpp`
 - **dyadicSpecial()** (3 connections) — `src/io/FpuTiming.hpp`
@@ -26,13 +28,13 @@
 - **Normal** (1 connections) — `src/io/FpuTiming.hpp`
 - **Unnormal** (1 connections) — `src/io/FpuTiming.hpp`
 - **Zero** (1 connections) — `src/io/FpuTiming.hpp`
+- **dyadic** (1 connections) — `src/io/FpuTiming.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 552](Community_552.md) (7 shared connections)
-- [Community 850](Community_850.md) (2 shared connections)
-- [Community 750](Community_750.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 670](Community_670.md) (7 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
@@ -41,8 +43,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 45 (94%)
-- INFERRED: 3 (6%)
+- EXTRACTED: 55 (95%)
+- INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

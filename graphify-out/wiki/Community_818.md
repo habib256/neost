@@ -1,62 +1,61 @@
 # Community 818
 
-> 58 nodes
+> 50 nodes
 
 ## Key Concepts
 
 - **Scc** (135 connections) — `src/io/Scc.hpp`
-- **.serialize()** (13 connections) — `src/io/Scc.hpp`
 - **sccView()** (10 connections) — `src/core/DebugReport.cpp`
-- **.updateBrg()** (9 connections) — `src/io/Scc.hpp`
+- **.getCTS()** (6 connections) — `src/io/Scc.hpp`
+- **.getDCD()** (6 connections) — `src/io/Scc.hpp`
 - **.rtxcClock()** (6 connections) — `src/io/Scc.hpp`
-- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
 - **PinClock** (5 connections) — `src/io/Scc.hpp`
 - **.asyncBaud()** (5 connections) — `src/io/Scc.hpp`
-- **.syncMatch()** (5 connections) — `src/io/Scc.hpp`
-- **.bisync()** (5 connections) — `src/io/Scc.hpp`
 - **.pclkHz()** (5 connections) — `src/io/Scc.hpp`
-- **.syncHuntLevel()** (5 connections) — `src/io/Scc.hpp`
-- **.nextBrgPeriod()** (4 connections) — `src/io/Scc.hpp`
-- **.fillUnfinished()** (3 connections) — `src/io/Scc.hpp`
-- **.syncPinLow()** (3 connections) — `src/io/Scc.hpp`
+- **.sendingCrc()** (4 connections) — `src/io/Scc.hpp`
+- **.dmaRequestA()** (3 connections) — `src/io/Scc.hpp`
+- **Scc::alignModemInputs()** (3 connections) — `src/io/Scc.cpp`
+- **.cablePlugged()** (3 connections) — `src/io/Scc.hpp`
 - **.trxcClock()** (3 connections) — `src/io/Scc.hpp`
-- **.updateTtClock()** (3 connections) — `src/io/Scc.hpp`
 - **function** (3 connections)
-- **.endSdlcFrameAtPin()** (2 connections) — `src/io/Scc.hpp`
 - **.getVectorStatus()** (2 connections) — `src/io/Scc.hpp`
 - **.reset()** (2 connections) — `src/io/Scc.hpp`
-- **.sendSdlcByte()** (2 connections) — `src/io/Scc.hpp`
 - **.Scc()** (2 connections) — `src/io/Scc.hpp`
 - **.debugRr()** (2 connections) — `src/io/Scc.hpp`
 - **.debugRxQueued()** (2 connections) — `src/io/Scc.hpp`
-- *... and 33 more nodes in this community*
+- **.debugWr()** (2 connections) — `src/io/Scc.hpp`
+- **.dtrAsserted()** (2 connections) — `src/io/Scc.hpp`
+- **.setDmaRequestSink()** (2 connections) — `src/io/Scc.hpp`
+- **.setPclkHz()** (2 connections) — `src/io/Scc.hpp`
+- **.setTtClock()** (2 connections) — `src/io/Scc.hpp`
+- **Scc::updateRR2()** (2 connections) — `src/io/Scc.cpp`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 24](Community_24.md) (54 shared connections)
-- [Community 139](Community_139.md) (37 shared connections)
-- [Community 85](Community_85.md) (8 shared connections)
-- [Community 537](Community_537.md) (7 shared connections)
-- [Community 242](Community_242.md) (6 shared connections)
+- [Community 24](Community_24.md) (52 shared connections)
+- [Community 139](Community_139.md) (34 shared connections)
+- [Community 85](Community_85.md) (10 shared connections)
+- [Community 726](Community_726.md) (5 shared connections)
 - [Community 292](Community_292.md) (4 shared connections)
 - [Community 371](Community_371.md) (4 shared connections)
-- [Community 69](Community_69.md) (2 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
 - [Community 258](Community_258.md) (1 shared connections)
 - [Community 569](Community_569.md) (1 shared connections)
 - [Community 574](Community_574.md) (1 shared connections)
+- [Community 419](Community_419.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
 - `src/core/DebugReport.cpp`
 - `src/io/Scc.cpp`
 - `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 163 (80%)
-- INFERRED: 42 (20%)
+- EXTRACTED: 155 (86%)
+- INFERRED: 25 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

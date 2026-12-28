@@ -1,25 +1,17 @@
 # Community 82
 
-> 74 nodes
+> 66 nodes
 
 ## Key Concepts
 
 - **Videl** (158 connections) — `src/core/Videl.hpp`
 - **.write8()** (16 connections) — `src/core/Videl.hpp`
-- **VIDEL — `Videl.cpp` ↔ `falcon/videl.c` @ a03cd7c3 (ne pas réaligner)** (9 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.cyclesPerPixel()** (7 connections) — `src/core/Videl.hpp`
-- **timing()** (6 connections) — `src/core/VideoGlue.hpp`
-- **.bpp()** (4 connections) — `src/core/Videl.hpp`
-- **.counter()** (4 connections) — `src/core/Videl.hpp`
-- **Videl::divider()** (4 connections) — `src/core/Videl.cpp`
+- **Videl::finishFrame()** (4 connections) — `src/core/Videl.cpp`
 - **BorderChange** (3 connections) — `src/core/Videl.hpp`
-- **.beginVidelFrame()** (3 connections) — `src/core/Shifter.hpp`
 - **.writeSt8260()** (3 connections) — `src/core/Videl.hpp`
-- **Videl::cyclesPerPixel()** (3 connections) — `src/core/Videl.cpp`
-- **Videl::deDelay()** (3 connections) — `src/core/Videl.cpp`
-- **Videl::linePixels()** (3 connections) — `src/core/Videl.cpp`
 - **.latchMode()** (2 connections) — `src/core/Videl.hpp`
 - **.logBorder()** (2 connections) — `src/core/Videl.hpp`
+- **.paintBorders()** (2 connections) — `src/core/Videl.hpp`
 - **.repaintLate()** (2 connections) — `src/core/Videl.hpp`
 - **.reset()** (2 connections) — `src/core/Videl.hpp`
 - **.Videl()** (2 connections) — `src/core/Videl.hpp`
@@ -29,35 +21,40 @@
 - **.finishFrame()** (1 connections) — `src/core/Videl.hpp`
 - **.activeLeft()** (1 connections) — `src/core/Videl.hpp`
 - **.activeTop()** (1 connections) — `src/core/Videl.hpp`
-- *... and 49 more nodes in this community*
+- **.decodes()** (1 connections) — `src/core/Videl.hpp`
+- **.field()** (1 connections) — `src/core/Videl.hpp`
+- **array** (1 connections)
+- **size_t** (1 connections)
+- **baseHi_** (1 connections) — `src/core/Videl.hpp`
+- **baseLo_** (1 connections) — `src/core/Videl.hpp`
+- **baseMid_** (1 connections) — `src/core/Videl.hpp`
+- **argb** (1 connections) — `src/core/Videl.hpp`
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 533](Community_533.md) (32 shared connections)
-- [Community 284](Community_284.md) (31 shared connections)
-- [Community 353](Community_353.md) (22 shared connections)
-- [Community 410](Community_410.md) (8 shared connections)
+- [Community 353](Community_353.md) (50 shared connections)
+- [Community 284](Community_284.md) (26 shared connections)
+- [Community 533](Community_533.md) (7 shared connections)
 - [Community 543](Community_543.md) (6 shared connections)
 - [Community 613](Community_613.md) (5 shared connections)
-- [Community 5](Community_5.md) (3 shared connections)
+- [Community 539](Community_539.md) (4 shared connections)
 - [Community 316](Community_316.md) (2 shared connections)
 - [Community 863](Community_863.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 - [Community 803](Community_803.md) (1 shared connections)
-- [Community 843](Community_843.md) (1 shared connections)
+- [Community 410](Community_410.md) (1 shared connections)
+- [Community 283](Community_283.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/Shifter.hpp`
 - `src/core/Videl.cpp`
 - `src/core/Videl.hpp`
-- `src/core/VideoGlue.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 164 (79%)
-- INFERRED: 44 (21%)
+- EXTRACTED: 153 (84%)
+- INFERRED: 29 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,30 +1,30 @@
 # Community 732
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Phase** (8 connections) — `src/WorkstationBoot.hpp`
-- **Alert** (1 connections) — `src/WorkstationBoot.hpp`
-- **Confirm** (1 connections) — `src/WorkstationBoot.hpp`
-- **Idle** (1 connections) — `src/WorkstationBoot.hpp`
-- **Keys** (1 connections) — `src/WorkstationBoot.hpp`
-- **NoAlert** (1 connections) — `src/WorkstationBoot.hpp`
-- **NoAnswer** (1 connections) — `src/WorkstationBoot.hpp`
-- **Waiting** (1 connections) — `src/WorkstationBoot.hpp`
+- **FloppyActivity** (10 connections) — `src/io/Fdc.hpp`
+- **Idle** (1 connections) — `src/io/Fdc.hpp`
+- **Motor** (1 connections) — `src/io/Fdc.hpp`
+- **Read** (1 connections) — `src/io/Fdc.hpp`
+- **Write** (1 connections) — `src/io/Fdc.hpp`
 
 ## Relationships
 
-- [Community 381](Community_381.md) (1 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 711](Community_711.md) (1 shared connections)
 
 ## Source Files
 
-- `src/WorkstationBoot.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 7 (78%)
+- INFERRED: 2 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

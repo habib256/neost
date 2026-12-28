@@ -1,14 +1,13 @@
 # Community 775
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_audio_callback** (5 connections) — `src/libretro/libretro.h`
-- **retro_audio_callback_t** (1 connections)
-- **retro_audio_set_state_callback_t** (1 connections)
-- **callback** (1 connections) — `src/libretro/libretro.h`
-- **set_state** (1 connections) — `src/libretro/libretro.h`
+- **retro_core_option_v2_category** (4 connections) — `src/libretro/libretro.h`
+- **desc** (1 connections) — `src/libretro/libretro.h`
+- **info** (1 connections) — `src/libretro/libretro.h`
+- **key** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
@@ -20,7 +19,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

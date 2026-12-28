@@ -1,44 +1,37 @@
 # Community 720
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **.coreChecksum()** (5 connections) — `src/core/Cpu68k.hpp`
-- **9. 🔁 Suivi du cœur et questions du 68000** (5 connections) — `TODO.md`
-- **Questions du 68000** (5 connections) — `TODO.md`
-- **La porte** (4 connections) — `docs/CPU_SWAP_GATE.md`
-- **Porte d'échange du cœur 68000 (Moira de NeoST → Moira officiel)** (3 connections) — `docs/CPU_SWAP_GATE.md`
-- **2026-11-30 — Moira amont : `67e7a468` → `57a7035f`** (2 connections) — `CHANGELOG.md`
-- **Ce que la porte ne couvre pas, à rejouer à part** (1 connections) — `docs/CPU_SWAP_GATE.md`
-- **Dette de l'adaptateur CPU** (1 connections) — `TODO.md`
+- **WatchSpec.hpp** (13 connections) — `src/core/WatchSpec.hpp`
+- **Spec** (6 connections) — `src/core/WatchSpec.hpp`
+- **parse()** (4 connections) — `src/core/WatchSpec.hpp`
+- **parseHex()** (4 connections) — `src/core/WatchSpec.hpp`
+- **parseAddressOrSymbol()** (3 connections) — `src/core/WatchSpec.hpp`
+- **string_view** (3 connections)
+- **kindText()** (1 connections) — `src/core/WatchSpec.hpp`
+- **hi** (1 connections) — `src/core/WatchSpec.hpp`
+- **kind** (1 connections) — `src/core/WatchSpec.hpp`
+- **lo** (1 connections) — `src/core/WatchSpec.hpp`
+- **range** (1 connections) — `src/core/WatchSpec.hpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 683](Community_683.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 315](Community_315.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `TODO.md`
-- `docs/CPU_SWAP_GATE.md`
-- `src/core/Cpu68k.hpp`
+- `src/core/WatchSpec.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (47%)
-- INFERRED: 10 (53%)
+- EXTRACTED: 23 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

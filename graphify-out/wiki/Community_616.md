@@ -1,35 +1,39 @@
 # Community 616
 
-> 9 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **NfClipboard.hpp** (8 connections) — `src/gui/NfClipboard.hpp`
-- **OpenDocuments_mac.mm** (6 connections) — `src/gui/OpenDocuments_mac.mm`
-- **connectNfClipboard()** (4 connections) — `src/gui/NfClipboard.hpp`
-- **appkit** (3 connections)
-- **GLFWwindow** (2 connections) — `src/gui/NfClipboard.hpp`
-- **NfClipboard_mac.mm** (2 connections) — `src/gui/NfClipboard_mac.mm`
-- **NSPasteboard** (1 connections) — `src/gui/NfClipboard.hpp`
-- **NatFeats** (1 connections)
-- **runtime** (1 connections)
+- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
+- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
+- **.shapeWrites()** (2 connections) — `src/core/YM2149.hpp`
+- **.YmDump()** (2 connections) — `src/headless/YmDump.hpp`
+- **.save()** (2 connections) — `src/headless/YmDump.hpp`
+- **YM2149** (2 connections)
+- **array** (1 connections)
+- **vector** (1 connections)
+- **changed_** (1 connections) — `src/headless/YmDump.hpp`
+- **clock_** (1 connections) — `src/headless/YmDump.hpp`
+- **frames_** (1 connections) — `src/headless/YmDump.hpp`
+- **rate_** (1 connections) — `src/headless/YmDump.hpp`
+- **writes_** (1 connections) — `src/headless/YmDump.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 171](Community_171.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NfClipboard.hpp`
-- `src/gui/NfClipboard_mac.mm`
-- `src/gui/OpenDocuments_mac.mm`
+- `src/core/YM2149.hpp`
+- `src/headless/YmDump.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

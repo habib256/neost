@@ -1,37 +1,25 @@
 # Community 819
 
-> 9 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **AviWriter.cpp** (13 connections) — `src/util/AviWriter.cpp`
-- **.put()** (8 connections) — `src/util/AviWriter.hpp`
-- **.u32()** (6 connections) — `src/util/AviWriter.hpp`
-- **.chunk()** (5 connections) — `src/util/AviWriter.hpp`
-- **.video()** (5 connections) — `src/util/AviWriter.hpp`
-- **AviWriter::close()** (5 connections) — `src/util/AviWriter.cpp`
-- **AviWriter::header()** (5 connections) — `src/util/AviWriter.cpp`
-- **.u16()** (4 connections) — `src/util/AviWriter.hpp`
-- **size_t** (4 connections)
+- **ScrollWrite** (3 connections) — `src/core/Shifter.hpp`
+- **count** (1 connections) — `src/core/Shifter.hpp`
+- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 325](Community_325.md) (9 shared connections)
-- [Community 874](Community_874.md) (3 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/AviWriter.cpp`
-- `src/util/AviWriter.hpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (83%)
-- INFERRED: 6 (17%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

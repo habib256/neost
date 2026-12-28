@@ -1,60 +1,47 @@
 # Community 176
 
-> 97 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **MeasurementCases** (48 connections) — `tools/check_compare_titles.py`
-- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
-- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
-- **compare()** (14 connections) — `tools/compare_sound.py`
-- **read_smf()** (10 connections) — `tools/midi_compare.py`
-- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
-- **parse()** (10 connections) — `tools/midi_simplify.py`
-- **.smf()** (9 connections) — `tools/check_compare_titles.py`
-- **build()** (9 connections) — `tools/midi_simplify.py`
-- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
-- **compare()** (8 connections) — `tools/midi_compare.py`
-- **read_log()** (7 connections) — `tools/midi_compare.py`
-- **wr_vlq()** (7 connections) — `tools/midi_compare.py`
-- **main()** (7 connections) — `tools/midi_simplify.py`
-- **.assert_sound_option_rejected()** (6 connections) — `tools/check_compare_titles.py`
-- **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
-- **envelope()** (6 connections) — `tools/compare_sound.py`
-- **run_hatari()** (6 connections) — `tools/compare_sound.py`
-- **smf_track_events()** (6 connections) — `tools/midi_compare.py`
-- **Path** (6 connections)
-- **check_sound_capture()** (5 connections) — `tools/check_compare_titles.py`
-- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
-- **.test_simplifier_keeps_trailing_rest()** (5 connections) — `tools/check_compare_titles.py`
-- **best_shift()** (5 connections) — `tools/compare_sound.py`
-- **main()** (5 connections) — `tools/compare_sound.py`
-- *... and 72 more nodes in this community*
+- **Registers** (25 connections) — `src/io/Nova.hpp`
+- **array** (1 connections)
+- **attr** (1 connections) — `src/io/Nova.hpp`
+- **attrData** (1 connections) — `src/io/Nova.hpp`
+- **attrIndex** (1 connections) — `src/io/Nova.hpp`
+- **crtc** (1 connections) — `src/io/Nova.hpp`
+- **crtcIndex** (1 connections) — `src/io/Nova.hpp`
+- **dacCommand** (1 connections) — `src/io/Nova.hpp`
+- **dacMaskReads** (1 connections) — `src/io/Nova.hpp`
+- **dacRead** (1 connections) — `src/io/Nova.hpp`
+- **dacReading** (1 connections) — `src/io/Nova.hpp`
+- **dacWrite** (1 connections) — `src/io/Nova.hpp`
+- **feature** (1 connections) — `src/io/Nova.hpp`
+- **gdc** (1 connections) — `src/io/Nova.hpp`
+- **gdcIndex** (1 connections) — `src/io/Nova.hpp`
+- **key** (1 connections) — `src/io/Nova.hpp`
+- **latches** (1 connections) — `src/io/Nova.hpp`
+- **misc** (1 connections) — `src/io/Nova.hpp`
+- **modeControl** (1 connections) — `src/io/Nova.hpp`
+- **palette** (1 connections) — `src/io/Nova.hpp`
+- **pelMask** (1 connections) — `src/io/Nova.hpp`
+- **segment** (1 connections) — `src/io/Nova.hpp`
+- **seq** (1 connections) — `src/io/Nova.hpp`
+- **seqIndex** (1 connections) — `src/io/Nova.hpp`
+- **subsystem** (1 connections) — `src/io/Nova.hpp`
 
 ## Relationships
 
-- [Community 562](Community_562.md) (28 shared connections)
-- [Community 549](Community_549.md) (6 shared connections)
-- [Community 3](Community_3.md) (6 shared connections)
-- [Community 268](Community_268.md) (3 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 59](Community_59.md) (2 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/compare_sound.py`
-- `tools/midi_compare.py`
-- `tools/midi_simplify.py`
-- `tools/run_disk_campaign.py`
+- `src/io/Nova.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 223 (96%)
-- INFERRED: 10 (4%)
+- EXTRACTED: 25 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

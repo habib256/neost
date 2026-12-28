@@ -1,15 +1,14 @@
 # Community 226
 
-> 39 nodes
+> 32 nodes
 
 ## Key Concepts
 
 - **TosLanguage.cpp** (19 connections) — `src/core/TosLanguage.cpp`
 - **Legends** (11 connections) — `src/gui/KeyboardWindow.cpp`
 - **languageChoices()** (10 connections) — `src/core/TosLanguage.cpp`
-- **LanguageChoice** (9 connections) — `src/core/TosLanguage.hpp`
+- **KeyLegend** (9 connections) — `src/core/TosLanguage.hpp`
 - **tosKeyboardCountry()** (9 connections) — `src/core/TosLanguage.cpp`
-- **KeyLegend** (8 connections) — `src/core/TosLanguage.hpp`
 - **keyboardInNvram()** (6 connections) — `src/core/TosLanguage.cpp`
 - **activeKeyTables()** (5 connections) — `src/core/TosLanguage.cpp`
 - **followTos()** (5 connections) — `src/gui/StKeysSymbolic.cpp`
@@ -29,20 +28,21 @@
 - **size_t** (1 connections)
 - **vector** (1 connections)
 - **base** (1 connections) — `src/core/TosLanguage.hpp`
-- *... and 14 more nodes in this community*
+- **shift** (1 connections) — `src/core/TosLanguage.hpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 472](Community_472.md) (7 shared connections)
-- [Community 757](Community_757.md) (6 shared connections)
+- [Community 141](Community_141.md) (5 shared connections)
+- [Community 853](Community_853.md) (4 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 206](Community_206.md) (3 shared connections)
 - [Community 404](Community_404.md) (2 shared connections)
-- [Community 756](Community_756.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 508](Community_508.md) (1 shared connections)
-- [Community 782](Community_782.md) (1 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
+- [Community 677](Community_677.md) (1 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 538](Community_538.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 68 (85%)
-- INFERRED: 12 (15%)
+- EXTRACTED: 61 (84%)
+- INFERRED: 12 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

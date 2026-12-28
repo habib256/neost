@@ -1,29 +1,27 @@
 # Community 750
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Source** (8 connections) — `src/io/FpuTiming.hpp`
-- **Double** (1 connections) — `src/io/FpuTiming.hpp`
-- **Extended** (1 connections) — `src/io/FpuTiming.hpp`
-- **Integer** (1 connections) — `src/io/FpuTiming.hpp`
-- **Packed** (1 connections) — `src/io/FpuTiming.hpp`
-- **Register** (1 connections) — `src/io/FpuTiming.hpp`
-- **Single** (1 connections) — `src/io/FpuTiming.hpp`
+- **inject()** (5 connections) — `src/core/DebugLaunch.cpp`
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **Memory** (1 connections)
 
 ## Relationships
 
-- [Community 364](Community_364.md) (2 shared connections)
+- [Community 585](Community_585.md) (1 shared connections)
+- [Community 746](Community_746.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FpuTiming.hpp`
+- `src/core/DebugLaunch.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 4 (80%)
+- INFERRED: 1 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

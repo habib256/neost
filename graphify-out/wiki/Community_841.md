@@ -1,27 +1,26 @@
 # Community 841
 
-> 5 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Binding** (4 connections) — `src/gui/DebuggerKeys.hpp`
-- **bindings()** (3 connections) — `src/gui/DebuggerKeys.hpp`
-- **size_t** (1 connections)
-- **keys** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **what** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **statvfs** (2 connections) — `src/core/NfHostFs.cpp`
+- **0.5.1 — Windows, et le vrai paquet Pi 400 (2026-08-10)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (2 shared connections)
+- [Community 497](Community_497.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/DebuggerKeys.hpp`
+- `CHANGELOG.md`
+- `src/core/NfHostFs.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (67%)
+- INFERRED: 1 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

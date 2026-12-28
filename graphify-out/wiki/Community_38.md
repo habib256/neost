@@ -1,67 +1,65 @@
 # Community 38
 
-> 70 nodes
+> 79 nodes
 
 ## Key Concepts
 
-- **.reset()** (76 connections) — `src/core/Machine.hpp`
-- **Moira — copie vendorisée (fork NeoST)** (44 connections) — `extern/moira/NEOST_VENDOR.md`
-- **bus030_logic.cpp** (30 connections) — `tests/bus030_logic.cpp`
-- **stepTimes()** (23 connections) — `tests/bus030_logic.cpp`
-- **testBus030Cycles()** (23 connections) — `tests/bus030_logic.cpp`
-- **romWith()** (22 connections) — `tests/bus030_logic.cpp`
-- **expect()** (20 connections) — `tests/bus030_logic.cpp`
-- **Patches de NeoST à vérifier à chaque import** (13 connections) — `docs/CPU_SWAP_GATE.md`
-- **testFalconDspStreamResume()** (12 connections) — `tests/bus030_logic.cpp`
-- **testFalconCasMovesChk()** (11 connections) — `tests/bus030_logic.cpp`
-- **testFalconMoveCache()** (10 connections) — `tests/bus030_logic.cpp`
-- **testTtSubroutineStack()** (10 connections) — `tests/bus030_logic.cpp`
-- **testAciaEClock()** (9 connections) — `tests/bus030_logic.cpp`
-- **testFalconDspWordRead()** (9 connections) — `tests/bus030_logic.cpp`
-- **testFalconFamilies()** (9 connections) — `tests/bus030_logic.cpp`
-- **testFalconFieaCache()** (9 connections) — `tests/bus030_logic.cpp`
-- **testFalconFullFormatCache()** (9 connections) — `tests/bus030_logic.cpp`
-- **testFalconOperands()** (9 connections) — `tests/bus030_logic.cpp`
-- **testTtImmediateRegister()** (9 connections) — `tests/bus030_logic.cpp`
-- **Méthodes surchargées** (9 connections) — `docs/CPU_SWAP_GATE.md`
-- **testFalcon()** (8 connections) — `tests/bus030_logic.cpp`
-- **testFalconCacheCase()** (8 connections) — `tests/bus030_logic.cpp`
-- **testFalconFullFormatWordDisplacement()** (8 connections) — `tests/bus030_logic.cpp`
-- **testTt()** (8 connections) — `tests/bus030_logic.cpp`
-- **testTtCompareDisplacement()** (8 connections) — `tests/bus030_logic.cpp`
-- *... and 45 more nodes in this community*
+- **os** (124 connections)
+- **compare_screenshot.py** (31 connections) — `tools/compare_screenshot.py`
+- **run_cyprian_blitter.py** (27 connections) — `tools/run_cyprian_blitter.py`
+- **stage_web_data.py** (17 connections) — `tools/stage_web_data.py`
+- **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
+- **zlib** (14 connections)
+- **main()** (11 connections) — `tools/run_cyprian_blitter.py`
+- **stage()** (11 connections) — `tools/stage_web_data.py`
+- **compare()** (10 connections) — `tools/compare_screenshot.py`
+- **parse_p6()** (9 connections) — `tools/check_ppm_nonuniform.py`
+- **_load_image()** (9 connections) — `tools/compare_screenshot.py`
+- **capture()** (9 connections) — `tools/make_ref_traces.py`
+- **photo_report()** (9 connections) — `tools/run_cyprian_blitter.py`
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **main()** (8 connections) — `tools/drive_explore.py`
+- **load_member()** (7 connections) — `tools/run_cyprian_blitter.py`
+- **check_ppm_nonuniform.py** (7 connections) — `tools/check_ppm_nonuniform.py`
+- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
+- **main()** (6 connections) — `tools/make_ref_traces.py`
+- **source()** (6 connections) — `tools/make_ref_traces.py`
+- **write_png()** (6 connections) — `tools/run_cyprian_blitter.py`
+- **finalize()** (6 connections) — `tools/stage_web_data.py`
+- **_align_buffer()** (5 connections) — `tools/compare_screenshot.py`
+- **main()** (5 connections) — `tools/compare_screenshot.py`
+- **_read_png()** (5 connections) — `tools/compare_screenshot.py`
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (30 shared connections)
-- [Community 27](Community_27.md) (16 shared connections)
-- [Community 151](Community_151.md) (10 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
-- [Community 26](Community_26.md) (6 shared connections)
-- [Community 7](Community_7.md) (5 shared connections)
-- [Community 593](Community_593.md) (5 shared connections)
-- [Community 97](Community_97.md) (5 shared connections)
-- [Community 16](Community_16.md) (5 shared connections)
-- [Community 391](Community_391.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 2](Community_2.md) (4 shared connections)
+- [Community 562](Community_562.md) (46 shared connections)
+- [Community 546](Community_546.md) (34 shared connections)
+- [Community 549](Community_549.md) (18 shared connections)
+- [Community 424](Community_424.md) (12 shared connections)
+- [Community 327](Community_327.md) (10 shared connections)
+- [Community 39](Community_39.md) (9 shared connections)
+- [Community 268](Community_268.md) (8 shared connections)
+- [Community 136](Community_136.md) (8 shared connections)
+- [Community 30](Community_30.md) (8 shared connections)
+- [Community 104](Community_104.md) (7 shared connections)
+- [Community 51](Community_51.md) (7 shared connections)
+- [Community 61](Community_61.md) (6 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/CPU_SWAP_GATE.md`
-- `docs/FALCON_BRINGUP.md`
-- `extern/moira/NEOST_VENDOR.md`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.hpp`
-- `src/io/Ikbd.hpp`
-- `tests/bus030_logic.cpp`
+- `tools/check_compare_titles.py`
+- `tools/check_ppm_nonuniform.py`
+- `tools/compare_screenshot.py`
+- `tools/drive_explore.py`
+- `tools/make_ref_traces.py`
+- `tools/run_cyprian_blitter.py`
+- `tools/stage_web_data.py`
 
 ## Audit Trail
 
-- EXTRACTED: 183 (53%)
-- INFERRED: 161 (47%)
+- EXTRACTED: 350 (99%)
+- INFERRED: 4 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

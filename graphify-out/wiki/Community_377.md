@@ -1,33 +1,62 @@
 # Community 377
 
-> 9 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **FirstResetRig** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.FirstResetRig()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **Scc** (1 connections)
-- **channel** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **scc** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.hasNativeFrame()** (28 connections) — `src/core/Shifter.hpp`
+- **stContentRegion()** (28 connections) — `src/core/Framing.cpp`
+- **.activeTop()** (9 connections) — `src/core/Shifter.hpp`
+- **.activeWidth()** (9 connections) — `src/core/Shifter.hpp`
+- **.desktopMouse_()** (8 connections) — `src/core/Machine.hpp`
+- **Machine::beamPosition()** (8 connections) — `src/core/Machine.cpp`
+- **.activeHeight()** (8 connections) — `src/core/Shifter.hpp`
+- **.desktopLineABase_()** (6 connections) — `src/core/Machine.hpp`
+- **.snapLiveTop()** (6 connections) — `src/core/Shifter.hpp`
+- **displayScale()** (6 connections) — `src/core/Framing.cpp`
+- **.supportsPalTop()** (5 connections) — `src/core/Shifter.hpp`
+- **.palTopBackgroundRows()** (4 connections) — `src/core/Shifter.hpp`
+- **Shifter::paletteChangedInDisplay()** (4 connections) — `src/core/Shifter.cpp`
+- **Shifter::paletteChangedMidLine()** (4 connections) — `src/core/Shifter.cpp`
+- **.snapLiveHeight()** (4 connections) — `src/core/Shifter.hpp`
+- **.videlColumnUnits()** (4 connections) — `src/core/Shifter.hpp`
+- **.bordersOpen()** (3 connections) — `src/core/Shifter.hpp`
+- **.snapSideTrickLines()** (3 connections) — `src/core/Shifter.hpp`
+- **.videlRowUnits()** (3 connections) — `src/core/Shifter.hpp`
+- **Le zoom auto cadrait Enchanted Land sur 416 px de large pour une image de 320 (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **.snapSideBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
+- **.snapVertBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
+- **.videlContentLeft()** (2 connections) — `src/core/Shifter.hpp`
+- **.videlContentRight()** (2 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 151](Community_151.md) (4 shared connections)
-- [Community 85](Community_85.md) (3 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 5](Community_5.md) (19 shared connections)
+- [Community 357](Community_357.md) (12 shared connections)
+- [Community 182](Community_182.md) (7 shared connections)
+- [Community 843](Community_843.md) (6 shared connections)
+- [Community 801](Community_801.md) (5 shared connections)
+- [Community 834](Community_834.md) (5 shared connections)
+- [Community 154](Community_154.md) (4 shared connections)
+- [Community 711](Community_711.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 95](Community_95.md) (3 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/scc_first_error_reset_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/Framing.cpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (84%)
-- INFERRED: 3 (16%)
+- EXTRACTED: 63 (50%)
+- INFERRED: 63 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

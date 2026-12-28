@@ -1,6 +1,6 @@
 # Community 134
 
-> 122 nodes
+> 119 nodes
 
 ## Key Concepts
 
@@ -29,36 +29,34 @@
 - **.logEntryAbs()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.loggedInstructions()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.softstopMatches()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- *... and 97 more nodes in this community*
+- *... and 94 more nodes in this community*
 
 ## Relationships
 
 - [Community 2](Community_2.md) (36 shared connections)
-- [Community 16](Community_16.md) (9 shared connections)
-- [Community 28](Community_28.md) (8 shared connections)
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 26](Community_26.md) (3 shared connections)
+- [Community 303](Community_303.md) (8 shared connections)
+- [Community 16](Community_16.md) (8 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
 - [Community 8](Community_8.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
 - [Community 47](Community_47.md) (2 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
 - [Community 391](Community_391.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 - [Community 411](Community_411.md) (1 shared connections)
+- [Community 782](Community_782.md) (1 shared connections)
 
 ## Source Files
 
 - `extern/moira/Moira/Moira.cpp`
-- `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraDebugger.cpp`
 - `extern/moira/Moira/MoiraDebugger.h`
 - `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/NEOST_VENDOR.md`
 
 ## Audit Trail
 
-- EXTRACTED: 294 (87%)
-- INFERRED: 45 (13%)
+- EXTRACTED: 291 (88%)
+- INFERRED: 41 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

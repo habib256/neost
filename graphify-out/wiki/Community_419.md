@@ -1,42 +1,45 @@
 # Community 419
 
-> 15 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **run_bus030_bench.py** (20 connections) — `tools/run_bus030_bench.py`
-- **main()** (7 connections) — `tools/run_bus030_bench.py`
-- **bus030_prg()** (5 connections) — `tools/run_bus030_bench.py`
-- **entracte_prg()** (5 connections) — `tools/run_bus030_bench.py`
-- **prg()** (4 connections) — `tools/run_bus030_bench.py`
-- **w()** (4 connections) — `tools/run_bus030_bench.py`
-- **dsp_width_cases()** (3 connections) — `tools/run_bus030_bench.py`
-- **falcon_nvram_hex()** (3 connections) — `tools/run_bus030_bench.py`
-- **run()** (3 connections) — `tools/run_bus030_bench.py`
-- **machines()** (2 connections) — `tools/run_bus030_bench.py`
-- **run_hatari_widths()** (2 connections) — `tools/run_bus030_bench.py`
-- **En-tête GEMDOS $601A ; drapeaux 7 (chargement, Malloc et pile en TT-RAM) si…** (1 connections) — `tools/run_bus030_bench.py`
-- **Copie la routine sur une adresse multiple de 16 (comme $1F400), vide les…** (1 connections) — `tools/run_bus030_bench.py`
-- **Banc des cycles de bus du 68030 (Falcon, TT) : boucles chronométrées par la…** (1 connections) — `tools/run_bus030_bench.py`
-- **NVRAM d'usine de NeoST, mode de démarrage `boot_mode` (cf. run_falcon_demos.py).** (1 connections) — `tools/run_bus030_bench.py`
+- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (8 connections) — `docs/IMPLEMENTED.md`
+- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.processIack()** (4 connections) — `src/io/Scc.hpp`
+- **.reset()** (4 connections) — `src/io/Scu.hpp`
+- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.syncState()** (3 connections) — `src/io/Scu.hpp`
+- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 562](Community_562.md) (5 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
-- [Community 59](Community_59.md) (1 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 594](Community_594.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 139](Community_139.md) (2 shared connections)
+- [Community 818](Community_818.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_bus030_bench.py`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
+- `src/io/Scc.hpp`
+- `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 9 (32%)
+- INFERRED: 19 (68%)
 - AMBIGUOUS: 0 (0%)
 
 ---

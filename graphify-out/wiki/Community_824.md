@@ -1,28 +1,26 @@
 # Community 824
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
-- **encode()** (2 connections) — `src/io/Mc146818.hpp`
-- **encodeHour()** (2 connections) — `src/io/Mc146818.hpp`
-- **alarmMatches()** (1 connections) — `src/io/Mc146818.hpp`
-- **periodicTicks()** (1 connections) — `src/io/Mc146818.hpp`
+- **Steem SSE, second témoin** (5 connections) — `docs/STEEM_DIVERGENCES.md`
+- **Corrigé dans NeoST** (1 connections) — `docs/STEEM_DIVERGENCES.md`
+- **À instruire** (1 connections) — `docs/STEEM_DIVERGENCES.md`
+- **Écarté** (1 connections) — `docs/STEEM_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 711](Community_711.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Mc146818.hpp`
+- `docs/STEEM_DIVERGENCES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,39 +1,43 @@
 # Community 448
 
-> 14 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **PixelMap** (21 connections) — `src/core/BeamInspect.hpp`
-- **bytesPer16Pixels** (1 connections) — `src/core/BeamInspect.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/BeamInspect.hpp`
-- **deEndCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **deStartCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **displayLines** (1 connections) — `src/core/BeamInspect.hpp`
-- **firstLine** (1 connections) — `src/core/BeamInspect.hpp`
-- **height** (1 connections) — `src/core/BeamInspect.hpp`
-- **linesPerFrame** (1 connections) — `src/core/BeamInspect.hpp`
-- **pixelsPerCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **topRow** (1 connections) — `src/core/BeamInspect.hpp`
-- **valid** (1 connections) — `src/core/BeamInspect.hpp`
-- **visFirstCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **width** (1 connections) — `src/core/BeamInspect.hpp`
+- **Sector** (22 connections) — `src/io/StxImage.hpp`
+- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
+- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
+- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
+- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **pData** (1 connections) — `src/io/StxImage.hpp`
+- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
+- **pTiming** (1 connections) — `src/io/StxImage.hpp`
+- **readTime** (1 connections) — `src/io/StxImage.hpp`
+- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
+- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
+- **sttDataLength** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 454](Community_454.md) (2 shared connections)
-- [Community 438](Community_438.md) (2 shared connections)
-- [Community 889](Community_889.md) (2 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 579](Community_579.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
+- EXTRACTED: 22 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

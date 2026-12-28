@@ -1,13 +1,10 @@
 # Community 79
 
-> 75 nodes
+> 69 nodes
 
 ## Key Concepts
 
 - **PaintState** (80 connections) — `src/gui/PaintEditor.cpp`
-- **Selection** (7 connections) — `src/gui/PaintEditor.cpp`
-- **string** (3 connections)
-- **Point** (3 connections)
 - **size_t** (2 connections)
 - **array** (1 connections)
 - **optional** (1 connections)
@@ -29,14 +26,19 @@
 - **hoverY** (1 connections) — `src/gui/PaintEditor.cpp`
 - **last** (1 connections) — `src/gui/PaintEditor.cpp`
 - **lockAddr** (1 connections) — `src/gui/PaintEditor.cpp`
-- *... and 50 more nodes in this community*
+- **lockHeight** (1 connections) — `src/gui/PaintEditor.cpp`
+- **lockPlanes** (1 connections) — `src/gui/PaintEditor.cpp`
+- **lockStride** (1 connections) — `src/gui/PaintEditor.cpp`
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 182](Community_182.md) (9 shared connections)
-- [Community 746](Community_746.md) (3 shared connections)
-- [Community 843](Community_843.md) (2 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
+- [Community 182](Community_182.md) (6 shared connections)
+- [Community 746](Community_746.md) (2 shared connections)
+- [Community 531](Community_531.md) (2 shared connections)
+- [Community 283](Community_283.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
+- [Community 879](Community_879.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 90 (100%)
+- EXTRACTED: 81 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,26 +1,25 @@
 # Community 850
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Op** (6 connections) — `src/io/FpuTiming.hpp`
-- **dyadic** (1 connections) — `src/io/FpuTiming.hpp`
-- **infinity** (1 connections) — `src/io/FpuTiming.hpp`
-- **total** (1 connections) — `src/io/FpuTiming.hpp`
-- **zero** (1 connections) — `src/io/FpuTiming.hpp`
+- **Checks** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **count** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_written_marks_logic.cpp`
 
 ## Relationships
 
-- [Community 364](Community_364.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FpuTiming.hpp`
+- `tests/fdc_written_marks_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

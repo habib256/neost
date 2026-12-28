@@ -1,73 +1,58 @@
 # Community 843
 
-> 71 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **.hasNativeFrame()** (28 connections) — `src/core/Shifter.hpp`
-- **stContentRegion()** (28 connections) — `src/core/Framing.cpp`
-- **.width()** (23 connections) — `src/core/Shifter.hpp`
-- **paintScreenPreview()** (23 connections) — `src/gui/PaintEditor.cpp`
-- **.height()** (21 connections) — `src/core/Shifter.hpp`
-- **Éditeur de dessin (`core/PaintModel`, `gui/PaintEditor`)** (21 connections) — `DEV.md`
-- **.pixels()** (18 connections) — `src/core/Shifter.hpp`
-- **beginDraw()** (17 connections) — `src/gui/AppLoop.cpp`
-- **paintLogState()** (17 connections) — `src/gui/PaintEditor.cpp`
-- **FramingLatch** (16 connections) — `src/core/Framing.hpp`
-- **Machine::finalizeFrame_()** (14 connections) — `src/core/Machine.cpp`
 - **drawStScreen()** (13 connections) — `src/gui/StScreenView.cpp`
-- **.rowPalettes()** (12 connections) — `src/core/Shifter.hpp`
-- **frameRect()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **ShownLine** (11 connections) — `src/gui/PaintEditor.cpp`
-- **nominalLines()** (11 connections) — `src/gui/PaintEditor.cpp`
-- **.activeTop()** (9 connections) — `src/core/Shifter.hpp`
-- **.activeWidth()** (9 connections) — `src/core/Shifter.hpp`
-- **.desktopMouse_()** (8 connections) — `src/core/Machine.hpp`
-- **.inspectLine()** (8 connections) — `src/core/Shifter.hpp`
-- **Machine::beamPosition()** (8 connections) — `src/core/Machine.cpp`
-- **.activeHeight()** (8 connections) — `src/core/Shifter.hpp`
-- **loggedLines()** (8 connections) — `src/gui/PaintEditor.cpp`
-- **.activeLeft()** (7 connections) — `src/core/Shifter.hpp`
-- **displayScale()** (6 connections) — `src/core/Framing.cpp`
-- *... and 46 more nodes in this community*
+- **ContentRegion** (11 connections) — `src/core/Framing.hpp`
+- **drawStKiosk()** (11 connections) — `src/gui/StScreenView.cpp`
+- **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
+- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
+- **fitScreen()** (6 connections) — `src/gui/StScreenView.cpp`
+- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
+- **GlScreen** (4 connections)
+- **App** (4 connections)
+- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **h** (1 connections) — `src/core/Framing.hpp`
+- **w** (1 connections) — `src/core/Framing.hpp`
+- **x** (1 connections) — `src/core/Framing.hpp`
+- **y** (1 connections) — `src/core/Framing.hpp`
+- **GLuint** (1 connections)
+- **fullH** (1 connections) — `src/gui/StScreenView.cpp`
+- **fullW** (1 connections) — `src/gui/StScreenView.cpp`
+- **h** (1 connections) — `src/gui/StScreenView.cpp`
+- **u0** (1 connections) — `src/gui/StScreenView.cpp`
+- **u1** (1 connections) — `src/gui/StScreenView.cpp`
+- **v0** (1 connections) — `src/gui/StScreenView.cpp`
+- **v1** (1 connections) — `src/gui/StScreenView.cpp`
+- **w** (1 connections) — `src/gui/StScreenView.cpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (43 shared connections)
-- [Community 182](Community_182.md) (24 shared connections)
-- [Community 423](Community_423.md) (11 shared connections)
-- [Community 834](Community_834.md) (10 shared connections)
-- [Community 94](Community_94.md) (10 shared connections)
-- [Community 43](Community_43.md) (9 shared connections)
-- [Community 757](Community_757.md) (8 shared connections)
-- [Community 10](Community_10.md) (8 shared connections)
-- [Community 160](Community_160.md) (7 shared connections)
-- [Community 98](Community_98.md) (5 shared connections)
-- [Community 756](Community_756.md) (5 shared connections)
-- [Community 349](Community_349.md) (3 shared connections)
+- [Community 377](Community_377.md) (6 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 43](Community_43.md) (5 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 853](Community_853.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
+- [Community 668](Community_668.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `docs/LIBRETRO.md`
-- `src/core/Framing.cpp`
 - `src/core/Framing.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/Videl.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/PaintEditor.cpp`
+- `src/gui/CrtEffectStack.h`
 - `src/gui/StScreenView.cpp`
-- `src/headless/Observe.hpp`
-- `src/io/GemdosHd.hpp`
-- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 153 (45%)
-- INFERRED: 187 (55%)
+- EXTRACTED: 42 (72%)
+- INFERRED: 16 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

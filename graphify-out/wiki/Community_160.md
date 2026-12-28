@@ -1,61 +1,73 @@
 # Community 160
 
-> 50 nodes
+> 69 nodes
 
 ## Key Concepts
 
-- **StateSlots.cpp** (48 connections) — `src/gui/StateSlots.cpp`
-- **App** (17 connections)
-- **loadQuickState()** (16 connections) — `src/gui/AppLoop.cpp`
-- **string** (16 connections)
-- **handleQuickState()** (15 connections) — `src/gui/AppLoop.cpp`
-- **noteStateSaved()** (12 connections) — `src/gui/StateSlots.cpp`
-- **.lastStateError()** (11 connections) — `src/core/Machine.hpp`
-- **consumeSessionRequests()** (11 connections) — `src/gui/AppLoop.cpp`
-- **saveQuickState()** (11 connections) — `src/gui/AppLoop.cpp`
-- **stateSlotPath()** (11 connections) — `src/gui/StateSlots.cpp`
-- **autoMediaPicture()** (10 connections) — `src/gui/StateSlots.cpp`
-- **userFileBase()** (10 connections) — `src/gui/StateSlots.cpp`
-- **writeScreenPng()** (10 connections) — `src/gui/StateSlots.cpp`
-- **Card** (9 connections) — `src/gui/StateSlots.cpp`
-- **passBreak()** (9 connections) — `src/gui/AppLoop.cpp`
-- **mediaPicturePath()** (8 connections) — `src/gui/StateSlots.cpp`
-- **sidecar()** (8 connections) — `src/gui/StateSlots.cpp`
-- **Picture** (7 connections) — `src/gui/StateSlots.cpp`
-- **drawStatesWindow()** (7 connections) — `src/gui/StateSlots.cpp`
-- **loadCard()** (7 connections) — `src/gui/StateSlots.cpp`
-- **mediaPicture()** (7 connections) — `src/gui/StateSlots.cpp`
-- **stateSetupPath()** (7 connections) — `src/gui/StateSlots.cpp`
-- **userDir()** (7 connections) — `src/gui/StateSlots.cpp`
-- **stateSlotSummary()** (6 connections) — `src/gui/StateSlots.cpp`
-- **subject()** (6 connections) — `src/gui/StateSlots.cpp`
-- *... and 25 more nodes in this community*
+- **drawDesktopChrome()** (34 connections) — `src/gui/AppLoop.cpp`
+- **Panels.cpp** (30 connections) — `src/gui/Panels.cpp`
+- **drawMenuBar()** (29 connections) — `src/gui/AppLoop.cpp`
+- **paletteCommands()** (22 connections) — `src/gui/AppLoop.cpp`
+- **drawToolbar()** (17 connections) — `src/gui/AppLoop.cpp`
+- **.falconFastRam()** (15 connections) — `src/core/Bus.hpp`
+- **showPanel()** (14 connections) — `src/gui/Panels.cpp`
+- **App** (14 connections)
+- **consumeMachineRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **UiCommand** (11 connections) — `src/gui/InfoWindows.hpp`
+- **Panel** (11 connections) — `src/gui/Panels.hpp`
+- **centerOnce()** (11 connections) — `src/gui/UiCommon.cpp`
+- **applyLayout()** (10 connections) — `src/gui/Panels.cpp`
+- **startUserLayouts()** (10 connections) — `src/gui/Panels.cpp`
+- **.count()** (9 connections) — `src/core/Rewind.hpp`
+- **.setLoopback()** (8 connections) — `src/io/MidiAcia.hpp`
+- **applyUserLayout()** (8 connections) — `src/gui/Panels.cpp`
+- **captureLayout()** (8 connections) — `src/gui/Panels.cpp`
+- **layoutMenuItems()** (8 connections) — `src/gui/Panels.cpp`
+- **layouts()** (8 connections) — `src/gui/Panels.cpp`
+- **openExtraView()** (8 connections) — `src/gui/Panels.cpp`
+- **saveUserLayout()** (8 connections) — `src/gui/Panels.cpp`
+- **drawCommandPalette()** (7 connections) — `src/gui/HelpWindows.cpp`
+- **deleteUserLayout()** (7 connections) — `src/gui/Panels.cpp`
+- **previousLayout()** (7 connections) — `src/gui/Panels.cpp`
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (18 shared connections)
-- [Community 541](Community_541.md) (14 shared connections)
-- [Community 392](Community_392.md) (9 shared connections)
-- [Community 94](Community_94.md) (7 shared connections)
-- [Community 843](Community_843.md) (7 shared connections)
-- [Community 899](Community_899.md) (7 shared connections)
-- [Community 120](Community_120.md) (6 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 49](Community_49.md) (5 shared connections)
-- [Community 4](Community_4.md) (4 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 757](Community_757.md) (28 shared connections)
+- [Community 541](Community_541.md) (26 shared connections)
+- [Community 120](Community_120.md) (13 shared connections)
+- [Community 392](Community_392.md) (11 shared connections)
+- [Community 49](Community_49.md) (9 shared connections)
+- [Community 98](Community_98.md) (7 shared connections)
+- [Community 36](Community_36.md) (6 shared connections)
+- [Community 418](Community_418.md) (6 shared connections)
+- [Community 256](Community_256.md) (4 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
+- `CHANGELOG.md`
+- `docs/CASE_STUDIES.md`
+- `src/audio/Audio.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Rewind.hpp`
 - `src/gui/AppLoop.cpp`
-- `src/gui/StateSlots.cpp`
+- `src/gui/HelpWindows.cpp`
+- `src/gui/InfoWindows.hpp`
+- `src/gui/LanguageMenu.cpp`
+- `src/gui/Panels.cpp`
+- `src/gui/Panels.hpp`
+- `src/gui/UiCommon.cpp`
+- `src/gui/UserLayouts.hpp`
+- `src/gui/WelcomeWindow.cpp`
+- `src/io/MidiAcia.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 165 (73%)
-- INFERRED: 61 (27%)
+- EXTRACTED: 169 (56%)
+- INFERRED: 135 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,44 +1,33 @@
 # Community 689
 
-> 14 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
-- **main()** (15 connections) — `tools/run_falcon_sound.py`
-- **wave** (6 connections)
-- **lod()** (5 connections) — `tools/run_falcon_dsp.py`
-- **write_audio_in()** (5 connections) — `tools/run_falcon_sound.py`
-- **judge_adc()** (4 connections) — `tools/run_falcon_sound.py`
-- **judge_ramp()** (3 connections) — `tools/run_falcon_sound.py`
-- **sine_hz()** (3 connections) — `tools/run_falcon_sound.py`
-- **Fichier .LOD (ASCII de Motorola) : P:0 = jmp $40, le programme en P:$40 ;…** (1 connections) — `tools/run_falcon_dsp.py`
-- **Sinus de AIN_HZ à mi-échelle, WAV mono 16 bits à AIN_RATE Hz.** (1 connections) — `tools/run_falcon_sound.py`
-- **Fréquence par passages à zéro (montants) et crête d'une voie.** (1 connections) — `tools/run_falcon_sound.py`
-- **Carré du PSG sur les deux voies du tampon enregistré : rend (erreur, résumé).** (1 connections) — `tools/run_falcon_sound.py`
-- **Rampe en dent de scie sur une voie, l'opposé sur l'autre ; `period` en…** (1 connections) — `tools/run_falcon_sound.py`
-- **Falcon030 : un programme AUTO joue une rampe 16 bits stéréo par le DMA son du…** (1 connections) — `tools/run_falcon_sound.py`
+- **Why** (7 connections) — `src/core/BeamInspect.hpp`
+- **RunStop** (6 connections) — `src/core/BeamInspect.hpp`
+- **runStopName()** (2 connections) — `src/core/BeamInspect.cpp`
+- **string** (1 connections)
+- **reason** (1 connections) — `src/core/BeamInspect.hpp`
+- **Breakpoint** (1 connections) — `src/core/BeamInspect.hpp`
+- **DspBreakpoint** (1 connections) — `src/core/BeamInspect.hpp`
+- **None** (1 connections) — `src/core/BeamInspect.hpp`
+- **Parked** (1 connections) — `src/core/BeamInspect.hpp`
+- **Reached** (1 connections) — `src/core/BeamInspect.hpp`
 
 ## Relationships
 
-- [Community 171](Community_171.md) (10 shared connections)
-- [Community 562](Community_562.md) (8 shared connections)
-- [Community 181](Community_181.md) (6 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 118](Community_118.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 59](Community_59.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
-- [Community 549](Community_549.md) (1 shared connections)
+- [Community 416](Community_416.md) (2 shared connections)
+- [Community 853](Community_853.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_dsp.py`
-- `tools/run_falcon_sound.py`
+- `src/core/BeamInspect.cpp`
+- `src/core/BeamInspect.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

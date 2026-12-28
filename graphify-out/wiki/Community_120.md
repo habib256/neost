@@ -1,62 +1,62 @@
 # Community 120
 
-> 56 nodes
+> 49 nodes
 
 ## Key Concepts
 
-- **Rewind** (49 connections) — `src/core/Rewind.hpp`
-- **.onFrame()** (18 connections) — `src/core/Rewind.hpp`
-- **.blocker()** (17 connections) — `src/core/Rewind.hpp`
-- **Rewind.cpp** (15 connections) — `src/core/Rewind.cpp`
-- **.restore()** (14 connections) — `src/core/Rewind.hpp`
-- **.stepBack()** (12 connections) — `src/core/Rewind.hpp`
-- **drawRewindWindow()** (12 connections) — `src/gui/RewindWindow.cpp`
-- **Snap** (9 connections) — `src/core/Rewind.hpp`
-- **.stepTo()** (9 connections) — `src/core/Rewind.hpp`
-- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
-- **.setBudget()** (6 connections) — `src/core/Rewind.hpp`
-- **Machine** (6 connections)
-- **.dropIrreversible()** (5 connections) — `src/core/Rewind.hpp`
-- **.enabled()** (5 connections) — `src/core/Rewind.hpp`
-- **.secondsAgo()** (5 connections) — `src/core/Rewind.hpp`
-- **.stxWrites()** (4 connections) — `src/io/Fdc.hpp`
-- **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
-- **.picture()** (4 connections) — `src/core/Rewind.hpp`
-- **pictureTexture()** (4 connections) — `src/gui/RewindWindow.cpp`
-- **size_t** (4 connections)
-- **size_t** (3 connections)
-- **string** (3 connections)
-- **.trim()** (2 connections) — `src/core/Rewind.hpp`
-- **.trim()** (2 connections) — `src/core/Rewind.hpp`
-- **.stxCommandActive()** (2 connections) — `src/io/Fdc.hpp`
-- *... and 31 more nodes in this community*
+- **StateSlots.cpp** (48 connections) — `src/gui/StateSlots.cpp`
+- **.colorMonitor()** (17 connections) — `src/io/Mfp.hpp`
+- **App** (17 connections)
+- **loadQuickState()** (16 connections) — `src/gui/AppLoop.cpp`
+- **string** (16 connections)
+- **handleQuickState()** (15 connections) — `src/gui/AppLoop.cpp`
+- **noteStateSaved()** (12 connections) — `src/gui/StateSlots.cpp`
+- **.lastStateError()** (11 connections) — `src/core/Machine.hpp`
+- **consumeSessionRequests()** (11 connections) — `src/gui/AppLoop.cpp`
+- **saveQuickState()** (11 connections) — `src/gui/AppLoop.cpp`
+- **stateSlotPath()** (11 connections) — `src/gui/StateSlots.cpp`
+- **autoMediaPicture()** (10 connections) — `src/gui/StateSlots.cpp`
+- **userFileBase()** (10 connections) — `src/gui/StateSlots.cpp`
+- **writeScreenPng()** (10 connections) — `src/gui/StateSlots.cpp`
+- **Card** (9 connections) — `src/gui/StateSlots.cpp`
+- **mediaPicturePath()** (8 connections) — `src/gui/StateSlots.cpp`
+- **sidecar()** (8 connections) — `src/gui/StateSlots.cpp`
+- **Picture** (7 connections) — `src/gui/StateSlots.cpp`
+- **drawStatesWindow()** (7 connections) — `src/gui/StateSlots.cpp`
+- **loadCard()** (7 connections) — `src/gui/StateSlots.cpp`
+- **mediaPicture()** (7 connections) — `src/gui/StateSlots.cpp`
+- **stateSetupPath()** (7 connections) — `src/gui/StateSlots.cpp`
+- **userDir()** (7 connections) — `src/gui/StateSlots.cpp`
+- **stateSlotSummary()** (6 connections) — `src/gui/StateSlots.cpp`
+- **subject()** (6 connections) — `src/gui/StateSlots.cpp`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 36](Community_36.md) (9 shared connections)
-- [Community 899](Community_899.md) (7 shared connections)
-- [Community 69](Community_69.md) (7 shared connections)
-- [Community 428](Community_428.md) (6 shared connections)
-- [Community 49](Community_49.md) (6 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 160](Community_160.md) (6 shared connections)
-- [Community 392](Community_392.md) (5 shared connections)
-- [Community 683](Community_683.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 228](Community_228.md) (3 shared connections)
-- [Community 94](Community_94.md) (3 shared connections)
+- [Community 757](Community_757.md) (18 shared connections)
+- [Community 160](Community_160.md) (13 shared connections)
+- [Community 541](Community_541.md) (12 shared connections)
+- [Community 256](Community_256.md) (8 shared connections)
+- [Community 36](Community_36.md) (6 shared connections)
+- [Community 4](Community_4.md) (6 shared connections)
+- [Community 357](Community_357.md) (6 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
+- [Community 853](Community_853.md) (4 shared connections)
+- [Community 206](Community_206.md) (3 shared connections)
+- [Community 207](Community_207.md) (3 shared connections)
+- [Community 234](Community_234.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Rewind.cpp`
-- `src/core/Rewind.hpp`
-- `src/gui/RewindWindow.cpp`
-- `src/io/Fdc.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/StateSlots.cpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 94 (56%)
-- INFERRED: 73 (44%)
+- EXTRACTED: 162 (70%)
+- INFERRED: 70 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

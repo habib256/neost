@@ -1,6 +1,6 @@
 # Community 114
 
-> 44 nodes
+> 42 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **testRates()** (8 connections) — `tests/crossbar_logic.cpp`
 - **testSerialize()** (7 connections) — `tests/crossbar_logic.cpp`
 - **8. Sonolumineszenz dans le GUI d'un MacBook Air (2026-12-10)** (7 connections) — `docs/PERFORMANCE.md`
-- *... and 19 more nodes in this community*
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (36 shared connections)
-- [Community 899](Community_899.md) (9 shared connections)
-- [Community 133](Community_133.md) (8 shared connections)
-- [Community 131](Community_131.md) (6 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 117](Community_117.md) (5 shared connections)
-- [Community 151](Community_151.md) (5 shared connections)
-- [Community 799](Community_799.md) (3 shared connections)
+- [Community 163](Community_163.md) (43 shared connections)
+- [Community 154](Community_154.md) (5 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
 - [Community 77](Community_77.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
 - [Community 20](Community_20.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
+- [Community 206](Community_206.md) (2 shared connections)
 
 ## Source Files
 
@@ -55,12 +55,11 @@
 - `src/core/Machine.hpp`
 - `src/io/Dsp56001.hpp`
 - `tests/crossbar_logic.cpp`
-- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 140 (56%)
-- INFERRED: 111 (44%)
+- EXTRACTED: 136 (55%)
+- INFERRED: 113 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

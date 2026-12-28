@@ -1,6 +1,6 @@
 # Community 459
 
-> 36 nodes
+> 34 nodes
 
 ## Key Concepts
 
@@ -28,23 +28,23 @@
 - **rename()** (3 connections) — `src/util/Utf8Io.hpp`
 - **chmod()** (3 connections) — `src/util/Utf8Io.hpp`
 - **utime()** (3 connections) — `src/util/Utf8Io.hpp`
-- **direct** (3 connections)
-- *... and 11 more nodes in this community*
+- **.Dir()** (2 connections) — `src/util/Utf8Io.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 899](Community_899.md) (6 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 464](Community_464.md) (4 shared connections)
-- [Community 834](Community_834.md) (3 shared connections)
-- [Community 562](Community_562.md) (2 shared connections)
-- [Community 778](Community_778.md) (2 shared connections)
-- [Community 147](Community_147.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 756](Community_756.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
+- [Community 757](Community_757.md) (9 shared connections)
+- [Community 464](Community_464.md) (3 shared connections)
+- [Community 778](Community_778.md) (3 shared connections)
+- [Community 834](Community_834.md) (2 shared connections)
+- [Community 546](Community_546.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 75](Community_75.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,7 +54,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 127 (97%)
+- EXTRACTED: 124 (97%)
 - INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 

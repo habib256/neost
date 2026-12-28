@@ -1,38 +1,41 @@
 # Community 614
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **GlScreen** (12 connections) — `src/gui/StScreenView.hpp`
-- **.blitTexFullscreen()** (5 connections) — `src/gui/StScreenView.hpp`
-- **.drawFullscreen()** (2 connections) — `src/gui/StScreenView.hpp`
-- **.init()** (2 connections) — `src/gui/StScreenView.hpp`
-- **.update()** (2 connections) — `src/gui/StScreenView.hpp`
-- **GLuint** (2 connections)
-- **h** (1 connections) — `src/gui/StScreenView.hpp`
-- **stretch** (1 connections) — `src/gui/StScreenView.hpp`
-- **sx** (1 connections) — `src/gui/StScreenView.hpp`
-- **sy** (1 connections) — `src/gui/StScreenView.hpp`
-- **tex** (1 connections) — `src/gui/StScreenView.hpp`
-- **w** (1 connections) — `src/gui/StScreenView.hpp`
+- **makeDisk()** (9 connections) — `src/util/SpectrumDisk.cpp`
+- **SpectrumDisk.cpp** (8 connections) — `src/util/SpectrumDisk.cpp`
+- **make_disk.cpp** (5 connections) — `tools/paint512/make_disk.cpp`
+- **SpectrumDisk.hpp** (4 connections) — `src/util/SpectrumDisk.hpp`
+- **clusterOffset()** (3 connections) — `src/util/SpectrumDisk.cpp`
+- **putLe16()** (3 connections) — `src/util/SpectrumDisk.cpp`
+- **setEntry()** (3 connections) — `src/util/SpectrumDisk.cpp`
+- **main()** (3 connections) — `tools/paint512/make_disk.cpp`
+- **setFat()** (2 connections) — `src/util/SpectrumDisk.cpp`
+- **iostream** (2 connections)
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **Picture** (1 connections)
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 843](Community_843.md) (1 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 150](Community_150.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 679](Community_679.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StScreenView.hpp`
+- `src/util/SpectrumDisk.cpp`
+- `src/util/SpectrumDisk.hpp`
+- `tools/paint512/make_disk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (83%)
-- INFERRED: 3 (17%)
+- EXTRACTED: 24 (89%)
+- INFERRED: 3 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

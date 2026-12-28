@@ -1,32 +1,34 @@
 # Community 731
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **After** (9 connections) — `src/io/Fpu.hpp`
-- **.armIn()** (5 connections) — `src/io/Fpu.hpp`
-- **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
-- **GenOp** (1 connections) — `src/io/Fpu.hpp`
-- **MovemIn** (1 connections) — `src/io/Fpu.hpp`
-- **MoveOutDone** (1 connections) — `src/io/Fpu.hpp`
-- **None** (1 connections) — `src/io/Fpu.hpp`
-- **RestoreIn** (1 connections) — `src/io/Fpu.hpp`
+- **Options** (13 connections) — `src/gui/PaintFiles.cpp`
+- **crop** (1 connections) — `src/gui/PaintFiles.cpp`
+- **dither** (1 connections) — `src/gui/PaintFiles.cpp`
+- **optimize** (1 connections) — `src/gui/PaintFiles.cpp`
+- **planes** (1 connections) — `src/gui/PaintFiles.cpp`
+- **spc** (1 connections) — `src/gui/PaintFiles.cpp`
+- **spectrum** (1 connections) — `src/gui/PaintFiles.cpp`
+- **ste** (1 connections) — `src/gui/PaintFiles.cpp`
+- **x** (1 connections) — `src/gui/PaintFiles.cpp`
+- **y** (1 connections) — `src/gui/PaintFiles.cpp`
+- **zoom** (1 connections) — `src/gui/PaintFiles.cpp`
 
 ## Relationships
 
-- [Community 153](Community_153.md) (3 shared connections)
-- [Community 206](Community_206.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 289](Community_289.md) (2 shared connections)
+- [Community 679](Community_679.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `src/gui/PaintFiles.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

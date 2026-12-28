@@ -1,31 +1,31 @@
 # Community 735
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **wsNotify()** (8 connections) — `src/web/main_web.cpp`
-- **neost_ws_set_fast()** (4 connections) — `src/web/main_web.cpp`
-- **neost_ws_shutdown()** (4 connections) — `src/web/main_web.cpp`
-- **wsSetFast()** (4 connections) — `src/web/main_web.cpp`
-- **wsXaaesUp()** (4 connections) — `src/web/main_web.cpp`
-- **neost_ws_shutdown_answer()** (3 connections) — `src/web/main_web.cpp`
-- **wsGuestUp()** (2 connections) — `src/web/main_web.cpp`
+- **case_floppy_writes_conflict()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
+- **_flopwr_twice_prg()** (4 connections) — `tools/run_libretro.py`
+- **until()** (1 connections) — `tools/run_libretro.py`
+- **until()** (1 connections) — `tools/run_libretro.py`
+- **Flopwr de `first` (piste 79, face 1, secteur 9) du lecteur `dev`, « ONE! » à…** (1 connections) — `tools/run_libretro.py`
+- **Écritures jetées puis gardées en cours de partie, en A puis en B : la copie…** (1 connections) — `tools/run_libretro.py`
+- **La réactivation des écritures et le secteur suivant respectent une copie privée…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (10 shared connections)
-- [Community 711](Community_711.md) (1 shared connections)
-- [Community 461](Community_461.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
+- [Community 646](Community_646.md) (5 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 268](Community_268.md) (2 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

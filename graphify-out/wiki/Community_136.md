@@ -1,67 +1,64 @@
 # Community 136
 
-> 72 nodes
+> 46 nodes
 
 ## Key Concepts
 
-- **PaintModel.hpp** (31 connections) — `src/core/PaintModel.hpp`
-- **PaintModel.hpp** (23 connections) — `src/core/PaintModel.hpp`
-- **MediaScan.cpp** (20 connections) — `src/io/MediaScan.cpp`
-- **BusMemory** (11 connections) — `src/core/PaintModel.hpp`
-- **debug_launch_logic.cpp** (11 connections) — `tests/debug_launch_logic.cpp`
-- **areSiblingImages()** (10 connections) — `src/io/MediaScan.cpp`
-- **DebugLaunch.hpp** (10 connections) — `src/core/DebugLaunch.hpp`
-- **PaintImage.hpp** (10 connections) — `src/util/PaintImage.hpp`
-- **string** (9 connections)
-- **Memory** (8 connections) — `src/core/PaintModel.hpp`
-- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
-- **PaletteEdit** (7 connections) — `src/core/PaintModel.hpp`
-- **sameGameOtherDisk()** (7 connections) — `src/io/MediaScan.cpp`
-- **DebugLaunch.cpp** (7 connections) — `src/core/DebugLaunch.cpp`
-- **DebugLaunch.hpp** (7 connections) — `src/core/DebugLaunch.hpp`
-- **ByteEdit** (6 connections) — `src/core/PaintModel.hpp`
-- **LoadSpec** (6 connections) — `src/core/DebugLaunch.hpp`
-- **SmallRam** (6 connections) — `tests/debug_launch_logic.cpp`
-- **gameDisks()** (6 connections) — `src/io/MediaScan.cpp`
-- **groupLibraryDisks()** (6 connections) — `src/io/MediaScan.cpp`
-- **PaintFiles.hpp** (6 connections) — `src/gui/PaintFiles.hpp`
-- **unordered_set** (6 connections)
-- **Span** (5 connections) — `src/core/PaintModel.hpp`
-- **Pattern** (5 connections) — `src/core/PaintModel.hpp`
-- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
-- *... and 47 more nodes in this community*
+- **workstation.py** (27 connections) — `tools/workstation.py`
+- **check_workstation.py** (18 connections) — `tools/check_workstation.py`
+- **check_workstation_gui.py** (17 connections) — `tools/check_workstation_gui.py`
+- **install()** (12 connections) — `tools/workstation.py`
+- **workstation_media.py** (12 connections) — `tools/workstation_media.py`
+- **workstation_wallpaper.py** (12 connections) — `tools/workstation_wallpaper.py`
+- **build_workstation_starter.py** (11 connections) — `tools/build_workstation_starter.py`
+- **configure()** (9 connections) — `tools/workstation.py`
+- **main()** (8 connections) — `tools/build_workstation_starter.py`
+- **check_boot()** (7 connections) — `tools/check_workstation_gui.py`
+- **landscape()** (7 connections) — `tools/workstation_wallpaper.py`
+- **acquire_one()** (6 connections) — `tools/workstation_media.py`
+- **acquire()** (6 connections) — `tools/workstation_media.py`
+- **download()** (6 connections) — `tools/workstation_media.py`
+- **validate()** (6 connections) — `tools/workstation_media.py`
+- **profile_size()** (6 connections) — `tools/workstation.py`
+- **sha()** (6 connections) — `tools/workstation.py`
+- **relative_path()** (5 connections) — `tools/workstation_wallpaper.py`
+- **main()** (5 connections) — `tools/check_workstation_gui.py`
+- **main()** (5 connections) — `tools/workstation.py`
+- **write()** (5 connections) — `tools/workstation_wallpaper.py`
+- **Archive** (4 connections) — `tools/workstation_media.py`
+- **check_cli()** (4 connections) — `tools/check_workstation_gui.py`
+- **launch()** (4 connections) — `tools/check_workstation_gui.py`
+- **full_height()** (4 connections) — `tools/workstation.py`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (36 shared connections)
-- [Community 746](Community_746.md) (22 shared connections)
-- [Community 899](Community_899.md) (13 shared connections)
-- [Community 182](Community_182.md) (3 shared connections)
-- [Community 889](Community_889.md) (3 shared connections)
-- [Community 756](Community_756.md) (2 shared connections)
-- [Community 834](Community_834.md) (2 shared connections)
-- [Community 349](Community_349.md) (2 shared connections)
-- [Community 679](Community_679.md) (2 shared connections)
-- [Community 191](Community_191.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 562](Community_562.md) (25 shared connections)
+- [Community 546](Community_546.md) (10 shared connections)
+- [Community 38](Community_38.md) (8 shared connections)
+- [Community 327](Community_327.md) (8 shared connections)
+- [Community 424](Community_424.md) (7 shared connections)
+- [Community 549](Community_549.md) (6 shared connections)
+- [Community 268](Community_268.md) (3 shared connections)
+- [Community 243](Community_243.md) (2 shared connections)
+- [Community 372](Community_372.md) (1 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/AndroidMenu.cpp`
-- `src/core/DebugLaunch.cpp`
-- `src/core/DebugLaunch.hpp`
-- `src/core/PaintModel.hpp`
-- `src/gui/PaintFiles.hpp`
-- `src/io/MediaScan.cpp`
-- `src/util/PaintImage.hpp`
-- `tests/debug_launch_logic.cpp`
+- `tools/build_workstation_starter.py`
+- `tools/check_workstation.py`
+- `tools/check_workstation_gui.py`
+- `tools/workstation.py`
+- `tools/workstation_media.py`
+- `tools/workstation_wallpaper.py`
 
 ## Audit Trail
 
-- EXTRACTED: 204 (93%)
-- INFERRED: 16 (7%)
+- EXTRACTED: 159 (98%)
+- INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

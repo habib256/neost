@@ -1,33 +1,30 @@
 # Community 620
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Why** (7 connections) — `src/core/BeamInspect.hpp`
-- **RunStop** (6 connections) — `src/core/BeamInspect.hpp`
-- **runStopName()** (2 connections) — `src/core/BeamInspect.cpp`
-- **string** (1 connections)
-- **reason** (1 connections) — `src/core/BeamInspect.hpp`
-- **Breakpoint** (1 connections) — `src/core/BeamInspect.hpp`
-- **DspBreakpoint** (1 connections) — `src/core/BeamInspect.hpp`
-- **None** (1 connections) — `src/core/BeamInspect.hpp`
-- **Parked** (1 connections) — `src/core/BeamInspect.hpp`
-- **Reached** (1 connections) — `src/core/BeamInspect.hpp`
+- **Labels** (10 connections) — `src/io/Ncr5380.hpp`
+- **access** (1 connections) — `src/io/Ncr5380.hpp`
+- **bounds** (1 connections) — `src/io/Ncr5380.hpp`
+- **changed** (1 connections) — `src/io/Ncr5380.hpp`
+- **media** (1 connections) — `src/io/Ncr5380.hpp`
+- **protocol** (1 connections) — `src/io/Ncr5380.hpp`
+- **size** (1 connections) — `src/io/Ncr5380.hpp`
+- **writeMode** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 438](Community_438.md) (2 shared connections)
-- [Community 889](Community_889.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
-- `src/core/BeamInspect.hpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

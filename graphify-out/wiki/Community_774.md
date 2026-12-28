@@ -1,26 +1,35 @@
 # Community 774
 
-> 2 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.neBackend()** (2 connections) — `src/gui/App.hpp`
-- **Slirp : le « dernier pas » est clos — 5/5, le coupable était Little Snitch (2026-08-27)** (2 connections) — `CHANGELOG.md`
+- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
+- **.clear()** (6 connections) — `src/io/ImageUndo.hpp`
+- **.attach()** (5 connections) — `src/io/UsbDevice.hpp`
+- **.setOn()** (4 connections) — `src/io/ImageUndo.hpp`
+- **.setUndo()** (2 connections) — `src/io/UsbDevice.hpp`
+- **string** (2 connections)
+- **Kind** (2 connections)
 
 ## Relationships
 
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 22](Community_22.md) (3 shared connections)
+- [Community 147](Community_147.md) (3 shared connections)
+- [Community 288](Community_288.md) (2 shared connections)
+- [Community 373](Community_373.md) (2 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/gui/App.hpp`
+- `src/io/ImageUndo.hpp`
+- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 16 (80%)
+- INFERRED: 4 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

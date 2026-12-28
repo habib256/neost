@@ -1,10 +1,10 @@
 # Community 702
 
-> 39 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **JournalEntry** (15 connections) — `src/io/GemdosHd.hpp`
+- **JournalEntry** (16 connections) — `src/io/GemdosHd.hpp`
 - **JournalInterval** (11 connections) — `src/io/GemdosHd.hpp`
 - **string** (11 connections)
 - **InternalDta** (10 connections) — `src/io/GemdosHd.hpp`
@@ -18,6 +18,7 @@
 - **set** (2 connections)
 - **size_t** (2 connections)
 - **file_time_type** (1 connections)
+- **file_time_type** (1 connections)
 - **perms** (1 connections)
 - **driveNumber** (1 connections) — `src/io/GemdosHd.hpp`
 - **fsCurrPath** (1 connections) — `src/io/GemdosHd.hpp`
@@ -28,15 +29,15 @@
 - **centry** (1 connections) — `src/io/GemdosHd.hpp`
 - **dta_attrib** (1 connections) — `src/io/GemdosHd.hpp`
 - **found** (1 connections) — `src/io/GemdosHd.hpp`
-- **path** (1 connections) — `src/io/GemdosHd.hpp`
-- *... and 14 more nodes in this community*
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
 - [Community 17](Community_17.md) (13 shared connections)
-- [Community 464](Community_464.md) (2 shared connections)
+- [Community 203](Community_203.md) (1 shared connections)
 - [Community 76](Community_76.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
+- [Community 631](Community_631.md) (1 shared connections)
+- [Community 464](Community_464.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 58 (98%)
+- EXTRACTED: 59 (98%)
 - INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 

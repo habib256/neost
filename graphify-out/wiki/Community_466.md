@@ -1,37 +1,45 @@
 # Community 466
 
-> 14 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Key** (15 connections) — `src/gui/DebuggerKeys.hpp`
-- **A** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **Down** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **F5** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **F7** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **F8** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **G** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **Left** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **PageDown** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **PageUp** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **Right** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **Space** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **Tab** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **Up** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Rig** (19 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.advance()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.next()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.due()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.cmd()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.data()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.queued()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.fullRdr()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.drainKeys()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.froggies()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **initializer_list** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
 
 ## Relationships
 
-- [Community 624](Community_624.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 7](Community_7.md) (4 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/DebuggerKeys.hpp`
+- `tests/ikbd_output_capacity_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,37 +1,36 @@
 # Community 503
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **VideoWrite** (9 connections) — `src/core/VideoWriteLog.hpp`
-- **writesInLine()** (5 connections) — `src/core/BeamInspect.cpp`
-- **paletteAtLineStart()** (4 connections) — `src/core/BeamInspect.cpp`
-- **sortedByCycle()** (3 connections) — `src/core/BeamInspect.cpp`
-- **vector** (3 connections)
-- **array** (1 connections)
-- **pair** (1 connections)
-- **size_t** (1 connections)
-- **addr** (1 connections) — `src/core/VideoWriteLog.hpp`
-- **frameCycle** (1 connections) — `src/core/VideoWriteLog.hpp`
-- **pc** (1 connections) — `src/core/VideoWriteLog.hpp`
-- **value** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **FirstResetRig** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **testSccFirstErrorReset()** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.FirstResetRig()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **main()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **scc** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 438](Community_438.md) (3 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 889](Community_889.md) (1 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
-- `src/core/VideoWriteLog.hpp`
+- `tests/scc_first_error_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (84%)
+- INFERRED: 4 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

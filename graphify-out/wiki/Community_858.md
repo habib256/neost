@@ -1,31 +1,27 @@
 # Community 858
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **midi_irq_timing_logic.cpp** (7 connections) — `tests/midi_irq_timing_logic.cpp`
-- **Checks** (4 connections) — `tests/midi_irq_timing_logic.cpp`
-- **testMidiIrqTiming()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
-- **main()** (2 connections) — `tests/midi_irq_timing_logic.cpp`
-- **.equal()** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **count** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **failures** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **Log** (5 connections) — `tools/libretro_fuzz.py`
+- **.__call__()** (1 connections) — `tools/libretro_fuzz.py`
+- **.__init__()** (1 connections) — `tools/libretro_fuzz.py`
+- **Journal de l'enfant : la dernière ligne dit où il est mort s'il plante.** (1 connections) — `tools/libretro_fuzz.py`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 607](Community_607.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/midi_irq_timing_logic.cpp`
+- `tools/libretro_fuzz.py`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

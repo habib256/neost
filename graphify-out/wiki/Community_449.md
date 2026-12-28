@@ -1,56 +1,46 @@
 # Community 449
 
-> 21 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **png_logic.cpp** (18 connections) — `tests/png_logic.cpp`
-- **Archive.hpp** (17 connections) — `src/util/Archive.hpp`
-- **archive_total_logic.cpp** (14 connections) — `tests/archive_total_logic.cpp`
-- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
-- **testStructure()** (6 connections) — `tests/png_logic.cpp`
-- **testEdges()** (5 connections) — `tests/png_logic.cpp`
-- **testPng()** (5 connections) — `tests/png_logic.cpp`
-- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
-- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
-- **check()** (4 connections) — `tests/png_logic.cpp`
-- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
-- **sample()** (4 connections) — `tests/png_logic.cpp`
-- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
-- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
-- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
-- **stb_image** (3 connections)
-- **be32()** (2 connections) — `tests/png_logic.cpp`
-- **vector** (2 connections)
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
+- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (12 shared connections)
-- [Community 757](Community_757.md) (7 shared connections)
-- [Community 151](Community_151.md) (3 shared connections)
-- [Community 166](Community_166.md) (3 shared connections)
-- [Community 235](Community_235.md) (2 shared connections)
-- [Community 778](Community_778.md) (1 shared connections)
-- [Community 679](Community_679.md) (1 shared connections)
-- [Community 304](Community_304.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
-- [Community 122](Community_122.md) (1 shared connections)
+- [Community 355](Community_355.md) (3 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 264](Community_264.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Archive.hpp`
-- `tests/archive_total_logic.cpp`
-- `tests/png_logic.cpp`
+- `tests/acsi_write_destination_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

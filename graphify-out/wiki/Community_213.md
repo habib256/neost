@@ -1,13 +1,11 @@
 # Community 213
 
-> 47 nodes
+> 42 nodes
 
 ## Key Concepts
 
 - **Profiler** (20 connections) — `src/core/Profiler.hpp`
 - **drawProfilerWindow()** (15 connections) — `src/gui/ProfilerWindow.cpp`
-- **testDebuggerTools()** (15 connections) — `tests/debugger_tools_logic.cpp`
-- **check()** (12 connections) — `tests/debugger_tools_logic.cpp`
 - **testProfilerPure()** (11 connections) — `tests/debugger_tools_logic.cpp`
 - **Row** (10 connections) — `src/core/Profiler.hpp`
 - **.byRoutine()** (10 connections) — `src/core/Profiler.hpp`
@@ -27,22 +25,22 @@
 - **.flush()** (3 connections) — `src/core/Profiler.hpp`
 - **.forgetPending()** (3 connections) — `src/core/Profiler.hpp`
 - **.onInstruction()** (3 connections) — `src/core/Profiler.hpp`
-- **testExpr()** (3 connections) — `tests/debugger_tools_logic.cpp`
-- **testHandWritten()** (3 connections) — `tests/debugger_tools_logic.cpp`
-- *... and 22 more nodes in this community*
+- **vector** (3 connections)
+- **App** (3 connections)
+- **unordered_map** (2 connections)
+- **Profiler** (2 connections)
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (15 shared connections)
-- [Community 98](Community_98.md) (11 shared connections)
-- [Community 228](Community_228.md) (5 shared connections)
+- [Community 757](Community_757.md) (9 shared connections)
+- [Community 228](Community_228.md) (4 shared connections)
+- [Community 151](Community_151.md) (3 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 147](Community_147.md) (2 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
+- [Community 256](Community_256.md) (2 shared connections)
+- [Community 853](Community_853.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
 - [Community 66](Community_66.md) (1 shared connections)
 
 ## Source Files
@@ -55,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 94 (73%)
-- INFERRED: 35 (27%)
+- EXTRACTED: 72 (70%)
+- INFERRED: 31 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

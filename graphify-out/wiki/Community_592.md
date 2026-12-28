@@ -1,31 +1,28 @@
 # Community 592
 
-> 16 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **unicode_core()** (9 connections) — `tools/run_libretro.py`
-- **assert_bars()** (5 connections) — `tools/run_libretro.py`
-- **case_program()** (4 connections) — `tools/run_libretro.py`
-- **case_unicode_program()** (4 connections) — `tools/run_libretro.py`
-- **case_zip_program()** (4 connections) — `tools/run_libretro.py`
-- **case_unicode_archive()** (3 connections) — `tools/run_libretro.py`
-- **case_unicode_floppy()** (3 connections) — `tools/run_libretro.py`
-- **case_unicode_playlist()** (3 connections) — `tools/run_libretro.py`
-- **Le programme généré tourne : ses seize couleurs à l'écran, sans redémarrage.** (1 connections) — `tools/run_libretro.py`
-- **Un jeu GEMDOS zippé : l'arbre extrait une fois, le programme démarre sur C:.** (1 connections) — `tools/run_libretro.py`
-- **Un .TOS démarre seul depuis son dossier, monté en C:.** (1 connections) — `tools/run_libretro.py`
-- **Dossiers system et saves sous un nom non ASCII, médias de même.** (1 connections) — `tools/run_libretro.py`
-- **Disquette à nom accentué et japonais : copie privée sous saves/ non ASCII, état…** (1 connections) — `tools/run_libretro.py`
-- **Liste .m3u non ASCII qui nomme des disquettes non ASCII.** (1 connections) — `tools/run_libretro.py`
-- **Archive .zip non ASCII, disquette non ASCII dedans : extraite sous saves/ non…** (1 connections) — `tools/run_libretro.py`
-- **Programme dans un dossier non ASCII : monté en C:, il démarre.** (1 connections) — `tools/run_libretro.py`
+- **writer_folder()** (9 connections) — `tools/run_libretro.py`
+- **case_content_folder_too_large()** (5 connections) — `tools/run_libretro.py`
+- **case_content_folder_untouched()** (5 connections) — `tools/run_libretro.py`
+- **case_content_gem_folder()** (5 connections) — `tools/run_libretro.py`
+- **case_content_folder_original_option()** (4 connections) — `tools/run_libretro.py`
+- **case_content_folder_updated()** (4 connections) — `tools/run_libretro.py`
+- **case_stale_copy_stages()** (4 connections) — `tools/run_libretro.py`
+- **folder_snapshot()** (4 connections) — `tools/run_libretro.py`
+- **Une copie privée interrompue (processus tué) laisse « <clé>.tmp-N » : effacé à…** (1 connections) — `tools/run_libretro.py`
+- **Un .PRG qui écrit : son dossier reste identique octet pour octet, le fichier va…** (1 connections) — `tools/run_libretro.py`
+- **Écritures du dossier du programme = Dossier d'origine : la conduite d'avant.** (1 connections) — `tools/run_libretro.py`
+- **Dossier trop gros pour une copie : C: en lecture seule, rien d'écrit, message à…** (1 connections) — `tools/run_libretro.py`
+- **Marqueur .gem : le dossier voisin est copié puis monté ; l'original reste tel…** (1 connections) — `tools/run_libretro.py`
+- **Le joueur met son dossier à jour : nouvelle copie, où passent les fichiers que…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (10 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
+- [Community 646](Community_646.md) (14 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
 
 ## Source Files
 
@@ -33,7 +30,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
+- EXTRACTED: 31 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

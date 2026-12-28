@@ -1,37 +1,30 @@
 # Community 728
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **printTop()** (10 connections) — `src/headless/HeatReport.hpp`
-- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
-- **symbolSuffix()** (5 connections) — `src/headless/HeatReport.hpp`
-- **displayAddress()** (4 connections) — `src/headless/HeatReport.hpp`
-- **Bus** (2 connections)
-- **HeatMap** (2 connections)
-- **SymbolTable** (2 connections)
-- **string** (1 connections)
-- **Machine** (1 connections)
-- **Options** (1 connections)
+- **Phase** (8 connections) — `src/WorkstationBoot.hpp`
+- **Alert** (1 connections) — `src/WorkstationBoot.hpp`
+- **Confirm** (1 connections) — `src/WorkstationBoot.hpp`
+- **Idle** (1 connections) — `src/WorkstationBoot.hpp`
+- **Keys** (1 connections) — `src/WorkstationBoot.hpp`
+- **NoAlert** (1 connections) — `src/WorkstationBoot.hpp`
+- **NoAnswer** (1 connections) — `src/WorkstationBoot.hpp`
+- **Waiting** (1 connections) — `src/WorkstationBoot.hpp`
 
 ## Relationships
 
-- [Community 679](Community_679.md) (4 shared connections)
-- [Community 121](Community_121.md) (3 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/HeatReport.hpp`
+- `src/WorkstationBoot.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (74%)
-- INFERRED: 6 (26%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

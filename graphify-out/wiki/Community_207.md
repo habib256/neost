@@ -1,57 +1,65 @@
 # Community 207
 
-> 23 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **HayesModem.cpp** (41 connections) — `src/net/HayesModem.cpp`
-- **.sendResult()** (13 connections) — `src/net/HayesModem.hpp`
-- **.execute()** (12 connections) — `src/net/HayesModem.hpp`
-- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
-- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::pollRing()** (8 connections) — `src/net/HayesModem.cpp`
-- **.dropIncoming()** (7 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::hangUp()** (7 connections) — `src/net/HayesModem.cpp`
-- **string** (7 connections)
-- **dial_** (6 connections) — `src/net/HayesModem.hpp`
-- **.sendInfo()** (6 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::answer()** (6 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::dtrDropped()** (6 connections) — `src/net/HayesModem.cpp`
-- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
-- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (4 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::sendConnect()** (4 connections) — `src/net/HayesModem.cpp`
-- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
-- **.hangUp()** (3 connections) — `src/net/HayesModem.hpp`
-- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::~HayesModem()** (3 connections) — `src/net/HayesModem.cpp`
-- **Result** (2 connections)
+- **Crc32.hpp** (21 connections) — `src/util/Crc32.hpp`
+- **png_logic.cpp** (18 connections) — `tests/png_logic.cpp`
+- **Archive.hpp** (17 connections) — `src/util/Archive.hpp`
+- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
+- **archive_total_logic.cpp** (14 connections) — `tests/archive_total_logic.cpp`
+- **Png.hpp** (10 connections) — `src/util/Png.hpp`
+- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
+- **follow()** (8 connections) — `tests/hog_rig.hpp`
+- **unpark()** (7 connections) — `tests/hog_rig.hpp`
+- **park()** (6 connections) — `tests/hog_rig.hpp`
+- **testStructure()** (6 connections) — `tests/png_logic.cpp`
+- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
+- **bare()** (5 connections) — `tests/hog_rig.hpp`
+- **boot()** (5 connections) — `tests/hog_rig.hpp`
+- **testEdges()** (5 connections) — `tests/png_logic.cpp`
+- **testPng()** (5 connections) — `tests/png_logic.cpp`
+- **Machine** (5 connections)
+- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
+- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
+- **check()** (4 connections) — `tests/png_logic.cpp`
+- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
+- **sample()** (4 connections) — `tests/png_logic.cpp`
+- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
+- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
+- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (21 shared connections)
-- [Community 56](Community_56.md) (19 shared connections)
-- [Community 170](Community_170.md) (7 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 69](Community_69.md) (3 shared connections)
-- [Community 196](Community_196.md) (3 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 690](Community_690.md) (2 shared connections)
-- [Community 777](Community_777.md) (2 shared connections)
-- [Community 778](Community_778.md) (1 shared connections)
-- [Community 576](Community_576.md) (1 shared connections)
-- [Community 705](Community_705.md) (1 shared connections)
+- [Community 757](Community_757.md) (20 shared connections)
+- [Community 899](Community_899.md) (7 shared connections)
+- [Community 9](Community_9.md) (6 shared connections)
+- [Community 560](Community_560.md) (4 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 853](Community_853.md) (3 shared connections)
+- [Community 120](Community_120.md) (3 shared connections)
+- [Community 235](Community_235.md) (3 shared connections)
+- [Community 166](Community_166.md) (3 shared connections)
+- [Community 65](Community_65.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `src/util/Archive.hpp`
+- `src/util/Crc32.hpp`
+- `src/util/Png.hpp`
+- `tests/archive_total_logic.cpp`
+- `tests/hog_rig.hpp`
+- `tests/png_logic.cpp`
+- `tests/state_refusal_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 95 (80%)
-- INFERRED: 24 (20%)
+- EXTRACTED: 127 (88%)
+- INFERRED: 17 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

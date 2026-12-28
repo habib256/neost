@@ -1,12 +1,11 @@
 # Community 784
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
 - **Rig** (8 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
 - **.Rig()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.vbl()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
 - **.video()** (2 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
 - **unique_ptr** (1 connections)
 - **Machine** (1 connections)
@@ -14,12 +13,11 @@
 
 ## Relationships
 
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 - [Community 20](Community_20.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
@@ -27,8 +25,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 9 (64%)
-- INFERRED: 5 (36%)
+- EXTRACTED: 9 (82%)
+- INFERRED: 2 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

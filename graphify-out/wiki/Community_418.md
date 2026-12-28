@@ -1,40 +1,71 @@
 # Community 418
 
-> 15 nodes
+> 48 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.monitorDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.rxDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.warm()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **drawConfigWindow()** (54 connections) — `src/gui/ConfigWindow.cpp`
+- **drawStatusBar()** (26 connections) — `src/gui/AppLoop.cpp`
+- **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
+- **present()** (16 connections) — `src/gui/LevelsWindow.cpp`
+- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
+- **drawOverlays()** (15 connections) — `src/gui/AppLoop.cpp`
+- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
+- **readTosInfo()** (10 connections) — `src/core/TosChoice.cpp`
+- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
+- **scanRoms()** (10 connections) — `src/gui/ConfigWindow.cpp`
+- **machineSummary()** (10 connections) — `src/gui/MachineSummary.hpp`
+- **size_t** (10 connections)
+- **string** (10 connections)
+- **.active()** (9 connections) — `src/io/GemdosHd.hpp`
+- **.mountedPath()** (9 connections) — `src/io/Ncr5380.hpp`
+- **tosUnsupportedMachine()** (9 connections) — `src/core/MachineType.hpp`
+- **tosPaths()** (9 connections) — `src/gui/ConfigWindow.cpp`
+- **machineLabel()** (8 connections) — `src/gui/ConfigWindow.cpp`
+- **pickMachineForRom()** (8 connections) — `src/gui/ConfigWindow.cpp`
+- **2. Plan mémoire figé** (8 connections) — `docs/HYPOTHESES_ST.md`
+- **tosHeaderIsEmuTos()** (7 connections) — `src/core/MachineType.hpp`
+- **falconBootRezUi()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **machineForcedByTos()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **pickRomForMachine()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **.acsiActive()** (6 connections) — `src/io/Fdc.hpp`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 593](Community_593.md) (5 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
+- [Community 49](Community_49.md) (22 shared connections)
+- [Community 757](Community_757.md) (22 shared connections)
+- [Community 206](Community_206.md) (18 shared connections)
+- [Community 541](Community_541.md) (11 shared connections)
+- [Community 853](Community_853.md) (10 shared connections)
+- [Community 141](Community_141.md) (9 shared connections)
+- [Community 371](Community_371.md) (8 shared connections)
+- [Community 76](Community_76.md) (8 shared connections)
+- [Community 41](Community_41.md) (7 shared connections)
+- [Community 4](Community_4.md) (7 shared connections)
+- [Community 357](Community_357.md) (7 shared connections)
+- [Community 9](Community_9.md) (6 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_monitor_logic.cpp`
+- `docs/HYPOTHESES_ST.md`
+- `src/core/Bus.cpp`
+- `src/core/MachineType.hpp`
+- `src/core/TosChoice.cpp`
+- `src/gui/App.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/ConfigWindow.cpp`
+- `src/gui/LevelsWindow.cpp`
+- `src/gui/MachineSummary.hpp`
+- `src/gui/StScreenView.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (74%)
-- INFERRED: 6 (26%)
+- EXTRACTED: 136 (46%)
+- INFERRED: 162 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---

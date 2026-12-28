@@ -1,37 +1,25 @@
 # Community 833
 
-> 5 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (8 connections) — `CHANGELOG.md`
-- **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
-- **cpuHzInt()** (4 connections) — `src/core/Pacing.hpp`
-- **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
-- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
+- **retro_message** (3 connections) — `src/libretro/libretro.h`
+- **frames** (1 connections) — `src/libretro/libretro.h`
+- **msg** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 350](Community_350.md) (2 shared connections)
-- [Community 555](Community_555.md) (1 shared connections)
-- [Community 834](Community_834.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 756](Community_756.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 549](Community_549.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Pacing.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (50%)
-- INFERRED: 10 (50%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

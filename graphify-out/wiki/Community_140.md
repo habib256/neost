@@ -1,59 +1,63 @@
 # Community 140
 
-> 53 nodes
+> 42 nodes
 
 ## Key Concepts
 
-- **run_cdrom.py** (32 connections) — `tools/run_cdrom.py`
-- **iso_image()** (15 connections) — `tools/run_cdrom.py`
-- **main()** (15 connections) — `tools/run_cdrom.py`
-- **scsi_cart()** (15 connections) — `tools/run_cdrom.py`
-- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
-- **atapi_cart()** (10 connections) — `tools/run_cdrom.py`
-- **Cart** (9 connections) — `tools/run_cdrom.py`
-- **audio_track()** (8 connections) — `tools/run_cdrom.py`
-- **.copy()** (8 connections) — `tools/run_cdrom.py`
-- **.lea()** (7 connections) — `tools/run_cdrom.py`
-- **audio_body()** (6 connections) — `tools/run_cdrom.py`
-- **iso_walk()** (6 connections) — `tools/run_cdrom.py`
-- **judge()** (6 connections) — `tools/run_cdrom.py`
-- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
-- **judge_sound()** (6 connections) — `tools/run_cdrom.py`
-- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
-- **.mark()** (5 connections) — `tools/run_cdrom.py`
-- **default_body()** (5 connections) — `tools/run_cdrom.py`
-- **read_wav()** (5 connections) — `tools/run_cdrom.py`
-- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
-- **both16()** (4 connections) — `tools/run_cdrom.py`
-- **both32()** (4 connections) — `tools/run_cdrom.py`
-- **.data()** (4 connections) — `tools/run_cdrom.py`
-- **dir_record()** (4 connections) — `tools/run_cdrom.py`
-- **case_playlist_cd_without_drive()** (4 connections) — `tools/run_libretro.py`
-- *... and 28 more nodes in this community*
+- **Crossbar.cpp** (60 connections) — `src/core/Crossbar.cpp`
+- **.slotDmaPlay()** (16 connections) — `src/core/Crossbar.hpp`
+- **.dspRecvStart()** (14 connections) — `src/core/Crossbar.hpp`
+- **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
+- **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
+- **.event()** (12 connections) — `src/core/FalconTrace.hpp`
+- **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
+- **.slotDspXmit()** (10 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::reconfigure()** (10 connections) — `src/core/Crossbar.cpp`
+- **.dspXmitLoad()** (9 connections) — `src/core/Crossbar.hpp`
+- **.sourceWords()** (9 connections) — `src/core/Crossbar.hpp`
+- **.toDspRecv()** (9 connections) — `src/core/Crossbar.hpp`
+- **.rate()** (8 connections) — `src/core/Crossbar.hpp`
+- **.sourceClock()** (8 connections) — `src/core/Crossbar.hpp`
+- **.playRefill()** (7 connections) — `src/core/Crossbar.hpp`
+- **.recordWord()** (7 connections) — `src/core/Crossbar.hpp`
+- **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
+- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.slotAdc()** (6 connections) — `src/core/Crossbar.hpp`
+- **.toDac()** (6 connections) — `src/core/Crossbar.hpp`
+- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
+- **.dspRecvConnected()** (6 connections) — `src/core/Crossbar.hpp`
+- **Source** (6 connections)
+- **dspSync_** (6 connections) — `src/core/Crossbar.hpp`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 204](Community_204.md) (13 shared connections)
-- [Community 646](Community_646.md) (10 shared connections)
-- [Community 3](Community_3.md) (9 shared connections)
-- [Community 562](Community_562.md) (6 shared connections)
-- [Community 118](Community_118.md) (4 shared connections)
-- [Community 327](Community_327.md) (3 shared connections)
-- [Community 783](Community_783.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
+- [Community 133](Community_133.md) (50 shared connections)
+- [Community 389](Community_389.md) (18 shared connections)
+- [Community 163](Community_163.md) (10 shared connections)
+- [Community 923](Community_923.md) (6 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 154](Community_154.md) (3 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 114](Community_114.md) (2 shared connections)
+- [Community 138](Community_138.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 590](Community_590.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_cdrom.py`
-- `tools/run_libretro.py`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
+- `src/core/FalconTrace.hpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 132 (89%)
-- INFERRED: 17 (11%)
+- EXTRACTED: 127 (57%)
+- INFERRED: 95 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,35 +1,29 @@
 # Community 645
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
-- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
-- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
-- **vector** (2 connections)
-- **Bus** (1 connections)
-- **DmaSound** (1 connections)
-- **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **File** (8 connections) — `src/core/NfHostFs.cpp`
+- **address** (1 connections) — `src/core/NfHostFs.cpp`
+- **append** (1 connections) — `src/core/NfHostFs.cpp`
+- **fd** (1 connections) — `src/core/NfHostFs.cpp`
+- **node** (1 connections) — `src/core/NfHostFs.cpp`
+- **position** (1 connections) — `src/core/NfHostFs.cpp`
+- **writable** (1 connections) — `src/core/NfHostFs.cpp`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (3 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 497](Community_497.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/dmasound_mono_logic.cpp`
+- `src/core/NfHostFs.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,67 +1,73 @@
 # Community 41
 
-> 74 nodes
+> 92 nodes
 
 ## Key Concepts
 
-- **hashlib** (102 connections)
-- **workstation.py** (27 connections) — `tools/workstation.py`
-- **check_workstation_gui.py** (17 connections) — `tools/check_workstation_gui.py`
-- **grade_census.py** (15 connections) — `tools/grade_census.py`
-- **make_private_archives.py** (15 connections) — `tools/make_private_archives.py`
-- **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
-- **install()** (12 connections) — `tools/workstation.py`
-- **workstation_media.py** (12 connections) — `tools/workstation_media.py`
-- **build_workstation_starter.py** (11 connections) — `tools/build_workstation_starter.py`
-- **capture()** (9 connections) — `tools/make_ref_traces.py`
-- **configure()** (9 connections) — `tools/workstation.py`
-- **make_badmood_shareware.py** (9 connections) — `tools/make_badmood_shareware.py`
-- **main()** (8 connections) — `tools/build_workstation_starter.py`
-- **main()** (8 connections) — `tools/make_private_archives.py`
-- **check_boot()** (7 connections) — `tools/check_workstation_gui.py`
-- **main()** (7 connections) — `tools/grade_census.py`
-- **acquire_one()** (6 connections) — `tools/workstation_media.py`
-- **main()** (6 connections) — `tools/make_ref_traces.py`
-- **acquire()** (6 connections) — `tools/workstation_media.py`
-- **download()** (6 connections) — `tools/workstation_media.py`
-- **validate()** (6 connections) — `tools/workstation_media.py`
-- **profile_size()** (6 connections) — `tools/workstation.py`
-- **sha()** (6 connections) — `tools/workstation.py`
-- **patch_ataboot.py** (6 connections) — `linux/src/ataboot/patch_ataboot.py`
-- **main()** (5 connections) — `tools/check_workstation_gui.py`
-- *... and 49 more nodes in this community*
+- **Bus.cpp** (140 connections) — `src/core/Bus.cpp`
+- **.mmuTranslate()** (28 connections) — `src/core/Bus.hpp`
+- **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
+- **.dmaWrite8()** (17 connections) — `src/core/Bus.hpp`
+- **.dmaRead8()** (16 connections) — `src/core/Bus.hpp`
+- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.ttVideoMode()** (15 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
+- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
+- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
+- **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
+- **.ramCycleMask()** (9 connections) — `src/core/Bus.hpp`
+- **.ramCycleRead16()** (9 connections) — `src/core/Bus.hpp`
+- **Types de machine & mémoire** (9 connections) — `docs/IMPLEMENTED.md`
+- **.aciaOddByteIsChipCycle()** (8 connections) — `src/core/Bus.hpp`
+- **.heatNoteRamCycle()** (8 connections) — `src/core/Bus.hpp`
+- **.stPaletteWord()** (8 connections) — `src/core/Bus.hpp`
+- **ramBanks()** (8 connections) — `src/core/Bus.cpp`
+- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
+- **.ramSpaceRead8()** (7 connections) — `src/core/Bus.hpp`
+- **.rdStePads()** (7 connections) — `src/core/Bus.hpp`
+- *... and 67 more nodes in this community*
 
 ## Relationships
 
-- [Community 562](Community_562.md) (81 shared connections)
-- [Community 424](Community_424.md) (14 shared connections)
-- [Community 549](Community_549.md) (12 shared connections)
-- [Community 54](Community_54.md) (10 shared connections)
-- [Community 59](Community_59.md) (9 shared connections)
-- [Community 268](Community_268.md) (9 shared connections)
-- [Community 3](Community_3.md) (8 shared connections)
-- [Community 696](Community_696.md) (7 shared connections)
-- [Community 327](Community_327.md) (5 shared connections)
-- [Community 51](Community_51.md) (4 shared connections)
-- [Community 172](Community_172.md) (4 shared connections)
-- [Community 42](Community_42.md) (4 shared connections)
+- [Community 14](Community_14.md) (64 shared connections)
+- [Community 81](Community_81.md) (45 shared connections)
+- [Community 349](Community_349.md) (10 shared connections)
+- [Community 9](Community_9.md) (10 shared connections)
+- [Community 27](Community_27.md) (10 shared connections)
+- [Community 20](Community_20.md) (10 shared connections)
+- [Community 899](Community_899.md) (10 shared connections)
+- [Community 12](Community_12.md) (9 shared connections)
+- [Community 206](Community_206.md) (9 shared connections)
+- [Community 67](Community_67.md) (9 shared connections)
+- [Community 182](Community_182.md) (8 shared connections)
+- [Community 13](Community_13.md) (7 shared connections)
 
 ## Source Files
 
-- `linux/src/ataboot/patch_ataboot.py`
-- `tools/build_workstation_starter.py`
-- `tools/check_workstation_gui.py`
-- `tools/grade_census.py`
-- `tools/make_badmood_shareware.py`
-- `tools/make_private_archives.py`
-- `tools/make_ref_traces.py`
-- `tools/workstation.py`
-- `tools/workstation_media.py`
+- `CHANGELOG.md`
+- `DEV.md`
+- `docs/FALCON_BRINGUP.md`
+- `docs/HARDWARE_SOURCES.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/IMPLEMENTED.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/PERFORMANCE.md`
+- `src/core/BitmapView.cpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/MachineType.hpp`
+- `src/io/TtRtc.hpp`
+- `tests/mmu_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 323 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 267 (54%)
+- INFERRED: 223 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

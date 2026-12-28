@@ -1,29 +1,31 @@
 # Community 629
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
 - **Arbitrage du Falcon et mesures de bus** (9 connections) — `docs/BUS_FALCON_MESURES.md`
 - **Contrôles tirés du forum Exxos** (6 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Rafraîchissement en ST-RAM** (3 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Acquittement des registres du VIDEL** (2 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Chemin du DSP et horloges** (2 connections) — `docs/BUS_FALCON_MESURES.md`
 - **Loi du retard** (2 connections) — `docs/BUS_FALCON_MESURES.md`
-- **Rafraîchissement en ST-RAM** (2 connections) — `docs/BUS_FALCON_MESURES.md`
 - **Accès sans acquittement sur Mega ST4** (1 connections) — `docs/BUS_FALCON_MESURES.md`
-- **Acquittement des registres du VIDEL** (1 connections) — `docs/BUS_FALCON_MESURES.md`
-- **Chemin du DSP et horloges** (1 connections) — `docs/BUS_FALCON_MESURES.md`
 - **Deux mécanismes d’attente** (1 connections) — `docs/BUS_FALCON_MESURES.md`
 - **DMA et blitter du ST** (1 connections) — `docs/BUS_FALCON_MESURES.md`
 - **Délai jusqu’à DTACK** (1 connections) — `docs/BUS_FALCON_MESURES.md`
 - **Erreur du bus et sélection du DSP** (1 connections) — `docs/BUS_FALCON_MESURES.md`
 - **Processeur à 8 MHz** (1 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Rafraîchissement après un chargement vidéo** (1 connections) — `docs/BUS_FALCON_MESURES.md`
 - **Refaire les comptages** (1 connections) — `docs/BUS_FALCON_MESURES.md`
 - **Test de réception du son par le DSP** (1 connections) — `docs/BUS_FALCON_MESURES.md`
 
 ## Relationships
 
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
+- [Community 817](Community_817.md) (1 shared connections)
 
 ## Source Files
 
@@ -31,8 +33,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---
