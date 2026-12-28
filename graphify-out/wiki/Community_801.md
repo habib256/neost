@@ -1,25 +1,28 @@
 # Community 801
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
-- **Module** (1 connections)
-- **neost_jspi_park** (1 connections)
-- **neost_jspi_release** (1 connections)
+- **FrameGeometry** (10 connections) — `src/core/Shifter.hpp`
+- **ah** (1 connections) — `src/core/Shifter.hpp`
+- **h** (1 connections) — `src/core/Shifter.hpp`
+- **w** (1 connections) — `src/core/Shifter.hpp`
+- **x** (1 connections) — `src/core/Shifter.hpp`
+- **y** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 778](Community_778.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

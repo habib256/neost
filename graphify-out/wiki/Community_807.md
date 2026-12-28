@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **Layout** (5 connections) — `src/gui/Panels.hpp`
+- **Layout** (6 connections) — `src/gui/Panels.hpp`
 - **icon** (1 connections) — `src/gui/Panels.hpp`
 - **id** (1 connections) — `src/gui/Panels.hpp`
 - **label** (1 connections) — `src/gui/Panels.hpp`
@@ -12,7 +12,7 @@
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 
 ## Source Files
 
@@ -20,7 +20,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

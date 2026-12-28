@@ -122,7 +122,11 @@ void drawKeyboardWindow(bool* open, Machine& machine) {
         const float h  = k.row == 0 ? fnH : float(k.h) * rowH;
         const ImVec2 p0(origin.x + float(k.x) * unit + pad, origin.y + y0 + pad);
         const ImVec2 p1(origin.x + float(k.x + k.w) * unit - pad, origin.y + y0 + h - pad);
-        ImGui::SetCursorScreenPos(p0);
+        // Touches de fonction : parallélogrammes penchés à droite, comme sur le clavier de l'Atari. La zone cliquable suit
+        // la tranche de la touche à la hauteur de la souris, donc exactement son dessin.
+        const float slant = k.row == 0 ? (p1.y - p0.y) * 0.28f : 0.f;
+        const float across = std::clamp((ImGui::GetIO().MousePos.y - p0.y) / std::max(p1.y - p0.y, 1.f), 0.f, 1.f);
+        ImGui::SetCursorScreenPos(ImVec2(p0.x + slant * (1.f - 2.f * across), p0.y));
         ImGui::PushID(i);
         ImGui::InvisibleButton("k", ImVec2(std::max(p1.x - p0.x, 1.f), std::max(p1.y - p0.y, 1.f)));
         const bool hovered = ImGui::IsItemHovered();
@@ -144,9 +148,15 @@ void drawKeyboardWindow(bool* open, Machine& machine) {
         const bool lit = (k.sticky && g_sticky[k.sc]) || g_heldKey == i;
         const ImU32 fill = lit ? IM_COL32(60, 150, 210, 255)
                          : k.row == 0 ? IM_COL32(120, 120, 116, 255) : IM_COL32(58, 58, 62, 255);
-        dl->AddRectFilled(p0, p1, fill, 3.f);
-        dl->AddRect(p0, p1, hovered ? IM_COL32(255, 255, 255, 220) : IM_COL32(20, 20, 22, 255), 3.f, 0,
-                    hovered ? 2.f : 1.f);
+        const ImU32 edge = hovered ? IM_COL32(255, 255, 255, 220) : IM_COL32(20, 20, 22, 255);
+        if (slant > 0.f) {
+            const ImVec2 a(p0.x + slant, p0.y), b(p1.x + slant, p0.y), c(p1.x - slant, p1.y), d(p0.x - slant, p1.y);
+            dl->AddQuadFilled(a, b, c, d, fill);
+            dl->AddQuad(a, b, c, d, edge, hovered ? 2.f : 1.f);
+        } else {
+            dl->AddRectFilled(p0, p1, fill, 3.f);
+            dl->AddRect(p0, p1, edge, 3.f, 0, hovered ? 2.f : 1.f);
+        }
         const ImVec2 center((p0.x + p1.x) * 0.5f, (p0.y + p1.y) * 0.5f);
         const ImU32 ink = IM_COL32(235, 235, 235, 255);
         const neost::KeyLegend& legend = g_legends.keys[k.sc & 0x7F];

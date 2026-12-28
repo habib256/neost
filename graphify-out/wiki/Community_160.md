@@ -1,21 +1,24 @@
 # Community 160
 
-> 47 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **.width()** (23 connections) — `src/core/Shifter.hpp`
-- **.height()** (21 connections) — `src/core/Shifter.hpp`
-- **.pixels()** (18 connections) — `src/core/Shifter.hpp`
-- **beginDraw()** (17 connections) — `src/gui/AppLoop.cpp`
+- **StateSlots.cpp** (48 connections) — `src/gui/StateSlots.cpp`
 - **App** (17 connections)
+- **loadQuickState()** (16 connections) — `src/gui/AppLoop.cpp`
 - **string** (16 connections)
-- **Machine::finalizeFrame_()** (14 connections) — `src/core/Machine.cpp`
+- **handleQuickState()** (15 connections) — `src/gui/AppLoop.cpp`
+- **noteStateSaved()** (12 connections) — `src/gui/StateSlots.cpp`
+- **.lastStateError()** (11 connections) — `src/core/Machine.hpp`
+- **consumeSessionRequests()** (11 connections) — `src/gui/AppLoop.cpp`
+- **saveQuickState()** (11 connections) — `src/gui/AppLoop.cpp`
 - **stateSlotPath()** (11 connections) — `src/gui/StateSlots.cpp`
 - **autoMediaPicture()** (10 connections) — `src/gui/StateSlots.cpp`
 - **userFileBase()** (10 connections) — `src/gui/StateSlots.cpp`
 - **writeScreenPng()** (10 connections) — `src/gui/StateSlots.cpp`
 - **Card** (9 connections) — `src/gui/StateSlots.cpp`
+- **passBreak()** (9 connections) — `src/gui/AppLoop.cpp`
 - **mediaPicturePath()** (8 connections) — `src/gui/StateSlots.cpp`
 - **sidecar()** (8 connections) — `src/gui/StateSlots.cpp`
 - **Picture** (7 connections) — `src/gui/StateSlots.cpp`
@@ -26,39 +29,33 @@
 - **userDir()** (7 connections) — `src/gui/StateSlots.cpp`
 - **stateSlotSummary()** (6 connections) — `src/gui/StateSlots.cpp`
 - **subject()** (6 connections) — `src/gui/StateSlots.cpp`
-- **takeScreenshot()** (6 connections) — `src/gui/StateSlots.cpp`
-- **screenHash()** (6 connections) — `src/headless/Observe.hpp`
-- **drawStateSwitch()** (5 connections) — `src/gui/StateSlots.cpp`
-- *... and 22 more nodes in this community*
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (24 shared connections)
-- [Community 541](Community_541.md) (23 shared connections)
-- [Community 843](Community_843.md) (10 shared connections)
-- [Community 423](Community_423.md) (9 shared connections)
-- [Community 182](Community_182.md) (8 shared connections)
-- [Community 5](Community_5.md) (5 shared connections)
+- [Community 757](Community_757.md) (18 shared connections)
+- [Community 541](Community_541.md) (14 shared connections)
+- [Community 392](Community_392.md) (9 shared connections)
+- [Community 94](Community_94.md) (7 shared connections)
+- [Community 843](Community_843.md) (7 shared connections)
+- [Community 899](Community_899.md) (7 shared connections)
+- [Community 120](Community_120.md) (6 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 49](Community_49.md) (5 shared connections)
 - [Community 4](Community_4.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 428](Community_428.md) (3 shared connections)
-- [Community 120](Community_120.md) (3 shared connections)
-- [Community 49](Community_49.md) (3 shared connections)
-- [Community 228](Community_228.md) (3 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/core/Machine.cpp`
-- `src/core/Shifter.hpp`
+- `src/core/Machine.hpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/StateSlots.cpp`
-- `src/headless/Observe.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 121 (56%)
-- INFERRED: 95 (44%)
+- EXTRACTED: 165 (73%)
+- INFERRED: 61 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

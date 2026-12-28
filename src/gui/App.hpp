@@ -244,7 +244,8 @@ struct App {
     // gel, brancher le boot GUI dans run_all.py réécrivait le neost.cfg du développeur
     // à chaque palier (constaté : rom= et rtc= écrasés au premier essai).
     bool harnessRun = false;
-    bool offscreen = false;  // parcours piloté : contexte de rendu invisible et audio virtuel
+    bool offscreen = false;  // contexte de rendu invisible
+    bool silentRun = false;  // parcours piloté, même si sa fenêtre reste visible
     bool noConfig = false;                 // --no-config : réglages d'usine, neost.cfg ni lu ni écrit
 
     // ─── Harnais d'injection (--run-frames / --scancode-at / --joy-at / --mouse-at) ──

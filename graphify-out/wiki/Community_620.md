@@ -1,45 +1,34 @@
 # Community 620
 
-> 15 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **LibraryEntry** (17 connections) — `src/gui/MediaPages.cpp`
-- **GameSetup** (11 connections) — `src/gui/MediaPages.hpp`
-- **optional** (2 connections)
+- **Why** (7 connections) — `src/core/BeamInspect.hpp`
+- **RunStop** (6 connections) — `src/core/BeamInspect.hpp`
+- **runStopName()** (2 connections) — `src/core/BeamInspect.cpp`
 - **string** (1 connections)
-- **label** (1 connections) — `src/gui/MediaPages.hpp`
-- **machine** (1 connections) — `src/gui/MediaPages.hpp`
-- **mem** (1 connections) — `src/gui/MediaPages.hpp`
-- **compatibility** (1 connections) — `src/gui/MediaPages.cpp`
-- **compilation** (1 connections) — `src/gui/MediaPages.cpp`
-- **key** (1 connections) — `src/gui/MediaPages.cpp`
-- **media** (1 connections) — `src/gui/MediaPages.cpp`
-- **mountedAlias** (1 connections) — `src/gui/MediaPages.cpp`
-- **rel** (1 connections) — `src/gui/MediaPages.cpp`
-- **title** (1 connections) — `src/gui/MediaPages.cpp`
-- **titleKey** (1 connections) — `src/gui/MediaPages.cpp`
+- **reason** (1 connections) — `src/core/BeamInspect.hpp`
+- **Breakpoint** (1 connections) — `src/core/BeamInspect.hpp`
+- **DspBreakpoint** (1 connections) — `src/core/BeamInspect.hpp`
+- **None** (1 connections) — `src/core/BeamInspect.hpp`
+- **Parked** (1 connections) — `src/core/BeamInspect.hpp`
+- **Reached** (1 connections) — `src/core/BeamInspect.hpp`
 
 ## Relationships
 
-- [Community 4](Community_4.md) (5 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
-- [Community 412](Community_412.md) (1 shared connections)
-- [Community 878](Community_878.md) (1 shared connections)
-- [Community 300](Community_300.md) (1 shared connections)
+- [Community 438](Community_438.md) (2 shared connections)
+- [Community 889](Community_889.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/MediaPages.cpp`
-- `src/gui/MediaPages.hpp`
+- `src/core/BeamInspect.cpp`
+- `src/core/BeamInspect.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

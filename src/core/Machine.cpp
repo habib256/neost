@@ -1587,7 +1587,7 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 103; // v103 : anti-rebond des manettes en $14 ; v102 : délai de CLI du 6301 ; v101 : SRAM du DSP coupées après RESET ; v100 : verrous VGA de Nova, v99 : écrans fVDI et Nova
+static constexpr uint16_t kStateVersion = 104; // v104 : SCC synchrone bit à bit ; v103 : anti-rebond des manettes en $14 ; v102 : délai de CLI du 6301 ; v101 : SRAM du DSP coupées après RESET ; v100 : verrous VGA de Nova, v99 : écrans fVDI et Nova
 // v98 : échéance du front de TAI sur STE et Mega STE
 static bool supportedStateVersion(uint16_t version) {
     return version >= 91 && version <= kStateVersion;
@@ -1620,7 +1620,7 @@ bool Machine::setTtRamSize(std::size_t bytes) {
     // barrettes EDO de 128 Mio sur la carte Storm, soit 256 Mio de TT-RAM. Elegant Machinery
     // (Evolution, 2019) charge une piste de 24,5 Mio et ne tourne qu'au-delà de 16 Mio
     // (docs/CASE_STUDIES.md § Démos Falcon et TT).
-    // Falcon à 68040 générique : même RAM rapide en $01000000 (cf. Bus::wide32). [F] Taille
+    // Falcon à 68040 générique : même RAM rapide en $01000000 (cf. Bus::wide32). Choix de NeoST pour la taille
     // d'une carte « générique » : la grammaire du TT (pas de 4 Mio, ≤ 1 024 Mio) ; [B] CT60
     // Hardware Guide Rév. 5.2 : 64 à 512 Mio de SDRAM sur une CT60 réelle.
     constexpr std::size_t kMiB = 1024u * 1024u;
@@ -1929,7 +1929,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     rtc.serialize(ar);      mapAt("fdc",     ar.saveSize());
     fdc.serialize(ar, machineType_ == MachineType::Tt);
     mapAt("scc", ar.saveSize());   // inclut l'ACSI
-    scc.serialize(ar);                                          // SCC Z85C30
+    scc.serialize(ar, version >= 104);                          // SCC Z85C30
     if (ar.loading() && version < 101) scc.alignModemInputs();  // CTS sans appareil (cf. Scc::getCTS)
     if (machineType_ == MachineType::Tt) bus.ttScsi.serialize(ar);
     if (machineType_ == MachineType::Falcon) {

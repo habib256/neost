@@ -72,6 +72,16 @@ int testMidiTxFormat() {
         eq("RX seven data bits",rx.read8(6),byte&0x7f);
         eq("PE gone with the character",rx.read8(4)&0x40,0);
     }
+    // 8E1 et 8O1 : le neuvième bit lu est le stop du 8N1, à 1. 8N2 et 8N1 : jamais de PE.
+    for(int format=4;format<8;++format) for(int byte:{0x00,0x01,0x43,0x80,0xc1,0xff}) {
+        Scheduler s; Mfp f; MidiAcia rx(f); rx.setScheduler(&s);
+        rx.write8(4,uint8_t(format<<2|1)); rx.receiveExternal(uint8_t(byte));
+        const bool odd=__builtin_popcount(unsigned(byte))&1;
+        // Paire (6) : parité 1 attendue si l'octet est impair ; impaire (7) : s'il est pair.
+        const bool wrong=format==6?!odd:format==7&&odd;
+        eq("RX 8-bit parity error",rx.read8(4)&0x40,wrong?0x40:0);
+        eq("RX eight data bits",rx.read8(6),byte);
+    }
     std::fprintf(stderr,"[midi-tx-format] %d checks, %d failures\n",checks,failures);
     return failures;
 }

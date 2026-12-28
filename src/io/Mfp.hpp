@@ -717,7 +717,7 @@ private:
     int highestInService() const;   // n° de source en cours de service, -1 sinon
 
     // --- Signal IRQ daté (port mfp.c : MFP_UpdateIRQ / MFP_InputOnChannel) ---------
-    // [D] Modèle d'Hatari ; la fiche ne décrit que la broche IRQ (MC68901 § 2.1.4.1 p. 2-3).
+    // [D] Modèle d'Hatari (mfp.c:965 @ 36a8acf0) ; la fiche ne décrit que la broche IRQ (MC68901 § 2.1.4.1 p. 2-3).
     // Le 68901 ne présente pas « IPR & IMR » directement au CPU : il a un signal IRQ
     // interne, recalculé sur chaque changement de registre/entrée, avec :
     //   • CHRONOLOGIE : à priorités égales devant le câblage, les requêtes pendantes

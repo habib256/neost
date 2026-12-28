@@ -1,59 +1,47 @@
 # Community 244
 
-> 26 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **demo_corpus.py** (22 connections) — `tools/demo_corpus.py`
-- **workstation_media.py** (12 connections) — `tools/workstation_media.py`
-- **extract()** (8 connections) — `tools/demo_corpus.py`
-- **fetch()** (7 connections) — `tools/demo_corpus.py`
-- **acquire_one()** (6 connections) — `tools/workstation_media.py`
-- **acquire()** (6 connections) — `tools/workstation_media.py`
-- **download()** (6 connections) — `tools/workstation_media.py`
-- **validate()** (6 connections) — `tools/workstation_media.py`
-- **urllib_request** (6 connections)
-- **download()** (5 connections) — `tools/demo_corpus.py`
-- **Archive** (4 connections) — `tools/workstation_media.py`
-- **fat12_root_files()** (4 connections) — `tools/demo_corpus.py`
-- **msa_to_st()** (4 connections) — `tools/demo_corpus.py`
-- **Path** (4 connections)
-- **digest()** (3 connections) — `tools/demo_corpus.py`
-- **dataclasses** (2 connections)
-- **http_client** (2 connections)
-- **Écrit l'archive après vérification : un fichier présent sous `path` est…** (1 connections) — `tools/demo_corpus.py`
-- **Corpus des démos Falcon, TT et STE : téléchargement, vérification, extraction.…** (1 connections) — `tools/demo_corpus.py`
-- **Décode une image MSA : en-tête de cinq mots, puis par piste une longueur et des…** (1 connections) — `tools/demo_corpus.py`
-- **Fichiers de la racine d'une disquette FAT12 : {nom: octets}.** (1 connections) — `tools/demo_corpus.py`
-- **Extrait dans `dest`. `cmake -E tar` rend lisibles les archives faites sur…** (1 connections) — `tools/demo_corpus.py`
-- **Complète le corpus ; `names` limite aux archives nommées. Rend le nombre…** (1 connections) — `tools/demo_corpus.py`
-- **Acquisition locale des archives binaires utilisées par le poste de travail.** (1 connections) — `tools/workstation_media.py`
-- **Renvoie les deux archives épinglées après validation de leurs empreintes.** (1 connections) — `tools/workstation_media.py`
-- *... and 1 more nodes in this community*
+- **Rig** (23 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **live** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Relationships
 
-- [Community 696](Community_696.md) (10 shared connections)
-- [Community 172](Community_172.md) (5 shared connections)
-- [Community 562](Community_562.md) (4 shared connections)
-- [Community 349](Community_349.md) (3 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 104](Community_104.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 268](Community_268.md) (1 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
+- [Community 264](Community_264.md) (5 shared connections)
+- [Community 593](Community_593.md) (4 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/demo_corpus.py`
-- `tools/workstation_media.py`
+- `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (77%)
+- INFERRED: 9 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

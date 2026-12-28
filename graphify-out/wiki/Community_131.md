@@ -1,16 +1,18 @@
 # Community 131
 
-> 44 nodes
+> 46 nodes
 
 ## Key Concepts
 
 - **Dsp56001** (53 connections) — `src/io/Dsp56001.hpp`
 - **dspTab()** (19 connections) — `src/gui/ChipWindows.cpp`
+- **testFalconWiring()** (17 connections) — `tests/dsp56001_logic.cpp`
 - **dspView()** (16 connections) — `src/core/DebugReport.cpp`
 - **.breakHit()** (10 connections) — `src/io/Dsp56001.hpp`
+- **.hostPeek8()** (9 connections) — `src/io/Dsp56001.hpp`
 - **drawChipsWindow()** (9 connections) — `src/gui/ChipWindows.cpp`
-- **.resumeFromBreak()** (7 connections) — `src/io/Dsp56001.hpp`
 - **.runState()** (7 connections) — `src/io/Dsp56001.hpp`
+- **.setPc()** (6 connections) — `src/io/Dsp56001.hpp`
 - **nvramTab()** (6 connections) — `src/gui/ChipWindows.cpp`
 - **reportText()** (6 connections) — `src/gui/ChipWindows.cpp`
 - **Run** (5 connections) — `src/io/Dsp56001.hpp`
@@ -27,35 +29,34 @@
 - **.breakpoints()** (3 connections) — `src/io/Dsp56001.hpp`
 - **.hasBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
 - **.setBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
-- **.setHreqListener()** (3 connections) — `src/io/Dsp56001.hpp`
-- **.warnings()** (3 connections) — `src/io/Dsp56001.hpp`
-- *... and 19 more nodes in this community*
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (34 shared connections)
-- [Community 77](Community_77.md) (6 shared connections)
+- [Community 163](Community_163.md) (39 shared connections)
+- [Community 77](Community_77.md) (8 shared connections)
+- [Community 114](Community_114.md) (6 shared connections)
 - [Community 757](Community_757.md) (6 shared connections)
 - [Community 799](Community_799.md) (5 shared connections)
 - [Community 133](Community_133.md) (5 shared connections)
-- [Community 114](Community_114.md) (5 shared connections)
-- [Community 98](Community_98.md) (4 shared connections)
-- [Community 371](Community_371.md) (4 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 120](Community_120.md) (3 shared connections)
-- [Community 117](Community_117.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 98](Community_98.md) (5 shared connections)
+- [Community 371](Community_371.md) (5 shared connections)
+- [Community 69](Community_69.md) (4 shared connections)
+- [Community 117](Community_117.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
 
 ## Source Files
 
 - `src/core/DebugReport.cpp`
 - `src/gui/ChipWindows.cpp`
 - `src/io/Dsp56001.hpp`
+- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 93 (60%)
-- INFERRED: 63 (40%)
+- EXTRACTED: 98 (56%)
+- INFERRED: 78 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

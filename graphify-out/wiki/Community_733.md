@@ -1,36 +1,29 @@
 # Community 733
 
-> 11 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (17 connections) — `tests/ikbd_held_logic.cpp`
-- **.has()** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **.lastMouseHeader()** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **out** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
+- **Command** (1 connections) — `src/io/Ncr5380.hpp`
+- **DataIn** (1 connections) — `src/io/Ncr5380.hpp`
+- **DataOut** (1 connections) — `src/io/Ncr5380.hpp`
+- **Free** (1 connections) — `src/io/Ncr5380.hpp`
+- **MessageIn** (1 connections) — `src/io/Ncr5380.hpp`
+- **MessageOut** (1 connections) — `src/io/Ncr5380.hpp`
+- **Status** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_held_logic.cpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

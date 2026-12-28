@@ -1,35 +1,43 @@
 # Community 690
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **ArchState** (15 connections) — `src/core/Cpu68k.hpp`
-- **a** (1 connections) — `src/core/Cpu68k.hpp`
-- **busClock** (1 connections) — `src/core/Cpu68k.hpp`
-- **d** (1 connections) — `src/core/Cpu68k.hpp`
-- **halted** (1 connections) — `src/core/Cpu68k.hpp`
-- **irc** (1 connections) — `src/core/Cpu68k.hpp`
-- **ird** (1 connections) — `src/core/Cpu68k.hpp`
-- **pc0** (1 connections) — `src/core/Cpu68k.hpp`
-- **sr** (1 connections) — `src/core/Cpu68k.hpp`
-- **ssp** (1 connections) — `src/core/Cpu68k.hpp`
-- **stopped** (1 connections) — `src/core/Cpu68k.hpp`
-- **usp** (1 connections) — `src/core/Cpu68k.hpp`
+- **main()** (16 connections) — `tests/hayes_modem_logic.cpp`
+- **.setConnectorForTest()** (4 connections) — `src/net/HayesModem.hpp`
+- **.listenPort()** (4 connections) — `src/net/HayesModem.hpp`
+- **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
+- **.connected()** (2 connections) — `src/net/HayesModem.hpp`
+- **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
+- **.ringing()** (2 connections) — `src/net/HayesModem.hpp`
+- **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
+- **Connector** (1 connections)
 
 ## Relationships
 
-- [Community 383](Community_383.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 56](Community_56.md) (6 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 207](Community_207.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 170](Community_170.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `src/net/HayesModem.hpp`
+- `tests/hayes_modem_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 15 (54%)
+- INFERRED: 13 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

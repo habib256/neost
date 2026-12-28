@@ -246,7 +246,7 @@ int Videl::cyclesPerPixel() const {
 // 800 horloges à 25,175 MHz, 2 × 64 × 16 = 2 048 et 2 × 28 × 16 = 896 à 32 MHz.
 // ≠ [D] Hatari @ a03cd7c3, qui teste le VGA avant le mode ST et prend 2 : ses modes
 // compatibles VGA sortent alors à 480 Hz, ramenés par défaut à 50 Hz (video.c:4504-4521).
-// Hors mode ST : [D] Hatari, VGA 4 si VMD bits 3-2 = 0, sinon 2 ; RGB et TV : une unité par
+// Hors mode ST : [D] Hatari videl.c:174-187 @ 36a8acf0, VGA 4 si VMD bits 3-2 = 0, sinon 2 ; RGB et TV : une unité par
 // pixel. [B] Spécification du VIDEL rév. A5 § 4.6 : « In VGA the programmable counters are
 // defined on a two pixel resolution » ; [B] VTG Cook Book rév. A2 : VCK = 12,5 MHz en VGA
 // (deux horloges de 25,175 MHz), VCK = horloge pixel sur les autres moniteurs. Les tables de TOS le confirment : 2 × 200 × 2 = 800 horloges à 25,175 MHz en
@@ -426,7 +426,7 @@ Videl::HLine Videl::hline(int64_t busHz, int dbl) const {
     h.cycles = int(std::llround(h.units * dbl * h.uc));
     h.valid = h.units >= 8 && h.cycles >= 32 && h.cycles <= 4096;
     // DE horizontal, en unités depuis le début de la première demi-ligne. [B] Spécification
-    // 1992 : HDB = compte − 1 où l'affichage commence ; HDE = compte où il finit. [D] Hatari :
+    // 1992 : HDB = compte − 1 où l'affichage commence ; HDE = compte où il finit. [D] Hatari videl.c:817-821 @ 36a8acf0 :
     // HDE dans la seconde demi-ligne, HDB dans la première sauf bit 9 (seconde demi-ligne
     // de la ligne précédente).
     // La broche DE monte après d1 + d2 (deDelay), et tombe à HDE. [A] Falcon030 de redpixel,

@@ -1,44 +1,35 @@
 # Community 587
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Limits** (24 connections) — `src/core/DisasmNav.hpp`
-- **.limits()** (2 connections) — `src/core/DisasmNav.hpp`
-- **limitsFor68000()** (2 connections) — `src/core/DisasmNav.cpp`
-- **limitsFor68030()** (2 connections) — `src/core/DisasmNav.cpp`
-- **hi** (1 connections) — `src/core/DisasmNav.hpp`
-- **knownReach** (1 connections) — `src/core/DisasmNav.hpp`
-- **lo** (1 connections) — `src/core/DisasmNav.hpp`
-- **maxLen** (1 connections) — `src/core/DisasmNav.hpp`
-- **minVotesInData** (1 connections) — `src/core/DisasmNav.hpp`
-- **window** (1 connections) — `src/core/DisasmNav.hpp`
+- **Rig** (12 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **.ready()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **.data()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **scheduler** (1 connections) — `tests/ikbd_acia_init_logic.cpp`
 
 ## Relationships
 
-- [Community 693](Community_693.md) (2 shared connections)
-- [Community 298](Community_298.md) (2 shared connections)
-- [Community 143](Community_143.md) (1 shared connections)
-- [Community 497](Community_497.md) (1 shared connections)
-- [Community 778](Community_778.md) (1 shared connections)
-- [Community 53](Community_53.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 191](Community_191.md) (1 shared connections)
-- [Community 753](Community_753.md) (1 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DisasmNav.cpp`
-- `src/core/DisasmNav.hpp`
+- `tests/ikbd_acia_init_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

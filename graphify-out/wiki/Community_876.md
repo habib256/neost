@@ -1,29 +1,26 @@
 # Community 876
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
-- **.sel()** (4 connections) — `src/io/StePads.hpp`
-- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
-- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
-- **.stickData()** (2 connections) — `src/io/StePads.hpp`
+- **retro_rumble_effect** (4 connections) — `src/libretro/libretro.h`
+- **RETRO_RUMBLE_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_RUMBLE_STRONG** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_RUMBLE_WEAK** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 106](Community_106.md) (5 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 756](Community_756.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StePads.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (82%)
-- INFERRED: 2 (18%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

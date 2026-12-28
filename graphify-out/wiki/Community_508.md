@@ -17,12 +17,10 @@
 
 ## Relationships
 
-- [Community 757](Community_757.md) (5 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
 - [Community 151](Community_151.md) (3 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
 - [Community 46](Community_46.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
-- [Community 778](Community_778.md) (1 shared connections)
 - [Community 226](Community_226.md) (1 shared connections)
 
 ## Source Files

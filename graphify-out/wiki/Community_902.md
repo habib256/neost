@@ -4,24 +4,23 @@
 
 ## Key Concepts
 
-- **1. Feuille de route du TT030 — mesures sur le fer** (5 connections) — `TODO.md`
-- **Autres travaux du projet** (1 connections) — `TODO.md`
-- **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
-- **Références du projet** (1 connections) — `TODO.md`
+- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
+- **.equal()** (1 connections) — `tests/rtc_write_only_logic.cpp`
+- **count** (1 connections) — `tests/rtc_write_only_logic.cpp`
+- **failures** (1 connections) — `tests/rtc_write_only_logic.cpp`
 
 ## Relationships
 
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 334](Community_334.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
+- `tests/rtc_write_only_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

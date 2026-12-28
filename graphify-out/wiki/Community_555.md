@@ -1,17 +1,14 @@
 # Community 555
 
-> 16 nodes
+> 13 nodes
 
 ## Key Concepts
 
 - **AudioPacer** (15 connections) — `src/core/Pacing.hpp`
-- **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
 - **7. 📦 Livraison et interface** (7 connections) — `TODO.md`
 - **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
 - **.nominalSamplesForFrame()** (4 connections) — `src/core/Pacing.hpp`
 - **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
-- **.fps()** (3 connections) — `src/core/Pacing.hpp`
-- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
 - **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
 - **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
 - **.carry()** (1 connections) — `src/core/Pacing.hpp`
@@ -23,17 +20,15 @@
 
 ## Relationships
 
-- [Community 350](Community_350.md) (7 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 128](Community_128.md) (3 shared connections)
-- [Community 287](Community_287.md) (3 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
+- [Community 94](Community_94.md) (5 shared connections)
+- [Community 350](Community_350.md) (5 shared connections)
+- [Community 834](Community_834.md) (2 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
-- [Community 834](Community_834.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 833](Community_833.md) (1 shared connections)
 - [Community 237](Community_237.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 
 ## Source Files
 
@@ -42,8 +37,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (66%)
-- INFERRED: 14 (34%)
+- EXTRACTED: 20 (65%)
+- INFERRED: 11 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

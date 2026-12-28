@@ -1,28 +1,27 @@
 # Community 860
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **MapKey** (7 connections) — `src/core/HeatMapView.hpp`
-- **Clear** (1 connections) — `src/core/HeatMapView.hpp`
-- **GoTo** (1 connections) — `src/core/HeatMapView.hpp`
-- **None** (1 connections) — `src/core/HeatMapView.hpp`
-- **ZoomIn** (1 connections) — `src/core/HeatMapView.hpp`
-- **ZoomOut** (1 connections) — `src/core/HeatMapView.hpp`
+- **Link** (6 connections) — `tests/dsp56001_logic.cpp`
+- **.dspSsiPlayRequest()** (1 connections) — `tests/dsp56001_logic.cpp`
+- **.dspSsiRecordFrame()** (1 connections) — `tests/dsp56001_logic.cpp`
+- **frames** (1 connections) — `tests/dsp56001_logic.cpp`
+- **play** (1 connections) — `tests/dsp56001_logic.cpp`
 
 ## Relationships
 
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 77](Community_77.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

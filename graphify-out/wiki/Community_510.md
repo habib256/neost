@@ -1,47 +1,41 @@
 # Community 510
 
-> 18 nodes
+> 17 nodes
 
 ## Key Concepts
 
 - **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
-- **.SdlcRig()** (7 connections) — `tests/tt_sdlc_logic.cpp`
-- **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.event()** (7 connections) — `tests/tt_sdlc_logic.cpp`
 - **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
 - **.drain()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.rr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
-- **.setTtClock()** (4 connections) — `src/io/Scc.hpp`
+- **.cmd()** (4 connections) — `tests/tt_sdlc_logic.cpp`
+- **.SdlcRig()** (3 connections) — `tests/tt_sdlc_logic.cpp`
 - **.wr()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **.tx()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **.pop()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **function** (3 connections)
+- **.rr()** (3 connections) — `tests/tt_sdlc_logic.cpp`
 - **vector** (3 connections)
-- **.setDmaRequestSink()** (2 connections) — `src/io/Scc.hpp`
+- **.tx()** (2 connections) — `tests/tt_sdlc_logic.cpp`
+- **.pop()** (2 connections) — `tests/tt_sdlc_logic.cpp`
 - **Scc** (1 connections)
 - **Scheduler** (1 connections)
+- **Source** (1 connections)
 - **scc** (1 connections) — `tests/tt_sdlc_logic.cpp`
 - **sched** (1 connections) — `tests/tt_sdlc_logic.cpp`
 - **wire** (1 connections) — `tests/tt_sdlc_logic.cpp`
 
 ## Relationships
 
-- [Community 24](Community_24.md) (5 shared connections)
-- [Community 85](Community_85.md) (4 shared connections)
 - [Community 593](Community_593.md) (3 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
-- [Community 242](Community_242.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
 - `tests/tt_sdlc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (76%)
-- INFERRED: 10 (24%)
+- EXTRACTED: 28 (88%)
+- INFERRED: 4 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -30,8 +30,8 @@
 //  table 2-3, extern/datasheets/M68000PM_AD_Rev_1_Programmers_Reference_Manual_1992.pdf,
 //  SHA-256 06220243…) ; les assembleurs y mettent un octet haut nul ou $FF (extension de
 //  signe de gas : [C] EmuTOS 512 Ko UK, $E1540A, `157C FF80 0013`, exécuté au démarrage).
-//  Autre chose ne sort pas d'un assembleur ([F] convention, pas une règle du processeur —
-//  à trancher par des programmes réels qui la contrediraient). Un ORI.B ou un MOVE.B #imm
+//  Autre chose ne sort pas d'un assembleur (convention retenue ici, pas une règle du processeur ;
+//  un programme réel qui la contredirait la ferait changer). Un ORI.B ou un MOVE.B #imm
 //  à octet haut quelconque, un numéro de bit statique hors de 0-7 en mémoire ou de 0-31
 //  sur un registre ([B] même manuel, BTST/BCHG/BCLR/BSET : modulo 8 et modulo 32), c'est
 //  une chaîne ou une table lue comme du code : il ne vote pas. L'affichage, lui, décode

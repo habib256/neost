@@ -1,71 +1,78 @@
 # Community 69
 
-> 91 nodes
+> 136 nodes
 
 ## Key Concepts
 
-- **NatBackend** (38 connections) — `src/net/NatBackend.hpp`
+- **main()** (102 connections) — `src/headless/main_headless.cpp`
+- **.hardReset()** (58 connections) — `src/core/Machine.hpp`
+- **NatBackend** (48 connections) — `src/net/NatBackend.hpp`
+- **.restartLostSession_()** (40 connections) — `src/core/Machine.hpp`
 - **NatBackend.cpp** (22 connections) — `src/net/NatBackend.cpp`
 - **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
+- **.keyEvent()** (19 connections) — `src/core/Machine.hpp`
+- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
 - **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
+- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
+- **.enabled()** (13 connections) — `src/io/Isp1160.hpp`
+- **.enabled()** (13 connections) — `src/io/Ne2000.hpp`
 - **.attached()** (12 connections) — `src/io/CartridgeKey.hpp`
+- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
 - **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
 - **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
 - **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
 - **.etherApply()** (10 connections) — `src/gui/App.hpp`
 - **.natApply()** (10 connections) — `src/gui/App.hpp`
 - **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
-- **.attach()** (9 connections) — `src/io/Isp1160.hpp`
 - **.netUsbeeEnabled()** (9 connections) — `src/core/Machine.hpp`
 - **drawNetDiskNotice()** (9 connections) — `src/gui/NetDiskNotice.cpp`
+- **App::hardwareOptionsApply()** (8 connections) — `src/gui/App.cpp`
+- **.setFastFdc()** (8 connections) — `src/io/Fdc.hpp`
 - **.enableEtherNec()** (8 connections) — `src/core/Machine.hpp`
-- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
-- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
-- **main()** (8 connections) — `tests/nat_backend_test.cpp`
-- **.open()** (7 connections) — `src/net/NatBackend.hpp`
-- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
-- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
-- **serialLoopbackSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
-- **Options** (6 connections) — `src/net/NatBackend.hpp`
-- **.persistedDomains()** (6 connections) — `src/gui/App.hpp`
-- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
-- *... and 66 more nodes in this community*
+- *... and 111 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (15 shared connections)
-- [Community 290](Community_290.md) (10 shared connections)
-- [Community 10](Community_10.md) (10 shared connections)
-- [Community 541](Community_541.md) (9 shared connections)
-- [Community 45](Community_45.md) (9 shared connections)
-- [Community 49](Community_49.md) (8 shared connections)
-- [Community 120](Community_120.md) (7 shared connections)
-- [Community 89](Community_89.md) (7 shared connections)
-- [Community 1](Community_1.md) (6 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
-- [Community 288](Community_288.md) (3 shared connections)
-- [Community 100](Community_100.md) (3 shared connections)
+- [Community 49](Community_49.md) (35 shared connections)
+- [Community 10](Community_10.md) (34 shared connections)
+- [Community 757](Community_757.md) (32 shared connections)
+- [Community 290](Community_290.md) (19 shared connections)
+- [Community 541](Community_541.md) (17 shared connections)
+- [Community 151](Community_151.md) (13 shared connections)
+- [Community 45](Community_45.md) (12 shared connections)
+- [Community 14](Community_14.md) (10 shared connections)
+- [Community 1](Community_1.md) (9 shared connections)
+- [Community 292](Community_292.md) (9 shared connections)
+- [Community 89](Community_89.md) (9 shared connections)
+- [Community 371](Community_371.md) (8 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
 - `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/NetDiskNotice.cpp`
 - `src/headless/main_headless.cpp`
 - `src/io/CartridgeKey.hpp`
+- `src/io/Fdc.hpp`
 - `src/io/Isp1160.hpp`
+- `src/io/Mfp.hpp`
 - `src/io/Ne2000.hpp`
-- `src/io/UsbDevice.hpp`
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
-- `tests/nat_backend_test.cpp`
+- `src/io/Scc.hpp`
+- `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 158 (61%)
-- INFERRED: 102 (39%)
+- EXTRACTED: 261 (43%)
+- INFERRED: 345 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

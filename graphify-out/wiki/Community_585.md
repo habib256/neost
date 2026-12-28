@@ -1,32 +1,35 @@
 # Community 585
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
-- **fullH** (1 connections) — `src/gui/StScreenView.cpp`
-- **fullW** (1 connections) — `src/gui/StScreenView.cpp`
-- **h** (1 connections) — `src/gui/StScreenView.cpp`
-- **u0** (1 connections) — `src/gui/StScreenView.cpp`
-- **u1** (1 connections) — `src/gui/StScreenView.cpp`
-- **v0** (1 connections) — `src/gui/StScreenView.cpp`
-- **v1** (1 connections) — `src/gui/StScreenView.cpp`
-- **w** (1 connections) — `src/gui/StScreenView.cpp`
+- **Rig** (12 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **.at()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **.status()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **.response()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **k** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **m** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **s** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
 
 ## Relationships
 
-- [Community 43](Community_43.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 593](Community_593.md) (3 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StScreenView.cpp`
+- `tests/ikbd_acia_format_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

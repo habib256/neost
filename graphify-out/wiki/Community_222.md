@@ -1,57 +1,54 @@
 # Community 222
 
-> 17 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **machineIsSte()** (34 connections) — `src/core/MachineType.hpp`
-- **Hypothèses ST dans le code — ce que le TT et le Falcon remettent en cause** (10 connections) — `docs/HYPOTHESES_ST.md`
-- **Bus::buildIoFault()** (5 connections) — `src/core/Bus.cpp`
-- **Shifter::pixelModelFrame()** (4 connections) — `src/core/ShifterMixed.cpp`
-- **3. Types de machine** (4 connections) — `docs/HYPOTHESES_ST.md`
-- **5. Vidéo, par classe** (4 connections) — `docs/HYPOTHESES_ST.md`
-- **DmaSound::hasTaiShiftRegister()** (3 connections) — `src/core/DmaSound.cpp`
-- **Shifter::pixelClockPhase()** (3 connections) — `src/core/ShifterMixed.cpp`
-- **VideoGlue::updateGlueRes()** (3 connections) — `src/core/VideoGlue.cpp`
-- **VideoGlue::vblankAtLine()** (3 connections) — `src/core/VideoGlue.cpp`
-- **1. Masques d'adresse 24 bits** (3 connections) — `docs/HYPOTHESES_ST.md`
-- **.claimsStePads()** (2 connections) — `src/core/Bus.hpp`
-- **VideoGlue::updateGlueState()** (2 connections) — `src/core/VideoGlue.cpp`
-- **border336At** (2 connections) — `src/core/Shifter.hpp`
-- **Chiffrage** (2 connections) — `docs/HYPOTHESES_ST.md`
-- **4. Le 68000, hors du cœur** (1 connections) — `docs/HYPOTHESES_ST.md`
-- **6. Divers** (1 connections) — `docs/HYPOTHESES_ST.md`
+- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **size_t** (14 connections)
+- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **CarryReport** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **rememberJournalMark()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **brought** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **left** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 778](Community_778.md) (5 shared connections)
-- [Community 423](Community_423.md) (4 shared connections)
-- [Community 5](Community_5.md) (4 shared connections)
-- [Community 756](Community_756.md) (3 shared connections)
-- [Community 49](Community_49.md) (3 shared connections)
-- [Community 42](Community_42.md) (3 shared connections)
-- [Community 627](Community_627.md) (3 shared connections)
-- [Community 396](Community_396.md) (3 shared connections)
-- [Community 428](Community_428.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 95](Community_95.md) (2 shared connections)
+- [Community 76](Community_76.md) (9 shared connections)
+- [Community 223](Community_223.md) (7 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 472](Community_472.md) (2 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
+- [Community 99](Community_99.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HYPOTHESES_ST.md`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/DmaSound.cpp`
-- `src/core/MachineType.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/ShifterMixed.cpp`
-- `src/core/VideoGlue.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (33%)
-- INFERRED: 47 (67%)
+- EXTRACTED: 47 (89%)
+- INFERRED: 6 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

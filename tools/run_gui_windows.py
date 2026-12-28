@@ -417,9 +417,8 @@ CASES = {
     # TT et Falcon : un programme lancé du lecteur GEMDOS (VIDEO_PRG) passe l'écran en 256 couleurs
     # ou en vrai-couleur et le remplit ; à l'arrêt, un trait tiré à la souris change la RAM et
     # l'image montrée (aperçu natif). Vérifié par paint_native_checks.
-    # Le programme a changé de mode vers la 710e trame émulée (TT, EmuTOS 512 Ko) ; sous charge, une
-    # attente de l'interface couvre plus de trames émulées, d'où la marge de FRAMES.
-    **{name: (["wait 700"] + palette("open paint editor") + ["wait 20"]
+    # VIDEO_PRG change de mode vers la trame 710 sur TT sous EmuTOS 512 Ko, puis remplit l'écran.
+    **{name: (["frame 900"] + palette("open paint editor") + ["wait 20"]
               + click("Paint editor>*##pause") + click("Paint editor>*##line")
               # Pas de recherche au bouton du milieu : l'image 320 × 480 est étroite dans la fenêtre.
               + ["item Paint editor>##canvas", "wait 2", "drag left 40 0 10", "wait 4", "state paint-native",
@@ -430,11 +429,11 @@ CASES = {
     # Degas et NEOchrome sur TT et Falcon, dans une résolution compatible ST : export Degas de
     # l'écran du TT (palette ST = banque TT), import d'une image appliquée au Falcon en basse ST
     # sur VGA (registres ST du VIDEL), annulée puis refaite. Vérifié par paint_st_format_checks.
-    "paint-tt-export": (["wait 700"] + palette("open paint editor") + ["wait 20"]
+    "paint-tt-export": (["frame 900"] + palette("open paint editor") + ["wait 20"]
                         + click("Paint editor>*##pause") + click("Paint editor>Export...") + click("Degas")
                         + ["state paint-exported", "key ctrl+alt+p", "wait 6"],
                         ["[paint] Saved "], []),
-    "paint-falcon-import": (["wait 700"] + palette("open paint editor") + ["wait 20"]
+    "paint-falcon-import": (["frame 900"] + palette("open paint editor") + ["wait 20"]
                             + click("Paint editor>Import...") + ["wait 90"]
                             + click("Apply to RAM") + ["state paint-applied", "shot {shots}/paint-falcon-import",
                                                        "key ctrl+z", "wait 6", "state paint-reverted",
@@ -445,7 +444,7 @@ CASES = {
     # À l'arrêt, un trait de crayon sur un écran au défilement fin du STE (scroll_336) et sur des
     # bordures ouvertes (overscan_top) : les lignes touchées sont repeintes là où la trame les
     # montre (journal du faisceau), aucune n'attend la reprise. Vérifié par paint_shift_checks.
-    **{name: (["key ctrl+alt+o", "wait 300"] + palette("open paint editor") + ["wait 20"]
+    **{name: (["key ctrl+alt+o", "frame 360"] + palette("open paint editor") + ["wait 20"]
               + click("Paint editor>*##pause") + click("Paint editor>*##pencil")
               + ["item Paint editor>##canvas", "wait 2", "drag left 20 50 10", "wait 4", "state paint-shift",
                  "shot {shots}/" + name, "key ctrl+alt+p", "wait 10", "shot {shots}/" + name + "-running"],
@@ -504,9 +503,9 @@ CASES = {
                       + ["shot {shots}/picture-shape-menu"] + click("Square pixels (1.60)") + ["wait 4"],
                       [], []),
     # Falcon : EmuTOS 512 Ko garde la langue de son image et prend son clavier dans la NVRAM, que le menu écrit.
-    "language-falcon": (palette("open atari keyboard") + palette("falcon 030 (restarts)") + ["wait 250"]
-                        + palette("english (us), emutos") + ["wait 250"] + palette("french, emutos")
-                        + ["wait 250", "shot {shots}/language-falcon"],
+    "language-falcon": (palette("open atari keyboard") + palette("falcon 030 (restarts)") + ["frame 450"]
+                        + palette("english (us), emutos") + ["frame 850"] + palette("french, emutos")
+                        + ["frame 1250", "shot {shots}/language-falcon"],
                         ["[main] language US: etos512us.img", "[main] language US written to NVRAM",
                          "[main] language FR: etos512fr.img", "[main] language FR written to NVRAM",
                          "[kbd] on-screen legends: AZERTY (key table 3 of 18)"], ["apply refused"]),
@@ -524,7 +523,7 @@ CASES = {
                                 []),
     # Bandes Spectrum 512 : la palette change à chaque ligne, l'éditeur prévient.
     # Puis à l'arrêt, un trait : l'écran le montre avec la palette de chaque colonne (rasters).
-    "paint-raster": (["key ctrl+alt+o", "wait 400"] + palette("open paint editor") + ["wait 20", "state paint-raster"]
+    "paint-raster": (["key ctrl+alt+o", "frame 460"] + palette("open paint editor") + ["wait 20", "state paint-raster"]
                      # La gomme (couleur 0) : l'image entière porte l'index 1, que les rasters recolorent.
                      + click("Paint editor>*##pause") + click("Paint editor>*##eraser")
                      + ["item Paint editor>##canvas", "wait 2", "drag left 0 60 10", "wait 4", "state paint-raster-line",
@@ -633,6 +632,12 @@ def run(gui, name, commands, expected, forbidden):
                      "--load", f"my_vbl:{Path(tmp) / 'fx.bin'}", "--break", "fx.c:12", "--stop"]
             start = "0"
         for command in commands + ["state journey-end"]:                    # une commande due attend la fin de la précédente
+            # « frame N » date les commandes suivantes en trames émulées, comme --run-frames.
+            # « wait N » attend N tours d'interface. Sous charge, attendre ainsi le démarrage du
+            # TT ou du Falcon pouvait épuiser les 2 000 trames avant le premier clic.
+            if command.startswith("frame "):
+                start = str(int(command.split()[1]))
+                continue
             args += ["--heat-at", start, command.replace("{hostfs}", str(hostfs)).replace("{symfile}", str(Path(tmp) / "hash.sym"))
                      .replace("{shots}", SHOTS).replace("{tmp}", tmp)]
         (Path(tmp) / "hash.sym").write_text("00000000 T a##b\n")
@@ -745,6 +750,10 @@ def run(gui, name, commands, expected, forbidden):
     errors = [l for l in log.splitlines() if "FAILED" in l and not any(e in l for e in EXPECTED_FAILED)]
     if "[harness] offscreen rendering, virtual audio" not in log:
         errors.append("le harnais n'a pas activé le rendu hors écran")
+    if "(null output)" not in log or "(machine output)" in log:
+        errors.append("la sortie audio de l'Atari doit rester virtuelle")
+    if "[DriveSound] Silent run, no output device" not in log or "Independent mechanical effects output ready" in log:
+        errors.append("les bruits du lecteur doivent rester sans sortie hôte")
     if done.returncode:
         errors.append(f"code {done.returncode}")
     if "journey-end" not in log.replace("script: state journey-end", ""):

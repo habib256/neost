@@ -1,61 +1,64 @@
 # Community 127
 
-> 23 nodes
+> 51 nodes
 
 ## Key Concepts
 
-- **.dmaWrite8()** (17 connections) — `src/core/Bus.hpp`
-- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
-- **.megaSteCacheFlushIfEnabled()** (10 connections) — `src/core/Bus.hpp`
-- **DmaSound::fifoRefill()** (10 connections) — `src/core/DmaSound.cpp`
-- **Fdc::onFalconScsiEvent()** (10 connections) — `src/io/Fdc.cpp`
-- **.ramCycleMask()** (9 connections) — `src/core/Bus.hpp`
-- **.ramCycleRead16()** (9 connections) — `src/core/Bus.hpp`
-- **.heatNoteRamCycle()** (8 connections) — `src/core/Bus.hpp`
-- **.dmaFixtureTransfer()** (8 connections) — `src/io/Fdc.hpp`
-- **.ramCycleRead8()** (7 connections) — `src/core/Bus.hpp`
-- **HeatPause** (5 connections) — `src/core/Bus.hpp`
-- **.ramCycleRead16Slow()** (5 connections) — `src/core/Bus.hpp`
-- **.heatSink()** (5 connections) — `src/core/Bus.hpp`
-- **GemdosHd::flushCache()** (5 connections) — `src/io/GemdosHd.cpp`
-- **.ramCycleWrite8()** (4 connections) — `src/core/Bus.hpp`
-- **watchHook** (3 connections) — `src/core/Bus.hpp`
-- **Pilotage externe déterministe de NeoST (2026-09-04)** (3 connections) — `CHANGELOG.md`
-- **.HeatPause()** (2 connections) — `src/core/Bus.hpp`
-- **.megaSteCacheEnabled()** (2 connections) — `src/core/Bus.hpp`
-- **Source** (2 connections)
-- **HeatMap** (2 connections)
-- **.~HeatPause()** (1 connections) — `src/core/Bus.hpp`
-- **saved** (1 connections) — `src/core/Bus.hpp`
+- **AppConfig.cpp** (53 connections) — `src/gui/AppConfig.cpp`
+- **parseConfigLine()** (32 connections) — `src/gui/AppConfig.cpp`
+- **string** (30 connections)
+- **testConfigParser()** (16 connections) — `tests/selftest_logic.cpp`
+- **writeConfigKeys()** (15 connections) — `src/gui/AppConfig.cpp`
+- **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
+- **cfgPath()** (12 connections) — `src/gui/AppConfig.cpp`
+- **writeConfigAtomic()** (11 connections) — `src/gui/AppConfig.cpp`
+- **trimConfigLine()** (9 connections) — `src/gui/AppConfig.cpp`
+- **loadProfileInto()** (8 connections) — `src/gui/AppConfig.cpp`
+- **testConfigWriteCreatesDir()** (8 connections) — `tests/selftest_logic.cpp`
+- **configFloat()** (7 connections) — `src/gui/AppConfig.cpp`
+- **loadStateSetup()** (7 connections) — `src/gui/AppConfig.cpp`
+- **loadConfig()** (6 connections) — `src/gui/AppConfig.cpp`
+- **parseRtcConfig()** (6 connections) — `src/gui/AppConfig.cpp`
+- **persistableConfig()** (6 connections) — `src/gui/AppConfig.cpp`
+- **saveProfile()** (6 connections) — `src/gui/AppConfig.cpp`
+- **stateSetupText()** (6 connections) — `src/gui/AppConfig.cpp`
+- **Profils de réglages nommés (2026-08-10)** (6 connections) — `CHANGELOG.md`
+- **completeNumber()** (5 connections) — `src/gui/AppConfig.cpp`
+- **configDecimal()** (5 connections) — `src/gui/AppConfig.cpp`
+- **mixGain()** (5 connections) — `src/gui/AppConfig.cpp`
+- **parseChannelMask()** (5 connections) — `src/gui/AppConfig.cpp`
+- **configInt()** (4 connections) — `src/gui/AppConfig.cpp`
+- **crtF()** (4 connections) — `src/gui/AppConfig.cpp`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 756](Community_756.md) (17 shared connections)
-- [Community 14](Community_14.md) (15 shared connections)
-- [Community 12](Community_12.md) (10 shared connections)
-- [Community 13](Community_13.md) (6 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 557](Community_557.md) (4 shared connections)
-- [Community 548](Community_548.md) (3 shared connections)
-- [Community 117](Community_117.md) (2 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
-- [Community 264](Community_264.md) (2 shared connections)
-- [Community 57](Community_57.md) (2 shared connections)
+- [Community 151](Community_151.md) (14 shared connections)
+- [Community 21](Community_21.md) (12 shared connections)
+- [Community 757](Community_757.md) (11 shared connections)
+- [Community 541](Community_541.md) (9 shared connections)
+- [Community 130](Community_130.md) (8 shared connections)
+- [Community 49](Community_49.md) (6 shared connections)
+- [Community 94](Community_94.md) (6 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
+- [Community 485](Community_485.md) (2 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/Bus.hpp`
-- `src/core/DmaSound.cpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/GemdosHd.cpp`
+- `docs/TT_BRINGUP.md`
+- `src/core/MachineType.hpp`
+- `src/gui/AppConfig.cpp`
+- `src/gui/AppConfig.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 51 (45%)
-- INFERRED: 63 (55%)
+- EXTRACTED: 153 (66%)
+- INFERRED: 79 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

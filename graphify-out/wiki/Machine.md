@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 382 connections · `src/core/Machine.hpp`
+> God node · 383 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -66,8 +66,8 @@
 - loadContent() `INFERRED`
 - EscpPrinter `EXTRACTED`
 - main() `INFERRED`
-- testTosImageLoad() `INFERRED`
 - runDueFrames() `INFERRED`
+- testTosImageLoad() `INFERRED`
 - PortDevices `EXTRACTED`
 - CartridgeKey `EXTRACTED`
 - EmuFiber `EXTRACTED`
@@ -81,7 +81,7 @@
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
 - testDataCycleNested030() `INFERRED`
-- *…and 72 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 73 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

@@ -1,6 +1,6 @@
 # Community 102
 
-> 36 nodes
+> 33 nodes
 
 ## Key Concepts
 
@@ -19,32 +19,32 @@
 - **Rtc::tickOneSecond()** (4 connections) — `src/io/Rtc.cpp`
 - **DateTime** (4 connections)
 - **.advanceDays()** (3 connections) — `src/io/Rtc.hpp`
-- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
-- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
 - **Rtc::catchUp()** (3 connections) — `src/io/Rtc.cpp`
 - **Rtc::initFromHostTime()** (3 connections) — `src/io/Rtc.cpp`
 - **.rebaseClock()** (3 connections) — `src/io/Rtc.hpp`
 - **.setFalconCalendar()** (3 connections) — `src/io/Rtc.hpp`
 - **Rtc::subsecondTicks()** (3 connections) — `src/io/Rtc.cpp`
 - **Rtc::hour24()** (2 connections) — `src/io/Rtc.cpp`
-- **now_** (2 connections) — `src/io/Rtc.hpp`
 - **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
-- *... and 11 more nodes in this community*
+- **.subsecondTicks()** (1 connections) — `src/io/Rtc.hpp`
+- **Rtc::Rtc()** (1 connections) — `src/io/Rtc.cpp`
+- **bank1_** (1 connections) — `src/io/Rtc.hpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 70](Community_70.md) (18 shared connections)
-- [Community 177](Community_177.md) (9 shared connections)
+- [Community 70](Community_70.md) (24 shared connections)
+- [Community 177](Community_177.md) (10 shared connections)
 - [Community 124](Community_124.md) (6 shared connections)
-- [Community 151](Community_151.md) (5 shared connections)
-- [Community 49](Community_49.md) (5 shared connections)
 - [Community 575](Community_575.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
+- [Community 371](Community_371.md) (3 shared connections)
+- [Community 151](Community_151.md) (3 shared connections)
+- [Community 889](Community_889.md) (2 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
 - [Community 791](Community_791.md) (1 shared connections)
-- [Community 299](Community_299.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 77 (60%)
-- INFERRED: 51 (40%)
+- EXTRACTED: 76 (61%)
+- INFERRED: 49 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

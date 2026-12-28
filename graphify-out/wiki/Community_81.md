@@ -7,9 +7,9 @@
 - **Nova** (28 connections) — `src/io/Nova.hpp`
 - **Nova.cpp** (23 connections) — `src/io/Nova.cpp`
 - **Geometry** (11 connections) — `src/io/Nova.hpp`
+- **.setNovaEnabled()** (8 connections) — `src/core/Bus.hpp`
 - **.render()** (8 connections) — `src/io/Nova.hpp`
 - **.peekMemory()** (7 connections) — `src/io/Nova.hpp`
-- **.resetNova()** (7 connections) — `src/core/Bus.hpp`
 - **.planarAccess()** (6 connections) — `src/io/Nova.hpp`
 - **.readMemory()** (6 connections) — `src/io/Nova.hpp`
 - **.readPort()** (6 connections) — `src/io/Nova.hpp`
@@ -33,15 +33,17 @@
 
 ## Relationships
 
-- [Community 756](Community_756.md) (8 shared connections)
+- [Community 756](Community_756.md) (9 shared connections)
 - [Community 20](Community_20.md) (6 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 889](Community_889.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
 - [Community 49](Community_49.md) (2 shared connections)
-- [Community 183](Community_183.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
 - [Community 436](Community_436.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +54,7 @@
 ## Audit Trail
 
 - EXTRACTED: 67 (64%)
-- INFERRED: 37 (36%)
+- INFERRED: 38 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

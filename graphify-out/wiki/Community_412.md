@@ -1,48 +1,36 @@
 # Community 412
 
-> 23 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **FloppyCompatibility** (29 connections) — `src/gui/MediaPages.hpp`
-- **optional** (1 connections)
-- **size_t** (1 connections)
-- **crc** (1 connections) — `src/gui/MediaPages.hpp`
-- **faultAddress** (1 connections) — `src/gui/MediaPages.hpp`
-- **faultPc** (1 connections) — `src/gui/MediaPages.hpp`
-- **filename** (1 connections) — `src/gui/MediaPages.hpp`
-- **minimumRam** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemCountry** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemEmuTos** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemMachine** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemTos** (1 connections) — `src/gui/MediaPages.hpp`
-- **size** (1 connections) — `src/gui/MediaPages.hpp`
-- **symptom** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedCountry** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedDescription** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedMachine** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedMono** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedRam** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedRomFile** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedTos** (1 connections) — `src/gui/MediaPages.hpp`
-- **title** (1 connections) — `src/gui/MediaPages.hpp`
-- **verifiedUntil** (1 connections) — `src/gui/MediaPages.hpp`
+- **Mode** (15 connections) — `src/core/M68kOperand.hpp`
+- **AbsL** (1 connections) — `src/core/M68kOperand.hpp`
+- **AbsW** (1 connections) — `src/core/M68kOperand.hpp`
+- **AddrReg** (1 connections) — `src/core/M68kOperand.hpp`
+- **DataReg** (1 connections) — `src/core/M68kOperand.hpp`
+- **Disp** (1 connections) — `src/core/M68kOperand.hpp`
+- **Imm** (1 connections) — `src/core/M68kOperand.hpp`
+- **Ind** (1 connections) — `src/core/M68kOperand.hpp`
+- **Index** (1 connections) — `src/core/M68kOperand.hpp`
+- **Other** (1 connections) — `src/core/M68kOperand.hpp`
+- **PcDisp** (1 connections) — `src/core/M68kOperand.hpp`
+- **PcIndex** (1 connections) — `src/core/M68kOperand.hpp`
+- **PostInc** (1 connections) — `src/core/M68kOperand.hpp`
+- **PreDec** (1 connections) — `src/core/M68kOperand.hpp`
+- **Target** (1 connections) — `src/core/M68kOperand.hpp`
 
 ## Relationships
 
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 620](Community_620.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 354](Community_354.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/MediaPages.hpp`
+- `src/core/M68kOperand.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,49 +1,46 @@
 # Community 354
 
-> 20 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **WorkstationShutdown** (22 connections) — `src/WorkstationBoot.hpp`
-- **drawStuck()** (9 connections) — `src/gui/WorkstationSession.cpp`
-- **workstationGuestExited()** (9 connections) — `src/gui/WorkstationSession.cpp`
-- **.active()** (5 connections) — `src/WorkstationBoot.hpp`
-- **.stuck()** (4 connections) — `src/WorkstationBoot.hpp`
-- **.afterFrame()** (3 connections) — `src/WorkstationBoot.hpp`
-- **.cancel()** (3 connections) — `src/WorkstationBoot.hpp`
-- **.keepWaiting()** (3 connections) — `src/WorkstationBoot.hpp`
-- **.stop()** (2 connections) — `src/WorkstationBoot.hpp`
-- **.start()** (2 connections) — `src/WorkstationBoot.hpp`
-- **.beforeFrame()** (1 connections) — `src/WorkstationBoot.hpp`
-- **.seconds()** (1 connections) — `src/WorkstationBoot.hpp`
-- **drawn_** (1 connections) — `src/WorkstationBoot.hpp`
-- **drawnBefore_** (1 connections) — `src/WorkstationBoot.hpp`
-- **first_** (1 connections) — `src/WorkstationBoot.hpp`
-- **frame_** (1 connections) — `src/WorkstationBoot.hpp`
-- **kAlertSeconds** (1 connections) — `src/WorkstationBoot.hpp`
-- **kAnswerSeconds** (1 connections) — `src/WorkstationBoot.hpp`
-- **kSettleSeconds** (1 connections) — `src/WorkstationBoot.hpp`
-- **quiet_** (1 connections) — `src/WorkstationBoot.hpp`
+- **Operand** (23 connections) — `src/core/M68kOperand.hpp`
+- **M68kOperand.cpp** (19 connections) — `src/core/M68kOperand.cpp`
+- **indexReg()** (7 connections) — `src/core/M68kOperand.cpp`
+- **string** (7 connections)
+- **lower()** (6 connections) — `src/core/M68kOperand.cpp`
+- **parse()** (6 connections) — `src/core/M68kOperand.cpp`
+- **number()** (5 connections) — `src/core/M68kOperand.cpp`
+- **regIndex()** (5 connections) — `src/core/M68kOperand.cpp`
+- **conditionTrue()** (4 connections) — `src/core/M68kOperand.cpp`
+- **trim()** (4 connections) — `src/core/M68kOperand.cpp`
+- **Operand** (1 connections)
+- **disp** (1 connections) — `src/core/M68kOperand.hpp`
+- **reg** (1 connections) — `src/core/M68kOperand.hpp`
+- **scale** (1 connections) — `src/core/M68kOperand.hpp`
+- **text** (1 connections) — `src/core/M68kOperand.hpp`
+- **value** (1 connections) — `src/core/M68kOperand.hpp`
+- **xlong** (1 connections) — `src/core/M68kOperand.hpp`
+- **xreg** (1 connections) — `src/core/M68kOperand.hpp`
 
 ## Relationships
 
-- [Community 381](Community_381.md) (8 shared connections)
-- [Community 321](Community_321.md) (5 shared connections)
-- [Community 732](Community_732.md) (1 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 382](Community_382.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
+- [Community 175](Community_175.md) (13 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 691](Community_691.md) (2 shared connections)
+- [Community 800](Community_800.md) (2 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/WorkstationBoot.hpp`
-- `src/gui/WorkstationSession.cpp`
+- `src/core/M68kOperand.cpp`
+- `src/core/M68kOperand.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (69%)
-- INFERRED: 14 (31%)
+- EXTRACTED: 58 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

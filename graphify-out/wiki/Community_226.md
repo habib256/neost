@@ -1,6 +1,6 @@
 # Community 226
 
-> 38 nodes
+> 39 nodes
 
 ## Key Concepts
 
@@ -20,6 +20,7 @@
 - **tosTextCountry()** (4 connections) — `src/core/TosLanguage.cpp`
 - **Bus** (4 connections)
 - **deadKeyAccent()** (3 connections) — `src/core/TosLanguage.cpp`
+- **languageName()** (3 connections) — `src/core/TosLanguage.cpp`
 - **keyboardName()** (2 connections) — `src/core/TosLanguage.cpp`
 - **languageCode()** (1 connections) — `src/core/TosLanguage.cpp`
 - **size_t** (1 connections)
@@ -28,19 +29,20 @@
 - **size_t** (1 connections)
 - **vector** (1 connections)
 - **base** (1 connections) — `src/core/TosLanguage.hpp`
-- **shift** (1 connections) — `src/core/TosLanguage.hpp`
-- *... and 13 more nodes in this community*
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
+- [Community 472](Community_472.md) (7 shared connections)
 - [Community 757](Community_757.md) (6 shared connections)
-- [Community 423](Community_423.md) (5 shared connections)
-- [Community 141](Community_141.md) (5 shared connections)
-- [Community 183](Community_183.md) (3 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
 - [Community 404](Community_404.md) (2 shared connections)
-- [Community 222](Community_222.md) (1 shared connections)
+- [Community 756](Community_756.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 - [Community 508](Community_508.md) (1 shared connections)
+- [Community 782](Community_782.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 68 (86%)
-- INFERRED: 11 (14%)
+- EXTRACTED: 68 (85%)
+- INFERRED: 12 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

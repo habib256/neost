@@ -36,6 +36,10 @@ int testSccBoardLines() {
         scc.setSerialSink([&](int c, uint8_t b) { if (c == 1) out.push_back(b); }, 2);
         check((rr0(1) & 0x28) == 0x28, "device asserts CTS and DCD on its channel", t);
         check(!(rr0(0) & 0x20), "other channel stays unplugged", t);
+        // DSR du connecteur = /SYNC, lue en RR0 D4 : schémas des trois cartes (cf. Scc::setSyncInput).
+        check(!(rr0(1) & 0x10), "DSR inactive with no cable", t);
+        scc.setSyncInput(1, true); check(rr0(1) & 0x10, "DSR from the device reads in RR0 D4", t);
+        scc.setSyncInput(1, false);
         m->sched.runTo(m->sched.now() + 2000);
         check(out == std::vector<uint8_t>{0x5A}, "CTS from the device releases the held byte", t);
         scc.setDcdInput(1, false);

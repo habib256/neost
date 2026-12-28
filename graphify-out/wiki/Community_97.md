@@ -1,62 +1,63 @@
 # Community 97
 
-> 43 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **.getClock()** (20 connections) — `extern/moira/Moira/Moira.h`
-- **busOfClock()** (15 connections) — `src/core/Cpu68k.cpp`
-- **syncElapsed()** (11 connections) — `src/core/Cpu68k.cpp`
+- **serialize030()** (12 connections) — `src/core/Cpu68k.cpp`
+- **serialize040()** (9 connections) — `src/core/Cpu68k.cpp`
+- **serializeState()** (9 connections) — `src/core/Cpu68k.cpp`
 - **r9 — Accélérateurs 68040 et 68060 du Falcon030 : étude de faisabilité** (8 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **IrqMode** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **readIrqVector()** (6 connections) — `src/core/Cpu68k.cpp`
+- **serializeFpu()** (7 connections) — `src/core/Cpu68k.cpp`
+- **StateArchive** (6 connections)
 - **6. Côté machine NeoST** (6 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **sync()** (5 connections) — `src/core/Cpu68k.cpp`
-- **syncWithBlitter()** (5 connections) — `src/core/Cpu68k.cpp`
-- **willAccessBus()** (5 connections) — `src/core/Cpu68k.cpp`
+- **Membres internes touchés** (6 connections) — `docs/CPU_SWAP_GATE.md`
+- **serializeRegisters()** (5 connections) — `src/core/Cpu68k.cpp`
 - **2. TOS et ROM** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **5. Manques dans Moira (épingle `5011f37f` + patches NeoST)** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **7. Synthèse** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **Cpu68k::cyclesIntoInstr()** (4 connections) — `src/core/Cpu68k.cpp`
-- **blitterAccessBegin()** (4 connections) — `src/core/Cpu68k.cpp`
-- **blitterAccessEnd()** (4 connections) — `src/core/Cpu68k.cpp`
-- **dfbBridgeWait()** (4 connections) — `src/core/Cpu68k.cpp`
-- **dfbMotherboardClocks()** (4 connections) — `src/core/Cpu68k.cpp`
-- **Cpu68k::busClockNow()** (3 connections) — `src/core/Cpu68k.cpp`
-- **noteBlitterPreStart()** (3 connections) — `src/core/Cpu68k.cpp`
-- **runBlitter()** (3 connections) — `src/core/Cpu68k.cpp`
+- **irqDeliverable()** (4 connections) — `src/core/Cpu68k.cpp`
+- **.is040()** (3 connections) — `src/core/Cpu68k.hpp`
+- **stopIdle()** (3 connections) — `src/core/Cpu68k.cpp`
 - **1. Inventaire des cartes** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **3. Documents constructeurs et sources primaires** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **4. Ce que font les autres émulateurs** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **7.2 Scénarios — lots ordonnés (effort relatif = estimation, pas une mesure)** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **didAccessBus()** (2 connections) — `src/core/Cpu68k.cpp`
-- *... and 18 more nodes in this community*
+- **MC68030 : numéro du transfert d'opérande pour l'hôte (2026-12-05)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **5.a Modèles** (2 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **5.b Le 68040 dans Moira, point par point** (2 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **Registers** (1 connections)
+- **1.1 Cartes retenues** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **1.2 Cartes écartées** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (24 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 756](Community_756.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 448](Community_448.md) (2 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
+- [Community 27](Community_27.md) (12 shared connections)
+- [Community 292](Community_292.md) (7 shared connections)
+- [Community 38](Community_38.md) (5 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
+- [Community 180](Community_180.md) (2 shared connections)
+- [Community 217](Community_217.md) (2 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
 - [Community 8](Community_8.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 63](Community_63.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/CPU_SWAP_GATE.md`
 - `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/NEOST_VENDOR.md`
 - `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 77 (73%)
-- INFERRED: 29 (27%)
+- EXTRACTED: 52 (62%)
+- INFERRED: 32 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

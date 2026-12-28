@@ -181,7 +181,7 @@ unsigned Crossbar::divisorFor(Clock c) const {
 
 // Horloge d'une source. Champs de $8930 : [D] Hatari crossbar.c:1042-1072 @ a03cd7c3 ;
 // [C] EmuTOS devconnect_falcon (bits 2-1 DMA, 6-5 DSP, 10-9 externe). En compatibilité
-// STE tout passe par 25,175 MHz ([D] Hatari crossbar.c @ 36a8acf0, Crossbar_InterruptHandler_25Mhz).
+// STE tout passe par 25,175 MHz ([D] Hatari crossbar.c:1432-1450 @ 36a8acf0, Crossbar_InterruptHandler_25Mhz).
 // L'ADC : [B] Hardware.20 « The Codec can only use the Internal 25.175MHz, or External
 // clock » ; [C] EmuTOS (comme TOS 4.04) écrit $6000 dans $8930 pour l'horloge externe.
 Crossbar::Clock Crossbar::sourceClock(Source s) const {
@@ -421,7 +421,7 @@ void Crossbar::dspRecvStart(Clock c, unsigned slot, int64_t date) {
 // niveau casque d'un échantillon 8 bits pleine échelle contre un 16 bits.
 // Mono 8 bits : [B] SG § 2.2.2.2 « A MONO mode is provided which will feed the same data
 // to both channels simultaneously » : chaque octet sert le créneau pair et le suivant.
-// [D] Hatari relit l'octet suivant pour le créneau impair (R(n) = L(n+1)) : non retenu.
+// [D] Hatari (crossbar.c:1651-1658 @ 36a8acf0) relit l'octet suivant pour le créneau impair (R(n) = L(n+1)) : non retenu.
 void Crossbar::slotDmaPlay(unsigned slot, int64_t date) {
     // [D] Hatari crossbar.c:1662-1683 @ a03cd7c3 : handshake DMA → réception DSP. Une
     // fois que le DSP a demandé un mot (PC4, dspSsiPlayRequest), un mot ne passe que par

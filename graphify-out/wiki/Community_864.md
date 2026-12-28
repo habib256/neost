@@ -1,28 +1,27 @@
 # Community 864
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
-- **bytes** (1 connections) — `src/core/Shifter.hpp`
-- **end** (1 connections) — `src/core/Shifter.hpp`
-- **lineStart** (1 connections) — `src/core/Shifter.hpp`
-- **mask** (1 connections) — `src/core/Shifter.hpp`
-- **start** (1 connections) — `src/core/Shifter.hpp`
+- **Disque SCSI** (5 connections) — `docs/TT_BRINGUP.md`
+- **Commandes et messages de la cible** (1 connections) — `docs/TT_BRINGUP.md`
+- **Lecteur de CD-ROM** (1 connections) — `docs/TT_BRINGUP.md`
+- **Registre de contrôle du DMAC et cibles multiples** (1 connections) — `docs/TT_BRINGUP.md`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (2 shared connections)
+- [Community 286](Community_286.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `docs/TT_BRINGUP.md`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 4 (80%)
+- INFERRED: 1 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

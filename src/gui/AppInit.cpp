@@ -817,6 +817,8 @@ int appInit(App& A, int argc, char** argv) {
     // Aucun passage par une fenêtre visible, même avant le premier rendu.
     // Les parcours de menus gardent le vrai contexte GL et les entrées synthétiques.
     A.offscreen = !A.kiosk && A.runFrames > 0 && (A.noConfig || !A.heatAt.empty());
+    // Figé avant le branchement du MIDI. Le compteur runFrames décroît ensuite jusqu'à zéro.
+    A.silentRun = A.runFrames > 0 || !A.heatAt.empty();
 #if defined(__APPLE__) && defined(GLFW_COCOA_MENUBAR)
     if (A.offscreen) glfwInitHint(GLFW_COCOA_MENUBAR, GLFW_FALSE);
 #endif
@@ -1135,7 +1137,7 @@ int appInit(App& A, int argc, char** argv) {
     audio.setGm(&gm);                    // synthé GM intégré (TSF) mixé dans la sortie
     audio.setMixGains(cfg.mixYm, cfg.mixDma, cfg.mixMt32, cfg.mixGm);   // mixeur (page Sound)
     audio.setLatencyMs(uint32_t(cfg.audioLatencyMs < 0 ? 0 : cfg.audioLatencyMs));  // AVANT start (borné dans Audio)
-    audio.start(machine.machineType() == MachineType::Falcon, A.offscreen);
+    audio.start(machine.machineType() == MachineType::Falcon, A.silentRun);
     // Le synthé MIDI suit la fréquence négociée par le périphérique de la machine.
     if (audio.ok() && audio.rate() != audioRate) {
         std::fprintf(stderr, "[Audio] device negotiated %u Hz (not %u) — realigning MIDI synths\n",
@@ -1146,7 +1148,7 @@ int appInit(App& A, int argc, char** argv) {
     audio.setMasterVolume(cfg.volume);   // volume maître mémorisé (menu Son, neost.cfg)
     // Effet acoustique hôte. Ouvrir la sortie de la machine d'abord pour les
     // périphériques qui ne peuvent accepter qu'un seul flux de lecture.
-    A.drive = std::make_unique<DriveSound>();
+    A.drive = std::make_unique<DriveSound>(A.silentRun);
     DriveSound& drive = *A.drive;
     // Jeu d'échantillons choisi (drivesound_set=) : Steem SSE par défaut, MAME au choix.
     A.driveSoundAvail = drive.init(resolveData(std::string("roms/drivesound/") +

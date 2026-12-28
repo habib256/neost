@@ -1,15 +1,14 @@
 # Community 37
 
-> 73 nodes
+> 63 nodes
 
 ## Key Concepts
 
-- **Core** (57 connections) — `tools/libretro_frontend.py`
+- **Core** (55 connections) — `tools/libretro_frontend.py`
 - **.load()** (22 connections) — `tools/libretro_frontend.py`
 - **.run()** (22 connections) — `tools/libretro_frontend.py`
 - **sandbox()** (22 connections) — `tools/run_libretro.py`
 - **case_ikbd_real_keyboard()** (17 connections) — `tools/run_libretro.py`
-- **steem()** (15 connections) — `tools/run_steem.py`
 - **case_gemdos_second_instance()** (14 connections) — `tools/run_libretro.py`
 - **.close()** (13 connections) — `tools/libretro_frontend.py`
 - **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
@@ -18,9 +17,7 @@
 - **.save_state()** (12 connections) — `tools/libretro_frontend.py`
 - **case_autostart_state_new_instance()** (12 connections) — `tools/run_libretro.py`
 - **case_gemdos_manual_load_keeps()** (12 connections) — `tools/run_libretro.py`
-- **case_ikbd_real_joystick()** (12 connections) — `tools/run_libretro.py`
 - **case_second_instance_media()** (12 connections) — `tools/run_libretro.py`
-- **run_one()** (10 connections) — `tools/libretro_corpus.py`
 - **append_prg()** (10 connections) — `tools/run_libretro.py`
 - **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
 - **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
@@ -29,34 +26,35 @@
 - **case_state_other_tos()** (9 connections) — `tools/run_libretro.py`
 - **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
 - **sysvars()** (7 connections) — `tools/run_libretro.py`
-- *... and 48 more nodes in this community*
+- **free_program()** (7 connections) — `tools/run_libretro.py`
+- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
+- **.ram()** (5 connections) — `tools/libretro_frontend.py`
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (26 shared connections)
-- [Community 118](Community_118.md) (16 shared connections)
-- [Community 39](Community_39.md) (9 shared connections)
-- [Community 349](Community_349.md) (8 shared connections)
-- [Community 125](Community_125.md) (8 shared connections)
+- [Community 646](Community_646.md) (24 shared connections)
+- [Community 118](Community_118.md) (15 shared connections)
+- [Community 125](Community_125.md) (10 shared connections)
+- [Community 113](Community_113.md) (8 shared connections)
 - [Community 252](Community_252.md) (8 shared connections)
-- [Community 113](Community_113.md) (6 shared connections)
+- [Community 562](Community_562.md) (7 shared connections)
+- [Community 39](Community_39.md) (7 shared connections)
 - [Community 729](Community_729.md) (6 shared connections)
-- [Community 783](Community_783.md) (4 shared connections)
-- [Community 720](Community_720.md) (4 shared connections)
 - [Community 87](Community_87.md) (4 shared connections)
 - [Community 32](Community_32.md) (3 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 783](Community_783.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/libretro_corpus.py`
 - `tools/libretro_frontend.py`
 - `tools/run_libretro.py`
-- `tools/run_steem.py`
 
 ## Audit Trail
 
-- EXTRACTED: 189 (67%)
-- INFERRED: 92 (33%)
+- EXTRACTED: 162 (65%)
+- INFERRED: 86 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

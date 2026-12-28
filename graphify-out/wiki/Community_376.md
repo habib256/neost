@@ -1,12 +1,11 @@
 # Community 376
 
-> 18 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Column** (17 connections) — `src/core/HeatMapView.hpp`
-- **Segment** (11 connections) — `src/core/HeatMapView.hpp`
-- **rowTop()** (5 connections) — `src/core/HeatMapView.cpp`
+- **Column** (18 connections) — `src/core/HeatMapView.hpp`
+- **Segment** (12 connections) — `src/core/HeatMapView.hpp`
 - **segmentOf()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
 - **.ram()** (1 connections) — `src/core/HeatMapView.hpp`
 - **rowCells** (1 connections) — `src/core/HeatMapView.hpp`
@@ -25,24 +24,22 @@
 
 ## Relationships
 
-- [Community 46](Community_46.md) (7 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
+- [Community 46](Community_46.md) (5 shared connections)
+- [Community 195](Community_195.md) (5 shared connections)
 - [Community 121](Community_121.md) (2 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 162](Community_162.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
 - `src/core/HeatMapView.hpp`
 - `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 33 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

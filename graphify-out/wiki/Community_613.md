@@ -1,66 +1,64 @@
 # Community 613
 
-> 36 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **Éditeur de dessin (`core/PaintModel`, `gui/PaintEditor`)** (21 connections) — `DEV.md`
 - **BitmapView.cpp** (16 connections) — `src/core/BitmapView.cpp`
-- **.ttVideoMode()** (15 connections) — `src/core/Bus.hpp`
 - **BitmapLayout** (11 connections) — `src/core/BitmapView.hpp`
-- **ShownLine** (11 connections) — `src/gui/PaintEditor.cpp`
-- **.stPaletteWord()** (8 connections) — `src/core/Bus.hpp`
+- **videlBitmapPalette()** (11 connections) — `src/core/BitmapView.cpp`
+- **videlBitmapLayout()** (9 connections) — `src/core/BitmapView.cpp`
+- **.reg16()** (8 connections) — `src/core/Videl.hpp`
 - **bitmapPlanes()** (8 connections) — `src/core/BitmapView.cpp`
+- **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
 - **screenBitmapLayout()** (7 connections) — `src/core/BitmapView.cpp`
-- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
-- **.ttVideoPalette()** (5 connections) — `src/core/Bus.hpp`
 - **decodeBitmap()** (5 connections) — `src/core/BitmapView.cpp`
-- **ttBitmapPalette()** (5 connections) — `src/core/BitmapView.cpp`
+- **2026-12-04 — GUI, configuration et paquets du TT et du Falcon** (5 connections) — `CHANGELOG.md`
+- **.read8Const()** (4 connections) — `src/core/Videl.hpp`
+- **.falconPaletteByte()** (4 connections) — `src/core/Videl.hpp`
 - **bitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
 - **bitmapWidthPx()** (4 connections) — `src/core/BitmapView.cpp`
-- **.pixelMap()** (3 connections) — `src/core/Shifter.hpp`
-- **.shownFrameBase()** (3 connections) — `src/core/Shifter.hpp`
 - **bitmapBytes()** (3 connections) — `src/core/BitmapView.cpp`
 - **bitmapGrayPalette()** (3 connections) — `src/core/BitmapView.cpp`
 - **bitmapPixelIndex()** (3 connections) — `src/core/BitmapView.cpp`
 - **ttBitmapLayout()** (3 connections) — `src/core/BitmapView.cpp`
-- **.flushCache()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.paletteChangedInDisplay()** (2 connections) — `src/core/Shifter.hpp`
-- **.frameBase()** (2 connections) — `src/core/Videl.hpp`
+- **Interfaces** (3 connections) — `docs/FALCON_BRINGUP.md`
 - **Bus** (2 connections)
+- **Videl** (2 connections)
 - **size_t** (1 connections)
-- *... and 11 more nodes in this community*
+- **height** (1 connections) — `src/core/BitmapView.hpp`
+- **planes** (1 connections) — `src/core/BitmapView.hpp`
+- **strideBytes** (1 connections) — `src/core/BitmapView.hpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 182](Community_182.md) (14 shared connections)
-- [Community 800](Community_800.md) (8 shared connections)
-- [Community 756](Community_756.md) (6 shared connections)
-- [Community 5](Community_5.md) (6 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 289](Community_289.md) (3 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
+- [Community 182](Community_182.md) (7 shared connections)
+- [Community 82](Community_82.md) (5 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
+- [Community 843](Community_843.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 778](Community_778.md) (2 shared connections)
+- [Community 533](Community_533.md) (2 shared connections)
+- [Community 428](Community_428.md) (2 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
+- `CHANGELOG.md`
+- `docs/FALCON_BRINGUP.md`
 - `src/core/BitmapView.cpp`
 - `src/core/BitmapView.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Shifter.hpp`
+- `src/core/Machine.hpp`
 - `src/core/Videl.hpp`
-- `src/gui/PaintEditor.cpp`
-- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 66 (61%)
-- INFERRED: 43 (39%)
+- EXTRACTED: 55 (68%)
+- INFERRED: 26 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

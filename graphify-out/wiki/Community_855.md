@@ -14,11 +14,10 @@
 
 ## Relationships
 
-- [Community 778](Community_778.md) (6 shared connections)
+- [Community 579](Community_579.md) (7 shared connections)
 - [Community 67](Community_67.md) (6 shared connections)
 - [Community 551](Community_551.md) (2 shared connections)
 - [Community 785](Community_785.md) (1 shared connections)
-- [Community 579](Community_579.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,44 +1,33 @@
 # Community 574
 
-> 15 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **GemdosContent** (27 connections) — `src/io/GemdosContent.hpp`
-- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
-- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
-- **string** (3 connections)
-- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
-- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
-- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
-- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
-- **map** (1 connections)
-- **size_t** (1 connections)
-- **clock_** (1 connections) — `src/io/GemdosContent.hpp`
-- **files_** (1 connections) — `src/io/GemdosContent.hpp`
-- **path_** (1 connections) — `src/io/GemdosContent.hpp`
-- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
-- **kMaxFiles** (1 connections) — `src/io/GemdosContent.hpp`
+- **SyncChn** (11 connections) — `src/io/Scc.hpp`
+- **bits** (1 connections) — `src/io/Scc.hpp`
+- **crcChar** (1 connections) — `src/io/Scc.hpp`
+- **crcChars** (1 connections) — `src/io/Scc.hpp`
+- **crcOn** (1 connections) — `src/io/Scc.hpp`
+- **fills** (1 connections) — `src/io/Scc.hpp`
+- **pinBits** (1 connections) — `src/io/Scc.hpp`
+- **rxCrc** (1 connections) — `src/io/Scc.hpp`
+- **shift** (1 connections) — `src/io/Scc.hpp`
+- **tx** (1 connections) — `src/io/Scc.hpp`
+- **txCrc** (1 connections) — `src/io/Scc.hpp`
 
 ## Relationships
 
-- [Community 369](Community_369.md) (10 shared connections)
-- [Community 539](Community_539.md) (2 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 780](Community_780.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 233](Community_233.md) (1 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 640](Community_640.md) (1 shared connections)
+- [Community 818](Community_818.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (91%)
-- INFERRED: 3 (9%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

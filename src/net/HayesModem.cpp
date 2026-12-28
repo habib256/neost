@@ -58,8 +58,9 @@ private:
 class SccModemPort final : public ModemPort {
 public:
     SccModemPort(Scc& scc, int ch, std::function<void(bool)> ring)
-        : scc_(scc), ch_(ch), ring_(std::move(ring)) {}
+        : scc_(scc), ch_(ch), ring_(std::move(ring)) { scc_.setSyncInput(ch_, true); }   // DSR tenue : &S0, réglage d'usine
     ~SccModemPort() override {
+        scc_.setSyncInput(ch_, false);
         scc_.setDcdInput(ch_, true);
         if (ring_) ring_(false);
     }
@@ -163,10 +164,11 @@ void HayesModem::out(uint8_t b) {
 // <CR><LF>texte<CR><LF>, sous V0 numéro<CR>. Texte d'information : sous V1
 // <CR><LF>texte<CR><LF>, sous V0 texte<CR><LF>.
 void HayesModem::sendInfo(const std::string& s) {
-    if (verbose_) { out('\r'); out('\n'); }
+    // S3 et S4 sont ces deux caractères, [B] même manuel, p. PDF 45 (1-34).
+    if (verbose_) { out(sreg_[3]); out(sreg_[4]); }
     for (char c : s) out(uint8_t(c));
-    out('\r');
-    out('\n');
+    out(sreg_[3]);
+    out(sreg_[4]);
 }
 
 void HayesModem::sendResult(Result r, int baud) {
@@ -197,7 +199,7 @@ void HayesModem::sendResult(Result r, int baud) {
     }
     if (verbose_) { sendInfo(text); return; }
     for (char c : std::to_string(code)) out(uint8_t(c));
-    out('\r');
+    out(sreg_[3]);
 }
 
 void HayesModem::sendConnect() {
@@ -424,7 +426,11 @@ void HayesModem::execute(const std::string& line) {
             if (i < body.size() && body[i] == '=') {
                 ++i;
                 const int v = digits(0);
-                if (v > 255) { sendResult(Result::Error); return; }
+                // [B] Hayes 44-012, p. PDF 45 (1-34) : S3 et S4 de 0 à 127, S5 de 0 à 32 ou 127.
+                if (v > 255 || ((reg == 3 || reg == 4) && v > 127) || (reg == 5 && v > 32 && v != 127)) {
+                    sendResult(Result::Error);
+                    return;
+                }
                 if (reg < int(sreg_.size())) sreg_[std::size_t(reg)] = uint8_t(v);
             } else if (i < body.size() && body[i] == '?') {
                 ++i;
@@ -516,10 +522,10 @@ void HayesModem::onTx(uint8_t b) {
         // [B] Hayes 44-012, p. PDF 148 (D-13) : tout caractère reçu pendant l'établissement
         // abandonne l'appel, en général avec NO CARRIER ; p. PDF 101 (A-6) : OK pendant la
         // composition des chiffres, NO CARRIER ensuite. Une connexion TCP n'a pas de
-        // composition : NO CARRIER toujours. [F] Choix de NeoST, sans source : le LF qui suit le CR de la ligne
+        // composition : NO CARRIER toujours. Choix de NeoST : le LF qui suit le CR de la ligne
         // ATD (terminaux en CRLF) et NUL sont ignorés, sans quoi « ATDT…\r\n »
         // s'annulerait lui-même. ATH ou « +++ » annulent donc par leur premier octet.
-        if (b == '\n' || b == 0) return;
+        if (b == sreg_[4] || b == 0) return;
         cancelDial();
         cmd_.clear();
         sendResult(Result::NoCarrier);
@@ -534,13 +540,20 @@ void HayesModem::onTx(uint8_t b) {
         // basculait en mode commande, avalait les trois octets et répondait « OK » au
         // milieu du flux. Le temps se compte en appels de poll() (une trame émulée,
         // déterministe) : 1 s à 50 Hz, ~0,83 s à 60 Hz, ~0,7 s en haute résolution.
-        const bool quiet = idlePolls_ >= kGuardPolls;
+        // [B] Même manuel, p. PDF 45 et 47 : S2 est le caractère d'échappement, au-delà de 127 il n'y en a plus ;
+        // S12 est le délai en 1/50 s, et 0 le supprime (« timing is not a factor »).
+        const bool timed = sreg_[12] != 0;
+        const bool quiet = idlePolls_ >= guardPolls();
         idlePolls_ = 0;
         if (escArmed_) flushPlus();              // silence final rompu : c'étaient des données
-        if (b == '+') {
-            if (plusCount_ > 0 && quiet) flushPlus();   // '+' trop espacés : données, on repart
+        if (sreg_[2] <= 127 && b == sreg_[2]) {
+            if (plusCount_ > 0 && timed && quiet) flushPlus();   // trop espacés : données, on repart
             if (plusCount_ > 0 || quiet) {
-                if (++plusCount_ == 3) escArmed_ = true;   // reste à voir le silence final
+                plusChar_ = b;
+                if (++plusCount_ < 3) return;
+                if (timed) { escArmed_ = true; return; }   // reste à voir le silence final
+                dataMode_ = false; plusCount_ = 0;         // S12 = 0 : aucun silence attendu
+                sendResult(Result::Ok);
                 return;
             }
         } else if (plusCount_ > 0) {
@@ -554,7 +567,7 @@ void HayesModem::onTx(uint8_t b) {
     // Mode commande : écho + accumulation jusqu'au CR.
     constexpr std::size_t maxLine = 200;         // préfixe AT compris
     if (echo_) out(b);
-    if (b == '\r') {
+    if (b == sreg_[3]) {
         std::string line = cmd_;
         cmd_.clear();
         // Le préfixe AT/at est requis ; tout le reste est ignoré en silence.
@@ -568,7 +581,7 @@ void HayesModem::onTx(uint8_t b) {
         return;
     }
     if (cmd_.size() > maxLine) return;           // un octet de trop mémorise le débordement
-    if (b == 8 || b == 127) {                    // backspace
+    if (b == sreg_[5] || b == 127) {             // S5 ; DEL toléré
         if (!cmd_.empty()) cmd_.pop_back();
         return;
     }
@@ -578,8 +591,7 @@ void HayesModem::onTx(uint8_t b) {
 // '+' retenus (début d'échappement avorté) : c'étaient des données.
 void HayesModem::flushPlus() {
     for (int i = 0; i < plusCount_; ++i) {
-        const uint8_t plus = '+';
-        if (neonet::socketValid(fd_)) neonet::sockSend(fd_, &plus, 1);
+        if (neonet::socketValid(fd_)) neonet::sockSend(fd_, &plusChar_, 1);
     }
     plusCount_ = 0; escArmed_ = false;
 }
@@ -592,8 +604,8 @@ void HayesModem::poll() {
     if (!busy()) dtrDropPolls_ = -1;
     if (dtrDropPolls_ >= 0 && ++dtrDropPolls_ > (sreg_[25] + 1) / 2) dtrDropped();
     // Temps de garde de « +++ » (cf. onTx) : une trame de plus sans octet émis.
-    if (idlePolls_ < kGuardPolls) ++idlePolls_;
-    if (dataMode_ && plusCount_ > 0 && idlePolls_ >= kGuardPolls) {
+    if (idlePolls_ < kMaxGuardPolls) ++idlePolls_;
+    if (dataMode_ && plusCount_ > 0 && sreg_[12] != 0 && idlePolls_ >= guardPolls()) {
         if (escArmed_) {                         // « +++ » encadré de silence : échappement
             dataMode_ = false;
             plusCount_ = 0; escArmed_ = false;

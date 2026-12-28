@@ -268,8 +268,9 @@ bool Audio::start(bool falcon, bool silent) {
     device_  = dev;
     started_ = true;
     if (neost::log::verbose())
-        std::printf("[Audio] miniaudio started: %u Hz STEREO, latency ~%u ms (machine output)\n",
-                    rate_, effectiveLatencyMs(latencyMs_, falcon));
+        std::printf("[Audio] miniaudio started: %u Hz STEREO, latency ~%u ms (%s)\n",
+                    rate_, effectiveLatencyMs(latencyMs_, falcon),
+                    dev->pContext->backend == ma_backend_null ? "null output" : "machine output");
     std::fflush(stdout);   // visible même si l'appli est tuée (diagnostic)
     return true;
 }

@@ -3855,7 +3855,7 @@ void Fdc::executeCommand(uint8_t cmd) {
         // muette (p. 1-7 exclut seulement Force Interrupt du flag h) ; [A] rapporté : Hatari fdc.c:4415
         // @ 36a8acf0, « verified on STF ».
         // [B] p. 1-16 : au repos, « the rest of the status bits are updated or cleared ». TR00, Index et WPRT se
-        // rafraîchissent à la lecture ; RNF et CRC tombent ici. [D] Hatari garde RNF : la fiche prime.
+        // rafraîchissent à la lecture ; RNF et CRC tombent ici. [D] Hatari fdc.c:4409-4417 @ 36a8acf0 garde RNF : la fiche prime.
         if (!(str_ & STR_BUSY)) {                             // FDC inactif → statut type I, moteur ON
             NEOST_F("fdc.force_int_prepare");                 // moteur ON au repos : le relevé ci-dessus
             statusTypeI_ = true;

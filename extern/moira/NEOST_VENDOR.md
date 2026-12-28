@@ -1177,8 +1177,13 @@ Trois écarts étaient d'une autre nature :
 - **MOVEM** : le calcul d'adresse, que `Cpu68k.cpp` ajoutait au premier accès du bus, est dans la durée. Une lecture de la
   pile servie par le cache de données le paie donc aussi (12 + 4n pour `(An)+`). En écriture, `-(An)` coûte 2 et non 4.
 
-`cmpEaAdjustment030` disparaît, CMP et CMPA passant par `feaCache030`. CHK, CHK2, CMP2, champs de bits, CAS et MOVES
-restent sur la colonne 68020.
+`cmpEaAdjustment030` disparaît, CMP et CMPA passant par `feaCache030`.
+
+**CHK, CHK2, CMP2, CAS, CAS2, MOVES et champs de bits (2026-12-28)** : § 11.6.7 p. 11-39 (MOVES, ciea + 7 en lecture, + 5 en écriture),
+§ 11.6.8 p. 11-41 (CMP2, fiea + 20), § 11.6.14 p. 11-47 (champs de bits, ciea en mémoire, quatre ou cinq octets) et § 11.6.16
+p. 11-49 (CHK fea + 8, CHK2 fiea + 18, exception prise 28 et 40 ; CAS ciea + 13 ou + 11). CAS2 prend 24 horloges en cache dans les deux cas,
+sans temps de calcul d'adresse supplémentaire. Le signe « + » du tableau indique un maximum pour CAS2, CHK2 et
+l'exception de CHK. `testFalconCasMovesChk` sépare ces durées des attentes de la ST-RAM.
 
 **Multiplications et divisions** (§ 11.6.8, p. 11-41) : MUL.L 44, DIVS.W 56, DIVU.W 44, DIVS.L 90 et DIVU.L 78 (la colonne 68020
 comptait 84 pour les deux), plus `feaCache030` en `.W` ou `fieaCache030` en `.L`. [B] Le manuel donne des maxima, le temps réel dépend

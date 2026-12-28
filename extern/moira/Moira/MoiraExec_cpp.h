@@ -1413,9 +1413,13 @@ Moira::execBitFieldDn(u16 opcode)
             result = bitfield<I>(data, offset, width, mask);
             writeD(dy, result);
 
+            if (C == Core::C68020 && is68030()) {   // NEOST : MC68030 UM § 11.6.14, cf. Moira.h
+                CYCLES_68020((14))
+            } else {
             //           00  10  20        00  10  20        00  10  20
             //           .b  .b  .b        .w  .w  .w        .l  .l  .l
             CYCLES_DN   ( 0,  0,  0,        0,  0,  0,        0,  0, 12)
+            }
             break;
 
         case Instr::BFEXTS:
@@ -1425,9 +1429,13 @@ Moira::execBitFieldDn(u16 opcode)
             result = bitfield<I>(data, offset, width, mask);
             writeD(dn, result);
 
+            if (C == Core::C68020 && is68030()) {   // NEOST : MC68030 UM § 11.6.14, cf. Moira.h
+                CYCLES_68020((10))
+            } else {
             //           00  10  20        00  10  20        00  10  20
             //           .b  .b  .b        .w  .w  .w        .l  .l  .l
             CYCLES_DN   ( 0,  0,  0,        0,  0,  0,        0,  0,  8)
+            }
             break;
 
         case Instr::BFFFO:
@@ -1436,9 +1444,13 @@ Moira::execBitFieldDn(u16 opcode)
             result = bitfield<I>(data, rawOffset, width, mask);
             writeD(dn, result);
 
+            if (C == Core::C68020 && is68030()) {   // NEOST : MC68030 UM § 11.6.14, cf. Moira.h
+                CYCLES_68020((20))
+            } else {
             //           00  10  20        00  10  20        00  10  20
             //           .b  .b  .b        .w  .w  .w        .l  .l  .l
             CYCLES_DN   ( 0,  0,  0,        0,  0,  0,        0,  0, 18)
+            }
             break;
 
         case Instr::BFINS:
@@ -1451,18 +1463,26 @@ Moira::execBitFieldDn(u16 opcode)
             insert = std::rotr((u32)insert, offset);
             writeD(dy, (data & ~mask) | insert);
 
+            if (C == Core::C68020 && is68030()) {   // NEOST : MC68030 UM § 11.6.14, cf. Moira.h
+                CYCLES_68020((12))
+            } else {
             //           00  10  20        00  10  20        00  10  20
             //           .b  .b  .b        .w  .w  .w        .l  .l  .l
             CYCLES_DN   ( 0,  0,  0,        0,  0,  0,        0,  0, 10)
+            }
             break;
 
         case Instr::BFTST:
 
             (void)bitfield<I>(data, offset, width, mask);
 
+            if (C == Core::C68020 && is68030()) {   // NEOST : MC68030 UM § 11.6.14, cf. Moira.h
+                CYCLES_68020((8))
+            } else {
             //           00  10  20        00  10  20        00  10  20
             //           .b  .b  .b        .w  .w  .w        .l  .l  .l
             CYCLES_DN   ( 0,  0,  0,        0,  0,  0,        0,  0,  6)
+            }
             break;
 
         default:
@@ -1536,6 +1556,9 @@ Moira::execBitFieldEa(u16 opcode)
                 reg.sr.z &= ZERO<Byte>(data & mask8);
             }
 
+            if (C == Core::C68020 && is68030()) {   // NEOST : MC68030 UM § 11.6.14, cf. Moira.h
+                CYCLES_68020((cieaWord030<M>() + ((width + offset) > 32 ? 22 : 14)))
+            } else {
             //           00  10  20        00  10  20        00  10  20
             //           .b  .b  .b        .w  .w  .w        .l  .l  .l
             CYCLES_AI   ( 0,  0,  0,        0,  0,  0,        0,  0, 24)
@@ -1543,6 +1566,7 @@ Moira::execBitFieldEa(u16 opcode)
             CYCLES_IX   ( 0,  0,  0,        0,  0,  0,        0,  0, 27)
             CYCLES_AW   ( 0,  0,  0,        0,  0,  0,        0,  0, 24)
             CYCLES_AL   ( 0,  0,  0,        0,  0,  0,        0,  0, 24)
+            }
             break;
 
         case Instr::BFEXTS:
@@ -1559,6 +1583,9 @@ Moira::execBitFieldEa(u16 opcode)
 
             if constexpr (I == Instr::BFFFO) {
 
+                if (C == Core::C68020 && is68030()) {   // NEOST : MC68030 UM § 11.6.14, cf. Moira.h
+                    CYCLES_68020((cieaWord030<M>() + ((width + offset) > 32 ? 28 : 22)))
+                } else {
                 //           00  10  20        00  10  20        00  10  20
                 //           .b  .b  .b        .w  .w  .w        .l  .l  .l
                 CYCLES_AI   ( 0,  0,  0,        0,  0,  0,        0,  0, 32)
@@ -1568,9 +1595,13 @@ Moira::execBitFieldEa(u16 opcode)
                 CYCLES_AL   ( 0,  0,  0,        0,  0,  0,        0,  0, 32)
                 CYCLES_DIPC ( 0,  0,  0,        0,  0,  0,        0,  0, 33)
                 CYCLES_IXPC ( 0,  0,  0,        0,  0,  0,        0,  0, 35)
+                }
 
             } else {
 
+                if (C == Core::C68020 && is68030()) {   // NEOST : MC68030 UM § 11.6.14, cf. Moira.h
+                    CYCLES_68020((cieaWord030<M>() + ((width + offset) > 32 ? 18 : 12)))
+                } else {
                 //           00  10  20        00  10  20        00  10  20
                 //           .b  .b  .b        .w  .w  .w        .l  .l  .l
                 CYCLES_AI   ( 0,  0,  0,        0,  0,  0,        0,  0, 19)
@@ -1580,6 +1611,7 @@ Moira::execBitFieldEa(u16 opcode)
                 CYCLES_AL   ( 0,  0,  0,        0,  0,  0,        0,  0, 19)
                 CYCLES_DIPC ( 0,  0,  0,        0,  0,  0,        0,  0, 20)
                 CYCLES_IXPC ( 0,  0,  0,        0,  0,  0,        0,  0, 22)
+                }
             }
             break;
 
@@ -1600,6 +1632,9 @@ Moira::execBitFieldEa(u16 opcode)
                 reg.sr.z &= ZERO<Byte>(insert8);
             }
 
+            if (C == Core::C68020 && is68030()) {   // NEOST : MC68030 UM § 11.6.14, cf. Moira.h
+                CYCLES_68020((cieaWord030<M>() + ((width + offset) > 32 ? 18 : 12)))
+            } else {
             //           00  10  20        00  10  20        00  10  20
             //           .b  .b  .b        .w  .w  .w        .l  .l  .l
             CYCLES_AI   ( 0,  0,  0,        0,  0,  0,        0,  0, 21)
@@ -1607,6 +1642,7 @@ Moira::execBitFieldEa(u16 opcode)
             CYCLES_IX   ( 0,  0,  0,        0,  0,  0,        0,  0, 24)
             CYCLES_AW   ( 0,  0,  0,        0,  0,  0,        0,  0, 21)
             CYCLES_AL   ( 0,  0,  0,        0,  0,  0,        0,  0, 21)
+            }
             break;
         }
         case Instr::BFTST:
@@ -1619,6 +1655,9 @@ Moira::execBitFieldEa(u16 opcode)
                 reg.sr.z &= ZERO<Byte>(data2 & mask8);
             }
 
+            if (C == Core::C68020 && is68030()) {   // NEOST : MC68030 UM § 11.6.14, cf. Moira.h
+                CYCLES_68020((cieaWord030<M>() + ((width + offset) > 32 ? 14 : 10)))
+            } else {
             //           00  10  20        00  10  20        00  10  20
             //           .b  .b  .b        .w  .w  .w        .l  .l  .l
             CYCLES_AI   ( 0,  0,  0,        0,  0,  0,        0,  0, 17)
@@ -1628,6 +1667,7 @@ Moira::execBitFieldEa(u16 opcode)
             CYCLES_AL   ( 0,  0,  0,        0,  0,  0,        0,  0, 17)
             CYCLES_DIPC ( 0,  0,  0,        0,  0,  0,        0,  0, 18)
             CYCLES_IXPC ( 0,  0,  0,        0,  0,  0,        0,  0, 20)
+            }
             break;
 
         default:
@@ -1803,6 +1843,9 @@ Moira::execCas(u16 opcode)
 
         writeD(dc, CLEAR<S>(compare) | data);
 
+        if (C == Core::C68020 && is68030()) {   // NEOST : MC68030 UM § 11.6.16, cf. Moira.h
+            CYCLES_68020((cieaWord030<M>() + 11))
+        } else {
         //           00  10  20        00  10  20        00  10  20
         //           .b  .b  .b        .w  .w  .w        .l  .l  .l
         CYCLES_AI   ( 0,  0, 16,        0,  0, 16,        0,  0, 16)
@@ -1812,11 +1855,15 @@ Moira::execCas(u16 opcode)
         CYCLES_IX   ( 0,  0, 19,        0,  0, 19,        0,  0, 19)
         CYCLES_AW   ( 0,  0, 16,        0,  0, 16,        0,  0, 16)
         CYCLES_AL   ( 0,  0, 16,        0,  0, 16,        0,  0, 16)
+        }
 
     } else {
 
         writeM<C, M, S>(ea, readD<S>(du));
 
+        if (C == Core::C68020 && is68030()) {   // NEOST : MC68030 UM § 11.6.16, cf. Moira.h
+            CYCLES_68020((cieaWord030<M>() + 13))
+        } else {
         //           00  10  20        00  10  20        00  10  20
         //           .b  .b  .b        .w  .w  .w        .l  .l  .l
         CYCLES_AI   ( 0,  0, 19,        0,  0, 19,        0,  0, 19)
@@ -1826,6 +1873,7 @@ Moira::execCas(u16 opcode)
         CYCLES_IX   ( 0,  0, 22,        0,  0, 22,        0,  0, 22)
         CYCLES_AW   ( 0,  0, 19,        0,  0, 19,        0,  0, 19)
         CYCLES_AL   ( 0,  0, 19,        0,  0, 19,        0,  0, 19)
+        }
     }
 
     prefetch<C, POLL>();
@@ -1874,7 +1922,8 @@ Moira::execCas2(u16 opcode)
         writeM<C, M, S>(ea2, reg.d[du2]);
 
         prefetch<C, POLL>();
-        CYCLES_68020(15)
+        // NEOST : [B] MC68030 UM § 11.6.16 p. 11-49, maximum en cache, sans calcul d'adresse à ajouter.
+        CYCLES_68020((is68030() ? 24 : 15))
         return;
     }
 
@@ -1882,7 +1931,7 @@ Moira::execCas2(u16 opcode)
     writeD<S>(dc2, data2);
     prefetch<C, POLL>();
 
-    CYCLES_68020(12)
+    CYCLES_68020((is68030() ? 24 : 12))   // NEOST : même maximum si la comparaison échoue
 
     FINALIZE
 }
@@ -1943,13 +1992,16 @@ Moira::execChk(u16 opcode)
 
         CYCLES_68000(40)
         CYCLES_68010(44)
-        CYCLES_68020(40)
+        CYCLES_68020((is68030() ? feaCache030<M, S>() + 28 : 40))   // NEOST : MC68030 UM § 11.6.16
         return;
     }
 
     prefetch<C, POLL>();
     SYNC_68010(4);
 
+    if (C == Core::C68020 && is68030()) {   // NEOST : MC68030 UM § 11.6.16, cf. Moira.h
+        CYCLES_68020((feaCache030<M, S>() + 8))
+    } else {
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_DN   ( 0,  0,  0,       10,  8,  8,        0,  0,  8)
@@ -1963,6 +2015,7 @@ Moira::execChk(u16 opcode)
     CYCLES_DIPC ( 0,  0,  0,       18, 16, 13,        0,  0, 13)
     CYCLES_IXPC ( 0,  0,  0,       20, 18, 15,        0,  0, 15)
     CYCLES_IM   ( 0,  0,  0,       14, 12, 10,        0,  0, 12)
+    }
 
     FINALIZE
 }
@@ -1998,12 +2051,15 @@ Moira::execChkCmp2(u16 opcode)
     if ((ext & 0x800) && reg.sr.c) {
 
         execException<C>(M68kException::CHK);
-        CYCLES_68020(40)
+        CYCLES_68020((is68030() ? fieaCache030<M, Word>() + 40 : 40))   // NEOST : MC68030 UM § 11.6.16
 
     } else {
 
         prefetch<C, POLL>();
 
+        if (C == Core::C68020 && is68030()) {   // NEOST : MC68030 UM § 11.6.16 (CHK2) et 11.6.8 (CMP2), cf. Moira.h
+            CYCLES_68020((fieaCache030<M, Word>() + ((ext & 0x800) ? 18 : 20)))
+        } else {
         //           00  10  20        00  10  20        00  10  20
         //           .b  .b  .b        .w  .w  .w        .l  .l  .l
         CYCLES_AI   ( 0,  0, 22,        0,  0, 22,        0,  0, 22)
@@ -2013,6 +2069,7 @@ Moira::execChkCmp2(u16 opcode)
         CYCLES_AL   ( 0,  0, 22,        0,  0, 22,        0,  0, 22)
         CYCLES_DIPC ( 0,  0, 23,        0,  0, 23,        0,  0, 23)
         CYCLES_IXPC ( 0,  0, 23,        0,  0, 23,        0,  0, 23)
+        }
     }
 
     FINALIZE
@@ -4299,6 +4356,9 @@ Moira::execMoves(u16 opcode)
 
     prefetch<C, POLL>();
 
+    if (C == Core::C68020 && is68030()) {   // NEOST : MC68030 UM § 11.6.7, cf. Moira.h
+        CYCLES_68020((cieaWord030<M>() + ((arg & 0x800) ? 5 : 7)))
+    } else {
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_AI   ( 0, 18,  9,        0, 18,  9,        0, 22,  9)
@@ -4308,6 +4368,7 @@ Moira::execMoves(u16 opcode)
     CYCLES_IX   ( 0, 30, 12,        0, 30, 12,        0, 36, 12)
     CYCLES_AW   ( 0, 26,  9,        0, 26,  9,        0, 32,  9)
     CYCLES_AL   ( 0, 30,  9,        0, 30,  9,        0, 36,  9)
+    }
 
     FINALIZE
 }

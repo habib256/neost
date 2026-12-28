@@ -412,8 +412,8 @@ void FalconIde::onEvent() {
                 }
             }
             if (!ok) {
-                // [F] Image refusée par l'hôte (lecture seule, disque plein) : erreur
-                // non corrigible sur le secteur fautif ; un vrai disque n'a pas de cas.
+                // Choix de NeoST : image refusée par l'hôte (lecture seule, disque plein) = erreur
+                // non corrigible sur le secteur fautif ; un vrai disque n'a pas ce cas.
                 setAddress(i, u.lba);
                 u.status = ST_DRDY | ST_ERR;
                 u.error = ER_UNC;
@@ -556,7 +556,7 @@ void FalconIde::abort(int unit, uint8_t error) {
 }
 
 void FalconIde::defaultGeometry(int unit, uint16_t& cyls, uint8_t& heads, uint8_t& sectors) const {
-    // [F] Traduction par défaut d'une image brute : 16 têtes et 63 secteurs (plafond des
+    // Choix de NeoST, traduction par défaut d'une image brute : 16 têtes et 63 secteurs (plafond des
     // champs CHS d'ATA-1, § 7.2.8 et § 7.2.12), cylindres tronqués ; le reste n'est
     // atteint qu'en LBA. Les petites images descendent jusqu'à 1 tête. [B] ATA/ATAPI-4 § 6.2.1
     // p. 20 : mots 3 et 6 entre 1 et 16 têtes, 1 et 63 secteurs ; en deçà du plafond, le choix

@@ -13,6 +13,12 @@
 
 bool DriveSound::init(const std::string& dir) {
     shutdown();
+    // La mécanique a sa propre sortie, indépendante du volume de l'Atari.
+    // Le banc vérifie le chargement des deux jeux sans ouvrir le périphérique hôte.
+    if (silent_) {
+        if (neost::log::verbose()) std::fprintf(stderr, "[DriveSound] Silent run, no output device\n");
+        return mixer_.load(dir, 48000);
+    }
     auto device = std::make_unique<ma_device>();
     auto cfg = ma_device_config_init(ma_device_type_playback);
     cfg.playback.format = ma_format_f32;
@@ -49,6 +55,7 @@ void DriveSound::shutdown() {
 }
 
 void DriveSound::onEvent(FdcSound event) {
+    if (silent_) return;  // pas de consommateur de la file
     if (event == FdcSound::MotorOn || event == FdcSound::MotorOff) {
         setMotor(event == FdcSound::MotorOn);
         return;

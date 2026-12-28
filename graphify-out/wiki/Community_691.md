@@ -1,26 +1,32 @@
 # Community 691
 
-> 5 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Target** (5 connections) — `src/core/BeamInspect.hpp`
-- **cycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **frame** (1 connections) — `src/core/BeamInspect.hpp`
-- **line** (1 connections) — `src/core/BeamInspect.hpp`
-- **useCycle** (1 connections) — `src/core/BeamInspect.hpp`
+- **Line** (10 connections) — `src/core/M68kOperand.hpp`
+- **optional** (2 connections)
+- **string** (2 connections)
+- **vector** (1 connections)
+- **mnemonic** (1 connections) — `src/core/M68kOperand.hpp`
+- **ok** (1 connections) — `src/core/M68kOperand.hpp`
+- **ops** (1 connections) — `src/core/M68kOperand.hpp`
+- **pcResolved** (1 connections) — `src/core/M68kOperand.hpp`
+- **size** (1 connections) — `src/core/M68kOperand.hpp`
 
 ## Relationships
 
+- [Community 354](Community_354.md) (2 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.hpp`
+- `src/core/M68kOperand.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -7,7 +7,6 @@
 - **MidiInHost** (68 connections) — `src/audio/MidiInHost.hpp`
 - **MidiInHost.cpp** (34 connections) — `src/audio/MidiInHost.cpp`
 - **.setDevices()** (15 connections) — `src/audio/MidiInHost.hpp`
-- **.pushForTest()** (10 connections) — `src/audio/MidiInHost.hpp`
 - **.feed()** (8 connections) — `src/audio/MidiInHost.hpp`
 - **MidiInHost::sources()** (8 connections) — `src/audio/MidiInHost.cpp`
 - **vector** (7 connections)
@@ -18,6 +17,7 @@
 - **uniqueId()** (5 connections) — `src/audio/MidiInHost.cpp`
 - **.closeDevice()** (4 connections) — `src/audio/MidiInHost.hpp`
 - **App::midiLearnUids()** (4 connections) — `src/gui/App.cpp`
+- **.dropped()** (4 connections) — `src/audio/MidiInHost.hpp`
 - **MidiInHost::openEndpoints()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **MidiInHost::openNames()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **size_t** (4 connections)
@@ -33,16 +33,16 @@
 
 ## Relationships
 
-- [Community 248](Community_248.md) (8 shared connections)
-- [Community 44](Community_44.md) (7 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 151](Community_151.md) (4 shared connections)
+- [Community 25](Community_25.md) (9 shared connections)
+- [Community 248](Community_248.md) (7 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
+- [Community 664](Community_664.md) (6 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 69](Community_69.md) (4 shared connections)
 - [Community 899](Community_899.md) (4 shared connections)
-- [Community 228](Community_228.md) (3 shared connections)
-- [Community 531](Community_531.md) (3 shared connections)
-- [Community 120](Community_120.md) (3 shared connections)
-- [Community 128](Community_128.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
+- [Community 556](Community_556.md) (3 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
 - [Community 93](Community_93.md) (2 shared connections)
 
@@ -54,7 +54,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 143 (87%)
+- EXTRACTED: 142 (87%)
 - INFERRED: 22 (13%)
 - AMBIGUOUS: 0 (0%)
 

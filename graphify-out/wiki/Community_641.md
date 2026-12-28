@@ -1,13 +1,20 @@
 # Community 641
 
-> 22 nodes
+> 30 nodes
 
 ## Key Concepts
 
 - **state_** (42 connections) — `src/core/NfHostFs.hpp`
+- **NfHostFs** (12 connections) — `src/core/NfHostFs.hpp`
 - **File** (8 connections) — `src/core/NfHostFs.cpp`
+- **.mounted()** (2 connections) — `src/core/NfHostFs.hpp`
+- **.unmount()** (2 connections) — `src/core/NfHostFs.hpp`
+- **.NfHostFs()** (1 connections) — `src/core/NfHostFs.hpp`
 - **.State()** (1 connections) — `src/core/NfHostFs.cpp`
+- **.operator=()** (1 connections) — `src/core/NfHostFs.hpp`
 - **unordered_map** (1 connections)
+- **unique_ptr** (1 connections)
+- **nextId_** (1 connections) — `src/core/NfHostFs.hpp`
 - **cookies** (1 connections) — `src/core/NfHostFs.cpp`
 - **dev** (1 connections) — `src/core/NfHostFs.cpp`
 - **devDriver** (1 connections) — `src/core/NfHostFs.cpp`
@@ -22,17 +29,15 @@
 - **files** (1 connections) — `src/core/NfHostFs.cpp`
 - **flags** (1 connections) — `src/core/NfHostFs.cpp`
 - **fs** (1 connections) — `src/core/NfHostFs.cpp`
-- **label** (1 connections) — `src/core/NfHostFs.cpp`
-- **root** (1 connections) — `src/core/NfHostFs.cpp`
-- **timezone** (1 connections) — `src/core/NfHostFs.cpp`
-- **writable** (1 connections) — `src/core/NfHostFs.cpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 497](Community_497.md) (12 shared connections)
-- [Community 193](Community_193.md) (12 shared connections)
+- [Community 193](Community_193.md) (17 shared connections)
+- [Community 497](Community_497.md) (11 shared connections)
 - [Community 491](Community_491.md) (2 shared connections)
-- [Community 537](Community_537.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 - [Community 619](Community_619.md) (1 shared connections)
 
 ## Source Files
@@ -42,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 49 (100%)
+- EXTRACTED: 62 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

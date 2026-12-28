@@ -210,9 +210,9 @@ constexpr int kUnits = 94;      // largeur totale : principal 62, curseur 12, pa
 
 constexpr Key kKeys[] = {
     // Rangée des fonctions
-    {0x3B, 6,0,5,1,0,"F1"}, {0x3C,11,0,5,1,0,"F2"}, {0x3D,16,0,5,1,0,"F3"}, {0x3E,21,0,5,1,0,"F4"},
-    {0x3F,26,0,5,1,0,"F5"}, {0x40,31,0,5,1,0,"F6"}, {0x41,36,0,5,1,0,"F7"}, {0x42,41,0,5,1,0,"F8"},
-    {0x43,46,0,5,1,0,"F9"}, {0x44,51,0,5,1,0,"F10"},
+    {0x3B,1,0,6,1,0,"F1"}, {0x3C,7,0,6,1,0,"F2"}, {0x3D,13,0,6,1,0,"F3"}, {0x3E,19,0,6,1,0,"F4"},
+    {0x3F,25,0,6,1,0,"F5"}, {0x40,31,0,6,1,0,"F6"}, {0x41,37,0,6,1,0,"F7"}, {0x42,43,0,6,1,0,"F8"},
+    {0x43,49,0,6,1,0,"F9"}, {0x44,55,0,6,1,0,"F10"},
     // Rangée 1 : Esc 1 … = ` Backspace | Help Undo | ( ) / *
     {0x01, 0,1,4,1,0,"ESC"},
     {0x02, 4,1,4,1,kLegend,nullptr}, {0x03, 8,1,4,1,kLegend,nullptr}, {0x04,12,1,4,1,kLegend,nullptr},
@@ -578,6 +578,12 @@ Geo geometry(int w, int h) {
 }
 
 struct Box { int x0, y0, x1, y1; };
+// Touches de fonction : parallélogrammes penchés à droite. Décalage de la ligne y, en pixels.
+int slantAt(const Geo& o, const Key& k, const Box& b, int y) {
+    if (k.row != 0) return 0;
+    const int h = b.y1 - b.y0;
+    return 3 * o.sx - ((y - b.y0) * 6 * o.sx + (h - 1) / 2) / (h - 1);
+}
 Box keyBox(const Geo& o, const Key& k) {
     const int rowY = k.row == 0 ? 9 : 21 + (k.row - 1) * 10;
     Box b;
@@ -614,8 +620,18 @@ void drawKeyboard(Canvas& cv) {
         unsigned alpha = 200;
         if (held) { fill = cur ? rgb(255, 150, 40) : rgb(90, 175, 255); text = 0; alpha = 256; }
         else if (cur) { fill = rgb(250, 205, 60); text = 0; alpha = 256; }
-        cv.fill(b.x0, b.y0, b.x1, b.y1, fill, alpha);
-        cv.frame(b.x0, b.y0, b.x1, b.y1, cur ? rgb(255, 255, 255) : rgb(150, 156, 182));
+        const uint32_t edge = cur ? rgb(255, 255, 255) : rgb(150, 156, 182);
+        if (k.row == 0) {
+            for (int y = b.y0; y < b.y1; ++y) {
+                const int s = slantAt(o, k, b, y);
+                const bool cap = y == b.y0 || y == b.y1 - 1;
+                cv.fill(b.x0 + s, y, b.x1 + s, y + 1, cap ? edge : fill, cap ? 256 : alpha);
+                if (!cap) { cv.fill(b.x0 + s, y, b.x0 + s + 1, y + 1, edge, 256); cv.fill(b.x1 + s - 1, y, b.x1 + s, y + 1, edge, 256); }
+            }
+        } else {
+            cv.fill(b.x0, b.y0, b.x1, b.y1, fill, alpha);
+            cv.frame(b.x0, b.y0, b.x1, b.y1, edge);
+        }
         const auto label = keyLabel(k);
         const int inner = b.x1 - b.x0 - 2;
         std::size_t n = label.size();
@@ -852,7 +868,8 @@ OskFilter oskInput(uint32_t pad, retro_input_state_t input) {
                     capture = true;    // le panneau entier : un toucher à côté d'une touche ne clique pas le GEM
                     for (int i = 0; i < kKeyCount; ++i) {
                         const Box b = keyBox(o, kKeys[i]);
-                        if (!visible(kKeys[i]) || x < b.x0 || x >= b.x1 || y < b.y0 || y >= b.y1) continue;
+                        const int s = slantAt(o, kKeys[i], b, y);
+                        if (!visible(kKeys[i]) || x < b.x0 + s || x >= b.x1 + s || y < b.y0 || y >= b.y1) continue;
                         g.cursor = uint8_t(i);
                         pressScancode(kKeys[i].sc, g.ptrKey);
                         break;

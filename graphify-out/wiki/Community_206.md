@@ -1,51 +1,53 @@
 # Community 206
 
-> 25 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/stx_written_track_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_written_track_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_written_track_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_written_track_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_written_track_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_written_track_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_written_track_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_written_track_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_written_track_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_written_track_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_written_track_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_written_track_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_written_track_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **live** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **psg** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **sched** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **Fpu** (55 connections) — `src/io/Fpu.hpp`
+- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
+- **.trace()** (2 connections) — `src/io/Fpu.hpp`
+- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
+- **BASE** (1 connections) — `src/io/Fpu.hpp`
+- **buf_** (1 connections) — `src/io/Fpu.hpp`
+- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
+- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
+- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
+- **cmd_** (1 connections) — `src/io/Fpu.hpp`
+- **END** (1 connections) — `src/io/Fpu.hpp`
+- **excVector_** (1 connections) — `src/io/Fpu.hpp`
+- **fp_** (1 connections) — `src/io/Fpu.hpp`
+- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
+- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
+- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
+- **latch_** (1 connections) — `src/io/Fpu.hpp`
+- **pad0_** (1 connections) — `src/io/Fpu.hpp`
+- **pad1_** (1 connections) — `src/io/Fpu.hpp`
+- **pad2_** (1 connections) — `src/io/Fpu.hpp`
+- **pad3_** (1 connections) — `src/io/Fpu.hpp`
+- **present** (1 connections) — `src/io/Fpu.hpp`
+- **response_** (1 connections) — `src/io/Fpu.hpp`
+- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 264](Community_264.md) (5 shared connections)
-- [Community 593](Community_593.md) (5 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
+- [Community 153](Community_153.md) (21 shared connections)
+- [Community 452](Community_452.md) (5 shared connections)
+- [Community 731](Community_731.md) (2 shared connections)
+- [Community 608](Community_608.md) (2 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_written_track_logic.cpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 53 (91%)
+- INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

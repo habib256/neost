@@ -17,7 +17,7 @@
 class DriveSound {
 public:
     ~DriveSound() { shutdown(); }
-    DriveSound() = default;
+    explicit DriveSound(bool silent) : silent_(silent) {}
     DriveSound(const DriveSound&) = delete;
     DriveSound& operator=(const DriveSound&) = delete;
 
@@ -31,6 +31,7 @@ public:
     void setSpeed(int percent) { speed_.store(percent, std::memory_order_relaxed); }
 
 private:
+    const bool silent_;   // reste valable au changement de jeu d'échantillons
     void render(float* stereo, uint32_t frames);
 
     static constexpr uint32_t kEventCapacity = 64;

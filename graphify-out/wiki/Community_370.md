@@ -22,7 +22,7 @@
 ## Relationships
 
 - [Community 562](Community_562.md) (1 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
 
 ## Source Files
 
