@@ -228,11 +228,12 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   d'etos192 sur MegaSTE (SCU non programmé). Pour le STE/Mega STE : EmuTOS 256 Ko ou TOS 1.62/2.06.
 
 - **Falcon030** (2026-11-28). Profil 68030, ST-RAM de 1, 4 ou 14 Mio, straps et contrôle de bus. Quatre balayages de lectures MMIO confrontés aux relevés matériels. NVRAM conservée dans la configuration de bureau, RTC et VIDEL. GPIP2 = IRQ de l'ACIA MIDI, blitter à 16 MHz selon le bit 2 de `$FF8007` (2026-12-04, [B]). TOS 4.02 et 4.04 atteignent le bureau GEM sans disque et réagissent à la souris. [Configuration et relevés](FALCON_BRINGUP.md)
-  - Cycles de bus du 68030 (2026-12-04) : port de 16 bits, cycle asynchrone de 4 horloges en ST-RAM ([B] Service Guide § 2.1.4), ROM et E/S en 4 ([F]) ; BRA en 6 horloges et remise du cache de données dans la table de Moira ([B] MC68030 UM § 11.6.15, § 11.4), sauf aux queues nulles des tableaux fea et fiea (format complet de l'extension ; `#,(d16,An)`, `#.L,(An)`, `#.L,-(An)` derrière un immédiat, 2026-12-05, § 11.6.1-11.6.2) ; chaque opérande compte pour lui-même, MOVEM et CMPM compris (2026-12-05, § 7.2.3) ; la boucle de calibrage d'Entracte (EXA) passe, forgée dans `tools/run_bus030_bench.py` ; MOVE et MOVEA au tableau du 68030 (2026-12-10, § 11.6.1 et 11.6.6, `Moira::moveCache030`), puis les autres familles courantes, les décalages et MOVEM (2026-12-27, § 11.6.1 à 11.6.16), multiplications et divisions aux maxima du manuel, MUL.W à 27 horloges ([F]), port hôte du DSP à 16 MHz, lecture en trois horloges par octet et écriture en cinq puis quatre horloges ([F]) ; rafales du VIDEL et rafraîchissement de la DRAM sur les accès physiques du 68030 à la ST-RAM, ROM à cinq horloges par mot de données, MOVEM au tableau du 68030 et durées du 68881/68882 (2026-12-26, `src/io/FpuTiming.hpp`) ; partage de la ST-RAM selon la loi relevée au Saleae sur un Falcon ([A], 2026-12-28, `src/core/FalconRam.hpp`), ST-RAM et ROM en 4 horloges à 8 MHz ; recouvrement de deux instructions en cache après une écriture ([B] § 11.3.4 et 11.5, 2026-12-28, `src/core/Overlap030.hpp`) ; juges du fer GEMBench 6 (`tools/run_gembench.py`), CoreMark (`tools/run_coremark.py`) et NemBench (`disks/etalons/nembench/`). [Modèle et banc](FALCON_BRINGUP.md#cycles-de-bus-du-68030)
+  - Cycles de bus du 68030 (2026-12-04) : port de 16 bits, cycle asynchrone de 4 horloges en ST-RAM ([B] Service Guide § 2.1.4), ROM en 5 pour les données et 4 pour le code à 16 MHz, E/S en 4 ([A] minimum mesuré pour le VIDEL, [F] extrapolation aux autres périphériques avant attentes propres) ; BRA en 6 horloges et remise du cache de données dans la table de Moira ([B] MC68030 UM § 11.6.15, § 11.4), sauf aux queues nulles des tableaux fea et fiea (format complet de l'extension ; `#,(d16,An)`, `#.L,(An)`, `#.L,-(An)` derrière un immédiat, 2026-12-05, § 11.6.1-11.6.2) ; chaque opérande compte pour lui-même, MOVEM et CMPM compris (2026-12-05, § 7.2.3) ; la boucle de calibrage d'Entracte (EXA) passe, forgée dans `tools/run_bus030_bench.py` ; MOVE et MOVEA au tableau du 68030 (2026-12-10, § 11.6.1 et 11.6.6, `Moira::moveCache030`), puis les autres familles courantes, les décalages et MOVEM (2026-12-27, § 11.6.1 à 11.6.16), multiplications et divisions aux maxima du manuel, MUL.W à 27 horloges ([F]), port hôte du DSP à 16 MHz, lecture en trois horloges par octet et écriture en cinq puis quatre horloges ([F]) ; rafales du VIDEL et rafraîchissement de la DRAM sur les accès physiques du 68030 à la ST-RAM, ROM à cinq horloges par mot de données, MOVEM au tableau du 68030 et durées du 68881/68882 (2026-12-26, `src/io/FpuTiming.hpp`) ; partage de la ST-RAM selon la loi relevée au Saleae sur un Falcon ([A], 2026-12-28, `src/core/FalconRam.hpp`), ST-RAM et ROM en 4 horloges à 8 MHz ; recouvrement de deux instructions en cache après une écriture ([B] § 11.3.4 et 11.5, 2026-12-28, `src/core/Overlap030.hpp`) ; juges du fer GEMBench 6 (`tools/run_gembench.py`), CoreMark (`tools/run_coremark.py`) et NemBench (`disks/etalons/nembench/`). [Modèle et banc](FALCON_BRINGUP.md#cycles-de-bus-du-68030)
 - **Falcon de série, port DSP 16 bits** (2026-12-11). DSPBench 3.0b atteint 2,337 Mo/s en émission depuis la ST-RAM et 2,748 Mo/s en réception. Le banc d’intégrité vérifie chaque mot reçu. [Mesures](PERFORMANCE.md#flux-séquentiel-de-mots-vers-le-dsp)
 - **DFB1 pour Falcon030** (2026-12-11). Profil 68030 à 50 MHz, SDRAM locale de 64 ou 128 Mio, port DSP de 8 bits et bus carte mère séparé. Sélection dans le menu des modèles ou par `--falcon-cpu dfb1`. EmuTOS 512 Kio détecte la mémoire de la carte. [Configuration et limites](FALCON_BRINGUP.md#falcon030-avec-dfb1-à-50-mhz)
 - **Falcon030 + 68040 générique** (2026-12-05) : `--falcon-cpu 68040|68lc040`, `--falcon-cpu-mhz 16|32`, `falcon_cpu=` et `falcon_cpu_mhz=` de `neost.cfg` (GUI sans contrôle). Processeur nu, **pas une carte réelle** (ni Afterburner040 ni CT60) : 68040 de Moira (non cycle-exact), DSACK 32 bits et découpe vers le bus de 16 bits ([B] M68040UM § 7.2, durées [F]), espace de 32 bits avec RAM rapide en `$01000000` (`--tt-ram`) et image `$FFxxxxxx`, access error format `$7` reprise par relance, MMU 040, FPU intégrée (FSIN au vecteur 11), caches absents (cohérence parfaite, [F]), état v88. EmuTOS 512k démarre jusqu'au bureau (`_CPU` 40, `_FPU` `$00080000`, RAM rapide dans `ramtop` et `Mxalloc`, même jarre qu'Hatari `--cpulevel 4`) ; TOS 4.04 s'arrête sur son premier `PMOVE`. Juge : `tools/run_falcon040.py`. [Guide et limites](FALCON_BRINGUP.md#falcon-à-68040-générique)
 - **Falcon030, VIDEL** (2026-12-04) :
+  - En ST haute sur moniteur monochrome, première demande mémoire 104 horloges de 16 MHz avant DE ([A] [mesure sur 28 603 lignes](BUS_FALCON_MESURES.md#dates-des-demandes), 2026-12-28).
   - Puce par instance (`core/Videl.cpp`) sur toute la plage `$FF8200-$FF82FF` et la palette `$FF9800` : base et compteur vidéo lisible et inscriptible, `$FF820A`, LOF, LWD, palette ST 12 bits (octet répliqué, [B] MC68030 UM table 7-5), `$FF8260` qui recharge LWD et VMD, défilement fin `$FF8264/65`, SPSHIFT, HHT…HEE, VFT…VSS, VCO, VMD, HHC et VFC suivant le faisceau.
   - Image : 1, 2, 4, 8 plans, 16 bits RGB565 et overlay RGB555 + X ([B] Toolkit Video.1), palette ST ou Falcon selon le dernier registre écrit, banque de 16 couleurs (bordure à l'entrée 0, [D] Falcon_MiSTer), lignes doublées, entrelacé, bordures d'après HBE/HBB/HDB, VCO bit 8 et VBE/VBB/VDB (aucune en mono), moniteurs VGA, RGB, TV et mono (bit 5 d'overlay en true color, [B] Toolkit Hardware.12) ; synchro externe relue (`$FF820A` bit 0, SPSHIFT bits 5-6), horloge externe sans genlock = image noire. True color sur VGA : pixel de 2 horloges, 1 si VMD bit 3 ([D] Falcon_MiSTer, « 124 Beers Later »).
   - Cadence : cycles par ligne et lignes par trame tirés de HHT, VFT, VCO et de l'horloge (25,175 MHz ou quartz du bus) ; HBL, Timer B (DE) et VBL suivent les lignes du VIDEL, la VBL au VBB, avant le rechargement du compteur vidéo au repli du compteur vertical (2026-12-09) ; chaque ligne est rendue à la fin de son DE.
@@ -1700,6 +1701,10 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   `MOIRA_EMULATE_ADDRESS_ERROR`, l'ancien `M68K_EMULATE_ADDRESS_ERROR` de Musashi étant retiré) — requises par les
   anti-debug de certaines protections. Boot EmuTOS byte-identique, batterie Z des
   diagnostics inchangée.
+- **Préchargement du DMA en écriture sur STE** (2026-12-28). [A] Les [32 premiers octets](SILICIUM_MESURES.md#dma-et-acsi)
+  sont lus avant la commande ACSI. Le format 105 conserve les deux banques.
+  [F] NeoST déclenche la lecture au chargement du compteur et l’applique aussi à la disquette.
+  Si l’adresse est reprogrammée avant le premier octet, le préchargement est annulé.
 - **Compteur DMA ACSI et réponses courtes**. [F] Recharger le compteur de
   secteurs sans basculer WRBIT conserve la position dans le bloc DMA courant.
   Après une réponse `INQUIRY` de 36 octets, un compte de 1 autorise encore
@@ -2514,6 +2519,8 @@ fidèles à Hatari, pas des bugs.
   DTR→DSR (/SYNC) et **BREAK émis (WR5 bit4) → RR0 bit7 Break/Abort** au retour — le
   mécanisme de détection des prises du test « I SCC » du diagnostic MegaSTE, qui rend
   **Pass** (Port A, Port B et LAN détectés, async, modem control, IRQ ext-status).
+  [B] Le [diagnostic Falcon 1.21](SILICIUM_MESURES.md#prises-de-bouclage-du-scc-du-falcon)
+  vérifie les octets et DTR→DCD sur les deux voies, BREAK, DTR→DSR et RTS→CTS sur B.
   **Parité RX courte** : en bouclage de même largeur, les mots 5/6/7 bits
   exposent la parité émise dans le bit suivant les données (Zilog WR4 p.152).
   Valeur mémorisée au chargement TSR, puis conservée dans la FIFO et les états.
@@ -2539,11 +2546,17 @@ fidèles à Hatari, pas des bugs.
   [B] UM010902-0609 p. 105, 151 et 176. Le modem tient DSR, reliée à `/SYNC` sur les deux voies du Mega STE et du TT
   et sur la voie B du Falcon. La voie A du Falcon n'a qu'un rappel au +5 V ([B] schémas Mega STE rév. 2 f. 10,
   TT C301762-001 f. 9 et Falcon rév. L f. 10). Contrôles dans `tests/scc_sync_logic.cpp` et `tests/tt_sdlc_logic.cpp`.
-  **WR0 Reset Tx Underrun/EOM** : champ D7–D6 décodé indépendamment
-  de la commande et du pointeur. Efface le statut brut EOM, même en asynchrone
-  (exception explicitée dans Zilog p.176), sans créer de front IRQ descendant
-  ni effacer l’image External/Status déjà verrouillée. Les commandes combinées
-  restent actives.
+  **Réception SDLC sur TT**. Les huit codes de résidu et les quatorze bits visibles du FCS sont
+  traités à la [fin sur drapeau](TT_BRINGUP.md#trames-sdlc-sur-le-port-lan), y compris hors frontière d’octet.
+  **WR0 Reset Tx Underrun/EOM**. [B] Zilog UM010902-0609 pp. 141 et 175, AMD Am85C30 07513D
+  pp. 6-6 et 6-31 (SHA-256 `4aae10b319e0…`). Avec TX actif, WR0 D7–D6 à 11 efface le statut
+  brut même en asynchrone. Couper TX remet EOM à un. TX coupé, la commande laisse ce verrou à un
+  mais peut déclencher une interruption External/Status avec RR0 D6 à zéro si la source est armée
+  et l’image libre ou libérée par la même commande. Banc `tests/scc_eom_reset_logic.cpp`.
+  **Scrutation RR2B**. [B] Zilog pp. 46–47 et 145, AMD § 3.6.1. Avec WR1 D4–D3 à zéro,
+  le vecteur distingue le caractère disponible de sa condition spéciale sans armer RR3.
+  [F] En concurrence, NeoST donne priorité à une interruption en attente. À vérifier sur TT
+  en lisant RR2B pendant une interruption TX avec un caractère en attente sur l’autre voie.
   **Auto Echo WR14 D3** : sortie TSR déconnectée du sink et des bouclages,
   avec priorité sur Local Loopback (Zilog p.69–70/p.172). TDR/TSR et IRQ
   continuent de fonctionner. Écho des octets hôtes RX huit bits sans parité

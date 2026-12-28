@@ -131,13 +131,13 @@ Videl::LineMode Videl::currentMode() const {
 // 2026-12-28 (docs/BUS_FALCON_MESURES.md, § « Dates des demandes ») :
 //   · première demande avant DE : 4,23 µs en 320 pixels RGB, 3,11 en 640, 3,29 en 640 VGA, soit
 //     64 + 18 × (horloges par pixel) de l'horloge de base, à une près, en plans comme en 16 bits.
-//     C'est le retard de DE sur HDB (deDelay) et deux pixels : la lecture part à HDB. [F] En mode ST
-//     et avec d1 = 4 µs, même règle supposée ;
+//     [F] Modèle : retard de DE sur HDB (deDelay) et deux pixels, extrapolé aux autres modes,
+//     sauf en ST haute sur moniteur monochrome (mesure ci-dessous). HDB n'est pas sondé ;
 //   · la deuxième 1,68 à 1,74 µs après, dès que le second tampon est libre : 27 horloges de 16 MHz ;
 //   · les suivantes tous les 17 mots longs AFFICHÉS, comptés du début du DE ([B] VIDEL.A05 § 4.1 :
 //     un tampon vidé redemande) ; celle d'après la dernière rafale reste sans transfert.
-// [A] VLD↑ deux horloges après VREQ quand la mémoire est libre, RAS↓ deux horloges après VLD↑
-// (histogrammes de extern/datasheets/exxos/mesures). [F] ±1 horloge sur leur somme.
+// [F] Service nominal de quatre horloges. [A] En VGA 256 couleurs (redpixel p483849, ID 1 et 2),
+// VREQ↑ → RAS0↓ prend 5 à 13 horloges sur la première rafale, parfois 3 sur les suivantes.
 // En mode doublé la grille du VIDEL regroupe deux balayages dans une ligne.
 int Videl::ramWait16(int halfBusCycle, int ahead, int cycle) const {
     const falcon_ram::Occupation o = ramOccupation(halfBusCycle, ahead, cycle);
@@ -159,7 +159,11 @@ falcon_ram::Occupation Videl::ramOccupation(int halfBusCycle, int ahead, int cyc
     const int start = 2 * lt.deStart - (copies - 1) * period / 2;
     const int64_t base = lt.clk25 ? kOsc25Hz : 4 * frame_.busHz;
     const int cpp = cyclesPerPixel();
-    const int lead = base > 0 ? int((deDelay() + 2 * cpp) * (2 * frame_.busHz) / base) : 0;
+    // [A] redpixel p486145 MONO : VREQ↑ précède DE↑ de 6,500 à 6,508 µs sur 28 603 lignes.
+    // Arrondi à 104 horloges du bus à 16 MHz, sans déplacer DE ni en déduire la phase de HDB.
+    const bool monoST = monitor_ == Monitor::Mono && stShifter_ && stShift_ == 2 &&
+                        cpp == 1 && (vco_ & 0x104) == 0;
+    const int lead = monoST ? 104 : base > 0 ? int((deDelay() + 2 * cpp) * (2 * frame_.busHz) / base) : 0;
     int rel = phase - start;
     // Les premières demandes d'un balayage tombent à la fin du précédent.
     if (rel >= period - lead - cycle) {

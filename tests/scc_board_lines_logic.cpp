@@ -87,7 +87,46 @@ int testSccBoardLines() {
             scc.setSerialSink({});
         }
 
-        if (t == MachineType::Falcon) continue;           // pas de SCU
+        if (t == MachineType::Falcon) {
+            // [B] Atari Production Diagnostic 1.21, SCC.S (dcb6f01f…), scctbl1/2,
+            // scclpbk, sccasn, sccmcl et sccmc. Contrôler les valeurs stabilisées,
+            // sans déduire un délai électrique des boucles d'attente du diagnostic.
+            scc.setLoopback(true);
+            auto configure = [&](int c, bool sendBreak) {
+                wr(c, 9, 0xC0);
+                wr(c, 4, 0x44); wr(c, 3, 0xC0); wr(c, 5, sendBreak ? 0x70 : 0xE2);
+                wr(c, 9, 0); wr(c, 10, 0); wr(c, 11, 0x50); wr(c, 12, 24); wr(c, 13, 0);
+                wr(c, 14, 2); wr(c, 14, 3); wr(c, 3, 0xC1); wr(c, 5, sendBreak ? 0x78 : 0xEA);
+                wr(c, 15, 0);
+            };
+            configure(1, true);
+            m->sched.runTo(m->sched.now() + 12000);
+            check(rr0(1) & 0x80, "Falcon diagnostic detects BREAK on B", t);
+            for (int c : {0, 1}) {
+                configure(c, false);
+                const uint32_t ctrl = 0xFF8C81u + 4u * c;
+                bool ok = true;
+                for (int b = 0; b < 256; ++b) {
+                    scc.write8(ctrl + 2, uint8_t(b));
+                    m->sched.runTo(m->sched.now() + 12000);
+                    const int status = rr0(c);
+                    scc.write8(ctrl, 1);
+                    const int errors = scc.read8(ctrl) & 0x70;
+                    const int data = scc.read8(ctrl + 2);
+                    if ((status & 5) != 5 || errors || data != b) { ok = false; break; }
+                }
+                check(ok, c ? "Falcon B external loop 00-FF" : "Falcon LAN external loop 00-FF", t);
+                const int mask = c ? 0x38 : 0x08;
+                wr(c, 5, 0x68); check(!(rr0(c) & mask), "Falcon modem lines released", t);
+                wr(c, 5, 0xE8); check((rr0(c) & mask) == (0x18 & mask), "Falcon DTR return", t);
+                if (c) {
+                    wr(c, 5, 0x6A);
+                    check((rr0(c) & mask) == 0x20, "Falcon B RTS return alone", t);
+                }
+            }
+            scc.setLoopback(false);
+            continue;  // pas de SCU
+        }
         auto& scu = m->bus.scu;
         auto level = [&] { scu.syncState(false, false, false, false); return scu.gatedLevel(); };
         m->bus.write8(0xFF8E01u, 0x08); m->bus.write8(0xFF8E0Du, 0x08);

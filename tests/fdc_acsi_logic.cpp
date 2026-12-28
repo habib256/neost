@@ -142,6 +142,37 @@ int testAcsiIrqTiming() {
     r.advance(1001); c.expect("IRQ échue livrée après bascule", r.irq(), true);
     r.bus.machine = MachineType::Ste; r.bus.megaSteCacheCtrl = 0;
 
+    // [A] C. Zietz, STE et Gigafile, 28 décembre 2025 : le premier BGACK
+    // précède le paquet ACSI. Les 32 premiers octets sont déjà hors de RAM.
+    {
+        r.reset();
+        r.fdc.write8(0xFF860B, 0x20);
+        for (int i = 0; i < 512; ++i) r.bus.ram[0x2000 + i] = uint8_t(i);
+        r.mode(0x90); r.mode(0x190); r.data(1);
+        c.expect("STE : préchargement avant commande", r.address(), 0x2020);
+        std::vector<uint8_t> saved;
+        auto writer = StateArchive::saver(saved);
+        r.fdc.serialize(writer);
+        r.mode(0x90);
+        c.expect("STE : bascule sans recul", r.address(), 0x2020);
+        auto reader = StateArchive::loader(saved.data(), saved.size());
+        r.fdc.serialize(reader);
+        c.expect("STE : restauration avant commande", reader.ok(), true);
+        std::fill_n(r.bus.ram.begin() + 0x2000, 512, uint8_t(0xCC));
+        r.mode(0x188); r.data(0x0A); r.mode(0x18A);
+        for (int b : {0, 0, 1, 1, 0}) r.data(uint8_t(b));
+        r.start(true);
+        c.expect("STE : un secteur, préchargement compris", r.address(), 0x2200);
+        c.expect("STE : compte épuisé", r.fdc.read8(0xFF8607) & 3, 1);
+        fp = std::fopen(path.string().c_str(), "rb");
+        if (!fp) return 1;
+        const auto n = std::fread(image.data(), 1, image.size(), fp);
+        if (std::fclose(fp) != 0 || n != image.size()) return 1;
+        int matches = 0;
+        for (int i = 0; i < 512; ++i) matches += image[512 + i] == (i < 32 ? i : 0xCC);
+        c.expect("STE : deux banques puis RAM courante", matches, 512);
+    }
+
     // Écriture et lecture utilisent le même mécanisme d'IRQ.
     r.reset(); std::fill_n(r.bus.ram.begin() + 0x2000, 512, uint8_t(0x66));
     r.prepare(0x0A, true); r.start(true);
@@ -398,10 +429,12 @@ int testAcsiIrqTiming() {
         const bool hit = m.bus.megaSteCacheRead(0x2000, 2, v, true);
         c.expect("cache : pas de ligne rance après DMA", !hit || v == ramWord, true);
     }
-    // Après interruption de WRITE SECTOR, la première rafale a déjà
-    // avancé l’adresse de 16 octets. Vérifier deux WRITE(6) consécutifs,
-    // notamment le mot partagé entre commandes quand le préfixe est impair.
-    for (int consumed : {1, 2, 15, 16}) {
+    // Interrompre WRITE SECTOR dans chacune des banques, puis enchaîner
+    // deux WRITE(6) avec ou sans bascule de WRBIT. Tester les deux ordres
+    // de programmation et le mot partagé quand le préfixe est impair.
+    for (int consumed : {1, 2, 15, 16, 17, 31, 32}) {
+        const bool early = consumed > 16;
+        const int buffered = early ? 32 : 16;
         for (bool toggle : {false, true}) {
             r.reset();
             r.psg.write8(0xFF8800, 7); r.psg.write8(0xFF8802, 0xC0); r.psg.write8(0xFF8800, 14); r.psg.write8(0xFF8802, 5);
@@ -409,18 +442,23 @@ int testAcsiIrqTiming() {
             for (size_t i = 0; i < source.size(); ++i)
                 source[i] = uint8_t(7 + consumed + (toggle ? 64 : 0) + 37 * i + i / 512);
             std::copy(source.begin(), source.end(), r.bus.ram.begin() + 0x2000);
-            r.mode(0x190); r.data(3);
+            if (!early) { r.mode(0x190); r.data(3); }
             r.fdc.write8(0xFF860D, 0); r.fdc.write8(0xFF860B, 0x20); r.fdc.write8(0xFF8609, 0);
+            if (early) { r.mode(0x190); r.data(3); }
             r.mode(0x184); r.data(1);
             r.mode(0x180); r.data(0xA8);
-            for (int j = 0; j < 32 && r.address() == 0x2000 && r.sched.nextDue() >= 0; ++j)
+            r.mode(0x186);
+            for (int j = 0; j < 32 && r.fdc.read8(0xFF8605) != source[0] && r.sched.nextDue() >= 0; ++j)
                 r.advance(r.sched.nextDue());
+            c.expect("écriture : premier octet dans DR", r.fdc.read8(0xFF8605), source[0]);
             for (int i = 1; i < consumed; ++i) r.advance(r.sched.nextDue());
-            c.expect("écriture : une rafale préchargée", r.address(), 0x2010);
+            c.expect("écriture : dernier octet dans DR", r.fdc.read8(0xFF8605), source[consumed - 1]);
+            c.expect("écriture : adresse après les rafales", r.address(), 0x2000 + buffered);
+            r.mode(0x180);
             r.data(0xD0); // FORCE INTERRUPT sans bascule de WRBIT
-            std::fill_n(r.bus.ram.begin() + 0x2000, 16, uint8_t(0xCC));
+            std::fill_n(r.bus.ram.begin() + 0x2000, buffered, uint8_t(0xCC));
             if (toggle) { r.mode(0x90); r.mode(0x190); r.data(3); }
-            const int offset = toggle ? 16 : consumed;
+            const int offset = toggle ? buffered : consumed;
             for (int block : {1, 2}) {
                 r.mode(0x188); r.data(0x0A); r.mode(0x18A);
                 r.data(0); r.data(0); r.data(uint8_t(block)); r.data(1); r.data(0);

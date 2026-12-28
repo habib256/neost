@@ -45,7 +45,7 @@ fragiles. Il ne valide ni le contenu de la source ni son application à une autr
 
 | Point du code | Observation sur le Falcon030 de redpixel [A] | Ce qui reste à vérifier [F] |
 |---|---|---|
-| `falcon_ram::refreshAt` dans `src/core/FalconRam.hpp` | [192 horloges en moyenne](BUS_FALCON_MESURES.md#rafraîchissement-en-st-ram) à 16 MHz, 96 à 8 MHz, 4 horloges d’occupation | La gigue de 28 horloges au plus n’est pas modélisée. |
+| `falcon_ram::refreshAt` dans `src/core/FalconRam.hpp` | [192 horloges en moyenne](BUS_FALCON_MESURES.md#rafraîchissement-en-st-ram) à 16 MHz, 96 à 8 MHz, 4 horloges d’occupation | La dispersion de phase reste à modéliser (étendue de 28 à 30 horloges ramenées à 16 MHz, ID 7 à 11). |
 | `falcon_ram::wait`, `Videl::ramOccupation` | [Loi du retard](BUS_FALCON_MESURES.md#loi-du-retard) et [coupures de page](BUS_FALCON_MESURES.md#position-des-coupures) | [Décaler la base vidéo](BUS_FALCON_MESURES.md#essai-discriminant-sur-la-base-vidéo) pour tester la frontière supposée de 4 Kio. |
 | `Blitter::noteCpuBusAccess` | [Prise et restitution du bus](BUS_FALCON_MESURES.md#prise-et-restitution-du-bus), séquences 64 + 64 et 65 + 63 | Le délai de départ n’a qu’une occurrence. À 8 MHz, aucune capture. |
 

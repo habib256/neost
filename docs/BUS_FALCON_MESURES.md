@@ -59,6 +59,23 @@ descendant 8 ou 12 ns après le premier, sans seconde sélection. Utiliser le fi
 pour le banc. Le fichier 6 illustre le risque de compter un double accès sur une seule
 voie. Le tableau `videl.tsv` conserve les 162 sélections, sans suppression des parasites.
 
+[A] Relecture du 28 décembre 2026. Pour chaque montée de VCS, compter les CPUCLK↓
+de AS↓ inclus au AS↓ suivant exclu, même si ce dernier sélectionne un autre circuit.
+Les trois acquisitions donnent chacune les mêmes effectifs.
+
+| Accès sélectionné | 4 horloges | 5 horloges | 6 horloges |
+|---|---:|---:|---:|
+| Lecture | 3 | 16 | 0 |
+| Écriture | 24 | 8 | 3 |
+
+Le **minimum de quatre horloges** vaut dans les deux sens. La partie basse de AS dure
+toujours trois horloges. Les intervalles plus longs se distinguent par la partie haute
+de AS. Dans les ID 5 et 6, le premier XDSACK1↓ arrive après le premier CPUCLK↓,
+12 ou 16 ns avant le second. Le banc `testFalconVidelBus` vérifie le minimum sur
+la palette avec des MOVEM.L de longueurs différentes. Le choix de la palette appartient
+au banc. Les relevés ne permettent ni de reconnaître le registre ni de généraliser
+à toutes les E/S.
+
 ## Rafales vidéo en ST-RAM
 
 [A] redpixel, [acquisitions du 4 août 2025](https://www.atari-forum.com/viewtopic.php?p=483849#p483849),
@@ -152,13 +169,48 @@ Sans HSYNC ou DE sur les mêmes voies, la phase absolue par rapport à HDB reste
 
 ### Dates des demandes
 
-Le modèle de NeoST (`Videl::ramOccupation`) suit ces relevés depuis le 28 décembre 2026.
-La première demande précède le DE affiché, la deuxième vient 27 horloges de 16 MHz après.
-Les suivantes tombent tous les 17 longs affichés, soit environ 43 horloges ou 2,70 µs en
-VGA 256 couleurs. Le RAS suit la demande de 4 horloges.
-`testRamSharing` (`tests/videl_logic.cpp`) compare les dates du modèle à la capture, à
-0,13 µs près. [F] L’avance de la première demande sur DE vaut dans le modèle le retard de
-la broche DE sur HDB plus deux pixels. Une capture portant DE et VREQ en VGA la fixerait.
+[A] Dans les ID 1 et 2, prendre le premier RAS0↓ sous chaque VLD et compter
+les CPUCLK↓ sur des intervalles fermés à gauche, ouverts à droite. Les deux prises
+donnent exactement la même répartition du premier RAS0↓ à VLD↓.
+
+| Chargement | Horloges | Nombre par prise |
+|---|---:|---:|
+| 17 longs | 19 | 255 600 |
+| 17 longs avec second RAS | 22 | 3 600 |
+| 7 longs | 9 | 28 800 |
+
+Cette fenêtre dure `n + 2` horloges, plus trois à la coupure. La durée `n + 3`
+de la [loi du retard](#loi-du-retard) concerne l’attente du maître.
+
+[A] Sur la première rafale de chaque ligne, VREQ↑ précède RAS0↓ de **5 à 13**
+horloges dans l’ID 1 et de **5 à 11** dans l’ID 2. Le minimum est de 328 ns
+dans les deux prises. Les rafales suivantes descendent à trois horloges.
+L’intervalle le plus fréquent entre les deux premiers VREQ↑ vaut 27 horloges.
+Entre les deux premiers RAS0↓, il vaut **25** horloges (22 656 et 22 642 lignes
+sur 28 800). Les dates de demande et de service ne sont donc pas interchangeables.
+
+[A] Au [démarrage sur moniteur monochrome](https://www.atari-forum.com/viewtopic.php?p=486145#p486145),
+[pendant le test mémoire](https://www.atari-forum.com/viewtopic.php?p=486378#p486378),
+la prise MONO à 250 Méch/s contient 28 603 impulsions DE hautes de plus de 18 µs.
+Toutes durent de 4 985 à 4 987 échantillons. Dans les 8 µs précédant chaque DE↑,
+il y a exactement deux montées VREQ après élimination des impulsions de 100 ns
+ou moins. La première précède DE↑ de 1 625, 1 626 ou 1 627 échantillons
+(1 467, 24 789 et 2 347 lignes), soit **6,500 à 6,508 µs**. La prise ne donne
+ni HDB ni RAS. [B] Le mode ST haute à 32 MHz est décrit dans *VIDEL.A05*, p. 3.
+
+Dans `Videl::ramOccupation`, l’avance en ST haute monochrome passe de 97 à
+104 horloges de 16 MHz. Le test `testRamSharing` couvre les deux demandes
+qui tombent sur la ligne précédente du modèle. En RGB et VGA, les premières
+demandes précèdent DE de 4,23 µs en 320 RGB, 3,11 µs en 640 RGB et 3,29 µs
+en 640 VGA sur les prises étudiées. [F] Le lien avec HDB, l’extrapolation aux
+autres réglages et le service fixe quatre horloges après chaque demande restent
+des approximations. Pour mesurer la phase du service par rapport à DE sur une
+même ligne, sonder ensemble DE, VREQ, VLD, RAS et CPUCLK.
+
+Depuis la racine du dépôt avec les originaux locaux, `python3 tools/check_videl_captures.py`
+vérifie les SHA-256, les intervalles AS, les fenêtres RAS/VLD et l’avance monochrome.
+Les catalogues sont `exxos/mesures/sources.tsv` et `atari-forum/15-Falcon-bus/captures.tsv`
+sous `extern/datasheets/`.
 
 ## Rafraîchissement en ST-RAM
 
@@ -183,6 +235,28 @@ Dans la première, les deux banques donnent 83 639 événements chacune, dont 69
 au même échantillon et 14 574 où RAS1 devance RAS0 d’un échantillon de 4 ns. Compter
 une seule fois chaque paire. Dans la seconde à 500 Méch/s, RAS0 et CAS0 seuls donnent
 83 639 événements et une moyenne de 191,99996 horloges.
+
+### Rafraîchissement après un chargement vidéo
+
+[A] Les prises 1 et 2 donnent simultanément CAS0, RAS0, VLD et CPUCLK. Pour chaque
+RAS0↓ de rafraîchissement, noter `cᵢ` le nombre de CPUCLK↓ strictement antérieurs.
+Retrancher la grille de période 192 calée sur l’événement le plus en avance,
+soit `retardᵢ = cᵢ − 192i − minⱼ(cⱼ − 192j)`. Le retard est compris entre 0 et
+28 horloges dans les deux prises. Il ne s’agit pas d’un écart à la moyenne.
+
+| Acquisition | CBR | Retard supérieur à 3 horloges | Parmi eux, CBR trois horloges après VLD↓ |
+|---|---:|---:|---:|
+| 250 Méch/s | 83 639 | 27 393 | 27 393 |
+| 500 Méch/s | 83 639 | 27 382 | 27 382 |
+
+Pour ces **54 775 événements**, le RAS0↓ du rafraîchissement suit donc exactement
+de trois horloges le dernier VLD↓. Cela place le rafraîchissement 12, 22 ou 25
+horloges après le premier RAS0↓ du chargement, selon que celui-ci dure 9, 19 ou
+22 horloges. On retrouve indépendamment le `D + 2` de la [loi du retard](#loi-du-retard)
+pour la vidéo. La réciproque ne tient pas, des rafraîchissements proches de la grille
+tombent aussi à cette distance. Le contrôle `tools/check_videl_captures.py` recompte
+ces fronts. [F] Il manque le signal interne de demande de rafraîchissement pour
+isoler le délai propre au COMBEL dans les trois premières horloges.
 
 ### Délai jusqu’à DTACK
 
@@ -338,6 +412,16 @@ restent en place, faute de capture.
 [A] Le [relevé de David sur Falcon sans accélérateur](https://github.com/dh219/DFB/wiki/DSP)
 montre quatre impulsions de DSACK0 lors d’une écriture longue au port hôte, à
 100 ns par division (`Falcon-DFB/wiki_resources/DSACK0_stock.jpeg`, `6546e03e…`).
+[A] Sur la photo de 512 × 384 pixels, à mi-hauteur du signal, les quatre fronts
+descendants passent vers les abscisses 108, 162, 216 et 270. Les six divisions
+centrales couvrent environ 174 pixels. L’intervalle moyen est donc voisin de
+`(270 − 108) / 3 × 600 / 174 = 186 ns`, compatible avec **trois horloges**
+à 16 MHz et nettement inférieur aux 250 ns de quatre horloges. Il s’agit
+des trois intervalles internes à cette écriture. [F] Sans AS, CPUCLK ni opcode,
+on ne peut dater le premier acquittement depuis le début de l’accès, identifier
+l’instruction ou étendre la mesure aux lectures. Le banc `testFalconDspWrite`
+contrôle séparément les coûts cumulés de Nimbench.
+
 La photo en DFB1 et les captures de l’ancienne révision instrumentent des configurations
 différentes. Le signal DSACK relevé sur le connecteur ne se confond pas avec le
 DSACK0 du processeur. Voir aussi les [deux chemins dans U68](SILICIUM_MESURES.md#deux-chemins-dans-u68).

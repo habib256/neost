@@ -158,19 +158,23 @@ int testFdcRegisters() {
                     cold ? r.dmaStatus() : (r.dmaStatus() & 3), 1);
         }
     }
-    for (int cmd : {0xA8, 0xF8}) {
-        // La première rafale de 16 octets ne livre qu’un octet au FDC.
-        // Couper également juste avant et juste après le dernier octet secteur.
+    for (auto machine : {MachineType::St, MachineType::Ste}) for (int cmd : {0xA8, 0xF8}) {
+        // Sur STE, l’adresse avance dès le chargement du compteur. Attendre
+        // le premier octet dans DR pour interrompre à la même date sur ST et STE.
         for (int bytes : {1, 511, 512}) {
             Rig r;
+            r.bus.machine = machine;
             c.equal("montage pour écriture interrompue", r.fdc.loadImage(path.string()), true);
             const auto generation = r.fdc.mediaGeneration(0);
             std::fill_n(r.bus.ram.begin() + 0x2000, 512, uint8_t(0x6A));
             r.address(0x2000); r.command(uint8_t(cmd), 13, true);
             unsigned events = 0;
-            while (r.address() == 0x2000 && r.busy() && ++events < 100000)
+            r.mode(0x186);
+            while (r.fdc.read8(0xFF8605) != 0x6A && r.sched.nextDue() >= 0 && ++events < 100000)
                 r.sched.runTo(r.sched.nextDue());
-            c.equal("écriture a commencé le transfert FIFO", r.address(), 0x2010);
+            c.equal("premier octet livré au WD1772", r.fdc.read8(0xFF8605), 0x6A);
+            c.equal("adresse au premier octet", r.address(), machine == MachineType::Ste ? 0x2020 : 0x2010);
+            r.mode(0x180);
             for (int i = 1; i < bytes && r.busy(); ++i) r.sched.runTo(r.sched.nextDue());
             const bool complete = cmd == 0xA8 && bytes == 512;
             c.equal("commande encore active avant reset DMA", r.busy(), true);

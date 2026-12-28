@@ -628,6 +628,10 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp` ≙ `ShifterFrame.Freq/
   Specification 1986, p. PDF 10 et 29) ; Hatari teste `& 0x777`. Écart visible sur une valeur comme `$770`.
 - **Opérandes « unnormal » du 68881** · voulu · 2026-12-26 — normalisés avant l'opération ([B] MC68881/82 UM
   § 3.5.1) ; Hatari les traite en encodage invalide.
+- **DMA en écriture sur STE** · voulu · 2026-12-28 — NeoST précharge les deux banques
+  de 16 octets ([A] [STE de C. Zietz](SILICIUM_MESURES.md#dma-et-acsi)). Le rechargement
+  par 16 octets de `FDC_DMA_FIFO_Pull` ([D] `fdc.c:1421-1426` @ f0736b24) ne suffit pas
+  pour rendre l’avance initiale du pointeur. Le front de décompte reste à mesurer.
 - **Queue ACSI de moins de 16 octets** · voulu · 2026-12-26 — elle reste dans la FIFO ([B] ACSI/DMA Integration
   Guide, 1991, p. 14 et 18) ; Hatari l'écrit tout de suite en RAM.
 - **Niveau du son DMA** · voulu · 2026-12-27 — `kDmaGain = −0,087` au lieu de −0,1875, soit 6,7 dB de moins qu'Hatari face au YM
@@ -1941,8 +1945,8 @@ des adresses impaires. Référence matérielle : Zilog UM0109 (UM010902-0609) ; 
   (p. 58-59) ; assertion et fin de BREAK conservées sous une autre cause External/Status
   (p. 58, v39 ; WR0 sert les polarités mémorisées, cycles répétés coalescés, sans compteur
   d'événements) ; Reset Tx Underrun/EOM (WR0 D7-D6), indépendant des commandes et pointeurs,
-  efface aussi le statut brut en asynchrone (p. 176), image externe verrouillée conservée, sans
-  front IRQ descendant ; pas de moteur CRC physique. Désactiver WR1 efface l'IP sans ouvrir les
+  efface aussi le statut brut en asynchrone si TX est actif (p. 175). TX coupé, seule l’image
+  External/Status peut indiquer zéro et déclencher l’interruption (p. 141). Désactiver WR1 efface l'IP sans ouvrir les
   verrous ; le réactiver retrouve une condition mémorisée, y compris un Zero Count expiré.
 - **SEND BREAK et TX Enable (WR5)** · voulu [B] · 2026-10-18 — suspension du TSR, TDR retenu,
   reprise du temps restant, aucun octet intact émis pour une trame interrompue (UM0109 p. 153,

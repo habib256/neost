@@ -6,7 +6,7 @@
 //  l'ordonnanceur (Scheduler::FDC) rappelle onFdcEvent() à l'échéance pour avancer
 //  la commande. On modélise : impulsions d'index (300 tr/min, [B] p. 1-7), spin-up
 //  (6 tours, [B] p. 1-7), chargement de tête (15 ms, [B] p. 1-6), latence rotationnelle
-//  jusqu'au champ ID du secteur, transfert DMA octet par octet (FIFO 16 o), arrêt moteur
+//  jusqu'au champ ID du secteur, transfert DMA octet par octet (blocs de 16 o), arrêt moteur
 //  (9 tours, [B] p. 1-7), INTRQ datée.
 //
 //  RÉFÉRENCES DE CE FICHIER :
@@ -1744,7 +1744,7 @@ void Fdc::clearHdcIrq() {
 }
 
 // =============================================================================
-//  Tampon FDC↔DMA et FIFO 16 octets.
+//  Tampon FDC↔DMA et blocs de 16 octets.
 // =============================================================================
 // Le compteur inclut le bloc en cours. Une réponse courte (INQUIRY…)
 // en consomme une partie, même si le logiciel recharge ensuite le compteur
@@ -1758,9 +1758,8 @@ static int diskDmaCapacity(uint16_t count, int16_t remaining) {
 
 // Coût du transfert FIFO↔RAM : 4 cycles par MOT, 16 octets = 8 mots = 32 cycles
 // (port de `4 * FDC_DMA_FIFO_SIZE / 2` chez Hatari).
-// [B] Guide ACSI 1991 p. 11 : « two 16 byte FIFO buffers » ; HW Spec 1986 p. PDF 7 : 32 octets. Un seul
-// banc est modélisé, ce que la p. 18 du Guide admet pour le logiciel (« logically looks like a sixteen
-// byte FIFO »).
+// [B] Guide ACSI 1991 p. 11 et 18, HW Spec 1986 p. PDF 7 : deux banques de 16 octets.
+// Le STE les remplit ensemble au départ en écriture. Ensuite, transferts par blocs de 16.
 static constexpr int kDmaFlushCycles = 4 * 16 / 2;
 
 // Facture au CPU les cycles de bus pris par le DMA du FDC — port de
@@ -1823,6 +1822,7 @@ void Fdc::fifoPush(uint8_t b) {
     ff8604recent_ = uint16_t((ff8604recent_ & 0xff00) | b);
     if (dmaSectorCount_ == 0) { dmaError_ = true; return; }   // DMA off → octet perdu
     dmaError_ = false;
+    if (fifoSize_ >= 16) { dmaError_ = true; return; }  // sens erroné, préchargement en attente
     fifo_[fifoSize_++] = b;
     // [B] Guide ACSI 1991 p. 14 et 18 : la RAM n'est écrite que par blocs complets de 16 octets.
     // [F] Après une réponse courte ACSI/SCSI, le dernier bloc peut finir
@@ -1844,17 +1844,28 @@ void Fdc::fifoPush(uint8_t b) {
     if (dmaBytesInSector_ <= 0) { dmaSectorCount_--; dmaBytesInSector_ += 512; }
 }
 
+// [A] C. Zietz, STE et Gigafile, 28 décembre 2025, good-transfer.png et sectordump.png
+// (docs/SILICIUM_MESURES.md) : les 32 premiers octets précèdent le paquet ACSI.
+// [B] Guide ACSI 1991 p. 11 : deux banques de 16 octets. [F] Déclenchement au
+// chargement du compteur, sans modéliser les fronts de BGACK. Vérifier sur STE
+// en relisant l'adresse immédiatement après SCREG, avant la commande du WD1772.
+void Fdc::prefetchWrite() {
+    if (bus_.machine != MachineType::Ste || !(dmaMode_ & DMA_WRBIT) ||
+        !dmaSectorCount_ || fifoSize_ || dmaBytesInSector_ != 512 ||
+        uint64_t(dmaAddr_) + sizeof fifo_ > bus_.ram.size()) return;
+    for (uint32_t j = 0; j < sizeof fifo_; ++j) fifo_[j] = bus_.dmaRead8(dmaAddr_ + j);
+    fifoSize_ = int(sizeof fifo_);
+    dmaAddr_ = (dmaAddr_ + uint32_t(fifoSize_)) & dmaAddressMask(bus_.ram.size());
+    dmaBytesInSector_ -= fifoSize_;
+}
+
 // Compteur de secteurs en écriture (RAM → disque) : décrémenté au 33ᵉ rechargement de 16 o,
 // pas au 32ᵉ comme en lecture (`< 0` ici, `<= 0` dans fifoPush), puis remis à 512 en perdant
 // le reste : la dérive croît d'un bloc par secteur.
 // [D] Hatari fdc.c:1421-1426 @ f0736b24 (FDC_DMA_FIFO_Pull) : idem, `< 0`.
 // [D] MiSTery atarist/dma.v:342-387 @ a00deb5b : décrément après 256 accès mot à la RAM dans
 //     les deux sens, soit au 32ᵉ bloc — et une FIFO double (32 o) préchargée en écriture.
-// ⚠ [A] rapporté : C. Zietz, chzsoft.de, « A new Atari STE bad DMA investigation » (28 déc. 2025), analyseur logique
-//     sur STE : 32 octets sont lus d'avance en écriture. J. Cwik (ijor), « ST DMA chip FIFO buffers » (17 févr. 2025),
-//     lecture de microphotographies de la puce : deux FIFO de 16 octets, vidées une fois pleines, remises à zéro au
-//     changement de sens. NeoST n'en a qu'une, chargée au premier DRQ : l'adresse relue pendant une écriture n'y a que
-//     16 octets d'avance. Aucune des deux sources ne date le décompte.
+// [A] Le relevé STE ci-dessus date le préchargement initial, pas le décompte.
 // [F] Aucune source primaire lue ne date ce décompte : ni HW Spec 1986 (p. PDF 7, 20-22, 30), ni le Guide
 //     ACSI 1991 (p. 11, 14, 17-18), ni SDMA.TXT ; l'archive des ASIC Atari (extern/datasheets/asic,
 //     chzsoft 2016) n'a pas la puce DMA C025913. Gardé. Tranché par $FF8606 bit 1 et le compteur relus
@@ -1862,22 +1873,24 @@ void Fdc::fifoPush(uint8_t b) {
 uint8_t Fdc::fifoPull() {
     if (dmaSectorCount_ == 0) { NEOST_F("fdc.ws_dma_zero"); dmaError_ = true; return 0; }  // DMA off → '0'
     dmaError_ = false;
-    uint8_t b;
-    if (fifoSize_ > 0) {
-        b = fifo_[16 - (fifoSize_--)];                        // octet en position 0,1,..,15
-    } else {
+    if (fifoSize_ == 0) {
         bus_.megaSteCacheFlushIfEnabled();   // DMA via BGACK → cache Mega STE invalidé
-        for (int j = 0; j < 16; ++j)                          // recharge 16 o ← RAM
-            fifo_[j] = bus_.dmaRead8(dmaAddr_ + uint32_t(j)); // via le plan mémoire (MMU)
+        for (int j = 0; j < 16; ++j)
+            fifo_[16 + j] = bus_.dmaRead8(dmaAddr_ + uint32_t(j));
         dmaAddr_ = (dmaAddr_ + 16) & dmaAddressMask(bus_.ram.size());
-        fifoSize_ = 15;
-        noteFifoFlush();
-        billDmaCycles(kDmaFlushCycles);   // D3
-        ff8604recent_ = uint16_t((fifo_[14] << 8) | fifo_[15]);
+        fifoSize_ = 16;
         dmaBytesInSector_ -= 16;
         if (dmaBytesInSector_ < 0) { NEOST_F("fdc.dma_write_sector_count"); dmaSectorCount_--; dmaBytesInSector_ = 512; }
-        b = fifo_[0];
     }
+    const int first = 32 - fifoSize_;
+    // [F] Facturer la banque au premier octet demandé, même si elle est préchargée.
+    if (fifoSize_ == 32 || fifoSize_ == 16) {
+        noteFifoFlush();
+        billDmaCycles(kDmaFlushCycles);
+        ff8604recent_ = uint16_t((fifo_[first + 14] << 8) | fifo_[first + 15]);
+    }
+    const uint8_t b = fifo_[first];
+    --fifoSize_;
     ff8604recent_ = uint16_t((ff8604recent_ & 0xff00) | b);
     dr_ = b;                                                  // octet servi → DR (cf. fifoPush)
     return b;
@@ -1919,6 +1932,12 @@ void Fdc::dmaResetFifo() {
 }
 
 void Fdc::writeDmaAddressByte(uint32_t addr, uint8_t value) {
+    // [F] Adresse reprogrammée après SCREG, avant toute consommation : abandonner
+    // les deux banques. À vérifier sur STE en inversant l'ordre du pilote AHDI.
+    if (fifoSize_ == 32) {
+        fifoSize_ = 0;
+        dmaBytesInSector_ = 512;
+    }
     const unsigned shift = (0x0D - (addr & 0x0F)) * 4; // $09/$0B/$0D : 16/8/0
     const uint32_t old = dmaAddr_;
     uint32_t address = (old & ~(0xFFu << shift)) | (uint32_t(value) << shift);
@@ -4153,6 +4172,7 @@ void Fdc::write8(uint32_t addr, uint8_t v) {
             if (dmaMode_ & DMA_SCREG) {
                 const unsigned mask = bus_.machine == MachineType::Falcon ? 0x3fff : 0xff;
                 dmaSectorCount_ = uint16_t(((dataHi_ << 8) | v) & mask);
+                prefetchWrite();
                 return;
             }
             ff8604recent_ = uint16_t((ff8604recent_ & 0xff00) | v);
@@ -4285,19 +4305,22 @@ void Fdc::dmaFixtureTransfer(bool toFixture) {
     const bool modeWrite = (dmaMode_ & DMA_WRBIT) != 0;
     if (toFixture != modeWrite) return;              // sens DMA ≠ commande : rien ne part
     const int len = int(dmaSectorCount_) * 512;
+    const int queued = toFixture ? std::min(len, fifoSize_) : 0;
     bus_.megaSteCacheFlushIfEnabled();               // DMA via BGACK → cache Mega STE invalidé
-    const bool rangeOk = uint64_t(dmaAddr_) + uint64_t(len) <= bus_.ram.size();
+    const bool rangeOk = uint64_t(dmaAddr_) + uint64_t(len - queued) <= bus_.ram.size();
     if (rangeOk && len > 0) {
         if (toFixture) {                             // RAM → boîtier
             dmaFixtureBuf_.resize(size_t(len));
-            for (int i = 0; i < len; ++i) dmaFixtureBuf_[size_t(i)] = bus_.dmaRead8(dmaAddr_ + uint32_t(i));
+            std::copy_n(fifo_ + 32 - fifoSize_, queued, dmaFixtureBuf_.begin());
+            for (int i = queued; i < len; ++i) dmaFixtureBuf_[size_t(i)] = bus_.dmaRead8(dmaAddr_ + uint32_t(i - queued));
         } else {                                     // boîtier → RAM (blocs au-delà du stock : 0)
             for (int i = 0; i < len; ++i)
                 bus_.dmaWrite8(dmaAddr_ + uint32_t(i),
                                size_t(i) < dmaFixtureBuf_.size() ? dmaFixtureBuf_[size_t(i)] : uint8_t(0));
         }
     }
-    dmaAddr_ = (dmaAddr_ + uint32_t(len)) & dmaAddressMask(bus_.ram.size());
+    fifoSize_ -= queued;
+    dmaAddr_ = (dmaAddr_ + uint32_t(len - queued)) & dmaAddressMask(bus_.ram.size());
     dmaSectorCount_ = 0;                             // décompté à zéro ($8606 bit1 = 0)
     dmaError_ = !rangeOk;                            // bit0 = 1 quand PAS d'erreur
     fdcSetIrq(IRQ_HDC);                              // IRQ GPIP5 de fin de transfert
@@ -4364,7 +4387,7 @@ void Fdc::acsiDmaTransfer() {
         neost::log::err("[ACSI] DMA outside RAM: $%06x+%d — transfer skipped\n", dmaAddr_, len);
     } else if (acsi_.isWrite()) {                                    // RAM → image
         std::vector<uint8_t> tmp(queued + needed);
-        std::copy_n(fifo_ + 16 - fifoSize_, queued, tmp.begin());
+        std::copy_n(fifo_ + 32 - fifoSize_, queued, tmp.begin());
         for (int i = 0; i < needed; ++i) tmp[queued + i] = bus_.dmaRead8(dmaAddr_ + uint32_t(i));
         acsi_.writeToDisk(tmp.data(), queued + needed);
     } else {                                                         // image → RAM
@@ -4381,7 +4404,7 @@ void Fdc::acsiDmaTransfer() {
     if (modeWrite) {
         fifoSize_ -= queued;
         if (rangeOk && spare) {
-            fifo_[15] = bus_.dmaRead8(dmaAddr_ + uint32_t(needed));
+            fifo_[31] = bus_.dmaRead8(dmaAddr_ + uint32_t(needed));
             fifoSize_ = 1;
         }
     } else fifoSize_ = rangeOk ? tail : 0;

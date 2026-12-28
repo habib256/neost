@@ -30,6 +30,11 @@ Le format 104 ajoute la synchronisation et les CRC du SCC. Les vingt reprises on
 `d9319cac2` (format 103) avant de réenregistrer les empreintes. Seules les empreintes d'état complet ont changé.
 Le CPU aux trois points de contrôle et l'image finale concordent pour chaque reprise.
 
+Le format 105 conserve les deux banques du DMA en écriture. Avant de mettre à jour
+`migration-current.json`, les vingt reprises du lecteur 104 ont reproduit les anciens
+témoins. Les lecteurs 104 et 105 donnent les mêmes empreintes CPU aux trois points de
+contrôle et la même image finale dans les vingt cas. Seules les empreintes d’état complet changent.
+
 Pour reproduire le corpus, compiler chaque tag séparément puis utiliser ses propres binaires.
 
 ```sh

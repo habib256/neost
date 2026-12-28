@@ -359,12 +359,10 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   (Shifter sans netlist). Hatari et MiSTery tiennent. Proposition : tenir sur STE. Le mixage du YM au
   repos est tranché ([B] addendum STE 1989, `DmaSound::lmcYmFactor`). Sources dans
   `src/core/DmaSound.hpp`. À trancher avant toute comparaison de WAV bit à bit.
-- **Préchargement DMA en écriture** · P3 ⏸ source · [F] — `dma.v:277 @ a00deb5b`, modèle comportemental :
-  simple témoin. ST-4081 n'a que le compteur d'adresse (f. 16) ; la FIFO est dans la puce DMA, absente de
-  l'archive ASIC. Tranche : netlist du DMA.
-- **FIFO DMA double en écriture** · P3 ⭘ · [A] rapporté — C. Zietz (chzsoft.de, 28 déc. 2025, analyseur logique sur STE) et
-  J. Cwik (févr. 2025, photos de la puce) : deux FIFO de 16 octets, 32 octets lus d'avance. NeoST en a une. Ne se voit que si
-  un programme relit l'adresse DMA pendant une écriture. Demande une seconde FIFO dans l'état sauvegardé.
+- **Préchargement DMA en écriture** · P3 ⏸ matériel · [A/F] — [STE et Gigafile](docs/SILICIUM_MESURES.md#dma-et-acsi),
+  32 octets lus avant la commande ACSI, modélisés sur STE depuis le 2026-12-28. Reste à dater BGACK par rapport à
+  SCREG, à tester l’adresse reprogrammée après le compteur et la relève des deux banques sur disquette.
+  Sonder FCS, BGACK et DRQ sur STE puis sur ST avant d’étendre le modèle.
 - **WRITE TRACK / READ TRACK sur ST et STX** · P3 ⭘ · [F] Mesurer la position de la
   marque après WRITE SECTOR sur une piste aux écarts atypiques et le comportement
   lorsque les données recouvrent l’ID suivant ou franchissent l’index. Comparer les
@@ -384,7 +382,7 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   permettent d’étudier le préchargement. Pour trancher le décompte, relever $FF8606 bit 1
   pendant une écriture de deux secteurs sur ST ou retrouver le schéma du C025913.
 - **WD1772, restes de l'audit** · P3 ⭘ · [B] contre [D] — marqués `⚠ [B]` dans `src/io/Fdc.cpp` : $Dx annulé si une commande suit à moins de 16 µs. Deux écarts voulus protègent de vrais programmes : TR/SR écrits pendant BUSY (Delirious Demo IV) et commande remplacée pendant BUSY (Overdrive Demos). La fiche WD1772-02 (1986, p. 1-29, 1-31, 1-42) confirme ces trois écarts. Même document, p. 1-28 : WPRT est échantillonné à la réception de la commande, NeoST le relit à chaque octet.
-- **DMA du ST, restes** · P3 ⏸ matériel · [B] contre [C] — bit 2 de `$FF8606` : _Data Request Inactive_ (HW Spec 1986, p. PDF 30), 0 chez NeoST parce que le diagnostic Field Service l'attend et qu'un STF ne le montre à 1 que quelques cycles ([A] rapporté, Hatari `fdc.c:5046-5050`) ; deux FIFO de 16 octets (Guide ACSI 1991 p. 11), une seule modélisée ; code d'erreur ACSI `$01` = « No Index » (p. 38), rendu pour un secteur introuvable.
+- **DMA du ST, restes** · P3 ⏸ matériel · [B] contre [C] — bit 2 de `$FF8606` : _Data Request Inactive_ (HW Spec 1986, p. PDF 30), 0 chez NeoST parce que le diagnostic Field Service l'attend et qu'un STF ne le montre à 1 que quelques cycles ([A] rapporté, Hatari `fdc.c:5046-5050`) ; deux FIFO de 16 octets (Guide ACSI 1991 p. 11), préchargement initial limité au STE ; code d'erreur ACSI `$01` = « No Index » (p. 38), rendu pour un secteur introuvable.
 - **DMA du Falcon : broches et retenue** · P3 ⏸ matériel · [B] SDMA.TXT l. 599-645 — `$FF860F` rend le latch écrit à la place des
   broches DISKCHNG, MDET1 et MDET2, et son bit 3 (DMA occupé) reste à 0. Tranche : lire `$FF860E` sur un Falcon, disquette DD puis
   HD, et pendant un transfert. [F] Vidage d'un nombre impair d'octets par le bit 5 de `$FF8606`.
@@ -429,7 +427,8 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 
 - **SCC, restes** · P3 ⭘ — délai de détection de BREAK et garde WR3 Rx Enable (le test « I SCC » du diagnostic s'en sert),
   autres fonctions de WR7', série hôte, X21, alignement de l'émetteur sur le récepteur et formats discordants. En SDLC,
-  relever sur TT le résidu et les derniers bits d'une trame coupée par `/SYNC`, la phase de la DPLL et la position
+  relever sur TT la position du front `/SYNC` dans le flux et les derniers bits remis en FIFO lors de cette coupure,
+  la phase de la DPLL et la position
   exacte de l'abandon. La FIFO de statut et le débit nominal de la DPLL ne sont émulés que sur la voie A du TT.
 - **RTC, restes** · P3 ⏸ matériel · [F] — registre TEST (« LSI inspection », fiche EK-086-9908) et minuit en 12 heures (00 ici ; le RP5C62, puce voisine, compte 12). Tranche : un relevé sur RP5C15.
 - **SCC du Mega STE, attentes à 16 MHz** · P3 ⏸ matériel · [B] déduit — les équations de la PAL UA03 donnent trois attentes de
@@ -1277,8 +1276,10 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   3. Modéliser la carte CT60/CT63 selon le guide de Czuba [B] : plan mémoire, flash, SPD et bascule 030/060 ; vérifier le démarrage du CT60 TOS, puis dater les accès à la carte mère sur une carte réelle [F]. Cible demandée par l'auteur (2026-12-12) : une vraie CT60/CT63, avec ses registres, son horloge réglable, sa NVRAM et sa SDRAM, à la place du « Falcon + 68040 générique ». Dépend de l'étape 1, donc de Moira.
 - **Partage de la ST-RAM du Falcon : restes** · P3 ⏸ matériel · [F → A] — la vidéo et le rafraîchissement suivent depuis le
   2026-12-28 la [loi du retard](docs/BUS_FALCON_MESURES.md#loi-du-retard) relevée sur un Falcon ([A]). Restent : la gigue du
-  rafraîchissement (28 horloges au plus), la phase des pages de 4 Kio ([essai](docs/BUS_FALCON_MESURES.md#essai-discriminant-sur-la-base-vidéo)),
-  et l'avance de la première rafale sur DE. Tranché par une capture portant DE, VREQ, VLD, BGACK et AS.
+  rafraîchissement hors vidéo ([A] [les retards de plus de trois horloges suivent VLD en VGA](docs/BUS_FALCON_MESURES.md#rafraîchissement-après-un-chargement-vidéo)),
+  la phase des pages de 4 Kio ([essai](docs/BUS_FALCON_MESURES.md#essai-discriminant-sur-la-base-vidéo))
+  et le délai variable entre VREQ et RAS. [A] L’[avance de la première demande](docs/BUS_FALCON_MESURES.md#dates-des-demandes)
+  sur DE est mesurée en RGB, VGA et monochrome. Pour dater son service, relever ensemble DE, VREQ, VLD, RAS, CPUCLK et AS.
 - **CoreMark du Falcon** · P2 ◐ · [A] rapporté — il manque environ 5 % à 8 et 16 MHz dans les modes à plans, 2 % en True Color
   ([mesures](docs/PERFORMANCE.md#recouvrement-des-instructions-du-68030)). L'écart est du côté du 68030, pas du bus. Pistes [F] : MULS.W
   à 27 horloges, recouvrement des lectures. Le moniteur des deux relevés est déduit ; leurs auteurs le trancheraient.
@@ -1299,7 +1300,7 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   l'écriture, 19 pixels après DE en 256 couleurs et 1 en couleurs directes ([A] [relevé](docs/ATARI_FORUM_MESURES.md#fronts-du-videl-en-rgb)). Que
   l'écriture agisse sur ce pixel même est déduit ; une ligne à la géométrie propre (LWD ou HHT changé en cours de trame) garde sa fin.
   Tranché par un raster vertical filmé ou capturé.
-- **Cycles de bus du 68030 sur le Falcon et le TT** · P2 ◐ · [F → A/B] — Dater sur Falcon la ROM (U56-3/4), les E/S (DTACK du COMBEL et du MFP ; GAL lues, `F030_GALs_Amsdon.zip`) et le port DSP. Lockup fournit un flux graphique pour relever HEN, DSACK0 et les données du port à la suite du correctif de prélecture HTDE. Sur TT, dater les rafales TT-RAM (U111/U112), la ROM, les E/S et les tranches ST-RAM hors affichage. Mesurer aussi l’attente MFP et PSG, estimée à 500 ns, et la phase de l’horloge E de l’ACIA. Confronter les boucles au matériel ou aux équations des GAL et préserver le calage d’Entracte. [Banc](tools/run_bus030_bench.py)
+- **Cycles de bus du 68030 sur le Falcon et le TT** · P2 ◐ · [F → A/B] — [A] Sur Falcon, [minimum de quatre horloges au VIDEL](docs/BUS_FALCON_MESURES.md#acquittement-des-registres-du-videl) et [espacement de DSACK0 sur un long](docs/BUS_FALCON_MESURES.md#chemin-du-dsp-et-horloges). Dater la ROM (U56-3/4), les autres E/S (DTACK du COMBEL et du MFP) et le premier acquittement du port DSP. Lockup fournit un flux graphique pour relever HEN, DSACK0 et les données du port à la suite du correctif de prélecture HTDE. Sur TT, dater les rafales TT-RAM (U111/U112), la ROM, les E/S et les tranches ST-RAM hors affichage. Mesurer aussi l’attente MFP et PSG, estimée à 500 ns, et la phase de l’horloge E de l’ACIA. Confronter les boucles au matériel ou aux équations des GAL et préserver le calage d’Entracte. [Banc](tools/run_bus030_bench.py)
 - **68030 : durée réelle des multiplications et divisions** · P3 ⭘ · [F] — les autres familles, MUL.L et DIV suivent le tableau du manuel depuis le 2026-12-27 ([noyau](extern/moira/NEOST_VENDOR.md)), mais il ne donne là que des maxima (§ 11.6.8, renvoi « + »). MUL.W vaut 27 horloges, entre les 28 du manuel et les 26 d'un Falcon de série pour MULU #2 ([A] rapporté, NemBench 2.1). Tranché par une boucle de MULU, MULS, DIVU et DIVS à opérandes choisis, chronométrée sur un Falcon. Pour CAS2, CHK2 et les exceptions de CHK, mesurer aussi les durées réelles selon les opérandes, le manuel ne donnant que les maxima (§ 11.6.16).
 - **Écart CoreMark du TT en ST-RAM** · P2 ◐ — [A] CoreMark « TT, ran from ST-RAM » 8,70, NeoST 10,554 sous EmuTOS (+21,3 %) et 8,449 sous TOS 3.06 UK avec le lanceur officiel (−2,9 %) ; [A] NemBench, TT de dexterslab, lp, Moulinaie et Cyprian : ST-RAM 7,867 Mo/s en lecture et en écriture. Le banc NemBench donne 7,876 Mo/s en lecture et en écriture et 3,947 en copie, à 0,12 % près du fer. Comparer sur TT les [sondes de pile et de données](docs/PERFORMANCE.md#influence-de-la-pile-et-des-données), avec la même ROM et les mêmes caches.
 - **TT030 et Falcon030 hors du bureau : essais réels** · P3 ⭘ — proposés depuis le 2026-12-04 par l'APK, la page web, la borne et tous les paquets, avec l'EmuTOS 512 Kio ([guide](docs/FALCON_BRINGUP.md#interfaces)). Restent :

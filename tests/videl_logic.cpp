@@ -466,6 +466,31 @@ void testRamSharing() {
                        got[i], m.us[i] - 0.13, m.us[i] + 0.13);
     }
 
+    // [A] redpixel p486145, MONO. Les deux demandes précèdent même le début de la ligne du modèle.
+    // Retirer les quatre horloges de service supposées [F] pour comparer VREQ à DE.
+    {
+        Videl mono;
+        program(mono, kMono, Videl::Monitor::Mono);
+        int64_t now = 0;
+        mono.setBeamClock([&] { return now; });
+        mono.beginFrame(kBusPal);
+        const auto& timing = mono.frameTiming();
+        const int64_t de = 2 * (int64_t(timing.dispStartLine + 20) * timing.cyclesPerLine + timing.lineStartCycle);
+        std::vector<double> advance;
+        int prev = 0;
+        for (int tick = -140; tick < 0; ++tick) {
+            now = (de + tick) / 2;
+            const int wait = mono.ramWait16((de + tick) & 1, 0, 1);
+            if (wait > prev) advance.push_back((4 - tick) * 1e6 / (2.0 * kBusPal));
+            prev = wait;
+        }
+        check("mono : deux rafales avant DE", int64_t(advance.size()), 2);
+        if (advance.size() == 2) {
+            checkRange("mono : avance de VREQ 1 en µs", advance[0], 6.44, 6.57);
+            checkRange("mono : avance de VREQ 2 en µs", advance[1], 4.76, 4.90);
+        }
+    }
+
     // Blitter en HOG pendant l'affichage 640 x 480 x 256 en VGA : 8 619 164 CPUCLK pour 1 048 576 accès.
     Videl v;
     program(v, kVga[8], Videl::Monitor::Vga);

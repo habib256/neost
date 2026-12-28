@@ -1587,7 +1587,7 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 104; // v104 : SCC synchrone bit à bit ; v103 : anti-rebond des manettes en $14 ; v102 : délai de CLI du 6301 ; v101 : SRAM du DSP coupées après RESET ; v100 : verrous VGA de Nova, v99 : écrans fVDI et Nova
+static constexpr uint16_t kStateVersion = 105; // v105 : préchargement du DMA du STE ; v104 : SCC synchrone bit à bit ; v103 : anti-rebond des manettes en $14 ; v102 : délai de CLI du 6301 ; v101 : SRAM du DSP coupées après RESET ; v100 : verrous VGA de Nova, v99 : écrans fVDI et Nova
 // v98 : échéance du front de TAI sur STE et Mega STE
 static bool supportedStateVersion(uint16_t version) {
     return version >= 91 && version <= kStateVersion;
@@ -1927,7 +1927,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     ikbd.serialize(ar, version >= 96, version >= 102, version >= 103); mapAt("midi",    ar.saveSize());
     midi.serialize(ar);     mapAt("rtc",     ar.saveSize());
     rtc.serialize(ar);      mapAt("fdc",     ar.saveSize());
-    fdc.serialize(ar, machineType_ == MachineType::Tt);
+    fdc.serialize(ar, machineType_ == MachineType::Tt, version >= 105);
     mapAt("scc", ar.saveSize());   // inclut l'ACSI
     scc.serialize(ar, version >= 104);                          // SCC Z85C30
     if (ar.loading() && version < 101) scc.alignModemInputs();  // CTS sans appareil (cf. Scc::getCTS)

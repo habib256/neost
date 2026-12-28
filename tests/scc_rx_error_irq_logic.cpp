@@ -40,6 +40,18 @@ bool testSccRxErrorIrq() {
         const uint8_t rxPending = channel ? 4 : 0x20;
         const uint8_t specialVector = channel ? 0xa6 : 0xae;
         const uint8_t ordinaryVector = channel ? 0xa4 : 0xac;
+        ErrorIrqRig polled(channel);
+        polled.write(1, 0);
+        polled.overflow();
+        check(polled.vector() == ordinaryVector && !polled.pending() && !polled.scc.irqActive(),
+              "polling RR2B sees ordinary data without raising RX IP");
+        polled.pop(); polled.pop();
+        check(polled.vector() == specialVector && !polled.pending() && !polled.scc.irqActive(),
+              "polling RR2B reports overrun without raising RX IP");
+        polled.write(9, 0x19);
+        check(polled.vector() == (channel ? 0xe0 : 0xf0), "polled vector follows status high");
+        polled.pop();
+        check(polled.vector() == 0xe0 && !polled.pending(), "drained FIFO restores idle vector");
         rig.overflow();
         check(rig.scc.irqActive() && rig.pending() == rxPending, "full FIFO requests RX interrupt");
         check(rig.pop() == 1 && rig.pop() == 2, "overrun preserves oldest two characters");

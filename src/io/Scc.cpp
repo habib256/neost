@@ -58,8 +58,11 @@ constexpr uint32_t INT_RX_OVERRUN = 1u << 1, INT_RX_FRAMING = 1u << 2,
 // inversé sur le fil. Le reste $1D0F du manuel est réfléchi ici ($F0B8).
 constexpr size_t kSdlcMaxBytes = 16383;
 constexpr size_t kSdlcMaxBits = kSdlcMaxBytes * 10 + 32;
-constexpr uint8_t kSdlcFlag = 0x7e, kSdlcResidue = 0x06;
-// RR1 D1 et D2 ne marquent jamais un caractère dans la file RX interne.
+constexpr uint8_t kSdlcFlag = 0x7e;
+// [B] Zilog UM010902-0609 pp.123,179-180 : RR1 D3-D1 selon le nombre de bits
+// d'information après le dernier octet entier, réception à huit bits.
+constexpr uint8_t kSdlcResidue[] = {3, 7, 0, 4, 2, 6, 1, 5};
+// Les marqueurs de la file RX interne n'ont jamais EOF.
 constexpr uint16_t kRxFlag = 0x100, kRxAbort = 0x200;
 constexpr uint16_t kAbortCount = 1, kAbortEnds = 2, kAbortFollowedByFlag = 4;
 uint16_t sdlcCrcBit(uint16_t crc, bool bit) {
@@ -269,9 +272,8 @@ void Scc::onBrgEvent(int c) {
 //     entrées ouvertes n'est pas donnée. CTS y est prise au repos, DCD présente comme avant.
 //     Tranché par : RR0 de la voie A lu sur un Falcon sans câble LAN.
 // [D] Hatari scc.c:811,837 @ f0736b24 — cts = dcd = 1 sans TTY : écart voulu.
-// [F] Prise de bouclage Field Service branchée (setLoopback) : CTS
-// suit la sortie /RTS réelle et DCD suit DTR (WR5 bit7) du MÊME canal — c'est ce que le
-// test « I SCC » du diagnostic MegaSTE bascule pour détecter la prise. Cf. Scc.hpp.
+// [B] Bouclage Falcon : le diagnostic Atari 1.21 (SCC.S, sccmc et sccmcl) vérifie
+// DTR→DCD sur les deux canaux, RTS→CTS sur B. Limites de l'extrapolation dans Scc.hpp.
 uint16_t Scc::getCTS(int c) const {
     return extLoopback_ ? (chn_[c].rtsAsserted ? 1 : 0) : (cablePlugged(c) ? 1 : 0);
 }
@@ -638,11 +640,18 @@ void Scc::updateRR0(int c) {
 uint8_t Scc::getVectorStatus() {
     // [B] UM0109 WR9 p.161 : codes de statut 0-7 ; p.41 : priorité A avant B, puis Rx, Tx, Ext.
     // [B] UM0109 p.44 : en mode No Vector, le vecteur ne change plus avant Reset IUS : le statut suit l'IUS.
-    // ⚠ [B] UM0109 WR1 p.145 : RX désarmé, une condition spéciale donne encore son vecteur dans
-    //    RR2. Ici sans IP RX, RR2B ne la montre pas. Écart non corrigé.
     uint8_t status, mask;
     // ius_ a l'ordre des bits de RR3 (cf. Scc.hpp).
-    const uint8_t rr3 = ((chn_[0].WR[9] & WR9_NV) && ius_) ? ius_ : chn_[0].RR[3];
+    uint8_t rr3 = ((chn_[0].WR[9] & WR9_NV) && ius_) ? ius_ : chn_[0].RR[3];
+    // [B] UM0109 pp.46-47,145 et AMD Am85C30 § 3.6.1 : en scrutation (WR1 D4-D3
+    // à zéro), RR2B signale le caractère en tête et sa condition spéciale sans
+    // poser d'IP dans RR3. Une FIFO vide ne suffit pas, même si RR1 garde l'erreur.
+    // [F] Priorité à une interruption réelle en cas de concurrence, à vérifier sur TT.
+    if (!rr3) {
+        for (int c = 0; c < 2; ++c)
+            if (!(chn_[c].WR[1] & 0x18) && chn_[c].rxFifoCount)
+                rr3 |= c ? RR3_RX_IP_B : RR3_RX_IP_A;
+    }
     if (rr3 & RR3_RX_IP_A) {
         mask = specialMask(0);
         // [B] UM0109 RR1 p.178-179 : les bits d'erreur RX vivent dans RR1 (tester RR0 prenait
@@ -823,7 +832,7 @@ void Scc::serialWriteByte(int c, uint8_t v) {
         // remplissage sans fin.
         if (sync_[c].tx >= TX_SYNC_LOW && sync_[c].fills > 2) return;
     } else if (ch.WR[14] & 0x10) deliverByte(c, v, parity);
-    // [F] Prise de bouclage externe (Field Service) : TxD revient sur RxD du même canal. Cf. Scc.hpp.
+    // [B] Atari Falcon 1.21, SCC.S, sccasn : retour sur le même canal des octets $00 à $FF.
     else if (extLoopback_) deliverByte(c, v, parity);
     if (sink_ && !extLoopback_) sink_(c, v);
 }
@@ -935,7 +944,7 @@ bool Scc::queueSdlcFrame(const std::vector<uint8_t>& bits, bool local) {
         }
     }
     if (bytes.size() > kSdlcMaxBytes ||
-        (!abort && (!closingFlag || bitCount != 0 || bytes.size() < 3))) return false;
+        (!abort && (!closingFlag || bytes.size() < 3))) return false;
     // [B] Zilog UM010902-0609 p.121 : WR3 D1 limite la comparaison de
     // l'adresse programmée au demi-octet fort. L'adresse globale est $FF.
     const uint8_t addressMask = (ch.WR[3] & WR3_SYNC_LOAD_INHIBIT) ? 0xf0 : 0xff;
@@ -945,10 +954,18 @@ bool Scc::queueSdlcFrame(const std::vector<uint8_t>& bits, bool local) {
     if (abort) {
         bytes.push_back(abort | (addressed ? kAbortCount : 0));
     } else if (addressed) {
-        // [B] UM0109 p.124 : le 85C30 reçoit le premier octet FCS et six
-        // bits du deuxième. Le statut CRC vaut seulement avec EOF.
-        bytes.back() &= 0x3f;
-        bytes.back() |= (RR1_EOF_SDLC | (crc == 0xf0b8 ? 0 : RR1_CRC_FRAMING)) << 8;
+        // [B] UM0109 pp.123-124 : les deux derniers bits du FCS participent au
+        // contrôle mais ne passent pas en FIFO. Avec deux bits en attente le
+        // dernier octet est donc déjà complet. Les positions inutiles restent à zéro.
+        if (bitCount > 2) {
+            if (bytes.size() == kSdlcMaxBytes) return false;
+            bytes.push_back(byte & ((1u << (bitCount - 2)) - 1));
+        } else {
+            bytes.back() &= 0xffu >> (2 - bitCount);
+        }
+        // D3-D1 internes du symbole EOF : longueur brute modulo huit. Zéro
+        // conserve le codage des trames entières déjà en file dans les sauvegardes.
+        bytes.back() |= (RR1_EOF_SDLC | (bitCount << 1) | (crc == 0xf0b8 ? 0 : RR1_CRC_FRAMING)) << 8;
     }
     const size_t pending = sdlc_.rxBytes.size() - sdlc_.rxOffset;
     if (pending + (pending != 0) + bytes.size() > 2 * kSdlcMaxBytes) return false;
@@ -1018,10 +1035,11 @@ void Scc::advanceSdlcRx() {
         ++sdlc_.rxCount;
         sdlc_.rxOverrun |= ch.rxFifoCount == 3;
         if (status & RR1_EOF_SDLC) {
-            ch.RR[1] = uint8_t((ch.RR[1] & ~0x0e) | kSdlcResidue);
-            finishSdlcRxCount(kSdlcResidue | (status & RR1_CRC_FRAMING));
+            const uint8_t residue = kSdlcResidue[(status >> 1) & 7] << 1;
+            ch.RR[1] = uint8_t((ch.RR[1] & ~0x0e) | residue);
+            finishSdlcRxCount(residue | (status & RR1_CRC_FRAMING));
         }
-        deliverByte(0, uint8_t(symbol), -1, status);
+        deliverByte(0, uint8_t(symbol), -1, status & ~0x0e);
     }
     if (!sdlcRxPending()) {
         sdlc_.rxOffset = 0;
@@ -1550,6 +1568,17 @@ void Scc::writeControl(int c, uint8_t value) {
                 updateIRQ();
             }
         }
+        // [B] UM0109 WR0 p.141 : TX coupé, Reset EOM ne change pas le verrou interne.
+        // L'image External/Status capture pourtant D6 à zéro, même si ce WR0 vient
+        // de libérer l'image précédente par Reset External/Status.
+        if ((value & 0xc0) == 0xc0 && !(ch.WR[5] & WR5_TX_ENABLE) &&
+            (ch.WR[15] & WR15_TX_UNDERRUN_IE) && (!ch.rr0Latched || command == WR0_CMD_RESET_EXT_STATUS)) {
+            ch.RR[0] &= ~RR0_TX_UNDERRUN_EOM;
+            ch.rr0Latched = true;
+            if (ch.WR[1] & WR1_EXT_INT_ENABLE)
+                updateRR3Bit(true, c ? RR3_EXT_IP_B : RR3_EXT_IP_A);
+            updateIRQ();
+        }
         // [B] UM0109 WR0 p.141, p.30 : Point High ajoute 8 ; un seul jeu de bits de pointeur.
         activeReg_ = (value & 7) | (command == 1 ? 8 : 0);
         return;
@@ -1645,6 +1674,8 @@ void Scc::writeControl(int c, uint8_t value) {
         updateRts(c); updateSerial(c); break;
     }
     case 4: {
+        // [B] UM0109 p.179 : en asynchrone le résidu est forcé à 011.
+        if (value & 0x0c) ch.RR[1] = uint8_t((ch.RR[1] & ~0x0e) | 0x06);
         const bool modeChanged = ((oldWr4 ^ value) & 0x3c) || wasSdlc != sdlcMode(c);
         if (modeChanged && (wasSdlc || sdlcMode(c))) {
             sdlc_.txBits.clear();
@@ -1675,12 +1706,14 @@ void Scc::writeControl(int c, uint8_t value) {
         if (modeChanged) { updateRR0(c); updateIRQ(); }
         break;
     }
-    case 5:                                               // RTS/DTR/break : lignes non câblées…
+    case 5: {
+        // [B] UM0109 RR0 D6 p.175 : désactiver le transmetteur réarme EOM.
+        const bool disabled = (oldWr5 & WR5_TX_ENABLE) && !(value & WR5_TX_ENABLE);
+        if (disabled) updateRR0Set(c, RR0_TX_UNDERRUN_EOM);
         { static constexpr uint8_t bits[] = {5,7,6,8}; ch.txBits = bits[(value >> 5) & 3]; }
         updateRts(c); updateSerial(c);
-        // …sauf prise de bouclage branchée : RTS→CTS, DTR→DCD et DTR→/SYNC (DSR)
-        // suivent les sorties physiques, avec fronts ext-status comme sur la vraie prise.
-        // [F] Câblage et mécanisme déduits du test « I SCC », cf. Scc.hpp.
+        // [B] Retour DTR→DCD et, sur B, RTS→CTS et DTR→/SYNC du banc Falcon
+        // (Atari 1.21, SCC.S, lignes 358-412). Pour les autres prises, cf. Scc.hpp.
         // [B] UM0109 WR5 D4 p.153 : SEND BREAK (bit4) force TxD à 0. Bouclé (prise externe ou WR14
         // local), RxD le voit et RR0 bit7 (Break/Abort) suit. C'est LE mécanisme de
         // détection des prises du test « I SCC » du diagnostic MegaSTE (le break
@@ -1701,11 +1734,12 @@ void Scc::writeControl(int c, uint8_t value) {
             }
         }
         if (extLoopback_ && (value & ~oldWr5 & 0x80)) syncPinFell(c);   // DTR revient sur /SYNC
-        if (extLoopback_ || (ch.WR[14] & 0x10)) {
+        if (disabled || extLoopback_ || (ch.WR[14] & 0x10)) {
             updateRR0(c);
             updateIRQ();
         }
         break;
+    }
     case 8: writeDataReg(c, value); break;
     case 11:
         updateBrg(c); updateSerial(c);

@@ -177,6 +177,10 @@ du bus vidéo et du BLITTER — BMODE 4, VLD 30, VREQ 60, BR 116, DTACK 119, AS
 | [p486444](https://www.atari-forum.com/viewtopic.php?p=486444#p486444) et [p486989](https://www.atari-forum.com/viewtopic.php?p=486989#p486989) | Le mode RGB au démarrage reste incertain. Le second écran blanc à bordures noires a été acquis sans sonde 25 MHz, avec filtrage sauf sur le 32 MHz. |
 | [p487008](https://www.atari-forum.com/viewtopic.php?p=487008#p487008), [p487010](https://www.atari-forum.com/viewtopic.php?p=487010#p487010) et [rectificatif](https://www.atari-forum.com/viewtopic.php?p=487025#p487025) | Bureau noir, bordures blanches, **640 × 200 × 256 non entrelacé** malgré « 640x400 » dans le nom. ijor lit G5 bas pendant 640 cycles sur la plupart des lignes. Le blanking reste à mesurer. |
 
+Sur le même Falcon, la [prise MONO du test mémoire](BUS_FALCON_MESURES.md#dates-des-demandes)
+place la première demande vidéo 6,500 à 6,508 µs avant DE [A]. La phase du service
+mémoire reste inconnue sur cette prise.
+
 ### Fronts du VIDEL en RGB
 
 [A] Falcon030 de redpixel, 12 octobre 2025, analyse numérique locale des quatre dernières
