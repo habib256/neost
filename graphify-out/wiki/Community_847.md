@@ -1,27 +1,25 @@
 # Community 847
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **NetDiskNotice.hpp** (6 connections) — `src/gui/NetDiskNotice.hpp`
-- **NetDiskNotice.hpp** (5 connections) — `src/gui/NetDiskNotice.hpp`
-- **App** (2 connections) — `src/gui/NetDiskNotice.hpp`
-- **ConfigUi** (2 connections) — `src/gui/NetDiskNotice.hpp`
-- **Machine** (2 connections) — `src/gui/NetDiskNotice.hpp`
+- **Checks** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **count** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NetDiskNotice.hpp`
+- `tests/fdc_force_interrupt_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

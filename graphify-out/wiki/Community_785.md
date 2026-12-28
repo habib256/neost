@@ -1,42 +1,34 @@
 # Community 785
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
-- **CompanionContents** (7 connections) — `src/io/StxImage.hpp`
-- **vector** (7 connections)
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **.baseBytes()** (2 connections) — `src/io/StxImage.hpp`
-- **data** (2 connections) — `src/io/StxImage.hpp`
-- **bytes** (1 connections) — `src/io/StxImage.hpp`
-- **present** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
+- **FalconAudio** (15 connections) — `src/core/AudioMix.hpp`
+- **function** (1 connections)
+- **audioIn** (1 connections) — `src/core/AudioMix.hpp`
+- **crossbar** (1 connections) — `src/core/AudioMix.hpp`
+- **lineIn** (1 connections) — `src/core/AudioMix.hpp`
+- **output** (1 connections) — `src/core/AudioMix.hpp`
+- **t0** (1 connections) — `src/core/AudioMix.hpp`
+- **t1** (1 connections) — `src/core/AudioMix.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (5 shared connections)
-- [Community 152](Community_152.md) (2 shared connections)
-- [Community 698](Community_698.md) (2 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
-- [Community 855](Community_855.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 683](Community_683.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 782](Community_782.md) (1 shared connections)
-- [Community 551](Community_551.md) (1 shared connections)
-- [Community 579](Community_579.md) (1 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 711](Community_711.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/core/AudioMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (81%)
-- INFERRED: 5 (19%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

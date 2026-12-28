@@ -1,37 +1,40 @@
 # Community 48
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.cr()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.send()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.count()** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **pair** (1 connections)
-- **vector** (1 connections)
-- **Ikbd** (1 connections)
+- **Rig** (10 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **mfp_rx_overrun_logic.cpp** (6 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **testMfpRxOverrun()** (5 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **Checks** (4 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **.clearPending()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **main()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **.equal()** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **count** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **failures** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
-- **got** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **k** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **m** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **s** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **live** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **mfp** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **route** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **scheduler** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (4 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 756](Community_756.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_framing_logic.cpp`
+- `tests/mfp_rx_overrun_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 21 (91%)
+- INFERRED: 2 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,32 +1,53 @@
 # Community 394
 
-> 6 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **Delta.c** (5 connections) — `extern/lzma/Delta.c`
-- **Delta_Decode()** (3 connections) — `extern/lzma/Delta.c`
-- **Delta_Encode()** (3 connections) — `extern/lzma/Delta.c`
-- **Byte** (3 connections)
-- **Delta.h** (3 connections) — `extern/lzma/Delta.h`
-- **Delta_Init()** (2 connections) — `extern/lzma/Delta.c`
+- **joy_core()** (14 connections) — `tools/run_libretro.py`
+- **press()** (14 connections) — `tools/run_libretro.py`
+- **case_ikbd_real_joystick()** (12 connections) — `tools/run_libretro.py`
+- **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
+- **case_input_devices()** (7 connections) — `tools/run_libretro.py`
+- **case_input_keys()** (7 connections) — `tools/run_libretro.py`
+- **joy_log()** (7 connections) — `tools/run_libretro.py`
+- **case_input_direction_routes()** (6 connections) — `tools/run_libretro.py`
+- **case_input_ports()** (6 connections) — `tools/run_libretro.py`
+- **case_input_profile()** (6 connections) — `tools/run_libretro.py`
+- **case_performance_counters()** (6 connections) — `tools/run_libretro.py`
+- **keyboard_modifiers()** (6 connections) — `tools/run_libretro.py`
+- **osk_flags()** (6 connections) — `tools/run_libretro.py`
+- **case_input_generic_analog()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_shared_key()** (5 connections) — `tools/run_libretro.py`
+- **descriptor()** (5 connections) — `tools/run_libretro.py`
+- **fire()** (5 connections) — `tools/run_libretro.py`
+- **case_keyboard_shared_sources()** (4 connections) — `tools/run_libretro.py`
+- **case_keyboard_alias()** (3 connections) — `tools/run_libretro.py`
+- **case_playlist_hotkey_single_image()** (3 connections) — `tools/run_libretro.py`
+- **show_performance()** (2 connections) — `tools/run_libretro.py`
+- **shift()** (1 connections) — `tools/run_libretro.py`
+- **text_mask()** (1 connections) — `tools/run_libretro.py`
+- **Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste…** (1 connections) — `tools/run_libretro.py`
+- **Le clavier et un bouton de manette tiennent la même touche Atari.** (1 connections) — `tools/run_libretro.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 74](Community_74.md) (2 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
-- [Community 356](Community_356.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
+- [Community 646](Community_646.md) (23 shared connections)
+- [Community 86](Community_86.md) (9 shared connections)
+- [Community 222](Community_222.md) (6 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
+- [Community 723](Community_723.md) (2 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/Delta.c`
-- `extern/lzma/Delta.h`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 95 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,25 +4,23 @@
 
 ## Key Concepts
 
-- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
-- **encode()** (2 connections) — `src/io/Mc146818.hpp`
-- **encodeHour()** (2 connections) — `src/io/Mc146818.hpp`
-- **alarmMatches()** (1 connections) — `src/io/Mc146818.hpp`
-- **periodicTicks()** (1 connections) — `src/io/Mc146818.hpp`
+- **retro_audio_callback** (5 connections) — `src/libretro/libretro.h`
+- **retro_audio_callback_t** (1 connections)
+- **retro_audio_set_state_callback_t** (1 connections)
+- **callback** (1 connections) — `src/libretro/libretro.h`
+- **set_state** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Mc146818.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

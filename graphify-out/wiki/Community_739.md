@@ -1,32 +1,29 @@
 # Community 739
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
-- **w()** (4 connections) — `tools/make_overscan_lr.py`
-- **dbra()** (3 connections) — `tools/make_overscan_lr.py`
-- **lea_pc()** (3 connections) — `tools/make_overscan_lr.py`
-- **bra_s()** (2 connections) — `tools/make_overscan_lr.py`
-- **l()** (2 connections) — `tools/make_overscan_lr.py`
-- **label()** (2 connections) — `tools/make_overscan_lr.py`
-- **wsum()** (2 connections) — `tools/make_overscan_lr.py`
+- **CPpmd7_Context_** (7 connections) — `extern/lzma/Ppmd7.h`
+- **CPpmd7_Context_Ref** (1 connections)
+- **NumStats** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Suffix** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Union2** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Union4** (1 connections) — `extern/lzma/Ppmd7.h`
+- **UInt16** (1 connections)
 
 ## Relationships
 
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 562](Community_562.md) (1 shared connections)
+- [Community 305](Community_305.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_overscan_lr.py`
+- `extern/lzma/Ppmd7.h`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

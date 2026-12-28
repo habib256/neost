@@ -1,57 +1,69 @@
 # Community 207
 
-> 23 nodes
+> 60 nodes
 
 ## Key Concepts
 
-- **HayesModem.cpp** (41 connections) — `src/net/HayesModem.cpp`
-- **.sendResult()** (13 connections) — `src/net/HayesModem.hpp`
-- **.execute()** (12 connections) — `src/net/HayesModem.hpp`
-- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
-- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::pollRing()** (8 connections) — `src/net/HayesModem.cpp`
-- **.dropIncoming()** (7 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::hangUp()** (7 connections) — `src/net/HayesModem.cpp`
-- **string** (7 connections)
-- **dial_** (6 connections) — `src/net/HayesModem.hpp`
-- **.sendInfo()** (6 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::answer()** (6 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::dtrDropped()** (6 connections) — `src/net/HayesModem.cpp`
-- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
-- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (4 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::sendConnect()** (4 connections) — `src/net/HayesModem.cpp`
-- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
-- **.hangUp()** (3 connections) — `src/net/HayesModem.hpp`
-- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::~HayesModem()** (3 connections) — `src/net/HayesModem.cpp`
-- **Result** (2 connections)
+- **HeatMapView.hpp** (51 connections) — `src/core/HeatMapView.hpp`
+- **HeatMapView.hpp** (46 connections) — `src/core/HeatMapView.hpp`
+- **Server.cpp** (35 connections) — `src/headless/Server.cpp`
+- **HeatMapWindowState.hpp** (24 connections) — `src/gui/HeatMapWindowState.hpp`
+- **HeatReport.hpp** (19 connections) — `src/headless/HeatReport.hpp`
+- **png_logic.cpp** (18 connections) — `tests/png_logic.cpp`
+- **HeatMap.hpp** (14 connections) — `src/core/HeatMap.hpp`
+- **WatchSpec.hpp** (13 connections) — `src/core/WatchSpec.hpp`
+- **Png.hpp** (10 connections) — `src/util/Png.hpp`
+- **makeDisk()** (9 connections) — `src/util/SpectrumDisk.cpp`
+- **SpectrumDisk.cpp** (8 connections) — `src/util/SpectrumDisk.cpp`
+- **Spec** (6 connections) — `src/core/WatchSpec.hpp`
+- **testStructure()** (6 connections) — `tests/png_logic.cpp`
+- **ComposeTap** (5 connections) — `src/core/HeatMapView.hpp`
+- **Rgb** (5 connections) — `src/core/HeatMapView.hpp`
+- **CellSpan** (5 connections) — `src/core/HeatMapView.hpp`
+- **WatchSpan** (5 connections) — `src/core/HeatMapView.hpp`
+- **testEdges()** (5 connections) — `tests/png_logic.cpp`
+- **testPng()** (5 connections) — `tests/png_logic.cpp`
+- **make_disk.cpp** (5 connections) — `tools/paint512/make_disk.cpp`
+- **Scheduler** (4 connections) — `src/core/HeatMap.hpp`
+- **parse()** (4 connections) — `src/core/WatchSpec.hpp`
+- **parseHex()** (4 connections) — `src/core/WatchSpec.hpp`
+- **check()** (4 connections) — `tests/png_logic.cpp`
+- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (21 shared connections)
-- [Community 56](Community_56.md) (19 shared connections)
-- [Community 170](Community_170.md) (7 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 69](Community_69.md) (3 shared connections)
-- [Community 196](Community_196.md) (3 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 690](Community_690.md) (2 shared connections)
-- [Community 777](Community_777.md) (2 shared connections)
-- [Community 778](Community_778.md) (1 shared connections)
-- [Community 576](Community_576.md) (1 shared connections)
-- [Community 705](Community_705.md) (1 shared connections)
+- [Community 67](Community_67.md) (31 shared connections)
+- [Community 899](Community_899.md) (23 shared connections)
+- [Community 46](Community_46.md) (19 shared connections)
+- [Community 52](Community_52.md) (13 shared connections)
+- [Community 757](Community_757.md) (11 shared connections)
+- [Community 162](Community_162.md) (10 shared connections)
+- [Community 18](Community_18.md) (8 shared connections)
+- [Community 221](Community_221.md) (7 shared connections)
+- [Community 146](Community_146.md) (5 shared connections)
+- [Community 551](Community_551.md) (5 shared connections)
+- [Community 897](Community_897.md) (4 shared connections)
+- [Community 741](Community_741.md) (4 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `src/core/HeatMap.hpp`
+- `src/core/HeatMapView.hpp`
+- `src/core/WatchSpec.hpp`
+- `src/gui/HeatMapWindowState.hpp`
+- `src/headless/HeatReport.hpp`
+- `src/headless/Server.cpp`
+- `src/util/Png.hpp`
+- `src/util/SpectrumDisk.cpp`
+- `src/util/SpectrumDisk.hpp`
+- `tests/png_logic.cpp`
+- `tools/paint512/make_disk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 95 (80%)
-- INFERRED: 24 (20%)
+- EXTRACTED: 281 (99%)
+- INFERRED: 4 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

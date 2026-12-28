@@ -191,6 +191,30 @@ void testFalconOperands() {
     expect(d[7] - d[6] == 2, "Falcon : MOVEM.W, un registre de plus = 4 horloges", d[7] - d[6]);
 }
 
+void testFalconVidelBus() {
+    // [A] redpixel, Falcon030 à 16 MHz, Atari-Forum p484031 et p484047, captures 4 à 6.
+    // Minimum de quatre CPUCLK entre AS descendants en lecture comme en écriture.
+    // Les adresses ne sont pas sondées. On choisit ici la palette pour exercer le port
+    // de 16 bits sans changer le mode vidéo. Un long de plus vaut deux transferts.
+    Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    m.bus.rom = romWith({
+        0x46FC, 0x2700,                     // move #$2700,sr
+        0x11FC, 0x0021, 0x8007,             // move.b #$21,$ffff8007.w
+        0x41F9, 0x00FF, 0x9800,             // lea $ff9800,a0
+        0x4CD0, 0x0001, 0x4CD0, 0x0003,     // movem.l (a0),d0 puis d0-d1
+        0x48D0, 0x0001, 0x48D0, 0x0003,     // movem.l d0 puis d0-d1,(a0)
+        0x60FE
+    });
+    m.bus.romBase = 0xE00000;
+    m.freezeHostClocks();
+    m.reset();
+    stepTimes(m, 3);
+    const auto d = stepTimes(m, 4);
+    expect(m.cpu.pc() == 0xE00050, "Falcon VIDEL : fin des MOVEM", m.cpu.pc());
+    expect(d[1] - d[0] == 4, "Falcon VIDEL : lecture de deux mots en huit horloges", d[1] - d[0]);
+    expect(d[3] - d[2] == 4, "Falcon VIDEL : écriture de deux mots en huit horloges", d[3] - d[2]);
+}
+
 void testFalconFullFormatCache() {
     // Remise du cache de données sur le calcul d'adresse (patch NeoST de readOp) : une
     // horloge pour une queue de 1 ou 2, rien pour une queue nulle.
@@ -651,16 +675,19 @@ void testFalconDspWordRead() {
     expect(pair == 11, "Falcon 16 MHz : deux mots du DSP vers la RAM en 22 horloges", pair);
 }
 
-// En cache d’instructions, deux MOVE.W D0,(A0) vers TXM/TXL coûtent chacun
-// 3 horloges de table + 3 + 3 sur le port − 2 déjà comptées, soit 7 horloges.
-void testFalconDspWordWrite() {
+// [A] Nimbench, cache I actif : 7 et 13 horloges par MOVE.W et MOVE.L.
+// [A] DSACK0_stock.jpeg : trois intervalles d'environ 187 ns lors d'une écriture
+// longue (docs/BUS_FALCON_MESURES.md). Le test porte sur le coût cumulé.
+void testFalconDspWrite(bool longword) {
+    const uint16_t address = longword ? 0xA204 : 0xA206;
+    const uint16_t move = longword ? 0x2080 : 0x3080;
     Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
     m.bus.rom = romWith({
         0x46FC, 0x2700,                     // move #$2700,sr
         0x11FC, 0x0021, 0x8007,             // Falcon 16 MHz
         0x7001, 0x4E7B, 0x0002,             // cache d’instructions seul
-        0x41F8, 0xA206, 0x7201,             // lea $ffffa206.w,a0 ; moveq #1,d1
-        0x3080, 0x3080,                     // move.w d0,(a0) deux fois
+        0x41F8, address, 0x7201,            // lea adresse.w,a0 ; moveq #1,d1
+        move, move,                         // move.w ou move.l d0,(a0) deux fois
         0x51C9, 0xFFFA, 0x60FE,             // dbf d1,boucle ; bra *
     });
     m.bus.romBase = 0xE00000;
@@ -668,7 +695,9 @@ void testFalconDspWordWrite() {
     m.reset();
     stepTimes(m, 6 + 3);
     const auto d = stepTimes(m, 2);
-    expect(d[0] + d[1] == 7, "Falcon 16 MHz : deux écritures de mot depuis D0 vers le DSP en 14 horloges", d[0] + d[1]);
+    const int64_t clocks = 2 * (d[0] + d[1]);
+    expect(clocks == (longword ? 26 : 14), longword ? "Falcon DSP : deux MOVE.L en 26 horloges"
+                                                   : "Falcon DSP : deux MOVE.W en 14 horloges", clocks);
 }
 
 // Après le premier tour le code est en cache. Chaque tour lit ensuite les deux
@@ -790,6 +819,7 @@ int testBus030Cycles() {
     testFalcon();
     testFalconCacheCase();
     testFalconOperands();
+    testFalconVidelBus();
     testFalconFullFormatCache();
     testFalconFullFormatWordDisplacement();
     testFalconFieaCache();
@@ -801,7 +831,8 @@ int testBus030Cycles() {
     testFalconFamilies();
     testFalconCasMovesChk();
     testFalconDspWordRead();
-    testFalconDspWordWrite();
+    testFalconDspWrite(false);
+    testFalconDspWrite(true);
     testFalconDspStreamResume();
     testTt();
     return g_fail;

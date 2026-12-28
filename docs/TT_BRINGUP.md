@@ -631,6 +631,21 @@ bouclage et la reprise d’une trame RX en cours. Une trame interrompue
 conserve les octets déjà assemblés et inscrit leur nombre dans le FIFO de
 statut. Le premier zéro après l’abort efface Abort. En SDLC ordinaire, le drapeau suivant quitte Hunt.
 
+**Fin sur drapeau, réception à huit bits.** [B] Zilog *SCC/ESCC User Manual* UM010902-0609,
+pp. 123–124 et 179–180, SHA-256 `2a13683ee0e4…`. Le nombre de bits du champ d’information
+après débourrage détermine RR1 D3–D1. Le CRC porte sur les seize bits du FCS, dont seuls
+les quatorze premiers atteignent la FIFO du Z85C30. Les bits utiles sont à droite.
+
+| Bits d’information modulo huit | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| RR1 D3–D1 | 011 | 111 | 000 | 100 | 010 | 110 | 001 | 101 |
+| Bits transférés dans le dernier octet, FCS compris | 6 | 7 | 8 | 1 | 2 | 3 | 4 | 5 |
+
+Le banc `tests/tt_sdlc_logic.cpp` vérifie les huit colonnes et le compteur de la FIFO de statut.
+Avec deux bits supplémentaires, il inverse aussi le dernier bit du FCS avant la sauvegarde.
+À la reprise, les octets lus restent identiques et RR1 signale l’erreur.
+Ces résultats supposent que le drapeau de fin est connu bit par bit.
+
 En SDLC à synchronisation externe (WR4 D7–D2 = 111100), un front descendant de `/SYNC` déclenche la réception
 ou termine la trame en cours ([B] UM010902-0609 p. 151 et AMD Am85C30, 07513D, 1992, § 4.10.2.5.1).
 Après un abandon, le récepteur attend un nouveau front. Les drapeaux déjà en file ne le remplacent pas.

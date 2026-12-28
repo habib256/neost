@@ -1,59 +1,42 @@
 # Community 545
 
-> 85 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
-- **Source** (52 connections) — `src/core/Scheduler.hpp`
-- **.scanNextDue()** (9 connections) — `src/core/Scheduler.hpp`
-- **.syncTo()** (9 connections) — `src/core/Scheduler.hpp`
-- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
-- **.setDispatchHooks()** (5 connections) — `src/core/Scheduler.hpp`
-- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
-- **function** (5 connections)
-- **.ctz64()** (4 connections) — `src/core/Scheduler.hpp`
-- **.runBlitterTo()** (4 connections) — `src/core/Scheduler.hpp`
-- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
-- **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
-- **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
-- **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
-- **.setEndSlice()** (2 connections) — `src/core/Scheduler.hpp`
-- **Callback** (2 connections)
-- **endSlice_** (2 connections) — `src/core/Scheduler.hpp`
-- **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
-- **rollCb_** (2 connections) — `src/core/Scheduler.hpp`
-- **SRC_COUNT** (2 connections) — `src/core/Scheduler.hpp`
-- **.Scheduler()** (1 connections) — `src/core/Scheduler.hpp`
-- **array** (1 connections)
-- **armed_** (1 connections) — `src/core/Scheduler.hpp`
-- **cb_** (1 connections) — `src/core/Scheduler.hpp`
-- **dispatchBegin_** (1 connections) — `src/core/Scheduler.hpp`
-- *... and 60 more nodes in this community*
+- **Pending** (12 connections) — `src/gui/TosInstall.cpp`
+- **RomInstall** (8 connections) — `src/core/FirmwareCatalog.hpp`
+- **string** (2 connections)
+- **vector** (1 connections)
+- **copy** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **ok** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **target** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **why** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **error** (1 connections) — `src/gui/TosInstall.cpp`
+- **from** (1 connections) — `src/gui/TosInstall.cpp`
+- **machines** (1 connections) — `src/gui/TosInstall.cpp`
+- **open** (1 connections) — `src/gui/TosInstall.cpp`
+- **plan** (1 connections) — `src/gui/TosInstall.cpp`
+- **rom** (1 connections) — `src/gui/TosInstall.cpp`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (24 shared connections)
-- [Community 7](Community_7.md) (11 shared connections)
-- [Community 6](Community_6.md) (7 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 542](Community_542.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 843](Community_843.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
+- [Community 415](Community_415.md) (2 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 889](Community_889.md) (1 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Scheduler.hpp`
+- `src/core/FirmwareCatalog.hpp`
+- `src/gui/TosInstall.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 132 (90%)
-- INFERRED: 15 (10%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

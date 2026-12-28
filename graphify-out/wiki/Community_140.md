@@ -1,59 +1,56 @@
 # Community 140
 
-> 53 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **run_cdrom.py** (32 connections) — `tools/run_cdrom.py`
-- **iso_image()** (15 connections) — `tools/run_cdrom.py`
-- **main()** (15 connections) — `tools/run_cdrom.py`
-- **scsi_cart()** (15 connections) — `tools/run_cdrom.py`
-- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
-- **atapi_cart()** (10 connections) — `tools/run_cdrom.py`
-- **Cart** (9 connections) — `tools/run_cdrom.py`
-- **audio_track()** (8 connections) — `tools/run_cdrom.py`
-- **.copy()** (8 connections) — `tools/run_cdrom.py`
-- **.lea()** (7 connections) — `tools/run_cdrom.py`
-- **audio_body()** (6 connections) — `tools/run_cdrom.py`
-- **iso_walk()** (6 connections) — `tools/run_cdrom.py`
-- **judge()** (6 connections) — `tools/run_cdrom.py`
-- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
-- **judge_sound()** (6 connections) — `tools/run_cdrom.py`
-- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
-- **.mark()** (5 connections) — `tools/run_cdrom.py`
-- **default_body()** (5 connections) — `tools/run_cdrom.py`
-- **read_wav()** (5 connections) — `tools/run_cdrom.py`
-- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
-- **both16()** (4 connections) — `tools/run_cdrom.py`
-- **both32()** (4 connections) — `tools/run_cdrom.py`
-- **.data()** (4 connections) — `tools/run_cdrom.py`
-- **dir_record()** (4 connections) — `tools/run_cdrom.py`
-- **case_playlist_cd_without_drive()** (4 connections) — `tools/run_libretro.py`
-- *... and 28 more nodes in this community*
+- **VideoRecorder** (36 connections) — `src/gui/VideoRecorder.hpp`
+- **.failed()** (4 connections) — `src/gui/VideoRecorder.hpp`
+- **.file()** (3 connections) — `src/gui/VideoRecorder.hpp`
+- **VideoRecorder::stop()** (3 connections) — `src/gui/VideoRecorder.cpp`
+- **.stop()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **.bytes()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **.repeated()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **.~VideoRecorder()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **string** (2 connections)
+- **.run()** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **atomic** (1 connections)
+- **condition_variable** (1 connections)
+- **deque** (1 connections)
+- **mutex** (1 connections)
+- **thread** (1 connections)
+- **base_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **den_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **framesDue_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **h_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **mutex_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **num_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **queue_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **quit_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **rate_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **samples_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 204](Community_204.md) (13 shared connections)
-- [Community 646](Community_646.md) (10 shared connections)
-- [Community 3](Community_3.md) (9 shared connections)
-- [Community 562](Community_562.md) (6 shared connections)
-- [Community 118](Community_118.md) (4 shared connections)
-- [Community 327](Community_327.md) (3 shared connections)
-- [Community 783](Community_783.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
+- [Community 541](Community_541.md) (7 shared connections)
+- [Community 867](Community_867.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 695](Community_695.md) (1 shared connections)
+- [Community 325](Community_325.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_cdrom.py`
-- `tools/run_libretro.py`
+- `src/gui/VideoRecorder.cpp`
+- `src/gui/VideoRecorder.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 132 (89%)
-- INFERRED: 17 (11%)
+- EXTRACTED: 40 (89%)
+- INFERRED: 5 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

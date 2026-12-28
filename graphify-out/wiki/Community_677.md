@@ -1,45 +1,69 @@
 # Community 677
 
-> 9 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
-- **.rdStePads()** (7 connections) — `src/core/Bus.hpp`
-- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
-- **Socle matériel (2026-12-04)** (4 connections) — `docs/FALCON_BRINGUP.md`
-- **.rdFalconCfg()** (3 connections) — `src/core/Bus.hpp`
-- **2026-12-10 — Bus errors du TT et du Falcon rejoués, sources de grade A recensées** (2 connections) — `CHANGELOG.md`
-- **Sources et usages dans NeoST** (2 connections) — `docs/HARDWARE_SOURCES.md`
-- **Blitter** (1 connections) — `docs/MAME_DIVERGENCES.md`
-- **Écarts qu'une source de rang supérieur tranche** (1 connections) — `docs/MAME_DIVERGENCES.md`
+- **.hardReset()** (58 connections) — `src/core/Machine.hpp`
+- **LanguageMenu** (16 connections) — `src/gui/LanguageMenu.hpp`
+- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
+- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
+- **LanguageChoice** (10 connections) — `src/core/TosLanguage.hpp`
+- **scanRoms()** (10 connections) — `src/gui/ConfigWindow.cpp`
+- **string** (10 connections)
+- **loadRtcFromConfig()** (9 connections) — `src/gui/App.cpp`
+- **snapshotRtc()** (9 connections) — `src/gui/App.cpp`
+- **tosPaths()** (9 connections) — `src/gui/ConfigWindow.cpp`
+- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (8 connections) — `docs/IMPLEMENTED.md`
+- **falconBootRezUi()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **pickRomForMachine()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **scanTosImages()** (6 connections) — `src/gui/ConfigWindow.cpp`
+- **distinctRomsDir()** (5 connections) — `src/gui/ConfigWindow.cpp`
+- **pickRomForPreset()** (5 connections) — `src/gui/ConfigWindow.cpp`
+- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.processIack()** (4 connections) — `src/io/Scc.hpp`
+- **.reset()** (4 connections) — `src/io/Scu.hpp`
+- **Machine** (4 connections)
+- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.syncState()** (3 connections) — `src/io/Scu.hpp`
+- **falconRezLabel()** (3 connections) — `src/gui/ConfigWindow.cpp`
+- **vector** (3 connections)
+- **falconRezMode()** (2 connections) — `src/gui/ConfigWindow.cpp`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 756](Community_756.md) (4 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 264](Community_264.md) (2 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 225](Community_225.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 480](Community_480.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 537](Community_537.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 418](Community_418.md) (17 shared connections)
+- [Community 67](Community_67.md) (15 shared connections)
+- [Community 541](Community_541.md) (12 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 371](Community_371.md) (6 shared connections)
+- [Community 71](Community_71.md) (5 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 163](Community_163.md) (3 shared connections)
+- [Community 818](Community_818.md) (2 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/FALCON_BRINGUP.md`
-- `docs/HARDWARE_SOURCES.md`
-- `docs/MAME_DIVERGENCES.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
 - `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/core/TosLanguage.hpp`
+- `src/gui/App.cpp`
+- `src/gui/ConfigWindow.cpp`
+- `src/gui/ConfigWindow.hpp`
+- `src/gui/LanguageMenu.hpp`
+- `src/io/Scc.hpp`
+- `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (60%)
-- INFERRED: 10 (40%)
+- EXTRACTED: 90 (47%)
+- INFERRED: 103 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

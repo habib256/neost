@@ -1,61 +1,61 @@
 # Community 160
 
-> 50 nodes
+> 51 nodes
 
 ## Key Concepts
 
-- **StateSlots.cpp** (48 connections) — `src/gui/StateSlots.cpp`
-- **App** (17 connections)
-- **loadQuickState()** (16 connections) — `src/gui/AppLoop.cpp`
-- **string** (16 connections)
-- **handleQuickState()** (15 connections) — `src/gui/AppLoop.cpp`
-- **noteStateSaved()** (12 connections) — `src/gui/StateSlots.cpp`
-- **.lastStateError()** (11 connections) — `src/core/Machine.hpp`
-- **consumeSessionRequests()** (11 connections) — `src/gui/AppLoop.cpp`
-- **saveQuickState()** (11 connections) — `src/gui/AppLoop.cpp`
-- **stateSlotPath()** (11 connections) — `src/gui/StateSlots.cpp`
-- **autoMediaPicture()** (10 connections) — `src/gui/StateSlots.cpp`
-- **userFileBase()** (10 connections) — `src/gui/StateSlots.cpp`
-- **writeScreenPng()** (10 connections) — `src/gui/StateSlots.cpp`
-- **Card** (9 connections) — `src/gui/StateSlots.cpp`
-- **passBreak()** (9 connections) — `src/gui/AppLoop.cpp`
-- **mediaPicturePath()** (8 connections) — `src/gui/StateSlots.cpp`
-- **sidecar()** (8 connections) — `src/gui/StateSlots.cpp`
-- **Picture** (7 connections) — `src/gui/StateSlots.cpp`
-- **drawStatesWindow()** (7 connections) — `src/gui/StateSlots.cpp`
-- **loadCard()** (7 connections) — `src/gui/StateSlots.cpp`
-- **mediaPicture()** (7 connections) — `src/gui/StateSlots.cpp`
-- **stateSetupPath()** (7 connections) — `src/gui/StateSlots.cpp`
-- **userDir()** (7 connections) — `src/gui/StateSlots.cpp`
-- **stateSlotSummary()** (6 connections) — `src/gui/StateSlots.cpp`
-- **subject()** (6 connections) — `src/gui/StateSlots.cpp`
-- *... and 25 more nodes in this community*
+- **Panels.cpp** (30 connections) — `src/gui/Panels.cpp`
+- **UserLayouts.cpp** (23 connections) — `src/gui/UserLayouts.cpp`
+- **Store** (15 connections) — `src/gui/UserLayouts.hpp`
+- **Snapshot** (15 connections) — `src/gui/UserLayouts.hpp`
+- **App** (14 connections)
+- **string** (12 connections)
+- **startUserLayouts()** (10 connections) — `src/gui/Panels.cpp`
+- **Undo** (8 connections) — `src/gui/UserLayouts.hpp`
+- **.save()** (8 connections) — `src/gui/UserLayouts.hpp`
+- **applyUserLayout()** (8 connections) — `src/gui/Panels.cpp`
+- **captureLayout()** (8 connections) — `src/gui/Panels.cpp`
+- **layoutMenuItems()** (8 connections) — `src/gui/Panels.cpp`
+- **saveUserLayout()** (8 connections) — `src/gui/Panels.cpp`
+- **.load()** (7 connections) — `src/gui/UserLayouts.hpp`
+- **deleteUserLayout()** (7 connections) — `src/gui/Panels.cpp`
+- **previousLayout()** (7 connections) — `src/gui/Panels.cpp`
+- **userLayoutNames()** (7 connections) — `src/gui/Panels.cpp`
+- **parse()** (7 connections) — `src/gui/UserLayouts.cpp`
+- **trim()** (7 connections) — `src/gui/UserLayouts.cpp`
+- **validName()** (7 connections) — `src/gui/UserLayouts.cpp`
+- **.remove()** (6 connections) — `src/gui/UserLayouts.hpp`
+- **drawLayoutDialogs()** (6 connections) — `src/gui/Panels.cpp`
+- **rememberCurrent()** (6 connections) — `src/gui/Panels.cpp`
+- **pathOf()** (6 connections) — `src/gui/UserLayouts.cpp`
+- **.swap()** (5 connections) — `src/gui/UserLayouts.hpp`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (18 shared connections)
-- [Community 541](Community_541.md) (14 shared connections)
-- [Community 392](Community_392.md) (9 shared connections)
-- [Community 94](Community_94.md) (7 shared connections)
-- [Community 843](Community_843.md) (7 shared connections)
-- [Community 899](Community_899.md) (7 shared connections)
-- [Community 120](Community_120.md) (6 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 49](Community_49.md) (5 shared connections)
-- [Community 4](Community_4.md) (4 shared connections)
+- [Community 541](Community_541.md) (18 shared connections)
+- [Community 67](Community_67.md) (10 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
 - [Community 98](Community_98.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 596](Community_596.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 96](Community_96.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/StateSlots.cpp`
+- `src/gui/Panels.cpp`
+- `src/gui/UserLayouts.cpp`
+- `src/gui/UserLayouts.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 165 (73%)
-- INFERRED: 61 (27%)
+- EXTRACTED: 154 (88%)
+- INFERRED: 22 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

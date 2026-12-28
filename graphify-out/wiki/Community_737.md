@@ -1,32 +1,33 @@
 # Community 737
 
-> 8 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **testFdcTrackIdLocation()** (6 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **trackImage()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.equal()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
+- **epoch** (1 connections) — `src/core/Cpu68k.cpp`
+- **kLenSlots** (1 connections) — `src/core/Cpu68k.cpp`
+- **len** (1 connections) — `src/core/Cpu68k.cpp`
+- **pc** (1 connections) — `src/core/Cpu68k.cpp`
+- **pending** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotExt** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotLen** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotOp** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotPc** (1 connections) — `src/core/Cpu68k.cpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_track_id_location_logic.cpp`
+- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

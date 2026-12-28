@@ -1,37 +1,38 @@
 # Community 483
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **BeamPosition** (20 connections) — `src/core/BeamPos.hpp`
-- **cycle** (1 connections) — `src/core/BeamPos.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/BeamPos.hpp`
-- **deEnd** (1 connections) — `src/core/BeamPos.hpp`
-- **deStart** (1 connections) — `src/core/BeamPos.hpp`
-- **displayLines** (1 connections) — `src/core/BeamPos.hpp`
-- **drawnRows** (1 connections) — `src/core/BeamPos.hpp`
-- **firstDisplayLine** (1 connections) — `src/core/BeamPos.hpp`
-- **frames** (1 connections) — `src/core/BeamPos.hpp`
-- **hasCycle** (1 connections) — `src/core/BeamPos.hpp`
-- **line** (1 connections) — `src/core/BeamPos.hpp`
-- **linesPerFrame** (1 connections) — `src/core/BeamPos.hpp`
-- **valid** (1 connections) — `src/core/BeamPos.hpp`
+- **GlScreen** (13 connections) — `src/gui/StScreenView.hpp`
+- **.blitTexFullscreen()** (5 connections) — `src/gui/StScreenView.hpp`
+- **.drawFullscreen()** (2 connections) — `src/gui/StScreenView.hpp`
+- **.init()** (2 connections) — `src/gui/StScreenView.hpp`
+- **.update()** (2 connections) — `src/gui/StScreenView.hpp`
+- **GLuint** (2 connections)
+- **h** (1 connections) — `src/gui/StScreenView.hpp`
+- **stretch** (1 connections) — `src/gui/StScreenView.hpp`
+- **sx** (1 connections) — `src/gui/StScreenView.hpp`
+- **sy** (1 connections) — `src/gui/StScreenView.hpp`
+- **tex** (1 connections) — `src/gui/StScreenView.hpp`
+- **w** (1 connections) — `src/gui/StScreenView.hpp`
 
 ## Relationships
 
-- [Community 438](Community_438.md) (5 shared connections)
-- [Community 889](Community_889.md) (2 shared connections)
-- [Community 843](Community_843.md) (1 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamPos.hpp`
+- `src/gui/StScreenView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (84%)
+- INFERRED: 3 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

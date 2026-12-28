@@ -1,19 +1,15 @@
 # Community 321
 
-> 32 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **WorkstationBoot** (22 connections) — `src/WorkstationBoot.hpp`
+- **WorkstationShutdown** (22 connections) — `src/WorkstationBoot.hpp`
 - **WebWorkstation** (12 connections) — `src/web/main_web.cpp`
-- **Stage** (10 connections) — `src/WorkstationBoot.hpp`
-- **.booting()** (5 connections) — `src/WorkstationBoot.hpp`
-- **.onFrame()** (3 connections) — `src/WorkstationBoot.hpp`
-- **.step()** (3 connections) — `src/WorkstationBoot.hpp`
-- **.label()** (2 connections) — `src/WorkstationBoot.hpp`
-- **.remember()** (2 connections) — `src/WorkstationBoot.hpp`
+- **Phase** (8 connections) — `src/WorkstationBoot.hpp`
 - **.start()** (2 connections) — `src/WorkstationBoot.hpp`
-- **.stop()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.beforeFrame()** (1 connections) — `src/WorkstationBoot.hpp`
+- **.seconds()** (1 connections) — `src/WorkstationBoot.hpp`
 - **boot** (1 connections) — `src/web/main_web.cpp`
 - **clean** (1 connections) — `src/web/main_web.cpp`
 - **fast** (1 connections) — `src/web/main_web.cpp`
@@ -23,20 +19,24 @@
 - **shutT0** (1 connections) — `src/web/main_web.cpp`
 - **t0** (1 connections) — `src/web/main_web.cpp`
 - **userInput** (1 connections) — `src/web/main_web.cpp`
-- **kGuardSeconds** (1 connections) — `src/WorkstationBoot.hpp`
-- **kQuietSeconds** (1 connections) — `src/WorkstationBoot.hpp`
-- **kSteps** (1 connections) — `src/WorkstationBoot.hpp`
-- **last_** (1 connections) — `src/WorkstationBoot.hpp`
-- **lastIde_** (1 connections) — `src/WorkstationBoot.hpp`
-- **quiet_** (1 connections) — `src/WorkstationBoot.hpp`
-- *... and 7 more nodes in this community*
+- **drawn_** (1 connections) — `src/WorkstationBoot.hpp`
+- **drawnBefore_** (1 connections) — `src/WorkstationBoot.hpp`
+- **first_** (1 connections) — `src/WorkstationBoot.hpp`
+- **frame_** (1 connections) — `src/WorkstationBoot.hpp`
+- **kAlertSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **kAnswerSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **kSettleSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **Alert** (1 connections) — `src/WorkstationBoot.hpp`
+- **Confirm** (1 connections) — `src/WorkstationBoot.hpp`
+- **Idle** (1 connections) — `src/WorkstationBoot.hpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 381](Community_381.md) (11 shared connections)
+- [Community 608](Community_608.md) (5 shared connections)
+- [Community 556](Community_556.md) (4 shared connections)
 - [Community 437](Community_437.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 - [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
@@ -46,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 43 (86%)
-- INFERRED: 7 (14%)
+- EXTRACTED: 38 (93%)
+- INFERRED: 3 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

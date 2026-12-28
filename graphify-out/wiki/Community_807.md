@@ -1,26 +1,30 @@
 # Community 807
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Layout** (6 connections) — `src/gui/Panels.hpp`
-- **icon** (1 connections) — `src/gui/Panels.hpp`
-- **id** (1 connections) — `src/gui/Panels.hpp`
-- **label** (1 connections) — `src/gui/Panels.hpp`
-- **tip** (1 connections) — `src/gui/Panels.hpp`
+- **Rig** (9 connections) — `tests/dmasound_microwire_byte_logic.cpp`
+- **Bus** (1 connections)
+- **DmaSound** (1 connections)
+- **Scheduler** (1 connections)
+- **bus** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
+- **live** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
+- **scheduler** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
+- **sound** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/Panels.hpp`
+- `tests/dmasound_microwire_byte_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

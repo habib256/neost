@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **count** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **failures** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **** (4 connections) — `src/io/IpfImage.hpp`
+- **CELL_0** (1 connections) — `src/io/IpfImage.hpp`
+- **CELL_1** (1 connections) — `src/io/IpfImage.hpp`
+- **CELL_WEAK** (1 connections) — `src/io/IpfImage.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_data_crc_write_logic.cpp`
+- `src/io/IpfImage.hpp`
 
 ## Audit Trail
 

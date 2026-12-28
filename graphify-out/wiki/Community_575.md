@@ -1,38 +1,40 @@
 # Community 575
 
-> 11 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **DateTime** (2 connections)
-- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **Rtc** (1 connections)
+- **unicode_core()** (9 connections) — `tools/run_libretro.py`
+- **assert_bars()** (5 connections) — `tools/run_libretro.py`
+- **case_program()** (4 connections) — `tools/run_libretro.py`
+- **case_unicode_program()** (4 connections) — `tools/run_libretro.py`
+- **case_zip_program()** (4 connections) — `tools/run_libretro.py`
+- **case_unicode_archive()** (3 connections) — `tools/run_libretro.py`
+- **case_unicode_floppy()** (3 connections) — `tools/run_libretro.py`
+- **case_unicode_playlist()** (3 connections) — `tools/run_libretro.py`
+- **Le programme généré tourne : ses seize couleurs à l'écran, sans redémarrage.** (1 connections) — `tools/run_libretro.py`
+- **Un jeu GEMDOS zippé : l'arbre extrait une fois, le programme démarre sur C:.** (1 connections) — `tools/run_libretro.py`
+- **Un .TOS démarre seul depuis son dossier, monté en C:.** (1 connections) — `tools/run_libretro.py`
+- **Dossiers system et saves sous un nom non ASCII, médias de même.** (1 connections) — `tools/run_libretro.py`
+- **Disquette à nom accentué et japonais : copie privée sous saves/ non ASCII, état…** (1 connections) — `tools/run_libretro.py`
+- **Liste .m3u non ASCII qui nomme des disquettes non ASCII.** (1 connections) — `tools/run_libretro.py`
+- **Archive .zip non ASCII, disquette non ASCII dedans : extraite sous saves/ non…** (1 connections) — `tools/run_libretro.py`
+- **Programme dans un dossier non ASCII : monté en C:, il démarre.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 102](Community_102.md) (4 shared connections)
-- [Community 70](Community_70.md) (4 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 889](Community_889.md) (1 shared connections)
+- [Community 646](Community_646.md) (10 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/rtc_long_elapsed_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (65%)
-- INFERRED: 9 (35%)
+- EXTRACTED: 28 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

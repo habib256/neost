@@ -1,26 +1,29 @@
 # Community 795
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **retro_message_type** (5 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TYPE_NOTIFICATION** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TYPE_NOTIFICATION_ALT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TYPE_PROGRESS** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TYPE_STATUS** (1 connections) — `src/libretro/libretro.h`
+- **DateTime** (8 connections) — `src/io/Rtc.hpp`
+- **day** (1 connections) — `src/io/Rtc.hpp`
+- **hour** (1 connections) — `src/io/Rtc.hpp`
+- **min** (1 connections) — `src/io/Rtc.hpp`
+- **month** (1 connections) — `src/io/Rtc.hpp`
+- **sec** (1 connections) — `src/io/Rtc.hpp`
+- **wday** (1 connections) — `src/io/Rtc.hpp`
+- **year** (1 connections) — `src/io/Rtc.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

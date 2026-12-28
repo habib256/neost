@@ -351,6 +351,7 @@ Le port est de 8 bits et chaque octet est un cycle de bus du 68030 (`Cpu68k.cpp`
   ajouter les attentes au temps de l'instruction.
 - Sur Falcon030 à 16 MHz, la lecture utilise trois horloges par octet [F]. DSPBench retrouve le débit brut mesuré sur mots de 16 et 24 bits. [A] Les [captures de Badwolf](SILICIUM_MESURES.md#port-hôte-du-falcon) montrent AS, DL1AS, DSPDS et DSPCS ensemble. Il manque R/W, l’adresse et DSACK0 pour attribuer les durées à chaque transfert.
 - À 16 MHz, les écritures MOVE.B/W/L Dn,(An) vers les données du DSP utilisent trois horloges par octet. Pour les MOVE.W indirects vers TXM/TXL, une lecture physique de ST-RAM juste avant l’écriture permet aussi ce coût. Les autres écritures conservent cinq horloges au premier octet puis quatre aux suivants. Cette répartition reste estimée [F]. Dans un flux de MOVE.W (An)+,(Am), la lecture du second mot de la même entrée du cache D peut recouvrir deux horloges de préparation au niveau du 68030 [F]. DSPBench atteint 2,337 Mo/s et le cas 5 restitue les 200 mots dans l’ordre. À 8 MHz et sur la carte 040, le port compte toujours cinq horloges par octet.
+- [A] Sur [l’oscillogramme de DSACK0](BUS_FALCON_MESURES.md#chemin-du-dsp-et-horloges) du Falcon de série, les trois intervalles entre acquittements d’une écriture longue valent environ 186 ns chacun, compatibles avec trois horloges. La durée du premier accès et le mode d’adressage restent inconnus.
 - Le DSP est rattrapé à chaque octet. Les deux horloges déjà comptées dans la table 68030 sont retranchées une fois par opérande. Il reste à situer DSACK0 par rapport à HEN. [Comparaison des débits et des rafales](PERFORMANCE.md#correction-des-écritures-vers-le-dsp-du-falcon-de-série)
 - Relevés historiques avec le modèle précédent à cinq horloges par octet, en Tc du DSP (32 MHz) par mot :
 
@@ -396,6 +397,10 @@ pour un port étroit). Le paiement a lieu avant l'accès.
 | ACIA clavier et MIDI (6850) | 6 à 13 horloges, fin du cycle sur le front descendant de E | [B] schéma rév. L f. 3 et 13 : E = QC de U67 = CPUCLKB/8, 2 MHz, avec des 68B50 ; [C] U62, U63 et U67 lues dans les puces ; [F] phase de E (`Cpu68k::falconAciaClocks`, 2026-12-27) |
 | Port hôte du DSP | lecture 3, écriture 3 ou 5 puis 4 horloges selon le transfert | [B] minimum 3, répartition [F] ([Port hôte vu du 68030](#port-hôte-vu-du-68030)) |
 | ST-RAM et ROM, processeur à 8 MHz | 4 horloges de 8 MHz | [A] captures de redpixel, ID 8, 9 et 11 ; 3 avant le 2026-12-28 |
+
+[A] Sur les [162 sélections du VIDEL](BUS_FALCON_MESURES.md#acquittement-des-registres-du-videl),
+le minimum entre AS↓ est de quatre horloges en lecture et en écriture. Les intervalles
+de cinq et six horloges gardent la même durée de AS bas.
 
 [B] Le VIDEL retient DTACK pendant ses accès à la ST-RAM (§ 2.1.8). [A] Sur le Falcon
 de Xerus, NemBench mesure en True Color environ 75 % du débit monochrome en lecture,
@@ -1314,7 +1319,9 @@ condition `792-795`) : **rien de cela n'est copié**. EmuTOS
 
 Construire `neost-headless` et le web avec l'archive libre de Lockup. Le banc
 utilise la même ROM EmuTOS 512 Ko, le même disque de démarrage, 14 Mio et le
-moniteur RGB pour le natif et Chrome.
+moniteur RGB pour le natif et le navigateur. Le banc initialise les calendriers
+au 1er janvier 2026 à midi, comme le headless. Les horloges avancent ensuite au
+rythme de la machine. Cette date ne s’applique pas à une session web ordinaire.
 
 ```sh
 node tools/check_web_jspi.mjs --only falcontrace --trace-out /tmp/lockup-traces
@@ -1322,9 +1329,13 @@ node tools/check_web_jspi.mjs --only falcontrace --trace-out /tmp/lockup-traces
 
 Ajouter `--trace-desktop` après compilation de `neost` pour faire tourner le
 frontend de bureau comme référence native. Il démarre avec une configuration
-temporaire. Le test Chromium refait ensuite le démarrage avec un rAF à 30 Hz et
+temporaire. Ajouter `--browser firefox` pour utiliser Firefox au lieu de Chrome.
+Le navigateur refait ensuite le démarrage avec un rAF à 30 Hz et
 des pauses de 95 ms sur le fil principal. Le débit de présentation et les
 sous-alimentations audio proviennent du navigateur et sont rapportés à part.
+`stretchedMs` mesure la durée ajoutée par recouvrement sur la sortie audio.
+Un compteur de coupures nul peut donc accompagner une émulation plus lente
+que le temps réel. Les deux navigateurs du banc tournent en sourdine.
 
 Les traces comparent, pour chaque trame émulée, les dates relatives en cycles
 de bus et les valeurs des écritures VIDEL, des transferts DMA audio et des

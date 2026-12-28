@@ -1,39 +1,40 @@
 # Community 605
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
-- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
-- **.shapeWrites()** (2 connections) — `src/core/YM2149.hpp`
-- **.YmDump()** (2 connections) — `src/headless/YmDump.hpp`
-- **.save()** (2 connections) — `src/headless/YmDump.hpp`
-- **YM2149** (2 connections)
-- **array** (1 connections)
-- **vector** (1 connections)
-- **changed_** (1 connections) — `src/headless/YmDump.hpp`
-- **clock_** (1 connections) — `src/headless/YmDump.hpp`
-- **frames_** (1 connections) — `src/headless/YmDump.hpp`
-- **rate_** (1 connections) — `src/headless/YmDump.hpp`
-- **writes_** (1 connections) — `src/headless/YmDump.hpp`
+- **MoiraInfo_cpp.h** (11 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::availabilityMask()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::isAvailable()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::hasFPU()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Mode** (3 connections)
+- **Moira::getCacrMask()** (2 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasCPI()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasExternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasInternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasMMU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
 
 ## Relationships
 
-- [Community 69](Community_69.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 802](Community_802.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
+- [Community 2](Community_2.md) (7 shared connections)
+- [Community 0](Community_0.md) (3 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 112](Community_112.md) (2 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.hpp`
-- `src/headless/YmDump.hpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraInfo_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 26 (84%)
+- INFERRED: 5 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

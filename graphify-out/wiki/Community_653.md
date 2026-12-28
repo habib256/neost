@@ -1,34 +1,42 @@
 # Community 653
 
-> 10 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **testStxSectorRewrite()** (7 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **main()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **failures** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **Spectrum512.cpp** (42 connections) — `src/util/Spectrum512.cpp`
+- **render()** (9 connections) — `src/util/Spectrum512.cpp`
+- **refineIndices()** (8 connections) — `src/util/Spectrum512.cpp`
+- **latticePoints()** (7 connections) — `src/util/Spectrum512.cpp`
+- **formatTable()** (5 connections) — `src/util/Spectrum512.cpp`
+- **levelColor()** (5 connections) — `src/util/Spectrum512.cpp`
+- **pixelIndex()** (5 connections) — `src/util/Spectrum512.cpp`
+- **scaledLevel()** (5 connections) — `src/util/Spectrum512.cpp`
+- **formatSlot()** (4 connections) — `src/util/Spectrum512.cpp`
+- **levelToByte()** (4 connections) — `src/util/Spectrum512.cpp`
+- **expandPlanes()** (3 connections) — `src/util/Spectrum512.cpp`
+- **unpackSteLevel()** (3 connections) — `src/util/Spectrum512.cpp`
+- **PlaneBytes** (3 connections) — `src/util/Spectrum512.cpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (6 shared connections)
-- [Community 151](Community_151.md) (3 shared connections)
-- [Community 72](Community_72.md) (1 shared connections)
+- [Community 150](Community_150.md) (20 shared connections)
+- [Community 557](Community_557.md) (11 shared connections)
+- [Community 842](Community_842.md) (11 shared connections)
+- [Community 621](Community_621.md) (5 shared connections)
+- [Community 843](Community_843.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 890](Community_890.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_sector_rewrite_logic.cpp`
+- `src/util/Spectrum512.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 73 (94%)
+- INFERRED: 5 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

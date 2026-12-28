@@ -1,25 +1,30 @@
 # Community 878
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **retro_vfs_authorized_location** (4 connections) — `src/libretro/libretro.h`
-- **flags** (1 connections) — `src/libretro/libretro.h`
-- **label** (1 connections) — `src/libretro/libretro.h`
-- **path** (1 connections) — `src/libretro/libretro.h`
+- **MidiAcia.hpp** (13 connections) — `src/io/MidiAcia.hpp`
+- **ACIA_IRQ** (1 connections) — `src/io/MidiAcia.cpp`
+- **ACIA_OVRN** (1 connections) — `src/io/MidiAcia.cpp`
+- **ACIA_PE** (1 connections) — `src/io/MidiAcia.cpp`
+- **ACIA_RDRF** (1 connections) — `src/io/MidiAcia.cpp`
+- **ACIA_TDRE** (1 connections) — `src/io/MidiAcia.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 25](Community_25.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/io/MidiAcia.cpp`
+- `src/io/MidiAcia.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

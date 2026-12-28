@@ -1,31 +1,27 @@
 # Community 858
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **midi_irq_timing_logic.cpp** (7 connections) — `tests/midi_irq_timing_logic.cpp`
-- **Checks** (4 connections) — `tests/midi_irq_timing_logic.cpp`
-- **testMidiIrqTiming()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
-- **main()** (2 connections) — `tests/midi_irq_timing_logic.cpp`
-- **.equal()** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **count** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **failures** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **Entry** (5 connections) — `src/util/AviWriter.hpp`
+- **flags** (1 connections) — `src/util/AviWriter.hpp`
+- **id** (1 connections) — `src/util/AviWriter.hpp`
+- **offset** (1 connections) — `src/util/AviWriter.hpp`
+- **size** (1 connections) — `src/util/AviWriter.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 607](Community_607.md) (1 shared connections)
+- [Community 325](Community_325.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/midi_irq_timing_logic.cpp`
+- `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

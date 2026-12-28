@@ -1,27 +1,29 @@
 # Community 864
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Disque SCSI** (5 connections) — `docs/TT_BRINGUP.md`
-- **Commandes et messages de la cible** (1 connections) — `docs/TT_BRINGUP.md`
-- **Lecteur de CD-ROM** (1 connections) — `docs/TT_BRINGUP.md`
-- **Registre de contrôle du DMAC et cibles multiples** (1 connections) — `docs/TT_BRINGUP.md`
+- **assemble()** (7 connections) — `tools/run_falcon_dsp.py`
+- **emit()** (3 connections) — `tools/run_falcon_dsp.py`
+- **pcrel()** (3 connections) — `tools/run_falcon_dsp.py`
+- **xbios()** (2 connections) — `tools/run_falcon_dsp.py`
+- **Texte du PRG (mots 68000), adresses PC-relatives résolues ici.** (1 connections) — `tools/run_falcon_dsp.py`
 
 ## Relationships
 
-- [Community 286](Community_286.md) (1 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
+- [Community 118](Community_118.md) (2 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/TT_BRINGUP.md`
+- `tools/run_falcon_dsp.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1553,7 +1553,7 @@ uint8_t Mfp::gpipInput() const {
     //    ligne (R4, 4,7 k, schéma 520ST) → 1, conforme à la lecture $E9 ci-dessus. AVEC blitter :
     //    [B] l'INT recopie BUSY (BLiTTER Manual § 4.6, cf. setBlitterLine) → 0 au
     //    repos, 1 pendant le blit. ⚠ [A] tiers : l'inverse sur un STE ou Mega STE à
-    //    blitter intégré (atari-forum p=506829, TODO.md). Non modélisé.
+    //    blitter intégré (NEOST_C302183=1, cf. setBlitterLine).
     //
     // Conséquence (moniteur couleur, CTS/DCD au repos actif à la Hatari) : $FFFA01
     // au repos vaut $F9 sur ST et $F1 sur Mega ST/STE/Mega STE, contre $B1 chez
@@ -1572,7 +1572,7 @@ uint8_t Mfp::gpipInput() const {
     // [F] Bit 3 lu à 1 sur TT, comme si le PAL laissait CLKDIR haute : ses équations manquent.
     //     Tranché par : GPIP lu sur un vrai TT, avec et sans horloge sur SYNCLKI.
     uint8_t v = 0xFF;
-    if (hasBlitter_ && !gpuLine_) v &= ~0x08;   // bit3 : blitter au repos → BAS
+    if (hasBlitter_ && gpuLine_ == invertedGpuPin_) v &= ~0x08;
     bool bit7 = colorMonitor_;                   // moniteur : couleur=1, mono=0
     if (hasDmaSound_) bit7 ^= xsint_;            // STE/Mega STE : XOR ligne XSINT son DMA
     if (!bit7)          v &= ~0x80;              // bit7 = moniteur^XSINT

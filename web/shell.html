@@ -677,6 +677,15 @@
   <script type='text/javascript'>
     var statusEl = document.getElementById('status');
     var canvasEl = document.getElementById('canvas');
+    // GLFW appelle encore setCapture sur mousedown. Limiter la compatibilité au
+    // canvas Firefox et capturer le pointeur dès que son identifiant est connu.
+    if (canvasEl.setCapture && canvasEl.setPointerCapture) {
+      Object.defineProperty(canvasEl, 'setCapture', { value: function () {} });
+      canvasEl.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.isTrusted && !document.pointerLockElement)
+          canvasEl.setPointerCapture(e.pointerId);
+      });
+    }
     // Rend le clavier au ST : à appeler à la fin de CHAQUE gestionnaire de contrôle.
     // Sinon le bouton ou le <select> cliqué garde le focus — Espace/Entrée le
     // réactivent (« Boot from A: » en boucle sur un PRESS SPACE) et les flèches
@@ -1850,11 +1859,7 @@
         romUserChosen = true;
         setStatusOk((demo.link && !demo.id ? 'Floppy: ' : 'Demo: ') + demo.title + (demo.hint ? ' — ' + demo.hint : ''));
       }
-      ensureAudioCtx();  // un seul AudioContext pour la page (son de la machine, lecteur)
-      // Bruits du lecteur : en arrière-plan, une fois la machine partie (rien ne doit
-      // retarder le premier écran) ; chacun joue dès son arrivée.
-      setTimeout(driveLoad, 1000);
-      audioStart();      // branche la sortie son de la machine (YM2149 + DMA STE)
+      audioStart();  // le premier geste peut avoir précédé le chargement
       if (window.neostApplyVolume) neostApplyVolume();   // volume initial du curseur
       if (rewindOn) Module.ccall('neost_set_rewind', null, ['number'], [1]);   // basculé avant la fin du chargement
       if (window.neostApplyJoyDeadzone) neostApplyJoyDeadzone();   // zone morte du curseur
@@ -1958,10 +1963,49 @@
     // le THREAD AUDIO : un à-coup du thread principal — où tournent l'émulation et
     // le rendu — ne coupe plus le son, le coussin l'absorbe). Repli automatique sur
     // ScriptProcessorNode (déprécié, thread principal) pour les navigateurs anciens.
-    var au = { ctx: null, node: null, worklet: false, queue: [], off: 0, queued: 0,
+    var au = { ctx: null, started: false, node: null, worklet: false, queue: [], off: 0, queued: 0,
                cushionFrames: 0, primed: false, fadeLevel: 0, underruns: 0,
                adaptiveRate: !!(demo && demo.adaptiveAudioRate), rate: 1, phase: 0,
                cushionMs: (demo && demo.audioCushionMs) || 90 };
+    // Réserve basse : allonger le son par recouvrement de deux fragments
+    // de forme proche. Même décalage sur les deux canaux. Aucun tampon créé
+    // dans process(), aucun changement de fréquence de la machine.
+    function initStretch(state, rate) {
+      if (!state.adaptiveRate) return;
+      state.fragment = new Float32Array(2 * Math.round(rate * 0.028));
+      state.overlap = Math.round(rate * 0.004);
+      state.repeatLeft = state.blendLeft = state.cooldown = state.stretched = 0;
+    }
+    function prepareStretch(state) {
+      var temp = state.fragment, n = temp.length / 2, overlap = state.overlap;
+      if (state.queued < n) return;
+      // Chercher dans les 28 prochaines ms, même à cheval sur deux blocs.
+      var dst = 0;
+      for (var k = 0; dst < temp.length; k++) {
+        var block = state.queue[k];
+        for (var j = k ? 0 : 2 * state.off; j < block.length && dst < temp.length; j++)
+          temp[dst++] = block[j];
+      }
+      // Distance stéréo sur 4 ms. Limiter le nombre de comparaisons par raccord.
+      var best = Infinity, lag = 0, stride = Math.max(1, Math.floor(overlap / 48));
+      for (var d = n - overlap; d >= 3 * overlap; d--) {
+        var error = 0;
+        for (var i = 0; i < 2 * overlap; i += 2 * stride) {
+          var l = temp[i] - temp[i + 2*d], r = temp[i+1] - temp[i+1 + 2*d];
+          error += l*l + r*r;
+          if (error >= best) break;
+        }
+        if (error < best) { lag = d; best = error; }
+        if (best === 0) break;
+      }
+      // Après chaque répétition, avancer d'au moins une fenêtre de raccord.
+      // Sans nouvel apport la file finit donc toujours par se vider.
+      state.repeatLeft = lag;
+      state.blendLeft = overlap;
+      state.cursor = 0;
+      state.cooldown = overlap;
+      state.stretched += lag;
+    }
     // Même lecture stéréo pour les deux sorties Web Audio. Si la réserve touche
     // à sa fin, rejoindre zéro sur 3 ms, même à cheval sur deux callbacks. À la
     // reprise, remonter progressivement. Pour Lockup, le coussin absorbe les
@@ -1975,6 +2019,16 @@
       var targetRate = state.adaptiveRate
         ? Math.max(0.99, Math.min(1.01, 1 + 0.04 * (state.queued / state.cushionFrames - 0.9))) : 1;
       for (var i = 0; i < left.length; i++) {
+        if (state.fragment && !state.cooldown && !state.repeatLeft && !state.blendLeft &&
+            state.fadeLevel === state.fadeFrames && state.queued < state.cushionFrames * 0.45)
+          prepareStretch(state);
+        if (state.repeatLeft) {
+          left[i] = state.fragment[state.cursor++];
+          right[i] = state.fragment[state.cursor++];
+          state.repeatLeft--;
+          continue;
+        }
+        if (state.cooldown) state.cooldown--;
         if (!state.queued) {
           left.fill(0, i); right.fill(0, i);
           state.primed = false;
@@ -1999,6 +2053,11 @@
           advance = Math.floor(state.phase);
           state.phase -= advance;
         }
+        if (state.blendLeft) {
+          var weight = state.blendLeft-- / state.overlap;
+          l += (state.fragment[state.cursor++] - l) * weight;
+          r += (state.fragment[state.cursor++] - r) * weight;
+        }
         state.fadeLevel = advance >= state.queued ? 0
           : Math.min(state.fadeLevel + 1, state.fadeFrames, state.queued - 1);
         var gain = state.fadeLevel / state.fadeFrames;
@@ -2017,6 +2076,8 @@
     // Code du worklet, injecté en Blob : la démo doit rester un dossier de fichiers
     // statiques (GitHub Pages), sans module séparé à déployer.
     var WORKLET_SRC = [
+      'const initStretch = ' + initStretch.toString() + ';',
+      'const prepareStretch = ' + prepareStretch.toString() + ';',
       'const readStereoQueue = ' + readStereoQueue.toString() + ';',
       'class NeoSTSink extends AudioWorkletProcessor {',
       '  constructor(o) {',
@@ -2027,9 +2088,10 @@
       '    const options = o.processorOptions;',
       '    this.cushionFrames = options.cushion;',
       '    this.adaptiveRate = options.adaptiveRate;',
+      '    initStretch(this, sampleRate);',
       '    this.rate = 1; this.phase = 0; this.rateSlew = 1 / (sampleRate * 0.1);',
       '    this.port.onmessage = (e) => {',
-      '      if (e.data === "flush") { this.queue.length = 0; this.off = 0; this.queued = 0; this.primed = false; this.fadeLevel = 0; this.rate = 1; this.phase = 0; return; }',
+      '      if (e.data === "flush") { this.repeatLeft = this.blendLeft = this.cooldown = 0; this.queue.length = 0; this.off = 0; this.queued = 0; this.primed = false; this.fadeLevel = 0; this.rate = 1; this.phase = 0; return; }',
       '      this.queue.push(e.data); this.queued += e.data.length >> 1;',
       '    };',
       '  }',
@@ -2047,14 +2109,17 @@
       // côté cœur. Toutes les 8 quanta (~21 ms à 48 kHz) — assez frais pour un
       // réglage qui ne bouge que de ±8 échantillons par trame.
       '  tick() {',
-      '    if ((++this.ticks & 7) === 0) this.port.postMessage({ q: this.queued, u: this.underruns });',
+      '    if ((++this.ticks & 7) === 0) this.port.postMessage({ q: this.queued, u: this.underruns, stretched: this.stretched });',
       '  }',
       '}',
       'registerProcessor("neost-sink", NeoSTSink);'
     ].join('\n');
 
     function audioStart() {
-      if (!au.ctx || au.node) return;
+      updateAudioButton();
+      if (!ready || !au.ctx || au.ctx.state !== 'running' || au.started) return;
+      au.started = true;  // addModule est asynchrone, plusieurs gestes peuvent se suivre
+      setTimeout(driveLoad, 1000);
       var rate = au.ctx.sampleRate;
       au.fadeFrames = Math.max(1, Math.round(rate * 0.003));
       au.rateSlew = 1 / (rate * 0.1);
@@ -2072,7 +2137,7 @@
             processorOptions: { cushion: au.cushionFrames, adaptiveRate: au.adaptiveRate }
           });
           node.port.onmessage = function (e) {
-            au.queued = e.data.q; au.underruns = e.data.u;
+            au.stretched = e.data.stretched; au.queued = e.data.q; au.underruns = e.data.u;
             Module.ccall('neost_audio_set_queued', null, ['number', 'number'], [e.data.q, e.data.u]);
           };
           node.connect(au.ctx.destination);
@@ -2092,6 +2157,7 @@
     // file vit alors dans la page et se draine ici.
     function audioStartFallback(rate) {
       if (au.node) return;
+      initStretch(au, rate);
       var node = au.ctx.createScriptProcessor(2048, 0, 2);   // ~43 ms : le thread principal porte AUSSI l'émulation
       node.onaudioprocess = function (e) {
         var L = e.outputBuffer.getChannelData(0), R = e.outputBuffer.getChannelData(1);
@@ -2153,15 +2219,12 @@
     try { if (localStorage.getItem('neost.driveSoundSet') === 'mame') drive.set = 'mame'; } catch (e) {}
     try { if (localStorage.getItem('neost.driveSound') === '0') drive.enabled = false; } catch (e) {}
 
-    // Un SEUL AudioContext pour la page, créé à la demande : au premier geste de
-    // l'utilisateur s'il arrive avant que le module soit prêt (le contexte naît alors
-    // « running »), sinon par driveLoad() — il naît alors « suspended » et attend un
-    // geste (politique d'autoplay des navigateurs).
+    // Seul un geste ouvre ou reprend le contexte partagé par la machine et le lecteur.
     function ensureAudioCtx() {
       if (!au.ctx) {
         try {
           au.ctx = new (window.AudioContext || window.webkitAudioContext)();
-          au.ctx.addEventListener('statechange', updateAudioButton);
+          au.ctx.addEventListener('statechange', audioStart);
           updateAudioButton();
         }
         catch (e) { console.warn('Web Audio unavailable:', e); au.ctx = null; }
@@ -2173,12 +2236,15 @@
     // clavier ou cliquait un bouton restait muet sans savoir pourquoi. Écouteurs
     // permanents (et non « once ») : un navigateur peut re-suspendre le contexte
     // (onglet en arrière-plan, interruption audio sur mobile).
-    function unlockAudio() {
+    function unlockAudio(event) {
+      if (event && !event.isTrusted) return;
       var ctx = ensureAudioCtx();
-      if (ctx && (ctx.state === 'suspended' || ctx.state === 'interrupted')) ctx.resume();
+      if (ctx && (ctx.state === 'suspended' || ctx.state === 'interrupted'))
+        ctx.resume().catch(updateAudioButton);
+      audioStart();
     }
     function updateAudioButton() {
-      document.getElementById('btnEnableAudio').hidden = !au.ctx || au.ctx.state === 'running';
+      document.getElementById('btnEnableAudio').hidden = !ready || !!(au.ctx && au.ctx.state === 'running');
     }
     document.getElementById('btnEnableAudio').addEventListener('click', unlockAudio);
     ['pointerdown', 'pointerup', 'keydown'].forEach(function (t) {
@@ -2190,7 +2256,7 @@
     // nouvel essai au prochain démarrage du moteur.
     // Un échantillon arrivé après un changement de jeu (drive.gen) est jeté.
     function driveLoad() {
-      if (!ensureAudioCtx()) return;
+      if (!au.started) return;
       var set = DRIVE_SETS[drive.set], files = set.files, gen = drive.gen;
       Object.keys(files).forEach(function (k) {
         if (drive.buf[k] || drive.loading[k]) return;
@@ -2272,7 +2338,6 @@
       }
       if (!drive.enabled || !au.ctx) return;
       if (code === 0 && !drive.buf.spin) driveLoad();     // échec précédent : nouvel essai
-      if (au.ctx.state === 'suspended') au.ctx.resume();   // débloque après geste
       switch (code) {
         case 0:                               // moteur ON : spin-up + boucle ronron
           if (!drive.motorSrc) driveOneShot('startup', 1);

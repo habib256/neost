@@ -1,53 +1,37 @@
 # Community 234
 
-> 30 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **DesktopPointer** (26 connections) — `src/util/DesktopPointer.hpp`
-- **Action** (6 connections) — `src/util/DesktopPointer.hpp`
-- **testDesktopMouse()** (5 connections) — `tests/desktop_mouse_logic.cpp`
-- **.button()** (3 connections) — `src/util/DesktopPointer.hpp`
-- **.point()** (3 connections) — `src/util/DesktopPointer.hpp`
-- **deque** (1 connections)
-- **left** (1 connections) — `src/util/DesktopPointer.hpp`
-- **positioned** (1 connections) — `src/util/DesktopPointer.hpp`
-- **right** (1 connections) — `src/util/DesktopPointer.hpp`
-- **x** (1 connections) — `src/util/DesktopPointer.hpp`
-- **y** (1 connections) — `src/util/DesktopPointer.hpp`
-- **barrel** (1 connections) — `src/util/DesktopPointer.hpp`
-- **bufferH** (1 connections) — `src/util/DesktopPointer.hpp`
-- **bufferW** (1 connections) — `src/util/DesktopPointer.hpp`
-- **clicks** (1 connections) — `src/util/DesktopPointer.hpp`
-- **height** (1 connections) — `src/util/DesktopPointer.hpp`
-- **hovered** (1 connections) — `src/util/DesktopPointer.hpp`
-- **left** (1 connections) — `src/util/DesktopPointer.hpp`
-- **leftHeld** (1 connections) — `src/util/DesktopPointer.hpp`
-- **rightHeld** (1 connections) — `src/util/DesktopPointer.hpp`
-- **top** (1 connections) — `src/util/DesktopPointer.hpp`
-- **u0** (1 connections) — `src/util/DesktopPointer.hpp`
-- **u1** (1 connections) — `src/util/DesktopPointer.hpp`
-- **v0** (1 connections) — `src/util/DesktopPointer.hpp`
-- **v1** (1 connections) — `src/util/DesktopPointer.hpp`
-- *... and 5 more nodes in this community*
+- **drawKeyboardWindow()** (9 connections) — `src/gui/KeyboardWindow.cpp`
+- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **drawArrow()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **Machine** (4 connections)
+- **refreshLegends()** (3 connections) — `src/gui/KeyboardWindow.cpp`
+- **isArrow()** (2 connections) — `src/gui/KeyboardWindow.cpp`
+- **ImDrawList** (1 connections)
+- **ImU32** (1 connections)
+- **Machine** (1 connections)
+- **ImVec2** (1 connections)
 
 ## Relationships
 
-- [Community 695](Community_695.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 242](Community_242.md) (4 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
 
 ## Source Files
 
-- `src/util/DesktopPointer.hpp`
-- `tests/desktop_mouse_logic.cpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/gui/KeyboardWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (89%)
-- INFERRED: 4 (11%)
+- EXTRACTED: 21 (72%)
+- INFERRED: 8 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

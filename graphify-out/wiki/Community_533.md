@@ -1,61 +1,62 @@
 # Community 533
 
-> 46 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **Videl.cpp** (70 connections) — `src/core/Videl.cpp`
 - **LineTiming** (29 connections) — `src/core/Videl.hpp`
-- **.renderRow()** (12 connections) — `src/core/Videl.hpp`
+- **.onHbl()** (11 connections) — `src/core/Machine.hpp`
 - **.startLine()** (10 connections) — `src/core/Videl.hpp`
-- **.lineSpan()** (8 connections) — `src/core/Videl.hpp`
-- **Videl::paintBorders()** (8 connections) — `src/core/Videl.cpp`
-- **.logPalette()** (7 connections) — `src/core/Videl.hpp`
 - **.verticalFlags()** (7 connections) — `src/core/Videl.hpp`
 - **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
-- **.lineIsFrame()** (7 connections) — `src/core/Videl.hpp`
-- **fill()** (7 connections) — `src/core/Videl.cpp`
 - **.lineDisplayed()** (6 connections) — `src/core/Videl.hpp`
-- **.paintBorderSpan()** (6 connections) — `src/core/Videl.hpp`
-- **.pictureHorizontalSpan()** (6 connections) — `src/core/Videl.hpp`
 - **VIDEL** (6 connections) — `docs/FALCON_BRINGUP.md`
-- **.lineBordersAsFrame()** (5 connections) — `src/core/Videl.hpp`
 - **.vblAtLine()** (5 connections) — `src/core/Videl.hpp`
-- **.pipelinePixels()** (4 connections) — `src/core/Videl.hpp`
 - **.unitToCycle()** (4 connections) — `src/core/Videl.hpp`
-- **Videl::finishFrame()** (4 connections) — `src/core/Videl.cpp`
-- **.paletteLag()** (4 connections) — `src/core/Videl.hpp`
-- **ceilDiv64()** (4 connections) — `src/core/Videl.cpp`
-- **floorDiv64()** (4 connections) — `src/core/Videl.cpp`
+- **Sonolumineszenz et Electric Night : la VBL du VIDEL au VBB (2026-12-09)** (4 connections) — `docs/CASE_STUDIES.md`
 - **.linePixel()** (3 connections) — `src/core/Videl.hpp`
-- **.liveLinesPerFrame()** (3 connections) — `src/core/Videl.hpp`
-- *... and 21 more nodes in this community*
+- **.linePixels()** (2 connections) — `src/core/Videl.hpp`
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **deEnd** (1 connections) — `src/core/Videl.hpp`
+- **deStart** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **flags** (1 connections) — `src/core/Videl.hpp`
+- **hEnd** (1 connections) — `src/core/Videl.hpp`
+- **hStart** (1 connections) — `src/core/Videl.hpp`
+- **pixDen** (1 connections) — `src/core/Videl.hpp`
+- **pixels** (1 connections) — `src/core/Videl.hpp`
+- **pixNum** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 82](Community_82.md) (32 shared connections)
-- [Community 353](Community_353.md) (26 shared connections)
-- [Community 284](Community_284.md) (12 shared connections)
-- [Community 410](Community_410.md) (8 shared connections)
-- [Community 543](Community_543.md) (5 shared connections)
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 778](Community_778.md) (2 shared connections)
-- [Community 613](Community_613.md) (2 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 846](Community_846.md) (1 shared connections)
+- [Community 353](Community_353.md) (15 shared connections)
+- [Community 82](Community_82.md) (10 shared connections)
+- [Community 284](Community_284.md) (6 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 539](Community_539.md) (4 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
+- [Community 724](Community_724.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 225](Community_225.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/CASE_STUDIES.md`
 - `docs/FALCON_BRINGUP.md`
-- `src/core/Videl.cpp`
+- `src/core/Machine.hpp`
 - `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 142 (78%)
-- INFERRED: 39 (22%)
+- EXTRACTED: 48 (61%)
+- INFERRED: 31 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

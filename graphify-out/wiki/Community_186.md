@@ -1,6 +1,6 @@
 # Community 186
 
-> 52 nodes
+> 58 nodes
 
 ## Key Concepts
 
@@ -18,6 +18,7 @@
 - **Condition** (9 connections) — `src/core/BreakList.hpp`
 - **.breakpointCondition()** (9 connections) — `src/core/Cpu68k.hpp`
 - **BreakCondition** (8 connections) — `src/core/Cpu68k.hpp`
+- **Kind** (8 connections) — `src/core/BreakList.hpp`
 - **.find()** (8 connections) — `src/core/BreakList.hpp`
 - **.setCondition()** (8 connections) — `src/core/BreakList.hpp`
 - **.add()** (8 connections) — `src/headless/Server.cpp`
@@ -28,23 +29,22 @@
 - **.clear()** (6 connections) — `src/core/BreakList.hpp`
 - **Kind** (6 connections)
 - **.forgetStop()** (4 connections) — `src/core/BreakList.hpp`
-- **evalCondition()** (4 connections) — `src/core/BreakList.cpp`
-- *... and 27 more nodes in this community*
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 98](Community_98.md) (28 shared connections)
+- [Community 98](Community_98.md) (26 shared connections)
 - [Community 27](Community_27.md) (20 shared connections)
+- [Community 462](Community_462.md) (8 shared connections)
 - [Community 121](Community_121.md) (7 shared connections)
-- [Community 679](Community_679.md) (6 shared connections)
 - [Community 216](Community_216.md) (5 shared connections)
 - [Community 52](Community_52.md) (5 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 151](Community_151.md) (3 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 349](Community_349.md) (2 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 112](Community_112.md) (1 shared connections)
-- [Community 842](Community_842.md) (1 shared connections)
+- [Community 817](Community_817.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 121 (60%)
-- INFERRED: 80 (40%)
+- EXTRACTED: 128 (62%)
+- INFERRED: 80 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

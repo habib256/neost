@@ -1,78 +1,78 @@
 # Community 899
 
-> 297 nodes
+> 277 nodes
 
 ## Key Concepts
 
-- **cstdio** (349 connections)
-- **vector** (323 connections)
-- **algorithm** (197 connections)
+- **cstdio** (351 connections)
+- **vector** (344 connections)
 - **Machine.hpp** (138 connections) — `src/core/Machine.hpp`
-- **cstring** (135 connections)
-- **Bus.hpp** (115 connections) — `src/core/Bus.hpp`
-- **Mfp.hpp** (110 connections) — `src/io/Mfp.hpp`
-- **filesystem** (109 connections)
-- **memory** (86 connections)
-- **Pacing.hpp** (75 connections) — `src/core/Pacing.hpp`
+- **filesystem** (111 connections)
+- **Mfp.hpp** (108 connections) — `src/io/Mfp.hpp`
+- **memory** (92 connections)
+- **Pacing.hpp** (79 connections) — `src/core/Pacing.hpp`
+- **StateArchive.hpp** (71 connections) — `src/core/StateArchive.hpp`
 - **fstream** (67 connections)
+- **Scheduler.hpp** (64 connections) — `src/core/Scheduler.hpp`
 - **TestTemp.hpp** (63 connections) — `tests/TestTemp.hpp`
-- **StateArchive.hpp** (62 connections) — `src/core/StateArchive.hpp`
-- **Scheduler.hpp** (59 connections) — `src/core/Scheduler.hpp`
-- **functional** (53 connections)
-- **Fdc.hpp** (50 connections) — `src/io/Fdc.hpp`
 - **Scc.hpp** (50 connections) — `src/io/Scc.hpp`
-- **YM2149.hpp** (49 connections) — `src/core/YM2149.hpp`
-- **utility** (45 connections)
-- **Cpu68k.hpp** (41 connections) — `src/core/Cpu68k.hpp`
-- **Ikbd.hpp** (37 connections) — `src/io/Ikbd.hpp`
+- **utility** (49 connections)
+- **YM2149.hpp** (45 connections) — `src/core/YM2149.hpp`
+- **Ikbd.hpp** (36 connections) — `src/io/Ikbd.hpp`
 - **libretro_frontier_logic.cpp** (32 connections) — `tests/libretro_frontier_logic.cpp`
 - **ipf_image_logic.cpp** (29 connections) — `tests/ipf_image_logic.cpp`
-- **Shifter.hpp** (26 connections) — `src/core/Shifter.hpp`
 - **IkbdMcu.cpp** (26 connections) — `src/io/IkbdMcu.cpp`
-- *... and 272 more nodes in this community*
+- **WorkstationStarter.cpp** (26 connections) — `src/util/WorkstationStarter.cpp`
+- **gemdos_content_logic.cpp** (25 connections) — `tests/gemdos_content_logic.cpp`
+- **DmaSound.hpp** (21 connections) — `src/core/DmaSound.hpp`
+- **Crc32.hpp** (21 connections) — `src/util/Crc32.hpp`
+- **MidiAcia.hpp** (20 connections) — `src/io/MidiAcia.hpp`
+- **initializer_list** (20 connections)
+- **cdrom_logic.cpp** (19 connections) — `tests/cdrom_logic.cpp`
+- *... and 252 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (458 shared connections)
-- [Community 151](Community_151.md) (156 shared connections)
-- [Community 889](Community_889.md) (69 shared connections)
-- [Community 778](Community_778.md) (69 shared connections)
-- [Community 593](Community_593.md) (55 shared connections)
-- [Community 782](Community_782.md) (35 shared connections)
-- [Community 679](Community_679.md) (27 shared connections)
-- [Community 20](Community_20.md) (25 shared connections)
-- [Community 756](Community_756.md) (24 shared connections)
-- [Community 7](Community_7.md) (22 shared connections)
-- [Community 183](Community_183.md) (20 shared connections)
-- [Community 27](Community_27.md) (19 shared connections)
+- [Community 67](Community_67.md) (390 shared connections)
+- [Community 757](Community_757.md) (172 shared connections)
+- [Community 505](Community_505.md) (151 shared connections)
+- [Community 897](Community_897.md) (78 shared connections)
+- [Community 9](Community_9.md) (54 shared connections)
+- [Community 96](Community_96.md) (54 shared connections)
+- [Community 596](Community_596.md) (32 shared connections)
+- [Community 207](Community_207.md) (23 shared connections)
+- [Community 616](Community_616.md) (17 shared connections)
+- [Community 876](Community_876.md) (16 shared connections)
+- [Community 7](Community_7.md) (15 shared connections)
+- [Community 20](Community_20.md) (15 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/audio/Audio.cpp`
-- `src/audio/DriveSound.cpp`
-- `src/core/AudioMix.cpp`
 - `src/core/Blitter.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Crossbar.hpp`
 - `src/core/DmaSound.hpp`
+- `src/core/EmulationLevels.hpp`
 - `src/core/HeatSession.hpp`
 - `src/core/Machine.hpp`
-- `src/core/MmuGlue.hpp`
 - `src/core/NatFeats.hpp`
-- `src/core/NfArgs.hpp`
 - `src/core/NfHostFs.hpp`
 - `src/core/Pacing.hpp`
 - `src/core/PsgAdcTap.hpp`
 - `src/core/Rewind.hpp`
 - `src/core/Scheduler.hpp`
 - `src/core/Shifter.hpp`
+- `src/core/ShifterPixels.hpp`
+- `src/core/StateArchive.hpp`
+- `src/core/YM2149.cpp`
+- `src/core/YM2149.hpp`
+- `src/headless/YmDump.hpp`
+- `src/io/Dsp56001.hpp`
+- `src/io/EscpModels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3208 (100%)
-- INFERRED: 16 (0%)
+- EXTRACTED: 2647 (99%)
+- INFERRED: 23 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

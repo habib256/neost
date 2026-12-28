@@ -1,60 +1,61 @@
 # Community 183
 
-> 48 nodes
+> 44 nodes
 
 ## Key Concepts
 
-- **testStxDeletedTrack()** (7 connections) — `tests/stx_deleted_track_logic.cpp`
-- **testFdcWrittenMarks()** (6 connections) — `tests/fdc_written_marks_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **Checks** (4 connections) — `tests/blitter_rmw_logic.cpp`
-- **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **Checks** (4 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_selection_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **dataCallback()** (3 connections) — `src/audio/Audio.cpp`
-- **crc16()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **field()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.equal()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **main()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **vector** (2 connections)
-- **.equal()** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **.equal()** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **.equal()** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- *... and 23 more nodes in this community*
+- **SymbolTable** (30 connections) — `src/core/Symbols.hpp`
+- **Symbols.cpp** (22 connections) — `src/core/Symbols.cpp`
+- **.lookup()** (18 connections) — `src/core/Symbols.hpp`
+- **.nameFor()** (15 connections) — `src/core/Symbols.hpp`
+- **testDebuggerTools()** (15 connections) — `tests/debugger_tools_logic.cpp`
+- **.load()** (13 connections) — `src/core/Symbols.hpp`
+- **check()** (12 connections) — `tests/debugger_tools_logic.cpp`
+- **testElfDwarf()** (10 connections) — `tests/debugger_tools_logic.cpp`
+- **string** (9 connections)
+- **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
+- **testRealElf()** (7 connections) — `tests/debugger_tools_logic.cpp`
+- **.lineFor()** (6 connections) — `src/core/Symbols.hpp`
+- **Sym** (5 connections) — `src/core/Symbols.hpp`
+- **.addressOfLine()** (5 connections) — `src/core/Symbols.hpp`
+- **.loadElf()** (5 connections) — `src/core/Symbols.hpp`
+- **.loadSymText()** (5 connections) — `src/core/Symbols.hpp`
+- **.all()** (5 connections) — `src/core/Symbols.hpp`
+- **.lastError()** (5 connections) — `src/core/Symbols.hpp`
+- **.lineCount()** (5 connections) — `src/core/Symbols.hpp`
+- **lower()** (5 connections) — `src/core/Symbols.cpp`
+- **.finalize()** (4 connections) — `src/core/Symbols.hpp`
+- **fileText()** (4 connections) — `tests/debugger_tools_logic.cpp`
+- **SymbolTable::finalize()** (3 connections) — `src/core/Symbols.cpp`
+- **testExpr()** (3 connections) — `tests/debugger_tools_logic.cpp`
+- **testHandWritten()** (3 connections) — `tests/debugger_tools_logic.cpp`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 899](Community_899.md) (20 shared connections)
-- [Community 151](Community_151.md) (6 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 194](Community_194.md) (1 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
+- [Community 67](Community_67.md) (12 shared connections)
+- [Community 98](Community_98.md) (12 shared connections)
+- [Community 121](Community_121.md) (6 shared connections)
+- [Community 541](Community_541.md) (6 shared connections)
+- [Community 213](Community_213.md) (6 shared connections)
+- [Community 228](Community_228.md) (5 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 171](Community_171.md) (3 shared connections)
+- [Community 52](Community_52.md) (2 shared connections)
+- [Community 147](Community_147.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.cpp`
-- `tests/acsi_large_bounds_logic.cpp`
-- `tests/blitter_rmw_logic.cpp`
-- `tests/fdc_force_interrupt_logic.cpp`
-- `tests/fdc_selection_logic.cpp`
-- `tests/fdc_written_marks_logic.cpp`
-- `tests/gemdos_drive_mapping_logic.cpp`
-- `tests/stx_deleted_track_logic.cpp`
-- `tests/stx_sector_dam_logic.cpp`
+- `src/core/Symbols.cpp`
+- `src/core/Symbols.hpp`
+- `tests/debugger_tools_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 66 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 105 (65%)
+- INFERRED: 56 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

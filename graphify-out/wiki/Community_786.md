@@ -1,32 +1,32 @@
 # Community 786
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
-- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **vector** (3 connections)
-- **main()** (2 connections) — `tests/stx_absent_track_logic.cpp`
+- **LevelEntry** (12 connections) — `src/core/EmulationLevels.hpp`
+- **group** (1 connections) — `src/core/EmulationLevels.hpp`
+- **id** (1 connections) — `src/core/EmulationLevels.hpp`
+- **level** (1 connections) — `src/core/EmulationLevels.hpp`
+- **modelled** (1 connections) — `src/core/EmulationLevels.hpp`
+- **name** (1 connections) — `src/core/EmulationLevels.hpp`
+- **note** (1 connections) — `src/core/EmulationLevels.hpp`
+- **presence** (1 connections) — `src/core/EmulationLevels.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (6 shared connections)
-- [Community 151](Community_151.md) (3 shared connections)
-- [Community 442](Community_442.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 672](Community_672.md) (3 shared connections)
+- [Community 306](Community_306.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_absent_track_logic.cpp`
+- `src/core/EmulationLevels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

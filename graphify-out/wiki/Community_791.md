@@ -1,29 +1,30 @@
 # Community 791
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **DateTime** (8 connections) — `src/io/Rtc.hpp`
-- **day** (1 connections) — `src/io/Rtc.hpp`
-- **hour** (1 connections) — `src/io/Rtc.hpp`
-- **min** (1 connections) — `src/io/Rtc.hpp`
-- **month** (1 connections) — `src/io/Rtc.hpp`
-- **sec** (1 connections) — `src/io/Rtc.hpp`
-- **wday** (1 connections) — `src/io/Rtc.hpp`
-- **year** (1 connections) — `src/io/Rtc.hpp`
+- **Rig** (9 connections) — `tests/mfp_pulse_logic.cpp`
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **expiredA** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **expiredB** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **mfp** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **sched** (1 connections) — `tests/mfp_pulse_logic.cpp`
 
 ## Relationships
 
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Rtc.hpp`
+- `tests/mfp_pulse_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

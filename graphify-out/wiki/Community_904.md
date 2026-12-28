@@ -1,24 +1,26 @@
 # Community 904
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **toHost()** (3 connections) — `src/core/NfCharset.hpp`
-- **string** (1 connections)
-- **string_view** (1 connections)
+- **BeamInspector.hpp** (3 connections) — `src/gui/BeamInspector.hpp`
+- **BeamInspector.hpp** (3 connections) — `src/gui/BeamInspector.hpp`
+- **App** (2 connections) — `src/gui/BeamInspector.hpp`
+- **Machine** (2 connections) — `src/gui/BeamInspector.hpp`
 
 ## Relationships
 
+- [Community 67](Community_67.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfCharset.hpp`
+- `src/gui/BeamInspector.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

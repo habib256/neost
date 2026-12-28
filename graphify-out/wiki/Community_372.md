@@ -1,12 +1,13 @@
 # Community 372
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
 - **Station de travail NeoST** (8 connections) — `docs/WORKSTATION.md`
 - **Profil NeoST Workstation** (6 connections) — `docs/WORKSTATION.md`
-- **Ocean dans le navigateur** (2 connections) — `docs/WORKSTATION.md`
+- **Démarrage accéléré, aide et arrêt propre** (3 connections) — `docs/WORKSTATION.md`
+- **.commandCount()** (2 connections) — `src/io/FalconIde.hpp`
 - **Provenance et vérification** (2 connections) — `docs/WORKSTATION.md`
 - **Bureau FreeMiNT avec XaAES** (1 connections) — `docs/WORKSTATION.md`
 - **Contrat et limites** (1 connections) — `docs/WORKSTATION.md`
@@ -19,19 +20,21 @@
 
 ## Relationships
 
-- [Community 350](Community_350.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 - [Community 88](Community_88.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 350](Community_350.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/WORKSTATION.md`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (87%)
-- INFERRED: 2 (13%)
+- EXTRACTED: 14 (82%)
+- INFERRED: 3 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

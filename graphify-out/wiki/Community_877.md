@@ -1,27 +1,26 @@
 # Community 877
 
-> 5 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Entry** (5 connections) — `src/util/AviWriter.hpp`
-- **flags** (1 connections) — `src/util/AviWriter.hpp`
-- **id** (1 connections) — `src/util/AviWriter.hpp`
-- **offset** (1 connections) — `src/util/AviWriter.hpp`
-- **size** (1 connections) — `src/util/AviWriter.hpp`
+- **.neBackend()** (2 connections) — `src/gui/App.hpp`
+- **Slirp : le « dernier pas » est clos — 5/5, le coupable était Little Snitch (2026-08-27)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 325](Community_325.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/AviWriter.hpp`
+- `CHANGELOG.md`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (67%)
+- INFERRED: 1 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

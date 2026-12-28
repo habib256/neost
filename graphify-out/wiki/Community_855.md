@@ -1,32 +1,39 @@
 # Community 855
 
-> 7 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
-- **string** (7 connections)
-- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
-- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
-- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
-- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
-- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
+- **stx_data_crc_write_logic.cpp** (16 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **writeStx()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **Checks** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **testStxDataCrcWrite()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **crc16()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **main()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **initializer_list** (1 connections)
+- **path** (1 connections)
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **failures** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
 
 ## Relationships
 
-- [Community 579](Community_579.md) (7 shared connections)
-- [Community 67](Community_67.md) (6 shared connections)
-- [Community 551](Community_551.md) (2 shared connections)
-- [Community 785](Community_785.md) (1 shared connections)
+- [Community 899](Community_899.md) (7 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 897](Community_897.md) (1 shared connections)
+- [Community 96](Community_96.md) (1 shared connections)
+- [Community 436](Community_436.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `tests/stx_data_crc_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (72%)
-- INFERRED: 8 (28%)
+- EXTRACTED: 25 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

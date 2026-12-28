@@ -4,22 +4,24 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/stx_written_track_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **count** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **failures** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **Output** (7 connections) — `src/core/Crossbar.hpp`
+- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
+- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
+- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
+- [Community 613](Community_613.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_written_track_logic.cpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

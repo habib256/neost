@@ -1,56 +1,60 @@
 # Community 256
 
-> 28 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **VideoRecorder** (36 connections) — `src/gui/VideoRecorder.hpp`
-- **.failed()** (4 connections) — `src/gui/VideoRecorder.hpp`
-- **.file()** (3 connections) — `src/gui/VideoRecorder.hpp`
-- **VideoRecorder::stop()** (3 connections) — `src/gui/VideoRecorder.cpp`
-- **.stop()** (2 connections) — `src/gui/VideoRecorder.hpp`
-- **.bytes()** (2 connections) — `src/gui/VideoRecorder.hpp`
-- **.repeated()** (2 connections) — `src/gui/VideoRecorder.hpp`
-- **.~VideoRecorder()** (2 connections) — `src/gui/VideoRecorder.hpp`
-- **string** (2 connections)
-- **.run()** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **DriveSound** (31 connections) — `src/audio/DriveSound.hpp`
+- **FdcSound** (14 connections) — `src/io/Fdc.hpp`
+- **.init()** (7 connections) — `src/audio/DriveSound.hpp`
+- **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.~DriveSound()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.setGain()** (2 connections) — `src/audio/DriveSound.hpp`
+- **.setMotor()** (2 connections) — `src/audio/DriveSound.hpp`
+- **.setSpeed()** (2 connections) — `src/audio/DriveSound.hpp`
+- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
+- **.DriveSound()** (1 connections) — `src/audio/DriveSound.hpp`
+- **.operator=()** (1 connections) — `src/audio/DriveSound.hpp`
+- **string** (1 connections)
+- **array** (1 connections)
 - **atomic** (1 connections)
-- **condition_variable** (1 connections)
-- **deque** (1 connections)
-- **mutex** (1 connections)
-- **thread** (1 connections)
-- **base_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **den_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **framesDue_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **h_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **mutex_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **num_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **queue_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **quit_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **rate_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **samples_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- *... and 3 more nodes in this community*
+- **device_** (1 connections) — `src/audio/DriveSound.hpp`
+- **enabled_** (1 connections) — `src/audio/DriveSound.hpp`
+- **events_** (1 connections) — `src/audio/DriveSound.hpp`
+- **gain_** (1 connections) — `src/audio/DriveSound.hpp`
+- **kEventCapacity** (1 connections) — `src/audio/DriveSound.hpp`
+- **mixer_** (1 connections) — `src/audio/DriveSound.hpp`
+- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
+- **read_** (1 connections) — `src/audio/DriveSound.hpp`
+- **silent_** (1 connections) — `src/audio/DriveSound.hpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 94](Community_94.md) (6 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 874](Community_874.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 814](Community_814.md) (1 shared connections)
-- [Community 325](Community_325.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
+- [Community 541](Community_541.md) (8 shared connections)
+- [Community 36](Community_36.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 96](Community_96.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/VideoRecorder.cpp`
-- `src/gui/VideoRecorder.hpp`
+- `src/audio/DriveSound.cpp`
+- `src/audio/DriveSound.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (89%)
-- INFERRED: 5 (11%)
+- EXTRACTED: 47 (78%)
+- INFERRED: 13 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

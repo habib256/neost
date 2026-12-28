@@ -1,53 +1,53 @@
 # Community 230
 
-> 34 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
-- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
-- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
-- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
-- **Scheduler** (4 connections)
-- **Bus** (3 connections)
-- **.poke16()** (2 connections) — `tests/selftest_logic.cpp`
-- **.peek16()** (2 connections) — `tests/selftest_logic.cpp`
-- **.SndRig()** (2 connections) — `tests/selftest_logic.cpp`
-- **.setStart()** (2 connections) — `tests/selftest_logic.cpp`
-- **.setEnd()** (2 connections) — `tests/selftest_logic.cpp`
-- **.setMode()** (2 connections) — `tests/selftest_logic.cpp`
-- **.setDmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
-- **.dmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
-- **Mfp** (2 connections)
-- **blit** (1 connections) — `tests/selftest_logic.cpp`
-- **bus** (1 connections) — `tests/selftest_logic.cpp`
-- **sched** (1 connections) — `tests/selftest_logic.cpp`
-- **Blitter** (1 connections)
-- **DmaSound** (1 connections)
-- **Fdc** (1 connections)
-- **Ikbd** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/selftest_logic.cpp`
-- **fdc** (1 connections) — `tests/selftest_logic.cpp`
-- *... and 9 more nodes in this community*
+- **size** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_init()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **systemNeostDir()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **.setFrameFiberDefault()** (6 connections) — `src/core/Machine.hpp`
+- **orderOptions()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **buildOptions()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_memory_data()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **performanceEnabled()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_memory_size()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **Comparer les images** (3 connections) — `docs/STEEM_DIVERGENCES.md`
+- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **Mire de timing** (2 connections) — `docs/STEEM_DIVERGENCES.md`
+- **retro_environment_t** (1 connections)
 
 ## Relationships
 
-- [Community 593](Community_593.md) (7 shared connections)
-- [Community 151](Community_151.md) (4 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 264](Community_264.md) (3 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
+- [Community 76](Community_76.md) (16 shared connections)
+- [Community 32](Community_32.md) (15 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 834](Community_834.md) (3 shared connections)
+- [Community 711](Community_711.md) (2 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
+- [Community 329](Community_329.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 99](Community_99.md) (1 shared connections)
+- [Community 219](Community_219.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
+- [Community 382](Community_382.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `docs/STEEM_DIVERGENCES.md`
+- `src/core/Machine.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (86%)
-- INFERRED: 8 (14%)
+- EXTRACTED: 67 (92%)
+- INFERRED: 6 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

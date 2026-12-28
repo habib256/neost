@@ -1,29 +1,29 @@
 # Community 829
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_register_logic.cpp`
-- **testFdcRegisters()** (4 connections) — `tests/fdc_register_logic.cpp`
-- **.equal()** (2 connections) — `tests/fdc_register_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_register_logic.cpp`
-- **count** (1 connections) — `tests/fdc_register_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_register_logic.cpp`
+- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
+- **encode()** (2 connections) — `src/io/Mc146818.hpp`
+- **encodeHour()** (2 connections) — `src/io/Mc146818.hpp`
+- **alarmMatches()** (1 connections) — `src/io/Mc146818.hpp`
+- **periodicTicks()** (1 connections) — `src/io/Mc146818.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_register_logic.cpp`
+- `src/io/Mc146818.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (89%)
-- INFERRED: 1 (11%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

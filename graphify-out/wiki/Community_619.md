@@ -1,22 +1,22 @@
 # Community 619
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **utcOffset()** (7 connections) — `src/core/NfHostFs.cpp`
-- **.dateTime()** (6 connections) — `src/core/NfHostFs.cpp`
-- **hostLocalTime()** (6 connections) — `src/core/NfHostFs.cpp`
-- **hostUtcOffset()** (5 connections) — `src/core/NfHostFs.cpp`
+- **utcOffset()** (8 connections) — `src/core/NfHostFs.cpp`
+- **.dateTime()** (7 connections) — `src/core/NfHostFs.cpp`
+- **hostLocalTime()** (7 connections) — `src/core/NfHostFs.cpp`
+- **hostUtcOffset()** (6 connections) — `src/core/NfHostFs.cpp`
+- **packDosTime()** (5 connections) — `src/core/NfHostFs.cpp`
 - **time_t** (5 connections)
-- **packDosTime()** (4 connections) — `src/core/NfHostFs.cpp`
+- **time_t** (5 connections)
 - **tm** (2 connections)
 - **tm** (2 connections)
 
 ## Relationships
 
-- [Community 193](Community_193.md) (8 shared connections)
-- [Community 641](Community_641.md) (1 shared connections)
+- [Community 497](Community_497.md) (9 shared connections)
 
 ## Source Files
 
@@ -24,7 +24,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
+- EXTRACTED: 28 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

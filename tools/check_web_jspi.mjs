@@ -323,6 +323,9 @@ function probeSource(cfg) {
     };
     window.addEventListener('neost-ready', () => {
       Module._neost_set_falcon_trace(cfg.falconTrace, cfg.detailFrame || 0);
+      // Les profils de test autorisent la lecture automatique en sourdine.
+      // Ouvrir à la même trame sans livrer de touche au Falcon.
+      unlockAudio();
     }, { once: true });
   }
   if (cfg.hostPauseMs) {
@@ -507,7 +510,7 @@ async function launchFirefox(bin, profile, touchPrefs = false) {
   // Profil jetable : son et lecture automatique permis, aucun écran de premier
   // lancement, minuteurs des onglets d'arrière-plan non bridés (comme Chrome ici).
   fs.writeFileSync(path.join(profile, 'user.js'), [
-    ['media.autoplay.default', 0], ['media.autoplay.blocking_policy', 0],
+    ['media.volume_scale', '0.0'], ['media.autoplay.default', 0], ['media.autoplay.blocking_policy', 0],
     ['browser.shell.checkDefaultBrowser', false], ['datareporting.policy.dataSubmissionEnabled', false],
     ['toolkit.telemetry.reportingpolicy.firstRun', false], ['browser.aboutwelcome.enabled', false],
     ['browser.startup.homepage_override.mstone', 'ignore'], ['dom.timeout.enable_budget_timer_throttling', false],
@@ -768,6 +771,18 @@ function childOutput(cmd, args, env = process.env) {
   });
 }
 
+async function gestureAudio(cdp) {
+  // Un vrai appui sur Maj pour tester le déblocage par le clavier.
+  if (cdp instanceof Bidi) {
+    await cdp.send('input.performActions', { context: cdp.ctx, actions: [
+      { type: 'key', id: 'keyboard', actions: [
+        { type: 'keyDown', value: '\uE008' }, { type: 'keyUp', value: '\uE008' }] }] });
+  } else {
+    for (const type of ['rawKeyDown', 'keyUp'])
+      await cdp.send('Input.dispatchKeyEvent', { type, key: 'Shift', code: 'ShiftLeft', windowsVirtualKeyCode: 16 });
+  }
+}
+
 async function lockupTrace(cdp, base, wasmDir, frames, detail) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'neost-lockup-'));
   const traceOf = (lines) => lines.filter(line => /^falcon-trace /.test(line));
@@ -795,7 +810,7 @@ async function lockupTrace(cdp, base, wasmDir, frames, detail) {
         'rom=' + path.join(ROOT, 'roms/etos512us.img'), 'disk=' + disk,
         'gemdos=' + path.join(tmp, 'Demo'), '',
       ].join('\n'));
-      args = ['--auto', 'DEMO.TOS', '--run-frames', String(frames)];
+      args = ['--auto', 'DEMO.TOS', '--run-frames', String(frames), '--arch-hash-every', String(frames)];
     }
     const nativeLines = await childOutput(exe, args, env);
     const reportDir = argValue('--trace-out', '');
@@ -815,14 +830,15 @@ async function lockupTrace(cdp, base, wasmDir, frames, detail) {
     let same = true;
     for (const [name, host] of [['web', {}], ['web-stressed', { rafHz: 30, hostPauseMs: 95 }]]) {
       await loadPage(cdp, base, '?demo=lockup', { falconTrace: frames, detailFrame: detail, ...host });
-      await cdp.send('Runtime.evaluate', { expression: 'unlockAudio()', userGesture: true });
       const end = Date.now() + Math.ceil(frames / 15 + 20) * 1000;
       while (await cdp.ev('__jt.falconCount') < frames && Date.now() < end) await sleep(200);
       const lines = await cdp.ev('__jt.falconLines');
       const trace = traceOf(lines);
       save(name, lines);
-      const stats = await cdp.ev('({ audio: au.ctx?.state, underruns: au.underruns, pauses: __jt.hostPauses || 0, maxRafGapMs: __jt.ticks.reduce((m, t, i, a) => i ? Math.max(m, t - a[i - 1]) : m, 0) })');
+      const stats = await cdp.ev('({ audio: au.ctx?.state, underruns: au.underruns, stretchedMs: Math.round(1000 * au.stretched / au.ctx.sampleRate), pauses: __jt.hostPauses || 0, maxRafGapMs: __jt.ticks.reduce((m, t, i, a) => i ? Math.max(m, t - a[i - 1]) : m, 0) })');
       console.log(`[falcon-trace] ${name}: ${trace.length}/${frames} trames, hôte ${JSON.stringify(stats)}`);
+      if (stats.audio !== 'running' || !Number.isFinite(stats.stretchedMs))
+        throw new Error('Lockup: adaptive audio output did not start');
       const pixels = (line) => line?.split(' ')[6];
       const bootPixels = native.slice(0, active).map((line, i) => pixels(line) !== pixels(trace[i]) ? i + 1 : 0).filter(Boolean);
       if (bootPixels.length) {
@@ -1013,7 +1029,6 @@ async function main() {
       } finally { srvG.close(); }
     }
     if (only.includes('falcontrace')) {
-      if (browser !== 'chrome') throw new Error('the Lockup trace bench uses Chrome CDP');
       const frames = Number(argValue('--trace-frames', '1800'));
       const detail = Number(argValue('--trace-detail', '0'));
       if (!Number.isInteger(frames) || frames < 1 || frames > 100000 ||
@@ -2336,6 +2351,7 @@ async function main() {
       // la machine et le son continuent ; une fois là, l'orgue s'entend.
       await loadPage(cdp, base, '?machine=st&mem=1m', {});
       srv.log.length = 0;
+      await gestureAudio(cdp);
       srv.hook = (rel) => /TimGM6mb/.test(rel) ? 2500 : false;
       await cdp.ev(`(() => {
         const orig = window.neostAudioPush;
@@ -2410,6 +2426,7 @@ async function main() {
         const decoded = (keys) => waitFor(`Object.keys(drive.buf).sort().join(',') === ${JSON.stringify(keys)}`, 15000);
         srv.log.length = 0;
         await loadPage(cdp, base, '?machine=st&mem=1m', { storage: { 'neost.driveSoundSet': null, 'neost.driveSound': null } });
+        await gestureAudio(cdp);
         const steemOk = await decoded('click,seek,spin,startup');
         const first = await drv();
         console.log(`[web-jspi] ondemand: drive sounds by default ${JSON.stringify(first)}, ` +
@@ -2430,6 +2447,7 @@ async function main() {
               'drive sounds: MAME motor, steps, seek and stop play without error');
         srv.log.length = 0;
         await loadPage(cdp, base, '?machine=st&mem=1m', {});
+        await gestureAudio(cdp);
         const again = await decoded('click,seek,spin,startup,stop');
         const next = await drv();
         console.log(`[web-jspi] ondemand: next visit ${JSON.stringify(next)}, ` +
@@ -2853,6 +2871,13 @@ async function main() {
     }
     if (want('audioedges')) {
       await loadPage(cdp, base, '', {});
+      check(await cdp.ev("neostDriveSound(0), neostDriveSound(3), !au.ctx && !document.getElementById('btnEnableAudio').hidden"),
+            'audio: no context until a gesture, even with motor activity');
+      await gestureAudio(cdp);
+      await gestureAudio(cdp);
+      for (let i=0; i<100 && !await cdp.ev('!!au.node'); i++) await sleep(50);
+      check(await cdp.ev("!!au.node && (!au.ctx.audioWorklet || au.worklet) && au.ctx.state === 'running' && document.getElementById('btnEnableAudio').hidden"),
+            'audio: sound starts on a keyboard gesture');
       for (const rate of [44100, 48000]) {
         const result = await cdp.ev(`(() => {
           const fade = Math.round(${rate} * 0.003);
@@ -2890,6 +2915,46 @@ async function main() {
           readStereoQueue(adaptive, left.subarray(0,4), right.subarray(0,4));
           readStereoQueue(adaptive, left.subarray(4), right.subarray(4));
           const continuous = left.every((sample,i) => sample===0.5+i*0.75 && right[i]===-sample);
+          // Vérifier la hauteur avec une sinusoïde à 440 Hz, puis couper
+          // le producteur : aucun fragment ne doit tourner indéfiniment.
+          const hz = ${rate}, cushion = Math.round(hz * 0.24);
+          for (const supplied of [128,121,42]) {
+            const slow = {queue:[], off:0, queued:0, primed:false, fadeLevel:0, fadeFrames:fade,
+              cushionFrames:cushion, adaptiveRate:true, rate:1, phase:0, rateSlew:1/(hz*0.1), underruns:0};
+            initStretch(slow,hz);
+            const worklet = new sink.constructor({processorOptions:{cushion, adaptiveRate:true}});
+            const x=new Float32Array(128), y=new Float32Array(128);
+            let t=0, last=0, crossings=0;
+            function feed(n) {
+              const buf=new Float32Array(2*n);
+              for (let i=0; i<n; i++,t++) {
+                buf[2*i]=Math.sin(t*2*Math.PI*440/hz);
+                buf[2*i+1]=-buf[2*i];
+              }
+              slow.queue.push(buf); slow.queued+=n;
+              worklet.port.onmessage({data:buf});
+            }
+            feed(cushion);
+            const a=new Float32Array(128), b=new Float32Array(128);
+            for (let q=0; q<3200; q++) {
+              feed(supplied);
+              readStereoQueue(slow,a,b);
+              worklet.process([], [[x,y]]);
+              for(let i=0;i<128;i++) {
+                if (a[i]!==x[i] || b[i]!==y[i]) return false;
+                if (a[i]!==-b[i] || Math.abs(a[i]-last)>0.15) return false;
+                if (last<=0 && a[i]>0) crossings++;
+                last=a[i];
+              }
+            }
+            if (slow.underruns || !slow.queued || (slow.stretched>0)!==(supplied<128) ||
+                Math.abs(crossings*hz/(3200*128)-440)>6) return false;
+            worklet.port.onmessage({data:'flush'});
+            worklet.process([], [[x,y]]);
+            if (worklet.repeatLeft || worklet.blendLeft || x.some(Boolean) || y.some(Boolean)) return false;
+            for (let q=0;q<1000 && slow.queued;q++) readStereoQueue(slow,a,b);
+            if (slow.queued || slow.repeatLeft || slow.blendLeft) return false;
+          }
           return equal && peak===0.75 && maxStep<=0.75/fade+1e-6 && sink.underruns===2 &&
             fallback.underruns===2 && continuous && adaptive.underruns===0;
         })()`);

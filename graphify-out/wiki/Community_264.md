@@ -1,67 +1,61 @@
 # Community 264
 
-> 122 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **.write8()** (91 connections) — `src/io/Fdc.hpp`
-- **.read8()** (64 connections) — `src/io/Fdc.hpp`
-- **Rig** (26 connections) — `tests/stx_written_track_logic.cpp`
-- **Rig** (22 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
-- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
-- **Rig** (19 connections) — `tests/fdc_register_logic.cpp`
-- **FDC WD1772 et DMA** (14 connections) — `docs/MAME_DIVERGENCES.md`
-- **.refreshDriveSide()** (9 connections) — `src/io/Fdc.hpp`
-- **3. FDC WD1772, DMA, STX, IPF — `Fdc.cpp`, `StxImage.cpp`, `WrittenTrack.cpp`, `IpfImage.cpp` ↔ `fdc.c`, `floppies/stx.c`, `msa.c`, `dim.c`, `ipf.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.registerWait()** (7 connections) — `src/io/Fdc.hpp`
-- **.falconScsiWrite()** (6 connections) — `src/io/Fdc.hpp`
-- **.reg()** (6 connections) — `tests/stx_written_track_logic.cpp`
-- **.falconScsiRead()** (5 connections) — `src/io/Fdc.hpp`
-- **.syncFalconScsiIrq()** (5 connections) — `src/io/Fdc.hpp`
-- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.reg()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.finish()** (5 connections) — `tests/fdc_register_logic.cpp`
-- **.command()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_written_track_logic.cpp`
-- **.dmaResetFifo()** (4 connections) — `src/io/Fdc.hpp`
-- **.mode()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_written_track_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- *... and 97 more nodes in this community*
+- **PaintModel.cpp** (33 connections) — `src/core/PaintModel.cpp`
+- **Canvas** (19 connections) — `src/core/PaintModel.hpp`
+- **Surface** (11 connections) — `src/core/PaintModel.hpp`
+- **beginStroke()** (11 connections) — `src/gui/PaintEditor.cpp`
+- **.setPixel()** (10 connections) — `src/core/PaintModel.hpp`
+- **.paste()** (9 connections) — `src/core/PaintModel.hpp`
+- **continueStroke()** (9 connections) — `src/gui/PaintEditor.cpp`
+- **.ellipse()** (7 connections) — `src/core/PaintModel.hpp`
+- **.fill()** (7 connections) — `src/core/PaintModel.hpp`
+- **.paintSpan()** (7 connections) — `src/core/PaintModel.hpp`
+- **.pixel()** (7 connections) — `src/core/PaintModel.hpp`
+- **.writeBits()** (7 connections) — `src/core/PaintModel.hpp`
+- **linePoints()** (7 connections) — `src/core/PaintModel.cpp`
+- **ellipseSpans()** (6 connections) — `src/core/PaintModel.cpp`
+- **wordAddress()** (6 connections) — `src/core/PaintModel.cpp`
+- **stampText()** (6 connections) — `src/gui/PaintEditor.cpp`
+- **.brush()** (5 connections) — `src/core/PaintModel.hpp`
+- **.copy()** (5 connections) — `src/core/PaintModel.hpp`
+- **.line()** (5 connections) — `src/core/PaintModel.hpp`
+- **.rect()** (5 connections) — `src/core/PaintModel.hpp`
+- **fillPattern()** (5 connections) — `src/gui/PaintEditor.cpp`
+- **strokeColor()** (5 connections) — `src/gui/PaintEditor.cpp`
+- **Point** (5 connections)
+- **.Canvas()** (4 connections) — `src/core/PaintModel.hpp`
+- **.covers()** (4 connections) — `src/core/PaintModel.hpp`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 593](Community_593.md) (28 shared connections)
-- [Community 12](Community_12.md) (27 shared connections)
-- [Community 683](Community_683.md) (10 shared connections)
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 470](Community_470.md) (5 shared connections)
-- [Community 363](Community_363.md) (5 shared connections)
-- [Community 447](Community_447.md) (5 shared connections)
-- [Community 413](Community_413.md) (5 shared connections)
-- [Community 244](Community_244.md) (5 shared connections)
-- [Community 185](Community_185.md) (5 shared connections)
-- [Community 241](Community_241.md) (5 shared connections)
-- [Community 194](Community_194.md) (5 shared connections)
+- [Community 182](Community_182.md) (18 shared connections)
+- [Community 746](Community_746.md) (15 shared connections)
+- [Community 585](Community_585.md) (9 shared connections)
+- [Community 314](Community_314.md) (9 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 897](Community_897.md) (2 shared connections)
+- [Community 876](Community_876.md) (1 shared connections)
+- [Community 801](Community_801.md) (1 shared connections)
+- [Community 905](Community_905.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/io/Fdc.hpp`
-- `tests/acsi_write_destination_logic.cpp`
-- `tests/fdc_acsi_logic.cpp`
-- `tests/fdc_register_logic.cpp`
-- `tests/stx_data_crc_write_logic.cpp`
-- `tests/stx_written_track_logic.cpp`
+- `src/core/PaintModel.cpp`
+- `src/core/PaintModel.hpp`
+- `src/gui/PaintEditor.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 165 (46%)
-- INFERRED: 197 (54%)
+- EXTRACTED: 111 (74%)
+- INFERRED: 39 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

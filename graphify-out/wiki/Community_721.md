@@ -1,10 +1,9 @@
 # Community 721
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **WrittenTrack.hpp** (11 connections) — `src/io/WrittenTrack.hpp`
 - **decode()** (8 connections) — `src/io/WrittenTrack.cpp`
 - **WrittenTrack.cpp** (7 connections) — `src/io/WrittenTrack.cpp`
 - **parseReadback()** (5 connections) — `src/io/WrittenTrack.cpp`
@@ -18,13 +17,9 @@
 
 ## Relationships
 
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 96](Community_96.md) (3 shared connections)
+- [Community 561](Community_561.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
-- [Community 683](Community_683.md) (1 shared connections)
-- [Community 579](Community_579.md) (1 shared connections)
-- [Community 302](Community_302.md) (1 shared connections)
-- [Community 487](Community_487.md) (1 shared connections)
 
 ## Source Files
 
@@ -33,8 +28,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 29 (91%)
-- INFERRED: 3 (9%)
+- EXTRACTED: 21 (88%)
+- INFERRED: 3 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -8,6 +8,19 @@ l'ordre inverse. Version courante : **0.8.0**.
 
 ## Depuis la 0.8.0
 
+- **STE (2026-12-28)**. En écriture, le DMA précharge les 32 premiers octets en mémoire
+  avant la commande ACSI. Un changement du tampon en RAM ne les écrase plus. Les sauvegardes
+  au format 105 conservent ces octets et NeoST relit les états précédents.
+
+- **Falcon030 (2026-12-28)**. En ST haute sur moniteur monochrome, le VIDEL demande la mémoire
+  sept horloges plus tôt, conformément au [relevé de redpixel](docs/BUS_FALCON_MESURES.md#dates-des-demandes).
+  Les tests couvrent aussi les accès aux registres du VIDEL et les écritures longues au port DSP.
+
+- **SCC (2026-12-28)**. Sur le TT, le port LAN reçoit aussi les trames SDLC dont le champ d’information
+  se termine au milieu d’un octet. RR1 et la FIFO de statut indiquent le résidu. Sur les deux voies du SCC,
+  RR2B signale les erreurs en scrutation et la commande de remise à zéro de fin de message distingue
+  l’état interne de l’émetteur coupé de celui que lit le processeur.
+
 - **Tests silencieux (2026-12-28)**. Les parcours pilotés du bureau avec `--run-frames` ou `--heat-at` ne jouent
   plus les bruits de disquette sur les haut-parleurs. Les sorties MIDI de l’hôte restent fermées et les captures
   vidéo conservent le son de l’Atari.

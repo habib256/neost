@@ -1,27 +1,31 @@
 # Community 781
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **CustomR** (6 connections) — `src/io/Ikbd.hpp`
-- **CR_AS_COLOR** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_AS_MONO** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_NONE** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_TRANSB2** (1 connections) — `src/io/Ikbd.hpp`
+- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
+- **vector** (1 connections)
+- **Bus** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **portA** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **portB** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **printed** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **psg** (1 connections) — `tests/psg_odd_write_logic.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `tests/psg_odd_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,40 +1,52 @@
 # Community 314
 
-> 18 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **Options** (19 connections) — `src/core/HeatMapView.hpp`
-- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
-- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
-- **fadeFrames** (1 connections) — `src/core/HeatMapView.hpp`
-- **fill** (1 connections) — `src/core/HeatMapView.hpp`
-- **glow** (1 connections) — `src/core/HeatMapView.hpp`
-- **inspector** (1 connections) — `src/core/HeatMapView.hpp`
-- **minimap** (1 connections) — `src/core/HeatMapView.hpp`
-- **regions** (1 connections) — `src/core/HeatMapView.hpp`
-- **rowCells** (1 connections) — `src/core/HeatMapView.hpp`
-- **show** (1 connections) — `src/core/HeatMapView.hpp`
-- **showCartIo** (1 connections) — `src/core/HeatMapView.hpp`
-- **showRom** (1 connections) — `src/core/HeatMapView.hpp`
-- **showTtRam** (1 connections) — `src/core/HeatMapView.hpp`
-- **stRamBanks** (1 connections) — `src/core/HeatMapView.hpp`
-- **symbols** (1 connections) — `src/core/HeatMapView.hpp`
-- **trail** (1 connections) — `src/core/HeatMapView.hpp`
-- **video** (1 connections) — `src/core/HeatMapView.hpp`
+- **Stroke** (27 connections) — `src/core/PaintModel.hpp`
+- **History** (26 connections) — `src/core/PaintModel.hpp`
+- **PixelBlock** (10 connections) — `src/core/PaintModel.hpp`
+- **Result** (7 connections) — `src/core/PaintModel.hpp`
+- **.empty()** (7 connections) — `src/core/PaintModel.hpp`
+- **size_t** (6 connections)
+- **.clear()** (4 connections) — `src/core/PaintModel.hpp`
+- **.canRedo()** (3 connections) — `src/core/PaintModel.hpp`
+- **.edits()** (3 connections) — `src/core/PaintModel.hpp`
+- **.empty()** (3 connections) — `src/core/PaintModel.hpp`
+- **vector** (3 connections)
+- **.redoCount()** (2 connections) — `src/core/PaintModel.hpp`
+- **History::trim()** (2 connections) — `src/core/PaintModel.cpp`
+- **Stroke::finish()** (2 connections) — `src/core/PaintModel.cpp`
+- **.refuse()** (2 connections) — `src/core/PaintModel.hpp`
+- **optional** (2 connections)
+- **.trim()** (1 connections) — `src/core/PaintModel.hpp`
+- **.trim()** (1 connections) — `src/core/PaintModel.hpp`
+- **.finish()** (1 connections) — `src/core/PaintModel.hpp`
+- **.finish()** (1 connections) — `src/core/PaintModel.hpp`
+- **.History()** (1 connections) — `src/core/PaintModel.hpp`
+- **deque** (1 connections)
+- **unordered_map** (1 connections)
+- **unordered_set** (1 connections)
+- **unordered_set** (1 connections)
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 195](Community_195.md) (2 shared connections)
+- [Community 746](Community_746.md) (17 shared connections)
+- [Community 585](Community_585.md) (9 shared connections)
+- [Community 264](Community_264.md) (9 shared connections)
+- [Community 79](Community_79.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/core/PaintModel.cpp`
+- `src/core/PaintModel.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 78 (92%)
+- INFERRED: 7 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

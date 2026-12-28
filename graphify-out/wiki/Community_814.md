@@ -1,26 +1,25 @@
 # Community 814
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Item** (9 connections) — `src/gui/VideoRecorder.hpp`
-- **vector** (1 connections)
-- **frames** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **h** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **pcm** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **px** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **sx** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **sy** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **w** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **Fault** (7 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k::lastFault()** (3 connections) — `src/core/Cpu68k.cpp`
+- **addr** (1 connections) — `src/core/Cpu68k.hpp`
+- **pc** (1 connections) — `src/core/Cpu68k.hpp`
+- **valid** (1 connections) — `src/core/Cpu68k.hpp`
+- **vector** (1 connections) — `src/core/Cpu68k.hpp`
+- **write** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 256](Community_256.md) (1 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 
 ## Source Files
 
-- `src/gui/VideoRecorder.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 

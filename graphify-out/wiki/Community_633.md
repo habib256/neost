@@ -1,32 +1,46 @@
 # Community 633
 
-> 9 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **case_audio_output_filter()** (8 connections) — `tools/run_libretro.py`
-- **case_audio_sample_callback()** (5 connections) — `tools/run_libretro.py`
-- **batch()** (2 connections) — `tools/run_libretro.py`
-- **batch()** (1 connections) — `tools/run_libretro.py`
-- **capture()** (1 connections) — `tools/run_libretro.py`
-- **swing()** (1 connections) — `tools/run_libretro.py`
-- **sample()** (1 connections) — `tools/run_libretro.py`
-- **Le rappel échantillon rend les mêmes paires PCM que le rappel par blocs.** (1 connections) — `tools/run_libretro.py`
-- **Les filtres agissent sur le PCM et conservent leur phase à la reprise.** (1 connections) — `tools/run_libretro.py`
+- **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
+- **main()** (15 connections) — `tools/run_falcon_sound.py`
+- **wave** (6 connections)
+- **lod()** (5 connections) — `tools/run_falcon_dsp.py`
+- **write_audio_in()** (5 connections) — `tools/run_falcon_sound.py`
+- **judge_adc()** (4 connections) — `tools/run_falcon_sound.py`
+- **judge_ramp()** (3 connections) — `tools/run_falcon_sound.py`
+- **sine_hz()** (3 connections) — `tools/run_falcon_sound.py`
+- **Fichier .LOD (ASCII de Motorola) : P:0 = jmp $40, le programme en P:$40 ;…** (1 connections) — `tools/run_falcon_dsp.py`
+- **Sinus de AIN_HZ à mi-échelle, WAV mono 16 bits à AIN_RATE Hz.** (1 connections) — `tools/run_falcon_sound.py`
+- **Fréquence par passages à zéro (montants) et crête d'une voie.** (1 connections) — `tools/run_falcon_sound.py`
+- **Carré du PSG sur les deux voies du tampon enregistré : rend (erreur, résumé).** (1 connections) — `tools/run_falcon_sound.py`
+- **Rampe en dent de scie sur une voie, l'opposé sur l'autre ; `period` en…** (1 connections) — `tools/run_falcon_sound.py`
+- **Falcon030 : un programme AUTO joue une rampe 16 bits stéréo par le DMA son du…** (1 connections) — `tools/run_falcon_sound.py`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (4 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
+- [Community 87](Community_87.md) (10 shared connections)
+- [Community 118](Community_118.md) (6 shared connections)
+- [Community 546](Community_546.md) (5 shared connections)
+- [Community 735](Community_735.md) (4 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 176](Community_176.md) (2 shared connections)
+- [Community 614](Community_614.md) (2 shared connections)
+- [Community 549](Community_549.md) (2 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (77%)
-- INFERRED: 3 (23%)
+- EXTRACTED: 55 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

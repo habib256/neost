@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **.equal()** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **count** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **failures** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
+- **Module** (1 connections)
+- **neost_jspi_park** (1 connections)
+- **neost_jspi_release** (1 connections)
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dmasound_microwire_timing_logic.cpp`
+- `src/core/EmuFiber.cpp`
 
 ## Audit Trail
 

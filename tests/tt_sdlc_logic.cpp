@@ -101,6 +101,50 @@ bool testTtSdlc() {
     check(rx.rr(7) == 0x40 && rx.rr(6) == expected.size() &&
           (rx.rr(1) & 0xe0) == 0x80 && rx.rr(7) == 0, "status FIFO count, EOF and dequeue");
 
+    // [B] UM010902-0609 pp.123-124,179-180. Adresse FF, commande 03, puis
+    // n bits de 55. Vecteurs calculés séparément par division MSB (0x1021),
+    // FCS inclus, avant bourrage. Le FF impose au moins un zéro de bourrage.
+    constexpr uint64_t frames[] = {0xc21c03ff, 0x1c21d03ff, 0x1d23d03ff, 0x1f27d03ff,
+                                   0x9f27503ff, 0x9737503ff, 0x29735503ff, 0x2b775503ff};
+    constexpr uint8_t rr1[] = {0x86, 0x8e, 0x80, 0x88, 0x84, 0x8c, 0x82, 0x8a};
+    for (unsigned n = 0; n < 8; ++n) {
+        const std::vector<uint8_t> flag{0,1,1,1,1,1,1,0};
+        auto bits = flag;
+        unsigned ones = 0;
+        for (unsigned i = 0; i < 32 + n; ++i) {
+            const bool bit = (frames[n] >> i) & 1;
+            bits.push_back(bit);
+            ones = bit ? ones + 1 : 0;
+            if (ones == 5) { bits.push_back(0); ones = 0; }
+        }
+        bits.insert(bits.end(), flag.begin(), flag.end());
+        std::vector<uint8_t> want;
+        const uint64_t visible = frames[n] & ((uint64_t(1) << (30 + n)) - 1);
+        for (unsigned i = 0; i < 30 + n; i += 8) want.push_back(uint8_t(visible >> i));
+        SdlcRig partial;
+        check(partial.scc.receiveSdlcFrame(bits) && partial.drain() == want, "SDLC bit count and FCS tail");
+        check(partial.rr(7) == 0x40 && partial.rr(6) == want.size() && (partial.rr(1) & 0xee) == rr1[n],
+              "SDLC status FIFO residue, byte count and CRC");
+        check((partial.rr(1) & 0x0e) == (rr1[n] & 0x0e), "SDLC residue survives status dequeue");
+        if (n == 2) {
+            // Le dernier bit est absent de la FIFO mais reste couvert par le CRC.
+            bits[bits.size() - 9] ^= 1;
+            check(partial.scc.receiveSdlcFrame(bits), "queue partial frame with damaged FCS");
+            std::vector<uint8_t> saved;
+            auto out = StateArchive::saver(saved);
+            partial.scc.serialize(out);
+            partial.sched.serialize(out);
+            SdlcRig copy;
+            auto in = StateArchive::loader(saved.data(), saved.size());
+            copy.scc.serialize(in);
+            copy.sched.serialize(in);
+            check(in.ok() && copy.drain() == want && (copy.rr(1) & 0xce) == 0xc0,
+                  "restore pending SDLC residue and report damage outside visible FCS");
+        }
+        partial.wr(4, 0x44);
+        check((partial.rr(1) & 0x0e) == 6, "async restores default residue");
+    }
+
     // Bits de données modifiés sur le fil et FCS intact : erreur à la fin.
     auto corrupt = tx.wire;
     if (corrupt.size() > 17) corrupt[16] ^= 1;
@@ -165,6 +209,10 @@ bool testTtSdlc() {
     check((rx.rr(0) & 0x90) == 0x90 && rx.rr(7) == 0x40 && rx.rr(6) == prefix.size(),
           "an unterminated abort sets Abort/Hunt and records the delivered count");
     rx.rr(1);
+    rx.scc.setLoopback(true);
+    rx.wr(5, 0x69);
+    check(rx.rr(0) & 0x80, "rewriting WR5 cannot terminate a received Abort");
+    rx.scc.setLoopback(false);
     auto zeroAfterAbort = openAbort;
     zeroAfterAbort.push_back(0);
     check(rx.scc.receiveSdlcFrame(zeroAfterAbort) && rx.drain() == prefix &&

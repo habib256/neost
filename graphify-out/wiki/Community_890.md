@@ -1,25 +1,29 @@
 # Community 890
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Accent** (3 connections) — `src/gui/Theme.hpp`
-- **id** (1 connections) — `src/gui/Theme.hpp`
-- **label** (1 connections) — `src/gui/Theme.hpp`
+- **Random** (5 connections) — `src/util/Spectrum512.cpp`
+- **Pirates : l'écart d'intro est un tirage au hasard (2026-11-04)** (2 connections) — `CHANGELOG.md`
+- **.next()** (1 connections) — `src/util/Spectrum512.cpp`
+- **state** (1 connections) — `src/util/Spectrum512.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/Theme.hpp`
+- `CHANGELOG.md`
+- `src/util/Spectrum512.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 4 (67%)
+- INFERRED: 2 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

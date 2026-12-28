@@ -982,7 +982,9 @@ public:
     //   attentes s'ajoutent au temps de l'instruction. On ajoute la durée des cycles de lecture ou d’écriture,
     //   moins les deux horloges que la table compte déjà pour l'opérande.
     // Écriture à 16 MHz [A/F]. Nimbench donne 4/7/13 horloges par accès en rafale
-    // de 8/16/32 bits. Le partage entre occupation du bus et temps interne reste
+    // de 8/16/32 bits. [A] DSACK0_stock.jpeg (David, DFB wiki, DSP) : sur un long,
+    // les fronts descendants sont espacés d'environ 187 ns, soit trois horloges.
+    // [F] Le partage entre occupation du bus et temps interne reste
     // estimé. Pour le MOVE.W mémoire → TXM/TXL, DSPBench contraint le flux depuis
     // la ST-RAM ; le cas 5 et Warum contraignent aussi les mots servis par le cache.
     // Les coûts ci-dessous sont effectifs, voir docs/PERFORMANCE.md.
@@ -1191,8 +1193,10 @@ public:
             //   (2/1/93), Hardware.10 : le cycle du bus dure 4 CPUCLK, DTACK venant avant S5 ; qui en demande
             //   plus doit tirer EXPAND avant la fin de S3. [C] U63, lue dans la puce
             //   (F030_GALs_Amsdon.zip), ne rend DSACK1 qu'après DLYAS, soit deux fronts après AS : 4 est
-            //   le minimum. [F] Le DTACK du COMBEL peut l'allonger, puce par puce. Tranché par : sa
-            //   netlist (puce tracée, non publiée au 2026-12-27) ou une boucle d'accès chronométrée.
+            //   le minimum. [A] VIDEL, redpixel p484031/484047, prises 4 à 6 : AS bas trois horloges,
+            //   minimum de quatre entre AS↓ en lecture et en écriture (docs/BUS_FALCON_MESURES.md).
+            //   [F] Délai des autres E/S à mesurer par puce. La netlist C302995 d'ijor (p504492)
+            //   utilise des paramètres SPICE génériques, insuffisants pour dater DTACK.
             // [A] Processeur à 8 MHz ($FF8007 bit 0 à 0) : 4 horloges aussi, en ST-RAM comme en ROM. Falcon030 de
             //   redpixel, Atari-Forum p484120 et p484176, captures ID 8, 9 et 11 relues le 2026-12-28 : aucun des
             //   1,4 million d'intervalles entre AS↓ de chaque prise n'est plus court, en mode de bus STE ou non.

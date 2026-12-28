@@ -4,23 +4,26 @@
 
 ## Key Concepts
 
-- **Ordre de reprise au 28 décembre 2026** (4 connections) — `TODO.md`
-- **Mesures à recueillir dès que le matériel est disponible** (1 connections) — `TODO.md`
-- **TT030** (1 connections) — `TODO.md`
-- **À finir ou à tester pour la 0.8.0** (1 connections) — `TODO.md`
+- **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
+- **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
+- **function** (1 connections)
 
 ## Relationships
 
-- [Community 237](Community_237.md) (1 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 65](Community_65.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (62%)
+- INFERRED: 3 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

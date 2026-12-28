@@ -1,48 +1,51 @@
 # Community 452
 
-> 14 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **.setIdle()** (9 connections) — `src/io/Fpu.hpp`
-- **.read8()** (8 connections) — `src/io/Fpu.hpp`
-- **.write8()** (8 connections) — `src/io/Fpu.hpp`
-- **.reset()** (7 connections) — `src/io/Fpu.hpp`
-- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **.restoreHeader()** (5 connections) — `src/io/Fpu.hpp`
-- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
-- **testFpuUnnormal()** (5 connections) — `tests/fpu_unnormal_logic.cpp`
-- **.rdFpu()** (3 connections) — `src/core/Bus.hpp`
-- **.wrFpu()** (3 connections) — `src/core/Bus.hpp`
-- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
-- **Machine** (2 connections)
-- **unique_ptr** (1 connections)
+- **Rig** (26 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **live** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
 
 ## Relationships
 
-- [Community 153](Community_153.md) (11 shared connections)
-- [Community 206](Community_206.md) (5 shared connections)
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 756](Community_756.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 731](Community_731.md) (1 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
+- [Community 363](Community_363.md) (5 shared connections)
+- [Community 505](Community_505.md) (5 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/Fpu.hpp`
-- `tests/cpu_glue_logic.cpp`
-- `tests/fpu_unnormal_logic.cpp`
+- `tests/fdc_force_interrupt_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (58%)
-- INFERRED: 22 (42%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

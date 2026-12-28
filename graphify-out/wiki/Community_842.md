@@ -4,27 +4,31 @@
 
 ## Key Concepts
 
-- **BreakCompare** (8 connections) — `src/core/Cpu68k.hpp`
-- **Equal** (1 connections) — `src/core/Cpu68k.hpp`
-- **Greater** (1 connections) — `src/core/Cpu68k.hpp`
-- **GreaterEqual** (1 connections) — `src/core/Cpu68k.hpp`
-- **Less** (1 connections) — `src/core/Cpu68k.hpp`
-- **LessEqual** (1 connections) — `src/core/Cpu68k.hpp`
-- **NotEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **Picture** (10 connections)
+- **encodeSpc()** (9 connections) — `src/util/Spectrum512.cpp`
+- **vector** (9 connections)
+- **encodeSpu()** (8 connections) — `src/util/Spectrum512.cpp`
+- **appendWord()** (4 connections) — `src/util/Spectrum512.cpp`
+- **compressPlanes()** (4 connections) — `src/util/Spectrum512.cpp`
+- **isEnhanced()** (4 connections) — `src/util/Spectrum512.cpp`
 
 ## Relationships
 
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 653](Community_653.md) (11 shared connections)
+- [Community 557](Community_557.md) (8 shared connections)
+- [Community 150](Community_150.md) (4 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
+- [Community 843](Community_843.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `src/util/Spectrum512.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (81%)
+- INFERRED: 7 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

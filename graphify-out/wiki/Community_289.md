@@ -1,12 +1,11 @@
 # Community 289
 
-> 44 nodes
+> 33 nodes
 
 ## Key Concepts
 
 - **Files** (30 connections) — `src/gui/PaintFiles.cpp`
 - **View** (13 connections) — `src/gui/PaintFiles.cpp`
-- **Options** (13 connections) — `src/gui/PaintFiles.cpp`
 - **convertImage()** (7 connections) — `src/gui/PaintFiles.cpp`
 - **Image** (3 connections)
 - **.pixels()** (2 connections) — `src/gui/PaintFiles.cpp`
@@ -29,13 +28,16 @@
 - **pen** (1 connections) — `src/gui/PaintFiles.cpp`
 - **running** (1 connections) — `src/gui/PaintFiles.cpp`
 - **source** (1 connections) — `src/gui/PaintFiles.cpp`
-- *... and 19 more nodes in this community*
+- **status** (1 connections) — `src/gui/PaintFiles.cpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 679](Community_679.md) (7 shared connections)
-- [Community 191](Community_191.md) (3 shared connections)
-- [Community 5](Community_5.md) (2 shared connections)
+- [Community 679](Community_679.md) (6 shared connections)
+- [Community 801](Community_801.md) (2 shared connections)
+- [Community 731](Community_731.md) (2 shared connections)
+- [Community 191](Community_191.md) (2 shared connections)
+- [Community 738](Community_738.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 59 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 48 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

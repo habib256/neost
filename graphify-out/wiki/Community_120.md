@@ -1,62 +1,59 @@
 # Community 120
 
-> 56 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **Rewind** (49 connections) — `src/core/Rewind.hpp`
-- **.onFrame()** (18 connections) — `src/core/Rewind.hpp`
-- **.blocker()** (17 connections) — `src/core/Rewind.hpp`
-- **Rewind.cpp** (15 connections) — `src/core/Rewind.cpp`
-- **.restore()** (14 connections) — `src/core/Rewind.hpp`
-- **.stepBack()** (12 connections) — `src/core/Rewind.hpp`
-- **drawRewindWindow()** (12 connections) — `src/gui/RewindWindow.cpp`
-- **Snap** (9 connections) — `src/core/Rewind.hpp`
-- **.stepTo()** (9 connections) — `src/core/Rewind.hpp`
-- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
-- **.setBudget()** (6 connections) — `src/core/Rewind.hpp`
-- **Machine** (6 connections)
-- **.dropIrreversible()** (5 connections) — `src/core/Rewind.hpp`
-- **.enabled()** (5 connections) — `src/core/Rewind.hpp`
-- **.secondsAgo()** (5 connections) — `src/core/Rewind.hpp`
-- **.stxWrites()** (4 connections) — `src/io/Fdc.hpp`
-- **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
-- **.picture()** (4 connections) — `src/core/Rewind.hpp`
-- **pictureTexture()** (4 connections) — `src/gui/RewindWindow.cpp`
-- **size_t** (4 connections)
-- **size_t** (3 connections)
-- **string** (3 connections)
-- **.trim()** (2 connections) — `src/core/Rewind.hpp`
-- **.trim()** (2 connections) — `src/core/Rewind.hpp`
-- **.stxCommandActive()** (2 connections) — `src/io/Fdc.hpp`
-- *... and 31 more nodes in this community*
+- **HayesModem.cpp** (41 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::poll()** (16 connections) — `src/net/HayesModem.cpp`
+- **.onTx()** (13 connections) — `src/net/HayesModem.hpp`
+- **.sendResult()** (13 connections) — `src/net/HayesModem.hpp`
+- **.execute()** (12 connections) — `src/net/HayesModem.hpp`
+- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
+- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
+- **.out()** (8 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::pollRing()** (8 connections) — `src/net/HayesModem.cpp`
+- **.dropIncoming()** (7 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::hangUp()** (7 connections) — `src/net/HayesModem.cpp`
+- **.hangup()** (7 connections) — `src/net/HayesModem.hpp`
+- **string** (7 connections)
+- **dial_** (6 connections) — `src/net/HayesModem.hpp`
+- **.onDtr()** (6 connections) — `src/net/HayesModem.hpp`
+- **.sendInfo()** (6 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::answer()** (6 connections) — `src/net/HayesModem.cpp`
+- **.busy()** (6 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::dtrDropped()** (6 connections) — `src/net/HayesModem.cpp`
+- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
+- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (4 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::sendConnect()** (4 connections) — `src/net/HayesModem.cpp`
+- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
+- **.dtrDropped()** (3 connections) — `src/net/HayesModem.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 36](Community_36.md) (9 shared connections)
-- [Community 899](Community_899.md) (7 shared connections)
-- [Community 69](Community_69.md) (7 shared connections)
-- [Community 428](Community_428.md) (6 shared connections)
-- [Community 49](Community_49.md) (6 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 160](Community_160.md) (6 shared connections)
-- [Community 392](Community_392.md) (5 shared connections)
-- [Community 683](Community_683.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 228](Community_228.md) (3 shared connections)
-- [Community 94](Community_94.md) (3 shared connections)
+- [Community 56](Community_56.md) (33 shared connections)
+- [Community 170](Community_170.md) (13 shared connections)
+- [Community 67](Community_67.md) (6 shared connections)
+- [Community 227](Community_227.md) (4 shared connections)
+- [Community 171](Community_171.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 777](Community_777.md) (2 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
+- [Community 750](Community_750.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Rewind.cpp`
-- `src/core/Rewind.hpp`
-- `src/gui/RewindWindow.cpp`
-- `src/io/Fdc.hpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 94 (56%)
-- INFERRED: 73 (44%)
+- EXTRACTED: 119 (77%)
+- INFERRED: 36 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,54 +1,52 @@
 # Community 222
 
-> 22 nodes
+> 43 nodes
 
 ## Key Concepts
 
-- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **size_t** (14 connections)
-- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **CarryReport** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **rememberJournalMark()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **brought** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **left** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **osk_typed()** (18 connections) — `tools/run_libretro.py`
+- **osk_core()** (17 connections) — `tools/run_libretro.py`
+- **osk_parts()** (13 connections) — `tools/run_libretro.py`
+- **play()** (11 connections) — `tools/run_libretro.py`
+- **case_osk_runahead()** (8 connections) — `tools/run_libretro.py`
+- **osk_script()** (8 connections) — `tools/run_libretro.py`
+- **case_osk_help_release()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_one_shot()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_state()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_timing()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_type()** (6 connections) — `tools/run_libretro.py`
+- **case_state_callback_key()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_closed_image()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_help_pause()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_media_menu()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_pointer()** (5 connections) — `tools/run_libretro.py`
+- **case_keyboard_shared_make()** (4 connections) — `tools/run_libretro.py`
+- **case_mouse_released_after_state()** (4 connections) — `tools/run_libretro.py`
+- **case_osk_layout()** (4 connections) — `tools/run_libretro.py`
+- **show_and_type()** (4 connections) — `tools/run_libretro.py`
+- **case_mouse_held_across_reset()** (3 connections) — `tools/run_libretro.py`
+- **after()** (2 connections) — `tools/run_libretro.py`
+- **block()** (2 connections) — `tools/run_libretro.py`
+- **hold()** (2 connections) — `tools/run_libretro.py`
+- **Un bouton et la touche hôte qui se recouvrent ne tapent qu'un seul caractère.** (1 connections) — `tools/run_libretro.py`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 76](Community_76.md) (9 shared connections)
-- [Community 223](Community_223.md) (7 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 472](Community_472.md) (2 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 245](Community_245.md) (2 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 834](Community_834.md) (1 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
+- [Community 646](Community_646.md) (24 shared connections)
+- [Community 394](Community_394.md) (6 shared connections)
+- [Community 86](Community_86.md) (4 shared connections)
+- [Community 113](Community_113.md) (3 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (89%)
-- INFERRED: 6 (11%)
+- EXTRACTED: 107 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

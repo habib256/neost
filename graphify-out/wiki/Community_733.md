@@ -1,30 +1,38 @@
 # Community 733
 
-> 8 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
-- **Command** (1 connections) — `src/io/Ncr5380.hpp`
-- **DataIn** (1 connections) — `src/io/Ncr5380.hpp`
-- **DataOut** (1 connections) — `src/io/Ncr5380.hpp`
-- **Free** (1 connections) — `src/io/Ncr5380.hpp`
-- **MessageIn** (1 connections) — `src/io/Ncr5380.hpp`
-- **MessageOut** (1 connections) — `src/io/Ncr5380.hpp`
-- **Status** (1 connections) — `src/io/Ncr5380.hpp`
+- **coldBoot()** (6 connections) — `src/web/main_web.cpp`
+- **keepingHeldInput()** (5 connections) — `src/web/main_web.cpp`
+- **stepRewind()** (5 connections) — `src/web/main_web.cpp`
+- **configureMegaCpu()** (4 connections) — `src/web/main_web.cpp`
+- **neost_rewind()** (4 connections) — `src/web/main_web.cpp`
+- **warmBoot()** (4 connections) — `src/web/main_web.cpp`
+- **wsBootBegin()** (4 connections) — `src/web/main_web.cpp`
+- **Retour arrière sur le web et Android (2026-11-11)** (4 connections) — `CHANGELOG.md`
+- **neost_set_rewind()** (3 connections) — `src/web/main_web.cpp`
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 68](Community_68.md) (13 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 846](Community_846.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `CHANGELOG.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (90%)
+- INFERRED: 3 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

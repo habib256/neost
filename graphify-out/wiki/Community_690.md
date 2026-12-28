@@ -4,40 +4,35 @@
 
 ## Key Concepts
 
-- **main()** (16 connections) — `tests/hayes_modem_logic.cpp`
-- **.setConnectorForTest()** (4 connections) — `src/net/HayesModem.hpp`
-- **.listenPort()** (4 connections) — `src/net/HayesModem.hpp`
-- **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
-- **.connected()** (2 connections) — `src/net/HayesModem.hpp`
-- **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
-- **.ringing()** (2 connections) — `src/net/HayesModem.hpp`
-- **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
-- **Connector** (1 connections)
+- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
+- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
+- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.rom3Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.rom4Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.udsCycle()** (1 connections) — `src/core/CartDevice.hpp`
+- **.wantsUds()** (1 connections) — `src/core/CartDevice.hpp`
+- **.~CartDevice()** (1 connections) — `src/core/CartDevice.hpp`
 
 ## Relationships
 
-- [Community 56](Community_56.md) (6 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 207](Community_207.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 876](Community_876.md) (2 shared connections)
+- [Community 897](Community_897.md) (1 shared connections)
+- [Community 677](Community_677.md) (1 shared connections)
+- [Community 787](Community_787.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.hpp`
-- `tests/hayes_modem_logic.cpp`
+- `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (54%)
-- INFERRED: 13 (46%)
+- EXTRACTED: 16 (70%)
+- INFERRED: 7 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

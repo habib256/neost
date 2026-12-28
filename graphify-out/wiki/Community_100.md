@@ -1,62 +1,73 @@
 # Community 100
 
-> 42 nodes
+> 71 nodes
 
 ## Key Concepts
 
-- **CartridgeKey** (55 connections) — `src/io/CartridgeKey.hpp`
-- **CartridgeKey.cpp** (13 connections) — `src/io/CartridgeKey.cpp`
-- **Model** (8 connections) — `src/io/CartridgeKey.hpp`
-- **.cartRead()** (7 connections) — `src/io/CartridgeKey.hpp`
-- **.replay()** (6 connections) — `src/io/CartridgeKey.hpp`
-- **.rom4Listen()** (6 connections) — `src/io/CartridgeKey.hpp`
-- **.udsCycle()** (6 connections) — `src/io/CartridgeKey.hpp`
-- **.clockN()** (5 connections) — `src/io/CartridgeKey.hpp`
-- **.setModel()** (5 connections) — `src/io/CartridgeKey.hpp`
-- **dongleFromId()** (5 connections) — `src/gui/App.cpp`
-- **.clock2()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.clock3()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.rom3Read()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.setLog()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.ster()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.wantsUds()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **Dongles, 2e passe : oracle de rejeu, un périphérique par port, port cartouche abstrait (2026-08-23)** (3 connections) — `CHANGELOG.md`
-- **.outputByte()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **.armed()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **CartridgeKey::outputByte()** (2 connections) — `src/io/CartridgeKey.cpp`
-- **CartridgeKey::reset()** (2 connections) — `src/io/CartridgeKey.cpp`
-- **.rom4Read()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **FILE** (2 connections)
-- **.lastByte()** (1 connections) — `src/io/CartridgeKey.hpp`
-- *... and 17 more nodes in this community*
+- **.getClock()** (20 connections) — `extern/moira/Moira/Moira.h`
+- **willInterrupt()** (13 connections) — `src/core/Cpu68k.cpp`
+- **NeostMoira** (12 connections) — `src/core/Cpu68k.cpp`
+- **serialize030()** (12 connections) — `src/core/Cpu68k.cpp`
+- **syncElapsed()** (11 connections) — `src/core/Cpu68k.cpp`
+- **illegalOpcodeHook()** (10 connections) — `extern/moira/Moira/MoiraInterface.h`
+- **Convergence Moira ↔ WinUAE — chantier « full timing-engine » (beam-sync)** (10 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- **serialize040()** (9 connections) — `src/core/Cpu68k.cpp`
+- **serializeState()** (9 connections) — `src/core/Cpu68k.cpp`
+- **Méthodes surchargées** (9 connections) — `docs/CPU_SWAP_GATE.md`
+- **.setClock()** (8 connections) — `src/core/Crossbar.hpp`
+- **Cœur & boot** (8 connections) — `docs/IMPLEMENTED.md`
+- **Import pour la 0.7.0** (8 connections) — `extern/moira/NEOST_VENDOR.md`
+- **serializeFpu()** (7 connections) — `src/core/Cpu68k.cpp`
+- **Ce que NeoST attend du cœur** (7 connections) — `docs/CPU_SWAP_GATE.md`
+- **7. Le 68040 générique du Falcon (2026-12-05)** (7 connections) — `docs/HYPOTHESES_ST.md`
+- **Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`** (7 connections) — `extern/moira/NEOST_VENDOR.md`
+- **StateArchive** (6 connections)
+- **Le CPU (Moira, cycle-exact)** (6 connections) — `DEV.md`
+- **Membres internes touchés** (6 connections) — `docs/CPU_SWAP_GATE.md`
+- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.cyclesIntoInstr()** (5 connections) — `src/core/Cpu68k.hpp`
+- **ciin()** (5 connections) — `src/core/Cpu68k.cpp`
+- **serializeRegisters()** (5 connections) — `src/core/Cpu68k.cpp`
+- **sync()** (5 connections) — `src/core/Cpu68k.cpp`
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [Community 151](Community_151.md) (9 shared connections)
-- [Community 69](Community_69.md) (8 shared connections)
-- [Community 290](Community_290.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 428](Community_428.md) (2 shared connections)
-- [Community 68](Community_68.md) (2 shared connections)
-- [Community 769](Community_769.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
+- [Community 27](Community_27.md) (33 shared connections)
+- [Community 292](Community_292.md) (10 shared connections)
+- [Community 787](Community_787.md) (9 shared connections)
+- [Community 28](Community_28.md) (7 shared connections)
+- [Community 26](Community_26.md) (6 shared connections)
+- [Community 2](Community_2.md) (5 shared connections)
+- [Community 418](Community_418.md) (5 shared connections)
+- [Community 16](Community_16.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 19](Community_19.md) (4 shared connections)
+- [Community 130](Community_130.md) (4 shared connections)
+- [Community 112](Community_112.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/gui/App.cpp`
-- `src/io/CartridgeKey.cpp`
-- `src/io/CartridgeKey.hpp`
+- `DEV.md`
+- `TODO.md`
+- `docs/CPU_SWAP_GATE.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraInterface.h`
+- `extern/moira/Moira/MoiraSerialization.h`
+- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
+- `tests/crossbar_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (71%)
-- INFERRED: 31 (29%)
+- EXTRACTED: 109 (46%)
+- INFERRED: 130 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,40 +1,53 @@
 # Community 448
 
-> 14 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **PixelMap** (21 connections) — `src/core/BeamInspect.hpp`
-- **bytesPer16Pixels** (1 connections) — `src/core/BeamInspect.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/BeamInspect.hpp`
-- **deEndCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **deStartCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **displayLines** (1 connections) — `src/core/BeamInspect.hpp`
-- **firstLine** (1 connections) — `src/core/BeamInspect.hpp`
-- **height** (1 connections) — `src/core/BeamInspect.hpp`
-- **linesPerFrame** (1 connections) — `src/core/BeamInspect.hpp`
-- **pixelsPerCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **topRow** (1 connections) — `src/core/BeamInspect.hpp`
-- **valid** (1 connections) — `src/core/BeamInspect.hpp`
-- **visFirstCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **width** (1 connections) — `src/core/BeamInspect.hpp`
+- **GlueView** (26 connections) — `src/core/Shifter.hpp`
+- **VideoCounter::read()** (20 connections) — `src/core/VideoCounter.cpp`
+- **Frame** (5 connections) — `src/core/Shifter.hpp`
+- **.blankLines()** (2 connections) — `src/core/Shifter.hpp`
+- **.catchUp()** (2 connections) — `src/core/Shifter.hpp`
+- **.hasSyncWrites()** (2 connections) — `src/core/Shifter.hpp`
+- **.lineBytes()** (2 connections) — `src/core/Shifter.hpp`
+- **.lineCount()** (2 connections) — `src/core/Shifter.hpp`
+- **.lineStart()** (2 connections) — `src/core/Shifter.hpp`
+- **.lineStartCount()** (2 connections) — `src/core/Shifter.hpp`
+- **.lineState()** (2 connections) — `src/core/Shifter.hpp`
+- **.lineWidthWords()** (2 connections) — `src/core/Shifter.hpp`
+- **.liveLine()** (2 connections) — `src/core/Shifter.hpp`
+- **.liveStartHBL()** (2 connections) — `src/core/Shifter.hpp`
+- **.scrollAdvance()** (2 connections) — `src/core/Shifter.hpp`
+- **.scrollPrefetch()** (2 connections) — `src/core/Shifter.hpp`
+- **.steBorder()** (2 connections) — `src/core/Shifter.hpp`
+- **.traceSyncWrites()** (2 connections) — `src/core/Shifter.hpp`
+- **.vdeEnd()** (2 connections) — `src/core/Shifter.hpp`
+- **.vdeStart()** (2 connections) — `src/core/Shifter.hpp`
+- **.~GlueView()** (1 connections) — `src/core/Shifter.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
+- **displayLines** (1 connections) — `src/core/Shifter.hpp`
+- **hi** (1 connections) — `src/core/Shifter.hpp`
+- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 454](Community_454.md) (2 shared connections)
-- [Community 438](Community_438.md) (2 shared connections)
-- [Community 889](Community_889.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 - [Community 5](Community_5.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 29 (59%)
+- INFERRED: 20 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

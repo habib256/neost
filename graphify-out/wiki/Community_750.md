@@ -1,29 +1,38 @@
 # Community 750
 
-> 7 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Source** (8 connections) — `src/io/FpuTiming.hpp`
-- **Double** (1 connections) — `src/io/FpuTiming.hpp`
-- **Extended** (1 connections) — `src/io/FpuTiming.hpp`
-- **Integer** (1 connections) — `src/io/FpuTiming.hpp`
-- **Packed** (1 connections) — `src/io/FpuTiming.hpp`
-- **Register** (1 connections) — `src/io/FpuTiming.hpp`
-- **Single** (1 connections) — `src/io/FpuTiming.hpp`
+- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
+- **.hostRxPending()** (5 connections) — `src/io/Mfp.hpp`
+- **Mfp** (3 connections)
+- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
+- **.rxRoom()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
+- **size_t** (2 connections)
+- **lines_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 364](Community_364.md) (2 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 290](Community_290.md) (2 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
+- [Community 509](Community_509.md) (1 shared connections)
+- [Community 170](Community_170.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FpuTiming.hpp`
+- `src/io/Mfp.hpp`
+- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 15 (71%)
+- INFERRED: 6 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

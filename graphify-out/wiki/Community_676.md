@@ -1,43 +1,37 @@
 # Community 676
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Les extensions, une par une** (10 connections) — `docs/EXTENSIONS.md`
-- **etherNecDriverOnFloppy()** (4 connections) — `src/io/FloppyCatalog.cpp`
-- **Clé Steinberg — dongle Cubase sur le port cartouche (`--dongle`, GUI Dongles)** (4 connections) — `docs/EXTENSIONS.md`
-- **Modem Hayes sur RS-232 (`--modem`, GUI Network)** (3 connections) — `docs/EXTENSIONS.md`
-- **EtherNEC — NE2000 sur le port cartouche (`--ethernec`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
-- **Recette de capture matérielle (à faire quand une clé et un logiciel sont réunis)** (2 connections) — `docs/EXTENSIONS.md`
-- **UltraSatan — interface SD/MMC sur le bus ACSI (`--ultrasatan`, GUI Hard disks)** (2 connections) — `docs/EXTENSIONS.md`
-- **NetUSBee — NE2000 + hôte USB ISP1160 sur le port cartouche (`--netusbee`, GUI Network)** (1 connections) — `docs/EXTENSIONS.md`
-- **Oracle : trace de référence et rejeu (`--key-log`, `--key-replay`)** (1 connections) — `docs/EXTENSIONS.md`
-- **Tests UltraSatan + NetUSBee** (1 connections) — `docs/EXTENSIONS.md`
+- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
+- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
+- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
+- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
+- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
+- **string** (3 connections)
+- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
+- **map** (1 connections)
+- **time_point** (1 connections)
+- **asked** (1 connections) — `src/net/NatBackend.cpp`
+- **on** (1 connections) — `src/net/NatBackend.cpp`
 
 ## Relationships
 
-- [Community 674](Community_674.md) (2 shared connections)
-- [Community 654](Community_654.md) (1 shared connections)
-- [Community 299](Community_299.md) (1 shared connections)
-- [Community 756](Community_756.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 69](Community_69.md) (4 shared connections)
+- [Community 170](Community_170.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/EXTENSIONS.md`
-- `src/io/FloppyCatalog.cpp`
+- `src/net/NatBackend.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (71%)
-- INFERRED: 6 (29%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

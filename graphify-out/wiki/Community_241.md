@@ -1,47 +1,46 @@
 # Community 241
 
-> 22 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **live** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Limits** (24 connections) — `src/core/DisasmNav.hpp`
+- **Listing::Listing()** (4 connections) — `src/core/DisasmNav.cpp`
+- **.limits()** (2 connections) — `src/core/DisasmNav.hpp`
+- **limitsFor68000()** (2 connections) — `src/core/DisasmNav.cpp`
+- **limitsFor68030()** (2 connections) — `src/core/DisasmNav.cpp`
+- **Decoder** (1 connections)
+- **hi** (1 connections) — `src/core/DisasmNav.hpp`
+- **knownReach** (1 connections) — `src/core/DisasmNav.hpp`
+- **lo** (1 connections) — `src/core/DisasmNav.hpp`
+- **maxLen** (1 connections) — `src/core/DisasmNav.hpp`
+- **minVotesInData** (1 connections) — `src/core/DisasmNav.hpp`
+- **window** (1 connections) — `src/core/DisasmNav.hpp`
 
 ## Relationships
 
-- [Community 264](Community_264.md) (5 shared connections)
-- [Community 593](Community_593.md) (4 shared connections)
+- [Community 298](Community_298.md) (5 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
+- [Community 497](Community_497.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 53](Community_53.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 283](Community_283.md) (1 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_track_id_location_logic.cpp`
+- `src/core/DisasmNav.cpp`
+- `src/core/DisasmNav.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 30 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

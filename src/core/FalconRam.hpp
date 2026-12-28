@@ -40,7 +40,8 @@ constexpr int kPageBreak = 3;
 constexpr uint32_t kPageBytes = 4096;
 
 // [A] Un cycle CAS avant RAS toutes les 192 horloges en moyenne, à 16 comme à 8 MHz (96 horloges
-//   de CPU), cinq captures. L'écart à la moyenne (28 horloges au plus) n'est pas modélisé.
+//   de CPU), cinq captures. La dispersion de phase (étendue de 28 à 30 horloges
+//   ramenées à 16 MHz, ID 7 à 11) n'est pas modélisée.
 constexpr int kRefreshPeriod = 192;
 constexpr int kRefreshClocks = 4;
 

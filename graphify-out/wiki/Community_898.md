@@ -4,22 +4,22 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/selftest_scc.cpp`
-- **.equal()** (1 connections) — `tests/selftest_scc.cpp`
-- **failed** (1 connections) — `tests/selftest_scc.cpp`
-- **passed** (1 connections) — `tests/selftest_scc.cpp`
+- **HeatAccess** (7 connections) — `src/core/Cpu68k.hpp`
+- **Data** (1 connections) — `src/core/Cpu68k.hpp`
+- **Fetch** (1 connections) — `src/core/Cpu68k.hpp`
+- **Outside** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/selftest_scc.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

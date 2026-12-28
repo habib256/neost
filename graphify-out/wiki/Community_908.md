@@ -1,26 +1,26 @@
 # Community 908
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **scc_status_modes_logic.cpp** (4 connections) — `tests/scc_status_modes_logic.cpp`
-- **testSccStatusModes()** (3 connections) — `tests/scc_status_modes_logic.cpp`
-- **main()** (2 connections) — `tests/scc_status_modes_logic.cpp`
+- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
+- **Mfp** (1 connections)
+- **Rtc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/scc_status_modes_logic.cpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,60 +1,59 @@
 # Community 176
 
-> 97 nodes
+> 59 nodes
 
 ## Key Concepts
 
-- **MeasurementCases** (48 connections) — `tools/check_compare_titles.py`
-- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
-- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
-- **compare()** (14 connections) — `tools/compare_sound.py`
-- **read_smf()** (10 connections) — `tools/midi_compare.py`
-- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
-- **parse()** (10 connections) — `tools/midi_simplify.py`
-- **.smf()** (9 connections) — `tools/check_compare_titles.py`
-- **build()** (9 connections) — `tools/midi_simplify.py`
-- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
-- **compare()** (8 connections) — `tools/midi_compare.py`
-- **read_log()** (7 connections) — `tools/midi_compare.py`
-- **wr_vlq()** (7 connections) — `tools/midi_compare.py`
-- **main()** (7 connections) — `tools/midi_simplify.py`
-- **.assert_sound_option_rejected()** (6 connections) — `tools/check_compare_titles.py`
-- **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
-- **envelope()** (6 connections) — `tools/compare_sound.py`
-- **run_hatari()** (6 connections) — `tools/compare_sound.py`
-- **smf_track_events()** (6 connections) — `tools/midi_compare.py`
-- **Path** (6 connections)
-- **check_sound_capture()** (5 connections) — `tools/check_compare_titles.py`
-- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
-- **.test_simplifier_keeps_trailing_rest()** (5 connections) — `tools/check_compare_titles.py`
-- **best_shift()** (5 connections) — `tools/compare_sound.py`
-- **main()** (5 connections) — `tools/compare_sound.py`
-- *... and 72 more nodes in this community*
+- **write_floppy()** (51 connections) — `tools/run_libretro.py`
+- **case_drive_overlay()** (11 connections) — `tools/run_libretro.py`
+- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
+- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_writes_conflict()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
+- **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
+- **case_disk_control_state()** (6 connections) — `tools/run_libretro.py`
+- **case_autorun()** (5 connections) — `tools/run_libretro.py`
+- **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_personal_save_floppy()** (5 connections) — `tools/run_libretro.py`
+- **case_playlist_hatarib()** (5 connections) — `tools/run_libretro.py`
+- **case_tos_fallback()** (5 connections) — `tools/run_libretro.py`
+- **case_touch_pointer()** (5 connections) — `tools/run_libretro.py`
+- **_floppy_probe_result()** (5 connections) — `tools/run_libretro.py`
+- **case_aspect_tv()** (4 connections) — `tools/run_libretro.py`
+- **case_netplay_join_after_restart()** (4 connections) — `tools/run_libretro.py`
+- **case_video_doubling()** (4 connections) — `tools/run_libretro.py`
+- **_flopwr_twice_prg()** (4 connections) — `tools/run_libretro.py`
+- **case_fast_floppy()** (3 connections) — `tools/run_libretro.py`
+- **frames_to_title()** (3 connections) — `tools/run_libretro.py`
+- **floppy()** (3 connections) — `tools/run_libretro.py`
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [Community 562](Community_562.md) (28 shared connections)
-- [Community 549](Community_549.md) (6 shared connections)
-- [Community 3](Community_3.md) (6 shared connections)
-- [Community 268](Community_268.md) (3 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
+- [Community 646](Community_646.md) (44 shared connections)
+- [Community 41](Community_41.md) (15 shared connections)
+- [Community 37](Community_37.md) (6 shared connections)
+- [Community 86](Community_86.md) (4 shared connections)
+- [Community 614](Community_614.md) (3 shared connections)
+- [Community 735](Community_735.md) (2 shared connections)
+- [Community 696](Community_696.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 204](Community_204.md) (2 shared connections)
+- [Community 118](Community_118.md) (2 shared connections)
+- [Community 633](Community_633.md) (2 shared connections)
 - [Community 59](Community_59.md) (2 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/compare_sound.py`
-- `tools/midi_compare.py`
-- `tools/midi_simplify.py`
-- `tools/run_disk_campaign.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 223 (96%)
-- INFERRED: 10 (4%)
+- EXTRACTED: 158 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

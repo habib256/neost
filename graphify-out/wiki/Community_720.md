@@ -1,44 +1,37 @@
 # Community 720
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **.coreChecksum()** (5 connections) — `src/core/Cpu68k.hpp`
-- **9. 🔁 Suivi du cœur et questions du 68000** (5 connections) — `TODO.md`
-- **Questions du 68000** (5 connections) — `TODO.md`
-- **La porte** (4 connections) — `docs/CPU_SWAP_GATE.md`
-- **Porte d'échange du cœur 68000 (Moira de NeoST → Moira officiel)** (3 connections) — `docs/CPU_SWAP_GATE.md`
-- **2026-11-30 — Moira amont : `67e7a468` → `57a7035f`** (2 connections) — `CHANGELOG.md`
-- **Ce que la porte ne couvre pas, à rejouer à part** (1 connections) — `docs/CPU_SWAP_GATE.md`
-- **Dette de l'adaptateur CPU** (1 connections) — `TODO.md`
+- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
+- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
+- **headless_failed()** (6 connections) — `tools/run_hatari_suite.py`
+- **run_case()** (6 connections) — `tools/run_hatari_suite.py`
+- **run_console_case()** (6 connections) — `tools/run_hatari_suite.py`
+- **run_serial_case()** (6 connections) — `tools/run_hatari_suite.py`
+- **main()** (4 connections) — `tools/run_hatari_suite.py`
+- **expected_lines()** (3 connections) — `tools/run_hatari_suite.py`
+- **CompletedProcess** (2 connections)
+- **Path** (2 connections)
+- **Le headless a-t-il échoué ? Son code de sortie était ignoré : une capture…** (1 connections) — `tools/run_hatari_suite.py`
+- **serial/ : le programme émet sur son port, l'octet qui sort doit égaler…** (1 connections) — `tools/run_hatari_suite.py`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 683](Community_683.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
+- [Community 546](Community_546.md) (6 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 614](Community_614.md) (2 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `TODO.md`
-- `docs/CPU_SWAP_GATE.md`
-- `src/core/Cpu68k.hpp`
+- `tools/run_hatari_suite.py`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (47%)
-- INFERRED: 10 (53%)
+- EXTRACTED: 35 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

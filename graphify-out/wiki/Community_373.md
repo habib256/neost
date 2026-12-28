@@ -1,46 +1,38 @@
 # Community 373
 
-> 18 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **ExtraView** (13 connections) — `src/gui/App.hpp`
-- **Memo** (12 connections) — `src/core/DisasmNav.hpp`
-- **.clear()** (4 connections) — `src/core/DisasmNav.hpp`
-- **View** (2 connections)
-- **size_t** (1 connections)
+- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
+- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
+- **.shapeWrites()** (2 connections) — `src/core/YM2149.hpp`
+- **.YmDump()** (2 connections) — `src/headless/YmDump.hpp`
+- **.save()** (2 connections) — `src/headless/YmDump.hpp`
+- **YM2149** (2 connections)
+- **array** (1 connections)
 - **vector** (1 connections)
-- **dataWords** (1 connections) — `src/core/DisasmNav.hpp`
-- **kCap** (1 connections) — `src/core/DisasmNav.hpp`
-- **known** (1 connections) — `src/core/DisasmNav.hpp`
-- **uncertain** (1 connections) — `src/core/DisasmNav.hpp`
-- **addr** (1 connections) — `src/gui/App.hpp`
-- **addrBuf** (1 connections) — `src/gui/App.hpp`
-- **error** (1 connections) — `src/gui/App.hpp`
-- **follow** (1 connections) — `src/gui/App.hpp`
-- **lastFollow** (1 connections) — `src/gui/App.hpp`
-- **memo** (1 connections) — `src/gui/App.hpp`
-- **view** (1 connections) — `src/gui/App.hpp`
-- **wheelRest** (1 connections) — `src/gui/App.hpp`
+- **changed_** (1 connections) — `src/headless/YmDump.hpp`
+- **clock_** (1 connections) — `src/headless/YmDump.hpp`
+- **frames_** (1 connections) — `src/headless/YmDump.hpp`
+- **rate_** (1 connections) — `src/headless/YmDump.hpp`
+- **writes_** (1 connections) — `src/headless/YmDump.hpp`
 
 ## Relationships
 
-- [Community 298](Community_298.md) (2 shared connections)
-- [Community 406](Community_406.md) (2 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 779](Community_779.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 802](Community_802.md) (2 shared connections)
+- [Community 171](Community_171.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DisasmNav.hpp`
-- `src/gui/App.hpp`
+- `src/core/YM2149.hpp`
+- `src/headless/YmDump.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

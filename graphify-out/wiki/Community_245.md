@@ -1,53 +1,65 @@
 # Community 245
 
-> 20 nodes
+> 120 nodes
 
 ## Key Concepts
 
-- **convertKeyboardForState()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **size** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **applyKeyboardProcessor()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_init()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **systemNeostDir()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **orderOptions()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **readIkbdRom()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **buildOptions()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **keyboardOptionRead()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_data()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_size()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **Comparer les images** (3 connections) — `docs/STEEM_DIVERGENCES.md`
-- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **Mire de timing** (2 connections) — `docs/STEEM_DIVERGENCES.md`
-- **retro_environment_t** (1 connections)
+- **StxImage** (75 connections) — `src/io/StxImage.hpp`
+- **StxImage.cpp** (59 connections) — `src/io/StxImage.cpp`
+- **Disquette (FDC WD1772 + DMA)** (24 connections) — `docs/IMPLEMENTED.md`
+- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
+- **.loadOverlayBytes()** (14 connections) — `src/io/StxImage.hpp`
+- **vector** (13 connections)
+- **.parse()** (12 connections) — `src/io/StxImage.hpp`
+- **.findTrack()** (11 connections) — `src/io/StxImage.hpp`
+- **.replaceSttTrack()** (10 connections) — `src/io/StxImage.hpp`
+- **.writeSttSector()** (10 connections) — `src/io/StxImage.hpp`
+- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
+- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **.hasSttSignature()** (8 connections) — `src/io/StxImage.hpp`
+- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
+- **Track** (8 connections)
+- **CompanionContents** (7 connections) — `src/io/StxImage.hpp`
+- **SttField** (7 connections) — `src/io/StxImage.cpp`
+- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
+- **.writeSttTrack()** (7 connections) — `src/io/StxImage.hpp`
+- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
+- **string** (7 connections)
+- **vector** (7 connections)
+- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
+- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
+- *... and 95 more nodes in this community*
 
 ## Relationships
 
-- [Community 76](Community_76.md) (22 shared connections)
-- [Community 223](Community_223.md) (21 shared connections)
-- [Community 834](Community_834.md) (7 shared connections)
-- [Community 428](Community_428.md) (2 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 222](Community_222.md) (2 shared connections)
+- [Community 12](Community_12.md) (11 shared connections)
+- [Community 683](Community_683.md) (6 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
+- [Community 152](Community_152.md) (5 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 711](Community_711.md) (3 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 302](Community_302.md) (3 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
+- [Community 57](Community_57.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 329](Community_329.md) (1 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
-- [Community 862](Community_862.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/STEEM_DIVERGENCES.md`
-- `src/libretro/neost_libretro.cpp`
+- `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
+- `docs/LIBRETRO.md`
+- `src/core/Bus.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 82 (88%)
-- INFERRED: 11 (12%)
+- EXTRACTED: 243 (75%)
+- INFERRED: 82 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

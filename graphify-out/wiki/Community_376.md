@@ -1,45 +1,51 @@
 # Community 376
 
-> 17 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Column** (18 connections) — `src/core/HeatMapView.hpp`
-- **Segment** (12 connections) — `src/core/HeatMapView.hpp`
-- **segmentOf()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
-- **.ram()** (1 connections) — `src/core/HeatMapView.hpp`
-- **rowCells** (1 connections) — `src/core/HeatMapView.hpp`
-- **rows** (1 connections) — `src/core/HeatMapView.hpp`
-- **seg** (1 connections) — `src/core/HeatMapView.hpp`
-- **segs** (1 connections) — `src/core/HeatMapView.hpp`
-- **shelf** (1 connections) — `src/core/HeatMapView.hpp`
-- **x** (1 connections) — `src/core/HeatMapView.hpp`
-- **y** (1 connections) — `src/core/HeatMapView.hpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **firstCell** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **row0** (1 connections) — `src/core/HeatMapView.hpp`
-- **rows** (1 connections) — `src/core/HeatMapView.hpp`
-- **Layout** (1 connections)
+- **Rig** (26 connections) — `tests/stx_written_track_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_written_track_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_written_track_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_written_track_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_written_track_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_written_track_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_written_track_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_written_track_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_written_track_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_written_track_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_written_track_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_written_track_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_written_track_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **live** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **psg** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **sched** (1 connections) — `tests/stx_written_track_logic.cpp`
 
 ## Relationships
 
-- [Community 46](Community_46.md) (5 shared connections)
-- [Community 195](Community_195.md) (5 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 162](Community_162.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 363](Community_363.md) (5 shared connections)
+- [Community 505](Community_505.md) (5 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
-- `src/gui/HeatMapCanvas.cpp`
+- `tests/stx_written_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

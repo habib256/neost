@@ -1,29 +1,31 @@
 # Community 726
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (9 connections) — `tests/mfp_pulse_logic.cpp`
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **expiredA** (1 connections) — `tests/mfp_pulse_logic.cpp`
-- **expiredB** (1 connections) — `tests/mfp_pulse_logic.cpp`
-- **mfp** (1 connections) — `tests/mfp_pulse_logic.cpp`
-- **sched** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **NfHostFs** (12 connections) — `src/core/NfHostFs.hpp`
+- **.mounted()** (2 connections) — `src/core/NfHostFs.hpp`
+- **.unmount()** (2 connections) — `src/core/NfHostFs.hpp`
+- **.NfHostFs()** (1 connections) — `src/core/NfHostFs.hpp`
+- **.operator=()** (1 connections) — `src/core/NfHostFs.hpp`
+- **unique_ptr** (1 connections)
+- **nextId_** (1 connections) — `src/core/NfHostFs.hpp`
+- **State** (1 connections)
 
 ## Relationships
 
-- [Community 593](Community_593.md) (2 shared connections)
+- [Community 497](Community_497.md) (5 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_pulse_logic.cpp`
+- `src/core/NfHostFs.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

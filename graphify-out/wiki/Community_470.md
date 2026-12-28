@@ -1,44 +1,44 @@
 # Community 470
 
-> 20 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.irq()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.address()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **fdc** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **live** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **mfp** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **psg** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **sched** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **debugger_logic.cpp** (13 connections) — `tests/debugger_logic.cpp`
+- **BeamPos.hpp** (11 connections) — `src/core/BeamPos.hpp`
+- **BeamZone** (7 connections) — `src/core/BeamPos.hpp`
+- **testDebuggerLogic()** (6 connections) — `tests/debugger_logic.cpp`
+- **check()** (4 connections) — `tests/debugger_logic.cpp`
+- **testKeys()** (4 connections) — `tests/debugger_logic.cpp`
+- **beamZone()** (3 connections) — `src/core/BeamPos.hpp`
+- **testMachineBeam()** (3 connections) — `tests/debugger_logic.cpp`
+- **testZones()** (3 connections) — `tests/debugger_logic.cpp`
+- **beamZoneName()** (2 connections) — `src/core/BeamPos.hpp`
+- **composeInProgress()** (1 connections) — `src/core/BeamPos.hpp`
+- **Display** (1 connections) — `src/core/BeamPos.hpp`
+- **Horizontal** (1 connections) — `src/core/BeamPos.hpp`
+- **Unknown** (1 connections) — `src/core/BeamPos.hpp`
+- **Vertical** (1 connections) — `src/core/BeamPos.hpp`
 
 ## Relationships
 
-- [Community 264](Community_264.md) (5 shared connections)
-- [Community 593](Community_593.md) (4 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 416](Community_416.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 333](Community_333.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_transfer_logic.cpp`
+- `src/core/BeamPos.hpp`
+- `tests/debugger_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 36 (92%)
+- INFERRED: 3 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

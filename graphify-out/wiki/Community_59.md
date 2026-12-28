@@ -1,19 +1,15 @@
 # Community 59
 
-> 69 nodes
+> 58 nodes
 
 ## Key Concepts
 
-- **os** (124 connections)
 - **make_hd_image.py** (26 connections) — `tools/make_hd_image.py`
 - **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
 - **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
 - **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
-- **stage_web_data.py** (17 connections) — `tools/stage_web_data.py`
 - **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
-- **zlib** (14 connections)
 - **root_sector()** (12 connections) — `tools/make_hd_image.py`
-- **stage()** (11 connections) — `tools/stage_web_data.py`
 - **main()** (10 connections) — `tools/run_falcon_ide.py`
 - **scenarios()** (10 connections) — `tools/run_falcon_state.py`
 - **generate()** (9 connections) — `tools/make_hd_image.py`
@@ -29,22 +25,26 @@
 - **run_batched()** (6 connections) — `tools/make_hd_image.py`
 - **main()** (6 connections) — `tools/run_tt_scsi.py`
 - **native_boot()** (6 connections) — `tools/run_tt_scsi.py`
-- *... and 44 more nodes in this community*
+- **read_fat16_file()** (5 connections) — `tools/make_hd_image.py`
+- **probed()** (5 connections) — `tools/run_falcon_ide.py`
+- **judge()** (5 connections) — `tools/run_falcon_state.py`
+- **main()** (5 connections) — `tools/run_falcon_state.py`
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 562](Community_562.md) (81 shared connections)
-- [Community 3](Community_3.md) (23 shared connections)
-- [Community 204](Community_204.md) (15 shared connections)
-- [Community 549](Community_549.md) (10 shared connections)
-- [Community 51](Community_51.md) (9 shared connections)
-- [Community 268](Community_268.md) (9 shared connections)
-- [Community 41](Community_41.md) (9 shared connections)
-- [Community 30](Community_30.md) (7 shared connections)
-- [Community 118](Community_118.md) (6 shared connections)
-- [Community 696](Community_696.md) (6 shared connections)
-- [Community 42](Community_42.md) (6 shared connections)
-- [Community 424](Community_424.md) (6 shared connections)
+- [Community 546](Community_546.md) (23 shared connections)
+- [Community 204](Community_204.md) (12 shared connections)
+- [Community 735](Community_735.md) (11 shared connections)
+- [Community 614](Community_614.md) (11 shared connections)
+- [Community 37](Community_37.md) (10 shared connections)
+- [Community 562](Community_562.md) (8 shared connections)
+- [Community 41](Community_41.md) (6 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
+- [Community 318](Community_318.md) (3 shared connections)
+- [Community 646](Community_646.md) (3 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
 
 ## Source Files
 
@@ -53,12 +53,11 @@
 - `tools/run_falcon_scsi.py`
 - `tools/run_falcon_state.py`
 - `tools/run_tt_scsi.py`
-- `tools/stage_web_data.py`
 
 ## Audit Trail
 
-- EXTRACTED: 371 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 210 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

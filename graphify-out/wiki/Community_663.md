@@ -1,39 +1,33 @@
 # Community 663
 
-> 14 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **NoticeState** (10 connections) — `src/gui/NetDiskNotice.cpp`
-- **NetCardAdvice** (6 connections) — `src/io/FloppyCatalog.hpp`
-- **netDiskLogState()** (3 connections) — `src/gui/NetDiskNotice.cpp`
-- **string** (2 connections)
-- **set** (1 connections)
-- **advice** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **asked** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **card** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **declined** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **driver** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **path** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **None** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **Offer** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **PortTaken** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **Legends** (11 connections) — `src/gui/KeyboardWindow.cpp`
+- **array** (1 connections)
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **active** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **header** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **keys** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **next** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **romSize** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **sets** (1 connections) — `src/gui/KeyboardWindow.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 674](Community_674.md) (1 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NetDiskNotice.cpp`
-- `src/io/FloppyCatalog.hpp`
+- `src/gui/KeyboardWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,63 +1,61 @@
 # Community 664
 
-> 48 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **MidiOutHost.cpp** (50 connections) — `src/audio/MidiOutHost.cpp`
-- **.setDestinations()** (15 connections) — `src/audio/MidiOutHost.hpp`
-- **DWORD** (9 connections) — `extern/lzma/7zTypes.h`
-- **.closeDest_()** (8 connections) — `src/audio/MidiOutHost.hpp`
-- **SysExJob** (7 connections) — `src/audio/MidiOutHost.cpp`
-- **.emit()** (7 connections) — `src/audio/MidiOutHost.hpp`
-- **.sendTo()** (7 connections) — `src/audio/MidiOutHost.hpp`
-- **MidiOutHost::destinations()** (7 connections) — `src/audio/MidiOutHost.cpp`
-- **.panicTo_()** (6 connections) — `src/audio/MidiOutHost.hpp`
-- **.parse()** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **.reapSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **.releasePort_()** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **.sendSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **MidiOutHost::closeDestinations()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **displayName()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **uniqueId()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **vector** (5 connections)
-- **MidiInHost::readerLoop()** (4 connections) — `src/audio/MidiInHost.cpp`
-- **MidiOutHost::openDestinations()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::openEndpoints()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::openVirtualPort()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::workerLoop()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **hostAttrWrite()** (4 connections) — `src/io/GemdosHd.cpp`
-- **.ensurePort_()** (3 connections) — `src/audio/MidiOutHost.hpp`
-- **.updateTimerRes_()** (3 connections) — `src/audio/MidiOutHost.hpp`
-- *... and 23 more nodes in this community*
+- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
+- **HostFile.cpp** (12 connections) — `src/util/HostFile.cpp`
+- **follow()** (8 connections) — `tests/hog_rig.hpp`
+- **unpark()** (7 connections) — `tests/hog_rig.hpp`
+- **park()** (6 connections) — `tests/hog_rig.hpp`
+- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
+- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
+- **bare()** (5 connections) — `tests/hog_rig.hpp`
+- **boot()** (5 connections) — `tests/hog_rig.hpp`
+- **Machine** (5 connections)
+- **Checks** (4 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **Checks** (4 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_acsi_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_selection_logic.cpp`
+- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
+- **string** (4 connections)
+- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
+- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
+- **resign()** (3 connections) — `tests/hog_rig.hpp`
+- **vector** (3 connections)
+- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
+- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
+- **unique_ptr** (2 connections)
+- **.equal()** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **.equal()** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 44](Community_44.md) (32 shared connections)
-- [Community 220](Community_220.md) (6 shared connections)
-- [Community 105](Community_105.md) (4 shared connections)
-- [Community 661](Community_661.md) (3 shared connections)
-- [Community 93](Community_93.md) (3 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 128](Community_128.md) (2 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
-- [Community 464](Community_464.md) (2 shared connections)
-- [Community 778](Community_778.md) (2 shared connections)
+- [Community 899](Community_899.md) (14 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zTypes.h`
-- `src/audio/MidiInHost.cpp`
-- `src/audio/MidiOutHost.cpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/io/GemdosHd.cpp`
+- `src/util/HostFile.cpp`
+- `tests/acsi_capacity_limit_logic.cpp`
+- `tests/acsi_large_bounds_logic.cpp`
+- `tests/fdc_acsi_logic.cpp`
+- `tests/fdc_selection_logic.cpp`
+- `tests/hog_rig.hpp`
+- `tests/state_refusal_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 126 (84%)
-- INFERRED: 24 (16%)
+- EXTRACTED: 65 (81%)
+- INFERRED: 15 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

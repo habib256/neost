@@ -1,62 +1,66 @@
 # Community 177
 
-> 52 nodes
+> 54 nodes
 
 ## Key Concepts
 
-- **FalconNvram** (40 connections) — `src/io/FalconNvram.hpp`
-- **FalconNvram.cpp** (27 connections) — `src/io/FalconNvram.cpp`
-- **.write()** (11 connections) — `src/io/FalconNvram.hpp`
-- **.daylightSaving()** (10 connections) — `src/io/FalconNvram.hpp`
-- **.read()** (8 connections) — `src/io/FalconNvram.hpp`
-- **.internal()** (7 connections) — `src/io/FalconNvram.hpp`
-- **.userCopy()** (7 connections) — `src/io/FalconNvram.hpp`
-- **Rtc** (7 connections)
-- **.catchUp()** (6 connections) — `src/io/FalconNvram.hpp`
-- **.setInternal()** (6 connections) — `src/io/FalconNvram.hpp`
-- **charconv** (6 connections)
-- **DateTime** (5 connections)
-- **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
-- **.wrFalconNvram()** (4 connections) — `src/core/Bus.hpp`
-- **.loadBatteryImage()** (4 connections) — `src/io/FalconNvram.hpp`
-- **daysFromCivil()** (4 connections) — `src/io/FalconNvram.cpp`
-- **fromLinear()** (4 connections) — `src/io/FalconNvram.cpp`
-- **linearSecond()** (4 connections) — `src/io/FalconNvram.cpp`
-- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
-- **FalconNvram::batteryImage()** (3 connections) — `src/io/FalconNvram.cpp`
-- **FalconNvram::factoryImage()** (3 connections) — `src/io/FalconNvram.cpp`
-- **FalconNvram::running()** (3 connections) — `src/io/FalconNvram.cpp`
-- **.select()** (3 connections) — `src/io/FalconNvram.hpp`
-- **.secondCycles()** (3 connections) — `src/io/Rtc.hpp`
-- **civilFromDays()** (3 connections) — `src/io/FalconNvram.cpp`
-- *... and 27 more nodes in this community*
+- **run()** (40 connections) — `src/headless/Server.cpp`
+- **.width()** (23 connections) — `src/core/Shifter.hpp`
+- **.height()** (21 connections) — `src/core/Shifter.hpp`
+- **.pixels()** (18 connections) — `src/core/Shifter.hpp`
+- **beginDraw()** (17 connections) — `src/gui/AppLoop.cpp`
+- **App** (17 connections)
+- **loadQuickState()** (16 connections) — `src/gui/AppLoop.cpp`
+- **string** (16 connections)
+- **Machine::finalizeFrame_()** (14 connections) — `src/core/Machine.cpp`
+- **noteStateSaved()** (12 connections) — `src/gui/StateSlots.cpp`
+- **.lastStateError()** (11 connections) — `src/core/Machine.hpp`
+- **saveQuickState()** (11 connections) — `src/gui/AppLoop.cpp`
+- **stateSlotPath()** (11 connections) — `src/gui/StateSlots.cpp`
+- **autoMediaPicture()** (10 connections) — `src/gui/StateSlots.cpp`
+- **userFileBase()** (10 connections) — `src/gui/StateSlots.cpp`
+- **writeScreenPng()** (10 connections) — `src/gui/StateSlots.cpp`
+- **Card** (9 connections) — `src/gui/StateSlots.cpp`
+- **.write()** (8 connections) — `src/core/PaintModel.hpp`
+- **mediaPicturePath()** (8 connections) — `src/gui/StateSlots.cpp`
+- **sidecar()** (8 connections) — `src/gui/StateSlots.cpp`
+- **Picture** (7 connections) — `src/gui/StateSlots.cpp`
+- **drawStatesWindow()** (7 connections) — `src/gui/StateSlots.cpp`
+- **loadCard()** (7 connections) — `src/gui/StateSlots.cpp`
+- **mediaPicture()** (7 connections) — `src/gui/StateSlots.cpp`
+- **stateSetupPath()** (7 connections) — `src/gui/StateSlots.cpp`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 102](Community_102.md) (10 shared connections)
-- [Community 151](Community_151.md) (6 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 889](Community_889.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 756](Community_756.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 824](Community_824.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 541](Community_541.md) (36 shared connections)
+- [Community 67](Community_67.md) (27 shared connections)
+- [Community 10](Community_10.md) (13 shared connections)
+- [Community 52](Community_52.md) (12 shared connections)
+- [Community 36](Community_36.md) (9 shared connections)
+- [Community 377](Community_377.md) (8 shared connections)
+- [Community 182](Community_182.md) (8 shared connections)
+- [Community 357](Community_357.md) (8 shared connections)
+- [Community 5](Community_5.md) (5 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 242](Community_242.md) (4 shared connections)
+- [Community 4](Community_4.md) (4 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/FalconNvram.cpp`
-- `src/io/FalconNvram.hpp`
-- `src/io/Rtc.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/PaintModel.hpp`
+- `src/core/Shifter.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/StateSlots.cpp`
+- `src/headless/Observe.hpp`
+- `src/headless/Server.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 101 (78%)
-- INFERRED: 28 (22%)
+- EXTRACTED: 159 (53%)
+- INFERRED: 140 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,15 +1,11 @@
 # Community 106
 
-> 49 nodes
+> 45 nodes
 
 ## Key Concepts
 
 - **StePads** (55 connections) — `src/io/StePads.hpp`
-- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
-- **.sel()** (4 connections) — `src/io/StePads.hpp`
-- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
-- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
-- **.stickData()** (2 connections) — `src/io/StePads.hpp`
+- **.readAnalog()** (2 connections) — `src/io/StePads.hpp`
 - **.noteLowByteRead()** (1 connections) — `src/io/StePads.hpp`
 - **.readLightpen()** (1 connections) — `src/io/StePads.hpp`
 - **.resetSelect()** (1 connections) — `src/io/StePads.hpp`
@@ -29,16 +25,21 @@
 - **JAG_0** (1 connections) — `src/io/StePads.hpp`
 - **JAG_1** (1 connections) — `src/io/StePads.hpp`
 - **JAG_2** (1 connections) — `src/io/StePads.hpp`
-- *... and 24 more nodes in this community*
+- **JAG_3** (1 connections) — `src/io/StePads.hpp`
+- **JAG_4** (1 connections) — `src/io/StePads.hpp`
+- **JAG_5** (1 connections) — `src/io/StePads.hpp`
+- **JAG_6** (1 connections) — `src/io/StePads.hpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 608](Community_608.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 817](Community_817.md) (1 shared connections)
+- [Community 862](Community_862.md) (5 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 897](Community_897.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
-- [Community 756](Community_756.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 55 (90%)
-- INFERRED: 6 (10%)
+- EXTRACTED: 51 (91%)
+- INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

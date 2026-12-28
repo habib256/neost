@@ -1,60 +1,78 @@
 # Community 67
 
-> 34 nodes
+> 269 nodes
 
 ## Key Concepts
 
-- **StxImage** (75 connections) — `src/io/StxImage.hpp`
-- **.hostCompanion()** (3 connections) — `src/io/StxImage.hpp`
-- **.adoptCompanion()** (2 connections) — `src/io/StxImage.hpp`
-- **shared_ptr** (2 connections)
-- **Positionnement : un cœur ST qui n'est pas Hatari** (2 connections) — `docs/LIBRETRO.md`
-- **.sides()** (1 connections) — `src/io/StxImage.hpp`
-- **.tracksPerSide()** (1 connections) — `src/io/StxImage.hpp`
-- **.revision()** (1 connections) — `src/io/StxImage.hpp`
-- **.tracksCount()** (1 connections) — `src/io/StxImage.hpp`
-- **.valid()** (1 connections) — `src/io/StxImage.hpp`
-- **deque** (1 connections)
-- **string** (1 connections)
-- **unique_ptr** (1 connections)
-- **buf_** (1 connections) — `src/io/StxImage.hpp`
-- **captures_** (1 connections) — `src/io/StxImage.hpp`
-- **companionPath_** (1 connections) — `src/io/StxImage.hpp`
-- **companionUnread_** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_CRC** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_FUZZY** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_LOST_DATA** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_RECORD_TYPE** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_RNF** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_VARIABLE_TIME** (1 connections) — `src/io/StxImage.hpp`
-- **imagingTool_** (1 connections) — `src/io/StxImage.hpp`
-- **keptBlocks_** (1 connections) — `src/io/StxImage.hpp`
-- *... and 9 more nodes in this community*
+- **string** (250 connections)
+- **cstdint** (241 connections)
+- **AppLoop.cpp** (144 connections) — `src/gui/AppLoop.cpp`
+- **App.cpp** (94 connections) — `src/gui/App.cpp`
+- **App.hpp** (94 connections) — `src/gui/App.hpp`
+- **AppInit.cpp** (87 connections) — `src/gui/AppInit.cpp`
+- **array** (84 connections)
+- **main_headless.cpp** (73 connections) — `src/headless/main_headless.cpp`
+- **functional** (71 connections)
+- **cstddef** (64 connections)
+- **App.hpp** (59 connections) — `src/gui/App.hpp`
+- **MediaPages.cpp** (54 connections) — `src/gui/MediaPages.cpp`
+- **StateSlots.cpp** (48 connections) — `src/gui/StateSlots.cpp`
+- **ConfigWindow.cpp** (47 connections) — `src/gui/ConfigWindow.cpp`
+- **chrono** (41 connections)
+- **cctype** (37 connections)
+- **debugger_tools_logic.cpp** (32 connections) — `tests/debugger_tools_logic.cpp`
+- **ConfigWindow.hpp** (30 connections) — `src/gui/ConfigWindow.hpp`
+- **AppConfig.hpp** (28 connections) — `src/gui/AppConfig.hpp`
+- **MidiEndpoint.hpp** (28 connections) — `src/audio/MidiEndpoint.hpp`
+- **map** (28 connections)
+- **deque** (27 connections)
+- **hayes_modem_logic.cpp** (26 connections) — `tests/hayes_modem_logic.cpp`
+- **MidiRing.cpp** (25 connections) — `src/net/MidiRing.cpp`
+- **Acsi.hpp** (22 connections) — `src/io/Acsi.hpp`
+- *... and 244 more nodes in this community*
 
 ## Relationships
 
-- [Community 579](Community_579.md) (13 shared connections)
-- [Community 551](Community_551.md) (6 shared connections)
-- [Community 855](Community_855.md) (6 shared connections)
-- [Community 785](Community_785.md) (5 shared connections)
-- [Community 698](Community_698.md) (5 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
-- [Community 683](Community_683.md) (1 shared connections)
-- [Community 786](Community_786.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
+- [Community 899](Community_899.md) (390 shared connections)
+- [Community 757](Community_757.md) (207 shared connections)
+- [Community 541](Community_541.md) (77 shared connections)
+- [Community 897](Community_897.md) (63 shared connections)
+- [Community 418](Community_418.md) (33 shared connections)
+- [Community 585](Community_585.md) (33 shared connections)
+- [Community 207](Community_207.md) (31 shared connections)
+- [Community 177](Community_177.md) (27 shared connections)
+- [Community 9](Community_9.md) (27 shared connections)
+- [Community 4](Community_4.md) (26 shared connections)
+- [Community 32](Community_32.md) (22 shared connections)
+- [Community 273](Community_273.md) (21 shared connections)
 
 ## Source Files
 
-- `docs/LIBRETRO.md`
-- `src/io/StxImage.hpp`
+- `extern/moira/Moira/MoiraSerialization.h`
+- `src/BuildInfo.hpp`
+- `src/Workstation.hpp`
+- `src/WorkstationBoot.hpp`
+- `src/android/AndroidMenu.cpp`
+- `src/android/AndroidMenu.hpp`
+- `src/audio/Audio.hpp`
+- `src/audio/DriveSound.hpp`
+- `src/audio/DriveSoundMix.hpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/MidiAlsa.hpp`
+- `src/audio/MidiDeviceProfiles.hpp`
+- `src/audio/MidiEndpoint.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/audio/MidiTimecode.hpp`
+- `src/audio/MidiZones.hpp`
+- `src/audio/Mt32Synth.hpp`
+- `src/audio/SampleRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 74 (94%)
-- INFERRED: 5 (6%)
+- EXTRACTED: 2737 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

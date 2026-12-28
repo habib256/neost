@@ -1,34 +1,32 @@
 # Community 784
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Rig** (8 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.Rig()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.vbl()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.video()** (2 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **unique_ptr** (1 connections)
-- **Machine** (1 connections)
-- **machine** (1 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **case_audio_output_filter()** (8 connections) — `tools/run_libretro.py`
+- **case_audio_sample_callback()** (5 connections) — `tools/run_libretro.py`
+- **batch()** (2 connections) — `tools/run_libretro.py`
+- **batch()** (1 connections) — `tools/run_libretro.py`
+- **capture()** (1 connections) — `tools/run_libretro.py`
+- **swing()** (1 connections) — `tools/run_libretro.py`
+- **sample()** (1 connections) — `tools/run_libretro.py`
+- **Le rappel échantillon rend les mêmes paires PCM que le rappel par blocs.** (1 connections) — `tools/run_libretro.py`
+- **Les filtres agissent sur le PCM et conservent leur phase à la reprise.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 646](Community_646.md) (4 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/machine_fdc_media_vbl_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (64%)
-- INFERRED: 5 (36%)
+- EXTRACTED: 10 (77%)
+- INFERRED: 3 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

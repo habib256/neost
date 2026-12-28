@@ -112,11 +112,11 @@ public:
     // de ligne. Le vecteur contient drapeaux, bourrage et FCS.
     void setSdlcSink(std::function<void(const std::vector<uint8_t>&)> sink);
     bool receiveSdlcFrame(const std::vector<uint8_t>& bits);
-    // [F] Connecteurs de bouclage EXTERNES du kit Field Service (test « I SCC » : prises
-    // Port A / Port B / LAN) : TxD→RxD, RTS→CTS, DTR→DCD et DTR→DSR (/SYNC) sur
-    // CHAQUE canal. Câblage déduit de ce que le diagnostic Mega STE attend pour rendre
-    // Pass, sans adresse de ROM citée. Tranché par : le schéma des prises du kit, ou un
-    // désassemblage daté de la ROM du diagnostic (grade C).
+    // [B] Atari Falcon030 Production Diagnostic 1.21, SCC.S (dcb6f01f…), lignes 96-120,
+    // 139-175 et 274-412 : TxD→RxD et DTR→DCD sur A et B. Sur B, le diagnostic exige
+    // aussi BREAK en retour, RTS→CTS et DTR→DSR (/SYNC). Voir docs/SILICIUM_MESURES.md.
+    // [F] Retours supplémentaires sur A et extension au TT et au Mega STE : à vérifier
+    // sur les prises Field Service. Le diagnostic Mega STE « I SCC » passe avec ce montage.
     // Débranché par défaut, comme le MFP (--loopback en headless).
     // Propriété de banc (pas de l'état machine) : non sérialisée, comme Mfp::loopback_.
     void setLoopback(bool plugged);

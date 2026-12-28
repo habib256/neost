@@ -1,70 +1,63 @@
 # Community 42
 
-> 91 nodes
+> 57 nodes
 
 ## Key Concepts
 
-- **Asm** (41 connections) — `tools/make_usatan_test.py`
-- **build_floppy()** (19 connections) — `tools/make_usatan_test.py`
-- **make_usatan_test.py** (19 connections) — `tools/make_usatan_test.py`
-- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
-- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
+- **socket** (20 connections)
+- **threading** (17 connections)
+- **net_gateway80.py** (14 connections) — `tools/net_gateway80.py`
 - **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
-- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
-- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
-- **run_netusbee_boot.py** (11 connections) — `tools/run_netusbee_boot.py`
-- **main()** (10 connections) — `tools/check_server_media.py`
 - **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
 - **main()** (9 connections) — `tools/run_nat_sting.py`
-- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
-- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
-- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
-- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
-- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
-- **.w()** (8 connections) — `tools/make_usatan_test.py`
+- **net_localdns.py** (9 connections) — `tools/net_localdns.py`
+- **handle()** (8 connections) — `tools/net_gateway80.py`
 - **replace_program()** (8 connections) — `tools/run_nat_sting.py`
-- **main()** (8 connections) — `tools/run_netusbee_boot.py`
-- **build()** (7 connections) — `tools/make_netusbee_test.py`
+- **quiet()** (7 connections) — `tools/check_net_helpers.py`
 - **build_floppy()** (7 connections) — `tools/make_sting_test.py`
-- **build()** (7 connections) — `tools/make_usatan_hd.py`
-- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
+- **DnsCases** (6 connections) — `tools/check_net_helpers.py`
 - **build_prg()** (6 connections) — `tools/make_sting_test.py`
-- *... and 66 more nodes in this community*
+- **GatewayCases** (5 connections) — `tools/check_net_helpers.py`
+- **build_code()** (5 connections) — `tools/make_sting_test.py`
+- **query()** (5 connections) — `tools/check_net_helpers.py`
+- **main()** (5 connections) — `tools/make_sting_test.py`
+- **local_peer()** (5 connections) — `tools/net_gateway80.py`
+- **read_head()** (5 connections) — `tools/net_gateway80.py`
+- **serve()** (5 connections) — `tools/net_gateway80.py`
+- **upstream_address()** (5 connections) — `tools/net_gateway80.py`
+- **upstream_host()** (5 connections) — `tools/net_gateway80.py`
+- **local_peer()** (5 connections) — `tools/net_localdns.py`
+- **ipaddress** (5 connections)
+- **.test_unknown_name_is_nxdomain()** (4 connections) — `tools/check_net_helpers.py`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 562](Community_562.md) (35 shared connections)
-- [Community 3](Community_3.md) (25 shared connections)
-- [Community 59](Community_59.md) (6 shared connections)
-- [Community 204](Community_204.md) (5 shared connections)
-- [Community 252](Community_252.md) (5 shared connections)
-- [Community 41](Community_41.md) (4 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 549](Community_549.md) (2 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
+- [Community 546](Community_546.md) (18 shared connections)
+- [Community 204](Community_204.md) (7 shared connections)
+- [Community 735](Community_735.md) (5 shared connections)
+- [Community 61](Community_61.md) (4 shared connections)
+- [Community 565](Community_565.md) (4 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 252](Community_252.md) (4 shared connections)
+- [Community 614](Community_614.md) (2 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 424](Community_424.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_server_media.py`
-- `tools/make_gemdos_irq_test.py`
-- `tools/make_mfp_iack_probe.py`
-- `tools/make_net_test.py`
-- `tools/make_netusbee_test.py`
-- `tools/make_reloc_probe.py`
+- `tools/check_net_helpers.py`
 - `tools/make_sting_test.py`
-- `tools/make_usatan_hd.py`
-- `tools/make_usatan_test.py`
-- `tools/neost_mcp.py`
+- `tools/net_gateway80.py`
+- `tools/net_localdns.py`
 - `tools/run_nat_sting.py`
-- `tools/run_netusbee_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 263 (94%)
-- INFERRED: 17 (6%)
+- EXTRACTED: 151 (97%)
+- INFERRED: 5 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

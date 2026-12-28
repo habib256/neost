@@ -328,7 +328,7 @@ public:
     // de chaque lecteur, plus tous les registres/état DMA/FIFO/rotation. Le
     // contrôleur ACSI (acsi_) et les liaisons (bus_/psg_/mfp_/sched_/soundSink_)
     // sont hors périmètre.
-    void serialize(StateArchive& ar, bool tt = false) {
+    void serialize(StateArchive& ar, bool tt = false, bool doubleFifo = true) {
         if (tt) ar(ttDiskChanged_);
         ar(vblCounter_);
         ar.check(vblCounter_ >= 0 && vblCounter_ <= INT64_MAX - 36, "Fdc::VBL counter");
@@ -411,9 +411,15 @@ public:
         ar(dmaBytesToTransfer_);
         ar.check(dmaBytesToTransfer_ >= -1 && dmaBytesToTransfer_ <= 256 * 512,   // −1 : post-décrément de fin de transfert
                  "Fdc::dmaBytesToTransfer_ hors plage");
-        ar.arr(fifo_);              // uint8_t[16]
+        // Les octets RAM → disque sont alignés à droite, ceux du sens inverse à gauche.
+        const bool writing = (dmaMode_ & 0x100) != 0;
+        if (doubleFifo) ar.arr(fifo_);
+        else {
+            if (ar.loading()) for (auto& b : fifo_) b = 0;
+            ar.raw(fifo_ + (writing ? 16 : 0), 16);
+        }
         ar(fifoSize_);
-        ar.check(fifoSize_ >= 0 && fifoSize_ < 16);    // fifoPush écrit fifo_[fifoSize_] : 0..15
+        ar.check(fifoSize_ >= 0 && fifoSize_ <= (doubleFifo && writing ? 32 : 15));
         ar(dmaError_);
         ar(ff8604recent_);
         ar(ctrlHi_);
@@ -653,6 +659,7 @@ private:
     void     fifoPush(uint8_t b);               // octet lu du FDC → FIFO → RAM (par blocs de 16)
     uint8_t  fifoPull();                         // octet RAM → FIFO → FDC (par blocs de 16)
     void     flushPartialFifo();                 // Falcon : bit 5 de $FF8606, FIFO incomplète → RAM
+    void     prefetchWrite();                   // STE : deux blocs avant le premier DRQ
     void     dmaResetFifo();                     // bascule du bit 8 de $FF8606 : reset DMA
     void     writeDmaAddressByte(uint32_t addr, uint8_t value); // retenue CPU STF + masque
     uint16_t dmaStatusWord() const;
@@ -808,7 +815,7 @@ private:
     uint16_t dmaSectorCount_ = 0;    // compteur de secteurs ($FF8604 en mode SCREG)
     int16_t  dmaBytesInSector_ = 512;// octets restants dans le secteur DMA courant
     int      dmaBytesToTransfer_ = 0;// octets restants (write sector/track)
-    uint8_t  fifo_[16] = {0};
+    uint8_t  fifo_[32] = {0};
     int      fifoSize_ = 0;
     bool     dmaError_ = false;      // bit 0 de $FF8606 (0 = erreur)
     uint16_t ff8604recent_ = 0;      // dernier mot lu/écrit en $FF8604 (bits inutilisés)

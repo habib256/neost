@@ -4,32 +4,29 @@
 
 ## Key Concepts
 
-- **FalconRam.hpp** (11 connections) — `src/core/FalconRam.hpp`
-- **Occupation** (5 connections) — `src/core/FalconRam.hpp`
-- **refreshAt()** (4 connections) — `src/core/FalconRam.hpp`
-- **wait()** (4 connections) — `src/core/FalconRam.hpp`
-- **stall()** (3 connections) — `src/core/FalconRam.hpp`
-- **d** (1 connections) — `src/core/FalconRam.hpp`
-- **x** (1 connections) — `src/core/FalconRam.hpp`
+- **wsNotify()** (8 connections) — `src/web/main_web.cpp`
+- **neost_ws_set_fast()** (4 connections) — `src/web/main_web.cpp`
+- **neost_ws_shutdown()** (4 connections) — `src/web/main_web.cpp`
+- **wsSetFast()** (4 connections) — `src/web/main_web.cpp`
+- **wsXaaesUp()** (4 connections) — `src/web/main_web.cpp`
+- **neost_ws_shutdown_answer()** (3 connections) — `src/web/main_web.cpp`
+- **wsGuestUp()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 284](Community_284.md) (3 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 533](Community_533.md) (1 shared connections)
+- [Community 68](Community_68.md) (10 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
+- [Community 733](Community_733.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/FalconRam.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (85%)
-- INFERRED: 3 (15%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

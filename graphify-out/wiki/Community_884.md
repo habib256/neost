@@ -1,22 +1,22 @@
 # Community 884
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **HardDiskSlots** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **acsi** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ide** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **scsi** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Target** (6 connections) — `src/core/BeamInspect.hpp`
+- **cycle** (1 connections) — `src/core/BeamInspect.hpp`
+- **frame** (1 connections) — `src/core/BeamInspect.hpp`
+- **line** (1 connections) — `src/core/BeamInspect.hpp`
+- **useCycle** (1 connections) — `src/core/BeamInspect.hpp`
 
 ## Relationships
 
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/core/BeamInspect.hpp`
 
 ## Audit Trail
 

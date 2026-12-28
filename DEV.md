@@ -309,6 +309,14 @@ en OU câblé), I5 FDC, I7 son DMA XSINT, bit7 moniteur.
 
 **WebAssembly** — nécessite l'[emsdk](https://emscripten.org/) activé, Python 3 et mtools.
 La cible `neost-web` écrit dans `wasm/` et génère le disque de démarrage Ocean.
+Le navigateur doit accepter les exceptions WebAssembly standard (`try_table`), y compris sans JSPI.
+Le premier geste ouvre le contexte audio partagé avec le lecteur. Vérification silencieuse avec
+`node tools/check_web_jspi.mjs --only audioedges` et la variante `--browser firefox`.
+Pour une sortie à débit adaptatif, la correction ordinaire reste limitée à ±1 %.
+Sous 45 % de réserve, la sortie répète des fragments de 12 à 24 ms avec un fondu de 4 ms
+entre portions proches des deux canaux. Cela peut rendre les attaques répétitives si l’hôte
+est très lent. La file continue à se vider en l’absence de production. Les horloges Atari
+restent inchangées. Le banc `--only falcontrace` donne la durée ajoutée et les coupures.
 
 ```sh
 emcmake cmake -B build-web -DCMAKE_BUILD_TYPE=Release

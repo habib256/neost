@@ -1,38 +1,38 @@
 # Community 624
 
-> 10 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **testDebuggerLogic()** (6 connections) — `tests/debugger_logic.cpp`
-- **Mods** (5 connections) — `src/gui/DebuggerKeys.hpp`
-- **actionFor()** (5 connections) — `src/gui/DebuggerKeys.hpp`
-- **check()** (4 connections) — `tests/debugger_logic.cpp`
-- **testKeys()** (4 connections) — `tests/debugger_logic.cpp`
-- **testMachineBeam()** (3 connections) — `tests/debugger_logic.cpp`
-- **testZones()** (3 connections) — `tests/debugger_logic.cpp`
-- **alt** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **ctrl** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **shift** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Paquet Android** (14 connections) — `packaging/android/README.md`
+- **Le menu, décalqué de la borne** (3 connections) — `packaging/android/README.md`
+- **Ce que c'est (et ce que ce n'est pas)** (1 connections) — `packaging/android/README.md`
+- **Construire** (1 connections) — `packaging/android/README.md`
+- **Données embarquées, et la licence** (1 connections) — `packaging/android/README.md`
+- **Essayer sur l'émulateur Android** (1 connections) — `packaging/android/README.md`
+- **Mises à jour de l'APK et données déballées** (1 connections) — `packaging/android/README.md`
+- **Où mettre ses disquettes** (1 connections) — `packaging/android/README.md`
+- **Pages de 16 Ko (Android 15)** (1 connections) — `packaging/android/README.md`
+- **Reste à faire** (1 connections) — `packaging/android/README.md`
+- **Signature** (1 connections) — `packaging/android/README.md`
+- **Trois pièges rencontrés** (1 connections) — `packaging/android/README.md`
+- **Voir le menu sans téléphone** (1 connections) — `packaging/android/README.md`
+- **Vérifier sans appareil** (1 connections) — `packaging/android/README.md`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 333](Community_333.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 259](Community_259.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/DebuggerKeys.hpp`
-- `tests/debugger_logic.cpp`
+- `packaging/android/README.md`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (86%)
-- INFERRED: 3 (14%)
+- EXTRACTED: 15 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

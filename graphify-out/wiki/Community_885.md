@@ -1,25 +1,28 @@
 # Community 885
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **.equal()** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **count** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **KnownTos** (8 connections) — `src/core/FirmwareCatalog.hpp`
+- **country** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **crc** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **kib** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **version** (1 connections) — `src/core/FirmwareCatalog.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_capacity_limit_logic.cpp`
+- `src/core/FirmwareCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

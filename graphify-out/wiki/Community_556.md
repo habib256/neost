@@ -1,57 +1,54 @@
 # Community 556
 
-> 18 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **testHostFrontend()** (12 connections) — `tests/host_frontend_logic.cpp`
-- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
-- **KeyGate** (8 connections) — `src/gui/StKeys.hpp`
-- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (6 connections) — `CHANGELOG.md`
-- **shortMessageLength()** (4 connections) — `src/audio/MidiMessageParser.hpp`
-- **MenuInputGate** (3 connections) — `src/gui/NavRepeat.hpp`
-- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
-- **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
-- **.release()** (3 connections) — `src/gui/StKeys.hpp`
-- **dataBytesFor()** (3 connections) — `src/audio/MidiMessageParser.hpp`
-- **.portAvailable()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- **.hold()** (2 connections) — `src/gui/StKeys.hpp`
-- **.keep()** (2 connections) — `src/gui/StKeys.hpp`
-- **pair** (1 connections)
-- **vector** (1 connections)
-- **blocked_** (1 connections) — `src/gui/NavRepeat.hpp`
-- **holding_** (1 connections) — `src/gui/StKeys.hpp`
-- **kept_** (1 connections) — `src/gui/StKeys.hpp`
+- **WorkstationBoot** (22 connections) — `src/WorkstationBoot.hpp`
+- **workstationAfterFrame()** (11 connections) — `src/gui/WorkstationSession.cpp`
+- **Stage** (10 connections) — `src/WorkstationBoot.hpp`
+- **.booting()** (5 connections) — `src/WorkstationBoot.hpp`
+- **.active()** (5 connections) — `src/WorkstationBoot.hpp`
+- **.onFrame()** (3 connections) — `src/WorkstationBoot.hpp`
+- **.step()** (3 connections) — `src/WorkstationBoot.hpp`
+- **.afterFrame()** (3 connections) — `src/WorkstationBoot.hpp`
+- **.frames()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.label()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.remember()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.seconds()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.start()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.stop()** (2 connections) — `src/WorkstationBoot.hpp`
+- **kGuardSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **kQuietSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **kSteps** (1 connections) — `src/WorkstationBoot.hpp`
+- **last_** (1 connections) — `src/WorkstationBoot.hpp`
+- **lastIde_** (1 connections) — `src/WorkstationBoot.hpp`
+- **quiet_** (1 connections) — `src/WorkstationBoot.hpp`
+- **Desktop** (1 connections) — `src/WorkstationBoot.hpp`
+- **EmuTos** (1 connections) — `src/WorkstationBoot.hpp`
+- **FreeMint** (1 connections) — `src/WorkstationBoot.hpp`
+- **GaveUp** (1 connections) — `src/WorkstationBoot.hpp`
+- **Off** (1 connections) — `src/WorkstationBoot.hpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 25](Community_25.md) (4 shared connections)
-- [Community 93](Community_93.md) (4 shared connections)
-- [Community 220](Community_220.md) (3 shared connections)
-- [Community 128](Community_128.md) (2 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 608](Community_608.md) (11 shared connections)
+- [Community 321](Community_321.md) (4 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 - [Community 541](Community_541.md) (1 shared connections)
-- [Community 664](Community_664.md) (1 shared connections)
-- [Community 538](Community_538.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiMessageParser.hpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/gui/NavRepeat.hpp`
-- `src/gui/StKeys.hpp`
-- `tests/host_frontend_logic.cpp`
+- `src/WorkstationBoot.hpp`
+- `src/gui/WorkstationSession.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (51%)
-- INFERRED: 22 (49%)
+- EXTRACTED: 38 (72%)
+- INFERRED: 15 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

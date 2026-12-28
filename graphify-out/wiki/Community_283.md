@@ -1,39 +1,67 @@
 # Community 283
 
-> 17 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **Steem SSE 4.2.1 (SVN r1514) face à NeoST et Hatari 36a8acf0 — vidéo** (16 connections) — `docs/archive/steem-4.2.1/video.md`
-- **video.md** (2 connections) — `docs/archive/steem-4.2.1/video.md`
-- **10. Haute résolution tenue jusqu'au cycle 16 (STF) : deux mots perdus, pas trois** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **11. Même effet avec prefetch STE et R0 à 12** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **12. Accords Steem-NeoST contre Hatari (écarts voulus renforcés, rien à changer)** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **13. Concordants aux trois** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **14. À noter, preuve faible** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **15. Déjà tranché ou déjà au TODO** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **1. Scroll STE avec prefetch sur une ligne à bordure gauche ouverte : 2 octets de plus, pas 8 (NeoST seul de son avis)** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **2. La LECTURE de $FF8265 (ou du mot $FF8264) change NOSCROLL** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **3. $FF8264 relu : Steem rend le décalage (4 bits) dans un mot, octet haut 0** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **4. Palette relue sur STF : bits 3, 7, 11 (et 12-15) = dernier mot du bus, avec trois programmes nommés** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **5. Hardscroll LO/MED/LO : Steem donne 0/4/8/12 px comme NeoST, contre 13/9/5/1 chez Hatari** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **6. Compteur vidéo écrit pendant DE (STE)** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **7. LINEWID perdu si l'écriture du compteur recouvre la fin de DE** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **8. Base vidéo écrite entre le début de trame et la VBL (cycles 0 à 64/68)** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **9. VBL en monochrome : 64/68 cycles trop tard chez NeoST et Hatari** (1 connections) — `docs/archive/steem-4.2.1/video.md`
+- **.setDateTime()** (18 connections) — `src/io/Rtc.hpp`
+- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
+- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
+- **.setSecondCycles()** (12 connections) — `src/io/Rtc.hpp`
+- **.write8()** (11 connections) — `src/io/Rtc.hpp`
+- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
+- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
+- **.advanceSeconds()** (9 connections) — `src/io/Rtc.hpp`
+- **.read8()** (7 connections) — `src/io/Rtc.hpp`
+- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
+- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **.setClock()** (6 connections) — `src/io/Ikbd.hpp`
+- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
+- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
+- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
+- **Machine::freezeHostClocks()** (4 connections) — `src/core/Machine.cpp`
+- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
+- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
+- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.rearmMcuClock()** (2 connections) — `src/io/Ikbd.hpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 102](Community_102.md) (20 shared connections)
+- [Community 9](Community_9.md) (9 shared connections)
+- [Community 505](Community_505.md) (9 shared connections)
+- [Community 899](Community_899.md) (8 shared connections)
+- [Community 292](Community_292.md) (7 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 124](Community_124.md) (3 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 677](Community_677.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/archive/steem-4.2.1/video.md`
+- `src/core/Machine.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/Rtc.hpp`
+- `tests/rtc_bank_logic.cpp`
+- `tests/rtc_elapsed_differential_logic.cpp`
+- `tests/rtc_long_elapsed_logic.cpp`
+- `tests/rtc_long_phase_logic.cpp`
+- `tests/rtc_timer_logic.cpp`
+- `tests/rtc_write_only_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 75 (51%)
+- INFERRED: 73 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

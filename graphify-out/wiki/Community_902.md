@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
-- **.equal()** (1 connections) — `tests/rtc_write_only_logic.cpp`
-- **count** (1 connections) — `tests/rtc_write_only_logic.cpp`
-- **failures** (1 connections) — `tests/rtc_write_only_logic.cpp`
+- **View** (4 connections) — `src/core/DisasmNav.hpp`
+- **cursor** (1 connections) — `src/core/DisasmNav.hpp`
+- **rows** (1 connections) — `src/core/DisasmNav.hpp`
+- **top** (1 connections) — `src/core/DisasmNav.hpp`
 
 ## Relationships
 
-- [Community 70](Community_70.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/rtc_write_only_logic.cpp`
+- `src/core/DisasmNav.hpp`
 
 ## Audit Trail
 

@@ -1,56 +1,52 @@
 # Community 413
 
-> 26 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/fdc_media_change_logic.cpp`
-- **.reg()** (6 connections) — `tests/fdc_media_change_logic.cpp`
-- **.onVbl()** (6 connections) — `src/io/Fdc.hpp`
-- **.data()** (5 connections) — `tests/fdc_media_change_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_media_change_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.advance()** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.select()** (3 connections) — `tests/fdc_media_change_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_media_change_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_media_change_logic.cpp`
-- **.pending()** (2 connections) — `tests/fdc_media_change_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_media_change_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_media_change_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **live** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- *... and 1 more nodes in this community*
+- **gemdos_asm()** (11 connections) — `tools/run_libretro.py`
+- **case_gemdos_runahead_writes()** (8 connections) — `tools/run_libretro.py`
+- **build()** (7 connections) — `tools/run_libretro.py`
+- **case_gemdos_accented_host_name()** (7 connections) — `tools/run_libretro.py`
+- **readback_prg()** (7 connections) — `tools/run_libretro.py`
+- **tree_prg()** (7 connections) — `tools/run_libretro.py`
+- **append_each_prg()** (6 connections) — `tools/run_libretro.py`
+- **big_and_small_prg()** (6 connections) — `tools/run_libretro.py`
+- **twonames_prg()** (6 connections) — `tools/run_libretro.py`
+- **case_gemdos_high_byte_names()** (5 connections) — `tools/run_libretro.py`
+- **case_gemdos_rollback_all_or_nothing()** (5 connections) — `tools/run_libretro.py`
+- **W()** (3 connections) — `tools/run_libretro.py`
+- **readback_mismatches()** (3 connections) — `tools/run_libretro.py`
+- **build()** (3 connections) — `tools/run_libretro.py`
+- **pcrel()** (2 connections) — `tools/run_libretro.py`
+- **check()** (2 connections) — `tools/run_libretro.py`
+- **create_write()** (2 connections) — `tools/run_libretro.py`
+- **build()** (1 connections) — `tools/run_libretro.py`
+- **build()** (1 connections) — `tools/run_libretro.py`
+- **build()** (1 connections) — `tools/run_libretro.py`
+- **build()** (1 connections) — `tools/run_libretro.py`
+- **Petit assembleur : `build(W, pcrel)` pose les mots, `pcrel(op, label)` un…** (1 connections) — `tools/run_libretro.py`
+- **Sans fin : écrit le compteur d7 dans « CNT », deux Vsync, le relit ; un écart…** (1 connections) — `tools/run_libretro.py`
+- **`rounds` fois, un appel par trame : Dcreate(D), Fcreate(D\\F) + Fwrite +…** (1 connections) — `tools/run_libretro.py`
+- **Anticipation, retour arrière : les écritures des trames défaites sur C: le sont…** (1 connections) — `tools/run_libretro.py`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 593](Community_593.md) (7 shared connections)
-- [Community 264](Community_264.md) (5 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 389](Community_389.md) (1 shared connections)
-- [Community 551](Community_551.md) (1 shared connections)
+- [Community 646](Community_646.md) (15 shared connections)
+- [Community 86](Community_86.md) (6 shared connections)
+- [Community 41](Community_41.md) (5 shared connections)
+- [Community 735](Community_735.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.hpp`
-- `tests/fdc_media_change_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (70%)
-- INFERRED: 16 (30%)
+- EXTRACTED: 56 (85%)
+- INFERRED: 10 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

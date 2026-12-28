@@ -4,29 +4,34 @@
 
 ## Key Concepts
 
-- **Workstation** (10 connections) — `src/Workstation.hpp`
-- **string** (1 connections)
-- **clipboard** (1 connections) — `src/Workstation.hpp`
-- **ethernet** (1 connections) — `src/Workstation.hpp`
-- **hostfs** (1 connections) — `src/Workstation.hpp`
-- **hostfsWrite** (1 connections) — `src/Workstation.hpp`
-- **natfeats** (1 connections) — `src/Workstation.hpp`
-- **nova** (1 connections) — `src/Workstation.hpp`
-- **vdi** (1 connections) — `src/Workstation.hpp`
+- **AviWriter.cpp** (13 connections) — `src/util/AviWriter.cpp`
+- **.put()** (8 connections) — `src/util/AviWriter.hpp`
+- **.u32()** (6 connections) — `src/util/AviWriter.hpp`
+- **.chunk()** (5 connections) — `src/util/AviWriter.hpp`
+- **.video()** (5 connections) — `src/util/AviWriter.hpp`
+- **AviWriter::close()** (5 connections) — `src/util/AviWriter.cpp`
+- **AviWriter::header()** (5 connections) — `src/util/AviWriter.cpp`
+- **.u16()** (4 connections) — `src/util/AviWriter.hpp`
+- **size_t** (4 connections)
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
+- [Community 325](Community_325.md) (9 shared connections)
+- [Community 867](Community_867.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `src/Workstation.hpp`
+- `src/util/AviWriter.cpp`
+- `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (83%)
+- INFERRED: 6 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

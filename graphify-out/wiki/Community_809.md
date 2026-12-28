@@ -1,28 +1,37 @@
 # Community 809
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **5. 🪜 Harnais et preuve — monter chaque verdict sur l'échelle** (6 connections) — `TODO.md`
-- **5.1 Juges du fer à brancher — sources A ou B en main, sans permission** (1 connections) — `TODO.md`
-- **5.2 Verdicts à monter d'échelon — étalons `snapshot`, `hatari`, `rtl`** (1 connections) — `TODO.md`
-- **5.3 Sources à obtenir — matériel, pièces jointes, documents, auteurs** (1 connections) — `TODO.md`
-- **5.4 Instruments du harnais** (1 connections) — `TODO.md`
-- **5.5 Tenue des grades — dette de preuve et méthode** (1 connections) — `TODO.md`
+- **Architecture** (8 connections) — `DEV.md`
+- **Framing** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Crop240** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Crop270** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Full** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 237](Community_237.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 410](Community_410.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 876](Community_876.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
+- `DEV.md`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 7 (50%)
+- INFERRED: 7 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

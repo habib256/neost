@@ -1,78 +1,65 @@
 # Community 562
 
-> 335 nodes
+> 71 nodes
 
 ## Key Concepts
 
-- **subprocess** (297 connections)
-- **tempfile** (235 connections)
-- **argparse** (232 connections)
-- **sys** (206 connections)
-- **pathlib** (181 connections)
-- **json** (126 connections)
-- **check_compare_titles.py** (33 connections) — `tools/check_compare_titles.py`
-- **io** (31 connections)
-- **compare_sound.py** (27 connections) — `tools/compare_sound.py`
-- **report_cases()** (25 connections) — `tools/suite_result.py`
-- **run_video_sequences.py** (23 connections) — `tools/run_video_sequences.py`
-- **test_timing_oracle.py** (23 connections) — `tools/test_timing_oracle.py`
-- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
-- **run_disk_campaign.py** (22 connections) — `tools/run_disk_campaign.py`
-- **check_net_helpers.py** (19 connections) — `tools/check_net_helpers.py`
-- **run_tt_boot.py** (19 connections) — `tools/run_tt_boot.py`
-- **contextlib** (19 connections)
-- **run_game_replay.py** (18 connections) — `tools/run_game_replay.py`
-- **run_spec512_truth.py** (18 connections) — `tools/run_spec512_truth.py`
-- **suite_result.py** (18 connections) — `tools/suite_result.py`
-- **collections** (18 connections)
-- **rank_unknowns.py** (17 connections) — `tools/rank_unknowns.py`
-- **check_shell_tools.py** (16 connections) — `tools/check_shell_tools.py`
-- **check_suite_result.py** (16 connections) — `tools/check_suite_result.py`
-- **run_previous_states.py** (16 connections) — `tools/run_previous_states.py`
-- *... and 310 more nodes in this community*
+- **os** (125 connections)
+- **run_cyprian_blitter.py** (27 connections) — `tools/run_cyprian_blitter.py`
+- **stage_web_data.py** (17 connections) — `tools/stage_web_data.py`
+- **regle.py** (15 connections) — `tools/paint512/regle.py`
+- **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
+- **zlib** (14 connections)
+- **main()** (11 connections) — `tools/drive_oracle.py`
+- **main()** (11 connections) — `tools/run_cyprian_blitter.py`
+- **stage()** (11 connections) — `tools/stage_web_data.py`
+- **drive_oracle.py** (10 connections) — `tools/drive_oracle.py`
+- **capture()** (9 connections) — `tools/make_ref_traces.py`
+- **main()** (9 connections) — `tools/paint512/regle.py`
+- **photo_report()** (9 connections) — `tools/run_cyprian_blitter.py`
+- **test_fpu_decimal_oracle.py** (9 connections) — `tools/test_fpu_decimal_oracle.py`
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **main()** (8 connections) — `tools/drive_explore.py`
+- **load_member()** (7 connections) — `tools/run_cyprian_blitter.py`
+- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
+- **run()** (6 connections) — `tools/drive_oracle.py`
+- **main()** (6 connections) — `tools/make_ref_traces.py`
+- **source()** (6 connections) — `tools/make_ref_traces.py`
+- **write_png()** (6 connections) — `tools/run_cyprian_blitter.py`
+- **finalize()** (6 connections) — `tools/stage_web_data.py`
+- **main()** (6 connections) — `tools/test_fpu_decimal_oracle.py`
+- **entry_args()** (5 connections) — `tools/make_ref_traces.py`
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (124 shared connections)
-- [Community 549](Community_549.md) (112 shared connections)
-- [Community 565](Community_565.md) (94 shared connections)
-- [Community 41](Community_41.md) (81 shared connections)
-- [Community 59](Community_59.md) (81 shared connections)
-- [Community 54](Community_54.md) (60 shared connections)
-- [Community 51](Community_51.md) (57 shared connections)
-- [Community 268](Community_268.md) (56 shared connections)
-- [Community 204](Community_204.md) (53 shared connections)
-- [Community 424](Community_424.md) (46 shared connections)
-- [Community 252](Community_252.md) (40 shared connections)
-- [Community 327](Community_327.md) (39 shared connections)
+- [Community 546](Community_546.md) (48 shared connections)
+- [Community 37](Community_37.md) (31 shared connections)
+- [Community 614](Community_614.md) (22 shared connections)
+- [Community 51](Community_51.md) (18 shared connections)
+- [Community 424](Community_424.md) (15 shared connections)
+- [Community 39](Community_39.md) (10 shared connections)
+- [Community 565](Community_565.md) (9 shared connections)
+- [Community 735](Community_735.md) (9 shared connections)
+- [Community 59](Community_59.md) (8 shared connections)
+- [Community 30](Community_30.md) (8 shared connections)
+- [Community 549](Community_549.md) (6 shared connections)
+- [Community 61](Community_61.md) (5 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `linux/src/mkinitrd.py`
-- `tools/audit_citations.py`
-- `tools/audit_tos_patches.py`
-- `tools/build_web_ocean.py`
-- `tools/check_atari_legend.py`
-- `tools/check_compare_titles.py`
-- `tools/check_cyclebench.py`
-- `tools/check_demozoo.py`
-- `tools/check_disk_assets.py`
-- `tools/check_env_locks.py`
-- `tools/check_fetch_disk.py`
-- `tools/check_floppy_dats.py`
-- `tools/check_fmovecr_oracle.py`
-- `tools/check_frame_grid.py`
-- `tools/check_game_replays.py`
-- `tools/check_gemdos_ab.py`
-- `tools/check_gui_captures.py`
-- `tools/check_hd_image.py`
-- `tools/check_net_helpers.py`
+- `tools/drive_explore.py`
+- `tools/drive_oracle.py`
+- `tools/make_ref_traces.py`
+- `tools/paint512/regle.py`
+- `tools/run_cyprian_blitter.py`
+- `tools/stage_web_data.py`
+- `tools/test_fpu_decimal_oracle.py`
 
 ## Audit Trail
 
-- EXTRACTED: 2162 (99%)
-- INFERRED: 20 (1%)
+- EXTRACTED: 343 (99%)
+- INFERRED: 5 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

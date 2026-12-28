@@ -1,72 +1,52 @@
 # Community 392
 
-> 86 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **drawDesktopChrome()** (34 connections) — `src/gui/AppLoop.cpp`
-- **Panels.cpp** (30 connections) — `src/gui/Panels.cpp`
-- **drawMenuBar()** (29 connections) — `src/gui/AppLoop.cpp`
-- **UserLayouts.cpp** (23 connections) — `src/gui/UserLayouts.cpp`
-- **paletteCommands()** (22 connections) — `src/gui/AppLoop.cpp`
-- **Store** (15 connections) — `src/gui/UserLayouts.hpp`
-- **Snapshot** (15 connections) — `src/gui/UserLayouts.hpp`
-- **showPanel()** (14 connections) — `src/gui/Panels.cpp`
-- **App** (14 connections)
-- **string** (12 connections)
-- **Panel** (11 connections) — `src/gui/Panels.hpp`
-- **centerOnce()** (11 connections) — `src/gui/UiCommon.cpp`
-- **applyLayout()** (10 connections) — `src/gui/Panels.cpp`
-- **startUserLayouts()** (10 connections) — `src/gui/Panels.cpp`
-- **.count()** (9 connections) — `src/core/Rewind.hpp`
-- **Undo** (8 connections) — `src/gui/UserLayouts.hpp`
-- **.save()** (8 connections) — `src/gui/UserLayouts.hpp`
-- **.setLoopback()** (8 connections) — `src/io/MidiAcia.hpp`
-- **applyUserLayout()** (8 connections) — `src/gui/Panels.cpp`
-- **captureLayout()** (8 connections) — `src/gui/Panels.cpp`
-- **layoutMenuItems()** (8 connections) — `src/gui/Panels.cpp`
-- **layouts()** (8 connections) — `src/gui/Panels.cpp`
-- **openExtraView()** (8 connections) — `src/gui/Panels.cpp`
-- **saveUserLayout()** (8 connections) — `src/gui/Panels.cpp`
-- **.load()** (7 connections) — `src/gui/UserLayouts.hpp`
-- *... and 61 more nodes in this community*
+- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
+- **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPFlush40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPTest40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **CRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **MMUSR** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **SRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TC** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TT0** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TT1** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **Mode** (1 connections)
 
 ## Relationships
 
-- [Community 757](Community_757.md) (24 shared connections)
-- [Community 541](Community_541.md) (21 shared connections)
-- [Community 160](Community_160.md) (9 shared connections)
-- [Community 49](Community_49.md) (9 shared connections)
-- [Community 899](Community_899.md) (8 shared connections)
-- [Community 1](Community_1.md) (7 shared connections)
-- [Community 98](Community_98.md) (6 shared connections)
-- [Community 94](Community_94.md) (6 shared connections)
-- [Community 120](Community_120.md) (5 shared connections)
-- [Community 416](Community_416.md) (3 shared connections)
-- [Community 128](Community_128.md) (3 shared connections)
-- [Community 216](Community_216.md) (2 shared connections)
+- [Community 2](Community_2.md) (19 shared connections)
+- [Community 112](Community_112.md) (4 shared connections)
+- [Community 28](Community_28.md) (3 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 0](Community_0.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/CASE_STUDIES.md`
-- `src/core/Rewind.hpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/HelpWindows.cpp`
-- `src/gui/MessagesWindow.cpp`
-- `src/gui/Panels.cpp`
-- `src/gui/Panels.hpp`
-- `src/gui/UiCommon.cpp`
-- `src/gui/UserLayouts.cpp`
-- `src/gui/UserLayouts.hpp`
-- `src/gui/WelcomeWindow.cpp`
-- `src/io/MidiAcia.hpp`
+- `extern/moira/Moira/MMU/MMU030.h`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraExecMMU_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 224 (67%)
-- INFERRED: 111 (33%)
+- EXTRACTED: 43 (73%)
+- INFERRED: 16 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

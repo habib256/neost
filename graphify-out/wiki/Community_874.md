@@ -1,31 +1,32 @@
 # Community 874
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **VideoRecorder::run()** (9 connections) — `src/gui/VideoRecorder.cpp`
-- **.audio()** (6 connections) — `src/util/AviWriter.hpp`
-- **.isOpen()** (3 connections) — `src/util/AviWriter.hpp`
-- **.bytes()** (2 connections) — `src/util/AviWriter.hpp`
+- **NamedRange** (11 connections) — `src/core/HeatMapView.hpp`
+- **hi** (1 connections) — `src/core/HeatMapView.hpp`
+- **lo** (1 connections) — `src/core/HeatMapView.hpp`
+- **name** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **tag** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 325](Community_325.md) (5 shared connections)
-- [Community 819](Community_819.md) (3 shared connections)
-- [Community 256](Community_256.md) (2 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 207](Community_207.md) (2 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/VideoRecorder.cpp`
-- `src/util/AviWriter.hpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (50%)
-- INFERRED: 8 (50%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

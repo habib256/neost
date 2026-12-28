@@ -1,44 +1,40 @@
 # Community 555
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **AudioPacer** (15 connections) — `src/core/Pacing.hpp`
-- **7. 📦 Livraison et interface** (7 connections) — `TODO.md`
-- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
-- **.nominalSamplesForFrame()** (4 connections) — `src/core/Pacing.hpp`
-- **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
-- **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
-- **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
-- **.carry()** (1 connections) — `src/core/Pacing.hpp`
-- **kMaxAdjust** (1 connections) — `src/core/Pacing.hpp`
-- **kServoDivisor** (1 connections) — `src/core/Pacing.hpp`
-- **volSmooth_** (1 connections) — `src/core/Pacing.hpp`
-- **Prochains chantiers de l'interface *(auteur, 2026-12-17, dans cet ordre)*** (1 connections) — `TODO.md`
-- **Scène démo et outils de développement** (1 connections) — `TODO.md`
+- **NoticeState** (10 connections) — `src/gui/NetDiskNotice.cpp`
+- **NetCardAdvice** (6 connections) — `src/io/FloppyCatalog.hpp`
+- **netDiskLogState()** (3 connections) — `src/gui/NetDiskNotice.cpp`
+- **string** (2 connections)
+- **set** (1 connections)
+- **advice** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **asked** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **card** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **declined** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **driver** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **path** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **None** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **Offer** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **PortTaken** (1 connections) — `src/io/FloppyCatalog.hpp`
 
 ## Relationships
 
-- [Community 94](Community_94.md) (5 shared connections)
-- [Community 350](Community_350.md) (5 shared connections)
-- [Community 834](Community_834.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 833](Community_833.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 670](Community_670.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `src/core/Pacing.hpp`
+- `src/gui/NetDiskNotice.cpp`
+- `src/io/FloppyCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (65%)
-- INFERRED: 11 (35%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

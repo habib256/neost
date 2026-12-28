@@ -1,30 +1,37 @@
 # Community 741
 
-> 8 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **main()** (5 connections) — `tools/run_printer.py`
-- **read_png()** (4 connections) — `tools/run_printer.py`
-- **program()** (3 connections) — `tools/run_printer.py`
-- **check()** (1 connections) — `tools/run_printer.py`
-- **ink()** (1 connections) — `tools/run_printer.py`
-- **Path** (1 connections)
-- **Programme GEMDOS : Bconout(PRN, octet) pour chaque octet de `payload`, puis…** (1 connections) — `tools/run_printer.py`
-- **(largeur, hauteur, rangées RVB) d'un PNG 8 bits RVB non entrelacé (util/Png).** (1 connections) — `tools/run_printer.py`
+- **printTop()** (10 connections) — `src/headless/HeatReport.hpp`
+- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
+- **symbolSuffix()** (5 connections) — `src/headless/HeatReport.hpp`
+- **displayAddress()** (4 connections) — `src/headless/HeatReport.hpp`
+- **Bus** (2 connections)
+- **HeatMap** (2 connections)
+- **SymbolTable** (2 connections)
+- **string** (1 connections)
+- **Machine** (1 connections)
+- **Options** (1 connections)
 
 ## Relationships
 
-- [Community 562](Community_562.md) (3 shared connections)
+- [Community 221](Community_221.md) (4 shared connections)
+- [Community 207](Community_207.md) (4 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_printer.py`
+- `src/headless/HeatReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (74%)
+- INFERRED: 6 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

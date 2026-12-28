@@ -1,59 +1,62 @@
 # Community 32
 
-> 55 nodes
+> 76 nodes
 
 ## Key Concepts
 
-- **write_floppy()** (51 connections) — `tools/run_libretro.py`
-- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
-- **case_floppy_writes_conflict()** (7 connections) — `tools/run_libretro.py`
-- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
-- **boot_failure_floppy()** (6 connections) — `tools/run_libretro.py`
-- **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
-- **case_disk_control_state()** (6 connections) — `tools/run_libretro.py`
-- **case_autorun()** (5 connections) — `tools/run_libretro.py`
-- **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
-- **case_playlist_hatarib()** (5 connections) — `tools/run_libretro.py`
-- **case_tos_fallback()** (5 connections) — `tools/run_libretro.py`
-- **case_tos_fallback_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_touch_pointer()** (5 connections) — `tools/run_libretro.py`
-- **case_archive_as_disk()** (4 connections) — `tools/run_libretro.py`
-- **setup()** (4 connections) — `tools/run_libretro.py`
-- **case_aspect_tv()** (4 connections) — `tools/run_libretro.py`
-- **case_netplay_join_after_restart()** (4 connections) — `tools/run_libretro.py`
-- **case_netplay_join_after_tos_fallback()** (4 connections) — `tools/run_libretro.py`
-- **case_video_doubling()** (4 connections) — `tools/run_libretro.py`
-- **_flopwr_twice_prg()** (4 connections) — `tools/run_libretro.py`
-- **case_fast_floppy()** (3 connections) — `tools/run_libretro.py`
-- **frames_to_title()** (3 connections) — `tools/run_libretro.py`
-- **floppy()** (3 connections) — `tools/run_libretro.py`
-- **alloc()** (2 connections) — `tools/run_libretro.py`
-- *... and 30 more nodes in this community*
+- **neost_libretro.cpp** (255 connections) — `src/libretro/neost_libretro.cpp`
+- **optionValue()** (25 connections) — `src/libretro/neost_libretro.cpp`
+- **applyLiveOptions()** (24 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_unserialize()** (20 connections) — `src/libretro/neost_libretro.cpp`
+- **applyInput()** (15 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_serialize()** (15 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_load_game()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **readRuntimeOptions()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
+- **.stateWithMediaIdentity()** (7 connections) — `src/core/Machine.hpp`
+- **applyPolledKeys()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **floppyBadges()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **array** (7 connections)
+- **driveAWiring()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **falconOutputOption()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **loadDriveSounds()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **noteOtherFolder()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **polledKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **updateHostKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **manualReset()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **nextCompanionName()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **put32le()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 51 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (40 shared connections)
-- [Community 118](Community_118.md) (12 shared connections)
-- [Community 268](Community_268.md) (6 shared connections)
-- [Community 783](Community_783.md) (4 shared connections)
-- [Community 37](Community_37.md) (3 shared connections)
-- [Community 562](Community_562.md) (3 shared connections)
-- [Community 696](Community_696.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 204](Community_204.md) (2 shared connections)
-- [Community 181](Community_181.md) (2 shared connections)
-- [Community 689](Community_689.md) (2 shared connections)
+- [Community 76](Community_76.md) (89 shared connections)
+- [Community 223](Community_223.md) (44 shared connections)
+- [Community 711](Community_711.md) (26 shared connections)
+- [Community 67](Community_67.md) (22 shared connections)
+- [Community 230](Community_230.md) (15 shared connections)
+- [Community 357](Community_357.md) (13 shared connections)
+- [Community 219](Community_219.md) (12 shared connections)
+- [Community 834](Community_834.md) (10 shared connections)
+- [Community 899](Community_899.md) (10 shared connections)
+- [Community 206](Community_206.md) (8 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 242](Community_242.md) (6 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `docs/LIBRETRO.md`
+- `src/core/Machine.hpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 141 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 406 (92%)
+- INFERRED: 35 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

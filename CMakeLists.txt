@@ -834,10 +834,10 @@ if(EMSCRIPTEN)
     # « Aborted(undefined) » dans la console dès qu'un TOS sonde le matériel —
     # or sonder en provoquant des bus errors est EXACTEMENT la façon dont EmuTOS
     # détecte la machine. Le port web se coupait donc au boot, alors que le même
-    # cœur tourne partout ailleurs. -fexceptions doit s'appliquer AUSSI à
-    # neost_core (Moira y est compilé), et à la compilation comme au lien.
-    target_compile_options(neost_core PUBLIC -fwasm-exceptions)
-    target_link_options(neost_core PUBLIC -fwasm-exceptions)
+    # cœur tourne partout ailleurs. Utiliser les exceptions standard (try_table)
+    # pour Moira, le cœur et la page, à la compilation comme au lien.
+    target_compile_options(neost_core PUBLIC -fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=0)
+    target_link_options(neost_core PUBLIC -fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=0)
 
     # gui/StKeys : clavier partagé bureau/web (A21) — seul fichier de gui/ compilé ici,
 # il ne dépend que du GLFW d'Emscripten.
@@ -847,10 +847,8 @@ if(EMSCRIPTEN)
     # EM_ASM d'Emscripten : $0, $1… et le JavaScript entre parenthèses font avertir clang sur
     # chaque bloc (36 à 0.7.7, propres à l'idiome, aucun ailleurs) ; seuls ces trois-là sont tus.
     set_source_files_properties(src/web/main_web.cpp PROPERTIES COMPILE_OPTIONS
-        "-Wno-dollar-in-identifier-extension;-Wno-invalid-pp-token;-Wno-variadic-macro-arguments-omitted")
+        "${NEOST_STRICT_OPTS};-Wno-dollar-in-identifier-extension;-Wno-invalid-pp-token;-Wno-variadic-macro-arguments-omitted")
     target_include_directories(neost-web PRIVATE extern/tsf)
-    set_source_files_properties(src/web/main_web.cpp
-        PROPERTIES COMPILE_OPTIONS "${NEOST_STRICT_OPTS}")
     set_target_properties(neost-web PROPERTIES
         OUTPUT_NAME "index" SUFFIX ".html"
         RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/wasm")

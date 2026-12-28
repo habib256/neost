@@ -1,11 +1,12 @@
 # Community 561
 
-> 19 nodes
+> 20 nodes
 
 ## Key Concepts
 
 - **A. CONSTATS UTILES** (16 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - **son_fdc_ikbd.md** (5 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- **A4. READ TRACK : le premier $A1 d'une synchro ne se relit jamais $A1** (3 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - **A10. Mixage LMC1992 = 00 : trois comportements** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - **A11. Horloge du YM et du WD1772 sur STE : oscillateur à 8 010 613 Hz** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - **A12. Type I : délai avant exécution** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
@@ -26,8 +27,9 @@
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 382](Community_382.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
+- [Community 721](Community_721.md) (1 shared connections)
 
 ## Source Files
 
@@ -35,8 +37,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (91%)
+- INFERRED: 2 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

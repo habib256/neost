@@ -115,6 +115,27 @@ et [la RAM de palette](https://www.exxosforum.co.uk/forum/viewtopic.php?p=146538
 ne donnent aucun câblage complet. Le [fichier SPICE déjà collecté](ATARI_FORUM_MESURES.md#videl-et-jeux-de-registres)
 porte sur le COMBEL.
 
+### Prises de bouclage du SCC du Falcon
+
+[B] *Falcon030 Production Diagnostic* 1.21, `SCC.S`, SHA-256 `dcb6f01f5aba…`.
+Les tests externes actifs sont différents selon la voie. Les lignes 86–94 et
+155–168 qui étendraient les tests du port B au port A sont commentées.
+
+| Contrôle | LAN, voie A | Série, voie B |
+|---|---|---|
+| Détection par BREAK, lignes 96–103, 274–285 et 804–818 | Non testée | WR5 = $78, RR0 bit 7 attendu à 1 |
+| Retour de données, lignes 108–120, 139–145 et 295–325 | Octets $00 à $FF sur A | Octets $00 à $FF sur B |
+| WR5 = $68, DTR et RTS inactifs | RR0 & $08 = $00 | RR0 & $38 = $00 |
+| WR5 = $E8, DTR seul | RR0 & $08 = $08 | RR0 & $38 = $18 |
+| WR5 = $6A, RTS seul | Non testé | RR0 & $38 = $20 |
+
+Dans `sccmcl` (390–412), les messages d’erreur citent RTS, mais le seul bit
+modifié entre $68 et $E8 est D7, **DTR**. Le masque $08 ne vérifie que DCD.
+Dans `sccmc` (358–384), le port B doit aussi renvoyer DTR sur DSR et RTS sur CTS.
+`testSccBoardLines` rejoue ces valeurs et vérifie les données et le statut des
+deux voies. [F] Les délais électriques, les broches non testées du LAN et le
+câblage des prises TT et Mega STE demandent encore un schéma ou une mesure.
+
 ## DMA et ACSI
 
 [B] Atari, même [lot AHDI](https://docs.dev-docs.org/htm/search.php?find=AHDI)
@@ -139,9 +160,22 @@ soit **32 octets préservés puis 12 omis**. Les vues rapprochées montrent RDY,
 FCS et CLK8. La comparaison à l’oscilloscope est à 5 ns/div. L’auteur rattache
 l’effet aux accès longs sur certains STE équipés du C025913-38.
 
-[F] Pour `Fdc::fifoPull`, distinguer préchargement, avance du pointeur et décrément
-du compteur. Le relevé ACSI permet de tester les deux premiers sur STE.
-Le troisième reste à mesurer sur ST, en lisant $FF8606 bit 1 autour des
+[A] Sur `good-transfer.png`, la première prise de bus BGACK précède les six
+octets du paquet et le premier HDRQ. Elle est suivie de trente remplissages.
+[B] Avec deux banques de 16 octets (*ACSI/DMA Integration Guide*, 1991, p. 11),
+on retrouve les 512 octets du secteur, 32 au départ puis 30 × 16.
+
+Sur STE, `Fdc::prefetchWrite` lit les deux banques dès l’écriture d’un compteur
+non nul en début de secteur. Le pointeur avance aussitôt de 32 octets. Le banc
+`tests/fdc_acsi_logic.cpp` sauvegarde alors le contrôleur, le restaure et modifie
+la RAM avant WRITE(6). Seuls les 32 premiers octets conservent leurs valeurs
+initiales. Le format 105 garde les deux banques, y compris au milieu d’un transfert.
+NeoST reproduit le cas sain. Il n’injecte pas les six accès parasites.
+
+[F] L’instant précis de BGACK, l’extension au WD1772 et l’abandon du préchargement
+si l’adresse est réécrite avant la première consommation restent à vérifier.
+Le modèle facture les accès de disquette par blocs de 16 et recharge à FIFO vide.
+Le décrément du compteur reste à mesurer sur ST, en lisant $FF8606 bit 1 autour des
 32ᵉ et 33ᵉ blocs de 16 octets sur une écriture de deux secteurs. La synthèse de
 [J.-L. Guérin](https://info-coach.fr/atari/documents/_mydoc/FD-HD_Programming.pdf#page=10),
 v1.2, novembre 2019, p. 10 (`a2cdc91dc821…`), décrit le préchargement à l’écriture
