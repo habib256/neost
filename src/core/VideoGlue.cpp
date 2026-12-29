@@ -29,6 +29,12 @@
 #include <cstring>
 #include <cstdlib>
 
+// Lue une fois : chaque écriture de synchro passe par ici (cf. Env.hpp).
+static bool syncTraceEnv() {
+    static const bool on = neost::env::get("NEOST_SYNC_TRACE") != nullptr;
+    return on;
+}
+
 // Wakeup state STF tranché (WS3, NEOST_WS pour A/B) — exposé à Machine pour la
 // position de l'IRQ HBL (cpl−4 en WS1, cpl sinon) et la VBL STF (60/64).
 void Shifter::setWakeState(int ws) {
@@ -387,7 +393,7 @@ void Shifter::recordSyncWrite(bool isRes, uint8_t val) {
     // DEBUG (NEOST_SYNC_TRACE) : trace TOUTES les écritures freq/res (ligne/cycle) pour
     // diagnostiquer la détection des retraits de bordure (≠ NEOST_BORDER_TRACE qui n'émet
     // QUE si un trick est déjà armé). Cf. menu Cuddly : retrait bordure basse non détecté.
-    if (neost::env::get("NEOST_SYNC_TRACE")) {
+    if (syncTraceEnv()) {
         const int cpl = geometry().cyclesPerLine;
         neost::log::err("[SYNC] %s val=%02x line=%lld cyc=%lld pc=%06x\n",
             isRes ? "res " : "freq", val, static_cast<long long>(fc / cpl),
@@ -403,7 +409,8 @@ void Shifter::recordSyncWrite(bool isRes, uint8_t val) {
     // RÉFUTÉE. Le résidu EL = un stabilisateur nop-slide qui ne verrouille pas (videoCounter
     // read daté +10 vs Hatari) + hacks write(+16 ≥+14 loader)/read(+4) co-calibrés → refonte
     // coordonnée, pas la datation d'écriture seule.
-    if (neost::env::get("NEOST_WRITE_DIAG") && bus_.cpu) {
+    static const bool writeDiag = neost::env::get("NEOST_WRITE_DIAG") != nullptr;
+    if (writeDiag && bus_.cpu) {
         const int cpl = geometry().cyclesPerLine;
         const int64_t fcRaw = liveFrameClock_();
         const int64_t into = bus_.cpu->cyclesIntoInstr();
@@ -486,7 +493,7 @@ void Shifter::writeShifterRes(uint8_t res) {
         if (inc != 0) vc_.setStopInc(inc);                // ≙ VideoRasterDelayedInc
         shifterStopLine_  = line;                        // lignes > line décalées
         shifterStopShift_ = shift;
-        if (neost::env::get("NEOST_SYNC_TRACE"))
+        if (syncTraceEnv())
             neost::log::err("[SYNC] shifter stop line=%d cyc=%d..%d shift=%d inc=%d\n",
                             line, shifterResCyc_, lineCyc, shift, inc);
     }
@@ -1255,7 +1262,8 @@ void VideoGlue::replayGlue() {
 
     // Stat Glue (gated NEOST_GLUE_STAT) : liste les écritures freq/res datées de la
     // trame (ligne, cycle, registre, valeur) — diagnostic « pourquoi pas de trick ».
-    if (!syncWrites.empty() && neost::env::get("NEOST_GLUE_STAT")) {
+    static const bool glueStat = neost::env::get("NEOST_GLUE_STAT") != nullptr;
+    if (glueStat && !syncWrites.empty()) {
         neost::log::err("[gluestat] %zu writes:", syncWrites.size());
         for (std::size_t i = 0; i < syncWrites.size() && i < 24; ++i) {
             const SyncWrite& w = syncWrites[i];
@@ -1268,7 +1276,8 @@ void VideoGlue::replayGlue() {
 
     // Trace bordure (gated NEOST_BORDER_TRACE) : pour le diff oracle Hatari
     // (video_border_h/v). Émet les retraits détectés cette trame, format comparable.
-    if (bordersTrick && neost::env::get("NEOST_BORDER_TRACE")) {
+    static const bool borderTrace = neost::env::get("NEOST_BORDER_TRACE") != nullptr;
+    if (borderTrace && bordersTrick) {
         if (vdeOn < baseStart)
             neost::log::err("detect remove top (nStartHBL=%d)\n", vdeOn);
         if (vdeOff > baseEnd)
@@ -1289,7 +1298,8 @@ void VideoGlue::replayGlue() {
     // et la compare à l'attribution FIXE (fc/cpl) utilisée actuellement. Ne change RIEN au
     // comportement ; sert à mesurer la divergence avant de porter le modèle. La longueur d'une
     // ligne est fixée par la freq au comparateur HBL (~cyc 502).
-    if (!syncWrites.empty() && neost::env::get("NEOST_VARLINE_TRACE")) {
+    static const bool varlineTrace = neost::env::get("NEOST_VARLINE_TRACE") != nullptr;
+    if (varlineTrace && !syncWrites.empty()) {
         int res = (frame.mode == kMedium) ? 1 : (frame.mode == kHigh ? 2 : 0);
         int f50 = (frame.sync & 0x02) ? 1 : 0;
         int64_t cyc = 0; int vline = 0; std::size_t i = 0; int ndiff = 0, nshown = 0;

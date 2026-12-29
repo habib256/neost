@@ -298,7 +298,8 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
         cpu.armHblPinAt(lineStart + hblPos);
         curLineLen_ = cyclesLine;
         syncFrameEnd_();                      // la fin de trame suit la ligne en cours
-        if (neost::env::get("NEOST_LINELEN_TRACE")) neost::log::err(
+        static const bool lineLenTrace = neost::env::get("NEOST_LINELEN_TRACE") != nullptr;
+        if (lineLenTrace) neost::log::err(
             "[LLEN] line=%d hblPos=%d len=%d carry=%lld\n", line, hblPos, cyclesLine,
             (long long)lineCarry_);
     });
@@ -1874,7 +1875,8 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     // fichiers hôtes, `writeBack` les persiste au fil de l'eau).
     // NEOST_STATE_MAP=1 : trace l'offset de début de chaque composant (diagnostic
     // des divergences du test de déterminisme — l'offset fautif → la puce fautive).
-    const bool mapDbg = !ar.loading() && neost::env::get("NEOST_STATE_MAP");
+    static const bool stateMap = neost::env::get("NEOST_STATE_MAP") != nullptr;
+    const bool mapDbg = !ar.loading() && stateMap;
     auto mapAt = [&](const char* who, size_t off) {
         if (stateProbe) stateProbe(ar, who);
         if (mapDbg) neost::log::err("[state-map] %-8s @ %zu\n", who, off);

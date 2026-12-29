@@ -15,6 +15,9 @@
 //  l'archive (règle des archives statiques, ld64, GNU ld et lld). Les variables lues dès
 //  le chargement (initialiseurs de portée de namespace, Cpu68k.cpp) passent elles aussi
 //  par la porte du module, sans question d'ordre d'initialisation.
+//  ⚠ Lire une variable UNE fois (`static const`, constructeur, initialiseur), jamais à chaque accès, ligne ou
+//  trame : sous Windows, getenv coûte en proportion du nombre de variables (issue n° 49, 8 à 30 images par
+//  seconde sur les rasters). Garde : tests/env_lookup_logic.cpp.
 //  ⚠ Env.cpp ne doit définir QUE cette fonction (sinon doublon au lien du module).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.

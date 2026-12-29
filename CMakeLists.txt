@@ -627,6 +627,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp
     tests/fdc_acsi_logic.cpp tests/fdc_register_logic.cpp tests/machine_scc_logic.cpp
     tests/cpu_stop_irq_logic.cpp
     tests/ym_movem_wait_logic.cpp
+    tests/env_lookup_logic.cpp
     tests/megaste_pal_logic.cpp
     tests/acia_vpa_wait_logic.cpp
     tests/scc_state_pulse_logic.cpp

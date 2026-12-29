@@ -1287,7 +1287,8 @@ void Shifter::recordColorWrite(int index) {
     // « write col ... line_cyc_w » de l'oracle (--trace video_color). Chantier
     // Closure : l'effet plein écran est un raster de palette beam-racé, toute
     // erreur de datation par opcode se voit (hachis par segments).
-    if (neost::env::get("NEOST_COL_DIAG")) {
+    static const bool colDiag = neost::env::get("NEOST_COL_DIAG") != nullptr;
+    if (colDiag) {
         const int cpl = geometry().cyclesPerLine;
         const int64_t into = bus_.cpu ? bus_.cpu->cyclesIntoInstr() : -1;
         neost::log::err("[COL] base=%06x line=%lld cyc=%lld into=%lld idx=%d col=%03x pc=%06x\n",

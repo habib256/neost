@@ -195,6 +195,7 @@ bool testSccEomReset(); // commande WR0 de remise à zéro du latch EOM
 int testCpuStopIrq(); // réveil STOP indépendant des événements sans effet
 int testMegaStePal();  // PAL du Mega STE : cache, SCC, densité
 int testYmMovemWait(); // attentes du YM par instruction, MOVEM compris
+int testEnvLookup();   // aucune lecture d'environnement pendant l'émulation (issue n° 49)
 int testAciaVpaWait(); // attentes des ACIA : chaque cycle VPA se cale sur E
 int testMachineTimerBAer(); // recalage immédiat Timer B après changement AER3
 int testMfpMmioDecode(); // pairs fautifs, mots partiels et impairs void MFP
@@ -7619,6 +7620,7 @@ int main() {
     if (const int failures = testCpuStopIrq()) g_fail += failures; else ++g_ok;
     if (const int failures = testMegaStePal()) g_fail += failures; else ++g_ok;
     if (const int failures = testYmMovemWait()) g_fail += failures; else ++g_ok;
+    if (const int failures = testEnvLookup()) g_fail += failures; else ++g_ok;
     if (const int failures = testAciaVpaWait()) g_fail += failures; else ++g_ok;
     if (const int failures = testMachineTimerBAer()) g_fail += failures; else ++g_ok;
     if (const int failures = testMfpMmioDecode()) g_fail += failures; else ++g_ok;
