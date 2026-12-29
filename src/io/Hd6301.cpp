@@ -32,6 +32,7 @@ constexpr uint8_t ICF = 0x80, OCF = 0x40, TOF = 0x20;
 
 void Hd6301::powerOn(int64_t cycle) {
     ram_.fill(0);
+    ramControl_ = 0; // perte de VCC
     cycle_ = cycle;
     txEnd_ = lastLow_ = cycle;
     traps_ = 0;
@@ -41,6 +42,10 @@ void Hd6301::powerOn(int64_t cycle) {
 void Hd6301::reset() {
     for (uint8_t& d : ddr_) d = 0;
     for (uint8_t& l : latch_) l = 0;
+    // [B] Hitachi HD6301V1, Handbook 1989 § 2.11 p. 162-163 (dbee534e…).
+    // RES réactive la RAM. STBY est un témoin logiciel conservé sous tension.
+    ramControl_ |= 0x40;
+    frcHigh_ = compareHold_ = 0; frcPending_ = false;
     tcsr_ = tcsrRead_ = 0; ocr_ = 0xFFFF; frcBase_ = cycle_; frcLow_ = 0;
     rmcr_ = 0; trcsr_ = TDRE; trcsrRead_ = 0;
     txEnd_ = std::min(txEnd_, cycle_);                       // l'octet en cours d'émission est perdu
@@ -52,12 +57,14 @@ void Hd6301::reset() {
 // --- mémoire et registres ----------------------------------------------------
 uint8_t Hd6301::read(uint16_t a) {
     if (a >= 0xF000) return rom_[a & 0x0FFF];
-    if (a >= 0x80 && a < 0x100) return ram_[a - 0x80];
+    // [B] Handbook p. 246 : RAME à zéro interdit lecture et écriture internes.
+    // [F] Bus absent en mode 7 : $FF à vérifier sur un clavier par lecture de $80, RAME coupé.
+    if (a >= 0x80 && a < 0x100) return (ramControl_ & 0x40) ? ram_[a - 0x80] : 0xFF;
     if (a < 0x20) return ioRead(uint8_t(a));
     return 0xFF;
 }
 void Hd6301::write(uint16_t a, uint8_t v) {
-    if (a >= 0x80 && a < 0x100) ram_[a - 0x80] = v;
+    if (a >= 0x80 && a < 0x100 && (ramControl_ & 0x40)) ram_[a - 0x80] = v;
     else if (a < 0x20) ioWrite(uint8_t(a), v);
 }
 
@@ -75,6 +82,8 @@ uint8_t Hd6301::ioRead(uint8_t a) {
     case 0x08: tcsrRead_ = tcsr_ & (ICF | OCF | TOF); return tcsr_;
     case 0x09:
         if (tcsrRead_ & TOF) { tcsr_ &= uint8_t(~TOF); tcsrRead_ &= uint8_t(~TOF); }
+        // [B] Handbook p. 237 : $F7FF lu à cheval sur le passage à $F800
+        // reste $F7FF grâce au verrou de lecture parallèle.
         frcLow_ = uint8_t(frc());
         return uint8_t(frc() >> 8);
     case 0x0A: return frcLow_;
@@ -90,7 +99,8 @@ uint8_t Hd6301::ioRead(uint8_t a) {
         trcsr_ &= uint8_t(~seen); trcsrRead_ &= uint8_t(~seen);
         return rdr_;
     }
-    case 0x14: return 0x7F;                                  // [B] Handbook § 2.11 p. 162 : RAME (bit 6) à 1 après RES. [F] Autres bits ; non lu par la ROM
+    // [F] Bits inutilisés lus à un comme auparavant, à mesurer en relisant $14 après $00 et $FF.
+    case 0x14: return uint8_t(ramControl_ | 0x3F);
     default: return 0xFF;                                    // DDR et registres en écriture seule
     }
 }
@@ -100,24 +110,50 @@ void Hd6301::ioWrite(uint8_t a, uint8_t v) {
     case 0x00: ddr_[0] = v; break;
     case 0x01: ddr_[1] = v & 0x1F; break;
     case 0x02: latch_[0] = v; break;
-    case 0x03: latch_[1] = v & 0x1F; break;
+    // [B] Handbook § 2.4 p. 142-143 : P21 est une entrée ou la sortie du timer.
+    case 0x03: latch_[1] = uint8_t((latch_[1] & 2) | (v & 0x1D)); break;
     case 0x04: ddr_[2] = v; break;
     case 0x05: ddr_[3] = v; break;
     case 0x06: latch_[2] = v; break;
     case 0x07: latch_[3] = v; break;
     case 0x08: tcsr_ = uint8_t((tcsr_ & 0xE0) | (v & 0x1F)); break;
-    case 0x09: frcBase_ = cycle_ - 0xFFF8; break;            // toute écriture pose $FFF8
+    // [B] Fig. 2-5-2 p. 147 : au front E, $09 précharge $FFF8,
+    // puis $0A valide la paire. La lecture a son propre verrou de poids faible.
+    case 0x09:
+        frcHigh_ = v; frcPending_ = true;
+        frcBase_ = cycle_ + 1 - 0xFFF8;
+        compareHold_ = 2;
+        break;
+    case 0x0A:
+        // [F] À mesurer sur V1 en séparant les deux écritures par des NOP.
+        // Seule la paire consécutive est illustrée p. 238.
+        if (frcPending_) {
+            frcBase_ = cycle_ + 1 - ((frcHigh_ << 8) | v);
+            frcPending_ = false;
+        }
+        break;
     case 0x0B: case 0x0C:
+        // [B] p. 148 : inhibition pendant l’écriture haute et le cycle suivant.
+        if (a == 0x0B) compareHold_ = 2;
         ocr_ = a == 0x0B ? uint16_t(v << 8 | (ocr_ & 0xFF)) : uint16_t((ocr_ & 0xFF00) | v);
         if (tcsrRead_ & OCF) { tcsr_ &= uint8_t(~OCF); tcsrRead_ &= uint8_t(~OCF); }
         break;
-    case 0x10: rmcr_ = v & 0x0F; break;
+    case 0x14: ramControl_ = v & 0xC0; break;
+    case 0x10: {
+        const bool stopped = !bitCycles();
+        rmcr_ = v & 0x0F;
+        if (stopped && bitCycles()) {
+            if (trcsr_ & TE) txEnd_ = cycle_ + 10 * bitCycles();
+            if (trcsr_ & WU) lastLow_ = cycle_;
+        }
+        break;
+    }
     case 0x11: {
         const bool wasOn = trcsr_ & TE;
         trcsr_ = uint8_t((trcsr_ & 0xE0) | (v & 0x1F));
         if ((v & WU) != 0) lastLow_ = cycle_;                // dix « 1 » à compter d'ici
         // [B] Handbook p. 152 : TE armé émet un préambule de dix « 1 ».
-        if (!wasOn && (v & TE)) txEnd_ = std::max(txEnd_, cycle_) + 10 * kBitCycles;
+        if (!wasOn && (v & TE)) txEnd_ = cycle_ + 10 * bitCycles();
         break;
     }
     case 0x13:
@@ -130,34 +166,44 @@ void Hd6301::ioWrite(uint8_t a, uint8_t v) {
 
 // --- périphériques -----------------------------------------------------------
 void Hd6301::startTx() {
-    // Départ sur un front du diviseur libre, quand le registre à décalage est vide.
-    while (!(trcsr_ & TDRE) && (trcsr_ & TE)) {
-        const int64_t from = std::max(txEnd_, cycle_);
-        const int64_t at = (from + kBitCycles - 1) / kBitCycles * kBitCycles;
-        if (at > cycle_) return;
-        txEnd_ = at + 10 * kBitCycles;
-        trcsr_ |= TDRE;
-        board_.txStart(tdr_, at);
-    }
+    const int bit = bitCycles();
+    if (!(trcsr_ & TE) || !bit || cycle_ < txEnd_ || (cycle_ & (bit - 1))) return;
+    txEnd_ = cycle_ + 10 * bit;
+    trcsr_ |= TDRE;
+    board_.txStart(tdr_, cycle_, txEnd_);
 }
 
 void Hd6301::receive(uint8_t v, bool stopBit) {
-    if (!(trcsr_ & RE) || (trcsr_ & WU)) return;
-    trcsrRead_ &= uint8_t(~(RDRF | ORFE));
-    if (!stopBit) { rdr_ = v; trcsr_ |= ORFE; }              // erreur de trame : ORFE sans RDRF
-    else if (trcsr_ & RDRF) trcsr_ |= ORFE;                  // débordement : l'octet est perdu
-    else { rdr_ = v; trcsr_ |= RDRF; }
+    if (!bitCycles() || !(trcsr_ & RE) || (trcsr_ & WU)) return;
+    // [B] Handbook p. 127 : contrairement au HD6303R1, le HD6301V1 ne
+    // transfère rien au RDR sans stop. Même conservation en débordement.
+    // [B] p. 152-153, 156 : chaque drapeau s’acquitte après sa propre lecture.
+    if (!stopBit || (trcsr_ & RDRF)) {
+        trcsrRead_ &= uint8_t(~ORFE);
+        trcsr_ |= ORFE;
+    } else {
+        rdr_ = v;
+        trcsrRead_ &= uint8_t(~RDRF);
+        trcsr_ |= RDRF;
+    }
 }
 
 void Hd6301::advance(int n) {
     for (int i = 0; i < n; ++i) {
         ++cycle_;
         const uint16_t f = frc();
-        if (f == ocr_) tcsr_ |= OCF;
+        if (compareHold_) --compareHold_;
+        else if (f == ocr_) {
+            // [B] p. 147 et 149 : OLVL transféré à P21 à chaque égalité,
+            // indépendamment de la validation de l’IRQ et de la direction.
+            latch_[1] = uint8_t((latch_[1] & ~2) | ((tcsr_ & 1) << 1));
+            tcsr_ |= OCF;
+        }
         if (f == 0) tcsr_ |= TOF;
-        if (!(trcsr_ & TDRE) && (cycle_ & (kBitCycles - 1)) == 0) startTx();
+        if (!(trcsr_ & TDRE)) startTx();
     }
-    if ((trcsr_ & WU) && cycle_ - lastLow_ >= 10 * kBitCycles) trcsr_ &= uint8_t(~WU);
+    // [B] p. 152 : dix « 1 » consécutifs, aux périodes choisies par RMCR.
+    if ((trcsr_ & WU) && bitCycles() && cycle_ - lastLow_ >= 10 * bitCycles()) trcsr_ &= uint8_t(~WU);
 }
 
 // --- interruptions -----------------------------------------------------------
@@ -249,7 +295,27 @@ bool Hd6301::condition(int op) const {
 }
 
 int Hd6301::execute(uint8_t op) {
-    const int cycles = kCycles[op];
+    int cycles = kCycles[op];
+    // [B] Handbook p. 176-178 : les écritures précèdent la lecture du prochain
+    // opcode. Séparer les deux fronts de STD/STS/STX pour le compteur et OCR.
+    // Le reste de l'instruction est toujours avancé une seule fois par run().
+    const auto timeTimerRead = [&](uint16_t ea, int remaining) {
+        if (ea >= 8 && ea <= 0x0D) {
+            advance(cycles - remaining);
+            cycles = remaining;
+        }
+    };
+    const auto storeTimer = [&](uint16_t ea, uint16_t value, bool word) {
+        if (ea > 0x0C || ea < (word ? 0x07 : 0x08)) {
+            if (word) write16(ea, value);
+            else write(ea, uint8_t(value));
+            return;
+        }
+        advance(cycles - (word ? 3 : 2));
+        if (word) { write(ea++, uint8_t(value >> 8)); advance(1); }
+        write(ea, uint8_t(value));
+        cycles = 2;
+    };
     const auto d = [&] { return uint16_t(a_ << 8 | b_); };
     const auto setD = [&](uint16_t v) { a_ = uint8_t(v >> 8); b_ = uint8_t(v); };
     if (op >= 0x80) {
@@ -265,6 +331,9 @@ int Hd6301::execute(uint8_t op) {
         case 2: ea = uint16_t(x_ + fetch()); break;
         default: ea = fetch16(); break;
         }
+        // L’échantillon de lecture est pris au front E de l’accès haut.
+        const bool storing = lo == 7 || lo == 0xF || lo == 0xD;
+        if (!storing) timeTimerRead(ea, wide ? 2 : 1);
         switch (lo) {
         case 0x0: acc = sub8(acc, read(ea), 0); break;
         case 0x1: sub8(acc, read(ea), 0); break;
@@ -279,7 +348,7 @@ int Hd6301::execute(uint8_t op) {
         case 0x4: acc &= read(ea); nz8(acc); flag(V, false); break;
         case 0x5: nz8(acc & read(ea)); flag(V, false); break;
         case 0x6: acc = read(ea); nz8(acc); flag(V, false); break;
-        case 0x7: write(ea, acc); nz8(acc); flag(V, false); break;
+        case 0x7: storeTimer(ea, acc, false); nz8(acc); flag(V, false); break;
         case 0x8: acc ^= read(ea); nz8(acc); flag(V, false); break;
         case 0x9: acc = add8(acc, read(ea), cc_ & C); break;
         case 0xA: acc |= read(ea); nz8(acc); flag(V, false); break;
@@ -292,7 +361,7 @@ int Hd6301::execute(uint8_t op) {
             }
             break;
         case 0xD:
-            if (op & 0x40) { write16(ea, d()); nz16(d()); flag(V, false); }
+            if (op & 0x40) { storeTimer(ea, d(), true); nz16(d()); flag(V, false); }
             else { push16(pc_); pc_ = ea; }
             break;
         case 0xE: {
@@ -302,7 +371,7 @@ int Hd6301::execute(uint8_t op) {
         }
         default: {
             const uint16_t r = (op & 0x40) ? x_ : sp_;
-            write16(ea, r); nz16(r); flag(V, false);
+            storeTimer(ea, r, true); nz16(r); flag(V, false);
             break;
         }
         }
@@ -314,17 +383,20 @@ int Hd6301::execute(uint8_t op) {
         if (lo == 0x1 || lo == 0x2 || lo == 0x5 || lo == 0xB) {        // AIM, OIM, EIM, TIM
             const uint8_t imm = fetch();
             const uint16_t ea = direct ? uint16_t(fetch()) : uint16_t(x_ + fetch());
+            timeTimerRead(ea, lo == 0xB ? 1 : 3);  // TIM ne réécrit pas
             const uint8_t m = read(ea);
             const uint8_t r = lo == 0x2 ? uint8_t(m | imm) : lo == 0x5 ? uint8_t(m ^ imm) : uint8_t(m & imm);
-            if (lo != 0xB) write(ea, r);
+            if (lo != 0xB) storeTimer(ea, r, false);
             nz8(r); flag(V, false);
             return cycles;
         }
         const uint16_t ea = direct ? fetch16() : uint16_t(x_ + fetch());
         if (lo == 0xE) { pc_ = ea; return cycles; }
         bool store = true;
-        const uint8_t r = unary(lo, lo == 0xF ? uint8_t(0) : read(ea), store);
-        if (store) write(ea, r);
+        // [B] p. 177-178 : CLR lit également sa destination avant d’écrire zéro.
+        timeTimerRead(ea, lo == 0xD ? 1 : lo == 0xF ? 2 : 3);
+        const uint8_t r = unary(lo, read(ea), store);
+        if (store) storeTimer(ea, r, false);
         return cycles;
     }
     if (op >= 0x40) {

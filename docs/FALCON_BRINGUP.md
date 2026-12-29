@@ -174,11 +174,31 @@ Horloges :
   2026-12-05) ; le bus / 32 (250 663 Hz) la faisait jouer 4,6 cents trop haut, comme
   Hatari. [F] La broche SEL (23) du YM-3439 n’est pas suivie sur la f. 3.
 
+### Octets pairs du compteur SDMA
+
+`python3 tools/make_falcon_sci_probe.py --sdma --check` produit
+`tests/out/falcon_sci/SDMAPR.PRG` et une disquette de démarrage `SDMAPR.ST`.
+Sur Falcon030 de série, démarrer à froid sans lecteur audio actif et
+photographier les deux lignes avec la version de TOS et la révision de carte.
+La sonde lit les registres sans reprogrammer la SDMA ni le DSP.
+
+La première ligne donne les neuf lectures d’octet de $FF8902 à $FF8912
+aux adresses paires. La seconde isole l’octet haut du mot lu à $FF8908,
+puis les octets 31–24 et 15–8 du long lu à la même adresse. Cette dernière
+instruction reproduit la lecture de Lockup. Comparer les trois lectures
+de $FF8908 et les deux de $FF890A, puis recommencer après un reset.
+
+[F] Sous NeoST, TOS 4.04, 4 Mio, les douze octets valent $00.
+[D] Hatari @ 36a8acf0, `ioMemTabFalcon.c:318` et `ioMem.c:876–888`,
+renvoie $FF à $FF8908. Une valeur qui varie avec la largeur ou le redémarrage
+invaliderait la modélisation par une constante commune aux trois accès.
+
 ## DSP56001 dans la machine
 
 - Le port hôte est à `$FFA200-$FFA207`. [B] Schéma rév. A feuille 2 : IOA4 du PSG passe
   par l’inverseur U25 vers RESET du DSP. IOA4 à 1 tient le DSP en reset, comme au reset
-  du PSG.
+  du PSG. Voir les [dix contrôles du port hôte](DSP56001_HI.md) pour INIT,
+  TRDY, les indicateurs DMA et les quatre resets.
 - Le DSP est rattrapé à chaque accès au port hôte et à chaque VBL. Tant qu’ICR autorise
   HREQ, il avance aussi par tranches de 64 unités du Scheduler (8 µs, [F]).
   `Dsp56001::runUntil` saute les boucles d’attente sans changer l’état ni les cycles
@@ -252,7 +272,8 @@ Horloges :
   tout juste.
 - SCI (`Dsp56001Sci.cpp`, [B] UM § 11.2) : SCR, SSR, SCCR, STXA, STX/SRX, minuterie à
   fosc / (64 · (7·SCP + 1) · (CD + 1)), émission (préambule, break, TDRE deux périodes 16×
-  après le premier bit de donnée), réception (OR, PE, FE, R8, IDLE, réveil), quatre resets.
+  après le début du premier bit de donnée en asynchrone), réception (OR, PE, FE, R8, IDLE,
+  réveil), quatre resets. Voir les [dix contrôles du SCI](DSP56001_SCI.md).
   [B] Toolkit Hardware.26 : « The 56001 three wire SCI port is not implemented in the
   Atari Falcon030 » ; le connecteur DSP n'en porte pas les broches. Le silicium du DSP56001
   l'a quand même : registres, minuterie et interruptions fonctionnent ; RXD est tenu au
@@ -350,7 +371,7 @@ Le port est de 8 bits et chaque octet est un cycle de bus du 68030 (`Cpu68k.cpp`
   Les tables du § 11.6, que suit Moira, comptent deux horloges par opérande ; le § 11.5 fait
   ajouter les attentes au temps de l'instruction.
 - Sur Falcon030 à 16 MHz, la lecture utilise trois horloges par octet [F]. DSPBench retrouve le débit brut mesuré sur mots de 16 et 24 bits. [A] Les [captures de Badwolf](SILICIUM_MESURES.md#port-hôte-du-falcon) montrent AS, DL1AS, DSPDS et DSPCS ensemble. Il manque R/W, l’adresse et DSACK0 pour attribuer les durées à chaque transfert.
-- À 16 MHz, les écritures MOVE.B/W/L Dn,(An) vers les données du DSP utilisent trois horloges par octet. Pour les MOVE.W indirects vers TXM/TXL, une lecture physique de ST-RAM juste avant l’écriture permet aussi ce coût. Les autres écritures conservent cinq horloges au premier octet puis quatre aux suivants. Cette répartition reste estimée [F]. Dans un flux de MOVE.W (An)+,(Am), la lecture du second mot de la même entrée du cache D peut recouvrir deux horloges de préparation au niveau du 68030 [F]. DSPBench atteint 2,337 Mo/s et le cas 5 restitue les 200 mots dans l’ordre. À 8 MHz et sur la carte 040, le port compte toujours cinq horloges par octet.
+- À 16 MHz, les écritures MOVE.B/W/L Dn,(An) vers les données du DSP utilisent trois horloges par octet. Pour les MOVE.W indirects vers TXM/TXL, une lecture physique de ST-RAM juste avant l’écriture permet aussi ce coût. Les autres écritures conservent cinq horloges au premier octet puis quatre aux suivants. Cette répartition reste estimée [F]. Dans un flux de MOVE.W (An)+,(Am), la lecture du second mot de la même entrée du cache D recouvre en moyenne 2,5 horloges de préparation dans NeoST [F]. Le [rejeu DSPBench du 29 décembre](PERFORMANCE.md#flux-séquentiel-de-mots-vers-le-dsp) atteint 2,347 Mo/s en émission. Pour mesurer la durée de chaque paire sur Falcon, relever AS, DSPDS et CPUCLK en répétant la boucle avec et sans cache D. Le cas 5 restitue les 200 mots dans l’ordre. À 8 MHz et sur la carte 040, le port compte toujours cinq horloges par octet.
 - [A] Sur [l’oscillogramme de DSACK0](BUS_FALCON_MESURES.md#chemin-du-dsp-et-horloges) du Falcon de série, les trois intervalles entre acquittements d’une écriture longue valent environ 186 ns chacun, compatibles avec trois horloges. La durée du premier accès et le mode d’adressage restent inconnus.
 - Le DSP est rattrapé à chaque octet. Les deux horloges déjà comptées dans la table 68030 sont retranchées une fois par opérande. Il reste à situer DSACK0 par rapport à HEN. [Comparaison des débits et des rafales](PERFORMANCE.md#correction-des-écritures-vers-le-dsp-du-falcon-de-série)
 - Relevés historiques avec le modèle précédent à cinq horloges par octet, en Tc du DSP (32 MHz) par mot :
@@ -984,6 +1005,14 @@ fait plus d’erreur de bus.
     désactive le mode MULTIPLE, sauf après SET FEATURES 66h (§ 9.23, p. 52) ;
     CCh rétablit le retour aux valeurs d’usine. ATA-2 et ATA-3 laissent ce
     choix au disque, ATA-1 le tranche.
+- [B] SET FEATURES 03h suit ATA-2 X3T10/0948D rév. 4c § 7.29 p. 52–53 et
+  ATA/ATAPI-4 T13/1153D rév. 18 § 8.37 p. 161–164, tables 19 et 20.
+  Le disque et le CD annoncent PIO 2, sans DMA ni désactivation d’IORDY.
+  Sector Count accepte le défaut 00h et les modes PIO 0 à 2 (08h à 0Ah).
+  Le bit 10 du mot 49 est nul, donc 01h est refusé. PIO 3 et au-delà
+  exigent IORDY. Les 252 valeurs non prises en charge rendent ABRT.
+  [F] Le débit reste identique entre les trois modes. Pour le vérifier,
+  relever sur P6 la période de DIOR- pendant une lecture de 256 mots.
 - [B] Seul, le maître reste occupé 450 ms après RESET- ou la mise sous
   tension : il attend le DASP- d’un esclave (ATA-1 § 6.3.4, p. 23 ; ATA-2
   § 8.1.1 d). [F] Les autres délais de BSY sont de 20 µs par commande, 50 µs
@@ -992,19 +1021,59 @@ fait plus d’erreur de bus.
   dans Hatari ; sur le fer, le bus flotte. Une mesure sur un Falcon
   trancherait.
 
-Recette : `python3 tools/run_falcon_ide.py`. Elle génère une image FAT16
-partitionnée et passe trois juges :
+Le banc `python3 tools/run_falcon_ide.py` génère ses propres images
+et couvre sept scénarios avec les deux ROM disponibles.
 
 1. une cartouche 68030 lit IDENTIFY en mots et en longs, attend
-   l’interruption sur GPIP5, puis écrit et relit un secteur ;
-2. TOS 4.04 exécute le secteur racine amorçable ; le même secteur dans
-   l’ordre du CPU n’est pas exécuté ;
-3. EmuTOS 512k monte C: et lance `AUTO\FIDE.PRG`.
+   l’interruption sur GPIP5, puis écrit et relit un secteur.
+2. TOS 4.04 exécute le secteur racine dans les deux ordres d’octets
+   détectés par la table AHDI. Forcer `--ide-order 0=cpu` sur l’image
+   en ordre disque l’empêche de démarrer.
+3. EmuTOS 512k monte C: et lance `AUTO\FIDE.PRG` sur l’image AHDI
+   et sur les deux variantes de l’image MBR.
 
-TOS 4.04 n’a pas de pilote de système de fichiers en ROM. La démonstration gratuite de
-HDDRIVER 13.02 le fournit ([Systèmes et pilotes réels](#systèmes-et-pilotes-réels)).
+Sur les deux images MBR sans pilote de disque, TOS 4.04 seul conserve
+`_drvbits = 3` après 1 500 trames. Le témoin AUTO reste absent.
+Le cas avec HDDRIVER 13.02 est décrit dans
+[Systèmes et pilotes réels](#systèmes-et-pilotes-réels).
 L’état du contrôleur est dans la section `falcon-ide`, l’identité des images dans
 l’en-tête ([Sauvegardes d’état](#sauvegardes-détat)).
+
+### Veille du disque IDE
+
+Le 29 décembre 2026, les nouvelles assertions de veille dans
+`tests/falcon_ide_logic.cpp` ont reproduit 25 échecs avant correction.
+Les commandes d’énergie visent le disque ATA. Le lecteur ATAPI commande
+son moteur par START STOP UNIT. Les dix contrôles ci-dessous se rejouent
+avec les étapes `selftest`, `fuzz-state`, `falcon-ide` et le banc
+`tools/run_previous_states.py`.
+
+| Passe | Contrôle | Résultat et preuve |
+| --- | --- | --- |
+| 1 | État du disque | [B] CHECK POWER MODE (E5h ou 98h) rend 00h en Standby, FFh en Active ou Idle. ATA-1 § 9.4 et ATA/ATAPI-4 § 8.6.5. |
+| 2 | Commandes immédiates | [B] E0h/94h passent en Standby, E1h/95h reviennent en Idle sans reprogrammer le délai. ATA-1 § 9.11 et 9.26. |
+| 3 | Programmation | [B] IDLE et STANDBY programment la veille. Zéro la désactive. Le mot 49 bit 13 annonce la table 14. ATA/ATAPI-4 § 8.12.23 p. 84 et § 8.14.4 p. 103. |
+| 4 | Bornes du délai | [B] 1–240 par pas de 5 s, 241–251 par pas de 30 min à partir de 30 min, 252 pour 21 min, 255 pour 21 min 15 s. Pour 253 NeoST choisit 8 h dans la plage 8–12 h. Pour 254, réservé, NeoST choisit ABRT. Table 14. |
+| 5 | Inactivité | [B] Une interrogation juste avant l’échéance ne la repousse pas. Après STANDBY, READ VERIFY remet le disque en activité et lance le décompte. ATA-1 § 9.25, ATA/ATAPI-4 § 6.8.2–6 p. 27–29. |
+| 6 | Acquittement de SLEEP | [B] E6h/99h lèvent INTRQ. Alternate Status laisse l’interruption active. La lecture de Status l’acquitte et le disque cesse de piloter le bus. Le délai facultatif d’acquittement automatique est absent. ATA/ATAPI-4 § 8.40.8 p. 172. |
+| 7 | Deux unités et resets | [B] L’esclave reste accessible pendant le sommeil du maître. Après SRST ou RESET- NeoST applique la recommandation de retour de Sleep vers Standby. Le test couvre aussi un délai expiré juste avant RESET-. ATA/ATAPI-4 § 6.8.2. |
+| 8 | Sauvegarde | Le format 113 conserve le délai, la dernière activité et la phase avant ou après acquittement. Un état plus ancien reprend en activité sans délai. Le banc rejette aussi quatre altérations des champs. |
+| 9 | Refus de PACKET | [B] Avec DMA, OVL ou les deux, le lecteur demande encore le paquet. À dix octets DRQ reste haut sans IRQ. À douze octets il signale ABRT, sans exécuter l’éjection demandée. ATA/ATAPI-4 § 8.13.16 et § 8.21.4–6. |
+| 10 | Partition DOS | Le banc 68030 génère un MBR avec une partition FAT16 type 04h au secteur 63. Dans les deux ordres d’octets, EmuTOS 512k US pose le bit de C: dans `_drvbits` et lance `AUTO\\FIDE.PRG`. Le décompte pour GEMDOS vaut un. Cela ne démontre ni les partitions étendues ni le comportement d’un lecteur réel. |
+
+Le temps est celui de la machine émulée. Le contrôleur constate une
+expiration à la commande suivante ou au reset matériel, sans événement
+périodique. Les durées de rotation du disque et de remise en route ne
+sont pas modélisées. Pour les mesurer, relever sur P6 le temps entre
+la commande de lecture et DRQ après STANDBY, puis refaire la lecture
+en Active à la même adresse sur le même disque.
+
+Originaux locaux vérifiés par SHA-256 dans `extern/datasheets/` :
+
+- ATA-1 X3T10/791D rév. 4c, `ATA1_X3T10_791D_r4c.pdf`,
+  `29a1568ee9fe200407986adcee933717edec5cc86f66fd365e16a94ca9c3e6a5`.
+- ATA/ATAPI-4 T13/1153D rév. 18, `ATA_ATAPI4_T13_1153D_r18.pdf`,
+  `7511f308566f5a4b5aa350186390e2ac978490b5f88bb37a03c2a455b0b13e6b`.
 
 ## Disque SCSI
 
@@ -1062,6 +1131,10 @@ l’échéance `SCSI_F` en vol dans celle du Scheduler ([Sauvegardes d’état](
 
 ## Lecteur de CD-ROM
 
+Les [dix contrôles des pages de mode](CDROM_MODE_PAGES.md) détaillent
+les refus de MODE SELECT, le type de support retourné par MODE SENSE
+et le cas d’une limite de transfert ATAPI d’un octet.
+
 Un lecteur de CD-ROM lit une image ISO 9660 (blocs de 2 048 octets) ou une feuille `.cue`
 (pistes de données et audio, voir [Audio CD](#audio-cd)), en lecture seule.
 Il se branche de deux façons, sur le même jeu de commandes MMC (`io/CdRom`) :
@@ -1099,15 +1172,35 @@ cible 6 (commandes de `tools/run_cdrom.py`) : la page affiche « locked by the A
 `.cue` tapé dans le champ est refusé (« Disc locked by the Atari: eject it first »),
 l'éjection forcée passe, le `.cue` s'insère (2 pistes dont 1 audio), la liste *CD audio*
 passe à *Not connected*. Le disque inséré après l'éjection forcée reste verrouillé : NeoST
-tient PREVENT pour un état du lecteur, levé par ALLOW ou un reset, pas par le changement de
-disque. Ce que fait un vrai lecteur après une éjection d'urgence n'est pas sourcé ici ([F] ;
-le texte de PREVENT ALLOW MEDIUM REMOVAL de SCSI-2 et de SFF-8020i le trancherait).
+tient PREVENT pour un état du lecteur. [B] SFF-8020i rév. 2.6 p. 135–136
+prévoit ALLOW ou un reset matériel pour lever le verrou d’un lecteur ATAPI
+qui en dispose. Le bouton ordinaire est inopérant sous PREVENT. [F] Le
+contournement mécanique d’urgence reste à vérifier sur un lecteur de série
+en relisant le bit Lock State de la page 2Ah après réinsertion sans reset.
+
+- [B] Éjection interdite. En SCSI, MMC rév. 10A, table A.1 p. 139 donne
+  `05 53 02`. Le profil ATAPI de NeoST suit SFF, tables 84–85 p. 136
+  et 156 p. 198, qui donnent `02 53 02`, même si le tiroir est vide.
+- [B] Après ouverture puis chargement d’un disque par START STOP UNIT,
+  la transition vers l’état prêt signale un changement possible du support
+  (SFF § 10.6 p. 90–91, p. 185 et MMC table A.1 p. 137). Le premier TEST
+  UNIT READY renvoie CHECK CONDITION. REQUEST SENSE donne `06 28 00`,
+  puis le second TEST UNIT READY passe. INQUIRY conserve la notification.
+  Refermer à vide ou commander la fermeture d’un tiroir déjà fermé ne la crée pas.
+- [B] MECHANISM STATUS, MMC table 17 et p. 29. Le bit Door open suit
+  le tiroir. À vide, MODE SENSE le confirme par le type 70h fermé ou 71h ouvert.
 
 - [B] Protocole ATAPI, ATA/ATAPI-4 rév. 18 et SFF-8020i rév. 2.6 :
   - signature `14h/EBh` et Status `00h` après tout reset ; IDENTIFY DEVICE
     et READ SECTOR(S) refusés avec la signature ;
   - IDENTIFY PACKET DEVICE : mot 0 = `85C0h`, sans DMA, puisque DMARQ n’est
     pas câblé ;
+  - le mot 82 ne déclare ni cache d’écriture, ni lecture anticipée, ni
+    gestion d’énergie ATA. Le lecteur rend ABRT pour ces fonctions.
+    Le paquet START STOP UNIT commande le moteur (§ 6.8 p. 27).
+    Les modes DMA et OVL sont absents du mot 49 (§ 8.13.16 p. 100).
+    Le lecteur reçoit les six mots du paquet avant de signaler ABRT,
+    avec REL à 0, I/O et C/D à 1 (§ 8.21.4 et 8.21.6 p. 119, 122–123) ;
   - PACKET : DRQ du paquet sans INTRQ, en 50 µs au plus ; blocs DRQ bornés par
     le compte d’octets, pair sauf le dernier, avec la raison d’interruption ;
     statut final avec CHK et la clé de sense dans Error, plus ABRT pour
@@ -1142,7 +1235,9 @@ lecteur nu, de l’ATAPI et de la cible SCSI.
 Une feuille `.cue` (CDRWIN) décrit un disque mixte : `FILE` BINARY, MOTOROLA ou WAVE (PCM
 16 bits stéréo à 44 100 Hz), pistes `AUDIO`, `MODE1/2048`, `MODE1/2352`, `MODE2/2336` et
 `MODE2/2352`, `INDEX` 00 à 99, `PREGAP`, `POSTGAP`, `FLAGS`, `CATALOG`, `ISRC` et sessions
-(`REM SESSION nn` : [E], absent du guide CDRWIN 3.8 ; `io/CdImage`). Le lecteur joue les pistes audio :
+(`REM SESSION nn`, convention de fichier IsoBuster prise en charge par `io/CdImage`).
+Le guide CDRWIN 3.8, annexe A p. B-13, définit seulement `REM` comme commentaire.
+Le lecteur joue les pistes audio :
 
 - [B] SCSI-2 rév. 10L § 14.2 et MMC rév. 10A : PLAY AUDIO(10), PLAY AUDIO(12), PLAY AUDIO
   MSF (départ `FF:FF:FF` = position courante), PAUSE/RESUME, STOP PLAY/SCAN ; PLAY AUDIO
@@ -1153,8 +1248,10 @@ Une feuille `.cue` (CDRWIN) décrit un disque mixte : `FILE` BINARY, MOTOROLA ou
   plusieurs sessions (point B0h entre deux sessions).
 - [B] Page `0Eh` (SCSI-2 § 14.3.3.1, SFF-8020i tables 60-62) : SOTC, choix des voies et
   volume par port, `20 log(niveau/256)` ; Immed vaut toujours 1.
-- [B] Lire des données dans une piste audio : BLANK CHECK / `64h` en SCSI (SCSI-2 § 14.1.7),
-  ILLEGAL REQUEST / `64h` en ATAPI (MMC). READ CD sert les tranches du secteur brut de la
+- [B] READ(10) dans une piste audio donne BLANK CHECK / `64h` en SCSI (SCSI-2 § 14.1.7)
+  et ILLEGAL REQUEST / `64h` en ATAPI. Pour READ CD et READ CD MSF, un type incompatible
+  donne `05 64 00` sur les deux ports (MMC table A.3 p. 144).
+  [READ CD](CDROM_MODE_PAGES.md#lecture-de-secteurs) sert les tranches du secteur brut de la
   table 39 de MMC, des pointeurs C2 nuls puis le sous-canal Q formaté, seuls ou ensemble ;
   l’EDC/ECC d’une image de 2 048 octets n’est pas recalculé, la demande est refusée.
 - La position avance de 75 secteurs par seconde de temps machine. Elle se calcule à la date
@@ -1199,8 +1296,14 @@ un sinus de 441 Hz dont la voie droite est l’opposée de la gauche. Une cartou
 son doit porter 2 s de sinus : 0,345 FS RMS en sortie ligne, sur le TT comme sur le Falcon,
 et 0,069 FS RMS par la prise micro. Il reste muet avec `off` et quand l’ADC écoute le PSG.
 Un état pris en pleine lecture se relit à l’octet (`--state-test-when cdaudio`). Une course
-reprise d’un état de la trame 60 finit avec la même mémoire 68030 que la course entière ; la
-fin du sinus tombe à un échantillon près.
+reprise à la trame 60 doit retrouver la mémoire 68030 de la course entière.
+Les deux segments WAV concaténés doivent reproduire chaque échantillon gauche
+et droit. Le TT à cadence fixe du banc donne 128 403 paires stéréo sur
+160 trames. Les reprises aux trames 37 et 93 donnent aussi le même résultat.
+Le premier bloc WAV reprend la fraction de période à partir du début de trame
+sauvegardé. Une géométrie à longueurs de ligne variables peut écarter
+l’horloge absolue de la somme des durées nominales utilisées par le mélangeur.
+Le banc ne garantit pas cette égalité dans ce cas.
 
 Essai d’un pilote réel (2026-12-04, médias freeware d’atarimania) : le paquet
 « Falcon CD-ROM Treiberpaket » de Peter Hilbring (MetaDOS 2.3, `FALCON.BOS` 3.00,

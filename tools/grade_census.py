@@ -124,10 +124,9 @@ def main():
         for name, grades in sorted(chips.items()):
             print(name, dict(grades))
         print(*issues, sep="\n")
-    new = missing - Counter(base["missing"])
-    if new:
-        print(f"FAIL: {sum(new.values())} new or changed D citations without a revision")
-        for key in new:
+    if missing:
+        print(f"FAIL: {sum(missing.values())} D citations without a revision")
+        for key in missing:
             print(locations[key])
         return 1
     return 0

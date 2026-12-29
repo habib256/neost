@@ -98,6 +98,37 @@ int testMmuMapping() {
         m->reset();
         check(m->bus.read8(0xFF8001) == 0x05, "warm reset still preserves reprogrammed configuration");
     }
+    // [B] Atari ST Hardware Specification, 7 janvier 1986 § 8 p. 25,
+    // manuel 520/1040ST C026118-002 rév. B p. PDF 13 et STE rév. A p. 7.
+    // Les deux plans mémoire font commencer la RAM ordinaire à $800.
+    for (MachineType profile : {MachineType::St, MachineType::Ste}) {
+        auto m = std::make_unique<Machine>(1024 * 1024, CpuCore::Moira, profile);
+        auto& bus = m->bus;
+        bus.romBase = profile == MachineType::St ? 0xFC0000 : 0xE00000;
+        bus.rom = {0, 1, 0, 0, 0, uint8_t(bus.romBase >> 16), 0x12, 0x34};
+        bus.write8(0xFF8001, 0x05);
+        std::fill_n(bus.ram.begin(), 10, 0xA5);
+        m->cpu.setSr(0x2700);
+        for (unsigned i = 0; i < 8; ++i) {
+            check(!bus.busFaultN(i, 1, false) && bus.read8(i) == bus.rom[i],
+                  "supervisor reset vector bytes in ROM");
+            check(bus.busFaultN(i, 1, true), "supervisor write to reset vectors faults");
+        }
+        check(bus.read32(6) == 0x1234A5A5, "long read straddles last ROM word and first RAM word");
+        check(!bus.busFaultN(8, 2, true) && !bus.busFaultN(0x7FE, 2, true),
+              "supervisor RAM writable at both ends");
+        check(!bus.busFaultN(0xFF8001, 1, false), "supervisor can read memory configuration");
+        check(bus.busFaultN(bus.romBase, 2, true), "supervisor cannot write TOS");
+        m->cpu.setSr(0);
+        for (bool write : {false, true}) {
+            for (unsigned addr : {0u, 7u, 8u, 0x7ffu, 0xff8001u, 0xff8800u})
+                check(bus.busFaultN(addr, 1, write), "user access to protected memory faults");
+            check(!bus.busFaultN(0x800, 2, write), "user RAM starts at $800");
+        }
+        check(!bus.busFaultN(bus.romBase, 2, false), "user can read TOS at its normal address");
+        check(bus.busFaultN(bus.romBase, 2, true), "user cannot write TOS");
+    }
+
     // Vecteurs reset $0-$7 : toute lecture CPU sert la ROM, même quand un alias MMU
     // (banque sur-déclarée) a réécrit la copie RAM. La vidéo et le son DMA, cycles
     // RAM, voient cette copie. [D] gstmcu.v:189-195 @ 4a6db7cc (rvec → /ROM2).

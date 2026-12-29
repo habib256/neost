@@ -85,7 +85,7 @@ public:
     //     masque les boutons à la lecture suivante de $FF9200 (c'est la bascule JOYWE_N
     //     ci-dessus ; Hatari ne le fait pas).
     // [D] Document tiers, pas un émulateur : « The Atari Enhanced Joystick Ports FAQ »
-    //     v0.90, 24 septembre 1996 (gamesx.com/controldata/ejp_faq.htm), tableau des
+    //     @ v0.90, 24 septembre 1996 (gamesx.com/controldata/ejp_faq.htm), tableau des
     //     groupes 4 à 1 : même matrice, pavé compris (*, 7, 4, 1 / 0, 8, 5, 2 / #, 9, 6, 3
     //     sur les bits 8-11), port B sur les bits 2-3 et 12-15. Le pavé n'a que cette
     //     source et Hatari : pas de mesure.

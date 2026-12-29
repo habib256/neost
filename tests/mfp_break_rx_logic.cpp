@@ -84,6 +84,33 @@ int testMfpBreakRx() {
         q.m.write8(0xFFFA2D, 0x07);
         eq("restored break ends on the stop", q.rsr() & 0x08, 0);
     }
+    // [B] MK68901 p.16 : OE déjà publié, ou perte encore masquée par BF.
+    // Dans les deux cas, B et OE doivent être lisibles ensemble.
+    for (bool published : {false, true}) for (bool errorEnabled : {false, true}) {
+        Rig r(errorEnabled ? 0x18 : 0x10);
+        const int channel = errorEnabled ? 8 : 16;
+        r.m.write8(0xFFFA2D, 7);
+        r.m.write8(0xFFFA2F, 0x5A);
+        r.m.write8(0xFFFA2F, 0xC3);
+        r.step();
+        r.step();
+        eq("unread word hides OE", r.rsr() & 0xC8, 0x80);
+        if (published) eq("first byte before break", r.m.read8(0xFFFA2F), 0x5A);
+        r.m.write8(0xFFFA0B, 0xE7);
+        r.m.write8(0xFFFA2D, 0x0F);
+        r.step();
+        if (!published) {
+            eq("break waits behind BF", r.m.ipra & 0x18, 0);
+            eq("first byte after break", r.m.read8(0xFFFA2F), 0x5A);
+        }
+        eq("break detection channel with OE", r.m.ipra & 0x18, channel);
+        eq("B and OE together without BF", r.rsr() & 0xC8, 0x48);
+        eq("reading RSR clears only OE while low", r.rsr() & 0xC8, 8);
+        r.m.write8(0xFFFA0B, 0xE7);
+        r.m.write8(0xFFFA2D, 7);
+        eq("end channel with OE acknowledged", r.m.ipra & 0x18, channel);
+        eq("release clears B", r.rsr() & 0xC8, 0);
+    }
     {
         // Sans bouclage, le BREAK émis n'atteint pas le récepteur.
         Rig r(0x08 | 0x10);

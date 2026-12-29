@@ -208,6 +208,8 @@ constexpr uint32_t kFalconResetMode = 1;
 // =============================================================================
 
 // [F] Contenu des RAM à la mise sous tension : indéterminé sur le silicium (SRAM).
+// À mesurer sur Falcon : lire X/Y externes avant toute écriture DSP après dix
+// démarrages à froid, puis comparer à un reset sans coupure.
 // Tout est mis à zéro pour le déterminisme. Conséquence visible : P:$C000 (= RAM
 // externe $4000 sur le Falcon) a son bit 23 à 0, d'où un bootstrap par le port hôte.
 // [B] Schémas Falcon030 rév. A f. 13 et rév. L f. 14 (SG p. PDF 168), lus sur image : sur la
@@ -361,6 +363,8 @@ unsigned Dsp56001::Core::stepOne() {
             if (S.interrupt_pipeline_count == before) break;
         }
         // [F] Durée de la sortie de WAIT : la fig. 8-15 la dit variable ; deux cycles.
+        // À mesurer sur Falcon : délai entre l’IRQ hôte et une impulsion sur port C
+        // au vecteur, avec WAIT puis une boucle de NOP, mêmes priorités.
         return 2;
     case Run::Stop:
     case Run::Reset:
@@ -850,6 +854,7 @@ uint32_t Dsp56001::Core::read_memory_p(uint16_t address)
 //     XDSPRESET, tient E1 des trois SRAM haut jusqu'à la première écriture du 68030 au port hôte. D23 est tiré
 //     à la masse par R176 (39 kΩ) : le bootstrap lit donc 0 au bit 23 de P:$C000, qui choisit le port hôte,
 //     même si un programme y a laissé un 1. [F] Bits 22-0 : bus flottant ; la RAM y est rendue faute de mesure.
+//     À mesurer sur Falcon : sonder D22..D0 au premier accès P:$C000 sous XDSPRESET relâché, avant HRX.
 // [B] Mêmes feuilles : ni DS ni A15 ne vont aux SRAM, A14 y est remplacé par X/Y. Déduction, non mesurée :
 //     Y:$FFC0-$FFFF tombe dans la SRAM, en Y:$3FC0-$3FFF. [D] Hatari en fait 64 registres à part
 //     (dsp_cpu.c @ a03cd7c3).
@@ -1019,12 +1024,16 @@ void Dsp56001::Core::write_memory(int space, uint16_t address, uint32_t value)
 					S.periph[DSP_SPACE_X][DSP_PCD] = value;
 					dsp_core_setPortCDataRegister(value);
 					break;
-				case DSP_PBC:
+				case DSP_PBC: {
 					/* NeoST : [D] Hatari dsp_cpu.c:1381-1388 @ a03cd7c3 prend ici les masques
 					   d'interruption du SCI dans PBC ; ils sont dans SCR, bits 10-13 ([B] UM
 					   § 11.2.2.1.9-12). Corrigé : cf. Dsp56001Sci.cpp, sciIrq. */
-					S.periph[DSP_SPACE_X][DSP_PBC] = value;
+					// [B] UM 1990 § 10.1 p. 10-2 et § 10.2.2.5 p. 10-15.
+					const bool active = S.periph[DSP_SPACE_X][DSP_PBC] & 1;
+					S.periph[DSP_SPACE_X][DSP_PBC] = value & 1;
+					if (active && !(value & 1)) hostIndividualReset();
 					break;
+				}
 				case DSP_PCC: {
 					/* Bits 0-2 : broches du SCI ; tous à 0, reset individuel ([B] UM
 					   § 11.2.3 p. 11-25). */
@@ -1301,6 +1310,23 @@ void Dsp56001::Core::dsp_host_interrupt(int set)
 	if (hreqFn) hreqFn(hreqCtx, level != 0);
 }
 
+// [B] DSP56000/DSP56001 UM 1990, tableaux 10-1 et 10-5, p. 10-15 et
+// 10-26, colonnes IR et ST. HCR, HF2/3, IVR et les données restent en place.
+// STOP neutralise les demandes internes, contrairement au retour en GPIO.
+void Dsp56001::Core::hostIndividualReset()
+{
+    S.periph[DSP_SPACE_X][DSP_HOST_HSR] = 1 << DSP_HOST_HSR_HTDE;
+    S.hostport[CPU_HOST_ICR] = 0;
+    S.hostport[CPU_HOST_CVR] = 0x12;
+    S.hostport[CPU_HOST_ISR] = (S.hostport[CPU_HOST_ISR] & ((1 << CPU_HOST_ISR_HF3) | (1 << CPU_HOST_ISR_HF2)))
+                             | (1 << CPU_HOST_ISR_TRDY) | (1 << CPU_HOST_ISR_TXDE);
+    dsp_set_interrupt(DSP_INTER_HOST_RCV_DATA, 0);
+    dsp_set_interrupt(DSP_INTER_HOST_COMMAND, 0);
+    dsp_set_interrupt(DSP_INTER_HOST_TRX_DATA, S.run != uint8_t(Run::Stop));
+    dsp_core_hostport_update_hreq();
+}
+
+// [B] UM § 10.2.3.4.3 p. 10-23 : TRDY = TXDE et non HRDF.
 void Dsp56001::Core::dsp_core_hostport_update_trdy()
 {
 	int trdy;
@@ -1314,7 +1340,7 @@ void Dsp56001::Core::dsp_core_hostport_update_trdy()
 
 void Dsp56001::Core::dsp_core_hostport_update_hreq()
 {
-	/* Set HREQ bit in hostport and trigger host interrupt? */
+	// [B] UM tableau 10-2 p. 10-19 : RXDF validé par RREQ, TXDE par TREQ.
 	if ((S.hostport[CPU_HOST_ICR] & S.hostport[CPU_HOST_ISR]) & 0x3) {
 		S.hostport[CPU_HOST_ISR] |= 1<<CPU_HOST_ISR_HREQ;
 		dsp_host_interrupt(1);
@@ -1413,7 +1439,8 @@ void Dsp56001::Core::dsp_core_hostport_dspwrite()
 	dsp_core_dsp2host();
 }
 
-/* Read/writes on host port */
+// [B] UM § 10.2.3.6 p. 10-25 : seule la lecture de RXL libère le mot.
+// Garder sa valeur avant de promouvoir le mot éventuellement en attente dans HTX.
 uint8_t Dsp56001::Core::dsp_core_read_host(int addr)
 {
 	uint8_t value;
@@ -1434,12 +1461,23 @@ uint8_t Dsp56001::Core::dsp_core_read_host(int addr)
 void Dsp56001::Core::dsp_core_write_host(int addr, uint8_t value)
 {
 	switch(addr) {
-		case CPU_HOST_ICR:
+		case CPU_HOST_ICR: {
+			// [B] UM § 10.2.3.2.3 p. 10-19 : le bit 2 se lit à zéro.
 			S.hostport[CPU_HOST_ICR]=value & 0xfb;
 			/* Set HF1 and HF0 accordingly on the host side */
 			S.periph[DSP_SPACE_X][DSP_HOST_HSR] &= 0xff-((1<<DSP_HOST_HSR_HF1)|(1<<DSP_HOST_HSR_HF0));
 			S.periph[DSP_SPACE_X][DSP_HOST_HSR] |= S.hostport[CPU_HOST_ICR] & ((1<<DSP_HOST_HSR_HF1)|(1<<DSP_HOST_HSR_HF0));
-			/* If requested, initialize host interface */
+			// [B] UM § 10.2.2.2.7 et § 10.2.3.4.7 p. 10-14 et 10-24.
+			// Les indicateurs décrivent le mode choisi, même sans transfert.
+			const bool dma = value & ((1 << CPU_HOST_ICR_HM0) | (1 << CPU_HOST_ICR_HM1));
+			auto& hsr = S.periph[DSP_SPACE_X][DSP_HOST_HSR];
+			auto& isr = S.hostport[CPU_HOST_ISR];
+			hsr = (hsr & ~(1 << DSP_HOST_HSR_DMA)) | (int(dma) << DSP_HOST_HSR_DMA);
+			isr = (isr & ~(1 << CPU_HOST_ISR_DMA)) | (int(dma) << CPU_HOST_ISR_DMA);
+			// [B] UM tableau 10-4 p. 10-21 : INIT ne vide que les voies
+			// sélectionnées. TREQ + RREQ en DMA est illégal. [F] NeoST vide
+			// alors les deux voies. À vérifier sur DSP isolé en relevant HSR et
+			// ISR après INIT avec les deux files pleines.
 			if (S.hostport[CPU_HOST_ICR] & (1<<CPU_HOST_ICR_INIT)) {
 				if (S.hostport[CPU_HOST_ICR] & (1<<CPU_HOST_ICR_RREQ)) {
 					S.hostport[CPU_HOST_ISR] &= ~(1<<CPU_HOST_ISR_RXDF);
@@ -1452,10 +1490,13 @@ void Dsp56001::Core::dsp_core_write_host(int addr, uint8_t value)
 					dsp_set_interrupt(DSP_INTER_HOST_RCV_DATA, 0);
 				}
 				S.hostport[CPU_HOST_ICR] &= ~(1<<CPU_HOST_ICR_INIT);
+				dsp_core_hostport_update_trdy();
 			}
 			dsp_core_hostport_update_hreq();
 			break;
+		}
 		case CPU_HOST_CVR:
+			// [B] UM § 10.2.3.3.1–3 p. 10-22 : HC et les cinq bits de HV.
 			S.hostport[CPU_HOST_CVR]=value & 0x9f;
 			/* if bit 7=1, host command . HSR(bit HCP) is set*/
 			if (value & (1<<7)) {
@@ -1496,7 +1537,8 @@ void Dsp56001::Core::dsp_core_write_host(int addr, uint8_t value)
             }
 			S.hostport[CPU_HOST_TXL]=value;
 
-			/* If TRDY is set, the tranfert is direct to DSP (Burst mode) */
+			// [B] UM § 10.2.3.4.3 et § 10.2.3.7 p. 10-24/25 : TXL
+			// valide les trois octets. Si TRDY est posé, HRX les reçoit aussitôt.
 			if (S.hostport[CPU_HOST_ISR] & (1<<CPU_HOST_ISR_TRDY)){
 				S.dsp_host_rtx = S.hostport[CPU_HOST_TXL];
 				S.dsp_host_rtx |= S.hostport[CPU_HOST_TXM]<<8;
@@ -1948,6 +1990,8 @@ uint64_t Dsp56001::Core::ssiBitCycles() const
 // gardée ; sonde dsp.ssi_clock_contention.
 // [F] Réception asynchrone (SYN = 0) à horloge interne (SCD0 = 1) : non modélisée, sonde
 // dsp.ssi_internal_rx_async.
+// À vérifier sur Falcon : SYN=0, SCD0=1, matrice débranchée, piloter la synchro
+// de réception en entrée et relever la date de RDF par rapport à SC0.
 void Dsp56001::Core::ssiIntSchedule()
 {
 	const bool sckd = S.ssi.crb_src_clock != 0;
@@ -2235,8 +2279,10 @@ void Dsp56001::hostWrite8(unsigned reg, uint8_t v) {
     // sont remis à zéro et leurs broches repassent en E/S générales ; § 10.1 p. 10-1 : le
     // reset matériel met PBC à 0, port B en entrées. Le port hôte n'est donc pas en service :
     // une écriture du 68030 ne l'atteint pas (sans quoi elle survivait ou non au reset selon
-    // qu'une écriture du port A du PSG le rejouait). [F] Lecture pendant le reset : bus non
-    // piloté sur le vrai Falcon ; NeoST rend les valeurs de reset du tableau 8-8.
+    // qu'une écriture du port A du PSG le rejouait). [F] Pendant le reset, le niveau
+    // du bus en lecture est inconnu. NeoST rend les valeurs de reset du
+    // tableau 8-8. À vérifier sur Falcon en lisant ISR et IVR sous RESET maintenu,
+    // après des motifs différents sur le bus, avec observation de DSPDS et DSACK.
     if (core_->S.run == uint8_t(Run::Reset)) return;
     // Vu du 68030, RXH/M/L et TXH/M/L partagent les index 5-7 ; Hatari range les
     // registres d'émission à 9-11 de hostport[] (dsp_core.h:36-49).
@@ -2393,7 +2439,7 @@ void Dsp56001::resumeFromBreak() {
 }
 uint64_t Dsp56001::spinSkips() const { return core_->spinSkips; }
 
-void Dsp56001::serialize(StateArchive& ar, bool withSramOff) {
+void Dsp56001::serialize(StateArchive& ar, bool withSramOff, bool withSciFrame) {
     Core::State& s = core_->S;
     ar(s.instr_cycle); ar(s.pc);
     ar.raw(s.registers, sizeof s.registers);
@@ -2423,7 +2469,18 @@ void Dsp56001::serialize(StateArchive& ar, bool withSramOff) {
     ar(k.next);
     ar(k.stx); ar(k.stxAddr); ar(k.srx); ar(k.txKind); ar(k.txShift); ar(k.txShiftAddr);
     ar(k.preamble); ar(k.ssrRead); ar(k.idleArmed);
-    ar.check(k.txKind <= 3 && k.stxAddr <= 1 && k.txShiftAddr <= 1 && k.preamble <= 1
+    if (withSciFrame) {
+        ar(k.breakPending); ar(k.rxInFlight); ar(k.rxStartAt);
+    } else if (ar.loading()) {
+        // Avant v110, le récepteur de banc consultait RE à la fin de la trame.
+        k.breakPending = 0;
+        k.rxInFlight = (k.txKind == 1 || k.txKind == 3)
+                    && (s.periph[DSP_SPACE_X][DSP_SCI_SCR] & 0x100)
+                    && !(s.periph[DSP_SPACE_X][DSP_SCI_SCCR] & 0x4000);
+        k.rxStartAt = Core::kSciNever;
+    }
+    ar.check(k.breakPending <= 1 && k.rxInFlight <= 1
+             && k.txKind <= (withSciFrame ? 4 : 3) && k.stxAddr <= 1 && k.txShiftAddr <= 1 && k.preamble <= 1
              && k.ssrRead <= 1 && k.idleArmed <= 1, "Dsp56001: SCI flags");
     if (withSramOff) { ar(s.sramOff); ar.check(s.sramOff <= 1, "Dsp56001: SRAM enable latch"); }   // v101
     else if (ar.loading()) s.sramOff = 0;
@@ -2449,8 +2506,9 @@ void Dsp56001::serialize(StateArchive& ar, bool withSramOff) {
         // Même borne pour l'horloge interne du SSI : ssiIntRun rattrape mot par mot.
         ar.check(ok(q.intNext), "Dsp56001: SSI internal clock schedule");
         ar.check(k.anchor <= s.cycles && ok(k.timerNext) && ok(k.txTdreAt) && ok(k.txEndAt)
+                 && ok(k.rxStartAt) && (k.rxStartAt == never || k.rxStartAt < k.txEndAt)
                  && ok(k.rxIdleAt) && k.rxQuietFrom <= s.cycles + far
-                 && k.next == std::min({k.timerNext, k.txTdreAt, k.txEndAt, k.rxIdleAt}),
+                 && k.next == std::min({k.timerNext, k.txTdreAt, k.txEndAt, k.rxIdleAt, k.rxStartAt}),
                  "Dsp56001: SCI schedule");
     }
     // Bornes de tout ce qui sert d'index ou de décalage.

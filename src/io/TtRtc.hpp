@@ -19,13 +19,16 @@ public:
     uint8_t read();
     void write(uint8_t value);
     void onEvent();
-    void serialize(StateArchive& ar);
+    void serialize(StateArchive& ar, bool hasAbort = true);
 
     std::string batteryImage() const;
     bool loadBatteryImage(std::string_view image);
 
 private:
-    bool dividerRunning() const { return (controlA_ & 0x70) == 0x20; }
+    unsigned divider() const { return (controlA_ >> 4) & 7; }
+    bool dividerRunning() const { return divider() <= 2; }
+    unsigned secondTicks() const;
+    unsigned updateTicks() const;
     bool updateEnabled() const { return dividerRunning() && !(controlB_ & 0x80); }
     unsigned periodicTicks() const;
     uint64_t ticksAt(int64_t cycle) const;
@@ -43,8 +46,9 @@ private:
     Rtc* calendar_ = nullptr;
     Scheduler* sched_ = nullptr;
     Mfp* mfp_ = nullptr;
-    // [F] États de départ de la RAM vierge, checksum Atari nul ; les valeurs
-    // d'un TT avec pile neuve demandent un relevé après initialisation TOS.
+    // [C] TOS 3.06 UK et DE, NVMaccess(2) $E020E2–$E02102 : image
+    // initialisée par le logiciel, sans hypothèse sur une pile neuve.
+    // Somme des registres 14–61 dans 63, complément dans 62 ($E02104–$E0215E).
     std::array<uint8_t, 50> ram_ = [] {
         std::array<uint8_t, 50> data{};
         data[48] = 0xFF;
@@ -57,5 +61,6 @@ private:
     uint8_t flags_ = 0;
     int64_t origin_ = 0;
     bool halfSecondLead_ = false;
+    uint64_t cancelledStart_ = 0;  // début du transfert annulé par SET, en tics depuis origin_
     bool fallBackDone_ = false;
 };

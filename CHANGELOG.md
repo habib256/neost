@@ -8,6 +8,93 @@ l'ordre inverse. Version courante : **0.8.0**.
 
 ## Depuis la 0.8.0
 
+- **ST et STE** — Le YM2149 suit les cycles de la machine entre les trames,
+  même si le tampon audio change de taille. Changer de modèle à chaud rétablit
+  aussi la bonne horloge. Le filtre de sortie du YM sur STE suit désormais
+  le circuit RC de U507. Le STE accepte les commandes
+  Microwire dont le masque sépare adresse et données, dont celle de *Pacemaker*.
+  [Contrôles sur les relevés ST Replay et Sync-Square](docs/ATARI_FORUM_MESURES.md#signaux-du-ym2149-sur-stfm-et-ste).
+
+- **Veille IDE du Falcon (2026-12-29)**. Chaque disque répond à CHECK
+  POWER MODE selon son état et peut passer en veille après inactivité.
+  SLEEP libère le bus après acquittement. Le format 113 conserve le délai
+  et la phase du sommeil. Les états antérieurs restent lisibles.
+
+- **Lecture CD-ROM (2026-12-29)**. Deux commandes visant le même secteur
+  peuvent désormais demander des champs différents sans récupérer les
+  octets de la commande précédente. READ CD sait interroger la position
+  pendant la lecture audio. Le lecteur distingue les champs réservés
+  ATAPI des options SCSI et refuse les transferts de format incompatible.
+
+- **Sortie WAV headless (2026-12-29)**. La première trame après chargement
+  reprend la fraction d’échantillon à partir de l’horloge émulée. Le banc
+  CD du TT compare maintenant tous les échantillons des deux canaux.
+
+- **Tiroir du lecteur CD (2026-12-29)**. Après rechargement du disque
+  par le pilote, une notification `06 28 00` signale le passage à l’état
+  prêt. MECHANISM STATUS distingue le tiroir vide fermé du tiroir ouvert.
+
+- **CD-ROM (2026-12-29)**. Une liste MODE SELECT invalide conserve le
+  volume précédent. MODE SENSE distingue maintenant le tiroir ATAPI vide
+  du tiroir ouvert. Une limite de transfert d’un octet ne bloque plus le
+  pilote. [Dix contrôles et sources](docs/CDROM_MODE_PAGES.md).
+
+- **IDE du Falcon (2026-12-29)**. SET FEATURES refuse les modes de transfert
+  absents du disque et du CD. Le CD refuse également les commandes ATA de
+  cache et d’énergie non annoncées. Un transfert DMA ou avec recouvrement
+  est refusé après les 12 octets du paquet, sans exécuter la commande. [Protocole](docs/FALCON_BRINGUP.md#disque-ide).
+
+- **Sources et sonde SDMA (2026-12-29)**. Les 26 citations D encore sans
+  révision indiquent désormais leur source précise. Le contrôle automatique
+  refuse aussi le retour des anciennes lacunes. La [sonde SDMA](docs/FALCON_BRINGUP.md#octets-pairs-du-compteur-sdma)
+  compare les lectures par octet, mot et long du compteur sur Falcon.
+
+- **Falcon, flux de mots vers le DSP (2026-12-29)**. Le recouvrement entre
+  deux écritures successives tient compte de la lecture en cache. DSPBench
+  3.0b atteint 2,347 Mo/s en émission et 2,735 Mo/s en réception. Le format
+  112 conserve la fraction de cycle entre deux paires. [Essais et limites](docs/PERFORMANCE.md#flux-séquentiel-de-mots-vers-le-dsp).
+- **Banc différentiel du DSP (2026-12-29)**. Une exécution isolée retrouve
+  désormais la trace obtenue en série. L’option `--tos-bcr` reproduit le
+  réglage initial du registre d’attente par les chargeurs de TOS 4.04.
+
+- **ACIA MIDI (2026-12-29)**. Les changements de longueur, de parité et de
+  stops modifient les bits restant à émettre. La parité du caractère reçu
+  survit à la reprogrammation du contrôle. Le format 111 conserve ces deux
+  informations. [Dix contrôles du MC6850](docs/MC6850_MIDI.md).
+
+- **Falcon, port hôte du DSP (2026-12-29)**. INIT rétablit immédiatement TRDY
+  quand l’émission est vidée. Le 68030 et le DSP voient tous deux le mode DMA.
+  La désactivation du port B annule les commandes en attente et conserve les
+  données, HCR et IVR. [Contrôles des registres](docs/DSP56001_HI.md).
+
+- **Falcon, SCI du DSP56001 (2026-12-29)**. Une impulsion BREAK attend la fin
+  du préambule. Une réception engagée se termine même si RE retombe. Le réveil
+  tient compte du format et du sens de transmission. Le format 110 conserve
+  le départ de la trame et le BREAK en attente. [Dix contrôles](docs/DSP56001_SCI.md).
+
+- **EtherNEC et NetUSBee (2026-12-29)**. Le pilote peut lire la FIFO des
+  diagnostics de bouclage, produire ou vérifier le CRC et masquer une demande
+  d’interruption en attente. La réception conserve les quatre octets de FCS
+  dans l’anneau. Le format 109 reprend une lecture de FIFO en cours.
+
+- **Horloge du TT (2026-12-29)**. Les trois diviseurs du MC146818A fonctionnent
+  avec le quartz du TT. SET annule la mise à jour en cours, y compris après
+  reprise d’une sauvegarde au format 108. Le transfert normal dure 65 tics.
+
+- **Falcon030 (2026-12-29)**. Le banc du Crossbar vérifie les onze prédiviseurs
+  documentés de l’horloge externe et la cadence des paires stéréo du DMA.
+
+- **Clavier avec ROM (2026-12-29)**. Le HD6301V1 respecte la désactivation de
+  la RAM, les accès au compteur et la sortie P21 du timer. Une erreur de trame
+  conserve le dernier octet reçu. Le débit et le réveil série suivent RMCR.
+  Le format 107 préserve une écriture du compteur en cours.
+
+- **MFP et disquette (2026-12-29)**. L’USART cadence les mots synchrones selon UCR,
+  reconnaît le mot de synchronisation aligné, répète SCR quand le tampon d’émission
+  se vide et conserve le mot en vol au format 106. Elle signale un BREAK même pendant un
+  débordement. Le banc WD1772 vérifie les cinq impulsions d’index avant l’erreur
+  de secteur introuvable en lecture et en écriture.
+
 - **STE (2026-12-28)**. En écriture, le DMA précharge les 32 premiers octets en mémoire
   avant la commande ACSI. Un changement du tampon en RAM ne les écrase plus. Les sauvegardes
   au format 105 conservent ces octets et NeoST relit les états précédents.

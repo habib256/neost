@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 HEADLESS = ROOT / "build" / ("neost-headless.exe" if sys.platform == "win32" else "neost-headless")
 BASE = 0x100000
 MARKER, SIG, RES, ID, PKTS = BASE, BASE + 0x10, BASE + 0x100, BASE + 0x400, BASE + 0x600
-SENSE1, SENSE2, SENSE3 = BASE + 0x800, BASE + 0x820, BASE + 0x840
+SENSE1, SENSE2, SENSE3, SENSE4 = BASE + 0x800, BASE + 0x820, BASE + 0x840, BASE + 0x860
 INQ, CAP, SUB, MODE = BASE + 0x880, BASE + 0x8C0, BASE + 0x8D0, BASE + 0x900
 TOC, TOCMSF, FILELEN = BASE + 0x940, BASE + 0x960, BASE + 0x980
 PVD, DIR, FILE, BAD = BASE + 0x1000, BASE + 0x1800, BASE + 0x2000, BASE + 0x4000
@@ -185,8 +185,10 @@ def commands(last_lba_plus: int):
         (bytes([0x00]), BAD),                               # 17 TEST UNIT READY : pas de disque
         (bytes([0x03, 0, 0, 0, 18]), SENSE3),               # 18 REQUEST SENSE
         (bytes([0x1B, 0, 0, 0, 3, 0]), BAD),                # 19 chargement
-        (bytes([0x00]), BAD),                               # 20 TEST UNIT READY : prêt
-        (bytes([0x28, 0, 0, 0, 0, last_lba_plus, 0, 0, 1, 0]), BAD),   # 21 READ hors disque
+        (bytes([0x00]), BAD),                               # 20 TEST UNIT READY : changement possible
+        (bytes([0x03, 0, 0, 0, 18]), SENSE4),               # 21 REQUEST SENSE
+        (bytes([0x00]), BAD),                               # 22 TEST UNIT READY : prêt
+        (bytes([0x28, 0, 0, 0, 0, last_lba_plus, 0, 0, 1, 0]), BAD),   # 23 READ hors disque
     ]
 
 
@@ -195,7 +197,7 @@ def scsi_length(op):
 
 
 def default_body(cmds):
-    """Programme du banc de données : commandes 0-8, parcours de l'ISO, commandes 11-21."""
+    """Programme du banc de données : commandes 0-8, parcours de l'ISO, commandes 11-23."""
     def body(a, send):
         for i in range(9):
             send(i, cmds[i][1])
@@ -241,6 +243,18 @@ def atapi_cart(cmds, head: int, body=None, preamble=None) -> bytes:
     a.w(0x323C, 255)
     a.label("idw"); a.w(0x34D0); a.branch(0x51C9, "idw")  # MOVE.W (A0),(A2)+ ; DBRA
     a.w(0x18E8, 0x1D)
+    if body is None:
+        # Données seulement, pour conserver la chronologie du banc audio.
+        # [B] ATA/ATAPI-4 § 8.37 : tester les limites du PIO puis revenir
+        # au défaut après deux erreurs, sur le maître comme sur l’esclave.
+        a.lea(4, SIG + 17)
+        for mode in (0x0A, 0x0B, 0x20, 0):
+            label = f"mode{mode}"
+            a.w(0x117C, 3, 0x05)
+            a.w(0x117C, mode, 0x09)
+            a.w(0x117C, 0xEF, 0x1D)
+            a.label(label); a.w(0x0828, 7, 0x39); a.branch(0x6600, label)
+            a.w(0x18E8, 0x1D); a.w(0x18E8, 0x05)
     a.mark(3)
 
     def send(i, dest, limit=0x0800):
@@ -573,6 +587,8 @@ def judge(mem: bytes, iso: bytes, witness: bytes, blocks: int, atapi: bool) -> l
         want("IDENTIFY DEVICE refused with the signature", ec, bytes([0x41, 0x04, 0x14, 0xEB]))
         ident = at(SIG + 11, 3)
         want("IDENTIFY PACKET DEVICE: INTRQ, DRQ, end", ident, bytes([0xFF, 0x48, 0x40]))
+        want("SET FEATURES PIO2, PIO3, DMA0, default (status/error)",
+             at(SIG + 17, 8), bytes.fromhex("40 00 41 04 41 04 40 00"))
         word0 = struct.unpack(">H", at(ID, 2))[0]
         want("IDENTIFY PACKET word 0", hex(word0), hex(0x85C0))
         for i in range(len(commands(0))):
@@ -615,16 +631,20 @@ def judge(mem: bytes, iso: bytes, witness: bytes, blocks: int, atapi: bool) -> l
     want("12 PREVENT", status(12), good)
     want("13 eject while prevented: refused", status(13), check)
     s2 = at(SENSE2, 18)
-    # [B] SFF-8020i, tables 84 et 85, p. 136 (PDF 150) : clé 02h en ATAPI ; [F] 05h en SCSI.
+    # [B] SFF-8020i, tables 84 et 85, p. 136 (PDF 150) : clé 02h en ATAPI.
+    # [B] MMC rév. 10A, table A.1 : 05h en SCSI.
     want("14 sense: MEDIUM REMOVAL PREVENTED", (s2[2], s2[12], s2[13]), (2 if atapi else 5, 0x53, 0x02))
     want("15-16 ALLOW then eject", (status(15), status(16)), (good, good))
     want("17 TEST UNIT READY without a disc", status(17), check)
     s3 = at(SENSE3, 18)
     want("18 sense: NOT READY, MEDIUM NOT PRESENT", (s3[2], s3[12]), (2, 0x3A))
-    want("19-20 load then ready", (status(19), status(20)), (good, good))
-    want("21 READ beyond the disc", status(21), check)
+    want("19-20 load then unit attention", (status(19), status(20)), (good, check))
+    s4 = at(SENSE4, 18)
+    want("21 sense: NOT READY TO READY", (s4[2], s4[12], s4[13]), (6, 0x28, 0))
+    want("22 ready after notification", status(22), good)
+    want("23 READ beyond the disc", status(23), check)
     if atapi:
-        want("21 Error: ILLEGAL REQUEST and ABRT", res(21)[1], 0x54)
+        want("23 Error: ILLEGAL REQUEST and ABRT", res(23)[1], 0x54)
         want("DEVICE RESET: Status 00h, signature", at(SIG + 14, 3), bytes([0x00, 0x14, 0xEB]))
     return errors
 
@@ -754,9 +774,8 @@ def main() -> int:
         # Reprise d'état en pleine lecture audio : état relu identique (--save-state-test), puis
         # une course reprise d'un état sauvé à la trame 60 finit comme la course entière : même
         # mémoire du 68030 (nombre d'interrogations du sous-canal, statuts, dernier bloc joué) et
-        # même fin du sinus dans le dump son. La grille des échantillons du dump repart de zéro au
-        # chargement (report fractionnaire par trame) : la comparaison se fait sur la date de fin,
-        # à deux échantillons près, et non échantillon par échantillon.
+        # mêmes échantillons des deux canaux. Le report de fraction du premier
+        # bloc se déduit de l’horloge de la machine, même après chargement.
         cart_path = d / "audio.cart"
         cart_path.write_bytes(scsi_cart(acmds, 3, False, audio_body(acmds)))
         tt = ["--machine", "tt", "--mem", "2m", "--scsi-cd", f"3={cue}", "--no-disk", "--cart", cart_path]
@@ -772,7 +791,8 @@ def main() -> int:
         mem_w, mem_p = d / "whole.bin", d / "part.bin"
         r1 = run([args.binary, args.rom, *tt, "--frames", "160", "--sound-dump", whole,
                   "--dump-at", "159", f"{BASE:x}", str(DUMP), mem_w])
-        r2 = run([args.binary, args.rom, *tt, "--frames", "60", "--save-state", st])
+        prefix = d / "prefix.wav"
+        r2 = run([args.binary, args.rom, *tt, "--frames", "60", "--save-state", st, "--sound-dump", prefix])
         r3 = run([args.binary, args.rom, *tt, "--load-state", st, "--frames", "100", "--sound-dump", part,
                   "--dump-at", "99", f"{BASE:x}", str(DUMP), mem_p])
         if r1.returncode or r2.returncode or r3.returncode or not mem_w.exists() or not mem_p.exists():
@@ -780,20 +800,20 @@ def main() -> int:
                   f"{(r3.stderr or r2.stderr)[-1500:]}", file=sys.stderr)
             failures += 1
         else:
-            _, wl, _ = read_wav(whole)
-            _, pl, _ = read_wav(part)
-            skip = len(wl) - len(pl)
-            end = lambda v: max((i for i, x in enumerate(v) if abs(x) > SINE_AMP // 2), default=-1)
-            ew, ep = end(wl), end(pl)
+            rate, wl, wr = read_wav(whole)
+            rate_before, bl, br = read_wav(prefix)
+            rate_after, pl, pr = read_wav(part)
+            same_pcm = (rate == rate_before == rate_after == 48000 and bool(pl)
+                        and wl == bl + pl and wr == br + pr)
             same_mem = mem_w.read_bytes() == mem_p.read_bytes()
             polls = struct.unpack(">I", mem_p.read_bytes()[POLLS - BASE:POLLS - BASE + 4])[0]
-            if not same_mem or ew < 0 or ep < 0 or abs((ep + skip) - ew) > 2:
-                print(f"CD-ROM FAIL: resumed play: memory {'same' if same_mem else 'differs'}, sine ends at "
-                      f"{ew} (whole) vs {ep + skip} (resumed)", file=sys.stderr)
+            if not same_mem or not same_pcm or max(map(abs, pl), default=0) <= SINE_AMP // 2:
+                print(f"CD-ROM FAIL: resumed play: same memory={same_mem}, same PCM={same_pcm}, "
+                      f"frames {len(wl)} vs {len(bl)} + {len(pl)}", file=sys.stderr)
                 failures += 1
             else:
-                print(f"CD-ROM PASS: play resumed from a state saved in mid-play ends like the whole run "
-                      f"(68030 memory identical, {polls} polls; sine ends at sample {ew} vs {ep + skip})", flush=True)
+                print(f"CD-ROM PASS: resumed play: 68030 memory and {len(wl)} stereo frames identical "
+                      f"({polls} polls)", flush=True)
 
         # Reprise d'état en pleine commande, à l'octet (--save-state-test et --state-test-when :
         # au pas d'instruction près, dès qu'une commande IDE ou une phase de données SCSI est en

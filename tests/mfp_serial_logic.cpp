@@ -17,6 +17,7 @@ int testMfpSerial() {
     mfp.setScheduler(&sched);
     sched.setCallback(Scheduler::SERIAL_RX, [&] { mfp.onSerialRxEvent(); });
     mfp.write8(0xFFFA07, 0x18); // IERA : RXFULL + RXERR
+    mfp.write8(0xFFFA29, 0x88); // 8N1, sans recherche de synchronisation
     mfp.write8(0xFFFA2B, 1);    // récepteur actif
     auto deliver = [&](uint8_t byte) {
         mfp.receiveByte(byte);

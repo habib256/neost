@@ -129,6 +129,41 @@ void testRates() {
     checkNear("externe 44,1 kHz", x.rate(Crossbar::DmaPlay).hz, 44100.0, 0.001);
 }
 
+// [B] Atari SDMA.TXT (5572072f…), l. 684-702 et 917-921, Toolkit Sound.7.
+// Prédiviseur externe en octet haut. Garder la base interne différente pour
+// déceler une confusion entre $8934 et $8935, y compris dans l'ordonnanceur.
+void testExternalPrescale() {
+    for (int p = 1; p <= 11; ++p) {
+        Bench b;
+        b.x.setExternalClockHz(32000000);
+        b.w16(0x34, uint16_t((p << 8) | (p == 1 ? 3 : 1)));
+        b.w16(0x30, 0x0003);             // DMA sur EX_CLK, sans handshake
+        b.w8(0x21, 0x40);                // une piste stéréo, 16 bits
+        b.setFrame(0x10000, 0x10040);
+        b.w8(0x01, 1);
+        const int n = p + 1;
+        const auto rate = b.x.rate(Crossbar::DmaPlay);
+        check("EX_CLK source", rate.clock == Crossbar::Clock::External, 1);
+        check("EX_CLK divisor", rate.divisor, n);
+        checkNear("EX_CLK rate", rate.hz, 125000.0 / n, 0.001);
+        // 8 MHz de simulation. Une trame de 128 bits prend 64 N cycles.
+        // Le premier mot droit finit au 32e bit. Comparer les intervalles
+        // sans attribuer au manuel la phase du premier front.
+        b.run(8 * 64 * n);
+        const auto& dac = b.x.pendingDac();
+        check("EX_CLK pairs", dac.size(), 8);
+        for (size_t i = 1; i < dac.size(); ++i)
+            check("EX_CLK spacing", dac[i].date - dac[i - 1].date, 64 * n);
+    }
+    Bench b;
+    b.w16(0x30, 0x0003);
+    b.w16(0x34, 0x0001);
+    b.x.setExternalClockHz(24576000);
+    check("EX_CLK off", b.x.rate(Crossbar::DmaPlay).divisor, 0);
+    b.w8(0x34, 1);
+    checkNear("EX_CLK DAT", b.x.rate(Crossbar::DmaPlay).hz, 48000.0, 0.001);
+}
+
 // ---- DMA lecture : rampes en mémoire → paires au DAC ---------------------------------
 void testPlay16() {
     Bench b;
@@ -1159,6 +1194,7 @@ int testCrossbar() {
     g_failures = 0;
     testEvenBytes();
     testRates();
+    testExternalPrescale();
     testPlay16();
     testPlay8();
     testLines();

@@ -258,8 +258,8 @@ struct VideoCounter {
     void clearStopInc() { stopInc = 0; }
     void setStopInc(int inc) { stopInc = inc; }
     // Fin de VSYNC : retenir la dernière base, y compris une écriture après le
-    // début du reload. Le compteur reste transparent pendant VSYNC : GSTMCU
-    // 4a6db7cc, vid_xll/vid_xlm/vid_xlh = wloc* & frame ([D]).
+    // début du reload. Le compteur reste transparent pendant VSYNC : [D] GSTMCU
+    // @ 4a6db7cc, vid_xll/vid_xlm/vid_xlh = wloc* & frame.
     void beginFrame(uint32_t videoBase, uint32_t mask) {
         frameBase   = videoBase & mask;
         restartBase = -1;

@@ -270,7 +270,7 @@ Hatari tient l'USART en puits instantané ; NeoST suit le manuel MC68901UM et MA
   d'overrun daté de la lecture d'UDR qui publie OE. UCR7 choisit /1 ou /16 sans arrondi tty ni
   plancher (MC68901UM § 7.1.3) ; le rapport Timer D/UCR exact cadence TX et RX, même aux
   débits non entiers, fraction conservée aux reconfigurations ; diviseur effectif sauvegardé
-  en v30. Le débit entier exposé reste informatif ; le synchrone retombe en 8N1 /16. Hatari
+  en v30. Le débit entier exposé reste informatif ; ST=00 supprime start et stops (MC68901 fig. 6-2). Hatari
   `rs232.c:329-365`.
 - **RX désactivé, UDR persistant** · voulu [B] · 2026-10-18 — RE = 0 efface RSR, Buffer Full
   et overrun, sans effacer la donnée ni les IRQ pendantes ; UDR lit toujours le registre RX,
@@ -292,7 +292,7 @@ Hatari tient l'USART en puits instantané ; NeoST suit le manuel MC68901UM et MA
   5..8 bits ; largeur mémorisée au début du caractère (état v31). Aucune erreur de parité ou
   de framing synthétisée depuis un octet hôte (MAME `rx_frame_start/rx_clock`).
 - **BREAK selon le mode** · voulu [B] · 2026-10-19 — B n'agit qu'en asynchrone (MC68901UM
-  § 7.3.2, MAME `tx_clock`) ; en repli synchrone 8N1 il ne bloque ni TDR ni UE, et un
+  § 7.3.2, MAME `tx_clock`) ; en mode synchrone il ne bloque ni TDR ni UE, et un
   changement d'UCR libère le TDR retenu. BREAK asynchrone cadencé par caractère (MC68HC901
   p. 7-8), TSR préservé, BE antérieur conservé ; TE coupé finit à la frontière sans stop ;
   reprise avec un stop d'une période TX (durée déduite), puis TDR ou UE. Pas de protocole
@@ -1115,7 +1115,7 @@ incrément et masque de l'adresse DMA ; court-circuit FIFO.
 
 **Concordant** : générateurs YM (tons, bruit LFSR 17 bits, enveloppes, mixeur, masques,
 latch de lecture), moteur 250 kHz, table DAC 32³, ET logique ton/bruit, demi-amplitude STE,
-PWM + HPF, passe-bas C10 du STF (`YM2149::setStfLowPass`, appelé pour `!STE` ≙
+HPF, passe-bas C10 du STF (`YM2149::setStfLowPass`, appelé pour `!STE` ≙
 `Config_IsMachineST`), rééchantillonneur 16.16, FIR anti-repliement du DMA, Microwire/LMC
 (gains, panoramique), XSINT → GPIP7 + Timer A, resets froid et chaud, reset du port A.
 L'ancien `docs/SOUND_HATARI_DIFF.md` (table DAC, ET ton/bruit, filtres, FIFO, start == end,
@@ -1204,6 +1204,9 @@ resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
   dérive de RESB. Le bouton efface donc SFB, la fin, le compteur et SNDON
   (`DmaSound::reset`). Mega STE : même broche sur le GST MCU U501
   ([B] schéma rév. 2 f. 1, 2 et 5) ; [F] sa révision, sonde `dmasnd.warm_reset_megaste`.
+- **Sortie YM du STE** · [B] Atari C300780-001 rév. A, 3 octobre 1989, f. 5.
+  NeoST intègre la réponse de R502 ∥ C506 sur les deux fronts (U507, τ = 10 µs).
+  [D] Hatari `sound.c:468-494 @ f0736b24` laisse passer le front montant dans son filtre PWM.
 - **Filtre C10 du STF** · voulu (défaut d'Hatari) · moyenne · 2026-11-04 — NeoST coupe à 7,7
   et 2,1 kHz, les valeurs du circuit que cite Hatari lui-même (`sound.c:439-440 @ f0736b24`) ;
   Hatari applique à 250 kHz des coefficients calculés pour 44,1 kHz, soit 43 et 11 kHz.
@@ -1427,12 +1430,14 @@ supprimé : tout y était implémenté.
 - **Émission MIDI à la fin du caractère** · voulu · 2026-10-18 — Hatari `midi.c:277` écrit au
   backend dès l'accès CPU ; NeoST attend la fin du caractère (TDR/TSR, `MidiAcia::advanceTx`,
   `MidiAcia.cpp`, débit selon `midi.c`, transfert selon `acia.c::ACIA_Clock_TX`). TX suit
-  les huit formats CR2..4 et /1, /16, /64 (caractère masqué à 7/8 bits, durée fixée au
-  chargement du TSR) ; BREAK retient le TDR, laisse finir le TSR et reprend au front du
+  les huit formats CR2..4 et /1, /16, /64. [B] MC6850 p. 8, les [changements
+  de format](MC6850_MIDI.md) s’appliquent aux bits à venir (2026-12-29).
+  BREAK retient le TDR, laisse finir le TSR et reprend au front du
   diviseur. RX hôte à 31 250 bauds 8N1 ; aucune erreur physique synthétisée.
 - **MIDI RX, registre unique** · voulu (référence `acia.c`) · 2026-10-18 — RDRF protège un seul
   caractère achevé ; les suivants sont perdus et posent RX_Overrun ; OVRN apparaît à la lecture
-  de RDR puis s'acquitte par SR → RDR, comme le cœur ACIA d'Hatari. L'IRQ suit RDRF et
+  de RDR puis s'acquitte à la lecture suivante de RDR ([B] HD6850, Hitachi U70, p. 514).
+  PE reste lié au caractère non lu. L'IRQ suit RDRF et
   l'overrun pendant, en OU câblé avec le clavier. Le module MIDI simplifié d'Hatari ne modélise
   pas ce statut (bits OVRN/DCD/CTS/FE/PE absents de `midi.c:39-41`).
 - **Reprise BREAK et phase TX** · voulu · 2026-10-18/19 — MIDI : phase issue du dernier
@@ -2543,7 +2548,10 @@ Profil Falcon 040 (`--falcon-cpu 68040`, 68040 générique), comparé à `--cpul
 
 Tous commentés dans `Dsp56001.cpp`/`Dsp56001Ops.cpp` avec la page du DSP56000/DSP56001
 User's Manual (Motorola 1990, « UM ») ou de la fiche DSP56001 (1991, « DS ») ; banc
-différentiel `tools/dsp_lockstep` (les écarts y sont neutralisés un par un).
+différentiel `tools/dsp_lockstep`. Des écarts restent visibles, en particulier
+le masque IDLE du [SCI](DSP56001_SCI.md), le bit BC0 et les indicateurs
+DMA du [port hôte](DSP56001_HI.md). Les deux rapports précisent les versions
+et les variantes utilisées.
 
 - **[DSP1] Mode 1 au reset et ROM de bootstrap exécutée** · [B] — SG § 2.3.11.1 (MODA tirée
   haut, MODB sur RESET) et DS annexe A, fig. A-2 (bootcode, p. 66-68). Hatari : OMR = `$02`,

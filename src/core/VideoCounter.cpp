@@ -417,7 +417,7 @@ uint32_t VideoCounter::read(int64_t fc, GlueView& glue, bool lineLenRead) const 
                     if (bm & glue::LEFT_PLUS_2)        ds = 52;       // LINE_START_CYCLE_60
                     else if (leftOff)                  ds = preload ? 0 : 4;   // HDE_On en haute résolution, un mot plus tôt avec préchargement
                     // Retrait court du STE : 20 octets, donc 40 cycles plus tôt ; le préchargement
-                    // du scroll fin en ajoute 16 ([D-RTL] même relevé).
+                    // du scroll fin en ajoute 16 ([D-RTL] GSTMCU @ 4a6db7cc, même relevé).
                     else if (bm & glue::LEFT_OFF_2_STE) ds = lineStart - 40 - (preload ? 16 : 0);
                     else if (preload)                  ds = lineStart - 16;
                     lineBytes = curSize;
@@ -513,13 +513,13 @@ bool Shifter::beamLineActive(int line) {
 
 // Une écriture STE ne touche que la ligne du faisceau et les suivantes. La fin d'une ligne se sert à la HBL,
 // que le CPU peut devancer de quelques cycles : clore d'abord les lignes finies, sinon LINEWID, le scroll ou le
-// compteur écrits au début de la ligne N retombent sur N-1. [D-RTL] tools/run_stcpu_counter_write.py.
+// compteur écrits au début de la ligne N retombent sur N-1. [D-RTL] GSTMCU @ 4a6db7cc, tools/run_stcpu_counter_write.py.
 void Shifter::commitLinesBeforeBeam() {
     int line = 0, cyc = 0;
     if (beamPos(line, cyc) && line > 0) commitScanline(line - 1);
 }
 
-static constexpr int kCounterWriteLeadCyc = 6;   // [D-RTL] de la date d'écriture au dernier mot compté
+static constexpr int kCounterWriteLeadCyc = 6;   // [D-RTL] GSTMCU @ 4a6db7cc, de la date d'écriture au dernier mot compté
 void Shifter::writeVideoCounterByte(uint32_t addr, uint8_t v) {
     // Octet haut limité comme la base/DMA : adresses vidéo ≤ $3FFFFF sur les machines
     // ≤ 4 Mo (port DMA_MaskAddressHigh — NeoST plafonne la ST-RAM à 4 Mo).

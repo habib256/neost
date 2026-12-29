@@ -667,7 +667,10 @@ uint8_t Bus::read8Slow(uint32_t addr) {
     // ces 8 octets, pas seulement le temps du reset ; la RAM n'y est jamais choisie.
     // [B] STE : ST-4081 feuille 2 (ST4081S.PDF, sha256 935c4dd9), « Reset Vector », porte P2015 : lecture CPU en
     //     superviseur, hors DMA, A15-A3 nuls ; elle abaisse /ROM2 (P2044), et P2004 écarte alors la RAM.
-    // [F] ST : même règle supposée, faute de schéma du GLUE.
+    // [B] ST : Atari ST Hardware Specification du 7 janvier 1986 § 8 p. 25
+    // (93b1670a…) et 520/1040ST Field Service Manual C026118-002 rév. B
+    // p. PDF 13 (2bb10c3c…) : les quatre mots sont en ROM, la RAM commence
+    // à $8. Ces plans décrivent la vue CPU, pas les cycles des maîtres DMA.
     // [D] Hatari cpu/memory.c @ f0736b24 lit au contraire la copie RAM (SysMem_*get)
     //     — écrasable par un alias MMU (banque sur-déclarée qui replie $20000 sur $0)
     //     ou par un DMA : ce que lisait le CPU divergeait alors de la ROM.
@@ -1067,6 +1070,8 @@ bool Bus::busSelfTest() {
 
 bool Bus::protectedBusCycle(uint32_t addr, bool write) const {
     addr = normalizeAddress(addr);
+    // [B] Atari ST Hardware Specification, 7 janvier 1986 § 8 p. 25 :
+    // écrire dans la plage $0-$7 ou dans la ROM provoque une erreur de bus.
     // 1) Écritures TOUJOURS fautives, même en superviseur (cf. Bus.hpp) : la ROM
     //    TOS et le port cartouche sont physiquement en lecture seule (Hatari
     //    ROMmem_*put → bus error — certains chargeurs s'en servent), et les 8
@@ -1079,7 +1084,9 @@ bool Bus::protectedBusCycle(uint32_t addr, bool write) const {
         if (steRomSelectVoid(addr) || steCartWindow(addr)) return true;
     }
 
-    // Protection de la RAM système et de l'espace d'E/S. Sur 68030, FC2
+    // [B] Même § 8 : les 2 premiers Kio et les E/S exigent le mode
+    // superviseur. STE Field Service Manual rév. A § 2.6 p. 7 (56336134…)
+    // place aussi le début de la RAM ordinaire à $800. Sur 68030, FC2
     // décrit le cycle physique, même pour MOVES ou la recherche des descripteurs.
     if (addr < 0x800 || (addr >= stmap::MMIO_BASE && addr <= stmap::ADDR_MASK))
         return cpu && !(machineHas68030(machine) ? cpu->supervisorBusCycle() : cpu->supervisor());

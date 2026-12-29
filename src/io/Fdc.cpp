@@ -3371,10 +3371,11 @@ int Fdc::updateReadSectors() {
         commandState_ = RUN_RS_NEXT;
         fdcCycles = CMD_IMMEDIATE;
         break;
-     // [B] WD177X-00 p. 1-10 : RNF après 5 impulsions d'index ; cf. IP_ADDRESS_ID.
+     // [B] WD1772-02, Handbook 1986 (SHA-256 7d66246a…), p. 1-35 et 1-36 :
+     // cinq index sans ID valide en type II, en lecture comme en écriture.
      // [B] p. 1-8, 1-10 et [D] fdc.c:156-159 @ f0736b24 : sans index, pas de RNF, attente sans fin.
      case RUN_RS_NEXT:
-        if (indexCounter_ >= IP_ADDRESS_ID) { NEOST_F("fdc.rnf_revs_d"); commandState_ = RUN_RS_RNF; fdcCycles = CMD_IMMEDIATE; break; }
+        if (indexCounter_ >= IP_ADDRESS_ID) { commandState_ = RUN_RS_RNF; fdcCycles = CMD_IMMEDIATE; break; }
         {
             int c = 0;
             const int res = (driveSel_ < 0) ? RET_NO_DRIVE : nextSectorID(&c);
@@ -3500,7 +3501,7 @@ int Fdc::updateWriteSectors() {
         fdcCycles = CMD_IMMEDIATE;
         break;
      case RUN_WS_NEXT:
-        if (indexCounter_ >= IP_ADDRESS_ID) { NEOST_F("fdc.rnf_revs_e"); commandState_ = RUN_WS_RNF; fdcCycles = CMD_IMMEDIATE; break; }
+        if (indexCounter_ >= IP_ADDRESS_ID) { commandState_ = RUN_WS_RNF; fdcCycles = CMD_IMMEDIATE; break; }
         {
             int c = 0;
             const int res = (driveSel_ < 0) ? RET_NO_DRIVE : nextSectorID(&c);

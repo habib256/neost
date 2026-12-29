@@ -29,9 +29,8 @@
 //  [B] Horloge 500 kHz : Spéc. ST 1986 § 5.5, PDF p. 19 (p. 17), et schéma 520ST. [D] 16 cycles CPU par tic,
 //      d'où 16/256/1024 cycles par bit : Hatari acia.c:40-41,465 @ f0736b24.
 //  Sortie par octet au dernier stop : choix d'implémentation, la ligne n'est pas modélisée.
-//  [D] Hatari acia.c:917-918 @ f0736b24 : format capturé au chargement TSR.
-//  ⚠ [B] MC6850 § Word Select Bits p. 8 : CR2-4 « not buffered and therefore become effective
-//      immediately ». Un changement pendant un caractère le modifierait ; ici non : écart non corrigé.
+//  [B] MC6850 § Word Select Bits p. 8 : CR2–4 sans tampon. Une écriture change les bits
+//      encore à émettre. [D] Hatari acia.c:917-918 @ f0736b24 fige le format au chargement.
 //  [B] MC6850 § Transmitter Control Bits p. 8 : parmi les effets de CR5-6, TIE ne commande que
 //      l'IRQ. [B] RTS n'est pas câblé sur ST : schémas 520ST, 1040ST, Mega ST, STE.
 //  [D] Hatari acia.c:893-899 @ f0736b24 : les écritures prématurées écrasent TDR. La fiche (§ Transmit
@@ -91,10 +90,9 @@ public:
     // 2 octets/trame (~143 o/s en mono), plafond mesuré de l'ancienne injection.
     // [B] Câble MIDI physique, 31250 bauds 8N1, 320 µs par octet : MIDI 1.0 Detailed Specification 4.2 (96-1-3),
     // § Hardware, PDF p. 33 (p. 1), sha256 e08bc18b ; Spéc. ST 1986 § 5.5, PDF p. 19 (p. 17). Les formats
-    // TX ne changent ni sa phase ni son débit ; décodage RX bit/parité hors modèle.
-    // ⚠ [B] MC6850 § Counter Divide Select Bits et § Word Select Bits p. 8 : CR0-4 régissent aussi le
-    // récepteur. Sous un autre réglage, un vrai 6850 décoderait autre chose ou lèverait FE/PE : écart
-    // non corrigé.
+    // TX ne changent ni sa phase ni son débit. [B] MC6850 p. 8 : CR0–4 régissent
+    // aussi le récepteur. pushRx vérifie la parité, sans rééchantillonner le signal
+    // si le débit programmé diffère de celui du câble, ni synthétiser FE.
     // [B] MC6850 § Receive Data Register p. 7 : RDR plein, le transfert depuis le registre à décalage
     // est inhibé. Le débordement redevient alors celui du matériel : si le ST ne lit pas assez
     // vite, c'est le 6850 qui perd l'octet neuf (pushRx), pas l'hôte qui retient.
@@ -121,7 +119,7 @@ public:
     // Bits p. 8 : l'état après mise sous tension n'est défini qu'après un master reset ; on part
     // de celui d'Hatari.
     void reset() {
-        rxOverrun_ = ovrn_ = srRead_ = false;
+        rxOverrun_ = ovrn_ = rxPe_ = txD7_ = false;
         // [D] Hatari midi.c:116 @ f0736b24 : amorçage à 1. [F] Fiche muette sur RDR à la mise sous
         // tension. Tranché par : une lecture de $FFFC06 au démarrage d'un vrai ST.
         rdr_ = 1;
@@ -145,14 +143,24 @@ public:
     void    onTxEmpty();
 
     // Save-state : registre reçu et acquittement différé de l'overrun.
-    void serialize(StateArchive& ar) {
-        ar(rxOverrun_); ar(ovrn_); ar(srRead_);
+    void serialize(StateArchive& ar, bool withFormat = true) {
+        ar(rxOverrun_); ar(ovrn_);
+        // v111 : l'ancien témoin de lecture du statut n'intervenait plus
+        // dans l'acquittement. Réutiliser cet octet sans déplacer le bloc.
+        uint8_t flags = withFormat ? uint8_t(rxPe_ | (txD7_ << 1)) : 0;
+        ar(flags);
+        if (ar.loading() && withFormat) {
+            ar.check(flags <= 3, "MIDI format flags");
+            rxPe_ = flags & 1;
+            txD7_ = flags & 2;
+        }
         ar(rdr_);
         ar(rdrf_);
         ar(control_);
         ar(txEnableInt_);
         ar(tdre_);
         ar(tdr_); ar(tsr_); ar(tsrBusy_);
+        if (ar.loading() && !withFormat) restoreLegacyFormat();
         ar(txClockPhase_);
         ar.check(txClockPhase_ >= 0 && txClockPhase_ < txBitCycles(), "MIDI TX divider phase");
         ar(txLoadDue_); ar(txCompleteDue_);
@@ -175,6 +183,7 @@ public:
     }
 
 private:
+    void restoreLegacyFormat();
     int64_t txBitCycles() const;
     int64_t nextTxEdge(int64_t now) const;
     uint8_t txData(uint8_t data) const;
@@ -194,15 +203,8 @@ private:
 
     Mfp&    mfp_;
     Scheduler* sched_ = nullptr;
-    // Écarts à la fiche non corrigés, code dans MidiAcia.cpp ; le clavier a les mêmes (Ikbd.cpp) :
-    // [B] MC6850 § Interrupt Request p. 6 : TDRE inhibé « being maintained in the Reset condition ». write8 pose
-    //   tdre_ (état interne), read8 masque TDRE sous CR0-1=11.
-    // ⚠ [B] MC6850 § Counter Divide Select Bits p. 8 : le master reset initialise le récepteur.
-    //   onRxPace livre l'octet déjà en vol, y compris sous CR0-1=11 : écart non corrigé (il faudrait
-    //   dater le début de l'octet, donc un champ sérialisé de plus).
-    // ⚠ [B] MC6850 § Receive p. 6, § Word Select Bits p. 8, Table 1 p. 7 : en 7 bits + parité, D7 reçu
-    //   vaut 0 ; PE et FE signalent les erreurs. pushRx stocke l'octet entier, bits 4 et 6 toujours à 0 :
-    //   écart non corrigé.
+    // [B] MC6850 § Counter Divide Select Bits p. 8 : sous master reset,
+    // pushRx ignore les octets livrés. L'horloge du câble reste indépendante.
     // [B] MC6850 § Receive Data Register p. 7 : la lecture de RDR n'est pas destructive.
     uint8_t rdr_ = 1;                        // RDR persistant ; [D] amorçage midi.c:116 @ f0736b24
     bool rdrf_ = false;
@@ -215,7 +217,8 @@ private:
     // ou le master reset. MC6850 p. 6 et [D] Hatari acia.c:861-864 @ f0736b24 demandent SR puis RDR.
     // [F] Motorola supposé identique à Hitachi. Tranché par : deux lectures de RDR sans lecture de SR après un overrun sur un vrai 6850.
     bool ovrn_ = false;
-    bool srRead_ = false;                     // [D] Hatari acia.c:768 @ f0736b24
+    bool rxPe_ = false;                       // parité du caractère dans RDR
+    bool txD7_ = false;                       // D7 initial du TSR avant substitution par la parité
     uint8_t control_ = 0;                    // [B] MC6850 Table 1 p. 7 : bit7 = RX int enable
     bool    txEnableInt_ = false;            // [B] MC6850 § Transmitter Control Bits p. 8 : CR6=0, CR5=1
     bool    tdre_ = true;                    // [B] MC6850 § Status Register p. 8 : TDR libre

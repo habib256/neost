@@ -141,7 +141,7 @@ public:
 
     // Identité des supports (en-tête d'état) et état mutable.
     void serializeIdentity(StateArchive& ar) const;
-    void serialize(StateArchive& ar);
+    void serialize(StateArchive& ar, bool hasPower = true);
 
     // Commandes reçues depuis la création, toutes unités (activité du disque vue de l'hôte :
     // suivi du démarrage de la Workstation). Hors état sauvegardé, sans effet sur l'émulation.
@@ -169,7 +169,12 @@ private:
     enum class Phase : uint8_t { Idle, Busy, DataIn, DataOut, Packet };
     enum class Action : uint8_t { None, ResetDone, Complete, BlockIn, BlockOut, BlockWritten,
                                   PacketReady, PacketExec, PacketChunk, PacketDone };
+    // CHECK POWER MODE rend FFh aussi bien en Active qu'en Idle.
+    enum class Power : uint8_t { Awake, Standby, WaitStatus, Sleep };
     struct Unit {
+        Power power = Power::Awake;
+        uint8_t timer = 0;                  // code de la table 14, zéro désactive
+        int64_t activity = 0;               // dernière commande hors CHECK POWER MODE
         // Registres de commande : chaque unité garde sa copie, les écritures vont aux deux.
         uint8_t error = 0x01, feature = 0, count = 0x01, sector = 0x01;
         uint8_t cylLo = 0, cylHi = 0, head = 0, status = 0;

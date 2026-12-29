@@ -191,9 +191,12 @@ struct Dsp56001::Core {
             uint64_t next;                  // min des échéances ci-dessus
             uint8_t stx, stxAddr;           // registre d'émission, écrit par STXA
             uint8_t srx;                    // registre de réception
-            uint8_t txKind;                 // trame en cours : 0 aucune, 1 donnée, 2 préambule, 3 break
+            uint8_t txKind;                 // 0 aucune, 1 donnée, 2 préambule, 3 break, 4 bit haut
             uint8_t txShift, txShiftAddr;   // octet en cours d'émission
             uint8_t preamble;               // préambule en attente (TE posé)
+            uint8_t breakPending;           // impulsion SBK en attente derrière la trame courante
+            uint8_t rxInFlight;             // récepteur actif au début de la trame
+            uint64_t rxStartAt;             // front de départ à venir sur le bouclage de banc
             uint8_t ssrRead;                // SSR lu depuis la dernière lecture de SRX
             uint8_t idleArmed;              // un caractère reçu depuis la dernière IDLE signalée
         } sci;
@@ -281,6 +284,7 @@ struct Dsp56001::Core {
     void logWarn(const char* fmt, ...);
 
     void dsp_host_interrupt(int set);
+    void hostIndividualReset();
     void dsp_core_hostport_update_trdy();
     void dsp_core_hostport_update_hreq();
     void dsp_core_dsp2host();
@@ -334,6 +338,7 @@ struct Dsp56001::Core {
     unsigned sciFrameBits() const;
     uint64_t sciAlign(uint64_t t, uint64_t period) const;
     void sciTxNext(uint64_t t);
+    void sciRxStart();
     void sciRxFrame(uint8_t kind, uint8_t data, uint8_t addr, uint64_t end);
 
     // ---- Dsp56001Ops.cpp : interpréteur (porté de dsp_cpu.c) ----

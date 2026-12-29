@@ -234,9 +234,11 @@ L’[audit de la 0.7.7](AUDIT_E_078.md) donne les essais proposés à cette date
 Comparer le commentaire actuel aux [mesures disponibles](HARDWARE_SOURCES.md#retrouver-une-preuve)
 avant de reprendre un essai.
 
-Le contrôle rapide signale toute citation D nouvelle ou modifiée sans révision reconnue
-après le marqueur (par exemple `@ f0736b24`). Il accepte les lacunes historiques identifiées
-par fichier et début de citation, même après déplacement des lignes. Les hypothèses F sans
+Le contrôle rapide refuse toute citation D sans révision après le marqueur.
+Indiquer le commit du modèle (par exemple `@ f0736b24`), la version du document
+ou, pour un fichier sans version, son nom et le début de son empreinte
+(`@ SHA256 f678abb9ec4f32ac` pour la transcription du microcode 68000).
+Les lacunes de la 0.7.7 servent uniquement à l’historique. Les hypothèses F sans
 indication de mesure sont à relire manuellement. Un comptage textuel ne vérifie ni la
 source ni le niveau de preuve. Pour changer la référence après revue, utiliser
 `python3 tools/grade_census.py --baseline-tag 0.7.7` avec le tag souhaité.

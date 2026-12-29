@@ -721,6 +721,89 @@ void testHostPort() {
     check("hôte : TXDE", (e.hostPeek8(Dsp56001::ISR) >> 1) & 1, 1);
 }
 
+// [B] DSP56000/DSP56001 UM 1990, tableaux 10-1, 10-4 et 10-5.
+// Les accès DSP passent par le bus X pour déclencher les effets des registres.
+void testHostControl() {
+    using D = Dsp56001;
+    constexpr int pbc = 0xffe0, hcr = 0xffe8, hsr = 0xffe9, data = 0xffeb;
+    for (unsigned mode : {0u, 0x20u, 0x40u, 0x60u}) {
+        for (unsigned req = 0; req < 4; ++req) {
+            if (mode && req == 3) continue;  // combinaison DMA illégale, tableau 10-4
+            Fresh f; auto& d = f.d; auto& c = d.core();
+            c.write_memory(D::X, pbc, 1);
+            d.hostWrite8(D::TXL, 0x12);
+            d.hostWrite8(D::TXL, 0x34);
+            c.write_memory(D::X, data, 0x56789a);
+            c.write_memory(D::X, data, 0xbcdef0);
+            check("HI : deux files pleines", d.hostPeek8(D::ISR) & 7, 1);
+            d.hostWrite8(D::ICR, 0x9c | mode | req);
+            check("HI : INIT auto-effacé, bit 2 réservé", d.hostRead8(D::ICR), 0x18 | mode | req);
+            const bool rx = req & 1, tx = req & 2;
+            check("HI : DMA vu du 68030", d.hostRead8(D::ISR) & 64, mode ? 64 : 0);
+            check("HI : DMA et HF0/HF1 vus du DSP", c.read_memory(D::X, hsr) & 0xf8, mode ? 0x98 : 0x18);
+            check("HI : INIT sélectif, TXDE et TRDY liés", d.hostRead8(D::ISR) & 7,
+                  (rx ? 0 : 1) | (tx ? 6 : 0));
+            check("HI : INIT sélectif, HRDF et HTDE", c.read_memory(D::X, hsr) & 3,
+                  (rx ? 2 : 0) | (tx ? 0 : 1));
+            check("HI : HREQ après INIT", d.hreq(), tx);
+            d.hostWrite8(D::ICR, 0);
+            check("HI : sortie DMA côté hôte", d.hostRead8(D::ISR) & 0xc0, 0);
+            check("HI : sortie DMA côté DSP", c.read_memory(D::X, hsr) & 0xf8, 0);
+            if (!tx) {
+                check("HI : premier mot reçu par le DSP", c.read_memory(D::X, data), 0x12);
+                check("HI : TX libre mais HRX plein", d.hostRead8(D::ISR) & 6, 2);
+                check("HI : second mot reçu par le DSP", c.read_memory(D::X, data), 0x34);
+            }
+            if (!rx) {
+                check("HI : RXM ne libère rien", d.hostRead8(D::RXM), 0x78);
+                check("HI : RXH ne libère rien", d.hostRead8(D::RXH), 0x56);
+                check("HI : RXL libère le premier mot", d.hostRead8(D::RXL), 0x9a);
+                check("HI : RXDF réarmé", d.hostPeek8(D::ISR) & 1, 1);
+                check("HI : RXL suivant", d.hostRead8(D::RXL), 0xf0);
+            }
+            check("HI : au repos", d.hostRead8(D::ISR), 6);
+        }
+    }
+
+    for (int reset = 0; reset < 4; ++reset) {
+        Fresh f; auto& d = f.d; auto& c = d.core();
+        c.write_memory(D::X, pbc, 0xffffff);
+        check("HI : seul BC0 existe", c.read_memory(D::X, pbc), 1);
+        c.write_memory(D::X, hcr, 0x1f);
+        d.hostWrite8(D::IVR, 0x72);
+        d.hostWrite8(D::CVR, 0xff);
+        check("HI : HC et HV", d.hostRead8(D::CVR), 0x9f);
+        d.hostWrite8(D::TXH, 0xa5);
+        d.hostWrite8(D::TXM, 0x5a);
+        d.hostWrite8(D::TXL, 1);
+        c.write_memory(D::X, data, 0x123456);
+        d.hostWrite8(D::ICR, 0x19);
+        check("HI : demande avant reset", d.hreq(), 1);
+        if (reset == 0) c.write_memory(D::X, pbc, 0);
+        if (reset == 1) c.dsp_stop();
+        if (reset == 2) c.dsp_reset();
+        if (reset == 3) d.reset();
+        const bool keep = reset < 2;
+        check("HI : ICR réinitialisé", d.hostPeek8(D::ICR), 0);
+        check("HI : CVR réinitialisé", d.hostPeek8(D::CVR), 0x12);
+        check("HI : HSR réinitialisé", d.peek(D::X, hsr), 2);
+        check("HI : HCR selon reset", d.peek(D::X, hcr), keep ? 0x1f : 0);
+        check("HI : HF2/HF3 selon reset", d.hostPeek8(D::ISR), keep ? 0x1e : 6);
+        check("HI : IVR selon reset", d.interruptVector(), keep ? 0x72 : 0x0f);
+        check("HI : HREQ retombe", d.hreq(), 0);
+        check("HI : RX conservé", d.hostPeek8(D::RXL), 0x56);
+        check("HI : HTX conservé", c.S.dsp_host_htx, 0x123456);
+        check("HI : HRX conservé", c.S.dsp_host_rtx, 0xa55a01);
+        if (!reset) {
+            check("HI : commandes et réception annulées", c.S.interrupt_status &
+                  ((1u << DSP_INTER_HOST_COMMAND) | (1u << DSP_INTER_HOST_RCV_DATA)), 0);
+            c.write_memory(D::X, pbc, 1);
+            d.hostWrite8(D::TXL, 0x42);
+            check("HI : TXH/M conservés", c.read_memory(D::X, data), 0xa55a42);
+        }
+    }
+}
+
 // ---- SSI : mode normal ----------------------------------------------------------
 struct Link final : DspSsiLink {
     int play = 0, frames = 0;
@@ -1503,6 +1586,140 @@ void testBcr() {
 
 // Falcon : broches non reliées ([B] Toolkit Hardware.26). Sans bouclage, rien n'arrive ;
 // [F] RXD au repos → IDLE et une interruption de ligne au repos, une seule.
+// [B] Motorola 1990 § 11.2.2 et fig. 11-20, 23, 26, 28, 33. Pour dater
+// deux accès à un cycle près, avancer le périphérique seul entre deux MOVEP.
+// Le pont TXD→RXD n'existe que sur le banc, pas sur la carte du Falcon.
+void testSciFrames() {
+    using namespace sci;
+    auto advance = [](Dsp56001& d, uint64_t delta) {
+        d.core().S.cycles += delta;
+        d.core().sciRun();
+    };
+    auto start = [](Dsp56001& d, uint16_t scr) {
+        d.core().sciLoopback = true;
+        w(d, SCCR, 0);
+        w(d, SCR, scr);
+        w(d, PCC, 3);
+    };
+    {
+        Fresh f; auto& d = f.d;
+        start(d, 0x342);
+        w(d, STX, 0x66);
+        advance(d, 1280);
+        check("SCI préambule : réveil avant le départ contigu", r(d, SCR) & 64, 0);
+        check("SCI préambule : premier octet reçu", r(d, STX), 0x66);
+    }
+    // § 11.2.2.1.4 : dernier bit transmis, hors parité. STXA ne crée
+    // un neuvième bit qu'en multipoint. Les deux sens sont exercés.
+    for (unsigned mode : {2u, 4u, 5u, 6u}) {
+        for (unsigned direction : {0u, 8u}) {
+            Fresh f; auto& d = f.d;
+            const int duration = mode == 2 ? 640 : 704;
+            start(d, 0x360 | direction | mode);
+            const uint8_t address = direction ? 1 : 0x80;
+            w(d, mode == 6 ? STX : STXA, uint8_t(~address));
+            advance(d, 2 * duration);
+            check("SCI veille : donnée ignorée", r(d, SSR) & 4, 0);
+            check("SCI veille : RWU reste armé", r(d, SCR) & 64, 64);
+            const uint8_t byte = mode == 6 ? 0x34 : address;
+            w(d, mode == 6 ? STXA : STX, byte);
+            advance(d, duration);
+            check("SCI adresse : RWU retombe", r(d, SCR) & 64, 0);
+            check("SCI adresse : RDRF et R8", r(d, SSR) & 0x84, mode == 6 ? 0x84 : 4);
+            check("SCI adresse : premier octet conservé", r(d, STX), byte);
+            check("SCI adresse : R8 survit à la lecture", r(d, SSR) & 128, mode == 6 ? 128 : 0);
+        }
+    }
+    {
+        Fresh f; auto& d = f.d;
+        start(d, 0x0B02);
+        w(d, STX, 0x7B);
+        advance(d, 800);
+        w(d, SCR, 0x0A02);     // RE tombe au milieu de l'octet
+        w(d, STX, 0x42);
+        advance(d, 480);
+        check("SCI RE : réception en cours terminée", r(d, SSR) & 4, 4);
+        check("SCI RE : demande encore active", (d.core().S.interrupt_status >> DSP_INTER_SCI_RCV_DATA) & 1, 1);
+        check("SCI RE : premier mot", r(d, STX), 0x7B);
+        advance(d, 128);
+        w(d, SCR, 0x0B02);
+        advance(d, 512);
+        check("SCI RE : départ manqué", r(d, SSR) & 4, 0);
+        advance(d, 17);
+        w(d, SCR, 0x0A02);
+        w(d, STX, 0x17);
+        advance(d, 46);       // le départ physique est au prochain multiple de 64
+        w(d, SCR, 0x0B02);
+        advance(d, 641);
+        check("SCI RE : validé avant le départ", r(d, STX), 0x17);
+    }
+    {
+        Fresh f; auto& d = f.d;
+        start(d, 0x302);
+        w(d, STX, 0x51);
+        advance(d, 160);
+        w(d, SCR, 0x312);     // impulsion entièrement contenue dans le préambule
+        w(d, SCR, 0x302);
+        std::vector<uint8_t> blob;
+        auto out = StateArchive::saver(blob);
+        d.serialize(out);
+        Fresh restored; auto& e = restored.d;
+        auto in = StateArchive::loader(blob.data(), blob.size());
+        e.serialize(in);
+        e.core().sciLoopback = true;
+        check("SCI BREAK : état relu", out.ok() && in.ok() && in.consumed(), 1);
+        advance(e, 1119);
+        check("SCI BREAK : trame entière avant STX", r(e, SSR) & 7, 0);
+        advance(e, 1);
+        check("SCI BREAK : FE et RDRF", r(e, SSR) & 0x47, 0x44);
+        check("SCI BREAK : octet nul", r(e, STX), 0);
+        advance(e, 64 + 72 - 1);
+        check("SCI BREAK : bit haut avant STX", r(e, SSR) & 2, 0);
+        advance(e, 1);
+        check("SCI BREAK : TDRE après le nouveau départ", r(e, SSR) & 2, 2);
+        advance(e, 640 - 72);
+        check("SCI BREAK : donnée retardée intacte", r(e, STX), 0x51);
+    }
+    for (unsigned mode : {4u, 5u}) {
+        Fresh f; auto& d = f.d;
+        start(d, 0x310 | mode);
+        advance(d, 1408);
+        check("SCI BREAK : parité de zéro", r(d, SSR) & 0x64, mode == 5 ? 0x64 : 0x44);
+        w(d, SCR, 0x300 | mode);
+        advance(d, 703);
+        check("SCI BREAK : pas de débordement anticipé", r(d, SSR) & 16, 0);
+        advance(d, 1);
+        check("SCI BREAK : OR prime sur FE et PE", r(d, SSR) & 0x74, 0x14);
+    }
+    {
+        Fresh f; auto& d = f.d;
+        start(d, 0x300);     // synchrone, horloge du maître arrêtée à vide
+        check("SCI synchrone : pas de préambule", r(d, SSR) & 3, 3);
+        w(d, STX, 0xA1);
+        advance(d, 27);
+        check("SCI synchrone : TDRE attend le bit 1", r(d, SSR) & 2, 0);
+        advance(d, 1);
+        check("SCI synchrone : milieu du bit 1", r(d, SSR) & 2, 2);
+        w(d, STX, 0x42);
+        advance(d, 52);
+        check("SCI synchrone : premier mot", r(d, STX), 0xA1);
+        advance(d, 64);
+        check("SCI synchrone : huit coups sans pause", r(d, STX), 0x42);
+        check("SCI synchrone : pas de FE, PE ou IDLE", r(d, SSR) & 0x68, 0);
+    }
+    {
+        Fresh f; auto& d = f.d;
+        d.core().sciLoopback = true;
+        w(d, SCCR, 0xC000); w(d, SCR, 0x302); w(d, PCC, 3);
+        w(d, STX, 0x36);
+        advance(d, 2048);
+        check("SCI externe : attente du front", r(d, SSR) & 7, 0);
+        w(d, SCCR, 0);
+        advance(d, 1280);
+        check("SCI interne : STX retenu", r(d, STX), 0x36);
+    }
+}
+
 void testSciIdleLine() {
     using namespace sci;
     Fresh f; Dsp56001& d = f.d;
@@ -1518,6 +1735,17 @@ void testSciIdleLine() {
     check("SCI repos : IDLE", (d.peek(Dsp56001::X, SSR) >> 3) & 1, 1);
     check("SCI repos : rien de reçu", (d.peek(Dsp56001::X, SSR) >> 2) & 1, 0);
     check("SCI repos : une interruption IDLE", d.reg(DSP_REG_R1), 1);
+    // Fig. 11-33 : SRIINT précède la validation ILIE.
+    w(d, PCC, 0); w(d, SCR, 0x0146); w(d, PCC, 1);
+    d.runUntil(d.cycles() + 1200);
+    check("SCI repos : réveil sur onze uns", r(d, SCR) & 64, 0);
+    check("SCI repos : ILIE masqué", d.reg(DSP_REG_R1), 1);
+    w(d, SCR, 0x0506);
+    d.runUntil(d.cycles() + 2000);
+    check("SCI repos : demande latente reconnue", d.reg(DSP_REG_R1), 2);
+    w(d, SCR, 0x0106); w(d, SCR, 0x0506);
+    d.runUntil(d.cycles() + 2000);
+    check("SCI repos : aucun second vecteur", d.reg(DSP_REG_R1), 2);
 }
 
 // États hostiles (relecture du 2026-12-04) : sources d'interruption hors domaine, horloge
@@ -1686,6 +1914,7 @@ int testDsp56001() {
     testInterrupts();
     testResetAndBootstrap();
     testHostPort();
+    testHostControl();
     testSsi();
     testSsiErrors();
     testSsiPccAndClock();
@@ -1700,6 +1929,7 @@ int testDsp56001() {
     testSciRegisters();
     testSciTimer();
     testSciTransfer();
+    testSciFrames();
     testSciIdleLine();
     testBcr();
     testHostileStates();

@@ -26,6 +26,7 @@
 #include "util/WorkstationStarter.hpp"
 #include "util/RomProbe.hpp"
 #include "util/Crc32.hpp"
+#include "util/Env.hpp"
 #include <fstream>
 
 #include <algorithm>
@@ -111,6 +112,7 @@ bool testSccZeroCount(); // compteur BRG avant les diviseurs de sortie
 bool testSccRxParity(); // parité reçue visible en bouclage avec mots courts
 int testRtcBank(); // registres de banque indépendants du calendrier
 int testFalconNvram();
+int testTtRtc();
 int testDsp56001(); // DSP56001 du Falcon, cœur nu (tests/dsp56001_logic.cpp)
 int testCrossbar(); // Crossbar du Falcon, hors machine (tests/crossbar_logic.cpp)
 int testVidel();    // VIDEL du Falcon, hors machine (tests/videl_logic.cpp)
@@ -3330,6 +3332,76 @@ static void testYmFixedVolume() {
     // Budget de non-régression sur l'écart constaté, en fraction de pleine échelle.
     // L'article ne donne ni dispersion inter-machine ni incertitude instrumentale.
     checkBool("YM fixed volume: within 0.02 of measured full scale", maxError <= .020, true);
+}
+
+// Trames de longueurs différentes, tampon hôte corrigé de ±8 échantillons.
+// Comparer au générateur avancé en une fois sur la durée physique totale.
+static void testYmFrameClock() {
+    {
+        Machine m(1u << 20, CpuCore::Moira, MachineType::St);
+        m.reconfigure(1u << 20, CpuCore::Moira, MachineType::Ste);
+        checkHex("ST to STE: YM follows SCLK", m.psg.ym250Hz(), 8010613 / 32);
+        m.reconfigure(1u << 20, CpuCore::Moira, MachineType::St);
+        checkHex("STE to ST: YM follows bus", m.psg.ym250Hz(), neost::pacing::busHzExact() / 32);
+    }
+    for (bool ste : {false, true}) {
+        YM2149 ym, ref;
+        int64_t origin = 28;
+        ym.reset();
+        ref.reset();
+        ym.setCycleClock([] { return int64_t(0); }, [&] { return origin; });
+        for (auto* chip : {&ym, &ref}) {
+            if (ste) chip->setClk2Hz(YM2149::kSteClk2Hz);
+            auto set = [&](int reg, int value) {
+                chip->write8(0, uint8_t(reg));
+                chip->write8(2, uint8_t(value));
+            };
+            set(0, 113);
+            set(7, 0x3e);
+            set(8, 15);
+        }
+        ref.tapApplyRegs();
+        std::array<float, 968> pcm{};
+        for (int i = 0; i < 31; ++i) {
+            const int cycles = 160256 - 4 * (i % 3);
+            ym.synthesizeFrame(pcm.data(), i % 2 ? 952 : 968, 48000, cycles);
+            origin += cycles;
+        }
+        const int64_t bus = neost::pacing::busHzExact();
+        ref.tapRaw(int(origin * (ste ? 8010613 : bus) / (32 * bus)));
+        int errors = 0;
+        for (int i = 0; i < 512; ++i)
+            if (ref.tapRaw(1) != ym.tapRaw(1)) ++errors;
+        checkHex(ste ? "STE YM phase follows SCLK across frames"
+                     : "ST YM phase follows bus across frames", errors, 0);
+    }
+}
+
+// [A] Paulo Simoes, 1040 STF de 1986, Atari-Forum p182287 et p190278.
+// tools/check_st_ym_measurements.py recalcule ce témoin depuis psgstrep.tab,
+// indépendamment du chemin registres → mixeur → index du DAC de NeoST.
+static void testYmStReplay() {
+    const char* mixing = neost::env::get("NEOST_YM_MIXING");
+    if (mixing && !std::strcmp(mixing, "model")) return; // modèle alternatif non mesuré
+    YM2149 ym;
+    ym.reset();
+    const auto set = [&](int reg, int value) {
+        ym.write8(0, uint8_t(reg));
+        ym.write8(2, uint8_t(value));
+    };
+    set(7, 0x3f);
+    std::array<uint8_t, 8192> bytes{};
+    for (unsigned i = 0; i < 4096; ++i) {
+        set(8, i & 15);
+        set(9, (i >> 4) & 15);
+        set(10, i >> 8);
+        ym.tapApplyRegs();
+        const auto level = uint16_t(std::lround(65119 * ym.tapRaw(1)));
+        bytes[i * 2] = uint8_t(level >> 8);
+        bytes[i * 2 + 1] = uint8_t(level);
+    }
+    checkHex("YM ST Replay: 4096 measured fixed-level combinations",
+             neost::crc32(bytes.data(), bytes.size()), 0x4b1c5ae4u);
 }
 
 // -----------------------------------------------------------------------------
@@ -7410,6 +7482,8 @@ int main() {
     testCartridgeKey();
     testPortDevices();
     testYmFixedVolume();
+    testYmStReplay();
+    testYmFrameClock();
     testYmEnvelopeShapes();
     testYmEnvelopeRestartEdge();
     testYmAudioBlocks();
@@ -7455,6 +7529,7 @@ int main() {
     if (testSccZeroCount()) ++g_ok; else ++g_fail;
     if (testSccRxParity()) ++g_ok; else ++g_fail;
     if (const int failures = testRtcBank()) g_fail += failures; else ++g_ok;
+    if (const int failures = testTtRtc()) g_fail += failures; else ++g_ok;
     if (const int failures = testFalconNvram()) g_fail += failures; else ++g_ok;
     if (const int failures = testDsp56001()) g_fail += failures; else ++g_ok;
     if (const int failures = testCrossbar()) g_fail += failures; else ++g_ok;

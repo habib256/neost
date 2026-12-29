@@ -184,8 +184,6 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     bus.machine  = machine;         // profil matériel (gating MMIO / bus errors)
     configureBlitterPin(machine);
     mfp.setFalconWiring(machine == MachineType::Falcon);   // GPIP3/5/7 du Falcon (cf. Mfp.hpp)
-    psg.setClk2Hz(machine == MachineType::Falcon ? YM2149::kFalconClk2Hz      // grille du PSG (cf. YM2149.hpp)
-                  : machineIsSte(machine) ? YM2149::kSteClk2Hz : 0);
     glue.memConfig_ = memConfigForBytes(bus.ram.size());   // $FF8001 cohérent (EmuTOS recalcule)
     // Branchement des puces sur le bus (le bus ne possède pas les composants).
     bus.shifter = &shifter;
@@ -976,7 +974,8 @@ int64_t Machine::timerBEdgeCycle(int line, bool startOfLine) {
 
 // [B] MC68901 § 5.1.2 : en mode pulse, TBI autorise le comptage du Timer B. Sur ST, TBI est
 // le DE de la vidéo. [D] Hatari mfp.c:207 @ f0736b24 pour ce câblage. Les fronts reprennent
-// la datation du mode event-count (timerBEdgeCycle), elle-même [D].
+// la datation du mode event-count (timerBEdgeCycle). Sur ST, le décalage de 24 cycles
+// vient de [D] Hatari video.c:316,3187-3189 @ 36a8acf0.
 void Machine::armTbiEdge(int64_t after) {
     for (int line = 0; line < lpf_; ++line) {
         const int64_t start = timerBEdgeCycle(line, true);
@@ -1594,7 +1593,7 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 105; // v105 : préchargement du DMA du STE ; v104 : SCC synchrone bit à bit ; v103 : anti-rebond des manettes en $14 ; v102 : délai de CLI du 6301 ; v101 : SRAM du DSP coupées après RESET ; v100 : verrous VGA de Nova, v99 : écrans fVDI et Nova
+static constexpr uint16_t kStateVersion = 113; // v113 : veille du disque IDE ; v112 : reste du recouvrement DSP ; v111 : parité reçue et D7 MIDI ; v110 : trame SCI et BREAK en attente ; v109 : FIFO de diagnostic RTL8019AS ; v108 : transfert RTC TT annulé par SET ; v107 : RAM et compteur du HD6301 ; v106 : SCR en vol du MFP ; v105 : préchargement du DMA du STE ; v104 : SCC synchrone bit à bit ; v103 : anti-rebond des manettes en $14 ; v102 : délai de CLI du 6301 ; v101 : SRAM du DSP coupées après RESET ; v100 : verrous VGA de Nova, v99 : écrans fVDI et Nova
 // v98 : échéance du front de TAI sur STE et Mega STE
 static bool supportedStateVersion(uint16_t version) {
     return version >= 91 && version <= kStateVersion;
@@ -1882,7 +1881,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     };
     bus.serialize(ar);      mapAt("cpu",     ar.saveSize());
     if (!ar.loading()) cpuSectionBegin_ = ar.saveSize();
-    cpu.serialize(ar, version >= 92, version >= 102); mapAt("sched",   ar.saveSize());
+    cpu.serialize(ar, version >= 92, version >= 102, version >= 112); mapAt("sched",   ar.saveSize());
     if (!ar.loading()) cpuSectionEnd_ = ar.saveSize();
     sched.serialize(ar, machineType_ == MachineType::Falcon ? Scheduler::StateSources::Falcon
                         : machineType_ == MachineType::Tt ? Scheduler::StateSources::Tt
@@ -1919,10 +1918,10 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     if (version >= 94) shifter.serializeCounterWrites(ar);
     if (version >= 95) shifter.serializePixelModel(ar);
     mapAt("mfp",     ar.saveSize());
-    mfp.serialize(ar);
+    mfp.serialize(ar, version >= 106);
     if (machineType_ == MachineType::Tt) {
-        mfpTt.serialize(ar);
-        bus.ttRtc().serialize(ar);
+        mfpTt.serialize(ar, version >= 106);
+        bus.ttRtc().serialize(ar, version >= 108);
     }
     mapAt("psg", ar.saveSize());
     psg.serialize(ar);
@@ -1931,8 +1930,8 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     dmasnd.serialize(ar, version >= 98 || machineType_ == MachineType::Tt);
     mapAt("blitter", ar.saveSize());
     blitter.serialize(ar);  mapAt("ikbd",    ar.saveSize());
-    ikbd.serialize(ar, version >= 96, version >= 102, version >= 103); mapAt("midi",    ar.saveSize());
-    midi.serialize(ar);     mapAt("rtc",     ar.saveSize());
+    ikbd.serialize(ar, version >= 96, version >= 102, version >= 103, version >= 107); mapAt("midi",    ar.saveSize());
+    midi.serialize(ar, version >= 111);     mapAt("rtc",     ar.saveSize());
     rtc.serialize(ar);      mapAt("fdc",     ar.saveSize());
     fdc.serialize(ar, machineType_ == MachineType::Tt, version >= 105);
     mapAt("scc", ar.saveSize());   // inclut l'ACSI
@@ -1946,7 +1945,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
         // « sched ». L'adresse et le compteur du DMA du SCSI sont dans « fdc ».
         mapAt("falcon-dsp", ar.saveSize());
         ar(dspEpoch_);
-        dsp.serialize(ar, version >= 101);
+        dsp.serialize(ar, version >= 101, version >= 110);
         // Horloge du DSP : un repère forgé loin dans le passé ferait exécuter des milliards
         // d'instructions au premier rattrapage. Le retard légitime tient en une trame
         // (rattrapage à la VBL) ; deux secondes de DSP bornent l'absurde seulement.
@@ -1975,7 +1974,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
         }
         psgTap_.serialize(ar);            // v78 : PSG daté de l'ADC du codec
         mapAt("falcon-ide", ar.saveSize());
-        ide.serialize(ar);
+        ide.serialize(ar, version >= 113);
         // Le 5380 et le protocole ; l'identité des disques est dans l'en-tête.
         mapAt("falcon-scsi", ar.saveSize());
         bus.ttScsi.serializeFalcon(ar);
@@ -1992,7 +1991,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     }
     if (ar.loading()) ttAudio_.t1 = sched.now();      // fenêtre audio du TT (hors état)
     mapAt("ne2000", ar.saveSize());
-    ne2000.serialize(ar);   mapAt("usatan",  ar.saveSize());   // NE2000/EtherNEC (v10)
+    ne2000.serialize(ar, version >= 109);   mapAt("usatan",  ar.saveSize());   // NE2000/EtherNEC (v10)
     usatan.serialize(ar);   mapAt("isp1160", ar.saveSize());   // UltraSatan (v12)
     isp1160.serialize(ar);
     ar.arr(keyRoute_);                       // v59 : les BREAK suivent leur MAKE après hotplug

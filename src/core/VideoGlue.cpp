@@ -1055,7 +1055,7 @@ void VideoGlue::updateGlueRes(int line, int lineCycles, int prevRes, int newRes)
     }
     // Bordure ouverte, basse résolution rendue au cycle 12 et non 8 : ligne classique sans scroll fin, autre
     // alignement des plans quand le STE précharge un mot (cf. Shifter::renderGlueFrame). Seule la date du
-    // retour compte, pas la durée : [D-RTL] 0 → 12 et 508 → 12 identiques (tools/run_stcpu_shifter.py).
+    // retour compte, pas la durée : [D-RTL] GSTMCU @ 4a6db7cc, 0 → 12 et 508 → 12 identiques (tools/run_stcpu_shifter.py).
     if (prevRes == 2 && newRes == 0 && lineCycles == LINE_LEFT_LOW_12 && (GL.borderMask & LEFT_OFF)
         && machineIsSte(*machine)) {
         NEOST_F("glue.left_low_12");

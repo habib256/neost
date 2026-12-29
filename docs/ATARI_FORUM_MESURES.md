@@ -460,6 +460,82 @@ testés. `$F0` dépend fortement du seuil. `fronts.tsv` conserve les décomptes 
 [F] Comparer les durées des demi-périodes en balayant la phase des horloges. Le signal
 analogique seul ne permet pas de dater les écritures du CPU.
 
+### Dix contrôles ST et STE du 29 décembre 2026
+
+**Microwire STE** — [B] Addendum Atari du 25 mai 1989, p. 26–27
+(`STE_Developer_Addendum_1989.pdf`, SHA-256 `e7797ba85823faf068e1594878b9ccb064a6cf946117d27686b8c7f16d1de40e`),
+et National Semiconductor, LMC1992 TL/H/10789, décembre 1994, p. 9–10
+(SHA-256 `624a6635a803afa6b3e91e97e2749f2e3a0a62e94aa4a697c877d8475f5dac6c`).
+
+1. Les deux premiers bits sélectionnés portent l’adresse 10. Les neuf derniers portent la donnée.
+2. Chaque champ est contigu. Les 21 placements possibles dans 16 bits sont testés, y compris les espaces entre champs.
+3. Un mot long ne produit qu’une commande. Le test reprend aussi un transfert sauvegardé entre les champs.
+4. Le masque `$C1FF` et la donnée `$8000` donnent `$400`. Le code 0 ouvre l’entrée du YM sur le mélangeur du STE (table I et schéma f. 5). Le DMA reste connecté. Voir [la trace de Pacemaker](STEEM_DIVERGENCES.md#écarté).
+
+**Mémoire CPU** — [B] Atari, *ST Engineering Hardware Specification*, 7 janvier 1986,
+§ 8 p. 25 (PDF 27, SHA-256 `93b1670a4fedd0e8b664a8ab276ea95a229adf95207bc0b5f16e4eb9f10e8efe`),
+*520/1040ST Field Service Manual* C026118-002 rév. B, janvier 1987, PDF 13
+(`2bb10c3c2d0080dfc21d7cab0c5cfd3ad0411793ab533ea715b8f500a66c1da3`),
+*STE Field Service Manual* rév. A § 2.6 p. 7 (archive `56336134c6714785a7a14de8d3cfd96466d28322bb58b29b77fa1ad34a0cf68d`).
+
+5. Les quatre premiers mots restent en ROM. Une lecture longue à `$6` combine le dernier mot ROM et le premier mot RAM.
+6. Sur ST, écrire dans ces quatre mots provoque une erreur de bus même en superviseur. Pour cette limite, la carte mémoire explicite du § 8 prime sur le test de RAM p. 5 qui commence à zéro.
+7. Le banc vérifie aussi la frontière utilisateur à `$800` et la protection des E/S. Ces tests CPU ne déterminent pas le décodage des cycles DMA.
+
+**YM2149** — Exécuter `python3 tools/check_st_ym_measurements.py --replay` avec les archives locales.
+Sans cette option, seuls les témoins et la table sont contrôlés. Le rejeu pilote le programme
+original au clavier, contrôle les périodes imprimées et analyse la voie gauche à 48 kHz.
+Les résultats du rejeu sont des comparaisons, sans verdict automatique sur le signal analogique.
+
+8. [A] Les 816 mots de [ST Replay](#ym2149) donnent les 4 096 triplets par permutation des voies. CRC32 des mots en grand-boutiste dans l’ordre C, B, A (A varie le plus vite) après expansion et via le mélangeur de NeoST, `4b1c5ae4`.
+9. ST, grille interne à un pas pour 32 cycles du bus. Le reste de la division traverse la VBL.
+10. STE, grille à SCLK/32 indépendante du bus. [B] C300780-001 rév. A, 3 octobre 1989, f. 2–3 (`408a1394282157945447ede283a78b96050a256316e296e98b583a75fc1fed05`), et YM2149, septembre 1992, p. 5 (`a4b946bf525fc1a7c6dec9e7662ce2342d3a3c627f980c7c3b1a396df7e91d20`). Le schéma donne le chemin d’horloge. Le calcul utilise la fréquence nominale de NeoST.
+
+Inversions par demi-seconde au seuil de 50 % du 95ᵉ percentile des amplitudes absolues.
+Pour NeoST, trois fenêtres consécutives à partir de 0,25 s après la commande.
+
+| Machine et période | Prise [A] | Avant | Après |
+|---|---:|---|---|
+| STFM / ST `$F1` | 194 | 194, 196, 193 | 194, 194, 194 |
+| STFM / ST `$F2` | 420 | 420, 421, 423 | 420, 420, 420 |
+| STE `$F1` | 252 | 258, 259, 257 | 250, 251, 250 |
+| STE `$F2` | 500 | 509, 510, 509 | 504, 503, 503 |
+
+### Séparer cadence et forme des impulsions
+
+À `$F0`, une impulsion brève suivie d’un long plateau peut franchir le seuil positif
+sans franchir le seuil négatif. Le décompte des inversions reste utile pour comparer
+les formes. Au seuil médian, le ST émulé donne zéro contre 811 dans la prise.
+Après modélisation de U507, le STE donne 11, 11 et 307 contre 959.
+
+Pour contrôler la **cadence**, le script calcule aussi la variation absolue sur
+100 µs (arrondis à l’échantillon le plus proche). Il relève les variations
+dépassant ou égalant 10, 15 ou 20 % du 99ᵉ percentile, puis ignore celles des
+0,5 ms suivantes pour compter les deux flancs ensemble. Cette durée est inférieure
+aux 0,97 ms de la boucle et supérieure à la largeur de l’impulsion courte.
+[A] Les prises STFM et STE de Tattersall donnent chacune **517 impulsions**
+aux trois seuils. NeoST obtient aussi 517 dans chacune des trois fenêtres sur
+les deux modèles. Cela valide le nombre d’impulsions dans ces fenêtres. Leur
+amplitude, leur polarité et leur largeur restent à vérifier à l’oscilloscope.
+
+### Intervalles doubles du STE
+
+[A] Dans `ste_f2.wav`, au seuil de 50 %, 17 intervalles entre inversions dépassent
+1,5 ms. Du début du premier au début du dernier, on compte 489 intervalles,
+dont 16 doubles, soit 505 tours de boucle si chaque intervalle long dure deux tours.
+Le rejeu STE en donne 13 à 14 par demi-seconde, ce qui explique les inversions
+supplémentaires. Le script imprime ces nombres et la distance en tours.
+
+[F] Hypothèse testée à part. La boucle de 1 939 unités de quatre cycles du
+source de Tattersall vaut 242,375 pas quand les horloges sont synchrones.
+Si deux pas de dérive produisent un intervalle double, les 16 écarts observés
+donnent un rapport SCLK/bus de `(242 + 32/505) / 242,375`. À bus nominal,
+cela équivaudrait à environ 8 010 934 Hz. Cet essai donne 501, 500 et 501
+inversions à `$F2`, mais 255 aux trois fenêtres à `$F1` contre 252 mesurées.
+NeoST conserve donc la fréquence nominale. Il faut relever simultanément SCLK,
+CLK2, le bus et la sortie A sur le même STE, y compris au démarrage, pour séparer
+la phase du diviseur, la fréquence des quartz et l’instant de prise en compte des écritures.
+
 ## WD1772 et GLUE
 
 - [D] [Reconstruction du WD1772 d’Olivier Galibert](https://og.kervella.org/wd1772/),

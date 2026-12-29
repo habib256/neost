@@ -152,7 +152,7 @@ int testFalconIde() {
     check("mot 6 : secteurs", id[6], 63);
     check("mot 27 : modèle", id[27], ('N' << 8) | 'e');
     check("mot 47 : MULTIPLE", id[47], 0x8000 | FalconIde::kMaxMultiple);
-    check("mot 49 : LBA", id[49], 0x0200);
+    check("mot 49 : LBA et temporisateur normalisé", id[49], 0x2200);
     check("mot 53 : 54-58 valides", id[53], 1);
     check("mot 60 : capacité LBA", id[60], kSectors);
     check("mot 61", id[61], 0);
@@ -364,6 +364,17 @@ int testFalconIde() {
         check("WRITE MULTIPLE 16 : état pris à DRQ relu", ar.ok(), 1);
     }
     std::vector<uint8_t> bad = blob;
+    // v113 : deux triplets (mode, code de délai, date sur 8 octets)
+    // après les blocs de transfert. L'unité 0 attend encore des données.
+    for (auto [offset, byte] : {std::pair<int, int>{0, 4}, {0, 3}, {1, 0xFE}, {2, 1}}) {
+        auto corrupt = blob;
+        corrupt[corrupt.size() - 20 + offset] = uint8_t(byte);
+        Rig z;
+        z.live = r.live;
+        StateArchive ar = StateArchive::loader(corrupt.data(), corrupt.size());
+        z.ide.serialize(ar);
+        check("état de veille incohérent refusé", ar.ok(), 0);
+    }
     {
         // Phase de l'unité 0 hors domaine : refusée. Octets : contrôle, DRV, RESET-,
         // INTRQ, paire (1 + 4 + 2), puis 8 registres, irq, traduction (2), MULTIPLE, réglages
@@ -523,6 +534,12 @@ int testFalconIde() {
         return r.rd(Rig::CMD);
     };
     const auto srst = [&] { r.wr(Rig::CTL, 0x04); r.wr(Rig::CTL, 0x00); r.run(3000); };
+    // ATA-2 § 7.29 et ATA/ATAPI-4 § 8.37.10. Le disque annonce PIO 2 sans IORDY.
+    for (unsigned mode = 0; mode < 256; ++mode) {
+        const bool ok = mode == 0 || mode == 8 || mode == 9 || mode == 10;
+        check("SET FEATURES 03h : statut", command(3, uint8_t(mode), 0xEF), ok ? 0x50 : 0x51);
+        check("SET FEATURES 03h : erreur", r.rd(Rig::ERR), ok ? 0 : 4);
+    }
     check("SET MULTIPLE 4", command(0, 4, 0xC6), 0x50);
     check("SET FEATURES 66h", command(0x66, 0, 0xEF), 0x50);
     srst();
@@ -566,6 +583,86 @@ int testFalconIde() {
     check("après RESET- : MULTIPLE désactivé", r.rd(Rig::ERR), 0x04);
     r.rd(Rig::CMD);
 
+    // [B] ATA-1 § 9.4 et ATA/ATAPI-4 § 6.8. CHECK POWER MODE
+    // n'est ni un accès au support, ni une relance du temporisateur.
+    const auto power = [&](uint8_t op = 0xE5) {
+        check("CHECK POWER MODE : statut", command(0, 7, op), 0x50);
+        return r.rd(Rig::CNT);
+    };
+    for (int base : {0xE0, 0x94}) {
+        check("STANDBY IMMEDIATE", command(0, 0, base), 0x50);
+        check("CHECK POWER MODE : veille", power(), 0);
+        check("CHECK POWER MODE : veille conservée", power(0x98), 0);
+        check("IDLE IMMEDIATE", command(0, 0, base + 1), 0x50);
+        check("CHECK POWER MODE : réveil", power(), 0xFF);
+        check("STANDBY", command(0, 1, base + 2), 0x50);
+        r.run(6000000);
+        check("STANDBY : attente du support", power(), 0);
+        r.wr(Rig::HEAD, 0xE0); r.wr(Rig::SEC, 0);
+        check("READ VERIFY réveille", command(0, 1, 0x40), 0x50);
+        check("READ VERIFY : actif", power(), 0xFF);
+        r.run(5000000);
+        check("STANDBY : délai après réveil", power(), 0);
+        check("IDLE désactive le délai", command(0, 0, base + 3), 0x50);
+        r.run(6000000);
+        check("IDLE sans délai", power(), 0xFF);
+    }
+    // [B] ATA/ATAPI-4 table 14. Saut d'horloge, sans attente réelle.
+    for (auto [code, seconds] : {std::pair<int,int>{1,5}, {240,1200}, {241,1800},
+                                 {251,19800}, {252,1260}, {253,28800}, {255,1275}}) {
+        check("IDLE programme le délai", command(0, code, 0xE3), 0x50);
+        r.run(int64_t(seconds) * 1000000 - 1000);
+        check("IDLE : avant échéance", power(), 0xFF);
+        r.run(2000);
+        check("IDLE : échéance malgré CHECK", power(), 0);
+    }
+    check("IDLE FEh réservé", command(0, 0xFE, 0xE3), 0x51);
+    check("STANDBY FEh réservé", command(0, 0xFE, 0xE2), 0x51);
+    check("IDLE 5 s", command(0, 1, 0xE3), 0x50);
+    r.run(3000000);
+    check("IDLE IMMEDIATE conserve le délai", command(0, 0, 0xE1), 0x50);
+    r.run(3000000);
+    check("IDLE IMMEDIATE relance le délai", power(), 0xFF);
+    const auto restorePower = [&] {
+        std::vector<uint8_t> saved;
+        auto out = StateArchive::saver(saved);
+        r.ide.serialize(out);
+        r.ide.powerOn();
+        auto in = StateArchive::loader(saved.data(), saved.size());
+        r.ide.serialize(in);
+        check("état de veille relu", in.ok(), 1);
+    };
+    restorePower();
+    r.run(2000000);
+    check("délai repris à la bonne date", power(), 0);
+    check("IDLE désactive la veille", command(0, 0, 0xE3), 0x50);
+    for (int op : {0xE6, 0x99}) {
+        r.wr(Rig::CMD, op);
+        r.run(100);
+        check("SLEEP : Alt Status", r.rd(Rig::CTL), 0x50);
+        check("SLEEP : INTRQ en attente", r.ide.intrq(), 1);
+        restorePower();
+        check("SLEEP : Status acquitte", r.rd(Rig::CMD), 0x50);
+        check("SLEEP : INTRQ relâchée", r.ide.intrq(), 0);
+        restorePower();
+        check("SLEEP : bus relâché", r.rd(Rig::CTL), 0);
+        check("SLEEP : IDENTIFY ignoré", command(0, 0, 0xEC), 0);
+        check("SLEEP : aucune IRQ", r.ide.intrq(), 0);
+        if (op == 0xE6) srst();
+        else { r.ide.setResetLine(true); r.ide.setResetLine(false); r.run(460000); }
+        check("SLEEP : reset vers Standby", power(), 0);
+        check("réveil après reset", command(0, 0, 0xE1), 0x50);
+    }
+
+    // L'échéance peut précéder RESET- sans aucune commande intermédiaire.
+    check("IDLE avant RESET-", command(0, 1, 0xE3), 0x50);
+    r.run(6000000);
+    r.ide.setResetLine(true);
+    r.ide.setResetLine(false);
+    r.run(460000);
+    check("RESET- conserve la veille déjà atteinte", power(), 0);
+    check("retour actif", command(0, 0, 0xE1), 0x50);
+
     // Esclave présent : registres écrits dans les deux unités, sélection par DRV.
     const fs::path img1 = dir / "ide1.raw";
     {
@@ -574,6 +671,16 @@ int testFalconIde() {
     }
     check("montage esclave", r.ide.mount(1, img1.string()), 1);
     r.run(3000);
+    check("maître endormi", command(0, 0, 0xE6), 0x50);
+    r.wr(Rig::HEAD, 0xF0);
+    check("esclave actif pendant SLEEP du maître", power(), 0xFF);
+    check("esclave en veille", command(0, 0, 0xE0), 0x50);
+    r.wr(Rig::HEAD, 0xE0);
+    check("aucun réveil du maître par l'esclave", r.rd(Rig::CMD), 0);
+    srst();
+    check("maître revenu en veille", power(), 0);
+    r.wr(Rig::HEAD, 0xF0);
+    check("esclave toujours en veille", power(), 0);
     r.wr(Rig::HEAD, 0xF0); r.wr(Rig::SEC, 3); r.wr(Rig::CNT, 1);
     r.wr(Rig::CMD, 0x20);
     r.run(100);

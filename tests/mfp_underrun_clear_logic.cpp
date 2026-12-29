@@ -34,6 +34,7 @@ int testMfpUnderrunClear() {
     }
     {
         Scheduler s;Mfp m;m.setScheduler(&s);s.setCallback(Scheduler::SERIAL_TX,[&]{m.onSerialTxEvent();});
+        m.write8(0xFFFA29,0x88); // 8N1, TC à seize fois le débit
         m.write8(0xFFFA2D,1);m.write8(0xFFFA2F,1);s.runTo(s.nextDue());
         // Le TSR suivant commence avec UE ancien encore posé.
         m.write8(0xFFFA2F,2);

@@ -29,10 +29,16 @@ public:
         virtual uint8_t port1(uint16_t columns) = 0;         // colonnes actives (P3 poids faible, P4 poids fort), à 0
         virtual uint8_t port2() = 0;                         // bits 1 et 2 : boutons, actifs à 0
         virtual uint8_t port4(bool gated) = 0;               // directions, actives à 0 ; `gated` : 74LS244 coupé
-        virtual void    txStart(uint8_t v, int64_t cycle) = 0;   // bit de start d'un octet vers l'ACIA
+        virtual void    txStart(uint8_t v, int64_t cycle, int64_t end) = 0; // début et fin en cycles E
     };
     static constexpr std::size_t kRomSize = 4096;
-    static constexpr int64_t kBitCycles = 128;               // E / 128 : 7812,5 bauds à 4 MHz
+    // [B] Hitachi, tables 2-6-1 et 2-6-2 p. 153-154. CC=00 coupe la SCI.
+    // CC=11 attend huit fronts externes par bit, non fournis par la carte émulée.
+    int bitCycles() const {
+        constexpr int rates[] = {16, 128, 1024, 4096};
+        const int cc = (rmcr_ >> 2) & 3;
+        return cc == 1 || cc == 2 ? rates[rmcr_ & 3] : 0;
+    }
 
     explicit Hd6301(Board& board) : board_(board) {}
     void setRom(const uint8_t* rom) { for (std::size_t i = 0; i < kRomSize; ++i) rom_[i] = rom[i]; }
@@ -52,18 +58,25 @@ public:
     uint16_t pc() const { return pc_; }
     uint32_t traps() const { return traps_; }
 
-    template <class Archive> void serialize(Archive& ar, bool withMaskDelay = true) {
+    template <class Archive> void serialize(Archive& ar, bool withMaskDelay = true, bool withTimerRam = true) {
         ar(ram_);
         ar(a_); ar(b_); ar(x_); ar(sp_); ar(pc_); ar(cc_); ar(cycle_); ar(halted_); ar(stacked_);
         ar.arr(ddr_); ar.arr(latch_);
         ar(tcsr_); ar(ocr_); ar(icr_); ar(frcBase_); ar(frcLow_); ar(tcsrRead_);
         ar(rmcr_); ar(trcsr_); ar(rdr_); ar(tdr_); ar(trcsrRead_); ar(txEnd_); ar(lastLow_); ar(traps_);
-        ar.check(cycle_ >= 0 && txEnd_ >= 0 && txEnd_ <= cycle_ + 20 * kBitCycles + 64 && lastLow_ <= cycle_,
+        ar.check(cycle_ >= 0 && txEnd_ >= 0 && txEnd_ - cycle_ <= 20 * 4096 + 64 &&
+                 lastLow_ >= 0 && lastLow_ <= cycle_ && rmcr_ <= 15,
                  "Hd6301: dates");
         if (withMaskDelay) {                                 // v102
             ar(maskUntil_);
             ar.check(maskUntil_ >= 0 && maskUntil_ <= cycle_ + 2, "Hd6301: interrupt mask delay");
         } else maskUntil_ = 0;
+        if (withTimerRam) {                                  // v107
+            ar(ramControl_); ar(frcHigh_); ar(frcPending_); ar(compareHold_);
+            ar.check(!(ramControl_ & 0x3F) && compareHold_ <= 2, "Hd6301: RAM and timer control");
+        } else {
+            ramControl_ = 0x40; frcHigh_ = compareHold_ = 0; frcPending_ = false;
+        }
     }
 
 private:
@@ -108,6 +121,10 @@ private:
     uint8_t  tcsr_ = 0;
     uint16_t ocr_ = 0xFFFF, icr_ = 0;
     int64_t  frcBase_ = 0;
+    uint8_t  ramControl_ = 0x40;                            // STBY et RAME
+    uint8_t  frcHigh_ = 0;                                   // écriture en attente, distincte de la lecture
+    bool     frcPending_ = false;
+    uint8_t  compareHold_ = 0;
     uint8_t  frcLow_ = 0;
     uint8_t  tcsrRead_ = 0;                                  // drapeaux vus par la dernière lecture de TCSR
     uint8_t  rmcr_ = 0, trcsr_ = 0x20, rdr_ = 0, tdr_ = 0;

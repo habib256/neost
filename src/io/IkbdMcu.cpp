@@ -103,9 +103,9 @@ struct Ikbd::Mcu final : Hd6301::Board {
         const uint8_t low = (j0 & 0x0F) ? uint8_t(j0 & 0x0F) : uint8_t(kGray[axis[0].phase] | kGray[axis[1].phase] << 2);
         return uint8_t(~(low | (j1 & 0x0F) << 4));
     }
-    void txStart(uint8_t v, int64_t cycle) override {
+    void txStart(uint8_t v, int64_t /*cycle*/, int64_t end) override {
         if (sentCount == sent.size()) return;                // impossible : une tranche dure moins d'un octet
-        sent[sentCount++] = {v, toBus(cycle + 10 * Hd6301::kBitCycles)};
+        sent[sentCount++] = {v, toBus(end)};
         owner.armMcuDelivery();
     }
 };
@@ -241,13 +241,13 @@ void Ikbd::mcuClock(uint8_t out[6]) const {
     for (int i = 0; i < 6; ++i) out[i] = set ? mcu_->cpu.ram(uint8_t(0x82 + i)) : clock_[i];
 }
 
-void Ikbd::serializeMcu(StateArchive& ar, bool stored, bool withMaskDelay) {
+void Ikbd::serializeMcu(StateArchive& ar, bool stored, bool withMaskDelay, bool withTimerRam) {
     bool present = stored && mcu_ != nullptr;               // avant la v96 : toujours le modèle de commandes
     if (stored) ar(present);
     ar.check(present == (mcu_ != nullptr), "keyboard processor: same ROM setting required");
     if (!present || !mcu_ || !ar.ok()) return;
     Mcu& m = *mcu_;
-    m.cpu.serialize(ar, withMaskDelay);
+    m.cpu.serialize(ar, withMaskDelay, withTimerRam);
     ar(m.sentCount);
     ar.check(m.sentCount <= m.sent.size(), "Ikbd::Mcu::sentCount");
     for (Mcu::Sent& s : m.sent) { ar(s.value); ar(s.due); }

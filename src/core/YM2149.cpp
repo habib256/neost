@@ -248,10 +248,23 @@ void YM2149::updateFromRegs(const uint8_t* r) {
     }
 }
 
+// [B] Atari STE C300780-001 rév. A (3 oct. 1989, SHA-256 408a1394…), f. 5.
+// GIL arrive par R507 sur la seconde section de U507. La contre-réaction
+// R502 (10 kΩ) ∥ C506 (1 nF) donne τ = 10 µs pour un ampli idéal.
+// Réponse normalisée à un palier du DAC de durée T = 32 / 8010613 s.
+// Conserver la tension finale et livrer la moyenne sur T au rééchantillonneur.
+// Coefficients constants pour ne pas dépendre de la libm de l'hôte.
+float YM2149::applySteLowPass250(float x0) {
+    constexpr float end = 0.329324626f;    // 1 − exp(−T/τ)
+    constexpr float mean = 0.175596210f;   // 1 − end · τ/T
+    const float prev = lpf250Y0_;
+    const float delta = x0 - prev;
+    lpf250Y0_ = prev + end * delta;
+    return prev + mean * delta;
+}
+
 // PWMaliasFilter ([D] sound.c:468-494 @ f0736b24) : anti-repliement d'émulateur, signé D. Savinkoff,
 // sans composant du ST qui lui corresponde.
-// ⚠ [B] Schéma STE C300780-001 rév. A (SHA-256 408a1394…), f. 5 : le vrai STE filtre le YM par
-// R502 10 kΩ ∥ C506 1 nF, soit 15,9 kHz au premier ordre (déduit) : écart non corrigé.
 float YM2149::applyPwm250(float x0) {
     float y;
     if (x0 >= lpf250Y0_) {
@@ -289,7 +302,9 @@ void YM2149::doSamples250(int n) {
 
     for (int i = 0; i < n; ++i) {
         const uint16_t tone3 = tick250();
-        float s = useStfLpf_ ? applyLpfStf250(dac[tone3]) : applyPwm250(dac[tone3]);
+        const float x = dac[tone3];
+        const float s = useSteLpf_ ? applySteLowPass250(x)
+                      : useStfLpf_ ? applyLpfStf250(x) : applyPwm250(x);
         buf250_[pos] = s;
         pos = (pos + 1) & YM_BUF_250_MASK;
     }
@@ -372,8 +387,7 @@ void YM2149::ensureMargin(uint32_t sampleRate) {
         doSamples250(margin);
 }
 
-float YM2149::nextResampleWeightedN(uint32_t sampleRate) {
-    const uint32_t intervalFract = uint32_t((uint64_t(ym250Hz()) * 0x10000ULL) / sampleRate);
+float YM2149::nextResampleWeightedN(uint32_t intervalFract) {
     int64_t total = 0;
 
     if (resampleFracN_) {
@@ -417,12 +431,23 @@ void YM2149::synthBlock(const uint8_t* r, float* out, uint32_t frames, uint32_t 
 // Rend `frames` échantillons HÔTE depuis le tampon 250 kHz (rééchantillonnage pondéré).
 // Ne touche PAS aux registres : l'état a déjà été posé par applyRegs.
 void YM2149::renderHost(float* out, uint32_t frames, uint32_t sampleRate,
-                       float dacLevel, int64_t frameCycles) {
+                       float dacLevel, int64_t frameCycles, uint32_t ticks) {
+    if (!frames || !sampleRate) return;
+    // Répartir exactement les pas de la trame en virgule fixe 16.16.
+    // La correction de débit hôte modifie la largeur des fenêtres, jamais
+    // le nombre de pas du PSG. Aucun besoin de générer la trame suivante.
+    const uint32_t step = ticks ? (ticks << 16) / frames
+                                : uint32_t((uint64_t(ym250Hz()) << 16) / sampleRate);
+    const uint32_t extra = ticks ? (ticks << 16) % frames : 0;
+    uint32_t remainder = 0;
     auto event = frameCycles > 0 ? events_.cbegin() : events_.cend();
     const auto end = events_.cend();
     for (uint32_t i = 0; i < frames; ++i) {
-        ensureMargin(sampleRate);
-        float s = nextResampleWeightedN(sampleRate);
+        if (!ticks) ensureMargin(sampleRate);
+        remainder += extra;
+        const bool carry = remainder >= frames;
+        if (carry) remainder -= frames;
+        float s = nextResampleWeightedN(step + carry);
         // DAC du port parallèle (Pro Sound Designer) : son propre bloc DC (même pôle
         // que le HPF YM), amorcé au branchement — pas d'échelon —, puis le fader.
         if (portBDac_) {
@@ -482,12 +507,34 @@ void YM2149::synthesizeFrame(float* out, uint32_t frames, uint32_t sampleRate, i
     // le rééchantillonneur pondéré (nextResampleWeightedN) fait ensuite sa moyenne, et le
     // flux est FILTRÉ au lieu d'être décimé. C'est aussi ce que fait Hatari, qui applique
     // les écritures à la frontière 250 kHz (Sound_Update avant Sound_WriteReg, [D] psg.c:342,367 @ f0736b24).
-    const uint32_t n250 = sampleRate ? uint32_t(uint64_t(frames) * ym250Hz() / sampleRate) : 0;
+    // ST et STE : conserver la phase du diviseur entre trames. [B] Horloges
+    // décrites dans YM2149.hpp. [A] Contrôle de fréquence par Sync-Square
+    // (docs/ATARI_FORUM_MESURES.md). La phase au démarrage reste une convention.
+    const int64_t origin = frameClock_ ? frameClock_() : -1;
+    const int64_t bus = neost::pacing::busHzExact();
+    const int64_t num = clk2Hz_ == kSteClk2Hz ? kSteSclkHz : bus;
+    const int64_t den = 32 * bus;
+    const int64_t phase = (origin % den) * num % den;
+    const auto tick = [&](int64_t cycle) { return (phase + cycle * num) / den; };
+    const int64_t budget = origin >= 0 && frameCycles < 32LL * YM_BUF_250_SIZE
+        ? tick(frameCycles) : 0;
+    const bool timed = frames && sampleRate && budget >= frames && budget < YM_BUF_250_SIZE;
+    const uint32_t n250 = timed ? uint32_t(budget)
+        : sampleRate ? uint32_t(uint64_t(frames) * ym250Hz() / sampleRate) : 0;
+    if (timed) {
+        // Aucun reliquat entre deux trames complètes. Écarter la marge
+        // anticipée d'un ancien état ou du mode de synthèse par blocs.
+        buf250Rd_ = buf250Wr_;
+        resampleFracN_ = 0;
+    }
+    const auto eventTick = [&](uint32_t cycle) {
+        if (cycle >= frameCycles) return n250;
+        return timed ? uint32_t(tick(cycle)) : uint32_t(int64_t(cycle) * n250 / frameCycles);
+    };
     applyRegs(audioRegs_.data());
     uint32_t gen = 0;
     for (const RegEvent& e : events_) {
-        uint32_t off = uint32_t(int64_t(e.cycle) * n250 / frameCycles);
-        if (off > n250) off = n250;
+        const uint32_t off = eventTick(e.cycle);
         if (off > gen) { doSamples250(int(off - gen)); gen = off; }
         const int reg = e.reg & 15;
         audioRegs_[reg] = e.val;
@@ -508,7 +555,7 @@ void YM2149::synthesizeFrame(float* out, uint32_t frames, uint32_t sampleRate, i
         for (const RegEvent& e : events_) {
             if (int64_t(e.cycle) != lastCyc) { ++inst; lastCyc = int64_t(e.cycle); }
             const uint32_t oh = uint32_t(int64_t(e.cycle) * frames / frameCycles);
-            const uint32_t oq = uint32_t(int64_t(e.cycle) * n250 / frameCycles);
+            const uint32_t oq = eventTick(e.cycle);
             if (oh != lastH) { ++dh; lastH = oh; }
             if (oq != lastQ) { ++dq; lastQ = oq; }
         }
@@ -529,6 +576,6 @@ void YM2149::synthesizeFrame(float* out, uint32_t frames, uint32_t sampleRate, i
                         fr, events_.size(), inst, dh, dq, lt32, lt64, ge64);
       } }
     if (gen < n250) doSamples250(int(n250 - gen));
-    renderHost(out, frames, sampleRate, initialDacLevel, frameCycles);
+    renderHost(out, frames, sampleRate, initialDacLevel, frameCycles, timed ? n250 : 0);
     events_.clear();
 }

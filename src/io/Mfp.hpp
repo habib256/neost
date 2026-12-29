@@ -126,7 +126,7 @@ public:
     // [B] MC68901 Jan. 1984 Fig. 5-3 p. 5-6/5-7 : fige le compteur vivant,
     // y compris sa dernière valeur 1 (divergence Hatari documentée dans Mfp.cpp).
     // tickLatched (arrêt par TxCR = 0) : un décompte déjà engagé par le prescaler a lieu
-    // quand même ([D] RTL MiSTery, cf. Mfp.cpp).
+    // quand même ([D] MiSTery mfp_timer.v:145-177 @ a00deb5, cf. Mfp.cpp).
     void    storeStoppedCounter(int timer, int64_t when, bool tickLatched = false);
     // Référence du compteur (backing store) d'un timer.
     uint8_t& timerCounterRef(int timer);
@@ -247,7 +247,7 @@ public:
     // [F] Écrasement : fiche muette, tranché par une écriture UDR à BE=0 sur vrai MFP.
     // Le transport sans Scheduler conserve le raccourci instantané des fixtures.
     void onSerialTxEvent();
-    void serialize(StateArchive& ar) {
+    void serialize(StateArchive& ar, bool hasSyncFill = true) {
         // --- Registres d'interruption exposés au débogueur (publics) -----------------
         ar(gpip); ar(aer); ar(ddr);
         if (secondTtMfp_) ar(ttGpipInput_);
@@ -343,7 +343,7 @@ public:
         }
         ar(serialTxBusy_); ar(serialTxFull_); ar(serialTxUnderrun_); ar(serialTxEnd_);
         ar(serialTxKind_);
-        ar.check(serialTxKind_ <= 2, "Mfp::serialTxKind_");
+        ar.check(serialTxKind_ <= (hasSyncFill ? 3 : 2), "Mfp::serialTxKind_");
         ar.check(serialTxKind_ == 0 || serialTxBusy_, "Mfp::serialTxKind_ sans échéance");
         ar(serialTxByte_); ar(serialTxHolding_);
         ar(serialTxCycle_); ar(serialTxRemainder_); ar(serialTxDivisor_);
@@ -664,7 +664,7 @@ public:
     bool serialTxBusy_ = false, serialTxFull_ = false;
     bool serialTxUnderrun_ = false, serialTxEnd_ = false;
     uint8_t serialTxByte_ = 0, serialTxHolding_ = 0;
-    uint8_t serialTxKind_ = 0; // 0=donnée, 1=BREAK, 2=stop fin BREAK
+    uint8_t serialTxKind_ = 0; // 0=donnée, 1=BREAK, 2=stop fin BREAK, 3=SCR synchrone
     int64_t serialTxCycle_ = 0, serialTxRemainder_ = 0;
     int serialTxDivisor_ = 1;
     int64_t serialTxFrameClearCycle_ = 0; // seuil potentiel de la trame TSR courante

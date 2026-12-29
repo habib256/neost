@@ -1,6 +1,7 @@
 // [D] Hatari sound.c:439-440, 1046 @ f0736b24 : filtre C10 du STF à 7,7 et 2,1 kHz, bruit R6=0 mesuré égal à R6=1.
 #include "core/YM2149.hpp"
 #include <algorithm>
+#include <cmath>
 #include <cstdio>
 #include <vector>
 
@@ -42,6 +43,34 @@ std::vector<float> parallelPulse(bool pulse) {
     return out;
 }
 
+// Palier de 64 pas suivi de 64 pas au repos. Vérifier les deux fronts
+// par intégration analytique de la réponse RC sur chaque intervalle.
+bool steStepResponse() {
+    YM2149 psg;
+    psg.reset();
+    psg.setHpfBypass(true);
+    psg.setSteLowPass(true);
+    psg.setClk2Hz(YM2149::kSteClk2Hz);
+    int64_t cycle = 0;
+    psg.setCycleClock([&] { return cycle; });
+    setReg(psg, 7, 0x3f);
+    setReg(psg, 8, 15);
+    cycle = 64 * 32;
+    setReg(psg, 8, 0);
+    float samples[128];
+    psg.synthesizeFrame(samples, 128, psg.ym250Hz(), 128 * 32);
+    const double high = samples[63];
+    if (high <= 0) return false;
+    const double dt = 32.0 / YM2149::kSteSclkHz;
+    const double tau = 10000.0 * 1e-9;
+    for (int i = 0; i < 64; ++i) {
+        const double decay = tau / dt * (std::exp(-i * dt / tau) - std::exp(-(i + 1) * dt / tau));
+        if (std::abs(samples[i] - high * (1 - decay)) > 2.0 / 32768 ||
+            std::abs(samples[i + 64] - high * decay) > 2.0 / 32768) return false;
+    }
+    return true;
+}
+
 float swing(const std::vector<float>& s) {
     const auto first = s.begin() + 4096;   // le filtre et le rééchantillonneur sont établis
     const auto [lo, hi] = std::minmax_element(first, s.end());
@@ -54,6 +83,7 @@ bool testYmC10Noise() {
     auto check = [&](bool ok, const char* name) {
         if (!ok) { ++failures; std::fprintf(stderr, "[ym-c10-noise] FAIL %s\n", name); }
     };
+    check(steStepResponse(), "STE YM: U507 rise and fall, 10 us time constant");
     check(render(0, true, false, 1) == render(1, true, false, 1), "noise: R6=0 renders like R6=1");
     check(render(0, true, false, 1) != render(2, true, false, 1), "noise: R6=2 differs from R6=1");
     // Ton à 10,4 kHz, au-dessus des deux coupures : C10 l'écrase. Avec les coefficients 44,1 kHz appliqués

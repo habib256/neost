@@ -126,10 +126,24 @@ int testCdRom() {
         check("INQUIRY ATAPI : ANSI 0, ATAPI 2, format 1", inq[2] << 8 | inq[3], 0x0021);
         check("INQUIRY : allocation 5", run(atapi, {0x12, 0, 0, 0, 5, 0}).size(), 5);
         check("INQUIRY EVPD refusé", (run(scsi, {0x12, 1, 0, 0, 36, 0}), sense(scsi)), 0x052400);
+        check("INQUIRY ATAPI : champs réservés ignorés",
+              run(atapi, {0x12, 0xFF, 0x5A, 0xFF, 36, 0}) == inq, 1);
+        run(scsi, {0x12, 0, 0x5A, 0, 36, 0});
+        check("INQUIRY SCSI : page sans EVPD", sense(scsi), 0x052400);
         // Capacité, lectures.
         auto cap = run(scsi, {0x25, 0, 0, 0, 0, 0, 0, 0, 0, 0});
         check("READ CAPACITY : dernier LBA", cap[3], kBlocks - 1);
         check("READ CAPACITY : 2048", cap[6] << 8 | cap[7], 2048);
+        check("CAPACITY ATAPI : champs réservés ignorés",
+              run(atapi, {0x25, 1, 0, 0, 0, 3, 0, 0, 1, 0}) == cap, 1);
+        for (unsigned field : {1u, 2u, 3u, 4u, 5u, 8u}) {
+            uint8_t c[10] = {0x25};
+            c[field] = 1;
+            scsi.execute(c, 10);
+            check("CAPACITY SCSI : option non gérée", sense(scsi), 0x052400);
+        }
+        check("CAPACITY SCSI : bits réservés ignorés",
+              run(scsi, {0x25, 0x1E, 0, 0, 0, 0, 0xFF, 0, 0xFE, 0}) == cap, 1);
         auto data = run(scsi, {0x28, 0, 0, 0, 0, 3, 0, 0, 2, 0});
         check("READ(10) : 2 blocs", data.size(), 4096);
         check("READ(10) : bloc 3", data[0] == pat(3, 0) && data[2047] == pat(3, 2047), 1);
@@ -199,6 +213,117 @@ int testCdRom() {
               (long long)ms[30] << 32 | (long long)ms[36] << 24 | ms[37] << 16 | ms[38] << 8 | ms[39], 0x0401FF02FF);
         run(scsi, {0x1A, 0, 0xC1, 0, 255, 0});
         check("MODE SENSE valeurs sauvées : refusé", sense(scsi), 0x053900);
+        // SFF-8020i rév. 2.6 § 10.8.4–6. Réinjecter les pages réellement
+        // annoncées en faisant varier un seul paramètre à chaque essai.
+        const auto select = [&](const std::vector<uint8_t>& list, uint8_t flags = 0) {
+            const uint8_t c[12] = {0x55, flags, 0, 0, 0, 0, 0, uint8_t(list.size() >> 8), uint8_t(list.size())};
+            atapi.execute(c, 12);
+            if (atapi.dataOut()) {
+                for (uint32_t i = 0; i < list.size(); ++i) atapi.dataOutByte(i, list[i]);
+                atapi.endDataOut();
+            }
+            return atapi.status() == CdRom::kGood ? 0 : sense(atapi);
+        };
+        const auto modes = [&](uint8_t code) {
+            return run(atapi, {0x5A, 0, code, 0, 0, 0, 0, 0, 128, 0, 0, 0});
+        };
+        check("SELECT vide", select({}), 0);
+        check("SELECT SP sans sauvegarde", select({}, 1), 0x052400);
+        modes(0xCE);
+        check("SENSE valeurs sauvées", sense(atapi), 0x053900);
+        for (unsigned len = 1; len < 8; ++len)
+            check("SELECT en-tête tronqué", select(std::vector<uint8_t>(len)), 0x051A00);
+        const auto original = modes(0x0E);
+        const auto mask = modes(0x4E);
+        check("masque SOTC seul", mask.at(10), 2);
+        auto audio = original;
+        audio[17] = 0x65;
+        audio[10] |= 2;
+        for (unsigned len = 9; len < audio.size(); ++len)
+            check("SELECT page tronquée", select(std::vector<uint8_t>(audio.begin(), audio.begin() + len)), 0x051A00);
+        auto invalid = audio;
+        invalid[10] &= ~4;
+        check("SELECT Immed fixe", select(invalid), 0x052600);
+        invalid = audio;
+        invalid[15] = 74;
+        check("SELECT cadence fixe", select(invalid), 0x052600);
+        invalid = audio;
+        invalid.insert(invalid.end(), {0x01, 0x06});
+        check("SELECT page suivante incomplète", select(invalid), 0x051A00);
+        check("SELECT tronqué sans effet", modes(0x0E) == original, 1);
+        for (uint8_t page : {0x01, 0x0D, 0x0E}) {
+            auto bad = modes(page);
+            --bad[9];
+            bad.pop_back();
+            check("SELECT longueur différente de SENSE", select(bad), 0x052600);
+        }
+        check("SELECT capacités en lecture seule", select(modes(0x2A)), 0x052600);
+        for (uint8_t code : {0x3F, 0x23}) {
+            invalid = audio;
+            invalid.insert(invalid.end(), {code, 0x00});
+            check("SELECT page non prise en charge", select(invalid), 0x052600);
+            check("SELECT refus sans effet", modes(0x0E) == original, 1);
+        }
+        for (uint8_t page : {0x01, 0x0D}) {
+            auto fixed = modes(page);
+            check("SELECT page fixe à l’identique", select(fixed), 0);
+            fixed[page == 1 ? 11 : 13] ^= 1;
+            check("SELECT page fixe modifiée", select(fixed), 0x052600);
+        }
+        // Les bits réservés ne participent pas à la comparaison.
+        audio[8] |= 0x80;
+        audio[11] = 0xFF;
+        audio[16] |= 0xF0;
+        check("SELECT champs réservés ignorés", select(audio), 0);
+        const auto applied = modes(0x0E);
+        check("SELECT volume et SOTC", applied.at(10) << 8 | applied.at(17), 0x0665);
+        check("SELECT préserve les valeurs par défaut", modes(0x8E) == original, 1);
+        check("SELECT restauration", select(original), 0);
+        const auto door = [&](CdRom& cd) {
+            const auto response = run(cd, {0xBD, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0});
+            return response.size() == 8 ? (response[1] >> 4) & 1 : -1;
+        };
+        check("tiroir fermé avec disque de données", modes(1).at(2), 1);
+        run(atapi, {0x1B, 0, 0, 0, 2, 0});
+        check("tiroir ouvert", modes(1).at(2), 0x71);
+        run(atapi, {0x1B, 0, 0, 0, 3, 0});
+        // INQUIRY conserve la notification. REQUEST SENSE peut la prendre
+        // directement. Une seconde commande de fermeture ne la renouvelle pas.
+        run(atapi, {0x12, 0, 0, 0, 36, 0});
+        check("rechargement ATAPI : notification conservée", sense(atapi), 0x062800);
+        check("tiroir refermé", modes(1).at(2), 1);
+        run(atapi, {0x1B, 0, 0, 0, 3, 0});
+        check("fermeture sans transition", sense(atapi), 0);
+        CdRom emptyAtapi(CdRom::Transport::Atapi);
+        emptyAtapi.powerOn();
+        run(emptyAtapi, {0x00, 0, 0, 0, 0, 0});
+        sense(emptyAtapi);
+        check("tiroir fermé vide", run(emptyAtapi, {0x5A, 0, 1, 0, 0, 0, 0, 0, 64, 0}).at(2), 0x70);
+        check("mécanisme fermé vide", door(emptyAtapi), 0);
+        run(emptyAtapi, {0x1E, 0, 0, 0, 1, 0});
+        run(emptyAtapi, {0x1B, 0, 0, 0, 2, 0});
+        check("éjection verrouillée à vide", sense(emptyAtapi), 0x025302);
+        check("tiroir vide resté fermé", door(emptyAtapi), 0);
+        run(emptyAtapi, {0x1E, 0, 0, 0, 0, 0});
+        run(emptyAtapi, {0x1B, 0, 0, 0, 2, 0});
+        check("mécanisme ouvert vide", door(emptyAtapi), 1);
+        check("tiroir ouvert vide", run(emptyAtapi, {0x5A, 0, 1, 0, 0, 0, 0, 0, 64, 0}).at(2), 0x71);
+        run(emptyAtapi, {0x1B, 0, 0, 0, 3, 0});
+        check("fermeture vide sans notification", sense(emptyAtapi), 0);
+        check("mécanisme refermé vide", door(emptyAtapi), 0);
+        // Le descripteur SCSI se place entre l’en-tête et les pages.
+        for (bool ten : {false, true}) {
+            for (unsigned bd : {4u, 8u}) {
+                const unsigned len = (ten ? 8 : 4) + 4;
+                uint8_t c[10] = {uint8_t(ten ? 0x55 : 0x15), 0x10};
+                c[ten ? 8 : 4] = uint8_t(len);
+                scsi.execute(c, ten ? 10 : 6);
+                for (unsigned i = 0; i < len; ++i)
+                    scsi.dataOutByte(i, i == (ten ? 7u : 3u) ? uint8_t(bd) : 0);
+                scsi.endDataOut();
+                check("SELECT descripteur invalide ou tronqué", sense(scsi), bd == 4 ? 0x052600 : 0x051A00);
+            }
+        }
         // MODE SELECT(6) en SCSI : longueur de bloc de 512 refusée, 2048 acceptée.
         for (uint32_t length : {512u, 2048u}) {
             const uint8_t c[6] = {0x15, 0x10, 0, 0, 12, 0};
@@ -224,7 +349,9 @@ int testCdRom() {
         check("tiroir ouvert : NOT READY, MEDIUM NOT PRESENT", sense(scsi), 0x023A00);
         run(scsi, {0x1B, 0, 0, 0, 3, 0});
         run(scsi, {0x00, 0, 0, 0, 0, 0});
-        check("rechargé par l'invité : prêt", scsi.status(), CdRom::kGood);
+        check("rechargement SCSI : UNIT ATTENTION", sense(scsi), 0x062800);
+        run(scsi, {0x00, 0, 0, 0, 0, 0});
+        check("rechargé par l’invité : prêt après notification", scsi.status(), CdRom::kGood);
         // LUN 1 : absent.
         inq = run(scsi, {0x12, 0x20, 0, 0, 36, 0});
         check("INQUIRY LUN 1 : qualificateur 011b", inq.size() ? inq[0] : -1, 0x7F);
@@ -434,6 +561,83 @@ int testCdRom() {
         check("PLAY AUDIO TRACK INDEX : en lecture", scsi.audioActive() && scsi.audioLbaAt(now) == 20, 1);
         run(atapi, {0x48, 0, 0, 0, 2, 1, 0, 2, 99, 0, 0, 0});
         check("PLAY AUDIO TRACK INDEX refusé en ATAPI", sense(atapi), 0x052000);
+        // [B] MMC table 39. Le cache d’un secteur doit aussi tenir compte
+        // des champs demandés, même si deux réponses ont la même taille.
+        for (CdRom* drive : {&atapi, &scsi}) {
+            auto user = run(*drive, {0x28, 0, 0, 0, 1, 0x0E, 0, 0, 1, 0});
+            auto raw = run(*drive, {0xBE, 8, 0, 0, 1, 0x0E, 0, 0, 1, 0xF8, 0, 0});
+            check("même LBA : READ puis READ CD brut", raw.size() == 2352 && raw[1] == 0xFF
+                  && raw[16] == pat(1000, 0) && raw.back() == 0xEC, 1);
+            auto hdr = run(*drive, {0xBE, 8, 0, 0, 1, 0x0E, 0, 0, 1, 0xA0, 0, 0});
+            auto q = run(*drive, {0xBE, 8, 0, 0, 1, 0x0E, 0, 0, 1, 0, 2, 0});
+            check("même LBA : synchro puis Q de 16 octets", hdr.size() == 16 && hdr[1] == 0xFF
+                  && q.size() == 16 && q[0] == 0x41 && q[1] == 4, 1);
+            check("même LBA : Q puis READ", run(*drive, {0x28, 0, 0, 0, 1, 0x0E, 0, 0, 1, 0}) == user, 1);
+            const auto current = [&] {
+                return run(*drive, {0xBE, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 1, 0, 2, 0});
+            };
+            run(*drive, {0x45, 0, 0, 0, 0, 20, 0, 0, 75, 0});
+            now += kUps / 2;
+            q = current();
+            check("READ CD Q courant : position à 0,5 s", q.size() == 16 && q[1] == 2
+                  && q[5] == 37 && q[8] == 2 && q[9] == 57, 1);
+            now += kUps / 5;
+            q = current();
+            check("READ CD Q courant : lecture continue", q.size() == 16 && q[9] == 72 && drive->audioActive(), 1);
+            run(*drive, {0xBE, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 1, 0x10, 2, 0});
+            check("READ CD données : FFFFFFFFh hors disque", sense(*drive), 0x052100);
+            now += kUps;
+            current();
+            check("READ CD Q après fin : FFFFFFFFh hors disque", sense(*drive), 0x052100);
+        }
+        // [B] MMC tables 34 et 45, SFF table 93. Le bit 0 n'est
+        // RelAdr que pour READ CD en SCSI.
+        for (auto* drive : {&scsi, &atapi}) {
+            const auto rel = run(*drive, {0xBE, 1, 0, 0, 0, 0, 0, 0, 1, 0x10, 0, 0});
+            check("READ CD RelAdr : taille", rel.size(), drive == &scsi ? 0 : 2048);
+            if (drive == &scsi) check("READ CD RelAdr SCSI", sense(*drive), 0x052400);
+        }
+        // [B] MMC tables 31 et 34. Le modèle sans forme ne doit
+        // jamais livrer 2 336 octets pour une demande de forme XA.
+        for (int size : {2336, 2352}) {
+            std::ofstream(dir / "m2.bin", std::ios::binary) << std::string(size, 'X');
+            std::ofstream(dir / "m2.cue") << "FILE \"m2.bin\" BINARY\n  TRACK 01 MODE2/"
+                                         << size << "\n    INDEX 01 00:00:00\n";
+            CdRom drive(CdRom::Transport::Scsi);
+            check("Mode 2 accepté", drive.insert((dir / "m2.cue").string()), 1);
+            drive.powerOn();
+            sense(drive); // acquitter le changement de support
+            for (uint8_t type : {0, 3, 4, 5}) {
+                const auto data = run(drive, {0xBE, uint8_t(type << 2), 0, 0, 0, 0, 0, 0, 1, 0x10, 0, 0});
+                check("READ CD mode 2 sans forme", data.size(), type < 4 ? 2336 : 0);
+                if (type >= 4) check("READ CD forme XA incompatible", sense(drive), 0x056400);
+            }
+        }
+        // [B] MMC rév. 10A table 39 p. 39. Index = octet 9 >> 3.
+        // −1 indique une combinaison interdite. Les résultats audio
+        // valent un secteur entier pour chaque sélection non vide admise.
+        constexpr int mode1Bytes[32] = {
+               0,   -1, 2048, 2336,    4,   -1, 2052, 2340,
+               0,   -1, 2048, 2336,    4,   -1, 2052, 2340,
+              -1,   -1,   -1,   -1,   16,   -1, 2064, 2352,
+              -1,   -1,   -1,   -1,   16,   -1, 2064, 2352
+        };
+        for (unsigned i = 0; i < 32; ++i) {
+            const uint8_t fields = uint8_t(i << 3);
+            for (bool audioTrack : {false, true}) {
+                const int expected = !audioTrack ? mode1Bytes[i] : !i ? 0
+                    : (i == 1 || i == 16 || i == 17) ? -1 : 2352;
+                const auto bytes = run(atapi, {0xBE, 0, 0, 0, uint8_t(audioTrack ? 0 : 1),
+                                               uint8_t(audioTrack ? 21 : 14), 0, 0, 1, fields, 0, 0});
+                if (expected < 0) {
+                    check("READ CD sélection interdite : pas de transfert", bytes.size(), 0);
+                    check("READ CD sélection interdite : champ de CDB", sense(atapi), 0x052400);
+                } else {
+                    check("READ CD sélection valide", atapi.status(), CdRom::kGood);
+                    check("READ CD taille selon les champs", bytes.size(), expected);
+                }
+            }
+        }
         // READ CD : secteur audio brut, sous-canal Q, secteur de données brut.
         auto cd = run(atapi, {0xBE, 0x04, 0, 0, 0, 21, 0, 0, 1, 0x10, 0x02, 0});
         check("READ CD audio + Q : 2352 + 16", cd.size(), 2368);
@@ -533,6 +737,10 @@ int testCdRom() {
               (run(scsi, {0x28, 0, 0, 0, 0, 19, 0, 0, 2, 0}).size() << 8) | uint8_t(scsi.senseKey()), 2048 << 8 | 8);
         check("READ CD à cheval : un bloc audio", run(atapi, {0xBE, 0, 0, 0, 1, 0x0D, 0, 0, 3, 0x10, 0, 0}).size(), 2352);
         check("READ CD à cheval : ILLEGAL MODE, bloc 270", infoOf(atapi), 0x8005640ELL);
+        check("READ CD SCSI à cheval : un bloc audio", run(scsi, {0xBE, 0, 0, 0, 1, 0x0D, 0, 0, 3, 0x10, 0, 0}).size(), 2352);
+        check("READ CD SCSI à cheval : erreur MMC au bloc 270", infoOf(scsi), 0x8005640ELL);
+        run(scsi, {0xB9, 0x09, 0, 0, 2, 21, 0, 2, 22, 0x10, 0, 0});
+        check("READ CD MSF SCSI : mode 1 sur audio, bit réservé ignoré", sense(scsi), 0x056400);
         // Commandes qui arrêtent la lecture audio ([B] SFF table 74, p. 127, PDF 141).
         const auto play = [&] { run(atapi, {0x45, 0, 0, 0, 0, 30, 0, 0, 100, 0, 0, 0}); return atapi.audioActive(); };
         check("lecture audio lancée", play(), 1);
@@ -677,10 +885,37 @@ int testCdRom() {
         check("mot 82 : PACKET, DEVICE RESET, NOP", id[82], 0x4210);
         check("IDENTIFY PACKET : fin", r.rd(IdeRig::CMD), 0x40);
 
+        // ATA/ATAPI-4 § 8.37, tables 19 et 20. Vérifier également la reprise
+        // après ABRT, la levée de l’interruption et son acquittement par Status.
+        const auto featureCommand = [&](uint8_t feature, uint8_t count, bool ok) {
+            r.wr(IdeRig::ERR, feature);
+            r.wr(IdeRig::CNT, count);
+            r.wr(IdeRig::CMD, 0xEF);
+            r.run(100);
+            check("SET FEATURES : INTRQ", r.ide.intrq(), 1);
+            check("SET FEATURES : statut", r.rd(IdeRig::CMD), ok ? 0x40 : 0x41);
+            check("SET FEATURES : acquittement", r.ide.intrq(), 0);
+            check("SET FEATURES : erreur", r.rd(IdeRig::ERR), ok ? 0 : 4);
+        };
+        for (unsigned mode = 0; mode < 256; ++mode)
+            featureCommand(3, uint8_t(mode), mode == 0 || mode == 8 || mode == 9 || mode == 10);
+        for (uint8_t feature : {0x02, 0x82, 0x55, 0xAA}) featureCommand(feature, 0, false);
+        featureCommand(3, 0, true);
+
+        // Mot 82 bit 3 nul : la gestion du moteur se fait par paquet.
+        for (uint8_t cmd : {0xE0, 0xE1, 0xE2, 0xE3, 0xE5, 0xE6, 0x94, 0x95, 0x96, 0x97, 0x98, 0x99}) {
+            r.wr(IdeRig::CMD, cmd);
+            r.run(100);
+            check("énergie ATA sur CD : INTRQ", r.ide.intrq(), 1);
+            check("énergie ATA sur CD : CHK", r.rd(IdeRig::CMD), 0x41);
+            check("énergie ATA sur CD : ABRT", r.rd(IdeRig::ERR), 4);
+        }
         // Un paquet : PACKET, attente de DRQ sans INTRQ, 6 mots, puis phase(s) et statut.
         struct Result { int status, error, reason, intrqs, chunks; std::vector<uint8_t> data; };
-        const auto packet = [&](std::initializer_list<uint8_t> cdb, uint16_t limit, uint8_t feature = 0) {
+        const auto packet = [&](std::initializer_list<uint8_t> cdb, uint16_t limit, uint8_t feature = 0,
+                                const std::vector<uint8_t>& out = {}) {
             Result res{0, 0, 0, 0, 0, {}};
+            std::size_t written = 0;
             uint8_t p[12] = {};
             std::size_t n = 0;
             for (uint8_t b : cdb) p[n++] = b;
@@ -690,10 +925,6 @@ int testCdRom() {
             if (r.rd(IdeRig::CTL) != 0x80) return res;            // BSY d'abord
             r.run(60);
             const int st = r.rd(IdeRig::CTL);
-            if (st & 0x01) {                                       // refusé avant le paquet
-                res.status = r.rd(IdeRig::CMD); res.error = r.rd(IdeRig::ERR);
-                return res;
-            }
             if ((st & 0x88) != 0x08 || (r.rd(IdeRig::CNT) & 3) != 1 || r.ide.intrq()) { res.status = -1; return res; }
             for (int k = 0; k < 6; ++k) r.wrw(uint16_t(p[2 * k + 1] << 8 | p[2 * k]));
             for (int guard = 0; guard < 4096; ++guard) {
@@ -707,6 +938,20 @@ int testCdRom() {
                 }
                 ++res.chunks;
                 const int count = r.rd(IdeRig::CYL_LO) | r.rd(IdeRig::CYL_HI) << 8;
+                if (!count) { res.status = -3; return res; }
+                if (!out.empty()) {
+                    if ((r.rd(IdeRig::CNT) & 7) != 0 || written + count > out.size()) {
+                        res.status = -4;
+                        return res;
+                    }
+                    const std::size_t end = written + count;
+                    while (written < end) {
+                        uint16_t w = out[written++];
+                        if (written < end) w |= uint16_t(out[written++] << 8);
+                        r.wrw(w);
+                    }
+                    continue;
+                }
                 for (int k = 0; k < (count + 1) / 2; ++k) {
                     const uint16_t w = r.rdw();
                     res.data.push_back(uint8_t(w));
@@ -745,6 +990,30 @@ int testCdRom() {
         // Réponse de longueur impaire : dernier octet sur DD7-0.
         x = packet({0x12, 0, 0, 0, 35}, 0x100);
         check("INQUIRY de 35 octets", int(x.data.size()) << 8 | x.status, 35 << 8 | 0x40);
+        // MODE SELECT transmis en plusieurs DRQ, puis contrôle par MODE SENSE.
+        x = packet({0x5A, 0, 0x0E, 0, 0, 0, 0, 0, 24}, 8);
+        check("SENSE page audio sur le port", x.data.size(), 24);
+        if (x.data.size() == 24) {
+            auto list = x.data;
+            list[17] = 0x36;
+            x = packet({0x55, 0, 0, 0, 0, 0, 0, 0, 24}, 8, 0, list);
+            check("SELECT : trois DRQ en sortie, quatre INTRQ", x.chunks * 10 + x.intrqs, 34);
+            check("SELECT : GOOD", x.status, 0x40);
+            list[17] = 0x77;
+            list.push_back(1);
+            x = packet({0x55, 0, 0, 0, 0, 0, 0, 0, 25}, 8, 0, list);
+            check("SELECT tronqué : CHK et ABRT", x.status * 256 + x.error, 0x4154);
+            x = packet({0x03, 0, 0, 0, 18}, 18);
+            check("SELECT tronqué : ASC", x.data.size() == 18 ? x.data[12] : -1, 0x1A);
+            x = packet({0x5A, 0, 0x0E, 0, 0, 0, 0, 0, 24}, 8);
+            check("SELECT tronqué : volume conservé", x.data.size() == 24 ? x.data[17] : -1, 0x36);
+        }
+        // Une réponse d’un octet est légale. Un bloc intermédiaire doit être pair.
+        x = packet({0x12, 0, 0, 0, 1}, 1);
+        check("limite 1 : dernier octet", x.data.size() == 1 ? x.data[0] : -1, 5);
+        x = packet({0x12, 0, 0, 0, 2}, 1);
+        check("limite 1 impossible : ABRT", x.status * 256 + x.error, 0x4104);
+        check("limite 1 impossible : aucun DRQ de données", x.chunks, 0);
         // Limite nulle avec des données : ABRT.
         x = packet({0x25}, 0);
         check("limite nulle : ABRT", x.status << 8 | x.error, 0x4104);
@@ -753,9 +1022,26 @@ int testCdRom() {
         check("READ hors disque : clé 5 et ABRT", x.status << 8 | x.error, 0x4154);
         x = packet({0x43, 0, 0, 0, 0, 0, 0, 0, 20}, 0xFFFF);
         check("READ TOC : 20 octets", x.data.size() == 20 ? (x.data[14] << 8 | x.data[19]) : -1, 0xAA00 | kBlocks);
-        // Paquet DMA : refusé (DMARQ non câblé, mot 49 sans DMA).
-        x = packet({0x00}, 0, 0x01);
-        check("PACKET avec DMA : ABRT", x.status << 8 | x.error, 0x4104);
+        // [B] ATA/ATAPI-4 § 8.21.6 : même avec un mode non pris en
+        // charge, aucune erreur avant le douzième octet. Le paquet
+        // START STOP UNIT ne doit surtout pas éjecter le disque.
+        for (int feature : {1, 2, 3}) {
+            r.wr(IdeRig::CNT, 4);
+            r.wr(IdeRig::ERR, feature);
+            r.wr(IdeRig::CMD, 0xA0);
+            r.run(60);
+            check("PACKET non géré : C/D seul", r.rd(IdeRig::CNT) & 7, 1);
+            for (int word : {0x1B, 0, 2, 0, 0}) r.wrw(word);
+            r.run(100);
+            check("PACKET à 10 octets : DRQ sans CHK", r.rd(IdeRig::CTL), 8);
+            check("PACKET à 10 octets : pas d'INTRQ", r.ide.intrq(), 0);
+            r.wrw(0);
+            r.run(60);
+            check("PACKET refusé : INTRQ", r.ide.intrq(), 1);
+            check("PACKET refusé : REL=0, I/O=C/D=1", r.rd(IdeRig::CNT) & 7, 3);
+            check("PACKET DMA ou OVL : ABRT", r.rd(IdeRig::CMD) << 8 | r.rd(IdeRig::ERR), 0x4104);
+            check("PACKET refusé : disque présent", packet({0x00}, 0).status, 0x40);
+        }
         // Commandes interdites à une unité PACKET : ABRT.
         r.wr(IdeRig::CNT, 4); r.wr(IdeRig::CMD, 0xC6);
         r.run(100);

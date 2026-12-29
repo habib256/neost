@@ -393,9 +393,9 @@ Videl::Layout Videl::layout() const {
 // 32,085 MHz = 15,67 kHz, VFT $271 → 313 lignes, 50,06 Hz, c'est-à-dire exactement la
 // trame 50 Hz du ST (512 cycles × 313).
 // Modèle NeoST : une ligne NeoST est une ligne SOURCE (deux lignes du moniteur en mode
-// doublé), afin que le Timer B compte les lignes de l'image comme sur ST. [D] Les deux
-// RTL lus font de même (falconfpga : un DE par ligne native ; Falcon_MiSTer : un tic
-// Timer B par ligne source). [F] Ligne du doublé qui porte le DE : la première ici
+// doublé), afin que le Timer B compte les lignes de l'image comme sur ST. [D] falconfpga
+// @ 0a325faf fournit un DE par ligne native, Falcon_MiSTer @ 03d7ec28 un tic
+// Timer B par ligne source. [F] Ligne du doublé qui porte le DE : la première ici
 // (falconfpga) ; Falcon_MiSTer prend la seconde. Tranché par une mesure du Timer B.
 // Les trames dont le nombre de lignes n'est pas entier (entrelacé : 312,5 ; doublé VGA :
 // 262,5) alternent l'arrondi inférieur et supérieur d'une trame à l'autre.
@@ -495,7 +495,7 @@ Videl::Timing Videl::timing(int64_t busHz, int field) const {
 // Pris aussi à chaque ligne (format v81, cf. « Registres verticaux ») : HBB, HBE (fenêtre
 // visible de la ligne) et LWD (durée du DE) ; VFT, VBB, VBE, VDB, VDE comparés au début de
 // chaque ligne. Restent pris à la trame : VMD bits 0-1 (doublage, entrelacé ; [D] Falcon_MiSTer
-// les latche aussi à la trame pour la lecture, fr_dbl et fr_ilace) et la géométrie de l'image
+// @ 03d7ec28 les latche aussi à la trame pour la lecture, fr_dbl et fr_ilace) et la géométrie de l'image
 // (Videl::layout). HDE est relu à chaque ligne mais n'y change rien (cf. plus bas).
 // Modèle NeoST de la ligne :
 //  - l'origine d'une ligne NeoST est décalée du début vrai de la ligne (compteur horizontal à
@@ -601,7 +601,7 @@ Videl::LineTiming Videl::lineTiming(int line) const {
 // (19-12-91) § 1 : le VIDEL reprend du COMBO du STE les « Horizontal DE/Blank counter » et
 // « Vertical DE/Blank counter » ; ni elle ni le VTG Cook Book rév. A2 (12-12-91) ne parlent
 // d'un registre tampon ni d'une prise d'effet différée. Ce silence ne prouve pas la
-// comparaison en direct : la date de prise d'effet reste [D] (FPGA), [F] sur le fer.
+// comparaison en direct : la date de prise d'effet reste [D] Falcon_MiSTer @ 03d7ec28, [F] sur le fer.
 // [D] Hatari @ a03cd7c3 prend tout à la VBL. Modèle NeoST, à la granularité de la ligne :
 //  - ligne affichée : VDB ≤ compteur < VDE pris au début de chaque ligne, en lignes NeoST
 //    (vdb / (2 × doublage) comme Videl::timing). Pilote le Timer B (Shifter::
@@ -652,7 +652,7 @@ int32_t Videl::verticalFlags(int line) const {
     // Fenêtre visible verticale. Registres de la trame : celle de layout(), qui montre tout
     // l'affichage quand VBE … VBB est plus court que lui. Registres changés en cours de
     // trame : la fenêtre VBE … VBB des registres du moment, qui coupe aussi l'affichage
-    // ([D] Falcon_MiSTer : ligne effacée si VFC ≥ VBB au début de la ligne).
+    // ([D] Falcon_MiSTer @ 03d7ec28 : ligne effacée si VFC ≥ VBB au début de la ligne).
     const bool asFrame = vbb == frame_.vbb && vbe == frame_.vbe && vdb == frame_.vdb && vde == frame_.vde;
     if (asFrame && vbb - vbe < vde - vdb) return f;
     const int top = std::max(0, vdb - vbe) / per, bottom = std::max(0, vbb - vde) / per;
@@ -1143,7 +1143,7 @@ void Videl::renderPixels(uint32_t* dst, uint32_t addr, const LineMode& m, bool r
     }
     if (bpp == 16) {
         // [B] Toolkit v1.1 Video.1 : RRRRRGGGGGGBBBBB ; mode overlay (SPSHIFT bit 9, [D]
-        // Hatari) RRRRRGGGGGXBBBBB, X = bit d'incrustation sorti sur la broche 4
+        // Hatari videl.c:495-503 @ 36a8acf0) RRRRRGGGGGXBBBBB, X = bit d'incrustation sorti sur la broche 4
         // (Hardware.12-13). [B] VIDEL rév. A5 § 4.9 (préliminaire) : le vert est « reduced to 5
         // bits » quand le bit de contrôle du pixel est posé, en XGA et genlock.
         const bool overlay = (m.spshift & 0x200) != 0;

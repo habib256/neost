@@ -576,6 +576,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp
     tests/fdc_mount_guard_logic.cpp
     tests/scc_rx_parity_logic.cpp tests/rtc_bank_logic.cpp
     tests/falcon_nvram_logic.cpp
+    tests/tt_rtc_logic.cpp
     tests/falcon_ide_logic.cpp
     tests/falcon_scsi_logic.cpp
     tests/cdrom_logic.cpp

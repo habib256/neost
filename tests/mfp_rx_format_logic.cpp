@@ -41,10 +41,47 @@ int testMfpRxFormat() {
         eq("largeur engagée restaurée",m.read8(0xFFFA2F),(1<<bits)-1);
         s.runTo(s.nextDue());eq("largeur caractère suivant",m.read8(0xFFFA2F),0xFF);
     }
-    { // Le repli synchrone conserve le transport historique huit bits.
+    for (int bits=5;bits<=8;++bits) { // Mot synchrone déjà aligné, F/S forcé.
         Scheduler s;Mfp m;m.setScheduler(&s);s.setCallback(Scheduler::SERIAL_RX,[&]{m.onSerialRxEvent();});
-        m.write8(0xFFFA29,0xE0);m.write8(0xFFFA2B,1);m.receiveByte(0xFF);s.runTo(s.nextDue());
-        eq("repli sync",m.read8(0xFFFA2F),0xFF);
+        m.write8(0xFFFA29,0x80|((8-bits)<<5));m.write8(0xFFFA2B,9);m.receiveByte(0xFF);s.runTo(s.nextDue());
+        eq("sync width",m.read8(0xFFFA2F),(1<<bits)-1);
+    }
+    // [B] MK68901 p. 15-16. Le premier SCR aligne le récepteur sans remplir UDR.
+    for (bool errorEnabled : {false,true}) {
+        Scheduler s; Mfp m; m.setScheduler(&s);
+        s.setCallback(Scheduler::SERIAL_RX,[&]{m.onSerialRxEvent();});
+        auto send=[&](uint8_t b){m.receiveByte(b);s.runTo(s.nextDue());};
+        m.write8(0xFFFA29,0x80);
+        m.write8(0xFFFA27,0x16);
+        m.write8(0xFFFA07,errorEnabled ? 0x18 : 0x10);
+        m.write8(0xFFFA2B,1);
+        send(0x55);
+        eq("search ignores data",m.read8(0xFFFA2B),1);
+        eq("search no IRQ",m.ipra,0);
+        send(0x16);
+        eq("found without BF",m.read8(0xFFFA2B),9);
+        eq("found IRQ",m.ipra,errorEnabled ? 8 : 16);
+        m.write8(0xFFFA0B,0);
+        send(0x16);
+        eq("repeat match",m.read8(0xFFFA2B),0x8D);
+        eq("repeat IRQ",m.ipra,16);
+        send(0x33);
+        eq("lost word preserves M",m.read8(0xFFFA2B),0x8D);
+        eq("repeat data",m.read8(0xFFFA2F),0x16);
+        eq("OE after UDR",m.read8(0xFFFA2B),0x4D);
+        m.write8(0xFFFA2B,0x0B);
+        m.write8(0xFFFA0B,0);
+        send(0x16);
+        eq("strip no BF",m.read8(0xFFFA2B),0x0F);
+        eq("strip no IRQ",m.ipra,0);
+        send(0x42);
+        eq("ordinary clears M",m.read8(0xFFFA2B),0x8B);
+        send(0x16);
+        eq("strip while full",m.read8(0xFFFA2F),0x42);
+        eq("strip no OE",m.read8(0xFFFA2B),0x0B);
+        m.write8(0xFFFA2B,1);
+        send(0x42);
+        eq("software restarts search",m.read8(0xFFFA2B),1);
     }
     { // Les fixtures sans Scheduler gardent leur bouclage instantané huit bits.
         Mfp m;m.setLoopback(true);m.write8(0xFFFA29,0xE8);m.write8(0xFFFA2B,1);

@@ -192,8 +192,10 @@ void CdRom::failIllegalMode(uint32_t lba) {
     // Bloc qui n'est pas du type demandé (données lues dans une piste audio, son joué dans une
     // piste de données). [B] SCSI-2 § 14.1.7 et § 14.2.2 : BLANK CHECK. [B] MMC § 4.1.8
     // (mmc.txt « When the command is other than an audio playback operation ») et § 5.1.3 :
-    // ILLEGAL REQUEST. Le lecteur SCSI suit SCSI-2, le lecteur ATAPI suit MMC.
-    fail(transport_ == Transport::Scsi ? kBlankCheck : kIllegalRequest, ASC_ILLEGAL_MODE, 0, true, lba);
+    // ILLEGAL REQUEST. Même sur le port SCSI, READ CD et READ CD MSF
+    // relèvent de MMC (§ 5.1.8-9 et table A.3 p. 144), absents de SCSI-2.
+    const bool scsi2 = transport_ == Transport::Scsi && opcode_ != 0xBE && opcode_ != 0xB9;
+    fail(scsi2 ? kBlankCheck : kIllegalRequest, ASC_ILLEGAL_MODE, 0, true, lba);
 }
 
 bool CdRom::ready() {
@@ -383,6 +385,9 @@ void CdRom::cmdPauseResume(const uint8_t* c) {
 void CdRom::executeCommand(const uint8_t* cdb, unsigned len) {
     std::array<uint8_t, 16> c{};
     std::memcpy(c.data(), cdb, std::min<unsigned>(len, 16));
+    // Le cache contient le bloc formaté selon la commande, pas les octets
+    // bruts du disque. À LBA et longueur identiques, Q et en-tête diffèrent.
+    cacheLba_ = -1;
     opcode_ = c[0];
     status_ = kGood;
     dataLen_ = 0;
@@ -441,8 +446,15 @@ void CdRom::executeCommand(const uint8_t* cdb, unsigned len) {
         prevent_ = c[4] & 1;
         break;
     case 0x25: {                                          // READ CD-ROM CAPACITY
-        // [B] SCSI-2 § 14.2.8 : dernier LBA et longueur de bloc. PMI et RelAdr ignorés :
-        // [B] MMC § 5.1.10, p. 45 (PDF 58), l'hôte doit les mettre à 0 ; [F] réponse sinon.
+        // [B] SCSI-2 § 14.2.8 et MMC § 5.1.10 p. 45, table 47 : RelAdr,
+        // LBA et PMI à zéro. Options non gérées (Pioneer v3.1 p. 87) :
+        // ILLEGAL REQUEST, champ du CDB invalide (MMC tables 6 et A.1,
+        // p. 18 et 136). En ATAPI ces octets sont réservés et donc ignorés
+        // (SFF § 10.1.1 p. 87, table 90 p. 141).
+        if (scsi && ((c[1] & 1) || be32(&c[2]) || (c[8] & 1))) {
+            fail(kIllegalRequest, ASC_INVALID_FIELD_CDB);
+            break;
+        }
         if (!ready()) break;
         uint8_t b[8];
         put32(b, blocks() - 1);
@@ -520,8 +532,9 @@ void CdRom::executeCommand(const uint8_t* cdb, unsigned len) {
 
 void CdRom::cmdInquiry(const uint8_t* c) {
     // [B] SCSI-2 § 8.2.5 : EVPD et page de code non gérés → INVALID FIELD IN CDB.
-    if ((c[1] & 1) || c[2]) { fail(kIllegalRequest, ASC_INVALID_FIELD_CDB); return; }
+    // [B] SFF table 38 p. 93 et § 10.1.1 p. 87 : octets 1 et 2 réservés.
     const bool scsi = transport_ == Transport::Scsi;
+    if (scsi && ((c[1] & 1) || c[2])) { fail(kIllegalRequest, ASC_INVALID_FIELD_CDB); return; }
     uint8_t b[36] = {};
     // [B] SCSI-2 § 7.5.3 : LUN absent → qualificateur 011b, type 1Fh.
     b[0] = scsi && (c[1] >> 5) ? 0x7F : 0x05;              // CD-ROM
@@ -610,20 +623,35 @@ void CdRom::cmdStartStop(const uint8_t* c) {
     // [B] SFF § 8.5, p. 77 (PDF 91) : un accès au support relance le moteur, sans erreur.
     if (!loej) return;                                    // arrêt du moteur sans autre effet
     if (!start) {
-        // [B] SFF tables 84 et 85, p. 136 (PDF 150) : clé 02h NOT READY en ATAPI. [F] Clé 05h
-        // en SCSI.
+        // [B] SFF tables 84 et 85 p. 136, table 156 p. 198 : clé 02h
+        // même à vide en ATAPI. MMC rév. 10A, annexe normative A, table
+        // A.1 p. 139 : clé 05h pour 53h/02h sur le lecteur SCSI.
         if (prevent_) {
             fail(transport_ == Transport::Atapi ? kNotReady : kIllegalRequest, ASC_REMOVAL_PREVENTED, 0x02);
             return;
         }
-        if (disc_.isOpen()) trayOpen_ = true;
+        trayOpen_ = true;  // Le tiroir peut aussi s’ouvrir à vide (SFF table 59).
         cacheLba_ = -1;
     } else {
-        // [F] Le disque rechargé par l'invité ne lève pas d'unit attention : c'est l'invité
-        // lui-même qui l'a demandé (SCSI-2 § 7.9 a ne parle que d'un changement possible).
+        // [B] SFF § 10.6 p. 90-91, 28h/00h p. 185 et MMC table A.1
+        // p. 137 : un passage de non prêt à prêt signale un changement
+        // possible. Le tiroir était ouvert, même si l’image reste la même.
+        if (trayOpen_ && disc_.isOpen()) ua_ = ASC_MEDIUM_CHANGED;
         trayOpen_ = false;
     }
 }
+
+namespace {
+// Données fixes communes à la réponse MODE SENSE et au contrôle MODE SELECT.
+// [B] SCSI-2 § 14.3.3.3, table 273 : reprise d'erreur de lecture, paramètre 00h.
+// [F] Nombre de relectures (5) à vérifier sur un lecteur d’époque par
+// MODE SENSE, page 01h par défaut, octet 3.
+constexpr uint8_t kRecoveryPage[8] = {0x01, 0x06, 0x00, 0x05, 0, 0, 0, 0};
+// [B] SCSI-2 § 14.3.3.2, table 271 : 60 unités S par M, 75 unités F par S.
+constexpr uint8_t kDevicePage[8] = {0x0D, 0x06, 0x00, 0x00, 0x00, 60, 0x00, 75};
+constexpr uint8_t kAudioImmediate = 0x04;
+constexpr uint16_t kAudioRate = 75;
+}  // namespace
 
 void CdRom::cmdModeSense(const uint8_t* c, bool ten) {
     const bool dbd = c[1] & 0x08;
@@ -640,19 +668,14 @@ void CdRom::cmdModeSense(const uint8_t* c, bool ten) {
         if (changeable)
             for (std::size_t i = 2; i < n; ++i) pages[at + i] = mask ? mask[i] : 0;
     };
-    // [B] SCSI-2 § 14.3.3.3, table 273 : reprise d'erreur de lecture, paramètre 00h.
-    // [F] Nombre de relectures (5) d'un lecteur d'époque.
-    const uint8_t p01[8] = {0x01, 0x06, 0x00, 0x05, 0, 0, 0, 0};
-    // [B] SCSI-2 § 14.3.3.2, table 271 : 60 unités S par M, 75 unités F par S.
-    const uint8_t p0d[8] = {0x0D, 0x06, 0x00, 0x00, 0x00, 60, 0x00, 75};
     // [B] SCSI-2 § 14.3.3.1, table 268 ; SFF table 60 : Immed toujours 1 (l'ATAPI rend son
     // statut dès le départ de la lecture), SOTC, 75 blocs par seconde, ports et volumes.
     // Écart au lecteur SCSI, voulu : Immed y est modifiable et 0 retient le statut jusqu'à la fin ([B] Pioneer V3.1, p. 53) ; un lecteur qui tient
     // le bus jusqu'à la fin du morceau n'est pas modélisé.
     uint8_t p0e[16] = {0x0E, 0x0E};
     const bool dflt = defaults;
-    p0e[2] = uint8_t(0x04 | ((dflt ? false : sotc_) ? 0x02 : 0));
-    put16(p0e + 6, 75);
+    p0e[2] = uint8_t(kAudioImmediate | ((dflt ? false : sotc_) ? 0x02 : 0));
+    put16(p0e + 6, kAudioRate);
     for (int i = 0; i < 4; ++i) {
         p0e[8 + 2 * i] = dflt ? (i == 0 ? 1 : i == 1 ? 2 : 0) : portSel_[size_t(i)];
         p0e[9 + 2 * i] = dflt ? (i < 2 ? 0xFF : 0) : portVol_[size_t(i)];
@@ -673,12 +696,12 @@ void CdRom::cmdModeSense(const uint8_t* c, bool ten) {
     put16(p2a + 12, 128);
     put16(p2a + 14, singleSpeed_ && !defaults ? kSpeed1x : kSpeed2x);     // vitesse courante
     switch (page) {
-    case 0x01: add(p01, sizeof p01); break;
-    case 0x0D: add(p0d, sizeof p0d); break;
+    case 0x01: add(kRecoveryPage, sizeof kRecoveryPage); break;
+    case 0x0D: add(kDevicePage, sizeof kDevicePage); break;
     case 0x0E: add(p0e, sizeof p0e, m0e); break;
     case 0x2A: add(p2a, sizeof p2a); break;
     case 0x3F:
-        add(p01, sizeof p01); add(p0d, sizeof p0d); add(p0e, sizeof p0e, m0e); add(p2a, sizeof p2a);
+        add(kRecoveryPage, sizeof kRecoveryPage); add(kDevicePage, sizeof kDevicePage); add(p0e, sizeof p0e, m0e); add(p2a, sizeof p2a);
         break;
     default: fail(kIllegalRequest, ASC_INVALID_FIELD_CDB); return;
     }
@@ -690,7 +713,8 @@ void CdRom::cmdModeSense(const uint8_t* c, bool ten) {
     std::vector<uint8_t> b(head + bd + pages.size(), 0);
     const std::size_t total = b.size();
     // [B] SCSI-2 § 14.3.3, table 264 : 01h données seules, 02h audio seul, 03h mixte (120 mm).
-    uint8_t medium = 0x00;
+    // [B] SFF table 59 p. 109-110 : 70h fermé vide, 71h ouvert.
+    uint8_t medium = transport_ == Transport::Atapi ? (trayOpen_ ? 0x71 : 0x70) : 0x00;
     if (mediumPresent()) {
         bool data = false, audio = false;
         for (const CdImage::Track& t : disc_.tracks()) (t.mode == CdImage::Mode::Audio ? audio : data) = true;
@@ -717,6 +741,12 @@ void CdRom::cmdModeSense(const uint8_t* c, bool ten) {
 }
 
 void CdRom::cmdModeSelect(const uint8_t* c, bool ten) {
+    // [B] SFF § 10.8.4 p. 103 : aucune page sauvegardable. SP est
+    // un champ du paquet, donc 24h, distinct du 39h de MODE SENSE.
+    if (transport_ == Transport::Atapi && (c[1] & 1)) {
+        fail(kIllegalRequest, ASC_INVALID_FIELD_CDB);
+        return;
+    }
     const uint32_t len = ten ? be16(c + 7) : c[4];
     if (!len) return;                                     // [B] SCSI-2 § 8.2.8 : rien à recevoir
     dataOut_ = true;
@@ -743,28 +773,64 @@ void CdRom::endDataOut() {
     resp_.clear();
     dataLen_ = 0;
     if (p.size() < head) { fail(kIllegalRequest, ASC_PARAM_LENGTH); return; }
-    const uint32_t bd = ten ? be16(p.data() + 6) : p[3];
+    const bool atapi = transport_ == Transport::Atapi;
+    const uint32_t bd = atapi ? 0 : (ten ? be16(p.data() + 6) : p[3]);
+    // [B] Pioneer SCSI-2 V3.1 § 2.5–6 p. 25, 27 et 29 : zéro ou un
+    // descripteur de huit octets. Distinguer liste tronquée et champ invalide.
+    if (bd > p.size() - head) { fail(kIllegalRequest, ASC_PARAM_LENGTH); return; }
+    if (bd && bd != 8) { fail(kIllegalRequest, ASC_INVALID_FIELD_PARAM); return; }
     // [B] MMC annexe B.2.2 : l'ATAPI ignore la longueur de bloc du descripteur. En SCSI, seule
     // la longueur de 2 048 octets (ou 0, inchangée) est servie ; une autre → INVALID FIELD IN
     // PARAMETER LIST ([B] SCSI-2 § 8.2.8).
-    if (transport_ == Transport::Scsi && bd >= 8 && p.size() >= head + 8) {
+    if (bd) {
         const uint8_t* d = p.data() + head;
         const uint32_t length = uint32_t(d[5]) << 16 | uint32_t(d[6]) << 8 | d[7];
         if (length && length != kBlock) { fail(kIllegalRequest, ASC_INVALID_FIELD_PARAM); return; }
     }
-    // Pages reçues : seule 0Eh (contrôle audio) a des champs modifiables ; [F] les autres sont
-    // acceptées sans effet.
-    std::size_t at = head + (transport_ == Transport::Scsi ? bd : 0);
-    while (at + 2 <= p.size()) {
-        const uint8_t code = p[at] & 0x3F;
-        const std::size_t n = std::size_t(p[at + 1]) + 2;
-        if (at + n > p.size()) { fail(kIllegalRequest, ASC_PARAM_LENGTH); return; }
-        if (code == 0x0E) {
-            if (n != 16) { fail(kIllegalRequest, ASC_INVALID_FIELD_PARAM); return; }
-            applyAudioPage(p.data() + at, n);
+    // [B] SFF § 10.8.4 p. 103-104 : valider toute la liste contre les
+    // valeurs antérieures. Une erreur sur la dernière page ne doit pas
+    // modifier le volume. Seule la page audio a des champs modifiables.
+    std::size_t at = head + bd;
+    const uint8_t* audio = nullptr;
+    while (at < p.size()) {
+        if (p.size() - at < 2) { fail(kIllegalRequest, ASC_PARAM_LENGTH); return; }
+        const uint8_t* page = p.data() + at;
+        const std::size_t n = std::size_t(page[1]) + 2;
+        if (n > p.size() - at) { fail(kIllegalRequest, ASC_PARAM_LENGTH); return; }
+        // [B] SFF § 10.1.1 et tables 56, 60, 63, 65 : ne pas tester les
+        // bits réservés. Comparer les champs fixes annoncés par MODE SENSE.
+        bool valid;
+        switch (page[0] & 0x3F) {
+        case 0x01:
+            valid = !atapi || (n == sizeof kRecoveryPage && (page[2] & 0x37) == kRecoveryPage[2]
+                               && page[3] == kRecoveryPage[3]);
+            break;
+        case 0x0D:
+            valid = !atapi || (n == sizeof kDevicePage && (page[3] & 0x0F) == kDevicePage[3]
+                               && std::equal(page + 4, page + 8, kDevicePage + 4));
+            break;
+        case 0x0E:
+            valid = n == 16 && (!atapi || ((page[2] & kAudioImmediate) && be16(page + 6) == kAudioRate));
+            audio = page;
+            break;
+        case 0x2A: case 0x3F:
+            // [B] SFF § 10.8.6.4 p. 118 et MMC § 5.2.3.4 : 2Ah en lecture
+            // seule. 3Fh ne vaut que pour MODE SENSE (SFF table 56).
+            valid = false;
+            break;
+        default:
+            // [F] Tolérance SCSI des pages inconnues à vérifier sur un lecteur
+            // SCSI-2 en envoyant une page constructeur absente de MODE SENSE.
+            valid = !atapi;
+            break;
+        }
+        if (!valid) {
+            fail(kIllegalRequest, ASC_INVALID_FIELD_PARAM);
+            return;
         }
         at += n;
     }
+    if (audio) applyAudioPage(audio, 16);
 }
 
 void CdRom::cmdReadToc(const uint8_t* c) {
@@ -960,12 +1026,24 @@ void CdRom::putQ(uint8_t* q, uint32_t lba) const {
 
 void CdRom::cmdReadCd(const uint8_t* c, bool msf) {
     if (!ready()) return;
+    // [B] MMC table 34 p. 36 : RelAdr imposé à zéro. Bit réservé
+    // en MSF (table 45 p. 44) et en ATAPI (SFF table 93 p. 143).
+    if (!msf && transport_ == Transport::Scsi && (c[1] & 1)) {
+        fail(kIllegalRequest, ASC_INVALID_FIELD_CDB);
+        return;
+    }
     // [B] MMC § 5.1.8-5.1.9, tables 34-39. Type attendu (octet 1 bits 4-2) : 0 tous, 1 CD-DA,
     // 2 mode 1, 3 mode 2 sans forme, 4-5 mode 2 formes 1 et 2. Octet 9 : synchro, en-têtes,
     // données, EDC/ECC, champ d'erreur ; octet 10 : sous-canal (Q formaté seul servi).
     const uint8_t type = (c[1] >> 2) & 7;
     const uint8_t f = c[9] & 0xF8, err = (c[9] >> 1) & 3, sub = c[10] & 7;
-    if (type > 5 || err == 3 || (sub && sub != 2)) { fail(kIllegalRequest, ASC_INVALID_FIELD_CDB); return; }
+    // [B] MMC § 5.1.8 p. 38-39 : seules les sélections de la table 39
+    // sont admises. Ni ECC seul, ni synchro seule ou avec ECC, même en
+    // audio. La sélection vide permet de demander uniquement le sous-canal.
+    if (type > 5 || err == 3 || (sub && sub != 2) || f == 0x08 || f == 0x80 || f == 0x88) {
+        fail(kIllegalRequest, ASC_INVALID_FIELD_CDB);
+        return;
+    }
     uint32_t lba, count;
     if (msf) {
         const uint32_t from = msfToFrames(c + 3), to = msfToFrames(c + 6);
@@ -976,6 +1054,12 @@ void CdRom::cmdReadCd(const uint8_t* c, bool msf) {
         lba = be32(c + 2);
         count = uint32_t(c[6]) << 16 | uint32_t(c[7]) << 8 | c[8];
     }
+    // [B] MMC § 5.1.8 p. 38 et SFF § 10.8.18.4 p. 168 : pendant
+    // PLAY AUDIO, FFFFFFFFh et Q seul interrogent la position courante
+    // comme READ SUB-CHANNEL, sans déplacer la tête ni couper la lecture.
+    const bool currentQ = !msf && lba == kNone && sub == 2 && !f && !err
+                          && audioStatusAt(now()) == kAudioPlaying;
+    if (currentQ) lba = audioLbaAt(now());
     if (lba >= blocks() || count > blocks() - lba) {
         fail(kIllegalRequest, ASC_LBA_OUT_OF_RANGE, 0, true, std::max(lba, blocks()));
         return;
@@ -994,7 +1078,7 @@ void CdRom::cmdReadCd(const uint8_t* c, bool msf) {
     const CdImage::Mode m = t->mode;
     const bool typeOk = type == 0 || (type == 1 && m == CdImage::Mode::Audio)
                         || (type == 2 && m == CdImage::Mode::Mode1)
-                        || (type >= 3 && m == CdImage::Mode::Mode2);
+                        || (type == 3 && m == CdImage::Mode::Mode2);
     if (!typeOk) { failIllegalMode(lba); return; }
     // Tranche du secteur de 2 352 octets ([B] MMC table 39) : tout le secteur pour l'audio dès
     // qu'un champ est demandé ; pour les données, des champs contigus — la synchro suppose
@@ -1023,7 +1107,7 @@ void CdRom::cmdReadCd(const uint8_t* c, bool msf) {
         if (cut) failIllegalMode(lba + count);
         return;
     }
-    endAudio();
+    if (!currentQ) endAudio();
     cut_ = cut;
     streaming_ = true;
     rawStream_ = true;
@@ -1032,16 +1116,16 @@ void CdRom::cmdReadCd(const uint8_t* c, bool msf) {
     streamBlock_ = uint16_t(block);
     readLba_ = lba;
     dataLen_ = count * block;
-    lastLba_ = lba + count - 1;
+    if (!currentQ) lastLba_ = lba + count - 1;
 }
 
 void CdRom::cmdMechanismStatus(const uint8_t* c) {
     // [B] MMC § 5.1.2, table 17 : changeur au repos ; mécanisme « playing » (001b, bits 7-5
-    // de l'octet 1) pendant la lecture audio ; « Door open » sans disque ; LBA courant sur
+    // de l'octet 1) pendant la lecture audio ; « Door open » selon le tiroir (p. 29) ; LBA courant sur
     // 3 octets ; pas de changeur, donc aucune table d'emplacements.
     advanceAudio();
     uint8_t b[8] = {};
-    b[1] = uint8_t((mediumPresent() ? 0 : 0x10) | (audio_ == kAudioPlaying ? 0x20 : 0));
+    b[1] = uint8_t((trayOpen_ ? 0x10 : 0) | (audio_ == kAudioPlaying ? 0x20 : 0));
     const uint32_t pos = audioLbaAt(now());
     b[2] = uint8_t(pos >> 16); b[3] = uint8_t(pos >> 8); b[4] = uint8_t(pos);
     reply(b, 8, be16(c + 8));
@@ -1052,10 +1136,12 @@ void CdRom::buildStreamBlock(uint32_t lba) {
         disc_.readUser(lba, cache_.data());
         return;
     }
-    uint8_t raw[CdImage::kRaw];
-    disc_.readRaw(lba, raw);
     const uint32_t n = uint32_t(rawTo_ - rawFrom_);
-    std::memcpy(cache_.data(), raw + rawFrom_, n);
+    if (n) {
+        uint8_t raw[CdImage::kRaw];
+        disc_.readRaw(lba, raw);
+        std::memcpy(cache_.data(), raw + rawFrom_, n);
+    }
     uint8_t* tail = cache_.data() + n;
     if (streamTail_ == 1) { putQ(tail, lba); return; }
     if (streamTail_ < 2) return;

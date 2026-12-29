@@ -68,10 +68,12 @@ int testMfpAsyncBreak() {
         m.write8(0xFFFA29,0x88);m.write8(0xFFFA2D,9);m.write8(0xFFFA2F,0x55);
         m.write8(0xFFFA29,0x80);eq("synchrone annule intervalle BREAK",m.read8(0xFFFA2D)&0x80,0x80);
         s.runTo(s.nextDue());eq("synchrone reprend TDR",m.read8(0xFFFA2D)&0x40,0x40);
+        m.write8(0xFFFA2D,0); // laisser finir le SCR pour forger un état au repos
+        s.runTo(s.nextDue());eq("fin SCR au repos",s.cyclesUntil(Scheduler::SERIAL_TX),-1);
         std::vector<uint8_t> bytes;auto save=StateArchive::saver(bytes);m.serialize(save);
         const size_t tail=2*sizeof(uint8_t)+2*sizeof(int64_t)+sizeof(int)+2*sizeof(int64_t)
             +sizeof(bool)+2*sizeof(int64_t)+sizeof(int);
-        bytes[bytes.size()-tail-1]=3;
+        bytes[bytes.size()-tail-1]=4;
         auto load=StateArchive::loader(bytes.data(),bytes.size());m.serialize(load);
         eq("kind invalide rejeté",load.ok(),0);
         bytes[bytes.size()-tail-1]=1;

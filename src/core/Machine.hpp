@@ -101,7 +101,10 @@ public:
     // échantillon suffit, sortie audio fermée comprise) — sinon les journaux d'écritures
     // croissent sans fin. D'où le headless, qui ne l'arme que pour --sound-dump.
     void armAudioClocks() {
-        psg.setCycleClock([this] { return frameRelCycle(); });
+        psg.setCycleClock([this] { return frameRelCycle(); }, [this] {
+            return machineType_ == MachineType::St || machineType_ == MachineType::Ste
+                ? frameStart_ : int64_t(-1);
+        });
         dmasnd.setCycleClock([this] { return frameRelCycle(); });
     }
     // Horloges de DATE figées au jeudi 1er janvier 2026, 12:00:00 : RTC RP5C15 (Mega ST,
@@ -366,6 +369,10 @@ public:
         const bool lmc = machineHasDmaSound(machineType_);
         psg.setOutputScale(lmc ? 0.5f : 1.0f);
         psg.setStfLowPass(!lmc);
+        psg.setSteLowPass(machineType_ == MachineType::Ste);
+        // CLK2 est aussi une propriété du modèle, y compris après reconfiguration.
+        psg.setClk2Hz(machineType_ == MachineType::Falcon ? YM2149::kFalconClk2Hz
+                      : machineIsSte(machineType_) ? YM2149::kSteClk2Hz : 0);
         psg.setHpfBypass(lmc);
     }
     // Fenêtre de rechargement de la FIFO son DMA hors DE : netlist du STE seul. Posée au

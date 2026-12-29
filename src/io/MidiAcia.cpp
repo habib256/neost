@@ -24,7 +24,7 @@ enum : uint8_t {
 // 8 MHz : 8 000 000 × 10 / 31250 = 2560 (horloge /16 du quartz 500 kHz).
 static constexpr int64_t kMidiRxByteCycles = 2560;
 
-// acia.c ACIA_Serial_Params : start + données + parité éventuelle + stop(s).
+// [B] MC6850 § Word Select Bits p. 8 : start + données + parité éventuelle + stop(s).
 static constexpr uint8_t kTxFrameBits[8] = {11,11,10,10,11,10,11,11};
 
 int64_t MidiAcia::txBitCycles() const {
@@ -46,6 +46,14 @@ static bool receivedParityWrong(uint8_t control, uint8_t frame) {
     if (sevenBits(control)) return !parityRight(control, frame);
     if (((control >> 2) & 7) < 6) return false;          // 8N2, 8N1
     return parityRight(control, frame);                  // un « 1 » de plus change la parité
+}
+
+void MidiAcia::restoreLegacyFormat() {
+    // v110 et antérieurs : RDR contenait l’octet du câble, TSR l’octet
+    // déjà formaté. D7 d’origine n’est plus disponible pour les formats courts.
+    rxPe_ = rdrf_ && receivedParityWrong(control_, rdr_);
+    if (rdrf_ && sevenBits(control_)) rdr_ &= 0x7f;
+    txD7_ = tsrBusy_ && (tsr_ & 0x80);
 }
 
 uint8_t MidiAcia::txData(uint8_t data) const {
@@ -71,22 +79,19 @@ uint8_t MidiAcia::read8(uint32_t addr) {
         uint8_t s = (tdre_ && (control_ & 0x03) != 0x03) ? ACIA_TDRE : 0;
         if (rdrf_ || ovrn_) s |= ACIA_RDRF;
         if (ovrn_) s |= ACIA_OVRN;
-        // [B] MC6850 § Status Register p. 9 : PE tient tant que le caractère fautif est dans RDR. En 8E1 et 8O1, le neuvième
-        // bit du récepteur est la parité ; il tombe sur le stop du 8N1, toujours à 1 (déduit de la même fiche, table 1 p. 7).
-        // [F] Un caractère collé au précédent lèverait aussi FE, le stop attendu tombant sur le start suivant : non modélisé.
-        if (rdrf_ && receivedParityWrong(control_, rdr_)) s |= ACIA_PE;
+        // [B] MC6850 § Parity Error p. 9 : PE reste lié au caractère dans RDR.
+        if (rxPe_) s |= ACIA_PE;
         if ((control_ & 0x03) != 0x03 && (((rdrf_ || rxOverrun_ || ovrn_) && (control_ & 0x80)) || (txEnableInt_ && tdre_)))
             s |= ACIA_IRQ;
-        srRead_ = true;
         return s;
     }
     // Acquitte l'ancien OVRN, puis publie la perte pendante : la lecture de RDR suffit ([B] HD6850, Hitachi Data
     // Book U70, 1985, fig. 14 et p. 514 ; cf. Ikbd::read8). Une lecture à vide conserve RDR et acquitte aussi.
     rdrf_ = false;
-    srRead_ = false; ovrn_ = false;
+    rxPe_ = false; ovrn_ = false;
     if (rxOverrun_) { ovrn_ = true; rxOverrun_ = false; }
     raiseIfReady();
-    // [B] MC6850 § Receive Data Register p. 6 : D7 vaut 0 en 7 bits plus parité.
+    // [B] MC6850 tableau 1 p. 7 : D7 vaut 0 en 7 bits plus parité.
     return sevenBits(control_) ? rdr_ & 0x7F : rdr_;
 }
 
@@ -96,35 +101,45 @@ void MidiAcia::write8(uint32_t addr, uint8_t v) {
         // bits 0-1 = 11 → master reset.
         advanceTx(sched_ ? sched_->liveNow() : 0);
         const bool wasBreak = (control_ & 0x60) == 0x60;
-        const uint8_t oldDivider = control_ & 3;
+        const uint8_t oldControl = control_;
         const int64_t oldBitCycles = txBitCycles();
         control_ = v;
-        if (sched_ && tsrBusy_ && (v & 3) != 3 && oldDivider != (v & 3)) {
-            // ACIA_Write_CR redémarre le timer de bit sans vider TSR. Le
-            // dernier stop reste un front : compter ceux encore à émettre,
-            // puis les recadencer depuis le nouveau timer (now + période).
-            // advanceTx a déjà consommé les fronts arrivés sous l'ancien CR.
-            const int64_t now = sched_->liveNow();
+        const bool dividerChanged = (oldControl ^ v) & 3;
+        const int64_t now = sched_ ? sched_->liveNow() : 0;
+        if ((v & 3) != 3 && dividerChanged)
+            txClockPhase_ = now % txBitCycles();
+        else txClockPhase_ %= txBitCycles();
+        if (sched_ && tsrBusy_ && (v & 3) != 3 && ((oldControl ^ v) & 0x1f)) {
+            // [B] MC6850 § Word Select Bits p. 8 : longueur, parité, stops
+            // changent sans tampon. advanceTx a servi les fronts déjà échus.
+            const int oldLength = kTxFrameBits[(oldControl >> 2) & 7];
+            const int newLength = kTxFrameBits[(v >> 2) & 7];
             const int64_t remaining = 1 + (txCompleteDue_ - now - 1) / oldBitCycles;
-            // Au plus dix fronts après le start (trame 11 bits). Borner
-            // aussi les échéances incohérentes d'un snapshot avant multiplication.
-            const int64_t edges = remaining > 10 ? 10 : remaining;
-            txCompleteDue_ = now + edges * txBitCycles();
+            const int sent = remaining >= oldLength ? 1 : oldLength - int(remaining);
+            // Start puis D0–D6. Seul le neuvième front peut encore changer
+            // l'octet présenté au pont 8N1, entre D7 et parité des sept bits.
+            if (sent < 9) tsr_ = txData(uint8_t((tsr_ & 0x7f) | (txD7_ << 7)));
+            // [F] Si le seul stop désormais requis est déjà sorti, livrer
+            // immédiatement. À vérifier sur ST en passant de 8N2 à 8N1 entre
+            // les deux stops et en mesurant le départ suivant sur MIDI OUT.
+            if (sent >= newLength) {
+                txCompleteDue_ = now;
+                advanceTx(now);
+            } else {
+                const int64_t next = dividerChanged ? now + txBitCycles()
+                                                   : txCompleteDue_ - (remaining - 1) * oldBitCycles;
+                txCompleteDue_ = next + (newLength - sent - 1) * txBitCycles();
+            }
         }
-        // ACIA_Write_CR redémarre le timer seulement si CR0..1 changent.
-        // BREAK/TIE/RTS seuls conservent les fronts ancrés à ce changement.
-        if ((v & 3) != 3 && oldDivider != (v & 3))
-            txClockPhase_ = sched_ ? sched_->liveNow() % txBitCycles() : 0;
-        else txClockPhase_ %= txBitCycles(); // base sûre pendant master reset
         txEnableInt_ = ((v & 0x60) == 0x20);
         // ⚠ Changer les bits d'émission ne remet PAS l'émetteur au repos : seul le
         // master reset le fait. L'ancien « TIE coupé → tdre_ = true » rendait
         // l'émetteur instantanément prêt à chaque écriture du CR, ce qui annulait
         // le temps de transmission pour tout pilote retouchant le CR entre octets.
         // acia.c MasterReset : efface RDRF/OVRN et la perte pendante,
-        // abandonne le registre à décalage, mais conserve RDR et SR_Read.
+        // abandonne le registre à décalage, mais conserve RDR.
         if ((v & 0x03) == 0x03) {
-            rdrf_ = false;
+            rdrf_ = rxPe_ = txD7_ = false;
             rxOverrun_ = ovrn_ = false;
             tdre_ = true;
             tsrBusy_ = false;
@@ -198,21 +213,21 @@ void MidiAcia::armTx() {
 }
 
 void MidiAcia::advanceTx(int64_t cycle) {
-    // Le TSR capture le format au chargement ; un changement de diviseur
-    // recadence ses fronts restants dans write8 sans changer ses données.
+    // write8 ajuste le format des fronts restants lors d'une écriture de CR.
     // Break inhibe les départs, sans ligne basse ni erreur de trame synthétique.
     for (;;) {
         if (tsrBusy_) {
             if (txCompleteDue_ > cycle) break;
             const int64_t done = txCompleteDue_;
             const uint8_t byte = tsr_;
-            tsrBusy_ = false;
+            tsrBusy_ = txD7_ = false;
             txCompleteDue_ = -1;
             txLoadDue_ = (tdre_ || (control_ & 0x60) == 0x60) ? -1 : nextTxEdge(done);
             emitTx(byte, done);
         } else {
             if (txLoadDue_ < 0 || txLoadDue_ > cycle) break;
             const int64_t load = txLoadDue_;
+            txD7_ = tdr_ & 0x80;
             tsr_ = txData(tdr_);
             tsrBusy_ = true;
             tdre_ = true;
@@ -233,7 +248,15 @@ void MidiAcia::pushRx(uint8_t v, int64_t when) {
     //     (cf. Ikbd::onRxDeliver).
     if ((control_ & 0x03) == 0x03) return;
     if (rdrf_) rxOverrun_ = true;
-    else { rdr_ = v; rdrf_ = true; }
+    else {
+        // [B] MC6850 tableau 1 p. 7 et § Parity Error p. 9. Sur une entrée
+        // 8N1, le stop sert de parité aux formats 8E1 et 8O1.
+        // [F] Le pont par octet ne voit pas le stop suivant. À vérifier sur
+        // ST en envoyant deux mots 8N1 contigus et en relevant FE en 8E1.
+        rxPe_ = receivedParityWrong(control_, v);
+        rdr_ = sevenBits(control_) ? v & 0x7f : v;
+        rdrf_ = true;
+    }
     raiseIfReady(when);
 }
 

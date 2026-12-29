@@ -98,7 +98,7 @@ public:
     static constexpr uint8_t kRtlId0 = 0x50;   // « P »
     static constexpr uint8_t kRtlId1 = 0x70;   // « p »
 
-    void serialize(StateArchive& ar);
+    void serialize(StateArchive& ar, bool withFifo = true);
 
 private:
     static constexpr int kMemSize   = 0x8000;   // 32 Ko d'espace NIC (16 Ko utiles hauts)
@@ -124,6 +124,8 @@ private:
     uint8_t mar_[8] = {0};              // filtre multicast (page 1)
     // [B] DP8390D § 10.3, p. 24-26 et § 10.9, p. 29 : registres d'ÉTAT, en lecture
     // seule à la place des registres de configuration de même adresse (page 0).
+    uint8_t fifo_[8]{};                 // moitié réception en bouclage, page 0, port $06
+    uint8_t fifoPos_ = 0;
     uint8_t tsr_ = 0;                   // Transmit Status (reg 4 en lecture)
     uint8_t rsr_ = 0;                   // Receive Status (reg $0C en lecture)
     uint8_t cntr_[3] = {0, 0, 0};       // tally CNTR0-2 (regs $0D-$0F), effacés à la lecture
@@ -157,6 +159,9 @@ private:
     void powerUpConfig();                    // page 3 à la mise sous tension
     bool localDmaOff() const { return (cr9346_ & 0xC0) == 0x80; }   // EEM=10
     bool poweredDown() const { return (config3_ & 0x02) != 0; }     // CONFIG3.PWRDN
+    unsigned loopMode() const { return (dcr_ & 8) ? 0 : (tcr_ >> 1) & 3; }
+    void    receiveLoop(const uint8_t* frame, int len, bool appendFcs);
+    bool    acceptsAddress(const uint8_t* dst) const;
     bool    multicastHit(const uint8_t* dst) const;   // hachage CRC → MAR
     void    countMissed();                            // CNTR2++ (saturé), ISR.CNT
     void writeReg(uint8_t reg, uint8_t v);   // dispatch selon la page (cr_ bits 6-7)
