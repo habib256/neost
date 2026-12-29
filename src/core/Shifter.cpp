@@ -429,6 +429,7 @@ void Shifter::beginFrame() {
     // shforstv écrit à 310:82 en sortie de pause ; figer à 310:56 mélangeait
     // l'ancienne base et le nouveau programme de lignes pendant une trame.
     vc_.beginFrame(videoBase, kVideoAddrMask);   // base de trame, restart consommé, ligne 0
+    updateRasterWindow();
     // Scroll hard « Shifter arrêté » : comme le DisplayPixelShift d'Hatari
     // (Video_InitShifterLines à chaque VBL), le décalage ne vaut que pour la trame
     // où le stop a eu lieu. ⚠ Hatari note lui-même (TODO [D] video.c:1915 @ f0736b24) que sur le
@@ -527,14 +528,18 @@ int Shifter::decodeLineIndices(int y, uint8_t* idx) const {
     const bool prefetch = hwScrollPrefetch || hi;
     const int decodeGroups = (scroll && prefetch) ? groups + 1 : groups;
     int px = (scroll && !prefetch) ? 16 : 0;
+    const bool late = !lateWrites_.empty() && y == vc_.lineY;   // cf. noteRamWrite
+    const auto word = [&](uint32_t a) {
+        return late ? fetchedWord(a & kVideoAddrMask) : bus_.ramCycleRead16(a & kVideoAddrMask);
+    };
     for (int g = 0; g < decodeGroups; ++g) {
         // Chaque mot est adressé modulo 4 Mo (compteur 22 bits, cf. kVideoAddrMask —
         // port video_memcpy_mmu) : une ligne qui chevauche $3FFFFF reprend en $000000.
         const uint32_t a  = base + static_cast<uint32_t>(g) * groupB;
-        const uint16_t p0 = bus_.ramCycleRead16(a & kVideoAddrMask);
-        const uint16_t p1 = planes > 1 ? bus_.ramCycleRead16((a + 2) & kVideoAddrMask) : 0;
-        const uint16_t p2 = planes > 2 ? bus_.ramCycleRead16((a + 4) & kVideoAddrMask) : 0;
-        const uint16_t p3 = planes > 3 ? bus_.ramCycleRead16((a + 6) & kVideoAddrMask) : 0;
+        const uint16_t p0 = word(a);
+        const uint16_t p1 = planes > 1 ? word(a + 2) : 0;
+        const uint16_t p2 = planes > 2 ? word(a + 4) : 0;
+        const uint16_t p3 = planes > 3 ? word(a + 6) : 0;
         // Dé-entrelacement des plans par TABLE, 8 pixels d'un coup (cf. kSpread) :
         // la boucle bit à bit qu'il y avait ici pesait ~10 % des instructions du
         // programme au profil callgrind — c'est le point chaud n°1 de la vidéo, appelé

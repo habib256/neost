@@ -261,9 +261,9 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 ### 3.2 MFP 68901
 
 - **Fiche contre code, restes de l'audit** · P2 ⏸ source · [B] contre [D] — marqués `⚠` dans `src/io/Mfp.cpp` et `Mfp.hpp`. TxDR : la fiche fixe la règle (« captured on the last low-to-high transition of the DS pin », MC68901 § 5.2.1 p. 5-5, relu le 2026-11-11) mais pas la date de ce front face à l'horloge où NeoST lit (`liveNow`), qui dépend du placement des états d'attente du MFP dans le cycle : 2 à 6 cycles, de sens non établi, et `mfp_poll` concorde aujourd'hui à l'octet avec Hatari. Prescaler changé en marche : MC68901 (1 à 200 cycles) contre MK68901 (jusqu'à 200 fois la donnée). Tranche : la datation des états S d'un accès MFP sur le fer, ou un relevé de tiers. UE corrigé (`0ce2471`).
-- **Attente d'un accès au MFP** · P3 ⏸ source · [F] — 4 cycles viennent d'Hatari, sans mesure citée ; la fiche MK68901
-  (p. 21, fig. 21-22) permet 4 à 6 cycles selon la phase de CLK. Tranche : des `move.b $FFFA01` chronométrés
-  depuis la RAM puis la ROM, sur un ST et un STE. → `Cpu68k::addMfpWaitCycles`.
+- **Attente du MFP hors du cas relevé** · P3 ⏸ matériel · [F] — trois cycles sur STFM ([A] Dio p=255994), pour une écriture et
+  une lecture parties d'un cycle aligné. Quatre pour un départ impair, déduits de la fiche ([B]) ; même règle sur STE et Mega STE. Tranche : la même capture après
+  un accès désaligné (code en ROM), puis sur un STE. → `Cpu68k::addMfpWaitCycles`.
 - **Port A du YM2149 avec R7 = 0** · P3 ⏸ matériel · [B] contre logiciel réel — la fiche (§ (3) p. 6) met le port en entrée ;
   `what.if.game` y choisit pourtant ses lecteurs. Tranche : la tension d'IOA1 sur un vrai ST, R7 = 0 et R14 = $FD. Même mesure pour
   R14 au reset (0 selon la fiche, $FF chez NeoST).
@@ -314,10 +314,8 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 - **Débit HOG/BLIT relevé par Cyprian** · P3 ⭘ — [A] tiers, t=26988 p=259999 (2014) : pour 52 Mo,
   Falcon 030 16 MHz HOG 17,9 s et BLIT 69,7 s ; 1040 STE HOG 26,5 s et BLIT 58,5 s. Rejouer avec
   son programme (à rapatrier) et comparer.
-- **Variante `BLiT_H6a4c` de Cyprian** · P3 ⏸ utilisateur — t=30908 p=313292 (2017) : blit retardé
-  par 30 DIVS, « delays the BLiTTER pass by about 8.5 raster lines (about 4456 CPU cycles) » sur
-  un 1040 STE réel (p=313395). NeoST a `4f` et `4h`, pas `4c`. À rapatrier, puis à ajouter au banc
-  de Cyprian (son accord du 2026-12-10 couvre ses tests).
+- **DMA disque dans la ligne affichée** · P3 ⭘ · [F] — les écritures du CPU et du blitter après la lecture du mot sont suivies
+  (`Shifter::noteRamWrite`), pas celles du DMA (`Bus::ramCycleWrite8`). Tranche : charger un secteur dans l'écran sur un vrai ST.
 - **Résidu blitter/IRQ Mega STE 16 MHz** · P2 ⏸ IACK — comparaison temporelle exacte ; deux
   défauts Hatari isolés, 12-24 cycles résiduels après corrections expérimentales. Attend la
   latence IACK (§ 9). → `docs/HATARI_MEGASTE_AUDIT.md`

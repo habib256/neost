@@ -255,6 +255,7 @@ public:
         // [watchBase_, watchBase_+0x300) — l'équivalent du breakpoint tracking
         // Hatari « b ($addr).w ! ($addr).w :trace ». Désarmé : un test de bool.
         if (watchHook && addr - watchBase_ < 0x300u) watchHook(addr, v);
+        if (addr - rasterBase_ < rasterSpan_) noteRasterWrite(addr);   // ligne que le Shifter lit en ce moment
         if (addr < cpuFastLimit()) { ram[addr] = v; return; }
         // RAM rapide : le crochet NEOST_WATCH a déjà vu l'octet ci-dessus, à la même
         // adresse normalisée que write8Slow lui aurait donnée.
@@ -615,6 +616,12 @@ public:
     // troisième maître de bus l'aurait recopié une troisième fois.
     void stealBusCycles(Scheduler* sched, int n);
     // Watch d'écriture (debug, cf. write8) : hook posé par Machine si NEOST_WATCH.
+    // Adresses de la ligne vidéo en cours de lecture (ST, Mega ST, STE, Mega STE), tenues par le
+    // Shifter : une écriture qui y tombe lui est montrée AVANT de modifier la RAM (Shifter::noteRamWrite).
+    // Envergure nulle : aucune ligne suivie. Reposées à chaque trame et à chaque ligne, hors état sauvegardé.
+    void setRasterWindow(uint32_t base, uint32_t span) { rasterBase_ = base; rasterSpan_ = span; }
+    uint32_t rasterBase_ = 0, rasterSpan_ = 0;
+    void noteRasterWrite(uint32_t addr);
     uint32_t watchBase_ = 0xFF000000u;
     std::function<void(uint32_t, uint8_t)> watchHook;
 

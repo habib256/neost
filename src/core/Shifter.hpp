@@ -612,6 +612,7 @@ public:
     // d'adresse vidéo $FF8205/07/09 (position courante du balayage). Cf. Hatari
     // Video_ScreenCounter_ReadByte / Video_CalculateAddress.
     void setBeamClock(std::function<int64_t()> fn) { beamClock_ = std::move(fn); }
+    void noteRamWrite(uint32_t addr);   // écriture dans la ligne suivie, avant la RAM (Bus::noteRasterWrite)
     // V2 res-switch : signalé à CHAQUE écriture hi-res $FF8260=2 ; la Machine décide
     // si l'impulsion est PRÉCOCE et raccourcit la ligne (cf. Machine setHblShorten).
     void setHblShorten(std::function<void()> fn) { hblShorten_ = std::move(fn); }
@@ -944,6 +945,16 @@ private:
     int  paletteAccesses_ = 0;                      // nb d'écritures palette dans la trame
     bool spec512Active_   = false;                  // seuil franchi → image spec512
     std::function<int64_t()> liveFrameClock_;       // cycle live dans la trame (cf. setLiveFrameClock)
+
+    // Mots de la ligne en cours réécrits APRÈS leur lecture par le MMU : la ligne affiche l'ancienne
+    // valeur. Vidée à chaque ligne ; hors état sauvegardé (une trame s'enregistre lignes finies).
+    struct LateWrite { uint32_t addr; uint16_t old; };
+    std::vector<LateWrite> lateWrites_;
+    void updateRasterWindow();
+    uint16_t fetchedWord(uint32_t addr) const {      // mot lu par le MMU, ancienne valeur comprise
+        for (const LateWrite& w : lateWrites_) if (w.addr == addr) return w.old;
+        return bus_.ramCycleRead16(addr);
+    }
 
     // Aligne les écritures palette sur la frontière de bus 4 cycles du shifter et
     // propage les wait states (port HORS-LIGNE de Hatari M68000_SyncCpuBus). Les

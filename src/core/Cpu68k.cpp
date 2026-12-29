@@ -2957,15 +2957,25 @@ void Cpu68k::addSccWaitCycles(uint32_t addr) {
     addBusWaitCycles(kMegaSteSccWait);
 }
 
-// Wait state MFP 68901 (port Hatari mfp.c : M68000_WaitState(4) sur CHAQUE handler de
-// lecture/écriture de registre). 4 cycles à chaque accès, sans dédup par instruction.
+// Attente du MFP 68901, à chaque accès.
+// 68000 (ST, Mega ST, STE, Mega STE) : TROIS cycles de 8 MHz pour un accès parti sur un front de CLK4, QUATRE s'il part un
+// cycle à côté : le MFP rend /DTACK au rythme de son horloge à 4 MHz. Le réalignement du prochain accès RAM s'y ajoute.
+// Depuis la RAM, tout accès part aligné et l'on retrouve les 4 cycles d'Hatari (mfp.c @ 36a8acf0).
+// [A] Dio, STFM, analyseur logique, Atari-Forum p=255994 (30 juillet 2014), tracegen_write_1.png et tracegen_read_1.png :
+//     7,0 horloges d'/AS à /AS pour l'accès au MFP (4,0 ailleurs) ; l'accès RAM suivant prend 5,0. Une écriture et une
+//     lecture, toutes deux parties d'un cycle aligné. Relevé : docs/ATARI_FORUM_MESURES.md.
 // [B] MK68901 (SGS-Thomson), p. 21 et fig. 21-22 p. 24 : /CS reconnu sur un front descendant de CLK (50 ns avant),
-//     /DTACK au plus 220 ns après le front descendant suivant. Déduit, CLK à 4 MHz : 4 cycles d'attente au moins, 5 ou 6
-//     selon la phase de CLK et le délai réel de la puce.
-// [D] La valeur 4 vient d'Hatari (mfp.c @ 36a8acf0), sans mesure citée. [F] Tranché par : une suite de
-//     move.b $FFFA01 chronométrée depuis la RAM, puis depuis la ROM, sur un ST et un STE.
+//     /DTACK au plus 220 ns après le front descendant suivant. Déduit : la trace donne /DTACK 437 ns après /AS. Parti
+//     125 ns plus tard, l'accès n'atteint le même front que si la puce répond en 12 ns ou moins : il attend le suivant.
+// [F] Le départ décalé, le STE et le Mega STE n'ont pas été relevés. Tranché par la même capture sur un accès depuis la ROM.
+// TT et Falcon gardent 4, cf. les attentes d'E/S du 68030 plus haut.
 void Cpu68k::addMfpWaitCycles() {
-    addBusWaitCycles(4);
+    if (machineHas68030(state_->bus->machine)) { addBusWaitCycles(4); return; }
+    const int mul = state_->cpuMul;
+    // Départ de l'accès : ce rappel tombe deux horloges du cœur plus tard, après le SYNC(2) de Moira.
+    const int64_t start = state_->moira->getClock() + state_->cpuBias - 2;
+    const int toClk4 = int((2 * mul - (start & (2 * mul - 1))) & (2 * mul - 1));   // mul vaut 1 ou 2
+    state_->moira->setClock(state_->moira->getClock() + 3 * mul + toClk4);
 }
 
 // Wait states ACIA 6850 (port Hatari acia.c:ACIA_AddWaitCycles).

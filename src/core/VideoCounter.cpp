@@ -85,7 +85,7 @@ void Shifter::endVideoLine() {
     static const bool noSnap = envFlag("NEOST_NO_SNAP", false);
     const bool modelCapture = frameMode_ == Mode::Low && (frameSync_ & 2) != 0
         && (machineIsSte(bus_.machine) || machineHasWakeState(bus_.machine));
-    if (!noSnap && (modelCapture || !glue_.syncWrites.empty() || spec512Active_ || shifterStopLine_ >= 0 || !scrollWrites_.empty() || counterWritten_) && bpl > 0 &&
+    if (!noSnap && (modelCapture || !glue_.syncWrites.empty() || spec512Active_ || shifterStopLine_ >= 0 || !scrollWrites_.empty() || counterWritten_ || !lateWrites_.empty()) && bpl > 0 &&
         sl >= 0 && sl < static_cast<int>(lineSnapLen_.size())) {
         int n = bpl + scrollCounterAdvance(sl) + 8;
         if (n > kLineSnapBytes - kSnapLead) n = kLineSnapBytes - kSnapLead;
@@ -116,6 +116,12 @@ void Shifter::endVideoLine() {
                     (start + i + static_cast<uint32_t>(vc_.spliceDelta(i - kSnapLead))) & kVideoAddrMask,
                     frameStart + lineStart + fetchStart + 6 + (i - kSnapLead) * 2);
                 snap[i] = uint8_t(word >> 8); snap[i + 1] = uint8_t(word);
+            }
+        }
+        for (const LateWrite& w : lateWrites_) {           // mots réécrits après leur lecture (noteRamWrite)
+            const uint32_t off = (w.addr - start) & kVideoAddrMask;
+            if (vc_.spliceCount == 0 && off + 1 < static_cast<uint32_t>(n + kSnapLead)) {
+                snap[off] = uint8_t(w.old >> 8); snap[off + 1] = uint8_t(w.old);
             }
         }
         lineSnapLen_[sl] = static_cast<uint16_t>(n);
@@ -157,6 +163,35 @@ void Shifter::endVideoLine() {
     // Scroll hard « Shifter arrêté » (port VideoRasterDelayedInc, [D] video.c:4410-4416 @ f0736b24,
     // appliqué quelle que soit la ligne) et repli sur 22 bits ([D] video.c:4423 @ f0736b24 :
     // A1..A21 seulement) : faits par advanceLine ci-dessus.
+    updateRasterWindow();
+}
+
+void Shifter::updateRasterWindow() {
+    lateWrites_.clear();
+    // Une ligne lit au plus 230 octets ; les 26 suivants couvrent le mot de scroll et l'arrondi.
+    if (nativeTiming()) bus_.setRasterWindow(0, 0);
+    else bus_.setRasterWindow(vc_.lineBase & kVideoAddrMask, 256);
+}
+
+// Écriture en RAM dans la ligne que le MMU est en train de lire. Un mot déjà lu garde son ancienne valeur à
+// l'écran ; NeoST relisait toute la ligne à la fin de celle-ci et montrait la nouvelle.
+// [A] ljbk (Paulo Simoes), 1040 STF, mmuupd0.prg, Atari-Forum p=236067 (13 août 2013), programme sha256 88156545… :
+//     le dernier mot de la ligne 1, réécrit au cycle 384, reste affiché (16 pixels gris) ; réécrit à 380, il change.
+//     Hatari et Steem se trompaient tous deux. Rejoué par tools/check_ljbk_mmuupd.py, quatre états de réveil.
+// Ces deux dates bornent le décalage entre −4 et −7 cycles. La valeur retenue est celle de l'écriture du compteur
+//     (kCounterWriteLeadCyc ci-dessous) : même créneau du MMU.
+// [F] Un DMA disque qui écrit dans la ligne affichée n'est pas suivi (Bus::ramCycleWrite8).
+static constexpr int kCounterWriteLeadCyc = 6;   // [D-RTL] GSTMCU @ 4a6db7cc, de la date d'écriture au dernier mot compté
+void Shifter::noteRamWrite(uint32_t addr) {
+    if (!liveFrameClock_ || vc_.spliceCount) return;
+    int64_t fc = liveFrameClock_();
+    if (fc < 0) return;
+    if (bus_.blitterMasterAccess) fc += 2;   // début de l'accès → milieu, cf. recordColorWrite
+    addr &= ~1u;
+    const uint32_t cur = vc_.read(fc - kCounterWriteLeadCyc, *this, lineLenAttrEnv());
+    if (addr < vc_.lineBase || addr >= cur || cur - vc_.lineBase > 256) return;   // pas encore lu, ou autre ligne
+    for (const LateWrite& w : lateWrites_) if (w.addr == addr) return;             // la première valeur est la bonne
+    lateWrites_.push_back({ addr, bus_.ramCycleRead16(addr) });
 }
 
 // Commit des scanlines TERMINÉES au HBL de chaque ligne (port de l'appel
@@ -519,7 +554,6 @@ void Shifter::commitLinesBeforeBeam() {
     if (beamPos(line, cyc) && line > 0) commitScanline(line - 1);
 }
 
-static constexpr int kCounterWriteLeadCyc = 6;   // [D-RTL] GSTMCU @ 4a6db7cc, de la date d'écriture au dernier mot compté
 void Shifter::writeVideoCounterByte(uint32_t addr, uint8_t v) {
     // Octet haut limité comme la base/DMA : adresses vidéo ≤ $3FFFFF sur les machines
     // ≤ 4 Mo (port DMA_MaskAddressHigh — NeoST plafonne la ST-RAM à 4 Mo).

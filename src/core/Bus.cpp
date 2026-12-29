@@ -772,6 +772,8 @@ uint8_t Bus::read8Slow(uint32_t addr) {
     return 0xFF;
 }
 
+void Bus::noteRasterWrite(uint32_t addr) { shifter->noteRamWrite(addr); }
+
 void Bus::write8Slow(uint32_t addr, uint8_t v) {
     addr = normalizeAddress(addr);
     if (heat_) heatNoteAccess(addr, 1, true, heatCounts(addr));   // cf. read8Slow
@@ -1593,9 +1595,8 @@ uint8_t Bus::rdMfp(uint32_t a) {
     // cellules RAM fantômes.
     if (!(a & 1)) NEOST_F("bus.open_bus_mfp_even_c");
     if (!(a & 1) || (a & 0x3F) >= 0x31) return 0xFF;
-    // Wait state MFP (4 cyc) facturé UNE fois par accès : seul l'octet IMPAIR porte
-    // un registre câblé (Hatari : M68000_WaitState(4) dans le handler du registre ;
-    // l'octet pair d'un accès mot n'ajoute rien).
+    // Attente du MFP (cf. Cpu68k::addMfpWaitCycles) facturée UNE fois par accès : seul
+    // l'octet IMPAIR porte un registre câblé, l'octet pair d'un accès mot n'ajoute rien.
     // Accès du blitter (maître de bus, Blitter::readWord) : rien n'est facturé au
     // CPU, le blitter compte ses propres 4 cycles par accès.
     // [F] Inconnu : l'attente du DTACK du 68901 allonge-t-elle le cycle du blitter ?

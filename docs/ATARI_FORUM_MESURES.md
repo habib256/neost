@@ -536,6 +536,32 @@ NeoST conserve donc la fréquence nominale. Il faut relever simultanément SCLK,
 CLK2, le bus et la sortie A sur le même STE, y compris au démarrage, pour séparer
 la phase du diviseur, la fréquence des quartz et l’instant de prise en compte des écritures.
 
+## Écriture en RAM pendant la ligne
+
+[A] [ljbk, 1040 STF, 13 août 2013](https://www.atari-forum.com/viewtopic.php?p=236067#p236067), `02-Hardscroll/p236067/mmuupd0.zip`
+(SHA-256 `457e4483…`). Le programme rend gris les 16 derniers pixels de la ligne 1, puis réécrit leur mot. Au cycle 384 il est trop
+tard, ils restent gris ; au cycle 380 ils changent. La couleur 0 écrite au cycle 416 change au pixel 333. Hatari et Steem
+échouaient tous deux à ce test, selon ljbk. NeoST plaçait déjà la couleur, mais montrait la nouvelle valeur du mot dans tous les cas.
+
+`Shifter::noteRamWrite` garde désormais l'ancienne valeur d'un mot déjà lu. Le banc `tools/check_ljbk_mmuupd.py` rejoue les deux
+dates dans les quatre états de réveil : huit cas sur huit. Le programme reste local. Les deux dates bornent la limite à un accès près ;
+la valeur retenue dans cet intervalle vient du RTL ([D-RTL] GSTMCU @ 4a6db7cc).
+
+## Attente du MFP sur STFM
+
+[A] Dio, STFM, 30 juillet 2014, `21-68000/p255994/tracegen_write_1.png` et `tracegen_read_1.png`, fronts relus sur l'image.
+
+| Accès | /AS bas | /AS à /AS |
+| --- | ---: | ---: |
+| Ordinaire | 2,5 horloges | 4,0 |
+| MFP, écriture | 5,45 | 7,0 |
+| MFP, lecture | 5,48 | 7,0 |
+| RAM, juste après le MFP | | 5,0 |
+
+L'attente est donc de trois cycles, plus un de réalignement en RAM. Le MFP répond au rythme de son horloge à 4 MHz : un accès parti un
+cycle à côté en attend quatre ([B] déduit de la fiche MK68901, fig. 21-22 ; une boucle ne peut pas durer un nombre impair de cycles).
+`tests/mfp_wait_logic.cpp` vérifie 12 cycles depuis la RAM, 11 puis 12 depuis la ROM. Réserves : une seule machine, une occurrence de chaque sens, départ toujours aligné. Le STE reste [F].
+
 ## WD1772 et GLUE
 
 - [D] [Reconstruction du WD1772 d’Olivier Galibert](https://og.kervella.org/wd1772/),

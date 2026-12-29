@@ -89,3 +89,7 @@ python3 tools/run_previous_states.py --reference-reader /chemin/0.7.7/neost-head
 ```
 
 Ces commandes remplacent les références. Examiner les différences avant de les retenir.
+
+Le 2026-12-29, deux corrections réenregistrent les cas ST et STE. L'attente du MFP dépend de la phase de son horloge à 4 MHz : EmuTOS y accède
+depuis la ROM, sa cadence change. Un mot réécrit après sa lecture par le MMU garde l'ancienne valeur dans la ligne capturée : un seul
+octet de l'état du STE diffère à la trame 60. Les vingt images finales sont identiques et les cas TT et Falcon n'ont pas bougé.

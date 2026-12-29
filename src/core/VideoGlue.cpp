@@ -1640,6 +1640,35 @@ bool Shifter::glueSelfTest() {
         }
         reset();
         chk("336 reset", steBorderFlag_, false);
+
+        // Mot réécrit dans la ligne en cours (Shifter::noteRamWrite). Horloge au milieu de l'accès du CPU,
+        // basse résolution à 50 Hz : premier mot lu au cycle 66, dernier au cycle 382.
+        if (!nativeTiming()) {
+            const uint32_t oldBase = videoBase;
+            setLiveFrameClock([&] { return fc; });
+            sync = 2; videoBase = 0x10000; beginFrame();
+            const Geometry geo = geometry();
+            for (int i = 0; i < 160; i += 2) bus_.write16(0x10000 + i, 0xFFFF);
+            commitAnchor_ = geo.dispStartLine;
+            const int64_t line = int64_t(geo.dispStartLine) * geo.cyclesPerLine;
+            fc = line + 65;  bus_.write16(0x10000, 0x1111);
+            chk("raster write before fetch", fetchedWord(0x10000), 0x1111);
+            fc = line + 66;  bus_.write16(0x10000, 0x2222); bus_.write16(0x10000, 0x3333);
+            chk("raster write after fetch", fetchedWord(0x10000), 0x1111);
+            chk("raster RAM still written", bus_.read16(0x10000), 0x3333);
+            fc = line + 381; bus_.write16(0x1009C, 0x4444); bus_.write16(0x1009E, 0x5555);
+            chk("raster word 78 fetched", fetchedWord(0x1009C), 0xFFFF);
+            chk("raster word 79 not fetched", fetchedWord(0x1009E), 0x5555);
+            fc = line + 382; bus_.write8(0x1009F, 0x66);
+            chk("raster word 79 fetched, byte write", fetchedWord(0x1009E), 0x5555);
+            chk("raster byte in RAM", bus_.read16(0x1009E), 0x5566);
+            fc = line + 511; endVideoLine();
+            const uint8_t* shown = lineSnap_.data() + std::size_t(geo.dispStartLine) * kLineSnapBytes + kSnapLead;
+            chk("raster snapshot first word", shown[0] << 8 | shown[1], 0x1111);
+            chk("raster snapshot last word", shown[158] << 8 | shown[159], 0x5555);
+            chk("raster next line empty", lateWrites_.size(), 0);
+            videoBase = oldBase; reset();
+        }
         beamClock_ = oldBeam; setLiveFrameClock(oldLive);
     }
 
@@ -1883,12 +1912,13 @@ bool Shifter::glueSelfTest() {
         reset(); mode = Mode::Low; sync = 2; videoBase = 0x20000;
         palette.fill(0x0700); palette[0] = 0x0070;
         beginFrame();
+        // Tous les plans : rouge, indépendamment des mots sautés par le trick. Avant les écritures
+        // de synchro : elles sont datées après l'horloge du test, et une écriture en RAM avance la Glue.
+        for (uint32_t a = 0x20000; a < 0x30000; a += 2) bus_.write16(a, 0xFFFF);
         if (openBottom) {
             glue_.syncWrites.push_back({262 * geometry().cyclesPerLine + 420, 0, false});
             glue_.syncWrites.push_back({263 * geometry().cyclesPerLine + 40, 2, false});
         }
-        // Tous les plans : rouge, indépendamment des mots sautés par le trick.
-        for (uint32_t a = 0x20000; a < 0x30000; a += 2) bus_.write16(a, 0xFFFF);
         commitScanline(280);
         chk("bottom live snapshot", lineSnapLen_[280] > 0, openBottom);
         const uint32_t capturedBase = vc_.lineBase;
