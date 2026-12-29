@@ -169,9 +169,12 @@ class TimingComparison(unittest.TestCase):
 
     def test_delayed_first_irq(self):
         for case, reference in self.reference.items():
-            mutant = copy.deepcopy(reference)
-            mutant["first_irq"] += timing.LIMITS[case][1] + 1
-            self.assertFalse(self.check(case, mutant))
+            for late in (1, -1):
+                with self.subTest(case=case, late=late):
+                    # La borne s'applique autour de l'écart accepté, pas de la valeur brute d'Hatari.
+                    mutant = copy.deepcopy(reference)
+                    mutant["first_irq"] += timing.ACCEPTED_FIRST_IRQ.get(case, 0) + late * (timing.LIMITS[case][1] + 1)
+                    self.assertFalse(self.check(case, mutant))
 
     def test_changed_probe_and_short_reference(self):
         mutant = copy.deepcopy(self.reference["timer_a"])
