@@ -6,7 +6,19 @@ l'ordre inverse. Version courante : **0.8.0**.
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
 
-## Depuis la 0.8.0
+## 0.8.0 — Mesures de vrais Atari : Falcon, Mega STE et 68000 (2026-12-29)
+
+- **Windows : rasters à 8-30 images par seconde (issue n° 49, 2026-12-29)**. Huit traces de diagnostic relisaient l'environnement de
+  l'hôte pendant l'émulation, à chaque écriture de palette ou de synchro, à chaque ligne ou trame. Sous Windows, ce coût croît avec
+  le nombre de variables. Elles le lisent une fois. Reproduit sur Mac avec 1 000 variables : 94 images par seconde avant, 552 après,
+  comme avec deux variables. `tests/env_lookup_logic.cpp` refuse toute lecture pendant l'émulation, sur les six modèles.
+  L'issue n° 48 (30 images par seconde sans sortie MIDI) était déjà corrigée : le bureau demande la minuterie de 1 ms dès son ouverture.
+- **ST et STE, écriture dans la ligne affichée (2026-12-29)**. Un mot de l'écran réécrit après sa lecture par le MMU garde son
+  ancienne valeur jusqu'à la trame suivante ; NeoST relisait la ligne à sa fin et montrait la nouvelle. La limite suit le relevé de
+  ljbk sur 1040 STF, dans les quatre états de réveil. [Relevé et banc](docs/ATARI_FORUM_MESURES.md#écriture-en-ram-pendant-la-ligne).
+- **ST et STE, attente du MFP (2026-12-29)**. Trois cycles pour un accès aligné sur l'horloge à 4 MHz du MFP, lus sur la capture d'un
+  STFM par Dio, et quatre pour un départ décalé. Hatari compte toujours quatre. Rien ne change pour un programme en RAM.
+- **Blitter du STE (2026-12-29)**. `BLiT_H6a4c` de Cyprian, comparé à la capture de son 1040 STE, rejoint le banc.
 
 - **ST et STE** — Le YM2149 suit les cycles de la machine entre les trames,
   même si le tampon audio change de taille. Changer de modèle à chaud rétablit
@@ -129,8 +141,6 @@ l'ordre inverse. Version courante : **0.8.0**.
 
 - **Clavier à l'écran (2026-12-28)**. F1 à F10 sont des parallélogrammes penchés, comme sur l'Atari, dans la fenêtre Keyboard et dans
   RetroArch. La fenêtre Keyboard prend aussi les largeurs de touches du dessin d'Atari.
-
-## 0.8.0 — Mesures de vrais Atari : Falcon, Mega STE et 68000 (2026-12-28)
 
 - **Mesures relevées sur de vraies machines (2026-12-28)**. Les captures logiques, tables et temps publiés
   sur Atari-Forum et Exxos ont été relus et confrontés à NeoST. Là où ils le contredisaient, le code a changé :

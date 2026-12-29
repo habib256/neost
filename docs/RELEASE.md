@@ -45,10 +45,10 @@ le reste est ci-dessous.
    que le bandeau ne nomme pas la dernière release du CHANGELOG ou que les notes manquent.
 5. **`python3 tools/run_all.py --tier full`** — vert, sur un poste au repos. Le palier
    `full` porte les étalons pixel : c'est le seul qui interdit de publier une régression
-   de rendu. **Les six tests BLiTTER de Cyprian doivent y être verts, pas « NON
+   de rendu. **Les sept tests BLiTTER de Cyprian doivent y être verts, pas « NON
    EXÉCUTÉS »** (bloquant depuis la 0.7.5, décision du mainteneur) : archives versionnées
    dans `disks/etalons/cyprian/` depuis le 2026-12-10 ; les deux passes, EmuTOS 256 FR et
-   TOS 1.62 UK, à 0 pixel de leur référence. Quatre sont jugés sur les photos
+   TOS 1.62 UK, à 0 pixel de leur référence. Cinq sont jugés sur une image
    d'un STE réel ([`TEST_SOFTWARE.md`](TEST_SOFTWARE.md) § *Tests BLiTTER de Cyprian*).
    **Les états de la version précédente se chargent encore**, si les notes le promettent : en
    produire avec le paquet publié (`neost-headless --save-state`, un par famille de machines)
