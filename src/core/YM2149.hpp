@@ -47,7 +47,8 @@ public:
     // 250 000 pas par seconde ; STE et Mega STE : CLK2 = SCLK / 4 ; ST, Mega ST et TT : bus ÷ 32.
     static constexpr int kFalconClk2Hz = 2'000'000;
     static constexpr int kFalconYm250Hz = kFalconClk2Hz / 8;
-    static constexpr int kSteClk2Hz = 8'010'613 / 4;
+    static constexpr int kSteSclkHz = 8'010'613;
+    static constexpr int kSteClk2Hz = kSteSclkHz / 4;
     void setClk2Hz(int hz) { clk2Hz_ = hz; }       // 0 : CLK2 suit le quartz de la machine
     int ym250Hz() const { return clk2Hz_ ? clk2Hz_ / 8 : int(neost::pacing::busHzExact() / 32); }
 
@@ -225,7 +226,8 @@ public:
     // commentaire disait le contraire pour le headless et le WASM, et c'était FAUX
     // depuis leur passage au push — de quoi lancer un diagnostic « digidrums aplatis »
     // droit sur une piste morte. Mode legacy = aucun frontend livré aujourd'hui.
-    void setCycleClock(std::function<int64_t()> c) {
+    void setCycleClock(std::function<int64_t()> c, std::function<int64_t()> origin = {}) {
+        frameClock_ = std::move(origin);
         cycleClock_ = std::move(c);
         events_.reserve(8192);            // évite les réallocations dans write8 (chemin chaud)
     }
@@ -283,12 +285,14 @@ public:
     // Choix du filtre de sortie selon la machine (port Hatari [D] sound.c:1945-1952 @ f0736b24) :
     //  • STF/Mega ST  → LowPassFilter (condensateur C10, [D] sound.c:419,432-452 @ f0736b24, d'après
     //    le schéma STF de déc. 1986 qu'Hatari cite : filtre LES DEUX fronts),
-    //  • STE/Mega STE/TT → PWMaliasFilter (front montant passe-tout, [D] sound.c:468-494 @ f0736b24 :
-    //    anti-repliement d'émulateur ; le vrai STE a un pôle à 15,9 kHz, cf. applyPwm250).
+    //  • STE → étage sommateur U507, cf. applySteLowPass250.
+    //  • Mega STE/TT → PWMaliasFilter (front montant passe-tout, [D] sound.c:468-494 @ f0736b24 :
+    //    anti-repliement d'émulateur).
     // Hatari retient PWMaliasFilter sous 40 kHz de sortie ([D] sound.c:1948 @ f0736b24), pas NeoST.
     // Le STF doit utiliser le passe-bas C10, sinon le contenu HF des carrés se replie
     // (aliasing) au rééchantillonnage → « bruit blanc » audible (ex. Super Hang-On).
     // Propriété figée du matériel : NON remise à zéro par reset().
+    void setSteLowPass(bool b) { useSteLpf_ = b; }
     void setStfLowPass(bool b) { useStfLpf_ = b; }
 
     // --- Synthèse (appelée par le thread audio miniaudio) -------------------
@@ -403,7 +407,7 @@ private:
     void synthBlock(const uint8_t* r, float* out, uint32_t frames, uint32_t sampleRate);
     void applyRegs(const uint8_t* r);      // état dérivé + rechargement d'enveloppe
     void renderHost(float* out, uint32_t frames, uint32_t sampleRate,
-                    float dacLevel, int64_t frameCycles = 0);
+                    float dacLevel, int64_t frameCycles = 0, uint32_t ticks = 0);
 
     // Met à jour périodes/mixeurs/volumes depuis les registres (port Sound_WriteReg).
     void updateFromRegs(const uint8_t* r);
@@ -414,8 +418,9 @@ private:
     // Assure assez d'échantillons 250 kHz pour le prochain resample (marge Hatari).
     void ensureMargin(uint32_t sampleRate);
     // Rééchantillonnage pondéré N (YM2149_Next_Resample_Weighted_Average_N).
-    float nextResampleWeightedN(uint32_t sampleRate);
+    float nextResampleWeightedN(uint32_t intervalFract);
     // Passe-bas PWM appliqué à 250 kHz (PWMaliasFilter, [D] sound.c:481 @ f0736b24).
+    float applySteLowPass250(float x0);
     float applyPwm250(float x0);
     // Passe-bas C10 du STF (LowPassFilter, [D] sound.c:453 @ f0736b24) : filtre les DEUX fronts.
     float applyLpfStf250(float x0);
@@ -496,7 +501,8 @@ private:
     // Filtres de sortie : PWM à 250 kHz, HPF à la fréquence de sortie (comme Hatari).
     float  lpf250X1_ = 0.0f, lpf250Y0_ = 0.0f;
     double hpfX1_ = 0.0, hpfY0_ = 0.0;
-    bool   useStfLpf_ = false;        // true → LowPassFilter STF ; false → PWMaliasFilter STE
+    bool   useStfLpf_ = false;
+    bool   useSteLpf_ = false;        // câblage de la machine, hors état sauvegardé
 
     // Échelle de sortie (1.0 ST, 0.5 STE) — propriété machine, voir setOutputScale().
     float  outScale_ = 1.0f;
@@ -511,6 +517,7 @@ private:
     // distincte de regs_ (vue CPU, mise à jour immédiatement par write8 pour read8).
     std::array<uint8_t, 16> audioRegs_{};
     std::vector<RegEvent>   events_;            // écritures horodatées de la trame courante
+    std::function<int64_t()> frameClock_; // origine absolue de la trame ST/STE, déjà sauvegardée par Machine
     std::function<int64_t()> cycleClock_;       // cycle CPU frame-relatif (posé par le frontend push)
 
     std::function<void(uint8_t)> portAsink_;  // abonné aux écritures du port A (R14)

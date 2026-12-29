@@ -4,30 +4,29 @@
 
 ## Key Concepts
 
-- **archive_total_logic.cpp** (14 connections) — `tests/archive_total_logic.cpp`
-- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
-- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
-- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
-- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
-- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
-- **size_t** (1 connections)
+- **Demo** (7 connections) — `src/gui/WelcomeWindow.cpp`
+- **demoFile()** (5 connections) — `src/gui/WelcomeWindow.cpp`
 - **string** (1 connections)
-- **vector** (1 connections)
+- **path** (1 connections)
+- **by** (1 connections) — `src/gui/WelcomeWindow.cpp`
+- **packaged** (1 connections) — `src/gui/WelcomeWindow.cpp`
+- **source** (1 connections) — `src/gui/WelcomeWindow.cpp`
+- **title** (1 connections) — `src/gui/WelcomeWindow.cpp`
+- **what** (1 connections) — `src/gui/WelcomeWindow.cpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (6 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/archive_total_logic.cpp`
+- `src/gui/WelcomeWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -35,6 +35,48 @@ Le format 105 conserve les deux banques du DMA en écriture. Avant de mettre à 
 témoins. Les lecteurs 104 et 105 donnent les mêmes empreintes CPU aux trois points de
 contrôle et la même image finale dans les vingt cas. Seules les empreintes d’état complet changent.
 
+Le format 106 distingue le caractère de synchronisation émis automatiquement
+par le MFP d’un octet chargé par le logiciel. Le lecteur 105 a reproduit les
+vingt témoins précédents. Avec le lecteur 106, les 60 empreintes CPU et les
+20 images finales restent identiques. Les 60 empreintes d’état complet changent.
+
+Le format 107 conserve les registres de contrôle de RAM et de minuterie du HD6301.
+Les vingt images finales et les soixante empreintes CPU restent celles du lecteur
+106. Les empreintes complètes changent avec la version, même sans ROM du clavier.
+La reprise d'un état 106 avec ROM de clavier se contrôle séparément en local.
+
+Le format 108 conserve le transfert du MC146818A annulé par SET sur TT.
+Les 60 empreintes CPU et les 20 images correspondent au lecteur 107.
+À format 108 constant, le passage de 64 à 65 tics ne change que les
+empreintes complètes des cinq cas TT, dont l’échéance RTC est sérialisée.
+
+Le format 109 ajoute neuf octets au bloc fixe de la NE2000 (FIFO et position).
+Dans les états antérieurs, la FIFO est vide. Les 60 empreintes CPU et les 20
+images restent celles du lecteur 108. Les empreintes complètes incluent le
+numéro de format, même en l’absence de carte réseau.
+
+Le format 110 conserve la demande BREAK, la réception engagée et la date
+du prochain départ SCI du DSP. Pour les formats antérieurs, aucune impulsion
+n’est en attente et le banc de bouclage déduit la réception du mode courant.
+Les 20 anciens états gardent les mêmes traces CPU et les mêmes images qu’en v109.
+
+Le format 111 remplace l’ancien témoin de lecture de SR MIDI par deux bits du
+même octet, la parité fautive de RDR et le D7 initial du TSR. Pour les formats
+antérieurs, PE est déduit de l’octet brut et du format sauvegardé. Si TSR était
+déjà passé en sept bits, le D7 initial manque. Une reprogrammation en huit bits
+avant son émission réutilise alors le bit présent dans le TSR sauvegardé.
+
+Le format 112 ajoute un booléen au bloc CPU du Falcon 68030 pour la demi-horloge
+restant à déduire du prochain transfert admissible vers le DSP. Le reste vaut
+zéro pour les formats précédents. Le mot attendu au milieu d’une paire, présent
+depuis le format 92, demeure indépendant de cette fraction.
+
+Le format 113 ajoute au bloc IDE du Falcon le mode de chaque unité, le code
+du délai de veille et la date de la dernière activité. Un ancien état est
+relu avec les unités actives et le délai désactivé. Les 20 trajectoires
+conservent leurs empreintes CPU et écran du format 112 aux mêmes points
+de contrôle. L'empreinte complète inclut la version du fichier.
+
 Pour reproduire le corpus, compiler chaque tag séparément puis utiliser ses propres binaires.
 
 ```sh
@@ -47,3 +89,7 @@ python3 tools/run_previous_states.py --reference-reader /chemin/0.7.7/neost-head
 ```
 
 Ces commandes remplacent les références. Examiner les différences avant de les retenir.
+
+Le 2026-12-29, deux corrections réenregistrent les cas ST et STE. L'attente du MFP dépend de la phase de son horloge à 4 MHz : EmuTOS y accède
+depuis la ROM, sa cadence change. Un mot réécrit après sa lecture par le MMU garde l'ancienne valeur dans la ligne capturée : un seul
+octet de l'état du STE diffère à la trame 60. Les vingt images finales sont identiques et les cas TT et Falcon n'ont pas bougé.

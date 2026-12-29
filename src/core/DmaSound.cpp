@@ -37,7 +37,7 @@ static const double kRate[4] = { 6258.0, 12517.0, 25033.0, 50066.0 };
 //     entière de CLK16F (16 107 952 / 50 066 = 321,7), le manuel recopie donc le STE.
 // [D] Hatari dmaSnd.c:219-222 @ a03cd7c3 : 6292, 12584, 25168, 50337 Hz, soit
 //     32 215 905 / 640 et ses divisions par 2, 4 et 8. Le schéma ne montre pas le diviseur
-//     interne du shifter : ces rapports restent [D].
+//     interne du shifter : ces rapports restent [D] Hatari dmaSnd.c:219-222 @ a03cd7c3.
 // Avec le quartz du TT (Machine::resolveQuartz), un échantillon à 50 kHz dure exactement
 // 160 cycles de l'ordonnanceur (32 215 905 / 4 / 160 = 50 337,35 Hz).
 static constexpr int64_t kTtCyclesPerSample50k = 160;
@@ -492,37 +492,30 @@ void DmaSound::resbReset() {
 // 000 entrée, 001 graves, 010 aigus, 011 volume, 100 avant droit, 101 avant gauche, 110 et 111
 // faders arrière, ignorés ici. ⚠ L'entrée a trois bits (D2-D0) : le masque 0x03 perd le code 4
 // (INPUT 4, non câblée sur STE), rendu comme 0 au lieu du silence.
-// Décode une commande LMC1992 reçue par microwire (port dmaSnd.c:DmaSnd_InterruptHandler_Microwire).
-// Une commande = un run CONTIGU de bits à 1 dans le masque ($FF8924) ; les bits à 0 du masque
-// terminent la commande. Si le run ne forme pas une adresse LMC valide (%10 + ≥9 bits), on
-// reprend la recherche au prochain '1' du masque (commandes invalides ignorées).
+// [B] Atari STE Developer Addendum, 25 mai 1989, p. PDF 26-27 :
+// l'adresse et la donnée doivent chacune être contiguës, mais peuvent
+// être séparées. [B] LMC1992 TL/H/10789 p. 9 : les deux premiers bits
+// adressent le circuit, les neuf derniers déterminent la commande.
+// Ne pas chercher une autre adresse après un intervalle du masque.
 void DmaSound::decodeMicrowire() {
-    uint16_t cmd = 0;
-    int      cmdLen = 0;
-    for (int i = 15; i >= 0; --i) {
-        if (!(mwMask_ & (1u << i))) continue;
-        do {
-            cmd = uint16_t(cmd << 1);
-            ++cmdLen;
-            if (mwData_ & (1u << i)) cmd |= 1;
-            --i;
-        } while (i >= 0 && (mwMask_ & (1u << i)));
+    if (!mwMask_) return;
+    int first = 15, last = 0;
+    while (!(mwMask_ & (1u << first))) --first;
+    while (!(mwMask_ & (1u << last))) ++last;
+    if (first - last < 10) return;
+    const unsigned address = 3u << (first - 1);
+    const unsigned payload = 0x1ffu << last;
+    if ((mwMask_ & address) != address || (mwMask_ & payload) != payload ||
+        (mwData_ & address) != (1u << first)) return;
 
-        if (cmdLen >= 11 && ((cmd >> (cmdLen - 2)) & 0x03) == 0x02)
-            break;
-
-        if (i < 0) return;
-        cmd = 0;
-        cmdLen = 0;
-    }
-
-    if (cmdLen < 11 || ((cmd >> (cmdLen - 2)) & 0x03) != 0x02)
-        return;
-
+    const unsigned cmd = 0x400u | ((mwData_ & payload) >> last);
     static const bool mwTrace = neost::env::get("NEOST_MW_TRACE") != nullptr;
-    if (mwTrace)
+    if (mwTrace) {
+        int cmdLen = 0;
+        for (unsigned m = mwMask_; m; m >>= 1) cmdLen += m & 1;
         neost::log::err("Microwire command=%03x len=%d (data=%04x mask=%04x)\n",
-                        unsigned(cmd & 0x7FF), cmdLen, mwData_, mwMask_);
+                        cmd, cmdLen, mwData_, mwMask_);
+    }
     switch ((cmd >> 6) & 0x07) {
         case 0: mwMixing_ = cmd & 0x07; break;   // [B] LMC1992 TL/H/10789 p. 10, Table I : trois bits
         case 1: mwBass_   = cmd & 0x0F; break;
@@ -545,10 +538,11 @@ void DmaSound::decodeMicrowire() {
 // qui revient en br. 9 et 21. Entrée ouverte : plus de YM, le DMA passe. [A] rapporté sur STE : temlib
 // (AtariForumWiki, « Atari STE and Mega STE sound fixes », 7 févr. 2017), « muted output » ; P. Putnik (atari-forum
 // t=27452, 26 janv. 2015) de même, mais il écrit l'inverse le 6 févr. 2017. Hatari le coupe aussi (dmaSnd.c:557-577 @ 36a8acf0).
-// *Pacemaker*, qu'invoque Steem SSE (psg.cpp:784-796), envoie $401, donc 01 ; son écriture de masque $C1FF, à trou,
-// n'est pas décodée comme une commande (essai du 2026-12-26).
+// Le couple masque $C1FF et donnée $8000 transmet bien $400 (OPEN).
+// Le masque peut donc changer entre INPUT1 et OPEN sans changer l'adresse.
 // [B] Mêmes sources : 010 choisit Audio In, donc YM coupé ; 011 et 100 des entrées en l'air, muettes ;
-// 101 à 111 ne sont pas définis (note 3), rendus muets [F].
+// 101 à 111 ne sont pas définis (note 3), rendus muets [F]. À mesurer sur STE en
+// comparant GIL/GIR pour les trois codes après INPUT1, avec un ton YM constant.
 float DmaSound::lmcYmFactor() const {
     switch (mwMixing_ & 7) {
         case 1:  return 1.0f;

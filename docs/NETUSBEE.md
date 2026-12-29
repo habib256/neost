@@ -6,6 +6,36 @@ Les deux ports peuvent être occupés simultanément ; changer de périphérique
 Configuration → Network produit un débranchement/rebranchement USB. Tout est désactivé
 par défaut. Les périphériques USB physiques de l'hôte ne sont pas ouverts.
 
+## Relevé Ethernet avant chargement du pilote
+
+La sonde 68000 `NETREGS.PRG` sert à comparer le modèle aux registres d’une
+RTL8019AS à froid. Elle n’émet aucune trame et ne programme pas l’EEPROM.
+[B] Realtek LS003.8 du 20 août 2000, p. 10–12 et 16–23, SHA-256 `c6147648…`.
+Voir aussi les [dix vérifications du bouclage et de la réception](EXTENSIONS.md#dix-vérifications-de-la-rtl8019as-2026-12-29).
+
+Avec les outils GNU `m68k-elf-as`, `m68k-elf-objdump` et `m68k-elf-objcopy`,
+lancer `python3 tools/make_netusbee_regs.py --check`. Le script écrit le
+programme et sa disquette AUTO dans `tests/out/netusbee_regs/`. Il démarre
+une copie sous EmuTOS avec et sans carte et vérifie le texte en RAM.
+
+Sur ST ou STE équipé d’un NetUSBee, démarrer à froid sur cette disquette
+sans autre programme AUTO. Photographier les deux lignes, noter le modèle,
+la révision de carte et la présence du câble. Appuyer sur une touche pour
+quitter. La sonde lit d’abord CR. Si CR diffère de $21 ou si les identifiants
+ne sont pas $50 et $70, elle laisse les autres champs à `--` et s’arrête.
+Sinon, elle lit la page 0, sélectionne la page 3 en gardant la carte arrêtée,
+puis rétablit CR à $21. Elle ne lit pas le contenu complet de la 9346.
+
+| Octets affichés | Témoin NeoST uniquement |
+|---|---|
+| CR, ISR, TSR, RSR, CLDA0, CLDA1 | `21 80 00 00 00 00` |
+| 9346CR, CONFIG0 à CONFIG4, INTR | `00 00 80 00 00 00 00` |
+
+[F] Relever plusieurs démarrages avant de conclure sur TSR, RSR et CLDA.
+Les bits de CONFIG0 renseignent notamment sur les cavaliers PNP et JP.
+Les réglages peuvent différer entre cartes. Aucun résultat de cette sonde
+sous NeoST ne constitue une mesure de grade A.
+
 ## Utilisation
 
 ```sh

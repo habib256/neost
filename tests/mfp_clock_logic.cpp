@@ -31,13 +31,22 @@ int testMfpClock() {
             eq("facteur hors domaine rejeté",invalid.ok(),0);
         }
     }
-    // Synchrone reste un transport hôte 8N1 /16 explicite ; 1,5 stop /1
-    // n'est pas défini par le manuel, MAME le traite comme un stop.
-    for (const int ucr : {0, 0x80, 0x10}) for(int tx=0;tx<2;++tx) {
+    // [B] MC68901 Fig. 6-2 : aucun départ ni arrêt en synchrone.
+    for (int bits=5;bits<=8;++bits) for (int parity : {0,4,6})
+    for (int divide : {1,16}) for (bool tx : {false,true}) {
         Scheduler s; Mfp m; m.setScheduler(&s);
+        const int ucr = ((8-bits)<<5) | parity | (divide==16 ? 0x80 : 0);
         m.write8(0xFFFA29,ucr); m.write8(0xFFFA25,1); m.write8(0xFFFA1D,1); s.cancel(Scheduler::TIMER_D);
         if(tx) { m.write8(0xFFFA2D,1); m.write8(0xFFFA2F,1); } else m.receiveByte(1);
-        eq("repli sync ou stop /1",s.nextDue(),duration(ucr==0x10?307200:19200));
+        eq("sync baud",m.serialBaud(),307200/divide);
+        eq("sync length",s.nextDue(),duration(307200/divide,2*(bits+(parity!=0))));
+    }
+    // 1,5 stop en /1 est indéfini, repli sur un stop.
+    for(int tx=0;tx<2;++tx) {
+        Scheduler s; Mfp m; m.setScheduler(&s);
+        m.write8(0xFFFA29,0x10); m.write8(0xFFFA25,1); m.write8(0xFFFA1D,1); s.cancel(Scheduler::TIMER_D);
+        if(tx) { m.write8(0xFFFA2D,1); m.write8(0xFFFA2F,1); } else m.receiveByte(1);
+        eq("stop /1",s.nextDue(),duration(307200));
     }
     for(int tx=0;tx<2;++tx) {
         Scheduler s; Mfp m; m.setScheduler(&s);

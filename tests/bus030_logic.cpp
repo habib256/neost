@@ -726,14 +726,70 @@ void testFalconDspStreamResume() {
     const auto resumed = stepTimes(m, 3);
     expect(direct == resumed, "Falcon DSP : mêmes dates après la reprise du flux", resumed[0]);
     // Une image CPU v91 n'a pas le mot attendu. Comparer les dates prouve que
-    // le point de sauvegarde exerce effectivement le crédit de deux horloges.
+    // le point de sauvegarde exerce effectivement le crédit sur une paire.
     expect(m.loadState(saved.data(), saved.size()), "Falcon DSP : recharger le point témoin", 0);
     auto oldReader = StateArchive::loader(oldCpu.data(), oldCpu.size());
     m.cpu.serialize(oldReader, false);
     const auto old = stepTimes(m, 3);
-    expect(oldReader.ok() && oldReader.consumed() && old[0] == resumed[0] + 1,
-           "Falcon DSP : le second mot gagne deux horloges CPU", old[0] - resumed[0]);
+    // Sur cette paire, trois horloges de crédit et le report impair de
+    // Moira avancent le premier arrêt de deux cycles à 8 MHz. Le cycle
+    // suivant récupère une partie du décalage sur la lecture de ST-RAM.
+    expect(oldReader.ok() && oldReader.consumed() && old[0] == resumed[0] + 2,
+           "Falcon DSP : avance du second mot avant DBF", old[0] - resumed[0]);
+    const int64_t gain = old[0] + old[1] + old[2] - resumed[0] - resumed[1] - resumed[2];
+    expect(gain == 1, "Falcon DSP : avance après DBF et remplissage suivant", gain);
 }
+// Reprendre un flux juste après une paire, quand le mot suivant n'est
+// plus en attente mais que la fraction de recouvrement reste à reporter.
+void testFalconDspStreamFraction() {
+    Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    m.bus.rom = romWith({
+        0x46FC, 0x2700, 0x11FC, 0x0021, 0x8007,
+        0x203C, 0, 0x0101, 0x4E7B, 0x0002,     // caches I et D actifs
+        0x41F8, 0x2000, 0x43F8, 0xA206, 0x7203,
+        0x3298, 0x3298, 0x3298, 0x3298,         // MOVE.W (A0)+,(A1)
+        0x3298, 0x3298, 0x3298, 0x3298,
+        0x3298, 0x3298, 0x3298, 0x3298,
+        0x3298, 0x3298, 0x3298, 0x3298,
+        0x51C9, 0xFFDE, 0x60FE,
+    });
+    m.bus.romBase = 0xE00000;
+    m.freezeHostClocks();
+    m.reset();
+    stepTimes(m, 7 + 17 + 2);                  // tour en cache, première paire
+    auto clocks = [&]() {
+        std::vector<int64_t> times;
+        for (int i = 0; i < 10; ++i) {
+            m.stepInstruction();
+            times.push_back(m.cpu.coreClock());
+        }
+        return times;
+    };
+    int changed = 0;
+    for (int phase = 0; phase < 2; ++phase) {
+        std::vector<uint8_t> saved, oldCpu;
+        expect(m.saveState(saved), "Falcon DSP : sauver le reste de la paire", 0);
+        auto writer = StateArchive::saver(oldCpu);
+        m.cpu.serialize(writer, true, true, false);
+        const auto direct = clocks();
+        auto restore = [&]() {
+            expect(m.loadState(saved.data(), saved.size()), "Falcon DSP : recharger le flux", 0);
+        };
+        restore();
+        expect(clocks() == direct, "Falcon DSP : mêmes dates à 16 MHz après reprise", phase);
+        restore();
+        // La v111 redémarre avec une fraction nulle. Ce témoin doit
+        // distinguer exactement l'une des deux phases successives.
+        auto reader = StateArchive::loader(oldCpu.data(), oldCpu.size());
+        m.cpu.serialize(reader, true, true, false);
+        expect(reader.ok() && reader.consumed(), "Falcon DSP : bloc CPU v111 relu", 0);
+        if (clocks() != direct) ++changed;
+        restore();
+        stepTimes(m, 2);
+    }
+    expect(changed == 1, "Falcon DSP : une paire sur deux reporte la demi-horloge", changed);
+}
+
 // Horloge E des 6850. [B] Falcon : CPUCLKB/8 (schéma rév. L f. 3 et 13), durées tirées des équations lues dans U62, U63 et
 // U67 ([C], cf. Cpu68k::addAciaWaitCycles) et refaites ici état par état. [B] TT : 1 MHz (Atari, « TT MCU »).
 void testAciaEClock() {
@@ -834,6 +890,7 @@ int testBus030Cycles() {
     testFalconDspWrite(false);
     testFalconDspWrite(true);
     testFalconDspStreamResume();
+    testFalconDspStreamFraction();
     testTt();
     return g_fail;
 }

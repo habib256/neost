@@ -1,53 +1,40 @@
 # Community 466
 
-> 21 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **.startWorkstationProfile()** (15 connections) — `src/gui/App.hpp`
-- **.openWorkstationPreset()** (12 connections) — `src/gui/App.hpp`
-- **prepareWorkstation()** (10 connections) — `src/gui/AppInit.cpp`
-- **.chooseExistingWorkstation()** (8 connections) — `src/gui/App.hpp`
-- **workstationProfileMatches()** (6 connections) — `src/gui/App.cpp`
-- **readWorkstationManifest()** (5 connections) — `src/gui/App.cpp`
-- **workstationManifestPreset()** (4 connections) — `src/gui/App.cpp`
-- **workstationTheme()** (4 connections) — `src/gui/App.cpp`
-- **lockProfile()** (4 connections) — `src/gui/AppInit.cpp`
-- **MachinePreset** (4 connections)
-- **.confirmTrackLoss()** (3 connections) — `src/gui/App.hpp`
-- **App::pollWorkstationInstall()** (3 connections) — `src/gui/App.cpp`
-- **.applyConfig()** (2 connections) — `src/gui/App.hpp`
-- **.applyPeripherals()** (2 connections) — `src/gui/App.hpp`
-- **.midiOutApply()** (2 connections) — `src/gui/App.hpp`
-- **.workstationBootBegin()** (2 connections) — `src/gui/App.hpp`
-- **.workstationStarterDir()** (2 connections) — `src/gui/App.hpp`
-- **shared_ptr** (2 connections)
-- **path** (2 connections)
-- **Workstation** (2 connections)
-- **path** (1 connections)
+- **Cond** (18 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **BF** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **BT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **CC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **CS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **EQ** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **GE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **GT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **HI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **LE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **LS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **LT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **MI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **NE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **PL** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **VC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **VS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 
 ## Relationships
 
-- [Community 541](Community_541.md) (11 shared connections)
-- [Community 1](Community_1.md) (10 shared connections)
-- [Community 67](Community_67.md) (10 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
-- [Community 683](Community_683.md) (1 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 234](Community_234.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppInit.cpp`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (70%)
-- INFERRED: 20 (30%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

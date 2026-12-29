@@ -1,24 +1,13 @@
 # Community 189
 
-> 25 nodes
+> 14 nodes
 
 ## Key Concepts
 
 - **VideoWriteLog** (18 connections) — `src/core/VideoWriteLog.hpp`
-- **testPure()** (7 connections) — `tests/beam_inspect_logic.cpp`
-- **.logWrite()** (6 connections) — `src/core/Shifter.hpp`
-- **.write8()** (6 connections) — `src/core/Shifter.hpp`
-- **testBeamInspect()** (6 connections) — `tests/beam_inspect_logic.cpp`
 - **VideoLineFetch** (5 connections) — `src/core/VideoWriteLog.hpp`
-- **.wrShifter()** (5 connections) — `src/core/Bus.hpp`
 - **.setWriteLog()** (5 connections) — `src/core/Shifter.hpp`
-- **testObservation()** (4 connections) — `tests/beam_inspect_logic.cpp`
-- **Inspecteur du faisceau (`gui/BeamInspector`, `core/BeamInspect`)** (4 connections) — `DEV.md`
 - **.attached()** (3 connections) — `src/core/VideoWriteLog.hpp`
-- **.beginFrame()** (3 connections) — `src/core/VideoWriteLog.hpp`
-- **.record()** (3 connections) — `src/core/VideoWriteLog.hpp`
-- **check()** (3 connections) — `tests/beam_inspect_logic.cpp`
-- **lowMap()** (3 connections) — `tests/beam_inspect_logic.cpp`
 - **size_t** (1 connections)
 - **vector** (1 connections)
 - **base** (1 connections) — `src/core/VideoWriteLog.hpp`
@@ -32,31 +21,24 @@
 
 ## Relationships
 
-- [Community 5](Community_5.md) (5 shared connections)
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 416](Community_416.md) (3 shared connections)
-- [Community 95](Community_95.md) (3 shared connections)
-- [Community 801](Community_801.md) (3 shared connections)
+- [Community 5](Community_5.md) (4 shared connections)
 - [Community 67](Community_67.md) (2 shared connections)
-- [Community 876](Community_876.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
+- [Community 434](Community_434.md) (2 shared connections)
+- [Community 728](Community_728.md) (1 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/core/Bus.hpp`
 - `src/core/Shifter.hpp`
 - `src/core/VideoWriteLog.hpp`
-- `tests/beam_inspect_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (71%)
-- INFERRED: 18 (29%)
+- EXTRACTED: 23 (85%)
+- INFERRED: 4 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

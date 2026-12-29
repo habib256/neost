@@ -1,67 +1,63 @@
 # Community 61
 
-> 71 nodes
+> 53 nodes
 
 ## Key Concepts
 
-- **Asm** (41 connections) — `tools/make_usatan_test.py`
-- **build_floppy()** (19 connections) — `tools/make_usatan_test.py`
-- **make_usatan_test.py** (19 connections) — `tools/make_usatan_test.py`
-- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
-- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
-- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
-- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
-- **run_netusbee_boot.py** (11 connections) — `tools/run_netusbee_boot.py`
-- **main()** (10 connections) — `tools/check_server_media.py`
-- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
-- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
-- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
-- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
-- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
-- **.w()** (8 connections) — `tools/make_usatan_test.py`
-- **main()** (8 connections) — `tools/run_netusbee_boot.py`
-- **build()** (7 connections) — `tools/make_netusbee_test.py`
-- **build()** (7 connections) — `tools/make_usatan_hd.py`
-- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
-- **.l32()** (6 connections) — `tools/make_usatan_test.py`
-- **Session** (5 connections) — `tools/check_server_media.py`
-- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- **prg()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- **build_prg()** (5 connections) — `tools/make_net_test.py`
-- **write_fs()** (5 connections) — `tools/make_usatan_test.py`
-- *... and 46 more nodes in this community*
+- **Rewind** (45 connections) — `src/core/Rewind.hpp`
+- **.onFrame()** (18 connections) — `src/core/Rewind.hpp`
+- **.blocker()** (17 connections) — `src/core/Rewind.hpp`
+- **Rewind.cpp** (15 connections) — `src/core/Rewind.cpp`
+- **.restore()** (14 connections) — `src/core/Rewind.hpp`
+- **.stepBack()** (12 connections) — `src/core/Rewind.hpp`
+- **drawRewindWindow()** (12 connections) — `src/gui/RewindWindow.cpp`
+- **Snap** (9 connections) — `src/core/Rewind.hpp`
+- **.stepTo()** (9 connections) — `src/core/Rewind.hpp`
+- **.count()** (9 connections) — `src/core/Rewind.hpp`
+- **Machine** (6 connections)
+- **.dropIrreversible()** (5 connections) — `src/core/Rewind.hpp`
+- **.secondsAgo()** (5 connections) — `src/core/Rewind.hpp`
+- **.setBudget()** (5 connections) — `src/core/Rewind.hpp`
+- **.stxWrites()** (4 connections) — `src/io/Fdc.hpp`
+- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
+- **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
+- **.picture()** (4 connections) — `src/core/Rewind.hpp`
+- **pictureTexture()** (4 connections) — `src/gui/RewindWindow.cpp`
+- **size_t** (4 connections)
+- **size_t** (3 connections)
+- **string** (3 connections)
+- **.trim()** (2 connections) — `src/core/Rewind.hpp`
+- **.stxCommandActive()** (2 connections) — `src/io/Fdc.hpp`
+- **Rewind::clear()** (2 connections) — `src/core/Rewind.cpp`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 546](Community_546.md) (21 shared connections)
-- [Community 735](Community_735.md) (20 shared connections)
-- [Community 37](Community_37.md) (10 shared connections)
-- [Community 562](Community_562.md) (5 shared connections)
-- [Community 42](Community_42.md) (4 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 204](Community_204.md) (3 shared connections)
-- [Community 252](Community_252.md) (3 shared connections)
-- [Community 614](Community_614.md) (3 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 541](Community_541.md) (10 shared connections)
+- [Community 10](Community_10.md) (10 shared connections)
+- [Community 36](Community_36.md) (9 shared connections)
+- [Community 428](Community_428.md) (6 shared connections)
+- [Community 171](Community_171.md) (6 shared connections)
+- [Community 418](Community_418.md) (5 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 677](Community_677.md) (3 shared connections)
+- [Community 96](Community_96.md) (3 shared connections)
+- [Community 377](Community_377.md) (3 shared connections)
+- [Community 683](Community_683.md) (3 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/check_server_media.py`
-- `tools/make_gemdos_irq_test.py`
-- `tools/make_mfp_iack_probe.py`
-- `tools/make_net_test.py`
-- `tools/make_netusbee_test.py`
-- `tools/make_reloc_probe.py`
-- `tools/make_usatan_hd.py`
-- `tools/make_usatan_test.py`
-- `tools/run_netusbee_boot.py`
+- `src/core/Machine.hpp`
+- `src/core/Rewind.cpp`
+- `src/core/Rewind.hpp`
+- `src/gui/RewindWindow.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 216 (95%)
-- INFERRED: 12 (5%)
+- EXTRACTED: 90 (56%)
+- INFERRED: 72 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

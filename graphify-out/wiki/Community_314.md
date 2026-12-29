@@ -1,52 +1,50 @@
 # Community 314
 
-> 39 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Stroke** (27 connections) — `src/core/PaintModel.hpp`
-- **History** (26 connections) — `src/core/PaintModel.hpp`
-- **PixelBlock** (10 connections) — `src/core/PaintModel.hpp`
-- **Result** (7 connections) — `src/core/PaintModel.hpp`
-- **.empty()** (7 connections) — `src/core/PaintModel.hpp`
-- **size_t** (6 connections)
-- **.clear()** (4 connections) — `src/core/PaintModel.hpp`
-- **.canRedo()** (3 connections) — `src/core/PaintModel.hpp`
-- **.edits()** (3 connections) — `src/core/PaintModel.hpp`
-- **.empty()** (3 connections) — `src/core/PaintModel.hpp`
-- **vector** (3 connections)
-- **.redoCount()** (2 connections) — `src/core/PaintModel.hpp`
-- **History::trim()** (2 connections) — `src/core/PaintModel.cpp`
-- **Stroke::finish()** (2 connections) — `src/core/PaintModel.cpp`
-- **.refuse()** (2 connections) — `src/core/PaintModel.hpp`
-- **optional** (2 connections)
-- **.trim()** (1 connections) — `src/core/PaintModel.hpp`
-- **.trim()** (1 connections) — `src/core/PaintModel.hpp`
-- **.finish()** (1 connections) — `src/core/PaintModel.hpp`
-- **.finish()** (1 connections) — `src/core/PaintModel.hpp`
-- **.History()** (1 connections) — `src/core/PaintModel.hpp`
-- **deque** (1 connections)
-- **unordered_map** (1 connections)
-- **unordered_set** (1 connections)
-- **unordered_set** (1 connections)
-- *... and 14 more nodes in this community*
+- **Rig** (26 connections) — `tests/fdc_media_change_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_media_change_logic.cpp`
+- **.data()** (5 connections) — `tests/fdc_media_change_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_media_change_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_media_change_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_media_change_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_media_change_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_media_change_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_media_change_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **live** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_media_change_logic.cpp`
 
 ## Relationships
 
-- [Community 746](Community_746.md) (17 shared connections)
-- [Community 585](Community_585.md) (9 shared connections)
-- [Community 264](Community_264.md) (9 shared connections)
-- [Community 79](Community_79.md) (3 shared connections)
+- [Community 505](Community_505.md) (5 shared connections)
+- [Community 363](Community_363.md) (5 shared connections)
+- [Community 96](Community_96.md) (1 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/PaintModel.cpp`
-- `src/core/PaintModel.hpp`
+- `tests/fdc_media_change_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 78 (92%)
-- INFERRED: 7 (8%)
+- EXTRACTED: 35 (80%)
+- INFERRED: 9 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

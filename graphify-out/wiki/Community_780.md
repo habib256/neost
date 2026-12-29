@@ -1,31 +1,27 @@
 # Community 780
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Rig** (13 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- **GemdosHd** (1 connections)
-- **bus** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **cpu** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **gemdos** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **intercepted** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **partitions** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **CustomR** (6 connections) — `src/io/Ikbd.hpp`
+- **CR_AS_COLOR** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_AS_MONO** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_NONE** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_TRANSB2** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_drive_mapping_logic.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

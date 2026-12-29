@@ -984,9 +984,9 @@ empreintes de la mesure de référence.
 DSPBench 3.0b exécute seize `move.w (a0)+,(a4)` par tour. En ST-RAM,
 une lecture manquant le cache D remplit une entrée de quatre octets en deux
 cycles de bus. L’instruction suivante peut consommer directement le second
-mot. NeoST comptait intégralement la préparation de cette écriture. Le modèle
-accorde deux horloges de recouvrement à la paire lorsque la seconde lecture
-touche effectivement cette entrée. Un accès physique intercalaire annule le
+mot. NeoST comptait intégralement la préparation de cette écriture. Le premier calage
+accordait deux horloges de recouvrement à la paire lorsque la seconde lecture
+touchait effectivement cette entrée. Un accès physique intercalaire annule le
 crédit. Les deux écritures d’octet gardent leurs dates dans le MOVE.
 Le manuel décrit le recouvrement des écritures avec les lectures en cache
 (§11.1, §11.2.5.2). Sa durée sur cette boucle reste un calage de débit [F].
@@ -997,7 +997,16 @@ Le manuel décrit le recouvrement des écritures avec les lectures en cache
 | ST-RAM → DSP | 2,175 | 2,337 | 2,343 Mo/s |
 | DSP → ST-RAM | 2,748 | 2,748 | 2,758 Mo/s |
 
-Même archive officielle, EmuTOS, 4 Mio, RGB monochrome, caches actifs, TC nul.
+**Avant recalage, 29 décembre 2026.** Sur cette même archive 3.0b, NeoST donne
+2,278 Mo/s en émission (−2,8 %) et 2,735 Mo/s en réception (−0,8 %),
+avec les options par défaut comme avec `--no-mmu`. Le seuil strict de 2 %
+reste dépassé en émission. Avant et après la modification du SCI, le rapport
+par défaut est identique octet pour octet. Le rapport sans MMU reste aussi identique après
+correction du contrôle du port hôte. Ces relevés ne justifient pas de modifier
+les attentes par octet.
+
+Pour les valeurs du tableau historique, même archive officielle, EmuTOS,
+4 Mio, RGB monochrome, caches actifs, TC nul.
 La fréquence de calcul interne du DSP reste à 16,000 Mips. Les 200 mots du
 cas 5 sont relus dans l’ordre, ainsi que les 80 premiers mots de Warum.
 Dans Hangar, la même sauvegarde v91, la même rotation et les mêmes 3 600
@@ -1011,6 +1020,34 @@ indique « STOCK » sans préciser CACR. [Mesures d’exxos sur Falcon](https://
 python3 tools/run_dspbench.py /chemin/dspb300b.zip --no-mmu --strict
 python3 tools/run_falcon_dsp.py
 ```
+
+**Recalage du 29 décembre 2026.** Même Falcon 16 MHz, DSPBench 3.0b,
+`--no-mmu --strict`. Les débits sont ceux qu’affiche le programme en Mo/s.
+Le test d’intégrité est indépendant du chronométrage. Il exécute 200
+écritures sans poignée de main sous TOS 4.04, puis vérifie chaque mot.
+
+| Variante | TX 16 bits | RX 16 bits | Rafale |
+|---|---:|---:|---|
+| Référence matérielle de débit | 2,343 | 2,758 | — |
+| Recouvrement de deux horloges | 2,278 | 2,735 | 200/200 |
+| Trois horloges entre octets de données sur le port, même en cache | 2,405 | 2,735 | mot écrasé |
+| Recouvrement fixe de trois horloges | 2,395 | 2,730 | 200/200 |
+| Deux horloges plus une si le cœur a une horloge en attente | 2,395 | 2,735 | 200/200 |
+| Deux puis trois horloges en alternance | **2,347** | **2,735** | **200/200** |
+
+La dernière ligne respecte la tolérance de 2 % dans les deux sens (+0,2 %
+et −0,8 %). Le nombre de cycles de bus de chaque octet est inchangé.
+Le gain s’applique uniquement à deux MOVE.W (An)+,(Am) consécutifs vers
+TXM/TXL lorsque le premier a rempli l’entrée de cache en ST-RAM et le second
+y trouve le mot attendu sans autre accès physique. Le reste est conservé
+entre deux paires, indépendamment de l’adresse du programme. Il est remis
+à zéro au reset et sauvegardé à partir du format 112.
+
+[F] L’alternance représente une moyenne de débit. Pour trancher la chronologie
+réelle, relever AS, CPUCLK, les adresses et DSPDS pendant une rafale en
+distinguant les remplissages des lectures servies en cache. Répéter avec le
+cache D coupé et consigner CACR et le mode vidéo. Le débit a servi au réglage,
+la rafale indépendante ne valide que l’intégrité.
 
 ## BadMooD 2.01 sur DFB1 à 50 MHz
 

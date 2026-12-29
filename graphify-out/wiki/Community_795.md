@@ -1,30 +1,37 @@
 # Community 795
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **DateTime** (8 connections) — `src/io/Rtc.hpp`
-- **day** (1 connections) — `src/io/Rtc.hpp`
-- **hour** (1 connections) — `src/io/Rtc.hpp`
-- **min** (1 connections) — `src/io/Rtc.hpp`
-- **month** (1 connections) — `src/io/Rtc.hpp`
-- **sec** (1 connections) — `src/io/Rtc.hpp`
-- **wday** (1 connections) — `src/io/Rtc.hpp`
-- **year** (1 connections) — `src/io/Rtc.hpp`
+- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (9 connections) — `docs/HATARI_MAPPING.md`
+- **.serialize()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
+- **IKBD — cadence commune et monitoring (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
+- **IKBD — PAUSE et octet SCI engagé (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
 
 ## Relationships
 
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 17](Community_17.md) (2 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 711](Community_711.md) (1 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 670](Community_670.md) (1 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Rtc.hpp`
+- `docs/HATARI_MAPPING.md`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 7 (47%)
+- INFERRED: 8 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

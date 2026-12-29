@@ -27,23 +27,23 @@
 - **.check()** (8 connections) — `tools/test_timing_oracle.py`
 - **main()** (7 connections) — `tools/run_timing_oracle.py`
 - **sha()** (7 connections) — `tools/run_timing_oracle.py`
-- **make_timing_probe.py** (7 connections) — `tools/make_timing_probe.py`
+- **stx_image()** (6 connections) — `tools/timing_extended.py`
 - **phases()** (5 connections) — `tools/analyze_megaste_blitter_gap.py`
 - *... and 77 more nodes in this community*
 
 ## Relationships
 
-- [Community 546](Community_546.md) (27 shared connections)
-- [Community 204](Community_204.md) (19 shared connections)
+- [Community 546](Community_546.md) (30 shared connections)
+- [Community 204](Community_204.md) (21 shared connections)
 - [Community 37](Community_37.md) (13 shared connections)
-- [Community 735](Community_735.md) (7 shared connections)
 - [Community 565](Community_565.md) (7 shared connections)
-- [Community 614](Community_614.md) (4 shared connections)
+- [Community 735](Community_735.md) (4 shared connections)
 - [Community 549](Community_549.md) (4 shared connections)
-- [Community 562](Community_562.md) (2 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
 - [Community 696](Community_696.md) (2 shared connections)
+- [Community 255](Community_255.md) (1 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
+- [Community 354](Community_354.md) (1 shared connections)
 - [Community 424](Community_424.md) (1 shared connections)
 
 ## Source Files

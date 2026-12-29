@@ -1,29 +1,25 @@
 # Community 879
 
-> 6 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **main()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **count** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **.equal()** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **failures** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **MC6850 MIDI du ST, changements de format** (3 connections) — `docs/MC6850_MIDI.md`
+- **Ce que le banc ne mesure pas** (1 connections) — `docs/MC6850_MIDI.md`
+- **Dix vérifications du 29 décembre 2026** (1 connections) — `docs/MC6850_MIDI.md`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_directory_entries_logic.cpp`
+- `docs/MC6850_MIDI.md`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (89%)
-- INFERRED: 1 (11%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

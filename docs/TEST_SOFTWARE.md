@@ -388,7 +388,7 @@ TCP/IP côté ST (`tools/make_net_test.py`, `EXTENSIONS.md` § Modem).
 
 ## Tests BLiTTER de Cyprian (2026-12-10)
 
-Six programmes écrits par **Cyprian** pour juger un blitter recréé en FPGA contre le vrai
+Sept programmes écrits par **Cyprian** pour juger un blitter recréé en FPGA contre le vrai
 (exxosforum.co.uk, fil t=79 « Blitter recreation project », 2019-2022). Chaque couleur dit qui
 tient le bus : blanc, gris et rouge pour le CPU, noir, bleu et vert pour le blitter. Ils
 mesurent la prise et la restitution du bus, le partage 65/64 accès en mode partagé, le départ

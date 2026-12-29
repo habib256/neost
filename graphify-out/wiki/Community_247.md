@@ -1,17 +1,18 @@
 # Community 247
 
-> 29 nodes
+> 31 nodes
 
 ## Key Concepts
 
 - **Tt** (15 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.setWriteOverlay()** (9 connections) — `src/io/Acsi.hpp`
 - **testTtScsiOverlay()** (9 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.setOverlayOrigin()** (8 connections) — `src/io/Acsi.hpp`
 - **.reg()** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **Bytes** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.Tt()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.read()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.command()** (6 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.setOverlayStandalone()** (5 connections) — `src/io/Acsi.hpp`
 - **.write()** (5 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.finish()** (5 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.out()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
@@ -22,41 +23,42 @@
 - **.setWriteOverlay()** (4 connections) — `src/io/Ncr5380.hpp`
 - **readAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **writeAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.setOverlayStandalone()** (3 connections) — `src/io/Ncr5380.hpp`
+- **.setAcsiWriteOverlay()** (3 connections) — `src/io/Fdc.hpp`
 - **sector()** (3 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **path** (3 connections)
-- **.setAcsiOverlayStandalone()** (2 connections) — `src/io/Fdc.hpp`
+- **2026-11-26 — Libretro : le disque dur dans l'état** (3 connections) — `CHANGELOG.md`
+- **.setWriteOverlay()** (2 connections) — `src/io/FalconIde.hpp`
 - **check()** (2 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **string** (2 connections)
-- **initializer_list** (1 connections)
-- *... and 4 more nodes in this community*
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
 - [Community 899](Community_899.md) (7 shared connections)
-- [Community 548](Community_548.md) (3 shared connections)
-- [Community 103](Community_103.md) (2 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
-- [Community 334](Community_334.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 103](Community_103.md) (7 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
 - [Community 711](Community_711.md) (2 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 334](Community_334.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
 - [Community 787](Community_787.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 674](Community_674.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/io/Acsi.hpp`
+- `src/io/FalconIde.hpp`
 - `src/io/Fdc.hpp`
 - `src/io/Ncr5380.hpp`
 - `tests/tt_scsi_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (79%)
-- INFERRED: 16 (21%)
+- EXTRACTED: 64 (72%)
+- INFERRED: 25 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

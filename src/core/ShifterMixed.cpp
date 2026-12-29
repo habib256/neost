@@ -38,11 +38,11 @@
 
 // NEOST_SHIFTER_MODEL=0 rend ces lignes par l'ancienne recopie (comparaison).
 static constexpr int kResSte = 193, kResStf = 195;   // date d'une écriture de résolution, cf. bandeau
-static constexpr int kScrollLag = 2;    // [D-RTL] du cycle relevé par le CPU à la bascule du Shifter
+static constexpr int kScrollLag = 2;    // [D-RTL] GSTMCU @ 4a6db7cc, du cycle relevé par le CPU à la bascule du Shifter
 
 // Le Shifter répond par le GSTMCU, servi un créneau sur quatre cycles : une écriture demandée au cycle 82 arrive à
 // 84. La Glue de NeoST garde la date de la demande ; deux cycles suffisent à changer la phase du Shifter, et elle
-// reste. [B] ST-4081 feuille 19 (CMAP au créneau) ; [D-RTL] tools/run_stcpu_raster.py, cas med2.
+// reste. [B] ST-4081 feuille 19 (CMAP au créneau) ; [D-RTL] GSTMCU @ 4a6db7cc, tools/run_stcpu_raster.py, cas med2.
 static constexpr int64_t busSlot(int64_t cycle) { return (cycle + 3) & ~int64_t(3); }
 
 // Début d'une ligne en cycles de trame. Une ligne à 60 Hz dure 508 cycles et non 512 : après trente-deux d'entre

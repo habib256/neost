@@ -1,32 +1,32 @@
 # Community 764
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **Checks** (4 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **testMachineTimerBAer()** (3 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **main()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.equal()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **count** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **failures** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **Delta.c** (5 connections) — `extern/lzma/Delta.c`
+- **Delta_Decode()** (3 connections) — `extern/lzma/Delta.c`
+- **Delta_Encode()** (3 connections) — `extern/lzma/Delta.c`
+- **Byte** (3 connections)
+- **Delta.h** (3 connections) — `extern/lzma/Delta.h`
+- **Delta_Init()** (2 connections) — `extern/lzma/Delta.c`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 578](Community_578.md) (1 shared connections)
+- [Community 74](Community_74.md) (2 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 356](Community_356.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/machine_timer_b_aer_logic.cpp`
+- `extern/lzma/Delta.c`
+- `extern/lzma/Delta.h`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

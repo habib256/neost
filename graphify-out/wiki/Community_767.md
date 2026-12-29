@@ -4,21 +4,20 @@
 
 ## Key Concepts
 
-- **retro_game_geometry** (7 connections) — `src/libretro/libretro.h`
-- **aspect_ratio** (1 connections) — `src/libretro/libretro.h`
-- **base_height** (1 connections) — `src/libretro/libretro.h`
-- **base_width** (1 connections) — `src/libretro/libretro.h`
-- **max_height** (1 connections) — `src/libretro/libretro.h`
-- **max_width** (1 connections) — `src/libretro/libretro.h`
+- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **time_point** (2 connections)
+- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
 
 ## Relationships
 
-- [Community 357](Community_357.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 

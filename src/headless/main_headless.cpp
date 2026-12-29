@@ -770,6 +770,154 @@ int enecSelfTest(Machine& machine) {
     wr(0x00, 0xE1); wr(0x01, 0x00); wr(0x00, 0x21);
     check(eemDma, "9346 programming mode disables remote DMA");
 
+    // --- 15. Diagnostics Realtek LS003.8 § 6.6.1–2, p. 44–47 -----------
+    // La carte ne voit qu'un câble fictif (cnt). Le CRC témoin a été
+    // calculé indépendamment avec zlib.crc32 sur les 60 premiers octets.
+    cnt.q.clear(); cnt.sent = 0;
+    wr(0, 0x62);
+    for (int i = 0; i < 6; ++i) wr(1 + i, uint8_t(2 * i + 2));
+    wr(7, kRxStart + 1);
+    wr(0, 0x22);
+    wr(1, kRxStart); wr(2, kRxStop); wr(3, kRxStart);
+    wr(0x0C, 0); wr(0x0E, 0x40); wr(0x0F, 4);
+    std::vector<uint8_t> packet(60);
+    for (int i = 0; i < 60; ++i) packet[i] = uint8_t(i < 6 ? 2 * i + 2 : i);
+    auto diagnostic = [&](uint8_t tcr) {
+        const auto n = packet.size();
+        wr(0x0D, 0); wr(0, 0x21);
+        wr(8, 0); wr(9, kTxPage); wr(10, uint8_t(n)); wr(11, uint8_t(n >> 8));
+        wr(0, 0x12);
+        for (auto v : packet) wr(0x10, v);
+        wr(4, kTxPage); wr(5, uint8_t(n)); wr(6, uint8_t(n >> 8));
+        wr(0x0D, tcr); wr(7, 0xFF); wr(0, 0x26);
+    };
+    auto fifoIs = [&](std::initializer_list<uint8_t> expected) {
+        bool ok = true;
+        for (uint8_t v : expected) if (rd(6) != v) ok = false;
+        return ok;
+    };
+    diagnostic(0x02);
+    check(cnt.sent == 0 && rd(7) == 6 && rd(12) == 2 && machine.ne2000.irqAsserted(),
+          "mode 1: generated FCS, RXE and PTX");
+    wr(15, 0);
+    check(!machine.ne2000.irqAsserted() && rd(7) == 6, "IMR masks pending RXE without clearing it");
+    wr(15, 6); wr(7, 4);
+    check(machine.ne2000.irqAsserted() && rd(7) == 2, "PTX holds IRQ after RXE acknowledgement");
+    wr(7, 2);
+    check(!machine.ne2000.irqAsserted(), "last source acknowledged releases IRQ");
+    check(bus.read16(Ne2000::READ_BASE + 6 * 512) == 0x40FF && fifoIs({0,0,59}),
+          "64-byte FIFO alignment, one byte per bus cycle");
+    {
+        std::vector<uint8_t> saved;
+        auto out = StateArchive::saver(saved);
+        machine.ne2000.serialize(out);
+        const bool crcOk = fifoIs({0xDF,0x76,0x4A,0xBD});
+        auto in = StateArchive::loader(saved.data(), saved.size());
+        machine.ne2000.serialize(in);
+        check(out.ok() && in.ok() && crcOk && fifoIs({0xDF,0x76,0x4A,0xBD}),
+              "FIFO saved mid-read, Ethernet FCS low byte first");
+    }
+    const auto ringBefore = curr();
+    cnt.q.push_back(packet);
+    machine.ne2000.poll();
+    check(curr() == ringBefore && rd(7) == 0, "mode 1 ignores cable input");
+    diagnostic(0x04);
+    check(cnt.sent == 0 && rd(7) == 6 && rd(12) == 2 && rd(14) == 2 && rd(14) == 0,
+          "mode 2: matching address, CRC counter clears on read");
+    packet.insert(packet.end(), {0xDF,0x76,0x4A,0xBD});
+    diagnostic(0x05);
+    check(rd(7) == 2 && rd(12) == 1 && curr() == ringBefore &&
+          fifoIs({64,0,0,59,0xDF,0x76,0x4A,0xBD}), "valid software FCS: RSR.PRX without ISR.PRX");
+    packet.back() ^= 1;
+    diagnostic(0x05);
+    check(rd(7) == 6 && rd(12) == 2 && rd(14) == 1 && fifoIs({64,0,0,59,0xDF,0x76,0x4A,0xBC}),
+          "bad software FCS: RXE, original bytes retained");
+    packet[0] = 4;
+    diagnostic(0x03);
+    check(rd(7) == 2 && rd(12) == 1 && rd(14) == 0, "address mismatch suppresses CRC error");
+    packet[0] = 2;
+    packet.resize(60);
+    diagnostic(0x06);
+    machine.ne2000.poll();
+    check(cnt.sent == 1 && cnt.q.empty() && rd(4) == 3 && rd(7) == 6 && curr() == ringBefore,
+          "mode 3: cable echo reaches FIFO, not SRAM");
+    packet.resize(257);
+    for (int i = 60; i <= 256; ++i) packet[i] = uint8_t(i);
+    diagnostic(0x04);
+    check(fifoIs({0,0x94,0x77,0x76,0x16,5,1,1}), "261 bytes: duplicate high count");
+    packet.resize(2045);
+    for (int i = 257; i < 2045; ++i) packet[i] = uint8_t(i);
+    diagnostic(0x04);
+    check(fifoIs({0x18,1,0,0,0xFC,0x4A,0x63,0x25}), "11-bit loopback byte count wraps");
+    packet.resize(60);
+    wr(14, 0x48);
+    diagnostic(0x04);
+    check(cnt.sent == 2 && rd(7) == 2, "DCR.LS selects normal transmission");
+    cnt.q.clear();
+
+    packet.insert(packet.end(), {0xDF,0x76,0x4A,0xBD});
+    diagnostic(0x01);
+    check(cnt.q.size() == 1 && cnt.q.front().size() == 60 &&
+          cnt.q.front().back() == 59, "software FCS stripped at virtual cable boundary");
+    cnt.q.clear();
+    wr(0, 0xE2); wr(1, 0x80); wr(0, 0x22);
+    wr(7, 0xFF); wr(0, 0x26);
+    check(cnt.q.empty() && rd(7) == 0, "EEPROM programming blocks local TX DMA");
+    wr(0, 0xE2); wr(1, 0); wr(0, 0x22);
+
+    // [B] DP8390D p. 10–11. 250 octets + en-tête + FCS : deux octets
+    // du FCS passent à PSTART, le pointeur suivant saute deux pages.
+    packet.resize(250);
+    for (int i = 60; i < 250; ++i) packet[i] = uint8_t(i);
+    wr(0x0D, 0); wr(0x03, kRxStart + 2);
+    wr(0, 0x62); wr(7, kRxStop - 1); wr(0, 0x22);
+    wr(7, 0xFF);
+    cnt.q.push_back(packet);
+    machine.ne2000.poll();
+    check(rd(7) == 1 && curr() == kRxStart + 1, "RX pages include both header and FCS");
+    auto readRam = [&](uint8_t page, uint8_t offset, std::initializer_list<uint8_t> expected) {
+        wr(8, offset); wr(9, page); wr(10, uint8_t(expected.size())); wr(11, 0);
+        wr(0, 0x0A);
+        bool ok = true;
+        for (auto v : expected) if (rd(0x10) != v) ok = false;
+        return ok;
+    };
+    check(readRam(kRxStop - 1, 0, {1, kRxStart + 1, 254, 0}) &&
+          readRam(kRxStop - 1, 254, {0xB0,0x32}) && readRam(kRxStart, 0, {0x12,0xB4}),
+          "RX count excludes header, FCS wraps to PSTART");
+    // [B] LS003.8 p. 12–14 : épuisement, acquittement, libération.
+    wr(7, 0xFF);
+    cnt.q.push_back(packet);
+    machine.ne2000.poll();
+    check(rd(7) == 0x94 && rd(12) == 0x10 && rd(15) == 1, "overflow: RST, OVW, RXE and missed packet");
+    wr(7, 0xFF);
+    check(rd(7) == 0x80 && !machine.ne2000.irqAsserted(), "RST is status only, not W1C");
+    wr(3, kRxStart + 3);
+    check(rd(7) == 0, "advancing BNRY releases overflow reset");
+    wr(0, 0x21); wr(7, 0xFF);
+    const bool resetHeld = rd(7) == 0x80;
+    wr(0, 0x22);
+    check(resetHeld && rd(7) == 0, "STOP holds RST until START");
+    // [B] DP8390D § 10.9 et § 12. L'index de groupe est 31 (six bits
+    // bas du complément de zlib.crc32 sur les six octets, en ordre inverse).
+    wr(0x0C, 8); wr(0, 0x62);
+    for (int r = 8; r < 16; ++r) wr(r, 0);
+    wr(11, 0x40); wr(0, 0x22);
+    packet.assign(mc, mc + 60);
+    wr(14, 0x40);
+    diagnostic(0x04);
+    const bool neighbor = rd(7) == 2;
+    wr(0, 0x62); wr(11, 0x80); wr(0, 0x22);
+    diagnostic(0x04);
+    check(neighbor && rd(7) == 6 && rd(12) == 0x22, "multicast selects FB31, not FB30");
+    (void)rd(14);
+    for (int n = 1; n <= 193; ++n) {
+        diagnostic(0x02);
+        if (n == 127) check(rd(7) == 6, "CRC counter below threshold");
+        if (n == 128) check(rd(7) == 0x26, "CRC counter sets CNT on bit 7");
+    }
+    check(rd(14) == 192 && rd(14) == 0, "CRC counter saturates at 192");
+
     machine.ne2000.setBackend(nullptr);
 
     std::fprintf(stderr, "[enec-selftest] %d passed, %d failed\n", passed, failed);
@@ -3941,7 +4089,7 @@ int main(int argc, char** argv) {
     constexpr uint32_t kDumpRate = 48000;
     std::vector<int16_t> dumpPcm;                 // stéréo entrelacé s16
     neost::FrameMixBuffers dumpBuf;
-    double dumpCarry = 0.0;
+    int64_t dumpCarry = -1;
     YmDump ymDump(machine.psg);
     const bool soundDump = !soundDumpPath.empty();
     if (soundDump) {
@@ -3954,9 +4102,17 @@ int main(int argc, char** argv) {
     }
     auto dumpFrame = [&]() {
         const int64_t fc = machine.frameCycles();
-        dumpCarry += double(fc) * kDumpRate / neost::pacing::cpuHz();   // A28, quartz en service
-        const int n = int(dumpCarry);
-        dumpCarry -= n;
+        const int64_t hz = neost::pacing::cpuHzInt();
+        if (dumpCarry < 0) {
+            // Le premier bloc peut suivre un chargement d’état. Reprendre la
+            // fraction à la date théorique de début de trame, sans le dépassement
+            // de la dernière instruction. Réduire avant de multiplier par 48 kHz.
+            const int64_t start = machine.sched.liveNow() - machine.frameRelCycle();
+            dumpCarry = (start % hz) * kDumpRate % hz;
+        }
+        dumpCarry += fc * kDumpRate;
+        const int n = int(dumpCarry / hz);
+        dumpCarry %= hz;
         if (n <= 0) return;
         float* st = neost::mixEmulatedFrame(machine.psg, &machine.dmasnd,
                                             machineHasDmaSound(machine.bus.machine),

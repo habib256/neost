@@ -2124,7 +2124,8 @@ bool GemdosHd::gemChDir(uint32_t p) {
     // le 2026-07-08 pour le bureau TOS 1.62 n'avait pas de preuve : le bureau ouvre
     // sans alerte les dossiers de A:, que le vrai GEMDOS sert et qui refuse les
     // masques ; lancé depuis un sous-dossier, il passe « C:\SUBD\ » (tracé sous 1.04,
-    // 1.62, 2.06). Même résultat que [D] Hatari, pour la bonne raison.
+    // 1.62, 2.06). Même résultat sur un masque absent du disque chez [D] Hatari
+    // gemdos.c:1967-1972 @ 36a8acf0, qui teste l’existence du chemin hôte.
     if (name.find_first_of("*?") != std::string::npos) { setD0(cpu_, GEMDOS_EPTHNF); return true; }
 
     std::string host; createHostFileName(drive, name, host);

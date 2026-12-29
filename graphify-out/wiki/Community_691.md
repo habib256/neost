@@ -1,28 +1,29 @@
 # Community 691
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Line** (10 connections) — `src/core/M68kOperand.hpp`
-- **optional** (2 connections)
-- **string** (2 connections)
-- **vector** (1 connections)
-- **mnemonic** (1 connections) — `src/core/M68kOperand.hpp`
-- **ok** (1 connections) — `src/core/M68kOperand.hpp`
-- **ops** (1 connections) — `src/core/M68kOperand.hpp`
-- **pcResolved** (1 connections) — `src/core/M68kOperand.hpp`
-- **size** (1 connections) — `src/core/M68kOperand.hpp`
+- **WebWorkstation** (12 connections) — `src/web/main_web.cpp`
+- **boot** (1 connections) — `src/web/main_web.cpp`
+- **clean** (1 connections) — `src/web/main_web.cpp`
+- **fast** (1 connections) — `src/web/main_web.cpp`
+- **fastWanted** (1 connections) — `src/web/main_web.cpp`
+- **poweredOff** (1 connections) — `src/web/main_web.cpp`
+- **shutdown** (1 connections) — `src/web/main_web.cpp`
+- **shutT0** (1 connections) — `src/web/main_web.cpp`
+- **t0** (1 connections) — `src/web/main_web.cpp`
+- **userInput** (1 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 354](Community_354.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
+- [Community 556](Community_556.md) (1 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/M68kOperand.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 

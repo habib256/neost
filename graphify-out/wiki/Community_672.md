@@ -1,9 +1,10 @@
 # Community 672
 
-> 19 nodes
+> 27 nodes
 
 ## Key Concepts
 
+- **LevelEntry** (12 connections) — `src/core/EmulationLevels.hpp`
 - **Level** (12 connections) — `src/core/EmulationLevels.hpp`
 - **drawLevelsWindow()** (12 connections) — `src/gui/LevelsWindow.cpp`
 - **details()** (6 connections) — `src/gui/LevelsWindow.cpp`
@@ -21,16 +22,21 @@
 - **L0** (1 connections) — `src/core/EmulationLevels.hpp`
 - **L1** (1 connections) — `src/core/EmulationLevels.hpp`
 - **L2** (1 connections) — `src/core/EmulationLevels.hpp`
-- **App** (1 connections)
-- **ImVec4** (1 connections)
+- **group** (1 connections) — `src/core/EmulationLevels.hpp`
+- **id** (1 connections) — `src/core/EmulationLevels.hpp`
+- **level** (1 connections) — `src/core/EmulationLevels.hpp`
+- **modelled** (1 connections) — `src/core/EmulationLevels.hpp`
+- **name** (1 connections) — `src/core/EmulationLevels.hpp`
+- **note** (1 connections) — `src/core/EmulationLevels.hpp`
+- **presence** (1 connections) — `src/core/EmulationLevels.hpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 786](Community_786.md) (3 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
+- [Community 67](Community_67.md) (7 shared connections)
+- [Community 677](Community_677.md) (2 shared connections)
 - [Community 541](Community_541.md) (2 shared connections)
+- [Community 306](Community_306.md) (1 shared connections)
 - [Community 141](Community_141.md) (1 shared connections)
 
 ## Source Files
@@ -41,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 32 (78%)
-- INFERRED: 9 (22%)
+- EXTRACTED: 41 (82%)
+- INFERRED: 9 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

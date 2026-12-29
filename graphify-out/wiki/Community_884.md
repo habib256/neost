@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **Target** (6 connections) — `src/core/BeamInspect.hpp`
+- **Target** (5 connections) — `src/core/BeamInspect.hpp`
 - **cycle** (1 connections) — `src/core/BeamInspect.hpp`
 - **frame** (1 connections) — `src/core/BeamInspect.hpp`
 - **line** (1 connections) — `src/core/BeamInspect.hpp`
@@ -12,7 +12,7 @@
 
 ## Relationships
 
-- [Community 67](Community_67.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
@@ -20,7 +20,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

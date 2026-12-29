@@ -8,12 +8,12 @@
 - **2. Vidéo (GLUE, MMU, Shifter) — `Shifter.cpp`, `VideoGlue.cpp`, `VideoCounter.cpp` ↔ `video.c`, `spec512.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.recordSyncWrite()** (6 connections) — `src/core/Shifter.hpp`
 - **.onTimerB()** (5 connections) — `src/core/Machine.hpp`
+- **Closure (Sync) boote : datation des écritures freq/res par parité d'accès (2026-08-12)** (5 connections) — `CHANGELOG.md`
 - **Cycle 5 (2026-08-12) — LE FIX : datation par parité d'`into` ; la démo VIT** (5 connections) — `docs/CLOSURE_CHANTIER.md`
 - **Cycle Timer B (2026-08-11 soir) — portage posé, activation à débugger** (5 connections) — `docs/CLOSURE_CHANTIER.md`
 - **.timerBPosForLine()** (4 connections) — `src/core/Shifter.hpp`
-- **Closure (Sync) boote : datation des écritures freq/res par parité d'accès (2026-08-12)** (4 connections) — `CHANGELOG.md`
 - **Cycle 6 (2026-08-12) — le hachis cerné : motifs de transitoires hors répertoire** (4 connections) — `docs/CLOSURE_CHANTIER.md`
-- **.lineLenEnv()** (2 connections) — `src/core/Shifter.hpp`
+- **.lineLenEnv()** (3 connections) — `src/core/Shifter.hpp`
 - **.restartVideoCounter()** (2 connections) — `src/core/Shifter.hpp`
 - **.timerBFrameCycleForLine()** (2 connections) — `src/core/Shifter.hpp`
 - **Cycle 3 (2026-08-11 nuit) — GPIP convergé, le mécanisme de la file élucidé** (2 connections) — `docs/CLOSURE_CHANTIER.md`
@@ -33,16 +33,16 @@
 
 ## Relationships
 
-- [Community 5](Community_5.md) (5 shared connections)
-- [Community 95](Community_95.md) (3 shared connections)
-- [Community 396](Community_396.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
+- [Community 5](Community_5.md) (9 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 174](Community_174.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 801](Community_801.md) (1 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 256](Community_256.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 36 (69%)
-- INFERRED: 16 (31%)
+- EXTRACTED: 36 (67%)
+- INFERRED: 18 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

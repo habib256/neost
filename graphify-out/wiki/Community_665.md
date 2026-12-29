@@ -1,25 +1,36 @@
 # Community 665
 
-> 2 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Dsp56001::Core::dsp_update_rn_bitreverse()** (3 connections) — `src/io/Dsp56001Ops.cpp`
-- **reverse16()** (2 connections) — `src/io/Dsp56001Ops.cpp`
+- **Précision cycle — modèle, acquis, restant (oracle : Hatari)** (7 connections) — `docs/CYCLE_ACCURACY.md`
+- **2. Le modèle d'Hatari (l'architecture cible)** (6 connections) — `docs/CYCLE_ACCURACY.md`
+- **3. Ce qui est ACQUIS (phases 0-6 + extensions)** (3 connections) — `docs/CYCLE_ACCURACY.md`
+- **1. Pourquoi — le timing au cycle change le comportement** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **2.1 Une horloge globale, des compteurs par instruction (`cycles.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **2.2 Ordonnanceur d'événements datés (`cycInt.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **2.3 Unité interne CPU↔MFP (anti-arrondi)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **2.4 Vidéo au cycle (`video.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **2.5 MFP (`mfp.c`) et FDC (`fdc.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **5. Décisions rouvertes (2026-11-03)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **6. Méthode de validation** (1 connections) — `docs/CYCLE_ACCURACY.md`
 
 ## Relationships
 
-- [Community 33](Community_33.md) (2 shared connections)
-- [Community 31](Community_31.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001Ops.cpp`
+- `docs/CYCLE_ACCURACY.md`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (86%)
+- INFERRED: 2 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

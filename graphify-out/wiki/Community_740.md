@@ -1,39 +1,32 @@
 # Community 740
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **GuiMemory** (12 connections) — `src/gui/PaintEditor.cpp`
-- **.remember()** (8 connections) — `src/gui/PaintEditor.cpp`
-- **.timeline()** (5 connections) — `src/core/Machine.hpp`
-- **.GuiMemory()** (2 connections) — `src/gui/PaintEditor.cpp`
-- **.write()** (2 connections) — `src/gui/PaintEditor.cpp`
-- **.read()** (1 connections) — `src/gui/PaintEditor.cpp`
-- **Memory** (1 connections)
-- **bus** (1 connections) — `src/gui/PaintEditor.cpp`
-- **record** (1 connections) — `src/gui/PaintEditor.cpp`
-- **surf** (1 connections) — `src/gui/PaintEditor.cpp`
+- **retro_log_level** (8 connections) — `src/libretro/libretro.h`
+- **osdAllows()** (2 connections) — `src/libretro/PlayerOptions.cpp`
+- **RETRO_LOG_DEBUG** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_LOG_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_LOG_ERROR** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_LOG_INFO** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_LOG_WARN** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 182](Community_182.md) (8 shared connections)
-- [Community 585](Community_585.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 876](Community_876.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 613](Community_613.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 701](Community_701.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/gui/PaintEditor.cpp`
+- `src/libretro/PlayerOptions.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (71%)
-- INFERRED: 7 (29%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

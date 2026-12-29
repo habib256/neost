@@ -1,22 +1,27 @@
 # Community 459
 
-> 34 nodes
+> 46 nodes
 
 ## Key Concepts
 
 - **Utf8Io.hpp** (55 connections) — `src/util/Utf8Io.hpp`
 - **Utf8Io.cpp** (28 connections) — `src/util/Utf8Io.cpp`
 - **widen()** (18 connections) — `src/util/Utf8Io.cpp`
+- **HostFile.cpp** (12 connections) — `src/util/HostFile.cpp`
+- **system_error** (8 connections)
 - **Dir** (6 connections) — `src/util/Utf8Io.hpp`
 - **path()** (6 connections) — `src/util/Utf8Io.hpp`
 - **string()** (6 connections) — `src/util/Utf8Io.hpp`
 - **fopen()** (6 connections) — `src/util/Utf8Io.hpp`
 - **string** (6 connections)
 - **fopenShared()** (5 connections) — `src/util/Utf8Io.hpp`
+- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
 - **fopenNew()** (5 connections) — `src/util/Utf8Io.cpp`
 - **narrow()** (5 connections) — `src/util/Utf8Io.cpp`
 - **sameFile()** (5 connections) — `src/util/Utf8Io.cpp`
 - **stat** (4 connections) — `src/util/Utf8Io.hpp`
+- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
+- **string** (4 connections)
 - **FILE** (4 connections)
 - **Construction par la chaîne de libretro** (4 connections) — `docs/LIBRETRO.md`
 - **dirent** (4 connections)
@@ -24,37 +29,33 @@
 - **access()** (3 connections) — `src/util/Utf8Io.hpp`
 - **mkdir()** (3 connections) — `src/util/Utf8Io.hpp`
 - **rmdir()** (3 connections) — `src/util/Utf8Io.hpp`
-- **unlink()** (3 connections) — `src/util/Utf8Io.hpp`
-- **rename()** (3 connections) — `src/util/Utf8Io.hpp`
-- **chmod()** (3 connections) — `src/util/Utf8Io.hpp`
-- **utime()** (3 connections) — `src/util/Utf8Io.hpp`
-- **.Dir()** (2 connections) — `src/util/Utf8Io.hpp`
-- *... and 9 more nodes in this community*
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 899](Community_899.md) (6 shared connections)
-- [Community 67](Community_67.md) (5 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
+- [Community 67](Community_67.md) (8 shared connections)
+- [Community 96](Community_96.md) (8 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
 - [Community 464](Community_464.md) (3 shared connections)
-- [Community 546](Community_546.md) (2 shared connections)
+- [Community 75](Community_75.md) (2 shared connections)
+- [Community 193](Community_193.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
 - [Community 711](Community_711.md) (1 shared connections)
-- [Community 616](Community_616.md) (1 shared connections)
-- [Community 75](Community_75.md) (1 shared connections)
-- [Community 147](Community_147.md) (1 shared connections)
-- [Community 876](Community_876.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 546](Community_546.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/LIBRETRO.md`
+- `src/util/HostFile.cpp`
 - `src/util/Utf8Io.cpp`
 - `src/util/Utf8Io.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 124 (97%)
+- EXTRACTED: 152 (97%)
 - INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 

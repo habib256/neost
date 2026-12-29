@@ -17,7 +17,7 @@
 //  logiciel.
 //
 //  Construction : tools/dsp_lockstep/build.sh (Hatari configuré dans extern/hatari).
-//  Usage : dsp_lockstep [--seeds N] [--insns M] [--seed0 S] [--verbose]
+//  Usage : dsp_lockstep [--seeds N] [--insns M] [--seed0 S] [--tos-bcr] [--verbose]
 //          dsp_lockstep --mips     (coût par instruction sur une boucle MAC)
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST. Outil de développement, non livré.
@@ -187,7 +187,7 @@ struct Stats {
     std::map<std::string, uint64_t> mismatchClasses;
 };
 
-struct Options { int seeds = 200; int insns = 20000; int seed0 = 1; bool verbose = false; bool mips = false; };
+struct Options { int seeds = 200; int insns = 20000; int seed0 = 1; bool verbose = false; bool mips = false; bool tosBcr = false; };
 
 // Coût : boucle FIR typique, DO externe + REP interne sur MAC à double transfert
 // parallèle (X:(R0)+,X0 Y:(R4)+,Y0), modulo 256 sur R0 et R4. Instructions par
@@ -265,8 +265,14 @@ void runSeed(int sd, const Options& opt, Stats& st) {
         if (rng.chance(20)) put(enc::movep_xy(true, 0, enc::EA_IMM, 0, 0x23), rng.u32() & 0x3f);
     }
 
-    // Hatari : reset, démarrage par HF0 (fin de son chargement simulé), puis état.
+    // Une graine doit donner la même trace seule et dans une série. Le reset
+    // seul laisse des données dans le SSI. Repartir des deux cœurs neufs.
+    g_hreq = 0;
+    dsp_core_init(hostIrq);
     dsp_core_reset();
+    // [C] TOS 4.04, $E4AA99–$E4ABC5 : MOVEP #0,X:$FFFE dans les chargeurs.
+    // Ne poser cette valeur qu'au départ. Toute écriture du programme reste visible.
+    if (opt.tosBcr) dsp_core.periph[DSP_SPACE_X][DSP_BCR] = 0;
     dsp_core_write_host(0, 0x08);
     dsp_core_write_host(0, 0x00);
     std::memcpy(dsp_core.ramext, mem.ramext, sizeof mem.ramext);
@@ -284,7 +290,7 @@ void runSeed(int sd, const Options& opt, Stats& st) {
 
     // NeoST : copie exacte de l'état de départ de Hatari (les écarts de reset sont
     // couverts par le selftest).
-    static Dsp56001 neo;
+    Dsp56001 neo;
     neo.skipBootstrap();
     Snap hs, ns;
     hatariRead(hs);
@@ -292,6 +298,7 @@ void runSeed(int sd, const Options& opt, Stats& st) {
     neostWriteMem(neo, mem);
 
     ++st.runs;
+    const auto startInsns = st.insns;
     uint16_t hist[256];
     int hn = 0, mis = 0;
     for (int i = 0; i < opt.insns; ++i) {
@@ -424,6 +431,9 @@ void runSeed(int sd, const Options& opt, Stats& st) {
             if (distinct <= 12) { ++st.stuck; break; }
         }
     }
+    if (opt.verbose)
+        std::printf("  seed %d end: %llu instructions, %d mismatches\n", sd,
+                    (unsigned long long)(st.insns - startInsns), mis);
 }
 
 }  // namespace
@@ -435,12 +445,13 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(argv[i], "--insns") && i + 1 < argc) opt.insns = std::atoi(argv[++i]);
         else if (!std::strcmp(argv[i], "--seed0") && i + 1 < argc) opt.seed0 = std::atoi(argv[++i]);
         else if (!std::strcmp(argv[i], "--verbose")) opt.verbose = true;
+        else if (!std::strcmp(argv[i], "--tos-bcr")) opt.tosBcr = true;
         else if (!std::strcmp(argv[i], "--mips")) opt.mips = true;
-        else { std::fprintf(stderr, "usage: %s [--seeds N] [--insns M] [--seed0 S] [--verbose] | --mips\n", argv[0]); return 2; }
+        else { std::fprintf(stderr, "usage: %s [--seeds N] [--insns M] [--seed0 S] [--tos-bcr] [--verbose] | --mips\n", argv[0]); return 2; }
     }
     neost::log::setVerbose(false);
-    dsp_core_init(hostIrq);
-    if (opt.mips) { measureMips(); return 0; }
+    if (opt.mips) { dsp_core_init(hostIrq); measureMips(); return 0; }
+    if (opt.tosBcr) std::puts("Initial BCR = $0000 on both cores (TOS 4.04 loader)");
     Stats st;
     for (int sd = opt.seed0; sd < opt.seed0 + opt.seeds; ++sd) runSeed(sd, opt, st);
 

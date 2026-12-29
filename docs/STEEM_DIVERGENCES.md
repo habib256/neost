@@ -43,8 +43,10 @@ Constats d'agents, vérifiés dans les deux codes seulement quand c'est dit. Ord
 ## Écarté
 
 - Mixage LMC1992 = 00 : Steem laisse passer le YM (« hardware bug ») d'après *Pacemaker*. NeoST le coupe depuis le
-  2026-12-26 : [B] fiche du LMC1992 (« OPEN ») et schéma STE f. 5. *Pacemaker* envoie `$401`, donc 01 ; son écriture de
-  masque `$C1FF` n'est pas une commande.
+  2026-12-26 : [B] fiche du LMC1992 (« OPEN ») et schéma STE f. 5. *Pacemaker* envoie successivement
+  `$401` (donnée `$0803`, masque `$0FFE`) puis **`$400`** (`$8000`, masque `$C1FF`).
+  Les deux champs peuvent être séparés. Cette trace confirme les mots émis dans NeoST.
+  Seul un relevé de la sortie du mélangeur sur STE permettrait de vérifier le signal analogique.
 - Transfert Microwire de 144 cycles, « quite the hack, TODO ».
 
 ## Comparer les images

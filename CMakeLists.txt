@@ -576,6 +576,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp
     tests/fdc_mount_guard_logic.cpp
     tests/scc_rx_parity_logic.cpp tests/rtc_bank_logic.cpp
     tests/falcon_nvram_logic.cpp
+    tests/tt_rtc_logic.cpp
     tests/falcon_ide_logic.cpp
     tests/falcon_scsi_logic.cpp
     tests/cdrom_logic.cpp
@@ -626,6 +627,8 @@ add_executable(neost-selftest tests/selftest_logic.cpp
     tests/fdc_acsi_logic.cpp tests/fdc_register_logic.cpp tests/machine_scc_logic.cpp
     tests/cpu_stop_irq_logic.cpp
     tests/ym_movem_wait_logic.cpp
+    tests/mfp_wait_logic.cpp
+    tests/env_lookup_logic.cpp
     tests/megaste_pal_logic.cpp
     tests/acia_vpa_wait_logic.cpp
     tests/scc_state_pulse_logic.cpp

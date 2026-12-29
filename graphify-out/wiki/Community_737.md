@@ -1,32 +1,30 @@
 # Community 737
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
-- **epoch** (1 connections) — `src/core/Cpu68k.cpp`
-- **kLenSlots** (1 connections) — `src/core/Cpu68k.cpp`
-- **len** (1 connections) — `src/core/Cpu68k.cpp`
-- **pc** (1 connections) — `src/core/Cpu68k.cpp`
-- **pending** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotExt** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotLen** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotOp** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotPc** (1 connections) — `src/core/Cpu68k.cpp`
+- **LanguageChoice** (9 connections) — `src/core/TosLanguage.hpp`
+- **country** (1 connections) — `src/core/TosLanguage.hpp`
+- **emuTos** (1 connections) — `src/core/TosLanguage.hpp`
+- **image** (1 connections) — `src/core/TosLanguage.hpp`
+- **keyboard** (1 connections) — `src/core/TosLanguage.hpp`
+- **keyboardOnly** (1 connections) — `src/core/TosLanguage.hpp`
+- **nvram** (1 connections) — `src/core/TosLanguage.hpp`
 
 ## Relationships
 
-- [Community 66](Community_66.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
+- [Community 677](Community_677.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
+- `src/core/TosLanguage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

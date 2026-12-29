@@ -32,7 +32,7 @@ CHANGED = {
     *((grandeur, m, neuf) for grandeur in ("CPU", "full state") for m in ("st", "ste") for neuf in (False, True)),
     # Cadence du bus du 68030 recalée sur GEMBench 6 et NemBench, et durées du 68882 : le démarrage d'avant n'a pas la même.
     ("CPU", "tt", False), ("CPU", "tt", True), ("CPU", "falcon", True),
-    *(("full state", m, False) for m in CASES),                 # formats 101 à 105
+    *(("full state", m, False) for m in CASES),                 # formats 101 à 113
     ("full state", "tt", True), ("full state", "falcon", True), # premier Zero Count du SCC, 2 coups plus tard
 }
 
@@ -69,7 +69,7 @@ def main():
             parser.error("Expected the 0.7.7 reference reader alone")
     expected = {} if args.generate or args.reference_reader else json.loads(records.read_text())
     # Le témoin 0.7.7 reste comparé là où aucune correction voulue n'a changé la trajectoire. Le reste se
-    # compare à l'enregistrement du lecteur courant (format 105 et corrections depuis le 2026-12-26, README).
+    # compare à l'enregistrement du lecteur courant (format 113 et corrections depuis le 2026-12-26, README).
     current = CORPUS / "migration-current.json"
     recorded = {} if args.record_current or not current.exists() else json.loads(current.read_text())
     versions = VERSIONS

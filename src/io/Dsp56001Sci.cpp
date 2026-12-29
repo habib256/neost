@@ -6,7 +6,7 @@
 //
 //  Références, et leur grade :
 //   [B] Motorola, DSP56000/DSP56001 Digital Signal Processor User's Manual, 1990
-//       (extern/datasheets/DSP56000_DSP56001_UM_1990.pdf), « UM » : § 11.2 (SCI),
+//       (extern/datasheets/DSP56000_DSP56001_UM_1990.pdf, « UM », SHA-256 036102ba…) : § 11.2 (SCI),
 //       tableau 11-1 p. 11-27 (registres après les quatre resets), fig. 11-13 p. 11-22
 //       (générateur de bauds), § 11.2.9 p. 11-61 (minuterie), § 11.2.5 p. 11-28
 //       (exceptions).
@@ -26,7 +26,8 @@
 //     défini, et le schéma rév. A (feuille 13) ne dessine pas ces broches ; une lecture de
 //     SSR sur un Falcon le trancherait ;
 //   - [F] SCLK n'apporte aucune horloge : un émetteur ou un récepteur sur horloge
-//     externe (TCM, RCM) ne progresse pas ;
+//     externe (TCM, RCM) ne progresse pas. À vérifier sur Falcon en lisant TDRE
+//     plusieurs durées de trame après une écriture de STX avec TCM à 1 ;
 //   - TXD n'est lu par personne ; un banc peut le reboucler sur RXD (Core::sciLoopback).
 //
 //  Dates : cycles de l'oscillateur (Tc, compteur S.cycles). L'horloge interne du SCI vaut
@@ -50,7 +51,7 @@ namespace {
 constexpr uint32_t SSR_TRNE = 1u << 0, SSR_TDRE = 1u << 1, SSR_RDRF = 1u << 2, SSR_IDLE = 1u << 3,
                    SSR_OR = 1u << 4, SSR_PE = 1u << 5, SSR_FE = 1u << 6, SSR_R8 = 1u << 7;
 // SCR, [B] UM § 11.2.2.1.
-constexpr uint32_t SCR_WDS = 7u, SCR_SBK = 1u << 4, SCR_WAKE = 1u << 5, SCR_RWU = 1u << 6,
+constexpr uint32_t SCR_WDS = 7u, SCR_SSFTD = 1u << 3, SCR_SBK = 1u << 4, SCR_WAKE = 1u << 5, SCR_RWU = 1u << 6,
                    SCR_RE = 1u << 8, SCR_TE = 1u << 9, SCR_ILIE = 1u << 10, SCR_RIE = 1u << 11,
                    SCR_TIE = 1u << 12, SCR_TMIE = 1u << 13;
 // SCCR, [B] UM § 11.2.2.3.
@@ -58,7 +59,7 @@ constexpr uint32_t SCCR_CD = 0xfffu, SCCR_SCP = 1u << 13, SCCR_RCM = 1u << 14, S
 // Adresses X:$FFF3 (STXA, écriture), X:$FFF4-$FFF6 (STX en écriture, SRX en lecture).
 constexpr int SCI_STXA = 0x33, SCI_SRX_L = 0x34, SCI_SRX_H = 0x36;
 // Trames émises.
-constexpr uint8_t TX_NONE = 0, TX_DATA = 1, TX_PREAMBLE = 2, TX_BREAK = 3;
+constexpr uint8_t TX_NONE = 0, TX_DATA = 1, TX_PREAMBLE = 2, TX_BREAK = 3, TX_MARK = 4;
 }  // namespace
 
 bool Dsp56001::Core::sciActive() const {
@@ -78,7 +79,8 @@ uint64_t Dsp56001::Core::sciBit() const {
 
 // [B] UM § 11.2.2.1.1, table des formats : 000 synchrone 8 bits, 010 asynchrone 10 bits,
 // 100/101 asynchrone 11 bits avec parité, 110 multipoint 11 bits. [F] 001, 011 et 111 sont
-// « Reserved » : traités comme 10 bits.
+// « Reserved » : traités comme 10 bits. Mesurer sur DSP la durée de deux mots
+// contigus sur TXD dans chacun de ces modes.
 unsigned Dsp56001::Core::sciFrameBits() const {
     switch (S.periph[DSP_SPACE_X][DSP_SCI_SCR] & SCR_WDS) {
         case 0: return 8;
@@ -90,6 +92,8 @@ unsigned Dsp56001::Core::sciFrameBits() const {
 // Premier front du générateur de bauds à `t` ou après. [F] Le générateur part de l'origine
 // posée à l'écriture de SCCR ou au reset (S.sci.anchor) : le vrai décompteur ne recharge
 // CD qu'à zéro, sa phase après une écriture n'est pas documentée.
+// À vérifier sur DSP en décalant l'écriture de CD par rapport au dernier timeout
+// et en chronométrant la prochaine interruption de minuterie.
 uint64_t Dsp56001::Core::sciAlign(uint64_t t, uint64_t period) const {
     const uint64_t a = S.sci.anchor;
     if (t <= a) return a;
@@ -113,12 +117,14 @@ void Dsp56001::Core::sciReset(bool controlToo) {
 void Dsp56001::Core::sciIndividualReset() {
     S.periph[DSP_SPACE_X][DSP_SCI_SSR] = SSR_TRNE | SSR_TDRE;
     S.sci.txKind = TX_NONE;
-    S.sci.preamble = 0;
+    S.sci.preamble = S.sci.breakPending = S.sci.rxInFlight = 0;
+    S.sci.rxStartAt = kSciNever;
     S.sci.txTdreAt = S.sci.txEndAt = S.sci.rxIdleAt = kSciNever;
     S.sci.rxQuietFrom = S.cycles;
     S.sci.ssrRead = 0;
     // [F] Après un reset, la première ligne au repos peut interrompre (le manuel ne dit rien
-    // de l'état de SRIINT au reset).
+    // de l'état de SRIINT au reset). À vérifier sur DSP en comptant les interruptions
+    // IDLE avant le premier départ puis après un mot rebouclé.
     S.sci.idleArmed = 1;
     dsp_set_interrupt(DSP_INTER_SCI_IDLE_LINE, 0);
     sciIrq();
@@ -164,6 +170,8 @@ void Dsp56001::Core::sciSchedule() {
         // Détection de la ligne au repos : [B] UM § 11.2.2.2.4 « IDLE is set when 10 (or 11)
         // consecutive ones are received ». Modes asynchrones, récepteur en service sur
         // l'horloge interne. [F] Avec RE à 0, le récepteur est tenu pour aveugle.
+        // À vérifier sur DSP en lisant SSR après deux trames au repos avec RE à 0,
+        // juste après activation de RE et une trame plus tard.
         const uint32_t scr = S.periph[DSP_SPACE_X][DSP_SCI_SCR];
         const uint32_t sccr = S.periph[DSP_SPACE_X][DSP_SCI_SCCR];
         const bool lineWatched = S.run != uint8_t(Run::Stop) && sciActive() && (scr & SCR_WDS) != 0
@@ -173,23 +181,30 @@ void Dsp56001::Core::sciSchedule() {
         S.sci.rxIdleAt = lineWatched ? std::max(S.sci.rxQuietFrom + sciFrameBits() * sciBit(), S.cycles)
                                      : kSciNever;
     }
-    S.sci.next = std::min({S.sci.timerNext, S.sci.txTdreAt, S.sci.txEndAt, S.sci.rxIdleAt});
+    S.sci.next = std::min({S.sci.timerNext, S.sci.txTdreAt, S.sci.txEndAt, S.sci.rxIdleAt, S.sci.rxStartAt});
 }
 
 // Registre à décalage d'émission libre à `t` : prochaine trame. [B] UM § 11.2.2.5 :
 // préambule, puis break, puis donnée. § 11.2.2.1.8 : TE à 0, l'émetteur finit la trame en
 // cours puis la ligne reste au repos ; STX n'est plus transféré.
 void Dsp56001::Core::sciTxNext(uint64_t t) {
+    const uint8_t previous = S.sci.txKind;
     S.sci.txKind = TX_NONE;
     S.sci.txEndAt = S.sci.txTdreAt = kSciNever;
     uint32_t& ssr = S.periph[DSP_SPACE_X][DSP_SCI_SSR];
     const uint32_t scr = S.periph[DSP_SPACE_X][DSP_SCI_SCR];
     const bool idle = !sciActive() || !(scr & SCR_TE)
-                   || (S.periph[DSP_SPACE_X][DSP_SCI_SCCR] & SCCR_TCM);   // [F] SCLK sans horloge
+                   || (S.periph[DSP_SPACE_X][DSP_SCI_SCCR] & SCCR_TCM);   // SCLK sans horloge (voir en tête)
+    const bool sync = (scr & SCR_WDS) == 0;
     uint8_t kind = TX_NONE;
     if (!idle) {
-        if (S.sci.preamble) kind = TX_PREAMBLE;
-        else if (scr & SCR_SBK) kind = TX_BREAK;
+        // [B] UM § 11.2.6, fig. 11-18 et 11-20 : en maître synchrone,
+        // seules les données font sortir les huit coups de SCLK.
+        if (!sync && S.sci.preamble) kind = TX_PREAMBLE;
+        else if (!sync && ((scr & SCR_SBK) || S.sci.breakPending)) kind = TX_BREAK;
+        // [B] UM § 11.2.2.1.3, fig. 11-28 : un bit haut sépare la
+        // dernière trame de zéros du prochain départ, même si STX est plein.
+        else if (previous == TX_BREAK) kind = TX_MARK;
         else if (!(ssr & SSR_TDRE)) kind = TX_DATA;
     }
     if (kind == TX_NONE) {
@@ -199,28 +214,41 @@ void Dsp56001::Core::sciTxNext(uint64_t t) {
         return;
     }
     const uint64_t bit = sciBit();
-    const uint64_t start = sciAlign(t, bit);
+    // [B] § 11.2.2.2.2 et fig. 11-20 : 2 à 4 périodes au démarrage
+    // synchrone, aucune coupure entre deux mots alimentés à temps.
+    // [F] Borne basse puis alignement : mesurer sur DSP le délai STX→SCLK
+    // pour des écritures successivement décalées d'un cycle.
+    const uint64_t start = sciAlign(t, bit) + (sync && previous == TX_NONE ? 2 * bit : 0);
     S.sci.txKind = kind;
-    S.sci.txEndAt = start + sciFrameBits() * bit;
+    S.sci.txEndAt = start + (kind == TX_MARK ? 1 : sciFrameBits()) * bit;
     // [B] § 11.2.2.2.1 : TRNE est effacé quand « an idle, preamble, or break is transmitted ».
     ssr &= ~SSR_TRNE;
     if (kind == TX_PREAMBLE) {
         S.sci.preamble = 0;
+    } else if (kind == TX_BREAK) {
+        S.sci.breakPending = 0;
     } else if (kind == TX_DATA) {
         S.sci.txShift = S.sci.stx;
         S.sci.txShiftAddr = S.sci.stxAddr;
         // [B] § 11.2.2.2.2 : en asynchrone, TDRE monte « two 16 x clock cycles into the
         // transmission time of the first data bit » ; en synchrone, « in the middle of
         // transmitting the second bit ».
-        const bool sync = (scr & SCR_WDS) == 0;
         S.sci.txTdreAt = sync ? start + 3 * sciClock() : start + bit + 2 * sciClock();
     }
-    // Bouclage : un bit de départ occupe la ligne de réception dès `start` ; le préambule
-    // est une suite de 1, la ligne reste au repos.
-    if (sciLoopback && kind != TX_PREAMBLE) {
-        S.periph[DSP_SPACE_X][DSP_SCI_SSR] &= ~SSR_IDLE;   // [B] § 11.2.2.2.4 : « cleared by a start-bit detection »
-        S.sci.rxQuietFrom = S.sci.txEndAt;
+    if (sciLoopback && (kind == TX_DATA || kind == TX_BREAK)) {
+        if (start <= S.cycles) sciRxStart();
+        else S.sci.rxStartAt = start;
     }
+}
+
+// [B] § 11.2.2.1.7 et fig. 11-23 : effacer RE pendant la réception
+// laisse finir le caractère commencé. Le poser tard ne recrée pas le départ.
+void Dsp56001::Core::sciRxStart() {
+    S.sci.rxStartAt = kSciNever;
+    const auto* p = S.periph[DSP_SPACE_X];
+    S.sci.rxInFlight = (p[DSP_SCI_SCR] & SCR_RE) && !(p[DSP_SCI_SCCR] & SCCR_RCM);
+    S.periph[DSP_SPACE_X][DSP_SCI_SSR] &= ~SSR_IDLE;
+    S.sci.rxQuietFrom = S.sci.txEndAt;
 }
 
 // Trame arrivée sur RXD (bouclage), finie à `end`. [B] UM § 11.2.2.2.3-8 et § 11.2.2.1.5.
@@ -229,12 +257,12 @@ void Dsp56001::Core::sciRxFrame(uint8_t kind, uint8_t data, uint8_t addr, uint64
     uint32_t& scr = S.periph[DSP_SPACE_X][DSP_SCI_SCR];
     uint32_t& ssr = S.periph[DSP_SPACE_X][DSP_SCI_SSR];
     const unsigned wds = scr & SCR_WDS;
-    // § 11.2.2.1.7 : RE à 0 interdit le transfert vers SRX.
-    if (!(scr & SCR_RE) || (S.periph[DSP_SPACE_X][DSP_SCI_SCCR] & SCCR_RCM)) return;
-    // Réveil (§ 11.2.2.1.5), modes asynchrones : endormi, le récepteur ignore les trames ;
-    // WAKE = 1 le réveille sur une trame dont le 9ᵉ bit (adresse) vaut 1, reçue.
+    // [B] § 11.2.2.1.2 et .4–5 : le dernier bit de donnée réveille.
+    // En multipoint seul, il s'agit du neuvième bit (STXA). Sinon c'est
+    // le huitième transmis, D7 ou D0 selon le sens, hors parité.
     if (wds != 0 && (scr & SCR_RWU)) {
-        if ((scr & SCR_WAKE) && kind == TX_DATA && addr) scr &= ~SCR_RWU;
+        const bool address = wds == 6 ? addr != 0 : (data & ((scr & SCR_SSFTD) ? 1 : 0x80)) != 0;
+        if ((scr & SCR_WAKE) && kind == TX_DATA && address) scr &= ~SCR_RWU;
         else return;
     }
     S.sci.idleArmed = 1;   // § 11.2.2.1.9 : une IDLE ne réinterrompt qu'après un caractère
@@ -262,7 +290,7 @@ void Dsp56001::Core::sciRxFrame(uint8_t kind, uint8_t data, uint8_t addr, uint64
 void Dsp56001::Core::sciRun() {
     for (;;) {
         const uint64_t now = S.cycles;
-        const uint64_t t = std::min({S.sci.timerNext, S.sci.txTdreAt, S.sci.txEndAt, S.sci.rxIdleAt});
+        const uint64_t t = std::min({S.sci.timerNext, S.sci.txTdreAt, S.sci.txEndAt, S.sci.rxIdleAt, S.sci.rxStartAt});
         if (t > now) break;
         ++effects;
         if (S.sci.timerNext == t) {
@@ -272,24 +300,32 @@ void Dsp56001::Core::sciRun() {
             const uint64_t period = 16 * sciClock();
             dsp_set_interrupt(DSP_INTER_SCI_TIMER, 1);
             S.sci.timerNext += ((now - t) / period + 1) * period;
-        } else if (S.sci.txTdreAt == t) {
-            S.periph[DSP_SPACE_X][DSP_SCI_SSR] |= SSR_TDRE;
-            S.sci.txTdreAt = kSciNever;
-        } else if (S.sci.txEndAt == t) {
-            const uint8_t kind = S.sci.txKind;
-            if (sciLoopback && kind != TX_PREAMBLE) sciRxFrame(kind, S.sci.txShift, S.sci.txShiftAddr, t);
-            sciTxNext(t);
-        } else {
+        } else if (S.sci.rxIdleAt == t) {
+            // Les bits de repos déjà reçus comptent même si le départ
+            // suivant coïncide avec la fin du préambule.
             // Ligne au repos : IDLE ([B] § 11.2.2.2.4), interruption une fois par repos si ILIE
             // (§ 11.2.2.1.9), réveil sur ligne au repos si WAKE = 0 (§ 11.2.2.1.5).
             uint32_t& scr = S.periph[DSP_SPACE_X][DSP_SCI_SCR];
             S.periph[DSP_SPACE_X][DSP_SCI_SSR] |= SSR_IDLE;
             S.sci.rxIdleAt = kSciNever;
-            if ((scr & SCR_ILIE) && S.sci.idleArmed) {
+            // [B] Fig. 11-33, étapes 3–5 : SRIINT est mémorisé avant
+            // le test d'ILIE. Le masque seul décide du passage au vecteur.
+            if (S.sci.idleArmed) {
                 dsp_set_interrupt(DSP_INTER_SCI_IDLE_LINE, 1);
                 S.sci.idleArmed = 0;
             }
             if ((scr & SCR_RWU) && !(scr & SCR_WAKE)) scr &= ~SCR_RWU;
+        } else if (S.sci.rxStartAt == t) {
+            sciRxStart();
+        } else if (S.sci.txTdreAt == t) {
+            S.periph[DSP_SPACE_X][DSP_SCI_SSR] |= SSR_TDRE;
+            S.sci.txTdreAt = kSciNever;
+        } else if (S.sci.txEndAt == t) {
+            const uint8_t kind = S.sci.txKind;
+            if (sciLoopback && S.sci.rxInFlight && (kind == TX_DATA || kind == TX_BREAK))
+                sciRxFrame(kind, S.sci.txShift, S.sci.txShiftAddr, t);
+            S.sci.rxInFlight = 0;
+            sciTxNext(t);
         }
         sciIrq();
         sciSchedule();
@@ -305,9 +341,10 @@ void Dsp56001::Core::sciPccChanged(uint32_t oldPcc) {
     }
     if (!was && is) {
         S.sci.rxQuietFrom = S.cycles;
-        // [F] TE déjà posé à la sortie du reset individuel : le préambule part (§ 11.2.2.1.8
-        // le lie au passage de TE à 1, pas à la mise en service).
-        S.sci.preamble = (S.periph[DSP_SPACE_X][DSP_SCI_SCR] & SCR_TE) ? 1 : 0;
+        // [B] § 11.2.7.2 p. 11-41, fig. 11-26 : TE est déjà à 1
+        // quand PCC active le SCI, le préambule asynchrone part alors.
+        const auto scr = S.periph[DSP_SPACE_X][DSP_SCI_SCR];
+        S.sci.preamble = (scr & SCR_TE) && (scr & SCR_WDS);
         if (S.sci.txKind == TX_NONE) sciTxNext(S.cycles);
     }
     sciIrq();
@@ -323,7 +360,13 @@ void Dsp56001::Core::sciWrite(int reg, uint32_t value) {
         // [B] § 11.2.2.1 : 16 bits ; § 11.2.2.1.13 : bit 14 « read as a zero ».
         p[DSP_SCI_SCR] = value & 0xbfff;
         const uint32_t rise = p[DSP_SCI_SCR] & ~old;
-        if (rise & SCR_TE) S.sci.preamble = 1;   // § 11.2.2.1.8 : préambule de 10 ou 11 uns
+        if (value & SCR_WDS) {
+            if (rise & SCR_TE) S.sci.preamble = 1;
+            // [B] § 11.2.2.5 : SBK même fugitif attend derrière le préambule.
+            if (rise & SCR_SBK) S.sci.breakPending = 1;
+        } else {
+            S.sci.preamble = S.sci.breakPending = 0;
+        }
         if ((rise & SCR_TMIE) && S.sci.timerNext == kSciNever)
             S.sci.timerNext = sciAlign(now + 1, 16 * sciClock());
         if (!(p[DSP_SCI_SCR] & SCR_TMIE)) S.sci.timerNext = kSciNever;
@@ -336,6 +379,7 @@ void Dsp56001::Core::sciWrite(int reg, uint32_t value) {
         p[DSP_SCI_SCCR] = value & 0xffff;
         S.sci.anchor = now;
         if (p[DSP_SCI_SCR] & SCR_TMIE) S.sci.timerNext = now + 16 * sciClock();
+        if (S.sci.txKind == TX_NONE && sciActive()) sciTxNext(now);
         break;
     default: {                                  // STXA, STX ($FFF3-$FFF6)
         // [B] § 11.2.2.4.2 : $FFF4, $FFF5, $FFF6 prennent l'octet bas, moyen ou haut du bus ;
@@ -356,7 +400,9 @@ void Dsp56001::Core::sciWrite(int reg, uint32_t value) {
 uint32_t Dsp56001::Core::sciPeek(int reg) const {
     if (reg >= SCI_SRX_L && reg <= SCI_SRX_H) return uint32_t(S.sci.srx) << (8 * (reg - SCI_SRX_L));
     if (reg == DSP_SCI_SSR) return S.periph[DSP_SPACE_X][DSP_SCI_SSR] & 0xff;
-    if (reg == SCI_STXA) return 0;              // [F] registre en écriture seule
+    // [F] Lecture de STXA (écriture seule) à vérifier sur DSP après avoir
+    // écrit des motifs distincts dans STXA puis dans un registre voisin.
+    if (reg == SCI_STXA) return 0;
     return S.periph[DSP_SPACE_X][reg] & BITMASK(24);
 }
 

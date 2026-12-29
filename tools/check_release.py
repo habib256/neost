@@ -93,6 +93,23 @@ def readme_errors(readme: str, top: str, date: str | None, notes: set[str]) -> l
     return errors
 
 
+def state_errors(version: str) -> list[str]:
+    """Le format d'état annoncé (README, notes) est celui que le code écrit."""
+    machine = (ROOT / "src/core/Machine.cpp").read_text(encoding="utf-8")
+    m = re.search(r"kStateVersion\s*=\s*(\d+)", machine)
+    if not m:
+        return ["src/core/Machine.cpp : kStateVersion INTROUVABLE"]
+    code, errors = m.group(1), []
+    readme = re.search(r"writes \*\*v(\d+) save states\*\*", README.read_text(encoding="utf-8")) if README.exists() else None
+    if readme and readme.group(1) != code:
+        errors.append(f"README.md annonce des états v{readme.group(1)}, le code écrit v{code}")
+    path = NOTES / f"{version}.md"
+    notes = re.search(r"[Ss]aved states now use format (\d+)", path.read_text(encoding="utf-8")) if path.exists() else None
+    if notes and notes.group(1) != code:
+        errors.append(f"docs/release-notes/{version}.md annonce le format {notes.group(1)}, le code écrit {code}")
+    return errors
+
+
 def main() -> int:
     verbose = "--verbose" in sys.argv
     cmake = CMAKE.read_text(encoding="utf-8")
@@ -120,7 +137,7 @@ def main() -> int:
         return 2
     top = releases[0]
 
-    errors = []
+    errors = state_errors(cmake_ver)
     if len(pending) > 1:
         errors.append(f"plusieurs sections « En préparation » : {', '.join(pending)}")
     if pending:

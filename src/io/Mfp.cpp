@@ -192,20 +192,28 @@ void Mfp::receiveByte(uint8_t b) {
     scheduleSerialRx();
 }
 
+// [B] Motorola MC68901, janv. 1984, Fig. 6-2 p. 6-3 (SHA-256 5441a092…).
+// Les deux sens partagent le format UCR. ST=00 retire le start et les stops,
+// indépendamment de CLK. La parité occupe une période, même en synchrone.
+static int serialWordHalfBits(uint8_t ucr) {
+    const int data = 8 - ((ucr >> 5) & 3);
+    const int word = 2 * (data + ((ucr & 4) ? 1 : 0));
+    const int stops = (ucr >> 3) & 3;
+    if (!stops) return word;
+    // 1,5 stop n'est défini qu'en /16. Conserver un stop en /1.
+    const int stopHalfBits = stops == 3 ? 4 : (stops == 2 && (ucr & 0x80) ? 3 : 2);
+    return 2 + word + stopHalfBits;
+}
+
 void Mfp::scheduleSerialRx(bool continuation) {
     if (!sched_ || serialRxArmed_ || hostRx_.empty()) return;
-    // [B] MC68901 Fig. 6-2 p. 6-3 : un start, 5..8 données, parité et stops 1/1,5/2.
-    // [D] Hatari rs232.c:345-353 @ f0736b24. [D] MAME mc68901.cpp:856-918 @ ce391499d37d (REGISTER_UCR).
-    // Mode synchrone non modélisé : conserver le transport hôte 8N1 historique.
     const uint8_t ucr = timer_[0x29];
-    const int stops = (ucr >> 3) & 3;
     // [B] MC68901 § 6.1.1 p. 6-1 : données courtes complétées par des zéros, puis bit de parité.
     // [D] MAME mc68901.cpp:1134, 1309-1320 @ ce391499d37d (rx_frame_start/rx_clock) : compteur de longueur au start, données
     // courtes alignées à droite et complétées par des zéros. Le transport par
     // octets fige le format au caractère ; pas de reconstruction des fronts.
-    serialRxMask_ = stops ? uint8_t(0xFF >> ((ucr >> 5) & 3)) : 0xFF;
-    const int halfBits = stops ? 2 * (1 + 8 - ((ucr >> 5) & 3) + ((ucr & 4) ? 1 : 0))
-                                   + (stops == 1 ? 2 : stops == 2 ? ((ucr & 0x80) ? 3 : 2) : 4) : 20;
+    serialRxMask_ = uint8_t(0xFF >> ((ucr >> 5) & 3));
+    const int halfBits = serialWordHalfBits(ucr);
     const int divisor = 2457600;
     if (!continuation) {
         serialRxCycle_ = sched_->liveNow();
@@ -244,7 +252,25 @@ void Mfp::onSerialRxEvent() {
 // l'assemblage jusqu'à la lecture RSR ; aucun framing physique n'est synthétisé.
 void Mfp::receiveSerialByte(uint8_t byte, int64_t when) {
     if (!(timer_[0x2B] & 1) || rxOverrun_) return;
+    // [B] MK68901 p. 15-16 (F/S, M, SS et Sync Found). Le transport livre
+    // des mots alignés, sans bit de parité. Comparer les données seules.
+    const uint8_t ucr = timer_[0x29];
+    const bool sync = !(ucr & 0x18);
+    auto& rsr = timer_[0x2B];
+    const bool match = sync && byte == (timer_[0x27] & (0xFF >> ((ucr >> 5) & 3)));
+    if (sync && !(rsr & 8)) {
+        if (match) {
+            rsr |= 8;
+            raiseAt((iera & 0x08) ? SRC_RXERR : SRC_RXFULL, when);
+        }
+        return; // le mot d'acquisition ne va jamais dans le tampon
+    }
+    // [F] SS actif haut selon SGS, inverse de la fig. 6-3 Motorola. À mesurer
+    // sur ST avec MFPSYNC.PRG : BF au deuxième SCR, F/S après les données.
+    if (sync) NEOST_F("mfp.sync_strip_lock");
+    if (match && (rsr & 2)) return;
     if (rxFull_) { rxPendingOverrun_ = true; return; }
+    rsr = uint8_t((rsr & ~4) | (match ? 4 : 0));
     rxByte_ = byte;
     rxFull_ = true;
     raiseAt(SRC_RXFULL, when);
@@ -261,10 +287,14 @@ void Mfp::receiveSerialBreak(int64_t when) {
     rxBreakLine_ = true;
     rxBreakAcked_ = false;
     if (!(timer_[0x2B] & 1) || !(timer_[0x29] & 0x18)) return;   // RE=0, ou format synchrone
-    if (rxOverrun_) return;                         // assemblage bloqué jusqu'à la lecture du RSR
     if (rxFull_) { rxBreakPending_ = true; return; }   // § 6.2.3 cas 1 et 2 : B (et OE) à la lecture UDR
-    rxByte_ = 0;
-    rxFull_ = true;
+    // [B] MK68901 (SGS-Thomson, déc. 1988, SHA-256 8a032fa1…), p. 16 :
+    // OE bloque l'assemblage jusqu'à lecture du RSR, mais pas la détection
+    // du BREAK. B rejoint alors OE sans charger un autre mot dans l'UDR.
+    if (!rxOverrun_) {
+        rxByte_ = 0;
+        rxFull_ = true;
+    }
     timer_[0x2B] |= 0x08;
     raiseAt((iera & 0x08) ? SRC_RXERR : SRC_RXFULL, when);
 }
@@ -281,34 +311,41 @@ void Mfp::receiveSerialBreakEnd(int64_t when) {
 // par le canal d'erreur de réception.
 void Mfp::clearSerialBreak(int64_t when) {
     if (!(timer_[0x2B] & 0x08) || !(timer_[0x29] & 0x18)) return;
-    NEOST_F("mfp.end_break_channel");
+    // [B] Même p. 16 : à défaut du canal d’erreur, le canal de tampon plein prend le relais.
     timer_[0x2B] &= uint8_t(~0x08);
     rxBreakAcked_ = false;
     raiseAt((iera & 0x08) ? SRC_RXERR : SRC_RXFULL, when);
 }
 
 // [B] MC68901 § 6.3 p. 6-6 : tampon et registre à décalage, END à chaque frontière pendant BREAK.
-// Transport TX asynchrone à deux registres : TDR écrasable, TSR en vol.
+// Transport TX à deux registres : TDR écrasable, TSR en vol.
 // Le chargement initial est immédiat (phase du front TC non modélisée), puis les
 // fins de caractères gardent une phase rationnelle indépendante du dispatch CPU.
-// Le mode synchrone utilise le repli 8N1 /16 ; BREAK cadence TXERR et bloque
+// En asynchrone, BREAK cadence TXERR et bloque
 // le rechargement, sans produire de forme d'onde ni d'erreur RX synthétique.
 void Mfp::startSerialTx(bool continuation) {
     if (!sched_ || serialTxBusy_ || !(timer_[0x2D] & 1)) return;
     const uint8_t ucr = timer_[0x29];
     const int stops = (ucr >> 3) & 3;
     const int bits = 8 - ((ucr >> 5) & 3);
-    const int halfBits = stops ? 2*(1+bits+((ucr & 4) ? 1 : 0)) +
-        (stops == 1 ? 2 : stops == 2 ? ((ucr & 0x80) ? 3 : 2) : 4) : 20;
+    const int halfBits = serialWordHalfBits(ucr);
     if ((timer_[0x2D] & 8) && stops) {
         serialTxKind_ = 1; // intervalle BREAK, aucun transfert du TDR
         scheduleSerialTxHalfBits(halfBits, continuation);
         return;
     }
-    if (!serialTxFull_) return;
+    if (!serialTxFull_) {
+        // [B] MC68901 § 6.3 p. 6-6 et MK68901 p. 18. Après épuisement
+        // du TDR, enchaîner des SCR sans simuler un chargement par le CPU.
+        if (stops || !continuation) return;
+        serialTxKind_ = 3;
+        serialTxByte_ = uint8_t(timer_[0x27] & ((1u << bits) - 1));
+        scheduleSerialTxHalfBits(halfBits, true);
+        return;
+    }
     serialTxKind_ = 0;
     serialTxByte_ = serialTxHolding_;
-    if (stops) serialTxByte_ &= uint8_t((1u << bits) - 1);
+    serialTxByte_ &= uint8_t((1u << bits) - 1);
     const int64_t when = continuation ? serialTxCycle_ + (serialTxRemainder_ != 0) : writeEventTime();
     serialTxFull_ = false;
     scheduleSerialTxHalfBits(halfBits, continuation);
@@ -316,11 +353,10 @@ void Mfp::startSerialTx(bool continuation) {
 }
 
 // Un cycle de TC en cycles CPU, arrondi au-dessus : TC = 2,4576 MHz / (2 × données × prédiviseur). serialClockFactor_
-// y ajoute le mode d'horloge /16, que UCR bit 7 retire ici. [B] MC68901 § 6.1 ; synchrone : /1, cf. updateSerialConfig.
+// inclut la division d’horloge, à retirer ici. [B] MC68901 Fig. 6-2, CLK.
 int64_t Mfp::serialTcCycles() const {
     const uint8_t ucr = timer_[0x29];
-    const bool asynchronous = (ucr & 0x18) != 0;
-    const int clockDivisor = asynchronous && !(ucr & 0x80) ? 1 : 16;
+    const int clockDivisor = (ucr & 0x80) ? 16 : 1;
     return (clkCpuHz_ * 2 * serialClockFactor_ / clockDivisor + 2457599) / 2457600;
 }
 
@@ -359,6 +395,10 @@ void Mfp::onSerialTxEvent() {
 
 void Mfp::advanceSerialTx(int64_t when) {
     serialTxBusy_ = false;
+    // [B] MK68901 p. 17 : un seul underrun entre deux écritures UDR,
+    // même si le logiciel a déjà effacé UE en lisant le TSR.
+    const bool filler = serialTxKind_ == 3;
+    if (filler) serialTxKind_ = 0;
     if (serialTxKind_ != 0) {
         const uint8_t kind = serialTxKind_;
         serialTxKind_ = 0;
@@ -394,7 +434,7 @@ void Mfp::advanceSerialTx(int64_t when) {
     if (loopback_ || internalSerialLoopback()) receiveSerialByte(serialTxByte_, when);
     if (!(timer_[0x2D] & 1)) {
         finishSerialTx(when);
-    } else if (!serialTxFull_ && !serialTxUnderrun_ && !((timer_[0x2D] & 8) && (timer_[0x29] & 0x18))) {
+    } else if (!filler && !serialTxFull_ && !serialTxUnderrun_ && !((timer_[0x2D] & 8) && (timer_[0x29] & 0x18))) {
         // [B] MC68901 Fig. 6-4 p. 6-7 ; MK68901 p. 17 ; [D] MAME mc68901.cpp:1409-1417, 530-537, 961-967,
         // 1011-1015 @ ce391499d37d (tx_clock, REGISTER_TSR, REGISTER_UDR) :
         // UE est mémorisé jusqu'à lecture TSR ou TE=0.
@@ -699,7 +739,7 @@ void Mfp::write8(uint32_t addr, uint8_t v) {
 //  STE (cf. Mfp.hpp) ; Spéc. ST 1986 § 5.4, PDF p. 18 (p. 16).
 //  Timer D : 2,4576 MHz / prescaler / données ; sortie basculée à chaque
 //  expiration (/2). UCR bit7 choisit
-//  /16 ou /1. Mode synchrone non modélisé : repli de transport 8N1 /16.
+//  /16 ou /1 en synchrone comme en asynchrone (Fig. 6-2).
 //  Aucun arrondi tty hôte : le débit effectif appartient au matériel émulé.
 // -----------------------------------------------------------------------------
 void Mfp::updateSerialConfig() {
@@ -708,8 +748,7 @@ void Mfp::updateSerialConfig() {
     static constexpr int kDiv[8] = {0, 4, 10, 16, 50, 64, 100, 200};
     const int data = timer_[0x25] ? timer_[0x25] : 256;   // données 0 = 256
     const uint8_t ucr = timer_[0x29];
-    const bool asynchronous = (ucr & 0x18) != 0;
-    const int clockDivisor = asynchronous && !(ucr & 0x80) ? 1 : 16;
+    const int clockDivisor = (ucr & 0x80) ? 16 : 1;
     // Le facteur est figé même si Timer D est arrêté ensuite. La division /2
     // de sa sortie s'annule avec les demi-bits du format dans les durées RX/TX.
     serialClockFactor_ = data * clockDivisor * kDiv[ctrl];
@@ -1003,7 +1042,7 @@ void Mfp::storeStoppedCounter(int timer, int64_t when, bool tickLatched) {
                     // Datée du front où le décompte a lieu, l'échéance timerDueSub_, avec le
                     // même plafond que scheduleTimerAt et onTimerExpire : la même date que si le
                     // timer avait couru, et non celle de l'écriture qui l'arrête (≤ 3,3 cycles
-                    // CPU plus tôt). Même modèle [D] MiSTery que l'en-tête ; raiseAt et updateIrq
+                    // CPU plus tôt). Même modèle [D] MiSTery mfp_timer.v:145-177 @ a00deb5 ; raiseAt et updateIrq
                     // acceptent une date future (MFP_IRQ armé à irqTime_ + kIrqDelayToCpu).
                     raiseAt(kTimerSrc[timer], (dueSub + 255) >> 8);
                 }
@@ -1635,7 +1674,7 @@ void Mfp::gpipEdges(uint8_t gpipOld, uint8_t gpipNew, uint8_t aerOld, uint8_t ae
     }
 }
 
-// [B] MC68901 § 3.3.1 p. 3-3, § 3.3.2 p. 3-5, § 3.3.3 p. 3-5 pour le bit pendant ; la date vient du seul [D].
+// [B] MC68901 § 3.3.1 p. 3-3, § 3.3.2 p. 3-5, § 3.3.3 p. 3-5 pour le bit pendant ; la date vient de [D] Hatari mfp.c:1088-1131 @ f0736b24.
 // Port de MFP_InputOnChannel ([D] mfp.c:1088-1131 @ f0736b24) : une requête sur un canal ACTIVÉ
 // (IER=1) pose le bit pendant et DATE son arrivée (pendingTime_) ; sur un canal
 // désactivé elle l'EFFACE. pendingTimeMin_ (plus ancienne requête non masquée de la

@@ -420,6 +420,8 @@ void Dsp56001::Core::opcode8h_0()
 // undefined operation code) ». [D] Hatari dsp_cpu.c:1947-1962 @ a03cd7c3 reste sur
 // l'opcode et ajoute 100 cycles à chaque passage : le DSP boucle à jamais. Le grade B
 // l'emporte ; la durée reste [F] (celle d'ILLEGAL, 8 cycles, UM p. A-75).
+// À mesurer sur Falcon : comparer le délai jusqu’au même front du port C dans le
+// vecteur III pour ILLEGAL et pour un opcode non défini, programme en RAM interne.
 void Dsp56001::Core::dsp_undefined()
 {
 	logWarn("Dsp: 0x%04x: 0x%06x Illegal instruction\n",S.pc, S.cur_inst);
@@ -1928,7 +1930,7 @@ void Dsp56001::Core::dsp_reset()
 	dsp_set_interrupt(DSP_INTER_HOST_RCV_DATA, 0);
 	dsp_set_interrupt(DSP_INTER_HOST_COMMAND, 0);
 	dsp_core_hostport_update_hreq();
-	write_memory(DSP_SPACE_X, 0xffc0 + DSP_PBC, 0);
+	S.periph[DSP_SPACE_X][DSP_PBC] = 0;  // HI déjà réinitialisée ci-dessus
 	S.periph[DSP_SPACE_X][DSP_PBDDR] = 0;
 	S.periph[DSP_SPACE_X][DSP_PCC] = 0;
 	S.periph[DSP_SPACE_X][DSP_PCDDR] = 0;
@@ -1987,18 +1989,12 @@ void Dsp56001::Core::dsp_rts()
 void Dsp56001::Core::dsp_stop()
 {
 	S.interrupt_status &= DSP_INTER_NMI_MASK & ~(1u<<DSP_INTER_NMI);
-	/* HI en reset individuel, [B] UM tableaux 8-7 et 8-8 p. 8-32/8-33, colonne ST. */
-	S.periph[DSP_SPACE_X][DSP_HOST_HSR] = 1<<DSP_HOST_HSR_HTDE;
-	S.hostport[CPU_HOST_ICR] = 0;
-	S.hostport[CPU_HOST_CVR] = 0x12;
-	S.hostport[CPU_HOST_ISR] = (S.hostport[CPU_HOST_ISR] & ((1<<CPU_HOST_ISR_HF3)|(1<<CPU_HOST_ISR_HF2)))
-	                         | (1<<CPU_HOST_ISR_TRDY)|(1<<CPU_HOST_ISR_TXDE);
-	dsp_core_hostport_update_hreq();
+	S.run = uint8_t(Dsp56001::Run::Stop);
+	hostIndividualReset();
 	/* SSI : [B] UM tableau 8-9 p. 8-33, colonne ST : SR = TDE seul (ROE, TUE effacés). Les
 	   demandes en attente restent effacées (ci-dessus) : SSI en reset individuel. */
 	S.periph[DSP_SPACE_X][DSP_SSI_SR] = 1<<DSP_SSI_SR_TDE;
 	S.ssi.roeArmed = S.ssi.tueArmed = S.ssi.tsrSlot = S.ssi.rxLatch = 0;
-	S.run = uint8_t(Dsp56001::Run::Stop);
 	ssiIntSchedule();   /* horloge interne arrêtée */
 	/* SCI : SSR remis à $03 et arrêt ([B] UM § 11.2.3 et tableau 11-1, colonne ST). */
 	sciStop();

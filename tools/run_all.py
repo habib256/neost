@@ -95,7 +95,7 @@ FAST = [
     ("pixels-fast", "Pixels rapides (overscan_top + trace_odd + scroll_8264 + blitter_timer)",
      [sys.executable, str(TOOLS / "run_etalons.py"), "--only",
       "overscan_top,trace_odd,scroll_8264,blitter_timer"]),
-    # Les six tests BLiTTER de Cyprian (exxosforum t=79), dont quatre jugés sur les photos de son
+    # Les sept tests BLiTTER de Cyprian (exxosforum t=79), dont cinq jugés sur une image de son
     # STE réel : bloquants de release depuis la 0.7.5 (docs/RELEASE.md). EmuTOS 256 FR seul ici
     # (~7 s) ; la passe TOS 1.62 UK est au palier full. Archives versionnées dans
     # disks/etalons/cyprian/ (licence libre confirmée par Cyprian, 2026-12-10) : une archive
@@ -453,6 +453,8 @@ FULL = FAST + [
     ("stblitter-bench", "Banc blitter ↔ stBlitter.sv (accès et dates, contre le RTL)",
      [sys.executable, str(TOOLS / "run_stblitter_bench.py")]),
     # Les mêmes tests de Cyprian sous TOS 1.62 UK (privé) : même image au pixel qu'EmuTOS.
+    ("ljbk-mmuupd", "Écriture en RAM pendant la ligne affichée (relevé de ljbk sur 1040 STF, programme local)",
+     [sys.executable, str(TOOLS / "check_ljbk_mmuupd.py")]),
     ("cyprian-blitter-tos", "Tests BLiTTER de Cyprian sur STE sous TOS 1.62 UK (même référence qu'EmuTOS)",
      [sys.executable, str(TOOLS / "run_cyprian_blitter.py"), "--rom", "tos"]),
     # CoreMark (portage de Christian Zietz, versionné) contre les scores de machines de série du

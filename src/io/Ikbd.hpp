@@ -187,7 +187,8 @@ public:
     // runtime de l'ACIA/IKBD. Ne touche PAS les liaisons (mfp_, sched_, joyProbe_)
     // ni la file rx_ (std::deque non sérialisable — voir note). Défini inline pour
     // l'accès aux membres privés.
-    void serialize(StateArchive& ar, bool withMcu = true, bool withMcuMaskDelay = true, bool withJoyDebounce = true) {
+    void serialize(StateArchive& ar, bool withMcu = true, bool withMcuMaskDelay = true, bool withJoyDebounce = true,
+                   bool withTimerRam = true) {
         // File de sortie IKBD→CPU (std::deque : pas d'aide StateArchive → longueur + octets).
         {
             uint32_t n = static_cast<uint32_t>(rx_.size());
@@ -408,7 +409,7 @@ public:
                  "Ikbd::response delay out of range");
         ar.check(!rxWaitingDelay_ || (rxPending_ && responseDelayBits_ > 0),
                  "Ikbd::response delay phase invalid");
-        serializeMcu(ar, withMcu, withMcuMaskDelay);   // v96, v102
+        serializeMcu(ar, withMcu, withMcuMaskDelay, withTimerRam);   // v96, v102, v107
     }
 
 private:
@@ -520,7 +521,7 @@ private:
     bool mcuMouseReady() const;
     void mcuClock(uint8_t out[6]) const;
     void rearmMcuClock();
-    void serializeMcu(StateArchive& ar, bool stored, bool withMaskDelay);
+    void serializeMcu(StateArchive& ar, bool stored, bool withMaskDelay, bool withTimerRam);
 
     Mfp& mfp_;
     Scheduler* sched_ = nullptr;             // pour différer la réponse de reset

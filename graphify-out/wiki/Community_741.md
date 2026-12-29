@@ -1,37 +1,29 @@
 # Community 741
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **printTop()** (10 connections) — `src/headless/HeatReport.hpp`
-- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
-- **symbolSuffix()** (5 connections) — `src/headless/HeatReport.hpp`
-- **displayAddress()** (4 connections) — `src/headless/HeatReport.hpp`
-- **Bus** (2 connections)
-- **HeatMap** (2 connections)
-- **SymbolTable** (2 connections)
-- **string** (1 connections)
-- **Machine** (1 connections)
-- **Options** (1 connections)
+- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
+- **.write()** (3 connections) — `tests/scc_extended_read_logic.cpp`
+- **.extended()** (2 connections) — `tests/scc_extended_read_logic.cpp`
+- **.ExtendedRig()** (2 connections) — `tests/scc_extended_read_logic.cpp`
+- **.read()** (1 connections) — `tests/scc_extended_read_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_extended_read_logic.cpp`
 
 ## Relationships
 
-- [Community 221](Community_221.md) (4 shared connections)
-- [Community 207](Community_207.md) (4 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/HeatReport.hpp`
+- `tests/scc_extended_read_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (74%)
-- INFERRED: 6 (26%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

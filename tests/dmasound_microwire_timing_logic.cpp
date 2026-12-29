@@ -158,6 +158,82 @@ int testDmaSoundMicrowireTiming() {
         check.equal("Systematic Error : aigus de la commande interrompue", rig.sound.lmcTreble(), 12);
         check.equal("Systematic Error : basses de la dernière commande", rig.sound.lmcBass(), 9);
     }
+    // [B] Atari STE Developer Addendum p. PDF 27 et LMC1992 p. 9.
+    // Deux champs contigus en eux-mêmes, de 2 et 9 bits. Balayer les
+    // 21 placements, avec tous les bits hors masque à zéro puis à un.
+    {
+        Rig rig;
+        const auto send = [&](uint16_t mask, uint16_t data) {
+            rig.bus.write16(0xFF8924, mask);
+            rig.bus.write16(0xFF8922, data);
+            rig.live += 128;
+            rig.scheduler.runTo(rig.live);
+        };
+        for (int low = 0; low <= 5; ++low) {
+            for (int high = low + 9; high <= 14; ++high) {
+                const uint16_t mask = uint16_t((3u << high) | (0x1ffu << low));
+                for (int pad : {0, 0xffff}) {
+                    send(0x07ff, 0x0446);
+                    send(mask, uint16_t((2u << high) | (0x4cu << low) | (pad & ~mask)));
+                    check.equal("adresse et charge séparables", rig.sound.lmcBass(), 12);
+                    check.equal("masque intact après seize pas", rig.bus.read16(0xFF8924), mask);
+                    check.equal("donnée vidée", rig.bus.read16(0xFF8922), 0);
+                }
+            }
+        }
+        // D'autres bits peuvent être horlogés entre adresse et charge.
+        // On ne recherche jamais une deuxième adresse dans le même envoi.
+        send(0xffff, 0xbe42);
+        check.equal("neuf derniers bits de la trame longue", rig.sound.lmcBass(), 2);
+        for (unsigned address : {0u, 1u, 3u}) {
+            send(0xc7ff, uint16_t((address << 14) | 0x044b));
+            check.equal("adresse étrangère devant un faux préfixe", rig.sound.lmcBass(), 2);
+        }
+        send(0xc7ff, 0x8048);
+        check.equal("deux bits intermédiaires indifférents", rig.sound.lmcBass(), 8);
+        for (int mask : {0, 0x03ff, 0xa1ff, 0xc2ff}) {
+            send(mask, 0x8049);
+            check.equal("champ incomplet ou disjoint", rig.sound.lmcBass(), 8);
+        }
+        // Adressage séparé, puis mots vus dans la trace STE.
+        const auto routesYm = [&] {
+            float out[2]{};
+            const float ym = 0.25f;
+            rig.sound.mixStereo(out, &ym, 1, 48000, 128);
+            return out[0] == ym && out[1] == ym;
+        };
+        send(0x0ffe, 0x0803);
+        check.equal("INPUT1 : YM sur les deux sorties", routesYm(), true);
+        send(0xc1ff, 0x8000);
+        check.equal("OPEN : YM coupé sur les deux sorties", routesYm(), false);
+        send(0xc1ff, 0x8001);
+        check.equal("INPUT1 rétablie", routesYm(), true);
+    }
+    {
+        Rig rig;
+        rig.bus.write16(0xFF8924, 0xc1ff);
+        rig.bus.write16(0xFF8922, 0x808c);
+        rig.live = 40;
+        rig.scheduler.runTo(40);
+        std::vector<uint8_t> bytes;
+        auto save = StateArchive::saver(bytes);
+        rig.scheduler.serialize(save);
+        rig.sound.serialize(save);
+        rig.live = 128;
+        rig.scheduler.runTo(128);
+        check.equal("aigus après intervalle", rig.sound.lmcTreble(), 12);
+        rig.live = 40;
+        auto load = StateArchive::loader(bytes.data(), bytes.size());
+        rig.scheduler.serialize(load);
+        rig.sound.serialize(load);
+        check.equal("archive au milieu de l'intervalle", load.ok(), true);
+        rig.live = 127;
+        rig.scheduler.runTo(127);
+        check.equal("adresse seule sans effet", rig.sound.lmcTreble(), 6);
+        rig.live = 128;
+        rig.scheduler.runTo(128);
+        check.equal("aigus après reprise", rig.sound.lmcTreble(), 12);
+    }
     std::printf("[dmasound-microwire-timing] %d checks, %d FAIL\n", check.count, check.failures);
     return check.failures;
 }

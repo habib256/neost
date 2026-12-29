@@ -1,6 +1,7 @@
 // Cœur HD6301 (src/io/Hd6301.cpp) : programmes écrits ici, sans la ROM d'Atari.
 // [B] HD6301/HD6303 Series Handbook (Hitachi, 1989), tables 3-2-1 à 3-2-4 p. 171-174 ; SCI p. 151-155.
 #include "io/Hd6301.hpp"
+#include "core/StateArchive.hpp"
 #include <cstdio>
 #include <initializer_list>
 #include <vector>
@@ -17,14 +18,14 @@ struct Bench final : Hd6301::Board {
     uint8_t p1 = 0xFF, p2 = 0x06, p4 = 0xFF;
     uint16_t columns = 0;
     bool gated = false;
-    struct Byte { uint8_t v; int64_t at; };
+    struct Byte { uint8_t v; int64_t at, end; };
     std::vector<Byte> sent;
     Hd6301 cpu{*this};
 
     uint8_t port1(uint16_t c) override { columns = c; return p1; }
     uint8_t port2() override { return p2; }
     uint8_t port4(bool g) override { gated = g; return g ? 0xFF : p4; }
-    void txStart(uint8_t v, int64_t at) override { sent.push_back({v, at}); }
+    void txStart(uint8_t v, int64_t at, int64_t end) override { sent.push_back({v, at, end}); }
 
     void vector(uint16_t at, uint16_t to) { rom[at & 0xFFF] = uint8_t(to >> 8); rom[(at + 1) & 0xFFF] = uint8_t(to); }
     void code(uint16_t at, std::initializer_list<int> bytes) { for (int b : bytes) rom[at++ & 0xFFF] = uint8_t(b); }
@@ -85,12 +86,132 @@ int testHd6301() {
     check(b.sent.size() == 2 && b.sent[0].v == 0xA5 && b.sent[1].v == 0x5A && b.sent[1].at - b.sent[0].at == 1280
           && b.sent[0].at >= 1280 && b.sent[0].at % 128 == 0, "two bytes leave back to back, ten bits apart");
     // Réception : débordement gardant le premier octet, puis lecture TRCSR, RDR qui efface les deux drapeaux.
-    b.exec({0x86, 0x08, 0x97, 0x11, 0x20, 0xFE});
+    b.exec({0x86, 5, 0x97, 0x10, 0x86, 0x08, 0x97, 0x11, 0x20, 0xFE});
     b.cpu.receive(0x11, true); b.cpu.receive(0x22, true);
-    b.code(0xF004, {0x96, 0x11, 0x97, 0x80, 0x96, 0x12, 0x97, 0x81, 0x96, 0x11, 0x97, 0x82, 0x20, 0xFE});
+    b.code(0xF008, {0x96, 0x11, 0x97, 0x80, 0x96, 0x12, 0x97, 0x81, 0x96, 0x11, 0x97, 0x82, 0x20, 0xFE});
     b.cpu.setRom(b.rom);
     b.cpu.run(b.cpu.cycle() + 100);
     check((b.ram(0x80) & 0xC0) == 0xC0 && b.ram(0x81) == 0x11 && (b.ram(0x82) & 0xC0) == 0, "overrun keeps the first byte");
+
+    // [B] Hitachi p. 162-163 et p. 246. Ne rien supposer des bits 5 à 0.
+    b.exec({0x96,0x14,0x97,0x80, 0x86,0x53,0x97,0x81,
+            0x86,0x80,0x97,0x14, 0x86,0xAB,0x97,0x81, 0xD6,0x14,
+            0x86,0xC0,0x97,0x14, 0xD7,0x82, 0x96,0x14,0x97,0x83});
+    check((b.ram(0x80)&0x40) && b.ram(0x81)==0x53, "RAME blocks writes without erasing RAM");
+    check((b.ram(0x82)&0xC0)==0x80 && (b.ram(0x83)&0xC0)==0xC0, "STBY is independent of RAME");
+    b.exec({0x86,0x53,0x97,0x80, 0x86,0,0x97,0x14, 0xD6,0x80,
+            0x86,0x40,0x97,0x14, 0xD7,0x81, 0x96,0x14,0x97,0x82});
+    check(b.ram(0x81)!=0x53 && (b.ram(0x82)&0xC0)==0x40, "RAME blocks reads, STBY clears");
+    b.exec({0x86,0x80,0x97,0x14});
+    b.code(0xF000,{0x96,0x14,0x97,0x80,0x20,0xFE});
+    b.cpu.setRom(b.rom); b.cpu.reset(); b.cpu.run(b.cpu.cycle()+12);
+    check((b.ram(0x80)&0xC0)==0xC0, "RES enables RAM while powered");
+
+    // [B] Fig. 2-5-2 : STD $09 charge $5AF3. Le LDD suivant lit trois fronts plus tard (p. 176).
+    for (int op : {0xCC,0xCE}) {
+        b.exec({op,0x5A,0xF3, op==0xCC ? 0xDD : 0xDF,0x09, 0xDC,0x09,0xDD,0x80});
+        check(b.ram(0x80)==0x5A && b.ram(0x81)==0xF6, "double store commits FRC");
+    }
+    b.exec({0x86,0x34,0x97,0x09, 0xDC,0x09,0xDD,0x80,
+            0x86,0x56,0x97,0x0A, 0xDC,0x09,0xDD,0x82});
+    check(b.ram(0x80)==0xFF && b.ram(0x81)==0xFB, "FRC high alone presets FFF8");
+    check(b.ram(0x82)==0x34 && b.ram(0x83)==0x59, "reading FRC preserves pending high byte");
+    // [B] p. 237 : lecture double à la retenue entre les deux octets.
+    b.exec({0xCC,0xF7,0xFC,0xDD,9,0xDC,9,0xDD,0x80});
+    check(b.ram(0x80)==0xF7 && b.ram(0x81)==0xFF,"FRC read stays coherent across carry");
+    // [B] p. 177-178 : les accès indexés et étendus ont une période de plus.
+    b.exec({0xCE,0,9,0xCC,0x56,0x78,0xED,0,0xEC,0,0xDD,0x80,
+            0xCC,0xAB,0xCD,0xFD,0,9,0xFC,0,9,0xDD,0x82});
+    check(b.ram(0x80)==0x56 && b.ram(0x81)==0x7C,"indexed FRC write and read");
+    check(b.ram(0x82)==0xAB && b.ram(0x83)==0xD1,"extended FRC write and read");
+    // [B] p. 148 : STD $0B écrit aux cycles 5 et 6. Le comparateur reprend au septième.
+    for (int match : {5,6,7}) {
+        b.exec({0xCC,0,match,0xDD,0x0B,0x01,0x96,0x08,0x97,0x80});
+        check(bool(b.ram(0x80)&0x40)==(match==7), "compare inhibited for both OCR writes");
+    }
+    // [B] p. 150 : le passage à zéro pose TOF. Lire le bas ne l’acquitte pas.
+    b.exec({0xCC,0xFF,0xFF,0xDD,0x09,0x01,0x96,0x08,0x97,0x80,0x96,0x0A,
+            0x96,0x08,0x97,0x81,0x96,0x09,0x96,0x08,0x97,0x82});
+    check((b.ram(0x80)&0x60)==0x20 && (b.ram(0x81)&0x20) && !(b.ram(0x82)&0x20),
+          "FRC reload inhibits compare, overflow clears on high read only");
+    // [B] P21 est une sortie du timer et non un verrou général (p. 142-143, 147).
+    b.exec({0x86,2,0x97,1, 0x86,1,0x97,8, 0xCC,0,18,0xDD,0x0B, 0x01,
+            0x86,0,0x97,3, 0x96,3,0x97,0x80,0x86,0,0x97,8,0x96,3,0x97,0x81});
+    check((b.ram(0x80)&2) && (b.ram(0x81)&2), "P21 latches OLVL until next compare");
+
+    // [B] p. 127 : sur le V1 une erreur de trame ne transfère rien au RDR.
+    for (bool full : {false,true}) {
+        b.exec({0x86,5,0x97,0x10,0x86,8,0x97,0x11});
+        b.cpu.receive(0x53,true);
+        const auto resume = [&](std::initializer_list<int> bytes) {
+            b.code(b.cpu.pc(),bytes); b.cpu.setRom(b.rom);
+            const auto end = uint16_t(b.cpu.pc()+bytes.size());
+            const auto limit = b.cpu.cycle()+100;
+            while(b.cpu.pc()!=end && b.cpu.cycle()<limit) b.cpu.run(b.cpu.cycle()+1);
+        };
+        if (!full) resume({0x96,0x11,0x96,0x12});
+        b.cpu.receive(0xA7,false);
+        resume({0x96,0x11,0x97,0x80,0x96,0x12,0x97,0x81,0x96,0x11,0x97,0x82});
+        check((b.ram(0x80)&0xC0)==(full?0xC0:0x40) && b.ram(0x81)==0x53 && !(b.ram(0x82)&0xC0),
+              "framing error preserves RDR on HD6301V1");
+    }
+    // [B] Tables 2-6-1 et 2-6-2 : quatre débits et deux modes d’horloge interne.
+    for (int cc : {4,8}) for (int ss=0;ss<4;++ss) {
+        const int bit = 16 << (ss==3 ? 8 : ss*3);
+        b.exec({0x86,cc|ss,0x97,0x10,0x86,2,0x97,0x11,0x96,0x11,0x86,0xAA,0x97,0x13,
+                0x7B,0x20,0x11,0x27,0xFB,0x86,0x55,0x97,0x13});
+        b.cpu.run(100000);
+        check(b.sent.size()==2 && b.sent[0].at>=10*bit && b.sent[0].at%bit==0 &&
+              b.sent[1].at==b.sent[0].end && b.sent[1].at-b.sent[0].at==10*bit,"RMCR sets TX period and preamble");
+        b.exec({0x86,cc|ss,0x97,0x10,0x86,8,0x97,0x11,0x86,9,0x97,0x11});
+        b.cpu.lineLow();
+        const auto start=b.cpu.cycle();
+        b.cpu.run(start+10*bit-4);
+        check(b.cpu.asleepOnLine(),"WU holds before ten marks");
+        b.cpu.run(start+10*bit);
+        check(!b.cpu.asleepOnLine(),"WU releases after ten marks");
+    }
+    for (int cc : {0,12}) {
+        b.exec({0x86,cc,0x97,0x10,0x86,2,0x97,0x11,0x96,0x11,0x97,0x13});
+        b.cpu.run(10000);
+        check(b.sent.empty(),"no internal clock, no transmission");
+    }
+
+    // Sauvegarder exactement entre les écritures, alors que la RAM est inaccessible.
+    b.exec({0x86,0x80,0x97,0x14,0x86,0x36,0x97,0x09});
+    std::vector<uint8_t> state;
+    auto save=StateArchive::saver(state); b.cpu.serialize(save);
+    b.code(b.cpu.pc(),{0x86,0x56,0x97,0x0A,0xDC,0x09,0xD7,0x80,0xCE,0x40,0,0xDF,0x14,
+                       0xDD,0x81,0x20,0xFE});
+    b.cpu.setRom(b.rom); b.cpu.powerOn(0);
+    auto load=StateArchive::loader(state.data(),state.size()); b.cpu.serialize(load);
+    b.cpu.run(b.cpu.cycle()+30);
+    check(load.ok() && !b.ram(0x80) && b.ram(0x81)==0x36 && b.ram(0x82)==0x59,"restore RAME and pending FRC write");
+    auto legacy=StateArchive::loader(state.data(),state.size()-4); b.cpu.serialize(legacy,true,false);
+    b.cpu.run(b.cpu.cycle()+30);
+    check(legacy.ok() && b.ram(0x80)!=0x59 && b.ram(0x80)==b.ram(0x82),"old keyboard state resumes with RAM enabled");
+    for (int offset : {1,4}) {
+        auto corrupt=state;
+        corrupt[corrupt.size()-offset]=0xFF;
+        auto invalid=StateArchive::loader(corrupt.data(),corrupt.size()); b.cpu.serialize(invalid);
+        check(!invalid.ok(),"invalid timer or RAM control is rejected");
+    }
+    // [B] p. 152-153 : la lecture de TRCSR avant un débordement n'a vu que RDRF.
+    b.exec({0x86,5,0x97,0x10,0x86,8,0x97,0x11});
+    b.cpu.receive(0x12,true);
+    b.code(b.cpu.pc(),{0x96,0x11,0x96,0x12,0x97,0x80,0x96,0x11,0x97,0x81,0x96,0x12,
+                       0x96,0x11,0x97,0x82,0x20,0xFE});
+    b.cpu.setRom(b.rom); b.cpu.run(b.cpu.cycle()+1);
+    b.cpu.receive(0x34,true); b.cpu.run(b.cpu.cycle()+32);
+    check(b.ram(0x80)==0x12 && (b.ram(0x81)&0xC0)==0x40 && !(b.ram(0x82)&0xC0),
+          "overrun after status read requires its own acknowledgement");
+    // [B] p. 152 : un zéro interrompt les dix bits de repos consécutifs.
+    b.exec({0x86,5,0x97,0x10,0x86,8,0x97,0x11,0x86,9,0x97,0x11});
+    b.cpu.run(b.cpu.cycle()+1000);
+    b.cpu.lineLow(); b.cpu.run(b.cpu.cycle()+1000);
+    check(b.cpu.asleepOnLine(),"a zero restarts the wake-up interval");
+    b.cpu.run(b.cpu.cycle()+300);
+    check(!b.cpu.asleepOnLine(),"wake-up after ten fresh marks");
 
     // Minuterie : OCF sert son vecteur, et l'écriture d'OCR après lecture de TCSR l'efface.
     b.exec({0x8E, 0, 0xFF, 0xCC, 0x00, 0x80, 0xDD, 0x0B, 0x86, 0x08, 0x97, 0x08, 0x0E, 0x3E});   // WAI

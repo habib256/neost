@@ -289,7 +289,9 @@ CASES = {
     # vingt trames et un pas en arrière rejoué depuis la pause ; enfin une course reprise et arrêtée par
     # Ctrl+Alt+P (Ctrl et Alt vont à l'Atari) avec une touche tapée entre-temps : entrées relevées et
     # rejouées, le pas en arrière est servi. Vérifié par stepback_checks.
-    "debugger-stepback": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 6", "state sb-start",
+    # Dater la pause en trames émulées. Après 30 tours d’interface, on pouvait
+    # tomber dans le STOP d’EmuTOS ($E13D0E), sans instruction à faire avancer.
+    "debugger-stepback": (palette("debug layout") + ["frame 90", "key ctrl+alt+p", "wait 6", "state sb-start",
                           "key space", "wait 4", "state sb-one", "key space", "wait 4", "state sb-two",
                           "key space", "wait 4", "state sb-ahead",
                           "key shift+f7", "wait 4", "state sb-two-back", "key shift+f7", "wait 4", "state sb-one-back",
@@ -387,20 +389,22 @@ CASES = {
     # Éditeur de dessin : à l'arrêt, une ligne tracée à la souris simulée change la RAM et l'image montrée ;
     # annuler, rétablir, raccourcis gardés hors de l'Atari, adresse verrouillée, reprise, puis reset qui vide
     # l'historique. Les valeurs sont vérifiées par paint_checks.
-    "paint-spectrum": (["wait 300"] + palette("open paint editor") + ["wait 12"]
+    "paint-spectrum": (["frame 300"] + palette("open paint editor") + ["wait 12"]
                        + click("Paint editor>Import...") + ["wait 15"]
                        + click("Save SPU") + click("Save SPC") + click("Boot picture...")
                        + click("Keep running") + ["state paint-cancelled"]
                        + click("Boot picture...") + click("Save and restart") + ["wait 60"],
                        ["[paint] preview 320x199 Spectrum", "[paint] Saved", ".st (720 KB"], []),
-    "paint-import": (["wait 380"] + palette("open paint editor") + ["wait 12"]
+    # Attendre le bureau en trames du ST, pas en rafraîchissements de la GUI.
+    # Sous charge, 380 rafraîchissements pouvaient épuiser le budget avant Apply.
+    "paint-import": (["frame 380"] + palette("open paint editor") + ["wait 12"]
                      + click("Paint editor>Import...") + ["wait 90", "state paint-preview"]
                      + click("Apply to RAM") + ["state paint-applied", "key ctrl+z", "wait 6",
                        "state paint-reverted", "key ctrl+shift+z", "wait 6", "state paint-restored",
                        "key ctrl+alt+p", "wait 6"],
                      ["[paint] preview 320x200 indexed", "[paint] Picture and palette applied.",
                       "[paint] undo:", "[paint] redo:"], []),
-    "paint-editor": (["wait 400"] + palette("open paint editor") + ["wait 10"]
+    "paint-editor": (["frame 400"] + palette("open paint editor") + ["wait 10"]
                      + click("Paint editor>*##pause") + ["wait 4"] + click("Paint editor>*##line")
                      # Le pointeur va à la fin du futur trait sans dessiner (bouton du milieu) : couleur d'avant.
                      # Loin du centre, où le pointeur de GEM repeint son fond à la reprise.
@@ -575,7 +579,10 @@ def video_prg(func, arg):
 
 
 # Trames émulées, en temps réel : les parcours longs d'abord nommés, 420 pour les autres.
-FRAMES = {"picture-shape": 700, "language-falcon": 1500, "paint-tt-export": 2000, "paint-falcon-import": 2000, "paint-tt-smear": 2000, "paint-falcon-doubled": 2000, "paint-falcon-rgb-80": 2000, "paint-falcon-st-vga": 2000, "paint-ste-scroll": 700, "paint-overscan": 700, "paint-tt-256": 2000, "paint-falcon-256": 2000, "paint-falcon-truecolor": 2000, "paint-spectrum": 840, "paint-import": 800, "paint-editor": 900, "paint-raster": 700, "rewind-timeline": 700, "wakestate-state": 900, "wakestate-rewind-reset": 1300, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
+FRAMES = {"debugger-stepback": 700, "language-menu": 700, "picture-shape": 1200, "language-falcon": 1500, "paint-tt-export": 2000, "paint-falcon-import": 2000, "paint-tt-smear": 2000, "paint-falcon-doubled": 2000, "paint-falcon-rgb-80": 2000, "paint-falcon-st-vga": 2000, "paint-ste-scroll": 1200, "paint-overscan": 1200, "paint-tt-256": 2000, "paint-falcon-256": 2000, "paint-falcon-truecolor": 2000, "paint-spectrum": 1100, "paint-import": 1000, "paint-editor": 1200, "paint-raster": 700, "rewind-timeline": 700, "wakestate-state": 900, "wakestate-rewind-reset": 2000, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
+          # Les commandes ImGui avancent au rythme des présentations, qui
+          # peuvent être moins nombreuses que les trames de l'Atari.
+          "profiler": 800, "layouts-personal": 800, "fullscreen-many-windows": 900,
           "user-rom-preset": 750, "record-video": 520, "welcome-megademo": 1500, "game-setup": 650, "saved-game-setup": 520, "mounted-media-lock": 520,
           # Le rendu logiciel sous Xvfb peut présenter moins de trames que l’Atari en 4K.
           "interface-zoom": 1200}

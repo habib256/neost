@@ -4,37 +4,35 @@
 
 ## Key Concepts
 
-- **NoticeState** (10 connections) — `src/gui/NetDiskNotice.cpp`
-- **NetCardAdvice** (6 connections) — `src/io/FloppyCatalog.hpp`
-- **netDiskLogState()** (3 connections) — `src/gui/NetDiskNotice.cpp`
-- **string** (2 connections)
-- **set** (1 connections)
-- **advice** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **asked** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **card** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **declined** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **driver** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **path** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **None** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **Offer** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **PortTaken** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.cr()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.count()** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **got** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **k** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **m** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **s** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 670](Community_670.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
+- [Community 756](Community_756.md) (3 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NetDiskNotice.cpp`
-- `src/io/FloppyCatalog.hpp`
+- `tests/ikbd_sci_framing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

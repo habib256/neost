@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests BLiTTER de Cyprian sur STE : six programmes, une capture chacun, contre une référence au pixel.
+"""Tests BLiTTER de Cyprian sur STE : sept programmes, une capture chacun, contre une référence au pixel.
 
 Auteur des tests : Cyprian (exxosforum.co.uk, fil t=79 « Blitter recreation project », 2019-2022).
 Ils montrent, couleur par couleur, quand le blitter prend le bus, combien d'accès il fait par
@@ -71,6 +71,10 @@ ARCHIVES = {
         "url": FORUM + "28054",
         "sha256": "803108fabbc892e86331721ccb12f61bfa03f523fb9d2c93117d8ced61559be3",
     },
+    "BLiT_H6a4c.zip": {        # Atari-Forum p=313292, 2017-03-07 (pièce jointe réservée aux membres)
+        "url": None,
+        "sha256": "3f55f75ba8fae94a68e5bddff408a09e2d25d3520f50df56911dc0884f73025e",
+    },
 }
 
 # Chaque test : programme lancé par le bureau (--gemdos/--auto), capture du buffer 416×276 après
@@ -96,6 +100,14 @@ TESTS = [
      "evidence": "[D] l'image attendue jointe (BLiT_H6a4h.png, 832×552, la géométrie des "
                  "captures 2× d'Hatari) est une capture d'émulateur : égale à Hatari 36a8acf0 et "
                  "à NeoST au pixel. Aucune image de machine réelle publiée."},
+    {"id": "h6a4c", "archive": "BLiT_H6a4c.zip", "member": "BLiT_H6a4c.TOS", "dos": "H6A4C.TOS",
+     "sha256": "e53c3b1c2cf2819cca8542f57d117c8b8bb9681d1f1c16a86c3fd9352dfd4ded",
+     "ref_kind": "hardware",
+     "evidence": "[A] BLiT_H6a4c.png (sha256 5b224dbe…), 1040 STE de Cyprian (Atari-Forum p=313292, "
+                 "« real hardware » confirmé p=313395) : blit retardé par 30 DIVS. Débuts et fins des "
+                 "traits noirs à 0,3 px ST près (48,3 à 313,0 ; NeoST 48,2 à 313,0) ; bords gauches des "
+                 "barres rouges à −28,0 et 229,0, NeoST −28,1 et 228,7. Leurs bords droits diffèrent "
+                 "de 1,8 px, au seuil de couleur choisi dans la capture."},
     {"id": "ste", "archive": "BLIT_TST.zip", "member": "BLT_STE.TOS", "dos": "STE.TOS",
      "sha256": "367a940b83cdaf20e7178f5d9649e7c2ad8dc8831020102228c99e306b41f25c",
      "ref_kind": "hardware",
@@ -136,6 +148,8 @@ def sha256(data: bytes) -> str:
 def fetch(cache: Path, name: str) -> str | None:
     """Télécharge une archive dans le cache, empreinte vérifiée. Rend un message d'erreur ou None."""
     spec = ARCHIVES[name]
+    if spec["url"] is None:
+        return f"{name}: no public download, see disks/etalons/cyprian/README.txt"
     req = urllib.request.Request(spec["url"], headers={"User-Agent": "NeoST-bench"})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:

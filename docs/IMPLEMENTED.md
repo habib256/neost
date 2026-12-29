@@ -229,7 +229,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 
 - **Falcon030** (2026-11-28). Profil 68030, ST-RAM de 1, 4 ou 14 Mio, straps et contrôle de bus. Quatre balayages de lectures MMIO confrontés aux relevés matériels. NVRAM conservée dans la configuration de bureau, RTC et VIDEL. GPIP2 = IRQ de l'ACIA MIDI, blitter à 16 MHz selon le bit 2 de `$FF8007` (2026-12-04, [B]). TOS 4.02 et 4.04 atteignent le bureau GEM sans disque et réagissent à la souris. [Configuration et relevés](FALCON_BRINGUP.md)
   - Cycles de bus du 68030 (2026-12-04) : port de 16 bits, cycle asynchrone de 4 horloges en ST-RAM ([B] Service Guide § 2.1.4), ROM en 5 pour les données et 4 pour le code à 16 MHz, E/S en 4 ([A] minimum mesuré pour le VIDEL, [F] extrapolation aux autres périphériques avant attentes propres) ; BRA en 6 horloges et remise du cache de données dans la table de Moira ([B] MC68030 UM § 11.6.15, § 11.4), sauf aux queues nulles des tableaux fea et fiea (format complet de l'extension ; `#,(d16,An)`, `#.L,(An)`, `#.L,-(An)` derrière un immédiat, 2026-12-05, § 11.6.1-11.6.2) ; chaque opérande compte pour lui-même, MOVEM et CMPM compris (2026-12-05, § 7.2.3) ; la boucle de calibrage d'Entracte (EXA) passe, forgée dans `tools/run_bus030_bench.py` ; MOVE et MOVEA au tableau du 68030 (2026-12-10, § 11.6.1 et 11.6.6, `Moira::moveCache030`), puis les autres familles courantes, les décalages et MOVEM (2026-12-27, § 11.6.1 à 11.6.16), multiplications et divisions aux maxima du manuel, MUL.W à 27 horloges ([F]), port hôte du DSP à 16 MHz, lecture en trois horloges par octet et écriture en cinq puis quatre horloges ([F]) ; rafales du VIDEL et rafraîchissement de la DRAM sur les accès physiques du 68030 à la ST-RAM, ROM à cinq horloges par mot de données, MOVEM au tableau du 68030 et durées du 68881/68882 (2026-12-26, `src/io/FpuTiming.hpp`) ; partage de la ST-RAM selon la loi relevée au Saleae sur un Falcon ([A], 2026-12-28, `src/core/FalconRam.hpp`), ST-RAM et ROM en 4 horloges à 8 MHz ; recouvrement de deux instructions en cache après une écriture ([B] § 11.3.4 et 11.5, 2026-12-28, `src/core/Overlap030.hpp`) ; juges du fer GEMBench 6 (`tools/run_gembench.py`), CoreMark (`tools/run_coremark.py`) et NemBench (`disks/etalons/nembench/`). [Modèle et banc](FALCON_BRINGUP.md#cycles-de-bus-du-68030)
-- **Falcon de série, port DSP 16 bits** (2026-12-11). DSPBench 3.0b atteint 2,337 Mo/s en émission depuis la ST-RAM et 2,748 Mo/s en réception. Le banc d’intégrité vérifie chaque mot reçu. [Mesures](PERFORMANCE.md#flux-séquentiel-de-mots-vers-le-dsp)
+- **Falcon de série, port DSP 16 bits** (2026-12-11). DSPBench 3.0b atteint 2,337 Mo/s en émission depuis la ST-RAM et 2,748 Mo/s en réception. Après recalage le 29 décembre, les débits passent à 2,347 et 2,735 Mo/s. Le banc d’intégrité vérifie chaque mot reçu. [Mesures](PERFORMANCE.md#flux-séquentiel-de-mots-vers-le-dsp)
 - **DFB1 pour Falcon030** (2026-12-11). Profil 68030 à 50 MHz, SDRAM locale de 64 ou 128 Mio, port DSP de 8 bits et bus carte mère séparé. Sélection dans le menu des modèles ou par `--falcon-cpu dfb1`. EmuTOS 512 Kio détecte la mémoire de la carte. [Configuration et limites](FALCON_BRINGUP.md#falcon030-avec-dfb1-à-50-mhz)
 - **Falcon030 + 68040 générique** (2026-12-05) : `--falcon-cpu 68040|68lc040`, `--falcon-cpu-mhz 16|32`, `falcon_cpu=` et `falcon_cpu_mhz=` de `neost.cfg` (GUI sans contrôle). Processeur nu, **pas une carte réelle** (ni Afterburner040 ni CT60) : 68040 de Moira (non cycle-exact), DSACK 32 bits et découpe vers le bus de 16 bits ([B] M68040UM § 7.2, durées [F]), espace de 32 bits avec RAM rapide en `$01000000` (`--tt-ram`) et image `$FFxxxxxx`, access error format `$7` reprise par relance, MMU 040, FPU intégrée (FSIN au vecteur 11), caches absents (cohérence parfaite, [F]), état v88. EmuTOS 512k démarre jusqu'au bureau (`_CPU` 40, `_FPU` `$00080000`, RAM rapide dans `ramtop` et `Mxalloc`, même jarre qu'Hatari `--cpulevel 4`) ; TOS 4.04 s'arrête sur son premier `PMOVE`. Juge : `tools/run_falcon040.py`. [Guide et limites](FALCON_BRINGUP.md#falcon-à-68040-générique)
 - **Falcon030, VIDEL** (2026-12-04) :
@@ -249,7 +249,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   - [Détail](FALCON_BRINGUP.md#sauvegardes-détat)
 - **Falcon030, interfaces** (2026-12-04) : GUI (coprocesseur et modèle, moniteur, IDE maître et esclave, SCSI, clés `falcon_monitor=`, `fpu_model=`, `ide=`, `ide2=` relues par `--from-cfg`) ; cœur libretro (machine Falcon030, moniteur, coprocesseur, sortie écoutée, NVRAM en SAVE_RAM, disque dur sur le 5380, `.ide` au port IDE, disques multiples par liste `.m3u`). [Détail](FALCON_BRINGUP.md#interfaces)
 - **Falcon030, port IDE et horloge** (2026-12-04) :
-  - IDE `$F00000-$F0003F` : maître et esclave ATA sur images brutes (`--ide`, `--ide2`), d'après le brouillon ATA-1 X3T10/791D rév. 4c [B]. IDENTIFY, READ/WRITE SECTORS et MULTIPLE, SET MULTIPLE, VERIFY, SEEK, RECALIBRATE, INITIALIZE, DIAGNOSTIC, READ/WRITE BUFFER, énergie, SET FEATURES ; SRST, nIEN ; esclave absent selon la méthode 1 d'ATA-2/3.
+  - IDE `$F00000-$F0003F` : maître et esclave ATA sur images brutes (`--ide`, `--ide2`), d'après le brouillon ATA-1 X3T10/791D rév. 4c [B]. IDENTIFY, READ/WRITE SECTORS et MULTIPLE, SET MULTIPLE, VERIFY, SEEK, RECALIBRATE, INITIALIZE, DIAGNOSTIC, READ/WRITE BUFFER, [veille temporisée et SLEEP](FALCON_BRINGUP.md#veille-du-disque-ide), SET FEATURES ; SRST, nIEN ; esclave absent selon la méthode 1 d'ATA-2/3.
   - Câblage [B] du schéma rév. A : registre sur A4-A2, CS1 sur A5, registres 8 bits aux adresses impaires, données en cycles 16 bits sans croisement (le support est retourné par paires vu du 68030), INTRQ en ET avec le FDC sur GPIP5, RESET- tenu par IOA7 du PSG.
   - TOS 4.04 amorce le secteur racine du maître ; EmuTOS 512k monte C: et lance son dossier AUTO (`tools/run_falcon_ide.py`).
   - DS1287 : registre C (PF, AF, UF, IRQF) par scrutation, alarmes avec code indifférent, DSE au premier dimanche d'avril [B] DS12887 ; copie interne et copie utilisateur (SET fige la seconde, le décompte continue, l'heure écrite sous SET passe au retour de SET), première mise à jour 500 ms après DV = 010 [B] DS12887 p. 7-8 ; IRQ non câblée et RESET à la mise sous tension seulement [B] schéma feuille 2.
@@ -278,6 +278,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   - Niveaux du CD sur Falcon (2026-12-27) : ×0,088 par l'entrée micro, ×0,471 par la nappe interne ([B] Toolkit Falcon030 v1.1, Hardware.31 et .33 ; détail dans `docs/FALCON_BRINGUP.md`).
   - Juges : `tools/run_cdrom.py` (ISO forgée parcourue par une cartouche 68030 sur les quatre branchements, reprise d'état en pleine commande), `tests/cdrom_logic.cpp`. Pilotes réels : MetaDOS 2.3 + `FALCON.BOS` (Falcon, TOS 4.04 et EmuTOS) et MetaDOS 2.60 + `CDARGEN.BOS` (TT, EmuTOS) lisent le fichier témoin à l'octet.
   - Setters `Machine::connectIdeCdRom`, `changeIdeCdRom`, `connectScsiCdRom`, `changeScsiCdRom`, `disconnectScsiCdRom`. Page Hard disks du GUI (brancher, insérer, éjecter, forcer), clés `ide_cd=`, `ide2_cd=`, `scsi_cd=ID:ISO` relues par `--from-cfg`, contenu `.iso` ou `.cue` du cœur libretro (SCSI ID 6 ou ATAPI, disques suivants dans Disc Control), disque dur, CD et TT-RAM depuis les menus Android et web. MetaDOS 2.60 + `CDARGEN.BOS` lit aussi le témoin exact sous TOS 3.06 depuis la rafale de cache réservée à la TT-RAM. [Détail](FALCON_BRINGUP.md#lecteur-de-cd-rom)
+- **IDE du Falcon, modes de transfert** (2026-12-29). Le disque et le CD acceptent le mode par défaut et PIO 0 à 2. ABRT pour les autres paramètres. La cartouche de `tools/run_cdrom.py` vérifie la reprise en mode par défaut après deux refus sur le maître et l’esclave. [Détails et sources](FALCON_BRINGUP.md#disque-ide).
 - **IDE du Falcon, resets** (2026-12-04) : le reset logiciel efface la traduction et le mode MULTIPLE, sauf SET FEATURES 66h pour ce dernier ([B] ATA-1 § 8.1 et § 9.23) ; un maître seul reste occupé 450 ms après RESET- ([B] ATA-1 § 6.3.4).
 - **Falcon030, socle matériel** (2026-12-04) :
   - Interruptions : niveaux 6 (MFP et HREQ du DSP), 5 (SCC), 4 et 2 du COMBO ([B] Service Guide § 2.1.5.2). À l'IACK de niveau 6, le MFP passe avant le DSP (2026-12-05 : [B] schéma rév. L f. 3 et 13, IEI du MFP à la masse, IEO vers le GAL U44 qui produit HACK ; [B] MC68901 § 2.1.4.3-2.1.4.4 ; [C] relevé JEDEC de U44 : HACK = /XMFPINT · /XIACK · /XIEO_MFP). [Détail](FALCON_BRINGUP.md#socle-matériel-2026-12-04)
@@ -292,10 +293,19 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
     - reset par IOA4 du PSG ([B] schéma feuille 2), oscillateur propre de 32 MHz ;
     - saut exact des boucles d'attente ;
     - TOS 4.04 y charge son noyau au démarrage. Sont vérifiés depuis des programmes AUTO : `Dsp_ExecBoot`, `Dsp_BlkUnpacked`, `Dsp_LoadProg` et `Dsp_LodToBinary` sur des `.LOD`, `Dsp_ExecProg`, `Dsp_SetVectors` sous charge (1000 mots reçus, 500 envoyés), `Dsp_IOStream`, `Dsp_BlkHandShake` (`run_falcon_dsp.py`).
+  - [Port hôte du DSP](DSP56001_HI.md) (2026-12-29). INIT sélectif, TRDY, indicateurs DMA vus des deux côtés et conservation des données pour les quatre resets.
   - Port hôte du DSP, Falcon030 à 16 MHz (2026-12-11). DSPBench 3.0b atteint 4,222 Mo/s depuis registre et 2,337 Mo/s depuis la ST-RAM sur 16 bits. Le banc de rafale contrôle chacun des 200 mots renvoyés dans l’ordre. [Validation](PERFORMANCE.md#correction-des-écritures-vers-le-dsp-du-falcon-de-série)
-  - DSP56001, périphériques (2026-12-04) : SCI complet ([B] UM § 11.2 ; broches non reliées sur le Falcon, [B] Toolkit Hardware.26), états d'attente du BCR (E/S externes Y:$FFC0-$FFFF comprises, 2026-12-05), mode réseau du SSI à huit créneaux. `Dsp_GetWordSize`, `Dsp_GetProgAbility`, `Dsp_Hf0`-`Dsp_Hf3`, `Dsp_HStat`, `Dsp_TriggerHC`, `Dsp_BlkWords`, `Dsp_BlkBytes`, `Dsp_DoBlock`, `Dsp_MultBlocks` vérifiés sous TOS 4.04 (cas 4 de `run_falcon_dsp.py`).
+  - DSP56001, périphériques (2026-12-04) : [SCI du DSP, modes et limites](DSP56001_SCI.md) ([B] UM § 11.2 ; broches non reliées sur le Falcon, [B] Toolkit Hardware.26), états d'attente du BCR (E/S externes Y:$FFC0-$FFFF comprises, 2026-12-05), mode réseau du SSI à huit créneaux. `Dsp_GetWordSize`, `Dsp_GetProgAbility`, `Dsp_Hf0`-`Dsp_Hf3`, `Dsp_HStat`, `Dsp_TriggerHC`, `Dsp_BlkWords`, `Dsp_BlkBytes`, `Dsp_DoBlock`, `Dsp_MultBlocks` vérifiés sous TOS 4.04 (cas 4 de `run_falcon_dsp.py`).
   - PSG sur CLK2 = 32 MHz / 16 (2026-12-05, [B] Service Guide § 2.1.6) : grille de 250 000 Hz, indépendante du quartz vidéo, pour la sortie et pour l'ADC ; Hatari reste sur le quartz vidéo (+4,6 cents).
   - ADC du codec vers la matrice (2026-12-04) : PSG daté (sonde `PsgAdcTap`) ou micro selon `$FF8938`, gain `$FF8939`, saturation dans `$FF893C` ; enregistrement du PSG par `devconnect` vérifié sous TOS 4.04 (cas 4 de `run_falcon_sound.py`). Micro injectable (`--falcon-mic`), horloge externe (`--falcon-ext-clock`).
+  - **Horloge externe du Crossbar**. [B] Atari `PGSTREAM/TEXT/SDMA.TXT` (`5572072f…`),
+    lignes 900-927 et 1231-1242 du fichier brut, et Toolkit v1.1 Sound.7.
+    Hors compatibilité STE, le prédiviseur externe occupe l’octet $FF8934.
+    Les valeurs 1 à 11 divisent EX_CLK par 2 à 12, puis par 256 pour la fréquence
+    des échantillons. Zéro coupe cette horloge. Le banc `testExternalPrescale`
+    contrôle l’intervalle entre huit paires stéréo pour chaque valeur à 32 MHz.
+    [F] Pour les codes 12 à 15, mesurer la synchronisation en sortie avec une
+    horloge de fréquence connue. Le silence du codec ne prouve pas l’arrêt du DMA.
   - Crossbar câblé : MMIO `$FF8900-$FF8943`, `Scheduler::XBAR`, SSI du DSP, son par `Crossbar::render` dans les frontends. Une rampe 16 bits du DMA son est vérifiée dans `--sound-dump`, de même qu'une rampe du DSP par le SSI, reliée au DAC par `devconnect` sous TOS 4.04 (`run_falcon_sound.py`), en mode normal et en mode réseau. L'émission du SSI se charge au début de son créneau et le DSP ne dépasse jamais un créneau non servi (EPlay 1.69 : MP3 et WAV sur le DSP égaux à l'oracle Hatari). Handshake DMA → DSP au niveau de PC4 (un mot par créneau tant qu'il est tenu, Lockup) ; à 32 MHz, mots décalés de deux bits dès que la liaison est établie, premier mot absorbé (2026-12-05, [C] Lockup : sa musique IMA ADPCM décodée sans saturation) ; créneau du SSI désactivé par TSR lu à zéro (STD tiré à la masse, [B]) ; drapeaux d'erreur du SSI (2026-12-05, [B] UM § 11.3.2.3.5-8, § 11.3.6, § 8.2.5) : débordement ROE (mot perdu, RX gardé), sous-alimentation TUE (mot précédent réémis, sauf à la demande), vecteurs avec exception P:$000E et P:$0012, effacement par SSISR puis RX ou TX/TSR, demandes d'interruption en niveau (TIE ou RIE avec TDE ou RDF déjà posé : interruption sans attendre un créneau), TE = 0 ou RE = 0 sans transfert, RE pris au début du mot reçu en flux continu, rien d'émis à la demande sans donnée ([B] UM § 11.3.2.2.13, § 11.3.7.4.1), reset individuel par PCC (bits 3-8) et horloge interne du SSI quand la matrice est débranchée (SCKD, PSR, PM, WL, DC, SCD2 ; [B] UM § 11.3.5, tableau 11-9) ; octets pairs `$FF8902-$FF8912` lus `$00`. Entrée « Audio In » mêlée au PSG avant le codec, sur option (`--falcon-audio-in`, [B] Service Guide ; absente du schéma rév. A).
   - [Détail](FALCON_BRINGUP.md#socle-matériel-2026-12-04)
 
@@ -718,7 +728,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 - **GLUE du STE** (2026-11-04) : confrontée au modèle GSTMCU, impulsion par impulsion, à chaque phase de la ligne : 2546 sur 2560 en accord à 50 Hz, 2518 sur 2560 sur un écran entier à 60 Hz. → `docs/GLUE_SWEEP.md`
 
 - **TT030** (2026-11-28). Six résolutions, moniteurs VGA et ECL, palette en cours de ligne et compteur vidéo. La TT-RAM se règle dans le GUI, le headless et libretro. Le 68030, son ATC, ses caches et le 68882 se restaurent avec la machine. TOS 3.06 UK et DE et le rejeu des interruptions invitées sont exercés par le palier complet. Horloge unique de 32,215905 MHz quelle que soit la région du TOS (2026-12-04, [B] schéma C301762-001 f. 2) : 31,46 kHz par ligne VGA, 71,624 Hz en ECL. TAI du MFP-ST derrière le 74LS164 U309 (montée au 8ᵉ front de CLK2, descente immédiate, [B] f. 3) ; TT-RAM de 4 à 1024 Mio par pas de 4 au headless, dans `neost.cfg`, la page Memory du GUI et libretro (cartes tierces, [D] Hatari ; grammaire commune `parseTtRamMiB`, 2026-12-05), et depuis le même jour dans le menu Android (`tt_fast_ram=` de `machine.cfg`) et la page web (`?ttram=`, plafonnée à 256 Mio par le tas wasm de 2 Gio, [F]). [Configuration et validations](TT_BRINGUP.md)
-- **Périphériques TT** (2026-11-28). Deux MFP, SCC, SCU, calendrier MC146818A et NVRAM sur pile. Le NCR5380 amorce une image SCSI AHDI et transfère des secteurs en TT-RAM. Le SCC échange des trames SDLC entre deux invités ; sa voie B prend /RTxCB sur la sortie du Timer C du MFP-TT et /TRxCB sur BCLK ([B] schéma C301762-001 f. 9, 2026-12-05). Le contrôleur AJAX lit les disquettes HD et le profil historique accepte les disquettes DD. Depuis le 2026-12-26, le 5380 suit son Design Manual ([B] NCR, mars 1986) : perte de BSY verrouillée au niveau, arbitrage qui attend le bus libre, parité impaire des données, PHASE MATCH permanent. [Preuves et bancs](TT_BRINGUP.md)
+- **Périphériques TT** (2026-11-28). Deux MFP, SCC, SCU, calendrier MC146818A et NVRAM sur pile. Le NCR5380 amorce une image SCSI AHDI et transfère des secteurs en TT-RAM. Le SCC échange des trames SDLC entre deux invités ; sa voie B prend /RTxCB sur la sortie du Timer C du MFP-TT et /TRxCB sur BCLK ([B] schéma C301762-001 f. 9, 2026-12-05). Le contrôleur AJAX lit les disquettes HD et le profil historique accepte les disquettes DD. Depuis le 2026-12-26, le 5380 suit son Design Manual ([B] NCR, mars 1986) : perte de BSY verrouillée au niveau, arbitrage qui attend le bus libre, parité impaire des données, PHASE MATCH permanent. Le MC146818A gère les trois diviseurs, les 16 réglages périodiques et l’annulation du transfert par SET (2026-12-29). [Preuves et bancs](TT_BRINGUP.md)
 - **TT-medium et TT-low** (2026-11-28). Le profil TT affiche les modes couleur natifs 640 × 480 à quatre plans et 320 × 480 à huit plans. TOS 3.06 UK atteint le bureau GEM dans chacun des deux modes. [Recette et comparaisons](TT_BRINGUP.md)
 - **Son DMA du TT** (2026-12-04). Cadencé par le quartz maître : 50 337 Hz et ses divisions par 2, 4 et 8. [Preuves](TT_BRINGUP.md#son-dma-et-cache-des-es)
 - **Haut-parleur interne du TT** (2026-12-04). Sortie mono choisissable (`--tt-output speaker`, libretro, page Sound du GUI et clé `tt_output=`), coupée quand PA6 du PSG vaut 1 (XSPKON actif bas, [B] schéma C301762-001 f. 3 et 8, [C] TOS 3.06 le laisse à 0 ; polarité corrigée le 2026-12-05). [Source](TT_BRINGUP.md#son-dma-et-cache-des-es)
@@ -856,8 +866,24 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   Les écritures RSR ne changent que RE/SS, plus F/S en mode synchrone ;
   les bits de statut matériel sont préservés.
   Les IRQ MFP pendantes restent acquittées séparément. Réacquisition en milieu
-  de caractère encore approximative. Mode synchrone en repli 8N1,
-  diviseurs /1 et /16 selon UCR7, sans plancher RX artificiel.
+  de caractère encore approximative.
+  **USART synchrone, mots alignés**. [B] Motorola MC68901, janvier 1984
+  (`5441a092…`), § 6.1.2 et fig. 6-2, p. 6-2 à 6-3. En émission et en réception,
+  ST=00 donne 5 à 8 bits de données et la parité éventuelle, sans start ni stop.
+  CLK choisit /1 ou /16 avec le timer D. [B] SGS-Thomson MK68901, décembre 1988
+  (`8a032fa1…`), p. 15-16. En recherche, le premier mot égal à SCR pose F/S
+  et interrompt via RXERR (RXFULL à défaut), sans charger UDR. Ensuite M
+  reflète le dernier mot transféré. Un mot filtré ne provoque ni BF ni OE.
+  [F] NeoST conserve F/S après une donnée et filtre si SS=1, comme le décrit
+  SGS pour SS. Motorola fig. 6-3 p. 6-5 inverse SS et indique aussi un effacement
+  de F/S sur différence. Pour trancher, envoyer deux SCR puis deux données
+  distinctes avec chaque valeur de SS et [relever RSR, IPRA et UDR](MFP_SYNC_MEASUREMENT.md) après chaque mot.
+  Le transport par octets compare seulement les données. La recherche décalée
+  au bit près et les erreurs de parité du fil restent ouvertes.
+  [B] MC68901 § 6.3 p. 6-6 et MK68901 p. 17-18. Quand le dernier mot sort
+  sans successeur, le MFP répète SCR. Chaque remplissage reprend la valeur
+  de SCR sans recréer BE ou UE. Une écriture UDR attend la fin du mot en vol.
+  Le format 106 conserve ce mot pour les deux MFP du TT comme pour le MFP du ST.
   **Overrun RX différé** : octet plein conservé ; OE/RXERR publiés seulement
   après lecture UDR. Lecture RSR préalable sans effet sur l’erreur en attente ;
   après publication, réception bloquée jusqu’à lecture RSR (Motorola §7.2.2).
@@ -876,8 +902,8 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   lors d’un arrêt au repos, différés à la fin du caractère en vol ; RX et TDR
   sont conservés. IRQ END seulement sur nouveau front. Restent premier front TC, synchro et
   forme d’onde BREAK ; le callback hôte d’octet n’a pas de timestamp.
-  Le bit BREAK ne bloque que l’asynchrone (MC68901UM §7.3.2). En repli
-  synchrone 8N1, il ne retient plus le TDR et ne supprime plus UE ; changer
+  Le bit BREAK ne bloque que l’asynchrone (MC68901UM §7.3.2). En mode
+  synchrone, il ne retient plus le TDR et ne supprime plus UE ; changer
   UCR libère le TDR si B devient inopérant. **BREAK asynchrone** : TXERR à
   chaque frontière de caractère lorsque UE et IPR TXERR le permettent, sans
   livrer d’octet au sink ni au récepteur. TSR et BE préexistants préservés,
@@ -894,7 +920,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   stops bits 3-4). Recalculée à chaque écriture UCR/TDDR/TCDCR, exposée
   (`serialBaud()`/`serialUcr()`) et JOURNALISÉE au changement — au boot on voit
   EmuTOS/TOS négocier `9600 bauds, 8N1`. NeoST cadence les caractères
-  TX et RX sur cette base ; le transport synchrone garde un repli 8N1 /16.
+  TX et RX sur cette base dans les deux modes.
 - **GPIP7 et XSINT** : détection de front après composition moniteur, son DMA
   et bouton Multiface. Bouton maintenant la pin basse : aucune IRQ XSINT parasite ;
   DDR/AER et transitions après relâchement préservés.
@@ -909,6 +935,12 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 
 ## Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)
 
+- **Clavier avec ROM, HD6301V1**. [B] Hitachi, Handbook 1989 (`dbee534e…`).
+  Les [dix contrôles des registres](HD6301_REGISTRES.md) couvrent le contrôle
+  de RAM, les accès au compteur au cycle E, la comparaison et P21, les erreurs
+  de réception, les quatre diviseurs internes et le réveil série. Le format 107
+  reprend une écriture du compteur interrompue entre ses deux octets.
+
 - **Puces série, chasse aux P3 (2026-11-12)** — **`$19` selon la ROM** : anti-rebond $F681/$F186 (4/9 tics de
   1 ms), prédiviseur de 100 ms par axe chargé à l'appui → dixième = 101 ms, compteurs RX/TX/VX, bascule sans
   émission si TX=0, directions opposées ignorées ; évaluation aux tics OCF et aux changements de l'hôte.
@@ -916,6 +948,8 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   le gestionnaire ROM $FF40 (WU, TIE coupé, commande avortée et paramètres jetés), réception ignorée jusqu'à
   dix « 1 », reprise au tic suivant ; BREAK ≥ ~205 ms → reset IKBD et `$F1`. /16 et /1 : repli d'un bit de 1024
   cycles. **USART MFP** : BREAK reçu en bouclage (mot nul + B, un seul mot par BREAK, IRQ de fin de BREAK).
+  [B] MK68901 p. 16. Si OE est déjà visible, B se lève sans remplacer UDR.
+  Le début et la fin passent par RXERR ou, si ce canal est désactivé, par RXFULL.
   **SCC** : un caractère nul dans la FIFO à la fin d'un BREAK bouclé.
 - **Souris Desktop sans capture** (2026-10-19) : option Input persistée
   (`desktop_mouse=1`). Coordonnées de l'image converties avec UV, bordures,
@@ -929,7 +963,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   sur RDRF de l'ACIA. **Réponse de reset IKBD différée** (`$F1` ~502000 cyc après `$80,$01`).
 - **ACIA MIDI — réception 6850** : un seul RDR pour un caractère achevé.
   Le suivant est perdu si RDRF est encore armé ; l’overrun devient visible à la
-  lecture de RDR, puis SR→RDR l’acquitte. RDR conserve le dernier caractère reçu,
+  lecture de RDR, puis la lecture suivante l’acquitte. RDR conserve le dernier caractère reçu,
   même à vide ou après master reset ; le reset efface RDRF et les erreurs.
   File hôte et registre à décalage ne créent pas de deuxième caractère lisible.
 
@@ -1007,16 +1041,17 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   le TSR reste intact. IRQ TX sous TIE, scrutation sans TIE. Puits hôte/réseau
   datés à l’échéance série et bouclage différé. Phase et octets sauvegardés.
   TX respecte les huit formats CR2..4 (7/8 données, parité, 1/2 stops) et les
-  diviseurs /1, /16, /64 (16/256/1024 cycles par bit). Données masquées et
-  durée mémorisées au chargement TSR ; configuration suivante appliquée au TDR.
+  diviseurs /1, /16, /64 (16/256/1024 cycles par bit). Les [changements de format](MC6850_MIDI.md)
+  touchent les bits à venir. Le format v111 garde D7 ouvert aux changements de largeur et
+  conserve PE avec le caractère reçu.
   BREAK retient le TDR, laisse finir le TSR et reprend au front sélectionné.
   Ce front conserve l’ancrage du dernier changement de diviseur CR, même
   après restauration. Changer le diviseur pendant le TSR recadence les fronts
-  restants ; données et format restent mémorisés. Le chargement TDR au repos
+  restants sans rejouer les bits émis. Le chargement TDR au repos
   suit désormais le prochain front de la phase CR, sans moteur de bits physiques.
   Source RX hôte toujours à 31250 bauds 8N1 ; les erreurs physiques et la forme
   d’onde BREAK ne sont pas simulées. RX suit un seul RDR
-  avec overrun différé et acquittement SR→RDR.
+  avec overrun différé et acquittement à la seconde lecture de RDR.
 - **Duplication feu joystick ↔ boutons souris** (`IKBD_DuplicateMouseFireButtons`) : sur le
   vrai IKBD ce sont les MÊMES lignes. Souris coupée → boutons souris émis comme feux
   joystick (`$FE`/`$FF` bit7) ; souris active → le feu du joystick 1 est RETIRÉ du paquet
@@ -1246,6 +1281,12 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   souris absolue (`$09`, `$0D`, `$0E`), `$16`/`$1A`/`$94`, modes `$18` et `$19`.
 
 ## Disquette (FDC WD1772 + DMA)
+
+- **Recherche de secteur**. [B] WD1772-02, Handbook 1986 (`7d66246a…`),
+  p. 1-35 et 1-36. Sans ID valide, les commandes de type II attendent cinq
+  impulsions d’index avant RNF. Le banc `fdc_written_marks_logic.cpp` compte
+  ces impulsions en lecture et en écriture. Cette preuve ne couvre ni VERIFY
+  ni READ ADDRESS.
 
 - **Lecteur B débranché** (`--drive-b off`, port de `FDC_Drive_Set_Enable` d'Hatari) : vaut
   « aucun lecteur sélectionné » (pas d'index, TR00/INDEX/WPRT éteints) → le TOS ne compte
@@ -1955,10 +1996,14 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   `what.if.game` charge ainsi sur le fer.
   Le silence vient des volumes nuls ; latch, sélecteur, strobe et files audio
   réinitialisés sans callback de données.
-- **Filtre de sortie YM par machine câblé** (`Machine` → `YM2149::setStfLowPass(!STE)`) : ST/Mega ST
-  passent par le passe-bas analogique STF (`applyLpfStf250`, condensateur C10), STE/Mega STE par le
-  PWM (front montant passe-tout) — comme `Sound_Update_Filters` (sound.c). Le code STF existait mais
-  n'était jamais activé (toutes machines en PWM). Cf. `docs/HATARI_DIVERGENCES.md` (S1).
+- **Filtre de sortie YM par machine** (`Machine::applyAudioPath`). Le ST et le Mega ST
+  passent par le condensateur C10. Sur STE, [B] Atari C300780-001 rév. A du 3 octobre 1989,
+  f. 5, GIL entre par R507 sur U507. La contre-réaction R502 (10 kΩ) en parallèle
+  avec C506 (1 nF) donne un pôle à 15,9 kHz pour un amplificateur idéal.
+  `applySteLowPass250` intègre le palier du DAC sur un pas de SCLK/32 et conserve
+  la tension finale pour le pas suivant. Le Mega STE garde le filtre PWM.
+  La bascule ST ↔ STE réapplique aussi la source de CLK2. Voir les
+  [mesures de cadence](ATARI_FORUM_MESURES.md#séparer-cadence-et-forme-des-impulsions).
 - **Sortie STÉRÉO + panoramique LMC1992 + son DMA horodaté** (`src/audio/Audio.{cpp,hpp}`,
   `src/core/DmaSound.{cpp,hpp}`, `YM2149.{cpp,hpp}`) — la chaîne native passe en **2 canaux
   entrelacés** : le son DMA STE conserve sa vraie image **L/R** (au lieu d'être moyennée) et
@@ -2042,8 +2087,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
     rendus correctement. Voie désactivée ⇒ terme toujours haut.
   - **Filtres de sortie analogiques du ST** : passe-haut sous-sonique ~15 Hz anti-DC
     (`Subsonic_IIR_HPF`, sound.c:384-411 — indispensable car la table DAC est unipolaire :
-    couplage AC du vrai HW ; 15 Hz est un choix d'émulateur, le fer coupe sous 2 Hz, [B] schéma STE f. 5) + passe-bas PWM par défaut de Hatari (`PWMaliasFilter`, sound.c:481-494,
-    réduit l'aliasing des aiguës). État des filtres remis à zéro au reset.
+    couplage AC du vrai HW ; 15 Hz est un choix d'émulateur, le fer coupe sous 2 Hz, [B] schéma STE f. 5) et passe-bas selon la machine (ci-dessus). État des filtres remis à zéro au reset.
   - Niveau de sortie aligné sur Hatari (`YM_OUTPUT_LEVEL=0x7fff` → float) : ~6 dB sous l'ancien
     modèle linéaire mais c'est le vrai niveau du DAC ST ; jamais clampé (3 voies pleines crêtent
     à ±0.5, transitoire d'attaque ≤1.0).
@@ -2136,7 +2180,12 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   **Retard Microwire corrigé** : rattrapage borné à 16 fronts sur leur grille
   d’origine lors d’un callback tardif ou avant accès Data/Mask. Départ à liveNow+8, fin après
   128 cycles ; écritures occupées rejetées et mot haut/bas préservés. Décodage
-  unique après les seize pas, comme le modèle Hatari ; aucun dispatch global.
+  unique après les seize pas. [B] Atari, *STE Developer Information Addendum*,
+  25 mai 1989, p. 26–27, et LMC1992 TL/H/10789, déc. 1994, p. 9. L'adresse
+  binaire 10 et les neuf bits de données doivent chacun être contigus.
+  Le masque peut laisser un espace entre eux, comme `$C1FF` dans *Pacemaker*.
+  [F] Pour un masque qui finit avant le bit 0, relever ENABLE, CLK et les
+  sorties GIL/GIR sur STE pour dater la prise en compte du mot.
 
   **Registre de mixage (reg 0)** (`DmaSound::lmcYmFactor`, 2026-11-27, [B] LMC1992 p. 10
   et schéma STE f. 5) : `00` → YM coupé (depuis le 2026-12-26 ; les −12 dB de l'addendum de 1989 ne sont pas câblés), `01` → YM + DMA, `10`/`11` → DMA seul, que le DMA joue ou
@@ -2972,12 +3021,14 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
 - **EtherNEC — NE2000 sur le port cartouche** (`io/Ne2000`, `--ethernec`) : carte réseau
   NE2000/DP8390 (pages 0/1, anneau RX, Remote DMA enroulé à PSTOP — [B] DP8390D § 9.0,
   filtrage MAC) décodée dans la fenêtre
-  cartouche — **lecture** `$FB0000+n*512`, **écriture** = fausse lecture
-  `$FA0000+n*512+d*2`. Fait tourner les pilotes STinG/MiNTnet/MagiCNet **sans modif**.
+  cartouche — **lecture** `$FA0000+n*512`, **écriture** = fausse lecture
+  `$FB0000+n*512+d*2`. Fait tourner les pilotes STinG/MiNTnet/MagiCNet **sans modif**.
   **PROM d'adresse station** (2026-10-20) : 32 octets à RSAR=0, MAC doublée en 0-11,
   `$57` (« WW ») en 28-31, lecture seule ; le pilote la relit et charge lui-même les PAR.
   MAC par défaut `02:4E:53:54:00:01` (localement administrée, fixe pour le déterminisme).
-  Backend `NetBackend` (boucle locale ; SLIRP/pcap = point d'extension). **Exclusif d'une
+  Depuis le 2026-12-29, les [diagnostics RTL8019AS](EXTENSIONS.md#dix-vérifications-de-la-rtl8019as-2026-12-29)
+  couvrent le bouclage, la FIFO, le CRC et les interruptions. L’anneau garde le FCS reçu.
+  Backend `NetBackend` (boucle locale ou NAT intégré). **Exclusif d'une
   cartouche** ($FA0000). Auto-test fil : `--enec-selftest` (palier `fast`). Bureau (2026-12-19) : une
   disquette qui porte le pilote (`ENEC.STX`, `ENEC.XIF`, `ENEC3.XIF`) affiche « This disk needs the network
   card » carte absente, avec un bouton qui branche EtherNEC et NAT puis redémarre (`gui/NetDiskNotice`).

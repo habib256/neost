@@ -42,7 +42,8 @@ constexpr uint8_t HEAD_LBA = 0x40;
 // ATAPI, bit 0 C/D (paquet ou statut), bit 1 I/O (vers l'hôte), bit 2 REL.
 constexpr uint8_t IR_COD = 0x01, IR_IO = 0x02;
 
-// [F] Durées des phases BSY. Une unité réelle met des millisecondes à se positionner et
+// [F] Durées BSY à mesurer sur P6 entre la commande, la première lecture sans BSY
+// et INTRQ. Une unité réelle met des millisecondes à se positionner et
 // jusqu'à des secondes à sortir d'un reset ; on garde des délais courts, suffisants pour
 // que BSY et l'interruption soient VISIBLES et datés (les pilotes attendent l'un ou
 // l'autre), sans ralentir le démarrage. [B] ATA-1 § 7.2.13 p. 34 et § 9 p. 39 ne donnent que
@@ -60,9 +61,24 @@ constexpr int64_t kResetUs   = 2000;   // reset logiciel, diagnostic, DEVICE RES
 // durée courte s'applique alors. Tranché par : une capture de BSY après IOA7 sur un Falcon.
 constexpr int64_t kLoneMasterResetUs = 450000;
 // [B] ATA/ATAPI-4 § 8.13.9 p. 99 : avec le mot 0 bits 6-5 = 10b, DRQ du paquet au plus 50 µs
-// après l'écriture de PACKET, sans INTRQ. [F] La durée elle-même (20 µs) sous cette borne.
+// après l'écriture de PACKET, sans INTRQ. [F] 20 µs choisis sous cette borne,
+// à mesurer sur un CD PIO entre DIOW- de A0h et le premier DRQ lu dans Alt Status.
 constexpr int64_t kPacketUs  = 20;
 int64_t cycles(int64_t us) { return us * neost::pacing::cpuHzInt() / 1000000; }
+
+// [B] ATA/ATAPI-4 rév. 18 § 8.14.4 table 14. FDh autorise de 8 à
+// 12 heures, le disque virtuel choisit 8 h. FEh est réservé.
+int standbySeconds(uint8_t code) {
+    if (code <= 240) return 5 * code;
+    if (code <= 251) return 1800 * (code - 240);
+    if (code == 252) return 1260;
+    if (code == 253) return 28800;
+    return code == 255 ? 1275 : 0;
+}
+
+bool standbyExpired(uint8_t timer, int64_t activity, int64_t t) {
+    return timer && t >= activity && t - activity >= cycles(1000000LL * standbySeconds(timer));
+}
 
 void putWord(std::vector<uint8_t>& b, int w, uint16_t v) {
     // [B] ATA-1 § 6.3.5 p. 23 : les mots passent sur DD15-0 ; dans le tampon
@@ -152,9 +168,9 @@ void FalconIde::setByteOrder(int unit, ByteOrder order) {
 // table DOS si le secteur finit par 55 AA, sinon table AHDI (drapeau bit 0 de chacune des
 // quatre entrées à $1C6). Hatari devine l'ordre des octets d'après le contenu ; ici le
 // secteur est lu tel que le 68030 le reçoit, l'ordre de l'unité appliqué (cpuOrder_).
-// [F] Une table DOS d'un disque formaté sur PC arrive retournée au 68030 (AA 55) : elle est
-// reconnue dans les deux ordres, comme chez Hatari ; ce que TOS ou EmuTOS en font n'est pas
-// vérifié ici.
+// Pour un MBR, essayer les deux ordres. Le banc run_falcon_ide.py vérifie avec
+// EmuTOS 512k US que la partition FAT16 de type 04h est comptée une seule fois
+// et que son AUTO démarre dans les deux cas. Ce test ne couvre pas les EBR.
 int FalconIde::partitionCount() const {
     // Lecture seule : Acsi::readBlocks repositionne le fichier à chaque accès.
     Acsi& disks = const_cast<Acsi&>(disks_);
@@ -263,7 +279,13 @@ void FalconIde::setResetLine(bool asserted) {
     if (asserted) {
         // [B] ATA-1 § 8.1 p. 36 : RESET- assertée, l'unité abandonne tout et pose BSY.
         for (int i = 0; i < kUnits; ++i) {
+            // [B] ATA/ATAPI-4 § 6.8.2 : après RESET-, retour au
+            // mode précédent, sauf Sleep qui revient en Standby.
+            const Unit& u = dev_[i];
+            const bool standby = u.power == Power::Standby || u.power == Power::Sleep
+                || (u.power == Power::Awake && standbyExpired(u.timer, u.activity, now()));
             powerOnUnit(i);
+            if (standby) dev_[i].power = Power::Standby;
         }
         control_ = 0;
         drv_ = 0;
@@ -307,7 +329,8 @@ void FalconIde::beginSrst() {
     // MULTIPLE revient à « désactivé », sauf si SET FEATURES 66h l'a fait garder. ATA-2 § 7.30
     // p. 53 et ATA-3 § 7.28.8 p. 82 laissent ensuite ce choix au disque ; ATA-1 tranche.
     // [B] SFF-8020i § 6.1 p. 49 : une unité ATAPI pose sa signature sans reset réel. [F] Sa
-    // commande en cours est abandonnée (la norme la laisse finir) : le banc n'en a pas besoin.
+    // commande en cours est abandonnée. À vérifier sur un lecteur PIO : envoyer SRST
+    // entre deux blocs de READ(10), puis relever signature, DRQ et INTRQ au retour.
     drv_ = 0;
     for (int i = 0; i < kUnits; ++i) {
         Unit& u = dev_[i];
@@ -315,6 +338,8 @@ void FalconIde::beginSrst() {
         if (atapi_[size_t(i)]) {
             cd_[i].abortCommand();
         } else {
+            if (u.power == Power::Sleep) u.power = Power::Standby;
+            if (u.power == Power::WaitStatus) u.power = Power::Awake;
             u.curHeads = u.curSectors = 0;
             if (!u.keepSettings) u.multiple = 0;
         }
@@ -453,19 +478,16 @@ void FalconIde::onEvent() {
             u.len = 12;
             break;
         case Action::PacketExec: {
+            // [B] ATA/ATAPI-4 § 8.21.6 p. 122 : seulement après
+            // le dernier octet, sans exécuter le paquet refusé.
+            if (u.pendingError) {
+                complete(i, u.pendingError);
+                break;
+            }
             CdRom& cd = cd_[i];
             cd.execute(u.packet.data(), uint32_t(u.packet.size()));
             u.xfer = 0;
-            if (cd.status() == CdRom::kGood && cd.dataLength() && !u.limit) {
-                // [B] ATA/ATAPI-4 § 8.21.4 p. 119 (1) : limite de compte nulle avec un transfert
-                // de données → « command aborted ».
-                cd.abortCommand();
-                u.error = ER_ABRT;
-                u.status = uint8_t(ST_DRDY | ST_ERR);
-                u.count = uint8_t((u.count & 0xF8) | IR_IO | IR_COD);
-                u.phase = Phase::Idle;
-                u.irq = true;
-            } else if (cd.status() == CdRom::kGood && cd.dataLength()) {
+            if (cd.status() == CdRom::kGood && cd.dataLength()) {
                 packetChunk(i);
             } else {
                 packetComplete(i);
@@ -492,11 +514,21 @@ void FalconIde::packetChunk(int unit) {
     // dans Cylinder Low/High, I/O = 1 vers l'hôte, C/D = 0 ; INTRQ à chaque bloc (§ 9.11,
     // fig. 16 p. 237).
     Unit& u = dev_[unit];
-    const CdRom& cd = cd_[unit];
+    CdRom& cd = cd_[unit];
     const uint32_t left = cd.dataLength() - u.xfer;
     uint32_t limit = u.limit == 0xFFFF ? 0xFFFE : u.limit;
     if (left > limit && (limit & 1)) --limit;
     const uint32_t chunk = std::min(left, limit);
+    // [B] SFF-8020i § 5.4 p. 22-23 : arrondir la limite impaire vers le
+    // bas pour un bloc intermédiaire. Avec 1 et plusieurs octets restants,
+    // aucun mot ne tient. [F] Appliquer alors le refus de la limite nulle
+    // (§ 8.21.4) sans lever un DRQ vide. À vérifier sur un lecteur PIO en
+    // relevant DRQ, INTRQ et Error pour INQUIRY de deux octets, limite de un.
+    if (!chunk) {
+        cd.abortCommand();
+        complete(unit, ER_ABRT);
+        return;
+    }
     u.pos = 0;
     u.len = uint16_t(chunk);
     u.cylLo = uint8_t(chunk);
@@ -536,13 +568,20 @@ void FalconIde::complete(int unit, uint8_t error) {
     // « Although DRQ=1, there is no data to be transferred » ; DRQ retombe à la lecture de
     // Status. [D] Hatari ide.c:1143-1147 @ 36a8acf0 (ide_abort_command) ne pose pas DRQ : écart, la norme prime.
     // [F] Pas pour le refus à signature d'une unité ATAPI (IDENTIFY DEVICE, READ SECTOR(S),
-    // ATA/ATAPI-4 § 8.12.5.2 et § 8.27.5.2) : ATA-1 ne connaissait pas l'ATAPI.
+    // ATA/ATAPI-4 § 8.12.5.2 et § 8.27.5.2). À mesurer sur un CD PIO : lire le bit DRQ
+    // dans Alt Status après INTRQ, avant l'acquittement par Status pour ECh et 20h.
     const uint8_t c = u.command;
+    // [B] ATA/ATAPI-4 § 8.21.6 p. 122-123. En cas de refus du mode
+    // de transfert, REL tombe et I/O et C/D montent comme dans packetComplete.
+    if (error && c == 0xA0 && atapi_[size_t(unit)])
+        u.count = uint8_t((u.count & 0xF8) | IR_IO | IR_COD);
     u.drqUntilStatus = error && !atapi_[size_t(unit)]
                        && (c == 0x20 || c == 0x21 || c == 0xC4 || c == 0xEC || c == 0xE4);
     if (u.drqUntilStatus) u.status |= ST_DRQ;
     u.phase = Phase::Idle;
     u.irq = true;
+    // [B] ATA/ATAPI-4 § 8.40.8 : SLEEP attend encore la lecture de Status.
+    if (!error && (c == 0xE6 || c == 0x99)) u.power = Power::WaitStatus;
     u.pendingError = 0;
 }
 
@@ -616,7 +655,8 @@ void FalconIde::setAddress(int unit, uint32_t lba) {
 
 void FalconIde::buildIdentify(int unit) {
     // [B] ATA-1 § 9.9 table 11 p. 44-45 et § 9.9.1-9.9.20 p. 45-47. Les valeurs sont
-    // celles d'un disque fixe de l'époque [F] (aucun numéro de série ni modèle réel). Mots
+    // celles d'un disque virtuel [F]. À vérifier sur un disque de Falcon : comparer
+    // les mots 20-22 d'IDENTIFY (tampon et ECC). Les chaînes sont inventées. Mots
     // 57-58 = 54 × 55 × 56 (§ 9.9.16) ; 60-61 = capacité LBA, indépendante de la traduction.
     Unit& u = dev_[unit];
     std::vector<uint8_t>& b = u.buf;
@@ -638,7 +678,8 @@ void FalconIde::buildIdentify(int unit) {
     putString(b, 27, 20, "NeoST IDE disk");      // modèle
     putWord(b, 47, uint16_t(0x8000 | kMaxMultiple));   // READ/WRITE MULTIPLE
     putWord(b, 48, 0);                           // pas de transfert 32 bits
-    putWord(b, 49, 0x0200);                      // LBA ; pas de DMA (DMARQ non câblé)
+    // [B] ATA/ATAPI-4 § 8.12.23 : délais normalisés et LBA, sans DMA.
+    putWord(b, 49, 0x2200);
     putWord(b, 51, 0x0200);                      // mode PIO 2
     putWord(b, 53, 0x0001);                      // mots 54-58 valides
     uint16_t ccyl; uint8_t chead, csect;
@@ -694,7 +735,8 @@ void FalconIde::buildIdentifyPacket(int unit) {
     // [B] ATA/ATAPI-4 § 8.13, table 13 p. 95-98 et § 8.13.9-8.13.43 p. 99-102. Mot 0 : ATAPI
     // (10b), jeu de commandes 05h (CD-ROM, § 8.13.9), support amovible, DRQ du paquet en 50 µs
     // au plus (10b), paquets de 12 octets : 85C0h. Pas de DMA ni d'IORDY (DMARQ, DMACK- et
-    // IORDY non câblés, schéma rév. A feuille 4). [F] Mode PIO 2, chaînes d'identité.
+    // IORDY non câblés, schéma rév. A feuille 4). [F] Mode PIO 2 à vérifier sur un
+    // lecteur d'époque par le mot 51 d'IDENTIFY PACKET DEVICE. Identité fictive.
     std::vector<uint8_t>& b = dev_[unit].buf;
     b.assign(512, 0);
     putWord(b, 0, 0x85C0);
@@ -703,7 +745,7 @@ void FalconIde::buildIdentifyPacket(int unit) {
     putString(b, 27, 20, "NeoST CD-ROM");        // modèle
     putWord(b, 49, 0x0200);                      // LBA ; ni DMA ni IORDY
     putWord(b, 51, 0x0200);                      // mode PIO 2
-    // Mot 80 : ATA/ATAPI-4 (bit 4), la norme suivie ; mots 82-87 (§ 8.12.36-8.12.41) : NOP
+    // Mot 80 : ATA/ATAPI-4 (bit 4), la norme suivie ; mots 82-87 (§ 8.13.36-37 et 8.12.45-46) : NOP
     // (bit 14), DEVICE RESET (bit 9), jeu PACKET (bit 4) ; bits 14 des mots 83, 84 et 87 à 1.
     putWord(b, 80, 0x0010);
     putWord(b, 82, 0x4210);
@@ -719,9 +761,9 @@ void FalconIde::startPacketCommand(int unit, uint8_t cmd) {
     Unit& u = dev_[unit];
     switch (cmd) {
     case 0xA0:                                     // PACKET
-        // [B] § 8.21.4 p. 119 : bit DMA des Features ; le mot 49 n'annonce pas de DMA. [F] Le
-        // lecteur refuse alors la commande (ABRT) plutôt que d'attendre un DMACK- non câblé.
-        if (u.feature & 0x01) { abort(unit, ER_ABRT); break; }
+        // [B] § 8.21.4 p. 119 et § 8.13.16 : le mot 49 n'annonce
+        // ni DMA ni recouvrement. Mémoriser le refus jusqu'à PacketExec.
+        if (u.feature & 0x03) u.pendingError = ER_ABRT;
         u.limit = uint16_t(u.cylHi << 8 | u.cylLo);
         u.xfer = 0;
         schedule(unit, Action::PacketReady, cycles(kPacketUs));
@@ -733,36 +775,33 @@ void FalconIde::startPacketCommand(int unit, uint8_t cmd) {
     case 0x08:                                     // DEVICE RESET
         // [B] § 8.7 p. 67-68 et § 9.4 p. 219 : commande abandonnée, BSY, signature (bit DEV
         // gardé), DRDY à 0, sans INTRQ ni retour aux réglages par défaut (pas d'unit
-        // attention). [F] Durée : celle d'un reset logiciel.
+        // attention). [F] Durée d'un reset logiciel, à mesurer sur P6 entre DIOW-
+        // de 08h et la première lecture sans BSY avec la signature 14h/EBh.
         cd_[unit].abortCommand();
         schedule(unit, Action::ResetDone, cycles(kResetUs));
         break;
     case 0xEC:                                     // IDENTIFY DEVICE
     case 0x20: case 0x21:                          // READ SECTOR(S)
-        // [B] § 6.5.1 p. 25, § 8.12.5.2 p. 77, § 8.27.5.2 p. 141 : refusées (ABRT) avec la
+        // [B] § 6.5.1 p. 25, § 8.12.5.2 p. 78, § 8.27.5.2 p. 139 : refusées (ABRT) avec la
         // signature ATAPI dans les registres, ce qui fait reconnaître le lecteur.
         u.count = 0x01; u.sector = 0x01; u.cylLo = 0x14; u.cylHi = 0xEB;
         abort(unit, ER_ABRT);
         break;
     case 0xEF:                                     // SET FEATURES (obligatoire, § 6.3.2)
-        // [F] Sous-commandes d'un lecteur sans cache d'écriture modélisé : cache, mode de
-        // transfert (03h), lecture anticipée, retour aux réglages d'usine ; toute autre → ABRT ([B]
-        // § 8.37.6 p. 161 : sous-commande non prise en charge → « command aborted »).
+        // [B] ATA/ATAPI-4 § 8.37.2, .6 et .8, p. 161-163, table 19.
+        // Le mot 82 d’IDENTIFY PACKET (table 13) n’annonce ni cache d’écriture
+        // ni lecture anticipée. Refuser aussi leur désactivation (82h et 55h).
         switch (u.feature) {
-        case 0x02: case 0x03: case 0x55: case 0x66: case 0x82: case 0xAA: case 0xCC:
+        case 0x03: case 0x66: case 0xCC:
             schedule(unit, Action::Complete, cycles(kCommandUs));
             break;
         default: abort(unit, ER_ABRT); break;
         }
         break;
-    case 0xE0: case 0xE1: case 0xE2: case 0xE3:    // gestion d'énergie, sans état de veille [F]
-    case 0x94: case 0x95: case 0x96: case 0x97: case 0xE6: case 0x99:
-        schedule(unit, Action::Complete, cycles(kCommandUs));
-        break;
-    case 0xE5: case 0x98:                          // CHECK POWER MODE : FFh = actif ou repos
-        u.count = 0xFF;
-        schedule(unit, Action::Complete, cycles(kCommandUs));
-        break;
+    // [B] ATA/ATAPI-4 § 6.8 p. 27 et table 13, mot 82 bit 3 à zéro.
+    // Le lecteur gère le moteur par le paquet START STOP UNIT. Les commandes
+    // d’énergie ATA tombent dans le refus commun (§ 8.6.6, 8.14.6, 8.15.6,
+    // 8.40.6, 8.42.6 et 8.43.6, p. 66, 104, 107, 172, 192 et 194).
     default:
         // NOP (00h) compris : [B] § 8.20.5-8.20.6 p. 117, toujours refusée.
         abort(unit, ER_ABRT);
@@ -774,6 +813,7 @@ void FalconIde::startCommand(int unit, uint8_t cmd) {
     Unit& u = dev_[unit];
     // [B] ATA-1 § 6.3.10 p. 24 : l'écriture du registre Command efface l'interruption en
     // attente ; § 7.2.13 p. 33 : BSY posé dans les 400 ns.
+    if (u.power == Power::Sleep || u.power == Power::WaitStatus) return;
     ++commands_;
     u.irq = false;
     u.command = cmd;
@@ -781,17 +821,37 @@ void FalconIde::startCommand(int unit, uint8_t cmd) {
     u.drqUntilStatus = false;
     u.phase = Phase::Busy;
     u.status = ST_BSY;
+    // SET FEATURES, choix du mode commun au disque et au CD. [B] ATA-2
+    // § 7.29 p. 52-53 et ATA/ATAPI-4 § 8.37.6, .10 p. 161, 163-164, table 20.
+    // Les deux IDENTIFY annoncent PIO 2, sans DMA ni désactivation d’IORDY
+    // (mot 49, bits 8 et 10). Le mode 01h exige cette dernière capacité.
+    // Accepter le défaut et PIO 0 à 2. À partir de PIO 3, IORDY est requis.
+    if (cmd == 0xEF && u.feature == 0x03 && u.count != 0 &&
+        (u.count < 0x08 || u.count > 0x0A)) {
+        abort(unit, ER_ABRT);
+        updateIntrq();
+        return;
+    }
     if (atapi_[size_t(unit)] && cmd != 0x90) {
         startPacketCommand(unit, cmd);
         updateIntrq();
         return;
     }
+    // [B] ATA/ATAPI-4 § 6.8.2-6 et § 8.6.8 : aucune IRQ à
+    // l'expiration. Évaluer le délai au prochain accès suffit. CHECK
+    // POWER MODE ne relance pas le compteur. Les accès au support
+    // réveillent le disque, contrairement aux lectures de son tampon.
+    const int64_t t = now();
+    if (u.power == Power::Awake && standbyExpired(u.timer, u.activity, t))
+        u.power = Power::Standby;
+    if (cmd != 0xE5 && cmd != 0x98 && u.timer) u.activity = t;
     uint32_t lba = 0, count = 0;
     switch (cmd) {
     case 0x20: case 0x21:                          // READ SECTOR(S)
     case 0xC4:                                     // READ MULTIPLE
         if (cmd == 0xC4 && !u.multiple) { abort(unit, ER_ABRT); break; }
         if (!target(unit, lba, count)) { abort(unit, ER_IDNF); break; }
+        u.power = Power::Awake;
         u.lba = lba; u.remaining = count;
         u.block = uint16_t(std::min<uint32_t>(count, cmd == 0xC4 ? u.multiple : 1));
         schedule(unit, Action::BlockIn, cycles(kBlockUs));
@@ -801,12 +861,14 @@ void FalconIde::startCommand(int unit, uint8_t cmd) {
     case 0xC5:                                     // WRITE MULTIPLE
         if (cmd == 0xC5 && !u.multiple) { abort(unit, ER_ABRT); break; }
         if (!target(unit, lba, count)) { abort(unit, ER_IDNF); break; }
+        u.power = Power::Awake;
         u.lba = lba; u.remaining = count;
         u.block = uint16_t(std::min<uint32_t>(count, cmd == 0xC5 ? u.multiple : 1));
         schedule(unit, Action::BlockOut, cycles(kCommandUs));
         break;
     case 0x40: case 0x41:                          // READ VERIFY SECTOR(S)
         if (!target(unit, lba, count)) { abort(unit, ER_IDNF); break; }
+        u.power = Power::Awake;
         setAddress(unit, lba + count - 1);
         u.count = 0;
         schedule(unit, Action::Complete, cycles(kBlockUs));
@@ -820,6 +882,7 @@ void FalconIde::startCommand(int unit, uint8_t cmd) {
         for (int i = 0; i < kUnits; ++i) {
             if (!present(i)) continue;
             Unit& d = dev_[i];
+            if (d.power == Power::Sleep || d.power == Power::WaitStatus) continue;
             d.irq = false;
             d.command = 0x90;
             d.phase = Phase::Busy;
@@ -857,20 +920,31 @@ void FalconIde::startCommand(int unit, uint8_t cmd) {
         u.remaining = 1; u.block = 1;
         schedule(unit, Action::BlockOut, cycles(kCommandUs));
         break;
-    case 0xE0: case 0xE1: case 0xE2: case 0xE3:    // STANDBY/IDLE (IMMEDIATE)
-    case 0x94: case 0x95: case 0x96: case 0x97:
-    case 0xE6: case 0x99:                          // SLEEP [F] : pas d'état de veille
-        // [B] ATA-1 § 9.24 p. 52 : après SLEEP l'interface devient inactive et seul un reset
-        // matériel ou logiciel la réveille. ≠ NeoST, qui répond encore.
+    // [B] ATA-1 § 9.10-11 et 9.24-26 : seules les variantes
+    // non immédiates programment le délai. Pas de délai de rotation simulé.
+    case 0xE2: case 0x96:                          // STANDBY
+    case 0xE3: case 0x97:                          // IDLE
+        if (u.count == 0xFE) { abort(unit, ER_ABRT); break; }
+        u.timer = u.count;
+        u.activity = u.timer ? t : 0;
+        [[fallthrough]];
+    case 0xE0: case 0x94:                          // STANDBY IMMEDIATE
+    case 0xE1: case 0x95:                          // IDLE IMMEDIATE
+        u.power = (cmd & 1) ? Power::Awake : Power::Standby;
         schedule(unit, Action::Complete, cycles(kCommandUs));
         break;
-    case 0xE5: case 0x98:                          // CHECK POWER MODE : FFh = Idle (§ 9.4)
-        u.count = 0xFF;
+    case 0xE6: case 0x99:                          // SLEEP
+        schedule(unit, Action::Complete, cycles(kCommandUs));
+        break;
+    case 0xE5: case 0x98:                          // CHECK POWER MODE
+        u.count = u.power == Power::Standby ? 0 : 0xFF;
         schedule(unit, Action::Complete, cycles(kCommandUs));
         break;
     case 0xEF:                                     // SET FEATURES
-        // [B] ATA-1 § 9.22 table 12 p. 51-52 : sous-commandes définies acceptées (sans effet
-        // modélisé [F]) ; toute autre → ABRT ([B] ATA/ATAPI-4 § 8.37.6 p. 161).
+        // [B] ATA-1 § 9.22 table 12 p. 51-52 : sous-commandes définies acceptées
+        // après validation de 03h (ci-dessus). [F] Pas de différence de débit entre
+        // PIO 0, 1 et 2, à mesurer sur Falcon au connecteur P6 entre deux DIOR-.
+        // [B] ATA/ATAPI-4 § 8.37.6 p. 161 : sous-commande inconnue → ABRT.
         switch (u.feature) {
         case 0x01: case 0x02: case 0x03: case 0x33: case 0x44: case 0x54: case 0x55: case 0x66:
         case 0x77: case 0x81: case 0x82: case 0x88: case 0x99: case 0xAA: case 0xAB: case 0xBB:
@@ -893,6 +967,7 @@ void FalconIde::startCommand(int unit, uint8_t cmd) {
                 abort(unit, ER_IDNF);
                 break;
             }
+            u.power = Power::Awake;
             schedule(unit, Action::Complete, cycles(kCommandUs));
             break;
         }
@@ -913,7 +988,9 @@ uint16_t FalconIde::readData() {
     Unit& u = dev_[r];
     if (atapi_[size_t(r)] && u.command == 0xA0) {
         // Données d'une commande PACKET, tirées du lecteur. [B] ATA/ATAPI-4 § 8.21.5.2 p. 121
-        // (5) : un bloc impair finit par un octet utile sur DD7-0, DD15-8 sans valeur ([F] 00h).
+        // (5) : un bloc impair finit par un octet utile sur DD7-0, DD15-8 indéfini.
+        // [F] 00h à vérifier sur un CD PIO en capturant DD15-8 au dernier
+        // DIOR- d'INQUIRY de 35 octets, en faisant varier le mot précédent.
         if (u.phase != Phase::DataIn || u.pos >= u.len) return 0xFFFF;
         CdRom& cd = cd_[r];
         const uint32_t at = u.xfer + u.pos;
@@ -1004,12 +1081,12 @@ void FalconIde::writeData(uint16_t v) {
 
 int FalconIde::responder() const {
     const int sel = selectedIndex();
-    if (present(sel)) return sel;
+    if (present(sel)) return dev_[sel].power == Power::Sleep ? -1 : sel;
     // [B] ATA-1 § 6.3.13 p. 25 et § 7.2.13 note 6 p. 34 : sans esclave, le maître met le
     // Status de l'unité 1 à 00h ; ATA-1 n'en dit pas plus. [B] ATA-2 § 8.7 p. 70-71 et
     // ATA-3 § 8.7.1 p. 120-121, méthode 1 (recommandée) : écritures prises par le maître,
     // registre Command ignoré, lectures servies par le maître sauf Status/Alt Status = 00h.
-    if (sel == 1 && present(0)) return 0;
+    if (sel == 1 && present(0) && dev_[0].power != Power::Sleep) return 0;
     return -1;
 }
 
@@ -1052,7 +1129,8 @@ uint16_t FalconIde::readCycle(bool cs1, int da) {
                             | (sel == 1 ? 0x01 : 0x02));
         }
         // [B] ATA-1 § 7.2, tableau 6, p. 29 : CS3FX- avec DA2-0 = 0xx ou 10x, « Data bus high
-        // imped » : personne ne pilote. [F] Valeur lue, $FFFF ici.
+        // imped » : personne ne pilote. [F] $FFFF à mesurer sur Falcon
+        // en lisant $F00020 après un mot $0000 puis $FFFF sur le port de données.
         return 0xFFFF;
     }
     if (da == 0) return readData();
@@ -1062,6 +1140,7 @@ uint16_t FalconIde::readCycle(bool cs1, int da) {
         // [B] ATA-1 § 7.2.13 p. 33 et § 7.2.1 p. 30 : lire Status (et non Alternate Status)
         // acquitte INTRQ. § 10.1.2 p. 57 : une lecture avortée montre DRQ jusque-là.
         u.irq = false;
+        if (u.power == Power::WaitStatus) u.power = Power::Sleep;
         if (u.drqUntilStatus) { u.drqUntilStatus = false; u.status &= uint8_t(~ST_DRQ); }
         updateIntrq();
         return uint16_t(0xFF00 | s);
@@ -1114,7 +1193,7 @@ void FalconIde::writeCycle(bool cs1, int da, uint16_t v) {
     // [B] ATA-1 § 7.1.2 p. 28 : les registres sont écrits dans les deux unités. [B] ATA-3
     // § 5.2.13 p. 27 : une unité occupée (BSY) ignore ces écritures.
     for (Unit& u : dev_) {
-        if (u.status & ST_BSY) continue;
+        if ((u.status & ST_BSY) || u.power == Power::Sleep) continue;
         switch (da) {
         case 1: u.feature = b; break;
         case 2: u.count = b; break;
@@ -1216,7 +1295,7 @@ void FalconIde::serializeIdentity(StateArchive& ar) const {
     }
 }
 
-void FalconIde::serialize(StateArchive& ar) {
+void FalconIde::serialize(StateArchive& ar, bool hasPower) {
     ar(control_); ar(drv_); ar(hardReset_); ar(lastIntrq_); ar(pairOpen_); ar(pairAddr_); ar(pairWord_);
     for (int i = 0; i < kUnits; ++i) {
         Unit& u = dev_[i];
@@ -1258,6 +1337,23 @@ void FalconIde::serialize(StateArchive& ar) {
                              && u.pos == u.len))
                      && (u.action == Action::None || u.due <= now() + cycles(kLoneMasterResetUs)),
                  "Falcon IDE: invalid transfer buffer or deadline");
+    }
+    for (int i = 0; i < kUnits; ++i) {
+        Unit& u = dev_[i];
+        if (hasPower) {
+            ar(u.power); ar(u.timer); ar(u.activity);
+        } else if (ar.loading()) {
+            u.power = Power::Awake;
+            u.timer = 0;
+            u.activity = 0;
+        }
+        const bool asleep = u.power == Power::Sleep || u.power == Power::WaitStatus;
+        ar.check(u.power <= Power::Sleep && u.timer != 0xFE && u.activity >= 0
+                 && (u.timer ? u.activity <= now() : u.activity == 0)
+                 && (!atapi_[size_t(i)] || (u.power == Power::Awake && !u.timer))
+                 && (!asleep || (u.phase == Phase::Idle && u.action == Action::None
+                                  && u.irq == (u.power == Power::WaitStatus))),
+                 "Falcon IDE: invalid power state");
     }
     ar.check(drv_ <= 1, "Falcon IDE: invalid selection");
     if (ar.loading()) reschedule();

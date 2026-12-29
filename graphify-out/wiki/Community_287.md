@@ -1,9 +1,10 @@
 # Community 287
 
-> 19 nodes
+> 28 nodes
 
 ## Key Concepts
 
+- **.produceFrame()** (26 connections) — `src/audio/Audio.hpp`
 - **SampleRing** (17 connections) — `src/audio/SampleRing.hpp`
 - **.render()** (7 connections) — `src/audio/Audio.hpp`
 - **StereoClock** (6 connections) — `src/audio/SampleRing.hpp`
@@ -11,8 +12,16 @@
 - **.pullAdaptiveStereo()** (4 connections) — `src/audio/SampleRing.hpp`
 - **.pull()** (3 connections) — `src/audio/SampleRing.hpp`
 - **.push()** (3 connections) — `src/audio/SampleRing.hpp`
+- **Le synthé GM intégré cesse d'être un privilège macOS (2026-08-30)** (3 connections) — `CHANGELOG.md`
+- **.portKindName()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **.setGain()** (2 connections) — `src/audio/GmSynth.hpp`
+- **.setGain()** (2 connections) — `src/audio/Mt32Synth.hpp`
 - **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
 - **.space()** (2 connections) — `src/audio/SampleRing.hpp`
+- **dmaGate_** (2 connections) — `src/audio/Audio.hpp`
+- **falconSource_** (2 connections) — `src/audio/Audio.hpp`
+- **tap_** (2 connections) — `src/audio/Audio.hpp`
+- **Son de la démo WASM : les samples redeviennent audibles (2026-08-11)** (2 connections) — `CHANGELOG.md`
 - **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
 - **atomic** (1 connections)
 - **vector** (1 connections)
@@ -20,29 +29,36 @@
 - **mask_** (1 connections) — `src/audio/SampleRing.hpp`
 - **r_** (1 connections) — `src/audio/SampleRing.hpp`
 - **gain** (1 connections) — `src/audio/SampleRing.hpp`
-- **phase** (1 connections) — `src/audio/SampleRing.hpp`
-- **speed** (1 connections) — `src/audio/SampleRing.hpp`
-- **w_** (1 connections) — `src/audio/SampleRing.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 350](Community_350.md) (3 shared connections)
-- [Community 732](Community_732.md) (2 shared connections)
+- [Community 94](Community_94.md) (7 shared connections)
+- [Community 350](Community_350.md) (6 shared connections)
+- [Community 128](Community_128.md) (4 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
+- [Community 410](Community_410.md) (2 shared connections)
+- [Community 96](Community_96.md) (2 shared connections)
+- [Community 499](Community_499.md) (2 shared connections)
+- [Community 802](Community_802.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
-- [Community 410](Community_410.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/audio/Audio.hpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/audio/Mt32Synth.hpp`
 - `src/audio/SampleRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (71%)
-- INFERRED: 10 (29%)
+- EXTRACTED: 35 (51%)
+- INFERRED: 33 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

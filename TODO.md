@@ -261,9 +261,9 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 ### 3.2 MFP 68901
 
 - **Fiche contre code, restes de l'audit** · P2 ⏸ source · [B] contre [D] — marqués `⚠` dans `src/io/Mfp.cpp` et `Mfp.hpp`. TxDR : la fiche fixe la règle (« captured on the last low-to-high transition of the DS pin », MC68901 § 5.2.1 p. 5-5, relu le 2026-11-11) mais pas la date de ce front face à l'horloge où NeoST lit (`liveNow`), qui dépend du placement des états d'attente du MFP dans le cycle : 2 à 6 cycles, de sens non établi, et `mfp_poll` concorde aujourd'hui à l'octet avec Hatari. Prescaler changé en marche : MC68901 (1 à 200 cycles) contre MK68901 (jusqu'à 200 fois la donnée). Tranche : la datation des états S d'un accès MFP sur le fer, ou un relevé de tiers. UE corrigé (`0ce2471`).
-- **Attente d'un accès au MFP** · P3 ⏸ source · [F] — 4 cycles viennent d'Hatari, sans mesure citée ; la fiche MK68901
-  (p. 21, fig. 21-22) permet 4 à 6 cycles selon la phase de CLK. Tranche : des `move.b $FFFA01` chronométrés
-  depuis la RAM puis la ROM, sur un ST et un STE. → `Cpu68k::addMfpWaitCycles`.
+- **Attente du MFP hors du cas relevé** · P3 ⏸ matériel · [F] — trois cycles sur STFM ([A] Dio p=255994), pour une écriture et
+  une lecture parties d'un cycle aligné. Quatre pour un départ impair, déduits de la fiche ([B]) ; même règle sur STE et Mega STE. Tranche : la même capture après
+  un accès désaligné (code en ROM), puis sur un STE. → `Cpu68k::addMfpWaitCycles`.
 - **Port A du YM2149 avec R7 = 0** · P3 ⏸ matériel · [B] contre logiciel réel — la fiche (§ (3) p. 6) met le port en entrée ;
   `what.if.game` y choisit pourtant ses lecteurs. Tranche : la tension d'IOA1 sur un vrai ST, R7 = 0 et R14 = $FD. Même mesure pour
   R14 au reset (0 selon la fiche, $FF chez NeoST).
@@ -278,9 +278,11 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   dizaines de ppm (HWTST : STE PAL 8 020 7xx-8 021 2xx Hz), soit ~50 cycles par ppm sur ce trajet. À poser :
   une graine de tolérance du quartz MFP (±ppm), en option (`docs/CASE_STUDIES.md`). Tranché par : la
   dispersion des quartz MFP relevée sur plusieurs machines.
-- **USART** · P3 ⭘ — modèle synchrone (SCR, M, F/S), réacquisition et CIP au milieu d'un caractère (récepteur
-  bit à bit, § 6.1.1), phase du premier front TC. BREAK reçu en bouclage fait le 2026-11-12 ; [F] sa date de
-  détection et le canal de l'IRQ de fin de BREAK : tranché par SO et IPRA relevés sur un 68901.
+- **USART** · P3 ⭘ — recherche SCR bit à bit, parité physique, réacquisition et CIP au milieu d'un caractère (récepteur
+  bit à bit, § 6.1.1), phase du premier front TC. BREAK reçu en bouclage fait le 2026-11-12 ; [B] MK68901 p. 16 pour
+  les canaux de début et de fin. [F] Dater la détection par SO et IPRA sur un 68901.
+  [F] Vérifier la polarité SS et la tenue de F/S après acquisition en envoyant deux SCR puis
+  deux données pour SS=0 et SS=1 avec [MFPSYNC.PRG](docs/MFP_SYNC_MEASUREMENT.md).
 
 ### 3.3 Blitter
 
@@ -312,10 +314,8 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 - **Débit HOG/BLIT relevé par Cyprian** · P3 ⭘ — [A] tiers, t=26988 p=259999 (2014) : pour 52 Mo,
   Falcon 030 16 MHz HOG 17,9 s et BLIT 69,7 s ; 1040 STE HOG 26,5 s et BLIT 58,5 s. Rejouer avec
   son programme (à rapatrier) et comparer.
-- **Variante `BLiT_H6a4c` de Cyprian** · P3 ⏸ utilisateur — t=30908 p=313292 (2017) : blit retardé
-  par 30 DIVS, « delays the BLiTTER pass by about 8.5 raster lines (about 4456 CPU cycles) » sur
-  un 1040 STE réel (p=313395). NeoST a `4f` et `4h`, pas `4c`. À rapatrier, puis à ajouter au banc
-  de Cyprian (son accord du 2026-12-10 couvre ses tests).
+- **DMA disque dans la ligne affichée** · P3 ⭘ · [F] — les écritures du CPU et du blitter après la lecture du mot sont suivies
+  (`Shifter::noteRamWrite`), pas celles du DMA (`Bus::ramCycleWrite8`). Tranche : charger un secteur dans l'écran sur un vrai ST.
 - **Résidu blitter/IRQ Mega STE 16 MHz** · P2 ⏸ IACK — comparaison temporelle exacte ; deux
   défauts Hatari isolés, 12-24 cycles résiduels après corrections expérimentales. Attend la
   latence IACK (§ 9). → `docs/HATARI_MEGASTE_AUDIT.md`
@@ -395,6 +395,8 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   (`--ikbd-rom`, « Real keyboard processor », `src/io/IkbdMcu.cpp`). *Froggies Over the Fence*, *Transbeauce 2* et
   *Dragonnels* y tournent sans leur empreinte. Restent : *Chaos A.D.* et *Audio Sculpture*, dont aucune copie libre n'est
   connue ; Utopos et Double Bubble (paquet de `$14`) .
+  [F] Sur carte, vérifier les bits inutilisés de $14, la lecture sans RAM et la durée du verrou
+  d’écriture du compteur avec les [protocoles HD6301V1](docs/HD6301_REGISTRES.md).
   Retirer les empreintes du modèle par défaut demanderait une ROM libre du clavier : sans elle, il les garde.
 - **Firmware IKBD, restes face à la ROM** · P3 ⭘ — `$19` suit la ROM depuis le 2026-11-12. Restent, pour le modèle
   par défaut : code 6301 custom (`Execute`), exécuté avec la ROM seulement ; délais de `$18` comptés sur la ROM, pas mesurés sur un IKBD ; anti-rebond des
@@ -410,8 +412,9 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   restauré à la place.
 - **IKBD : Just Bugging (ACF)** · P3 ⏸ média — rejouer la démo : elle écrit au clavier pendant son reset. Le débordement est
   vérifié contre la ROM du 6301 (`tests/ikbd_reset_window_logic.cpp`).
-- **ACIA MIDI** · P3 ⭘ — restent FE quand un octet 8N1 en suit un autre en 8E1 ou 8O1 ([F]) ; le format TX, figé au chargement
-  du TSR (comme Hatari) alors que la fiche le rend effectif immédiatement ; un BREAK venu de l'extérieur.
+- **ACIA MIDI** · P3 ◐ — [format TX immédiat et parité RX](docs/MC6850_MIDI.md).
+  Restent FE sur deux mots contigus, BREAK externe et les [F] de phase au changement de CR.
+  Mesurer sur ST le prochain départ lors du passage de deux stops à un entre les deux fronts.
 - **ACIA : octets impairs sur ST** · P3 ⏸ source · [F] — vides comme Hatari ; STE et Mega STE suivent le GST MCU (cycle de la
   puce, écriture sur le registre pair, attente E-clock). Tranche : la netlist du GLUE du ST.
 
@@ -685,9 +688,10 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
   → [`docs/NETUSBEE.md`](docs/NETUSBEE.md)
 - **RTL8019AS : restes sans preuve** · P3 ⏸ source · [F] — contenu de la 93C46 du NetUSBee
   (IRQ/E-S/média/duplex lus 0) et 93C46 non modélisée (EEDO=0 : le programmeur d'EEPROM d'Atari.org
-  ne tourne pas), registres réservés lus 0, FIFO, durée de l'auto-load, HLTCLK mode 2, TSR bits 5/1
-  et RSR bit 3 (fiche contradictoire p. 10/14). Tranché par : un dump de la page 3 et de la 9346
-  d'un vrai NetUSBee. La fiche LS003.8 tranche le reste depuis le 2026-11-12.
+  ne tourne pas), registres réservés lus 0, durée de l’auto-load et HLTCLK mode 2.
+  Relever la [page 3 à froid](docs/NETUSBEE.md#relevé-ethernet-avant-chargement-du-pilote)
+  et la 9346 d’un vrai NetUSBee, mesurer le retour de EEM à zéro
+  et vérifier CRDA à PSTOP après écriture distante ([protocole](docs/EXTENSIONS.md#dix-vérifications-de-la-rtl8019as-2026-12-29)).
 - **NAT : correctifs à remonter dans POM2** · P3 ◐ — cache DNS positif à 60 s et vidé au reset de la carte :
   porté sur la branche POM2 `nat-dns-cache-from-neost` (`9e15c67d`, non poussée). Reste à la fusionner dans
   POM2, puis à reprendre la révision au `extern/nat/README`.
@@ -1254,7 +1258,8 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
 - **Balayage VIDEL** · P3 ⏸ matériel — la puce, sa cadence, ses bordures peintes au pixel daté (haute et basse comprises), le moniteur mono, la banque, l'overlay, la synchro externe et la grille ligne à ligne (HHT, HDB, HBE, HBB, LWD, horloge et largeur de pixel pris au début de chaque ligne, registres verticaux comparés au compteur à chaque ligne) sont faits ([guide](docs/FALCON_BRINGUP.md#videl), `run_falcon_video.py`). Restent les [F] du modèle, à trancher sur un Falcon : retard du pipeline entre compteur et pixel (cas « raster » ; le Cook Book d'Atari place deux rafales de lecture avant le DE), date du HBL dans la ligne et écart entre l'origine d'une ligne NeoST et le début vrai de la ligne (le latch y tombe), ligne du doublé qui porte le DE du Timer B, avance du compteur pendant le DE, VBL sur VSYNC et non sur VBB ([B] schémas rév. A f. 3 et rév. L f. 4 ; front actif inconnu ; rejouer Sonolumineszenz et Electric Night avant de changer), base `$FF8201-0D` paire et non multiple de 4 en true color ([B] Service Guide p. PDF 35), registres verticaux comparés à la ligne et non à la demi-ligne (VBB de la VBL compris, VBL datée au début de la ligne NeoST : une trame déchirée sur 850 dans le titre de Sonolumineszenz, quand la routine Timer A de la musique retarde la VBL au-delà du repli, cf. `docs/CASE_STUDIES.md`), ligne devenue affichée hors de la fenêtre de la trame (comptée par le Timer B, pas dessinée), VSS et HSS sans effet (synchros non modélisées), effacement à l'intérieur de l'affichage par des VBB/VBE fixes (« 124 Beers Later » selon Falcon_MiSTer, non modélisé), diviseur après un `$FF8260` écrit avec des timings Falcon chargés, ce que la broche mono porte en 2, 4 et 8 plans, retard HDB → DE du mode deux couleurs en VGA (`$0010` : 3 pixels de trop avec le Cook Book), le Cook Book et la spécification A5 précédant le VIDEL livré, et l'arrêt du générateur de timings quand l'horloge externe (`$FF820A` bit 0) est choisie sans genlock (NeoST ne rend que l'image noire et garde HBL et VBL).
 - **DSP56001 et Crossbar** · P2 ◐ — le DSP exécute le code chargé par TOS ; le chargeur `.LOD`, `Dsp_ExecProg`, `Dsp_SetVectors` sous charge, les flux, les blocs typés, les indicateurs HF0-HF3, `Dsp_TriggerHC` et le SSI relié au DAC par `devconnect` sont vérifiés sous TOS 4.04 (`run_falcon_dsp.py`, `run_falcon_sound.py`) ; le SCI, le BCR, l'ADC vers la matrice et le mode réseau à huit créneaux sont modélisés ([guide](docs/FALCON_BRINGUP.md#dsp56001-dans-la-machine)). Restent :
   - la tranche de 64 unités du rattrapage du DSP ([F]) : juste au banc, non mesurée contre un Falcon ;
-  - les [F] du SCI (RXD au repos, aucune horloge sur SCLK, phase du générateur de bauds après une écriture de SCCR), de la sonde du PSG (passe-haut de 20 Hz ; [B] 17 Hz au plus d'après C133/C139, schéma rév. L f. 9 ; moyenne pour filtre du codec) et de l'échelle du gain de l'ADC : un relevé sur un Falcon les trancherait ;
+  - [SCI du DSP](docs/DSP56001_SCI.md) [F] — relever sur Falcon les six octets de `SCIPROBE.PRG` (RXD, SCLK, RE, STXA). Sur DSP à broches accessibles, mesurer le démarrage synchrone et la phase du compteur après écriture de SCCR.
+  - les [F] de la sonde du PSG (passe-haut de 20 Hz ; [B] 17 Hz au plus d'après C133/C139, schéma rév. L f. 9 ; moyenne pour filtre du codec) et de l'échelle du gain de l'ADC : un relevé sur un Falcon les trancherait ;
   - SSI ([guide](docs/FALCON_BRINGUP.md#dsp56001-dans-la-machine)) : relever SC0/SRD/STD sur un Falcon pour trancher [F] la date de prise en compte de RE en handshake DMA → DSP (`dsp.ssi_re_cleared_mid_word`), RE posé en cours de mot (`dsp.ssi_re_set_mid_word`, nécessaire à Chaos A.D.), le mode à la demande sous la synchro de la matrice (`dsp.ssi_on_demand_no_data`) et les accès intercalés pendant l'effacement de ROE/TUE (`dsp.ssi_clear_sequence_interrupted`).
   - horloge interne du SSI : mesurer [F] la phase du premier mot, le comportement de SCKD = 1 sous la matrice branchée (`dsp.ssi_clock_contention`) et la réception asynchrone (`dsp.ssi_internal_rx_async`). Aucun titre du corpus ne pose SCKD et le connecteur DSP reste à éprouver avec un appareil.
   - confirmer sur Falcon réel le premier créneau gauche de Hmmm et Lockup ; rejouer Willie's Adventure, à l'origine de la rustine Hatari de 2009, quand le média sera disponible.

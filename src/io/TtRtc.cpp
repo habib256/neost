@@ -7,7 +7,6 @@
 
 namespace {
 constexpr uint64_t kCrystal = 32768;
-constexpr uint64_t kUpdateTicks = 64; // [B] MC146818A, Table 6, 1,948 ms à 32,768 kHz
 constexpr uint8_t kPeriodic = 0x40;
 constexpr uint8_t kAlarm = 0x20;
 constexpr uint8_t kUpdate = 0x10;
@@ -39,7 +38,7 @@ void TtRtc::disconnect() {
 int64_t TtRtc::now() const { return sched_ ? sched_->liveNow() : 0; }
 
 uint64_t TtRtc::ticksAt(int64_t cycle) const {
-    const uint64_t lead = halfSecondLead_ ? kCrystal / 2 : 0;
+    const uint64_t lead = halfSecondLead_ ? secondTicks() / 2 : 0;
     if (cycle <= origin_) return lead;
     const uint64_t elapsed = uint64_t(cycle) - uint64_t(origin_);
     const uint64_t hz = neost::pacing::cpuHzInt();
@@ -47,24 +46,50 @@ uint64_t TtRtc::ticksAt(int64_t cycle) const {
 }
 
 int64_t TtRtc::cycleAt(uint64_t ticks) const {
-    if (halfSecondLead_) ticks -= kCrystal / 2;
+    if (halfSecondLead_) ticks -= secondTicks() / 2;
     const uint64_t hz = neost::pacing::cpuHzInt();
     return origin_ + int64_t((ticks / kCrystal) * hz
                           + ((ticks % kCrystal) * hz + kCrystal - 1) / kCrystal);
 }
 
-// [B] MC146818A, Table 5 : RS=1 et RS=2 rebouclent vers 256 et 128 Hz
-// pour le quartz 32,768 kHz (table partagée avec le DS1287 du Falcon).
-unsigned TtRtc::periodicTicks() const { return mc146818::periodicTicks(controlA_); }
+// [B] Motorola MC146818A (ab2a1a92…), p. 13, table 4. Sur les 22 étages,
+// DV=000/001/010 en court-circuitent 0/2/7. X1 reste à 32 768 Hz sur le TT.
+// [F] Mesurer sur TT les périodes déduites hors fréquence nominale en
+// chronométrant deux UF successifs (128 s, 32 s). DV=3..5 réservés au test.
+unsigned TtRtc::secondTicks() const {
+    return divider() == 0 ? 1u << 22 : divider() == 1 ? 1u << 20 : 1u << 15;
+}
+
+// [B] Table 6 p. 15 : 248 µs aux deux bases MHz, 1 984 µs à 32 kHz.
+// Conversion au tic le plus proche à la fréquence nominale de chaque base.
+// [F] Mesurer sur TT la largeur de UIP moins son préavis pour vérifier
+// l'arrondi et le maintien du nombre de tics hors fréquence nominale.
+unsigned TtRtc::updateTicks() const {
+    return divider() == 0 ? 1040 : divider() == 1 ? 260 : 65;
+}
+
+// [B] Table 5 p. 13 : les deux premières prises ne rebouclent vers
+// 256 et 128 Hz que pour DV=010. RS=0 coupe PF sans arrêter le calendrier.
+unsigned TtRtc::periodicTicks() const {
+    const unsigned rate = controlA_ & 15;
+    if (!dividerRunning() || !rate) return 0;
+    if (divider() == 2) return mc146818::periodicTicks(controlA_);
+    return secondTicks() >> (16 - rate);
+}
 
 void TtRtc::schedule(int64_t after) {
     if (!sched_) return;
     const uint64_t tick = ticksAt(after);
-    const uint64_t update = tick < kCrystal
-        ? kCrystal + kUpdateTicks : ((tick - kUpdateTicks) / kCrystal + 1) * kCrystal + kUpdateTicks;
-    uint64_t next = updateEnabled() ? update : UINT64_MAX;
+    uint64_t next = UINT64_MAX;
+    if (updateEnabled()) {
+        const unsigned second = secondTicks();
+        uint64_t start = tick - tick % second;
+        if (!start || start == cancelledStart_ || tick - start >= updateTicks())
+            start += second;
+        next = start + updateTicks();
+    }
     const unsigned period = periodicTicks();
-    if (dividerRunning() && period && !(flags_ & kPeriodic))
+    if (period && !(flags_ & kPeriodic))
         next = std::min(next, (tick / period + 1) * period);
     if (next == UINT64_MAX) sched_->cancel(Scheduler::TT_RTC);
     else sched_->schedule(Scheduler::TT_RTC, cycleAt(next));
@@ -80,7 +105,8 @@ void TtRtc::onEvent() {
     const uint64_t tick = ticksAt(due);
     if (const auto period = periodicTicks(); period && tick % period == 0)
         flags_ |= kPeriodic;
-    if (updateEnabled() && tick >= kCrystal && tick % kCrystal == kUpdateTicks) {
+    if (updateEnabled() && tick >= secondTicks() && tick % secondTicks() == updateTicks()
+        && tick - updateTicks() != cancelledStart_) {
         advanceCalendar();
         flags_ |= kUpdate;
         const auto date = calendar_->getDateTime();
@@ -115,11 +141,13 @@ void TtRtc::advanceCalendar() {
 }
 
 bool TtRtc::updating(uint64_t tick) const {
-    return updateEnabled() && tick >= kCrystal && tick % kCrystal < kUpdateTicks;
+    const uint64_t phase = tick % secondTicks();
+    return updateEnabled() && phase < updateTicks() && tick - phase != cancelledStart_
+        && tick >= secondTicks();
 }
 
 uint8_t TtRtc::encode(int number) const {
-    return uint8_t((controlB_ & 4) ? number : ((number / 10) << 4) | (number % 10));
+    return mc146818::encode(controlB_, number);
 }
 
 int TtRtc::decode(uint8_t value) const {
@@ -132,13 +160,12 @@ uint8_t TtRtc::calendarByte(uint8_t index, const Rtc::DateTime& date) const {
     switch (index) {
     case 0: return encode(date.sec);
     case 2: return encode(date.min);
-    case 4:
-        if (controlB_ & 2) return encode(date.hour);
-        return uint8_t(encode((date.hour + 11) % 12 + 1) | (date.hour >= 12 ? 0x80 : 0));
+    case 4: return mc146818::encodeHour(controlB_, date.hour);
     case 6: return encode(date.wday + 1);
     case 7: return encode(date.day);
     case 8: return encode(date.month);
-    // [C] EmuTOS bios/clock.c:1165–1191 @ 05285e51 : TOS 3.06, base 1968.
+    // [C] TOS 3.06 UK et DE, $E01F94–$E01FA2 et $E0203E–$E0204C :
+    // année GEMDOS (depuis 1980) + 12 dans le registre 9.
     case 9: return encode((date.year + 12) % 100);
     default: return 0;
     }
@@ -146,14 +173,18 @@ uint8_t TtRtc::calendarByte(uint8_t index, const Rtc::DateTime& date) const {
 
 uint8_t TtRtc::read() {
     if (index_ >= 14) return ram_[index_ - 14];
+    // [B] Motorola p. 14 : les dix octets sont déconnectés pendant le
+    // transfert. La valeur lue est indéfinie, $FF est une convention.
     if (index_ < 10 && updating(ticksAt(now()))) return 0xFF;
     switch (index_) {
     case 1: case 3: case 5: return alarms_[index_ / 2];
     case 10: {
-        // [B] MC146818A, « Update Cycle », fig. 5 : UIP monte 244 µs
+        // [B] MC146818A, « Update Cycle », fig. 15 : UIP monte 244 µs
         // avant et reste haut jusqu'à la fin du transfert du calendrier.
         const uint64_t tick = ticksAt(now());
-        const bool uip = updating(tick) || (updateEnabled() && tick % kCrystal >= kCrystal - 8);
+        const unsigned second = secondTicks();
+        const bool uip = updating(tick) ||
+            (updateEnabled() && tick % second >= second - second / 4096);
         return uint8_t(controlA_ | (uip ? 0x80 : 0));
     }
     case 11: return controlB_;
@@ -165,7 +196,12 @@ uint8_t TtRtc::read() {
         schedule(now());
         return value;
     }
-    case 13: return 0x80; // VRT : pile en service
+    // [B] C301762-001 f. 4 : PS (22) sur R404/C404 côté VBAT, distinct
+    // de /RST. Motorola p. 10 et 16 : seul PS bas efface VRT, lecture
+    // de D pour le réarmer. On modélise une pile valide, sans coupure.
+    // [C] TOS 3.06 UK et DE, $E01F26–$E01F32, teste ce bit avant
+    // d’attendre la chute de UIP à $E01F3E–$E01F4A.
+    case 13: return 0x80;
     default: return calendar_ ? calendarByte(index_, calendar_->getDateTime()) : 0;
     }
 }
@@ -204,15 +240,22 @@ void TtRtc::write(uint8_t value) {
     case 10:
         if ((controlA_ ^ value) & 0x70) {
             origin_ = now();
+            cancelledStart_ = 0;
             // [B] MC146818A, « Divider Control » : le premier transfert
             // commence une demi-seconde après libération du reset diviseur.
-            halfSecondLead_ = (controlA_ & 0x60) == 0x60 && (value & 0x70) == 0x20;
+            halfSecondLead_ = (controlA_ & 0x60) == 0x60 && (value & 0x70) <= 0x20;
         }
         controlA_ = value & 0x7F;
         schedule(now());
         break;
     case 11:
-        // [B] MC146818A, « Register B » : SET force UIE et UIP à zéro.
+        // [B] MC146818A p. 14–15 : SET annule le transfert en cours et
+        // efface UIE et UIP. Sa libération ne ressuscite pas le transfert.
+        if ((controlB_ & 0x80) && !(value & 0x80)) {
+            const uint64_t tick = ticksAt(now());
+            if (tick % secondTicks() < updateTicks())
+                cancelledStart_ = tick - tick % secondTicks();
+        }
         controlB_ = (value & 0x80) ? value & 0xEF : value;
         updateIrq();
         schedule(now());
@@ -222,13 +265,25 @@ void TtRtc::write(uint8_t value) {
     }
 }
 
-void TtRtc::serialize(StateArchive& ar) {
+void TtRtc::serialize(StateArchive& ar, bool hasAbort) {
     ar.raw(ram_.data(), ram_.size());
     ar.raw(alarms_.data(), alarms_.size());
     ar(halfSecondLead_); ar(fallBackDone_);
     ar(index_); ar(controlA_); ar(controlB_); ar(flags_); ar(origin_);
+    if (hasAbort) ar(cancelledStart_);
+    else if (ar.loading()) cancelledStart_ = 0;
     ar.check(index_ < 64 && !(controlA_ & 0x80) && !(flags_ & 0x8F), "TtRtc: registres invalides");
     ar.check(origin_ >= 0 && origin_ <= now(), "TtRtc: origine du diviseur invalide");
+    ar.check(cancelledStart_ <= ticksAt(now()) && cancelledStart_ % secondTicks() == 0,
+             "TtRtc: transfert annulé invalide");
+    if (ar.loading() && !hasAbort && dividerRunning()) {
+        // Avant v108, aucun événement en DV=000/001 et UF dès le tic 64
+        // en DV=010. Ne pas compter deux fois une seconde déjà passée.
+        const uint64_t tick = ticksAt(now());
+        if (divider() == 2 && tick % secondTicks() == 64)
+            cancelledStart_ = tick - 64;
+        schedule(now());
+    }
 }
 
 std::string TtRtc::batteryImage() const {

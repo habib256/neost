@@ -8,8 +8,8 @@
 - **size_t** (14 connections)
 - **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **explainForeignRom()** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **CarryReport** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **rememberJournalMark()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **brought** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **left** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
@@ -29,16 +29,17 @@
 
 ## Relationships
 
-- [Community 76](Community_76.md) (12 shared connections)
-- [Community 32](Community_32.md) (8 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 49](Community_49.md) (3 shared connections)
+- [Community 76](Community_76.md) (14 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
 - [Community 239](Community_239.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
 - [Community 418](Community_418.md) (1 shared connections)
 - [Community 219](Community_219.md) (1 shared connections)
 - [Community 230](Community_230.md) (1 shared connections)
 - [Community 223](Community_223.md) (1 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
 - [Community 129](Community_129.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
 - [Community 99](Community_99.md) (1 shared connections)
 
 ## Source Files
@@ -47,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 50 (91%)
-- INFERRED: 5 (9%)
+- EXTRACTED: 47 (90%)
+- INFERRED: 5 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

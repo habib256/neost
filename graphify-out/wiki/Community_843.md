@@ -1,31 +1,25 @@
 # Community 843
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Candidates** (13 connections) — `src/util/Spectrum512.cpp`
-- **array** (1 connections)
-- **count** (1 connections) — `src/util/Spectrum512.cpp`
-- **index** (1 connections) — `src/util/Spectrum512.cpp`
-- **slot** (1 connections) — `src/util/Spectrum512.cpp`
-- **window** (1 connections) — `src/util/Spectrum512.cpp`
-- **kWidth** (1 connections)
+- **Span** (4 connections) — `src/core/PaintModel.hpp`
+- **left** (1 connections) — `src/core/PaintModel.hpp`
+- **right** (1 connections) — `src/core/PaintModel.hpp`
+- **y** (1 connections) — `src/core/PaintModel.hpp`
 
 ## Relationships
 
-- [Community 150](Community_150.md) (3 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 842](Community_842.md) (1 shared connections)
-- [Community 621](Community_621.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Spectrum512.cpp`
+- `src/core/PaintModel.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

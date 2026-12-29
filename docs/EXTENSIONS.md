@@ -263,7 +263,7 @@ ni lire ni écrire la carte — découvert à la première session STinG réelle
 
 Décodé dans `Bus::read8Slow` (`src/io/Ne2000.cpp`). Modèle DP8390 classique (pages 0/1,
 anneau de réception avec en-tête 4 octets, Remote DMA, filtrage MAC/broadcast). Backend
-physique = interface `NetBackend` (boucle locale, ou NAT intégré avec `--nat`e ; pcap = point d'extension). **Exclusif d'une cartouche montée** (conflit de
+physique = interface `NetBackend` (boucle locale, ou NAT intégré avec `--nat` ; pcap = point d'extension). **Exclusif d'une cartouche montée** (conflit de
 fenêtre $FA0000 — le montage est refusé avec message). Auto-test : `--enec-selftest`
 (palier `fast`, qui vérifie aussi la PROM et sa lecture seule).
 
@@ -298,7 +298,8 @@ NE2000 les plus courantes sur l'EtherNEC. Là où elle s'écarte de la DP8390D, 
   vaut 1 à la mise sous tension.
 * **Paquets courts (`AR`)** : une trame de moins de 64 octets (FCS compris) est rejetée
   sauf `AR`. L'émetteur bourre : le NAT, STinG et MiNTnet le font ; seul un bouclage
-  d'une trame trop courte en produit une. `SEP` n'a pas de cas (aucune trame erronée).
+  d'une trame trop courte en produit une. Le câble virtuel ne transporte
+  pas les erreurs physiques qui permettraient d’exercer `SEP`.
 * **Page 3** : `9346CR` (modes normal, auto-load, programmation, écriture de
   configuration), `BPAGE`, `CONFIG0-4`, `CSNSAV` = 0, `INTR`. Les `CONFIG` ne s'écrivent
   qu'en mode `EEM=11`, sur les seuls bits que la fiche ouvre (`VERID`, `IRQEN`,
@@ -306,11 +307,12 @@ NE2000 les plus courantes sur l'EtherNEC. Là où elle s'écarte de la DP8390D, 
   le port reset ne les touche pas. `PWRDN` coupe émission et réception ; `EEM=10` coupe
   la DMA. Mode RT jumperless : le readme du NetUSBee fait couper la piste de `JP` une
   fois l'EEPROM programmée.
-* Restent [F] : le contenu de la 9346 (IRQ, base d'E/S, média, duplex : 0), la 93C46
-  elle-même (`EEDO` lu 0, le programmateur d'EEPROM ne peut pas tourner), la FIFO, la
-  valeur lue des registres réservés, la durée de l'auto-load (instantané, « about 2ms »
-  selon la fiche), le mode horloge arrêtée de `HLTCLK`, et les bits « Always 1 » de
-  `TSR`/`RSR` (le texte p. 14 les dit à 1, la table p. 10 à 0 : gardés à 0).
+* **Bits de statut** [B] Les essais de la fiche Realtek p. 46–47 départagent
+  les descriptions contradictoires des pages 10 et 14. Après succès en
+  mode 3, TSR vaut $03. Dans les tests de CRC, RSR vaut $01 ou $02.
+* Restent [F] le contenu et la programmation de la 9346, les lectures des
+  registres réservés, la durée de l’auto-load et le mode 2 de HLTCLK.
+  Les mesures à faire figurent dans `src/io/Ne2000.cpp`.
 
 **PROM d'adresse station** (depuis le 2026-10-20) : 32 octets visibles à RSAR=0 par Remote
 DMA. La MAC y est doublée (octets 0-11) et la signature `WW` ($57) occupe les octets
@@ -322,6 +324,53 @@ adresse localement administrée (bit 1 du premier octet, « NST » en ASCII), fi
 les runs restent déterministes. Aucun OUI de fabricant n'est documenté pour l'EtherNEC, qui
 accepte n'importe quelle carte ISA NE2000, ni pour le NetUSBee ; une adresse inventée ne
 doit pas usurper un OUI réel.
+
+### Dix vérifications de la RTL8019AS (2026-12-29)
+
+Le banc `--enec-selftest` accède aux registres par le port cartouche du ST.
+Les trois sources [B] sont consultables sous `extern/datasheets/`. Les numéros
+de page sont ceux des documents imprimés.
+
+* Realtek, *RTL8019AS*, LS003.8 du 20 août 2000, SHA-256 `c6147648…`.
+* National Semiconductor, *DP8390D/NS32490D*, juillet 1995, SHA-256 `14476839…`.
+* National Semiconductor, *Guide to Loopback Using the DP8390 Chip Set*,
+  AN-858, octobre 1992, SHA-256 `035e3d9a…`.
+
+| Vérification | Comportement contrôlé | Preuve |
+|---|---|---|
+| 1. Trajet | DCR.LS à zéro et TCR.LB à 1 ou 2 isolent le câble. En mode 3, la trame sort et le trafic entrant peut modifier le résultat. | Realtek p. 13, 44–45 |
+| 2. FIFO | La réception commence en case zéro. Les huit cases conservent les cinq derniers octets et le compteur bas, haut, haut. Le compteur reboucle à 2 048. | Realtek p. 45, AN-858 p. 4, fig. 5–6 |
+| 3. Génération du CRC | En bouclage avec TCR.CRC à zéro, la puce ajoute le FCS. Sur adresse reconnue, le vérificateur indisponible se traduit par une erreur CRC. | Realtek p. 13 et 46, test 3A, AN-858 p. 5 |
+| 4. Vérification du CRC | En bouclage interne avec TCR.CRC à un, le pilote fournit les quatre octets dans TBCR. Une inversion d’un bit suffit à lever RXE. | Realtek p. 46, test 2B |
+| 5. Filtrage | Un destinataire refusé masque l’erreur CRC. L’adresse de groupe `01:00:5E:00:00:01` sélectionne FB31. Le banc essaie aussi FB30 seul. | Realtek p. 46, test 3B, DP8390D p. 3, 29 et 32 |
+| 6. Réception de diagnostic | Une trame correcte met PRX dans RSR. ISR.PRX reste nul et CURR ne bouge pas, puisqu’aucun paquet ne rejoint la mémoire de réception. | Realtek p. 46 |
+| 7. Compteur d’erreurs | CNTR1 monte sur erreur CRC, déclenche CNT au passage à 128, plafonne à 192 puis s’efface à la lecture. | Realtek p. 12 et 14, DP8390D p. 29 et 32 |
+| 8. Interruptions | Masquer la dernière source libère IRQ en conservant la demande dans ISR. Acquitter une seule de deux sources actives maintient IRQ. | Realtek p. 12–13, DP8390D p. 20–21 |
+| 9. Arrêt et débordement | RST ne s’acquitte pas par écriture. START libère le reset après STOP. En cas de manque de place, OVW, RXE et RST sont observables. Avancer BNRY libère les tampons. | Realtek p. 12 et 14, DP8390D p. 10 et 20 |
+| 10. Anneau normal | La longueur comprend le FCS. L’en-tête occupe quatre octets supplémentaires en RAM. Avec 250 octets avant FCS sur la dernière page, deux octets du FCS reviennent à PSTART. | DP8390D p. 3 et 10–11 |
+
+**Lecture des diagnostics** pour une destination physique après effacement
+d’ISR, avant tout franchissement du seuil des compteurs.
+
+| TCR | FCS | ISR | RSR |
+|---|---|---|---|
+| `$04` | produit par la puce | `$06` | `$02` |
+| `$05` | fourni, correct | `$02` | `$01` |
+| `$05` | fourni, erroné | `$06` | `$02` |
+
+La recette Realtek p. 46 prime sur la description contradictoire du sens
+de TCR.CRC dans *Receiver Actions*, DP8390D p. 31. Sur une trame de 64 octets
+FCS inclus, la première lecture de la FIFO donne le compteur bas. Sur une
+trame de 261 octets, elle donne le dernier octet avant le FCS. Le format 109
+conserve les huit cases et la position de lecture dans un bloc de taille fixe.
+
+**Limites.** Le câble virtuel transporte des trames sans FCS. NeoST le
+recalcule à la réception. Pour tester un FCS volontairement faux, utiliser
+les modes internes. Le mode 3 dépend du retour fourni par le réseau virtuel.
+Les défauts électriques de câble et les collisions ne sont pas simulés.
+[F] Le rebouclage à PSTOP en écriture distante reprend la règle de lecture.
+Sur NetUSBee, écrire quatre octets à deux octets de la borne et relever
+CRDA avant de relire la mémoire. L’essai émulé ne tranche pas ce point.
 
 ## Appareils MIDI de l'hôte — le câble DIN du ST vers du vrai matériel
 

@@ -29,6 +29,12 @@
 #include <cstring>
 #include <cstdlib>
 
+// Lue une fois : chaque écriture de synchro passe par ici (cf. Env.hpp).
+static bool syncTraceEnv() {
+    static const bool on = neost::env::get("NEOST_SYNC_TRACE") != nullptr;
+    return on;
+}
+
 // Wakeup state STF tranché (WS3, NEOST_WS pour A/B) — exposé à Machine pour la
 // position de l'IRQ HBL (cpl−4 en WS1, cpl sinon) et la VBL STF (60/64).
 void Shifter::setWakeState(int ws) {
@@ -387,7 +393,7 @@ void Shifter::recordSyncWrite(bool isRes, uint8_t val) {
     // DEBUG (NEOST_SYNC_TRACE) : trace TOUTES les écritures freq/res (ligne/cycle) pour
     // diagnostiquer la détection des retraits de bordure (≠ NEOST_BORDER_TRACE qui n'émet
     // QUE si un trick est déjà armé). Cf. menu Cuddly : retrait bordure basse non détecté.
-    if (neost::env::get("NEOST_SYNC_TRACE")) {
+    if (syncTraceEnv()) {
         const int cpl = geometry().cyclesPerLine;
         neost::log::err("[SYNC] %s val=%02x line=%lld cyc=%lld pc=%06x\n",
             isRes ? "res " : "freq", val, static_cast<long long>(fc / cpl),
@@ -403,7 +409,8 @@ void Shifter::recordSyncWrite(bool isRes, uint8_t val) {
     // RÉFUTÉE. Le résidu EL = un stabilisateur nop-slide qui ne verrouille pas (videoCounter
     // read daté +10 vs Hatari) + hacks write(+16 ≥+14 loader)/read(+4) co-calibrés → refonte
     // coordonnée, pas la datation d'écriture seule.
-    if (neost::env::get("NEOST_WRITE_DIAG") && bus_.cpu) {
+    static const bool writeDiag = neost::env::get("NEOST_WRITE_DIAG") != nullptr;
+    if (writeDiag && bus_.cpu) {
         const int cpl = geometry().cyclesPerLine;
         const int64_t fcRaw = liveFrameClock_();
         const int64_t into = bus_.cpu->cyclesIntoInstr();
@@ -486,7 +493,7 @@ void Shifter::writeShifterRes(uint8_t res) {
         if (inc != 0) vc_.setStopInc(inc);                // ≙ VideoRasterDelayedInc
         shifterStopLine_  = line;                        // lignes > line décalées
         shifterStopShift_ = shift;
-        if (neost::env::get("NEOST_SYNC_TRACE"))
+        if (syncTraceEnv())
             neost::log::err("[SYNC] shifter stop line=%d cyc=%d..%d shift=%d inc=%d\n",
                             line, shifterResCyc_, lineCyc, shift, inc);
     }
@@ -1055,7 +1062,7 @@ void VideoGlue::updateGlueRes(int line, int lineCycles, int prevRes, int newRes)
     }
     // Bordure ouverte, basse résolution rendue au cycle 12 et non 8 : ligne classique sans scroll fin, autre
     // alignement des plans quand le STE précharge un mot (cf. Shifter::renderGlueFrame). Seule la date du
-    // retour compte, pas la durée : [D-RTL] 0 → 12 et 508 → 12 identiques (tools/run_stcpu_shifter.py).
+    // retour compte, pas la durée : [D-RTL] GSTMCU @ 4a6db7cc, 0 → 12 et 508 → 12 identiques (tools/run_stcpu_shifter.py).
     if (prevRes == 2 && newRes == 0 && lineCycles == LINE_LEFT_LOW_12 && (GL.borderMask & LEFT_OFF)
         && machineIsSte(*machine)) {
         NEOST_F("glue.left_low_12");
@@ -1255,7 +1262,8 @@ void VideoGlue::replayGlue() {
 
     // Stat Glue (gated NEOST_GLUE_STAT) : liste les écritures freq/res datées de la
     // trame (ligne, cycle, registre, valeur) — diagnostic « pourquoi pas de trick ».
-    if (!syncWrites.empty() && neost::env::get("NEOST_GLUE_STAT")) {
+    static const bool glueStat = neost::env::get("NEOST_GLUE_STAT") != nullptr;
+    if (glueStat && !syncWrites.empty()) {
         neost::log::err("[gluestat] %zu writes:", syncWrites.size());
         for (std::size_t i = 0; i < syncWrites.size() && i < 24; ++i) {
             const SyncWrite& w = syncWrites[i];
@@ -1268,7 +1276,8 @@ void VideoGlue::replayGlue() {
 
     // Trace bordure (gated NEOST_BORDER_TRACE) : pour le diff oracle Hatari
     // (video_border_h/v). Émet les retraits détectés cette trame, format comparable.
-    if (bordersTrick && neost::env::get("NEOST_BORDER_TRACE")) {
+    static const bool borderTrace = neost::env::get("NEOST_BORDER_TRACE") != nullptr;
+    if (borderTrace && bordersTrick) {
         if (vdeOn < baseStart)
             neost::log::err("detect remove top (nStartHBL=%d)\n", vdeOn);
         if (vdeOff > baseEnd)
@@ -1289,7 +1298,8 @@ void VideoGlue::replayGlue() {
     // et la compare à l'attribution FIXE (fc/cpl) utilisée actuellement. Ne change RIEN au
     // comportement ; sert à mesurer la divergence avant de porter le modèle. La longueur d'une
     // ligne est fixée par la freq au comparateur HBL (~cyc 502).
-    if (!syncWrites.empty() && neost::env::get("NEOST_VARLINE_TRACE")) {
+    static const bool varlineTrace = neost::env::get("NEOST_VARLINE_TRACE") != nullptr;
+    if (varlineTrace && !syncWrites.empty()) {
         int res = (frame.mode == kMedium) ? 1 : (frame.mode == kHigh ? 2 : 0);
         int f50 = (frame.sync & 0x02) ? 1 : 0;
         int64_t cyc = 0; int vline = 0; std::size_t i = 0; int ndiff = 0, nshown = 0;
@@ -1630,6 +1640,35 @@ bool Shifter::glueSelfTest() {
         }
         reset();
         chk("336 reset", steBorderFlag_, false);
+
+        // Mot réécrit dans la ligne en cours (Shifter::noteRamWrite). Horloge au milieu de l'accès du CPU,
+        // basse résolution à 50 Hz : premier mot lu au cycle 66, dernier au cycle 382.
+        if (!nativeTiming()) {
+            const uint32_t oldBase = videoBase;
+            setLiveFrameClock([&] { return fc; });
+            sync = 2; videoBase = 0x10000; beginFrame();
+            const Geometry geo = geometry();
+            for (int i = 0; i < 160; i += 2) bus_.write16(0x10000 + i, 0xFFFF);
+            commitAnchor_ = geo.dispStartLine;
+            const int64_t line = int64_t(geo.dispStartLine) * geo.cyclesPerLine;
+            fc = line + 65;  bus_.write16(0x10000, 0x1111);
+            chk("raster write before fetch", fetchedWord(0x10000), 0x1111);
+            fc = line + 66;  bus_.write16(0x10000, 0x2222); bus_.write16(0x10000, 0x3333);
+            chk("raster write after fetch", fetchedWord(0x10000), 0x1111);
+            chk("raster RAM still written", bus_.read16(0x10000), 0x3333);
+            fc = line + 381; bus_.write16(0x1009C, 0x4444); bus_.write16(0x1009E, 0x5555);
+            chk("raster word 78 fetched", fetchedWord(0x1009C), 0xFFFF);
+            chk("raster word 79 not fetched", fetchedWord(0x1009E), 0x5555);
+            fc = line + 382; bus_.write8(0x1009F, 0x66);
+            chk("raster word 79 fetched, byte write", fetchedWord(0x1009E), 0x5555);
+            chk("raster byte in RAM", bus_.read16(0x1009E), 0x5566);
+            fc = line + 511; endVideoLine();
+            const uint8_t* shown = lineSnap_.data() + std::size_t(geo.dispStartLine) * kLineSnapBytes + kSnapLead;
+            chk("raster snapshot first word", shown[0] << 8 | shown[1], 0x1111);
+            chk("raster snapshot last word", shown[158] << 8 | shown[159], 0x5555);
+            chk("raster next line empty", lateWrites_.size(), 0);
+            videoBase = oldBase; reset();
+        }
         beamClock_ = oldBeam; setLiveFrameClock(oldLive);
     }
 
@@ -1873,12 +1912,13 @@ bool Shifter::glueSelfTest() {
         reset(); mode = Mode::Low; sync = 2; videoBase = 0x20000;
         palette.fill(0x0700); palette[0] = 0x0070;
         beginFrame();
+        // Tous les plans : rouge, indépendamment des mots sautés par le trick. Avant les écritures
+        // de synchro : elles sont datées après l'horloge du test, et une écriture en RAM avance la Glue.
+        for (uint32_t a = 0x20000; a < 0x30000; a += 2) bus_.write16(a, 0xFFFF);
         if (openBottom) {
             glue_.syncWrites.push_back({262 * geometry().cyclesPerLine + 420, 0, false});
             glue_.syncWrites.push_back({263 * geometry().cyclesPerLine + 40, 2, false});
         }
-        // Tous les plans : rouge, indépendamment des mots sautés par le trick.
-        for (uint32_t a = 0x20000; a < 0x30000; a += 2) bus_.write16(a, 0xFFFF);
         commitScanline(280);
         chk("bottom live snapshot", lineSnapLen_[280] > 0, openBottom);
         const uint32_t capturedBase = vc_.lineBase;

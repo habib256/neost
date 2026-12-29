@@ -1,66 +1,61 @@
 # Community 19
 
-> 83 nodes
+> 65 nodes
 
 ## Key Concepts
 
-- **MoiraExceptions_cpp.h** (29 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **StackFrame** (26 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **M68kException** (21 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **BusError** (16 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::execBusError()** (11 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **.peekInstr()** (9 connections) — `extern/moira/Moira/Moira.h`
-- **.clearTraceFlags()** (9 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execAddressError()** (9 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **Moira::setSR()** (9 connections) — `extern/moira/Moira/MoiraRegisters_cpp.h`
-- **.setSupervisorMode()** (8 connections) — `extern/moira/Moira/Moira.h`
-- **DoubleFault** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::processException()** (7 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **WriteBacks** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **AddressError** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::execException()** (6 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **Moira::execFpuTrap()** (6 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **willProcessFault()** (6 connections) — `extern/moira/Moira/MoiraInterface.h`
-- **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execTrapv()** (5 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::jumpToVector()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::shiftPendingCCR()** (5 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **Moira::writeStackFrame0000()** (5 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **Moira::writeStackFrame1011UAE()** (5 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **exception** (5 connections)
-- **Moira::rethrowA()** (4 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- *... and 58 more nodes in this community*
+- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **Écarts voulus — ne pas réaligner** (17 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
+- **.updateStr()** (16 connections) — `src/io/Fdc.hpp`
+- **.cmdComplete()** (15 connections) — `src/io/Fdc.hpp`
+- **.readTrackStx()** (15 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
+- **.fifoPush()** (13 connections) — `src/io/Fdc.hpp`
+- **.readTrackST()** (13 connections) — `src/io/Fdc.hpp`
+- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
+- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
+- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
+- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
+- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
+- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
+- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateRestore()** (10 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateSeek()** (10 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateStep()** (10 connections) — `src/io/Fdc.cpp`
+- **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
+- **.stOverrideFromBuffer()** (9 connections) — `src/io/Fdc.hpp`
+- **.stepHead()** (9 connections) — `src/io/Fdc.hpp`
+- *... and 40 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (31 shared connections)
-- [Community 112](Community_112.md) (17 shared connections)
-- [Community 16](Community_16.md) (14 shared connections)
-- [Community 26](Community_26.md) (9 shared connections)
-- [Community 8](Community_8.md) (6 shared connections)
-- [Community 391](Community_391.md) (6 shared connections)
-- [Community 100](Community_100.md) (4 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 787](Community_787.md) (2 shared connections)
-- [Community 461](Community_461.md) (1 shared connections)
-- [Community 0](Community_0.md) (1 shared connections)
-- [Community 180](Community_180.md) (1 shared connections)
+- [Community 12](Community_12.md) (78 shared connections)
+- [Community 683](Community_683.md) (61 shared connections)
+- [Community 438](Community_438.md) (8 shared connections)
+- [Community 363](Community_363.md) (4 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 96](Community_96.md) (2 shared connections)
+- [Community 57](Community_57.md) (2 shared connections)
+- [Community 674](Community_674.md) (2 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 782](Community_782.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraDataflow_cpp.h`
-- `extern/moira/Moira/MoiraExceptions_cpp.h`
-- `extern/moira/Moira/MoiraExec_cpp.h`
-- `extern/moira/Moira/MoiraInterface.h`
-- `extern/moira/Moira/MoiraRegisters_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/NEOST_VENDOR.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 153 (72%)
-- INFERRED: 59 (28%)
+- EXTRACTED: 250 (72%)
+- INFERRED: 99 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

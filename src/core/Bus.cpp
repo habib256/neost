@@ -667,7 +667,10 @@ uint8_t Bus::read8Slow(uint32_t addr) {
     // ces 8 octets, pas seulement le temps du reset ; la RAM n'y est jamais choisie.
     // [B] STE : ST-4081 feuille 2 (ST4081S.PDF, sha256 935c4dd9), « Reset Vector », porte P2015 : lecture CPU en
     //     superviseur, hors DMA, A15-A3 nuls ; elle abaisse /ROM2 (P2044), et P2004 écarte alors la RAM.
-    // [F] ST : même règle supposée, faute de schéma du GLUE.
+    // [B] ST : Atari ST Hardware Specification du 7 janvier 1986 § 8 p. 25
+    // (93b1670a…) et 520/1040ST Field Service Manual C026118-002 rév. B
+    // p. PDF 13 (2bb10c3c…) : les quatre mots sont en ROM, la RAM commence
+    // à $8. Ces plans décrivent la vue CPU, pas les cycles des maîtres DMA.
     // [D] Hatari cpu/memory.c @ f0736b24 lit au contraire la copie RAM (SysMem_*get)
     //     — écrasable par un alias MMU (banque sur-déclarée qui replie $20000 sur $0)
     //     ou par un DMA : ce que lisait le CPU divergeait alors de la ROM.
@@ -768,6 +771,8 @@ uint8_t Bus::read8Slow(uint32_t addr) {
     // comme peek8.
     return 0xFF;
 }
+
+void Bus::noteRasterWrite(uint32_t addr) { shifter->noteRamWrite(addr); }
 
 void Bus::write8Slow(uint32_t addr, uint8_t v) {
     addr = normalizeAddress(addr);
@@ -1067,6 +1072,8 @@ bool Bus::busSelfTest() {
 
 bool Bus::protectedBusCycle(uint32_t addr, bool write) const {
     addr = normalizeAddress(addr);
+    // [B] Atari ST Hardware Specification, 7 janvier 1986 § 8 p. 25 :
+    // écrire dans la plage $0-$7 ou dans la ROM provoque une erreur de bus.
     // 1) Écritures TOUJOURS fautives, même en superviseur (cf. Bus.hpp) : la ROM
     //    TOS et le port cartouche sont physiquement en lecture seule (Hatari
     //    ROMmem_*put → bus error — certains chargeurs s'en servent), et les 8
@@ -1079,7 +1086,9 @@ bool Bus::protectedBusCycle(uint32_t addr, bool write) const {
         if (steRomSelectVoid(addr) || steCartWindow(addr)) return true;
     }
 
-    // Protection de la RAM système et de l'espace d'E/S. Sur 68030, FC2
+    // [B] Même § 8 : les 2 premiers Kio et les E/S exigent le mode
+    // superviseur. STE Field Service Manual rév. A § 2.6 p. 7 (56336134…)
+    // place aussi le début de la RAM ordinaire à $800. Sur 68030, FC2
     // décrit le cycle physique, même pour MOVES ou la recherche des descripteurs.
     if (addr < 0x800 || (addr >= stmap::MMIO_BASE && addr <= stmap::ADDR_MASK))
         return cpu && !(machineHas68030(machine) ? cpu->supervisorBusCycle() : cpu->supervisor());
@@ -1586,9 +1595,8 @@ uint8_t Bus::rdMfp(uint32_t a) {
     // cellules RAM fantômes.
     if (!(a & 1)) NEOST_F("bus.open_bus_mfp_even_c");
     if (!(a & 1) || (a & 0x3F) >= 0x31) return 0xFF;
-    // Wait state MFP (4 cyc) facturé UNE fois par accès : seul l'octet IMPAIR porte
-    // un registre câblé (Hatari : M68000_WaitState(4) dans le handler du registre ;
-    // l'octet pair d'un accès mot n'ajoute rien).
+    // Attente du MFP (cf. Cpu68k::addMfpWaitCycles) facturée UNE fois par accès : seul
+    // l'octet IMPAIR porte un registre câblé, l'octet pair d'un accès mot n'ajoute rien.
     // Accès du blitter (maître de bus, Blitter::readWord) : rien n'est facturé au
     // CPU, le blitter compte ses propres 4 cycles par accès.
     // [F] Inconnu : l'attente du DTACK du 68901 allonge-t-elle le cycle du blitter ?

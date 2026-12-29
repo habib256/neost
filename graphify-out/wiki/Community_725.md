@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **Segment** (12 connections) — `src/core/HeatMapView.hpp`
+- **Segment** (11 connections) — `src/core/HeatMapView.hpp`
 - **segmentOf()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
 - **cells** (1 connections) — `src/core/HeatMapView.hpp`
 - **firstCell** (1 connections) — `src/core/HeatMapView.hpp`
@@ -15,11 +15,11 @@
 
 ## Relationships
 
-- [Community 46](Community_46.md) (3 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
 - [Community 221](Community_221.md) (2 shared connections)
-- [Community 207](Community_207.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 - [Community 121](Community_121.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
@@ -28,7 +28,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

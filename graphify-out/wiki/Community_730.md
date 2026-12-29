@@ -1,40 +1,39 @@
 # Community 730
 
-> 12 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **CellRange** (14 connections) — `src/core/HeatMapView.hpp`
-- **RangeSummary** (8 connections) — `src/core/HeatMapView.hpp`
-- **summarizeRange()** (8 connections) — `src/core/HeatMapView.cpp`
-- **.cells()** (3 connections) — `src/core/HeatMapView.hpp`
-- **hi** (1 connections) — `src/core/HeatMapView.hpp`
-- **lo** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **valid** (1 connections) — `src/core/HeatMapView.hpp`
-- **anyTouched** (1 connections) — `src/core/HeatMapView.hpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **counts** (1 connections) — `src/core/HeatMapView.hpp`
-- **touched** (1 connections) — `src/core/HeatMapView.hpp`
+- **runToward()** (13 connections) — `src/core/BeamInspect.cpp`
+- **RunStop** (5 connections) — `src/core/BeamInspect.hpp`
+- **reached()** (4 connections) — `src/core/BeamInspect.cpp`
+- **string** (1 connections)
+- **List** (1 connections)
+- **Machine** (1 connections)
+- **reason** (1 connections) — `src/core/BeamInspect.hpp`
 
 ## Relationships
 
-- [Community 207](Community_207.md) (4 shared connections)
-- [Community 46](Community_46.md) (4 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 60](Community_60.md) (2 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
+- [Community 416](Community_416.md) (3 shared connections)
+- [Community 728](Community_728.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 732](Community_732.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/core/BeamInspect.cpp`
+- `src/core/BeamInspect.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (83%)
-- INFERRED: 5 (17%)
+- EXTRACTED: 13 (65%)
+- INFERRED: 7 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

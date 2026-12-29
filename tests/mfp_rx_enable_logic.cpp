@@ -11,6 +11,7 @@ int testMfpRxEnable() {
     auto eq=[&](const char* label,int64_t got,int64_t want) { ++checks;if(got!=want){++failures;std::printf("  FAIL MFP RX enable %s: %lld attendu %lld\n",label,(long long)got,(long long)want);} };
     for(int enabledIrq=0;enabledIrq<2;++enabledIrq) { // Le buffer matériel conserve ses données, mais BF/erreurs sont effacés.
         Scheduler s;Mfp m;m.setScheduler(&s);s.setCallback(Scheduler::SERIAL_RX,[&]{m.onSerialRxEvent();});
+        m.write8(0xFFFA29,0x88); // 8N1, sans recherche de synchronisation
         m.write8(0xFFFA2B,1);m.write8(0xFFFA07,enabledIrq?0x18:0);m.receiveByte(0x55);m.receiveByte(0x66);
         s.runTo(s.nextDue());s.runTo(s.nextDue());const auto pending=m.ipra&0x18;
         m.write8(0xFFFA2B,0xFE);

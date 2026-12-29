@@ -1,6 +1,6 @@
 # Community 155
 
-> 44 nodes
+> 43 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **Shifter::pixelInkEdges()** (4 connections) — `src/core/ShifterMixed.cpp`
 - **.settle()** (4 connections) — `src/core/ShifterPixels.hpp`
 - **.shiftedIndex()** (4 connections) — `src/core/ShifterPixels.hpp`
-- **.pixelClockPhase()** (3 connections) — `src/core/Shifter.hpp`
 - **.canStepLow4()** (3 connections) — `src/core/ShifterPixels.hpp`
 - **.clockEnable()** (3 connections) — `src/core/ShifterPixels.hpp`
 - **.colorIndex()** (3 connections) — `src/core/ShifterPixels.hpp`
@@ -29,28 +28,25 @@
 - **de** (1 connections) — `src/core/ShifterPixels.hpp`
 - **din** (1 connections) — `src/core/ShifterPixels.hpp`
 - **ink** (1 connections) — `src/core/ShifterPixels.hpp`
-- *... and 19 more nodes in this community*
+- **load** (1 connections) — `src/core/ShifterPixels.hpp`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (5 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 801](Community_801.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
+- [Community 5](Community_5.md) (8 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 196](Community_196.md) (3 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
 - `src/core/ShifterMixed.cpp`
 - `src/core/ShifterPixels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 74 (89%)
+- EXTRACTED: 72 (89%)
 - INFERRED: 9 (11%)
 - AMBIGUOUS: 0 (0%)
 

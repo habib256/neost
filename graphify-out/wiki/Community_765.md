@@ -4,20 +4,20 @@
 
 ## Key Concepts
 
-- **retro_av_enable_flags** (6 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_AUDIO** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_FAST_SAVESTATES** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_HARD_DISABLE_AUDIO** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_VIDEO** (1 connections) — `src/libretro/libretro.h`
+- **SmallRam** (6 connections) — `tests/debug_launch_logic.cpp`
+- **.read()** (1 connections) — `tests/debug_launch_logic.cpp`
+- **.write()** (1 connections) — `tests/debug_launch_logic.cpp`
+- **map** (1 connections)
+- **paint::Memory** (1 connections)
+- **bytes** (1 connections) — `tests/debug_launch_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 96](Community_96.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/debug_launch_logic.cpp`
 
 ## Audit Trail
 

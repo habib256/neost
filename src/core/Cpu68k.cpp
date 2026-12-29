@@ -175,6 +175,7 @@ struct CpuState {
     // Second mot de l'entrée du cache D remplie par le MOVE précédent.
     uint32_t    dspStreamWord = 0;
     uint64_t    dspStreamSeq = 0;
+    bool        dspHalfClock = false;  // demi-horloge de recouvrement reportée sur la paire suivante
     bool        b030SecondRead = false;
     // Cycles de bus du 68030 (NeostMoira::bus030Cycle) : vrai sur TT et Falcon. Le reste
     // décrit le dernier cycle physique, pour reconnaître la suite d'un même opérande (second
@@ -1027,16 +1028,21 @@ public:
                bus030Region(s.b030Next - 1) == Bus030Region::StRam;
     }
     // Flux séquentiel : le bus lit deux mots pour remplir l'entrée du cache D.
-    // Sur le second MOVE, la source est déjà sur le processeur. [F] Deux horloges
-    // de préparation recouvrent l'écriture précédente (UM §11.1 et §11.2.5.2).
-    // Calage de la paire sur DSPBench, pas une réduction du temps de DSACK.
+    // [B] MC68030 UM § 11.1 et § 11.2.5.2 : la lecture en cache peut
+    // recouvrir une écriture en attente. [F] Gain moyen de 2,5 horloges par
+    // paire, calé sur DSPBench 3.0b et contrôlé par la rafale de 200 mots.
+    // À vérifier sur Falcon en relevant CPUCLK, AS et DSPDS sur des MOVE.W
+    // consécutifs, cache D actif puis inactif. Les dates de DSACK restent intactes.
     void dspStreamWriteComplete(moira::u32 a) {
         auto& s = *g_cur;
         if ((executingOpcode_ & 0xF1F8) != 0x3098 || !iCache.active || !dCache.active) return;
         const uint32_t after = getA(executingOpcode_ & 7); // (An)+ déjà incrémenté
         if (s.dspStreamWord && s.dspStreamSeq == s.instrSeq && dataCacheHit &&
             s.dspStreamWord == after - 2) {
-            budget.penalty -= 2;
+            // Ne payer que des horloges entières. Le reste appartient au
+            // processeur, même quand une lecture physique coupe la séquence.
+            budget.penalty -= 2 + int(s.dspHalfClock);
+            s.dspHalfClock = !s.dspHalfClock;
         }
         if (s.b030SecondRead && (after & 3) == 2 && calibratedDspWrite(a)) {
             s.dspStreamWord = after;
@@ -2331,7 +2337,8 @@ public:
         //     XIEO_MFP sont bas : le DSP n'est acquitté que si IEO du MFP descend, ce qui
         //     confirme l'ordre ci-dessus. Contrôle de la table : le terme d'AXDSP (L0360)
         //     décode $FFA200-$FFA23F, le port hôte du DSP ([B] Service Guide § 2.1.8.5).
-        // [D] Listing reconstruit par R. Czuba (1997), U44.LCR : « !HACK = !MFPINT * !IACK *
+        // [D] F030_GALs_Czuba.zip @ SHA256 bead7487ae15ca98, listing reconstruit
+    //     par R. Czuba (1997), U44.LCR:15 : « !HACK = !MFPINT * !IACK *
         //     IEOMFP » ; le « ! » y manque sur IEOMFP et DSPDS, que le relevé donne actifs bas.
         // [D] Hatari newcpu.c:2926-2932 @ 36a8acf0 sert le DSP AVANT le MFP : écart voulu
         //     (docs/HATARI_DIVERGENCES.md).
@@ -2641,6 +2648,7 @@ void Cpu68k::reset() {
     activate();   // A33 : cf. run()
     state_->moira->selectMachineModel();
     state_->dspStreamWord = 0;
+    state_->dspHalfClock = false;
     state_->ttLatched = 1;
     state_->fpuTime = {};
     state_->fpuLastDst = 8;
@@ -2949,15 +2957,25 @@ void Cpu68k::addSccWaitCycles(uint32_t addr) {
     addBusWaitCycles(kMegaSteSccWait);
 }
 
-// Wait state MFP 68901 (port Hatari mfp.c : M68000_WaitState(4) sur CHAQUE handler de
-// lecture/écriture de registre). 4 cycles à chaque accès, sans dédup par instruction.
+// Attente du MFP 68901, à chaque accès.
+// 68000 (ST, Mega ST, STE, Mega STE) : TROIS cycles de 8 MHz pour un accès parti sur un front de CLK4, QUATRE s'il part un
+// cycle à côté : le MFP rend /DTACK au rythme de son horloge à 4 MHz. Le réalignement du prochain accès RAM s'y ajoute.
+// Depuis la RAM, tout accès part aligné et l'on retrouve les 4 cycles d'Hatari (mfp.c @ 36a8acf0).
+// [A] Dio, STFM, analyseur logique, Atari-Forum p=255994 (30 juillet 2014), tracegen_write_1.png et tracegen_read_1.png :
+//     7,0 horloges d'/AS à /AS pour l'accès au MFP (4,0 ailleurs) ; l'accès RAM suivant prend 5,0. Une écriture et une
+//     lecture, toutes deux parties d'un cycle aligné. Relevé : docs/ATARI_FORUM_MESURES.md.
 // [B] MK68901 (SGS-Thomson), p. 21 et fig. 21-22 p. 24 : /CS reconnu sur un front descendant de CLK (50 ns avant),
-//     /DTACK au plus 220 ns après le front descendant suivant. Déduit, CLK à 4 MHz : 4 cycles d'attente au moins, 5 ou 6
-//     selon la phase de CLK et le délai réel de la puce.
-// [D] La valeur 4 vient d'Hatari (mfp.c @ 36a8acf0), sans mesure citée. [F] Tranché par : une suite de
-//     move.b $FFFA01 chronométrée depuis la RAM, puis depuis la ROM, sur un ST et un STE.
+//     /DTACK au plus 220 ns après le front descendant suivant. Déduit : la trace donne /DTACK 437 ns après /AS. Parti
+//     125 ns plus tard, l'accès n'atteint le même front que si la puce répond en 12 ns ou moins : il attend le suivant.
+// [F] Le départ décalé, le STE et le Mega STE n'ont pas été relevés. Tranché par la même capture sur un accès depuis la ROM.
+// TT et Falcon gardent 4, cf. les attentes d'E/S du 68030 plus haut.
 void Cpu68k::addMfpWaitCycles() {
-    addBusWaitCycles(4);
+    if (machineHas68030(state_->bus->machine)) { addBusWaitCycles(4); return; }
+    const int mul = state_->cpuMul;
+    // Départ de l'accès : ce rappel tombe deux horloges du cœur plus tard, après le SYNC(2) de Moira.
+    const int64_t start = state_->moira->getClock() + state_->cpuBias - 2;
+    const int toClk4 = int((2 * mul - (start & (2 * mul - 1))) & (2 * mul - 1));   // mul vaut 1 ou 2
+    state_->moira->setClock(state_->moira->getClock() + 3 * mul + toClk4);
 }
 
 // Wait states ACIA 6850 (port Hatari acia.c:ACIA_AddWaitCycles).
@@ -3225,7 +3243,7 @@ bool Cpu68k::watchRangeHit(uint32_t& lo, uint32_t& hi, uint8_t& kind, uint8_t* a
 }
 
 // Save-state : état du cœur Moira + timing du wrapper + vitesse Mega STE (g_cur->cpuMul).
-void Cpu68k::serialize(StateArchive& ar, bool hasDspStreamWord, bool hasV102Cpu) {
+void Cpu68k::serialize(StateArchive& ar, bool hasDspStreamWord, bool hasV102Cpu, bool hasDspHalfClock) {
     state_->moira->serializeState(ar);
     ar(state_->cpuMul);
     // state_->cpuMul convertit entre les horloges bus et CPU (busOfClock/cpuClockForBus)
@@ -3262,6 +3280,8 @@ void Cpu68k::serialize(StateArchive& ar, bool hasDspStreamWord, bool hasV102Cpu)
         } else {
             next = 0;
         }
+        if (hasDspStreamWord && hasDspHalfClock) ar(state_->dspHalfClock);
+        else if (ar.loading()) state_->dspHalfClock = false;
         if (ar.loading()) {
             state_->dspStreamWord = next;
             state_->dspStreamSeq = state_->instrSeq + 1;
@@ -3391,7 +3411,8 @@ namespace {
 // (une instruction d'écart une ligne sur cinq). La HBL réveille STOP à son dispatch ; la VBL non.
 // [F] ST et Mega STE : aucun modèle, ils gardent le commit au dispatch, à 0 px d'Hatari. Tranché
 // par : un GLUE modélisé, ou une capture IPL/AS sur un ST.
-// [D] Hors STOP, la VBL du STE se prend au dispatch, contre fx68k + GSTMCU : l'intro de Vroom [cr Elite] se fige avec la
+// [D] Hors STOP, la VBL du STE se prend au dispatch, contre fx68k @ 0602ee46 + GSTMCU @ 4a6db7cc.
+// Témoin : l'intro de Vroom [cr Elite] se fige avec la
 // broche au cycle, elle passe sous Hatari. Le logiciel réel l'emporte sur le modèle tant qu'aucun relevé ne dit le contraire.
 int g_pinArmMask = []{ const char* s = neost::env::get("NEOST_PIN_ARM");
                        return s ? std::atoi(s) : 3; }();

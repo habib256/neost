@@ -1,52 +1,48 @@
 # Community 151
 
-> 24 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **Fpu** (55 connections) — `src/io/Fpu.hpp`
-- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
-- **.trace()** (2 connections) — `src/io/Fpu.hpp`
-- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
-- **BASE** (1 connections) — `src/io/Fpu.hpp`
-- **buf_** (1 connections) — `src/io/Fpu.hpp`
-- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
-- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
-- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
-- **cmd_** (1 connections) — `src/io/Fpu.hpp`
-- **END** (1 connections) — `src/io/Fpu.hpp`
-- **excVector_** (1 connections) — `src/io/Fpu.hpp`
-- **fp_** (1 connections) — `src/io/Fpu.hpp`
-- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
-- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
-- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
-- **latch_** (1 connections) — `src/io/Fpu.hpp`
-- **pad0_** (1 connections) — `src/io/Fpu.hpp`
-- **pad1_** (1 connections) — `src/io/Fpu.hpp`
-- **pad2_** (1 connections) — `src/io/Fpu.hpp`
-- **pad3_** (1 connections) — `src/io/Fpu.hpp`
-- **present** (1 connections) — `src/io/Fpu.hpp`
-- **response_** (1 connections) — `src/io/Fpu.hpp`
-- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
+- **** (30 connections) — `src/io/Fdc.cpp`
+- **CMD_BIT_HEADLOAD** (1 connections) — `src/io/Fdc.cpp`
+- **CMD_BIT_MULTI** (1 connections) — `src/io/Fdc.cpp`
+- **CMD_BIT_SPINUP** (1 connections) — `src/io/Fdc.cpp`
+- **CMD_BIT_UPDATETRACK** (1 connections) — `src/io/Fdc.cpp`
+- **CMD_BIT_VERIFY** (1 connections) — `src/io/Fdc.cpp`
+- **DMA_A0** (1 connections) — `src/io/Fdc.cpp`
+- **DMA_A1** (1 connections) — `src/io/Fdc.cpp`
+- **DMA_CSACSI** (1 connections) — `src/io/Fdc.cpp`
+- **DMA_FLOPPY** (1 connections) — `src/io/Fdc.cpp`
+- **DMA_SCREG** (1 connections) — `src/io/Fdc.cpp`
+- **DMA_WRBIT** (1 connections) — `src/io/Fdc.cpp`
+- **INT_COND_IMMEDIATE** (1 connections) — `src/io/Fdc.cpp`
+- **INT_COND_IP** (1 connections) — `src/io/Fdc.cpp`
+- **IRQ_COMPLETE** (1 connections) — `src/io/Fdc.cpp`
+- **IRQ_FORCED** (1 connections) — `src/io/Fdc.cpp`
+- **IRQ_HDC** (1 connections) — `src/io/Fdc.cpp`
+- **IRQ_INDEX** (1 connections) — `src/io/Fdc.cpp`
+- **IRQ_OTHER** (1 connections) — `src/io/Fdc.cpp`
+- **STR_BUSY** (1 connections) — `src/io/Fdc.cpp`
+- **STR_CRC** (1 connections) — `src/io/Fdc.cpp`
+- **STR_DRQ** (1 connections) — `src/io/Fdc.cpp`
+- **STR_INDEX** (1 connections) — `src/io/Fdc.cpp`
+- **STR_LOST** (1 connections) — `src/io/Fdc.cpp`
+- **STR_MOTOR** (1 connections) — `src/io/Fdc.cpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 153](Community_153.md) (27 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 594](Community_594.md) (2 shared connections)
-- [Community 747](Community_747.md) (1 shared connections)
-- [Community 897](Community_897.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 809](Community_809.md) (1 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `src/io/Fdc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (91%)
-- INFERRED: 5 (9%)
+- EXTRACTED: 30 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

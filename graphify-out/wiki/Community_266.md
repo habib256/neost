@@ -1,12 +1,12 @@
 # Community 266
 
-> 22 nodes
+> 23 nodes
 
 ## Key Concepts
 
 - **Bench** (21 connections) — `tests/hd6301_logic.cpp`
+- **Byte** (4 connections) — `tests/hd6301_logic.cpp`
 - **.exec()** (4 connections) — `tests/hd6301_logic.cpp`
-- **Byte** (3 connections) — `tests/hd6301_logic.cpp`
 - **.code()** (3 connections) — `tests/hd6301_logic.cpp`
 - **.vector()** (2 connections) — `tests/hd6301_logic.cpp`
 - **initializer_list** (2 connections)
@@ -17,6 +17,7 @@
 - **.ram()** (1 connections) — `tests/hd6301_logic.cpp`
 - **vector** (1 connections)
 - **at** (1 connections) — `tests/hd6301_logic.cpp`
+- **end** (1 connections) — `tests/hd6301_logic.cpp`
 - **v** (1 connections) — `tests/hd6301_logic.cpp`
 - **columns** (1 connections) — `tests/hd6301_logic.cpp`
 - **cpu** (1 connections) — `tests/hd6301_logic.cpp`
@@ -39,7 +40,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
+- EXTRACTED: 28 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

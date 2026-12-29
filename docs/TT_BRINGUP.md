@@ -422,10 +422,62 @@ et *TT030 Hardware Reference Manual*, § II.5, II.7, III.3 et VI.
 Le plan du manuel décrit l’index RTC en écriture seule. Hatari
 `falcon/nvram.c @ 36a8acf0` renvoie l’index sur lecture. La valeur du
 bus ouvert et la phase d’acquittement restent à relever sur matériel.
-La base de temps étant de 32,768 kHz, seul DV = 010 du registre A la divise
-correctement ; ce que fait le calendrier sous un DV prévu pour 1,048576 ou
-4,194304 MHz reste à déterminer ([F]).
-`extern/datasheets/MC146818A_RTC.pdf`, tables 4 à 6, SHA-256 `ab2a1a92…`.
+
+#### Dix vérifications du calendrier TT (2026-12-29)
+
+[B] Motorola, *MC146818A*, exemplaire du dépôt
+`extern/datasheets/MC146818A_RTC.pdf` (SHA-256 `ab2a1a92…`), pages imprimées
+10 et 13 à 16. Le banc `tests/tt_rtc_logic.cpp` avance l’ordonnanceur au
+cycle CPU qui atteint chaque seuil, puis contrôle les registres. Les valeurs
+en tics sont des conversions au plus proche des durées nominales.
+
+| DV | Étages actifs | Tics par seconde du calendrier | Temps sur TT | Préavis UIP (tics) | Transfert (tics) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 000 | 22 | 4 194 304 | 128 s | 1 024 | 1 040 |
+| 001 | 20 | 1 048 576 | 32 s | 256 | 260 |
+| 010 | 15 | 32 768 | 1 s | 8 | 65 |
+
+1. **Diviseur.** [B] Table 4 et schéma Atari feuille 4. DV court-circuite
+   0, 2 ou 7 étages. X1 reste à 32 768 Hz. Les trois combinaisons de test
+   011 à 101 n’ont pas de fonctionnement décrit et restent inactives dans NeoST.
+2. **Sortie du reset.** [B] Page 13. DV 110 et 111 maintiennent le diviseur
+   à zéro. Le premier transfert commence après une demi-période, les suivants
+   après une période entière. UF arrive en fin de transfert.
+3. **Prises périodiques.** [B] Table 5. Les 48 couples DV/RS sont testés.
+   RS 1 et 2 doublent les prises 8 et 9 uniquement en DV 010. RS 0 coupe PF.
+4. **Préavis.** [B] Figure 15 et table 6. UIP monte 244 µs avant le transfert
+   aux fréquences nominales. Les données restent accessibles pendant ce préavis.
+5. **Transfert.** [B] Pages 14–15. La table indique 1 984 µs à 32 768 Hz,
+   248 µs aux deux autres bases. Seuls les octets 0 à 9 sont déconnectés.
+   Le résultat d’une lecture y est indéfini. NeoST renvoie par convention $FF.
+6. **SET.** [B] Pages 14–15. SET annule le transfert déjà commencé, efface
+   UIP et UIE et laisse le diviseur tourner. Relâcher SET avant la fin du
+   créneau ne doit pas écraser les secondes que le logiciel vient de régler.
+   Le format 108 mémorise ce créneau. Le lecteur des états antérieurs tient
+   compte du tic 64 auquel l’ancien modèle avait déjà avancé l’heure.
+7. **Interruptions.** [B] Pages 15–16. PF se mémorise même si PIE est nul.
+   Activer PIE fait alors apparaître IRQF. Lire C efface les drapeaux.
+   Le banc vérifie aussi AF avec les deux bornes du masque $C0 à $FF.
+8. **Heure d’été.** [B] Page 15. Le dernier dimanche d’avril, l’alarme
+   est comparée à 3 h après le saut. Le dernier dimanche d’octobre,
+   le retour à 1 h ne se produit qu’une fois.
+9. **Pile et alimentation.** [B] Schéma feuille 4 et Motorola p. 10 et 16.
+   PS passe par R404/C404 sur VBAT, /RST par R405/C405 sur VCC. Une remise
+   sous tension avec pile valide conserve VRT et les octets sur pile.
+   [C] TOS 3.06 UK et DE teste VRT à $E01F26 puis attend UIP bas à $E01F3E.
+10. **Image initialisée et année.** [C] TOS 3.06 UK et DE, désassemblés
+    localement. NVMaccess en mode 2 ($E020E2–$E02102) met à zéro les
+    registres 14 à 63 puis écrit $FF en 62. Le contrôle ($E02104–$E0215E)
+    attend la somme des 48 octets en 63 et son complément en 62. NeoST part
+    de cette image initialisée. Le logiciel retire 12 au registre 9
+    ($E01F94–$E01FA2) et ajoute 12 à l’écriture ($E0203E–$E0204C).
+
+[F] Pour confirmer l’extrapolation hors fréquence nominale sur TT, relever
+deux fronts UF successifs par lecture de C après chaque sortie de reset,
+puis chronométrer UIP par lecture de A avec une référence indépendante.
+La largeur prévue vaut le préavis plus le transfert. Conserver la révision
+de carte et la présence éventuelle de la reprise RTC FIX. Le contenu brut
+avant toute initialisation demanderait une lecture avant démarrage du TOS.
 
 ### Son DMA et cache des E/S
 

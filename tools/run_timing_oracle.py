@@ -214,7 +214,10 @@ ACCEPTED_BLITTER = {
 
 # Première IRQ après une VBL sur STE : la broche est échantillonnée, comme le RTL, là où Hatari commit au
 # dispatch (docs/STCPU_BENCH.md). Décalage signé, la borne s'applique autour de lui.
-ACCEPTED_FIRST_IRQ = {"timer_b_event": -14}
+# Ces cartouches tournent en ROM : l'attente du MFP y dépend de la phase de CLK4 ([A] Dio, STFM, 3 cycles ;
+# docs/ATARI_FORUM_MESURES.md), là où Hatari compte toujours 4. L'armement se décale d'un cycle, et de cinq pour
+# le Timer B sur événement (-14 auparavant), avec la quantification de l'IRQ.
+ACCEPTED_FIRST_IRQ = {"timer_a": 1, "timer_b_event": -9}
 ACCEPTED_COMPLETION = {"fdc_write": 184}
 
 

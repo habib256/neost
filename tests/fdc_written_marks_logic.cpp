@@ -214,6 +214,14 @@ int testFdcWrittenMarks() {
         r.indexes = 0;
         c.equal("ST : ID sans données → RNF", r.command(false, 3, 0x88) & 0x1C, 0x10);
         c.equal("ST : RNF au cinquième index", r.indexes, 5);
+        // [B] WD1772-02 p. 1-35 et 1-36 : même limite de recherche de l'ID
+        // pour READ SECTOR et WRITE SECTOR. Le secteur 9 est absent de la piste.
+        for (bool write : {false, true}) {
+            r.indexes = 0;
+            const uint8_t status = r.command(write, 9, write ? 0xA8 : 0x88);
+            c.equal(write ? "WS : ID absent, RNF seul" : "RS : ID absent, RNF seul", status & 0x1F, 0x10);
+            c.equal(write ? "WS : cinq index" : "RS : cinq index", r.indexes, 5);
+        }
         std::fill_n(r.bus.ram.begin() + 0x2000, 512, uint8_t(0));
         c.equal("ST : doublon porteur de données lu", r.command(false, 7, 0x88) & 0x1C, 0);
         c.equal("ST : données du doublon", r.bus.ram[0x2000], 0x77);

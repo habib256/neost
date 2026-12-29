@@ -1081,7 +1081,8 @@ Moira::execAndisr(u16 opcode)
     setSR((u16)result);
 
     if constexpr (C == Core::C68000) {
-        // [D] Transcription du microcode 68000 (Kervella, stiw1 → stiw4 → malw3) : le mot
+        // [D] Kervella, m68k_microcode_all.txt:854–868 @ SHA256 f678abb9ec4f32ac.
+        // stiw1 → stiw4 → malw3 : le mot
         // relu dans le nouvel espace PROGRAMME entre dans le pipeline.
         fullPrefetch<C, POLL>();
     } else {
@@ -4438,7 +4439,8 @@ Moira::execMoveToCcr(u16 opcode)
     setCCR((u8)data);
 
     if constexpr (C == Core::C68000) {
-        // [D] Transcription du microcode (Kervella, mstw1) : utiliser le mot relu.
+        // [D] Kervella, m68k_microcode_all.txt:36428–36437 @ SHA256 f678abb9ec4f32ac.
+        // mstw1 → stiw4 → malw3 : utiliser le mot relu.
         fullPrefetch<C, POLL>();
     } else {
         readStatusRefill<C>();
@@ -4564,7 +4566,8 @@ Moira::execMoveToSr(u16 opcode)
     if constexpr (C == Core::C68020) iCache.flushLatch();
 
     if constexpr (C == Core::C68000) {
-        // [D] Transcription du microcode (Kervella, mstw1) : utiliser le mot relu.
+        // [D] Kervella, m68k_microcode_all.txt:36428–36437 @ SHA256 f678abb9ec4f32ac.
+        // mstw1 → stiw4 → malw3 : utiliser le mot relu.
         fullPrefetch<C, POLL>();
     } else {
         readStatusRefill<C>();

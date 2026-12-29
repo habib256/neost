@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 385 connections · `src/core/Machine.hpp`
+> God node · 386 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -17,6 +17,8 @@
 ### defines
 - inputTap_ `EXTRACTED`
 - stateProbe `EXTRACTED`
+- tbiLine_ `EXTRACTED`
+- tbiNextHigh_ `EXTRACTED`
 - tbScheduledAt_ `EXTRACTED`
 - frameStart_ `EXTRACTED`
 - frameStartInit_ `EXTRACTED`
@@ -33,13 +35,11 @@
 - cpl_ `EXTRACTED`
 - lpf_ `EXTRACTED`
 - disp_ `EXTRACTED`
-- deEnd_ `EXTRACTED`
-- dispStart_ `EXTRACTED`
 - *…and 67 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
-- .serializeState() `EXTRACTED`
 - .reset() `EXTRACTED`
+- .serializeState() `EXTRACTED`
 - .machineType() `EXTRACTED`
 - .hardReset() `EXTRACTED`
 - .reconfigure() `EXTRACTED`
@@ -47,12 +47,12 @@
 - .restartLostSession_() `EXTRACTED`
 - .stepInstruction() `EXTRACTED`
 - .saveState() `EXTRACTED`
-- Machine::onHbl() `EXTRACTED`
 - .loadState() `EXTRACTED`
+- Machine::onHbl() `EXTRACTED`
 - .stateMatchesSession_() `EXTRACTED`
-- .loadStateBody_() `EXTRACTED`
 - Machine::wireCrossbar() `EXTRACTED`
 - .mouseEvent() `EXTRACTED`
+- .loadStateBody_() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
 - .loadStateWithMedia() `EXTRACTED`
 - .appendMediaState_() `EXTRACTED`
@@ -68,8 +68,8 @@
 - main() `INFERRED`
 - runDueFrames() `INFERRED`
 - testTosImageLoad() `INFERRED`
-- CartridgeKey `EXTRACTED`
 - PortDevices `EXTRACTED`
+- CartridgeKey `EXTRACTED`
 - EmuFiber `EXTRACTED`
 - retro_run() `INFERRED`
 - testStateLost() `INFERRED`
@@ -78,10 +78,10 @@
 - drawBeamInspector() `INFERRED`
 - adoptStateMachine() `INFERRED`
 - beginDraw() `INFERRED`
-- FalconAudio `EXTRACTED`
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
-- *…and 74 more `references` connection(s) not listed (lowest-degree first to go)*
+- testDataCycleNested030() `INFERRED`
+- *…and 75 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

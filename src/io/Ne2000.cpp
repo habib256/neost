@@ -12,6 +12,7 @@
 // =============================================================================
 #include "io/Ne2000.hpp"
 #include "util/Env.hpp"
+#include "util/Crc32.hpp"
 #include "util/Log.hpp"
 
 #include <algorithm>
@@ -23,18 +24,16 @@
 
 namespace {
 // Command Register (CR)
-// CR_STA (0x02), CR_RD0 (0x08) et CR_RD1 (0x10) existent aussi mais ne sont jamais
-// testés ici : l'émulation ne distingue que STP, TXP et l'abandon de DMA distante (RD2).
-constexpr uint8_t CR_STP = 0x01, CR_TXP = 0x04;
+constexpr uint8_t CR_STP = 0x01, CR_STA = 0x02, CR_TXP = 0x04;
 constexpr uint8_t CR_RD2 = 0x20;  // Remote DMA cmd : abort/complete
 // Interrupt Status/Mask (ISR/IMR)
-constexpr uint8_t ISR_PRX = 0x01, ISR_PTX = 0x02, ISR_OVW = 0x10, ISR_CNT = 0x20,
-                  ISR_RDC = 0x40;
+constexpr uint8_t ISR_PRX = 0x01, ISR_PTX = 0x02, ISR_RXE = 0x04, ISR_OVW = 0x10, ISR_CNT = 0x20,
+                  ISR_RDC = 0x40, ISR_RST = 0x80;
 // Transmit Status — [B] DP8390D § 10.3 TSR, p. 24.
 constexpr uint8_t TSR_PTX = 0x01;
 // Receive Status (registre RSR, et octet d'état de l'en-tête de paquet de l'anneau)
 // — [B] DP8390D § 10.3 RSR, p. 26.
-constexpr uint8_t RSR_PRX = 0x01, RSR_MPA = 0x10, RSR_PHY = 0x20, RSR_DIS = 0x40;
+constexpr uint8_t RSR_PRX = 0x01, RSR_CRC = 0x02, RSR_MPA = 0x10, RSR_PHY = 0x20, RSR_DIS = 0x40;
 // La fiche RTL8019AS LS003.8 se contredit sur TSR bits 5 et 1 et RSR bit 3 : « Always 1 » dans le
 // texte p. 14, « 0 » ou « - » dans la table p. 10. [B] Ses propres essais départagent : § 6.6.2,
 // p. 47, TSR lu $03 après une émission réussie, $0E câble coupé, $53 sans MAU (bit 1 toujours à 1,
@@ -105,7 +104,7 @@ void Ne2000::loadProm() {
 
 void Ne2000::reset() {
     cr_ = CR_STP | CR_RD2;            // stoppée, DMA abort — état post-reset DP8390
-    isr_ = 0x80;                     // RST posé
+    isr_ = ISR_RST;                     // RST posé
     imr_ = 0; dcr_ = DCR_LAS; rcr_ = 0; tcr_ = 0;
     pstart_ = kRxBufStart; pstop_ = kRxBufEnd;
     bnry_ = kRxBufStart;
@@ -113,10 +112,14 @@ void Ne2000::reset() {
     tpsr_ = 0; tbcr_ = 0; rsar_ = 0; rbcr_ = 0;
     std::memset(mar_, 0, sizeof mar_);
     // [B] DP8390D p. 24 et p. 26 : TSR et RSR « not specified until after the first
-    // transmission / reception » — [F] 0 ici, aucune source sur la valeur réelle.
+    // transmission / reception » — [F] 0 ici, à mesurer sur NetUSBee avant
+    // tout trafic puis après reset du port $1F pour comparer les deux resets.
     tsr_ = 0; rsr_ = 0;
+    std::memset(fifo_, 0, sizeof fifo_);
+    fifoPos_ = 0;
     std::memset(cntr_, 0, sizeof cntr_);
-    // [F] CLDA après reset : ni la DP8390D ni la RTL8019AS ne le disent. 0 ici.
+    // [F] CLDA après reset : 0 ici. À mesurer sur carte en lisant $01/$02
+    // juste après le reset, sans réinitialiser les pointeurs de l'anneau.
     clda_ = 0;
     irq_ = false;
     if (mem_.size() != std::size_t(kMemSize)) mem_.assign(kMemSize, 0);
@@ -154,7 +157,9 @@ void Ne2000::powerUpConfig() {
 
 void Ne2000::setIsr(uint8_t bits) {
     isr_ |= bits;
-    if (isr_ & imr_ & 0x7F) irq_ = true;
+    // [B] DP8390D § 10.3, p. 20–21 et LS003.8 p. 12–13. INT suit les
+    // demandes démasquées, même si seul le masque vient de changer.
+    irq_ = (isr_ & imr_ & 0x7F) != 0;
 }
 
 // -----------------------------------------------------------------------------
@@ -212,6 +217,10 @@ uint8_t Ne2000::readReg(uint8_t reg) {
 void Ne2000::writeReg(uint8_t reg, uint8_t v) {
     if (reg == 0x00) {
         cr_ = v;
+        // [B] LS003.8 p. 12 et DP8390D p. 19–20. STP est immédiat dans
+        // notre modèle sans émission en vol. RST est un état, hors masque.
+        if ((v & 3) == CR_STP) isr_ |= ISR_RST;
+        if ((v & 3) == CR_STA) isr_ &= ~ISR_RST;
         if (v & CR_TXP) transmit();
         // Remote Read/Write DMA démarre dès que RD0/RD1 est armé — on lit/écrit
         // ensuite octet par octet via le port données ($10).
@@ -247,7 +256,12 @@ uint8_t Ne2000::page0Read(uint8_t reg) {
     case 0x03: return bnry_;
     case 0x04: return tsr_;                    // TSR, p. 24
     case 0x05: return 0;                       // NCR : aucune collision (pas de média partagé)
-    case 0x06: return 0;                       // [F] FIFO : contenu après bouclage non modélisé
+    case 0x06: { // [B] LS003.8 p. 15, 45 ; DP8390D § 12 p. 31, premier accès en case 0.
+        if (!loopMode()) return 0;
+        const uint8_t value = fifo_[fifoPos_];
+        fifoPos_ = (fifoPos_ + 1) & 7;
+        return value;
+    }
     case 0x07: return isr_;
     case 0x08: return uint8_t(rsar_);          // CRDA0 : adresse COURANTE du Remote DMA
     case 0x09: return uint8_t(rsar_ >> 8);     // CRDA1
@@ -291,12 +305,14 @@ uint8_t Ne2000::page3Read(uint8_t reg) {
     switch (reg) {
     // 9346CR, p. 17 : EEM1-0 et les broches EECS/EESK/EEDI relus ; bits 5-4 « Not
     // used ». [F] EEDO (bit 0) : la 93C46 du NetUSBee n'est pas modélisée, lue 0 ;
-    // de même la valeur des bits 3-1 hors modes auto-load/programmation (« * »).
+    // niveaux à mesurer sur NetUSBee en comparant $01 aux quatre broches
+    // lors d'une commande READ, puis en mode normal.
     case 0x01: return uint8_t(cr9346_ & 0xCE);
     case 0x02: return bpage_;                          // BPAGE, p. 17
-    // CONFIG0, p. 18 : VERID (7-6) ; AUI = 0 (UTP) ; PNPJP [F] 0 ; JP = 0 (piste
-    // coupée, cf. kEeConfig*) ; BNC = 0 : lien UTP toujours bon dans le modèle (table
-    // p. 18, « Auto detect / Link OK ») ; bits 1-0 « Always 0s ».
+    // CONFIG0, p. 18 : VERID (7-6) ; AUI = 0 (UTP) ; JP = 0 (piste coupée,
+    // cf. kEeConfig*) ; BNC = 0 (lien UTP actif) ; bits 1-0 toujours nuls.
+    // [F] PNPJP = 0, à vérifier sur NetUSBee en comparant le niveau de la
+    // broche PNP au bit 4 de CONFIG0 avant chargement du pilote.
     case 0x03: return uint8_t(config0_ & 0xC0);
     case 0x04: return config1_;                        // CONFIG1, p. 19
     case 0x05: return config2_;                        // CONFIG2, p. 20
@@ -307,12 +323,14 @@ uint8_t Ne2000::page3Read(uint8_t reg) {
     case 0x08: return 0;
     // INTR, p. 22 : « reflects the ISA bus states of INT7-0 pins ». Avec IRQEN, la
     // ligne choisie par IRQS2-0 est haute pendant une requête (CONFIG1, p. 19).
-    // [F] Les lignes non choisies sont en haute impédance : lues 0 ici.
+    // [F] Lignes non choisies lues 0. À mesurer sur NetUSBee en comparant
+    // INTR avant et après masquage de IRQEN, avec une demande pendante.
     case 0x0B:
         return (irq_ && (config1_ & 0x80)) ? uint8_t(1u << ((config1_ >> 4) & 7)) : 0;
     case 0x0D: return uint8_t(kEeConfig4 & 0x01);     // CONFIG4, p. 22 : IOMS
     // TEST ($07, « Reserved, Do not write »), HLTCLK et FMWP (écriture seule), $0A,
-    // $0E-$0F réservés. [F] Valeur lue : inconnue, 0 ici.
+    // $0E-$0F réservés. [F] 0 ici. À vérifier sur carte en faisant précéder
+    // la lecture de deux valeurs de bus opposées, sans écrire aux réservés.
     default:   return 0;
     }
 }
@@ -325,8 +343,8 @@ void Ne2000::page3Write(uint8_t reg, uint8_t v) {
         cr9346_ = uint8_t(v & 0xCE);
         // EEM=01 « Auto-load » : la puce recharge la 9346 comme sous RSTDRV, revient
         // d'elle-même en mode normal (EEM=00) et CR repart à $21. La configuration
-        // temporaire est perdue (p. 28). [F] Instantané ici ; la fiche dit « about
-        // 2ms » — un pilote qui sonde EEM jusqu'au retour à 00 sort aussitôt.
+        // temporaire est perdue (p. 28). [F] Instantané ici, environ 2 ms selon
+        // la fiche. Mesurer sur carte le délai jusqu'au premier EEM relu à 00.
         if ((cr9346_ & EEM_MASK) == EEM_AUTOLOAD) {
             loadConfig();
             cr9346_ = 0;
@@ -340,7 +358,8 @@ void Ne2000::page3Write(uint8_t reg, uint8_t v) {
     case 0x06: if (cfgWrite) config3_ = uint8_t((config3_ & ~kCfg3W) | (v & kCfg3W)); break;
     // HLTCLK ($09, p. 22) : « R » ou « H » choisissent le mode de mise en veille,
     // seulement sous PWRDN. [F] Le mode 2 (horloge arrêtée) rend les registres
-    // « typically not accessible » : non modélisé, l'écriture est sans effet.
+    // généralement inaccessibles. À vérifier sur NetUSBee en relisant CONFIG0
+    // entre H et R puis après R. Horloge toujours active ici.
     // FMWP ($0C, p. 22-23) : déverrouille l'écriture d'une Flash de BROM ; ni
     // l'EtherNEC ni le NetUSBee n'en portent, sans effet. TEST ($07) : « Do not
     // write ». Le reste est en lecture seule ou réservé.
@@ -352,11 +371,15 @@ void Ne2000::page0Write(uint8_t reg, uint8_t v) {
     switch (reg) {
     case 0x01: pstart_ = v; break;
     case 0x02: pstop_  = v; break;
-    case 0x03: bnry_   = v; break;
+    case 0x03:
+        // [B] DP8390D p. 10 et 20 : avancer BNRY libère les tampons.
+        if (v != bnry_ && !(cr_ & CR_STP)) isr_ &= ~ISR_RST;
+        bnry_ = v;
+        break;
     case 0x04: tpsr_   = v; break;
     case 0x05: tbcr_ = (tbcr_ & 0xFF00) | v; break;
     case 0x06: tbcr_ = (tbcr_ & 0x00FF) | (uint16_t(v) << 8); break;
-    case 0x07: isr_ &= ~v; if (!(isr_ & imr_ & 0x7F)) irq_ = false; break;  // W1C
+    case 0x07: isr_ &= uint8_t(~v | ISR_RST); setIsr(0); break;  // W1C
     case 0x08: rsar_ = (rsar_ & 0xFF00) | v; break;
     case 0x09: rsar_ = (rsar_ & 0x00FF) | (uint16_t(v) << 8); break;
     case 0x0A: rbcr_ = (rbcr_ & 0xFF00) | v; break;
@@ -364,7 +387,7 @@ void Ne2000::page0Write(uint8_t reg, uint8_t v) {
     case 0x0C: rcr_ = v; break;
     case 0x0D: tcr_ = v; break;
     case 0x0E: dcr_ = v; break;
-    case 0x0F: imr_ = v; if (isr_ & imr_ & 0x7F) irq_ = true; break;
+    case 0x0F: imr_ = v; setIsr(0); break;
     default: break;
     }
 }
@@ -391,10 +414,10 @@ void Ne2000::page1Write(uint8_t reg, uint8_t v) {
 //     (DP8390D.pdf, sha256 14476839…) : « If the DMA pointer crosses the Page Stop
 //     Register, it is reset to the Page Start Address. This allows the Remote DMA to
 //     remove packets that have wrapped around to the top of the Receive Buffer Ring. »
-//     Un paquet à cheval sur PSTOP se lit donc d'un seul Remote Read. La fiche ne
-//     distingue pas lecture et écriture : le pointeur est le même ([D] QEMU ne2000.c
-//     ne2000_dma_update enroule aussi les deux). Rien n'enroule si l'anneau est vide
-//     ou inversé (PSTOP ≤ PSTART : registres pas encore programmés).
+//     Un paquet à cheval sur PSTOP se lit donc d'un seul Remote Read. Ce passage
+//     décrit la lecture. [F] Même rebouclage en écriture à vérifier sur
+//     NetUSBee par une écriture de quatre octets à PSTOP·256 − 2 et lecture
+//     de CRDA. Aucun rebouclage si PSTOP ≤ PSTART.
 void Ne2000::advanceRemoteDma() {
     rsar_++;
     if (pstop_ > pstart_ && rsar_ == uint16_t(pstop_ << 8)) rsar_ = uint16_t(pstart_ << 8);
@@ -402,7 +425,8 @@ void Ne2000::advanceRemoteDma() {
 
 // [B] RTL8019AS LS003.8 9346CR, p. 17 : en mode « 9346 programming » (EEM=10),
 // « both the local & remote DMA operation of 8390 are disabled ». [F] La donnée lue
-// au port pendant ce mode n'est pas documentée : 0, sans avance du pointeur.
+// au port reste à mesurer sur carte en préchargeant deux octets distincts
+// avant EEM=10 puis en comparant $10 et CRDA. Ici 0 sans avance du pointeur.
 uint8_t Ne2000::remoteDmaReadByte() {
     if (rbcr_ == 0 || localDmaOff()) return 0;
     uint8_t v = 0;
@@ -428,37 +452,91 @@ void Ne2000::transmit() {
     // [B] DP8390D § 10.3 CR, p. 19 : STP « takes the controller offline, no packets
     // will be received or transmitted » ; « Before the transmit command is given,
     // the STA bit must be set and the STP bit reset. » TXP sous STP n'émet rien.
-    if (cr_ & CR_STP) { cr_ &= ~CR_TXP; return; }
+    if ((cr_ & CR_STP) || localDmaOff()) { cr_ &= ~CR_TXP; return; }
     // [B] DP8390D § 10.3 TSR, p. 24 : « It is cleared when the next transmission is
     // initiated by the host. »
     tsr_ = 0;
     const uint32_t addr = uint32_t(tpsr_) * 256u;
     int len = tbcr_;
-    if (len < 0 || addr + uint32_t(len) > mem_.size()) { cr_ &= ~CR_TXP; return; }
+    if (addr + uint32_t(len) > mem_.size()) { cr_ &= ~CR_TXP; return; }
     // [B] RTL8019AS LS003.8 CONFIG3 PWRDN, p. 22 : en veille, « the RTL8019AS's
     // serial network interface and transceiver are turned off. All network
     // activities are ignored » — la trame ne part pas sur le câble. [F] Ce que le
-    // cœur 8390 signale alors (PTX, CRS) n'est pas écrit : statut normal ici.
-    // [B] Bouclage interne (TCR LB1-0 = 01 ou 10) : la trame ne sort pas de la puce, seul le mode 3 la
-    // met sur le câble (RTL8019AS LS003.8 § 6.6.1, p. 44-45 ; National AN-858, p. 1-3).
-    const uint8_t loop = uint8_t((tcr_ >> 1) & 0x03);
-    const bool internalLoop = loop == 1 || loop == 2;
-    if (backend_ && len > 0 && !poweredDown() && !internalLoop) backend_->send(&mem_[addr], len);
+    // cœur 8390 signale alors (PTX, CRS) reste à mesurer sur carte en lisant
+    // TSR et ISR après TXP en veille. Statut normal ici.
+    // [B] Realtek RTL8019AS LS003.8 (20/08/2000, c6147648…), p. 13 et 44–45.
+    // LS=0 et LB=1/2 rebouclent avant le câble. En mode 3 le retour est
+    // fourni par le réseau virtuel, qui transporte des trames sans FCS.
+    const unsigned loop = loopMode();
+    if (len > 0 && !poweredDown()) {
+        if (loop == 1 || loop == 2) receiveLoop(&mem_[addr], len, !(tcr_ & 1));
+        else if (backend_) {
+            // Le réseau virtuel ne transporte pas les quatre octets de FCS.
+            const int payload = len - ((tcr_ & 1) ? 4 : 0);
+            if (payload > 0) backend_->send(&mem_[addr], payload);
+        }
+    }
     trace("tx", addr, unsigned(len));
     // La DMA locale a lu la trame de TPSR·256 à TPSR·256 + TBCR ([B] DP8390D § 10.5,
-    // p. 27 : A7-A0 partent de 0). [F] Exact au préchargement de la FIFO près.
+    // p. 27 : A7-A0 partent de 0). [F] Préchargement à mesurer sur carte
+    // en comparant CLDA après PTX pour TBCR=60, 61 et 62 à seuil constant.
     clda_ = uint16_t(addr + uint32_t(len));
     cr_ &= ~CR_TXP;                  // TXP retombe : transmission « instantanée »
     tsr_ = TSR_PTX | TSR_ONES;       // ni collision ni sous-débit
     setIsr(ISR_PTX);                 // Packet Transmitted
 }
 
+// [B] DP8390D § 10.3 RCR, p. 25. Même filtre sur le câble et en diagnostic.
+bool Ne2000::acceptsAddress(const uint8_t* f) const {
+    if (!(f[0] & 1)) return (rcr_ & RCR_PRO) || std::memcmp(f, par_, 6) == 0;
+    if (std::all_of(f, f + 6, [](uint8_t b) { return b == 0xFF; })) return rcr_ & RCR_AB;
+    return (rcr_ & RCR_AM) && multicastHit(f);
+}
+
+void Ne2000::receiveLoop(const uint8_t* frame, int len, bool appendFcs) {
+    if (len < (appendFcs ? 6 : 10)) return;
+    // [B] DP8390D § 12 p. 32, test C : une destination refusée masque
+    // l'erreur de CRC, RSR vaut $01. Realtek p. 46, test 3B : ISR=$02.
+    const bool match = acceptsAddress(frame);
+    // [B] LS003.8 § 6.6.1–2 p. 45–46. En bouclage le générateur et
+    // le vérificateur de CRC s'excluent. Le FCS logiciel est inclus dans TBCR.
+    const int dataLen = appendFcs ? len : len - 4;
+    const uint32_t fcs = neost::crc32(frame, dataLen);
+    // Le réseau virtuel ne transporte pas le FCS. Pour une trame venant
+    // du câble, reconstruire un FCS valide et respecter le choix du vérificateur.
+    bool good = (tcr_ & 1) != 0;
+    if (good && !appendFcs) {
+        for (int i = 0; i < 4; ++i)
+            if (frame[dataLen + i] != uint8_t(fcs >> (8 * i))) good = false;
+    }
+
+    // [B] DP8390D (14476839…) § 12 p. 31 et National AN-858 (035e3d9a…)
+    // p. 4, fig. 5–6 : la réception commence en case 0. Seuls les cinq
+    // derniers octets survivent aux trois écritures du compteur.
+    const int count = len + (appendFcs ? 4 : 0);
+    for (int i = count - 5; i < count; ++i)
+        fifo_[i & 7] = i < len ? frame[i] : uint8_t(fcs >> (8 * (i - len)));
+    fifo_[count & 7] = uint8_t(count);
+    fifo_[(count + 1) & 7] = fifo_[(count + 2) & 7] = uint8_t((count >> 8) & 7);
+    fifoPos_ = 0;
+
+    // [B] LS003.8 p. 14 et 46 : RSR.PRX sans ISR.PRX, aucune DMA vers
+    // l'anneau. Même un CRC produit par la puce donne RXE (test 3A).
+    if (!match) { rsr_ = RSR_PRX; return; }
+    rsr_ = uint8_t((good ? RSR_PRX : RSR_CRC) | ((frame[0] & 1) ? RSR_PHY : 0));
+    if (!good) {
+        if (cntr_[1] < kTallyMax) ++cntr_[1];
+        if (cntr_[1] & 0x80) setIsr(ISR_CNT);
+        setIsr(ISR_RXE);
+    }
+}
+
 // [B] DP8390D § 10.9 MAR, p. 29 : l'adresse destination traverse la logique CRC ;
 // les 6 bits de poids fort du CRC, une fois le dernier bit d'adresse entré,
 // désignent un bit FB0-FB63 (MAR0 bits 0-7 = FB0-FB7 … MAR7 = FB56-FB63).
-// CRC Ethernet (polynôme $04C11DB7, registre à 1, bits de chaque octet pris LSB
-// d'abord, sans inversion finale) — [D] même calcul que QEMU ne2000.c
-// (compute_mcast_idx / net_crc32) et Linux 8390.c (make_mc_bits / ether_crc).
+// [B] DP8390D p. 3, FCS Field : polynôme AUTODIN II ($04C11DB7).
+// Prélever les six bits du générateur avant l'inversion finale du FCS.
+// Le banc vérifie la prise FB31 seule pour 01:00:5E:00:00:01.
 bool Ne2000::multicastHit(const uint8_t* dst) const {
     uint32_t crc = 0xFFFFFFFFu;
     for (int i = 0; i < 6; ++i) {
@@ -478,6 +556,8 @@ bool Ne2000::multicastHit(const uint8_t* dst) const {
 // [B] § 10.3 ISR, p. 20 : CNT « Set when MSB of one or more of the Network Tally
 // Counters has been set ».
 void Ne2000::countMissed() {
+    // [B] LS003.8 p. 12 et 14 : un paquet manqué lève aussi RXE.
+    setIsr(ISR_RXE);
     if (cntr_[2] < kTallyMax) ++cntr_[2];
     if (cntr_[2] & 0x80) setIsr(ISR_CNT);
 }
@@ -495,22 +575,13 @@ void Ne2000::deliverFrame(const uint8_t* f, int len) {
     // en mode « 9346 programming », DMA locale coupée (9346CR, p. 17). Rien n'entre.
     if (poweredDown() || localDmaOff()) { trace("rx-off", unsigned(len), config3_); return; }
 
-    // [B] DP8390D § 10.3 RCR, p. 25 — filtre d'adresse :
-    //   · broadcast (destination tout à 1) : accepté si AB ;
-    //   · multicast (bit de groupe, hors broadcast) : si AM ET si le hachage CRC
-    //     tombe sur un bit posé des MAR (§ 10.9, p. 29) ;
-    //   · physique : si PRO, ou égale aux PAR0-5.
-    // Le code acceptait tout broadcast et tout multicast, AB/AM ignorés.
-    // SEP (paquets erronés acceptés) n'a pas de cas : un backend ne livre jamais de
-    // trame à CRC faux ou mal alignée. AR : cf. plus bas.
-    const bool group = (f[0] & 0x01) != 0;
-    const bool bcast = f[0] == 0xFF && f[1] == 0xFF && f[2] == 0xFF
-                    && f[3] == 0xFF && f[4] == 0xFF && f[5] == 0xFF;
-    bool accept;
-    if (bcast)      accept = (rcr_ & RCR_AB) != 0;
-    else if (group) accept = (rcr_ & RCR_AM) != 0 && multicastHit(f);
-    else            accept = (rcr_ & RCR_PRO) != 0 || std::memcmp(f, par_, 6) == 0;
-    if (!accept) {
+    // [B] LS003.8 § 6.6.1 : trafic du câble ignoré en modes 1 et 2.
+    if (const unsigned loop = loopMode()) {
+        if (loop == 3) receiveLoop(f, len, true);
+        return;
+    }
+    const bool group = (f[0] & 1) != 0;
+    if (!acceptsAddress(f)) {
         // Rejet du filtre MAC : tracé — une trame qui disparaît ICI est invisible
         // du pilote ET de l'anneau (chasse CAB/STinG du 2026-08-27).
         trace("rx-macdrop", unsigned(f[0]) << 8 | f[1], unsigned(par_[0]) << 8 | par_[1]);
@@ -524,7 +595,8 @@ void Ne2000::deliverFrame(const uint8_t* f, int len) {
     // d'une trame émise trop courte en livre une. Jusqu'au 2026-11-12, tout runt
     // entrait dans l'anneau. Rejet : [B] DP8390D § 7.0, p. 10 « the DMA is restored
     // by the NIC by reprogramming the DMA starting address pointed to by the Current
-    // Page Register » — d'où CLDA = CURR·256. [F] Ni RSR ni compteur ne bougent.
+    // Page Register » — d'où CLDA = CURR·256. [F] RSR et compteurs inchangés,
+    // à vérifier sur carte avec deux trames de 63 et 64 octets FCS inclus.
     if (len < kMinFrameNoFcs && !(rcr_ & RCR_AR)) {
         if (!(rcr_ & RCR_MON)) clda_ = uint16_t(curr_ << 8);
         trace("rx-runt", unsigned(len), rcr_);
@@ -540,9 +612,10 @@ void Ne2000::deliverFrame(const uint8_t* f, int len) {
         return;
     }
 
-    // Longueur avec en-tête, arrondie à la page (256 octets).
+    // [B] DP8390D § 7 p. 10–11 : le compteur comprend le FCS. L'en-tête
+    // de quatre octets occupe aussi la RAM, sans entrer dans ce compteur.
     const int total = len + 4;
-    const int pages = (total + 255) / 256;
+    const int pages = (4 + total + 255) / 256;
 
     // Place d'écriture : page CURR. Vérifie que la trame ne rattrape NI ne
     // franchit BNRY : le DP8390 compare à chaque frontière de page pendant la
@@ -556,7 +629,7 @@ void Ne2000::deliverFrame(const uint8_t* f, int len) {
     if (freePages == 0) freePages = ringPages;
     if (pages >= freePages) {                            // toucherait/franchirait BNRY
         trace("rx-overflow", unsigned(start), unsigned(bnry_));
-        setIsr(ISR_OVW);                                 // Overwrite Warning : le pilote est prévenu
+        setIsr(ISR_OVW | ISR_RST);                                 // Overwrite Warning : le pilote est prévenu
         rsr_ = uint8_t(RSR_MPA | phy);                   // [B] p. 26 : « lack of receive buffers »
         countMissed();
         return;
@@ -580,7 +653,10 @@ void Ne2000::deliverFrame(const uint8_t* f, int len) {
     };
     for (int i = 0; i < 4; ++i) put(hdr[i]);
     for (int i = 0; i < len; ++i) put(f[i]);
-    // Le reste de la dernière page reste tel quel (zéro-rempli au reset).
+    // [B] DP8390D p. 3 et 10 : le FCS suit les données en mémoire.
+    // Les trames de NetBackend en sont dépourvues, le reconstruire ici.
+    const uint32_t fcs = neost::crc32(f, len);
+    for (int i = 0; i < 4; ++i) put(uint8_t(fcs >> (8 * i)));
 
     // [B] DP8390D § 7.0, p. 10, « Successful reception » : la DMA est ramenée au
     // premier tampon du paquet (CURR) pour y écrire les 4 octets d'en-tête — c'est
@@ -603,13 +679,23 @@ void Ne2000::poll() {
 // -----------------------------------------------------------------------------
 //  Save-state (état RUNTIME ; le backend et le contenu réseau sont hors snapshot).
 // -----------------------------------------------------------------------------
-void Ne2000::serialize(StateArchive& ar) {
+void Ne2000::serialize(StateArchive& ar, bool withFifo) {
     { bool on = enabled_; ar(on); ar.check(on == enabled_, "EtherNEC presence differs from the session"); }
     ar(irq_);
     ar(cr_); ar(isr_); ar(imr_); ar(dcr_); ar(rcr_); ar(tcr_);
+    if (ar.loading()) setIsr(0);
     ar(pstart_); ar(pstop_); ar(bnry_); ar(curr_); ar(tpsr_);
     ar(tbcr_); ar(rsar_); ar(rbcr_);
     ar.arr(par_); ar.arr(mar_);
+    // Comme la RAM de la carte, cette zone garde une taille fixe même
+    // carte absente. La présence est contrôlée indépendamment ci-dessus.
+    if (withFifo) {
+        ar.arr(fifo_); ar(fifoPos_);
+        ar.check(fifoPos_ < 8, "Ne2000: position FIFO invalide");
+    } else if (ar.loading()) {
+        std::memset(fifo_, 0, sizeof fifo_);
+        fifoPos_ = 0;
+    }
     ar(tsr_); ar(rsr_); ar.arr(cntr_);       // registres d'état (2026-11-12)
     // RTL8019AS selon sa fiche (2026-11-12) : CLDA et page 3.
     ar(clda_); ar(cr9346_); ar(bpage_);

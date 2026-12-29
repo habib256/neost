@@ -1,40 +1,43 @@
 # Community 670
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **FloppyCatalog.cpp** (13 connections) — `src/io/FloppyCatalog.cpp`
-- **pickAutoStartProgram()** (7 connections) — `src/io/FloppyCatalog.cpp`
-- **readFloppyCatalog()** (6 connections) — `src/io/FloppyCatalog.cpp`
-- **upper()** (6 connections) — `src/io/FloppyCatalog.cpp`
-- **string** (5 connections)
-- **etherNecDriverOnFloppy()** (4 connections) — `src/io/FloppyCatalog.cpp`
-- **isProgram()** (4 connections) — `src/io/FloppyCatalog.cpp`
-- **isUtility()** (4 connections) — `src/io/FloppyCatalog.cpp`
-- **parseEntry()** (3 connections) — `src/io/FloppyCatalog.cpp`
-- **le16()** (2 connections) — `src/io/FloppyCatalog.cpp`
-- **SectorReader** (2 connections) — `src/io/FloppyCatalog.hpp`
-- **bitset** (1 connections)
+- **.readControl()** (10 connections) — `src/io/Scc.hpp`
+- **.resetChannel()** (8 connections) — `src/io/Scc.hpp`
+- **.doIACK()** (7 connections) — `src/io/Scc.hpp`
+- **SCC — générateur de débit (actualisé le 2026-10-18)** (7 connections) — `docs/HATARI_MAPPING.md`
+- **.resetFull()** (6 connections) — `src/io/Scc.hpp`
+- **.updateRR2()** (4 connections) — `src/io/Scc.hpp`
+- **.setLineIRQ()** (4 connections) — `src/io/Scc.hpp`
+- **SCC Z85C30 (Mega STE)** (4 connections) — `docs/MAME_DIVERGENCES.md`
+- **Scc::processIack()** (2 connections) — `src/io/Scc.cpp`
+- **Scc::reset()** (2 connections) — `src/io/Scc.cpp`
+- **Scc::updateIRQ()** (2 connections) — `src/io/Scc.cpp`
 
 ## Relationships
 
-- [Community 654](Community_654.md) (4 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 684](Community_684.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 555](Community_555.md) (1 shared connections)
+- [Community 625](Community_625.md) (9 shared connections)
+- [Community 818](Community_818.md) (7 shared connections)
+- [Community 24](Community_24.md) (6 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 139](Community_139.md) (2 shared connections)
+- [Community 795](Community_795.md) (1 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FloppyCatalog.cpp`
-- `src/io/FloppyCatalog.hpp`
+- `docs/HATARI_MAPPING.md`
+- `docs/MAME_DIVERGENCES.md`
+- `src/io/Scc.cpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 17 (40%)
+- INFERRED: 26 (60%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -372,7 +372,8 @@ public:
 
     // Save-state : état interne du cœur Moira (registres, prefetch, horloge, IPL, flags)
     // + les compteurs de timing du wrapper. Symétrique save/load (cf. StateArchive).
-    void serialize(StateArchive& ar, bool hasDspStreamWord = true, bool hasV102Cpu = true);
+    void serialize(StateArchive& ar, bool hasDspStreamWord = true, bool hasV102Cpu = true,
+                   bool hasDspHalfClock = true);
 
     // --- Débogueur : breakpoints PC (réutilise le conteneur Guards de Moira) --------
     // Sémantique « break-before » : l'exécution s'arrête AVANT d'exécuter l'instruction

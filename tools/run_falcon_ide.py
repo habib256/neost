@@ -5,9 +5,9 @@ Trois juges, sur des images générées ici (aucun outil externe) :
   1. cartouche de diagnostic : le 68030 relâche RESET- par le PSG (IOA7), lit IDENTIFY
      en mots et en longs, attend l'IRQ sur GPIP5 du MFP, écrit puis relit un secteur ;
   2. TOS 4.04 (privé, facultatif) exécute le secteur racine amorçable du maître IDE ;
-  3. EmuTOS 512k (libre) monte la partition FAT16 du maître en C: et y lance AUTO\\FIDE.PRG.
+  3. EmuTOS 512k (libre) monte les volumes FAT16 (AHDI et MBR) en C: et y lance AUTO\\FIDE.PRG.
 
-L'image est le support PHYSIQUE (ordre ATA, octet pair sur DD7-0) : le volume, construit
+L'image AHDI est le support PHYSIQUE (ordre ATA, octet pair sur DD7-0) : le volume, construit
 dans l'ordre où le 68030 le voit, est retourné par paires d'octets avant d'être écrit,
 comme le serait un disque formaté par un Falcon (cf. src/io/FalconIde.hpp).
 """
@@ -106,6 +106,18 @@ def ide_disk(files: dict, boot_code: bytes = b"", part_sectors: int = 16384) -> 
     total = 2 + part_sectors
     logical = root_sector(total, 2, part_sectors, boot_code) + bytes(512) + fat16_volume(part_sectors, files)
     return swap_pairs(logical)
+
+
+def mbr_disk(files: dict) -> bytes:
+    """Une partition DOS FAT16 de type 04h au LBA 63, sans pilote Atari."""
+    start, sectors = 63, 16384
+    disk = bytearray(start * 512)
+    struct.pack_into("<B3sB3sII", disk, 446, 0x80, bytes((1, 1, 0)), 4,
+                     bytes((254, 255, 255)), start, sectors)
+    volume = bytearray(fat16_volume(sectors, files))
+    struct.pack_into("<I", volume, 28, start)  # secteurs cachés du BPB
+    disk[510:512] = volume[510:512] = bytes((0x55, 0xAA))
+    return bytes(disk + volume)
 
 
 def probe_cart(sectors: int) -> bytes:
@@ -306,24 +318,26 @@ def main() -> int:
         # 3. EmuTOS 512k : C: sur la partition FAT16, AUTO\FIDE.PRG.
         if args.emutos.is_file():
             disk = d / "emutos.raw"
-            disk.write_bytes(ide_disk(files))
-            r = run([*base(args.emutos), "--ide", disk, "--frames", "1500",
-                     "--probe", f"auto={MARKER:x}:4", "--probe-every", "100",
-                     "--probe", "drvbits=4c2:4"])
-            out = r.stdout + r.stderr
-            got, drv = probed(out, "auto"), probed(out, "drvbits")
-            if r.returncode or got != GOOD or not drv or not (drv & 4):
-                print(f"FALCON IDE FAIL: EmuTOS AUTO marker {got if got is None else hex(got)}, "
-                      f"_drvbits {drv if drv is None else hex(drv)}\n{r.stderr[-2000:]}", file=sys.stderr)
-                failures += 1
-            elif "Falcon IDE: 1 partition(s) detected" not in out:
-                print("FALCON IDE FAIL: the partition of the drive-order image was not counted "
-                      "for GEMDOS", file=sys.stderr)
-                failures += 1
-            else:
-                print(f"FALCON IDE PASS: EmuTOS 512k mounted C: from the IDE master "
-                      f"(_drvbits ${drv:08X}) and ran C:\\AUTO\\FIDE.PRG; one partition counted "
-                      "for GEMDOS", flush=True)
+            dos = mbr_disk(files)
+            for label, image in (("AHDI", ide_disk(files)), ("MBR", dos),
+                                 ("word-swapped MBR", swap_pairs(dos))):
+                disk.write_bytes(image)
+                r = run([*base(args.emutos), "--ide", disk, "--frames", "1500",
+                         "--probe", f"auto={MARKER:x}:4", "--probe-every", "100",
+                         "--probe", "drvbits=4c2:4"])
+                out = r.stdout + r.stderr
+                got, drv = probed(out, "auto"), probed(out, "drvbits")
+                if r.returncode or got != GOOD or not drv or not (drv & 4):
+                    print(f"FALCON IDE FAIL: EmuTOS {label} AUTO marker {got}, "
+                          f"_drvbits {drv}\n{r.stderr[-2000:]}", file=sys.stderr)
+                    failures += 1
+                elif "Falcon IDE: 1 partition(s) detected" not in out:
+                    print(f"FALCON IDE FAIL: {label} partition not counted for GEMDOS", file=sys.stderr)
+                    failures += 1
+                else:
+                    print(f"FALCON IDE PASS: EmuTOS 512k mounted {label} on C: "
+                          f"(_drvbits ${drv:08X}) and ran C:\\AUTO\\FIDE.PRG; one partition "
+                          "counted for GEMDOS", flush=True)
         else:
             print(f"FALCON IDE SKIP: {args.emutos.name} missing (EmuTOS case)")
     return 1 if failures else 0

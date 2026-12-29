@@ -1,13 +1,12 @@
 # Cpu68k
 
-> God node · 398 connections · `src/core/Cpu68k.hpp`
+> God node · 345 connections · `src/core/Cpu68k.hpp`
 
 **Community:** [Community 27](Community_27.md)
 
 ## Connections by Relation
 
 ### contains
-- Cpu68k.hpp `EXTRACTED`
 - Cpu68k.hpp `EXTRACTED`
 - AtcLine `EXTRACTED`
 - BreakCompare `EXTRACTED`
@@ -29,16 +28,14 @@
 ### method
 - .run() `EXTRACTED`
 - Regs030 `EXTRACTED`
-- Regs030 `EXTRACTED`
 - .reg() `EXTRACTED`
 - .setReg() `EXTRACTED`
 - .setSr() `EXTRACTED`
 - .addBusWaitCycles() `EXTRACTED`
 - ArchState `EXTRACTED`
 - .disassemble() `EXTRACTED`
-- .activate() `EXTRACTED`
 - .serialize() `EXTRACTED`
-- ArchState `EXTRACTED`
+- .activate() `EXTRACTED`
 - .setBreakpoint() `EXTRACTED`
 - .busClockNow() `EXTRACTED`
 - .inRun() `EXTRACTED`
@@ -47,12 +44,14 @@
 - .breakpointCondition() `EXTRACTED`
 - .normalizeWatchRange() `EXTRACTED`
 - .parseCore() `EXTRACTED`
-- *…and 198 more `method` connection(s) not listed (lowest-degree first to go)*
+- Cpu68k::addAciaWaitCycles() `EXTRACTED`
+- .addPsgWaitCycles() `EXTRACTED`
+- *…and 144 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - appInit() `INFERRED`
-- .serializeState() `INFERRED`
 - .reset() `INFERRED`
+- .serializeState() `INFERRED`
 - main() `INFERRED`
 - runDueFrames() `INFERRED`
 - testTosImageLoad() `INFERRED`
@@ -69,8 +68,8 @@
 - .stepInstruction() `INFERRED`
 - logState() `INFERRED`
 - Machine::onHbl() `INFERRED`
-- .loadStateBody_() `INFERRED`
-- *…and 144 more `references` connection(s) not listed (lowest-degree first to go)*
+- Machine::wireCrossbar() `INFERRED`
+- *…and 146 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **ComposeStats** (9 connections) — `src/core/HeatMapView.hpp`
+- **ComposeStats** (8 connections) — `src/core/HeatMapView.hpp`
 - **missingDetail** (1 connections) — `src/core/HeatMapView.hpp`
 - **pagesSkipped** (1 connections) — `src/core/HeatMapView.hpp`
 - **pageVisits** (1 connections) — `src/core/HeatMapView.hpp`
@@ -14,8 +14,8 @@
 
 ## Relationships
 
-- [Community 207](Community_207.md) (2 shared connections)
 - [Community 18](Community_18.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
@@ -23,7 +23,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

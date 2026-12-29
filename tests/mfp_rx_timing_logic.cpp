@@ -48,7 +48,7 @@ int testMfpRxTiming() {
     int64_t live = 0;
     sched.setLiveClock([&] { return live; });
     sched.setCallback(Scheduler::SERIAL_RX, [&] { mfp.onSerialRxEvent(); });
-    // Défaut 9600 8N1 : un callback servi en retard doit garder la phase du fil.
+    mfp.write8(0xFFFA29, 0x88); // 9600 8N1 : un callback servi en retard doit garder la phase du fil.
     for (int i=0; i<128; ++i) mfp.receiveByte(uint8_t(i));
     for (int i=1; i<=70; ++i) {
         const int64_t expected = (neost::pacing::kCpuHzInt*10*i + 9599)/9600;
@@ -76,6 +76,7 @@ int testMfpRxTiming() {
         Scheduler clock; Mfp serial; serial.setScheduler(&clock);
         const int64_t longTime = neost::pacing::kCpuHzInt * 1000;
         clock.setLiveClock([&] { return longTime; });
+        serial.write8(0xFFFA29, 0x88); // 8N1
         serial.receiveByte(1);
         eq("échéance après 1000 secondes", clock.nextDue(),
            longTime + (neost::pacing::kCpuHzInt*10+9599)/9600);
