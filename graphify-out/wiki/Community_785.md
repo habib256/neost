@@ -1,10 +1,11 @@
 # Community 785
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **FalconAudio** (15 connections) — `src/core/AudioMix.hpp`
+- **FalconAudio** (14 connections) — `src/core/AudioMix.hpp`
+- **Crossbar** (2 connections) — `src/core/AudioMix.hpp`
 - **function** (1 connections)
 - **audioIn** (1 connections) — `src/core/AudioMix.hpp`
 - **crossbar** (1 connections) — `src/core/AudioMix.hpp`
@@ -15,10 +16,10 @@
 
 ## Relationships
 
-- [Community 67](Community_67.md) (3 shared connections)
 - [Community 94](Community_94.md) (2 shared connections)
+- [Community 96](Community_96.md) (2 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
 - [Community 711](Community_711.md) (1 shared connections)
 
 ## Source Files

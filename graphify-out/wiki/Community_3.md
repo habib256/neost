@@ -1,62 +1,58 @@
 # Community 3
 
-> 54 nodes
+> 77 nodes
 
 ## Key Concepts
 
-- **.code()** (77 connections) — `tools/run_falcon_dsp.py`
-- **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
-- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
-- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
-- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
-- **make_spec512_test.py** (9 connections) — `tools/make_spec512_test.py`
-- **make_vblank_test.py** (8 connections) — `tools/make_vblank_test.py`
-- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
-- **w()** (5 connections) — `tools/make_vblank_test.py`
-- **delay()** (4 connections) — `tools/make_blankline_test.py`
-- **relative()** (4 connections) — `tools/make_blankline_test.py`
-- **w()** (4 connections) — `tools/make_poll_entry_test.py`
-- **w()** (4 connections) — `tools/make_poll_test.py`
-- **w()** (4 connections) — `tools/make_respulse_test.py`
-- **delay()** (4 connections) — `tools/make_vblank_test.py`
-- **relative()** (4 connections) — `tools/make_vblank_test.py`
-- **label()** (3 connections) — `tools/make_blankline_test.py`
-- **w()** (3 connections) — `tools/make_blankline_test.py`
-- **dbra()** (3 connections) — `tools/make_freqswitch_test.py`
-- **w()** (3 connections) — `tools/make_freqswitch_test.py`
-- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
-- **dbra()** (3 connections) — `tools/make_poll_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_test.py`
-- **dbra()** (3 connections) — `tools/make_respulse_test.py`
-- *... and 29 more nodes in this community*
+- **MeasurementCases** (48 connections) — `tools/check_compare_titles.py`
+- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
+- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
+- **read_smf()** (10 connections) — `tools/midi_compare.py`
+- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
+- **parse()** (10 connections) — `tools/midi_simplify.py`
+- **.smf()** (9 connections) — `tools/check_compare_titles.py`
+- **build()** (9 connections) — `tools/midi_simplify.py`
+- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
+- **compare()** (8 connections) — `tools/midi_compare.py`
+- **read_log()** (7 connections) — `tools/midi_compare.py`
+- **wr_vlq()** (7 connections) — `tools/midi_compare.py`
+- **main()** (7 connections) — `tools/midi_simplify.py`
+- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
+- **.assert_sound_option_rejected()** (6 connections) — `tools/check_compare_titles.py`
+- **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
+- **smf_track_events()** (6 connections) — `tools/midi_compare.py`
+- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
+- **.test_simplifier_keeps_trailing_rest()** (5 connections) — `tools/check_compare_titles.py`
+- **main()** (5 connections) — `tools/midi_compare.py`
+- **rd_vlq()** (5 connections) — `tools/midi_compare.py`
+- **smf_tracks()** (5 connections) — `tools/midi_compare.py`
+- **to_smf()** (5 connections) — `tools/midi_compare.py`
+- **clamp_tempo()** (5 connections) — `tools/midi_simplify.py`
+- **short_name()** (5 connections) — `tools/midi_simplify.py`
+- *... and 52 more nodes in this community*
 
 ## Relationships
 
-- [Community 735](Community_735.md) (54 shared connections)
-- [Community 118](Community_118.md) (11 shared connections)
-- [Community 546](Community_546.md) (7 shared connections)
-- [Community 108](Community_108.md) (4 shared connections)
-- [Community 424](Community_424.md) (2 shared connections)
-- [Community 771](Community_771.md) (2 shared connections)
-- [Community 875](Community_875.md) (1 shared connections)
-- [Community 864](Community_864.md) (1 shared connections)
+- [Community 546](Community_546.md) (15 shared connections)
+- [Community 549](Community_549.md) (14 shared connections)
+- [Community 735](Community_735.md) (7 shared connections)
+- [Community 37](Community_37.md) (4 shared connections)
+- [Community 268](Community_268.md) (2 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_blankline_test.py`
-- `tools/make_freqswitch_test.py`
-- `tools/make_poll_entry_test.py`
-- `tools/make_poll_test.py`
-- `tools/make_respulse_test.py`
-- `tools/make_spec512_test.py`
-- `tools/make_vblank_test.py`
-- `tools/run_falcon_dsp.py`
+- `tools/check_compare_titles.py`
+- `tools/midi_compare.py`
+- `tools/midi_simplify.py`
+- `tools/run_disk_campaign.py`
 
 ## Audit Trail
 
-- EXTRACTED: 94 (55%)
-- INFERRED: 76 (45%)
+- EXTRACTED: 189 (97%)
+- INFERRED: 6 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,37 +1,34 @@
 # Community 720
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
-- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
-- **headless_failed()** (6 connections) — `tools/run_hatari_suite.py`
-- **run_case()** (6 connections) — `tools/run_hatari_suite.py`
-- **run_console_case()** (6 connections) — `tools/run_hatari_suite.py`
-- **run_serial_case()** (6 connections) — `tools/run_hatari_suite.py`
-- **main()** (4 connections) — `tools/run_hatari_suite.py`
-- **expected_lines()** (3 connections) — `tools/run_hatari_suite.py`
-- **CompletedProcess** (2 connections)
-- **Path** (2 connections)
-- **Le headless a-t-il échoué ? Son code de sortie était ignoré : une capture…** (1 connections) — `tools/run_hatari_suite.py`
-- **serial/ : le programme émet sur son port, l'octet qui sort doit égaler…** (1 connections) — `tools/run_hatari_suite.py`
+- **SystemVariable** (7 connections) — `src/core/HeatMapView.hpp`
+- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
+- **testSystemVariables()** (5 connections) — `tests/heatmapview_logic.cpp`
+- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
+- **addr** (1 connections) — `src/core/HeatMapView.hpp`
+- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **name** (1 connections) — `src/core/HeatMapView.hpp`
+- **what** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 546](Community_546.md) (6 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 614](Community_614.md) (2 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_hatari_suite.py`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
+- `tests/heatmapview_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (88%)
+- INFERRED: 2 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,11 +1,12 @@
 # Community 382
 
-> 22 nodes
+> 26 nodes
 
 ## Key Concepts
 
 - **Steem SSE 4.2.1 (SVN r1514) contre NeoST et Hatari : MFP, interruptions, 68000, blitter** (16 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **STEEM_DIVERGENCES.md** (11 connections) — `docs/STEEM_DIVERGENCES.md`
+- **STEEM_DIVERGENCES.md** (12 connections) — `docs/STEEM_DIVERGENCES.md`
+- **son_fdc_ikbd.md** (5 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - **Steem SSE, second témoin** (5 connections) — `docs/STEEM_DIVERGENCES.md`
 - **mfp_cpu_blitter.md** (2 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 - **video.md** (2 connections) — `docs/archive/steem-4.2.1/video.md`
@@ -23,29 +24,33 @@
 - **8. STOP qui efface S : PC empilé** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 - **9. Bus error : 4 cycles de plus dans Steem** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 - **Écarté : déjà tranché, ou sans apport** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **B. CONCORDANCES STEEM + NEOST CONTRE HATARI (déjà tranchées, renfort [D])** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- **C. DÉJÀ TRANCHÉ OU SANS SUITE** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- **Steem SSE 4.2.1 (r1514) ↔ NeoST ↔ Hatari 36a8acf0 — son, disquette, clavier (2026-12-12)** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - **Corrigé dans NeoST** (1 connections) — `docs/STEEM_DIVERGENCES.md`
 - **À instruire** (1 connections) — `docs/STEEM_DIVERGENCES.md`
-- **Écarté** (1 connections) — `docs/STEEM_DIVERGENCES.md`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 232](Community_232.md) (5 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 232](Community_232.md) (6 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 561](Community_561.md) (1 shared connections)
 - [Community 486](Community_486.md) (1 shared connections)
 - [Community 161](Community_161.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 561](Community_561.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
 - [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/STEEM_DIVERGENCES.md`
 - `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - `docs/archive/steem-4.2.1/video.md`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (100%)
+- EXTRACTED: 37 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

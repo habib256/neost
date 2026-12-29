@@ -1,42 +1,36 @@
 # Community 653
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Spectrum512.cpp** (42 connections) — `src/util/Spectrum512.cpp`
-- **render()** (9 connections) — `src/util/Spectrum512.cpp`
-- **refineIndices()** (8 connections) — `src/util/Spectrum512.cpp`
-- **latticePoints()** (7 connections) — `src/util/Spectrum512.cpp`
-- **formatTable()** (5 connections) — `src/util/Spectrum512.cpp`
-- **levelColor()** (5 connections) — `src/util/Spectrum512.cpp`
-- **pixelIndex()** (5 connections) — `src/util/Spectrum512.cpp`
-- **scaledLevel()** (5 connections) — `src/util/Spectrum512.cpp`
-- **formatSlot()** (4 connections) — `src/util/Spectrum512.cpp`
-- **levelToByte()** (4 connections) — `src/util/Spectrum512.cpp`
-- **expandPlanes()** (3 connections) — `src/util/Spectrum512.cpp`
-- **unpackSteLevel()** (3 connections) — `src/util/Spectrum512.cpp`
-- **PlaneBytes** (3 connections) — `src/util/Spectrum512.cpp`
+- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
+- **hog_prg()** (8 connections) — `tools/check_hog_park.py`
+- **main()** (7 connections) — `tools/check_hog_park.py`
+- **run()** (5 connections) — `tools/check_hog_park.py`
+- **hashes()** (2 connections) — `tools/check_hog_park.py`
+- **Path** (2 connections)
+- **mvb()** (1 connections) — `tools/check_hog_park.py`
+- **mvl()** (1 connections) — `tools/check_hog_park.py`
+- **mvw()** (1 connections) — `tools/check_hog_park.py`
+- **check()** (1 connections) — `tools/check_hog_park.py`
+- **CompletedProcess** (1 connections)
+- **PRG superviseur : blit HOG xcount×ycount mots, puis compteur en $600.** (1 connections) — `tools/check_hog_park.py`
 
 ## Relationships
 
-- [Community 150](Community_150.md) (20 shared connections)
-- [Community 557](Community_557.md) (11 shared connections)
-- [Community 842](Community_842.md) (11 shared connections)
-- [Community 621](Community_621.md) (5 shared connections)
-- [Community 843](Community_843.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 890](Community_890.md) (1 shared connections)
+- [Community 546](Community_546.md) (7 shared connections)
+- [Community 735](Community_735.md) (2 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Spectrum512.cpp`
+- `tools/check_hog_park.py`
 
 ## Audit Trail
 
-- EXTRACTED: 73 (94%)
-- INFERRED: 5 (6%)
+- EXTRACTED: 25 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

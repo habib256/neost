@@ -1,25 +1,23 @@
 # Community 895
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
-- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
-- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
-- **saved** (1 connections) — `src/core/Bus.cpp`
+- **retro_set_input_state()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_input_state_t** (1 connections)
 
 ## Relationships
 
-- [Community 876](Community_876.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

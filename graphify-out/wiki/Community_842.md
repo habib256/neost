@@ -1,34 +1,26 @@
 # Community 842
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Picture** (10 connections)
-- **encodeSpc()** (9 connections) — `src/util/Spectrum512.cpp`
-- **vector** (9 connections)
-- **encodeSpu()** (8 connections) — `src/util/Spectrum512.cpp`
-- **appendWord()** (4 connections) — `src/util/Spectrum512.cpp`
-- **compressPlanes()** (4 connections) — `src/util/Spectrum512.cpp`
-- **isEnhanced()** (4 connections) — `src/util/Spectrum512.cpp`
+- **Clip** (4 connections) — `src/core/NatFeats.hpp`
+- **Closed** (1 connections) — `src/core/NatFeats.hpp`
+- **Read** (1 connections) — `src/core/NatFeats.hpp`
+- **Write** (1 connections) — `src/core/NatFeats.hpp`
 
 ## Relationships
 
-- [Community 653](Community_653.md) (11 shared connections)
-- [Community 557](Community_557.md) (8 shared connections)
-- [Community 150](Community_150.md) (4 shared connections)
-- [Community 207](Community_207.md) (1 shared connections)
-- [Community 621](Community_621.md) (1 shared connections)
-- [Community 843](Community_843.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Spectrum512.cpp`
+- `src/core/NatFeats.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (81%)
-- INFERRED: 7 (19%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

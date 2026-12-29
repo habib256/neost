@@ -1,6 +1,6 @@
 # Community 668
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **currentVideo()** (7 connections) — `src/web/main_web.cpp`
 - **deliverScreenshot()** (5 connections) — `src/web/main_web.cpp`
 - **neost_screenshot()** (4 connections) — `src/web/main_web.cpp`
+- **Plein écran WASM : zoom adaptatif (2026-08-11)** (4 connections) — `CHANGELOG.md`
 - **displaySize()** (3 connections) — `src/web/main_web.cpp`
 - **syncCanvasSize()** (3 connections) — `src/web/main_web.cpp`
 - **updateMouseScale()** (3 connections) — `src/web/main_web.cpp`
@@ -23,17 +24,19 @@
 
 - [Community 68](Community_68.md) (11 shared connections)
 - [Community 609](Community_609.md) (2 shared connections)
+- [Community 377](Community_377.md) (2 shared connections)
 - [Community 568](Community_568.md) (1 shared connections)
-- [Community 377](Community_377.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 33 (89%)
+- INFERRED: 4 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

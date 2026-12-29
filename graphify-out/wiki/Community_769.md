@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **RegionSpan** (11 connections) — `src/core/HeatMapView.hpp`
+- **RegionSpan** (10 connections) — `src/core/HeatMapView.hpp`
 - **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
 - **base** (1 connections) — `src/core/HeatMapView.hpp`
 - **base2** (1 connections) — `src/core/HeatMapView.hpp`
@@ -17,7 +17,7 @@
 ## Relationships
 
 - [Community 18](Community_18.md) (2 shared connections)
-- [Community 207](Community_207.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
@@ -25,7 +25,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

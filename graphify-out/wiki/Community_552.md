@@ -1,49 +1,38 @@
 # Community 552
 
-> 18 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Ne2000.cpp** (35 connections) — `src/io/Ne2000.cpp`
-- **.readReg()** (7 connections) — `src/io/Ne2000.hpp`
-- **.writeReg()** (7 connections) — `src/io/Ne2000.hpp`
-- **.page3Write()** (4 connections) — `src/io/Ne2000.hpp`
-- **.cartRead()** (3 connections) — `src/io/Ne2000.hpp`
-- **.loadConfig()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page0Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page0Write()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page1Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page1Write()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page3Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::powerUpConfig()** (3 connections) — `src/io/Ne2000.cpp`
-- **.remoteDmaReadByte()** (2 connections) — `src/io/Ne2000.hpp`
-- **.transmit()** (2 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::advanceRemoteDma()** (2 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::loadConfig()** (2 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::loadProm()** (2 connections) — `src/io/Ne2000.cpp`
+- **Image** (10 connections) — `src/util/WorkstationStarter.hpp`
+- **Index** (9 connections) — `src/util/WorkstationStarter.hpp`
+- **string** (2 connections)
+- **vector** (1 connections)
+- **crc32** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **fvdiSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **mintSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **offset** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **resolution** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **size** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **theme** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **archive** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **archiveSize** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **images** (1 connections) — `src/util/WorkstationStarter.hpp`
 
 ## Relationships
 
-- [Community 89](Community_89.md) (17 shared connections)
-- [Community 689](Community_689.md) (9 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 779](Community_779.md) (3 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 876](Community_876.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/io/Ne2000.hpp`
+- `src/util/WorkstationStarter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (82%)
-- INFERRED: 12 (18%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

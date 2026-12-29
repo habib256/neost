@@ -1,47 +1,40 @@
 # Community 592
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
-- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
-- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
-- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **emscripten** (2 connections)
-- **mman** (1 connections)
-- **pthread** (1 connections)
-- **ucontext** (1 connections)
+- **Rig** (17 connections) — `tests/ikbd_held_logic.cpp`
+- **.save()** (4 connections) — `tests/ikbd_held_logic.cpp`
+- **vector** (3 connections)
+- **.has()** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **.lastMouseHeader()** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **out** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_held_logic.cpp`
 
 ## Relationships
 
-- [Community 65](Community_65.md) (7 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 64](Community_64.md) (2 shared connections)
-- [Community 903](Community_903.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 891](Community_891.md) (1 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 579](Community_579.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `tests/ikbd_held_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 20 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

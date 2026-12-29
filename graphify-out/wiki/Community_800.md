@@ -1,32 +1,26 @@
 # Community 800
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Regs** (11 connections) — `src/core/M68kOperand.hpp`
-- **indexValue()** (4 connections) — `src/core/M68kOperand.cpp`
-- **a** (1 connections) — `src/core/M68kOperand.hpp`
-- **cpu030** (1 connections) — `src/core/M68kOperand.hpp`
-- **d** (1 connections) — `src/core/M68kOperand.hpp`
-- **sr** (1 connections) — `src/core/M68kOperand.hpp`
+- **Réception synchrone du 68901 sur ST et STE** (4 connections) — `docs/MFP_SYNC_MEASUREMENT.md`
+- **MFP_SYNC_MEASUREMENT.md** (3 connections) — `docs/MFP_SYNC_MEASUREMENT.md`
+- **Ce que les manuels permettent de décider** (1 connections) — `docs/MFP_SYNC_MEASUREMENT.md`
+- **Contrôle dans NeoST** (1 connections) — `docs/MFP_SYNC_MEASUREMENT.md`
+- **Relever les registres** (1 connections) — `docs/MFP_SYNC_MEASUREMENT.md`
 
 ## Relationships
 
-- [Community 175](Community_175.md) (4 shared connections)
-- [Community 354](Community_354.md) (2 shared connections)
-- [Community 680](Community_680.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 232](Community_232.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/M68kOperand.cpp`
-- `src/core/M68kOperand.hpp`
+- `docs/MFP_SYNC_MEASUREMENT.md`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

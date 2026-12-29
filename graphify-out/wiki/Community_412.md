@@ -1,36 +1,42 @@
 # Community 412
 
-> 15 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Mode** (15 connections) — `src/core/M68kOperand.hpp`
-- **AbsL** (1 connections) — `src/core/M68kOperand.hpp`
-- **AbsW** (1 connections) — `src/core/M68kOperand.hpp`
-- **AddrReg** (1 connections) — `src/core/M68kOperand.hpp`
-- **DataReg** (1 connections) — `src/core/M68kOperand.hpp`
-- **Disp** (1 connections) — `src/core/M68kOperand.hpp`
-- **Imm** (1 connections) — `src/core/M68kOperand.hpp`
-- **Ind** (1 connections) — `src/core/M68kOperand.hpp`
-- **Index** (1 connections) — `src/core/M68kOperand.hpp`
-- **Other** (1 connections) — `src/core/M68kOperand.hpp`
-- **PcDisp** (1 connections) — `src/core/M68kOperand.hpp`
-- **PcIndex** (1 connections) — `src/core/M68kOperand.hpp`
-- **PostInc** (1 connections) — `src/core/M68kOperand.hpp`
-- **PreDec** (1 connections) — `src/core/M68kOperand.hpp`
-- **Target** (1 connections) — `src/core/M68kOperand.hpp`
+- **Sector** (22 connections) — `src/io/StxImage.hpp`
+- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
+- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
+- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
+- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **pData** (1 connections) — `src/io/StxImage.hpp`
+- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
+- **pTiming** (1 connections) — `src/io/StxImage.hpp`
+- **readTime** (1 connections) — `src/io/StxImage.hpp`
+- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
+- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
+- **sttDataLength** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 354](Community_354.md) (1 shared connections)
+- [Community 152](Community_152.md) (2 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/M68kOperand.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 22 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

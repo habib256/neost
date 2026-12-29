@@ -1,44 +1,48 @@
 # Community 467
 
-> 21 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Stats** (23 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **map** (1 connections)
-- **classes** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **cycleMatch** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devCrbRearm** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devIllegalCycles** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devOriOmr** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devShfd** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devSsiNormalFs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **hostEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **insns** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **interrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **longInterrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **mismatchClasses** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **mismatching** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **runs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **ssiEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stoppedMode1** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stoppedSwiWaitStop** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stoppedUndefined** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stuck** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **testHostFrontend()** (12 connections) — `tests/host_frontend_logic.cpp`
+- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
+- **KeyGate** (8 connections) — `src/gui/StKeys.hpp`
+- **shortMessageLength()** (4 connections) — `src/audio/MidiMessageParser.hpp`
+- **MenuInputGate** (3 connections) — `src/gui/NavRepeat.hpp`
+- **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
+- **.release()** (3 connections) — `src/gui/StKeys.hpp`
+- **dataBytesFor()** (3 connections) — `src/audio/MidiMessageParser.hpp`
+- **.hold()** (2 connections) — `src/gui/StKeys.hpp`
+- **.keep()** (2 connections) — `src/gui/StKeys.hpp`
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **blocked_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **holding_** (1 connections) — `src/gui/StKeys.hpp`
+- **kept_** (1 connections) — `src/gui/StKeys.hpp`
 
 ## Relationships
 
-- [Community 799](Community_799.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 220](Community_220.md) (3 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 727](Community_727.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/dsp_lockstep/dsp_lockstep.cpp`
+- `src/audio/MidiMessageParser.hpp`
+- `src/gui/NavRepeat.hpp`
+- `src/gui/StKeys.hpp`
+- `tests/host_frontend_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 19 (51%)
+- INFERRED: 18 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

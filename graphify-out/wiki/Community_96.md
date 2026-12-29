@@ -1,65 +1,78 @@
 # Community 96
 
-> 78 nodes
+> 231 nodes
 
 ## Key Concepts
 
-- **Fdc.hpp** (50 connections) — `src/io/Fdc.hpp`
+- **algorithm** (196 connections)
+- **Bus.hpp** (115 connections) — `src/core/Bus.hpp`
+- **filesystem** (109 connections)
+- **fstream** (67 connections)
+- **TestTemp.hpp** (63 connections) — `tests/TestTemp.hpp`
+- **Scheduler.hpp** (60 connections) — `src/core/Scheduler.hpp`
+- **YM2149.hpp** (49 connections) — `src/core/YM2149.hpp`
 - **Fdc.hpp** (49 connections) — `src/io/Fdc.hpp`
-- **fdc_written_marks_logic.cpp** (17 connections) — `tests/fdc_written_marks_logic.cpp`
-- **stx_deleted_track_logic.cpp** (17 connections) — `tests/stx_deleted_track_logic.cpp`
-- **fdc_sector_size_switch_logic.cpp** (16 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **fdc_track_id_location_logic.cpp** (15 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **WrittenTrack.hpp** (12 connections) — `src/io/WrittenTrack.hpp`
-- **set** (8 connections)
-- **testStxDeletedTrack()** (7 connections) — `tests/stx_deleted_track_logic.cpp`
-- **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **testFdcTrackIdLocation()** (6 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **testFdcWrittenMarks()** (6 connections) — `tests/fdc_written_marks_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **Bus** (4 connections) — `src/io/Fdc.hpp`
-- **Mfp** (4 connections) — `src/io/Fdc.hpp`
-- **YM2149** (4 connections) — `src/io/Fdc.hpp`
-- **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.Fdc()** (4 connections) — `src/io/Fdc.hpp`
-- **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sourceImage()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **trackImage()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **crc16()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- *... and 53 more nodes in this community*
+- **Cpu68k.hpp** (41 connections) — `src/core/Cpu68k.hpp`
+- **chrono** (38 connections)
+- **ipf_image_logic.cpp** (29 connections) — `tests/ipf_image_logic.cpp`
+- **gemdos_content_logic.cpp** (25 connections) — `tests/gemdos_content_logic.cpp`
+- **map** (25 connections)
+- **stx_absent_track_logic.cpp** (24 connections) — `tests/stx_absent_track_logic.cpp`
+- **GemdosHd.hpp** (24 connections) — `src/io/GemdosHd.hpp`
+- **DmaSound.hpp** (22 connections) — `src/core/DmaSound.hpp`
+- **Crc32.hpp** (22 connections) — `src/util/Crc32.hpp`
+- **cdrom_logic.cpp** (19 connections) — `tests/cdrom_logic.cpp`
+- **Acsi.hpp** (19 connections) — `src/io/Acsi.hpp`
+- **stx_sector_dam_logic.cpp** (19 connections) — `tests/stx_sector_dam_logic.cpp`
+- **state_lost_logic.cpp** (19 connections) — `tests/state_lost_logic.cpp`
+- **unistd** (19 connections)
+- **fdc_timing_logic.cpp** (18 connections) — `tests/fdc_timing_logic.cpp`
+- **falcon_ide_logic.cpp** (18 connections) — `tests/falcon_ide_logic.cpp`
+- **AudioMix.hpp** (18 connections) — `src/core/AudioMix.hpp`
+- *... and 206 more nodes in this community*
 
 ## Relationships
 
-- [Community 899](Community_899.md) (54 shared connections)
-- [Community 67](Community_67.md) (15 shared connections)
-- [Community 12](Community_12.md) (13 shared connections)
-- [Community 9](Community_9.md) (5 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 897](Community_897.md) (4 shared connections)
-- [Community 596](Community_596.md) (3 shared connections)
-- [Community 721](Community_721.md) (3 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 194](Community_194.md) (2 shared connections)
-- [Community 256](Community_256.md) (2 shared connections)
-- [Community 302](Community_302.md) (2 shared connections)
+- [Community 899](Community_899.md) (270 shared connections)
+- [Community 67](Community_67.md) (203 shared connections)
+- [Community 9](Community_9.md) (35 shared connections)
+- [Community 593](Community_593.md) (33 shared connections)
+- [Community 757](Community_757.md) (30 shared connections)
+- [Community 14](Community_14.md) (28 shared connections)
+- [Community 103](Community_103.md) (19 shared connections)
+- [Community 20](Community_20.md) (16 shared connections)
+- [Community 78](Community_78.md) (12 shared connections)
+- [Community 430](Community_430.md) (11 shared connections)
+- [Community 13](Community_13.md) (10 shared connections)
+- [Community 302](Community_302.md) (10 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.cpp`
+- `src/audio/Audio.cpp`
+- `src/core/AudioMix.cpp`
+- `src/core/AudioMix.hpp`
+- `src/core/Blitter.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/PsgAdcTap.hpp`
+- `src/core/Scheduler.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/FalconIde.hpp`
 - `src/io/Fdc.hpp`
-- `src/io/WrittenTrack.hpp`
-- `tests/fdc_sector_size_switch_logic.cpp`
-- `tests/fdc_track_id_location_logic.cpp`
-- `tests/fdc_written_marks_logic.cpp`
-- `tests/stx_deleted_track_logic.cpp`
+- `src/io/GemdosContent.hpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Scu.hpp`
+- `src/io/StePads.hpp`
+- `src/io/StxImage.hpp`
+- `src/io/TtScsi.cpp`
+- `src/io/UltraSatan.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 220 (98%)
-- INFERRED: 5 (2%)
+- EXTRACTED: 1633 (99%)
+- INFERRED: 24 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

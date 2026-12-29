@@ -1,60 +1,60 @@
 # Community 102
 
-> 38 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **Rtc** (65 connections) — `src/io/Rtc.hpp`
-- **Rtc.cpp** (20 connections) — `src/io/Rtc.cpp`
-- **.advanceWholeSeconds()** (8 connections) — `src/io/Rtc.hpp`
-- **.loadDateTime()** (6 connections) — `src/io/Rtc.hpp`
-- **.setDigits()** (6 connections) — `src/io/Rtc.hpp`
-- **.setHour24()** (6 connections) — `src/io/Rtc.hpp`
-- **.catchUp()** (5 connections) — `src/io/Rtc.hpp`
-- **Rtc::getDateTime()** (5 connections) — `src/io/Rtc.cpp`
-- **.hour24()** (4 connections) — `src/io/Rtc.hpp`
-- **.rebaseClock()** (4 connections) — `src/io/Rtc.hpp`
-- **.setFalconCalendar()** (4 connections) — `src/io/Rtc.hpp`
-- **Rtc::tickOneSecond()** (4 connections) — `src/io/Rtc.cpp`
-- **DateTime** (4 connections)
-- **.advanceDays()** (3 connections) — `src/io/Rtc.hpp`
-- **.catchUp()** (3 connections) — `src/io/Rtc.hpp`
-- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
-- **Rtc::catchUp()** (3 connections) — `src/io/Rtc.cpp`
-- **Rtc::initFromHostTime()** (3 connections) — `src/io/Rtc.cpp`
-- **Rtc::subsecondTicks()** (3 connections) — `src/io/Rtc.cpp`
-- **Rtc::hour24()** (2 connections) — `src/io/Rtc.cpp`
-- **function** (2 connections)
-- **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
-- **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
-- **.hour24()** (1 connections) — `src/io/Rtc.hpp`
-- **.initFromHostTime()** (1 connections) — `src/io/Rtc.hpp`
-- *... and 13 more nodes in this community*
+- **StxImage** (75 connections) — `src/io/StxImage.hpp`
+- **CompanionContents** (7 connections) — `src/io/StxImage.hpp`
+- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
+- **string** (7 connections)
+- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
+- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
+- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
+- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
+- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
+- **.hostCompanion()** (3 connections) — `src/io/StxImage.hpp`
+- **.adoptCompanion()** (2 connections) — `src/io/StxImage.hpp`
+- **.parseStt()** (2 connections) — `src/io/StxImage.hpp`
+- **shared_ptr** (2 connections)
+- **Positionnement : un cœur ST qui n'est pas Hatari** (2 connections) — `docs/LIBRETRO.md`
+- **.sides()** (1 connections) — `src/io/StxImage.hpp`
+- **.tracksPerSide()** (1 connections) — `src/io/StxImage.hpp`
+- **.revision()** (1 connections) — `src/io/StxImage.hpp`
+- **.tracksCount()** (1 connections) — `src/io/StxImage.hpp`
+- **.valid()** (1 connections) — `src/io/StxImage.hpp`
+- **deque** (1 connections)
+- **string** (1 connections)
+- **unique_ptr** (1 connections)
+- **buf_** (1 connections) — `src/io/StxImage.hpp`
+- **captures_** (1 connections) — `src/io/StxImage.hpp`
+- **bytes** (1 connections) — `src/io/StxImage.hpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 283](Community_283.md) (20 shared connections)
-- [Community 136](Community_136.md) (8 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 124](Community_124.md) (4 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 418](Community_418.md) (2 shared connections)
-- [Community 53](Community_53.md) (1 shared connections)
-- [Community 795](Community_795.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 677](Community_677.md) (1 shared connections)
-- [Community 850](Community_850.md) (1 shared connections)
+- [Community 245](Community_245.md) (28 shared connections)
+- [Community 152](Community_152.md) (5 shared connections)
+- [Community 674](Community_674.md) (4 shared connections)
+- [Community 57](Community_57.md) (2 shared connections)
+- [Community 594](Community_594.md) (2 shared connections)
+- [Community 96](Community_96.md) (1 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
+- [Community 747](Community_747.md) (1 shared connections)
+- [Community 634](Community_634.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 502](Community_502.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Rtc.cpp`
-- `src/io/Rtc.hpp`
+- `docs/LIBRETRO.md`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 84 (74%)
-- INFERRED: 30 (26%)
+- EXTRACTED: 93 (87%)
+- INFERRED: 14 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

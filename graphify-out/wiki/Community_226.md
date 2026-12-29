@@ -5,8 +5,8 @@
 ## Key Concepts
 
 - **TosLanguage.cpp** (19 connections) — `src/core/TosLanguage.cpp`
-- **KeyLegend** (9 connections) — `src/core/TosLanguage.hpp`
 - **tosKeyboardCountry()** (9 connections) — `src/core/TosLanguage.cpp`
+- **KeyLegend** (8 connections) — `src/core/TosLanguage.hpp`
 - **activeKeyTables()** (5 connections) — `src/core/TosLanguage.cpp`
 - **followTos()** (5 connections) — `src/gui/StKeysSymbolic.cpp`
 - **vector** (5 connections)
@@ -27,15 +27,14 @@
 
 ## Relationships
 
-- [Community 67](Community_67.md) (5 shared connections)
-- [Community 418](Community_418.md) (5 shared connections)
+- [Community 193](Community_193.md) (5 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
 - [Community 404](Community_404.md) (2 shared connections)
+- [Community 96](Community_96.md) (2 shared connections)
 - [Community 663](Community_663.md) (1 shared connections)
 - [Community 141](Community_141.md) (1 shared connections)
 - [Community 538](Community_538.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 596](Community_596.md) (1 shared connections)
-- [Community 897](Community_897.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 45 (87%)
-- INFERRED: 7 (13%)
+- EXTRACTED: 44 (86%)
+- INFERRED: 7 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

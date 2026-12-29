@@ -1,27 +1,26 @@
 # Community 820
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Insn** (6 connections) — `src/core/DisasmNav.hpp`
-- **data** (1 connections) — `src/core/DisasmNav.hpp`
-- **len** (1 connections) — `src/core/DisasmNav.hpp`
-- **likely** (1 connections) — `src/core/DisasmNav.hpp`
-- **valid** (1 connections) — `src/core/DisasmNav.hpp`
+- **SCI du DSP56001 sur Falcon030** (5 connections) — `docs/DSP56001_SCI.md`
+- **Comparaison différentielle** (1 connections) — `docs/DSP56001_SCI.md`
+- **Dix vérifications du 29 décembre 2026** (1 connections) — `docs/DSP56001_SCI.md`
+- **Sonde sur Falcon de série** (1 connections) — `docs/DSP56001_SCI.md`
 
 ## Relationships
 
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DisasmNav.hpp`
+- `docs/DSP56001_SCI.md`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

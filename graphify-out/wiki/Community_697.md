@@ -4,34 +4,32 @@
 
 ## Key Concepts
 
-- **AviWriter.cpp** (13 connections) — `src/util/AviWriter.cpp`
-- **.put()** (8 connections) — `src/util/AviWriter.hpp`
-- **.u32()** (6 connections) — `src/util/AviWriter.hpp`
-- **.chunk()** (5 connections) — `src/util/AviWriter.hpp`
-- **.video()** (5 connections) — `src/util/AviWriter.hpp`
-- **AviWriter::close()** (5 connections) — `src/util/AviWriter.cpp`
-- **AviWriter::header()** (5 connections) — `src/util/AviWriter.cpp`
-- **.u16()** (4 connections) — `src/util/AviWriter.hpp`
-- **size_t** (4 connections)
+- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
+- **matchMachinePreset()** (8 connections) — `src/core/MachinePresets.cpp`
+- **MachinePreset** (8 connections)
+- **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
+- **presetHasFpuSocket()** (4 connections) — `src/core/MachinePresets.cpp`
+- **findMachinePreset()** (3 connections) — `src/core/MachinePresets.cpp`
+- **machinePresets()** (3 connections) — `src/core/MachinePresets.cpp`
+- **size_t** (3 connections)
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 325](Community_325.md) (9 shared connections)
-- [Community 867](Community_867.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 193](Community_193.md) (6 shared connections)
+- [Community 418](Community_418.md) (5 shared connections)
+- [Community 472](Community_472.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/AviWriter.cpp`
-- `src/util/AviWriter.hpp`
+- `src/core/MachinePresets.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (83%)
-- INFERRED: 6 (17%)
+- EXTRACTED: 27 (87%)
+- INFERRED: 4 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

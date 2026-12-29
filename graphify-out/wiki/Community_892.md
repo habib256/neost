@@ -1,28 +1,24 @@
 # Community 892
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Audio::Audio()** (4 connections) — `src/audio/Audio.cpp`
-- **.stop()** (2 connections) — `src/audio/Audio.hpp`
-- **DmaSound** (1 connections)
-- **YM2149** (1 connections)
+- **retro_set_video_refresh()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_video_refresh_t** (1 connections)
 
 ## Relationships
 
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.cpp`
-- `src/audio/Audio.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 2 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

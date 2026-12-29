@@ -4,23 +4,22 @@
 
 ## Key Concepts
 
-- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
-- **file** (1 connections) — `src/android/AndroidRoms.hpp`
-- **label** (1 connections) — `src/android/AndroidRoms.hpp`
-- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
+- **PictureShape** (4 connections) — `src/core/Framing.hpp`
+- **label** (1 connections) — `src/core/Framing.hpp`
+- **ratio** (1 connections) — `src/core/Framing.hpp`
+- **tip** (1 connections) — `src/core/Framing.hpp`
 
 ## Relationships
 
-- [Community 418](Community_418.md) (1 shared connections)
-- [Community 571](Community_571.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
+- `src/core/Framing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,30 +1,25 @@
 # Community 878
 
-> 6 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **MidiAcia.hpp** (13 connections) — `src/io/MidiAcia.hpp`
-- **ACIA_IRQ** (1 connections) — `src/io/MidiAcia.cpp`
-- **ACIA_OVRN** (1 connections) — `src/io/MidiAcia.cpp`
-- **ACIA_PE** (1 connections) — `src/io/MidiAcia.cpp`
-- **ACIA_RDRF** (1 connections) — `src/io/MidiAcia.cpp`
-- **ACIA_TDRE** (1 connections) — `src/io/MidiAcia.cpp`
+- **LLE ou HLE : à quel niveau NeoST émule chaque partie** (4 connections) — `docs/LLE_HLE.md`
+- **Classer une partie** (1 connections) — `docs/LLE_HLE.md`
+- **L'échelle** (1 connections) — `docs/LLE_HLE.md`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/MidiAcia.cpp`
-- `src/io/MidiAcia.hpp`
+- `docs/LLE_HLE.md`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

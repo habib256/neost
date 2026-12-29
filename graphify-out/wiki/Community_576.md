@@ -1,50 +1,45 @@
 # Community 576
 
-> 15 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **MediaScan.cpp** (20 connections) — `src/io/MediaScan.cpp`
-- **areSiblingImages()** (10 connections) — `src/io/MediaScan.cpp`
-- **string** (9 connections)
-- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
-- **sameGameOtherDisk()** (7 connections) — `src/io/MediaScan.cpp`
-- **gameDisks()** (6 connections) — `src/io/MediaScan.cpp`
-- **groupLibraryDisks()** (6 connections) — `src/io/MediaScan.cpp`
-- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
-- **lowerOf()** (5 connections) — `src/io/MediaScan.cpp`
-- **diskMarker()** (4 connections) — `src/io/MediaScan.cpp`
-- **size_t** (4 connections)
-- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
-- **diskIndexToken()** (3 connections) — `src/io/MediaScan.cpp`
-- **vector** (3 connections)
-- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
+- **Workstation** (10 connections) — `src/Workstation.hpp`
+- **.setNovaEnabled()** (8 connections) — `src/core/Bus.hpp`
+- **.configure()** (8 connections) — `src/Workstation.hpp`
+- **string** (1 connections)
+- **Machine** (1 connections)
+- **Options** (1 connections)
+- **clipboard** (1 connections) — `src/Workstation.hpp`
+- **ethernet** (1 connections) — `src/Workstation.hpp`
+- **hostfs** (1 connections) — `src/Workstation.hpp`
+- **hostfsWrite** (1 connections) — `src/Workstation.hpp`
+- **natfeats** (1 connections) — `src/Workstation.hpp`
+- **nova** (1 connections) — `src/Workstation.hpp`
+- **vdi** (1 connections) — `src/Workstation.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (7 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
-- [Community 634](Community_634.md) (1 shared connections)
-- [Community 377](Community_377.md) (1 shared connections)
-- [Community 711](Community_711.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 585](Community_585.md) (1 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 418](Community_418.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/AndroidMenu.cpp`
-- `src/io/MediaScan.cpp`
+- `src/Workstation.hpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (83%)
-- INFERRED: 10 (17%)
+- EXTRACTED: 14 (58%)
+- INFERRED: 10 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

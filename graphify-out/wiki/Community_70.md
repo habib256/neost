@@ -1,17 +1,20 @@
 # Community 70
 
-> 28 nodes
+> 35 nodes
 
 ## Key Concepts
 
 - **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
 - **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
+- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
 - **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
 - **.send()** (4 connections) — `tests/selftest_logic.cpp`
 - **Scheduler** (4 connections)
 - **Bus** (3 connections)
 - **.poke16()** (2 connections) — `tests/selftest_logic.cpp`
 - **.peek16()** (2 connections) — `tests/selftest_logic.cpp`
+- **.setStart()** (2 connections) — `tests/selftest_logic.cpp`
+- **.setEnd()** (2 connections) — `tests/selftest_logic.cpp`
 - **.setMode()** (2 connections) — `tests/selftest_logic.cpp`
 - **.setDmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
 - **.dmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
@@ -21,25 +24,22 @@
 - **bus** (1 connections) — `tests/selftest_logic.cpp`
 - **sched** (1 connections) — `tests/selftest_logic.cpp`
 - **Blitter** (1 connections)
+- **DmaSound** (1 connections)
 - **Fdc** (1 connections)
 - **Ikbd** (1 connections)
 - **YM2149** (1 connections)
 - **bus** (1 connections) — `tests/selftest_logic.cpp`
-- **fdc** (1 connections) — `tests/selftest_logic.cpp`
-- **mfp** (1 connections) — `tests/selftest_logic.cpp`
-- **psg** (1 connections) — `tests/selftest_logic.cpp`
-- **sched** (1 connections) — `tests/selftest_logic.cpp`
-- *... and 3 more nodes in this community*
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 13](Community_13.md) (4 shared connections)
 - [Community 505](Community_505.md) (4 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
 - [Community 756](Community_756.md) (3 shared connections)
 - [Community 363](Community_363.md) (3 shared connections)
 - [Community 244](Community_244.md) (2 shared connections)
 - [Community 20](Community_20.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
 
 ## Source Files
 
@@ -47,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 42 (88%)
-- INFERRED: 6 (12%)
+- EXTRACTED: 51 (86%)
+- INFERRED: 8 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

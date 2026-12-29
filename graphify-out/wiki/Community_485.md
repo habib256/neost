@@ -1,35 +1,39 @@
 # Community 485
 
-> 12 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
-- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
-- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttFastRam** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttHd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- **UiCommand** (11 connections) — `src/gui/InfoWindows.hpp`
+- **drawCommandPalette()** (7 connections) — `src/gui/HelpWindows.cpp`
+- **lower()** (4 connections) — `src/gui/HelpWindows.cpp`
+- **rank()** (4 connections) — `src/gui/HelpWindows.cpp`
+- **string** (2 connections)
+- **vector** (1 connections)
+- **function** (1 connections)
+- **string** (1 connections)
+- **checked** (1 connections) — `src/gui/InfoWindows.hpp`
+- **enabled** (1 connections) — `src/gui/InfoWindows.hpp`
+- **group** (1 connections) — `src/gui/InfoWindows.hpp`
+- **keys** (1 connections) — `src/gui/InfoWindows.hpp`
+- **label** (1 connections) — `src/gui/InfoWindows.hpp`
+- **run** (1 connections) — `src/gui/InfoWindows.hpp`
 
 ## Relationships
 
-- [Community 571](Community_571.md) (7 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
+- `src/gui/HelpWindows.cpp`
+- `src/gui/InfoWindows.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,38 +1,29 @@
 # Community 750
 
-> 10 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
-- **.hostRxPending()** (5 connections) — `src/io/Mfp.hpp`
-- **Mfp** (3 connections)
-- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
-- **.rxRoom()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
-- **size_t** (2 connections)
-- **lines_** (1 connections) — `src/net/HayesModem.cpp`
+- **Port hôte du DSP56001 sur Falcon030** (5 connections) — `docs/DSP56001_HI.md`
+- **Contrôle différentiel** (2 connections) — `docs/DSP56001_HI.md`
+- **Dix vérifications du 29 décembre 2026** (2 connections) — `docs/DSP56001_HI.md`
+- **Points restant à mesurer** (1 connections) — `docs/DSP56001_HI.md`
+- **Rejouer une graine isolée** (1 connections) — `docs/DSP56001_HI.md`
+- **Sonde du port hôte** (1 connections) — `docs/DSP56001_HI.md`
 
 ## Relationships
 
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 505](Community_505.md) (3 shared connections)
-- [Community 290](Community_290.md) (2 shared connections)
-- [Community 120](Community_120.md) (1 shared connections)
-- [Community 509](Community_509.md) (1 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Mfp.hpp`
-- `src/net/HayesModem.cpp`
+- `docs/DSP56001_HI.md`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (71%)
-- INFERRED: 6 (29%)
+- EXTRACTED: 6 (86%)
+- INFERRED: 1 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

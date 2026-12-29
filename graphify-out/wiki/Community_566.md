@@ -1,16 +1,19 @@
 # Community 566
 
-> 17 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Sci** (17 connections) — `src/io/Dsp56001Core.hpp`
+- **Sci** (20 connections) — `src/io/Dsp56001Core.hpp`
 - **anchor** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **breakPending** (1 connections) — `src/io/Dsp56001Core.hpp`
 - **idleArmed** (1 connections) — `src/io/Dsp56001Core.hpp`
 - **next** (1 connections) — `src/io/Dsp56001Core.hpp`
 - **preamble** (1 connections) — `src/io/Dsp56001Core.hpp`
 - **rxIdleAt** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **rxInFlight** (1 connections) — `src/io/Dsp56001Core.hpp`
 - **rxQuietFrom** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **rxStartAt** (1 connections) — `src/io/Dsp56001Core.hpp`
 - **srx** (1 connections) — `src/io/Dsp56001Core.hpp`
 - **ssrRead** (1 connections) — `src/io/Dsp56001Core.hpp`
 - **stx** (1 connections) — `src/io/Dsp56001Core.hpp`
@@ -32,7 +35,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 20 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

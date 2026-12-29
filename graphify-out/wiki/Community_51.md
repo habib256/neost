@@ -1,10 +1,9 @@
 # Community 51
 
-> 105 nodes
+> 108 nodes
 
 ## Key Concepts
 
-- **shutil** (149 connections)
 - **run_stcpu_shifter.py** (28 connections) — `tools/run_stcpu_shifter.py`
 - **P** (26 connections) — `tools/make_stcpu_rom.py`
 - **run_stcpu_lines.py** (22 connections) — `tools/run_stcpu_lines.py`
@@ -29,22 +28,23 @@
 - **build()** (8 connections) — `tools/make_stcpu_raster.py`
 - **verdict()** (8 connections) — `tools/run_stcpu_lines.py`
 - **read_ppm()** (8 connections) — `tools/run_stcpu_raster.py`
-- *... and 80 more nodes in this community*
+- **build()** (7 connections) — `tools/build_stcpu_bench.py`
+- *... and 83 more nodes in this community*
 
 ## Relationships
 
-- [Community 546](Community_546.md) (73 shared connections)
-- [Community 614](Community_614.md) (38 shared connections)
-- [Community 37](Community_37.md) (29 shared connections)
-- [Community 735](Community_735.md) (18 shared connections)
-- [Community 562](Community_562.md) (18 shared connections)
-- [Community 565](Community_565.md) (14 shared connections)
-- [Community 424](Community_424.md) (13 shared connections)
-- [Community 549](Community_549.md) (12 shared connections)
-- [Community 39](Community_39.md) (9 shared connections)
-- [Community 696](Community_696.md) (5 shared connections)
-- [Community 319](Community_319.md) (4 shared connections)
-- [Community 200](Community_200.md) (4 shared connections)
+- [Community 546](Community_546.md) (72 shared connections)
+- [Community 37](Community_37.md) (20 shared connections)
+- [Community 549](Community_549.md) (19 shared connections)
+- [Community 735](Community_735.md) (19 shared connections)
+- [Community 39](Community_39.md) (11 shared connections)
+- [Community 565](Community_565.md) (5 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 628](Community_628.md) (1 shared connections)
+- [Community 614](Community_614.md) (1 shared connections)
+- [Community 143](Community_143.md) (1 shared connections)
 
 ## Source Files
 
@@ -67,8 +67,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 497 (98%)
-- INFERRED: 11 (2%)
+- EXTRACTED: 371 (97%)
+- INFERRED: 12 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,29 +1,24 @@
 # Community 890
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Random** (5 connections) — `src/util/Spectrum512.cpp`
-- **Pirates : l'écart d'intro est un tirage au hasard (2026-11-04)** (2 connections) — `CHANGELOG.md`
-- **.next()** (1 connections) — `src/util/Spectrum512.cpp`
-- **state** (1 connections) — `src/util/Spectrum512.cpp`
+- **retro_set_audio_sample_batch()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_audio_sample_batch_t** (1 connections)
 
 ## Relationships
 
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/util/Spectrum512.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (67%)
-- INFERRED: 2 (33%)
+- EXTRACTED: 2 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

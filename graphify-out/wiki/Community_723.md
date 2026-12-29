@@ -1,36 +1,29 @@
 # Community 723
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **case_ikbd_real_mouse()** (8 connections) — `tools/run_libretro.py`
-- **case_ikbd_state_modes()** (7 connections) — `tools/run_libretro.py`
-- **put_ikbd_rom()** (7 connections) — `tools/run_libretro.py`
-- **ikbd_rom()** (6 connections) — `tools/run_libretro.py`
-- **case_ikbd_netplay()** (5 connections) — `tools/run_libretro.py`
-- **moved()** (1 connections) — `tools/run_libretro.py`
-- **white()** (1 connections) — `tools/run_libretro.py`
-- **follow()** (1 connections) — `tools/run_libretro.py`
-- **Pose la ROM dans system/neost du bac à sable (créé par sandbox).** (1 connections) — `tools/run_libretro.py`
-- **Vrai 6301 : la souris relative déplace le pointeur GEM (image changée), rejouée…** (1 connections) — `tools/run_libretro.py`
-- **États et changement de mode : l'état du vrai 6301 est dans l'état sauvegardé…** (1 connections) — `tools/run_libretro.py`
-- **Netplay : l'hôte joue avec le vrai 6301 ; l'invité, réglé en simulé mais avec…** (1 connections) — `tools/run_libretro.py`
+- **Phase** (8 connections) — `src/WorkstationBoot.hpp`
+- **Alert** (1 connections) — `src/WorkstationBoot.hpp`
+- **Confirm** (1 connections) — `src/WorkstationBoot.hpp`
+- **Idle** (1 connections) — `src/WorkstationBoot.hpp`
+- **Keys** (1 connections) — `src/WorkstationBoot.hpp`
+- **NoAlert** (1 connections) — `src/WorkstationBoot.hpp`
+- **NoAnswer** (1 connections) — `src/WorkstationBoot.hpp`
+- **Waiting** (1 connections) — `src/WorkstationBoot.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (9 shared connections)
-- [Community 394](Community_394.md) (2 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/WorkstationBoot.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

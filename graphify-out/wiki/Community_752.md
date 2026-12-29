@@ -1,37 +1,35 @@
 # Community 752
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
 - **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
-- **.lmcYmFactor()** (3 connections) — `src/core/DmaSound.hpp`
-- **3.4 Son — YM2149, DMA STE, Microwire** (3 connections) — `TODO.md`
-- **.addMfpWaitCycles()** (2 connections) — `src/core/Cpu68k.hpp`
+- **.addMfpWaitCycles()** (4 connections) — `src/core/Cpu68k.hpp`
 - **3.2 MFP 68901** (2 connections) — `TODO.md`
+- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (2 connections) — `TODO.md`
 - **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
-- **3.3 Blitter** (1 connections) — `TODO.md`
 - **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (1 connections) — `TODO.md`
 - **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 13](Community_13.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
-- [Community 673](Community_673.md) (1 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 - [Community 237](Community_237.md) (1 shared connections)
 
 ## Source Files
 
 - `TODO.md`
 - `src/core/Cpu68k.hpp`
-- `src/core/DmaSound.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (71%)
-- INFERRED: 4 (29%)
+- EXTRACTED: 9 (69%)
+- INFERRED: 4 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

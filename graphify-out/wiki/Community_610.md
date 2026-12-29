@@ -12,8 +12,8 @@
 - **decode()** (8 connections) — `src/io/IpfImage.cpp`
 - **decodeCtRawTrack()** (8 connections) — `src/io/IpfImage.cpp`
 - **findSectors()** (8 connections) — `src/io/IpfImage.cpp`
-- **crc32()** (7 connections) — `src/io/IpfImage.cpp`
 - **readDataField()** (7 connections) — `src/io/IpfImage.cpp`
+- **crc32()** (6 connections) — `src/io/IpfImage.cpp`
 - **decodeRevolutions()** (6 connections) — `src/io/IpfImage.cpp`
 - **expandCapture()** (6 connections) — `src/io/IpfImage.cpp`
 - **decodeDensity()** (5 connections) — `src/io/IpfImage.cpp`
@@ -36,13 +36,12 @@
 - [Community 426](Community_426.md) (11 shared connections)
 - [Community 366](Community_366.md) (5 shared connections)
 - [Community 657](Community_657.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
+- [Community 96](Community_96.md) (3 shared connections)
 - [Community 67](Community_67.md) (3 shared connections)
 - [Community 238](Community_238.md) (2 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
 - [Community 267](Community_267.md) (1 shared connections)
 - [Community 235](Community_235.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
@@ -51,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 106 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 106 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

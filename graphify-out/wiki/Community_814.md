@@ -1,30 +1,31 @@
 # Community 814
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Fault** (7 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::lastFault()** (3 connections) — `src/core/Cpu68k.cpp`
-- **addr** (1 connections) — `src/core/Cpu68k.hpp`
-- **pc** (1 connections) — `src/core/Cpu68k.hpp`
-- **valid** (1 connections) — `src/core/Cpu68k.hpp`
-- **vector** (1 connections) — `src/core/Cpu68k.hpp`
-- **write** (1 connections) — `src/core/Cpu68k.hpp`
+- **.refreshModemInputs()** (8 connections) — `src/io/Scc.hpp`
+- **.setDcdInput()** (4 connections) — `src/io/Scc.hpp`
+- **.setSdlcSink()** (4 connections) — `src/io/Scc.hpp`
+- **.setSerialSink()** (4 connections) — `src/io/Scc.hpp`
+- **function** (2 connections)
 
 ## Relationships
 
-- [Community 27](Community_27.md) (3 shared connections)
+- [Community 625](Community_625.md) (4 shared connections)
+- [Community 818](Community_818.md) (4 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 139](Community_139.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (59%)
+- INFERRED: 7 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---
