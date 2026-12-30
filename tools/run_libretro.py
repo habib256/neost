@@ -6117,17 +6117,23 @@ def case_load_unload_cycles(module, work):
             c.lib.retro_deinit()
             c.lib.retro_init()
     cycle(3)
-    fds, heap = _fd_count(), _live_heap_kb()
-    cycle(12)
-    fds2, heap2 = _fd_count(), _live_heap_kb()
+    fds = _fd_count()
+    # Le tas oscille par paliers de 2,7 Mio d'un tour à l'autre, sans tendance (cause non trouvée ; 360 chargements relevés sous macOS le
+    # 2026-12-30 : 8 à 16 Mio). Une fuite relève aussi le minimum : comparer ceux des quatre premiers et des quatre
+    # derniers tours, distants de 48 chargements : la marge de 4 Mio voit une perte de 85 Kio par chargement.
+    heaps = []
+    for _ in range(12):
+        cycle(1)
+        heaps.append(_live_heap_kb())
+    fds2 = _fd_count()
     assert fds == fds2, f"file descriptors {fds} -> {fds2}"
-    # Une Machine pèse plusieurs Mio (RAM, tampons vidéo) : une fuite par chargement
-    # dépasserait de loin cette marge sur 72 chargements. Sous ASan, la quarantaine garde
-    # les blocs rendus : le tas vivant n'y dit rien.
-    asan = "ASAN_OPTIONS" in os.environ
-    if heap is not None and heap2 is not None and not asan:
-        assert heap2 - heap < 4096, f"live heap grew by {heap2 - heap} KiB over 72 loads"
-    return f"72 loads: {fds} fds before and after, live heap {heap} -> {heap2} KiB"
+    # Sous ASan, la quarantaine garde les blocs rendus : le tas vivant n'y dit rien.
+    if None in heaps:
+        return f"72 loads: {fds} fds before and after, live heap not measured"
+    heap, heap2 = min(heaps[:4]), min(heaps[-4:])
+    if "ASAN_OPTIONS" not in os.environ:
+        assert heap2 - heap < 4096, f"live heap floor grew by {heap2 - heap} KiB over 48 loads"
+    return f"72 loads: {fds} fds before and after, live heap floor {heap} -> {heap2} KiB"
 
 
 # Cas limites à la frontière du frontend.
