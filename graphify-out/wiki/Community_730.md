@@ -1,39 +1,36 @@
 # Community 730
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **runToward()** (13 connections) — `src/core/BeamInspect.cpp`
-- **RunStop** (5 connections) — `src/core/BeamInspect.hpp`
-- **reached()** (4 connections) — `src/core/BeamInspect.cpp`
-- **string** (1 connections)
-- **List** (1 connections)
-- **Machine** (1 connections)
-- **reason** (1 connections) — `src/core/BeamInspect.hpp`
+- **NfClipboard.hpp** (8 connections) — `src/gui/NfClipboard.hpp`
+- **nfclipboard_mac.mm** (5 connections) — `tests/nfclipboard_mac.mm`
+- **connectNfClipboard()** (4 connections) — `src/gui/NfClipboard.hpp`
+- **appkit** (3 connections)
+- **GLFWwindow** (2 connections) — `src/gui/NfClipboard.hpp`
+- **NfClipboard_mac.mm** (2 connections) — `src/gui/NfClipboard_mac.mm`
+- **NSPasteboard** (1 connections) — `src/gui/NfClipboard.hpp`
+- **NatFeats** (1 connections)
 
 ## Relationships
 
-- [Community 416](Community_416.md) (3 shared connections)
-- [Community 728](Community_728.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 732](Community_732.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 96](Community_96.md) (2 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
-- `src/core/BeamInspect.hpp`
+- `src/gui/NfClipboard.hpp`
+- `src/gui/NfClipboard_mac.mm`
+- `tests/nfclipboard_mac.mm`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (65%)
-- INFERRED: 7 (35%)
+- EXTRACTED: 16 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -15,6 +15,9 @@
 //   HRM    = Atari TT030 Hardware Reference Manual, juin 1990 (sha256 93c17bee…), pages du PDF.
 //   SCH TT = schéma TT030/32 C301762-001 (cartouche du 7 mai 1990, sha256 e9c28f0e…).
 //   SCH MS = schéma Mega STE rév. 2 (avril 1990, sha256 db281030…).
+//   PAT    = Atari, vecteurs de test du SCU du projet UXE, « UXE V », 6 janvier 1988 (archive ASIC
+//            de C. Zietz, 4080_UXE_MCU/SCU/REVA/SCU.PAT) : prédécesseur, mêmes huit registres dans
+//            le même ordre, à une autre adresse ($FFFFC160). Seul, il ne vaut pas pour le TT.
 //  [B] SCH MS f. 8, U801, et SCH TT f. 6, U605 : la même puce « TTSCU » dans les deux machines.
 //  [B] SPEC, « Interrupt controller » : carte des registres, un masque pour les sources
 //      système, un autre pour les entrées XVIRQ1-7 du VME, tout masqué à la remise à zéro.
@@ -38,19 +41,23 @@
 class Scu {
 public:
     // Registres SCU aux adresses IMPAIRES $FF8E01-$FF8E0F (le reste = void).
-    // [B] SPEC : adresses xxFF8E01 à xxFF8E0F, dans cet ordre. Elle dit des deux registres
-    //     d'état « Inverse of the actual state » avant masque ; NeoST, comme Hatari, rend
-    //     l'état direct (1 = demande). [F] Tranché par : $FF8E03 lu au repos sur la machine.
+    // [B] SPEC : adresses xxFF8E01 à xxFF8E0F, dans cet ordre. Les deux registres d'état donnent
+    //     l'« Inverse of the actual state » avant masque : l'inverse du niveau des broches, qui
+    //     sont actives à l'état bas, donc 1 = demande. PAT, la puce dont SPEC reprend la carte,
+    //     le montre : sept entrées à 1 (repos) → « READ 00 », sept entrées à 0 → « READ FE ».
+    // [B] SPEC : bit 0 des deux masques et de l'état VME câblé à 0 (« XXXX XXX0 »), bit 0 de
+    //     l'état système à 1 (« XXXX XXX1 ») ; PAT : masque écrit $FF, relu « FE ».
+    //     [D] Hatari scu_vme.c @ 36a8acf0 relit l'octet tel quel : écart voulu.
     uint8_t read8(uint32_t addr) const {
         switch (addr & 0x0F) {
-            case 0x01: return sysIntMask;
-            case 0x03: return sysIntState;     // statut (lecture seule)
+            case 0x01: return sysIntMask & 0xFE;
+            case 0x03: return sysIntState | 0x01;  // statut (lecture seule)
             case 0x05: return sysInterrupter;
             case 0x07: return vmeInterrupter;
-            case 0x09: return gpr1;            // général ; reset = 0x01 (cf. ci-dessous)
+            case 0x09: return gpr1;            // général
             case 0x0B: return gpr2;
-            case 0x0D: return vmeIntMask;
-            case 0x0F: return vmeIntState;     // statut (lecture seule)
+            case 0x0D: return vmeIntMask & 0xFE;
+            case 0x0F: return vmeIntState & 0xFE;  // statut (lecture seule)
             default:   return 0xFF;            // octets void entre registres
         }
     }
@@ -128,15 +135,17 @@ public:
         if (!cold) return;
         sysIntMask = sysIntState = sysInterrupter = 0;
         vmeIntMask = vmeIntState = vmeInterrupter = 0;
-        // [D] Hatari scu_vme.c:136 @ 36a8acf0 : GPR1 = $01 au départ, sans quoi « TOS v2/v3 crash ».
-        // SPEC le voudrait nul. [F] Valeur brute à mesurer.
-        gpr1 = 0x01;
+        // [B] SPEC : XPOR efface tous les registres, GPR compris ; HRM § V, p. 27 : « reset only
+        //     at power-up ».
+        // [C] TOS 3.06 UK $E00230 pose le bit 0 de GPR1 à la fin d'un démarrage à froid ; $E00088
+        //     et $E000F6 le lisent pour choisir le démarrage à chaud. Il vaut donc 0 à froid.
+        //     [D] Hatari scu_vme.c:136 @ 36a8acf0 pose $01 (« TOS v2/v3 crash ») : écart voulu.
+        gpr1 = 0;
         gpr2 = 0;
     }
 
-    // Registres exposés (débogueur). GPR1 = 0x01 à froid : contournement Hatari
-    // (« TOS v2/v3 crash sinon » sur MegaSTE/TT).
+    // Registres exposés (débogueur).
     uint8_t sysIntMask = 0, sysIntState = 0, sysInterrupter = 0;
     uint8_t vmeIntMask = 0, vmeIntState = 0, vmeInterrupter = 0;
-    uint8_t gpr1 = 0x01, gpr2 = 0;
+    uint8_t gpr1 = 0, gpr2 = 0;
 };

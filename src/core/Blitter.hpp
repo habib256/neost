@@ -13,8 +13,8 @@
 //     pendant le transfert et facturés via Cpu68k::addBusWaitCycles).
 //     [B] Atari, manuel du BLiTTER, 17 juin 1987, § 4.6, p. PDF 16 (impr. 14) : dans les deux
 //     modes, « the BLiTTER will yield to other DMA devices ». Le DMA disque est servi entre
-//     deux accès (Scheduler::addStolenCycles) ; [F] l'instant exact de la cession, à trancher
-//     par une trace de BGACK et de DMARQ sur un vrai ST ;
+//     deux accès (Scheduler::addStolenCycles). [B] TA-4021 rév. C (1986) f. 1 : P1004 prend DMARQ ou la fin de tranche en fin
+//     d'/AS, l'accès en cours s'achève. [F] Cycles perdus à la cession : trace de BGACK et DMARQ sur un vrai ST ;
 //   - mode NON-HOG : le blitter transfère par TRANCHES de 64 accès bus exactement
 //     (suspension MID-WORD comme BLITTER_CONTINUE_LATER_IF_MAX_BUS_REACHED [D] blitter.c:476 @ f0736b24 — l'état
 //     du mot en cours survit à la coupure), puis rend le bus au CPU pour 64 accès

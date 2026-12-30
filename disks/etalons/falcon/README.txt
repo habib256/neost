@@ -1,8 +1,10 @@
-Démos Falcon030 de référence — 10 décembre 2026
+Démos Falcon030 de référence — 10 décembre 2026, Enraged ajoutée le 30
 
-Quatre productions de la scène, freeware, choisies parmi les démos Falcon les mieux
-notées sur pouet.net et validées à l'œil par l'auteur dans NeoST le 2026-12-09/10.
-La page web propose Sonolumineszenz, Lockup et Electric Night. Elle charge leur
+Cinq productions de la scène, freeware, choisies parmi les démos Falcon les mieux
+notées sur pouet.net. Les quatre premières ont été validées à l'œil par l'auteur dans
+NeoST le 2026-12-09/10, le plasma d'Enraged comparé à la vidéo d'un vrai Falcon
+(https://www.youtube.com/watch?v=Jes9K8n7sYs) le 2026-12-30.
+La page web propose Sonolumineszenz, Lockup, Electric Night et Enraged. Elle charge leur
 archive originale en C: (GEMDOS) au lancement. Beams reste dans le corpus natif.
 
 Configuration jouée : Falcon030 16 MHz, moniteur RGB, EmuTOS 512 Ko (etos512us.img).
@@ -13,10 +15,11 @@ Configuration jouée : Falcon030 16 MHz, moniteur RGB, EmuTOS 512 Ko (etos512us.
 | Lockup_v13.zip   | Lockup 1.3           | Mystic Bytes, 2018    | 14 Mio | DEMO.TOS       |
 | BEAMS_V01.ZIP    | Beams                | tSCc, 2005            | 4 Mio  | BEAMS.PRG      |
 | ELECTRIC.ZIP     | Electric Night       | Dune, 2016            | 4 Mio  | ELECTRIC.PRG   |
+| ENRAGE.ZIP       | Enraged              | Avena & Digital Chaos, 1995 | 4 Mio | AVENA_DC.PRG |
 
 Lockup exige 14 Mio sous EmuTOS : avec 4 Mio, EmuTOS (plus gourmand que TOS 4.04) ne
 lui laisse pas assez de mémoire et la démo rend la main sur un écran blanc.
-Sonolumineszenz attend Espace sur son écran-titre.
+Sonolumineszenz attend Espace sur son écran-titre, Enraged sur son écran de texte.
 
 Sources et SHA-256 (les mêmes que docs/TEST_SOFTWARE.md § Démos Falcon et TT) :
 sono1_2.zip     http://no-fragments.atari.org/no_fragments_04/archive/demos/avena/sono1_2.zip
@@ -27,6 +30,8 @@ BEAMS_V01.ZIP   https://ftp.untergrund.net/users/ltk_tscc/fujiology/FALCON/TSCC/
                 80b7a9c063b06f11bc4a21bc1e7b97f2f6ee9136a57b42831bf567bd90e857f8
 ELECTRIC.ZIP    https://ftp.untergrund.net/users/ltk_tscc/fujiology/FALCON/DUNE/ELECTRIC.ZIP
                 e74a0daaafb7abc4df1d0fe2c2cf7d9f2b56649fc0ebf6e0d7560e9820274b1a
+ENRAGE.ZIP      https://ftp.untergrund.net/users/ltk_tscc/fujiology/FALCON/AVENA/ENRAGE.ZIP
+                8e8f556e43e6cb0b1486021fd442cd9fcce58117a51b634fe69064c976be4967
 
 Défauts corrigés pour elles le 2026-12-09 (CHANGELOG.md, docs/CASE_STUDIES.md) : aspect des
 modes à lignes doublées (Sonolumineszenz), VBL du VIDEL au VBB (Sonolumineszenz, Electric

@@ -349,7 +349,7 @@ void testRegisters() {
     check("SPSHIFT 2 couleurs prioritaire", v.bpp(), 1);
     w16(v, 0x66, 0x0010);
     w8(v, 0x01, 0x12); w8(v, 0x03, 0x34); w8(v, 0x0D, 0x56);
-    check("base basse alignée sur 4", v.base(), 0x123454);
+    check("base basse : le bit 1 reste au cumul des lignes", v.base(), 0x123456);
     w8(v, 0x03, 0x35);
     check("écrire l'octet moyen efface l'octet bas", v.read8(0xFF820D), 0);
 }
@@ -386,19 +386,28 @@ void testCounter() {
     check("compteur au milieu du DE", mid > 0x010000 + 3 * 160 && mid < 0x010000 + 4 * 160 && !(mid & 3), 1);
     beam = int64_t(t.dispStartLine + t.displayLines + 5) * t.cyclesPerLine;
     check("compteur après la dernière ligne", v.counter(), 0x010000 + 200 * 160);
-    // Écriture de l'octet bas pendant la bordure haute, puis relecture et rendu.
+    // Avant la première rafale : le compteur écrit se perd, la base écrite est prise (netlist du COMBEL).
     beam = 0;
     w8(v, 0x09, 0x40);
-    check("compteur écrit (octet bas)", v.counter(), 0x010040);
-    w8(v, 0x07, 0x20);
-    check("compteur écrit (octet moyen)", v.counter(), 0x012040);
+    check("compteur écrit avant la première rafale : perdu", v.counter(), 0x010000);
     std::vector<uint8_t> ram(0x20000, 0);
-    ram[0x012040] = 0x80;                         // pixel 0 de la ligne 0 = couleur 1
+    ram[0x012044] = 0x80;                         // pixel 0 de la ligne 0 = couleur 1
     v.write8(0xFF9804, 0xFC, 4); v.write8(0xFF9805, 0x00, 4); v.write8(0xFF9807, 0x00, 4);
+    w8(v, 0x03, 0x20);
+    w8(v, 0x0D, 0x46);
+    check("base écrite avant la première rafale : prise", v.counter(), 0x012046);
     v.renderLine(0, ram.data(), ram.size());
     const auto& L = v.frameLayout();
-    check("rendu à l'adresse écrite", v.picture()[size_t(L.top) * v.pictureWidth() + L.left], 0xFFFF0000u);
+    check("ligne lue sur un mot long", v.picture()[size_t(L.top) * v.pictureWidth() + L.left], 0xFFFF0000u);
+    beam = int64_t(t.dispStartLine + 2) * t.cyclesPerLine;
+    w8(v, 0x03, 0x00);
+    check("base écrite pendant l'image : trame suivante", v.counter() >> 8, 0x0121);
+    w8(v, 0x07, 0x30);
+    check("compteur écrit pendant l'image", (v.counter() >> 8) & 0xFF, 0x30);
+    w8(v, 0x09, 0x43);
+    check("compteur : bits 1-0 à zéro", v.counter() & 0xFF, 0x40);
     // Nouvelle trame : retour à la base.
+    beam = 0;
     v.beginFrame(kBusPal);
     check("compteur rechargé au début de trame", v.counter(), 0x010000);
 
@@ -798,6 +807,53 @@ void testScan() {
     }
 }
 
+// Doublement posé puis retiré en cours de trame ($FF82C2 bit 0), comme Enraged (Avena et Digital Chaos) : cf.
+// Videl::doubledFlags. Une paire relit la même adresse et ne vaut qu'un compte du Timer B.
+void testDoubledLive() {
+    std::vector<uint8_t> ram(0x10000, 0xFF);
+    Videl v; program(v, kPal[1], Videl::Monitor::Rgb);
+    int64_t beam = 0;
+    v.setBeamClock([&] { return beam; });
+    v.beginFrame(kBusPal);
+    const auto t = v.frameTiming();
+    const int d0 = t.dispStartLine;
+    int line = 1;
+    auto runTo = [&](Videl& x, int& ln, int last) {
+        for (; ln <= last; ++ln) {
+            x.startLine(ln);
+            const auto lt = x.lineTiming(ln);
+            if (ln >= d0 && ln < d0 + t.displayLines) {
+                beam = lt.start + lt.deEnd;
+                x.renderLine(ln - d0, ram.data(), ram.size());
+            }
+        }
+    };
+    const uint16_t vmd = uint16_t((v.read8(0xFF82C2) << 8) | v.read8(0xFF82C3));
+    runTo(v, line, d0 - 1);
+    w16(v, 0xC2, uint16_t(vmd | 1));
+    check("doublement : ligne à venir, second de paire non compté", v.lineCounted(d0 + 1), 0);
+    runTo(v, line, d0 + 18);                            // neuf paires, plus la première ligne de la dixième
+    std::vector<uint8_t> saved;
+    { auto a = StateArchive::saver(saved); v.serialize(a); }
+    w16(v, 0xC2, vmd);
+    runTo(v, line, d0 + 29);                            // la paire finit, puis dix lignes simples
+    int counted = 0, shown = 0;
+    for (int i = 0; i < 30; ++i) { counted += v.lineCounted(d0 + i); shown += v.lineDisplayed(d0 + i); }
+    check("doublement : 30 lignes affichées", shown, 30);
+    check("doublement : 10 paires et 10 lignes, 20 comptes", counted, 20);
+    beam += 8;
+    check("doublement : 20 lignes lues", v.counter(), 20 * 160);
+    Videl w; program(w, kPal[1], Videl::Monitor::Rgb);
+    w.setBeamClock([&] { return beam; });
+    { auto a = StateArchive::loader(saved.data(), saved.size()); w.serialize(a);
+      check("doublement : état relu", a.ok() && a.consumed(), 1); }
+    w16(w, 0xC2, vmd);
+    int lineW = d0 + 19;
+    runTo(w, lineW, d0 + 29);
+    beam += 8;
+    check("doublement : reprise au milieu d'une paire", w.counter(), 20 * 160);
+}
+
 // Registres verticaux comparés au compteur, fenêtre visible et largeur lue de chaque ligne
 // (Videl.cpp, « Registres verticaux ») : RGB 320 × 200 × 4 plans ($0022), RAM à $FF
 // (couleur 15 partout), couleur 0 (bordure) rouge. VDE baissé puis rétabli en cours de
@@ -1126,6 +1182,7 @@ int testVidel() {
     testRamSharing();
     testRender();
     testScan();
+    testDoubledLive();
     testVerticalLive();
     testBorders();
     testSerialize();

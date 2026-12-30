@@ -1,13 +1,15 @@
 # Community 850
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **retro_device_power** (4 connections) — `src/libretro/libretro.h`
-- **percent** (1 connections) — `src/libretro/libretro.h`
-- **seconds** (1 connections) — `src/libretro/libretro.h`
-- **state** (1 connections) — `src/libretro/libretro.h`
+- **retro_av_enable_flags** (6 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_AUDIO** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_FAST_SAVESTATES** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_HARD_DISABLE_AUDIO** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_VIDEO** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
@@ -19,7 +21,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

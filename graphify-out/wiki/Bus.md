@@ -1,6 +1,6 @@
 # Bus
 
-> God node · 348 connections · `src/core/Bus.hpp`
+> God node · 352 connections · `src/core/Bus.hpp`
 
 **Community:** [Community 14](Community_14.md)
 
@@ -46,8 +46,8 @@
 - .read16() `EXTRACTED`
 - .peekMapped8() `EXTRACTED`
 - .videl() `EXTRACTED`
-- .read8Slow() `EXTRACTED`
 - .normalizeAddress() `EXTRACTED`
+- .read8Slow() `EXTRACTED`
 - .mmuTranslate() `EXTRACTED`
 - .wide32() `EXTRACTED`
 - .busFault() `EXTRACTED`
@@ -55,10 +55,10 @@
 - .read32() `EXTRACTED`
 - .write8Slow() `EXTRACTED`
 - .dmaWrite8() `EXTRACTED`
+- .mmioWrite8() `EXTRACTED`
 - Bus::peripheralReset() `EXTRACTED`
 - .dmaRead8() `EXTRACTED`
-- .busFaultN() `EXTRACTED`
-- *…and 196 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 200 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - main() `EXTRACTED`

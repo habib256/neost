@@ -147,7 +147,12 @@ int testSccBoardLines() {
         check(scu.sysIntMask == 0x14 && scu.vmeIntMask == 0x60, "reset button keeps the SCU masks", t);
         check(scu.gpr1 == 0x5A && scu.gpr2 == 0xA5, "reset button keeps the SCU GPRs", t);
         m->hardReset();
-        check(!scu.sysIntMask && !scu.vmeIntMask && !scu.gpr2, "power-on clears the SCU", t);
+        check(!scu.sysIntMask && !scu.vmeIntMask && !scu.gpr1 && !scu.gpr2, "power-on clears the SCU", t);
+        // [B] Spécification du SCU, carte des registres : bit 0 câblé à 0, 1, 0, 0.
+        m->bus.write8(0xFF8E01u, 0xFF); check(m->bus.read8(0xFF8E01u) == 0xFE, "system mask bit 0 reads 0", t);
+        m->bus.write8(0xFF8E0Du, 0xFF); check(m->bus.read8(0xFF8E0Du) == 0xFE, "VME mask bit 0 reads 0", t);
+        check(m->bus.read8(0xFF8E03u) & 1, "system state bit 0 reads 1", t);
+        check(!(m->bus.read8(0xFF8E0Fu) & 1), "VME state bit 0 reads 0", t);
     }
     std::fprintf(stderr, "[scc-board-lines] %d checks, %d FAIL\n", checks, failures);
     return failures;

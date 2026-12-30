@@ -70,7 +70,8 @@ public:
     // --- Mode courant, d'après les registres --------------------------------------
     int bpp() const;                                    // 1, 2, 4, 8 ou 16
     bool stCompatible() const { return stShifter_; }    // dernière écriture : $FF8260
-    uint32_t base() const;                              // $FF8201/03/0D, alignée
+    uint32_t base() const;
+    bool     beforeFirstFetch() const;                              // $FF8201/03/0D, alignée
     int cyclesPerPixel() const;                         // horloges de base par pixel (VMD)
     int divider() const;                                // horloges de base par unité TGC
     int64_t baseHz(int64_t busHz) const;                // 25,175 MHz ou VID32MHZ
@@ -126,9 +127,13 @@ public:
     };
     static constexpr int32_t kLineDisplay = 1;          // VDB ≤ compteur < VDE
     static constexpr int32_t kLineBlank = 2;            // hors de la fenêtre VBE … VBB
+    static constexpr int32_t kLinePair = 4;             // première ligne d'une paire doublée en cours de trame
+    static constexpr int32_t kLineRepeat = 8;           // seconde ligne de la paire : même adresse
     // Ligne `line` affichée (Timer B, rendu) : latchée à son début, sinon d'après les
     // registres verticaux du moment.
     bool lineDisplayed(int line) const;
+    // Ligne qui compte pour le Timer B : affichée, une seule fois par paire doublée.
+    bool lineCounted(int line) const;
     // Lignes de la trame en cours d'après VFT au moment présent (comparé en direct au
     // compteur vertical), au moins `cur` + 1 : la trame finit au plus tard avec la ligne en cours.
     int liveLinesPerFrame(int cur) const;
@@ -246,6 +251,7 @@ private:
     int linePixels() const;                             // pixels du DE d'après LWD et la profondeur
     // Drapeaux verticaux d'une ligne d'après les registres du moment (cf. startLine).
     int32_t verticalFlags(int line) const;
+    int32_t doubledFlags(int32_t flags, int32_t previous) const;
     // Fenêtre visible (HBE, HHT + 2 + HBB) et bornes vraies d'une ligne (premier moniteur en
     // doublé), en cycles de la ligne NeoST.
     void visibleWindow(const HLine& h, LineTiming& l) const;

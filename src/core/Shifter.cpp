@@ -329,7 +329,9 @@ void Shifter::resizeFor(Mode m) {
 //    du GST Shifter ; Hatari le garde. [B] Le GST Shifter n'a pas de broche RESET : schémas Atari
 //    STe C300780-001 rév. A, feuille 4 (U401), et Mega STE rév. 2 du 25 avril 1990, feuille 5 (U502).
 //    ⚠ Le Shifter du ST non plus (C070231, feuille 2, U31, 40 broches) : sa copie de la résolution
-//    ne peut pas tomber avec la broche, malgré le « reset: all zeros » de 1986. NeoST la remet à 0.
+//    ne tombe pas par une broche. [D-schéma] ijor, puce décapsulée (Atari-Forum t=29658, p333240,
+//    30 nov. 2017) : elle a un reset interne, actif quand LOAD et CS sont actifs ensemble, état propre
+//    au reset. Le « reset: all zeros » de 1986 tient donc pour le ST. GST Shifter du STE : non relevé.
 //    Le compteur vidéo continue (il n'est pas dans ces latches) ; le TOS reprogramme la base
 //    à l'amorçage, pas $FF820F ni $FF8264/65 (TOS 1.62/2.06 : aucune écriture relevée).
 //  • Le son DMA n'est PAS coupé : [B] feuille 13, le latch SNDON (PD105) n'a pour reset que
@@ -586,7 +588,9 @@ int Shifter::steBorderBytes(uint32_t bm) {
 // [D-RTL] GSTMCU @ 4a6db7cc (transcription du schéma ST-4081) : sans NOSCROLL, la haute résolution
 //     avance DE d'un seul étage (gstmcu.v:892). Compteur lu par fx68k en fin de ligne, 2026-12-12 :
 //     186 octets sans préchargement, 188 avec, en scroll fin comme en mode 336 px.
-// [F] Aucune mesure sur un STE. Tranché par : $FF8205-09 relus après une telle ligne.
+// [B] ST-4081 rév. A f. 29 (sha256 935c4dd9…) : PT030, PT026, PT017, PT010 et PT004 forment un registre à décalage à 2 MHz.
+//     Sans NOSCROLL, HDE part de PT030, ou de PT017 en moyenne ; avec, de PT004, ou de PT026 en haute. Soit 4, 2 et
+//     1 étages de 500 ns d'avance : 8, 4 et 2 octets.
 int Shifter::prefetchBytes(uint32_t bm, Mode mode) {
     if (bm & (glue::LEFT_OFF | glue::HI_STAB)) return 2;
     return mode == Mode::Medium ? 4 : 8;
@@ -1069,7 +1073,10 @@ void Shifter::finishFrame() {
     // basse extrapolaient déjà exactement ce stride (mêmes valeurs qu'avant).
     while (vc_.lineY < curAH_) endVideoLine();
 
-    if (frameMode_ == Mode::High) {                            // mono : ni spec512 ni bordures
+    // Mono : ni spec512 ni bordures. [B] Atari ST Engineering Hardware Specification, 7 janv. 1986, § 3.2, p. PDF 10 :
+    // « In monochrome mode the border color is always black » ; l'édition du 24 janv. 1985 (p. PDF 9) la faisait suivre le bit 0
+    // de la couleur 0, l'édition suivante l'a corrigée.
+    if (frameMode_ == Mode::High) {
         // Haute résolution sur MONITEUR COULEUR (Transbeauce 2 le fait pendant ses
         // chargements, ~4,5 s). Le GLUE tient sa propre copie de la résolution et produit
         // les synchros du mode mono quel que soit le moniteur ([B] ST-4081 feuille 10 :
@@ -2299,9 +2306,12 @@ uint8_t Shifter::read8(uint32_t addr) {
     if (addr == 0xFF8264 && machineIsSte(bus_.machine)) { NEOST_F("shifter.scroll_read_lds_b"); syncCpuBus(); return hwScrollReg8264_; }
     if (addr == 0xFF8265) {
         if (!machineIsSte(bus_.machine)) { NEOST_F("shifter.st_8264_void_b"); return 0xFF; }
-        NEOST_F("shifter.scroll_read_lds_a");
-        syncCpuBus();
-        return hwScrollCount;
+        // Le Shifter rend la valeur vivante ([D-RTL] gstshifter.v:103 @ 4a6db7cc), même écrite en plein DE. [B] ST-4081 f. 3 et 10 :
+        // le verrou NOSCROLL s'ouvre aussi en lecture (cf. write8) et prend ces mêmes D0-D3.
+        const uint8_t sc = newHwScrollCount_ >= 0 ? uint8_t(newHwScrollCount_ & 0x0F) : uint8_t(hwScrollCount);
+        if (noscroll_ != (sc == 0)) write8(0xFF8265, sc);
+        else syncCpuBus();
+        return sc;
     }
     // Tout autre registre routé mais non géré : zones « void » du shifter.
     // Port fidèle Hatari (ioMem.c IoMem_VoidRead/IoMem_VoidRead_00) :
@@ -2517,8 +2527,8 @@ void Shifter::write8Impl(uint32_t addr, uint8_t v) {
         // prime. Banc fx68k + GSTMCU (écart de 48 et 100 cycles) : 62 913 px faux avant, une
         // seule ligne (celle de l'écriture) après. Les logiciels réels relevés (Obsession,
         // Pacemaker : move.w #1,$8264 puis clr.b $8264, 16 à 20 cycles) restent identiques.
-        // [F] Une LECTURE active aussi SCRLSEL (pas de R/W dans P3051) : NOSCROLL prendrait
-        // alors ce que le Shifter pose sur D0-D3. Non modélisé — tranché par une mesure.
+        // Une LECTURE active aussi SCRLSEL (pas de R/W dans P3051) : NOSCROLL prend ce que le
+        // Shifter pose sur D0-D3, cf. read8. [D] Steem SSE 4.2.1 ior.cpp:132 @ SVN r1514 : idem.
         // Calendrier (port Video_HorScroll_Write) : applicable IMMÉDIATEMENT si l'affichage de
         // la ligne courante n'a pas commencé (cycle ≤ HDE_On, ou faisceau hors zone affichée) ;
         // sinon DIFFÉRÉ à la fin de la ligne (NewHWScrollCount, cf. endVideoLine).

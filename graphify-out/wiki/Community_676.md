@@ -1,36 +1,38 @@
 # Community 676
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **fpu_decimal_oracle.cpp** (14 connections) — `tests/fpu_decimal_oracle.cpp`
-- **check()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **main()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **packedOutput()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **raw()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **oracleStatus()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
-- **packedInput()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
-- **flags()** (4 connections) — `tests/fpu_decimal_oracle.cpp`
-- **random64()** (2 connections) — `tests/fpu_decimal_oracle.cpp`
-- **softfloat** (1 connections)
+- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **DateTime** (2 connections)
+- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Rtc** (1 connections)
 
 ## Relationships
 
-- [Community 15](Community_15.md) (3 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
+- [Community 283](Community_283.md) (4 shared connections)
+- [Community 394](Community_394.md) (3 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fpu_decimal_oracle.cpp`
+- `tests/rtc_long_elapsed_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (65%)
+- INFERRED: 9 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

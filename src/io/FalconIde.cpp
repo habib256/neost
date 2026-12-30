@@ -1110,8 +1110,10 @@ uint16_t FalconIde::readCycle(bool cs1, int da) {
     const int r = responder();
     if (r < 0) {
         // [D] Hatari ide.c:2380-2440 @ a03cd7c3 : sans aucune unité, registres lus 00h.
-        // [F] Bus flottant sur le vrai Falcon : 56 Ω en série et aucun rappel sur DD0-15 ([B]
-        // schéma rév. A f. 4 et rév. L f. 5, SG p. PDF 159). [B] ATA-3 tableau 4, note 3, p. 8 :
+        // [F] Bus flottant sur le vrai Falcon : 56 Ω en série ([B] schéma rév. A f. 4 et rév. L f. 5, SG
+        // p. PDF 159) et, côté DATA0-15, des rappels de 10 kΩ au +5 V (rév. L f. 2, SG p. PDF 156). Avec une
+        // centaine de pF, ils montent en 1 µs environ, plus que le cycle de 250 ns : la valeur dépend aussi du
+        // cycle précédent. [D] Le COMBEL acquitte la lecture même sans disque (docs/COMBEL_NETLIST.md @ v0.1). [B] ATA-3 tableau 4, note 3, p. 8 :
         // rappel de DD7 à la masse seulement recommandé à l'hôte, pour que BSY se lise à 0.
         // [C] Diagnostic d'Atari (techpubs WP/SPARROW/DIAGS/RWH_AT.S, _slave) : DRDY à 0 = absent.
         // Tranché par : une lecture de $F0001D sur un Falcon sans disque.

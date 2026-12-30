@@ -1,23 +1,23 @@
 # Community 839
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **PageSpan** (6 connections) — `src/core/HeatMapView.hpp`
-- **end** (1 connections) — `src/core/HeatMapView.hpp`
-- **first** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **JoystickMode** (6 connections) — `src/io/Ikbd.hpp`
+- **JOY_AUTO** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_FIRE** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_KEYCODE** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_MONITOR** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_OFF** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 221](Community_221.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 

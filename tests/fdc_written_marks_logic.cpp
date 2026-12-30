@@ -132,17 +132,40 @@ int testFdcWrittenMarks() {
             c.equal("ID sans données", s[3].hasData, false);
             c.equal("CRC données faux", s[4].hasData && !s[4].dataCrcOk && s[4].deleted, true);
         }
-        // $F5 recharge le CRC à chaque fois ([B] p. 1-13) : l'ID d'une synchro de trois, quatre ou
-        // huit $F5 se relit avec un CRC juste.
+        // $F5 recharge le CRC à chaque fois ([B] p. 1-13) : l'ID se relit avec un CRC juste derrière trois $F5,
+        // mais aussi derrière sept ou onze. Avec deux, quatre ou huit, le WD1772 ne le voit pas ([A] rapporté :
+        // J. Louis-Guérin, « Atari Floppy Disk Copy Protection » rév. 1.4, § 4.6.5 p. 33).
         c.equal("CRC de A1 A1 A1", int(crc16({0xA1, 0xA1, 0xA1})), int(wdtrack::kCrcAfterSync));
-        for (int marks : {3, 4, 8}) {
+        for (int marks : {2, 3, 4, 7, 8, 11}) {
+            const bool seen = marks % 4 == 3;
             std::vector<uint8_t> many(20, 0x4E);
             many.insert(many.end(), size_t(marks), 0xF5);
             many.insert(many.end(), {0xFE, 0, 0, 1, 2, 0xF7});
             many.resize(200, 0x4E);
             const auto ids = Fdc::parseWrittenTrack(many.data(), int(many.size()), 6250);
-            c.equal("synchro longue : un ID", int(ids.size()), 1);
-            c.equal("synchro longue : CRC juste", !ids.empty() && ids[0].idCrcOk, true);
+            c.equal("synchro longue : ID vu ou caché", int(ids.size()), seen ? 1 : 0);
+            c.equal("synchro longue : CRC juste", !ids.empty() && ids[0].idCrcOk, seen);
+        }
+        // Dump READ TRACK d'une vraie machine : premier octet de synchro relu $14, $0A, $C2 ou $E1 ([A] 26 images STX).
+        for (int first : {0xA1, 0x14, 0x0A, 0xC2, 0xE1, 0x4E}) {
+            std::vector<uint8_t> dump(60, 0x4E);
+            auto put = [&](std::vector<uint8_t> f) {
+                const uint16_t crc = wdtrack::crc16(f.data(), int(f.size()));
+                f[0] = uint8_t(first);
+                dump.insert(dump.end(), f.begin(), f.end());
+                dump.push_back(uint8_t(crc >> 8)); dump.push_back(uint8_t(crc));
+            };
+            put({0xA1, 0xA1, 0xA1, 0xFE, 0, 0, 3, 2});
+            dump.insert(dump.end(), 22, 0x4E);
+            dump.insert(dump.end(), 12, 0x00);
+            std::vector<uint8_t> data{0xA1, 0xA1, 0xA1, 0xFB};
+            data.insert(data.end(), 512, 0x37);
+            put(data);
+            dump.resize(6250, 0x4E);
+            const auto s = wdtrack::parseReadback(dump.data(), int(dump.size()));
+            const bool sync = first != 0x4E;
+            c.equal("dump relu : un secteur", int(s.size()), sync ? 1 : 0);
+            c.equal("dump relu : CRC justes", !s.empty() && s[0].idCrcOk && s[0].hasData && s[0].dataCrcOk, sync);
         }
         // [A] rapporté : J. Louis-Guérin, « Atari Floppy Disk Copy Protection » rév. 1.4, p. 35 : $F7 laisse un CRC nul et
         // l'octet suivant s'écrit tel quel. ID de sauvegarde de Dragonflight : piste $B2, face $30 = le premier CRC.

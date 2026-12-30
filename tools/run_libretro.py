@@ -5766,6 +5766,59 @@ def case_content_gem_folder(module, work):
     return c.messages[0]
 
 
+def case_content_gemdos(module, work):
+    """`.gemdos` : le dossier de Batocera, le même avec « / » final, l'archive d'un disque dur
+    (tout sur C:, même avec une disquette dedans), le dossier zippé et la ligne de liste."""
+    import zipfile
+    c, media = core(module, work)
+    d = media / "GAME.gemdos"
+    (d / "SAVE").mkdir(parents=True)
+    write_prg(d / "WRITER.PRG", writer_prg("SAVE\\OUT.TXT"))
+    before = folder_snapshot(d)
+    (media / "LIST.m3u").write_text("#AUTO:C:\\WRITER.PRG\nGAME.gemdos\n")
+    (media / "ARCH.m3u").write_text("#AUTO:C:\\WRITER.PRG\nDRIVE.gemdos\n")
+
+    def pack(path, prefix, disk):
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr(prefix + "SAVE/", b"")
+            z.write(d / "WRITER.PRG", prefix + "WRITER.PRG")
+            if disk:
+                z.write(media / "diskA.st", prefix + "FILES/C.ST")
+    pack(media / "DRIVE.gemdos", "", True)
+    pack(media / "WRAPPED.zip", "INNER.gemdos/", True)
+    saves = work / "saves" / "neost"
+    for content in (str(d), str(d) + "/"):
+        assert c.load(content), c.messages
+        assert "GEMDOS: GAME.gemdos" in c.messages[-1], c.messages
+        c.run(60)
+        c.lib.retro_unload_game()
+    copy, = (saves / "programs").glob("img-*/GAME.gemdos")
+    assert not (copy / "SAVE" / "OUT.TXT").exists()
+    assert c.load(media / "LIST.m3u"), c.messages
+    c.run(900)
+    assert (copy / "SAVE" / "OUT.TXT").read_bytes() == b"NEST"
+    c.lib.retro_unload_game()
+    assert folder_snapshot(d) == before
+    packed = (media / "DRIVE.gemdos").read_bytes()
+    assert c.load(media / "DRIVE.gemdos"), c.messages
+    assert "GEMDOS: DRIVE.gemdos (2 files on C:)" in c.messages[-1] and "A:" not in c.messages[-1], c.messages
+    c.lib.retro_unload_game()
+    root, = (saves / "archives").glob("*/DRIVE")
+    assert (root / "FILES" / "C.ST").is_file() and (root / "SAVE").is_dir()
+    assert c.load(media / "ARCH.m3u"), c.messages
+    c.run(900)
+    assert (root / "SAVE" / "OUT.TXT").read_bytes() == b"NEST"
+    c.lib.retro_unload_game()
+    assert (media / "DRIVE.gemdos").read_bytes() == packed
+    assert c.load(media / "WRAPPED.zip"), c.messages
+    assert "C: WRAPPED.zip" in c.messages[-1], c.messages
+    c.lib.retro_unload_game()
+    (media / "BAD.gemdos").write_bytes(b"not an archive")
+    assert not c.load(media / "BAD.gemdos")
+    c.close()
+    return "folder, trailing slash, hard disk archive, zipped folder and playlist entries mount on C:; originals untouched"
+
+
 def case_content_folder_empty_dir(module, work):
     """Copie privée fidèle : un dossier livré vide (« SAVE ») existe dans la copie, où le
     programme écrit SAVE\\OUT.TXT ; fichiers et dossiers gardent leur date d'origine."""
@@ -6064,17 +6117,23 @@ def case_load_unload_cycles(module, work):
             c.lib.retro_deinit()
             c.lib.retro_init()
     cycle(3)
-    fds, heap = _fd_count(), _live_heap_kb()
-    cycle(12)
-    fds2, heap2 = _fd_count(), _live_heap_kb()
+    fds = _fd_count()
+    # Le tas oscille par paliers de 2,7 Mio d'un tour à l'autre, sans tendance (cause non trouvée ; 360 chargements relevés sous macOS le
+    # 2026-12-30 : 8 à 16 Mio). Une fuite relève aussi le minimum : comparer ceux des quatre premiers et des quatre
+    # derniers tours, distants de 48 chargements : la marge de 4 Mio voit une perte de 85 Kio par chargement.
+    heaps = []
+    for _ in range(12):
+        cycle(1)
+        heaps.append(_live_heap_kb())
+    fds2 = _fd_count()
     assert fds == fds2, f"file descriptors {fds} -> {fds2}"
-    # Une Machine pèse plusieurs Mio (RAM, tampons vidéo) : une fuite par chargement
-    # dépasserait de loin cette marge sur 72 chargements. Sous ASan, la quarantaine garde
-    # les blocs rendus : le tas vivant n'y dit rien.
-    asan = "ASAN_OPTIONS" in os.environ
-    if heap is not None and heap2 is not None and not asan:
-        assert heap2 - heap < 4096, f"live heap grew by {heap2 - heap} KiB over 72 loads"
-    return f"72 loads: {fds} fds before and after, live heap {heap} -> {heap2} KiB"
+    # Sous ASan, la quarantaine garde les blocs rendus : le tas vivant n'y dit rien.
+    if None in heaps:
+        return f"72 loads: {fds} fds before and after, live heap not measured"
+    heap, heap2 = min(heaps[:4]), min(heaps[-4:])
+    if "ASAN_OPTIONS" not in os.environ:
+        assert heap2 - heap < 4096, f"live heap floor grew by {heap2 - heap} KiB over 48 loads"
+    return f"72 loads: {fds} fds before and after, live heap floor {heap} -> {heap2} KiB"
 
 
 # Cas limites à la frontière du frontend.

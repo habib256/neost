@@ -1,45 +1,60 @@
 # Community 373
 
-> 20 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **SoftFloatDecimal.hpp** (20 connections) — `src/io/SoftFloatDecimal.hpp`
-- **toDecimalRaw()** (18 connections) — `src/io/SoftFloatDecimal.hpp`
-- **fromDecimalRaw()** (13 connections) — `src/io/SoftFloatDecimal.hpp`
-- **Status** (11 connections)
-- **div128by128()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
-- **getDecimalExponent()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
-- **mul128by128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
-- **tentoint128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
-- **mul128by128round()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
-- **toPacked()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
-- **fromDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
-- **fromPacked()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
-- **toDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
-- **float128toint64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
-- **round128to64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
-- **shift128RightJamming()** (4 connections) — `src/io/SoftFloatX80.hpp`
-- **mul128To256()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
-- **setRoundingMode()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
-- **mul128By64To192()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
-- **tentointdec()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
+- **DriveSound** (29 connections) — `src/audio/DriveSound.hpp`
+- **FdcSound** (13 connections) — `src/io/Fdc.hpp`
+- **.init()** (7 connections) — `src/audio/DriveSound.hpp`
+- **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (4 connections) — `src/audio/DriveSound.hpp`
+- **.setEnabled()** (4 connections) — `src/audio/DriveSound.hpp`
+- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
+- **.~DriveSound()** (2 connections) — `src/audio/DriveSound.hpp`
+- **.DriveSound()** (1 connections) — `src/audio/DriveSound.hpp`
+- **.operator=()** (1 connections) — `src/audio/DriveSound.hpp`
+- **string** (1 connections)
+- **array** (1 connections)
+- **atomic** (1 connections)
+- **device_** (1 connections) — `src/audio/DriveSound.hpp`
+- **enabled_** (1 connections) — `src/audio/DriveSound.hpp`
+- **events_** (1 connections) — `src/audio/DriveSound.hpp`
+- **gain_** (1 connections) — `src/audio/DriveSound.hpp`
+- **kEventCapacity** (1 connections) — `src/audio/DriveSound.hpp`
+- **mixer_** (1 connections) — `src/audio/DriveSound.hpp`
+- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
+- **read_** (1 connections) — `src/audio/DriveSound.hpp`
+- **silent_** (1 connections) — `src/audio/DriveSound.hpp`
+- **speed_** (1 connections) — `src/audio/DriveSound.hpp`
+- **write_** (1 connections) — `src/audio/DriveSound.hpp`
+- **Index** (1 connections) — `src/io/Fdc.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 15](Community_15.md) (37 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 676](Community_676.md) (1 shared connections)
+- [Community 541](Community_541.md) (6 shared connections)
+- [Community 36](Community_36.md) (4 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 418](Community_418.md) (4 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/SoftFloatDecimal.hpp`
-- `src/io/SoftFloatX80.hpp`
+- `src/audio/DriveSound.cpp`
+- `src/audio/DriveSound.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 61 (67%)
-- INFERRED: 30 (33%)
+- EXTRACTED: 43 (77%)
+- INFERRED: 13 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

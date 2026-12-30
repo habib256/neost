@@ -1,35 +1,32 @@
 # Community 643
 
-> 13 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **FileHandle** (14 connections) — `src/io/GemdosHd.hpp`
-- **FILE** (2 connections)
-- **actualName** (1 connections) — `src/io/GemdosHd.hpp`
-- **aliasOf** (1 connections) — `src/io/GemdosHd.hpp`
-- **basepage** (1 connections) — `src/io/GemdosHd.hpp`
-- **datime** (1 connections) — `src/io/GemdosHd.hpp`
-- **datimeSet** (1 connections) — `src/io/GemdosHd.hpp`
-- **deleted** (1 connections) — `src/io/GemdosHd.hpp`
-- **fp** (1 connections) — `src/io/GemdosHd.hpp`
-- **mode** (1 connections) — `src/io/GemdosHd.hpp`
-- **readOnly** (1 connections) — `src/io/GemdosHd.hpp`
-- **used** (1 connections) — `src/io/GemdosHd.hpp`
-- **written** (1 connections) — `src/io/GemdosHd.hpp`
+- **HostReg** (11 connections) — `src/io/Dsp56001.hpp`
+- **CVR** (1 connections) — `src/io/Dsp56001.hpp`
+- **ICR** (1 connections) — `src/io/Dsp56001.hpp`
+- **ISR** (1 connections) — `src/io/Dsp56001.hpp`
+- **IVR** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXH** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXL** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXM** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXH** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXL** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXM** (1 connections) — `src/io/Dsp56001.hpp`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (2 shared connections)
-- [Community 702](Community_702.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.hpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,27 +1,29 @@
 # Community 767
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
-- **time_point** (2 connections)
-- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **CustomW** (8 connections) — `src/io/Ikbd.hpp`
+- **CW_AS** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_BOOT** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_DRAGONNELS** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_FROGGIES** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_IGNORE** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_NONE** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 44](Community_44.md) (2 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.hpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

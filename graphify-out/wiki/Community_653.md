@@ -1,36 +1,40 @@
 # Community 653
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
-- **hog_prg()** (8 connections) — `tools/check_hog_park.py`
-- **main()** (7 connections) — `tools/check_hog_park.py`
-- **run()** (5 connections) — `tools/check_hog_park.py`
-- **hashes()** (2 connections) — `tools/check_hog_park.py`
-- **Path** (2 connections)
-- **mvb()** (1 connections) — `tools/check_hog_park.py`
-- **mvl()** (1 connections) — `tools/check_hog_park.py`
-- **mvw()** (1 connections) — `tools/check_hog_park.py`
-- **check()** (1 connections) — `tools/check_hog_park.py`
-- **CompletedProcess** (1 connections)
-- **PRG superviseur : blit HOG xcount×ycount mots, puis compteur en $600.** (1 connections) — `tools/check_hog_park.py`
+- **WrittenTrack.hpp** (11 connections) — `src/io/WrittenTrack.hpp`
+- **decode()** (8 connections) — `src/io/WrittenTrack.cpp`
+- **WrittenTrack.cpp** (8 connections) — `src/io/WrittenTrack.cpp`
+- **parseReadback()** (5 connections) — `src/io/WrittenTrack.cpp`
+- **readback()** (5 connections) — `src/io/WrittenTrack.cpp`
+- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
+- **vector** (4 connections)
+- **Sector** (4 connections)
+- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **isDataMark()** (2 connections) — `src/io/WrittenTrack.hpp`
+- **isIdMark()** (2 connections) — `src/io/WrittenTrack.hpp`
 
 ## Relationships
 
-- [Community 546](Community_546.md) (7 shared connections)
-- [Community 735](Community_735.md) (2 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 561](Community_561.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 302](Community_302.md) (1 shared connections)
+- [Community 487](Community_487.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_hog_park.py`
+- `src/io/WrittenTrack.cpp`
+- `src/io/WrittenTrack.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (91%)
+- INFERRED: 3 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

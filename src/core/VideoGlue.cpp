@@ -168,7 +168,7 @@ void VideoGlue::liveGlueCatchUp(int targetLine) {
                 // tout le bas de l'écran décalé d'un mot (plans permutés).
                 const bool restart = wl == liveLine - 1 && preStartLine == liveLine;
                 if (restart) lines[liveLine] = preStart;
-                updateGlueState(wl, lc, w.isRes, freqHz);
+                updateGlueState(wl, lc, w.isRes, freqHz, (startedRes & 0x02) != 0);
                 if (restart) {
                     if (glueDiag)
                         neost::log::err("[GLUR] line=%d restart after late write line=%d cyc=%d %s"
@@ -313,6 +313,8 @@ int Shifter::glueLineBytes(int scanline) const {
     // intacte (c'est elle qui tient les sprites d'Enchanted Land et l'ancre de
     // Lethal Xcess), seul le stride devient nul, comme chez Hatari.
     if (scanline < glue_.vdeOn || scanline >= glue_.vdeOff + glue_.blankLines) return 0;
+    if (L.borderMask & glue::LEFT_CUT) return 14;        // DE de 4 à 32, cf. updateGlueState
+    if (L.borderMask & glue::LINE_CARRY) return glue::CARRY_LINE_BYTES;
     int bytes = 160;                                     // BORDERBYTES_NORMAL
     const uint32_t bm = L.borderMask;
     const bool leftOff = bm & (glue::LEFT_OFF | glue::LEFT_OFF_MED);
@@ -337,6 +339,7 @@ int Shifter::glueLineBytes(int scanline) const {
     } else if (!whole60 && (bm & glue::RIGHT_MINUS_2)) bytes -= 2;
     else if (bm & glue::RIGHT_OFF)     bytes += 44;      // BORDERBYTES_RIGHT
     if (bm & glue::RIGHT_OFF_FULL)     bytes += 22;      // BORDERBYTES_RIGHT_FULL
+    if (bm & glue::RIGHT_CARRY)        bytes += 2;       // DE jusqu'au cycle 512
     // DIAG (NEOST_GLUE_DIAG) : décision Glue par ligne à tricks — à diff'er contre
     // la trace Hatari `video_res,video_sync` (detect remove/extend border).
     static const bool glueDiag = neost::env::get("NEOST_GLUE_DIAG") != nullptr;
@@ -616,6 +619,7 @@ void VideoGlue::startHBL(int line, int curRes, int freqHz) {
     if (line < 0 || static_cast<std::size_t>(line) >= lines.size()) return;
     const glue::Timing& T = glue::timing(*machine, wakeState);
     GlueLine& L = lines[line];
+    if (L.borderMask & glue::LINE_CARRY) return;         // fenêtre déjà posée par la ligne d'avant
     if (curRes == 2) {                                   // haute résolution (71 Hz)
         if (L.displayStartCycle == -1) L.displayStartCycle = T.HDE_On_Hi;   // 4 (+inc)
         L.displayEndCycle = T.HDE_Off_Hi;                // 164 (+inc)
@@ -640,7 +644,7 @@ void VideoGlue::startHBL(int line, int curRes, int freqHz) {
 // (right-off full), et les bordures haut/bas (startHBL/endHBL +
 // vOverscan). La PHASE 1 (freq avant DE_start) diffère par machine (le GST MCU
 // STE teste les positions de PRELOAD du MMU) ; les phases 2/3 sont communes.
-void VideoGlue::updateGlueState(int line, int lineCycles, bool writeToRes, int freqHz) {
+void VideoGlue::updateGlueState(int line, int lineCycles, bool writeToRes, int freqHz, bool wasHi) {
     using namespace glue;
     const bool  ste = machineIsSte(*machine);
     const Timing& T = timing(*machine, wakeState);
@@ -671,7 +675,10 @@ void VideoGlue::updateGlueState(int line, int lineCycles, bool writeToRes, int f
     int DE_start = GL.displayStartCycle;
     int DE_end   = GL.displayEndCycle;
     uint32_t BorderMask = GL.borderMask;
-    bool Freq_match_found = false;
+    // Ligne prolongée par un HSYNC manqué : ljbk n'y trouve aucune bascule qui agisse, hors 60 Hz en tout début (254 octets) et
+    // la répétition de la même bascule, tous deux non portés, cf. TODO « HSYNC manqué ». Seules les bordures haute et basse suivent.
+    const bool carried = (BorderMask & LINE_CARRY) != 0;
+    bool Freq_match_found = carried;
     const int cpl = frame.geo.cyclesPerLine;
     // Canal HBL_Pos/nCyclesPerLine (video.c 2231-2232 + application 2849-2877) :
     // posé par les branches « Freq_match » de phase 1 ci-dessous, lu par l'appelant
@@ -680,7 +687,11 @@ void VideoGlue::updateGlueState(int line, int lineCycles, bool writeToRes, int f
     cyclesLine = -1;
 
     // ===== Phase 1 : valeur de Freq AVANT DE_start — PAR MACHINE =====
-    if (!ste) {
+    // [A] rapporté : ljbk, son STF dans deux états de réveil, et MiggyMog, STE (Atari-Forum t=9527, 2006, p76101,
+    // p76139, p79151 et p79880). Lignes de 162 et de 0 octet : 90 verdicts sur 90 (tools/check_ljbk_lines.py), qui
+    // bornent HDE_On_Low_60, Line_Set_Pal et HDE_On_Low_50 à deux cycles près en WS2, en WS3 et sur STE.
+    if (carried) {
+    } else if (!ste) {
     // ----- STF (video.c 2244-2438) -----
     if (freqHz == 71 && lineCycles <= HDE_On_Hi) {
         Freq_match_found = true;
@@ -834,6 +845,23 @@ void VideoGlue::updateGlueState(int line, int lineCycles, bool writeToRes, int f
     }
     }
 
+    // Ligne de 14 octets : bordure gauche ouverte en haute résolution, basse rendue entre 32 et 54.
+    // [A] rapporté : ljbk, 1040 STF rév. C, classeur joint à Atari-Forum p235815 (t=24855, 2013) : gauche ouverte si
+    //     le retour vient à 32 au plus tard, ligne de 14 octets s'il vient de 34 à 56 (dates du classeur en WS3 et
+    //     WS4, 2 de plus que les nôtres). Photo de troed, STF en WS3 (p235953) : compteur relu 31854, soit 31840 + 14.
+    // [D] gstmcu.v:803, 818 et hdegen.v:40-72 @ 4a6db7cc, tools/run_glue_sweep.py --kinds hi --widths 36,40,48 : la
+    //     haute résolution décode un HSYNC de plus au pas 121, vers le cycle 28. Il coupe DE (4 → 32) et laisse la
+    //     ligne noire. Retour à 56 ou après : la ligne se redessine, non porté. Il faut donc la haute résolution
+    //     jusqu'à cette écriture (`wasHi`) : une bascule moyenne/basse de stabilisation n'y change rien.
+    // [D] Hatari video.c:2244-2438 @ f0736b24 ne prévoit pas ce cas et garde 186 octets.
+    if ((BorderMask & LEFT_CUT)
+        || (wasHi && freqHz != 71 && (BorderMask & LEFT_OFF) && !(BorderMask & NO_DE)
+            && lineCycles > HBlank_Off_Low_50 + 1 && lineCycles < HDE_On_Low_50 - 2)) {
+        BorderMask |= LEFT_CUT | BLANK;
+        BorderMask &= ~(LEFT_PLUS_2 | RIGHT_MINUS_2);
+        DE_start = HDE_On_Hi; DE_end = HDE_On_Hi + 28;
+    }
+
     // ===== Phase 2 : valeur de Freq ENTRE DE_start et DE_end (video.c 2667-2841) =====
     if (!Freq_match_found) {
         GlueLine& NX = lines[line + 1];             // ligne suivante (right-off full, no-sync)
@@ -843,6 +871,9 @@ void VideoGlue::updateGlueState(int line, int lineCycles, bool writeToRes, int f
             DE_end = LINE_END_FULL;
             BorderMask |= (RIGHT_OFF | RIGHT_OFF_FULL);
             NX.borderMask |= LEFT_OFF; NX.displayStartCycle = HDE_On_Hi;
+        // HSYNC manqué. [A] rapporté : ljbk, STF dans ses deux états de réveil (Atari-Forum p77987, 5 nov. 2006) : bordure
+        // droite fermée, la ligne suivante est vide et ne lit rien, l'écran gagne une ligne en bas. Même résultat dans
+        // [D] gstmcu.v @ 4a6db7cc. Droite ouverte ou bascule répétée : voir plus bas.
         } else if (freqHz == 71 && lineCycles <= cpl + HSync_On_Off_Low) {
             BorderMask |= NO_SYNC;
             NX.borderMask |= (BLANK | NO_DE | NO_COUNT); NX.displayStartCycle = 0; NX.displayEndCycle = 0;
@@ -889,6 +920,21 @@ void VideoGlue::updateGlueState(int line, int lineCycles, bool writeToRes, int f
             } else if (BorderMask & NO_SYNC) {
                 BorderMask &= ~NO_SYNC;
                 NX.borderMask &= ~(BLANK | NO_DE | NO_COUNT); NX.displayStartCycle = -1; blankLines--;
+            }
+        // Haute résolution posée avant HSYNC et rendue juste après. Droite ouverte : DE ne retombe qu'au HSYNC suivant, la ligne
+        // d'après est noire, l'écran gagne une ligne. Droite fermée, sur une ligne déjà vidée : la suivante redevient normale.
+        // Fenêtre du STF : [A] rapporté, ljbk, deux états de réveil (p77987), retours de 468 à 480 (p75800 : 2, 3 et 4 couples de
+        //     move.b à 0, 1 et 2 nops). [F] Au-delà de 480 : non relevé, l'ancienne règle reste. Tranché par : le même essai, retour après 480.
+        // Fenêtre du STE : [D] gstmcu.v @ 4a6db7cc, retour de 463 à 467. De 468 à 484 il coupe DE à 544 ou laisse les lignes vides.
+        } else if (wasHi && freqHz != 71 && lineCycles <= cpl + HSync_On_Off_Low + (ste ? 7 : 17)
+                   && ((BorderMask & RIGHT_OFF_FULL) || ((BorderMask & NO_SYNC) && (BorderMask & NO_COUNT)))) {
+            if (BorderMask & RIGHT_OFF_FULL) {
+                BorderMask |= RIGHT_CARRY;
+                NX.borderMask = LINE_CARRY | BLANK;
+                NX.displayStartCycle = 0; NX.displayEndCycle = cpl + HSync_On_Off_Low; NX.displayPixelShift = 0;
+                blankLines++;
+            } else {
+                NX.borderMask &= ~(BLANK | NO_DE | NO_COUNT); NX.displayStartCycle = -1;   // blankLines reste compté
             }
         } else if (freqHz != 71 && lineCycles <= cpl + HSync_Off_Off_Low) {
             if (BorderMask & SYNC_HIGH) {
@@ -952,6 +998,7 @@ void VideoGlue::updateGlueRes(int line, int lineCycles, int prevRes, int newRes)
     using namespace glue;
     const Timing& T = timing(*machine, wakeState);
     GlueLine& GL = lines[line];
+    if (GL.borderMask & LINE_CARRY) return;              // aucune bascule n'y agit, cf. updateGlueState
     static const bool medDiag = neost::env::get("NEOST_MED_DIAG") != nullptr;
     if (medDiag && newRes == 1) {
         static long n = 0;
@@ -1097,10 +1144,10 @@ void VideoGlue::updateGlueRes(int line, int lineCycles, int prevRes, int newRes)
 // que le modèle, mais l'image 13 px plus à droite, la ligne de la bascule décalée en entier,
 // et le compteur vidéo modifié. Aucune image réelle ne tranche : beescrn4.prg n'est pas au
 // dépôt.
-// [F] La phase est CUMULATIVE et persiste d'une trame à l'autre dans le modèle (rien ne la
-// remet à zéro hors du reset). NeoST, comme Hatari et le scroll « Shifter arrêté », la remet
-// à 0 à chaque trame : un programme qui ne refait pas sa bascule à chaque trame sortirait
-// autrement. Tranché par : beescrn4.prg sur NeoST, ou une capture sur STF.
+// [D-schéma] La phase est CUMULATIVE et survit à la trame : ijor, puce décapsulée (Atari-Forum p294554, 6 mai 2016),
+// « Shifter will never reset it », car une ligne de 512 cycles est un multiple de 16.
+// [F] Ici, comme chez Hatari, elle repart de 0 à chaque trame ; seul ShifterMixed.cpp la garde, sur les trames
+// truquées du ST. Reste à juger : beescrn4.prg sur NeoST, ou une capture sur STF.
 // [F] Toute bascule moyenne pendant DE agit ainsi dans le modèle ; seule la fenêtre
 // d'Hatari est portée, pour ne pas toucher aux overscans moyenne résolution réglés sur de
 // vraies démos (No Cooper, Closure).
@@ -1205,7 +1252,7 @@ void VideoGlue::replayGlue() {
             if (w.isRes) curRes    = w.val & 0x03;
             else         curFreq50 = (w.val & 0x02) ? 1 : 0;
             freqHz = (curRes & 0x02) ? 71 : (curFreq50 ? 50 : 60);
-            updateGlueState(line, lc, w.isRes, freqHz);
+            updateGlueState(line, lc, w.isRes, freqHz, (prevRes & 0x02) != 0);
             // V2 : détections spécifiques aux bascules de résolution (med res
             // overscan, stab/scrolls hardware) — APRÈS la machine commune, comme
             // Video_WriteToGlueRes. Le cycle passé est BRUT (les fenêtres LINE_*
@@ -1603,6 +1650,16 @@ bool Shifter::glueSelfTest() {
         bus_.write16(0xFF8264, 0x0003);
         chk("word lo=3 offset", hwScrollCount, 3);
         chk("word lo=3 prefetch", hwScrollPrefetch, true);
+        // Relire $FF8265 recharge NOSCROLL avec le décalage lu ; relire l'octet $FF8264 (sans LDS) n'y touche pas.
+        write8(0xFF8265, 5); write8(0xFF8264, 0);
+        (void)bus_.read8(0xFF8264);
+        chk("8264 read keeps 336", steBorderFlag_, true);
+        chk("8265 read value", bus_.read8(0xFF8265), 0);
+        chk("8265 read ends 336", steBorderFlag_, false);
+        write8(0xFF8264, 3);
+        chk("8265 read before", hwScrollPrefetch, false);
+        chk("8264 word read value", bus_.read16(0xFF8264) & 0xFF, 3);
+        chk("8264 word read prefetch", hwScrollPrefetch, true);
         // RESET (RESB) : NOSCROLL à 1, largeur de ligne et base vidéo à 0 ; le décalage du
         // Shifter reste ([B], cf. resetGlue). Puis $FF820A garde la synchro externe (bit 0).
         write8(0xFF820F, 0x55); write8(0xFF8203, 0x12); write8(0xFF8265, 0); write8(0xFF8264, 0);
@@ -1961,6 +2018,64 @@ bool Shifter::glueSelfTest() {
         chk("masked line pixels", frame_[row * curW_ + activeX_ + 250],
             trick == 0 ? 0xFF000000u : stColorToArgb(0x0070));
         if (trick != 0) chk("masked no expanded border", glue_.bordersTrick, false);
+    }
+    // Haute résolution tenue de 508 à 28, 32, 52 puis 56 : le retour décide entre gauche ouverte et 14 octets.
+    for (int back : {28, 32, 52, 56}) {
+        reset(); mode = Mode::Low; sync = 2; videoBase = 0x20000;
+        beginFrame();
+        commitScanline(98);
+        glue_.syncWrites.push_back({99 * cpl + 508, 2, true});
+        commitScanline(99);
+        glue_.syncWrites.push_back({100 * cpl + back, 0, true});
+        commitScanline(100);
+        chk("late left return bytes", glueLineBytes(100), back == 32 || back == 52 ? 14 : 186);
+    }
+    // Stabilisation de Closure et de No Cooper : basse rendue à 8, puis moyenne et basse entre 32 et 54. Gauche ouverte.
+    reset(); mode = Mode::Low; sync = 2; videoBase = 0x20000;
+    beginFrame();
+    commitScanline(98);
+    glue_.syncWrites.push_back({99 * cpl + 508, 2, true});
+    commitScanline(99);
+    for (int k = 0; k < 3; ++k) glue_.syncWrites.push_back({100 * cpl + (k == 0 ? 8 : 24 + 12 * k), static_cast<uint8_t>(k == 1), true});
+    commitScanline(100);
+    chk("stabiliser after left return", glueLineBytes(100), 186);
+    // HSYNC manqué, haute résolution posée à 440. Droite ouverte : un retour juste après le HSYNC prolonge DE. Trop tôt, trop tard
+    // ou au-delà de la fenêtre de la machine, rien de tel. Droite fermée, bascule répétée : une ligne vide sur deux.
+    {
+        const auto& T = glue::timing(bus_.machine, wakestate());
+        const int hs = cpl + T.HSync_On_Off_Low;
+        const bool ste = bus_.machine == MachineType::Ste || bus_.machine == MachineType::MegaSte;
+        for (const int back : {0, 4, 12, 28}) {
+            const bool inside = back == 4 || (back == 12 && !ste);
+            reset(); mode = Mode::Low; sync = 2; videoBase = 0x20000;
+            beginFrame();
+            glue_.syncWrites.push_back({100 * cpl + T.HDE_Off_Low_60 + 3, 0, false});
+            glue_.syncWrites.push_back({100 * cpl + T.HDE_Off_Low_60 + 11, 2, false});
+            glue_.syncWrites.push_back({100 * cpl + 440, 2, true});
+            glue_.syncWrites.push_back({100 * cpl + hs + back, 0, true});
+            commitScanline(100);
+            const uint32_t before = vc_.lineBase;
+            commitScanline(101);
+            chk("missed HSYNC carries DE", (glue_.lines[101].borderMask & glue::LINE_CARRY) != 0, inside);
+            if (inside) {
+                chk("missed HSYNC total", glueLineBytes(100) + glueLineBytes(101), 204 + 256);
+                chk("missed HSYNC stride", vc_.lineBase - before, glueLineBytes(101));
+                chk("missed HSYNC black line", (glue_.lines[101].borderMask & glue::BLANK) != 0, true);
+                chk("missed HSYNC next line", glueLineBytes(102), 160);
+                chk("missed HSYNC extra line", glue_.blankLines, 1);
+            }
+            reset(); mode = Mode::Low; sync = 2; videoBase = 0x20000;
+            beginFrame();
+            std::vector<std::array<int, 4>> writes;
+            for (int l = 100; l < 103; ++l) {
+                writes.push_back({l, 440, 1, 2});
+                writes.push_back({l, hs + back, 1, 0});
+            }
+            glueBenchReplay(writes, 0x02);
+            chk("repeated missed HSYNC, line 1", glueLineBytes(101), back == 0 ? 160 : 0);
+            chk("repeated missed HSYNC, line 2", glueLineBytes(102), back == 0 || inside ? 160 : 0);
+            chk("repeated missed HSYNC, line 3", glueLineBytes(103), back == 0 ? 160 : 0);
+        }
     }
     // NO_SYNC/SYNC_HIGH : une ligne sans DE inhibe l'avance vidéo et Timer B,
     // puis la fenêtre verticale gagne une ligne. Un retour AVANT le comparateur

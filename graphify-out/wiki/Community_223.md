@@ -1,6 +1,6 @@
 # Community 223
 
-> 41 nodes
+> 40 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **MediaAction** (6 connections) — `src/libretro/Osk.hpp`
 - **.setDiskHostWriteBack()** (6 connections) — `src/io/Fdc.hpp`
 - **protectDrive()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 16 more nodes in this community*
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 76](Community_76.md) (63 shared connections)
-- [Community 12](Community_12.md) (9 shared connections)
-- [Community 711](Community_711.md) (9 shared connections)
-- [Community 683](Community_683.md) (7 shared connections)
-- [Community 219](Community_219.md) (6 shared connections)
+- [Community 357](Community_357.md) (43 shared connections)
+- [Community 76](Community_76.md) (32 shared connections)
+- [Community 12](Community_12.md) (8 shared connections)
+- [Community 541](Community_541.md) (6 shared connections)
+- [Community 683](Community_683.md) (5 shared connections)
+- [Community 834](Community_834.md) (5 shared connections)
 - [Community 32](Community_32.md) (5 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
+- [Community 711](Community_711.md) (4 shared connections)
 - [Community 418](Community_418.md) (2 shared connections)
-- [Community 834](Community_834.md) (2 shared connections)
-- [Community 548](Community_548.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
 - [Community 99](Community_99.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 183 (81%)
-- INFERRED: 44 (19%)
+- EXTRACTED: 180 (81%)
+- INFERRED: 43 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -65,8 +65,8 @@ int64_t gcd64(int64_t a, int64_t b) {
 // ---- Décodage d'adresses -----------------------------------------------------------
 // [D] Hatari ioMemTabFalcon.c:310-347 @ a03cd7c3 : $8900-$8913 (les octets pairs y sont
 // muets, sans bus error), $8920-$8925, $8930-$8943. $8914-$891F, $8926-$892F et au-delà
-// de $8943 ne figurent pas dans la table : bus error. [F] Aucune source primaire ne
-// donne la carte des bus errors ; une sonde sur le fer la trancherait.
+// de $8943 : bus error. [A] Même carte relevée sur un Falcon, tests/buserror/results/fal_n_b.txt
+// (archive de Hatari @ 36a8acf0), que Bus::buildIoFault applique.
 bool Crossbar::decodes(uint32_t addr) {
     const uint32_t a = addr & 0xffffff;
     if (a < 0xff8900 || a > 0xff8943) return false;
@@ -656,12 +656,10 @@ void Crossbar::dacPush(int64_t date, int16_t l, int16_t r) {
 void Crossbar::toRecord(uint16_t word, unsigned slot, int64_t date) {
     if (!rec_.running) return;
     // [F] $8936 (pistes enregistrées, Toolkit Sound.4 settracks) borne les créneaux
-    // retenus ; Hatari l'ignore et enregistre tout mot reçu. En mono 8 bits, seul le mot
-    // gauche est gardé.
+    // retenus ; Hatari l'ignore et enregistre tout mot reçu.
     // À vérifier sur Falcon : envoyer huit mots distincts par trame depuis le DSP,
-    // faire varier $8936 et comparer les octets enregistrés en stéréo puis en mono.
+    // et faire varier $8936.
     if (slot >= 2 * recTracks()) return;
-    if (modeMono() && (slot & 1)) return;
     recordWord(word, date);
 }
 
@@ -675,8 +673,12 @@ void Crossbar::recordWord(uint16_t word, int64_t date) {
         rec_.fifo[(rec_.fifoRd + rec_.fifoCount) & 31] = b;
         ++rec_.fifoCount;
     };
-    if (mode16()) { push(uint8_t(word >> 8)); push(uint8_t(word)); }
-    else push(uint8_t(word >> 8));
+    // Toujours des mots, quel que soit $FF8921. [B] SDMA.TXT, « Description » : « The DMA channel into memory
+    // (record) can only store samples in the 16 bit form », le mode 8 bits étant « playback only » ; même phrase
+    // dans la Falcon030 Developer Documentation du 25 janvier 1993 (sha256 abf48cb4…).
+    // [D] Hatari crossbar.c @ 36a8acf0 enregistre des octets en mode 8 bits : écart voulu.
+    push(uint8_t(word >> 8));
+    push(uint8_t(word));
     recordFlush(date, false);
 }
 

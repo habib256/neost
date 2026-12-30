@@ -1,33 +1,40 @@
 # Community 583
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Bytes** (8 connections) — `tests/debugger_tools_logic.cpp`
-- **.u8()** (3 connections) — `tests/debugger_tools_logic.cpp`
-- **.u16()** (3 connections) — `tests/debugger_tools_logic.cpp`
-- **makeElf()** (3 connections) — `tests/debugger_tools_logic.cpp`
-- **.u32()** (2 connections) — `tests/debugger_tools_logic.cpp`
-- **.str()** (2 connections) — `tests/debugger_tools_logic.cpp`
-- **.put32()** (2 connections) — `tests/debugger_tools_logic.cpp`
-- **vector** (2 connections)
-- **size_t** (1 connections)
-- **v** (1 connections) — `tests/debugger_tools_logic.cpp`
+- **FloppyCatalog.cpp** (13 connections) — `src/io/FloppyCatalog.cpp`
+- **pickAutoStartProgram()** (7 connections) — `src/io/FloppyCatalog.cpp`
+- **readFloppyCatalog()** (6 connections) — `src/io/FloppyCatalog.cpp`
+- **upper()** (6 connections) — `src/io/FloppyCatalog.cpp`
+- **string** (5 connections)
+- **etherNecDriverOnFloppy()** (4 connections) — `src/io/FloppyCatalog.cpp`
+- **isProgram()** (4 connections) — `src/io/FloppyCatalog.cpp`
+- **isUtility()** (4 connections) — `src/io/FloppyCatalog.cpp`
+- **parseEntry()** (3 connections) — `src/io/FloppyCatalog.cpp`
+- **le16()** (2 connections) — `src/io/FloppyCatalog.cpp`
+- **SectorReader** (2 connections) — `src/io/FloppyCatalog.hpp`
+- **bitset** (1 connections)
 
 ## Relationships
 
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
+- [Community 654](Community_654.md) (4 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 684](Community_684.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 545](Community_545.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/debugger_tools_logic.cpp`
+- `src/io/FloppyCatalog.cpp`
+- `src/io/FloppyCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 32 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

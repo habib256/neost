@@ -196,7 +196,9 @@ public:
 
     // $FF9211/13/15/17 : paddles / axes analogiques STE (octet) — port de
     // Joy_GetStickAnalogData : plage $04 (butée min) .. $43 (butée max), neutre
-    // $24. Deux sources, comme Hatari :
+    // $24. [B] Sur la carte (schéma STE C300780-001 rév. A f. 5 ; ST-4081 f. 31-32), chaque axe est un LM556 mesuré par
+    // un compteur de 8 bits à 500 kHz : un joystick numérique n'y agit pas. [F] Valeur à vide : cf. TODO « Paddles du STE ».
+    // Deux sources, comme Hatari :
     //  - axes ANALOGIQUES hôte (manette, cf. setAnalog) si le frontend en fournit
     //    (mode JOYSTICK_REALSTICK : val = MIN + (upos>>8)/4 sur l'axe 16 bits) ;
     //  - sinon, dérivés du joystick NUMÉRIQUE du pad (gauche/haut → MIN,

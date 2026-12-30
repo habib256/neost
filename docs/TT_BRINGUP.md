@@ -861,7 +861,8 @@ TEST_SOFTWARE.md, « TT et Falcon — systèmes et pilotes réels »). Résultat
   (4e7be68e), le root device arrive vers la trame 2 650 au lieu de 2 020 et le ramdisk se lit
   en ~80 s au lieu de 24 : le pilote relance READ SECTOR 0,54 ms après l'IRQ, contre 0,9 ms
   entre deux secteurs, et un secteur sur douze environ attend un tour (interruptions
-  intercalées). Juge recalé le 2026-12-05 (10 300 trames). Même cause, plus marquée, au
+  intercalées). Juge recalé le 2026-12-05 (10 300 trames), puis le 2026-12-30 (14 000) : le ramdisk se lit
+  désormais en ~119 s d'après les dates du noyau (16,95 à 135,59), sans panne. Cause non recherchée, cf. TODO « NetBSD sur TT ». Même cause, plus marquée, au
   Falcon ([guide Falcon](FALCON_BRINGUP.md#systèmes-et-pilotes-réels)).
 
 Lecteur B : NeoST le branche par défaut. NetBSD le détecte (RESTORE et TR00) et son

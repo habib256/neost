@@ -1005,7 +1005,7 @@ if(EMSCRIPTEN)
     # (web/shell.html, table DEMOS, champ hd).
     # Nettoie aussi le paquet d'une compilation web antérieure.
     file(REMOVE "${CMAKE_SOURCE_DIR}/wasm/demos/beams_v01.zip")
-    set(NEOST_WEB_FALCON_DEMOS sono1_2.zip Lockup_v13.zip ELECTRIC.ZIP doom-shareware.zip freemint-040.ide.gz)
+    set(NEOST_WEB_FALCON_DEMOS sono1_2.zip Lockup_v13.zip ELECTRIC.ZIP ENRAGE.ZIP doom-shareware.zip freemint-040.ide.gz)
     foreach(z IN LISTS NEOST_WEB_FALCON_DEMOS)
         set(z_src "${CMAKE_SOURCE_DIR}/disks/etalons/falcon/${z}")
         if(NOT EXISTS "${z_src}")

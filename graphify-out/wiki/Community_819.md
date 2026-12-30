@@ -1,27 +1,34 @@
 # Community 819
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **ReplayTests** (5 connections) — `tools/check_suite_result.py`
-- **.invoke()** (4 connections) — `tools/check_suite_result.py`
-- **.test_failure_commands_replay_only_the_failed_steps()** (2 connections) — `tools/check_suite_result.py`
-- **.test_gui_image_regenerates_its_input()** (2 connections) — `tools/check_suite_result.py`
-- **.test_ids_are_unique_and_safe_to_paste()** (1 connections) — `tools/check_suite_result.py`
+- **15. E/S : imprimante, joypads, joysticks — `Machine.cpp`, `StePads.hpp`, `JoystickInput.hpp` ↔ `psg.c`, `printer.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.parallelPortRead()** (4 connections) — `src/core/Machine.hpp`
+- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 546](Community_546.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_suite_result.py`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 7 (58%)
+- INFERRED: 5 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

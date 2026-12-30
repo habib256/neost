@@ -361,7 +361,7 @@ std::vector<LibraryEntry> scanLibrary(const LibraryDirs& dirs, const std::string
             if (!name.empty() && name.front() != '.') add(path, name + "/", Media::Gemdos);
         } else if (entry.is_regular_file(entryError) && !neost::archive::isMacMetadata(entry.path().filename())) {
             const auto ext = floppySearchKey(entry.path().extension().string());
-            if (ext == ".zip") add(path, name, Media::Gemdos);
+            if (neost::archive::isZipArchiveName(path)) add(path, name, Media::Gemdos);
             else if (hardDiskImageExtension(ext)) add(path, name, Media::HardDisk);
             else if (cdImageExtension(ext)) add(path, name, Media::Cd);
         }
@@ -1062,7 +1062,7 @@ void drawHardDiskPage(ConfigUi& ui) {
                 } else if (e.is_regular_file(ec2)) {
                     std::string ext = e.path().extension().string();
                     for (auto& ch : ext) ch = (char)std::tolower((unsigned char)ch);
-                    if (ext == ".zip")
+                    if (neost::archive::isZipArchiveName(e.path().string()))
                         gemCands.push_back({e.path().string(), e.path().filename().string()});
                     else if (hardDiskImageExtension(ext)) {
                         acsiCands.push_back({ e.path().string(),

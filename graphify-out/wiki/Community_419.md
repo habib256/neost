@@ -1,45 +1,51 @@
 # Community 419
 
-> 20 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.irq()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.address()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **Rig** (26 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
 - **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **fdc** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **live** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **mfp** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **psg** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **sched** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **bus** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **live** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
 
 ## Relationships
 
 - [Community 363](Community_363.md) (5 shared connections)
-- [Community 756](Community_756.md) (2 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
+- [Community 505](Community_505.md) (5 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_transfer_logic.cpp`
+- `tests/fdc_force_interrupt_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

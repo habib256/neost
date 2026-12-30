@@ -1,31 +1,35 @@
 # Community 771
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **ExportType** (6 connections) — `src/core/HeatMapView.hpp`
-- **ageText()** (3 connections) — `src/core/HeatMapView.cpp`
-- **string** (3 connections)
-- **Png** (1 connections) — `src/core/HeatMapView.hpp`
-- **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
-- **Unknown** (1 connections) — `src/core/HeatMapView.hpp`
+- **.parse()** (12 connections) — `src/io/StxImage.hpp`
+- **.hasSttSignature()** (8 connections) — `src/io/StxImage.hpp`
+- **rd16le()** (6 connections) — `src/io/StxImage.cpp`
+- **data** (5 connections) — `src/io/StxImage.cpp`
+- **StxImage::sides()** (4 connections) — `src/io/StxImage.cpp`
+- **StxImage::tracksPerSide()** (4 connections) — `src/io/StxImage.cpp`
+- **.parseStt()** (2 connections) — `src/io/StxImage.hpp`
+- **size_t** (1 connections)
 
 ## Relationships
 
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 245](Community_245.md) (10 shared connections)
+- [Community 483](Community_483.md) (4 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 683](Community_683.md) (2 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 22 (71%)
+- INFERRED: 9 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

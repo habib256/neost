@@ -1,44 +1,48 @@
 # Community 531
 
-> 14 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **TtRtc::onEvent()** (13 connections) — `src/io/TtRtc.cpp`
-- **.schedule()** (12 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::read()** (11 connections) — `src/io/TtRtc.cpp`
-- **.secondTicks()** (10 connections) — `src/io/TtRtc.hpp`
-- **.ticksAt()** (8 connections) — `src/io/TtRtc.hpp`
-- **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
-- **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
-- **.cycleAt()** (4 connections) — `src/io/TtRtc.hpp`
-- **.updateIrq()** (4 connections) — `src/io/TtRtc.hpp`
-- **.now()** (3 connections) — `src/io/TtRtc.hpp`
-- **.advanceCalendar()** (2 connections) — `src/io/TtRtc.hpp`
-- **.periodicTicks()** (2 connections) — `src/io/TtRtc.hpp`
-- **DateTime** (1 connections)
+- **Labels** (10 connections) — `src/io/Ncr5380.hpp`
+- **.serializeIdentity()** (10 connections) — `src/io/Ncr5380.hpp`
+- **.serializeIdentity()** (9 connections) — `src/io/FalconIde.hpp`
+- **.imageFingerprint()** (7 connections) — `src/io/Acsi.hpp`
+- **.writeOverlay()** (3 connections) — `src/io/Acsi.hpp`
+- **.acsiImageFingerprint()** (3 connections) — `src/io/Fdc.hpp`
+- **.imageFingerprint()** (2 connections) — `src/io/FalconIde.hpp`
+- **.imageFingerprint()** (2 connections) — `src/io/Ncr5380.hpp`
+- **StateArchive** (2 connections)
+- **access** (1 connections) — `src/io/Ncr5380.hpp`
+- **bounds** (1 connections) — `src/io/Ncr5380.hpp`
+- **changed** (1 connections) — `src/io/Ncr5380.hpp`
+- **media** (1 connections) — `src/io/Ncr5380.hpp`
+- **protocol** (1 connections) — `src/io/Ncr5380.hpp`
+- **size** (1 connections) — `src/io/Ncr5380.hpp`
+- **writeMode** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 587](Community_587.md) (14 shared connections)
-- [Community 124](Community_124.md) (13 shared connections)
-- [Community 816](Community_816.md) (2 shared connections)
+- [Community 548](Community_548.md) (6 shared connections)
+- [Community 64](Community_64.md) (4 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
+- [Community 103](Community_103.md) (3 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 283](Community_283.md) (2 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 418](Community_418.md) (2 shared connections)
+- [Community 53](Community_53.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/TtRtc.cpp`
-- `src/io/TtRtc.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (70%)
-- INFERRED: 18 (30%)
+- EXTRACTED: 24 (62%)
+- INFERRED: 15 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

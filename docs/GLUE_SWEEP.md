@@ -27,10 +27,13 @@ ni ce front ni cette requête, qu'aucun logiciel connu ne provoque. Effet sur un
 
 ## Résultat (2026-11-04)
 
-**2546 impulsions sur 2560 concordent**, largeurs 8 à 32 pour la haute résolution, 8 à 44 pour le 60 Hz, 8 à 32 pour la moyenne résolution, 8 à 44 pour le va-et-vient haute puis moyenne. Cela couvre les retraits usuels : gauche (`LEFT_OFF`, 186 octets),
+**2547 impulsions sur 2560 concordent**, largeurs 8 à 32 pour la haute résolution, 8 à 44 pour le 60 Hz, 8 à 32 pour la moyenne résolution, 8 à 44 pour le va-et-vient haute puis moyenne. Cela couvre les retraits usuels : gauche (`LEFT_OFF`, 186 octets),
 gauche court (`LEFT_OFF_2_STE`, 180 octets), droite (204 octets), `STOP_MIDDLE`, `LEFT_PLUS_2`, `RIGHT_MINUS_2`, `NO_DE`, `BLANK`, ligne de 224 et de 508 cycles.
 
-Trois corrections en sont sorties, toutes sur STE :
+La ligne de 14 octets (haute résolution posée avant 4, retirée de 32 à 54) concorde depuis le 2026-12-30, sur ST et STE :
+[relevé](ATARI_FORUM_MESURES.md#la-ligne-de-14-octets-et-le-classeur-de-2013).
+
+Trois corrections en sont sorties avant elle, toutes sur STE :
 
 | Écart | Avant | Modèle, et NeoST maintenant | Hatari @ `f0736b24` |
 |---|---|---|---|
@@ -45,7 +48,7 @@ Aucun étalon ne bouge, ce qui dit aussi qu'aucun étalon n'exerçait ces phases
 Une seconde passe rejoue tout sur une trame de base à 60 Hz (`NEOST_GLUE_60`, référence `tests/reference/glue_sweep_60.json`). L'impulsion de fréquence y devient un retour à 50 Hz. Les lignes
 d'expérience s'arrêtent plus tôt, parce que la fenêtre verticale aussi.
 
-**2518 impulsions sur 2560 concordent.** La bascule de fréquence et la moyenne résolution n'ont plus aucun écart. Le décompte d'octets suppose une ligne de 56 à 376, alors qu'elle va de 52 à
+**2519 impulsions sur 2560 concordent.** La bascule de fréquence et la moyenne résolution n'ont plus aucun écart. Le décompte d'octets suppose une ligne de 56 à 376, alors qu'elle va de 52 à
 372 à 60 Hz. Hatari annule `LEFT_PLUS_2` et `RIGHT_MINUS_2` posés ensemble (`video.c:3932-3941 @ f0736b24`), mais un aller-retour par 50 Hz en cours de ligne laisse un masque seul. NeoST
 compte maintenant ces lignes depuis leurs fenêtres. La colonne Hatari est lue dans son source, elle n'a pas été exécutée sur ces phases.
 
@@ -57,7 +60,7 @@ compte maintenant ces lignes depuis leurs fenêtres. La colonne Hatari est lue d
 | `STOP_MIDDLE` de 52 à 164 | 56 octets | 54 |
 | Gauche retirée, fin à 372 | 184 octets | 186 |
 
-Les 42 écarts restants sont tous en haute résolution, les fenêtres du modèle y sont décalées de quelques cycles. Aucun programme connu n'y retire une bordure à 60 Hz. Ils restent inscrits.
+Les 41 écarts restants sont tous en haute résolution, les fenêtres du modèle y sont décalées de quelques cycles. Aucun programme connu n'y retire une bordure à 60 Hz. Ils restent inscrits.
 
 ## Les écarts restants, inscrits en référence
 
@@ -66,7 +69,7 @@ Les 42 écarts restants sont tous en haute résolution, les fenêtres du modèle
 | Haute résolution posée à 44 | DE dès 44, 6 octets de plus | Ligne normale |
 | Haute résolution à 44, large de 16 ou plus | DE de 44 à 176, puis ligne de 224 | Ligne de 224 sans DE |
 | Haute résolution posée à 24-28, large de 32 | DE à 120 | Sans DE |
-| Haute résolution posée à 456-460 ou 512, large de 32 | DE courte sur la ligne suivante | Sans DE, ou retrait gauche entier |
+| Haute résolution posée à 456-460, large de 32 | DE courte sur la ligne suivante | Sans DE |
 
 Au-delà de ces largeurs, une impulsion enjambe HSYNC et le rechargement du compteur : les écarts se multiplient, hors du verdict. Aucun logiciel connu ne les emploie.
 

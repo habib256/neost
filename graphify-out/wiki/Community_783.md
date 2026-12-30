@@ -1,32 +1,32 @@
 # Community 783
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
-- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
-- **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
-- **string** (2 connections)
-- **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
-- **.~Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
-- **vector** (1 connections)
-- **path** (1 connections)
-- **dir** (1 connections) — `tests/state_lost_logic.cpp`
+- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
+- **w()** (4 connections) — `tools/make_poll_test.py`
+- **dbra()** (3 connections) — `tools/make_poll_test.py`
+- **lea_pc()** (3 connections) — `tools/make_poll_test.py`
+- **bra_s()** (2 connections) — `tools/make_poll_test.py`
+- **l()** (2 connections) — `tools/make_poll_test.py`
+- **label()** (2 connections) — `tools/make_poll_test.py`
+- **wsum()** (2 connections) — `tools/make_poll_test.py`
 
 ## Relationships
 
-- [Community 96](Community_96.md) (2 shared connections)
-- [Community 664](Community_664.md) (1 shared connections)
+- [Community 100](Community_100.md) (4 shared connections)
+- [Community 735](Community_735.md) (4 shared connections)
+- [Community 546](Community_546.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/state_lost_logic.cpp`
+- `tools/make_poll_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

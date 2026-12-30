@@ -1,23 +1,28 @@
 # Community 891
 
-> 2 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **retro_set_input_poll()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_input_poll_t** (1 connections)
+- **Cycle** (7 connections) — `tools/combel_sim.cpp`
+- **clocks** (1 connections) — `tools/combel_sim.cpp`
+- **data** (1 connections) — `tools/combel_sim.cpp`
+- **ended** (1 connections) — `tools/combel_sim.cpp`
+- **fault** (1 connections) — `tools/combel_sim.cpp`
 
 ## Relationships
 
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 780](Community_780.md) (1 shared connections)
+- [Community 865](Community_865.md) (1 shared connections)
+- [Community 219](Community_219.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tools/combel_sim.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

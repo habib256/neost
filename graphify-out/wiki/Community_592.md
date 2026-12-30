@@ -1,10 +1,11 @@
 # Community 592
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
 - **Rig** (17 connections) — `tests/ikbd_held_logic.cpp`
+- **.load()** (5 connections) — `tests/ikbd_held_logic.cpp`
 - **.save()** (4 connections) — `tests/ikbd_held_logic.cpp`
 - **vector** (3 connections)
 - **.has()** (1 connections) — `tests/ikbd_held_logic.cpp`
@@ -20,12 +21,13 @@
 
 ## Relationships
 
-- [Community 292](Community_292.md) (3 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
 - [Community 756](Community_756.md) (1 shared connections)
 - [Community 558](Community_558.md) (1 shared connections)
 - [Community 7](Community_7.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
 
 ## Source Files
 
@@ -33,8 +35,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 20 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 21 (88%)
+- INFERRED: 3 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

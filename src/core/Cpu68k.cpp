@@ -175,7 +175,6 @@ struct CpuState {
     // Second mot de l'entrée du cache D remplie par le MOVE précédent.
     uint32_t    dspStreamWord = 0;
     uint64_t    dspStreamSeq = 0;
-    bool        dspHalfClock = false;  // demi-horloge de recouvrement reportée sur la paire suivante
     bool        b030SecondRead = false;
     // Cycles de bus du 68030 (NeostMoira::bus030Cycle) : vrai sur TT et Falcon. Le reste
     // décrit le dernier cycle physique, pour reconnaître la suite d'un même opérande (second
@@ -809,6 +808,10 @@ public:
     // `size` (1/2/4) : largeur de l'accès CPU refusé par busFaultN ; 0 pour une faute
     // levée par un périphérique, déjà notée par le chemin lent du Bus.
     bool faultOrHalt(moira::u32 a, bool write, bool external = false, unsigned size = 0) const {
+        if (write && !external && g_cur->bus->falconSilentWrite(a)) {
+            const_cast<NeostMoira*>(this)->sync(4);   // le cycle est acquitté, rien n'est écrit
+            return true;
+        }
         // Carte de chaleur : l'accès qui faute (écriture en ROM, E/S absente,
         // protection superviseur) est enregistré à l'adresse visée. Chemin froid.
         if (size && g_cur->bus->heatSink()) g_cur->bus->heatNoteAccess(a, size, write, true);
@@ -817,15 +820,22 @@ public:
         //     /BERR après 16 µs
         // sans terminaison. 256 cycles SCU = 128 cycles du bus d'émulation.
         // Un refus de protection ou une faute logicielle externe n'attend pas.
+        // Falcon : [D] le COMBEL répond en 6 horloges aux adresses qu'il sait vides, et laisse passer 256 horloges
+        //     (130 à 8 MHz) devant une adresse du SDMA sans réponse, ou partout en mode de bus STE (netlist,
+        //     docs/COMBEL_NETLIST.md @ v0.1). [B] Atari, « Falcon030, Section Two », 18 septembre 1992 (techpubs,
+        //     PGSTREAM/TEXT/F03021.TXT, sha256 ca58a28a…), § 2.1.5.3 : « not concluded within 16 micro seconds
+        //     (programmable to 32usec) ». Le bit 7 de $FF8007 le double : [A] czietz, Atari-Forum p484249.
         // La PMMU lève ses propres exceptions avant l'appel du cycle physique.
         // [B] Mega STE : même SCU, sources plus bas. [F] Fautes de protection : /BERR du GSTMCU n'étant
         // pas relié, elles viendraient aussi du SCU et dureraient autant ; tranché par une écriture en
         // ROM chronométrée au Timer A sur un Mega STE.
         // Sur Mega STE, une faute levée par un registre (octet en $FF8604) est la même absence de /DTACK.
         const bool scuTimeout = g_cur->bus->machine == MachineType::MegaSte ||
-                                (g_cur->bus->machine == MachineType::Tt && !external);
+                                (g_cur->bus->machine == MachineType::Tt && !external) ||
+                                (g_cur->bus->machine == MachineType::Falcon && !external && g_cur->bus->falconSlowBerr(a));
         if (scuTimeout && !g_cur->bus->protectedBusCycle(a, write))
-            const_cast<NeostMoira*>(this)->sync(cpuTicks(g_cur->cpuMul, 128));
+            const_cast<NeostMoira*>(this)->sync(cpuTicks(g_cur->cpuMul,
+                g_cur->bus->machine == MachineType::Falcon ? g_cur->bus->falconBerrBusClocks() : 128));
         if (g_cur->inBusError) {
             g_cur->faultAddr = a;
             g_cur->faultPc = getPC0();
@@ -1029,20 +1039,18 @@ public:
     }
     // Flux séquentiel : le bus lit deux mots pour remplir l'entrée du cache D.
     // [B] MC68030 UM § 11.1 et § 11.2.5.2 : la lecture en cache peut
-    // recouvrir une écriture en attente. [F] Gain moyen de 2,5 horloges par
-    // paire, calé sur DSPBench 3.0b et contrôlé par la rafale de 200 mots.
-    // À vérifier sur Falcon en relevant CPUCLK, AS et DSPDS sur des MOVE.W
-    // consécutifs, cache D actif puis inactif. Les dates de DSACK restent intactes.
+    // recouvrir une écriture en attente. [F] Gain de 2 horloges par paire.
+    // Borne haute : Warum et Autowaschen Verboten (Lazer, Falcon) émettent sans poignée de main vers une boucle DSP de
+    // 26 Tc par mot (P:$25A8), plus ses interruptions. À 2,5, le flux de Warum tenait 25,8 Tc par mot avant la perte
+    // d'un mot, et les deux démos se figeaient (29 au 30 décembre 2026). Reste DSPBench 3.0b, 2,8 % trop lent en TX à 2 : à chercher ailleurs.
+    // Tranché par : CPUCLK, AS et DSPDS relevés sur Falcon pendant des MOVE.W consécutifs, cache D actif puis inactif.
     void dspStreamWriteComplete(moira::u32 a) {
         auto& s = *g_cur;
         if ((executingOpcode_ & 0xF1F8) != 0x3098 || !iCache.active || !dCache.active) return;
         const uint32_t after = getA(executingOpcode_ & 7); // (An)+ déjà incrémenté
         if (s.dspStreamWord && s.dspStreamSeq == s.instrSeq && dataCacheHit &&
             s.dspStreamWord == after - 2) {
-            // Ne payer que des horloges entières. Le reste appartient au
-            // processeur, même quand une lecture physique coupe la séquence.
-            budget.penalty -= 2 + int(s.dspHalfClock);
-            s.dspHalfClock = !s.dspHalfClock;
+            budget.penalty -= 2;
         }
         if (s.b030SecondRead && (after & 3) == 2 && calibratedDspWrite(a)) {
             s.dspStreamWord = after;
@@ -1159,11 +1167,10 @@ public:
     //   12 (DS en S3), selon la phase de CLK4 et le délai DTACK réel (max 220 ns, typique
     //   inconnu). La fiche SGS-Thomson du MK68901 (p. 21, fig. 21-22) compte le DTACK depuis le
     //   front SUIVANT, soit 4 horloges de plus : les deux lectures encadrent les 12 gardées.
-    //   [F] La valeur pour TT et Falcon (500 ns fixes au lieu de la phase de l'horloge du
-    //   MFP) et celle du PSG (décodé par le COMBO ou le MCU, équations absentes). L'ACIA a son
-    //   modèle depuis le 2026-12-27 (addAciaWaitCycles).
-    //   Tranché par : les équations du MCU du TT, la phase de CLK4 du Falcon, ou une boucle
-    //   `move.b $fffffa01.w,d0` chronométrée sur un vrai TT ou Falcon.
+    //   Falcon : tranché le 2026-12-30 par la netlist du COMBEL (addMfpWaitCycles, bus030Clocks).
+    //   [F] TT : 500 ns fixes pour le MFP au lieu de la phase de son horloge, et la valeur du PSG,
+    //   que le MCU décode (équations absentes). Tranché par : ces équations, ou une boucle
+    //   `move.b $fffffa01.w,d0` chronométrée sur un vrai TT.
     enum class Bus030Region : uint8_t { StRam, TtRam, Rom, Io };
     Bus030Region bus030Region(moira::u32 a) const {
         const auto& bus = *g_cur->bus;
@@ -1201,12 +1208,21 @@ public:
             //   (F030_GALs_Amsdon.zip), ne rend DSACK1 qu'après DLYAS, soit deux fronts après AS : 4 est
             //   le minimum. [A] VIDEL, redpixel p484031/484047, prises 4 à 6 : AS bas trois horloges,
             //   minimum de quatre entre AS↓ en lecture et en écriture (docs/BUS_FALCON_MESURES.md).
-            //   [F] Délai des autres E/S à mesurer par puce. La netlist C302995 d'ijor (p504492)
-            //   utilise des paramètres SPICE génériques, insuffisants pour dater DTACK.
+            //   [D] Netlist du COMBEL (docs/COMBEL_NETLIST.md @ v0.1) avec les GAL U62, U63, U67 et U68, 24 à 48 cycles
+            //   simulés par puce : registres du COMBEL et du VIDEL, manettes, IDE, 4 horloges ; PSG, horloge temps réel
+            //   et SCC, 10 à 16 MHz et 6 à 8 MHz, sans dépendre de la phase ; cartouche, 6 et 4. Le même montage
+            //   redonne les durées [A] de la RAM et de la ROM. [F] Le délai propre à chaque porte n'y est pas.
             // [A] Processeur à 8 MHz ($FF8007 bit 0 à 0) : 4 horloges aussi, en ST-RAM comme en ROM. Falcon030 de
             //   redpixel, Atari-Forum p484120 et p484176, captures ID 8, 9 et 11 relues le 2026-12-28 : aucun des
             //   1,4 million d'intervalles entre AS↓ de chaque prise n'est plus court, en mode de bus STE ou non.
             //   [A rapporté] Anima, f030probe (hatari f5d5ba11) : 31/8 d'horloge ajustées à la même vitesse.
+            if (r == Bus030Region::Io) {
+                const bool slow = g_cur->cpuMul == 1;
+                const uint32_t io = a & 0xFFFFFFu;
+                if (io >= stmap::CART_BASE && io < stmap::CART_END) return slow ? 4 : 6;
+                const uint32_t chip = io & 0xFFFF00u;
+                if (chip == 0xFF8800u || chip == 0xFF8C00u || (io & 0xFFFFF0u) == 0xFF8960u) return slow ? 6 : 10;
+            }
             if (g_cur->bus->falconDfb1()) {
                 // [F] SDRAM : latence du premier STERM et intervalle entre
                 // battements (sdram.v, CYCLE_ACCESS_RW/BW1/BW2).
@@ -2205,7 +2221,12 @@ public:
     // [B] M68000 User's Manual, Rev. 8 (1993) : p. PDF 43 (3-8), E vaut dix horloges du 68000 (six
     //     bas, quatre haut), sans phase garantie à la mise sous tension ; p. PDF 205 (B-4), § B.2 :
     //     l'IACK autovectorisé est un « normal M6800 read cycle », donc calé sur E, et l'attente est
-    //     un nombre entier d'horloges. Le motif {0,8,6,4,2} et la phase gardent le grade D donné ci-dessus.
+    //     un nombre entier d'horloges.
+    // [A] rapporté : ljbk, STF, 10 déc. 2006 (Atari-Forum p80624) : après STOP, le retard d'une HBL suit d'une trame
+    //     à l'autre le cycle 8, 0, 4, 0, 4. C'est l'attente 8, 2, 6, 0, 4 du motif (160 256 ≡ 6 mod 10), ramenée au
+    //     créneau de quatre cycles. La phase au démarrage garde le grade D donné ci-dessus.
+    // [A] rapporté : Dio, analyseur logique (p212254, 2012) : l'entrée HBL du 68000 tombe au même cycle à chaque ligne ; seul le
+    //     nombre d'attentes de l'IACK varie. ijor (p210636) : l'horloge E en est la cause, et le motif est prévisible.
     // ⚠ E suit l'horloge du 68000, pas celle du bus : [B] schéma Mega STE rév. 2 (sha256 db281030…)
     //     f. 1 et 3, la broche E du 68000 attaque les deux 6850, notées « MC68B50 (2MHZ) ». À 16 MHz,
     //     E vaut donc 1,6 MHz : iackSync* et l'ACIA y comptent en horloges du processeur (2026-12-27).
@@ -2648,7 +2669,6 @@ void Cpu68k::reset() {
     activate();   // A33 : cf. run()
     state_->moira->selectMachineModel();
     state_->dspStreamWord = 0;
-    state_->dspHalfClock = false;
     state_->ttLatched = 1;
     state_->fpuTime = {};
     state_->fpuLastDst = 8;
@@ -2926,9 +2946,11 @@ void Cpu68k::addBusWaitCycles(int n) {
 // [A] rapporté, sans machine nommée : Hatari psg.c:118-148 et :469 @ 36a8acf0 (« verified wait
 //     states », « measured on real STF »). Un cycle par accès, réaligné, redonne les quinze durées
 //     relevées, clr.b (12+8) et tas (16) compris (tests/ym_movem_wait_logic.cpp).
-// [F] TT et Falcon : quatre cycles par instruction, héritage du ST ; à trancher par la mesure
-//     d'une suite de move.b vers $FF8800 au Timer A sur chacune des deux machines.
+// Falcon : tout est dans bus030Clocks (10 horloges par cycle de bus).
+// [F] TT : quatre cycles par instruction, héritage du ST ; à trancher par la mesure
+//     d'une suite de move.b vers $FF8800 au Timer A.
 void Cpu68k::addPsgWaitCycles(uint32_t addr) {
+    if (state_->bus->machine == MachineType::Falcon) return;
     if (!machineHas68030(state_->bus->machine)) {
         if ((addr & 1) && state_->bus->ioAccessWidth() >= 2) return;   // second octet du même cycle
         addBusWaitCycles(1);
@@ -2968,8 +2990,25 @@ void Cpu68k::addSccWaitCycles(uint32_t addr) {
 //     /DTACK au plus 220 ns après le front descendant suivant. Déduit : la trace donne /DTACK 437 ns après /AS. Parti
 //     125 ns plus tard, l'accès n'atteint le même front que si la puce répond en 12 ns ou moins : il attend le suivant.
 // [F] Le départ décalé, le STE et le Mega STE n'ont pas été relevés. Tranché par la même capture sur un accès depuis la ROM.
-// TT et Falcon gardent 4, cf. les attentes d'E/S du 68030 plus haut.
-void Cpu68k::addMfpWaitCycles() {
+// Falcon : 10 à 13 horloges à 16 MHz, 6 ou 7 à 8 MHz (une de plus en écriture), selon la phase de CLK4.
+// [D] Netlist du COMBEL (docs/COMBEL_NETLIST.md @ v0.1) pour CLK4, /MFPCS et le trajet de DSACK1, avec la réponse du MFP
+//     déduite de la trace de Dio ci-dessus : front descendant qui reconnaît /CS, puis 250 + 125 ns.
+//     [F] Phase de CLK4 face à l'horloge émulée ; une puce plus lente (220 ns) ajouterait deux horloges.
+// TT : garde 4, cf. les attentes d'E/S du 68030 plus haut.
+void Cpu68k::addMfpWaitCycles(bool write) {
+    if (state_->bus->machine == MachineType::Falcon) {
+        const int     mul = state_->cpuMul;
+        const int64_t clk = state_->moira->getClock() + state_->cpuBias;
+        if (mul == 1) {
+            state_->moira->setClock(state_->moira->getClock() + 2 + int(clk & 1) + (write ? 1 : 0));
+            return;
+        }
+        // En CPUCLK de la carte mère, comme addAciaWaitCycles ; bus030Clocks a payé quatre horloges.
+        const int64_t e = mul == 2 ? clk : mul == 4 ? clk >> 1 : 2 * busClockNow();
+        const int extra = 6 + int(-e & 3);
+        state_->moira->setClock(state_->moira->getClock() + cpuTicks(mul, extra) / 2);
+        return;
+    }
     if (machineHas68030(state_->bus->machine)) { addBusWaitCycles(4); return; }
     const int mul = state_->cpuMul;
     // Départ de l'accès : ce rappel tombe deux horloges du cœur plus tard, après le SYNC(2) de Moira.
@@ -3280,8 +3319,7 @@ void Cpu68k::serialize(StateArchive& ar, bool hasDspStreamWord, bool hasV102Cpu,
         } else {
             next = 0;
         }
-        if (hasDspStreamWord && hasDspHalfClock) ar(state_->dspHalfClock);
-        else if (ar.loading()) state_->dspHalfClock = false;
+        if (hasDspStreamWord && hasDspHalfClock) { bool unused = false; ar(unused); }   // v112 : demi-horloge abandonnée, octet gardé
         if (ar.loading()) {
             state_->dspStreamWord = next;
             state_->dspStreamSeq = state_->instrSeq + 1;

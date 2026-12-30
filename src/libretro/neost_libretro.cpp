@@ -1539,7 +1539,7 @@ bool mountPlayerFolder(Machine& m, const fs::path& original, std::string& folder
 // par une liste .m3u ou choisie dans Disc Control (la première, si elle en porte plusieurs).
 // Vide si l'archive n'a pas de disquette : montée telle quelle, elle passait pour une
 // disquette au contenu quelconque, sans erreur.
-std::string unpackArchive(const std::string& archive, std::string& note, fs::path& root);
+std::string unpackArchive(const std::string& archive, std::string& note, fs::path& root, bool wholeDrive = false);
 struct PlaylistBoot {
     std::optional<unsigned> driveA, driveB;  // 1 = première disquette, 0 = lecteur vide
     std::string program, resolution;
@@ -1551,6 +1551,16 @@ std::vector<Disk> readM3u(const std::string& path, const fs::path& archiveRoot, 
 bool isFloppyExt(const std::string& e);
 bool isArchiveExt(const std::string& e) { return e == ".zip" || e == ".zst" || e == ".7z" || e == ".gz"; }
 bool isPlaylistExt(const std::string& e) { return e == ".m3u" || e == ".m3u8"; }
+// Lecteur GEMDOS : `.gem` (marqueur vide à côté du dossier) ou `.gemdos`, l'extension de Batocera
+// (es_systems.yml, « atarist » @ fe0c55834 : le DOSSIER `<nom>.gemdos`). NeoST accepte aussi un
+// FICHIER `.gemdos`, l'archive ZIP ou 7z d'un disque dur : tout son contenu va sur C:, même
+// s'il porte des images de disquettes.
+bool isGemdosExt(const std::string& e) { return e == ".gem" || e == ".gemdos"; }
+// « Jeux.gemdos/ » : sans la barre finale, extOf rendrait une extension vide.
+std::string withoutTrailingSlash(std::string p) {
+    while (p.size() > 1 && (p.back() == '/' || p.back() == fs::path::preferred_separator)) p.pop_back();
+    return p;
+}
 std::string floppyFile(Disk& disk) {
     const std::string ext = extOf(disk.path);
     if (!isArchiveExt(ext)) return isFloppyExt(ext) ? disk.path : std::string();
@@ -1987,7 +1997,7 @@ std::vector<Disk> readM3u(const std::string& path, const fs::path& archiveRoot, 
                     continue;
                 }
             }
-            d.path = p.lexically_normal().string();
+            d.path = withoutTrailingSlash(p.lexically_normal().string());
             const auto ext = extOf(d.path);
             d.readOnly = protect && (isFloppyExt(ext) || isArchiveExt(ext));
             out.push_back(d);
@@ -3297,7 +3307,9 @@ std::string archiveCacheName(const std::string& archive) {
     return n.empty() ? std::string("archive") : n;
 }
 
-std::string unpackArchive(const std::string& archive, std::string& note, fs::path& root) {
+// `wholeDrive` : l'archive EST un lecteur (`.gemdos`) ; rend son dossier, « / » final. Une archive
+// dont tout le contenu tient dans un dossier `<nom>.gemdos` rend ce dossier.
+std::string unpackArchive(const std::string& archive, std::string& note, fs::path& root, bool wholeDrive) {
     namespace ar = neost::archive;
     std::vector<uint8_t> raw;
     if (!readFile(archive, raw)) { notify("Cannot read " + archive, 5000, RETRO_LOG_ERROR); return {}; }
@@ -3372,6 +3384,22 @@ std::string unpackArchive(const std::string& archive, std::string& note, fs::pat
         }
         return true;
     };
+    // Racine du lecteur : l'archive, ou le dossier `.gemdos` qui en contient tous les fichiers.
+    std::string drive;
+    for (const auto& m : all) {
+        const std::string first = m.first.substr(0, m.first.find('/'));
+        if (first.size() == m.first.size() || extOf(first) != ".gemdos" || (!drive.empty() && drive != first)) {
+            drive.clear();
+            break;
+        }
+        drive = first;
+    }
+    if (wholeDrive || !drive.empty()) {
+        if (all.empty()) { notify("Nothing NeoST can open in this archive", 6000, RETRO_LOG_ERROR); return {}; }
+        if (!extractAll(all, ar::Reader::kMaxUnpacked)) return {};
+        note = std::to_string(all.size()) + " files on C:";
+        return (drive.empty() ? root : root / neost::u8::path(drive)).string() + "/";
+    }
     std::sort(lists.begin(), lists.end(), byName);
     // Une feuille CUE peut référencer un ISO comme piste de données. Sans liste explicite,
     // les feuilles seules définissent les CD, avec les fichiers de pistes à leurs côtés.
@@ -3469,6 +3497,24 @@ bool mountGemDirectory(Machine& m, const fs::path& directory, std::string& what,
     return true;
 }
 
+// Lecteur GEMDOS nommé par un contenu ou une ligne de liste (isGemdosExt).
+bool mountGemdosEntry(Machine& m, const std::string& entry, std::string& what) {
+    if (extOf(entry) == ".gem") return mountGemDirectory(m, fs::path(entry).replace_extension(), what);
+    std::error_code ec;
+    if (fs::is_directory(entry, ec)) return mountGemDirectory(m, entry, what);
+    std::string note;
+    fs::path root;
+    const std::string folder = unpackArchive(entry, note, root, true);
+    if (folder.empty()) return false;
+    // L'extraction est déjà privée : montée telle quelle, elle garde les écritures.
+    if (!m.gemdos.setDirectory(folder)) {
+        notify("Cannot mount GEMDOS folder " + fs::path(entry).filename().string(), 5000, RETRO_LOG_ERROR);
+        return false;
+    }
+    what = "GEMDOS: " + fs::path(entry).filename().string() + " (" + note + ")";
+    return true;
+}
+
 unsigned playlistResolution(const std::string& name) {
     if (name == "low" || name == "stlow") return 1;
     if (name == "med" || name == "stmed") return 2;
@@ -3549,10 +3595,10 @@ bool mountHardDisk(Machine& m, MachineType machine, const std::string& content, 
 }
 
 bool contentHasHardDisk(const std::string& ext, const std::vector<Disk>& playlist) {
-    if (ext == "/" || ext == ".gem" || isProgramExt(ext) || isHardDiskExt(ext)) return true;
+    if (ext == "/" || isGemdosExt(ext) || isProgramExt(ext) || isHardDiskExt(ext)) return true;
     return std::any_of(playlist.begin(), playlist.end(), [](const Disk& d) {
         const auto entry = extOf(d.path);
-        return entry == ".gem" || isHardDiskExt(entry);
+        return isGemdosExt(entry) || isHardDiskExt(entry);
     });
 }
 
@@ -3681,7 +3727,7 @@ bool mountCd(Machine& m, MachineType machine, const std::string& iso, std::strin
 
 bool loadContent(const char* path) {
     readRuntimeOptions();
-    const std::string original = path ? path : "";
+    const std::string original = withoutTrailingSlash(path ? path : "");
     std::string content = original;
     std::string ext = extOf(content);
     std::string archiveNote;
@@ -3714,8 +3760,8 @@ bool loadContent(const char* path) {
     std::string cartridge;
     if (!selectCartridge(content, ext, playlist, cartridge)) return false;
     if (!cartridge.empty()) {
-        const bool gemdos = ext == "/" || ext == ".gem" || isProgramExt(ext)
-            || std::any_of(playlist.begin(), playlist.end(), [](const Disk& d) { return extOf(d.path) == ".gem"; })
+        const bool gemdos = ext == "/" || isGemdosExt(ext) || isProgramExt(ext)
+            || std::any_of(playlist.begin(), playlist.end(), [](const Disk& d) { return isGemdosExt(extOf(d.path)); })
             || std::any_of(installed.begin(), installed.end(), [](const InstalledDisk* d) { return d->directory; });
         // Le pilote GEMDOS (dossier, #AUTO et #RES) utilise la même fenêtre cartouche.
         if (gemdos || !boot.program.empty() || !boot.resolution.empty()) {
@@ -3948,7 +3994,7 @@ bool loadContent(const char* path) {
             const std::string entryExt = extOf(d.path);
             if (isCartridgeExt(entryExt)) continue;
             if (isHardDiskExt(entryExt)) disks.push_back(d.path);
-            else if (entryExt == ".gem" && gem.empty()) gem = std::move(d.path);
+            else if (isGemdosExt(entryExt) && gem.empty()) gem = std::move(d.path);
             else if (isCdExt(entryExt)) {
                 d.cd = true;
                 discs.push_back(std::move(d));
@@ -3969,7 +4015,7 @@ bool loadContent(const char* path) {
             if (!mountHardDisk(m, machine, d, slots, one)) return false;
             hdWhat += (hdWhat.empty() ? "" : " · ") + one;
         }
-        if (!gem.empty() && !mountGemDirectory(m, fs::path(gem).replace_extension(), what)) return false;
+        if (!gem.empty() && !mountGemdosEntry(m, gem, what)) return false;
         // Les disques durs d'abord (cibles 0, 1…), le lecteur de CD-ROM ensuite (ID 6) avec le
         // premier disque compact ; tous rejoignent Disc Control après les disquettes.
         for (const auto& d : discs) {
@@ -3994,8 +4040,8 @@ bool loadContent(const char* path) {
             return false;
         }
         what = p.filename().string() + " on C:";
-    } else if (ext == ".gem") {
-        if (!mountGemDirectory(m, fs::path(content).replace_extension(), what)) return false;
+    } else if (isGemdosExt(ext)) {
+        if (!mountGemdosEntry(m, content, what)) return false;
     } else if (isHardDiskExt(ext)) {
         if (!mountHardDisk(m, machine, content, slots, what)) return false;
     } else if (isCdExt(ext)) {
@@ -4446,7 +4492,7 @@ RETRO_API void retro_get_system_info(retro_system_info* info) {
     std::memset(info, 0, sizeof *info);
     info->library_name = "NeoST";
     info->library_version = NEOST_VERSION_STR;
-    info->valid_extensions = "st|msa|dim|stt|stx|ipf|ctr|m3u|m3u8|prg|tos|ttp|app|gtp|stc|cart|hd|vhd|raw|acsi|ahd|scsi|shd|ide|gem|iso|cue|zip|zst|7z|gz";
+    info->valid_extensions = "st|msa|dim|stt|stx|ipf|ctr|m3u|m3u8|prg|tos|ttp|app|gtp|stc|cart|hd|vhd|raw|acsi|ahd|scsi|shd|ide|gem|gemdos|iso|cue|zip|zst|7z|gz";
     info->need_fullpath = true;
     // Les archives sont à nous (util/Archive) : RetroArch n'en extrairait qu'un fichier,
     // et les autres disquettes d'un jeu, ou les données d'un programme, seraient perdues.

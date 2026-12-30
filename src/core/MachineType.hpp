@@ -177,6 +177,9 @@ inline MachineType parseMachine(const std::string& s) {
 // codes de $FF8001 pour ces couples, 128K + 128K (256k) compris ; ce sont les codes admis, pas
 // des machines livrées. [B] STe Field Service Manual rév. A § 2.6, p. 7 : sur STE, « All of
 // the SIMMs in the system must be the same size » — 2176k et 2560k y sortent des règles d'Atari.
+// 256k aussi : le même § n'admet que des paires de barrettes de 256 Kbit ou 1 Mbit × 8, donc 512 Kio au moins. [B] Mega STE :
+// « 2 or 4 megabytes », Mega STE Owner's Manual rév. B (1991, sha256 85eceba6…), p. PDF 4, 12 et 77. Les autres tailles restent
+// admises : le registre $FF8001 les code, un montage de tiers les permet.
 // Choisie avant le boot ; EmuTOS la détecte en sondant la mémoire (la RAM répond
 // jusqu'à sa taille, échoue au-delà → phystop correct, validé en headless).
 inline std::size_t parseRamBytesOrZero(const std::string& s) {

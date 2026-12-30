@@ -1,14 +1,12 @@
 # Community 542
 
-> 31 nodes
+> 29 nodes
 
 ## Key Concepts
 
 - **9. BadMooD 2.01 dans Hangar, NeoST face à Hatari (2026-12-10)** (15 connections) — `docs/PERFORMANCE.md`
 - **Performance du cœur NeoST — profil, optimisations, recette de build** (14 connections) — `docs/PERFORMANCE.md`
-- **7. Le 68030 du TT et du Falcon (2026-12-04)** (9 connections) — `docs/PERFORMANCE.md`
 - **3. Les optimisations, et ce qu'elles paient** (6 connections) — `docs/PERFORMANCE.md`
-- **3.2 Bus — cache du décodage MMU et chemin rapide en ligne** (3 connections) — `docs/PERFORMANCE.md`
 - **3.5 `busDiag` — un diagnostic éteint qui coûtait à chaque accès bus** (2 connections) — `docs/PERFORMANCE.md`
 - **5. La recette de build : PGO + LTO** (2 connections) — `docs/PERFORMANCE.md`
 - **6. Ce qui reste sur la table** (2 connections) — `docs/PERFORMANCE.md`
@@ -29,19 +27,19 @@
 - **Débit sur le Mac** (1 connections) — `docs/PERFORMANCE.md`
 - **Flux séquentiel de mots vers le DSP** (1 connections) — `docs/PERFORMANCE.md`
 - **Influence de la pile et des données** (1 connections) — `docs/PERFORMANCE.md`
-- *... and 6 more nodes in this community*
+- **⚠ Le piège du PGO, qui coûte le gain sans rien dire** (1 connections) — `docs/PERFORMANCE.md`
+- **Port DSP depuis registre selon la largeur du MOVE** (1 connections) — `docs/PERFORMANCE.md`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 505](Community_505.md) (3 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 5](Community_5.md) (2 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 590](Community_590.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 35 (74%)
-- INFERRED: 12 (26%)
+- EXTRACTED: 35 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,20 +1,21 @@
 # Community 141
 
-> 35 nodes
+> 49 nodes
 
 ## Key Concepts
 
 - **RomImage** (19 connections) — `src/core/FirmwareCatalog.hpp`
 - **FirmwareCatalog.cpp** (19 connections) — `src/core/FirmwareCatalog.cpp`
-- **drawRomsWindow()** (13 connections) — `src/gui/RomsWindow.cpp`
+- **Pending** (12 connections) — `src/gui/TosInstall.cpp`
 - **testLevels()** (10 connections) — `tests/levels_logic.cpp`
 - **inspectRom()** (9 connections) — `src/core/FirmwareCatalog.cpp`
+- **RomInstall** (8 connections) — `src/core/FirmwareCatalog.hpp`
 - **KnownTos** (8 connections) — `src/core/FirmwareCatalog.hpp`
 - **planRomInstall()** (8 connections) — `src/core/FirmwareCatalog.cpp`
 - **machinesForTos()** (7 connections) — `src/core/FirmwareCatalog.cpp`
+- **RomVerdict** (6 connections) — `src/core/FirmwareCatalog.hpp`
 - **expectedTosSize()** (6 connections) — `src/core/FirmwareCatalog.cpp`
 - **romLabel()** (6 connections) — `src/core/FirmwareCatalog.cpp`
-- **romMachines()** (6 connections) — `src/core/FirmwareCatalog.cpp`
 - **scanRoms()** (6 connections) — `src/core/FirmwareCatalog.cpp`
 - **string** (6 connections)
 - **verdictChip()** (4 connections) — `src/gui/RomsWindow.cpp`
@@ -23,40 +24,40 @@
 - **tosCountryName()** (3 connections) — `src/core/FirmwareCatalog.cpp`
 - **check()** (3 connections) — `tests/levels_logic.cpp`
 - **vector** (3 connections)
-- **firmwareRow()** (2 connections) — `src/gui/RomsWindow.cpp`
+- **string** (2 connections)
 - **string** (2 connections)
 - **size_t** (1 connections)
 - **vector** (1 connections)
-- **country** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **crc** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- *... and 10 more nodes in this community*
+- **vector** (1 connections)
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 193](Community_193.md) (9 shared connections)
-- [Community 67](Community_67.md) (7 shared connections)
-- [Community 96](Community_96.md) (7 shared connections)
-- [Community 545](Community_545.md) (3 shared connections)
-- [Community 729](Community_729.md) (2 shared connections)
-- [Community 418](Community_418.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
+- [Community 193](Community_193.md) (10 shared connections)
+- [Community 67](Community_67.md) (8 shared connections)
+- [Community 96](Community_96.md) (6 shared connections)
+- [Community 206](Community_206.md) (2 shared connections)
 - [Community 899](Community_899.md) (2 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
+- [Community 889](Community_889.md) (1 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
 - [Community 226](Community_226.md) (1 shared connections)
 - [Community 672](Community_672.md) (1 shared connections)
+- [Community 597](Community_597.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/FirmwareCatalog.cpp`
 - `src/core/FirmwareCatalog.hpp`
 - `src/gui/RomsWindow.cpp`
+- `src/gui/TosInstall.cpp`
 - `tests/levels_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 81 (81%)
-- INFERRED: 19 (19%)
+- EXTRACTED: 95 (88%)
+- INFERRED: 13 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

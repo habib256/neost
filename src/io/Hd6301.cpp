@@ -99,7 +99,8 @@ uint8_t Hd6301::ioRead(uint8_t a) {
         trcsr_ &= uint8_t(~seen); trcsrRead_ &= uint8_t(~seen);
         return rdr_;
     }
-    // [F] Bits inutilisés lus à un comme auparavant, à mesurer en relisant $14 après $00 et $FF.
+    // [B] Bits inutilisés à un : Hitachi, « HD6301/HD6303 Series Handbook », 1989, table 2-2-1, p. 136 (HD6301V1), sha256
+    //     dbee534e…. La table donne la valeur initiale, sans parler d'une relecture après écriture de $00.
     case 0x14: return uint8_t(ramControl_ | 0x3F);
     default: return 0xFF;                                    // DDR et registres en écriture seule
     }

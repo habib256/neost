@@ -1,11 +1,10 @@
 # Community 187
 
-> 22 nodes
+> 21 nodes
 
 ## Key Concepts
 
 - **ImGuiProbe.cpp** (15 connections) — `src/gui/ImGuiProbe.cpp`
-- **cstdarg** (10 connections)
 - **ImGuiProbe.hpp** (6 connections) — `src/gui/ImGuiProbe.hpp`
 - **ImGuiTestEngineHook_ItemAdd()** (5 connections) — `src/gui/ImGuiProbe.cpp`
 - **ImGuiContext** (5 connections)
@@ -29,17 +28,11 @@
 
 ## Relationships
 
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
 - [Community 216](Community_216.md) (1 shared connections)
 - [Community 445](Community_445.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 270](Community_270.md) (1 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,7 +41,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 47 (100%)
+- EXTRACTED: 38 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

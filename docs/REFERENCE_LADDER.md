@@ -90,7 +90,9 @@ porte sur la pièce citée.
 | Puce | Document | Limite |
 |---|---|---|
 | GLUE + MMU STE | `asic/…/4081_COMBO/4081/DWG/pdf/ST4081S.PDF`, 49 p. | Le README de Zietz dit « seems to be the latest » |
-| Blitter | `asic/…/4051/DWG/pdf/4051.pdf`, `4082.pdf` | Plusieurs révisions, sans repère de celle du ST |
+| GLUE + MMU STE, vecteurs de test | `asic/Atari_ASICs/ASIC/4081_COMBO/4081.ORG/WAV/COMB.PRN`, 4 mai 1988, sha256 `0b673f0903bd…` | [B] Réponses attendues par Atari : décodage, `/VPA`, relecture des registres. Antérieurs à la révision A du plan (octobre 1988) |
+| Chronogrammes du GSTMCU | `asic/…/4081_COMBO/TXL/DWG/pdf/4081NEW.PDF`, p. 57 et 58, 4 avril 1988, sha256 `bb4a61be…` | [B] Phases de RAS, CAS, `/DCYC` et `/SLOAD` dans le créneau de 500 ns. Les autres pages précèdent la révision A du plan |
+| Blitter | `asic/…/4051/DWG/pdf/4051.pdf`, `4082.pdf`, et `4021.pdf` (TA-4021 rév. C, 1er octobre 1986, sha256 `5e116a17…`) | Plusieurs révisions, sans repère de celle du ST. Le TA-4021 est la plus ancienne |
 | MFP 68901 | `MC68901_Jan84.pdf`, `MK68901.pdf` | Motorola en « Advance Information » ; Mostek est une seconde source. `Mostek_MK68901_1982-12.pdf` et `TS68HC901_SGS-Thomson.pdf` se contredisent sur I3/I4 en event-count |
 | 68000 | `M68000UM_Rev8_1993.pdf` | |
 | 68000 en RAM sur STE | `atari-forum/21-68000/` | [A] [Dio](ATARI_FORUM_MESURES.md#68000-sur-ste), 979 couples durée et phase. Seules les durées ont été recoupées sur STFM. |
@@ -114,18 +116,20 @@ porte sur la pièce citée.
 | Blitter | `Atari_BLiTTER_Manual_1987-06-17.pdf`, `Atari_BLiTTER_Manual_1990-01-25.pdf` | |
 | DMA et ACSI | `Atari_ACSI_DMA_Integration_Guide_1991-06-28.pdf`, `silicium/02-DMA/` | [A] [Accès longs et préchargement sur STE](SILICIUM_MESURES.md#dma-et-acsi), [B] historique du pilote AHDI. La fiche du C025913 manque toujours |
 | Diagnostics Falcon | `silicium/01-Falcon/diagnostic-121/`, `silicium/02-DMA/Atari/CHNLTST/` | [B] [Six couples de tables VIDEL](SILICIUM_MESURES.md#videl-et-diagnostic-de-production) et [accès simultanés sur Sparrow](SILICIUM_MESURES.md#accès-simultanés-sur-sparrow). Sources seules |
+| WD1772, branchement | `Atari_Toolkit_B1-75a_WD1772_interfacing.pdf` | [B] Usage prescrit par Atari, sans chronogramme |
 | WD1772-02 | `WD1772-02_Handbook_1986/`, 25 pages, et `VLSI_ASLP_Databook_1988.pdf` (VL1772-02) | Quatre règles gênent de vrais logiciels (cf. plus bas) |
 | Clavier | `HD6301_HD6303_Handbook_1989.pdf`, `Atari_IKBD_Protocol_1985-02-26.pdf` | La ROM l'emporte sur le protocole pour `$09` et `$1B` |
 | Volume STE | `LMC1992_TLH10789_1994-12.pdf` | Avec le schéma f. 5, l'emporte sur l'addendum STE pour le mixage `00` |
 | Codec du Falcon | `Crystal_Audio_Databook_1994.pdf` (CS4216) | |
 | Rafraîchissement et blitter du Falcon | `exxos/mesures/`, acquisitions dans `atari-forum/` | [A] [Comptages reproductibles](BUS_FALCON_MESURES.md) sur le Falcon030 de redpixel. Ne pas généraliser les mesures avec carte fille. |
 | CT60 et CT63 | `ct60/CTHG.pdf`, `ct60/complements/`, `ct60/controleurs/versions.tsv` | [B] [Schémas et registres](CT60_SOURCES.md), [A] chronogrammes de Czuba, [C] routines du micrologiciel. Les [matrices JEDEC](CT60_SOURCES.md#identifier-les-fichiers-de-programmation) identifient les versions compilées. Les équations originales restent à retrouver. |
+| COMBEL du Falcon | `atari-forum/…/p504492/Combel_TL_Netlist.zip`, sha256 `108664663eed…` | [D] Netlist tirée de photos de la puce, contrôlée par quatre relevés [A] : [résultats](COMBEL_NETLIST.md). Passe avant Hatari ; un délai peut y manquer d'une horloge |
 | Falcon, puces du TT | `Atari_Techpubs_Sparrow.zip` : VIDEL, COMBEL, SDMA, SCU, MCU, DMAC ; schémas et spécifications Sparrow et Falcon | Préliminaires : ils décrivent une intention, pas la puce livrée |
 | Moniteurs | `Atari_SM124_Service_Manual_MT9.pdf`, `Atari_Monitor_Summary_1986-05-14.pdf` | Le second donne les zones actives à 60 Hz, sans rien dire du 50 Hz |
 | Relevés de tiers | `Atari_Copy_Protection_JLG_r1.4_2015.pdf`, `Cwik_ST_DMA_FIFO_2025.pdf` | Pas des documents Atari : [A] rapporté pour le premier, lecture de microphotographies pour le second |
 | Extensions | Hayes 44-012, MIDI 1.0 (96.1), Tseng ET4000, ISP1160 rév. 07, Epson FX-80 (1983 et 1984), CDRWIN, Bellcore SR-2275, UIT-R BR.780-2, AN-858, OpenHCI 1.0a, Pioneer CD-ROM SCSI-2 | Un document par famille, pas par modèle |
 
-**Non trouvés** : logique interne du GLUE et de la MMU du ST, équations des PAL du TT et de quatre PAL du Mega STE
+**Non trouvés** : logique interne du GLUE et de la MMU du ST, équations des PAL du TT (celles de `4080_UXE_MCU/` sont d'un prototype Unix de 1988) et de quatre PAL du Mega STE
 (UA02, U3, U6, U903), schéma du Shifter ST, fiche du contrôleur DMA C025913, lecture de puce du YM2149,
 du 6850 et du 68901, fiche Logic L5380 de 1988.
 

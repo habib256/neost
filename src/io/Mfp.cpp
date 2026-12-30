@@ -100,9 +100,10 @@ void Mfp::resetChip() {
     isra = isrb = 0;                      // in-service
     // [B] MC68901 Fig. 3-2 p. 3-2 et MC68HC901 § 3.3 p. 3-4 : VR à zéro. La même fiche écrit pourtant
     // « initialized to a $0F » (§ 2.2.3 p. 2-8), soit S=1 et software-EOI.
-    // Deux camps : MK68901 (SGS-Thomson, déc. 1988, p. 3) efface tous les registres sauf timers, UDR et TSR ;
-    // TS68HC901 (SGS-Thomson, p. 8) excepte VR, « initialized to a 0Fh », comme ce § 2.2.3.
-    // [F] Tranché par VR relu après RESET.
+    // [B] Le concepteur tranche : Mostek MK68901 (déc. 1982, SHA-256 3598c321…), p. 2, broche RESET, « All internal
+    // registers (except the timer, USART data registers, and transmit status register) will be cleared » ; même
+    // phrase dans MK68901 (SGS-Thomson, déc. 1988, p. 2). VR n'est pas excepté. Le « 0Fh » ne se lit que dans
+    // ce § 2.2.3 et dans TS68HC901 (SGS-Thomson, p. 8), et désigne le vecteur non initialisé du 68000.
     vr   = 0;                             // registre vecteur (mode auto, base 0)
     // [B] MC68901 § 2.2.3 p. 2-8, MK68901 p. 13 : tous les timers s'arrêtent, mais TADR..TDDR et les compteurs
     // restent. [D] mfp.c:538-546 @ f0736b24 et mfp_timer.v:112-113 @ a00deb5b les effacent : les trois documents
@@ -254,6 +255,9 @@ void Mfp::receiveSerialByte(uint8_t byte, int64_t when) {
     if (!(timer_[0x2B] & 1) || rxOverrun_) return;
     // [B] MK68901 p. 15-16 (F/S, M, SS et Sync Found). Le transport livre
     // des mots alignés, sans bit de parité. Comparer les données seules.
+    // Un mot différent garde l'alignement : Mostek MK68901 (déc. 1982) p. 12, seule l'écriture du bit (ou RE=0,
+    // p. 13) remet en recherche, et M « will be reset each time the word transferred to the receive buffer
+    // does not match the sync character », donc ces mots passent.
     const uint8_t ucr = timer_[0x29];
     const bool sync = !(ucr & 0x18);
     auto& rsr = timer_[0x2B];
@@ -265,9 +269,10 @@ void Mfp::receiveSerialByte(uint8_t byte, int64_t when) {
         }
         return; // le mot d'acquisition ne va jamais dans le tampon
     }
-    // [F] SS actif haut selon SGS, inverse de la fig. 6-3 Motorola. À mesurer
-    // sur ST avec MFPSYNC.PRG : BF au deuxième SCR, F/S après les données.
-    if (sync) NEOST_F("mfp.sync_strip_lock");
+    // [B] SS actif haut : Mostek MK68901 (déc. 1982, SHA-256 3598c321…), p. 13, « If this bit is set to a one,
+    // data words that match the sync character will not be loaded into the receive buffer, and no buffer full
+    // signal will be generated » ; de même MK68901 et TS68HC901 (SGS-Thomson). Seule la fig. 6-3 de Motorola
+    // (janv. 1984) dit l'inverse, contre le concepteur. Contrôle possible sur ST : MFPSYNC.PRG.
     if (match && (rsr & 2)) return;
     if (rxFull_) { rxPendingOverrun_ = true; return; }
     rsr = uint8_t((rsr & ~4) | (match ? 4 : 0));
@@ -572,7 +577,8 @@ void Mfp::write8(uint32_t addr, uint8_t v) {
         // sont calculés (gpipInput, inchangé par ces écritures) et les bits de sortie sont
         // exclus (DDR=1). On ne réévalue donc que sur AER. [D] Hatari mfp.c:2725-2730,2847-2848 @ f0736b24 :
         // ses appels sur GPIP et DDR ne basculent aucune entrée.
-        // [F] Broche repassée de sortie à entrée : fiche muette, or le détecteur lit le tampon d'entrée.
+        // [B] Mostek MK68901 (déc. 1982) p. 4 : le détecteur est un XOR de l'AER et du TAMPON D'ENTRÉE.
+        // [F] Broche repassée de sortie à entrée : aucune fiche ne dit si ce tampon suit la broche en sortie.
         // Tranché par une écriture DDR, ligne externe opposée au verrou, sur vrai MFP.
         case 0x03: { const uint8_t aerOld = aer;
                      if (((aerOld ^ v) & 8) && timerBEdgeSink_) timerBEdgeSink_((v & 8) != 0);
@@ -829,15 +835,15 @@ bool Mfp::pulseGateActive(int timer) const {
 // sur la transition opposée à celle que définit le bit d'AER, d'où l'entrée inversée. Les lectures du
 // GPIP gardent les vraies lignes I3/I4.
 // [B] MC68HC901 § 6.1.3 p. 6-3 et MK68901 p. 13 : en event-count, I3/I4 restent des entrées d'interruption.
-// Mostek MK68901 (déc. 1982), p. 10, le dit déjà.
 // [D] mfp.v:387 @ a00deb5b et Hatari mfp.c @ f0736b24 aussi. MC68901 (Jan 1984) § 2.1.6.2 p. 2-4 et § 5.1.3
 // p. 5-3 dit l'inverse, comme le TS68HC901 (SGS-Thomson, p. 6 et 19) : il couperait l'IRQ clavier de tout
 // programme en Timer A event-count.
-// [B] Addendum STE p. 24 : il propose Timer A en event-count sans signaler de gêne pour l'IRQ clavier ; indice, pas
-// preuve. [F] Tranché par une IRQ clavier reçue ou non en Timer A event-count sur vrai STE.
+// [B] Tranché par le concepteur : Mostek, p. 10, « The interrupt channel associated with the input (I3 for TBI or
+// I4 for TAI) is allowed to function normally », et sa fig. 15 ne commute l'entrée du canal que sur le mode pulse.
+// Motorola se corrige elle-même dans le MC68HC901. L'addendum STE p. 24, qui propose Timer A en event-count,
+// ne signale aucune gêne pour l'IRQ clavier.
 uint8_t Mfp::gpipIrqView(uint8_t gpip) const {
     const int a = timerCtrl(0), b = timerCtrl(1);
-    if (a == 8) NEOST_F("mfp.ta_eventcount_i4_irq");
     if (a > 8) gpip = uint8_t((gpip & ~0x10) | (!tai_ ? 0x10 : 0));
     if (b > 8) gpip = uint8_t((gpip & ~0x08) | (!tbi_ ? 0x08 : 0));
     return gpip;
@@ -934,10 +940,12 @@ int64_t Mfp::timerPeriodCycles(int timer, bool fromCounter) const {
 }
 
 // [B] MC68901 Fig. 5-3 p. 5-6 pour l'arrêt. [D] Le reste : mfp.c:3176-3187,1413 @ f0736b24.
-// ⚠ [B] Prescaler changé timer en marche : premier délai indéterminé de 1 à 200 cycles d'horloge
-// (MC68901 § 5.1.1 p. 5-1), ou jusqu'à 200 fois la donnée (MK68901 p. 12). Ce code relance une période
-// entière depuis le dernier compteur mémorisé : compatible MK68901, hors borne MC68901.
-// [F] Tranché par la mesure du premier délai après un tel changement sur vrai MFP.
+// [B] Prescaler changé timer en marche : premier Time Out « at an indeterminate time, (no less than one nor more
+// than 200 timer clock cycles times the number in the time constant register) », Mostek MK68901 (déc. 1982,
+// SHA-256 3598c321…), p. 9, repris par MK68901 (SGS-Thomson) p. 12. Motorola (MC68901 § 5.1.1 p. 5-1) omet
+// « times the number ». Ce code relance une période entière depuis le dernier compteur
+// mémorisé : dans la borne du concepteur.
+// [F] La valeur exacte dans cette borne. Tranché par la mesure du premier délai après un tel changement sur vrai MFP.
 // Port des MFP_TimerXCtrl_WriteByte (Hatari). Trois règles importantes :
 //  - réécrire la MÊME valeur de contrôle ne touche à rien (pas de redatage) ;
 //  - arrêter un délai en cours (1-7 → 0) fige le compteur courant, qui reste
@@ -1731,7 +1739,8 @@ void Mfp::flushIrqUpdate() {
 // un timer servi avec quelques cycles de latence. La visibilité CPU est différée de
 // kIrqDelayToCpu : on arme Scheduler::MFP_IRQ pour recalculer l'IPL pile à temps
 // (le callback Machine appelle cpu.updateIpl()). La retombée est immédiate
-// ([D] mfp.c:789-793 @ f0736b24 ; [F] durée réelle absente de la fiche, tranché par une capture de IRQ).
+// ([D] mfp.c:789-793 @ f0736b24 ; [F] durée réelle absente des quatre fiches, Mostek 1982 p. 17-18 comprise :
+// le tableau ne donne que la descente, ligne 36. Tranché par une capture de IRQ).
 void Mfp::updateIrq(int64_t eventTime) {
     int newInt = -1;
     if ((ipra & imra) | (iprb & imrb)) newInt = checkPendingInterrupts();

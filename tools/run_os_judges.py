@@ -470,6 +470,8 @@ def case_netbsd(dir_: str) -> int:
         # immédiates ; ramdisk lu jusqu'à ~7800 (un secteur sur douze attend un tour,
         # docs/TT_BRINGUP.md), puis l'invite d'init ; clavier ~475 trames après sa réponse,
         # menu sysinst ~245 après, shell aussitôt, dd fini ~250 trames après la commande.
+        # Relevé de nouveau le 2026-12-30, une capture toutes les 400 trames : le ramdisk finit entre
+        # 10000 et 10400, soit 2 400 trames plus tard. Toutes les touches qui suivent en sont décalées.
         # Chaque touche part au moins 300 trames après son invite (1 000 après la lecture du
         # ramdisk, la phase la plus sensible à la cadence du 68030) : avant le 2026-12-05, les
         # marges n'étaient que de 135 à 150 trames (menu, shell, root device). Le harnais ne sait
@@ -478,12 +480,12 @@ def case_netbsd(dir_: str) -> int:
         # ferait échouer le juge (code 1), sans faux PASS. Le lecteur B est débranché : avec deux
         # unités, fddone() de NetBSD 11.1 (atari/dev/fd.c) lit la file d'une unité jamais ouverte.
         keys = ['--keys-at', '3000', 'md2a', '--scancode-at', '3030', '1c', '--scancode-at', '3150', '1c',
-                '--scancode-at', '3200', '1c', '--scancode-at', '9000', '1c', '--keys-at', '9875', '3',
-                '--scancode-at', '9905', '1c', '--scancode-at', '10450', '2d', '--scancode-at', '10480', '1c']
-        keys += typed(10800, 'dd if=/dev/rsd0c of=/dev/rsd0c skip=2000 seek=2 count=8\n')
+                '--scancode-at', '3200', '1c', '--scancode-at', '11400', '1c', '--keys-at', '12275', '3',
+                '--scancode-at', '12305', '1c', '--scancode-at', '12850', '2d', '--scancode-at', '12880', '1c']
+        keys += typed(13200, 'dd if=/dev/rsd0c of=/dev/rsd0c skip=2000 seek=2 count=8\n')
         headless(work, etos, '--machine', 'tt', '--mem', '4m', '--tt-ram', '16m', '--no-disk',
                  '--drive-b', 'off', '--scsi', disk, '--disk-at', '1500', floppy, '--disk-ro',
-                 *keys, '--frames', '11600')
+                 *keys, '--frames', '14000')
         after = open(disk, 'rb').read()
         if after[2 * 512:10 * 512] == before[2000 * 512:2008 * 512] != before[2 * 512:10 * 512]:
             print('PASS: NetBSD 11.1 ATARITT: kernel, sysinst ramdisk from A:, init, shell; '

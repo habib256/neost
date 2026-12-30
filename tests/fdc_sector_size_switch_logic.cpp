@@ -136,6 +136,31 @@ int testFdcSectorSizeSwitch() {
         c.equal("bit 3 : sens vers le disque, compteur remis à zéro", status(), 0x09);
     }
 
+    // [B] Atari, « Toolkit B1-75a », interface du WD1772, p. PDF 2 : pour lire la face, « issuing the READ ADDRESS command 3 times
+    // without clearing the DMA fifo or changing the DMA pointer ». 3 × 6 octets : seul le premier bloc de 16 part en RAM.
+    for (uint8_t side : {0, 1}) {
+        const auto disk = work / "toolkit.st";
+        std::vector<uint8_t> image(720 * 1024, 0xB6);
+        image[0x0C] = 2; image[0x13] = 0xA0; image[0x14] = 5; image[0x18] = 9; image[0x1A] = 2;
+        if (!saveImage(disk, image)) return 1;
+        Rig r;
+        c.equal("Toolkit : montage", r.fdc.loadImage(disk.string(), 0), true);
+        r.select(uint8_t(5 - side));
+        std::fill(r.bus.ram.begin() + 0x2000, r.bus.ram.begin() + 0x2020, 0xEE);
+        r.read(1, 0xC8);
+        for (int n = 0; n < 3; ++n) {
+            c.equal("Toolkit : FIFO gardée, RAM intacte avant 16 octets", r.bus.ram[0x2000], 0xEE);
+            if (n) r.reg(0, 0xC8);
+            c.equal("Toolkit : READ ADDRESS terminé", r.finish(), true);
+            (void)r.reg(0);
+        }
+        c.equal("Toolkit : piste, face", r.bus.ram[0x2000] << 8 | r.bus.ram[0x2001], side);
+        c.equal("Toolkit : face du deuxième champ", r.bus.ram[0x2007], side);
+        c.equal("Toolkit : seizième octet écrit", r.bus.ram[0x200F] != 0xEE, true);
+        c.equal("Toolkit : dix-septième octet gardé en FIFO", r.bus.ram[0x2010], 0xEE);
+        c.equal("Toolkit : adresse avancée de 16", r.address(), 0x2010);
+    }
+
     // Secteur1 : voisin dans la piste ; secteur2 : fin de piste et d'image.
     for (uint8_t sector : {1, 2}) {
         const auto source = work / "source.stx";

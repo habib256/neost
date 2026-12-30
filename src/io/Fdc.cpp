@@ -87,15 +87,24 @@ enum : uint16_t {
 // Octet haut limité selon la RAM (≤4 Mo → 0x3f, ≤8 Mo → 0x7f, >8 Mo → 0xff) ; bit0 du
 // bas forcé à 0 (alignement mot). [A] rapporté : Hatari fdc.c:5160-5166 @ 36a8acf0, « verified on
 // real STF » : move.b #$ff,$ff8609 → relu $3f ; move.b #$ff,$ff860d → $fe. Au-delà de 4 Mo : [D] Hatari m68000.c:955-970 @ 36a8acf0.
+// STE et Mega STE : 24 bits, écrits, comptés et relus. [B] ST-4081 rév. A (ST4081S.PDF, sha256 935c4dd9), feuille 16 :
+// PG070 et PG071 portent les bits 22 et 23. [B] Vecteurs d'Atari (COMB.PRN, sha256 0b673f09…) : $AA écrit en $FF8609
+// se relit $AA, et le compteur passe de $3FFFFC à $400000. Feuille 19, porte PJ002 : si l'un de ces deux bits est à 1,
+// RAMSEL reste bas ; le cycle est perdu au lieu de revenir à l'adresse 0 (Bus::dmaWrite8, dmaRead8).
+// TT et Falcon : 24 bits aussi. [B] Atari TT030 Hardware Reference Manual, juin 1990 (sha256 93c17bee…), p. 25 du PDF :
+// « 8608 RW ---- ---- xxxx xxxx » ; « TT MCU (rev B) Functional Description » (techpubs, CHIPDOCS/4133.DOC, sha256
+// 6b9dce37…), « DMA counter high byte » : 8 bits. SDMA du Falcon : SDMA.TXT (techpubs), « xxFF8609 rw », seul
+// $FF860D y perd un bit.
 namespace {
-uint32_t dmaMaskAddressHigh(std::size_t ramBytes) {
-    const std::size_t kb = ramBytes / 1024;
+uint32_t dmaMaskAddressHigh(const Bus& bus) {
+    if (machineIsSte(bus.machine) || machineHas68030(bus.machine)) return 0xffu;
+    const std::size_t kb = bus.ram.size() / 1024;
     if (kb > 8u * 1024u) return 0xffu;
     if (kb > 4u * 1024u) return 0x7fu;
     return 0x3fu;
 }
-uint32_t dmaAddressMask(std::size_t ramBytes) {
-    return 0xff00fffeu | (dmaMaskAddressHigh(ramBytes) << 16);
+uint32_t dmaAddressMask(const Bus& bus) {
+    return 0xff00fffeu | (dmaMaskAddressHigh(bus) << 16);
 }
 } // namespace
 
@@ -1825,7 +1834,9 @@ void Fdc::fifoPush(uint8_t b) {
     if (fifoSize_ >= 16) { dmaError_ = true; return; }  // sens erroné, préchargement en attente
     fifo_[fifoSize_++] = b;
     // [B] Guide ACSI 1991 p. 14 et 18 : la RAM n'est écrite que par blocs complets de 16 octets.
-    // [F] Après une réponse courte ACSI/SCSI, le dernier bloc peut finir
+    // [D-schéma] J. Cwik, « ST DMA chip FIFO buffers », 2025 (sha256 b4c4727e…) : une banque ne commence à se
+    // vider qu'une fois « completely filled ». Une réponse courte reste donc dans la puce.
+    // [F] Seul cas ouvert : le compteur s'épuise sur un bloc décalé par une réponse courte,
     // avant la seizième demande. Mesurer adresse, RAM et BGACK sur ST après
     // INQUIRY puis READ SECTOR sans bascule de WRBIT.
     const int bytes = std::min(16, diskDmaCapacity(dmaSectorCount_, dmaBytesInSector_));
@@ -1833,7 +1844,7 @@ void Fdc::fifoPush(uint8_t b) {
     bus_.megaSteCacheFlushIfEnabled();   // DMA via BGACK → cache Mega STE invalidé
     for (int j = 0; j < bytes; ++j)
         bus_.dmaWrite8(dmaAddr_ + uint32_t(j), fifo_[j]);      // via le plan mémoire (MMU)
-    dmaAddr_ = (dmaAddr_ + uint32_t(bytes)) & dmaAddressMask(bus_.ram.size());
+    dmaAddr_ = (dmaAddr_ + uint32_t(bytes)) & dmaAddressMask(bus_);
     fifoSize_ = 0;
     noteFifoFlush();
     billDmaCycles(4 * ((bytes + 1) / 2));   // quatre cycles par mot, même incomplet
@@ -1855,7 +1866,7 @@ void Fdc::prefetchWrite() {
         uint64_t(dmaAddr_) + sizeof fifo_ > bus_.ram.size()) return;
     for (uint32_t j = 0; j < sizeof fifo_; ++j) fifo_[j] = bus_.dmaRead8(dmaAddr_ + j);
     fifoSize_ = int(sizeof fifo_);
-    dmaAddr_ = (dmaAddr_ + uint32_t(fifoSize_)) & dmaAddressMask(bus_.ram.size());
+    dmaAddr_ = (dmaAddr_ + uint32_t(fifoSize_)) & dmaAddressMask(bus_);
     dmaBytesInSector_ -= fifoSize_;
 }
 
@@ -1877,7 +1888,7 @@ uint8_t Fdc::fifoPull() {
         bus_.megaSteCacheFlushIfEnabled();   // DMA via BGACK → cache Mega STE invalidé
         for (int j = 0; j < 16; ++j)
             fifo_[16 + j] = bus_.dmaRead8(dmaAddr_ + uint32_t(j));
-        dmaAddr_ = (dmaAddr_ + 16) & dmaAddressMask(bus_.ram.size());
+        dmaAddr_ = (dmaAddr_ + 16) & dmaAddressMask(bus_);
         fifoSize_ = 16;
         dmaBytesInSector_ -= 16;
         if (dmaBytesInSector_ < 0) { NEOST_F("fdc.dma_write_sector_count"); dmaSectorCount_--; dmaBytesInSector_ = 512; }
@@ -1903,7 +1914,7 @@ void Fdc::flushPartialFifo() {
     if (fifoSize_ <= 0) return;
     const int bytes = fifoSize_;
     for (int j = 0; j < bytes; ++j) bus_.dmaWrite8(dmaAddr_ + uint32_t(j), fifo_[j]);
-    dmaAddr_ = (dmaAddr_ + uint32_t((bytes + 1) & ~1)) & dmaAddressMask(bus_.ram.size());
+    dmaAddr_ = (dmaAddr_ + uint32_t((bytes + 1) & ~1)) & dmaAddressMask(bus_);
     fifoSize_ = 0;
     billDmaCycles(4 * ((bytes + 1) / 2));
 }
@@ -1949,7 +1960,7 @@ void Fdc::writeDmaAddressByte(uint32_t addr, uint8_t value) {
         if ((old & 0x80) && !(address & 0x80)) address += 0x100;
         else if ((old & 0x8000) && !(address & 0x8000)) address += 0x10000;
     }
-    dmaAddr_ = address & dmaAddressMask(bus_.ram.size());
+    dmaAddr_ = address & dmaAddressMask(bus_);
 }
 
 // [B] HW Spec 1986 p. PDF 30, lecture de FF8606 : bit 0 _Error, 1 _Sector Count Zero, 2 _Data Request
@@ -2114,6 +2125,31 @@ static void patchWrittenSector(std::vector<uint8_t>& bytes, const std::vector<wd
     p[5 + n] = uint8_t(crc);
 }
 
+// Premier octet d'une synchro A1 A1 A1 tel que READ TRACK le rend : le séparateur se cale dessus et ne donne jamais $A1.
+// [A] Pistes brutes de 26 images STX relevées sur de vraies disquettes (2026-12-30) : sur 25 111 marques d'ID et
+//     25 549 marques de données, aucun $A1. Derrière un préambule relu $00, $14 dans 26 944 cas sur 27 250, $0A
+//     sinon. Derrière un préambule relu $FF (séparateur calé sur les horloges), $C2 ou $E1. NeoST synthétise des $00.
+// [A] rapporté : J. Louis-Guérin, « Atari Floppy Disk Copy Protection » rév. 1.4, § 4.4 p. 31, « always read
+//     incorrectly by the WD1772 […] a $C2, a $14, or even sometimes a $0A byte ».
+// Écart voulu avec [D] Hatari fdc.c @ f0736b24 (FDC_ReadTrack_ST), qui rend $A1.
+static constexpr uint8_t FIRST_SYNC_READ = 0x14;
+
+// Piste réécrite : premiers octets de synchro tels que la puce les relit. À appeler une fois les secteurs replacés,
+// car leur CRC compte trois vrais $A1. Seul le préambule $00 a une valeur relevée : les autres gardent $A1 [F],
+// tranché par le dump READ TRACK, sur un vrai ST, d'une piste écrite sans préambule.
+static void misreadFirstSyncs(std::vector<uint8_t>& bytes, const std::vector<wdtrack::Sector>& original) {
+    const int length = int(bytes.size());
+    auto firstSync = [&](int mark) {
+        if (mark >= 4 && mark < length && bytes[size_t(mark - 4)] == 0x00 && bytes[size_t(mark - 3)] == 0xA1
+                && bytes[size_t(mark - 2)] == 0xA1 && bytes[size_t(mark - 1)] == 0xA1)
+            bytes[size_t(mark - 3)] = FIRST_SYNC_READ;
+    };
+    for (const auto& sector : original) {
+        firstSync(sector.idPos);
+        firstSync(sector.hasData ? sector.dataPos : sector.idPos + 7 + GAP3a + GAP3b + 3);   // sinon : posée par WRITE SECTOR
+    }
+}
+
 // Piste complète synthétisée (gaps, sync, IDAM, données, CRC) — cf. FDC_ReadTrack_ST.
 uint8_t Fdc::readTrackST(uint8_t track, uint8_t side) {
     if (drive_[driveSel_].imgType == FloppyDisk::IMG_STX) return readTrackStx(track, side);
@@ -2136,6 +2172,7 @@ uint8_t Fdc::readTrackST(uint8_t track, uint8_t side) {
                     && old.data == sector.data) continue;
             patchWrittenSector(bytes, original, index, sector.data, sector.deleted ? 0xF8 : 0xFB);
         }
+        misreadFirstSyncs(bytes, original);
         for (uint8_t b : bytes) bufferAdd(b);
         return 0;
     }
@@ -2150,11 +2187,12 @@ uint8_t Fdc::readTrackST(uint8_t track, uint8_t side) {
         uint8_t id[10] = { 0xa1, 0xa1, 0xa1, 0xfe, track, side, uint8_t(sec), SECTOR_SIZE_512, 0, 0 };
         uint16_t crc = crc16(id, 8);
         id[8] = uint8_t(crc >> 8); id[9] = uint8_t(crc);
+        id[0] = FIRST_SYNC_READ;
         for (int i = 0; i < 10; ++i) bufferAdd(id[i]);  // champ ID
         for (int i = 0; i < GAP3a; ++i) bufferAdd(0x4e);
         for (int i = 0; i < GAP3b; ++i) bufferAdd(0x00);
         uint8_t dam[4] = { 0xa1, 0xa1, 0xa1, 0xfb };    // DAM (3×A1 + FB)
-        for (int i = 0; i < 4; ++i) bufferAdd(dam[i]);
+        for (int i = 0; i < 4; ++i) bufferAdd(i ? dam[i] : FIRST_SYNC_READ);
         uint8_t crcbuf[4 + 512];
         std::memcpy(crcbuf, dam, 4);
         const uint64_t off = lsnOffset(track, side, sec, dk.spt, dk.sides);
@@ -2913,6 +2951,7 @@ uint8_t Fdc::readTrackStx(int track, int side) {
             const auto& write = dk.stx->saveSectors[saved];
             if (write.used) patchWrittenSector(bytes, fields, i, write.data, write.dataMark);
         }
+        misreadFirstSyncs(bytes, fields);
         for (uint8_t b : bytes) bufferAdd(b);
         return 0;
     }
@@ -2965,13 +3004,13 @@ uint8_t Fdc::readTrackStx(int track, int side) {
         const int ssz = sec.sectorSize;
         if (bufferSize() + ssz + GAP2 + 10 + GAP3a + GAP3b + 4 + 2 + GAP4 >= trackSize) break;
         for (int i = 0; i < GAP2; ++i) bufferAdd(0x00);
-        bufferAdd(0xa1); bufferAdd(0xa1); bufferAdd(0xa1); bufferAdd(0xfe);
+        bufferAdd(FIRST_SYNC_READ); bufferAdd(0xa1); bufferAdd(0xa1); bufferAdd(0xfe);
         bufferAdd(sec.idTrack); bufferAdd(sec.idHead); bufferAdd(sec.idSector); bufferAdd(sec.idSize);
         bufferAdd(uint8_t(sec.idCrc >> 8)); bufferAdd(uint8_t(sec.idCrc));
         for (int i = 0; i < GAP3a; ++i) bufferAdd(0x4e);
         for (int i = 0; i < GAP3b; ++i) bufferAdd(0x00);
         uint16_t crc = 0xFFFF;
-        bufferAdd(0xa1); crcAdd(crc, 0xa1); bufferAdd(0xa1); crcAdd(crc, 0xa1); bufferAdd(0xa1); crcAdd(crc, 0xa1);
+        bufferAdd(FIRST_SYNC_READ); crcAdd(crc, 0xa1); bufferAdd(0xa1); crcAdd(crc, 0xa1); bufferAdd(0xa1); crcAdd(crc, 0xa1);
         const bool hasWrite = sec.saveIndex >= 0 && sec.saveIndex < int(dk.stx->saveSectors.size());
         const uint8_t mark = hasWrite ? dk.stx->saveSectors[sec.saveIndex].dataMark
             : ((sec.fdcStatus & StxImage::FLAG_RECORD_TYPE) ? 0xF8 : 0xFB);
@@ -3689,6 +3728,9 @@ int Fdc::updateReadTrack() {
      // [D] fdc.c:150-152 @ f0736b24 : relevé d'un tiers sur STF, un Read Track réussi POSE Lost Data, « maybe
      // it depends on the size of the track ». Ni Hatari (fdc.c:3880-3895 @ f0736b24) ni NeoST ne le posent.
      // [B] WD177X-00 p. 1-13, 1-19 : bit prévu, sans ce cas. [F] Tranché par un Read Track sur un vrai ST.
+     // [A] rapporté : J. Louis-Guérin, « Atari Floppy Disk Copy Protection » rév. 1.4, § 4.7 p. 34 : une synchro posée
+     // sur l'index peut faire manquer cet index à la puce, qui envoie alors plus d'un tour d'octets. « This does not
+     // happen systematically » : non modélisé, ici la piste s'arrête toujours à l'index.
      case RUN_RT_TRANSFER_LOOP:
         fifoPush(bufferReadByte());
         if (bufPos_ < bufferSize()) fdcCycles = int(bufferReadTiming());
@@ -4152,6 +4194,8 @@ void Fdc::write8(uint32_t addr, uint8_t v) {
     // [B] Accès par mot seulement : HW Spec 1986 p. PDF 7 et, pour le Falcon, SDMA.TXT (« must be accessed as
     // words ») ; aucun des deux ne dit que l'octet faute.
     // [D] Hatari fdc.c:4759-4762 et 5008-5011 @ a03cd7c3, sans exception Falcon.
+    // [D] Netlist du COMBEL (docs/COMBEL_NETLIST.md @ v0.1) : il n'acquitte pas la plage, en lecture comme en écriture ; c'est le
+    //     SDMA qui répond ou se tait.
     // [F] Les relevés fal_*_b ne couvrent que les lectures. Tranché par : buserr_b.s
     //     modifié pour écrire, exécuté sur un Falcon.
     if (bus_.ioAccessWidth() == 1) {
@@ -4321,7 +4365,7 @@ void Fdc::dmaFixtureTransfer(bool toFixture) {
         }
     }
     fifoSize_ -= queued;
-    dmaAddr_ = (dmaAddr_ + uint32_t(len - queued)) & dmaAddressMask(bus_.ram.size());
+    dmaAddr_ = (dmaAddr_ + uint32_t(len - queued)) & dmaAddressMask(bus_);
     dmaSectorCount_ = 0;                             // décompté à zéro ($8606 bit1 = 0)
     dmaError_ = !rangeOk;                            // bit0 = 1 quand PAS d'erreur
     fdcSetIrq(IRQ_HDC);                              // IRQ GPIP5 de fin de transfert
@@ -4409,7 +4453,7 @@ void Fdc::acsiDmaTransfer() {
             fifoSize_ = 1;
         }
     } else fifoSize_ = rangeOk ? tail : 0;
-    dmaAddr_ = (dmaAddr_ + uint32_t(len)) & dmaAddressMask(bus_.ram.size());
+    dmaAddr_ = (dmaAddr_ + uint32_t(len)) & dmaAddressMask(bus_);
     // Décompte par bloc de 512 o, comme fifoPush : un transfert complet ramène le
     // compteur à zéro ($8606 bit1 = 0) ; une queue < 512 o (INQUIRY…) le laisse.
     for (int left = len; left > 0 && dmaSectorCount_ > 0; ) {
@@ -4516,7 +4560,7 @@ void Fdc::onFalconScsiEvent() {
     //     DATA IN, l'adresse de fin lue sur le Falcon est 16 octets trop haute. [F] Cause
     //     (rafale de FIFO de 16 octets déjà comptée ?) non documentée.
     const bool cut = rangeOk && !send && scsi_->dmaBytesLeft() > 0;
-    dmaAddr_ = (start + len + (cut ? 16u : 0u)) & dmaAddressMask(bus_.ram.size());
+    dmaAddr_ = (start + len + (cut ? 16u : 0u)) & dmaAddressMask(bus_);
     // Compteur décompté par bloc de 512 o, comme pour l'ACSI (acsiDmaTransfer).
     for (int left = int(len); left > 0 && dmaSectorCount_ > 0; ) {
         if (dmaBytesInSector_ <= 0) dmaBytesInSector_ = 512;

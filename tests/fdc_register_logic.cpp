@@ -81,7 +81,8 @@ int testFdcRegisters() {
         {0x120002, 0x0B, 0x80, 0x128002, 0x128002},
         {0x3FFF80, 0x0D, 0x00, 0x000000, 0x3FFF00},
         {0x3F8002, 0x0B, 0x00, 0x000002, 0x3F0002},
-        {0x123480, 0x09, 0xFF, 0x3F3480, 0x3F3480},
+        // STF : [A] rapporté, Hatari fdc.c:5160-5166. STE : [B] ST-4081 feuille 16 et COMB.PRN, 24 bits.
+        {0x123480, 0x09, 0xFF, 0x3F3480, 0xFF3480},
     };
     for (MachineType machine : {MachineType::St, MachineType::MegaSt,
                                 MachineType::Ste, MachineType::MegaSte}) {

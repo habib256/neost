@@ -1,11 +1,10 @@
 # Community 575
 
-> 18 nodes
+> 16 nodes
 
 ## Key Concepts
 
 - **unicode_core()** (9 connections) — `tools/run_libretro.py`
-- **case_unicode_hard_disk()** (6 connections) — `tools/run_libretro.py`
 - **assert_bars()** (5 connections) — `tools/run_libretro.py`
 - **case_program()** (4 connections) — `tools/run_libretro.py`
 - **case_unicode_program()** (4 connections) — `tools/run_libretro.py`
@@ -20,14 +19,14 @@
 - **Disquette à nom accentué et japonais : copie privée sous saves/ non ASCII, état…** (1 connections) — `tools/run_libretro.py`
 - **Liste .m3u non ASCII qui nomme des disquettes non ASCII.** (1 connections) — `tools/run_libretro.py`
 - **Archive .zip non ASCII, disquette non ASCII dedans : extraite sous saves/ non…** (1 connections) — `tools/run_libretro.py`
-- **Disque dur non ASCII : copie privée, écriture de l'Atari gardée, état repris.** (1 connections) — `tools/run_libretro.py`
 - **Programme dans un dossier non ASCII : monté en C:, il démarre.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (11 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
+- [Community 222](Community_222.md) (8 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
 - [Community 86](Community_86.md) (2 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
@@ -35,7 +34,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 33 (100%)
+- EXTRACTED: 28 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

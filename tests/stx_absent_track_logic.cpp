@@ -203,11 +203,11 @@ int testStxAbsentTrack() {
             c.equal("READ ADDRESS terminé", r.finish(), true);
             c.equal("READ ADDRESS sans erreur", r.reg(0) & 0x18, 0);
             c.equal("READ ADDRESS piste", r.reg(4), track);
-            // READ TRACK : le champ ID écrit est sur la piste relue.
+            // READ TRACK : le champ ID écrit est sur la piste relue, premier $A1 rendu $14 (src/io/Fdc.cpp, FIRST_SYNC_READ).
             std::fill_n(r.bus.ram.begin() + 0x2000, 6656, 0);
             r.dma(false, 13); r.reg(0, 0xE8);
             c.equal("READ TRACK terminé", r.finish(), true);
-            const std::vector<uint8_t> id = {0xA1, 0xA1, 0xA1, 0xFE, track, 0, 3, 2};
+            const std::vector<uint8_t> id = {0x14, 0xA1, 0xA1, 0xFE, track, 0, 3, 2};
             const auto begin = r.bus.ram.begin() + 0x2000, end = begin + 6256;
             c.equal("READ TRACK porte l'ID", std::search(begin, end, id.begin(), id.end()) != end, true);
         }

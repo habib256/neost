@@ -478,7 +478,7 @@ l'[A] relayé sans programme, déjà citées [D] dans `Crossbar.cpp`
 
 **Décapsulation.** [ijor a publié la netlist du Combel](https://www.atari-forum.com/viewtopic.php?p=504492#p504492)
 le 8 novembre 2026. Le fichier SPICE est une reconstruction [D], avec paramètres électriques
-génériques. [Brochage et contrôle sur le bus](ATARI_FORUM_MESURES.md#accès-ram).
+génériques. [Ce que sa simulation tranche](COMBEL_NETLIST.md), [brochage et contrôle sur le bus](ATARI_FORUM_MESURES.md#accès-ram).
 Pour le VIDEL, la collecte contient la photo du silicium, le tracé et des schémas partiels.
 La netlist reste à retrouver sur le [site du projet](https://mikrosk.github.io/decap/) ou auprès des auteurs.
 Les [relevés de DE, G5 et VREQ](ATARI_FORUM_MESURES.md#fronts-du-videl-en-rgb) permettent déjà de
@@ -492,6 +492,10 @@ contrôler l’ordre des événements sur les lignes actives de quatre modes.
 | *Falcon030 Toolkit* v1.1, 1er févr. 1993 (`Atari_Falcon030_Toolkit_v1.1_1993-02-01.pdf`) | cycle d'E/S de 4 horloges, niveaux audio, priorité du bus : [B] |
 | État des ordres de modification, 1993 (`Atari_Falcon030_ECO_Status_1993.pdf`) | ordre des TOS 4.02, 4.03 et 4.04 : [B] |
 | Brouillon « TT Spec », 31 mars 1989 (techpubs, `TTSPEC.TXT`) | remise à zéro du SCU, avec sa spécification et les schémas : [B] |
+| Falcon030, « Section Two », 18 septembre 1992 (techpubs, `F03021.TXT`, sha256 `ca58a28a…`) | chien de garde de 16 µs, « programmable to 32usec », et causes des erreurs de bus : [B] |
+| MCU du TT (techpubs, `MCU.TXT` et `CHIPDOCS/4133.DOC`) | registre cartouche `$FF9000`, adresse DMA de 8 bits en `$FF8609`, rapidité des ROM : [B] |
+| SDMA du Falcon (techpubs, `SDMA.TXT`) | l'enregistrement est toujours en 16 bits : [B] |
+| `GLUE.TXT`, `DCU.TXT`, `FUN.TXT`, `RTC.TXT`, `ADMA.TXT`, `DIAGNOST.3_3` (techpubs) | lus le 2026-12-30, rien de plus : `GLUE.TXT` est une autre édition de `SCU.TXT`, les autres décrivent des broches ou des menus |
 
 Tous sont épinglés par `tools/setup_silicon_refs.sh`.
 

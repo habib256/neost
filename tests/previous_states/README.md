@@ -69,7 +69,9 @@ avant son émission réutilise alors le bit présent dans le TSR sauvegardé.
 Le format 112 ajoute un booléen au bloc CPU du Falcon 68030 pour la demi-horloge
 restant à déduire du prochain transfert admissible vers le DSP. Le reste vaut
 zéro pour les formats précédents. Le mot attendu au milieu d’une paire, présent
-depuis le format 92, demeure indépendant de cette fraction.
+depuis le format 92, demeure indépendant de cette fraction. Le recouvrement
+fractionnaire a été retiré avant publication : l'octet reste écrit à zéro et
+sa valeur est ignorée à la lecture.
 
 Le format 113 ajoute au bloc IDE du Falcon le mode de chaque unité, le code
 du délai de veille et la date de la dernière activité. Un ancien état est
@@ -93,3 +95,6 @@ Ces commandes remplacent les références. Examiner les différences avant de le
 Le 2026-12-29, deux corrections réenregistrent les cas ST et STE. L'attente du MFP dépend de la phase de son horloge à 4 MHz : EmuTOS y accède
 depuis la ROM, sa cadence change. Un mot réécrit après sa lecture par le MMU garde l'ancienne valeur dans la ligne capturée : un seul
 octet de l'état du STE diffère à la trame 60. Les vingt images finales sont identiques et les cas TT et Falcon n'ont pas bougé.
+
+Le 2026-12-30, les attentes de bus et la VBL à VSS, tirées de la netlist du COMBEL, réenregistrent les cinq cas Falcon : les empreintes CPU
+et d'état complet changent, les cinq images finales sont identiques. Les cas ST, STE et TT n'ont pas bougé.

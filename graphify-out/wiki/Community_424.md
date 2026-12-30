@@ -1,64 +1,55 @@
 # Community 424
 
-> 79 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **run_os_judges.py** (38 connections) — `tools/run_os_judges.py`
 - **check_workstation_install.py** (28 connections) — `tools/check_workstation_install.py`
-- **run_nova_xaaes.py** (22 connections) — `tools/run_nova_xaaes.py`
-- **check_workstation.py** (18 connections) — `tools/check_workstation.py`
 - **check()** (15 connections) — `tools/check_workstation_install.py`
-- **case_mint_netusbee()** (14 connections) — `tools/run_os_judges.py`
-- **mget()** (13 connections) — `tools/run_os_judges.py`
-- **run_natfeats.py** (13 connections) — `tools/run_natfeats.py`
-- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
-- **workstation_wallpaper.py** (12 connections) — `tools/workstation_wallpaper.py`
-- **mint_tree()** (10 connections) — `tools/run_os_judges.py`
 - **probe_program()** (9 connections) — `tools/check_workstation_install.py`
-- **case_mint()** (9 connections) — `tools/run_os_judges.py`
-- **verify()** (8 connections) — `tools/check_workstation.py`
-- **make_image()** (8 connections) — `tools/run_os_judges.py`
-- **headless()** (7 connections) — `tools/run_os_judges.py`
 - **guards()** (7 connections) — `tools/check_workstation_install.py`
-- **check_mint()** (7 connections) — `tools/run_natfeats.py`
-- **main()** (7 connections) — `tools/run_nova_xaaes.py`
-- **run()** (7 connections) — `tools/run_nova_xaaes.py`
-- **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
-- **landscape()** (7 connections) — `tools/workstation_wallpaper.py`
-- **prepare_disk()** (6 connections) — `tools/run_nova_xaaes.py`
-- **main()** (6 connections) — `tools/run_os_judges.py`
-- **media()** (6 connections) — `tools/run_os_judges.py`
-- *... and 54 more nodes in this community*
+- **fat_clean()** (5 connections) — `tools/check_workstation_install.py`
+- **main()** (5 connections) — `tools/check_workstation_install.py`
+- **fake_package()** (4 connections) — `tools/check_workstation_install.py`
+- **fast_boot()** (4 connections) — `tools/check_workstation_install.py`
+- **launch()** (4 connections) — `tools/check_workstation_install.py`
+- **palette()** (4 connections) — `tools/check_workstation_install.py`
+- **shut_down()** (4 connections) — `tools/check_workstation_install.py`
+- **terminal()** (4 connections) — `tools/check_workstation_install.py`
+- **desktop()** (3 connections) — `tools/check_workstation_install.py`
+- **mcopy()** (3 connections) — `tools/check_workstation_install.py`
+- **branch()** (3 connections) — `tools/check_workstation_install.py`
+- **pcrel()** (3 connections) — `tools/check_workstation_install.py`
+- **w()** (3 connections) — `tools/check_workstation_install.py`
+- **require()** (3 connections) — `tools/check_workstation_install.py`
+- **l()** (1 connections) — `tools/check_workstation_install.py`
+- **Le terminal est livré et bash tourne : wsboot.sh, lancé par bash à chaque…** (1 connections) — `tools/check_workstation_install.py`
+- **Workstation choisie dans le menu d'un paquet, sur un compte neuf :…** (1 connections) — `tools/check_workstation_install.py`
+- **Arrêt propre par la palette : la machine s'éteint, NeoST se ferme 300 tours…** (1 connections) — `tools/check_workstation_install.py`
+- **Bit 15 de FAT[1] sur C: : posé au démontage propre, retiré par FreeMiNT au…** (1 connections) — `tools/check_workstation_install.py`
+- **Le démarrage accéléré a eu lieu : bureau prêt plus vite que le temps émulé,…** (1 connections) — `tools/check_workstation_install.py`
+- **C:\\PERSIST.TXT : deux résultats (Fsocket, Fsendto vers 10.0.2.2:9) puis une…** (1 connections) — `tools/check_workstation_install.py`
 
 ## Relationships
 
-- [Community 546](Community_546.md) (38 shared connections)
-- [Community 37](Community_37.md) (23 shared connections)
-- [Community 549](Community_549.md) (14 shared connections)
-- [Community 268](Community_268.md) (9 shared connections)
-- [Community 735](Community_735.md) (7 shared connections)
-- [Community 614](Community_614.md) (7 shared connections)
-- [Community 39](Community_39.md) (6 shared connections)
-- [Community 565](Community_565.md) (5 shared connections)
-- [Community 232](Community_232.md) (3 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 711](Community_711.md) (1 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
+- [Community 546](Community_546.md) (10 shared connections)
+- [Community 735](Community_735.md) (4 shared connections)
+- [Community 614](Community_614.md) (4 shared connections)
+- [Community 268](Community_268.md) (3 shared connections)
+- [Community 51](Community_51.md) (3 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_workstation.py`
 - `tools/check_workstation_install.py`
-- `tools/run_natfeats.py`
-- `tools/run_nova_xaaes.py`
-- `tools/run_os_judges.py`
-- `tools/workstation_wallpaper.py`
 
 ## Audit Trail
 
-- EXTRACTED: 278 (98%)
-- INFERRED: 5 (2%)
+- EXTRACTED: 71 (96%)
+- INFERRED: 3 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

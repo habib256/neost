@@ -107,8 +107,12 @@ void Shifter::endVideoLine() {
             if (hwScrollCount && hwScrollPrefetch) fetchStart -= 16;
             // [B] ST-4081 feuille 21 (ST4081S.PDF, sha256 935c4dd9), PL025 à PL030 : DCYC = TIME1,
             // ADDRSELB et VIDEN, un par créneau vidéo. [D] GSTMCU mcucontrol.v:190-195 @ 4a6db7cc : le premier front montant LOAD est à DE+6 cycles, puis tous les 4 cycles.
-            // Relevé par tools/probe_video_load.py. [F] phase sur silicium ST
-            // à mesurer ; le RTL configuré ST/STE et l'exemple de tIn fournissent le témoin.
+            // Relevé par tools/probe_video_load.py. [A] ijor, ST (Atari-Forum p300174) : LOAD remonte 26 ns après la chute
+            // d'AS, dans le créneau pris ici.
+            // [B] STE : 750 ns, donc 6 cycles. ST-4081 f. 29 : DE sort sur M2CLOCK↑ (demi-période 14 de 16 MHz) ; f. 20 : VIDEN suit à 9
+            // du créneau suivant ; chronogramme d'Atari du 4 avril 1988 (4081NEW.PDF p. 57, sha256 bb4a61be…) : /DCYC remonte à 6.
+            // [F] ST : 3 à 6 cycles selon l'état de réveil (Steven Seagal, cité en p336050), 6 ici pour tous. Tranché
+            // par : ce délai relevé état par état.
             // La date ne sert qu'hors RAM (Bus::videoRead16At : la RAM se relit au commit) ;
             // le compteur vc.load_phase_st y est posé, là où décaler la date change le mot.
             for (int i = 0; i < n + kSnapLead; i += 2) {
@@ -449,12 +453,16 @@ uint32_t VideoCounter::read(int64_t fc, GlueView& glue, bool lineLenRead) const 
                     else if (bm & glue::RIGHT_MINUS_2) curSize -= 2;
                     else if (bm & glue::RIGHT_OFF)     curSize += 44; // BORDERBYTES_RIGHT
                     if (bm & glue::RIGHT_OFF_FULL)     curSize += 22; // BORDERBYTES_RIGHT_FULL
+                    if (bm & glue::RIGHT_CARRY)        curSize += 2;  // DE jusqu'au cycle 512
+                    if (bm & glue::LEFT_CUT)           curSize = 14;  // DE de 4 à 32
+                    if (bm & glue::LINE_CARRY)         curSize = glue::CARRY_LINE_BYTES;
                     if (bm & glue::LEFT_PLUS_2)        ds = 52;       // LINE_START_CYCLE_60
                     else if (leftOff)                  ds = preload ? 0 : 4;   // HDE_On en haute résolution, un mot plus tôt avec préchargement
                     // Retrait court du STE : 20 octets, donc 40 cycles plus tôt ; le préchargement
                     // du scroll fin en ajoute 16 ([D-RTL] GSTMCU @ 4a6db7cc, même relevé).
                     else if (bm & glue::LEFT_OFF_2_STE) ds = lineStart - 40 - (preload ? 16 : 0);
                     else if (preload)                  ds = lineStart - 16;
+                    if (bm & glue::LINE_CARRY)         ds = 0;
                     lineBytes = curSize;
                 }
             }

@@ -1,16 +1,10 @@
 # Community 152
 
-> 37 nodes
+> 31 nodes
 
 ## Key Concepts
 
 - **Track** (35 connections) — `src/io/StxImage.hpp`
-- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
-- **vector** (7 connections)
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **.baseBytes()** (2 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
 - **added** (1 connections) — `src/io/StxImage.hpp`
 - **blockSize** (1 connections) — `src/io/StxImage.hpp`
 - **capturedDensity** (1 connections) — `src/io/StxImage.hpp`
@@ -29,18 +23,19 @@
 - **recordType** (1 connections) — `src/io/StxImage.hpp`
 - **revolutionBytes** (1 connections) — `src/io/StxImage.hpp`
 - **saveTrackIndex** (1 connections) — `src/io/StxImage.hpp`
-- *... and 12 more nodes in this community*
+- **sectors** (1 connections) — `src/io/StxImage.hpp`
+- **sectorsCount** (1 connections) — `src/io/StxImage.hpp`
+- **sttSectorData** (1 connections) — `src/io/StxImage.hpp`
+- **timingFlags** (1 connections) — `src/io/StxImage.hpp`
+- **timingSize** (1 connections) — `src/io/StxImage.hpp`
+- **trackImageSize** (1 connections) — `src/io/StxImage.hpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 102](Community_102.md) (5 shared connections)
-- [Community 412](Community_412.md) (2 shared connections)
-- [Community 782](Community_782.md) (2 shared connections)
-- [Community 245](Community_245.md) (2 shared connections)
-- [Community 683](Community_683.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 674](Community_674.md) (1 shared connections)
-- [Community 634](Community_634.md) (1 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +43,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 47 (90%)
-- INFERRED: 5 (10%)
+- EXTRACTED: 35 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

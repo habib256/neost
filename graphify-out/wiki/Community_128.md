@@ -1,60 +1,50 @@
 # Community 128
 
-> 52 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **GmSynth** (44 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth.cpp** (19 connections) — `src/audio/GmSynth.cpp`
-- **testGmSynth()** (13 connections) — `tests/selftest_logic.cpp`
-- **.open()** (7 connections) — `src/audio/GmSynth.hpp`
-- **.byteAt()** (6 connections) — `src/audio/GmSynth.hpp`
-- **.isOpen()** (6 connections) — `src/audio/GmSynth.hpp`
-- **Held** (5 connections) — `src/audio/GmSynth.hpp`
-- **.apply()** (5 connections) — `src/audio/GmSynth.hpp`
-- **.render()** (5 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth::available()** (5 connections) — `src/audio/GmSynth.cpp`
-- **.lastError()** (5 connections) — `src/audio/GmSynth.hpp`
-- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
-- **Event** (4 connections) — `src/audio/GmSynth.hpp`
-- **.hold()** (4 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth::panic()** (4 connections) — `src/audio/GmSynth.cpp`
-- **.soundFont()** (4 connections) — `src/audio/GmSynth.hpp`
-- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::replayHeld()** (3 connections) — `src/audio/GmSynth.cpp`
-- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
-- **string** (3 connections)
-- **.replayHeld()** (2 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
-- **.heldControl()** (2 connections) — `src/audio/GmSynth.hpp`
-- **.heldProgram()** (2 connections) — `src/audio/GmSynth.hpp`
-- **path** (2 connections)
-- *... and 27 more nodes in this community*
+- **program_load()** (23 connections) — `tools/run_falcon_dsp.py`
+- **program_streams()** (18 connections) — `tools/run_falcon_dsp.py`
+- **M68** (17 connections) — `tools/run_falcon_dsp.py`
+- **program_misc()** (17 connections) — `tools/run_falcon_dsp.py`
+- **program_adc()** (14 connections) — `tools/run_falcon_sound.py`
+- **program_ssi()** (13 connections) — `tools/run_falcon_sound.py`
+- **.emit()** (11 connections) — `tools/run_falcon_dsp.py`
+- **program_burst()** (9 connections) — `tools/run_falcon_dsp.py`
+- **m68_epilogue()** (8 connections) — `tools/run_falcon_dsp.py`
+- **m68_prologue()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.rel()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.label()** (7 connections) — `tools/run_falcon_dsp.py`
+- **.push_l()** (7 connections) — `tools/run_falcon_dsp.py`
+- **.xbios()** (7 connections) — `tools/run_falcon_dsp.py`
+- **m68_exec_lod()** (6 connections) — `tools/run_falcon_dsp.py`
+- **.l()** (6 connections) — `tools/run_falcon_dsp.py`
+- **m68_name()** (6 connections) — `tools/run_falcon_dsp.py`
+- **m68_wait_until()** (6 connections) — `tools/run_falcon_dsp.py`
+- **.words()** (2 connections) — `tools/run_falcon_dsp.py`
+- **exec_lod()** (2 connections) — `tools/run_falcon_dsp.py`
+- **wait_until()** (2 connections) — `tools/run_falcon_dsp.py`
+- **.__init__()** (1 connections) — `tools/run_falcon_dsp.py`
+- **cond3()** (1 connections) — `tools/run_falcon_dsp.py`
+- **cond4()** (1 connections) — `tools/run_falcon_dsp.py`
+- **cond5()** (1 connections) — `tools/run_falcon_dsp.py`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 418](Community_418.md) (8 shared connections)
-- [Community 541](Community_541.md) (5 shared connections)
-- [Community 287](Community_287.md) (4 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 96](Community_96.md) (2 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
-- [Community 677](Community_677.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 87](Community_87.md) (15 shared connections)
+- [Community 176](Community_176.md) (10 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.cpp`
-- `src/audio/GmSynth.hpp`
-- `tests/selftest_logic.cpp`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 82 (74%)
-- INFERRED: 29 (26%)
+- EXTRACTED: 84 (69%)
+- INFERRED: 37 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

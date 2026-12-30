@@ -1,73 +1,63 @@
 # Community 677
 
-> 45 nodes
+> 46 nodes
 
 ## Key Concepts
 
 - **drawConfigWindow()** (54 connections) — `src/gui/ConfigWindow.cpp`
-- **applyRequests()** (28 connections) — `src/gui/AppLoop.cpp`
-- **drawStatusBar()** (26 connections) — `src/gui/AppLoop.cpp`
-- **.wakestate()** (19 connections) — `src/core/Shifter.hpp`
-- **present()** (16 connections) — `src/gui/LevelsWindow.cpp`
-- **LanguageMenu** (14 connections) — `src/gui/LanguageMenu.hpp`
+- **.at()** (16 connections) — `src/io/PortDevices.hpp`
+- **Device** (15 connections) — `src/io/PortDevices.hpp`
 - **machineHasWakeState()** (13 connections) — `src/core/MachineType.hpp`
-- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
-- **.mountedPath()** (10 connections) — `src/io/FalconIde.hpp`
 - **scanRoms()** (10 connections) — `src/gui/ConfigWindow.cpp`
-- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
 - **string** (10 connections)
-- **.active()** (9 connections) — `src/io/GemdosHd.hpp`
 - **tosPaths()** (9 connections) — `src/gui/ConfigWindow.cpp`
-- **machineLabel()** (8 connections) — `src/gui/ConfigWindow.cpp`
-- **pickMachineForRom()** (8 connections) — `src/gui/ConfigWindow.cpp`
+- **Port** (8 connections) — `src/io/PortDevices.hpp`
 - **falconBootRezUi()** (7 connections) — `src/gui/ConfigWindow.cpp`
 - **machineForcedByTos()** (7 connections) — `src/gui/ConfigWindow.cpp`
 - **pickRomForMachine()** (7 connections) — `src/gui/ConfigWindow.cpp`
-- **.acsiActive()** (6 connections) — `src/io/Fdc.hpp`
+- **drawDiskLibraryWindow()** (6 connections) — `src/gui/ConfigWindow.cpp`
 - **scanTosImages()** (6 connections) — `src/gui/ConfigWindow.cpp`
 - **drawPictureShape()** (6 connections) — `src/gui/StScreenView.cpp`
 - **ConfigUi** (6 connections)
+- **MidiOutHost::synthAvailable()** (5 connections) — `src/audio/MidiOutHost.cpp`
 - **distinctRomsDir()** (5 connections) — `src/gui/ConfigWindow.cpp`
 - **pickRomForPreset()** (5 connections) — `src/gui/ConfigWindow.cpp`
-- *... and 20 more nodes in this community*
+- **.hasButton()** (4 connections) — `src/io/PortDevices.hpp`
+- **.usesPortBDac()** (4 connections) — `src/io/PortDevices.hpp`
+- **seedPendingHardware()** (4 connections) — `src/gui/ConfigWindow.cpp`
+- **falconRezLabel()** (3 connections) — `src/gui/ConfigWindow.cpp`
+- **vector** (3 connections)
+- **falconRezMode()** (2 connections) — `src/gui/ConfigWindow.cpp`
+- **App** (2 connections)
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 418](Community_418.md) (30 shared connections)
-- [Community 67](Community_67.md) (24 shared connections)
-- [Community 541](Community_541.md) (18 shared connections)
-- [Community 5](Community_5.md) (14 shared connections)
-- [Community 10](Community_10.md) (12 shared connections)
-- [Community 428](Community_428.md) (9 shared connections)
-- [Community 290](Community_290.md) (8 shared connections)
-- [Community 69](Community_69.md) (7 shared connections)
-- [Community 1](Community_1.md) (5 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 4](Community_4.md) (5 shared connections)
-- [Community 76](Community_76.md) (4 shared connections)
+- [Community 418](Community_418.md) (17 shared connections)
+- [Community 67](Community_67.md) (15 shared connections)
+- [Community 541](Community_541.md) (13 shared connections)
+- [Community 290](Community_290.md) (9 shared connections)
+- [Community 49](Community_49.md) (6 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 428](Community_428.md) (4 shared connections)
+- [Community 4](Community_4.md) (4 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
+- [Community 802](Community_802.md) (3 shared connections)
+- [Community 69](Community_69.md) (3 shared connections)
+- [Community 496](Community_496.md) (3 shared connections)
 
 ## Source Files
 
+- `src/audio/MidiOutHost.cpp`
 - `src/core/MachineType.hpp`
-- `src/core/Shifter.hpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
 - `src/gui/ConfigWindow.cpp`
-- `src/gui/LanguageMenu.cpp`
-- `src/gui/LanguageMenu.hpp`
-- `src/gui/LevelsWindow.cpp`
 - `src/gui/StScreenView.cpp`
-- `src/gui/VideoRecorder.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/GemdosHd.hpp`
-- `src/io/Mfp.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `src/io/PortDevices.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 122 (44%)
-- INFERRED: 154 (56%)
+- EXTRACTED: 106 (61%)
+- INFERRED: 67 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

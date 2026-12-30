@@ -1035,19 +1035,25 @@ Le test d’intégrité est indépendant du chronométrage. Il exécute 200
 | Deux horloges plus une si le cœur a une horloge en attente | 2,395 | 2,735 | 200/200 |
 | Deux puis trois horloges en alternance | **2,347** | **2,735** | **200/200** |
 
-La dernière ligne respecte la tolérance de 2 % dans les deux sens (+0,2 %
-et −0,8 %). Le nombre de cycles de bus de chaque octet est inchangé.
-Le gain s’applique uniquement à deux MOVE.W (An)+,(Am) consécutifs vers
-TXM/TXL lorsque le premier a rempli l’entrée de cache en ST-RAM et le second
-y trouve le mot attendu sans autre accès physique. Le reste est conservé
-entre deux paires, indépendamment de l’adresse du programme. Il est remis
-à zéro au reset et sauvegardé à partir du format 112.
+La dernière ligne respecte la tolérance de 2 % dans les deux sens, et elle a
+été retenue du 29 au 30 décembre 2026. **Elle est retirée** : Warum et
+Autowaschen Verboten envoient leurs échantillons sans poignée de main à une
+boucle DSP de 26 Tc par mot, que des interruptions allongent. Le flux arrivait à
+25,8 Tc par mot en moyenne sur les quinze intervalles précédant la perte d’un
+mot, puis la démo se figeait. La rafale de 200 mots, sans interruption, ne le
+voyait pas.
 
-[F] L’alternance représente une moyenne de débit. Pour trancher la chronologie
-réelle, relever AS, CPUCLK, les adresses et DSPDS pendant une rafale en
+NeoST garde donc deux horloges par paire : 2,278 Mo/s en émission, 2,8 % sous le
+Falcon mesuré. Le gain s’applique uniquement à deux MOVE.W (An)+,(Am) consécutifs
+vers TXM/TXL lorsque le premier a rempli l’entrée de cache en ST-RAM et que le
+second y trouve le mot attendu sans autre accès physique. Le format 112 des
+sauvegardes garde l’octet de la fraction, ignoré à la lecture.
+
+[F] Les deux contraintes viennent de la machine : le débit de DSPBench et des
+démos qui y tournent. L’écart de 2,8 % se cherche donc hors de ce recouvrement.
+Pour trancher, relever AS, CPUCLK, les adresses et DSPDS pendant une rafale en
 distinguant les remplissages des lectures servies en cache. Répéter avec le
-cache D coupé et consigner CACR et le mode vidéo. Le débit a servi au réglage,
-la rafale indépendante ne valide que l’intégrité.
+cache D coupé et consigner CACR et le mode vidéo.
 
 ## BadMooD 2.01 sur DFB1 à 50 MHz
 

@@ -1,22 +1,17 @@
 # Community 286
 
-> 29 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **Atari TT030** (16 connections) — `docs/TT_BRINGUP.md`
-- **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
 - **Disque SCSI** (5 connections) — `docs/TT_BRINGUP.md`
 - **Affichage TT-medium et TT-low** (4 connections) — `docs/TT_BRINGUP.md`
 - **Interruptions et horloge** (4 connections) — `docs/TT_BRINGUP.md`
-- **10. Suites du Falcon et travaux communs** (4 connections) — `TODO.md`
 - **Carte mémoire et expiration du bus** (3 connections) — `docs/TT_BRINGUP.md`
-- **2026-12-05 — Frontends du TT et du Falcon essayés pour de vrai** (2 connections) — `CHANGELOG.md`
-- **2026-12-05 — Obnoxious tranchée, remise fiea du 68030, Audio In au banc, TT-RAM partout** (2 connections) — `CHANGELOG.md`
 - **Amorçage avec EmuTOS** (2 connections) — `docs/TT_BRINGUP.md`
-- **ROM et trace** (2 connections) — `docs/TT_BRINGUP.md`
+- **Ports série Serial 1, Serial 2 et Modem 2** (2 connections) — `docs/TT_BRINGUP.md`
 - **Son DMA et cache des E/S** (2 connections) — `docs/TT_BRINGUP.md`
-- **Trames SDLC sur le port LAN** (2 connections) — `docs/TT_BRINGUP.md`
 - **Balayage TT, moniteur et palette** (1 connections) — `docs/TT_BRINGUP.md`
 - **Bureau GEM en TT-low** (1 connections) — `docs/TT_BRINGUP.md`
 - **Bureau GEM en TT-medium** (1 connections) — `docs/TT_BRINGUP.md`
@@ -29,34 +24,30 @@
 - **Lecteur de disquette DD ou HD** (1 connections) — `docs/TT_BRINGUP.md`
 - **Registre de contrôle du DMAC et cibles multiples** (1 connections) — `docs/TT_BRINGUP.md`
 - **Relever les alias sur une carte 2 + 2 Mio** (1 connections) — `docs/TT_BRINGUP.md`
-- *... and 4 more nodes in this community*
+- **Sauvegarde et vérification de la reprise** (1 connections) — `docs/TT_BRINGUP.md`
+- **Sources** (1 connections) — `docs/TT_BRINGUP.md`
+- **Stimuli de mesure pour vidéo, DMA et interruptions** (1 connections) — `docs/TT_BRINGUP.md`
+- **Systèmes et pilotes réels** (1 connections) — `docs/TT_BRINGUP.md`
 
 ## Relationships
 
-- [Community 571](Community_571.md) (2 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 133](Community_133.md) (2 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 97](Community_97.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 427](Community_427.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `TODO.md`
 - `docs/TT_BRINGUP.md`
-- `src/core/MachineType.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (66%)
-- INFERRED: 17 (34%)
+- EXTRACTED: 28 (90%)
+- INFERRED: 3 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

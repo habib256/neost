@@ -14,8 +14,8 @@
 - A32 clos : le Shifter en trois classes (2026-11-11) `EXTRACTED`
 - Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06) `EXTRACTED`
 - Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01) `EXTRACTED`
-- Les cycles volés par le blitter avancent enfin l'horloge des timers (2026-08-25) `EXTRACTED`
 - Chasse aux bugs multi-agents : 9 défauts trouvés et corrigés, dont un hors bornes qui ne visait que Windows (2026-09-01) `EXTRACTED`
+- Les cycles volés par le blitter avancent enfin l'horloge des timers (2026-08-25) `EXTRACTED`
 - 2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur `EXTRACTED`
 - Chasse aux P3 ; format d'état v67 (2026-11-12) `EXTRACTED`
 - A9 — `main.cpp` passe de 5 100 lignes à 28 (2026-08-30) `EXTRACTED`

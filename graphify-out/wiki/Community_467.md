@@ -1,48 +1,56 @@
 # Community 467
 
-> 15 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **testHostFrontend()** (12 connections) — `tests/host_frontend_logic.cpp`
-- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
-- **KeyGate** (8 connections) — `src/gui/StKeys.hpp`
-- **shortMessageLength()** (4 connections) — `src/audio/MidiMessageParser.hpp`
-- **MenuInputGate** (3 connections) — `src/gui/NavRepeat.hpp`
-- **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
-- **.release()** (3 connections) — `src/gui/StKeys.hpp`
-- **dataBytesFor()** (3 connections) — `src/audio/MidiMessageParser.hpp`
-- **.hold()** (2 connections) — `src/gui/StKeys.hpp`
-- **.keep()** (2 connections) — `src/gui/StKeys.hpp`
-- **pair** (1 connections)
+- **png_logic.cpp** (18 connections) — `tests/png_logic.cpp`
+- **Archive.hpp** (17 connections) — `src/util/Archive.hpp`
+- **archive_total_logic.cpp** (14 connections) — `tests/archive_total_logic.cpp`
+- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
+- **testStructure()** (6 connections) — `tests/png_logic.cpp`
+- **testEdges()** (5 connections) — `tests/png_logic.cpp`
+- **testPng()** (5 connections) — `tests/png_logic.cpp`
+- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
+- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
+- **check()** (4 connections) — `tests/png_logic.cpp`
+- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
+- **sample()** (4 connections) — `tests/png_logic.cpp`
+- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
+- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
+- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
+- **stb_image** (3 connections)
+- **be32()** (2 connections) — `tests/png_logic.cpp`
+- **vector** (2 connections)
+- **size_t** (1 connections)
+- **string** (1 connections)
 - **vector** (1 connections)
-- **blocked_** (1 connections) — `src/gui/NavRepeat.hpp`
-- **holding_** (1 connections) — `src/gui/StKeys.hpp`
-- **kept_** (1 connections) — `src/gui/StKeys.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (5 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 220](Community_220.md) (3 shared connections)
-- [Community 93](Community_93.md) (3 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 727](Community_727.md) (1 shared connections)
+- [Community 67](Community_67.md) (8 shared connections)
+- [Community 96](Community_96.md) (6 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
+- [Community 166](Community_166.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 235](Community_235.md) (2 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 357](Community_357.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiMessageParser.hpp`
-- `src/gui/NavRepeat.hpp`
-- `src/gui/StKeys.hpp`
-- `tests/host_frontend_logic.cpp`
+- `src/util/Archive.hpp`
+- `tests/archive_total_logic.cpp`
+- `tests/png_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (51%)
-- INFERRED: 18 (49%)
+- EXTRACTED: 72 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

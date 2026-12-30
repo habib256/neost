@@ -47,8 +47,8 @@
 - .restartLostSession_() `EXTRACTED`
 - .stepInstruction() `EXTRACTED`
 - .saveState() `EXTRACTED`
-- .loadState() `EXTRACTED`
 - Machine::onHbl() `EXTRACTED`
+- .loadState() `EXTRACTED`
 - .stateMatchesSession_() `EXTRACTED`
 - Machine::wireCrossbar() `EXTRACTED`
 - .mouseEvent() `EXTRACTED`
@@ -57,17 +57,17 @@
 - .loadStateWithMedia() `EXTRACTED`
 - .appendMediaState_() `EXTRACTED`
 - .keyEvent() `EXTRACTED`
-- .scheduleFrameEvents() `EXTRACTED`
+- .runFrame() `EXTRACTED`
 - *…and 178 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - appInit() `INFERRED`
-- MachineType `EXTRACTED`
 - loadContent() `INFERRED`
+- MachineType `EXTRACTED`
 - EscpPrinter `EXTRACTED`
 - main() `INFERRED`
-- runDueFrames() `INFERRED`
 - testTosImageLoad() `INFERRED`
+- runDueFrames() `INFERRED`
 - PortDevices `EXTRACTED`
 - CartridgeKey `EXTRACTED`
 - EmuFiber `EXTRACTED`

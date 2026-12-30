@@ -62,8 +62,8 @@ Le mécanisme existait, en essai (`NEOST_PIN_ARM`), écarté le 2026-07-02 parce
 résolution à la ligne 73. Changer le bit 0 de `$FF8240` vingt lignes après l'impulsion changeait
 quatre pixels déjà balayés, car le modèle relisait l'encre de fin de trame. Il initialise maintenant
 l'encre avec la palette de début de trame et rejoue les écritures à leur date. [D-RTL]
-`gstshifter.v:166-173,221-224` et `shifter_video.v:62 @ 4a6db7cc`. [F] Le sous-cycle de latch
-palette reste à mesurer sur CS. La sonde exige l'égalité des pixels précédant l'écriture et un
+`gstshifter.v:166-173,221-224` et `shifter_video.v:62 @ 4a6db7cc`. La date de l'encre suit CS depuis
+le 2026-12-30 ([relevé](ATARI_FORUM_MESURES.md#cs-et-load-du-shifter-sur-un-vrai-st)). La sonde exige l'égalité des pixels précédant l'écriture et un
 changement visible après.
 
 Une deuxième paire de ROM effectue le même accès CPU vers la RAM ou vers `$FF8240`, où la

@@ -381,8 +381,8 @@ public:
     //     sélectionner la RAM — TOUT cycle DMA la vise ; ROM (P2021) et RVEC (P2015)
     //     l'exigent inactif, donc ni ROM, ni cartouche, ni vecteurs $0-$7 servis
     //     par la ROM, ni MMIO. L'adresse posée est le compteur DMA (`ADDR = dma_reg`,
-    //     :134), 22 bits sans RAM étendue (:1137) — ce que dmaAddressMask garantit déjà
-    //     jusqu'à 4 Mo. [D] Hatari stMemory.c:748,762 @ f0736b24 (STMemory_DMA_ReadByte/
+    //     :134). Il a 24 bits sur STE (feuille 16) ; au-delà de 4 Mo, RAMSEL reste bas (feuille 19, PJ002) et le
+    //     cycle est perdu. [D] Hatari stMemory.c:748,762 @ f0736b24 (STMemory_DMA_ReadByte/
     //     WriteByte) lit le plan CPU (ROM lisible, écriture en $0-$7 perdue) : écart voulu,
     //     RTL d'abord.
     // Jamais de bus error : une banque vide relit le bus ouvert ([F], cf. ramSpaceRead8),
@@ -455,7 +455,11 @@ public:
     bool gameCart = false;
     // La cartouche SYSTÈME du HD GEMDOS (invention de NeoST, absente d'un vrai STE)
     // ne déménage pas : son trap #1 vit en $FA002A et doit rester joignable.
-    bool steCartRelocated() const { return machine == MachineType::Ste && gameCart && !gemdos; }
+    // TT : le même registre. [B] Atari, « Design Specification for TT MCU » (techpubs, PGSTREAM/TEXT/MCU.TXT, sha256
+    //     40d321e2…), « Cartridge port control register » : D8 à 1, /ROM4 en $D80000 et /ROM3 en $DC0000, 0 au reset ;
+    //     « implemented in the MCU to match the spec from the STE ». D9 y vaut 0, comme sur STE.
+    bool hasGameCart() const { return machine == MachineType::Ste || machine == MachineType::Tt; }
+    bool steCartRelocated() const { return hasGameCart() && gameCart && !gemdos; }
     bool steCartWindow(uint32_t addr) const {
         return steCartRelocated() && addr >= 0xD80000u && addr < 0xE00000u;
     }
@@ -544,6 +548,17 @@ public:
     }
     bool busFaultNSlow(uint32_t addr, unsigned n, bool write) const;
     bool protectedBusCycle(uint32_t addr, bool write) const;
+    // Falcon : adresse sans réponse que seul le chien de garde du COMBEL termine (cf. raiseBusError).
+    bool falconSlowBerr(uint32_t addr) const {
+        addr &= stmap::ADDR_MASK;
+        return !(falconBusControl_ & 0x20) || (addr >= 0xFF8600u && addr < 0xFF8610u) ||
+               (addr >= 0xFF8900u && addr < 0xFF8926u) || (addr >= 0xFF8A00u && addr < 0xFF8A40u);
+    }
+    // Durée du chien de garde en horloges de 8 MHz, avant doublement par le bit 7 (cf. raiseBusError).
+    int falconBerrBusClocks() const { return (falconBusControl_ & 0x80) ? 256 : 128; }
+    // Falcon en mode de bus STE : écriture en mode utilisateur sous $800, acquittée sans toucher la RAM.
+    // [A] czietz, Atari-Forum p484168. [D] Même effet dans la netlist, sans RAS ni CAS (docs/COMBEL_NETLIST.md @ v0.1).
+    bool falconSilentWrite(uint32_t addr) const;
     // Dernière faute sur un registre IO ABSENT du modèle courant (étage 4 : la carte
     // ioMem, pas la protection superviseur ni une écriture interdite), et leur compte.
     // Pour un frontend qui veut dire QUEL matériel manquait : le CPU ne garde que sa
@@ -953,8 +968,8 @@ private:
     // lu sur l'image) et Toolkit v1.1 (1993-02-01) Hardware.10 : « CPUCLK Set to 8MHz at
     // reset, then set to 16MHz by TOS » → bit 0 à 0 au reset. [D] Hatari
     // src/ioMemTabFalcon.c:139-154 @ a03cd7c3 : bit 5 = 1 bus Falcon, bit 6 = démarrage à
-    // chaud. [F] Bit 5 au reset (bus natif) : non documenté.
-    uint8_t falconBusControl_ = 0x20;
+    // chaud. Tout à 0 à la mise sous tension (sources : Bus::resetFalconIo).
+    uint8_t falconBusControl_ = 0;
     TtRtc ttRtc_;
     FalconNvram falconNvram_;
     Videl videl_;
@@ -983,7 +998,7 @@ private:
     uint8_t rdIkbd   (uint32_t a);  void wrIkbd   (uint32_t a, uint8_t v);
     uint8_t rdMidi   (uint32_t a);  void wrMidi   (uint32_t a, uint8_t v);
     bool aciaOddByteIsChipCycle(uint32_t a) const;   // STE : octet impair = cycle ACIA (cf. Bus.cpp)
-    void steVpaVoidWait(uint32_t addr);              // STE : vide $FFFC08-$FFFDFF en cycle VPA
+    void vpaCycleWait(uint32_t addr);                // $FFFC08-$FFFDFF et horloge des Mega : cycle /VPA
     uint8_t rdRtc    (uint32_t a);  void wrRtc    (uint32_t a, uint8_t v);
     uint8_t rdStePads(uint32_t a);  void wrStePads(uint32_t a, uint8_t v);
     uint8_t rdMsteCtl(uint32_t a);  void wrMsteCtl(uint32_t a, uint8_t v);

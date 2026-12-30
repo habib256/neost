@@ -93,7 +93,8 @@ bool isArchiveName(const std::string& path) {
 }
 
 bool isZipArchiveName(const std::string& path) {
-    return extOf(path) == ".zip";
+    const std::string e = extOf(path);
+    return e == ".zip" || e == ".gemdos";   // `.gemdos` : le ZIP d'un disque dur (docs/LIBRETRO.md)
 }
 
 bool isFloppyArchiveName(const std::string& path) {

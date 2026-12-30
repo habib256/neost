@@ -33,14 +33,13 @@
 
 ## Relationships
 
-- [Community 899](Community_899.md) (7 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 96](Community_96.md) (3 shared connections)
+- [Community 67](Community_67.md) (6 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
 - [Community 802](Community_802.md) (2 shared connections)
-- [Community 679](Community_679.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
 - [Community 627](Community_627.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
+- [Community 597](Community_597.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files

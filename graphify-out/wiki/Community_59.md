@@ -1,6 +1,6 @@
 # Community 59
 
-> 69 nodes
+> 60 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **run_falcon_ide.py** (24 connections) — `tools/run_falcon_ide.py`
 - **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
 - **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
-- **probe_cart()** (16 connections) — `tools/run_falcon_scsi.py`
 - **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
 - **root_sector()** (12 connections) — `tools/make_hd_image.py`
 - **main()** (11 connections) — `tools/run_falcon_ide.py`
@@ -29,22 +28,23 @@
 - **read_fat16_file()** (5 connections) — `tools/make_hd_image.py`
 - **mbr_disk()** (5 connections) — `tools/run_falcon_ide.py`
 - **probed()** (5 connections) — `tools/run_falcon_ide.py`
-- *... and 44 more nodes in this community*
+- **judge()** (5 connections) — `tools/run_falcon_state.py`
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 546](Community_546.md) (34 shared connections)
-- [Community 204](Community_204.md) (16 shared connections)
+- [Community 546](Community_546.md) (23 shared connections)
 - [Community 735](Community_735.md) (12 shared connections)
+- [Community 614](Community_614.md) (11 shared connections)
 - [Community 39](Community_39.md) (10 shared connections)
-- [Community 37](Community_37.md) (10 shared connections)
+- [Community 42](Community_42.md) (10 shared connections)
+- [Community 204](Community_204.md) (9 shared connections)
 - [Community 41](Community_41.md) (6 shared connections)
-- [Community 549](Community_549.md) (4 shared connections)
-- [Community 87](Community_87.md) (4 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
 - [Community 318](Community_318.md) (3 shared connections)
-- [Community 646](Community_646.md) (3 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 176](Community_176.md) (2 shared connections)
+- [Community 176](Community_176.md) (3 shared connections)
+- [Community 222](Community_222.md) (3 shared connections)
+- [Community 327](Community_327.md) (3 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 224 (97%)
-- INFERRED: 6 (3%)
+- EXTRACTED: 215 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

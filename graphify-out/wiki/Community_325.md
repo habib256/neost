@@ -1,6 +1,6 @@
 # Community 325
 
-> 42 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -23,21 +23,21 @@
 - **.header()** (3 connections) — `src/util/AviWriter.hpp`
 - **.isOpen()** (3 connections) — `src/util/AviWriter.hpp`
 - **.bytes()** (2 connections) — `src/util/AviWriter.hpp`
-- **.frames()** (2 connections) — `src/util/AviWriter.hpp`
 - **.~AviWriter()** (2 connections) — `src/util/AviWriter.hpp`
 - **.AviWriter()** (1 connections) — `src/util/AviWriter.hpp`
 - **.operator=()** (1 connections) — `src/util/AviWriter.hpp`
 - **string** (1 connections)
 - **string** (1 connections)
-- *... and 17 more nodes in this community*
+- **FILE** (1 connections)
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
 - [Community 359](Community_359.md) (5 shared connections)
 - [Community 67](Community_67.md) (4 shared connections)
 - [Community 140](Community_140.md) (4 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
@@ -49,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 67 (76%)
-- INFERRED: 21 (24%)
+- EXTRACTED: 67 (77%)
+- INFERRED: 20 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

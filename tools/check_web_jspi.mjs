@@ -2500,7 +2500,7 @@ async function main() {
       // Doom : titre BadMooD vers 20 s, page de commande vers 45 s, relevé dans la page le 2026-12-15).
       // Démos Falcon (champ hd, 2026-12-10) : archive téléchargée, C: monté par un démarrage
       // à froid, bureau d'EmuTOS 512 Ko puis programme (autostart) : bien plus long.
-      const wait = { megademo: 35, valbrume: 60, doom: 25, suretrip: 35, sono: 60, lockup: 90, electric: 60 };
+      const wait = { megademo: 35, valbrume: 60, doom: 25, suretrip: 35, sono: 60, lockup: 90, electric: 60, enraged: 30 };
       for (const d of demos) {
         if (!want('demos') && d.id !== 'closure') continue;
         if (browser === 'chrome') await cdp.send('Page.bringToFront');

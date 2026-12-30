@@ -1,10 +1,10 @@
 # Community 696
 
-> 55 nodes
+> 56 nodes
 
 ## Key Concepts
 
-- **run_falcon_demos.py** (35 connections) — `tools/run_falcon_demos.py`
+- **run_falcon_demos.py** (36 connections) — `tools/run_falcon_demos.py`
 - **demo_corpus.py** (22 connections) — `tools/demo_corpus.py`
 - **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
 - **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
@@ -29,21 +29,22 @@
 - **launcher_program()** (4 connections) — `tools/run_falcon_demos.py`
 - **digest()** (3 connections) — `tools/demo_corpus.py`
 - **case_desk_mode()** (3 connections) — `tools/run_falcon_demos.py`
-- *... and 30 more nodes in this community*
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 546](Community_546.md) (17 shared connections)
-- [Community 37](Community_37.md) (9 shared connections)
+- [Community 546](Community_546.md) (12 shared connections)
 - [Community 41](Community_41.md) (8 shared connections)
+- [Community 327](Community_327.md) (7 shared connections)
+- [Community 51](Community_51.md) (6 shared connections)
 - [Community 39](Community_39.md) (5 shared connections)
-- [Community 549](Community_549.md) (5 shared connections)
 - [Community 565](Community_565.md) (5 shared connections)
+- [Community 614](Community_614.md) (4 shared connections)
 - [Community 735](Community_735.md) (3 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
 - [Community 172](Community_172.md) (2 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
 - [Community 254](Community_254.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
+- [Community 212](Community_212.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 137 (96%)
+- EXTRACTED: 139 (96%)
 - INFERRED: 6 (4%)
 - AMBIGUOUS: 0 (0%)
 

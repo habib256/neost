@@ -155,7 +155,7 @@ public:
     // Port fidèle de Video_Update_Glue_State (chemin STF) : applique une écriture
     // freq/res au cycle `lineCycles` de la scanline `line` → met à jour la GlueLine
     // (DE start/end, BorderMask, PixelShift) et les bordures haut/bas (nStartHBL/End).
-    void updateGlueState(int line, int lineCycles, bool writeToRes, int curFreqHz);
+    void updateGlueState(int line, int lineCycles, bool writeToRes, int curFreqHz, bool wasHi);
     // V2 — post-traitement d'une écriture RES ($FF8260) APRÈS updateGlueState :
     // détections spécifiques aux bascules de résolution (Video_WriteToGlueRes,
     // [D] video.c:1637-1753 @ f0736b24) — overscan MED-RES (No Cooper/PYM), retrait gauche med
@@ -753,7 +753,7 @@ public:
     // Pilote les tics Timer B event-count (Machine::onTimerB), comme Hatari
     // Video_AddInterruptTimerB recalculé par ligne.
     bool liveLineDisplayed(int line) {
-        if (videlGrid()) return bus_.videl().lineDisplayed(line);   // Falcon : VDB/VDE en direct
+        if (videlGrid()) return bus_.videl().lineCounted(line);   // Falcon : VDB/VDE et doublement en direct
         return nativeTiming() ? line >= ttGeometry_.dispStartLine &&
                           line < ttGeometry_.dispStartLine + ttGeometry_.displayLines
                         : glue_.liveLineDisplayed(line);
