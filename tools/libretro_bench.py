@@ -16,7 +16,7 @@ Ce que mesure le banc, par machine (ST 1 Mo, puis STE 1 Mo), sur plusieurs passe
 
 Contenus libres du dépôt seulement : EmuTOS (`roms/etos*.img`), `disks/diskA.st`
 (régénérable par `tools/make_floppy.py`) et un programme : ChuChu Rocket (freeware) si
-`hd/CHUCHU_L.ZIP` est là, sinon le programme généré de `tools/run_libretro.py`
+`hd/CHUCHU_L.gemdos/` est là, sinon le programme généré de `tools/run_libretro.py`
 (`bars_program`), comme en CI. Le rapport nomme celui qui a tourné : les durées de l'un ne
 se comparent pas à celles de l'autre. Il est recopié sur une disquette FAT12 non amorçable
 comme le cas `fast_floppy`. Tout est recopié dans un dossier temporaire : rien du dépôt
@@ -54,11 +54,10 @@ import subprocess
 import sys
 import tempfile
 import time
-import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CHUCHU = ROOT / "hd" / "CHUCHU_L.ZIP"   # freeware, hors dépôt (hd/ est ignoré par Git)
+CHUCHU = ROOT / "hd" / "CHUCHU_L.gemdos"   # freeware, hors dépôt (hd/ est ignoré par Git)
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
 
@@ -158,8 +157,7 @@ def sandbox(work, machine, is_neost):
     shutil.copy(ROOT / "disks" / "diskA.st", media / "diskA.st")
     program = media / "program"
     if CHUCHU.exists():
-        with zipfile.ZipFile(CHUCHU) as z:
-            z.extractall(program)
+        shutil.copytree(CHUCHU, program)
     else:
         free_program(media)
         (media / "BARS_L").rename(program)

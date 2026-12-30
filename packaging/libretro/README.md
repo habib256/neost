@@ -98,6 +98,7 @@ empty, and with run-ahead each step is heard once.
 | `.iso`, `.cue` | A CD on SCSI ID 6 of the TT or Falcon. **System → Falcon030 CD-ROM drive** can use ATAPI instead. A standalone CD selects the Falcon automatically. Disc Control ejects and inserts CDs unless the Atari has locked the drive. |
 | `.stc`, `.cart` | A cartridge. |
 | `.gem` | An empty marker file next to a folder of the same name. The folder becomes an Atari GEMDOS drive, copied like a program folder (see above). |
+| `.gemdos` | A folder named `<drive name>.gemdos`, as in Batocera, becomes drive C: and is copied like a program folder. A ZIP or 7z of a hard disk renamed to `.gemdos` works too: all its files go on C:, even when it contains floppy images. The desktop opens; use `#AUTO` in a playlist to start a program. RetroArch's file browser enters folders instead of loading them, so name the folder in an `.m3u`. |
 | `.zip`, `.zst`, `.7z`, `.gz` | Unpacked into `saves/neost/archives/`. ZST is the Atari convention for a renamed ZIP. ZIP and 7z can contain a playlist, disk images, a cartridge or a GEMDOS game. With a CUE, include its track files in the archive and use a playlist to list any additional ISO discs. Already unpacked files keep their game saves. The archive reader accepts up to 256 MiB of unpacked disk media. |
 
 An existing hatariB playlist can use `#BOOTA:2` and `#BOOTB:1` to select

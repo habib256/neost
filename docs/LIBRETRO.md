@@ -160,7 +160,16 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   d'une heure sont effacés au chargement suivant de l'archive (cas `archive_stale_parts`),
   comme les dossiers d'étape `<clé>.tmp-N` des copies privées interrompues (cas
   `stale_copy_stages`).
-  Une archive nommée par une liste `.m3u` ou choisie dans Disc Control donne sa (première)
+- **Les lecteurs `.gemdos`** (cas `content_gemdos`) : un **dossier** `<nom>.gemdos` est un lecteur C:, comme chez
+  Batocera (`es_systems.yml`, entrée `atarist` : « Create a directory within the roms folder that has a .gemdos
+  extension », dépôt batocera.linux @ `fe0c55834`). Il est copié une fois comme un dossier de programme. NeoST accepte
+  aussi un **fichier** `<nom>.gemdos`, l'archive ZIP ou 7z d'un disque dur : tout va sur C:, même si elle contient des
+  images de disquettes, qu'un `.zip` insérerait en A:. Un `.zip` dont tout le contenu tient dans un dossier
+  `<nom>.gemdos` suit la même règle. Le bureau s'ouvre sans lancer de programme ; `#AUTO` dans une liste `.m3u`, qui
+  accepte une ligne `<nom>.gemdos`, en choisit un. Le navigateur de RetroArch entre dans un dossier au lieu de le
+  charger : l'ouvrir par un lanceur (Batocera, ligne de commande), une liste ou l'archive. Batocera passe un
+  `.gemdos` à Hatari et à hatariB seulement : NeoST y attend que sa configuration le propose.
+- **Les archives dans une liste** : une archive nommée par une liste `.m3u` ou choisie dans Disc Control donne sa (première)
   disquette ; sans disquette, l'insertion est refusée (cas `archive_as_disk`).
 - **Les ZIP et 7z de médias mixtes** chargés comme contenu acceptent les disques durs et les
   CD. Une liste dans l'archive garde ses chemins relatifs et ses libellés, y compris les
@@ -928,7 +937,7 @@ identiques : les `.state` déjà écrits restent lisibles.
 
 `tools/libretro_bench.py --module <cœur> --machines st --passes 3`, même Mac (Apple M1),
 mêmes contenus libres (EmuTOS 192 Ko FR en `system/tos.img`, `disks/diskA.st`, ChuChu
-Rocket sur C:, lu dans `hd/CHUCHU_L.ZIP` depuis le 2026-12-12), l'un après l'autre. NeoST : module PGO+LTO de la branche, ST 1 Mo.
+Rocket sur C:, lu alors dans `hd/CHUCHU_L.ZIP`, aujourd'hui `hd/CHUCHU_L.gemdos/`), l'un après l'autre. NeoST : module PGO+LTO de la branche, ST 1 Mo.
 hatariB : v1.1 (`578dd54`, binaire macOS de sa page de releases), **options par défaut**,
 non alignées sur celles de NeoST (précision du 68000, RAM, bordures). La machine était
 chargée (charge moyenne 5 à 6) : ordres de grandeur, pas des écarts fins.
