@@ -120,17 +120,16 @@ Interruptions et entrées du MFP :
 
 Registres du COMBEL :
 
-- `$FF8007` vaut `$20` au reset : CPU à 8 MHz, puis TOS passe à 16 MHz ([B] DevDoc
-  1992-10-01 Hardware.10, page 21 du PDF, lue sur l’image). Un reset à chaud conserve le
-  bit 6 ([F]).
+- `$FF8007` vaut 0 à la mise sous tension et ne garde que le bit 6 au reset ([D] [netlist du COMBEL](COMBEL_NETLIST.md#registres)) :
+  CPU à 8 MHz ([B] DevDoc 1992-10-01 Hardware.10, page 21 du PDF, « Set to 8MHz at reset »), mode de bus STE, puis TOS pose `$25`.
 - Bit 2 de `$FF8007` : horloge du blitter. [B] Source des diagnostics Sparrow d’Atari
   (`INIT.S`, « power up to 16Mhz CPU and Blitter clocks » par `or #5`), [C] TOS 4.0x
   `ori.b #$25,$FFFF8007.w` à `$E0008E`. Bit posé, un accès du blitter coûte cinq cycles de
   16 MHz ([B] Developer Hardware Release Notes du 29 avril 1992), soit 2,5 cycles du
-  Scheduler (2 puis 3) ; bit à 0 : quatre cycles comme sur STE ([F]). L’arbitrage garde
-  ses valeurs de 8 MHz ([F]). Bit 3 non modélisé. [A] Sur son Falcon sous EmuTOS,
+  Scheduler (2 puis 3) ; bit à 0 : huit horloges de 16 MHz, dix à la prise du bus ([D] netlist). Bit 3 : le blitter ne répond plus et le
+  chien de garde lève une erreur de bus ([D] netlist). [A] Sur son Falcon sous EmuTOS,
   [czietz](https://www.atari-forum.com/viewtopic.php?p=484169#p484169) observe un plantage en
-  réactivant le blitter avec ce bit à 1. [Signaux à mesurer](ATARI_FORUM_MESURES.md#registre-de-contrôle-et-contention). Pendant un blit, le 68030 continue sur ses caches
+  réactivant le blitter avec ce bit à 1. Pendant un blit, le 68030 continue sur ses caches
   et attend au premier cycle de bus ([B] MC68030 UM § 7.7 ; § 7.5.3 le dit de HALT,
   étendu au bus cédé [F] ; `Cpu68k.cpp`
   `bus030Cycle`). [A] Dans la [copie continue de Cyprian](BUS_FALCON_MESURES.md#blitter-continu-avec-et-sans-cache),
@@ -371,7 +370,7 @@ Le port est de 8 bits et chaque octet est un cycle de bus du 68030 (`Cpu68k.cpp`
   Les tables du § 11.6, que suit Moira, comptent deux horloges par opérande ; le § 11.5 fait
   ajouter les attentes au temps de l'instruction.
 - Sur Falcon030 à 16 MHz, la lecture utilise trois horloges par octet [F]. DSPBench retrouve le débit brut mesuré sur mots de 16 et 24 bits. [A] Les [captures de Badwolf](SILICIUM_MESURES.md#port-hôte-du-falcon) montrent AS, DL1AS, DSPDS et DSPCS ensemble. Il manque R/W, l’adresse et DSACK0 pour attribuer les durées à chaque transfert.
-- À 16 MHz, les écritures MOVE.B/W/L Dn,(An) vers les données du DSP utilisent trois horloges par octet. Pour les MOVE.W indirects vers TXM/TXL, une lecture physique de ST-RAM juste avant l’écriture permet aussi ce coût. Les autres écritures conservent cinq horloges au premier octet puis quatre aux suivants. Cette répartition reste estimée [F]. Dans un flux de MOVE.W (An)+,(Am), la lecture du second mot de la même entrée du cache D recouvre en moyenne 2,5 horloges de préparation dans NeoST [F]. Le [rejeu DSPBench du 29 décembre](PERFORMANCE.md#flux-séquentiel-de-mots-vers-le-dsp) atteint 2,347 Mo/s en émission. Pour mesurer la durée de chaque paire sur Falcon, relever AS, DSPDS et CPUCLK en répétant la boucle avec et sans cache D. Le cas 5 restitue les 200 mots dans l’ordre. À 8 MHz et sur la carte 040, le port compte toujours cinq horloges par octet.
+- À 16 MHz, les écritures MOVE.B/W/L Dn,(An) vers les données du DSP utilisent trois horloges par octet. Pour les MOVE.W indirects vers TXM/TXL, une lecture physique de ST-RAM juste avant l’écriture permet aussi ce coût. Les autres écritures conservent cinq horloges au premier octet puis quatre aux suivants. Cette répartition reste estimée [F]. Dans un flux de MOVE.W (An)+,(Am), la lecture du second mot de la même entrée du cache D recouvre deux horloges de préparation dans NeoST [F]. À 2,5 horloges, [DSPBench était juste mais Warum perdait un mot](PERFORMANCE.md#flux-séquentiel-de-mots-vers-le-dsp). Pour mesurer la durée de chaque paire sur Falcon, relever AS, DSPDS et CPUCLK en répétant la boucle avec et sans cache D. Le cas 5 restitue les 200 mots dans l’ordre. À 8 MHz et sur la carte 040, le port compte toujours cinq horloges par octet.
 - [A] Sur [l’oscillogramme de DSACK0](BUS_FALCON_MESURES.md#chemin-du-dsp-et-horloges) du Falcon de série, les trois intervalles entre acquittements d’une écriture longue valent environ 186 ns chacun, compatibles avec trois horloges. La durée du premier accès et le mode d’adressage restent inconnus.
 - Le DSP est rattrapé à chaque octet. Les deux horloges déjà comptées dans la table 68030 sont retranchées une fois par opérande. Il reste à situer DSACK0 par rapport à HEN. [Comparaison des débits et des rafales](PERFORMANCE.md#correction-des-écritures-vers-le-dsp-du-falcon-de-série)
 - Relevés historiques avec le modèle précédent à cinq horloges par octet, en Tc du DSP (32 MHz) par mot :
@@ -414,7 +413,8 @@ pour un port étroit). Le paiement a lieu avant l'accès.
 | ROM, données | 5 horloges par mot | [A] rapporté : GEMBench 5 d'exxos, 8,235 s avec l'attente d'origine et 6,935 s sans (une horloge par mot) ; GEMBench 6, 47,88 s, NeoST 48,34 s |
 | ROM, instructions | 4 horloges par mot | [F] la prélecture du 68030 recouvre l'exécution, NeoST non ; à 5, les essais de texte de GEMBench sortent 10 % trop lents |
 | Rafraîchissement de la DRAM | 4 horloges toutes les 192, attente de 6 au plus | [B] COMBEL SPEC REV A07 § 2.1, attente par DTACK pendant le cycle en cours. [A] [Mesure sur Falcon](BUS_FALCON_MESURES.md#rafraîchissement-en-st-ram), période moyenne de 192 horloges à 16 MHz et 96 à 8 MHz, et [loi du retard](BUS_FALCON_MESURES.md#loi-du-retard) |
-| E/S (COMBEL, VIDEL, MFP, PSG, IDE, cartouche) | 4 horloges, plus les attentes propres au MFP, au PSG et à l'ACIA | [C] GAL U63/U68 lues dans les puces par L. Amsdon (`F030_GALs_Amsdon.zip`, SHA-256 `45f563b9…`), pour le trajet de DLYAS et DSACK1. [Réserve sur DSPDS](SILICIUM_MESURES.md#deux-chemins-dans-u68). DSACK1 = DTACK du COMBEL ou du MFP · DLYAS (AS retardé de deux fronts), combinatoire → 4 horloges au moins ([B] MC68030 UM 3e éd. § 7.3.1-7.3.2 : DSACK échantillonné fin S2 puis aux fronts descendants) ; [F] phase de CPUCLKB. Pour le MFP ([B] schéma rév. A f. 2 : U31 sur CLK4 ; MC68901 § 7.7 : DTACK ≤ 220 ns après le front descendant qui reconnaît CS) l'attente ne s'ajoute pas : max(4 horloges, DTACK), ~5 à 12 horloges selon la phase de CLK4, 4 de plus si l'on suit la fiche SGS-Thomson ; les 12 horloges du modèle (4 + 500 ns reprises du ST, [D] Hatari) sont entre les deux (`Cpu68k.cpp`) |
+| PSG, horloge `$FF8960`, SCC ; cartouche | 10 horloges par cycle de bus ; 6 | [D] [Netlist du COMBEL](COMBEL_NETLIST.md#durée-dun-cycle-de-bus), 2026-12-30. À 8 MHz : 6 et 4 |
+| E/S (COMBEL, VIDEL, MFP, IDE) | 4 horloges ; MFP 10 à 13 selon CLK4 ([D] même netlist) | [C] GAL U63/U68 lues dans les puces par L. Amsdon (`F030_GALs_Amsdon.zip`, SHA-256 `45f563b9…`), pour le trajet de DLYAS et DSACK1. [Réserve sur DSPDS](SILICIUM_MESURES.md#deux-chemins-dans-u68). DSACK1 = DTACK du COMBEL ou du MFP · DLYAS (AS retardé de deux fronts), combinatoire → 4 horloges au moins ([B] MC68030 UM 3e éd. § 7.3.1-7.3.2 : DSACK échantillonné fin S2 puis aux fronts descendants) ; [F] phase de CPUCLKB. Pour le MFP ([B] schéma rév. A f. 2 : U31 sur CLK4 ; MC68901 § 7.7 : DTACK ≤ 220 ns après le front descendant qui reconnaît CS) l'attente ne s'ajoute pas ; NeoST prend les 125 ns relevés par Dio sur un STFM ([A]) (`Cpu68k::addMfpWaitCycles`) |
 | ACIA clavier et MIDI (6850) | 6 à 13 horloges, fin du cycle sur le front descendant de E | [B] schéma rév. L f. 3 et 13 : E = QC de U67 = CPUCLKB/8, 2 MHz, avec des 68B50 ; [C] U62, U63 et U67 lues dans les puces ; [F] phase de E (`Cpu68k::falconAciaClocks`, 2026-12-27) |
 | Port hôte du DSP | lecture 3, écriture 3 ou 5 puis 4 horloges selon le transfert | [B] minimum 3, répartition [F] ([Port hôte vu du 68030](#port-hôte-vu-du-68030)) |
 | ST-RAM et ROM, processeur à 8 MHz | 4 horloges de 8 MHz | [A] captures de redpixel, ID 8, 9 et 11 ; 3 avant le 2026-12-28 |
@@ -611,15 +611,12 @@ Image :
   NeoST garde la cadence. VSYNC et HSYNC externes : aucun effet ([F], niveau de la broche
   14 en entrée inconnu).
 - Compteur `$FF8205/07/09` : début de la ligne affichée plus la part lue du DE
-  ([F] paquets de 4 octets), inscriptible ; rechargé depuis la base au début de trame
-  (repli du compteur vertical, [B] spécification 1992 § 4.2).
-- ⚠ [B] Schémas rév. A f. 3 et rév. L f. 4 : la VBL vient de VSYNC (VSS), non de VBB. NeoST garde VBB, 3 lignes
-  plus tôt en RGB et 11 en VGA (TODO « Balayage VIDEL »).
-- VBL (2026-12-09, `Videl::vblAtLine`) : au début de la première ligne où le compteur
-  vertical atteint VBB, donc dans la trame qui précède, avant ce rechargement ([D]
-  Falcon_MiSTer `03d7ec28`) ; au début de la trame si le champ n'atteint pas VBB (VBB > VFT,
-  trame de repli, mise sous tension) ou si VBB vaut 0. TOS RGB 50 Hz (VBB `$265`) : ligne
-  307 sur 313 ; Sonolumineszenz (VBB `$211`) : ligne 265. Une base, un LOF et un défilement
+  ([F] paquets de 4 octets), inscriptible ; rechargé depuis la base à la première rafale de la
+  trame ([D] [netlist du COMBEL](COMBEL_NETLIST.md#base-vidéo-et-interruptions), 2026-12-30).
+- VBL (`Videl::vblAtLine`) : au début de la première ligne où le compteur vertical atteint **VSS**, le début de VSYNC
+  ([B] schémas rév. A f. 3 et rév. L f. 4 ; [D] même netlist, front descendant de VINT), donc dans la trame qui précède ; au début de
+  la trame si le champ n'atteint pas VSS. NeoST la donnait à VBB du 2026-12-09 au 2026-12-30, 3 lignes trop tôt en RGB et 11 en
+  VGA. TOS RGB 50 Hz (VSS `$26B`) : ligne 310 sur 313. Une base, un LOF et un défilement
   fin écrits ensemble par la VBL valent pour la même image ([C] Sonolumineszenz, Electric
   Night : `CASE_STUDIES.md`). Avant, la VBL tombait 64 cycles après le rechargement : la
   base attendait une trame de plus que le défilement fin. [F] Granularité de la ligne NeoST.
@@ -663,7 +660,8 @@ Balayage (écritures en cours de trame) :
   une ligne qui ne l’est plus prend la bordure et le compteur vidéo s’arrête), VBB/VBE si
   elle est effacée (noire), VFT si la trame finit (`Machine::onHbl`). HBE et HBB (fenêtre
   visible, noire au-dehors dans la durée de la ligne, DE compris) et LWD (durée du DE)
-  sont latchés à chaque ligne. Restent à la trame VMD bits 0-1 (doublage, entrelacé) et la
+  sont latchés à chaque ligne. Le doublage (VMD bit 0) posé en cours de trame agit par paires de lignes depuis le
+  2026-12-30 (`Videl::doubledFlags`, [A] vidéo d’Enraged sur un Falcon). Restent à la trame l’entrelacé, un doublage retiré après le début d’une trame doublée, et la
   géométrie de l’image ; [F] granularité de la ligne et non de la demi-ligne, ligne devenue
   affichée hors de la fenêtre de la trame non dessinée, VSS et HSS sans effet.
   `paintBorders` ne peint plus une trame sans bordure dont les lignes sont celles de la
@@ -824,8 +822,7 @@ et initialise ce pointeur à `$4D98`.
   `tests/buserror/results/fal_{n,c}_{b,w}.txt`, archivés dans Hatari à
   la révision `36a8acf0`. Les sondes originales s’arrêtent avant le dernier
   octet ou mot. Ces mesures établissent quelles lectures reçoivent un
-  acquittement. La valeur des registres et le décodage en écriture
-  demandent des preuves distinctes.
+  acquittement. Le décodage en écriture vient de la [netlist du COMBEL](COMBEL_NETLIST.md#erreurs-de-bus), qui redonne ces relevés.
 - Le VIDEL rend chaque ligne à la fin de son Display Enable, sur une trame dont
   la cadence vient de ses registres ([VIDEL](#videl)). Les changements de palette
   ou de mode au milieu d’une ligne ne sont pas modélisés.

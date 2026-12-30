@@ -23,7 +23,7 @@ macOS · Windows · Linux · Raspberry Pi · Android · WebAssembly · libretro 
 [Bundled disks](#bundled-disks) · [Controls](#using-it) · [Build it](#build-it) ·
 [Documentation](#documentation)**
 
-> Latest release **0.8.0** (29 December 2026): [What's new](docs/release-notes/0.8.0.md) ·
+> Latest release **0.8.0** (30 December 2026): [What's new](docs/release-notes/0.8.0.md) ·
 > [Downloads and checksums](https://github.com/habib256/neost/releases/latest) ·
 > [`CHANGELOG.md`](CHANGELOG.md)
 
@@ -249,8 +249,8 @@ to EmuTOS; the Android package carries EmuTOS and the empty floppy only:
 | `cubase_lite.st` | Steinberg | Cubase Lite, freeware since 1999, on the MIDI ports |
 | `sting_ethernec.st` | STinG + EtherNEC driver | the TCP/IP stack for the built-in network |
 
-The web page adds more ST demos and three Falcon030 demos from the scene — Sonolumineszenz
-(Avena), Lockup (Mystic Bytes) and Electric Night (Dune) — each started in
+The web page adds more ST demos and four Falcon030 demos from the scene — Sonolumineszenz
+(Avena), Lockup (Mystic Bytes), Electric Night (Dune) and Enraged (Avena & Digital Chaos) — each started in
 its own configuration; a demo's archive is downloaded only when you launch it.
 [Licences and sources](packaging/licenses/THIRD-PARTY.txt)
 

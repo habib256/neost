@@ -13,15 +13,21 @@ Aucune mesure sur carte pour le moment.
   (`MK68901.pdf`, SHA-256 `8a032fa12da2d0e15fb9f4ca8747d96fffb3d07321d55099464f8a00086a8c9b`).
   La première correspondance en recherche pose F/S et déclenche Sync Found sans
   remplir UDR. Le bit M désigne une correspondance dans le tampon de réception.
+- [B] Mostek MK68901, décembre 1982, p. 12-13, la fiche du concepteur
+  (`Mostek_MK68901_1982-12.pdf`, SHA-256 `3598c321d8530bcbbac26843dadeb308711463ce63e5130d576b226439b9ab15`).
 
-Deux questions restent au grade [F].
+Cette dernière fiche a réglé le 30 décembre 2026 les deux questions laissées au grade [F].
 
-1. **Quel niveau de SS élimine les répétitions ?** La fig. 6-3 p. 6-5 de Motorola
-   indique zéro, SGS indique un. Examiner BF et l’interruption au deuxième $16.
-2. **Une donnée différente remet-elle le récepteur en recherche ?** La même figure
-   cite une différence comme cause d’effacement de F/S. La description du
-   compteur de longueur au § 6.1.2 et chez SGS laisse penser que le récepteur
-   reste aligné. Lire F/S après $42 et vérifier si $43 arrive dans UDR.
+1. **Quel niveau de SS élimine les répétitions ?** Un. « If this bit is set to a one,
+   data words that match the sync character will not be loaded into the receive
+   buffer » (p. 13). SGS-Thomson dit de même dans ses deux fiches. La fig. 6-3
+   p. 6-5 de Motorola, qui indique zéro, reste seule.
+2. **Une donnée différente remet-elle le récepteur en recherche ?** Non. F/S ne retombe
+   que par écriture ou par RE=0. M est remis à zéro « each time the word transferred to
+   the receive buffer does not match the sync character » (p. 12), ce qui suppose que
+   ces mots continuent d’arriver alignés.
+
+Le relevé ci-dessous reste utile pour passer de [B] à [A]. NeoST suit déjà ces deux règles.
 
 ## Relever les registres
 

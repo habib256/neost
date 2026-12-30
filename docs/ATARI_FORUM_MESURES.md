@@ -128,6 +128,15 @@ vidéo, T5 et T6 les accès PSG et 1772. Les deux manuels se trouvent dans `25-A
 Le [recueil attribué à Atari France](https://retronik.silicium.org/DOCUMENTS/Info/Atari_ST/Atari%20ST%20premiere%20schematique%20%28Atari%20France%201989%29.pdf#page=6)
 y ajoute le schéma de distribution des horloges p. 6. [E] Sa date est incertaine.
 
+[B] Relus le 30 décembre 2026, ces deux manuels et ce recueil règlent trois points de plus :
+
+- **Horloge du YM sur ST** : le GLUE divise le 8 MHz et sort 2 MHz (br. 54) vers CLK du 2149 (br. 22). Manuel Mega, § 2.2
+  et fig. 16, p. PDF 31 ; manuel STF, p. PDF 20. La hauteur du son suit donc le quartz : −2,3 cents sur un ST NTSC.
+- **Quartz du Mega 2** : « the only difference between the Mega 2 and Mega 4 is the size of its RAM » (p. 1.1), OSC1 à
+  32,0424 MHz dans la liste de pièces commune (p. PDF 66).
+- **SC1224 à 50 Hz** : p. PDF 18 et 19 du recueil (SHA-256 `d47ade41…`), la synchro n'entre que dans l'oscillateur vertical d'IC701 et la rampe se
+  charge par des composants fixes, sans commutation. La hauteur d'une ligne est donc la même à 50 et à 60 Hz.
+
 [F] Pour isoler la gigue, garder le clavier branché et au repos puis provoquer
 une interruption ACIA. Dater DE, INTR, IPL, IACK et la lecture du vecteur sur une
 base commune. Conserver les délais par intervalle et par phase. Le
@@ -161,7 +170,7 @@ changement et restauration du mode dans [videlrw.zip](https://www.atari-forum.co
 `CombelSpiceNetlist.sp:1-178`, archive SHA-256
 `108664663eede03769fa3662a2f2531af98592bb97727a086502cf9d6ddb386d`.
 Le relevé local compte 41 406 transistors dans le fichier. Les dimensions et modèles SPICE sont
-génériques. La notice attribue l’attente au retard d’AS avec BMODE bas. Vérifier la logique des
+génériques. NeoST la simule au niveau logique : [résultats et limites](COMBEL_NETLIST.md). La notice attribue l’attente au retard d’AS avec BMODE bas. Vérifier la logique des
 fronts sur la capture avant tout calcul de délai. `combel-brochage.tsv` associe les 208 broches
 aux 150 ports du sous-circuit, alimentations regroupées. Repères du **Combel** pour l’analyse
 du bus vidéo et du BLITTER — BMODE 4, VLD 30, VREQ 60, BR 116, DTACK 119, AS 186, CPUCLK 191 et BGACK 198.
@@ -221,13 +230,13 @@ ligne ci-dessus renseigne sur VREQ. Le coût CPU de ce mode reste à mesurer.
 
 - [A] Sur son Falcon sous EmuTOS, [czietz](https://www.atari-forum.com/viewtopic.php?p=484169#p484169)
   rapporte un plantage quand il réactive le BLITTER avec le bit 3 de `$FF8007` à 1.
-  [F] Pour distinguer un blocage du bus d’une commande ignorée, relever simultanément BR,
-  BGACK, BUSY, BERR et le mot de destination pendant une opération élémentaire.
-- [E] Le même auteur décrit les [écritures avec le bit 5 à zéro](https://www.atari-forum.com/viewtopic.php?p=484168#p484168)
+  [D] D’après la [netlist du COMBEL](COMBEL_NETLIST.md#registres), le blitter ne répond alors plus et le chien de garde finit
+  le cycle par une erreur de bus.
+- [A] Le même auteur décrit les [écritures avec le bit 5 à zéro](https://www.atari-forum.com/viewtopic.php?p=484168#p484168)
   sur la ROM et la zone protégée sous `$800` comme acquittées sans modification. Il associe les
   [bits 7 et 1](https://www.atari-forum.com/viewtopic.php?p=484249#p484249) aux délais de faute
-  de bus et de coprocesseur. Relever séparément présence de BERR, délai et relecture, selon le mode
-  utilisateur ou superviseur. Le banc de lecture des E/S ne tranche pas les écritures mémoire.
+  de bus et de coprocesseur. La [netlist](COMBEL_NETLIST.md#erreurs-de-bus) et la spécification Falcon d’Atari du 18 septembre 1992
+  confirment le bit 7 : 16 ou 32 µs. Le délai du coprocesseur n’a pas été simulé.
 - [A rapporté] Anima, `f030probe`, Falcon030, TOS 4.02, RGB, 23 novembre 2026. En 640 × 400
   16 couleurs, moyennes en cycles CPU par mot de **5,65** pour remplir, **11,25** pour copier,
   **16,90** pour XOR. Copie à **17,80** avec le BLITTER à 8 MHz.
@@ -546,6 +555,113 @@ tard, ils restent gris ; au cycle 380 ils changent. La couleur 0 écrite au cycl
 `Shifter::noteRamWrite` garde désormais l'ancienne valeur d'un mot déjà lu. Le banc `tools/check_ljbk_mmuupd.py` rejoue les deux
 dates dans les quatre états de réveil : huit cas sur huit. Le programme reste local. Les deux dates bornent la limite à un accès près ;
 la valeur retenue dans cet intervalle vient du RTL ([D-RTL] GSTMCU @ 4a6db7cc).
+
+## Lignes de 0 et 162 octets, STOP et états de réveil
+
+[A] rapporté, fil [t=9527](https://www.atari-forum.com/viewtopic.php?t=9527), octobre à décembre 2006. ljbk publie des
+programmes qui refont la même bascule 50/60 Hz sur 199 lignes : l'image est fixe si la GLUE la prend, sinon elle clignote.
+Il les essaie sur son STF dans deux états de réveil, MiggyMog sur un STE (TOS 1.62, 4 Mo, carte rév. 3.1).
+
+| Essai | STF état 1 (WS3) | STF état 2 (WS2) | STE |
+|---|---|---|---|
+| 44 programmes `HSTExxyy`, 162 octets | 1 juste | 5 justes | `4731`, `4733`, `4735`, `4739` |
+| `HSTE4727` / `HSTE4729` | non / prévu oui | oui / non | oui / oui |
+| `0STE43yy`, 0 octet | — | — | à partir de `4327` |
+| `GLBnnn_x`, bord gauche après STOP | `372_1` à `372_3` | `372_2`, `372_3`, `376_1` à `376_3` | `368_2`, `368_3` |
+
+`python3 tools/check_ljbk_lines.py` rejoue tout : 90 verdicts sur 90, dont trois déduits par ljbk, y compris les comptes de 1 et 5. En 2006, ljbk ne numérote
+que deux états. Leur correspondance avec WS3 et WS2 est déduite des résultats : WS1 et WS4 n'en donnent pas l'ensemble.
+Pour ces programmes, WS1 et WS4 restent sans relevé.
+
+ljbk n'avait pas pu essayer `4729` dans l'état 1, et son « non » de `4727` y est déduit. Sur STE, le rendu ne montre
+pas les lignes tordues que MiggyMog décrit en haut de l'écran : elles viennent du moniteur.
+
+Le même fil donne la [gigue d'une HBL après STOP](https://www.atari-forum.com/viewtopic.php?p=80624#p80624) sur STF : 8, 0, 4, 0, 4
+cycles d'une trame à l'autre, identique dans les deux états.
+
+`FULLTEST` de Leonard (p74464) donne dans NeoST les chiffres des machines : 180 et 178 octets sur son STE, 0 et 0 sur le
+STF d'ijor (p74453). Lu à l'écran, hors du banc.
+
+### La ligne de 14 octets et le classeur de 2013
+
+[A] rapporté, fil [t=24855](https://www.atari-forum.com/viewtopic.php?t=24855). ljbk y publie toutes les bascules de son
+1040 STF rév. C (p235815) et `SYNCLIN0`, qui affiche la longueur de chaque ligne et relit le compteur vidéo (p235779).
+Le banc le rejoue dans les quatre états : 21 lignes de 0 à 230 octets, 84 longueurs justes.
+
+NeoST en ratait une. Haute résolution posée comme pour ouvrir la bordure gauche, puis basse résolution rendue entre 34 et 56
+dans les dates du classeur : la ligne fait 14 octets et sort noire. NeoST rendait 186 octets, et le source d'Hatari @ `f0736b24` ne
+prévoit pas le cas. Le STF de troed, en WS3, affiche 31854 octets lus dans la trame, soit 31840 + 14 (photo, p235953).
+
+Le modèle GSTMCU en donne la cause ([D] `gstmcu.v:803 @ 4a6db7cc`) : la haute résolution décode un HSYNC de plus vers le cycle 28.
+Il coupe DE à 32. Ce HSYNC mal placé expliquerait les couleurs perdues chez troed et l'image décalée sur le téléviseur de ljbk
+[F] ; un relevé de HSYNC sur un vrai ST le dirait. Sur STE, la ligne de 14 octets n'a que le modèle pour source [D].
+
+Non porté : un retour en basse résolution à 56 ou après redessine la ligne suivante dans le modèle. ljbk note seulement qu'il ne faut
+pas être en haute résolution à cette date.
+
+Les programmes restent locaux, `06-GLUE-overscan/` et `02-Hardscroll/`. Les `GLB` attendent l'arrêt du moteur du lecteur et ne partent pas
+sous EmuTOS : il leur faut les TOS 1.62 et 1.04 UK.
+
+| Archive | SHA-256 |
+|---|---|
+| `p75784/HARD162E.zip` | `e3f128bca3e8a522418c2be4fd2ab67392f16f1f6235856866b78ba98daec6d6` |
+| `p76062/H162_STE.zip` | `0671600577d2d2dca8de1b73e6294d391517826db7facb868125b248149cdb67` |
+| `p76101/HSTELAST.zip` | `04cdf199ae174e555d8e674675d4b57e2e3385a2b233da3d36baacb449bfac10` |
+| `p76123/LINE0STE.zip` | `1cf76062a7a18e8c501c7e95942132f7a54407454cae65d2617553c7cdab7c8d` |
+| `p79151/GL_LB.zip` | `768aacb231fcf249cc484121afe0f436d49832e0f02f52fa48e6fcd1993af8d2` |
+| `p74464/FULLTEST.zip` | `ee2c6b7f814899c0712ffc555e4928fa49e7e0edc5cf93819087b9e91ec69a91` |
+| `p235779/synclin0.zip` | `2391864c364c0825d0e18a47a47611ade88f8a5455032145a0128120d4da979b` |
+| `p235815/1040STF_REVC_PAL_sync_switches.xls` | `c5ef9c27737713e88315f7381347092929b057d81abd036cf9ae0b9c810a5808` |
+| `p235953/DSC_0256.jpg` | `e8cda7074e4ac0769951c866476cf52b1f4026dbc4dca6afcc0e8a9a26f19750` |
+
+### HSYNC manqué
+
+[A] rapporté, ljbk, STF, 5 novembre 2006 ([p77987](https://www.atari-forum.com/viewtopic.php?p=77987#p77987)) : la bascule
+d'Enchanted Land, haute résolution puis 50 Hz au pixel 381 de son échelle, vers le cycle 464. Il trouve le même résultat dans ses
+deux états de réveil. Comparé au modèle GSTMCU ([D] `gstmcu.v @ 4a6db7cc`, impulsion de 448 à 464) et à NeoST :
+
+| Cas | ljbk | Modèle | NeoST |
+| --- | --- | --- | --- |
+| Droite fermée, une bascule | ligne suivante vide, 0 octet | 0 | 0 |
+| Droite fermée, bascule répétée | vide, normale (160), vide | vide, normale (160), vide | comme ljbk depuis le 2026-12-30, vides avant |
+| Droite ouverte, une bascule | 204, puis 256 en noir | 460 d'un seul tenant (204 + 256) | 460 depuis le 2026-12-30, 412 avant |
+| Droite ouverte, bascule répétée : troisième ligne | visible, 212 octets | visible, 160 | visible, 160 |
+
+Les trois premiers cas sont codés, le dernier garde l'écart. Sur la bascule simple, le relevé et le modèle s'accordent ; ils ne
+divergent que sur la dernière ligne du tableau, où ljbk garde DE ouvert depuis le cycle 464 de la ligne d'avant. Avec un retour en basse résolution à 468 ou après, le modèle change :
+244 octets si la droite est ouverte, et des lignes vides à chaque répétition.
+
+**Fenêtre de retour sur STF** ([A] rapporté, ljbk, 30 septembre 2006, [p75800](https://www.atari-forum.com/viewtopic.php?p=75800#p75800)) :
+pose au pixel 381 au plus tard, retour au pixel 385 au plus tôt ; deux couples de bascules y arrivent sans `nop`, trois avec un, quatre avec deux.
+Avec 293 au cycle 376, cela fait une pose jusqu'à 464 et des retours de 468 à 480, tous à 256 octets : le compte tombe juste. Le modèle du STE
+n'accepte que 463 à 467. NeoST prend donc une fenêtre par machine. Aucun relevé sur STE. ljbk cherchait la bascule d'Enchanted Land, et le jeu
+la fait bien dans NeoST : trois lignes en 6 000 trames depuis le démarrage, passées de 226 à 228 octets, même image finale.
+
+### CS et LOAD du Shifter sur un vrai ST
+
+[A] ijor, analyseur logique sur un ST, 24 août 2016 ([p300174](https://www.atari-forum.com/viewtopic.php?p=300174#p300174),
+`12-MMU/p300174/WrShifter-Cs.png`, SHA-256 `9893522c92054635ce3b684473c3181126dcd1b8f578ec6c0755ed87eb507b9d`), écriture du CPU dans le Shifter. Fronts relus sur
+l'image, à 1 ns par pixel environ, contre le modèle du STE ([D] `gstmcu` et `gstshifter @ 4a6db7cc`, CS relevé sur douze écritures, l'encre sur onze) :
+
+| Depuis la montée de LOAD | Vrai ST | Modèle du STE |
+| --- | --- | --- |
+| Chute de CS | 90 ns, 2,9 périodes de 32 MHz | 3 |
+| Montée de CS | 218 ns, 7,0 périodes | 7 |
+| La résolution change dans le Shifter | non visible aux broches | 9 |
+| La palette change dans le Shifter | non visible aux broches | 4 |
+
+- **Aux broches, ST et STE sont à la même date.** CS et LOAD sortent tous deux de la MMU, donc l'état de réveil n'y change rien. Le
+  circuit relevé par ijor le confirme : CS remonte sur le 16 MHz, sans attendre le CPU
+  ([p300037](https://www.atari-forum.com/viewtopic.php?p=300037#p300037), `Mmu-Cmpcs.jpg`, SHA-256 `423cae700afa631afc0c241a502b452b7125e9e279abba7cb29dbbbece6d1f6c`).
+- **La palette est un verrou transparent** ([D-schéma] ijor, [p378737](https://www.atari-forum.com/viewtopic.php?p=378737#p378737)) :
+  la couleur passe dès la chute de CS, cinq périodes avant une résolution écrite au même créneau.
+- **Le retard propre au STF reste [F].** NeoST date la résolution 2 périodes plus tard que sur le STE, soit 11 après LOAD. Ce choix vient
+  de démos filmées sur de vrais ST. Il faudrait donc 4 périodes (125 ns) dans la puce. Or ijor y compte une dizaine de portes
+  ([p299888](https://www.atari-forum.com/viewtopic.php?p=299888#p299888)), et la fiche Ricoh 5GH donne 1,5 ns par porte
+  ([B] n° 86-01, 1er janvier 1986, p. 3-73, SHA-256 `87ab9a33…9ef1b9`), soit une demi-période. Les deux ne s'accordent pas. Un relevé de
+  broches ne suffira pas à trancher : il faut les pixels d'un STF après une bascule datée.
+- **DE → LOAD** : 3 à 6 cycles selon l'état de réveil, d'après Steven Seagal sur les tracés de Dio
+  (cité en [p336050](https://www.atari-forum.com/viewtopic.php?p=336050#p336050)).
 
 ## Attente du MFP sur STFM
 

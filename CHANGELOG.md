@@ -6,8 +6,45 @@ l'ordre inverse. Version courante : **0.8.0**.
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
 
-## 0.8.0 — Mesures de vrais Atari : Falcon, Mega STE et 68000 (2026-12-29)
+## 0.8.0 — Mesures de vrais Atari : Falcon, Mega STE et 68000 (2026-12-30)
 
+- **Falcon, bus du COMBEL (2026-12-30)**. La netlist de la puce, publiée par ijor, est maintenant simulée (`tools/combel_sim.cpp`). Elle fixe
+  l'attente du PSG, du SCC, de l'horloge et du MFP, la durée des erreurs de bus et l'état de `$FF8007` au reset. Le bit 3 de ce registre
+  coupe le blitter. [Résultats et limites](docs/COMBEL_NETLIST.md).
+- **Falcon, VBL et base vidéo (2026-12-30)**. La VBL tombe au début de la synchro verticale (VSS), et non plus au VBB. La base écrite
+  avant la première ligne affichée vaut pour l'image en cours. [Preuves](docs/COMBEL_NETLIST.md#base-vidéo-et-interruptions).
+- **Falcon, `$FF9200` (2026-12-30)**. L'écriture d'un octet ne lève plus d'erreur de bus : le COMBEL la décode comme la lecture.
+- **Falcon, enregistrement audio (2026-12-30)**. Le DMA d'enregistrement écrit toujours des mots de 16 bits, même quand la lecture est en 8 bits.
+- **TT (2026-12-30)**. `$FF9000` déplace la cartouche en `$D80000`, comme sur STE. `$FF8609` garde ses 8 bits.
+- **TT et Mega STE, SCU (2026-12-30)**. Le premier registre général vaut 0 à la mise sous tension, et les bits 0 inutilisés se relisent
+  comme Atari les décrit.
+- **Mega ST et Mega STE, horloge et décodage (2026-12-30)**. Lire ou écrire l'horloge attend le signal E du 68000, comme les ACIA.
+  Sur Mega STE, écrire `$FF9200`, `$FF9210` ou `$FF9220` provoque une erreur de bus, comme sur STE : même puce, d'après
+  les vecteurs de test d'Atari et les schémas.
+- **STE et Mega STE, adresse DMA (2026-12-30)**. `$FF8609` garde ses 8 bits ; un DMA disque au-delà de 4 Mo se perd au lieu de
+  revenir en bas de la RAM. Les autres registres du GSTMCU se relisent comme l'attendaient les tests d'Atari.
+- **STE, scroll fin (2026-12-30)**. Relire `$FF8265` recale le préchargement de la ligne sur le décalage lu, comme le veut
+  le plan du GSTMCU. Cela met fin, par exemple, au mode 336 pixels.
+- **ST et STE, ligne de 14 octets (2026-12-30)**. Une bordure gauche ouverte puis refermée trop tard donne une ligne noire de
+  14 octets, comme sur les STF de ljbk et de troed ; NeoST en comptait 186. [Relevé](docs/ATARI_FORUM_MESURES.md#la-ligne-de-14-octets-et-le-classeur-de-2013).
+- **ST et STE, couleur 0 en haute résolution (2026-12-30)**. L'encre change une période après la chute de CS, et non à la fin du créneau :
+  4 périodes de 32 MHz plus tôt, soit environ 3 pixels, dans les seules lignes de résolution mêlée. [Relevé](docs/ATARI_FORUM_MESURES.md#cs-et-load-du-shifter-sur-un-vrai-st).
+- **ST et STE, HSYNC manqué (2026-12-30)**. Bordure droite ouverte, une impulsion haute résolution sur le HSYNC prolonge la lecture sur une ligne
+  noire : 204 + 256 octets, comme sur le STF de ljbk ; NeoST en comptait 226 + 186. [Relevé](docs/ATARI_FORUM_MESURES.md#hsync-manqué).
+- **Falcon, doublement des lignes en cours de trame (2026-12-30)**. NeoST ne lisait `$FF82C2` bit 0 qu'au début de la trame. Le plasma
+  d'Enraged, qui double le haut de l'écran puis arrête, est maintenant centré comme sur un vrai Falcon ;
+  le carré bleu de Chaos A.D. n'est plus écrasé.
+- **Version web, Enraged (2026-12-30)**. La démo d'Avena et Digital Chaos (1995) rejoint la liste, archive d'origine inchangée.
+- **Falcon, démos figées (2026-12-30)**. Warum et Autowaschen Verboten ne perdent plus de mot vers le DSP. Knockout
+  avance de nouveau aussi. Le corpus des démos rejoint le palier complet.
+- **Banc des lignes truquées (2026-12-30)**. `tools/check_ljbk_lines.py` rejoue les programmes de ljbk et juge 174 verdicts, tirés de ses
+  relevés sur STF et de ceux de MiggyMog sur STE.
+- **Disquette (2026-12-30)**. READ TRACK rend `$14` pour le premier octet de synchro, comme les disquettes relevées ; quatre
+  synchros de suite cachent l'ID d'un secteur, sept le montrent.
+- **Fiches relues (2026-12-30)**. MFP, YM2149, HD6301, Shifter et FIFO DMA : plusieurs hypothèses remplacées par la fiche d'origine
+  ou un schéma relevé sur la puce.
+- **libretro, `.gemdos` (2026-12-30)**. Le cœur ouvre un dossier `.gemdos` ou son archive comme disque dur GEMDOS.
+  [Mode d'emploi](docs/LIBRETRO.md).
 - **Windows : rasters à 8-30 images par seconde (issue n° 49, 2026-12-29)**. Huit traces de diagnostic relisaient l'environnement de
   l'hôte pendant l'émulation, à chaque écriture de palette ou de synchro, à chaque ligne ou trame. Sous Windows, ce coût croît avec
   le nombre de variables. Elles le lisent une fois. Reproduit sur Mac avec 1 000 variables : 94 images par seconde avant, 552 après,
@@ -62,9 +99,11 @@ l'ordre inverse. Version courante : **0.8.0**.
   compare les lectures par octet, mot et long du compteur sur Falcon.
 
 - **Falcon, flux de mots vers le DSP (2026-12-29)**. Le recouvrement entre
-  deux écritures successives tient compte de la lecture en cache. DSPBench
-  3.0b atteint 2,347 Mo/s en émission et 2,735 Mo/s en réception. Le format
-  112 conserve la fraction de cycle entre deux paires. [Essais et limites](docs/PERFORMANCE.md#flux-séquentiel-de-mots-vers-le-dsp).
+  deux écritures successives tient compte de la lecture en cache. Le recalage
+  à 2,5 horloges par paire a été retiré le 30 décembre : trop rapide, il perdait
+  un mot et figeait Warum et Autowaschen Verboten. À 2 horloges, DSPBench 3.0b
+  donne 2,278 Mo/s en émission (2,343 sur Falcon) et 2,735 Mo/s en réception.
+  Le format 112 garde son octet, désormais inutilisé. [Essais et limites](docs/PERFORMANCE.md#flux-séquentiel-de-mots-vers-le-dsp).
 - **Banc différentiel du DSP (2026-12-29)**. Une exécution isolée retrouve
   désormais la trace obtenue en série. L’option `--tos-bcr` reproduit le
   réglage initial du registre d’attente par les chargeurs de TOS 4.04.

@@ -229,14 +229,14 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 
 - **Falcon030** (2026-11-28). Profil 68030, ST-RAM de 1, 4 ou 14 Mio, straps et contrôle de bus. Quatre balayages de lectures MMIO confrontés aux relevés matériels. NVRAM conservée dans la configuration de bureau, RTC et VIDEL. GPIP2 = IRQ de l'ACIA MIDI, blitter à 16 MHz selon le bit 2 de `$FF8007` (2026-12-04, [B]). TOS 4.02 et 4.04 atteignent le bureau GEM sans disque et réagissent à la souris. [Configuration et relevés](FALCON_BRINGUP.md)
   - Cycles de bus du 68030 (2026-12-04) : port de 16 bits, cycle asynchrone de 4 horloges en ST-RAM ([B] Service Guide § 2.1.4), ROM en 5 pour les données et 4 pour le code à 16 MHz, E/S en 4 ([A] minimum mesuré pour le VIDEL, [F] extrapolation aux autres périphériques avant attentes propres) ; BRA en 6 horloges et remise du cache de données dans la table de Moira ([B] MC68030 UM § 11.6.15, § 11.4), sauf aux queues nulles des tableaux fea et fiea (format complet de l'extension ; `#,(d16,An)`, `#.L,(An)`, `#.L,-(An)` derrière un immédiat, 2026-12-05, § 11.6.1-11.6.2) ; chaque opérande compte pour lui-même, MOVEM et CMPM compris (2026-12-05, § 7.2.3) ; la boucle de calibrage d'Entracte (EXA) passe, forgée dans `tools/run_bus030_bench.py` ; MOVE et MOVEA au tableau du 68030 (2026-12-10, § 11.6.1 et 11.6.6, `Moira::moveCache030`), puis les autres familles courantes, les décalages et MOVEM (2026-12-27, § 11.6.1 à 11.6.16), multiplications et divisions aux maxima du manuel, MUL.W à 27 horloges ([F]), port hôte du DSP à 16 MHz, lecture en trois horloges par octet et écriture en cinq puis quatre horloges ([F]) ; rafales du VIDEL et rafraîchissement de la DRAM sur les accès physiques du 68030 à la ST-RAM, ROM à cinq horloges par mot de données, MOVEM au tableau du 68030 et durées du 68881/68882 (2026-12-26, `src/io/FpuTiming.hpp`) ; partage de la ST-RAM selon la loi relevée au Saleae sur un Falcon ([A], 2026-12-28, `src/core/FalconRam.hpp`), ST-RAM et ROM en 4 horloges à 8 MHz ; recouvrement de deux instructions en cache après une écriture ([B] § 11.3.4 et 11.5, 2026-12-28, `src/core/Overlap030.hpp`) ; juges du fer GEMBench 6 (`tools/run_gembench.py`), CoreMark (`tools/run_coremark.py`) et NemBench (`disks/etalons/nembench/`). [Modèle et banc](FALCON_BRINGUP.md#cycles-de-bus-du-68030)
-- **Falcon de série, port DSP 16 bits** (2026-12-11). DSPBench 3.0b atteint 2,337 Mo/s en émission depuis la ST-RAM et 2,748 Mo/s en réception. Après recalage le 29 décembre, les débits passent à 2,347 et 2,735 Mo/s. Le banc d’intégrité vérifie chaque mot reçu. [Mesures](PERFORMANCE.md#flux-séquentiel-de-mots-vers-le-dsp)
+- **Falcon de série, port DSP 16 bits** (2026-12-11). DSPBench 3.0b atteint 2,337 Mo/s en émission depuis la ST-RAM et 2,748 Mo/s en réception. Depuis le 30 décembre, 2,278 et 2,735 Mo/s : le recalage du 29 perdait un mot dans Warum. Le banc d’intégrité vérifie chaque mot reçu. [Mesures](PERFORMANCE.md#flux-séquentiel-de-mots-vers-le-dsp)
 - **DFB1 pour Falcon030** (2026-12-11). Profil 68030 à 50 MHz, SDRAM locale de 64 ou 128 Mio, port DSP de 8 bits et bus carte mère séparé. Sélection dans le menu des modèles ou par `--falcon-cpu dfb1`. EmuTOS 512 Kio détecte la mémoire de la carte. [Configuration et limites](FALCON_BRINGUP.md#falcon030-avec-dfb1-à-50-mhz)
 - **Falcon030 + 68040 générique** (2026-12-05) : `--falcon-cpu 68040|68lc040`, `--falcon-cpu-mhz 16|32`, `falcon_cpu=` et `falcon_cpu_mhz=` de `neost.cfg` (GUI sans contrôle). Processeur nu, **pas une carte réelle** (ni Afterburner040 ni CT60) : 68040 de Moira (non cycle-exact), DSACK 32 bits et découpe vers le bus de 16 bits ([B] M68040UM § 7.2, durées [F]), espace de 32 bits avec RAM rapide en `$01000000` (`--tt-ram`) et image `$FFxxxxxx`, access error format `$7` reprise par relance, MMU 040, FPU intégrée (FSIN au vecteur 11), caches absents (cohérence parfaite, [F]), état v88. EmuTOS 512k démarre jusqu'au bureau (`_CPU` 40, `_FPU` `$00080000`, RAM rapide dans `ramtop` et `Mxalloc`, même jarre qu'Hatari `--cpulevel 4`) ; TOS 4.04 s'arrête sur son premier `PMOVE`. Juge : `tools/run_falcon040.py`. [Guide et limites](FALCON_BRINGUP.md#falcon-à-68040-générique)
 - **Falcon030, VIDEL** (2026-12-04) :
   - En ST haute sur moniteur monochrome, première demande mémoire 104 horloges de 16 MHz avant DE ([A] [mesure sur 28 603 lignes](BUS_FALCON_MESURES.md#dates-des-demandes), 2026-12-28).
   - Puce par instance (`core/Videl.cpp`) sur toute la plage `$FF8200-$FF82FF` et la palette `$FF9800` : base et compteur vidéo lisible et inscriptible, `$FF820A`, LOF, LWD, palette ST 12 bits (octet répliqué, [B] MC68030 UM table 7-5), `$FF8260` qui recharge LWD et VMD, défilement fin `$FF8264/65`, SPSHIFT, HHT…HEE, VFT…VSS, VCO, VMD, HHC et VFC suivant le faisceau.
   - Image : 1, 2, 4, 8 plans, 16 bits RGB565 et overlay RGB555 + X ([B] Toolkit Video.1), palette ST ou Falcon selon le dernier registre écrit, banque de 16 couleurs (bordure à l'entrée 0, [D] Falcon_MiSTer), lignes doublées, entrelacé, bordures d'après HBE/HBB/HDB, VCO bit 8 et VBE/VBB/VDB (aucune en mono), moniteurs VGA, RGB, TV et mono (bit 5 d'overlay en true color, [B] Toolkit Hardware.12) ; synchro externe relue (`$FF820A` bit 0, SPSHIFT bits 5-6), horloge externe sans genlock = image noire. True color sur VGA : pixel de 2 horloges, 1 si VMD bit 3 ([D] Falcon_MiSTer, « 124 Beers Later »).
-  - Cadence : cycles par ligne et lignes par trame tirés de HHT, VFT, VCO et de l'horloge (25,175 MHz ou quartz du bus) ; HBL, Timer B (DE) et VBL suivent les lignes du VIDEL, la VBL au VBB, avant le rechargement du compteur vidéo au repli du compteur vertical (2026-12-09) ; chaque ligne est rendue à la fin de son DE.
+  - Cadence : cycles par ligne et lignes par trame tirés de HHT, VFT, VCO et de l'horloge (25,175 MHz ou quartz du bus) ; HBL, Timer B (DE) et VBL suivent les lignes du VIDEL, la VBL à VSS, la base prise à la première rafale de la trame (2026-12-30) ; chaque ligne est rendue à la fin de son DE.
   - Balayage : palette rejouée au pixel pendant le DE, mode de ligne (profondeur, palette ST ou Falcon, banque, LWD, défilement fin) latché au début du DE, pas de ligne selon le mode de chaque ligne et LOF pris en fin de ligne ; bordures haute, basse et latérales peintes à la fin de la trame au pixel daté (cas « raster » de `run_falcon_video.py`). HHT, HDB, horloge et largeur de pixel pris au début de chaque ligne (2026-12-04, cas « HHT and VMD written mid-frame ») ; HBE, HBB (fenêtre visible, noire au-dehors) et LWD (durée du DE) latchés à chaque ligne, VDB/VDE (ligne affichée : Timer B, rendu, compteur), VBB/VBE (ligne effacée) et VFT (fin de trame) comparés au début de chaque ligne (2026-12-05, cas « vscan », [D] Falcon_MiSTer) ; VMD bits 0-1 à la trame, VSS et HSS sans effet [F].
   - Retard HDB → DE du VTG Cook Book d'Atari ([B]) : DE = LWD dans les tables de TOS 4.04 ; banque de couleurs sous 8 plans et polarité mono par le bit 0 ([B] spécification A5).
   - Selftest par table sur les modes de TOS 4.04 (`tests/videl_logic.cpp`) ; banc `tools/run_falcon_video.py` (modes posés par Setscreen, image comparée à la vérité terrain) ; [écarts avec Hatari](HATARI_DIVERGENCES.md).
@@ -311,6 +311,10 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 
 ## Vidéo (Shifter)
 
+- **HSYNC manqué, droite ouverte** (2026-12-30) : DE prolongé sur une ligne noire, 460 octets sur deux lignes, une ligne de plus en bas.
+  [A] rapporté sur STF, [D] sur STE. → `docs/ATARI_FORUM_MESURES.md`
+- **Ligne de 14 octets** (2026-12-30) : gauche ouverte en haute résolution, basse rendue entre 32 et 54, ligne noire de 14 octets.
+  [A] rapporté sur deux STF, [D] sur STE. Banc `tools/check_ljbk_lines.py`. → `docs/ATARI_FORUM_MESURES.md`
 - **Busdisplay CPU** (2026-11-15) : les lectures vidéo de RAM absente consultent
   l’historique des mots CPU à la date de chaque LOAD, au lieu du mot de fin de
   ligne. Corrige les rayures d’Ika I Compofylla. Historique sérialisé, format
@@ -1240,6 +1244,9 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   `Joy_GetStickAnalogData`) : plage `$04`-`$43` (neutre `$24`), axes manette hôte
   (stick gauche GLFW, conversion REALSTICK exacte `MIN + (upos>>8)/4`) avec REPLI
   numérique façon « mode clavier » Hatari (gauche/haut → `$04`, droite/bas → `$43`).
+  [D] La plage et le repli viennent d'Hatari. [B] Schéma STE C300780-001 rév. A f. 5 et ST-4081 f. 31-32 : chaque
+  axe est un monostable LM556, chronométré par un compteur de 8 bits à 500 kHz qui relance l'impulsion à chaque tour.
+  Un joystick numérique n'y touche pas : le repli est une commodité, pas le comportement de la carte.
   Lightpen : non supporté (0 + bus error octet), fidèle à Hatari. Validé par mini-ROM
   (3 fautes attendues prises, `$FF9201`/mot sans faute, paddle `$24`→`$43` sous
   `--joy 0x08`, identique Moira/Musashi) + étalons inchangés.
@@ -1282,6 +1289,8 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 
 ## Disquette (FDC WD1772 + DMA)
 
+- **Synchros du WD1772** (2026-12-30) : READ TRACK rend `$14` pour le premier octet de synchro ; quatre synchros de suite cachent
+  l'ID d'un secteur, sept le montrent. → `docs/HATARI_DIVERGENCES.md`
 - **Recherche de secteur**. [B] WD1772-02, Handbook 1986 (`7d66246a…`),
   p. 1-35 et 1-36. Sans ID valide, les commandes de type II attendent cinq
   impulsions d’index avant RNF. Le banc `fdc_written_marks_logic.cpp` compte
@@ -3058,6 +3067,7 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
 
 ## Frontend & outillage
 
+- **libretro, `.gemdos`** (2026-12-30) : dossier `.gemdos`, ou son archive, ouvert comme disque dur GEMDOS. → `docs/LIBRETRO.md`
 - **Modèles en un clic** (2026-12-09, `core/MachinePresets`) : menu de la barre d'outils du GUI
   et liste « Model » de la page web — 520 ST, 1040 ST, Mega ST, 520 STE, 1040 STE, Mega STE,
   TT030, Falcon 030, Falcon 040 (68040 à 32 MHz) ; modèle, RAM, RAM rapide, processeur, moniteur et ROM

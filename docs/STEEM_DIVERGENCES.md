@@ -31,7 +31,7 @@ Constats d'agents, vérifiés dans les deux codes seulement quand c'est dit. Ord
 | VBL en monochrome | levée avec la HBL (`glue.cpp:2182`), RTL aussi | 64 ou 68 cycles plus tard | banc GSTMCU en 71 Hz, puis mesure |
 | Phase du Shifter d'une trame à l'autre | gardée (`glue.cpp:1325`), RTL aussi | gardée sur STE (2026-12-12) et sur ST (2026-12-13) | réglé : Omega Demo filmée sur un ST ; reste le Shifter arrêté |
 | Haute résolution tenue 16 cycles sur STF, de 0 à 16 | deux mots perdus | sort du modèle du Shifter (2026-12-13) | capture de *Death of the Left Border* |
-| Lecture de `$FF8265` | change NOSCROLL (`ior.cpp:132`), RTL aussi | sans effet | [B] ST-4081 f. 10 ; lecture sur un STE |
+| Lecture de `$FF8265` | change NOSCROLL (`ior.cpp:132`), RTL aussi | idem depuis le 2026-12-30 | [B] ST-4081 f. 3 et 10 |
 | Base vidéo écrite aux cycles 0 à 64 de la ligne 0 | prise en compte, Hatari aussi | perdue pour la trame (NeoST seul) | banc GSTMCU |
 | Vecteur MFP pendant l'IACK | lu à + 12 cycles | lu à + 0 | [B] MK68901 p. 9 ; [protocole IACK](MFP_IACK_MEASUREMENT.md) |
 | `STOP` qui efface S : PC empilé | STOP + 4, Hatari aussi | STOP + 2 (Moira) | banc fx68k ; *Audio Sculpture* |

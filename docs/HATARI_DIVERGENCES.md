@@ -448,8 +448,9 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp` ≙ `ShifterFrame.Freq/
   reniflage de PC, non portable, média absent) ; rendu med 640 natif dans une trame mixte
   (buffer 416, réduction ×2 documentée). Les deux hacks Closure (WS2, STE) sont remplacés par
   une fenêtre de cycles le 2026-12-05 (§ Écarts voulus, « Closure : ligne stabilisée en haute »).
-- **Shifter arrêté (res 3), incertitudes** · ouvert [F] · basse · 2026-10-20 — noir franc ou
-  couleur 0 ; lecture OCTET de `$FF8261` (alias complet conservé) ; trick sur STE (modèle STF
+- **Shifter arrêté (res 3), incertitudes** · ouvert [F] · basse · 2026-10-20 — l'arrêt lui-même est établi sur ST :
+  les deux bits à 1 ferment les trois portes de l'horloge pixel ([D-schéma] ijor, Shifter de STFM relevé sur la puce,
+  Atari-Forum p333893). Restent : noir franc ou couleur 0 ; lecture OCTET de `$FF8261` (alias complet conservé) ; trick sur STE (modèle STF
   appliqué, comme Hatari) ; persistance du décalage aux trames suivantes (TODO
   `video.c:1915` ; NeoST garde la trame courante, comme Hatari). Non modélisés : pixels noirs
   pendant un arrêt bref, résolution Shifter ≠ GLUE (0/1/2) au rendu, géométrie de trame à
@@ -467,6 +468,13 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp` ≙ `ShifterFrame.Freq/
 
 ### Écarts voulus — ne pas réaligner
 
+- **HSYNC manqué, droite ouverte** · voulu [A] rapporté · 2026-12-30 — haute résolution posée avant HSYNC, rendue pendant : DE continue sur la
+  ligne suivante, noire, 460 octets en tout (ljbk, STF, et modèle GSTMCU). [D] Hatari `video.c:2667-2841 @ f0736b24`, lu, non exécuté :
+  226 + 186. Bascule répétée, droite fermée : une ligne vide sur deux, et non toutes. [Relevé](ATARI_FORUM_MESURES.md#hsync-manqué).
+- **Ligne de 14 octets** · voulu [A] · 2026-12-30 — gauche ouverte en haute résolution, basse rendue entre 32 et 54 :
+  14 octets et une ligne noire, relevés sur deux STF. [D] Hatari garde 186 octets (`video.c:2244-2438 @ f0736b24`, lu, non
+  exécuté). La règle ne vaut que si la haute résolution était tenue jusque-là : une stabilisation moyenne/basse aux mêmes cycles laisse
+  la gauche ouverte (Closure, No Cooper). [Relevé](ATARI_FORUM_MESURES.md#la-ligne-de-14-octets-et-le-classeur-de-2013).
 - **Neuf lignes de fond au-dessus de la bordure haute ouverte** · voulu [A] · 2026-12-11 —
   Le test vertical OSSC de DHS observe neuf lignes de fond sur STfm et STE, zéro dans la
   capture Hatari de 2017. Le rendu PAL de NeoST inclut les écritures de palette du début
@@ -524,7 +532,8 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp` ≙ `ShifterFrame.Freq/
   Pacemaker 1 Mo, Just Musix 2, More or Less Zero, Cernit Trandafir, Double Rez Trouble, E605,
   Stardust, Eliminator ; 452 captures sur 12 000 trames) : 0 image changée ; Obsession et
   Pacemaker écrivent `move.w #1,$FF8264` puis `clr.b $FF8264` 16 à 20 cycles plus tard.
-  `scroll_336_late` passe à `rtl`. [F] Une lecture ouvre aussi SCRLSEL : non modélisé.
+  `scroll_336_late` passe à `rtl`. Depuis le 2026-12-30, relire `$FF8265` recharge aussi NOSCROLL avec la valeur lue
+  ([B] mêmes feuilles : le verrou ne regarde pas R/W) ; Steem et le RTL font de même, pas Hatari.
 - **Instruction RESET sur STE** · voulu [B] · basse · 2026-11-12 — RESB efface aussi
   `$FF820F`, la base vidéo, et remet NOSCROLL à 1. [B] ST-4081 feuilles 10 et 12 (PA016/PA017,
   PC075…, PC085…, PC094…, PC102…) ; [D] `gstmcu.v:340,401-405 @ 4a6db7cc`. Hatari
@@ -798,6 +807,11 @@ Hatari (2 cycles bus), sans mesure physique.
 
 ### Écarts voulus — ne pas réaligner
 
+- **READ TRACK : premier octet de synchro** · voulu [A] · 2026-12-30 — NeoST rend `$14 $A1 $A1`, Hatari trois `$A1`
+  (`fdc.c:5445`, `FDC_ReadTrack_ST` @ 36a8acf0). Sur 26 images STX prises sur de vraies disquettes, aucun premier octet ne vaut
+  `$A1`. → `FIRST_SYNC_READ`, `Fdc.cpp`.
+- **Synchros en nombre anormal devant un ID** · voulu [A] rapporté · 2026-12-30 — sur une piste écrite puis relue, quatre synchros cachent
+  l'ID et sept le montrent (J. Louis-Guérin, « Atari Floppy Disk Copy Protection » rév. 1.4, § 4.6.5). → `WrittenTrack.cpp`.
 - **[D1] WRITE TRACK STX réinterprété** · assumé · moyenne — NeoST relit le flux MFM écrit et
   le rend aux lectures (`StxImage::reinterpretSaveTrack`, `StxImage.cpp` ;
   `Fdc::writeTrackStx`, `Fdc.cpp` : `$FE` → ID, `$FB/$F8` → données). Depuis le 2026-11-11 l'analyse est celle de la puce
@@ -1569,6 +1583,9 @@ en `$E00000` (`memory.c:1784`, cas IK+ dans `docs/CASE_STUDIES.md`).
   - `$FF8001` relu sur 4 bits (`REGISTER.PIN` : latches ID0-3, IDB4-7 à VSS) ; banque 0
     configurée « 11 » = 2 Mo (4081P18 : RS3 = 1 prend le chemin 2 Mo quel que soit RS2). Confirme
     le modèle Hatari « banque 1 calquée sur la banque 0 » : RS0/RS1 ne pilotent rien ;
+  - adresse DMA `$FF8609` sur 8 bits (feuille 16, et vecteurs d'Atari `COMB.PRN` : `$AA` écrit, `$AA` relu) ; Hatari en
+    garde 6, d'après un relevé sur STF. Au-delà de 4 Mo, le cycle DMA est perdu (feuille 19, porte PJ002) au lieu de
+    revenir à l'adresse 0 ; vaut aussi pour le Mega STE ;
   - pads `$FF9200-01`, `$FF9210-17`, `$FF9220-23` : acquittés en LECTURE seule
     (BUTR/PADR/PENR contiennent IRWZ) → toute écriture fait bus error (`Bus::wrStePads`,
     `Bus.cpp`) ;
@@ -1583,7 +1600,9 @@ en `$E00000` (`memory.c:1784`, cas IK+ dans `docs/CASE_STUDIES.md`).
     aussi appliqué au ST et au Mega ST d'après un document Atari (relevés de tiers du
     2026-11-11, `TODO.md` § 5) ;
   - son DMA : § 5, « Son DMA du STE d'après la netlist ».
-  Mega STE inchangé (aucune netlist de son décodage). Garde : `--bus-selftest` sur STE
+  Mega STE : le schéma rév. 2 f. 5 y place la même puce (U501, GSTMCU). Les écritures refusées en `$FF9200/10/20`, la
+  sélection des pads et le cycle `/VPA` de `$FFFC08-$FFFDFF` s'y appliquent depuis le 2026-12-30 ; `$FF8001` et
+  `$FF9000` restent à revoir. Garde : `--bus-selftest` sur STE
   (24 contrôles).
 - **Vecteurs reset `$0-$7` servis par la ROM** · voulu [D-netlist] · basse · 2026-11-11 — toute
   lecture CPU de ces 8 octets rend la ROM, [D] `gstmcu.v:189-195 @ 4a6db7cc` (`rvec` → /ROM2,
@@ -1970,6 +1989,9 @@ des adresses impaires. Référence matérielle : Zilog UM0109 (UM010902-0609) ; 
   l'ignore (`scu_vme.c:288-306 @ 36a8acf0`).
 - **SCU : IRQ1 logicielle** · voulu · basse — [B] spécification du SCU (techpubs) : le bit 0 de `$FF8E05` lève
   l'IRQ1, et `$FF8E07` est un registre propre.
+- **SCU : bits 0 câblés et GPR1 à 0** · voulu · 2026-12-30 — [B] spécification du SCU : bit 0 des masques et de `$FF8E0F` à 0, bit 0 de
+  `$FF8E03` à 1. GPR1 vaut 0 à la mise sous tension ; [C] TOS 3.06 (`$E00230`) y pose lui-même le bit 0. Hatari relit l'octet tel quel
+  et part de `$01` (`scu_vme.c:136` @ `36a8acf0`).
 - **SCU gardé au bouton reset** · voulu · 2026-12-27 — la seule entrée de remise à zéro du SCU est XPOR, la mise sous
   tension ([B] spécification du SCU, techpubs ; schémas TT f. 1 et 6, Mega STE f. 2 et 8 ; brouillon « TT Spec » du
   31 mars 1989, § 2.5). Masques et GPR survivent donc au bouton, et le TOS les reprogramme. Hatari efface les
@@ -2011,6 +2033,9 @@ adresses 2/3. Référence : Ricoh EK-086-9908.
 
 - **RP5C15 sur Mega seulement** · voulu · basse — la puce n'existe que sur Mega ; Hatari
   l'expose sur toute ST/STE.
+- **Attente de l'horloge E** · voulu [B] · basse — un accès à l'horloge est un cycle `/VPA`, au même coût que l'ACIA.
+  Mega STE : vecteurs de test d'Atari pour le 4081 (`COMB.PRN`, `$FFFC20` : `/RTCCS` = 0, `/VPA` = 0, `/DTACK` = 1).
+  Mega ST : schéma C100166 rév. 9 f. 1, la PAL U37 reçoit `/VMA` et ne rend pas `/DTACK`. Hatari n'ajoute rien.
 - **TEST/RESET en écriture seule** · voulu [B] · basse — Ricoh EK-086-9908 p. 7 réserve Eh/Fh à
   l'écriture : les commandes ne sont plus relues (zéro selon MAME, sans affirmation sur les
   bits flottants du bus réel) ; actions RESET conservées ; anciens octets d'archive gardés
@@ -2450,7 +2475,7 @@ l'épingle locale `36a8acf0`). Récit : `CHANGELOG.md`, 2026-12-04 ; ouvert : `T
 
 ### Écarts voulus — socle, bus, FDC (ne pas réaligner)
 
-- **[FS1] CPU à 8 MHz au reset** · voulu [B] — `$FF8007` vaut `$20` au reset, TOS passe
+- **[FS1] CPU à 8 MHz au reset** · voulu [B] — `$FF8007` vaut 0 à froid, son seul bit 6 survit au reset ([D] [netlist](COMBEL_NETLIST.md#registres)) ; TOS passe
   ensuite à 16 MHz (`Bus::resetFalconIo`). [B] DevDoc 1992-10-01 Hardware.10 (PDF p. 21) et
   Toolkit v1.1 Hardware.10 : « CPUCLK Set to 8MHz at reset, then set to 16MHz by TOS ».
   Hatari relit le bit 0 d'après sa fréquence configurée (`ioMemTabFalcon.c:139-154`).
@@ -2521,6 +2546,12 @@ l'épingle locale `36a8acf0`). Récit : `CHANGELOG.md`, 2026-12-04 ; ouvert : `T
   `36a8acf0`) : 250 663 Hz en PAL, +4,6 cents. Depuis le 2026-12-05 ; la sortie audio et la
   sonde de l'ADC du codec suivent la grille de CLK2 (`run_falcon_sound.py` la mesure à
   0,1 % près). [F] Broche SEL (23) du YM-3439 non suivie sur la f. 3.
+
+- **[FS12] Bus du COMBEL** · voulu [D], 2026-12-30 — attentes du PSG, du SCC, de l'horloge et du MFP, chien de garde de 16 ou 32 µs, blitter coupé
+  par le bit 3 de `$FF8007`, mode de bus STE sans faute immédiate, octet impair des ACIA fautif en écriture :
+  [netlist](COMBEL_NETLIST.md). Hatari n'a rien de cela.
+- **[FS13] Enregistrement toujours en 16 bits** · voulu [B], 2026-12-30 — `SDMA.TXT` et DevDoc de janvier 1993. Hatari écrit des octets quand
+  `$FF8921` est en mode 8 bits.
 
 ### Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`
 
@@ -2825,16 +2856,14 @@ carte, [B]) ; les valeurs des modes, des tables de TOS 4.04 reprises par EmuTOS 
   spécification de 1992) : l'unité vaut un pixel. « 124 Beers Later » (Trio) tourne sur le fer
   en true color avec VMD = 1 et HHT $C6 : seule cette règle donne 31,5 kHz. Hatari prend 4
   horloges et le diviseur 4 (15,7 kHz). Les modes true color VGA de TOS (VMD $4/$5) ne changent pas.
-- **[VD16] VBL au VBB, base rechargée au repli du compteur vertical** · voulu [B]/[D]/[C] —
-  `Videl::vblAtLine`, `Machine::scheduleFrameEvents`/`onHbl` (2026-12-09). La VBL tombe au
-  début de la première ligne où le compteur vertical atteint VBB (Falcon_MiSTer `03d7ec28`,
-  `falcon_videl.sv:97-98`, `:778`), donc avant le repli où le compteur vidéo est rechargé
-  depuis la base ([B] spécification 1992 § 4.2, « at the beginning of each frame ») ; repli
-  au début de la trame si le champ n'atteint pas VBB. Hatari `36a8acf0` donne la VBL au début
-  de la trame et rend l'image juste avant avec les registres du moment (`video.c:5041-5084`) :
-  base et défilement y restent d'accord, sans dater la VBL. [C] Sonolumineszenz et Electric
-  Night écrivent base, LOF et défilement fin dans la VBL pour l'image suivante
-  (`docs/CASE_STUDIES.md`). [F] Comparaison à la ligne NeoST, pas à la demi-ligne.
+- **[VD16] VBL à VSS, base prise à la première rafale** · voulu [B]/[D]/[C] — `Videl::vblAtLine` et `Videl::beforeFirstFetch`
+  (2026-12-30). Schémas : VINT du COMBEL vient de VSYNC. [Netlist](COMBEL_NETLIST.md#base-vidéo-et-interruptions) : front descendant,
+  et base chargée au premier VREQ qui suit. Hatari `36a8acf0` donne la VBL au début de la trame et rend l'image juste avant avec
+  les registres du moment (`video.c:5041-5084`). [C] Sonolumineszenz et Electric Night écrivent base, LOF et défilement
+  fin dans la VBL pour l'image suivante (`docs/CASE_STUDIES.md`). [F] Comparaison à la ligne NeoST, pas à la demi-ligne.
+- **[VD17] Lignes lues par mots longs en true color** · voulu [B]/[D], 2026-12-30 — la base ≡ 2 mod 4 affiche depuis le mot long qui la
+  contient. Hatari l'aligne sur 2 en 16 bits, sans source (`video.c:5185`).
+  [F] Le VIDEL reçoit aussi l'écriture de la base et pourrait jeter le premier mot : à filmer sur un Falcon.
 
 ## Annexe — où sont passées les anciennes sections
 
