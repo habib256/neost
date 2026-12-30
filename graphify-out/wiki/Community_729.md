@@ -1,32 +1,32 @@
 # Community 729
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Scan** (8 connections) — `src/gui/RomsWindow.cpp`
-- **rescan()** (4 connections) — `src/gui/RomsWindow.cpp`
-- **string** (2 connections)
-- **vector** (1 connections)
-- **dir** (1 connections) — `src/gui/RomsWindow.cpp`
-- **done** (1 connections) — `src/gui/RomsWindow.cpp`
-- **keyboard** (1 connections) — `src/gui/RomsWindow.cpp`
-- **roms** (1 connections) — `src/gui/RomsWindow.cpp`
+- **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
+- **fullH** (1 connections) — `src/gui/StScreenView.cpp`
+- **fullW** (1 connections) — `src/gui/StScreenView.cpp`
+- **h** (1 connections) — `src/gui/StScreenView.cpp`
+- **u0** (1 connections) — `src/gui/StScreenView.cpp`
+- **u1** (1 connections) — `src/gui/StScreenView.cpp`
+- **v0** (1 connections) — `src/gui/StScreenView.cpp`
+- **v1** (1 connections) — `src/gui/StScreenView.cpp`
+- **w** (1 connections) — `src/gui/StScreenView.cpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 677](Community_677.md) (1 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/RomsWindow.cpp`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

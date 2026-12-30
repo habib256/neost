@@ -1,25 +1,28 @@
 # Community 859
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **retro_vfs_volume** (4 connections) — `src/libretro/libretro.h`
-- **flags** (1 connections) — `src/libretro/libretro.h`
-- **kind** (1 connections) — `src/libretro/libretro.h`
-- **mount** (1 connections) — `src/libretro/libretro.h`
+- **Oracle** (7 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.bit()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.raw()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **left** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **state** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **value** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/ikbd_sci_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

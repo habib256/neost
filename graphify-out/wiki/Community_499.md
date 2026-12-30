@@ -1,6 +1,6 @@
 # Community 499
 
-> 17 nodes
+> 16 nodes
 
 ## Key Concepts
 
@@ -13,7 +13,6 @@
 - **.frameInProgress()** (4 connections) — `src/core/Machine.hpp`
 - **crosshair()** (4 connections) — `src/gui/BeamInspector.cpp`
 - **stColour()** (4 connections) — `src/gui/BeamInspector.cpp`
-- **Inspecteur du faisceau (`gui/BeamInspector`, `core/BeamInspect`)** (4 connections) — `DEV.md`
 - **App** (3 connections)
 - **resName()** (2 connections) — `src/gui/BeamInspector.cpp`
 - **Machine** (2 connections)
@@ -24,22 +23,21 @@
 
 ## Relationships
 
-- [Community 98](Community_98.md) (6 shared connections)
 - [Community 67](Community_67.md) (6 shared connections)
 - [Community 541](Community_541.md) (5 shared connections)
+- [Community 98](Community_98.md) (5 shared connections)
 - [Community 10](Community_10.md) (3 shared connections)
+- [Community 377](Community_377.md) (3 shared connections)
 - [Community 27](Community_27.md) (3 shared connections)
 - [Community 5](Community_5.md) (3 shared connections)
-- [Community 131](Community_131.md) (2 shared connections)
-- [Community 287](Community_287.md) (2 shared connections)
-- [Community 133](Community_133.md) (2 shared connections)
-- [Community 377](Community_377.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
 - [Community 13](Community_13.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
 - `src/core/DmaSound.hpp`
 - `src/core/Machine.hpp`
 - `src/core/YM2149.hpp`
@@ -48,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 25 (41%)
-- INFERRED: 36 (59%)
+- EXTRACTED: 24 (41%)
+- INFERRED: 34 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

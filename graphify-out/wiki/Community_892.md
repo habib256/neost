@@ -1,23 +1,26 @@
 # Community 892
 
-> 2 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **retro_set_video_refresh()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_video_refresh_t** (1 connections)
+- **Transistor** (5 connections) — `tools/combel_sim.cpp`
+- **drain** (1 connections) — `tools/combel_sim.cpp`
+- **gate** (1 connections) — `tools/combel_sim.cpp`
+- **pmos** (1 connections) — `tools/combel_sim.cpp`
+- **source** (1 connections) — `tools/combel_sim.cpp`
 
 ## Relationships
 
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 406](Community_406.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tools/combel_sim.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

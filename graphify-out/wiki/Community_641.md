@@ -1,35 +1,39 @@
 # Community 641
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **ArchState** (15 connections) — `src/core/Cpu68k.hpp`
-- **a** (1 connections) — `src/core/Cpu68k.hpp`
-- **busClock** (1 connections) — `src/core/Cpu68k.hpp`
-- **d** (1 connections) — `src/core/Cpu68k.hpp`
-- **halted** (1 connections) — `src/core/Cpu68k.hpp`
-- **irc** (1 connections) — `src/core/Cpu68k.hpp`
-- **ird** (1 connections) — `src/core/Cpu68k.hpp`
-- **pc0** (1 connections) — `src/core/Cpu68k.hpp`
-- **sr** (1 connections) — `src/core/Cpu68k.hpp`
-- **ssp** (1 connections) — `src/core/Cpu68k.hpp`
-- **stopped** (1 connections) — `src/core/Cpu68k.hpp`
-- **usp** (1 connections) — `src/core/Cpu68k.hpp`
+- **Then** (13 connections) — `src/gui/App.hpp`
+- **workstationHold()** (8 connections) — `src/gui/WorkstationSession.cpp`
+- **logText()** (3 connections) — `src/gui/WorkstationSession.cpp`
+- **function** (1 connections)
+- **Apply** (1 connections) — `src/gui/App.hpp`
+- **Model** (1 connections) — `src/gui/App.hpp`
+- **None** (1 connections) — `src/gui/App.hpp`
+- **Quit** (1 connections) — `src/gui/App.hpp`
+- **Rom** (1 connections) — `src/gui/App.hpp`
+- **State** (1 connections) — `src/gui/App.hpp`
+- **Stay** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 383](Community_383.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 608](Community_608.md) (3 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `src/gui/App.hpp`
+- `src/gui/WorkstationSession.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 18 (86%)
+- INFERRED: 3 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

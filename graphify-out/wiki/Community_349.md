@@ -1,13 +1,12 @@
 # Community 349
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
+- **.rdStePads()** (8 connections) — `src/core/Bus.hpp`
 - **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
-- **.rdStePads()** (7 connections) — `src/core/Bus.hpp`
 - **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
-- **.wrStePads()** (5 connections) — `src/core/Bus.hpp`
 - **Socle matériel (2026-12-04)** (5 connections) — `docs/FALCON_BRINGUP.md`
 - **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
 - **.rdFalconCfg()** (3 connections) — `src/core/Bus.hpp`
@@ -20,17 +19,18 @@
 
 ## Relationships
 
-- [Community 14](Community_14.md) (9 shared connections)
-- [Community 363](Community_363.md) (3 shared connections)
+- [Community 14](Community_14.md) (8 shared connections)
+- [Community 363](Community_363.md) (4 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
-- [Community 802](Community_802.md) (2 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 225](Community_225.md) (1 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
 - [Community 480](Community_480.md) (1 shared connections)
 - [Community 244](Community_244.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 670](Community_670.md) (1 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 21 (58%)
-- INFERRED: 15 (42%)
+- EXTRACTED: 19 (56%)
+- INFERRED: 15 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,11 +1,10 @@
 # Community 689
 
-> 10 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **Stage** (10 connections) — `src/WorkstationBoot.hpp`
-- **stepLabel()** (3 connections) — `src/gui/WorkstationSession.cpp`
 - **.label()** (2 connections) — `src/WorkstationBoot.hpp`
 - **Desktop** (1 connections) — `src/WorkstationBoot.hpp`
 - **EmuTos** (1 connections) — `src/WorkstationBoot.hpp`
@@ -18,16 +17,14 @@
 ## Relationships
 
 - [Community 556](Community_556.md) (3 shared connections)
-- [Community 608](Community_608.md) (1 shared connections)
 
 ## Source Files
 
 - `src/WorkstationBoot.hpp`
-- `src/gui/WorkstationSession.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

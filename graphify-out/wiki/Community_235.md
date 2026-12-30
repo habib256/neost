@@ -12,7 +12,6 @@
 - **extractZip()** (10 connections) — `src/util/Archive.cpp`
 - **gunzip()** (10 connections) — `src/util/Archive.cpp`
 - **listZip()** (9 connections) — `src/util/Archive.cpp`
-- **Débogage headless (l'outil n°1)** (9 connections) — `DEV.md`
 - **MemInStream** (8 connections) — `src/util/Archive.cpp`
 - **string** (8 connections)
 - **fail()** (7 connections) — `src/util/Archive.cpp`
@@ -29,6 +28,7 @@
 - **decodePng()** (3 connections) — `src/util/Archive.cpp`
 - **is7z()** (3 connections) — `src/util/Archive.cpp`
 - **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
+- **.SevenZip()** (2 connections) — `src/util/Archive.cpp`
 - *... and 18 more nodes in this community*
 
 ## Relationships
@@ -36,19 +36,18 @@
 - [Community 165](Community_165.md) (7 shared connections)
 - [Community 164](Community_164.md) (6 shared connections)
 - [Community 166](Community_166.md) (4 shared connections)
-- [Community 285](Community_285.md) (2 shared connections)
+- [Community 683](Community_683.md) (3 shared connections)
 - [Community 122](Community_122.md) (2 shared connections)
-- [Community 96](Community_96.md) (2 shared connections)
+- [Community 285](Community_285.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 67](Community_67.md) (2 shared connections)
-- [Community 304](Community_304.md) (2 shared connections)
-- [Community 683](Community_683.md) (2 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 711](Community_711.md) (1 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
+- [Community 123](Community_123.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
 - `extern/lzma/7zStream.c`
 - `extern/lzma/7zTypes.h`
 - `src/util/Archive.cpp`
@@ -56,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 108 (86%)
-- INFERRED: 18 (14%)
+- EXTRACTED: 106 (87%)
+- INFERRED: 16 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,34 +4,37 @@
 
 ## Key Concepts
 
-- **VideoWrite** (9 connections) — `src/core/VideoWriteLog.hpp`
-- **writesInLine()** (5 connections) — `src/core/BeamInspect.cpp`
-- **paletteAtLineStart()** (4 connections) — `src/core/BeamInspect.cpp`
-- **sortedByCycle()** (3 connections) — `src/core/BeamInspect.cpp`
-- **vector** (3 connections)
-- **array** (1 connections)
-- **pair** (1 connections)
-- **size_t** (1 connections)
-- **addr** (1 connections) — `src/core/VideoWriteLog.hpp`
-- **frameCycle** (1 connections) — `src/core/VideoWriteLog.hpp`
-- **pc** (1 connections) — `src/core/VideoWriteLog.hpp`
-- **value** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **CellRange** (13 connections) — `src/core/HeatMapView.hpp`
+- **summarizeRange()** (8 connections) — `src/core/HeatMapView.cpp`
+- **RangeSummary** (7 connections) — `src/core/HeatMapView.hpp`
+- **.cells()** (3 connections) — `src/core/HeatMapView.hpp`
+- **hi** (1 connections) — `src/core/HeatMapView.hpp`
+- **lo** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **valid** (1 connections) — `src/core/HeatMapView.hpp`
+- **anyTouched** (1 connections) — `src/core/HeatMapView.hpp`
+- **cells** (1 connections) — `src/core/HeatMapView.hpp`
+- **counts** (1 connections) — `src/core/HeatMapView.hpp`
+- **touched** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 728](Community_728.md) (3 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 46](Community_46.md) (5 shared connections)
+- [Community 60](Community_60.md) (2 shared connections)
+- [Community 551](Community_551.md) (2 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
-- `src/core/VideoWriteLog.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 22 (81%)
+- INFERRED: 5 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

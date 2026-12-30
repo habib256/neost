@@ -1,27 +1,32 @@
 # Community 780
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **CustomR** (6 connections) — `src/io/Ikbd.hpp`
-- **CR_AS_COLOR** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_AS_MONO** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_NONE** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_TRANSB2** (1 connections) — `src/io/Ikbd.hpp`
+- **main()** (7 connections) — `tools/combel_sim.cpp`
+- **verdict()** (5 connections) — `tools/combel_sim.cpp`
+- **timing()** (4 connections) — `tools/combel_sim.cpp`
+- **watchdog()** (4 connections) — `tools/combel_sim.cpp`
+- **blitter()** (3 connections) — `tools/combel_sim.cpp`
+- **faultMap()** (3 connections) — `tools/combel_sim.cpp`
+- **keyClock()** (3 connections) — `tools/combel_sim.cpp`
+- **registers()** (3 connections) — `tools/combel_sim.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 67](Community_67.md) (8 shared connections)
+- [Community 219](Community_219.md) (6 shared connections)
+- [Community 891](Community_891.md) (1 shared connections)
+- [Community 406](Community_406.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `tools/combel_sim.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 24 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

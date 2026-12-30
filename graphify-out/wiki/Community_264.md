@@ -1,33 +1,54 @@
 # Community 264
 
-> 7 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **BusMemory** (10 connections) — `src/core/PaintModel.hpp`
-- **Bus** (3 connections) — `src/core/PaintModel.hpp`
-- **Cpu68k** (3 connections) — `src/core/PaintModel.hpp`
-- **.read()** (3 connections) — `src/core/PaintModel.hpp`
-- **.BusMemory()** (3 connections) — `src/core/PaintModel.hpp`
-- **.flushed()** (1 connections) — `src/core/PaintModel.hpp`
-- **cpu_** (1 connections) — `src/core/PaintModel.hpp`
+- **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
+- **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
+- **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
+- **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
+- **.chainEntry()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.currentBasepage()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.procEntry()** (7 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::reapDead()** (7 connections) — `src/io/GemdosHd.cpp`
+- **ForcedHandle** (6 connections) — `src/io/GemdosHd.hpp`
+- **.effectiveState()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.freezeChildren()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.readByte()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
+- **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.currentPath()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::currentBasepage()** (4 connections) — `src/io/GemdosHd.cpp`
+- **.getValidFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 746](Community_746.md) (2 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
+- [Community 464](Community_464.md) (29 shared connections)
+- [Community 17](Community_17.md) (27 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 702](Community_702.md) (1 shared connections)
+- [Community 710](Community_710.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/PaintModel.hpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 79 (65%)
+- INFERRED: 43 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

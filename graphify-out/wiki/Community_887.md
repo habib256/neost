@@ -1,20 +1,22 @@
 # Community 887
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **PrecSave** (5 connections) — `src/io/SoftFloatFpsp.hpp`
-- **mode** (1 connections) — `src/io/SoftFloatFpsp.hpp`
-- **prec** (1 connections) — `src/io/SoftFloatFpsp.hpp`
+- **Run** (5 connections) — `src/io/Dsp56001.hpp`
+- **Normal** (1 connections) — `src/io/Dsp56001.hpp`
+- **Reset** (1 connections) — `src/io/Dsp56001.hpp`
+- **Stop** (1 connections) — `src/io/Dsp56001.hpp`
+- **Wait** (1 connections) — `src/io/Dsp56001.hpp`
 
 ## Relationships
 
-- [Community 49](Community_49.md) (3 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/SoftFloatFpsp.hpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 

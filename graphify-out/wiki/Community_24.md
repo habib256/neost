@@ -1,6 +1,6 @@
 # Community 24
 
-> 26 nodes
+> 30 nodes
 
 ## Key Concepts
 
@@ -13,6 +13,7 @@
 - **.updateRR3()** (10 connections) — `src/io/Scc.hpp`
 - **Scc::advanceSdlcRx()** (10 connections) — `src/io/Scc.cpp`
 - **.loadSyncFill()** (9 connections) — `src/io/Scc.hpp`
+- **.onBrgEvent()** (9 connections) — `src/io/Scc.hpp`
 - **.refreshRx()** (9 connections) — `src/io/Scc.hpp`
 - **.transmitAllowed()** (9 connections) — `src/io/Scc.hpp`
 - **.updateRR0Clear()** (9 connections) — `src/io/Scc.hpp`
@@ -25,22 +26,20 @@
 - **.updateRR0LatchOff()** (6 connections) — `src/io/Scc.hpp`
 - **.updateRts()** (6 connections) — `src/io/Scc.hpp`
 - **.setSyncInput()** (5 connections) — `src/io/Scc.hpp`
+- **.syncMatch()** (5 connections) — `src/io/Scc.hpp`
+- **.bisync()** (5 connections) — `src/io/Scc.hpp`
 - **.syncHuntLevel()** (5 connections) — `src/io/Scc.hpp`
-- **.breakStatusAllowed()** (4 connections) — `src/io/Scc.hpp`
-- **.intSourcesClear()** (4 connections) — `src/io/Scc.hpp`
-- **.syncPinLow()** (3 connections) — `src/io/Scc.hpp`
-- *... and 1 more nodes in this community*
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 625](Community_625.md) (38 shared connections)
-- [Community 818](Community_818.md) (29 shared connections)
-- [Community 139](Community_139.md) (25 shared connections)
-- [Community 452](Community_452.md) (7 shared connections)
-- [Community 670](Community_670.md) (6 shared connections)
-- [Community 814](Community_814.md) (2 shared connections)
+- [Community 625](Community_625.md) (42 shared connections)
+- [Community 818](Community_818.md) (30 shared connections)
+- [Community 139](Community_139.md) (28 shared connections)
+- [Community 670](Community_670.md) (8 shared connections)
+- [Community 452](Community_452.md) (5 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
 - [Community 541](Community_541.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 48 (27%)
-- INFERRED: 130 (73%)
+- EXTRACTED: 56 (29%)
+- INFERRED: 136 (71%)
 - AMBIGUOUS: 0 (0%)
 
 ---

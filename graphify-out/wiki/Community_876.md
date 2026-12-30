@@ -1,26 +1,27 @@
 # Community 876
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **How** (5 connections) — `tests/state_lost_logic.cpp`
-- **Eat** (1 connections) — `tests/state_lost_logic.cpp`
-- **Fail** (1 connections) — `tests/state_lost_logic.cpp`
-- **Throw** (1 connections) — `tests/state_lost_logic.cpp`
+- **Insn** (6 connections) — `src/core/DisasmNav.hpp`
+- **data** (1 connections) — `src/core/DisasmNav.hpp`
+- **len** (1 connections) — `src/core/DisasmNav.hpp`
+- **likely** (1 connections) — `src/core/DisasmNav.hpp`
+- **valid** (1 connections) — `src/core/DisasmNav.hpp`
 
 ## Relationships
 
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/state_lost_logic.cpp`
+- `src/core/DisasmNav.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

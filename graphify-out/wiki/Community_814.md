@@ -1,31 +1,31 @@
 # Community 814
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.refreshModemInputs()** (8 connections) — `src/io/Scc.hpp`
-- **.setDcdInput()** (4 connections) — `src/io/Scc.hpp`
-- **.setSdlcSink()** (4 connections) — `src/io/Scc.hpp`
-- **.setSerialSink()** (4 connections) — `src/io/Scc.hpp`
-- **function** (2 connections)
+- **case_halt_recovery()** (5 connections) — `tools/run_libretro.py`
+- **diagnostic_cartridge()** (5 connections) — `tools/run_libretro.py`
+- **case_megaste_coprocessor()** (4 connections) — `tools/run_libretro.py`
+- **restarts()** (1 connections) — `tools/run_libretro.py`
+- **ROM de diagnostic Atari, code superviseur à $FA0004.** (1 connections) — `tools/run_libretro.py`
+- **Un double bus fault arrête le MPU. STOP reste une instruction d'attente normale.** (1 connections) — `tools/run_libretro.py`
+- **Le CIR du 68881 répond à l'invité uniquement avec le socket peuplé.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 625](Community_625.md) (4 shared connections)
-- [Community 818](Community_818.md) (4 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 139](Community_139.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 222](Community_222.md) (3 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (59%)
-- INFERRED: 7 (41%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

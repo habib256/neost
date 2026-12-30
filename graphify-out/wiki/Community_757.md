@@ -1,78 +1,78 @@
 # Community 757
 
-> 81 nodes
+> 127 nodes
 
 ## Key Concepts
 
-- **cstdlib** (87 connections)
+- **cstring** (135 connections)
+- **cstdlib** (88 connections)
+- **Log.hpp** (65 connections) — `src/util/Log.hpp`
 - **Shifter.cpp** (63 connections) — `src/core/Shifter.cpp`
+- **Moira.cpp** (51 connections) — `extern/moira/Moira/Moira.cpp`
 - **VideoGlue.cpp** (39 connections) — `src/core/VideoGlue.cpp`
+- **YM2149.cpp** (33 connections) — `src/core/YM2149.cpp`
 - **Env.hpp** (29 connections) — `src/util/Env.hpp`
 - **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **Isp1160.cpp** (27 connections) — `src/io/Isp1160.cpp`
 - **VideoCounter.cpp** (27 connections) — `src/core/VideoCounter.cpp`
 - **Shifter.hpp** (26 connections) — `src/core/Shifter.hpp`
 - **Unknowns.hpp** (24 connections) — `src/util/Unknowns.hpp`
+- **UltraSatan.cpp** (22 connections) — `src/io/UltraSatan.cpp`
 - **VideoGlue.hpp** (20 connections) — `src/core/VideoGlue.hpp`
-- **paint_image_logic.cpp** (16 connections) — `tests/paint_image_logic.cpp`
-- **FileDialog.cpp** (15 connections) — `src/gui/FileDialog.cpp`
-- **MidiAlsa.hpp** (12 connections) — `src/audio/MidiAlsa.hpp`
+- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
+- **Moira.h** (17 connections) — `extern/moira/Moira/Moira.h`
+- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **fuzz_devices.cpp** (15 connections) — `tests/fuzz_devices.cpp`
+- **Crossbar.hpp** (15 connections) — `src/core/Crossbar.hpp`
+- **MoiraSerialization.h** (13 connections) — `extern/moira/Moira/MoiraSerialization.h`
 - **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
 - **ShifterMixed.cpp** (12 connections) — `src/core/ShifterMixed.cpp`
 - **BitmapView.hpp** (12 connections) — `src/core/BitmapView.hpp`
 - **ShifterInternal.hpp** (11 connections) — `src/core/ShifterInternal.hpp`
-- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
-- **env_lookup_logic.cpp** (10 connections) — `tests/env_lookup_logic.cpp`
-- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **Tracer.cpp** (9 connections) — `src/core/Tracer.cpp`
-- **Site** (7 connections) — `src/util/Unknowns.hpp`
-- **openNative()** (7 connections) — `src/gui/FileDialog.cpp`
-- **snap.hpp** (6 connections) — `tools/dsp_lockstep/snap.hpp`
-- **registry()** (5 connections) — `src/util/Unknowns.hpp`
-- **Registrar** (4 connections) — `src/util/Unknowns.hpp`
-- *... and 56 more nodes in this community*
+- *... and 102 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (69 shared connections)
-- [Community 899](Community_899.md) (50 shared connections)
-- [Community 67](Community_67.md) (49 shared connections)
-- [Community 96](Community_96.md) (30 shared connections)
-- [Community 799](Community_799.md) (14 shared connections)
-- [Community 753](Community_753.md) (8 shared connections)
-- [Community 396](Community_396.md) (7 shared connections)
-- [Community 9](Community_9.md) (5 shared connections)
-- [Community 543](Community_543.md) (5 shared connections)
-- [Community 174](Community_174.md) (4 shared connections)
-- [Community 93](Community_93.md) (4 shared connections)
-- [Community 155](Community_155.md) (4 shared connections)
+- [Community 899](Community_899.md) (90 shared connections)
+- [Community 67](Community_67.md) (88 shared connections)
+- [Community 5](Community_5.md) (64 shared connections)
+- [Community 96](Community_96.md) (36 shared connections)
+- [Community 134](Community_134.md) (22 shared connections)
+- [Community 16](Community_16.md) (20 shared connections)
+- [Community 45](Community_45.md) (20 shared connections)
+- [Community 802](Community_802.md) (17 shared connections)
+- [Community 799](Community_799.md) (16 shared connections)
+- [Community 29](Community_29.md) (9 shared connections)
+- [Community 496](Community_496.md) (9 shared connections)
+- [Community 14](Community_14.md) (8 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiAlsa.hpp`
+- `extern/moira/Moira/Moira.cpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraConfig.h`
+- `extern/moira/Moira/MoiraCore68000.cpp`
+- `extern/moira/Moira/MoiraCore68010.cpp`
+- `extern/moira/Moira/MoiraCore68020.cpp`
+- `extern/moira/Moira/MoiraCore_cpp.h`
+- `extern/moira/Moira/MoiraDebugger.h`
+- `extern/moira/Moira/MoiraMacros.h`
+- `extern/moira/Moira/MoiraSerialization.h`
 - `src/core/BitmapView.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/Machine.cpp`
 - `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
 - `src/core/ShifterInternal.hpp`
 - `src/core/ShifterMixed.cpp`
 - `src/core/ShifterPixels.hpp`
-- `src/core/Tracer.cpp`
 - `src/core/VideoCounter.cpp`
 - `src/core/VideoGlue.cpp`
-- `src/core/VideoGlue.hpp`
-- `src/gui/FileDialog.cpp`
-- `src/libretro/EnvGate.cpp`
-- `src/util/Env.cpp`
-- `src/util/Env.hpp`
-- `src/util/Unknowns.hpp`
-- `tests/env_lookup_logic.cpp`
-- `tests/machine_timer_b_aer_logic.cpp`
-- `tests/paint_image_logic.cpp`
-- `tests/shifter_pixels_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 484 (100%)
-- INFERRED: 2 (0%)
+- EXTRACTED: 925 (99%)
+- INFERRED: 7 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,12 +1,13 @@
 # Community 684
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
 - **Les extensions, une par une** (10 connections) — `docs/EXTENSIONS.md`
 - **Clé Steinberg — dongle Cubase sur le port cartouche (`--dongle`, GUI Dongles)** (4 connections) — `docs/EXTENSIONS.md`
 - **EtherNEC — NE2000 sur le port cartouche (`--ethernec`, GUI Network)** (3 connections) — `docs/EXTENSIONS.md`
+- **Modem Hayes sur RS-232 (`--modem`, GUI Network)** (3 connections) — `docs/EXTENSIONS.md`
 - **Recette de capture matérielle (à faire quand une clé et un logiciel sont réunis)** (2 connections) — `docs/EXTENSIONS.md`
 - **UltraSatan — interface SD/MMC sur le bus ACSI (`--ultrasatan`, GUI Hard disks)** (2 connections) — `docs/EXTENSIONS.md`
 - **Dix vérifications de la RTL8019AS (2026-12-29)** (1 connections) — `docs/EXTENSIONS.md`
@@ -19,10 +20,11 @@
 - [Community 461](Community_461.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 654](Community_654.md) (1 shared connections)
 - [Community 93](Community_93.md) (1 shared connections)
 - [Community 25](Community_25.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 583](Community_583.md) (1 shared connections)
 - [Community 71](Community_71.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 
@@ -32,8 +34,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 13 (76%)
-- INFERRED: 4 (24%)
+- EXTRACTED: 13 (68%)
+- INFERRED: 6 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

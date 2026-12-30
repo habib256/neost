@@ -1,28 +1,27 @@
 # Community 888
 
-> 2 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **.bordersOpen()** (3 connections) — `src/core/Shifter.hpp`
-- **Le zoom auto cadrait Enchanted Land sur 416 px de large pour une image de 320 (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **retro_camera_buffer** (5 connections) — `src/libretro/libretro.h`
+- **RETRO_CAMERA_BUFFER_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_CAMERA_BUFFER_OPENGL_TEXTURE** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_CAMERA_BUFFER_PLANAR** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_CAMERA_BUFFER_RAW_FRAMEBUFFER** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 377](Community_377.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Shifter.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (40%)
-- INFERRED: 3 (60%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

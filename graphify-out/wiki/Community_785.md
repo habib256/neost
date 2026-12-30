@@ -1,34 +1,30 @@
 # Community 785
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **FalconAudio** (14 connections) — `src/core/AudioMix.hpp`
-- **Crossbar** (2 connections) — `src/core/AudioMix.hpp`
-- **function** (1 connections)
-- **audioIn** (1 connections) — `src/core/AudioMix.hpp`
-- **crossbar** (1 connections) — `src/core/AudioMix.hpp`
-- **lineIn** (1 connections) — `src/core/AudioMix.hpp`
-- **output** (1 connections) — `src/core/AudioMix.hpp`
-- **t0** (1 connections) — `src/core/AudioMix.hpp`
-- **t1** (1 connections) — `src/core/AudioMix.hpp`
+- **Level** (12 connections) — `src/core/EmulationLevels.hpp`
+- **levelIsLow()** (2 connections) — `src/core/EmulationLevels.hpp`
+- **H1** (1 connections) — `src/core/EmulationLevels.hpp`
+- **H2** (1 connections) — `src/core/EmulationLevels.hpp`
+- **L0** (1 connections) — `src/core/EmulationLevels.hpp`
+- **L1** (1 connections) — `src/core/EmulationLevels.hpp`
+- **L2** (1 connections) — `src/core/EmulationLevels.hpp`
 
 ## Relationships
 
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 96](Community_96.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
-- [Community 711](Community_711.md) (1 shared connections)
+- [Community 672](Community_672.md) (4 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 747](Community_747.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/AudioMix.hpp`
+- `src/core/EmulationLevels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

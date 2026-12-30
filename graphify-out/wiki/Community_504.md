@@ -1,6 +1,6 @@
 # Community 504
 
-> 62 nodes
+> 63 nodes
 
 ## Key Concepts
 
@@ -18,6 +18,7 @@
 - **readString()** (5 connections) — `src/core/NatFeats.cpp`
 - **NfArgs** (5 connections)
 - **.expectedNote()** (4 connections) — `src/core/NatFeats.hpp`
+- **.transfer()** (4 connections) — `src/core/NatFeats.hpp`
 - **.reset()** (4 connections) — `src/core/NfHostFs.hpp`
 - **.nicReset()** (4 connections) — `src/net/NetBackend.hpp`
 - **.enableVdi()** (3 connections) — `src/core/NatFeats.hpp`
@@ -28,23 +29,22 @@
 - **speed** (3 connections) — `src/core/NatFeats.hpp`
 - **Bus** (2 connections) — `src/core/NatFeats.hpp`
 - **Cpu68k** (2 connections) — `src/core/NatFeats.hpp`
-- **NfHostFs** (2 connections) — `src/core/NatFeats.hpp`
-- *... and 37 more nodes in this community*
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [Community 899](Community_899.md) (9 shared connections)
-- [Community 88](Community_88.md) (4 shared connections)
+- [Community 96](Community_96.md) (7 shared connections)
+- [Community 88](Community_88.md) (6 shared connections)
+- [Community 49](Community_49.md) (5 shared connections)
 - [Community 291](Community_291.md) (4 shared connections)
-- [Community 69](Community_69.md) (4 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
 - [Community 67](Community_67.md) (3 shared connections)
 - [Community 181](Community_181.md) (3 shared connections)
 - [Community 58](Community_58.md) (3 shared connections)
-- [Community 96](Community_96.md) (3 shared connections)
-- [Community 372](Community_372.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
 - [Community 497](Community_497.md) (2 shared connections)
+- [Community 842](Community_842.md) (1 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 111 (77%)
-- INFERRED: 34 (23%)
+- EXTRACTED: 111 (76%)
+- INFERRED: 36 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

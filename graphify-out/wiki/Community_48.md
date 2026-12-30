@@ -1,32 +1,61 @@
 # Community 48
 
-> 8 nodes
+> 80 nodes
 
 ## Key Concepts
 
-- **Rig** (10 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **.clearPending()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **live** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **mfp** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **route** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **scheduler** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **MMU040** (44 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **MMU** (18 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **MMU040.cpp** (17 connections) — `extern/moira/Moira/MMU/MMU040.cpp`
+- **Atc040Entry** (12 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.translate()** (11 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.atcFind()** (9 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **MMU.h** (9 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **MMU040.h** (8 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **MMUModel** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.translateSlow()** (7 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.peek()** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.translate()** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.peek()** (6 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.testTT()** (6 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **TTResult** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.atcInsert()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.test()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.pageMask()** (5 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.atcAccess()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.atcSet()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.pageMask()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.atcFlushPage()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.reset()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.walk()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.isEnabled()** (4 connections) — `extern/moira/Moira/MMU/MMU.h`
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 756](Community_756.md) (2 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
+- [Community 2](Community_2.md) (23 shared connections)
+- [Community 134](Community_134.md) (12 shared connections)
+- [Community 28](Community_28.md) (9 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 16](Community_16.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 63](Community_63.md) (1 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_rx_overrun_logic.cpp`
+- `extern/moira/Moira/FPU/FPU.h`
+- `extern/moira/Moira/MMU/MMU.h`
+- `extern/moira/Moira/MMU/MMU030.h`
+- `extern/moira/Moira/MMU/MMU040.cpp`
+- `extern/moira/Moira/MMU/MMU040.h`
+- `extern/moira/Moira/Moira.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 167 (90%)
+- INFERRED: 18 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

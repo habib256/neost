@@ -1,38 +1,46 @@
 # Community 579
 
-> 15 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
-- **condition_variable** (1 connections)
-- **mutex** (1 connections)
-- **size_t** (1 connections)
-- **pthread_t** (1 connections)
-- **cv** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
-- **host** (1 connections) — `src/core/EmuFiber.cpp`
-- **m** (1 connections) — `src/core/EmuFiber.cpp`
-- **map** (1 connections) — `src/core/EmuFiber.cpp`
-- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
-- **quit** (1 connections) — `src/core/EmuFiber.cpp`
-- **thread** (1 connections) — `src/core/EmuFiber.cpp`
-- **ucontext_t** (1 connections)
+- **AudioPacer** (15 connections) — `src/core/Pacing.hpp`
+- **7. 📦 Livraison et interface** (7 connections) — `TODO.md`
+- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
+- **.nominalSamplesForFrame()** (4 connections) — `src/core/Pacing.hpp`
+- **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
+- **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
+- **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
+- **.carry()** (1 connections) — `src/core/Pacing.hpp`
+- **kMaxAdjust** (1 connections) — `src/core/Pacing.hpp`
+- **kServoDivisor** (1 connections) — `src/core/Pacing.hpp`
+- **volSmooth_** (1 connections) — `src/core/Pacing.hpp`
+- **Prochains chantiers de l'interface *(auteur, 2026-12-17, dans cet ordre)*** (1 connections) — `TODO.md`
+- **Scène démo et outils de développement** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 65](Community_65.md) (2 shared connections)
+- [Community 350](Community_350.md) (5 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 867](Community_867.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
+- [Community 711](Community_711.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 533](Community_533.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `TODO.md`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (65%)
+- INFERRED: 11 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

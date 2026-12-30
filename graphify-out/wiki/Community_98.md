@@ -1,12 +1,11 @@
 # Community 98
 
-> 104 nodes
+> 119 nodes
 
 ## Key Concepts
 
 - **drawDebugger()** (54 connections) — `src/gui/DebugWindows.cpp`
 - **.addressMask()** (35 connections) — `src/core/Bus.hpp`
-- **.peekMapped8()** (31 connections) — `src/core/Bus.hpp`
 - **drawSideWindows()** (27 connections) — `src/gui/AppLoop.cpp`
 - **BreakList.cpp** (22 connections) — `src/core/BreakList.cpp`
 - **List** (21 connections) — `src/core/BreakList.hpp`
@@ -19,6 +18,7 @@
 - **drawWatchWindow()** (17 connections) — `src/gui/DebugWindows.cpp`
 - **Machine** (17 connections)
 - **palette** (16 connections) — `src/gui/DebugWindows.cpp`
+- **.nameFor()** (15 connections) — `src/core/Symbols.hpp`
 - **.onStop()** (15 connections) — `src/core/BreakList.hpp`
 - **.disassemble()** (14 connections) — `src/core/Cpu68k.hpp`
 - **.add()** (14 connections) — `src/core/BreakList.hpp`
@@ -29,22 +29,22 @@
 - **writeDebugBytes()** (13 connections) — `src/gui/DebugWindows.cpp`
 - **.arm()** (12 connections) — `src/core/BreakList.hpp`
 - **drawExtraMemoryView()** (12 connections) — `src/gui/DebugWindows.cpp`
-- *... and 79 more nodes in this community*
+- *... and 94 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (43 shared connections)
-- [Community 67](Community_67.md) (35 shared connections)
-- [Community 14](Community_14.md) (27 shared connections)
-- [Community 121](Community_121.md) (17 shared connections)
-- [Community 541](Community_541.md) (15 shared connections)
+- [Community 27](Community_27.md) (49 shared connections)
+- [Community 67](Community_67.md) (36 shared connections)
+- [Community 183](Community_183.md) (21 shared connections)
+- [Community 121](Community_121.md) (19 shared connections)
+- [Community 541](Community_541.md) (17 shared connections)
+- [Community 14](Community_14.md) (16 shared connections)
 - [Community 52](Community_52.md) (14 shared connections)
-- [Community 183](Community_183.md) (14 shared connections)
-- [Community 182](Community_182.md) (12 shared connections)
-- [Community 434](Community_434.md) (9 shared connections)
-- [Community 228](Community_228.md) (9 shared connections)
-- [Community 9](Community_9.md) (8 shared connections)
+- [Community 9](Community_9.md) (9 shared connections)
+- [Community 418](Community_418.md) (9 shared connections)
 - [Community 275](Community_275.md) (8 shared connections)
+- [Community 182](Community_182.md) (8 shared connections)
+- [Community 20](Community_20.md) (7 shared connections)
 
 ## Source Files
 
@@ -63,8 +63,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 286 (48%)
-- INFERRED: 316 (52%)
+- EXTRACTED: 310 (50%)
+- INFERRED: 306 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -75,12 +75,12 @@
 - applyRequests() `INFERRED`
 - Machine::onHbl() `INFERRED`
 - drawBeamInspector() `INFERRED`
-- .scheduleFrameEvents() `INFERRED`
 - VideoWriteLog `EXTRACTED`
 - In `EXTRACTED`
 - .retargetTimerB() `INFERRED`
-- beginDraw() `INFERRED`
+- .scheduleFrameEvents() `INFERRED`
 - .mmioWrite8() `INFERRED`
+- beginDraw() `INFERRED`
 - Machine::finalizeFrame_() `INFERRED`
 - loadAdoptingWakeState() `INFERRED`
 - *…and 19 more `references` connection(s) not listed (lowest-degree first to go)*

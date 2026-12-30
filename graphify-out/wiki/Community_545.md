@@ -4,37 +4,36 @@
 
 ## Key Concepts
 
-- **Pending** (12 connections) — `src/gui/TosInstall.cpp`
-- **RomInstall** (8 connections) — `src/core/FirmwareCatalog.hpp`
+- **NoticeState** (10 connections) — `src/gui/NetDiskNotice.cpp`
+- **NetCardAdvice** (6 connections) — `src/io/FloppyCatalog.hpp`
+- **netDiskLogState()** (3 connections) — `src/gui/NetDiskNotice.cpp`
 - **string** (2 connections)
-- **vector** (1 connections)
-- **copy** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **ok** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **target** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **why** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **error** (1 connections) — `src/gui/TosInstall.cpp`
-- **from** (1 connections) — `src/gui/TosInstall.cpp`
-- **machines** (1 connections) — `src/gui/TosInstall.cpp`
-- **open** (1 connections) — `src/gui/TosInstall.cpp`
-- **plan** (1 connections) — `src/gui/TosInstall.cpp`
-- **rom** (1 connections) — `src/gui/TosInstall.cpp`
+- **set** (1 connections)
+- **advice** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **asked** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **card** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **declined** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **driver** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **path** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **None** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **Offer** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **PortTaken** (1 connections) — `src/io/FloppyCatalog.hpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 889](Community_889.md) (1 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 583](Community_583.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/FirmwareCatalog.hpp`
-- `src/gui/TosInstall.cpp`
+- `src/gui/NetDiskNotice.cpp`
+- `src/io/FloppyCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

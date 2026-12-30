@@ -37,12 +37,12 @@
 - [Community 67](Community_67.md) (3 shared connections)
 - [Community 103](Community_103.md) (3 shared connections)
 - [Community 288](Community_288.md) (2 shared connections)
-- [Community 228](Community_228.md) (2 shared connections)
+- [Community 183](Community_183.md) (2 shared connections)
 - [Community 157](Community_157.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 - [Community 96](Community_96.md) (1 shared connections)
 - [Community 459](Community_459.md) (1 shared connections)
-- [Community 546](Community_546.md) (1 shared connections)
+- [Community 549](Community_549.md) (1 shared connections)
 
 ## Source Files
 

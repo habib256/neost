@@ -1,54 +1,45 @@
 # Community 588
 
-> 30 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/ikbd_keycode_logic.cpp`
-- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_keycode_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.monitorDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.rxDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.warm()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.count()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **.first()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **initializer_list** (1 connections)
-- **pair** (1 connections)
-- **vector** (1 connections)
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **got** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **ikbd** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- *... and 5 more nodes in this community*
+- **.write8()** (8 connections) — `src/io/Fpu.hpp`
+- **.reset()** (7 connections) — `src/io/Fpu.hpp`
+- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **.armIn()** (5 connections) — `src/io/Fpu.hpp`
+- **.restoreHeader()** (5 connections) — `src/io/Fpu.hpp`
+- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
+- **testFpuUnnormal()** (5 connections) — `tests/fpu_unnormal_logic.cpp`
+- **.wrFpu()** (3 connections) — `src/core/Bus.hpp`
+- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
+- **Machine** (2 connections)
+- **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 505](Community_505.md) (4 shared connections)
-- [Community 756](Community_756.md) (3 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 558](Community_558.md) (1 shared connections)
+- [Community 153](Community_153.md) (11 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
+- [Community 462](Community_462.md) (4 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 786](Community_786.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 787](Community_787.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_keycode_logic.cpp`
-- `tests/ikbd_monitor_logic.cpp`
+- `src/core/Bus.hpp`
+- `src/io/Fpu.hpp`
+- `tests/cpu_glue_logic.cpp`
+- `tests/fpu_unnormal_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (83%)
-- INFERRED: 7 (17%)
+- EXTRACTED: 26 (60%)
+- INFERRED: 17 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,64 +1,68 @@
 # Community 171
 
-> 44 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **main()** (102 connections) — `src/headless/main_headless.cpp`
-- **Tracer** (23 connections) — `src/core/Tracer.hpp`
-- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
-- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
-- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
-- **.close()** (4 connections) — `src/core/Tracer.hpp`
-- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
-- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
-- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
-- **Cpu68k** (3 connections) — `src/core/Tracer.hpp`
-- **.warnings()** (3 connections) — `src/io/Dsp56001.hpp`
-- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
-- **argFrame()** (3 connections) — `src/headless/main_headless.cpp`
-- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
-- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
-- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
-- **.~Tracer()** (2 connections) — `src/core/Tracer.hpp`
-- **.shapeWrites()** (2 connections) — `src/core/YM2149.hpp`
-- **.YmDump()** (2 connections) — `src/headless/YmDump.hpp`
-- **.save()** (2 connections) — `src/headless/YmDump.hpp`
-- *... and 19 more nodes in this community*
+- **StateArchive** (37 connections) — `src/core/StateArchive.hpp`
+- **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
+- **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
+- **.appendState_()** (12 connections) — `src/core/Machine.hpp`
+- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (12 connections) — `docs/IMPLEMENTED.md`
+- **.switchTos()** (11 connections) — `src/core/Machine.hpp`
+- **.saveSize()** (9 connections) — `src/core/StateArchive.hpp`
+- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
+- **.setHostJournal()** (7 connections) — `src/io/GemdosHd.hpp`
+- **Machine::measureStateWithMedia()** (7 connections) — `src/core/Machine.cpp`
+- **vector** (7 connections)
+- **StateBases** (6 connections) — `src/core/Machine.hpp`
+- **setSink()** (6 connections) — `src/util/Log.cpp`
+- **neost_shared_probe()** (6 connections) — `tests/shared_probe.cpp`
+- **.appendBytes()** (5 connections) — `src/core/StateArchive.hpp`
+- **.backupSaver()** (5 connections) — `src/core/StateArchive.hpp`
+- **.backupLoader()** (4 connections) — `src/core/StateArchive.hpp`
+- **.blankSaver()** (4 connections) — `src/core/StateArchive.hpp`
+- **.saveData()** (4 connections) — `src/core/StateArchive.hpp`
+- **.trialLoader()** (4 connections) — `src/core/StateArchive.hpp`
+- **.stateBasesBytes()** (3 connections) — `src/core/Machine.hpp`
+- **.blankLoader()** (3 connections) — `src/core/StateArchive.hpp`
+- **.rejected()** (3 connections) — `src/core/StateArchive.hpp`
+- **.sizing()** (3 connections) — `src/core/StateArchive.hpp`
+- **StateArchive** (3 connections)
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 418](Community_418.md) (13 shared connections)
-- [Community 67](Community_67.md) (12 shared connections)
-- [Community 290](Community_290.md) (7 shared connections)
-- [Community 61](Community_61.md) (6 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 40](Community_40.md) (5 shared connections)
-- [Community 220](Community_220.md) (5 shared connections)
+- [Community 49](Community_49.md) (21 shared connections)
+- [Community 292](Community_292.md) (13 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 834](Community_834.md) (8 shared connections)
+- [Community 593](Community_593.md) (7 shared connections)
+- [Community 9](Community_9.md) (6 shared connections)
 - [Community 163](Community_163.md) (5 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 69](Community_69.md) (3 shared connections)
+- [Community 61](Community_61.md) (5 shared connections)
+- [Community 664](Community_664.md) (4 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 683](Community_683.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
-- `src/core/YM2149.hpp`
-- `src/headless/YmDump.hpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Dsp56001.hpp`
+- `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/StateArchive.hpp`
+- `src/io/GemdosHd.hpp`
+- `src/util/Log.cpp`
+- `src/util/Log.hpp`
+- `tests/shared_probe.cpp`
+- `tests/shared_probe_run.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (54%)
-- INFERRED: 76 (46%)
+- EXTRACTED: 99 (60%)
+- INFERRED: 67 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

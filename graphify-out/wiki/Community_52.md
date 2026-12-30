@@ -12,7 +12,7 @@
 - **Machine** (9 connections)
 - **Slot** (8 connections) — `src/headless/Server.cpp`
 - **frameOrStop()** (7 connections) — `src/headless/Server.cpp`
-- **.watchRangeHit()** (6 connections) — `src/core/Cpu68k.hpp`
+- **applyJoy()** (6 connections) — `src/headless/Server.cpp`
 - **StopInfo** (5 connections) — `src/headless/Server.cpp`
 - **arity()** (5 connections) — `src/headless/Server.cpp`
 - **runningTextBase()** (5 connections) — `src/headless/Server.cpp`
@@ -33,28 +33,27 @@
 
 ## Relationships
 
-- [Community 67](Community_67.md) (15 shared connections)
+- [Community 67](Community_67.md) (16 shared connections)
 - [Community 98](Community_98.md) (14 shared connections)
-- [Community 27](Community_27.md) (6 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
 - [Community 377](Community_377.md) (3 shared connections)
-- [Community 183](Community_183.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
 - [Community 352](Community_352.md) (1 shared connections)
-- [Community 315](Community_315.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 221](Community_221.md) (1 shared connections)
 - [Community 301](Community_301.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
 - `src/headless/Server.cpp`
 - `src/headless/Server.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 95 (71%)
+- EXTRACTED: 94 (71%)
 - INFERRED: 38 (29%)
 - AMBIGUOUS: 0 (0%)
 

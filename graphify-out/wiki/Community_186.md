@@ -1,12 +1,13 @@
 # Community 186
 
-> 18 nodes
+> 19 nodes
 
 ## Key Concepts
 
 - **Entry** (12 connections) — `src/core/BreakList.hpp`
 - **Condition** (8 connections) — `src/core/BreakList.hpp`
 - **Kind** (7 connections) — `src/core/BreakList.hpp`
+- **evalCondition()** (4 connections) — `src/core/BreakList.cpp`
 - **on** (1 connections) — `src/core/BreakList.hpp`
 - **op** (1 connections) — `src/core/BreakList.hpp`
 - **reg** (1 connections) — `src/core/BreakList.hpp`
@@ -25,17 +26,19 @@
 
 ## Relationships
 
-- [Community 98](Community_98.md) (4 shared connections)
+- [Community 98](Community_98.md) (5 shared connections)
 - [Community 67](Community_67.md) (3 shared connections)
 - [Community 112](Community_112.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/BreakList.cpp`
 - `src/core/BreakList.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
+- EXTRACTED: 28 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

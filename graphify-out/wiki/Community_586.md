@@ -1,6 +1,6 @@
 # Community 586
 
-> 36 nodes
+> 35 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **testLibretroCheatsAndKeyboard()** (13 connections) — `tests/libretro_frontier_logic.cpp`
 - **helpOpen()** (7 connections) — `src/libretro/Osk.cpp`
 - **oskKeyHeld()** (6 connections) — `src/libretro/Osk.cpp`
-- **oskToggle()** (6 connections) — `src/libretro/Osk.cpp`
 - **pressScancode()** (6 connections) — `src/libretro/Osk.cpp`
 - **releaseAll()** (6 connections) — `src/libretro/Osk.cpp`
 - **setHeld()** (6 connections) — `src/libretro/Osk.cpp`
@@ -29,22 +28,23 @@
 - **OskHost** (2 connections) — `src/libretro/Osk.hpp`
 - **bit()** (2 connections) — `src/libretro/Osk.cpp`
 - **get16()** (2 connections) — `src/libretro/Osk.cpp`
-- *... and 11 more nodes in this community*
+- **get32()** (2 connections) — `src/libretro/Osk.cpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
 - [Community 328](Community_328.md) (20 shared connections)
 - [Community 385](Community_385.md) (16 shared connections)
-- [Community 404](Community_404.md) (13 shared connections)
+- [Community 404](Community_404.md) (15 shared connections)
 - [Community 67](Community_67.md) (4 shared connections)
 - [Community 456](Community_456.md) (4 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 606](Community_606.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
 - [Community 395](Community_395.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
+- [Community 506](Community_506.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 135 (91%)
-- INFERRED: 13 (9%)
+- EXTRACTED: 134 (92%)
+- INFERRED: 12 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

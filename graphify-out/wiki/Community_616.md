@@ -1,11 +1,12 @@
 # Community 616
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
 - **ResetRig** (11 connections) — `tests/scc_channel_reset_logic.cpp`
 - **testSccChannelReset()** (7 connections) — `tests/scc_channel_reset_logic.cpp`
+- **scc_channel_reset_logic.cpp** (6 connections) — `tests/scc_channel_reset_logic.cpp`
 - **.write()** (5 connections) — `tests/scc_channel_reset_logic.cpp`
 - **.control()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
 - **.read()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
@@ -30,8 +31,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 25 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

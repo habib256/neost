@@ -1,26 +1,25 @@
 # Community 732
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Why** (7 connections) — `src/core/BeamInspect.hpp`
-- **runStopName()** (2 connections) — `src/core/BeamInspect.cpp`
-- **Breakpoint** (1 connections) — `src/core/BeamInspect.hpp`
-- **DspBreakpoint** (1 connections) — `src/core/BeamInspect.hpp`
-- **None** (1 connections) — `src/core/BeamInspect.hpp`
-- **Parked** (1 connections) — `src/core/BeamInspect.hpp`
-- **Reached** (1 connections) — `src/core/BeamInspect.hpp`
+- **COMBEL du Falcon : ce que dit la netlist** (8 connections) — `docs/COMBEL_NETLIST.md`
+- **Base vidéo et interruptions** (1 connections) — `docs/COMBEL_NETLIST.md`
+- **Ce qui reste ouvert** (1 connections) — `docs/COMBEL_NETLIST.md`
+- **Durée d'un cycle de bus** (1 connections) — `docs/COMBEL_NETLIST.md`
+- **Erreurs de bus** (1 connections) — `docs/COMBEL_NETLIST.md`
+- **Grade** (1 connections) — `docs/COMBEL_NETLIST.md`
+- **Horloge du clavier** (1 connections) — `docs/COMBEL_NETLIST.md`
+- **Registres** (1 connections) — `docs/COMBEL_NETLIST.md`
 
 ## Relationships
 
-- [Community 730](Community_730.md) (1 shared connections)
-- [Community 728](Community_728.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
-- `src/core/BeamInspect.hpp`
+- `docs/COMBEL_NETLIST.md`
 
 ## Audit Trail
 

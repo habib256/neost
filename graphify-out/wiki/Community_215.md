@@ -40,11 +40,11 @@
 - [Community 169](Community_169.md) (5 shared connections)
 - [Community 202](Community_202.md) (5 shared connections)
 - [Community 109](Community_109.md) (3 shared connections)
-- [Community 8](Community_8.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
 - [Community 2](Community_2.md) (2 shared connections)
 - [Community 67](Community_67.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
 - [Community 112](Community_112.md) (2 shared connections)
+- [Community 234](Community_234.md) (2 shared connections)
 
 ## Source Files
 

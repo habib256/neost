@@ -1,30 +1,41 @@
 # Community 638
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Transfer** (8 connections) — `src/core/NfVdi.cpp`
-- **.clip()** (2 connections) — `src/core/NfVdi.cpp`
-- **dx** (1 connections) — `src/core/NfVdi.cpp`
-- **dy** (1 connections) — `src/core/NfVdi.cpp`
-- **height** (1 connections) — `src/core/NfVdi.cpp`
-- **sx** (1 connections) — `src/core/NfVdi.cpp`
-- **sy** (1 connections) — `src/core/NfVdi.cpp`
-- **width** (1 connections) — `src/core/NfVdi.cpp`
+- **testList()** (12 connections) — `tests/breaklist_logic.cpp`
+- **runUntilStop()** (8 connections) — `tests/breaklist_logic.cpp`
+- **testBeamRun()** (8 connections) — `tests/breaklist_logic.cpp`
+- **testBreakList()** (7 connections) — `tests/breaklist_logic.cpp`
+- **boot()** (5 connections) — `tests/breaklist_logic.cpp`
+- **check()** (5 connections) — `tests/breaklist_logic.cpp`
+- **testOperands()** (3 connections) — `tests/breaklist_logic.cpp`
+- **testWatchList()** (3 connections) — `tests/breaklist_logic.cpp`
+- **Machine** (2 connections)
+- **unique_ptr** (1 connections)
+- **List** (1 connections)
+- **Stop** (1 connections)
 
 ## Relationships
 
-- [Community 58](Community_58.md) (2 shared connections)
+- [Community 67](Community_67.md) (8 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 43](Community_43.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfVdi.cpp`
+- `tests/breaklist_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (64%)
+- INFERRED: 14 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,50 +1,52 @@
 # Community 219
 
-> 20 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **privateFolder()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- **privateCopy()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **path** (12 connections)
-- **neostSaveDir()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
-- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **hashImageBytes()** (9 connections) — `src/util/ImageKey.hpp`
-- **insideSaveDir()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **makeStage()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **carryGameFiles()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **imageKey()** (6 connections) — `src/util/ImageKey.hpp`
-- **imageNameHash()** (6 connections) — `src/util/ImageKey.hpp`
-- **contentHash()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **writeNew()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **sweepStaleParts()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **2026-11-30 — libretro : reprise d'état sous Windows** (3 connections) — `CHANGELOG.md`
-- **path** (2 connections)
-- **string** (2 connections)
-- **error_code** (1 connections)
-- **size_t** (1 connections)
+- **Falcon** (51 connections) — `tools/combel_sim.cpp`
+- **.Falcon()** (3 connections) — `tools/combel_sim.cpp`
+- **.pin()** (2 connections) — `tools/combel_sim.cpp`
+- **.clocks()** (2 connections) — `tools/combel_sim.cpp`
+- **array** (1 connections)
+- **A** (1 connections) — `tools/combel_sim.cpp`
+- **armed** (1 connections) — `tools/combel_sim.cpp`
+- **AS** (1 connections) — `tools/combel_sim.cpp`
+- **BERR** (1 connections) — `tools/combel_sim.cpp`
+- **berrBefore** (1 connections) — `tools/combel_sim.cpp`
+- **CLK** (1 connections) — `tools/combel_sim.cpp`
+- **CPUCLK** (1 connections) — `tools/combel_sim.cpp`
+- **D** (1 connections) — `tools/combel_sim.cpp`
+- **delayed** (1 connections) — `tools/combel_sim.cpp`
+- **dl1** (1 connections) — `tools/combel_sim.cpp`
+- **ds** (1 connections) — `tools/combel_sim.cpp`
+- **dsack** (1 connections) — `tools/combel_sim.cpp`
+- **DTACK** (1 connections) — `tools/combel_sim.cpp`
+- **FC** (1 connections) — `tools/combel_sim.cpp`
+- **halves** (1 connections) — `tools/combel_sim.cpp`
+- **LDS** (1 connections) — `tools/combel_sim.cpp`
+- **limit** (1 connections) — `tools/combel_sim.cpp`
+- **n** (1 connections) — `tools/combel_sim.cpp`
+- **p12** (1 connections) — `tools/combel_sim.cpp`
+- **p16** (1 connections) — `tools/combel_sim.cpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 76](Community_76.md) (40 shared connections)
-- [Community 223](Community_223.md) (6 shared connections)
-- [Community 96](Community_96.md) (4 shared connections)
-- [Community 165](Community_165.md) (4 shared connections)
-- [Community 206](Community_206.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 780](Community_780.md) (6 shared connections)
+- [Community 865](Community_865.md) (6 shared connections)
+- [Community 406](Community_406.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 891](Community_891.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/libretro/neost_libretro.cpp`
-- `src/util/ImageKey.hpp`
+- `tools/combel_sim.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 77 (82%)
-- INFERRED: 17 (18%)
+- EXTRACTED: 53 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

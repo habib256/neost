@@ -1,39 +1,38 @@
 # Community 728
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **BeamInspect.cpp** (22 connections) — `src/core/BeamInspect.cpp`
-- **addressAt()** (5 connections) — `src/core/BeamInspect.cpp`
-- **fineScroll()** (3 connections) — `src/core/BeamInspect.cpp`
-- **beamToPixel()** (2 connections) — `src/core/BeamInspect.cpp`
-- **pixelToBeam()** (2 connections) — `src/core/BeamInspect.cpp`
-- **registerName()** (2 connections) — `src/core/BeamInspect.cpp`
-- **string** (1 connections)
+- **FalconRam.hpp** (11 connections) — `src/core/FalconRam.hpp`
+- **Occupation** (5 connections) — `src/core/FalconRam.hpp`
+- **refreshAt()** (4 connections) — `src/core/FalconRam.hpp`
+- **Avant de changer un grade** (4 connections) — `docs/HARDWARE_SOURCES.md`
+- **stall()** (3 connections) — `src/core/FalconRam.hpp`
+- **wait()** (3 connections) — `src/core/FalconRam.hpp`
+- **Retrouver une preuve** (2 connections) — `docs/HARDWARE_SOURCES.md`
+- **d** (1 connections) — `src/core/FalconRam.hpp`
+- **x** (1 connections) — `src/core/FalconRam.hpp`
 
 ## Relationships
 
-- [Community 416](Community_416.md) (4 shared connections)
-- [Community 562](Community_562.md) (3 shared connections)
-- [Community 483](Community_483.md) (3 shared connections)
-- [Community 621](Community_621.md) (3 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
+- [Community 353](Community_353.md) (3 shared connections)
+- [Community 284](Community_284.md) (2 shared connections)
 - [Community 67](Community_67.md) (2 shared connections)
-- [Community 730](Community_730.md) (2 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 732](Community_732.md) (1 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 480](Community_480.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
+- `docs/HARDWARE_SOURCES.md`
+- `src/core/FalconRam.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 19 (83%)
+- INFERRED: 4 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

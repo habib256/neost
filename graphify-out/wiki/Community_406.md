@@ -1,37 +1,51 @@
 # Community 406
 
-> 10 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **Memo** (12 connections) — `src/core/DisasmNav.hpp`
-- **Listing::Listing()** (4 connections) — `src/core/DisasmNav.cpp`
-- **.clear()** (4 connections) — `src/core/DisasmNav.hpp`
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **Decoder** (1 connections)
-- **dataWords** (1 connections) — `src/core/DisasmNav.hpp`
-- **kCap** (1 connections) — `src/core/DisasmNav.hpp`
-- **known** (1 connections) — `src/core/DisasmNav.hpp`
-- **uncertain** (1 connections) — `src/core/DisasmNav.hpp`
+- **Netlist** (31 connections) — `tools/combel_sim.cpp`
+- **string** (4 connections)
+- **.node()** (3 connections) — `tools/combel_sim.cpp`
+- **.load()** (3 connections) — `tools/combel_sim.cpp`
+- **.index()** (3 connections) — `tools/combel_sim.cpp`
+- **.touch()** (3 connections) — `tools/combel_sim.cpp`
+- **.settle()** (3 connections) — `tools/combel_sim.cpp`
+- **.set()** (2 connections) — `tools/combel_sim.cpp`
+- **.at()** (2 connections) — `tools/combel_sim.cpp`
+- **.solve()** (2 connections) — `tools/combel_sim.cpp`
+- **vector** (2 connections)
+- **.get()** (1 connections) — `tools/combel_sim.cpp`
+- **unordered_map** (1 connections)
+- **chanIdx** (1 connections) — `tools/combel_sim.cpp`
+- **chanList** (1 connections) — `tools/combel_sim.cpp`
+- **dirty** (1 connections) — `tools/combel_sim.cpp`
+- **drive** (1 connections) — `tools/combel_sim.cpp`
+- **fets** (1 connections) — `tools/combel_sim.cpp`
+- **gateIdx** (1 connections) — `tools/combel_sim.cpp`
+- **gateList** (1 connections) — `tools/combel_sim.cpp`
+- **gnd** (1 connections) — `tools/combel_sim.cpp`
+- **group** (1 connections) — `tools/combel_sim.cpp`
+- **ids** (1 connections) — `tools/combel_sim.cpp`
+- **mark** (1 connections) — `tools/combel_sim.cpp`
+- **pull** (1 connections) — `tools/combel_sim.cpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 241](Community_241.md) (2 shared connections)
-- [Community 658](Community_658.md) (2 shared connections)
+- [Community 219](Community_219.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
+- [Community 892](Community_892.md) (1 shared connections)
+- [Community 780](Community_780.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DisasmNav.cpp`
-- `src/core/DisasmNav.hpp`
+- `tools/combel_sim.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 40 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

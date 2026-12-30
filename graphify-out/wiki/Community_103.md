@@ -1,6 +1,6 @@
 # Community 103
 
-> 160 nodes
+> 159 nodes
 
 ## Key Concepts
 
@@ -16,7 +16,6 @@
 - **.mount()** (11 connections) — `src/io/Acsi.hpp`
 - **.prepRespBuf()** (11 connections) — `src/io/Acsi.hpp`
 - **.selectTarget()** (10 connections) — `src/io/Acsi.hpp`
-- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
 - **.usatanSlot()** (10 connections) — `src/io/Acsi.hpp`
 - **testAcsiLargeBounds()** (10 connections) — `tests/acsi_large_bounds_logic.cpp`
 - **testAcsiTransfer()** (10 connections) — `tests/acsi_transfer_logic.cpp`
@@ -26,31 +25,31 @@
 - **.attachUltraSatan()** (7 connections) — `src/io/Acsi.hpp`
 - **.closeTarget()** (7 connections) — `src/io/Acsi.hpp`
 - **.count()** (7 connections) — `src/io/Acsi.hpp`
+- **.readOverlays()** (7 connections) — `src/io/Acsi.hpp`
 - **.rebase()** (7 connections) — `src/io/Acsi.hpp`
 - **Acsi::cmdInquiry()** (7 connections) — `src/io/Acsi.cpp`
 - **Acsi::cmdReadSector()** (7 connections) — `src/io/Acsi.cpp`
-- *... and 135 more nodes in this community*
+- *... and 134 more nodes in this community*
 
 ## Relationships
 
 - [Community 548](Community_548.md) (27 shared connections)
-- [Community 96](Community_96.md) (19 shared connections)
-- [Community 292](Community_292.md) (15 shared connections)
-- [Community 438](Community_438.md) (11 shared connections)
-- [Community 64](Community_64.md) (11 shared connections)
-- [Community 12](Community_12.md) (8 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 247](Community_247.md) (7 shared connections)
+- [Community 418](Community_418.md) (12 shared connections)
+- [Community 96](Community_96.md) (12 shared connections)
+- [Community 438](Community_438.md) (10 shared connections)
+- [Community 64](Community_64.md) (10 shared connections)
+- [Community 12](Community_12.md) (9 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
 - [Community 29](Community_29.md) (6 shared connections)
-- [Community 418](Community_418.md) (6 shared connections)
-- [Community 157](Community_157.md) (5 shared connections)
-- [Community 76](Community_76.md) (4 shared connections)
+- [Community 834](Community_834.md) (6 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 157](Community_157.md) (4 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `src/core/Machine.hpp`
 - `src/gui/App.hpp`
 - `src/io/Acsi.cpp`
 - `src/io/Acsi.hpp`
@@ -65,8 +64,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 336 (69%)
-- INFERRED: 151 (31%)
+- EXTRACTED: 337 (70%)
+- INFERRED: 142 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

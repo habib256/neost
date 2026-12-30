@@ -1,43 +1,32 @@
 # Community 782
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **stx_writetrack_test.cpp** (16 connections) — `tests/stx_writetrack_test.cpp`
-- **main()** (8 connections) — `tests/stx_writetrack_test.cpp`
-- **cassert** (7 connections)
-- **forgeFlux()** (6 connections) — `tests/stx_writetrack_test.cpp`
-- **.sectorsCountView()** (4 connections) — `src/io/StxImage.hpp`
-- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **checkLongTrack()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeStx()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **vector** (3 connections)
+- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
+- **w()** (4 connections) — `tools/make_poll_entry_test.py`
+- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
+- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
+- **bra_s()** (2 connections) — `tools/make_poll_entry_test.py`
+- **l()** (2 connections) — `tools/make_poll_entry_test.py`
+- **label()** (2 connections) — `tools/make_poll_entry_test.py`
+- **wsum()** (2 connections) — `tools/make_poll_entry_test.py`
 
 ## Relationships
 
-- [Community 96](Community_96.md) (5 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 152](Community_152.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 134](Community_134.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 100](Community_100.md) (4 shared connections)
+- [Community 735](Community_735.md) (4 shared connections)
+- [Community 546](Community_546.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
-- `tests/stx_writetrack_test.cpp`
+- `tools/make_poll_entry_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (90%)
-- INFERRED: 4 (10%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---
