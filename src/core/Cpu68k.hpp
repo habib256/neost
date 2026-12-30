@@ -198,7 +198,7 @@ public:
     //    ACIA_AddWaitCycles) au PREMIER accès de l'instruction seulement. Falcon et TT ont
     //    leur propre horloge E, cf. falconAciaClocks et ttAciaClocks.
     void addPsgWaitCycles(uint32_t addr);
-    void addMfpWaitCycles();
+    void addMfpWaitCycles(bool write = false);
     void addAciaWaitCycles();
     // Durée d'un cycle vers un 6850, selon la phase de l'horloge E au début du cycle
     // (sources et calcul : addAciaWaitCycles). Falcon : horloges CPUCLKB, E = CPUCLKB/8.

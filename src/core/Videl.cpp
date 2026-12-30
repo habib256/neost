@@ -68,7 +68,8 @@ void fill(uint32_t* p, int n, uint32_t c) {
 
 void Videl::reset() {
     // [D] Hatari VIDEL_reset @ a03cd7c3 : palette Falcon par défaut, $FF820E et $FF8264
-    // remis à 0 (« some are not initialized by TOS »). [F] Le reste des registres
+    // remis à 0 (« some are not initialized by TOS »). [D] La netlist du COMBEL le confirme pour ceux qu'il
+    // porte : $FF8200-$FF8203, $FF820D-$FF8211 (docs/COMBEL_NETLIST.md @ v0.1). [F] Le reste des registres
     // n'a pas de valeur de reset documentée ; on part de zéro, sans image ni cadence
     // tant que TOS n'a rien programmé.
     baseHi_ = baseMid_ = baseLo_ = 0;
@@ -213,13 +214,31 @@ uint32_t Videl::lineAdvance(const LineMode& m) const {
     return frame_.layout.interlace ? 2 * stride : stride;
 }
 
-// Base vidéo. [D] Hatari Video_GetScreenBaseAddr @ a03cd7c3 : octet bas aligné sur 4
-// en mode plans, sur 2 en 16 bits. [B] SG § 2.2.1.1, p. PDF 35 : l'image commence « at any
-// even-word boundary », donc sur 4 octets ; le guide n'excepte pas le true color, que NeoST
-// aligne sur 2 comme Hatari (grade D). [F] Tranché par une base ≡ 2 mod 4 en true color sur un Falcon.
+// Base vidéo : chaque ligne commence sur un mot long, dans tous les modes. [B] SG § 2.2.1.1, p. PDF 35 : l'image
+// commence « at any even-word boundary ». [D] Netlist du COMBEL (docs/COMBEL_NETLIST.md @ v0.1) : une base ≡ 2 mod 4 lit les
+// mêmes mots longs, en même nombre, que la base ≡ 0 ; le bit 1 ne sert qu'au cumul des lignes, d'où `fetchAddress`.
+// ≠ [D] Hatari Video_GetScreenBaseAddr @ 36a8acf0, qui aligne sur 2 en 16 bits, sans source.
+// [F] Le VIDEL voit aussi l'écriture de la base (VCS actif) et pourrait jeter le premier mot ; tranché par une base ≡ 2
+// mod 4 en true color, filmée sur un Falcon.
 uint32_t Videl::base() const {
-    const uint32_t lo = (spshift_ & 0x100) ? (baseLo_ & ~1u) : (baseLo_ & ~3u);
-    return (uint32_t(baseHi_) << 16) | (uint32_t(baseMid_) << 8) | lo;
+    return (uint32_t(baseHi_) << 16) | (uint32_t(baseMid_) << 8) | (baseLo_ & ~1u);
+}
+namespace {
+constexpr uint32_t fetchAddress(uint32_t a) { return a & 0xFFFFFCu; }
+}
+
+// Le compteur prend la base à la première rafale de la trame. [D] Netlist du COMBEL (docs/COMBEL_NETLIST.md @ v0.1) : il ne
+// connaît que VINT, HINT et VREQ, et charge la base au premier VREQ qui suit VINT ; une base écrite avant vaut donc pour
+// l'image, et le compteur écrit avant est perdu. ≠ [D] Falcon_MiSTer @ 03d7ec28 (repli du compteur vertical) et Hatari
+// (VBL). [F] Avance du premier VREQ sur le DE de la première ligne : comptée nulle.
+bool Videl::beforeFirstFetch() const {
+    if (!frame_.timing.valid || linesDone_ != 0 || !beam_) return false;
+    int line = 0;
+    int64_t cyc = 0;
+    LineTiming lt;
+    if (!locate(beam_(), line, cyc, lt)) return false;
+    const int first = frame_.timing.dispStartLine;
+    return line < first || (line == first && cyc < lt.deStart);
 }
 
 // VMD bits 3-2 : horloges de base par pixel, 4, 2 ou 1. [D] Hatari
@@ -494,7 +513,7 @@ Videl::Timing Videl::timing(int64_t busHz, int field) const {
 // source [A]/[B] ne date la prise d'effet.
 // Pris aussi à chaque ligne (format v81, cf. « Registres verticaux ») : HBB, HBE (fenêtre
 // visible de la ligne) et LWD (durée du DE) ; VFT, VBB, VBE, VDB, VDE comparés au début de
-// chaque ligne. Restent pris à la trame : VMD bits 0-1 (doublage, entrelacé ; [D] Falcon_MiSTer
+// chaque ligne. VMD bit 0 posé en cours de trame : cf. doubledFlags. Restent pris à la trame : VMD bits 0-1 (doublage, entrelacé ; [D] Falcon_MiSTer
 // @ 03d7ec28 les latche aussi à la trame pour la lecture, fr_dbl et fr_ilace) et la géométrie de l'image
 // (Videl::layout). HDE est relu à chaque ligne mais n'y change rien (cf. plus bas).
 // Modèle NeoST de la ligne :
@@ -557,7 +576,7 @@ int Videl::startLine(int line) {
         l.deEnd = de1;
         visibleWindow(h, l);
     }
-    l.flags = verticalFlags(line);
+    l.flags = doubledFlags(verticalFlags(line), lines_.back().flags);
     lines_.push_back(l);
     // DIAG (NEOST_VIDEL_LINE_TRACE=1) : lignes latchées qui diffèrent de la trame.
     static const bool dbg = neost::env::get("NEOST_VIDEL_LINE_TRACE") != nullptr;
@@ -617,8 +636,8 @@ Videl::LineTiming Videl::lineTiming(int line) const {
 // écriture de VFT, VBB ou VBE prend effet ici au début de la ligne NeoST suivante) ; une
 // ligne qui devient affichée hors de la fenêtre de la trame compte pour le Timer B mais
 // n'est pas dessinée (l'image garde la géométrie de la trame) ; une écriture de VFT pendant
-// la dernière ligne ne prolonge plus la trame ; VSS et HSS n'ont pas d'effet (NeoST ne
-// modélise ni la synchro ni la date du HBL dans la ligne) ; l'effacement à l'intérieur de
+// la dernière ligne ne prolonge plus la trame ; VSS ne donne que la VBL et HSS n'a pas d'effet (NeoST ne
+// modélise pas la date du HBL dans la ligne) ; l'effacement à l'intérieur de
 // l'affichage décrit par des registres FIXES (VBB < VDE, curtain de « 124 Beers Later »
 // selon Falcon_MiSTer) n'est pas modélisé : layout() montre alors tout l'affichage.
 int Videl::linePixels() const {
@@ -660,6 +679,29 @@ int32_t Videl::verticalFlags(int line) const {
     return f;
 }
 
+// Doublement ($FF82C2 bit 0) posé après le début d'une trame qui ne double pas : les lignes affichées vont par paires,
+// la seconde relit l'adresse de la première, et le Timer B compte une ligne par paire.
+// [A] Vidéo d'un Falcon030 réel (TPau65, « Atari Falcon 030, Enraged demo by Avena & Digital Chaos (Real Hardware) »,
+// youtube.com/watch?v=Jes9K8n7sYs, 1 min 33 à 2 min) : plasma centré, moitiés haute et basse de même hauteur.
+// [C] AVENA_DC.PRG : la VBL pose 1 ($108688) et 60 en compte du Timer B ; le gestionnaire ($1086C6) pose 0 puis
+// écrit l'adresse des 120 lignes du bas une à une. Le haut doit donc durer 120 lignes pour 60 comptes.
+// [F] La paire commencée se termine, même si le bit retombe. Trame prise doublée dont le bit retombe : reste doublée.
+// Le HBL garde une interruption par ligne du moniteur. À trancher sur Falcon : dates de HINT et TBI autour de l'écriture.
+int32_t Videl::doubledFlags(int32_t flags, int32_t previous) const {
+    if (!(flags & kLineDisplay) || frame_.timing.dbl != 1) return flags;
+    if ((previous & kLinePair) && (previous & kLineDisplay)) return flags | kLineRepeat;
+    return (vmd_ & 1) ? flags | kLinePair : flags;
+}
+
+bool Videl::lineCounted(int line) const {
+    if (!lineDisplayed(line)) return false;
+    if (lines_.empty() || line < 0) return true;
+    const int last = int(lines_.size()) - 1;
+    int32_t f = lines_[std::size_t(std::min(line, last))].flags;
+    for (int i = last + 1; i <= line; ++i) f = doubledFlags(verticalFlags(i), f);
+    return !(f & kLineRepeat);
+}
+
 bool Videl::lineDisplayed(int line) const {
     const Timing& t = frame_.timing;
     if (!t.valid || lines_.empty()) return line >= t.dispStartLine && line < t.dispStartLine + t.displayLines;
@@ -676,36 +718,23 @@ int Videl::liveLinesPerFrame(int cur) const {
     return std::clamp(n, cur + 1, std::max(cur + 1, int(kMaxLines) - 1));
 }
 
-// VBL : au début de la première ligne du champ où le compteur vertical atteint VBB, donc
-// au début du blanking vertical, avant la fin du champ (VFT) où le compteur vidéo est
-// rechargé depuis la base (beginFrame). Un gestionnaire de VBL qui écrit la base, LOF et le
-// défilement fin les voit donc pris ensemble à l'image suivante.
-// [B] « Falcon specification » 1992 § 4.2 : la base est chargée dans le compteur « at the
-// beginning of each frame ». [D] Falcon_MiSTer rtl/falcon/falcon_videl.sv:97-98, :767 et
-// :778 @ 03d7ec28 : « VBL: once per field, at the first line start with VFC >= VBB; if the
-// field never reaches VBB (VBB > VFT etc.) at the VFC wrap instead » ; base latchée au repli
-// du compteur vertical (:119, « The screen base is latched at the start of the frame (VFC
-// wrap) », et :906-908). [C] Code de deux démos : Sonolumineszenz 1.2 (Avena,
-// gestionnaire $17EB74) écrit $FF8201/03/0D, $FF820E et $FF8264 dans la même VBL ; Electric
-// Night (Dune, $193BA) y pose la base du double tampon puis réutilise aussitôt l'autre. Les
-// deux supposent que ces écritures valent pour l'image suivante (cf. docs/CASE_STUDIES.md,
-// « Sonolumineszenz 1.2 : saut de 16 pixels »). ≠ [D] Hatari src/video.c:5041-5084 et
-// src/falcon/videl.c:969-981 @ 36a8acf0 : VBL au début de la trame, mais toute l'image est
-// rendue juste avant (Video_DrawScreen → VIDEL_renderScreen) avec la base et le défilement du
-// moment, ceux du gestionnaire précédent : jamais de décalage entre eux, ni de déchirure.
-// [B] Schémas Falcon030 rév. A f. 3 et rév. L f. 4 (SG p. PDF 158) : l'entrée VINT du COMBEL
-// (broche 34) vient de VSYNC (broche 6 du VIDEL) par R50, 33 Ω ; la sortie VINT- (broche 97),
-// « vertical display enable signal used for Vsync interrupt generation » (SG § 2.2.1.6, p. PDF
-// 38), y est en l'air. La VBL suit donc VSS et non VBB ni VDE. ≠ NeoST, qui garde VBB : soit
-// 3 lignes plus tôt en RGB, 11 en VGA, avec les tables de TOS ([C], tests/videl_logic.cpp).
-// [F] Front de VSYNC retenu par le COMBEL ; tranché par une VBL mesurée avec VBB loin de VSS.
+// VBL : au début de la première ligne du champ où le compteur vertical atteint VSS, le début de la synchro verticale.
+// [B] Schémas Falcon030 rév. A f. 3 et rév. L f. 4 (SG p. PDF 158) : l'entrée VINT du COMBEL (broche 34) vient de VSYNC
+// (broche 6 du VIDEL) par R50, 33 Ω ; la sortie VINT- (broche 97), « vertical display enable signal used for Vsync
+// interrupt generation » (SG § 2.2.1.6, p. PDF 38), y est en l'air.
+// [D] Netlist du COMBEL (docs/COMBEL_NETLIST.md @ v0.1) : l'interruption part du front descendant de VINT ; synchro active à
+// l'état bas, donc VSS. ≠ [D] Falcon_MiSTer rtl/falcon/falcon_videl.sv:97-98 et :778 @ 03d7ec28 (VBB) et Hatari
+// src/video.c:5041-5084 @ 36a8acf0 (début de la trame).
+// La base, elle, n'est prise qu'à la première rafale (beforeFirstFetch) : un gestionnaire de VBL qui écrit la base, LOF
+// et le défilement fin les voit donc pris ensemble à l'image suivante. [C] Sonolumineszenz 1.2 (Avena, gestionnaire
+// $17EB74) et Electric Night (Dune, $193BA) le supposent (docs/CASE_STUDIES.md, « Sonolumineszenz et Electric Night »).
 // [F] Comparé au début de la ligne NeoST (source, `per` demi-lignes) et non à la
 // demi-ligne ; date exacte dans la ligne (ici le début de la ligne NeoST) non mesurée.
 bool Videl::vblAtLine(int line) const {
     const Timing& t = frame_.timing;
     if (!t.valid) return false;
     const int per = 2 * std::max(1, t.dbl);
-    return line * per >= int(vreg_[2] & 0x7FF);
+    return line * per >= int(vreg_[6] & 0x7FF);
 }
 
 bool Videl::lineBordersAsFrame(const LineTiming& lt, bool active) const {
@@ -823,7 +852,8 @@ void Videl::beginFrame(int64_t busHz) {
     }
     // [D] Hatari VIDEL_RestartVideoCounter @ a03cd7c3 : le compteur repart de la base à la
     // VBL. Ici au début de la trame (compteur vertical à 0, juste après la synchro
-    // verticale, [B] spécification 1992 : la synchro retombe quand le compteur atteint VFT).
+    // verticale, [B] spécification 1992 : la synchro retombe quand le compteur atteint VFT) ; les écritures
+    // suivantes de la base y restent prises jusqu'à la première lecture (beforeFirstFetch).
     frame_.base = base();
     counterAdjust_ = 0;
     linesDone_ = 0;
@@ -1012,10 +1042,10 @@ void Videl::renderLine(int y, const uint8_t* ram, std::size_t ramSize) {
         palLine_ = -1;
         return;
     }
-    renderRow(py, (frame_.base + frame_.fieldOffset + off + uint32_t(counterAdjust_)) & 0xFFFFFFu,
+    renderRow(py, fetchAddress(frame_.base + frame_.fieldOffset + off + uint32_t(counterAdjust_)),
               m, replay, ram, ramSize, &lt);
     // Ligne suivante : avance selon le mode de cette ligne, LOF pris maintenant.
-    lineOffset_ = off + lineAdvance(m);
+    lineOffset_ = off + ((lt.flags & kLinePair) ? 0 : lineAdvance(m));
     linesDone_ = y + 1;
     if (latched_ && latchLine_ <= y) { latched_ = false; latchLine_ = -1; }
     palLog_.clear();
@@ -1025,7 +1055,7 @@ void Videl::renderLine(int y, const uint8_t* ram, std::size_t ramSize) {
 void Videl::renderAll(const uint8_t* ram, std::size_t ramSize) {
     const LineMode m = currentMode();
     for (int py = 0; py < frame_.layout.ysize; ++py)
-        renderRow(py, (frame_.base + uint32_t(py) * frame_.stride + uint32_t(counterAdjust_)) & 0xFFFFFFu,
+        renderRow(py, fetchAddress(frame_.base + uint32_t(py) * frame_.stride + uint32_t(counterAdjust_)),
                   m, false, ram, ramSize);
 }
 
@@ -1475,17 +1505,21 @@ void Videl::write8(uint32_t a, uint8_t v, int width) {
     if (o == 0x10 || o == 0x11 || o == 0x60 || o == 0x64 || o == 0x65 || o == 0x66 || o == 0x67)
         latchMode();
     switch (o) {
-        // [D] Hatari VIDEL_ScreenBase_WriteByte @ a03cd7c3 : écrire l'octet haut ou moyen
-        // remet l'octet bas à 0, comme sur STE.
-        case 0x01: baseHi_ = v; baseLo_ = 0; return;
-        case 0x03: baseMid_ = v; baseLo_ = 0; return;
-        case 0x0D: baseLo_ = v; return;
+        // [D] Écrire l'octet haut ou moyen remet l'octet bas à 0, comme sur STE ; le bit 0 du bas n'existe pas.
+        // Netlist du COMBEL, simulée (docs/COMBEL_NETLIST.md @ v0.1), d'accord avec Hatari @ a03cd7c3 (VIDEL_ScreenBase_WriteByte).
+        case 0x01: case 0x03: case 0x0D:
+            if (o == 0x0D) baseLo_ = v & 0xFE;
+            else { (o == 0x01 ? baseHi_ : baseMid_) = v; baseLo_ = 0; }
+            if (beforeFirstFetch()) frame_.base = base();
+            return;
         case 0x05: case 0x07: case 0x09: {
-            // [D] Hatari VIDEL_ScreenCounter_WriteByte @ a03cd7c3 : l'octet remplace celui du
-            // compteur. [F] Prise d'effet : à la ligne lue suivante.
+            // [D] L'octet remplace aussitôt celui du compteur, dont les bits 0 et 1 restent à 0 : netlist du
+            // COMBEL (docs/COMBEL_NETLIST.md @ v0.1), d'accord avec Hatari @ a03cd7c3 pour l'écriture. La puce repart donc
+            // de là à la rafale suivante. [F] NeoST lit la ligne d'un bloc et n'en tient compte qu'à la suivante.
+            if (beforeFirstFetch()) return;               // la première rafale recharge la base
             const uint32_t cur = counter();
             const int sh = o == 0x05 ? 16 : o == 0x07 ? 8 : 0;
-            const uint32_t nv = (cur & ~(0xFFu << sh)) | (uint32_t(v) << sh);
+            const uint32_t nv = (cur & ~(0xFFu << sh)) | (uint32_t(sh ? v : v & 0xFC) << sh);
             counterAdjust_ += int32_t(nv) - int32_t(cur);
             return;
         }
@@ -1494,7 +1528,8 @@ void Videl::write8(uint32_t a, uint8_t v, int width) {
         case 0x0A: sync_ = v & 3; return;
         case 0x0E: lof_ = uint16_t((lof_ & 0xFF) | ((v & 1) << 8)); return;
         case 0x0F: lof_ = uint16_t((lof_ & 0x100) | v); return;
-        case 0x10: lwd_ = uint16_t((lwd_ & 0x00FF) | (v << 8)); return;
+        // [D] Dix bascules, les autres bits relus à 0 (netlist du COMBEL, docs/COMBEL_NETLIST.md @ v0.1).
+        case 0x10: lwd_ = uint16_t((lwd_ & 0x00FF) | ((v & 3) << 8)); return;
         case 0x11: lwd_ = uint16_t((lwd_ & 0xFF00) | v); return;
         case 0x60: writeSt8260(v); logBorder(); return;
         // Défilement fin. [B] DevDoc 1992 Hardware.4 (page 15 du PDF) : « Horizontal
@@ -1615,7 +1650,7 @@ void Videl::serialize(StateArchive& ar) {
                      && l.deEnd > l.deStart && l.deEnd < l.cycles && l.units >= 8
                      && l.units <= 4 * (0x1FF + 2) && l.div >= 1 && l.div <= 16
                      && (l.clk25 == 0 || l.clk25 == 1) && l.pixNum >= 1 && l.pixDen >= 1
-                     && l.pixels >= 0 && l.pixels <= kMaxWidth && (l.flags & ~3) == 0
+                     && l.pixels >= 0 && l.pixels <= kMaxWidth && (l.flags & ~15) == 0
                      && l.visStart >= -65536 && l.visStart <= 65536 && l.visEnd >= -65536
                      && l.visEnd <= 65536 && l.hStart >= -65536 && l.hStart <= 65536
                      && l.hEnd >= -65536 && l.hEnd <= 65536,

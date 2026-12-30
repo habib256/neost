@@ -397,13 +397,14 @@ void testRecord() {
         b.w8(0x35, 1); b.w16(0x30, 0x0005);
         b.w16(0x32, 0x0001);             // DMA enregistrement ← DMA lecture
         b.w8(0x21, 0x00);
-        b.setFrame(0x10200, 0x10220, true);
+        b.setFrame(0x10200, 0x10240, true);   // enregistrement toujours en 16 bits ([B] SDMA.TXT)
         b.setFrame(0x10000, 0x10020, false);
         b.w8(0x01, 0x11);
         b.run(40 * 128);
         bool ok = true;
-        for (int i = 0; i < 32; ++i) ok = ok && b.ram[0x10200 + i] == uint8_t(0xa0 + i);
-        check("copie DMA → DMA : octets identiques", ok, 1);
+        for (int i = 0; i < 32; ++i)
+            ok = ok && b.ram[0x10200 + 2 * i] == uint8_t(0xa0 + i) && b.ram[0x10201 + 2 * i] == 0;
+        check("copie DMA → DMA : octets rangés en mots", ok, 1);
         check("copie DMA → DMA : enregistrement fini", b.x.recording(), 0);
     }
 }

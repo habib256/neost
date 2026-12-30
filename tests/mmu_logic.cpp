@@ -74,6 +74,18 @@ int testMmuMapping() {
         }
     }
 
+    // « 11 » (RS3 et RS2 à 1) vaut 2 Mo sur le GSTMCU, STE et Mega STE ([B] ST-4081 feuille 18). Avec 4 Mo posés, la
+    // banque 1 répond donc en $200000 ; une banque 1 de 512 Ko annoncée à 2 Mo s'y répète tous les 512 Ko (feuille 25).
+    for (MachineType profile : {MachineType::Ste, MachineType::MegaSte}) {
+        Bus bus(2560 * 1024, profile);
+        MmuGlue glue;
+        bus.glue = &glue;
+        glue.memConfig_ = 0x0F;
+        bus.ram[0x200010] = 0x77;
+        check(bus.read8(0x200010) == 0x77, "MMU config 11 selects 2 MB banks");
+        check(bus.read8(0x280010) == 0x77, "512K chips repeat inside a 2 MB bank");
+    }
+
     // Le constructeur/reconfigure ont un défaut préprogrammé assumé. Le reset
     // chaud le préserve ; le reset froid doit imposer zéro AVANT le reset CPU.
     for (MachineType profile : {MachineType::St, MachineType::MegaSt,

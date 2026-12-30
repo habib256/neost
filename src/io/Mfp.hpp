@@ -224,6 +224,9 @@ public:
     bool    inDispatch_ = false;        // cf. setInDispatch (non sérialisé, transitoire)
     // Décalage « début → fin » d'un accès MMIO, en cycles bus (cf. Cpu68k::cyclesIntoInstr :
     // Moira a déjà facturé le SYNC(2) de tête, la fin d'accès est donc à +2).
+    // [B] C'est la fin qui compte : Mostek MK68901 (déc. 1982, SHA-256 3598c321…), p. 16, « After the MK68901 asserts
+    // DTACK, the CPU negates DS. At this time, the MFP latches the data bus and writes the contents into the
+    // appropriate register ».
     // Verrou d'A/B : NEOST_MFP_WRITE_END (défaut 2 ; =0 restaure l'ancienne datation).
     static int64_t mmioWriteEnd();
 

@@ -446,9 +446,9 @@ int testBlitterRmw() {
             check.equal("DMA et arbitration restent à 8 MHz", rig.cpu.busClockNow() - grant, 20);
         }
     }
-    // Isoler l'IACK vidéo du créneau RAM : placer la pile dans le miroir void
-    // au-delà des ACIA/RTC ($FFFC70-7F). Les écritures sont ignorées, sans
-    // bus error ni attente périphérique. Aucun RTE n'est exécuté.
+    // Isoler l'IACK vidéo du créneau RAM : placer la pile dans les octets vides
+    // de la MMU ($FF800A-0F). Les écritures sont ignorées, sans bus error ni attente
+    // périphérique ($FFFC70, pris auparavant, est un cycle /VPA : Bus::vpaCycleWait). Aucun RTE n'est exécuté.
     // Balayer les dix phases E-clock pour mesurer aussi le cas sans attente.
     for (bool sixteen : {false, true}) {
         for (int level : {2, 4}) {
@@ -457,15 +457,15 @@ int testBlitterRmw() {
                 MegaSteRig rig(0x4E71, false, sixteen);
                 rig.bus.scu.write8(0xFF8E01, 0x14);
                 rig.bus.write32(uint32_t((24 + level) * 4), 0xFC1000);
-                rig.cpu.setReg(15, 0xFFFC80);
+                rig.cpu.setReg(15, 0xFF8010);
                 rig.cpu.setSr(0x2000);
                 rig.cpu.addBusWaitCycles(phase);
                 rig.scheduler.runTo(rig.cpu.busClockNow());
                 int64_t pclo = -1, sr = -1;
-                rig.bus.watchBase_ = 0xFFFC00;
+                rig.bus.watchBase_ = 0xFF8000;
                 rig.bus.watchHook = [&](uint32_t a, uint8_t) {
-                    if (a == 0xFFFC7E) pclo = rig.cpu.busClockNow();
-                    if (a == 0xFFFC7A) sr = rig.cpu.busClockNow();
+                    if (a == 0xFF800E) pclo = rig.cpu.busClockNow();
+                    if (a == 0xFF800A) sr = rig.cpu.busClockNow();
                 };
                 if (level == 2) rig.cpu.raiseHbl(); else rig.cpu.raiseVbl();
                 rig.cpu.updateIplNow();

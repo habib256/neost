@@ -731,17 +731,12 @@ void testFalconDspStreamResume() {
     auto oldReader = StateArchive::loader(oldCpu.data(), oldCpu.size());
     m.cpu.serialize(oldReader, false);
     const auto old = stepTimes(m, 3);
-    // Sur cette paire, trois horloges de crédit et le report impair de
-    // Moira avancent le premier arrêt de deux cycles à 8 MHz. Le cycle
-    // suivant récupère une partie du décalage sur la lecture de ST-RAM.
-    expect(oldReader.ok() && oldReader.consumed() && old[0] == resumed[0] + 2,
-           "Falcon DSP : avance du second mot avant DBF", old[0] - resumed[0]);
-    const int64_t gain = old[0] + old[1] + old[2] - resumed[0] - resumed[1] - resumed[2];
-    expect(gain == 1, "Falcon DSP : avance après DBF et remplissage suivant", gain);
+    expect(oldReader.ok() && oldReader.consumed() && old[0] == resumed[0] + 1,
+           "Falcon DSP : le second mot gagne deux horloges CPU", old[0] - resumed[0]);
 }
-// Reprendre un flux juste après une paire, quand le mot suivant n'est
-// plus en attente mais que la fraction de recouvrement reste à reporter.
-void testFalconDspStreamFraction() {
+// Warum et Autowaschen Verboten envoient des MOVE.W (A0)+,(A1) déroulés, sans poignée de main, à une boucle DSP de
+// 26 Tc par mot (P:$25A8). Un flux plus rapide écrase un mot et fige la démo : au moins 13 horloges de 16 MHz par mot.
+void testFalconDspStreamRate() {
     Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
     m.bus.rom = romWith({
         0x46FC, 0x2700, 0x11FC, 0x0021, 0x8007,
@@ -756,38 +751,11 @@ void testFalconDspStreamFraction() {
     m.bus.romBase = 0xE00000;
     m.freezeHostClocks();
     m.reset();
-    stepTimes(m, 7 + 17 + 2);                  // tour en cache, première paire
-    auto clocks = [&]() {
-        std::vector<int64_t> times;
-        for (int i = 0; i < 10; ++i) {
-            m.stepInstruction();
-            times.push_back(m.cpu.coreClock());
-        }
-        return times;
-    };
-    int changed = 0;
-    for (int phase = 0; phase < 2; ++phase) {
-        std::vector<uint8_t> saved, oldCpu;
-        expect(m.saveState(saved), "Falcon DSP : sauver le reste de la paire", 0);
-        auto writer = StateArchive::saver(oldCpu);
-        m.cpu.serialize(writer, true, true, false);
-        const auto direct = clocks();
-        auto restore = [&]() {
-            expect(m.loadState(saved.data(), saved.size()), "Falcon DSP : recharger le flux", 0);
-        };
-        restore();
-        expect(clocks() == direct, "Falcon DSP : mêmes dates à 16 MHz après reprise", phase);
-        restore();
-        // La v111 redémarre avec une fraction nulle. Ce témoin doit
-        // distinguer exactement l'une des deux phases successives.
-        auto reader = StateArchive::loader(oldCpu.data(), oldCpu.size());
-        m.cpu.serialize(reader, true, true, false);
-        expect(reader.ok() && reader.consumed(), "Falcon DSP : bloc CPU v111 relu", 0);
-        if (clocks() != direct) ++changed;
-        restore();
-        stepTimes(m, 2);
-    }
-    expect(changed == 1, "Falcon DSP : une paire sur deux reporte la demi-horloge", changed);
+    stepTimes(m, 7 + 17);                      // premier tour : la boucle entre en cache
+    const int64_t start = m.cpu.coreClock();
+    stepTimes(m, 16);
+    const int64_t clocks = m.cpu.coreClock() - start;
+    expect(clocks >= 16 * 13, "Falcon DSP : 16 mots en flux, 26 Tc par mot au moins", clocks);
 }
 
 // Horloge E des 6850. [B] Falcon : CPUCLKB/8 (schéma rév. L f. 3 et 13), durées tirées des équations lues dans U62, U63 et
@@ -890,7 +858,7 @@ int testBus030Cycles() {
     testFalconDspWrite(false);
     testFalconDspWrite(true);
     testFalconDspStreamResume();
-    testFalconDspStreamFraction();
+    testFalconDspStreamRate();
     testTt();
     return g_fail;
 }

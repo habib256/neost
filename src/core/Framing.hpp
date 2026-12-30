@@ -71,7 +71,9 @@ void displayScale(const Shifter& sh, int& sx, int& sy);
 // Moniteur couleur SC1224. [B] Atari, « Atari Monitor Summary Specifications », 14 mai 1986, p. PDF 2 (sha256 b543f7c7…),
 // à 60 Hz : image active réglée en usine à 210 × 150 mm, soit 1,40, contre 210 × 131 mm (1,60) pour le SM124. Une ligne
 // y est donc 8/7 plus haute que ne le dit displayScale.
-// [F] Même hauteur de ligne à 50 Hz (déflexion verticale de pente fixe). Tranché par : une photo d'un SC1224 en PAL.
+// Même hauteur de ligne à 50 Hz : la rampe verticale a une pente fixe. [B] Schéma du SC1224, dossier Atari France, p. PDF 18
+// et 19 (sha256 d47ade41…) : la synchro n'entre que dans l'oscillateur d'IC701 ; la rampe se charge par des composants fixes, sans
+// commutation 50/60 Hz. Reste [F] la linéarité en bas de l'écran, où les 50 Hz vont plus loin.
 // Les captures et les enregistrements gardent des pixels entiers, sans cet étirement.
 constexpr float kSc1224Ratio = 210.0f / 150.0f;
 constexpr float kSquareRatio = 320.0f / 200.0f;        // pixels carrés, et image du SM124

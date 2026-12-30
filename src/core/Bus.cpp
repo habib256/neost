@@ -359,10 +359,10 @@ namespace {
     // Taille de la banque 0 (bits 2-3 de $FF8001). STE : la sélection RAM du GST
     // MCU ne regarde que RS3 puis RS2 (netlist 4081P18, multiplexeurs SAB sur RS3B) —
     // RS3 = 1 prend le chemin 2 Mo quel que soit RS2, donc « 11 » vaut 2 Mo ; sur
-    // ST, « 11 » reste invalide (banque vide, modèle Hatari).
+    // ST, « 11 » reste invalide (banque vide, modèle Hatari). Mega STE : même puce ([B] schéma rév. 2 f. 5, U501).
     uint32_t mmuBank0Size(uint8_t conf, MachineType m) {
         const uint8_t c = (conf >> 2) & 3;
-        return (m == MachineType::Ste && c == 3) ? BANK_2M : mmuConfSize(c);
+        return (machineIsSte(m) && c == 3) ? BANK_2M : mmuConfSize(c);
     }
     // RAM physiquement posée → taille des 2 banques (cf. STMemory_RAM_SetBankSize).
     void ramBanks(std::size_t bytes, uint32_t& b0, uint32_t& b1) {
@@ -398,6 +398,9 @@ namespace {
         return r & (ramSz - 1);                 // contenu dans la puce (aliasing)
     }
     // STE / Mega STE : RAS/CAS entrelacés (STMemory_MMU_Translate_Addr_STE).
+    // [B] ST-4081 rév. A (ST4081S.PDF, sha256 935c4dd9), feuilles 23 à 25 : chaque broche MADn porte deux bits voisins,
+    //     A(2n+1) et A(2n+2), quelle que soit la configuration ; MAD8 = A17/A18, MAD9 = A19/A20. Une puce plus petite ignore
+    //     ses broches hautes, donc les bits hauts de l'adresse : le masque ci-dessous.
     uint32_t mmuXlatSTE(uint32_t a, uint32_t ramSz, uint32_t mmuSz) {
         uint32_t r;
         if (ramSz == BANK_2M)        r = a & (mmuSz == BANK_2M ? 0xffffffffu : 0x1fffff);
@@ -436,10 +439,9 @@ int64_t Bus::mmuTranslate(uint32_t addr) const {
     //  · banques indépendantes (bits 0-1 honorés, modèle [D] MAME stmmu.cpp:475-494 @ ce391499d37d,
     //    configure_ram, qui ne gère d'ailleurs pas 2176/2560) : TOS 1.62/2.06 reconnaîtraient 2,5 Mo d'emblée —
     //    contredit les deux sources ci-dessus (aucun besoin de SIMMFIX).
-    // Le modèle Hatari est donc le seul cohérent avec les témoignages matériels. Reste
-    // non prouvé faute de mesure directe : la lecture de $FF8001 bits 0-1 sur STE et le
-    // décodage exact d'une banque 1 de 128 Ko (2176 Ko, config rare). À trancher sur
-    // vrai STE (écrire $09, motifs en $200000/$280000) si un jour disponible.
+    // [B] Le circuit le confirme : ST-4081 rév. A (sha256 935c4dd9), feuille 18, RAM1 et RAM2 ne dépendent que des
+    // adresses 17 à 21, de RS2 et de RS3 ; les bits 0-1 se relisent (vecteurs COMB.PRN) mais ne pilotent rien. Une banque 1
+    // de 128 Ko annoncée à 2 Mo se répète donc tous les 128 Ko (mmuXlatSTE).
     const uint32_t mmuB1 = (machine == MachineType::St || machine == MachineType::MegaSt)
                                ? mmuConfSize(static_cast<uint8_t>(conf & 3))
                                : mmuB0;
@@ -491,6 +493,8 @@ void Bus::rebuildMmuCache(uint8_t conf) const {
     cpuFastLimit_ = 0;                  // raccourci CPU (cf. cpuFastLimit)
 
     const uint32_t mmuB0 = mmuBank0Size(conf, machine);
+    // [A] rapporté : C. Zietz, cité à Atari-Forum p299780 (t=30241, 2016) : la MMU IMP ignore la configuration de la
+    // banque 1 et lui applique celle de la banque 0. Des ST en portaient aussi une : non modélisé, cf. TODO.
     // Même règle que mmuTranslate : seuls ST / Mega ST utilisent les bits 0-1 pour
     // la banque 1 ; les STE (MMU « IMP ») calquent la banque 1 sur la banque 0.
     const uint32_t mmuB1 = (machine == MachineType::St || machine == MachineType::MegaSt)
@@ -869,7 +873,9 @@ void Bus::buildIoFault() const {
     if (machine == MachineType::Falcon) {
         // [A] Lectures sur Falcon, tests/buserror/results/fal_{n,c}_{b,w}.txt
         // (archive Hatari @ 36a8acf0). Les bornes de fin des relevés sont exclues.
-        // [F] Les écritures suivent provisoirement le même décodage.
+        // [D] Écritures : même décodage dans la netlist du COMBEL (docs/COMBEL_NETLIST.md @ v0.1), qui redonne
+        //     par ailleurs ces relevés à l'octet près dans les deux modes de bus. Seule exception :
+        //     l'octet impair des ACIA (cf. busFaultNSlow).
         const bool compat = !(falconBusControl_ & 0x20);
         if (compat) {
             clear(0xFF8000, 0x400); clear(0xFF8560, 1); clear(0xFF8564, 1);
@@ -885,7 +891,10 @@ void Bus::buildIoFault() const {
             clear(0xFF9800, 0x400);
         }
         clear(0xFF8604, 12); clear(0xFF8920, 6); clear(0xFF8930, 20);
-        clear(0xFF8A00, 0x40); clear(0xFFA200, 8); clear(0xFFFA00, 0x30);
+        // [A] Bit 3 de $FF8007 : le blitter ne répond plus et EmuTOS s'arrête (czietz, Atari-Forum p484169).
+        // [D] Le COMBEL ne rend alors pas DSACK et le chien de garde finit le cycle (docs/COMBEL_NETLIST.md @ v0.1).
+        if (!(falconBusControl_ & 0x08)) clear(0xFF8A00, 0x40);
+        clear(0xFFA200, 8); clear(0xFFFA00, 0x30);
         clear(0xFFFC00, 8); clear(0xFFFF82, 2);
         ioFaultMachine_ = machine;
         ioFaultBuilt_ = true;
@@ -969,7 +978,11 @@ bool Bus::busFault(uint32_t addr) const {
     }
 
     // RAM ($0-$3FFFFF) : décodée par le MMU ; jamais de bus error (banque vide → 0).
-    if (addr < stRamWindowEnd()) return machineHas68030(machine) && addr >= ram.size();
+    // [D] Falcon en mode de bus STE ($FF8007 bit 5 à 0) : le COMBEL acquitte tout l'espace de la RAM, même
+    //     au-delà de celle qui est posée (netlist, docs/COMBEL_NETLIST.md @ v0.1). [F] Valeur lue : $FF.
+    if (addr < stRamWindowEnd())
+        return machineHas68030(machine) && addr >= ram.size() &&
+               (machine != MachineType::Falcon || (falconBusControl_ & 0x20));
 
     // ROM TOS : jamais de bus error sur TOUTE la fenêtre décodée (1 Mo à $E00000,
     // 192 Ko à $FC0000 — cf. romWindowSize), pas seulement la taille du fichier.
@@ -1072,6 +1085,9 @@ bool Bus::busSelfTest() {
 
 bool Bus::protectedBusCycle(uint32_t addr, bool write) const {
     addr = normalizeAddress(addr);
+    // [D] Falcon, $FF8007 bit 5 à 0 : le COMBEL ne décode plus aucune erreur (netlist, docs/COMBEL_NETLIST.md @ v0.1),
+    //     ni protection du superviseur, ni écriture en ROM. Seul reste le chien de garde.
+    if (machine == MachineType::Falcon && !(falconBusControl_ & 0x20)) return false;
     // [B] Atari ST Hardware Specification, 7 janvier 1986 § 8 p. 25 :
     // écrire dans la plage $0-$7 ou dans la ROM provoque une erreur de bus.
     // 1) Écritures TOUJOURS fautives, même en superviseur (cf. Bus.hpp) : la ROM
@@ -1095,6 +1111,11 @@ bool Bus::protectedBusCycle(uint32_t addr, bool write) const {
     return false;
 }
 
+bool Bus::falconSilentWrite(uint32_t addr) const {
+    return machine == MachineType::Falcon && !(falconBusControl_ & 0x20) &&
+           normalizeAddress(addr) < stmap::VECTORS_END && cpu && !cpu->supervisorBusCycle();
+}
+
 bool Bus::busFaultNSlow(uint32_t addr, unsigned n, bool write) const {
     const uint32_t last = normalizeAddress(addr + n - 1);
     addr = normalizeAddress(addr);
@@ -1103,6 +1124,7 @@ bool Bus::busFaultNSlow(uint32_t addr, unsigned n, bool write) const {
     if (wide && (last < addr || last - addr != n - 1)) return true;
 
     if (protectedBusCycle(addr, write)) return true;
+    if (write && falconSilentWrite(addr)) return true;   // absorbée par faultOrHalt, sans exception
 
     if (novaEnabled() && (novaMemorySelect(addr) || novaMemorySelect(last) ||
                           novaIoSelect(addr) || novaIoSelect(last))) return false;
@@ -1130,6 +1152,9 @@ bool Bus::busFaultNSlow(uint32_t addr, unsigned n, bool write) const {
 
     // 4) Espace IO : carte par octet (whitelist ioMem) — un word/long ne faute
     //    que si TOUS ses octets fautent.
+    // [D] Falcon, écriture d'octet à une adresse impaire d'ACIA : U62 ne baisse que /LDS (en lecture il
+    //     baisse les deux), et le COMBEL ne sélectionne les 6850 que sur /UDS (docs/COMBEL_NETLIST.md @ v0.1).
+    if (machine == MachineType::Falcon && write && n == 1 && (addr & 0xFFFFF9u) == 0xFFFC01u) return true;
     for (unsigned i = 0; i < n; ++i)
         if (!busFault(addr + i)) return false;
     // Registre ABSENT de ce modèle (et non accès interdit) : retenu pour le frontend
@@ -1287,7 +1312,7 @@ uint16_t Bus::videoRead16At(uint32_t addr, int64_t clock) {
     const uint16_t w = at(clock);
     // [F] Phase du LOAD sur silicium ST (VideoCounter.cpp, commitScanline) : elle ne compte que si
     // une période LOAD plus tôt ou plus tard (±4 cycles) le bus portait un autre mot.
-    if (at(clock - 4) != w || at(clock + 4) != w) NEOST_F("vc.load_phase_st");
+    if (!machineIsSte(machine) && (at(clock - 4) != w || at(clock + 4) != w)) NEOST_F("vc.load_phase_st");
     return w;
 }
 
@@ -1599,8 +1624,10 @@ uint8_t Bus::rdMfp(uint32_t a) {
     // l'octet IMPAIR porte un registre câblé, l'octet pair d'un accès mot n'ajoute rien.
     // Accès du blitter (maître de bus, Blitter::readWord) : rien n'est facturé au
     // CPU, le blitter compte ses propres 4 cycles par accès.
-    // [F] Inconnu : l'attente du DTACK du 68901 allonge-t-elle le cycle du blitter ?
-    //     Tranché par : une mesure d'un blit vers $FFFA01 sur un vrai STE.
+    // [D-RTL] L'attente du 68901 allonge pourtant son cycle : stBlitter.sv:332-349 (J. Cwik), MiSTery @ a00deb5, reste
+    //     en S4 tant que ni /DTACK ni /BERR ne sont vus. Non porté : NeoST rend cet accès trop court.
+    // [F] De combien : 3 ou 4 cycles si la phase est celle du 68000 (Cpu68k::addMfpWaitCycles). Tranché par : une
+    //     mesure d'un blit vers $FFFA01 sur un vrai STE.
     if (blitterMasterAccess) NEOST_F("bus.blitter_mfp_dtack_a");
     if (cpu && !blitterMasterAccess) cpu->addMfpWaitCycles();
     Mfp* chip = a >= 0xFFFA80u ? mfpTt : mfp;
@@ -1614,7 +1641,7 @@ void Bus::wrMfp(uint32_t a, uint8_t v) {
     // Octets PAIRS : non décodés, écriture jetée (IoMem_BusErrorEvenWriteAccess).
     if (!(a & 1) || (a & 0x3F) >= 0x31) return;
     if (blitterMasterAccess) NEOST_F("bus.blitter_mfp_dtack_b");
-    if (cpu && !blitterMasterAccess) cpu->addMfpWaitCycles();   // cf. rdMfp
+    if (cpu && !blitterMasterAccess) cpu->addMfpWaitCycles(true);   // cf. rdMfp
     Mfp* chip = a >= 0xFFFA80u ? mfpTt : mfp;
     chip->write8(a, v);
     if (chip == mfpTt && scc && (a == 0xFFFA9Du || a == 0xFFFAA3u))
@@ -1687,8 +1714,9 @@ void Bus::wrMidi(uint32_t a, uint8_t v) {
     if (cpu) cpu->updateIpl();            // un octet bouclé peut lever l'IRQ ACIA
 }
 
-uint8_t Bus::rdRtc(uint32_t a) { return rtc->read8(a); }            // Mega ST / Mega STE
-void    Bus::wrRtc(uint32_t a, uint8_t v) { rtc->write8(a, v); }
+// Mega ST / Mega STE : cycle /VPA (cf. vpaCycleWait).
+uint8_t Bus::rdRtc(uint32_t a) { vpaCycleWait(a); return rtc->read8(a); }
+void    Bus::wrRtc(uint32_t a, uint8_t v) { vpaCycleWait(a); rtc->write8(a, v); }
 
 // STE / Mega STE : joypads / paddles / lightpen + DIP switches Mega STE
 // ($FF9200-$FF9223). Port fidèle de Hatari joy.c via StePads (multiplexage par le
@@ -1739,7 +1767,7 @@ uint8_t Bus::rdStePads(uint32_t a) {
         case 0xFF9202: return uint8_t(stePads.readDirections(stePadButtons_[0], stePadButtons_[1]) >> 8);
         case 0xFF9203: {                     // lire l'octet bas invalide la sélection (JOYWE)
             const uint8_t v = uint8_t(stePads.readDirections(stePadButtons_[0], stePadButtons_[1]) & 0xFF);
-            if (machine == MachineType::Ste) stePads.noteLowByteRead();
+            if (machineIsSte(machine)) stePads.noteLowByteRead();   // même puce sur les deux
             return v;
         }
         // Paddle/analogique X/Y ($FF9211/13/15/17) : axes hôte ou repli numérique,
@@ -1759,21 +1787,20 @@ void Bus::wrStePads(uint32_t a, uint8_t v) {
     // seule / sans effet (joy.c : Joy_StePadButtons_DIPSwitches_WriteWord ne fait rien).
     // On latche les deux octets du mot $FF9202/$FF9203.
     if (a == 0xFF9202 || a == 0xFF9203) { stePads.writeSelectByte(a, v); return; }
-    // STE : le GST MCU n'acquitte $FF9200-01, $FF9210-17 et $FF9220-23 qu'en
-    // LECTURE (netlist 4081 : BUTR/PADR/PENR contiennent IRWZ) → toute écriture
-    // fait bus error. Mega STE non touché ($FF9200 y porte les DIP, pas de netlist).
+    // STE, Mega STE : le GST MCU n'acquitte $FF9200-01, $FF9210-17 et $FF9220-23 qu'en
+    // LECTURE ([B] netlist 4081 : BUTR/PADR/PENR contiennent IRWZ) → toute écriture
+    // fait bus error. [B] Vecteurs de test d'Atari (COMB.PRN, sha256 0b673f09…) : écrire $FF9200, $FF9210
+    // ou $FF9220 laisse /DTACK à 1. [B] Mega STE : même puce (U501, schéma rév. 2 f. 5).
     // … sauf quand le maître du bus est le BLITTER : la faute est celle du 68000, et la
     // lever d'ici faisait traverser une moira::BusError à un blit en cours
     // (blitterMasterAccess resté vrai, faute sur une adresse que le CPU n'a pas touchée).
     // L'écriture du blitter est simplement perdue.
-    if (machine == MachineType::Ste && cpu) {
+    if (machineIsSte(machine) && cpu) {
         if (!blitterMasterAccess) cpu->triggerBusError(a, true);
         return;
     }
-    // Écriture OCTET sur $FF9200 (adresse paire) → bus error, comme en lecture
-    // (Joy_StePadButtons_DIPSwitches_WriteWord). Les autres écritures de la plage
-    // (lightpen incluse : IoMem_WriteWithoutInterception) sont ignorées sans faute.
-    if (a == 0xFF9200 && ioAccessWidth_ == 1 && cpu) { cpu->triggerBusError(a, true); return; }
+    // [D] Falcon : écriture ignorée sans faute, octet compris. La netlist du COMBEL (docs/COMBEL_NETLIST.md @ v0.1) décode
+    // l'écriture comme la lecture. ≠ [D] Hatari joy.c:574 @ 36a8acf0 : faute sur l'octet $FF9200.
 }
 
 // Registre Cache/CPU MegaSTE $FF8E21, relisible (latch écrit par TOS 2.x). cf.
@@ -1855,8 +1882,11 @@ Bus::FalconMonitor Bus::falconMonitorType() const {
 //    capture « avant »), 142 % avec 1 et 3, 196 % avec 1, 3 et 4 ou 1 seul. Pont fermé = 0 ([B] schéma), donc
 //    0110. « On » du § 2.1.9 est donc un pont soudé pour les segments 3 et 4 : 1 attente ROM d'origine, et non
 //    les 2 de l'en-tête de Hatari ([D] stMemory.c:397-445 @ 36a8acf0, même valeur). Le segment 2 est ouvert,
-//    alors que le bus vidéo du Falcon livré fait 32 bits : le guide s'y lit à l'inverse. Ces ponts agissent
-//    donc bien sur la ROM, liaison que le schéma ne montre pas. NeoST ne les fait pas varier.
+//    alors que le bus vidéo du Falcon livré fait 32 bits : le guide s'y lit à l'inverse.
+//    [D] La liaison que le schéma ne montre pas : le COMBEL copie DATA8-13 au passage de chaque lecture de
+//    $FF8006 (netlist, docs/COMBEL_NETLIST.md @ v0.1). Avec $x6, il rend ensuite 4 horloges en RAM et 5 en ROM ;
+//    bit 0 = une attente de RAM, bits 3-2 = 0, 1 ou 2 attentes de ROM. [C] TOS 4.04 le lit deux fois dès
+//    $E00034. Avant cette lecture les attentes sont indéterminées. NeoST ne les fait pas varier.
 uint8_t Bus::rdFalconCfg(uint32_t a) {
     if (a == 0xFF8006)
         return uint8_t((unsigned(falconMonitorType()) << 6) |
@@ -1865,7 +1895,7 @@ uint8_t Bus::rdFalconCfg(uint32_t a) {
 }
 void Bus::wrFalconCfg(uint32_t a, uint8_t v) {
     if (a == 0xFF8006) return;
-    if ((falconBusControl_ ^ v) & 0x20) ioFaultBuilt_ = false;
+    if ((falconBusControl_ ^ v) & 0x28) ioFaultBuilt_ = false;
     falconBusControl_ = v;
     if (cpu) cpu->setBusSpeed(v & 1);
 }
@@ -2015,12 +2045,21 @@ const Bus::MmioSlot* Bus::mmioSlotFor(uint32_t addr) const {
     return nullptr;
 }
 
-// STE : $FFFC08-$FFFDFF ne sélectionne aucune puce mais reste un cycle VPA ([B] ST-4081
-// feuille 3, P3083, /VPA sur tout $FFFC00-$FFFDFF) : le 68000 attend l'E-clock comme pour l'ACIA.
+// $FFFC08-$FFFDFF : ni /DTACK ni bus error, un cycle /VPA. Le 68000 attend l'E-clock comme pour l'ACIA,
+// que l'adresse porte une puce (l'horloge RP5C15 des Mega) ou rien.
+// STE — [B] ST-4081 feuille 3, P3083 : /VPA sur tout $FFFC00-$FFFDFF. [B] Vecteurs de test d'Atari pour la même puce
+//     (COMB.PRN, sha256 0b673f09…) : $FFFC00 à $FFFD00 donnent /VPA = 0 et /DTACK = 1, $FFFE00 non.
+// Mega STE — [B] schéma rév. 2 (sha256 db281030…) f. 5 : même GSTMCU (U501), qui sélectionne l'horloge ; mêmes vecteurs,
+//     $FFFC20 : /RTCCS = 0, /VPA = 0, /DTACK = 1. /VPA y vient de la PAL U407 (CLKCTL16, sha256 5c387199…).
+// Mega ST — [B] schéma C100166 rév. 9 f. 1 : la PAL de l'horloge (U37) ne sort que /RTCWR, /RTCRD et /RTCCS, et reçoit
+//     /VMA en broche 3 ; le 68000 n'abaisse /VMA que dans un cycle /VPA (M68000UM Rev. 8, annexe B).
+//     [F] Le reste de la plage sur ST et Mega ST : [A] il ne faute pas, mais rien ne dit si le GLUE rend /VPA ou /DTACK.
+//     Tranché par la netlist du GLUE.
 // Un cycle bus = un octet seul, ou l'octet pair d'un mot. Pas pour le blitter (pas de VPA).
-void Bus::steVpaVoidWait(uint32_t addr) {
-    if (machine != MachineType::Ste || !cpu || blitterMasterAccess) return;
-    if (addr < 0xFFFC08 || addr > 0xFFFDFF) return;
+void Bus::vpaCycleWait(uint32_t addr) {
+    if (!cpu || blitterMasterAccess || addr < 0xFFFC08 || addr > 0xFFFDFF) return;
+    const bool rtcOfMegaSt = machine == MachineType::MegaSt && addr >= 0xFFFC20 && addr <= 0xFFFC3F;
+    if (!machineIsSte(machine) && !rtcOfMegaSt) return;
     if ((addr & 1) && ioAccessWidth() != 1) return;
     cpu->addAciaWaitCycles();
 }
@@ -2050,11 +2089,13 @@ void Bus::resetFalconIo(bool cold) {
     // TOS 4.0x y ajuste lui-même le mode (cf. FalconNvram::factoryImage).
     ioFaultBuilt_ = false;
     // Bit 6 (démarrage à chaud) : TOS le pose une fois la mémoire validée et le relit
-    // au reset suivant pour sauter le test mémoire. [D] Hatari stMemory.c:291-296
-    // @ a03cd7c3 le pose pour simuler un démarrage à chaud. [F] Que le bouton reset le
-    // conserve et que la mise sous tension l'efface : déduit de son usage, non
-    // documenté. Tranché par : lecture de $FF8007 après un reset sur le fer.
-    falconBusControl_ = uint8_t(0x20 | (cold ? 0 : (falconBusControl_ & 0x40)));
+    // au reset suivant pour sauter le test mémoire ([C] TOS 4.04 $E00094).
+    // [D] Netlist du COMBEL (ijor, sources : docs/COMBEL_NETLIST.md @ v0.1), simulée : /RESET seul rend
+    //     $40 après $FF, /POR avec /RESET rend $00. Tous les autres bits tombent, bit 5 compris :
+    //     le Falcon part à 8 MHz et en mode de bus STE ; [C] TOS 4.04 $E0008E pose $25 aussitôt.
+    //     Hatari stMemory.c:291-296 @ a03cd7c3 part bit 5 à 1 : écart voulu.
+    ioFaultBuilt_ = false;                       // la carte dépend des bits 3 et 5
+    falconBusControl_ = uint8_t(cold ? 0 : (falconBusControl_ & 0x40));
     // [F] /RESET remet les registres du VIDEL à zéro ; la palette survit (cf. Videl::reset).
     videl_.reset();
 }
@@ -2227,15 +2268,14 @@ uint8_t Bus::mmioRead8(uint32_t addr) {
         if (addr == 0xFF9201u) return 0;
     }
     if (const MmioSlot* s = mmioSlotFor(addr)) return (this->*(s->read))(addr);
-    steVpaVoidWait(addr);
+    vpaCycleWait(addr);
     if (machine == MachineType::Ste) {
         // $FF8001 : quatre bascules ID0-3 relues sur IDB0-3, IDB4-7 à VSS (netlist
         // REGISTER.PIN du 4081) — le haut de l'octet relit 0.
         if (addr == 0xFF8001 && glue) return uint8_t(glue->read8(addr) & 0x0F);
-        // $FF9000 : IDB8 = GAMECART, IDB9 = VSS ; IDB10-15 non pilotés (bus flottant,
-        // rendu $FF comme le reste du vide MMIO).
-        if (addr == 0xFF9000) return uint8_t(0xFC | (gameCart ? 1 : 0));
     }
+    // $FF9000 : IDB8 = GAMECART, IDB9 = VSS ; IDB10-15 non pilotés (bus flottant, rendu $FF comme le reste du vide MMIO).
+    if (addr == 0xFF9000 && hasGameCart()) return uint8_t(0xFC | (gameCart ? 1 : 0));
     if (glue) return glue->read8(addr);   // MMU et reste du MMIO
     return 0xFF;
 }
@@ -2276,8 +2316,8 @@ void Bus::mmioWrite8(uint32_t addr, uint8_t v) {
         if (addr == 0xFF9200u || addr == 0xFF9201u) return;
     }
     if (const MmioSlot* s = mmioSlotFor(addr)) { (this->*(s->write))(addr, v); return; }
-    steVpaVoidWait(addr);
-    if (addr == 0xFF9000 && machine == MachineType::Ste) { gameCart = v & 1; return; }
+    vpaCycleWait(addr);
+    if (addr == 0xFF9000 && hasGameCart()) { gameCart = v & 1; return; }
     if (glue) glue->write8(addr, v);
 }
 

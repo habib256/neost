@@ -38,12 +38,13 @@ namespace {
     // interne compte.
     // [B] ST-4082 « BLT CELL », 15 sept. 1988, feuille 1 (4082.pdf, sha256 bfb30f91) : compteur
     // de 7 cellules (P1047 à P1017) cadencé par AS, remis à zéro par BUSY, TMOUT au dernier étage.
-    // Tout front d'AS y compte, ceux du CPU comme ceux du blitter. Révision du ST non repérée.
+    // Tout front d'AS y compte, ceux du CPU comme ceux du blitter. [B] Même compteur
+    // (P1017 à P1022 et P1030, XASI, BUSY), masqué par HOG, dans le TA-4021 rév. C du 1er oct. 1986, f. 1 (sha256 5e116a17…).
     // [D] stBlitter.sv:238-250 @ a00deb5b, avec fx68k @ 0602ee46 : un CPU à 2 cycles internes (EXG)
     // est arrêté avant de poser AS. tools/run_stblitter_bench.py, programmes gap* : 63 accès à
     // +0, 64 à +2, +4, +6, +8. [B] M68000UM Rev 8 § 5.2.2 p. 5-15 donne le mécanisme, sans chiffre.
     // [D] Hatari blitter.c:69-79 @ f0736b24 dit 4 cycles, et précise « my guess » : non retenu.
-    // [A] rapporté : Cyprian, sur STE et Mega STE, 63 accès de données dans une tranche (Atari-Forum p401998) ; ijor, p402066 :
+    // [A] rapporté : Cyprian, sur STE et Mega STE, 63 accès de données dans une tranche (Atari-Forum p402053) ; ijor, p402066 :
     // un accès du CPU y est compté, et seuls comptent les cycles internes de l'instruction, pas l'ordre de ses accès.
     // [F] La fenêtre de 2 cycles reste sans relevé. Tranché par : compter les accès après EXG, NOP et MULU sur un STE.
     constexpr int kResumeCountWindow = 2;
@@ -156,9 +157,9 @@ static bool blitWordFault(const Bus& bus, uint32_t addr) {
 //      de core/FalconRam.hpp, tirée de cette capture. [A rapporté] Anima, f030probe, RGB
 //      640 × 400 × 16 (hatari 89b455f8) : 5,65 horloges par mot rempli, 11,25 copié, 16,90 en XOR.
 //  [A rapporté] Bit 2 à 0 (blitter à 8 MHz, jamais laissé ainsi par TOS) : même sonde, 17,80
-//      horloges par mot copié, soit deux accès de 4 cycles de 8 MHz et leurs attentes. L'arbitrage (prise, restitution, PRE_START) garde ses valeurs de 8 MHz ; le bit 3
-//      (« Blitter Flag », [D] commentaire de Hatari ioMemTabFalcon.c:104-110 @ a03cd7c3,
-//      sans effet chez lui) n'est pas modélisé.
+//      horloges par mot copié, soit deux accès de 4 cycles de 8 MHz et leurs attentes. [D] La netlist du COMBEL
+//      donne ces 8 horloges (docs/COMBEL_NETLIST.md @ v0.1), sauf le PRE_START, non simulé. Bit 3 à 1 : le blitter ne
+//      répond plus (Bus::buildIoFault).
 int Blitter::accessCycles(uint32_t addr) {
     if (bus_.machine != MachineType::Falcon) return kCyclesPerBusAccess;
     int clocks = (bus_.falconBusControl() & 0x04) ? 5 : 2 * kCyclesPerBusAccess;   // horloges de 16 MHz
@@ -430,8 +431,9 @@ void Blitter::onSlice() {
     // ne s'en remet pas à ce raisonnement : garde explicite, comme write8/write16.
     if (inSlice_) return;
     if (!(reg_[0x3C] & 0x80)) { clearPreStartWindow(); return; }   // pause/reset
-    const bool falcon16 = bus_.machine == MachineType::Falcon && (bus_.falconBusControl() & 0x04);
-    const int arbIn  = (bus_.machine == MachineType::MegaSte) ? 8 : falcon16 ? 2 : 4;
+    const bool falcon   = bus_.machine == MachineType::Falcon;
+    const bool falcon16 = falcon && (bus_.falconBusControl() & 0x04);
+    const int arbIn  = (bus_.machine == MachineType::MegaSte) ? 8 : falcon16 ? 2 : falcon ? 5 : 4;
     const int budget = (reg_[0x3C] & 0x40) ? -1
                      : kNonHogBusBlitter - (busCountError_ ? 1 : 0);
     busCountError_ = false;
@@ -448,7 +450,8 @@ void Blitter::onSlice() {
     sliceBus_ = 0;
     // [A] Falcon030 de redpixel, Atari-Forum p484654, captures ID 16 et 17, 24 346 concessions relues le
     // 2026-12-28 : premier AS↓ du blitter 5 horloges de 16 MHz après BGACK↓ (2 cycles et demi), premier
-    // AS↓ du CPU 2 horloges après BGACK↑. [F] À 8 MHz (bit 2 de $FF8007 à 0), les valeurs du ST.
+    // AS↓ du CPU 2 horloges après BGACK↑. [D] À 8 MHz (bit 2 de $FF8007 à 0) : dix horloges de 16 MHz à la prise,
+    // et BGACK↑ à la fin du dernier accès. Netlist du COMBEL (docs/COMBEL_NETLIST.md @ v0.1), qui redonne les cinq à 16 MHz.
     half16_ = falcon16 ? 1 : 0;
     inSlice_ = true;
     const bool done = runSlice(budget);
@@ -456,7 +459,7 @@ void Blitter::onSlice() {
     static const bool endDiag = neost::env::get("NEOST_BLIT_START_DIAG") != nullptr;
     if (endDiag && sched_)
         neost::log::err("[BLEND] %lld\n", (long long)sched_->liveNow());
-    billCycles(falcon16 ? 1 : kArbOut);    // restitution au CPU
+    billCycles(falcon ? 1 : kArbOut);    // restitution au CPU
     if (done) finishTransfer();            // Blitter_Start [D] blitter.c:871 @ f0736b24 : IRQ après arbitration
     if (!done) {
         // Part CPU non-hog : armer le comptage des accès bus CPU (port

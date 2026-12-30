@@ -271,7 +271,7 @@ int testShifterStateGeometry() {
     bus.write32(0xFF98C4, 0xFC000000);
     bus.write32(0xFF98C8, 0x00800000);
     bus.ram[vbase] = 0x80;
-    bus.ram[vbase + 12] = 0x80;
+    bus.ram[vbase + 10] = 0x80;    // pas de 10 octets : la ligne se lit depuis le mot long $08, plan 1 au mot $0A
     sh.renderFrame();
     check(sh.width() == 16 && sh.snapLiveHeight() == 2 &&
           sh.pixels()[0] == 0xFFFF0000u && sh.pixels()[16] == 0xFF008200u,
@@ -279,7 +279,7 @@ int testShifterStateGeometry() {
     bus.write16(0xFF8266, 0x10);
     bus.write16(0xFF8210, 8);
     bus.write32(0xFF9A04, 0x000000FC);  // indice 129
-    bus.ram[vbase + 12] = 0;
+    bus.ram[vbase + 10] = 0;
     bus.ram[vbase + 14] = 0x80;
     sh.renderFrame();
     check(sh.width() == 16 && sh.height() == 2 && sh.pixels()[0] == 0xFF0000FFu,

@@ -92,8 +92,9 @@ void DmaSound::setMfp(Mfp* m) {
 // [B] Atari, SMOD.TXT (4 avril 1988, § « Three new signal pins ») spécifie une
 // impulsion SINT haute de 480 ns à la frontière. ST-4081 rév. A, feuille 20
 // (8 novembre 1988), distingue le PAD SINT (PK001–004) de SFRAME (PK054–056).
-// [F] Largeur et polarité du SINT au pad en boucle sur carte STE de série :
-// à relever simultanément au pad et sur GPIP7/TAI.
+// [B] Même feuille, calcul : PK054 abaisse SINTSB à la demi-période 9 de 16 MHz et force PK001 ; PK027 l'efface à 7 du
+// créneau suivant. SINT est donc haut 14 demi-périodes, 437,5 ns hors délais de porte, et haut en continu
+// quand SNDON vaut 0 (PK032). Plus d'une période du MFP à 4 MHz (250 ns) : le front est vu. Une largeur nulle suffit ici.
 // Ici xsint_ suit la sortie normalisée de l'inverseur : haute pendant la trame.
 // [B] Atari STE C300780-001 rév. A (3 oct. 1989, extern/mistery/doc, SHA-256 408a1394…), f. 2 :
 // U211A inverse XSINT. Sa sortie rejoint le XOR du moniteur pour GPIP7 et A, B et /CLR

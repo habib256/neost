@@ -93,15 +93,15 @@ public:
                 selected_ = v;
                 // [B] YM2149 Broches § 1 p. 3 et p. 5 : DA3-DA0 adressent le registre, DA7-DA4 sont une
                 // adresse haute qui doit valoir 0000, sinon le bus DA passe en haute impédance.
-                // [F] La p. 5 garde l'adresse reçue « jusqu'à la suivante » sans dire si une écriture reste
-                // ignorée après une adresse refusée ; le code suit [D] psg.c:254-258 @ f0736b24. Tranché
-                // par : écrire R8 après avoir sélectionné $10, sur un vrai YM.
+                // [B] Écriture ignorée après une adresse refusée : General Instrument, « AY-3-8910/8912 PSG Data Manual »,
+                // février 1979, § 2.1.1 (sha256 1a563c12…) : seule une adresse haute valide verrouille le registre ; sinon les
+                // tampons du bus restent en haute impédance. C'est la fiche du modèle dont le YM2149 reprend le brochage.
                 // Au changement de sélecteur, $FF8800 relira la valeur (masquée) du registre choisi,
                 // ou 0xFF si sélecteur invalide ([D] psg.c:260-266 @ f0736b24).
                 regReadData_ = (selected_ < 16) ? regs_[selected_] : uint8_t(0xFF);
                 break;
             case 2: {                                     // $FF8802 : écriture donnée
-                if (selected_ >= 16) { NEOST_F("ym.write_after_bad_addr"); break; }  // registre invalide (≥16) → écriture ignorée ([D] psg.c:337-339 @ f0736b24)
+                if (selected_ >= 16) break;  // registre invalide (≥16) → écriture ignorée ([D] psg.c:337-339 @ f0736b24)
                 regReadData_ = v;                         // read-latch : valeur NON masquée ([D] psg.c:346 @ f0736b24)
                 // Masque les bits inutilisés À L'ÉCRITURE ([D] psg.c:354-361 @ f0736b24) → la relecture
                 // renvoie la valeur masquée.
@@ -445,11 +445,11 @@ private:
     // sur ST et STE).
     // [B] YM2149 § (1) p. 5 et § (5) p. 7 : 16·TP pour une période de ton, 256·EP pour 32 pas
     // d'enveloppe, soit une bascule ou un pas tous les 8 coups de fMaster, d'où le ÷ 8.
-    // [F] Machines NTSC : [D] clocks_timings.c:138,144 @ f0736b24 définit 32042400 Hz (STF) et 32215905 Hz
-    // (STE), qu'Hatari ne retient pas ([D] clocks_timings.c:178 @ f0736b24) ; la hauteur bougerait de
-    // −2,3 ou +7,1 cents. [B] Les deux quartz existent : schéma 1040ST C070787 rév. C, f. 3 (« NTSC
-    // 32.0424 MHz ») ; STe Field Service Manual p. 12 (« 32.215905 MHz (NTSC) »). Sur STE le YM n'en
-    // dépend pas (ci-dessous). Tranché par : la fréquence de sortie mesurée sur un ST NTSC.
+    // [B] ST et Mega ST : le YM suit le quartz de la machine. Le GLUE divise le 8 MHz du processeur et sort le 2 MHz
+    // (br. 54) qui entre dans CLK du 2149 (br. 22) : Mega 2 / Mega 4 Field Service Manual rév. A, p. 2.2 et fig. 16
+    // (p. PDF 31, sha256 5be8f5f8…) ; 520/1040 STF Field Service Manual, p. 2.2 et p. PDF 20 (sha256 571a9f50…). Un ST NTSC
+    // (32,0424 MHz, schéma 1040ST C070787 rév. C, f. 3) joue donc 2,3 cents plus bas qu'un PAL. Écart avec
+    // [D] Hatari, clocks_timings.c:178 @ f0736b24, qui garde le quartz PAL. Sur STE le YM n'en dépend pas (ci-dessous).
     // L'ancien 250 000 rond jouait ~4,6 cents trop bas sur toutes les machines.
     // Le quartz se choisit désormais en option (neost::pacing::Quartz) : la grille suit
     // l'horloge bus exacte (mclk/4) ÷ 32 — 250 663 au défaut, 250 331 à 32,0424 MHz, 251 686 à

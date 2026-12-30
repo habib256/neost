@@ -46,7 +46,11 @@ constexpr uint32_t LEFT_OFF_MED     = 0x0100;  // retrait gauche par bascule hi�
 constexpr uint32_t LEFT_OFF_2_STE_MED = 1u << 16;   // variante courte STE du retrait gauche med
 constexpr uint32_t HI_STAB          = 1u << 17;    // qualifie LEFT_OFF_MED : stabilisé en haute résolution seule (Closure STE/WS2)
 constexpr uint32_t LEFT_OFF_LO12    = 1u << 18;    // qualifie LEFT_OFF : basse résolution rendue au cycle 12
+constexpr uint32_t LEFT_CUT         = 1u << 19;    // qualifie LEFT_OFF : HSYNC de haute résolution vers 28, DE coupé à 32 → 14 o
 constexpr uint32_t MED_OFFSET_MASK  = 0xFu << 20;   // décalage SOURCE (octets) de la ligne med overscan (0=No Cooper, 2=PYM)
+constexpr uint32_t RIGHT_CARRY      = 1u << 24;    // qualifie RIGHT_OFF_FULL : HSYNC manqué, DE se prolonge sur la ligne suivante
+constexpr uint32_t LINE_CARRY       = 1u << 25;    // cette ligne prolonge le DE de la précédente jusqu'à son HSYNC, en noir
+constexpr int CARRY_LINE_BYTES      = 232;         // 0 → 464 ; avec les 228 octets d'avant : 204 + 256, le compte de ljbk
 // Fenêtres de détection des tricks res ([D] video.h:100-106 @ f0736b24) — FIXES, hors table wakestate.
 constexpr int LINE_LEFT_STAB_LOW    = 16;      // retrait gauche + stab med (hi/med/lo)
 constexpr int LINE_SCROLL_13_CYCLE  = 20;      // scrolls « hardware » droite (px)
@@ -83,6 +87,9 @@ constexpr uint32_t VO_NO_DE        = 0x10;
 // de −kWsInc au rendu (cf. renderGlueFrame). Idem Timer B : la position par
 // défaut vient des constantes fixes (Video_TimerB_GetDefaultPos), cf.
 // timerBLinePos. NEOST_WS=1..4 pour A/B (défaut 3).
+// [A] rapporté : ljbk, 1040 STF rév. C. En 2006 il distingue deux états, que ses programmes identifient à WS3 et WS2
+// (tools/check_ljbk_lines.py) ; WS3 y est « real dificult to reach » (Atari-Forum p77141). En 2013 il en distingue
+// quatre par logiciel (p235571) et obtient WS2 « more than 90% of the times » (p235023).
 // A32 : `inline` — la table est passée d'une unité de compilation à un en-tête
 // partagé par trois. Sans lui, chaque .cpp en emportait sa copie et le lien
 // refusait le doublon.

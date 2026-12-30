@@ -4,6 +4,7 @@
 // =============================================================================
 #include "io/WrittenTrack.hpp"
 #include <algorithm>
+#include <array>
 
 namespace wdtrack {
 
@@ -74,8 +75,8 @@ std::vector<uint8_t> readback(const uint8_t* raw, int n, int trackLen, std::vect
 }
 
 std::vector<Sector> parseReadback(const uint8_t* raw, int length) {
-    // Le dump STT n'inclut pas les bits d'horloge manquants. Trois A1 suivis
-    // d'une marque donnent les champs candidats, dont on vérifie les CRC.
+    // Le dump STT n'inclut pas les bits d'horloge manquants. Une synchro suivie
+    // d'une marque donne les champs candidats, dont on vérifie les CRC.
     return decode(raw, nullptr, length);
 }
 
@@ -84,19 +85,31 @@ static std::vector<Sector> decode(const uint8_t* disk, const uint8_t* sync, int 
     if (len < 10) return out;
     auto at = [&](int p) { return disk[size_t(p % len)]; };
     auto syncRun = [&](int p) {                        // trois A1 de synchro consécutifs en p
-        const uint8_t* marks = sync ? sync : disk;
-        const uint8_t a1 = sync ? 1 : 0xA1;
-        return p + 3 < len && marks[p] == a1 && marks[p + 1] == a1 && marks[p + 2] == a1;
+        if (p + 3 >= len) return false;
+        if (sync) return sync[p] == 1 && sync[p + 1] == 1 && sync[p + 2] == 1;
+        // Relu par la puce, le premier octet n'est jamais $A1 ([A] 26 images STX, cf. FIRST_SYNC_READ de Fdc.cpp) ;
+        // $A1 reste admis pour les images qu'un outil a synthétisées.
+        const uint8_t first = disk[p];
+        return (first == 0xA1 || first == 0x14 || first == 0x0A || first == 0xC2 || first == 0xE1)
+            && disk[p + 1] == 0xA1 && disk[p + 2] == 0xA1;
     };
     constexpr int DAM_WINDOW = 43;                     // [B] p. 1-9, double densité
     for (int p = 0; p + 10 <= len; ++p) {
-        if (!syncRun(p) || !isIdMark(disk[size_t(p + 3)])) continue;
+        if (!syncRun(p)) continue;
+        // Après trois synchros, un octet qui n'est pas une marque d'ID est consommé et la recherche repart de zéro :
+        // quatre synchros cachent l'ID, sept le montrent. [A] rapporté : J. Louis-Guérin, même document, § 4.6.5
+        // p. 33, « if the sync sequence is composed of two or four sync marks the ID field is not detected ».
+        // [D] MAME wd_fdc.cpp:1853-1876 @ ce391499d37d (READ_HEADER_BLOCK_HEADER) : même automate.
+        if (!isIdMark(disk[size_t(p + 3)])) { p += 3; continue; }
         Sector s;
         s.tr = disk[size_t(p + 4)]; s.hd = disk[size_t(p + 5)];
         s.sr = disk[size_t(p + 6)]; s.sz = disk[size_t(p + 7)];
         s.idPos = p + 3;
         s.idCrc = uint16_t((disk[size_t(p + 8)] << 8) | disk[size_t(p + 9)]);
-        s.idCrcOk = crc16(disk + p, 8) == s.idCrc;
+        std::array<uint8_t, 8> id;
+        std::copy_n(disk + p, id.size(), id.begin());
+        id[0] = 0xA1;                                  // le CRC compte la synchro écrite, pas relue
+        s.idCrcOk = crc16(id.data(), int(id.size())) == s.idCrc;
         const int dataLen = 128 << (s.sz & 3);
         s.data.assign(size_t(dataLen), 0);
         s.hasData = false;
@@ -110,6 +123,7 @@ static std::vector<Sector> decode(const uint8_t* disk, const uint8_t* sync, int 
                 s.deleted = (mark & 0xFE) == 0xF8;
                 std::vector<uint8_t> rec(size_t(4 + dataLen));
                 for (int k = 0; k < 4 + dataLen; ++k) rec[size_t(k)] = at(q + k);
+                rec[0] = 0xA1;
                 std::copy(rec.begin() + 4, rec.end(), s.data.begin());
                 const uint16_t stored = uint16_t((at(q + 4 + dataLen) << 8) | at(q + 5 + dataLen));
                 s.dataCrcOk = crc16(rec.data(), int(rec.size())) == stored

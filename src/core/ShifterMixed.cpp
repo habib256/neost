@@ -25,7 +25,9 @@
 //      seul retard satisfait ces témoins dans deux phases écartées de deux périodes.
 //  [F] Retard à une période près ; fin de ligne une colonne avant celle que l'OSSC relève en WS1 et WS3 (renderGlueFrame suit
 //      le relevé).
-//      Tranché par : la date du CS du Shifter sur un STF, à l'oscilloscope.
+//      [A] ijor, ST, analyseur logique (Atari-Forum p300174) : CS remonte 7,0 périodes après LOAD, comme dans le modèle du STE
+//      (7). Le retard de deux périodes serait donc interne au Shifter, et les dix portes d'ijor (p299888) n'en font qu'une demie.
+//      Tranché par : les pixels d'un STF après une bascule datée. → docs/ATARI_FORUM_MESURES.md
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST. GPL v3.
 // =============================================================================
@@ -38,6 +40,7 @@
 
 // NEOST_SHIFTER_MODEL=0 rend ces lignes par l'ancienne recopie (comparaison).
 static constexpr int kResSte = 193, kResStf = 195;   // date d'une écriture de résolution, cf. bandeau
+static constexpr int kInk = 188;                     // date de l'encre, bit 0 de $FF8240, cf. pixelInkEdges
 static constexpr int kScrollLag = 2;    // [D-RTL] GSTMCU @ 4a6db7cc, du cycle relevé par le CPU à la bascule du Shifter
 
 // Le Shifter répond par le GSTMCU, servi un créneau sur quatre cycles : une écriture demandée au cycle 82 arrive à
@@ -89,14 +92,16 @@ bool Shifter::pixelModelFrame() const {
 
 // [D-RTL] gstshifter.v:166-173,221-224 et shifter_video.v:62 @ 4a6db7cc : le bit 0 de
 // $FF8240 alimente le dernier registre à décalage en haute résolution dès le latch palette.
-// [F] Date à la période près : fin du créneau palette, origine 192 du banc, à vérifier sur la broche CS.
+// Date : la chute de CS plus une période, soit LOAD + 4, cinq périodes avant une résolution du même créneau (LOAD + 9).
+// [D-RTL] gstshifter.v @ 4a6db7cc, encre relevée sur 11 écritures ; [D-schéma] ijor, puce décapsulée (Atari-Forum p378737) : les registres
+// de palette sont des verrous transparents ; [A] ijor, ST (p300174) : CS tombe 2,9 périodes après LOAD, 3 dans le modèle.
 std::vector<int64_t> Shifter::pixelInkEdges() const {
     std::vector<int64_t> edges;
     bool ink = (frameStartPalette_[0] & 1) != 0;
     for (const auto& write : colorWrites_) {
         const bool next = (write.colour & 1) != 0;
         if (write.index != 0 || next == ink) continue;
-        edges.push_back(192 + 4 * busSlot(int64_t(write.frameCycle) + 2));
+        edges.push_back(kInk + 4 * busSlot(int64_t(write.frameCycle) + 2));
         ink = next;
     }
     return edges;

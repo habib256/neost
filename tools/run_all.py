@@ -364,6 +364,10 @@ FULL = FAST + [
      [sys.executable, str(TOOLS / "run_falcon_boot.py"), "404", "--hd"]),
     ("falcon-dsp", "Falcon030 DSP56001 : XBIOS de TOS 4.04 (ExecBoot, chargeur .LOD, ExecProg, SetVectors, IOStream, BlkHandShake)",
      [sys.executable, str(TOOLS / "run_falcon_dsp.py")]),
+    # Corpus facultatif (NEOST_DEMO_CORPUS, `run_falcon_demos.py --fetch DIR`) : sans lui, seuls les cas forgés jouent.
+    # Hors du palier jusqu'au 2026-12-30 : Warum figé par un réglage du port du DSP y était passé inaperçu.
+    ("falcon-demos", "Démos Falcon, TT et STE : lancement GEMDOS sous TOS 4, empreintes du corpus libre s'il est présent",
+     [sys.executable, str(TOOLS / "run_falcon_demos.py"), "--jobs", "4"]),
     ("ste-dma-audio", "DMA son STE et Mega STE : boucles 50 kHz, Timer A et continuité du WAV",
      [sys.executable, str(TOOLS / "run_ste_dma_audio.py")]),
     ("falcon-sound", "Falcon030 Crossbar : rampes du DMA son et du SSI du DSP (devconnect) vers le DAC",
@@ -455,6 +459,8 @@ FULL = FAST + [
     # Les mêmes tests de Cyprian sous TOS 1.62 UK (privé) : même image au pixel qu'EmuTOS.
     ("ljbk-mmuupd", "Écriture en RAM pendant la ligne affichée (relevé de ljbk sur 1040 STF, programme local)",
      [sys.executable, str(TOOLS / "check_ljbk_mmuupd.py")]),
+    ("ljbk-lines", "Lignes de 0 et 162 octets, STOP et bord gauche : verdicts de ljbk (STF) et MiggyMog (STE), programmes locaux",
+     [sys.executable, str(TOOLS / "check_ljbk_lines.py")]),
     ("cyprian-blitter-tos", "Tests BLiTTER de Cyprian sur STE sous TOS 1.62 UK (même référence qu'EmuTOS)",
      [sys.executable, str(TOOLS / "run_cyprian_blitter.py"), "--rom", "tos"]),
     # CoreMark (portage de Christian Zietz, versionné) contre les scores de machines de série du

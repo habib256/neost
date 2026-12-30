@@ -44,8 +44,9 @@
 //     32,0424 MHz en NTSC, 32,084988 MHz en PAL. Mega ST4 C100166 rév. 9, feuilles 3 et 4 :
 //     un seul oscillateur OSC1, « 32.04245 MHz » (une vue porte « 32.04254 »), sans variante PAL.
 // [B] STe Field Service Manual rév. A, p. 12 : 32,215905 MHz (NTSC), 32,084988 MHz (PAL).
-//     « auto » donne donc 32,0424 MHz à tout Mega ST. Le Mega ST2 partage cette carte d'après
-//     son nom commercial seulement : [F], à trancher par le marquage d'OSC1 sur un Mega ST2.
+//     « auto » donne donc 32,0424 MHz à tout Mega ST, Mega 2 compris : [B] Mega 2 / Mega 4 Field Service
+//     Manual C399010-001 rév. A (janv. 1988, sha256 5be8f5f8…), p. 1.1 : « the only difference between the
+//     Mega 2 and Mega 4 is the size of its RAM » ; liste de pièces, p. PDF 66 : OSC1, « CRYSTAL 32.0424 MHZ ».
 // [A] HWTST : des Mega ST4 et STF tournent à 8,0097-8,0101 MHz — y compris des STF PAL, que
 //     « auto » ne peut pas deviner : pour eux, choisir « 32042 » explicitement.
 // [B] Atari, schéma TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…),
@@ -900,18 +901,17 @@ void Machine::scheduleFrameEvents(bool scheduleVbl) {
     // VBL_VIDEO_CYCLE_OFFSET : STE = 68 ; STF = 64 en WS2/3/4 (tranché WS3), 60 en WS1.
     const int vblOffset = machineIsSte(machineType_) ? 68
                         : (shifter.wakestate() == 1 ? 60 : 64);
-    // Falcon, trame du VIDEL : la VBL tombe au VBB, en général dans la trame précédente
+    // Falcon, trame du VIDEL : la VBL tombe à VSS, en général dans la trame précédente
     // (onHbl, cf. Videl::vblAtLine) ; au repli du compteur vertical, seulement si le champ
-    // précédent ne l'a pas donnée (VBB > VFT, trame de repli, mise sous tension) ou si VBB
-    // vaut 0 (moniteur mono : la VBL est au début de la trame).
-    // [D] Falcon_MiSTer rtl/falcon/falcon_videl.sv:767 et :778 @ 03d7ec28.
+    // précédent ne l'a pas donnée (VSS > VFT, trame de repli, mise sous tension) ou si VSS
+    // vaut 0.
     if (scheduleVbl) {
-        const bool atVbb = shifter.videlGrid() && shifter.videlVblAt(0);
-        if (!vblDone_ || atVbb) {
+        const bool atVss = shifter.videlGrid() && shifter.videlVblAt(0);
+        if (!vblDone_ || atVss) {
             sched.schedule(Scheduler::VBL, frameStart_ + vblOffset);
             cpu.armVblPinAt(frameStart_ + vblOffset);
         }
-        vblDone_ = atVbb;
+        vblDone_ = atVss;
     }
     // RESTART du compteur vidéo en FIN de trame (port Video_RestartVideoCounter,
     // ULM DSOTS) : ligne 310 (50 Hz, 313 lignes) / 260 (60 Hz, 263), cycle 56
@@ -1190,7 +1190,7 @@ void Machine::onHbl() {
         cpu.armHblPinAt(next);                 // broche au cycle exact (cf. armHblPinAt)
         if (videlGrid) retimeVidelLine_();
         // Falcon : VBL au début de la première ligne du champ où le compteur vertical atteint
-        // VBB, avant le repli où le VIDEL recharge le compteur vidéo depuis la base. Les
+        // VSS, avant la première rafale où le compteur vidéo prend la base. Les
         // écritures du gestionnaire (base, LOF, défilement fin) valent ensemble pour l'image
         // suivante (Videl::vblAtLine pour les sources ; Sonolumineszenz, Electric Night).
         if (videlGrid && !vblDone_ && shifter.videlVblAt(hblLine_)) {

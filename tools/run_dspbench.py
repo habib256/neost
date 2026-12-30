@@ -40,7 +40,9 @@ def main():
             raise ValueError('missing integrity or host interrupt confirmation')
         return 0
     ok = True
-    for direction, hardware, baseline in [('TX', 2.343, 2.337), ('RX', 2.758, 2.748)]:
+    # 'TX' à 2,278 : écart connu de -2,8 %, que --strict refuse. Un flux plus rapide perd un mot dans Warum
+    # (docs/PERFORMANCE.md § Flux séquentiel de mots vers le DSP).
+    for direction, hardware, baseline in [('TX', 2.343, 2.278), ('RX', 2.758, 2.748)]:
         match = re.search(rf'{direction} \(\s*16b/words\s*\)\s*->\s*([\d.]+) MB/sec', text)
         if not match:
             raise ValueError(f'missing {direction} word rate')

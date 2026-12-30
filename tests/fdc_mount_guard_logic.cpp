@@ -413,9 +413,13 @@ void writtenTrackArchiveCase(Checks& c, const fs::path& dir, bool stx) {
         c.equal("piste : READ TRACK termine", drive.cmd(false, 0xE8) & 0x1C, 0);
         const auto* raw = drive.bus.ram.data() + 0x40000;
         auto record = [&](int pos, uint8_t mark, uint8_t value) {
+            // Le premier $A1 de la synchro se relit $14 ([A] 26 images STX, src/io/Fdc.cpp, FIRST_SYNC_READ),
+            // mais compte pour $A1 dans le CRC.
             const auto* p = raw + pos;
-            const auto crc = wdtrack::crc16(p, 516);
-            return p[0] == 0xA1 && p[1] == 0xA1 && p[2] == 0xA1 && p[3] == mark
+            std::vector<uint8_t> written(p, p + 516);
+            written[0] = 0xA1;
+            const auto crc = wdtrack::crc16(written.data(), 516);
+            return p[0] == 0x14 && p[1] == 0xA1 && p[2] == 0xA1 && p[3] == mark
                 && std::all_of(p + 4, p + 516, [=](uint8_t b) { return b == value; })
                 && p[516] == (crc >> 8) && p[517] == (crc & 255);
         };
@@ -455,8 +459,10 @@ void writtenTrackArchiveCase(Checks& c, const fs::path& dir, bool stx) {
     fresh.dma(false, 13, 0x40000);
     c.equal("piste : relecture après réparation", fresh.cmd(false, 0xE8) & 0x1C, 0);
     const auto* field = fresh.bus.ram.data() + 0x40000 + 1892;
+    std::vector<uint8_t> repaired(field, field + 516);
+    repaired[0] = 0xA1;
     c.equal("piste : CRC réparé sans changement des données",
-            wdtrack::crc16(field, 516) == ((field[516] << 8) | field[517]), true);
+            field[0] == 0x14 && wdtrack::crc16(repaired.data(), 516) == ((field[516] << 8) | field[517]), true);
     std::fill_n(fresh.bus.ram.begin() + 0x20000, 6656, 0x4E);
     fresh.dma(true, 13);
     c.equal("piste : effacement sans ID", fresh.cmd(true, 0xF8) & 0x5C, 0);

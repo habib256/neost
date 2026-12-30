@@ -1430,12 +1430,16 @@ static void testTosImageLoad() {
         falcon.reset();
         falcon.cpu.run(1000);
         checkHex("Falcon : sonde 68030, straps VGA/1 Mio et bus 24 bits", falcon.bus.read32(0x900), 0x86);
+        falcon.bus.write8(0xFF8007, 0x20);       // bus natif : seul mode où la RAM absente faute
         checkBool("Falcon : fin RAM", falcon.bus.busFaultN(0x00100000, 2, false), true);
         checkBool("Falcon : TT-RAM refusée", falcon.setTtRamSize(4u << 20), false);
         falcon.bus.write32(0xFFFF9804, 0xFFAABBFF);
         checkHex("Falcon : voies RGB666 de la palette", falcon.bus.read32(0xFF9804), 0xFCA800FC);
         falcon.bus.write16(0xFF8210, 0x0050);
         checkHex("Falcon : largeur de ligne VIDEL", falcon.bus.read16(0xFFFF8210), 0x0050);
+        bool dipFault = false;
+        try { falcon.bus.write8(0xFF9200, 0); } catch (...) { dipFault = true; }
+        checkBool("Falcon : écriture d'octet en $FF9200 sans faute", dipFault, false);
         // [A] FNV-1a des verdicts 0/1 dans l’ordre de buserr_b.s et buserr_w.s.
         // Source : tests/buserror/results/fal_{n,c}_{b,w}.txt @ Hatari 36a8acf0.
         const uint32_t expected[2][2] = { { 0x8A0897BCu, 0x7CBC00F3u }, { 0xFDE12735u, 0xEA76CEA3u } };
@@ -1502,7 +1506,7 @@ static void testTosImageLoad() {
         // Lot H : $FF8007 et $FF8006. [B] DevDoc 1992-10-01 Hardware.10 : 8 MHz au reset.
         falcon.bus.write8(0xFF8007, 0x61);               // TOS : 16 MHz, bus natif, démarrage à chaud
         falcon.reset();
-        checkHex("Falcon : reset à chaud, 8 MHz et bit 6 gardé", falcon.bus.read8(0xFF8007), 0x60);
+        checkHex("Falcon : reset à chaud, 8 MHz, bus STE et bit 6 gardé", falcon.bus.read8(0xFF8007), 0x40);
         falcon.bus.write8(0xFF820A, 0xFF);
         checkHex("Falcon : $FF820A bits 2-7 à 0", falcon.bus.read8(0xFF820A), 0x03);
         {
@@ -1519,7 +1523,23 @@ static void testTosImageLoad() {
             falcon.mfp.setColorMonitor(true);
         }
         falcon.hardReset();
-        checkHex("Falcon : mise sous tension, 8 MHz et démarrage à froid", falcon.bus.read8(0xFF8007), 0x20);
+        checkHex("Falcon : mise sous tension, 8 MHz, bus STE et démarrage à froid", falcon.bus.read8(0xFF8007), 0x00);
+        // [D] Netlist du COMBEL (docs/COMBEL_NETLIST.md) : le mode de bus STE ne décode aucune faute.
+        checkBool("Falcon, bus STE : ROM en écriture sans faute", falcon.bus.busFaultN(0xE00000, 2, true), false);
+        checkBool("Falcon, bus STE : RAM absente sans faute", falcon.bus.busFaultN(0xD00000, 2, false), false);
+        checkBool("Falcon, bus STE : $FC0000 faute au chien de garde", falcon.bus.busFaultN(0xFC0000, 2, false), true);
+        falcon.bus.write8(0xFF8007, 0x25);
+        checkBool("Falcon, bus natif : ROM en écriture", falcon.bus.busFaultN(0xE00000, 2, true), true);
+        checkBool("Falcon, bus natif : RAM absente", falcon.bus.busFaultN(0xD00000, 2, false), true);
+        falcon.bus.write8(0xFF8007, 0x2D);
+        checkBool("Falcon : bit 3 de $FF8007, blitter muet", falcon.bus.busFaultN(0xFF8A00, 2, false), true);
+        falcon.bus.write8(0xFF8007, 0x25);
+        checkBool("Falcon : blitter présent", falcon.bus.busFaultN(0xFF8A00, 2, false), false);
+        checkBool("Falcon : octet impair de l’ACIA écrit", falcon.bus.busFaultN(0xFFFC01, 1, true), true);
+        checkBool("Falcon : octet impair de l’ACIA lu", falcon.bus.busFaultN(0xFFFC01, 1, false), false);
+        checkBool("Falcon : octet pair de l’ACIA écrit", falcon.bus.busFaultN(0xFFFC00, 1, true), false);
+        checkBool("Falcon : chien de garde sur le SDMA", falcon.bus.falconSlowBerr(0xFF8602), true);
+        checkBool("Falcon : réponse immédiate ailleurs", falcon.bus.falconSlowBerr(0xFF8002), false);
         checkBool("Falcon : carte MMIO reconstruite", falcon.bus.busFault(0xFF8002), true);
         std::vector<uint8_t> state;
         // Lot K : l'état du Falcon se sauvegarde et se recharge ; un autre moniteur (straps
@@ -1833,6 +1853,17 @@ static void testTosImageLoad() {
 
         // [C] TOS 3.06 UK, $E01630 : attente du bit Timer C du second MFP.
         // Les décomptes et les registres pending des deux MC68901 sont indépendants.
+        // [B] MCU du TT : registre de la cartouche et adresse DMA de 24 bits (sources : Bus.hpp, Fdc.cpp).
+        checkBool("TT : cartouche en $FA0000", tt.bus.busFault(0x00FA0000), false);
+        checkBool("TT : $D80000 vide", tt.bus.busFault(0x00D80000), true);
+        tt.bus.write8(0xFFFF9000, 0x01);
+        checkHex("TT : $FF9000 relu", tt.bus.read8(0xFFFF9000), 0xFD);
+        checkBool("TT : cartouche déplacée en $D80000", tt.bus.busFault(0x00D80000), false);
+        checkBool("TT : $FA0000 vide", tt.bus.busFault(0x00FA0000), true);
+        tt.bus.write8(0xFFFF9000, 0x00);
+        tt.bus.write8(0xFFFF8609, 0xAA);
+        checkHex("TT : $FF8609 garde huit bits", tt.bus.read8(0xFFFF8609), 0xAA);
+        tt.bus.write8(0xFFFF8609, 0x00);
         tt.bus.write8(0xFFFFFA09, 0x20);
         tt.bus.write8(0xFFFFFA89, 0x20);
         tt.bus.write8(0xFFFFFA23, 9);
@@ -4709,16 +4740,22 @@ static void testFdcTruthTable() {
     FdcRig r;
 
     // --- 1. Adresse DMA : relisible, PAIRE, et bornée par la taille RAM ------
-    // Le masque vient de FDC_WriteDMAAddress : bit0 toujours 0, et l'octet haut
-    // limité à $3F sous 4 Mo — un diagnostic qui relit le compteur pour vérifier
+    // Bit 0 toujours 0. Octet haut : 6 bits sur ST ([A] rapporté, Hatari, relevé sur STF), 8 sur STE
+    // ([B] ST-4081 feuille 16, vecteurs COMB.PRN) — un diagnostic qui relit le compteur pour vérifier
     // le nombre d'octets transférés voit tout de suite une régression ici.
     r.setDmaAddr(0x123456);
     checkInt("adresse DMA relisible (paire)", long(r.dmaAddr()), 0x123456);
     r.setDmaAddr(0x123457);
     checkInt("adresse DMA : bit0 forcé à 0",  long(r.dmaAddr()), 0x123456);
+    const MachineType rigMachine = r.bus.machine;
+    r.bus.machine = MachineType::St;
     r.setDmaAddr(0xFFFFFE);
-    checkInt("adresse DMA : octet haut masqué à $3F (512 Ko)",
+    checkInt("adresse DMA, ST : octet haut masqué à $3F (512 Ko)",
              long(r.dmaAddr()), 0x3FFFFE);
+    r.bus.machine = MachineType::Ste;
+    r.setDmaAddr(0xFFFFFE);
+    checkInt("adresse DMA, STE : 24 bits", long(r.dmaAddr()), 0xFFFFFE);
+    r.bus.machine = rigMachine;
 
     // --- 2. Compteur de secteurs : écrit via $FF8604 quand SCREG est armé ----
     // Et NON relisible par les bits rémanents de $FF8604 : Hatari sort avant de

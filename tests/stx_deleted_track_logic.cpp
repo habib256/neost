@@ -110,7 +110,8 @@ void verifyTrack(Checks& check, Rig& rig, uint8_t mark) {
     rig.read(1, 0xE8, 13);
     check.equal("READ TRACK termine", rig.finish(), true);
     check.equal("READ TRACK sans erreur", rig.reg(0) & 0x5D, 0);
-    const std::vector<uint8_t> signature = {0xA1, 0xA1, 0xA1, mark};
+    // Premier $A1 relu $14 ([A] 26 images STX, src/io/Fdc.cpp, FIRST_SYNC_READ) ; le CRC compte $A1.
+    const std::vector<uint8_t> signature = {0x14, 0xA1, 0xA1, mark};
     const auto begin = rig.bus.ram.begin() + 0x2000;
     const auto end = begin + 6256; // dernier FIFO incomplet non transféré
     const auto found = std::search(begin, end, signature.begin(), signature.end());
@@ -118,7 +119,9 @@ void verifyTrack(Checks& check, Rig& rig, uint8_t mark) {
     check.equal("READ TRACK conserve DAM", complete, true);
     if (complete) {
         const uint16_t stored = uint16_t(found[516] << 8) | found[517];
-        check.equal("CRC reconstruite couvre DAM et données", stored, crc16(&*found, 516));
+        std::vector<uint8_t> written(found, found + 516);
+        written[0] = 0xA1;
+        check.equal("CRC reconstruite couvre DAM et données", stored, crc16(written.data(), 516));
     } else {
         check.equal("CRC reconstruite accessible", false, true);
     }

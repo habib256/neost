@@ -1033,8 +1033,8 @@ private:
     // (cpl-224) = lineCarry_. Le HW dérive ainsi la phase du gestionnaire fullscreen.
     int64_t lineCarry_ = 0;   // décalage cumulé (cyc) dû aux lignes raccourcies cette trame
     int     v2ShortLine_ = -1; // dernière ligne déjà raccourcie (évite double-comptage)
-    // Falcon : VBL du champ déjà donnée (au VBB, cf. Videl::vblAtLine). Vrai à la fin d'une
-    // trame dont la VBL est tombée au VBB : la trame suivante n'en donne pas au repli du
+    // Falcon : VBL du champ déjà donnée (à VSS, cf. Videl::vblAtLine). Vrai à la fin d'une
+    // trame dont la VBL est tombée à VSS : la trame suivante n'en donne pas au repli du
     // compteur vertical. Faux sur ST, STE, TT et trame du VIDEL de repli : VBL au début.
     bool    vblDone_ = false;
     bool    v2_ = false;      // NEOST_V2 actif ?
