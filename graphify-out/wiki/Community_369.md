@@ -1,42 +1,53 @@
 # Community 369
 
-> 17 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **.hash()** (12 connections) — `src/io/GemdosContent.hpp`
-- **Reader** (9 connections) — `src/io/GemdosContent.cpp`
-- **.readAll()** (9 connections) — `src/io/GemdosContent.hpp`
-- **.wrote()** (5 connections) — `src/io/GemdosContent.hpp`
-- **blockHash()** (5 connections) — `src/io/GemdosContent.cpp`
-- **.at()** (4 connections) — `src/io/GemdosContent.cpp`
-- **FILE** (4 connections)
-- **.Reader()** (3 connections) — `src/io/GemdosContent.cpp`
-- **.ok()** (3 connections) — `src/io/GemdosContent.cpp`
-- **blocksFor()** (3 connections) — `src/io/GemdosContent.cpp`
-- **mix()** (3 connections) — `src/io/GemdosContent.cpp`
-- **size_t** (3 connections)
-- **.~Reader()** (1 connections) — `src/io/GemdosContent.cpp`
-- **.operator=()** (1 connections) — `src/io/GemdosContent.cpp`
-- **vector** (1 connections)
-- **fd_** (1 connections) — `src/io/GemdosContent.cpp`
-- **own_** (1 connections) — `src/io/GemdosContent.cpp`
+- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
+- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
+- **Av** (6 connections) — `src/core/Pacing.hpp`
+- **Change** (4 connections) — `src/core/Pacing.hpp`
+- **.onFrame()** (3 connections) — `src/core/Pacing.hpp`
+- **.same()** (3 connections) — `src/core/Pacing.hpp`
+- **err()** (3 connections) — `src/util/Log.cpp`
+- **verr()** (3 connections) — `src/util/Log.cpp`
+- **.announced()** (2 connections) — `src/core/Pacing.hpp`
+- **.reset()** (1 connections) — `src/core/Pacing.hpp`
+- **armed_** (1 connections) — `src/core/Pacing.hpp`
+- **frameCycles** (1 connections) — `src/core/Pacing.hpp`
+- **height** (1 connections) — `src/core/Pacing.hpp`
+- **width** (1 connections) — `src/core/Pacing.hpp`
+- **candidate_** (1 connections) — `src/core/Pacing.hpp`
+- **Geometry** (1 connections) — `src/core/Pacing.hpp`
+- **None** (1 connections) — `src/core/Pacing.hpp`
+- **Timing** (1 connections) — `src/core/Pacing.hpp`
+- **kStable** (1 connections) — `src/core/Pacing.hpp`
+- **streak_** (1 connections) — `src/core/Pacing.hpp`
+- **va_list** (1 connections)
 
 ## Relationships
 
-- [Community 714](Community_714.md) (9 shared connections)
-- [Community 67](Community_67.md) (7 shared connections)
-- [Community 795](Community_795.md) (2 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 834](Community_834.md) (3 shared connections)
+- [Community 42](Community_42.md) (3 shared connections)
+- [Community 377](Community_377.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 350](Community_350.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.cpp`
-- `src/io/GemdosContent.hpp`
+- `CHANGELOG.md`
+- `src/core/Pacing.hpp`
+- `src/util/Log.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (88%)
-- INFERRED: 5 (12%)
+- EXTRACTED: 27 (69%)
+- INFERRED: 12 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

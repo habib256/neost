@@ -1,28 +1,25 @@
 # Community 931
 
-> 6 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **case_load_unload_cycles()** (7 connections) — `tools/run_libretro.py`
-- **_live_heap_kb()** (3 connections) — `tools/run_libretro.py`
-- **_fd_count()** (2 connections) — `tools/run_libretro.py`
-- **cycle()** (1 connections) — `tools/run_libretro.py`
-- **Octets alloués et non rendus (pas la mémoire résidente, que l'allocateur garde)…** (1 connections) — `tools/run_libretro.py`
-- **Chargements, déchargements, deinit et init répétés : ni descripteur de fichier…** (1 connections) — `tools/run_libretro.py`
+- **CellSpan** (4 connections) — `src/core/HeatMapView.hpp`
+- **end** (1 connections) — `src/core/HeatMapView.hpp`
+- **first** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 222](Community_222.md) (4 shared connections)
-- [Community 143](Community_143.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

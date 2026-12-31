@@ -1,6 +1,6 @@
 # Community 150
 
-> 87 nodes
+> 88 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **testSpectrum512()** (17 connections) — `tests/spectrum512_logic.cpp`
 - **convert()** (15 connections) — `src/util/Spectrum512.cpp`
 - **Candidates** (13 connections) — `src/util/Spectrum512.cpp`
+- **spectrum512_logic.cpp** (13 connections) — `tests/spectrum512_logic.cpp`
 - **Rgb** (12 connections) — `src/util/Spectrum512.cpp`
 - **choosePalette()** (12 connections) — `src/util/Spectrum512.cpp`
 - **SlotTable** (11 connections) — `src/util/Spectrum512.hpp`
@@ -28,17 +29,15 @@
 - **refineRegisters()** (7 connections) — `src/util/Spectrum512.cpp`
 - **main()** (7 connections) — `tools/spectrum512.cpp`
 - **quantize()** (6 connections) — `src/util/Spectrum512.cpp`
-- **toWord()** (6 connections) — `src/util/Spectrum512.cpp`
-- *... and 62 more nodes in this community*
+- *... and 63 more nodes in this community*
 
 ## Relationships
 
-- [Community 899](Community_899.md) (15 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
+- [Community 899](Community_899.md) (11 shared connections)
+- [Community 349](Community_349.md) (6 shared connections)
 - [Community 802](Community_802.md) (2 shared connections)
-- [Community 349](Community_349.md) (2 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 664](Community_664.md) (1 shared connections)
 - [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
@@ -52,7 +51,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 202 (89%)
+- EXTRACTED: 207 (89%)
 - INFERRED: 26 (11%)
 - AMBIGUOUS: 0 (0%)
 

@@ -4,43 +4,38 @@
 
 ## Key Concepts
 
-- **drawBeamInspector()** (20 connections) — `src/gui/BeamInspector.cpp`
-- **.resumeFromBreak()** (7 connections) — `src/io/Dsp56001.hpp`
-- **startRun()** (6 connections) — `src/gui/BeamInspector.cpp`
-- **crosshair()** (4 connections) — `src/gui/BeamInspector.cpp`
-- **stColour()** (4 connections) — `src/gui/BeamInspector.cpp`
-- **App** (3 connections)
-- **resName()** (2 connections) — `src/gui/BeamInspector.cpp`
-- **Machine** (2 connections)
-- **ImDrawList** (1 connections)
-- **ImVec2** (1 connections)
-- **ImVec4** (1 connections)
-- **Target** (1 connections)
+- **FloppyCatalog.cpp** (13 connections) — `src/io/FloppyCatalog.cpp`
+- **pickAutoStartProgram()** (7 connections) — `src/io/FloppyCatalog.cpp`
+- **readFloppyCatalog()** (6 connections) — `src/io/FloppyCatalog.cpp`
+- **upper()** (6 connections) — `src/io/FloppyCatalog.cpp`
+- **string** (5 connections)
+- **etherNecDriverOnFloppy()** (4 connections) — `src/io/FloppyCatalog.cpp`
+- **isProgram()** (4 connections) — `src/io/FloppyCatalog.cpp`
+- **isUtility()** (4 connections) — `src/io/FloppyCatalog.cpp`
+- **parseEntry()** (3 connections) — `src/io/FloppyCatalog.cpp`
+- **le16()** (2 connections) — `src/io/FloppyCatalog.cpp`
+- **SectorReader** (2 connections) — `src/io/FloppyCatalog.hpp`
+- **bitset** (1 connections)
 
 ## Relationships
 
-- [Community 67](Community_67.md) (5 shared connections)
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
-- [Community 131](Community_131.md) (2 shared connections)
-- [Community 377](Community_377.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 389](Community_389.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 914](Community_914.md) (1 shared connections)
-- [Community 381](Community_381.md) (1 shared connections)
+- [Community 545](Community_545.md) (4 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
+- [Community 843](Community_843.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 564](Community_564.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/BeamInspector.cpp`
-- `src/io/Dsp56001.hpp`
+- `src/io/FloppyCatalog.cpp`
+- `src/io/FloppyCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (51%)
-- INFERRED: 19 (49%)
+- EXTRACTED: 32 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

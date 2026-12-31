@@ -1,45 +1,55 @@
 # Community 176
 
-> 20 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.irq()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.address()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **fdc** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **live** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **mfp** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **psg** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **sched** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **VideoRecorder** (36 connections) — `src/gui/VideoRecorder.hpp`
+- **.failed()** (4 connections) — `src/gui/VideoRecorder.hpp`
+- **.file()** (3 connections) — `src/gui/VideoRecorder.hpp`
+- **VideoRecorder::stop()** (3 connections) — `src/gui/VideoRecorder.cpp`
+- **.stop()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **.bytes()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **.~VideoRecorder()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **string** (2 connections)
+- **.run()** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **atomic** (1 connections)
+- **condition_variable** (1 connections)
+- **deque** (1 connections)
+- **mutex** (1 connections)
+- **thread** (1 connections)
+- **base_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **den_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **framesDue_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **h_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **mutex_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **num_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **queue_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **quit_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **rate_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **samples_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **thread_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 158](Community_158.md) (5 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 593](Community_593.md) (2 shared connections)
+- [Community 541](Community_541.md) (8 shared connections)
+- [Community 914](Community_914.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
+- [Community 746](Community_746.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_transfer_logic.cpp`
+- `src/gui/VideoRecorder.cpp`
+- `src/gui/VideoRecorder.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 40 (91%)
+- INFERRED: 4 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

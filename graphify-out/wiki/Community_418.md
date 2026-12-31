@@ -1,6 +1,6 @@
 # Community 418
 
-> 24 nodes
+> 25 nodes
 
 ## Key Concepts
 
@@ -24,6 +24,7 @@
 - **Sfc** (2 connections) — `extern/moira/Moira/StrWriter.h`
 - **.log10()** (2 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.log2()** (2 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.validate()** (2 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **plainZero** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **prefix** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **radix** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
@@ -31,18 +32,18 @@
 
 ## Relationships
 
-- [Community 411](Community_411.md) (6 shared connections)
+- [Community 411](Community_411.md) (7 shared connections)
 - [Community 47](Community_47.md) (4 shared connections)
-- [Community 656](Community_656.md) (3 shared connections)
+- [Community 16](Community_16.md) (3 shared connections)
 - [Community 2](Community_2.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
 - [Community 109](Community_109.md) (2 shared connections)
+- [Community 656](Community_656.md) (2 shared connections)
 - [Community 112](Community_112.md) (2 shared connections)
 - [Community 466](Community_466.md) (2 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 - [Community 391](Community_391.md) (1 shared connections)
 - [Community 26](Community_26.md) (1 shared connections)
+- [Community 568](Community_568.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 69 (86%)
-- INFERRED: 11 (14%)
+- EXTRACTED: 69 (85%)
+- INFERRED: 12 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

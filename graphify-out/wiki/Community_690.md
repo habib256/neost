@@ -1,44 +1,40 @@
 # Community 690
 
-> 15 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **HayesModem::poll()** (16 connections) — `src/net/HayesModem.cpp`
-- **.onTx()** (13 connections) — `src/net/HayesModem.hpp`
-- **.out()** (8 connections) — `src/net/HayesModem.hpp`
-- **.onDtr()** (6 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::answer()** (6 connections) — `src/net/HayesModem.cpp`
-- **.busy()** (6 connections) — `src/net/HayesModem.hpp`
-- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (4 connections) — `src/net/HayesModem.cpp`
-- **.dtrDropped()** (3 connections) — `src/net/HayesModem.hpp`
-- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
-- **.sendConnect()** (3 connections) — `src/net/HayesModem.hpp`
-- **.guardPolls()** (3 connections) — `src/net/HayesModem.hpp`
-- **.pollRing()** (2 connections) — `src/net/HayesModem.hpp`
-- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
-- **toSt_** (2 connections) — `src/net/HayesModem.hpp`
+- **WrittenTrack.hpp** (11 connections) — `src/io/WrittenTrack.hpp`
+- **decode()** (8 connections) — `src/io/WrittenTrack.cpp`
+- **WrittenTrack.cpp** (8 connections) — `src/io/WrittenTrack.cpp`
+- **parseReadback()** (5 connections) — `src/io/WrittenTrack.cpp`
+- **readback()** (5 connections) — `src/io/WrittenTrack.cpp`
+- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
+- **vector** (4 connections)
+- **Sector** (4 connections)
+- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **isDataMark()** (2 connections) — `src/io/WrittenTrack.hpp`
+- **isIdMark()** (2 connections) — `src/io/WrittenTrack.hpp`
 
 ## Relationships
 
-- [Community 120](Community_120.md) (19 shared connections)
-- [Community 56](Community_56.md) (15 shared connections)
-- [Community 170](Community_170.md) (4 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 695](Community_695.md) (1 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
+- [Community 561](Community_561.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 302](Community_302.md) (1 shared connections)
+- [Community 487](Community_487.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `src/io/WrittenTrack.cpp`
+- `src/io/WrittenTrack.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (68%)
-- INFERRED: 20 (32%)
+- EXTRACTED: 30 (91%)
+- INFERRED: 3 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,34 +1,38 @@
 # Community 678
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **SystemVariable** (7 connections) — `src/core/HeatMapView.hpp`
-- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
-- **testSystemVariables()** (5 connections) — `tests/heatmapview_logic.cpp`
-- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
-- **addr** (1 connections) — `src/core/HeatMapView.hpp`
-- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **name** (1 connections) — `src/core/HeatMapView.hpp`
-- **what** (1 connections) — `src/core/HeatMapView.hpp`
+- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
+- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
+- **verilated** (4 connections)
+- **halfCycle()** (3 connections) — `tools/stblitter_bench.cpp`
+- **observe()** (3 connections) — `tools/stblitter_bench.cpp`
+- **main()** (3 connections) — `tools/stcpu_bench.cpp`
+- **main()** (2 connections) — `tools/stblitter_bench.cpp`
+- **ramWord()** (2 connections) — `tools/stblitter_bench.cpp`
+- **tick()** (2 connections) — `tools/stcpu_bench.cpp`
+- **unsignedArg()** (2 connections) — `tools/stcpu_bench.cpp`
+- **vstblitter_bench_top** (1 connections)
+- **vstcpu_bench_top** (1 connections)
 
 ## Relationships
 
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 162](Community_162.md) (1 shared connections)
+- [Community 899](Community_899.md) (7 shared connections)
+- [Community 349](Community_349.md) (5 shared connections)
+- [Community 190](Community_190.md) (1 shared connections)
+- [Community 132](Community_132.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `tools/stblitter_bench.cpp`
+- `tools/stcpu_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 30 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

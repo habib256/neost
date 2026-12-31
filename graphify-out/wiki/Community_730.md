@@ -1,33 +1,36 @@
 # Community 730
 
-> 7 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **Checks** (4 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **testMachineTimerBAer()** (3 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **main()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.equal()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **count** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **failures** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
+- **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::poll()** (5 connections) — `src/io/Isp1160.cpp`
+- **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
+- **.trace()** (4 connections) — `src/io/Isp1160.hpp`
+- **.operational()** (3 connections) — `src/io/Isp1160.hpp`
+- **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
+- **.updateIrq()** (3 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::hostReset()** (3 connections) — `src/io/Isp1160.cpp`
+- **.is32()** (3 connections) — `src/io/Isp1160.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 578](Community_578.md) (1 shared connections)
+- [Community 45](Community_45.md) (10 shared connections)
+- [Community 899](Community_899.md) (7 shared connections)
+- [Community 676](Community_676.md) (1 shared connections)
+- [Community 875](Community_875.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/machine_timer_b_aer_logic.cpp`
+- `src/io/Isp1160.cpp`
+- `src/io/Isp1160.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 25 (86%)
+- INFERRED: 4 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

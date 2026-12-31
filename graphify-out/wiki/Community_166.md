@@ -1,12 +1,12 @@
 # Community 166
 
-> 24 nodes
+> 28 nodes
 
 ## Key Concepts
 
 - **Reader** (15 connections) — `src/util/Archive.hpp`
-- **ZipMember** (12 connections) — `src/util/Archive.hpp`
-- **Member** (7 connections) — `src/util/Archive.hpp`
+- **ZipMember** (14 connections) — `src/util/Archive.hpp`
+- **Member** (12 connections) — `src/util/Archive.hpp`
 - **.members()** (6 connections) — `src/util/Archive.hpp`
 - **string** (2 connections)
 - **vector** (2 connections)
@@ -16,6 +16,8 @@
 - **unique_ptr** (1 connections)
 - **SevenZip** (1 connections)
 - **directory** (1 connections) — `src/util/Archive.hpp`
+- **dosDate** (1 connections) — `src/util/Archive.hpp`
+- **dosTime** (1 connections) — `src/util/Archive.hpp`
 - **name** (1 connections) — `src/util/Archive.hpp`
 - **size** (1 connections) — `src/util/Archive.hpp`
 - **data_** (1 connections) — `src/util/Archive.hpp`
@@ -24,16 +26,16 @@
 - **zip_** (1 connections) — `src/util/Archive.hpp`
 - **compressedSize** (1 connections) — `src/util/Archive.hpp`
 - **crc** (1 connections) — `src/util/Archive.hpp`
+- **dosDate** (1 connections) — `src/util/Archive.hpp`
+- **dosTime** (1 connections) — `src/util/Archive.hpp`
 - **localHeader** (1 connections) — `src/util/Archive.hpp`
-- **method** (1 connections) — `src/util/Archive.hpp`
-- **name** (1 connections) — `src/util/Archive.hpp`
-- **size** (1 connections) — `src/util/Archive.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
+- [Community 165](Community_165.md) (5 shared connections)
 - [Community 235](Community_235.md) (4 shared connections)
-- [Community 96](Community_96.md) (3 shared connections)
-- [Community 165](Community_165.md) (2 shared connections)
+- [Community 349](Community_349.md) (3 shared connections)
 - [Community 122](Community_122.md) (1 shared connections)
 
 ## Source Files
@@ -42,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 33 (92%)
-- INFERRED: 3 (8%)
+- EXTRACTED: 40 (93%)
+- INFERRED: 3 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

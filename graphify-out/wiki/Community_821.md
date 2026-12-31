@@ -1,27 +1,31 @@
 # Community 821
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Disque SCSI** (5 connections) — `docs/TT_BRINGUP.md`
-- **Commandes et messages de la cible** (1 connections) — `docs/TT_BRINGUP.md`
-- **Lecteur de CD-ROM** (1 connections) — `docs/TT_BRINGUP.md`
-- **Registre de contrôle du DMAC et cibles multiples** (1 connections) — `docs/TT_BRINGUP.md`
+- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
 
 ## Relationships
 
-- [Community 286](Community_286.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 664](Community_664.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/TT_BRINGUP.md`
+- `tests/gemdos_directory_entries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

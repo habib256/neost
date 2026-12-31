@@ -1,24 +1,26 @@
 # Community 890
 
-> 2 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **HayesModem::factorySRegs()** (3 connections) — `src/net/HayesModem.cpp`
-- **array** (1 connections)
+- **StKeyboardLayout.cpp** (3 connections) — `src/gui/StKeyboardLayout.cpp`
+- **keyCount()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
+- **keys()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
+- **size_t** (1 connections)
+- **Key** (1 connections)
 
 ## Relationships
 
-- [Community 120](Community_120.md) (1 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
+- `src/gui/StKeyboardLayout.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

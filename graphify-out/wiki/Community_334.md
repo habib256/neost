@@ -1,38 +1,52 @@
 # Community 334
 
-> 15 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
-- **condition_variable** (1 connections)
-- **mutex** (1 connections)
-- **size_t** (1 connections)
-- **pthread_t** (1 connections)
-- **cv** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
-- **host** (1 connections) — `src/core/EmuFiber.cpp`
-- **m** (1 connections) — `src/core/EmuFiber.cpp`
-- **map** (1 connections) — `src/core/EmuFiber.cpp`
-- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
-- **quit** (1 connections) — `src/core/EmuFiber.cpp`
-- **thread** (1 connections) — `src/core/EmuFiber.cpp`
-- **ucontext_t** (1 connections)
+- **.startWorkstationProfile()** (15 connections) — `src/gui/App.hpp`
+- **.openWorkstationPreset()** (12 connections) — `src/gui/App.hpp`
+- **prepareWorkstation()** (10 connections) — `src/gui/AppInit.cpp`
+- **.chooseExistingWorkstation()** (8 connections) — `src/gui/App.hpp`
+- **workstationProfileMatches()** (6 connections) — `src/gui/App.cpp`
+- **readWorkstationManifest()** (5 connections) — `src/gui/App.cpp`
+- **workstationManifestPreset()** (4 connections) — `src/gui/App.cpp`
+- **workstationTheme()** (4 connections) — `src/gui/App.cpp`
+- **lockProfile()** (4 connections) — `src/gui/AppInit.cpp`
+- **MachinePreset** (4 connections)
+- **.confirmTrackLoss()** (3 connections) — `src/gui/App.hpp`
+- **App::pollWorkstationInstall()** (3 connections) — `src/gui/App.cpp`
+- **string** (3 connections)
+- **.applyConfig()** (2 connections) — `src/gui/App.hpp`
+- **.applyPeripherals()** (2 connections) — `src/gui/App.hpp`
+- **.midiOutApply()** (2 connections) — `src/gui/App.hpp`
+- **.workstationBootBegin()** (2 connections) — `src/gui/App.hpp`
+- **.workstationStarterDir()** (2 connections) — `src/gui/App.hpp`
+- **shared_ptr** (2 connections)
+- **path** (2 connections)
+- **Workstation** (2 connections)
+- **path** (1 connections)
 
 ## Relationships
 
-- [Community 65](Community_65.md) (2 shared connections)
+- [Community 541](Community_541.md) (12 shared connections)
+- [Community 1](Community_1.md) (10 shared connections)
+- [Community 67](Community_67.md) (10 shared connections)
+- [Community 154](Community_154.md) (3 shared connections)
+- [Community 64](Community_64.md) (3 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppInit.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 49 (71%)
+- INFERRED: 20 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,30 +1,26 @@
 # Community 885
 
-> 9 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Stage** (10 connections) — `src/WorkstationBoot.hpp`
-- **.label()** (2 connections) — `src/WorkstationBoot.hpp`
-- **Desktop** (1 connections) — `src/WorkstationBoot.hpp`
-- **EmuTos** (1 connections) — `src/WorkstationBoot.hpp`
-- **FreeMint** (1 connections) — `src/WorkstationBoot.hpp`
-- **GaveUp** (1 connections) — `src/WorkstationBoot.hpp`
-- **Off** (1 connections) — `src/WorkstationBoot.hpp`
-- **Ready** (1 connections) — `src/WorkstationBoot.hpp`
-- **Xaaes** (1 connections) — `src/WorkstationBoot.hpp`
+- **Compatibility** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **DEFAULT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **MAME** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **MUSASHI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **UAE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 
 ## Relationships
 
-- [Community 556](Community_556.md) (3 shared connections)
+- [Community 411](Community_411.md) (1 shared connections)
 
 ## Source Files
 
-- `src/WorkstationBoot.hpp`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

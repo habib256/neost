@@ -1,6 +1,6 @@
 # Community 350
 
-> 36 nodes
+> 39 nodes
 
 ## Key Concepts
 
@@ -21,6 +21,7 @@
 - **cpuHzInt()** (4 connections) — `src/core/Pacing.hpp`
 - **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
 - **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
+- **.fps()** (3 connections) — `src/core/Pacing.hpp`
 - **.advance()** (3 connections) — `src/core/Pacing.hpp`
 - **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
 - **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
@@ -28,34 +29,34 @@
 - **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
 - **.dueNow()** (2 connections) — `src/core/Pacing.hpp`
 - **.nextDueMs()** (2 connections) — `src/core/Pacing.hpp`
-- **guestAudioRate()** (2 connections) — `src/core/Pacing.hpp`
-- *... and 11 more nodes in this community*
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
 - [Community 899](Community_899.md) (9 shared connections)
-- [Community 94](Community_94.md) (8 shared connections)
 - [Community 9](Community_9.md) (5 shared connections)
+- [Community 94](Community_94.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 412](Community_412.md) (3 shared connections)
 - [Community 130](Community_130.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
 - [Community 834](Community_834.md) (2 shared connections)
 - [Community 428](Community_428.md) (2 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
 - [Community 237](Community_237.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 372](Community_372.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/WORKSTATION.md`
 - `src/core/Pacing.hpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (61%)
-- INFERRED: 40 (39%)
+- EXTRACTED: 65 (61%)
+- INFERRED: 41 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

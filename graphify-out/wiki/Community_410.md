@@ -1,60 +1,45 @@
 # Community 410
 
-> 39 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **PaintModel.cpp** (33 connections) — `src/core/PaintModel.cpp`
-- **Canvas** (18 connections) — `src/core/PaintModel.hpp`
-- **Surface** (10 connections) — `src/core/PaintModel.hpp`
-- **.setPixel()** (10 connections) — `src/core/PaintModel.hpp`
-- **.paste()** (9 connections) — `src/core/PaintModel.hpp`
-- **Memory** (7 connections) — `src/core/PaintModel.hpp`
-- **.ellipse()** (7 connections) — `src/core/PaintModel.hpp`
-- **.fill()** (7 connections) — `src/core/PaintModel.hpp`
-- **.paintSpan()** (7 connections) — `src/core/PaintModel.hpp`
-- **.pixel()** (7 connections) — `src/core/PaintModel.hpp`
-- **.writeBits()** (7 connections) — `src/core/PaintModel.hpp`
-- **linePoints()** (7 connections) — `src/core/PaintModel.cpp`
-- **ellipseSpans()** (6 connections) — `src/core/PaintModel.cpp`
-- **wordAddress()** (6 connections) — `src/core/PaintModel.cpp`
-- **stampText()** (6 connections) — `src/gui/PaintEditor.cpp`
-- **.brush()** (5 connections) — `src/core/PaintModel.hpp`
-- **.copy()** (5 connections) — `src/core/PaintModel.hpp`
-- **.line()** (5 connections) — `src/core/PaintModel.hpp`
-- **.rect()** (5 connections) — `src/core/PaintModel.hpp`
-- **Point** (5 connections)
-- **.Canvas()** (4 connections) — `src/core/PaintModel.hpp`
-- **.covers()** (4 connections) — `src/core/PaintModel.hpp`
-- **colorCount()** (4 connections) — `src/core/PaintModel.cpp`
-- **Pattern** (4 connections)
-- **.note()** (3 connections) — `src/core/PaintModel.hpp`
-- *... and 14 more nodes in this community*
+- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
+- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
+- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
 
 ## Relationships
 
-- [Community 746](Community_746.md) (17 shared connections)
-- [Community 182](Community_182.md) (13 shared connections)
-- [Community 287](Community_287.md) (10 shared connections)
-- [Community 67](Community_67.md) (7 shared connections)
-- [Community 52](Community_52.md) (3 shared connections)
-- [Community 349](Community_349.md) (2 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 158](Community_158.md) (5 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 846](Community_846.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/PaintModel.cpp`
-- `src/core/PaintModel.hpp`
-- `src/gui/PaintEditor.cpp`
+- `tests/fdc_acsi_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 96 (72%)
-- INFERRED: 38 (28%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

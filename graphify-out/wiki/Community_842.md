@@ -1,26 +1,35 @@
 # Community 842
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Clip** (4 connections) — `src/core/NatFeats.hpp`
-- **Closed** (1 connections) — `src/core/NatFeats.hpp`
-- **Read** (1 connections) — `src/core/NatFeats.hpp`
-- **Write** (1 connections) — `src/core/NatFeats.hpp`
+- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
+- **.clear()** (6 connections) — `src/io/ImageUndo.hpp`
+- **.attach()** (5 connections) — `src/io/UsbDevice.hpp`
+- **.setOn()** (4 connections) — `src/io/ImageUndo.hpp`
+- **.setUndo()** (2 connections) — `src/io/UsbDevice.hpp`
+- **string** (2 connections)
+- **Kind** (2 connections)
 
 ## Relationships
 
-- [Community 504](Community_504.md) (1 shared connections)
+- [Community 22](Community_22.md) (3 shared connections)
+- [Community 147](Community_147.md) (3 shared connections)
+- [Community 499](Community_499.md) (2 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NatFeats.hpp`
+- `src/io/ImageUndo.hpp`
+- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (80%)
+- INFERRED: 4 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

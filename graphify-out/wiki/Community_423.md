@@ -1,45 +1,54 @@
 # Community 423
 
-> 20 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Labels** (10 connections) — `src/io/Ncr5380.hpp`
+- **.serializeIdentity()** (10 connections) — `src/io/Ncr5380.hpp`
+- **.serializeIdentity()** (9 connections) — `src/io/FalconIde.hpp`
+- **.imageFingerprint()** (7 connections) — `src/io/Acsi.hpp`
+- **.serializeIdentity()** (6 connections) — `src/io/CdRom.hpp`
+- **.writeOverlay()** (3 connections) — `src/io/Acsi.hpp`
+- **.totalBytes()** (3 connections) — `src/io/CdImage.hpp`
+- **.acsiImageFingerprint()** (3 connections) — `src/io/Fdc.hpp`
+- **.imageFingerprint()** (2 connections) — `src/io/FalconIde.hpp`
+- **.imageFingerprint()** (2 connections) — `src/io/Ncr5380.hpp`
+- **StateArchive** (2 connections)
+- **StateArchive** (2 connections)
+- **access** (1 connections) — `src/io/Ncr5380.hpp`
+- **bounds** (1 connections) — `src/io/Ncr5380.hpp`
+- **changed** (1 connections) — `src/io/Ncr5380.hpp`
+- **media** (1 connections) — `src/io/Ncr5380.hpp`
+- **protocol** (1 connections) — `src/io/Ncr5380.hpp`
+- **size** (1 connections) — `src/io/Ncr5380.hpp`
+- **writeMode** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 158](Community_158.md) (5 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 292](Community_292.md) (7 shared connections)
+- [Community 548](Community_548.md) (5 shared connections)
+- [Community 103](Community_103.md) (3 shared connections)
+- [Community 53](Community_53.md) (3 shared connections)
+- [Community 64](Community_64.md) (3 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_write_destination_logic.cpp`
+- `src/io/Acsi.hpp`
+- `src/io/CdImage.hpp`
+- `src/io/CdRom.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 29 (62%)
+- INFERRED: 18 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

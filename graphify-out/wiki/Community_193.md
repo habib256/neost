@@ -1,33 +1,52 @@
 # Community 193
 
-> 8 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **Scan** (8 connections) — `src/gui/RomsWindow.cpp`
-- **rescan()** (4 connections) — `src/gui/RomsWindow.cpp`
-- **string** (2 connections)
-- **vector** (1 connections)
-- **dir** (1 connections) — `src/gui/RomsWindow.cpp`
-- **done** (1 connections) — `src/gui/RomsWindow.cpp`
-- **keyboard** (1 connections) — `src/gui/RomsWindow.cpp`
-- **roms** (1 connections) — `src/gui/RomsWindow.cpp`
+- **Touch** (18 connections) — `src/android/main_android.cpp`
+- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
+- **Finger** (6 connections) — `src/android/main_android.cpp`
+- **2026-11-18 — Web : commandes tactiles et plein écran sur iPhone** (4 connections) — `CHANGELOG.md`
+- **.slotOf()** (3 connections) — `src/android/main_android.cpp`
+- **SDL_FingerID** (3 connections)
+- **.freeSlot()** (2 connections) — `src/android/main_android.cpp`
+- **.promote()** (2 connections) — `src/android/main_android.cpp`
+- **Chasse round 3 : trois axes rendent ZÉRO, et la lentille de régression démolit deux de mes correctifs (2026-09-01)** (2 connections) — `CHANGELOG.md`
+- **SDL_Event** (1 connections)
+- **Uint64** (1 connections)
+- **active** (1 connections) — `src/android/main_android.cpp`
+- **count** (1 connections) — `src/android/main_android.cpp`
+- **f** (1 connections) — `src/android/main_android.cpp`
+- **id** (1 connections) — `src/android/main_android.cpp`
+- **used** (1 connections) — `src/android/main_android.cpp`
+- **x** (1 connections) — `src/android/main_android.cpp`
+- **y** (1 connections) — `src/android/main_android.cpp`
+- **kMax** (1 connections) — `src/android/main_android.cpp`
+- **mover** (1 connections) — `src/android/main_android.cpp`
+- **moverOk** (1 connections) — `src/android/main_android.cpp`
+- **peak** (1 connections) — `src/android/main_android.cpp`
+- **remX** (1 connections) — `src/android/main_android.cpp`
+- **remY** (1 connections) — `src/android/main_android.cpp`
+- **startMs** (1 connections) — `src/android/main_android.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 613](Community_613.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
+- [Community 428](Community_428.md) (4 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/RomsWindow.cpp`
+- `CHANGELOG.md`
+- `src/android/main_android.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 33 (89%)
+- INFERRED: 4 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

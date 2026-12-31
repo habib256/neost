@@ -1,47 +1,54 @@
 # Community 436
 
-> 21 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.reg()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.command()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.finish()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.select()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **live** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **psg** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **sched** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **testMediaState()** (27 connections) — `tests/libretro_frontier_logic.cpp`
+- **.render()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.onEvent()** (5 connections) — `src/audio/DriveSoundMix.hpp`
+- **writeFile()** (5 connections) — `tests/libretro_frontier_logic.cpp`
+- **size_t** (5 connections)
+- **.mix()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **.setMotor()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **readFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
+- **.setInterval()** (3 connections) — `src/core/Rewind.hpp`
+- **.setPictures()** (3 connections) — `src/core/Rewind.hpp`
+- **.clickFrames()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.seekFrames()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.startupFrames()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.stopFrames()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **makeImage()** (3 connections) — `tests/libretro_frontier_logic.cpp`
+- **vector** (3 connections)
+- **.spinFrames()** (2 connections) — `src/audio/DriveSoundMix.hpp`
+- **string** (2 connections)
 
 ## Relationships
 
-- [Community 158](Community_158.md) (5 shared connections)
-- [Community 593](Community_593.md) (3 shared connections)
-- [Community 855](Community_855.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
+- [Community 446](Community_446.md) (9 shared connections)
+- [Community 664](Community_664.md) (8 shared connections)
+- [Community 36](Community_36.md) (8 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 830](Community_830.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
+- [Community 294](Community_294.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_data_crc_write_logic.cpp`
+- `src/audio/DriveSound.hpp`
+- `src/audio/DriveSoundMix.hpp`
+- `src/core/Rewind.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (76%)
-- INFERRED: 9 (24%)
+- EXTRACTED: 36 (58%)
+- INFERRED: 26 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,27 +1,29 @@
 # Community 608
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
 - **.startLine()** (12 connections) — `src/core/Videl.hpp`
+- **.lineDisplayed()** (8 connections) — `src/core/Videl.hpp`
 - **.verticalFlags()** (8 connections) — `src/core/Videl.hpp`
 - **Démos Falcon et TT (2026-12-04)** (8 connections) — `docs/CASE_STUDIES.md`
 - **VIDEL** (8 connections) — `docs/FALCON_BRINGUP.md`
 - **.doubledFlags()** (6 connections) — `src/core/Videl.hpp`
 - **.lineCounted()** (6 connections) — `src/core/Videl.hpp`
+- **.vblAtLine()** (5 connections) — `src/core/Videl.hpp`
 - **.linePixels()** (2 connections) — `src/core/Videl.hpp`
 - **Lockup : traits au transfert DSP → 68030 (2026-12-12)** (1 connections) — `docs/CASE_STUDIES.md`
 - **Obnoxious : la démo programme son Timer D sans l'arrêter (2026-12-05, lot fin)** (1 connections) — `docs/CASE_STUDIES.md`
 
 ## Relationships
 
-- [Community 353](Community_353.md) (7 shared connections)
-- [Community 82](Community_82.md) (6 shared connections)
-- [Community 284](Community_284.md) (6 shared connections)
+- [Community 353](Community_353.md) (10 shared connections)
+- [Community 82](Community_82.md) (8 shared connections)
+- [Community 284](Community_284.md) (8 shared connections)
 - [Community 539](Community_539.md) (3 shared connections)
-- [Community 288](Community_288.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
 - [Community 319](Community_319.md) (1 shared connections)
 - [Community 133](Community_133.md) (1 shared connections)
 - [Community 114](Community_114.md) (1 shared connections)
@@ -35,8 +37,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 14 (34%)
-- INFERRED: 27 (66%)
+- EXTRACTED: 19 (37%)
+- INFERRED: 32 (63%)
 - AMBIGUOUS: 0 (0%)
 
 ---

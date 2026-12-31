@@ -1,56 +1,51 @@
 # Community 212
 
-> 17 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
-- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
-- **App::hardwareOptionsApply()** (8 connections) — `src/gui/App.cpp`
-- **falconCpuIs040()** (6 connections) — `src/core/MachineType.hpp`
-- **.setFalconCpu()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.setFpu68881()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.falcon040()** (5 connections) — `src/core/Bus.hpp`
-- **.setFpuPresent()** (5 connections) — `src/core/Bus.hpp`
-- **.falconCpuConfig_()** (5 connections) — `src/core/Machine.hpp`
-- **.setFalcon040()** (4 connections) — `src/core/Bus.hpp`
-- **.setFalconCpu()** (4 connections) — `src/core/Bus.hpp`
-- **Cpu68k::falconCpu()** (3 connections) — `src/core/Cpu68k.cpp`
-- **.soundOutputApply()** (2 connections) — `src/gui/App.hpp`
-- **Dfb1** (1 connections) — `src/core/MachineType.hpp`
-- **Mc68030** (1 connections) — `src/core/MachineType.hpp`
-- **Mc68040** (1 connections) — `src/core/MachineType.hpp`
-- **Mc68LC040** (1 connections) — `src/core/MachineType.hpp`
+- **Rig** (27 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.data()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **live** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **psg** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **sched** (1 connections) — `tests/stx_sector_dam_logic.cpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 61](Community_61.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 774](Community_774.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 158](Community_158.md) (5 shared connections)
+- [Community 593](Community_593.md) (5 shared connections)
+- [Community 664](Community_664.md) (3 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
+- `tests/stx_sector_dam_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (55%)
-- INFERRED: 29 (45%)
+- EXTRACTED: 37 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

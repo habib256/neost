@@ -1,26 +1,34 @@
 # Community 837
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **WatchKind** (4 connections) — `src/core/Cpu68k.hpp`
-- **WatchRead** (1 connections) — `src/core/Cpu68k.hpp`
-- **WatchReadWrite** (1 connections) — `src/core/Cpu68k.hpp`
-- **WatchWrite** (1 connections) — `src/core/Cpu68k.hpp`
+- **FalconRam.hpp** (11 connections) — `src/core/FalconRam.hpp`
+- **Occupation** (5 connections) — `src/core/FalconRam.hpp`
+- **refreshAt()** (4 connections) — `src/core/FalconRam.hpp`
+- **stall()** (3 connections) — `src/core/FalconRam.hpp`
+- **wait()** (3 connections) — `src/core/FalconRam.hpp`
+- **d** (1 connections) — `src/core/FalconRam.hpp`
+- **x** (1 connections) — `src/core/FalconRam.hpp`
 
 ## Relationships
 
+- [Community 353](Community_353.md) (2 shared connections)
+- [Community 284](Community_284.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
+- [Community 480](Community_480.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `src/core/FalconRam.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,46 +1,40 @@
 # Community 824
 
-> 18 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
-- **vector** (7 connections)
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **.baseBytes()** (2 connections) — `src/io/StxImage.hpp`
-- **data** (2 connections) — `src/io/StxImage.hpp`
-- **bitPos** (1 connections) — `src/io/StxImage.hpp`
-- **data** (1 connections) — `src/io/StxImage.hpp`
-- **dataMark** (1 connections) — `src/io/StxImage.hpp`
-- **idCrc** (1 connections) — `src/io/StxImage.hpp`
-- **idHead** (1 connections) — `src/io/StxImage.hpp`
-- **idSector** (1 connections) — `src/io/StxImage.hpp`
-- **idSize** (1 connections) — `src/io/StxImage.hpp`
-- **idTrack** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
-- **used** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
+- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **snap.hpp** (6 connections) — `tools/dsp_lockstep/snap.hpp`
+- **Dsp56001** (1 connections) — `tools/dsp_lockstep/snap.hpp`
+- **hostIrq()** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **dsp_core** (1 connections)
+- **dsp_cpu** (1 connections)
+- **opnames** (1 connections)
 
 ## Relationships
 
-- [Community 102](Community_102.md) (5 shared connections)
-- [Community 461](Community_461.md) (2 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
-- [Community 302](Community_302.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 676](Community_676.md) (1 shared connections)
+- [Community 799](Community_799.md) (12 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 349](Community_349.md) (3 shared connections)
+- [Community 188](Community_188.md) (1 shared connections)
+- [Community 664](Community_664.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 543](Community_543.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 422](Community_422.md) (1 shared connections)
+- [Community 260](Community_260.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
+- `tools/dsp_lockstep/snap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 33 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

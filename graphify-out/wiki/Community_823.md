@@ -1,64 +1,35 @@
 # Community 823
 
-> 31 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **testPortDevices()** (25 connections) — `tests/selftest_logic.cpp`
-- **.at()** (16 connections) — `src/io/PortDevices.hpp`
-- **.portsApply()** (12 connections) — `src/core/Machine.hpp`
-- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
-- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
-- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **.pressButton()** (8 connections) — `src/io/PortDevices.hpp`
-- **.installGpipHook()** (8 connections) — `src/core/Machine.hpp`
-- **.onVbl()** (7 connections) — `src/io/PortDevices.hpp`
-- **.setRs232Ri()** (7 connections) — `src/io/Mfp.hpp`
-- **.setMonitorButton()** (6 connections) — `src/io/Mfp.hpp`
-- **.onPortA()** (5 connections) — `src/io/PortDevices.hpp`
-- **.hostRxPending()** (5 connections) — `src/io/Mfp.hpp`
-- **.setRs232Dcd()** (5 connections) — `src/io/Mfp.hpp`
-- **.gpipRead()** (4 connections) — `src/io/PortDevices.hpp`
-- **.hasButton()** (4 connections) — `src/io/PortDevices.hpp`
-- **.hasSerial()** (4 connections) — `src/io/PortDevices.hpp`
-- **.usesPortBDac()** (4 connections) — `src/io/PortDevices.hpp`
-- **mfp_gpip_composite_logic.cpp** (4 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **.buttonPressed()** (3 connections) — `src/io/PortDevices.hpp`
-- **Mfp** (3 connections)
-- **Mfp** (3 connections)
-- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
-- **.rxRoom()** (2 connections) — `src/net/HayesModem.cpp`
-- *... and 6 more nodes in this community*
+- **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.onFalconScsiEvent()** (3 connections) — `src/io/Fdc.hpp`
+- **DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 245](Community_245.md) (20 shared connections)
-- [Community 6](Community_6.md) (13 shared connections)
-- [Community 593](Community_593.md) (11 shared connections)
-- [Community 9](Community_9.md) (6 shared connections)
-- [Community 292](Community_292.md) (6 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 61](Community_61.md) (4 shared connections)
-- [Community 69](Community_69.md) (3 shared connections)
-- [Community 428](Community_428.md) (3 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
+- [Community 12](Community_12.md) (3 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/PortDevices.hpp`
-- `src/net/HayesModem.cpp`
-- `tests/mfp_gpip_composite_logic.cpp`
-- `tests/selftest_logic.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (47%)
-- INFERRED: 71 (53%)
+- EXTRACTED: 11 (79%)
+- INFERRED: 3 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

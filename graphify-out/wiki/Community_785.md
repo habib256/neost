@@ -1,27 +1,29 @@
 # Community 785
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Stop** (6 connections) — `src/core/BreakList.hpp`
-- **index** (1 connections) — `src/core/BreakList.hpp`
-- **known** (1 connections) — `src/core/BreakList.hpp`
-- **reason** (1 connections) — `src/core/BreakList.hpp`
-- **resume** (1 connections) — `src/core/BreakList.hpp`
+- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
+- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
+- **palette()** (3 connections) — `src/core/HeatMapView.cpp`
+- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
+- **bg** (1 connections) — `src/core/HeatMapView.cpp`
+- **bgOnly** (1 connections) — `src/core/HeatMapView.cpp`
+- **flash** (1 connections) — `src/core/HeatMapView.cpp`
+- **kind** (1 connections) — `src/core/HeatMapView.cpp`
 
 ## Relationships
 
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
+- [Community 46](Community_46.md) (4 shared connections)
 
 ## Source Files
 
-- `src/core/BreakList.hpp`
+- `src/core/HeatMapView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

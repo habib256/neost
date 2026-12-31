@@ -1,44 +1,40 @@
 # Community 564
 
-> 18 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.data()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.dma()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **live** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **NoticeState** (10 connections) — `src/gui/NetDiskNotice.cpp`
+- **NetCardAdvice** (6 connections) — `src/io/FloppyCatalog.hpp`
+- **netDiskLogState()** (3 connections) — `src/gui/NetDiskNotice.cpp`
+- **string** (2 connections)
+- **set** (1 connections)
+- **advice** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **asked** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **card** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **declined** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **driver** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **path** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **None** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **Offer** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **PortTaken** (1 connections) — `src/io/FloppyCatalog.hpp`
 
 ## Relationships
 
-- [Community 158](Community_158.md) (4 shared connections)
-- [Community 593](Community_593.md) (3 shared connections)
-- [Community 302](Community_302.md) (2 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 634](Community_634.md) (1 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_mount_guard_logic.cpp`
+- `src/gui/NetDiskNotice.cpp`
+- `src/io/FloppyCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (86%)
-- INFERRED: 5 (14%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

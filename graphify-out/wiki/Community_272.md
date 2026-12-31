@@ -1,12 +1,15 @@
 # Community 272
 
-> 23 nodes
+> 26 nodes
 
 ## Key Concepts
 
 - **Chantier CLOSURE (Sync) — état de l'enquête** (14 connections) — `docs/CLOSURE_CHANTIER.md`
+- **.onTimerB()** (5 connections) — `src/core/Machine.hpp`
+- **Closure (Sync) boote : datation des écritures freq/res par parité d'accès (2026-08-12)** (5 connections) — `CHANGELOG.md`
 - **Cycle 5 (2026-08-12) — LE FIX : datation par parité d'`into` ; la démo VIT** (5 connections) — `docs/CLOSURE_CHANTIER.md`
 - **Cycle Timer B (2026-08-11 soir) — portage posé, activation à débugger** (5 connections) — `docs/CLOSURE_CHANTIER.md`
+- **.timerBPosForLine()** (4 connections) — `src/core/Shifter.hpp`
 - **Cycle 6 (2026-08-12) — le hachis cerné : motifs de transitoires hors répertoire** (4 connections) — `docs/CLOSURE_CHANTIER.md`
 - **.lineLenEnv()** (3 connections) — `src/core/Shifter.hpp`
 - **.timerBFrameCycleForLine()** (2 connections) — `src/core/Shifter.hpp`
@@ -26,26 +29,30 @@
 - **Découverte complémentaire : le chronomètre = Timer B** (1 connections) — `docs/CLOSURE_CHANTIER.md`
 - **Recettes de reproduction (30 s)** (1 connections) — `docs/CLOSURE_CHANTIER.md`
 - **Recettes oracle du Cycle 5** (1 connections) — `docs/CLOSURE_CHANTIER.md`
-- **Reste ouvert : hachis du logo (effet 2) — dossier de mesures** (1 connections) — `docs/CLOSURE_CHANTIER.md`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (2 shared connections)
-- [Community 171](Community_171.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 5](Community_5.md) (4 shared connections)
+- [Community 396](Community_396.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 244](Community_244.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/CLOSURE_CHANTIER.md`
+- `src/core/Machine.hpp`
 - `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (77%)
-- INFERRED: 7 (23%)
+- EXTRACTED: 29 (69%)
+- INFERRED: 13 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

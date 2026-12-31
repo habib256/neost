@@ -1,64 +1,54 @@
 # Community 389
 
-> 29 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Éditeur de dessin (`core/PaintModel`, `gui/PaintEditor`)** (21 connections) — `DEV.md`
-- **GuiMemory** (12 connections) — `src/gui/PaintEditor.cpp`
-- **ShownLine** (11 connections) — `src/gui/PaintEditor.cpp`
-- **.inspectLine()** (8 connections) — `src/core/Shifter.hpp`
-- **.remember()** (8 connections) — `src/gui/PaintEditor.cpp`
-- **loggedLines()** (8 connections) — `src/gui/PaintEditor.cpp`
-- **.timeline()** (5 connections) — `src/core/Machine.hpp`
-- **.pixelMap()** (3 connections) — `src/core/Shifter.hpp`
-- **.shownFrameBase()** (3 connections) — `src/core/Shifter.hpp`
-- **vector** (3 connections)
-- **.flushCache()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.paletteChangedInDisplay()** (2 connections) — `src/core/Shifter.hpp`
-- **.GuiMemory()** (2 connections) — `src/gui/PaintEditor.cpp`
-- **.write()** (2 connections) — `src/gui/PaintEditor.cpp`
-- **.frameBase()** (2 connections) — `src/core/Videl.hpp`
-- **Import et export** (2 connections) — `DEV.md`
-- **.read()** (1 connections) — `src/gui/PaintEditor.cpp`
-- **Memory** (1 connections)
-- **Shifter** (1 connections)
-- **bus** (1 connections) — `src/gui/PaintEditor.cpp`
-- **record** (1 connections) — `src/gui/PaintEditor.cpp`
-- **surf** (1 connections) — `src/gui/PaintEditor.cpp`
-- **base** (1 connections) — `src/gui/PaintEditor.cpp`
-- **bytes** (1 connections) — `src/gui/PaintEditor.cpp`
-- **exact** (1 connections) — `src/gui/PaintEditor.cpp`
-- *... and 4 more nodes in this community*
+- **.start()** (8 connections) — `src/audio/Audio.hpp`
+- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
+- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
+- **.effectiveLatencyMs()** (4 connections) — `src/audio/Audio.hpp`
+- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
+- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
+- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
+- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
+- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.reset()** (2 connections) — `src/core/Pacing.hpp`
+- **3. Réglages de la borne — `/etc/neost-kiosk.conf`** (2 connections) — `packaging/raspberry/README.md`
+- **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (2 connections) — `packaging/raspberry/README.md`
+- **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
+- **1. Ce que la borne enlève, et ce que ça rapporte** (1 connections) — `packaging/raspberry/README.md`
+- **2.a — Voie automatique : tout préparer sur la carte SD (recommandé)** (1 connections) — `packaging/raspberry/README.md`
+- **2.b — Voie manuelle** (1 connections) — `packaging/raspberry/README.md`
+- **5. Rattrapage — si la borne ne démarre plus** (1 connections) — `packaging/raspberry/README.md`
+- **Fichiers de ce dossier** (1 connections) — `packaging/raspberry/README.md`
+- **HDMI (défaut, `install_kiosk.sh` sans option)** (1 connections) — `packaging/raspberry/README.md`
+- **Le binaire compte autant que le système** (1 connections) — `packaging/raspberry/README.md`
+- **Survivre aux coupures de courant** (1 connections) — `packaging/raspberry/README.md`
 
 ## Relationships
 
-- [Community 182](Community_182.md) (17 shared connections)
-- [Community 5](Community_5.md) (6 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 434](Community_434.md) (2 shared connections)
-- [Community 551](Community_551.md) (2 shared connections)
-- [Community 225](Community_225.md) (2 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 377](Community_377.md) (1 shared connections)
-- [Community 634](Community_634.md) (1 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 350](Community_350.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 154](Community_154.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/Videl.hpp`
-- `src/gui/PaintEditor.cpp`
-- `src/io/GemdosHd.hpp`
+- `packaging/raspberry/README.md`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (57%)
-- INFERRED: 33 (43%)
+- EXTRACTED: 24 (69%)
+- INFERRED: 11 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

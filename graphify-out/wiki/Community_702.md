@@ -9,8 +9,8 @@
 - **string** (11 connections)
 - **InternalDta** (10 connections) — `src/io/GemdosHd.hpp`
 - **EmuDrive** (6 connections) — `src/io/GemdosHd.hpp`
+- **.stateRebase()** (5 connections) — `src/io/GemdosHd.hpp`
 - **vector** (5 connections)
-- **.stateRebase()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.setHostJournalKeep()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.autoStartProgram()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.takeHostJournalKept()** (2 connections) — `src/io/GemdosHd.hpp`
@@ -36,6 +36,7 @@
 - [Community 17](Community_17.md) (13 shared connections)
 - [Community 464](Community_464.md) (1 shared connections)
 - [Community 76](Community_76.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
 - [Community 537](Community_537.md) (1 shared connections)
 - [Community 264](Community_264.md) (1 shared connections)
 
@@ -45,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 58 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 58 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

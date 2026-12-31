@@ -1,6 +1,6 @@
 # Community 112
 
-> 180 nodes
+> 163 nodes
 
 ## Key Concepts
 
@@ -15,7 +15,6 @@
 - **.feaCache030()** (22 connections) — `extern/moira/Moira/Moira.h`
 - **READ()** (22 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **looping()** (19 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **FpuFormat** (18 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **.writeA()** (18 connections) — `extern/moira/Moira/Moira.h`
 - **.notifyCPCycle()** (17 connections) — `extern/moira/Moira/Moira.h`
 - **.moveCache030()** (15 connections) — `extern/moira/Moira/Moira.h`
@@ -28,27 +27,28 @@
 - **.changeOfFlow()** (9 connections) — `extern/moira/Moira/Moira.h`
 - **.fieaCache030()** (9 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::execBitFieldEa()** (9 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **IllegalInstruction** (8 connections) — `extern/moira/Moira/MoiraTypes.h`
-- *... and 155 more nodes in this community*
+- **.ceaCache030()** (8 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execAddEaRg()** (8 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
+- *... and 138 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (129 shared connections)
-- [Community 16](Community_16.md) (35 shared connections)
-- [Community 26](Community_26.md) (19 shared connections)
-- [Community 47](Community_47.md) (16 shared connections)
-- [Community 8](Community_8.md) (15 shared connections)
-- [Community 118](Community_118.md) (11 shared connections)
-- [Community 63](Community_63.md) (8 shared connections)
-- [Community 391](Community_391.md) (5 shared connections)
-- [Community 303](Community_303.md) (4 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 864](Community_864.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
+- [Community 2](Community_2.md) (130 shared connections)
+- [Community 16](Community_16.md) (37 shared connections)
+- [Community 26](Community_26.md) (20 shared connections)
+- [Community 47](Community_47.md) (15 shared connections)
+- [Community 411](Community_411.md) (10 shared connections)
+- [Community 503](Community_503.md) (10 shared connections)
+- [Community 118](Community_118.md) (9 shared connections)
+- [Community 391](Community_391.md) (8 shared connections)
+- [Community 28](Community_28.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 605](Community_605.md) (3 shared connections)
+- [Community 418](Community_418.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
+- `CHANGELOG.md`
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraALU_cpp.h`
 - `extern/moira/Moira/MoiraDataflow_cpp.h`
@@ -60,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 348 (46%)
-- INFERRED: 407 (54%)
+- EXTRACTED: 322 (45%)
+- INFERRED: 398 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

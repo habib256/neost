@@ -1,6 +1,6 @@
 # Community 558
 
-> 115 nodes
+> 122 nodes
 
 ## Key Concepts
 
@@ -16,35 +16,33 @@
 - **Rig** (12 connections) — `tests/ikbd_acia_format_logic.cpp`
 - **testIkbdMonitor()** (7 connections) — `tests/ikbd_monitor_logic.cpp`
 - **testIkbdResponses()** (7 connections) — `tests/ikbd_response_logic.cpp`
+- **.advance()** (4 connections) — `tests/ikbd_held_logic.cpp`
+- **.cmd()** (3 connections) — `tests/ikbd_pause_logic.cpp`
 - **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
 - **.due()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
 - **.advance()** (3 connections) — `tests/touch_hold_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
 - **.data()** (3 connections) — `tests/ikbd_response_logic.cpp`
 - **.data()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
 - **.at()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
 - **.send()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
 - **.at()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
 - **.advance()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_acia_reset_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_pause_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- *... and 90 more nodes in this community*
+- *... and 97 more nodes in this community*
 
 ## Relationships
 
-- [Community 593](Community_593.md) (28 shared connections)
-- [Community 899](Community_899.md) (14 shared connections)
-- [Community 505](Community_505.md) (12 shared connections)
-- [Community 104](Community_104.md) (4 shared connections)
-- [Community 454](Community_454.md) (2 shared connections)
-- [Community 195](Community_195.md) (2 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 579](Community_579.md) (2 shared connections)
+- [Community 593](Community_593.md) (29 shared connections)
+- [Community 899](Community_899.md) (13 shared connections)
+- [Community 505](Community_505.md) (13 shared connections)
+- [Community 7](Community_7.md) (11 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
+- [Community 752](Community_752.md) (1 shared connections)
+- [Community 454](Community_454.md) (1 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,6 +51,7 @@
 - `tests/ikbd_acia_init_logic.cpp`
 - `tests/ikbd_acia_reset_logic.cpp`
 - `tests/ikbd_cpu_serial_logic.cpp`
+- `tests/ikbd_held_logic.cpp`
 - `tests/ikbd_monitor_logic.cpp`
 - `tests/ikbd_mouse_monitor_logic.cpp`
 - `tests/ikbd_pause_logic.cpp`
@@ -61,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 144 (75%)
-- INFERRED: 47 (25%)
+- EXTRACTED: 149 (74%)
+- INFERRED: 51 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

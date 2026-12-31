@@ -1,40 +1,37 @@
 # Community 695
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **main()** (16 connections) — `tests/hayes_modem_logic.cpp`
-- **.setConnectorForTest()** (4 connections) — `src/net/HayesModem.hpp`
-- **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
-- **.connected()** (2 connections) — `src/net/HayesModem.hpp`
-- **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
-- **.ringing()** (2 connections) — `src/net/HayesModem.hpp`
-- **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
-- **Connector** (1 connections)
+- **stx_deleted_track_logic.cpp** (17 connections) — `tests/stx_deleted_track_logic.cpp`
+- **testStxDeletedTrack()** (7 connections) — `tests/stx_deleted_track_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **main()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_deleted_track_logic.cpp`
 
 ## Relationships
 
-- [Community 56](Community_56.md) (5 shared connections)
-- [Community 196](Community_196.md) (4 shared connections)
-- [Community 120](Community_120.md) (2 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 802](Community_802.md) (1 shared connections)
+- [Community 899](Community_899.md) (8 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
+- [Community 194](Community_194.md) (2 shared connections)
+- [Community 664](Community_664.md) (2 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 690](Community_690.md) (1 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.hpp`
-- `tests/hayes_modem_logic.cpp`
+- `tests/stx_deleted_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (56%)
-- INFERRED: 11 (44%)
+- EXTRACTED: 29 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

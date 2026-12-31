@@ -1,34 +1,31 @@
 # Community 866
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **cpu_stop_irq_logic.cpp** (10 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **Result** (5 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **runProbe()** (4 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **probeRom()** (3 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **testCpuStopIrq()** (3 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **array** (1 connections)
-- **vector** (1 connections)
-- **data** (1 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **halted** (1 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **Set** (9 connections) — `src/audio/DriveSoundMix.hpp`
+- **.folder()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.name()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **Mame** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **None** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **Steem** (1 connections) — `src/audio/DriveSoundMix.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
+- [Community 446](Community_446.md) (3 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 664](Community_664.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/cpu_stop_irq_logic.cpp`
+- `src/audio/DriveSoundMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
