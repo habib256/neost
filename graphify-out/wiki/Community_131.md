@@ -1,33 +1,42 @@
 # Community 131
 
-> 8 nodes
+> 13 nodes
 
 ## Key Concepts
 
+- **dspTab()** (19 connections) — `src/gui/ChipWindows.cpp`
 - **drawChipsWindow()** (9 connections) — `src/gui/ChipWindows.cpp`
 - **nvramTab()** (6 connections) — `src/gui/ChipWindows.cpp`
 - **reportText()** (6 connections) — `src/gui/ChipWindows.cpp`
 - **hexField()** (4 connections) — `src/gui/ChipWindows.cpp`
 - **Machine** (4 connections)
+- **.breakHitPc()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.hasBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.setBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
 - **viewLabel()** (3 connections) — `src/gui/ChipWindows.cpp`
+- **.clearBreakpoints()** (2 connections) — `src/io/Dsp56001.hpp`
 - **string** (2 connections)
 - **App** (2 connections)
 
 ## Relationships
 
-- [Community 163](Community_163.md) (5 shared connections)
-- [Community 67](Community_67.md) (5 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
+- [Community 163](Community_163.md) (11 shared connections)
+- [Community 67](Community_67.md) (6 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 77](Community_77.md) (2 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 - [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/ChipWindows.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (92%)
-- INFERRED: 2 (8%)
+- EXTRACTED: 30 (67%)
+- INFERRED: 15 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

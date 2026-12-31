@@ -1,11 +1,10 @@
 # Community 204
 
-> 176 nodes
+> 136 nodes
 
 ## Key Concepts
 
 - **Assembler** (45 connections) — `tools/timing_extended.py`
-- **run_cdrom.py** (32 connections) — `tools/run_cdrom.py`
 - **.w()** (28 connections) — `tools/timing_extended.py`
 - **run_ossc_overscan.py** (25 connections) — `tools/run_ossc_overscan.py`
 - **timing_extended.py** (23 connections) — `tools/timing_extended.py`
@@ -19,9 +18,6 @@
 - **run_falcon040.py** (17 connections) — `tools/run_falcon040.py`
 - **run_tt_serial.py** (17 connections) — `tools/run_tt_serial.py`
 - **probe_cart()** (16 connections) — `tools/run_falcon_scsi.py`
-- **iso_image()** (15 connections) — `tools/run_cdrom.py`
-- **main()** (15 connections) — `tools/run_cdrom.py`
-- **scsi_cart()** (15 connections) — `tools/run_cdrom.py`
 - **probe_cart()** (15 connections) — `tools/run_falcon_ide.py`
 - **hardware_disk()** (15 connections) — `tools/run_ossc_overscan.py`
 - **run_tt_lan.py** (15 connections) — `tools/run_tt_lan.py`
@@ -29,22 +25,26 @@
 - **cartridge()** (14 connections) — `tools/make_tt_ram_probe.py`
 - **cartridge()** (14 connections) — `tools/make_tt_timing_probe.py`
 - **build()** (14 connections) — `tools/run_megaste_blitter_checks.py`
-- *... and 151 more nodes in this community*
+- **modem_program()** (14 connections) — `tools/run_tt_serial.py`
+- **build_extended()** (14 connections) — `tools/timing_extended.py`
+- **program()** (13 connections) — `tools/run_tt_lan.py`
+- **run_hwtst_loop.py** (13 connections) — `tools/run_hwtst_loop.py`
+- *... and 111 more nodes in this community*
 
 ## Relationships
 
-- [Community 546](Community_546.md) (48 shared connections)
-- [Community 327](Community_327.md) (24 shared connections)
-- [Community 222](Community_222.md) (22 shared connections)
-- [Community 51](Community_51.md) (18 shared connections)
-- [Community 59](Community_59.md) (8 shared connections)
-- [Community 42](Community_42.md) (8 shared connections)
-- [Community 23](Community_23.md) (8 shared connections)
-- [Community 735](Community_735.md) (5 shared connections)
+- [Community 735](Community_735.md) (28 shared connections)
+- [Community 546](Community_546.md) (28 shared connections)
+- [Community 327](Community_327.md) (21 shared connections)
+- [Community 23](Community_23.md) (15 shared connections)
+- [Community 145](Community_145.md) (13 shared connections)
+- [Community 252](Community_252.md) (8 shared connections)
 - [Community 196](Community_196.md) (5 shared connections)
-- [Community 549](Community_549.md) (4 shared connections)
+- [Community 42](Community_42.md) (4 shared connections)
+- [Community 415](Community_415.md) (3 shared connections)
+- [Community 143](Community_143.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
 - [Community 565](Community_565.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
 
 ## Source Files
 
@@ -69,8 +69,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 463 (76%)
-- INFERRED: 144 (24%)
+- EXTRACTED: 371 (74%)
+- INFERRED: 128 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

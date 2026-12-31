@@ -1,26 +1,31 @@
 # Community 884
 
-> 5 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Target** (5 connections) — `src/core/BeamInspect.hpp`
-- **cycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **frame** (1 connections) — `src/core/BeamInspect.hpp`
-- **line** (1 connections) — `src/core/BeamInspect.hpp`
-- **useCycle** (1 connections) — `src/core/BeamInspect.hpp`
+- **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
+- **fullH** (1 connections) — `src/gui/StScreenView.cpp`
+- **fullW** (1 connections) — `src/gui/StScreenView.cpp`
+- **h** (1 connections) — `src/gui/StScreenView.cpp`
+- **u0** (1 connections) — `src/gui/StScreenView.cpp`
+- **u1** (1 connections) — `src/gui/StScreenView.cpp`
+- **v0** (1 connections) — `src/gui/StScreenView.cpp`
+- **v1** (1 connections) — `src/gui/StScreenView.cpp`
+- **w** (1 connections) — `src/gui/StScreenView.cpp`
 
 ## Relationships
 
+- [Community 785](Community_785.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.hpp`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

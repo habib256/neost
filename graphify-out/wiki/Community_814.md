@@ -1,27 +1,39 @@
 # Community 814
 
-> 4 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Balayage GLUE — la machine de NeoST contre le modèle GSTMCU** (5 connections) — `docs/GLUE_SWEEP.md`
-- **Les écarts restants, inscrits en référence** (1 connections) — `docs/GLUE_SWEEP.md`
-- **Résultat (2026-11-04)** (1 connections) — `docs/GLUE_SWEEP.md`
-- **Sur un écran entier à 60 Hz** (1 connections) — `docs/GLUE_SWEEP.md`
+- **Then** (13 connections) — `src/gui/App.hpp`
+- **workstationHold()** (8 connections) — `src/gui/WorkstationSession.cpp`
+- **logText()** (3 connections) — `src/gui/WorkstationSession.cpp`
+- **questionText()** (3 connections) — `src/gui/WorkstationSession.cpp`
+- **function** (1 connections)
+- **Apply** (1 connections) — `src/gui/App.hpp`
+- **Model** (1 connections) — `src/gui/App.hpp`
+- **None** (1 connections) — `src/gui/App.hpp`
+- **Quit** (1 connections) — `src/gui/App.hpp`
+- **Rom** (1 connections) — `src/gui/App.hpp`
+- **State** (1 connections) — `src/gui/App.hpp`
+- **Stay** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 396](Community_396.md) (1 shared connections)
+- [Community 859](Community_859.md) (7 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/GLUE_SWEEP.md`
+- `src/gui/App.hpp`
+- `src/gui/WorkstationSession.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (87%)
+- INFERRED: 3 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

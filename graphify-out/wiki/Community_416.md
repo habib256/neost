@@ -1,37 +1,51 @@
 # Community 416
 
-> 13 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **BeamPosition** (20 connections) — `src/core/BeamPos.hpp`
-- **cycle** (1 connections) — `src/core/BeamPos.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/BeamPos.hpp`
-- **deEnd** (1 connections) — `src/core/BeamPos.hpp`
-- **deStart** (1 connections) — `src/core/BeamPos.hpp`
-- **displayLines** (1 connections) — `src/core/BeamPos.hpp`
-- **drawnRows** (1 connections) — `src/core/BeamPos.hpp`
-- **firstDisplayLine** (1 connections) — `src/core/BeamPos.hpp`
-- **frames** (1 connections) — `src/core/BeamPos.hpp`
-- **hasCycle** (1 connections) — `src/core/BeamPos.hpp`
-- **line** (1 connections) — `src/core/BeamPos.hpp`
-- **linesPerFrame** (1 connections) — `src/core/BeamPos.hpp`
-- **valid** (1 connections) — `src/core/BeamPos.hpp`
+- **Rig** (28 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.data()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **live** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **psg** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **sched** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 
 ## Relationships
 
-- [Community 410](Community_410.md) (5 shared connections)
-- [Community 349](Community_349.md) (2 shared connections)
-- [Community 377](Community_377.md) (1 shared connections)
+- [Community 505](Community_505.md) (6 shared connections)
+- [Community 596](Community_596.md) (4 shared connections)
+- [Community 363](Community_363.md) (3 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamPos.hpp`
+- `tests/stx_raw_track_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 38 (78%)
+- INFERRED: 11 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,40 +1,67 @@
 # Community 382
 
-> 17 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **Steem SSE 4.2.1 (SVN r1514) contre NeoST et Hatari : MFP, interruptions, 68000, blitter** (16 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **mfp_cpu_blitter.md** (2 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **3. Vecteur MFP choisi trop tôt dans l'IACK** (2 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **10. Interruption parasite (vecteur `$60`)** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **11. Quartz du MFP différent sur STE** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **12. Départ et arrêt des timers, délai vers l'IRQ** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **13. HBL et VBL : date d'effacement de la requête** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **14. Retard de TAI par le 74LS164** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **1. YM2149 : `MOVEM` vers `$FF8800`, attentes manquantes dans NeoST** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **2. Timer B en comptage d'événements : TBI échantillonnée par le quartz du MFP** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **4. Lecture de TxDR : le sens de l'écart est établi** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **5. Prescaler changé timer en marche** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **6. Accès du blitter : attentes de DTACK et bus error** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **7. Tranche du blitter sous EXG : Steem rend la valeur réglable** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **8. STOP qui efface S : PC empilé** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **9. Bus error : 4 cycles de plus dans Steem** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **Écarté : déjà tranché, ou sans apport** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **Modèle d'horloge (`Machine::runFrame`)** (19 connections) — `DEV.md`
+- **.scheduleFrameEvents()** (18 connections) — `src/core/Machine.hpp`
+- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
+- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
+- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
+- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
+- **.lineStartAt_()** (9 connections) — `src/core/Machine.hpp`
+- **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
+- **Machine::onTbiEdge()** (9 connections) — `src/core/Machine.cpp`
+- **Machine::beginFrame_()** (8 connections) — `src/core/Machine.cpp`
+- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
+- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlGrid()** (8 connections) — `src/core/Shifter.hpp`
+- **.tbiLevelAt()** (7 connections) — `src/core/Machine.hpp`
+- **.timerBEdgeCycle()** (7 connections) — `src/core/Machine.hpp`
+- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
+- **.onVbl()** (6 connections) — `src/io/Fdc.hpp`
+- **.timerBStartOfLine()** (6 connections) — `src/io/Mfp.hpp`
+- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
+- **.timerBPosLine()** (5 connections) — `src/core/Machine.hpp`
+- **.tbiTracked()** (5 connections) — `src/io/Mfp.hpp`
+- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
+- **.advance()** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.rtcSecondCycles_()** (3 connections) — `src/core/Machine.hpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 10](Community_10.md) (28 shared connections)
+- [Community 6](Community_6.md) (20 shared connections)
+- [Community 5](Community_5.md) (10 shared connections)
+- [Community 171](Community_171.md) (7 shared connections)
+- [Community 7](Community_7.md) (6 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 505](Community_505.md) (6 shared connections)
+- [Community 174](Community_174.md) (5 shared connections)
+- [Community 350](Community_350.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 531](Community_531.md) (2 shared connections)
+- [Community 283](Community_283.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- `DEV.md`
+- `src/core/FalconTrace.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoGlue.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/Mfp.hpp`
+- `tests/fdc_media_change_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 70 (42%)
+- INFERRED: 97 (58%)
 - AMBIGUOUS: 0 (0%)
 
 ---

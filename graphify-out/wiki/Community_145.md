@@ -1,52 +1,58 @@
 # Community 145
 
-> 23 nodes
+> 52 nodes
 
 ## Key Concepts
 
-- **PerfWindow** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **applyPolledKeys()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **array** (7 connections)
-- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **polledKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **readKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **releaseKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **RETRO_CALLCONV onKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **resyncKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **scancodeFor()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **setKeyboardKey()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **.add()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_set_controller_port_device()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **count** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **.mean()** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **.peak()** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **next** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **samples** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **total** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **dc** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **highHz** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **low** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **lowHz** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **run_cdrom.py** (32 connections) — `tools/run_cdrom.py`
+- **iso_image()** (15 connections) — `tools/run_cdrom.py`
+- **main()** (15 connections) — `tools/run_cdrom.py`
+- **scsi_cart()** (15 connections) — `tools/run_cdrom.py`
+- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
+- **atapi_cart()** (10 connections) — `tools/run_cdrom.py`
+- **Cart** (9 connections) — `tools/run_cdrom.py`
+- **audio_track()** (8 connections) — `tools/run_cdrom.py`
+- **.copy()** (8 connections) — `tools/run_cdrom.py`
+- **.lea()** (7 connections) — `tools/run_cdrom.py`
+- **audio_body()** (6 connections) — `tools/run_cdrom.py`
+- **iso_walk()** (6 connections) — `tools/run_cdrom.py`
+- **judge()** (6 connections) — `tools/run_cdrom.py`
+- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
+- **judge_sound()** (6 connections) — `tools/run_cdrom.py`
+- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
+- **.mark()** (5 connections) — `tools/run_cdrom.py`
+- **default_body()** (5 connections) — `tools/run_cdrom.py`
+- **read_wav()** (5 connections) — `tools/run_cdrom.py`
+- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
+- **both16()** (4 connections) — `tools/run_cdrom.py`
+- **both32()** (4 connections) — `tools/run_cdrom.py`
+- **.data()** (4 connections) — `tools/run_cdrom.py`
+- **dir_record()** (4 connections) — `tools/run_cdrom.py`
+- **commands()** (3 connections) — `tools/run_cdrom.py`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 223](Community_223.md) (12 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 245](Community_245.md) (2 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 204](Community_204.md) (13 shared connections)
+- [Community 222](Community_222.md) (9 shared connections)
+- [Community 735](Community_735.md) (9 shared connections)
+- [Community 143](Community_143.md) (4 shared connections)
+- [Community 546](Community_546.md) (4 shared connections)
+- [Community 327](Community_327.md) (3 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 234](Community_234.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tools/run_cdrom.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 129 (88%)
+- INFERRED: 17 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

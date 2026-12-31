@@ -1,6 +1,6 @@
 # Community 139
 
-> 20 nodes
+> 17 nodes
 
 ## Key Concepts
 
@@ -11,7 +11,7 @@
 - **.deliverByte()** (12 connections) — `src/io/Scc.hpp`
 - **.receiveAllowed()** (12 connections) — `src/io/Scc.hpp`
 - **.receiveSyncBits()** (10 connections) — `src/io/Scc.hpp`
-- **.copyTdrTsr()** (9 connections) — `src/io/Scc.hpp`
+- **Scc::advanceSdlcRx()** (10 connections) — `src/io/Scc.cpp`
 - **.receiveByte()** (9 connections) — `src/io/Scc.hpp`
 - **.serialWriteByte()** (8 connections) — `src/io/Scc.hpp`
 - **.receiveLine()** (7 connections) — `src/io/Scc.hpp`
@@ -21,19 +21,15 @@
 - **.sdlcRxPending()** (6 connections) — `src/io/Scc.hpp`
 - **.echoByteAllowed()** (4 connections) — `src/io/Scc.hpp`
 - **dmaRequestSink_** (4 connections) — `src/io/Scc.hpp`
-- **.intSourcesSet()** (3 connections) — `src/io/Scc.hpp`
-- **charCrc()** (3 connections) — `src/io/Scc.cpp`
-- **Scc::endSdlcFrameAtPin()** (2 connections) — `src/io/Scc.cpp`
 
 ## Relationships
 
-- [Community 625](Community_625.md) (26 shared connections)
-- [Community 24](Community_24.md) (25 shared connections)
-- [Community 818](Community_818.md) (21 shared connections)
-- [Community 452](Community_452.md) (9 shared connections)
-- [Community 670](Community_670.md) (2 shared connections)
+- [Community 625](Community_625.md) (27 shared connections)
+- [Community 24](Community_24.md) (24 shared connections)
+- [Community 818](Community_818.md) (20 shared connections)
+- [Community 670](Community_670.md) (6 shared connections)
+- [Community 452](Community_452.md) (6 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 785](Community_785.md) (1 shared connections)
 
 ## Source Files
 
@@ -42,8 +38,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 42 (33%)
-- INFERRED: 86 (67%)
+- EXTRACTED: 36 (29%)
+- INFERRED: 88 (71%)
 - AMBIGUOUS: 0 (0%)
 
 ---

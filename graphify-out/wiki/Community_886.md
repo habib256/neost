@@ -1,24 +1,30 @@
 # Community 886
 
-> 3 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Accent** (3 connections) — `src/gui/Theme.hpp`
-- **id** (1 connections) — `src/gui/Theme.hpp`
-- **label** (1 connections) — `src/gui/Theme.hpp`
+- **ArrayMemory** (9 connections) — `tests/paint_model_logic.cpp`
+- **.ArrayMemory()** (2 connections) — `tests/paint_model_logic.cpp`
+- **.write()** (2 connections) — `tests/paint_model_logic.cpp`
+- **.read()** (1 connections) — `tests/paint_model_logic.cpp`
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **bytes** (1 connections) — `tests/paint_model_logic.cpp`
+- **romFrom** (1 connections) — `tests/paint_model_logic.cpp`
+- **Memory** (1 connections)
 
 ## Relationships
 
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 746](Community_746.md) (3 shared connections)
 
 ## Source Files
 
-- `src/gui/Theme.hpp`
+- `tests/paint_model_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

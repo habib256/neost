@@ -1,15 +1,12 @@
 # Community 658
 
-> 35 nodes
+> 19 nodes
 
 ## Key Concepts
 
 - **DebuggerUi** (22 connections) — `src/gui/App.hpp`
-- **ExtraView** (13 connections) — `src/gui/App.hpp`
-- **DebugLaunchCli** (8 connections) — `src/gui/App.hpp`
-- **vector** (3 connections)
+- **recordStop()** (3 connections) — `src/gui/DebugWindows.cpp`
 - **array** (2 connections)
-- **View** (2 connections)
 - **centerReq** (1 connections) — `src/gui/App.hpp`
 - **focusFrames** (1 connections) — `src/gui/App.hpp`
 - **focusGoto** (1 connections) — `src/gui/App.hpp`
@@ -26,25 +23,23 @@
 - **view** (1 connections) — `src/gui/App.hpp`
 - **wasPaused** (1 connections) — `src/gui/App.hpp`
 - **wheelRest** (1 connections) — `src/gui/App.hpp`
-- **breaks** (1 connections) — `src/gui/App.hpp`
-- **loads** (1 connections) — `src/gui/App.hpp`
-- **loadState** (1 connections) — `src/gui/App.hpp`
-- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 1](Community_1.md) (5 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 241](Community_241.md) (2 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
+- [Community 634](Community_634.md) (2 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/App.hpp`
+- `src/gui/DebugWindows.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

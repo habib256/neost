@@ -1,32 +1,42 @@
 # Community 697
 
-> 8 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
-- **w()** (4 connections) — `tools/make_overscan_lr.py`
-- **dbra()** (3 connections) — `tools/make_overscan_lr.py`
-- **lea_pc()** (3 connections) — `tools/make_overscan_lr.py`
-- **bra_s()** (2 connections) — `tools/make_overscan_lr.py`
-- **l()** (2 connections) — `tools/make_overscan_lr.py`
-- **label()** (2 connections) — `tools/make_overscan_lr.py`
-- **wsum()** (2 connections) — `tools/make_overscan_lr.py`
+- **Timing** (21 connections) — `src/core/Videl.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/Videl.hpp`
+- **dbl** (1 connections) — `src/core/Videl.hpp`
+- **displayLines** (1 connections) — `src/core/Videl.hpp`
+- **dispStartLine** (1 connections) — `src/core/Videl.hpp`
+- **fieldHz** (1 connections) — `src/core/Videl.hpp`
+- **halfLines** (1 connections) — `src/core/Videl.hpp`
+- **interlace** (1 connections) — `src/core/Videl.hpp`
+- **lineEndCycle** (1 connections) — `src/core/Videl.hpp`
+- **lineHz** (1 connections) — `src/core/Videl.hpp`
+- **linesPerFrame** (1 connections) — `src/core/Videl.hpp`
+- **lineStartCycle** (1 connections) — `src/core/Videl.hpp`
+- **unitCycles** (1 connections) — `src/core/Videl.hpp`
+- **unitsPerLine** (1 connections) — `src/core/Videl.hpp`
+- **valid** (1 connections) — `src/core/Videl.hpp`
+- **Timing** (1 connections)
 
 ## Relationships
 
-- [Community 100](Community_100.md) (4 shared connections)
-- [Community 51](Community_51.md) (4 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 539](Community_539.md) (2 shared connections)
+- [Community 316](Community_316.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 353](Community_353.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_overscan_lr.py`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 19 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

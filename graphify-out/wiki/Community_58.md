@@ -1,6 +1,6 @@
 # Community 58
 
-> 58 nodes
+> 49 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **NfArgs** (17 connections)
 - **.put()** (10 connections) — `src/core/NfVdi.cpp`
 - **read()** (10 connections) — `src/core/NfVdi.cpp`
-- **Transfer** (8 connections) — `src/core/NfVdi.cpp`
 - **.get()** (8 connections) — `src/core/NfVdi.cpp`
 - **decode()** (8 connections) — `src/core/NfVdi.cpp`
 - **getSurface()** (8 connections) — `src/core/NfVdi.cpp`
@@ -27,18 +26,21 @@
 - **Point** (5 connections) — `src/core/NfVdi.cpp`
 - **writeValue()** (5 connections) — `src/core/NfVdi.cpp`
 - **.mouse()** (4 connections) — `src/core/NfVdi.hpp`
-- **.setResolution()** (4 connections) — `src/core/NfVdi.hpp`
 - **.row()** (4 connections) — `src/core/NfVdi.cpp`
-- *... and 33 more nodes in this community*
+- **.planeWord()** (4 connections) — `src/core/NfVdi.cpp`
+- **vector** (4 connections)
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 88](Community_88.md) (8 shared connections)
-- [Community 504](Community_504.md) (3 shared connections)
+- [Community 88](Community_88.md) (10 shared connections)
 - [Community 778](Community_778.md) (3 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
+- [Community 349](Community_349.md) (3 shared connections)
+- [Community 890](Community_890.md) (2 shared connections)
+- [Community 883](Community_883.md) (2 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 - [Community 159](Community_159.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
@@ -51,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 157 (96%)
-- INFERRED: 6 (4%)
+- EXTRACTED: 149 (97%)
+- INFERRED: 5 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,29 +1,37 @@
 # Community 786
 
-> 5 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
-- **.sel()** (4 connections) — `src/io/StePads.hpp`
-- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
-- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
-- **.stickData()** (2 connections) — `src/io/StePads.hpp`
+- **Anchor** (15 connections) — `src/core/StepBack.hpp`
+- **Input** (5 connections) — `src/core/StepBack.hpp`
+- **vector** (1 connections)
+- **clock** (1 connections) — `src/core/StepBack.hpp`
+- **disk** (1 connections) — `src/core/StepBack.hpp`
+- **inputs** (1 connections) — `src/core/StepBack.hpp`
+- **padButtons** (1 connections) — `src/core/StepBack.hpp`
+- **parAttached** (1 connections) — `src/core/StepBack.hpp`
+- **parJoy** (1 connections) — `src/core/StepBack.hpp`
+- **pc** (1 connections) — `src/core/StepBack.hpp`
+- **state** (1 connections) — `src/core/StepBack.hpp`
+- **clock** (1 connections) — `src/core/StepBack.hpp`
+- **in** (1 connections) — `src/core/StepBack.hpp`
 
 ## Relationships
 
-- [Community 106](Community_106.md) (5 shared connections)
+- [Community 228](Community_228.md) (5 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StePads.hpp`
+- `src/core/StepBack.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (82%)
-- INFERRED: 2 (18%)
+- EXTRACTED: 19 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 232
 
-> 66 nodes
+> 68 nodes
 
 ## Key Concepts
 
@@ -24,27 +24,27 @@
 - **EXTENSIONS.md** (13 connections) — `docs/EXTENSIONS.md`
 - **PERFORMANCE.md** (12 connections) — `docs/PERFORMANCE.md`
 - **SILICIUM_MESURES.md** (12 connections) — `docs/SILICIUM_MESURES.md`
-- **STEEM_DIVERGENCES.md** (12 connections) — `docs/STEEM_DIVERGENCES.md`
 - **CYCLE_ACCURACY.md** (11 connections) — `docs/CYCLE_ACCURACY.md`
 - **FX68K_BENCH.md** (11 connections) — `docs/FX68K_BENCH.md`
 - **COMBEL_NETLIST.md** (10 connections) — `docs/COMBEL_NETLIST.md`
 - **DSP56001_HI.md** (10 connections) — `docs/DSP56001_HI.md`
-- *... and 41 more nodes in this community*
+- **NOVA.md** (10 connections) — `docs/NOVA.md`
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [Community 611](Community_611.md) (7 shared connections)
+- [Community 486](Community_486.md) (6 shared connections)
+- [Community 870](Community_870.md) (4 shared connections)
 - [Community 424](Community_424.md) (3 shared connections)
 - [Community 3](Community_3.md) (3 shared connections)
-- [Community 26](Community_26.md) (3 shared connections)
+- [Community 19](Community_19.md) (3 shared connections)
 - [Community 899](Community_899.md) (3 shared connections)
 - [Community 790](Community_790.md) (2 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
 - [Community 163](Community_163.md) (2 shared connections)
 - [Community 642](Community_642.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 755](Community_755.md) (1 shared connections)
-- [Community 400](Community_400.md) (1 shared connections)
 
 ## Source Files
 
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 402 (100%)
+- EXTRACTED: 400 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,6 +1,6 @@
 # Community 196
 
-> 61 nodes
+> 51 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **MidiRing.cpp** (25 connections) — `src/net/MidiRing.cpp`
 - **SocketHandle** (18 connections) — `src/net/Socket.hpp`
 - **midi_ring_logic.cpp** (17 connections) — `tests/midi_ring_logic.cpp`
-- **FileDialog.cpp** (15 connections) — `src/gui/FileDialog.cpp`
 - **TtLan** (14 connections) — `src/headless/TtLan.hpp`
 - **TtLan.cpp** (14 connections) — `src/headless/TtLan.cpp`
 - **Socket.hpp** (11 connections) — `src/net/Socket.hpp`
@@ -18,7 +17,6 @@
 - **tcpListen()** (8 connections) — `src/net/Socket.cpp`
 - **TtLan.hpp** (8 connections) — `src/headless/TtLan.hpp`
 - **Listener** (7 connections) — `tests/hayes_modem_logic.cpp`
-- **openNative()** (7 connections) — `src/gui/FileDialog.cpp`
 - **socketValid()** (7 connections) — `src/net/Socket.hpp`
 - **winsock2** (6 connections)
 - **.open()** (5 connections) — `src/headless/TtLan.hpp`
@@ -28,28 +26,29 @@
 - **inet** (5 connections)
 - **ws2tcpip** (5 connections)
 - **.accept()** (4 connections) — `tests/hayes_modem_logic.cpp`
-- **open()** (4 connections) — `src/gui/FileDialog.cpp`
-- *... and 36 more nodes in this community*
+- **setBlocking()** (4 connections) — `src/net/Socket.cpp`
+- **FujiNet retiré : NeoST n'émule plus que du matériel qui a existé (2026-08-22)** (4 connections) — `CHANGELOG.md`
+- **Scc** (3 connections) — `src/headless/TtLan.hpp`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (25 shared connections)
-- [Community 899](Community_899.md) (16 shared connections)
-- [Community 96](Community_96.md) (13 shared connections)
-- [Community 40](Community_40.md) (13 shared connections)
+- [Community 96](Community_96.md) (18 shared connections)
+- [Community 899](Community_899.md) (14 shared connections)
+- [Community 40](Community_40.md) (12 shared connections)
+- [Community 349](Community_349.md) (10 shared connections)
+- [Community 67](Community_67.md) (6 shared connections)
 - [Community 155](Community_155.md) (5 shared connections)
 - [Community 204](Community_204.md) (5 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
 - [Community 695](Community_695.md) (4 shared connections)
-- [Community 120](Community_120.md) (3 shared connections)
-- [Community 290](Community_290.md) (2 shared connections)
-- [Community 227](Community_227.md) (2 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 120](Community_120.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/gui/FileDialog.cpp`
 - `src/headless/TtLan.cpp`
 - `src/headless/TtLan.hpp`
 - `src/net/MidiRing.cpp`
@@ -60,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 209 (92%)
-- INFERRED: 17 (8%)
+- EXTRACTED: 186 (93%)
+- INFERRED: 14 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

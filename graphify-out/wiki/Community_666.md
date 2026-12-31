@@ -19,9 +19,9 @@
 - [Community 325](Community_325.md) (9 shared connections)
 - [Community 821](Community_821.md) (3 shared connections)
 - [Community 359](Community_359.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
 - [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files

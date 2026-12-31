@@ -1,46 +1,58 @@
 # Community 143
 
-> 25 nodes
+> 58 nodes
 
 ## Key Concepts
 
-- **Registers** (25 connections) — `src/io/Nova.hpp`
-- **array** (1 connections)
-- **attr** (1 connections) — `src/io/Nova.hpp`
-- **attrData** (1 connections) — `src/io/Nova.hpp`
-- **attrIndex** (1 connections) — `src/io/Nova.hpp`
-- **crtc** (1 connections) — `src/io/Nova.hpp`
-- **crtcIndex** (1 connections) — `src/io/Nova.hpp`
-- **dacCommand** (1 connections) — `src/io/Nova.hpp`
-- **dacMaskReads** (1 connections) — `src/io/Nova.hpp`
-- **dacRead** (1 connections) — `src/io/Nova.hpp`
-- **dacReading** (1 connections) — `src/io/Nova.hpp`
-- **dacWrite** (1 connections) — `src/io/Nova.hpp`
-- **feature** (1 connections) — `src/io/Nova.hpp`
-- **gdc** (1 connections) — `src/io/Nova.hpp`
-- **gdcIndex** (1 connections) — `src/io/Nova.hpp`
-- **key** (1 connections) — `src/io/Nova.hpp`
-- **latches** (1 connections) — `src/io/Nova.hpp`
-- **misc** (1 connections) — `src/io/Nova.hpp`
-- **modeControl** (1 connections) — `src/io/Nova.hpp`
-- **palette** (1 connections) — `src/io/Nova.hpp`
-- **pelMask** (1 connections) — `src/io/Nova.hpp`
-- **segment** (1 connections) — `src/io/Nova.hpp`
-- **seq** (1 connections) — `src/io/Nova.hpp`
-- **seqIndex** (1 connections) — `src/io/Nova.hpp`
-- **subsystem** (1 connections) — `src/io/Nova.hpp`
+- **write_prg()** (99 connections) — `tools/run_libretro.py`
+- **write_hard_disk()** (20 connections) — `tools/run_libretro.py`
+- **hd_writer_prg()** (12 connections) — `tools/run_libretro.py`
+- **emutos512_core()** (11 connections) — `tools/run_libretro.py`
+- **case_hard_disk_old_state()** (9 connections) — `tools/run_libretro.py`
+- **case_cdrom_iso()** (8 connections) — `tools/run_libretro.py`
+- **case_falcon_ide()** (8 connections) — `tools/run_libretro.py`
+- **case_hard_disk_runahead()** (7 connections) — `tools/run_libretro.py`
+- **case_hard_disk_state()** (7 connections) — `tools/run_libretro.py`
+- **case_falcon_ide_order()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disk_restart_runahead()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disk_standalone()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disks_write_back()** (6 connections) — `tools/run_libretro.py`
+- **case_scsi_targets()** (6 connections) — `tools/run_libretro.py`
+- **case_unicode_hard_disk()** (6 connections) — `tools/run_libretro.py`
+- **case_zip_hard_disk_state()** (6 connections) — `tools/run_libretro.py`
+- **bconout_midi()** (5 connections) — `tools/run_libretro.py`
+- **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_hidden()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_loopback()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_out()** (5 connections) — `tools/run_libretro.py`
+- **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
+- **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_av_query_after_frequency_change()** (4 connections) — `tools/run_libretro.py`
+- **drvmap()** (4 connections) — `tools/run_libretro.py`
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 81](Community_81.md) (1 shared connections)
+- [Community 222](Community_222.md) (61 shared connections)
+- [Community 59](Community_59.md) (16 shared connections)
+- [Community 71](Community_71.md) (16 shared connections)
+- [Community 696](Community_696.md) (6 shared connections)
+- [Community 735](Community_735.md) (6 shared connections)
+- [Community 546](Community_546.md) (5 shared connections)
+- [Community 413](Community_413.md) (5 shared connections)
+- [Community 145](Community_145.md) (4 shared connections)
+- [Community 234](Community_234.md) (3 shared connections)
+- [Community 113](Community_113.md) (2 shared connections)
+- [Community 197](Community_197.md) (2 shared connections)
+- [Community 204](Community_204.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Nova.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
+- EXTRACTED: 218 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

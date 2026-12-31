@@ -1,30 +1,41 @@
 # Community 691
 
-> 8 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Server** (8 connections) — `tools/drive_explore.py`
-- **.cmd()** (4 connections) — `tools/drive_explore.py`
-- **.fields()** (3 connections) — `tools/drive_explore.py`
-- **.close()** (2 connections) — `tools/drive_explore.py`
-- **.tail()** (2 connections) — `tools/drive_explore.py`
-- **.__init__()** (1 connections) — `tools/drive_explore.py`
-- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
-- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
+- **Row** (10 connections) — `src/core/Profiler.hpp`
+- **.byRoutine()** (10 connections) — `src/core/Profiler.hpp`
+- **.byAddress()** (8 connections) — `src/core/Profiler.hpp`
+- **Sort** (7 connections) — `src/core/Profiler.hpp`
+- **sortRows()** (6 connections) — `src/core/Profiler.cpp`
+- **vector** (3 connections)
+- **string** (1 connections)
+- **SymbolTable** (1 connections)
+- **addr** (1 connections) — `src/core/Profiler.hpp`
+- **count** (1 connections) — `src/core/Profiler.hpp`
+- **cycles** (1 connections) — `src/core/Profiler.hpp`
+- **lines** (1 connections) — `src/core/Profiler.hpp`
+- **name** (1 connections) — `src/core/Profiler.hpp`
+- **Address** (1 connections) — `src/core/Profiler.hpp`
+- **Count** (1 connections) — `src/core/Profiler.hpp`
+- **Cycles** (1 connections) — `src/core/Profiler.hpp`
 
 ## Relationships
 
-- [Community 23](Community_23.md) (2 shared connections)
+- [Community 213](Community_213.md) (8 shared connections)
+- [Community 96](Community_96.md) (3 shared connections)
+- [Community 381](Community_381.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/drive_explore.py`
+- `src/core/Profiler.cpp`
+- `src/core/Profiler.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 28 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

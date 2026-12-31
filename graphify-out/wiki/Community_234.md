@@ -1,60 +1,54 @@
 # Community 234
 
-> 24 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **StrWriter::operator<<()** (20 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **StrWriter_cpp.h** (16 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **DasmNumberFormat** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **sprintx()** (9 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **sprintd()** (8 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **sprint()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **sprint_signed()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **sprintd_signed()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **sprintx_signed()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **decDigits()** (5 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **hexDigits()** (5 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **binDigits()** (4 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **uaeHex()** (4 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **uaeHexSigned()** (4 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **uaeDigits()** (3 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **uaeHexExt()** (3 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **Dfc** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **Sfc** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.log10()** (2 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.log2()** (2 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **plainZero** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **prefix** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **radix** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **upperCase** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **joy_core()** (14 connections) — `tools/run_libretro.py`
+- **press()** (14 connections) — `tools/run_libretro.py`
+- **case_ikbd_real_joystick()** (12 connections) — `tools/run_libretro.py`
+- **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
+- **case_input_devices()** (7 connections) — `tools/run_libretro.py`
+- **case_input_keys()** (7 connections) — `tools/run_libretro.py`
+- **joy_log()** (7 connections) — `tools/run_libretro.py`
+- **case_input_direction_routes()** (6 connections) — `tools/run_libretro.py`
+- **case_input_ports()** (6 connections) — `tools/run_libretro.py`
+- **case_input_profile()** (6 connections) — `tools/run_libretro.py`
+- **case_performance_counters()** (6 connections) — `tools/run_libretro.py`
+- **keyboard_modifiers()** (6 connections) — `tools/run_libretro.py`
+- **osk_flags()** (6 connections) — `tools/run_libretro.py`
+- **case_input_generic_analog()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_shared_key()** (5 connections) — `tools/run_libretro.py`
+- **descriptor()** (5 connections) — `tools/run_libretro.py`
+- **fire()** (5 connections) — `tools/run_libretro.py`
+- **case_keyboard_shared_sources()** (4 connections) — `tools/run_libretro.py`
+- **case_keyboard_alias()** (3 connections) — `tools/run_libretro.py`
+- **case_playlist_hotkey_single_image()** (3 connections) — `tools/run_libretro.py`
+- **show_performance()** (2 connections) — `tools/run_libretro.py`
+- **shift()** (1 connections) — `tools/run_libretro.py`
+- **text_mask()** (1 connections) — `tools/run_libretro.py`
+- **Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste…** (1 connections) — `tools/run_libretro.py`
+- **Le clavier et un bouton de manette tiennent la même touche Atari.** (1 connections) — `tools/run_libretro.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 411](Community_411.md) (8 shared connections)
-- [Community 47](Community_47.md) (4 shared connections)
-- [Community 2](Community_2.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 109](Community_109.md) (2 shared connections)
-- [Community 503](Community_503.md) (2 shared connections)
-- [Community 112](Community_112.md) (2 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
+- [Community 222](Community_222.md) (23 shared connections)
+- [Community 59](Community_59.md) (9 shared connections)
+- [Community 197](Community_197.md) (6 shared connections)
+- [Community 143](Community_143.md) (3 shared connections)
+- [Community 833](Community_833.md) (2 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 145](Community_145.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/Moira/StrWriter.h`
-- `extern/moira/Moira/StrWriter_cpp.h`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 69 (86%)
-- INFERRED: 11 (14%)
+- EXTRACTED: 95 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

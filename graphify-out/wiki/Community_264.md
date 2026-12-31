@@ -35,9 +35,10 @@
 
 - [Community 464](Community_464.md) (30 shared connections)
 - [Community 17](Community_17.md) (27 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
 - [Community 14](Community_14.md) (3 shared connections)
 - [Community 702](Community_702.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 

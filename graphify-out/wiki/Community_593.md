@@ -1,12 +1,14 @@
 # Community 593
 
-> 123 nodes
+> 129 nodes
 
 ## Key Concepts
 
 - **.saver()** (145 connections) — `src/core/StateArchive.hpp`
 - **.loader()** (144 connections) — `src/core/StateArchive.hpp`
 - **testCdRom()** (13 connections) — `tests/cdrom_logic.cpp`
+- **testSccAutoEcho()** (8 connections) — `tests/scc_auto_echo_logic.cpp`
+- **testSccRxParity()** (8 connections) — `tests/scc_rx_parity_logic.cpp`
 - **Oracle** (7 connections) — `tests/ikbd_sci_reset_logic.cpp`
 - **testAcsiWriteDestination()** (7 connections) — `tests/acsi_write_destination_logic.cpp`
 - **testFalconIde()** (7 connections) — `tests/falcon_ide_logic.cpp`
@@ -15,6 +17,7 @@
 - **testIkbdMonitor()** (7 connections) — `tests/ikbd_monitor_logic.cpp`
 - **testIkbdResponses()** (7 connections) — `tests/ikbd_response_logic.cpp`
 - **compareSci()** (7 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **testMfpStateForgery()** (7 connections) — `tests/mfp_state_forgery_logic.cpp`
 - **testSccExtStatus()** (7 connections) — `tests/scc_ext_status_logic.cpp`
 - **testSccRxFifo()** (7 connections) — `tests/scc_rx_fifo_logic.cpp`
 - **testBoardWiring()** (6 connections) — `tests/board_wiring_logic.cpp`
@@ -26,25 +29,22 @@
 - **testTtSdlc()** (6 connections) — `tests/tt_sdlc_logic.cpp`
 - **mfp_rx_overrun_logic.cpp** (6 connections) — `tests/mfp_rx_overrun_logic.cpp`
 - **Checks** (5 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **testDmaSoundMicrowireByte()** (5 connections) — `tests/dmasound_microwire_byte_logic.cpp`
-- **testDmaSoundMicrowireTiming()** (5 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **testAcsiIrqTiming()** (5 connections) — `tests/fdc_acsi_logic.cpp`
-- *... and 98 more nodes in this community*
+- *... and 104 more nodes in this community*
 
 ## Relationships
 
-- [Community 899](Community_899.md) (92 shared connections)
-- [Community 9](Community_9.md) (62 shared connections)
-- [Community 505](Community_505.md) (60 shared connections)
-- [Community 20](Community_20.md) (18 shared connections)
-- [Community 163](Community_163.md) (14 shared connections)
-- [Community 96](Community_96.md) (13 shared connections)
+- [Community 899](Community_899.md) (95 shared connections)
+- [Community 9](Community_9.md) (63 shared connections)
+- [Community 505](Community_505.md) (61 shared connections)
+- [Community 163](Community_163.md) (15 shared connections)
+- [Community 454](Community_454.md) (10 shared connections)
+- [Community 20](Community_20.md) (10 shared connections)
 - [Community 284](Community_284.md) (10 shared connections)
+- [Community 292](Community_292.md) (8 shared connections)
 - [Community 283](Community_283.md) (8 shared connections)
-- [Community 292](Community_292.md) (7 shared connections)
+- [Community 96](Community_96.md) (8 shared connections)
 - [Community 302](Community_302.md) (6 shared connections)
 - [Community 10](Community_10.md) (4 shared connections)
-- [Community 69](Community_69.md) (4 shared connections)
 
 ## Source Files
 
@@ -71,8 +71,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 469 (86%)
-- INFERRED: 75 (14%)
+- EXTRACTED: 478 (84%)
+- INFERRED: 89 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

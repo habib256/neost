@@ -1,36 +1,47 @@
 # Community 634
 
-> 10 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **fpu_decimal_oracle.cpp** (14 connections) — `tests/fpu_decimal_oracle.cpp`
-- **check()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **main()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **packedOutput()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **raw()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **oracleStatus()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
-- **packedInput()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
-- **flags()** (4 connections) — `tests/fpu_decimal_oracle.cpp`
-- **random64()** (2 connections) — `tests/fpu_decimal_oracle.cpp`
-- **softfloat** (1 connections)
+- **ExtraView** (13 connections) — `src/gui/App.hpp`
+- **Memo** (12 connections) — `src/core/DisasmNav.hpp`
+- **.clear()** (4 connections) — `src/core/DisasmNav.hpp`
+- **View** (2 connections)
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **dataWords** (1 connections) — `src/core/DisasmNav.hpp`
+- **kCap** (1 connections) — `src/core/DisasmNav.hpp`
+- **known** (1 connections) — `src/core/DisasmNav.hpp`
+- **uncertain** (1 connections) — `src/core/DisasmNav.hpp`
+- **addr** (1 connections) — `src/gui/App.hpp`
+- **addrBuf** (1 connections) — `src/gui/App.hpp`
+- **error** (1 connections) — `src/gui/App.hpp`
+- **follow** (1 connections) — `src/gui/App.hpp`
+- **lastFollow** (1 connections) — `src/gui/App.hpp`
+- **memo** (1 connections) — `src/gui/App.hpp`
+- **view** (1 connections) — `src/gui/App.hpp`
+- **wheelRest** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 15](Community_15.md) (3 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
+- [Community 658](Community_658.md) (2 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fpu_decimal_oracle.cpp`
+- `src/core/DisasmNav.hpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

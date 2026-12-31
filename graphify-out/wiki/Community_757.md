@@ -1,6 +1,6 @@
 # Community 757
 
-> 95 nodes
+> 103 nodes
 
 ## Key Concepts
 
@@ -15,7 +15,7 @@
 - **Shifter.hpp** (26 connections) — `src/core/Shifter.hpp`
 - **Unknowns.hpp** (24 connections) — `src/util/Unknowns.hpp`
 - **VideoGlue.hpp** (20 connections) — `src/core/VideoGlue.hpp`
-- **Crossbar.hpp** (15 connections) — `src/core/Crossbar.hpp`
+- **png_logic.cpp** (18 connections) — `tests/png_logic.cpp`
 - **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
 - **ShifterMixed.cpp** (12 connections) — `src/core/ShifterMixed.cpp`
 - **ShifterInternal.hpp** (11 connections) — `src/core/ShifterInternal.hpp`
@@ -29,27 +29,25 @@
 - **glue_bare_bench.cpp** (8 connections) — `tools/glue_bare_bench.cpp`
 - **Site** (7 connections) — `src/util/Unknowns.hpp`
 - **stkeyboard_layout_logic.cpp** (7 connections) — `tests/stkeyboard_layout_logic.cpp`
-- *... and 70 more nodes in this community*
+- *... and 78 more nodes in this community*
 
 ## Relationships
 
-- [Community 899](Community_899.md) (67 shared connections)
-- [Community 67](Community_67.md) (64 shared connections)
-- [Community 5](Community_5.md) (37 shared connections)
-- [Community 96](Community_96.md) (32 shared connections)
-- [Community 95](Community_95.md) (32 shared connections)
-- [Community 163](Community_163.md) (14 shared connections)
-- [Community 9](Community_9.md) (13 shared connections)
-- [Community 802](Community_802.md) (12 shared connections)
-- [Community 396](Community_396.md) (7 shared connections)
-- [Community 273](Community_273.md) (6 shared connections)
-- [Community 150](Community_150.md) (6 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
+- [Community 899](Community_899.md) (73 shared connections)
+- [Community 67](Community_67.md) (38 shared connections)
+- [Community 96](Community_96.md) (35 shared connections)
+- [Community 349](Community_349.md) (27 shared connections)
+- [Community 125](Community_125.md) (20 shared connections)
+- [Community 95](Community_95.md) (19 shared connections)
+- [Community 802](Community_802.md) (17 shared connections)
+- [Community 5](Community_5.md) (16 shared connections)
+- [Community 799](Community_799.md) (16 shared connections)
+- [Community 171](Community_171.md) (15 shared connections)
+- [Community 9](Community_9.md) (9 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
-- `src/core/FalconTrace.hpp`
 - `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
 - `src/core/ShifterInternal.hpp`
@@ -68,11 +66,13 @@
 - `src/util/Unknowns.hpp`
 - `tests/env_lookup_logic.cpp`
 - `tests/machine_timer_b_aer_logic.cpp`
+- `tests/png_logic.cpp`
+- `tests/shifter_pixels_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 657 (100%)
-- INFERRED: 3 (0%)
+- EXTRACTED: 670 (99%)
+- INFERRED: 4 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

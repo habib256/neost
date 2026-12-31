@@ -39,9 +39,9 @@
 - [Community 201](Community_201.md) (7 shared connections)
 - [Community 775](Community_775.md) (2 shared connections)
 - [Community 164](Community_164.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
 - [Community 196](Community_196.md) (1 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files

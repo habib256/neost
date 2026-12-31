@@ -1,42 +1,43 @@
 # Community 592
 
-> 14 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **Rig** (17 connections) — `tests/ikbd_held_logic.cpp`
-- **.load()** (5 connections) — `tests/ikbd_held_logic.cpp`
-- **.save()** (4 connections) — `tests/ikbd_held_logic.cpp`
-- **vector** (3 connections)
-- **.has()** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **.lastMouseHeader()** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **out** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **HostInput** (17 connections) — `src/core/Machine.hpp`
+- **Kind** (7 connections) — `src/core/Machine.hpp`
+- **a** (1 connections) — `src/core/Machine.hpp`
+- **b** (1 connections) — `src/core/Machine.hpp`
+- **btnA** (1 connections) — `src/core/Machine.hpp`
+- **btnB** (1 connections) — `src/core/Machine.hpp`
+- **dx** (1 connections) — `src/core/Machine.hpp`
+- **dy** (1 connections) — `src/core/Machine.hpp`
+- **Joysticks** (1 connections) — `src/core/Machine.hpp`
+- **Key** (1 connections) — `src/core/Machine.hpp`
+- **Mouse** (1 connections) — `src/core/Machine.hpp`
+- **ParallelJoysticks** (1 connections) — `src/core/Machine.hpp`
+- **StePadAnalog** (1 connections) — `src/core/Machine.hpp`
+- **StePads** (1 connections) — `src/core/Machine.hpp`
+- **left** (1 connections) — `src/core/Machine.hpp`
+- **on** (1 connections) — `src/core/Machine.hpp`
+- **right** (1 connections) — `src/core/Machine.hpp`
+- **x** (1 connections) — `src/core/Machine.hpp`
+- **y** (1 connections) — `src/core/Machine.hpp`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 756](Community_756.md) (1 shared connections)
-- [Community 558](Community_558.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 228](Community_228.md) (2 shared connections)
+- [Community 786](Community_786.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_held_logic.cpp`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (88%)
-- INFERRED: 3 (12%)
+- EXTRACTED: 23 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

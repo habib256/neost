@@ -30,7 +30,7 @@
 ## Relationships
 
 - [Community 96](Community_96.md) (7 shared connections)
-- [Community 245](Community_245.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
 - [Community 14](Community_14.md) (2 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)

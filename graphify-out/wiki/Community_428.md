@@ -1,65 +1,63 @@
 # Community 428
 
-> 95 nodes
+> 64 nodes
 
 ## Key Concepts
 
 - **main_android.cpp** (73 connections) — `src/android/main_android.cpp`
 - **main()** (65 connections) — `src/android/main_android.cpp`
-- **Touch** (18 connections) — `src/android/main_android.cpp`
 - **switchRom()** (16 connections) — `src/android/main_android.cpp`
 - **string** (15 connections)
-- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
 - **applyDrives()** (11 connections) — `src/android/main_android.cpp`
+- **.cdRomId()** (10 connections) — `src/io/Ncr5380.hpp`
 - **writeFileAtomic()** (10 connections) — `src/android/main_android.cpp`
-- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
 - **prepareData()** (9 connections) — `src/android/main_android.cpp`
 - **applyOutput()** (8 connections) — `src/android/main_android.cpp`
 - **loadDongles()** (8 connections) — `src/android/main_android.cpp`
-- **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
 - **Machine** (8 connections)
 - **.hasMcu()** (7 connections) — `src/io/Ikbd.hpp`
 - **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
 - **currentDongles()** (7 connections) — `src/android/main_android.cpp`
-- **Finger** (6 connections) — `src/android/main_android.cpp`
-- **.unmount()** (6 connections) — `src/io/TtScsi.hpp`
 - **applyKeyboard()** (6 connections) — `src/android/main_android.cpp`
 - **saveDongles()** (6 connections) — `src/android/main_android.cpp`
 - **takeIncomingKbdRom()** (6 connections) — `src/android/main_android.cpp`
-- **.pressPortButton()** (5 connections) — `src/core/Machine.hpp`
 - **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
 - **copyAsset()** (5 connections) — `src/android/main_android.cpp`
-- *... and 70 more nodes in this community*
+- **fileSize()** (5 connections) — `src/android/main_android.cpp`
+- **injectClick()** (5 connections) — `src/android/main_android.cpp`
+- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
+- **readAsset()** (5 connections) — `src/android/main_android.cpp`
+- **readPad()** (5 connections) — `src/android/main_android.cpp`
+- **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
+- *... and 39 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (17 shared connections)
-- [Community 10](Community_10.md) (16 shared connections)
-- [Community 541](Community_541.md) (15 shared connections)
+- [Community 41](Community_41.md) (12 shared connections)
+- [Community 67](Community_67.md) (11 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
 - [Community 290](Community_290.md) (9 shared connections)
-- [Community 36](Community_36.md) (6 shared connections)
+- [Community 541](Community_541.md) (7 shared connections)
+- [Community 36](Community_36.md) (7 shared connections)
+- [Community 349](Community_349.md) (6 shared connections)
 - [Community 7](Community_7.md) (5 shared connections)
-- [Community 76](Community_76.md) (5 shared connections)
 - [Community 899](Community_899.md) (5 shared connections)
-- [Community 69](Community_69.md) (4 shared connections)
-- [Community 472](Community_472.md) (4 shared connections)
-- [Community 418](Community_418.md) (3 shared connections)
-- [Community 182](Community_182.md) (3 shared connections)
+- [Community 412](Community_412.md) (4 shared connections)
+- [Community 212](Community_212.md) (4 shared connections)
+- [Community 177](Community_177.md) (4 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `src/android/main_android.cpp`
 - `src/core/Machine.hpp`
 - `src/gui/App.cpp`
 - `src/io/Ikbd.hpp`
-- `src/io/TtScsi.hpp`
-- `src/web/main_web.cpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 219 (70%)
-- INFERRED: 93 (30%)
+- EXTRACTED: 178 (68%)
+- INFERRED: 82 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

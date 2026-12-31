@@ -1,6 +1,6 @@
 # Community 242
 
-> 32 nodes
+> 34 nodes
 
 ## Key Concepts
 
@@ -13,6 +13,7 @@
 - **App::toggleFullscreen()** (8 connections) — `src/gui/App.cpp`
 - **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
 - **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **.mountedCartPath()** (7 connections) — `src/core/Bus.hpp`
 - **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
 - **onKey()** (7 connections) — `src/gui/InputCallbacks.cpp`
 - **GLFWwindow** (7 connections)
@@ -28,26 +29,26 @@
 - **mouseReachesSt()** (3 connections) — `src/gui/InputCallbacks.cpp`
 - **refreshLegends()** (3 connections) — `src/gui/KeyboardWindow.cpp`
 - **holdKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
-- **releaseHeldKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
-- *... and 7 more nodes in this community*
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (20 shared connections)
+- [Community 541](Community_541.md) (15 shared connections)
 - [Community 67](Community_67.md) (14 shared connections)
 - [Community 10](Community_10.md) (6 shared connections)
+- [Community 177](Community_177.md) (4 shared connections)
 - [Community 1](Community_1.md) (3 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
 - [Community 216](Community_216.md) (3 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
 - [Community 428](Community_428.md) (2 shared connections)
-- [Community 377](Community_377.md) (2 shared connections)
-- [Community 69](Community_69.md) (2 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
 - [Community 299](Community_299.md) (2 shared connections)
 - [Community 46](Community_46.md) (2 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
 
 ## Source Files
 
+- `src/core/Bus.hpp`
 - `src/core/Machine.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
@@ -58,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 70 (51%)
-- INFERRED: 66 (49%)
+- EXTRACTED: 72 (51%)
+- INFERRED: 70 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

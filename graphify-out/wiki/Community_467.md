@@ -1,38 +1,49 @@
 # Community 467
 
-> 11 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **png_logic.cpp** (18 connections) — `tests/png_logic.cpp`
-- **testStructure()** (6 connections) — `tests/png_logic.cpp`
-- **testEdges()** (5 connections) — `tests/png_logic.cpp`
-- **testPng()** (5 connections) — `tests/png_logic.cpp`
-- **check()** (4 connections) — `tests/png_logic.cpp`
-- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
-- **sample()** (4 connections) — `tests/png_logic.cpp`
-- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
-- **stb_image** (3 connections)
-- **be32()** (2 connections) — `tests/png_logic.cpp`
-- **vector** (2 connections)
+- **FloppyCompatibility** (29 connections) — `src/gui/MediaPages.hpp`
+- **optional** (1 connections)
+- **size_t** (1 connections)
+- **crc** (1 connections) — `src/gui/MediaPages.hpp`
+- **faultAddress** (1 connections) — `src/gui/MediaPages.hpp`
+- **faultPc** (1 connections) — `src/gui/MediaPages.hpp`
+- **filename** (1 connections) — `src/gui/MediaPages.hpp`
+- **minimumRam** (1 connections) — `src/gui/MediaPages.hpp`
+- **problemCountry** (1 connections) — `src/gui/MediaPages.hpp`
+- **problemEmuTos** (1 connections) — `src/gui/MediaPages.hpp`
+- **problemMachine** (1 connections) — `src/gui/MediaPages.hpp`
+- **problemTos** (1 connections) — `src/gui/MediaPages.hpp`
+- **size** (1 connections) — `src/gui/MediaPages.hpp`
+- **symptom** (1 connections) — `src/gui/MediaPages.hpp`
+- **testedCountry** (1 connections) — `src/gui/MediaPages.hpp`
+- **testedDescription** (1 connections) — `src/gui/MediaPages.hpp`
+- **testedMachine** (1 connections) — `src/gui/MediaPages.hpp`
+- **testedMono** (1 connections) — `src/gui/MediaPages.hpp`
+- **testedRam** (1 connections) — `src/gui/MediaPages.hpp`
+- **testedRomFile** (1 connections) — `src/gui/MediaPages.hpp`
+- **testedTos** (1 connections) — `src/gui/MediaPages.hpp`
+- **title** (1 connections) — `src/gui/MediaPages.hpp`
+- **verifiedUntil** (1 connections) — `src/gui/MediaPages.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (5 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 235](Community_235.md) (1 shared connections)
-- [Community 191](Community_191.md) (1 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 906](Community_906.md) (1 shared connections)
+- [Community 751](Community_751.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/png_logic.cpp`
+- `src/gui/MediaPages.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 29 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

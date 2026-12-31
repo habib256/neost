@@ -1,63 +1,54 @@
 # Community 613
 
-> 29 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **BitmapView.cpp** (16 connections) — `src/core/BitmapView.cpp`
-- **BitmapView.hpp** (12 connections) — `src/core/BitmapView.hpp`
-- **BitmapLayout** (11 connections) — `src/core/BitmapView.hpp`
-- **videlBitmapPalette()** (11 connections) — `src/core/BitmapView.cpp`
-- **videlBitmapLayout()** (9 connections) — `src/core/BitmapView.cpp`
-- **.reg16()** (8 connections) — `src/core/Videl.hpp`
-- **bitmapPlanes()** (8 connections) — `src/core/BitmapView.cpp`
-- **screenBitmapLayout()** (7 connections) — `src/core/BitmapView.cpp`
-- **decodeBitmap()** (5 connections) — `src/core/BitmapView.cpp`
-- **2026-12-04 — GUI, configuration et paquets du TT et du Falcon** (5 connections) — `CHANGELOG.md`
-- **.read8Const()** (4 connections) — `src/core/Videl.hpp`
-- **.falconPaletteByte()** (4 connections) — `src/core/Videl.hpp`
-- **bitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
-- **bitmapWidthPx()** (4 connections) — `src/core/BitmapView.cpp`
-- **bitmapBytes()** (3 connections) — `src/core/BitmapView.cpp`
-- **bitmapGrayPalette()** (3 connections) — `src/core/BitmapView.cpp`
-- **bitmapPixelIndex()** (3 connections) — `src/core/BitmapView.cpp`
-- **ttBitmapLayout()** (3 connections) — `src/core/BitmapView.cpp`
-- **Interfaces** (3 connections) — `docs/FALCON_BRINGUP.md`
-- **Bus** (2 connections)
-- **Videl** (2 connections)
-- **Bus** (1 connections) — `src/core/BitmapView.hpp`
-- **Shifter** (1 connections) — `src/core/BitmapView.hpp`
-- **Videl** (1 connections) — `src/core/BitmapView.hpp`
+- **TosInfo** (25 connections) — `src/core/TosChoice.hpp`
+- **tosRunsMachine()** (14 connections) — `src/core/TosChoice.cpp`
+- **drawRomsWindow()** (13 connections) — `src/gui/RomsWindow.cpp`
+- **readTosInfo()** (10 connections) — `src/core/TosChoice.cpp`
+- **chosen()** (7 connections) — `src/gui/RomsWindow.cpp`
+- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
+- **tosVersionRank()** (4 connections) — `src/core/TosChoice.cpp`
+- **firmwareRow()** (2 connections) — `src/gui/RomsWindow.cpp`
 - **size_t** (1 connections)
-- *... and 4 more nodes in this community*
+- **string** (1 connections)
+- **vector** (1 connections)
+- **size_t** (1 connections)
+- **country** (1 connections) — `src/core/TosChoice.hpp`
+- **emuTos** (1 connections) — `src/core/TosChoice.hpp`
+- **ntsc** (1 connections) — `src/core/TosChoice.hpp`
+- **size** (1 connections) — `src/core/TosChoice.hpp`
+- **ver** (1 connections) — `src/core/TosChoice.hpp`
+- **App** (1 connections)
+- **ConfigUi** (1 connections)
 
 ## Relationships
 
-- [Community 182](Community_182.md) (7 shared connections)
-- [Community 82](Community_82.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 284](Community_284.md) (3 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 353](Community_353.md) (2 shared connections)
-- [Community 5](Community_5.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 746](Community_746.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 141](Community_141.md) (10 shared connections)
+- [Community 61](Community_61.md) (9 shared connections)
+- [Community 774](Community_774.md) (5 shared connections)
+- [Community 226](Community_226.md) (5 shared connections)
+- [Community 906](Community_906.md) (5 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 96](Community_96.md) (4 shared connections)
+- [Community 434](Community_434.md) (2 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 357](Community_357.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/FALCON_BRINGUP.md`
-- `src/core/BitmapView.cpp`
-- `src/core/BitmapView.hpp`
-- `src/core/Videl.hpp`
+- `src/core/TosChoice.cpp`
+- `src/core/TosChoice.hpp`
+- `src/gui/RomsWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 63 (74%)
-- INFERRED: 22 (26%)
+- EXTRACTED: 50 (71%)
+- INFERRED: 20 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,11 @@
 # Community 237
 
-> 26 nodes
+> 29 nodes
 
 ## Key Concepts
 
 - **TODO — NeoST** (13 connections) — `TODO.md`
+- **7. 📦 Livraison et interface** (7 connections) — `TODO.md`
 - **5. 🪜 Harnais et preuve — monter chaque verdict sur l'échelle** (6 connections) — `TODO.md`
 - **1. Feuille de route du TT030 — mesures sur le fer** (5 connections) — `TODO.md`
 - **10. Suites du Falcon et travaux communs** (4 connections) — `TODO.md`
@@ -25,23 +26,25 @@
 - **Campagnes à mener** (1 connections) — `TODO.md`
 - **Garde-fous (à NE PAS faire)** (1 connections) — `TODO.md`
 - **Mesures à recueillir dès que le matériel est disponible** (1 connections) — `TODO.md`
+- **Prochains chantiers de l'interface *(auteur, 2026-12-17, dans cet ordre)*** (1 connections) — `TODO.md`
 - **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
 - **Références du projet** (1 connections) — `TODO.md`
-- **Station MIDI** (1 connections) — `TODO.md`
-- **TT030** (1 connections) — `TODO.md`
-- *... and 1 more nodes in this community*
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
 - [Community 319](Community_319.md) (1 shared connections)
 - [Community 118](Community_118.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
+- [Community 286](Community_286.md) (1 shared connections)
 - [Community 548](Community_548.md) (1 shared connections)
+- [Community 357](Community_357.md) (1 shared connections)
+- [Community 350](Community_350.md) (1 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 731](Community_731.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
 - [Community 752](Community_752.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 29 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 32 (80%)
+- INFERRED: 8 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

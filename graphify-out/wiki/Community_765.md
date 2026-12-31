@@ -1,30 +1,42 @@
 # Community 765
 
-> 6 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **probe_program()** (9 connections) — `tools/check_workstation_install.py`
-- **branch()** (3 connections) — `tools/check_workstation_install.py`
-- **pcrel()** (3 connections) — `tools/check_workstation_install.py`
-- **w()** (3 connections) — `tools/check_workstation_install.py`
-- **l()** (1 connections) — `tools/check_workstation_install.py`
-- **C:\\PERSIST.TXT : deux résultats (Fsocket, Fsendto vers 10.0.2.2:9) puis une…** (1 connections) — `tools/check_workstation_install.py`
+- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.ready()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.monitorDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.rxDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.warm()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **initializer_list** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_monitor_logic.cpp`
 
 ## Relationships
 
-- [Community 424](Community_424.md) (3 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_workstation_install.py`
+- `tests/ikbd_monitor_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 17 (74%)
+- INFERRED: 6 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

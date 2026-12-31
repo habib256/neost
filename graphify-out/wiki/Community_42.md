@@ -1,63 +1,68 @@
 # Community 42
 
-> 55 nodes
+> 88 nodes
 
 ## Key Concepts
 
-- **check_net_helpers.py** (19 connections) — `tools/check_net_helpers.py`
-- **threading** (17 connections)
-- **net_gateway80.py** (14 connections) — `tools/net_gateway80.py`
-- **appimage_ls.py** (9 connections) — `tools/appimage_ls.py`
-- **net_localdns.py** (9 connections) — `tools/net_localdns.py`
-- **handle()** (8 connections) — `tools/net_gateway80.py`
-- **names_of()** (7 connections) — `tools/appimage_ls.py`
-- **quiet()** (7 connections) — `tools/check_net_helpers.py`
-- **DnsCases** (6 connections) — `tools/check_net_helpers.py`
-- **metadata()** (6 connections) — `tools/appimage_ls.py`
-- **.names()** (6 connections) — `tools/check_net_helpers.py`
-- **squashfs()** (6 connections) — `tools/check_net_helpers.py`
-- **AppImageCases** (5 connections) — `tools/check_net_helpers.py`
-- **GatewayCases** (5 connections) — `tools/check_net_helpers.py`
-- **query()** (5 connections) — `tools/check_net_helpers.py`
-- **local_peer()** (5 connections) — `tools/net_gateway80.py`
-- **read_head()** (5 connections) — `tools/net_gateway80.py`
-- **serve()** (5 connections) — `tools/net_gateway80.py`
-- **upstream_address()** (5 connections) — `tools/net_gateway80.py`
-- **upstream_host()** (5 connections) — `tools/net_gateway80.py`
-- **local_peer()** (5 connections) — `tools/net_localdns.py`
-- **ipaddress** (5 connections)
-- **superblock()** (4 connections) — `tools/appimage_ls.py`
-- **.test_inflated_block_is_bounded()** (4 connections) — `tools/check_net_helpers.py`
-- **.test_unknown_name_is_nxdomain()** (4 connections) — `tools/check_net_helpers.py`
-- *... and 30 more nodes in this community*
+- **shutil** (149 connections)
+- **compare_titles.py** (37 connections) — `tools/compare_titles.py`
+- **check_compare_titles.py** (33 connections) — `tools/check_compare_titles.py`
+- **run_ste_dma_audio.py** (28 connections) — `tools/run_ste_dma_audio.py`
+- **title_cmd.py** (22 connections) — `tools/title_cmd.py`
+- **run_game_replay.py** (18 connections) — `tools/run_game_replay.py`
+- **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
+- **main()** (12 connections) — `tools/check_compare_titles.py`
+- **one()** (12 connections) — `tools/compare_titles.py`
+- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
+- **build_parser()** (11 connections) — `tools/title_cmd.py`
+- **main()** (11 connections) — `tools/run_stblitter_bench.py`
+- **test_replay()** (11 connections) — `tools/run_ste_dma_audio.py`
+- **hatari_shots()** (10 connections) — `tools/compare_titles.py`
+- **best_match()** (10 connections) — `tools/compare_titles.py`
+- **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
+- **neost_cmd()** (10 connections) — `tools/title_cmd.py`
+- **main()** (9 connections) — `tools/compare_titles.py`
+- **test_cartridge()** (9 connections) — `tools/run_ste_dma_audio.py`
+- **finish_args()** (8 connections) — `tools/title_cmd.py`
+- **neost_frames()** (8 connections) — `tools/compare_titles.py`
+- **read_neost_frames()** (8 connections) — `tools/compare_titles.py`
+- **main()** (8 connections) — `tools/run_game_replay.py`
+- **play()** (8 connections) — `tools/run_game_replay.py`
+- **main()** (8 connections) — `tools/trace_tos206_boot.py`
+- *... and 63 more nodes in this community*
 
 ## Relationships
 
-- [Community 204](Community_204.md) (8 shared connections)
-- [Community 51](Community_51.md) (6 shared connections)
-- [Community 23](Community_23.md) (6 shared connections)
-- [Community 449](Community_449.md) (5 shared connections)
-- [Community 565](Community_565.md) (4 shared connections)
-- [Community 252](Community_252.md) (4 shared connections)
-- [Community 546](Community_546.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 735](Community_735.md) (2 shared connections)
-- [Community 222](Community_222.md) (1 shared connections)
-- [Community 549](Community_549.md) (1 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
+- [Community 546](Community_546.md) (59 shared connections)
+- [Community 86](Community_86.md) (34 shared connections)
+- [Community 23](Community_23.md) (26 shared connections)
+- [Community 549](Community_549.md) (19 shared connections)
+- [Community 51](Community_51.md) (18 shared connections)
+- [Community 449](Community_449.md) (13 shared connections)
+- [Community 49](Community_49.md) (13 shared connections)
+- [Community 424](Community_424.md) (13 shared connections)
+- [Community 327](Community_327.md) (11 shared connections)
+- [Community 39](Community_39.md) (11 shared connections)
+- [Community 565](Community_565.md) (11 shared connections)
+- [Community 735](Community_735.md) (8 shared connections)
 
 ## Source Files
 
-- `tools/appimage_ls.py`
-- `tools/check_net_helpers.py`
-- `tools/net_gateway80.py`
-- `tools/net_localdns.py`
-- `tools/run_libretro.py`
+- `CHANGELOG.md`
+- `docs/CASE_STUDIES.md`
+- `tools/check_compare_titles.py`
+- `tools/compare_titles.py`
+- `tools/run_game_replay.py`
+- `tools/run_megaste_diag.py`
+- `tools/run_stblitter_bench.py`
+- `tools/run_ste_dma_audio.py`
+- `tools/title_cmd.py`
+- `tools/trace_tos206_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 136 (97%)
-- INFERRED: 4 (3%)
+- EXTRACTED: 474 (98%)
+- INFERRED: 9 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

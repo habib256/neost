@@ -1,24 +1,30 @@
 # Community 915
 
-> 3 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **toHost()** (3 connections) — `src/core/NfCharset.hpp`
-- **string** (1 connections)
-- **string_view** (1 connections)
+- **LanguageChoice** (9 connections) — `src/core/TosLanguage.hpp`
+- **country** (1 connections) — `src/core/TosLanguage.hpp`
+- **emuTos** (1 connections) — `src/core/TosLanguage.hpp`
+- **image** (1 connections) — `src/core/TosLanguage.hpp`
+- **keyboard** (1 connections) — `src/core/TosLanguage.hpp`
+- **keyboardOnly** (1 connections) — `src/core/TosLanguage.hpp`
+- **nvram** (1 connections) — `src/core/TosLanguage.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfCharset.hpp`
+- `src/core/TosLanguage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

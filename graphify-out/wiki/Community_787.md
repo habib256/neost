@@ -1,6 +1,6 @@
 # Community 787
 
-> 37 nodes
+> 34 nodes
 
 ## Key Concepts
 
@@ -10,10 +10,8 @@
 - **testBus030Cycles()** (25 connections) — `tests/bus030_logic.cpp`
 - **romWith()** (24 connections) — `tests/bus030_logic.cpp`
 - **expect()** (22 connections) — `tests/bus030_logic.cpp`
-- **.setTtRamSize()** (16 connections) — `src/core/Machine.hpp`
 - **testFalconDspStreamResume()** (12 connections) — `tests/bus030_logic.cpp`
 - **testFalconCasMovesChk()** (11 connections) — `tests/bus030_logic.cpp`
-- **.abortParked_()** (10 connections) — `src/core/Machine.hpp`
 - **testFalconMoveCache()** (10 connections) — `tests/bus030_logic.cpp`
 - **testTtSubroutineStack()** (10 connections) — `tests/bus030_logic.cpp`
 - **testAciaEClock()** (9 connections) — `tests/bus030_logic.cpp`
@@ -29,35 +27,36 @@
 - **testFalcon()** (8 connections) — `tests/bus030_logic.cpp`
 - **testFalconCacheCase()** (8 connections) — `tests/bus030_logic.cpp`
 - **testFalconDspWrite()** (8 connections) — `tests/bus030_logic.cpp`
-- *... and 12 more nodes in this community*
+- **testFalconFullFormatWordDisplacement()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTt()** (8 connections) — `tests/bus030_logic.cpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (34 shared connections)
-- [Community 27](Community_27.md) (14 shared connections)
-- [Community 9](Community_9.md) (11 shared connections)
-- [Community 26](Community_26.md) (7 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
-- [Community 472](Community_472.md) (5 shared connections)
-- [Community 418](Community_418.md) (5 shared connections)
-- [Community 505](Community_505.md) (5 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 112](Community_112.md) (4 shared connections)
-- [Community 7](Community_7.md) (3 shared connections)
+- [Community 10](Community_10.md) (30 shared connections)
+- [Community 27](Community_27.md) (16 shared connections)
+- [Community 19](Community_19.md) (10 shared connections)
+- [Community 9](Community_9.md) (9 shared connections)
+- [Community 505](Community_505.md) (6 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Community 38](Community_38.md) (4 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
 - [Community 397](Community_397.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `extern/moira/NEOST_VENDOR.md`
 - `src/core/Machine.hpp`
-- `src/io/Ikbd.hpp`
 - `tests/bus030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 142 (48%)
-- INFERRED: 153 (52%)
+- EXTRACTED: 132 (49%)
+- INFERRED: 139 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

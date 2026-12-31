@@ -1301,8 +1301,6 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   sur DE est mesurée en RGB, VGA et monochrome. Pour dater son service, relever ensemble DE, VREQ, VLD, RAS, CPUCLK et AS.
 - **Enraged : éclairs noirs du sol trop fréquents** · P3 ⭘ · [F] — 30 à 42 dans NeoST contre 14 sur la [vidéo d’un Falcon](https://www.youtube.com/watch?v=Jes9K8n7sYs), à 25 images/s. Le mécanisme est
   compris ([étude](docs/CASE_STUDIES.md#démos-falcon-et-tt-2026-12-04)), pas l’excès : raccourcir MUL.W de 8 horloges ne le réduit pas. La scène avance aussi 6 % trop lentement.
-- **Whirlpool 128k : raies verticales d'un pixel** · P3 ⭘ · [F] — une colonne sur deux porte une autre image du plasma, dans NeoST comme dans Hatari ([étude](docs/CASE_STUDIES.md#démos-falcon-et-tt-2026-12-04)).
-  Tramage voulu ou défaut commun : à trancher par une vidéo d'un vrai Falcon.
 - **CoreMark du Falcon** · P2 ◐ · [A] rapporté — il manque 3,5 à 5 % à 8 et 16 MHz dans les modes à plans, 1 % en True Color
   ([mesures](docs/PERFORMANCE.md#recouvrement-des-instructions-du-68030)). L'écart est du côté du 68030, pas du bus. Pistes [F] : MULS.W
   à 27 horloges, recouvrement des lectures. Le moniteur des deux relevés est déduit ; leurs auteurs le trancheraient.
