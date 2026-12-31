@@ -1,30 +1,24 @@
 # Community 886
 
-> 9 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **ArrayMemory** (9 connections) — `tests/paint_model_logic.cpp`
-- **.ArrayMemory()** (2 connections) — `tests/paint_model_logic.cpp`
-- **.write()** (2 connections) — `tests/paint_model_logic.cpp`
-- **.read()** (1 connections) — `tests/paint_model_logic.cpp`
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **bytes** (1 connections) — `tests/paint_model_logic.cpp`
-- **romFrom** (1 connections) — `tests/paint_model_logic.cpp`
-- **Memory** (1 connections)
+- **Dsp56001::Core::dsp_update_rn_bitreverse()** (3 connections) — `src/io/Dsp56001Ops.cpp`
+- **reverse16()** (2 connections) — `src/io/Dsp56001Ops.cpp`
 
 ## Relationships
 
-- [Community 746](Community_746.md) (3 shared connections)
+- [Community 33](Community_33.md) (2 shared connections)
+- [Community 31](Community_31.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/paint_model_logic.cpp`
+- `src/io/Dsp56001Ops.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

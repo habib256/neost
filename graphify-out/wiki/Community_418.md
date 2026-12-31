@@ -1,64 +1,60 @@
 # Community 418
 
-> 48 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **string** (22 connections)
-- **resolveData()** (21 connections) — `src/gui/App.cpp`
-- **LanguageMenu** (14 connections) — `src/gui/LanguageMenu.hpp`
-- **parseCommandLine()** (11 connections) — `src/gui/AppInit.cpp`
-- **prepareWorkstation()** (10 connections) — `src/gui/AppInit.cpp`
-- **archiveCacheRoot()** (9 connections) — `src/gui/App.cpp`
-- **fileExists()** (9 connections) — `src/gui/App.cpp`
-- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
-- **archiveDisks()** (7 connections) — `src/gui/App.cpp`
-- **mountableFloppy()** (6 connections) — `src/gui/App.cpp`
-- **workstationProfileMatches()** (6 connections) — `src/gui/App.cpp`
-- **dongleFromId()** (5 connections) — `src/gui/App.cpp`
-- **readWorkstationManifest()** (5 connections) — `src/gui/App.cpp`
-- **defaultEmuTos()** (5 connections) — `src/gui/AppInit.cpp`
-- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
-- **App::workstationStarterDir()** (4 connections) — `src/gui/App.cpp`
-- **looksLikeTosHeader()** (4 connections) — `src/gui/App.cpp`
-- **workstationManifestPreset()** (4 connections) — `src/gui/App.cpp`
-- **lockProfile()** (4 connections) — `src/gui/AppInit.cpp`
-- **clampAudioLatencyMs()** (3 connections) — `src/gui/AppConfig.hpp`
-- **string** (3 connections)
-- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
-- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
-- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
-- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
-- *... and 23 more nodes in this community*
+- **StrWriter::operator<<()** (20 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **StrWriter_cpp.h** (16 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **DasmNumberFormat** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **sprintx()** (9 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **sprintd()** (8 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **sprint()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **sprint_signed()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **sprintd_signed()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **sprintx_signed()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **decDigits()** (5 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **hexDigits()** (5 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **binDigits()** (4 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **uaeHex()** (4 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **uaeHexSigned()** (4 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **uaeDigits()** (3 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **uaeHexExt()** (3 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **Dfc** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **Sfc** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **.log10()** (2 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.log2()** (2 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **plainZero** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **prefix** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **radix** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **upperCase** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (18 shared connections)
-- [Community 541](Community_541.md) (15 shared connections)
-- [Community 177](Community_177.md) (10 shared connections)
-- [Community 1](Community_1.md) (9 shared connections)
-- [Community 61](Community_61.md) (8 shared connections)
-- [Community 41](Community_41.md) (6 shared connections)
-- [Community 154](Community_154.md) (4 shared connections)
-- [Community 69](Community_69.md) (4 shared connections)
-- [Community 290](Community_290.md) (2 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 915](Community_915.md) (1 shared connections)
-- [Community 613](Community_613.md) (1 shared connections)
+- [Community 411](Community_411.md) (6 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
+- [Community 656](Community_656.md) (3 shared connections)
+- [Community 2](Community_2.md) (3 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 109](Community_109.md) (2 shared connections)
+- [Community 112](Community_112.md) (2 shared connections)
+- [Community 466](Community_466.md) (2 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
 
 ## Source Files
 
-- `packaging/raspberry/README.md`
-- `src/gui/App.cpp`
-- `src/gui/AppConfig.hpp`
-- `src/gui/AppInit.cpp`
-- `src/gui/HeatMapHarness.cpp`
-- `src/gui/LanguageMenu.hpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/Moira/StrWriter.h`
+- `extern/moira/Moira/StrWriter_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 104 (70%)
-- INFERRED: 44 (30%)
+- EXTRACTED: 69 (86%)
+- INFERRED: 11 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

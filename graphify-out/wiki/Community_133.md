@@ -1,63 +1,65 @@
 # Community 133
 
-> 96 nodes
+> 174 nodes
 
 ## Key Concepts
 
 - **Crossbar** (187 connections) — `src/core/Crossbar.hpp`
+- **Crossbar.cpp** (60 connections) — `src/core/Crossbar.cpp`
+- **.slotDmaPlay()** (16 connections) — `src/core/Crossbar.hpp`
+- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
+- **.dspRecvStart()** (14 connections) — `src/core/Crossbar.hpp`
+- **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
 - **crossbarView()** (13 connections) — `src/core/DebugReport.cpp`
-- **.read8()** (6 connections) — `src/core/Crossbar.hpp`
-- **.adcConvert()** (5 connections) — `src/core/Crossbar.hpp`
-- **.peek8()** (5 connections) — `src/core/Crossbar.hpp`
-- **.regRead()** (5 connections) — `src/core/Crossbar.hpp`
-- **.rdCrossbar()** (4 connections) — `src/core/Bus.hpp`
-- **.nextEvent()** (4 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::notifyNext()** (4 connections) — `src/core/Crossbar.cpp`
-- **.liveDate()** (3 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::Crossbar()** (3 connections) — `src/core/Crossbar.cpp`
-- **.mode16()** (3 connections) — `src/core/Crossbar.hpp`
-- **.modeMono()** (3 connections) — `src/core/Crossbar.hpp`
-- **.recording()** (3 connections) — `src/core/Crossbar.hpp`
-- **.setSpeakerGate()** (3 connections) — `src/core/Crossbar.hpp`
-- **micLevel** (3 connections) — `src/core/Crossbar.hpp`
-- **Interpréteur du DSP et compilation guidée par profil (2026-12-10)** (3 connections) — `docs/PERFORMANCE.md`
-- **.pendingDac()** (2 connections) — `src/core/Crossbar.hpp`
-- **.reset()** (2 connections) — `src/core/Crossbar.hpp`
-- **.clocking()** (2 connections) — `src/core/Crossbar.hpp`
-- **.dacLeft()** (2 connections) — `src/core/Crossbar.hpp`
-- **.dacRight()** (2 connections) — `src/core/Crossbar.hpp`
-- **.gpioData()** (2 connections) — `src/core/Crossbar.hpp`
-- **.gpioDirection()** (2 connections) — `src/core/Crossbar.hpp`
-- **.mwInvert_()** (2 connections) — `src/core/Crossbar.hpp`
-- *... and 71 more nodes in this community*
+- **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
+- **.event()** (12 connections) — `src/core/FalconTrace.hpp`
+- **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
+- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
+- **.slotDspXmit()** (10 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::reconfigure()** (10 connections) — `src/core/Crossbar.cpp`
+- **.dspXmitLoad()** (9 connections) — `src/core/Crossbar.hpp`
+- **.sourceWords()** (9 connections) — `src/core/Crossbar.hpp`
+- **.toDspRecv()** (9 connections) — `src/core/Crossbar.hpp`
+- **.rate()** (8 connections) — `src/core/Crossbar.hpp`
+- **.sourceClock()** (8 connections) — `src/core/Crossbar.hpp`
+- **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
+- **.playRefill()** (7 connections) — `src/core/Crossbar.hpp`
+- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
+- **.ssiTransmit()** (7 connections) — `src/io/Dsp56001.hpp`
+- **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
+- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- *... and 149 more nodes in this community*
 
 ## Relationships
 
-- [Community 319](Community_319.md) (53 shared connections)
-- [Community 118](Community_118.md) (20 shared connections)
-- [Community 475](Community_475.md) (7 shared connections)
-- [Community 518](Community_518.md) (5 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
+- [Community 114](Community_114.md) (14 shared connections)
+- [Community 475](Community_475.md) (11 shared connections)
+- [Community 14](Community_14.md) (9 shared connections)
+- [Community 131](Community_131.md) (8 shared connections)
+- [Community 292](Community_292.md) (7 shared connections)
+- [Community 163](Community_163.md) (7 shared connections)
+- [Community 117](Community_117.md) (4 shared connections)
+- [Community 138](Community_138.md) (4 shared connections)
+- [Community 61](Community_61.md) (4 shared connections)
 - [Community 371](Community_371.md) (4 shared connections)
-- [Community 117](Community_117.md) (3 shared connections)
-- [Community 630](Community_630.md) (2 shared connections)
-- [Community 138](Community_138.md) (2 shared connections)
-- [Community 776](Community_776.md) (2 shared connections)
-- [Community 212](Community_212.md) (2 shared connections)
-- [Community 787](Community_787.md) (2 shared connections)
+- [Community 630](Community_630.md) (3 shared connections)
+- [Community 776](Community_776.md) (3 shared connections)
 
 ## Source Files
 
-- `docs/PERFORMANCE.md`
+- `TODO.md`
 - `src/core/Bus.hpp`
 - `src/core/Crossbar.cpp`
 - `src/core/Crossbar.hpp`
 - `src/core/DebugReport.cpp`
+- `src/core/FalconTrace.hpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 197 (83%)
-- INFERRED: 41 (17%)
+- EXTRACTED: 297 (64%)
+- INFERRED: 170 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

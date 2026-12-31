@@ -1,49 +1,52 @@
 # Community 467
 
-> 23 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **FloppyCompatibility** (29 connections) — `src/gui/MediaPages.hpp`
-- **optional** (1 connections)
+- **debugger_logic.cpp** (13 connections) — `tests/debugger_logic.cpp`
+- **DebuggerKeys.hpp** (11 connections) — `src/gui/DebuggerKeys.hpp`
+- **BeamPos.hpp** (10 connections) — `src/core/BeamPos.hpp`
+- **BeamZone** (7 connections) — `src/core/BeamPos.hpp`
+- **testDebuggerLogic()** (6 connections) — `tests/debugger_logic.cpp`
+- **Binding** (4 connections) — `src/gui/DebuggerKeys.hpp`
+- **check()** (4 connections) — `tests/debugger_logic.cpp`
+- **testKeys()** (4 connections) — `tests/debugger_logic.cpp`
+- **beamZone()** (3 connections) — `src/core/BeamPos.hpp`
+- **bindings()** (3 connections) — `src/gui/DebuggerKeys.hpp`
+- **testMachineBeam()** (3 connections) — `tests/debugger_logic.cpp`
+- **testZones()** (3 connections) — `tests/debugger_logic.cpp`
+- **beamZoneName()** (2 connections) — `src/core/BeamPos.hpp`
+- **composeInProgress()** (1 connections) — `src/core/BeamPos.hpp`
 - **size_t** (1 connections)
-- **crc** (1 connections) — `src/gui/MediaPages.hpp`
-- **faultAddress** (1 connections) — `src/gui/MediaPages.hpp`
-- **faultPc** (1 connections) — `src/gui/MediaPages.hpp`
-- **filename** (1 connections) — `src/gui/MediaPages.hpp`
-- **minimumRam** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemCountry** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemEmuTos** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemMachine** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemTos** (1 connections) — `src/gui/MediaPages.hpp`
-- **size** (1 connections) — `src/gui/MediaPages.hpp`
-- **symptom** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedCountry** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedDescription** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedMachine** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedMono** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedRam** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedRomFile** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedTos** (1 connections) — `src/gui/MediaPages.hpp`
-- **title** (1 connections) — `src/gui/MediaPages.hpp`
-- **verifiedUntil** (1 connections) — `src/gui/MediaPages.hpp`
+- **Display** (1 connections) — `src/core/BeamPos.hpp`
+- **Horizontal** (1 connections) — `src/core/BeamPos.hpp`
+- **Unknown** (1 connections) — `src/core/BeamPos.hpp`
+- **Vertical** (1 connections) — `src/core/BeamPos.hpp`
+- **keys** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **what** (1 connections) — `src/gui/DebuggerKeys.hpp`
 
 ## Relationships
 
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 906](Community_906.md) (1 shared connections)
-- [Community 751](Community_751.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 67](Community_67.md) (10 shared connections)
+- [Community 333](Community_333.md) (6 shared connections)
+- [Community 189](Community_189.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/MediaPages.hpp`
+- `src/core/BeamPos.hpp`
+- `src/gui/DebuggerKeys.hpp`
+- `tests/debugger_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 49 (94%)
+- INFERRED: 3 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

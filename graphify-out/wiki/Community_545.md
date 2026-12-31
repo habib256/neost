@@ -1,6 +1,6 @@
 # Community 545
 
-> 26 nodes
+> 27 nodes
 
 ## Key Concepts
 
@@ -15,6 +15,7 @@
 - **isProgram()** (4 connections) — `src/io/FloppyCatalog.cpp`
 - **isUtility()** (4 connections) — `src/io/FloppyCatalog.cpp`
 - **parseEntry()** (3 connections) — `src/io/FloppyCatalog.cpp`
+- **Modem Hayes sur RS-232 (`--modem`, GUI Network)** (3 connections) — `docs/EXTENSIONS.md`
 - **le16()** (2 connections) — `src/io/FloppyCatalog.cpp`
 - **string** (2 connections)
 - **SectorReader** (2 connections) — `src/io/FloppyCatalog.hpp`
@@ -28,30 +29,30 @@
 - **root** (1 connections) — `src/io/FloppyCatalog.hpp`
 - **attr** (1 connections) — `src/io/FloppyCatalog.hpp`
 - **name** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **size** (1 connections) — `src/io/FloppyCatalog.hpp`
-- *... and 1 more nodes in this community*
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 349](Community_349.md) (4 shared connections)
+- [Community 216](Community_216.md) (5 shared connections)
 - [Community 67](Community_67.md) (2 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
 - [Community 246](Community_246.md) (1 shared connections)
-- [Community 843](Community_843.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
+- [Community 302](Community_302.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
+- [Community 843](Community_843.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/EXTENSIONS.md`
 - `src/io/FloppyCatalog.cpp`
 - `src/io/FloppyCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 50 (94%)
-- INFERRED: 3 (6%)
+- EXTRACTED: 51 (93%)
+- INFERRED: 4 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,36 +1,26 @@
 # Community 786
 
-> 13 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Anchor** (15 connections) — `src/core/StepBack.hpp`
-- **Input** (5 connections) — `src/core/StepBack.hpp`
-- **vector** (1 connections)
-- **clock** (1 connections) — `src/core/StepBack.hpp`
-- **disk** (1 connections) — `src/core/StepBack.hpp`
-- **inputs** (1 connections) — `src/core/StepBack.hpp`
-- **padButtons** (1 connections) — `src/core/StepBack.hpp`
-- **parAttached** (1 connections) — `src/core/StepBack.hpp`
-- **parJoy** (1 connections) — `src/core/StepBack.hpp`
-- **pc** (1 connections) — `src/core/StepBack.hpp`
-- **state** (1 connections) — `src/core/StepBack.hpp`
-- **clock** (1 connections) — `src/core/StepBack.hpp`
-- **in** (1 connections) — `src/core/StepBack.hpp`
+- **FingerprintCache** (6 connections) — `src/io/CompDisks.hpp`
+- **file_time_type** (1 connections)
+- **uintmax_t** (1 connections)
+- **checksum** (1 connections) — `src/io/CompDisks.hpp`
+- **modified** (1 connections) — `src/io/CompDisks.hpp`
 
 ## Relationships
 
-- [Community 228](Community_228.md) (5 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 300](Community_300.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/StepBack.hpp`
+- `src/io/CompDisks.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,78 +1,78 @@
 # Community 61
 
-> 70 nodes
+> 164 nodes
 
 ## Key Concepts
 
+- **MachineType** (101 connections) — `src/core/MachineType.hpp`
 - **drawConfigWindow()** (54 connections) — `src/gui/ConfigWindow.cpp`
-- **drawDesktopChrome()** (34 connections) — `src/gui/AppLoop.cpp`
-- **drawStatusBar()** (26 connections) — `src/gui/AppLoop.cpp`
+- **.reconfigure()** (50 connections) — `src/core/Machine.hpp`
+- **App::applyConfig()** (44 connections) — `src/gui/App.cpp`
+- **Machine::Machine()** (26 connections) — `src/core/Machine.cpp`
 - **machineName()** (23 connections) — `src/core/MachineType.hpp`
-- **.wakestate()** (19 connections) — `src/core/Shifter.hpp`
+- **string** (22 connections)
+- **resolveData()** (21 connections) — `src/gui/App.cpp`
 - **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
-- **present()** (16 connections) — `src/gui/LevelsWindow.cpp`
 - **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
+- **LanguageMenu** (14 connections) — `src/gui/LanguageMenu.hpp`
 - **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
-- **machineHasWakeState()** (13 connections) — `src/core/MachineType.hpp`
-- **centerOnce()** (11 connections) — `src/gui/UiCommon.cpp`
+- **.adjustMachineForTos()** (14 connections) — `src/core/Machine.hpp`
+- **.setClocks()** (13 connections) — `src/core/Machine.hpp`
+- **consumeApplyRequests()** (13 connections) — `src/gui/AppLoop.cpp`
+- **Quartz** (11 connections) — `src/core/Pacing.hpp`
+- **.resolveQuartz()** (11 connections) — `src/core/Machine.hpp`
+- **.switchTos()** (11 connections) — `src/core/Machine.hpp`
+- **romLoadable()** (11 connections) — `src/gui/App.cpp`
+- **parseCommandLine()** (11 connections) — `src/gui/AppInit.cpp`
+- **CpuCore** (10 connections) — `src/core/Cpu68k.hpp`
+- **.loadTos()** (10 connections) — `src/core/Bus.hpp`
+- **machineHasBlitter()** (10 connections) — `src/core/MachineType.hpp`
 - **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
 - **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
-- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
-- **scanRoms()** (10 connections) — `src/gui/ConfigWindow.cpp`
-- **machineSummary()** (10 connections) — `src/gui/MachineSummary.hpp`
-- **size_t** (10 connections)
-- **string** (10 connections)
-- **.active()** (9 connections) — `src/io/GemdosHd.hpp`
-- **tosUnsupportedMachine()** (9 connections) — `src/core/MachineType.hpp`
-- **tosPaths()** (9 connections) — `src/gui/ConfigWindow.cpp`
-- **pickTosForMachine()** (8 connections) — `src/gui/App.cpp`
-- **machineLabel()** (8 connections) — `src/gui/ConfigWindow.cpp`
-- **pickMachineForRom()** (8 connections) — `src/gui/ConfigWindow.cpp`
-- **4. Ce qui RESTE — l'angle « précision cycle »** (8 connections) — `docs/CYCLE_ACCURACY.md`
-- *... and 45 more nodes in this community*
+- *... and 139 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (43 shared connections)
-- [Community 541](Community_541.md) (31 shared connections)
-- [Community 14](Community_14.md) (22 shared connections)
-- [Community 906](Community_906.md) (17 shared connections)
-- [Community 41](Community_41.md) (16 shared connections)
-- [Community 177](Community_177.md) (13 shared connections)
-- [Community 10](Community_10.md) (11 shared connections)
-- [Community 36](Community_36.md) (10 shared connections)
-- [Community 160](Community_160.md) (9 shared connections)
-- [Community 613](Community_613.md) (9 shared connections)
-- [Community 418](Community_418.md) (8 shared connections)
-- [Community 9](Community_9.md) (7 shared connections)
+- [Community 67](Community_67.md) (66 shared connections)
+- [Community 541](Community_541.md) (41 shared connections)
+- [Community 14](Community_14.md) (31 shared connections)
+- [Community 10](Community_10.md) (29 shared connections)
+- [Community 94](Community_94.md) (25 shared connections)
+- [Community 9](Community_9.md) (21 shared connections)
+- [Community 42](Community_42.md) (18 shared connections)
+- [Community 371](Community_371.md) (17 shared connections)
+- [Community 41](Community_41.md) (17 shared connections)
+- [Community 76](Community_76.md) (16 shared connections)
+- [Community 27](Community_27.md) (15 shared connections)
+- [Community 613](Community_613.md) (13 shared connections)
 
 ## Source Files
 
-- `docs/CYCLE_ACCURACY.md`
-- `docs/HATARI_MAPPING.md`
+- `CHANGELOG.md`
 - `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 - `src/audio/MidiOutHost.cpp`
+- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
-- `src/core/Shifter.hpp`
+- `src/core/Pacing.hpp`
+- `src/core/TosChoice.cpp`
 - `src/gui/App.cpp`
+- `src/gui/AppConfig.hpp`
+- `src/gui/AppInit.cpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/ConfigWindow.cpp`
-- `src/gui/HelpWindows.cpp`
-- `src/gui/LevelsWindow.cpp`
-- `src/gui/MachineSummary.hpp`
-- `src/gui/MessagesWindow.cpp`
-- `src/gui/StScreenView.cpp`
-- `src/gui/UiCommon.cpp`
-- `src/gui/VideoRecorder.hpp`
-- `src/gui/WelcomeWindow.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/GemdosHd.hpp`
+- `src/gui/HeatMapHarness.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 186 (44%)
-- INFERRED: 235 (56%)
+- EXTRACTED: 467 (55%)
+- INFERRED: 385 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

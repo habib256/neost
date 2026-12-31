@@ -1,31 +1,24 @@
 # Community 884
 
-> 9 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
-- **fullH** (1 connections) — `src/gui/StScreenView.cpp`
-- **fullW** (1 connections) — `src/gui/StScreenView.cpp`
-- **h** (1 connections) — `src/gui/StScreenView.cpp`
-- **u0** (1 connections) — `src/gui/StScreenView.cpp`
-- **u1** (1 connections) — `src/gui/StScreenView.cpp`
-- **v0** (1 connections) — `src/gui/StScreenView.cpp`
-- **v1** (1 connections) — `src/gui/StScreenView.cpp`
-- **w** (1 connections) — `src/gui/StScreenView.cpp`
+- **root()** (5 connections) — `tests/TestTemp.hpp`
+- **error_code** (1 connections)
+- **path** (1 connections)
 
 ## Relationships
 
-- [Community 785](Community_785.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StScreenView.cpp`
+- `tests/TestTemp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

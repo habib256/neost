@@ -1,36 +1,31 @@
 # Community 698
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/dio_ste_logic.cpp`
-- **.emit()** (6 connections) — `tests/dio_ste_logic.cpp`
-- **.Rig()** (5 connections) — `tests/dio_ste_logic.cpp`
-- **.put16()** (4 connections) — `tests/dio_ste_logic.cpp`
-- **.put32()** (3 connections) — `tests/dio_ste_logic.cpp`
-- **.get16()** (2 connections) — `tests/dio_ste_logic.cpp`
-- **.get32()** (2 connections) — `tests/dio_ste_logic.cpp`
-- **Machine** (1 connections)
-- **m** (1 connections) — `tests/dio_ste_logic.cpp`
-- **pc** (1 connections) — `tests/dio_ste_logic.cpp`
+- **Rig** (9 connections) — `tests/dmasound_microwire_byte_logic.cpp`
+- **Bus** (1 connections)
+- **DmaSound** (1 connections)
+- **Scheduler** (1 connections)
+- **bus** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
+- **live** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
+- **scheduler** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
+- **sound** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
-- [Community 787](Community_787.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dio_ste_logic.cpp`
+- `tests/dmasound_microwire_byte_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

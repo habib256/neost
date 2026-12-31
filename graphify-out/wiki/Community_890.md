@@ -1,29 +1,24 @@
 # Community 890
 
-> 8 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Transfer** (8 connections) — `src/core/NfVdi.cpp`
-- **.clip()** (2 connections) — `src/core/NfVdi.cpp`
-- **dx** (1 connections) — `src/core/NfVdi.cpp`
-- **dy** (1 connections) — `src/core/NfVdi.cpp`
-- **height** (1 connections) — `src/core/NfVdi.cpp`
-- **sx** (1 connections) — `src/core/NfVdi.cpp`
-- **sy** (1 connections) — `src/core/NfVdi.cpp`
-- **width** (1 connections) — `src/core/NfVdi.cpp`
+- **HayesModem::factorySRegs()** (3 connections) — `src/net/HayesModem.cpp`
+- **array** (1 connections)
 
 ## Relationships
 
-- [Community 58](Community_58.md) (2 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfVdi.cpp`
+- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

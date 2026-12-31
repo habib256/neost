@@ -1,78 +1,78 @@
 # Community 67
 
-> 170 nodes
+> 295 nodes
 
 ## Key Concepts
 
+- **string** (207 connections)
 - **algorithm** (196 connections)
 - **AppLoop.cpp** (144 connections) — `src/gui/AppLoop.cpp`
+- **Machine.hpp** (140 connections) — `src/core/Machine.hpp`
+- **filesystem** (109 connections)
 - **App.cpp** (94 connections) — `src/gui/App.cpp`
 - **App.hpp** (94 connections) — `src/gui/App.hpp`
 - **AppInit.cpp** (87 connections) — `src/gui/AppInit.cpp`
+- **memory** (85 connections)
+- **main_headless.cpp** (73 connections) — `src/headless/main_headless.cpp`
+- **fstream** (68 connections)
 - **DebugWindows.cpp** (65 connections) — `src/gui/DebugWindows.cpp`
-- **Log.hpp** (65 connections) — `src/util/Log.hpp`
+- **TestTemp.hpp** (63 connections) — `tests/TestTemp.hpp`
 - **cmath** (56 connections)
 - **MachineType.hpp** (55 connections) — `src/core/MachineType.hpp`
 - **MediaPages.cpp** (54 connections) — `src/gui/MediaPages.cpp`
-- **StateSlots.cpp** (48 connections) — `src/gui/StateSlots.cpp`
+- **cstddef** (50 connections)
 - **ConfigWindow.cpp** (47 connections) — `src/gui/ConfigWindow.cpp`
-- **HayesModem.cpp** (41 connections) — `src/net/HayesModem.cpp`
+- **PaintFiles.cpp** (45 connections) — `src/gui/PaintFiles.cpp`
+- **chrono** (38 connections)
 - **cctype** (37 connections)
+- **Server.cpp** (35 connections) — `src/headless/Server.cpp`
+- **debugger_tools_logic.cpp** (32 connections) — `tests/debugger_tools_logic.cpp`
+- **libretro_frontier_logic.cpp** (32 connections) — `tests/libretro_frontier_logic.cpp`
 - **imgui** (32 connections)
-- **ConfigWindow.hpp** (30 connections) — `src/gui/ConfigWindow.hpp`
-- **iterator** (30 connections)
-- **Theme.hpp** (29 connections) — `src/gui/Theme.hpp`
-- **UiCommon.hpp** (28 connections) — `src/gui/UiCommon.hpp`
-- **AppConfig.hpp** (26 connections) — `src/gui/AppConfig.hpp`
-- **HeatMapCanvas.cpp** (25 connections) — `src/gui/HeatMapCanvas.cpp`
-- **StKeys.hpp** (24 connections) — `src/gui/StKeys.hpp`
-- **BeamInspector.cpp** (22 connections) — `src/gui/BeamInspector.cpp`
-- **RomsWindow.cpp** (19 connections) — `src/gui/RomsWindow.cpp`
-- **TosInstall.cpp** (19 connections) — `src/gui/TosInstall.cpp`
-- *... and 145 more nodes in this community*
+- *... and 270 more nodes in this community*
 
 ## Relationships
 
-- [Community 96](Community_96.md) (148 shared connections)
-- [Community 899](Community_899.md) (148 shared connections)
-- [Community 349](Community_349.md) (141 shared connections)
-- [Community 541](Community_541.md) (64 shared connections)
-- [Community 61](Community_61.md) (43 shared connections)
-- [Community 177](Community_177.md) (41 shared connections)
-- [Community 757](Community_757.md) (38 shared connections)
+- [Community 899](Community_899.md) (342 shared connections)
+- [Community 349](Community_349.md) (203 shared connections)
+- [Community 757](Community_757.md) (99 shared connections)
+- [Community 541](Community_541.md) (81 shared connections)
+- [Community 61](Community_61.md) (66 shared connections)
+- [Community 9](Community_9.md) (44 shared connections)
+- [Community 459](Community_459.md) (35 shared connections)
 - [Community 98](Community_98.md) (34 shared connections)
-- [Community 1](Community_1.md) (25 shared connections)
-- [Community 121](Community_121.md) (21 shared connections)
-- [Community 4](Community_4.md) (20 shared connections)
-- [Community 9](Community_9.md) (19 shared connections)
+- [Community 196](Community_196.md) (29 shared connections)
+- [Community 434](Community_434.md) (28 shared connections)
+- [Community 314](Community_314.md) (27 shared connections)
+- [Community 48](Community_48.md) (26 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/BuildInfo.hpp`
 - `src/Workstation.hpp`
 - `src/android/AndroidMenu.cpp`
-- `src/android/AndroidMenu.hpp`
 - `src/audio/Audio.cpp`
 - `src/audio/Audio.hpp`
 - `src/audio/DriveSound.cpp`
 - `src/audio/DriveSound.hpp`
+- `src/audio/DriveSoundMix.cpp`
+- `src/audio/DriveSoundMix.hpp`
 - `src/audio/GmSynth.hpp`
+- `src/audio/MidiAlsa.hpp`
+- `src/audio/MidiDeviceProfiles.hpp`
+- `src/audio/MidiEndpoint.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/audio/MidiTimecode.hpp`
+- `src/audio/MidiZones.hpp`
 - `src/audio/Mt32Synth.hpp`
-- `src/audio/SampleRing.hpp`
-- `src/core/DebugReport.hpp`
-- `src/core/FirmwareCatalog.hpp`
-- `src/core/Framing.hpp`
-- `src/core/MachinePresets.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/TosChoice.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppConfig.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1832 (100%)
-- INFERRED: 4 (0%)
+- EXTRACTED: 3381 (100%)
+- INFERRED: 8 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,44 +1,59 @@
 # Community 446
 
-> 14 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **Isp1160.cpp** (27 connections) — `src/io/Isp1160.cpp`
-- **.cartRead()** (7 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
-- **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::poll()** (5 connections) — `src/io/Isp1160.cpp`
-- **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
-- **.trace()** (4 connections) — `src/io/Isp1160.hpp`
-- **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
-- **.updateIrq()** (3 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::hostReset()** (3 connections) — `src/io/Isp1160.cpp`
-- **.is32()** (3 connections) — `src/io/Isp1160.hpp`
-- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::operational()** (2 connections) — `src/io/Isp1160.cpp`
-- **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
+- **machineHas68030()** (58 connections) — `src/core/MachineType.hpp`
+- **.width()** (23 connections) — `src/core/Shifter.hpp`
+- **.height()** (21 connections) — `src/core/Shifter.hpp`
+- **frameRect()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **aspectFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **Rect** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
+- **.wrFdc()** (5 connections) — `src/core/Bus.hpp`
+- **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **.rdFdc()** (4 connections) — `src/core/Bus.hpp`
+- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **geometry** (1 connections) — `src/libretro/libretro.h`
+- **timing** (1 connections) — `src/libretro/libretro.h`
+- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 45](Community_45.md) (14 shared connections)
-- [Community 579](Community_579.md) (5 shared connections)
-- [Community 725](Community_725.md) (5 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 314](Community_314.md) (13 shared connections)
+- [Community 377](Community_377.md) (11 shared connections)
+- [Community 14](Community_14.md) (10 shared connections)
+- [Community 94](Community_94.md) (8 shared connections)
+- [Community 182](Community_182.md) (8 shared connections)
+- [Community 61](Community_61.md) (8 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Community 177](Community_177.md) (4 shared connections)
+- [Community 357](Community_357.md) (4 shared connections)
+- [Community 613](Community_613.md) (4 shared connections)
+- [Community 98](Community_98.md) (4 shared connections)
 
 ## Source Files
 
-- `src/io/Isp1160.cpp`
-- `src/io/Isp1160.hpp`
+- `src/core/Bus.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Shifter.hpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (87%)
-- INFERRED: 7 (13%)
+- EXTRACTED: 61 (37%)
+- INFERRED: 104 (63%)
 - AMBIGUOUS: 0 (0%)
 
 ---

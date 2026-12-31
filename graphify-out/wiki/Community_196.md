@@ -1,6 +1,6 @@
 # Community 196
 
-> 51 nodes
+> 54 nodes
 
 ## Key Concepts
 
@@ -11,6 +11,7 @@
 - **midi_ring_logic.cpp** (17 connections) — `tests/midi_ring_logic.cpp`
 - **TtLan** (14 connections) — `src/headless/TtLan.hpp`
 - **TtLan.cpp** (14 connections) — `src/headless/TtLan.cpp`
+- **MidiRing.hpp** (12 connections) — `src/net/MidiRing.hpp`
 - **Socket.hpp** (11 connections) — `src/net/Socket.hpp`
 - **fcntl** (10 connections)
 - **tcpConnect()** (8 connections) — `src/net/Socket.cpp`
@@ -28,23 +29,22 @@
 - **.accept()** (4 connections) — `tests/hayes_modem_logic.cpp`
 - **setBlocking()** (4 connections) — `src/net/Socket.cpp`
 - **FujiNet retiré : NeoST n'émule plus que du matériel qui a existé (2026-08-22)** (4 connections) — `CHANGELOG.md`
-- **Scc** (3 connections) — `src/headless/TtLan.hpp`
-- *... and 26 more nodes in this community*
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 96](Community_96.md) (18 shared connections)
+- [Community 67](Community_67.md) (29 shared connections)
+- [Community 40](Community_40.md) (16 shared connections)
 - [Community 899](Community_899.md) (14 shared connections)
-- [Community 40](Community_40.md) (12 shared connections)
-- [Community 349](Community_349.md) (10 shared connections)
-- [Community 67](Community_67.md) (6 shared connections)
+- [Community 349](Community_349.md) (7 shared connections)
 - [Community 155](Community_155.md) (5 shared connections)
-- [Community 204](Community_204.md) (5 shared connections)
+- [Community 215](Community_215.md) (5 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
 - [Community 695](Community_695.md) (4 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 120](Community_120.md) (2 shared connections)
+- [Community 120](Community_120.md) (3 shared connections)
+- [Community 459](Community_459.md) (3 shared connections)
+- [Community 227](Community_227.md) (2 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,6 +52,7 @@
 - `src/headless/TtLan.cpp`
 - `src/headless/TtLan.hpp`
 - `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
 - `src/net/Socket.cpp`
 - `src/net/Socket.hpp`
 - `tests/hayes_modem_logic.cpp`
@@ -59,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 186 (93%)
-- INFERRED: 14 (7%)
+- EXTRACTED: 195 (92%)
+- INFERRED: 16 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

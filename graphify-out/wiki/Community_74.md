@@ -1,6 +1,6 @@
 # Community 74
 
-> 42 nodes
+> 44 nodes
 
 ## Key Concepts
 
@@ -11,9 +11,11 @@
 - **Lzma2Dec_DecodeToDic()** (13 connections) — `extern/lzma/Lzma2Dec.c`
 - **CLzmaDec** (13 connections)
 - **LzmaDec_Allocate()** (11 connections) — `extern/lzma/LzmaDec.c`
+- **SzDecodeLzma2()** (10 connections) — `extern/lzma/7zDec.c`
 - **Lzma2Decode()** (10 connections) — `extern/lzma/Lzma2Dec.c`
 - **LzmaDec_AllocateProbs()** (10 connections) — `extern/lzma/LzmaDec.c`
 - **LzmaDecode()** (10 connections) — `extern/lzma/LzmaDec.c`
+- **lzmaAloneRange()** (10 connections) — `src/util/WorkstationStarter.cpp`
 - **Byte** (9 connections)
 - **Lzma2Dec_AllocateProbs()** (8 connections) — `extern/lzma/Lzma2Dec.c`
 - **Lzma2Dec_DecodeToBuf()** (8 connections) — `extern/lzma/Lzma2Dec.c`
@@ -27,34 +29,33 @@
 - **Lzma2Dec_Parse()** (6 connections) — `extern/lzma/Lzma2Dec.c`
 - **LzmaDec_Free()** (6 connections) — `extern/lzma/LzmaDec.c`
 - **LzmaProps_Decode()** (6 connections) — `extern/lzma/LzmaDec.c`
-- **Lzma2Dec_Init()** (5 connections) — `extern/lzma/Lzma2Dec.c`
-- **Lzma2Dec_UpdateState()** (5 connections) — `extern/lzma/Lzma2Dec.c`
-- *... and 17 more nodes in this community*
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 356](Community_356.md) (16 shared connections)
-- [Community 164](Community_164.md) (14 shared connections)
+- [Community 356](Community_356.md) (19 shared connections)
+- [Community 164](Community_164.md) (15 shared connections)
 - [Community 285](Community_285.md) (9 shared connections)
+- [Community 101](Community_101.md) (6 shared connections)
+- [Community 142](Community_142.md) (5 shared connections)
 - [Community 123](Community_123.md) (5 shared connections)
-- [Community 142](Community_142.md) (4 shared connections)
-- [Community 305](Community_305.md) (4 shared connections)
-- [Community 101](Community_101.md) (4 shared connections)
 - [Community 617](Community_617.md) (2 shared connections)
-- [Community 729](Community_729.md) (2 shared connections)
-- [Community 96](Community_96.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
 - [Community 263](Community_263.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
+- `extern/lzma/7zDec.c`
 - `extern/lzma/7zTypes.h`
 - `extern/lzma/Lzma2Dec.c`
 - `extern/lzma/LzmaDec.c`
+- `src/util/WorkstationStarter.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 172 (92%)
-- INFERRED: 14 (8%)
+- EXTRACTED: 182 (92%)
+- INFERRED: 15 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

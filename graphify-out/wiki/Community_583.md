@@ -1,38 +1,38 @@
 # Community 583
 
-> 11 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **stx_sector_rewrite_logic.cpp** (17 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **testStxSectorRewrite()** (7 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **main()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **failures** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **Paquet Android** (14 connections) — `packaging/android/README.md`
+- **Le menu, décalqué de la borne** (3 connections) — `packaging/android/README.md`
+- **Ce que c'est (et ce que ce n'est pas)** (1 connections) — `packaging/android/README.md`
+- **Construire** (1 connections) — `packaging/android/README.md`
+- **Données embarquées, et la licence** (1 connections) — `packaging/android/README.md`
+- **Essayer sur l'émulateur Android** (1 connections) — `packaging/android/README.md`
+- **Mises à jour de l'APK et données déballées** (1 connections) — `packaging/android/README.md`
+- **Où mettre ses disquettes** (1 connections) — `packaging/android/README.md`
+- **Pages de 16 Ko (Android 15)** (1 connections) — `packaging/android/README.md`
+- **Reste à faire** (1 connections) — `packaging/android/README.md`
+- **Signature** (1 connections) — `packaging/android/README.md`
+- **Trois pièges rencontrés** (1 connections) — `packaging/android/README.md`
+- **Voir le menu sans téléphone** (1 connections) — `packaging/android/README.md`
+- **Vérifier sans appareil** (1 connections) — `packaging/android/README.md`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (7 shared connections)
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 72](Community_72.md) (2 shared connections)
-- [Community 96](Community_96.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 259](Community_259.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_sector_rewrite_logic.cpp`
+- `packaging/android/README.md`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 15 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

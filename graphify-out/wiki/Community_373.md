@@ -1,61 +1,52 @@
 # Community 373
 
-> 31 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **DriveSound** (29 connections) — `src/audio/DriveSound.hpp`
-- **FdcSound** (13 connections) — `src/io/Fdc.hpp`
-- **.init()** (7 connections) — `src/audio/DriveSound.hpp`
-- **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.shutdown()** (4 connections) — `src/audio/DriveSound.hpp`
-- **.setGain()** (2 connections) — `src/audio/DriveSound.hpp`
-- **.setMotor()** (2 connections) — `src/audio/DriveSound.hpp`
-- **.setSpeed()** (2 connections) — `src/audio/DriveSound.hpp`
-- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
-- **.~DriveSound()** (2 connections) — `src/audio/DriveSound.hpp`
-- **.DriveSound()** (1 connections) — `src/audio/DriveSound.hpp`
-- **.operator=()** (1 connections) — `src/audio/DriveSound.hpp`
-- **string** (1 connections)
-- **array** (1 connections)
-- **atomic** (1 connections)
-- **device_** (1 connections) — `src/audio/DriveSound.hpp`
-- **enabled_** (1 connections) — `src/audio/DriveSound.hpp`
-- **events_** (1 connections) — `src/audio/DriveSound.hpp`
-- **gain_** (1 connections) — `src/audio/DriveSound.hpp`
-- **kEventCapacity** (1 connections) — `src/audio/DriveSound.hpp`
-- **mixer_** (1 connections) — `src/audio/DriveSound.hpp`
-- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
-- **read_** (1 connections) — `src/audio/DriveSound.hpp`
-- **silent_** (1 connections) — `src/audio/DriveSound.hpp`
-- **speed_** (1 connections) — `src/audio/DriveSound.hpp`
-- *... and 6 more nodes in this community*
+- **FetchCases** (16 connections) — `tools/check_fetch_disk.py`
+- **fetch_disk.py** (16 connections) — `tools/fetch_disk.py`
+- **.fetch()** (10 connections) — `tools/check_fetch_disk.py`
+- **download()** (9 connections) — `tools/fetch_disk.py`
+- **main()** (6 connections) — `tools/fetch_disk.py`
+- **zip_of()** (5 connections) — `tools/check_fetch_disk.py`
+- **candidate_links()** (5 connections) — `tools/fetch_disk.py`
+- **find_download_links()** (5 connections) — `tools/fetch_disk.py`
+- **is_direct_link()** (4 connections) — `tools/fetch_disk.py`
+- **.test_existing_image_is_never_overwritten()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_member_paths_stay_in_the_destination()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_namesakes_in_one_archive_are_both_kept()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_oversized_member_is_not_extracted()** (3 connections) — `tools/check_fetch_disk.py`
+- **image_name()** (3 connections) — `tools/fetch_disk.py`
+- **is_http()** (3 connections) — `tools/fetch_disk.py`
+- **write_new()** (3 connections) — `tools/fetch_disk.py`
+- **.test_content_disposition_names_the_image()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_direct_image_does_not_overwrite()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_direct_link_with_query_is_direct()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_error_page_is_not_saved_as_a_disk()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_local_file_urls_are_refused()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_oversized_download_is_refused()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_page_links_keep_http_only()** (2 connections) — `tools/check_fetch_disk.py`
+- **urllib_parse** (2 connections)
+- **.setUp()** (1 connections) — `tools/check_fetch_disk.py`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 177](Community_177.md) (5 shared connections)
-- [Community 48](Community_48.md) (4 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 154](Community_154.md) (1 shared connections)
-- [Community 802](Community_802.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 23](Community_23.md) (9 shared connections)
+- [Community 49](Community_49.md) (3 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.cpp`
-- `src/audio/DriveSound.hpp`
-- `src/io/Fdc.hpp`
+- `tools/check_fetch_disk.py`
+- `tools/fetch_disk.py`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (77%)
-- INFERRED: 13 (23%)
+- EXTRACTED: 68 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

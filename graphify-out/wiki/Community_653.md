@@ -4,37 +4,31 @@
 
 ## Key Concepts
 
-- **WrittenTrack.hpp** (11 connections) — `src/io/WrittenTrack.hpp`
-- **decode()** (8 connections) — `src/io/WrittenTrack.cpp`
-- **WrittenTrack.cpp** (8 connections) — `src/io/WrittenTrack.cpp`
-- **parseReadback()** (5 connections) — `src/io/WrittenTrack.cpp`
-- **readback()** (5 connections) — `src/io/WrittenTrack.cpp`
-- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
-- **vector** (4 connections)
-- **Sector** (4 connections)
-- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
-- **isDataMark()** (2 connections) — `src/io/WrittenTrack.hpp`
-- **isIdMark()** (2 connections) — `src/io/WrittenTrack.hpp`
+- **Options** (13 connections) — `src/gui/PaintFiles.cpp`
+- **crop** (1 connections) — `src/gui/PaintFiles.cpp`
+- **dither** (1 connections) — `src/gui/PaintFiles.cpp`
+- **optimize** (1 connections) — `src/gui/PaintFiles.cpp`
+- **planes** (1 connections) — `src/gui/PaintFiles.cpp`
+- **spc** (1 connections) — `src/gui/PaintFiles.cpp`
+- **spectrum** (1 connections) — `src/gui/PaintFiles.cpp`
+- **ste** (1 connections) — `src/gui/PaintFiles.cpp`
+- **x** (1 connections) — `src/gui/PaintFiles.cpp`
+- **y** (1 connections) — `src/gui/PaintFiles.cpp`
+- **zoom** (1 connections) — `src/gui/PaintFiles.cpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 349](Community_349.md) (2 shared connections)
+- [Community 289](Community_289.md) (2 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
-- [Community 461](Community_461.md) (1 shared connections)
-- [Community 302](Community_302.md) (1 shared connections)
-- [Community 487](Community_487.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/WrittenTrack.cpp`
-- `src/io/WrittenTrack.hpp`
+- `src/gui/PaintFiles.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (91%)
-- INFERRED: 3 (9%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

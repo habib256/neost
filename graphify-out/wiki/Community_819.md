@@ -4,26 +4,24 @@
 
 ## Key Concepts
 
-- **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
-- **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
-- **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
-- **function** (1 connections)
+- **Steem SSE, second témoin** (5 connections) — `docs/STEEM_DIVERGENCES.md`
+- **Corrigé dans NeoST** (1 connections) — `docs/STEEM_DIVERGENCES.md`
+- **À instruire** (1 connections) — `docs/STEEM_DIVERGENCES.md`
+- **Écarté** (1 connections) — `docs/STEEM_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 65](Community_65.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 325](Community_325.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `docs/STEEM_DIVERGENCES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (62%)
-- INFERRED: 3 (38%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

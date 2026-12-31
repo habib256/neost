@@ -1,25 +1,24 @@
 # Community 881
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **MenuKey** (4 connections) — `src/android/AndroidMenu.hpp`
-- **click** (1 connections) — `src/android/AndroidMenu.hpp`
-- **label** (1 connections) — `src/android/AndroidMenu.hpp`
-- **scancode** (1 connections) — `src/android/AndroidMenu.hpp`
+- **PrecSave** (5 connections) — `src/io/SoftFloatFpsp.hpp`
+- **mode** (1 connections) — `src/io/SoftFloatFpsp.hpp`
+- **prec** (1 connections) — `src/io/SoftFloatFpsp.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 183](Community_183.md) (3 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.hpp`
+- `src/io/SoftFloatFpsp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

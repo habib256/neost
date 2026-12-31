@@ -1,62 +1,61 @@
 # Community 230
 
-> 40 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **testBareBus()** (24 connections) — `tests/heatmap_logic.cpp`
-- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
-- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
-- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
-- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
-- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
-- **.setHeatSink()** (8 connections) — `src/core/Bus.hpp`
-- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
-- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
-- **.epoch()** (7 connections) — `src/core/HeatMap.hpp`
-- **.desktopLineABase_()** (6 connections) — `src/core/Machine.hpp`
-- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
-- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
-- **.mmuFastLimitNow()** (5 connections) — `src/core/Bus.hpp`
-- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
-- **.cpuFastLimitNow()** (4 connections) — `src/core/Bus.hpp`
-- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
-- **check()** (4 connections) — `tests/heatmap_logic.cpp`
-- **program()** (3 connections) — `tests/heatmap_logic.cpp`
-- **vector** (3 connections)
-- **R** (3 connections) — `tests/heatmap_logic.cpp`
-- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
-- **size_t** (2 connections)
-- *... and 15 more nodes in this community*
+- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
+- **.firmwareEventTime()** (18 connections) — `src/io/Ikbd.hpp`
+- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::bootRom()** (11 connections) — `src/io/Ikbd.cpp`
+- **.pushRxDelayed()** (10 connections) — `src/io/Ikbd.hpp`
+- **.trace()** (9 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onRxDeliver()** (9 connections) — `src/io/Ikbd.cpp`
+- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onResetResponse()** (8 connections) — `src/io/Ikbd.cpp`
+- **.runMcu()** (7 connections) — `src/io/Ikbd.hpp`
+- **.selectMouseMode()** (6 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
+- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
+- **.statusReply()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::sciFramingError()** (5 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::startAutoSend()** (5 connections) — `src/io/Ikbd.cpp`
+- **.resetJoyDebounce()** (4 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::mcuLineLow()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::mcuMouse()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **.outputBlocked()** (4 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::receiveMcu()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **.syncMouseMode()** (4 connections) — `src/io/Ikbd.hpp`
+- **.receiveMcu()** (3 connections) — `src/io/Ikbd.hpp`
+- **.startAutoSend()** (3 connections) — `src/io/Ikbd.hpp`
+- **.stopJoystickSampling()** (3 connections) — `src/io/Ikbd.hpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 221](Community_221.md) (13 shared connections)
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 14](Community_14.md) (7 shared connections)
-- [Community 18](Community_18.md) (7 shared connections)
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 468](Community_468.md) (1 shared connections)
-- [Community 383](Community_383.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
+- [Community 195](Community_195.md) (36 shared connections)
+- [Community 7](Community_7.md) (33 shared connections)
+- [Community 6](Community_6.md) (15 shared connections)
+- [Community 104](Community_104.md) (3 shared connections)
+- [Community 593](Community_593.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 579](Community_579.md) (2 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
+- [Community 661](Community_661.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 454](Community_454.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/HeatMap.hpp`
-- `src/core/Machine.hpp`
-- `tests/heatmap_logic.cpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/IkbdMcu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 76 (61%)
-- INFERRED: 49 (39%)
+- EXTRACTED: 117 (75%)
+- INFERRED: 40 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

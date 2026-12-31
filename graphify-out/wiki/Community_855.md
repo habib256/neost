@@ -1,17 +1,29 @@
 # Community 855
 
-> 4 nodes
+> 12 nodes
 
 ## Key Concepts
 
+- **stx_data_crc_write_logic.cpp** (16 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **writeStx()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
 - **Checks** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **testStxDataCrcWrite()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **crc16()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **main()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
 - **.equal()** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **initializer_list** (1 connections)
+- **path** (1 connections)
+- **vector** (1 connections)
 - **count** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
 - **failures** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 899](Community_899.md) (6 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
+- [Community 436](Community_436.md) (1 shared connections)
 
 ## Source Files
 
@@ -19,8 +31,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

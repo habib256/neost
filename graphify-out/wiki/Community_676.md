@@ -1,33 +1,50 @@
 # Community 676
 
-> 17 nodes
+> 32 nodes
 
 ## Key Concepts
 
+- **StxImage.cpp** (59 connections) — `src/io/StxImage.cpp`
 - **vector** (13 connections)
+- **.parse()** (12 connections) — `src/io/StxImage.hpp`
 - **.replaceSttTrack()** (10 connections) — `src/io/StxImage.hpp`
 - **.writeSttSector()** (10 connections) — `src/io/StxImage.hpp`
+- **.hasSttSignature()** (8 connections) — `src/io/StxImage.hpp`
 - **SttField** (7 connections) — `src/io/StxImage.cpp`
 - **.writeSttTrack()** (7 connections) — `src/io/StxImage.hpp`
 - **.isStt()** (6 connections) — `src/io/StxImage.hpp`
+- **rd16le()** (6 connections) — `src/io/StxImage.cpp`
 - **sttRecord()** (6 connections) — `src/io/StxImage.cpp`
+- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
+- **.copyBaseTo()** (5 connections) — `src/io/StxImage.hpp`
 - **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
+- **StxImage::parseStt()** (5 connections) — `src/io/StxImage.cpp`
+- **crc16()** (5 connections) — `src/io/StxImage.cpp`
 - **sttDataField()** (5 connections) — `src/io/StxImage.cpp`
 - **sttTrackFromTable()** (5 connections) — `src/io/StxImage.cpp`
+- **data** (5 connections) — `src/io/StxImage.cpp`
+- **.matchesHostOverlay()** (4 connections) — `src/io/StxImage.hpp`
+- **StxImage::sides()** (4 connections) — `src/io/StxImage.cpp`
+- **StxImage::tracksPerSide()** (4 connections) — `src/io/StxImage.cpp`
 - **put16le()** (4 connections) — `src/io/StxImage.cpp`
-- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
-- **put32le()** (3 connections) — `src/io/StxImage.cpp`
-- **wr16be()** (3 connections) — `src/io/StxImage.cpp`
-- **data** (2 connections) — `src/io/StxImage.hpp`
-- **array** (1 connections)
-- **id** (1 connections) — `src/io/StxImage.cpp`
+- **rd32le()** (4 connections) — `src/io/StxImage.cpp`
+- **sttMatches()** (4 connections) — `src/io/StxImage.cpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 461](Community_461.md) (19 shared connections)
-- [Community 102](Community_102.md) (6 shared connections)
-- [Community 898](Community_898.md) (4 shared connections)
-- [Community 919](Community_919.md) (1 shared connections)
+- [Community 461](Community_461.md) (22 shared connections)
+- [Community 102](Community_102.md) (11 shared connections)
+- [Community 919](Community_919.md) (7 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 357](Community_357.md) (1 shared connections)
+- [Community 302](Community_302.md) (1 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
+- [Community 235](Community_235.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 824](Community_824.md) (1 shared connections)
 
 ## Source Files
 
@@ -36,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 53 (87%)
-- INFERRED: 8 (13%)
+- EXTRACTED: 121 (86%)
+- INFERRED: 20 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

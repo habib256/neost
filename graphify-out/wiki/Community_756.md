@@ -1,33 +1,28 @@
 # Community 756
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **run()** (10 connections) — `tests/blitter_share_gap_logic.cpp`
-- **Slice** (5 connections) — `tests/blitter_share_gap_logic.cpp`
-- **testBlitterShareGap()** (3 connections) — `tests/blitter_share_gap_logic.cpp`
-- **vector** (1 connections)
-- **accesses** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- **last** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- **start** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **Op** (6 connections) — `src/io/FpuTiming.hpp`
+- **opOf()** (3 connections) — `src/io/FpuTiming.hpp`
+- **dyadic** (1 connections) — `src/io/FpuTiming.hpp`
+- **infinity** (1 connections) — `src/io/FpuTiming.hpp`
+- **total** (1 connections) — `src/io/FpuTiming.hpp`
+- **zero** (1 connections) — `src/io/FpuTiming.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 364](Community_364.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/blitter_share_gap_logic.cpp`
+- `src/io/FpuTiming.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (67%)
-- INFERRED: 5 (33%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

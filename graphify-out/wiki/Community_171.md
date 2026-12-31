@@ -1,69 +1,66 @@
 # Community 171
 
-> 43 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **.geometry()** (29 connections) — `src/core/Shifter.hpp`
-- **.read8()** (16 connections) — `src/core/Shifter.hpp`
-- **lineLenAttrEnv()** (15 connections) — `src/core/ShifterInternal.hpp`
-- **.nativeTiming()** (13 connections) — `src/core/Shifter.hpp`
 - **Refermés** (12 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.videoCounter()** (9 connections) — `src/core/Shifter.hpp`
-- **.geometryFor()** (7 connections) — `src/core/Shifter.hpp`
-- **envFlag()** (7 connections) — `src/core/ShifterInternal.hpp`
-- **A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28)** (7 connections) — `CHANGELOG.md`
-- **Bug hunt multi-agents (2026-07-29)** (7 connections) — `CHANGELOG.md`
-- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
-- **Shifter::timerBFrameCycleForLine()** (6 connections) — `src/core/VideoGlue.cpp`
-- **Mode** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
-- **.frameTimingChanged()** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::geometry()** (5 connections) — `src/core/Shifter.cpp`
+- **.finishFrame()** (8 connections) — `src/core/Shifter.hpp`
+- **.writeShifterRes()** (8 connections) — `src/core/Shifter.hpp`
+- **2. Vidéo (GLUE, MMU, Shifter) — `Shifter.cpp`, `VideoGlue.cpp`, `VideoCounter.cpp` ↔ `video.c`, `spec512.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.updateGlueRes()** (7 connections) — `src/core/Shifter.hpp`
+- **VideoGlue::replayGlue()** (7 connections) — `src/core/VideoGlue.cpp`
+- **Écarts ouverts** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.recordSyncWrite()** (6 connections) — `src/core/Shifter.hpp`
+- **.updateGlueState()** (6 connections) — `src/core/Shifter.hpp`
+- **VideoGlue::liveGlueCatchUp()** (6 connections) — `src/core/VideoGlue.cpp`
+- **.renderGlueFrame()** (5 connections) — `src/core/Shifter.hpp`
 - **.liveLineLength()** (5 connections) — `src/core/Shifter.hpp`
-- **.syncCpuBus()** (4 connections) — `src/core/Shifter.hpp`
-- **Shifter::lineLenEnv()** (4 connections) — `src/core/Shifter.cpp`
-- **Shifter::lineStoppedOver()** (4 connections) — `src/core/VideoGlue.cpp`
-- **Shifter::paletteChangedInDisplay()** (4 connections) — `src/core/Shifter.cpp`
-- **Shifter::paletteChangedMidLine()** (4 connections) — `src/core/Shifter.cpp`
-- **Shifter::realLinePos()** (4 connections) — `src/core/VideoGlue.cpp`
-- **Shifter::renderLineStart()** (4 connections) — `src/core/ShifterMixed.cpp`
-- **Shifter::updateRasterWindow()** (4 connections) — `src/core/VideoCounter.cpp`
-- *... and 18 more nodes in this community*
+- **P3 — Comportement / protocole (IRQ, registres, resets)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **2. Vidéo / Shifter / Glue (video.c, spec512.c, conv_st.c)** (5 connections) — `docs/HATARI_MAPPING.md`
+- **.writeVideoCounterByte()** (4 connections) — `src/core/Shifter.hpp`
+- **.startHBL()** (4 connections) — `src/core/Shifter.hpp`
+- **glueLineLenFor()** (4 connections) — `src/core/VideoGlue.cpp`
+- **Écarts voulus — ne pas réaligner** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Synchronisation CPU dans Vector Rally et Obsession** (4 connections) — `docs/LIBRETRO.md`
+- **.lineStoppedOver()** (3 connections) — `src/core/Shifter.hpp`
+- **.detectPhaseScroll()** (3 connections) — `src/core/Shifter.hpp`
+- **Cycle 8 (2026-12-05) — STE, Mega STE et WS2 : la ligne stabilisée en haute résolution seule** (3 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Fin de trame du Shifter dans Vector Rally** (3 connections) — `docs/LIBRETRO.md`
+- **.restartVideoCounter()** (2 connections) — `src/core/Shifter.hpp`
+- **.read()** (2 connections) — `src/core/Shifter.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (24 shared connections)
-- [Community 125](Community_125.md) (16 shared connections)
-- [Community 95](Community_95.md) (16 shared connections)
-- [Community 757](Community_757.md) (15 shared connections)
-- [Community 382](Community_382.md) (7 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
-- [Community 377](Community_377.md) (3 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 396](Community_396.md) (3 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 95](Community_95.md) (13 shared connections)
+- [Community 5](Community_5.md) (11 shared connections)
+- [Community 396](Community_396.md) (8 shared connections)
+- [Community 325](Community_325.md) (4 shared connections)
+- [Community 382](Community_382.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 272](Community_272.md) (2 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/CLOSURE_CHANTIER.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- `src/core/Bus.hpp`
-- `src/core/Shifter.cpp`
+- `docs/HATARI_MAPPING.md`
+- `docs/LIBRETRO.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 - `src/core/Shifter.hpp`
-- `src/core/ShifterInternal.hpp`
-- `src/core/ShifterMixed.cpp`
-- `src/core/VideoCounter.cpp`
 - `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 106 (61%)
-- INFERRED: 67 (39%)
+- EXTRACTED: 37 (37%)
+- INFERRED: 62 (63%)
 - AMBIGUOUS: 0 (0%)
 
 ---

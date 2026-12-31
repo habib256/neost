@@ -1,11 +1,10 @@
 # Community 496
 
-> 23 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **Timing** (23 connections) — `src/core/VideoGlue.hpp`
-- **timing()** (4 connections) — `src/core/VideoGlue.hpp`
 - **stTiming()** (2 connections) — `src/core/VideoGlue.hpp`
 - **Hbl_Pos_Hi** (1 connections) — `src/core/VideoGlue.hpp`
 - **Hbl_Pos_Low_50** (1 connections) — `src/core/VideoGlue.hpp`
@@ -30,9 +29,8 @@
 
 ## Relationships
 
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
 
 ## Source Files
 
@@ -40,8 +38,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 25 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 24 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

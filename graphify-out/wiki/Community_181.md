@@ -38,10 +38,9 @@
 - [Community 491](Community_491.md) (4 shared connections)
 - [Community 619](Community_619.md) (4 shared connections)
 - [Community 360](Community_360.md) (3 shared connections)
+- [Community 504](Community_504.md) (3 shared connections)
 - [Community 673](Community_673.md) (2 shared connections)
-- [Community 883](Community_883.md) (2 shared connections)
 - [Community 726](Community_726.md) (1 shared connections)
-- [Community 504](Community_504.md) (1 shared connections)
 - [Community 398](Community_398.md) (1 shared connections)
 
 ## Source Files

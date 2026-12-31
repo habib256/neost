@@ -4,28 +4,24 @@
 
 ## Key Concepts
 
-- **VideoRecorder::run()** (9 connections) — `src/gui/VideoRecorder.cpp`
-- **.audio()** (6 connections) — `src/util/AviWriter.hpp`
-- **.isOpen()** (3 connections) — `src/util/AviWriter.hpp`
-- **.bytes()** (2 connections) — `src/util/AviWriter.hpp`
+- **Disque SCSI** (5 connections) — `docs/TT_BRINGUP.md`
+- **Commandes et messages de la cible** (1 connections) — `docs/TT_BRINGUP.md`
+- **Lecteur de CD-ROM** (1 connections) — `docs/TT_BRINGUP.md`
+- **Registre de contrôle du DMAC et cibles multiples** (1 connections) — `docs/TT_BRINGUP.md`
 
 ## Relationships
 
-- [Community 325](Community_325.md) (5 shared connections)
-- [Community 666](Community_666.md) (3 shared connections)
-- [Community 140](Community_140.md) (2 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
+- [Community 286](Community_286.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/VideoRecorder.cpp`
-- `src/util/AviWriter.hpp`
+- `docs/TT_BRINGUP.md`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (50%)
-- INFERRED: 8 (50%)
+- EXTRACTED: 4 (80%)
+- INFERRED: 1 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,13 +1,18 @@
 # Community 4
 
-> 28 nodes
+> 83 nodes
 
 ## Key Concepts
 
+- **FloppyCompatibility** (29 connections) — `src/gui/MediaPages.hpp`
 - **drawDiskLibraryPage()** (22 connections) — `src/gui/MediaPages.cpp`
+- **LibraryEntry** (17 connections) — `src/gui/MediaPages.cpp`
+- **LibraryDrive** (15 connections) — `src/gui/MediaPages.cpp`
 - **scanLibrary()** (15 connections) — `src/gui/MediaPages.cpp`
 - **string** (14 connections)
 - **drawHardDiskPage()** (12 connections) — `src/gui/MediaPages.cpp`
+- **GameSetup** (11 connections) — `src/gui/MediaPages.hpp`
+- **LibraryMedia** (10 connections) — `src/gui/MediaPages.cpp`
 - **findFloppyCompatibility()** (9 connections) — `src/gui/MediaPages.cpp`
 - **path** (9 connections) — `src/gui/MediaPages.cpp`
 - **floppyProfileRom()** (7 connections) — `src/gui/MediaPages.cpp`
@@ -24,38 +29,33 @@
 - **hardDiskImageExtension()** (4 connections) — `src/gui/MediaPages.cpp`
 - **matchingFloppyGames()** (4 connections) — `src/gui/MediaPages.cpp`
 - **string_view** (4 connections)
-- **ConfigUi** (4 connections)
-- **pathEntryRow()** (3 connections) — `src/gui/MediaPages.cpp`
-- **forgetMediaPicture()** (3 connections) — `src/gui/StateSlots.cpp`
-- **vector** (2 connections)
-- **LibraryDirs** (2 connections) — `src/gui/MediaPages.cpp`
-- *... and 3 more nodes in this community*
+- *... and 58 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (20 shared connections)
-- [Community 541](Community_541.md) (6 shared connections)
-- [Community 751](Community_751.md) (5 shared connections)
-- [Community 177](Community_177.md) (5 shared connections)
-- [Community 61](Community_61.md) (4 shared connections)
-- [Community 41](Community_41.md) (4 shared connections)
-- [Community 467](Community_467.md) (3 shared connections)
-- [Community 641](Community_641.md) (3 shared connections)
+- [Community 67](Community_67.md) (25 shared connections)
+- [Community 61](Community_61.md) (8 shared connections)
+- [Community 541](Community_541.md) (7 shared connections)
+- [Community 177](Community_177.md) (4 shared connections)
+- [Community 300](Community_300.md) (3 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
+- [Community 371](Community_371.md) (2 shared connections)
 - [Community 548](Community_548.md) (2 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 - [Community 129](Community_129.md) (1 shared connections)
 - [Community 683](Community_683.md) (1 shared connections)
-- [Community 300](Community_300.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/MediaPages.cpp`
-- `src/gui/StateSlots.cpp`
+- `src/gui/MediaPages.hpp`
 - `src/gui/UiCommon.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 88 (77%)
-- INFERRED: 26 (23%)
+- EXTRACTED: 153 (85%)
+- INFERRED: 27 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

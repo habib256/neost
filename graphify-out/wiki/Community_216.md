@@ -1,12 +1,13 @@
 # Community 216
 
-> 75 nodes
+> 76 nodes
 
 ## Key Concepts
 
 - **HeatMapHarness.cpp** (58 connections) — `src/gui/HeatMapHarness.cpp`
 - **expand()** (25 connections) — `src/gui/HeatMapHarness.cpp`
 - **logState()** (25 connections) — `src/gui/HeatMapHarness.cpp`
+- **FloppyCatalog.hpp** (13 connections) — `src/io/FloppyCatalog.hpp`
 - **string** (11 connections)
 - **App** (11 connections)
 - **HeatWindow** (11 connections)
@@ -28,20 +29,19 @@
 - **keyByName()** (4 connections) — `src/gui/HeatMapHarness.cpp`
 - **optCode()** (4 connections) — `src/gui/HeatMapHarness.cpp`
 - **outsidePoint()** (4 connections) — `src/gui/HeatMapHarness.cpp`
-- **postMods()** (4 connections) — `src/gui/HeatMapHarness.cpp`
-- *... and 50 more nodes in this community*
+- *... and 51 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (14 shared connections)
+- [Community 67](Community_67.md) (19 shared connections)
+- [Community 545](Community_545.md) (5 shared connections)
 - [Community 27](Community_27.md) (5 shared connections)
 - [Community 98](Community_98.md) (5 shared connections)
 - [Community 121](Community_121.md) (4 shared connections)
-- [Community 96](Community_96.md) (4 shared connections)
-- [Community 349](Community_349.md) (3 shared connections)
-- [Community 242](Community_242.md) (3 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 221](Community_221.md) (3 shared connections)
 - [Community 899](Community_899.md) (3 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
+- [Community 349](Community_349.md) (3 shared connections)
 - [Community 182](Community_182.md) (2 shared connections)
 - [Community 160](Community_160.md) (2 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 171 (87%)
-- INFERRED: 25 (13%)
+- EXTRACTED: 183 (88%)
+- INFERRED: 25 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

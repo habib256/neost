@@ -4,28 +4,31 @@
 
 ## Key Concepts
 
-- **.writeReg()** (6 connections) — `src/io/Isp1160.hpp`
-- **.hostReset()** (3 connections) — `src/io/Isp1160.hpp`
-- **.operational()** (3 connections) — `src/io/Isp1160.hpp`
-- **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
-- **.softReset()** (3 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
-- **Isp1160::softReset()** (3 connections) — `src/io/Isp1160.cpp`
+- **.peekMemory()** (7 connections) — `src/io/Nova.hpp`
+- **.planarAccess()** (6 connections) — `src/io/Nova.hpp`
+- **.readMemory()** (6 connections) — `src/io/Nova.hpp`
+- **.writeMemory()** (6 connections) — `src/io/Nova.hpp`
+- **.memoryOffset()** (5 connections) — `src/io/Nova.hpp`
+- **.readPlanes()** (5 connections) — `src/io/Nova.hpp`
+- **array** (1 connections)
 
 ## Relationships
 
-- [Community 45](Community_45.md) (7 shared connections)
-- [Community 446](Community_446.md) (5 shared connections)
+- [Community 587](Community_587.md) (6 shared connections)
+- [Community 670](Community_670.md) (5 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 693](Community_693.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Isp1160.cpp`
-- `src/io/Isp1160.hpp`
+- `src/io/Nova.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 12 (44%)
+- INFERRED: 15 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

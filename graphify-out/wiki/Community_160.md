@@ -1,6 +1,6 @@
 # Community 160
 
-> 72 nodes
+> 73 nodes
 
 ## Key Concepts
 
@@ -16,6 +16,7 @@
 - **Panel** (10 connections) — `src/gui/Panels.hpp`
 - **applyLayout()** (10 connections) — `src/gui/Panels.cpp`
 - **startUserLayouts()** (10 connections) — `src/gui/Panels.cpp`
+- **.count()** (9 connections) — `src/core/Rewind.hpp`
 - **Undo** (8 connections) — `src/gui/UserLayouts.hpp`
 - **.save()** (8 connections) — `src/gui/UserLayouts.hpp`
 - **applyUserLayout()** (8 connections) — `src/gui/Panels.cpp`
@@ -28,26 +29,26 @@
 - **.dasmViewOpen()** (7 connections) — `src/gui/App.hpp`
 - **.memViewOpen()** (7 connections) — `src/gui/App.hpp`
 - **deleteUserLayout()** (7 connections) — `src/gui/Panels.cpp`
-- **previousLayout()** (7 connections) — `src/gui/Panels.cpp`
-- *... and 47 more nodes in this community*
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (13 shared connections)
-- [Community 541](Community_541.md) (13 shared connections)
-- [Community 177](Community_177.md) (11 shared connections)
-- [Community 96](Community_96.md) (9 shared connections)
-- [Community 61](Community_61.md) (9 shared connections)
+- [Community 67](Community_67.md) (20 shared connections)
+- [Community 541](Community_541.md) (18 shared connections)
+- [Community 94](Community_94.md) (8 shared connections)
 - [Community 1](Community_1.md) (7 shared connections)
+- [Community 177](Community_177.md) (6 shared connections)
 - [Community 98](Community_98.md) (5 shared connections)
+- [Community 36](Community_36.md) (3 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
 - [Community 216](Community_216.md) (2 shared connections)
 - [Community 54](Community_54.md) (2 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 679](Community_679.md) (2 shared connections)
 - [Community 899](Community_899.md) (2 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/Rewind.hpp`
 - `src/gui/App.hpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/Panels.cpp`
@@ -57,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 193 (73%)
-- INFERRED: 71 (27%)
+- EXTRACTED: 195 (72%)
+- INFERRED: 76 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

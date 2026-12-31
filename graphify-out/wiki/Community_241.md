@@ -25,12 +25,12 @@
 - [Community 497](Community_497.md) (1 shared connections)
 - [Community 154](Community_154.md) (1 shared connections)
 - [Community 53](Community_53.md) (1 shared connections)
-- [Community 392](Community_392.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
 - [Community 499](Community_499.md) (1 shared connections)
 - [Community 196](Community_196.md) (1 shared connections)
 - [Community 191](Community_191.md) (1 shared connections)
 - [Community 753](Community_753.md) (1 shared connections)
-- [Community 283](Community_283.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 

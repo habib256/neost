@@ -1,6 +1,6 @@
 # Community 129
 
-> 74 nodes
+> 73 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **parseMsf()** (4 connections) — `src/io/CdImage.cpp`
 - **parseNum()** (4 connections) — `src/io/CdImage.cpp`
 - **words()** (4 connections) — `src/io/CdImage.cpp`
-- *... and 49 more nodes in this community*
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
 - [Community 53](Community_53.md) (38 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
 - [Community 349](Community_349.md) (2 shared connections)
 - [Community 593](Community_593.md) (2 shared connections)
 - [Community 548](Community_548.md) (2 shared connections)
-- [Community 96](Community_96.md) (2 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 714](Community_714.md) (1 shared connections)
 - [Community 64](Community_64.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
 - [Community 4](Community_4.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 906](Community_906.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 140 (79%)
-- INFERRED: 38 (21%)
+- EXTRACTED: 140 (80%)
+- INFERRED: 36 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

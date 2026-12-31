@@ -1,27 +1,25 @@
 # Community 840
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Dest** (6 connections) — `src/core/Crossbar.hpp`
-- **Dac** (1 connections) — `src/core/Crossbar.hpp`
-- **DmaRecord** (1 connections) — `src/core/Crossbar.hpp`
-- **DspRecv** (1 connections) — `src/core/Crossbar.hpp`
-- **ExtOut** (1 connections) — `src/core/Crossbar.hpp`
+- **FillStyle** (4 connections) — `src/gui/PaintEditor.cpp`
+- **Pattern** (2 connections)
+- **name** (1 connections) — `src/gui/PaintEditor.cpp`
+- **pattern** (1 connections) — `src/gui/PaintEditor.cpp`
 
 ## Relationships
 
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
+- [Community 182](Community_182.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `src/gui/PaintEditor.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

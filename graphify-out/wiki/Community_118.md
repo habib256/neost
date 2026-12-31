@@ -1,50 +1,64 @@
 # Community 118
 
-> 20 nodes
+> 69 nodes
 
 ## Key Concepts
 
-- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
-- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
-- **.playRefill()** (7 connections) — `src/core/Crossbar.hpp`
-- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
-- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
-- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
-- **.hsDspShift()** (6 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::reset()** (6 connections) — `src/core/Crossbar.cpp`
-- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
-- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
-- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::codecReset()** (3 connections) — `src/core/Crossbar.cpp`
-- **onSndint** (3 connections) — `src/core/Crossbar.hpp`
-- **onSoundint** (3 connections) — `src/core/Crossbar.hpp`
-- **.codecReset()** (2 connections) — `src/core/Crossbar.hpp`
-- **.reconfigure()** (2 connections) — `src/core/Crossbar.hpp`
-- **readByte** (2 connections) — `src/core/Crossbar.hpp`
-- **writeByte** (2 connections) — `src/core/Crossbar.hpp`
-- **Channel** (1 connections)
+- **MoiraExceptions_cpp.h** (29 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **StackFrame** (26 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **M68kException** (21 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **BusError** (16 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::execBusError()** (11 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **.peekInstr()** (9 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execAddressError()** (9 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **DoubleFault** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::processException()** (7 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **write** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **AddressError** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::execException()** (6 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::jumpToVector()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **willProcessFault()** (6 connections) — `extern/moira/Moira/MoiraInterface.h`
+- **Moira::shiftPendingCCR()** (5 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::writeStackFrame0000()** (5 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::writeStackFrame1011UAE()** (5 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **exception** (5 connections)
+- **Moira::move16()** (4 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
+- **Moira::rethrowA()** (4 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::rethrowD()** (4 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::undoPredecrement()** (4 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::writeStackFrame0111()** (4 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::writeStackFrame1000()** (4 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::writeStackFrameAEBE()** (4 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (20 shared connections)
-- [Community 319](Community_319.md) (19 shared connections)
-- [Community 518](Community_518.md) (2 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 218](Community_218.md) (1 shared connections)
+- [Community 2](Community_2.md) (29 shared connections)
+- [Community 112](Community_112.md) (11 shared connections)
+- [Community 16](Community_16.md) (11 shared connections)
+- [Community 26](Community_26.md) (10 shared connections)
+- [Community 8](Community_8.md) (6 shared connections)
+- [Community 864](Community_864.md) (3 shared connections)
+- [Community 391](Community_391.md) (3 shared connections)
+- [Community 303](Community_303.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 555](Community_555.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 0](Community_0.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraDataflow_cpp.h`
+- `extern/moira/Moira/MoiraExceptions_cpp.h`
+- `extern/moira/Moira/MoiraExec_cpp.h`
+- `extern/moira/Moira/MoiraInterface.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (49%)
-- INFERRED: 38 (51%)
+- EXTRACTED: 134 (75%)
+- INFERRED: 44 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 33
 
-> 220 nodes
+> 218 nodes
 
 ## Key Concepts
 
@@ -29,13 +29,14 @@
 - **Dsp56001::Core::dsp_macr_m_y1_x1_b()** (6 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::dsp_macr_m_y1_y0_a()** (6 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::dsp_macr_m_y1_y0_b()** (6 connections) — `src/io/Dsp56001Ops.cpp`
-- *... and 195 more nodes in this community*
+- *... and 193 more nodes in this community*
 
 ## Relationships
 
-- [Community 31](Community_31.md) (271 shared connections)
+- [Community 31](Community_31.md) (270 shared connections)
 - [Community 119](Community_119.md) (77 shared connections)
 - [Community 77](Community_77.md) (9 shared connections)
+- [Community 886](Community_886.md) (2 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
@@ -45,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 1132 (100%)
+- EXTRACTED: 1130 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

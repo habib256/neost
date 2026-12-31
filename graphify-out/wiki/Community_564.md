@@ -1,36 +1,44 @@
 # Community 564
 
-> 14 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **UnitView** (14 connections) — `src/io/FalconIde.hpp`
-- **command** (1 connections) — `src/io/FalconIde.hpp`
-- **count** (1 connections) — `src/io/FalconIde.hpp`
-- **cylHi** (1 connections) — `src/io/FalconIde.hpp`
-- **cylLo** (1 connections) — `src/io/FalconIde.hpp`
-- **error** (1 connections) — `src/io/FalconIde.hpp`
-- **feature** (1 connections) — `src/io/FalconIde.hpp`
-- **head** (1 connections) — `src/io/FalconIde.hpp`
-- **irq** (1 connections) — `src/io/FalconIde.hpp`
-- **lba** (1 connections) — `src/io/FalconIde.hpp`
-- **phase** (1 connections) — `src/io/FalconIde.hpp`
-- **remaining** (1 connections) — `src/io/FalconIde.hpp`
-- **sector** (1 connections) — `src/io/FalconIde.hpp`
-- **status** (1 connections) — `src/io/FalconIde.hpp`
+- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.data()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.dma()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **live** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 
 ## Relationships
 
-- [Community 64](Community_64.md) (1 shared connections)
+- [Community 158](Community_158.md) (4 shared connections)
+- [Community 593](Community_593.md) (3 shared connections)
+- [Community 302](Community_302.md) (2 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FalconIde.hpp`
+- `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (86%)
+- INFERRED: 5 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---
