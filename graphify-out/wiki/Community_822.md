@@ -1,28 +1,36 @@
 # Community 822
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Result** (6 connections) — `src/core/M68kAsm.hpp`
-- **string** (1 connections)
-- **vector** (1 connections)
-- **bytes** (1 connections) — `src/core/M68kAsm.hpp`
-- **error** (1 connections) — `src/core/M68kAsm.hpp`
-- **ok** (1 connections) — `src/core/M68kAsm.hpp`
+- **Rig** (8 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **.Rig()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **.vbl()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **.wprt()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **.video()** (2 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **unique_ptr** (1 connections)
+- **Machine** (1 connections)
+- **machine** (1 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/M68kAsm.hpp`
+- `tests/machine_fdc_media_vbl_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (53%)
+- INFERRED: 8 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

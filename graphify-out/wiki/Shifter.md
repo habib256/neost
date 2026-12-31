@@ -1,6 +1,6 @@
 # Shifter
 
-> God node · 342 connections · `src/core/Shifter.hpp`
+> God node · 343 connections · `src/core/Shifter.hpp`
 
 **Community:** [Community 5](Community_5.md)
 
@@ -44,8 +44,8 @@
 - .geometry() `EXTRACTED`
 - .hasNativeFrame() `EXTRACTED`
 - .width() `EXTRACTED`
-- Shifter::renderGlueFrame() `EXTRACTED`
 - .height() `EXTRACTED`
+- Shifter::renderGlueFrame() `EXTRACTED`
 - Shifter::endVideoLine() `EXTRACTED`
 - .wakestate() `EXTRACTED`
 - .pixels() `EXTRACTED`
@@ -60,7 +60,7 @@
 - Shifter::beginFrame() `EXTRACTED`
 - .serializeVidelFrame() `EXTRACTED`
 - .rowPalettes() `EXTRACTED`
-- *…and 181 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 182 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - appInit() `INFERRED`

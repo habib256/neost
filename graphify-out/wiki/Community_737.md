@@ -1,27 +1,32 @@
 # Community 737
 
-> 6 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
-- **time_point** (2 connections)
-- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **Bytes** (8 connections) — `tests/debugger_tools_logic.cpp`
+- **.u8()** (3 connections) — `tests/debugger_tools_logic.cpp`
+- **.u16()** (3 connections) — `tests/debugger_tools_logic.cpp`
+- **makeElf()** (3 connections) — `tests/debugger_tools_logic.cpp`
+- **.u32()** (2 connections) — `tests/debugger_tools_logic.cpp`
+- **.str()** (2 connections) — `tests/debugger_tools_logic.cpp`
+- **.put32()** (2 connections) — `tests/debugger_tools_logic.cpp`
+- **vector** (2 connections)
+- **size_t** (1 connections)
+- **v** (1 connections) — `tests/debugger_tools_logic.cpp`
 
 ## Relationships
 
-- [Community 44](Community_44.md) (2 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.hpp`
+- `tests/debugger_tools_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

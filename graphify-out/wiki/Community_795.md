@@ -1,42 +1,38 @@
 # Community 795
 
-> 13 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
-- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
-- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
-- **path** (8 connections)
-- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
-- **get()** (4 connections) — `tests/gemdos_content_logic.cpp`
-- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
+- **BusMemory** (10 connections) — `src/core/PaintModel.hpp`
+- **.write()** (8 connections) — `src/core/PaintModel.hpp`
+- **Bus** (3 connections) — `src/core/PaintModel.hpp`
+- **Cpu68k** (3 connections) — `src/core/PaintModel.hpp`
+- **.read()** (3 connections) — `src/core/PaintModel.hpp`
+- **.BusMemory()** (3 connections) — `src/core/PaintModel.hpp`
+- **.flushed()** (1 connections) — `src/core/PaintModel.hpp`
+- **cpu_** (1 connections) — `src/core/PaintModel.hpp`
 
 ## Relationships
 
-- [Community 430](Community_430.md) (20 shared connections)
-- [Community 67](Community_67.md) (10 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 714](Community_714.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 369](Community_369.md) (2 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 349](Community_349.md) (3 shared connections)
+- [Community 287](Community_287.md) (3 shared connections)
+- [Community 587](Community_587.md) (2 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_content_logic.cpp`
+- `src/core/PaintModel.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (88%)
-- INFERRED: 9 (12%)
+- EXTRACTED: 16 (70%)
+- INFERRED: 7 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

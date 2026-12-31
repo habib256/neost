@@ -20,6 +20,7 @@
 #include "util/Log.hpp"
 #include "core/Bus.hpp"
 #include "util/HostPath.hpp"
+#include "util/StatePath.hpp"
 #include "core/Cpu68k.hpp"
 #include "core/StateArchive.hpp"
 
@@ -3830,6 +3831,10 @@ FILE* GemdosHd::reopenForState(const std::string& host, bool write) {
     return fp;
 }
 
+void GemdosHd::setStatePathBase(const std::string& base) {
+    statePathBase_ = base.empty() ? base : physicalCanon(base);
+}
+
 // État invité du disque hôte. Le contenu des fichiers ne remonte pas dans le temps : un
 // fichier ouvert dont la taille, la date ou le contenu n'est plus celui de la sauvegarde
 // interdit la reprise. Seule exception, les écritures faites depuis par l'invité de CETTE
@@ -3847,6 +3852,16 @@ void GemdosHd::serialize(StateArchive& ar) {
     std::vector<std::pair<std::string, std::string>>& rebase = stateRebase_;
     if (ar.loading()) rebase.clear();
     auto text = [&](std::string& value) {
+        if (!ar.loading() && !statePathBase_.empty()) {
+            std::string written = neost::statePath(value, statePathBase_);
+            if (written != value) {
+                uint32_t n = uint32_t(written.size());
+                ar(n);
+                if (n > 4096) { ar.fail("GEMDOS state: path/name too long"); return; }
+                ar.raw(written.data(), n);
+                return;
+            }
+        }
         uint32_t n = uint32_t(value.size());
         ar(n);
         if (n > 4096) { ar.fail("GEMDOS state: path/name too long"); return; }

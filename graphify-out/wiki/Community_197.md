@@ -1,6 +1,6 @@
 # Community 197
 
-> 43 nodes
+> 47 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **osk_core()** (17 connections) — `tools/run_libretro.py`
 - **osk_parts()** (13 connections) — `tools/run_libretro.py`
 - **play()** (11 connections) — `tools/run_libretro.py`
+- **case_hard_disk_old_state()** (9 connections) — `tools/run_libretro.py`
 - **case_osk_runahead()** (8 connections) — `tools/run_libretro.py`
 - **osk_script()** (8 connections) — `tools/run_libretro.py`
 - **case_osk_help_release()** (6 connections) — `tools/run_libretro.py`
@@ -28,16 +29,16 @@
 - **after()** (2 connections) — `tools/run_libretro.py`
 - **block()** (2 connections) — `tools/run_libretro.py`
 - **hold()** (2 connections) — `tools/run_libretro.py`
-- **Un bouton et la touche hôte qui se recouvrent ne tapent qu'un seul caractère.** (1 connections) — `tools/run_libretro.py`
-- *... and 18 more nodes in this community*
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 222](Community_222.md) (24 shared connections)
+- [Community 222](Community_222.md) (26 shared connections)
 - [Community 234](Community_234.md) (6 shared connections)
 - [Community 59](Community_59.md) (4 shared connections)
 - [Community 113](Community_113.md) (3 shared connections)
 - [Community 143](Community_143.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
 
 ## Source Files
 
@@ -45,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 107 (100%)
+- EXTRACTED: 115 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

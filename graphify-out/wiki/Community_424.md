@@ -30,7 +30,7 @@
 
 ## Relationships
 
-- [Community 555](Community_555.md) (1 shared connections)
+- [Community 666](Community_666.md) (1 shared connections)
 - [Community 157](Community_157.md) (1 shared connections)
 - [Community 314](Community_314.md) (1 shared connections)
 

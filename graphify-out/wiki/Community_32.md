@@ -1,37 +1,72 @@
 # Community 32
 
-> 12 nodes
+> 100 nodes
 
 ## Key Concepts
 
-- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **run_stcpu_shifter.py** (28 connections) — `tools/run_stcpu_shifter.py`
+- **P** (26 connections) — `tools/make_stcpu_rom.py`
+- **run_stcpu_lines.py** (22 connections) — `tools/run_stcpu_lines.py`
+- **run_stcpu_raster.py** (21 connections) — `tools/run_stcpu_raster.py`
+- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
+- **run_stcpu_counter.py** (18 connections) — `tools/run_stcpu_counter.py`
+- **make_stcpu_rom.py** (17 connections) — `tools/make_stcpu_rom.py`
+- **movebi()** (16 connections) — `tools/make_stcpu_rom.py`
+- **audit_vbl_witness.py** (16 connections) — `tools/audit_vbl_witness.py`
+- **make_stcpu_raster.py** (14 connections) — `tools/make_stcpu_raster.py`
+- **run_stcpu_bench.py** (14 connections) — `tools/run_stcpu_bench.py`
+- **run_stcpu_counter_write.py** (14 connections) — `tools/run_stcpu_counter_write.py`
+- **run_vbl_entry_probe.py** (14 connections) — `tools/run_vbl_entry_probe.py`
+- **main()** (11 connections) — `tools/audit_vbl_witness.py`
+- **build_stcpu_bench.py** (11 connections) — `tools/build_stcpu_bench.py`
+- **capture()** (10 connections) — `tools/run_stcpu_shifter.py`
+- **main()** (9 connections) — `tools/run_stcpu_bench.py`
+- **main()** (9 connections) — `tools/run_stcpu_raster.py`
+- **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
+- **build()** (8 connections) — `tools/make_stcpu_raster.py`
+- **verdict()** (8 connections) — `tools/run_stcpu_lines.py`
+- **read_ppm()** (8 connections) — `tools/run_stcpu_raster.py`
+- **build()** (7 connections) — `tools/build_stcpu_bench.py`
+- **one()** (7 connections) — `tools/run_stcpu_raster.py`
+- **probe_frame()** (7 connections) — `tools/run_stcpu_raster.py`
+- *... and 75 more nodes in this community*
 
 ## Relationships
 
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 906](Community_906.md) (2 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
+- [Community 546](Community_546.md) (44 shared connections)
+- [Community 23](Community_23.md) (36 shared connections)
+- [Community 86](Community_86.md) (22 shared connections)
+- [Community 735](Community_735.md) (18 shared connections)
+- [Community 49](Community_49.md) (9 shared connections)
+- [Community 327](Community_327.md) (4 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 628](Community_628.md) (1 shared connections)
+- [Community 917](Community_917.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tools/audit_vbl_witness.py`
+- `tools/build_stcpu_bench.py`
+- `tools/make_rtl_screen.py`
+- `tools/make_stcpu_raster.py`
+- `tools/make_stcpu_rom.py`
+- `tools/make_stcpu_snd.py`
+- `tools/run_gstmcu_bench.py`
+- `tools/run_stcpu_bench.py`
+- `tools/run_stcpu_counter.py`
+- `tools/run_stcpu_counter_write.py`
+- `tools/run_stcpu_lines.py`
+- `tools/run_stcpu_raster.py`
+- `tools/run_stcpu_shifter.py`
+- `tools/run_vbl_entry_probe.py`
+- `tools/test_stcpu_driver.py`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 342 (97%)
+- INFERRED: 10 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

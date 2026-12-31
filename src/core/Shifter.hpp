@@ -316,6 +316,8 @@ struct VideoCounter {
 
 class Shifter : private GlueView {
 public:
+    // Images du TT portées par l'état (serializeTtVideo), en octets : vides avant la première trame.
+    std::size_t ttStateImageBytes() const { return (nativeFrame_.size() + ttRaster_.size()) * sizeof(uint32_t); }
     static constexpr int kFalconMaxWidth = Videl::kMaxWidth;     // limites de présentation du VIDEL
     static constexpr int kFalconMaxHeight = Videl::kMaxHeight;
     // Résolutions ST, sélectionnées par le registre $FF8260 :

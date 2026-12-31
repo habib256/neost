@@ -159,6 +159,42 @@ chaque accès bus du CPU on franchissait la garde d'initialisation du singleton
 désactivé en exploitation. Passé en drapeau de namespace, avec le test remonté au
 site d'appel.
 
+### 3.6 Shifter — la ligne ordinaire, par segments
+
+Pour chaque pixel, `renderGlueFrame` testait la date des écritures de palette, le bord, la fenêtre et cinq
+cas rares. Sur une ligne ordinaire (une seule résolution, ni modèle de pixels, ni défilement coupé, ni Shifter
+arrêté), rien ne change entre deux écritures de palette. La ligne se remplit alors en trois segments (bord,
+fenêtre, bord), coupés à ces écritures. Les autres lignes gardent la boucle générale.
+
+L'optimisation à l'édition de liens du module libretro (`NEOST_LIBRETRO_LTO`, active avec Clang) s'y ajoute : le
+buildbot de libretro compile sans profil.
+
+*Vector Rally* en course, STE, Mac M1, machine au repos, 2026-12-31 (`tools/libretro_game_bench.py`, trois passages) :
+
+| Module | Trame émulée | Écart |
+|---|---|---|
+| Avant | 1,420 ms | |
+| Ligne par segments | 1,330 ms | −6,4 % |
+| Et édition de liens | **1,256 ms** | **−11,5 %** |
+
+Avec profil, `tools/build_libretro_pgo.sh` s'entraîne aussi, depuis ce jour, sur des démos ST, STE, TT et Falcon
+(`tools/libretro_pgo_train.py`). Durée médiane d'un `retro_run`, trois passages, même code :
+
+| Charge | Sans profil | Ancien entraînement | Nouveau |
+|---|---|---|---|
+| *Vector Rally*, STE (hors entraînement) | 1,253 ms | 1,044 ms | **1,025 ms** |
+| *Beams*, Falcon (hors entraînement) | 2,621 ms | 2,470 ms | **2,280 ms** |
+| *Sonolumineszenz*, Falcon | 3,689 ms | 3,455 ms | **3,108 ms** |
+| *Lockup*, Falcon | 7,709 ms | 7,289 ms | **6,661 ms** |
+| *Electric Night*, Falcon | 4,581 ms | 4,392 ms | **4,104 ms** |
+| Bureau TT | 4,219 ms | 3,573 ms | 3,514 ms |
+| Bureau Falcon | 1,740 ms | 1,421 ms | 1,426 ms |
+
+Le module avec profil passe les 192 cas de `tools/run_libretro.py`.
+
+Mêmes pixels, avant et après les segments : 109 contenus sur 109 de la collection locale, et 141 comparaisons des logiciels étalons sur ST et
+STE. Deux archives n'affichent rien ; un écart venait des dates d'extraction, corrigées le même jour.
+
 ---
 
 ## 4. Résultat des optimisations de code

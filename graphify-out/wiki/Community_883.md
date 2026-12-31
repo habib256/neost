@@ -1,25 +1,29 @@
 # Community 883
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
-- **.LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
-- **.~LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_register_logic.cpp`
+- **testFdcRegisters()** (4 connections) — `tests/fdc_register_logic.cpp`
+- **.equal()** (2 connections) — `tests/fdc_register_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_register_logic.cpp`
+- **count** (1 connections) — `tests/fdc_register_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_register_logic.cpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/state_lost_logic.cpp`
+- `tests/fdc_register_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (89%)
+- INFERRED: 1 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

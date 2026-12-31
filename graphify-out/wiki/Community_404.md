@@ -1,6 +1,6 @@
 # Community 404
 
-> 15 nodes
+> 14 nodes
 
 ## Key Concepts
 
@@ -11,10 +11,9 @@
 - **oskReset()** (7 connections) — `src/libretro/Osk.cpp`
 - **readLegends()** (7 connections) — `src/libretro/Osk.cpp`
 - **oskFollowTos()** (6 connections) — `src/libretro/Osk.cpp`
-- **checkTypedLegends()** (5 connections) — `tests/tos_language_logic.cpp`
+- **oskToggle()** (6 connections) — `src/libretro/Osk.cpp`
 - **looksLikeKeytbl()** (4 connections) — `src/libretro/Osk.cpp`
 - **oskSetLegends()** (4 connections) — `src/libretro/Osk.cpp`
-- **string** (1 connections)
 - **fromRom** (1 connections) — `src/libretro/Osk.cpp`
 - **iso** (1 connections) — `src/libretro/Osk.cpp`
 - **norm** (1 connections) — `src/libretro/Osk.cpp`
@@ -22,12 +21,11 @@
 
 ## Relationships
 
-- [Community 586](Community_586.md) (13 shared connections)
+- [Community 586](Community_586.md) (15 shared connections)
 - [Community 328](Community_328.md) (7 shared connections)
 - [Community 226](Community_226.md) (2 shared connections)
 - [Community 61](Community_61.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 446](Community_446.md) (1 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
 - [Community 385](Community_385.md) (1 shared connections)
 

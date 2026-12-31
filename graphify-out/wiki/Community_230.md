@@ -1,61 +1,49 @@
 # Community 230
 
-> 36 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
-- **.firmwareEventTime()** (18 connections) — `src/io/Ikbd.hpp`
-- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::bootRom()** (11 connections) — `src/io/Ikbd.cpp`
-- **.pushRxDelayed()** (10 connections) — `src/io/Ikbd.hpp`
-- **.trace()** (9 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onRxDeliver()** (9 connections) — `src/io/Ikbd.cpp`
-- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onResetResponse()** (8 connections) — `src/io/Ikbd.cpp`
-- **.runMcu()** (7 connections) — `src/io/Ikbd.hpp`
-- **.selectMouseMode()** (6 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
-- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
-- **.statusReply()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::sciFramingError()** (5 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::startAutoSend()** (5 connections) — `src/io/Ikbd.cpp`
-- **.resetJoyDebounce()** (4 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::mcuLineLow()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuMouse()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **.outputBlocked()** (4 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::receiveMcu()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **.syncMouseMode()** (4 connections) — `src/io/Ikbd.hpp`
-- **.receiveMcu()** (3 connections) — `src/io/Ikbd.hpp`
-- **.startAutoSend()** (3 connections) — `src/io/Ikbd.hpp`
-- **.stopJoystickSampling()** (3 connections) — `src/io/Ikbd.hpp`
-- *... and 11 more nodes in this community*
+- **ComposeParams** (21 connections) — `src/core/HeatMapView.hpp`
+- **Layout** (12 connections) — `src/core/HeatMapView.hpp`
+- **changed** (1 connections) — `src/core/HeatMapView.hpp`
+- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
+- **heat** (1 connections) — `src/core/HeatMapView.hpp`
+- **layout** (1 connections) — `src/core/HeatMapView.hpp`
+- **levels** (1 connections) — `src/core/HeatMapView.hpp`
+- **map** (1 connections) — `src/core/HeatMapView.hpp`
+- **maxCount** (1 connections) — `src/core/HeatMapView.hpp`
+- **now** (1 connections) — `src/core/HeatMapView.hpp`
+- **show** (1 connections) — `src/core/HeatMapView.hpp`
+- **t** (1 connections) — `src/core/HeatMapView.hpp`
+- **viewH** (1 connections) — `src/core/HeatMapView.hpp`
+- **viewW** (1 connections) — `src/core/HeatMapView.hpp`
+- **HeatMap** (1 connections)
+- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
+- **columns** (1 connections) — `src/core/HeatMapView.hpp`
+- **gapY** (1 connections) — `src/core/HeatMapView.hpp`
+- **gutter** (1 connections) — `src/core/HeatMapView.hpp`
+- **height** (1 connections) — `src/core/HeatMapView.hpp`
+- **rowCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **shelves** (1 connections) — `src/core/HeatMapView.hpp`
+- **width** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 195](Community_195.md) (36 shared connections)
-- [Community 7](Community_7.md) (33 shared connections)
-- [Community 6](Community_6.md) (15 shared connections)
-- [Community 104](Community_104.md) (3 shared connections)
-- [Community 593](Community_593.md) (3 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 579](Community_579.md) (2 shared connections)
-- [Community 558](Community_558.md) (1 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 661](Community_661.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 454](Community_454.md) (1 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 162](Community_162.md) (2 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdMcu.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 117 (75%)
-- INFERRED: 40 (25%)
+- EXTRACTED: 32 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

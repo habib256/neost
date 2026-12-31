@@ -1,6 +1,6 @@
 # Community 391
 
-> 81 nodes
+> 83 nodes
 
 ## Key Concepts
 
@@ -21,28 +21,28 @@
 - **.validCount()** (7 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.index()** (7 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.numLongs()** (7 connections) — `extern/moira/Moira/Cache/Cache.h`
-- **MC68030 : délégué `cback`, rafale de remplissage acquittée par le système (2026-12-04)** (7 connections) — `extern/moira/NEOST_VENDOR.md`
 - **.invalidateLine()** (6 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.burstEnabled()** (6 connections) — `extern/moira/Moira/Cache/Cache.h`
-- **.burstEnabled()** (6 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.first()** (6 connections) — `extern/moira/Moira/Cache/Cache.h`
+- **Moira::readRteFrame68010()** (6 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
+- **Moira::readRteFrame68020()** (6 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **.externallyInhibited()** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.fetch()** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.longword()** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
-- *... and 56 more nodes in this community*
+- *... and 58 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (29 shared connections)
-- [Community 16](Community_16.md) (9 shared connections)
-- [Community 26](Community_26.md) (7 shared connections)
-- [Community 303](Community_303.md) (6 shared connections)
+- [Community 2](Community_2.md) (33 shared connections)
+- [Community 16](Community_16.md) (11 shared connections)
+- [Community 28](Community_28.md) (9 shared connections)
+- [Community 26](Community_26.md) (8 shared connections)
+- [Community 112](Community_112.md) (8 shared connections)
 - [Community 19](Community_19.md) (6 shared connections)
-- [Community 864](Community_864.md) (6 shared connections)
-- [Community 112](Community_112.md) (5 shared connections)
-- [Community 8](Community_8.md) (4 shared connections)
 - [Community 118](Community_118.md) (3 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
+- [Community 411](Community_411.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 605](Community_605.md) (2 shared connections)
 - [Community 63](Community_63.md) (2 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
 
@@ -50,16 +50,18 @@
 
 - `extern/moira/Moira/Cache/Cache.cpp`
 - `extern/moira/Moira/Cache/Cache.h`
+- `extern/moira/Moira/MMU/MMU.h`
 - `extern/moira/Moira/Moira.cpp`
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraDataflow_cpp.h`
 - `extern/moira/Moira/MoiraExec_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 - `extern/moira/NEOST_VENDOR.md`
 
 ## Audit Trail
 
-- EXTRACTED: 165 (67%)
-- INFERRED: 82 (33%)
+- EXTRACTED: 173 (68%)
+- INFERRED: 82 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

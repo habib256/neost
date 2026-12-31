@@ -8,6 +8,7 @@
 - **.core()** (12 connections) — `src/io/Dsp56001.hpp`
 - **Options** (8 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **Dsp56001::Core::ssiIntRun()** (8 connections) — `src/io/Dsp56001.cpp`
+- **dsp_lockstep_neost.cpp** (8 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
 - **Mem** (7 connections) — `tools/dsp_lockstep/snap.hpp`
 - **Diff** (7 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **.ssiReceive()** (6 connections) — `src/io/Dsp56001.hpp`
@@ -25,7 +26,6 @@
 - **.dsp_core_ssi_Receive_SC1()** (3 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_core_ssi_Receive_SC2()** (3 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_core_ssi_Receive_SCK()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **alu_defined()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **hatariRead()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **hatariReadMem()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **hatariWrite()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
@@ -33,8 +33,8 @@
 
 ## Relationships
 
-- [Community 757](Community_757.md) (17 shared connections)
 - [Community 163](Community_163.md) (13 shared connections)
+- [Community 824](Community_824.md) (12 shared connections)
 - [Community 31](Community_31.md) (7 shared connections)
 - [Community 77](Community_77.md) (7 shared connections)
 - [Community 131](Community_131.md) (5 shared connections)
@@ -43,7 +43,8 @@
 - [Community 543](Community_543.md) (2 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
 - [Community 422](Community_422.md) (1 shared connections)
-- [Community 111](Community_111.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
 
 ## Source Files
 
@@ -57,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 81 (67%)
-- INFERRED: 40 (33%)
+- EXTRACTED: 83 (68%)
+- INFERRED: 39 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

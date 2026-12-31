@@ -16,10 +16,30 @@
 // =============================================================================
 #pragma once
 #include <filesystem>
+#include <map>
 #include <string>
 #include <vector>
 
+#include "util/Archive.hpp"
+
 namespace neost::archive {
+
+// Dates d'un arbre extrait pour GEMDOS : celles de l'archive, pas celles de l'extraction.
+// Fsfirst et Fdatime les montrent à l'Atari, et GEMDOS les copie en RAM : la date du jour
+// donnait deux mémoires différentes à deux joueurs en réseau, ou à deux sessions.
+class UnpackedDates {
+public:
+    // Fichier que cette extraction vient d'écrire : daté tout de suite.
+    void file(const std::filesystem::path& path, const Member& m);
+    // Dossier de l'archive, avec sa date ; appliquée par folders().
+    void folder(const std::filesystem::path& path, const Member& m);
+    // Une fois l'arbre complet : y créer un fichier change la date de son dossier. Un dossier
+    // sans date dans l'archive prend celle de son contenu le plus récent. `root` compris.
+    void folders(const std::filesystem::path& root) const;
+
+private:
+    std::map<std::filesystem::path, uint32_t> files_, folders_;   // date << 16 | heure, comparables
+};
 
 // Métadonnées macOS qui peuvent porter le nom d'un disque ou d'une liste.
 bool isMacMetadata(const std::filesystem::path& rel);

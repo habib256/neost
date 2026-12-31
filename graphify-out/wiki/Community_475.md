@@ -1,48 +1,45 @@
 # Community 475
 
-> 13 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **mixEmulatedFrame()** (21 connections) — `src/core/AudioMix.cpp`
-- **.render()** (11 connections) — `src/core/Crossbar.hpp`
-- **Output** (7 connections) — `src/core/Crossbar.hpp`
-- **.applyHeadphoneResponse()** (5 connections) — `src/core/Crossbar.hpp`
-- **.discardAudio()** (5 connections) — `src/core/Crossbar.hpp`
-- **.codecMuted()** (3 connections) — `src/core/Crossbar.hpp`
-- **2026-12-04 — Falcon030 : socle, disquette HD, COMBEL, DSP56001 et Crossbar dans la machine** (2 connections) — `CHANGELOG.md`
-- **Page Sound : mixeur par source + choix MT-32 / CM-32L (2026-08-21)** (2 connections) — `CHANGELOG.md`
-- **DmaSound** (1 connections)
-- **YM2149** (1 connections)
-- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
-- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
-- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
+- **applyPolledKeys()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **array** (7 connections)
+- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **polledKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **updateHostKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **readKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **releaseKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **RETRO_CALLCONV onKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **resyncKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **scancodeFor()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **setKeyboardKey()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_set_controller_port_device()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **dc** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **highHz** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **low** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **lowHz** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (11 shared connections)
-- [Community 94](Community_94.md) (4 shared connections)
-- [Community 13](Community_13.md) (4 shared connections)
-- [Community 428](Community_428.md) (2 shared connections)
-- [Community 834](Community_834.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 357](Community_357.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
-- [Community 225](Community_225.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
+- [Community 314](Community_314.md) (12 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 906](Community_906.md) (2 shared connections)
+- [Community 808](Community_808.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 325](Community_325.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 99](Community_99.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/AudioMix.cpp`
-- `src/core/Crossbar.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (47%)
-- INFERRED: 25 (53%)
+- EXTRACTED: 38 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

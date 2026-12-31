@@ -1,27 +1,35 @@
 # Community 575
 
-> 5 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **RomVerdict** (6 connections) — `src/core/FirmwareCatalog.hpp`
-- **Known** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **Unlisted** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **Unreadable** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **WrongSize** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **UnitView** (14 connections) — `src/io/FalconIde.hpp`
+- **command** (1 connections) — `src/io/FalconIde.hpp`
+- **count** (1 connections) — `src/io/FalconIde.hpp`
+- **cylHi** (1 connections) — `src/io/FalconIde.hpp`
+- **cylLo** (1 connections) — `src/io/FalconIde.hpp`
+- **error** (1 connections) — `src/io/FalconIde.hpp`
+- **feature** (1 connections) — `src/io/FalconIde.hpp`
+- **head** (1 connections) — `src/io/FalconIde.hpp`
+- **irq** (1 connections) — `src/io/FalconIde.hpp`
+- **lba** (1 connections) — `src/io/FalconIde.hpp`
+- **phase** (1 connections) — `src/io/FalconIde.hpp`
+- **remaining** (1 connections) — `src/io/FalconIde.hpp`
+- **sector** (1 connections) — `src/io/FalconIde.hpp`
+- **status** (1 connections) — `src/io/FalconIde.hpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/FirmwareCatalog.hpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

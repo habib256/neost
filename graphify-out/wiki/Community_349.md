@@ -1,78 +1,78 @@
 # Community 349
 
-> 111 nodes
+> 197 nodes
 
 ## Key Concepts
 
+- **string** (208 connections)
 - **cstdint** (185 connections)
-- **Bus.hpp** (115 connections) — `src/core/Bus.hpp`
+- **main_headless.cpp** (73 connections) — `src/headless/main_headless.cpp`
+- **DebugWindows.cpp** (65 connections) — `src/gui/DebugWindows.cpp`
 - **array** (65 connections)
+- **HeatMapView.hpp** (51 connections) — `src/core/HeatMapView.hpp`
+- **cstddef** (50 connections)
 - **functional** (48 connections)
-- **Cpu68k.hpp** (41 connections) — `src/core/Cpu68k.hpp`
+- **Server.cpp** (35 connections) — `src/headless/Server.cpp`
+- **debugger_tools_logic.cpp** (32 connections) — `tests/debugger_tools_logic.cpp`
+- **PaintModel.hpp** (31 connections) — `src/core/PaintModel.hpp`
+- **Socket.cpp** (29 connections) — `src/net/Socket.cpp`
+- **map** (27 connections)
+- **hayes_modem_logic.cpp** (26 connections) — `tests/hayes_modem_logic.cpp`
+- **MidiEndpoint.hpp** (26 connections) — `src/audio/MidiEndpoint.hpp`
+- **MidiRing.cpp** (25 connections) — `src/net/MidiRing.cpp`
+- **HeatMapWindowState.hpp** (22 connections) — `src/gui/HeatMapWindowState.hpp`
+- **MidiInHost.hpp** (22 connections) — `src/audio/MidiInHost.hpp`
+- **BeamInspect.hpp** (21 connections) — `src/core/BeamInspect.hpp`
+- **combel_sim.cpp** (20 connections) — `tools/combel_sim.cpp`
+- **deque** (20 connections)
+- **HeatReport.hpp** (19 connections) — `src/headless/HeatReport.hpp`
 - **Rtc.hpp** (19 connections) — `src/io/Rtc.hpp`
 - **Acsi.hpp** (19 connections) — `src/io/Acsi.hpp`
-- **AudioMix.hpp** (18 connections) — `src/core/AudioMix.hpp`
-- **InputMap.hpp** (17 connections) — `src/libretro/InputMap.hpp`
-- **Blitter.hpp** (17 connections) — `src/core/Blitter.hpp`
-- **HayesModem.hpp** (17 connections) — `src/net/HayesModem.hpp`
-- **FalconIde.hpp** (16 connections) — `src/io/FalconIde.hpp`
-- **NatFeats.hpp** (15 connections) — `src/core/NatFeats.hpp`
-- **Crossbar.hpp** (15 connections) — `src/core/Crossbar.hpp`
-- **DisasmNav.hpp** (15 connections) — `src/core/DisasmNav.hpp`
-- **Videl.hpp** (14 connections) — `src/core/Videl.hpp`
-- **string_view** (14 connections)
-- **CartridgeKey.cpp** (13 connections) — `src/io/CartridgeKey.cpp`
-- **CdRom.hpp** (13 connections) — `src/io/CdRom.hpp`
-- **TtScsi.cpp** (12 connections) — `src/io/TtScsi.cpp`
-- **blitter_bare_bench.cpp** (12 connections) — `tools/blitter_bare_bench.cpp`
-- **NfVdi.hpp** (12 connections) — `src/core/NfVdi.hpp`
-- **blitter_rmw_logic.cpp** (11 connections) — `tests/blitter_rmw_logic.cpp`
-- **CartridgeKey.hpp** (11 connections) — `src/io/CartridgeKey.hpp`
-- **FalconRam.hpp** (11 connections) — `src/core/FalconRam.hpp`
-- *... and 86 more nodes in this community*
+- **Osk.hpp** (19 connections) — `src/libretro/Osk.hpp`
+- *... and 172 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (203 shared connections)
-- [Community 899](Community_899.md) (132 shared connections)
-- [Community 757](Community_757.md) (36 shared connections)
-- [Community 14](Community_14.md) (25 shared connections)
-- [Community 9](Community_9.md) (12 shared connections)
-- [Community 504](Community_504.md) (10 shared connections)
-- [Community 169](Community_169.md) (10 shared connections)
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 593](Community_593.md) (7 shared connections)
-- [Community 196](Community_196.md) (7 shared connections)
-- [Community 27](Community_27.md) (6 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
+- [Community 899](Community_899.md) (244 shared connections)
+- [Community 67](Community_67.md) (202 shared connections)
+- [Community 664](Community_664.md) (89 shared connections)
+- [Community 467](Community_467.md) (65 shared connections)
+- [Community 98](Community_98.md) (31 shared connections)
+- [Community 9](Community_9.md) (17 shared connections)
+- [Community 93](Community_93.md) (17 shared connections)
+- [Community 51](Community_51.md) (15 shared connections)
+- [Community 52](Community_52.md) (15 shared connections)
+- [Community 314](Community_314.md) (14 shared connections)
+- [Community 196](Community_196.md) (13 shared connections)
+- [Community 40](Community_40.md) (13 shared connections)
 
 ## Source Files
 
 - `src/WorkstationBoot.hpp`
-- `src/android/AndroidMenu.hpp`
-- `src/core/AudioMix.cpp`
-- `src/core/AudioMix.hpp`
-- `src/core/Blitter.hpp`
-- `src/core/Bus.hpp`
-- `src/core/CartDevice.hpp`
-- `src/core/Cpu68k.hpp`
+- `src/audio/MidiAlsa.hpp`
+- `src/audio/MidiEndpoint.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/audio/MidiZones.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/BeamInspect.hpp`
+- `src/core/BitmapView.hpp`
+- `src/core/BreakList.hpp`
 - `src/core/Crossbar.hpp`
+- `src/core/DebugExpr.hpp`
 - `src/core/DebugLaunch.hpp`
+- `src/core/DebugReport.hpp`
 - `src/core/DisasmNav.hpp`
-- `src/core/FalconRam.hpp`
+- `src/core/ElfDebug.hpp`
+- `src/core/EmuFiber.hpp`
 - `src/core/FalconTrace.hpp`
-- `src/core/MemorySearch.hpp`
-- `src/core/MmuGlue.hpp`
-- `src/core/NatFeats.hpp`
-- `src/core/NfArgs.hpp`
-- `src/core/NfCharset.hpp`
-- `src/core/NfVdi.hpp`
-- `src/core/Videl.hpp`
+- `src/core/FirmwareCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 858 (100%)
-- INFERRED: 2 (0%)
+- EXTRACTED: 1790 (100%)
+- INFERRED: 3 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

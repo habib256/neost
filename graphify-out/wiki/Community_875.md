@@ -1,25 +1,31 @@
 # Community 875
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Accent** (3 connections) — `src/gui/Theme.hpp`
-- **id** (1 connections) — `src/gui/Theme.hpp`
-- **label** (1 connections) — `src/gui/Theme.hpp`
+- **.writeReg()** (6 connections) — `src/io/Isp1160.hpp`
+- **.hostReset()** (3 connections) — `src/io/Isp1160.hpp`
+- **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
+- **.softReset()** (3 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
+- **Isp1160::softReset()** (3 connections) — `src/io/Isp1160.cpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 45](Community_45.md) (6 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 730](Community_730.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/Theme.hpp`
+- `src/io/Isp1160.cpp`
+- `src/io/Isp1160.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (75%)
+- INFERRED: 4 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

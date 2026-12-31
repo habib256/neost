@@ -292,6 +292,25 @@ if(NEOST_BUILD_LIBRETRO)
     add_library(neost_libretro SHARED src/libretro/neost_libretro.cpp src/libretro/Osk.cpp src/libretro/InputMap.cpp
         src/libretro/Cheats.cpp src/libretro/Aspect.cpp src/libretro/PlayerOptions.cpp src/libretro/EnvGate.cpp)
     target_link_libraries(neost_libretro PRIVATE neost_core)
+    # Optimisation à l'édition de liens : le buildbot de libretro compile sans profil (PGO), et le chemin par
+    # accès bus traverse Moira, Cpu68k, Bus et Scheduler. Mêmes images et mêmes états (docs/PERFORMANCE.md).
+    # Une chaîne qui ne la sait pas faire bâtit le module sans elle. Un -flto déjà demandé (PGO) garde la main.
+    # Par défaut avec Clang seulement (macOS, iOS, tvOS, Android) : GCC et MinGW restent à essayer.
+    set(NEOST_LTO_DEFAULT OFF)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang" AND NOT EMSCRIPTEN)
+        set(NEOST_LTO_DEFAULT ON)
+    endif()
+    option(NEOST_LIBRETRO_LTO "Module libretro : optimisation à l'édition de liens" ${NEOST_LTO_DEFAULT})
+    if(NEOST_LIBRETRO_LTO AND NOT "${CMAKE_CXX_FLAGS}" MATCHES "-flto|-fsanitize|-fprofile")
+        include(CheckIPOSupported)
+        check_ipo_supported(RESULT NEOST_LTO_OK OUTPUT NEOST_LTO_WHY LANGUAGES CXX)
+        if(NEOST_LTO_OK)
+            set_target_properties(neost_core neost_moira neost_libretro PROPERTIES
+                INTERPROCEDURAL_OPTIMIZATION_RELEASE ON INTERPROCEDURAL_OPTIMIZATION_RELWITHDEBINFO ON)
+        else()
+            message(STATUS "Module libretro sans optimisation à l'édition de liens : ${NEOST_LTO_WHY}")
+        endif()
+    endif()
     # Profils d'entrée par jeu (data/libretro/input_profiles.txt), compilés dans le module
     # en chaîne brute : le cœur n'a pas d'autre fichier à livrer. Réécrit seulement s'il
     # change (configure_file), pour ne pas recompiler InputMap.cpp à chaque configuration.

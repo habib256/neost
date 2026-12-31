@@ -1,29 +1,32 @@
 # Community 729
 
-> 7 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Port** (8 connections) — `src/io/PortDevices.hpp`
-- **CartButton** (1 connections) — `src/io/PortDevices.hpp`
-- **Count** (1 connections) — `src/io/PortDevices.hpp`
-- **Joy0** (1 connections) — `src/io/PortDevices.hpp`
-- **Joy1** (1 connections) — `src/io/PortDevices.hpp`
-- **Printer** (1 connections) — `src/io/PortDevices.hpp`
-- **Rs232** (1 connections) — `src/io/PortDevices.hpp`
+- **Legends** (11 connections) — `src/gui/KeyboardWindow.cpp`
+- **array** (1 connections)
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **active** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **header** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **keys** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **next** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **romSize** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **sets** (1 connections) — `src/gui/KeyboardWindow.cpp`
 
 ## Relationships
 
-- [Community 823](Community_823.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/PortDevices.hpp`
+- `src/gui/KeyboardWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

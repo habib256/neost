@@ -1,34 +1,33 @@
 # Community 725
 
-> 7 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **.peekMemory()** (7 connections) — `src/io/Nova.hpp`
-- **.planarAccess()** (6 connections) — `src/io/Nova.hpp`
-- **.readMemory()** (6 connections) — `src/io/Nova.hpp`
-- **.writeMemory()** (6 connections) — `src/io/Nova.hpp`
-- **.memoryOffset()** (5 connections) — `src/io/Nova.hpp`
-- **.readPlanes()** (5 connections) — `src/io/Nova.hpp`
-- **array** (1 connections)
+- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
+- **epoch** (1 connections) — `src/core/Cpu68k.cpp`
+- **kLenSlots** (1 connections) — `src/core/Cpu68k.cpp`
+- **len** (1 connections) — `src/core/Cpu68k.cpp`
+- **pc** (1 connections) — `src/core/Cpu68k.cpp`
+- **pending** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotExt** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotLen** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotOp** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotPc** (1 connections) — `src/core/Cpu68k.cpp`
 
 ## Relationships
 
-- [Community 587](Community_587.md) (6 shared connections)
-- [Community 670](Community_670.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 693](Community_693.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Nova.hpp`
+- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (44%)
-- INFERRED: 15 (56%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

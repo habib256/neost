@@ -1,51 +1,57 @@
 # Community 165
 
-> 30 nodes
+> 41 nodes
 
 ## Key Concepts
 
 - **unpackArchive()** (25 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackGemdos()** (13 connections) — `src/util/ArchiveDisks.cpp`
 - **string** (13 connections)
-- **unpackGemdos()** (10 connections) — `src/util/ArchiveDisks.cpp`
+- **path** (9 connections)
+- **UnpackedDates** (8 connections) — `src/util/ArchiveDisks.hpp`
+- **.file()** (7 connections) — `src/util/ArchiveDisks.hpp`
 - **extOf()** (7 connections) — `src/util/ArchiveDisks.cpp`
 - **lowerOf()** (7 connections) — `src/util/ArchiveDisks.cpp`
 - **vector** (7 connections)
 - **ArchiveEntry** (6 connections) — `src/util/ArchiveDisks.cpp`
-- **path** (6 connections)
+- **.folder()** (6 connections) — `src/util/ArchiveDisks.hpp`
 - **ArchiveUse** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **.folders()** (5 connections) — `src/util/ArchiveDisks.hpp`
 - **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **hostTime()** (5 connections) — `src/util/ArchiveDisks.cpp`
 - **unpackedFloppies()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **safeMemberPath()** (4 connections) — `src/util/Archive.cpp`
 - **cachedUnpackDir()** (4 connections) — `src/util/ArchiveDisks.cpp`
 - **isMacMetadata()** (4 connections) — `src/util/ArchiveDisks.cpp`
 - **readAll()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **stampOf()** (4 connections) — `src/util/ArchiveDisks.cpp`
 - **unpackFloppies()** (4 connections) — `src/util/ArchiveDisks.cpp`
 - **unpackMedia()** (4 connections) — `src/util/ArchiveDisks.cpp`
 - **usableArchivePath()** (4 connections) — `src/util/ArchiveDisks.cpp`
 - **writeIfAbsent()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **isZipArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **unpackGemdosZip()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **size_t** (1 connections)
-- **uintmax_t** (1 connections)
-- **Reader** (1 connections)
-- *... and 5 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (19 shared connections)
-- [Community 235](Community_235.md) (7 shared connections)
-- [Community 76](Community_76.md) (4 shared connections)
-- [Community 166](Community_166.md) (2 shared connections)
+- [Community 664](Community_664.md) (24 shared connections)
+- [Community 235](Community_235.md) (8 shared connections)
+- [Community 166](Community_166.md) (5 shared connections)
+- [Community 382](Community_382.md) (4 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 853](Community_853.md) (1 shared connections)
 
 ## Source Files
 
+- `src/util/Archive.cpp`
 - `src/util/ArchiveDisks.cpp`
+- `src/util/ArchiveDisks.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (85%)
-- INFERRED: 13 (15%)
+- EXTRACTED: 100 (84%)
+- INFERRED: 19 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

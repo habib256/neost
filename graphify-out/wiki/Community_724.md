@@ -1,29 +1,34 @@
 # Community 724
 
-> 5 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Rafales vidéo en ST-RAM** (5 connections) — `docs/BUS_FALCON_MESURES.md`
-- **Dates des demandes** (3 connections) — `docs/BUS_FALCON_MESURES.md`
-- **Essai discriminant sur la base vidéo** (1 connections) — `docs/BUS_FALCON_MESURES.md`
-- **Onze demandes pour dix chargements** (1 connections) — `docs/BUS_FALCON_MESURES.md`
-- **Position des coupures** (1 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Why** (7 connections) — `src/core/BeamInspect.hpp`
+- **RunStop** (5 connections) — `src/core/BeamInspect.hpp`
+- **runStopName()** (2 connections) — `src/core/BeamInspect.cpp`
+- **string** (1 connections)
+- **reason** (1 connections) — `src/core/BeamInspect.hpp`
+- **Breakpoint** (1 connections) — `src/core/BeamInspect.hpp`
+- **DspBreakpoint** (1 connections) — `src/core/BeamInspect.hpp`
+- **None** (1 connections) — `src/core/BeamInspect.hpp`
+- **Parked** (1 connections) — `src/core/BeamInspect.hpp`
+- **Reached** (1 connections) — `src/core/BeamInspect.hpp`
 
 ## Relationships
 
-- [Community 353](Community_353.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 629](Community_629.md) (1 shared connections)
+- [Community 552](Community_552.md) (2 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/BUS_FALCON_MESURES.md`
+- `src/core/BeamInspect.cpp`
+- `src/core/BeamInspect.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (71%)
-- INFERRED: 2 (29%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

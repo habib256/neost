@@ -1,39 +1,31 @@
 # Community 814
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Then** (13 connections) — `src/gui/App.hpp`
-- **workstationHold()** (8 connections) — `src/gui/WorkstationSession.cpp`
-- **logText()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **questionText()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **function** (1 connections)
-- **Apply** (1 connections) — `src/gui/App.hpp`
-- **Model** (1 connections) — `src/gui/App.hpp`
-- **None** (1 connections) — `src/gui/App.hpp`
-- **Quit** (1 connections) — `src/gui/App.hpp`
-- **Rom** (1 connections) — `src/gui/App.hpp`
-- **State** (1 connections) — `src/gui/App.hpp`
-- **Stay** (1 connections) — `src/gui/App.hpp`
+- **Panel** (10 connections) — `src/gui/Panels.hpp`
+- **App** (1 connections) — `src/gui/Panels.hpp`
+- **group** (1 connections) — `src/gui/Panels.hpp`
+- **icon** (1 connections) — `src/gui/Panels.hpp`
+- **id** (1 connections) — `src/gui/Panels.hpp`
+- **label** (1 connections) — `src/gui/Panels.hpp`
+- **tip** (1 connections) — `src/gui/Panels.hpp`
+- **window** (1 connections) — `src/gui/Panels.hpp`
 
 ## Relationships
 
-- [Community 859](Community_859.md) (7 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
-- `src/gui/WorkstationSession.cpp`
+- `src/gui/Panels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (87%)
-- INFERRED: 3 (13%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

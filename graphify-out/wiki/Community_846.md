@@ -1,27 +1,31 @@
 # Community 846
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Selection** (7 connections) — `src/gui/PaintEditor.cpp`
-- **end** (1 connections) — `src/gui/PaintEditor.cpp`
-- **start** (1 connections) — `src/gui/PaintEditor.cpp`
-- **surface** (1 connections) — `src/gui/PaintEditor.cpp`
+- **wsNotify()** (8 connections) — `src/web/main_web.cpp`
+- **neost_ws_set_fast()** (4 connections) — `src/web/main_web.cpp`
+- **neost_ws_shutdown()** (4 connections) — `src/web/main_web.cpp`
+- **wsSetFast()** (4 connections) — `src/web/main_web.cpp`
+- **wsXaaesUp()** (4 connections) — `src/web/main_web.cpp`
+- **neost_ws_shutdown_answer()** (3 connections) — `src/web/main_web.cpp`
+- **wsGuestUp()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 410](Community_410.md) (1 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
+- [Community 68](Community_68.md) (10 shared connections)
+- [Community 693](Community_693.md) (1 shared connections)
+- [Community 709](Community_709.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/PaintEditor.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 21 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

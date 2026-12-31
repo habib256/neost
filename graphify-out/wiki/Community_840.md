@@ -1,26 +1,31 @@
 # Community 840
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **FillStyle** (4 connections) — `src/gui/PaintEditor.cpp`
-- **Pattern** (2 connections)
-- **name** (1 connections) — `src/gui/PaintEditor.cpp`
-- **pattern** (1 connections) — `src/gui/PaintEditor.cpp`
+- **MapKey** (7 connections) — `src/core/HeatMapView.hpp`
+- **mapKeyForChar()** (4 connections) — `src/core/HeatMapView.cpp`
+- **Clear** (1 connections) — `src/core/HeatMapView.hpp`
+- **GoTo** (1 connections) — `src/core/HeatMapView.hpp`
+- **None** (1 connections) — `src/core/HeatMapView.hpp`
+- **ZoomIn** (1 connections) — `src/core/HeatMapView.hpp`
+- **ZoomOut** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 182](Community_182.md) (2 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/PaintEditor.cpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (80%)
+- INFERRED: 2 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

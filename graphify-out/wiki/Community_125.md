@@ -1,63 +1,60 @@
 # Community 125
 
-> 27 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **.stColorToArgb()** (14 connections) — `src/core/Shifter.hpp`
-- **Shifter::beginFrame()** (12 connections) — `src/core/Shifter.cpp`
-- **.resizeFor()** (11 connections) — `src/core/Shifter.hpp`
-- **FrameGeometry** (10 connections) — `src/core/Shifter.hpp`
-- **Shifter::spec512SelfTest()** (9 connections) — `src/core/Shifter.cpp`
-- **.syncGlueFrame()** (8 connections) — `src/core/Shifter.hpp`
-- **Shifter::glueBenchReplay()** (7 connections) — `src/core/VideoGlue.cpp`
-- **Shifter::Shifter()** (5 connections) — `src/core/Shifter.cpp`
-- **preview()** (5 connections) — `src/gui/PaintFiles.cpp`
-- **.beginFrame()** (4 connections) — `src/core/Shifter.hpp`
-- **spectrumPen()** (4 connections) — `src/gui/PaintFiles.cpp`
-- **.updateRasterWindow()** (3 connections) — `src/core/Shifter.hpp`
-- **.decode()** (3 connections) — `src/gui/PaintFiles.cpp`
-- **.beginFrame()** (3 connections) — `src/core/VideoWriteLog.hpp`
-- **Mode** (3 connections)
-- **.beginTtFrame()** (2 connections) — `src/core/Shifter.hpp`
-- **.lineBorder336()** (2 connections) — `src/core/Shifter.hpp`
-- **.beginFrame()** (2 connections) — `src/core/Shifter.hpp`
-- **.latchFrame()** (2 connections) — `src/core/Shifter.hpp`
-- **array** (1 connections)
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **ah** (1 connections) — `src/core/Shifter.hpp`
-- **h** (1 connections) — `src/core/Shifter.hpp`
-- **w** (1 connections) — `src/core/Shifter.hpp`
-- *... and 2 more nodes in this community*
+- **testBareBus()** (24 connections) — `tests/heatmap_logic.cpp`
+- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
+- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
+- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
+- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
+- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
+- **.setHeatSink()** (8 connections) — `src/core/Bus.hpp`
+- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
+- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
+- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
+- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
+- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
+- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
+- **check()** (4 connections) — `tests/heatmap_logic.cpp`
+- **program()** (3 connections) — `tests/heatmap_logic.cpp`
+- **vector** (3 connections)
+- **R** (3 connections) — `tests/heatmap_logic.cpp`
+- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
+- **size_t** (2 connections)
+- **unique_ptr** (2 connections)
+- **HeatMap** (2 connections)
+- **Kind** (2 connections)
+- **Machine** (2 connections)
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (15 shared connections)
-- [Community 95](Community_95.md) (9 shared connections)
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 757](Community_757.md) (7 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 289](Community_289.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 377](Community_377.md) (1 shared connections)
-- [Community 551](Community_551.md) (1 shared connections)
-- [Community 225](Community_225.md) (1 shared connections)
-- [Community 634](Community_634.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 221](Community_221.md) (10 shared connections)
+- [Community 18](Community_18.md) (5 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 9](Community_9.md) (5 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 752](Community_752.md) (2 shared connections)
+- [Community 468](Community_468.md) (2 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 383](Community_383.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
-- `src/core/VideoWriteLog.hpp`
-- `src/gui/PaintFiles.cpp`
+- `src/core/Bus.hpp`
+- `tests/heatmap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 74 (85%)
-- INFERRED: 13 (15%)
+- EXTRACTED: 70 (65%)
+- INFERRED: 38 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

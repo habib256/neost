@@ -1,11 +1,10 @@
 # Community 539
 
-> 39 nodes
+> 23 nodes
 
 ## Key Concepts
 
 - **HLine** (22 connections) — `src/core/Videl.hpp`
-- **Timing** (21 connections) — `src/core/Videl.hpp`
 - **.deWords()** (10 connections) — `src/core/Videl.hpp`
 - **.cyclesPerPixel()** (8 connections) — `src/core/Videl.hpp`
 - **.divider()** (7 connections) — `src/core/Videl.hpp`
@@ -28,17 +27,15 @@
 - **uc** (1 connections) — `src/core/Videl.hpp`
 - **units** (1 connections) — `src/core/Videl.hpp`
 - **valid** (1 connections) — `src/core/Videl.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/Videl.hpp`
-- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 82](Community_82.md) (14 shared connections)
-- [Community 353](Community_353.md) (12 shared connections)
-- [Community 284](Community_284.md) (3 shared connections)
+- [Community 82](Community_82.md) (13 shared connections)
+- [Community 353](Community_353.md) (11 shared connections)
 - [Community 608](Community_608.md) (3 shared connections)
+- [Community 461](Community_461.md) (2 shared connections)
+- [Community 284](Community_284.md) (2 shared connections)
 - [Community 288](Community_288.md) (2 shared connections)
-- [Community 316](Community_316.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 56 (69%)
-- INFERRED: 25 (31%)
+- EXTRACTED: 37 (60%)
+- INFERRED: 25 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

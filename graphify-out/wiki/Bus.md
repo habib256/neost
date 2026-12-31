@@ -61,8 +61,8 @@
 - *…and 200 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
-- main() `EXTRACTED`
 - MachineType `EXTRACTED`
+- main() `EXTRACTED`
 - .reset() `INFERRED`
 - .serializeState() `INFERRED`
 - testTosImageLoad() `INFERRED`

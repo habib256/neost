@@ -34,10 +34,10 @@
 
 - [Community 244](Community_244.md) (1 shared connections)
 - [Community 353](Community_353.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
+- [Community 837](Community_837.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 752](Community_752.md) (1 shared connections)
 
 ## Source Files
 

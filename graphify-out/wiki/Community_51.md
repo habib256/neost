@@ -1,70 +1,73 @@
 # Community 51
 
-> 90 nodes
+> 66 nodes
 
 ## Key Concepts
 
-- **Asm** (41 connections) — `tools/make_usatan_test.py`
-- **build_floppy()** (25 connections) — `tools/make_usatan_test.py`
-- **make_usatan_test.py** (22 connections) — `tools/make_usatan_test.py`
-- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
-- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
-- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
-- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
-- **make_falcon_sci_probe.py** (12 connections) — `tools/make_falcon_sci_probe.py`
-- **main()** (10 connections) — `tools/check_server_media.py`
-- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
-- **main()** (9 connections) — `tools/run_nat_sting.py`
-- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
-- **make_netusbee_regs.py** (9 connections) — `tools/make_netusbee_regs.py`
-- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
-- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
-- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
-- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
-- **.w()** (8 connections) — `tools/make_usatan_test.py`
-- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
-- **make_mfp_sync_probe.py** (8 connections) — `tools/make_mfp_sync_probe.py`
-- **main()** (7 connections) — `tools/make_falcon_sci_probe.py`
-- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
-- **build()** (7 connections) — `tools/make_usatan_hd.py`
-- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
-- **main()** (6 connections) — `tools/make_netusbee_regs.py`
-- *... and 65 more nodes in this community*
+- **main()** (102 connections) — `src/headless/main_headless.cpp`
+- **Tracer** (23 connections) — `src/core/Tracer.hpp`
+- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
+- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
+- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
+- **.attached()** (12 connections) — `src/io/CartridgeKey.hpp`
+- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
+- **.etherApply()** (10 connections) — `src/gui/App.hpp`
+- **.natApply()** (10 connections) — `src/gui/App.hpp`
+- **.netUsbeeEnabled()** (9 connections) — `src/core/Machine.hpp`
+- **drawNetDiskNotice()** (9 connections) — `src/gui/NetDiskNotice.cpp`
+- **.enableEtherNec()** (8 connections) — `src/core/Machine.hpp`
+- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
+- **.setLoopback()** (8 connections) — `src/io/MidiAcia.hpp`
+- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
+- **.configure()** (8 connections) — `src/Workstation.hpp`
+- **.open()** (7 connections) — `src/net/NatBackend.hpp`
+- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
+- **serialLoopbackSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
+- **.disableEtherNec()** (6 connections) — `src/core/Machine.hpp`
+- **.lastError()** (6 connections) — `src/net/NatBackend.hpp`
+- **argKeys()** (6 connections) — `src/headless/main_headless.cpp`
+- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
+- **.open()** (5 connections) — `src/core/Tracer.hpp`
+- **.setEnabled()** (5 connections) — `src/io/Isp1160.hpp`
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 546](Community_546.md) (27 shared connections)
-- [Community 23](Community_23.md) (26 shared connections)
-- [Community 735](Community_735.md) (26 shared connections)
-- [Community 49](Community_49.md) (6 shared connections)
-- [Community 87](Community_87.md) (4 shared connections)
-- [Community 215](Community_215.md) (4 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 204](Community_204.md) (3 shared connections)
-- [Community 252](Community_252.md) (3 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 200](Community_200.md) (2 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
+- [Community 61](Community_61.md) (16 shared connections)
+- [Community 349](Community_349.md) (15 shared connections)
+- [Community 541](Community_541.md) (15 shared connections)
+- [Community 42](Community_42.md) (12 shared connections)
+- [Community 290](Community_290.md) (12 shared connections)
+- [Community 69](Community_69.md) (10 shared connections)
+- [Community 89](Community_89.md) (9 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 40](Community_40.md) (5 shared connections)
+- [Community 36](Community_36.md) (5 shared connections)
+- [Community 163](Community_163.md) (5 shared connections)
 
 ## Source Files
 
-- `tools/check_server_media.py`
-- `tools/make_falcon_sci_probe.py`
-- `tools/make_gemdos_irq_test.py`
-- `tools/make_mfp_iack_probe.py`
-- `tools/make_mfp_sync_probe.py`
-- `tools/make_net_test.py`
-- `tools/make_netusbee_regs.py`
-- `tools/make_reloc_probe.py`
-- `tools/make_sting_test.py`
-- `tools/make_usatan_hd.py`
-- `tools/make_usatan_test.py`
-- `tools/run_nat_sting.py`
+- `CHANGELOG.md`
+- `docs/CASE_STUDIES.md`
+- `src/Workstation.hpp`
+- `src/core/Machine.hpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/NetDiskNotice.cpp`
+- `src/headless/main_headless.cpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/Isp1160.hpp`
+- `src/io/MidiAcia.hpp`
+- `src/io/Ne2000.hpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 278 (96%)
-- INFERRED: 13 (4%)
+- EXTRACTED: 141 (45%)
+- INFERRED: 173 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

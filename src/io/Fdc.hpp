@@ -74,6 +74,7 @@ public:
     // est entière). Appelé pour TOUT chemin d'un état autonome, et pour une copie de la
     // session dont le fichier a disparu. Sans résolveur, le chemin de l'état seul.
     void setMediaPathResolver(std::function<std::string(const std::string&)> fn) { mediaResolver_ = std::move(fn); }
+    void setStatePathBase(const std::string& base) { statePathBase_ = base; }   // cf. util/StatePath.hpp
     // Où un état autonome peut RECRÉER une disquette disparue (recreateMediaFile, cas du
     // web) : sans filtre, partout où recreateMediaFile l'admet (absolu, sans « .. ») ; un
     // état forgé y créait un fichier n'importe où dans le FS. Le frontend le borne à ses
@@ -725,6 +726,7 @@ private:
 
     std::function<void(FdcSound)> soundSink_;    // bruits mécaniques (cosmétique)
     std::function<std::string(const std::string&)> mediaResolver_;   // cf. setMediaPathResolver
+    std::string statePathBase_;                                       // cf. setStatePathBase
     std::function<bool(const std::string&)> recreateFilter_;        // cf. setMediaRecreateFilter
 
     Bus&     bus_;

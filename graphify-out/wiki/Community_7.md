@@ -1,60 +1,67 @@
 # Community 7
 
-> 148 nodes
+> 283 nodes
 
 ## Key Concepts
 
 - **Ikbd** (315 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::loadMcuRom()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::armMcuDelivery()** (3 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuDelivered()** (3 connections) — `src/io/IkbdMcu.cpp`
-- **.setJoystickProbe()** (3 connections) — `src/io/Ikbd.hpp`
-- **Mfp** (2 connections) — `src/io/Ikbd.hpp`
-- **.armMcuDelivery()** (2 connections) — `src/io/Ikbd.hpp`
-- **.setMcuRom()** (2 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::mcuClock()** (2 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuMouseReady()** (2 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::rearmMcuClock()** (2 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::runMcu()** (2 connections) — `src/io/IkbdMcu.cpp`
-- **function** (2 connections)
-- **.armCommonBootForTest()** (1 connections) — `src/io/Ikbd.hpp`
-- **.armFroggiesForTest()** (1 connections) — `src/io/Ikbd.hpp`
-- **.irqActive()** (1 connections) — `src/io/Ikbd.hpp`
-- **.loadMcuRom()** (1 connections) — `src/io/Ikbd.hpp`
-- **.onAutoSend()** (1 connections) — `src/io/Ikbd.hpp`
-- **.onJoystickMonitor()** (1 connections) — `src/io/Ikbd.hpp`
-- **.onTxEmpty()** (1 connections) — `src/io/Ikbd.hpp`
-- **.removeMcu()** (1 connections) — `src/io/Ikbd.hpp`
-- **array** (1 connections)
-- **deque** (1 connections)
-- **unique_ptr** (1 connections)
-- **string** (1 connections)
-- *... and 123 more nodes in this community*
+- **Ikbd.cpp** (94 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
+- **.firmwareEventTime()** (18 connections) — `src/io/Ikbd.hpp`
+- **.receiveSerialByte()** (15 connections) — `src/io/Ikbd.hpp`
+- **.rxFree()** (15 connections) — `src/io/Ikbd.hpp`
+- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
+- **.keyEvent()** (13 connections) — `src/io/Ikbd.hpp`
+- **.catchUpCpuTx()** (12 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::bootRom()** (11 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::sendAutoInput()** (11 connections) — `src/io/Ikbd.cpp`
+- **.mouseEvent()** (10 connections) — `src/io/Ikbd.hpp`
+- **.pushRxDelayed()** (10 connections) — `src/io/Ikbd.hpp`
+- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
+- **.trace()** (9 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onRxDeliver()** (9 connections) — `src/io/Ikbd.cpp`
+- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
+- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onResetResponse()** (8 connections) — `src/io/Ikbd.cpp`
+- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
+- **.clockSciRx()** (7 connections) — `src/io/Ikbd.hpp`
+- **.isMcuRom()** (7 connections) — `src/io/Ikbd.hpp`
+- **.runMcu()** (7 connections) — `src/io/Ikbd.hpp`
+- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
+- *... and 258 more nodes in this community*
 
 ## Relationships
 
-- [Community 195](Community_195.md) (44 shared connections)
-- [Community 230](Community_230.md) (33 shared connections)
-- [Community 505](Community_505.md) (24 shared connections)
-- [Community 579](Community_579.md) (15 shared connections)
-- [Community 661](Community_661.md) (11 shared connections)
-- [Community 899](Community_899.md) (9 shared connections)
-- [Community 6](Community_6.md) (7 shared connections)
-- [Community 259](Community_259.md) (5 shared connections)
-- [Community 104](Community_104.md) (4 shared connections)
-- [Community 428](Community_428.md) (4 shared connections)
+- [Community 6](Community_6.md) (86 shared connections)
+- [Community 505](Community_505.md) (32 shared connections)
+- [Community 664](Community_664.md) (12 shared connections)
+- [Community 558](Community_558.md) (11 shared connections)
+- [Community 899](Community_899.md) (10 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 428](Community_428.md) (5 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 454](Community_454.md) (4 shared connections)
+- [Community 593](Community_593.md) (4 shared connections)
 - [Community 301](Community_301.md) (3 shared connections)
-- [Community 454](Community_454.md) (3 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/LLE_HLE.md`
+- `packaging/android/README.md`
+- `src/io/Ikbd.cpp`
 - `src/io/Ikbd.hpp`
 - `src/io/IkbdMcu.cpp`
+- `tests/ikbd_held_logic.cpp`
+- `tests/ikbd_output_capacity_logic.cpp`
+- `tests/ikbd_pause_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 300 (91%)
-- INFERRED: 29 (9%)
+- EXTRACTED: 533 (77%)
+- INFERRED: 159 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

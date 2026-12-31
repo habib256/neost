@@ -1,31 +1,33 @@
 # Community 760
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **.advance()** (7 connections) — `src/io/Hd6301.hpp`
-- **.bitCycles()** (5 connections) — `src/io/Hd6301.hpp`
-- **.receive()** (3 connections) — `src/io/Hd6301.hpp`
-- **.run()** (3 connections) — `src/io/Hd6301.hpp`
-- **.startTx()** (2 connections) — `src/io/Hd6301.hpp`
-- **Hd6301::startTx()** (2 connections) — `src/io/Hd6301.cpp`
+- **Rig** (12 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.bootDue()** (2 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **scheduler** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 810](Community_810.md) (6 shared connections)
-- [Community 111](Community_111.md) (5 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
+- [Community 593](Community_593.md) (3 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Hd6301.cpp`
-- `src/io/Hd6301.hpp`
+- `tests/ikbd_sci_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (53%)
-- INFERRED: 8 (47%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

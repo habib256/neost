@@ -1,52 +1,44 @@
 # Community 579
 
-> 16 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **.resetHw()** (13 connections) — `src/io/Ikbd.hpp`
-- **.catchUpCpuTx()** (12 connections) — `src/io/Ikbd.hpp`
-- **Écarts voulus — ne pas réaligner** (11 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.bootRom()** (7 connections) — `src/io/Ikbd.hpp`
-- **.clockSciRx()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::removeMcu()** (5 connections) — `src/io/IkbdMcu.cpp`
-- **.advanceTx()** (4 connections) — `src/io/Ikbd.hpp`
-- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
-- **.scheduleCpuTx()** (4 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBit()** (3 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBits()** (3 connections) — `src/io/Ikbd.hpp`
-- **.mcuClock()** (3 connections) — `src/io/Ikbd.hpp`
-- **.sciFramingError()** (3 connections) — `src/io/Ikbd.hpp`
-- **.clockBcd()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
-- **.mcuLineLow()** (2 connections) — `src/io/Ikbd.hpp`
+- **Builds spécialisés** (7 connections) — `DEV.md`
+- **pickBootRom()** (6 connections) — `src/web/main_web.cpp`
+- **presetAt()** (6 connections) — `src/web/main_web.cpp`
+- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
+- **neost_pick_boot_rom()** (5 connections) — `src/web/main_web.cpp`
+- **neost_preset_query()** (4 connections) — `src/web/main_web.cpp`
+- **0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17)** (4 connections) — `CHANGELOG.md`
+- **neost_midi_ready()** (3 connections) — `src/web/main_web.cpp`
+- **neost_preset_id()** (3 connections) — `src/web/main_web.cpp`
+- **neost_preset_label()** (3 connections) — `src/web/main_web.cpp`
+- **neost_preset_note()** (3 connections) — `src/web/main_web.cpp`
+- **MachinePreset** (3 connections)
+- **string** (2 connections)
 
 ## Relationships
 
-- [Community 7](Community_7.md) (15 shared connections)
-- [Community 195](Community_195.md) (13 shared connections)
-- [Community 6](Community_6.md) (8 shared connections)
-- [Community 505](Community_505.md) (3 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 558](Community_558.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
+- [Community 68](Community_68.md) (16 shared connections)
+- [Community 61](Community_61.md) (4 shared connections)
+- [Community 173](Community_173.md) (2 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 - [Community 666](Community_666.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 259](Community_259.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 693](Community_693.md) (1 shared connections)
+- [Community 668](Community_668.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdMcu.cpp`
+- `CHANGELOG.md`
+- `DEV.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (46%)
-- INFERRED: 38 (54%)
+- EXTRACTED: 29 (71%)
+- INFERRED: 12 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

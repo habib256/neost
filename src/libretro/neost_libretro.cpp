@@ -383,8 +383,8 @@ void buildOptions(int lang) {
           "Autorise la sélection automatique du TOS à se replier sur EmuTOS embarqué."),
         "system", {{"enabled", on}, {"disabled", off}}, "enabled"));
     defs.push_back(def("neost_ram", T("Memory (restart)", "Mémoire (redémarrage)"),
-        T("ST-RAM size. Automatic: 1 MB, and a program that crashes after writing beyond it restarts with more.",
-          "Taille de la ST-RAM. Automatique : 1 Mo, et un programme qui plante après avoir écrit au-delà redémarre avec plus."),
+        T("ST-RAM size. Automatic: 1 MB (TT and Falcon: 4 MB), and a program that crashes after writing beyond it restarts with more.",
+          "Taille de la ST-RAM. Automatique : 1 Mo (TT et Falcon : 4 Mo), et un programme qui plante après avoir écrit au-delà redémarre avec plus."),
         "system", {{"auto", T("Automatic", "Automatique")}, {"256k", T("256 KB", "256 Ko")},
                    {"512k", T("512 KB", "512 Ko")}, {"1m", T("1 MB", "1 Mo")}, {"2m", T("2 MB", "2 Mo")},
                    {"2176k", T("2 MB + 128 KB", "2 Mo + 128 Ko")}, {"2560k", T("2.5 MB", "2,5 Mo")},
@@ -2032,9 +2032,13 @@ bool contentWantsSte(const std::string& path) {
     return false;
 }
 
-std::size_t parseRam(const std::string& v) {
-    if (v == "auto" && g_s.ramForced) return g_s.ramForced;     // mémoire automatique
-    return parseRamBytes(v == "auto" || v.empty() ? "1m" : v);
+// [B] Atari Falcon030 Service Guide C303062-001, § 1.0-1.1 : livré avec 1, 4 ou 14 Mo. Le choix automatique est 4 Mo,
+// comme le préréglage du bureau (MachinePresets.cpp) : Sonolumineszenz et Electric Night ne tiennent pas dans 1 Mo.
+// Le TT passe à 4 Mo par machineRamBytes.
+std::size_t parseRam(const std::string& v, MachineType machine) {
+    const bool automatic = v == "auto" || v.empty();
+    if (automatic && g_s.ramForced) return g_s.ramForced;     // mémoire automatique
+    return parseRamBytes(automatic ? (machine == MachineType::Falcon ? "4m" : "1m") : v);
 }
 
 // TOS et machine de la session. Faux (avec un message) si aucun TOS n'est utilisable.
@@ -2175,15 +2179,10 @@ std::string tosLabel(const std::string& path, MachineType machine) {
 using Rect = neost::ContentRegion;
 
 // Cadre de la trame selon l'option « Framing » (docs/LIBRETRO.md, « Zoom adaptatif »).
-// L'hystérésis de stContentRegion se compte en trames : on ne l'appelle QUE sur les
-// trames montrées (`shown`).
-Rect frameRect(bool shown) {
+Rect frameRectFor(const Rect& content) {
     const Shifter& sh = g_s.machine->shifter;
     const int w = sh.width(), h = sh.height();
     Rect r{0, 0, w, h};
-    Rect content = r;
-    if (shown || (g_opt.framing == RuntimeOptions::Framing::Adaptive && g_s.rw == 0))
-        content = neost::stContentRegion(sh, g_s.latch);
     switch (g_opt.framing) {
     case RuntimeOptions::Framing::Full:
         break;
@@ -2198,7 +2197,6 @@ Rect frameRect(bool shown) {
         }
         break;
     case RuntimeOptions::Framing::Adaptive: {
-        if (!shown && g_s.rw > 0) { r = {g_s.rx, g_s.ry, g_s.rw, g_s.rh}; break; }
         r = content;
         const int margin = int(g_opt.overscanMargin);
         if (margin && !machineHas68030(g_s.machine->machineType())) {
@@ -2220,6 +2218,31 @@ Rect frameRect(bool shown) {
     r.x = std::max(0, std::min(r.x, w - r.w));
     r.y = std::max(0, std::min(r.y, h - r.h));
     return r;
+}
+
+// L'hystérésis de stContentRegion se compte en trames : on ne l'appelle QUE sur les
+// trames montrées (`shown`), ou pour la première.
+Rect frameRect(bool shown) {
+    const Shifter& sh = g_s.machine->shifter;
+    const bool adaptive = g_opt.framing == RuntimeOptions::Framing::Adaptive;
+    Rect content{0, 0, sh.width(), sh.height()};
+    if (shown || (adaptive && g_s.rw == 0)) content = neost::stContentRegion(sh, g_s.latch);
+    else if (adaptive) {   // trame cachée : le cadre montré ne bouge pas, borné au tampon courant
+        const int w = std::max(1, std::min(g_s.rw, sh.width())), h = std::max(1, std::min(g_s.rh, sh.height()));
+        return {std::max(0, std::min(g_s.rx, sh.width() - w)), std::max(0, std::min(g_s.ry, sh.height() - h)), w, h};
+    }
+    return frameRectFor(content);
+}
+
+// Cadre qui convertit le toucher : celui d'une trame sans overscan retenu, déduit du seul état
+// émulé. Le cadre montré (g_s.rx…rh) dépend de l'hôte : une trame cachée (anticipation, retour en
+// arrière du netplay) ne le met pas à jour et l'état ne le porte pas, si bien qu'une trame rejouée
+// visait un autre point et que les deux joueurs divergeaient (tools/libretro_fuzz.py, étape osk).
+// Le pointeur ne sert qu'au bureau GEM, bordures fermées : les deux cadres n'y diffèrent que
+// pendant le maintien du cadre (Framing.cpp, kRelease) qui suit un programme en overscan.
+Rect pointerRect() {
+    neost::FramingLatch fresh;
+    return frameRectFor(neost::stContentRegion(g_s.machine->shifter, fresh));
 }
 
 struct FrameScale { unsigned x = 1, y = 1; };
@@ -2617,14 +2640,14 @@ void toggleDiskControlDrive();
 
 // Toucher → pointeur GEM (option « Touch moves the GEM pointer »). Coordonnées
 // RETRO_DEVICE_POINTER (-0x7FFF..0x7FFF sur l'image montrée) → point du tampon dans le
-// cadre envoyé → point de l'écran ST (zone active). Vrai tant que le pointeur a la main.
+// cadre du bureau (pointerRect) → point de l'écran ST (zone active). Vrai tant que le pointeur a la main.
 constexpr std::size_t kPointerQueueMax = 8;   // file du pointeur, bornée pour l'état (LRHOST1)
 
 bool applyPointer(Machine& m, bool physicalLeft, bool physicalRight) {
     const bool pressed = g_opt.pointer && g_inputState(0, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_PRESSED) != 0;
     if (!pressed && !g_s.pointerHeld && g_s.pointerQueue.empty()) return false;
     int x, y, w, h;
-    if (!g_opt.pointer || !g_s.rw || !m.desktopMousePosition(x, y, w, h)) {
+    if (!g_opt.pointer || !m.desktopMousePosition(x, y, w, h)) {
         g_s.pointerQueue.clear();
         g_s.pointerHeld = g_s.pointerSkip = false;
         return false;   // hors de GEM ou option coupée : la souris relative reprend dès cette trame
@@ -2633,8 +2656,9 @@ bool applyPointer(Machine& m, bool physicalLeft, bool physicalRight) {
         const int px = g_inputState(0, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_X);
         const int py = g_inputState(0, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_Y);
         const Shifter& sh = m.shifter;
-        const int bx = g_s.rx + int((int64_t(px) + 0x7FFF) * g_s.rw / 0xFFFF);
-        const int by = g_s.ry + int((int64_t(py) + 0x7FFF) * g_s.rh / 0xFFFF);
+        const Rect frame = pointerRect();
+        const int bx = frame.x + int((int64_t(px) + 0x7FFF) * frame.w / 0xFFFF);
+        const int by = frame.y + int((int64_t(py) + 0x7FFF) * frame.h / 0xFFFF);
         g_s.pointerX = bx - (sh.width() - sh.activeWidth()) / 2;
         g_s.pointerY = by - sh.activeTop();
         // Basse résolution : le tampon est à un point par pixel ; la mono et la moyenne
@@ -2803,7 +2827,7 @@ bool adoptStateMachine(const uint8_t* data, std::size_t size) {
         g_s.forcedMachine = want;
         g_s.tosOverride = path;
         g_s.ramForced = 0;
-        g_s.ramForced = ram != parseRam("auto") ? ram : 0;
+        g_s.ramForced = ram != parseRam("auto", want) ? ram : 0;
         g_s.restarts = std::max(saved.restarts, 1);
         g_s.undo = {};
         if (!loadContent(content.empty() ? nullptr : content.c_str())) continue;
@@ -3316,6 +3340,7 @@ std::string unpackArchive(const std::string& archive, std::string& note, fs::pat
     std::error_code ec;
     root = (g_saveDir.empty() ? fs::temp_directory_path(ec) / "neost-archives"
                                              : neostSaveDir() / "archives") / imageKey(hashImageBytes(kImageHashSeed, raw.data(), raw.size())) / archiveCacheName(archive);
+    const bool freshTree = !fs::exists(root, ec);
     if (fs::is_directory(root, ec)) sweepStaleParts(root);   // déjà extraite : restes d'une extraction interrompue
     std::string err;
     if (ar::isGzip(raw)) {
@@ -3333,11 +3358,15 @@ std::string unpackArchive(const std::string& archive, std::string& note, fs::pat
     using Member = std::pair<std::string, std::size_t>;
     std::vector<Member> disks, hardDisks, sheets, isos, carts, gemDirs, lists, progs, all;
     std::vector<std::string> folders;   // dossiers de l'archive : un dossier vide (« SAVE/ ») n'a pas d'autre trace
+    ar::UnpackedDates dates;            // dates de l'archive, que GEMDOS montre à l'Atari
     for (std::size_t i = 0; i < reader.members().size(); ++i) {
         const auto& m = reader.members()[i];
         if (m.directory) {
             const std::string rel = ar::safeMemberPath(m.name);
-            if (!rel.empty() && !ar::isMacMetadata(rel)) folders.push_back(rel);
+            if (!rel.empty() && !ar::isMacMetadata(rel)) {
+                folders.push_back(rel);
+                dates.folder(root / neost::u8::path(rel), m);
+            }
             continue;
         }
         const std::string rel = ar::safeMemberPath(m.name);
@@ -3362,6 +3391,7 @@ std::string unpackArchive(const std::string& archive, std::string& note, fs::pat
             logf(RETRO_LOG_WARN, "archive member %s: %s\n", it.first.c_str(), e2.empty() ? "cannot write" : e2.c_str());
             return false;
         }
+        dates.file(dst, reader.members()[it.second]);
         return true;
     };
     auto byName = [](const auto& a, const auto& b) { return lower(a.first) < lower(b.first); };
@@ -3382,6 +3412,7 @@ std::string unpackArchive(const std::string& archive, std::string& note, fs::pat
             notify("Cannot unpack " + member.first, 5000, RETRO_LOG_ERROR);
             return false;
         }
+        if (freshTree) dates.folders(root);   // plus tard, ces dates sont celles du jeu
         return true;
     };
     // Racine du lecteur : l'archive, ou le dossier `.gemdos` qui en contient tous les fichiers.
@@ -3796,7 +3827,7 @@ bool loadContent(const char* path) {
         return false;
     }
     machine = romMachine;
-    const std::size_t ram = playlistRam ? parseRamBytesOrZero(*boot.ram) : parseRam(ramOption);
+    const std::size_t ram = playlistRam ? parseRamBytesOrZero(*boot.ram) : parseRam(ramOption, machine);
     if (playlistRam && (!ram || machineRamBytes(machine, ram) != ram)) {
         notify(neost::lr::L("Invalid #NEOST-ST-RAM for the selected machine",
                            "#NEOST-ST-RAM invalide pour la machine choisie"), 5000, RETRO_LOG_ERROR);
@@ -3853,7 +3884,9 @@ bool loadContent(const char* path) {
         g_s.retiredRam.push_back(std::move(g_s.machine->bus.ttRam));
         g_s.publishedRam = nullptr;
     }
-    g_s.machine = std::make_unique<Machine>(ram, CpuCore::Moira, machine);
+    auto next = std::make_unique<Machine>(ram, CpuCore::Moira, machine);
+    if (g_s.machine) next->continueClocksOf(*g_s.machine);   // redémarrage dans la session
+    g_s.machine = std::move(next);
     g_s.haltCycles = 0;
     Machine& m = *g_s.machine;
     // Les fichiers du lecteur GEMDOS suivent les reprises d'état de la session (cf.
@@ -3924,6 +3957,7 @@ bool loadContent(const char* path) {
     // Un état d'un autre joueur (jeu en réseau) nomme SES copies privées : chercher ici
     // la copie de même nom, sinon la disquette de même nom de la liste (copiée alors).
     m.fdc.setMediaPathResolver([](const std::string& foreign) { return resolveForeignDisk(foreign); });
+    m.setStatePathBase(neostSaveDir().string());
     m.fdc.setDriveDoubleSided(0, g_s.driveDoubleSided[0]);
     m.fdc.setDriveDoubleSided(1, g_s.driveDoubleSided[1]);
     // Disque dur : écritures dans un calque porté par l'état (retour arrière, anticipation,
@@ -4577,6 +4611,10 @@ RETRO_API bool retro_load_game(const retro_game_info* game) {
         notify(neost::lr::L("Keyboard: real HD6301 processor", "Clavier : vrai processeur HD6301"), 2000);
     bool achievements = true;  // la RAM invitée est publiée par loadContentOrDrop
     g_env(RETRO_ENVIRONMENT_SET_SUPPORT_ACHIEVEMENTS, &achievements);
+    // La borne se fixe ici, sur la machine qui n'a pas encore tourné : prise à la première
+    // demande du frontend, elle suivait l'instant (TT, Falcon), et deux joueurs en réseau
+    // n'annonçaient pas la même taille.
+    retro_serialize_size();
     return true;
 }
 
@@ -5003,6 +5041,13 @@ RETRO_API size_t retro_serialize_size(void) {
             // est lu à chaque trame, jusqu'à l'anneau entier sinon (anticipation, avance
             // rapide sans son). Réservé d'emblée : la borne ne doit pas grandir.
             need += Crossbar::kDacStateMaxBytes - g_s.machine->xbar.pendingDac().size() * 12;
+        }
+        // TT : l'image présentée est dans l'état (Shifter::serializeTtVideo), vide au chargement.
+        // Réserver la plus grande du moniteur choisi : 1280 × 960 en monochrome, 640 × 480 en couleur.
+        if (g_s.machine->machineType() == MachineType::Tt) {
+            const std::size_t now = g_s.machine->shifter.ttStateImageBytes();
+            const std::size_t most = (g_s.machine->mfp.colorMonitor() ? 640u * 480u : 1280u * 960u) * 4u;
+            if (most > now) need += most - now;
         }
         if (need > g_s.stateBound) g_s.stateBound = need + 1024u * 1024u + (hardDisk ? kAcsiOverlayReserve : 0);
     }

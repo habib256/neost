@@ -1,39 +1,35 @@
 # Community 654
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **testFpuTiming()** (10 connections) — `tests/fpu_timing_logic.cpp`
-- **fpu_timing_logic.cpp** (10 connections) — `tests/fpu_timing_logic.cpp`
-- **example()** (7 connections) — `tests/fpu_timing_logic.cpp`
-- **typical()** (5 connections) — `tests/fpu_timing_logic.cpp`
-- **Timeline** (4 connections) — `src/io/FpuTiming.hpp`
-- **.issue()** (4 connections) — `src/io/FpuTiming.hpp`
-- **row()** (4 connections) — `tests/fpu_timing_logic.cpp`
-- **equal()** (3 connections) — `tests/fpu_timing_logic.cpp`
-- **mem()** (3 connections) — `tests/fpu_timing_logic.cpp`
-- **reg()** (3 connections) — `tests/fpu_timing_logic.cpp`
-- **busyUntil** (1 connections) — `src/io/FpuTiming.hpp`
+- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
+- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
+- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttFastRam** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttOutput** (1 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 364](Community_364.md) (7 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
-- [Community 427](Community_427.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 557](Community_557.md) (7 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FpuTiming.hpp`
-- `tests/fpu_timing_logic.cpp`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 19 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

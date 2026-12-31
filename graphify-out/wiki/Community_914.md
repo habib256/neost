@@ -1,31 +1,31 @@
 # Community 914
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **PixelFeed** (6 connections) — `src/core/Shifter.hpp`
-- **array** (4 connections)
-- **.frameStartPaletteView()** (3 connections) — `src/core/Shifter.hpp`
-- **bytes** (1 connections) — `src/core/Shifter.hpp`
-- **count** (1 connections) — `src/core/Shifter.hpp`
-- **off** (1 connections) — `src/core/Shifter.hpp`
-- **on** (1 connections) — `src/core/Shifter.hpp`
+- **VideoRecorder::run()** (9 connections) — `src/gui/VideoRecorder.cpp`
+- **.audio()** (6 connections) — `src/util/AviWriter.hpp`
+- **.isOpen()** (3 connections) — `src/util/AviWriter.hpp`
+- **.bytes()** (2 connections) — `src/util/AviWriter.hpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (3 shared connections)
-- [Community 634](Community_634.md) (1 shared connections)
-- [Community 95](Community_95.md) (1 shared connections)
+- [Community 359](Community_359.md) (5 shared connections)
+- [Community 756](Community_756.md) (3 shared connections)
+- [Community 176](Community_176.md) (2 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `src/gui/VideoRecorder.cpp`
+- `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 8 (50%)
+- INFERRED: 8 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

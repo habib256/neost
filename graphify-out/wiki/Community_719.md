@@ -1,28 +1,34 @@
 # Community 719
 
-> 7 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Source** (8 connections) — `src/io/FpuTiming.hpp`
-- **Double** (1 connections) — `src/io/FpuTiming.hpp`
-- **Extended** (1 connections) — `src/io/FpuTiming.hpp`
-- **Integer** (1 connections) — `src/io/FpuTiming.hpp`
-- **Packed** (1 connections) — `src/io/FpuTiming.hpp`
-- **Register** (1 connections) — `src/io/FpuTiming.hpp`
-- **Single** (1 connections) — `src/io/FpuTiming.hpp`
+- **MidiTimecode.hpp** (16 connections) — `src/audio/MidiTimecode.hpp`
+- **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
+- **fullFrame()** (4 connections) — `src/audio/MidiTimecode.hpp`
+- **quarterFrameData()** (4 connections) — `src/audio/MidiTimecode.hpp`
+- **rateCode()** (3 connections) — `src/audio/MidiTimecode.hpp`
+- **.operator==()** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **f** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **h** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **m** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **s** (1 connections) — `src/audio/MidiTimecode.hpp`
 
 ## Relationships
 
-- [Community 364](Community_364.md) (2 shared connections)
+- [Community 105](Community_105.md) (7 shared connections)
+- [Community 349](Community_349.md) (4 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/FpuTiming.hpp`
+- `src/audio/MidiTimecode.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 28 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

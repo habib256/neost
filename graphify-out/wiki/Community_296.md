@@ -1,6 +1,6 @@
 # Community 296
 
-> 32 nodes
+> 30 nodes
 
 ## Key Concepts
 
@@ -8,11 +8,9 @@
 - **Falcon et Combel** (7 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Lignes de 0 et 162 octets, STOP et états de réveil** (4 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Signaux du YM2149 sur STFM et STE** (4 connections) — `docs/ATARI_FORUM_MESURES.md`
-- **.noteRamWrite()** (3 connections) — `src/core/Shifter.hpp`
 - **68000 sur STE** (3 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **DSP56001 et SSI** (2 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Mega STE et HWTST** (2 connections) — `docs/ATARI_FORUM_MESURES.md`
-- **Écriture en RAM pendant la ligne** (2 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Accès RAM** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Attente du MFP sur STFM** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Autres expériences à reproduire** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
@@ -29,23 +27,23 @@
 - **Port hôte et ST-RAM** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Registre de contrôle et contention** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Rejouer les contrôles** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
-- *... and 7 more nodes in this community*
+- **Retours de f030probe** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **Résultats de NeoST sur les tables de Dio** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
+- [Community 752](Community_752.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/ATARI_FORUM_MESURES.md`
-- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 31 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -48,6 +48,7 @@
 #include "util/Utf8Io.hpp"
 #include "io/Ncr5380.hpp"
 #include "util/HostFile.hpp"
+#include "util/StatePath.hpp"
 #include "util/Unknowns.hpp"   // NEOST_F : passages dans les chemins [F]
 #include "util/Log.hpp"
 #include "io/WrittenTrack.hpp"
@@ -5048,7 +5049,8 @@ void Fdc::writeMedia(StateArchive& ar, int drive) const {
     uint8_t stx = dk.imgType == FloppyDisk::IMG_STX ? 1 : 0;
     uint8_t hwb = dk.hostWriteBack ? 1 : 0;
     ar(present); ar(stx); ar(hwb);
-    std::string path = present ? dk.path : std::string();
+    std::string path = present ? neost::statePath(dk.path, statePathBase_) : std::string();
+    if (path != dk.path) std::replace(path.begin(), path.end(), '\\', '/');   // même état sous Windows
     archString(ar, path);
     // L'archive ne fait que LIRE ces champs à l'écriture : const_cast sans mutation.
     std::vector<uint8_t> none;

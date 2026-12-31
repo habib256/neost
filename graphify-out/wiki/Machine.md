@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 387 connections · `src/core/Machine.hpp`
+> God node · 389 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -58,7 +58,7 @@
 - .appendMediaState_() `EXTRACTED`
 - .keyEvent() `EXTRACTED`
 - .runFrame() `EXTRACTED`
-- *…and 178 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 180 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - appInit() `INFERRED`
@@ -78,9 +78,9 @@
 - drawBeamInspector() `INFERRED`
 - adoptStateMachine() `INFERRED`
 - beginDraw() `INFERRED`
+- string `EXTRACTED`
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
-- testDataCycleNested030() `INFERRED`
 - *…and 76 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
