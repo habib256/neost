@@ -266,6 +266,7 @@ private:
     static constexpr std::size_t kMaxBorderChanges = 65536;   // borne par trame
     uint8_t read8Const(unsigned off) const;             // registres sans effet de bord
     uint32_t lineAddress(int y) const;
+    LineMode shiftMode() const;                         // profondeur seule, sans fetch
     LineMode currentMode() const;
     static int bppOf(const LineMode& m);
     uint32_t lineFetch(const LineMode& m) const;        // octets lus pendant le DE

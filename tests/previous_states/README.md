@@ -79,6 +79,12 @@ relu avec les unités actives et le délai désactivé. Les 20 trajectoires
 conservent leurs empreintes CPU et écran du format 112 aux mêmes points
 de contrôle. L'empreinte complète inclut la version du fichier.
 
+Le format 114 (2026-12-31) ajoute la queue d'écriture reportée du 68030 et le
+nombre de mots lus par le DE du VIDEL. Trajectoires relevées de nouveau : sur ST
+et STE, processeur et image sont identiques, seul le format change l'empreinte
+complète ; sur TT et Falcon, l'image est identique et le processeur avance, par
+le recouvrement des copies (docs/PERFORMANCE.md).
+
 Pour reproduire le corpus, compiler chaque tag séparément puis utiliser ses propres binaires.
 
 ```sh

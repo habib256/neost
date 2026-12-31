@@ -112,13 +112,20 @@ int Videl::bppOf(const LineMode& m) {
     return m.stShift == 0 ? 4 : m.stShift == 1 ? 2 : 1;
 }
 
-int Videl::bpp() const { return bppOf(currentMode()); }
+int Videl::bpp() const { return bppOf(shiftMode()); }
 
-Videl::LineMode Videl::currentMode() const {
+// Profondeur seule. deWords en dépend par cyclesPerPixel (VGA) : elle ne doit donc pas passer par
+// currentMode, qui appelle deWords.
+Videl::LineMode Videl::shiftMode() const {
     LineMode m;
     m.stShift = stShift_;
     m.stShifter = stShifter_;
     m.spshift = spshift_;
+    return m;
+}
+
+Videl::LineMode Videl::currentMode() const {
+    LineMode m = shiftMode();
     m.lwd = lwd_;
     m.fetch = uint16_t(deWords(bppOf(m)));
     m.scroll = scroll_;
