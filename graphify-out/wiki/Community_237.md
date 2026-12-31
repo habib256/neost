@@ -1,6 +1,6 @@
 # Community 237
 
-> 29 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **7. 📦 Livraison et interface** (7 connections) — `TODO.md`
 - **5. 🪜 Harnais et preuve — monter chaque verdict sur l'échelle** (6 connections) — `TODO.md`
 - **1. Feuille de route du TT030 — mesures sur le fer** (5 connections) — `TODO.md`
-- **10. Suites du Falcon et travaux communs** (4 connections) — `TODO.md`
 - **Ordre de reprise au 28 décembre 2026** (4 connections) — `TODO.md`
 - **4. 🕹️ Logithèque — ce qui doit tourner comme sur la machine** (3 connections) — `TODO.md`
 - **6. 🔌 Extensions — matériel réel, OFF par défaut** (3 connections) — `TODO.md`
@@ -29,21 +28,20 @@
 - **Prochains chantiers de l'interface *(auteur, 2026-12-17, dans cet ordre)*** (1 connections) — `TODO.md`
 - **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
 - **Références du projet** (1 connections) — `TODO.md`
-- *... and 4 more nodes in this community*
+- **Scène démo et outils de développement** (1 connections) — `TODO.md`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 286](Community_286.md) (1 shared connections)
 - [Community 548](Community_548.md) (1 shared connections)
 - [Community 357](Community_357.md) (1 shared connections)
 - [Community 350](Community_350.md) (1 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 - [Community 731](Community_731.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 19](Community_19.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
 - [Community 752](Community_752.md) (1 shared connections)
 
 ## Source Files
@@ -52,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 32 (80%)
-- INFERRED: 8 (20%)
+- EXTRACTED: 32 (86%)
+- INFERRED: 5 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

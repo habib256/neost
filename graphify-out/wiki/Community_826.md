@@ -1,30 +1,27 @@
 # Community 826
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.requestParkedAbort()** (3 connections) — `src/core/Machine.hpp`
-- **Blit HOG long sur le web et Android (2026-11-12)** (3 connections) — `CHANGELOG.md`
-- **.yield()** (2 connections) — `src/core/EmuFiber.hpp`
+- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **ImDrawList** (3 connections)
+- **ImDrawCmd** (2 connections)
 
 ## Relationships
 
-- [Community 65](Community_65.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 382](Community_382.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/EmuFiber.hpp`
-- `src/core/Machine.hpp`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (50%)
-- INFERRED: 3 (50%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

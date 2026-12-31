@@ -1,28 +1,32 @@
 # Community 693
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
-- **busHz** (1 connections) — `src/core/Pacing.hpp`
-- **cpuHz** (1 connections) — `src/core/Pacing.hpp`
-- **label** (1 connections) — `src/core/Pacing.hpp`
-- **mclkHz** (1 connections) — `src/core/Pacing.hpp`
-- **name** (1 connections) — `src/core/Pacing.hpp`
+- **Geometry** (11 connections) — `src/io/Nova.hpp`
+- **Geometry** (1 connections)
+- **height** (1 connections) — `src/io/Nova.hpp`
+- **hiColor** (1 connections) — `src/io/Nova.hpp`
+- **planar** (1 connections) — `src/io/Nova.hpp`
+- **start** (1 connections) — `src/io/Nova.hpp`
+- **stride** (1 connections) — `src/io/Nova.hpp`
+- **width** (1 connections) — `src/io/Nova.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (2 shared connections)
+- [Community 587](Community_587.md) (2 shared connections)
+- [Community 670](Community_670.md) (1 shared connections)
+- [Community 725](Community_725.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Pacing.hpp`
+- `src/io/Nova.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (82%)
+- INFERRED: 2 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

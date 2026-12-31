@@ -1,56 +1,63 @@
 # Community 245
 
-> 35 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **run_fat32.py** (25 connections) — `tools/run_fat32.py`
-- **Asm** (12 connections) — `tools/steem_timing.py`
-- **main()** (11 connections) — `tools/run_fat32.py`
-- **test_program()** (9 connections) — `tools/run_fat32.py`
-- **build_disk()** (7 connections) — `tools/run_fat32.py`
-- **mtools()** (7 connections) — `tools/run_fat32.py`
-- **driver()** (6 connections) — `tools/run_fat32.py`
-- **fsck()** (5 connections) — `tools/run_fat32.py`
-- **prg()** (5 connections) — `tools/run_fat32.py`
-- **run()** (4 connections) — `tools/run_fat32.py`
-- **skip()** (4 connections) — `tools/run_fat32.py`
-- **.w()** (4 connections) — `tools/steem_timing.py`
-- **child_program()** (3 connections) — `tools/run_fat32.py`
-- **mbr()** (3 connections) — `tools/run_fat32.py`
-- **put()** (3 connections) — `tools/run_fat32.py`
-- **read_back()** (3 connections) — `tools/run_fat32.py`
-- **string()** (3 connections) — `tools/run_fat32.py`
-- **.pcrel()** (3 connections) — `tools/steem_timing.py`
-- **.short()** (3 connections) — `tools/steem_timing.py`
-- **timing_program()** (3 connections) — `tools/steem_timing.py`
-- **path()** (2 connections) — `tools/run_fat32.py`
-- **say()** (2 connections) — `tools/run_fat32.py`
-- **.dbra()** (2 connections) — `tools/steem_timing.py`
-- **check()** (1 connections) — `tools/run_fat32.py`
-- **.finish()** (1 connections) — `tools/steem_timing.py`
-- *... and 10 more nodes in this community*
+- **PortDevices** (57 connections) — `src/io/PortDevices.hpp`
+- **PortDevices.cpp** (25 connections) — `src/io/PortDevices.cpp`
+- **.fits()** (13 connections) — `src/io/PortDevices.hpp`
+- **.id()** (9 connections) — `src/io/PortDevices.hpp`
+- **.label()** (9 connections) — `src/io/PortDevices.hpp`
+- **.defaultPort()** (8 connections) — `src/io/PortDevices.hpp`
+- **Device** (8 connections)
+- **Périphériques des ports — un par port : clés joystick / série, DAC Pro Sound, boutons (`--plug`, GUI Dongles)** (8 connections) — `docs/EXTENSIONS.md`
+- **.plug()** (7 connections) — `src/io/PortDevices.hpp`
+- **.portId()** (7 connections) — `src/io/PortDevices.hpp`
+- **Port** (6 connections)
+- **Entry** (5 connections) — `src/io/PortDevices.cpp`
+- **di()** (5 connections) — `src/io/PortDevices.cpp`
+- **neost_port_device_label()** (5 connections) — `src/web/main_web.cpp`
+- **.joyOverlay()** (4 connections) — `src/io/PortDevices.hpp`
+- **.onJoystick()** (4 connections) — `src/io/PortDevices.hpp`
+- **PortDevices::unplugAll()** (3 connections) — `src/io/PortDevices.cpp`
+- **Dongles, 2e passe : oracle de rejeu, un périphérique par port, port cartouche abstrait (2026-08-23)** (3 connections) — `CHANGELOG.md`
+- **.reset()** (2 connections) — `src/io/PortDevices.hpp`
+- **PortDevices::any()** (2 connections) — `src/io/PortDevices.cpp`
+- **PortDevices::reset()** (2 connections) — `src/io/PortDevices.cpp`
+- **.any()** (1 connections) — `src/io/PortDevices.hpp`
+- **.unplugAll()** (1 connections) — `src/io/PortDevices.hpp`
+- **id** (1 connections) — `src/io/PortDevices.cpp`
+- **label** (1 connections) — `src/io/PortDevices.cpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 546](Community_546.md) (7 shared connections)
-- [Community 735](Community_735.md) (4 shared connections)
-- [Community 23](Community_23.md) (4 shared connections)
-- [Community 252](Community_252.md) (3 shared connections)
-- [Community 42](Community_42.md) (3 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 59](Community_59.md) (1 shared connections)
+- [Community 823](Community_823.md) (20 shared connections)
+- [Community 290](Community_290.md) (11 shared connections)
+- [Community 69](Community_69.md) (6 shared connections)
+- [Community 68](Community_68.md) (6 shared connections)
+- [Community 40](Community_40.md) (5 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 428](Community_428.md) (3 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_fat32.py`
-- `tools/steem_timing.py`
+- `CHANGELOG.md`
+- `docs/EXTENSIONS.md`
+- `src/io/PortDevices.cpp`
+- `src/io/PortDevices.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 82 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 124 (87%)
+- INFERRED: 18 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

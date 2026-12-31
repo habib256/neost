@@ -1,12 +1,13 @@
 # Community 106
 
-> 49 nodes
+> 51 nodes
 
 ## Key Concepts
 
 - **StePads** (55 connections) — `src/io/StePads.hpp`
 - **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
 - **.sel()** (4 connections) — `src/io/StePads.hpp`
+- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
 - **.readDirections()** (3 connections) — `src/io/StePads.hpp`
 - **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
 - **.stickData()** (2 connections) — `src/io/StePads.hpp`
@@ -19,6 +20,7 @@
 - **.setMegaSte()** (1 connections) — `src/io/StePads.hpp`
 - **.writeSelectByte()** (1 connections) — `src/io/StePads.hpp`
 - **.writeSelectWord()** (1 connections) — `src/io/StePads.hpp`
+- **StateArchive** (1 connections)
 - **analog_** (1 connections) — `src/io/StePads.hpp`
 - **ANALOG_MAX** (1 connections) — `src/io/StePads.hpp`
 - **ANALOG_MID** (1 connections) — `src/io/StePads.hpp`
@@ -27,18 +29,16 @@
 - **FIRE** (1 connections) — `src/io/StePads.hpp`
 - **hasAnalog_** (1 connections) — `src/io/StePads.hpp`
 - **JAG_0** (1 connections) — `src/io/StePads.hpp`
-- **JAG_1** (1 connections) — `src/io/StePads.hpp`
-- **JAG_2** (1 connections) — `src/io/StePads.hpp`
-- *... and 24 more nodes in this community*
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 594](Community_594.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 752](Community_752.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
+- [Community 834](Community_834.md) (2 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
-- [Community 834](Community_834.md) (1 shared connections)
+- [Community 555](Community_555.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
 
@@ -48,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 55 (90%)
-- INFERRED: 6 (10%)
+- EXTRACTED: 56 (89%)
+- INFERRED: 7 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

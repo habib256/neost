@@ -1,34 +1,30 @@
 # Community 718
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.bootDue()** (2 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **scheduler** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **.cmd()** (4 connections) — `tools/drive_explore.py`
+- **.fields()** (3 connections) — `tools/drive_explore.py`
+- **.close()** (2 connections) — `tools/drive_explore.py`
+- **.tail()** (2 connections) — `tools/drive_explore.py`
+- **.__init__()** (1 connections) — `tools/drive_explore.py`
+- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
+- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
 
 ## Relationships
 
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_reset_logic.cpp`
+- `tools/drive_explore.py`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

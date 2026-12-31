@@ -1,38 +1,47 @@
 # Community 666
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **AviWriter.cpp** (13 connections) — `src/util/AviWriter.cpp`
-- **.put()** (8 connections) — `src/util/AviWriter.hpp`
-- **.u32()** (6 connections) — `src/util/AviWriter.hpp`
-- **.chunk()** (5 connections) — `src/util/AviWriter.hpp`
-- **.video()** (5 connections) — `src/util/AviWriter.hpp`
-- **AviWriter::close()** (5 connections) — `src/util/AviWriter.cpp`
-- **AviWriter::header()** (5 connections) — `src/util/AviWriter.cpp`
-- **.u16()** (4 connections) — `src/util/AviWriter.hpp`
-- **size_t** (4 connections)
+- **Bus::peripheralReset()** (16 connections) — `src/core/Bus.cpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **.read()** (6 connections) — `src/io/TtScsi.hpp`
+- **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
+- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
+- **machineHasKeyboardReset()** (5 connections) — `src/core/MachineType.hpp`
+- **.reset()** (4 connections) — `src/io/TtScsi.hpp`
+- **Bus** (4 connections)
+- **.resetTtSccDma()** (3 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 325](Community_325.md) (9 shared connections)
-- [Community 821](Community_821.md) (3 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 14](Community_14.md) (8 shared connections)
+- [Community 42](Community_42.md) (4 shared connections)
+- [Community 349](Community_349.md) (3 shared connections)
+- [Community 247](Community_247.md) (2 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/AviWriter.cpp`
-- `src/util/AviWriter.hpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Shifter.hpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (83%)
-- INFERRED: 6 (17%)
+- EXTRACTED: 26 (49%)
+- INFERRED: 27 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

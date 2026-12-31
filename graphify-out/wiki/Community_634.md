@@ -1,47 +1,46 @@
 # Community 634
 
-> 18 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **ExtraView** (13 connections) — `src/gui/App.hpp`
-- **Memo** (12 connections) — `src/core/DisasmNav.hpp`
-- **.clear()** (4 connections) — `src/core/DisasmNav.hpp`
-- **View** (2 connections)
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **dataWords** (1 connections) — `src/core/DisasmNav.hpp`
-- **kCap** (1 connections) — `src/core/DisasmNav.hpp`
-- **known** (1 connections) — `src/core/DisasmNav.hpp`
-- **uncertain** (1 connections) — `src/core/DisasmNav.hpp`
-- **addr** (1 connections) — `src/gui/App.hpp`
-- **addrBuf** (1 connections) — `src/gui/App.hpp`
-- **error** (1 connections) — `src/gui/App.hpp`
-- **follow** (1 connections) — `src/gui/App.hpp`
-- **lastFollow** (1 connections) — `src/gui/App.hpp`
-- **memo** (1 connections) — `src/gui/App.hpp`
-- **view** (1 connections) — `src/gui/App.hpp`
-- **wheelRest** (1 connections) — `src/gui/App.hpp`
+- **drawBeamInspector()** (20 connections) — `src/gui/BeamInspector.cpp`
+- **.resumeFromBreak()** (7 connections) — `src/io/Dsp56001.hpp`
+- **startRun()** (6 connections) — `src/gui/BeamInspector.cpp`
+- **crosshair()** (4 connections) — `src/gui/BeamInspector.cpp`
+- **stColour()** (4 connections) — `src/gui/BeamInspector.cpp`
+- **App** (3 connections)
+- **resName()** (2 connections) — `src/gui/BeamInspector.cpp`
+- **Machine** (2 connections)
+- **ImDrawList** (1 connections)
+- **ImVec2** (1 connections)
+- **ImVec4** (1 connections)
+- **Target** (1 connections)
 
 ## Relationships
 
-- [Community 658](Community_658.md) (2 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 241](Community_241.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
+- [Community 131](Community_131.md) (2 shared connections)
+- [Community 377](Community_377.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 914](Community_914.md) (1 shared connections)
+- [Community 381](Community_381.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DisasmNav.hpp`
-- `src/gui/App.hpp`
+- `src/gui/BeamInspector.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 20 (51%)
+- INFERRED: 19 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

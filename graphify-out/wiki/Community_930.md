@@ -1,21 +1,39 @@
 # Community 930
 
-> 6 nodes
+> 22 nodes
 
 ## Key Concepts
 
+- **case_drive_overlay()** (12 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
+- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
 - **case_video_formats()** (7 connections) — `tools/run_libretro.py`
+- **case_personal_save_floppy()** (5 connections) — `tools/run_libretro.py`
+- **_floppy_probe_result()** (5 connections) — `tools/run_libretro.py`
 - **_env()** (4 connections) — `tools/run_libretro.py`
+- **badge()** (2 connections) — `tools/run_libretro.py`
 - **_env()** (2 connections) — `tools/run_libretro.py`
+- **pixels()** (2 connections) — `tools/run_libretro.py`
+- **color()** (1 connections) — `tools/run_libretro.py`
 - **frames()** (1 connections) — `tools/run_libretro.py`
 - **_video()** (1 connections) — `tools/run_libretro.py`
+- **Super, puis XBIOS 8 (lecture) ou 9 (écriture), piste 79, secteur 9. D0 est…** (1 connections) — `tools/run_libretro.py`
+- **Un SF354 ignore la seconde face, indépendamment de la géométrie du média.** (1 connections) — `tools/run_libretro.py`
+- **Une M3U débranche A. Disc Control pilote B et la reprise conserve le tiroir.** (1 connections) — `tools/run_libretro.py`
+- **La languette déclarée suit le média après échange et reprise de l'état.** (1 connections) — `tools/run_libretro.py`
+- **Une disquette de sauvegarde formatée et persistante, isolée par contenu.** (1 connections) — `tools/run_libretro.py`
+- **Les témoins vidéo suivent un accès réel et le tiroir, sans interface LED.** (1 connections) — `tools/run_libretro.py`
 - **Frontends 16 bits : pixels, pas de ligne et clavier virtuel, y compris sans…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 59](Community_59.md) (2 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 222](Community_222.md) (1 shared connections)
+- [Community 222](Community_222.md) (13 shared connections)
+- [Community 143](Community_143.md) (5 shared connections)
+- [Community 59](Community_59.md) (4 shared connections)
+- [Community 71](Community_71.md) (4 shared connections)
+- [Community 145](Community_145.md) (1 shared connections)
 
 ## Source Files
 
@@ -23,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 51 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

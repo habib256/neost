@@ -25,9 +25,9 @@ Cache::reset(CPUModel model)
 }
 
 bool
-Cache::hit(u32 addr, bool supervisor) const
+Cache::hit(u32 addr, u8 space) const
 {
-    return valid[slot(addr)] && tags[index(addr)] == tag(addr, supervisor);
+    return valid[slot(addr)] && tags[index(addr)] == tag(addr, space);
 }
 
 void
@@ -37,9 +37,9 @@ Cache::invalidateLine(u32 addr)
 }
 
 void
-Cache::insert(u32 addr, bool supervisor, u32 value)
+Cache::insert(u32 addr, u8 space, u32 value)
 {
-    auto t = tag(addr, supervisor);
+    auto t = tag(addr, space);
 
     // Invalidate the entire line if the tag differs
     if (tags[index(addr)] != t) invalidateLine(addr);
@@ -87,7 +87,7 @@ Cache::externallyInhibited(u32 physical) const
 }
 
 void
-Cache::burstFill(u32 logical, u32 physical, bool supervisor)
+Cache::burstFill(u32 logical, u32 physical, u8 space)
 {
     // A burst fill loads the remaining longwords of the line right behind the
     // one that has just been loaded. The MMU translates the first longword.
@@ -101,7 +101,7 @@ Cache::burstFill(u32 logical, u32 physical, bool supervisor)
     for (int i = 0; i < 3; i++) {
 
         lw = (lw + 1) & 3;
-        insert(lbase + 4 * lw, supervisor, moira.read32((pbase + 4 * lw) & moira.getAddrMask()));
+        insert(lbase + 4 * lw, space, moira.read32((pbase + 4 * lw) & moira.getAddrMask()));
     }
 }
 
@@ -241,10 +241,8 @@ DCache::caarDidChange(u32 value)
 bool
 DCache::read(u32 addr, u8 fc, u32 &result)
 {
-    bool supervisor = fc & 4;
-
     // Serve the longword from the cache if possible
-    lastHit = hit(addr, supervisor);
+    lastHit = hit(addr, fc);
     if (lastHit) {
         
         result = data[slot(addr)];
@@ -265,22 +263,22 @@ DCache::read(u32 addr, u8 fc, u32 &result)
 
     if (!frozen) {
 
-        insert(addr, supervisor, result);
+        insert(addr, fc, result);
 
         if (burstEnabled(phys) && validCount(addr) == 1) {
-            burstFill(addr, phys, supervisor);
+            burstFill(addr, phys, fc);
         }
     }
     return true;
 }
 
 void
-DCache::write(u32 addr, bool supervisor, u32 mask, u32 value, bool ci)
+DCache::write(u32 addr, u8 fc, u32 mask, u32 value, bool ci)
 {
     bool writeAllocate = moira.reg.cacr & CACR::WA;
     bool full = mask == 0xFFFFFFFF;
 
-    if (hit(addr, supervisor)) {
+    if (hit(addr, fc)) {
 
         // Drop the entry for a full write to an inhibited page
         if (ci && full && writeAllocate) {
@@ -296,7 +294,7 @@ DCache::write(u32 addr, bool supervisor, u32 mask, u32 value, bool ci)
     } else if (writeAllocate && !frozen && !ci) {
 
         // On a partial write miss, clear the selected valid bit and keep the tag.
-        if (full) insert(addr, supervisor, value);
+        if (full) insert(addr, fc, value);
         else invalidate(addr);
     }
 }

@@ -1299,8 +1299,8 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   la phase des pages de 4 Kio ([essai](docs/BUS_FALCON_MESURES.md#essai-discriminant-sur-la-base-vidéo))
   et le délai variable entre VREQ et RAS. [A] L’[avance de la première demande](docs/BUS_FALCON_MESURES.md#dates-des-demandes)
   sur DE est mesurée en RGB, VGA et monochrome. Pour dater son service, relever ensemble DE, VREQ, VLD, RAS, CPUCLK et AS.
-- **Enraged : éclairs noirs du sol trop fréquents** · P3 ⭘ · [F] — 30 à 42 dans NeoST contre 14 sur la [vidéo d’un Falcon](https://www.youtube.com/watch?v=Jes9K8n7sYs), à 25 images/s. Le mécanisme est
-  compris ([étude](docs/CASE_STUDIES.md#démos-falcon-et-tt-2026-12-04)), pas l’excès : raccourcir MUL.W de 8 horloges ne le réduit pas. La scène avance aussi 6 % trop lentement.
+- **Enraged : scène 3D 6 % trop lente** · P3 ⭘ · [F] — 53,1 trames NeoST pour une seconde de la [vidéo d’un Falcon](https://www.youtube.com/watch?v=Jes9K8n7sYs), au lieu de 50. La scène calcule en
+  roue libre, sans attendre la VBL ; MULS.W y pèse 23 % du temps, MOVEM 20 %. Même sens que l’écart de CoreMark ci-dessous.
 - **CoreMark du Falcon** · P2 ◐ · [A] rapporté — il manque 3,5 à 5 % à 8 et 16 MHz dans les modes à plans, 1 % en True Color
   ([mesures](docs/PERFORMANCE.md#recouvrement-des-instructions-du-68030)). L'écart est du côté du 68030, pas du bus. Pistes [F] : MULS.W
   à 27 horloges, recouvrement des lectures. Le moniteur des deux relevés est déduit ; leurs auteurs le trancheraient.

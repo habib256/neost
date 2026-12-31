@@ -1,73 +1,56 @@
 # Community 212
 
-> 41 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **.hardReset()** (58 connections) — `src/core/Machine.hpp`
-- **.restartLostSession_()** (40 connections) — `src/core/Machine.hpp`
-- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
-- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
-- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
-- **.enabled()** (13 connections) — `src/io/Isp1160.hpp`
-- **.enabled()** (13 connections) — `src/io/Ne2000.hpp`
-- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **.sessionConfig()** (10 connections) — `src/core/Machine.hpp`
-- **loadRtcFromConfig()** (9 connections) — `src/gui/App.cpp`
-- **snapshotRtc()** (9 connections) — `src/gui/App.cpp`
-- **drawNetDiskNotice()** (9 connections) — `src/gui/NetDiskNotice.cpp`
+- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
+- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
 - **App::hardwareOptionsApply()** (8 connections) — `src/gui/App.cpp`
-- **consumeSerialNetRequests()** (8 connections) — `src/gui/AppLoop.cpp`
-- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (8 connections) — `docs/IMPLEMENTED.md`
-- **.setTtHdFloppy()** (6 connections) — `src/core/Bus.hpp`
+- **falconCpuIs040()** (6 connections) — `src/core/MachineType.hpp`
+- **.setFalconCpu()** (5 connections) — `src/core/Cpu68k.hpp`
 - **.setFpu68881()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.falcon040()** (5 connections) — `src/core/Bus.hpp`
 - **.setFpuPresent()** (5 connections) — `src/core/Bus.hpp`
-- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.powerOnDsp()** (4 connections) — `src/core/Machine.hpp`
-- **.processIack()** (4 connections) — `src/io/Scc.hpp`
-- **.clockPhase64()** (4 connections) — `src/io/Mfp.hpp`
-- **.reset()** (4 connections) — `src/io/Scu.hpp`
-- **Machine** (4 connections)
-- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- *... and 16 more nodes in this community*
+- **.falconCpuConfig_()** (5 connections) — `src/core/Machine.hpp`
+- **.setFalcon040()** (4 connections) — `src/core/Bus.hpp`
+- **.setFalconCpu()** (4 connections) — `src/core/Bus.hpp`
+- **Cpu68k::falconCpu()** (3 connections) — `src/core/Cpu68k.cpp`
+- **.soundOutputApply()** (2 connections) — `src/gui/App.hpp`
+- **Dfb1** (1 connections) — `src/core/MachineType.hpp`
+- **Mc68030** (1 connections) — `src/core/MachineType.hpp`
+- **Mc68040** (1 connections) — `src/core/MachineType.hpp`
+- **Mc68LC040** (1 connections) — `src/core/MachineType.hpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (23 shared connections)
-- [Community 541](Community_541.md) (15 shared connections)
-- [Community 14](Community_14.md) (13 shared connections)
-- [Community 41](Community_41.md) (11 shared connections)
-- [Community 290](Community_290.md) (9 shared connections)
-- [Community 292](Community_292.md) (7 shared connections)
-- [Community 6](Community_6.md) (7 shared connections)
-- [Community 69](Community_69.md) (7 shared connections)
-- [Community 9](Community_9.md) (7 shared connections)
-- [Community 27](Community_27.md) (6 shared connections)
-- [Community 163](Community_163.md) (5 shared connections)
-- [Community 67](Community_67.md) (5 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 61](Community_61.md) (4 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 774](Community_774.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
 - `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/NetDiskNotice.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/Isp1160.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/Ne2000.hpp`
-- `src/io/Scc.hpp`
-- `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (28%)
-- INFERRED: 184 (72%)
+- EXTRACTED: 36 (55%)
+- INFERRED: 29 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

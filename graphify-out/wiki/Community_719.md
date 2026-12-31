@@ -1,39 +1,29 @@
 # Community 719
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
-- **AndroidMenu::refreshDrives()** (5 connections) — `src/android/AndroidMenu.cpp`
-- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **main()** (3 connections) — `tests/android_menu_preview.cpp`
-- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
-- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
-- **string** (1 connections)
-- **ImVec2** (1 connections)
-- **ImVec4** (1 connections)
+- **Source** (8 connections) — `src/io/FpuTiming.hpp`
+- **Double** (1 connections) — `src/io/FpuTiming.hpp`
+- **Extended** (1 connections) — `src/io/FpuTiming.hpp`
+- **Integer** (1 connections) — `src/io/FpuTiming.hpp`
+- **Packed** (1 connections) — `src/io/FpuTiming.hpp`
+- **Register** (1 connections) — `src/io/FpuTiming.hpp`
+- **Single** (1 connections) — `src/io/FpuTiming.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (6 shared connections)
-- [Community 92](Community_92.md) (4 shared connections)
-- [Community 290](Community_290.md) (3 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
-- [Community 731](Community_731.md) (1 shared connections)
+- [Community 364](Community_364.md) (2 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.cpp`
-- `src/android/AndroidMenu.hpp`
-- `tests/android_menu_preview.cpp`
+- `src/io/FpuTiming.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (73%)
-- INFERRED: 7 (27%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

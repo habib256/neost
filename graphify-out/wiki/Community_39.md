@@ -1,6 +1,6 @@
 # Community 39
 
-> 117 nodes
+> 118 nodes
 
 ## Key Concepts
 
@@ -27,24 +27,24 @@
 - **main()** (7 connections) — `tools/check_fullscreen_two_instances.py`
 - **.run()** (7 connections) — `tools/libretro_bench.py`
 - **run()** (7 connections) — `tools/run_perfbench.py`
+- **multiprocessing** (7 connections)
 - **platform** (7 connections)
-- **SystemInfo** (6 connections) — `tools/libretro_frontend.py`
-- *... and 92 more nodes in this community*
+- *... and 93 more nodes in this community*
 
 ## Relationships
 
-- [Community 546](Community_546.md) (40 shared connections)
-- [Community 23](Community_23.md) (16 shared connections)
-- [Community 86](Community_86.md) (12 shared connections)
-- [Community 42](Community_42.md) (11 shared connections)
+- [Community 546](Community_546.md) (52 shared connections)
+- [Community 23](Community_23.md) (24 shared connections)
 - [Community 49](Community_49.md) (10 shared connections)
 - [Community 59](Community_59.md) (9 shared connections)
-- [Community 327](Community_327.md) (5 shared connections)
+- [Community 37](Community_37.md) (7 shared connections)
 - [Community 565](Community_565.md) (5 shared connections)
-- [Community 252](Community_252.md) (4 shared connections)
-- [Community 735](Community_735.md) (3 shared connections)
+- [Community 215](Community_215.md) (4 shared connections)
+- [Community 549](Community_549.md) (3 shared connections)
 - [Community 71](Community_71.md) (2 shared connections)
 - [Community 192](Community_192.md) (2 shared connections)
+- [Community 252](Community_252.md) (2 shared connections)
+- [Community 113](Community_113.md) (2 shared connections)
 
 ## Source Files
 
@@ -58,7 +58,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 349 (97%)
+- EXTRACTED: 354 (97%)
 - INFERRED: 12 (3%)
 - AMBIGUOUS: 0 (0%)
 

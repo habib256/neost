@@ -1,68 +1,72 @@
 # Community 42
 
-> 88 nodes
+> 92 nodes
 
 ## Key Concepts
 
-- **shutil** (149 connections)
-- **compare_titles.py** (37 connections) — `tools/compare_titles.py`
-- **check_compare_titles.py** (33 connections) — `tools/check_compare_titles.py`
-- **run_ste_dma_audio.py** (28 connections) — `tools/run_ste_dma_audio.py`
-- **title_cmd.py** (22 connections) — `tools/title_cmd.py`
-- **run_game_replay.py** (18 connections) — `tools/run_game_replay.py`
-- **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
-- **main()** (12 connections) — `tools/check_compare_titles.py`
-- **one()** (12 connections) — `tools/compare_titles.py`
-- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
-- **build_parser()** (11 connections) — `tools/title_cmd.py`
-- **main()** (11 connections) — `tools/run_stblitter_bench.py`
-- **test_replay()** (11 connections) — `tools/run_ste_dma_audio.py`
-- **hatari_shots()** (10 connections) — `tools/compare_titles.py`
-- **best_match()** (10 connections) — `tools/compare_titles.py`
-- **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
-- **neost_cmd()** (10 connections) — `tools/title_cmd.py`
-- **main()** (9 connections) — `tools/compare_titles.py`
-- **test_cartridge()** (9 connections) — `tools/run_ste_dma_audio.py`
-- **finish_args()** (8 connections) — `tools/title_cmd.py`
-- **neost_frames()** (8 connections) — `tools/compare_titles.py`
-- **read_neost_frames()** (8 connections) — `tools/compare_titles.py`
-- **main()** (8 connections) — `tools/run_game_replay.py`
-- **play()** (8 connections) — `tools/run_game_replay.py`
-- **main()** (8 connections) — `tools/trace_tos206_boot.py`
-- *... and 63 more nodes in this community*
+- **Machine.cpp** (126 connections) — `src/core/Machine.cpp`
+- **TtScsi** (43 connections) — `src/io/TtScsi.hpp`
+- **.stateMatchesSession_()** (24 connections) — `src/core/Machine.hpp`
+- **.loadStateWithMedia()** (22 connections) — `src/core/Machine.hpp`
+- **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
+- **size_t** (18 connections)
+- **.diskRollback()** (16 connections) — `src/core/Machine.hpp`
+- **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
+- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
+- **.appendState_()** (12 connections) — `src/core/Machine.hpp`
+- **.stateWithMediaConfig()** (12 connections) — `src/core/Machine.hpp`
+- **.disks()** (12 connections) — `src/io/FalconIde.hpp`
+- **string** (12 connections)
+- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
+- **.acsi()** (11 connections) — `src/io/Fdc.hpp`
+- **stateCrc32()** (11 connections) — `src/core/Machine.cpp`
+- **DiskKeep** (10 connections) — `src/core/Machine.hpp`
+- **.diskRestore()** (10 connections) — `src/core/Machine.hpp`
+- **.setDiskUndo()** (10 connections) — `src/core/Machine.hpp`
+- **.device()** (10 connections) — `src/io/Isp1160.hpp`
+- **.stateHeaderOk()** (9 connections) — `src/core/Machine.hpp`
+- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
+- **.saveSize()** (9 connections) — `src/core/StateArchive.hpp`
+- **.loadStateFile()** (8 connections) — `src/core/Machine.hpp`
+- **.readStateFile()** (8 connections) — `src/core/Machine.hpp`
+- *... and 67 more nodes in this community*
 
 ## Relationships
 
-- [Community 546](Community_546.md) (59 shared connections)
-- [Community 86](Community_86.md) (34 shared connections)
-- [Community 23](Community_23.md) (26 shared connections)
-- [Community 549](Community_549.md) (19 shared connections)
-- [Community 51](Community_51.md) (18 shared connections)
-- [Community 449](Community_449.md) (13 shared connections)
-- [Community 49](Community_49.md) (13 shared connections)
-- [Community 424](Community_424.md) (13 shared connections)
-- [Community 327](Community_327.md) (11 shared connections)
-- [Community 39](Community_39.md) (11 shared connections)
-- [Community 565](Community_565.md) (11 shared connections)
-- [Community 735](Community_735.md) (8 shared connections)
+- [Community 10](Community_10.md) (55 shared connections)
+- [Community 292](Community_292.md) (34 shared connections)
+- [Community 61](Community_61.md) (18 shared connections)
+- [Community 6](Community_6.md) (14 shared connections)
+- [Community 41](Community_41.md) (13 shared connections)
+- [Community 9](Community_9.md) (12 shared connections)
+- [Community 906](Community_906.md) (10 shared connections)
+- [Community 541](Community_541.md) (10 shared connections)
+- [Community 67](Community_67.md) (9 shared connections)
+- [Community 371](Community_371.md) (7 shared connections)
+- [Community 36](Community_36.md) (7 shared connections)
+- [Community 228](Community_228.md) (6 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/CASE_STUDIES.md`
-- `tools/check_compare_titles.py`
-- `tools/compare_titles.py`
-- `tools/run_game_replay.py`
-- `tools/run_megaste_diag.py`
-- `tools/run_stblitter_bench.py`
-- `tools/run_ste_dma_audio.py`
-- `tools/title_cmd.py`
-- `tools/trace_tos206_boot.py`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/StateArchive.hpp`
+- `src/gui/App.cpp`
+- `src/io/CdRom.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Isp1160.hpp`
+- `src/io/TtScsi.cpp`
+- `src/io/TtScsi.hpp`
+- `tests/shared_probe.cpp`
+- `tests/shared_probe_run.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 474 (98%)
-- INFERRED: 9 (2%)
+- EXTRACTED: 319 (64%)
+- INFERRED: 182 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

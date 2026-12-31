@@ -20,8 +20,7 @@
 ## Relationships
 
 - [Community 222](Community_222.md) (9 shared connections)
-- [Community 234](Community_234.md) (2 shared connections)
-- [Community 59](Community_59.md) (2 shared connections)
+- [Community 59](Community_59.md) (4 shared connections)
 - [Community 71](Community_71.md) (1 shared connections)
 
 ## Source Files

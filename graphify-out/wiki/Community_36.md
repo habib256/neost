@@ -1,10 +1,9 @@
 # Community 36
 
-> 76 nodes
+> 57 nodes
 
 ## Key Concepts
 
-- **main()** (102 connections) — `src/headless/main_headless.cpp`
 - **Rewind** (45 connections) — `src/core/Rewind.hpp`
 - **.parkedInInstruction()** (22 connections) — `src/core/Machine.hpp`
 - **.onFrame()** (18 connections) — `src/core/Rewind.hpp`
@@ -12,64 +11,56 @@
 - **Rewind.cpp** (15 connections) — `src/core/Rewind.cpp`
 - **.restore()** (14 connections) — `src/core/Rewind.hpp`
 - **.stepBack()** (12 connections) — `src/core/Rewind.hpp`
-- **App::modemApply()** (12 connections) — `src/gui/App.cpp`
 - **drawRewindWindow()** (12 connections) — `src/gui/RewindWindow.cpp`
-- **consumeSessionRequests()** (11 connections) — `src/gui/AppLoop.cpp`
 - **Snap** (9 connections) — `src/core/Rewind.hpp`
 - **.stepTo()** (9 connections) — `src/core/Rewind.hpp`
-- **.count()** (9 connections) — `src/core/Rewind.hpp`
-- **machineHasScc()** (9 connections) — `src/core/MachineType.hpp`
-- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
-- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
+- **Machine::requestParkedAbort()** (6 connections) — `src/core/Machine.cpp`
 - **Machine** (6 connections)
-- **.addStateMsg()** (5 connections) — `src/gui/App.hpp`
-- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
 - **.dropIrreversible()** (5 connections) — `src/core/Rewind.hpp`
-- **.setRs232LineSink()** (5 connections) — `src/core/Machine.hpp`
 - **.enabled()** (5 connections) — `src/core/Rewind.hpp`
 - **.secondsAgo()** (5 connections) — `src/core/Rewind.hpp`
 - **.setBudget()** (5 connections) — `src/core/Rewind.hpp`
-- *... and 51 more nodes in this community*
+- **EmuFiber::synchronous()** (4 connections) — `src/core/EmuFiber.cpp`
+- **.stxWrites()** (4 connections) — `src/io/Fdc.hpp`
+- **Machine::canLoadNow_()** (4 connections) — `src/core/Machine.cpp`
+- **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
+- **.picture()** (4 connections) — `src/core/Rewind.hpp`
+- **pictureTexture()** (4 connections) — `src/gui/RewindWindow.cpp`
+- **size_t** (4 connections)
+- **size_t** (3 connections)
+- **string** (3 connections)
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (22 shared connections)
-- [Community 177](Community_177.md) (16 shared connections)
-- [Community 96](Community_96.md) (12 shared connections)
-- [Community 48](Community_48.md) (11 shared connections)
-- [Community 41](Community_41.md) (11 shared connections)
-- [Community 541](Community_541.md) (10 shared connections)
-- [Community 67](Community_67.md) (10 shared connections)
-- [Community 61](Community_61.md) (10 shared connections)
-- [Community 428](Community_428.md) (7 shared connections)
-- [Community 290](Community_290.md) (7 shared connections)
-- [Community 163](Community_163.md) (7 shared connections)
-- [Community 69](Community_69.md) (6 shared connections)
+- [Community 67](Community_67.md) (8 shared connections)
+- [Community 541](Community_541.md) (8 shared connections)
+- [Community 48](Community_48.md) (8 shared connections)
+- [Community 42](Community_42.md) (7 shared connections)
+- [Community 428](Community_428.md) (6 shared connections)
+- [Community 40](Community_40.md) (5 shared connections)
+- [Community 94](Community_94.md) (4 shared connections)
+- [Community 177](Community_177.md) (4 shared connections)
+- [Community 65](Community_65.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 160](Community_160.md) (3 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.hpp`
-- `src/core/Bus.hpp`
+- `src/core/EmuFiber.cpp`
 - `src/core/EmuFiber.hpp`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
 - `src/core/Rewind.cpp`
 - `src/core/Rewind.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/MediaPages.cpp`
 - `src/gui/RewindWindow.cpp`
-- `src/headless/main_headless.cpp`
 - `src/io/Fdc.hpp`
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 171 (49%)
-- INFERRED: 181 (51%)
+- EXTRACTED: 103 (55%)
+- INFERRED: 83 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

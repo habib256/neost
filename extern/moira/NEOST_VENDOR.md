@@ -1209,3 +1209,19 @@ Blitting +13,1 → +3,3 % sans cache et +17,2 → −3,7 % avec. En sens inverse
 - **`execTasEa`** : après une faute de lecture, le PC empilé ne compte que l'opcode et les adresses absolues. NeoST ne le
   corrigeait qu'en absolu long ; la correction couvre tous les modes, sauf `-(An)` qui garde l'incrément.
 - `execTasEa` : `SYNC(1)` avant la trame d'une faute de lecture. [A] Dio, `TAS -(An)` ; [D] fx68k @ `0602ee46`, 15 cycles contre 14.
+
+## MC68030 : cache de données, opérandes relatifs au PC et code de fonction (2026-12-31)
+
+[B] MC68030UM 3e éd. (sha256 `ec2a2e6c…`), § 6.1.2, p. 6-6 : le cache de données garde les références de tout espace sauf
+l'espace CPU, « including those references made with PC relative addressing modes », et l'étiquette de chaque ligne contient
+FC0, FC1 et FC2. Le cache d'instructions ne compare que FC2 (§ 6.1.1, p. 6-6). Moira faisait passer les opérandes relatifs au
+PC à côté du cache et n'y comparait que FC2.
+
+- `MoiraDataflow_cpp.h`, `read` : une lecture `AddrSpace::PROG` marquée `pcRelData` passe par `readDataCache`. Le flux
+  d'instructions n'y passe pas.
+- `Cache/Cache.h` et `Cache.cpp` : l'étiquette reçoit FC2 (instructions) ou FC2-FC0 (données). `writeDataCache` transmet le code entier.
+- État : format 115. `DCache::serializeStorage` convertit les étiquettes plus anciennes (FC 5 ou 1, seules lectures alors en cache).
+
+[C] Contrat d'un logiciel réel : l'interruption du Timer B d'Enraged (Avena, 1995) lit un pointeur par `(d16,PC)`, puis
+décompte une variable de la même ligne ; le changement d'étiquette lui fait relire la mémoire (`docs/CASE_STUDIES.md`).
+Garde : `testFalconPcRelativeDataCache` (`tests/bus030_logic.cpp`). Le 68000, le 68010 et le 68040 ne changent pas.

@@ -1,25 +1,19 @@
 # Community 202
 
-> 80 nodes
+> 70 nodes
 
 ## Key Concepts
 
 - **FpuEnvMath.cpp** (76 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **W** (37 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **.isNaN()** (33 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **.isInfinite()** (31 connections) — `extern/moira/Moira/FPU/MFloat80.h`
 - **.sign()** (29 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **.isZero()** (28 connections) — `extern/moira/Moira/FPU/MFloat80.h`
 - **finish()** (25 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **fromMFloat80()** (23 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **logarithm()** (23 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **one()** (19 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **acos_()** (17 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **asin_()** (17 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **etoxm1_()** (17 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **norm()** (17 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **tentox_()** (17 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **twotox_()** (17 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **atanh_()** (16 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **scale()** (16 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **expW()** (15 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
@@ -29,15 +23,21 @@
 - **fromU64()** (14 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **invalid()** (14 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **sincos_()** (14 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- *... and 55 more nodes in this community*
+- **sinh_()** (14 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **atan_()** (13 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **etox_()** (13 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **tan_()** (13 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **lnW()** (12 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **sqrt()** (12 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [Community 63](Community_63.md) (82 shared connections)
-- [Community 656](Community_656.md) (73 shared connections)
-- [Community 466](Community_466.md) (10 shared connections)
-- [Community 411](Community_411.md) (9 shared connections)
-- [Community 941](Community_941.md) (2 shared connections)
+- [Community 392](Community_392.md) (74 shared connections)
+- [Community 656](Community_656.md) (49 shared connections)
+- [Community 63](Community_63.md) (38 shared connections)
+- [Community 411](Community_411.md) (7 shared connections)
+- [Community 466](Community_466.md) (5 shared connections)
 - [Community 67](Community_67.md) (2 shared connections)
 - [Community 47](Community_47.md) (1 shared connections)
 - [Community 2](Community_2.md) (1 shared connections)
@@ -50,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 412 (76%)
-- INFERRED: 129 (24%)
+- EXTRACTED: 375 (84%)
+- INFERRED: 72 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

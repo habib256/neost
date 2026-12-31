@@ -1,6 +1,6 @@
 # Community 350
 
-> 37 nodes
+> 36 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **.dueNow()** (2 connections) — `src/core/Pacing.hpp`
 - **.nextDueMs()** (2 connections) — `src/core/Pacing.hpp`
 - **guestAudioRate()** (2 connections) — `src/core/Pacing.hpp`
-- *... and 12 more nodes in this community*
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
 - [Community 899](Community_899.md) (9 shared connections)
+- [Community 94](Community_94.md) (8 shared connections)
 - [Community 9](Community_9.md) (5 shared connections)
-- [Community 867](Community_867.md) (3 shared connections)
-- [Community 382](Community_382.md) (3 shared connections)
-- [Community 562](Community_562.md) (3 shared connections)
 - [Community 130](Community_130.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
 - [Community 834](Community_834.md) (2 shared connections)
 - [Community 428](Community_428.md) (2 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
 - [Community 237](Community_237.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 372](Community_372.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,7 +54,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 63 (61%)
+- EXTRACTED: 62 (61%)
 - INFERRED: 40 (39%)
 - AMBIGUOUS: 0 (0%)
 

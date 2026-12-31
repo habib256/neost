@@ -1,42 +1,36 @@
 # Community 592
 
-> 19 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **HostInput** (17 connections) — `src/core/Machine.hpp`
-- **Kind** (7 connections) — `src/core/Machine.hpp`
-- **a** (1 connections) — `src/core/Machine.hpp`
-- **b** (1 connections) — `src/core/Machine.hpp`
-- **btnA** (1 connections) — `src/core/Machine.hpp`
-- **btnB** (1 connections) — `src/core/Machine.hpp`
-- **dx** (1 connections) — `src/core/Machine.hpp`
-- **dy** (1 connections) — `src/core/Machine.hpp`
-- **Joysticks** (1 connections) — `src/core/Machine.hpp`
-- **Key** (1 connections) — `src/core/Machine.hpp`
-- **Mouse** (1 connections) — `src/core/Machine.hpp`
-- **ParallelJoysticks** (1 connections) — `src/core/Machine.hpp`
-- **StePadAnalog** (1 connections) — `src/core/Machine.hpp`
-- **StePads** (1 connections) — `src/core/Machine.hpp`
-- **left** (1 connections) — `src/core/Machine.hpp`
-- **on** (1 connections) — `src/core/Machine.hpp`
-- **right** (1 connections) — `src/core/Machine.hpp`
-- **x** (1 connections) — `src/core/Machine.hpp`
-- **y** (1 connections) — `src/core/Machine.hpp`
+- **Device** (15 connections) — `src/io/PortDevices.hpp`
+- **Bat2** (1 connections) — `src/io/PortDevices.hpp`
+- **Count** (1 connections) — `src/io/PortDevices.hpp`
+- **Cricket** (1 connections) — `src/io/PortDevices.hpp`
+- **JeanneDArc** (1 connections) — `src/io/PortDevices.hpp`
+- **LeaderBoard** (1 connections) — `src/io/PortDevices.hpp`
+- **Multiface** (1 connections) — `src/io/PortDevices.hpp`
+- **MusicMaster** (1 connections) — `src/io/PortDevices.hpp`
+- **None** (1 connections) — `src/io/PortDevices.hpp`
+- **ProSound** (1 connections) — `src/io/PortDevices.hpp`
+- **Rugby** (1 connections) — `src/io/PortDevices.hpp`
+- **Soccer** (1 connections) — `src/io/PortDevices.hpp`
+- **TenthFrame** (1 connections) — `src/io/PortDevices.hpp`
+- **Urc** (1 connections) — `src/io/PortDevices.hpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 228](Community_228.md) (2 shared connections)
-- [Community 786](Community_786.md) (1 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
+- `src/io/PortDevices.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

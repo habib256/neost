@@ -1,35 +1,26 @@
 # Community 782
 
-> 14 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Key** (15 connections) — `src/gui/DebuggerKeys.hpp`
-- **A** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **Down** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **F5** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **F7** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **F8** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **G** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **Left** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **PageDown** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **PageUp** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **Right** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **Space** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **Tab** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **Up** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Target** (5 connections) — `src/core/BeamInspect.hpp`
+- **cycle** (1 connections) — `src/core/BeamInspect.hpp`
+- **frame** (1 connections) — `src/core/BeamInspect.hpp`
+- **line** (1 connections) — `src/core/BeamInspect.hpp`
+- **useCycle** (1 connections) — `src/core/BeamInspect.hpp`
 
 ## Relationships
 
-- [Community 333](Community_333.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/DebuggerKeys.hpp`
+- `src/core/BeamInspect.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

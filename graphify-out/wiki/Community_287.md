@@ -1,43 +1,42 @@
 # Community 287
 
-> 33 nodes
+> 46 nodes
 
 ## Key Concepts
 
+- **History** (24 connections) — `src/core/PaintModel.hpp`
 - **Stroke** (24 connections) — `src/core/PaintModel.hpp`
 - **PixelBlock** (9 connections) — `src/core/PaintModel.hpp`
 - **Result** (7 connections) — `src/core/PaintModel.hpp`
 - **.empty()** (7 connections) — `src/core/PaintModel.hpp`
 - **PaletteEdit** (6 connections) — `src/core/PaintModel.hpp`
+- **size_t** (6 connections)
 - **ByteEdit** (5 connections) — `src/core/PaintModel.hpp`
 - **Pattern** (4 connections) — `src/core/PaintModel.hpp`
+- **.clear()** (4 connections) — `src/core/PaintModel.hpp`
 - **.canRedo()** (3 connections) — `src/core/PaintModel.hpp`
+- **.edits()** (3 connections) — `src/core/PaintModel.hpp`
 - **.empty()** (3 connections) — `src/core/PaintModel.hpp`
 - **vector** (3 connections)
+- **.redoCount()** (2 connections) — `src/core/PaintModel.hpp`
+- **History::trim()** (2 connections) — `src/core/PaintModel.cpp`
 - **Stroke::finish()** (2 connections) — `src/core/PaintModel.cpp`
 - **.refuse()** (2 connections) — `src/core/PaintModel.hpp`
 - **array** (2 connections)
 - **optional** (2 connections)
+- **.trim()** (1 connections) — `src/core/PaintModel.hpp`
 - **.finish()** (1 connections) — `src/core/PaintModel.hpp`
+- **.History()** (1 connections) — `src/core/PaintModel.hpp`
+- **deque** (1 connections)
 - **unordered_map** (1 connections)
-- **unordered_set** (1 connections)
-- **addr** (1 connections) — `src/core/PaintModel.hpp`
-- **after** (1 connections) — `src/core/PaintModel.hpp`
-- **before** (1 connections) — `src/core/PaintModel.hpp`
-- **done** (1 connections) — `src/core/PaintModel.hpp`
-- **kept** (1 connections) — `src/core/PaintModel.hpp`
-- **palette** (1 connections) — `src/core/PaintModel.hpp`
-- **restored** (1 connections) — `src/core/PaintModel.hpp`
-- **after** (1 connections) — `src/core/PaintModel.hpp`
-- *... and 8 more nodes in this community*
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 746](Community_746.md) (12 shared connections)
-- [Community 410](Community_410.md) (8 shared connections)
-- [Community 349](Community_349.md) (5 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
-- [Community 661](Community_661.md) (1 shared connections)
+- [Community 746](Community_746.md) (17 shared connections)
+- [Community 410](Community_410.md) (10 shared connections)
+- [Community 67](Community_67.md) (6 shared connections)
+- [Community 79](Community_79.md) (3 shared connections)
 
 ## Source Files
 
@@ -46,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 58 (92%)
-- INFERRED: 5 (8%)
+- EXTRACTED: 84 (92%)
+- INFERRED: 7 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

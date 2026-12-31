@@ -1,11 +1,12 @@
 # Community 631
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
 - **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
 - **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **scc_rx_error_irq_logic.cpp** (6 connections) — `tests/scc_rx_error_irq_logic.cpp`
 - **.command()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
 - **.write()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
 - **.read()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
@@ -31,8 +32,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 30 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

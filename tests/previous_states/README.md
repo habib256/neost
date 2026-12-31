@@ -104,3 +104,6 @@ octet de l'état du STE diffère à la trame 60. Les vingt images finales sont i
 
 Le 2026-12-30, les attentes de bus et la VBL à VSS, tirées de la netlist du COMBEL, réenregistrent les cinq cas Falcon : les empreintes CPU
 et d'état complet changent, les cinq images finales sont identiques. Les cas ST, STE et TT n'ont pas bougé.
+
+Le format 115 (2026-12-31) met FC0 à FC2 dans l'étiquette du cache de données du 68030. Trajectoires relevées de nouveau :
+dans les vingt cas, le processeur aux trois points de contrôle et l'image finale sont identiques ; seul le format change l'empreinte complète.

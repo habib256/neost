@@ -1,66 +1,62 @@
 # Community 319
 
-> 52 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **Crossbar.cpp** (60 connections) — `src/core/Crossbar.cpp`
-- **.slotDmaPlay()** (16 connections) — `src/core/Crossbar.hpp`
-- **.dspRecvStart()** (14 connections) — `src/core/Crossbar.hpp`
-- **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
-- **.runTo()** (13 connections) — `src/core/Crossbar.hpp`
-- **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
-- **.event()** (12 connections) — `src/core/FalconTrace.hpp`
-- **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
-- **.slotDspXmit()** (10 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::reconfigure()** (10 connections) — `src/core/Crossbar.cpp`
-- **.dspXmitLoad()** (9 connections) — `src/core/Crossbar.hpp`
-- **.sourceWords()** (9 connections) — `src/core/Crossbar.hpp`
-- **.toDspRecv()** (9 connections) — `src/core/Crossbar.hpp`
-- **Machine::syncDsp()** (9 connections) — `src/core/Machine.cpp`
-- **.rate()** (8 connections) — `src/core/Crossbar.hpp`
-- **.sourceClock()** (8 connections) — `src/core/Crossbar.hpp`
-- **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
-- **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **8. Sonolumineszenz dans le GUI d'un MacBook Air (2026-12-10)** (7 connections) — `docs/PERFORMANCE.md`
-- **.recordWord()** (6 connections) — `src/core/Crossbar.hpp`
-- **.slotAdc()** (6 connections) — `src/core/Crossbar.hpp`
-- **.toDac()** (6 connections) — `src/core/Crossbar.hpp`
-- **.dspCycleAt()** (6 connections) — `src/core/Machine.hpp`
-- **.dspRecvConnected()** (6 connections) — `src/core/Crossbar.hpp`
-- **Source** (6 connections)
-- *... and 27 more nodes in this community*
+- **Cas tranchés — diagnostics de terrain** (38 connections) — `docs/CASE_STUDIES.md`
+- **.runFrame()** (18 connections) — `src/core/Machine.hpp`
+- **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
+- **Random** (5 connections) — `src/util/Spectrum512.cpp`
+- **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (4 connections) — `docs/CASE_STUDIES.md`
+- **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)** (2 connections) — `CHANGELOG.md`
+- **Pirates : l'écart d'intro est un tirage au hasard (2026-11-04)** (2 connections) — `CHANGELOG.md`
+- **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
+- **Switchblade : une VBL du TOS acquitte le READ TRACK du chargeur (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
+- **Vroom sous TOS 2.06 : la VBL désélectionne le lecteur pendant le chargement (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
+- **.next()** (1 connections) — `src/util/Spectrum512.cpp`
+- **state** (1 connections) — `src/util/Spectrum512.cpp`
+- **Autre échec : une interruption audio relance le timer arrêté** (1 connections) — `docs/CASE_STUDIES.md`
+- **Beams sur le web — flashes blancs entre les scènes (2026-12-10)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Conseils de compatibilité affichés dans Floppies** (1 connections) — `docs/CASE_STUDIES.md`
+- **Contre-épreuve des phases audio** (1 connections) — `docs/CASE_STUDIES.md`
+- **Croisement des deux images et des deux TOS (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Cubase Lite sur le web avec EmuTOS** (1 connections) — `docs/CASE_STUDIES.md`
+- **Elite sous TOS 2.06 : intro qualifiée et course rejouée (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Ika : affichage du bus CPU** (1 connections) — `docs/CASE_STUDIES.md`
+- **Infinite Live : comparaison temporelle du scroll** (1 connections) — `docs/CASE_STUDIES.md`
+- **Infinite Live : un registre écrasé par l'interruption de la démo (2026-12-27)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Le réflexe qui tranche le plus de cas : la RAM (puis la ROM)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Lemmings : aligner le menu sur son entrée effective (2026-11-04)** (1 connections) — `docs/CASE_STUDIES.md`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (53 shared connections)
-- [Community 118](Community_118.md) (19 shared connections)
-- [Community 163](Community_163.md) (10 shared connections)
-- [Community 14](Community_14.md) (8 shared connections)
-- [Community 518](Community_518.md) (7 shared connections)
-- [Community 114](Community_114.md) (6 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 475](Community_475.md) (4 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 177](Community_177.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 138](Community_138.md) (2 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 38](Community_38.md) (3 shared connections)
+- [Community 95](Community_95.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 834](Community_834.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/PERFORMANCE.md`
-- `src/core/Bus.hpp`
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
-- `src/core/FalconTrace.hpp`
-- `src/core/Machine.cpp`
+- `CHANGELOG.md`
+- `docs/CASE_STUDIES.md`
 - `src/core/Machine.hpp`
-- `src/io/Dsp56001.hpp`
+- `src/util/Spectrum512.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 143 (57%)
-- INFERRED: 110 (43%)
+- EXTRACTED: 37 (51%)
+- INFERRED: 35 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

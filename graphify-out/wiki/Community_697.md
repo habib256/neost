@@ -1,42 +1,30 @@
 # Community 697
 
-> 16 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Timing** (21 connections) — `src/core/Videl.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/Videl.hpp`
-- **dbl** (1 connections) — `src/core/Videl.hpp`
-- **displayLines** (1 connections) — `src/core/Videl.hpp`
-- **dispStartLine** (1 connections) — `src/core/Videl.hpp`
-- **fieldHz** (1 connections) — `src/core/Videl.hpp`
-- **halfLines** (1 connections) — `src/core/Videl.hpp`
-- **interlace** (1 connections) — `src/core/Videl.hpp`
-- **lineEndCycle** (1 connections) — `src/core/Videl.hpp`
-- **lineHz** (1 connections) — `src/core/Videl.hpp`
-- **linesPerFrame** (1 connections) — `src/core/Videl.hpp`
-- **lineStartCycle** (1 connections) — `src/core/Videl.hpp`
-- **unitCycles** (1 connections) — `src/core/Videl.hpp`
-- **unitsPerLine** (1 connections) — `src/core/Videl.hpp`
-- **valid** (1 connections) — `src/core/Videl.hpp`
-- **Timing** (1 connections)
+- **DateTime** (8 connections) — `src/io/Rtc.hpp`
+- **day** (1 connections) — `src/io/Rtc.hpp`
+- **hour** (1 connections) — `src/io/Rtc.hpp`
+- **min** (1 connections) — `src/io/Rtc.hpp`
+- **month** (1 connections) — `src/io/Rtc.hpp`
+- **sec** (1 connections) — `src/io/Rtc.hpp`
+- **wday** (1 connections) — `src/io/Rtc.hpp`
+- **year** (1 connections) — `src/io/Rtc.hpp`
 
 ## Relationships
 
-- [Community 539](Community_539.md) (2 shared connections)
-- [Community 316](Community_316.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
+- [Community 283](Community_283.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.hpp`
+- `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (90%)
-- INFERRED: 2 (10%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

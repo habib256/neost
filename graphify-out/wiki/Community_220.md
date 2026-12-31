@@ -1,6 +1,6 @@
 # Community 220
 
-> 75 nodes
+> 74 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **MidiInHost.cpp** (34 connections) — `src/audio/MidiInHost.cpp`
 - **.setDevices()** (15 connections) — `src/audio/MidiInHost.hpp`
 - **.pushForTest()** (10 connections) — `src/audio/MidiInHost.hpp`
-- **DWORD** (9 connections) — `extern/lzma/7zTypes.h`
 - **.feed()** (8 connections) — `src/audio/MidiInHost.hpp`
 - **MidiInHost::sources()** (8 connections) — `src/audio/MidiInHost.cpp`
 - **vector** (7 connections)
@@ -19,9 +18,9 @@
 - **uniqueId()** (5 connections) — `src/audio/MidiInHost.cpp`
 - **.closeDevice()** (4 connections) — `src/audio/MidiInHost.hpp`
 - **App::midiLearnUids()** (4 connections) — `src/gui/App.cpp`
+- **.dropped()** (4 connections) — `src/audio/MidiInHost.hpp`
 - **MidiInHost::openEndpoints()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **MidiInHost::openNames()** (4 connections) — `src/audio/MidiInHost.cpp`
-- **MidiInHost::readerLoop()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **size_t** (4 connections)
 - **Device** (4 connections)
 - **.enqueue()** (3 connections) — `src/audio/MidiInHost.hpp`
@@ -29,34 +28,34 @@
 - **MidiInHost::close()** (3 connections) — `src/audio/MidiInHost.cpp`
 - **string** (3 connections)
 - **size_t** (3 connections)
-- *... and 50 more nodes in this community*
+- **asoundlib** (3 connections)
+- *... and 49 more nodes in this community*
 
 ## Relationships
 
+- [Community 67](Community_67.md) (9 shared connections)
 - [Community 248](Community_248.md) (8 shared connections)
-- [Community 44](Community_44.md) (5 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 96](Community_96.md) (4 shared connections)
-- [Community 177](Community_177.md) (3 shared connections)
-- [Community 349](Community_349.md) (3 shared connections)
-- [Community 36](Community_36.md) (3 shared connections)
+- [Community 44](Community_44.md) (7 shared connections)
+- [Community 40](Community_40.md) (6 shared connections)
+- [Community 9](Community_9.md) (5 shared connections)
+- [Community 94](Community_94.md) (4 shared connections)
+- [Community 538](Community_538.md) (3 shared connections)
 - [Community 93](Community_93.md) (3 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 938](Community_938.md) (2 shared connections)
 - [Community 541](Community_541.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zTypes.h`
 - `src/audio/MidiInHost.cpp`
 - `src/audio/MidiInHost.hpp`
 - `src/gui/App.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 146 (84%)
-- INFERRED: 27 (16%)
+- EXTRACTED: 143 (85%)
+- INFERRED: 25 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

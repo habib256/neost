@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 386 connections · `src/core/Machine.hpp`
+> God node · 387 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -81,7 +81,7 @@
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
 - testDataCycleNested030() `INFERRED`
-- *…and 75 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 76 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

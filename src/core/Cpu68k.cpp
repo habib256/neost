@@ -1918,12 +1918,12 @@ public:
         ar.check(!writeBacks.count || (flags & moira::State::CHECK_IRQ), "68040 write-back not signalled");
     }
 
-    void serialize030(StateArchive& ar) {
+    void serialize030(StateArchive& ar, bool hasFcTags) {
         ar(budget.penalty); ar(budget.accumulated); ar(budget.stalled);
         ar.check(budget.stalled >= 0 && budget.stalled < 4 && budget.accumulated <= 1 &&
                  budget.accumulated >= -1024, "68030 cycle budget");
         iCache.serializeStorage(ar);
-        dCache.serializeStorage(ar);
+        dCache.serializeStorage(ar, hasFcTags);
 
         auto& m = mmu.mmu030;
         ar(m.crp); ar(m.srp); ar(m.tc); ar(m.tt0); ar(m.tt1); ar(m.mmusr);
@@ -1953,7 +1953,7 @@ public:
         ar(dataCycle.pc); ar(dataCycle.addr); ar(dataCycle.ssw); ar(dataCycle.data);
     }
 
-    void serializeState(StateArchive& ar) {
+    void serializeState(StateArchive& ar, bool hasFcTags) {
         ar(clock);
         serializeRegisters(ar, reg);
         ar(queue.edb); ar(queue.irc); ar(queue.ird);
@@ -2003,7 +2003,7 @@ public:
         ar.check(!(flags & ~allowed), "Moira flags outside CPU model");
         if (cpu32()) ar.check(flags & moira::State::SAVE_REGS, "68030/68040 instruction restart disabled");
         if (is040()) serialize040(ar);
-        else if (cpu32()) serialize030(ar);
+        else if (cpu32()) serialize030(ar, hasFcTags);
         // Les sauvegardes se prennent entre instructions. Moira vérifie ces
         // trois relations avant le prochain dispatch (Moira::execute).
         ar.check(reg.pc == reg.pc0 + 2, "Moira::PC incohérent avec la prélecture");
@@ -3305,8 +3305,8 @@ bool Cpu68k::watchRangeHit(uint32_t& lo, uint32_t& hi, uint8_t& kind, uint8_t* a
 
 // Save-state : état du cœur Moira + timing du wrapper + vitesse Mega STE (g_cur->cpuMul).
 void Cpu68k::serialize(StateArchive& ar, bool hasDspStreamWord, bool hasV102Cpu, bool hasDspHalfClock,
-                       bool hasCarriedTail) {
-    state_->moira->serializeState(ar);
+                       bool hasCarriedTail, bool hasFcTags) {
+    state_->moira->serializeState(ar, hasFcTags);
     ar(state_->cpuMul);
     // state_->cpuMul convertit entre les horloges bus et CPU (busOfClock/cpuClockForBus)
     // et multiplie les wait-states

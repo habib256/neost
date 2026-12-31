@@ -835,8 +835,10 @@ Moira::read(u32 addr)
     // Route data accesses through the data cache (68030). "The read portion of
     // a read-modify-write operation is forced to miss in the data cache"
     // (MC68030UM 7.3.3).
-    if constexpr (C == Core::C68020 && AS == AddrSpace::DATA) {
-        if (dCache.active && !rmwCycle) return readDataCache<C, S, F>(addr);
+    // NEOST : le cache de données garde aussi les opérandes relatifs au PC, sous leur code de
+    // fonction programme ([B] MC68030 UM 3e éd. § 6.1.2, p. 6-6). Le flux d'instructions n'y passe pas.
+    if constexpr (C == Core::C68020) {
+        if (dCache.active && !rmwCycle && (AS == AddrSpace::DATA || pcRelData)) return readDataCache<C, S, F>(addr);
     }
 
     if constexpr (C == Core::C68000) {
@@ -1321,7 +1323,6 @@ template <Core C, Size S, Flags F> void
 Moira::writeDataCache(u32 addr, u32 val)
 {
     u8 fc = getFC();
-    bool supervisor = fc & 4;
 
     // The cache is write-through. The bus write also reveals the cache-inhibit attribute.
     bool ci;
@@ -1336,7 +1337,7 @@ Moira::writeDataCache(u32 addr, u32 val)
 
         u32 m = i == 0 ? u32(mask >> 32) : u32(mask);
         u32 d = i == 0 ? u32(data >> 32) : u32(data);
-        if (m) dCache.write((addr & ~3) + 4 * i, supervisor, m, d, ci);
+        if (m) dCache.write((addr & ~3) + 4 * i, fc, m, d, ci);
     }
 }
 

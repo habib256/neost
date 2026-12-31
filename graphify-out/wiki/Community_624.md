@@ -1,55 +1,48 @@
 # Community 624
 
-> 18 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **testDebuggerTools()** (15 connections) — `tests/debugger_tools_logic.cpp`
-- **check()** (12 connections) — `tests/debugger_tools_logic.cpp`
-- **testStepBack()** (10 connections) — `tests/debugger_tools_logic.cpp`
-- **.detach()** (8 connections) — `src/core/StepBack.hpp`
-- **testStepBackGemdos()** (8 connections) — `tests/debugger_tools_logic.cpp`
-- **testRealElf()** (7 connections) — `tests/debugger_tools_logic.cpp`
-- **0.7.9 — Débogueur complet, Paint editor, Workstation en un clic, serveur MCP (2026-12-20)** (7 connections) — `CHANGELOG.md`
-- **.setInputTap()** (6 connections) — `src/core/Machine.hpp`
-- **.clear()** (5 connections) — `src/core/StepBack.hpp`
-- **fileText()** (4 connections) — `tests/debugger_tools_logic.cpp`
-- **hashOf()** (4 connections) — `tests/debugger_tools_logic.cpp`
-- **testExpr()** (3 connections) — `tests/debugger_tools_logic.cpp`
-- **testHandWritten()** (3 connections) — `tests/debugger_tools_logic.cpp`
-- **testRoundTrip()** (3 connections) — `tests/debugger_tools_logic.cpp`
-- **.initFromHostTime()** (2 connections) — `src/io/Rtc.hpp`
-- **string** (2 connections)
-- **path** (1 connections)
-- **Machine** (1 connections)
+- **GemdosHd::unmount()** (8 connections) — `src/io/GemdosHd.cpp`
+- **.setHostJournal()** (7 connections) — `src/io/GemdosHd.hpp`
+- **Disque dur GEMDOS (émulation HD façon Hatari)** (7 connections) — `docs/IMPLEMENTED.md`
+- **GemdosHd::GemdosHd()** (5 connections) — `src/io/GemdosHd.cpp`
+- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
+- **.journalClear()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.clear()** (4 connections) — `src/io/GemdosContent.hpp`
+- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
+- **.clearInfOverride()** (3 connections) — `src/io/GemdosHd.hpp`
+- **setD0()** (3 connections) — `src/io/GemdosHd.cpp`
+- **Cpu68k** (2 connections)
+- **Bus** (1 connections)
 
 ## Relationships
 
-- [Community 228](Community_228.md) (10 shared connections)
-- [Community 96](Community_96.md) (10 shared connections)
-- [Community 381](Community_381.md) (5 shared connections)
-- [Community 98](Community_98.md) (4 shared connections)
-- [Community 213](Community_213.md) (4 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 147](Community_147.md) (2 shared connections)
-- [Community 283](Community_283.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
+- [Community 264](Community_264.md) (6 shared connections)
+- [Community 17](Community_17.md) (4 shared connections)
+- [Community 233](Community_233.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 68](Community_68.md) (2 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
+- [Community 714](Community_714.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Machine.hpp`
-- `src/core/StepBack.hpp`
-- `src/io/Rtc.hpp`
-- `tests/debugger_tools_logic.cpp`
+- `docs/IMPLEMENTED.md`
+- `src/io/GemdosContent.hpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (62%)
-- INFERRED: 28 (38%)
+- EXTRACTED: 21 (51%)
+- INFERRED: 20 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,12 +1,10 @@
 # Community 163
 
-> 109 nodes
+> 84 nodes
 
 ## Key Concepts
 
 - **dsp56001_logic.cpp** (77 connections) — `tests/dsp56001_logic.cpp`
-- **Dsp56001** (53 connections) — `src/io/Dsp56001.hpp`
-- **.ok()** (35 connections) — `src/core/StateArchive.hpp`
 - **testDsp56001()** (32 connections) — `tests/dsp56001_logic.cpp`
 - **check()** (31 connections) — `tests/dsp56001_logic.cpp`
 - **.reg()** (25 connections) — `src/io/Dsp56001.hpp`
@@ -29,22 +27,24 @@
 - **.cycles()** (16 connections) — `src/io/Dsp56001.hpp`
 - **dspView()** (16 connections) — `src/core/DebugReport.cpp`
 - **testSciTransfer()** (16 connections) — `tests/dsp56001_logic.cpp`
-- *... and 84 more nodes in this community*
+- **testSpinSkip()** (16 connections) — `tests/dsp56001_logic.cpp`
+- **testSsi()** (16 connections) — `tests/dsp56001_logic.cpp`
+- *... and 59 more nodes in this community*
 
 ## Relationships
 
-- [Community 114](Community_114.md) (44 shared connections)
-- [Community 77](Community_77.md) (18 shared connections)
-- [Community 799](Community_799.md) (16 shared connections)
-- [Community 292](Community_292.md) (16 shared connections)
-- [Community 593](Community_593.md) (15 shared connections)
-- [Community 131](Community_131.md) (11 shared connections)
-- [Community 10](Community_10.md) (11 shared connections)
-- [Community 319](Community_319.md) (10 shared connections)
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 36](Community_36.md) (7 shared connections)
-- [Community 899](Community_899.md) (6 shared connections)
-- [Community 27](Community_27.md) (6 shared connections)
+- [Community 114](Community_114.md) (39 shared connections)
+- [Community 131](Community_131.md) (27 shared connections)
+- [Community 292](Community_292.md) (15 shared connections)
+- [Community 593](Community_593.md) (14 shared connections)
+- [Community 799](Community_799.md) (13 shared connections)
+- [Community 77](Community_77.md) (8 shared connections)
+- [Community 133](Community_133.md) (7 shared connections)
+- [Community 20](Community_20.md) (7 shared connections)
+- [Community 40](Community_40.md) (5 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 371](Community_371.md) (4 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 376 (54%)
-- INFERRED: 320 (46%)
+- EXTRACTED: 325 (57%)
+- INFERRED: 246 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,14 +1,16 @@
 # Community 538
 
-> 15 nodes
+> 17 nodes
 
 ## Key Concepts
 
 - **Parser** (13 connections) — `src/audio/MidiMessageParser.hpp`
 - **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
-- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
+- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (6 connections) — `CHANGELOG.md`
+- **.destinations()** (4 connections) — `src/audio/MidiOutHost.hpp`
+- **shortMessageLength()** (4 connections) — `src/audio/MidiMessageParser.hpp`
+- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
 - **dataBytesFor()** (3 connections) — `src/audio/MidiMessageParser.hpp`
-- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
 - **size_t** (1 connections)
 - **vector** (1 connections)
 - **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
@@ -22,23 +24,27 @@
 
 ## Relationships
 
-- [Community 206](Community_206.md) (3 shared connections)
-- [Community 349](Community_349.md) (2 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 220](Community_220.md) (3 shared connections)
+- [Community 206](Community_206.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 - [Community 93](Community_93.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 938](Community_938.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.cpp`
+- `CHANGELOG.md`
+- `src/audio/MidiInHost.hpp`
 - `src/audio/MidiMessageParser.hpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (76%)
-- INFERRED: 6 (24%)
+- EXTRACTED: 22 (63%)
+- INFERRED: 13 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

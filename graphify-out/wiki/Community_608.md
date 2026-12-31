@@ -1,11 +1,10 @@
 # Community 608
 
-> 10 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **.startLine()** (12 connections) — `src/core/Videl.hpp`
-- **.lineDisplayed()** (8 connections) — `src/core/Videl.hpp`
 - **.verticalFlags()** (8 connections) — `src/core/Videl.hpp`
 - **Démos Falcon et TT (2026-12-04)** (8 connections) — `docs/CASE_STUDIES.md`
 - **VIDEL** (8 connections) — `docs/FALCON_BRINGUP.md`
@@ -17,15 +16,14 @@
 
 ## Relationships
 
-- [Community 284](Community_284.md) (8 shared connections)
 - [Community 353](Community_353.md) (7 shared connections)
-- [Community 82](Community_82.md) (7 shared connections)
+- [Community 82](Community_82.md) (6 shared connections)
+- [Community 284](Community_284.md) (6 shared connections)
 - [Community 539](Community_539.md) (3 shared connections)
-- [Community 724](Community_724.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
+- [Community 288](Community_288.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
 - [Community 319](Community_319.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
 - [Community 114](Community_114.md) (1 shared connections)
 - [Community 225](Community_225.md) (1 shared connections)
 
@@ -37,8 +35,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 17 (36%)
-- INFERRED: 30 (64%)
+- EXTRACTED: 14 (34%)
+- INFERRED: 27 (66%)
 - AMBIGUOUS: 0 (0%)
 
 ---

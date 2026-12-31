@@ -1,44 +1,47 @@
 # Community 609
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **produceAudioFrame()** (9 connections) — `src/web/main_web.cpp`
-- **mainLoopBody()** (7 connections) — `src/web/main_web.cpp`
-- **neost_web_parked_frame()** (7 connections) — `src/web/main_web.cpp`
-- **runDueFrames()** (7 connections) — `src/web/main_web.cpp`
-- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
-- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
-- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
-- **wsAfterFrame()** (4 connections) — `src/web/main_web.cpp`
-- **neost_web_park_due()** (3 connections) — `src/web/main_web.cpp`
-- **pollHostInput()** (3 connections) — `src/web/main_web.cpp`
-- **wsBeforeFrame()** (3 connections) — `src/web/main_web.cpp`
-- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
+- **.deliverByte()** (12 connections) — `src/io/Scc.hpp`
+- **.receiveSyncBits()** (10 connections) — `src/io/Scc.hpp`
+- **Scc::advanceSdlcRx()** (10 connections) — `src/io/Scc.cpp`
+- **.serialWriteByte()** (8 connections) — `src/io/Scc.hpp`
+- **.receiveLine()** (7 connections) — `src/io/Scc.hpp`
+- **.syncInhibited()** (6 connections) — `src/io/Scc.hpp`
+- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.finishSdlcRxCount()** (3 connections) — `src/io/Scc.hpp`
+- **.syncState()** (3 connections) — `src/io/Scu.hpp`
+- **charCrc()** (3 connections) — `src/io/Scc.cpp`
+- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (15 shared connections)
-- [Community 668](Community_668.md) (2 shared connections)
-- [Community 314](Community_314.md) (2 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 733](Community_733.md) (1 shared connections)
-- [Community 568](Community_568.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 357](Community_357.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 846](Community_846.md) (1 shared connections)
+- [Community 24](Community_24.md) (11 shared connections)
+- [Community 625](Community_625.md) (10 shared connections)
+- [Community 818](Community_818.md) (7 shared connections)
+- [Community 139](Community_139.md) (6 shared connections)
+- [Community 552](Community_552.md) (5 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 555](Community_555.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Scc.cpp`
+- `src/io/Scc.hpp`
+- `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (84%)
-- INFERRED: 7 (16%)
+- EXTRACTED: 22 (36%)
+- INFERRED: 39 (64%)
 - AMBIGUOUS: 0 (0%)
 
 ---

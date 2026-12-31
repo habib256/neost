@@ -1,44 +1,46 @@
 # Community 551
 
-> 19 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **ScreenGeometry** (11 connections) — `src/core/HeatMapView.hpp`
-- **ScreenSpot** (9 connections) — `src/core/HeatMapView.hpp`
-- **screenCells()** (5 connections) — `src/core/HeatMapView.cpp`
-- **CellSpan** (4 connections) — `src/core/HeatMapView.hpp`
-- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
-- **end** (1 connections) — `src/core/HeatMapView.hpp`
-- **first** (1 connections) — `src/core/HeatMapView.hpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **lines** (1 connections) — `src/core/HeatMapView.hpp`
-- **planes** (1 connections) — `src/core/HeatMapView.hpp`
-- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
-- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **block** (1 connections) — `src/core/HeatMapView.hpp`
-- **line** (1 connections) — `src/core/HeatMapView.hpp`
-- **plane** (1 connections) — `src/core/HeatMapView.hpp`
-- **shown** (1 connections) — `src/core/HeatMapView.hpp`
-- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **BitmapView.cpp** (16 connections) — `src/core/BitmapView.cpp`
+- **BitmapLayout** (11 connections) — `src/core/BitmapView.hpp`
+- **bitmapPlanes()** (8 connections) — `src/core/BitmapView.cpp`
+- **screenBitmapLayout()** (7 connections) — `src/core/BitmapView.cpp`
+- **decodeBitmap()** (5 connections) — `src/core/BitmapView.cpp`
+- **ttBitmapPalette()** (5 connections) — `src/core/BitmapView.cpp`
+- **bitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
+- **bitmapWidthPx()** (4 connections) — `src/core/BitmapView.cpp`
+- **bitmapBytes()** (3 connections) — `src/core/BitmapView.cpp`
+- **bitmapGrayPalette()** (3 connections) — `src/core/BitmapView.cpp`
+- **bitmapPixelIndex()** (3 connections) — `src/core/BitmapView.cpp`
+- **ttBitmapLayout()** (3 connections) — `src/core/BitmapView.cpp`
+- **Bus** (2 connections)
+- **size_t** (1 connections)
+- **height** (1 connections) — `src/core/BitmapView.hpp`
+- **planes** (1 connections) — `src/core/BitmapView.hpp`
+- **strideBytes** (1 connections) — `src/core/BitmapView.hpp`
+- **Shifter** (1 connections)
 
 ## Relationships
 
-- [Community 18](Community_18.md) (4 shared connections)
-- [Community 349](Community_349.md) (3 shared connections)
-- [Community 46](Community_46.md) (3 shared connections)
+- [Community 225](Community_225.md) (5 shared connections)
+- [Community 182](Community_182.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 389](Community_389.md) (2 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/core/BitmapView.cpp`
+- `src/core/BitmapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (89%)
-- INFERRED: 3 (11%)
+- EXTRACTED: 43 (90%)
+- INFERRED: 5 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 2
 
-> 191 nodes
+> 190 nodes
 
 ## Key Concepts
 
@@ -29,21 +29,21 @@
 - **Moira::dasmDivl()** (8 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
 - **Moira::dasmFBcc()** (8 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
 - **Moira::dasmFMovecr()** (8 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
-- *... and 166 more nodes in this community*
+- *... and 165 more nodes in this community*
 
 ## Relationships
 
 - [Community 0](Community_0.md) (150 shared connections)
-- [Community 112](Community_112.md) (102 shared connections)
-- [Community 26](Community_26.md) (89 shared connections)
-- [Community 28](Community_28.md) (50 shared connections)
+- [Community 112](Community_112.md) (129 shared connections)
+- [Community 26](Community_26.md) (58 shared connections)
+- [Community 303](Community_303.md) (43 shared connections)
 - [Community 16](Community_16.md) (42 shared connections)
 - [Community 134](Community_134.md) (36 shared connections)
 - [Community 109](Community_109.md) (35 shared connections)
-- [Community 605](Community_605.md) (34 shared connections)
-- [Community 391](Community_391.md) (30 shared connections)
-- [Community 47](Community_47.md) (29 shared connections)
-- [Community 63](Community_63.md) (22 shared connections)
+- [Community 118](Community_118.md) (29 shared connections)
+- [Community 391](Community_391.md) (29 shared connections)
+- [Community 28](Community_28.md) (26 shared connections)
+- [Community 47](Community_47.md) (25 shared connections)
 - [Community 460](Community_460.md) (19 shared connections)
 
 ## Source Files
@@ -60,7 +60,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 1627 (97%)
+- EXTRACTED: 1626 (97%)
 - INFERRED: 51 (3%)
 - AMBIGUOUS: 0 (0%)
 

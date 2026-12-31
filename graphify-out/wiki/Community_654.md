@@ -1,31 +1,39 @@
 # Community 654
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Item** (9 connections) — `src/gui/VideoRecorder.hpp`
-- **vector** (1 connections)
-- **frames** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **h** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **pcm** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **px** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **sx** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **sy** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **w** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **testFpuTiming()** (10 connections) — `tests/fpu_timing_logic.cpp`
+- **fpu_timing_logic.cpp** (10 connections) — `tests/fpu_timing_logic.cpp`
+- **example()** (7 connections) — `tests/fpu_timing_logic.cpp`
+- **typical()** (5 connections) — `tests/fpu_timing_logic.cpp`
+- **Timeline** (4 connections) — `src/io/FpuTiming.hpp`
+- **.issue()** (4 connections) — `src/io/FpuTiming.hpp`
+- **row()** (4 connections) — `tests/fpu_timing_logic.cpp`
+- **equal()** (3 connections) — `tests/fpu_timing_logic.cpp`
+- **mem()** (3 connections) — `tests/fpu_timing_logic.cpp`
+- **reg()** (3 connections) — `tests/fpu_timing_logic.cpp`
+- **busyUntil** (1 connections) — `src/io/FpuTiming.hpp`
 
 ## Relationships
 
-- [Community 140](Community_140.md) (1 shared connections)
+- [Community 364](Community_364.md) (7 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 427](Community_427.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/VideoRecorder.hpp`
+- `src/io/FpuTiming.hpp`
+- `tests/fpu_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

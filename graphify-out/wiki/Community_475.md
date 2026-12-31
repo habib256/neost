@@ -1,6 +1,6 @@
 # Community 475
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **.codecMuted()** (3 connections) — `src/core/Crossbar.hpp`
 - **2026-12-04 — Falcon030 : socle, disquette HD, COMBEL, DSP56001 et Crossbar dans la machine** (2 connections) — `CHANGELOG.md`
 - **Page Sound : mixeur par source + choix MT-32 / CM-32L (2026-08-21)** (2 connections) — `CHANGELOG.md`
-- **Matériel et limites du jalon** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **DmaSound** (1 connections)
 - **YM2149** (1 connections)
 - **Headphone** (1 connections) — `src/core/Crossbar.hpp`
@@ -21,30 +20,29 @@
 
 ## Relationships
 
-- [Community 133](Community_133.md) (7 shared connections)
-- [Community 319](Community_319.md) (4 shared connections)
+- [Community 133](Community_133.md) (11 shared connections)
+- [Community 94](Community_94.md) (4 shared connections)
 - [Community 13](Community_13.md) (4 shared connections)
-- [Community 114](Community_114.md) (2 shared connections)
-- [Community 177](Community_177.md) (2 shared connections)
+- [Community 428](Community_428.md) (2 shared connections)
 - [Community 834](Community_834.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 874](Community_874.md) (1 shared connections)
+- [Community 357](Community_357.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 225](Community_225.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/FALCON_BRINGUP.md`
 - `src/core/AudioMix.cpp`
 - `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (48%)
-- INFERRED: 25 (52%)
+- EXTRACTED: 22 (47%)
+- INFERRED: 25 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -209,5 +209,6 @@ Détail et preuves → `extern/moira/NEOST_VENDOR.md`. Origine des adaptations �
 | 2026-12-28 | MC68030 : `MOVE.L (An)[+],(An)[+]` recouvre une horloge de sa lecture, comme `MOVE.W` ([A] NemBench, copie sur Falcon) |
 | 2026-12-28 | MC68030, format complet : `(d16,An[,Xn])` et `([d16,An]…)` deux horloges sous la ligne `(d16,B)` (`penaltyCycles`, [B] MC68030 UM § 11.6.1 p. 11-27 et § 11.6.3 p. 11-31) |
 | 2026-12-28 | MC68030 : CHK, CHK2, CMP2, CAS, CAS2, MOVES et champs de bits au tableau du 68030 ([B] MC68030 UM § 11.6.7, 11.6.8, 11.6.14, 11.6.16) ; contrôles dans `testFalconFamilies` et `testFalconCasMovesChk` |
+| 2026-12-31 | MC68030 : le cache de données garde les opérandes relatifs au PC et compare FC0 à FC2 ([B] MC68030 UM § 6.1.2, p. 6-6) ; format d'état 115 ; `testFalconPcRelativeDataCache` |
 
 Le moyen le plus sûr : un `diff` de `extern/moira/Moira` contre le pin officiel, en mode 68000.

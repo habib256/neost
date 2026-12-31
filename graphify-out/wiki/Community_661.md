@@ -1,44 +1,37 @@
 # Community 661
 
-> 17 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Surface** (10 connections) — `src/core/PaintModel.hpp`
-- **BusMemory** (10 connections) — `src/core/PaintModel.hpp`
-- **Memory** (7 connections) — `src/core/PaintModel.hpp`
-- **.Canvas()** (4 connections) — `src/core/PaintModel.hpp`
-- **Bus** (3 connections) — `src/core/PaintModel.hpp`
-- **Cpu68k** (3 connections) — `src/core/PaintModel.hpp`
-- **.read()** (3 connections) — `src/core/PaintModel.hpp`
-- **.BusMemory()** (3 connections) — `src/core/PaintModel.hpp`
-- **.flushed()** (1 connections) — `src/core/PaintModel.hpp`
-- **.~Memory()** (1 connections) — `src/core/PaintModel.hpp`
-- **cpu_** (1 connections) — `src/core/PaintModel.hpp`
-- **addrMask** (1 connections) — `src/core/PaintModel.hpp`
-- **base** (1 connections) — `src/core/PaintModel.hpp`
-- **height** (1 connections) — `src/core/PaintModel.hpp`
-- **planes** (1 connections) — `src/core/PaintModel.hpp`
-- **strideBytes** (1 connections) — `src/core/PaintModel.hpp`
-- **width** (1 connections) — `src/core/PaintModel.hpp`
+- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
+- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
+- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
+- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
+- **.exitExeMode()** (4 connections) — `src/io/Ikbd.hpp`
+- **.audioSculptureWrite()** (3 connections) — `src/io/Ikbd.hpp`
+- **.dragonnelsWrite()** (3 connections) — `src/io/Ikbd.hpp`
+- **.chaosRead()** (2 connections) — `src/io/Ikbd.hpp`
+- **.checkPressedKey()** (2 connections) — `src/io/Ikbd.hpp`
+- **.transbeauce2Read()** (2 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 410](Community_410.md) (5 shared connections)
-- [Community 349](Community_349.md) (5 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 746](Community_746.md) (2 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 287](Community_287.md) (1 shared connections)
+- [Community 7](Community_7.md) (11 shared connections)
+- [Community 195](Community_195.md) (8 shared connections)
+- [Community 104](Community_104.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/PaintModel.hpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 21 (66%)
+- INFERRED: 11 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

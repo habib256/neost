@@ -1,6 +1,6 @@
 # Community 205
 
-> 25 nodes
+> 24 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **.Mcu()** (2 connections) — `src/io/IkbdMcu.cpp`
 - **.port2()** (2 connections) — `src/io/IkbdMcu.cpp`
 - **.port4()** (2 connections) — `src/io/IkbdMcu.cpp`
-- **.readMatrix()** (2 connections) — `src/io/IkbdMcu.cpp`
 - **.toBus()** (2 connections) — `src/io/IkbdMcu.cpp`
 - **Ikbd** (2 connections)
 - **.port1()** (1 connections) — `src/io/IkbdMcu.cpp`
@@ -32,9 +31,11 @@
 
 ## Relationships
 
-- [Community 7](Community_7.md) (4 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
 - [Community 111](Community_111.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 - [Community 582](Community_582.md) (1 shared connections)
+- [Community 259](Community_259.md) (1 shared connections)
 
 ## Source Files
 
@@ -42,7 +43,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 32 (94%)
+- EXTRACTED: 31 (94%)
 - INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
