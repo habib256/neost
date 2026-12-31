@@ -530,7 +530,8 @@ def check_vscan(path):
             def uniform(r, c):
                 return all(at(x, oy + r) == c for x in range(W))
             hbe = at(0, oy + V_HBE) == black and at(0, oy + V_HBE - 1) == red and at(W - 1, oy + V_HBE) == red
-            lwd = all(image_row(r, r, 0, 160) and all(at(ox + x, oy + r) == red for x in range(170, RASTER_W))
+            # HDE inchangé : la lecture continue après LWD (Videl::deWords), LOF ne compte qu'à la fin de la ligne.
+            lwd = all(image_row(r, r)
                       for r in (V_LWD, V_LWD + 1)) and image_row(V_LWD + 2, V_LWD + 2)
             cut = 0
             while V_CUT + cut < RASTER_H and uniform(V_CUT + cut, red):
@@ -541,7 +542,7 @@ def check_vscan(path):
             vbb = 4 <= len(blank) <= 10 and blank == list(range(blank[0], blank[0] + len(blank))) if blank else False
             ok = hbe and lwd and vde and vbb
             return ok, (f"active at ({ox},{oy}); HBE row {V_HBE} left edge {'black' if hbe else 'NOT black'}; "
-                        f"LWD rows {V_LWD}-{V_LWD + 1} {'half' if lwd else 'NOT half'}; VDE cut {cut} border rows, "
+                        f"LWD rows {V_LWD}-{V_LWD + 1} {'whole' if lwd else 'NOT whole'}; VDE cut {cut} border rows, "
                         f"{'resumed with image row %d' % V_CUT if resumed else 'NOT resumed'}; VBB "
                         f"{len(blank)} black rows{' from %d' % blank[0] if blank else ''}")
     return False, "active area not found"

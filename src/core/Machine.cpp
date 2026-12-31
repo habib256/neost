@@ -457,6 +457,12 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
         joy1 = uint8_t(((dir >> 4) & 0x0F) | ((b & 0x40) ? 0x80 : 0)); // nibble haut + feu (bit6)
     });
     fdc.setScheduler(&sched);   // le FDC diffère la fin de commande (BUSY → INTRQ)
+    // [F] Angle du disque à la mise sous tension, arbitraire sur un vrai lecteur. Avec la graine
+    // commune, le Timer C tombait dans les ~20 cycles où TOS 4.04 range A7 dans la basepage qui
+    // lui sert de pile ([C] $E1C36A, écrasé par $E03C96) : double faute au démarrage, 4 Mio et
+    // RGB, disquette et dossier GEMDOS. Six autres graines sur six démarrent ; la course existe
+    // aussi sur la machine, une fois sur des milliers. La graine seule du Falcon change.
+    if (machine == MachineType::Falcon) fdc.setIndexSeed(1234);
     // Le profil peut devenir Mega STE via reconfigure() sans recréer les puces.
     // Le bus expose le SCC seulement sur ce modèle ; reset() annule ses timers.
     scc.setScheduler(&sched);
@@ -1594,7 +1600,7 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 113; // v113 : veille du disque IDE ; v112 : reste du recouvrement DSP ; v111 : parité reçue et D7 MIDI ; v110 : trame SCI et BREAK en attente ; v109 : FIFO de diagnostic RTL8019AS ; v108 : transfert RTC TT annulé par SET ; v107 : RAM et compteur du HD6301 ; v106 : SCR en vol du MFP ; v105 : préchargement du DMA du STE ; v104 : SCC synchrone bit à bit ; v103 : anti-rebond des manettes en $14 ; v102 : délai de CLI du 6301 ; v101 : SRAM du DSP coupées après RESET ; v100 : verrous VGA de Nova, v99 : écrans fVDI et Nova
+static constexpr uint16_t kStateVersion = 114; // v114 : queue d'écriture reportée du 68030, mots lus par le DE du VIDEL ; v113 : veille du disque IDE ; v112 : reste du recouvrement DSP ; v111 : parité reçue et D7 MIDI ; v110 : trame SCI et BREAK en attente ; v109 : FIFO de diagnostic RTL8019AS ; v108 : transfert RTC TT annulé par SET ; v107 : RAM et compteur du HD6301 ; v106 : SCR en vol du MFP ; v105 : préchargement du DMA du STE ; v104 : SCC synchrone bit à bit ; v103 : anti-rebond des manettes en $14 ; v102 : délai de CLI du 6301 ; v101 : SRAM du DSP coupées après RESET ; v100 : verrous VGA de Nova, v99 : écrans fVDI et Nova
 // v98 : échéance du front de TAI sur STE et Mega STE
 static bool supportedStateVersion(uint16_t version) {
     return version >= 91 && version <= kStateVersion;
@@ -1883,7 +1889,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     };
     bus.serialize(ar);      mapAt("cpu",     ar.saveSize());
     if (!ar.loading()) cpuSectionBegin_ = ar.saveSize();
-    cpu.serialize(ar, version >= 92, version >= 102, version >= 112); mapAt("sched",   ar.saveSize());
+    cpu.serialize(ar, version >= 92, version >= 102, version >= 112, version >= 114); mapAt("sched",   ar.saveSize());
     if (!ar.loading()) cpuSectionEnd_ = ar.saveSize();
     sched.serialize(ar, machineType_ == MachineType::Falcon ? Scheduler::StateSources::Falcon
                         : machineType_ == MachineType::Tt ? Scheduler::StateSources::Tt
@@ -1961,7 +1967,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
             ar.check(ran <= due || ran - due <= (uint64_t(1) << 20), "DSP clock runs too far ahead");
         }
         mapAt("falcon-bus", ar.saveSize());
-        bus.serializeFalcon(ar);
+        bus.serializeFalcon(ar, version >= 114);
         shifter.serializeVidelFrame(ar, version >= 93);
         mapAt("crossbar", ar.saveSize());
         xbar.serialize(ar);

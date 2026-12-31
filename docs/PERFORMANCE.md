@@ -1105,9 +1105,27 @@ Depuis le 2026-12-28, NeoST le retire après chaque instruction servie par le ca
 | GEMBench 6, TT avec caches, Blitting | 3,64 s | −3,7 % | −13,5 % |
 | GEMBench 6, Falcon, VDI Graphics | 10,72 s | +2,9 % | +0,4 % |
 
-Deux écritures n'ouvrent pas de recouvrement. `MOVE` de mémoire à mémoire : avec lui, DSPBench lirait 2,98 Mo/s du DSP vers
-la ST-RAM, contre 2,758 sur un Falcon et 2,735 sans ([A] rapporté). `MOVEM` vers la mémoire [F] : l'essai RAM de GEMBench
-passerait de −1,5 à −4,1 %. Reste ouvert : environ 5 % sur CoreMark dans les modes à plans, et l'essai Blitting du TT.
+Depuis le 2026-12-31, une copie de mémoire à mémoire recouvre l'instruction suivante si celle-ci ne commence pas par lire la
+mémoire, car le bus est pris. Une écriture qui recouvre toute une instruction entame aussi la suivante ([B] même manuel, p. 11-15).
+
+| Juge ([A] rapporté) | Fer | Avant | Après |
+|---|---:|---:|---:|
+| NemBench, Falcon mono, copie | 3,336 Mo/s | 3,159 | 3,336 |
+| NemBench, Falcon True Color, copie | 2,501 Mo/s | 2,402 | 2,526 |
+| DSPBench 3.0b, mots vers le DSP | 2,343 Mo/s | −2,8 % | −2,0 % |
+| DSPBench 3.0b, mots du DSP | 2,758 Mo/s | −0,4 % | −0,8 % |
+| CoreMark, Falcon 16 MHz, ST haute | 6,49 | −5,4 % | −4,9 % |
+| CoreMark, Falcon 16 MHz, True Color | 5,38 | −2,0 % | −0,9 % |
+| GEMBench 6, Falcon, GEM Dialog Box | 9,365 s | −2,0 % | −2,2 % |
+| GEMBench 6, TT avec caches, VDI Enquire | 8,800 s | −3,2 % | −4,8 % |
+| GEMBench 6, TT avec caches, Blitting | 3,640 s | −13,5 % | −15,0 % |
+
+Une copie qui lit le port du DSP n'en ouvre pas [F]. Sonolumineszenz lit ses pixels sans poignée de main, par `MOVE.W (A1),(A3)+` et
+`DBRA`, d'une boucle DSP de 32 Tc par mot : ces deux instructions durent donc au moins 16 horloges sur le fer. Recouvertes, elles en
+prenaient 14 et la démo se figeait. Compter la queue sans ses attentes pour toutes les copies la sauve aussi, mais Enraged redevient blanc.
+
+Les écarts du TT se creusent : la queue de ses écritures reste à revoir. `MOVEM` vers la mémoire n'ouvre pas de recouvrement [F] :
+l'essai RAM de GEMBench passerait de −1,5 à −4,1 %. Reste ouvert : 4 à 5 % sur CoreMark dans les modes à plans.
 
 ## CoreMark du TT030 en ST-RAM
 

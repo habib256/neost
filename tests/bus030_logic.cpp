@@ -835,6 +835,32 @@ void testFalconOverlap() {
     };
     const int64_t with = loop(0xD441), without = loop(0x4A41);
     expect(without - with == 4, "Falcon : quatre écritures suivies d'ADD gagnent 8 horloges sur TST", without - with);
+    expect(loads(0x3010) && loads(0xD458) && !loads(0x2443) && !loads(0x51C8) && !loads(0x43E8) && !loads(0x4298),
+           "lisent la mémoire : MOVE (A0),D0 et ADD (A0)+,D2 ; pas MOVEA, DBF, LEA ni CLR (A0)+", loads(0x3010));
+    expect(moveMemToMem(0x22D3) && !moveMemToMem(0x22C1) && !moveMemToMem(0x2213),
+           "copie : MOVE.L (A3),(A1)+ ; pas MOVE.L D1,(A1)+ ni MOVE.L (A3),D1", moveMemToMem(0x22D3));
+    expect(covered(0x2443, 0) == 2 && covered(0x51C8, 0) == 6 && covered(0xD0C1, 0) == 4 && covered(0xD1C1, 0) == 2
+               && covered(0x4A41, 0) == 0 && covered(0xC0C1, 0) == 0,
+           "recouvertes : MOVEA 2, DBF 6, ADDA.W 4, ADDA.L 2 ; ni TST ni MULU", covered(0x51C8, 0));
+    // Copie de mémoire à mémoire ([B] UM § 11.5 règle 3a) : MOVEA (tête 2) s'exécute pendant l'écriture, pas TST (tête 0).
+    const auto copy = [](uint16_t next) {
+        Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+        m.bus.rom = romWith({
+            0x46FC, 0x2700, 0x11FC, 0x0021, 0x8007, 0x7001, 0x4E7B, 0x0002,
+            0x41F8, 0x1000, 0x7203, 0x43F8, 0x2000,   // lea $1000.w,a0 ; moveq #3,d1 ; lea $2000.w,a1
+            0x3290, next, 0x3290, next, 0x3290, next, 0x3290, next,   // move.w (a0),(a1)
+            0x51C9, 0xFFEE, 0x60FE,
+        });
+        m.bus.romBase = 0xE00000;
+        m.freezeHostClocks();
+        m.reset();
+        stepTimes(m, 7 + 9);
+        int64_t sum = 0;
+        for (int64_t t : stepTimes(m, 8)) sum += t;
+        return sum;
+    };
+    const int64_t movea = copy(0x2442), tst = copy(0x4A41);
+    expect(tst - movea == 4, "Falcon : quatre copies suivies de MOVEA gagnent 8 horloges sur TST", tst - movea);
 }
 int testBus030Cycles() {
     g_fail = 0;

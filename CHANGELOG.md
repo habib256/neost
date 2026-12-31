@@ -6,6 +6,18 @@ l'ordre inverse. Version courante : **0.8.0**.
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
 
+## Après la 0.8.0
+
+- **Falcon et TT, vitesse du 68030 (2026-12-31)**. Une instruction qui suit une copie de mémoire à mémoire peut commencer pendant
+  l'écriture, et une écriture longue peut recouvrir plusieurs instructions. La copie de NemBench tombe juste sur le Falcon : 3,336 Mo/s.
+  Enraged ne reste plus blanc plus de deux minutes : trop lente, la démo manquait un repère de sa musique et attendait qu'il revienne.
+  [Mesures](docs/PERFORMANCE.md#recouvrement-des-instructions-du-68030).
+- **Falcon, écran plus large que `$FF8210` (2026-12-31)**. Quand HDE prolonge l'affichage au-delà de cette largeur, le VIDEL lit la suite
+  de la mémoire au lieu de peindre la bordure. Les motifs d'Enraged couvrent tout l'écran, comme sur un vrai Falcon.
+- **Falcon, TOS 4.04 avec disquette (2026-12-31)**. L'angle du disque à la mise sous tension change sur le Falcon : l'ancien faisait
+  tomber le démarrage à 4 Mo et RGB sur une course du TOS, et la machine s'arrêtait.
+- **Version web (2026-12-31)**. La NeoST Megademo quitte la liste. Elle reste dans les paquets bureau.
+
 ## 0.8.0 — Mesures de vrais Atari : Falcon, Mega STE et 68000 (2026-12-30)
 
 - **Falcon, bus du COMBEL (2026-12-30)**. La netlist de la puce, publiée par ijor, est maintenant simulée (`tools/combel_sim.cpp`). Elle fixe

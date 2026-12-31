@@ -120,6 +120,7 @@ Videl::LineMode Videl::currentMode() const {
     m.stShifter = stShifter_;
     m.spshift = spshift_;
     m.lwd = lwd_;
+    m.fetch = uint16_t(deWords(bppOf(m)));
     m.scroll = scroll_;
     m.prefetch = scrollPrefetch_;
     return m;
@@ -206,11 +207,30 @@ falcon_ram::Occupation Videl::ramOccupation(int halfBusCycle, int ahead, int cyc
 uint32_t Videl::lineFetch(const LineMode& m) const {
     const int b = bppOf(m);
     const bool prefetch = b < 16 && (m.scroll & 15) != 0 && m.prefetch;
-    return uint32_t(2 * ((m.lwd & 0x3FF) + (prefetch ? b : 0)));
+    return uint32_t(2 * (m.fetch + (prefetch ? b : 0)));
+}
+
+// Mots lus pendant le DE. La broche DE tombe à HDE, pas après LWD mots ([A] hline) : LWD plus étroit n'arrête pas la
+// lecture, qui continue aux adresses suivantes. [D] Netlist du COMBEL (docs/COMBEL_NETLIST.md @ v0.1) : le compteur suit les
+// rafales du VIDEL, la largeur ne sert qu'au cumul d'une ligne à l'autre.
+// [A] Falcon030 réel, vidéo de TPau65 citée plus bas (doubledFlags), 5 min 18 à 5 min 26 : les motifs d'Enraged couvrent les 384
+// pixels du DE, par répétition d'une période de 68. [C] AVENA_DC.PRG n'écrit que des lignes contiguës de 136 octets, LWD = 68.
+// Les tables de TOS 4.04 ont un DE de la largeur de LWD, ou de quatre unités de plus ([C], hline) : cet excès-là
+// reste sans effet ([F] pixels cachés par la bordure, tranché par une capture). DE plus court que LWD : sans effet ([F], layout).
+int Videl::deWords(int bpp) const {
+    const int lwd = lwd_ & 0x3FF;
+    if (!lwd || monitor_ == Monitor::Mono) return lwd;
+    const int half = (hreg_[1] & 0x1FF) + 2, hdb = hreg_[4], div = divider();
+    const int len = half + (hreg_[5] & 0x1FF) - ((hdb & 0x1FF) + 1 + deDelay() / div - ((hdb & 0x200) ? half : 0));
+    if (len <= 0 || len >= 2 * half) return lwd;                            // registres incohérents, cf. hline
+    const int cpp = cyclesPerPixel();
+    const int pixels = std::min(len * div / cpp, kMaxWidth);
+    const int slack = std::max(16, 4 * div / cpp);
+    return pixels > lwd * 16 / bpp + slack ? (pixels * bpp + 15) / 16 : lwd;
 }
 
 uint32_t Videl::lineAdvance(const LineMode& m) const {
-    const uint32_t stride = lineFetch(m) + uint32_t(2 * (lof_ & 0x1FF));
+    const uint32_t stride = lineFetch(m) - uint32_t(2 * (m.fetch - (m.lwd & 0x3FF))) + uint32_t(2 * (lof_ & 0x1FF));
     return frame_.layout.interlace ? 2 * stride : stride;
 }
 
@@ -305,7 +325,8 @@ Videl::Layout Videl::layout() const {
     L.interlace = (vmd_ & 2) != 0;
     // [D] Hatari VIDEL_getScreenWidth @ a03cd7c3 : largeur = $FF8210 × 16 / bpp ; [C] EmuTOS
     // get_videl_width, idem.
-    L.xsize = (lwd_ & 0x3FF) * 16 / L.bpp;
+    // Plus large si HDE prolonge le DE : cf. deWords.
+    L.xsize = deWords(L.bpp) * 16 / L.bpp;
     // [B] Spécification Falcon 1992 § 4.4.2 : registres verticaux en demi-lignes.
     // [D] Hatari videl.c:850 @ 36a8acf0 (VIDEL_getScreenHeight) et [C] EmuTOS get_videl_height : hauteur = VDE − VDB,
     // divisée par 2 hors entrelacé (VMD bit 1) puis par 2 en lignes doublées (VMD bit 0).
@@ -329,7 +350,7 @@ Videl::Layout Videl::layout() const {
     // 16 pixels de trop ou de moins sur les modes compatibles RGB (tables de TOS 4.04,
     // selftest tests/videl_logic.cpp). Résultats : VGA 640 × 480 0 + 640 + 0, RGB
     // 320 × 200 40 + 320 + 60 = 420, le même 420 en overscan (8 + 384 + 28), VGA ST basse
-    // 8 + 320 + 8 = 336. [F] HDE n'agit pas sur l'image (Hatari et Falcon_MiSTer non plus) :
+    // 8 + 320 + 8 = 336. [F] HDE n'agit que s'il prolonge LWD (deWords ; Hatari et Falcon_MiSTer : jamais) :
     // un DE raccourci par HDE devrait laisser la couleur de bordure ; tranché par une capture.
     // Monochrome : aucune bordure. [B] VTG Cook Book rév. A2 (préliminaire), exemple 2 (STE
     // mono 640 × 400) : HBB = HBE = VBB = VBE = 0, aucun blanking ; HDB (527) et HDE (12) y
@@ -515,7 +536,7 @@ Videl::Timing Videl::timing(int64_t busHz, int field) const {
 // visible de la ligne) et LWD (durée du DE) ; VFT, VBB, VBE, VDB, VDE comparés au début de
 // chaque ligne. VMD bit 0 posé en cours de trame : cf. doubledFlags. Restent pris à la trame : VMD bits 0-1 (doublage, entrelacé ; [D] Falcon_MiSTer
 // @ 03d7ec28 les latche aussi à la trame pour la lecture, fr_dbl et fr_ilace) et la géométrie de l'image
-// (Videl::layout). HDE est relu à chaque ligne mais n'y change rien (cf. plus bas).
+// (Videl::layout). HDE est relu à chaque ligne et ne compte que s'il prolonge LWD (deWords).
 // Modèle NeoST de la ligne :
 //  - l'origine d'une ligne NeoST est décalée du début vrai de la ligne (compteur horizontal à
 //    0) d'un écart fixé à la trame : (début du DE − marge) unités de la trame, la marge étant
@@ -526,7 +547,7 @@ Videl::Timing Videl::timing(int64_t busHz, int field) const {
 //  - début du DE : sa position dans le compteur de la ligne (HDB), moins l'écart ;
 //  - durée d'un pixel : celle de la trame × (horloges par pixel / horloge de base) de la ligne
 //    sur celles de la trame ; le DE dure la largeur de la zone active (LWD) en pixels de la
-//    ligne, comme le de_len de Falcon_MiSTer : HDE ne change pas une ligne ([F], cf. layout).
+//    ligne, comme le de_len de Falcon_MiSTer : HDE ne change une ligne que s'il la prolonge au-delà de LWD (deWords).
 // Une ligne dont les registres ne décrivent pas une ligne plausible (HHT en cours d'écriture :
 // moins de 8 unités, ou hors de 32 … 4 096 cycles) garde la cadence de la précédente ([F]).
 // L'image garde la géométrie de la trame : la ligne y est posée au temps, chaque pixel de
@@ -642,7 +663,7 @@ Videl::LineTiming Videl::lineTiming(int line) const {
 // selon Falcon_MiSTer) n'est pas modélisé : layout() montre alors tout l'affichage.
 int Videl::linePixels() const {
     const int b = bpp();
-    return b > 0 ? std::min((lwd_ & 0x3FF) * 16 / b, kMaxWidth) : 0;
+    return b > 0 ? std::min(deWords(b) * 16 / b, kMaxWidth) : 0;
 }
 
 double Videl::unitToCycle(const HLine& h, double u) const {
@@ -1568,7 +1589,7 @@ void Videl::write8(uint32_t a, uint8_t v, int width) {
 // -----------------------------------------------------------------------------
 //  État (section réservée au lot K des sauvegardes Falcon)
 // -----------------------------------------------------------------------------
-void Videl::serialize(StateArchive& ar) {
+void Videl::serialize(StateArchive& ar, bool hasFetch) {
     ar(baseHi_); ar(baseMid_); ar(baseLo_); ar(sync_);
     ar(lof_); ar(lwd_); ar(stPal_); ar(stShift_); ar(stShifter_);
     ar(scroll64_); ar(scroll65_); ar(scroll_); ar(scrollPrefetch_);
@@ -1600,6 +1621,9 @@ void Videl::serialize(StateArchive& ar) {
     ar(linesDone_); ar(lineOffset_); ar(latched_); ar(latchLine_);
     ar(latch_.stShift); ar(latch_.stShifter); ar(latch_.spshift); ar(latch_.lwd);
     ar(latch_.scroll); ar(latch_.prefetch);
+    if (hasFetch) ar(latch_.fetch);                                        // v114
+    else if (ar.loading()) latch_.fetch = latch_.lwd & 0x3FF;
+    ar.check(latch_.fetch <= 0x3FF || latch_.fetch <= kMaxWidth, "VIDEL fetch width out of range");
     ar(palLine_);
     ar.podVec(palLog_);
     ar.fixBools(latched_, latch_.stShifter, latch_.prefetch);

@@ -650,8 +650,9 @@ Balayage (écritures en cours de trame) :
   la suivent. L’origine d’une ligne NeoST reste décalée du début vrai de la ligne d’un
   écart fixé à la trame ([F] : une écriture faite dans cet écart vaut une ligne plus tôt
   que sur le FPGA). Le pixel d’une ligne dure celui de la trame × le rapport des horloges
-  par pixel ; le DE dure LWD pixels de la ligne (HDE n’y change rien, comme le `de_len`
-  de Falcon_MiSTer). L’image garde la géométrie de la trame :
+  par pixel ; le DE dure LWD pixels de la ligne, ou plus si HDE le prolonge : la lecture
+  continue alors en mémoire, et seul LWD + LOF compte pour la ligne suivante (`Videl::deWords`, 2026-12-31, [A] vidéo
+  d’Enraged sur un Falcon, [C] ses lignes contiguës de 68 pixels). ≠ [D] Falcon_MiSTer, dont le `de_len` suit LWD seul. L’image garde la géométrie de la trame :
   une ligne d’autre cadence y est posée au temps (une ligne de pixels deux fois plus
   courts tient dans la moitié gauche de la zone active, la bordure remplit le reste).
 - Registres verticaux et fenêtre de chaque ligne (2026-12-05, `Videl::verticalFlags`,
