@@ -1,19 +1,25 @@
 # Community 259
 
-> 16 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **NeoSTActivity.java** (10 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
 - **NeoSTActivity** (8 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
+- **.isMcuRom()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ce qui se bascule** (5 connections) — `docs/LLE_HLE.md`
 - **.onActivityResult()** (4 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
+- **.serializeMcu()** (3 connections) — `src/io/Ikbd.hpp`
 - **.copyKeyboardRom()** (3 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
+- **La ROM système** (3 connections) — `packaging/android/README.md`
+- **Vrai processeur du clavier** (3 connections) — `packaging/android/README.md`
 - **.getLibraries()** (2 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
 - **android.content.Intent** (2 connections)
 - **android.net.Uri** (2 connections)
 - **org.libsdl.app.SDLActivity** (2 connections)
 - **Override** (2 connections)
 - **.pickKeyboardRom()** (1 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
+- **Réglages du TT030 et du Falcon030** (1 connections) — `packaging/android/README.md`
 - **activitynotfoundexception** (1 connections)
 - **file** (1 connections)
 - **fileoutputstream** (1 connections)
@@ -23,16 +29,26 @@
 
 ## Relationships
 
-- [Community 7](Community_7.md) (2 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 668](Community_668.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
+- [Community 711](Community_711.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 878](Community_878.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 624](Community_624.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/LLE_HLE.md`
+- `packaging/android/README.md`
 - `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 28 (76%)
+- INFERRED: 9 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,41 +1,31 @@
 # Community 654
 
-> 14 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **FloppyCatalog** (16 connections) — `src/io/FloppyCatalog.hpp`
-- **FloppyEntry** (7 connections) — `src/io/FloppyCatalog.hpp`
-- **string** (2 connections)
-- **2026-11-25 — Libretro : campagne de compatibilité, autorun et machine automatique revus** (2 connections) — `CHANGELOG.md`
-- **pair** (1 connections)
+- **Item** (9 connections) — `src/gui/VideoRecorder.hpp`
 - **vector** (1 connections)
-- **autoFolder** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **bootable** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **folders** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **foldersTruncated** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **root** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **attr** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **name** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **size** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **frames** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **h** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **pcm** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **px** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **sx** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **sy** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **w** (1 connections) — `src/gui/VideoRecorder.hpp`
 
 ## Relationships
 
-- [Community 583](Community_583.md) (4 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 357](Community_357.md) (1 shared connections)
-- [Community 246](Community_246.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/FloppyCatalog.hpp`
+- `src/gui/VideoRecorder.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

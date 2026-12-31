@@ -9,8 +9,8 @@
 - **.out()** (8 connections) — `src/net/HayesModem.hpp`
 - **HayesModem::hangUp()** (7 connections) — `src/net/HayesModem.cpp`
 - **.onDtr()** (6 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::answer()** (6 connections) — `src/net/HayesModem.cpp`
 - **.busy()** (6 connections) — `src/net/HayesModem.hpp`
+- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
 - **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
 - **.setDcd()** (4 connections) — `src/net/HayesModem.cpp`
 - **.dtrDropped()** (3 connections) — `src/net/HayesModem.hpp`
@@ -26,8 +26,9 @@
 
 - [Community 120](Community_120.md) (21 shared connections)
 - [Community 56](Community_56.md) (14 shared connections)
-- [Community 170](Community_170.md) (6 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 170](Community_170.md) (4 shared connections)
+- [Community 472](Community_472.md) (2 shared connections)
+- [Community 290](Community_290.md) (2 shared connections)
 - [Community 695](Community_695.md) (1 shared connections)
 - [Community 227](Community_227.md) (1 shared connections)
 
@@ -38,8 +39,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 48 (72%)
-- INFERRED: 19 (28%)
+- EXTRACTED: 46 (69%)
+- INFERRED: 21 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

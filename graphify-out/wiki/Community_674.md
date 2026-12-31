@@ -1,27 +1,34 @@
 # Community 674
 
-> 2 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **.setDmaFixture()** (3 connections) — `src/io/Fdc.hpp`
-- **LE MEGASTE AU BANC FIELD SERVICE — suite Q 12/12, l'objectif de tête du TODO est ATTEINT (2026-08-27)** (2 connections) — `CHANGELOG.md`
+- **archive_total_logic.cpp** (14 connections) — `tests/archive_total_logic.cpp`
+- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
+- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
+- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
+- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
+- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
+- **size_t** (1 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 96](Community_96.md) (3 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Fdc.hpp`
+- `tests/archive_total_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (50%)
-- INFERRED: 2 (50%)
+- EXTRACTED: 24 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

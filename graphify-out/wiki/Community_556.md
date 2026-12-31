@@ -1,11 +1,12 @@
 # Community 556
 
-> 20 nodes
+> 29 nodes
 
 ## Key Concepts
 
 - **WorkstationBoot** (22 connections) — `src/WorkstationBoot.hpp`
 - **workstationAfterFrame()** (11 connections) — `src/gui/WorkstationSession.cpp`
+- **Stage** (10 connections) — `src/WorkstationBoot.hpp`
 - **drawBootBanner()** (8 connections) — `src/gui/WorkstationSession.cpp`
 - **.booting()** (5 connections) — `src/WorkstationBoot.hpp`
 - **since()** (5 connections) — `src/gui/WorkstationSession.cpp`
@@ -14,6 +15,7 @@
 - **.step()** (3 connections) — `src/WorkstationBoot.hpp`
 - **stepLabel()** (3 connections) — `src/gui/WorkstationSession.cpp`
 - **.frames()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.label()** (2 connections) — `src/WorkstationBoot.hpp`
 - **.remember()** (2 connections) — `src/WorkstationBoot.hpp`
 - **.seconds()** (2 connections) — `src/WorkstationBoot.hpp`
 - **.start()** (2 connections) — `src/WorkstationBoot.hpp`
@@ -24,17 +26,18 @@
 - **last_** (1 connections) — `src/WorkstationBoot.hpp`
 - **lastIde_** (1 connections) — `src/WorkstationBoot.hpp`
 - **quiet_** (1 connections) — `src/WorkstationBoot.hpp`
+- **Desktop** (1 connections) — `src/WorkstationBoot.hpp`
+- **EmuTos** (1 connections) — `src/WorkstationBoot.hpp`
+- **FreeMint** (1 connections) — `src/WorkstationBoot.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
+- [Community 321](Community_321.md) (11 shared connections)
 - [Community 67](Community_67.md) (6 shared connections)
-- [Community 321](Community_321.md) (5 shared connections)
-- [Community 608](Community_608.md) (5 shared connections)
-- [Community 689](Community_689.md) (3 shared connections)
 - [Community 541](Community_541.md) (2 shared connections)
 - [Community 437](Community_437.md) (1 shared connections)
-- [Community 691](Community_691.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
+- [Community 372](Community_372.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 39 (75%)
-- INFERRED: 13 (25%)
+- EXTRACTED: 47 (78%)
+- INFERRED: 13 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

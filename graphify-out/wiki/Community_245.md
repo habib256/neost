@@ -1,58 +1,57 @@
 # Community 245
 
-> 24 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **StxImage.cpp** (59 connections) — `src/io/StxImage.cpp`
-- **.loadOverlayBytes()** (14 connections) — `src/io/StxImage.hpp`
-- **.findTrack()** (11 connections) — `src/io/StxImage.hpp`
-- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
-- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **Track** (8 connections)
-- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
-- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
-- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
-- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
-- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
-- **StxImage::parseStt()** (5 connections) — `src/io/StxImage.cpp`
-- **crc16()** (5 connections) — `src/io/StxImage.cpp`
-- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
-- **rd32le()** (4 connections) — `src/io/StxImage.cpp`
-- **sttMatches()** (4 connections) — `src/io/StxImage.cpp`
-- **Sector** (4 connections)
-- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
-- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
-- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
-- **rd32be()** (2 connections) — `src/io/StxImage.cpp`
-- **initializer_list** (1 connections)
-- **unique_ptr** (1 connections)
+- **optionValue()** (25 connections) — `src/libretro/neost_libretro.cpp`
+- **applyLiveOptions()** (24 connections) — `src/libretro/neost_libretro.cpp`
+- **.setWriteOverlay()** (9 connections) — `src/io/Acsi.hpp`
+- **readRuntimeOptions()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **.setOverlayOrigin()** (8 connections) — `src/io/Acsi.hpp`
+- **.Tt()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **falconOutputOption()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **loadDriveSounds()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **updateHostKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **.setOverlayOrigin()** (4 connections) — `src/io/Ncr5380.hpp`
+- **.setWriteOverlay()** (4 connections) — `src/io/Ncr5380.hpp`
+- **unsignedOption()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **.setAcsiOverlayOrigin()** (3 connections) — `src/io/Fdc.hpp`
+- **.setAcsiWriteOverlay()** (3 connections) — `src/io/Fdc.hpp`
+- **contentWritesInPlace()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **.setWriteOverlay()** (2 connections) — `src/io/FalconIde.hpp`
+- **.diskHostWriteBack()** (2 connections) — `src/io/Fdc.hpp`
+- **.hostWriteBack()** (2 connections) — `src/io/Fdc.hpp`
+- **string** (2 connections)
 
 ## Relationships
 
-- [Community 483](Community_483.md) (19 shared connections)
-- [Community 102](Community_102.md) (15 shared connections)
-- [Community 771](Community_771.md) (10 shared connections)
-- [Community 795](Community_795.md) (8 shared connections)
+- [Community 76](Community_76.md) (18 shared connections)
+- [Community 223](Community_223.md) (16 shared connections)
+- [Community 103](Community_103.md) (7 shared connections)
+- [Community 711](Community_711.md) (7 shared connections)
 - [Community 12](Community_12.md) (4 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 634](Community_634.md) (2 shared connections)
-- [Community 96](Community_96.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 834](Community_834.md) (3 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 247](Community_247.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 314](Community_314.md) (2 shared connections)
+- [Community 145](Community_145.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/libretro/neost_libretro.cpp`
+- `tests/tt_scsi_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 103 (80%)
-- INFERRED: 26 (20%)
+- EXTRACTED: 75 (73%)
+- INFERRED: 28 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

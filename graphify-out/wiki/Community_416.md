@@ -1,62 +1,37 @@
 # Community 416
 
-> 56 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **BeamInspect.cpp** (22 connections) — `src/core/BeamInspect.cpp`
 - **BeamPosition** (20 connections) — `src/core/BeamPos.hpp`
-- **runToward()** (13 connections) — `src/core/BeamInspect.cpp`
-- **BeamPos.hpp** (10 connections) — `src/core/BeamPos.hpp`
-- **VideoWrite** (9 connections) — `src/core/VideoWriteLog.hpp`
-- **BeamZone** (7 connections) — `src/core/BeamPos.hpp`
-- **Why** (7 connections) — `src/core/BeamInspect.hpp`
-- **Target** (6 connections)
-- **RunStop** (5 connections) — `src/core/BeamInspect.hpp`
-- **writesInLine()** (5 connections) — `src/core/BeamInspect.cpp`
-- **nextLine()** (4 connections) — `src/core/BeamInspect.cpp`
-- **nextVbl()** (4 connections) — `src/core/BeamInspect.cpp`
-- **paletteAtLineStart()** (4 connections) — `src/core/BeamInspect.cpp`
-- **reached()** (4 connections) — `src/core/BeamInspect.cpp`
-- **nextFrame()** (3 connections) — `src/core/BeamInspect.cpp`
-- **sortedByCycle()** (3 connections) — `src/core/BeamInspect.cpp`
-- **targetAhead()** (3 connections) — `src/core/BeamInspect.cpp`
-- **beamZone()** (3 connections) — `src/core/BeamPos.hpp`
-- **vector** (3 connections)
-- **registerName()** (2 connections) — `src/core/BeamInspect.cpp`
-- **runStopName()** (2 connections) — `src/core/BeamInspect.cpp`
-- **beamZoneName()** (2 connections) — `src/core/BeamPos.hpp`
-- **composeInProgress()** (1 connections) — `src/core/BeamPos.hpp`
-- **array** (1 connections)
-- **pair** (1 connections)
-- *... and 31 more nodes in this community*
+- **cycle** (1 connections) — `src/core/BeamPos.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/BeamPos.hpp`
+- **deEnd** (1 connections) — `src/core/BeamPos.hpp`
+- **deStart** (1 connections) — `src/core/BeamPos.hpp`
+- **displayLines** (1 connections) — `src/core/BeamPos.hpp`
+- **drawnRows** (1 connections) — `src/core/BeamPos.hpp`
+- **firstDisplayLine** (1 connections) — `src/core/BeamPos.hpp`
+- **frames** (1 connections) — `src/core/BeamPos.hpp`
+- **hasCycle** (1 connections) — `src/core/BeamPos.hpp`
+- **line** (1 connections) — `src/core/BeamPos.hpp`
+- **linesPerFrame** (1 connections) — `src/core/BeamPos.hpp`
+- **valid** (1 connections) — `src/core/BeamPos.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (7 shared connections)
-- [Community 189](Community_189.md) (6 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 96](Community_96.md) (2 shared connections)
+- [Community 410](Community_410.md) (5 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
 - [Community 377](Community_377.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
-- `src/core/BeamInspect.hpp`
 - `src/core/BeamPos.hpp`
-- `src/core/VideoWriteLog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 94 (93%)
-- INFERRED: 7 (7%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

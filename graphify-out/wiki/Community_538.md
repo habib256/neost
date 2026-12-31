@@ -1,39 +1,36 @@
 # Community 538
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **StKeysSymbolic.cpp** (10 connections) — `src/gui/StKeysSymbolic.cpp`
-- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
-- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
-- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
-- **hostKeyName()** (3 connections) — `src/gui/StKeys.cpp`
-- **utf8First()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
-- **positionalScancode()** (2 connections) — `src/gui/StKeys.cpp`
-- **setKeyNameHook()** (2 connections) — `src/gui/StKeys.cpp`
-- **symbolicDefault()** (2 connections) — `src/gui/StKeysSymbolic.cpp`
-- **KeyNameHook** (2 connections) — `src/gui/StKeys.hpp`
+- **Parser** (13 connections) — `src/audio/MidiMessageParser.hpp`
+- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **kMaxSysex** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **needed_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **status_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **sysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **sysexTooLong_** (1 connections) — `src/audio/MidiMessageParser.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (5 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 226](Community_226.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StKeys.cpp`
-- `src/gui/StKeys.hpp`
-- `src/gui/StKeysSymbolic.cpp`
+- `src/audio/MidiMessageParser.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (81%)
-- INFERRED: 5 (19%)
+- EXTRACTED: 13 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

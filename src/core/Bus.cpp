@@ -2068,10 +2068,10 @@ void Bus::vpaCycleWait(uint32_t addr) {
 // contrôle du bus $FF8007, DS1287 et VIDEL. $FF8006 n'a pas d'état : il relit les straps
 // (moniteur, RAM, DIP), contrôlés par l'en-tête. La vitesse du 68030 (bit 0 de $FF8007)
 // est portée par l'état du CPU (Cpu68k::serialize, cpuMul).
-void Bus::serializeFalcon(StateArchive& ar) {
+void Bus::serializeFalcon(StateArchive& ar, bool hasVidelFetch) {
     ar(falconBusControl_);
     falconNvram_.serialize(ar);
-    videl().serialize(ar);
+    videl().serialize(ar, hasVidelFetch);
     // Le bit 5 choisit la carte des bus errors (mode compatible) : à rebâtir.
     if (ar.loading()) ioFaultBuilt_ = false;
 }

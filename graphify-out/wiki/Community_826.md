@@ -1,28 +1,30 @@
 # Community 826
 
-> 6 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
-- **bytes** (1 connections) — `src/core/Shifter.hpp`
-- **end** (1 connections) — `src/core/Shifter.hpp`
-- **lineStart** (1 connections) — `src/core/Shifter.hpp`
-- **mask** (1 connections) — `src/core/Shifter.hpp`
-- **start** (1 connections) — `src/core/Shifter.hpp`
+- **.requestParkedAbort()** (3 connections) — `src/core/Machine.hpp`
+- **Blit HOG long sur le web et Android (2026-11-12)** (3 connections) — `CHANGELOG.md`
+- **.yield()** (2 connections) — `src/core/EmuFiber.hpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (2 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `CHANGELOG.md`
+- `src/core/EmuFiber.hpp`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 3 (50%)
+- INFERRED: 3 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,28 +1,46 @@
 # Community 256
 
-> 5 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **14. TOS et configuration — `Machine.cpp` ↔ `tos.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Operand** (23 connections) — `src/core/M68kOperand.hpp`
+- **M68kOperand.cpp** (19 connections) — `src/core/M68kOperand.cpp`
+- **indexReg()** (7 connections) — `src/core/M68kOperand.cpp`
+- **string** (7 connections)
+- **lower()** (6 connections) — `src/core/M68kOperand.cpp`
+- **parse()** (6 connections) — `src/core/M68kOperand.cpp`
+- **number()** (5 connections) — `src/core/M68kOperand.cpp`
+- **regIndex()** (5 connections) — `src/core/M68kOperand.cpp`
+- **conditionTrue()** (4 connections) — `src/core/M68kOperand.cpp`
+- **trim()** (4 connections) — `src/core/M68kOperand.cpp`
+- **Operand** (1 connections)
+- **disp** (1 connections) — `src/core/M68kOperand.hpp`
+- **reg** (1 connections) — `src/core/M68kOperand.hpp`
+- **scale** (1 connections) — `src/core/M68kOperand.hpp`
+- **text** (1 connections) — `src/core/M68kOperand.hpp`
+- **value** (1 connections) — `src/core/M68kOperand.hpp`
+- **xlong** (1 connections) — `src/core/M68kOperand.hpp`
+- **xreg** (1 connections) — `src/core/M68kOperand.hpp`
 
 ## Relationships
 
-- [Community 244](Community_244.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
+- [Community 175](Community_175.md) (13 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
+- [Community 740](Community_740.md) (2 shared connections)
+- [Community 354](Community_354.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
+- `src/core/M68kOperand.cpp`
+- `src/core/M68kOperand.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 58 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

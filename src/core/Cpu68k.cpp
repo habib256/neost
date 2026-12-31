@@ -184,6 +184,10 @@ struct CpuState {
     uint64_t    instrSeq     = 0;         // incrémenté avant chaque execute()
     uint64_t    b030Seq      = 0;
     int         readWaits = 0, writeWaits = 0;   // attentes du dernier opérande lu, écrit dans l'instruction en cours
+    // Queue d'écriture encore disponible pour l'instruction suivante, laissée par une instruction entièrement recouverte ;
+    // négative : elle vient d'une copie de mémoire à mémoire (cf. overlap030::moveMemToMem).
+    int         carriedTail  = 0;
+    uint64_t    dspReadSeq   = ~uint64_t(0);      // instruction qui a lu le port du DSP en dernier ; ne sert que dans cette instruction
     bool        fetched      = false;     // lecture d'instructions sur le bus dans l'instruction en cours
     int         deferredClocks = 0;       // horloges des transferts déjà faits, comptées à la fin de l’instruction
     uint32_t    b030Next     = 0;         // adresse qui prolongerait le dernier cycle
@@ -1063,6 +1067,7 @@ public:
         const bool more = operandSeq == g_cur->dspOperand && a == g_cur->dspNextAddr
                        && getClock() == g_cur->dspStamp;
         auto* self = const_cast<NeostMoira*>(this);
+        if (access == DspAccess::Read) g_cur->dspReadSeq = g_cur->instrSeq;
         self->blitterAccessBegin();          // cycle sur le bus, vu du blitter : cf. bus030Cycle
         int duration = kDspBaseClocks * bytes;
         if (!g_cur->card040 && g_cur->cpuMul == 2) {
@@ -1438,12 +1443,28 @@ public:
     // [A rapporté] Jugé par GEMBench 6 (TT, Falcon) et CoreMark (docs/PERFORMANCE.md, « Recouvrement des instructions »).
     void overlap030(moira::u16 op) {
         CpuState& s = *g_cur;
+        const int carried = s.carriedTail;
+        s.carriedTail = 0;
         if (!iCache.active || s.fetched) return;
         int gain = 0;
         if (const int h = overlap030::innerHead(op); h > 0)
             gain += std::min(h, overlap030::feaTail(overlap030::src(op), dataCacheHit, s.readWaits));
-        if (const int t = overlap030::tail(op); t >= 0)
-            gain += std::min(overlap030::head(getIRD(), getCCR()), t + s.writeWaits);
+        const moira::u16 next = getIRD();
+        bool copy = overlap030::moveMemToMem(op);
+        int left = overlap030::tail(op);                  // queue de cette instruction
+        // [F] Copie depuis le port du DSP : aucun recouvrement. Contrainte [A] d'un logiciel qui tourne sur le fer : Sonolumineszenz
+        // (Avena) lit ses pixels sans poignée de main par MOVE.W (A1),(A3)+ et DBRA, d'une boucle DSP de 32 Tc par mot
+        // (P:$08A7-$08B0, soit 16 horloges du 68030). Recouverte, la lecture en prend 14 et la démo se fige. La même copie de RAM à RAM
+        // doit rester recouverte, sinon Enraged manque le repère de sa musique. Cause à trouver ; tranché par CPUCLK, AS et DSPDS
+        // relevés sur un Falcon pendant cette boucle.
+        if (copy && s.dspReadSeq == s.instrSeq) left = 0;
+        else if (left >= 0) left += s.writeWaits;
+        else if (carried) { left = std::abs(carried); copy = carried < 0; }   // reste d'une écriture plus ancienne
+        if (left > 0 && !(copy && overlap030::loads(next))) {
+            gain += std::min(overlap030::head(next, getCCR()), left);
+            // Recouverte en entier, la suivante laisse le reste à celle d'après.
+            if (const int c = overlap030::covered(next, getCCR()); c > 0 && left > c) s.carriedTail = copy ? c - left : left - c;
+        }
         budget.accumulated -= gain;
     }
     void bus030Wait(moira::u32 a, int bytes, bool write, Bus030Region r) const {
@@ -2670,6 +2691,7 @@ void Cpu68k::reset() {
     state_->moira->selectMachineModel();
     state_->dspStreamWord = 0;
     state_->ttLatched = 1;
+    state_->carriedTail = 0;
     state_->fpuTime = {};
     state_->fpuLastDst = 8;
     state_->faultValid = false;
@@ -3282,7 +3304,8 @@ bool Cpu68k::watchRangeHit(uint32_t& lo, uint32_t& hi, uint8_t& kind, uint8_t* a
 }
 
 // Save-state : état du cœur Moira + timing du wrapper + vitesse Mega STE (g_cur->cpuMul).
-void Cpu68k::serialize(StateArchive& ar, bool hasDspStreamWord, bool hasV102Cpu, bool hasDspHalfClock) {
+void Cpu68k::serialize(StateArchive& ar, bool hasDspStreamWord, bool hasV102Cpu, bool hasDspHalfClock,
+                       bool hasCarriedTail) {
     state_->moira->serializeState(ar);
     ar(state_->cpuMul);
     // state_->cpuMul convertit entre les horloges bus et CPU (busOfClock/cpuClockForBus)
@@ -3311,6 +3334,10 @@ void Cpu68k::serialize(StateArchive& ar, bool hasDspStreamWord, bool hasV102Cpu,
         ar.check(state_->dfbSlowUntil >= 0 && state_->dfbSlowUntil < (1LL << 56),
                  "DFB1 clock hold outside range");
     }
+    if (state_->bus030 && hasCarriedTail) {                                            // v114
+        ar(state_->carriedTail);
+        ar.check(std::abs(state_->carriedTail) < 4096, "68030 carried tail");
+    } else if (ar.loading()) state_->carriedTail = 0;
     if (state_->bus->machine == MachineType::Falcon && state_->falconCpu == FalconCpu::Mc68030) {
         uint32_t next = state_->dspStreamSeq == state_->instrSeq + 1 ? state_->dspStreamWord : 0;
         if (hasDspStreamWord) {

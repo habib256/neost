@@ -1,31 +1,30 @@
 # Community 823
 
-> 8 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **DmaEvent** (9 connections) — `src/core/DmaSound.hpp`
-- **capW** (1 connections) — `src/core/DmaSound.hpp`
-- **cycle** (1 connections) — `src/core/DmaSound.hpp`
-- **end** (1 connections) — `src/core/DmaSound.hpp`
-- **kind** (1 connections) — `src/core/DmaSound.hpp`
-- **mode** (1 connections) — `src/core/DmaSound.hpp`
-- **repeat** (1 connections) — `src/core/DmaSound.hpp`
-- **start** (1 connections) — `src/core/DmaSound.hpp`
+- **resetReply()** (7 connections) — `tests/ikbd_reset_window_logic.cpp`
+- **testIkbdResetWindow()** (3 connections) — `tests/ikbd_reset_window_logic.cpp`
+- **string** (1 connections)
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 96](Community_96.md) (2 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 787](Community_787.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.hpp`
+- `tests/ikbd_reset_window_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (89%)
-- INFERRED: 1 (11%)
+- EXTRACTED: 5 (56%)
+- INFERRED: 4 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

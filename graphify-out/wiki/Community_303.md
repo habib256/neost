@@ -1,6 +1,6 @@
 # Community 303
 
-> 26 nodes
+> 27 nodes
 
 ## Key Concepts
 
@@ -14,6 +14,7 @@
 - **.busError()** (6 connections) — `tools/moira_bare_bench.cpp`
 - **.fc()** (5 connections) — `tools/moira_bare_bench.cpp`
 - **IrqEv** (4 connections) — `tools/moira_bare_bench.cpp`
+- **.readIrqVector()** (4 connections) — `tools/moira_bare_bench.cpp`
 - **.read16OnReset()** (4 connections) — `tools/moira_bare_bench.cpp`
 - **.read32()** (3 connections) — `tools/moira_bare_bench.cpp`
 - **.write32()** (3 connections) — `tools/moira_bare_bench.cpp`
@@ -28,16 +29,15 @@
 - **out** (1 connections) — `tools/moira_bare_bench.cpp`
 - **ram** (1 connections) — `tools/moira_bare_bench.cpp`
 - **tOrigin** (1 connections) — `tools/moira_bare_bench.cpp`
-- **FILE** (1 connections)
-- *... and 1 more nodes in this community*
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
 - [Community 2](Community_2.md) (14 shared connections)
-- [Community 134](Community_134.md) (4 shared connections)
+- [Community 28](Community_28.md) (5 shared connections)
 - [Community 47](Community_47.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 67 (100%)
+- EXTRACTED: 69 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

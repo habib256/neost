@@ -1,30 +1,30 @@
 # Community 769
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **DateTime** (8 connections) — `src/io/Rtc.hpp`
-- **day** (1 connections) — `src/io/Rtc.hpp`
-- **hour** (1 connections) — `src/io/Rtc.hpp`
-- **min** (1 connections) — `src/io/Rtc.hpp`
-- **month** (1 connections) — `src/io/Rtc.hpp`
-- **sec** (1 connections) — `src/io/Rtc.hpp`
-- **wday** (1 connections) — `src/io/Rtc.hpp`
-- **year** (1 connections) — `src/io/Rtc.hpp`
+- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
+- **delay()** (4 connections) — `tools/make_blankline_test.py`
+- **relative()** (4 connections) — `tools/make_blankline_test.py`
+- **label()** (3 connections) — `tools/make_blankline_test.py`
+- **w()** (3 connections) — `tools/make_blankline_test.py`
+- **Path** (1 connections)
 
 ## Relationships
 
-- [Community 283](Community_283.md) (1 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Rtc.hpp`
+- `tools/make_blankline_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,35 +1,29 @@
 # Community 771
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **.parse()** (12 connections) — `src/io/StxImage.hpp`
-- **.hasSttSignature()** (8 connections) — `src/io/StxImage.hpp`
-- **rd16le()** (6 connections) — `src/io/StxImage.cpp`
-- **data** (5 connections) — `src/io/StxImage.cpp`
-- **StxImage::sides()** (4 connections) — `src/io/StxImage.cpp`
-- **StxImage::tracksPerSide()** (4 connections) — `src/io/StxImage.cpp`
-- **.parseStt()** (2 connections) — `src/io/StxImage.hpp`
-- **size_t** (1 connections)
+- **7. Synthèse** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **7.2 Scénarios — lots ordonnés (effort relatif = estimation, pas une mesure)** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **7.1 Ce qui est établi (avec source)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **7.3 Recommandation (estimation de l'auteur)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **7.4 Ce qui n'a pas pu être vérifié** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 
 ## Relationships
 
-- [Community 245](Community_245.md) (10 shared connections)
-- [Community 483](Community_483.md) (4 shared connections)
-- [Community 102](Community_102.md) (3 shared connections)
-- [Community 683](Community_683.md) (2 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 97](Community_97.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (71%)
-- INFERRED: 9 (29%)
+- EXTRACTED: 5 (71%)
+- INFERRED: 2 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

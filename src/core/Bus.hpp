@@ -178,7 +178,7 @@ public:
     // $FF8007, démarrage à chaud, retombe) ; sinon bouton reset (il est gardé).
     void resetFalconIo(bool cold = true);
     // $FF8007, DS1287 et VIDEL dans l'état d'un Falcon (cf. Bus.cpp).
-    void serializeFalcon(StateArchive& ar);
+    void serializeFalcon(StateArchive& ar, bool hasVidelFetch = true);
     TtRtc& ttRtc() { return ttRtc_; }
     FalconNvram& falconNvram() { return falconNvram_; }
     uint8_t falconBusControl() const { return falconBusControl_; }

@@ -1,41 +1,43 @@
 # Community 608
 
-> 13 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **App** (16 connections)
-- **drawWorkstationSession()** (9 connections) — `src/gui/WorkstationSession.cpp`
-- **drawQuestion()** (8 connections) — `src/gui/WorkstationSession.cpp`
-- **carryOn()** (7 connections) — `src/gui/WorkstationSession.cpp`
-- **screenAnchor()** (6 connections) — `src/gui/WorkstationSession.cpp`
-- **drawHelp()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **drawPoweredOff()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **xaaesUp()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **drawShutdownBanner()** (4 connections) — `src/gui/WorkstationSession.cpp`
-- **workstationHoldModelChange()** (4 connections) — `src/gui/WorkstationSession.cpp`
-- **questionText()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **workstationBeforeFrame()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **ImVec2** (1 connections)
+- **.startLine()** (12 connections) — `src/core/Videl.hpp`
+- **.lineDisplayed()** (8 connections) — `src/core/Videl.hpp`
+- **.verticalFlags()** (8 connections) — `src/core/Videl.hpp`
+- **Démos Falcon et TT (2026-12-04)** (8 connections) — `docs/CASE_STUDIES.md`
+- **VIDEL** (8 connections) — `docs/FALCON_BRINGUP.md`
+- **.doubledFlags()** (6 connections) — `src/core/Videl.hpp`
+- **.lineCounted()** (6 connections) — `src/core/Videl.hpp`
+- **.linePixels()** (2 connections) — `src/core/Videl.hpp`
+- **Lockup : traits au transfert DSP → 68030 (2026-12-12)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Obnoxious : la démo programme son Timer D sans l'arrêter (2026-12-05, lot fin)** (1 connections) — `docs/CASE_STUDIES.md`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (11 shared connections)
-- [Community 321](Community_321.md) (6 shared connections)
-- [Community 1](Community_1.md) (5 shared connections)
-- [Community 556](Community_556.md) (5 shared connections)
-- [Community 641](Community_641.md) (3 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
+- [Community 353](Community_353.md) (9 shared connections)
+- [Community 82](Community_82.md) (9 shared connections)
+- [Community 284](Community_284.md) (8 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 539](Community_539.md) (1 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 225](Community_225.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/WorkstationSession.cpp`
+- `docs/CASE_STUDIES.md`
+- `docs/FALCON_BRINGUP.md`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (84%)
-- INFERRED: 9 (16%)
+- EXTRACTED: 17 (36%)
+- INFERRED: 30 (64%)
 - AMBIGUOUS: 0 (0%)
 
 ---

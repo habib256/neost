@@ -1,41 +1,38 @@
 # Community 638
 
-> 12 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **testList()** (12 connections) — `tests/breaklist_logic.cpp`
-- **runUntilStop()** (8 connections) — `tests/breaklist_logic.cpp`
-- **testBeamRun()** (8 connections) — `tests/breaklist_logic.cpp`
-- **testBreakList()** (7 connections) — `tests/breaklist_logic.cpp`
-- **boot()** (5 connections) — `tests/breaklist_logic.cpp`
-- **check()** (5 connections) — `tests/breaklist_logic.cpp`
-- **testOperands()** (3 connections) — `tests/breaklist_logic.cpp`
-- **testWatchList()** (3 connections) — `tests/breaklist_logic.cpp`
-- **Machine** (2 connections)
-- **unique_ptr** (1 connections)
-- **List** (1 connections)
-- **Stop** (1 connections)
+- **printTop()** (10 connections) — `src/headless/HeatReport.hpp`
+- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
+- **symbolSuffix()** (5 connections) — `src/headless/HeatReport.hpp`
+- **displayAddress()** (4 connections) — `src/headless/HeatReport.hpp`
+- **Bus** (2 connections)
+- **HeatMap** (2 connections)
+- **SymbolTable** (2 connections)
+- **string** (1 connections)
+- **Machine** (1 connections)
+- **Options** (1 connections)
 
 ## Relationships
 
-- [Community 67](Community_67.md) (8 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 43](Community_43.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/breaklist_logic.cpp`
+- `src/headless/HeatReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (64%)
-- INFERRED: 14 (36%)
+- EXTRACTED: 17 (74%)
+- INFERRED: 6 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

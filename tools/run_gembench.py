@@ -40,11 +40,14 @@ KNOWN = {
     # Relevé du 2026-12-27, durées du 68030 prises au tableau du manuel (extern/moira/NEOST_VENDOR.md).
     # Falcon : relevé du 2026-12-28, avec les attentes de la ST-RAM mesurées (docs/BUS_FALCON_MESURES.md, « Loi du retard »).
     # Le recouvrement des instructions (src/core/Overlap030.hpp) est compté depuis ce jour, sur le TT avec cache aussi.
-    "falcon": {"VDI Text": -2.1, "VDI Enquire": 3.4},
+    # 2026-12-31 : queue des copies de mémoire à mémoire et queue reportée. La copie de NemBench tombe juste sur le Falcon
+    # (3,336 Mo/s), mais ces écarts-ci se creusent : dialogue -2,0 -> -2,2 ; TT avec cache, Enquire -3,2 -> -4,8,
+    # Graphics -3,6 -> -4,3, Blitting -13,5 -> -15,0.
+    "falcon": {"GEM Dialog Box": -2.2, "VDI Text": -2.2, "VDI Enquire": 2.3},
     "tt": {"GEM Dialog Box": -3.2, "VDI Text": -2.7, "VDI Text Effects": -3.4, "VDI Small Text": -2.6, "VDI Graphics": -2.6,
            "GEM Window": -7.4, "Float Math": -22.2, "RAM Access": 3.9, "ROM Access": 12.2, "Blitting": 3.3,
            "VDI Scroll": -2.9, "Justified Text": -4.2},
-    "ttcache": {"VDI Graphics": -3.6, "RAM Access": 3.0, "ROM Access": -9.0, "Blitting": -13.5, "VDI Enquire": -3.2,
+    "ttcache": {"VDI Graphics": -4.3, "RAM Access": 3.0, "ROM Access": -9.0, "Blitting": -15.0, "VDI Enquire": -4.8,
                 "ALT RAM": -15.1,
                 # 7,29 s : le double de NeoST. Le cavalier W101 « SPEED » (CA400961 rév. K, note 3) met le coprocesseur à
                 # 16 ou 32 MHz ; à 16 MHz l'écart serait de -1,8 %, celui du Falcon. NeoST garde 32 MHz, le défaut d'Atari.

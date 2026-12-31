@@ -7,9 +7,12 @@
 // Seules les écritures laissent une queue à la fin d'une instruction. MOVEM vers la mémoire en est exclu [F] : la note de
 // la p. 11-39 retire déjà deux horloges de sa dernière attente et lui donne une queue plus longue que l'écriture ; l'y
 // compter rend l'essai RAM de GEMBench 4 % trop court sur Falcon, contre 1,5 %.
-// Exclu aussi, MOVE de mémoire à mémoire [A rapporté] : DSPBench 3.0b lit 2,758 Mo/s du DSP vers la ST-RAM sur un Falcon
-// (seize MOVE.W (A4),(A0)+ par tour) ; NeoST donne 2,73 sans ce gain, 2,98 avec. Format complet de l'extension : compté
-// comme le bref [F].
+// MOVE de mémoire à mémoire : sa queue ne sert que devant une instruction qui ne lit pas la mémoire (loads).
+// Devant une lecture, aucun gain [A rapporté] : DSPBench 3.0b lit 2,758 Mo/s du DSP vers la ST-RAM sur un Falcon (seize
+// MOVE.W (A4),(A0)+ par tour) ; NeoST donne 2,73 sans ce gain, 2,98 avec : la lecture attend que l'écriture libère le bus.
+// Devant un registre ou un branchement, le bus ne manque pas et la règle 3a vaut [B]. [A] Confirmé par la durée du plasma
+// circulaire d'Enraged sur un Falcon (vidéo citée dans Videl.cpp) : deux trames par image, trois sans ce gain.
+// Format complet de l'extension : compté comme le bref [F].
 #pragma once
 
 #include <cstdint>
@@ -123,8 +126,7 @@ inline int tail(uint16_t op) {
         return sz == 3 || (op & 0x0F00) == 0x0C00 ? -1 : 1;
     case 0x1: case 0x2: case 0x3: {
         const Ea d = ea(op >> 6 & 7, op >> 9 & 7);
-        if (d <= AN) return -1;
-        if (!reg && e != IM) return -1;                                             // mémoire → mémoire : voir l'en-tête
+        if (d <= AN) return -1;                                                     // mémoire → mémoire : cf. moveMemToMem
         return e == IM ? 0 : d == AI || d == PI ? 1 : d == PD ? 2 : 0;
     }
     case 0x4:
@@ -143,6 +145,63 @@ inline int tail(uint16_t op) {
     }
     case 0xE: return sz == 3 && !(op & 0x0800) ? 0 : -1;
     default: return -1;
+    }
+}
+
+// MOVE dont la source et la destination sont en mémoire.
+inline bool moveMemToMem(uint16_t op) {
+    const unsigned g = op >> 12;
+    const Ea e = src(op);
+    return g >= 1 && g <= 3 && e > AN && e != IM && ea(op >> 6 & 7, op >> 9 & 7) > AN;
+}
+
+// L'instruction commence par lire une opérande en mémoire : elle a besoin du bus, ou du cache, dès son début.
+inline bool loads(uint16_t op) {
+    const Ea e = src(op);
+    const bool mem = e > AN && e != IM;
+    const unsigned sz = op >> 6 & 3;
+    switch (op >> 12) {
+    case 0x4:
+        if (op == 0x4E73 || op == 0x4E74 || op == 0x4E75 || op == 0x4E77 || (op & 0xFFF8) == 0x4E58) return true; // retours, UNLK
+        if ((op & 0xFF80) == 0x4E80 || (op & 0x01C0) == 0x01C0) return false;       // JSR, JMP, LEA
+        if ((op & 0xFFC0) == 0x4840 || (op & 0xFF80) == 0x4880) return false;       // PEA, MOVEM vers la mémoire
+        if ((op & 0xFFC0) == 0x40C0 || (op & 0xFF00) == 0x4200) return false;       // MOVE de SR, CLR et MOVE de CCR
+        return mem;
+    case 0x5: return mem && sz != 3;                                                // Scc écrit, DBcc ne lit pas
+    case 0x6: case 0x7: return false;
+    case 0xB: return mem || ((op & 0x0138) == 0x0108 && sz != 3);                   // CMPM
+    case 0x8: case 0x9: case 0xC: case 0xD:
+        return mem || ((op & 0x0138) == 0x0108 && sz != 3 && (op >> 12 != 0xC || sz == 0)); // -(An),-(An) ; EXG exclu
+    case 0xE: return mem;
+    case 0xA: case 0xF: return true;
+    default: return mem;
+    }
+}
+
+// Horloges d'une instruction de registres que sa tête couvre en entier, 0 sinon ([B] § 11.6.6 à 11.6.13 : tête = durée).
+// Entièrement recouverte, elle laisse à la suivante le reste de la queue ([B] p. 11-15 : « the fetch was completely overlapped
+// and the operation was partially overlapped by the same tail » ; § 11.2.5.2, tampon d'écriture).
+inline int covered(uint16_t op, unsigned ccr) {
+    const Ea e = src(op);
+    const bool reg = e <= AN;
+    const unsigned sz = op >> 6 & 3, g = op >> 12, om = op >> 6 & 7;
+    switch (g) {
+    case 0x2: case 0x3: return reg && om <= 1 ? 2 : 0;                              // MOVE, MOVEA de registre à registre
+    case 0x1: return reg && om == 0 ? 2 : 0;
+    case 0x4:
+        if ((op & 0xFFF8) == 0x4840 || (op & 0xFFB8) == 0x4880 || (op & 0xFFF8) == 0x49C0) return 4; // SWAP, EXT, EXTB
+        return (op & 0xF938) == 0x4000 && sz != 3 ? 2 : 0;                          // NEGX, CLR, NEG, NOT de Dn
+    case 0x5:
+        if (sz != 3) return reg ? 2 : 0;                                            // ADDQ, SUBQ
+        return e == AN ? 6 : 0;                                                     // DBcc
+    case 0x6: return (op & 0xFF00) == 0x6100 ? 0 : head(op, ccr);                   // Bcc, BRA
+    case 0x7: return 2;                                                             // MOVEQ
+    case 0x8: case 0x9: case 0xB: case 0xC: case 0xD:
+        if (!reg) return 0;
+        if (om < 3) return 2;
+        if (g == 0x8 || g == 0xC || (om != 3 && om != 7)) return 0;
+        return om == 3 || g == 0xB ? 4 : 2;                                         // ADDA, SUBA, CMPA
+    default: return 0;
     }
 }
 

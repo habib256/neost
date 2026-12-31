@@ -905,9 +905,12 @@ void testVerticalLive() {
     w16(v, 0x10, 40);
     runTo(v, line, d0 + 32);
     w16(v, 0x10, 80);
-    check("LWD : pixels de la ligne", v.lineTiming(d0 + 32).pixels, 160);
+    // HDE inchangé : le DE garde sa durée et la lecture continue, seul le cumul suit LWD (Videl::deWords).
+    check("LWD : pixels de la ligne", v.lineTiming(d0 + 32).pixels, 320);
     {   const auto a = v.lineTiming(d0 + 32);
-        check("LWD : DE de moitié", std::abs(2 * (a.deEnd - a.deStart) - (t.lineEndCycle - t.lineStartCycle)) <= 2, 1); }
+        check("LWD : DE entier", std::abs((a.deEnd - a.deStart) - (t.lineEndCycle - t.lineStartCycle)) <= 2, 1); }
+    runTo(v, line, d0 + 33);                            // 29 lignes lues, dont une de 80 octets de pas
+    check("LWD : cumul de la largeur programmée", v.counter(), 28 * 160 + 80);
     runTo(v, line, d0 + 99);
     // VFT : trame de 250 lignes au lieu de 313 ; écrit trop bas, la trame finit avec la ligne.
     w16(v, 0xA2, 2 * 250 - 1);
@@ -947,7 +950,7 @@ void testVerticalLive() {
         check("HBB : bord droit de la ligne noirci", x < L.width && x > L.left + L.xsize, 1);
         check("HBB : ligne voisine intacte", row(32)[L.width - 1], red); }
     check("LWD : première moitié dessinée", row(32)[L.left + 150], blue);
-    check("LWD : seconde moitié en bordure", row(32)[L.left + 170], red);
+    check("LWD : seconde moitié lue à la suite", row(32)[L.left + 170], blue);
     check("LWD : ligne suivante entière", row(33)[L.left + 300], blue);
     check("VBB : ligne 149 dessinée", row(149)[L.left + 10], blue);
     check("VBB : ligne 150 effacée", row(150)[L.left + 10], black);
@@ -1161,6 +1164,7 @@ void testFraming() {
 
     program(v, kVga[5], Videl::Monitor::Vga);
     w16(v, 0x10, 20);  // 320 pixels dans une trame cadencée à une horloge par pixel
+    w16(v, 0x88, 0x0053);  // DE raccourci d’autant : HDB 168 unités plus tard, HDE inchangé
     w16(v, 0x84, 0x16);
     w16(v, 0x86, 0x50);
     sh.beginFrame();

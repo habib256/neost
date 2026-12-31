@@ -1,30 +1,26 @@
 # Community 814
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **case_halt_recovery()** (5 connections) — `tools/run_libretro.py`
-- **diagnostic_cartridge()** (5 connections) — `tools/run_libretro.py`
-- **case_megaste_coprocessor()** (4 connections) — `tools/run_libretro.py`
-- **restarts()** (1 connections) — `tools/run_libretro.py`
-- **ROM de diagnostic Atari, code superviseur à $FA0004.** (1 connections) — `tools/run_libretro.py`
-- **Un double bus fault arrête le MPU. STOP reste une instruction d'attente normale.** (1 connections) — `tools/run_libretro.py`
-- **Le CIR du 68881 répond à l'invité uniquement avec le socket peuplé.** (1 connections) — `tools/run_libretro.py`
+- **Balayage GLUE — la machine de NeoST contre le modèle GSTMCU** (5 connections) — `docs/GLUE_SWEEP.md`
+- **Les écarts restants, inscrits en référence** (1 connections) — `docs/GLUE_SWEEP.md`
+- **Résultat (2026-11-04)** (1 connections) — `docs/GLUE_SWEEP.md`
+- **Sur un écran entier à 60 Hz** (1 connections) — `docs/GLUE_SWEEP.md`
 
 ## Relationships
 
-- [Community 222](Community_222.md) (3 shared connections)
-- [Community 646](Community_646.md) (2 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `docs/GLUE_SWEEP.md`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

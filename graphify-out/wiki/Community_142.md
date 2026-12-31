@@ -1,6 +1,6 @@
 # Community 142
 
-> 23 nodes
+> 18 nodes
 
 ## Key Concepts
 
@@ -13,47 +13,39 @@
 - **fail()** (6 connections) — `src/util/WorkstationStarter.cpp`
 - **writeFile()** (6 connections) — `src/util/WorkstationStarter.cpp`
 - **readAll()** (5 connections) — `src/util/WorkstationStarter.cpp`
-- **LzmaDec.h** (5 connections) — `extern/lzma/LzmaDec.h`
-- **Lzma2Dec.h** (5 connections) — `extern/lzma/Lzma2Dec.h`
 - **parseU64()** (3 connections) — `src/util/WorkstationStarter.cpp`
 - **plainName()** (3 connections) — `src/util/WorkstationStarter.cpp`
 - **removeStaleTemporaries()** (3 connections) — `src/util/WorkstationStarter.cpp`
 - **trim()** (3 connections) — `src/util/WorkstationStarter.cpp`
 - **path** (3 connections)
-- **typedef()** (2 connections) — `extern/lzma/Lzma2Dec.h`
 - **size_t** (2 connections)
 - **vector** (2 connections)
-- **ELzma2ParseStatus** (2 connections) — `extern/lzma/Lzma2Dec.h`
-- **EXTERN_C_BEGIN** (1 connections)
 - **Index** (1 connections)
 - **Image** (1 connections)
 
 ## Relationships
 
-- [Community 74](Community_74.md) (7 shared connections)
-- [Community 96](Community_96.md) (6 shared connections)
+- [Community 96](Community_96.md) (5 shared connections)
+- [Community 74](Community_74.md) (4 shared connections)
 - [Community 9](Community_9.md) (3 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
 - [Community 899](Community_899.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 356](Community_356.md) (2 shared connections)
 - [Community 552](Community_552.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
-- [Community 628](Community_628.md) (1 shared connections)
-- [Community 123](Community_123.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 356](Community_356.md) (1 shared connections)
 - [Community 459](Community_459.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/Lzma2Dec.h`
-- `extern/lzma/LzmaDec.h`
 - `src/util/WorkstationStarter.cpp`
 - `src/util/WorkstationStarter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (89%)
-- INFERRED: 8 (11%)
+- EXTRACTED: 57 (88%)
+- INFERRED: 8 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

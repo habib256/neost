@@ -1,61 +1,49 @@
 # Community 799
 
-> 63 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **runSeed()** (31 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **Stats** (23 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **Options** (8 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **Dsp56001::Core::ssiIntRun()** (8 connections) — `src/io/Dsp56001.cpp`
-- **dsp_lockstep_neost.cpp** (8 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **Mem** (7 connections) — `tools/dsp_lockstep/snap.hpp`
 - **Diff** (7 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **.hostRead8()** (5 connections) — `src/io/Dsp56001.hpp`
-- **compare()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **neostRead()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **neostReadMem()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **neostWrite()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **neostWriteMem()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **Dsp56001** (5 connections)
 - **compareMem()** (4 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **neostBootRomPending()** (4 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **.dsp_core_ssi_Receive_SC0()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_Receive_SC1()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_Receive_SC2()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_Receive_SCK()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **alu_defined()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **hatariRead()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **hatariReadMem()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **hatariWrite()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **main()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- *... and 38 more nodes in this community*
+- **string** (2 connections)
+- **.add()** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **map** (1 connections)
+- **first** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **n** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **classes** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **cycleMatch** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devCrbRearm** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devIllegalCycles** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devOriOmr** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devShfd** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devSsiNormalFs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **hostEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **insns** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **interrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **longInterrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatchClasses** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatching** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **runs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **ssiEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedMode1** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedSwiWaitStop** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (16 shared connections)
-- [Community 163](Community_163.md) (14 shared connections)
-- [Community 31](Community_31.md) (7 shared connections)
-- [Community 77](Community_77.md) (5 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 422](Community_422.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 111](Community_111.md) (1 shared connections)
+- [Community 163](Community_163.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.cpp`
-- `src/io/Dsp56001.hpp`
-- `src/io/Dsp56001Core.hpp`
-- `src/io/Hd6301.hpp`
 - `tools/dsp_lockstep/dsp_lockstep.cpp`
-- `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- `tools/dsp_lockstep/snap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 98 (77%)
-- INFERRED: 29 (23%)
+- EXTRACTED: 33 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -982,12 +982,9 @@ if(EMSCRIPTEN)
     # vérifiées). Les paquets bureau n'en ont pas besoin : on y pose son propre TOS.
     # Blue Period (Paradox, STE 2 Mo) retirée le 2026-11-25 à la demande du mainteneur.
     # Servies sous un nom simple (les noms sources ont des espaces).
-    # NeoST Megademo (2026-12-16) : la démo du projet, sources dans neostgames/demos/neostmegademo/. Jouée en
-    # entier sous EmuTOS 192 Ko FR, boucle comprise. Recopier la disquette après chaque version.
-    # Seule de cette liste à partir AUSSI dans les paquets bureau, sous le même nom
+    # NeoST Megademo retirée le 2026-12-31 à la demande du mainteneur ; elle reste dans les paquets bureau
     # (packaging/stage_free_data.sh, gardes de .github/workflows/release.yml).
     set(NEOST_WEB_CATALOG_DEMOS
-        "NeoST Megademo - NeoST (ST 1MB).st|neost_megademo.st"
         "Suretrip 49 percent - Checkpoint (ST 1MB).msa|suretrip49.msa"
         "The Overscan Demos - Paulo Simoes (ST 1MB).st|overscan_demos.st"
         "Ika I Compofylla - Newline (ST 1MB).st|ika_compofylla.st"

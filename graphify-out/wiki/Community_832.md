@@ -1,25 +1,24 @@
 # Community 832
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Result** (4 connections) — `src/io/UsbDevice.hpp`
-- **Ack** (1 connections) — `src/io/UsbDevice.hpp`
-- **Nak** (1 connections) — `src/io/UsbDevice.hpp`
-- **Stall** (1 connections) — `src/io/UsbDevice.hpp`
+- **PrecSave** (5 connections) — `src/io/SoftFloatFpsp.hpp`
+- **mode** (1 connections) — `src/io/SoftFloatFpsp.hpp`
+- **prec** (1 connections) — `src/io/SoftFloatFpsp.hpp`
 
 ## Relationships
 
-- [Community 22](Community_22.md) (1 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
 
 ## Source Files
 
-- `src/io/UsbDevice.hpp`
+- `src/io/SoftFloatFpsp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

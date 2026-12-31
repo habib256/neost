@@ -179,7 +179,7 @@ public:
     falcon_ram::Occupation ramOccupation(int halfBusCycle, int ahead, int cycle) const;
     uint32_t counter() const;                           // $FF8205/07/09 au faisceau courant
 
-    void serialize(StateArchive& ar);
+    void serialize(StateArchive& ar, bool hasFetch = true);
 
 private:
     // Mode d'une ligne : ce que le VIDEL prend au début du DE de chaque ligne (cf. Videl.cpp,
@@ -189,6 +189,7 @@ private:
         bool stShifter = false;
         uint16_t spshift = 0;
         uint16_t lwd = 0;
+        uint16_t fetch = 0;                             // mots lus pendant le DE, LWD au moins (deWords)
         uint8_t scroll = 0;
         bool prefetch = false;
     };
@@ -248,7 +249,8 @@ private:
     // Ligne peinte comme le veut la trame pour une rangée active ou de bordure : DE (rangée
     // active), fenêtre visible, affichage, effacement.
     bool lineBordersAsFrame(const LineTiming& lt, bool active) const;
-    int linePixels() const;                             // pixels du DE d'après LWD et la profondeur
+    int deWords(int bpp) const;                         // mots que le DE demande : LWD, ou plus si HDE le prolonge
+    int linePixels() const;                             // pixels du DE d'après deWords et la profondeur
     // Drapeaux verticaux d'une ligne d'après les registres du moment (cf. startLine).
     int32_t verticalFlags(int line) const;
     int32_t doubledFlags(int32_t flags, int32_t previous) const;

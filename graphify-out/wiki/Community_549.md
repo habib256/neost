@@ -1,6 +1,6 @@
 # Community 549
 
-> 161 nodes
+> 166 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **title_cmd.py** (22 connections) — `tools/title_cmd.py`
 - **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
 - **midi_compare.py** (18 connections) — `tools/midi_compare.py`
+- **unittest** (16 connections)
 - **compare()** (14 connections) — `tools/compare_sound.py`
 - **main()** (12 connections) — `tools/check_compare_titles.py`
 - **one()** (12 connections) — `tools/compare_titles.py`
@@ -28,28 +29,28 @@
 - **.smf()** (9 connections) — `tools/check_compare_titles.py`
 - **main()** (9 connections) — `tools/compare_titles.py`
 - **build()** (9 connections) — `tools/midi_simplify.py`
-- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
-- *... and 136 more nodes in this community*
+- *... and 141 more nodes in this community*
 
 ## Relationships
 
-- [Community 546](Community_546.md) (28 shared connections)
-- [Community 449](Community_449.md) (23 shared connections)
-- [Community 42](Community_42.md) (15 shared connections)
-- [Community 51](Community_51.md) (13 shared connections)
+- [Community 546](Community_546.md) (44 shared connections)
+- [Community 449](Community_449.md) (38 shared connections)
+- [Community 51](Community_51.md) (23 shared connections)
+- [Community 23](Community_23.md) (14 shared connections)
 - [Community 327](Community_327.md) (11 shared connections)
-- [Community 614](Community_614.md) (10 shared connections)
-- [Community 39](Community_39.md) (10 shared connections)
-- [Community 735](Community_735.md) (9 shared connections)
+- [Community 565](Community_565.md) (5 shared connections)
 - [Community 67](Community_67.md) (5 shared connections)
-- [Community 104](Community_104.md) (4 shared connections)
-- [Community 565](Community_565.md) (4 shared connections)
-- [Community 268](Community_268.md) (3 shared connections)
+- [Community 204](Community_204.md) (4 shared connections)
+- [Community 252](Community_252.md) (3 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
+- [Community 172](Community_172.md) (3 shared connections)
+- [Community 415](Community_415.md) (3 shared connections)
 
 ## Source Files
 
 - `docs/CASE_STUDIES.md`
 - `tools/check_compare_titles.py`
+- `tools/check_fat12_structure.py`
 - `tools/compare_sound.py`
 - `tools/compare_titles.py`
 - `tools/midi_compare.py`
@@ -60,8 +61,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 484 (96%)
-- INFERRED: 18 (4%)
+- EXTRACTED: 505 (97%)
+- INFERRED: 18 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

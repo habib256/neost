@@ -1,10 +1,11 @@
 # Community 664
 
-> 34 nodes
+> 36 nodes
 
 ## Key Concepts
 
 - **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
+- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
 - **follow()** (8 connections) — `tests/hog_rig.hpp`
 - **unpark()** (7 connections) — `tests/hog_rig.hpp`
 - **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
@@ -18,6 +19,7 @@
 - **bare()** (5 connections) — `tests/hog_rig.hpp`
 - **boot()** (5 connections) — `tests/hog_rig.hpp`
 - **Machine** (5 connections)
+- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
 - **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
 - **.blank()** (3 connections) — `src/core/StateArchive.hpp`
 - **.fail()** (3 connections) — `src/core/StateArchive.hpp`
@@ -27,26 +29,25 @@
 - **vector** (3 connections)
 - **StateArchive** (3 connections)
 - **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
-- **logged()** (2 connections) — `tests/state_lost_logic.cpp`
-- **unique_ptr** (2 connections)
-- *... and 9 more nodes in this community*
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 96](Community_96.md) (16 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
-- [Community 171](Community_171.md) (4 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
+- [Community 96](Community_96.md) (13 shared connections)
+- [Community 292](Community_292.md) (10 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
 - [Community 20](Community_20.md) (4 shared connections)
-- [Community 65](Community_65.md) (3 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
-- [Community 228](Community_228.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 - [Community 242](Community_242.md) (1 shared connections)
 - [Community 541](Community_541.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/Machine.hpp`
 - `src/core/StateArchive.hpp`
 - `tests/hog_rig.hpp`
 - `tests/state_lost_logic.cpp`
@@ -54,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 53 (57%)
-- INFERRED: 40 (43%)
+- EXTRACTED: 61 (59%)
+- INFERRED: 42 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -94,18 +94,25 @@ def readme_errors(readme: str, top: str, date: str | None, notes: set[str]) -> l
 
 
 def state_errors(version: str) -> list[str]:
-    """Le format d'état annoncé (README, notes) est celui que le code écrit."""
+    """Le format d'état annoncé (README, notes) est celui que le code écrit.
+
+    Une fois la version publiée (section « Après la X » en tête du CHANGELOG), ces deux textes décrivent le
+    paquet publié : le code peut alors écrire un format plus récent, jamais plus ancien."""
     machine = (ROOT / "src/core/Machine.cpp").read_text(encoding="utf-8")
     m = re.search(r"kStateVersion\s*=\s*(\d+)", machine)
     if not m:
         return ["src/core/Machine.cpp : kStateVersion INTROUVABLE"]
     code, errors = m.group(1), []
+    changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    first = re.search(r"^## (.+)$", changelog, re.M)
+    after = bool(first and re.match(rf"Après la {re.escape(version)}\s*$", first.group(1)))
+    wrong = lambda announced: int(announced) > int(code) if after else announced != code
     readme = re.search(r"writes \*\*v(\d+) save states\*\*", README.read_text(encoding="utf-8")) if README.exists() else None
-    if readme and readme.group(1) != code:
+    if readme and wrong(readme.group(1)):
         errors.append(f"README.md annonce des états v{readme.group(1)}, le code écrit v{code}")
     path = NOTES / f"{version}.md"
     notes = re.search(r"[Ss]aved states now use format (\d+)", path.read_text(encoding="utf-8")) if path.exists() else None
-    if notes and notes.group(1) != code:
+    if notes and wrong(notes.group(1)):
         errors.append(f"docs/release-notes/{version}.md annonce le format {notes.group(1)}, le code écrit {code}")
     return errors
 

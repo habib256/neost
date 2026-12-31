@@ -1,6 +1,6 @@
 # Community 103
 
-> 159 nodes
+> 166 nodes
 
 ## Key Concepts
 
@@ -25,26 +25,26 @@
 - **.attachUltraSatan()** (7 connections) — `src/io/Acsi.hpp`
 - **.closeTarget()** (7 connections) — `src/io/Acsi.hpp`
 - **.count()** (7 connections) — `src/io/Acsi.hpp`
+- **.imageFingerprint()** (7 connections) — `src/io/Acsi.hpp`
 - **.readOverlays()** (7 connections) — `src/io/Acsi.hpp`
 - **.rebase()** (7 connections) — `src/io/Acsi.hpp`
 - **Acsi::cmdInquiry()** (7 connections) — `src/io/Acsi.cpp`
-- **Acsi::cmdReadSector()** (7 connections) — `src/io/Acsi.cpp`
-- *... and 134 more nodes in this community*
+- *... and 141 more nodes in this community*
 
 ## Relationships
 
 - [Community 548](Community_548.md) (27 shared connections)
-- [Community 418](Community_418.md) (12 shared connections)
-- [Community 96](Community_96.md) (12 shared connections)
-- [Community 438](Community_438.md) (10 shared connections)
-- [Community 64](Community_64.md) (10 shared connections)
-- [Community 12](Community_12.md) (9 shared connections)
-- [Community 757](Community_757.md) (7 shared connections)
+- [Community 12](Community_12.md) (21 shared connections)
+- [Community 96](Community_96.md) (14 shared connections)
+- [Community 64](Community_64.md) (11 shared connections)
+- [Community 541](Community_541.md) (11 shared connections)
+- [Community 292](Community_292.md) (9 shared connections)
+- [Community 245](Community_245.md) (7 shared connections)
 - [Community 29](Community_29.md) (6 shared connections)
-- [Community 834](Community_834.md) (6 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
 - [Community 157](Community_157.md) (4 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
+- [Community 76](Community_76.md) (4 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
 
 ## Source Files
 
@@ -53,6 +53,7 @@
 - `src/gui/App.hpp`
 - `src/io/Acsi.cpp`
 - `src/io/Acsi.hpp`
+- `src/io/FalconIde.hpp`
 - `src/io/Fdc.hpp`
 - `src/io/Ncr5380.cpp`
 - `src/io/Ncr5380.hpp`
@@ -64,8 +65,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 337 (70%)
-- INFERRED: 142 (30%)
+- EXTRACTED: 338 (69%)
+- INFERRED: 154 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

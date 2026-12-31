@@ -1,6 +1,6 @@
 # Community 246
 
-> 16 nodes
+> 17 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **.file()** (3 connections) — `tests/selftest_logic.cpp`
 - **.pick()** (3 connections) — `tests/selftest_logic.cpp`
 - **.netDriver()** (3 connections) — `tests/selftest_logic.cpp`
+- **vector** (3 connections)
 - **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
 - **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
 - **.bootable()** (1 connections) — `tests/selftest_logic.cpp`
@@ -23,9 +24,9 @@
 
 ## Relationships
 
-- [Community 9](Community_9.md) (3 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 545](Community_545.md) (1 shared connections)
 - [Community 505](Community_505.md) (1 shared connections)
-- [Community 654](Community_654.md) (1 shared connections)
 
 ## Source Files
 
@@ -33,7 +34,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
+- EXTRACTED: 30 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

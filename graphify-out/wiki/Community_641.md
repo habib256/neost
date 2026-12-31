@@ -1,39 +1,36 @@
 # Community 641
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Then** (13 connections) — `src/gui/App.hpp`
-- **workstationHold()** (8 connections) — `src/gui/WorkstationSession.cpp`
-- **logText()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **function** (1 connections)
-- **Apply** (1 connections) — `src/gui/App.hpp`
-- **Model** (1 connections) — `src/gui/App.hpp`
-- **None** (1 connections) — `src/gui/App.hpp`
-- **Quit** (1 connections) — `src/gui/App.hpp`
-- **Rom** (1 connections) — `src/gui/App.hpp`
-- **State** (1 connections) — `src/gui/App.hpp`
-- **Stay** (1 connections) — `src/gui/App.hpp`
+- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
+- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
+- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
+- **vector** (2 connections)
+- **Bus** (1 connections)
+- **DmaSound** (1 connections)
+- **Scheduler** (1 connections)
+- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
 
 ## Relationships
 
-- [Community 608](Community_608.md) (3 shared connections)
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
-- `src/gui/WorkstationSession.cpp`
+- `tests/dmasound_mono_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (86%)
-- INFERRED: 3 (14%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

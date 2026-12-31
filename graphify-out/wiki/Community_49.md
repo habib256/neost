@@ -1,69 +1,48 @@
 # Community 49
 
-> 63 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Machine.cpp** (126 connections) — `src/core/Machine.cpp`
-- **.serializeState()** (77 connections) — `src/core/Machine.hpp`
-- **.restartLostSession_()** (40 connections) — `src/core/Machine.hpp`
-- **.loadState()** (24 connections) — `src/core/Machine.hpp`
-- **.stateMatchesSession_()** (24 connections) — `src/core/Machine.hpp`
-- **.loadStateBody_()** (23 connections) — `src/core/Machine.hpp`
-- **.loadStateWithMedia()** (22 connections) — `src/core/Machine.hpp`
-- **.wakestate()** (19 connections) — `src/core/Shifter.hpp`
-- **size_t** (18 connections)
-- **.setTtRamSize()** (16 connections) — `src/core/Machine.hpp`
-- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
-- **.adjustMachineForTos()** (14 connections) — `src/core/Machine.hpp`
-- **loadAdoptingWakeState()** (14 connections) — `src/gui/AppLoop.cpp`
-- **.enabled()** (13 connections) — `src/io/Isp1160.hpp`
-- **.stateWithMediaConfig()** (12 connections) — `src/core/Machine.hpp`
-- **string** (12 connections)
-- **stateCrc32()** (11 connections) — `src/core/Machine.cpp`
-- **.abortParked_()** (10 connections) — `src/core/Machine.hpp`
-- **.sessionConfig()** (10 connections) — `src/core/Machine.hpp`
-- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **.adjustMachineForTosVersion()** (9 connections) — `src/core/Machine.hpp`
-- **.stateHeaderOk()** (9 connections) — `src/core/Machine.hpp`
+- **.runTo()** (13 connections) — `src/core/Crossbar.hpp`
 - **Machine::syncDsp()** (9 connections) — `src/core/Machine.cpp`
-- **.loadStateFile()** (8 connections) — `src/core/Machine.hpp`
-- **.readStateFile()** (8 connections) — `src/core/Machine.hpp`
-- *... and 38 more nodes in this community*
+- **8. Sonolumineszenz dans le GUI d'un MacBook Air (2026-12-10)** (7 connections) — `docs/PERFORMANCE.md`
+- **.dspCycleAt()** (6 connections) — `src/core/Machine.hpp`
+- **Rattrapage du DSP : ce qui coûtait, ce qui a été allégé (2026-12-10)** (5 connections) — `docs/PERFORMANCE.md`
+- **.nextEvent()** (4 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::notifyNext()** (4 connections) — `src/core/Crossbar.cpp`
+- **Interpréteur du DSP et compilation guidée par profil (2026-12-10)** (3 connections) — `docs/PERFORMANCE.md`
+- **.run()** (2 connections) — `tests/crossbar_logic.cpp`
+- **onNextEvent** (2 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (42 shared connections)
-- [Community 418](Community_418.md) (27 shared connections)
-- [Community 3](Community_3.md) (25 shared connections)
-- [Community 61](Community_61.md) (23 shared connections)
-- [Community 171](Community_171.md) (21 shared connections)
-- [Community 292](Community_292.md) (17 shared connections)
-- [Community 5](Community_5.md) (15 shared connections)
-- [Community 9](Community_9.md) (11 shared connections)
-- [Community 541](Community_541.md) (11 shared connections)
-- [Community 163](Community_163.md) (10 shared connections)
-- [Community 67](Community_67.md) (8 shared connections)
-- [Community 65](Community_65.md) (8 shared connections)
+- [Community 319](Community_319.md) (5 shared connections)
+- [Community 114](Community_114.md) (5 shared connections)
+- [Community 133](Community_133.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 518](Community_518.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 218](Community_218.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
+- `docs/PERFORMANCE.md`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/NatFeats.hpp`
-- `src/core/Shifter.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/Isp1160.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/TtScsi.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `tests/crossbar_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 293 (52%)
-- INFERRED: 275 (48%)
+- EXTRACTED: 17 (39%)
+- INFERRED: 27 (61%)
 - AMBIGUOUS: 0 (0%)
 
 ---

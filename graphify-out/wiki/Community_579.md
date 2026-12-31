@@ -1,46 +1,40 @@
 # Community 579
 
-> 13 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **AudioPacer** (15 connections) — `src/core/Pacing.hpp`
-- **7. 📦 Livraison et interface** (7 connections) — `TODO.md`
-- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
-- **.nominalSamplesForFrame()** (4 connections) — `src/core/Pacing.hpp`
-- **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
-- **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
-- **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
-- **.carry()** (1 connections) — `src/core/Pacing.hpp`
-- **kMaxAdjust** (1 connections) — `src/core/Pacing.hpp`
-- **kServoDivisor** (1 connections) — `src/core/Pacing.hpp`
-- **volSmooth_** (1 connections) — `src/core/Pacing.hpp`
-- **Prochains chantiers de l'interface *(auteur, 2026-12-17, dans cet ordre)*** (1 connections) — `TODO.md`
-- **Scène démo et outils de développement** (1 connections) — `TODO.md`
+- **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
+- **.attach()** (9 connections) — `src/io/Isp1160.hpp`
+- **.keyEvent()** (4 connections) — `src/io/Isp1160.hpp`
+- **.mouseEvent()** (4 connections) — `src/io/Isp1160.hpp`
+- **.setClock()** (4 connections) — `src/io/Isp1160.hpp`
+- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
+- **main()** (3 connections) — `tests/fuzz_devices.cpp`
+- **function** (2 connections)
+- **path** (2 connections)
+- **string** (1 connections)
+- **Kind** (1 connections)
 
 ## Relationships
 
-- [Community 350](Community_350.md) (5 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 867](Community_867.md) (1 shared connections)
-- [Community 834](Community_834.md) (1 shared connections)
-- [Community 711](Community_711.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
-- [Community 533](Community_533.md) (1 shared connections)
+- [Community 45](Community_45.md) (7 shared connections)
+- [Community 446](Community_446.md) (5 shared connections)
+- [Community 69](Community_69.md) (5 shared connections)
+- [Community 96](Community_96.md) (2 shared connections)
+- [Community 53](Community_53.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `src/core/Pacing.hpp`
+- `src/io/Isp1160.hpp`
+- `tests/fuzz_devices.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (65%)
-- INFERRED: 11 (35%)
+- EXTRACTED: 18 (55%)
+- INFERRED: 15 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

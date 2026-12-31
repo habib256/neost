@@ -1,24 +1,12 @@
 # Community 1
 
-> 347 nodes
+> 329 nodes
 
 ## Key Concepts
 
 - **App** (428 connections) — `src/gui/App.hpp`
-- **.startWorkstationProfile()** (15 connections) — `src/gui/App.hpp`
-- **.openWorkstationPreset()** (12 connections) — `src/gui/App.hpp`
-- **.chooseExistingWorkstation()** (8 connections) — `src/gui/App.hpp`
-- **App::hardwareOptionsApply()** (8 connections) — `src/gui/App.cpp`
-- **App::workstationShutDown()** (6 connections) — `src/gui/WorkstationSession.cpp`
-- **.setFpu68881()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.setFpuPresent()** (5 connections) — `src/core/Bus.hpp`
-- **workstationTheme()** (4 connections) — `src/gui/App.cpp`
-- **MachinePreset** (4 connections)
-- **.confirmTrackLoss()** (3 connections) — `src/gui/App.hpp`
-- **.workstationGuestUp()** (3 connections) — `src/gui/App.hpp`
-- **App::pollWorkstationInstall()** (3 connections) — `src/gui/App.cpp`
-- **App::requestQuit()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **onWindowClose()** (3 connections) — `src/gui/WorkstationSession.cpp`
+- **App::confirmTrackLoss()** (3 connections) — `src/gui/AppLoop.cpp`
+- **App::workstationPersist()** (3 connections) — `src/gui/WorkstationSession.cpp`
 - **Audio** (2 connections) — `src/gui/App.hpp`
 - **DriveSound** (2 connections) — `src/gui/App.hpp`
 - **GLFWwindow** (2 connections) — `src/gui/App.hpp`
@@ -29,35 +17,45 @@
 - **ImFont** (2 connections) — `src/gui/App.hpp`
 - **Machine** (2 connections) — `src/gui/App.hpp`
 - **MidiInHost** (2 connections) — `src/gui/App.hpp`
-- *... and 322 more nodes in this community*
+- **MidiOutHost** (2 connections) — `src/gui/App.hpp`
+- **MidiRing** (2 connections) — `src/gui/App.hpp`
+- **Mt32Synth** (2 connections) — `src/gui/App.hpp`
+- **NatBackend** (2 connections) — `src/gui/App.hpp`
+- **NetBackendNull** (2 connections) — `src/gui/App.hpp`
+- **Workstation** (2 connections) — `src/gui/App.hpp`
+- **.cancelKioskInject()** (2 connections) — `src/gui/App.hpp`
+- **App::workstationBootBegin()** (2 connections) — `src/gui/WorkstationSession.cpp`
+- **App::workstationGuestUp()** (2 connections) — `src/gui/WorkstationSession.cpp`
+- **.cdRomApply()** (1 connections) — `src/gui/App.hpp`
+- **.falconIdeApply()** (1 connections) — `src/gui/App.hpp`
+- **.hardwareOptionsApply()** (1 connections) — `src/gui/App.hpp`
+- *... and 304 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (29 shared connections)
-- [Community 418](Community_418.md) (27 shared connections)
-- [Community 541](Community_541.md) (18 shared connections)
-- [Community 658](Community_658.md) (9 shared connections)
-- [Community 69](Community_69.md) (6 shared connections)
-- [Community 608](Community_608.md) (5 shared connections)
+- [Community 67](Community_67.md) (22 shared connections)
+- [Community 541](Community_541.md) (21 shared connections)
+- [Community 418](Community_418.md) (12 shared connections)
+- [Community 69](Community_69.md) (7 shared connections)
+- [Community 321](Community_321.md) (7 shared connections)
+- [Community 720](Community_720.md) (6 shared connections)
+- [Community 658](Community_658.md) (5 shared connections)
+- [Community 127](Community_127.md) (4 shared connections)
 - [Community 160](Community_160.md) (3 shared connections)
+- [Community 437](Community_437.md) (3 shared connections)
 - [Community 242](Community_242.md) (3 shared connections)
-- [Community 428](Community_428.md) (3 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 43](Community_43.md) (2 shared connections)
-- [Community 437](Community_437.md) (2 shared connections)
+- [Community 21](Community_21.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/gui/App.cpp`
 - `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
 - `src/gui/WorkstationSession.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 454 (90%)
-- INFERRED: 51 (10%)
+- EXTRACTED: 425 (94%)
+- INFERRED: 26 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 136
 
-> 52 nodes
+> 57 nodes
 
 ## Key Concepts
 
@@ -11,6 +11,7 @@
 - **.read()** (8 connections) — `src/io/FalconNvram.hpp`
 - **.internal()** (7 connections) — `src/io/FalconNvram.hpp`
 - **.userCopy()** (7 connections) — `src/io/FalconNvram.hpp`
+- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
 - **Rtc** (7 connections)
 - **.catchUp()** (6 connections) — `src/io/FalconNvram.hpp`
 - **.setInternal()** (6 connections) — `src/io/FalconNvram.hpp`
@@ -28,35 +29,35 @@
 - **FalconNvram::running()** (3 connections) — `src/io/FalconNvram.cpp`
 - **.select()** (3 connections) — `src/io/FalconNvram.hpp`
 - **.secondCycles()** (3 connections) — `src/io/Rtc.hpp`
-- **civilFromDays()** (3 connections) — `src/io/FalconNvram.cpp`
-- *... and 27 more nodes in this community*
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
 - [Community 283](Community_283.md) (10 shared connections)
-- [Community 20](Community_20.md) (8 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
 - [Community 14](Community_14.md) (5 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
 - [Community 899](Community_899.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 587](Community_587.md) (1 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
-- [Community 829](Community_829.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 - [Community 300](Community_300.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/Bus.hpp`
 - `src/io/FalconNvram.cpp`
 - `src/io/FalconNvram.hpp`
+- `src/io/Mc146818.hpp`
 - `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 101 (78%)
-- INFERRED: 28 (22%)
+- EXTRACTED: 108 (79%)
+- INFERRED: 28 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

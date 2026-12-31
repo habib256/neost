@@ -1,6 +1,6 @@
 # Community 196
 
-> 60 nodes
+> 61 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **ws2tcpip** (5 connections)
 - **.accept()** (4 connections) — `tests/hayes_modem_logic.cpp`
 - **open()** (4 connections) — `src/gui/FileDialog.cpp`
-- *... and 35 more nodes in this community*
+- *... and 36 more nodes in this community*
 
 ## Relationships
 
 - [Community 67](Community_67.md) (25 shared connections)
 - [Community 899](Community_899.md) (16 shared connections)
-- [Community 40](Community_40.md) (15 shared connections)
 - [Community 96](Community_96.md) (13 shared connections)
+- [Community 40](Community_40.md) (13 shared connections)
 - [Community 155](Community_155.md) (5 shared connections)
-- [Community 42](Community_42.md) (5 shared connections)
+- [Community 204](Community_204.md) (5 shared connections)
 - [Community 757](Community_757.md) (5 shared connections)
 - [Community 695](Community_695.md) (4 shared connections)
 - [Community 120](Community_120.md) (3 shared connections)
-- [Community 12](Community_12.md) (2 shared connections)
+- [Community 290](Community_290.md) (2 shared connections)
 - [Community 227](Community_227.md) (2 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
@@ -60,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 209 (93%)
-- INFERRED: 16 (7%)
+- EXTRACTED: 209 (92%)
+- INFERRED: 17 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

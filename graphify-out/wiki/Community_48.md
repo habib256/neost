@@ -1,61 +1,58 @@
 # Community 48
 
-> 80 nodes
+> 53 nodes
 
 ## Key Concepts
 
-- **MMU040** (44 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **MMU** (18 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **MMU040.cpp** (17 connections) — `extern/moira/Moira/MMU/MMU040.cpp`
-- **Atc040Entry** (12 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.translate()** (11 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcFind()** (9 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **MMU.h** (9 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **MMU040.h** (8 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **MMUModel** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.translateSlow()** (7 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.peek()** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.translate()** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.peek()** (6 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.testTT()** (6 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **TTResult** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcInsert()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.test()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.pageMask()** (5 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.atcAccess()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcSet()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.pageMask()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcFlushPage()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.reset()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.walk()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.isEnabled()** (4 connections) — `extern/moira/Moira/MMU/MMU.h`
-- *... and 55 more nodes in this community*
+- **DriveSoundMix** (41 connections) — `src/audio/DriveSoundMix.hpp`
+- **DriveSoundMix.cpp** (24 connections) — `src/audio/DriveSoundMix.cpp`
+- **.load()** (11 connections) — `src/audio/DriveSoundMix.hpp`
+- **Set** (9 connections) — `src/audio/DriveSoundMix.hpp`
+- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
+- **.detect()** (6 connections) — `src/audio/DriveSoundMix.hpp`
+- **Voice** (5 connections) — `src/audio/DriveSoundMix.hpp`
+- **.render()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.onEvent()** (5 connections) — `src/audio/DriveSoundMix.hpp`
+- **string** (5 connections)
+- **size_t** (5 connections)
+- **.fromName()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **.mix()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **.setMotor()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **.setSeekStepMs()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **.folder()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.name()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.clickFrames()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.seekFrames()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.startupFrames()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.stopFrames()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **exists()** (3 connections) — `src/audio/DriveSoundMix.cpp`
+- **joinLoop()** (3 connections) — `src/audio/DriveSoundMix.cpp`
+- **shapeClip()** (3 connections) — `src/audio/DriveSoundMix.cpp`
+- **vector** (3 connections)
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (23 shared connections)
-- [Community 134](Community_134.md) (12 shared connections)
-- [Community 28](Community_28.md) (9 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 16](Community_16.md) (3 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 63](Community_63.md) (1 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
+- [Community 36](Community_36.md) (10 shared connections)
+- [Community 373](Community_373.md) (4 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 96](Community_96.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
-- `extern/moira/Moira/MMU/MMU.h`
-- `extern/moira/Moira/MMU/MMU030.h`
-- `extern/moira/Moira/MMU/MMU040.cpp`
-- `extern/moira/Moira/MMU/MMU040.h`
-- `extern/moira/Moira/Moira.cpp`
+- `src/audio/DriveSound.hpp`
+- `src/audio/DriveSoundMix.cpp`
+- `src/audio/DriveSoundMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 167 (90%)
-- INFERRED: 18 (10%)
+- EXTRACTED: 96 (83%)
+- INFERRED: 19 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---
