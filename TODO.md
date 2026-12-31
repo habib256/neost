@@ -954,16 +954,10 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   `NEOST_LIBRETRO_ONLY`, `.info` contrôlé, EmuTOS britannique intégré, brouillons de la page
   libretro/docs et du message (`packaging/libretro/`). Restent : (1) décider `is_experimental`
   (`"true"` aujourd'hui) ; (2) faire tourner `.gitlab-ci.yml` sur git.libretro.com (miroir à demander à un
-  administrateur ; jamais exécuté) ; (3) passe ASan complète du banc (partielle
-  le 2026-12-17, cf. [docs/LIBRETRO.md](docs/LIBRETRO.md#construction-par-la-chaîne-de-libretro)).
+  administrateur ; jamais exécuté). La passe ASan et UBSan complète du
+  banc est faite le 2026-12-31 (192 cas et 33 tirs du fuzz, aucune erreur).
   Les bruits du lecteur (Steem SSE, Stefan jL) restent dans les paquets, crédités et sans modification
   (auteur, 2026-12-17).
-- **Toucher sous retour arrière : cadrage hors de l'état** · P3 ⭘ — `applyPointer` convertit le
-  toucher avec le cadre de la dernière trame montrée (`g_s.rx`…`rh`), absent de l'état et figé
-  pendant les trames cachées. Après une reprise, le pointeur GEM peut tomber à quelques pixels de
-  sa place et les deux joueurs divergent (`tools/libretro_fuzz.py --steps 40 --only osk`, graine 1,
-  rouge le 2026-12-12). Convertir avec un cadre déduit du seul état émulé, ou porter le cadre
-  dans le bloc de l'adaptateur, trames cachées comprises.
 - **Coût des états du Falcon dans RetroArch** · P2 ⭘ — le bureau Falcon 4 Mio
   a été mesuré avec le frontend de banc sur Mac. Mesurer l'anticipation et le
   retour arrière en jeu dans RetroArch. [Mesures](docs/LIBRETRO.md#mesure-sur-atari-st)
@@ -1019,6 +1013,9 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   `mmioNeedsBetterMachine` (son DMA, joypads, blitter, SCU, SCC, cache). Un jeu STE qui
   teste le matériel par la valeur lue (sans faute) reste sur ST : « STE » dans le nom (mot
   isolé ou `(STE)`), ou l'option. Recenser les titres de la collection qui le font.
+  Falcon, relevé du 2026-12-31 sur les six archives de `disks/etalons/falcon` en *Automatique* : cinq rendent la
+  main sans faute ou manquent de mémoire, une seule (`ENRAGE.ZIP`) faute sur un registre du Falcon, `$FF8006`. Le registre
+  ne suffit donc pas ; `(Falcon)` dans le nom serait sûr, pas « Falcon » seul, qui est aussi un jeu ST.
 - **Campagne : un classement qui voit les écrans « insérez le disque B »** · P3 ⭘ *(proposé)* —
   `tools/libretro_corpus.py` classe « noir » un écran presque noir à texte sombre : Epic et
   Golden Axe (2026-11-26) y finissent, fidèles, faute de disque 2 (`docs/CASE_STUDIES.md`).
@@ -1050,7 +1047,8 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   pour hatariB (même disquette). Après optimisation du Shifter, `NeostMoira::sync`
   cumulait 12 % de temps propre dans *Vector Rally* et 9 % dans *Obsession*.
   La boucle d'arbitrage blitter sortie de `sync` fait gagner de 1 à 3 % sur
-  les deux jeux. Reste à comparer l'anticipation au bureau stabilisé et à
+  les deux jeux. Sans profil (cas du buildbot), le module est passé de 1,420 à 1,256 ms le
+  2026-12-31 ([mesure](docs/PERFORMANCE.md#36-shifter--la-ligne-ordinaire-par-segments)). Reste à comparer l'anticipation au bureau stabilisé et à
   mesurer le cœur `hatari`.
   [Profils](docs/LIBRETRO.md#synchronisation-cpu-dans-vector-rally-et-obsession)
 - **Module PGO+LTO : Linux et Windows** · P3 ⭘ — le paquet macOS sort de
@@ -1059,11 +1057,6 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   `-fprofile-generate`/`-use`, ou passer le job à clang) et Windows (MinGW) restent en -O3.
   Depuis le 2026-12-10, `packaging/pgo_build.sh` fait ce travail pour les paquets de bureau
   (GCC et clang, contrôle des profils) : le réutiliser pour le module.
-- **Module libretro : entraînement PGO sans TT ni Falcon** · P2 ⭘ — `tools/build_libretro_pgo.sh`
-  n'entraîne que `--machines st,ste` (`libretro_bench.py`) : le 68030, le VIDEL et le DSP y sont
-  compilés comme du code froid, comme l'étaient les paquets Pi avant le 2026-12-10 (PGO de
-  bureau : −7 % sur Sonolumineszenz avec l'ancien parcours, −26 % avec les charges Falcon,
-  `docs/PERFORMANCE.md` § 8). Ajouter TT et Falcon (EmuTOS 512) et une démo DSP à l'entraînement.
 - **PGO ou LTO pour la page web et l'APK** · P3 ⭘ — seuls les paquets de bureau et le Pi sont
   compilés avec profil. Web (Emscripten) et Android (NDK clang) restent en `-O3` : leur
   entraînement demanderait un navigateur ou un appareil. Le LTO seul se passe d'entraînement et
@@ -1111,14 +1104,12 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   module joue `runFrame` sans `EmuFiber` pour que `retro_serialize` ne soit jamais refusé ;
   un blit HOG de plusieurs trames tient alors un seul `retro_run` plus longtemps. Mesurer
   la pire trame sur les titres à longs blits et confirmer ou revenir à la coroutine.
-- **Netplay d'un contenu GEMDOS** · P2 ⭘ — l'état d'un programme ou d'un dossier monté en
-  C: porte des chemins et des dates de fichiers de l'hôte : l'invité le refuse.
 - **Cadrage d'un invité qui rejoint** · P3 ⭘ — l'invité cadre l'image autrement pendant
-  environ deux trames ; l'émulation est identique, mais le cadre sert aussi aux coordonnées
-  du toucher : un toucher juste après la jonction pourrait désynchroniser.
-- **État refusé pendant la lecture de l'INF** · P3 ⭘ — une sauvegarde est refusée durant la
-  trame où le bureau lit l'INF du démarrage automatique (disquette comme lecteur monté) ;
-  RetroArch coupe alors l'anticipation.
+  environ deux trames. Affichage seul : l'émulation est identique, et le toucher ne dépend plus du
+  cadre montré (2026-12-31, cas `state_touch_framing`).
+- **Module : LTO sous GCC et MinGW** · P3 ⭘ — `NEOST_LIBRETRO_LTO` n'est actif par défaut qu'avec
+  Clang (macOS, iOS, tvOS, Android). L'essayer sous Linux et Windows avec le banc du module, puis
+  étendre le défaut. [Mesure](docs/PERFORMANCE.md#36-shifter--la-ligne-ordinaire-par-segments)
 - **Profils d'entrée relus à chaud** · P3 ⭘ *(proposé)* — `system/neost/input_profiles.txt`
   n'est lu qu'au chargement du cœur.
 

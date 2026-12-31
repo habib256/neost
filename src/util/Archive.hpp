@@ -32,6 +32,7 @@ struct ZipMember {
     uint32_t    crc = 0;
     uint32_t    compressedSize = 0, size = 0;
     uint32_t    localHeader = 0; // position de l'en-tête local
+    uint16_t    dosTime = 0, dosDate = 0;   // date de modification, format MS-DOS (celui de GEMDOS)
     bool        directory() const { return !name.empty() && name.back() == '/'; }
 };
 
@@ -66,6 +67,10 @@ struct Member {
     std::string name;            // chemin dans l'archive, séparateur '/'
     uint64_t    size = 0;
     bool        directory = false;
+    // Date de modification, format MS-DOS (celui de GEMDOS). Un zip la donne telle quelle ; un 7z
+    // la donne en temps universel, gardé sans fuseau : chaque hôte lit alors la même date.
+    // dosDate = 0 : l'archive n'en porte pas.
+    uint16_t    dosTime = 0, dosDate = 0;
 };
 
 class Reader {

@@ -1006,6 +1006,7 @@ static void testArchives() {
     std::vector<uint8_t> out;
     if (ms.size() == 3) {
         checkStr("membre 1", ms[0].name, "GAME/README.TXT");
+        checkBool("date du membre lue au répertoire central", ms[0].dosDate != 0, true);
         checkBool("membre stocké extrait", ar::extractZip(zip, ms[0], out) && out.size() == 5
                   && std::memcmp(out.data(), "hello", 5) == 0, true);
         checkBool("membre deflate extrait (CRC vérifié)", ar::extractZip(zip, ms[1], out) && out.size() == 1000

@@ -33,13 +33,15 @@ line.
 
 - The project's own CI (GitHub Actions) builds the module on Linux x86_64 and aarch64,
   macOS (universal), Windows x86_64 and Android arm64, and runs a bench of
-  177 cases through a ctypes frontend on each desktop host (`tools/run_libretro.py`):
+  192 cases through a ctypes frontend on each desktop host (`tools/run_libretro.py`):
   loading every content type, Disc Control, save states replayed frame for frame,
   run-ahead, netplay join, input mapping, non-ASCII paths.
 - The iOS and tvOS modules were compiled with the 26.2 SDKs (minimum 13.0) without
   warnings; they have not been run on a device.
 - In RetroArch 1.22.2 on macOS: save and load state, rewind, run-ahead (second instance),
   disk swapping through Disc Control, pause, quit and reload were exercised.
+- Two RetroArch 1.22.2 instances in netplay on one Mac (ST, TT030 and Falcon030): every state
+  check matched, and a check altered on purpose was detected (`tools/retroarch_netplay.py`).
 - The core needs no BIOS (EmuTOS is built in), never writes to the content's folder
   (floppies, hard disks and program folders are copied once to the save directory), and
   ignores the environment variables the emulator uses for its own tests, so netplay

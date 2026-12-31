@@ -9,10 +9,13 @@
 #include "util/Archive.hpp"
 #include "util/ImageKey.hpp"
 #include "util/RomProbe.hpp"
+#include "util/Utf8Io.hpp"
 
 #include <algorithm>
 #include <cctype>
+#include <chrono>
 #include <cstdint>
+#include <ctime>
 #include <filesystem>
 #include <fstream>
 #include <iterator>
@@ -77,7 +80,72 @@ bool writeIfAbsent(const fs::path& path, const std::vector<uint8_t>& data) {
     return true;
 }
 
+constexpr uint32_t kNoDate = (1u << 5 | 1u) << 16;   // 1er janvier 1980 : l'archive ne dit rien
+
+uint32_t stampOf(const Member& m) {
+    const int day = m.dosDate & 31, month = m.dosDate >> 5 & 15;
+    const int hour = m.dosTime >> 11, minute = m.dosTime >> 5 & 63, second = (m.dosTime & 31) * 2;
+    const bool valid = day && month >= 1 && month <= 12 && hour < 24 && minute < 60 && second < 60;
+    return valid ? uint32_t(m.dosDate) << 16 | m.dosTime : kNoDate;
+}
+
+// Heure LOCALE de l'hôte, comme GemdosHd la relit : l'Atari retrouve la date de l'archive.
+std::time_t hostTime(uint32_t stamp) {
+    std::tm t{};
+    t.tm_year = int(stamp >> 25) + 80;
+    t.tm_mon = int(stamp >> 21 & 15) - 1;
+    t.tm_mday = int(stamp >> 16 & 31);
+    t.tm_hour = int(stamp >> 11 & 31);
+    t.tm_min = int(stamp >> 5 & 63);
+    t.tm_sec = int(stamp & 31) * 2;
+    t.tm_isdst = -1;
+    return std::mktime(&t);
+}
+
 }  // namespace
+
+void UnpackedDates::file(const fs::path& path, const Member& m) {
+    const uint32_t stamp = stampOf(m);
+    const std::time_t when = hostTime(stamp);
+    if (when == std::time_t(-1)) return;
+    struct utimbuf tb{};
+    tb.actime = tb.modtime = when;
+    if (neost::u8::utime(neost::u8::string(path).c_str(), &tb) == 0) files_[path] = stamp;
+}
+
+void UnpackedDates::folder(const fs::path& path, const Member& m) {
+    if (m.dosDate) folders_[path] = stampOf(m);
+}
+
+void UnpackedDates::folders(const fs::path& root) const {
+    if (files_.empty()) return;
+    // C++17 ne convertit pas time_t en date de fichier, et utime ne date pas un dossier sous
+    // Windows : un fichier déjà daté sert d'origine, les autres dates s'en déduisent.
+    std::error_code ec;
+    const auto& [refPath, refStamp] = *files_.begin();
+    const auto refTime = fs::last_write_time(refPath, ec);
+    if (ec) return;
+    std::vector<fs::path> dirs{root};
+    for (auto it = fs::recursive_directory_iterator(root, ec); !ec && it != fs::recursive_directory_iterator(); it.increment(ec)) {
+        std::error_code e2;
+        if (!it->is_symlink(e2) && it->is_directory(e2)) dirs.push_back(it->path());
+    }
+    std::map<fs::path, uint32_t> newest;
+    for (const auto& [path, stamp] : files_)
+        for (fs::path up = path.parent_path(); ; up = up.parent_path()) {
+            uint32_t& n = newest[up];
+            n = std::max(n, stamp);
+            if (up == root || up == up.parent_path()) break;
+        }
+    for (const auto& dir : dirs) {
+        uint32_t stamp = kNoDate;
+        if (const auto own = folders_.find(dir); own != folders_.end()) stamp = own->second;
+        else if (const auto inside = newest.find(dir); inside != newest.end()) stamp = inside->second;
+        const std::time_t when = hostTime(stamp);
+        if (when != std::time_t(-1))
+            fs::last_write_time(dir, refTime + std::chrono::seconds(int64_t(when) - int64_t(hostTime(refStamp))), ec);
+    }
+}
 
 // Borne de Fdc::loadImage (kMaxImage) : les plus grosses STX font environ 3 Mo.
 static constexpr uint64_t kMaxFloppyBytes = 8u << 20;
@@ -180,6 +248,7 @@ bool unpackGemdos(Reader& reader, const std::vector<ArchiveEntry>& entries,
     } cleanup{stage};
     if (!fs::create_directory(stage / "drive", ec)) return false;
     std::vector<uint8_t> data;
+    UnpackedDates dates;
     for (const auto& entry : entries) {
         if (unwrap && entry.rel == top) continue;
         const fs::path path = stage / "drive" / (unwrap ? entry.rel.lexically_relative(top) : entry.rel);
@@ -187,6 +256,7 @@ bool unpackGemdos(Reader& reader, const std::vector<ArchiveEntry>& entries,
         if (members[entry.index].directory) {
             fs::create_directories(path, ec);
             if (ec) return false;
+            dates.folder(path.lexically_normal(), members[entry.index]);
             continue;
         }
         fs::create_directories(path.parent_path(), ec);
@@ -198,7 +268,9 @@ bool unpackGemdos(Reader& reader, const std::vector<ArchiveEntry>& entries,
         if (!data.empty()) file.write(reinterpret_cast<const char*>(data.data()), std::streamsize(data.size()));
         file.close();
         if (!file) { err = "cannot write " + entry.rel.generic_string(); return false; }
+        dates.file(path, members[entry.index]);
     }
+    dates.folders(stage / "drive");
     fs::rename(stage, root, ec);
     if (!ec) cleanup.path.clear();
     else if (!fs::is_directory(fs::symlink_status(drive, ec))) {

@@ -341,7 +341,29 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   cf. EmuTOS britannique). Limite : les fichiers de C: sont hors de l'état ; deux joueurs
   dont les C: diffèrent (l'hôte a déjà joué et sauvé) divergent dès que le programme les
   lit. Cas `gemdos_state_other_player` (il échoue sur le module d'avant : état refusé).
-- **La mémoire automatique** (2026-11-26, option Mémoire sur *Automatique*, défaut) : 1 Mo,
+- **États identiques entre joueurs** (2026-12-31) : RetroArch 1.22.2 compare l'empreinte de l'état entier
+  (`network/netplay/netplay_frontend.c:3227-3249`). Si la première diffère, il cesse de contrôler ; reçue après la trame, il redemande
+  l'état complet à chaque contrôle (`:5990`). Un état hors du conteneur « NETPLAY » et d'une autre taille est refusé (`:6131`). À émulation
+  identique, 12 octets différaient : le chemin de la copie privée et son CRC. Ce chemin s'écrit « /neost/… » (`util/StatePath.hpp`,
+  `Machine::setStatePathBase`) ; la reprise passe par `resolveForeignDisk` et `GemdosHd::stateRebase`, comme avant. La borne de
+  `retro_serialize_size` se fixe à la fin du chargement et réserve l'image du TT, comme celle du VIDEL. Relevé : mêmes octets sur
+  400 trames jouées, invité lancé 3 s après l'hôte, horloge de l'ordinateur, sur les six machines. Limites : une disquette montée
+  hors du dossier de sauvegardes garde son chemin ; un C: sous Windows garde ses « \ ». Cas `netplay_state_identical`
+  et `tt_state_size` (l'ancien module échoue aux deux).
+  **Dans RetroArch 1.22.2** (macOS, 2026-12-31), `tools/retroarch_netplay.py` fait jouer deux instances sur 127.0.0.1, compte
+  les contrôles et en fausse un exprès. Avec l'ancien module, l'hôte renvoyait l'état complet (~94 Ko) à chaque contrôle : 10 fois
+  sur 11. Avec le nouveau : aucune fois sur 11, et le contrôle faussé est bien relevé. Même résultat sur ST, TT et Falcon.
+- **Horloge à travers un redémarrage automatique** (2026-12-31) : la machine reconstruite reprend l'heure de la
+  précédente (`Machine::continueClocksOf` : RTC et UltraSatan). Elle relisait l'ordinateur : deux joueurs qui
+  redémarrent à la même trame, mais pas au même instant, n'avaient plus le même état. Un nouveau contenu part toujours
+  de l'heure de l'ordinateur. Cas `netplay_restart_clock` (l'ancien module échoue).
+- **Dates d'une archive montée en C:** (2026-12-31) : chaque fichier extrait prend la date de l'archive
+  (`neost::archive::UnpackedDates`), un dossier sans date celle de son contenu le plus récent. La date du
+  jour passait par Fsfirst dans la RAM de l'Atari, différente chez chaque joueur (constat : `TK505.ZIP`,
+  un octet à la trame 279). Un `.7z` date en temps universel, lu tel quel pour ne pas dépendre du fuseau.
+  Limite : une archive déjà extraite par un module antérieur garde ses dates. Cas `zip_program_dates`.
+- **La mémoire automatique** (2026-11-26, option Mémoire sur *Automatique*, défaut) : 1 Mo (4 Mo sur TT, et sur
+  Falcon depuis le 2026-12-31, cas `ram_auto_by_machine` ; [B] Service Guide C303062-001 § 1.0-1.1 : 1, 4 ou 14 Mo),
   et un programme qui écrit au-delà de la RAM depuis une instruction en RAM
   (`Bus::voidWrites`, écritures du TOS écartées) PUIS plante redémarre une fois avec 2 Mo
   (écriture sous `$200000`) ou 4 Mo. Le plantage se lit dans la zone de diagnostic du TOS,
@@ -361,6 +383,8 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
 - **Le toucher** : option « Touch moves the GEM pointer » (active sur Android) —
   `RETRO_DEVICE_POINTER` → `Machine::desktopMouseMove`, actions en file pour qu'un tap plus
   court que le trajet du curseur garde son clic. Un double tap ouvre le lecteur A.
+  La conversion suit l'état émulé seul (`pointerRect`, 2026-12-31), jamais le cadre montré : une
+  trame cachée ne met pas ce dernier à jour (cas `state_touch_framing`).
 - **Un TOS choisi** parmi ceux du dossier système (`TosChoice`), Atari PAL d'abord. Il
   compte : Stunt Car Racer tourne sous TOS 1.02 et 1.04 et retombe au bureau sous
   EmuTOS 192 Ko (vérifié au headless, même résultat).

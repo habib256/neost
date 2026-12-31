@@ -1958,7 +1958,36 @@ void Shifter::renderGlueFrame() {
             fromModel = fed && !lineBlank;
         }
         uint32_t* dst = frame_.data() + static_cast<std::size_t>(row) * W;
-        for (int x = 0; x < W; ++x) {
+        // Ligne ordinaire : la palette ne change qu'aux écritures datées et la source avance d'un point
+        // par colonne. Trois segments (bord, fenêtre, bord) coupés aux écritures donnent les mêmes pixels
+        // que la boucle générale ci-dessous, sans ses tests par pixel (docs/PERFORMANCE.md).
+        const bool plainLine = !fromModel && !lineMed && !phaseSplit && !scrollSplit && !(lineHasDE && lineStopped);
+        if (plainLine) {
+            const bool window = lineHasDE && !lineBlank;
+            const int from = window ? std::clamp((wds - visFirst) * ppc, 0, W) : W;
+            const int to   = window ? std::max(from, std::min({(wde - visFirst) * ppc, blankTailFrom, W})) : W;
+            const int src  = (visFirst - ds) * ppc - shEff + lineScroll;     // colonne x → idx[x + src], borné à la ligne décodée
+            for (int x = 0; x < W;) {
+                const int64_t limit = lineFrom + visFirst + x / ppc - glueAlignCyc;
+                for (; cur < n && colorWrites_[cur].frameCycle <= limit; ++cur) {
+                    const uint8_t ci = colorWrites_[cur].index;              // borné à la reprise d'un état, retesté ici
+                    if (ci < paletteArgb.size()) paletteArgb[ci] = stColorToArgb(colorWrites_[cur].colour);
+                }
+                int end = W;                                                 // colonne de la prochaine écriture
+                if (cur < n)
+                    end = int(std::min<int64_t>(W, (colorWrites_[cur].frameCycle - lineFrom - visFirst + glueAlignCyc) * ppc));
+                const int a = std::clamp(from, x, end), b = std::clamp(to, a, end);
+                std::fill(dst + x, dst + a, paletteArgb[0]);
+                if (a < b) {
+                    const int head = std::clamp(-src, a, b), tail = std::clamp(nDec - src, head, b);
+                    std::fill(dst + a, dst + head, paletteArgb[idx[0]]);
+                    for (int i = head; i < tail; ++i) dst[i] = paletteArgb[idx[i + src]];
+                    std::fill(dst + tail, dst + b, paletteArgb[idx[nDec - 1]]);
+                }
+                std::fill(dst + b, dst + end, paletteArgb[0]);
+                x = end;
+            }
+        } else for (int x = 0; x < W; ++x) {
             const int cyc = visFirst + x / ppc;            // cycle du pixel balayé à cette colonne
             const int64_t limit = lineFrom + cyc - glueAlignCyc;
             while (cur < n && colorWrites_[cur].frameCycle <= limit) {

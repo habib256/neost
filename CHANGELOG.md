@@ -19,6 +19,27 @@ l'ordre inverse. Version courante : **0.8.0**.
   de la mémoire au lieu de peindre la bordure. Les motifs d'Enraged couvrent tout l'écran, comme sur un vrai Falcon.
 - **Falcon, TOS 4.04 avec disquette (2026-12-31)**. L'angle du disque à la mise sous tension change sur le Falcon : l'ancien faisait
   tomber le démarrage à 4 Mo et RGB sur une course du TOS, et la machine s'arrêtait.
+- **Libretro, toucher et reprise d'état (2026-12-31)**. Le toucher se convertit avec un cadre déduit de la machine émulée, et non plus avec
+  celui de la dernière image montrée, absent de l'état. Après un retour en arrière ou l'arrivée d'un invité, le pointeur GEM pouvait
+  tomber à côté et les deux joueurs divergeaient. Cas `state_touch_framing`.
+- **Libretro, jeu en réseau (2026-12-31)**. Deux joueurs synchrones produisent maintenant le même état, à l'octet et en taille. L'état
+  portait le chemin des sauvegardes de chacun : RetroArch, qui compare l'empreinte de l'état entier, ne pouvait pas voir que les deux
+  parties allaient ensemble. Le chemin s'écrit « /neost », et un état partagé ne contient plus le nom de ce dossier. Le format ne change
+  pas. Après un redémarrage automatique (autre machine, plus de mémoire, autre TOS), l'horloge continue au lieu de relire l'ordinateur.
+  Cas `netplay_state_identical` et `netplay_restart_clock` ; dans deux vrais RetroArch, `tools/retroarch_netplay.py`.
+- **Libretro, vitesse (2026-12-31)**. *Vector Rally* en course sur STE : 1,420 → 1,256 ms par trame émulée (−11,5 %) sans profil de
+  compilation. Le Shifter remplit les lignes ordinaires par segments (toutes les versions en profitent), et le module est optimisé à
+  l'édition de liens avec Clang. Mêmes images. [Mesures](docs/PERFORMANCE.md#36-shifter--la-ligne-ordinaire-par-segments).
+- **Libretro, profil de compilation (2026-12-31)**. Le module avec profil (paquets macOS) s'entraîne aussi sur des démos TT et Falcon :
+  7 à 10 % de temps en moins sur quatre démos Falcon, dont *Beams*, absente de l'entraînement.
+- **Libretro, mémoire automatique du Falcon (2026-12-31)**. Le Falcon démarre avec 4 Mo, comme celui du bureau, et non plus 1 Mo : trop
+  peu pour *Sonolumineszenz* et *Electric Night*. Un état Falcon pris avec l'ancien réglage automatique demande l'option Mémoire sur 1 Mo.
+  Cas `ram_auto_by_machine`.
+- **Libretro, retour arrière du TT (2026-12-31)**. La taille d'état annoncée au chargement réserve l'image du TT. Elle grandissait au
+  démarrage, et RetroArch cessait alors d'enregistrer. Cas `tt_state_size`.
+- **Dates d'un programme zippé (2026-12-31)**. Les fichiers et dossiers montés en C: depuis un `.zip` ou un `.7z` gardent la date de
+  l'archive au lieu du jour de l'extraction. GEMDOS la copie en mémoire : deux joueurs en réseau n'avaient pas la même RAM. Les archives
+  déjà extraites gardent leurs dates. Cas `zip_program_dates`.
 - **Version web (2026-12-31)**. La NeoST Megademo quitte la liste. Elle reste dans les paquets bureau.
 
 ## 0.8.0 — Mesures de vrais Atari : Falcon, Mega STE et 68000 (2026-12-30)

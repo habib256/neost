@@ -22,6 +22,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import time
 import traceback
 from pathlib import Path
 
@@ -1083,6 +1084,32 @@ def case_state_size_fixed(module, work):
     return f"state size fixed at {first} bytes through boot, program, disk change and reset"
 
 
+def case_tt_state_size(module, work):
+    """TT030 : taille d'état fixe du chargement au bureau, moniteur couleur ou monochrome (l'image
+    présentée est dans l'état, vide au chargement). RetroArch arrête sinon son retour arrière."""
+    from libretro_frontend import Core
+    if not (ROOT / "roms" / "etos512uk.img").is_file():
+        return "skipped: roms/etos512uk.img absent"
+    sizes = []
+    for monitor in ("color", "mono"):
+        system, saves, _ = sandbox(work / monitor)
+        shutil.copy(ROOT / "roms" / "etos512uk.img", system / "neost" / "etos512uk.img")
+        c = Core(module, system, str(saves), {"neost_machine": "tt", "neost_monitor": monitor}, 3, 0)
+        assert c.load(None), "load failed"
+        assert "TT030" in c.messages[0], c.messages
+        first = c.lib.retro_serialize_size()
+        for f in range(20):
+            c.run(20)
+            now = c.lib.retro_serialize_size()
+            assert now == first, f"{monitor}: frame {f * 20 + 20}: {first} -> {now}"
+        blob = c.save_state()
+        assert blob and c.load_state(blob), f"{monitor}: state refused"
+        sizes.append(first)
+        c.close()
+        c.lib.retro_init()
+    return f"color {sizes[0]} bytes, monochrome {sizes[1]} bytes, from loading to the desktop"
+
+
 def case_falcon_state(module, work):
     """Falcon030 sous EmuTOS 512 Kio (libre) : option de machine, NVRAM du DS1287 en SAVE_RAM,
     taille d'état fixe du démarrage au bureau (l'image du VIDEL est dans l'état et change de
@@ -1121,6 +1148,23 @@ def case_falcon_state(module, work):
     b = frames()
     assert a == b, f"diverged at frame {next(i for i in range(len(a)) if a[i] != b[i])}"
     return f"{c.messages[0]} | state {len(blob)} bytes, fixed through boot; 90 frames replayed identically"
+
+
+def case_ram_auto_by_machine(module, work):
+    """Mémoire automatique : 4 Mo sur TT et Falcon, 1 Mo ailleurs. À 1 Mo, Sonolumineszenz et
+    Electric Night ne démarraient pas sur le Falcon."""
+    from libretro_frontend import Core
+    sizes = {"st": 1024, "ste": 1024, "megaste": 1024, "tt": 4096, "falcon": 4096}
+    for machine, kb in sizes.items():
+        system, saves, _ = sandbox(work / machine)
+        for rom in ("etos256uk.img", "etos512uk.img"):
+            shutil.copy(ROOT / "roms" / rom, system / "neost" / rom)
+        c = Core(module, system, str(saves), {"neost_machine": machine}, 3, 0)
+        assert c.load(None), f"{machine}: load failed"
+        assert f"{kb} KB" in c.messages[0], f"{machine}: {c.messages[0]}"
+        c.close()
+        c.lib.retro_init()
+    return ", ".join(f"{m} {k} KB" for m, k in sizes.items())
 
 
 def case_disk_control_initial(module, work):
@@ -1714,6 +1758,37 @@ def case_zip_program(module, work):
     c.run(900)
     assert_bars(c)
     return c.messages[0]
+
+
+def case_zip_program_dates(module, work):
+    """Dates d'un jeu GEMDOS zippé : celles de l'archive, pas du jour (GEMDOS les copie en RAM :
+    deux joueurs n'avaient pas la même mémoire). Ce que le jeu date ensuite reste."""
+    import zipfile
+    c, media = core(module, work)
+    program = next(p for p in sorted((media / "BARS_L").rglob("*")) if p.suffix.lower() in (".prg", ".tos"))
+    dates = {"GAME.PRG": (1991, 7, 14, 12, 34, 56), "DATA/": (1990, 2, 3, 4, 5, 6),
+             "DATA/LEVEL.DAT": (1992, 12, 31, 23, 59, 58), "SAVE/": (1989, 1, 2, 3, 4, 8),
+             "GFX/PIC.PI1": (1993, 6, 1, 10, 0, 0)}
+    with zipfile.ZipFile(media / "Dated.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for name, when in dates.items():
+            data = b"" if name.endswith("/") else program.read_bytes() if name.endswith("PRG") else b"NeoST"
+            z.writestr(zipfile.ZipInfo(name, when), data)
+    assert c.load(media / "Dated.zip"), c.messages
+    root, = (work / "saves" / "neost" / "archives").glob("img-*/Dated")
+    # Sans entrée dans l'archive, un dossier prend la date de son contenu le plus récent.
+    want = {**dates, "GFX": dates["GFX/PIC.PI1"], ".": dates["GFX/PIC.PI1"]}
+    def read(name):
+        return tuple(time.localtime((root / name).stat().st_mtime)[:6])
+    wrong = {n: (read(n), w) for n, w in want.items() if read(n) != w}
+    assert not wrong, wrong
+    c.run(60)
+    c.lib.retro_unload_game()
+    os.utime(root / "DATA/LEVEL.DAT", (10 ** 9, 10 ** 9))
+    os.utime(root / "SAVE", (10 ** 9, 10 ** 9))
+    assert c.load(media / "Dated.zip"), c.messages
+    kept = [(root / n).stat().st_mtime for n in ("DATA/LEVEL.DAT", "SAVE")]
+    assert kept == [10 ** 9] * 2, f"dates of an earlier session overwritten: {kept}"
+    return f"{len(want)} dates from the archive, kept on reopening"
 
 
 def case_zip_disks(module, work):
@@ -2355,6 +2430,40 @@ def case_state_touch_replay(module, work):
     return f"touch then rollback replays the same frames at runs {seen}"
 
 
+def case_state_touch_framing(module, work):
+    """Un toucher vise le même point dans la session et chez qui reprend l'état sans avoir
+    montré la même image : invité du netplay (aucune trame jouée, ou des trames cachées) et
+    trame rejouée après un autre cadre. Avant le 2026-12-31, le toucher se convertissait avec
+    le cadre de la dernière trame montrée, absent de l'état."""
+    c, media = core(module, work, {"neost_pointer": "enabled"})
+    disk = media / "Desktop.st"            # rien à lancer : la machine reste au bureau GEM
+    write_floppy(disk, {"TEST.TXT": b"NeoST\r\n"})
+    assert c.load(disk)
+    c.run(700)
+    start = c.save_state()
+
+    def touched(point=(-20000, -20000)):
+        c.pointer = point
+        c.run(3)
+        c.pointer = None
+        c.run(3)
+        return c.save_state()
+
+    direct = touched()
+    assert c.load_state(start)
+    assert touched(None) != direct, "the touch did nothing: not on the GEM desktop"
+    for name, frames, shown in (("no frame", 0, 3), ("hidden frames", 5, 2), ("boot frames", 5, 3)):
+        c.lib.retro_unload_game()
+        assert c.load(disk)
+        c.av_enable = shown
+        c.run(frames)
+        c.av_enable = 3
+        assert c.load_state(start), f"{name}: state refused"
+        again = touched()
+        assert again == direct, f"{name} before the state: {state_diff(direct, again)}"
+    return "touch after a state: same frames whatever the session had shown"
+
+
 def case_state_line_a_lookup(module, work):
     """Le tableau Line-A du bureau se cherche dans la RAM à chaque appel : une copie du
     tableau apparue pendant un toucher rend la réponse ambiguë (pointeur ignoré) dans la
@@ -2586,6 +2695,87 @@ def case_drive_sound(module, work):
         energies[opt] = c.audio_energy / max(1, c.audio_frames)
     assert energies["enabled"] > 4 * max(energies["disabled"], 1.0), energies
     return f"mean |sample| with drive sounds {energies['enabled']:.0f}, without {energies['disabled']:.0f}"
+
+
+def case_netplay_state_identical(module, work):
+    """Netplay : RetroArch compare l'empreinte de l'état entier et sa taille. Deux joueurs dont
+    les dossiers n'ont ni le même nom ni la même longueur produisent les mêmes octets, avec une
+    disquette comme avec un C:, après l'état de l'hôte et des entrées communes."""
+    report = []
+    for kind in ("diskA.st", "BARS_L", "BARS_L.ZIP"):
+        states, sizes, blob = [], [], None
+        for who in ("a", "guest-with-a-much-longer-folder-name"):
+            own = work / kind / who
+            own.mkdir(parents=True)
+            # Une copie du module par joueur : dlopen rend sinon la même instance.
+            mine = own / Path(module).name
+            shutil.copy(module, mine)
+            c, media = core(mine, own)
+            # Le même contenu pour les deux, dates comprises (l'archive du bac à sable date de l'instant).
+            content = media / kind
+            if blob is not None:
+                source = work / kind / "a" / "media" / kind
+                shutil.rmtree(content) if content.is_dir() else content.unlink()
+                (shutil.copytree if source.is_dir() else shutil.copy2)(source, content)
+            assert c.load(next(p for p in sorted(content.rglob("*")) if p.suffix.lower() in (".prg", ".tos"))
+                          if content.is_dir() else content), c.messages
+            sizes.append(c.lib.retro_serialize_size())
+            if blob is None:
+                c.run(300)
+                blob = c.save_state()
+                assert blob, "serialize refused"
+            else:
+                c.run(40)
+                assert c.load_state(blob), c.messages
+            seen = [c.save_state()]
+            for i in range(120):
+                c.pad[0] = {"RIGHT", "B"} if (i // 10) % 2 else {"LEFT"}
+                c.run(1)
+                if i % 40 == 39:
+                    seen.append(c.save_state())
+            c.pad[0] = set()
+            assert all(seen), "serialize refused"
+            assert str(own).encode() not in b"".join(seen), "a host folder is written in the state"
+            states.append(seen)
+            c.lib.retro_unload_game()
+        assert sizes[0] == sizes[1], f"{kind}: state sizes differ: {sizes}"
+        for n, (x, y) in enumerate(zip(*states)):
+            assert x == y, f"{kind}: state {n} differs by {sum(p != q for p, q in zip(x, y))} bytes"
+        report.append(f"{kind} {sizes[0]}")
+    return "identical states: " + ", ".join(report)
+
+
+def case_netplay_restart_clock(module, work):
+    """Netplay : les deux joueurs redémarrent seuls en STE à la même trame, mais pas à la même
+    heure. L'horloge continue celle d'avant le redémarrage ; relue sur l'hôte, elle séparait
+    les deux états."""
+    ends, blob = [], None
+    for who in ("host", "guest"):
+        own = work / who
+        own.mkdir(parents=True)
+        mine = own / Path(module).name                # une instance par joueur
+        shutil.copy(module, mine)
+        c, media = core(mine, own)
+        write_prg(media / "NEEDSTE.PRG", SUPER + READ_DMA_SOUND + LOOP)
+        write_floppy(media / "Sound game.st", {"NEEDSTE.PRG": (media / "NEEDSTE.PRG").read_bytes()})
+        if blob is not None:
+            shutil.copy2(work / "host" / "media" / "Sound game.st", media / "Sound game.st")
+        assert c.load(media / "Sound game.st"), c.messages
+        c.run(100)
+        assert not any("restarted" in m for m in c.messages), "restarted before the state"
+        if blob is None:
+            blob = c.save_state()
+            assert blob
+        else:
+            assert c.load_state(blob), c.messages
+        time.sleep(2.1)                               # l'heure de l'hôte avance, pas la partie
+        c.run(1400)
+        assert any("restarted as Atari STE" in m for m in c.messages), c.messages
+        ends.append(c.save_state())
+        c.lib.retro_unload_game()
+    assert all(ends) and len(ends[0]) == len(ends[1])
+    assert ends[0] == ends[1], f"{sum(a != b for a, b in zip(*ends))} bytes differ after the restart"
+    return "same state after an automatic restart, whatever the time of day"
 
 
 def case_netplay_keyboard(module, work):

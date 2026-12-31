@@ -115,6 +115,13 @@ public:
     // l'octet), et celui du jeu en réseau et des rejeux (libretro, docs/LIBRETRO.md).
     // À poser avant le reset de démarrage.
     void freezeHostClocks();
+    // Reprend l'heure des horloges sur pile (RTC, UltraSatan) d'une Machine qu'on remplace en
+    // cours de session : un redémarrage ne les touche pas. Relire l'hôte donnait deux heures à
+    // deux joueurs en réseau, qui redémarrent à la même trame mais pas au même instant.
+    void continueClocksOf(Machine& before) {
+        rtc.setDateTime(before.rtc.getDateTime());
+        usatan.setDateTime(before.usatan.getDateTime());
+    }
 
     // Abaisse le type machine si le TOS de `romPath` ne le supporte pas — port de
     // Hatari `TOS_CheckSysConfig` : un TOS <= 1.04 (TOS 1.0x, EmuTOS 192 Ko qui se
@@ -520,6 +527,9 @@ public:
     bool saveStateWithMedia(std::vector<uint8_t>& out, StateBases bases = StateBases::Inline);
     // Même format, directement dans le tampon de l'appelant. Rend sa taille, ou 0 en cas d'échec.
     std::size_t saveStateWithMedia(uint8_t* out, std::size_t capacity, StateBases bases);
+    // Dossier du frontend où sont ses copies privées : les états l'écrivent « /neost », pour
+    // que deux joueurs aient les mêmes octets (util/StatePath.hpp). Vide : chemins entiers.
+    void setStatePathBase(const std::string& base) { fdc.setStatePathBase(base); gemdos.setStatePathBase(base); }
     // Taille de l'état autonome, bases comprises, sans allocation du tampon ni CRC.
     std::size_t measureStateWithMedia();
     std::size_t stateBasesBytes() const;           // ce que writeStateBases écrit après `out`

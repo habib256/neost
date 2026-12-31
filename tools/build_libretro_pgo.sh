@@ -3,9 +3,9 @@
 #  build_libretro_pgo.sh — Cœur libretro compilé avec profil (PGO) et LTO, clang.
 #
 #  Trois temps dans UN dossier de build : compteurs (-fprofile-instr-generate),
-#  entraînement sur le banc fonctionnel (tools/run_libretro.py, 68 cas : disquettes,
-#  programmes, états, anticipation, clavier virtuel…) et le banc de performances
-#  (tools/libretro_bench.py, ST et STE), puis recompilation avec le profil et
+#  entraînement sur le banc fonctionnel (tools/run_libretro.py : disquettes, programmes,
+#  états, anticipation, clavier virtuel…), le banc de performances (tools/libretro_bench.py,
+#  ST et STE) et des démos ST, STE, TT et Falcon (tools/libretro_pgo_train.py), puis recompilation avec le profil et
 #  -flto=thin. Le profil ne change que la disposition du code : états identiques à
 #  l'octet au module -O3 nu (vérifié le 2026-12-03).
 #
@@ -56,14 +56,18 @@ echo "== 2/3 training"
 export LLVM_PROFILE_FILE="$PROF/neost-%p.profraw"
 python3 tools/run_libretro.py --module "$(module)"
 python3 tools/libretro_bench.py --module "$(module)" --passes 1 --machines st,ste --frames 300 --iters 20 >/dev/null
+python3 tools/libretro_pgo_train.py --module "$(module)" --jobs "$((JOBS > 3 ? 3 : JOBS))"
 unset LLVM_PROFILE_FILE
 "${PROFDATA[@]}" merge -o "$BUILD/neost.profdata" "$PROF"/*.profraw
 rm -rf "${PROF:?}"
 # Un profil vide passerait sans rien dire : le module sortirait sans gain.
 # (Compté sans grep -q : sous pipefail, sa sortie anticipée ferait échouer le tube.)
-if [ "$("${PROFDATA[@]}" show --all-functions "$BUILD/neost.profdata" | grep -c "Moira")" = 0 ]; then
-    echo "profile has no Moira functions: training did not reach the 68000 core" >&2; exit 1
-fi
+FUNCS="$("${PROFDATA[@]}" show --all-functions "$BUILD/neost.profdata")"
+for must in Moira Cpu68k Shifter Videl Dsp56001 Crossbar; do
+    if [ "$(grep -c "$must" <<< "$FUNCS")" = 0 ]; then
+        echo "profile has no $must functions: training did not reach them" >&2; exit 1
+    fi
+done
 
 echo "== 3/3 profile-guided build"
 configure "-flto=thin -fprofile-instr-use=$BUILD/neost.profdata -Wno-profile-instr-unprofiled"

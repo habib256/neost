@@ -202,10 +202,11 @@ copy to start afresh from its original.
   whose name says STE (`(STE)`, `_ste_`) starts on an STE. A program that touches STE or Mega STE
   hardware on an ST without expecting it to be missing restarts on the machine
   it needs, and a notification says so. A program that needs the blitter
-  restarts on an STE (a Mega ST if you have no TOS for the STE).
-- **Enough memory.** With **System → Memory** on *Automatic*, the ST has 1 MB,
-  and a program that crashes after writing beyond it restarts with 2 or 4 MB
-  (New Zealand Story needs 4 MB).
+  restarts on an STE (a Mega ST if you have no TOS for the STE). TT and Falcon
+  software is not detected: set **Machine** to *TT030* or *Falcon030* yourself.
+- **Enough memory.** With **System → Memory** on *Automatic*, the ST has 1 MB
+  (the TT and the Falcon, 4 MB), and a program that crashes after writing beyond it
+  restarts with 2 or 4 MB (New Zealand Story needs 4 MB).
 - **MIDI.** Pick a device in RetroArch (**Settings → Audio → MIDI**). In **Media**,
   you can mute MIDI OUT at any time. Set **MIDI IN** to **Frontend (live)** for
   live input, or **Internal loopback** to connect MIDI OUT to MIDI IN inside the

@@ -117,6 +117,9 @@ bool listZip(const std::vector<uint8_t>& d, std::vector<ZipMember>& out, std::st
         const uint8_t* c = d.data() + p;
         ZipMember m;
         m.method = le16(c + 10);
+        // [B] PKWARE APPNOTE.TXT § 4.3.12 : heure puis date de modification ; § 4.4.6 : format MS-DOS.
+        m.dosTime = le16(c + 12);
+        m.dosDate = le16(c + 14);
         m.crc = le32(c + 16);
         m.compressedSize = le32(c + 20);
         m.size = le32(c + 24);
@@ -258,6 +261,22 @@ struct Reader::SevenZip {
     }
 };
 
+// FILETIME (pas de 100 ns depuis le 1er janvier 1601, temps universel) → date MS-DOS, sans
+// fuseau. Hors de 1980-2107, que le format ne sait pas dire : rien.
+static void dosFromFileTime(uint64_t ft, uint16_t& time, uint16_t& date) {
+    const int64_t secs = int64_t(ft / 10000000u) - 11644473600ll;   // 1601 → 1970
+    if (secs < 315532800ll || secs >= 4354819200ll) return;         // 1980-01-01, 2108-01-01
+    const int64_t days = secs / 86400, s = secs % 86400;
+    // Jours → année, mois, jour (calendrier grégorien, année comptée depuis mars).
+    const int64_t z = days + 719468, era = z / 146097, doe = z % 146097;
+    const int64_t yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+    const int64_t doy = doe - (365 * yoe + yoe / 4 - yoe / 100), mp = (5 * doy + 2) / 153;
+    const int64_t day = doy - (153 * mp + 2) / 5 + 1, month = mp < 10 ? mp + 3 : mp - 9;
+    const int64_t year = yoe + era * 400 + (month <= 2 ? 1 : 0);
+    date = uint16_t(((year - 1980) << 9) | (month << 5) | day);
+    time = uint16_t(((s / 3600) << 11) | ((s / 60 % 60) << 5) | (s % 60 / 2));
+}
+
 Reader::Reader() = default;
 Reader::~Reader() = default;
 
@@ -274,7 +293,7 @@ bool Reader::open(const std::vector<uint8_t>& d, std::string* err) {
         uint64_t floppies = 0;
         for (const auto& z : zip_) {
             if (!z.directory() && romprobe::isFloppyImageName(z.name)) floppies += z.size;
-            members_.push_back({z.name, z.size, z.directory()});
+            members_.push_back({z.name, z.size, z.directory(), z.dosTime, z.dosDate});
         }
         if (floppies > kMaxUnpacked) {
             members_.clear();
@@ -309,6 +328,8 @@ bool Reader::open(const std::vector<uint8_t>& d, std::string* err) {
         m.directory = SzArEx_IsDir(&s->db, i);
         m.size = m.directory ? 0 : SzArEx_GetFileSize(&s->db, i);
         if (m.directory && (m.name.empty() || m.name.back() != '/')) m.name += '/';
+        if (SzBitWithVals_Check(&s->db.MTime, i))
+            dosFromFileTime(uint64_t(s->db.MTime.Vals[i].High) << 32 | s->db.MTime.Vals[i].Low, m.dosTime, m.dosDate);
         total += m.size;
         members_.push_back(std::move(m));
     }
