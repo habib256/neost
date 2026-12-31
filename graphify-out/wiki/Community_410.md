@@ -1,47 +1,60 @@
 # Community 410
 
-> 14 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **BeamInspect.cpp** (22 connections) — `src/core/BeamInspect.cpp`
-- **runToward()** (13 connections) — `src/core/BeamInspect.cpp`
-- **Target** (6 connections)
-- **nextLine()** (4 connections) — `src/core/BeamInspect.cpp`
-- **nextVbl()** (4 connections) — `src/core/BeamInspect.cpp`
-- **reached()** (4 connections) — `src/core/BeamInspect.cpp`
-- **nextFrame()** (3 connections) — `src/core/BeamInspect.cpp`
-- **targetAhead()** (3 connections) — `src/core/BeamInspect.cpp`
-- **beamToPixel()** (2 connections) — `src/core/BeamInspect.cpp`
-- **pixelToBeam()** (2 connections) — `src/core/BeamInspect.cpp`
-- **registerName()** (2 connections) — `src/core/BeamInspect.cpp`
-- **string** (1 connections)
-- **List** (1 connections)
-- **Machine** (1 connections)
+- **PaintModel.cpp** (33 connections) — `src/core/PaintModel.cpp`
+- **Canvas** (18 connections) — `src/core/PaintModel.hpp`
+- **.setPixel()** (10 connections) — `src/core/PaintModel.hpp`
+- **.paste()** (9 connections) — `src/core/PaintModel.hpp`
+- **.ellipse()** (7 connections) — `src/core/PaintModel.hpp`
+- **.fill()** (7 connections) — `src/core/PaintModel.hpp`
+- **.paintSpan()** (7 connections) — `src/core/PaintModel.hpp`
+- **.pixel()** (7 connections) — `src/core/PaintModel.hpp`
+- **.writeBits()** (7 connections) — `src/core/PaintModel.hpp`
+- **linePoints()** (7 connections) — `src/core/PaintModel.cpp`
+- **ellipseSpans()** (6 connections) — `src/core/PaintModel.cpp`
+- **wordAddress()** (6 connections) — `src/core/PaintModel.cpp`
+- **stampText()** (6 connections) — `src/gui/PaintEditor.cpp`
+- **.brush()** (5 connections) — `src/core/PaintModel.hpp`
+- **.copy()** (5 connections) — `src/core/PaintModel.hpp`
+- **.line()** (5 connections) — `src/core/PaintModel.hpp`
+- **.rect()** (5 connections) — `src/core/PaintModel.hpp`
+- **Point** (5 connections)
+- **.covers()** (4 connections) — `src/core/PaintModel.hpp`
+- **colorCount()** (4 connections) — `src/core/PaintModel.cpp`
+- **Pattern** (4 connections)
+- **.note()** (3 connections) — `src/core/PaintModel.hpp`
+- **.surface()** (3 connections) — `src/core/PaintModel.hpp`
+- **vector** (2 connections)
+- **Surface** (2 connections)
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 416](Community_416.md) (5 shared connections)
-- [Community 189](Community_189.md) (3 shared connections)
-- [Community 562](Community_562.md) (3 shared connections)
-- [Community 412](Community_412.md) (2 shared connections)
-- [Community 636](Community_636.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 746](Community_746.md) (16 shared connections)
+- [Community 182](Community_182.md) (13 shared connections)
+- [Community 287](Community_287.md) (8 shared connections)
+- [Community 661](Community_661.md) (5 shared connections)
+- [Community 349](Community_349.md) (3 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
 - [Community 899](Community_899.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 289](Community_289.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
+- `src/core/PaintModel.cpp`
+- `src/core/PaintModel.hpp`
+- `src/gui/PaintEditor.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (85%)
-- INFERRED: 7 (15%)
+- EXTRACTED: 79 (68%)
+- INFERRED: 38 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,15 +1,17 @@
 # Community 97
 
-> 16 nodes
+> 21 nodes
 
 ## Key Concepts
 
 - **r9 — Accélérateurs 68040 et 68060 du Falcon030 : étude de faisabilité** (8 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **6. Côté machine NeoST** (6 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **2. TOS et ROM** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **7. Synthèse** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **1. Inventaire des cartes** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **3. Documents constructeurs et sources primaires** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **4. Ce que font les autres émulateurs** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **7.2 Scénarios — lots ordonnés (effort relatif = estimation, pas une mesure)** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **1.1 Cartes retenues** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **1.2 Cartes écartées** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **2.1 Firmware des cartes** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
@@ -20,17 +22,18 @@
 - **3.2 Cartes** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **4.1 Hatari @ `36a8acf0` (cœur CPU = WinUAE embarqué, `src/cpu/`)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **4.2 MAME, WinUAE, Aranym, Musashi, Moira amont (lus par `gh api`)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **7.1 Ce qui est établi (avec source)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **7.3 Recommandation (estimation de l'auteur)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **7.4 Ce qui n'a pas pu être vérifié** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 
 ## Relationships
 
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
 - [Community 98](Community_98.md) (1 shared connections)
-- [Community 787](Community_787.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 286](Community_286.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 771](Community_771.md) (1 shared connections)
 
 ## Source Files
 
@@ -38,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 18 (78%)
-- INFERRED: 5 (22%)
+- EXTRACTED: 22 (76%)
+- INFERRED: 7 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

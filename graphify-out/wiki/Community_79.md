@@ -34,8 +34,10 @@
 ## Relationships
 
 - [Community 182](Community_182.md) (9 shared connections)
-- [Community 746](Community_746.md) (4 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
+- [Community 287](Community_287.md) (2 shared connections)
+- [Community 746](Community_746.md) (1 shared connections)
+- [Community 906](Community_906.md) (1 shared connections)
+- [Community 410](Community_410.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,32 +1,35 @@
 # Community 783
 
-> 8 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
-- **w()** (4 connections) — `tools/make_poll_test.py`
-- **dbra()** (3 connections) — `tools/make_poll_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_test.py`
-- **bra_s()** (2 connections) — `tools/make_poll_test.py`
-- **l()** (2 connections) — `tools/make_poll_test.py`
-- **label()** (2 connections) — `tools/make_poll_test.py`
-- **wsum()** (2 connections) — `tools/make_poll_test.py`
+- **OpenDest** (11 connections) — `src/audio/MidiOutHost.hpp`
+- **Dest** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **string** (3 connections)
+- **.destinationCount()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **size_t** (2 connections)
+- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **configIndex** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **ep** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
 
 ## Relationships
 
-- [Community 100](Community_100.md) (4 shared connections)
-- [Community 51](Community_51.md) (4 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 44](Community_44.md) (7 shared connections)
 
 ## Source Files
 
-- `tools/make_poll_test.py`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 19 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

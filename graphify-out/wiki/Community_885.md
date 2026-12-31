@@ -1,24 +1,30 @@
 # Community 885
 
-> 3 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Point** (3 connections) — `src/core/PaintModel.hpp`
-- **x** (1 connections) — `src/core/PaintModel.hpp`
-- **y** (1 connections) — `src/core/PaintModel.hpp`
+- **Stage** (10 connections) — `src/WorkstationBoot.hpp`
+- **.label()** (2 connections) — `src/WorkstationBoot.hpp`
+- **Desktop** (1 connections) — `src/WorkstationBoot.hpp`
+- **EmuTos** (1 connections) — `src/WorkstationBoot.hpp`
+- **FreeMint** (1 connections) — `src/WorkstationBoot.hpp`
+- **GaveUp** (1 connections) — `src/WorkstationBoot.hpp`
+- **Off** (1 connections) — `src/WorkstationBoot.hpp`
+- **Ready** (1 connections) — `src/WorkstationBoot.hpp`
+- **Xaaes** (1 connections) — `src/WorkstationBoot.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 556](Community_556.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/PaintModel.hpp`
+- `src/WorkstationBoot.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

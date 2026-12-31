@@ -1,36 +1,43 @@
 # Community 641
 
-> 10 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
-- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
-- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
-- **vector** (2 connections)
-- **Bus** (1 connections)
-- **DmaSound** (1 connections)
-- **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **LibraryDrive** (15 connections) — `src/gui/MediaPages.cpp`
+- **LibraryMedia** (10 connections) — `src/gui/MediaPages.cpp`
+- **cd** (1 connections) — `src/gui/MediaPages.cpp`
+- **connect** (1 connections) — `src/gui/MediaPages.cpp`
+- **eject** (1 connections) — `src/gui/MediaPages.cpp`
+- **floppy** (1 connections) — `src/gui/MediaPages.cpp`
+- **locked** (1 connections) — `src/gui/MediaPages.cpp`
+- **media** (1 connections) — `src/gui/MediaPages.cpp`
+- **mount** (1 connections) — `src/gui/MediaPages.cpp`
+- **mounted** (1 connections) — `src/gui/MediaPages.cpp`
+- **name** (1 connections) — `src/gui/MediaPages.cpp`
+- **All** (1 connections) — `src/gui/MediaPages.cpp`
+- **Archive** (1 connections) — `src/gui/MediaPages.cpp`
+- **Cartridge** (1 connections) — `src/gui/MediaPages.cpp`
+- **Cd** (1 connections) — `src/gui/MediaPages.cpp`
+- **Floppy** (1 connections) — `src/gui/MediaPages.cpp`
+- **Gemdos** (1 connections) — `src/gui/MediaPages.cpp`
+- **HardDisk** (1 connections) — `src/gui/MediaPages.cpp`
 
 ## Relationships
 
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
+- [Community 751](Community_751.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dmasound_mono_logic.cpp`
+- `src/gui/MediaPages.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 24 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

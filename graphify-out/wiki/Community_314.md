@@ -1,48 +1,63 @@
 # Community 314
 
-> 16 nodes
+> 80 nodes
 
 ## Key Concepts
 
+- **neost_libretro.cpp** (258 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_run()** (34 connections) — `src/libretro/neost_libretro.cpp`
+- **Machine** (18 connections)
+- **applyInput()** (15 connections) — `src/libretro/neost_libretro.cpp`
+- **convertKeyboardForState()** (12 connections) — `src/libretro/neost_libretro.cpp`
 - **size** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **applyKeyboardProcessor()** (11 connections) — `src/libretro/neost_libretro.cpp`
 - **retro_init()** (11 connections) — `src/libretro/neost_libretro.cpp`
 - **systemNeostDir()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **readRuntimeOptions()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **.motorOn()** (7 connections) — `src/io/Fdc.hpp`
+- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
+- **applyPolledKeys()** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **ttNvramFromMachine()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **array** (7 connections)
+- **.setFrameFiberDefault()** (6 connections) — `src/core/Machine.hpp`
 - **orderOptions()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **buildOptions()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_data()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_size()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **Comparer les images** (3 connections) — `docs/STEEM_DIVERGENCES.md`
-- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **Mire de timing** (2 connections) — `docs/STEEM_DIVERGENCES.md`
-- **retro_environment_t** (1 connections)
+- **readIkbdRom()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **updateDriveLeds()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **bootPhase()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **cheatBanks()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 76](Community_76.md) (14 shared connections)
-- [Community 223](Community_223.md) (13 shared connections)
-- [Community 834](Community_834.md) (3 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
-- [Community 711](Community_711.md) (2 shared connections)
-- [Community 245](Community_245.md) (2 shared connections)
-- [Community 329](Community_329.md) (1 shared connections)
-- [Community 145](Community_145.md) (1 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
-- [Community 898](Community_898.md) (1 shared connections)
+- [Community 906](Community_906.md) (70 shared connections)
+- [Community 76](Community_76.md) (53 shared connections)
+- [Community 223](Community_223.md) (41 shared connections)
+- [Community 357](Community_357.md) (22 shared connections)
+- [Community 32](Community_32.md) (15 shared connections)
+- [Community 834](Community_834.md) (14 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
+- [Community 67](Community_67.md) (11 shared connections)
+- [Community 349](Community_349.md) (10 shared connections)
+- [Community 96](Community_96.md) (10 shared connections)
+- [Community 99](Community_99.md) (7 shared connections)
+- [Community 899](Community_899.md) (6 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/STEEM_DIVERGENCES.md`
+- `src/core/Machine.hpp`
+- `src/io/Fdc.hpp`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (94%)
-- INFERRED: 4 (6%)
+- EXTRACTED: 424 (88%)
+- INFERRED: 59 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

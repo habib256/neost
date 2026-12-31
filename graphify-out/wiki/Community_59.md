@@ -1,62 +1,62 @@
 # Community 59
 
-> 56 nodes
+> 72 nodes
 
 ## Key Concepts
 
-- **make_hd_image.py** (26 connections) — `tools/make_hd_image.py`
-- **run_falcon_ide.py** (24 connections) — `tools/run_falcon_ide.py`
-- **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
-- **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
-- **root_sector()** (12 connections) — `tools/make_hd_image.py`
-- **main()** (11 connections) — `tools/run_falcon_ide.py`
-- **fat16_volume()** (10 connections) — `tools/run_falcon_ide.py`
-- **scenarios()** (10 connections) — `tools/run_falcon_state.py`
-- **generate()** (9 connections) — `tools/make_hd_image.py`
-- **main()** (9 connections) — `tools/run_falcon_scsi.py`
-- **part_type()** (8 connections) — `tools/make_hd_image.py`
-- **write_image()** (8 connections) — `tools/make_hd_image.py`
-- **ide_disk()** (8 connections) — `tools/run_falcon_ide.py`
-- **run()** (7 connections) — `tools/make_hd_image.py`
-- **scsi_disk()** (7 connections) — `tools/run_falcon_scsi.py`
-- **find_donor()** (6 connections) — `tools/make_hd_image.py`
-- **probe_donor()** (6 connections) — `tools/make_hd_image.py`
-- **run_batched()** (6 connections) — `tools/make_hd_image.py`
-- **read_fat16_file()** (5 connections) — `tools/make_hd_image.py`
-- **mbr_disk()** (5 connections) — `tools/run_falcon_ide.py`
-- **probed()** (5 connections) — `tools/run_falcon_ide.py`
-- **judge()** (5 connections) — `tools/run_falcon_state.py`
-- **main()** (5 connections) — `tools/run_falcon_state.py`
-- **first_partition_offset()** (4 connections) — `tools/make_hd_image.py`
-- **main()** (4 connections) — `tools/make_hd_image.py`
-- *... and 31 more nodes in this community*
+- **Core** (57 connections) — `tools/libretro_frontend.py`
+- **.load()** (22 connections) — `tools/libretro_frontend.py`
+- **.run()** (22 connections) — `tools/libretro_frontend.py`
+- **sandbox()** (22 connections) — `tools/run_libretro.py`
+- **case_ikbd_real_keyboard()** (17 connections) — `tools/run_libretro.py`
+- **steem()** (15 connections) — `tools/run_steem.py`
+- **case_gemdos_second_instance()** (14 connections) — `tools/run_libretro.py`
+- **.close()** (13 connections) — `tools/libretro_frontend.py`
+- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
+- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
+- **.load_state()** (12 connections) — `tools/libretro_frontend.py`
+- **.save_state()** (12 connections) — `tools/libretro_frontend.py`
+- **case_autostart_state_new_instance()** (12 connections) — `tools/run_libretro.py`
+- **case_gemdos_manual_load_keeps()** (12 connections) — `tools/run_libretro.py`
+- **case_second_instance_media()** (12 connections) — `tools/run_libretro.py`
+- **run_one()** (10 connections) — `tools/libretro_corpus.py`
+- **append_prg()** (10 connections) — `tools/run_libretro.py`
+- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
+- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
+- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
+- **case_gemdos_state_other_player()** (9 connections) — `tools/run_libretro.py`
+- **case_state_other_tos()** (9 connections) — `tools/run_libretro.py`
+- **probe()** (9 connections) — `tools/run_steem.py`
+- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
+- **sysvars()** (7 connections) — `tools/run_libretro.py`
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [Community 546](Community_546.md) (31 shared connections)
-- [Community 51](Community_51.md) (14 shared connections)
-- [Community 23](Community_23.md) (12 shared connections)
-- [Community 222](Community_222.md) (11 shared connections)
-- [Community 204](Community_204.md) (8 shared connections)
-- [Community 318](Community_318.md) (3 shared connections)
-- [Community 172](Community_172.md) (3 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 268](Community_268.md) (2 shared connections)
-- [Community 895](Community_895.md) (1 shared connections)
-- [Community 449](Community_449.md) (1 shared connections)
+- [Community 222](Community_222.md) (26 shared connections)
+- [Community 143](Community_143.md) (16 shared connections)
+- [Community 252](Community_252.md) (11 shared connections)
+- [Community 234](Community_234.md) (9 shared connections)
+- [Community 39](Community_39.md) (9 shared connections)
+- [Community 113](Community_113.md) (7 shared connections)
+- [Community 86](Community_86.md) (6 shared connections)
+- [Community 413](Community_413.md) (6 shared connections)
+- [Community 71](Community_71.md) (5 shared connections)
+- [Community 197](Community_197.md) (4 shared connections)
+- [Community 728](Community_728.md) (2 shared connections)
+- [Community 930](Community_930.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/make_hd_image.py`
-- `tools/run_falcon_ide.py`
-- `tools/run_falcon_scsi.py`
-- `tools/run_falcon_state.py`
+- `tools/libretro_corpus.py`
+- `tools/libretro_frontend.py`
+- `tools/run_libretro.py`
+- `tools/run_steem.py`
 
 ## Audit Trail
 
-- EXTRACTED: 194 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 188 (67%)
+- INFERRED: 92 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

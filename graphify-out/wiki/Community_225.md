@@ -1,6 +1,6 @@
 # Community 225
 
-> 18 nodes
+> 17 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **Disque IDE** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Démarrer jusqu’au bureau** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Lecteur de CD-ROM** (2 connections) — `docs/FALCON_BRINGUP.md`
-- **Sauvegardes d’état** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Ce que montre le banc (2026-12-05)** (1 connections) — `docs/FALCON_BRINGUP.md`
 - **Critères de clôture du premier jalon** (1 connections) — `docs/FALCON_BRINGUP.md`
 - **Diagnostiquer un défaut intermittent dans Lockup** (1 connections) — `docs/FALCON_BRINGUP.md`
@@ -31,9 +30,9 @@
 - [Community 27](Community_27.md) (1 shared connections)
 - [Community 608](Community_608.md) (1 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 613](Community_613.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
 
 ## Source Files
 
@@ -41,8 +40,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 24 (92%)
-- INFERRED: 2 (8%)
+- EXTRACTED: 24 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

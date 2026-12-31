@@ -1,34 +1,41 @@
 # Community 674
 
-> 9 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **archive_total_logic.cpp** (14 connections) — `tests/archive_total_logic.cpp`
-- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
-- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
-- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
-- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
-- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
+- **File** (20 connections) — `src/io/GemdosContent.hpp`
+- **deque** (1 connections)
+- **unordered_set** (1 connections)
 - **vector** (1 connections)
+- **File** (1 connections)
+- **anyDirty** (1 connections) — `src/io/GemdosContent.hpp`
+- **blocks** (1 connections) — `src/io/GemdosContent.hpp`
+- **dirty** (1 connections) — `src/io/GemdosContent.hpp`
+- **known** (1 connections) — `src/io/GemdosContent.hpp`
+- **last** (1 connections) — `src/io/GemdosContent.hpp`
+- **meta** (1 connections) — `src/io/GemdosContent.hpp`
+- **noticed** (1 connections) — `src/io/GemdosContent.hpp`
+- **order** (1 connections) — `src/io/GemdosContent.hpp`
+- **seen** (1 connections) — `src/io/GemdosContent.hpp`
+- **size** (1 connections) — `src/io/GemdosContent.hpp`
+- **sum** (1 connections) — `src/io/GemdosContent.hpp`
+- **used** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 96](Community_96.md) (3 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 714](Community_714.md) (2 shared connections)
+- [Community 897](Community_897.md) (1 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/archive_total_logic.cpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

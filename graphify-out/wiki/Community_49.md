@@ -1,48 +1,66 @@
 # Community 49
 
-> 10 nodes
+> 77 nodes
 
 ## Key Concepts
 
-- **.runTo()** (13 connections) — `src/core/Crossbar.hpp`
-- **Machine::syncDsp()** (9 connections) — `src/core/Machine.cpp`
-- **8. Sonolumineszenz dans le GUI d'un MacBook Air (2026-12-10)** (7 connections) — `docs/PERFORMANCE.md`
-- **.dspCycleAt()** (6 connections) — `src/core/Machine.hpp`
-- **Rattrapage du DSP : ce qui coûtait, ce qui a été allégé (2026-12-10)** (5 connections) — `docs/PERFORMANCE.md`
-- **.nextEvent()** (4 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::notifyNext()** (4 connections) — `src/core/Crossbar.cpp`
-- **Interpréteur du DSP et compilation guidée par profil (2026-12-10)** (3 connections) — `docs/PERFORMANCE.md`
-- **.run()** (2 connections) — `tests/crossbar_logic.cpp`
-- **onNextEvent** (2 connections) — `src/core/Crossbar.hpp`
+- **os** (125 connections)
+- **compare_screenshot.py** (31 connections) — `tools/compare_screenshot.py`
+- **run_cyprian_blitter.py** (27 connections) — `tools/run_cyprian_blitter.py`
+- **stage_web_data.py** (17 connections) — `tools/stage_web_data.py`
+- **zlib** (16 connections)
+- **parse_p6()** (13 connections) — `tools/check_ppm_nonuniform.py`
+- **check_ljbk_mmuupd.py** (12 connections) — `tools/check_ljbk_mmuupd.py`
+- **main()** (11 connections) — `tools/drive_oracle.py`
+- **main()** (11 connections) — `tools/run_cyprian_blitter.py`
+- **stage()** (11 connections) — `tools/stage_web_data.py`
+- **run_printer.py** (11 connections) — `tools/run_printer.py`
+- **compare()** (10 connections) — `tools/compare_screenshot.py`
+- **drive_oracle.py** (10 connections) — `tools/drive_oracle.py`
+- **_load_image()** (9 connections) — `tools/compare_screenshot.py`
+- **photo_report()** (9 connections) — `tools/run_cyprian_blitter.py`
+- **check_ppm_nonuniform.py** (9 connections) — `tools/check_ppm_nonuniform.py`
+- **load_member()** (7 connections) — `tools/run_cyprian_blitter.py`
+- **run()** (6 connections) — `tools/drive_oracle.py`
+- **write_png()** (6 connections) — `tools/run_cyprian_blitter.py`
+- **finalize()** (6 connections) — `tools/stage_web_data.py`
+- **main()** (5 connections) — `tools/check_ljbk_mmuupd.py`
+- **run()** (5 connections) — `tools/check_ljbk_mmuupd.py`
+- **_align_buffer()** (5 connections) — `tools/compare_screenshot.py`
+- **main()** (5 connections) — `tools/compare_screenshot.py`
+- **_read_png()** (5 connections) — `tools/compare_screenshot.py`
+- *... and 52 more nodes in this community*
 
 ## Relationships
 
-- [Community 319](Community_319.md) (5 shared connections)
-- [Community 114](Community_114.md) (5 shared connections)
-- [Community 133](Community_133.md) (4 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 518](Community_518.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 218](Community_218.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
+- [Community 546](Community_546.md) (56 shared connections)
+- [Community 23](Community_23.md) (30 shared connections)
+- [Community 735](Community_735.md) (20 shared connections)
+- [Community 42](Community_42.md) (13 shared connections)
+- [Community 51](Community_51.md) (12 shared connections)
+- [Community 327](Community_327.md) (10 shared connections)
+- [Community 39](Community_39.md) (10 shared connections)
+- [Community 86](Community_86.md) (8 shared connections)
+- [Community 37](Community_37.md) (8 shared connections)
+- [Community 424](Community_424.md) (7 shared connections)
+- [Community 30](Community_30.md) (7 shared connections)
+- [Community 549](Community_549.md) (6 shared connections)
 
 ## Source Files
 
-- `docs/PERFORMANCE.md`
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `tests/crossbar_logic.cpp`
+- `tools/check_compare_titles.py`
+- `tools/check_ljbk_mmuupd.py`
+- `tools/check_ppm_nonuniform.py`
+- `tools/compare_screenshot.py`
+- `tools/drive_oracle.py`
+- `tools/run_cyprian_blitter.py`
+- `tools/run_printer.py`
+- `tools/stage_web_data.py`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (39%)
-- INFERRED: 27 (61%)
+- EXTRACTED: 360 (99%)
+- INFERRED: 3 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

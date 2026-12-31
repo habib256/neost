@@ -16,9 +16,9 @@
 - [Community 17](Community_17.md) (5 shared connections)
 - [Community 464](Community_464.md) (3 shared connections)
 - [Community 98](Community_98.md) (1 shared connections)
-- [Community 834](Community_834.md) (1 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 906](Community_906.md) (1 shared connections)
 
 ## Source Files
 

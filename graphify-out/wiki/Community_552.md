@@ -1,38 +1,48 @@
 # Community 552
 
-> 14 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **Image** (10 connections) — `src/util/WorkstationStarter.hpp`
-- **Index** (9 connections) — `src/util/WorkstationStarter.hpp`
-- **string** (2 connections)
-- **vector** (1 connections)
-- **crc32** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **fvdiSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **mintSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **offset** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **resolution** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **size** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **theme** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **archive** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **archiveSize** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **images** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **Rig** (23 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **live** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 505](Community_505.md) (4 shared connections)
+- [Community 363](Community_363.md) (3 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/WorkstationStarter.hpp`
+- `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 30 (77%)
+- INFERRED: 9 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

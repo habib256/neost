@@ -1,41 +1,51 @@
 # Community 531
 
-> 13 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **makeDisk()** (9 connections) — `src/util/SpectrumDisk.cpp`
-- **SpectrumDisk.cpp** (8 connections) — `src/util/SpectrumDisk.cpp`
-- **make_disk.cpp** (5 connections) — `tools/paint512/make_disk.cpp`
-- **SpectrumDisk.hpp** (4 connections) — `src/util/SpectrumDisk.hpp`
-- **clusterOffset()** (3 connections) — `src/util/SpectrumDisk.cpp`
-- **putLe16()** (3 connections) — `src/util/SpectrumDisk.cpp`
-- **setEntry()** (3 connections) — `src/util/SpectrumDisk.cpp`
-- **main()** (3 connections) — `tools/paint512/make_disk.cpp`
-- **setFat()** (2 connections) — `src/util/SpectrumDisk.cpp`
-- **iostream** (2 connections)
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **Picture** (1 connections)
+- **Rig** (26 connections) — `tests/fdc_media_change_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_media_change_logic.cpp`
+- **.data()** (5 connections) — `tests/fdc_media_change_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_media_change_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_media_change_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_media_change_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_media_change_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_media_change_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_media_change_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **live** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_media_change_logic.cpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 150](Community_150.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
-- [Community 679](Community_679.md) (1 shared connections)
+- [Community 505](Community_505.md) (4 shared connections)
+- [Community 363](Community_363.md) (3 shared connections)
+- [Community 382](Community_382.md) (2 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/SpectrumDisk.cpp`
-- `src/util/SpectrumDisk.hpp`
-- `tools/paint512/make_disk.cpp`
+- `tests/fdc_media_change_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (89%)
-- INFERRED: 3 (11%)
+- EXTRACTED: 35 (80%)
+- INFERRED: 9 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

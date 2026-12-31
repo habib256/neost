@@ -1,41 +1,59 @@
 # Community 392
 
-> 15 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **RomProbe.cpp** (13 connections) — `src/util/RomProbe.cpp`
-- **classifyPositional()** (6 connections) — `src/util/RomProbe.cpp`
-- **Positional** (5 connections) — `src/util/RomProbe.hpp`
-- **looksLikeTosHeader()** (5 connections) — `src/util/RomProbe.cpp`
-- **looksLikeTosRom()** (5 connections) — `src/util/RomProbe.cpp`
-- **isFloppyImageName()** (4 connections) — `src/util/RomProbe.cpp`
-- **tosRomSize()** (4 connections) — `src/util/RomProbe.cpp`
-- **string** (4 connections)
-- **isFloppyImageExtension()** (3 connections) — `src/util/RomProbe.cpp`
-- **tosHeader()** (2 connections) — `src/util/RomProbe.cpp`
-- **uintmax_t** (2 connections)
-- **string_view** (1 connections)
-- **Floppy** (1 connections) — `src/util/RomProbe.hpp`
-- **Invalid** (1 connections) — `src/util/RomProbe.hpp`
-- **Rom** (1 connections) — `src/util/RomProbe.hpp`
+- **Fpu.cpp** (36 connections) — `src/io/Fpu.cpp`
+- **.command()** (17 connections) — `src/io/Fpu.hpp`
+- **Ext** (14 connections) — `src/io/Fpu.hpp`
+- **.genOp()** (14 connections) — `src/io/Fpu.hpp`
+- **.encodeFmt()** (10 connections) — `src/io/Fpu.hpp`
+- **.decodeFmt()** (9 connections) — `src/io/Fpu.hpp`
+- **.completeInput()** (8 connections) — `src/io/Fpu.hpp`
+- **.sfFold()** (8 connections) — `src/io/Fpu.hpp`
+- **.checkException()** (7 connections) — `src/io/Fpu.hpp`
+- **.sfStatus()** (7 connections) — `src/io/Fpu.hpp`
+- **.armOut()** (6 connections) — `src/io/Fpu.hpp`
+- **.startMoveOut()** (6 connections) — `src/io/Fpu.hpp`
+- **.dToExt()** (5 connections) — `src/io/Fpu.hpp`
+- **.romConstant()** (5 connections) — `src/io/Fpu.hpp`
+- **.setCC()** (5 connections) — `src/io/Fpu.hpp`
+- **.toE()** (5 connections) — `src/io/Fpu.hpp`
+- **.fmtLen()** (4 connections) — `src/io/Fpu.hpp`
+- **.toF()** (4 connections) — `src/io/Fpu.hpp`
+- **get32()** (4 connections) — `src/io/Fpu.cpp`
+- **put32()** (4 connections) — `src/io/Fpu.cpp`
+- **11. FPU 68881 — opérations et conversions (actualisé le 2026-10-18)** (4 connections) — `docs/HATARI_MAPPING.md`
+- **.condition()** (3 connections) — `src/io/Fpu.hpp`
+- **.extToD()** (3 connections) — `src/io/Fpu.hpp`
+- **get64()** (3 connections) — `src/io/Fpu.cpp`
+- **put64()** (3 connections) — `src/io/Fpu.cpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 96](Community_96.md) (2 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 153](Community_153.md) (24 shared connections)
+- [Community 588](Community_588.md) (11 shared connections)
+- [Community 15](Community_15.md) (5 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/RomProbe.cpp`
-- `src/util/RomProbe.hpp`
+- `docs/HATARI_MAPPING.md`
+- `src/io/Fpu.cpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 85 (69%)
+- INFERRED: 39 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

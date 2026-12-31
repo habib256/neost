@@ -1,26 +1,36 @@
 # Community 833
 
-> 5 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **retro_fastforwarding_override** (5 connections) — `src/libretro/libretro.h`
-- **fastforward** (1 connections) — `src/libretro/libretro.h`
-- **inhibit_toggle** (1 connections) — `src/libretro/libretro.h`
-- **notification** (1 connections) — `src/libretro/libretro.h`
-- **ratio** (1 connections) — `src/libretro/libretro.h`
+- **case_ikbd_real_mouse()** (8 connections) — `tools/run_libretro.py`
+- **case_ikbd_state_modes()** (7 connections) — `tools/run_libretro.py`
+- **put_ikbd_rom()** (7 connections) — `tools/run_libretro.py`
+- **ikbd_rom()** (6 connections) — `tools/run_libretro.py`
+- **case_ikbd_netplay()** (5 connections) — `tools/run_libretro.py`
+- **moved()** (1 connections) — `tools/run_libretro.py`
+- **white()** (1 connections) — `tools/run_libretro.py`
+- **follow()** (1 connections) — `tools/run_libretro.py`
+- **Pose la ROM dans system/neost du bac à sable (créé par sandbox).** (1 connections) — `tools/run_libretro.py`
+- **Vrai 6301 : la souris relative déplace le pointeur GEM (image changée), rejouée…** (1 connections) — `tools/run_libretro.py`
+- **États et changement de mode : l'état du vrai 6301 est dans l'état sauvegardé…** (1 connections) — `tools/run_libretro.py`
+- **Netplay : l'hôte joue avec le vrai 6301 ; l'invité, réglé en simulé mais avec…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 222](Community_222.md) (9 shared connections)
+- [Community 234](Community_234.md) (2 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 27 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

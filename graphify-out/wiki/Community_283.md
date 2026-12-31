@@ -14,6 +14,7 @@
 - **.write8()** (11 connections) — `src/io/Rtc.hpp`
 - **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
 - **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
+- **.serialize()** (10 connections) — `src/io/Rtc.hpp`
 - **.setClock()** (10 connections) — `src/io/Rtc.hpp`
 - **.advanceSeconds()** (9 connections) — `src/io/Rtc.hpp`
 - **DateTime** (8 connections) — `src/io/Rtc.hpp`
@@ -28,28 +29,25 @@
 - **.setHour24()** (6 connections) — `src/io/Rtc.hpp`
 - **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
 - **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.catchUp()** (5 connections) — `src/io/Rtc.hpp`
 - *... and 62 more nodes in this community*
 
 ## Relationships
 
-- [Community 899](Community_899.md) (16 shared connections)
+- [Community 136](Community_136.md) (13 shared connections)
 - [Community 9](Community_9.md) (13 shared connections)
-- [Community 136](Community_136.md) (10 shared connections)
+- [Community 349](Community_349.md) (8 shared connections)
 - [Community 593](Community_593.md) (8 shared connections)
-- [Community 124](Community_124.md) (7 shared connections)
-- [Community 292](Community_292.md) (6 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 418](Community_418.md) (3 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 472](Community_472.md) (2 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
+- [Community 899](Community_899.md) (7 shared connections)
+- [Community 212](Community_212.md) (3 shared connections)
+- [Community 760](Community_760.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 677](Community_677.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 382](Community_382.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Machine.cpp`
 - `src/io/Rtc.cpp`
 - `src/io/Rtc.hpp`
 - `src/io/TtRtc.cpp`
@@ -62,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 154 (62%)
-- INFERRED: 95 (38%)
+- EXTRACTED: 151 (61%)
+- INFERRED: 95 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

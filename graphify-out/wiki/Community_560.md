@@ -1,51 +1,43 @@
 # Community 560
 
-> 33 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Bench** (17 connections) — `tools/libretro_bench.py`
-- **worker()** (17 connections) — `tools/libretro_bench.py`
-- **light_core_class()** (12 connections) — `tools/libretro_bench.py`
-- **.states()** (10 connections) — `tools/libretro_bench.py`
-- **.run()** (7 connections) — `tools/libretro_bench.py`
-- **.wait_drive_quiet()** (6 connections) — `tools/libretro_bench.py`
-- **timed()** (6 connections) — `tools/libretro_bench.py`
-- **.frames()** (5 connections) — `tools/libretro_bench.py`
-- **.put()** (5 connections) — `tools/libretro_bench.py`
-- **.serialize()** (5 connections) — `tools/libretro_bench.py`
-- **.wait_title()** (5 connections) — `tools/libretro_bench.py`
-- **.runahead()** (4 connections) — `tools/libretro_bench.py`
-- **.wait_desktop()** (4 connections) — `tools/libretro_bench.py`
-- **.ensure_buffer()** (3 connections) — `tools/libretro_bench.py`
-- **.led()** (3 connections) — `tools/libretro_bench.py`
-- **.unserialize()** (3 connections) — `tools/libretro_bench.py`
-- **_env()** (3 connections) — `tools/libretro_bench.py`
-- **.__init__()** (2 connections) — `tools/libretro_bench.py`
-- **__init__()** (2 connections) — `tools/libretro_bench.py`
-- **rss_peak()** (2 connections) — `tools/libretro_bench.py`
-- **_audio()** (1 connections) — `tools/libretro_bench.py`
-- **frame_digest()** (1 connections) — `tools/libretro_bench.py`
-- **_input()** (1 connections) — `tools/libretro_bench.py`
-- **pixels()** (1 connections) — `tools/libretro_bench.py`
-- **_video()** (1 connections) — `tools/libretro_bench.py`
-- *... and 8 more nodes in this community*
+- **Sector** (22 connections) — `src/io/StxImage.hpp`
+- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
+- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
+- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
+- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **pData** (1 connections) — `src/io/StxImage.hpp`
+- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
+- **pTiming** (1 connections) — `src/io/StxImage.hpp`
+- **readTime** (1 connections) — `src/io/StxImage.hpp`
+- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
+- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
+- **sttDataLength** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 39](Community_39.md) (13 shared connections)
-- [Community 222](Community_222.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 449](Community_449.md) (1 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_bench.py`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 66 (88%)
-- INFERRED: 9 (12%)
+- EXTRACTED: 22 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

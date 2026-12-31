@@ -1,11 +1,12 @@
 # Community 224
 
-> 18 nodes
+> 20 nodes
 
 ## Key Concepts
 
 - **check_fat12()** (17 connections) — `tools/check_disk_assets.py`
 - **Fat12Cases** (14 connections) — `tools/check_fat12_structure.py`
+- **check_fat12_structure.py** (6 connections) — `tools/check_fat12_structure.py`
 - **.fat()** (3 connections) — `tools/check_fat12_structure.py`
 - **.test_multicluster_directory()** (3 connections) — `tools/check_fat12_structure.py`
 - **.test_orphan()** (3 connections) — `tools/check_fat12_structure.py`
@@ -22,12 +23,13 @@
 - **.test_wrong_parent()** (2 connections) — `tools/check_fat12_structure.py`
 - **.test_wrong_self()** (2 connections) — `tools/check_fat12_structure.py`
 - **Contrôles structurels d'une disquette FAT12 720 Ko (offsets DOS = Atari).** (1 connections) — `tools/check_disk_assets.py`
+- **Régressions structurelles sur des copies en mémoire de la disquette livrée.** (1 connections) — `tools/check_fat12_structure.py`
 
 ## Relationships
 
-- [Community 549](Community_549.md) (2 shared connections)
-- [Community 546](Community_546.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
+- [Community 546](Community_546.md) (3 shared connections)
+- [Community 735](Community_735.md) (2 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
@@ -36,7 +38,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
+- EXTRACTED: 39 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

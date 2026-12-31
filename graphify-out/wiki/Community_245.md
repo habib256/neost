@@ -1,57 +1,56 @@
 # Community 245
 
-> 19 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **optionValue()** (25 connections) — `src/libretro/neost_libretro.cpp`
-- **applyLiveOptions()** (24 connections) — `src/libretro/neost_libretro.cpp`
-- **.setWriteOverlay()** (9 connections) — `src/io/Acsi.hpp`
-- **readRuntimeOptions()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **.setOverlayOrigin()** (8 connections) — `src/io/Acsi.hpp`
-- **.Tt()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **falconOutputOption()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **loadDriveSounds()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **updateHostKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **.setOverlayOrigin()** (4 connections) — `src/io/Ncr5380.hpp`
-- **.setWriteOverlay()** (4 connections) — `src/io/Ncr5380.hpp`
-- **unsignedOption()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **.setAcsiOverlayOrigin()** (3 connections) — `src/io/Fdc.hpp`
-- **.setAcsiWriteOverlay()** (3 connections) — `src/io/Fdc.hpp`
-- **contentWritesInPlace()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **.setWriteOverlay()** (2 connections) — `src/io/FalconIde.hpp`
-- **.diskHostWriteBack()** (2 connections) — `src/io/Fdc.hpp`
-- **.hostWriteBack()** (2 connections) — `src/io/Fdc.hpp`
-- **string** (2 connections)
+- **run_fat32.py** (25 connections) — `tools/run_fat32.py`
+- **Asm** (12 connections) — `tools/steem_timing.py`
+- **main()** (11 connections) — `tools/run_fat32.py`
+- **test_program()** (9 connections) — `tools/run_fat32.py`
+- **build_disk()** (7 connections) — `tools/run_fat32.py`
+- **mtools()** (7 connections) — `tools/run_fat32.py`
+- **driver()** (6 connections) — `tools/run_fat32.py`
+- **fsck()** (5 connections) — `tools/run_fat32.py`
+- **prg()** (5 connections) — `tools/run_fat32.py`
+- **run()** (4 connections) — `tools/run_fat32.py`
+- **skip()** (4 connections) — `tools/run_fat32.py`
+- **.w()** (4 connections) — `tools/steem_timing.py`
+- **child_program()** (3 connections) — `tools/run_fat32.py`
+- **mbr()** (3 connections) — `tools/run_fat32.py`
+- **put()** (3 connections) — `tools/run_fat32.py`
+- **read_back()** (3 connections) — `tools/run_fat32.py`
+- **string()** (3 connections) — `tools/run_fat32.py`
+- **.pcrel()** (3 connections) — `tools/steem_timing.py`
+- **.short()** (3 connections) — `tools/steem_timing.py`
+- **timing_program()** (3 connections) — `tools/steem_timing.py`
+- **path()** (2 connections) — `tools/run_fat32.py`
+- **say()** (2 connections) — `tools/run_fat32.py`
+- **.dbra()** (2 connections) — `tools/steem_timing.py`
+- **check()** (1 connections) — `tools/run_fat32.py`
+- **.finish()** (1 connections) — `tools/steem_timing.py`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 76](Community_76.md) (18 shared connections)
-- [Community 223](Community_223.md) (16 shared connections)
-- [Community 103](Community_103.md) (7 shared connections)
-- [Community 711](Community_711.md) (7 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 834](Community_834.md) (3 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 247](Community_247.md) (2 shared connections)
-- [Community 548](Community_548.md) (2 shared connections)
-- [Community 314](Community_314.md) (2 shared connections)
-- [Community 145](Community_145.md) (2 shared connections)
+- [Community 546](Community_546.md) (7 shared connections)
+- [Community 735](Community_735.md) (4 shared connections)
+- [Community 23](Community_23.md) (4 shared connections)
+- [Community 252](Community_252.md) (3 shared connections)
+- [Community 42](Community_42.md) (3 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Acsi.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/libretro/neost_libretro.cpp`
-- `tests/tt_scsi_overlay_logic.cpp`
+- `tools/run_fat32.py`
+- `tools/steem_timing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (73%)
-- INFERRED: 28 (27%)
+- EXTRACTED: 82 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

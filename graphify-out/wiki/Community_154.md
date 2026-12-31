@@ -1,48 +1,62 @@
 # Community 154
 
-> 22 nodes
+> 46 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **live** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **AppConfig.cpp** (53 connections) — `src/gui/AppConfig.cpp`
+- **parseConfigLine()** (32 connections) — `src/gui/AppConfig.cpp`
+- **string** (30 connections)
+- **testConfigParser()** (16 connections) — `tests/selftest_logic.cpp`
+- **writeConfigKeys()** (15 connections) — `src/gui/AppConfig.cpp`
+- **cfgPath()** (12 connections) — `src/gui/AppConfig.cpp`
+- **writeConfigAtomic()** (11 connections) — `src/gui/AppConfig.cpp`
+- **trimConfigLine()** (9 connections) — `src/gui/AppConfig.cpp`
+- **loadProfileInto()** (8 connections) — `src/gui/AppConfig.cpp`
+- **testConfigWriteCreatesDir()** (8 connections) — `tests/selftest_logic.cpp`
+- **configFloat()** (7 connections) — `src/gui/AppConfig.cpp`
+- **loadStateSetup()** (7 connections) — `src/gui/AppConfig.cpp`
+- **loadConfig()** (6 connections) — `src/gui/AppConfig.cpp`
+- **parseRtcConfig()** (6 connections) — `src/gui/AppConfig.cpp`
+- **saveProfile()** (6 connections) — `src/gui/AppConfig.cpp`
+- **stateSetupText()** (6 connections) — `src/gui/AppConfig.cpp`
+- **Profils de réglages nommés (2026-08-10)** (6 connections) — `CHANGELOG.md`
+- **completeNumber()** (5 connections) — `src/gui/AppConfig.cpp`
+- **configDecimal()** (5 connections) — `src/gui/AppConfig.cpp`
+- **mixGain()** (5 connections) — `src/gui/AppConfig.cpp`
+- **parseChannelMask()** (5 connections) — `src/gui/AppConfig.cpp`
+- **configInt()** (4 connections) — `src/gui/AppConfig.cpp`
+- **crtF()** (4 connections) — `src/gui/AppConfig.cpp`
+- **decodeRecords()** (4 connections) — `src/gui/AppConfig.cpp`
+- **formatChannelMask()** (4 connections) — `src/gui/AppConfig.cpp`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 363](Community_363.md) (5 shared connections)
-- [Community 505](Community_505.md) (3 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 756](Community_756.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 9](Community_9.md) (18 shared connections)
+- [Community 21](Community_21.md) (11 shared connections)
+- [Community 67](Community_67.md) (10 shared connections)
+- [Community 541](Community_541.md) (8 shared connections)
+- [Community 130](Community_130.md) (6 shared connections)
+- [Community 418](Community_418.md) (4 shared connections)
+- [Community 96](Community_96.md) (4 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 177](Community_177.md) (2 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
+- [Community 286](Community_286.md) (2 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/fdc_track_id_location_logic.cpp`
+- `CHANGELOG.md`
+- `src/gui/AppConfig.cpp`
+- `src/gui/AppConfig.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 146 (69%)
+- INFERRED: 67 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

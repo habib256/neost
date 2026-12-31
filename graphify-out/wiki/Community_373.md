@@ -1,6 +1,6 @@
 # Community 373
 
-> 29 nodes
+> 31 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,9 @@
 - **.init()** (7 connections) — `src/audio/DriveSound.hpp`
 - **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
 - **.shutdown()** (4 connections) — `src/audio/DriveSound.hpp`
-- **.setEnabled()** (4 connections) — `src/audio/DriveSound.hpp`
+- **.setGain()** (2 connections) — `src/audio/DriveSound.hpp`
+- **.setMotor()** (2 connections) — `src/audio/DriveSound.hpp`
+- **.setSpeed()** (2 connections) — `src/audio/DriveSound.hpp`
 - **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
 - **.~DriveSound()** (2 connections) — `src/audio/DriveSound.hpp`
 - **.DriveSound()** (1 connections) — `src/audio/DriveSound.hpp`
@@ -27,21 +29,20 @@
 - **read_** (1 connections) — `src/audio/DriveSound.hpp`
 - **silent_** (1 connections) — `src/audio/DriveSound.hpp`
 - **speed_** (1 connections) — `src/audio/DriveSound.hpp`
-- **write_** (1 connections) — `src/audio/DriveSound.hpp`
-- **Index** (1 connections) — `src/io/Fdc.hpp`
-- *... and 4 more nodes in this community*
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (7 shared connections)
+- [Community 177](Community_177.md) (5 shared connections)
 - [Community 48](Community_48.md) (4 shared connections)
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 418](Community_418.md) (3 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 154](Community_154.md) (1 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
 - [Community 434](Community_434.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 

@@ -1,32 +1,36 @@
 # Community 782
 
-> 8 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
-- **w()** (4 connections) — `tools/make_poll_entry_test.py`
-- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
-- **bra_s()** (2 connections) — `tools/make_poll_entry_test.py`
-- **l()** (2 connections) — `tools/make_poll_entry_test.py`
-- **label()** (2 connections) — `tools/make_poll_entry_test.py`
-- **wsum()** (2 connections) — `tools/make_poll_entry_test.py`
+- **Key** (15 connections) — `src/gui/DebuggerKeys.hpp`
+- **A** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Down** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **F5** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **F7** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **F8** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **G** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Left** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **PageDown** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **PageUp** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Right** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Space** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Tab** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Up** (1 connections) — `src/gui/DebuggerKeys.hpp`
 
 ## Relationships
 
-- [Community 100](Community_100.md) (4 shared connections)
-- [Community 51](Community_51.md) (4 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 333](Community_333.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/make_poll_entry_test.py`
+- `src/gui/DebuggerKeys.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

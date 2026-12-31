@@ -1,33 +1,39 @@
 # Community 636
 
-> 10 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Why** (7 connections) — `src/core/BeamInspect.hpp`
-- **RunStop** (5 connections) — `src/core/BeamInspect.hpp`
-- **runStopName()** (2 connections) — `src/core/BeamInspect.cpp`
-- **string** (1 connections)
-- **reason** (1 connections) — `src/core/BeamInspect.hpp`
-- **Breakpoint** (1 connections) — `src/core/BeamInspect.hpp`
-- **DspBreakpoint** (1 connections) — `src/core/BeamInspect.hpp`
-- **None** (1 connections) — `src/core/BeamInspect.hpp`
-- **Parked** (1 connections) — `src/core/BeamInspect.hpp`
-- **Reached** (1 connections) — `src/core/BeamInspect.hpp`
+- **Options** (18 connections) — `src/core/HeatMapView.hpp`
+- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
+- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
+- **fadeFrames** (1 connections) — `src/core/HeatMapView.hpp`
+- **fill** (1 connections) — `src/core/HeatMapView.hpp`
+- **glow** (1 connections) — `src/core/HeatMapView.hpp`
+- **inspector** (1 connections) — `src/core/HeatMapView.hpp`
+- **minimap** (1 connections) — `src/core/HeatMapView.hpp`
+- **regions** (1 connections) — `src/core/HeatMapView.hpp`
+- **rowCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **show** (1 connections) — `src/core/HeatMapView.hpp`
+- **showCartIo** (1 connections) — `src/core/HeatMapView.hpp`
+- **showRom** (1 connections) — `src/core/HeatMapView.hpp`
+- **showTtRam** (1 connections) — `src/core/HeatMapView.hpp`
+- **stRamBanks** (1 connections) — `src/core/HeatMapView.hpp`
+- **symbols** (1 connections) — `src/core/HeatMapView.hpp`
+- **trail** (1 connections) — `src/core/HeatMapView.hpp`
+- **video** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 410](Community_410.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
-- `src/core/BeamInspect.hpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 18 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,44 +1,55 @@
 # Community 499
 
-> 13 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **FpuFrameType** (9 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **FPU.h** (9 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **FPUModel** (7 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **FpuFormats.h** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.getModel()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **BUSY** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **IDLE** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **NULL_FRAME** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **UNIMP** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **M68040** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **M68881** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **M68882** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **UsbDevice.cpp** (24 connections) — `src/io/UsbDevice.cpp`
+- **.bulk()** (8 connections) — `src/io/UsbDevice.hpp`
+- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
+- **.attach()** (5 connections) — `src/io/UsbDevice.hpp`
+- **.report()** (5 connections) — `src/io/UsbDevice.hpp`
+- **.transfer()** (5 connections) — `src/io/UsbDevice.hpp`
+- **.descriptor()** (4 connections) — `src/io/UsbDevice.hpp`
+- **.scsi()** (4 connections) — `src/io/UsbDevice.hpp`
+- **UsbDevice::setup()** (4 connections) — `src/io/UsbDevice.cpp`
+- **.control()** (3 connections) — `src/io/UsbDevice.hpp`
+- **le16()** (3 connections) — `src/io/UsbDevice.cpp`
+- **le32()** (3 connections) — `src/io/UsbDevice.cpp`
+- **Result** (3 connections)
+- **.keyEvent()** (2 connections) — `src/io/UsbDevice.hpp`
+- **.mouseEvent()** (2 connections) — `src/io/UsbDevice.hpp`
+- **UsbDevice::reset()** (2 connections) — `src/io/UsbDevice.cpp`
+- **UsbDevice::tick()** (2 connections) — `src/io/UsbDevice.cpp`
+- **be32()** (2 connections) — `src/io/UsbDevice.cpp`
+- **put32()** (2 connections) — `src/io/UsbDevice.cpp`
+- **string** (2 connections)
+- **vector** (2 connections)
+- **Kind** (2 connections)
+- **UsbDevice::~UsbDevice()** (1 connections) — `src/io/UsbDevice.cpp`
 
 ## Relationships
 
-- [Community 63](Community_63.md) (7 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 597](Community_597.md) (1 shared connections)
+- [Community 22](Community_22.md) (12 shared connections)
+- [Community 147](Community_147.md) (2 shared connections)
+- [Community 69](Community_69.md) (2 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
-- [Community 411](Community_411.md) (1 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
-- [Community 656](Community_656.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
-- `extern/moira/Moira/FPU/FpuFormats.h`
+- `src/io/UsbDevice.cpp`
+- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 53 (88%)
+- INFERRED: 7 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

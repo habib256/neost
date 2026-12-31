@@ -1,30 +1,40 @@
 # Community 823
 
-> 4 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **resetReply()** (7 connections) — `tests/ikbd_reset_window_logic.cpp`
-- **testIkbdResetWindow()** (3 connections) — `tests/ikbd_reset_window_logic.cpp`
-- **string** (1 connections)
-- **Machine** (1 connections)
+- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
+- **.hostRxPending()** (5 connections) — `src/io/Mfp.hpp`
+- **.serialBaud()** (4 connections) — `src/io/Mfp.hpp`
+- **Mfp** (3 connections)
+- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
+- **.rxRoom()** (2 connections) — `src/net/HayesModem.cpp`
+- **.baud()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
+- **size_t** (2 connections)
+- **lines_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 96](Community_96.md) (2 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 787](Community_787.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 505](Community_505.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 290](Community_290.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 509](Community_509.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_reset_window_logic.cpp`
+- `src/io/Mfp.hpp`
+- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (56%)
-- INFERRED: 4 (44%)
+- EXTRACTED: 16 (64%)
+- INFERRED: 9 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

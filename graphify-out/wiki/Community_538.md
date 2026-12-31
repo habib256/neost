@@ -1,10 +1,13 @@
 # Community 538
 
-> 12 nodes
+> 15 nodes
 
 ## Key Concepts
 
 - **Parser** (13 connections) — `src/audio/MidiMessageParser.hpp`
+- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
+- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
+- **dataBytesFor()** (3 connections) — `src/audio/MidiMessageParser.hpp`
 - **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
 - **size_t** (1 connections)
 - **vector** (1 connections)
@@ -19,18 +22,23 @@
 
 ## Relationships
 
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 206](Community_206.md) (3 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 - [Community 93](Community_93.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 938](Community_938.md) (1 shared connections)
 
 ## Source Files
 
+- `src/audio/GmSynth.cpp`
 - `src/audio/MidiMessageParser.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 19 (76%)
+- INFERRED: 6 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

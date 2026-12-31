@@ -1,34 +1,39 @@
 # Community 720
 
-> 7 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **.startWorkstationProfile()** (15 connections) — `src/gui/App.hpp`
-- **.confirmTrackLoss()** (3 connections) — `src/gui/App.hpp`
-- **.applyConfig()** (2 connections) — `src/gui/App.hpp`
-- **.applyPeripherals()** (2 connections) — `src/gui/App.hpp`
-- **.midiOutApply()** (2 connections) — `src/gui/App.hpp`
-- **.workstationBootBegin()** (2 connections) — `src/gui/App.hpp`
-- **path** (2 connections)
+- **ppm_flicker.py** (8 connections) — `tools/ppm_flicker.py`
+- **flicker()** (7 connections) — `tools/ppm_flicker.py`
+- **PpmCases** (6 connections) — `tools/check_shell_tools.py`
+- **ppm()** (4 connections) — `tools/check_shell_tools.py`
+- **.frames()** (4 connections) — `tools/check_shell_tools.py`
+- **.test_missing_frames_and_sizes()** (4 connections) — `tools/check_shell_tools.py`
+- **.test_small_change_is_flicker()** (4 connections) — `tools/check_shell_tools.py`
+- **.test_exit_codes()** (3 connections) — `tools/check_shell_tools.py`
+- **changed_pixels()** (3 connections) — `tools/ppm_flicker.py`
+- **read_ppm()** (3 connections) — `tools/ppm_flicker.py`
+- **main()** (2 connections) — `tools/ppm_flicker.py`
+- **.setUp()** (1 connections) — `tools/check_shell_tools.py`
+- **(largeur, hauteur, octets RVB) d'un PPM binaire 8 bits, ou ValueError.** (1 connections) — `tools/ppm_flicker.py`
+- **Compte les pixels qui changent entre captures PPM consécutives (flicker). Usage…** (1 connections) — `tools/ppm_flicker.py`
+- **Nombre de pixels différents, ou None si les deux images n'ont pas la même…** (1 connections) — `tools/ppm_flicker.py`
+- **(paires comparées, [(trame avant, trame après, pixels)]) sur les trames…** (1 connections) — `tools/ppm_flicker.py`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (6 shared connections)
-- [Community 418](Community_418.md) (5 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
-- [Community 683](Community_683.md) (1 shared connections)
+- [Community 23](Community_23.md) (5 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `tools/check_shell_tools.py`
+- `tools/ppm_flicker.py`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (50%)
-- INFERRED: 11 (50%)
+- EXTRACTED: 29 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

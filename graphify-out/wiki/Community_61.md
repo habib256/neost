@@ -1,66 +1,78 @@
 # Community 61
 
-> 45 nodes
+> 70 nodes
 
 ## Key Concepts
 
-- **Panels.cpp** (30 connections) — `src/gui/Panels.cpp`
-- **showPanel()** (14 connections) — `src/gui/Panels.cpp`
-- **App** (14 connections)
+- **drawConfigWindow()** (54 connections) — `src/gui/ConfigWindow.cpp`
+- **drawDesktopChrome()** (34 connections) — `src/gui/AppLoop.cpp`
+- **drawStatusBar()** (26 connections) — `src/gui/AppLoop.cpp`
+- **machineName()** (23 connections) — `src/core/MachineType.hpp`
+- **.wakestate()** (19 connections) — `src/core/Shifter.hpp`
+- **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
+- **present()** (16 connections) — `src/gui/LevelsWindow.cpp`
+- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
+- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
+- **machineHasWakeState()** (13 connections) — `src/core/MachineType.hpp`
 - **centerOnce()** (11 connections) — `src/gui/UiCommon.cpp`
-- **Panel** (10 connections) — `src/gui/Panels.hpp`
-- **applyLayout()** (10 connections) — `src/gui/Panels.cpp`
-- **startUserLayouts()** (10 connections) — `src/gui/Panels.cpp`
-- **applyUserLayout()** (8 connections) — `src/gui/Panels.cpp`
-- **captureLayout()** (8 connections) — `src/gui/Panels.cpp`
-- **layoutMenuItems()** (8 connections) — `src/gui/Panels.cpp`
-- **openExtraView()** (8 connections) — `src/gui/Panels.cpp`
-- **saveUserLayout()** (8 connections) — `src/gui/Panels.cpp`
-- **.dasmViewOpen()** (7 connections) — `src/gui/App.hpp`
-- **.memViewOpen()** (7 connections) — `src/gui/App.hpp`
-- **deleteUserLayout()** (7 connections) — `src/gui/Panels.cpp`
-- **previousLayout()** (7 connections) — `src/gui/Panels.cpp`
-- **userLayoutNames()** (7 connections) — `src/gui/Panels.cpp`
-- **drawWelcomeWindow()** (7 connections) — `src/gui/WelcomeWindow.cpp`
-- **drawLayoutDialogs()** (6 connections) — `src/gui/Panels.cpp`
-- **rememberCurrent()** (6 connections) — `src/gui/Panels.cpp`
-- **drawAboutWindow()** (5 connections) — `src/gui/HelpWindows.cpp`
-- **.available()** (4 connections) — `src/gui/UserLayouts.hpp`
-- **drawShortcutsWindow()** (4 connections) — `src/gui/HelpWindows.cpp`
-- **drawThanksWindow()** (4 connections) — `src/gui/HelpWindows.cpp`
-- **collectMessages()** (4 connections) — `src/gui/MessagesWindow.cpp`
-- *... and 20 more nodes in this community*
+- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
+- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
+- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
+- **scanRoms()** (10 connections) — `src/gui/ConfigWindow.cpp`
+- **machineSummary()** (10 connections) — `src/gui/MachineSummary.hpp`
+- **size_t** (10 connections)
+- **string** (10 connections)
+- **.active()** (9 connections) — `src/io/GemdosHd.hpp`
+- **tosUnsupportedMachine()** (9 connections) — `src/core/MachineType.hpp`
+- **tosPaths()** (9 connections) — `src/gui/ConfigWindow.cpp`
+- **pickTosForMachine()** (8 connections) — `src/gui/App.cpp`
+- **machineLabel()** (8 connections) — `src/gui/ConfigWindow.cpp`
+- **pickMachineForRom()** (8 connections) — `src/gui/ConfigWindow.cpp`
+- **4. Ce qui RESTE — l'angle « précision cycle »** (8 connections) — `docs/CYCLE_ACCURACY.md`
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (27 shared connections)
-- [Community 67](Community_67.md) (17 shared connections)
-- [Community 160](Community_160.md) (11 shared connections)
-- [Community 98](Community_98.md) (5 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 216](Community_216.md) (2 shared connections)
-- [Community 418](Community_418.md) (2 shared connections)
-- [Community 679](Community_679.md) (2 shared connections)
-- [Community 177](Community_177.md) (2 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 304](Community_304.md) (1 shared connections)
+- [Community 67](Community_67.md) (43 shared connections)
+- [Community 541](Community_541.md) (31 shared connections)
+- [Community 14](Community_14.md) (22 shared connections)
+- [Community 906](Community_906.md) (17 shared connections)
+- [Community 41](Community_41.md) (16 shared connections)
+- [Community 177](Community_177.md) (13 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
+- [Community 36](Community_36.md) (10 shared connections)
+- [Community 160](Community_160.md) (9 shared connections)
+- [Community 613](Community_613.md) (9 shared connections)
+- [Community 418](Community_418.md) (8 shared connections)
+- [Community 9](Community_9.md) (7 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `docs/CYCLE_ACCURACY.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/HYPOTHESES_ST.md`
+- `src/audio/MidiOutHost.cpp`
+- `src/core/Bus.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Shifter.hpp`
+- `src/gui/App.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/ConfigWindow.cpp`
 - `src/gui/HelpWindows.cpp`
+- `src/gui/LevelsWindow.cpp`
+- `src/gui/MachineSummary.hpp`
 - `src/gui/MessagesWindow.cpp`
-- `src/gui/Panels.cpp`
-- `src/gui/Panels.hpp`
+- `src/gui/StScreenView.cpp`
 - `src/gui/UiCommon.cpp`
-- `src/gui/UserLayouts.hpp`
+- `src/gui/VideoRecorder.hpp`
 - `src/gui/WelcomeWindow.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 103 (61%)
-- INFERRED: 66 (39%)
+- EXTRACTED: 186 (44%)
+- INFERRED: 235 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

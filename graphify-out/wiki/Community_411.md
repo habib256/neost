@@ -1,70 +1,67 @@
 # Community 411
 
-> 75 nodes
+> 65 nodes
 
 ## Key Concepts
 
 - **u64** (54 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **FpuFormats.cpp** (27 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
 - **u128** (25 connections) — `extern/moira/Moira/FPU/Wide.h`
 - **.toPacked()** (23 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
 - **.fromPacked()** (20 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
 - **Wide.h** (20 connections) — `extern/moira/Moira/FPU/Wide.h`
 - **RoundingMode** (19 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **FpuFormats** (15 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
 - **hi64()** (12 connections) — `extern/moira/Moira/FPU/Wide.h`
 - **lo64()** (12 connections) — `extern/moira/Moira/FPU/Wide.h`
 - **makeU128()** (12 connections) — `extern/moira/Moira/FPU/Wide.h`
-- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **MFloat80.cpp** (11 connections) — `extern/moira/Moira/FPU/MFloat80.cpp`
 - **BinFloat** (10 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
 - **.u128()** (9 connections) — `extern/moira/Moira/FPU/Wide.h`
 - **round64()** (9 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
 - **roundMagnitude()** (9 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
 - **mul128To256()** (9 connections) — `extern/moira/Moira/FPU/Wide.h`
-- **bit** (9 connections)
-- **.fromInt()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **.fromDouble()** (8 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **.fromSingle()** (8 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
 - **estimateDecimalExponent()** (8 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
 - **powerOfTen()** (8 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
-- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
 - **Checksummer** (6 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.fromExtended()** (6 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
 - **.roundingMode()** (6 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- *... and 50 more nodes in this community*
+- **split()** (6 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **mul()** (6 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
+- *... and 40 more nodes in this community*
 
 ## Relationships
 
-- [Community 656](Community_656.md) (50 shared connections)
-- [Community 63](Community_63.md) (19 shared connections)
-- [Community 202](Community_202.md) (17 shared connections)
+- [Community 656](Community_656.md) (40 shared connections)
+- [Community 63](Community_63.md) (23 shared connections)
 - [Community 47](Community_47.md) (15 shared connections)
-- [Community 503](Community_503.md) (11 shared connections)
-- [Community 2](Community_2.md) (8 shared connections)
-- [Community 234](Community_234.md) (8 shared connections)
-- [Community 597](Community_597.md) (6 shared connections)
-- [Community 26](Community_26.md) (4 shared connections)
-- [Community 112](Community_112.md) (4 shared connections)
-- [Community 8](Community_8.md) (4 shared connections)
-- [Community 109](Community_109.md) (3 shared connections)
+- [Community 2](Community_2.md) (11 shared connections)
+- [Community 466](Community_466.md) (9 shared connections)
+- [Community 202](Community_202.md) (9 shared connections)
+- [Community 503](Community_503.md) (6 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 19](Community_19.md) (3 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 112](Community_112.md) (2 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.cpp`
 - `extern/moira/Moira/FPU/FpuEnv.cpp`
 - `extern/moira/Moira/FPU/FpuEnv.h`
 - `extern/moira/Moira/FPU/FpuFormats.cpp`
 - `extern/moira/Moira/FPU/FpuFormats.h`
-- `extern/moira/Moira/FPU/MFloat80.cpp`
 - `extern/moira/Moira/FPU/MFloat80.h`
 - `extern/moira/Moira/FPU/Wide.h`
 - `extern/moira/Moira/Moira.cpp`
 - `extern/moira/Moira/MoiraSerialization.h`
 - `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/Moira/StrWriter.h`
 
 ## Audit Trail
 
-- EXTRACTED: 284 (84%)
-- INFERRED: 53 (16%)
+- EXTRACTED: 242 (82%)
+- INFERRED: 54 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

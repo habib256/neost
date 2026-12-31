@@ -1,6 +1,6 @@
 # Community 464
 
-> 79 nodes
+> 78 nodes
 
 ## Key Concepts
 
@@ -22,28 +22,28 @@
 - **.hostJournalRollback()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.journalRename()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.renameHostEntry()** (5 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::flushCache()** (5 connections) — `src/io/GemdosHd.cpp`
 - **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
 - **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.journalTrim()** (4 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
 - **GemdosHd::hostJournalMark()** (4 connections) — `src/io/GemdosHd.cpp`
 - **atariFormOf()** (4 connections) — `src/io/GemdosHd.cpp`
-- *... and 54 more nodes in this community*
+- **dirExists()** (4 connections) — `src/io/GemdosHd.cpp`
+- *... and 53 more nodes in this community*
 
 ## Relationships
 
-- [Community 17](Community_17.md) (46 shared connections)
+- [Community 17](Community_17.md) (45 shared connections)
 - [Community 264](Community_264.md) (30 shared connections)
-- [Community 233](Community_233.md) (19 shared connections)
-- [Community 96](Community_96.md) (9 shared connections)
+- [Community 233](Community_233.md) (18 shared connections)
+- [Community 96](Community_96.md) (7 shared connections)
 - [Community 20](Community_20.md) (6 shared connections)
-- [Community 67](Community_67.md) (5 shared connections)
+- [Community 67](Community_67.md) (6 shared connections)
 - [Community 10](Community_10.md) (4 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
 - [Community 710](Community_710.md) (3 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
 - [Community 757](Community_757.md) (3 shared connections)
 
 ## Source Files
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 243 (83%)
-- INFERRED: 51 (17%)
+- EXTRACTED: 242 (83%)
+- INFERRED: 48 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---
