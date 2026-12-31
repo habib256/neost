@@ -8,6 +8,9 @@ l'ordre inverse. Version courante : **0.8.0**.
 
 ## Après la 0.8.0
 
+- **Falcon et TT, cache de données du 68030 (2026-12-31)**. Le cache garde aussi les données lues relativement au PC et distingue leur code
+  de fonction, comme le décrit le manuel de Motorola. Le sol de la scène 3D d'Enraged ne clignote plus au noir sous EmuTOS.
+  [Étude](docs/CASE_STUDIES.md#démos-falcon-et-tt-2026-12-04).
 - **Falcon et TT, vitesse du 68030 (2026-12-31)**. Une instruction qui suit une copie de mémoire à mémoire peut commencer pendant
   l'écriture, et une écriture longue peut recouvrir plusieurs instructions. La copie de NemBench tombe juste sur le Falcon : 3,336 Mo/s.
   Enraged ne reste plus blanc plus de deux minutes : trop lente, la démo manquait un repère de sa musique et attendait qu'il revienne.

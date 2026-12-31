@@ -1600,7 +1600,7 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 114; // v114 : queue d'écriture reportée du 68030, mots lus par le DE du VIDEL ; v113 : veille du disque IDE ; v112 : reste du recouvrement DSP ; v111 : parité reçue et D7 MIDI ; v110 : trame SCI et BREAK en attente ; v109 : FIFO de diagnostic RTL8019AS ; v108 : transfert RTC TT annulé par SET ; v107 : RAM et compteur du HD6301 ; v106 : SCR en vol du MFP ; v105 : préchargement du DMA du STE ; v104 : SCC synchrone bit à bit ; v103 : anti-rebond des manettes en $14 ; v102 : délai de CLI du 6301 ; v101 : SRAM du DSP coupées après RESET ; v100 : verrous VGA de Nova, v99 : écrans fVDI et Nova
+static constexpr uint16_t kStateVersion = 115; // v115 : code de fonction dans l'étiquette du cache de données du 68030 ; v114 : queue d'écriture reportée du 68030, mots lus par le DE du VIDEL ; v113 : veille du disque IDE ; v112 : reste du recouvrement DSP ; v111 : parité reçue et D7 MIDI ; v110 : trame SCI et BREAK en attente ; v109 : FIFO de diagnostic RTL8019AS ; v108 : transfert RTC TT annulé par SET ; v107 : RAM et compteur du HD6301 ; v106 : SCR en vol du MFP ; v105 : préchargement du DMA du STE ; v104 : SCC synchrone bit à bit ; v103 : anti-rebond des manettes en $14 ; v102 : délai de CLI du 6301 ; v101 : SRAM du DSP coupées après RESET ; v100 : verrous VGA de Nova, v99 : écrans fVDI et Nova
 // v98 : échéance du front de TAI sur STE et Mega STE
 static bool supportedStateVersion(uint16_t version) {
     return version >= 91 && version <= kStateVersion;
@@ -1889,7 +1889,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     };
     bus.serialize(ar);      mapAt("cpu",     ar.saveSize());
     if (!ar.loading()) cpuSectionBegin_ = ar.saveSize();
-    cpu.serialize(ar, version >= 92, version >= 102, version >= 112, version >= 114); mapAt("sched",   ar.saveSize());
+    cpu.serialize(ar, version >= 92, version >= 102, version >= 112, version >= 114, version >= 115); mapAt("sched",   ar.saveSize());
     if (!ar.loading()) cpuSectionEnd_ = ar.saveSize();
     sched.serialize(ar, machineType_ == MachineType::Falcon ? Scheduler::StateSources::Falcon
                         : machineType_ == MachineType::Tt ? Scheduler::StateSources::Tt

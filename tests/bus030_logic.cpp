@@ -332,6 +332,35 @@ void testFalconFieaCache() {
     expect(d[6] + d[7] == 5, "Falcon caches : 2 x TST.W (4,A0) = 10 horloges, remis (queue fea 2)", d[6] + d[7]);
 }
 
+void testFalconPcRelativeDataCache() {
+    // [B] MC68030 UM 3e éd. § 6.1.2, p. 6-6 : le cache de données garde les opérandes relatifs au PC, et son
+    // étiquette porte FC0, FC1 et FC2. Une donnée lue par le PC (FC 6) et la même adresse lue par An (FC 5)
+    // sont donc deux entrées : une écriture en FC 5 laisse périmée celle de FC 6, et la lecture en FC 5 qui
+    // suit rate, puis remplace l'étiquette. L'interruption d'Enraged (Avena) recharge ainsi son compteur.
+    Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    m.bus.rom = romWith({
+        0x46FC, 0x2700,                     // E00030 move #$2700,sr
+        0x203C, 0x0000, 0x0101,             // E00034 move.l #$0101,d0 (EI + ED, sans WA)
+        0x4E7B, 0x0002,                     // E0003A movec d0,cacr
+        0x31FC, 0x1111, 0x1000,             // E0003E move.w #$1111,$1000.w
+        0x207C, 0xFF20, 0x0FB4,             // E00044 movea.l #$1000-$E0004C,a0
+        0x343B, 0x8800,                     // E0004A move.w (0,pc,a0.l),d2   FC 6 : raté, $1111 en cache
+        0x31FC, 0x2222, 0x1000,             // E0004E move.w #$2222,$1000.w   FC 5 : l'entrée FC 6 ne bouge pas
+        0x363B, 0x88F6,                     // E00054 move.w (-10,pc,a0.l),d3 FC 6 : servi, $1111
+        0x3838, 0x1000,                     // E00058 move.w $1000.w,d4       FC 5 : raté, mémoire
+        0x60FE,                             // E0005C bra *
+    });
+    m.bus.romBase = 0xE00000;
+    m.freezeHostClocks();
+    m.reset();
+    stepTimes(m, 10);
+    expect(m.cpu.pc() == 0xE0005C, "Falcon cache D, relatif au PC : fin du programme", m.cpu.pc());
+    expect((m.cpu.reg(2) & 0xFFFF) == 0x1111, "Falcon cache D : première lecture par le PC", m.cpu.reg(2));
+    expect((m.cpu.reg(3) & 0xFFFF) == 0x1111, "Falcon cache D : (d8,PC,Xn) servi par son entrée FC 6, pas mise à jour en FC 5",
+           m.cpu.reg(3));
+    expect((m.cpu.reg(4) & 0xFFFF) == 0x2222, "Falcon cache D : la même adresse en FC 5 rate l'entrée FC 6", m.cpu.reg(4));
+}
+
 void testTtMovepStRam() {
     // Même phase initiale et même flux de mots d'instructions en ROM.
     // Deux octets de plus. En écriture : deux créneaux ST-RAM de 16 horloges, dont les
@@ -873,6 +902,7 @@ int testBus030Cycles() {
     testFalconFullFormatCache();
     testFalconFullFormatWordDisplacement();
     testFalconFieaCache();
+    testFalconPcRelativeDataCache();
     testTtMovepStRam();
     testTtSubroutineStack();
     testTtCompareDisplacement();

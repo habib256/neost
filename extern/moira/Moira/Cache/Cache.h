@@ -119,10 +119,10 @@ protected:
     // Cached longwords, indexed by addr[7:2]
     u32 data[capacity] = { };
 
-private:
-
-    // Tags, one per line
+    // Tags, one per line (NEOST: protected, DCache converts the tags of old snapshots)
     u32 tags[capacity] = { };
+
+private:
 
     // Valid bits, one per longword
     bool valid[capacity] = { };
@@ -204,7 +204,9 @@ protected:
     int first(u32 addr) const { return slot(addr) & ~(numLongs() - 1); }
 
     // Computes the tag of an address
-    u32 tag(u32 addr, bool supervisor) const { return (addr & 0xFFFFFF00) | u32(supervisor); }
+    // (NEOST : space vaut FC2 pour le cache d'instructions, FC2-FC0 pour le cache de données,
+    // [B] MC68030 UM 3e éd. § 6.1.1 et 6.1.2, p. 6-5 et 6-6)
+    u32 tag(u32 addr, u8 space) const { return (addr & 0xFFFFFF00) | u32(space); }
     
     
     //
@@ -214,13 +216,13 @@ protected:
 protected:
     
     // Checks if the longword of an address is valid and carries the matching tag
-    bool hit(u32 addr, bool supervisor) const;
+    bool hit(u32 addr, u8 space) const;
 
     // Stores a longword
-    void insert(u32 addr, bool supervisor, u32 value);
+    void insert(u32 addr, u8 space, u32 value);
 
     // Fetches the missing longwords of a line right behind the longword that has just been loaded
-    void burstFill(u32 logical, u32 physical, bool supervisor);
+    void burstFill(u32 logical, u32 physical, u8 space);
 
     // Indicates whether the device at a physical address inhibits caching (CIIN, 68030 only)
     bool externallyInhibited(u32 physical) const;
@@ -353,6 +355,13 @@ public:
     // NEOST : vrai si le dernier read() a trouvé le mot long en cache (sans cycle de bus)
     bool lastHit {};
 
+    // NEOST : avant le format d'état 115, l'étiquette ne portait que FC2. Les seules lectures
+    // mises en cache étaient alors celles de l'espace données : FC 1 ou 5.
+    template<class Archive> void serializeStorage(Archive &ar, bool hasFcTags) {
+        Cache::serializeStorage(ar);
+        if (ar.loading() && !hasFcTags) for (u32 &t : tags) t = (t & 0xFFFFFF00) | ((t & 1) ? 5 : 1);
+    }
+
     void refresh() override;
     bool burstEnabled(u32 phys) const override;
 
@@ -371,7 +380,7 @@ public:
      * longword that have been written. The ci flag tells whether the page is
      * cache-inhibited.
      */
-    void write(u32 addr, bool supervisor, u32 mask, u32 value, bool ci);
+    void write(u32 addr, u8 fc, u32 mask, u32 value, bool ci);
 };
 
 }
