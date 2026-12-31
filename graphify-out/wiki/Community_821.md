@@ -1,31 +1,31 @@
 # Community 821
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **HeatPause** (5 connections) — `src/core/Bus.hpp`
-- **.heatSink()** (5 connections) — `src/core/Bus.hpp`
-- **.HeatPause()** (2 connections) — `src/core/Bus.hpp`
-- **HeatMap** (2 connections)
-- **.~HeatPause()** (1 connections) — `src/core/Bus.hpp`
-- **saved** (1 connections) — `src/core/Bus.hpp`
+- **VideoRecorder::run()** (9 connections) — `src/gui/VideoRecorder.cpp`
+- **.audio()** (6 connections) — `src/util/AviWriter.hpp`
+- **.isOpen()** (3 connections) — `src/util/AviWriter.hpp`
+- **.bytes()** (2 connections) — `src/util/AviWriter.hpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 325](Community_325.md) (5 shared connections)
+- [Community 666](Community_666.md) (3 shared connections)
+- [Community 140](Community_140.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
+- `src/gui/VideoRecorder.cpp`
+- `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (73%)
-- INFERRED: 3 (27%)
+- EXTRACTED: 8 (50%)
+- INFERRED: 8 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,38 +1,31 @@
 # Community 728
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **FalconRam.hpp** (11 connections) — `src/core/FalconRam.hpp`
-- **Occupation** (5 connections) — `src/core/FalconRam.hpp`
-- **refreshAt()** (4 connections) — `src/core/FalconRam.hpp`
-- **Avant de changer un grade** (4 connections) — `docs/HARDWARE_SOURCES.md`
-- **stall()** (3 connections) — `src/core/FalconRam.hpp`
-- **wait()** (3 connections) — `src/core/FalconRam.hpp`
-- **Retrouver une preuve** (2 connections) — `docs/HARDWARE_SOURCES.md`
-- **d** (1 connections) — `src/core/FalconRam.hpp`
-- **x** (1 connections) — `src/core/FalconRam.hpp`
+- **make_vblank_test.py** (8 connections) — `tools/make_vblank_test.py`
+- **w()** (5 connections) — `tools/make_vblank_test.py`
+- **delay()** (4 connections) — `tools/make_vblank_test.py`
+- **relative()** (4 connections) — `tools/make_vblank_test.py`
+- **bra()** (3 connections) — `tools/make_vblank_test.py`
+- **label()** (3 connections) — `tools/make_vblank_test.py`
+- **Disquette libre : retrait bas PAL et VBlank, ancrés par VBL/STOP. on :…** (1 connections) — `tools/make_vblank_test.py`
 
 ## Relationships
 
-- [Community 353](Community_353.md) (3 shared connections)
-- [Community 284](Community_284.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 244](Community_244.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 480](Community_480.md) (1 shared connections)
+- [Community 100](Community_100.md) (3 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HARDWARE_SOURCES.md`
-- `src/core/FalconRam.hpp`
+- `tools/make_vblank_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (83%)
-- INFERRED: 4 (17%)
+- EXTRACTED: 14 (82%)
+- INFERRED: 3 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

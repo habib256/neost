@@ -1,31 +1,31 @@
 # Community 729
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
-- **fullH** (1 connections) — `src/gui/StScreenView.cpp`
-- **fullW** (1 connections) — `src/gui/StScreenView.cpp`
-- **h** (1 connections) — `src/gui/StScreenView.cpp`
-- **u0** (1 connections) — `src/gui/StScreenView.cpp`
-- **u1** (1 connections) — `src/gui/StScreenView.cpp`
-- **v0** (1 connections) — `src/gui/StScreenView.cpp`
-- **v1** (1 connections) — `src/gui/StScreenView.cpp`
-- **w** (1 connections) — `src/gui/StScreenView.cpp`
+- **Delta.c** (5 connections) — `extern/lzma/Delta.c`
+- **Delta_Decode()** (3 connections) — `extern/lzma/Delta.c`
+- **Delta_Encode()** (3 connections) — `extern/lzma/Delta.c`
+- **Byte** (3 connections)
+- **Delta.h** (3 connections) — `extern/lzma/Delta.h`
+- **Delta_Init()** (2 connections) — `extern/lzma/Delta.c`
 
 ## Relationships
 
-- [Community 377](Community_377.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 74](Community_74.md) (2 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 356](Community_356.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StScreenView.cpp`
+- `extern/lzma/Delta.c`
+- `extern/lzma/Delta.h`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

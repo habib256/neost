@@ -1,6 +1,6 @@
 # Community 350
 
-> 23 nodes
+> 22 nodes
 
 ## Key Concepts
 
@@ -20,7 +20,6 @@
 - **guestAudioRate()** (2 connections) — `src/core/Pacing.hpp`
 - **validMachineSpeed()** (2 connections) — `src/core/Pacing.hpp`
 - **Restes de la chasse : fiches, horloge GEMDOS, STX, Android ; format d'état v65 (2026-11-12)** (2 connections) — `CHANGELOG.md`
-- **Ocean dans le navigateur** (2 connections) — `docs/WORKSTATION.md`
 - **armed_** (1 connections) — `src/core/Pacing.hpp`
 - **kMaxCatchUp** (1 connections) — `src/core/Pacing.hpp`
 - **nextMs_** (1 connections) — `src/core/Pacing.hpp`
@@ -30,28 +29,25 @@
 
 ## Relationships
 
-- [Community 579](Community_579.md) (5 shared connections)
-- [Community 899](Community_899.md) (4 shared connections)
+- [Community 94](Community_94.md) (8 shared connections)
+- [Community 899](Community_899.md) (6 shared connections)
 - [Community 9](Community_9.md) (4 shared connections)
-- [Community 287](Community_287.md) (3 shared connections)
 - [Community 428](Community_428.md) (2 shared connections)
-- [Community 867](Community_867.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 - [Community 20](Community_20.md) (1 shared connections)
-- [Community 764](Community_764.md) (1 shared connections)
 - [Community 372](Community_372.md) (1 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/WORKSTATION.md`
 - `src/core/Pacing.hpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (61%)
+- EXTRACTED: 40 (61%)
 - INFERRED: 26 (39%)
 - AMBIGUOUS: 0 (0%)
 

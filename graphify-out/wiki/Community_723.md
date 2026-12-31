@@ -1,30 +1,32 @@
 # Community 723
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Phase** (8 connections) — `src/WorkstationBoot.hpp`
-- **Alert** (1 connections) — `src/WorkstationBoot.hpp`
-- **Confirm** (1 connections) — `src/WorkstationBoot.hpp`
-- **Idle** (1 connections) — `src/WorkstationBoot.hpp`
-- **Keys** (1 connections) — `src/WorkstationBoot.hpp`
-- **NoAlert** (1 connections) — `src/WorkstationBoot.hpp`
-- **NoAnswer** (1 connections) — `src/WorkstationBoot.hpp`
-- **Waiting** (1 connections) — `src/WorkstationBoot.hpp`
+- **CdRequest** (10 connections) — `src/gui/ConfigWindow.hpp`
+- **.pending()** (2 connections) — `src/gui/ConfigWindow.hpp`
+- **string** (2 connections)
+- **drive** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **eject** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **force** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **insert** (1 connections) — `src/gui/ConfigWindow.hpp`
 
 ## Relationships
 
-- [Community 321](Community_321.md) (1 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 11](Community_11.md) (2 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/WorkstationBoot.hpp`
+- `src/gui/ConfigWindow.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

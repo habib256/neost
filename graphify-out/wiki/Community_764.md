@@ -1,43 +1,28 @@
 # Community 764
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Quartz** (11 connections) — `src/core/Pacing.hpp`
-- **.resolveQuartz()** (11 connections) — `src/core/Machine.hpp`
-- **.quartzForRegion()** (7 connections) — `src/core/Machine.hpp`
-- **quartzFromConfig()** (6 connections) — `src/gui/App.cpp`
-- **quartz()** (2 connections) — `src/core/Pacing.hpp`
-- **Pal** (1 connections) — `src/core/Pacing.hpp`
-- **Q32042** (1 connections) — `src/core/Pacing.hpp`
-- **Q32216** (1 connections) — `src/core/Pacing.hpp`
+- **CustomR** (6 connections) — `src/io/Ikbd.hpp`
+- **CR_AS_COLOR** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_AS_MONO** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_NONE** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_TRANSB2** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 206](Community_206.md) (3 shared connections)
-- [Community 49](Community_49.md) (3 shared connections)
-- [Community 418](Community_418.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/core/Pacing.hpp`
-- `src/gui/App.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

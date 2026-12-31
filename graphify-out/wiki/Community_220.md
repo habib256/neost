@@ -21,7 +21,7 @@
 - **App::midiLearnUids()** (4 connections) — `src/gui/App.cpp`
 - **MidiInHost::openEndpoints()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **MidiInHost::openNames()** (4 connections) — `src/audio/MidiInHost.cpp`
-- **shortMessageLength()** (4 connections) — `src/audio/MidiMessageParser.hpp`
+- **MidiInHost::readerLoop()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **size_t** (4 connections)
 - **Device** (4 connections)
 - **.enqueue()** (3 connections) — `src/audio/MidiInHost.hpp`
@@ -33,14 +33,14 @@
 
 ## Relationships
 
-- [Community 44](Community_44.md) (9 shared connections)
 - [Community 248](Community_248.md) (8 shared connections)
-- [Community 67](Community_67.md) (7 shared connections)
+- [Community 44](Community_44.md) (7 shared connections)
 - [Community 541](Community_541.md) (6 shared connections)
-- [Community 9](Community_9.md) (5 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
-- [Community 40](Community_40.md) (3 shared connections)
-- [Community 93](Community_93.md) (3 shared connections)
+- [Community 67](Community_67.md) (6 shared connections)
+- [Community 93](Community_93.md) (5 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 290](Community_290.md) (3 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
 - [Community 25](Community_25.md) (2 shared connections)
 - [Community 899](Community_899.md) (2 shared connections)
@@ -51,14 +51,13 @@
 - `CHANGELOG.md`
 - `src/audio/MidiInHost.cpp`
 - `src/audio/MidiInHost.hpp`
-- `src/audio/MidiMessageParser.hpp`
 - `src/audio/MidiOutHost.hpp`
 - `src/gui/App.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 149 (85%)
-- INFERRED: 27 (15%)
+- EXTRACTED: 147 (84%)
+- INFERRED: 27 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

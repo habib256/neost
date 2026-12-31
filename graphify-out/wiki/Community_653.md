@@ -22,7 +22,7 @@
 - [Community 67](Community_67.md) (2 shared connections)
 - [Community 561](Community_561.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 - [Community 302](Community_302.md) (1 shared connections)
 - [Community 487](Community_487.md) (1 shared connections)
 

@@ -1,38 +1,43 @@
 # Community 676
 
-> 11 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **DateTime** (2 connections)
-- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **Rtc** (1 connections)
+- **Disque dur GEMDOS (émulation HD façon Hatari)** (7 connections) — `docs/IMPLEMENTED.md`
+- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
+- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
+- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
+- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
+- **function** (2 connections)
 
 ## Relationships
 
-- [Community 283](Community_283.md) (4 shared connections)
-- [Community 394](Community_394.md) (3 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 241](Community_241.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 68](Community_68.md) (10 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
+- [Community 733](Community_733.md) (1 shared connections)
+- [Community 668](Community_668.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 233](Community_233.md) (1 shared connections)
+- [Community 464](Community_464.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/rtc_long_elapsed_logic.cpp`
+- `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (65%)
-- INFERRED: 9 (35%)
+- EXTRACTED: 20 (69%)
+- INFERRED: 9 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

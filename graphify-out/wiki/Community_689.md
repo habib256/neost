@@ -1,31 +1,33 @@
 # Community 689
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Stage** (10 connections) — `src/WorkstationBoot.hpp`
-- **.label()** (2 connections) — `src/WorkstationBoot.hpp`
-- **Desktop** (1 connections) — `src/WorkstationBoot.hpp`
-- **EmuTos** (1 connections) — `src/WorkstationBoot.hpp`
-- **FreeMint** (1 connections) — `src/WorkstationBoot.hpp`
-- **GaveUp** (1 connections) — `src/WorkstationBoot.hpp`
-- **Off** (1 connections) — `src/WorkstationBoot.hpp`
-- **Ready** (1 connections) — `src/WorkstationBoot.hpp`
-- **Xaaes** (1 connections) — `src/WorkstationBoot.hpp`
+- **Rig** (10 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **.clearPending()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **live** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **mfp** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **route** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **scheduler** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
 
 ## Relationships
 
-- [Community 556](Community_556.md) (3 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `src/WorkstationBoot.hpp`
+- `tests/mfp_rx_overrun_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

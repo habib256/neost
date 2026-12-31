@@ -1,78 +1,78 @@
 # Community 418
 
-> 166 nodes
+> 109 nodes
 
 ## Key Concepts
 
 - **appInit()** (111 connections) — `src/gui/AppInit.cpp`
-- **machineHas68030()** (58 connections) — `src/core/MachineType.hpp`
-- **consumeMediaRequests()** (55 connections) — `src/gui/AppLoop.cpp`
 - **App::applyConfig()** (44 connections) — `src/gui/App.cpp`
-- **consumeProfileRequests()** (31 connections) — `src/gui/AppLoop.cpp`
-- **drawStatusBar()** (26 connections) — `src/gui/AppLoop.cpp`
+- **.restartLostSession_()** (40 connections) — `src/core/Machine.hpp`
 - **machineName()** (23 connections) — `src/core/MachineType.hpp`
 - **string** (22 connections)
 - **resolveData()** (21 connections) — `src/gui/App.cpp`
-- **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
-- **present()** (16 connections) — `src/gui/LevelsWindow.cpp`
-- **.falconFastRam()** (15 connections) — `src/core/Bus.hpp`
-- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
+- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
 - **LanguageMenu** (14 connections) — `src/gui/LanguageMenu.hpp`
-- **.resolvePath()** (14 connections) — `src/gui/App.hpp`
-- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
-- **string** (14 connections)
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **.enabled()** (13 connections) — `src/io/Ne2000.hpp`
+- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
 - **consumeApplyRequests()** (13 connections) — `src/gui/AppLoop.cpp`
-- **consumeStorageRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **.unmount()** (11 connections) — `src/io/FalconIde.hpp`
+- **.openWorkstationPreset()** (12 connections) — `src/gui/App.hpp`
+- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
 - **romLoadable()** (11 connections) — `src/gui/App.cpp`
 - **parseCommandLine()** (11 connections) — `src/gui/AppInit.cpp`
-- **consumeMixMidiRequests()** (11 connections) — `src/gui/AppLoop.cpp`
-- *... and 141 more nodes in this community*
+- **CpuCore** (10 connections) — `src/core/Cpu68k.hpp`
+- **.configureWorkstation()** (10 connections) — `src/gui/App.hpp`
+- **.sessionConfig()** (10 connections) — `src/core/Machine.hpp`
+- **.loadTos()** (10 connections) — `src/core/Bus.hpp`
+- **prepareWorkstation()** (10 connections) — `src/gui/AppInit.cpp`
+- **scanRoms()** (10 connections) — `src/gui/ConfigWindow.cpp`
+- **string** (10 connections)
+- **LanguageChoice** (9 connections) — `src/core/TosLanguage.hpp`
+- **.parseCore()** (9 connections) — `src/core/Cpu68k.hpp`
+- **fileExists()** (9 connections) — `src/gui/App.cpp`
+- **loadRtcFromConfig()** (9 connections) — `src/gui/App.cpp`
+- *... and 84 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (76 shared connections)
-- [Community 67](Community_67.md) (64 shared connections)
-- [Community 14](Community_14.md) (34 shared connections)
-- [Community 428](Community_428.md) (29 shared connections)
-- [Community 1](Community_1.md) (27 shared connections)
-- [Community 49](Community_49.md) (27 shared connections)
-- [Community 9](Community_9.md) (20 shared connections)
-- [Community 64](Community_64.md) (18 shared connections)
-- [Community 677](Community_677.md) (17 shared connections)
-- [Community 10](Community_10.md) (17 shared connections)
-- [Community 27](Community_27.md) (15 shared connections)
-- [Community 40](Community_40.md) (14 shared connections)
+- [Community 541](Community_541.md) (84 shared connections)
+- [Community 67](Community_67.md) (47 shared connections)
+- [Community 472](Community_472.md) (41 shared connections)
+- [Community 10](Community_10.md) (26 shared connections)
+- [Community 27](Community_27.md) (16 shared connections)
+- [Community 290](Community_290.md) (14 shared connections)
+- [Community 14](Community_14.md) (13 shared connections)
+- [Community 1](Community_1.md) (12 shared connections)
+- [Community 69](Community_69.md) (11 shared connections)
+- [Community 21](Community_21.md) (10 shared connections)
+- [Community 76](Community_76.md) (9 shared connections)
+- [Community 94](Community_94.md) (9 shared connections)
 
 ## Source Files
 
-- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
 - `src/Workstation.hpp`
 - `src/audio/Audio.hpp`
-- `src/audio/MidiOutHost.hpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
-- `src/core/Rewind.hpp`
-- `src/core/TosChoice.cpp`
-- `src/core/YM2149.hpp`
+- `src/core/TosLanguage.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
 - `src/gui/AppConfig.hpp`
 - `src/gui/AppInit.cpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/ConfigWindow.cpp`
-- `src/gui/ConfigWindow.hpp`
 - `src/gui/HeatMapHarness.cpp`
-- `src/gui/JoyMap.cpp`
+- `src/gui/LanguageMenu.cpp`
+- `src/gui/LanguageMenu.hpp`
+- `src/gui/OpenDocuments.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 385 (39%)
-- INFERRED: 597 (61%)
+- EXTRACTED: 271 (44%)
+- INFERRED: 339 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

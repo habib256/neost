@@ -1,45 +1,41 @@
 # Community 392
 
-> 17 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlush40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Mode** (1 connections)
+- **RomProbe.cpp** (13 connections) — `src/util/RomProbe.cpp`
+- **classifyPositional()** (6 connections) — `src/util/RomProbe.cpp`
+- **Positional** (5 connections) — `src/util/RomProbe.hpp`
+- **looksLikeTosHeader()** (5 connections) — `src/util/RomProbe.cpp`
+- **looksLikeTosRom()** (5 connections) — `src/util/RomProbe.cpp`
+- **isFloppyImageName()** (4 connections) — `src/util/RomProbe.cpp`
+- **tosRomSize()** (4 connections) — `src/util/RomProbe.cpp`
+- **string** (4 connections)
+- **isFloppyImageExtension()** (3 connections) — `src/util/RomProbe.cpp`
+- **tosHeader()** (2 connections) — `src/util/RomProbe.cpp`
+- **uintmax_t** (2 connections)
+- **string_view** (1 connections)
+- **Floppy** (1 connections) — `src/util/RomProbe.hpp`
+- **Invalid** (1 connections) — `src/util/RomProbe.hpp`
+- **Rom** (1 connections) — `src/util/RomProbe.hpp`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (19 shared connections)
-- [Community 112](Community_112.md) (4 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 134](Community_134.md) (2 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 0](Community_0.md) (1 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 96](Community_96.md) (2 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- `src/util/RomProbe.cpp`
+- `src/util/RomProbe.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (69%)
-- INFERRED: 16 (31%)
+- EXTRACTED: 31 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

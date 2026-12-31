@@ -1,45 +1,29 @@
 # Community 588
 
-> 12 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **.write8()** (8 connections) — `src/io/Fpu.hpp`
-- **.reset()** (7 connections) — `src/io/Fpu.hpp`
 - **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **.armIn()** (5 connections) — `src/io/Fpu.hpp`
-- **.restoreHeader()** (5 connections) — `src/io/Fpu.hpp`
 - **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
-- **testFpuUnnormal()** (5 connections) — `tests/fpu_unnormal_logic.cpp`
-- **.wrFpu()** (3 connections) — `src/core/Bus.hpp`
 - **W** (3 connections) — `tests/cpu_glue_logic.cpp`
 - **Machine** (2 connections)
 - **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 153](Community_153.md) (11 shared connections)
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 462](Community_462.md) (4 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 786](Community_786.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 787](Community_787.md) (1 shared connections)
-- [Community 206](Community_206.md) (1 shared connections)
+- [Community 96](Community_96.md) (3 shared connections)
+- [Community 153](Community_153.md) (2 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/Fpu.hpp`
 - `tests/cpu_glue_logic.cpp`
-- `tests/fpu_unnormal_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (60%)
-- INFERRED: 17 (40%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

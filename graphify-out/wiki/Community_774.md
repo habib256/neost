@@ -1,30 +1,28 @@
 # Community 774
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- **GemdosHd** (1 connections)
-- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **KnownTos** (8 connections) — `src/core/FirmwareCatalog.hpp`
+- **country** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **crc** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **kib** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **version** (1 connections) — `src/core/FirmwareCatalog.hpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 575](Community_575.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_directory_entries_logic.cpp`
+- `src/core/FirmwareCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

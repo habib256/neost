@@ -1,62 +1,49 @@
 # Community 394
 
-> 29 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
-- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
-- **.write8()** (11 connections) — `src/io/Rtc.hpp`
-- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
-- **.serialize()** (10 connections) — `src/io/Rtc.hpp`
-- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
-- **.read8()** (7 connections) — `src/io/Rtc.hpp`
-- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
-- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
-- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
-- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
-- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
-- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_timer_logic.cpp`
-- **address()** (2 connections) — `tests/rtc_write_only_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_write_only_logic.cpp`
-- **function** (2 connections)
-- **now_** (2 connections) — `src/io/Rtc.hpp`
-- **.equal()** (1 connections) — `tests/rtc_write_only_logic.cpp`
-- **StateArchive** (1 connections)
-- *... and 4 more nodes in this community*
+- **VideoWriteLog** (18 connections) — `src/core/VideoWriteLog.hpp`
+- **.logWrite()** (6 connections) — `src/core/Shifter.hpp`
+- **.setWriteLog()** (5 connections) — `src/core/Shifter.hpp`
+- **Inspecteur du faisceau (`gui/BeamInspector`, `core/BeamInspect`)** (4 connections) — `DEV.md`
+- **.attached()** (3 connections) — `src/core/VideoWriteLog.hpp`
+- **.record()** (3 connections) — `src/core/VideoWriteLog.hpp`
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **dropped** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **fromFrameStart** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **kMaxLines** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **kMaxWrites** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **lines** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **writes** (1 connections) — `src/core/VideoWriteLog.hpp`
 
 ## Relationships
 
-- [Community 283](Community_283.md) (20 shared connections)
-- [Community 9](Community_9.md) (10 shared connections)
-- [Community 593](Community_593.md) (8 shared connections)
-- [Community 899](Community_899.md) (6 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 676](Community_676.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 890](Community_890.md) (1 shared connections)
+- [Community 5](Community_5.md) (4 shared connections)
+- [Community 434](Community_434.md) (3 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 562](Community_562.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Rtc.hpp`
-- `tests/rtc_bank_logic.cpp`
-- `tests/rtc_elapsed_differential_logic.cpp`
-- `tests/rtc_timer_logic.cpp`
-- `tests/rtc_write_only_logic.cpp`
+- `DEV.md`
+- `src/core/Shifter.hpp`
+- `src/core/VideoWriteLog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (53%)
-- INFERRED: 48 (47%)
+- EXTRACTED: 23 (70%)
+- INFERRED: 10 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 233
 
-> 29 nodes
+> 30 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (12 connections) — `CHANGELOG.md`
 - **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (9 connections) — `docs/HATARI_MAPPING.md`
 - **GemdosHd::unmount()** (8 connections) — `src/io/GemdosHd.cpp`
+- **.setHostJournal()** (7 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::reset()** (7 connections) — `src/io/GemdosHd.cpp`
 - **physicalCanon()** (7 connections) — `src/io/GemdosHd.cpp`
 - **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
@@ -28,23 +29,22 @@
 - **.initCurPaths()** (3 connections) — `src/io/GemdosHd.hpp`
 - **hostDriveFolderExists()** (3 connections) — `src/io/GemdosHd.cpp`
 - **setD0()** (3 connections) — `src/io/GemdosHd.cpp`
-- **.driveMask()** (2 connections) — `src/io/GemdosHd.hpp`
-- *... and 4 more nodes in this community*
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 464](Community_464.md) (18 shared connections)
-- [Community 17](Community_17.md) (12 shared connections)
+- [Community 464](Community_464.md) (19 shared connections)
+- [Community 17](Community_17.md) (13 shared connections)
 - [Community 20](Community_20.md) (6 shared connections)
 - [Community 14](Community_14.md) (3 shared connections)
 - [Community 130](Community_130.md) (3 shared connections)
 - [Community 13](Community_13.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 683](Community_683.md) (2 shared connections)
 - [Community 26](Community_26.md) (2 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 834](Community_834.md) (1 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 711](Community_711.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 57 (56%)
-- INFERRED: 45 (44%)
+- EXTRACTED: 59 (55%)
+- INFERRED: 49 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

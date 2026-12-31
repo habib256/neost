@@ -1,63 +1,58 @@
 # Community 86
 
-> 74 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **Core** (57 connections) — `tools/libretro_frontend.py`
-- **.load()** (22 connections) — `tools/libretro_frontend.py`
-- **.run()** (22 connections) — `tools/libretro_frontend.py`
-- **sandbox()** (22 connections) — `tools/run_libretro.py`
-- **case_ikbd_real_keyboard()** (17 connections) — `tools/run_libretro.py`
-- **steem()** (15 connections) — `tools/run_steem.py`
-- **case_gemdos_second_instance()** (14 connections) — `tools/run_libretro.py`
-- **.close()** (13 connections) — `tools/libretro_frontend.py`
-- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
-- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
-- **.load_state()** (12 connections) — `tools/libretro_frontend.py`
-- **.save_state()** (12 connections) — `tools/libretro_frontend.py`
-- **case_autostart_state_new_instance()** (12 connections) — `tools/run_libretro.py`
-- **case_gemdos_manual_load_keeps()** (12 connections) — `tools/run_libretro.py`
-- **case_ikbd_real_joystick()** (12 connections) — `tools/run_libretro.py`
-- **case_second_instance_media()** (12 connections) — `tools/run_libretro.py`
-- **emutos512_core()** (11 connections) — `tools/run_libretro.py`
-- **run_one()** (10 connections) — `tools/libretro_corpus.py`
-- **append_prg()** (10 connections) — `tools/run_libretro.py`
-- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
-- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
-- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
-- **case_gemdos_state_other_player()** (9 connections) — `tools/run_libretro.py`
-- **case_state_other_tos()** (9 connections) — `tools/run_libretro.py`
-- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
-- *... and 49 more nodes in this community*
+- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
+- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
+- **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
+- **default_module()** (10 connections) — `tools/run_libretro.py`
+- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
+- **main()** (8 connections) — `tools/libretro_netplay.py`
+- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
+- **main()** (7 connections) — `tools/libretro_corpus.py`
+- **worker()** (7 connections) — `tools/libretro_sync_campaign.py`
+- **multiprocessing** (7 connections)
+- **play()** (5 connections) — `tools/libretro_netplay.py`
+- **apply()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **h()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **run_runahead()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **make_core()** (4 connections) — `tools/libretro_sync_campaign.py`
+- **run_plain()** (4 connections) — `tools/libretro_sync_campaign.py`
+- **inputs()** (3 connections) — `tools/libretro_netplay.py`
+- **inputs()** (3 connections) — `tools/libretro_sync_campaign.py`
+- **classify()** (2 connections) — `tools/libretro_corpus.py`
+- **contact_sheet()** (2 connections) — `tools/libretro_corpus.py`
+- **Campagne de compatibilité du cœur libretro sur une collection de disquettes.…** (1 connections) — `tools/libretro_corpus.py`
+- **Banc netplay du cœur libretro : deux joueurs, deux processus, mêmes entrées.…** (1 connections) — `tools/libretro_netplay.py`
+- **Script d'entrées, fonction de la seule trame : joystick, souris, clic.** (1 connections) — `tools/libretro_netplay.py`
+- **Anticipation simulée ; rend la première trame où la RAM diffère de `ref`, ou…** (1 connections) — `tools/libretro_sync_campaign.py`
+- **Campagne de synchronisation du cœur libretro sur une collection de disquettes.…** (1 connections) — `tools/libretro_sync_campaign.py`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 222](Community_222.md) (39 shared connections)
-- [Community 41](Community_41.md) (17 shared connections)
-- [Community 113](Community_113.md) (7 shared connections)
-- [Community 176](Community_176.md) (7 shared connections)
-- [Community 449](Community_449.md) (6 shared connections)
-- [Community 646](Community_646.md) (6 shared connections)
-- [Community 252](Community_252.md) (6 shared connections)
-- [Community 560](Community_560.md) (6 shared connections)
-- [Community 413](Community_413.md) (6 shared connections)
-- [Community 575](Community_575.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 880](Community_880.md) (2 shared connections)
+- [Community 546](Community_546.md) (19 shared connections)
+- [Community 222](Community_222.md) (12 shared connections)
+- [Community 449](Community_449.md) (9 shared connections)
+- [Community 51](Community_51.md) (7 shared connections)
+- [Community 327](Community_327.md) (4 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/libretro_corpus.py`
-- `tools/libretro_frontend.py`
-- `tools/libretro_fuzz.py`
+- `tools/libretro_netplay.py`
+- `tools/libretro_sync_campaign.py`
 - `tools/run_libretro.py`
-- `tools/run_steem.py`
 
 ## Audit Trail
 
-- EXTRACTED: 203 (70%)
-- INFERRED: 89 (30%)
+- EXTRACTED: 103 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

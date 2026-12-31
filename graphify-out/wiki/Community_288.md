@@ -1,54 +1,43 @@
 # Community 288
 
-> 23 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **UsbDevice.cpp** (24 connections) — `src/io/UsbDevice.cpp`
-- **.bulk()** (8 connections) — `src/io/UsbDevice.hpp`
-- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
-- **.attach()** (5 connections) — `src/io/UsbDevice.hpp`
-- **.report()** (5 connections) — `src/io/UsbDevice.hpp`
-- **.transfer()** (5 connections) — `src/io/UsbDevice.hpp`
-- **.descriptor()** (4 connections) — `src/io/UsbDevice.hpp`
-- **.scsi()** (4 connections) — `src/io/UsbDevice.hpp`
-- **UsbDevice::setup()** (4 connections) — `src/io/UsbDevice.cpp`
-- **.control()** (3 connections) — `src/io/UsbDevice.hpp`
-- **le16()** (3 connections) — `src/io/UsbDevice.cpp`
-- **le32()** (3 connections) — `src/io/UsbDevice.cpp`
-- **Result** (3 connections)
-- **.keyEvent()** (2 connections) — `src/io/UsbDevice.hpp`
-- **.mouseEvent()** (2 connections) — `src/io/UsbDevice.hpp`
-- **UsbDevice::reset()** (2 connections) — `src/io/UsbDevice.cpp`
-- **UsbDevice::tick()** (2 connections) — `src/io/UsbDevice.cpp`
-- **be32()** (2 connections) — `src/io/UsbDevice.cpp`
-- **put32()** (2 connections) — `src/io/UsbDevice.cpp`
-- **string** (2 connections)
-- **vector** (2 connections)
-- **Kind** (2 connections)
-- **UsbDevice::~UsbDevice()** (1 connections) — `src/io/UsbDevice.cpp`
+- **LineTiming** (29 connections) — `src/core/Videl.hpp`
+- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **deEnd** (1 connections) — `src/core/Videl.hpp`
+- **deStart** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **flags** (1 connections) — `src/core/Videl.hpp`
+- **hEnd** (1 connections) — `src/core/Videl.hpp`
+- **hStart** (1 connections) — `src/core/Videl.hpp`
+- **pixDen** (1 connections) — `src/core/Videl.hpp`
+- **pixels** (1 connections) — `src/core/Videl.hpp`
+- **pixNum** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **visEnd** (1 connections) — `src/core/Videl.hpp`
+- **visStart** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 22](Community_22.md) (12 shared connections)
-- [Community 147](Community_147.md) (2 shared connections)
-- [Community 69](Community_69.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 241](Community_241.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 353](Community_353.md) (7 shared connections)
+- [Community 82](Community_82.md) (3 shared connections)
+- [Community 539](Community_539.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 608](Community_608.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/UsbDevice.cpp`
-- `src/io/UsbDevice.hpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (88%)
-- INFERRED: 7 (12%)
+- EXTRACTED: 28 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

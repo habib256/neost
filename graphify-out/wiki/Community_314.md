@@ -1,50 +1,48 @@
 # Community 314
 
-> 23 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/fdc_media_change_logic.cpp`
-- **.reg()** (6 connections) — `tests/fdc_media_change_logic.cpp`
-- **.data()** (5 connections) — `tests/fdc_media_change_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_media_change_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.select()** (3 connections) — `tests/fdc_media_change_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_media_change_logic.cpp`
-- **.pending()** (2 connections) — `tests/fdc_media_change_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_media_change_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_media_change_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **live** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **size** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_init()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **systemNeostDir()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **orderOptions()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **buildOptions()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_memory_data()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_memory_size()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **Comparer les images** (3 connections) — `docs/STEEM_DIVERGENCES.md`
+- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **Mire de timing** (2 connections) — `docs/STEEM_DIVERGENCES.md`
+- **retro_environment_t** (1 connections)
 
 ## Relationships
 
-- [Community 505](Community_505.md) (5 shared connections)
-- [Community 363](Community_363.md) (5 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 756](Community_756.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
+- [Community 76](Community_76.md) (14 shared connections)
+- [Community 223](Community_223.md) (13 shared connections)
+- [Community 834](Community_834.md) (3 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
+- [Community 711](Community_711.md) (2 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 329](Community_329.md) (1 shared connections)
+- [Community 145](Community_145.md) (1 shared connections)
+- [Community 169](Community_169.md) (1 shared connections)
+- [Community 898](Community_898.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_media_change_logic.cpp`
+- `docs/STEEM_DIVERGENCES.md`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (80%)
-- INFERRED: 9 (20%)
+- EXTRACTED: 62 (94%)
+- INFERRED: 4 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

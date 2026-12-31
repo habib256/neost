@@ -1,29 +1,32 @@
 # Community 740
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
-- **busError** (1 connections) — `src/core/Cpu68k.hpp`
-- **ci** (1 connections) — `src/core/Cpu68k.hpp`
-- **fc** (1 connections) — `src/core/Cpu68k.hpp`
-- **logical** (1 connections) — `src/core/Cpu68k.hpp`
-- **modified** (1 connections) — `src/core/Cpu68k.hpp`
-- **physical** (1 connections) — `src/core/Cpu68k.hpp`
-- **wp** (1 connections) — `src/core/Cpu68k.hpp`
+- **Regs** (11 connections) — `src/core/M68kOperand.hpp`
+- **indexValue()** (4 connections) — `src/core/M68kOperand.cpp`
+- **a** (1 connections) — `src/core/M68kOperand.hpp`
+- **cpu030** (1 connections) — `src/core/M68kOperand.hpp`
+- **d** (1 connections) — `src/core/M68kOperand.hpp`
+- **sr** (1 connections) — `src/core/M68kOperand.hpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 175](Community_175.md) (4 shared connections)
+- [Community 256](Community_256.md) (2 shared connections)
+- [Community 680](Community_680.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `src/core/M68kOperand.cpp`
+- `src/core/M68kOperand.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
