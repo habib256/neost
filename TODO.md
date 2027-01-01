@@ -140,6 +140,10 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   NeoST présente noire une trame démarrée en résolution 2 sur moniteur couleur (synchros 71 Hz hors
   plage), Hatari la rend en basse résolution. Tranche : le schéma des sorties RGB du Shifter, ou une
   capture sur un moniteur couleur. → `docs/HATARI_DIVERGENCES.md` § 2.
+- **STE, ligne finie à 60 Hz (158 octets) : les 16 derniers pixels** · P3 ⭘ · [D] — quand une impulsion à 60 Hz ne couvre que la
+  fin de DE, le RTL peint la couleur 0 sur les colonnes 352 à 367, NeoST y peint l'image. Mêmes octets lus, lignes suivantes
+  identiques. Reproduire : `tools/run_stcpu_raster.py --kind f60 --width 344 --step 16`, dates 0 et 416. Une ligne
+  entièrement à 60 Hz dans un écran à 50 Hz (dates 64 à 368) est, elle, identique au pixel. Tranche : une capture d'un vrai STE.
 - **Plan mémoire : bus ouvert** · P3 ⏸ source · [F] — trois valeurs selon la zone (`$00` fenêtre
   ROM, dernier mot sur banque RAM vide, relevé sur STF ([A] rapporté, Hatari `cpu/memory.c:904-908` @ 36a8acf0), `$FF` cartouche et octets pairs du MFP) ; MAME rend `$FF`
   partout. L'attente MFP d'un accès du blitter n'est pas facturée au CPU. Tranche : une lecture

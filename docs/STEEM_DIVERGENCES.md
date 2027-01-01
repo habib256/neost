@@ -1,7 +1,8 @@
 # Steem SSE, second témoin
 
 Comparaison de NeoST avec **Steem SSE 4.2.1** (SVN `steemsse` r1514, branche « V4.2.1 Releases », GPL-3.0),
-commencée le 2026-12-12. Steem est de grade D, comme Hatari ([grades](../CLAUDE.md#grades)) : deux émulateurs
+commencée le 2026-12-12. La 4.2.1 R4 du 25 décembre 2026 (r1515) ne change que la lecture des images SCP à une face.
+`ScpImage` de NeoST lit la table des pistes telle quelle : il n'a pas ce défaut. Steem est de grade D, comme Hatari ([grades](../CLAUDE.md#grades)) : deux émulateurs
 d'accord ne font pas une preuve ([règle 1](../CLAUDE.md#règles)). Son intérêt est d'être un code indépendant, et de
 nommer ses programmes témoins. Le juge reste le silicium ([règle](RUSTINES.md)).
 

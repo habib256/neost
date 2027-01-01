@@ -33,6 +33,10 @@ Sauter à une section : `grep -n '^##' CHANGELOG.md` ; à une version close : `g
 - **Falcon, état refusé pendant un changement de mode (2027-01-01)**. Une trame finie plus tôt que son image était prise pour un état abîmé :
   Yepyha, Lost Blubb et Plasma ne pouvaient pas être sauvés à ces trames.
 
+- **TT, registre de contrôle du DMA SCSI (2027-01-01)**. Une écriture de `$FF8715` n'efface plus les bits « compte nul » et « erreur de
+  bus » ni leur interruption : seule une lecture le fait. Un compteur mis à zéro par le programme, DMA armé, lève aussi le premier,
+  sur les DMA du SCSI et du SCC. [Détail et sources](docs/TT_BRINGUP.md#registre-de-contrôle-du-dmac-et-cibles-multiples).
+
 ### Disquettes
 
 - **Images SCP (2027-01-01)**. NeoST lit les captures de flux SuperCard Pro, sur le bureau, dans la page web, sous Android et dans le
