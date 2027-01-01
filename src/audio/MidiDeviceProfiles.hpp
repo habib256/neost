@@ -1,20 +1,14 @@
-// =============================================================================
 //  MidiDeviceProfiles.hpp — Plans de canaux d'appareils CONNUS, pour poser un
 //  masque d'aiguillage d'un clic au lieu de cocher seize cases.
 //
-//  ⚠ Ce sont des DÉFAUTS D'USINE relevés dans la documentation constructeur, pas
-//  des constantes universelles : sur la plupart des machines, l'utilisateur peut
-//  réassigner ces canaux. Le profil est donc un RACCOURCI, jamais une vérité — il
-//  pose un masque que l'on reste libre de modifier case par case ensuite, et
-//  l'interface le présente comme tel.
+//  ⚠ Ce sont des DÉFAUTS D'USINE relevés dans la documentation constructeur, que
+//  l'utilisateur peut souvent réassigner : le profil pose un masque, modifiable
+//  ensuite case par case, et l'interface le présente comme tel.
 //
 //  Règle d'entrée dans cette table : une source constructeur VÉRIFIÉE, citée. Un
-//  plan de canaux deviné enverrait l'utilisateur chercher une panne qui n'existe
-//  pas — « pourquoi ma boîte à rythmes reste muette » — et c'est exactement le
-//  genre d'erreur qu'une table comme celle-ci rend invisible.
+//  plan de canaux deviné enverrait l'utilisateur chercher une panne qui n'existe pas.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <cstdint>
 #include <string>

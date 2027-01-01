@@ -1,7 +1,5 @@
-// =============================================================================
 //  MidiInHost.cpp — cf. MidiInHost.hpp. API C de CoreMIDI / ALSA, pas d'Objective-C.
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "audio/MidiInHost.hpp"
 
 #include <algorithm>
@@ -48,9 +46,7 @@ bool MidiInHost::available() {
 #endif
 }
 
-// -----------------------------------------------------------------------------
 //  Fusion : octets d'une source → messages → file commune
-// -----------------------------------------------------------------------------
 void MidiInHost::feed(Device& d, const uint8_t* data, std::size_t n) {
     for (std::size_t i = 0; i < n; ++i)
         d.parser.byte(data[i], [this, &d](const uint8_t* msg, int len) {
@@ -76,12 +72,11 @@ void MidiInHost::enqueue(const uint8_t* msg, int len) {
     // fusionné. Une source seule garde donc son running status (le flux ne
     // grossit pas) ; deux sources qui alternent le voient réinséré — sans quoi
     // les données de l'une seraient lues sous le statut de l'autre.
-    // Le statut tu est pourtant rappelé de loin en loin. Le ST qui n'a pas entendu le
-    // premier — reset de la machine, programme lancé après, octet perdu sur overrun —
-    // ne comprend plus AUCUN message : un clavier qui relâche en Note On vélocité 0
-    // n'en change jamais, il restait sourd pour de bon (800 octets, zéro statut, 2026-12-03).
-    // Politique de récupération de NeoST. Réinsérer le statut après seize
-    // omissions ou après un silence pour permettre au récepteur de reprendre.
+    // Le statut tu est pourtant rappelé (kStatusRefresh omissions, ou kStatusIdleMs de
+    // silence). Le ST qui n'a pas entendu le premier — reset de la machine, programme
+    // lancé après, octet perdu sur overrun — ne comprend plus AUCUN message : un clavier
+    // qui relâche en Note On vélocité 0 n'en change jamais (constaté : 800 octets, zéro
+    // statut). Politique de récupération de NeoST.
     const bool voice = head >= 0x80 && head < 0xF0;
     const int64_t nowMs = std::chrono::duration_cast<std::chrono::milliseconds>(
         std::chrono::steady_clock::now().time_since_epoch()).count();
@@ -93,9 +88,8 @@ void MidiInHost::enqueue(const uint8_t* msg, int len) {
     // laisserait des octets orphelins dans le flux — le pire des deux maux, et
     // c'est aussi la règle du 6850 en overrun (garder l'ancien, cf. MidiAcia).
     // … sauf un message SEUL plus long que le tampon, file vide : un SysEx (dump de
-    // patches) dépasse couramment kMaxJitter et était jeté EN ENTIER, même sans aucune
-    // saturation — il n'atteignait jamais le ST. La file ne grossit pas pour autant :
-    // le message suivant attendra qu'elle se vide.
+    // patches) dépasse couramment kMaxJitter et doit atteindre le ST. La file ne grossit
+    // pas pour autant : le message suivant attendra qu'elle se vide.
     if (jitter_.size() + need > kMaxJitter && !jitter_.empty()) {
         dropped_.fetch_add(uint64_t(len), std::memory_order_relaxed);
         return;
@@ -114,8 +108,7 @@ void MidiInHost::enqueue(const uint8_t* msg, int len) {
 }
 
 bool MidiInHost::tryPop(uint8_t& out) {
-    // Chemin rapide sans verrou : l'ACIA appelle 3125 fois par seconde et repart
-    // presque toujours les mains vides.
+    // Chemin rapide sans verrou (cf. pending_).
     if (pending_.load(std::memory_order_relaxed) == 0) return false;
     std::lock_guard<std::mutex> lk(mtx_);
     if (jitter_.empty()) return false;
@@ -165,9 +158,7 @@ std::vector<std::string> MidiInHost::openNames() const {
     return out;
 }
 
-// -----------------------------------------------------------------------------
 //  Énumération des sources
-// -----------------------------------------------------------------------------
 #if defined(__APPLE__) && !defined(NEOST_MIDI_ALSA)
 namespace {
 // kMIDIPropertyUniqueID : STABLE d'un branchement à l'autre. Seul critère qui sépare
@@ -212,9 +203,7 @@ std::vector<neost::midi::Endpoint> MidiInHost::sources() {
     return out;
 }
 
-// -----------------------------------------------------------------------------
 //  Ouverture / fermeture
-// -----------------------------------------------------------------------------
 #if defined(__APPLE__) && !defined(NEOST_MIDI_ALSA)
 // Callback CoreMIDI : thread temps réel du serveur MIDI. srcConnRefCon identifie
 // LA SOURCE (posé à la connexion) — c'est ce qui permet à chaque appareil d'avoir
@@ -305,9 +294,7 @@ std::size_t MidiInHost::setDevices(const std::vector<Want>& want) {
     }
 
     // Appariement refait sur CETTE session : l'index rendu désigne directement le
-    // client et le port (l'ancienne version retrouvait le port par nom et rang parmi
-    // les homonymes, dans une seconde énumération). `pick`, calculé plus haut sur
-    // sources(), sert aux autres backends.
+    // client et le port. `pick`, calculé plus haut sur sources(), sert aux autres backends.
     const auto ports = neost::midi::alsa::enumerate(
         seq, SND_SEQ_PORT_CAP_READ | SND_SEQ_PORT_CAP_SUBS_READ);
     const auto eps = neost::midi::alsa::endpoints(ports);
@@ -588,9 +575,7 @@ void MidiInHost::close() {
     pending_.store(0, std::memory_order_relaxed);
 }
 
-// -----------------------------------------------------------------------------
 //  Boucle de lecture ALSA (CoreMIDI n'en a pas besoin : il appelle notre callback)
-// -----------------------------------------------------------------------------
 void MidiInHost::readerLoop() {
 #if defined(NEOST_MIDI_ALSA)
     snd_seq_t* seq = static_cast<snd_seq_t*>(seq_);
@@ -616,7 +601,7 @@ void MidiInHost::readerLoop() {
                 if (ev->type == SND_SEQ_EVENT_SYSEX) {
                     // SysEx livré tel quel : snd_midi_event_decode rend -ENOMEM dès que
                     // le bloc dépasse le tampon, et un dump envoyé d'un seul tenant par
-                    // un client en espace utilisateur (aplaymidi, DAW) disparaissait.
+                    // un client en espace utilisateur (aplaymidi, DAW) disparaîtrait.
                     if (ev->data.ext.ptr && ev->data.ext.len)
                         feed(*dev, static_cast<const uint8_t*>(ev->data.ext.ptr),
                              std::size_t(ev->data.ext.len));

@@ -1,8 +1,7 @@
 // =============================================================================
 //  ArchiveDisks.hpp — Les disquettes d'une archive (.zip, .7z, .gz), extraites une fois.
 //
-//  Les collections de jeux ST circulent zippées (TOSEC, sites de la scène), parfois en
-//  .st.gz ou en .7z. Le lecteur de disquette du cœur ne lit qu'un fichier image, qu'il
+//  Le lecteur de disquette du cœur ne lit qu'un fichier image, qu'il
 //  RÉÉCRIT quand le ST écrit (sauvegardes, scores) : on ne monte donc pas l'archive
 //  elle-même, mais ses images, extraites dans un dossier propre à l'archive. Un fichier
 //  déjà extrait n'est jamais réécrit : ce que le jeu a écrit survit d'une session à

@@ -1,11 +1,9 @@
-// =============================================================================
 //  SettingsIndex — où est ce réglage ? Table lue par la recherche de Configuration et par la palette de commandes.
 //
 //  `label` : le libellé à l'écran, tel quel (tools/run_gui_windows.py vérifie qu'il existe encore dans le code).
 //  `words` : ce que quelqu'un taperait sans connaître ce libellé.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <algorithm>
 #include <cctype>

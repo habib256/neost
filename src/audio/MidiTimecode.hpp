@@ -1,12 +1,11 @@
 // =============================================================================
 //  MidiTimecode.hpp — MIDI Time Code (MTC) tiré de l'horloge MIDI du ST.
 //
-//  Le cas : le ST mène la séance (Cubase, Notator) et un Mac porte les instruments.
-//  L'horloge MIDI ($F8, start/stop, Song Position Pointer) traverse déjà vers l'hôte,
-//  mais un logiciel qui ne se cale QUE sur un code temporel (Logic Pro, entre autres,
-//  ne suit pas l'horloge MIDI en esclave) n'en fait rien. Sur un vrai studio, c'était
-//  le travail d'un convertisseur — l'Unitor de C-Lab ou le Midex de Steinberg lisaient
-//  et écrivaient du SMPTE. Ces boîtiers ne sont PAS émulés (protocole non documenté,
+//  Le cas : le ST mène la séance et l'hôte porte les instruments, dans un logiciel qui
+//  ne se cale QUE sur un code temporel (Logic Pro ne suit pas l'horloge MIDI en
+//  esclave), alors que l'horloge MIDI ($F8, start/stop, Song Position Pointer)
+//  traverse déjà vers l'hôte. Sur un vrai studio, c'était le travail d'un convertisseur SMPTE (Unitor de
+//  C-Lab, Midex de Steinberg). Ces boîtiers ne sont PAS émulés (protocole non documenté,
 //  cf. docs/EXTENSIONS.md) : ceci est un accessoire HÔTE, qui suit le transport du
 //  ST et émet du MTC sur les sorties MIDI de l'hôte. Rien n'entre dans la machine.
 //
@@ -163,13 +162,13 @@ public:
     // DISCONTINUITÉ : l'horloge émulée recule (reset de la machine, retour arrière, état
     // d'avant) ou saute de plus d'une seconde d'un appel au suivant (état d'après, sorties
     // fermées entre-temps). Le transport d'avant ne dit plus rien de celui d'après : le
-    // générateur s'arrête jusqu'au prochain Start ou Continue. Sans cela le MTC repartait
-    // seul après un reset, et un état repris trente minutes plus loin vidait d'un coup
+    // générateur s'arrête jusqu'au prochain Start ou Continue. Sans cela le MTC repartirait
+    // seul après un reset, et un état repris trente minutes plus loin viderait d'un coup
     // 180 000 Quarter Frames (mesuré, 2026-12-03).
     //
     // SILENCE : les Quarter Frames ne courent pas plus de freewheel() au-delà de la
-    // dernière horloge reçue. Un programme planté sans Stop laissait tourner le MTC sans
-    // fin, alors que rien ne sort si le programme ST n'émet pas d'horloge.
+    // dernière horloge reçue : un programme planté sans Stop laisserait sinon tourner le
+    // MTC sans fin, alors que rien ne sort si le programme ST n'émet pas d'horloge.
     template <typename Emit>
     void advance(int64_t cycle, const Emit& emit) {
         // Le saut se juge aussi depuis le dernier octet vu : cadence coupée, observe()

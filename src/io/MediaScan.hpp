@@ -1,14 +1,11 @@
 // =============================================================================
 //  MediaScan.hpp — Recensement des images montables et TRI PAR PROXIMITÉ.
 //
-//  Extrait du menu borne (main.cpp), où il vivait sous le nom `kioskScanDisks`,
-//  pour être partagé avec le frontend Android : c'est le MODÈLE de la ludothèque
-//  (que scanner, dans quel ordre présenter), indépendant de qui le dessine.
+//  MODÈLE de la ludothèque (que scanner, dans quel ordre présenter), partagé par le
+//  menu borne et le frontend Android, indépendant de qui le dessine.
 //
-//  Le tri est ce qui fait la différence à l'usage : les SUITES du jeu monté
-//  (face A/B, « Disk 1 of 2 », phases B/C/D) remontent en tête, puis les noms
-//  proches, puis l'alphabétique. Sur une borne comme sur un téléphone, on cherche
-//  presque toujours la disquette suivante du jeu en cours.
+//  Tri : les SUITES du jeu monté (face A/B, « Disk 1 of 2 », phases B/C/D) en tête,
+//  puis les noms proches, puis l'alphabétique.
 //
 //  Le parcours est BORNÉ (profondeur, entrées, temps) : il tourne dans le thread
 //  d'interface, et un dossier vaste y figerait l'écran — mesuré à 4,6 s sur un

@@ -1,16 +1,12 @@
 // =============================================================================
 //  Framing.hpp — Région de CONTENU de la trame courante : le cœur du ZOOM
-//  ADAPTATIF, extrait de main.cpp (stContentRegion) pour être partagé.
-//
-//  Trois consommateurs : le kiosk (viewport GL), la fenêtre « Atari ST Screen »
-//  du bureau (UV d'image), et le plein écran du frontend WASM (UV + taille
-//  intrinsèque du canvas). La règle est la même partout ; seule la façon de
-//  l'appliquer diffère — c'est exactement la frontière modèle/rendu.
+//  ADAPTATIF, partagé par le kiosk (viewport GL), la fenêtre « Atari ST Screen »
+//  du bureau (UV d'image) et le plein écran du frontend WASM (UV + taille
+//  intrinsèque du canvas). Même règle partout ; seule son application diffère.
 //
 //  Cadrages francs, jamais au pixel (→ zéro saccade) :
-//   · Défaut (99 % des jeux) : cadre FIXE sur la ZONE ACTIVE (rectangle net donné
-//     par le matériel — activeTop/activeHeight), qui ne bouge JAMAIS. Un champ
-//     d'étoiles, un fond noir : rien ne fait « respirer » le zoom.
+//   · Défaut : cadre FIXE sur la ZONE ACTIVE (activeTop/activeHeight), qui ne
+//     bouge JAMAIS, quel que soit le contenu.
 //   · Overscan : quand la Glue signale une bordure retirée, on cadre sur ce qu'elle
 //     AFFICHE vraiment — étendue verticale live, et largeur élargie aux bordures
 //     latérales SEULEMENT si elles débordent sur une part significative des lignes.
@@ -19,23 +15,17 @@
 //     basse noire ne compte pas. Si seuls les 8 rangs voisins de la zone active
 //     sont utilisés, on ne garde que cette marge de 8 lignes.
 //
-//  ⚠ CE QUE LA RÈGLE PRÉCÉDENTE RATAIT (corrigé le 2026-09-02). Elle ne connaissait
-//  que deux cas — « zone active » ou « buffer entier » — et décidait des DEUX sur un
-//  signal unique, `bordersOpen()`, qui est vrai dès qu'une bordure HAUTE, BASSE ou
-//  LATÉRALE bouge. Conséquence sur Enchanted Land, qui n'ouvre que le haut : le cadre
-//  passait à 416 px de large pour une image qui n'en occupe que 320 → zoom 1,3× trop
-//  petit et deux bandes noires ; et son cas « bordure haute seule » remontait le cadre
-//  de 2 lignes en gardant la hauteur active, ce qui ROGNAIT les 2 dernières lignes de
-//  l'image (29 sur l'étalon overscan_top, qui dessine vraiment dans sa bordure haute).
-//  Les mesures qui ont tranché sont dans le CHANGELOG ; l'instrument est
-//  `NEOST_FRAMING_DIAG=1` sur neost-headless.
+//  ⚠ `bordersOpen()` est vrai dès qu'une bordure HAUTE, BASSE ou LATÉRALE bouge :
+//  ne jamais en déduire seul la largeur (un titre qui n'ouvre que le haut occupe
+//  320 px, pas 416) ni décaler la zone active (on rognerait du contenu).
+//  Mesures : docs/archive/CHANGELOG_0.6.md, entrée du 2026-09-02 ; instrument : `NEOST_FRAMING_DIAG=1` sur neost-headless.
 //
 //  À appeler UNE fois par trame RENDUE : l'hystérésis se compte en trames.
-//  Les latches vivent dans un FramingLatch tenu par l'appelant (2026-11-24) : ils
-//  étaient des statiques de fonction, qu'un nouveau jeu dans le même processus
-//  (libretro : retro_load_game après retro_unload_game, docs/LIBRETRO.md) héritait
-//  de la session précédente. Le GUI garde UN latch pour tout le processus, si bien
-//  qu'un aller-retour bureau ⇄ kiosk ne réinitialise toujours pas l'hystérésis.
+//  Les latches vivent dans un FramingLatch tenu par l'appelant, jamais en statiques
+//  de fonction : un nouveau jeu dans le même processus (libretro : retro_load_game
+//  après retro_unload_game, docs/LIBRETRO.md) hériterait de la session précédente.
+//  Le GUI garde UN latch pour tout le processus : un aller-retour bureau ⇄ kiosk
+//  ne réinitialise pas l'hystérésis.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================

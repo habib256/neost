@@ -96,7 +96,6 @@ float fixedToSample(int64_t v) {
 }
 } // namespace
 
-// -----------------------------------------------------------------------------
 //  Table de conversion DAC 32×32×32 → échantillon. DÉFAUT = table MESURÉE sur un
 //  vrai ST ([A] Paulo Simoes, 1040 STF de 1986, protocole et source plus bas ; 16³ interpolée en 32³ par moyennes géométriques) — le
 //  YM_TABLE_MIXING par défaut d'Hatari ([D] configuration.c:807 @ f0736b24) : l'interaction
@@ -109,11 +108,10 @@ float fixedToSample(int64_t v) {
 //  1 kΩ à la masse ; STE C300780-001 rév. A, f. 2, même montage (R220 1 kΩ).
 //  Indexation identique des deux côtés : idx = A | B<<5 | C<<10 (≙ ymout5[Tone3Voices]),
 //  la table d'Hatari étant volumetable[C][B][A] → recopie plate 1:1.
-// -----------------------------------------------------------------------------
 namespace {
 // Mesures 4 bits × 3 voies (ym2149_fixed_vol.h:4 d'Hatari @ f0736b24, vendorisé — GPL v2, © 2012 P. Simoes).
 // [A] Paulo Simoes, 1040 STF de 1986, TOS 1.0, entrée ligne d'un PC : protocole et WAV, Atari-Forum p190278 ; tables brutes,
-// p182287. Ses 4 096 triplets « ST Replay » redonnent cette table à l'unité près (docs/ATARI_FORUM_MESURES.md § YM2149).
+// p182287. Ses 4 096 triplets « ST Replay » redonnent cette table à l'unité près (docs/ATARI_FORUM_MESURES.md § Niveaux fixes du YM2149).
 const uint16_t kVolumeTableOriginal[16][16][16] =
 #include "core/ym2149_fixed_vol.h"
 ;
@@ -494,19 +492,15 @@ void YM2149::synthesizeFrame(float* out, uint32_t frames, uint32_t sampleRate, i
     // Valeur maintenue par le DAC parallèle avant la première écriture de la trame.
     const float initialDacLevel = dacRaw(audioRegs_[15]);
 
-    // ⚠ LES ÉVÉNEMENTS SONT DATÉS SUR LA GRILLE 250 kHz, PAS SUR L'ÉCHANTILLON HÔTE.
-    // C'était le défaut (corrigé le 2026-09-02) : l'ancienne version calculait l'offset
-    // en échantillons HÔTE (`e.cycle * frames / frameCycles`) et ne synthétisait qu'un
-    // bloc par offset — toutes les écritures tombant dans le même échantillon hôte
-    // étaient donc ÉCRASÉES, et une seule survivait. Sur un flux normal c'est un jitter
-    // de 21 µs sans conséquence, ce que l'inventaire des divergences en disait. Mais un
-    // DIGIDRUM joue un échantillon numérisé en martelant les registres de VOLUME : sur
-    // Super Hang-On, 897 écritures par trame (~45 kHz) pour 350 offsets hôte distincts —
-    // 61 % du flux perdu, c'est-à-dire une DÉCIMATION, donc du repliement : le
-    // grésillement rapporté. Sur la grille 250 kHz il y a ~5,6 pas internes par écriture,
-    // le rééchantillonneur pondéré (nextResampleWeightedN) fait ensuite sa moyenne, et le
-    // flux est FILTRÉ au lieu d'être décimé. C'est aussi ce que fait Hatari, qui applique
-    // les écritures à la frontière 250 kHz (Sound_Update avant Sound_WriteReg, [D] psg.c:342,367 @ f0736b24).
+    // ⚠ Les événements sont datés sur la grille 250 kHz, PAS sur l'échantillon hôte : datées en
+    // échantillons hôte, les écritures tombant dans le même échantillon s'écrasent, et un digidrum
+    // (volumes martelés vers 45 kHz) est décimé, donc replié. Ici le rééchantillonneur pondéré
+    // (nextResampleWeightedN) filtre le flux. Hatari applique de même les écritures à la frontière
+    // 250 kHz (Sound_Update avant Sound_WriteReg, [D] psg.c:342,367 @ f0736b24). Mesuré sur
+    // Super Hang-On (NEOST_YMEV_DIAG) : 897 instants par trame (44,9 kHz), 350 résolus par la grille
+    // hôte (61 % perdus) contre 561 par la grille 250 kHz, soit ~5,6 pas internes par écriture. Sur
+    // un flux normal, la grille hôte ne coûtait qu'un jitter de 21 µs. Voir aussi
+    // docs/HATARI_DIVERGENCES.md § Son — refermés, « Écritures YM rejouées sur la grille 250 kHz ».
     // ST et STE : conserver la phase du diviseur entre trames. [B] Horloges
     // décrites dans YM2149.hpp. [A] Contrôle de fréquence par Sync-Square
     // (docs/ATARI_FORUM_MESURES.md). La phase au démarrage reste une convention.
@@ -541,12 +535,9 @@ void YM2149::synthesizeFrame(float* out, uint32_t frames, uint32_t sampleRate, i
         if (reg == 13) envReload_ = true;
         applyRegs(audioRegs_.data());     // l'écriture prend effet ICI, au pas 250 kHz
     }
-    // NEOST_YMEV_DIAG=1 : par trame, le NOMBRE d'écritures registre, le nombre
-    // d'INSTANTS sonores distincts (cycles CPU distincts) et combien de ces instants
-    // chaque grille sait résoudre — l'ancienne (échantillon hôte) et celle-ci
-    // (250 kHz). C'est l'instrument qui a chiffré le défaut : sur Super Hang-On,
-    // 897 instants par trame (44,9 kHz, un digidrum), 350 résolus par la grille hôte
-    // contre 561 par la grille 250 kHz. Trace pure, sans effet sur l'émulation.
+    // NEOST_YMEV_DIAG=1 : par trame, le nombre d'écritures registre, le nombre d'instants
+    // sonores distincts (cycles CPU distincts) et combien de ces instants chaque grille sait
+    // résoudre (échantillon hôte, 250 kHz). Trace pure, sans effet sur l'émulation.
     { static const bool dz = neost::env::get("NEOST_YMEV_DIAG") != nullptr;
       if (dz && !events_.empty()) {
         static long fr = 0; ++fr;
@@ -559,13 +550,11 @@ void YM2149::synthesizeFrame(float* out, uint32_t frames, uint32_t sampleRate, i
             if (oh != lastH) { ++dh; lastH = oh; }
             if (oq != lastQ) { ++dq; lastQ = oq; }
         }
-        // Histogramme des ÉCARTS entre instants consécutifs, en cycles CPU. Un pas
-        // 250 kHz vaut ~32 cycles à 8 MHz : tout écart inférieur tombe dans le même pas.
-        // Écarts entre écritures consécutives, en cycles CPU. Un pas 250 kHz vaut
-        // ~32 cycles à 8 MHz. La distribution est le vrai discriminant : un flux
-        // d'instants sonores distincts donne des écarts étalés, tandis qu'un mixeur
-        // qui pose R8/R9/R10 pour UN MÊME instant donne un histogramme bimodal
-        // (2 écarts courts pour 1 long) — cf. Super Hang-On, 66,7 % / 33,3 %.
+        // Histogramme des écarts entre écritures consécutives, en cycles CPU. Un pas 250 kHz
+        // vaut ~32 cycles à 8 MHz : tout écart inférieur tombe dans le même pas. Des instants
+        // sonores distincts donnent des écarts étalés ; un mixeur qui pose R8/R9/R10 pour un
+        // même instant, un histogramme bimodal (2 écarts courts pour 1 long ;
+        // Super Hang-On : 66,7 % / 33,3 %).
         int lt32 = 0, lt64 = 0, ge64 = 0; int64_t pc = -1;
         for (const RegEvent& e : events_) {
             if (pc >= 0) { const int64_t g = int64_t(e.cycle) - pc;

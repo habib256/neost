@@ -1,22 +1,14 @@
-// =============================================================================
 //  AppConfig.hpp — neost.cfg : structure, analyse, écriture, profils nommés.
 //
-//  Extrait de main.cpp, qui frôlait les 5000 lignes en mélangeant la persistance,
-//  une douzaine de panneaux ImGui et la boucle principale. Ce découpage n'est pas
-//  cosmétique : le FORMAT de configuration est de la logique pure (des parseurs,
-//  une écriture atomique) et, tant qu'il vivait dans main.cpp, RIEN ne pouvait
-//  l'exercer — main.cpp n'est lié à aucune cible de test. Ici, la TU ne dépend ni
-//  de GLFW ni d'ImGui : elle entre dans neost_core, donc dans neost-selftest
-//  (cf. tests/selftest_logic.cpp, aller-retour parse↔écriture).
-//
-//  Ce qui RESTE dans main.cpp : tout ce qui touche la Machine (loadRtcFromConfig,
-//  snapshotRtc) et la politique de gel de la borne (saveConfig).
+//  Logique pure : la TU ne dépend ni de GLFW ni d'ImGui, elle entre dans neost_core,
+//  donc dans neost-selftest (tests/selftest_logic.cpp, aller-retour parse↔écriture).
+//  Restent dans main.cpp : ce qui touche la Machine (loadRtcFromConfig, snapshotRtc)
+//  et la politique de gel de la borne (saveConfig).
 //
 //  ⚠ writeConfigKeys et parseConfigLine se répondent clé pour clé : ne toucher
 //  qu'ensemble, sinon un réglage s'écrit sans jamais se relire (ou l'inverse).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 
 #include <map>
@@ -36,15 +28,12 @@
 
 namespace neost::appconfig {
 
-// --- Persistance des préférences (dernier ROM, type de moniteur) -------------
-// Fichier neost.cfg à la racine du projet (à côté de build/).
-// cpu = cœur 68000 (toujours "moira", cycle-exact ; clé conservée pour rétro-compat —
-// une ancienne valeur "musashi" est tolérée puis ramenée à "moira" avec un avertissement).
-// Défaut machine : 512 Ko ST + cœur Moira.
+// Préférences persistées dans neost.cfg, à la racine du projet (à côté de build/).
+// cpu = cœur 68000 (toujours "moira" ; clé gardée pour rétro-compat : une ancienne
+// valeur "musashi" est ramenée à "moira" avec un avertissement).
 // joyport = port ST visé par l'émulation joystick clavier (0 ou 1, défaut 1 =
-// port « jeux »). L'activation de cette émulation N'EST PAS persistée : elle
-// démarre toujours OFF (elle avale flèches + Alt droit, ce qui « casse » le
-// clavier des jeux — Cuddly, Captain Blood…) ; F11/menu l'activent à la session.
+// port « jeux »). Son activation N'EST PAS persistée : elle démarre toujours OFF
+// (elle avale flèches + Alt droit, donc le clavier des jeux) ; F11/menu l'activent.
 struct Config { std::string rom; std::string disk; std::string diskb; std::string cart; bool mono = false;
                 std::vector<std::string> libraryFavorites, libraryRecent;
                 std::map<std::string, std::string> libraryBootRom;  // image → ROM validée par le joueur
@@ -95,21 +84,17 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 // repli sur les banques système. NeoST livre TimGM6mb dans roms/gm/.
                 std::string gmSoundFont = "roms/gm";
                 bool midiOutPort = false;  // MIDI OUT → port virtuel « NeoST MIDI OUT » (CoreMIDI/ALSA)
-                // Appareils MIDI hôtes, désignés par leur NOM (un index se serait mis à
-                // pointer le mauvais appareil dès qu'on en débranche un autre ; le nom
-                // survit au débranchement ET permet la reconnexion à chaud).
-                //
-                // SORTIE : un AIGUILLAGE, pas un Thru box. Chaque destination porte le
-                // masque des canaux qu'elle reçoit — « instrument 1 de Cubase vers le
-                // piano logiciel, instrument 2 vers la groovebox ». Les messages système
-                // (horloge, SysEx) vont à toutes, les filtrer casserait la synchro.
-                // ENTRÉE : une FUSION. Chaque source peut être forcée sur son canal,
-                // sans quoi deux claviers émettant tous deux sur le canal 1 seraient
-                // inséparables et finiraient sur la même piste du séquenceur.
+                // Appareils MIDI hôtes, désignés par leur NOM : il survit au débranchement
+                // d'un autre appareil (un index glisserait) et permet la reconnexion à chaud.
+                // SORTIE : un aiguillage. Chaque destination porte le masque des canaux
+                // qu'elle reçoit ; les messages système (horloge, SysEx) vont à toutes,
+                // les filtrer casserait la synchro.
+                // ENTRÉE : une fusion. Chaque source peut être forcée sur son canal, sans
+                // quoi deux claviers émettant sur le canal 1 seraient inséparables.
                 // `uid` : identifiant unique de l'hôte (CoreMIDI ; chemin USB sous winmm ;
-                // adresse de la carte sous ALSA), vide si indisponible (client logiciel)
-                // ou si la config précède son introduction. Sans lui, deux
-                // appareils du MÊME MODÈLE sont indistinguables — cf. MidiEndpoint.hpp.
+                // adresse de la carte sous ALSA), vide si indisponible (client logiciel,
+                // ancienne config). Sans lui, deux appareils du MÊME MODÈLE sont
+                // indistinguables — cf. MidiEndpoint.hpp.
                 struct MidiOutDev { std::string name; uint16_t channels = 0xFFFF; std::string uid; };
                 // `zones` : splitter clavier (plages de notes → canal, transposition),
                 // vide = la source entière sur `channel`. Cf. audio/MidiZones.hpp.
@@ -123,11 +108,9 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 // MIDI Time Code tiré du transport du ST, vers les sorties hôtes :
                 // 0 = coupé, 24, 25, 29 (= 29,97 drop-frame), 30. Cf. MidiTimecode.hpp.
                 int midiMtc = 0;
-                // ACTIF PAR DÉFAUT depuis que Munt est vendorisé (extern/mt32emu) : la
-                // bibliothèque est toujours là, il n'y a plus de raison d'attendre que
-                // l'utilisateur découvre l'option. Sans ROM Roland dans mt32Roms,
-                // l'ouverture échoue proprement et main.cpp remet le drapeau à false
-                // en affichant l'erreur — aucun silence, aucune casse.
+                // Actif par défaut (Munt vendorisé, extern/mt32emu). Sans ROM Roland dans
+                // mt32Roms, l'ouverture échoue et main.cpp remet le drapeau à false en
+                // affichant l'erreur.
                 bool midiOutMt32 = true;   // MIDI OUT → Roland MT-32/CM-32L émulé (Munt), mixé dans la sortie
                 std::string mt32Roms = "roms/mt32"; // dossier des ROM Roland (MT32_*/CM32L_*)
                 std::string mt32Model = "auto";     // auto | mt32 | cm32l (page Sound)
@@ -208,10 +191,9 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 std::string printerModel = "fx80";   // son modèle (io/EscpModels.hpp)
                 bool showCfg = true;           // fenêtre des réglages matériels
                 bool showFloppy = true;        // fenêtre indépendante des disquettes
-                // Version de la DISPOSITION d'interface. Quand elle change, on resème la
-                // disposition ancrée une fois : sinon un imgui.ini écrit par une version
-                // précédente garde des nœuds pour des fenêtres disparues et la nouvelle
-                // fenêtre Configuration flotte au-dessus de l'écran ST.
+                // uiVersion : version de la DISPOSITION d'interface. Quand elle change, on
+                // resème la disposition ancrée une fois : sinon un ancien imgui.ini garde des
+                // nœuds de fenêtres disparues et Configuration flotte au-dessus de l'écran ST.
                 bool uiWelcomeAlways = false;  // fenêtre d'accueil à chaque démarrage
                 int uiVersion = 0;
                 std::string uiAccent = "blue"; // accent de l'interface (gui/Theme)
@@ -243,10 +225,8 @@ bool parseRtcConfig(const std::string& s, Rtc::DateTime& dt);
 // Hygiène d'UNE ligne de neost.cfg, avant toute comparaison de valeur : retire la
 // fin de ligne CRLF et les blancs de queue — ceux-ci SAUF sur les clés de chemin
 // (rom=, disk=, gemdos=…), où une espace finale fait partie du nom. Exposée parce que le headless a son
-// PROPRE lecteur du même fichier (--from-cfg) : tant que la règle était recopiée
-// là-bas, les deux pouvaient diverger — et elles divergeaient (le headless ne
-// rognait que le '\r', si bien qu'un « machine=st » suivi d'une espace retombait
-// en silence sur la machine par défaut). Une seule définition, deux appelants.
+// PROPRE lecteur du même fichier (--from-cfg) : une seule définition, deux appelants
+// (sinon un « machine=st » suivi d'une espace retombe en silence sur la machine par défaut).
 void trimConfigLine(std::string& line);
 
 // Applique UNE ligne « clé=valeur » à `c` (partagé par neost.cfg et les profils).
@@ -280,7 +260,7 @@ struct EnvOverrides {
 // valeur du fichier. Un champ que l'utilisateur a changé en séance (montage par le
 // menu, profil) diffère de la surcharge et s'écrit normalement. La cartouche suit le
 // GEMDOS : la cartouche système du HD occupe $FA0000, appShutdown lit donc cart=
-// vide — sans ce retour, le cart= de l'utilisateur était effacé.
+// vide — sans ce retour, le cart= de l'utilisateur serait effacé.
 Config persistableConfig(const Config& c, const EnvOverrides& o);
 Config loadConfig(const std::string& exeDir);
 
@@ -288,8 +268,8 @@ Config loadConfig(const std::string& exeDir);
 void writeConfigKeys(std::ostream& f, const Config& w, bool full);
 // Masque de canaux MIDI ↔ texte. « 1-16 », « 2 », « 1,3,10-12 », et « none » pour le
 // masque VIDE — jeton nécessaire, sans quoi « aucun canal » ne se distingue pas d'une
-// ligne illisible et l'appareil coupé revient grand ouvert au redémarrage. Déclarés
-// ici pour que l'auto-test puisse les exercer : c'est de la logique pure.
+// ligne illisible et l'appareil coupé revient grand ouvert au redémarrage. Exercés
+// par l'auto-test.
 uint16_t    parseChannelMask(const std::string& s);
 std::string formatChannelMask(uint16_t m);
 

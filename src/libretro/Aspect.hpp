@@ -5,11 +5,9 @@
 //   · Moniteur (défaut) : celle du bureau (src/gui/StScreenView.cpp). [B] Zone active à 1,60 sur le SM124
 //     monochrome et à 1,40 sur le SC1224 couleur des ST, STE et Mega (source : kSc1224LineStretch,
 //     core/Framing.hpp). TT et Falcon gardent la règle des 640 × 400 points.
-//   · Téléviseur automatique, PAL ou NTSC : un téléviseur 4:3 a une géométrie fixée par sa norme. Le pixel du ST
-//     y prend la largeur que donne son horloge face à l'horloge « pixels carrés » de la
-//     norme, et chaque ligne du ST (non entrelacée) la hauteur de deux lignes de l'image
-//     entrelacée. D'où un aspect différent à 50 et à 60 Hz (TODO « Rapport d'aspect selon
-//     la cadence »).
+//   · Téléviseur automatique, PAL ou NTSC : géométrie fixée par la norme (calcul et sources dans
+//     Aspect.cpp). D'où un aspect différent à 50 et à 60 Hz (TODO « Sources manquantes »,
+//     ligne « Rapport d’aspect »).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================

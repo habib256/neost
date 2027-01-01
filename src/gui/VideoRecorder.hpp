@@ -1,4 +1,3 @@
-// =============================================================================
 //  VideoRecorder — enregistre l'écran et le son de l'Atari dans un AVI (MJPEG, PCM).
 //
 //  L'horloge est le SON : chaque trame émulée apporte ses échantillons, et l'image due à cet instant. Une cadence qui
@@ -6,7 +5,6 @@
 //  propre fil ; s'il prend du retard, une image est répétée plutôt que l'émulation ralentie.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <atomic>
 #include <condition_variable>

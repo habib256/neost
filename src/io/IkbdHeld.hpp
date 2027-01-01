@@ -4,8 +4,8 @@
 //  Un état (ou un instantané du retour arrière) porte l'entrée que l'hôte tenait À LA
 //  SAUVEGARDE : boutons de souris (Ikbd::mouseLeft_/mouseRight_), touches
 //  (hostKeys_), joystick (hostJoy_). Le recharger fait croire à l'IKBD que l'hôte
-//  tient encore ce qu'il a lâché depuis : le GEM gardait le bouton enfoncé jusqu'au
-//  prochain mouvement, le TOS répétait une touche sans fin (TODO § 3.6, 2026-12-16).
+//  tient encore ce qu'il a lâché depuis : le GEM garde le bouton enfoncé jusqu'au
+//  prochain mouvement, le TOS répète une touche sans fin (TODO § 3.6).
 //  Ikbd::resetHw remet aussi les boutons à zéro alors qu'un doigt les tient encore.
 //
 //  Règle : l'entrée de l'hôte ne change pas parce que la machine a changé d'état.

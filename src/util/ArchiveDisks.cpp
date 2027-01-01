@@ -38,9 +38,9 @@ std::string extOf(const std::string& path) { return lowerOf(fs::path(path).exten
 // (documents, image de disque dur).
 constexpr std::uintmax_t kMaxArchiveBytes = std::uintmax_t(1) << 30;
 
-// Lit l'archive après avoir contrôlé sa nature et sa taille. L'ancienne lecture allait
-// jusqu'à la fin du flux sans rien vérifier : une archive de plusieurs gigaoctets occupait
-// autant de mémoire avant d'être refusée, un tube ou /dev/zero n'en finissait pas.
+// Lit l'archive APRÈS avoir contrôlé sa nature et sa taille : lue jusqu'à la fin du flux,
+// une archive de plusieurs gigaoctets occuperait autant de mémoire avant d'être refusée,
+// et un tube ou /dev/zero n'en finirait pas.
 bool readAll(const std::string& path, std::vector<uint8_t>& out, std::string& why) {
     std::error_code ec;
     const fs::file_status status = fs::status(path, ec);

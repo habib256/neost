@@ -43,7 +43,9 @@ static const double kRate[4] = { 6258.0, 12517.0, 25033.0, 50066.0 };
 static constexpr int64_t kTtCyclesPerSample50k = 160;
 
 // Cadence en échantillons par cycle d'ordonnanceur, sous forme de fraction num/den :
-// STE kRate / cpuHz (oscillateur séparé), TT 1 / (160 << (3 - mode)) (quartz maître).
+// STE kRate / cpuHz du quartz EN SERVICE (SCLK est un oscillateur à part : un autre quartz CPU
+// change le nombre de cycles par échantillon, pas la cadence du son) ; TT 1 / (160 << (3 - mode))
+// (quartz maître : cycles par échantillon fixes, la cadence suit le quartz).
 static void dacRatio(const Bus& bus, uint8_t mode, int64_t& num, int64_t& den) {
     if (bus.machine == MachineType::Tt) {
         num = 1;
@@ -71,19 +73,13 @@ static double dacHz(const Bus& bus, uint8_t mode) {
 // Les trois cartes donnent le même rapport : [B] STE f. 5 et TT030/32 C301762-001 f. 8, YM par 1,8 kΩ, DMA par 10 kΩ,
 // DAC0802 chargé par 8,2 kΩ ; Mega STE rév. 2 f. 6, YM par 1,5 kΩ (R611), DAC chargé par 10 kΩ (R602), 2 % de plus.
 // [A] rapporté, même sens : P. Putnik, atari.8bitchip.info/STEamFix.html (2021), YM « about 6x louder than DMA ».
-// Hatari compte ¾ (−0,1875 ; [D] dmaSnd.c:520-535 @ f0736b24), 6,7 dB de plus : écart voulu depuis le 2026-12-27.
+// Hatari compte ¾ (−0,1875 ; [D] dmaSnd.c:520-535 @ f0736b24), 6,7 dB de plus : écart voulu.
 // [F] Valeur exacte dans la fourchette, et écrêtage possible de U507 à trois voies. Tranché par une capture d'un STE,
 // YM et DMA à pleine échelle (TODO § 3.4).
 static constexpr float kDmaGain = -0.087f;
 
-// Horloge CPU (Hz) pour dater la consommation DAC en cycles (cf. Mfp / Scheduler) : le
-// quartz EN SERVICE, car SCLK est un oscillateur à part (cf. kRate) — un autre quartz CPU
-// change le nombre de cycles par échantillon, pas la cadence du son. Sur TT, l'inverse :
-// le nombre de cycles par échantillon est fixe et la cadence suit le quartz (dacRatio).
-
-// Câble le MFP et lui annonce que cette machine possède le son DMA (STE/Mega STE) :
-// seul ce signal autorise le MFP à XOR la ligne XSINT dans GPIP7 (cf. Hatari
-// MFP_Main_Compute_GPIP7). Sur un ST sans son DMA, le composant n'est pas câblé ici.
+// Câble le MFP et lui annonce le son DMA (STE/Mega STE) : seul ce signal l'autorise à XOR XSINT
+// dans GPIP7 (cf. Hatari MFP_Main_Compute_GPIP7, XOR réservé à Config_IsMachineSTE()/TT()).
 void DmaSound::setMfp(Mfp* m) {
     mfp_ = m;
     if (mfp_) mfp_->setHasDmaSound(true);
@@ -114,7 +110,7 @@ void DmaSound::setMfp(Mfp* m) {
 //     un front toutes les 4 unités de la grille. QH (broche 13) va au TAI (broche 22) du
 //     MFP-ST. GPIP7 reçoit XMONO ⊕ la sortie de U907C (74LS86 ; entrées SINT et RP908
 //     broche 3, feuille 9), par U907D, sans retard.
-// [B] Même feuille relue à 300 dpi le 2026-12-04 (lot videl2) : A (broche 1), B (broche 2)
+// [B] Même feuille relue à 300 dpi : A (broche 1), B (broche 2)
 //     et CLR (broche 9) de U309 sont reliés ensemble à la sortie de U907C. Une descente de
 //     XSINT vide le registre par CLR, asynchrone : TAI tombe aussitôt, et le décompte des fins
 //     de trame (AER bit 4 = 0) n'est pas retardé. Une montée entre des 1 en A·B : QH monte au
@@ -164,7 +160,7 @@ void DmaSound::onTaiRise() {
 // début/fin. Port de Hatari DmaSnd_StartNewFrame ([D] dmaSnd.c:456-479 @ f0736b24) : si début ==
 // fin (égalité STRICTE, comparateur du HW) ET repeat OFF, la trame est VIDE → on
 // coupe la lecture SANS lever XSINT (sinon GPIP7 resterait figé HAUT, faussant la
-// détection moniteur ; bug des demos start==end comme l'Amberstar cracktro).
+// détection moniteur ; témoin : Amberstar cracktro, début == fin).
 // Repeat ON, ou fin < début → on ne coupe pas : le fetch avance avec wrap 24 bits
 // (début == fin, repeat ON → trame 2^22 octets, cf. fifoRefill).
 void DmaSound::startNewFrame() {
@@ -191,7 +187,7 @@ void DmaSound::startNewFrame() {
 // DmaSnd_FIFO_Refill ([D] dmaSnd.c:342-368 @ f0736b24). C'est ICI que la fin de trame est
 // détectée : au FETCH du dernier mot (le vrai DMA fetche en avance de la FIFO
 // sur le DAC) → XSINT bas (event Timer A), puis relatch si repeat, sinon le
-// MATÉRIEL auto-efface le bit PLAY ($FF8901 relit 0 — démo STE « Faster »).
+// MATÉRIEL auto-efface le bit PLAY ($FF8901 relit 0 — témoin : démo STE « Faster »).
 // Le fetch est un cycle RAM du MCU : compteur de 22 bits posé sur le bus RAM et
 // décodé par le seul MMU (traduction, aliasing de banques), jamais la ROM ni la
 // cartouche — Bus::ramCycleRead8.
@@ -324,8 +320,8 @@ void DmaSound::updateDac() {
 // Tic HBL — port de DmaSnd_STE_HBL_Update ([D] dmaSnd.c:727-741 @ f0736b24) : le DMA garde la
 // FIFO pleine à chaque ligne (refill), le DAC consomme ce qui est dû (update),
 // puis la FIFO est re-remplie derrière. C'est ce grain « par ligne » qui rend
-// fidèles les programmes modifiant le tampon PENDANT la lecture (Mental
-// Hangover, Power Up Plus) : les octets sont figés au fetch, pas relus après.
+// fidèles les programmes modifiant le tampon PENDANT la lecture (Mental Hangover,
+// Power Up Plus) : les octets sont figés au fetch, pas relus après.
 void DmaSound::onHbl() {
     if (!playing_ && fifoNb_ == 0) return;             // son DMA totalement inactif
     fifoRefill();
@@ -400,7 +396,7 @@ void DmaSound::reset(bool cold) {
     capR_ = capW_;                                 // flux capturé drainé
     // Début, fin et compteur à 0, à chaud comme à froid. [D] Hatari dmaSnd.c:250-256 @ 36a8acf0 le
     // fait « even on warm reset ? (fix 'Brace' by Diamond Design) », sans source. Sur STE, le
-    // schéma et la netlist le donnent (relu le 2026-12-05) :
+    // schéma et la netlist le donnent :
     // [B] Schéma STe C300780-001 rév. A (3 oct. 1989, extern/mistery/doc, SHA-256 408a1394…),
     //     feuille 1 : le bouton S100 déclenche le LM555 U104 (le même qui tient la mise sous
     //     tension, C102), dont la sortie attaque les 7406 U210A/U210B : XRESET et XHALT ;
@@ -447,7 +443,7 @@ void DmaSound::reset(bool cold) {
 //     p. 5-29, SHA-256 e41cbe7e… : « The RESET instruction causes the processor to assert
 //     RESET for 124 clock periods to reset the external devices of the system »), le GST MCU
 //     la voit comme le bouton.
-// [B] ST-4081 (ST4081S.PDF, SHA-256 935c4dd9…), relu en image le 2026-12-05 : feuille 9,
+// [B] ST-4081 (ST4081S.PDF, SHA-256 935c4dd9…) : feuille 9,
 //     la plage /RESET (IT P9044, I4 P9043, I16 P9045) donne RESB ; feuille 7, la porte NO2
 //     P7032 puis l'inverseur I2 P7034 donnent POR3BO à partir de RESB et d'ITESTB seuls ;
 //     feuille 1, POR3BO passe par quatre inverseurs (P1046, P1047, P1063, P1064) : PORB.
@@ -459,9 +455,6 @@ void DmaSound::reset(bool cold) {
 //    tombent : la lecture S'ARRÊTE ;
 //  - feuille 14 : les deux étages de la fin (NA2(LRESB, PORB) puis PORB seul, PE058/PE059) ;
 //  - feuille 17 : le compteur SND (AA2(PORB, LRESB), PH073-PH075).
-// Avant le 2026-12-05, NeoST lisait PORB comme une mise sous tension distincte et gardait
-// PLAY, REPEAT et la fin latchée (« son DMA non coupé ») ; aucun titre ni étalon ne
-// l'appuyait (commit 2bdc23d8 : « Étalons inchangés »).
 // [D] MiSTery gstmcu.v:434-447 @ 4a6db7cc coupe aussi le contrôle et SNDON sur resb (que
 //     atarist_sdram.sv:200 @ a00deb5 abaisse sur l'instruction RESET) : d'accord. Hatari
 //     customreset (cpu/hatari-glue.c:54-77 @ 36a8acf0) ne touche pas au son DMA : écart voulu,
@@ -626,8 +619,7 @@ static double shelfPlateauDb(double dB, double fRef, double f0, bool lowShelf) {
 static void shelf1(bool lowShelf, double dB, double f0, double fs,
                    double& b0, double& b1, double& a1) {
     // M_PI n'est PAS standard (POSIX seulement) : MinGW ne le définit pas sans
-    // _USE_MATH_DEFINES, et le build Windows échouait ici. Constante locale plutôt
-    // qu'une macro conditionnelle — même valeur, aucune dépendance de plateforme.
+    // _USE_MATH_DEFINES, d'où la constante locale.
     constexpr double kPi = 3.14159265358979323846;
     const double g = std::pow(10.0, dB / 20.0);
     const double t = std::tan(kPi * f0 / fs);
@@ -645,8 +637,8 @@ static void shelf1(bool lowShelf, double dB, double f0, double fs,
 void DmaSound::applyTone(float* out, uint32_t frames, uint32_t sampleRate) {
     if ((mwBass_ == 6 && mwTreble_ == 6) || sampleRate == 0) return;   // 0/0 dB → bypass
     // Codes 0-12 → -12..+12 dB (pas de 2 dB) ; codes 13-15 SATURENT à +12 dB, comme la
-    // table LMC1992_Bass_Treble_Table de Hatari ([D] dmaSnd.c:211-214 @ f0736b24) — sans ça les codes
-    // 13-15 donnaient +14/+16/+18 dB. [B] LMC1992 TL/H/10789 p. 10, note 3 : hors table, « may
+    // table LMC1992_Bass_Treble_Table de Hatari ([D] dmaSnd.c:211-214 @ f0736b24).
+    // [B] LMC1992 TL/H/10789 p. 10, note 3 : hors table, « may
     // result in erroneous results » ; la fiche ne définit pas ces codes.
     const int bassCode = mwBass_   < 12 ? mwBass_   : 12;
     const int trebCode = mwTreble_ < 12 ? mwTreble_ : 12;
@@ -740,7 +732,7 @@ static constexpr double kLmcMakeup = 2.0;
 // −40 dB, X1010X = 0 dB ; 2 dB par pas. Ordre des étages (Fig. 3) : sélecteur, tonalité, volume,
 // faders ; au-delà de 41 et de 21, codes non définis, rendus à 0 dB.
 float DmaSound::masterGain() const {
-    // Pas de 2 dB ; valeurs au-delà du max = 0 dB. Sortie mono → moyenne G/D.
+    // Sortie mono → moyenne G/D.
     const double mdB = (mwMaster_ >= 40 ? 0 : (mwMaster_ - 40) * 2);
     const double ldB = (mwLeft_   >= 20 ? 0 : (mwLeft_   - 20) * 2);
     const double rdB = (mwRight_  >= 20 ? 0 : (mwRight_  - 20) * 2);
@@ -835,10 +827,8 @@ uint8_t DmaSound::read8(uint32_t addr) {
         case 0x03: return uint8_t(startAddr_ >> 16);
         case 0x05: return uint8_t(startAddr_ >> 8);
         case 0x07: return uint8_t(startAddr_);
-        // Compteur courant (position de lecture) : position LIVE cycle-exacte
-        // dérivée de l'horloge émulée (cf. liveCounter — port DmaSnd_GetFrameCount
-        // qui appelle Sound_Update en tête). À l'ARRÊT, le vrai HW renvoie
-        // l'adresse de DÉBUT, pas la dernière position ([D] dmaSnd.c:756-759 @ f0736b24).
+        // Compteur courant : cf. liveCounter. À l'ARRÊT, adresse de DÉBUT, pas la dernière
+        // position ([D] dmaSnd.c:756-759 @ f0736b24).
         case 0x09: return uint8_t(liveCounter() >> 16);
         case 0x0B: return uint8_t(liveCounter() >> 8);
         case 0x0D: return uint8_t(liveCounter());
@@ -1111,7 +1101,7 @@ void DmaSound::mixSegment(float* st, const float* ym, uint32_t count, uint32_t s
 
 // Version stéréo « push » : rejoue les transitions PLAY/STOP de la trame à leur cycle
 // exact (segments entre événements), comme YM2149::synthesizeFrame. Sans horloge
-// câblée : repli sur un segment unique aligné sur l'état CPU live (ancien comportement).
+// câblée : repli sur un segment unique aligné sur l'état CPU live.
 void DmaSound::mixStereo(float* st, const float* ym, uint32_t frames, uint32_t sampleRate, int64_t frameCycles, float dmaGain) {
     if (!cycleClock_) {                                       // repli legacy (pas de timeline)
         syncAudioFromCpu();

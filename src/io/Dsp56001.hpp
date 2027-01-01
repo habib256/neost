@@ -3,8 +3,8 @@
 //
 //  Objet par instance, sans état global (le selftest crée plusieurs machines dans
 //  le même processus). Entièrement entier, donc déterministe. Le câblage au Bus, au
-//  Scheduler, au MFP et au Crossbar n'est PAS fait ici (lot B2/B3) : la classe offre
-//  l'interface que ces lots utiliseront.
+//  Scheduler, au MFP et au Crossbar n'est PAS fait ici : la classe n'offre
+//  que l'interface.
 //
 //  Horloge : [B] Atari Falcon030 Service Guide C303062-001 (1er oct. 1992) § 2.3.11.1,
 //  broche 127 EXTAL : « External 32 MHz clock input ». Les durées du UM sont en cycles
@@ -34,7 +34,7 @@ class StateArchive;
 
 // Côté Crossbar du lien SSI. Les deux signaux sont ceux que le DSP émet vers la
 // matrice en mode « handshake » du Falcon (Hatari dsp_core.c:673, 688 et 708 @ a03cd7c3 :
-// DSP_SsiTransmit_SC1 et DSP_SsiTransmit_SC2). Le Crossbar (lot C) l'implémente.
+// DSP_SsiTransmit_SC1 et DSP_SsiTransmit_SC2). Le Crossbar l'implémente.
 class DspSsiLink {
 public:
     // Port C bit 4 (SC1) passé à 1 en mode handshake : le DSP demande un mot
@@ -77,7 +77,7 @@ public:
     // Impulsion RESET complète (entrée puis sortie de l'état reset).
     void reset();
     // Niveau de la broche RESET (actif = maintenu en reset). Sur le Falcon : PSG
-    // port A bit 4 (lot B2). La sortie de reset relit le mode (mode 1 sur Falcon).
+    // port A bit 4. La sortie de reset relit le mode (mode 1 sur Falcon).
     void setResetLine(bool asserted);
     Run runState() const;
 

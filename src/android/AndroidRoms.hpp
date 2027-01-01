@@ -1,22 +1,16 @@
-// =============================================================================
-//  AndroidRoms.hpp — Les ROM système que l'APK embarque, et le choix persistant.
+// AndroidRoms.hpp — Les ROM système que l'APK embarque, et le choix persistant.
 //
-//  L'APK déballe SIX EmuTOS (packaging/android/stage_assets.sh) ; jusqu'au
-//  2026-11-12 le frontend ne démarrait que sur etos192us, les autres dormaient
-//  dans le stockage interne. Cette table est l'UNIQUE liste : le déballage
-//  (prepareData), la page ROM du menu et la lecture du choix enregistré la
-//  parcourent toutes — une ROM ajoutée ici l'est partout.
+// L'APK déballe SIX EmuTOS (packaging/android/stage_assets.sh). Cette table est l'UNIQUE
+// liste : le déballage (prepareData), la page ROM du menu et la lecture du choix
+// enregistré la parcourent toutes — une ROM ajoutée ici l'est partout.
 //
-//  Depuis le 2026-12-04, une même ROM peut figurer DEUX fois : l'EmuTOS 512 Ko sert
-//  le TT030 et le Falcon030 (décision de l'auteur : ces profils sont proposés sur
-//  toutes les plateformes). Une entrée est donc le couple (fichier, machine), et le
-//  choix enregistré nomme les deux.
+// Une même ROM peut figurer DEUX fois : l'EmuTOS 512 Ko sert le TT030 et le Falcon030.
+// Une entrée est donc le couple (fichier, machine), et le choix enregistré nomme les deux.
 //
-//  Logique PURE (ni SDL, ni ImGui, ni E/S) : neost-selftest la verrouille, y
-//  compris contre les vraies ROM du dépôt (taille ↔ machine, pays du clavier).
+// Logique PURE (ni SDL, ni ImGui, ni E/S) : neost-selftest la verrouille, y
+// compris contre les vraies ROM du dépôt (taille ↔ machine, pays du clavier).
 //
-//  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
+// (c) 2026 VERHILLE Arnaud — projet NeoST.
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -83,8 +77,8 @@ inline std::string androidTrim(const std::string& s) {
 }
 }  // namespace detail
 
-// Contenu du fichier de choix → index. Format « fichier machine » (depuis le
-// 2026-12-04) ; « fichier » seul (APK antérieur) désigne la première entrée de ce
+// Contenu du fichier de choix → index. Format « fichier machine » ; « fichier » seul
+// (APK antérieur) désigne la première entrée de ce
 // fichier. Blancs et fin de ligne (CR/LF) ignorés ; fichier absent, vide, nom ou
 // machine inconnus (APK plus ancien, fichier abîmé) → ROM par défaut, JAMAIS un
 // chemin arbitraire : seule une ROM de la table est chargée.
@@ -110,8 +104,7 @@ inline std::string formatAndroidRomChoice(int index) {
     return std::string(kAndroidRoms[index].file) + " " + machineName(kAndroidRoms[index].machine) + "\n";
 }
 
-// =============================================================================
-//  Réglages des profils TT030 et Falcon030 (page ROM du menu, fichier machine.cfg).
+// Réglages des profils TT030 et Falcon030 (page ROM du menu, fichier machine.cfg).
 //
 //  Le menu ne porte que ce qu'un téléphone peut régler utilement : la mémoire, le
 //  moniteur et la sortie écoutée. Les valeurs reprennent celles de neost.cfg et des
@@ -126,7 +119,6 @@ inline std::string formatAndroidRomChoice(int index) {
 // [B] Atari TT030 Field Service Manual § 2.2.4 : 2 Mio de base, extension de 2 ou
 //     8 Mio — d'où 2, 4 et 10 Mio (machineRamBytes, MachineType.hpp).
 // [B] Atari Falcon030 Service Guide C303062-001 § 1.0-1.1 : cartes de 1, 4 et 14 Mio.
-// =============================================================================
 struct AndroidHw {
     uint8_t ttMem = 1;          // index dans kTtMemMiB
     uint8_t ttMonitor = 0;      // 0 couleur, 1 mono
@@ -247,9 +239,6 @@ inline std::size_t androidRamBytes(MachineType m, const AndroidHw& hw) {
     return std::size_t(1) << 20;
 }
 
-// Moniteur couleur ? (Mfp::colorMonitor, bit 7 du GPIP.) Le TT et le Falcon en
-// monochrome sont les seuls cas « mono » : la famille ST reste en couleur, comme
-// avant l'ajout de ces profils.
 inline std::size_t androidTtRamBytes(const AndroidHw& hw) {
     return std::size_t(kTtFastRamMiB[hw.ttFastRam % kTtFastRamCount]) << 20;
 }
@@ -260,6 +249,9 @@ inline bool androidHardDiskExt(const std::string& e) {
 }
 inline bool androidCdExt(const std::string& e) { return e == ".iso" || e == ".cue"; }
 
+// Moniteur couleur ? (Mfp::colorMonitor, bit 7 du GPIP.) Le TT et le Falcon en
+// monochrome sont les seuls cas « mono » : la famille ST reste en couleur, comme
+// avant l'ajout de ces profils.
 inline bool androidColorMonitor(MachineType m, const AndroidHw& hw) {
     if (m == MachineType::Tt) return hw.ttMonitor % 2 == 0;
     if (m == MachineType::Falcon) return hw.falconMonitor % 4 != 3;

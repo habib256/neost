@@ -1,11 +1,8 @@
-// =============================================================================
 //  DongleTable — quelle clé brancher pour quelle disquette (disks/dongles.txt).
-// =============================================================================
 //
-//  La ludothèque n'a pas de manifeste : c'est un scan de fichiers. Pour que la borne
-//  (et l'utilisateur pressé) n'ait pas à ouvrir la page Dongles avant Leader Board,
-//  une table texte associe un MOTIF (sous-chaîne du nom d'image, insensible à la
-//  casse) à un branchement :
+//  La ludothèque est un scan de fichiers, sans manifeste : une table texte associe un
+//  MOTIF (sous-chaîne du nom d'image, insensible à la casse) à un branchement, pour
+//  que la borne n'ait pas à passer par la page Dongles :
 //
 //      # motif = port:périphérique     (ports : joy0 joy1 rs232 printer cartbutton)
 //      # motif = cart:modèle           (modèles : cubase2 cubase3 auto notator)
@@ -15,7 +12,6 @@
 //  Politique : on ne remplit que les emplacements VIDES — un réglage explicite de
 //  l'utilisateur n'est jamais écrasé — et on le dit (message d'état). Logique pure,
 //  testée par neost-selftest ; l'application des branchements reste au frontend.
-// =============================================================================
 #pragma once
 #include <string>
 #include <vector>

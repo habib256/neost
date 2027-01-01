@@ -1,11 +1,9 @@
-// =============================================================================
 //  KeyboardWindow.hpp — Fenêtre « Keyboard » : le clavier du ST dessiné depuis la
 //  table de gui/StKeyboardLayout, une touche cliquable par scancode IKBD (appui
 //  tant que le bouton de la souris est tenu ; Shift/Control/Alternate sont
 //  COLLANTS : un clic les arme, ils retombent après la touche suivante ou sur un
 //  second clic).
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 class Machine;
 

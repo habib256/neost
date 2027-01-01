@@ -1,4 +1,3 @@
-// =============================================================================
 //  DriveSoundMix.hpp — Bruits du lecteur de disquette rendus en PCM, sans dépendance.
 //
 //  Rend les échantillons de roms/drivesound/ pour les frontends. Le bureau
@@ -14,7 +13,6 @@
 //  Cosmétique : rien de ceci n'entre dans l'état de la machine.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <cstdint>
 #include <string>

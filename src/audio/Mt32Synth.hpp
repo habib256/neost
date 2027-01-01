@@ -2,11 +2,9 @@
 //  Mt32Synth.hpp — Roland MT-32 / CM-32L émulé (libmt32emu, projet Munt, LGPL 2.1)
 //  branché sur le MIDI OUT de l'ACIA et mixé dans la sortie audio de NeoST.
 //
-//  C'est l'expandeur que visaient les morceaux Cubase d'avant General MIDI (timbres
-//  LA, rythmique « Rhythm Part ») : les numéros de programme d'un `.ALL` de 1991
-//  retrouvent leur sens. Munt a besoin des ROM Roland (MT32_CONTROL/MT32_PCM ou
-//  CM32L_CONTROL/CM32L_PCM), sous copyright : l'utilisateur les dépose dans
-//  roms/mt32/ (cf. README), NeoST ne les fournit pas.
+//  Munt a besoin des ROM Roland (MT32_CONTROL/MT32_PCM ou CM32L_CONTROL/CM32L_PCM),
+//  sous copyright : l'utilisateur les dépose dans roms/mt32/ (cf. README), NeoST ne
+//  les fournit pas.
 //
 //  Horloge = l'AUDIO : chaque octet MIDI est daté du cycle 68000 où l'ACIA l'a émis,
 //  puis converti en horodatage « échantillons rendus » de Munt au moment du rendu de

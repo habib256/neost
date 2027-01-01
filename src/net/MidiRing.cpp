@@ -79,9 +79,8 @@ bool MidiRing::ingest(const uint8_t* d, int n, const std::string& source, int64_
         return false;
     } else if (haveOldSession_ && session == oldSession_) {
         // Datagramme tardif de la session que le pair vient de quitter (réordonné sur
-        // le réseau) : il rebasculait srcSession_ en arrière, remettait lastSeq_ à
-        // zéro, et la session courante repassait ensuite pour « nouvelle » — doublons
-        // et octets d'une ancienne session réinjectés (2026-11-12).
+        // le réseau) : l'accepter rebasculerait srcSession_ en arrière et réinjecterait
+        // doublons et octets de l'ancienne session.
         ++stats_.duplicate;
         return false;
     } else if (session != srcSession_) {        // même source, pair redémarré
@@ -138,7 +137,6 @@ bool MidiRing::open(const std::string& peer, int listenPort) {
     neonet::netInitOnce();
     close();
 
-    // Résout le pair aval "hôte:port".
     const auto colon = peer.rfind(':');
     if (colon == std::string::npos) { rtrace("bad peer", peer); return false; }
     const std::string host = peer.substr(0, colon);
@@ -159,7 +157,6 @@ bool MidiRing::open(const std::string& peer, int listenPort) {
     fd_ = static_cast<neonet::SocketHandle>(socket(AF_INET, SOCK_DGRAM, 0));
     if (!neonet::socketValid(fd_)) { rtrace("socket failed", ""); return false; }
 
-    // Écoute locale (amont).
     sockaddr_in in{};
     in.sin_family = AF_INET;
     in.sin_addr.s_addr = htonl(INADDR_ANY);
@@ -194,8 +191,8 @@ void MidiRing::close() {
     flush();
     if (neonet::socketValid(fd_)) { neonet::sockClose(fd_); fd_ = neonet::kInvalidSocket; }
     peerAddrLen_ = 0;
-    // Les octets reçus de l'anneau fermé ne sortent plus : tryPop les livrait encore à
-    // l'ACIA après la coupure, puis en tête de l'anneau suivant.
+    // Les octets reçus de l'anneau fermé ne doivent plus sortir par tryPop, ni vers
+    // l'ACIA après la coupure, ni en tête de l'anneau suivant.
     jitter_.clear();
     haveSrc_ = false;
     haveOldSession_ = false;
@@ -236,9 +233,8 @@ void MidiRing::poll(const std::function<bool(uint8_t)>& accept) {
         const int rc = int(::recvfrom(fd_, buf, sizeof buf, 0,
                                       reinterpret_cast<sockaddr*>(&from), &fromLen));
 #endif
-        // Un datagramme UDP vide est légal et recvfrom rend alors 0 : le prendre pour « plus
-        // rien à lire » arrêtait la collecte, un datagramme vide par trame suffisait à
-        // retenir tout ce qui le suivait. Il passe à ingest, qui le compte mal formé.
+        // Un datagramme UDP vide est légal et recvfrom rend alors 0 : ce n'est pas « plus
+        // rien à lire ». Il passe à ingest, qui le compte mal formé.
 #ifdef _WIN32
         // [B] Microsoft Learn, « recvfrom function (winsock2.h) » : un datagramme plus long
         // que le tampon est tronqué et l'appel échoue en WSAEMSGSIZE ; il est consommé.

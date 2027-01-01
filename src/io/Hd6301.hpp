@@ -1,5 +1,4 @@
 #pragma once
-// =============================================================================
 //  Hd6301 — le microcontrôleur du clavier : cœur, minuterie, liaison série et ports.
 //
 //  Exécute la ROM de 4 Ko du clavier de l'Atari ST, et les programmes que certains jeux y envoient ($20, $22).
@@ -16,7 +15,6 @@
 //      n'a pas ce retard.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST. GPL v3.
-// =============================================================================
 #include <array>
 #include <cstddef>
 #include <cstdint>

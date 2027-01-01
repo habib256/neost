@@ -50,8 +50,8 @@ class Dsp56001;
 class Crossbar;
 #include "core/CartDevice.hpp"
 
-// Contrôleur IDE du Falcon vu par le Bus ($F00000-$F0003F, lot D). Le Bus ne sait
-// que router ; l'objet qui l'implémente répond aux octets de la plage.
+// Contrôleur IDE du Falcon vu par le Bus ($F00000-$F0003F). Le Bus ne sait que router ;
+// l'objet qui l'implémente répond aux octets de la plage.
 class FalconIdePort {
 public:
     virtual uint8_t ideRead8(uint32_t addr) = 0;
@@ -59,10 +59,7 @@ public:
 protected:
     ~FalconIdePort() = default;
 };
-// -----------------------------------------------------------------------------
-//  Plan mémoire de l'Atari ST (bus d'adresses 24 bits → 16 Mo adressables).
-//  Les constantes documentent le POURQUOI de chaque zone.
-// -----------------------------------------------------------------------------
+// Plan mémoire de l'Atari ST (bus d'adresses 24 bits → 16 Mo adressables).
 namespace stmap {
     // $000000-$0007FF : variables système + table des vecteurs d'exception.
     // C'est de la RAM, mais protégée en écriture en mode superviseur par le MMU
@@ -182,7 +179,7 @@ public:
     TtRtc& ttRtc() { return ttRtc_; }
     FalconNvram& falconNvram() { return falconNvram_; }
     uint8_t falconBusControl() const { return falconBusControl_; }
-    // VIDEL du Falcon : registres $FF8200-$FF82FF et palette $FF9800 (lot A, core/Videl.hpp).
+    // VIDEL du Falcon : registres $FF8200-$FF82FF et palette $FF9800 (core/Videl.hpp).
     // Le moniteur suit $FF8006 (falconMonitorType) avant chaque usage.
     Videl& videl() { videl_.setMonitor(Videl::Monitor(falconMonitorType())); return videl_; }
     neost::FalconTrace falconTrace;
@@ -199,8 +196,8 @@ public:
     uint16_t stPaletteWord(unsigned index) const;
     void setStPaletteWord(unsigned index, uint16_t st);
 
-    // Save-state : pour l'instant la RAM (le gros bloc). ROM/cartouche NON sérialisées
-    // (rechargées depuis leurs fichiers). L'état MMIO complet du Bus viendra ensuite.
+    // Save-state : la RAM (le gros bloc), la cartouche, puis l'état MMIO et de configuration
+    // du Bus. La ROM n'est PAS sérialisée (rechargée depuis son fichier). Détail : Bus.cpp.
     void serialize(StateArchive& ar);
 
     // Charge une image TOS ; romBase lue dans l'en-tête (os_base, offset 8), la taille
@@ -220,12 +217,9 @@ public:
     // rester vide pour que GemdosHd::unmount sache qu'elle lui appartient.
     void clearCartPath() { cartPath_.clear(); }
 
-    // -------------------------------------------------------------------------
     //  Accès vus par le CPU. Le 68000 est BIG-ENDIAN ; l'hôte (x86/arm64) est
     //  little-endian. On assemble donc les mots octet par octet : la RAM/ROM
     //  est stockée dans l'ordre natif ST, sans surprise pour le débogueur hexa.
-    // -------------------------------------------------------------------------
-    //
     //  CHEMIN CHAUD. Le décodage complet (overlay de boot, banques MMU, ROM,
     //  cartouche, MMIO) vit dans les variantes *Slow, hors ligne. Ici on ne traite
     //  que le cas ultra-majoritaire — RAM ordinaire en traduction identité — pour
@@ -249,8 +243,7 @@ public:
     }
     void write8(uint32_t addr, uint8_t v) {
         addr = normalizeAddress(addr);
-        // (pas de garde overlay : write8 n'en a jamais eu — l'overlay est une
-        //  redirection de LECTURE, l'écriture va bien en RAM.)
+        // Pas de garde overlay : c'est une redirection de LECTURE, l'écriture va bien en RAM.
         // DEBUG (NEOST_WATCH=hex, cf. Machine.cpp) : trace datée des écritures dans
         // [watchBase_, watchBase_+0x300) — l'équivalent du breakpoint tracking
         // Hatari « b ($addr).w ! ($addr).w :trace ». Désarmé : un test de bool.
@@ -508,13 +501,12 @@ public:
     //  3. Carte par octet (whitelist) : un accès word/long ne FAUTE que si TOUS ses
     //     octets tombent en zone bus error. Ainsi `move.w $FF8204` fonctionne (octet
     //     pair fautif + octet impair valide) alors que `move.b $FF8204` faute.
-    //  CHEMIN CHAUD : le CPU appelle busFaultN à CHAQUE accès (~5,5 % des
-    //  instructions au profil callgrind, presque entièrement pour rien). La RAM
-    //  ordinaire — au-dessus des variables système, sous les 4 Mo — ne faute JAMAIS,
-    //  ni en lecture ni en écriture, ni en mode utilisateur : aucun des trois étages
-    //  ci-dessous ne la concerne (étage 1 = ROM/cartouche/$0-$7, étage 2 = $0-$7FF et
-    //  espace IO, étage 3 = busFault(), dont la toute première ligne renvoie false
-    //  pour tout `addr < $400000`). On court-circuite donc l'appel hors ligne.
+    //  CHEMIN CHAUD : le CPU appelle busFaultN à CHAQUE accès (~5,5 % des instructions au
+    //  profil callgrind). La RAM ordinaire — au-dessus des variables système, sous les 4 Mo —
+    //  ne faute JAMAIS, ni en lecture ni en écriture, ni en mode utilisateur : aucun des trois
+    //  étages ci-dessous ne la concerne (étage 1 = ROM/cartouche/$0-$7, étage 2 = $0-$7FF et
+    //  espace IO, étage 3 = busFault(), qui rend false pour tout `addr < $400000`). On
+    //  court-circuite donc l'appel hors ligne.
     bool busFaultN(uint32_t addr, unsigned n, bool write) const {
         if (machineHas68030(machine)) {
             // 68030 (TT, Falcon) : même raccourci, déduit de busFaultNSlow pour un accès
@@ -594,8 +586,7 @@ public:
     // Broche /RESET du 68000 (instruction RESET, $4E70) : réinitialise les PÉRIPHÉRIQUES
     // sans toucher au CPU ni à l'ordonnanceur — port de customreset() d'Hatari
     // (cpu/hatari-glue.c:54). Un loader de jeu/démo s'en sert pour faire taire la machine
-    // héritée du TOS ; sans elle, le YM continuait de jouer, les timers MFP du TOS
-    // tiraient des IRQ dans le code du jeu, et le moteur disquette restait en rotation.
+    // héritée du TOS : YM, timers MFP du TOS, moteur disquette.
     void peripheralReset();
 
     Shifter* shifter = nullptr;
@@ -622,13 +613,10 @@ public:
     Rtc*     rtc     = nullptr;   // horloge RP5C15 ($FFFC21) — Mega ST / Mega STE
     MidiAcia* midi   = nullptr;   // ACIA MIDI ($FFFC04) — bouclage OUT→IN
     Cpu68k*  cpu     = nullptr;   // pour rafraîchir l'IPL après un accès MMIO
-    // Vol de cycles bus par un maître DMA (blitter, DMA disquette…) — A23 : la
-    // primitive UNIQUE. Elle stalle le CPU (addBusWaitCycles) et, HORS quantum
-    // seulement (callback d'échéance, discriminé par Cpu68k::inRun), crédite
-    // l'ordonnanceur (addStolenCycles) — dans le quantum, `ran` capte déjà l'avance
-    // et créditer la compterait deux fois. Ce couple invariant vivait recopié dans
-    // Blitter::billCycles ET Fdc::billDmaCycles (« MÊME INVARIANT QUE BL3 ») ; le
-    // troisième maître de bus l'aurait recopié une troisième fois.
+    // Vol de cycles bus par un maître DMA (blitter, DMA disquette…) : la primitive UNIQUE.
+    // Elle stalle le CPU (addBusWaitCycles) et, HORS quantum seulement (callback d'échéance,
+    // discriminé par Cpu68k::inRun), crédite l'ordonnanceur (addStolenCycles) — dans le
+    // quantum, `ran` capte déjà l'avance et créditer la compterait deux fois.
     void stealBusCycles(Scheduler* sched, int n);
     // Watch d'écriture (debug, cf. write8) : hook posé par Machine si NEOST_WATCH.
     // Adresses de la ligne vidéo en cours de lecture (ST, Mega ST, STE, Mega STE), tenues par le
@@ -698,7 +686,7 @@ public:
     std::function<void()> dspSync;
     std::function<void()> dspHostChanged;
     // Port IDE du Falcon ($F00000-$F0003F), hors de l'espace MMIO. Nul : la plage
-    // fait une bus error, comme avant l'existence du contrôleur (lot D).
+    // fait une bus error.
     FalconIdePort* falconIde = nullptr;
     bool falconIdeSelect(uint32_t addr) const {
         return falconIde && machine == MachineType::Falcon && addr >= 0xF00000u && addr <= 0xF0003Fu;
@@ -896,21 +884,11 @@ private:
     uint8_t  mmioRead8 (uint32_t addr);
     void     mmioWrite8(uint32_t addr, uint8_t v);
 
-    // =========================================================================
-    //  A31 — TABLE DE PLAGES MMIO (2026-08-28)
-    //
-    //  Avant : deux chaînes de `if` de ~110 lignes chacune (mmioRead8 /
-    //  mmioWrite8), à ORDRE SÉMANTIQUE IMPLICITE. Ajouter une puce demandait de
-    //  toucher les deux, au bon endroit, sans que rien ne dise où était « le bon
-    //  endroit ». La table le dit : une ligne par puce, plage INCLUSIVE, porte
-    //  explicite, et les deux dispatches se réduisent à une recherche.
-    //
-    //  ⚠ Ce que la table N'A PAS absorbé, et pourquoi : le port cartouche
-    //  ($FA0000-$FBFFFF, read8Slow/write8Slow). L'ISP1160 et la NE2000 y voient
-    //  TOUS DEUX le même accès — ce n'est pas un « premier qui répond gagne »,
-    //  c'est un bus partagé sans schéma connu. Le forcer dans une table de
-    //  premier-match serait le décrire faux.
-    // =========================================================================
+    // Table de plages MMIO : une ligne par puce, plage INCLUSIVE, porte explicite ; mmioRead8
+    // et mmioWrite8 se réduisent à une recherche.
+    // ⚠ Le port cartouche ($FA0000-$FBFFFF, read8Slow/write8Slow) n'y est PAS : l'ISP1160 et
+    // la NE2000 y voient TOUS DEUX le même accès — un bus partagé sans schéma connu, pas un
+    // « premier qui répond gagne ».
     // Masque des profils (un bit par MachineType) sur lesquels une ligne PEUT répondre.
     // Deux lignes ne se recouvrent que si leurs masques sont disjoints : le Falcon
     // remplace des puces du STE aux mêmes adresses (VIDEL, Crossbar), et l'ordre des
@@ -922,7 +900,7 @@ private:
         uint8_t  machines;                        // profils possibles (cf. mbit) ; claims affine
         // Porte : puce câblée + modèle de machine + parité d'adresse quand elle
         // compte (le RTC ne décode que les adresses IMPAIRES). Rendre false =
-        // l'accès retombe sur la GLUE, exactement comme avant.
+        // l'accès retombe sur la GLUE.
         bool    (Bus::*claims)(uint32_t) const;
         uint8_t (Bus::*read)(uint32_t);
         void    (Bus::*write)(uint32_t, uint8_t);
@@ -933,8 +911,7 @@ private:
     // Index de mmioSlotFor sur $FF8000-$FFFFFF : rang de la ligne de la table dont la
     // plage couvre l'adresse pour le modèle courant (0xFF : aucune), rebâti quand le
     // modèle change. Cache hors état : même résultat que le parcours de la table, dont
-    // les plages sont disjointes par profil (mmioTableDisjoint). Le port hôte du DSP,
-    // dernière ligne, était cherché à chaque lecture du 68030 qui l'interroge.
+    // les plages sont disjointes par profil (mmioTableDisjoint).
     static constexpr uint32_t kMmioIndexBase = 0xFF8000u;
     mutable std::vector<uint8_t> mmioIndex_;
     mutable uint8_t mmioIndexMachines_ = 0;
@@ -963,7 +940,7 @@ private:
     bool claimsDsp     (uint32_t) const { return dsp && machineHasDsp(machine); }
     bool claimsCrossbar(uint32_t a) const;
 
-    // Handlers : les CORPS des anciennes branches, déplacés tels quels.
+    // Handlers (MmioSlot::read et write).
     // $FF8007, contrôle du bus. [B] Falcon030 DevDoc 1992-10-01, Hardware.10 (PDF p. 21,
     // lu sur l'image) et Toolkit v1.1 (1993-02-01) Hardware.10 : « CPUCLK Set to 8MHz at
     // reset, then set to 16MHz by TOS » → bit 0 à 0 au reset. [D] Hatari
@@ -1014,8 +991,7 @@ private:
 public:
     // Contrôle de COHÉRENCE de la table, appelable sans machine (cf.
     // tests/selftest_logic.cpp). Deux plages qui se recouvrent rendraient l'ordre
-    // des lignes significatif — c'est-à-dire le défaut qu'A31 corrige. Renvoie
-    // false et NOMME les deux coupables.
+    // des lignes significatif. Renvoie false et NOMME les deux coupables.
     static bool mmioTableDisjoint(const char** a, const char** b);
     // Nombre de plages décrites — pour qu'un test puisse dire « la table n'est pas
     // vide » plutôt que de valider le vide.
@@ -1046,20 +1022,12 @@ private:
     // Port fidèle de Hatari stMemory.c (RAS/CAS + aliasing). Cf. Bus.cpp.
     int64_t  mmuTranslate(uint32_t addr) const;
 
-    // -------------------------------------------------------------------------
-    //  Cache de décodage MMU — le gain le plus gros du chemin chaud.
-    //
-    //  mmuTranslate() refaisait le décodage COMPLET de $FF8001 à chaque octet :
-    //  lecture de la config, deux `switch` de taille de banque, une division pour
-    //  la taille de RAM posée, puis le remappage RAS/CAS. Le profil callgrind d'un
-    //  boot TOS le mesurait à ~7 % des instructions du programme, pour 12,8 millions
-    //  d'appels en 300 trames — alors que le résultat ne dépend QUE de deux
-    //  entrées : l'octet de config et la taille de ram[].
-    //
-    //  On mémorise donc le décodage et on le REVALIDE par comparaison de ces deux
-    //  entrées, plutôt que par une invalidation explicite posée aux sites d'écriture :
-    //  impossible d'en oublier un (écriture $FF8001, changement de taille RAM,
-    //  reset, chargement de save-state…), au prix de deux comparaisons.
+    // Cache de décodage MMU — le gain le plus gros du chemin chaud. Le résultat de
+    // mmuTranslate() ne dépend QUE de l'octet de config ($FF8001) et de la taille de ram[]
+    // (sans cache : ~7 % des instructions d'un boot TOS au profil callgrind, 12,8 millions
+    // d'appels en 300 trames). Il est REVALIDÉ par comparaison de ces deux entrées plutôt
+    // qu'invalidé aux sites d'écriture : impossible d'en oublier un (écriture $FF8001,
+    // changement de taille RAM, reset, chargement de save-state…), au prix de deux comparaisons.
     //
     //  mmuFastLimit_ = longueur du préfixe [0, limite) sur lequel la traduction est
     //  l'IDENTITÉ. C'est le cas dès qu'une banque est annoncée à sa taille réelle
@@ -1067,14 +1035,13 @@ private:
     //  réduisent alors à `addr & (taille-1)` recollé au début de banque, soit `addr`.
     //  Config exotique (banque sur-déclarée pour un test de RAM, banque vide) →
     //  limite 0 ou réduite à la banque 0, et le décodage complet reprend la main.
-    // -------------------------------------------------------------------------
     mutable uint32_t    mmuFastLimit_ = 0;
     mutable uint8_t     mmuCacheConf_ = 0xFF;               // 0xFF = jamais bâti
     mutable std::size_t mmuCacheRam_  = static_cast<std::size_t>(-1);
     // rebuildMmuCache dépend AUSSI de `machine` (règle banque 1 : ST/Mega ST lisent
     // les bits 0-1 de $FF8001, STE/Mega STE calquent la banque 1 sur la banque 0,
-    // cf. Bus.cpp:245). `machine` doit donc faire partie de la clé de revalidation,
-    // sinon une bascule ST↔STE à chaud (Machine::reconfigure, Machine.hpp:136) qui
+    // cf. Bus::rebuildMmuCache). `machine` doit donc faire partie de la clé de revalidation,
+    // sinon une bascule ST↔STE à chaud (Machine::reconfigure, Machine.hpp) qui
     // ne change ni conf ni taille RAM laisserait le cache rance. (Aucune config
     // atteignable ne produit d'octet faux aujourd'hui — les limites ST/STE coïncident
     // sur les tailles standard — mais on ne laisse pas le piège armé.)
@@ -1082,7 +1049,7 @@ private:
     void rebuildMmuCache(uint8_t conf) const;
 
     // Config mémoire effective. Sans Glue branchée (tests unitaires du Bus seul),
-    // on la dérive de la RAM posée — exactement ce que faisait mmuTranslate.
+    // on la dérive de la RAM posée.
     uint8_t mmuConfNow() const {
         return glue ? glue->memConfig_ : memConfigForBytes(ram.size());
     }
@@ -1098,11 +1065,10 @@ private:
     // garde son sens — la vidéo et les DMA (ramCycle*, videoRead16At) le lisent et ne
     // doivent pas être ralentis par la carte de chaleur —, d'où ce membre dédié :
     // cpuFastLimit_ = mmuFastLimit_, ou 0 carte attachée, recalculé par
-    // rebuildMmuCache et setHeatSink. Même revalidation, même coût qu'avant : la
-    // fermeture ne coûte AUCUN test. 68030 et fenêtre ROM : un ET avec fastMask_
-    // (tous bits à 1, ou 0 carte attachée), pas de branchement.
-    // Toujours en ligne : le profil du TT (sample, 2026-12-04) le montrait appelé hors ligne
-    // depuis write8/read16 — 2 à 4 % du temps d'un 68030 pour un ET (docs/PERFORMANCE.md § 7).
+    // rebuildMmuCache et setHeatSink. Même revalidation : la fermeture ne coûte AUCUN test.
+    // 68030 et fenêtre ROM : un ET avec fastMask_ (tous bits à 1, ou 0 carte attachée), pas
+    // de branchement. Toujours en ligne : appelé hors ligne depuis write8/read16, il coûtait
+    // 2 à 4 % du temps d'un 68030 pour un ET (profil du TT, docs/PERFORMANCE.md § 7).
 #if defined(__GNUC__) || defined(__clang__)
     __attribute__((always_inline))
 #endif
@@ -1121,7 +1087,7 @@ private:
     // read16Slow, read32, write16, write32, carte attachée seulement). Un octet compte
     // sa cellule s'il l'ouvre (adresse paire), s'il est seul (accès octet) ou s'il est
     // le premier de l'accès : un mot ou un long DÉSALIGNÉ du 68030 compte aussi la
-    // cellule de son premier octet impair, qu'il datait sans la compter.
+    // cellule de son premier octet impair.
     uint32_t heatFirst_ = 0;
     bool heatCounts(uint32_t addr) const {
         return ioAccessWidth_ == 1 || !(addr & HeatMap::kCellMask) || addr == heatFirst_;

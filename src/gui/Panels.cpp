@@ -1,4 +1,3 @@
-// Panels — voir Panels.hpp.
 #include "gui/Panels.hpp"
 
 #include <algorithm>

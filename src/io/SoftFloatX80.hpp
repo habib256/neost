@@ -61,11 +61,10 @@ inline f80  defaultNaN() { return f80{ 0x7FFF, 0xFFFFFFFFFFFFFFFFull }; }     //
 // 2500, 2527, 2645, 2806, 3097) et rend un NaN par défaut avec OPERR.
 // [B] Le 68881, lui, les accepte et les normalise (cf. normalizeUnnormal) : Fpu::genOp le fait
 //     avant chaque opération. Les gardes ci-dessous ne restent que comme filet.
-// ⚠ Sans cette garde, sqrt_ GELAIT l'émulateur : estimateSqrt32 recevait une mantisse
-// dont le bit 63 est nul, l'estimation initiale partait à côté, et la boucle de
-// correction décrémentait le significande UN PAR UN — jusqu'à 1,7 MILLIARD d'itérations
-// mesurées, avec un pire cas théorique de 2^63. Atteignable depuis le code invité :
-// FMOVE.X <ea>,FP0 accepte 12 octets arbitraires, puis FSQRT.
+// ⚠ Sans cette garde, sqrt_ gèle l'émulateur : sur une mantisse à bit 63 nul, estimateSqrt32
+// part à côté et la boucle de correction décrémente le significande UN PAR UN (1,7 milliard
+// d'itérations mesurées, pire cas théorique 2^63). Atteignable par l'invité : FMOVE.X <ea>,FP0
+// accepte 12 octets arbitraires, puis FSQRT.
 inline bool invalidEncoding(f80 a) {
     const int32_t e = a.high & 0x7FFF;
     return e != 0 && e != 0x7FFF && !(a.low & 0x8000000000000000ull);
@@ -166,12 +165,9 @@ inline bool lt128(uint64_t a0, uint64_t a1, uint64_t b0, uint64_t b1) {
 }
 inline void add192(uint64_t a0,uint64_t a1,uint64_t a2,uint64_t b0,uint64_t b1,uint64_t b2,
                    uint64_t& z0,uint64_t& z1,uint64_t& z2) {
-    // La retenue sortante du 128 bits BAS doit remonter dans z0. L'ancien
-    // « add128(a0,c1,b0,0,z0,c0) » la déposait dans c0 — puis la JETAIT : z0 valait
-    // a0+b0 tout court. Seul appelant : sqrt_, où b0 == 0, si bien que le reste ne
-    // bougeait plus et que la boucle de raffinement tournait à l'infini — FSQRT gelait
-    // l'émulateur sur toute racine exactement représentable (1.0, 9.0, 100.0, 0.25…).
-    // Hatari propage en trois temps ([D] softfloat-macros.h:433-440 @ f0736b24).
+    // ⚠ La retenue sortante du 128 bits BAS doit remonter dans z0, en trois temps comme Hatari
+    // ([D] softfloat-macros.h:433-440 @ f0736b24). Sans elle, sqrt_ (seul appelant, b0 == 0)
+    // boucle à l'infini sur toute racine exactement représentable (1.0, 9.0, 100.0, 0.25…).
     uint64_t c1=0; add128(a1,a2,b1,b2,z1,z2); if(lt128(z1,z2,b1,b2)) c1=1;
     z0 = a0 + b0 + c1;
 }
@@ -199,12 +195,11 @@ inline uint32_t estimateSqrt32(int aExp, uint32_t a) {
 }
 
 inline void normalizeSubnormal(uint64_t aSig, int32_t& zExp, uint64_t& zSig) {
-    // « -sc » et NON « 1 - sc » : le format étendu du 68881 a un bit entier EXPLICITE,
-    // là où le x87/IEEE l'a implicite. softfloat.c porte les deux formes derrière un
-    // #ifdef SOFTFLOAT_68K ([D] softfloat.c:1061-1065 @ f0736b24) — défini en tête de softfloat.h, donc
-    // TOUJOURS actif chez Hatari — et c'est la branche x87 qui avait été portée ici.
-    // Effet : TOUT opérande dénormal ressortait exactement ×2 (et FGETEXP décalé de 1),
-    // sur FADD/FSUB/FMUL/FDIV/FSQRT/FREM/FMOD/FGETEXP/FGETMAN/FSCALE.
+    // ⚠ « -sc » et NON « 1 - sc » : le format étendu du 68881 a un bit entier EXPLICITE, là où
+    // le x87/IEEE l'a implicite. C'est la branche #ifdef SOFTFLOAT_68K de softfloat.c
+    // ([D] softfloat.c:1061-1065 @ f0736b24), toujours active chez Hatari (macro définie en
+    // tête de softfloat.h). Avec la forme x87, tout opérande dénormal ressort exactement ×2 (et
+    // FGETEXP décalé de 1), sur FADD/FSUB/FMUL/FDIV/FSQRT/FREM/FMOD/FGETEXP/FGETMAN/FSCALE.
     int sc = clz64(aSig); zSig = aSig << sc; zExp = -sc;
 }
 
@@ -370,8 +365,8 @@ inline f80 sub(f80 a, f80 b, Status& st) {
 // et FMOVECR (fpp_round32/64). Différence avec roundAndPack : la mantisse est arrondie à 24 ou
 // 53 bits, mais l'exposant garde la plage ÉTENDUE (seuils 0x7FFE / 0), là où roundAndPack
 // applique en plus un expOffset qui rabat la plage sur celle du simple/double précision.
-// Passer par roundAndPack faisait donc déborder FSGLMUL/FSGLDIV vers 2^±126 au lieu de
-// 2^±16383 — un résultat parfaitement représentable rendu ±∞.
+// ⚠ Passer par roundAndPack ferait déborder FSGLMUL/FSGLDIV vers 2^±126 au lieu de 2^±16383 :
+// un résultat parfaitement représentable serait rendu ±∞.
 inline f80 roundSigAndPack(int prec, int sign, int32_t zExp, uint64_t zSig0, uint64_t zSig1, Status& st) {
     const int rm = st.roundingMode;
     const bool rne = (rm == round_nearest_even);
@@ -671,18 +666,14 @@ inline f80 getMan(f80 a, Status& st) {
 // Port de `roundAndPackInt32/16/8` + `floatx80_to_int32/16/8`
 // (hatari/src/cpu/softfloat/softfloat.c). `bits` ∈ {32,16,8}.
 //
-// ⚠ POURQUOI CE CHEMIN EXISTE, alors que `Fpu::encodeFmt` savait déjà « arrondir ».
-// Il arrondissait un `double` obtenu par `extToD` — donc APRÈS une première perte de
-// 64 → 53 bits de mantisse. Deux arrondis successifs ne valent pas un seul : l'étendu
-// juste au-dessus de 0,5 ($3FFE 80000000_00000001) retombe EXACTEMENT sur 0,5 en
-// double, puis la règle du pair le plus proche l'envoie sur 0 — là où le 68881 rend 1,
-// la valeur étant strictement supérieure à 0,5. Exhibé par le test 10 de
-// `tools/make_fpu_testrom.py` (2026-09-02). On convertit donc depuis la mantisse
-// 64 bits, sans jamais passer par un flottant hôte.
+// ⚠ Convertir depuis la mantisse 64 bits, jamais via un `double` hôte (`extToD`) : deux
+// arrondis successifs ne valent pas un seul. L'étendu juste au-dessus de 0,5
+// ($3FFE 80000000_00000001) retombe sur 0,5 en double, puis le pair le plus proche donne 0,
+// là où le 68881 rend 1 (test 10 de `tools/make_fpu_testrom.py`).
 //
 // Les 7 bits de poids faible servent de bits d'arrondi (d'où le décalage à
 // `0x4037 = 16383 + 63 - 7`) ; `shift64RightJamming` conserve la « collante » qui
-// distingue une demie EXACTE d'une demie APPROCHÉE — c'est elle qui manquait.
+// distingue une demie EXACTE d'une demie APPROCHÉE.
 inline int64_t roundAndPackInt(int bits, int sign, uint64_t absZ, Status& st) {
     const int  rm  = st.roundingMode;
     const bool rne = (rm == round_nearest_even);
@@ -735,10 +726,8 @@ inline int64_t toInt(f80 a, int bits, Status& st) {
 
 // --- Conversion étendu → SIMPLE / DOUBLE (FMOVE.S / FMOVE.D) -------------------
 // Port de `roundAndPackFloat32/64` + `floatx80_to_float32/64` (softfloat.c).
-// Mêmes raisons que `toInt` : `Fpu::encodeFmt` fabriquait un `double` hôte avec
-// l'arrondi HÔTE (toujours au plus près), ignorant le mode du FPCR, et ne levait
-// ni INEX2 ni UNFL ; en D il ne signalait même pas l'OVFL. Ici l'arrondi se fait UNE
-// fois, depuis la mantisse 64 bits, dans le mode demandé, avec les drapeaux.
+// Mêmes raisons que `toInt` : l'arrondi se fait UNE fois, depuis la mantisse 64 bits, dans le
+// mode du FPCR, avec INEX2, UNFL et OVFL — ce qu'un `double` hôte (toujours au plus près) ignore.
 inline void shift32RightJamming(uint32_t a, int count, uint32_t& z) {
     if (count == 0)      z = a;
     else if (count < 32) z = (a >> count) | ((a << ((-count) & 31)) != 0);

@@ -1,4 +1,3 @@
-// =============================================================================
 //  HeatMapHarness.cpp — le harnais --heat-at de la fenêtre « Memory Heatmap » :
 //  file des commandes et GESTES INJECTÉS.
 //
@@ -78,7 +77,6 @@
 //  « + » (ex. shift+left, ctrl+g, primary+a).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "gui/HeatMapWindow.hpp"
 #include "gui/HeatMapWindowState.hpp"
 
@@ -115,7 +113,7 @@ const char* const kGestureWords[] = {"point", "at", "mini", "minibutton", "win",
                                      "gl", "lit", "layout", "type", "dock",
                                      "resize", "appsize", "noise", "dockwatch", "wait", "state", "tip", "shot", "dump"};
 
-// ---- Disposition simulée -------------------------------------------------------------------
+// ---- Disposition simulée
 // Caractère non décalé de chaque touche (jeton GLFW = position sur un clavier US), ce que
 // glfwGetKeyName rendrait sous cette disposition. Lettres et chiffres absents de la table :
 // identiques au QWERTY US (lettre minuscule, chiffre).
@@ -168,7 +166,7 @@ bool setLayout(const std::string& name) {
     return true;
 }
 
-// ---- Touches -------------------------------------------------------------------------------
+// ---- Touches
 struct KeyName { const char* name; int glfw; ImGuiKey imgui; };
 const KeyName kKeys[] = {
     {"left", GLFW_KEY_LEFT, ImGuiKey_LeftArrow},   {"right", GLFW_KEY_RIGHT, ImGuiKey_RightArrow},
@@ -233,7 +231,7 @@ int parseMods(const std::string& spec, std::string& rest) {
     return mods;
 }
 
-// ---- Entrées physiques coupées ----------------------------------------------------------------
+// ---- Entrées physiques coupées
 void dropCursorPos(GLFWwindow*, double, double) {}
 void dropCursorEnter(GLFWwindow*, int) {}
 void dropMouseButton(GLFWwindow*, int, int, int) {}
@@ -246,7 +244,7 @@ std::string g_clipboard;
 const char* clipGet(ImGuiContext*) { return g_clipboard.c_str(); }
 void clipSet(ImGuiContext*, const char* t) { g_clipboard = t ? t : ""; }
 
-// ---- Injection ------------------------------------------------------------------------------
+// ---- Injection
 void postMods(int mods) {
     ImGuiIO& io = ImGui::GetIO();
     io.AddKeyEvent(ImGuiMod_Ctrl, (mods & GLFW_MOD_CONTROL) != 0);
@@ -297,7 +295,7 @@ void injModKeys(App& A, HeatWindow& S, int mods, bool down) {
     }
 }
 
-// -1 : nom inconnu (« click bogus » devenait un clic gauche).
+// -1 : nom inconnu, jamais un bouton par défaut.
 int buttonByName(const std::string& n) {
     if (n == "left") return GLFW_MOUSE_BUTTON_LEFT;
     if (n == "right") return GLFW_MOUSE_BUTTON_RIGHT;
@@ -305,8 +303,7 @@ int buttonByName(const std::string& n) {
     return -1;
 }
 
-// Entier strict dans [lo, hi] (atoi lisait n'importe quoi, et un N démesuré empilait
-// autant d'étapes).
+// Entier strict dans [lo, hi] : un N démesuré empilerait autant d'étapes.
 bool intArg(const std::string& t, long lo, long hi, long& out) {
     if (t.empty()) return false;
     char* end = nullptr;
@@ -356,7 +353,7 @@ void physicalNoise(App& A) {
                                                                                            : "delivered (physical input live)");
 }
 
-// ---- Positions ------------------------------------------------------------------------------
+// ---- Positions
 bool cellPoint(const HeatWindow& S, uint32_t addr, float& x, float& y) {
     const hv::MemoryMap& mem = S.frozen ? S.frozenMem : S.map;
     const hv::CellRef c = hv::locateAddress(S.layout, mem, addr);
@@ -536,7 +533,7 @@ void logState(App& A, HeatWindow& S, const std::string& tag) {
     }
 }
 
-// ---- Expansion d'une commande en étapes -------------------------------------------------------
+// ---- Expansion d'une commande en étapes
 void push(HeatWindow& S, int delay, std::function<void()> act) { S.script.push_back(Step{delay, std::move(act)}); }
 
 // Entrée « Parent/Entrée » du menu contextuel : chaque morceau est un DÉBUT de libellé.
@@ -645,7 +642,6 @@ void expand(App& A, HeatWindow& S, const std::string& cmd) {
                                  it.window.c_str(), it.visible ? 1 : 0, it.min.x, it.min.y, it.max.x, it.max.y);
         });
     } else if (word == "inwin") {
-        // inwin NOM [FX FY] : fraction de la fenêtre (défaut : son centre).
         std::string name = arg;
         float fx = 0.5f, fy = 0.5f;
         {

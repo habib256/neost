@@ -2,12 +2,11 @@
 //  Crc32.hpp — CRC-32 IEEE (polynôme réfléchi $EDB88320, init $FFFFFFFF, inversion
 //  finale), celui de zlib et des en-têtes de save-state NeoST.
 //
-//  Pourquoi un module : le CRC des états était calculé octet par octet, et il
-//  pesait ~80 % d'un saveState et d'un loadState (mesuré le 2026-11-24 sur un état de
-//  1,87 Mo : 6,3 ms et 7,6 ms, contre ~1 ms pour émuler une trame). Or l'exécution
-//  anticipée et le jeu en réseau de libretro en font un de chaque PAR TRAME
-//  (docs/LIBRETRO.md). Valeurs IDENTIQUES à l'octet près : le format des fichiers
-//  .state ne bouge pas, les états déjà écrits restent lisibles.
+//  Pourquoi un module : octet par octet, le CRC pèse ~80 % d'un saveState et d'un
+//  loadState (mesuré le 2026-11-24 sur un état de 1,87 Mo : 6,3 ms et 7,6 ms, contre
+//  ~1 ms pour émuler une trame), et l'exécution anticipée et le jeu en réseau de
+//  libretro en font un de chaque PAR TRAME (docs/LIBRETRO.md). Valeurs IDENTIQUES à
+//  l'octet près : le format des fichiers .state ne bouge pas.
 //
 //  Trois chemins, même résultat (gardé par neost-selftest) :
 //    · crc32()          — le meilleur disponible : instruction CRC32 d'ARMv8 quand le

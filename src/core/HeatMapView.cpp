@@ -1,8 +1,5 @@
-// =============================================================================
 //  HeatMapView.cpp — Dessin de la carte de chaleur (cf. HeatMapView.hpp).
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "core/HeatMapView.hpp"
 #include "core/Bus.hpp"
 #include <algorithm>
@@ -74,9 +71,7 @@ inline void maxInto(uint32_t* __restrict acc, const uint32_t* __restrict src, ui
 
 }  // namespace
 
-// =============================================================================
-//  Mémoire décrite
-// =============================================================================
+// ---- Mémoire décrite
 MemoryMap describeBus(const Bus& bus) {
     MemoryMap m;
     auto clampTo = [](std::size_t n, Region r) {
@@ -137,9 +132,7 @@ MemoryMap describeBus(const Bus& bus) {
     return m;
 }
 
-// =============================================================================
-//  Options
-// =============================================================================
+// ---- Options
 int normalizeRowCells(int cells) {
     if (cells == kScreenRowCells) return cells;
     cells = std::clamp(cells, kMinRowCells, kMaxRowCells);
@@ -258,9 +251,7 @@ Options parseOptions(std::string_view text) {
     return o;
 }
 
-// =============================================================================
-//  Niveaux
-// =============================================================================
+// ---- Niveaux
 uint32_t horizonStamps(int fadeFrames, int64_t frameCycles) {
     fadeFrames = std::clamp(fadeFrames, 1, 1500);
     if (frameCycles <= 0) frameCycles = 313 * 512;
@@ -281,8 +272,6 @@ bool LevelTable::configure(int fadeFrames, int64_t frameCycles, bool trail) {
     trail_ = trail;
     horizon_ = horizonStamps(fadeFrames, frameCycles);
     table_.resize(horizon_);
-    // Fondu linéaire de 255 (âge 0) vers le plancher kFloor (âge horizon − 1) :
-    // niveau = kFloor + (255 − kFloor) × (h − âge) / h, arrondi.
     const uint64_t h = horizon_;
     for (uint64_t age = 0; age < h; ++age)
         table_[std::size_t(age)] = uint8_t(kFloor + ((255u - kFloor) * (h - age) + h / 2) / h);
@@ -311,9 +300,7 @@ uint32_t regionMaxCount(const HeatMap& heat, Region r, uint8_t show) {
     return most;
 }
 
-// =============================================================================
-//  Couleur
-// =============================================================================
+// ---- Couleur
 uint8_t wordLuma(uint16_t word) {
     return word ? uint8_t(24u + 3u * unsigned(__builtin_popcount(word))) : uint8_t(0);
 }
@@ -463,17 +450,13 @@ void glowImage(const HeatCell* cells, int w, int h, std::vector<uint32_t>& out, 
     }
 }
 
-// =============================================================================
-//  Disposition
-// =============================================================================
+// ---- Disposition
 Layout makeLayout(const MemoryMap& map, const Options& o, double aspect, double headerFrac) {
     Layout l;
     l.rowCells = normalizeRowCells(o.rowCells);
     l.bottomUp = o.bottomUp;
     if (!(aspect > 0) || !std::isfinite(aspect)) aspect = kDefaultAspect;
     aspect = std::clamp(aspect, 0.05, 20.0);
-    // Sans en-tête (headerFrac ≤ 0) : disposition compacte, seul un intervalle sépare
-    // deux étagères ; une seule étagère = les tuiles bord à bord du canevas en hauteur.
     const bool headers = headerFrac > 0 && std::isfinite(headerFrac);
     headerFrac = headers ? std::clamp(headerFrac, 0.04, 0.35) : 0.06;
     const int W = l.rowCells;
@@ -758,9 +741,7 @@ CellRef locateAddress(const Layout& l, const MemoryMap& map, uint32_t addr) {
     return ref;
 }
 
-// =============================================================================
-//  Transformation
-// =============================================================================
+// ---- Transformation
 namespace {
 // Une vue ou un point non fini (NaN, infini) ne doit jamais entrer dans la
 // transformation : il l'empoisonnerait pour toutes les trames suivantes.
@@ -833,9 +814,7 @@ CellRef hitScreen(const Layout& l, const Transform& t, double px, double py) {
     return hit(l, t.toCanvasX(px), t.toCanvasY(py));
 }
 
-// =============================================================================
-//  Échantillonnage
-// =============================================================================
+// ---- Échantillonnage
 Axis makeAxis(double e0, double e1, double pan, double scale, double view) {
     Axis a;
     if (!(scale > 0) || !(view > 0) || !(e1 > e0)) return a;
@@ -907,9 +886,7 @@ VisibleSpan visibleSpan(const Layout& l, const Transform& t, double w, double h,
     return v;
 }
 
-// =============================================================================
-//  Composition
-// =============================================================================
+// ---- Composition
 void composeColumn(const ComposeParams& p, int column, ColumnImage& out, ComposeStats* stats,
                    ComposeScratch* scratch) {
     ComposeScratch local;
@@ -1021,7 +998,7 @@ void composeColumn(const ComposeParams& p, int column, ColumnImage& out, Compose
         yt0[std::size_t(h)] = uint32_t(yt.size());
     }
 
-    // ---- Rangées à refaire ----------------------------------------------------------
+    // ---- Rangées à refaire
     // Une rangée est refaite si l'une des lignes du canevas qu'elle lit (dates : sa
     // partition ; fond : ses prises) recouvre une page signalée. Prudent en X : une
     // page hors de la partie visible d'une ligne compte aussi.
@@ -1158,7 +1135,7 @@ void composeColumn(const ComposeParams& p, int column, ColumnImage& out, Compose
         }
     }
 
-    // ---- 2. Fond : luminance des mots, filtrée ----------------------------------
+    // ---- 2. Fond : luminance des mots, filtrée
     // Réduit : boîte centrée sur le pixel, d'une largeur en cellules égale à la
     // PUISSANCE DE DEUX qui couvre l'empreinte du pixel (au moins 2), poids
     // fractionnaires aux bords. Pourquoi une puissance de deux : une boîte de
@@ -1237,7 +1214,7 @@ void composeColumn(const ComposeParams& p, int column, ColumnImage& out, Compose
         }
     }
 
-    // ---- 3. Couleur --------------------------------------------------------------
+    // ---- 3. Couleur
     out.px.resize(texels);
     for (int j = first; j <= last; ++j) {
         if (!need[std::size_t(j)]) continue;
@@ -1246,9 +1223,7 @@ void composeColumn(const ComposeParams& p, int column, ColumnImage& out, Compose
     }
 }
 
-// =============================================================================
-//  Recomposition incrémentale
-// =============================================================================
+// ---- Recomposition incrémentale
 bool pageChanged(const HeatMap::Page* page, uint8_t show, uint32_t since, uint32_t horizon,
                  bool cumulative) {
     if (!page) return false;
@@ -1271,9 +1246,7 @@ void changedPages(const HeatMap& heat, Region r, uint8_t show, uint32_t since, u
         if (pageChanged(heat.page(r, i), show, since, horizon, cumulative)) out.push_back(uint32_t(i));
 }
 
-// =============================================================================
-//  Régions nommées
-// =============================================================================
+// ---- Régions nommées
 namespace {
 // Nom long d'une ligne de la table MMIO du Bus (Bus::mmioRanges).
 const char* chipLongName(const char* tag) {
@@ -1335,7 +1308,6 @@ std::vector<NamedRange> namedRanges(const Bus& bus) {
         const uint32_t n = uint32_t(std::min<std::size_t>(bus.rom.size(), HeatMap::regionLimit(Region::Rom)));
         v.push_back({Region::Rom, 0, n - 1, "TOS", "TOS ROM"});
     }
-    // Port cartouche : stmap::CART_BASE..CART_END (Bus.hpp).
     v.push_back({Region::Cart, 0, stmap::CART_END - stmap::CART_BASE - 1, "CART", "Cartridge port"});
     if (bus.falconIdeSelect(0xF00000u))
         v.push_back({Region::Ide, 0, HeatMap::regionLimit(Region::Ide) - 1, "IDE", "Falcon IDE registers"});
@@ -1486,9 +1458,7 @@ const SystemVariable* systemVariableAt(uint32_t off) {
     return off < it->addr + it->bytes ? &*it : nullptr;
 }
 
-// =============================================================================
-//  Repère vidéo
-// =============================================================================
+// ---- Repère vidéo
 ScreenGeometry stScreenGeometry(uint32_t base, int mode, int lineWidthWords, int hscroll, bool prefetch) {
     // [B] Atari ST Hardware Specification (Atari Corp., 1985), § Video Display :
     //     plans entrelacés par mots, 4 / 2 / 1 mots par groupe de 16 pixels,
@@ -1555,9 +1525,7 @@ uint32_t spotCell(const ScreenGeometry& g, int line, int block, int plane) {
 }
 
 
-// =============================================================================
-//  Fenêtre du débogueur (lot 3)
-// =============================================================================
+// ---- Fenêtre du débogueur
 uint32_t gridStep(double pxPerUnit, double minPx) {
     if (!(pxPerUnit > 0)) return 1u << 30;
     uint32_t s = 1;
@@ -1769,9 +1737,7 @@ uint32_t pagesMaxCount(const HeatMap& heat, Region r, uint8_t show, const std::v
     return most;
 }
 
-// =============================================================================
-//  Navigation et inspection (lot 4)
-// =============================================================================
+// ---- Navigation et inspection
 bool hotterThan(const HotCell& a, const HotCell& b) {
     if (a.count != b.count) return a.count > b.count;
     if (a.region != b.region) return a.region < b.region;
@@ -2019,7 +1985,7 @@ Transform scaledTransform(const Transform& t, double scale) {
     return s;
 }
 
-// ---- Repères écrits sur la carte ------------------------------------------------------------
+// ---- Repères écrits sur la carte
 std::vector<AxisLabel> axisLabels(const Layout& l, const Transform& t, double w, double h, int column,
                                   double lineH, int focusSeg, uint32_t focusRow) {
     std::vector<AxisLabel> cand, out;

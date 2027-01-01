@@ -1,18 +1,7 @@
-// =============================================================================
-//  main_headless.cpp — NeoST sans interface : exécution déterministe + traces.
-//
-//  But : produire des journaux d'exécution très précis (trace d'instructions
-//  façon MAME, registres, interruptions) pour diff avec une trace MAME, et
-//  pouvoir tourner en CI / sans serveur graphique. Aucune dépendance GL/GLFW.
-//
-//  Exemples :
-//    neost-headless --frames 50 --trace trace.txt
-//    neost-headless --frames 50 --trace trace.txt --regs --irq
-//    neost-headless --until-pc FC0030 --trace -        (trace vers stdout)
-//    neost-headless --frames 50 --screenshot screen.ppm
+//  main_headless.cpp — NeoST sans interface : exécution déterministe et traces
+//  (instructions façon MAME, registres, interruptions). Aucune dépendance GL/GLFW.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "core/Pacing.hpp"
 #include "BuildInfo.hpp"       // commit + horodatage de build (--version, hello)
 #include "core/Framing.hpp"   // stContentRegion (diagnostic NEOST_FRAMING_DIAG)
@@ -416,21 +405,11 @@ void usage() {
         "  rom               TOS image (default roms/etos192us.img)\n");
 }
 
-// =============================================================================
-//  --enec-selftest — auto-test DÉTERMINISTE de la NE2000/EtherNEC au niveau FIL.
-//  On pilote la carte EXACTEMENT comme le pilote ST : écritures registre par
-//  fausses lectures ($FA0000 + reg*512 + data*2), lectures par $FB0000 + reg*512,
-//  le tout à travers le VRAI plan mémoire (Bus). Backend en boucle locale : une
-//  trame émise revient en réception → on la relit via Remote DMA. Aucune E/S
-//  réseau. Cf. docs/EXTENSIONS.md § EtherNEC.
-// =============================================================================
-// =============================================================================
 //  Connecteur de bouclage RS-232 : les lignes de contrôle doivent RECOPIER les
 //  sorties RTS/DTR du PSG, qui sont ACTIVES BAS ([D] Hatari psg.c:223 @ f0736b24 — port A à $ff
 //  au reset, « no drive selected » ; sélection lecteur testée par
 //  « (PORTA & (1<<1)) == 0 », [D] psg.c:400 @ f0736b24). Le câblage vit dans une lambda de
 //  Machine, donc il faut une Machine : pas testable depuis neost-selftest.
-// =============================================================================
 int serialLoopbackSelfTest(Machine& machine) {
     int passed = 0, failed = 0;
     auto check = [&](bool ok, const char* what) {
@@ -443,10 +422,8 @@ int serialLoopbackSelfTest(Machine& machine) {
         machine.psg.write8(0xFF8802, v);
         return machine.bus.read8(0xFFFA01);          // GPIP : CTS=bit2, DCD=bit1 (0 = assertée)
     };
-    // ⚠ Régression : la polarité était inversée (« bit != 0 » au lieu de « == 0 »).
-    // Au repos ($ff) le bouclage assertait CTS/DCD, et toute bascule les faisait
-    // bouger À L'ENVERS — les deux cartouches Field Service (test S) concluaient
-    // « No loopback connector ».
+    // Polarité : « bit == 0 » asserte. Inversée, les deux cartouches Field Service
+    // (test S) concluent « No loopback connector ».
     uint8_t g = portA(0xFF);
     check((g & 0x04) && (g & 0x02), "repos $ff : CTS et DCD inactives");
     g = portA(0xF7);
@@ -463,6 +440,10 @@ int serialLoopbackSelfTest(Machine& machine) {
     return failed == 0 ? 0 : 1;
 }
 
+// --enec-selftest : la NE2000/EtherNEC pilotée comme par le pilote ST, à travers le
+// vrai Bus : écritures registre par fausses lectures ($FA0000 + reg*512 + data*2),
+// lectures par $FB0000 + reg*512. Backend en boucle locale, aucune E/S réseau.
+// Cf. docs/EXTENSIONS.md § EtherNEC.
 int enecSelfTest(Machine& machine) {
     int passed = 0, failed = 0;
     auto check = [&](bool ok, const char* what) {
@@ -473,10 +454,9 @@ int enecSelfTest(Machine& machine) {
     NetBackendLoop loop;
     machine.ne2000.setBackend(&loop);
 
-    // Exclusivité clé Steinberg / EtherNEC, dans LES DEUX SENS. setDongle refusait
-    // bien la clé quand le réseau est là, mais enableEtherNec ne testait pas la clé :
-    // brancher la clé d'abord (ce que faisait l'auto-plug de dongles.txt, exécuté
-    // avant --ethernec) laissait les DEUX décoder le port cartouche.
+    // Exclusivité clé Steinberg / EtherNEC dans LES DEUX SENS : la clé branchée d'abord
+    // (auto-plug de dongles.txt, exécuté avant --ethernec) ne doit pas laisser les
+    // deux décoder le port cartouche.
     check(machine.setDongle(CartridgeKey::Model::Cubase2), "cle seule : acceptee");
     check(!machine.enableEtherNec(), "EtherNEC refuse tant que la cle est la");
     check(machine.setDongle(CartridgeKey::Model::None), "cle debranchee");
@@ -506,9 +486,8 @@ int enecSelfTest(Machine& machine) {
     check(rd(0x03) == kRxStart, "register decode (BNRY round-trip)");
 
     // --- 1 bis. PROM d'adresse station : 32 octets à RSAR=0 (sonde ne.c) -----
-    // MAC doublée en 0-11, « WW » ($57) en 28-31. Elle n'était pas modélisée : un
-    // pilote qui y prend sa MAC lisait 32 zéros (MAC nulle, signature absente).
-    // Une écriture Remote DMA dans la PROM doit rester sans effet (ROM).
+    // MAC doublée en 0-11, « WW » ($57) en 28-31. Une écriture Remote DMA dans la
+    // PROM doit rester sans effet (ROM).
     auto promRead = [&](uint8_t* out) {
         wr(0x08, 0); wr(0x09, 0);                     // RSAR = 0
         wr(0x0A, Ne2000::kPromSize); wr(0x0B, 0);     // RBCR = 32
@@ -575,12 +554,9 @@ int enecSelfTest(Machine& machine) {
     wr(0x08, uint8_t(hdrAddr)); wr(0x09, uint8_t(hdrAddr >> 8));
     wr(0x0A, 4); wr(0x0B, 0);
     wr(0x00, 0x0A);                           // Remote Read
-    // ⚠ UN port, QUATRE lectures : chaque rd(0x10) fait AVANCER le Remote DMA. Il faut
-    // donc une lecture par instruction. « rd(0x10) | (rd(0x10) << 8) » ne convient PAS :
-    // l'ordre d'évaluation des opérandes de « | » n'est pas séquencé (C++17), si bien que
-    // les deux octets de longueur pouvaient être pris à l'envers — l'auto-test lisait
-    // alors 0x2400 au lieu de 36 et TOMBAIT, sur le seul choix du compilateur. Constaté :
-    // vert en Release, ROUGE sur la même source compilée avec sanitizers.
+    // ⚠ Chaque rd(0x10) fait AVANCER le Remote DMA : une lecture par instruction.
+    // « rd(0x10) | (rd(0x10) << 8) » ne convient PAS, l'ordre d'évaluation des opérandes
+    // de « | » n'est pas séquencé (C++17) : octets de longueur inversés selon le compilateur.
     const uint8_t rsr  = rd(0x10);
     const uint8_t next = rd(0x10);
     const uint8_t lenL = rd(0x10);
@@ -606,10 +582,9 @@ int enecSelfTest(Machine& machine) {
     for (uint8_t b : wrap) wrapOk = wrapOk && rd(0x10) == b;
     check(wrapOk, "remote DMA wraps PSTOP -> PSTART");
 
-    // --- 7. Un accès MOT n'est qu'UN cycle /ROM (2026-11-12) -------------------
-    // Chaque octet rejouait l'effet de bord : un move.w au port données mangeait
-    // 2 octets de Remote DMA, un move.w de CR=$26 émettait la trame deux fois.
-    // L'octet impair rend $FF (D8-D15 seuls pilotés, cf. Ne2000::cartRead).
+    // --- 7. Un accès MOT n'est qu'UN cycle /ROM -------------------------------
+    // Un move.w au port données consomme UN octet de Remote DMA, un move.w de CR=$26
+    // émet la trame une fois. L'octet impair rend $FF (D8-D15 seuls pilotés, cf. Ne2000::cartRead).
     struct CountLoop final : NetBackend {
         int sent = 0;
         std::deque<std::vector<uint8_t>> q;
@@ -631,7 +606,6 @@ int enecSelfTest(Machine& machine) {
     check(cnt.sent == 1, "word write of CR=TXP sends once");
 
     // --- 8. Registres d'état de la page 0 ([B] DP8390D p. 17, 24, 26, 29) ------
-    // TSR rendait TBCR0 ($20 = FU pour 32 octets), $0C-$0F rendaient RCR/TCR/DCR/IMR.
     // [B] RTL8019AS LS003.8 § 6.6.2 p. 47 : TSR lu $03 après une émission réussie (la DP8390 lit $01).
     check(rd(0x04) == 0x03 && rd(0x05) == 0, "TSR = PTX (RTL8019AS: $03), NCR = 0 after TX");
     wr(0x07, 0xFF);
@@ -688,8 +662,8 @@ int enecSelfTest(Machine& machine) {
     wr(0x0C, 0x04);
 
     // --- 12. Identifiants RTL8019AS et relectures de la page 2 ----------------
-    // [B] RTL8019AS LS003.8 p. 10 et 16 : « P » / « p » en $0A/$0B de la page 0
-    // (lus 0 avant le 2026-11-12). Page 2 : TCR bits 7-5 et DCR bit 7 « Always 1 »,
+    // [B] RTL8019AS LS003.8 p. 10 et 16 : « P » / « p » en $0A/$0B de la page 0.
+    // Page 2 : TCR bits 7-5 et DCR bit 7 « Always 1 »,
     // DCR.LAS à 1 à la mise sous tension (p. 13), le test n'écrit jamais DCR.
     const bool ids = rd(0x0A) == 0x50 && rd(0x0B) == 0x70;
     wr(0x00, 0xA2);
@@ -698,7 +672,7 @@ int enecSelfTest(Machine& machine) {
     check(ids && p2ones, "RTL8019AS ID P/p, page-2 always-1 bits");
 
     // --- 13. CLDA et paquets courts (AR) --------------------------------------
-    // CLDA ($01/$02 de la page 0) rendait 0. Après émission : fin de la trame lue
+    // CLDA ($01/$02 de la page 0). Après émission : fin de la trame lue
     // (TPSR·256 + TBCR) ; après réception : en-tête écrit à CURR·256 (+4) ; un runt
     // rejeté (AR=0) ramène la DMA à CURR·256 sans rien ranger ([B] DP8390D § 7.0).
     auto clda = [&]() { const uint8_t lo = rd(0x01); const uint8_t hi = rd(0x02);
@@ -720,7 +694,7 @@ int enecSelfTest(Machine& machine) {
     check(cldaTx && runtDropped && runtKept, "CLDA after TX/RX, RCR.AR gates runts");
 
     // --- 14. Page 3 RTL8019AS ([B] LS003.8 p. 11, 16-23) ----------------------
-    // Lue 0 et écritures ignorées avant le 2026-11-12. Mise sous tension : 9346CR=0,
+    // Mise sous tension : 9346CR=0,
     // CONFIG0=0 (VERID 00), CONFIG1=$80 (IRQEN), CSNSAV=0. Les CONFIG ne s'écrivent
     // qu'en mode « config write enable » (EEM=11) ; VERID écrivable = RTL8019AS.
     wr(0x00, 0xE2);                                   // page 3
@@ -924,13 +898,11 @@ int enecSelfTest(Machine& machine) {
     return failed == 0 ? 0 : 1;
 }
 
-// =============================================================================
 //  --usatan-selftest — auto-test DÉTERMINISTE de l'UltraSatan au niveau FIL : on
 //  pilote $FF8604/06 comme l'outil US_CONF (marqueur ICD, paquet $20 'US…', un
 //  secteur DMA) à travers le VRAI plan mémoire (Bus → Fdc → Acsi → UltraSatan),
 //  plus les commandes SCSI que le TOS envoie au boot (INQUIRY, TEST UNIT READY,
 //  READ CAPACITY, READ(6)) sur un slot vide puis sur un slot avec carte.
-// =============================================================================
 int usatanSelfTest(Machine& machine) {
     namespace fs = std::filesystem;
     int passed = 0, failed = 0;
@@ -1105,12 +1077,10 @@ int usatanSelfTest(Machine& machine) {
     return failed == 0 ? 0 : 1;
 }
 
-// =============================================================================
 //  --netusbee-selftest — auto-test DÉTERMINISTE de l'ISP1160 du NetUSBee au niveau
 //  FIL : séquences d'accès EXACTES du pilote FreeMiNT (isp116x.h — LSB latch,
 //  MSB data/cmd, DATA_READ en mot 16 bits) à travers le VRAI plan mémoire, puis
 //  coexistence avec la NE2000 (registres EtherNEC toujours décodés).
-// =============================================================================
 int netusbeeSelfTest(Machine& machine) {
     int passed = 0, failed = 0;
     auto check = [&](bool ok, const char* what) {
@@ -1386,21 +1356,13 @@ int netusbeeSelfTest(Machine& machine) {
     return failed == 0 ? 0 : 1;
 }
 
-// =============================================================================
-//  --nat-selftest — auto-test du NAT intégré AU NIVEAU FIL.
-//
-//  On pilote la NE2000 exactement comme le pilote ST (écritures par fausses
-//  lectures $FA0000+reg*512+data*2, lectures $FB0000+reg*512, Remote DMA), on
-//  émet une trame construite à la main, et on vérifie que NAT répond — donc
-//  que TOUT le chemin ST → carte → NAT → carte → ST fonctionne :
-//
+//  --nat-selftest — auto-test du NAT intégré AU NIVEAU FIL : la NE2000, pilotée comme
+//  par le pilote ST (cf. enecSelfTest), émet une trame construite à la main et NAT
+//  doit répondre (chemin ST → carte → NAT → carte → ST) :
 //    1. ARP « qui a 10.0.2.2 ? » → réponse ARP de la passerelle ;
 //    2. DHCP DISCOVER → OFFER attribuant 10.0.2.15 (adresse, masque, routeur, DNS).
-//
-//  AUCUN accès à Internet n'est requis : les deux réponses viennent de NAT
-//  lui-même (serveur ARP/DHCP internes) — l'auto-test est donc DÉTERMINISTE et
-//  utilisable en CI hors ligne, contrairement à un vrai GET HTTP.
-// =============================================================================
+//  Les deux réponses viennent des serveurs ARP/DHCP internes de NAT : déterministe,
+//  utilisable en CI hors ligne.
 int natSelfTest(Machine& machine) {
     int passed = 0, failed = 0;
     auto check = [&](bool ok, const char* what) {
@@ -1590,9 +1552,7 @@ int natSelfTest(Machine& machine) {
     // Scrute l'anneau jusqu'à lire une réponse DNS portant `xid` (ancount >= 1) ;
     // `service` est appelé à chaque tour (répondeur local du point 4).
     // ⚠ Attendre du TEMPS RÉEL, pas des tours de boucle : un aller-retour DNS
-    // prend des dizaines de MILLISECONDES, alors que des poll() non bloquants
-    // s'exécutent en microsecondes — la première version concluait « pas de
-    // réponse » avant même que le paquet n'ait quitté la machine.
+    // prend des dizaines de millisecondes, des poll() non bloquants des microsecondes.
     auto awaitDnsAnswer = [&](uint16_t xid, int iters, const std::function<void()>& service) {
         for (int i = 0; i < iters; ++i) {
             machine.ne2000.poll();
@@ -1604,8 +1564,7 @@ int natSelfTest(Machine& machine) {
                 if (!readRing(pg, r) || r.size() < 28) continue;
                 // ⚠ NAT nous ARPe AVANT de livrer : il lui faut la MAC de 10.0.2.15.
                 // Sur un vrai ST c'est la pile TCP/IP (STinG) qui répond ; ici c'est à
-                // l'auto-test de le faire, sinon la réponse DNS n'est jamais remise et
-                // le test conclut à tort « rien ne revient » (diagnostiqué le 2026-08-22).
+                // l'auto-test de le faire, sinon la réponse DNS n'est jamais remise.
                 if (r[12] == 0x08 && r[13] == 0x06 && r.size() >= 42
                     && r[20] == 0x00 && r[21] == 0x01                       // requête ARP
                     && r[38] == 10 && r[39] == 0 && r[40] == 2 && r[41] == 15) {
@@ -1635,15 +1594,13 @@ int natSelfTest(Machine& machine) {
 
 #ifdef NEOST_WITH_NET
     // --- 4. BOUCLE RETOUR loopback : une VRAIE socket hôte, aller-retour --------
-    // Les points 1-2 sont servis par NAT en interne : aucun octet n'y traverse
-    // de socket hôte. Ici, un répondeur UDP local éphémère joue le résolveur, visé
-    // À TRAVERS le NAT (10.0.2.2:port → 127.0.0.1:port) : la requête sort par une
-    // socket hôte et la réponse refait tout le chemin inverse (socket → NAT →
-    // ARP → anneau RX). Déterministe et HORS LIGNE — donc CI-compatible — et
-    // insensible aux filtres applicatifs : Little Snitch ne filtre pas le
-    // loopback, alors qu'il jette silencieusement l'UDP externe des binaires non
-    // signés (c'est LUI qui faisait échouer la « sortie réelle » sur le poste de
-    // dev — diagnostic du 2026-08-27, sendto() OK mais poll() à jamais muet).
+    // Les points 1-2 sont servis par NAT en interne, sans socket hôte. Ici, un
+    // répondeur UDP local éphémère joue le résolveur, visé À TRAVERS le NAT
+    // (10.0.2.2:port → 127.0.0.1:port) : la requête sort par une socket hôte et la
+    // réponse refait le chemin inverse (socket → NAT → ARP → anneau RX). Hors ligne,
+    // et insensible aux filtres applicatifs : Little Snitch ne filtre pas le loopback,
+    // alors qu'il jette en silence l'UDP externe des binaires non signés (sendto() OK,
+    // poll() à jamais muet).
     {
 #ifdef _WIN32
         WSADATA wsa; WSAStartup(MAKEWORD(2, 2), &wsa);    // idempotent, jamais défait ici
@@ -1805,7 +1762,7 @@ uint8_t stScancode(char c) {
 }
 
 // Texte à taper (--keys, --keys-at, --key-down, --key-up) : un caractère sans touche
-// était sauté en silence, et le run rendait 0 sans la frappe demandée.
+// est une erreur d'usage, jamais sauté en silence.
 [[noreturn]] void badKeyChar(const char* opt, char c) {
     std::fprintf(stderr, "%s: no ST key for character '%c' ($%02X); see --scancode-at for raw keys\n",
                  opt, c >= 0x20 && c < 0x7F ? c : '?', static_cast<unsigned char>(c));
@@ -1824,12 +1781,10 @@ char argKey(const char* opt, const char* txt) {
     return argKeys(opt, txt)[0];
 }
 
-// --- Analyse STRICTE des valeurs d'options (2026-11-12) -----------------------
-// atoi rendait 0 pour « abc » et strtoul(…, 16) 0 pour « $FC0052 » : un --break posé
-// en $000000, un --reset-at à la trame 0, un --trace-from qui tracait tout — chacun
-// en silence, code 0. strtoul en base 0 lisait en plus « 010 » en OCTAL (8 octets).
-// Toute valeur se lit désormais en entier : le jeton est consommé jusqu'au bout,
-// sinon message clair et code 2 (erreur d'usage, comme une option inconnue).
+// --- Analyse STRICTE des valeurs d'options -------------------------------------
+// Ni atoi (« abc » → 0) ni strtoul (« $FC0052 » → 0 en base 16, « 010 » octal en
+// base 0) : le jeton est consommé jusqu'au bout, sinon message clair et code 2
+// (erreur d'usage, comme une option inconnue).
 [[noreturn]] void badArg(const char* opt, const char* txt, const char* expect) {
     std::fprintf(stderr, "%s expects %s (got '%s')\n", opt, expect, txt);
     std::exit(2);
@@ -1871,8 +1826,7 @@ int main(int argc, char** argv) {
                                       // de démo — sans traîner des Go de boot)
     std::string shotPath;
     std::string unknownsPath;       // --unknowns : rapport des sites NEOST_F atteints
-    // Sans --disk, « disks/diskA.st » est montée d'office (décision d'auteur, rétablie
-    // le 2026-11-12 après un jour de lecteur vide) : lecteur vide, EmuTOS attend le
+    // Sans --disk, « disks/diskA.st » est montée d'office (décision d'auteur) : lecteur vide, EmuTOS attend le
     // délai de la disquette absente et n'atteint le bureau que vers la trame ~900 au
     // lieu de ~400. Résolue par rapport au RÉPERTOIRE COURANT ; absente, le lecteur
     // reste vide sans échec. Ses écritures restent en RAM (fichier suivi par git) ;
@@ -1890,7 +1844,7 @@ int main(int argc, char** argv) {
     std::string quartzSpec = "pal";   // --quartz : quartz maître (core/Pacing.hpp)
     int wakeStateOpt = 0;             // --wakestate N (ST, Mega ST) ; 0 = NEOST_WS, sinon wakestate= de --from-cfg, sinon 3
     int wakeStateCfg = 0;             // wakestate= lu par --from-cfg
-    bool        diskRo     = false;   // A14 (--disk-ro) : les écritures ne touchent PAS le fichier hôte
+    bool        diskRo     = false;   // --disk-ro : les écritures ne touchent PAS le fichier hôte
     std::string romPath    = "roms/etos192us.img";
     std::string cartPath;
     std::string consoleLogPath;                  // --console-log FILE : texte console (GEMDOS)
@@ -2008,8 +1962,7 @@ int main(int argc, char** argv) {
     // indispensables pour piloter un menu de démo (intro → menu → déplacement) tout en
     // gardant --shot-every actif (calibration d'étalons, diagnostic scrolling).
     // --keys-at N STR : tape STR à partir de la trame N. RÉPÉTABLE : plusieurs
-    // occurrences = plusieurs frappes datées (menus en cascade — cracktro D-BUG
-    // « Y/N » PUIS « press any key », etc.).
+    // occurrences = plusieurs frappes datées (menus en cascade).
     std::vector<std::pair<int, std::string>> keysAtList;
     // --disk-at N FILE : change la disquette du lecteur A à la trame N, comme le menu de la
     // GUI (Machine::loadDisk). Pour les titres sur plusieurs disquettes.
@@ -2019,39 +1972,30 @@ int main(int argc, char** argv) {
     // toutes les 4 trames). C = caractère de la table stScancode ('[' ']' '<' '>'…).
     // RÉPÉTABLES (paires down/up successives).
     std::vector<std::pair<int, char>> keyDownList, keyUpList;
-    // --joy-at N P1 : pose l'état joystick port 1 à la trame N.
-    // ⚠ RÉPÉTABLE depuis le 2026-08-25 (chantier OUTIL-1). C'était un SCALAIRE : la dernière
-    // occurrence de la ligne de commande écrasait les précédentes SANS AUCUN avertissement,
-    // et le balayage du catalogue a montré que ce piège fabriquait à lui seul des « bugs »
-    // qui n'existaient pas (Xenon 2, Flood, Dynamite Dux — tous jouables une fois la repro
-    // corrigée). Même correction pour --mouse-at et --joy-script ci-dessous.
+    // --joy-at N P1 : pose l'état joystick port 1 à la trame N. RÉPÉTABLE, comme
+    // --mouse-at et --joy-script ci-dessous.
     // --key-hold N : nombre de trames pendant lesquelles --keys-at / --scancode-at
     // TIENNENT la touche (make à +0, break à +N). Défaut 2, soit ~40 ms.
-    // ⚠ C'est le piège qui a rendu FAUX un verdict « confirmé à l'oracle » le
-    // 2026-08-25 : `--cmd-fifo keydown/keyup` d'Hatari tient ~600 ms, et comparer
-    // 40 ms à 600 ms n'est pas une A/B. TOUTE comparaison à l'oracle doit égaliser
-    // la durée. Le défaut reste 2 pour ne pas déplacer les recettes existantes.
+    // ⚠ `--cmd-fifo keydown/keyup` d'Hatari tient ~600 ms : TOUTE comparaison à
+    // l'oracle doit égaliser la durée. Le défaut reste 2 pour ne pas déplacer les
+    // recettes existantes.
     int keyHold = 2;
-    // --scancode-at N HEX[,HEX…] : envoie des scancodes ST BRUTS. Générique, là où
-    // --keys-at passe par stScancode() et ne peut donc atteindre que les touches
-    // qui y ont un caractère. C'est ce qui rendait le PAVÉ NUMÉRIQUE inatteignable
-    // (menus de compilation Automation, cf. Pipe Dream) : plutôt que d'inventer un
-    // mappage de caractères pour dix touches de plus, on expose le scancode.
+    // --scancode-at N HEX[,HEX…] : envoie des scancodes ST BRUTS, pour les touches
+    // sans caractère dans stScancode() (pavé numérique).
     // Repérage : pavé 0-9 = $70,$6D,$6E,$6F,$6A,$6B,$6C,$67,$68,$69 ; . = $71 ;
     // Entrée = $72 ; ( ) / * = $63,$64,$65,$66 ; - + = $4A,$4E.
     std::vector<std::pair<int, std::vector<uint8_t>>> scanAtList;
     std::vector<std::pair<int, uint8_t>> joyAtList;
-    // --mouse-at N "SCRIPT" : pilote la souris (mode REL) à partir de la trame N pour
-    // naviguer un menu souris (ex. Vroom). Un token = une trame ; L/R/U/D = déplacement
-    // (±8 px), '1' = clic gauche, '2' = clic droit (appui+relâche sur 2 trames), '.' = idle.
+    // --mouse-at N "SCRIPT" : pilote la souris (mode REL) à partir de la trame N.
+    // Un token = une trame ; L/R/U/D = déplacement (±8 px), '1' = clic gauche,
+    // '2' = clic droit (appui+relâche sur 2 trames), '.' = idle.
     // RÉPÉTABLE. Si deux scripts se CHEVAUCHENT sur une trame, le DERNIER de la ligne de
-    // commande gagne ; s'ils ne se chevauchent pas, ils
-    // jouent tous les deux.
+    // commande gagne ; sinon ils jouent tous les deux.
     std::vector<std::pair<int, std::string>> mouseAtList;
     int mouseStep = 8;
     // --joy-script N "SCRIPT" : pose l'état joystick port 1 trame par trame à partir de N.
     // Tokens : U/D/L/R = direction, F = feu, '.' = neutre. Permet de PULSER (presser puis
-    // relâcher) le feu et de bouger une sélection dans un menu joystick (ex. Vroom).
+    // relâcher) le feu et de bouger une sélection dans un menu joystick.
     // RÉPÉTABLE (même règle de chevauchement que --mouse-at).
     // ⚠ Tant qu'un script est ACTIF il écrit l'état du port 1 à CHAQUE trame, y compris
     // l'état neutre pour un '.' : un `--joy` statique ne peut donc pas « tenir » pendant
@@ -2130,8 +2074,7 @@ int main(int argc, char** argv) {
         // Clamp ≥ 0 : une valeur négative signée se propagerait aux calculs de
         // tailles size_t (--sound-dump réserve frames × 48 kHz) → allocation géante.
         if      (!std::strcmp(a, "--frames")) {
-            // Refus explicite : atoi rendait 0 trame, sans un mot, pour « -1 » comme pour un
-            // nombre hors plage (comportement indéfini en C) — un run vide qui sort en 0.
+            // Refus explicite (pas d'atoi : 0 trame sans un mot pour « -1 », UB hors plage).
             const char* txt = next(a);
             char* end = nullptr;
             errno = 0;
@@ -2348,10 +2291,8 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--keys"))       keys      = argKeys(a, next(a));
         else if (!std::strcmp(a, "--joy")) {      // état joystick maintenu : "P1" ou "P1,P0"
             // HEXA, comme l'aide l'écrit (« fire$80 ») et comme le serveur (« joy 80 ») :
-            // strtoul en base 0 lisait « 80 » comme 80 DÉCIMAL ($50 : bas+droite) et « $80 »
-            // comme 0 — trois notations, trois masques, aucun message. Le bit FEU, le plus
-            // utilisé, était précisément celui qui cassait. Aucune recette du dépôt
-            // n'écrit --joy en décimal nu (vérifié) ; « 0x80 » reste valide.
+            // jamais strtoul en base 0, où « 80 » se lit 80 DÉCIMAL ($50 : bas+droite) et
+            // « $80 » 0. « 0x80 » reste valide.
             const std::string txt = next(a);
             const std::size_t comma = txt.find(',');
             uint32_t p1 = 0, p0 = 0;
@@ -2428,10 +2369,10 @@ int main(int argc, char** argv) {
         // emplace_back(next(a), next(a)) aurait un ordre d'évaluation NON SPÉCIFIÉ, et
         // inverserait la trame et la valeur au gré du compilateur.
         else if (!std::strcmp(a, "--key-hold"))    {
-            // ≥ 1 : à 0, appui et relâche tombaient sur la même phase (ph == 0) et le
-            // « else if » ne relâchait JAMAIS ; < 0, ph ne l'atteignait pas — touches
-            // collées jusqu'à la fin du run (auto-répétition TOS). Borne haute : une
-            // heure à 60 Hz, pour que keyHold + 2 ne déborde pas.
+            // ≥ 1 : à 0, appui et relâche tombent sur la même phase (ph == 0) et le
+            // « else if » ne relâche JAMAIS ; < 0, ph ne l'atteint pas — touches collées
+            // jusqu'à la fin du run (auto-répétition TOS). Borne haute : une heure à 60 Hz, pour que
+            // keyHold + 2 ne déborde pas.
             const char* txt = next(a);
             char* end = nullptr;
             errno = 0;
@@ -2507,8 +2448,7 @@ int main(int argc, char** argv) {
             const int f = argFrame(a, next(a));
             const char* path = next(a);
             // is_regular_file AVANT d'ouvrir : sous Linux, ouvrir un RÉPERTOIRE réussit
-            // et c'est la lecture qui lève une ios_failure non rattrapée — « --joy-script-file
-            // 0 /tmp » terminait le processus (core dump) au lieu du message promis.
+            // et c'est la lecture qui lève une ios_failure non rattrapée.
             std::error_code fec;
             if (!std::filesystem::is_regular_file(path, fec)) {
                 std::fprintf(stderr, "cannot read joystick script %s (not a regular file)\n", path);
@@ -2537,8 +2477,7 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--state-hash-every")) stateHashEvery = int(argInt(a, next(a), 0, 1000000000LL));
         else if (!std::strcmp(a, "--arch-hash-every")) archHashEvery = int(argInt(a, next(a), 0, 1000000000LL));
         else if (!std::strcmp(a, "--probe-every")) {
-            // Strict : « abc » et « 0 » devenaient 1 en silence, à rebours de la rigueur
-            // affichée pour --probe et --server-slots.
+            // Strict : « abc » et « 0 » sont refusés, comme pour --probe et --server-slots.
             const char* txt = next(a);
             char* end = nullptr;
             const long v = std::strtol(txt, &end, 10);
@@ -2549,8 +2488,8 @@ int main(int argc, char** argv) {
             probeEvery = int(v);
         }
         else if (!std::strcmp(a, "--hash-ram")) {
-            // LEN borné à la plus grande ST-RAM (4 Mo) : « 0:FFFFFFFF » faisait
-            // boucler quatre milliards de lectures À CHAQUE échantillon.
+            // LEN borné à la plus grande ST-RAM (4 Mo) : la plage est relue À CHAQUE
+            // échantillon.
             const std::string t = next(a);
             const std::size_t c = t.find(':');
             if (c == std::string::npos || !neost::joyscript::parseHexU32(t.substr(0, c), probeSet.hashRamAddr)
@@ -2564,9 +2503,9 @@ int main(int argc, char** argv) {
         }
         else if (!std::strcmp(a, "--server"))      serverMode = true;
         else if (!std::strcmp(a, "--server-slots")) {
-            // Borné : « 2000000000 » allouait le vecteur d'emplacements d'un coup et
-            // tuait le processus sur un bad_alloc non rattrapé. Analysé STRICTEMENT
-            // (std::atoi est UB hors plage int) et le rabotage se DIT.
+            // Borné : le vecteur d'emplacements est alloué d'un coup (bad_alloc non
+            // rattrapé). Analysé STRICTEMENT (std::atoi est UB hors plage int) et le
+            // rabotage se DIT.
             const char* txt = next(a);
             char* end = nullptr;
             errno = 0;
@@ -2591,7 +2530,7 @@ int main(int argc, char** argv) {
             ramDumps.push_back({frame, addr, len, path});
         }
         else if (!std::strcmp(a, "--from-cfg")) {
-            // P3 — pont GUI↔headless : rejoue la config exacte de neost.cfg — machine,
+            // Pont GUI↔headless : rejoue la config exacte de neost.cfg — machine,
             // TOS, mem, cpu, mono, fastfdc, fpu, supports (disk, diskb, cart, gemdos,
             // acsi) ET réseau (modem, ethernec). La liste des clés relues est
             // celle de la boucle ci-dessous : la tenir à jour avec le lecteur du GUI.
@@ -2599,8 +2538,7 @@ int main(int argc, char** argv) {
             const char* p = next(a);
             std::ifstream cf(p);
             // peek() en plus de l'ouverture : sous Linux, ouvrir un RÉPERTOIRE réussit,
-            // et la boucle de lecture qui suit tournait alors à vide — NeoST annonçait
-            // « config reprise de … » puis démarrait sur ses valeurs par défaut.
+            // et la boucle de lecture qui suit tournerait à vide (valeurs par défaut).
             if (!cf || cf.peek() == std::ifstream::traits_type::eof()) {
                 std::fprintf(stderr, "[headless] --from-cfg: %s not found or unreadable\n", p);
                 return 2;
@@ -2609,10 +2547,9 @@ int main(int argc, char** argv) {
             // les écrit préfixés « ./../ » (build → racine). On résout relativement au
             // DOSSIER du cfg après avoir collapsé ce préfixe, pour retomber sur la racine.
             // ⚠ La règle « absolu » vient de util/HostPath : écrite ici à la main
-            // (« s[0] == '/' »), elle traitait tout chemin Windows comme relatif et
-            // reproduisait, dans --from-cfg, le défaut qui a tué le lecteur GEMDOS de
-            // tous les paquets Windows (issue #37). Même remarque pour le séparateur :
-            // un neost.cfg écrit sous Windows contient des « \\ ».
+            // (« s[0] == '/' »), elle traiterait tout chemin Windows comme relatif
+            // (issue #37). Même remarque pour le séparateur : un neost.cfg écrit sous
+            // Windows contient des « \\ ».
             const std::string cfgp = neost::hostpath::normalizeSeparators(p);
             configFile = cfgp;
             const std::size_t slash = cfgp.find_last_of(neost::hostpath::SEP);
@@ -2625,16 +2562,12 @@ int main(int argc, char** argv) {
                 if (s.rfind("../", 0) == 0)   s = s.substr(3);     // build → racine
                 return neost::hostpath::join(cfgDir, s);
             };
-            // A22 (audit 2026-08-27) : ce bloc était un DEUXIÈME lecteur de neost.cfg
-            // (chaîne de rfind("clé=") recopiée du GUI) et la copie a divergé DEUX fois
-            // — le rognage '\r' seul, puis netusbee=/slirp= oubliées. Désormais chaque
-            // ligne passe par appconfig::parseConfigLine — LE lecteur du GUI — et seul
-            // le mappage vers les variables locales (+ la résolution de chemins
+            // Chaque ligne passe par appconfig::parseConfigLine — LE lecteur du GUI — et
+            // seul le mappage vers les variables locales (+ la résolution de chemins
             // relative au cfg, spécifique au headless) reste ici. ⚠ Le LECTEUR est
             // partagé, pas le MAPPAGE : une clé ajoutée au GUI est lue d'office mais
             // reste ignorée tant qu'elle n'est pas recopiée ci-dessous vers l'option
-            // headless homologue — ultrasatan=/sd2=/dongle=/ports l'avaient été
-            // (audit 2026-10). Toute nouvelle clé de Config doit y trouver sa place
+            // headless homologue. Toute nouvelle clé de Config doit y trouver sa place
             // ou y être déclarée sciemment ignorée (réglages d'interface, MIDI hôte…).
             neost::appconfig::Config fc;
             // Sentinelles : les clés CHAÎNE à défaut non vide (machine=st, mem=512k,
@@ -2713,7 +2646,7 @@ int main(int argc, char** argv) {
             fastFdc      = fc.fastfdc;
             stePads      = fc.stePads;
             fpuPresent   = fc.fpu;
-            // Coprocesseur du TT et du Falcon, moniteur et disques IDE du Falcon (lot L) :
+            // Coprocesseur du TT et du Falcon, moniteur et disques IDE du Falcon :
             // les mêmes clés que le GUI (App::hardwareOptionsApply, falconIdeApply).
             if (fc.fpuModel == "68881") fpuModel = "68881";
             parseFalconCpu(fc.falconCpu, falconCpu);
@@ -2757,8 +2690,7 @@ int main(int argc, char** argv) {
             }
             if (cdAudioArg.empty()) cdAudioArg = fc.cdAudio;
             // Fiche MIDI OUT→IN du GUI (menu Machine) : branchée dès le boot, comme
-            // App::applyConfig. Oubliée jusqu'au 2026-11-12 — un rejeu de séquenceur
-            // configuré en boucle MIDI tournait câble débranché.
+            // App::applyConfig.
             midiLoopbackCfg = fc.midiLoopback;
             if (fc.realKeyboard && ikbdRom.empty()) ikbdRom = resolve("roms/ikbd.rom");   // App::keyboardApply
             // UltraSatan comme App::usatanApply : cibles 0-1, slot 1 = l'image acsi=
@@ -2791,9 +2723,8 @@ int main(int argc, char** argv) {
             std::fprintf(stderr, "[headless] config taken from %s\n", p);
         }
         else if (!std::strcmp(a, "--cpu"))        cpuCore   = Cpu68k::parseCore(next(a));
-        // --machine / --mem : une valeur inconnue tombait sur STE / 512k avec un simple
-        // avertissement et le run rendait 0 — un « --machine mega-ste » mesurait un autre
-        // matériel en vert. La ligne de commande refuse (code 2) ; neost.cfg (--from-cfg),
+        // --machine / --mem : la ligne de commande refuse une valeur inconnue (code 2),
+        // sinon « --machine mega-ste » mesurerait un STE en vert ; neost.cfg (--from-cfg),
         // écrit par le GUI, garde la politique tolérante du GUI.
         else if (!std::strcmp(a, "--machine")) {
             const char* v = next(a);
@@ -2894,15 +2825,12 @@ int main(int argc, char** argv) {
 
     // --midi-list : ce qui est branché MAINTENANT, aux noms exacts attendus par
     // --midi-in-device (et par midi_in_device / midi_out_device de neost.cfg).
-    // AVANT toute machine : énumérer les appareils de l'hôte n'a rien à voir avec une
-    // ROM, et l'exiger ferait échouer la commande là où l'on cherche justement à
-    // savoir comment s'appelle le clavier qu'on vient de brancher.
+    // AVANT toute machine : énumérer les appareils de l'hôte ne demande pas de ROM.
     if (midiList) {
         const auto ins = MidiInHost::sources();
         std::printf("MIDI input devices (%zu):\n", ins.size());
-        // L'étiquette suffixe « #n » les HOMONYMES : deux claviers du même modèle
-        // portent le même nom, et une liste qui les affiche à l'identique ne sert à
-        // rien. L'identifiant unique, lui, est ce que la config mémorise.
+        // L'étiquette suffixe « #n » les HOMONYMES (deux claviers du même modèle) ;
+        // l'identifiant unique est ce que la config mémorise.
         for (std::size_t i = 0; i < ins.size(); ++i)
             std::printf("  %-40s uid %s\n",
                         neost::midi::displayLabel(ins, i).c_str(),
@@ -2932,10 +2860,9 @@ int main(int argc, char** argv) {
     }
 
     // --server : la boucle de commandes REMPLACE la boucle --frames, seul lecteur des
-    // entrées datées, des arrêts et des empreintes périodiques. Ces options étaient
-    // ignorées EN SILENCE (« --server --keys-at 50 X » : aucune touche, code 0 ;
-    // « --trace-from » : trace vide en vert). Refus d'usage (code 2), comme --break —
-    // AVANT de bâtir la machine : une faute de recette ne coûte pas un boot.
+    // entrées datées, des arrêts et des empreintes périodiques. Refus d'usage (code 2)
+    // plutôt qu'option ignorée en silence, AVANT de bâtir la machine : une faute de
+    // recette ne coûte pas un boot.
     if (serverMode) {
         if (tracePath == "-") {
             std::fprintf(stderr, "[server] --trace - would corrupt the protocol on stdout; "
@@ -2943,9 +2870,8 @@ int main(int argc, char** argv) {
             return 2;
         }
         // Points d'arrêt : leur unique lecteur est la boucle --frames. En serveur, un
-        // hit GELAIT le CPU et le protocole continuait de répondre « ok frame=… » sur
-        // une machine figée — mesuré : compteur 200 Hz arrêté à la trame 10, RC=0.
-        // --until-pc pose le même point d'arrêt temporaire. Le serveur a ses propres
+        // hit GÈLERAIT le CPU et le protocole répondrait « ok frame=… » sur une machine
+        // figée. --until-pc pose le même point d'arrêt temporaire. Le serveur a ses propres
         // commandes (break, watch, cont), qui savent rendre la main au client.
         if (!breakAddrs.empty() || !watchSpecs.empty() || !breakSyms.empty() || haveUntil || !dspBreaks.empty()
             || !inspectAt.empty()) {
@@ -2955,9 +2881,8 @@ int main(int argc, char** argv) {
             return 2;
         }
         // Pompes hôte (modem, anneau MIDI, NE2000) : appelées UNIQUEMENT par la boucle
-        // --frames — en serveur elles étaient annoncées puis jamais servies (file UDP
-        // jamais drainée, mesuré). Et elles cassent le déterminisme que le serveur
-        // vend (docs/SERVER.md § 1) : refus, pas avertissement.
+        // --frames, et elles cassent le déterminisme que le serveur vend
+        // (docs/SERVER.md § 1) : refus, pas avertissement.
         if (modemFlag || !midiNetPeer.empty() || ethernecFlag || netusbeeFlag || slirpFlag || ttLanLocal) {
             std::fprintf(stderr, "[server] --modem/--midi-net/--ethernec/--netusbee/--nat/--tt-lan are "
                                  "not supported in server mode: their host pumps only run in the "
@@ -2998,9 +2923,8 @@ int main(int argc, char** argv) {
     }
 
     // Carte de chaleur : --heatmap-mode et --heatmap-fade ne règlent que l'image de
-    // --heatmap ; sans elle, ils étaient ignorés en silence. Les bancs d'état
-    // (--save-state-test, --rewind-test) sortent avant la boucle de trames qui écrit
-    // la carte : la combinaison rendait 0 sans fichier.
+    // --heatmap. Les bancs d'état (--save-state-test, --rewind-test) sortent avant la
+    // boucle de trames qui écrit la carte.
     if (heatmapShaped && heatmapPath.empty()) {
         std::fprintf(stderr, "[headless] --heatmap-mode/--heatmap-fade shape the --heatmap image: "
                              "give --heatmap FILE\n");
@@ -3014,7 +2938,7 @@ int main(int argc, char** argv) {
     }
 
     // Les bancs d'état sortent avant la boucle de trames : entrées datées, arrêts,
-    // captures et sorties de fin de run y étaient ignorés en silence, code 0.
+    // captures et sorties de fin de run y sont refusés, pas ignorés en silence.
     if (saveStateTest || rewindTest) {
         std::string refused;
         auto refuse = [&](bool used, const char* opt) { if (used) refused += refused.empty() ? opt : std::string(", ") + opt; };
@@ -3395,7 +3319,7 @@ int main(int argc, char** argv) {
     if (serLoopSelfTest) return serialLoopbackSelfTest(machine);
     if (msaSelfTest) return machine.fdc.msaSelfTest() ? 0 : 1;
     if (rewindTest && !machine.fdc.mediaSelfTest()) return 1;
-    // A39 : monte un dossier temporaire et jette des noms GEMDOS hostiles dessus.
+    // Monte un dossier temporaire et jette des noms GEMDOS hostiles dessus.
     if (gemdosSelfTest) return machine.gemdos.sandboxSelfTest() ? 0 : 1;
     if (enecSelfTestFlag) return enecSelfTest(machine);
     if (usatanSelfTestFlag) return usatanSelfTest(machine);
@@ -3483,27 +3407,25 @@ int main(int argc, char** argv) {
         return nullptr;
     };
     const bool diskAOk = diskPath.empty() || mountFloppy(0, diskPath);
-    // La disquette par défaut est suivie par git (issue #38 : écrasée par un test
-    // d'écriture et livrée illisible) : ses écritures restent en RAM, l'invité n'y voit
-    // aucune différence. Une disquette NOMMÉE (--disk) garde le write-through.
+    // La disquette par défaut est suivie par git (issue #38) : ses écritures restent en
+    // RAM, l'invité n'y voit aucune différence. Une disquette NOMMÉE (--disk) garde le
+    // write-through.
     if (diskAOk && !diskPath.empty() && !diskRequested) {
         machine.fdc.setDiskHostWriteBack(0, false);
         std::fprintf(stderr, "[headless] drive A: default %s, writes stay in RAM\n", diskPath.c_str());
     }
     const bool diskBOk = diskBPath.empty() || mountFloppy(1, diskBPath);
     if (floppyOutputConflict) return 2;
-    // Un média DEMANDÉ et introuvable fait échouer le run dans TOUS les modes : sinon la
-    // machine démarrait sans lui et rendait une capture « valide », code 0 — faux vert
-    // pour tout outil qui ne vérifie pas le fichier avant de lancer.
+    // Un média DEMANDÉ et introuvable fait échouer le run dans TOUS les modes : sinon
+    // faux vert pour tout outil qui ne vérifie pas le fichier avant de lancer.
     if ((diskRequested && !diskAOk) || !diskBOk) outFail = true;
     machine.fdc.setFastFdc(fastFdc);   // FDC rapide (--fastfdc) : accès disque ÷10
     machine.bus.stePadsWired = stePads;   // DB15 du STE : au repos sauf --ste-pads
     if (haveFdcSeed) machine.fdc.setIndexSeed(fdcSeed);
-    // A14 : --disk-ro protège le FICHIER, pas la disquette. Les écritures continuent
-    // d'aller dans l'image en RAM (le programme invité relit ce qu'il a écrit, rien
-    // ne change pour lui) ; seul le write-through vers le fichier hôte est coupé.
-    // Une protection en écriture, elle, changerait ce que le programme observe — et
-    // donc la mesure. Le message est imprimé pour qu'un run archivé dise ce qu'il a fait.
+    // A14 : --disk-ro protège le FICHIER, pas la disquette : les écritures vont toujours dans
+    // l'image en RAM (l'invité relit ce qu'il a écrit), seul le write-through vers le
+    // fichier hôte est coupé. Une protection en écriture changerait ce que le programme
+    // observe — donc la mesure. Le message fait dire à un run archivé ce qu'il a fait.
     if (diskRo) {
         machine.fdc.setHostWriteBack(false);
         std::fprintf(stderr, "[headless] --disk-ro: floppy writes stay in RAM, "
@@ -3515,8 +3437,7 @@ int main(int argc, char** argv) {
     if (!gemdosDir.empty()) {
         if (!cartPath.empty())
             std::fprintf(stderr, "[headless] --cart ignored: incompatible with --gemdos\n");
-        // Dossier introuvable : la machine démarrait sans C:, code 0 (et --server
-        // annonçait la session). Un média demandé et absent fait échouer le run.
+        // Dossier introuvable : un média demandé et absent fait échouer le run.
         if (!machine.gemdos.setDirectory(gemdosDir)) outFail = true;
         machine.gemdos.setWriteProtect(gemdosRo);
         if (gemdosRo) std::fprintf(stderr, "[headless] GEMDOS drive write-protected (--gemdos-ro)\n");
@@ -3665,8 +3586,8 @@ int main(int argc, char** argv) {
     }
     // Disque dur ACSI (--acsi/--hd) : le TOS détecte le périphérique, lit la table de
     // partitions et monte les partitions FAT (C:, D:…). Indépendant du GEMDOS HD.
-    // Image introuvable : même règle que --disk — le run échoue au lieu de démarrer
-    // sans disque dur en rendant 0 (et --server refuse de démarrer).
+    // Image introuvable : même règle que --disk — le run échoue (et --server refuse
+    // de démarrer).
     auto acsiMount = [&](const std::string& img, int target, const char* opt) {
         if (img.empty()) return false;
         // [B] SG C303062-001 § 2.1.6 : le DMA du Falcon sert le 5380 et l'AJAX ; pas de
@@ -3845,10 +3766,9 @@ int main(int argc, char** argv) {
     }
     // Clé du jeu (disks/dongles.txt à côté de l'image, sinon table livrée) : comme le
     // GUI, seulement les emplacements vides — --dongle / --plug explicites priment.
-    // ⚠ APRÈS l'activation réseau : la clé cartouche est exclusive de l'EtherNEC, et
-    // brancher la table AVANT laissait les deux cohabiter (setDongle n'avait alors
-    // rien à refuser). Un drapeau explicite doit primer sur un branchement déduit
-    // d'un NOM DE FICHIER — ici setDongle refuse, et --ethernec l'emporte.
+    // ⚠ APRÈS l'activation réseau : la clé cartouche est exclusive de l'EtherNEC, et un
+    // drapeau explicite doit primer sur un branchement déduit d'un NOM DE FICHIER —
+    // ici setDongle refuse, et --ethernec l'emporte.
     if (!noAutoDongle && !diskPath.empty()) {
         std::string text;
         const std::string tbl = (std::filesystem::path(diskPath).parent_path() / "dongles.txt").string();
@@ -3912,9 +3832,8 @@ int main(int argc, char** argv) {
     // de l'amont → MIDI IN. Débranche le bouclage interne de l'ACIA MIDI.
     //
     // --midi-in-device : un appareil RÉEL de la machine hôte entre dans le MIDI IN du
-    // ST. Le pendant sortant n'est PAS ici : côté OUT, le headless a déjà --midi-dump,
-    // qui capture ce que le ST envoie sans dépendre du matériel branché — c'est ce
-    // qu'un test veut. Choisir une destination matérielle reste un réglage du GUI.
+    // ST. Côté OUT, --midi-dump capture ce que le ST envoie sans dépendre du matériel
+    // branché ; choisir une destination matérielle reste un réglage du GUI.
     MidiInHost midiIn;
     if (!midiInDevices.empty()) {
         const std::size_t n = midiIn.setDevices(midiInDevices);
@@ -3979,8 +3898,7 @@ int main(int argc, char** argv) {
         std::fprintf(stderr, "[headless] --midi-net ignored: no network backend in this build\n");
 #endif
     // --midi-dump : chaque octet émis par l'ACIA MIDI, daté de son cycle 68000 (horloge
-    // continue du Scheduler, 8 021 248 Hz). C'est la vérité terrain d'un séquenceur : ce
-    // que Cubase a réellement envoyé et QUAND — à comparer au morceau qu'on lui a donné.
+    // continue du Scheduler, 8 021 248 Hz) : ce qu'un séquenceur a envoyé et QUAND.
     // Journal texte volontairement brut (un outil Python en fait un SMF) pour rester
     // lisible au `diff` et indépendant de tout parseur MIDI côté C++.
     std::string sccDump, sccADump, serial1Dump;
@@ -4094,9 +4012,8 @@ int main(int argc, char** argv) {
     const bool soundDump = !soundDumpPath.empty();
     if (soundDump) {
         machine.armAudioClocks();
-        // Plafonné : reserve() n'est qu'une optimisation, et --frames n'est borné que
-        // par le bas — « --frames 90000000 --sound-dump » demandait 320 Go et mourait
-        // sur std::bad_alloc (SIGABRT + core) avant d'émuler la moindre trame.
+        // Plafonné : reserve() n'est qu'une optimisation, et une grande valeur de
+        // --frames demanderait des centaines de Go (std::bad_alloc).
         dumpPcm.reserve(std::min<std::size_t>(std::size_t(frames) * kDumpRate / 50 * 2,
                                               64u << 20));
     }
@@ -4129,7 +4046,7 @@ int main(int argc, char** argv) {
 
     // Sans --sound-dump, personne ne lit les paires du DAC du Falcon : les jeter à chaque
     // trame, comme le fait le mélange du GUI, sinon l'anneau (16 384 paires) se remplit et
-    // voyage dans chaque état (196 Ko ; relecture du 2026-12-04). Le PSG et le son DMA du
+    // voyage dans chaque état (196 Ko). Le PSG et le son DMA du
     // ST gardent leur chemin d'avant.
     auto drainFalconAudio = [&]() {
         if (const neost::FalconAudio* fa = machine.falconAudio(); fa && fa->crossbar) fa->crossbar->discardAudio(fa->t1);
@@ -4147,12 +4064,11 @@ int main(int argc, char** argv) {
         }
     }
     // Restaure un état AVANT de tourner (config machine identique requise). Placé
-    // AVANT les auto-tests --save-state-test / --rewind-test : ils l'ignoraient, et
-    // « --load-state scène.state --save-state-test » testait le boot à froid en vert.
+    // AVANT les auto-tests --save-state-test / --rewind-test, qui doivent partir de
+    // l'état restauré et non du boot à froid.
     if (!loadStatePath.empty()) {
         // Un échec DOIT teinter le code de sortie, comme toutes les autres E/S fichier :
-        // sinon un runner d'oracle « restaurer l'état → tourner N trames → diffier »
-        // repart d'un boot à froid et rend un vert silencieux sur la mauvaise scène.
+        // sinon un runner d'oracle repart d'un boot à froid, en vert sur la mauvaise scène.
         if (!machine.loadStateFile(loadStatePath)) {
             std::fprintf(stderr, "[headless] FAILED to restore state %s\n", loadStatePath.c_str());
             if (!machine.lastStateError().empty())
@@ -4161,9 +4077,8 @@ int main(int argc, char** argv) {
         } else {
             std::fprintf(stderr, "[headless] state restored from %s\n", loadStatePath.c_str());
             // --joy est posé AVANT ce point (après reset) mais l'état restauré
-            // rétablit hostJoy_/stePads sauvegardés (généralement neutres) : sans
-            // cette repose, « --load-state titre.state --joy 0x80 » n'appuyait
-            // jamais le feu, silencieusement.
+            // rétablit hostJoy_/stePads sauvegardés (généralement neutres) : il
+            // faut le reposer.
             if (haveJoy) {
                 machine.ikbd.setJoystick(joy0Hold, joy1Hold);
                 machine.bus.setStePadInput(joy0Hold, joy1Hold);
@@ -4173,8 +4088,8 @@ int main(int argc, char** argv) {
         }
     }
     // Les deux auto-tests sortent AVANT le bilan de fin de run : un média demandé et
-    // introuvable (--disk, --acsi, --gemdos…) ou un --load-state refusé y rendait 0 —
-    // le test passait sur une autre machine que celle demandée. Refus explicite.
+    // introuvable (--disk, --acsi, --gemdos…) ou un --load-state refusé les ferait
+    // passer sur une autre machine que celle demandée. Refus explicite.
     if ((rewindTest || saveStateTest) && outFail) {
         std::fprintf(stderr, "[headless] %s refused: a startup step failed (see above) — "
                              "the test would not run on the machine you asked for\n",
@@ -4362,8 +4277,7 @@ int main(int argc, char** argv) {
         if (symbols.lookup(s, a)) { machine.cpu.setBreakpoint(a);
             std::fprintf(stderr, "[headless] symbol breakpoint '%s' → $%06X\n", s.c_str(), a); }
         else {
-            // Point d'arrêt demandé et jamais posé : le run filait jusqu'au bout et
-            // rendait 0 — l'arrêt attendu n'avait simplement pas lieu.
+            // Point d'arrêt demandé et jamais posé : échec, pas un run en vert.
             std::fprintf(stderr, "[headless] unknown symbol: '%s'\n", s.c_str());
             outFail = true;
         }
@@ -4424,8 +4338,7 @@ int main(int argc, char** argv) {
             else fpuModelName = machine.cpu.fpu68881() ? "68881" : "68882";
         }
         so.identityTail = std::string(" driveb=") + (driveB ? "on" : "off")
-                      + " fastfdc=" + (fastFdc ? "1" : "0")    // plus de tampon fixe : un chemin
-                                                              // long coupait la ligne au milieu
+                      + " fastfdc=" + (fastFdc ? "1" : "0")
                       + " mono=" + (machineMono ? "1" : "0")
                       + " fpu=" + (fpuOn ? "1" : "0")
                       + " fpu_model=" + fpuModelName
@@ -4453,9 +4366,8 @@ int main(int argc, char** argv) {
                       + " commit=" + neost::build::kCommit     // identité de build : un client
                       + " built="  + neost::build::kDate;      // refuse un binaire périmé
         const int rc = server::run(machine, so);
-        // La trace se ferme ICI aussi : le serveur sort par `return`, donc la garde
-        // de fin de programme ne le voyait pas passer — un « --server --trace f »
-        // dont l'écriture échouait (disque plein) rendait 0 avec un fichier tronqué.
+        // La trace se ferme ICI aussi : le serveur sort par `return`, la garde de fin
+        // de programme ne le voit pas passer (écriture échouée = fichier tronqué).
         if (!tracer.close() && !tracePath.empty()) {
             std::fprintf(stderr, "[headless] FAILED to finish the trace %s — it is "
                          "TRUNCATED (disk full?)\n", tracePath.c_str());
@@ -4470,14 +4382,10 @@ int main(int argc, char** argv) {
         traceWindowReached = true;
         if (!attachTrace()) outFail = true;
     };
-    // --loopback × injections DATÉES (--keys-at / --scancode-at / --key-down) : le
-    // branchement du connecteur ne vivait que dans le chemin --keys (post-boucle) —
-    // avec les formes datées, --loopback était IGNORÉ en silence et les tests S/M/P
-    // des cartouches Field Service concluaient « No loopback connector » (faux
-    // positif d'outillage, classe OUTIL-1). Même règle que le chemin --keys : on
-    // branche APRÈS la dernière injection (l'écho série du rapport console ne doit
-    // pas être relu comme entrée clavier pendant la navigation) ; sans injection
-    // datée, à la trame 0.
+    // --loopback × injections DATÉES (--keys-at / --scancode-at / --key-down) : même
+    // règle que le chemin --keys (post-boucle), on branche APRÈS la dernière injection
+    // (l'écho série du rapport console ne doit pas être relu comme entrée clavier
+    // pendant la navigation) ; sans injection datée, à la trame 0.
     int loopbackAtFrame = -1;
     if (loopback && keys.empty()) {
         const int stride = (keyHold + 2 > 4) ? keyHold + 2 : 4;
@@ -4518,8 +4426,7 @@ int main(int argc, char** argv) {
         }
     };
     // --shot-every : P<done>.ppm est l'écran après `done` trames, soit exactement ce
-    // que « --frames <done> --screenshot » écrit. Jusqu'au 2026-11-11 l'index valait
-    // `done - 1` (P00000.ppm après une trame) : une trame d'écart avec --screenshot.
+    // que « --frames <done> --screenshot » écrit.
     bool periodicShotAttempted = false;
     auto periodicShot = [&](int done) {
         if (shotEvery <= 0 || done < shotFrom || (done % shotEvery) != 0) return;
@@ -4662,8 +4569,7 @@ int main(int argc, char** argv) {
                 outFail = true;
             }
         // Injections datées (--keys-at / --joy-at) : pilotage d'un menu de démo en
-        // PLEINE boucle (l'intro Cuddly attend espace ; le robot du menu, le stick),
-        // sans perdre --shot-every. Une touche = make à +0, break à +2, 4 trames/char.
+        // PLEINE boucle, sans perdre --shot-every. Une touche = make à +0, break à +2, 4 trames/char.
         // Touche tenue (--key-down / --key-up) : make ou break isolé à la trame dite.
         for (const auto& [kf, kc] : keyDownList)
             if (frame == kf) { const uint8_t sc = stScancode(kc);
@@ -4712,8 +4618,8 @@ int main(int argc, char** argv) {
                 // cf. docs/CASE_STUDIES.md). Les effets de bord d'une lecture MMIO
                 // (registres FDC/ACIA/MFP…) s'appliquent donc, comme sur un vrai bus.
                 // Une faute de bus hors instruction ($FF8604 en octet, pads STE
-                // $FF9200) ne lance plus moira::BusError : Cpu68k::triggerBusError
-                // l'abandonne hors de execute() (bug hunt 11).
+                // $FF9200) ne lance pas moira::BusError : Cpu68k::triggerBusError
+                // l'abandonne hors de execute().
                 uint32_t written = 0;
                 Bus::HeatPause heatPause(machine.bus);   // observation : hors carte de chaleur
                 for (uint32_t k = 0; k < dump.len; ++k) {
@@ -4823,19 +4729,10 @@ int main(int argc, char** argv) {
         }
         hashLines(frame + 1);
         framesRun = frame + 1;
-        // NEOST_BAND_DIAG=1 : signale l'APPARITION d'une bande pleine largeur d'une
-        // seule couleur dans l'aire active — le symptôme rapporté sur Super Hang-On
-        // (« des bandes sur toute la largeur, à n'importe quelle hauteur, de temps en
-        // temps, souvent noires ou blanches »). On ne rapporte que la TRANSITION
-        // « ligne bariolée → ligne unie » : les bandeaux légitimes, unis à chaque
-        // trame, ne produisent donc rien, et le diagnostic reste lisible sur des
-        // dizaines de milliers de trames sans vider une seule image sur le disque.
         // NEOST_BAND_DIAG=1 : bandes pleine largeur d'une seule couleur dans l'aire
         // active. ⚠ On raisonne par PLAGE de lignes unies consécutives, pas ligne à
         // ligne : une bande de 3 px de haut a des voisines IDENTIQUES en son milieu,
-        // et un test « diffère de ses deux voisines » la manque entièrement. C'était
-        // l'angle mort de la première version (2026-09-02) — elle rendait 0 sur
-        // 18 000 trames alors que l'utilisateur voyait bien des bandes.
+        // et un test « diffère de ses deux voisines » la manque entièrement.
         // Une plage est SIGNALÉE si sa couleur tranche sur la ligne juste au-dessus
         // ET juste en dessous de la PLAGE (un palier de dégradé de ciel, lui, partage
         // sa couleur avec ce qui l'entoure).
@@ -4873,11 +4770,8 @@ int main(int argc, char** argv) {
             }
           } }
 
-        // NEOST_FRAMING_DIAG=1 : cadrage adaptatif (autozoom) de la trame, en clair.
-        // C'est l'INSTRUMENT du chantier « autozoom Enchanted Land » (2026-09-02) — il
-        // rend visible, sans lancer l'interface, ce que stContentRegion décide et sur
-        // quels signaux Glue. Sans lui, la seule façon de juger le cadrage était de
-        // regarder une fenêtre à l'œil, donc de ne rien pouvoir mesurer ni comparer.
+        // NEOST_FRAMING_DIAG=1 : cadrage adaptatif (autozoom) de la trame, en clair : ce
+        // que stContentRegion décide et sur quels signaux Glue, sans lancer l'interface.
         // Trace pure : n'influe sur AUCUN calcul d'émulation.
         { static const bool dz = std::getenv("NEOST_FRAMING_DIAG") != nullptr;
           static neost::FramingLatch framing;
@@ -4898,8 +4792,7 @@ int main(int argc, char** argv) {
           } }
         // Son et capture périodique de la trame AVANT les arrêts : la trame d'un --break
         // a bien été jouée (le CPU s'est figé en cours de route, les puces ont fini la
-        // trame) — elle sortait sans son ni P<F>.ppm, le WAV et la série d'images
-        // s'arrêtant une trame avant l'arrêt annoncé.
+        // trame).
         if (!ymDumpPath.empty()) ymDump.capture(machine.psg, machine.shifter.refreshHz());
         if (soundDump) dumpFrame(); else drainFalconAudio();
         periodicShot(frame + 1);
@@ -4926,9 +4819,8 @@ int main(int argc, char** argv) {
     late(loopbackAt >= 0 ? "--loopback-at" : "--loopback", loopbackAtFrame);
 
     // Arrêt sur --break / --watch / --until-pc : le CPU est FIGÉ sur le point d'arrêt.
-    // --walk-mouse et --keys tournaient quand même — des trames sur un CPU gelé, puis
-    // « keys injected » — et l'état final n'était plus celui de l'arrêt. On les saute,
-    // et on le dit ; les sorties de fin de run décrivent l'instant de l'arrêt.
+    // --walk-mouse et --keys sont sautés, et on le dit ; les sorties de fin de run
+    // décrivent l'instant de l'arrêt.
     if (stoppedEarly && (walkMouse || !keys.empty())) {
         std::fprintf(stderr, "[headless] --keys/--walk-mouse skipped: the run stopped on a "
                              "breakpoint (the CPU is frozen there)\n");
@@ -4936,10 +4828,9 @@ int main(int argc, char** argv) {
         keys.clear();
     }
     // Séquences post-boucle (--walk-mouse, --keys) : elles tournent AVANT les
-    // instruments de fin de run. Jusqu'au 2026-11-11 elles venaient après : la
-    // sonde finale, --save-state et --sound-dump décrivaient l'instant d'avant les
-    // touches, la capture celui d'après. Leurs trames passent par extraFrame(),
-    // donc par les mêmes empreintes, le même son et les mêmes captures périodiques.
+    // instruments de fin de run : sonde finale, --save-state, --sound-dump et capture
+    // décrivent le même instant. Leurs trames passent par extraFrame(), donc par les
+    // mêmes empreintes, le même son et les mêmes captures périodiques.
     auto idle = [&](int n) {
         for (int i = 0; i < n && !stoppedEarly; ++i) extraFrame();
     };
@@ -5113,7 +5004,8 @@ int main(int argc, char** argv) {
         if (heatmapTop > 0) neost::heatreport::printTop(heatMap, machine.bus, symbols, heatmapTop);
     }
 
-    // --disasm ADDR,LEN : désassemble LEN octets à partir de ADDR (hexa) via Moira.
+    // NEOST_DISASM=ADDR,LEN (variable d'environnement, les deux en hexa) : désassemble LEN octets
+    // à partir de ADDR via Moira, sur stderr. Il n'existe pas d'option --disasm.
     if (const char* da = std::getenv("NEOST_DISASM")) {
         uint32_t addr = 0, len = 0;
         std::sscanf(da, "%x,%x", &addr, &len);
@@ -5129,8 +5021,7 @@ int main(int argc, char** argv) {
     if (!serialOut.empty())
         std::fprintf(stderr, "[headless] RS-232 serial port (%zu bytes):\n%s\n",
                      serialOut.size(), serialOut.c_str());
-    // Vérifiées comme --serial-dump : ouverture, écriture et fermeture étaient
-    // ignorées, et un dossier inexistant rendait 0 sans fichier.
+    // Ouverture, écriture et fermeture vérifiées, comme --serial-dump.
     auto writeDump = [&outFail](const std::string& path, const std::string& bytes, const char* what) {
         if (path.empty()) return;
         if (FILE* sf = std::fopen(path.c_str(), "wb")) {
@@ -5150,9 +5041,8 @@ int main(int argc, char** argv) {
     writeDump(serial1DumpPath, serial1Dump, "Serial 1");
     if (!midiDumpPath.empty()) {
         if (FILE* mf = std::fopen(midiDumpPath.c_str(), "w")) {
-            // L'horloge vient de Pacing (A28) : cet en-tête est LU par
+            // L'horloge vient de Pacing (A28), jamais d'un littéral : cet en-tête est LU par
             // tools/midi_compare.py, qui convertit les cycles en secondes avec.
-            // Un littéral ici aurait pu mentir sur les cycles du fichier lui-même.
             std::fprintf(mf, "# NeoST MIDI OUT dump — cpu_hz=%lld — '<cycle> <byte hex>'\n",
                          (long long)neost::pacing::cpuHzInt());
             for (const auto& [cyc, b] : midiDump)
@@ -5201,8 +5091,8 @@ int main(int argc, char** argv) {
     }
 
     // --dump-at demandé mais jamais atteint (N >= --frames, ou boucle sortie plus tôt
-    // sur --break/--until-pc, ou LEN=0) : sans ce contrôle, aucun fichier n'était écrit,
-    // rien n'était dit, et le runner diffiait un dump PÉRIMÉ en croyant l'avoir refait.
+    // sur --break/--until-pc, ou LEN=0) : échec, sinon le runner diffe un dump PÉRIMÉ
+    // en croyant l'avoir refait.
     for (size_t k = 0; k < inspectAt.size(); ++k)
         if (!inspectDone[k]) {
             std::fprintf(stderr, "[headless] --inspect-at frame %d never reached\n", inspectAt[k].first);
@@ -5228,8 +5118,8 @@ int main(int argc, char** argv) {
         outFail = true;
     }
     if (keyLog) { machine.dongle.setLog(nullptr); std::fclose(keyLog); }
-    // Relevé console (--console-log) : les écritures du puits n'étaient jamais
-    // vérifiées — un disque plein laissait un relevé tronqué en vert.
+    // Relevé console (--console-log) : écritures du puits vérifiées (disque plein =
+    // relevé tronqué).
     if (consoleLog) {
         machine.gemdos.setConsoleSink({});
         const bool bad = std::ferror(consoleLog) != 0;

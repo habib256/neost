@@ -74,20 +74,16 @@ GLint  g_locPos = -1, g_locUV = -1, g_locTex = -1, g_locRows = -1;
 int    g_texW = 0, g_texH = 0;
 
 // --- Sortie audio : modèle « push », comme le frontend natif ------------------
-// AVANT : la page tirait des échantillons quand son ScriptProcessorNode le
-// demandait (~toutes les 43 ms) et le cœur synthétisait alors en lisant les
-// registres du YM EN DIRECT. Tout ce qui module le son SOUS la trame — digidrums
-// (volume écrit à plusieurs kHz), sync-buzzer, bruitages DMA courts — était donc
-// échantillonné une seule fois par bloc : les samples devenaient inaudibles.
-//
-// MAINTENANT : le son est produit PAR TRAME ÉMULÉE, juste après runFrame, par la
-// chaîne partagée du cœur (core/AudioMix.cpp) qui REJOUE les écritures horodatées
-// à leur cycle. La page ne fait plus que mettre en file et sortir — elle nous
-// renvoie la profondeur de sa file, dont on asservit le débit.
+// Le son est produit PAR TRAME ÉMULÉE, juste après runFrame, par la chaîne partagée du
+// cœur (core/AudioMix.cpp) qui REJOUE les écritures horodatées à leur cycle : ce qui
+// module le son SOUS la trame (digidrums à plusieurs kHz, sync-buzzer, bruitages DMA
+// courts) serait inaudible si la page tirait un bloc (~43 ms) lu sur les registres EN
+// DIRECT. La page met en file et sort ; elle renvoie la profondeur de sa file, dont on
+// asservit le débit.
 neost::FrameMixBuffers g_mixBuf;
 GmSynth g_midiSynth;
 uint32_t g_audioRate     = 0;      // 0 = sortie fermée (rien n'est produit)
-neost::pacing::AudioPacer g_pacer;  // A28 : report fractionnaire + servo + rampe anti-clic
+neost::pacing::AudioPacer g_pacer;  // report fractionnaire + servo + rampe anti-clic
 int      g_queuedFrames  = 0;      // profondeur de la file de la page (frames)
 int      g_cushionFrames = 0;      // coussin visé (frames) — cf. neost_audio_open
 bool     g_audioSinkPaces = false; // le lecteur de la page corrige la dérive du débit
@@ -330,12 +326,9 @@ void initGl() {
     glBindBuffer(GL_ARRAY_BUFFER, g_vbo);
     glBufferData(GL_ARRAY_BUFFER, sizeof quad, quad, GL_STATIC_DRAW);
 
-    // Statuts VÉRIFIÉS, contrairement à la version d'origine : un shader qui ne
-    // compilait pas était quand même attaché, le link échouait, et les
-    // glGetAttribLocation rendaient -1 — que drawScreen passait ensuite chaque trame
-    // à glEnableVertexAttribArray/glVertexAttribPointer (donc 0xFFFFFFFF) : erreurs GL
-    // en boucle, canvas noir, et pour seul indice un log noyé dans la console. Le
-    // frontend desktop (gui/OpenGLShader.cpp) faisait déjà tout cela correctement.
+    // Statuts VÉRIFIÉS : un shader cassé attaché ferait échouer le link, et les
+    // locations à -1 passées chaque trame à glEnableVertexAttribArray/glVertexAttribPointer
+    // (donc 0xFFFFFFFF) donneraient des erreurs GL en boucle et un canvas noir.
     GLuint vs = compileShader(GL_VERTEX_SHADER, kVert);
     GLuint fs = compileShader(GL_FRAGMENT_SHADER, kFrag);
     if (!vs || !fs) {
@@ -393,14 +386,10 @@ VideoFrame currentVideo() {
     return {shifter.pixels(), shifter.width(), shifter.height(), false};
 }
 
-// Taille d'AFFICHAGE d'un buffer ST, aspect pixel compris — même règle que le
-// frontend bureau (cf. drawStScreen/drawStKiosk dans main.cpp) : les pixels de
-// basse résolution sont deux fois plus larges ET deux fois plus hauts que ceux
-// de la mono, si bien que 320×200, 640×200 et 640×400 couvrent la MÊME surface
-// à l'écran. On classe donc par dimension : ≤ 480 px de large = classe basse
-// rés (×2), ≤ 300 lignes = classe 200 lignes (×2).
-// Depuis le 2026-12-09 : facteurs de neost::displayScale (core/Framing), qui suit aussi
-// les lignes doublées du VIDEL, calculés sur le tampon entier et non sur la vue cadrée.
+// Taille d'AFFICHAGE d'un buffer ST, aspect pixel compris, comme le frontend bureau :
+// 320×200, 640×200 et 640×400 couvrent la MÊME surface à l'écran. Facteurs de
+// neost::displayScale (core/Framing), qui suit aussi les lignes doublées du VIDEL,
+// calculés sur le tampon entier et non sur la vue cadrée.
 void displaySize(int w, int h, bool native, int& dw, int& dh) {
     int sx = 1, sy = 1;
     if (!native) neost::displayScale(g_machine->shifter, sx, sy);
@@ -487,10 +476,8 @@ void drawScreen(float u0, float v0, float u1, float v1, int width, int height) {
     glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
 }
 
-// Clavier : touche GLFW → scancode ST — gui/StKeys, module PARTAGÉ avec le GUI
-// (A21, 2026-08-27). La copie locale s'arrêtait avant le pavé numérique, Undo et
-// Help, et n'avait pas le keymap international : AZERTY sous TOS FR tapait en
-// QWERTY dans le navigateur.
+// Clavier : touche GLFW → scancode ST par gui/StKeys, module PARTAGÉ avec le GUI
+// (pavé numérique, Undo, Help, keymap international).
 
 void setMouseCaptured(GLFWwindow* w, bool captured) {
     // Rendre la souris relâche ses boutons : leur relâchement ne sera plus transmis.
@@ -508,12 +495,12 @@ void setMouseCaptured(GLFWwindow* w, bool captured) {
 
 // Le NAVIGATEUR peut rendre la souris sans nous : Échap (règle imposée du pointer
 // lock, la page ne peut pas l'empêcher), changement d'onglet, alt-tab. Le port GLFW
-// d'Emscripten ne le remonte pas : g_mouseCaptured restait vrai, le curseur LIBRE
-// continuait de déplacer la souris du ST (positions absolues lues comme des deltas)
-// et chaque clic dans le canvas la recapturait en douce (écouteur de clic posé par
-// GLFW_CURSOR_DISABLED). On écoute donc pointerlockchange : verrou perdu = capture
-// rendue, proprement (GLFW_CURSOR_NORMAL retire aussi l'écouteur de recapture).
-// Le verrou ACQUIS ne change rien : c'est setMouseCaptured qui l'a demandé.
+// d'Emscripten ne le remonte pas : sans l'écoute de pointerlockchange, g_mouseCaptured
+// resterait vrai, le curseur LIBRE déplacerait la souris du ST (positions absolues lues
+// comme des deltas) et chaque clic dans le canvas la recapturerait (écouteur de clic posé
+// par GLFW_CURSOR_DISABLED). Verrou perdu = capture rendue (GLFW_CURSOR_NORMAL retire
+// aussi l'écouteur de recapture). Le verrou ACQUIS ne change rien : setMouseCaptured
+// l'a demandé.
 EM_BOOL onPointerLockChange(int /*eventType*/, const EmscriptenPointerlockChangeEvent* e,
                             void* /*userData*/) {
     if (e && !e->isActive && g_mouseCaptured && g_window) {
@@ -618,8 +605,7 @@ void produceAudioFrame() {
     // vers le coussin, comme le natif : ±8 échantillons sur ~960, soit ≤ 0,8 % de
     // hauteur — inaudible, mais suffisant pour absorber la dérive entre l'horloge
     // de l'AudioContext et celle de la machine (elles ne sont PAS les mêmes).
-    // A28 : le calcul est PARTAGÉ (core/Pacing.hpp) — il était recopié à
-    // l'identique ici, dans le GUI natif et dans l'Android.
+    // Calcul PARTAGÉ avec le GUI natif et l'Android (core/Pacing.hpp).
     const uint32_t guestRate = g_audioRate;
     const int n = g_audioSinkPaces ? g_pacer.nominalSamplesForFrame(fc, guestRate)
         : g_pacer.samplesForFrame(fc, guestRate, g_cushionFrames, g_queuedFrames);
@@ -650,7 +636,7 @@ void produceAudioFrame() {
     // Estimation locale entre deux rapports de la page : sans elle, l'asservissement
     // verrait une file figée pendant plusieurs trames et sur-corrigerait.
     // Bornée à 1 s : contexte audio suspendu (page jamais cliquée), la page jette les
-    // blocs sans rappeler neost_audio_set_queued — le cumul débordait l'int (UB, ~13 h).
+    // blocs sans rappeler neost_audio_set_queued — le cumul déborderait l'int (UB, ~13 h).
     g_queuedFrames = std::min(g_queuedFrames + n, int(g_audioRate));
     EM_ASM({ if (window.neostAudioPush) window.neostAudioPush($0, $1); }, st, n);
 }
@@ -821,21 +807,13 @@ void deliverScreenshot() {
 
 // Exécute les trames dues (0, 1 ou plus) ; rend leur nombre.
 int runDueFrames() {
-    // CADENCE : sur le TEMPS ÉMULÉ, pas sur requestAnimationFrame.
-    //
-    // La boucle exécutait UNE trame par tick rAF, c'est-à-dire à la fréquence de
-    // rafraîchissement de l'ÉCRAN. Sur un moniteur 60 Hz, une machine PAL (50 Hz)
-    // tournait donc à 120 % : musique et bruitages trop rapides, et pire encore
-    // sur un écran 120/144 Hz. Le son sortait « bizarre » sans que rien ne soit
-    // faux dans la synthèse — c'est l'horloge de la machine qui était fausse.
-    //
-    // Même modèle que le frontend natif : `g_emuNextMs` est l'échéance réelle de
-    // la PROCHAINE trame émulée, et chaque trame la repousse de SA durée (la
-    // géométrie vidéo décide : 50, 60 ou 71 Hz). Un tour rAF exécute donc 0, 1 ou
-    // 2 trames selon ce que le temps réel réclame. Plafond à 4 pour ne pas
-    // spiraler après un onglet mis en arrière-plan (rAF y est suspendu).
-    // A28 : la boucle de rattrapage est PARTAGÉE (core/Pacing.hpp) — même
-    // algorithme, au caractère près, que celle du frontend Android.
+    // CADENCE : sur le TEMPS ÉMULÉ, pas sur requestAnimationFrame — une trame par tick
+    // rAF ferait tourner une machine PAL (50 Hz) à 120 % sur un écran 60 Hz, et pire à
+    // 120/144 Hz. Boucle de rattrapage PARTAGÉE avec le natif et l'Android
+    // (core/Pacing.hpp, FramePacer) : chaque trame repousse l'échéance de la suivante de
+    // SA durée (la géométrie vidéo décide : 50, 60 ou 71 Hz). Un tour rAF exécute donc 0,
+    // 1 ou 2 trames ; plafond à 4 pour ne pas spiraler après un onglet mis en
+    // arrière-plan (rAF y est suspendu).
     // Boucle JSPI (g_stepFrames) : une trame par tour, la page enchaîne les suivantes dans
     // des tâches séparées tant qu'elles sont dues (neost_web_step_due) ; cf. runStep.
     const double nowMs = emscripten_get_now();
@@ -936,7 +914,6 @@ void presentFrame() {
 
 } // namespace
 
-// =============================================================================
 //  Boucle JSPI : la trame peut rendre la main AU MILIEU d'une instruction.
 //
 //  Un blit HOG parti dans une instruction tient le CPU jusqu'à sa fin — plusieurs
@@ -957,7 +934,6 @@ void presentFrame() {
 //
 //  Navigateur sans JSPI (ou page ?fiber=0) : boucle classique, le blit HOG d'un seul
 //  tenant (l'onglet se fige le temps du blit).
-// =============================================================================
 EM_JS(void, neost_jspi_start_loop, (), {
     const tick = Module.neostTickPromising;
     let busy = false, dead = false, chained = false;
@@ -967,10 +943,9 @@ EM_JS(void, neost_jspi_start_loop, (), {
     // suivante est déjà due, elle part dans une nouvelle tâche (MessageChannel, sans le
     // délai minimal de setTimeout) au lieu d'attendre le prochain requestAnimationFrame.
     // Entre deux tâches, le navigateur affiche et livre les entrées ; le premier tour
-    // après chaque rAF téléverse l'image (neostShowDue, mainLoopBody). Avant, un hôte
-    // juste sous le temps réel jouait 4 trames d'un bloc par tour rAF et n'en montrait
-    // que la dernière : 14 images/s sur le bureau de la Workstation, 57 depuis, au même
-    // débit de son (docs/PERFORMANCE.md § 10).
+    // après chaque rAF téléverse l'image (neostShowDue, mainLoopBody). À 4 trames d'un
+    // bloc par tour rAF, seule la dernière serait montrée : 14 images/s sur le bureau de
+    // la Workstation contre 57 ainsi, au même débit de son (docs/PERFORMANCE.md § 10).
     const chain = new MessageChannel();
     chain.port1.onmessage = () => { chained = false; turn(); };
     // Démarrage accéléré de la Workstation (Module.neostFast, posé par wsNotify) : chaque
@@ -1022,8 +997,8 @@ EM_JS(void, neost_jspi_start_loop, (), {
         // ne tourne sur un état à moitié exécuté — jusqu'à un ordre qui le remplace
         // (reset, ROM, moniteur : whenUnparked remet neostHalted). EmuFiber a remis
         // parked_ (garde RAII de yield) : ces ordres s'appliquent sur-le-champ.
-        // Avant, busy restait vrai dans les deux cas : la boucle ne relançait plus la
-        // trame, et seule une page rechargée repartait (mesuré, check_web_jspi.mjs).
+        // busy retombe dans les deux cas : sinon la boucle ne relancerait plus la
+        // trame, et seule une page rechargée repartirait (mesuré, check_web_jspi.mjs).
         tick().then(() => { busy = false; next(); }, (e) => {
             console.error('[web] frame failed:', e);
             busy = false;
@@ -1039,9 +1014,7 @@ EM_JS(void, neost_jspi_start_loop, (), {
     requestAnimationFrame(frame);
 });
 
-// =============================================================================
-//  API exportée vers le JavaScript de la page (shell HTML).
-// =============================================================================
+// API exportée vers le JavaScript de la page (shell HTML).
 // Modèles (core/MachinePresets.hpp) : aides des exports neost_preset_* plus bas.
 static const neost::MachinePreset* presetAt(int i) {
     std::size_t n = 0;
@@ -1171,10 +1144,8 @@ EMSCRIPTEN_KEEPALIVE void neost_reset() {
 }
 
 // Reset À FROID (power-cycle) : efface la ST-RAM, donc le TOS refait un boot
-// COMPLET (re-détection mémoire, re-init OS). C'est ce que fait « Hard Reset »
-// dans le GUI bureau (AppLoop.cpp) et « Redémarrer » dans le menu Android — le
-// web était le seul frontend à ne pas l'exposer, alors même que son bouton
-// s'annonçait « Cold reset of the machine ».
+// COMPLET (re-détection mémoire, re-init OS), comme « Hard Reset » du GUI bureau
+// (AppLoop.cpp) et « Redémarrer » du menu Android.
 EMSCRIPTEN_KEEPALIVE void neost_hard_reset() {
     if (g_machine) whenUnparked(coldBoot);
 }
@@ -1186,19 +1157,18 @@ EMSCRIPTEN_KEEPALIVE void neost_hard_reset() {
 EMSCRIPTEN_KEEPALIVE int neost_load_tos(const char* path) {
     if (!g_machine || !path) return 0;
     // Charger D'ABORD : Bus::loadTos refuse un fichier absent ou de taille invalide
-    // AVANT de toucher à la ROM courante. Avant, l'échec était ignoré — le profil
-    // avait déjà pu basculer, puis un reset relançait l'ancienne ROM sur une machine
-    // hybride, sans un mot. reconfigure() ne touche pas à la ROM : l'ordre est libre.
+    // AVANT de toucher à la ROM courante ; basculer le profil avant relancerait, en cas
+    // d'échec, l'ancienne ROM sur une machine hybride. reconfigure() ne touche pas à la
+    // ROM : l'ordre est libre.
     if (!g_machine->loadTos(path)) {
         std::fprintf(stderr, "[web] ROM not loadable: %s — previous ROM kept\n", path);
         return 0;
     }
     // Garde machine/TOS comme le GUI et le headless (adjustMachineForTos) : un
-    // TOS ≤ 1.04 chargé sur STE/Mega STE (menu ROM du shell) haltait le CPU —
-    // écran figé sans message. On bascule le profil comme les autres frontends.
-    // Ajuster depuis la machine DEMANDÉE (pas la courante) : sinon la bascule
-    // STE→ST d'un vieux TOS était définitive — recharger ensuite un TOS moderne
-    // laissait la session en ST jusqu'au rechargement de la page.
+    // TOS ≤ 1.04 chargé sur STE/Mega STE (menu ROM du shell) halterait le CPU, écran
+    // figé sans message. Ajuster depuis la machine DEMANDÉE (pas la courante) : sinon
+    // la bascule STE→ST d'un vieux TOS serait définitive, même sous un TOS moderne
+    // rechargé ensuite.
     const MachineType adj = Machine::adjustMachineForTos(g_reqMachine, path);
     // Vidé dans TOUS les cas, comme le bureau : un instantané pris sous l'ancienne
     // ROM y ramènerait la RAM d'un autre OS sous la nouvelle.
@@ -1208,9 +1178,8 @@ EMSCRIPTEN_KEEPALIVE int neost_load_tos(const char* path) {
     whenUnparked([adj] {
         if (adj != g_machine->bus.machine)
             g_machine->reconfigure(g_machine->bus.ram.size(), CpuCore::Moira, adj);
-        // À FROID : un reset() à chaud gardait la RAM de l'ancien OS et son
-        // « memvalid » — le nouveau TOS faisait un boot court sur des variables
-        // système qui ne sont pas les siennes.
+        // À FROID : un reset() à chaud garderait la RAM de l'ancien OS et son
+        // « memvalid » — boot court du nouveau TOS sur des variables système étrangères.
         coldBoot();
     });
     return 1;
@@ -1231,9 +1200,8 @@ EMSCRIPTEN_KEEPALIVE void neost_set_mono(int mono) {
 //                de disquette en cours de partie (« insert disk 2 »), comme le menu
 //                Android et la borne : le programme voit l'éjection puis l'insertion
 //                (transition de la protection en écriture, cf. Fdc::loadImage).
-// Même nom qu'avant, signature étendue : la liste EXPORTED_FUNCTIONS
-// (CMakeLists.txt) n'a pas à changer. Un ancien appel à un seul argument reçoit
-// reset = 0 (JS → wasm : argument manquant = 0) — le shell passe donc TOUJOURS les deux.
+// Un appel à un seul argument reçoit reset = 0 (JS → wasm : argument manquant = 0) —
+// le shell passe donc TOUJOURS les deux.
 // Rend 1 si l'image est montée, 0 sinon (rien n'est alors redémarré).
 EMSCRIPTEN_KEEPALIVE int neost_mount_disk(const char* path, int reset) {
     if (!g_machine || !path) return 0;
@@ -1457,15 +1425,15 @@ EMSCRIPTEN_KEEPALIVE void neost_set_joy_deadzone(float dz) {
     g_joyDeadzone = (dz < 0.0f) ? 0.0f : (dz > 0.95f ? 0.95f : dz);
 }
 
+// Zoom adaptatif (cadrage sur la zone active) — actif par défaut, cf. g_autoZoom.
+// Le couper redonne le buffer entier, bordures noires comprises.
+EMSCRIPTEN_KEEPALIVE void neost_set_auto_zoom(int on) { g_autoZoom = (on != 0); }
+
 // --- Sortie audio pilotée par la page ---------------------------------------
 // La page ouvre la sortie une fois son AudioContext créé (elle seule connaît la
 // fréquence réelle : 48 000 chez les uns, 44 100 chez les autres) et annonce le
 // coussin qu'elle tient. Tant que ce n'est pas fait, rien n'est produit — mais les
 // horodatages sont drainés à chaque trame (cf. produceAudioFrame).
-// Zoom adaptatif (cadrage sur la zone active) — actif par défaut, cf. g_autoZoom.
-// Le couper redonne le buffer entier, bordures noires comprises.
-EMSCRIPTEN_KEEPALIVE void neost_set_auto_zoom(int on) { g_autoZoom = (on != 0); }
-
 EMSCRIPTEN_KEEPALIVE void neost_audio_open(int rate, int cushionMs, float midiGain, int sinkPaces) {
     if (rate <= 0) return;
     // La banque GM n'est là qu'une fois téléchargée (premier octet MIDI, cf. neost_midi_ready).
@@ -1540,8 +1508,6 @@ EMSCRIPTEN_KEEPALIVE void neost_audio_set_queued(int frames, int underruns) {
     }
 }
 
-// Volume maître utilisateur (0..1), appliqué en rampe au mix final. Indépendant du
-// LMC1992 ÉMULÉ, qui appartient à la machine.
 // Retour arrière : on != 0 l'arme, 0 l'éteint et vide l'anneau.
 EMSCRIPTEN_KEEPALIVE void neost_set_rewind(int on) {
     g_rewind.setBudget(kWebRewindBudget);
@@ -1550,6 +1516,8 @@ EMSCRIPTEN_KEEPALIVE void neost_set_rewind(int on) {
 // Recule d'environ une seconde ; 1 si c'est fait, 0 sinon (raison sur la console).
 EMSCRIPTEN_KEEPALIVE int neost_rewind() { return stepRewind(); }
 
+// Volume maître utilisateur (0..1), appliqué en rampe au mix final. Indépendant du
+// LMC1992 ÉMULÉ, qui appartient à la machine.
 EMSCRIPTEN_KEEPALIVE void neost_set_volume(float v) {
     if (!(v == v)) return;                         // NaN : passait le clamp et sortait à pleine échelle
     g_masterVol = v < 0.0f ? 0.0f : (v > 1.0f ? 1.0f : v);
@@ -1630,12 +1598,12 @@ EMSCRIPTEN_KEEPALIVE int neost_get_port_device(int port) {
 // --- Save-states téléchargeables ----------------------------------------------
 // Le bureau a un slot fichier (Ctrl+Alt+F5 / Ctrl+Alt+F7) ; le navigateur n'a pas de disque durable : la
 // page télécharge l'état en fichier .state et le recharge par dépôt sur l'écran. Rien ne
-// quitte la machine de l'utilisateur. Idée reprise de la copie ajfarrell75/atarist1
-// (2026-09-05), réécrite sur les garde-fous actuels (instruction garée, en-tête validé).
-// Depuis le 2026-11-24, l'état est AUTONOME (Machine::saveStateWithMedia) : il porte le
-// contenu des deux lecteurs. Une disquette déposée vit dans le FS de la page et
-// disparaît au rechargement : la reprise la recrée depuis l'état (recreateMissing). Un
-// .state nu, d'avant ou du bureau, se recharge toujours (même image dans A: requise).
+// quitte la machine de l'utilisateur. Idée reprise de la copie ajfarrell75/atarist1,
+// réécrite sur les garde-fous de NeoST (instruction garée, en-tête validé).
+// L'état est AUTONOME (Machine::saveStateWithMedia) : il porte le contenu des deux
+// lecteurs. Une disquette déposée vit dans le FS de la page et disparaît au
+// rechargement : la reprise la recrée depuis l'état (recreateMissing). Un .state nu,
+// ancien ou du bureau, se recharge toujours (même image dans A: requise).
 static std::string g_stateError;   // motif du dernier refus, en anglais (interface)
 
 // Motif du dernier refus de neost_save_state / neost_load_state.
@@ -1725,7 +1693,7 @@ EMSCRIPTEN_KEEPALIVE void neost_screenshot() {
 
 // --- Commandes tactiles --------------------------------------------------------
 // Souris, joystick et clavier à l'écran de la page (web/shell.html), sur le modèle de
-// l'APK Android. Idée de départ : la copie ajfarrell75/atarist1 (2026-09-06/14).
+// l'APK Android. Idée de départ : la copie ajfarrell75/atarist1.
 
 // Mouvement relatif (unités IKBD, déjà mises à l'échelle par la page), boutons tenus.
 EMSCRIPTEN_KEEPALIVE void neost_set_mouse_capture(int captured) {
@@ -1856,9 +1824,8 @@ int main(int argc, char** argv) {
         std::fprintf(stderr, "[web] ?profile=%s unknown\n", profBuf);
     }
 
-    // NeoST n'a plus qu'un seul cœur 68000 : Moira (cycle-exact). Le paramètre d'URL
-    // ?cpu= est encore lu pour rétro-compat (ancienne valeur "musashi" tolérée puis
-    // ramenée à Moira avec un avertissement, cf. Cpu68k::parseCore).
+    // Un seul cœur 68000 : Moira (cycle-exact). ?cpu= reste lu : l'ancienne valeur
+    // "musashi" est ramenée à Moira avec un avertissement (Cpu68k::parseCore).
     char cpuBuf[16] = "moira";
     EM_ASM({
         var c = new URLSearchParams(location.search).get('cpu') || 'moira';
@@ -1925,37 +1892,28 @@ int main(int argc, char** argv) {
     const std::size_t ttRamBytes = ttRamMiB > 0 ? std::size_t(ttRamMiB) << 20 : 0;
 
     // ROM par défaut adaptée à la machine, et TOUTES libres — le bundle web est
-    // public. ST / Mega ST : **EmuTOS 192 Ko**, qui est justement le build
-    // « Atari ST ». STE et Mega STE : **EmuTOS 256 Ko**, le seul EmuTOS qui
-    // programme le SCU (cf. CLAUDE.md : 192 Ko = ST/Mega ST, 256 Ko = STE/Mega STE).
-    // ⚠ Le défaut du STE était resté `tos162uk.img`, posé le 2026-08-02 et jamais
-    // revu — or la purge du 2026-08-30 a sorti cette ROM du bundle. L'enchaînement
-    // était silencieux et faux : `adjustMachineForTos` ne pouvant pas OUVRIR le
-    // fichier rendait la machine demandée telle quelle, la Machine était donc
-    // construite en STE, `loadTos` échouait, et le repli chargeait EmuTOS 192 Ko —
-    // une ROM ST-only — SANS rejouer la garde. Le STE public démarrait ainsi sur un
-    // TOS qui ne le connaît pas. Pointer une ROM réellement embarquée referme le cas
-    // à la source, avant même que le repli n'entre en jeu.
-    // TT030 et Falcon030 (profils expérimentaux, proposés sur toutes les plateformes
-    // depuis le 2026-12-04) : **EmuTOS 512 Ko**, le seul EmuTOS qui contienne le code
-    // du 68030 et que le Bus accepte sur ces profils (Bus::loadTos).
+    // public. ST / Mega ST : **EmuTOS 192 Ko**, le build « Atari ST ». STE et Mega STE :
+    // **EmuTOS 256 Ko**, le seul EmuTOS qui programme le SCU (cf. CLAUDE.md § Disquettes
+    // & ROM). TT030 et Falcon030 : **EmuTOS 512 Ko**, le seul EmuTOS qui contienne le
+    // code du 68030 et que le Bus accepte sur ces profils (Bus::loadTos).
+    // ⚠ Le défaut doit être une ROM réellement EMBARQUÉE : `adjustMachineForTos`, ne
+    // pouvant pas OUVRIR un fichier absent, rend la machine demandée telle quelle ; la
+    // Machine est alors construite pour cette ROM et `loadTos` échoue (repli plus bas).
     std::string romPath = pickBootRom(argc > 1 ? argv[1] : nullptr, preset, g_workstation != nullptr, machType);
     g_bootRom = romPath;
 
     if (!glfwInit()) { std::fprintf(stderr, "[web] glfwInit failed\n"); return 1; }
 
-    // L'écran ST le plus grand est 640×400 (mono) ; le canvas est dimensionné par
-    // la page. Pas de hint de profil : le port GLFW d'Emscripten crée un contexte
-    // WebGL (GLES2) compatible avec nos shaders.
-    // 640×400 n'est qu'une amorce : uploadFrame() redimensionne le canvas à la
-    // taille d'affichage réelle dès la première trame, puis à chaque changement
-    // de résolution.
+    // Pas de hint de profil : le port GLFW d'Emscripten crée un contexte WebGL (GLES2)
+    // compatible avec nos shaders. 640×400 n'est qu'une amorce : le canvas prend la
+    // taille d'affichage réelle dès la première trame, puis à chaque changement de
+    // résolution (presentFrame, syncCanvasSize).
     g_window = glfwCreateWindow(640, 400, "NeoST — Atari ST (WASM)", nullptr, nullptr);
     if (!g_window) { std::fprintf(stderr, "[web] window creation failed\n"); glfwTerminate(); return 1; }
     glfwMakeContextCurrent(g_window);
 
     // Garde machine/TOS au boot, comme le headless (main_headless.cpp) : un
-    // ?machine=ste|megaste avec un vieux TOS en argv figeait le CPU sans message.
+    // ?machine=ste|megaste avec un vieux TOS en argv figerait le CPU sans message.
     g_reqMachine = machType;               // mémorisé pour neost_load_tos (menu ROM)
     const MachineType machTypeAdj = Machine::adjustMachineForTos(machType, romPath);
     // Quartz de session AVANT la construction, comme le headless (--quartz pal par
@@ -2054,21 +2012,16 @@ int main(int argc, char** argv) {
     }
 
     // FDC RAPIDE par défaut en WASM (délais commande/transfert ÷10, ≙ --fastfdc du
-    // headless et la case « Fast floppy » du GUI). Le navigateur est le seul frontend
-    // où l'on ne peut RIEN régler avant de démarrer : pas de neost.cfg, pas de ligne
-    // de commande. Or une disquette chargée à la vitesse d'un vrai lecteur donne un
-    // écran figé de plusieurs dizaines de secondes — le visiteur d'une page conclut
-    // que l'émulateur est planté avant d'avoir vu quoi que ce soit. Les autres
-    // frontends gardent le défaut FIDÈLE (lent), qui reste ce que les étalons mesurent.
+    // headless et la case « Fast floppy » du GUI) : la page n'a ni neost.cfg ni ligne de
+    // commande pour le régler avant de démarrer, et un chargement à la vitesse d'un vrai
+    // lecteur y fige l'écran plusieurs dizaines de secondes. Les autres frontends gardent
+    // le défaut FIDÈLE (lent), qui reste ce que les étalons mesurent.
     machine.fdc.setFastFdc(true);
 
-    // MODÈLE « PUSH » (comme le GUI et le headless) : on ARME l'horodatage des
-    // écritures du PSG et des transitions PLAY/STOP du son DMA. Dès lors chaque
-    // écriture porte son cycle DANS la trame, et produceAudioFrame les REJOUE à
-    // leur instant — c'est ce qui rend les digidrums, le sync-buzzer et les
-    // bruitages courts. Ces deux lignes ne sont pas un réglage : sans elles,
-    // synthesizeFrame rend le jeu de registres « audio » que plus rien ne met à
-    // jour, et la machine devient MUETTE.
+    // MODÈLE « PUSH » (comme le GUI et le headless) : ARME l'horodatage des écritures du
+    // PSG et des transitions PLAY/STOP du son DMA, que produceAudioFrame REJOUE à leur
+    // cycle DANS la trame. Pas un réglage : sans cet appel, synthesizeFrame rend le jeu de
+    // registres « audio » que plus rien ne met à jour, et la machine devient MUETTE.
     machine.armAudioClocks();
 
     // Les effets du boîtier ont leur propre source Web Audio. Un sondage du
@@ -2082,7 +2035,7 @@ int main(int argc, char** argv) {
 
     // Disquette nommée par un état chargé (Fdc::restoreMedia) : seulement les dossiers
     // des disquettes de la page, /disks (embarquées) et /uploads (déposées). Un état
-    // forgé ne fait plus réécrire une ROM de /userroms ni un fichier du disque GEMDOS
+    // forgé ne peut ainsi faire réécrire ni une ROM de /userroms ni un fichier du disque GEMDOS
     // (/hd) par l'image qu'il porte. Ailleurs : la disquette du même nom, sinon refus.
     // Recréation d'une disquette disparue (rechargement de la page) : mêmes dossiers.
     static const auto pageDisk = [](const std::string& p) {

@@ -1,8 +1,5 @@
-// =============================================================================
-//  Tracer.cpp — Désassemblage + dump registres via le cœur Moira.
-//
-//  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
+// Tracer.cpp — Désassemblage + dump registres via le cœur Moira.
+// (c) 2026 VERHILLE Arnaud — projet NeoST.
 #include "core/Tracer.hpp"
 #include "util/Env.hpp"
 #include "util/Utf8Io.hpp"
@@ -22,11 +19,8 @@ bool Tracer::open(const std::string& path) {
     return f_ != nullptr;
 }
 
-// Rend true si TOUT est parti sur le disque. Un `fclose` peut échouer alors qu'aucun
-// `fprintf` n'avait rien signalé : la libc bufferise, et un disque plein n'échoue
-// souvent qu'au flush final. Sans ce retour, une trace TRONQUÉE se présentait comme
-// une trace complète — et un diff contre l'oracle rapporte alors une « divergence »
-// qui commence pile à l'octet de troncature.
+// Rend true si TOUT est parti sur le disque : la libc bufferise, un disque plein n'échoue souvent qu'au `fclose`.
+// ⚠ Sans ce retour, une trace TRONQUÉE passe pour complète et le diff contre l'oracle y voit une « divergence ».
 bool Tracer::close() {
     bool ok = true;
     if (f_) {
@@ -45,13 +39,11 @@ void Tracer::onInstruction(uint32_t pc) {
         std::fprintf(f_, "%08X: <cpu absent>\n", pc);
         return;
     }
-    // Horloge de l'ordonnanceur (analogue de CyclesGlobalClockCounter d'Hatari), opt-in
-    // NEOST_TRACE_CYC=1 pour le harnais de timing différentiel. Émise en TÊTE de
-    // ligne pour ne pas perturber les diffs PC↔PC existants quand absente (étalons
-    // byte-identiques). Appelé par willExecute AVANT l'instruction réelle : une
-    // IRQ ou une attente STOP ne produit plus de fausse entrée de continuation.
-    // Le compteur CPU brut contient les 40 cycles de reset,
-    // absorbés au premier IACK : ne pas mélanger ces deux origines temporelles.
+    // Horloge de l'ordonnanceur (analogue de CyclesGlobalClockCounter d'Hatari), opt-in NEOST_TRACE_CYC=1 pour le
+    // harnais de timing différentiel. En TÊTE de ligne : absente, les diffs PC↔PC et les étalons restent identiques.
+    // Appelé par willExecute AVANT l'instruction réelle : ni IRQ ni attente STOP ne produit de fausse entrée.
+    // ⚠ Le compteur CPU brut contient les 40 cycles de reset, absorbés au premier IACK : ne pas mélanger ces deux
+    // origines temporelles.
     static const bool traceCyc = [] {
         const char* s = neost::env::get("NEOST_TRACE_CYC"); return s && *s && *s != '0';
     }();

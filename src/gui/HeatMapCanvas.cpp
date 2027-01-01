@@ -1,4 +1,3 @@
-// =============================================================================
 //  HeatMapCanvas.cpp — la carte de la fenêtre « Memory Heatmap » : vue, souris,
 //  composition incrémentale, textures et repères dessinés par-dessus (grille,
 //  axe des adresses, valeurs, symboles, régions, repère vidéo, survol,
@@ -12,7 +11,6 @@
 //  par l'échelle.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "gui/HeatMapWindowState.hpp"
 
 #include <algorithm>
@@ -56,8 +54,8 @@ constexpr float  kMiniButton = 18.0f;
 // GL_ONE_MINUS_SRC_ALPHA), imgui_impl_opengl2.cpp, SetupRenderState). Ces rappels ne
 // touchent QUE le mélange. ⚠ Pas de DrawCallback_ResetRenderState : dans ce moteur,
 // il rappelle SetupRenderState, qui EMPILE les matrices de projection et de vue
-// (glPushMatrix) qu'un seul dépilement par rendu ne compense pas — les piles
-// débordaient (GL_STACK_OVERFLOW) et le plein écran comme la borne restaient noirs
+// (glPushMatrix) qu'un seul dépilement par rendu ne compense pas : les piles
+// débordent (GL_STACK_OVERFLOW) et le plein écran comme la borne restent noirs
 // pour toute la session. glPopAttrib restaure le mélange en fin de rendu.
 void glowBlendOn(const ImDrawList*, const ImDrawCmd*) { glBlendFunc(GL_SRC_ALPHA, GL_ONE); }
 void glowBlendOff(const ImDrawList*, const ImDrawCmd*) { glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA); }
@@ -323,7 +321,7 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
     S.origin = ImVec2(p0.x + S.axisW, p0.y);
     const double w = double(size.x - S.axisW), h = double(size.y);
 
-    // ---- Vue : cadrage, redimensionnement ------------------------------------------
+    // ---- Vue : cadrage, redimensionnement
     if (S.t.fill != S.opt.fill) S.t.fill = S.opt.fill;
     if (!S.haveView || S.atFit) {
         S.t = hv::fit(L, w, h, S.opt.fill);
@@ -358,7 +356,7 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
         S.range = hv::spanCells(hv::locateAddress(L, mem, S.pend.rangeA), hv::locateAddress(L, mem, S.pend.rangeB));
     }
 
-    // ---- Minicarte : placée AVANT la souris, ses clics ne touchent pas la carte ---------
+    // ---- Minicarte : placée AVANT la souris, ses clics ne touchent pas la carte
     // Coin choisi pour ne pas couvrir la sélection quand elle est à l'écran.
     const bool miniWanted = hv::minimapWanted(L, S.t, w, h);
     S.mini = hv::Minimap{};
@@ -385,7 +383,7 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
         by0 = h - kMiniMargin - kMiniButton;
     }
 
-    // ---- Souris -----------------------------------------------------------------------
+    // ---- Souris
     ImGuiIO& io = ImGui::GetIO();
     const double mx = double(io.MousePos.x - S.origin.x), my = double(io.MousePos.y - S.origin.y);
     const bool inMap = hovered && mx >= 0 && mx < w && my >= 0 && my < h;
@@ -478,7 +476,7 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
         }
     }
 
-    // ---- Composition incrémentale et téléversement -------------------------------------
+    // ---- Composition incrémentale et téléversement
     const auto t0 = clk::now();
     const bool cumulative = S.opt.cumulative;
     const uint8_t show = S.opt.show;
@@ -523,7 +521,7 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
     S.composeMs = S.composeMs <= 0 ? ms : S.composeMs * 0.9 + ms * 0.1;
     S.rowsLast = rows;
 
-    // ---- Dessin ------------------------------------------------------------------------
+    // ---- Dessin
     ImDrawList* dl = ImGui::GetWindowDrawList();
     const ImVec2 o = S.origin;
     const ImVec2 o1(o.x + float(w), o.y + float(h));
@@ -696,7 +694,7 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
             const float yc = SY(hv::rowEdge(L, col, rowHi)), yd = SY(hv::rowEdge(L, col, rowHi + 1));
             // Le libellé s'appuie sur la frontière basse de la plage, du côté de la plage,
             // jamais au-dessus du bord haut de la colonne (là vit son titre), et ENTIER
-            // dans la vue (hv::placeTag : « VEC » n'est plus rogné en bas de carte).
+            // dans la vue (hv::placeTag).
             float cTop, cBot;
             columnYs(col, cTop, cBot);
             const float ideal = std::max(L.bottomUp ? std::max(ya, yb) - lineH : std::min(ya, yb), cTop);
@@ -737,7 +735,7 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
                     continue;
                 if (std::fabs(ya - lastY) < 1.0f && xa < lastEnd) continue;
                 // Liseré au début de la variable, nom à droite si la place le permet —
-                // sauf par-dessus le nom d'une région (« SYSVAR » restait illisible).
+                // sauf par-dessus le nom d'une région.
                 dl->AddLine(ImVec2(xa, ya), ImVec2(xa, SY(cy + 1)), IM_COL32(120, 200, 255, 200), 2.0f);
                 const float nx0 = xa + 1.0f, nx1 = xa + 5.0f + ImGui::CalcTextSize(sv.name).x;
                 bool onTag = false;
@@ -1025,7 +1023,7 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
         dl->PopClipRect();
     }
 
-    // ---- Menu contextuel -----------------------------------------------------------------
+    // ---- Menu contextuel
     if (ImGui::BeginPopup("##heatctx")) {
         S.popupOpen = true;
         heatCloseMenus(S);

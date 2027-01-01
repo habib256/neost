@@ -1,4 +1,3 @@
-// =============================================================================
 //  MidiAlsa.hpp — Ce que le séquenceur ALSA dit des ports MIDI, et sous quel nom.
 //  Partagé par MidiOutHost (destinations) et MidiInHost (sources) : seules les
 //  capacités demandées les distinguent. Pendant Linux de MidiWinmm.hpp.
@@ -6,12 +5,9 @@
 //  Chaque port rendu porte son ADRESSE (client:port), valable pour CETTE session du
 //  séquenceur seulement, et un identifiant STABLE quand la carte du client en a un
 //  (alsaUid, cf. MidiEndpoint.hpp) : c'est ce qui sépare deux claviers du même
-//  modèle même quand un seul est branché. L'ancienne version retrouvait le port par
-//  son nom et son RANG parmi les homonymes, après une seconde énumération : elle
-//  n'avait aucun moyen de savoir lequel des deux claviers était là.
+//  modèle même quand un seul est branché.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #if defined(NEOST_MIDI_ALSA)
 

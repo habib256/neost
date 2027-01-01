@@ -46,43 +46,32 @@
 #define NEOST_VERSION_STR "dev"
 #endif
 
-// -----------------------------------------------------------------------------
-//  Pourquoi l'état est sérialisé
-// -----------------------------------------------------------------------------
-//  Le cadrage (FramingLatch) est un état de spectateur : il ne décide que de ce qu'on
-//  MONTRE, et le recalculer après une reprise ne change rien à l'Atari. Le clavier
-//  virtuel, lui, décide de TOUCHES : quelle touche le bouton A frappe dépend du curseur,
-//  qui dépend des fronts de la croix et du compteur de répétition. Laissé hors de l'état :
-//   · anticipation à une instance : chaque trame de l'hôte joue 1 + N fois retro_run ;
-//     le compteur de répétition avancerait N + 1 fois trop vite, et le curseur avec ;
-//   · anticipation à DEUX instances : l'image montrée vient de la seconde instance,
-//     rechargée depuis la première à chaque trame — sans le bloc, elle dessinerait SON
-//     clavier (fermé si elle est née clavier ouvert) au lieu de celui du joueur ;
-//   · netplay : un retour arrière rejoue des trames avec l'entrée corrigée ; des fronts
-//     calculés contre une « manette précédente » non restaurée ne se rejouent pas, et
-//     les deux pairs taperaient des touches différentes ;
+// --- Pourquoi l'état est sérialisé ---
+//  Le clavier virtuel décide de TOUCHES (curseur, fronts de la croix, compteur de
+//  répétition) : il n'est pas un état de spectateur comme le cadrage (FramingLatch).
+//  Hors de l'état :
+//   · anticipation à une instance : 1 + N retro_run par trame de l'hôte, le compteur de
+//     répétition et le curseur avanceraient N + 1 fois trop vite ;
+//   · anticipation à DEUX instances : la seconde, rechargée depuis la première à chaque
+//     trame, dessinerait SON clavier au lieu de celui du joueur ;
+//   · netplay : un retour arrière rejoue des trames avec l'entrée corrigée ; des fronts calculés contre une « manette précédente » non restaurée ne
+//     se rejouent pas, les deux pairs taperaient des touches différentes ;
 //   · retour arrière : la trame rejouée doit retrouver la touche tenue qu'elle tenait.
 //  Tout ce qui décide d'une touche voyage donc dans 32 octets en fin d'état (oskSave),
-//  calculé à partir de la seule manette du joueur 1 — que le netplay transmet. Le
-//  clavier est ainsi un périphérique d'entrée émulé comme un autre : deux pairs qui
-//  reçoivent les mêmes manettes tapent les mêmes touches à la même trame, et une trame
-//  cachée de l'anticipation produit exactement les touches de la trame montrée.
-//  Les touches partent par Machine::keyEvent, le chemin du clavier hôte : rien de
-//  propre au clavier virtuel dans l'IKBD.
-//  Restent locaux (et le disent) : le toucher et la souris (RETRO_DEVICE_POINTER n'est
-//  pas transmis par le netplay — en réseau, piloter le clavier à la manette), et le
-//  DESSIN (composeOverlay : jamais appelé sur une trame cachée, ne lit que l'état).
+//  calculé à partir de la seule manette du joueur 1, que le netplay transmet. Les
+//  touches partent par Machine::keyEvent, le chemin du clavier hôte : rien de propre au
+//  clavier virtuel dans l'IKBD.
+//  Restent locaux : le toucher et la souris (RETRO_DEVICE_POINTER n'est pas transmis par
+//  le netplay — en réseau, piloter le clavier à la manette), et le DESSIN (composeOverlay : jamais appelé sur une trame cachée, ne lit
+//  que l'état).
 //  Conséquence voulue : une sauvegarde prise clavier ouvert se recharge clavier ouvert,
-//  avec ses touches tenues — l'Atari de l'état les tient aussi.
-//  L'option de pause est une option du cœur : en netplay, les deux pairs doivent avoir
-//  la même (comme toutes les options qui changent l'émulation).
+//  avec ses touches tenues. L'option de pause est une option du cœur : en netplay, les
+//  deux pairs doivent avoir la même.
 
 namespace neost::lr {
 namespace {
 
-// =============================================================================
-//  Police 3 × 5 (+ rangée d'accent, + rangée de cédille)
-// =============================================================================
+// --- Police 3 × 5 (+ rangée d'accent, + rangée de cédille) ---
 // Une rangée = 3 bits, bit 2 à gauche.
 struct Body { uint8_t r[5]; };
 constexpr Body kAscii[95] = {
@@ -201,9 +190,7 @@ std::vector<uint32_t> decodeUtf8(const std::string& s) {
     return out;
 }
 
-// =============================================================================
-//  Disposition (quarts de touche ; rangée 0 = fonctions, 1-5 = bloc principal)
-// =============================================================================
+// --- Disposition (quarts de touche ; rangée 0 = fonctions, 1-5 = bloc principal) ---
 enum KeyFlags : uint8_t { kLegend = 1, kSticky = 2, kIsoOnly = 4, kUsOnly = 8 };
 struct Key { uint8_t sc; uint8_t x, row, w, h; uint8_t flags; const char* label; };
 constexpr int kUnits = 94;      // largeur totale : principal 62, curseur 12, pavé 16, deux écarts de 2
@@ -306,9 +293,7 @@ Legends readLegends(const std::vector<uint8_t>& rom, std::size_t from = 0) {
     return l;
 }
 
-// =============================================================================
-//  État
-// =============================================================================
+// --- État ---
 constexpr int kLongPressFrames = 36;      // L3 tenu ≈ 0,7 s à 50 Hz → aide
 unsigned g_pressFrames = 1;
 unsigned g_repeatDelay = 18;              // croix tenue : première répétition (≈ 0,36 s)
@@ -481,9 +466,7 @@ void openHelp(bool on) {
     g.help = on ? State::Help::Controls : State::Help::Off;
 }
 
-// =============================================================================
-//  Dessin
-// =============================================================================
+// --- Dessin ---
 constexpr uint32_t rgb(int r, int g_, int b) { return uint32_t(r) << 16 | uint32_t(g_) << 8 | uint32_t(b); }
 
 inline uint32_t mix(uint32_t a, uint32_t b, unsigned t) {   // t/256 de b
@@ -740,9 +723,7 @@ void drawTiming(Canvas& cv, const std::string& timing) {
 
 }  // namespace
 
-// =============================================================================
-//  API
-// =============================================================================
+// --- API ---
 void oskToggle() {
     if (g.shot == State::Shot::Release) return;
     if (g.open) closeKeyboard();

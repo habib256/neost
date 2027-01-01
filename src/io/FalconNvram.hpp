@@ -30,7 +30,7 @@ public:
     void write(uint8_t value, Rtc* clock);
     std::string batteryImage() const;
     bool loadBatteryImage(std::string_view hex);
-    // Registres et drapeaux (lot K) ; le calendrier lui-même est dans Rtc.
+    // Registres et drapeaux ; le calendrier lui-même est dans Rtc.
     void serialize(StateArchive& ar);
     // Octet de la RAM sans effet de bord (l'index sélectionné ne bouge pas).
     uint8_t byte(unsigned i) const { return bytes_[i & 63]; }

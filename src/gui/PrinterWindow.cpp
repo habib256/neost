@@ -1,8 +1,4 @@
-// =============================================================================
-//  PrinterWindow.cpp — cf. PrinterWindow.hpp.
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "gui/PrinterWindow.hpp"
 
 #include <GLFW/glfw3.h>   // OpenGL de la plateforme, comme gui/App.cpp
@@ -19,8 +15,7 @@
 #include <filesystem>
 #include <vector>
 
-// L'en-tête GL 1.1 de
-// MinGW ne connaît pas GL_CLAMP_TO_EDGE (OpenGL 1.2) : le build Windows échouait dessus.
+// L'en-tête GL 1.1 de MinGW ne connaît pas GL_CLAMP_TO_EDGE (OpenGL 1.2).
 #ifndef GL_CLAMP_TO_EDGE
 #define GL_CLAMP_TO_EDGE 0x812F
 #endif

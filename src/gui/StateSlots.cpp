@@ -145,7 +145,7 @@ std::string takeScreenshot(App& A) {
     return writeScreenPng(A, path) ? path : std::string();
 }
 
-// --- vignettes de la bibliothèque ----------------------------------------------
+// Vignettes de la bibliothèque.
 std::string mediaPicturePath(const App& A, const std::string& media) {
     std::error_code ec;
     const fs::path full = fs::absolute(media, ec).lexically_normal();

@@ -13,7 +13,6 @@
 #include "gui/Theme.hpp"
 #include "gui/UiCommon.hpp"
 
-// --- raccourcis ---------------------------------------------------------------
 void drawShortcutsWindow(App& A) {
     ImGui::SetNextWindowSize(ImVec2(520, 560), ImGuiCond_FirstUseEver);
     centerOnce();
@@ -85,7 +84,6 @@ void drawShortcutsWindow(App& A) {
     ImGui::End();
 }
 
-// --- à propos -----------------------------------------------------------------
 void drawAboutWindow(App& A) {
     ImGui::SetNextWindowSize(ImVec2(480, 0), ImGuiCond_FirstUseEver);
     centerOnce();
@@ -114,7 +112,6 @@ void drawAboutWindow(App& A) {
     ImGui::End();
 }
 
-// --- remerciements ------------------------------------------------------------
 // Un générique de fin : il monte lentement, la molette le déplace, un clic l'arrête.
 void drawThanksWindow(App& A) {
     static float scroll = -1.0f, hold = 0.0f;
@@ -175,7 +172,6 @@ void drawThanksWindow(App& A) {
     ImGui::End();
 }
 
-// --- palette de commandes -----------------------------------------------------
 namespace {
 std::string lower(const std::string& s) {
     std::string r = s;

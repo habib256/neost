@@ -9,10 +9,9 @@ struct Position {
     uint32_t pc = 0;
     bool operator==(const Position& o) const { return clock == o.clock && pc == o.pc; }
 };
-// Ce que le programme voit : état architectural du CPU (registres, PC, file, horloge du
-// bus) et toute la RAM (ST-RAM, TT-RAM ou RAM rapide). Le reste de l'état sauvegardé
-// n'est pas comparé : sur le bureau, la synthèse du son avance au rythme de l'anneau de
-// l'hôte (Audio::produceFrame), que le rejeu ne refait pas.
+// Ce que le programme voit : état architectural du CPU (registres, PC, file, horloge du bus) et toute la RAM (ST-RAM,
+// TT-RAM ou RAM rapide). Le reste n'est pas comparé : sur le bureau, la synthèse du son suit l'anneau de l'hôte
+// (Audio::produceFrame), que le rejeu ne refait pas.
 uint64_t programHash(Machine& m) {
     uint64_t hm = 0, hc = 0;
     if (!m.archHash(hm, hc)) return 0;

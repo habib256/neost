@@ -1,4 +1,3 @@
-// =============================================================================
 //  UserLayouts.hpp — les dispositions personnelles du bureau et « Previous layout ».
 //
 //  Une disposition = les fenêtres ouvertes (identifiants de gui/Panels) et le texte des
@@ -16,7 +15,6 @@
 //  dans le dossier temporaire du harnais, comme les états.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <optional>
 #include <string>

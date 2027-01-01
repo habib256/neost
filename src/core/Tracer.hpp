@@ -1,24 +1,14 @@
-// =============================================================================
-//  Tracer.hpp — Journalisation fine de l'exécution, pour diff avec MAME.
+// Tracer.hpp — Journalisation fine de l'exécution, pour diff avec MAME.
 //
-//  Branché sur le hook d'instruction du cœur (une entrée par instruction
-//  exécutée). Format pensé pour se comparer à la commande `trace` du
-//  débogueur MAME :
+//  Branché sur le hook d'instruction du cœur : une ligne par instruction exécutée, au format de la commande `trace`
+//  du débogueur MAME :
 //
 //      00FC0030: move.w  #$2700,SR
-//      00FC0034: move.l  #$00FC0000,A7
 //
-//  Avec --regs, chaque ligne est suivie de l'état des registres (utile pour
-//  localiser précisément le point de divergence avec une trace MAME) :
-//
-//      00FC0030: move.w  #$2700,SR
-//                D0=00000000 ... A7=00000000 SR=2700
-//
-//  Les interruptions prises sont aussi tracées (niveau + vecteur), car c'est un
-//  point de divergence classique entre deux émulateurs.
+//  --regs ajoute les registres sur la même ligne (D0=… A7=… SR=…) ; --irq trace les interruptions prises (niveau et
+//  vecteur), point de divergence classique entre deux émulateurs.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <cstdint>
 #include <cstdio>

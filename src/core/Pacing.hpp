@@ -1,18 +1,9 @@
 // =============================================================================
-//  Pacing.hpp — cadence des trames et asservissement audio, PARTAGÉS (chantier A28).
+//  Pacing.hpp — cadence des trames et asservissement audio, PARTAGÉS entre les
+//  frontends (GUI natif, web, Android) : une seule copie du servo et de `kCpuHz`.
 //
-//  POURQUOI. Le servo audio (filtre proportionnel /256, clamp ±8, rampe anti-clic)
-//  existait en TROIS copies — GUI natif (audio/Audio.cpp), web (main_web.cpp),
-//  Android (main_android.cpp) — et la boucle de rattrapage de cadence en deux. La
-//  constante `kCpuHz` était déclarée QUATRE fois. Le précédent est connu : la
-//  chaîne de mixage vivait elle aussi en clair dans le GUI, recopiée ailleurs, et
-//  la copie web avait DÉRIVÉ sur l'ancienne API mono non horodatée — des samples
-//  inaudibles dans le navigateur, sans que personne ne le voie. `AudioMix` a réglé
-//  ce cas-là ; ceci règle les deux qui restaient.
-//
-//  Ce fichier ne contient QUE de la logique pure : pas de miniaudio, pas de SDL,
-//  pas d'Emscripten. Il est donc testable sans machine ni ROM — cf. la table de
-//  vérité « cadence & servo audio » de tests/selftest_logic.cpp.
+//  Logique pure : pas de miniaudio, pas de SDL, pas d'Emscripten. Testable sans machine
+//  ni ROM — cf. la table de vérité « cadence & servo audio » de tests/selftest_logic.cpp.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
@@ -37,17 +28,14 @@ namespace neost::pacing {
 //     Mega STE, mesurée à 8,0540 MHz) se choisissent en option : cf. Quartz ci-dessous.
 inline constexpr double kCpuHz = 8021248.0;
 // Même horloge, en ENTIER : les puces qui comptent des cycles émulés (RTC,
-// son DMA, UltraSatan) travaillent en int64 et n'ont que faire d'un double.
+// son DMA, UltraSatan) travaillent en int64.
 // RÈGLE : c'est le seul littéral 8021248 du code C++ — tout le reste pointe ici.
-// Elle a déjà cédé une fois sans que personne ne le voie (Mfp.cpp calculait son
-// débit série sur un `int64_t(8021248)` recopié, et l'en-tête du dump MIDI du
-// headless ANNONÇAIT une horloge en dur — recomptés et corrigés le 2026-08-30).
-// Une seule exception assumée : tools/midi_compare.py, qui est du Python et ne
-// peut pas inclure ceci — il LIT donc « cpu_hz= » dans l'en-tête du dump.
+// Seule exception : tools/midi_compare.py (Python), qui LIT « cpu_hz= » dans l'en-tête
+// du dump MIDI.
 inline constexpr int64_t kCpuHzInt = 8021248;
 
-// -----------------------------------------------------------------------------
-//  Quartz maître choisi EN OPTION (TODO « Horloges NTSC et quartz STF à 32,0424 MHz »).
+//  Quartz maître choisi EN OPTION (soldé, cf. docs/IMPLEMENTED.md « Quartz maître au choix et
+//  phase des timers » ; reste ouvert : TODO « Tolérance du quartz MFP »).
 //
 //  Le ST tire CPU, bus, GLUE/MMU, Shifter, blitter et (sur ST) FDC et YM du MÊME quartz
 //  maître, divisé par 4 pour le CPU. Tout ce qui se compte en cycles émulés suit donc le
@@ -66,15 +54,13 @@ inline constexpr int64_t kCpuHzInt = 8021248;
 //      du MFP, lui-même à quelques dizaines de ppm) — sauf le 1040 STF UK à 8,0064 MHz, quartz
 //      inconnu, non modélisé.
 //
-//  Le DÉFAUT reste le PAL historique : aucune référence ne bouge. Il garde son écart
-//  interne d'1 Hz (cpuHz 8 021 248 pour le rapport MFP exact 31 333/9 600, busHzExact
-//  8 021 247 = 32 084 988/4 pour FDC STE, rotation disque et grille 250 kHz du YM), tel
-//  qu'il existait avant l'option ; les autres quartz n'ont qu'une valeur, mclk/4.
+//  Le DÉFAUT (PAL) garde un écart interne d'1 Hz (cpuHz 8 021 248 pour le rapport MFP
+//  exact 31 333/9 600, busHzExact 8 021 247 = 32 084 988/4 pour FDC STE, rotation disque
+//  et grille 250 kHz du YM) ; les autres quartz n'ont qu'une valeur, mclk/4.
 //
 //  Process-global : une seule Machine par processus (GUI, headless, web, Android). La
 //  valeur change hors émulation (Machine::setQuartz, avant le boot ou à la reconfiguration)
 //  ; atomique pour qu'un fil audio ne lise jamais une valeur déchirée.
-// -----------------------------------------------------------------------------
 enum class Quartz : uint8_t { Pal = 0, Q32042 = 1, Q32216 = 2 };
 inline constexpr int kQuartzCount = 3;
 
@@ -128,9 +114,8 @@ inline void setQuartzGlobal(Quartz q) {
 
 // Durée RÉELLE d'une trame émulée. La cadence suit la GÉOMÉTRIE, jamais un 20 ms
 // figé : 313×512 ≈ 19,97 ms (PAL 50 Hz), 263×508 ≈ 16,65 ms (NTSC 60 Hz),
-// 501×224 ≈ 13,99 ms (mono 71 Hz). Un bridage fixe à 20 ms ralentissait un écran
-// 60 Hz de ~17 % — musique traînante et anneau audio affamé. Et elle suit le QUARTZ :
-// à 8,054 MHz la même trame dure 0,41 % de moins.
+// 501×224 ≈ 13,99 ms (mono 71 Hz) ; un bridage fixe à 20 ms ralentirait un écran
+// 60 Hz de ~17 %. Et elle suit le QUARTZ : à 8,054 MHz la même trame dure 0,41 % de moins.
 // Vitesse de présentation. Le Scheduler et les quartz des puces gardent leurs unités.
 // 1, 5 et 10 % : le ralenti du débogueur (voir une boucle d'attente du faisceau à l'œil).
 // Sous kMinAudibleSpeed le son est coupé (Audio::produceFrame) : une trame de 20 ms
@@ -152,18 +137,15 @@ inline int64_t frameNanos(int64_t frameCycles, int percent = 100) {
     return static_cast<int64_t>(double(frameCycles) * 1e9 / cpuHz() * (100.0 / percent));
 }
 
-// -----------------------------------------------------------------------------
-//  Reprise de la lecture après un underrun : quel remplissage attendre (en FRAMES).
-// -----------------------------------------------------------------------------
+// Reprise de la lecture après un underrun : quel remplissage attendre (en FRAMES).
 // Avant la première lecture : le coussin complet `prime`. Après un MICRO-décrochage
 // (l'anneau à sec moins de `longGap`) : un petit coussin `recover`, pour ne pas avaler
 // une note de plus. Après une VRAIE coupure (à sec ≥ `longGap` : l'émulation s'est
-// arrêtée — bascule borne/bureau, Apply, chargement), le coussin COMPLET. Jusqu'au
-// 2026-11-13 on reprenait toujours sur ~20 ms ; l'asservissement (≤ 0,8 % par trame)
-// mettait ~8 s à regarnir les 85 ms, et pendant ce temps le moindre à-coup de l'hôte
-// recoupait le son — les « ring underrun » s'enchaînaient dans la trace de l'auteur.
-// L'attente ajoutée (≤ 85 ms) se fond dans une coupure déjà audible. Jamais moins
-// qu'un bloc du backend `block`, sinon le callback suivant recouperait aussitôt.
+// arrêtée — bascule borne/bureau, Apply, chargement), le coussin COMPLET : reparti de
+// ~20 ms, l'asservissement (≤ 0,8 % par trame) mettrait ~8 s à regarnir les 85 ms, et
+// le moindre à-coup de l'hôte recouperait le son. L'attente ajoutée (≤ 85 ms) se fond
+// dans une coupure déjà audible. Jamais moins qu'un bloc du backend `block`, sinon le
+// callback suivant recouperait aussitôt.
 inline uint32_t refillThreshold(bool played, uint32_t dryFrames, uint32_t block,
                                 uint32_t prime, uint32_t recover, uint32_t longGap) {
     const uint32_t want = !played || dryFrames >= longGap ? prime : recover;
@@ -183,9 +165,7 @@ inline void fadeStereo(float* buf, uint32_t frames, uint32_t n, bool up) {
     }
 }
 
-// -----------------------------------------------------------------------------
-//  Servo audio : combien d'échantillons produire pour la trame qui vient.
-// -----------------------------------------------------------------------------
+// Servo audio : combien d'échantillons produire pour la trame qui vient.
 class AudioPacer {
 public:
     // Correction maximale par trame, en échantillons. ≤ 8 sur ~960 → ≤ 0,8 % de
@@ -248,9 +228,7 @@ private:
     float  volSmooth_ = 1.0f;
 };
 
-// -----------------------------------------------------------------------------
-//  Cadence des trames : combien de trames émulées sont DUES à l'instant présent.
-// -----------------------------------------------------------------------------
+// Cadence des trames : combien de trames émulées sont DUES à l'instant présent.
 class FramePacer {
 public:
     // Plafond de rattrapage. Sans lui, un onglet remis au premier plan (rAF
@@ -291,14 +269,13 @@ public:
 
     // Une trame AU PLUS par appel, pour un hôte qui rappelle aussitôt tant que dueNow() :
     // le web sous JSPI (main_web.cpp, neost_jspi_start_loop), qui enchaîne les trames dues
-    // dans des tâches séparées pour que le navigateur présente l'image entre deux. runDue
-    // jouait jusqu'à kMaxCatchUp trames d'un bloc, une seule image en sortait : un hôte
-    // juste en dessous du temps réel (17 ms par trame à 60 Hz) n'en montrait plus que
-    // ~15 par seconde. Mêmes bornes que runDue : une série de maxCatchUp() trames
-    // enchaînées sans jamais rattraper l'horloge est jugée depuis l'instant où elle a
-    // commencé (celui de l'appel unique de runDue), et le retard qui reste au-delà de la
-    // réserve audio est abandonné. La série retombe à zéro dès qu'un appel trouve la
-    // trame suivante pas encore due.
+    // dans des tâches séparées pour que le navigateur présente l'image entre deux (runDue
+    // joue jusqu'à kMaxCatchUp trames d'un bloc pour une seule image : ~15 images par
+    // seconde sur un hôte à 17 ms par trame à 60 Hz). Mêmes bornes que runDue : une série
+    // de maxCatchUp() trames enchaînées sans jamais rattraper l'horloge est jugée depuis
+    // l'instant où elle a commencé (celui de l'appel unique de runDue), et le retard qui
+    // reste au-delà de la réserve audio est abandonné. La série retombe à zéro dès qu'un
+    // appel trouve la trame suivante pas encore due.
     template <class RunOneFrame>
     int runStep(double nowMs, RunOneFrame&& runOne, double recoverableLagMs = 0.0) {
         if (!armed_) resync(nowMs);
@@ -323,11 +300,10 @@ public:
     // plus de kMaxCatchUp trames est abandonné, comme dans runDue) ; advance()
     // compte la trame livrée. L'hôte borne lui-même à kMaxCatchUp trames par tour
     // (la page : neostParkBudget).
-    // Le retard au-delà de kMaxCatchUp trames est abandonné, mais on garde les
-    // kMaxCatchUp trames que runDue jouerait encore dans ce tour : recaler sur
-    // `nowMs` AVANT de jouer ne laissait qu'une trame par tour dès que l'écran tombait
-    // sous le cinquième de la fréquence de la machine (rAF à 10 Hz : 10 trames/s au
-    // lieu de 40, mesuré dans Chrome, tools/check_web_jspi.mjs).
+    // On garde les kMaxCatchUp trames que runDue jouerait encore dans ce tour : recaler
+    // sur `nowMs` AVANT de jouer ne laisserait qu'une trame par tour dès que l'écran tombe
+    // sous le cinquième de la fréquence de la machine (rAF à 10 Hz : 10 trames/s au lieu
+    // de 40, mesuré dans Chrome, tools/check_web_jspi.mjs).
     bool due(double nowMs, int64_t frameCycles) {
         if (!armed_) resync(nowMs);
         const double cap = maxCatchUp() * frameMillis(frameCycles, speed_);
@@ -344,9 +320,7 @@ private:
     bool   armed_  = false;
 };
 
-// -----------------------------------------------------------------------------
-//  Géométrie et cadence NOMINALES, pour un frontend qui veut un ÉVÉNEMENT.
-// -----------------------------------------------------------------------------
+// Géométrie et cadence NOMINALES, pour un frontend qui veut un ÉVÉNEMENT.
 // libretro n'accepte pas une taille d'image et une cadence relues à chaque trame : il
 // veut qu'on lui ANNONCE un changement (RETRO_ENVIRONMENT_SET_GEOMETRY pour la taille,
 // SET_SYSTEM_AV_INFO pour la cadence, qui réinitialise sa sortie audio et vidéo —

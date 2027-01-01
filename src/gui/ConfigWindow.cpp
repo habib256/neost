@@ -1,9 +1,5 @@
-// =============================================================================
 //  ConfigWindow.cpp — cf. ConfigWindow.hpp.
-//
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "gui/ConfigWindow.hpp"
 #include "gui/StScreenView.hpp"
 #include "gui/SettingsIndex.hpp"
@@ -94,8 +90,8 @@ bool machineForcedByTos(const std::string& requested, MachineType real,
                                           : "this TOS cannot run an STE";
         advice = "Pick an STE ROM (EmuTOS 256 KB, TOS 1.62 or 2.06) on the ROM / TOS page.";
     } else if (real == MachineType::Ste && req == MachineType::MegaSte) {
-        // Mega STE ramené en STE : TOS < 2.00 (1.06, 1.62), qui ignore cache/SCU/16 MHz.
-        // « Pick an ST ROM » était faux ici : il faut une ROM Mega STE.
+        // Mega STE ramené en STE : TOS < 2.00 (1.06, 1.62), qui ignore cache/SCU/16 MHz ;
+        // il faut une ROM Mega STE.
         why = "this TOS cannot run a Mega STE";
         advice = "Pick a Mega STE ROM (TOS 2.06 or EmuTOS 256 KB) on the ROM / TOS page.";
     } else if (real == MachineType::Ste) {
@@ -108,13 +104,12 @@ bool machineForcedByTos(const std::string& requested, MachineType real,
     return true;
 }
 
-// Choisir une machine choisit aussi un TOS qui la fait tourner (demande de l'auteur,
-// 2026-11-13). Sans cela, « STE » avec tos102uk démarrait en ST sans qu'on le voie
-// vraiment (adjustMachineForTos) : Systematic Error plantait en deux bombes sur le
-// blitter absent. Si le TOS en attente convient, on n'y touche pas ; sinon on prend
-// dans roms/ le meilleur candidat (core/TosChoice.hpp : même famille, même pays, TOS
-// d'origine de la machine). Aucun candidat : on laisse la ROM, et l'avertissement
-// « Running as … » de la page le dira après Apply.
+// Choisir une machine choisit aussi un TOS qui la fait tourner : sinon adjustMachineForTos
+// rétrograde le modèle sans le montrer (« STE » + tos102uk démarre en ST, sans blitter :
+// Systematic Error y plante en deux bombes). Si le
+// TOS en attente convient, on n'y touche pas ; sinon le meilleur candidat de roms/
+// (core/TosChoice.hpp : même famille, même pays, TOS d'origine de la machine). Aucun candidat :
+// on laisse la ROM, et l'avertissement « Running as … » de la page le dira après Apply.
 // Même liste pour le choix automatique et la page de configuration.
 static std::vector<fs::path> tosPaths(const std::string& romsDir) {
     std::error_code ec;
@@ -207,9 +202,8 @@ static void pickRomForMachine(ConfigUi& ui, const std::string& machineId, const 
 }
 
 // L'inverse de pickRomForMachine (page ROM) : choisir une ROM qui ne fait pas tourner
-// le modèle coché recale le modèle (core/TosChoice.hpp, pickMachineForTos). Sans cela,
-// tos102uk choisi sous « STE » faisait rétrograder la machine à l'Apply, et seul un
-// message du terminal le disait (relevé par l'auteur, 2026-11-13).
+// le modèle coché recale le modèle (core/TosChoice.hpp, pickMachineForTos) ; sinon la machine
+// rétrograde à l'Apply et seul un message du terminal le dit.
 static void pickMachineForRom(ConfigUi& ui) {
     ui.romAutoNote.clear();
     neost::TosInfo t;
@@ -222,9 +216,7 @@ static void pickMachineForRom(ConfigUi& ui) {
     ui.romAutoNote = std::string("Model switched to ") + machineLabel(m) + " to match this TOS.";
 }
 
-// ---------------------------------------------------------------------------------------
-//  Résolution de démarrage du Falcon (page Screen)
-// ---------------------------------------------------------------------------------------
+// Résolution de démarrage du Falcon (page Screen)
 // Le mot Vsetmode des octets 28-29 de la NVRAM est le mode que TOS 4 et EmuTOS posent au
 // démarrage : c'est ce qu'écrit « Set Video » sur un vrai Falcon, et ce que reprennent les
 // programmes du dossier AUTO (FreeMiNT, XaAES sans screendev).
@@ -361,9 +353,8 @@ static bool g_scrollToFind = false;
 
 void drawConfigWindow(App& A, ConfigUi& ui) {
     ImGui::SetNextWindowSize(ImVec2(560, 520), ImGuiCond_FirstUseEver);
-    // Une entrée « Page... » des menus doit MONTRER la page : ancrée en onglet derrière
-    // une autre fenêtre (Floppies par défaut), la fenêtre restait cachée et le clic
-    // semblait sans effet. Le focus sélectionne l'onglet dans son groupe.
+    // Une entrée « Page... » des menus doit MONTRER la page, même ancrée en onglet derrière
+    // une autre fenêtre (Floppies par défaut) : le focus sélectionne l'onglet dans son groupe.
     if (A.cfgFocusReq) { ImGui::SetNextWindowFocus(); A.cfgFocusReq = false; }
     if (!ImGui::Begin(ICON_FA_COG " Configuration", &A.showCfg)) { ImGui::End(); return; }
 
@@ -372,8 +363,6 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     // application (l'appelant remet pendInit à false).
     seedPendingHardware(ui);
 
-    // Les préréglages d'ici (520 ST, 1040 STE, Mega STE) ont cédé la place au menu des
-    // modèles de la barre d'outils (core/MachinePresets.hpp), le 2026-12-09.
 
     // ── Colonne de navigation + page ──────────────────────────────────────
     struct Page { ConfigPage id; const char* icon; const char* name; const char* group; };
@@ -418,10 +407,8 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     }
     ImGui::EndChild();
     ImGui::SameLine();
-    // Barre de défilement HORIZONTALE : les noms de dumps sont longs par nature
-    // (« st/Blood Money (1989)(Psygnosis)[cr Delight][m Superior][t].st ») et la
-    // fenêtre est étroite quand elle est ancrée sur le côté — sans elle, la moitié
-    // du nom est simplement invisible, sans aucun moyen d'aller la voir.
+    // Barre de défilement HORIZONTALE : les noms de dumps sont longs et la fenêtre étroite
+    // quand elle est ancrée sur le côté ; sans elle, la moitié du nom est invisible.
     bool workstationChanged = false, workstationCanApply = false;
     ImGui::BeginChild("##cfgPage", ImVec2(0, -footH), true, ImGuiWindowFlags_HorizontalScrollbar);
     ImGui::PushFont(nullptr, ImGui::GetStyle().FontSizeBase * 1.3f);
@@ -876,8 +863,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
             ImGui::TextDisabled("(the internal speaker is muted while PSG port A bit 6 is high)");
         }
         ImGui::Separator();
-        // Réglage MÉMORISÉ (drivesound=) — il ne l'était pas : la case se cochait, se
-        // décochait, et repartait à « on » au lancement suivant.
+        // Réglage mémorisé (drivesound=).
         const bool falcon = ui.machine && ui.machine->machineType() == MachineType::Falcon;
         ImGui::BeginDisabled(!ui.driveSoundAvail);
         if (ImGui::Checkbox("Floppy drive sound", &ui.driveSound)) ui.cfgDirty = true;
@@ -1008,8 +994,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         // groovebox », sans toucher au réglage des appareils eux-mêmes.
         // ⚠ Gardé par destinationsAvailable(), PAS par portAvailable() : Windows n'a
         // pas de port virtuel (il y faut un pilote tiers) mais pilote parfaitement
-        // les appareils branchés. L'ancienne garde cachait, sous Windows, la seule
-        // moitié qui marche — la page MIDI y était vide de bout en bout.
+        // les appareils branchés.
         if (MidiOutHost::destinationsAvailable()) {
             ImGui::TextDisabled("Hardware devices - which channels go where");
             std::vector<neost::midi::Wanted> conf;
@@ -1031,11 +1016,9 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
                 if (want) {
                     ImGui::Indent(24.f);
                     if (channelRow(mask)) changed = true;
-                    // Profil d'appareil CONNU : pose le masque d'un clic au lieu de
-                    // seize. L'infobulle donne le plan complet — pour un Circuit
-                    // Tracks, savoir que les 4 drums partagent le canal 10 et se
-                    // distinguent par la NOTE est ce qui manque au moment de
-                    // séquencer, pas au moment de câbler.
+                    // Profil d'appareil CONNU : pose le masque d'un clic au lieu de seize.
+                    // L'infobulle donne le plan complet (Circuit Tracks : les 4 drums partagent
+                    // le canal 10 et se distinguent par la NOTE).
                     if (const auto* prof = neost::midi::profileFor(r.name)) {
                         if (ImGui::SmallButton(prof->label)) { mask = prof->channels; changed = true; }
                         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", prof->detail);
@@ -1095,8 +1078,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         }
         ImGui::Separator();
 
-        // MIDI IN : la source matérielle, puis la fiche de bouclage (jusqu'ici cachée
-        // dans le menu Machine).
+        // MIDI IN : la source matérielle, puis la fiche de bouclage.
         // Avance de livraison : l'arbitrage gigue/latence, rendu à l'utilisateur.
         // Le témoin d'octets en retard est ce qui rend le réglage utilisable — sans
         // lui, on baisse à l'aveugle jusqu'à ce que « ça sonne bizarre ».
@@ -1422,10 +1404,9 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         // Un profil = une PHOTO NOMMÉE des réglages en vigueur. neost.cfg reste la
         // configuration courante (écrite toute seule à chaque changement) ; les profils
         // servent à revenir en un clic sur un attelage machine + ROM + support connu.
-        // Lignes COURTES pré-découpées et boutons sur leur propre ligne, comme les
-        // autres pages : ancrée sur le côté, la fenêtre est étroite — un TextWrapped y
-        // débordait (le défilement horizontal de la page repousse le point de coupure)
-        // et un bouton mis en SameLine sortait tout simplement du cadre.
+        // Lignes COURTES pré-découpées et boutons sur leur propre ligne : ancrée sur le côté,
+        // la fenêtre est étroite — un TextWrapped y déborde (le défilement horizontal de la page
+        // repousse le point de coupure) et un bouton en SameLine sort du cadre.
         ImGui::TextDisabled("A named snapshot of the settings in effect:");
         ImGui::TextDisabled("machine, RAM, FPU, ROM, media, monitor, CRT,");
         ImGui::TextDisabled("sound, input. Loading one restarts the machine");
@@ -1440,8 +1421,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         const std::string clean = profileFileName(nameBuf);
         // Écraser un profil existant demande CONFIRMATION. Le test porte sur le chemin
         // RÉEL, pas sur la liste : sous macOS (et Windows) le système de fichiers ignore
-        // la casse, « Demo » et « demo » sont le même fichier, et le profil patiemment
-        // réglé partait sans un mot sous un nom qui semblait neuf.
+        // la casse, « Demo » et « demo » sont le même fichier.
         static std::string confirmSave, confirmSaveShown;
         ImGui::BeginDisabled(clean.empty() || frozen);
         if (ImGui::Button(ICON_FA_SAVE " Save current settings")) {
@@ -1483,10 +1463,9 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         if (frozen) ImGui::TextDisabled("(kiosk: frozen configuration, nothing is written)");
         ImGui::Separator();
 
-        // Scan du dossier MIS EN CACHE : la fenêtre est redessinée à chaque trame, et
-        // la page Disquettes a déjà payé le prix d'un parcours de dossier par trame
-        // (21 ms, le budget PAL entier). Rafraîchi toutes les 2 s, et immédiatement
-        // après une écriture ou une suppression (A.profilesDirty).
+        // Scan du dossier MIS EN CACHE : un parcours de dossier par trame coûte 21 ms, le budget
+        // PAL entier. Rafraîchi toutes les 2 s, et immédiatement après une écriture ou une
+        // suppression (A.profilesDirty).
         struct ProfCache { std::vector<std::string> names; std::string dir; double t = -1.0; };
         static ProfCache pc;
         const double nowP = ImGui::GetTime();
@@ -1661,8 +1640,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         if (ImGui::Button(ICON_FA_POWER_OFF " Apply and restart")) ui.reqWorkstation = true;
         ImGui::EndDisabled();
     } else if (pending > 0) {
-        // Texte PUIS boutons sur leur propre ligne : ancrée sur le côté, la fenêtre
-        // est étroite et « Appliquer et redémarrer » sortait du cadre.
+        // Texte PUIS boutons sur leur propre ligne : ancrée sur le côté, la fenêtre est étroite.
         ImGui::TextColored(theme::palette().warn, ICON_FA_REDO " %d pending hardware setting%s",
                            pending, pending > 1 ? "s" : "");
         if (ImGui::Button("Cancel")) ui.pendInit = false;       // resème depuis cfg

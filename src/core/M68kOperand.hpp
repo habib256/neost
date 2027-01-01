@@ -67,7 +67,7 @@ std::optional<uint32_t> staticAddress(const Line& line, const Operand& op, uint3
 // Opérandes qui désignent une adresse mémoire connue sans registres, dans l'ordre.
 std::vector<uint32_t> staticAddresses(const Line& line, uint32_t addressMask);
 
-// --- Ligne du PC : adresse effective, branchement, cible à suivre ----------------------
+// Ligne du PC : adresse effective, branchement, cible à suivre
 // Registres au moment de l'instruction (le PC n'a pas encore avancé).
 struct Regs {
     uint32_t d[8] = {}, a[8] = {};   // a[7] : la pile active (USP, ISP ou MSP selon le SR)

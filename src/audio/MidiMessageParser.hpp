@@ -1,4 +1,3 @@
-// =============================================================================
 //  MidiMessageParser.hpp — Flux d'octets MIDI → messages complets.
 //
 //  Un octet MIDI seul ne veut rien dire : il faut le statut qui le précède, et ce
@@ -20,7 +19,6 @@
 //    · SYSTÈME COMMUN ($F1-$F7) : annule le running status.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <cstdint>
 #include <cstddef>
@@ -47,9 +45,8 @@ inline int dataBytesFor(uint8_t status) {
 // complet EMPAQUETÉ dans un mot de 32 bits (statut, donnée 1, donnée 2), sans dire
 // combien d'octets comptent — pousser les trois aveuglément ajouterait un octet
 // fantôme après un Program Change, que le décodeur lirait comme une donnée orpheline.
-// Écrit ICI, en fonction pure, pour être éprouvé sur n'importe quelle plateforme :
-// la classe de bug ne se voit pas à l'oreille (un octet de trop se perd dans le
-// running status) et le CI n'a pas de clavier branché.
+// Fonction pure, éprouvée sur toute plateforme : ce bug ne s'entend pas (l'octet de
+// trop se perd dans le running status) et le CI n'a pas de clavier branché.
 inline int shortMessageLength(uint8_t status) {
     if (status < 0x80) return 0;                     // donnée : pas un message
     return 1 + dataBytesFor(status);

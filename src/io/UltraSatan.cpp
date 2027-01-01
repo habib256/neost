@@ -1,13 +1,11 @@
-// =============================================================================
-//  UltraSatan.cpp — Commandes propres à l'UltraSatan (cf. UltraSatan.hpp).
+// UltraSatan.cpp — Commandes propres à l'UltraSatan (cf. UltraSatan.hpp).
 //
-//  Port du comportement du firmware v1.20 (ce-atari/ultrasatan) :
-//    · scsi_icd.c ProcICD : cmd[2..3]=="US" puis comparaison sur cmd[4..] ;
-//    · special.c : chaque commande remplit/consomme UN secteur de 512 octets ;
-//    · rtc.c : horloge en binaire sur le fil {année−2000, mois, jour, h, min, s}.
+// Port du comportement du firmware v1.20 (ce-atari/ultrasatan) :
+//   · scsi_icd.c ProcICD : cmd[2..3]=="US" puis comparaison sur cmd[4..] ;
+//   · special.c : chaque commande remplit/consomme UN secteur de 512 octets ;
+//   · rtc.c : horloge en binaire sur le fil {année−2000, mois, jour, h, min, s}.
 //
-//  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
+// (c) 2026 VERHILLE Arnaud — projet NeoST.
 #include "io/UltraSatan.hpp"
 #include "util/Env.hpp"
 #include "util/Log.hpp"
@@ -54,9 +52,7 @@ constexpr int64_t kEpoch2000 = 10957;   // daysFromCivil(2000,1,1) en jours depu
 
 UltraSatan::UltraSatan() { initFromHostTime(); }
 
-// -----------------------------------------------------------------------------
-//  Horloge (pile indépendante — comme la RP5C15 Mega, elle suit les CYCLES émulés)
-// -----------------------------------------------------------------------------
+// Horloge (pile indépendante — comme la RP5C15 Mega, elle suit les CYCLES émulés)
 int64_t UltraSatan::toSecs(const DateTime& dt) {
     return (daysFromCivil(dt.year, dt.month, dt.day) - kEpoch2000) * 86400
          + int64_t(dt.hour) * 3600 + int64_t(dt.min) * 60 + dt.sec;
@@ -107,10 +103,8 @@ void UltraSatan::setInquiryName(const std::string& n) {
     if (name_.empty()) name_ = "UltraSatan";
 }
 
-// -----------------------------------------------------------------------------
-//  INQUIRY — port de SCSI_Inquiry (scsi6.c) : l'octet i vaut ' ' dans la zone
-//  ASCII (8..43), 0 ailleurs, puis les champs connus sont posés.
-// -----------------------------------------------------------------------------
+// INQUIRY — port de SCSI_Inquiry (scsi6.c) : l'octet i vaut ' ' dans la zone
+// ASCII (8..43), 0 ailleurs, puis les champs connus sont posés.
 void UltraSatan::buildInquiry(int slot, uint8_t* buf, int n, bool lunOk) const {
     for (int i = 0; i < n; ++i) {
         uint8_t v = (i >= 8 && i <= 43) ? ' ' : 0;
@@ -127,10 +121,8 @@ void UltraSatan::buildInquiry(int slot, uint8_t* buf, int n, bool lunOk) const {
     }
 }
 
-// -----------------------------------------------------------------------------
-//  Paquets 'US' — port de ProcICD (scsi_icd.c) + special.c. cdb[0] = $20,
-//  cdb[1..2] = "US", cdb[3..6] = code, cdb[7..9] = paramètres.
-// -----------------------------------------------------------------------------
+// Paquets 'US' — port de ProcICD (scsi_icd.c) + special.c. cdb[0] = $20,
+// cdb[1..2] = "US", cdb[3..6] = code, cdb[7..9] = paramètres.
 int UltraSatan::execute(const uint8_t* cdb) {
     static const bool trace = neost::env::get("NEOST_ACSI_TRACE") != nullptr;
     dataLen_ = 0;
@@ -230,9 +222,7 @@ int UltraSatan::writeData(const uint8_t* src, int len) {
     return ST_CHECK;
 }
 
-// -----------------------------------------------------------------------------
-//  Save-state : horloge (phase + base), nom, réglages, commande en vol.
-// -----------------------------------------------------------------------------
+// Save-state : horloge (phase + base), nom, réglages, commande en vol.
 void UltraSatan::serialize(StateArchive& ar) {
     ar(baseCycle_); ar(baseSecs_); ar(primed_);
     uint8_t nameBytes[kNameLen] = {0};

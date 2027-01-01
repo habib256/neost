@@ -1,33 +1,24 @@
 #pragma once
-// =============================================================================
 //  JoyScript.hpp — grammaire des scripts joystick datés du headless
-//  (--joy-script / --joy-script-file). LOGIQUE PURE : ni machine, ni ROM, ni
-//  E/S — c'est pourquoi elle vit ici et non dans main_headless.cpp, et qu'elle
-//  est exercée par neost-selftest (cf. CLAUDE.md § « Tester = le headless »).
+//  (--joy-script / --joy-script-file). Logique pure (ni machine, ni ROM, ni E/S),
+//  exercée par neost-selftest.
 //
 //  Un script compile vers UN MASQUE PAR TRAME. Bits ST (comme --joy) :
 //  haut $01, bas $02, gauche $04, droite $08, feu $80.
 //
-//  Grammaire — sur-ensemble RÉTRO-COMPATIBLE de l'ancien « une lettre = une trame » :
+//  Grammaire :
 //    U D L R F   une direction, ou le feu, pour une trame
 //    .           neutre, une trame
-//    [UF] [DL]   COMBINAISON sur UNE trame (feu + direction, diagonales).
-//                L'ancien script ne posait QU'UN bit à la fois : ni tir en
-//                mouvement, ni dynamite de Rick Dangerous (feu+bas). Des jeux
-//                entiers restaient donc hors de portée du pilotage headless.
+//    [UF] [DL]   combinaison sur UNE trame (feu + direction, diagonales)
 //    [$88]       la même trame en masque hexadécimal brut. Le préfixe $ (ou 0x)
 //                est OBLIGATOIRE : sans lui « DF » est la combinaison bas+feu,
-//                pas la valeur $DF — les lettres de direction sont aussi des
-//                chiffres hexa, l'ambiguïté se tranche à l'écriture.
-//    TOKEN*N     répète le token N fois AU TOTAL (« R*30 » = 30 trames à droite),
-//                pour qu'un rollout de milliers de trames tienne sur une ligne.
-//  Le total compilé est borné (kMaxFrames) : le plafond PAR TOKEN ne bornait rien,
-//  « R*10000000 » répété 200 fois compilait 2 milliards de trames et 2,5 Go de RSS.
+//                pas la valeur $DF.
+//    TOKEN*N     répète le token N fois AU TOTAL (« R*30 » = 30 trames à droite)
+//  Le total compilé est borné (kMaxFrames) : un plafond par token ne bornerait rien.
 //  Espaces, tabulations et sauts de ligne ignorés ; « # » commente jusqu'à la fin
-//  de la ligne (confort des scripts en fichier).
+//  de la ligne.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include <cstddef>
 #include <cstdint>
 #include <string>
@@ -72,10 +63,9 @@ inline bool parseHexU32(const std::string& txt, uint32_t& out) {
 }
 
 // Compile `src` en un masque par trame. Renvoie false + `err` lisible sur script
-// fautif, sans trames dans out : le script se valide AVANT de démarrer, pas au bout de
-// 20 000 trames de boot.
-// Plafond du script COMPILÉ : 10 M de trames, soit ~55 heures de temps ST — très
-// au-delà de tout usage, et 10 Mo de mémoire au pire.
+// fautif, sans trames dans out : le script se valide AVANT de démarrer.
+// Plafond du script COMPILÉ : 10 M de trames, soit ~55 heures de temps ST et
+// 10 Mo de mémoire au pire.
 inline constexpr std::size_t kMaxFrames = 10u * 1000u * 1000u;
 
 inline bool isBlank(char c) { return c == ' ' || c == '\t' || c == '\n' || c == '\r'; }

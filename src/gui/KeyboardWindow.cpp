@@ -1,17 +1,9 @@
-// =============================================================================
 //  KeyboardWindow.cpp — cf. KeyboardWindow.hpp.
 //
 //  Le clavier est DESSINÉ depuis la table de gui/StKeyboardLayout (scancodes,
 //  cases, légendes : sources et grades là-bas), à la largeur de la fenêtre.
-//  Jusqu'au 2026-12-08 les zones cliquables étaient posées sur une image
-//  (pic/Black_Keyboard_AtariST.jpeg) qui n'était pas un clavier de ST : huit
-//  touches de fonction libellées F1-F6, F9, F10 (F7 et F8 inatteignables), Help
-//  et Undo à gauche des chiffres, Esc dans le bloc curseur, pas de touche « \ »,
-//  et des légendes (« Control » sur Shift gauche, « Num Lock », « PgDn ») que la
-//  table contredisait touche par touche.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "gui/KeyboardWindow.hpp"
 #include "gui/InputCallbacks.hpp"
 #include "gui/StKeyboardLayout.hpp"

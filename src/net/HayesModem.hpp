@@ -1,12 +1,8 @@
 // =============================================================================
 //  HayesModem.hpp — Modem Hayes émulé sur l'USART MFP (RS-232).
 //
-//  Le grand débloqueur du logiciel d'époque : terminaux, BBS, et les piles
-//  TCP/IP historiques (STiK/STinG en SLIP/PPP) parlent toutes à « un modem sur
-//  le port série ». On interprète les commandes AT côté hôte et on ouvre de
-//  vraies connexions TCP : `ATDT hote:port` → CONNECT, puis pont transparent
-//  octets ↔ socket. C'est l'équivalent des modules « WiFi modem » ESP8266
-//  vendus pour ST, qui se branchent sur le port série d'origine.
+//  Commandes AT interprétées côté hôte, vraies connexions TCP : `ATDT hote:port` →
+//  CONNECT, puis pont transparent octets ↔ socket (terminaux, BBS, STiK/STinG en SLIP/PPP).
 //
 //  Câblage (frontend) : Mfp::setSerialSink → onTx (octets émis par l'ST) ;
 //  Machine::setRs232LineSink → onPortA (DTR, et le reset qui la fait retomber) ;
@@ -15,12 +11,11 @@
 //  se lance une fois par trame : il pompe le TCP entrant et livre l'issue d'une
 //  numérotation. DCD suit la porteuse (Mfp::setRs232Dcd).
 //
-//  Numérotation ASYNCHRONE : la résolution et la connexion tournent sur un fil
-//  hôte ; le fil d'émulation ne s'y bloque plus. CONNECT ou NO CARRIER arrive à
-//  la première trame qui suit l'issue — date hôte, comme tout le trafic réel, hors
-//  du contrat de déterminisme.
+//  Numérotation ASYNCHRONE : résolution et connexion sur un fil hôte. CONNECT ou
+//  NO CARRIER arrive à la première trame qui suit l'issue — date hôte, comme tout le
+//  trafic réel, hors du contrat de déterminisme.
 //
-//  Ports (depuis le 2026-12-04) : le modem parle à un ModemPort — l'USART d'un MFP
+//  Ports : le modem parle à un ModemPort — l'USART d'un MFP
 //  (port RS-232 du ST, Serial 1 du TT) ou un canal du SCC (Modem 2 du Mega STE, du TT
 //  et du Falcon). Le port porte la file de réception (4 096 octets côté MFP, 256 côté
 //  SCC), le débit annoncé par CONNECT et les lignes DCD, RI et DTR quand elles sont
@@ -30,9 +25,8 @@
 //  sonner le modem (RING, RI assertée pendant la sonnerie) ; ATA décroche, ou S0=n
 //  décroche seul à la n-ième sonnerie.
 //
-//  Échappement « +++ » : avec temps de garde (depuis le 2026-11-12) — silence,
-//  trois '+', silence, comptés en trames (S12 appels de poll()). Un « +++ »
-//  au milieu d'un transfert binaire reste donc une donnée.
+//  Échappement « +++ » : avec temps de garde — silence, trois '+', silence, comptés en
+//  trames (S12 appels de poll()). Un « +++ » de transfert binaire reste une donnée.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================

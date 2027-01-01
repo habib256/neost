@@ -1,20 +1,14 @@
-// =============================================================================
-//  StxImage.hpp — Conteneur STX (Pasti) : port d'extern/hatari/src/floppies/stx.c.
+// StxImage.hpp — Conteneur STX (Pasti) : port d'extern/hatari/src/floppies/stx.c.
 //
-//  Une image .ST est « logique » (secteur = offset linéaire). Une STX décrit la
-//  piste au niveau MFM réel, secteur par secteur, avec : champ ID véritable
-//  (piste/face/secteur/taille/CRC, éventuellement NON standard), statut FDC par
-//  secteur (RNF, CRC, record-type, lost-data), bits « fuzzy » (données différentes
-//  à chaque lecture) et timing variable (vitesse de lecture par bloc de 16 o).
-//  C'est ce qui permet d'émuler les PROTECTIONS (Dungeon Master, etc.).
+// Une STX décrit la piste au niveau MFM, secteur par secteur : champ ID véritable
+// (éventuellement NON standard), statut FDC par secteur (RNF, CRC, record-type,
+// lost-data), bits « fuzzy » (données différentes à chaque lecture) et timing variable
+// (vitesse de lecture par bloc de 16 o). C'est ce qui permet d'émuler les protections.
 //
-//  Ce module ne fait QUE parser le conteneur en structures mémoire + retrouver une
-//  piste/un secteur. Les opérations FDC (remplir le tampon de transfert avec fuzzy
-//  + timing, statut) vivent dans Fdc.cpp, qui dispatche vers la STX quand l'image
-//  montée en est une. Vérité matérielle : floppies/stx.c.
+// Ce module ne fait QUE parser le conteneur et retrouver une piste ou un secteur. Les
+// opérations FDC (tampon de transfert, fuzzy, timing, statut) vivent dans Fdc.cpp.
 //
-//  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
+// (c) 2026 VERHILLE Arnaud — projet NeoST.
 #pragma once
 #include <cstdint>
 #include <deque>
@@ -86,10 +80,9 @@ public:
         // identifiants NeoST (NTRK/NSCT) qu'Hatari saute (cf. saveWd1772).
         bool added = false;
 
-        // Réinterprétation d'une piste réécrite par WRITE TRACK : le flux brut
-        // (saveTracks[saveTrackIndex].data) est PARSÉ en secteurs (IDAM $FE → champ
-        // ID, DAM $FB/$F8 → données) pour que les LECTURES voient le nouveau contenu
-        // et non plus l'original. C'est ce que Hatari laisse en TODO (« convert
+        // Piste réécrite par WRITE TRACK : le flux brut (saveTracks[saveTrackIndex].data)
+        // est PARSÉ en secteurs (IDAM $FE → champ ID, DAM $FB/$F8 → données) pour que les
+        // LECTURES voient le nouveau contenu ; Hatari le laisse en TODO (« convert
         // pDataWrite into pDataRead »). writeData possède les octets ; chaque
         // writeSectors[i].pData y pointe : stable, car Track ne se déplace pas (tracks_ est
         // une deque, qu'addTrack allonge sans déplacer les pistes existantes).
@@ -154,10 +147,8 @@ public:
         std::vector<uint8_t> data;
     };
     // Piste réécrite par WRITE TRACK : flux BRUT écrit par le programme (timings
-    // ignorés), conservé tel quel pour la persistance .wd1772. Contrairement à
-    // Hatari (qui laisse la ré-interprétation en TODO), NeoST PARSE ce flux en
-    // secteurs lisibles (Track::writeSectors) → les lectures voient le nouveau
-    // contenu. Le flux brut reste la source de vérité persistée.
+    // ignorés), source de vérité persistée dans le .wd1772. Sa vue lisible :
+    // Track::writeSectors.
     struct SaveTrack {
         uint8_t  track = 0, side = 0;
         std::vector<uint8_t> data;
@@ -199,17 +190,15 @@ public:
     void bindCapturedWrite(int index);
     void clearTrackWrites(Track& track);
 
-    // Réinterprète le flux WRITE TRACK associé à `t` (saveTracks[t.saveTrackIndex])
-    // en secteurs lisibles (cf. Track::writeSectors). Appelé juste après un WRITE
-    // TRACK et à chaque chargement d'un fichier compagnon .wd1772.
+    // Réinterprète le flux WRITE TRACK de `t` en secteurs lisibles (cf. Track::writeSectors).
+    // À appeler juste après un WRITE TRACK et à chaque chargement d'un compagnon .wd1772.
     void reinterpretSaveTrack(Track& t);
 
 private:
     bool parseStt();
     bool replaceSttTrack(int track, int head, const std::vector<uint8_t>& record, StxImage& out) const;
     std::vector<uint8_t> buf_;          // octets bruts (les pointeurs ci-dessus pointent dedans)
-    // deque et non vector : addTrack ajoute des pistes en cours de session, et les
-    // pointeurs Track* / writeSectors[i].pData doivent survivre à l'ajout.
+    // deque et non vector : les Track* et writeSectors[i].pData doivent survivre à addTrack.
     std::deque<Track>    tracks_;
     std::vector<std::unique_ptr<StxImage>> captures_;
     uint16_t version_ = 0, imagingTool_ = 0;

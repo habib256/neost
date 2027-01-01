@@ -16,8 +16,6 @@
 //  précédente, aide et pause) voyage dans un bloc de 32 octets en fin d'état
 //  (oskSave / oskLoad). Seul le DESSIN est un état de spectateur.
 //
-//  Interface en anglais ; commentaires en français (CLAUDE.md).
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #pragma once
@@ -48,7 +46,7 @@ bool oskOpen();
 bool helpOpen();
 
 // Liaison par défaut : L3 bref = clavier, L3 tenu (~0,6 s) = aide ; deux doigts posés
-// ensemble = clavier. Le lot qui refait la liaison des boutons peut la couper.
+// ensemble = clavier. Coupée par lrinput quand L3 est lié ailleurs (InputMap.cpp).
 void oskUseDefaultBinding(bool on);
 
 // --- Branchement par l'adaptateur -----------------------------------------------------
@@ -84,8 +82,7 @@ struct OskHost {
 };
 void oskSetHost(const OskHost& host);
 
-// Lignes « commande — effet » de l'écran d'aide. Par défaut, la liaison actuelle de
-// l'adaptateur ; le lot qui refait la liaison les remplace.
+// Lignes « commande — effet » de l'écran d'aide ; posées par lrinput (InputMap.cpp, helpLines).
 void oskSetHelpControls(std::vector<std::pair<std::string, std::string>> lines);
 
 // Option « Pause while help is shown ».

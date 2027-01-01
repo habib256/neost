@@ -1,4 +1,3 @@
-// =============================================================================
 //  ImGuiProbe.hpp — où est tel bouton ? Les rectangles des éléments ImGui de la
 //  trame, par libellé, pour que le harnais --heat-at clique un bouton À SA PLACE
 //  (comme une vraie souris) au lieu d'appeler la commande qu'il déclenche.
@@ -10,7 +9,6 @@
 //  install() ne le pose QUE pendant un run piloté ; sans harnais, rien n'est appelé.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 
 #include <string>

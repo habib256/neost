@@ -12,14 +12,10 @@
 //  donc au premier tour.
 //
 //  Arithmétique : registres ET calculs en étendu 80 bits, mantisse 64 bits RÉELLE
-//  (SoftFloatX80.hpp) — ce bandeau annonçait encore « calculs en double hôte », ce
-//  qui n'était plus vrai depuis le portage softfloat. Les CONVERSIONS SORTANTES le
-//  sont devenues le 2026-09-02 : FMOVE.L/W/B passent par sf::toInt et FMOVE.S/D par
-//  sf::toFloat32/64, au lieu de traverser un `double` hôte qui arrondissait une
-//  PREMIÈRE fois (64 → 53 bits) avant l'arrondi demandé — double arrondi, mode FPCR
-//  ignoré et INEX2 jamais levé. Les TRANSCENDANTES ont quitté le `double` hôte à
-//  leur tour : algorithmes FPSP en étendu 80 bits (SoftFloatFpsp.hpp), égaux bit à bit
-//  à Hatari. Le décimal empaqueté (P) passe par SoftFloatDecimal.hpp. Constantes ROM FMOVECR
+//  (SoftFloatX80.hpp). Conversions sortantes : FMOVE.L/W/B par sf::toInt, FMOVE.S/D par
+//  sf::toFloat32/64 (un seul arrondi, dans le mode du FPCR, INEX2 levé). Transcendantes :
+//  algorithmes FPSP en étendu 80 bits (SoftFloatFpsp.hpp), égaux bit à bit à Hatari.
+//  Décimal empaqueté (P) : SoftFloatDecimal.hpp. Constantes ROM FMOVECR
 //  bit-exactes (dumps silicium recoupés Previous/WinUAE). [D] MAME m68kfpu.cpp:1764-1880
 //  @ ce391499d37d concorde sur toutes sauf e ($0C), qu'il arrondit au plus près
 //  (…A9B, l. 1780) là où le silicium porte …A9A ; il ne lève ni INEX2 ni ajustement
@@ -64,9 +60,7 @@ void put64(uint8_t* b, uint64_t v) {
 
 } // namespace
 
-// =============================================================================
-//  Conversions étendu 80 bits ↔ double hôte
-// =============================================================================
+// ---- Conversions étendu 80 bits ↔ double hôte ----
 double Fpu::extToD(const Ext& e) {
     const int  exp = e.se & 0x7FFF;
     const bool neg = (e.se & 0x8000) != 0;
@@ -175,9 +169,7 @@ double Fpu::roundMode(double v) const {
     }
 }
 
-// =============================================================================
-//  Constantes ROM FMOVECR (opclass 010, format 111) — patterns silicium exacts.
-// =============================================================================
+// ---- Constantes ROM FMOVECR (opclass 010, format 111) — patterns silicium exacts. ----
 Fpu::Ext Fpu::romConstant(int off, int roundMode, bool& inexact) {
     struct Rom { uint8_t off; uint16_t se; uint64_t man; uint8_t inex; int8_t rnd[4]; };
     // inex (drapeau INEX2) + rnd[mode] (ajustement ±1 ulp du mot bas selon l'arrondi
@@ -235,9 +227,7 @@ Fpu::Ext Fpu::romConstant(int off, int roundMode, bool& inexact) {
     return undefined[off <= 10 ? off : 0];
 }
 
-// =============================================================================
-//  Formats d'opérande (champ source/destination, bits 12-10 du mot de commande)
-// =============================================================================
+// ---- Formats d'opérande (champ source/destination, bits 12-10 du mot de commande) ----
 int Fpu::fmtLen(int fmt) {
     static const int len[8] = {4, 4, 12, 12, 2, 8, 1, 0};   // L S X P W D B (CR)
     return len[fmt & 7];
@@ -247,9 +237,9 @@ Fpu::Ext Fpu::decodeFmt(int fmt, const uint8_t* b) {
     switch (fmt) {
         case 0:  return dToExt(double(int32_t(get32(b))));            // L
         case 1: {                                                     // S — élargissement EXACT
-            // Port de float32_to_floatx80 (bit à bit) : l'ancien double(f) hôte
-            // quiétait un SNaN (cvtss2sd) et dToExt écrasait le payload — un SNaN
-            // simple ne levait plus jamais FPSR.SNAN en aval.
+            // Port de float32_to_floatx80 (bit à bit). ⚠ Pas de double(f) hôte : il
+            // quiète un SNaN (cvtss2sd) et dToExt écrase le payload — FPSR.SNAN ne
+            // serait plus levé en aval.
             const uint32_t u = get32(b);
             const int      sign = int(u >> 31);
             int32_t        e    = int32_t((u >> 23) & 0xFF);
@@ -303,12 +293,11 @@ Fpu::Ext Fpu::decodeFmt(int fmt, const uint8_t* b) {
 
 void Fpu::encodeFmt(int fmt, const Ext& v, uint8_t* b, int k) {
     // Entier (L/W/B) : conversion DIRECTE depuis la mantisse 64 bits, via le port de
-    // floatx80_to_int32/16/8 (sf::toInt). ⚠ NE PAS repasser par `d` : l'étendu vaut
-    // 64 bits de mantisse contre 53 au `double`, et arrondir deux fois de suite ne
-    // vaut pas arrondir une fois — l'étendu juste au-dessus de 0,5 retombait sur 0,5
-    // EXACTEMENT puis sortait à 0 au lieu de 1 (test 10 du banc FPU, 2026-09-02).
-    // Effet de bord acquis : INEX2 est enfin levé sur toute conversion inexacte, et
-    // un NaN rend son PAYLOAD (bits de tête de la mantisse) et non 0.
+    // floatx80_to_int32/16/8 (sf::toInt). ⚠ NE PAS repasser par `d` : double arrondi
+    // (mantisse 64 → 53 bits, puis entier) — l'étendu juste au-dessus de 0,5 retombe
+    // sur 0,5 EXACTEMENT et sort à 0 au lieu de 1 (test 10 du banc FPU). INEX2 est levé
+    // sur toute conversion inexacte ; un NaN rend son PAYLOAD (bits de tête de la
+    // mantisse) et non 0.
     auto toInt = [&](int bits) -> int64_t {
         sf::Status st = sfStatus();
         st.exceptionFlags = 0;
@@ -345,8 +334,8 @@ void Fpu::encodeFmt(int fmt, const Ext& v, uint8_t* b, int k) {
             b[0] = uint8_t(i >> 8); b[1] = uint8_t(i); break;
         }
         case 5: {                                                               // D
-            // Idem en double (floatx80_to_float64). L'ancien chemin recopiait le `double`
-            // fabriqué par extToD : arrondi hôte, et AUCUN drapeau — pas même l'OVFL.
+            // Idem en double (floatx80_to_float64). ⚠ Pas par extToD : arrondi hôte,
+            // et AUCUN drapeau — pas même l'OVFL.
             sf::Status st = sfStatus(); st.exceptionFlags = 0;
             const uint64_t u = sf::toFloat64(sf::f80{ v.se, v.man }, st);
             sfFold(st.exceptionFlags);
@@ -357,9 +346,7 @@ void Fpu::encodeFmt(int fmt, const Ext& v, uint8_t* b, int k) {
     }
 }
 
-// =============================================================================
-//  Interface CIR
-// =============================================================================
+// ---- Interface CIR ----
 void Fpu::reset() {
     for (auto& r : fp_) r = Ext{};               // NaN, comme le 68881 au reset
     fpcr_ = fpsr_ = fpiar_ = 0;
@@ -453,9 +440,7 @@ void Fpu::write8(uint32_t addr, uint8_t v) {
     }
 }
 
-// =============================================================================
-//  Décodage des commandes (mot F-line écrit dans le Command CIR)
-// =============================================================================
+// ---- Décodage des commandes (mot F-line écrit dans le Command CIR) ----
 void Fpu::command(uint16_t cmd) {
     trace("commande", cmd);
     cmd_ = cmd;
@@ -661,9 +646,7 @@ void Fpu::condition(uint16_t pred) {
     checkException();                            // BSUN activé → livraison d'exception
 }
 
-// =============================================================================
-//  Opérations générales (opclass 000/010) : dst = op(dst, src)
-// =============================================================================
+// ---- Opérations générales (opclass 000/010) : dst = op(dst, src) ----
 void Fpu::genOp(uint16_t cmd, Ext src) {
     const int dn = (cmd >> 7) & 7;
     const int op = cmd & 0x7F;
@@ -699,8 +682,8 @@ void Fpu::genOp(uint16_t cmd, Ext src) {
     // -------- Opérations ALGÉBRIQUES en softfloat 80 bits (mantisse 64 bits) -
     sf::Status st = sfStatus();
     // Opérande « unnormal » (exposant non nul, bit entier à 0) devant une transcendante :
-    // la réduction d'argument du FPSP (REDUCEX) ne converge jamais dessus et gelait
-    // l'émulateur — atteignable par FMOVECR #9/#10 puis FSIN, ou par un FMOVE.X de
+    // la réduction d'argument du FPSP (REDUCEX) ne converge jamais dessus (gel de
+    // l'émulateur) — atteignable par FMOVECR #9/#10 puis FSIN, ou par un FMOVE.X de
     // 12 octets arbitraires. Le 6888x normalise l'opérande avant d'opérer.
     // [B] MC68881/MC68882 User's Manual (1987), § 3.5.1, p. 3-8 (p. PDF 53) : « the number is
     //     normalized before it is used in an arithmetic operation », FMOVE vers FPn compris.
@@ -730,9 +713,7 @@ void Fpu::genOp(uint16_t cmd, Ext src) {
             // [B] MC68881/MC68882 User's Manual (1987), p. 4-44 (p. PDF 101) : ±∞ → NaN et OPERR,
             // ±0 → ±0. Ordre d'Hatari ([D] softfloat.c:3201 @ f0736b24) : le NaN passe par propagateNaN1, qui
             // QUIÈTE un SNaN et lève flag_signaling → FPSR.SNAN + AEXC.IOP (vecteur 54
-            // si armé). L'ancien code rendait l'opérande BRUT : le SNaN restait
-            // signalant et aucun drapeau n'était posé — cf. le même correctif déjà
-            // appliqué à FMOVE/FABS/FNEG, et FGETMAN qui délègue déjà à propagateNaN1.
+            // si armé), comme FMOVE/FABS/FNEG et FGETMAN. ⚠ Ne pas rendre l'opérande brut.
             if (sf::expOf(s) == 0x7FFF) {
                 if (sf::isNaN(s)) { rf = sf::propagateNaN1(st, s); break; }
                 rf = sf::defaultNaN(); st.exceptionFlags |= sf::flag_invalid; break;   // ±∞ → OPERR
@@ -750,8 +731,8 @@ void Fpu::genOp(uint16_t cmd, Ext src) {
             if (sf::expOf(d) == 0x7FFF ||
                 (sf::expOf(d) == 0 && sf::fracOf(d) == 0)) { rf = d; break; }
             // n = partie entière de s, EXACTE jusqu'à |n| ≤ 131071 (bExp ≤ $400F),
-            // extraite de l'ÉTENDU directement (l'ancien trunc(double) clampé à
-            // ±32768 rendait FSCALE(2^16383, −32769) = 2^−16385 au lieu de 2^−16386).
+            // extraite de l'ÉTENDU directement (un trunc(double) borné à ±32768
+            // rendrait FSCALE(2^16383, −32769) = 2^−16385 au lieu de 2^−16386).
             // Au-delà, floatx80_scale SATURE l'exposant (−$6001 / $E000) → under/
             // overflow garanti par roundAndPack, avec les drapeaux corrects.
             int32_t aExp = sf::expOf(d); uint64_t aSig = sf::fracOf(d);
@@ -781,7 +762,7 @@ void Fpu::genOp(uint16_t cmd, Ext src) {
             // contre −∞ posent N et Z.
             // Port de floatx80_cmp ([D] softfloat.c:3345 @ f0736b24) : les CC dérivent du RÉSULTAT
             // symbolique pack(sign,…) — en particulier Z **et** N pour −0 vs ±0 et
-            // −∞ vs −∞ (l'ancien compare() ne posait que Z), et une entrée SNaN
+            // −∞ vs −∞, et une entrée SNaN
             // lève le drapeau signalant (→ FPSR.SNAN).
             store = false;
             uint32_t cc = 0;
@@ -859,9 +840,7 @@ void Fpu::genOp(uint16_t cmd, Ext src) {
     checkException();
 }
 
-// =============================================================================
-//  Trace de débogage (anti-spam : 32 premiers événements)
-// =============================================================================
+// ---- Trace de débogage (anti-spam : 32 premiers événements) ----
 void Fpu::trace(const char* what, uint16_t v) {
     if (traceCount_ >= 32) return;
     neost::log::err("[fpu] %s $%04X%s\n", what, v,

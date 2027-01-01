@@ -35,9 +35,6 @@ struct Out {
 
 const char* onOff(bool b) { return b ? "on" : "off"; }
 
-// ---------------------------------------------------------------------------------------
-//  68000 / 68030 : registres
-// ---------------------------------------------------------------------------------------
 void cpuView(Machine& m, Out& o) {
     Cpu68k& c = m.cpu;
     const uint16_t sr = c.sr();
@@ -129,9 +126,6 @@ void fpuView(Machine& m, Out& o) {
         o("FP%d=%04X_%016llX  %.17Lg\n", i, r.fpSignExp[i], (unsigned long long)r.fpMantissa[i], r.fpValue[i]);
 }
 
-// ---------------------------------------------------------------------------------------
-//  DSP56001
-// ---------------------------------------------------------------------------------------
 void dspView(Machine& m, Out& o) {
     if (!m.bus.dsp) { o("No DSP56001 on this machine.\n"); return; }
     const Dsp56001& d = *m.bus.dsp;
@@ -175,9 +169,6 @@ void dspView(Machine& m, Out& o) {
     }
 }
 
-// ---------------------------------------------------------------------------------------
-//  VIDEL
-// ---------------------------------------------------------------------------------------
 void videlView(Machine& m, Out& o) {
     if (m.machineType() != MachineType::Falcon) { o("No VIDEL on this machine.\n"); return; }
     Videl& v = m.bus.videl();
@@ -209,9 +200,6 @@ void videlView(Machine& m, Out& o) {
           T.lineHz / 1000.0, T.fieldHz);
 }
 
-// ---------------------------------------------------------------------------------------
-//  Crossbar
-// ---------------------------------------------------------------------------------------
 void crossbarView(Machine& m, Out& o) {
     if (!m.bus.crossbar) { o("No Crossbar on this machine.\n"); return; }
     const Crossbar& x = m.xbar;
@@ -243,9 +231,7 @@ void crossbarView(Machine& m, Out& o) {
       x.gpioDirection(), x.gpioData());
 }
 
-// ---------------------------------------------------------------------------------------
-//  MFP 68901 (ST et second MFP du TT), SCU
-// ---------------------------------------------------------------------------------------
+// MFP 68901 (ST et second MFP du TT), SCU
 void mfpView(const Mfp& f, Out& o, uint32_t base) {
     o("Base $%06X  GPIP=%02X AER=%02X DDR=%02X  VR=%02X (vector base $%02X, %s EOI)\n", base, f.gpip, f.aer, f.ddr,
       f.vr, f.vr & 0xF0, (f.vr & 8) ? "software" : "automatic");
@@ -274,9 +260,6 @@ void scuView(Machine& m, Out& o) {
     o("VME interrupt mask $FF8E0D=%02X  state $FF8E0F=%02X\n", s.read8(0x0D), s.read8(0x0F));
 }
 
-// ---------------------------------------------------------------------------------------
-//  SCC Z85C30
-// ---------------------------------------------------------------------------------------
 void sccView(Machine& m, Out& o) {
     if (!m.bus.scc) { o("No SCC on this machine.\n"); return; }
     const Scc& s = m.scc;
@@ -292,9 +275,7 @@ void sccView(Machine& m, Out& o) {
     o("IRQ %s\n", s.irqActive() ? "asserted" : "idle");
 }
 
-// ---------------------------------------------------------------------------------------
-//  NCR 5380 (TT : DMAC ; Falcon : par le DMA ST) et IDE du Falcon
-// ---------------------------------------------------------------------------------------
+// NCR 5380 (TT : DMAC ; Falcon : par le DMA ST) et IDE du Falcon
 void scsiView(Machine& m, Out& o) {
     const bool tt = m.machineType() == MachineType::Tt;
     if (!tt && !machineHasDmaScsi(m.machineType())) { o("No NCR 5380 on this machine.\n"); return; }
@@ -335,9 +316,6 @@ void ideView(Machine& m, Out& o) {
     }
 }
 
-// ---------------------------------------------------------------------------------------
-//  Horloge et NVRAM
-// ---------------------------------------------------------------------------------------
 void rtcView(Machine& m, Out& o) {
     NvramImage img{};
     if (!nvramLoad(m, img)) { o("No battery-backed NVRAM on this machine.\n"); return; }
@@ -363,7 +341,6 @@ void rtcView(Machine& m, Out& o) {
 
 }  // namespace
 
-// =======================================================================================
 std::vector<std::string> views(const Machine& m) {
     const MachineType t = m.machineType();
     std::vector<std::string> v{"cpu"};
@@ -419,9 +396,6 @@ std::string translationLine(Machine& m, uint32_t logical) {
     return o.s;
 }
 
-// =======================================================================================
-//  NVRAM
-// =======================================================================================
 namespace {
 bool parseHex(const std::string& hex, NvramImage& out) {
     if (hex.size() != 2 * out.size()) return false;

@@ -1,26 +1,19 @@
-// =============================================================================
-//  StepBack.hpp — « Step Back » du débogueur : revenir d'UNE instruction.
+// StepBack.hpp — « Step Back » du débogueur : revenir d'UNE instruction.
 //
-//  Chaque fois que la machine quitte une pause du débogueur (pas, Step Over/Out, Run to
-//  cursor, Continue, Step Frame), un ANCRAGE est pris : l'état sauvegardé de ce point
-//  (Machine::saveState), avec sa date et son PC, et une marque dans le journal des disques
-//  durs (Machine::diskUndoMark). Ensuite, chaque entrée de l'hôte qui atteint la machine
-//  (clavier, souris, manettes : Machine::setInputTap) est relevée avec l'horloge du bus.
+//  Chaque fois que la machine quitte une pause du débogueur (pas, Step Over/Out, Run to cursor, Continue, Step Frame),
+//  un ANCRAGE est pris : état sauvegardé (Machine::saveState), date, PC et marque dans le journal des disques durs
+//  (Machine::diskUndoMark). Ensuite, chaque entrée de l'hôte (Machine::setInputTap) est relevée avec l'horloge du bus.
 //  Revenir d'une instruction :
 //    1. retenir l'état présent (filet) et sa position (horloge du bus, PC) ;
-//    2. remettre les disques durs à l'ancrage (le présent est gardé), recharger l'ancrage,
-//       rejouer instruction par instruction (Machine::stepInstruction, ordonnanceur en
-//       lockstep) en rendant chaque entrée relevée à son horloge, jusqu'à retrouver la
-//       position présente : K instructions ;
-//    3. contrôler que le point retrouvé est le présent : état architectural du CPU
-//       (Machine::archHash) et toute la RAM. Le reste de l'état n'est pas comparé : sur le
-//       bureau, la synthèse du son suit l'anneau de l'hôte, que le rejeu ne refait pas ; le
-//       point d'arrivée peut donc différer de l'original dans l'état du son seulement.
-//       Les disques reviennent au présent ;
-//    4. remettre les disques à l'ancrage, recharger l'ancrage et rejouer K-1 instructions
-//       (entrées comprises) ; les entrées relevées après ce point sont oubliées.
-//  K = 1 : l'ancrage lui-même est le point voulu, il est retiré de la pile ; on remonte
-//  ensuite de pause en pause.
+//    2. disques durs remis à l'ancrage (le présent est gardé), ancrage rechargé, rejeu instruction par instruction
+//       (Machine::stepInstruction, ordonnanceur en lockstep), chaque entrée rendue à son horloge, jusqu'à la position
+//       présente : K instructions ;
+//    3. contrôler que le point retrouvé est le présent : état architectural du CPU (Machine::archHash) et toute la
+//       RAM. Le son n'est pas comparé (cf. programHash) : le point d'arrivée peut différer de l'original dans l'état
+//       du son seulement. Les disques reviennent au présent ;
+//    4. disques remis à l'ancrage, ancrage rechargé, K-1 instructions rejouées (entrées comprises) ; les entrées
+//       relevées après ce point sont oubliées.
+//  K = 1 : l'ancrage lui-même est le point voulu, il est retiré de la pile ; on remonte ensuite de pause en pause.
 //
 //  Une entrée rendue l'est à la première frontière d'instruction dont l'horloge atteint la
 //  sienne. Le bureau ne les pose qu'entre deux trames, frontière que le rejeu retrouve.
@@ -41,7 +34,6 @@
 //  Hors état sauvegardé : les ancrages vivent le temps de la session.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <cstddef>
 #include <cstdint>

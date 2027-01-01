@@ -1,4 +1,3 @@
-// =============================================================================
 //  EscpModels.hpp — ce que chaque imprimante Epson 9 aiguilles sait faire.
 //
 //  Une FX-80 ne connaît pas ESC $ ; une RX-80 n'a pas de taquets réglables ; seules la
@@ -22,7 +21,6 @@
 //  epson_*.cpp). NeoST n'exécute pas ces firmwares : il interprète le flux ESC/P.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <cstdint>
 

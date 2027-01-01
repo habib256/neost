@@ -1,4 +1,3 @@
-// =============================================================================
 //  AndroidMenu.hpp — Menu plein écran du frontend Android.
 //
 //  Il reprend la GRAMMAIRE du menu borne (main.cpp, drawKioskDiskMenu), parce
@@ -22,7 +21,6 @@
 //  redémarrer la machine ou toucher au son.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <cstdint>
 #include <string>

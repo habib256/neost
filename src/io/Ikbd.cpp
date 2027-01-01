@@ -49,8 +49,7 @@ static constexpr int kJoystickDelayCycles = 8750;   // [7500,10000[
 // viennent de la table d'Hatari, il faut donc SA fonction, défaut compris.
 // ⚠ Ce n'est PAS un CRC32 : Hatari teste `(c & 0x80) ^ (crc & 0x80000000)`, deux bits
 // de positions différentes, donc vrai dès que L'UN OU L'AUTRE est levé. Le vrai OU
-// exclusif, en place jusqu'au 2026-10-20, ne reconnaissait aucun programme réel
-// (Froggies : 0xed260822 au lieu de 0x2efb11b1) ; seul le test synthétique passait.
+// exclusif ne reconnaît aucun programme réel (Froggies : 0xed260822 au lieu de 0x2efb11b1).
 namespace {
 bool kbdTraceEnabled() {
     static const bool enabled = neost::env::get("NEOST_KBD_TRACE") != nullptr;
@@ -247,10 +246,6 @@ int Ikbd::cmdLength(uint8_t opcode) {
         case 0x17: return 2;   // § 9.18 p. 12 : SetJoystickMonitoring
         case 0x18: return 1;   // § 9.19 p. 13 : SetJoystickFireDuration (Hatari) = « fire button
                                // monitoring » de la doc Atari — mono-octet
-        // A39 (2026-08-29) : ce commentaire disait « SetJoystickFireDuration », le nom
-        // que Hatari donne à $18. $19 est le mode KEYCODE manette
-        // (IKBD_Cmd_SetCursorForJoystick) : 6 octets de paramètres, RX/RY/TX/TY/VX/VY.
-        // Les longueurs étaient justes — seule l'étiquette trompait le lecteur.
         case 0x19: return 7;   // § 9.20 p. 13 : SetCursorForJoystick : mode keycode manette (6 param.)
         case 0x1A: return 1;   // § 9.21 p. 14 : DisableJoysticks
         case 0x1B: return 7;   // § 9.22 p. 15 : SetClock
@@ -298,9 +293,8 @@ void Ikbd::write8(uint32_t addr, uint8_t v) {
         control_ = v;
         txEnableInt_ = ((v & 0x60) == 0x20);
         // ⚠ Changer les bits d'émission ne remet PAS l'émetteur au repos : seul le
-        // master reset le fait ([B] MC6850 § Counter Divide Select Bits p. 8). L'ancien « TIE coupé → tdre_ = true » rendait
-        // l'émetteur prêt à chaque écriture du CR, ce qui annulait le temps de
-        // transmission pour un pilote retouchant le CR entre deux octets.
+        // master reset le fait ([B] MC6850 § Counter Divide Select Bits p. 8). Poser tdre_ ici annulerait
+        // le temps de transmission pour un pilote retouchant le CR entre deux octets.
         // [B] MC6850 § Counter Divide Select Bits p. 8 : bits 0-1 = 11 → master reset de l'ACIA, qui efface le
         // SR hors CTS/DCD et initialise récepteur et émetteur.
         // [D] Hatari acia.c:669-705 @ f0736b24 ACIA_MasterReset : SR repart à TDRE seul → RDRF/OVRN effacés.
@@ -385,15 +379,11 @@ void Ikbd::receiveSerialByte(uint8_t v) {
         return;
     }
 
-    // $FFFC02 : octet de commande envoyé à l'IKBD. Parseur multi-octets calqué
-    // sur Hatari IKBD_RunKeyboardCommand : on accumule dans inBuf_ jusqu'à ce que
-    // le nombre d'octets attendu (table KeyboardCommands[]) soit atteint, puis on
-    // exécute la commande et on vide le tampon.
+    // Parseur multi-octets calqué sur Hatari IKBD_RunKeyboardCommand : accumulation dans
+    // inBuf_ jusqu'à la longueur de la table KeyboardCommands[], puis exécution.
     if (cmdExpected_ == 0) {
-        // Pas de commande en cours : ce premier octet est l'opcode.
         const int len = cmdLength(v);
         if (len <= 1) {
-            // Mono-octet (ou opcode inconnu traité en NOP). On dispatche tout de suite.
             inBuf_[0] = v;
             inBufLen_ = 1;
             dispatchCommand();
@@ -405,7 +395,6 @@ void Ikbd::receiveSerialByte(uint8_t v) {
         }
         return;
     }
-    // Commande en cours : on accumule les octets de paramètre.
     // Borne BASSE autant que haute : ceinture et bretelles derrière l'invariant de
     // save-state (cf. Ikbd::serialize) — cet index a déjà servi d'écriture arbitraire.
     if (inBufLen_ >= 0 && inBufLen_ < static_cast<int>(inBuf_.size()))
@@ -453,9 +442,7 @@ void Ikbd::dispatchCommand() {
             break;
         case 0x08:
             // $08 = SET RELATIVE MOUSE POSITION REPORTING (cf. Hatari
-            // IKBD_Cmd_RelMouseMode) : retour aux paquets relatifs $F8 (mode par
-            // défaut). Sans ce case, un jeu repassant en relatif depuis ABS/CURSOR/
-            // OFF gardait l'ancien mode → souris muette ou flèches parasites.
+            // IKBD_Cmd_RelMouseMode) : retour aux paquets relatifs $F8 (mode par défaut).
             selectMouseMode(REL);
             break;
         case 0x09:
@@ -472,15 +459,15 @@ void Ikbd::dispatchCommand() {
             break;
         case 0x0D:
             // $0D = INTERROGATE MOUSE POSITION (cf. Hatari IKBD_Cmd_ReadAbsMousePos) :
-            // paquet $F7 + boutons + X/Y. État de bouton = l'état VIVANT (Hatari lit
-            // Keyboard.bL/RButtonDown à l'événement hôte) — le latch de trame
-            // (prevL_/R_) rapportait « pas pressé » jusqu'au VBL suivant le clic.
-            // Le feu du joystick 1 compte comme bouton DROIT quand la souris est
-            // active (même ligne physique — bRButtonDown|BUTTON_JOYSTICK posé par
-            // IKBD_DuplicateMouseFireButtons au VBL chez Hatari).
+            // paquet $F7 + boutons + X/Y.
             // ROM $FB39 : répond seulement en mode absolu, souris active et port 0
             // à la souris. Les boutons sont les ÉVÉNEMENTS cumulés depuis le
-            // dernier $0D (registre $C2), remis à zéro par la lecture.
+            // dernier $0D (registre $C2, prevAbsButtons_), remis à zéro par la
+            // lecture — et non l'état vivant des boutons, que rend Hatari
+            // (Keyboard.bL/RButtonDown).
+            // Le feu du joystick 1 compte comme bouton DROIT quand la souris est
+            // active (même ligne physique, cf. la duplication feu/boutons de
+            // sendAutoInput) : il entre donc dans ces événements.
             if (mouseMode_ != ABS) { resumes = false; break; }
             sendAbsMousePos(prevAbsButtons_, 18000 - 7200); // délai : IKBD_Cmd_ReadAbsMousePos
             prevAbsButtons_ = 0;
@@ -488,8 +475,8 @@ void Ikbd::dispatchCommand() {
         case 0x07:
             // $07 = SET MOUSE BUTTON ACTION (cf. Hatari IKBD_Cmd_MouseAction) :
             // bit0 = report position abs à l'appui, bit1 = au relâchement, bit2 =
-            // boutons remontés comme scancodes. Remet le cache de boutons abs à la
-            // valeur « rien à signaler » (ABS_PREVBUTTONS = 0x0A).
+            // boutons remontés comme scancodes. Seul l'octet d'action est
+            // enregistré : le registre d'événements prevAbsButtons_ n'est pas touché.
             mouseAction_   = inBuf_[1];
             break;
         case 0x0A:
@@ -564,8 +551,7 @@ void Ikbd::dispatchCommand() {
             break;
         case 0x0B:
             // $0B = SET MOUSE THRESHOLD (cf. Hatari IKBD_Cmd_SetMouseThreshold) :
-            // seuils X/Y (octets 1/2) d'émission du paquet relatif. En deçà, le
-            // mouvement n'est pas remonté → le jeu filtre les micro-déplacements.
+            // seuils X/Y (octets 1/2) d'émission du paquet relatif.
             xThreshold_ = inBuf_[1];
             yThreshold_ = inBuf_[2];
             break;
@@ -577,13 +563,11 @@ void Ikbd::dispatchCommand() {
             yScale_ = inBuf_[2];
             break;
         case 0x0F:
-            // $0F = SET Y AXIS DOWN (cf. Hatari IKBD_Cmd_SetYAxisDown) : origine Y
-            // en bas → le signe du Δy émis (et l'accumulation absolue) est inversé.
+            // $0F = SET Y AXIS DOWN (cf. Hatari IKBD_Cmd_SetYAxisDown) : origine Y en bas.
             yAxis_ = -1;
             break;
         case 0x10:
-            // $10 = SET Y AXIS UP (cf. Hatari IKBD_Cmd_SetYAxisUp) : origine Y en
-            // haut (défaut de reset).
+            // $10 = SET Y AXIS UP (cf. Hatari IKBD_Cmd_SetYAxisUp) : défaut de reset.
             yAxis_ = 1;
             break;
         case 0x14: {
@@ -1163,12 +1147,10 @@ void Ikbd::sendAutoInput() {
     // l'invoque dans le traitement clavier de trame), puis Δ souris consommé. Pas
     // de report joystick auto tant que le 6301 exécute du code custom.
     if (exeMode_) {
-        // LATCH du Δ de la trame écoulée AVANT le dispatch : Hatari met à jour
-        // DeltaX/DeltaY à chaque tick (IKBD_UpdateInternalMousePosition) et les
-        // handlers custom (Froggies, Dragonnels) lisent un delta STABLE toute la
-        // trame. Lire l'accumulation en cours puis l'effacer au VBL perdait le
-        // mouvement injecté entre le poll du jeu et le clear (menu souris mou/mort
-        // selon la phase).
+        // LATCH du Δ de la trame écoulée AVANT le dispatch : les handlers custom
+        // (Froggies, Dragonnels) lisent un delta STABLE toute la trame, comme DeltaX/DeltaY
+        // d'Hatari (IKBD_UpdateInternalMousePosition). Lire le cumul en cours puis l'effacer
+        // au VBL perd le mouvement injecté entre le poll du jeu et l'effacement.
         mLatchDX_ = mDeltaX_; mLatchDY_ = mDeltaY_;
         mDeltaX_ = mDeltaY_ = 0;
         customReadDispatch();
@@ -1982,12 +1964,8 @@ void Ikbd::scheduleCpuTx() {
 
 void Ikbd::advanceTx(int64_t at) { catchUpCpuTx(at); }
 
-// ============================================================================
-//  Code 6301 custom ($20 LoadMemory / $22 Execute) — port de Hatari ikbd.c.
-//  Faute d'émuler un vrai HD6301, on reconnaît le programme téléversé à son CRC
-//  et un handler reproduit son protocole. Programme inconnu (ex. Vroom) → ignoré,
-//  exactement comme Hatari (le jeu retombe sur la souris/clavier normale).
-// ============================================================================
+// --- Code 6301 custom ($20 LoadMemory / $22 Execute) : port de Hatari ikbd.c, cf. Ikbd.hpp.
+// Programme inconnu → ignoré, le jeu retombe sur la souris et le clavier normaux.
 
 void Ikbd::loadMemoryByte(uint8_t v) {
     // Octet du programme chargé via $20 : on cumule le CRC ; au dernier octet, si
@@ -2040,9 +2018,8 @@ void Ikbd::commonBoot(uint8_t v) {
 void Ikbd::customWriteDispatch(uint8_t v) {
     switch (customWrite_) {
         case CW_BOOT:       commonBoot(v);          break;
-        // Transbeauce 2 : le handler d'écriture IGNORE les octets (cf. Hatari
-        // IKBD_CustomCodeHandler_Transbeauce2Menu_Write) — en ExeMode ils ne
-        // doivent JAMAIS retomber dans le parseur de commandes standard
+        // Transbeauce 2 : octets jetés (Hatari IKBD_CustomCodeHandler_Transbeauce2Menu_Write) ;
+        // en ExeMode ils ne doivent JAMAIS retomber dans le parseur de commandes standard
         // (IKBD_Process_RDR court-circuite IKBD_RunKeyboardCommand).
         case CW_IGNORE:                             break;
         case CW_FROGGIES:   froggiesWrite(v);       break;
@@ -2064,10 +2041,8 @@ void Ikbd::customReadDispatch() {
 }
 
 void Ikbd::exitExeMode() {
-    // Sortie du mode Execute (le 6301 fait jmp $f000) : Hatari appelle
-    // IKBD_Boot_ROM(false) — même warm-boot que le reset $80,$01 : remise aux
-    // défauts des modes souris/joystick, vidage des tampons, effacement de
-    // scanState_, fenêtre critique puis réponse $F1 différée (~502000 cycles).
+    // Le 6301 fait jmp $f000 : même warm-boot que le reset $80,$01 (Hatari
+    // IKBD_Boot_ROM(false), cf. bootRom).
     bootRom();
 }
 

@@ -1,6 +1,4 @@
-// =============================================================================
-//  CartridgeKey — clés de protection Steinberg sur le port cartouche (/ROM3)
-// =============================================================================
+// CartridgeKey — clés de protection Steinberg sur le port cartouche (/ROM3)
 //
 //  Deux clés matérielles ont réellement existé ; toutes deux vivent dans la banque
 //  /ROM3 = $FB0000-$FBFFFF (le TOS ne sonde que /ROM4 = $FA0000 pour le magic de
@@ -55,7 +53,6 @@
 //  n'est livré avec NeoST (Cubase Lite n'en a pas besoin) : l'implémentation est
 //  fidèle aux équations, mais n'a pas encore été confrontée à un Cubase 3.10 ni à
 //  un Notator.
-// =============================================================================
 #pragma once
 #include <cstdint>
 #include <cstdio>

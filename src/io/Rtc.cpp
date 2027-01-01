@@ -1,7 +1,7 @@
 // =============================================================================
 //  Rtc.cpp — RP5C15 (Mega ST / Mega STE). Port de Hatari rtc.c, modèle paresseux
-//  déterministe (cf. Rtc.hpp). Confronté le 2026-11-04 à la fiche RP/RF/RJ5C15 (Ricoh, EK-086-9908,
-//  extern/datasheets/RP5C15_Ricoh.pdf, sha256 b929eeb4) : aucun écart. Le 2026-12-26, au manuel
+//  déterministe (cf. Rtc.hpp). Confronté à la fiche RP/RF/RJ5C15 (Ricoh, EK-086-9908,
+//  extern/datasheets/RP5C15_Ricoh.pdf, sha256 b929eeb4) : aucun écart ; puis au manuel
 //  d'application RP5C01/RP5C15 (Ricoh, General-Purpose IC Data Book, 1993). Deux points restent [F] : ADJ
 //  Timer EN à 0, minuit en 12 h.
 //

@@ -8,14 +8,8 @@
 //  une éventuelle émulation au clavier en ces deux octets.
 //
 //  Format d'octet IKBD : cf. io/StJoyBits.hpp (bits UP/DOWN/LEFT/RIGHT/FIRE).
-//
-//  Affectation des ports : par défaut (AUTO, comme la plupart des jeux ST) la
-//  1re manette physique va au PORT 1 (le port « jeux »), la 2e au PORT 0 (partagé
-//  avec la souris). Chaque manette peut être ÉPINGLÉE à un port ou coupée (OFF)
-//  via `roles` (menu kiosk « Joysticks », persisté par GUID — cf. resolveAssign).
-//  L'émulation clavier vise un port configurable (défaut port 1). Les sources
-//  visant le même port sont OR-ées : clavier OU manette font bouger pareil.
-//  Boutons X/Y (ou équivalents bruts) = touches ESPACE/RETURN (cf. readAux).
+//  Affectation des ports : cf. resolveAssign. Les sources visant le même port
+//  (clavier, manettes) sont OR-ées. Boutons auxiliaires : cf. readAux.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
@@ -43,11 +37,9 @@ enum : int8_t { ROLE_AUTO = -1, ROLE_PORT0 = 0, ROLE_PORT1 = 1, ROLE_OFF = 2 };
 enum : uint8_t { AUX_SPACE = 0x01, AUX_RETURN = 0x02 };
 
 // Mapping clavier de l'émulation : flèches + Alt DROIT (Option droite sur Mac).
-// Hatari tire au Ctrl droit ; un MacBook n'en a pas (Control à gauche seulement) et le tir
-// y était inaccessible. Le tir au Ctrl gauche aurait, lui, privé le ST de sa touche Control
-// tant que l'émulation tourne. Choix de l'auteur (2026-11-13) : Alt DROIT seul, présente
-// sur tous les claviers, Mac compris ; les deux Ctrl et l'Alt gauche restent au ST. Les raccourcis
-// du frontend (Ctrl+Alt+G…) lisent l'état des touches et ne sont pas touchés.
+// Pas de Ctrl droit (tir d'Hatari ; absent d'un MacBook) ni de Ctrl gauche (le ST perdrait sa touche
+// Control) : les deux Ctrl et l'Alt gauche restent au ST. Les raccourcis du frontend
+// (Ctrl+Alt+G…) lisent l'état des touches et ne sont pas touchés.
 // Renvoie le bit ST d'une touche GLFW, ou 0. Sert AUSSI au frontend pour
 // DÉTOURNER ces touches du clavier ST quand l'émulation est active (sans quoi la
 // touche aurait un double effet : direction joystick ET scancode clavier).
@@ -110,12 +102,10 @@ inline void readStickRaw(int jid, float thr, uint8_t& analog, uint8_t& digital) 
     const unsigned char* bt  = glfwGetJoystickButtons(jid, &btN);
     // ⚠ PAS de glfwGetJoystickHats sous Emscripten : son port GLFW la définit en
     // `abort('glfwGetJoystickHats is not implemented')` — un abort() DU RUNTIME,
-    // pas un code d'erreur. Le navigateur n'expose une manette qu'après la
-    // première pression de bouton ; jusque-là glfwJoystickPresent est faux et
-    // readStick sort tôt, si bien que le web tournait très bien... jusqu'à ce
-    // qu'on TOUCHE une manette, et là l'émulateur mourait. Aucun hat à perdre :
-    // la Gamepad API ne rapporte pas de hat, elle donne le D-pad en boutons
-    // 12-15 du « standard mapping », lus juste en dessous.
+    // pas un code d'erreur, atteint seulement à la première pression de bouton
+    // (avant, glfwJoystickPresent est faux et readStick sort tôt). Aucun hat à
+    // perdre : la Gamepad API donne le D-pad en boutons 12-15 du « standard
+    // mapping », lus juste en dessous.
     const unsigned char* hat = nullptr;
 #ifndef __EMSCRIPTEN__
     hat = glfwGetJoystickHats(jid, &hatN);
@@ -146,12 +136,9 @@ inline void readStickRaw(int jid, float thr, uint8_t& analog, uint8_t& digital) 
     }
 }
 
-// Boutons auxiliaires d'une manette → bits AUX_SPACE/AUX_RETURN. Manette mappée
-// gamepad : X = ESPACE, Y = RETURN (boutons d'action secondaires — A/B restent
-// le feu). Repli brut : « standard mapping » (≥ 16 boutons) → boutons 2/3 (= X/Y
-// du layout navigateur/SDL) ; encodeur arcade (< 16 boutons) → bouton 1 = ESPACE,
-// bouton 2 = RETURN (le bouton 0 reste le feu). Ces boutons sont exclus du FEU
-// dans readStickRaw — sans quoi « PRESS SPACE » tirerait en même temps.
+// Boutons auxiliaires d'une manette → bits AUX_SPACE/AUX_RETURN (cf. l'enum).
+// Ces boutons sont exclus du FEU dans readStickRaw — sans quoi « PRESS SPACE »
+// tirerait en même temps.
 inline uint8_t readAux(int jid) {
     if (!glfwJoystickPresent(jid)) return 0;
     uint8_t aux = 0;
@@ -204,7 +191,7 @@ inline uint8_t readStick(int jid, float deadzone) {
 //    ports déjà pris). Les manettes ÉPINGLÉES (ROLE_PORT0/1) prennent leur port
 //    (plusieurs sur le même port = OR-ées) ; les AUTO remplissent ensuite, dans
 //    l'ordre des jid, les ports qu'aucune épinglée n'occupe — port 1 (« jeux »)
-//    d'abord, puis port 0 — comme l'affectation historique 1re→P1, 2e→P0.
+//    d'abord, puis port 0.
 // Partagé entre compose() (état IKBD) et le menu kiosk « Joysticks » (affichage
 // du port effectif d'une manette AUTO).
 //  - `autoPort0` : les manettes AUTO peuvent-elles remplir le port 0 (port souris) ?
@@ -233,8 +220,7 @@ inline void resolveAssign(const int8_t* roles, int8_t assign[GLFW_JOYSTICK_LAST 
 //  - `kbdEnabled` : émulation clavier active (le frontend l'a déjà gatée sur le
 //    focus, p.ex. pas pendant une saisie ImGui) ; vise le port `kbdPort` (0/1).
 //  - `deadzone` : zone morte centrale des sticks analogiques (cf. readStick).
-//  - `roles` : affectation par manette (cf. resolveAssign) — nullptr = AUTO
-//    historique (1re manette → port 1, 2e → port 0, le reste ignoré).
+//  - `roles` : affectation par manette (cf. resolveAssign) — nullptr = tout AUTO.
 // `out0`/`out1` reçoivent les octets composés (port 0 / port 1).
 inline void compose(GLFWwindow* win, bool kbdEnabled, int kbdPort, float deadzone,
                     uint8_t& out0, uint8_t& out1, const int8_t* roles = nullptr,

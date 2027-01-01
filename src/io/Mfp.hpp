@@ -2,16 +2,10 @@
 //  Mfp.hpp — MC68901 (Multi-Function Peripheral) de l'Atari ST.
 //
 //  [B] MC68901 § 1 p. 1-2 : 4 timers, GPIP, USART. [B] IPL 6 sur ST : Spéc. ST 1986 § 10, PDF p. 33 (p. 31).
-//  Le MFP est le contrôleur d'interruptions vectorisées du ST (4 timers, GPIP,
-//  USART). Toutes les IRQ "intelligentes" passent par lui et ressortent en
-//  IPL 6 vers le 68000. Le modèle est quasi 1:1 avec `mfp.c` d'Hatari :
-//    - les QUATRE timers A-D, en mode délai (datés par le Scheduler) comme en
-//      event-count (Timer A sur XSINT, Timer B sur le Display-Enable vidéo) ;
-//    - le GPIP complet avec sa machine de fronts AER/DDR (gpipSetLine /
-//      gpipUpdateInterrupt = port de MFP_GPIP_Set_Line_Input) ;
-//    - l'USART (RS-232 : débit, RxFull/TxEmpty, injection hôte modem) ;
-//    - la logique d'interruption complète : IER/IPR/IMR/ISR + registre vecteur
-//      (VR), modes auto / "software end-of-interrupt", et le cycle IACK.
+//  Contrôleur d'interruptions vectorisées du ST ; modèle quasi 1:1 avec `mfp.c` d'Hatari : timers A-D
+//  (délai daté par le Scheduler ; event-count : Timer A sur XSINT, Timer B sur DE), GPIP et fronts AER/DDR
+//  (gpipSetLine / gpipUpdateInterrupt = port de MFP_GPIP_Set_Line_Input), USART, IER/IPR/IMR/ISR, VR,
+//  modes auto / "software end-of-interrupt", cycle IACK.
 //
 //  [B] MC68901 Table 3-1 p. 3-1, Fig. 3-1 p. 3-2, Fig. 3-4 p. 3-4 :
 //  Numéro de canal = numéro de source MFP (0..15). Vecteur = (VR & 0xF0) | canal.
@@ -67,8 +61,7 @@ public:
     static constexpr int SRC_RI     = 14;  // RS232 Ring Indicator (GPIP6)
     static constexpr int SRC_GPIP7  = 15;  // GPIP7 : moniteur XOR XSINT son DMA (STE)
 
-    // Branche l'ordonnanceur : le MFP y date lui-même ses timers en mode délai
-    // (Timer A/C/D) à partir de leurs registres prescaler/données.
+    // Ordonnanceur : le MFP y date lui-même ses timers en mode délai.
     int timerCOutputDivider() const;
     bool setTtGpipLine(unsigned bit, bool high);
     void setScheduler(Scheduler* s, bool secondTtMfp = false) { sched_ = s; secondTtMfp_ = secondTtMfp; }
@@ -83,12 +76,10 @@ public:
     void setTbiLine(bool level, int64_t when);
     void setTbiLevelQuiet(bool level) { tbi_ = level; }   // niveau courant, sans front
 
-    // RESET matériel du MFP (port de MFP_Reset, [D] mfp.c:519-569 @ f0736b24). Remet à zéro les
-    // registres d'interruption (GPIP/AER/DDR, IER/IPR/IMR/ISR, VR), les timers (mode,
-    // recharge, compteurs, backing store) et annule les échéances en attente → plus
-    // d'IRQ Timer A / GPIP7 « fantôme » survivant à un reset à chaud. NE TOUCHE PAS aux
-    // propriétés machine/fixture (moniteur, son DMA, bouclage) ni aux lignes d'ENTRÉE
-    // pilotées par les autres puces (reforcées à la lecture, puces resynchronisées).
+    // RESET matériel du MFP (port de MFP_Reset, [D] mfp.c:519-569 @ f0736b24) : registres d'interruption
+    // (GPIP/AER/DDR, IER/IPR/IMR/ISR, VR), timers (mode, recharge, compteurs, backing store) et
+    // échéances en attente. NE TOUCHE PAS aux propriétés machine/fixture (moniteur, son DMA, bouclage)
+    // ni aux lignes d'ENTRÉE pilotées par les autres puces (reforcées à la lecture).
     // Mise sous tension : efface en plus TxDR, compteurs, UDR et TSR, que la broche
     // préserve ([B] MC68901 § 2.2.3 p. 2-8) — cf. Mfp::resetChip.
     void reset();
@@ -101,12 +92,10 @@ public:
     // reset() (reset MACHINE) l'appelle puis élargit.
     void resetChip();
 
-    // Partie entière de la période en CYCLES CPU d'un timer (0..3 = A/B/C/D) en
-    // mode délai, ou 0 s'il est arrêté/event-count. La planification conserve en
-    // interne les 8 bits fractionnaires (comme CYCINT_SHIFT d'Hatari), donc les
-    // rechargements successifs ne dérivent pas de cette valeur arrondie.
-    // `fromCounter` : période calculée depuis le COMPTEUR courant
-    // (démarrage/continuation) plutôt que depuis la valeur de RECHARGE.
+    // Partie entière de la période en CYCLES CPU d'un timer (0..3 = A/B/C/D) en mode délai, ou 0 s'il
+    // est arrêté/event-count. La planification garde les 8 bits fractionnaires (comme CYCINT_SHIFT
+    // d'Hatari) : les rechargements ne dérivent pas de cette valeur arrondie.
+    // `fromCounter` : depuis le COMPTEUR courant (démarrage/continuation) plutôt que la RECHARGE.
     int64_t timerPeriodCycles(int timer, bool fromCounter) const;
     void    scheduleTimer(int timer);
     // Programme l'échéance d'un timer (mode délai) à `anchor + période`. `anchor` =
@@ -131,11 +120,9 @@ public:
     // Référence du compteur (backing store) d'un timer.
     uint8_t& timerCounterRef(int timer);
 
-    // Valeur lue dans le registre de données d'un timer (0..3 = A/B/C/D). En mode
-    // DÉLAI actif, renvoie le COMPTEUR VIVANT (décompté depuis l'écriture, calculé
-    // d'après les cycles restants avant l'IRQ) et non la valeur de recharge — port
-    // de MFP_ReadTimer_AB/CD (Hatari). En event-count (A/B) ou à l'arrêt, le
-    // compteur suivi (taCounter_/tbCounter_) ou la recharge convient déjà.
+    // Lecture du registre de données d'un timer (0..3 = A/B/C/D). En DÉLAI actif : le COMPTEUR VIVANT
+    // (d'après les cycles restants avant l'IRQ), pas la recharge — port de MFP_ReadTimer_AB/CD.
+    // En event-count (A/B) ou à l'arrêt : compteur suivi (taCounter_/tbCounter_) ou recharge.
     // [D] Hatari mfp.c:1552-1561 @ f0736b24.
     // ⚠ [B] MC68901 § 5.2.1 p. 5-5 et MK68901 p. 10 : la lecture rend le compteur capturé au dernier
     // front montant de DS, pas à l'accès en cours ; [D] mfp_timer.v:88-92 @ a00deb5b suit la fiche.
@@ -145,9 +132,10 @@ public:
     // échéance, prescaler `div`, période partie de `start` (1..256). Cf. Mfp.cpp.
     int liveTimerCount(int64_t remSub, int div, int start) const;
 
-    // Horloge des timers face au CPU (TODO « Phase de l'horloge du MFP au reset » et
-    // « Horloges NTSC et quartz STF »). Le MFP a son propre quartz (2,4576 MHz) : le
-    // rapport CPU/MFP vaut cpuHz/2 457 600, réduit (31 333/9 600 au défaut). `phase64`
+    // Horloge des timers face au CPU (options soldées, cf. docs/IMPLEMENTED.md « Quartz maître au
+    // choix et phase des timers » ; reste ouvert : TODO « Tolérance du quartz MFP »).
+    // Le MFP a son propre quartz (2,4576 MHz) : le rapport CPU/MFP vaut cpuHz/2 457 600,
+    // réduit (31 333/9 600 au défaut). `phase64`
     // (0..63) place le front 0 de cette horloge à phase64/64 de cycle MFP après le cycle
     // CPU 0 ; 0 = grille historique (front 0 au cycle 0). Configuration de session, hors
     // save-state : portée par l'en-tête des états (Machine::sessionConfig).
@@ -173,21 +161,18 @@ public:
 
     // [B] MC68901 § 5.1.3 p. 5-4 : le bit 3 d'AER choisit le front actif de TBI.
     // [D] Position DE+24 : Hatari mfp.c:2737-2740 @ f0736b24 et [D] video.c:3179-3188 @ f0736b24.
-    // Front compté par Timer B en event-count (AER bit3 de $FFFA03) : 0 = FINS de
-    // ligne (défaut, DE_end+24), 1 = DÉBUTS de ligne (DE_start+24) — cf. Hatari
-    // Video_TimerB_GetPosFromDE (« Seven Gates of Jambala »). Le compte (1/ligne
-    // visible) est inchangé ; seule la POSITION du tic dans la ligne change.
+    // AER bit3 de $FFFA03 : 0 = FINS de ligne (défaut, DE_end+24), 1 = DÉBUTS de ligne (DE_start+24),
+    // cf. Hatari Video_TimerB_GetPosFromDE (« Seven Gates of Jambala »). Le compte (1/ligne visible) est inchangé ; seule la
+    // POSITION du tic dans la ligne change.
     bool timerBStartOfLine() const { return (aer & 0x08) != 0; }
 
     // [B] MC68901 § 5.1.3 p. 5-3 et p. 5-4 : front selon AER GPIP4, recharge au passage par 01 ;
     // § 5.1.1 p. 5-2 : 00 vaut 256. [B] TAI = « DMA sound active » sur STE, front partagé avec I4 : Addendum STE p. 24.
     // [D] Hatari mfp.c:1228-1262 @ f0736b24.
-    // Ligne d'entrée TAI du Timer A (sur STE = ligne XSINT du son DMA, niveau HAUT
-    // pendant une trame). Port de MFP_TimerA_Set_Line_Input : en event-count (TACR
-    // bits0-3 == 0x08), on compte sur le FRONT sélectionné par l'AER GPIP4 (bit4) —
-    // par défaut AER bit4=0 → on compte les transitions vers 0 (= fins de trame son
-    // DMA). À 1, le compteur recharge (TADR) et lève l'IRQ Timer A (canal 13) ; sinon
-    // il décrémente (data reg 0 = 256 via le wrap). Sert au double-buffering audio STE.
+    // Ligne TAI du Timer A (STE : XSINT du son DMA, HAUT pendant une trame), port de
+    // MFP_TimerA_Set_Line_Input. En event-count (TACR bits0-3 == 0x08), compte le FRONT choisi par
+    // AER bit4 (défaut 0 → transitions vers 0 = fins de trame son DMA). À 1 : recharge TADR et IRQ
+    // Timer A (canal 13) ; sinon décrémente.
     void timerA_setLineInput(bool bit);
 
     uint8_t read8(uint32_t addr);
@@ -238,13 +223,8 @@ public:
     // neost-headless --mfp-selftest.
     bool mfpSelfTest();
 
-    // Sérialisation save-state SYMÉTRIQUE (save ET load). Défini INLINE pour l'accès
-    // aux membres privés. Transfère TOUT l'état runtime : registres MMIO, état des
-    // timers (compteurs vivants + recharges), USART/série, latches d'interruption
-    // (IPR/ISR + chronologie pendingTime_), lignes d'ENTRÉE GPIP et champs dérivés
-    // persistants. NE TOUCHE PAS aux liaisons moteur (sched_, serialSink_) ni aux
-    // static/constexpr. Note : le MFP n'a PAS de FIFO série (deque) — buffer 1 octet
-    // ([B] MC68901 § 6.2 p. 6-2).
+    // serialize : SYMÉTRIQUE (save ET load), tout l'état runtime ; NE TOUCHE PAS aux liaisons moteur
+    // (sched_, serialSink_). Pas de FIFO série (deque) : buffer 1 octet ([B] MC68901 § 6.2 p. 6-2).
     // Fin de caractère TX : sortie hôte et bouclage, puis transfert TDR→TSR.
     // Deux registres au plus, sans FIFO ([B] MC68901 § 6.3 p. 6-6) ; le TDR plein est écrasé par UDR.
     // [F] Écrasement : fiche muette, tranché par une écriture UDR à BE=0 sur vrai MFP.
@@ -313,8 +293,7 @@ public:
         // Dates forgées : updateIrq calcule irqTime_ + kIrqDelayToCpu, et irqTime_ vient
         // de earliestEligible() — kNever si un bit pendant n'a pas de date. raiseAt pose
         // toujours bit ET date : un pendant sans date finie n'existe que dans un fichier
-        // forgé (débordement signé relevé par UBSan, fuzz du 2026-11-16). Bornes larges,
-        // elles ne visent que l'absurde.
+        // forgé (débordement signé relevé par UBSan, fuzz du 2026-11-16). Bornes larges, elles ne visent que l'absurde.
         ar.check(irqTime_ > -(1LL << 62) && irqTime_ < (1LL << 62), "Mfp::irqTime_ hors bornes");
         for (int s = 0; s < 16; ++s) {
             const uint8_t ipr = s >= 8 ? ipra : iprb;
@@ -432,7 +411,7 @@ public:
     // Présence du son DMA (STE / Mega STE) : seul ce drapeau autorise le XOR de la
     // ligne XSINT dans GPIP7 ([B] Addendum STE p. 25-26 ; schémas STE et Mega STE, 74LS86).
     // Posé par DmaSound::setMfp ; sur un ST sans son DMA il reste faux → GPIP7 ne
-    // dépend QUE du moniteur, exactement comme avant.
+    // dépend QUE du moniteur.
     void setHasDmaSound(bool h) { hasDmaSound_ = h; }
     // Présence du blitter (dérivée du modèle, cf. machineHasBlitter) : sans blitter,
     // GPIP3 n'est tirée que par la résistance de rappel R4 → lue à 1 (cf. gpipInput).
@@ -453,7 +432,7 @@ public:
     //     2.07 (moniteur sur GPIP7, « Sparrow ») décrit la carte prototype et non le
     //     Falcon030 : non reprise. I2 = IRQ de l'ACIA MIDI (cf. gpipInput).
     // Les lignes sont des niveaux de broche venus des autres puces : hors snapshot,
-    // re-dérivées de leurs sources (lot K, états du Falcon).
+    // re-dérivées de leurs sources.
     // I3 « for the DSP » désigne le PORT DSP, pas la demande hôte du DSP56001 :
     // [B] Atari Falcon030 Service Guide C303062-001 (1ᵉʳ oct. 1992), schéma C303007-001
     //     rév. L du 8/06/93, SHA-256 05c2d222… — f. 3 (p. PDF 157) : I3 (br. 28) du
@@ -511,15 +490,11 @@ public:
     // Lignes de contrôle RS232 en ENTRÉE (vues sur le GPIP, actives BAS) :
     //   CTS = GPIP2, DCD = GPIP1, RI = GPIP6.
     // [B] Chacune passe par un récepteur 1489, inverseur : schémas 520ST, 1040ST, Mega ST, STE.
-    // Sur l'ST elles sont pilotées par un périphérique externe ; avec un connecteur
-    // de BOUCLAGE elles recopient les sorties RTS/DTR du PSG (cf. Machine). On lève
-    // aussi le canal MFP correspondant si la ligne s'active (le test série peut
-    // utiliser l'IRQ). true = ligne assertée (→ bit GPIP à 0).
-    // Le test série « lignes de contrôle » ENABLE le canal GPIP (RI/DCD/CTS) puis
-    // toggle la sortie (DTR/RTS) : l'EDGE sur l'entrée doit lever l'IRQ, sur le seul
-    // front choisi par l'AER (cf. gpipSetLine plus bas). Ces setters ne sont appelés que
-    // quand le connecteur est branché (cf. Machine, gardé par loopback()), donc jamais
-    // au boot où cela parasiterait le canal ACIA du clavier.
+    // Pilotées par un périphérique externe ; avec un connecteur de BOUCLAGE elles recopient les
+    // sorties RTS/DTR du PSG (cf. Machine). true = ligne assertée (→ bit GPIP à 0) ; le canal MFP
+    // n'est levé que sur le front choisi par l'AER (cf. gpipSetLine plus bas). Ces setters ne sont
+    // appelés que connecteur branché (cf. Machine, gardé par loopback()), donc jamais au boot où
+    // cela parasiterait le canal ACIA du clavier.
     // Ligne BUSY Centronics (GPIP0). `true` = imprimante PRÊTE, broche BASSE. Sous fixture de bouclage, recopie
     // (inversée) le bit7 du port parallèle (cf. Machine, test « Printer/Joystick »).
     // [B] BUSY est active HAUTE, rappel de 1 k (Spéc. ST 1986 § 5.3, PDF p. 18, p. 16), reliée à I0 sans inverseur
@@ -541,9 +516,7 @@ public:
     }
     // [B] MC68901 § 2.1.5 p. 2-3, § 4.2.2 p. 4-1 :
     // gpipSetLine (et non raise() direct) : il n'y a de front actif QUE dans le sens
-    // choisi par l'AER, et seulement si la ligne est en ENTRÉE. Lever le canal sur les
-    // DEUX fronts, comme le faisait ce code, donnait une IRQ sur la mauvaise transition
-    // à tout programme qui arme IERB bit1/2 puis bascule RTS/DTR sous --loopback.
+    // choisi par l'AER, et seulement si la ligne est en ENTRÉE.
     void setRs232Cts(bool a) { gpipSetLine(ctsLine_, a); }
     void setRs232Dcd(bool a) { gpipSetLine(dcdLine_, a); }
     void setRs232Ri (bool a) { gpipSetLine(riLine_, a); }   // cf. CTS/DCD : front selon l'AER
@@ -756,8 +729,8 @@ private:
     // Réévalue les IRQ GPIP front-déclenchées après un changement de GPIP/AER/DDR
     // (port MFP_GPIP_Update_Interrupt). État = GPIP ^ AER : sur une ligne en ENTRÉE
     // dont l'état bascule, on lève le canal si le front est ACTIF (AER == niveau GPIP).
-    // Cas réel : une écriture AER (ex. bset/bclr #0,$FFFA03 des démos « M »/« Realtime »)
-    // peut lever une IRQ alors même que la ligne d'entrée n'a pas bougé.
+    // Une écriture AER (ex. bset/bclr #0,$FFFA03 des démos « M »/« Realtime ») peut lever une IRQ alors même que la ligne
+    // d'entrée n'a pas bougé.
     void gpipUpdateInterrupt(uint8_t gpipOld, uint8_t gpipNew, uint8_t aerOld, uint8_t aerNew);
     void gpipUpdateInterruptAt(uint8_t gpipOld, uint8_t gpipNew, uint8_t aerOld, uint8_t aerNew, int64_t when);
 
@@ -774,7 +747,7 @@ private:
     }
 
     // Recalcule la config USART effective (cf. serialBaud) et la journalise au
-    // premier réglage / à chaque CHANGEMENT (boîte à hack : on VOIT la négociation).
+    // premier réglage / à chaque CHANGEMENT.
     void updateSerialConfig();
 
     // Période MFP convertie en unités internes de 1/256 cycle CPU, sans flottant.

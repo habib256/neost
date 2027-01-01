@@ -6,7 +6,7 @@
 //
 //  Loi du retard, en horloges de 16 MHz (processeur à 8 MHz : cf. stall). [A] Falcon030 de redpixel, Atari-Forum, août 2025,
 //  captures Saleae à 250 Méch/s (p484120, ID 7 : accès du CPU ; p484654, ID 15 : blitter en
-//  HOG), relues le 2026-12-28, docs/BUS_FALCON_MESURES.md § « Loi du retard ». Soit x la date
+//  HOG), docs/BUS_FALCON_MESURES.md § « Loi du retard ». Soit x la date
 //  de l'accès (AS↓) comptée depuis le RAS↓ de l'occupation, D sa durée :
 //    · −2 ≤ x < D : l'accès s'allonge de D − x, donc de D + 2 au plus ;
 //    · ailleurs, aucun retard. Un accès plus avancé se termine d'abord, puis l'occupation
@@ -50,7 +50,7 @@ constexpr int kRefreshClocks = 4;
 // D + 1 : [A] 81 % des 212 314 rafales isolées et 80 % des 38 963 rafraîchissements isolés de la capture ID 15,
 // D + 2 pour le reste. [F] C'est un majorant pour un accès isolé, dont le suivant vient plus tard.
 //
-// Processeur à 8 MHz (cycle de 8). [A] Même machine, captures ID 8 et 11 (p484120, p484176), relues le 2026-12-28,
+// Processeur à 8 MHz (cycle de 8). [A] Même machine, captures ID 8 et 11 (p484120, p484176),
 // ~5 300 rafales de 17, 2 700 de 7 et 10 400 rafraîchissements isolés par capture : même loi avec une horloge d'avance de
 // plus, arrondie à l'horloge de 8 MHz inférieure, sans exception. Passé trois horloges d'avance, le RAS↓ est reporté à
 // 10 horloges au moins après l'AS↓, et l'accès enchaîné attend D.

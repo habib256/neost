@@ -9,9 +9,6 @@
 //  Modèle temporel (cf. Machine) : 68000 ~8 MHz, 512 cycles/ligne, 313 lignes
 //  PAL ≈ 50 Hz. Le Timer C du MFP (200 Hz) débloque l'accueil EmuTOS.
 //
-//  Ce fichier a compté 5 100 lignes (chantier A9, 2026-08-30). Ce qu'il en reste
-//  est la seule chose qu'un point d'entrée doive dire : dans quel ordre.
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "gui/App.hpp"

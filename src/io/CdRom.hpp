@@ -1,14 +1,11 @@
-// =============================================================================
 //  CdRom.hpp — Lecteur de CD-ROM (jeu de commandes MMC), commun à l'ATAPI et au SCSI.
 //
-//  Le lecteur reçoit un bloc de commande (paquet ATAPI de 12 octets ou CDB SCSI de 6, 10
-//  ou 12 octets), l'exécute sur une image de disque (io/CdImage : `.iso`, ou `.cue` avec ses
-//  pistes de données et audio, lecture seule) et rend un statut, une phase de données et un
-//  sense. Le transport l'entoure :
-//    - ATAPI : io/FalconIde (port IDE du Falcon030, commande PACKET A0h) ;
-//    - SCSI  : io/Ncr5380 (bus SCSI du TT030 et du Falcon030, cible de type 5).
-//  Les octets de la phase DATA IN se tirent un par un (dataIn) : une lecture de 64 Ki blocs
-//  ne passe jamais par un tampon de 128 Mio, le bloc courant seul est lu dans l'image.
+//  Exécute un bloc de commande (paquet ATAPI de 12 octets, CDB SCSI de 6, 10 ou 12 octets)
+//  sur une image en lecture seule (io/CdImage : `.iso` ou `.cue`) et rend statut, phase de
+//  données et sense. Transports : io/FalconIde (ATAPI, commande PACKET A0h) et io/Ncr5380
+//  (SCSI du TT030 et du Falcon030, cible de type 5).
+//  DATA IN se tire octet par octet (dataIn) : seul le bloc courant est lu dans l'image,
+//  jamais un tampon de 128 Mio pour 64 Ki blocs.
 //
 //  Lecture audio (PLAY AUDIO, PAUSE/RESUME, STOP) : la position avance avec le temps de la
 //  machine, 75 secteurs par seconde, sans événement du Scheduler : elle se calcule à la date
@@ -35,7 +32,6 @@
 //      de READ TOC y manquent (« FIXME », ide.c:1796 et 1812) ; aucun son de CD.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include "io/CdImage.hpp"
 

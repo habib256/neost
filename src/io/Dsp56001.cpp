@@ -203,9 +203,7 @@ constexpr uint32_t kFalconResetMode = 1;
 
 }  // namespace
 
-// =============================================================================
-//  Reset
-// =============================================================================
+// ---- Reset ----
 
 // [F] Contenu des RAM à la mise sous tension : indéterminé sur le silicium (SRAM).
 // À mesurer sur Falcon : lire X/Y externes avant toute écriture DSP après dix
@@ -323,9 +321,7 @@ void Dsp56001::Core::leaveReset() {
     S.run = uint8_t(Run::Normal);
 }
 
-// =============================================================================
-//  Exécution
-// =============================================================================
+// ---- Exécution ----
 
 // Un pas : une instruction en état normal, le réveil d'un WAIT, sinon rien.
 // Rend les cycles consommés (0 = rien à exécuter).
@@ -358,8 +354,8 @@ unsigned Dsp56001::Core::stepOne() {
             const auto before = S.interrupt_pipeline_count;
             dsp_postexecute_interrupts();               // 5 → 4, puis saut au vecteur
             // Sous REP (WAIT cible d'un REP, interruption déjà armée), l'appel rend la main
-            // sans rien avancer : la boucle ne finissait jamais et gelait l'émulateur. Le
-            // préchargement reprend alors aux instructions suivantes, comme hors de WAIT.
+            // sans rien avancer : sortir, sinon boucle sans fin. Le préchargement
+            // reprend aux instructions suivantes, comme hors de WAIT.
             if (S.interrupt_pipeline_count == before) break;
         }
         // [F] Durée de la sortie de WAIT : la fig. 8-15 la dit variable ; deux cycles.
@@ -469,8 +465,7 @@ void Dsp56001::Core::dsp56k_execute_instruction()
 		   externally ») ; tableau A-14 note 1, « wio = external I/O memory access wait
 		   states » : un accès à Y:$FFC0-$FFFF paie wio et compte comme un accès externe.
 		   [B] Schéma rév. A, feuille 13 : ni DS ni A15 ne vont aux SRAM, A14 y est remplacé
-		   par X/Y hors de P ; déduit : Y:$FFC0-$FFFF y tombe sur Y:$3FC0-$3FFF, ce que fait NeoST depuis
-		   le 2026-12-26. TOS 4.04
+		   par X/Y hors de P ; déduit : Y:$FFC0-$FFFF y tombe sur Y:$3FC0-$3FFF, ce que fait NeoST. TOS 4.04
 		   met BCR à 0 dans ses chargeurs ([C] cinq « movep #0,x:$fffe », 08F4BE 000000,
 		   de $E4AA99 à $E4ABC5) : seul un programme qui écrit BCR, ou qui tourne avant ce
 		   chargeur (Dsp_ExecBoot), le voit. Hatari n'en tient pas compte. */
@@ -499,8 +494,6 @@ void Dsp56001::Core::dsp56k_execute_instruction()
 	if (S.loop_rep) {
 		dsp_postexecute_update_pc();
 	} else {
-		/* Hors REP : la suite de dsp_postexecute_update_pc(), en ligne. Seule la
-		   dernière instruction d'une boucle DO appelle le traitement hors ligne. */
 		S.pc += S.cur_inst_len;
 		if ((S.registers[DSP_REG_SR] & (1<<DSP_SR_LF)) &&
 		    S.pc == S.registers[DSP_REG_LA] + 1) {
@@ -1632,7 +1625,7 @@ void Dsp56001::Core::ssiResetFlags()
 // [B] UM § 11.3.2.3.5 p. 11-83 : « TUE is also cleared by reading the SSISR with TUE set,
 // followed by writing TX or TSR » ; § 11.3.2.3.6 p. 11-83 : « ROE is also cleared by
 // reading the SSISR with ROE set, followed by reading the RX » ; § 11.3.6 p. 11-92/93
-// (PDF 360-361), même texte ; relu le 2026-12-05 avec § 11.3.2.3.5-6 p. 11-82/83 et le tableau
+// (PDF 360-361), même texte ; § 11.3.2.3.5-6 p. 11-82/83 et tableau
 // 11-8 p. 11-89 : rien sur un accès intercalé. [F] Un autre accès entre les deux moitiés
 // rompt-il la séquence ? NeoST la garde jusqu'à la seconde moitié (comme l'effacement de
 // OR/PE/FE du SCI, Dsp56001Sci.cpp). Sonde dsp.ssi_clear_sequence_interrupted : un autre
@@ -1788,8 +1781,8 @@ void Dsp56001::Core::dsp_core_ssi_Receive_SC0()
 		}
 	} else {
 		/* NeoST : récepteur coupé (RE = 0) ou en attente de trame (mode réseau). [B] UM
-		   § 11.3.2.2.13 p. 11-80 (PDF 348) : « the receiver will be disabled by inhibiting
-		   data transfer into RX » ; RDF n'est posé que par ce transfert (§ 11.3.2.3.8) :
+		   § 11.3.2.2.13 p. 11-80 (PDF 348), cité plus haut : le transfert vers RX est inhibé ;
+		   RDF n'est posé que par ce transfert (§ 11.3.2.3.8) :
 		   RX, RDF et ROE ne bougent pas. La note « RE does not inhibit RDF or receiver
 		   interrupts » se lit comme : effacer RE n'efface ni RDF ni la demande en cours.
 		   [D] Hatari dsp_core.c:773-777 @ 36a8acf0 met RX à 0 et pose RDF : non retenu.
@@ -1892,15 +1885,14 @@ void Dsp56001::Core::dsp_core_ssi_Receive_SCK()
 		   underrun ». « Pas de donnée nouvelle » = TDE encore posé : ni TX ni TSR écrits
 		   depuis le transfert précédent. TX n'a pas bougé : `value` est le mot précédent.
 		   Juste après un créneau désactivé par TSR, c'est encore TX qui repart : TSR n'écrit
-		   pas TX ([B] § 11.3.2.3.13 p. 11-84 : « TSR is effectively a null data register […]
-		   behaves like an alternative transmit data register, except that […] the transmit
-		   data pin is in the high-impedance state for that time slot ») et le mot réémis est
+		   pas TX ([B] § 11.3.2.3.13 p. 11-84 : « TSR is effectively a null data register », suite
+		   citée dans dsp_core_ssi_writeTSR) et le mot réémis est
 		   « still present in the TX » (§ 11.3.2.3.5).
 		   Mode à la demande, sans donnée : § 11.3.7.4.1 p. 11-127/128 (PDF 395-396) : « Data
 		   transmission that is data driven is enabled by writing data into TX […] transmit
 		   and receive underruns are impossible for on-demand transmission and are
 		   disabled » : rien ne part, STD reste en haute impédance (kSsiHighZ, lue 0 par la
-		   matrice), TDE reste posé. Avant le 2026-12-05, NeoST réémettait TX.
+		   matrice), TDE reste posé.
 		   [F] Le même paragraphe exige une synchro d'émission interne (« requires that the
 		   transmit frame sync be internal (output) ») ; sur le Falcon la matrice tient SC2 :
 		   configuration hors du manuel, créneaux de la matrice gardés. Sonde
@@ -2108,9 +2100,7 @@ void Dsp56001::Core::dsp_core_ssi_configure(uint32_t address, uint32_t value)
 	ssiIntSchedule();
 }
 
-// =============================================================================
-//  Interface publique
-// =============================================================================
+// ---- Interface publique ----
 
 Dsp56001::Dsp56001() : core_(std::make_unique<Core>()) {
     if (const char* e = neost::env::get("NEOST_DSP_TRACE")) {

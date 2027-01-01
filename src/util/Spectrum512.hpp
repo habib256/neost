@@ -1,4 +1,3 @@
-// =============================================================================
 //  Spectrum512.hpp — Convertir une image RVB en Spectrum 512 (48 couleurs par ligne).
 //
 //  Le format : 320 × 199 pixels utiles, quatre plans de bits, et trois palettes de
@@ -11,16 +10,11 @@
 //  Un afficheur qui recharge les registres à d'autres instants fournit sa propre
 //  table (SlotTable) ; une entrée −1 interdit un index à une position donnée.
 //
-//  Conversion, ligne par ligne :
-//   1. chaque pixel (avec la moitié de l'erreur reçue de la ligne précédente) est
-//      remplacé par les sommets du tétraèdre de la grille ST ou STE qui le
-//      contient, pondérés : ce sont les teintes que la diffusion devra mélanger ;
-//   2. k-moyennes pondérées sur ces sommets, sous la contrainte de position, avec
-//      plus de poids aux aplats qu'aux détails (une erreur s'y voit davantage) ;
-//   3. continuité : un registre garde la couleur de la ligne précédente tant que
-//      la changer gagne peu (pas de rayures, palettes plus faciles à stocker) ;
-//   4. diffusion d'erreur serpentine (Floyd et Steinberg) réglable, freinée sur la
-//      teinte pour ne pas semer de points colorés sur les gris.
+//  Conversion, ligne par ligne (détail à chaque étape dans Spectrum512.cpp) :
+//  sommets du tétraèdre de la grille ST ou STE de chaque pixel (avec la moitié de
+//  l'erreur reçue de la ligne précédente), k-moyennes pondérées sous la contrainte
+//  de position, continuité avec la ligne précédente, puis diffusion d'erreur
+//  serpentine (Floyd et Steinberg) freinée sur la teinte.
 //  Tout le calcul est entier : même entrée, même sortie, quel que soit le
 //  compilateur (le disque de la démo en dépend).
 //
@@ -31,7 +25,6 @@
 //  Logique pure, sans GUI ni cœur. Testée par neost-selftest (tests/spectrum512_logic.cpp).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <array>
 #include <cstddef>

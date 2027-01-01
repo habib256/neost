@@ -133,9 +133,8 @@ void MidiAcia::write8(uint32_t addr, uint8_t v) {
         }
         txEnableInt_ = ((v & 0x60) == 0x20);
         // ⚠ Changer les bits d'émission ne remet PAS l'émetteur au repos : seul le
-        // master reset le fait. L'ancien « TIE coupé → tdre_ = true » rendait
-        // l'émetteur instantanément prêt à chaque écriture du CR, ce qui annulait
-        // le temps de transmission pour tout pilote retouchant le CR entre octets.
+        // master reset le fait. Sinon le temps de transmission s'annule pour tout
+        // pilote retouchant le CR entre octets.
         // acia.c MasterReset : efface RDRF/OVRN et la perte pendante,
         // abandonne le registre à décalage, mais conserve RDR.
         if ((v & 0x03) == 0x03) {
@@ -264,9 +263,7 @@ void MidiAcia::receiveExternal(uint8_t b) {
     pushRx(b);                       // octet de l'anneau MIDI → MIDI IN
 }
 
-// -----------------------------------------------------------------------------
-//  Source hôte cadencée sur l'horloge série (appareil MIDI branché sur la machine)
-// -----------------------------------------------------------------------------
+// Source hôte cadencée sur l'horloge série (appareil MIDI branché sur la machine).
 void MidiAcia::setRxSource(std::function<bool(uint8_t&)> fn) {
     rxSource_ = std::move(fn);
     if (rxSource_) armRxPace();
@@ -287,8 +284,7 @@ void MidiAcia::onRxPace() {
     if (!rxSource_) return;          // débranché entre l'armement et l'échéance
     uint8_t b = 0;
     // pushRx applique la règle du 6850 : récepteur plein → c'est le NOUVEL octet qui
-    // tombe. C'est l'overrun du MATÉRIEL, et il est désormais au bon endroit — l'hôte
-    // ne retient plus rien pour l'éviter, il livre au débit du câble.
+    // tombe. C'est l'overrun du MATÉRIEL : l'hôte ne retient rien, il livre au débit du câble.
     const int64_t due = sched_ ? sched_->firingDue() : -1;
     if (rxSource_(b)) pushRx(b, due >= 0 ? due : (sched_ ? sched_->liveNow() : 0));
     // CycInt_AddRelativeInterrupt conserve PendingCyclesOver : le retard du

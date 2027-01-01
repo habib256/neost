@@ -1,4 +1,3 @@
-// =============================================================================
 //  Fdc.hpp — WD1772 (contrôleur disquette) + contrôleur DMA de l'Atari ST.
 //
 //  Le CPU n'accède jamais directement au WD1772 : tout passe par le DMA
@@ -17,13 +16,12 @@
 //  ([B] WD177X-00 p. 1-7 : 6 tours), le chargement de tête ([B] p. 1-6 : 15 ms
 //  sur 1772), la latence rotationnelle par secteur, le transfert DMA octet par
 //  octet (FIFO 16 o) et l'INTRQ datée. Le débit MFM réel ([B] p. 1-1 : 250 kbit/s,
-//  soit 256 cyc/octet à 8 MHz) et le spin-up débloquent les jeux à track-loader
-//  maison (Arkanoid…). Référence d'implémentation, PAS vérité matérielle :
+//  soit 256 cyc/octet à 8 MHz) et le spin-up servent les track-loaders maison (Arkanoid…).
+//  Référence d'implémentation, PAS vérité matérielle :
 //  [D] Hatari fdc.c @ f0736b24 ; la fiche prime (références et empreinte en tête de
 //  Fdc.cpp, écarts connus marqués « ⚠ [B] » sur place).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <cstdint>
 #include <functional>
@@ -44,10 +42,8 @@ class YM2149;
 class Mfp;
 class Ncr5380;
 
-// Événements sonores « mécaniques » du lecteur (purement cosmétiques). Le cœur
-// ne fait que les SIGNALER ; c'est le frontend qui joue les échantillons WAV
-// (miniaudio côté GUI, Web Audio côté WASM) — cf. roms/drivesound/. Ainsi
-// neost_core reste sans aucune dépendance audio.
+// Événements sonores « mécaniques » du lecteur (cosmétiques). Le cœur les SIGNALE, le
+// frontend joue les échantillons (cf. roms/drivesound/) : neost_core reste sans audio.
 enum class FdcSound {
     MotorOn,   // accès disque → moteur énergisé (boucle ronron + spin-up si arrêté)
     Step,      // un pas de tête (STEP) → « clic »
@@ -110,16 +106,12 @@ public:
     // Un appel par VBL réelle, indépendamment de la durée de la trame.
     void onVbl() { if (vblCounter_ < INT64_MAX - 36) ++vblCounter_; }
 
-    // A14 — écriture HÔTE des images disquette (write-through). ON par défaut :
-    // NeoST persiste chaque secteur écrit au fil de l'eau, ce qui est le bon
-    // comportement pour un utilisateur (une coupure ne perd pas la sauvegarde du
-    // jeu). C'est en revanche un PIÈGE pour les campagnes de test : deux images
-    // SUIVIES PAR GIT ont été modifiées dans l'arbre par des runs (Eliminator le
-    // 2026-08-25, disks/diskA.st par le test F du diagnostic le 2026-08-27).
-    // Coupé (--disk-ro), la machine invitée ne voit AUCUNE différence — les
-    // écritures vont toujours dans dk.image, donc les relectures les voient — et
-    // seul le fichier hôte est épargné. Ce n'est PAS une protection en écriture
-    // (dk.writeProtect), qui elle changerait ce que le programme observe.
+    // Écriture HÔTE des images disquette (write-through), ON par défaut : chaque secteur
+    // écrit est persisté au fil de l'eau. PIÈGE pour les campagnes de test : un run
+    // modifie une image SUIVIE PAR GIT. Coupé (--disk-ro), la machine invitée ne voit
+    // AUCUNE différence — les écritures vont toujours dans dk.image, donc les relectures
+    // les voient — et seul le fichier hôte est épargné. Ce n'est PAS une protection en
+    // écriture (dk.writeProtect), qui elle changerait ce que le programme observe.
     void setHostWriteBack(bool on) { hostWriteBack_ = on; }
     bool hostWriteBack() const { return hostWriteBack_; }
     // Languette de protection forcée sur les DEUX lecteurs, quels que soient les droits du
@@ -325,15 +317,11 @@ public:
     // la puce et son registre d'état, sans détailler TR, SR ni DR.
     void    reset(bool cold);
 
-    // Sauvegarde/restauration de l'état RUNTIME du contrôleur (WD1772 + DMA).
-    // Méthode SYMÉTRIQUE (même code save/load, cf. StateArchive). Inline pour
-    // l'accès aux membres privés. Ne sérialise PAS le CONTENU des images disque
-    // (drive_[].image, ->stx, path, géométrie, wd1772Path) : ils sont rechargés
-    // depuis le fichier .st/.stx, pas depuis la save-state. On sérialise en
-    // revanche la POSITION physique de la tête et l'état de transition (Mediach)
-    // de chaque lecteur, plus tous les registres/état DMA/FIFO/rotation. Le
-    // contrôleur ACSI (acsi_) et les liaisons (bus_/psg_/mfp_/sched_/soundSink_)
-    // sont hors périmètre.
+    // État RUNTIME du contrôleur (WD1772 + DMA), méthode SYMÉTRIQUE (cf. StateArchive).
+    // Ne sérialise PAS le CONTENU des images (drive_[].image, ->stx, path, géométrie,
+    // wd1772Path), rechargé depuis le fichier. Sérialise la POSITION physique de la tête
+    // et la transition (Mediach) de chaque lecteur, les registres et l'état
+    // DMA/FIFO/rotation. Les liaisons (bus_/psg_/mfp_/sched_/soundSink_) sont hors périmètre.
     void serialize(StateArchive& ar, bool tt = false, bool doubleFifo = true) {
         if (tt) ar(ttDiskChanged_);
         ar(vblCounter_);
@@ -396,10 +384,9 @@ public:
         ar(stxNextSector_);
         // ⚠ Borne BASSE indispensable : les trois sites STX (readSectorStx,
         // writeSectorStx, readAddressStx) ne testent que `>= sectorsCountView()`.
-        // Négatif, l'index indexait AVANT le vecteur — lecture hors bornes, et
-        // ÉCRITURE pour writeSectorStx (sec.saveIndex). Chez Hatari le champ
-        // homologue est un uint8_t, donc structurellement positif ; NeoST l'a
-        // élargi en int sans reposer la borne.
+        // Négatif, l'index pointerait AVANT le vecteur — lecture hors bornes, et
+        // ÉCRITURE pour writeSectorStx (sec.saveIndex). Chez Hatari le champ homologue
+        // est un uint8_t ; ici un int.
         ar.check(stxNextSector_ >= 0 && unsigned(stxNextSector_) < 256 * StxImage::kMaxCaptureTurns);
 
         // --- Modèle rotationnel (impulsion d'index + PRNG de phase) ---
@@ -457,7 +444,7 @@ public:
 
     // Relit lecteur/face depuis le port A du PSG ; au CHANGEMENT de lecteur, réinitialise
     // la référence d'index du modèle rotationnel (port de FDC_SetDriveSide, fdc.c).
-    // PUBLIC (et non plus privé) parce que le PSG doit POUSSER : Hatari appelle
+    // PUBLIC parce que le PSG doit POUSSER : Hatari appelle
     // FDC_SetDriveSide depuis l'écriture du port A ([D] psg.c:419-420 @ f0736b24), et NeoST fait de même
     // via Machine (setPortASink). Sans cette poussée, un programme qui écrit sa commande
     // FDC AVANT de sélectionner le lecteur reste bloqué avec driveSel_ = -1 — cf. D-PSG.

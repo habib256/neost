@@ -21,132 +21,69 @@
 #include <cstring>
 #include <cstdlib>
 
-// Décalage d'alignement pixel↔couleur du re-rendu spec512, en cycles (8 MHz).
-// Port de l'alignement d'Hatari (spec512.c Spec512_StartScanLine) : avant de tracer
-// le 1ᵉʳ pixel affiché, Hatari fait avancer ScanLineCycleCount de (LineStartCycle/4 + 7)
-// périodes de 4 cycles, soit LineStartCycle + 28 — le « +7 » étant le décalage
-// pipeline du shifter documenté (« [NP] '7' is required to align pixels and colors »).
-// Une écriture à la position-ligne L apparaît donc au pixel (L − LineStartCycle − 28).
-// Côté NeoST, Moira date l'écriture au DÉBUT du cycle bus (~4 cyc avant la convention
-// Hatari instr_end−8). Indissociable de applyShifterBusAlignment (sans le recalage des
-// wait states bus, la position dérive de −2 cyc/ligne).
-// **−25 (2026-07-03) = modèle spec512.c EXACT.** Hatari stocke la position d'écriture
-// 4-alignée (bus) et l'applique par CELLULES de 4 cycles : premier pixel affecté =
-// cyc_hatari − 84 (50 Hz : pré-spans (56−0)/4 + 7 = 21 → count 84 au 1ᵉʳ pixel visible,
-// cf. Spec512_StartScanLine). Les écritures NeoST étant TOUTES ≡2 mod 4 (syncCpuBus,
-// convention −2 vs Hatari), −25 place le front à c = w−82 = (w+2)−84 ≡ 0 mod 4 —
-// quantification de cellule REPRODUITE par le seul offset, sans code de plus.
-// VALIDÉ : diaporama étalon spectrum_512_auto_diapo — les **10** images du cycle à
-// **0 px** vs oracle Hatari fastfdc aligné trame-à-trame (l'ancien −23 laissait
-// 350/23/415/666/15/6 px sur 6 des 10 : marges d'index serrées autour des fronts ;
-// les traces NEOST_SPEC512_TRACE ↔ TRACE_VIDEO_COLOR matchaient déjà à Δ=+2 constant
-// sur les 9552 écritures/trame → seule la règle de quantification différait).
+// Décalage d'alignement pixel↔couleur du re-rendu spec512, en cycles (8 MHz). Port de spec512.c
+// (Spec512_StartScanLine) : avant le 1ᵉʳ pixel affiché, Hatari avance ScanLineCycleCount de
+// (LineStartCycle/4 + 7) périodes de 4 cycles, soit LineStartCycle + 28 — le « +7 » est le décalage
+// pipeline du shifter (« [NP] '7' is required to align pixels and colors »). Une écriture à la
+// position-ligne L apparaît donc au pixel (L − LineStartCycle − 28). Moira date l'écriture au DÉBUT
+// du cycle bus (~4 cyc avant la convention Hatari instr_end−8).
+// Hatari stocke la position d'écriture 4-alignée (bus) et l'applique par CELLULES de 4 cycles :
+// premier pixel affecté = cyc_hatari − 84 (50 Hz : pré-spans (56−0)/4 + 7 = 21 → count 84 au 1ᵉʳ
+// pixel visible). Les écritures NeoST étant TOUTES ≡2 mod 4 (syncCpuBus, convention −2 vs Hatari),
+// −25 place le front à c = w−82 = (w+2)−84 ≡ 0 mod 4 : la quantification de cellule vient du seul
+// offset. Indissociable de applyShifterBusAlignment (sans le recalage des wait states bus, la
+// position dérive de −2 cyc/ligne).
+// Étalon : diaporama spectrum_512_auto_diapo, les 10 images à 0 px de l'oracle Hatari fastfdc ;
+// traces NEOST_SPEC512_TRACE ↔ TRACE_VIDEO_COLOR à Δ=+2 constant sur les 9552 écritures/trame.
 static constexpr int kSpec512AlignCyc = -25;
 
-// Lecture d'un verrou d'environnement booléen, avec la MÊME règle partout :
-// variable absente → défaut, sinon « 0 » (ou toute valeur nulle) = OFF. Les trois
-// sites NEOST_LINELEN de ce fichier testaient la seule PRÉSENCE de la variable,
-// alors que Machine.cpp lit sa valeur : NEOST_LINELEN=0, censé désactiver le
-// mécanisme pour l'A/B, désactivait la moitié Machine et ACTIVAIT la moitié
-// Shifter — l'A/B mesurait donc un hybride jamais validé.
-
-// A16 (2026-08-27) — le tranchage du verrou NEOST_LINELEN, instruit par la mesure.
-// Historique : jusqu'au 2026-07-08 tous les sites (Machine + Shifter) partageaient
-// UNE variable, OFF par défaut. Le tranchage WS3 (45f9a65) a basculé le défaut à ON
-// côté Machine SEULEMENT — les quatre sites de ce fichier sont restés OFF, et la
-// production exécute depuis un couple Machine-ON/Shifter-OFF… qui est en réalité LA
-// configuration validée par la suite (étalons TOUS OK, avant comme aujourd'hui).
-// Tenté le 2026-08-27 : unifier le défaut à ON → le glue-selftest SEGFAULTE
-// (SIGSEGV, reproduit aussi sur le code d'avant avec NEOST_LINELEN=1 — la recette
-// d'A/B documentée crashait donc déjà). Les deux moitiés sont DEUX fonctionnalités :
-//  · NEOST_LINELEN (défaut ON, =0 pour l'A/B) — le canal HBL_Pos/nCyclesPerLine
-//    côté Machine, validé WS3. Lecteur unique : lineLenEnv(), partagé avec
-//    Machine.cpp (lineLenOn_).
-//  · NEOST_LINELEN_ATTR (défaut ON depuis le 2026-09-01) — l'ATTRIBUTION à la
-//    grille réelle des débuts de ligne (glue_.lineStart) côté Shifter : le chantier
-//    V3, CLOS à l'oracle (cf. la fin de ce bandeau). =0 rétablit la grille fixe
-//    frameCycle/512 pour un A/B — et fait rougir l'étalon freq_switch.
-// Séparer les variables ferme le piège : poser NEOST_LINELEN=1 pour un A/B
-// n'arme plus silencieusement un chemin expérimental non validé.
-//
-// A16b (2026-08-28) — le SEGFAULT est corrigé, et la cause n'était pas dans le
-// selftest. L'hypothèse portée au TODO (« glue_.lineStart vraisemblablement vide ou
-// désynchronisé ») est CONFIRMÉE à la ligne près par ASan+UBSan :
-//     runtime error: reference binding to null pointer of type 'long long'
-//     AddressSanitizer: SEGV on unknown address 0x000000000000 (READ)
-//       #0 Shifter::liveGlueCatchUp(int)   Shifter.cpp:537
-//       #1 Shifter::liveLineDisplayed(int) Shifter.cpp:1259
-//       #2 Shifter::glueSelfTest()         Shifter.cpp:2219
-// glue_.lineStart était VIDE — donc data() == nullptr — parce que seul beginFrame()
-// le dimensionnait, et que glue_.replayGlue() redimensionnait glue_.lines SEUL. Le
-// glue-selftest appelle glue_.replayGlue() sans beginFrame() : il tombait dessus à coup
-// sûr. Mais le même trou existait EN PRODUCTION, silencieusement, pour une trame
-// dont lpf change en cours de route — cas que le commentaire de Shifter::serialize
-// admet explicitement. Le correctif tient l'invariant dans replayGlue (cf. la note
-// A16b là-bas) ; l'auto-test `glue_selftest_attr` du manifeste le garde armé.
-// V3 CLOS le 2026-09-01. Le « vert avec le verrou armé » ne prouvait rien, et pour
-// une raison qu'on ne soupçonnait pas : le verrou NE FAISAIT RIEN. Sous
-// NEOST_LINELEN_ATTR la longueur de ligne retombait à cpl à chaque ligne et n'était
-// corrigée que par un Freq_match tombant SUR la ligne — 140 lignes de 60 Hz sans
-// écriture restaient à 512, la grille réelle ne dérivait jamais. Exhibiteur construit
-// exprès (tools/make_freqswitch_test.py, étalon `freq_switch`) : plage de 140 lignes
-// 60 Hz (dérive 560 cyc) puis bascules alternées. Trace `video_sync` d'Hatari contre
-// `[attr]` (NEOST_VARLINE_TRACE) : avec la longueur de base posée par l'état freq/res
-// au début de ligne (glueLineLenFor, ≙ Video_StartHBL → nCyclesPerLine), NeoST
-// attribue les 18 écritures de la trame à la MÊME ligne et au MÊME cycle qu'Hatari
-// (169/336 174/268 … 242/508 247/468) ; la grille fixe en manque 17 sur 18, d'une à
-// deux lignes. Palier pixel entier à 0 px avec le canal armé : rien d'existant ne
-// bouge, seul l'exhibiteur le voit — c'est ce qu'il fallait prouver.
+// NEOST_LINELEN (défaut ON, =0 pour l'A/B) : canal HBL_Pos/nCyclesPerLine côté Machine. Lecteur
+// unique, partagé avec Machine.cpp (lineLenOn_) ; règle d'envFlag : variable absente → défaut,
+// « 0 » (ou toute valeur nulle) = OFF.
+// NEOST_LINELEN_ATTR (défaut ON, lineLenAttrEnv) est un AUTRE verrou : l'attribution des écritures à
+// la grille réelle des débuts de ligne (glue_.lineStart) côté Shifter, avec la longueur de base
+// posée par l'état freq/res au début de ligne (glueLineLenFor, ≙ Video_StartHBL → nCyclesPerLine).
+// =0 rétablit la grille fixe frameCycle/512 pour un A/B — et fait rougir l'étalon `freq_switch`
+// (tools/make_freqswitch_test.py : 140 lignes 60 Hz, dérive 560 cyc, puis bascules alternées ; la
+// grille fixe y manque 17 écritures sur 18 face à la trace `video_sync` d'Hatari, la grille réelle
+// les attribue toutes à la même ligne et au même cycle — trace `[attr]`, NEOST_VARLINE_TRACE).
+// ⚠ glue_.lineStart doit garder la taille de glue_.lines (cf. replayGlue et Shifter::serialize) :
+// replayGlue redimensionne glue_.lines sans beginFrame (glue-selftest, trame dont lpf change en
+// cours de route).
 bool Shifter::lineLenEnv() {
     static const bool on = envFlag("NEOST_LINELEN", true);
     return on;
 }
 
 
-// Seuil de détection « image spec512 » : nombre d'écritures palette MOT par trame
-// à partir duquel on bascule sur le re-rendu intra-ligne. **1 = le défaut Hatari**
-// ([D] configuration.c:769 @ f0736b24 nSpec512Threshold = 1 ; [D] spec512.c:222 @ f0736b24 compare en >=) : la
-// PREMIÈRE écriture palette de la trame suffit — toute trame qui touche la palette
-// est rendue palette-par-pixel, datation −25/alignement bus compris. C'est ce qui
-// rend l'écriture palette mid-ligne byte-exacte face à l'oracle même HORS image
-// Spectrum 512 (banc poll : bascule de couleur à x=49..61 selon le cycle d'écriture,
-// l'ancien seuil 512 laissait ces trames au rendu ligne-à-ligne → bascule figée au
-// début d'aire active, ~1330 px/trame de résidu). L'ancien seuil élevé (512 mots,
-// « ne jamais toucher les trames ordinaires ») divergeait de Hatari par principe.
+// Seuil de détection « image spec512 » : nombre d'écritures palette MOT par trame à partir duquel on
+// bascule sur le re-rendu intra-ligne. **1 = le défaut Hatari** ([D] configuration.c:769 @ f0736b24
+// nSpec512Threshold = 1 ; [D] spec512.c:222 @ f0736b24 compare en >=) : toute trame qui touche la
+// palette est rendue palette-par-pixel, datation −25/alignement bus compris — une écriture palette
+// mid-ligne reste byte-exacte face à l'oracle même HORS image Spectrum 512 (banc poll : bascule de
+// couleur à x=49..61 selon le cycle d'écriture).
 static constexpr int kSpec512Threshold = 1;
 
-// Correction de datation de la LECTURE du compteur vidéo $FF8205/07/09, en cycles.
-// Pendant côté lecture de kSpec512AlignCyc (qui aligne les ÉCRITURES). Port du modèle
-// Hatari Video_CalculateAddress : Hatari date la lecture PLUS TÔT que le cycle de bus
-// brut — FrameCycles = Video_GetCyclesSinceVbl_OnReadAccess() − 8 (le « magic 8 »),
-// plus l'offset « read effective N cyc avant la fin de l'instruction » (cycles.c,
-// Cycles_GetInternalCycleOnReadAccess). NeoST échantillonne au cycle de lecture brut de
-// Moira (liveNow) → 2 cyc trop tard. Sans correction, la valeur tombe PILE sur la
-// frontière de cellule-mot de la quantification (X−lineStart)>>1 &~1 (granularité 4 cyc) :
-// les démos spec512 à auto-synchro (BEE512…) qui lisent $FF8209 puis sautent dans un
-// nop-slide calculé atterrissent ±4 cyc une trame sur deux → image STATIQUE qui clignote
-// à 25 Hz (~1418 px/trame). −2 cyc recentre la lecture dans la cellule. Valeur EXACTE
-// (pas un simple ≡2 mod 4 anti-flicker) calée sur l'oracle Hatari (TRACE_VIDEO_COLOR) :
-// 1ʳᵉ écriture palette ligne 64 datée cyc=80 stable côté Hatari ; NeoST sans correction
-// oscille 76↔80, avec −2 se verrouille sur 80 (= Hatari). Flicker plein-diaporama
-// (BEE512/sun/PLANET/ANIMAL, fenêtre 540..1010) : 111 paires → 0.
-// Datation des LECTURES du compteur vidéo $FF8205/07/09 — VALEUR FIDÈLE
-// THÉORIQUE **−6** (2026-07-03) = la dérivation « fin d'accès − 8 » de
-// Video_CalculateAddrees (doc convergence §8, cible #1). L'ancien −14
-// « calibré à l'oracle » (2026-07-02, banc poll) était CO-CALIBRÉ avec
-// l'ancienne datation write (−6) autour d'un résidu commun de +8 : les DEUX
-// datations ont été ramenées ENSEMBLE (+8 chacune) à leurs valeurs fidèles
-// de la table §8 (read −6, write +2). Mesure décisive (menu robot Cuddly,
-// oracle video_addr + cpu_disasm) : chemin CPU inter-trame et ancre VBL
-// IDENTIQUES à Hatari, mais valeur $8209 lue 4-6 octets PLUS PETITE au même
-// instant → la sortie du synchroniseur (pc=f264, octet bas > $40 en SIGNÉ)
-// glissait de L34 à L36 ~1 trame/10 → clignotement vertical bistable.
-// Validé ENSEMBLE : Cuddly 250/250 verrouillées (225/250 avant), EL top-trick
-// 40/40, LX titre propre, SHO byte-identique, étalons 19/19 + TOUS OK.
-// NEOST_VC_OFF ajuste pour le diagnostic/A/B (−8 → ancien −14).
+// Datation de la LECTURE du compteur vidéo $FF8205/07/09 (kVideoCounterReadOffsetCyc,
+// ShifterInternal.hpp), pendant côté lecture de kSpec512AlignCyc. Port de Video_CalculateAddress :
+// FrameCycles = Video_GetCyclesSinceVbl_OnReadAccess() − 8 (le « magic 8 »), plus l'offset « read
+// effective N cyc avant la fin de l'instruction » (cycles.c, Cycles_GetInternalCycleOnReadAccess) ;
+// NeoST échantillonne au cycle de lecture brut de Moira (liveNow). Valeur fidèle : **−6** (« fin
+// d'accès − 8 »), à ne bouger QU'ENSEMBLE avec la datation des écritures (+2) : les deux sont
+// calibrées par paire (docs/MOIRA_WINUAE_CONVERGENCE.md § 8, cibles #1 et #2).
+// Mal datée, la lecture tombe sur la frontière de cellule-mot de la quantification
+// (X−lineStart)>>1 &~1 (granularité 4 cyc) : une démo à auto-synchro qui lit $FF8209 puis saute
+// dans un nop-slide calculé atterrit ±4 cyc une trame sur deux (image statique qui clignote à
+// 25 Hz), ou lit $8209 4-6 octets trop petit et la sortie de son synchroniseur (octet bas > $40 en
+// SIGNÉ) glisse de L34 à L36.
+// Oracle Hatari (TRACE_VIDEO_COLOR) : 1ʳᵉ écriture palette ligne 64 datée cyc=80, stable (NeoST
+// lisant 2 cyc trop tard oscille 76↔80).
+// Exhibiteurs : diaporama spec512 BEE512/sun/PLANET/ANIMAL (clignotement) ; menu robot de Cuddly
+// (synchroniseur à pc=f264, oracle video_addr + cpu_disasm) ; à revalider aussi sur EL (loader,
+// top-trick), LX (titre) et SHO.
+// NEOST_VC_OFF ajuste pour le diagnostic et l'A/B (−8 = l'ancien −14 co-calibré).
 
-// La machine GLUE (masques de bordure, table de timings, wakeup state) vit
-// désormais dans core/VideoGlue.hpp — cf. A32.
+// La machine GLUE (masques de bordure, table de timings, wakeup state) vit dans core/VideoGlue.hpp.
 
 Shifter::Shifter(Bus& bus) : bus_(bus) {
     resizeFor(mode);
@@ -260,8 +197,7 @@ uint32_t Shifter::stColorToArgb(uint16_t c) {
     // les 3 bits bas de chaque nibble ; le STE ajoute un 4e bit (bit3) qui pèse
     // une DEMI-marche, d'où des teintes intermédiaires. Port fidèle de Hatari
     // conv_st.c (ConvST_SetupRGBTable) : v8 = ((c4&0x7)<<1)|((c4&0x8)>>3) puis
-    // v8 |= v8<<4 (réplique le nibble pour étirer 4→8 bits). Pour un coloris ST
-    // (bit3=0) cela donne la même nuance qu'avant (ex. 7 → 0xEE).
+    // v8 |= v8<<4 (réplique le nibble pour étirer 4→8 bits) ; un coloris ST (bit3=0) : 7 → 0xEE.
     const uint8_t r4 = (c >> 8) & 0xF;
     const uint8_t g4 = (c >> 4) & 0xF;
     const uint8_t b4 = (c >> 0) & 0xF;
@@ -352,11 +288,10 @@ void Shifter::resetGlue(bool mono) {
     newHwScrollPrefetch_ = false; newSteBorderFlag_ = false;
 }
 
-// Verrouille la résolution ET la fréquence de la trame : le décodage ligne à
-// ligne s'y tient (un changement de $FF8260 ou $FF820A en cours de trame ne prend
-// effet qu'à la suivante, comme l'ancien renderFrame qui figeait la rés. au moment
-// du décodage). La géométrie de la trame (cycles/ligne, lignes/trame) découle de
-// ce couple — cf. geometry() — et est lue par Machine juste après cet appel.
+// Verrouille la résolution ET la fréquence de la trame : le décodage ligne à ligne s'y tient (un
+// changement de $FF8260 ou $FF820A en cours de trame ne prend effet qu'à la suivante). La géométrie
+// de la trame (cycles/ligne, lignes/trame) découle de ce couple — cf. geometry() — et est lue par
+// Machine juste après cet appel.
 void Shifter::beginFrame() {
     if (writeLog_) writeLog_->beginFrame();   // inspecteur ouvert : journal de la trame qui commence
     ttFrame_ = bus_.machine == MachineType::Tt;
@@ -377,12 +312,11 @@ void Shifter::beginFrame() {
             if (w.isRes && (w.val & 3) != 1) { frameMode_ = Mode::Low; break; }
     // Même chemin bas (bordé) pour une trame moyenne quand la trame précédente a OUVERT une
     // bordure (glue_.bordersTrick / vOverscan, résultat du replay de fin de trame, sérialisés).
-    // Le chemin moyenne n'a pas de bordure : leur contenu disparaissait. Mesuré sur Closure,
-    // trames 2603-3130 (l'image du personnage sur fond blanc, juste après la partie SYNC) :
-    // 3 trames sur 8 démarraient en moyenne sans écriture « basse » dans la trame d'avant,
-    // passaient en 640×200 sans bordure, et le haut et le bas de l'image, dessinés DANS les
-    // bordures, clignotaient (rapport de l'auteur, 2026-11-13). Le chemin bas décode les
-    // lignes moyennes ligne par ligne (lineMed, cf. renderGlueFrame).
+    // Le chemin moyenne n'a pas de bordure : une trame démarrée en moyenne sans écriture « basse »
+    // dans la trame d'avant passerait en 640×200, et ce qui est dessiné DANS les bordures
+    // clignoterait (mesuré sur Closure, trames 2603-3130, image du personnage sur fond blanc après
+    // la partie SYNC : 3 trames sur 8). Le chemin bas décode les lignes moyennes ligne par ligne
+    // (lineMed, cf. renderGlueFrame).
     // [D] Hatari conv_st.c:150-153 + convert/med640x32.c:19-31 @ f0736b24 — la conversion
     // moyenne parcourt la MÊME fenêtre bordée que la basse (STScreenStartHorizLine..End,
     // STScreenLeftSkipBytes) et choisit la résolution ligne par ligne.
@@ -448,11 +382,9 @@ void Shifter::beginFrame() {
     lastStopFromFc_  = -1;
     lastStopToFc_    = -1;
     commitAnchor_ = -1;   // ancre verticale du commit : re-latchée au 1er commit
-    // Fond bordure : remplit tout le buffer overscan avec la couleur de bordure
-    // (registre 0) au début de trame. Les lignes actives écrasent leur zone ; les
-    // bordures haut/bas et les côtés non réécrits restent à cette couleur. (Phase 1 :
-    // couleur de bordure figée à la trame ; les barres raster en bordure haut/bas
-    // viendront avec le retrait de bordures et le suivi du registre 0 par ligne.)
+    // Fond bordure : remplit tout le buffer overscan avec la couleur de bordure (registre 0) au
+    // début de trame. Les lignes actives écrasent leur zone ; les bordures haut/bas et les côtés
+    // non réécrits restent à cette couleur.
     if (bordered()) {
         const uint32_t bg = stColorToArgb(palette[0]);
         std::fill(frame_.begin(), frame_.end(), bg);
@@ -542,14 +474,10 @@ int Shifter::decodeLineIndices(int y, uint8_t* idx) const {
         const uint16_t p1 = planes > 1 ? word(a + 2) : 0;
         const uint16_t p2 = planes > 2 ? word(a + 4) : 0;
         const uint16_t p3 = planes > 3 ? word(a + 6) : 0;
-        // Dé-entrelacement des plans par TABLE, 8 pixels d'un coup (cf. kSpread) :
-        // la boucle bit à bit qu'il y avait ici pesait ~10 % des instructions du
-        // programme au profil callgrind — c'est le point chaud n°1 de la vidéo, appelé
-        // pour chaque groupe de 16 px de chaque ligne affichée de chaque trame.
-        // Chaque octet de kSpread[b] vaut 0 ou 1 : les décalages de 1, 2 et 3 restent
-        // donc CONFINÉS à leur octet (valeur max 8), sans retenue d'un octet sur
-        // l'autre — c'est ce qui permet de composer les quatre plans en une seule
-        // opération 64 bits, et ce qui la rend indépendante du boutisme de l'hôte.
+        // Dé-entrelacement des plans par TABLE, 8 pixels d'un coup (cf. kSpread) : point chaud n°1 de
+        // la vidéo (~10 % des instructions au profil callgrind en boucle bit à bit). Chaque octet de kSpread[b] vaut 0 ou 1 : les décalages de 1, 2 et 3 restent
+        // CONFINÉS à leur octet (valeur max 8), sans retenue — les quatre plans se composent en une
+        // seule opération 64 bits, indépendante du boutisme de l'hôte.
         for (int half = 0; half < 2; ++half) {
             const int sh = half ? 0 : 8;               // octet fort d'abord (px croissants)
             const uint64_t v = kSpread[(p0 >> sh) & 0xFF]
@@ -565,10 +493,6 @@ int Shifter::decodeLineIndices(int y, uint8_t* idx) const {
     return scroll;
 }
 
-// Avance SUPPLÉMENTAIRE du compteur vidéo par ligne due au scroll fin (port des
-// `pVideoRaster += n*2` de Video_CopyScreenLine*) : avec PREFETCH ($FF8265) le
-// shifter a consommé 1 mot PAR PLAN de plus (8 octets en basse rés, 4 en moyenne) ;
-// sans prefetch ($FF8264) : rien. En mono, Hatari avance toujours d'1 mot.
 int Shifter::steBorderBytes(uint32_t bm) {
     // Priorités des branches de recopie Hatari [D] video.c:4020-4075 @ f0736b24. Le retrait
     // court STE LOW se cumule avec +8 octets, pas le retrait MED ni LEFT_PLUS_2.
@@ -615,20 +539,14 @@ void Shifter::renderLine(int y) {
         return;
     }
     if (y < 0 || y >= curAH_) return;
-    // Commit PARESSEUX du compteur matérialisé (2026-07-02, fidèle Video_EndHBL) :
-    // les lignes < y sont committées ICI (au rendu de la ligne y = cycle
-    // y·cpl+376), donc APRÈS toute écriture freq/res de FIN de ligne y−1 (ex.
-    // impulsion 60→50 Hz à cyc 372-376 ouvrant la bordure droite : la calibration
-    // du loader d'Enchanted Land lit $FF8209 8 cycles après l'impulsion et doit
-    // voir le compteur ENCORE en marche jusqu'à 460, puis la ligne créditée de
-    // 204 octets). L'ancien commit à DE_end (376) de la ligne COURANTE figeait
-    // la ligne à 160 octets AVANT que l'écriture datée 376 ne soit consommée →
-    // valeur figée (base+160) au lieu d'avancer (base+164) = delta nul → le
-    // scan de calibration EL ne détectait jamais l'ouverture (loader bloqué).
-    // Les lectures sur lignes non-committées passent par l'extrapolation
-    // glueLineBytes (live) de videoCounter — mêmes valeurs, mais la fenêtre DE
-    // de la ligne courante est consultée EN DIRECT. Le re-rendu hors séquence
-    // (spec512/renderFrame) n'avance jamais le compteur (y ≤ vc_.lineY).
+    // Commit PARESSEUX du compteur matérialisé (fidèle Video_EndHBL) : les lignes < y sont
+    // committées ICI (au rendu de la ligne y = cycle y·cpl+376), donc APRÈS toute écriture
+    // freq/res de FIN de ligne y−1. Ex. impulsion 60→50 Hz à cyc 372-376 ouvrant la bordure
+    // droite : la calibration du loader d'Enchanted Land lit $FF8209 8 cycles après et doit voir le compteur ENCORE en
+    // marche jusqu'à 460, puis la ligne créditée de 204 octets ; un commit à DE_end (376) de la
+    // ligne COURANTE la figerait à 160 octets (base+160 au lieu de base+164). Les lectures sur
+    // lignes non committées passent par l'extrapolation glueLineBytes (live) de videoCounter.
+    // Le re-rendu hors séquence (spec512/renderFrame) n'avance jamais le compteur (y ≤ vc_.lineY).
     while (vc_.lineY < y) endVideoLine();
     // Palette écrite dans la trame : renderGlueFrame() repeindra toutes les lignes en fin de trame
     // (finishFrame). Dessiner celle-ci serait perdu ; seul le latch du bord gauche fait partie de l'état.
@@ -668,11 +586,8 @@ void Shifter::renderLine(int y) {
         for (int c = 0; c < W; ++c)
             dst[c] = ((idx[c + scroll] ^ inv) & 1) ? 0xFF000000u : 0xFFFFFFFFu;
     } else {
-        // Conversion $0RGB → ARGB8888 SORTIE de la boucle : elle était refaite pour
-        // chacun des 320 à 640 pixels de chaque ligne, alors que `palette` ne peut
-        // pas changer pendant l'émission (aucune émulation ne tourne ici — les
-        // changements en cours de ligne passent par le re-rendu spec512, qui rappelle
-        // renderLine). 16 conversions par ligne au lieu de W.
+        // Conversion $0RGB → ARGB8888 hors de la boucle : `palette` ne peut pas changer pendant
+        // l'émission (les changements en cours de ligne passent par le re-rendu spec512).
         uint32_t argb[16];
         for (int i = 0; i < 16; ++i) argb[i] = stColorToArgb(palette[i]);
         const uint8_t* src = idx + scroll;
@@ -759,10 +674,9 @@ void Shifter::renderTtLine(int y, int endPixel) {
 
     const uint8_t* line = bus_.ram.data() + ttFrameBase_ + size_t(y) * ttPitch_;
     uint32_t* dst = ttRaster_.data() + size_t(y) * ttWidth_;
-    // Curseur, couleur tenue et profondeur en variables locales : membres, ils étaient
-    // relus après chaque écriture de `dst` (un uint32_t peut les désigner, l'optimiseur
-    // doit le supposer). Mêmes pixels, mêmes valeurs finales de ttDrawPixel_ et
-    // ttHeldColor_ (état sérialisé) : docs/PERFORMANCE.md § 7.
+    // Curseur, couleur tenue et profondeur en variables locales : membres, ils seraient relus
+    // après chaque écriture de `dst` (un uint32_t peut les désigner). Mêmes valeurs finales de
+    // ttDrawPixel_ et ttHeldColor_ (état sérialisé) : docs/PERFORMANCE.md § 7.
     int px = ttDrawPixel_;
     uint32_t held = ttHeldColor_;
     const int depth = ttDepth_;
@@ -854,8 +768,8 @@ void Shifter::serializeTtVideo(StateArchive& ar) {
 //     familles : VTG Cook Book rév. A2 (Atari, 12-12-91, préliminaire), exemples 1 et 3 : ligne de 64 µs
 //     (15,6 kHz) en couleur, 800 points à 25 MHz (31,3 kHz) en VGA. [F] Le seuil de 22 kHz est choisi ici,
 //     entre elles ; seul un mode programmé entre les deux en dépend.
-// Sonolumineszenz (Avena) : 384 × 100 doublé sur RGB, soit 200 lignes de balayage ;
-// l'image sortait aplatie de moitié (bandeau) tant que l'affichage ignorait le doublement.
+// Exhibiteur : Sonolumineszenz (Avena), 384 × 100 doublé sur RGB, soit 200 lignes de balayage
+// (image aplatie de moitié si l'affichage ignore le doublement).
 namespace {
 struct VidelPixelUnits { uint8_t x, y; };
 
@@ -934,10 +848,10 @@ void Shifter::serializeVidelFrame(StateArchive& ar, bool hasPixelUnits) {
         ar.podVec(nativeFrame_);
     }
     if (!ar.loading()) return;
-    // Bornes des boucles de rendu (Machine::finalizeFrame_ jusqu'à displayLines) et des
-    // divisions du compteur vidéo. Fréquence : un mode que Videl::timing déclare valide
-    // (ligne ≥ 32 cycles, trame ≥ 32 lignes) va jusqu'à ~7,8 kHz ; 1 000 refusait ces modes. Avant la première trame (machine à peine construite),
-    // la géométrie est encore nulle.
+    // Bornes des boucles de rendu (Machine::finalizeFrame_ jusqu'à displayLines) et des divisions du
+    // compteur vidéo. Fréquence : un mode que Videl::timing déclare valide (ligne ≥ 32 cycles, trame
+    // ≥ 32 lignes) va jusqu'à ~7,8 kHz ; une borne à 1 000 refuserait ces modes. Avant la première
+    // trame (machine à peine construite), la géométrie est encore nulle.
     ar.check(!videlFrame_ || (g.cyclesPerLine > 0 && g.cyclesPerLine <= 4096 && g.linesPerFrame > 0
                               && g.linesPerFrame <= 4096 && g.displayLines >= 0 && g.displayLines <= 4096
                               && g.dispStartLine >= 0 && g.dispStartLine <= 4096 && g.lineStartCycle >= 0
@@ -967,14 +881,14 @@ void Shifter::serializeVidelFrame(StateArchive& ar, bool hasPixelUnits) {
     presentVidelFrame(false);
 }
 
-// --- Falcon : trame du VIDEL (lot A) -----------------------------------------------
+// --- Falcon : trame du VIDEL -------------------------------------------------------
 // La cadence (cycles par ligne, lignes par trame, fenêtre d'affichage, Display Enable du
 // Timer B) vient des registres du VIDEL, verrouillés au début de trame : cf.
 // Videl::timing pour les sources et les [F]. Chaque ligne affichée est rendue à la fin de
 // son DE par Machine::onRender, avec la palette du moment (rasters par Timer B).
 // Repli, choix de NeoST, tant que les registres ne décrivent pas une trame plausible (mise sous
 // tension, programmation en cours) ou avec NEOST_VIDEL_CADENCE=0 (A/B) : trame ST tirée
-// de $FF8260/$FF820A, comme avant le lot A, et image rendue d'un bloc en fin de trame.
+// de $FF8260/$FF820A, et image rendue d'un bloc en fin de trame.
 void Shifter::beginVidelFrame() {
     Videl& v = bus_.videl();
     v.beginFrame(neost::pacing::busHzExact());
@@ -997,12 +911,12 @@ void Shifter::beginVidelFrame() {
     videlHz_ = m == Mode::High ? 71 : (sy & 2) ? 50 : 60;
 }
 
-// Couche du VIDEL invalide (LWD = 0, largeur nulle) avec une cadence valide : aucune
-// donnée lue. L'image ST du Shifter, jamais rendue sur Falcon, ne doit pas réapparaître
-// (relecture du 2026-12-04). [F] Écran noir de 640 × 480. ⚠ [B] La spécification Falcon du 26 août 1992
-// (§ 4.1, antérieure au VIDEL livré) donne à la bordure une entrée de la palette : sans donnée lue, l'écran
-// prendrait cette couleur (déduit). Tranché par une capture avec LWD = 0. Taille fixe, pour qu'une reprise d'état (l'image n'est
-// pas dans l'état) rende la même chose que l'exécution continue.
+// Couche du VIDEL invalide (LWD = 0, largeur nulle) avec une cadence valide : aucune donnée lue.
+// L'image ST du Shifter, jamais rendue sur Falcon, ne doit pas réapparaître. [F] Écran noir de
+// 640 × 480. ⚠ [B] La spécification Falcon du 26 août 1992 (§ 4.1, antérieure au VIDEL livré) donne à
+// la bordure une entrée de la palette : sans donnée lue, l'écran prendrait cette couleur (déduit).
+// Tranché par une capture avec LWD = 0. Taille fixe, pour qu'une reprise d'état (l'image n'est pas
+// dans l'état) rende la même chose que l'exécution continue.
 void Shifter::blankVidelFrame() {
     constexpr int w = 640, h = 480;
     nativeFrame_.assign(std::size_t(w) * std::size_t(h), 0xFF000000u);
@@ -1070,13 +984,9 @@ void Shifter::finishFrame() {
     if (ttFrame_) { finishTtFrame(); return; }
     if (videlFrame_) { finishVidelFrame(); return; }
     nativeFrame_.clear();
-    // Commit de la DERNIÈRE ligne active : le commit paresseux de renderLine(y) ne
-    // pousse dans endVideoLine que les lignes < y — la ligne curAH_−1 n'était donc
-    // JAMAIS committée (pas de capture lineSnap_ pour elle → l'artefact « sprite en
-    // course avec le faisceau » pouvait réapparaître sur cette unique ligne). On la
-    // committe ici, AVANT le replay/rendu glue. Pas de double-commit (vc_.lineY fait
-    // foi) ni de décalage des autres lignes : les lectures $FF8205/07/09 en bordure
-    // basse extrapolaient déjà exactement ce stride (mêmes valeurs qu'avant).
+    // Commit de la DERNIÈRE ligne active : le commit paresseux de renderLine(y) ne pousse dans
+    // endVideoLine que les lignes < y, et la ligne curAH_−1 resterait sans capture lineSnap_. On la
+    // committe ici, AVANT le replay/rendu glue. Pas de double-commit : vc_.lineY fait foi.
     while (vc_.lineY < curAH_) endVideoLine();
 
     // Mono : ni spec512 ni bordures. [B] Atari ST Engineering Hardware Specification, 7 janv. 1986, § 3.2, p. PDF 10 :
@@ -1151,16 +1061,13 @@ void Shifter::finishFrame() {
         }
     }
 
-    // Rendu fenêtré (palette roulante) si retrait de bordure détecté OU si la
-    // palette a été écrite dans la trame (spec512Active_, seuil Hatari = 1) : il
-    // gère TOUT — bordures ouvertes, bordures ROULANTES (registre 0 au cycle du
-    // faisceau, flancs gauche/droit ET lignes haut/bas compris), raster par ligne,
-    // spec512 intra-ligne. C'est le pendant de la conversion écran UNIQUE d'Hatari
-    // (spec512.c + video.c) : une écriture palette mid-ligne bascule la couleur au
-    // pixel exact, même dans la bordure — l'ancien chemin « actif seul » laissait
-    // les bordures au latch par-ligne de renderLine (banc poll : bascules à
-    // x=45..47 dans la bordure gauche et pal[0] roulant haut/bas manquants).
-    // Sans écriture palette, masque ni retrait : rendu ligne-à-ligne conservé.
+    // Rendu fenêtré (palette roulante) si retrait de bordure détecté OU si la palette a été écrite
+    // dans la trame (spec512Active_, seuil Hatari = 1) : il gère TOUT — bordures ouvertes, bordures
+    // ROULANTES (registre 0 au cycle du faisceau, flancs gauche/droit ET lignes haut/bas compris),
+    // raster par ligne, spec512 intra-ligne — pendant de la conversion écran UNIQUE d'Hatari
+    // (spec512.c + video.c) : une écriture palette mid-ligne bascule la couleur au pixel exact,
+    // même dans la bordure (banc poll : bascules à x=45..47 dans la bordure gauche, pal[0] roulant
+    // haut/bas). Sans écriture palette, masque ni retrait : rendu ligne-à-ligne conservé.
     // Deux checks OFF manqués peuvent garder VBlank actif jusqu'à l'aire normale,
     // sans retrait de bordure ni écriture palette : le replay doit aussi l'effacer.
     // NO_DE/BLANK/STOP_MIDDLE peuvent masquer une ligne SANS élargir de bordure.
@@ -1214,17 +1121,14 @@ void Shifter::finishFrame() {
     glue_.snapSideTrickLines = glue_.sideTrickLines;
 }
 
-// Rejoue HORS-LIGNE les wait states d'alignement bus du shifter (port fidèle de
-// Hatari M68000_SyncCpuBus, [D] video.c:5415 @ f0736b24). Les registres couleur ($FF824x) ne
-// s'accèdent que sur une frontière de 4 cycles : une écriture mot qui arrive à un
-// cycle non multiple de 4 fait patienter le CPU jusqu'à la frontière, soit
-// (4 - cyc%4) cycles de gel. Le CPU étant gelé, CE wait DÉCALE D'AUTANT toutes les
-// écritures suivantes → on accumule le décalage et on le propage. Moira (68000 pur)
-// ne modélise pas ces wait states ; la boucle spec512 (24 move.l (a3)+,(ax)+ + dbra
-// = 510 cyc/ligne sous Moira) dérive alors de -2 cyc/ligne au lieu de +4 sur vrai HW.
-// En recalant chaque écriture sur sa frontière de 4 cycles ON RECONSTRUIT le timing
-// matériel, sans toucher la timeline live (zéro régression). colorWrites_ est déjà
-// trié par cycle d'exécution (croissant) en entrée.
+// Rejoue HORS-LIGNE les wait states d'alignement bus du shifter (port fidèle de Hatari
+// M68000_SyncCpuBus, [D] video.c:5415 @ f0736b24). Les registres couleur ($FF824x) ne s'accèdent que
+// sur une frontière de 4 cycles : une écriture mot qui arrive à un cycle non multiple de 4 fait
+// patienter le CPU (4 - cyc%4) cycles, et ce gel DÉCALE D'AUTANT toutes les écritures suivantes →
+// on accumule le décalage et on le propage. Moira (68000 pur) ne modélise pas ces wait states ; la
+// boucle spec512 (24 move.l (a3)+,(ax)+ + dbra = 510 cyc/ligne sous Moira) dérive alors de
+// -2 cyc/ligne au lieu de +4 sur vrai HW. colorWrites_ est déjà trié par cycle d'exécution
+// (croissant) en entrée.
 void Shifter::applyShifterBusAlignment() {
     int64_t accumWait = 0;                 // total des wait states injectés jusqu'ici
     for (auto& w : colorWrites_) {
@@ -1354,19 +1258,11 @@ void Shifter::syncCpuBus() {
     if (wait) bus_.cpu->addBusWaitCycles(wait);
 }
 
-// Datation des ÉCRITURES freq/res — VALEUR FIDÈLE THÉORIQUE **+2** (2026-07-03)
-// = fin d'accès Moira (fc+2, ≙ WinUAE currcycle+4, callback au point-MILIEU),
-// SANS décalage d'origine (doc convergence §8, cible #2). L'« origine −8 »
-// mesurée le 2026-07-02 (write −6 / read −14) était un ARTEFACT co-calibré :
-// la mesure croisée à l'oracle (menu Cuddly, ancre VBL f02e + chemin CPU
-// identique) montre que l'origine d'horloge trame NeoST = Hatari, et que les
-// DEUX datations devaient revenir ENSEMBLE (+8 chacune) aux valeurs fidèles
-// de la table §8 (read −6, write +2). Historique : le +16 initial puis le −6
-// étaient des rustines calibrées autour de biais CPU corrigés depuis (IACK
-// sur-compté, alignement bus, double comptage STOP). Validé ENSEMBLE :
-// Cuddly menu 250/250 verrouillées, EL loader + top-trick 40/40, LX titre
-// propre, SHO byte-identique, étalons 19/19 + TOUS OK.
-// NEOST_SYNC_OFF ajuste pour l'A/B (−8 → ancien −6).
+// Datation des ÉCRITURES freq/res : valeur fidèle **+2** = fin d'accès Moira (fc+2, ≙ WinUAE
+// currcycle+4, callback au point-MILIEU), SANS décalage d'origine : l'origine d'horloge trame de
+// NeoST est celle d'Hatari (ancre VBL et chemin CPU identiques à l'oracle). À ne bouger QU'ENSEMBLE
+// avec la datation des lectures (−6, cf. plus haut : doc § 8 cible #2, mêmes exhibiteurs).
+// NEOST_SYNC_OFF ajuste pour l'A/B (−8 = l'ancien −6 co-calibré).
 
 // Décode `nPix` index planaires à partir de l'adresse vidéo `base` (rendu fenêtré
 // des bordures : largeur explicite, base fournie). Applique le SCROLL FIN STE avec
@@ -1461,12 +1357,10 @@ void Shifter::renderGlueFrame() {
 
     std::stable_sort(colorWrites_.begin(), colorWrites_.end(),
                      [](const ColorWrite& a, const ColorWrite& b){ return a.frameCycle < b.frameCycle; });
-    // Recalage spec512 (wait states bus + offset pixel↔couleur) UNIQUEMENT pour une
-    // vraie image spec512 (palette réécrite intra-ligne). Pour un écran glue ordinaire
-    // (desktop 60 Hz, barres raster), la palette est posée une fois hors-affichage :
-    // on garde l'ancien chemin (offset 0, pas de wait states) → rendu byte-identique,
-    // zéro régression. Les démos overscan spec512 (palette intra-ligne + bordures)
-    // bénéficient du même recalage que le chemin sans bordure.
+    // Recalage spec512 (wait states bus + offset pixel↔couleur) UNIQUEMENT pour une vraie image
+    // spec512 (palette réécrite intra-ligne), bordures ouvertes ou non. Pour un écran glue ordinaire
+    // (desktop 60 Hz, barres raster), la palette est posée une fois hors-affichage : offset 0, pas
+    // de wait states.
     const int glueAlignCyc = spec512Active_ ? kSpec512AlignCyc : 0;
     if (spec512Active_) applyShifterBusAlignment();
 
@@ -1506,10 +1400,9 @@ void Shifter::renderGlueFrame() {
     if (rtr) neost::log::err("[render f%d] base=%06x start=%d end=%d vover=%d\n",
                              s_renderFrame, vc_.frameBase & 0xFFFFFF, glue_.vdeOn, glue_.vdeOff, glue_.vOverscan);
 
-    // Dimensionné pour le PIRE cas décodable : DE_end = LINE_END_FULL (512, hors
-    // table — écriture 71 Hz mi-ligne) × 2 px/cycle (ligne med) = 1024 px, arrondi
-    // au groupe de 16 + groupe scroll (nDec ≤ 1040). L'ancien [960] débordait la
-    // pile sur ce cas pathologique (nPix clampé ci-dessous par ceinture ET bretelles).
+    // Dimensionné pour le PIRE cas décodable : DE_end = LINE_END_FULL (512, hors table — écriture
+    // 71 Hz mi-ligne) × 2 px/cycle (ligne med) = 1024 px, arrondi au groupe de 16 + groupe scroll
+    // (nDec ≤ 1040) ; nPix est de plus clampé ci-dessous.
     uint8_t idx[1072];
     uint8_t idx2[1072];                                            // 2ᵉ segment d'une ligne (phase changée en cours de ligne)
     // Phase du Shifter (hardscroll « LO/MED/LO », cf. VideoGlue::detectPhaseScroll) : remise à 0
@@ -1632,16 +1525,12 @@ void Shifter::renderGlueFrame() {
                             (sl >= 0 && sl < (int)lineSnapLen_.size() && lineSnapLen_[sl] > 0) ? 1 : 0,
                             (sl >= 0 && sl < (int)lineSnapLen_.size()) ? lineSnapLen_[sl] : -1,
                             glueLineBytes(sl));
-        // Scroll fin STE PAR LIGNE : la valeur capturée au commit de CETTE scanline
-        // (lineScrollSnap_, même datation que lineSnap_) — un split qui change
-        // $FF8264/65 à mi-trame était re-rendu tout entier avec le scroll de FIN
-        // de trame dès qu'une écriture palette déclenchait renderGlueFrame
-        // (spec512Active_, seuil 1). Repli : valeur de fin de trame (lignes non
-        // committées — même approximation que la relecture RAM ci-dessous).
-        // Compteur (bits 0-3) ET mode prefetch (bit 4) de CETTE ligne : le
-        // décodage (groupe en plus / départ à idx[16] / memset de tête) doit
-        // suivre la même paire que l'émission — les membres vivants portent la
-        // valeur de FIN de trame, fausse pour l'autre moitié d'un split.
+        // Scroll fin STE PAR LIGNE : compteur (bits 0-3) ET mode prefetch (bit 4) capturés au commit
+        // de CETTE scanline (lineScrollSnap_, même datation que lineSnap_). Les membres vivants
+        // portent la valeur de FIN de trame, fausse pour l'autre moitié d'un split $FF8264/65 à
+        // mi-trame ; le décodage (groupe en plus / départ à idx[16] / memset de tête) doit suivre la
+        // même paire que l'émission. Repli, lignes non committées : valeur de fin de trame (même
+        // approximation que la relecture RAM ci-dessous).
         const int  lineScroll = scrollSnapped ? (lineScrollSnap_[sl] & 0x0F) : scroll;
         const bool linePref   = scrollSnapped ? (lineScrollSnap_[sl] & 0x10) != 0
                                               : hwScrollPrefetch;
@@ -1693,21 +1582,17 @@ void Shifter::renderGlueFrame() {
         // Exhibiteur : DHS Double Rez Trouble (bandes de couleur fausse, texte dédoublé).
         if ((bm & glue::LEFT_OFF_2_STE_MED) || bm == 0) medSrcBytes = medSrcPx = 0;
         // Scroll hardware STF 4 px / stab med (port [D] video.c:3946-3990 @ f0736b24, « ST Cnx »
-        // et « 'Closure' demo Troed/Sync ») : le retrait gauche par bascule
-        // hi→med→lo déplace CHAQUE ligne selon le cycle de sa bascule retour
-        // (displayPixelShift stocké 13/9/5/1, ou 0 = stab). Hatari applique un
-        // OFFSET SOURCE en octets (VideoOffset {2,0,−2,−4}, −4 pour le stab :
-        // « planes are shifted » — l'octet d'origine PERMUTE les plans, comme le
-        // chemin med) PLUS « STF_PixelScroll −= 8 » (le retrait gauche med décale
-        // l'affichage de 8 px). Exprimé RELATIVEMENT à notre repère calibré
-        // (LEFT_OFF standard shift −4, offset 0, nocooper 0 px ↔ Hatari
-        // VideoOffset −2) : srcOff = VideoOffset + 2. Sans ce port, les lignes
-        // X-DISTING de Closure sortaient au shift brut sans permutation de
-        // plans → damier à marches (+11 px / ~9 lignes) au lieu du slide lisse.
+        // et « 'Closure' demo Troed/Sync ») : le retrait gauche par bascule hi→med→lo déplace
+        // CHAQUE ligne selon le cycle de sa bascule retour (displayPixelShift stocké 13/9/5/1, ou
+        // 0 = stab). Hatari applique un OFFSET SOURCE en octets (VideoOffset {2,0,−2,−4}, −4 pour
+        // le stab : « planes are shifted » — l'octet d'origine PERMUTE les plans, comme le chemin
+        // med) PLUS « STF_PixelScroll −= 8 » (le retrait gauche med décale l'affichage de 8 px).
+        // Dans notre repère calibré (LEFT_OFF standard shift −4, offset 0, nocooper 0 px ↔ Hatari
+        // VideoOffset −2) : srcOff = VideoOffset + 2. Sans la permutation de plans, les lignes
+        // X-DISTING sortent en damier à marches (+11 px / ~9 lignes) au lieu du slide lisse.
         //
-        // A40 (2026-08-30) — LE REPÈRE, établi par le calcul PUIS mesuré. Hatari ne
-        // rend pas ces lignes au faisceau : il RECOPIE des octets dans un tampon de
-        // SCREENBYTES_LINE = 208 o (24 bordure G + 160 fenêtre + 24 bordure D = 416 px),
+        // LE REPÈRE. Hatari ne rend pas ces lignes au faisceau : il RECOPIE des octets dans un
+        // tampon de SCREENBYTES_LINE = 208 o (24 bordure G + 160 fenêtre + 24 bordure D = 416 px),
         // en partant de `raster + BORDERBYTES_LEFT − SCREENBYTES_LEFT + VideoOffset`
         // = `raster + 2 + VideoOffset` ([D] video.c:4014-4019 @ f0736b24), PUIS décale tout le tampon
         // de STF_PixelScroll ([D] video.c:4273 @ f0736b24+). Dans le repère du buffer NeoST
@@ -1715,20 +1600,16 @@ void Shifter::renderGlueFrame() {
         //     index source Hatari  s_H(x) = x + 4 + 2·VideoOffset − scrollFinal
         // et notre rendu, source décalée de medSrcBytes octets (1 o = 2 px),
         //     s_N(x) = x + 4 − shEff + 2·medSrcBytes.
-        // Avec la convention DÉJÀ posée ici (medSrcBytes = VideoOffset + 2), les deux
-        // coïncident si et seulement si **shEff = 4 + scrollFinal**.
-        // Le stab med de Closure (VideoOffset −4, scrollFinal −8, [D] video.c:3990-3993 @ f0736b24)
-        // vaut donc shEff = −4, et PAS −8 : le −8 recopiait le scroll d'Hatari en
-        // oubliant que son ancrage de recopie est 4 px à droite du faisceau. C'était
-        // A40 : 4 px de décalage sur TOUTE l'image (oracle 64,08 % → 1,81 %, puis
-        // 0,02 % avec la règle de queue ci-dessous). Balayage ±6 px et ±3 o autour :
-        // aucun autre couple ne descend sous 53 %, l'optimum est isolé.
-        // ⚠ Les cas 13/9/5/1 (scroll « hardware » ST Cnx) gardent leurs valeurs : la
-        // même algèbre les dit décalés de 4 px, mais AUCUN étalon ne les exhibe —
-        // Closure ne produit ces masques que sur des lignes BLANK (rendues à l'index 0,
-        // cf. lineBlank) et jamais avec shift 13/9/5/1. Sans exhibiteur mesuré, on ne
-        // règle pas. Le −4 du left-off standard, lui, a trouvé le sien (2026-11-18,
-        // Transbeauce 2) : l'algèbre s'y vérifie, cf. le cas −4 ci-dessous.
+        // Avec medSrcBytes = VideoOffset + 2, les deux coïncident si et seulement si
+        // **shEff = 4 + scrollFinal**. Le stab med de Closure (VideoOffset −4, scrollFinal −8,
+        // [D] video.c:3990-3993 @ f0736b24) vaut donc shEff = −4, et PAS −8 : l'ancrage de recopie
+        // d'Hatari est 4 px à droite du faisceau (oracle : 64,08 % d'écart à −8, 1,81 % à −4, 0,02 %
+        // avec la règle de queue ci-dessous ; balayage ±6 px et ±3 o : aucun autre couple sous 53 %).
+        // ⚠ Les cas 13/9/5/1 (scroll « hardware » ST Cnx) gardent leurs valeurs : la même algèbre
+        // les dit décalés de 4 px, mais AUCUN étalon ne les exhibe — Closure ne produit ces masques
+        // que sur des lignes BLANK (rendues à l'index 0, cf. lineBlank) et jamais avec shift
+        // 13/9/5/1. Sans exhibiteur mesuré, on ne règle pas. Le −4 du left-off standard a trouvé le
+        // sien (Transbeauce 2) : l'algèbre s'y vérifie, cf. le cas −4 ci-dessous.
         int shEff = shift;
         // Queue de ligne SANS SOURCE. Le tampon d'Hatari fait SCREENBYTES_LINE, soit
         // exactement la largeur du buffer : décalé de `scrollFinal` pixels vers la
@@ -1782,16 +1663,14 @@ void Shifter::renderGlueFrame() {
                              blankTailFrom = W - 8;       // |scrollFinal| = 8
                          }
                          break;
-                // Retrait gauche STANDARD (impulsion hi/lo, sans scroll 4 px). Même algèbre
-                // qu'A40 : Hatari VideoOffset −2, scrollFinal −4 ([D] video.c:3969 et 4280-4303
-                // @ f0736b24) → medSrcBytes 0, shEff = 4 + (−4) = 0, et les 4 dernières
-                // colonnes sans source à l'index 0. L'ancien −4 recopiait le scroll d'Hatari
-                // par-dessus un ancrage qui le compte déjà : TOUTE l'image d'un plein écran
-                // sortait 4 px à gauche. Exhibiteur mesuré (2026-11-18) : menu principal de
-                // Transbeauce 2 (243 lignes bm=011), image entière à 4 px de l'oracle, exacte
-                // une fois décalée. Modèle au cycle : le DE d'une ligne left-off ouvre au cycle
-                // 4 et le repère vaut x = cyc − 8, donc le pixel p sort en x = p − 4, là où
-                // Hatari le pose ; le −4 en faisait x = p − 8.
+                // Retrait gauche STANDARD (impulsion hi/lo, sans scroll 4 px). Même algèbre que le repère
+                // ci-dessus : Hatari VideoOffset −2, scrollFinal −4 ([D] video.c:3969 et 4280-4303
+                // @ f0736b24) → medSrcBytes 0, shEff = 4 + (−4) = 0, et les 4 dernières colonnes sans
+                // source à l'index 0. Modèle au cycle : le DE d'une ligne left-off ouvre au cycle 4 et le
+                // repère vaut x = cyc − 8, donc le pixel p sort en x = p − 4, là où Hatari le pose ; un
+                // shEff de −4 en ferait x = p − 8 (TOUTE l'image d'un plein écran 4 px à gauche).
+                // Exhibiteur mesuré : menu principal de Transbeauce 2 (243 lignes bm=011), exact face à
+                // l'oracle.
                 // [F] Repère du faisceau supposé commun aux lignes normales et left-off (même
                 // retard pipeline après DE) ; tranché par : une capture réelle d'un écran mêlant
                 // lignes normales et plein écran sous un même motif vertical.
@@ -1830,11 +1709,10 @@ void Shifter::renderGlueFrame() {
                 shEff       -= lo12 ? 11 : 4;
             }
         }
-        // Source des pixels : la CAPTURE datée au faisceau de cette scanline si elle
-        // existe (cf. lineSnap_ — seul l'échantillon voit un sprite dessiné puis
-        // effacé EN COURSE avec le faisceau, ex. robot du menu Cuddly), sinon repli
-        // relecture RAM en fin de trame (lignes non committées : bordure haute
-        // ouverte, bas de trame au-delà des lignes actives).
+        // Source des pixels : la CAPTURE datée au faisceau de cette scanline si elle existe (cf.
+        // lineSnap_ — seul l'échantillon voit un sprite dessiné puis effacé EN COURSE avec le
+        // faisceau, ex. robot du menu Cuddly), sinon repli relecture RAM en fin de trame (lignes non committées : bordure
+        // haute ouverte, bas de trame au-delà des lignes actives).
         while (scrollNext < scrollWrites_.size()
                && scrollWrites_[scrollNext].frameCycle < lineFrom)
             ++scrollNext;
@@ -2057,17 +1935,14 @@ void Shifter::renderGlueFrame() {
         std::fill(dst, dst + blackLeft, 0xFF000000u);
         std::fill(dst + blackRight, dst + W, 0xFF000000u);
         if (lineBlank) std::fill(dst, dst + W, 0xFF000000u);   // BLANK : noir, quelle que soit la palette
-        // Adresse vidéo ACCUMULÉE : avance par NOMBRES D'OCTETS FIXES selon les
-        // drapeaux de bordure (port de Video_CopyScreenLineColor / BORDERBYTES_*,
-        // [D] video.h:111-115 @ f0736b24) et NON par (DE_end-DE_start)/2 : la fenêtre RIGHT_OFF
-        // s'arrête à cpl-50=462 mais le shifter lit 160+44=204 octets (bord réel
-        // 464) — l'ancien calcul perdait 1 octet PAR LIGNE et le décor dérivait
-        // cumulativement vers le bas (loader TDA de Rick Dangerous : bandes de
-        // garbage qui empirent ligne à ligne).
-        // + line-offset STE ($FF820F, en mots) et avance de scroll fin (prefetch =
-        //   1 mot PAR PLAN), comme l'accumulation par ligne de videoCounter — les
-        //   `pVideoRaster += LineWidth*2` / `+= n*2` de Video_CopyScreenLineColor.
-        //   0 sur ST/STF (chemin historique inchangé).
+        // Adresse vidéo ACCUMULÉE : avance par NOMBRES D'OCTETS FIXES selon les drapeaux de
+        // bordure (port de Video_CopyScreenLineColor / BORDERBYTES_*, [D] video.h:111-115
+        // @ f0736b24) et NON par (DE_end-DE_start)/2 : la fenêtre RIGHT_OFF s'arrête à cpl-50=462
+        // mais le shifter lit 160+44=204 octets (bord réel 464) — sinon 1 octet perdu PAR LIGNE, et
+        // le décor dérive cumulativement vers le bas (loader TDA de Rick Dangerous).
+        // + line-offset STE ($FF820F, en mots) et avance de scroll fin (prefetch = 1 mot PAR PLAN),
+        //   comme l'accumulation par ligne de videoCounter — les `pVideoRaster += LineWidth*2` /
+        //   `+= n*2` de Video_CopyScreenLineColor. 0 sur ST/STF.
         if (lineHasDE && !vblank) {
             const int extra = lineBorder ? steBorderBytes(bm)
                 : (lineScroll && linePref ? prefetchBytes(bm, frameMode_) : 0);
@@ -2079,11 +1954,7 @@ void Shifter::renderGlueFrame() {
     }
 }
 
-// Auto-test déterministe du re-rendu Spectrum 512 (cf. header). On construit une
-// trame STF basse rés 50 Hz où CHAQUE pixel décode l'index de palette 1, on injecte
-// des écritures palette datées sur l'index 1, on force le rendu spec512 (finishFrame)
-// et on vérifie octet-exact que la bascule de couleur tombe au pixel prédit par le
-// modèle (position = f(kSpec512AlignCyc, géométrie de trame). Aucun boot ni oracle.
+// Auto-test déterministe du re-rendu Spectrum 512 (cf. Shifter.hpp).
 bool Shifter::spec512SelfTest() {
     int pass = 0, fail = 0;
     auto chk = [&](const char* name, long got, long want) {
@@ -2242,15 +2113,13 @@ uint8_t Shifter::read8(uint32_t addr) {
         return (addr & 1) ? static_cast<uint8_t>(palette[i])
                           : static_cast<uint8_t>(palette[i] >> 8);
     }
-    // Compteur d'adresse vidéo (lecture seule) : position courante du balayage.
-    // $FF8205 = bits 16-23, $FF8207 = 8-15, $FF8209 = 0-7 (cf. Hatari
-    // Video_ScreenCounter_ReadByte). Certains diagnostics (Test Kit) attendent
-    // que ce compteur reflète la base vidéo + l'avance du faisceau.
-    // Adresse de base vidéo ($FF8201/03, + octet bas STE $FF820D) : RELISIBLE —
-    // le ST renvoie la dernière valeur écrite (Hatari : IoMem_ReadWithoutInterception).
-    // Indispensable : les diagnostics RÉCUPÈRENT la base écran en relisant ces
-    // registres pour calculer leur framebuffer (sans ça → base 0 → ils dessinent
-    // sur la table des vecteurs et plantent).
+    // Compteur d'adresse vidéo (lecture seule) : position courante du balayage. $FF8205 = bits 16-23,
+    // $FF8207 = 8-15, $FF8209 = 0-7 (cf. Hatari Video_ScreenCounter_ReadByte). Des diagnostics
+    // (Test Kit) attendent qu'il reflète la base vidéo + l'avance du faisceau.
+    // Adresse de base vidéo ($FF8201/03, + octet bas STE $FF820D) : RELISIBLE — le ST renvoie la
+    // dernière valeur écrite (Hatari : IoMem_ReadWithoutInterception). Les diagnostics relisent ces
+    // registres pour calculer leur framebuffer (sinon base 0 : ils dessinent sur la table des
+    // vecteurs et plantent).
     if (addr == 0xFF8201) return static_cast<uint8_t>(videoBase >> 16);
     if (addr == 0xFF8203) return static_cast<uint8_t>(videoBase >> 8);
     // Octet bas de la base vidéo $FF820D : STE seulement. Sur ST/MegaST le registre
@@ -2261,18 +2130,14 @@ uint8_t Shifter::read8(uint32_t addr) {
             ? static_cast<uint8_t>(videoBase) : 0xFF;
     // Une écriture en attente sur la ligne en cours se relit aussitôt : videoCounter() l'ajoute.
     if (addr == 0xFF8205 || addr == 0xFF8207 || addr == 0xFF8209) {
-        // Wait-state de la lecture du compteur vidéo $FF8205/07/09. La VALEUR est
-        // échantillonnée au cycle d'ACCÈS (avant tout wait, façon Hatari
-        // Cycles_GetCounterOnReadAccess), PUIS le CPU pourrait être retardé.
-        // ⚠ DÉFAUT = 0 (2026-06-18). Mesuré à l'oracle Hatari sur EL EN JEU (poll fullscreen
-        // $ee78 lecture simple + $3700 double lecture) AVEC `NEOST_RAM_SLOT` défaut-ON :
-        //   $ee78 = 20 cyc/itér (NeoST VC_WAIT=0) = 20 (Hatari) ; VC_WAIT=2 → 24 (+4 FAUX).
-        //   $3700 = 36 (NeoST VC_WAIT=0) = 36 (Hatari) ; VC_WAIT=2 → 40 (+4 FAUX).
-        // RAM_SLOT (alignement créneau bus) fournit DÉJÀ le +2 que ce wait ajoutait jadis
-        // → VC_WAIT=2 DOUBLE-COMPTE (+4) et fait DÉRIVER le poll → SCRAMBLE EL en jeu.
-        // VC_WAIT=0 : EL en jeu propre (garbage→paysage net), étalons BYTE-IDENTIQUES
-        // (spec512/overscan_top/scroll/glue 19-0). L'ancien commentaire « +2 requis sinon
-        // LX/EL noir » datait d'AVANT RAM_SLOT défaut-ON → périmé. Override : NEOST_VC_WAIT.
+        // Wait-state de la lecture du compteur vidéo $FF8205/07/09. La VALEUR est échantillonnée
+        // au cycle d'ACCÈS (avant tout wait, façon Hatari Cycles_GetCounterOnReadAccess), PUIS le
+        // CPU pourrait être retardé. ⚠ DÉFAUT = 0 : NEOST_RAM_SLOT (alignement créneau bus,
+        // défaut ON) fournit DÉJÀ le +2 ; VC_WAIT=2 le DOUBLE-COMPTE (+4) et fait DÉRIVER les
+        // boucles de poll fullscreen (EL en jeu : image brouillée). Mesuré à l'oracle Hatari sur
+        // EL en jeu (poll $ee78 lecture simple, $3700
+        // double lecture) : 20 et 36 cyc/itér des deux côtés à VC_WAIT=0, 24 et 40 à VC_WAIT=2.
+        // Override : NEOST_VC_WAIT.
         const bool tt = bus_.machine == MachineType::Tt;
         const uint32_t vc = videoCounter();
         static const int vcWait = [] { const char* s = neost::env::get("NEOST_VC_WAIT"); return s ? std::atoi(s) : 0; }();
@@ -2321,14 +2186,13 @@ uint8_t Shifter::read8(uint32_t addr) {
     // même lecture (Video_ResGlueShifter/ResShifter_ReadByte → Video_Res_ReadByte,
     // [D] video.c:5314 @ f0736b24) : STF/Mega ST forcent les bits inutilisés 2-7 à 1, STE/Mega
     // STE les laissent à 0. (Le moniteur mono impose déjà mode = High = 2 en amont, comme
-    // le `if (bUseHighRes) IoMem=2` de Hatari.) Avant : $8260 rendait bits 2-7=0 sur ST
-    // (faux) et $8261 tombait en zone void → 0xFF (non géré).
+    // le `if (bUseHighRes) IoMem=2` de Hatari.)
     // La valeur relue est celle du SHIFTER (c'est lui qui pilote le bus de données,
     // commentaire Hatari [D] video.c:5310 @ f0736b24 « the value is read from the SHIFTER ») : elle
     // ne diffère de la Glue qu'après une écriture $FF8261 seule. ⚠ Hatari relit
     // IoMem[adresse] (dernier octet écrit À CETTE adresse) ; le Shifter n'ayant que
     // D8-D9, ce qu'une lecture OCTET de $FF8261 (D0-D7) voit sur le vrai matériel
-    // n'est pas documenté — on garde l'alias complet, comme avant.
+    // n'est pas documenté — on garde l'alias complet.
     if (addr == 0xFF8260 || addr == 0xFF8261) {
         if (bus_.machine != MachineType::Tt) syncCpuBus();
         const uint8_t r = shifterRes_ & 0x03;
@@ -2604,8 +2468,8 @@ void Shifter::write8Impl(uint32_t addr, uint8_t v) {
                     // (pixel_offset, bascule D au front de fin d'écriture) lu sans latch par
                     // shifted_color_index (:296-299). Banc fx68k + GSTMCU (run_stcpu_raster.py --kind
                     // scroll) : le reste de la ligne glisse ; 60 dates sur 64 identiques au pixel, datées
-                    // comme la palette sans réglage (21 sur 64 avant). Hatari ([D] video.c:5876 @ f0736b24,
-                    // Video_HorScroll_Write) attend la ligne suivante, comme NeoST avant le 2026-11-12.
+                    // comme la palette sans réglage (21 sur 64 sans cela). Hatari ([D] video.c:5876 @ f0736b24,
+                    // Video_HorScroll_Write) attend la ligne suivante.
                     // Aucun logiciel connu n'écrit ce registre en plein DE. [F] Tranché par : une
                     // capture sur STE.
                     if (liveFrameClock_) {

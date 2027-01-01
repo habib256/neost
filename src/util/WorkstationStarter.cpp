@@ -1,7 +1,4 @@
-// =============================================================================
-//  WorkstationStarter.cpp — cf. WorkstationStarter.hpp.
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "util/WorkstationStarter.hpp"
 
 #include "core/TosChoice.hpp"

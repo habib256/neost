@@ -1,7 +1,5 @@
-// =============================================================================
 //  AppConfig.cpp — implémentation. Voir AppConfig.hpp pour la raison d'être.
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "core/MachineType.hpp"  // parseTtRamMiB
 #include "util/ConfigPath.hpp"
 #include "util/Utf8Io.hpp"
@@ -29,9 +27,9 @@ namespace fs = std::filesystem;
 
 namespace neost::appconfig {
 
-// A36 : la règle vit dans util/ConfigPath.hpp (pure et testable). Ici on la branche
-// sur le vrai disque. Résolue UNE FOIS par exécution : la réponse ne peut pas changer
-// en cours de session, et la sonde d'inscriptibilité écrit un fichier de test.
+// La règle vit dans util/ConfigPath.hpp. Résolue UNE FOIS par exécution : la réponse
+// ne peut pas changer en cours de session, et la sonde d'inscriptibilité écrit un
+// fichier de test.
 std::string cfgPath(const std::string& exeDir) {
     static const std::string resolved =
         neost::cfgpath::resolve(exeDir, neost::cfgpath::systemProbe());
@@ -45,8 +43,8 @@ std::string stateFilePath(const std::string& exeDir) {
         const std::filesystem::path dir = std::filesystem::path(cfgPath(exeDir)).parent_path();
         std::error_code ec;
         std::filesystem::create_directories(dir, ec);
-        // Pas de reprise de l'ancien neost.state : ce changement d'emplacement arrive
-        // avec le format v60, qui refuse de toute façon les états antérieurs.
+        // Pas de reprise d'un neost.state de l'ancien emplacement : le format v60
+        // refuse de toute façon les états antérieurs.
         return (dir / "neost.state").string();
     }();
     return resolved;
@@ -87,25 +85,13 @@ static float mouseSpeedOf(const std::string& s) {
     return std::clamp(configFloat(s, ms::kDefault), ms::kMin, ms::kMax);
 }
 
-// A24 (audit 2026-08-27) : les 14 clés crt_* étaient des strtof NUS — la leçon NaN
-// payée sur volume=/mix_* (ci-dessus) n'avait pas été appliquée au bloc voisin du
-// même parseur, alors que CrtParams.h documente la plage attendue de chaque champ.
-// Même règle : NaN → défaut, sinon bornage au plus proche. Impact d'une valeur
-// folle : des uniformes GL absurdes (écran illisible), pas de corruption — mais
-// l'incohérence de validation était le vrai défaut.
-// Listes d'appareils MIDI : UNE clé, UNE ligne, une AFFECTATION — comme toutes les
-// autres clés du format. La première version utilisait des clés RÉPÉTABLES
-// (midi_out_device= une fois par appareil) et c'était un piège : parseConfigLine est
-// partagé avec les PROFILS nommés, qui s'appliquent PAR-DESSUS la config courante
-// (loadProfileInto). Là où une clé scalaire remplace, un push_back AJOUTE — charger
-// un profil dupliquait donc chaque appareil, et deux lignes de même nom se partagent
-// le même ImGui::PushID, donc leurs cases se pilotaient l'une l'autre.
-//
-// Encodage : enregistrements séparés par « ; », champs par « | », et les trois
-// caractères spéciaux (antislash, ; et |) sont échappés par un antislash DANS LE
-// NOM. Un nom d'appareil peut contenir n'importe quoi — c'est ce qui avait fait
-// écarter un séparateur au départ ; l'échappement lève l'objection sans ramener la
-// répétition.
+// Listes d'appareils MIDI : UNE clé, UNE ligne, une AFFECTATION. Pas de clé
+// répétable : parseConfigLine est partagé avec les PROFILS, qui s'appliquent
+// PAR-DESSUS la config courante (loadProfileInto) ; un push_back par ligne y
+// dupliquerait chaque appareil, et deux lignes de même nom partagent le même
+// ImGui::PushID.
+// Encodage : enregistrements séparés par « ; », champs par « | » ; antislash, ; et |
+// sont échappés par un antislash (un nom d'appareil peut contenir n'importe quoi).
 std::string escapeField(const std::string& s) {
     std::string out;
     for (char ch : s) {
@@ -136,19 +122,16 @@ std::vector<std::vector<std::string>> decodeRecords(const std::string& s) {
     return recs;
 }
 
-// Masque de canaux MIDI ↔ texte. « 1-16 » (tous), « 2 », « 1,3,10-12 ». Format
-// compact à l'écriture : les suites consécutives sont repliées en intervalle, ce qui
-// rend neost.cfg lisible et modifiable à la main.
+// Masque de canaux MIDI ↔ texte. « 1-16 » (tous), « 2 », « 1,3,10-12 » : les suites
+// consécutives sont repliées en intervalle à l'écriture.
 uint16_t parseChannelMask(const std::string& s) {
-    // « none » : masque VIDE explicite, c'est-à-dire l'appareil coupé. Il faut un jeton
-    // pour ça, sinon un masque vide ne peut pas se distinguer d'une ligne illisible —
-    // et c'est ce qui faisait qu'un appareil dont on coupait TOUS les canaux (bouton
-    // `none` de la page MIDI) revenait « 1-16 » au redémarrage, donc grand ouvert.
+    // « none » : masque VIDE explicite (appareil coupé, bouton `none` de la page MIDI).
+    // Sans ce jeton, il ne se distinguerait pas d'une ligne illisible et reviendrait « 1-16 ».
     if (s == "none") return 0;
     uint16_t m = 0;
     std::size_t i = 0;
-    // Nombre saturé à 999 : une ligne éditée à la main (« 1-99999999999 ») débordait l'int
-    // (comportement indéfini), et la boucle des canaux tournait jusqu'à INT_MAX.
+    // Nombre saturé à 999 : sinon une ligne éditée à la main (« 1-99999999999 ») déborde
+    // l'int (comportement indéfini) et la boucle des canaux tourne jusqu'à INT_MAX.
     auto number = [&](int& v) {
         bool got = false;
         for (v = 0; i < s.size() && s[i] >= '0' && s[i] <= '9'; ++i, got = true)
@@ -165,8 +148,7 @@ uint16_t parseChannelMask(const std::string& s) {
             m = uint16_t(m | (1u << (c - 1)));
     }
     // Une ligne ILLISIBLE vaut « tous les canaux » plutôt qu'un appareil sourd dont
-    // l'utilisateur chercherait la panne. Le masque vide VOULU, lui, s'écrit « none »
-    // et est traité tout en haut : les deux cas ne se confondent plus.
+    // l'utilisateur chercherait la panne.
     return m ? m : uint16_t(0xFFFF);
 }
 
@@ -181,11 +163,11 @@ std::string formatChannelMask(uint16_t m) {
         if (e > c) { out += '-'; out += std::to_string(e); }
         c = e + 1;
     }
-    // Symétrique de parseChannelMask : un masque vide s'écrit « none », pas « 1-16 »
-    // — écrire « tous » pour dire « aucun » inversait le réglage au rechargement.
+    // Symétrique de parseChannelMask : un masque vide s'écrit « none ».
     return out.empty() ? std::string("none") : out;
 }
 
+// Clés crt_* : NaN → défaut, sinon bornage à la plage documentée dans CrtParams.h.
 static float crtF(const std::string& s, float lo, float hi, float dflt) {
     return std::clamp(configFloat(s, dflt), lo, hi);
 }
@@ -213,23 +195,16 @@ bool parseRtcConfig(const std::string& s, Rtc::DateTime& dt) {
     return true;
 }
 
-// Applique UNE ligne « clé=valeur » à `c`. Extrait de loadConfig pour être partagé
-// avec les PROFILS nommés (profiles/*.cfg, même format) : un profil n'écrit qu'un
-// sous-ensemble des clés, et tout ce qu'il omet garde donc la valeur déjà présente
-// dans `c`. C'est ce qui permet de charger un profil PAR-DESSUS la configuration
-// courante sans tenir à jour une liste de recopie champ par champ.
-// Fin de ligne CRLF (fichier passé par Windows, un éditeur, un partage réseau) :
-// getline ne retire que le \n, et TOUTES les valeurs sont comparées EXACTEMENT
-// (parseMachine, parseRamBytes, == "1"). Un \r collé faisait donc tomber chaque
-// clé sur son défaut SILENCIEUX — machine ST demandée, STE démarrée ; 4 Mo
-// demandés, 512 Ko alloués — et rendait tout chemin introuvable. Pire : saveConfig
-// réécrivait ensuite le fichier avec les \r intacts, donc la panne était définitive.
-// Même rognage que SymbolTable (Symbols.cpp). On retire aussi les espaces de fin —
-// SAUF sur les clés de CHEMIN (2026-11-12) : un dossier « /Users/me/Games  » est un
-// nom légal sous macOS et Linux, et le rognage le changeait en un dossier absent ;
-// au démarrage suivant, setDirectory échouait et gemdos= était vidé en silence.
-// Le '\r' reste retiré partout : aucun nom de fichier n'en finit par un, et
-// writeConfigKeys refuse d'écrire une valeur qui contient '\r' ou '\n'.
+// parseConfigLine est partagé avec les PROFILS nommés (profiles/*.cfg, même format) :
+// une clé qu'un profil omet garde la valeur déjà présente dans `c`, ce qui permet de
+// le charger PAR-DESSUS la configuration courante.
+// Rognage (trimConfigLine) : getline ne retire que le \n, et TOUTES les valeurs sont
+// comparées EXACTEMENT (parseMachine, parseRamBytes, == "1") ; un \r collé (CRLF)
+// ferait tomber chaque clé sur son défaut SILENCIEUX et rendrait tout chemin
+// introuvable. Les espaces de fin sont retirées aussi — SAUF sur les clés de CHEMIN :
+// « /Users/me/Games  » est un nom légal sous macOS et Linux. Le '\r' reste retiré
+// partout : aucun nom de fichier n'en finit par un, et writeConfigKeys refuse
+// d'écrire une valeur qui contient '\r' ou '\n'.
 static bool isPathKey(const std::string& line) {
     if (line.size() > 6 && line.rfind("scsi", 0) == 0 && line[4] >= '1' && line[4] <= '6' && line[5] == '=')
         return true;
@@ -355,26 +330,24 @@ void parseConfigLine(Config& c, std::string line) {
             const int ch = r.size() > 1 ? configInt(r[1]) : 0;
             Config::MidiInDev d{r[0], (ch >= 1 && ch <= 16) ? ch : 0,
                                 r.size() > 2 ? r[2] : std::string(), {}};
-            // 4e champ (splitter), absent des neost.cfg d'avant : aucune zone. Une
-            // chaîne illisible est IGNORÉE plutôt qu'à moitié appliquée — parseZones
-            // rend alors une liste vide (cf. MidiZones.hpp).
+            // 4e champ (splitter), facultatif : absent = aucune zone. Une chaîne
+            // illisible est IGNORÉE plutôt qu'à moitié appliquée — parseZones rend
+            // alors une liste vide (cf. MidiZones.hpp).
             if (r.size() > 3 && !neost::midi::parseZones(r[3], d.zones))
                 neost::log::err("[config] midi_in_devices: zones \"%s\" of \"%s\" "
                                 "unreadable - ignored\n", r[3].c_str(), r[0].c_str());
             c.midiInDevices.push_back(std::move(d));
         }
     }
-    // HÉRITÉ (clés répétables, format du 2026-08-29 au matin) : encore LU pour qu'un
-    // neost.cfg d'avant ne perde pas son studio en silence, jamais ÉCRIT — la
-    // première sauvegarde le convertit. Ces clés portent le défaut décrit plus haut ;
-    // c'est sans conséquence sur un neost.cfg, lu dans une Config NEUVE.
+    // HÉRITÉ (clés répétables) : encore LU pour qu'un ancien neost.cfg ne perde pas
+    // son studio, jamais ÉCRIT — la première sauvegarde le convertit. Le push_back
+    // est sans conséquence sur un neost.cfg, lu dans une Config NEUVE ; pour un
+    // profil, loadProfileInto vide la liste au premier appareil.
     else if (line.rfind("midi_out_device=", 0) == 0) {
-            // uid VIDE à dessein : ce format est d'ANTÉRIEUR aux identifiants uniques,
-            // il ne peut donc pas en porter. App::midiLearnUids() le renseigne à la
-            // première ouverture réussie de l'appareil, et la sauvegarde suivante
-            // convertit la ligne au format courant. Les autres champs gardent leur
-            // défaut de structure (cf. Config::MidiOutDev) — les nommer ici les
-            // recopierait, et un champ ajouté demain serait oublié en silence.
+            // uid VIDE à dessein : ce format n'en porte pas. App::midiLearnUids() le
+            // renseigne à la première ouverture réussie de l'appareil. Les autres
+            // champs gardent leur défaut de structure (cf. Config::MidiOutDev) : les
+            // nommer ici ferait oublier en silence un champ ajouté plus tard.
         Config::MidiOutDev d;
         d.name = line.substr(16);
         c.midiOutDevices.push_back(std::move(d));
@@ -487,9 +460,8 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("joymap=", 0) == 0) c.joymap = line.substr(7);
     else if (line.rfind("port0=", 0) == 0) c.port0 = (line.substr(6) == "auto") ? "auto" : "mouse";
     else if (line.rfind("joydeadzone=", 0) == 0) {
-        // Bornée comme volume= : négative, > 0.95 ou NaN (fichier hostile/corrompu),
-        // la valeur brute rendait le menu kiosque incontrôlable (padAxis compare
-        // fabs(v) > deadzone sans re-borner).
+        // Bornée comme volume= : négative, > 0.95 ou NaN, la valeur brute rendrait le
+        // menu kiosque incontrôlable (padAxis compare fabs(v) > deadzone sans re-borner).
         c.joydeadzone = configFloat(line.substr(12), Config{}.joydeadzone);
         if (!(c.joydeadzone >= 0.0f && c.joydeadzone <= 0.95f)) c.joydeadzone = 0.30f;
     }
@@ -499,8 +471,7 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("volume=", 0) == 0)
         c.volume = std::clamp(configFloat(line.substr(7), 1.0f), 0.0f, 1.0f);
     // Borné à la LECTURE comme Audio::setLatencyMs ([20, 250] ms, audio/Audio.hpp) :
-    // sans ça, « audio_latency_ms=99999 » (ou négatif) restait affiché et réécrit tel
-    // quel, alors que le son tournait sur une autre valeur.
+    // sinon la valeur affichée et réécrite diffère de celle sur laquelle le son tourne.
     else if (line.rfind("audio_latency_ms=", 0) == 0)
         c.audioLatencyMs = clampAudioLatencyMs(configInt(line.substr(17), Config{}.audioLatencyMs));
     else if (line.rfind("drivesound=", 0) == 0) c.driveSound = (line.substr(11) == "1");
@@ -581,11 +552,10 @@ Config loadConfig(const std::string& exeDir) {
 //     charger un profil ne doit pas déplacer les fenêtres de l'utilisateur.
 // Tout ce qui n'est PAS écrit ici reste donc inchangé au chargement d'un profil
 // (cf. parseConfigLine) — les deux fonctions se répondent, ne toucher qu'ensemble.
-// Une valeur s'écrit sur UNE ligne (2026-11-12). Un nom de fichier peut légalement
-// contenir '\n' sous macOS et Linux : écrit tel quel, « disk=/tmp/x.st\nmachine=megaste »
-// INJECTAIT des clés au relu (la disquette perdue, la machine changée). Une telle
-// valeur est refusée — écrite VIDE, et dite — plutôt qu'échappée : aucun lecteur
-// (GUI, headless --from-cfg, profils) n'aurait su la relire.
+// Une valeur s'écrit sur UNE ligne. Un nom de fichier peut légalement contenir '\n'
+// sous macOS et Linux : écrit tel quel, « disk=/tmp/x.st\nmachine=megaste » injecterait
+// des clés au relu. Une telle valeur est refusée — écrite VIDE, et dite — plutôt
+// qu'échappée : aucun lecteur (GUI, headless --from-cfg, profils) ne saurait la relire.
 static std::string oneLine(const std::string& v) {
     if (v.find_first_of("\r\n") == std::string::npos) return v;
     neost::log::err("[cfg] value with a line break not saved: \"%s\"\n", v.c_str());
@@ -680,7 +650,7 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
         f << (i ? ";" : "") << escapeField(w.midiInDevices[i].name) << '|'
           << w.midiInDevices[i].channel << '|' << escapeField(w.midiInDevices[i].uid);
         // Le 4e champ n'est écrit QUE s'il porte des zones : un studio sans splitter
-        // garde, octet pour octet, la ligne qu'il avait avant son introduction.
+        // garde sa ligne à trois champs, octet pour octet.
         if (!w.midiInDevices[i].zones.empty())
             f << '|' << escapeField(neost::midi::formatZones(w.midiInDevices[i].zones));
     }
@@ -763,7 +733,7 @@ Config persistableConfig(const Config& c, const EnvOverrides& o) {
     return w;
 }
 
-// A12 : créer le dossier utilisateur au premier enregistrement. L'écriture et le
+// Crée le dossier utilisateur au premier enregistrement. L'écriture et le
 // remplacement partagent le temporaire exclusif des images et des états NeoST.
 bool writeConfigAtomic(const std::string& finalPath, const Config& w, bool full,
                        bool cwdFallback, std::string& err) {
@@ -795,34 +765,28 @@ bool writeConfigAtomic(const std::string& finalPath, const Config& w, bool full,
     return false;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
 // PROFILS DE RÉGLAGES NOMMÉS — dossier profiles/, un fichier .cfg par profil, au
 // MÊME format que neost.cfg (cf. writeConfigKeys/parseConfigLine). neost.cfg reste
-// la configuration COURANTE, écrite automatiquement à chaque changement ; un profil
-// est une photo nommée qu'on rappelle plus tard (« 520 ST + TOS 1.02 + ma démo »).
-// Charger un profil = repartir de la config courante et lui appliquer les lignes du
-// fichier : ce qu'un profil ne dit pas ne change pas. Réservé à l'interface (le
-// headless n'a pas de notion de profil) → sous garde ImGui pour ne pas laisser de
-// fonctions inutilisées dans une compilation sans GUI.
-// ─────────────────────────────────────────────────────────────────────────────
+// la configuration COURANTE, écrite à chaque changement ; un profil est une photo
+// nommée. Le charger = appliquer ses lignes à la config courante : ce qu'il ne dit
+// pas ne change pas.
 // Dossier des profils : à côté du chemin de configuration choisi au démarrage.
 // Seul l'enregistrement d'un profil crée le dossier.
 std::string profilesDir(const std::string& exeDir) {
-    // A36 : les profils suivent le neost.cfg RETENU — sinon on écrirait des profils
-    // que la config ne retrouverait pas (config utilisateur d'un côté, profils à
-    // côté du binaire de l'autre). Un dossier `profiles` déjà utilisé à côté du
-    // binaire garde la priorité : on ne déplace pas les profils de quelqu'un.
+    // Les profils suivent le neost.cfg RETENU, sinon la config ne les retrouverait
+    // pas. Un dossier `profiles` déjà utilisé à côté du binaire garde la priorité :
+    // on ne déplace pas les profils de quelqu'un.
     const std::string legacy = exeDir + "/../profiles";
     std::error_code ec;
     if (fs::is_directory(legacy, ec)) return legacy;
     return neost::cfgpath::profilesDirFor(cfgPath(exeDir));
 }
 
-// Nom saisi → nom de FICHIER sûr. Le champ est libre : sans ce filtre, « ../neost.cfg »
-// ou un nom contenant « / » écrirait HORS du dossier des profils. On ne garde donc pas
-// une liste blanche de lettres (elle mangerait les accents, « Démos » → « Dmos ») : on
-// retire les séparateurs de chemin, les caractères de contrôle et les réservés Windows,
-// puis les points et espaces de bord (« .. », fichiers cachés, noms refusés par Windows).
+// Nom saisi → nom de FICHIER sûr : sans ce filtre, « ../neost.cfg » ou un nom contenant
+// « / » écrirait HORS du dossier des profils. Pas de liste blanche de lettres (elle
+// mangerait les accents) : on retire les séparateurs de chemin, les caractères de
+// contrôle et les réservés Windows, puis les points et espaces de bord (« .. », fichiers
+// cachés, noms refusés par Windows).
 // Renvoie "" si rien d'utilisable ne reste — l'appelant refuse alors d'écrire.
 std::string profileFileName(const std::string& in) {
     static const std::string kBanned = "/\\:*?\"<>|";

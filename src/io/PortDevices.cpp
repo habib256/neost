@@ -48,10 +48,9 @@ PortDevices::Device PortDevices::fromId(const char* s) {
 bool PortDevices::fits(Port p, Device d) {
     if (d == Device::None) return true;
     // Un seul port par périphérique : celui que sonde son logiciel. Les deux ports
-    // joystick ont pourtant le même connecteur DE-9, et une clé joystick entrait dans
-    // l'un comme dans l'autre — mais le jeu n'en lit qu'un, et sur l'autre elle ne sert
-    // à rien. Décision de l'auteur (2026-11-13) : ne plus la proposer ni la brancher
-    // ailleurs (menus GUI/web/Android, --plug, dongles.txt, neost.cfg).
+    // joystick ont le même connecteur DE-9, mais le jeu n'en lit qu'un : choix de l'auteur,
+    // la clé n'est ni proposée ni branchée ailleurs (menus GUI/web/Android, --plug,
+    // dongles.txt, neost.cfg).
     return p == defaultPort(d);
 }
 
@@ -65,7 +64,7 @@ void PortDevices::unplugAll() { for (auto& d : dev_) d = Device::None; reset(); 
 bool PortDevices::any() const { for (auto d : dev_) if (d != Device::None) return true; return false; }
 void PortDevices::reset() { serial_ = 0; timing_ = 0; osc_[0] = osc_[1] = 0; pressed_ = false; }
 
-// --- Port série ---------------------------------------------------------------
+// Port série.
 void PortDevices::onPortA(uint8_t a, int64_t now, Mfp& mfp) {
     switch (at(Port::Rs232)) {
     case Device::MusicMaster:
@@ -100,7 +99,7 @@ void PortDevices::gpipRead(uint8_t& v, int64_t now) const {
     }
 }
 
-// --- Ports joystick -----------------------------------------------------------
+// Ports joystick.
 void PortDevices::joyOverlay(Device d, uint8_t& joy, uint8_t& osc) {
     switch (d) {
     case Device::LeaderBoard:
@@ -121,7 +120,7 @@ void PortDevices::onJoystick(uint8_t& joy0, uint8_t& joy1) {
     joyOverlay(at(Port::Joy1), joy1, osc_[1]);
 }
 
-// --- Bouton de cartouche ------------------------------------------------------
+// Bouton de cartouche.
 void PortDevices::pressButton(Mfp& mfp) {
     const Device d = at(Port::CartButton);
     if (d == Device::None) return;

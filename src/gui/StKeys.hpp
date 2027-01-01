@@ -1,13 +1,8 @@
-// =============================================================================
 //  StKeys — touche GLFW → scancode « make » du clavier Atari ST.
 //
 //  Module PARTAGÉ par les frontends GLFW (bureau src/main.cpp ET web
-//  src/web/main_web.cpp — Emscripten fournit le même GLFW). A21, audit
-//  2026-08-27 : cette table vivait en DEUX copies, et la copie web s'arrêtait
-//  avant le pavé numérique, Undo et Help — et n'avait pas du tout le keymap
-//  international (un hôte AZERTY sous TOS FR tapait en QWERTY dans le
-//  navigateur). Une seule définition, deux appelants — même recette que
-//  core/AudioMix et util/HostPath, pour la même raison.
+//  src/web/main_web.cpp — Emscripten fournit le même GLFW) : une seule
+//  définition, deux appelants.
 //
 //  Deux étages, port de Hatari sdl/keymap.c :
 //   · SYMBOLIQUE pour les touches imprimables hors rangée numérique : le CARACTÈRE
@@ -22,7 +17,6 @@
 //  make par appui, comme Hatari).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 
 #include <algorithm>

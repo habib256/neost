@@ -49,15 +49,12 @@ namespace {
     // [F] La fenêtre de 2 cycles reste sans relevé. Tranché par : compter les accès après EXG, NOP et MULU sur un STE.
     constexpr int kResumeCountWindow = 2;
     constexpr int kArbOut           = 4;
-    // Délai avant la prise de bus au DÉMARRAGE d'un blit — port de
-    // `Blitter_CyclesBeforeStart = 4 + 4` (blitter.c, branche BLITTER_RUN_CE de
-    // Blitter_Control_WriteByte [D] blitter.c:1393 @ f0736b24), dont le commentaire d'Hatari dit : « 4 cycles to
+    // Délai avant la prise de bus au DÉMARRAGE d'un blit : `Blitter_CyclesBeforeStart = 4 + 4`, branche
+    // BLITTER_RUN_CE de Blitter_Control_WriteByte [D] blitter.c:1393 @ f0736b24, « 4 cycles to
     // complete current bus write to ctrl reg + 4 cycles before blitter request the bus ».
     // ⚠ À 8 MHz, c'est 8 au DÉMARRAGE (début d'écriture de $FF8A3C), mais 4 à la REPRISE d'une
-    // tranche non-hog (Blitter_HOG_CPU_mem_access_after [D] blitter.c:1603 @ f0736b24 pose 4). NeoST utilisait 4 dans
-    // les DEUX cas : chaque blit démarrait donc 4 cycles trop tôt. Mesuré par l'étalon
-    // `blitter_timer` (chantier BL5) : la dérive vs l'oracle est bien PAR BLIT et non par
-    // tranche — doubler la taille du blit (4 → 8 tranches) ne la double pas.
+    // tranche non-hog (Blitter_HOG_CPU_mem_access_after [D] blitter.c:1603 @ f0736b24 pose 4). Étalon
+    // `blitter_timer` : l'écart à l'oracle est PAR BLIT, pas par tranche (4 → 8 tranches ne le double pas).
     constexpr int kStartDelayCycles = 4 + 4;
     // [A] Prise du bus, délai de départ, restitution et coût d'un accès sur Mega STE : machine de DarkLord, BLITTIME d'Anima
     // (Atari-Forum p504508), blits HOG de 4 à 12 lignes lancés par mot, octet ou BSET. NeoST y tombe à 0,05 % près dans
@@ -90,8 +87,7 @@ namespace {
 
 void Blitter::reset(bool cold) {
     // Blitter_Reset (Hatari [D] blitter.c:271-307 @ f0736b24) ne touche ni la RAM halftone
-    // ni le registre source à décalage. Le reset chaud annule le transfert,
-    // sans perdre ces données ; une nouvelle session froide les initialise.
+    // ni le registre source à décalage.
     // [B] Netlist 4051/ST-4082 : /RESET n'atteint que les verrous BUSY et HOG ; skew, HOP,
     // OP, ligne, smudge, NFSR/FXSR, compteurs et adresses n'ont pas de remise à zéro.
     // Le reset chaud n'efface donc que BUSY/HOG (le blit en cours est abandonné).
@@ -111,10 +107,9 @@ void Blitter::reset(bool cold) {
     cpuBusCnt_ = 0; bus_.blitterCountCpu = false;
     clearPreStartWindow();
     if (sched_) sched_->cancel(Scheduler::BLITTER);
-    // La sortie INT (GPU_DONE → GPIP3) recopie BUSY : le blit annulé la fait
-    // retomber avec lui. Sans ça, un reset chaud en plein blit laissait GPIP3 à 1
-    // (blit fantôme) jusqu'à la fin d'un blit ultérieur, dont le départ ne
-    // produisait plus de front. Machine::reset remet le MFP AVANT le blitter :
+    // La sortie INT (GPU_DONE → GPIP3) recopie BUSY : le blit annulé la fait retomber avec lui,
+    // sinon GPIP3 reste à 1 et le départ du blit suivant ne produit plus de front.
+    // Machine::reset remet le MFP AVANT le blitter :
     // IER est nul, ce front descendant ne laisse donc aucune requête pendante.
     if (bus_.mfp) bus_.mfp->setBlitterLine(true);
 }
@@ -201,7 +196,7 @@ void Blitter::writeWord(uint32_t addr, uint16_t v) {
 // Blitter_FlushCycles ([D] blitter.c:342-375 @ f0736b24). Appelé pour CHAQUE accès bus (4 cycles) et
 // pour chaque arbitration (prise 4/8, restitution 4), JAMAIS en lot : c'est la
 // granularité d'Hatari, et c'est elle qui permet à une échéance tombant au milieu
-// d'une tranche d'être servie à l'heure (chantier BL4). Moira avance son horloge — le
+// d'une tranche d'être servie à l'heure. Moira avance son horloge — le
 // CPU « attend » que le blitter rende le bus, cf. addBusWaitCycles.
 void Blitter::billCycles(int n) {
     // UNE SEULE BASE DE TEMPS (port de Blitter_AddCycles, [D] blitter.c:351-352 @ f0736b24) : chez
@@ -214,10 +209,9 @@ void Blitter::billCycles(int n) {
     //  · HORS quantum (callback Scheduler entre deux cpu.run()) : avancer aussi
     //    l'ordonnanceur, car aucun retour de Cpu68k::run ne facturera ces cycles.
     // L'invariant complet (discriminant Cpu68k::inRun) vit dans Bus::stealBusCycles
-    // (A23) — le FDC (billDmaCycles) partage la même primitive.
+    // — le FDC (billDmaCycles) partage la même primitive.
     bus_.stealBusCycles(sched_, n);
-    // Une tranche peut maintenant tourner DANS le quantum CPU. Préserver le
-    // dispatch par accès de BL4 : reverser le temps, rebaser le quantum puis
+    // Tranche DANS le quantum CPU : reverser le temps, rebaser le quantum puis
     // servir les échéances franchies, sans compter ces cycles deux fois.
     // `true` : une fin de trame franchie par ces cycles enchaîne la trame suivante à
     // son heure (Scheduler::syncToRollingFrames).
@@ -227,7 +221,7 @@ void Blitter::billCycles(int n) {
 uint8_t Blitter::read8(uint32_t addr) {
     const uint32_t off = addr & 0x3F;
     // $FF8A3E/$FF8A3F : zone void du blitter (Hatari [D] ioMemTabSTE.c:199 @ f0736b24 = IoMem_VoidRead,
-    // « No bus error here ») → lit 0xFF, pas la case reg_ (qui valait 0x00).
+    // « No bus error here ») → lit 0xFF, pas la case reg_.
     if (off >= 0x3E) return 0xFF;
     // [B] Netlist ST-4082 : la validation de lecture ne dépend pas de UDS/LDS — un accès
     // octet relit le registre vivant (Hatari rend son tampon IoMem brut).
@@ -239,11 +233,9 @@ void Blitter::write8(uint32_t addr, uint8_t v) {
     // IoMem_bput stocke l'octet AVANT Blitter_CheckAccess_Byte [D] blitter.c:972 @ f0736b24 : l'écriture
     // rejetée reste donc relisible sans modifier le registre matériel.
     if (off < 0x3A) return;                // registre mot : strobe WW absent ([B] Netlist ST-4082 f.13)
-    // Accès OCTET valides UNIQUEMENT pour les registres 8 bits HOP/LOP/contrôle/
-    // skew ($FF8A3A-$FF8A3D) ; un accès octet à un registre MOT (halftone RAM,
-    // adresses, incréments, endmasks, compteurs : $FF8A00-$FF8A39) est IGNORÉ,
-    // comme sur le vrai blitter (cf. Hatari Blitter_CheckAccess_Byte [D] blitter.c:972 @ f0736b24). Les
-    // écritures mot/long, elles, passent par write16/write32 (Bus). $FF8A3E/3F = void
+    // Accès OCTET valides UNIQUEMENT pour HOP/LOP/contrôle/skew ($FF8A3A-$FF8A3D) ; vers un
+    // registre MOT ($FF8A00-$FF8A39) il est IGNORÉ (cf. Hatari Blitter_CheckAccess_Byte
+    // [D] blitter.c:972 @ f0736b24). Mot/long : write16/write32 (Bus). $FF8A3E/3F = void
     // (IoMem_VoidWrite) → ignorées aussi.
     if (off < 0x3A || off >= 0x3E) return;
     const bool wasBusy = reg_[0x3C] & 0x80;
@@ -266,7 +258,7 @@ void Blitter::writeRegisters(uint32_t off, uint32_t value, unsigned bytes) {
     // chaque mot indépendamment (les adresses source/destination comptent deux mots).
     // Les registres octet ($FF8A3A-$FF8A3D) se chargent sur leur seul strobe. Le
     // tampon IoMem d'Hatari (octets rejetés réutilisés à l'écriture suivante) n'a pas
-    // d'équivalent dans le circuit (champ ioRaw_ retiré du format en v53).
+    // d'équivalent dans le circuit (champ ioRaw_ retiré du format d'état en v53).
     const uint32_t end = off + bytes;
     for (uint32_t pos = off; pos < end && pos < 0x3E; ++pos) {
         const uint8_t v = uint8_t(value >> (8 * (end - 1 - pos)));
@@ -335,11 +327,9 @@ void Blitter::controlWritten(bool wasBusy) {
     else if (midBlit_) pauseTransfer();
 }
 
-// -----------------------------------------------------------------------------
 //  Démarrage / reprise (BUSY écrit à 1). Mode HOG : tout le transfert d'un coup,
 //  CPU arrêté pour la durée totale. Non-hog : PRE_START puis 1re tranche de
 //  64 accès, suivie de fenêtres CPU/blitter alternées via l'ordonnanceur.
-// -----------------------------------------------------------------------------
 void Blitter::start() {
     // [B] Atari, manuel du BLiTTER, § 4.2, p. PDF 12 (impr. 10) : X COUNT et Y COUNT,
     // « the maximum is 65536 designated by zero ».
@@ -352,8 +342,8 @@ void Blitter::start() {
     // Transfert DÉJÀ terminé (y_count résiduel 0) : poser BUSY ne relance RIEN —
     // BUSY et HOG sont effacés (port fidèle [D] blitter.c:1433-1437 @ f0736b24). C'est le
     // protocole restart du driver blitter du TOS (re-set BUSY après chaque blit) :
-    // l'ancien code relisait 0→65536 et relançait un blit de 65536 lignes qui
-    // labourait toute la RAM (bureau TOS 1.06 STE scramblé au moindre redraw).
+    // relire ce 0 comme 65536 relancerait un blit de 65536 lignes à travers toute la RAM
+    // (témoin : bureau du TOS 1.06 STE brouillé au moindre redraw).
     if (!midBlit_ && yLatch_ == 0) {
         reg_[0x3C] &= ~(0x80 | 0x40);
         return;
@@ -424,7 +414,7 @@ void Blitter::start() {
 // « perd » arbitration + part du blitter, puis garde le bus pour 64 accès bus CPU
 // RÉELS (comptés par noteCpuBusAccess, qui datera la tranche suivante).
 void Blitter::onSlice() {
-    // Chantier BL4 : les accès bus dispatchent désormais l'ordonnanceur (billCycles →
+    // Les accès bus dispatchent l'ordonnanceur (billCycles →
     // addStolenCycles → syncTo), donc un callback peut tourner PENDANT la tranche. Rien
     // ne réarme Scheduler::BLITTER dans cette fenêtre (l'échéance a été consommée avant
     // l'appel, et noteCpuBusAccess suppose un accès bus CPU, impossible ici), mais on
@@ -465,8 +455,7 @@ void Blitter::onSlice() {
         // Part CPU non-hog : armer le comptage des accès bus CPU (port
         // BLITTER_PHASE_COUNT_CPU_BUS + CountBusCpu = 0, [D] blitter.c:937 @ f0736b24). Le CPU ne
         // reprend qu'après le stall facturé ci-dessus ; son 64ᵉ accès déclenchera
-        // PRE_START (+4 cycles) via noteCpuBusAccess. (Ancien modèle : forfait de
-        // 256 cycles, non-CE — le CPU « payait » sa part même sans toucher le bus.)
+        // PRE_START (+4 cycles) via noteCpuBusAccess.
         cpuBusCnt_ = 0;
         bus_.blitterCountCpu = true;
     }
@@ -539,13 +528,11 @@ void Blitter::finishTransfer() {
     if (bus_.mfp) bus_.mfp->setBlitterLine(true);
 }
 
-// -----------------------------------------------------------------------------
 //  Transfert par tranche — port de Hatari Blitter_Step [D] blitter.c:777 @ f0736b24/ProcessWord. L'état de
 //  reprise vit dans les registres relisibles (adresses, X/Y count, ligne
 //  halftone) + les membres haveFxsr_/nfsrInt_/buffer_/busWord_ : une tranche
 //  reprend exactement où la précédente s'est arrêtée. `maxBusAccesses` < 0 =
 //  transfert complet (HOG) ; la découpe se fait à la frontière de MOT.
-// -----------------------------------------------------------------------------
 bool Blitter::runSlice(int maxBusAccesses) {
     auto rd16 = [&](uint32_t o) -> uint16_t { return uint16_t((reg_[o] << 8) | reg_[o + 1]); };
     auto wr16 = [&](uint32_t o, uint16_t w) { reg_[o] = uint8_t(w >> 8); reg_[o + 1] = uint8_t(w); };
@@ -579,8 +566,7 @@ bool Blitter::runSlice(int maxBusAccesses) {
     // (Blitter_SourceFetch [D] blitter.c:497 @ f0736b24(true)) réinjecte ce bus_word dans le registre à décalage.
     // Au dernier mot d'une ligne NFSR la lecture source normale est SAUTÉE, donc le
     // dernier accès bus est la lecture (ou l'écriture) de la destination : c'est bien
-    // CE mot qui est réinjecté, pas la dernière source. (Bug corrigé : on suivait
-    // « lastSrc » = dernière source, d'où des pixels parasites sur les icônes GEM.)
+    // CE mot qui est réinjecté, pas la dernière source (sinon : pixels parasites).
     uint32_t buffer  = buffer_;     // persistance Hatari (pas de remise à 0 par blit)
     uint16_t busWord = busWord_;
     bool     haveFxsr = haveFxsr_;
@@ -709,14 +695,13 @@ bool Blitter::runSlice(int maxBusAccesses) {
     buffer_ = buffer; busWord_ = busWord;   // persistance Hatari du registre à décalage
     haveFxsr_ = haveFxsr; nfsrInt_ = nfsrInt;
     // État du mot en cours (suspension mid-word) : sans cette sauvegarde, la reprise
-    // REFERAIT la lecture source (double srcShift → pipeline skew corrompu, mots
-    // perdus au bord des icônes GEM — bug débusqué à la fenêtre [BW] du walk-mouse).
+    // REFERAIT la lecture source (double srcShift → pipeline skew corrompu, mots perdus).
     haveSrc_ = haveSrc; haveDst_ = haveDst; dstWord_ = dstWord;
     // Les compteurs d'adresse n'ont que 23 bits (A23-A1) : un incrément qui passe sous 0
     // ou au-delà de $FFFFFE reboucle dans les 16 Mo, il ne déborde pas dans un octet
     // haut. [D] stBlitter.sv:115,132,616 @ a00deb5b : srcAddr/dstAddr en [23:1], relus
-    // { 8'h0, addr[23:16] }. readWord/writeWord masquaient déjà l'accès ; sans masque
-    // ici, $FF8A24/$FF8A32 relisaient $FF/$01 au lieu du rebouclage.
+    // { 8'h0, addr[23:16] }. readWord/writeWord masquent l'accès ; sans masque
+    // ici, $FF8A24/$FF8A32 reliraient $FF/$01 au lieu du rebouclage.
     srcAddr &= 0xFFFFFE; dstAddr &= 0xFFFFFE;
     wr16(0x24, uint16_t(srcAddr >> 16)); wr16(0x26, uint16_t(srcAddr));
     wr16(0x32, uint16_t(dstAddr >> 16)); wr16(0x34, uint16_t(dstAddr));

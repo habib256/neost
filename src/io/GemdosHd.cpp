@@ -1,4 +1,3 @@
-// =============================================================================
 //  GemdosHd.cpp — Émulation « disque dur GEMDOS » (port de Hatari gemdos.c).
 //
 //  Port fidèle de extern/hatari/src/gemdos.c (+ cpu/hatari-glue.c OpCode_* et
@@ -13,7 +12,6 @@
 //  La LOGIQUE de redirection (chemins, handles, DTA, Pexec) est portée 1:1.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "io/GemdosHd.hpp"
 #include "util/Env.hpp"
 #include "util/Utf8Io.hpp"
@@ -105,10 +103,10 @@
 //  s'appelle NEOST.TOS et affiche les raccourcis NeoST (accents = jeu de
 //  caractères Atari ST). Regénéré : C-NAME (+$18), C-BSIZ (+$14), texte (+$76) ;
 //  code et adresses $FA0024/$FA002A (CART_OLDGEMDOS/CART_GEMDOS) inchangés.
-//  Divergence NeoST (2026-11-11) : l'échec du chargement après l'opcode PEXEC ($48)
+//  Divergence NeoST : l'échec du chargement après l'opcode PEXEC ($48)
 //  saute (bra.w, puis NOP jusqu'à $57) vers une routine ajoutée en fin, assemblée à
-//  la main : cleanup ($246) rend Mfree(p_env) PUIS Mfree(basepage). Hatari ne rendait
-//  que la basepage : l'environnement créé par Pexec 5/7 restait au parent (14 octets
+//  la main : cleanup ($246) rend Mfree(p_env) PUIS Mfree(basepage). Hatari ne rend
+//  que la basepage : l'environnement créé par Pexec 5/7 resterait au parent (14 octets
 //  par échec, [C] TOS 1.04/2.06/EmuTOS exécutés : Malloc(-1) inchangé après un
 //  Pexec 0 refusé depuis A:).
 //      2F00 2F08 2F28002C 3F3C0049 4E41 5C8F 3F3C0049 4E41 5C8F 201F 4E73
@@ -344,13 +342,13 @@ int clip_to_83(std::string& name) {
     return (int)name.size();
 }
 
-// Jeu de caractères des noms (0.7.9). Un nom hôte en UTF-8 dont tous les caractères
+// Jeu de caractères des noms. Un nom hôte en UTF-8 dont tous les caractères
 // existent chez l'Atari se présente au programme avec SES octets (« é » = $82) ; un nom
 // Atari à octet ≥ $80 se crée sur l'hôte en UTF-8 (NFC), ce que Windows et macOS
 // exigent (≙ [D] hatari/src/gemdos.c:1187, 1417 et 1438 @ 36a8acf0, Str_Filename_Atari2Host
 // et Host2Atari, conversion facultative chez Hatari, toujours faite ici). Un nom hôte
 // qui n'est pas de l'UTF-8 (dossier écrit en octets bruts sous Linux avant la 0.7.9) ou
-// dont un caractère manque au jeu de l'Atari reste tel quel, comme avant : un fichier
+// dont un caractère manque au jeu de l'Atari reste tel quel : un fichier
 // déjà écrit garde le nom sous lequel le programme le connaît.
 std::string atariFormOf(const std::string& host) {
     bool high = false;
@@ -378,8 +376,8 @@ std::string host2atari(const std::string& src) {
         if (u < 32 || u == 127) { c = INVALID_CHAR; continue; }
         switch (c) {
         // ⚠ PAS '{' / '}' : Str_Filename_Host2Atari les conserve (str.c) — les
-        // remplacer rendait le nom listé par Fsfirst inouvrable (le '+' de
-        // remplacement ne re-matchait pas le fichier hôte via onlyInvalid).
+        // remplacer rendrait le nom listé par Fsfirst inouvrable (le '+' de
+        // remplacement ne re-matche pas le fichier hôte via onlyInvalid).
         case '*': case '/': case ':': case '?': case '\\':
             c = INVALID_CHAR; break;
         default: if (u < 128) c = (char)toupper(u);
@@ -390,9 +388,8 @@ std::string host2atari(const std::string& src) {
 
 // Chemins de l'HÔTE : une seule définition pour tout NeoST — util/HostPath.
 // Ce fichier n'en garde que les adaptateurs de signature (Hatari passe ses chemins
-// par référence). La règle « absolu » y est consciente de Windows (lettre de lecteur,
-// racine UNC) et EXERÇABLE hors Windows, ce qui manquait quand le lecteur GEMDOS est
-// resté mort sur tous les paquets Windows (issue #37) — cf. tests/selftest_logic.cpp.
+// par référence). La règle « absolu » y connaît Windows (lettre de lecteur, racine UNC)
+// et s'exerce hors Windows — cf. tests/selftest_logic.cpp.
 
 // File_CleanFileName : retire les '/' de fin (mais en garde si len <= 2).
 void cleanFileName(std::string& s) { s = hostpath::stripTrailingSep(s); }
@@ -436,17 +433,12 @@ bool GemdosHd::setDirectory(const std::string& hostDir) {
     journalClear();               // un autre dossier : les points d'avant ne le décrivent pas
     // Le dossier monté doit être ABSOLU (comme Configuration_Apply chez Hatari, qui
     // applique File_CleanFileName PUIS File_MakeAbsoluteName avant GemDOS_InitDrives).
-    // Gardé relatif, il ne pouvait jamais préfixer le chemin absolu que gemChDir
-    // compare : TOUT Dsetpath échouait en EPTHNF, y compris « C:\ » — un installeur
-    // qui entre dans un sous-dossier avant d'écrire déversait alors ses fichiers à la
-    // racine du lecteur. La GUI masquait le bug (elle résout déjà le chemin), pas le
-    // headless (« --gemdos ../rel/dir »).
+    // Relatif (« --gemdos ../rel/dir »), il ne préfixe jamais le chemin absolu que
+    // gemChDir compare : TOUT Dsetpath échoue en EPTHNF, y compris « C:\ ».
     std::string absDir = hostDir;
     makeAbsoluteName(absDir);
-    // VALIDER AVANT DE DÉTRUIRE : initDrives ferme les fichiers ouverts, purge les DTA
-    // et vide la table de lecteurs. L'appeler puis constater « aucun lecteur mappé »
-    // laissait le montage PRÉCÉDENT en miettes — un simple dossier disparu (clé USB
-    // retirée) suffisait à tuer le C: de la session, sans reset ni retour en arrière.
+    // initDrives valide AVANT de détruire : en cas d'échec (dossier disparu), le montage
+    // précédent, ses fichiers ouverts et ses DTA restent intacts.
     if (!initDrives(absDir)) {
         neost::log::err("[gemdos] no available GEMDOS drive from %s (current mount kept)\n", hostDir.c_str());
         return false;
@@ -498,9 +490,8 @@ void GemdosHd::unmount() {
     journalClear();
     bus_.gemdos = nullptr;
     // Ne retirer QUE la cartouche système GEMDOS — reconnaissable à son chemin VIDE
-    // (elle est posée en mémoire par setDirectory, pas chargée d'un fichier). Vider
-    // inconditionnellement effaçait une cartouche UTILISATEUR fraîchement branchée,
-    // les deux partageant le même stockage bus_.cart ($FA0000).
+    // (posée en mémoire par setDirectory, pas chargée d'un fichier) : une cartouche
+    // UTILISATEUR partage le même stockage bus_.cart ($FA0000).
     if (bus_.mountedCartPath().empty()) bus_.ejectCart();
     active_ = false;
     neost::log::err("[gemdos] GEMDOS HDD unmounted\n");
@@ -543,11 +534,10 @@ void GemdosHd::reset() {
 // -----------------------------------------------------------------------------
 // ⚠ NON-FAUTIVES, comme les STMemory_* d'Hatari : ces helpers tournent HORS de
 // Moira::execute(), donc hors de tout try/catch — un pointeur invité forgé vers
-// une MMIO fautive ($FF8604, $FF9200…) jetait moira::BusError jusqu'à
-// std::terminate (crash de l'émulateur entier). Lecture : RAM + ROM ; écriture :
-// RAM seule. Hors zone → 0 / écriture ignorée, l'appel GEMDOS échoue proprement
-// par ses propres chemins d'erreur. Bonus : plus d'effet de bord MMIO (une
-// lecture ACIA consommait l'octet RX pendant un trap).
+// une MMIO fautive ($FF8604, $FF9200…) jetterait moira::BusError jusqu'à
+// std::terminate. Lecture : RAM + ROM ; écriture : RAM seule. Hors zone → 0 /
+// écriture ignorée, l'appel GEMDOS échoue par ses propres chemins d'erreur, et
+// aucune MMIO ne subit d'effet de bord (une lecture ACIA consommerait l'octet RX).
 uint8_t  GemdosHd::readByte (uint32_t a) { return checkArea(a, 1, true) ? bus_.read8(a)  : 0; }
 uint16_t GemdosHd::readWord (uint32_t a) { return checkArea(a, 2, true) ? bus_.read16(a) : 0; }
 uint32_t GemdosHd::readLong (uint32_t a) { return checkArea(a, 4, true) ? bus_.read32(a) : 0; }
@@ -568,8 +558,8 @@ bool GemdosHd::checkArea(uint32_t addr, uint32_t size, bool allowRom) {
         if (a >= bus_.romBase && a < romEnd && size <= romEnd - a)
             return true;
         // Port cartouche, lu par le TOS comme n'importe quelle mémoire (Hatari :
-        // banque ABFLAG_ROM, cpu/memory.c). Un tampon Fwrite ou un nom de fichier
-        // posé là était refusé (ERANGE, ou repli sur le TOS).
+        // banque ABFLAG_ROM, cpu/memory.c) : un tampon Fwrite ou un nom de fichier
+        // peut s'y trouver.
         if (a >= stmap::CART_BASE && a < stmap::CART_END && size <= stmap::CART_END - a)
             return true;
     }
@@ -671,18 +661,13 @@ bool GemdosHd::initDrives(const std::string& hostDir) {
         if (multi) { d.hdEmuDir.push_back(PATHSEP); d.hdEmuDir.push_back((char)('C' + i)); }
         int driveNumber = 2 + i + skipped;
         if (hostDriveFolderExists(d.hdEmuDir, driveNumber)) {
-            // SÉCURITÉ/correction — canonicaliser PHYSIQUEMENT la racine du lecteur au
-            // montage (le dossier vient d'être confirmé existant). Sans ça, hdEmuDir
-            // restait LEXICAL (makeAbsoluteName seul) alors que tout `host` produit par
-            // clampToSandbox est physicalCanon() (liens résolus) : sur un montage dont
-            // le chemin traverse un lien symbolique (macOS /tmp→/private/tmp, ~ ou /var
-            // symlinkés sous Linux), les deux vivaient dans des espaces de noms distincts.
-            // Conséquences RÉELLES : gemChDir comparait host canonique vs hdEmuDir brut
-            // → Dsetpath échouait toujours en EPTHNF (« Impossible de définir le dossier »),
-            // et gemSFirst("C:\\") calculait rootLen sur la longueur brute → scan du dossier
-            // PARENT du bac à sable. Canonicaliser ici met TOUTES les comparaisons
-            // host↔hdEmuDir (gemChDir, gemSFirst, gemDgetpath, createHostFileName) dans le
-            // même espace de noms. Idempotent (physicalCanon(canon) == canon).
+            // SÉCURITÉ : racine canonicalisée PHYSIQUEMENT au montage (liens résolus),
+            // comme tout `host` produit par clampToSandbox. Lexicale, sur un chemin qui
+            // traverse un lien symbolique (macOS /tmp→/private/tmp), elle ferait échouer
+            // Dsetpath en EPTHNF (gemChDir) et fausserait rootLen dans gemSFirst("C:\\")
+            // → scan du dossier PARENT du bac à sable. Toutes les comparaisons
+            // host↔hdEmuDir (gemChDir, gemSFirst, gemDgetpath, createHostFileName) vivent
+            // ainsi dans le même espace de noms. Idempotent.
             d.hdEmuDir = physicalCanon(d.hdEmuDir);
             d.driveNumber = driveNumber;
             d.used = true;
@@ -787,8 +772,7 @@ int GemdosHd::closeFileHandle(int i, bool guestClose) {
 // détruit ; ouvert par le processus courant → son OFD est fermé (ixclose) et l'entrée
 // de handle reste, marquée, jusqu'au Fclose qui rendra EINTRN. TOS 1.04, 1.62, 2.06
 // et EmuTOS exécutés (banc A/B). openByOther vérifie (rien ne change), markDeleted délie :
-// séparés pour ne délier qu'une fois la destruction RÉUSSIE (un fopen ou un unlink qui
-// échoue laissait les handles du processus marqués détruits sur un fichier intact).
+// séparés pour ne délier qu'une fois la destruction RÉUSSIE (fopen ou unlink peut échouer).
 bool GemdosHd::openByOther(const std::string& host) {
     const uint32_t current = currentBasepage();
     for (int i = 0; i < MAX_FILE_HANDLES; ++i) {
@@ -1065,15 +1049,15 @@ void GemdosHd::replaceForcedTarget(int idx, int replacement) {
 int GemdosHd::currentDrive() {
     // [C] EmuTOS fsmain.c xsetdrv @ 5679730f : Dsetdrv écrit run->p_curdrv ; Pexec le
     // recopie du parent (proc.c). Lire la basepage suit donc le vrai lecteur courant
-    // de CE processus — un enfant qui change de lecteur ne le change plus pour son
+    // de CE processus — un enfant qui change de lecteur ne le change pas pour son
     // parent. Repli sur le dernier Dsetdrv vu tant que la basepage est illisible (boot).
     // [C] TOS 4.02 et 4.04 exécutés (2026-12-04, programme lancé par le bureau depuis C:
     // qui lit son octet $37 puis appelle Dgetdrv, avant et après un Dsetdrv(2)) : Dgetdrv
     // rend 2 mais l'octet $37 de la basepage reste à 0 ; TOS 1.04, 1.62, 2.06 et EmuTOS y
     // ont 2. Sous TOS 4, l'octet n'est donc pas le lecteur courant : on suit le dernier
     // Dsetdrv, comme [D] Hatari gemdos.c:1649 @ 36a8acf0 (GemDOS_SetDrv, CurrentDrive global).
-    // Sans cela, un programme lancé de C: qui ouvre « DATA.BIN » sans lecteur voyait sa
-    // requête partir vers A: (EKO System, Electric Night : EPTHNF, retour au bureau).
+    // Sinon un Fopen sans lecteur d'un programme lancé de C: part vers A: (EKO System,
+    // Electric Night : EPTHNF, retour au bureau).
     if (bus_.tosVersion >= 0x400 && !romIsEmuTos()) return currentDrive_;
     const uint32_t bp = currentBasepage();
     if (bp && checkArea(bp + BP_CURDRV, 1, false)) {
@@ -1091,9 +1075,9 @@ void GemdosHd::forgetProcess(uint32_t bp) {
 // Processus morts sans que la cartouche ait vu leur Pterm. [C] EmuTOS bdos/console.c:101,
 // 224, 405 et proc.c:604 @ 5679730f : Ctrl-C à la console appelle xterm(-32) DANS le
 // GEMDOS, sans trap #1 ; xterm → ixterm ferme les fichiers du processus, rend ses
-// dossiers courants et sa mémoire. Le trap seul (terminateClose) ne le voyait pas : le
-// processus suivant né à la même basepage héritait du dossier, des Fforce et des fichiers
-// hôtes ouverts du mort, et son parent ne pouvait plus détruire ces fichiers (EACCDN).
+// dossiers courants et sa mémoire. Le trap seul (terminateClose) ne le voit pas : le
+// processus suivant né à la même basepage hériterait du dossier, des Fforce et des fichiers
+// hôtes ouverts du mort, et son parent ne pourrait plus détruire ces fichiers (EACCDN).
 // TOS 1.04 et EmuTOS exécutés, programmes sur A: et fichiers sur A: puis C:.
 //
 // Règle retenue : le TOS n'a qu'UN processus courant, et ses ancêtres (p_parent) sont
@@ -1222,8 +1206,7 @@ void GemdosHd::setExtraAttr(const std::string& host, uint8_t bits) {
     else extraAttr_.erase(host);
 }
 // Frename réussi. `bits` : attributs de la SOURCE, lus AVANT rename() — après, le chemin
-// source n'existe plus, la lecture hôte rendait 0 et l'ancien moveExtraAttr effaçait
-// l'attribut étendu que le fichier venait d'emporter. Les handles ouverts suivent aussi :
+// source n'existe plus et la lecture hôte rend 0. Les handles ouverts suivent aussi :
 // le TOS garde dans l'OFD la position de l'entrée de dossier, que Frename renomme sur
 // place, et la fermeture pose archive et date Fdatime sur le NOUVEAU nom ([C] EmuTOS
 // fsopnclo.c ixclose @ 5679730f ; TOS 1.04, 2.06 et EmuTOS exécutés, banc A/B). Un
@@ -1441,9 +1424,8 @@ bool GemdosHd::journalKeep(const std::string& host) {
     if (!fs::is_regular_file(at, ec)) return true;          // un dossier : son contenu est retenu à part
     // Chemin relatif au dossier monté sous sa forme PHYSIQUE, comme `host` (clampToSandbox) :
     // monté par un lien (/var → /private/var sous macOS, /sdcard sous Android), la forme
-    // lexicale donnait « ../.. » ; le repli sur le seul nom confondait alors A\LOG et B\LOG,
-    // et la seconde, jugée déjà gardée, était effacée sans copie. Hors du montage (jamais
-    // vu) : rien n'est défait plutôt qu'une copie au mauvais nom.
+    // lexicale donnerait « ../.. », et un repli sur le seul nom confondrait A\LOG et B\LOG.
+    // Hors du montage (jamais vu) : rien n'est défait plutôt qu'une copie au mauvais nom.
     const fs::path rel = at.lexically_relative(neost::u8::path(physicalCanon(mountedDirectory_)));
     if (rel.empty() || *rel.begin() == "..") {
         neost::log::err("[gemdos] cannot keep %s before taking it back: outside %s\n", host.c_str(), mountedDirectory_.c_str());
@@ -1520,8 +1502,8 @@ bool GemdosHd::hostJournalRollback(uint64_t mark, bool keep) {
     for (std::size_t i = from; i < journal_.size(); ++i)
         if (journal_[i].broken) return false;
     // Avant tout changement : l'intervalle du rétablissement devra retenir le présent de
-    // chaque chemin (cf. journalTouch). Un fichier devenu trop gros (ou un lien) le cassait
-    // EN ROUTE : ce qui était déjà rendu ne revenait plus, l'hôte restait à moitié défait.
+    // chaque chemin (cf. journalTouch). Un fichier devenu trop gros (ou un lien) le casserait
+    // EN ROUTE et laisserait l'hôte à moitié défait.
     {
         namespace fs = std::filesystem;
         std::set<std::string> seen;
@@ -1694,7 +1676,7 @@ std::string GemdosHd::matchHostDirEntry(const std::string& path, const std::stri
         // du lecteur GEMDOS est introuvable depuis le TOS. Le nom RENDU est celui du disque,
         // tel quel : sur Linux et Windows un nom décomposé ne s'ouvre que sous cette forme
         // (fichier venu d'un Mac par une archive ou une clé ; banc libretro
-        // gemdos_accented_host_name, CI du 2026-12-19).
+        // gemdos_accented_host_name).
         const std::string dnBuf = neost::hostpath::precomposeUtf8(entry);
         const char* dn = dnBuf.c_str();
         // Le programme connaît le nom sous sa forme Atari (atariFormOf) : « CAF\x90.TXT »
@@ -1711,8 +1693,8 @@ std::string GemdosHd::matchHostDirEntry(const std::string& path, const std::stri
     // Sans masque, un seul nom hôte égal à la casse près : c'est lui. Plusieurs (« abc.txt »
     // et « ABC.TXT » sur un système de fichiers sensible à la casse) : aucun ici, la passe
     // ALIAS d'addPathComponent tranche comme Fsfirst les a nommés (atariNames : le premier
-    // dans l'ordre des octets garde le nom 8.3, l'autre prend « ~N »). Prendre le premier
-    // venu de readdir rendait l'un des deux inatteignable par le nom que Fsfirst listait.
+    // dans l'ordre des octets garde le nom 8.3, l'autre prend « ~N »). Le premier venu de
+    // readdir rendrait l'un des deux inatteignable par le nom que Fsfirst liste.
     if (!pattern && nfolded == 1) match = folded;
     return match;
 }
@@ -1741,7 +1723,7 @@ bool GemdosHd::addPathComponent(std::string& path, const std::string& origname, 
 
     // Passe ALIAS : le nom 8.3 que Fsfirst rend pour ce dossier (tronqué, « + » pour
     // un caractère invalide, ou « ~N » quand deux noms hôtes se recouvrent). Elle
-    // précède les passes à masque, qui prenaient le premier venu de readdir.
+    // précède les passes à masque, qui prennent le premier venu de readdir.
     if (path.size() > 1) {
         for (const auto& n : atariNames(path.substr(0, path.size() - 1)))
             if (strcasecmp(n.second.c_str(), name.c_str()) == 0) { path += n.first; return true; }
@@ -1791,17 +1773,16 @@ bool GemdosHd::addPathComponent(std::string& path, const std::string& origname, 
 // crée le fichier APRÈS). realpath() ne s'applique qu'à l'existant : on remonte donc au
 // plus long préfixe existant, on le canonicalise, puis on recolle le reste. Indispensable
 // face aux LIENS SYMBOLIQUES : la canonicalisation lexicale (makeAbsoluteName) les ignore,
-// si bien qu'un simple lien posé dans le dossier monté — cas courant, un raccourci vers
-// $HOME — rendait lisible ET inscriptible toute sa cible, hors du bac à sable.
+// et un lien posé dans le dossier monté (un raccourci vers $HOME) rendrait lisible ET
+// inscriptible toute sa cible, hors du bac à sable.
 static std::string physicalCanon(const std::string& path) {
     std::string head = path, tail;
     for (;;) {
 #if defined(_WIN32)
         // Pas de realpath() : std::filesystem::canonical résout de la même façon les
-        // liens (jonctions/liens NTFS) et les « . / .. ». On NORMALISE les séparateurs
-        // en '/' derrière, car tout le reste du fichier compare avec PATHSEP — un
-        // retour en '\\' ferait échouer le test de préfixe du bac à sable, donc
-        // rabattrait chaque accès sur la racine. generic_string() fait exactement ça.
+        // liens (jonctions/liens NTFS) et les « . / .. ». generic_string() NORMALISE les
+        // séparateurs en '/' : tout le fichier compare avec PATHSEP, et un retour en '\\'
+        // ferait échouer le test de préfixe du bac à sable (chaque accès rabattu sur la racine).
         std::error_code cec;
         const std::filesystem::path cp = std::filesystem::canonical(head, cec);
         const bool ok = !cec;
@@ -1825,7 +1806,7 @@ static std::string physicalCanon(const std::string& path) {
 // SÉCURITÉ — garde-fou terminal, INDÉPENDANT du parsing : quel que soit le chemin demandé
 // par le programme émulé, le résultat doit rester sous le dossier monté. Appelé aux TROIS
 // sorties de createHostFileName — les deux retours anticipés recopient le reste du chemin
-// BRUT (« .. » compris) et sautaient donc l'ancien garde placé en fin de fonction.
+// BRUT (« .. » compris).
 // Comparaison sur des chemins canonicalisés PHYSIQUEMENT (liens symboliques résolus) et
 // préfixe testé SÉPARATEUR INCLUS, sans quoi un dossier frère « …/gemdosEVIL » passerait
 // pour « …/gemdos ». En cas d'évasion on rabat sur la racine du lecteur — même issue que
@@ -1834,8 +1815,7 @@ static std::string physicalCanon(const std::string& path) {
 void GemdosHd::clampToSandbox(const EmuDrive& d, const std::string& gemName, std::string& out) {
     // Sous Windows, std::filesystem::path lit la chaîne comme de l'UTF-8 et LÈVE sur une
     // séquence invalide — or un nom venu de l'invité est en jeu de caractères Atari
-    // (É = $90, ü = $81). Non rattrapée, l'exception tuait l'émulateur sur un simple
-    // Fopen. Toute exception vaut refus.
+    // (É = $90, ü = $81). Toute exception vaut refus.
     try {
         clampToSandboxUnchecked(d, gemName, out);
     } catch (const std::exception&) {
@@ -1851,8 +1831,8 @@ void GemdosHd::clampToSandboxUnchecked(const EmuDrive& d, const std::string& gem
     addSlash(root);
     // Deux étapes, dans CET ordre : makeAbsoluteName retire d'abord les « .. » (le
     // préfixe existant peut être suivi d'un suffixe INEXISTANT que realpath ne peut pas
-    // traiter — « SUB/NOPE/../../../X » ressortait avec ses « .. » intacts et passait le
-    // test de préfixe alors que l'OS, lui, les résout hors du bac à sable), puis
+    // traiter — « SUB/NOPE/../../../X » garderait ses « .. » et passerait le test de
+    // préfixe alors que l'OS les résout hors du bac à sable), puis
     // physicalCanon résout les liens symboliques.
     std::string lex = out;
     makeAbsoluteName(lex);
@@ -1877,7 +1857,7 @@ void GemdosHd::clampToSandboxUnchecked(const EmuDrive& d, const std::string& gem
     }
     if (inside) {
         // On ne résout que le dossier PARENT : le dernier composant reste le nom demandé,
-        // sans quoi Fdelete/Frename d'un lien agissaient sur sa cible et non sur lui.
+        // sans quoi Fdelete/Frename d'un lien agiraient sur sa cible et non sur lui.
         // La cible, elle, vient d'être vérifiée (canon) : l'ouvrir reste sous la racine.
         std::string named = lex;
         while (named.size() > 1 && named.back() == PATHSEP) named.pop_back();
@@ -1894,13 +1874,12 @@ void GemdosHd::clampToSandboxUnchecked(const EmuDrive& d, const std::string& gem
         return;
     }
     // Évasion : on rend un chemin qui ne peut PAS exister sous la racine, pour que
-    // l'appel hôte échoue (ENOENT → EFILNF/EPTHNF côté GEMDOS). L'ancien rabat sur
-    // « racine + nom de base de la cible » désignait un AUTRE fichier : Fdelete d'un
-    // lien sortant supprimait l'homonyme de la racine, et un lien pendant posé à la
-    // racine restait le lien lui-même. Le composant fait 300 caractères, au-delà de la
-    // limite de nom de tous les systèmes de fichiers visés (255) : aucun appel ne peut
-    // l'ouvrir NI LE CRÉER — un nom ordinaire, même hors 8.3, l'invité pouvait le créer
-    // par Dcreate et y faire converger toutes les tentatives refusées.
+    // l'appel hôte échoue (ENOENT → EFILNF/EPTHNF côté GEMDOS). Pas de rabat sur
+    // « racine + nom de base de la cible » : il désignerait un AUTRE fichier (Fdelete
+    // d'un lien sortant supprimerait l'homonyme de la racine). Le composant fait 300
+    // caractères, au-delà de la limite de nom de tous les systèmes de fichiers visés
+    // (255) : aucun appel ne peut l'ouvrir NI LE CRÉER — un nom ordinaire, même hors 8.3, l'invité
+    // pourrait le créer par Dcreate et y faire converger toutes les tentatives refusées.
     neost::log::err("[gemdos] REFUSED: '%s' escaped the drive (%s)\n",
                     gemName.c_str(), canon.c_str());
     out = root + std::string(300, '~') + std::string(1, PATHSEP) + "refused";
@@ -1912,10 +1891,9 @@ void GemdosHd::createHostFileName(int drive, const std::string& gemNameIn, std::
     // SÉCURITÉ — normalisation du séparateur. Côté GEMDOS le séparateur est « \ » et
     // « / » est un caractère de nom INVALIDE (cf. filenameInvalidChar, porté de
     // Str_Filename_Invalid_Char) ; côté hôte « / » EST le séparateur. Un nom hostile
-    // « ../X » (ou « C:/../X ») traversait donc le parseur ci-dessous intact — aucun
-    // strchr('\\') ne le voyait — et ressortait tel quel dans le chemin hôte, où le
-    // « .. » était résolu pour de bon : lecture, écriture ET listage hors du dossier
-    // monté, avec les droits de l'utilisateur. On le convertit en séparateur GEMDOS
+    // « ../X » (ou « C:/../X ») traverserait le parseur ci-dessous intact — aucun
+    // strchr('\\') ne le voit — et son « .. » serait résolu par l'hôte, hors du dossier
+    // monté. On le convertit en séparateur GEMDOS
     // dès l'entrée, ce qui le soumet au garde-fou « sep >= minlen » comme tout « ..\ ».
     std::string gemName = gemNameIn;
     for (char& c : gemName) if (c == '/') c = '\\';
@@ -1933,7 +1911,7 @@ void GemdosHd::createHostFileName(int drive, const std::string& gemNameIn, std::
     cleanFileName(out);
 
     // Nom fini par « \ » ou « \. » : son dernier composant doit être un dossier. Le
-    // séparateur perdu, Fcreate « F1.TXT\ » tronquait F1.TXT et Fdelete le détruisait. Le
+    // séparateur perdu, Fcreate « F1.TXT\ » tronquerait F1.TXT et Fdelete le détruirait. Le
     // chemin hôte reçoit un composant de plus quand ce n'en est pas un : l'hôte refuse (ENOTDIR,
     // ENOENT). Pas « . » : Windows l'efface du chemin et ouvrirait le fichier.
     // [C] TOS 1.04, 2.06 et EmuTOS exécutés (banc A/B) : aucun appel ne trouve le fichier.
@@ -1988,11 +1966,10 @@ void GemdosHd::createHostFileName(int drive, const std::string& gemNameIn, std::
 // -----------------------------------------------------------------------------
 bool GemdosHd::gemSetDrv(uint32_t p) {
     // Le mot vient du programme émulé : hors de A..Z, GEMDOS le refuse et le lecteur
-    // courant ne change pas. Le retenir tel quel donnait un save-state que son propre
-    // contrôle « drive < 26 » refusait ensuite au chargement.
+    // courant ne change pas (serialize refuse aussi « drive >= 26 » au chargement).
     // Seul l'octet BAS compte : TOS 1 à 3 recopient l'argument dans une variable de 8 bits
     // (TOS 4.04, lui, refuse au-delà de Q:). Sans ce masque, un programme qui empile un
-    // mot à octet haut non nul (Riemann II) voyait TOS changer de lecteur et NeoST garder
+    // mot à octet haut non nul (Riemann II) verrait TOS changer de lecteur et NeoST garder
     // l'ancien. [D] Hatari gemdos.c:1646-1649 @ 36a8acf0 (relevé TOS de Christian Zietz,
     // message du commit 36a8acf0) ; [C] à confirmer sur la ROM TOS 1.04 (Dsetdrv).
     const uint16_t drv = uint16_t(readWord(p) & 0xFF);
@@ -2009,9 +1986,9 @@ bool GemdosHd::gemDFree(uint32_t p) {
 
     uint64_t total = 32 * 1024, freeC = 16 * 1024;   // défaut : 32 Mo / 16 Mo libres
 #if defined(__unix__) || defined(__APPLE__)
-    // Espace RÉEL du disque hôte (port GemDOS_DFree, [D] gemdos.c:1658 @ f0736b24) : les
-    // valeurs factices trompaient « Informations disque » et tout installeur qui
-    // vérifie Dfree avant d'extraire. Clusters de 1 Ko (secteurs 512 × 2, cf. bas).
+    // Espace RÉEL du disque hôte (port GemDOS_DFree, [D] gemdos.c:1658 @ f0736b24), pour
+    // « Informations disque » et tout installeur qui vérifie Dfree avant d'extraire.
+    // Clusters de 1 Ko (secteurs 512 × 2, cf. bas).
     {
         struct statvfs sv;
         if (statvfs(emudrives_[drive - 2].hdEmuDir.c_str(), &sv) == 0) {
@@ -2021,10 +1998,8 @@ bool GemdosHd::gemDFree(uint32_t p) {
         }
     }
 #elif defined(_WIN32)
-    // Même intention que statvfs ci-dessus : sans espace RÉEL, « Informations disque »
-    // et les installeurs qui vérifient Dfree avant d'extraire se font tromper par les
-    // valeurs factices. GetDiskFreeSpaceExW rend des OCTETS (pas des blocs) et le
-    // premier paramètre accepte un dossier quelconque du volume.
+    // Même intention que statvfs ci-dessus. GetDiskFreeSpaceExW rend des OCTETS (pas
+    // des blocs) et le premier paramètre accepte un dossier quelconque du volume.
     {
         ULARGE_INTEGER avail{}, tot{}, dummy{};
         const std::wstring dir =
@@ -2058,7 +2033,7 @@ bool GemdosHd::gemDFree(uint32_t p) {
 // Atari TOS cherche le nom comme un masque et le juge pris dès qu'une entrée y répond
 // (TOS 1.04 et 2.06 exécutés : Dcreate « SU* » à côté de SUBD, Frename vers « W?.TXT » à côté
 // de W1.TXT → EACCDN, rien ne change ; sans réponse, il crée bien ce nom). L'hôte, lui, prend
-// « SU* » pour un nom neuf : Frename « F1.TXT » → « F?.TXT » rendait F1.TXT inouvrable.
+// « SU* » pour un nom neuf : Frename « F1.TXT » → « F?.TXT » rendrait F1.TXT inouvrable.
 bool GemdosHd::jokerTaken(const std::string& name, const std::string& host) {
     if (name.find_first_of("*?") == std::string::npos) return false;
     if (romIsEmuTos()) return true;
@@ -2083,7 +2058,7 @@ bool GemdosHd::gemMkDir(uint32_t p) {
     journalTouch(host);
     if (neost::u8::mkdir(host.c_str(), 0755) == 0) {
         // Date du dossier créé : l'heure GEMDOS de la machine émulée, comme un Fcreate
-        // (cf. gemCreate, emulatedNow) — l'hôte posait la sienne. [C] EmuTOS fsdir.c
+        // (cf. gemCreate, emulatedNow) — pas celle de l'hôte. [C] EmuTOS fsdir.c
         // xmkdir @ 5679730f (entrée datée de current_time/current_date) ; TOS 1.00 à
         // 2.06 et EmuTOS exécutés (tools/run_gemdos_clock.py, Dcreate sur A: et C:).
         // Elle tient ensuite : une entrée créée dedans ne la change pas (ParentDirTime).
@@ -2121,29 +2096,27 @@ bool GemdosHd::gemChDir(uint32_t p) {
 
     // Un joker dans le chemin : EPTHNF, dossier courant inchangé. [C] EmuTOS fsdir.c
     // xchdir @ 5679730f (contains_wildcard_characters) ; TOS 1.04, 1.62, 2.06 et EmuTOS
-    // exécutés, « SUBD\*.* » comme « *.* » (banc A/B). Le retrait du masque introduit
-    // le 2026-07-08 pour le bureau TOS 1.62 n'avait pas de preuve : le bureau ouvre
-    // sans alerte les dossiers de A:, que le vrai GEMDOS sert et qui refuse les
-    // masques ; lancé depuis un sous-dossier, il passe « C:\SUBD\ » (tracé sous 1.04,
-    // 1.62, 2.06). Même résultat sur un masque absent du disque chez [D] Hatari
+    // exécutés, « SUBD\*.* » comme « *.* » (banc A/B). Ne pas retirer le masque pour
+    // le bureau TOS 1.62 : il ouvre sans alerte les dossiers de A:, que le vrai GEMDOS
+    // sert et qui refuse les masques ; lancé depuis un sous-dossier, il passe
+    // « C:\SUBD\ » (tracé sous 1.04, 1.62, 2.06). Même résultat sur un masque absent du disque chez [D] Hatari
     // gemdos.c:1967-1972 @ 36a8acf0, qui teste l’existence du chemin hôte.
     if (name.find_first_of("*?") != std::string::npos) { setD0(cpu_, GEMDOS_EPTHNF); return true; }
 
     std::string host; createHostFileName(drive, name, host);
     cleanFileName(host);
     if (neost::u8::access(host.c_str(), F_OK) != 0) { setD0(cpu_, GEMDOS_EPTHNF); return true; }
-    // Dsetpath sur un FICHIER : EPTHNF (−34). [C] TOS 1.04, 2.06 et EmuTOS exécutés ; on
-    // rendait 0 et le « dossier » courant devenait un fichier (casse le test « est-ce un
-    // dossier ? » par Dsetpath).
+    // Dsetpath sur un FICHIER : EPTHNF (−34). [C] TOS 1.04, 2.06 et EmuTOS exécutés ; des
+    // programmes testent « est-ce un dossier ? » par Dsetpath.
     { struct stat dst;
       if (neost::u8::stat(host.c_str(), &dst) != 0 || !S_ISDIR(dst.st_mode)) { setD0(cpu_, GEMDOS_EPTHNF); return true; } }
     addSlash(host);
     makeAbsoluteName(host);
 
     EmuDrive& d = emudrives_[drive - 2];
-    // Préfixe testé SÉPARATEUR INCLUS (comme clampToSandbox) : le test nu laissait
+    // Préfixe testé SÉPARATEUR INCLUS (comme clampToSandbox) : le test nu laisserait
     // passer un frère « <racine>EVIL/ ». Défense en profondeur — host sort toujours
-    // de createHostFileName→clampToSandbox, donc déjà sous la racine aujourd'hui.
+    // de createHostFileName→clampToSandbox, donc déjà sous la racine.
     std::string root = d.hdEmuDir;
     addSlash(root);
     if (host.compare(0, root.size(), root) == 0) {
@@ -2275,13 +2248,13 @@ bool GemdosHd::gemOpen(uint32_t p) {
     std::string host; createHostFileName(drive, name, host);
     // Fopen d'un DOSSIER : EFILNF, la recherche se fait avec FA_NORM ([C] EmuTOS
     // fsopnclo.c ixopen @ 5679730f ; TOS 1.04, 1.62, 2.06 et EmuTOS exécutés, banc
-    // A/B). fopen() rendait EISDIR → EACCDN, comme [D] Hatari gemdos.c:2277-2281 @ 36a8acf0 : écart voulu.
+    // A/B). fopen() rendrait EISDIR → EACCDN, comme [D] Hatari gemdos.c:2277-2281 @ 36a8acf0 : écart voulu.
     { struct stat st;
       if (neost::u8::stat(host.c_str(), &st) == 0 && S_ISDIR(st.st_mode)) { setD0(cpu_, GEMDOS_EFILNF); return true; } }
     // [C] TOS 1.04, TOS 2.06 et EmuTOS exécutés (même programme depuis une disquette .st, vrai GEMDOS) : ouvrir en écriture (mode 1
-    //     ou 2) un fichier en lecture seule échoue À L'OUVERTURE par EACCDN. On rendait un
-    //     handle dont chaque Fwrite échouait ensuite. Le lecteur protégé en bloc
-    //     (writeProtect_) garde son ouverture en lecture, comme un disque à languette.
+    //     ou 2) un fichier en lecture seule échoue À L'OUVERTURE par EACCDN. Le lecteur
+    //     protégé en bloc (writeProtect_) garde son ouverture en lecture, comme un disque
+    //     à languette.
     if (!writeProtect_ && (mode & 3) != 0 && hostFileReadOnly(host)) {
         setD0(cpu_, GEMDOS_EACCDN); return true;
     }
@@ -2398,8 +2371,7 @@ bool GemdosHd::gemWrite(uint32_t p) {
     if (writeProtect_) { setD0(cpu_, GEMDOS_EWRPRO); return true; }
     FILE* fp = fileHandles_[fh].fp;
     // Taille NÉGATIVE → ERANGE comme Hatari (le Size int32 négatif y échoue au
-    // contrôle mémoire non-signé, [D] gemdos.c:2477 @ f0736b24) ; l'ancien « size = 0 » rendait
-    // D0=0 (« 0 octet écrit ») pour une longueur qui a débordé en négatif.
+    // contrôle mémoire non-signé, [D] gemdos.c:2477 @ f0736b24), pas D0=0 (« 0 octet écrit »).
     if (size < 0) { setD0(cpu_, GEMDOS_ERANGE); return true; }
     if (!checkArea(addr, size, /*allowRom=*/true)) { setD0(cpu_, GEMDOS_ERANGE); return true; }
 
@@ -2461,7 +2433,7 @@ bool GemdosHd::gemFDelete(uint32_t p) {
     // and open for write ».
     // [C] TOS 1.04, TOS 2.06 et EmuTOS exécutés (même programme depuis une disquette .st, vrai GEMDOS) : Fdelete d'un fichier en
     //     lecture seule rend EACCDN (−36). unlink() ne regarde que les droits du DOSSIER
-    //     et détruisait le fichier. [D] Hatari gemdos.c:2560 @ f0736b24 a le même défaut.
+    //     et détruirait le fichier. [D] Hatari gemdos.c:2560 @ f0736b24 a ce défaut.
     if (hostFileReadOnly(host)) { setD0(cpu_, GEMDOS_EACCDN); return true; }
     // Un DOSSIER n'est pas un fichier pour Fdelete : la recherche se fait avec
     // FA_NORM (sans FA_SUBDIR) et ne le trouve pas → EFILNF, pas EACCDN.
@@ -2489,8 +2461,7 @@ bool GemdosHd::gemFDelete(uint32_t p) {
 
 bool GemdosHd::gemLSeek(uint32_t p) {
     // ftello/fseeko (off_t 64 bits) comme gemRead : ftell/fseek plafonnent à 2 Go
-    // sous Windows x64 (LLP64, long = 32 bits) — un fichier hôte ≥ 2 Go faussait
-    // fileSize et la borne dest. L'interface GEMDOS reste 32 bits signés (D0).
+    // sous Windows x64 (LLP64, long = 32 bits). L'interface GEMDOS reste 32 bits signés (D0).
     off_t offset = (int32_t)readLong(p);
     int handle = readWord(p + 4);
     int mode = readWord(p + 6);
@@ -2536,7 +2507,7 @@ bool GemdosHd::gemFattrib(uint32_t p) {
     }
     mode_t mode = st.st_mode;
 
-    // Fattrib sur un DOSSIER : EFILNF sur les trois TOS (même source [C]) — on rendait $10.
+    // Fattrib sur un DOSSIER : EFILNF sur les trois TOS (même source [C]), pas $10.
     if (S_ISDIR(mode)) { setD0(cpu_, GEMDOS_EFILNF); return true; }
     if (rwflag == 0) { setD0(cpu_, convertAttribute(mode, host.c_str()) | extraAttrOf(host)); return true; }
     if (writeProtect_) { setD0(cpu_, GEMDOS_EWRPRO); return true; }
@@ -2590,8 +2561,8 @@ int GemdosHd::gemForce(uint32_t p) {
     const int idx = own >= BASE_FILEHANDLE ? getValidFileHandle(own) : -1;
     // Handle de la plage hôte mais fermé (ou au-delà) : le TOS ne le connaît pas et rend
     // EIHNDL sans toucher au handle standard ([C] EmuTOS fshand.c ixforce @ 5679730f :
-    // getofd échoue avant toute écriture de p_uft ; TOS 1.04 exécuté, banc A/B). On
-    // annulait la redirection en passant la main : une sortie redirigée repartait à l'écran.
+    // getofd échoue avant toute écriture de p_uft ; TOS 1.04 exécuté, banc A/B). Passer
+    // la main annulerait la redirection : une sortie redirigée repartirait à l'écran.
     if (idx < 0 && own >= BASE_FILEHANDLE) { setD0(cpu_, -37 /* EIHNDL */); return true; }
     if (idx < 0) {
         // Handle du TOS (CON, un fichier du TOS, un Fdup(1) sauvé avant la redirection) :
@@ -2666,8 +2637,8 @@ bool GemdosHd::gemGetDir(uint32_t p) {
     const std::string& cur = currentPath(drive);
     std::string rel = cur.substr(std::min(d.hdEmuDir.size(), cur.size()));
     // Chaque composant rendu sous son nom 8.3 (celui que Fsfirst liste et que Dsetpath
-    // accepte), pas sous le nom hôte : « \LongDirectoryName » sortait tel quel, en
-    // débordant le tampon de 64 octets que le TOS garantit. [C] banc A/B.
+    // accepte), pas sous le nom hôte : « \LongDirectoryName » déborderait le tampon de
+    // 64 octets que le TOS garantit. [C] banc A/B.
     const std::string path = atariPathForHost(d.hdEmuDir, rel);
     int len = (int)path.size() + 1;
     if (!checkArea(address, len, false)) { setD0(cpu_, GEMDOS_ERANGE); return true; }
@@ -2766,9 +2737,9 @@ bool GemdosHd::gemSFirst(uint32_t p) {
     dtas_[useidx].addr = dtaGemdos;
     dtas_[useidx].dta_attrib = (char)attrib;
     // Emplacement neuf consommé, la recherche dût-elle échouer : l'avancer seulement après
-    // un succès ([D] Hatari GemDOS_SFirst @ f0736b24) laissait l'emplacement d'un Fsfirst
+    // un succès ([D] Hatari GemDOS_SFirst @ f0736b24) laisserait l'emplacement d'un Fsfirst
     // raté, encore lié à SA DTA, au prochain Fsfirst d'une AUTRE DTA — et un Fsnext sur la
-    // première rendait les fichiers de la seconde. Le TOS garde la recherche dans la DTA
+    // première rendrait les fichiers de la seconde. Le TOS garde la recherche dans la DTA
     // elle-même, marquée « non initialisée » avant la recherche ([C] EmuTOS fsdir.c
     // xsfirst @ 5679730f) : sur la première, Fsnext n'a plus rien à rendre (ENMFIL).
     if (useidx == dtaIndex_ && ++dtaIndex_ >= dtas_.size()) {
@@ -2786,7 +2757,7 @@ bool GemdosHd::gemSFirst(uint32_t p) {
     }
 
     // « SUBD\ » : un dossier et aucun nom à y chercher, EFILNF. [C] TOS 1.04, 2.06 et EmuTOS
-    // exécutés (banc A/B, $15D) ; on rendait SUBD lui-même.
+    // exécutés (banc A/B, $15D).
     if (!name.empty() && (name.back() == '\\' || name.back() == '/') && dirExists(host)) {
         setD0(cpu_, GEMDOS_EFILNF); return true;
     }
@@ -2794,9 +2765,8 @@ bool GemdosHd::gemSFirst(uint32_t p) {
     // Dossier + masque : sépare le dossier hôte du masque de fichiers — SANS jamais
     // remonter au-dessus de la racine du lecteur (port de fsfirst_dirname,
     // [D] gemdos.c:493-524 @ f0736b24). Fsfirst("C:\") donne host == hdEmuDir sans composant final :
-    // l'ancien rfind() scannait le dossier hôte PARENT du montage (sortie du bac à
-    // sable + entrée DTA fantôme au nom du dossier partagé) au lieu de scanner la
-    // racine avec un masque immatchable → EFILNF, comme Hatari/TOS.
+    // un rfind() nu scannerait le dossier hôte PARENT du montage (sortie du bac à sable) ;
+    // on scanne la racine avec un masque immatchable → EFILNF, comme Hatari/TOS.
     std::string dirPath = host;
     {
         for (char& c : dirPath) if (c == '\\') c = PATHSEP;
@@ -2825,7 +2795,7 @@ bool GemdosHd::gemSFirst(uint32_t p) {
     const bool subdir = dirPath != emudrives_[drive - 2].hdEmuDir;
 
     // Nom 8.3 de chaque entrée, alias compris : le masque se compare au nom que le
-    // programme verra (« LONGFI~1.TXT »), et toujours au nom hôte comme avant.
+    // programme verra (« LONGFI~1.TXT »), et aussi au nom hôte.
     const auto names = atariNames(dirPath);
     auto atariOf = [&](const std::string& dn) {
         for (const auto& n : names) if (n.first == dn) return n.second;
@@ -3079,9 +3049,8 @@ int GemdosHd::loadAndReloc(const std::string& prgName, uint32_t baseaddr, bool f
     }
 
     // Si FASTLOAD non posé, efface le tas — version bornée (esprit de
-    // STMemory_SafeClear) : si p_hitpa < cur, la soustraction non signée donnait
-    // ~4 Go d'écritures (gel). On n'efface que si p_hitpa > cur, sans jamais
-    // dépasser la RAM réelle.
+    // STMemory_SafeClear) : seulement si p_hitpa > cur (sinon la soustraction non
+    // signée donnerait ~4 Go d'écritures), sans jamais dépasser la RAM réelle.
     if (!(prg[25] & 1)) {
         uint32_t cur = baseaddr + 0x100 + nText + nData + nBss;   // ≤ memtop (vérifié plus haut)
         uint32_t hitpa = readLong(baseaddr + 4);                  // p_hitpa (fourni par l'invité)
@@ -3097,15 +3066,11 @@ int GemdosHd::loadAndReloc(const std::string& prgName, uint32_t baseaddr, bool f
     // ⚠ Arithmétique en 64 BITS SIGNÉS, et pas en `long`. `nSym` (champ `slen` de
     // l'en-tête, octets 14-17) vient du FICHIER et n'est validé NULLE PART : ni
     // `gemPexec`, qui ne teste que tlen/dlen/blen, ni la borne ci-dessus, qui ne
-    // couvre que texte+données. Avec `long` sur 32 bits — MinGW-w64, donc le paquet
-    // Windows x64 livré — un `slen ≥ 0x80000000` rendait `(long)nSym` NÉGATIF : le
-    // test passait (débordement signé, déjà de l'UB), puis `relIdx += nSym` repassait
-    // par `unsigned int` et rendait `relIdx` négatif. `prg[relIdx]` lisait alors
-    // ~2 Gio SOUS le tampon, et la table de relocation ainsi « lue » était appliquée
-    // à la RAM invitée. Sur LP64 la branche n'était simplement jamais prise : le
-    // défaut ne se voyait que sur la plateforme qu'on ne lance jamais à la main.
-    // En int64_t, `(int64_t)nSym` est positif pour tout uint32_t et la somme ne peut
-    // pas déborder — le test redevient celui qu'il croyait être.
+    // couvre que texte+données. Avec `long` sur 32 bits (MinGW-w64, paquet Windows
+    // x64), un `slen ≥ 0x80000000` rendrait `(long)nSym` puis `relIdx` NÉGATIFS :
+    // `prg[relIdx]` lirait ~2 Gio SOUS le tampon et appliquerait cette « table de
+    // relocation » à la RAM invitée. En int64_t, `(int64_t)nSym` est positif pour
+    // tout uint32_t et la somme ne peut pas déborder.
     const int64_t fsz = (int64_t)fileSize;
     int64_t relIdx = (int64_t)(0x1cu + nText + nData);   // ≤ fsz (vérifié plus haut)
     if (relIdx + 4 > fsz) return GEMDOS_EPLFMT;
@@ -3170,8 +3135,8 @@ void GemdosHd::pexecBpCreated() {
         if (ProcPaths* e = ensureEntry(bp, currentBasepage())) e->ran = true;
         if (bus_.tosVersion < 0x104) {
             // TOS 1.00/1.02 n'ont pas Pexec 6 : Pexec 4 laisse la basepage et
-            // l'environnement au PARENT, qui les perdait à chaque lancement (Malloc(-1)
-            // baissait de ~9 Ko par Pexec 0 depuis C:, rien depuis A: — TOS 1.00 et 1.02
+            // l'environnement au PARENT, qui les perdrait à chaque lancement (Malloc(-1)
+            // baisse de ~9 Ko par Pexec 0 depuis C:, rien depuis A: — TOS 1.00 et 1.02
             // exécutés). Le chargeur du TOS les donne à l'enfant avant de le lancer :
             // Pterm les rend, Ptermres les garde. [C] EmuTOS proc.c PE_GOTHENFREE et
             // set_owner @ 5679730f. Même geste ici, sur les descripteurs du TOS.
@@ -3189,7 +3154,7 @@ void GemdosHd::pexecBpCreated() {
         sr |= SR_OVERFLOW;
     } else {
         // Pexec 3 : même photographie, prise maintenant. Un Dsetpath ou un Fforce du
-        // parent avant son Pexec 4 ne la change plus (TOS 1.04, 1.62, 2.06 et EmuTOS
+        // parent avant son Pexec 4 ne la change pas (TOS 1.04, 1.62, 2.06 et EmuTOS
         // exécutés, banc A/B : l'enfant voit le dossier d'avant).
         ensureEntry(reg(0), currentBasepage());
         sr |= SR_ZERO;
@@ -3203,7 +3168,7 @@ void GemdosHd::pexecBpCreated() {
 // alloués (mp_mal) vit à une adresse propre à chaque ROM : on cherche donc LE
 // descripteur dont m_start est le bloc et m_own le parent — deux pointeurs exacts
 // côte à côte, plus une longueur plausible. Un seul candidat est exigé : au moindre
-// doute, on ne touche à rien (comportement d'avant, bloc laissé au parent).
+// doute, on ne touche à rien (bloc laissé au parent).
 bool GemdosHd::giveBlockToChild(uint32_t start, uint32_t parent, uint32_t child) {
     if (!start || !parent) return false;
     const uint32_t membot = readLong(0x432);
@@ -3424,7 +3389,7 @@ void GemdosHd::forgetInfHandles(FILE* inf) {
 void GemdosHd::clearInfOverride() {
     if (infFile_) {                      // pas refermé par le TOS au boot précédent
         // Fermeture INCONDITIONNELLE : closeInfOverride ne fait que rembobiner au premier
-        // Fclose d'EmuTOS, et le tmpfile (FILE + descripteur) fuyait à chaque reset.
+        // Fclose d'EmuTOS, et le tmpfile (FILE + descripteur) fuirait à chaque reset.
         forgetInfHandles(infFile_);
         std::fclose(infFile_);
     }
@@ -3516,8 +3481,8 @@ void GemdosHd::createInfOverride() {
     // défaut, à la racine du lecteur GEMDOS du programme lancé, qui sera son lecteur
     // courant, sous TOS 4 seulement (les ST gardent le comportement de Hatari). Ce second
     // cas couvre le Falcon sans pilote de disque dur : le TOS démarre
-    // de A: (_bootdev = 0), mais le dossier hôte porte le NEWDESK.INF que la démo attend
-    // (Cycedelic Knockout veut un bureau en mode Falcon). Sur le fer, ce même INF serait
+    // de A: (_bootdev = 0), mais le dossier hôte porte le NEWDESK.INF que le programme
+    // attend (Cycedelic Knockout veut un bureau en mode Falcon). Sur le fer, ce même INF serait
     // lu depuis le disque de boot ; ici il sert de base à l'INF virtuel, que le bureau lit
     // quel que soit le lecteur demandé (gemOpen).
     std::string inf;
@@ -3557,7 +3522,7 @@ void GemdosHd::createInfOverride() {
     // C'est ce que fait TOS 4.04 sans NEWDESK.INF ([C] INF de la ROM en $E597DE,
     // « #E 18 03 00 06 00 82 » ; exécuté : NVRAM à 640 × 480 sur VGA ou 640 × 400 sur RGB →
     // bureau en ST basse, bit PAL du mode courant gardé). Le mode de démarrage de la NVRAM
-    // n'y entre pas (il l'avait fait du 2026-12-04, 1ee68297, à tort). Un programme GEM qui
+    // n'y entre pas. Un programme GEM qui
     // exige 640 points (EPlay 1.69) part, comme sur le fer, d'un NEWDESK.INF qui le demande.
     // 2ᵉ valeur : 01 chez Hatari (repris), 03 dans la ROM. Chiffre haut : blitter ; chiffre bas : ancien
     // numéro de résolution, 1 = ST basse, 3 = ST haute (T. Hopper, Desktop Survival Kit, DOIT 1994).
@@ -3679,9 +3644,8 @@ int GemdosHd::trap() {
     if (consoleSink_) { Bus::HeatPause pause(bus_); captureConsole(call, params); }
 
     // Trace (NEOST_GEMDOS_TRACE) des appels « fichier » (≥ Dfree) : nom de l'appel, handle
-    // quand l'appel en prend un, puis QUI l'a traité et D0 — c'est ce qui manquait à un
-    // client (TOS File Cmd, 2026-09-23) pour comprendre un Fclose répondant EIHNDL :
-    // lecteur hôte, ou TOS parce que getValidFileHandle a refusé le handle ?
+    // quand l'appel en prend un, puis QUI l'a traité (lecteur hôte, ou TOS parce que
+    // getValidFileHandle a refusé le handle) et D0.
     const bool traced = trace_ && call >= 0x36;
     if (traced) {
         int handle = -1;
@@ -3813,8 +3777,8 @@ bool GemdosHd::handleOpcode(uint16_t opcode) {
 
 // Rouvre un fichier tenu par un handle de l'état. Un handle ouvert en écriture le reste
 // quand son fichier passe en lecture seule (Fcreate(…, 1), Fattrib) : sur l'hôte il faut le
-// droit d'écrire le temps de l'ouverture, rendu aussitôt. Sans cela l'état se sauvait et ne
-// se rechargeait jamais. Lecteur protégé (--gemdos-ro) : rien n'y sera écrit, lecture seule.
+// droit d'écrire le temps de l'ouverture, rendu aussitôt, sans quoi l'état sauvé ne se
+// rechargerait pas. Lecteur protégé (--gemdos-ro) : rien n'y sera écrit, lecture seule.
 FILE* GemdosHd::reopenForState(const std::string& host, bool write) {
     FILE* fp = neost::u8::fopenShared(host.c_str(), write ? "rb+" : "rb");
     if (fp || !write || !hostFileReadOnly(host)) return fp;
@@ -3847,8 +3811,8 @@ void GemdosHd::serialize(StateArchive& ar) {
     namespace fs = std::filesystem;
     // Racines des lecteurs de l'état → celles du montage courant, quand seul leur emplacement
     // sur l'hôte a changé (même nom de dossier) : un invité du netplay, un autre joueur ou une
-    // autre machine montent la copie privée sous LEUR dossier de sauvegardes, et le module
-    // 0.7.8 montait le dossier du joueur lui-même. Chaque chemin lu ensuite est rebasé.
+    // autre machine montent la copie privée sous LEUR dossier de sauvegardes (le module
+    // 0.7.8 montait le dossier du joueur lui-même). Chaque chemin lu ensuite est rebasé.
     std::vector<std::pair<std::string, std::string>>& rebase = stateRebase_;
     if (ar.loading()) rebase.clear();
     auto text = [&](std::string& value) {
@@ -3913,11 +3877,10 @@ void GemdosHd::serialize(StateArchive& ar) {
     };
 
     // v72 : l'INF virtuel du démarrage automatique (contenu, encore à servir ou non,
-    // fermetures comptées). Hors de l'état, sa vie était celle de la SESSION : une
-    // trame jouée puis reprise (anticipation, retour en arrière du netplay, rewind) le
-    // laissait lu et fermé, et l'état repris avant le Fopen ne démarrait plus le
-    // programme — la machine divergeait de celle qui n'avait rien repris (Bombjack sous
-    // TOS 1.04, campagne libretro du 2026-12-03). Avant le test du montage : l'INF sert
+    // fermetures comptées). Hors de l'état, une trame jouée puis reprise (anticipation,
+    // netplay, rewind) le laisserait lu et fermé, et l'état repris avant le Fopen ne
+    // démarrerait plus le programme (Bombjack sous TOS 1.04, campagne libretro du
+    // 2026-12-03). Avant le test du montage : l'INF sert
     // aussi sans lecteur redirigé (interception seule, installSystemCart).
     bool infPending = infFile_ != nullptr;
     std::string infText = infPending ? infBytes_ : std::string();
@@ -3947,8 +3910,7 @@ void GemdosHd::serialize(StateArchive& ar) {
             clearInfOverride();
             if (infPending) {
                 // Le nom vient du TOS, pas de l'état : une instance qui n'a pas démarré
-                // elle-même (seconde instance, autre session, invité du netplay) ne l'avait
-                // pas, et le bureau ne trouvait plus l'INF (programme jamais lancé).
+                // elle-même (seconde instance, autre session, invité du netplay) ne l'a pas.
                 infName_ = deskInfName(romIsEmuTos(), bus_.tosVersion);
                 infFile_ = std::tmpfile();
                 if (!infFile_ || std::fwrite(infText.data(), 1, infText.size(), infFile_) != infText.size()
@@ -3973,7 +3935,7 @@ void GemdosHd::serialize(StateArchive& ar) {
     }
     // Sauvegarde : d'abord les morts sans Pterm (fermés et oubliés comme au prochain appel
     // GEMDOS, cf. reapDead — rien que l'invité puisse voir entre-temps). Leur dossier
-    // courant détruit depuis refusait toute sauvegarde jusqu'à la fin de la session.
+    // courant détruit depuis refuserait toute sauvegarde.
     if (!ar.loading()) reapDead();
     int drives = nDrives_;
     ar(drives);
@@ -3991,7 +3953,7 @@ void GemdosHd::serialize(StateArchive& ar) {
         ar(d.driveNumber); text(d.hdEmuDir);
         if (ar.loading() && ar.ok() && d.driveNumber == emudrives_[i].driveNumber && d.hdEmuDir != emudrives_[i].hdEmuDir) {
             // Le nom du dossier MONTÉ : son dernier composant, ou les deux derniers sur un
-            // montage partitionné (« JEU/C ») — sinon deux jeux partitionnés se confondaient.
+            // montage partitionné (« JEU/C ») — sinon deux jeux partitionnés se confondraient.
             // Séparateurs des deux formes : l'état peut venir d'un autre système.
             auto tail = [parts = partitioned_ ? 2 : 1](const std::string& p) {
                 std::size_t end = p.size();
@@ -4144,7 +4106,7 @@ void GemdosHd::serialize(StateArchive& ar) {
             text(name);
             if (!ar.ok()) return;
             // Sous POSIX « \ » est un caractère de nom ordinaire : un fichier hôte
-            // « X\Y.PRG » entrait dans la DTA et faisait échouer toute SAUVEGARDE.
+            // « X\Y.PRG » peut entrer dans la DTA et ne doit pas faire échouer la SAUVEGARDE.
 #if defined(_WIN32)
             const char* const kSeps = "/\\";
 #else
@@ -4178,7 +4140,7 @@ void GemdosHd::serialize(StateArchive& ar) {
     // Cache DTA vide : légitime SEULEMENT sans lecteur redirigé (dtas_ n'est
     // dimensionné que par clearAllInternalDTAs, au montage). Avec un lecteur,
     // Fsfirst indexe dtas_[dtaIndex_] AVANT toute croissance du cache : un
-    // fichier forgé à count == 0 y faisait écrire dans un vecteur vide.
+    // fichier forgé à count == 0 y ferait écrire dans un vecteur vide.
     ar.check(count > 0 || drives == 0, "GEMDOS DTA cache empty with mounted drives");
     ar.check(index < count || count == 0, "GEMDOS DTA index out of range");
     for (const auto& f : forced)
@@ -4245,25 +4207,11 @@ void GemdosHd::serialize(StateArchive& ar) {
     commitInf();
 }
 
-// =============================================================================
-//  Auto-test du BAC À SABLE (A39, 2026-08-28) — le premier test de ce module.
-//
-//  POURQUOI ICI, ET POURQUOI MAINTENANT. `GemdosHd` fait 1 700 lignes et n'avait
-//  AUCUN test : l'évaluation d'architecture du jour l'a nommé « la surface la plus
-//  exposée aux fichiers de l'utilisateur ». Un programme invité qui sort du dossier
-//  monté lit et ÉCRIT sur l'hôte avec les droits de l'utilisateur — c'est la seule
-//  faille de ce projet qui puisse abîmer autre chose que l'émulation.
-//
-//  Le code, lui, a déjà été durci plusieurs fois (la normalisation « / » → « \ »,
-//  les deux étapes makeAbsoluteName + physicalCanon de clampToSandbox) — chaque
-//  durcissement porte le récit de l'évasion qu'il ferme. Ce qui manquait n'était
-//  pas la robustesse : c'était la GARDE. Rien ne rejouait ces cas.
-//
+//  Auto-test du BAC À SABLE. Un programme invité qui sort du dossier monté lit et
+//  ÉCRIT sur l'hôte avec les droits de l'utilisateur : ce test rejoue les évasions
+//  que ferment la normalisation « / » → « \ » et clampToSandbox.
 //  Déterministe, sans machine ni ROM : un dossier temporaire, un montage, une table
 //  de noms hostiles. Chaque résultat doit rester SOUS la racine du montage.
-//  Devenu possible par A33 (deux Cpu68k dans un processus) : ce test construit sa
-//  propre machine minimale, à côté de celle du binaire hôte.
-// =============================================================================
 bool GemdosHd::sandboxSelfTest() {
     namespace stdfs = std::filesystem;
     std::error_code ec;
@@ -4300,17 +4248,16 @@ bool GemdosHd::sandboxSelfTest() {
         }
     };
 
-    // --- Les évasions, dont deux ont RÉELLEMENT existé dans ce fichier -----------
+    // --- Les évasions -----------------------------------------------------------
     inside("remontee simple",            "..\\X");
     inside("remontee profonde",          "..\\..\\..\\..\\etc\\passwd");
     // Séparateurs UNIX : « / » est un caractère INVALIDE côté GEMDOS mais LE
-    // séparateur côté hôte. Sans la normalisation d'entrée, ce nom traversait le
-    // parseur intact et le « .. » était résolu pour de vrai par l'OS.
+    // séparateur côté hôte (cf. createHostFileName, normalisation d'entrée).
     inside("separateurs UNIX",           "../../etc/passwd");
     inside("lettre de lecteur + UNIX",   "C:/../../etc/passwd");
     inside("melange des deux",           "..\\../..\\etc/passwd");
     // Préfixe EXISTANT suivi d'un suffixe inexistant : realpath seul ne peut pas
-    // résoudre le suffixe et rendait les « .. » intacts — d'où les DEUX étapes.
+    // résoudre le suffixe et rendrait les « .. » intacts — d'où les DEUX étapes.
     inside("prefixe existant + inexistant", "SUB\\NOPE\\..\\..\\..\\X");
     inside("chemin absolu + remontee",   "\\..\\..\\X");
     inside("racine puis remontee",       "C:\\..\\X");
@@ -4355,8 +4302,8 @@ bool GemdosHd::sandboxSelfTest() {
 
     // --- Nom Atari à octet ≥ $80 : créé en UTF-8, retrouvé sous sa forme Atari -----
     // « A\x84.DAT » (ä) devient « Aä.DAT » sur l'hôte ; le fichier hôte « CAFÉ.TXT » se
-    // liste « CAF\x90.TXT » et s'ouvre sous ce nom. Avant la 0.7.9, l'octet brut partait
-    // tel quel : refusé par Windows et macOS.
+    // liste « CAF\x90.TXT » et s'ouvre sous ce nom. L'octet brut serait refusé par
+    // Windows et macOS.
     {
         std::string h;
         createHostFileName(2, "A\x84.DAT", h);
@@ -4371,10 +4318,10 @@ bool GemdosHd::sandboxSelfTest() {
         else { ++fail; neost::log::err("  FAIL %-34s -> %s\n", "nom hote UTF-8 -> forme Atari", h.c_str()); }
     }
 
-    // --- Une garde PAR COUCHE (A39, 2026-11-12) -----------------------------------
+    // --- Une garde PAR COUCHE -----------------------------------------------------
     // Les cas « inside » ci-dessus jugent la SORTIE de toute la chaîne : un « ..\X » que
     // le parseur cesserait de rabattre serait encore tenu par la garde terminale (qui
-    // rend un chemin refusé, lui aussi sous la racine) — une couche pouvait donc régresser
+    // rend un chemin refusé, lui aussi sous la racine) — une couche pourrait donc régresser
     // en silence derrière l'autre. Ici chaque couche est jugée SEULE, sur une entrée que
     // seule elle doit tenir, et par une issue qui n'appartient qu'à elle :
     //   1. normalisation « / » → « \ » et 2. parseur (« .. » rabattu tant que
@@ -4442,8 +4389,7 @@ bool GemdosHd::sandboxSelfTest() {
     }
 
     // --- Zones lisibles par un appel GEMDOS : RAM, ROM TOS et port cartouche -------
-    // Le TOS lit un tampon Fwrite ou un nom de fichier n'importe où ; le port
-    // cartouche était refusé (audit codes d'erreur face à gemdos.c, 2026-10-20).
+    // Le TOS lit un tampon Fwrite ou un nom de fichier n'importe où (cf. checkArea).
     auto area = [&](const char* what, uint32_t a, uint32_t n, bool rom, bool want) {
         if (checkArea(a, n, rom) == want) ++pass;
         else { ++fail; neost::log::err("  FAIL %-34s $%06X+%u\n", what, a, n); }

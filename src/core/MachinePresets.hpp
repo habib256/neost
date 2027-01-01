@@ -1,17 +1,10 @@
-// =============================================================================
 //  MachinePresets.hpp — Les modèles d'Atari tels qu'ils ont été vendus.
-//
-//  Demande de l'auteur (2026-12-09) : choisir en un clic « 520 ST », « Mega STE »,
-//  « Falcon030 à 68040 »… depuis la barre d'outils du GUI, et le même choix complet
-//  dans la page web. Une table unique, ici, dans le cœur (sans GUI, sans E/S) : le GUI,
-//  la page web (exportée par main_web.cpp) et le selftest la lisent.
-//
+//  Une table unique, dans le cœur (sans GUI, sans E/S) : le GUI, la page web (exportée par
+//  main_web.cpp) et le selftest la lisent.
 //  Un profil fixe le modèle, la ST-RAM, la RAM rapide, le processeur du Falcon, le
 //  moniteur livré avec la machine et la famille de TOS. Le TOS exact est choisi par le
 //  frontal parmi ses ROM (core/TosChoice.hpp, pickTosForMachine).
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 
 #include <cstddef>

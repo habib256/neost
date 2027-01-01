@@ -2,9 +2,9 @@
 //  Crossbar.hpp — Matrice son du Falcon030 : DMA son ($FF8900-$FF8943), Crossbar,
 //  codec (DAC/ADC) et liaison SSI avec le DSP56001.
 //
-//  Objet par instance, sans état global. NON câblé au Bus ni à la Machine : le socle
-//  Falcon (lot 0) branche l'API ci-dessous (MMIO, lignes SNDINT/SOUNDINT, source du
-//  Scheduler, mémoire, DSP, rendu audio). Entièrement entier côté émulation : le
+//  Objet par instance, sans état global. La classe ne connaît ni le Bus ni la
+//  Machine : Machine::wireCrossbar branche l'API ci-dessous (lignes SNDINT/SOUNDINT,
+//  source du Scheduler, mémoire, DSP, rendu audio) et le Bus route le MMIO (Bus::rdCrossbar). Entièrement entier côté émulation : le
 //  modèle est déterministe.
 //
 //  Modèle, en bref (le détail et les sources sont dans Crossbar.cpp) :

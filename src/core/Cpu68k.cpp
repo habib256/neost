@@ -44,28 +44,15 @@
 // [A] Mega ST4, exxos (extern/datasheets/exxos/Mega-ST4) : /AS bas 8,29 à 8,33 µs, soit 66,5 cycles ; un accès sans attente
 //   le tient 2,5 cycles. Il reste 64. Machine en panne, mais la sortie du chien de garde y est nette.
 // [A] Dio, STE réel, Atari-Forum p228066 à p228069 : une erreur de bus coûte 68 cycles de plus qu'une
-//   erreur d'adresse, 64 après un prédécrément. tests/dio_ste_logic.cpp retrouve ces deux deltas avec 64, pas avec 60
-//   (valeur gardée jusqu'au 2026-12-28).
+//   erreur d'adresse, 64 après un prédécrément. tests/dio_ste_logic.cpp retrouve ces deux deltas avec 64, pas avec 60.
 static constexpr int kBerrTimeoutWait = 64;
 
 class NeostMoira;   // défini plus bas (le cœur Moira dérivé, avec nos hooks)
 
-// =============================================================================
-//  A33 — ÉTAT PAR INSTANCE du CPU, regroupé (2026-08-28).
-//
-//  Ce fichier portait 48 globaux `g_*`. Les confondre était le vrai obstacle au
-//  mono-instance : les uns sont de l'ÉTAT (une machine émulée en a un jeu), les
-//  autres de la CONFIGURATION DE PROCESSUS lue une fois dans l'environnement (les
-//  verrous d'IACK, d'E-Clock, d'IPL, de créneau RAM et toutes les traces — cf.
-//  tools/env_locks.json) : celles-là DOIVENT rester globales, les rendre
-//  par-instance serait faux.
-//
-//  Les 25 champs ci-dessous sont l'état. Ils vivent dans une structure pour que
-//  « une deuxième machine » devienne un deuxième objet, et non 25 variables à
-//  démêler. Étape suivante (cf. TODO A33) : cette structure devient membre de
-//  Cpu68k et `g_st` un pointeur vers l'instance ACTIVE, posé à l'entrée de run()
-//  — les callbacks Moira ne tournent que dedans.
-// =============================================================================
+// État par instance du CPU (CpuState, plus bas) : une machine émulée en a un jeu. Les
+// `g_*` restants sont de la CONFIGURATION DE PROCESSUS lue une fois dans l'environnement
+// (verrous d'IACK, d'E-Clock, d'IPL, de créneau RAM, traces — cf. tools/env_locks.json) :
+// ils DOIVENT rester globaux, les rendre par-instance serait faux.
 // Carte de chaleur, côté CPU : l'instruction annoncée par willExecute attend sa
 // retraite (l'annonce de la suivante) pour être marquée Exec. Sa longueur vient du
 // désassembleur de Moira (lecture sans effet de bord), mémorisée dans un petit cache
@@ -122,11 +109,8 @@ struct CpuState {
     bool        inExecute    = false;
     int         grp0Vector   = 0;
     std::function<void(uint16_t)> trapObserver;   // cf. Cpu68k::setTrapObserver
-    // ---- Dernière faute de GROUPE 0, pour NOMMER un halt (A42, 2026-08-30) -----
-    // Équivalent des `last_*_for_exception_3` d'Hatari ([D] newcpu.c:86-88 @ f0736b24) : sans elles
-    // un halt ne disait QUE son vecteur, et « la machine est gelée » sans dire OÙ
-    // n'aide personne — c'est ce qui transformait un diagnostic d'une minute en
-    // rapport « ça plante ».
+    // Dernière faute de GROUPE 0, pour NOMMER un halt (sinon il ne dit que son vecteur).
+    // Équivalent des `last_*_for_exception_3` d'Hatari ([D] newcpu.c:86-88 @ f0736b24).
     uint32_t    faultAddr    = 0;         // adresse fautive
     uint32_t    faultPc      = 0;         // PC de l'instruction fautive (getPC0)
     bool        faultWrite   = false;     // true = écriture, false = lecture
@@ -206,32 +190,28 @@ namespace {
 // n'ont pas de `this` : elles passent par ce pointeur, posé par le constructeur et
 // re-posé à l'entrée de Cpu68k::run(). Deux CPU peuvent donc coexister et tourner
 // À TOUR DE RÔLE (test unitaire d'une Machine, A/B en un processus, anneau MIDI à
-// deux nœuds) ; deux CPU tournant SIMULTANÉMENT dans deux threads demanderaient
-// davantage — ce n'est pas ce qu'A33 promettait.
+// deux nœuds), mais PAS simultanément dans deux threads.
 CpuState* g_cur = nullptr;
 
-    // Garde « double bus fault » : armée quand on déclenche une bus error, désarmée
-    // au début de l'instruction SUIVANTE. Si une NOUVELLE bus error survient alors
-    // qu'elle est armée, c'est qu'un accès a fauté PENDANT l'empilement de la trame
-    // d'exception (SSP/PC corrompus, code parti en vrille) : sur un vrai 68000 cela
-    // halte le CPU. On reproduit ce halt au lieu de récurser → l'hôte ne segfault
-    // plus et le mode headless peut vider sa trace/série.
-    // Vecteur de l'exception de GROUPE 0 en cours de prise (2 = bus error,
+    // Champs de CpuState.
+    // inBusError — garde « double bus fault » : armée quand on déclenche une bus error,
+    // désarmée au début de l'instruction SUIVANTE. Une NOUVELLE bus error alors qu'elle
+    // est armée = accès fauté PENDANT l'empilement de la trame d'exception : un vrai
+    // 68000 halte. On reproduit ce halt au lieu de récurser (l'hôte ne segfault pas).
+    // grp0Vector — vecteur de l'exception de GROUPE 0 en cours de prise (2 = bus error,
     // 3 = address error), 0 hors exception. Latché par willExecute(M68kException…)
     // et effacé par didExecute(M68kException…) : si l'exception se termine
     // normalement il retombe à 0 ; si elle lève DoubleFault (SSP impair, ou
     // nouvelle faute pendant l'empilement) il vaut ENCORE le vecteur fautif quand
     // didHaltCPU() est notifié — c'est ce qui permet de NOMMER la cause du halt.
-    // Pendant cpu.reset() (lecture SSP/PC) le cœur consomme ~40 cyc via sync(). On NE
-    // dispatche PAS l'ordonnanceur alors : sinon sched.now() serait traîné à 40 et la 1ʳᵉ
+    // inReset — pendant cpu.reset() (lecture SSP/PC) le cœur consomme ~40 cyc via sync(). On
+    // NE dispatche PAS l'ordonnanceur alors : sinon sched.now() serait traîné à 40 et la 1ʳᵉ
     // trame s'ancrerait là (frameStart_=40) au lieu de 0 → grille faisceau décalée de 40 cyc
-    // → calibrations raster cassées (Enchanted Land noir). L'ancien modèle n'avançait
-    // l'ordonnanceur qu'aux frontières de bloc, jamais pendant le reset.
-    // Préemption du timeslice : posé par endTimeslice() (depuis un callback de
+    // → calibrations raster cassées (Enchanted Land noir).
+    // endSlice — préemption du timeslice : posé par endTimeslice() (depuis un callback de
     // l'ordonnanceur, en plein milieu d'une instruction), testé après chaque
     // instruction dans la boucle run() pour rendre la main à l'horloge.
-    // ---- Débogueur : breakpoints PC (cf. Cpu68k § Débogueur) --------------------
-    // ---- Bascule 8/16 MHz du Mega STE ($FF8E21 bit1, cf. Cpu68k::setMegaSteSpeed) --
+    // cpuMul, cpuBias — bascule 8/16 MHz du Mega STE ($FF8E21 bit1, cf. Cpu68k::setMegaSteSpeed).
     // L'ordonnanceur et toutes les puces vivent en cycles BUS (8 MHz) ; le cœur
     // CPU, lui, compte ses propres cycles. À 16 MHz : 1 cycle bus = 2 cycles CPU.
     // La conversion est : bus = (clock + g_cur->cpuBias) / g_cur->cpuMul, le biais étant rebasé
@@ -256,19 +236,18 @@ CpuState* g_cur = nullptr;
     // (MFP niv6, sans E-clock). Magnitude calibrable à l'oracle (la comptabilité SYNC d'entrée
     // d'exception de Moira diffère un peu de WinUAE). Avec NEOST_IACK, willInterrupt ne fait plus
     // rien (E-clock relocalisé). Corrige le résidu de PHASE d'entrée d'IRQ (HBL period, poll-beat).
-    // DÉFAUT ON (2026-06-17) : RAM_SLOT+IACK ENSEMBLE déclenchent l'overscan beam-sync (dérive
+    // DÉFAUT ON : RAM_SLOT+IACK ENSEMBLE déclenchent l'overscan beam-sync (dérive
     // du faisceau +78/ligne = Hatari, cf. [[ramslot-iack-enable-overscan]]). NEOST_IACK=0 désactive.
     bool    g_iackOn      = []{ const char* s = neost::env::get("NEOST_IACK"); return s ? std::atoi(s) != 0 : true; }();
     int     g_iackVideo   = []{ const char* s = neost::env::get("NEOST_IACK_VIDEO"); return s ? std::atoi(s) : 14; }();
     // 12 = CPU_IACK_CYCLES_MFP_CE d'Hatari (« not measured »), bloc IACK complet (le
     // cœur d'Hatari ne fait pas de cycle bus d'IACK séparé) ; les 4 cycles internes
-    // qui suivent sont ajoutés par iackSyncAfter. Du 2026-08-06 au 2026-10-22 la valeur
-    // était 16 : calée sur la chaîne « Timer B → handler → stop → HBL » de Super Hang-On
-    // (NeoST 140 contre Hatari 144), elle COMPENSAIT en réalité un défaut de Moira sur
-    // le STOP (IRQ pendante prise à STOP+4 au lieu de STOP+8, cf. Moira::stopGraceUntil).
-    // STOP corrigé, 12 reproduit Hatari sur chaque segment de la chaîne (sonde cartouche,
-    // 3 997 chaînes : exception 60/60, stop→HBL {64,68,72}/{64,68,72}). La valeur
-    // MATÉRIELLE (4 + attente DTACK du 68901) reste à mesurer (docs/MFP_IACK_MEASUREMENT.md).
+    // qui suivent sont ajoutés par iackSyncAfter. Ne pas revenir à 16 : cette valeur,
+    // calée sur la chaîne « Timer B → handler → stop → HBL » de Super Hang-On (140 contre
+    // Hatari 144), COMPENSAIT un défaut du STOP (IRQ pendante prise à STOP+4 au lieu de
+    // STOP+8, cf. Moira::stopGraceUntil). STOP corrigé, 12 reproduit Hatari sur chaque
+    // segment (sonde cartouche, 3 997 chaînes : exception 60/60, stop→HBL {64,68,72}/{64,68,72}).
+    // La valeur MATÉRIELLE (4 + attente DTACK du 68901) reste à mesurer (docs/MFP_IACK_MEASUREMENT.md).
     int     g_iackMfp     = []{ const char* s = neost::env::get("NEOST_IACK_MFP");   return s ? std::atoi(s) : 12; }();
     // NEOST_IACK_SYNC (défaut ON) : dispatch des événements échus AU point d'IACK,
     // port du « CycInt_Process() + MFP_UpdateIRQ_All juste avant la séquence d'IACK »
@@ -293,15 +272,13 @@ CpuState* g_cur = nullptr;
     //     micro-cycle toutes les 2 horloges ; le STOP n'échantillonne l'IPL que sur ce pas.
     // [D] Hatari gencpu.c:7018 @ f0736b24 (do_cycles_stop(4)) : STOP rejoué tous les 4 cycles
     //     DEPUIS son entrée, les événements ne déplacent pas cette grille.
-    // L'ancien saut posait l'horloge SUR l'échéance du prochain événement. Le Timer D tourne à
-    // 26,08 cycles (données 2, prédiviseur /4 : horloge USART), ses échéances tombent souvent impaires :
-    // après un tel saut, le pas de 2 du STOP de Moira courait sur la grille impaire, et la HBL
-    // suivante réveillait le CPU un cycle trop tard → IACK alignée quatre cycles plus loin →
-    // attente E-clock fausse. Closure (Sync) se cale par « stop #$2100 » ×2 puis compense la
-    // gigue E-clock par une file de cinq instructions (une par phase : 160 256 ≡ 6 mod 10) ; une
-    // IACK décalée rendait la file fausse et la trame sortait noire ou brouillée (86 trames
-    // fautives sur 1 300-2 400 en TOS 1.02 UK, 0 après ; Hatari : 0). Mesure et recette :
-    // docs/CLOSURE_CHANTIER.md § Cycle 7. NEOST_STOP_PHASE=0 restaure l'ancien saut (A/B).
+    // Un saut posé SUR l'échéance du prochain événement peut tomber impair (Timer D à 26,08
+    // cycles : données 2, prédiviseur /4, horloge USART) : le pas de 2 du STOP court alors sur
+    // la grille impaire, la HBL suivante réveille le CPU un cycle trop tard → IACK alignée
+    // quatre cycles plus loin → attente E-clock fausse (Closure : 86 trames fautives sur
+    // 1 300-2 400 en TOS 1.02 UK, 0 après ; Hatari : 0). Mesure et recette :
+    // docs/CLOSURE_CHANTIER.md § Cycle 7 (2026-11-12) — trames isolées du grand logo : le saut
+    // STOP perdait la phase du 68000. NEOST_STOP_PHASE=0 restaure l'ancien saut (A/B).
     bool    g_stopPhase   = []{ const char* s = neost::env::get("NEOST_STOP_PHASE"); return s ? std::atoi(s) != 0 : true; }();
     // DEEP (opt-in NEOST_IPLDELAY) : règle cpuipldelay de WinUAE (ipl_fetch_next, [D] newcpu.c:4982 @ f0736b24).
     // Moira reconnaît l'IPL IMMÉDIATEMENT (POLL_IPL = reg.ipl = ipl) ; WinUAE DIFFÈRE la
@@ -337,34 +314,24 @@ CpuState* g_cur = nullptr;
     // 8 MHz pour la RAM ST (CHIP16 < $400000), port FIDÈLE de wait_cpu_cycle_read/write
     // ([D] custom.c:148-153 @ f0736b24). Avant un accès RAM, si l'horloge bus n'est pas sur la grille
     // de 4, attendre (4 - slot) cycles. ⚠ CONTRAIREMENT au chipWait16 (16 MHz), AUCUN +4
-    // additionnel : à 8 MHz Moira facture DÉJÀ les 4 cyc de l'accès. L'ancienne tentative
-    // « chipWait8 » (mémoire beamsync-busalign-falsified) ajoutait ce +4 parasite (miroir
-    // erroné du 16 MHz) → sur-comptait (overscan_top 32→36). Align-only NE sur-compte pas
+    // additionnel : à 8 MHz Moira facture DÉJÀ les 4 cyc de l'accès ; un +4 (miroir
+    // erroné du 16 MHz) sur-compte (overscan_top 32→36). Align-only NE sur-compte pas
     // (boucle 4-phasée → +0 ; boucle non-phasée comme `bra.s self` → +2 = WinUAE). ROM/
     // cartouche/IO sont FAST (pas d'alignement, mesuré sur STF). NEOST_RAM_SLOT_PHASE
     // décale la phase de la grille (calibration oracle si offset constant Moira↔WinUAE).
-    // DÉFAUT ON (2026-06-17) : convergence cycle d'instruction (créneau bus RAM) + base de la
+    // DÉFAUT ON : convergence cycle d'instruction (créneau bus RAM) + base de la
     // dérive faisceau beam-sync (cf. [[ramslot-iack-enable-overscan]]). NEOST_RAM_SLOT=0 désactive.
     bool    g_ramSlot     = []{ const char* s = neost::env::get("NEOST_RAM_SLOT"); return s ? std::atoi(s) != 0 : true; }();
     int     g_ramSlotPhase= []{ const char* s = neost::env::get("NEOST_RAM_SLOT_PHASE"); return s ? std::atoi(s) : 0; }();
-    // A34 (2026-08-28) — LE MODÈLE DE DISPATCH EST TRANCHÉ, il n'y en a plus qu'un.
-    // Modèle BLOC : sync() n'avance QUE l'horloge ; le dispatch des événements se fait
-    // par runTo à la frontière d'événement (cf. Machine::runFrame). PT=true (datation
-    // sous-instruction) et RAM_SLOT sont CONSERVÉS — la convergence cycle d'instruction
-    // est indépendante du modèle de dispatch.
-    // Le concurrent (« sync-driven » : dispatch mid-instruction, modèle do_cycles de
-    // WinUAE) vivait derrière NEOST_SYNC_DISPATCH. Il est SUPPRIMÉ : il deadlockait
-    // Enchanted Land (boucle beam-sync jamais servie) sans corriger le jitter qu'il
-    // promettait, et la mesure re-prise le 2026-08-28 sur l'arbre du jour le confirme —
-    // palier `fast` ROUGE, blitter_timer à 245 px là où le modèle BLOC est à 0.
-    // Pré-armement des broches IRQ vidéo (cf. Cpu68k::armHblPinAt/.hpp) : cycle BUS
-    // auquel la broche doit monter, appliqué par sync() en cours d'instruction.
-    // −1 = inactif. g_cur->pinNextDue = min des deux (chemin chaud O(1) dans sync()).
-    // DIAG (NEOST_BUS_DIAG=<préfixe PC sur 8 bits, hexa>) — cf. busDiag. Drapeau
-    // NAMESPACE et pas statique LOCAL : en statique local, chaque accès bus du CPU
-    // franchissait la garde d'initialisation du singleton ET évaluait getClock() pour
-    // l'argument, alors que le diagnostic est désactivé en exploitation. Ici, le test
-    // se réduit à la lecture d'un global et les sites d'appel peuvent l'éviter en amont.
+    // Modèle de dispatch BLOC, le seul : sync() n'avance QUE l'horloge ; le dispatch des
+    // événements se fait par runTo à la frontière d'événement (cf. Machine::runFrame).
+    // PT=true (datation sous-instruction) et RAM_SLOT en sont indépendants. Le dispatch
+    // mid-instruction (modèle do_cycles de WinUAE) est écarté : boucle beam-sync jamais
+    // servie (deadlock d'Enchanted Land), jitter non corrigé, blitter_timer à 245 px contre 0 en BLOC.
+    // DIAG (NEOST_BUS_DIAG=<préfixe PC sur 8 bits, hexa>) — cf. busDiag. Drapeau de
+    // NAMESPACE et pas statique LOCAL : un statique local ferait franchir à chaque accès
+    // bus du CPU la garde d'initialisation ET évaluer getClock() pour l'argument ; ici
+    // le test est la lecture d'un global, évitable en amont par les sites d'appel.
     long    g_busDiagPage = []{ const char* s = neost::env::get("NEOST_BUS_DIAG");
                                 return s ? std::strtol(s, nullptr, 16) : -1L; }();
     inline void recomputePinNextDue(CpuState& s) {
@@ -405,7 +372,7 @@ CpuState* g_cur = nullptr;
 //  vers le Bus et reproduisant le vectoring ST (MFP vectorisé niveau 6,
 //  VBL/HBL auto-vectorisés) via readIrqVector (USER, AUTO ou SPURIOUS).
 // -----------------------------------------------------------------------------
-// A33 : au scope GLOBAL (plus dans un namespace anonyme) — CpuState est déclaré
+// Au scope GLOBAL (pas dans un namespace anonyme) — CpuState est déclaré
 // dans Cpu68k.hpp et porte un NeostMoira*, donc les deux doivent désigner LE
 // MÊME type ; un type à liaison interne n'aurait pas pu convenir.
 class NeostMoira : public moira::Moira {
@@ -705,12 +672,9 @@ public:
     // ---- Halt du 68000 -------------------------------------------------------
     // Moira notifie ce hook depuis halt() (Moira.cpp:511-518), appelé par les
     // catch DoubleFault/AddressError/BusError de processException (Moira.cpp:457-479)
-    // et par le catch(...) de reset() (Moira.cpp:236-239). NeoST s'y arrêtait en
-    // SILENCE : l'écran se fige définitivement et RIEN n'explique pourquoi. Hatari,
-    // lui, l'annonce — gui-sdl/dlgHalt.c:66-71 journalise « Detected double
-    // bus/address error => CPU halted! » (puis quitte sous --run-vbls, ou ouvre un
-    // dialogue reset chaud/froid/débogueur/quitter). On porte l'INFORMATION, pas la
-    // boîte de dialogue.
+    // et par le catch(...) de reset() (Moira.cpp:236-239). On y journalise le halt,
+    // comme Hatari (gui-sdl/dlgHalt.c:66-71, « Detected double bus/address error =>
+    // CPU halted! ») ; l'information seule, pas sa boîte de dialogue.
     //
     // Cas concret : Stardust (jeu STE) lancé sur ST lit $FFFF8900 (son DMA STE,
     // absent du ST) → bus error ; le handler du TOS recharge ensuite un A7 IMPAIR
@@ -731,7 +695,7 @@ public:
                 "[cpu] %s halted: reset vector fetch failed (SSP/PC unreadable).\n", model);
             return;
         }
-        // A42 : on NOMME la faute quand on l'a. `faultAddr/faultPc` sont ceux du
+        // On NOMME la faute quand on l'a. `faultAddr/faultPc` sont ceux du
         // DERNIER accès fauté — celui qui a provoqué la double faute. Hatari, lui,
         // journalise la PREMIÈRE (celle dont l'exception a pu être prise) et se tait
         // sur la seconde, puisque son `cpu_halt` sort avant le Log_Printf
@@ -756,9 +720,8 @@ public:
     }
 
     [[noreturn]] void raiseBusError(moira::u32 addr, bool write, bool external) const {
-        // A42 : on RETIENT la faute (adresse, PC, sens) — c'est tout ce qui manquait
-        // pour nommer un halt. Port de l'esprit d'Hatari, qui garde ses
-        // `last_fault_for_exception_3` / `last_writeaccess_for_exception_3` et les
+        // On RETIENT la faute (adresse, PC, sens) pour nommer un halt, comme Hatari garde
+        // ses `last_fault_for_exception_3` / `last_writeaccess_for_exception_3` et les
         // affiche à la prise de l'exception ([D] newcpu.c:3086 @ f0736b24).
         g_cur->faultAddr  = addr;
         g_cur->faultPc    = getPC0();
@@ -1002,7 +965,7 @@ public:
     // [F] Le partage entre occupation du bus et temps interne reste
     // estimé. Pour le MOVE.W mémoire → TXM/TXL, DSPBench contraint le flux depuis
     // la ST-RAM ; le cas 5 et Warum contraignent aussi les mots servis par le cache.
-    // Les coûts ci-dessous sont effectifs, voir docs/PERFORMANCE.md.
+    // Les coûts ci-dessous sont effectifs, voir docs/FALCON_BRINGUP.md § Port hôte vu du 68030.
     //   [D] Hatari falcon/dsp.c:871,897 @ a03cd7c3 ajoute M68000_WaitState(4) par octet après
     //   le premier ; son profileur y mesure 11,6 horloges par `move.w (a1)+,(a3)` en cache
     //   (Hmmm) et 21 par `move.l d0,$ffffa204.w` (Warum).
@@ -1046,7 +1009,7 @@ public:
     // recouvrir une écriture en attente. [F] Gain de 2 horloges par paire.
     // Borne haute : Warum et Autowaschen Verboten (Lazer, Falcon) émettent sans poignée de main vers une boucle DSP de
     // 26 Tc par mot (P:$25A8), plus ses interruptions. À 2,5, le flux de Warum tenait 25,8 Tc par mot avant la perte
-    // d'un mot, et les deux démos se figeaient (29 au 30 décembre 2026). Reste DSPBench 3.0b, 2,8 % trop lent en TX à 2 : à chercher ailleurs.
+    // d'un mot, et les deux démos se figeaient. Reste DSPBench 3.0b, 2,8 % trop lent en TX à 2 : à chercher ailleurs.
     // Tranché par : CPUCLK, AS et DSPDS relevés sur Falcon pendant des MOVE.W consécutifs, cache D actif puis inactif.
     void dspStreamWriteComplete(moira::u32 a) {
         auto& s = *g_cur;
@@ -1124,8 +1087,7 @@ public:
     //   transfert d'opérande (Moira::operandSeq, patch NeoST) : un cycle n'est la suite du
     //   précédent que s'il porte le même numéro, à l'adresse suivante, dans le même sens. Deux
     //   opérandes consécutifs en mémoire (CMPM (An)+,(An)+, MOVEM, piles de trames) coûtent
-    //   chacun leurs deux horloges de table (avant le 2026-12-05 : 2 de trop par opérande
-    //   après le premier).
+    //   chacun leurs deux horloges de table.
     // [D] Hatari cpu/newcpu.c:9665-9900 @ a03cd7c3 (mem_access_delay_*_ce020, --cpu-exact) :
     //   ST-RAM (CE_MEMBANK_CHIP16, y compris sur TT, cpu/memory.c:1640) alignée sur 4 puis 3
     //   horloges par mot (cpu/custom.c:271-365) ; ROM, E/S et TT-RAM 3 horloges par cycle
@@ -1137,7 +1099,7 @@ public:
     //   (addMfpWaitCycles…, dspHostCycles) ; la contention vidéo de la ST-RAM du Falcon est calculée
     //   par Videl::ramWait16 ([B] Service Guide § 2.1.8 : la vidéo insère des attentes en tenant
     //   DTACK ; leur nombre dépend du débit du VIDEL, [F]).
-    // Qui termine le cycle d'une puce 68000 sur TT et Falcon (2026-12-05) :
+    // Qui termine le cycle d'une puce 68000 sur TT et Falcon :
     //   [B] Falcon030 Service Guide C303062-001 § 2.1.5.5 : le COMBO décode les sélections des
     //   6850, du MFP, du PSG ; § 2.1.8.1-2.1.8.5 : ces « 68000 type devices » sont sur un bus
     //   68000 (UDS, LDS et VMA par la PAL U62), BMODE par U68 (« typically require an extra
@@ -1168,11 +1130,11 @@ public:
     //   cycle d'E/S de 4 horloges au moins ([B] MC68030 UM § 7.3, DSACK échantillonné aux
     //   fronts descendants), et pour le MFP max(4 horloges, DTACK) : l'attente ne S'AJOUTE
     //   PAS sur le Falcon, contrairement au modèle ci-dessous (4 horloges + 500 ns = 12
-    //   horloges). Chiffré le 2026-12-05 (notes r7) : lecture ~5 à 11 horloges, écriture ~6 à
+    //   horloges). Chiffré (notes r7) : lecture ~5 à 11 horloges, écriture ~6 à
     //   12 (DS en S3), selon la phase de CLK4 et le délai DTACK réel (max 220 ns, typique
     //   inconnu). La fiche SGS-Thomson du MK68901 (p. 21, fig. 21-22) compte le DTACK depuis le
     //   front SUIVANT, soit 4 horloges de plus : les deux lectures encadrent les 12 gardées.
-    //   Falcon : tranché le 2026-12-30 par la netlist du COMBEL (addMfpWaitCycles, bus030Clocks).
+    //   Falcon : tranché par la netlist du COMBEL (addMfpWaitCycles, bus030Clocks).
     //   [F] TT : 500 ns fixes pour le MFP au lieu de la phase de son horloge, et la valeur du PSG,
     //   que le MCU décode (équations absentes). Tranché par : ces équations, ou une boucle
     //   `move.b $fffffa01.w,d0` chronométrée sur un vrai TT.
@@ -1325,8 +1287,8 @@ public:
     // [F] Le partage non-hog compte ces cycles comme ceux du 68000 (64 accès du CPU par
     //   tranche, noteCpuBusAccess) : [B] Atari, COMBEL SPEC REV A07 (19 déc. 1991,
     //   techpubs, PGSTREAM/TEXT/COMBO.A07, sha256 14fe4377…), § 2.1.1 et 2.2 : blitter « identical to the one in the STe
-    //   COMBO », arbitrage compris (préliminaire) ; un cycle du 68030 y compte-t-il pour un ? Non dit. Avant, aucun cycle du 68030 n'était compté et une tranche non-hog ne reprenait
-    //   qu'à une réécriture de BUSY. [D] Hatari blitter.c:1013 @ 36a8acf0, hors 68000 CE :
+    //   COMBO », arbitrage compris (préliminaire) ; un cycle du 68030 y compte-t-il pour un ? Non dit.
+    //   [D] Hatari blitter.c:1013 @ 36a8acf0, hors 68000 CE :
     //   reprise après 64 × 4 cycles. Tranché par : un blit non-hog chronométré sur un Falcon.
     void bus030Cycle(moira::u32 a, int bytes, bool write) const {
         if (g_cur->card040) { card040Cycle(a, bytes); return; }
@@ -1491,8 +1453,8 @@ public:
         else counted = next ? 0 : 2;
         // MOVEM, [B] MC68030 UM § 11.6.7, p. 11-39 : 8+4n en lecture, où deux attentes par registre se perdent dans le
         // calcul interne ; 4+2n plus les attentes en écriture, là où Moira compte 4+4n. Un registre a donc déjà payé 4
-        // horloges. Le calcul d'adresse (ciea, § 11.6.4, p. 11-33) est dans la colonne de Moira (patch NeoST du
-        // 2026-12-27), comme les 2 horloges que la formule d'écriture retire au-delà de deux attentes.
+        // horloges. Le calcul d'adresse (ciea, § 11.6.4, p. 11-33) est dans la colonne de Moira (patch NeoST),
+        // comme les 2 horloges que la formule d'écriture retire au-delà de deux attentes.
         const auto op = getIRD();
         if (!fetch && !next && s.inExecute && (op & 0xFB80) == 0x4880 && (op & 0x38) >= 0x10) counted = 4;
         if (trace030Access()) {
@@ -1532,11 +1494,13 @@ public:
     //     attente. [F] Carte mère : chaque cycle de 16 bits (ou d'un octet) dure ce que dure
     //     le même cycle au 68030 du Falcon (bus030Clocks, 4 horloges de 16 MHz), un mot long
     //     en prend deux ([B] CT60 Hardware Guide Rév. 5.2 et dessin ABE-F30access, R7b de
-    //     ttf-notes/r9 : un long vers une zone de 16 bits = deux cycles AS) ; le 68040 à
+    //     docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md : un long vers une zone de
+    //     16 bits = deux cycles AS) ; le 68040 à
     //     32 MHz attend le double d'horloges. Les deux horloges du transfert que la table
     //     de Moira compte déjà sont déduites. Tranché par : rien de public pour une carte
     //     générique ; pour une carte réelle, ses équations ou un chronogramme
-    //     (Stram16.gif de la CT60, [A], non lu). Sonde : NEOST_F("cpu.card040.motherboard_cycle").
+    //     (Stram16.gif de la CT60, [A], lu dans docs/CT60_SOURCES.md § Arbitrage et
+    //     chronogrammes). Sonde : NEOST_F("cpu.card040.motherboard_cycle").
     // Le port hôte du DSP (8 bits) garde son coût propre (dspHostCycles) octet par octet.
     void card040Cycle(moira::u32 a, int bytes) const {
         if (bus030Region(a) == Bus030Region::TtRam) return;
@@ -1808,9 +1772,6 @@ public:
         return addr - Bus::kTtRamBase < bus.ttRam.size();
     }
 
-    // Débogueur : watchpoint mémoire atteint (appelé par la couche dataflow de Moira
-    // PENDANT l'accès, si CHECK_WP). Sémantique « break-after-access » : on note le hit
-    // (adresse DONNÉE) et on préempte → le run() rend la main APRÈS l'instruction fautive.
     // Seuils IPL différés depuis la configuration de processus (NEOST_IPLFETCH*), en
     // cycles CPU quelle que soit la vitesse (cf. constructeur). Mode éteint : rien ne
     // peut rester en attente.
@@ -1829,6 +1790,8 @@ public:
     moira::u32 watchAddress(moira::u32 addr) const override {
         return g_cur->bus->normalizeAddress(addr);
     }
+    // Watchpoint atteint (appelé par la couche dataflow de Moira PENDANT l'accès, si
+    // CHECK_WP) ; « break-after-access » : run() rend la main APRÈS l'instruction.
     // `addr` est l'adresse que le CPU a émise (24 bits sur 68000, 32 sur 68030) : le
     // message d'arrêt montre l'accès réel, pas sa forme normalisée.
     void didReachWatchpoint(moira::u32 addr) override {
@@ -2013,9 +1976,8 @@ public:
 
     // Lecture du vecteur de reset (SSP/PC) via l'overlay ROM : jamais de bus error.
     moira::u16 read16OnReset(moira::u32 a) const override { const moira::u16 v = g_cur->bus->read16(a); latchDb(v); return v; }
-    // Lecture pour le désassembleur : pas d'effet de bord MMIO ni de bus error
-    // (équivaut aux anciens m68k_read_disassembler_* de Musashi). peek16 lit la
-    // RAM/ROM sans dispatcher vers les puces ni avancer l'horloge (get_iword_debug).
+    // Lecture pour le désassembleur : pas d'effet de bord MMIO ni de bus error. peek16 lit
+    // la RAM/ROM sans dispatcher vers les puces ni avancer l'horloge (get_iword_debug).
     // Carte de chaleur : `dasmPatchAddr_` substitue l'opcode EXÉCUTÉ au mot en mémoire le
     // temps d'une mesure de longueur (heatInstrLength), quand le code a été réécrit
     // après sa prélecture. Hors de cette mesure, l'adresse vaut kNoDasmPatch.
@@ -2250,7 +2212,7 @@ public:
     //     nombre d'attentes de l'IACK varie. ijor (p210636) : l'horloge E en est la cause, et le motif est prévisible.
     // ⚠ E suit l'horloge du 68000, pas celle du bus : [B] schéma Mega STE rév. 2 (sha256 db281030…)
     //     f. 1 et 3, la broche E du 68000 attaque les deux 6850, notées « MC68B50 (2MHZ) ». À 16 MHz,
-    //     E vaut donc 1,6 MHz : iackSync* et l'ACIA y comptent en horloges du processeur (2026-12-27).
+    //     E vaut donc 1,6 MHz : iackSync* et l'ACIA y comptent en horloges du processeur.
     //     Les deux modèles de diagnostic de cette fonction gardent bus/10.
     void willInterrupt(moira::u8 level) override {
         g_cur->fetched = true;             // l'exception a remplacé l'instruction : pas de recouvrement
@@ -2260,10 +2222,10 @@ public:
             neost::log::err("[BLIRQ] entry level=%u clock=%lld\n", unsigned(level),
                             (long long)(g_cur->sched ? g_cur->sched->liveNow() : busOfClock(getClock())));
         if (g_iackOn) {                                          // IACK fidèle WinUAE (E-clock @ IACK + bloc occupé)
-            if (g_iackAt) return;                                // ← nouveau modèle : tout se fait AU point d'IACK
+            if (g_iackAt) return;                                // modèle par défaut : tout se fait AU point d'IACK
                                                                  //   (iackSyncBefore/After), plus rien ici.
             // LEGACY (NEOST_IACK_AT=0) : E-clock + bloc appliqués AVANT l'entrée d'exception,
-            // avec un lead-in constant. ⚠ Mesuré (2026-07-02) : SUR-COMPTE de +8 (les SYNC(4)+
+            // avec un lead-in constant. ⚠ Mesuré : SUR-COMPTE de +8 (les SYNC(4)+
             // SYNC(4) stock de Moira restent facturés en plus du bloc) et la phase E-clock est
             // fausse (l'alignement bus du push PClo re-quantifie l'horloge APRÈS ce calcul →
             // positions d'impulsion uniformes mod 4 au lieu du motif mod 20 de Hatari).
@@ -2293,7 +2255,7 @@ public:
     //     comme chez Hatari où M68000_WaitEClock lit l'horloge APRÈS ce push) puis
     //     bloc périphérique 10 bus + idle 4 CPU = g_iackVideo (14 à 8 MHz).
     //   MFP (niv 6) : vecteur lu immédiatement (comme MFP_ProcessIACK), puis
-    //     bloc périphérique g_iackMfp bus (calibration 16) + idle 4 CPU.
+    //     bloc périphérique g_iackMfp bus (12 par défaut, cf. sa déclaration) + idle 4 CPU.
     //   SCC du Mega STE (niv 5) : stock Moira 4/4, plus l'attente de la PAL UA03 (cf. addSccWaitCycles).
     //   Autres : stock Moira 4/4 (inchangé).
     // C'est CE placement qui fait émerger le motif mod-20 (E-clock mod-10 × créneau
@@ -2502,8 +2464,8 @@ void neostUpdateIpl(bool commit) {
 CpuCore Cpu68k::parseCore(const std::string& s) {
     std::string l;
     for (char c : s) l += static_cast<char>(c >= 'A' && c <= 'Z' ? c + 32 : c);
-    // L'ancien cœur Musashi a été retiré : on tolère la valeur historique pour ne pas
-    // casser les vieux neost.cfg / scripts, mais on AVERTIT et on reste sur Moira.
+    // Valeur historique tolérée pour ne pas casser les vieux neost.cfg / scripts : on
+    // AVERTIT et on reste sur Moira.
     if (l == "musashi" || l == "uae")
         neost::log::err("[cpu] core \"%s\" removed — NeoST uses Moira (cycle-exact).\n", s.c_str());
     return CpuCore::Moira;
@@ -2513,10 +2475,7 @@ const char* Cpu68k::coreName(CpuCore) {
     return "moira";
 }
 
-// A33 : chaque Cpu68k possède SON état (state_) ; g_cur désigne celui qui tourne.
-// Le `throw std::logic_error("Cpu68k supports only one live instance")` qui vivait
-// ici a disparu — c'était le plafond qui interdisait le test unitaire d'une
-// Machine, l'A/B en un processus et l'anneau MIDI à deux nœuds.
+// Chaque Cpu68k possède SON état (state_) ; g_cur désigne celui qui tourne.
 Cpu68k::Cpu68k(Bus& bus, CpuCore core) : core_(core), state_(new CpuState) {
     activate();                 // les callbacks Moira d'initCore visent CET état
     state_->bus = &bus;
@@ -2687,7 +2646,7 @@ int64_t Cpu68k::traceClockNow() const {
 
 void Cpu68k::reset() {
     cancelStepRun();
-    activate();   // A33 : cf. run()
+    activate();   // cf. run()
     state_->moira->selectMachineModel();
     state_->dspStreamWord = 0;
     state_->ttLatched = 1;
@@ -2725,7 +2684,7 @@ int Cpu68k::runOne() {
 }
 
 int Cpu68k::run(int cycles) {
-    activate();   // A33 : les callbacks Moira qui vont suivre visent CET état
+    activate();   // les callbacks Moira qui vont suivre visent CET état
     inRun_ = true;
     struct RunGuard { bool& f; ~RunGuard() { f = false; } } guard{inRun_};   // hors run → delta intra-quantum = 0
     const moira::i64 c0 = state_->moira->getClock();
@@ -2734,16 +2693,15 @@ int Cpu68k::run(int cycles) {
     // une écriture $FF8E21 en plein quantum rebase la conversion (state_->cpuBias),
     // mais celle-ci reste continue → les deltas restent exacts.
     quantumStartBus_ = busOfClock(c0);
-    // DIAG (NEOST_QDELTA_DIAG=<seuil>, inerte si la variable n'est pas posée) — sonde
-    // de non-régression du chantier BL3, dans l'esprit de NEOST_IACK_DISP ci-dessus.
+    // DIAG (NEOST_QDELTA_DIAG=<seuil>, inerte si la variable n'est pas posée).
     // Mesure, À L'ENTRÉE du quantum, l'écart entre les deux horloges :
     //     delta = busOfClock(horloge CPU) − sched.now()
     // Tout cycle facturé à l'horloge CPU hors quantum sans être crédité à
     // l'ordonnanceur creuse ce delta : il n'est ni dans `ran` (mesuré depuis
-    // quantumStartBus_, réancré juste au-dessus) ni dans now_. C'était le cas des
-    // tranches non-hog du blitter — escalier de 136 en 136 jusqu'à 1088 juste avant le
-    // plantage de Lethal Xcess en megast ; depuis Blitter::billCycles →
-    // Scheduler::addStolenCycles, il reste PLAT.
+    // quantumStartBus_, réancré juste au-dessus) ni dans now_. Les tranches non-hog du
+    // blitter le créditent (Blitter::billCycles → Scheduler::addStolenCycles) : il doit
+    // rester PLAT (sans ce crédit : escalier de 136 en 136 jusqu'à 1088,
+    // puis plantage de Lethal Xcess en megast).
     // ⚠ delta n'est PAS nul au démarrage : il vaut 40 (Moira::reset lit SSP/PC avant que
     // l'ordonnanceur ne démarre). CONSTANT, absorbé au 1ᵉʳ rebase d'IACK, SANS RAPPORT
     // avec le blitter — ne pas chercher à le « corriger ».
@@ -2773,7 +2731,7 @@ int Cpu68k::run(int cycles) {
         if (state_->moira->isHalted()) { state_->moira->setClock(cpuClockForBus(targetBus)); break; }  // double bus fault → CPU arrêté
         instrStartClock_ = static_cast<int64_t>(state_->moira->getClock());   // repère « 1er accès » des wait states
         // DIAG (gated NEOST_HTRACE) — trace cycle-exact d'UNE itération du handler en jeu
-        // pour le diff Moira↔WinUAE (traque du +20). Capture le PC + désasm AVANT execute
+        // pour le diff Moira↔WinUAE. Capture le PC + désasm AVANT execute
         // (sinon getPC0() renvoie l'instruction SUIVANTE → désalignement off-by-one), et le
         // coût en cycles APRÈS (delta d'horloge bus). S'arme au PC d'entrée (NEOST_HTRACE_PC)
         // après NEOST_HTRACE_SKIP passages, dump NEOST_HTRACE_N instr sur stderr.
@@ -2878,21 +2836,21 @@ int Cpu68k::run(int cycles) {
             state_->htPrev = now; --g_htN;
         }
         // Préemption du bloc CPU : runFrame arme beginRun à chaque bloc, donc elle est
-        // toujours active (A34 : le second modèle d'exécution a été supprimé).
+        // toujours active.
         if (state_->endSlice) { state_->endSlice = false; break; }
         // STOP : aucune instruction ne tournera tant qu'un événement ne change pas
         // l'IPL. Au lieu de simuler l'attente cycle par cycle (≈25× plus lent), on
         // saute au PROCHAIN événement armé (borné par la cible du bloc) et on le
         // DISPATCHE via syncTo : il peut lever l'IPL → l'execute() suivant sortira du
         // STOP au bon cycle. Sans événement avant la cible, on saute droit à la cible.
-        // (≠ ancien modèle : on saute à l'EVENT, pas à la cible, sinon on zapperait
-        // tous les events de la trame — la cible du bloc est maintenant la fin de trame.)
+        // (On saute à l'EVENT, pas à la cible, sinon on zapperait tous les events de
+        // la trame : la cible du bloc est la fin de trame.)
         if (state_->moira->stopIdle()) {
             const int64_t busNow = busOfClock(state_->moira->getClock());
             if (busNow >= targetBus) break;
             const int64_t nd = state_->sched ? state_->sched->peekNextDue() : -1;
             int64_t jumpTo = (nd > busNow && nd < targetBus) ? nd : targetBus;
-            // PHASE DU 68000 GARDÉE PENDANT LE SAUT (2026-11-12, cf. g_stopPhase) : le saut
+            // PHASE DU 68000 GARDÉE PENDANT LE SAUT (cf. g_stopPhase) : le saut
             // avance d'un nombre PAIR de cycles CPU ; une échéance impaire est servie au
             // cycle pair suivant, le premier où le 68000 peut voir l'IPL.
             moira::i64 jumpClk = cpuClockForBus(jumpTo);
@@ -2903,31 +2861,26 @@ int Cpu68k::run(int cycles) {
             state_->moira->setClock(jumpClk);
             // REBASE **AVANT** le dispatch — l'ordre compte. syncTo() exécute les
             // callbacks, et ceux-ci lisent l'heure via Machine::liveNow() = sched.now() +
-            // cpu.cyclesRunInQuantum(). Rebaser après laissait cyclesRunInQuantum() valoir
+            // cpu.cyclesRunInQuantum(). Rebasé après, cyclesRunInQuantum() vaudrait
             // encore (jumpTo − quantumStart) pendant tout le dispatch : les callbacks
-            // voyaient liveNow() = jumpTo + δ, le temps écoulé compté DEUX FOIS. Mesuré
+            // verraient liveNow() = jumpTo + δ, le temps écoulé compté DEUX FOIS. Mesuré
             // sur un boot EmuTOS nu : 1208 dispatches HBL sur 15780 (7,7 %), δ jusqu'à
-            // 112 cycles ; ramenés à 0 par ce rebase (repro : NEOST_HBL_DIAG=1, comparer
-            // « sched= » et « live= » — ils doivent être ÉGAUX par construction, le CPU
-            // étant garé en STOP au cycle dispatché). Ce que ça corrigeait concrètement :
-            // Mfp::updateIrq comparait cet instant gonflé à irqTime_+4, ratait la fenêtre
-            // et armait MFP_IRQ trop tard — un retard d'IRQ Timer B (rasters) qui
-            // n'apparaissait QUE lorsque le CPU dormait en STOP, donc invisible des
-            // étalons qui bouclent en polling.
+            // 112 cycles ; 0 avec ce rebase (repro : NEOST_HBL_DIAG=1, « sched= » et
+            // « live= » doivent être ÉGAUX, le CPU étant garé en STOP au cycle dispatché).
+            // Effet : Mfp::updateIrq compare cet instant gonflé à irqTime_+4, rate la
+            // fenêtre et arme MFP_IRQ trop tard — retard d'IRQ Timer B (rasters) visible
+            // SEULEMENT quand le CPU dort en STOP, donc invisible des étalons qui bouclent
+            // en polling.
             quantumStartBus_   = jumpTo;
             quantumStartClock_ = static_cast<int64_t>(state_->moira->getClock());
             if (state_->sched) state_->sched->syncTo(jumpTo);    // dispatche l'event au saut (peut lever l'IPL)
-            // REBASE du quantum : syncTo vient d'avancer sched.now() jusqu'à jumpTo,
-            // or `ran` (retour de run) et cyclesRunInQuantum() mesuraient encore depuis
-            // l'ANCIEN début → le saut était compté DEUX fois (une par syncTo, une par
-            // le runTo(now+ran) de Machine). Conséquence mesurée (EL in-game) :
-            // sched.now()/liveNow prenait une avance δ = jumpTo − quantumStart (4..26 cyc)
-            // sur l'horloge CPU pour tout le reste de la trame → TOUTE la datation vidéo
-            // (beamClock, compteur $8209, écritures freq/res) décalée de δ vs les créneaux
-            // bus — impossible sur le vrai matériel (même horloge) ; quand δ ≡ 2 (mod 4)
-            // le calibrateur beam-sync d'Enchanted Land déverrouillait (lock 47 % vs 100 %
-            // Hatari). Après rebase : liveNow == horloge CPU, ran n'inclut plus le saut.
-            // (le rebase lui-même est fait AVANT le syncTo ci-dessus, cf. son commentaire)
+            // Sans ce rebase (fait AVANT le syncTo, cf. ci-dessus), le saut serait aussi
+            // compté par le runTo(now+ran) de Machine. Mesuré (EL in-game) : sched.now()/liveNow prend une
+            // avance δ = jumpTo − quantumStart (4..26 cyc) sur l'horloge CPU pour tout le
+            // reste de la trame → TOUTE la datation vidéo (beamClock, compteur $8209,
+            // écritures freq/res) décalée de δ vs les créneaux bus (impossible sur le fer : même horloge) ; quand δ ≡ 2 (mod 4)
+            // le calibrateur beam-sync d'Enchanted Land déverrouille (lock 47 % vs 100 %
+            // Hatari). Avec : liveNow == horloge CPU, ran n'inclut pas le saut.
         }
         if (oneInstruction_) break;
     }
@@ -2938,11 +2891,11 @@ int Cpu68k::run(int cycles) {
 // PENDANT l'exécution d'une instruction (depuis read8/write8 d'un registre aligné 4
 // cycles) : on avance l'horloge du cœur, ce qui rallonge l'instruction en cours et
 // décale tous les accès suivants (la contention de bus du vrai matériel).
-// ⚠ INVARIANT DE FACTURATION (chantier BL3) — cette primitive n'avance QUE l'horloge du
+// ⚠ INVARIANT DE FACTURATION — cette primitive n'avance QUE l'horloge du
 // cœur. Tant que l'appel a lieu DANS un run(), c'est suffisant : `ran` (retour de run,
 // mesuré depuis quantumStartBus_) le capte et Machine::runFrame le reverse à
-// sched.now(). Un appel HORS run(), lui, échapperait à l'ordonnanceur — c'était le bug
-// BL3. Le SEUL facturateur hors quantum est Blitter::billCycles depuis Blitter::onSlice,
+// sched.now(). Un appel HORS run(), lui, échapperait à l'ordonnanceur.
+// Le SEUL facturateur hors quantum est Blitter::billCycles depuis Blitter::onSlice,
 // et il crédite lui-même l'ordonnanceur (Scheduler::addStolenCycles) ; les cinq autres
 // appelants (Shifter ×2, addPsgWaitCycles, addMfpWaitCycles, addAciaWaitCycles) sont
 // tous sur un chemin d'accès mémoire, donc dans le quantum.
@@ -3310,7 +3263,7 @@ void Cpu68k::serialize(StateArchive& ar, bool hasDspStreamWord, bool hasV102Cpu,
     ar(state_->cpuMul);
     // state_->cpuMul convertit entre les horloges bus et CPU (busOfClock/cpuClockForBus)
     // et multiplie les wait-states
-    // (addBusWaitCycles : n * state_->cpuMul, Cpu68k.cpp:736). Forgé énorme → débordement /
+    // (addBusWaitCycles : n * state_->cpuMul). Forgé énorme → débordement /
     // bond d'horloge Moira. On rejette toute autre valeur (rejoue le backup), comme
     // cpl_/lpf_/now_.
     const bool tt = state_->bus->machine == MachineType::Tt;
@@ -3449,7 +3402,7 @@ bool Cpu68k::sleeping() const {
     return state_->moira->stopIdle();
 }
 
-// A42 — la dernière faute de groupe 0 (cf. Cpu68k.hpp § Fault). Le vecteur vient de
+// La dernière faute de groupe 0 (cf. Cpu68k.hpp § Fault). Le vecteur vient de
 // `grp0Vector`, latché par willExecute et ENCORE posé quand la faute a doublé.
 Cpu68k::Fault Cpu68k::lastFault() const {
     Fault f;
@@ -3498,21 +3451,19 @@ void Cpu68k::updateIplNow() {
 // NEOST_RAISE_COMMIT : bit0 = HBL, bit1 = VBL — commit IMMÉDIAT de l'IPL au
 // dispatch de l'événement (≙ Hatari CE : CycInt traité à la frontière d'instruction
 // + intlev_load/ipl_fetch_now sans délai → exc−broche = 0, mesuré à l'oracle
-// instrumenté). DÉFAUT 3 = HBL + VBL (modèle fidèle complet, 2026-07-02) :
-// l'ancien blocage « le commit VBL casse le loader d'Enchanted Land » était en
-// réalité le DOUBLE COMPTAGE du saut STOP dans la comptabilité de quantum
-// (cf. Cpu68k::run, rebase de quantumStartBus_) — corrigé, le commit VBL passe
-// (loader OK, lock moteur 100 %, étalons TOUS OK). Sans commit (bit à 0) :
-// broche pollée → reconnaissance UNE instruction plus tard (l'ancien modèle).
+// instrumenté). DÉFAUT 3 = HBL + VBL (modèle fidèle complet). Le commit VBL exige
+// le rebase du saut STOP (cf. Cpu68k::run, quantumStartBus_) : sans lui, le double
+// comptage casse le loader beam-sync d'Enchanted Land. Sans commit (bit à 0) :
+// broche pollée → reconnaissance UNE instruction plus tard.
 namespace { int g_raiseCommit = []{ const char* s = neost::env::get("NEOST_RAISE_COMMIT");
                                     return s ? std::atoi(s) : 3; }();
 // NEOST_RAISE_WINDOW (opt-in expérimental, défaut 0 = commit inconditionnel) :
 // fenêtre d'échantillonnage IPL à la frontière (cyc bus). Modèle « WinUAE ipl_fetch » :
 // un événement dû MOINS de K cycles avant la frontière serait différé d'une instruction.
-// MESURÉ (2026-08-06, banc SHO in-game + oracle instrumenté) : les frontières de prise
+// MESURÉ (banc SHO in-game + oracle instrumenté) : les frontières de prise
 // d'IRQ de Hatari CE correspondent au commit SANS différé (positions d'exception Timer B
 // 404/408/412/416 quasi identiques des deux côtés) — l'écart résiduel était l'IACK MFP
-// (cf. g_iackMfp = 16), PAS un différé. K>0 SUR-diffère (queue tardive excédentaire).
+// (cf. g_iackMfp), PAS un différé. K>0 SUR-diffère (queue tardive excédentaire).
 // Gardé en A/B pour de futures divergences de frontière.
 int g_raiseWindow = []{ const char* s = neost::env::get("NEOST_RAISE_WINDOW");
                         return s ? std::atoi(s) : 0; }();
@@ -3538,12 +3489,12 @@ void Cpu68k::raiseVbl() {
     // Saut de STOP : la broche n'a pas monté, ce dispatch la remplace.
     if (state_->vblPinDue >= 0) { state_->vblPinDue = -1; recomputePinNextDue(*state_); }
     state_->vblPending = true;
-    // COMMIT IMMÉDIAT (2026-07-02, mesuré à l'oracle instrumenté [HPIN]/[HEXC] :
+    // COMMIT IMMÉDIAT (mesuré à l'oracle instrumenté [HPIN]/[HEXC] :
     // chez Hatari CE, les événements vidéo sont traités À LA FRONTIÈRE d'instruction
     // (CycInt_Process) et `intlev_load → ipl_fetch_now` pose regs.ipl[0] SANS délai →
     // l'exception démarre AU MÊME CYCLE que le changement de broche, exc−pin = 0 sur
-    // 12709/12711 échantillons du banc poll-entry). L'ancien chemin broche-POLLée
-    // (neostUpdateIpl sans commit) faisait reconnaître UNE instruction plus tard.
+    // 12709/12711 échantillons du banc poll-entry). Le chemin broche-POLLée
+    // (neostUpdateIpl sans commit) ferait reconnaître UNE instruction plus tard.
     // Le callback d'événement EST une frontière d'instruction (modèle bloc) → commit sûr.
     neostUpdateIpl(/*commit=*/(g_raiseCommit & 2) != 0 && !raiseWindowDefers()
                               && (!(g_pinArmMask & 2) || !pinsAtCycle(*state_) || !state_->moira->stoppedState()));
@@ -3575,7 +3526,7 @@ void Cpu68k::raiseHbl() {
 // où l'événement est PLANIFIÉ (l'instant exact est connu d'avance) ; sync() les
 // applique au cycle bus près, en cours d'instruction (modèle bloc conservé).
 // NEOST_PIN_ARM : masque A/B — bit0 = HBL, bit1 = VBL. DÉFAUT 0 = DÉSACTIVÉ
-// (2026-07-02, 2ᵉ mesure à l'oracle instrumenté) : Hatari CE ne lève PAS la
+// (2ᵉ mesure à l'oracle instrumenté) : Hatari CE ne lève PAS la
 // broche mi-instruction pour les INT vidéo — CycInt est traité À LA FRONTIÈRE
 // d'instruction et `ipl_fetch_now` commit sans délai → exc−broche = 0. Le
 // modèle fidèle est donc « raise+COMMIT au dispatch » (cf. raiseHbl/raiseVbl),

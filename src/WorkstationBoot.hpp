@@ -1,5 +1,4 @@
 #pragma once
-// =============================================================================
 //  Démarrage et arrêt d'une NeoST Workstation, vus de l'hôte.
 //
 //  WorkstationBoot suit le démarrage (EmuTOS → FreeMiNT → XaAES → bureau) par des
@@ -35,7 +34,6 @@
 //  Aucun état sauvegardé, aucune variable d'environnement : partagé par les frontends.
 //  Les fonctions prennent la machine en paramètre de modèle (Machine, avec nf et ide) :
 //  l'en-tête reste léger pour gui/App.hpp, qui n'inclut pas core/Machine.hpp.
-// =============================================================================
 #include "core/NfVdi.hpp"
 #include "core/Pacing.hpp"
 

@@ -1,17 +1,12 @@
 // =============================================================================
 //  AudioMix.hpp — Chaîne de mixage d'UNE trame émulée (YM2149 + DMA STE + LMC1992).
 //
-//  Elle vivait en TROIS copies : Audio::produceFrame (GUI), le dump --sound-dump
-//  du headless (dont le commentaire disait déjà « même chaîne que »), et le
-//  frontend WebAssembly — qui, lui, avait dérivé sur l'ANCIENNE API : synthèse
-//  mono NON horodatée. Conséquence audible : tout ce qui module le son SOUS la
-//  trame (digidrums, sync-buzzer, bruitages DMA courts) était échantillonné une
-//  fois par bloc audio (~43 ms) au lieu d'être rejoué au cycle → les samples
-//  devenaient inaudibles dans le navigateur.
-//
-//  D'où cette unité, dans le CŒUR (elle n'est que sémantique machine — aucun
-//  backend, aucune dépendance GUI) : les trois frontends appellent la MÊME
-//  fonction, et une correction profite désormais aux trois.
+//  Unité du CŒUR (sémantique machine seulement — aucun backend, aucune dépendance
+//  GUI) : Audio::produceFrame (GUI), --sound-dump (headless) et le frontend
+//  WebAssembly appellent la MÊME fonction. Piège d'une copie NON horodatée : ce qui
+//  module le son SOUS la trame (digidrums, sync-buzzer, bruitages DMA courts) y est
+//  échantillonné une fois par bloc audio (~43 ms) au lieu d'être rejoué au cycle,
+//  et les samples deviennent inaudibles.
 //
 //  Ce qu'elle NE fait PAS, parce que cela appartient au frontend : les bruits
 //  mécaniques du lecteur (le web les joue en nœuds Web Audio séparés), le volume

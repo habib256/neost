@@ -434,7 +434,7 @@ void Crossbar::slotDmaPlay(unsigned slot, int64_t date) {
     // Le DSP est paresseux : il n'a peut-être pas encore exécuté, à cette date, l'écriture
     // de PC4 qui réclame le mot. Le synchroniser AVANT de lire les drapeaux, sinon une
     // demande faite depuis le dernier échange n'est vue qu'au prochain accès hôte ou à la
-    // VBL (relecture du 2026-12-04 : ~1 mot par trame au lieu d'un par créneau).
+    // VBL (~1 mot par trame au lieu d'un par créneau).
     // Demande tenue : [B] Toolkit Hardware.29 (protocole « handshaked », gated clock) :
     // « SYNC is sampled by the source device at the end of each word. If SYNC is high and
     // another word is ready to be sent, CLK and DATA will become active for another 16

@@ -1,4 +1,3 @@
-// =============================================================================
 //  StScreenView.hpp — l'écran ST à l'écran de l'hôte.
 //
 //  Trois choses, et rien d'autre : la texture GL qui porte le framebuffer ARGB
@@ -8,7 +7,6 @@
 //  que par l'endroit où ils le posent.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 
 #include <cstdint>
@@ -80,9 +78,8 @@ struct GlScreen {
     }
 };
 
-// Applique la passe d'effets CRT si activée. Renvoie la texture à afficher :
-// l'écran ST brut (s.tex) si les effets sont off, indisponibles ou si process()
-// échoue — passthrough sans surprise. dstW×dstH = taille écran cible.
+// Passe d'effets CRT ; renvoie la texture à afficher (s.tex brut en repli, cf. StScreenView.cpp).
+// dstW×dstH = taille écran cible.
 GLuint crtApply(App& A, const GlScreen& s, int dstW, int dstH);
 // Rendu borne : viewport GL et UV du contenu.
 void drawStKiosk(App& A, const GlScreen& s, int fbw, int fbh, neost::ContentRegion content);

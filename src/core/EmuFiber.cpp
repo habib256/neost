@@ -51,7 +51,6 @@
 
 #if defined(EMUFIBER_JSPI)
 
-// -----------------------------------------------------------------------------
 //  Web : JSPI (JavaScript Promise Integration). Pas de seconde pile à nous : la
 //  page appelle la trame par un export « promising » (WebAssembly.promising), et
 //  neost_jspi_park, importé « Suspending », rend une promesse — le moteur suspend
@@ -62,7 +61,6 @@
 //  enveloppe neost_jspi_park dans WebAssembly.Suspending à l'instanciation et pose
 //  Module.neostJspi. Sans JSPI dans le navigateur, supported() rend faux et rien de
 //  ceci n'est appelé.
-// -----------------------------------------------------------------------------
 EM_JS(int, neost_jspi_ready, (), { return Module.neostJspi === true ? 1 : 0; });
 // Rattrapage (Module.neostParkBudget, posé par la boucle de la page, main_web.cpp) :
 // tant qu'il reste du budget et que la trame suivante est DÉJÀ due, la promesse rendue

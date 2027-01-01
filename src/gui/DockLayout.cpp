@@ -1,7 +1,6 @@
 // =============================================================================
 //  DockLayout.cpp — cf. DockLayout.hpp.
 //
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "gui/DockLayout.hpp"
@@ -21,10 +20,8 @@ namespace {
 App& A = app();   // les callbacks de réglages ImGui n'ont pas d'argument de contexte
 }
 
-// --- Persistance de la taille de la fenêtre PRINCIPALE (fenêtre GLFW) dans imgui.ini ---
-// La fenêtre hôte n'est pas une fenêtre ImGui ; on enregistre donc sa taille via un
-// gestionnaire de réglages ImGui personnalisé, qui écrit/relit une section
-// « [NeoST][Window] Size=L,H » dans imgui.ini (à côté des positions des sous-fenêtres).
+// Taille de la fenêtre GLFW, qui n'est pas une fenêtre ImGui : gestionnaire de réglages
+// personnalisé, section « [NeoST][Window] Size=L,H » d'imgui.ini.
 static void* WinSettings_ReadOpen(ImGuiContext*, ImGuiSettingsHandler*, const char* /*name*/) {
     return (void*)1;                           // une seule entrée → on accepte toujours
 }
@@ -51,8 +48,7 @@ static void WinSettings_WriteAll(ImGuiContext*, ImGuiSettingsHandler* handler, I
     buf->appendf("DockSeeded=%d\n\n", A.dockSeeded ? 1 : 0);
 }
 
-// Enregistre le gestionnaire ci-dessus auprès d'ImGui. Le handler est STATIQUE :
-// ImGui garde le pointeur qu'on lui donne pour toute la durée du contexte.
+// Le handler est STATIQUE : ImGui garde le pointeur pour toute la durée du contexte.
 void registerWindowSettings(App&) {
     static ImGuiSettingsHandler h;
     h.TypeName   = "NeoST";
@@ -64,11 +60,8 @@ void registerWindowSettings(App&) {
     ImGui::AddSettingsHandler(&h);
 }
 
-// ─── Ancrage (docking) ──────────────────────────────────────────────────────
-// Sème la disposition par DÉFAUT : l'écran ST au centre, les bibliothèques à
-// droite, les inspecteurs en onglets sous elles, le débogueur en bas. Reconstruit
-// tout à partir de zéro (RemoveNode désancre d'abord : une fenêtre non citée ici
-// finit flottante, jamais coincée dans un vieux nœud).
+// Disposition par DÉFAUT, reconstruite à partir de zéro (RemoveNode désancre d'abord :
+// une fenêtre non citée ici finit flottante, jamais coincée dans un vieux nœud).
 void applyDockLayout(App& A) {
 #ifdef IMGUI_HAS_DOCK
     if (A.dockId == 0) return;
@@ -121,10 +114,8 @@ void applyDockLayout(App& A) {
 // Le nœud « bas » n'abrite que le débogueur et la carte de chaleur. Quand la seule de
 // ces fenêtres ouverte en sort (carte détachée à la souris ou par le harnais), le nœud
 // vide est FUSIONNÉ par ImGui dans son voisin, et la fenêtre qui y était promise hérite
-// de l'identifiant fusionné : ouverte ensuite (« Show in disassembly » depuis la carte),
-// le débogueur s'ancrait EN GRAND dans le nœud central, en onglet par-dessus l'écran ST
-// (trouvé par le harnais --heat-at, 2026-11-30 ; c'était la « fenêtre ré-ancrée en grand »
-// d'une capture). On recrée alors le nœud bas sous l'écran ST et la fenêtre s'y pose.
+// de l'identifiant fusionné : ouverte ensuite, elle s'ancrerait EN GRAND dans le nœud
+// central, en onglet par-dessus l'écran ST. On recrée alors le nœud bas sous l'écran ST.
 // Seulement à sa (ré)apparition, seulement si la disposition a été semée cette session
 // et que son nœud bas a disparu : un ancrage choisi par l'utilisateur n'est pas touché.
 void keepOffStScreen(App& A, const char* title) {
@@ -132,9 +123,8 @@ void keepOffStScreen(App& A, const char* title) {
     if (!A.dockId || !A.dockBottomId || !(ImGui::GetIO().ConfigFlags & ImGuiConfigFlags_DockingEnable)) return;
     if (ImGui::DockBuilderGetNode(A.dockBottomId)) return;          // le nœud bas existe
     // Retour du plein écran : les fenêtres n'y sont pas soumises, donc aucune n'est
-    // « déjà affichée » à la première trame du bureau. Sans cette garde, une fenêtre que
-    // l'utilisateur avait rangée en onglet avec l'écran du ST en était ressortie vers un
-    // nouveau nœud bas, et passait devant.
+    // « déjà affichée » à la première trame du bureau. Sans cette garde, une fenêtre
+    // rangée en onglet avec l'écran du ST ressortirait vers un nouveau nœud bas.
     if (A.frontTabsFrames > 0) return;
     ImGuiWindow* w = ImGui::FindWindowByName(title);
     if (w && w->WasActive) return;                                  // déjà affichée
@@ -154,9 +144,8 @@ void keepOffStScreen(App& A, const char* title) {
 #endif
 }
 
-// Pose le dockspace sur la ZONE DE TRAVAIL du viewport — le menu et la barre de
-// boutons en ont déjà réservé leur part (ce sont des `BeginViewportSideBar`), donc
-// le chrome n'est jamais recouvert et aucun décalage n'est codé en dur.
+// Dockspace sur la ZONE DE TRAVAIL du viewport : menu et barre de boutons
+// (`BeginViewportSideBar`) ont déjà réservé leur part, aucun décalage codé en dur.
 //   · PassthruCentralNode : un centre vide ne peint pas de fond (sinon dalle grise).
 //   · KeepAliveOnly : en kiosk (ou mode ancré coupé) on ne DESSINE pas le dockspace
 //     mais on garde le nœud VIVANT — sans ça, l'aller-retour kiosk↔GUI perdrait
@@ -207,8 +196,7 @@ void rememberFrontTabs(App& A) {
 void restoreFrontTabs(App& A) {
     if (A.frontTabsFrames <= 0) return;
     // Un onglet qui réapparaît dans son groupe y prend le premier plan (ImGui sélectionne
-    // l'onglet ajouté) : la dernière fenêtre soumise passait devant celle qui y était.
-    // La remise est répétée quelques trames, le temps que toutes soient revenues.
+    // l'onglet ajouté). La remise est répétée quelques trames, le temps que toutes soient revenues.
     for (const std::string& name : A.frontTabs)
         if (ImGuiWindow* w = ImGui::FindWindowByName(name.c_str()); w && w->Active)
             ImGui::FocusWindow(w);

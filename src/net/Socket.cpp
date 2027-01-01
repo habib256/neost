@@ -86,7 +86,7 @@ SocketHandle tcpConnect(const std::string& host, int port, int timeoutMs, std::s
         fd = static_cast<SocketHandle>(socket(ai->ai_family, ai->ai_socktype, ai->ai_protocol));
         if (!socketValid(fd)) continue;
 #ifndef _WIN32
-        // Connexion avec timeout : non-bloquant + poll, puis retour en bloquant.
+        // Non-bloquant + poll, puis retour en bloquant.
         const int fl = fcntl(fd, F_GETFL, 0);
         fcntl(fd, F_SETFL, fl | O_NONBLOCK);
         int rc = ::connect(fd, ai->ai_addr, socklen_t(ai->ai_addrlen));
@@ -108,7 +108,7 @@ SocketHandle tcpConnect(const std::string& host, int port, int timeoutMs, std::s
         if (rc == SOCKET_ERROR && WSAGetLastError() == WSAEWOULDBLOCK) {
             // [B] Microsoft Learn, « select function (winsock2.h) », Remarks : un connect
             // non bloquant qui échoue se signale dans exceptfds, pas dans writefds. Sans
-            // exceptfds, un port fermé attendait tout le délai au lieu d'échouer aussitôt.
+            // exceptfds, un port fermé attend tout le délai au lieu d'échouer aussitôt.
             fd_set wfds, efds;
             FD_ZERO(&wfds);
             FD_ZERO(&efds);
@@ -143,9 +143,8 @@ int sockSend(SocketHandle fd, const uint8_t* p, int n) {
     int sent = 0;
     while (sent < n) {
         // Attente BORNÉE de la place en émission : la socket est bloquante et l'appelant
-        // (modem Hayes) tourne sur le fil d'émulation. Un pair qui cesse de lire, tampons
-        // TCP pleins, gelait l'émulateur sans fin ; au-delà du délai on rend une erreur
-        // et l'appelant raccroche.
+        // (modem Hayes) tourne sur le fil d'émulation, qu'un pair qui cesse de lire
+        // gèlerait. Au-delà du délai : erreur, et l'appelant raccroche.
         constexpr int kSendWaitMs = 2000;
 #ifdef _WIN32
         fd_set wfds;
@@ -240,7 +239,7 @@ SocketHandle tcpListen(int port, bool loopbackOnly, int& boundPort, std::string&
 SocketHandle sockAcceptPending(SocketHandle listenFd) {
     if (!socketValid(listenFd) || !sockHasData(listenFd)) return kInvalidSocket;
     // Entre le poll et accept, l'appelant peut être reparti (RST) : la connexion sort de la
-    // file et, sur une écoute bloquante, accept attendait l'appel suivant en gelant le fil
+    // file et, sur une écoute bloquante, accept attend l'appel suivant en gelant le fil
     // d'émulation ([B] Stevens, UNIX Network Programming vol. 1, 3e éd., § 16.6). L'écoute
     // est donc non bloquante (tcpListen). La connexion acceptée est remise en mode bloquant :
     // sous BSD et macOS elle hérite du mode de l'écoute, et sockSend/sockRecv l'attendent.

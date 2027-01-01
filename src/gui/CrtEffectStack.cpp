@@ -452,18 +452,17 @@ unsigned int CrtEffectStack::process(unsigned int srcTex, int srcW, int srcH,
     dstH = std::max(1, dstH);
 
     if (outputTex[0] == 0) {
-        // Échec d'allocation NON définitif : on repasse simplement en rendu direct
-        // pour cette trame (return 0 = passthrough côté appelant) et on retentera
-        // dès que la taille demandée change. `ready = false` condamnait l'effet
-        // pour toute la session sur un échec transitoire.
+        // Échec d'allocation NON définitif : rendu direct pour cette trame (return 0 =
+        // passthrough côté appelant), nouvel essai dès que la taille demandée change.
+        // Ne pas poser `ready = false` ici : cela condamnerait l'effet pour toute la session.
         if (dstW == failedW && dstH == failedH) return 0;
         if (!createTextures(dstW, dstH)) { failedW = dstW; failedH = dstH; return 0; }
         failedW = failedH = -1;
     } else if (dstW != outW || dstH != outH) {
         // Fenêtre/zoom changé — redimensionne la paire ping-pong. La réallocation
-        // est VÉRIFIÉE (complétude FBO) : sans ce contrôle, un glTexImage2D refusé
-        // (FBO énorme après zoom sur GPU limité) laissait un attachement périmé
-        // plus petit que le viewport — sortie corrompue sans le moindre message.
+        // est VÉRIFIÉE (complétude FBO) : un glTexImage2D refusé (FBO énorme après zoom
+        // sur GPU limité) laisserait un attachement périmé plus petit que le viewport,
+        // sortie corrompue sans le moindre message.
         outW = dstW; outH = dstH;
         bool resizeOk = true;
         for (int i = 0; i < 2; ++i) {

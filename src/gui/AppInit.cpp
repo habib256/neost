@@ -1,16 +1,12 @@
-// =============================================================================
-//  AppInit.cpp — tout ce qui se passe AVANT la première trame.
-//
-//  Ligne de commande, chemins de données, fenêtre GLFW, construction de la
-//  Machine, montages (disquettes, cartouche, disques durs), périphériques hôtes
-//  (audio, MIDI, réseau), puis Dear ImGui. Rien ici ne se répète : c'est la
-//  différence de nature avec AppLoop.cpp, et la raison du découpage.
+//  AppInit.cpp — tout ce qui se passe AVANT la première trame (rien ici ne se
+//  répète, au contraire d'AppLoop.cpp) : ligne de commande, chemins de données,
+//  fenêtre GLFW, construction de la Machine, montages, périphériques hôtes (audio,
+//  MIDI, réseau), puis Dear ImGui.
 //
 //  Renvoie < 0 pour « la fenêtre est ouverte, on peut boucler », sinon le code de
 //  sortie du processus (--help, --version, option inconnue, échec d'ouverture).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "core/TosChoice.hpp"
 #include "core/MachinePresets.hpp"
 #include "core/Pacing.hpp"
@@ -92,8 +88,7 @@
 #include "gui/StKeys.hpp"   // neost.cfg : structure, analyse, écriture, profils
 
 namespace fs = std::filesystem;
-// Configuration : extraite dans gui/AppConfig (logique pure, donc testable).
-// Importée sans qualifier pour que les sites d'appel restent inchangés.
+// Configuration (gui/AppConfig), importée sans qualifier.
 using namespace neost::appconfig;
 
 #include "imgui.h"
@@ -128,13 +123,10 @@ using namespace neost::appconfig;
 
 
 // Analyse argv. Renvoie < 0 pour « continuer », sinon le code de sortie : 0 pour
-// --help / --version (sortie NORMALE, avant toute fenêtre — c'est ce qui les rend
-// testables sans écran, chantier A8), 2 pour une option inconnue. Les arguments
-// positionnels restants (ROM, disque) ressortent dans `pos`.
-//
-// ⚠ Une option inconnue est REFUSÉE, pas ignorée : jusqu'au 2026-08-26 une faute de
-// frappe (`--kisok`, `--crt-presets`) partait sans le moindre message et l'utilisateur
-// croyait l'avoir activée.
+// --help / --version (sortie NORMALE, avant toute fenêtre, donc testable sans
+// écran), 2 pour une option inconnue — REFUSÉE, pas ignorée, sinon une faute de
+// frappe passe pour une option active. Les arguments positionnels restants (ROM,
+// disque) ressortent dans `pos`.
 static int parseCommandLine(Workstation& ws, App& A, int argc, char** argv,
                             std::vector<std::string>& pos, std::string& workstationDir) {
     Config& cfg = A.cfg;
@@ -162,9 +154,6 @@ static int parseCommandLine(Workstation& ws, App& A, int argc, char** argv,
 #endif
             return 0;
         }
-        // --help : sortie AVANT toute création de fenêtre (comme --version), ce qui la
-        // rend testable sans écran — c'est la seule surface du GUI que la CI peut
-        // exercer aujourd'hui (chantier A8).
         if (a == "--help" || a == "-h") {
             std::printf(
                 "NeoST - Atari ST emulator\n"
@@ -247,11 +236,7 @@ static int parseCommandLine(Workstation& ws, App& A, int argc, char** argv,
         else if (a == "--kiosk")           A.kiosk = A.kioskLaunched = true;
         //   --run-frames N : quitte proprement après N trames ÉMULÉES (pas affichées).
         //   --shot PATH    : dump du framebuffer ST en PPM juste avant cette sortie.
-        //   Chantier A8 : c'est la brique qui rend le GUI observable par un harnais —
-        //   un job CI sous xvfb peut désormais bâtir la cible `neost`, la faire tourner
-        //   N trames et comparer la capture, là où le GUI n'était testable que sur ses
-        //   arguments. En interactif, permet aussi de capturer l'état exact d'un rapport
-        //   utilisateur (« l'écran est cassé à tel moment ») sans outil externe.
+        //   Ensemble, ils rendent le GUI observable par un harnais (CI sous xvfb).
         else if (a == "--workstation") {
             if (i + 1 >= argc || std::string(argv[i + 1]).rfind("--", 0) == 0 || !*argv[i + 1]) {
                 std::fprintf(stderr, "--workstation requires a directory\n");
@@ -304,9 +289,8 @@ static int parseCommandLine(Workstation& ws, App& A, int argc, char** argv,
         else if (a == "--run-frames" && i + 1 < argc) { A.runFrames = std::atol(argv[++i]); A.harnessRun = true; }
         else if (a == "--arch-hash-every" && i + 1 < argc) A.archHashEvery = std::max(0L, std::atol(argv[++i]));
         else if (a == "--fast-boot" && i + 1 < argc) A.fastBootOverride = std::string(argv[++i]) != "0" ? 1 : 0;
-        //   --no-config : un banc ne doit pas dépendre du neost.cfg de la machine. Le boot
-        //   GUI du palier fast montait le dossier GEMDOS de l'utilisateur (C: tiré de son
-        //   neost.cfg), après avoir déjà pris un jour sa disquette A (2026-09-23).
+        //   --no-config : un banc ne doit pas dépendre du neost.cfg de la machine (dossier
+        //   GEMDOS, disquette A de l'utilisateur).
         else if (a == "--no-config") { A.noConfig = true; A.harnessRun = true; }
         else if (a == "--speed" && i + 1 < argc) {
             std::string option = argv[++i];
@@ -335,8 +319,8 @@ static int parseCommandLine(Workstation& ws, App& A, int argc, char** argv,
             A.shotWinMax    = std::atoi(argv[++i]);
         }
         else if (a == "--key-hold" && i + 1 < argc) {
-            // Même borne que le headless : 0 ou négatif n'envoyait jamais le relâchement
-            // (touche collée), INT_MAX faisait déborder keyHold + 2.
+            // Même borne que le headless : 0 ou négatif n'enverrait jamais le relâchement
+            // (touche collée), INT_MAX ferait déborder keyHold + 2.
             const char* txt = argv[++i];
             char* end = nullptr;
             const long v = std::strtol(txt, &end, 10);
@@ -359,7 +343,7 @@ static int parseCommandLine(Workstation& ws, App& A, int argc, char** argv,
         else if (a == "--joy-at" && i + 2 < argc) {
             const long f = std::atol(argv[++i]);
             // Masque HEXA comme dans le headless et l'aide (« fire$80 ») : strtoul en
-            // base 0 lisait « 80 » en décimal et « $80 » comme 0, sans un mot.
+            // base 0 lirait « 80 » en décimal et « $80 » comme 0, sans un mot.
             const std::string txt = argv[++i];
             uint32_t v = 0;
             if (!neost::joyscript::parseHexU32(txt, v) || v > 0xFF) {
@@ -382,17 +366,12 @@ static int parseCommandLine(Workstation& ws, App& A, int argc, char** argv,
             }
             A.heatAt.emplace_back(f, cmd);
             // Run piloté : neost.cfg et imgui.ini restent figés, avec ou sans --run-frames
-            // (sans lui, les ancrages et la configuration du script étaient écrits à la
-            // sortie, par-dessus ceux de l'utilisateur).
+            // (sinon les ancrages du script s'écriraient par-dessus ceux de l'utilisateur).
             A.harnessRun = true;
         }
         else if (a == "--kiosk-monitor" && i + 1 < argc) A.kioskMonitor = std::atoi(argv[++i]);
         //   --audio-latency MS : coussin audio visé (défaut 85, borné [20,250] par Audio).
-        //   Monter à 120-150 sur une machine juste (borne Raspberry Pi) : un underrun coûte
-        //   un trou audible le temps de ré-amorcer, une latence un peu plus haute non.
         else if (a == "--audio-latency" && i + 1 < argc) audioLatencyCli = std::atoi(argv[++i]);
-        //   --crt              : active les effets CRT (façade moniteur).
-        //   --crt-preset NAME  : preset (off|leger|arcade|phosphor) ; implique --crt.
         else if (a == "--crt")             A.crtOn = true;
         else if (a == "--crt-preset" && i + 1 < argc) {
             const std::string name = argv[++i];
@@ -401,11 +380,7 @@ static int parseCommandLine(Workstation& ws, App& A, int argc, char** argv,
                              "(off|light|arcade|phosphor)\n", name.c_str());
         }
         else if (!a.empty() && a[0] == '-') {
-            // ⚠ AVALÉ EN SILENCE jusqu'au 2026-08-26 (chantier A8) : une faute de frappe
-            // (`--kisok`, `--crt-presets`) partait sans le moindre message et l'option
-            // était simplement ignorée — l'utilisateur croyait l'avoir activée. On refuse
-            // maintenant, AVANT d'ouvrir la moindre fenêtre, et on renvoie 2 pour qu'un
-            // script le voie.
+            // Option inconnue : refusée AVANT toute fenêtre, code 2 pour qu'un script le voie.
             std::fprintf(stderr, "[main] unknown option: '%s'\n"
                                  "Try 'neost --help' for the list of options.\n", a.c_str());
             return 2;
@@ -614,9 +589,9 @@ static void applyDebugLaunch(App& A) {
 
 int appInit(App& A, int argc, char** argv) {
     // Répertoire de l'exécutable (pour retrouver roms/ et disk/ depuis build/).
-    // Lancé via le PATH, argv[0] est NU (« neost ») : l'ancien repli « . » faisait
-    // écrire neost.cfg/neost.state dans ../ du cwd courant (config « split-brain »).
-    // → on résout le vrai chemin : /proc/self/exe (Linux), _NSGetExecutablePath (macOS).
+    // Lancé via le PATH, argv[0] est NU (« neost ») : s'y fier écrirait neost.cfg et
+    // neost.state dans ../ du cwd. On résout donc le vrai chemin : /proc/self/exe
+    // (Linux), _NSGetExecutablePath (macOS).
     A.exeDir = [&] {
         std::error_code ec;
 #if defined(__linux__)
@@ -654,9 +629,8 @@ int appInit(App& A, int argc, char** argv) {
         return (i == std::string::npos) ? std::string(".") : a0.substr(0, i);
     }();
     const std::string& exeDir = A.exeDir;
-    // Bandeau, PREMIÈRES lignes du terminal (demande de l'auteur, 2026-11-13) : nom et
-    // version, puis licence et auteur. Toujours affiché — sobre ou --verbose — sauf pour
-    // --help et --version, qui ont leur propre sortie.
+    // Bandeau, PREMIÈRES lignes du terminal : nom et version, puis licence et auteur.
+    // Toujours affiché — sobre ou --verbose — sauf pour --help et --version.
     {
         bool infoOnly = false;
         for (int i = 1; i < argc; ++i) {
@@ -675,7 +649,7 @@ int appInit(App& A, int argc, char** argv) {
     }
     // Préférences mémorisées (dernier ROM + type de moniteur).
     // --no-config se lit ICI : la ligne de commande n'est analysée qu'après le chargement
-    // des préférences (parseCommandLine, plus bas), où l'option arrivait donc trop tard.
+    // des préférences (parseCommandLine, plus bas), trop tard pour cette option.
     for (int i = 1; i < argc; ++i) {
         const std::string option = argv[i] ? argv[i] : "";
         if (option == "--no-config" || option == "--workstation") A.noConfig = A.harnessRun = true;
@@ -691,10 +665,9 @@ int appInit(App& A, int argc, char** argv) {
     A.showJoy = cfg.showJoy; A.showCfg = cfg.showCfg; A.showFloppy = cfg.showFloppy;
     A.showKbd = cfg.showKbd;
     A.showPrinter = cfg.showPrinter; A.printerOn = cfg.printerFx80; A.printerModel = cfg.printerModel;
-    // Disposition ancrée : un imgui.ini écrit par une version antérieure garde des
-    // nœuds pour des fenêtres qui n'existent plus (Disk/Cart Library) et ne connaît
-    // pas la fenêtre Configuration — qui flotterait alors au-dessus de l'écran ST.
-    // On resème la disposition UNE fois, puis on note la version dans neost.cfg.
+    // Disposition ancrée : un imgui.ini d'une version antérieure garde des nœuds de
+    // fenêtres disparues. On resème la disposition UNE fois, puis on note la version
+    // dans neost.cfg (cf. Config::uiVersion).
     static constexpr int kUiVersion = 5;
     const bool uiLayoutOutdated = (cfg.uiVersion < kUiVersion);
     // Accueil : au tout premier lancement (aucune version notée), puis si l'utilisateur le demande.
@@ -706,12 +679,7 @@ int appInit(App& A, int argc, char** argv) {
     A.desktopMouse = cfg.desktopMouse;
     A.crtOn    = cfg.crt;      A.crtParams = cfg.crtParams;   // effets CRT (figés en kiosk)
     A.kioskRomDirs = cfg.romDirs;   // dossiers ROM additionnels du menu kiosk (persistés)
-    // Sans rom= : EmuTOS britannique, qui donne le 50 Hz des logiciels européens avec un clavier QWERTY (français sur un
-    // ordinateur en français) ; celui de 512 Ko pour un TT ou un Falcon demandé (machine= seule) —
-    // le 192 Ko ne fait tourner ni l'un ni l'autre.
-    // Ligne de commande : arguments POSITIONNELS (ROM, disque) + DRAPEAUX. Le
-    // parseur vit à part — c'est la seule surface du frontend qu'un test peut
-    // exercer sans écran (--help / --version sortent AVANT la moindre fenêtre).
+    // Ligne de commande : arguments POSITIONNELS (ROM, disque) + DRAPEAUX.
     std::vector<std::string> pos;
     Workstation ws;
     std::string workstationDir;
@@ -735,14 +703,16 @@ int appInit(App& A, int argc, char** argv) {
         if (!prepareWorkstation(workstationDir, ws, cfg, A.workstationLock, A.workstationPreset)) return 2;
         A.showCfg = A.showFloppy = false;
     }
+    // Sans rom= : EmuTOS britannique, qui donne le 50 Hz des logiciels européens avec un clavier QWERTY (français sur un
+    // ordinateur en français) ; celui de 512 Ko pour un TT ou un Falcon demandé (machine= seule) —
+    // le 192 Ko ne fait tourner ni l'un ni l'autre.
     const std::string defRom = !cfg.rom.empty() ? cfg.rom
         : defaultEmuTos(machineHas68030(parseMachine(cfg.machine)), !A.harnessRun && hostSpeaksFrench(), exeDir);
     // Sans argument positionnel, ./neost recharge le dernier ROM (ou EmuTOS).
     // Le premier positionnel est REGARDÉ avant d'être pris pour une ROM (util/RomProbe) :
-    // jusqu'au 2026-11-12, `neost jeu.st` chargeait la disquette dans la fenêtre ROM
-    // (Bus::loadTos accepte 1 octet à 1 Mo) ET la persistait en rom= — le lancement
-    // suivant, sans argument, repartait sur la même ROM absurde. Désormais :
-    //  · en-tête TOS + taille de ROM → ROM, comme avant ;
+    // Bus::loadTos accepte 1 octet à 1 Mo, une disquette y passerait et serait
+    // persistée en rom=.
+    //  · en-tête TOS + taille de ROM → ROM ;
     //  · image disquette existante (seul argument) → lecteur A, sur la ROM mémorisée ;
     //  · autre chose (fichier absent, en-tête faux) → refus explicite, code 2, avant
     //    toute fenêtre — rien n'est chargé ni persisté.
@@ -890,21 +860,18 @@ int appInit(App& A, int argc, char** argv) {
         if (glfwRawMouseMotionSupported())
             glfwSetInputMode(window, GLFW_RAW_MOUSE_MOTION, GLFW_TRUE);
     }
-    // VSync : évite le tearing hôte (une coupure horizontale rare à une hauteur
-    // variable, très visible sur les rasters de Super Hang-On). L'ancien bridage
-    // dormait 20 ms APRÈS le swap bloquant et tombait donc à 30-37 fps sur un écran
-    // 60 Hz ; ce n'est plus le cas : le sommeil ci-dessous vise une échéance ABSOLUE
-    // (`emuNext`) et soustrait implicitement le temps passé dans swapBuffers. Si un
-    // écran lent fait malgré tout manquer une échéance, la boucle de rattrapage
-    // exécute plusieurs trames avant la présentation suivante, donc le temps émulé
-    // et la production audio restent à 50/60/71 Hz.
+    // VSync : évite le tearing hôte (coupure horizontale à hauteur variable, visible
+    // sur les rasters). Le bridage vise une échéance ABSOLUE (`emuNext`), qui soustrait
+    // implicitement le temps passé dans swapBuffers ; si un écran lent fait manquer une
+    // échéance, la boucle de rattrapage exécute plusieurs trames avant la présentation
+    // suivante : le temps émulé et la production audio restent à 50/60/71 Hz.
     glfwSwapInterval(A.offscreen ? 0 : 1);
 
     // Abaisse la machine si le TOS ne la supporte pas (TOS <= 1.04 → ST), comme Hatari.
     const MachineType machType0 = Machine::adjustMachineForTos(parseMachine(cfg.machine), tosPath);
     // Forme CANONIQUE de mem= (alias « 2.5m » → « 2560k », valeur inconnue → celle
     // retenue) : la page Memory compare ui.pendMem aux identifiants de ses boutons
-    // radio, et un alias n'en cochait aucun.
+    // radio, et un alias n'en cocherait aucun.
     cfg.mem = ramLabel(machineRamBytes(machType0, parseRamBytes(cfg.mem)));
     // Quartz maître (neost.cfg « quartz= ») posé AVANT la construction, comme le headless.
     {
@@ -985,11 +952,9 @@ int appInit(App& A, int argc, char** argv) {
     }
     if (!cartPath.empty() && !machine.loadCart(cartPath))
         std::fprintf(stderr, "[main] No cartridge mounted (%s).\n", cartPath.c_str());
-    // Disque dur GEMDOS : mappe un dossier hôte sur C: en redirigeant les appels
-    // GEMDOS (façon Hatari). Installe une cartouche système à $FA0000 → exclusif
-    // avec une cartouche externe. Mémorisé dans neost.cfg (gemdos=) et configurable
-    // via le menu Machine → Disque dur ; NEOST_GEMDOS_DIR prime. Cf. io/GemdosHd.hpp
-    // et l'option --gemdos du headless.
+    // Disque dur GEMDOS (io/GemdosHd.hpp) : dossier hôte sur C:, avec une cartouche
+    // système à $FA0000 → exclusif avec une cartouche externe. gemdos= de neost.cfg ;
+    // NEOST_GEMDOS_DIR prime.
     // Les variables d'environnement sont des surcharges de SÉANCE (A.envOverrides) :
     // elles pilotent la machine, jamais neost.cfg — cf. persistableConfig. Une
     // surcharge invalide (dossier/image absents) est dite et la valeur du fichier
@@ -1083,10 +1048,9 @@ int appInit(App& A, int argc, char** argv) {
     // par la même fonction.
     A.applyPeripherals();
     // Un périphérique que dongles.txt EXPLIQUE pour la disquette montée au démarrage
-    // est réputé image-dérivé : on le marque comme auto-branché (sans rien brancher ni
-    // débrancher ici) pour qu'un montage à chaud ultérieur le retire. Sans ça, la clé
-    // qu'un auto-plug d'une session PRÉCÉDENTE a persistée dans neost.cfg est
-    // indiscernable d'un choix de l'utilisateur, et resterait collée au jeu suivant.
+    // est marqué auto-branché (sans rien brancher ni débrancher ici), pour qu'un montage
+    // à chaud ultérieur le retire. Sans ça, la clé persistée par l'auto-plug d'une
+    // session PRÉCÉDENTE resterait collée au jeu suivant.
     if (cfg.autoDongle && !diskPath.empty()) {
         for (const auto& r : neost::matchDongleRules(A.loadDongleTable(), diskPath)) {
             if (r.cart) { if (machine.dongle.model() == r.key) A.autoCartKey = r.key; }
@@ -1163,7 +1127,7 @@ int appInit(App& A, int argc, char** argv) {
     });
     // La chaîne DMA/LMC1992 ne s'applique QUE si la machine courante a le son DMA :
     // sur ST/Mega ST le gain de rattrapage LMC (×2, compensation du ½-YM STE)
-    // doublait le YM (clipping) et l'état microwire d'une session STE colorait le ST.
+    // doublerait le YM (clipping) et l'état microwire d'une session STE colorerait le ST.
     // Prédicat DYNAMIQUE : suit les reconfigure à chaud (applyConfig).
     audio.setDmaGate([&machine] { return machineHasDmaSound(machine.machineType()); });
     audio.setTap([&A](const float* stereo, int frames) {
@@ -1174,7 +1138,7 @@ int appInit(App& A, int argc, char** argv) {
         A.recorder.frame(sh.pixels(), sh.width(), sh.height(), sx, sy, stereo, frames);
     });
     audio.setFalconSource([&machine] { return machine.falconAudio(); });
-    // Modèle « push » (Phase C) : on ARME l'horodatage des écritures PSG et des transitions
+    // Modèle « push » : on ARME l'horodatage des écritures PSG et des transitions
     // PLAY/STOP du son DMA (cycle CPU dans la trame) ; produceFrame (après runFrame) les
     // rejoue au bon instant et draine chaque trame — contrat de Machine::armAudioClocks.
     machine.armAudioClocks();
@@ -1197,10 +1161,9 @@ int appInit(App& A, int argc, char** argv) {
     glfwSetKeyCallback(window, onKey);
     glfwSetWindowCloseCallback(window, onWindowClose);   // Workstation en marche : question avant de fermer
     glfwSetMouseButtonCallback(window, onMouseButton);
-    // Glisser-déposer : le seul chemin vers un support qui ne vit PAS dans les dossiers
-    // du dépôt, faute de sélecteur de fichiers natif (aucune dépendance à ajouter pour
-    // ça). Posé AVANT ImGui_ImplGlfw_InitForOpenGL(.., true) : le backend ImGui chaîne
-    // vers le callback déjà installé, alors qu'installer après l'écraserait.
+    // Glisser-déposer : le seul chemin vers un support hors des dossiers du dépôt
+    // (pas de sélecteur de fichiers natif). Posé AVANT ImGui_ImplGlfw_InitForOpenGL(.., true) :
+    // le backend ImGui chaîne vers le callback déjà installé, installer après l'écraserait.
     // Callback GLFW : signature imposée, donc SANS capture (elle doit se convertir
     // en pointeur de fonction) — d'où app() plutôt que le paramètre `A`.
     glfwSetDropCallback(window, [](GLFWwindow*, int count, const char** paths) {
@@ -1216,10 +1179,9 @@ int appInit(App& A, int argc, char** argv) {
     // de saveConfig). IniFilename=nullptr coupe le chargement ET l'auto-save d'ImGui.
     if (A.harnessRun) ImGui::GetIO().IniFilename = nullptr;
     else {
-        // imgui.ini À CÔTÉ de neost.cfg, pas dans le répertoire courant : il porte la
-        // disposition ancrée et la taille de la fenêtre, et le défaut d'ImGui (relatif
-        // au cwd) ne retenait rien depuis le Finder (cwd = /) et semait un fichier par
-        // dossier de lancement. ImGui garde le pointeur : chaîne statique.
+        // imgui.ini À CÔTÉ de neost.cfg : le défaut d'ImGui (relatif au cwd) ne retient
+        // rien depuis le Finder (cwd = /) et sème un fichier par dossier de lancement.
+        // ImGui garde le pointeur : chaîne statique.
         static std::string iniPath;
         iniPath = (std::filesystem::path(cfgPath(A.exeDir)).parent_path() / "imgui.ini").string();
         // Reprise d'un imgui.ini laissé dans le répertoire courant par une version
@@ -1252,17 +1214,13 @@ int appInit(App& A, int argc, char** argv) {
         const std::string fontPath = resolveData("fonts/DejaVuSans.ttf", exeDir);
         if (fileExists(fontPath)) {
             // ⚠ DejaVu Sans occupe une PARTIE de la zone à usage privé (U+F000-F003 =
-            // ses ligatures ff/fi/fl/ffi héritées, plus U+F400+) — la MÊME zone où vit
-            // Font Awesome. Or ImFontBaked_BuildLoadGlyph parcourt les sources DANS
-            // L'ORDRE et retient la PREMIÈRE qui sait fournir le codepoint
-            // (imgui_draw.cpp:4590-4610) : la police de base, chargée en premier,
-            // gagnait donc contre l'icône fusionnée. Une seule collision en pratique,
-            // mais bien visible — **U+F001 = ICON_FA_MUSIC**, la note de la page MIDI,
-            // rendue en ligature « fi » illisible à 15 px, donc « l'icône n'apparaît
-            // pas ». On EXCLUT la plage FA de la police de texte : le champ existe pour
-            // exactement ce cas (« designed to exclude ranges from a font source, when
-            // merging fonts with overlapping glyphs », imgui.h:3728). Statique : ImGui
-            // garde le POINTEUR jusqu'à la construction de l'atlas.
+            // ses ligatures ff/fi/fl/ffi, plus U+F400+), celle de Font Awesome. Or
+            // ImFontBaked_BuildLoadGlyph retient la PREMIÈRE source qui fournit le
+            // codepoint (imgui_draw.cpp:4590-4610) : la police de base gagnerait contre
+            // l'icône fusionnée (U+F001 = ICON_FA_MUSIC rendue en ligature « fi »). On
+            // EXCLUT donc la plage FA de la police de texte (GlyphExcludeRanges,
+            // imgui.h:3728). Statique : ImGui garde le POINTEUR jusqu'à la construction
+            // de l'atlas.
             static const ImWchar kNoIconRange[] = { 0xF000, 0xF8FF, 0 };
             ImFontConfig baseCfg;
             baseCfg.GlyphExcludeRanges = kNoIconRange;
@@ -1307,10 +1265,8 @@ int appInit(App& A, int argc, char** argv) {
 
     std::printf("[main] Mouse: middle click or Ctrl+Alt+G | F11: keyboard joystick "
                 "(arrows + right Alt) | Ctrl+Alt+R: rewind (when enabled)\n");
-    // Manettes RÉELLEMENT présentes, avec le port qu'elles pilotent. La ligne disait
-    // « USB pad auto-detected (port 1) » à chaque lancement, manette branchée ou non
-    // (texte figé, relevé par l'auteur le 2026-11-13). Une manette branchée plus tard
-    // est prise à chaud sans message.
+    // Manettes RÉELLEMENT présentes, avec le port qu'elles pilotent. Une manette
+    // branchée plus tard est prise à chaud sans message.
     {
         int8_t roles[GLFW_JOYSTICK_LAST + 1], assign[GLFW_JOYSTICK_LAST + 1];
         joyResolveRoles(A, roles);
@@ -1328,18 +1284,14 @@ int appInit(App& A, int argc, char** argv) {
         if (n == 0) std::printf("[main] Joystick: no USB pad detected (plug one in any time)\n");
     }
 
-    // Bridage à la durée ÉMULÉE de chaque trame : indispensable pour que le temps
-    // émulé colle au temps réel — sinon le compteur 200 Hz d'EmuTOS s'emballe et les
-    // écarts de double-clic (mesurés en tics) deviennent trop grands. Le vsync ne
-    // suffit pas (60 Hz, voire non limitant). ⚠ La période N'EST PAS fixe : la
-    // géométrie vidéo (50/60/71 Hz, cf. Shifter::Geometry) change la durée d'une
-    // trame — 313×512 cyc ≈ 19,98 ms (50 Hz), 263×508 ≈ 16,66 ms (60 Hz, le défaut
-    // d'EmuTOS US et de beaucoup de jeux NTSC), 501×224 ≈ 13,99 ms (mono 71 Hz).
-    // L'ancien bridage FIXE à 20 ms ralentissait un écran 60 Hz de ~17 % : temps
-    // émulé < temps réel → musique RALENTIE et anneau audio affamé (son HACHÉ, y
-    // compris les bruits du lecteur, mixés dans le même anneau) — produceFrame
-    // pousse `frameCycles × rate / 8 MHz` échantillons par trame, le thread audio
-    // en draine `rate` par seconde : la cadence trame doit suivre la géométrie.
+    // Bridage à la durée ÉMULÉE de chaque trame : sinon le compteur 200 Hz d'EmuTOS
+    // s'emballe et les écarts de double-clic (mesurés en tics) deviennent trop grands.
+    // Le vsync ne suffit pas (60 Hz, voire non limitant). ⚠ La période N'EST PAS fixe :
+    // la géométrie vidéo (cf. Shifter::Geometry) donne 313×512 cyc ≈ 19,98 ms (50 Hz),
+    // 263×508 ≈ 16,66 ms (60 Hz, le défaut d'EmuTOS US), 501×224 ≈ 13,99 ms (mono
+    // 71 Hz). Un bridage FIXE à 20 ms ralentirait un écran 60 Hz de ~17 % : musique
+    // ralentie et anneau audio affamé — produceFrame pousse `frameCycles × rate /
+    // 8 MHz` échantillons par trame, le thread audio en draine `rate` par seconde.
     using clock = std::chrono::steady_clock;
     auto& emuNext = A.emuNext;
     emuNext = clock::now();   // échéance réelle de la prochaine trame émulée

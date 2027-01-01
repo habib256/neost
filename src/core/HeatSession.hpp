@@ -1,5 +1,4 @@
-// =============================================================================
-//  HeatSession.hpp — Carte de chaleur, lot 3 : QUAND l'enregistreur est branché.
+//  HeatSession.hpp — Carte de chaleur : QUAND l'enregistreur est branché.
 //
 //  La fenêtre « Memory Heatmap » du débogueur ne paie l'enregistrement (≈ ×1,7 sur
 //  le temps d'émulation, cf. core/HeatMap.hpp) que tant qu'on la REGARDE. Cette
@@ -21,7 +20,6 @@
 //  machine (pointeur différent) détache l'ancienne — encore vivante par ce contrat.
 //
 //  Aucune dépendance GUI. (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include "core/HeatMap.hpp"
 #include "core/Machine.hpp"

@@ -63,9 +63,7 @@ bool hexField(const char* label, uint32_t& v, const char* fmt, float width) {
     return changed;
 }
 
-// ---------------------------------------------------------------------------------------
-//  DSP56001
-// ---------------------------------------------------------------------------------------
+// DSP56001
 void dspTab(App& A, Machine& m) {
     Dsp56001& d = m.dsp;
     static bool followPc = true;
@@ -153,9 +151,7 @@ void dspTab(App& A, Machine& m) {
     reportText(m, "dsp");
 }
 
-// ---------------------------------------------------------------------------------------
-//  Horloge et NVRAM : éditeur des réglages
-// ---------------------------------------------------------------------------------------
+// Horloge et NVRAM : éditeur des réglages
 void nvramTab(Machine& m) {
     static dr::NvramImage img{};
     static dr::NvramImage shadow{};          // la NVRAM telle que lue pour `img`
@@ -163,24 +159,23 @@ void nvramTab(Machine& m) {
     static MachineType loadedFor = MachineType::St;
     static std::string msg;
     const bool reload = ImGui::Button("Reload");
-    // Relu aussi quand la machine change (TT ↔ Falcon) : sinon « Write » posait dans la
-    // NVRAM du Falcon l'image lue sur le TT (relecture du 2026-12-04).
+    // Relu aussi quand la machine change (TT ↔ Falcon) : sinon « Write » poserait dans la
+    // NVRAM du Falcon l'image lue sur le TT.
     if (!loaded || reload || loadedFor != m.machineType()) {
         loaded = dr::nvramLoad(m, img);
         shadow = img;
         loadedFor = m.machineType();
         msg.clear();
     }
-    // Tant que rien n'est modifié ici, les champs suivent la NVRAM vivante : lue une seule
-    // fois, l'image datait de la première ouverture de l'onglet alors que l'invité, un état
-    // rechargé ou un retour arrière l'avaient changée depuis.
+    // Tant que rien n'est modifié ici, les champs suivent la NVRAM vivante, que l'invité, un
+    // état rechargé ou un retour arrière peuvent changer.
     dr::NvramImage live{};
     const bool haveLive = dr::nvramLoad(m, live);
     if (haveLive && img == shadow) img = shadow = live;
     ImGui::SameLine();
     if (ImGui::Button("Write to NVRAM")) {
         // Seuls les octets modifiés ici sont reportés sur la NVRAM vivante : réécrire les
-        // 50 octets effaçait ce qu'elle avait reçu depuis la lecture.
+        // 50 octets effacerait ce qu'elle a reçu depuis la lecture.
         dr::NvramImage out = haveLive ? live : img;
         for (std::size_t i = 0; i < out.size(); ++i)
             if (img[i] != shadow[i]) out[i] = img[i];

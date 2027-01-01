@@ -1,16 +1,9 @@
-// =============================================================================
-//  MachineType.hpp — Profils de machine Atari (ST / Mega ST / STE / Mega STE).
-//
-//  Le type de machine est choisi AVANT le démarrage (comme le cœur CPU). Il
-//  décide quel matériel optionnel est présent — donc quels registres répondent
-//  et où une bus error se produit. EmuTOS s'en sert pour détecter le modèle au
-//  boot (ex. le son DMA STE à $FF8900). Aujourd'hui on distingue surtout :
-//    - son DMA STE  : présent sur STE / Mega STE ;
-//    - blitter      : présent sur Mega ST / Mega STE (émulation à venir).
-//
+//  MachineType.hpp — Profils de machine Atari.
+//  Le type, choisi AVANT le démarrage, décide quel matériel optionnel est présent : donc
+//  quels registres répondent et où une bus error se produit. EmuTOS s'en sert pour détecter
+//  le modèle au boot (ex. le son DMA STE à $FF8900).
 //  Réf. : EmuTOS configuration.c, Hatari, MAME atarist.cpp @ ce391499d37d (révision de
 //  vérification ; pilotes st, megast, ste, megaste). (c) 2026 NeoST.
-// =============================================================================
 #pragma once
 #include "util/Log.hpp"
 #include <cstddef>
@@ -67,13 +60,11 @@ inline const char* machineName(MachineType t) {
 
 // Un accès qui FAUTE tombe-t-il sur un périphérique que le profil courant n'a pas ?
 // Rend alors la puce visée et le profil minimal qui la porte, sinon nullptr.
-//
-// POURQUOI : un jeu STE-only lancé sur un profil ST lit un registre absent, prend une
-// bus error, et le gestionnaire du TOS 1.x recharge un A7 corrompu → double faute →
-// CPU halté, écran noir. Le comportement est FIDÈLE (Hatari halte à l'identique), mais
-// le bandeau de l'interface se contentait de « check the machine profile first » : rien
-// n'indiquait QUEL matériel manquait ni QUOI choisir. Cas vécu (Stardust, rapport du
-// 2026-09-02) : lecture de $FF8900 — le son DMA du STE — sur un profil ST.
+// Sert au bandeau de l'interface : un logiciel STE sur un profil ST lit un registre absent
+// (ex. $FF8900, son DMA), prend une bus error, et le gestionnaire du TOS 1.x recharge un A7
+// corrompu → double faute → CPU halté, écran noir. Comportement FIDÈLE (Hatari halte à
+// l'identique) : le bandeau dit seulement quel matériel manque et quel profil choisir.
+// Cas vécu : Stardust (rapport du 2026-09-02), lecture de $FF8900 sur un profil ST.
 struct MissingHw { const char* chip; const char* needs; };
 inline bool mmioNeedsBetterMachine(uint32_t addr, MachineType cur, MissingHw& out) {
     // Le diagnostic de repli vers ST/STE ne décrit pas les sondes d’un TOS
@@ -120,13 +111,12 @@ inline bool tosHeaderIsEmuTos(const uint8_t* img, std::size_t n) {
 
 // Adresse d'implantation d'une image TOS ($FC0000 ou $E00000).
 // L'en-tête fait foi : c'est lui que le code de la ROM suppose (vecteur PC de reset,
-// adresses absolues). Avant, la TAILLE seule tranchait (≤ 192 Ko → $FC0000) et une
-// image TOS 1.06 US de 192 Ko, qui s'annonce à $E00000 (PC $E00030), était posée à
-// $FC0000 : le vecteur de reset pointait dans le vide, le 68000 haltait au reset.
+// adresses absolues). La taille seule ne tranche pas : un TOS 1.06 US de 192 Ko s'annonce
+// à $E00000 (PC $E00030) ; posé à $FC0000, le 68000 halte au reset.
 // [D] Hatari tos.c:1028,1042-1045 @ f0736b24 — os_base lu à l'offset 8 ; seules
 // $E00000 et $FC0000 sont admises, $FC0000 jusqu'à 224 Ko.
-// Repli sur la taille quand l'en-tête est inexploitable (image de test sans en-tête,
-// TOS 0.00 de 16 Ko) : c'était la règle d'avant, rien ne change pour ces images.
+// Repli sur la taille (≤ 192 Ko → $FC0000) quand l'en-tête est inexploitable (image de
+// test sans en-tête, TOS 0.00 de 16 Ko).
 // `fromHeader` (optionnel) dit laquelle des deux règles a tranché.
 inline uint32_t tosImageBase(const uint8_t* img, std::size_t n, bool* fromHeader = nullptr) {
     const uint32_t hdr = n >= 12
@@ -162,8 +152,7 @@ inline MachineType parseMachine(const std::string& s) {
     if (s == "megaste") return MachineType::MegaSte;
     if (s == "falcon")  return MachineType::Falcon;
     if (s == "tt")      return MachineType::Tt;
-    // Valeur inconnue → défaut STE, mais EN LE DISANT : « mega-ste » ou « ST » (casse)
-    // silencieusement remplacés faisaient diffier l'utilisateur contre le mauvais profil.
+    // Valeur inconnue (« mega-ste », « ST » en majuscules) → défaut STE, ANNONCÉ.
     if (s != "ste" && !s.empty())
         neost::log::err("[config] unknown machine \"%s\" → ste (valid: st, megast, ste, megaste, tt, falcon)\n", s.c_str());
     return MachineType::Ste;                 // défaut : 1040 STE (son DMA, pas de blitter)
@@ -229,9 +218,7 @@ inline const char* ramLabel(std::size_t bytes) {
     return "512k";
 }
 // Libellé LISIBLE d'une taille de RAM (barre d'état du GUI) : « 512 KB », « 1 MB »,
-// « 2.5 MB », « 2176 KB ». Calculé depuis les OCTETS et non recopié d'une liste de
-// noms : la chaîne de ternaires d'AppLoop affichait « 4 MB » pour 2176k/2560k,
-// ajoutées ailleurs sans elle.
+// « 2.5 MB », « 2176 KB ». Calculé depuis les OCTETS, pas recopié d'une liste de noms.
 inline std::string ramDisplayName(std::size_t bytes) {
     const std::size_t kb = bytes / 1024;
     if (kb >= 1024 && kb % 1024 == 0) return std::to_string(kb / 1024) + " MB";
@@ -270,14 +257,9 @@ inline bool machineHasDmaSound(MachineType t) {
     return t == MachineType::Ste || t == MachineType::MegaSte || t == MachineType::Tt;
 }
 inline bool machineHasBlitter(MachineType t) {
-    // Blitter présent sur Mega ST, STE et Mega STE ; absent du STF d'origine.
+    // Blitter présent sur Mega ST, STE, Mega STE et Falcon030 ; absent du STF d'origine.
     return t == MachineType::MegaSt || t == MachineType::Ste || t == MachineType::MegaSte || t == MachineType::Falcon;
 }
-// Machines « Mega » à chipset combiné IMP (GLUE+MMU+Shifter en un ASIC) : le
-// décodage d'adresses diffère du ST/STE discret — certaines zones réservées y
-// sont « void » (lecture sans bus error) au lieu de fauter. Réf. Hatari
-// ioMem.c (IoMem_FixVoidAccessForMegaST). C'est un des signaux de détection de
-// modèle qu'EmuTOS lit au boot.
 // Famille STE (STE / Mega STE) : le MMU entrelace RAS/CAS différemment du STF
 // (cf. Hatari STMemory_MMU_Translate_Addr_STE vs _STF).
 inline bool machineIsSte(MachineType t) {
@@ -295,6 +277,11 @@ inline bool machineHasKeyboardReset(MachineType t) {
 inline bool machineHasWakeState(MachineType t) {
     return t == MachineType::St || t == MachineType::MegaSt;
 }
+// Machines « Mega » à chipset combiné IMP (GLUE+MMU+Shifter en un ASIC) : le
+// décodage d'adresses diffère du ST/STE discret — certaines zones réservées y
+// sont « void » (lecture sans bus error) au lieu de fauter. Réf. Hatari
+// ioMem.c (IoMem_FixVoidAccessForMegaST). C'est un des signaux de détection de
+// modèle qu'EmuTOS lit au boot.
 inline bool machineIsMega(MachineType t) {
     return t == MachineType::MegaSt || t == MachineType::MegaSte;
 }

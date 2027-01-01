@@ -1,9 +1,9 @@
 // =============================================================================
 //  FloppyCatalog.hpp — Ce qu'une disquette ST contient, et quoi y lancer.
 //
-//  Beaucoup de disquettes de jeux ne s'amorcent pas : le jeu est un programme que
-//  l'on double-clique sur le bureau GEM. À la souris c'est un geste ; à la manette
-//  d'un frontend (libretro, borne, téléphone), une corvée. Ce module lit le secteur
+//  Beaucoup de disquettes de jeux ne s'amorcent pas : le jeu est un programme à
+//  double-cliquer sur le bureau GEM, corvée à la manette d'un frontend (libretro,
+//  borne, téléphone). Ce module lit le secteur
 //  de boot et le catalogue FAT12 d'une image montée et dit s'il faut lancer un
 //  programme, et lequel — ou rien, quand le choix n'est pas sûr.
 //

@@ -56,9 +56,9 @@ void CartridgeKey::rom4Listen(uint32_t addr, bool first) {
     const bool s = ster(uint8_t((addr >> 1) & 0xFF));
     // Accès OCTET IMPAIR ($FA00EB) : seul /LDS descend, aucun front /UDS ne viendra
     // clore ce cycle (Cpu68k::udsDone ne voit que les cycles avec /UDS). FEEDB1 est
-    // pourtant cadencée par la remontée de /ROM4, qui a lieu ici aussi : on l'applique
-    // tout de suite. Avant, elle attendait le /UDS du cycle SUIVANT (un fetch), qui
-    // cadençait d'abord les données avec la clé encore désarmée — un cycle de trop.
+    // pourtant cadencée par la remontée de /ROM4, qui a lieu ici aussi : l'appliquer tout de
+    // suite, sinon le /UDS du cycle SUIVANT (un fetch) cadencerait d'abord les données avec
+    // la clé encore désarmée — un cycle de trop.
     // [D] notator_dongle.equ @ sha256 409856d5 (UnnamedVillain, TPH ; EP600 relevé sur la puce ouverte), github
     // robbrownsell/Atari-Notator-Dongle : « FEEDB1 … Clocked by ROM4 on pin01 ».
     // Listing dérivé du relevé, pas le relevé lui-même. clockN() lui est égal sur les 65 536 cas (2026-12-26).
@@ -302,9 +302,9 @@ void CartridgeKey::serialize(StateArchive& ar) {
     ar(m); ar(c); ar(locked_); ar(d_); ar(r_);
     ar(n_); ar(feedb1_);                     // clé Notator (v15)
     // Le modèle branché est de la CONFIG, pas de l'état : l'en-tête l'a déjà comparé
-    // (Machine::sessionConfig, octet 0). Le restaurer depuis le flux écrasait la
-    // config de la session et, sur un flux forgé, posait une valeur hors de
-    // l'énumération (m & 7 → 5..7). On refuse au lieu d'adopter.
+    // (Machine::sessionConfig, octet 0). Le restaurer depuis le flux écraserait la config de
+    // la session et, sur un flux forgé, poserait une valeur hors de l'énumération
+    // (m & 7 → 5..7) : on refuse au lieu d'adopter.
     if (ar.loading()) {
         ar.check(m == uint8_t(model_), "CartridgeKey : modele de cle different de la session");
         // chosen_ : None, ou le modèle fixé ; en Auto, la variante détectée (2 ou 3).

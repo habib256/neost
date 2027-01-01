@@ -1,28 +1,20 @@
-// =============================================================================
 //  GemdosHd.hpp — Émulation « disque dur GEMDOS » (port de Hatari gemdos.c).
 //
-//  Principe (identique à Hatari) : au lieu d'émuler un vrai contrôleur ACSI/IDE,
-//  on INTERCEPTE les appels GEMDOS (trap #1) et on redirige les opérations de
-//  fichier d'un lecteur virtuel (C:, D:…) vers un dossier de l'OS hôte. Les
-//  programmes croient parler à un disque dur Atari ; en réalité tout passe par
-//  fopen/fread/opendir… sur le système de fichiers hôte.
+//  Les appels GEMDOS (trap #1) d'un lecteur virtuel (C:, D:…) sont interceptés et
+//  redirigés vers un dossier de l'hôte, sans contrôleur ACSI/IDE émulé.
 //
-//  Mécanisme d'interception (port fidèle) : une CARTOUCHE système est exposée à
-//  $FA0000 (octets assemblés de cart_asm.s). Au boot, le TOS exécute son C-INIT
-//  qui installe un nouveau vecteur GEMDOS ($84) pointant dans la cartouche. Ce
-//  code cartouche déclenche des opcodes « illégaux » magiques (8/9/10) que le
-//  cœur 68000 (Cpu68k::run) capte et route ici :
+//  Interception : une CARTOUCHE système à $FA0000 (octets assemblés de cart_asm.s).
+//  Au boot, son C-INIT installe un vecteur GEMDOS ($84) qui pointe dans la cartouche ;
+//  ce code déclenche des opcodes « illégaux » magiques que Cpu68k::run route ici :
 //    - 8  GEMDOS   → trap()           : dispatch d'un appel GEMDOS
 //    - 9  PEXEC    → pexecBpCreated()  : 2e phase d'un Pexec (chargement+reloc)
 //    - 10 SYSINIT  → sysInit()         : installe le hook + le masque de lecteurs
 //  Le handler pose les codes condition du SR (N/Z/V) que le code cartouche teste
 //  pour décider : exécuter l'ancien vecteur GEMDOS (TOS), revenir (rte), ou Pexec.
 //
-//  Le cœur ne dépend PAS du GUI : cette émulation vit dans neost_core et tourne
-//  donc à l'identique en headless. POSIX uniquement (Linux/macOS, comme Hatari).
+//  Vit dans neost_core, sans dépendance au GUI : identique en headless.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <chrono>
 #include <cstdint>
@@ -133,9 +125,8 @@ public:
 
     // ---- Journal des écritures sur l'hôte (états d'une même session) ----------------
     // Les fichiers hôtes sont hors de l'état : sans journal, une reprise (anticipation,
-    // retour arrière, retour en arrière du netplay) laissait sur l'hôte ce que les trames
-    // défaites y avaient écrit, et la trame rejouée l'écrivait une seconde fois (un ajout en
-    // fin de fichier doublé ou triplé, une relecture qui voyait le futur). Actif, le journal
+    // retour arrière, netplay) laisse sur l'hôte ce que les trames défaites y ont écrit, et
+    // la trame rejouée l'écrit une seconde fois. Actif, le journal
     // retient, entre deux points de reprise, l'état d'avant de chaque chemin touché (contenu,
     // droits, date, attributs) et les renommages ; une reprise vers un point le restitue.
     // Hors de l'état (l'hôte n'en a qu'une copie) ; borné (kJournal*) : au-delà, les points
@@ -169,7 +160,7 @@ public:
     // cf. util/StatePath.hpp. Les racines des lecteurs sont canoniques (liens symboliques résolus).
     void setStatePathBase(const std::string& base);
 
-    // A39 (2026-08-28) — auto-test du BAC À SABLE : monte un dossier temporaire et
+    // Auto-test du BAC À SABLE : monte un dossier temporaire et
     // vérifie qu'une table de noms GEMDOS hostiles reste SOUS la racine. Même forme
     // que Shifter::glueSelfTest (verdict par code de sortie, détail sur stderr) ;
     // vit ici pour atteindre createHostFileName sans ouvrir l'API. Cf. son bandeau.
@@ -332,16 +323,13 @@ private:
     void    renameHostEntry(const std::string& from, const std::string& to, uint8_t bits, bool isDir);
 
     // ---- Noms 8.3 sans collision --------------------------------------------
-    // Deux noms hôtes tronqués au même 8.3 se masquaient. Dans un dossier, le
+    // Deux noms hôtes tronqués au même 8.3 se masqueraient. Dans un dossier, le
     // premier (ordre des octets, nom déjà 8.3 d'abord) garde le nom tronqué, les
     // suivants prennent un alias « BASE~N.EXT » libre — à la façon de VFAT.
     std::vector<std::pair<std::string, std::string>> atariNames(const std::string& dir);
     std::vector<InternalDta> dtas_;
     uint16_t dtaIndex_ = 0;
 
-    // Options (défauts façon Hatari) : write-protect off, dates Atari, casse
-    // préservée, pas de conversion de jeu de caractères. trace_ activé par la
-    // variable d'environnement NEOST_GEMDOS_TRACE (débogage).
     GemdosContent content_;       // contenu des fichiers ouverts (garde des états), hors de l'état
 
     // Journal des écritures (cf. setHostJournal). Une entrée : l'état d'un chemin avant
@@ -388,6 +376,9 @@ private:
     void journalTrim();
     void journalClear();
 
+    // Options (défauts façon Hatari) : write-protect off, dates Atari, casse
+    // préservée, pas de conversion de jeu de caractères. trace_ activé par la
+    // variable d'environnement NEOST_GEMDOS_TRACE (débogage).
     bool writeProtect_ = false;
     bool hostTime_     = false;
     int  caseConv_     = 0;        // 0=normal, 1=majuscules, 2=minuscules

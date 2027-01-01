@@ -1,10 +1,8 @@
-// =============================================================================
 //  Panels — la liste unique des fenêtres de l'interface.
 //
 //  Le menu Window, la palette de commandes et les dispositions la lisent : une fenêtre ajoutée ici est partout.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <cstddef>
 #include <string>

@@ -1,11 +1,9 @@
-// =============================================================================
 //  TosInstall.cpp — cf. TosInstall.hpp.
 //
 //  La règle (refus, doublon, nom libre, modèles) vit dans core/FirmwareCatalog
 //  (planRomInstall, machinesForTos), testée par neost-selftest ; ici, la copie et la
 //  fenêtre. Le choix d'un modèle passe par les mêmes requêtes que le bouton « Use » de la
 //  fenêtre ROMs (ConfigUi::pendRom, pendMachine, reqApply) : un redémarrage, au clic.
-// =============================================================================
 #include "gui/TosInstall.hpp"
 
 #include <cstdio>

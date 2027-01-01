@@ -1,6 +1,4 @@
-// =============================================================================
 //  MachinePresets.cpp — Table des modèles (cf. MachinePresets.hpp).
-//
 //  Mémoires et moniteurs :
 //  [B] Atari 520ST/1040ST Field Service Manual, janv. 1987, p. PDF 5 (impr. 1.1) : 520ST
 //      512 Ko, 1040ST 1 Mo ; STe Field Service Manual rév. A § 2.0, p. 5 : idem 520/1040 STE.
@@ -32,9 +30,7 @@
 //      qu'ataboot sonde sur ce profil (linux/README.md) ; ce n'est PAS un modèle de
 //      l'Afterburner040 (docs/FALCON_BRINGUP.md). Seul EmuTOS 512 Ko le démarre : un
 //      TOS 4 d'Atari attend le pilote de la carte (AB40_*.PRG).
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "core/MachinePresets.hpp"
 
 #include <iterator>

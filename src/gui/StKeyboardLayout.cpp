@@ -1,6 +1,3 @@
-// =============================================================================
-//  StKeyboardLayout.cpp — cf. StKeyboardLayout.hpp.
-//
 //  Scancodes :
 //  [B] Atari, Intelligent Keyboard (ikbd) Protocol, 26 février 1985, annexe A p. 19-21 (sha256 7259088e) : codes
 //      $01 à $72, $60 compris (touche ISO).
@@ -31,7 +28,6 @@
 //  qu'elle tape.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "gui/StKeyboardLayout.hpp"
 
 namespace neost::stkbd {

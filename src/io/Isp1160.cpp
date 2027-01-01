@@ -99,9 +99,7 @@ void Isp1160::updateIrq() {
     irq_ = (hwcfg_ & HWCFG_INT_ENABLE) && (upint_ & upintenb_);
 }
 
-// -----------------------------------------------------------------------------
 //  Décodage de la fenêtre cartouche
-// -----------------------------------------------------------------------------
 bool Isp1160::cartRead(uint32_t addr, uint8_t& out, bool first) {
     if (!enabled_) return false;
     if (first) sync();
@@ -202,9 +200,7 @@ void Isp1160::finishFifo(bool writing) {
     updateIrq();
 }
 
-// -----------------------------------------------------------------------------
 //  Registres
-// -----------------------------------------------------------------------------
 uint32_t Isp1160::readReg(uint8_t idx, bool /*is32*/) {
     switch (idx) {
     case HCREVISION:  return 0x10;                 // OHCI 1.0 ([B] Rev. 07, table 9, p. 37)
@@ -349,9 +345,8 @@ void Isp1160::mouseEvent(int dx, int dy, bool left, bool right) {
     if (enabled_) for (auto& d : devices_) d.mouseEvent(dx, dy, left, right);
 }
 
-// [B] ISP1160 Rev.05 §9.3 : trames de 1 ms. Le polling vidéo donnait
-// 50/60/71 trames USB/s. Aucun IRQ ST n'étant câblé, rattrapage aux accès CPU
-// et aux HBL ; l'instant du prochain SOF ne dépend pas de la fréquence vidéo.
+// [B] ISP1160 Rev.05 §9.3 : trames de 1 ms. Aucun IRQ ST n'étant câblé, rattrapage
+// aux accès CPU et aux HBL ; l'instant du prochain SOF ne dépend pas de la fréquence vidéo.
 void Isp1160::sync() {
     if (!clock_) return;
     const int64_t now = clock_();
@@ -366,10 +361,8 @@ void Isp1160::sync() {
     for (; n; --n) poll();
 }
 
-// -----------------------------------------------------------------------------
 //  Trame : le contrôleur « exécute » la liste ATL — hub vide ⇒ chaque PTD se
 //  termine DeviceNotResponding (CC=5), Active=0 ; ATL_DONE + IRQ ATL/SOF.
-// -----------------------------------------------------------------------------
 void Isp1160::poll() {
     if (!enabled_) return;
     if (!operational()) return;
@@ -431,9 +424,7 @@ void Isp1160::poll() {
     updateIrq();
 }
 
-// -----------------------------------------------------------------------------
 //  Save-state
-// -----------------------------------------------------------------------------
 void Isp1160::serialize(StateArchive& ar) {
     { bool on = enabled_; ar(on); ar.check(on == enabled_, "NetUSBee presence differs from the session"); }
     ar(irq_);

@@ -1,14 +1,11 @@
 // =============================================================================
-//  VideoCounter.cpp — le COMPTEUR VIDÉO et l'avance du faisceau (A32, 2026-08-28).
+//  VideoCounter.cpp — le COMPTEUR VIDÉO et l'avance du faisceau.
 //
-//  Rôle 3 des six que portait Shifter.cpp : l'adresse vidéo courante lue en
-//  $FF8205/07/09, son avance par ligne (endVideoLine), le commit d'une scanline,
-//  le restart mi-trame (RestartVideoCounter) et la position du faisceau.
+//  L'adresse vidéo courante lue en $FF8205/07/09, son avance par ligne
+//  (endVideoLine), le commit d'une scanline, le restart mi-trame
+//  (RestartVideoCounter) et la position du faisceau.
 //
-//  C'est ici que vivait le pire du fichier : `videoCounter()` faisait 208 lignes
-//  et se déclarait `const` tout en avançant la machine Glue à travers QUATRE
-//  `const_cast`. Elle n'est plus const (A32) — son seul appelant, Shifter::read8,
-//  ne l'est pas non plus.
+//  `videoCounter()` n'est pas const : elle avance la machine Glue.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
@@ -30,15 +27,15 @@
 // bordure de la machine Glue (port BORDERBYTES_* / Video_CopyScreenLineColor). Sans
 // écriture freq/res cette trame (cas ultra-majoritaire), renvoie le bpl nominal.
 // Ancre verticale du commit de scanlines (endVideoLine/commitScanline) : la 1ʳᵉ
-// scanline dont le commit avance le compteur vidéo. Base = glue_.liveStartHBL (sticky,
-// chemin historique, zéro régression hors tricks). Sur une trame à écritures
-// freq/res, la fenêtre verticale RÉELLE fait foi : glue_.startHBL (machine Glue
+// scanline dont le commit avance le compteur vidéo. Base = glue_.liveStartHBL (sticky).
+// Sur une trame à écritures
+// freq/res, la fenêtre verticale RÉELLE fait foi : glue_.vdeOn (machine Glue
 // LIVE, port fidèle du nStartHBL d'Hatari — une paire 60/50 trop tôt dans la
 // ligne n'ouvre PAS le haut, contrairement au sticky). max() : un vrai retrait
 // haut donne 34 des deux côtés ; le sticky bogus (34 vs Glue 63) suit la Glue.
 // LATCHÉE au 1er commit de la trame (reset à beginFrame) : si la Glue re-ferme le
 // haut APRÈS le début des commits, l'ancre ne bouge plus — sl reste monotone et
-// lineSnap_/vc_.lineY gardent une indexation stable (verrou Cuddly conservé).
+// lineSnap_/vc_.lineY gardent une indexation stable (étalon : The Cuddly Demos).
 int Shifter::commitAnchor() {
     if (commitAnchor_ >= 0) return commitAnchor_;
     int a = glue_.liveStartHBL;
@@ -54,22 +51,22 @@ int Shifter::commitAnchor() {
 // écrits pendant le DE), nouveau scroll fin, nouvelle largeur de ligne.
 void Shifter::endVideoLine() {
     // Stride réel de la scanline qui se termine : les retraits de bordure de CETTE
-    // ligne modifient le nombre d'octets lus (accumulation inter-lignes — la
-    // calibration fullscreen d'Enchanted Land mesure $FF8209 à travers des lignes
-    // élargies/raccourcies). Sans trick, glueLineBytes == bpl (chemin historique).
+    // ligne modifient le nombre d'octets lus (accumulation inter-lignes, visible à un
+    // poll de $FF8209 à travers des lignes élargies/raccourcies : calibration fullscreen
+    // d'Enchanted Land). Sans trick,
+    // glueLineBytes == bpl.
     if (!glue_.syncWrites.empty())
         glue_.liveGlueCatchUp(commitAnchor() + vc_.lineY);
-    // Ancre verticale du commit : commitAnchor() = max(glue_.liveStartHBL, glue_.startHBL)
+    // Ancre verticale du commit : commitAnchor() = max(glue_.liveStartHBL, glue_.vdeOn)
     // sur une trame à tricks, LATCHÉE au 1er commit de la trame (cf. déclaration).
     // glue_.liveStartHBL (sticky) passe à 34 sur TOUTE bascule 60 Hz avant la ligne 63 —
     // y compris une paire 60/50 qui n'ouvre PAS réellement le haut (Hatari exige que
-    // le 60 Hz couvre la comparaison de fin de ligne 33). La calibration de Lethal
-    // Xcess émet une telle paire à la ligne 32 : committer sur l'ancre sticky 34
-    // faisait avancer le compteur vidéo de 29 lignes de bordure haute (160 octets
-    // chacune, glueLineBytes ne connaissant pas la fenêtre VERTICALE) → le poll
-    // $FF8209 de fin de trame lisait base+228 lignes au lieu de base+199 → le jeu
-    // croyait son overscan ouvert → écran en jeu déchiré puis chargements en échec
-    // (2026-07-12, oracle Hatari byte-exact sur ce poll).
+    // le 60 Hz couvre la comparaison de fin de ligne 33). Avec une telle paire à la
+    // ligne 32, committer sur l'ancre sticky 34 ferait avancer le compteur vidéo de
+    // 29 lignes de bordure haute (160 octets chacune, glueLineBytes ne connaissant pas
+    // la fenêtre VERTICALE) : un poll $FF8209 de fin de trame lirait base+228 lignes au
+    // lieu de base+199 (oracle Hatari byte-exact sur ce poll). Étalon : calibration de
+    // Lethal Xcess, qui croit alors son overscan ouvert (écran déchiré, chargements en échec).
     if (commitAnchor_ < 0) commitAnchor_ = commitAnchor();   // latch au 1er commit
     const int sl  = commitAnchor_ + vc_.lineY;
     const int bpl = glueLineBytes(sl);
@@ -143,13 +140,12 @@ void Shifter::endVideoLine() {
     // appliqués par advanceLine sur une ligne réellement affichée seulement (bpl > 0).
     const uint32_t extra = static_cast<uint32_t>(scrollCounterAdvance(sl))
                          + static_cast<uint32_t>(lineWidth) * 2u;
-    // Prefetch et line-offset STE ne s'appliquent QUE sur une ligne réellement
-    // affichée : chez Hatari les deux sont dans la branche « else » de la ligne
+    // Chez Hatari les deux sont dans la branche « else » de la ligne
     // totalement blanche ([D] video.c:4007 @ f0736b24 → :4246 « pVideoRaster += LineWidth*2 »),
     // seuls l'offset différé et les latches HSCROLL/LINEWIDTH ci-dessous en sont
-    // dehors ([D] video.c:3857-3873 @ f0736b24). Les appliquer sur une ligne NO_DE faisait dériver
-    // le compteur vidéo d'autant d'octets par ligne non affichée — visible sur STE
-    // à scrolling matériel dès qu'une trame se termine avant sa fin nominale.
+    // dehors ([D] video.c:3857-3873 @ f0736b24). Appliqués sur une ligne NO_DE, ils feraient dériver
+    // le compteur vidéo d'autant d'octets par ligne non affichée (STE à scrolling
+    // matériel, trame terminée avant sa fin nominale).
     // Le compteur avance (stride, extra, écritures différées, « Shifter arrêté », 22 bits) :
     // ces effets ne lisent ni n'écrivent les latches HSCROLL/LINEWIDTH qui suivent, d'où leur
     // regroupement dans VideoCounter::advanceLine sans changer l'ordre observable.
@@ -178,7 +174,7 @@ void Shifter::updateRasterWindow() {
 }
 
 // Écriture en RAM dans la ligne que le MMU est en train de lire. Un mot déjà lu garde son ancienne valeur à
-// l'écran ; NeoST relisait toute la ligne à la fin de celle-ci et montrait la nouvelle.
+// l'écran.
 // [A] ljbk (Paulo Simoes), 1040 STF, mmuupd0.prg, Atari-Forum p=236067 (13 août 2013), programme sha256 88156545… :
 //     le dernier mot de la ligne 1, réécrit au cycle 384, reste affiché (16 pixels gris) ; réécrit à 380, il change.
 //     Hatari et Steem se trompaient tous deux. Rejoué par tools/check_ljbk_mmuupd.py, quatre états de réveil.
@@ -200,24 +196,23 @@ void Shifter::noteRamWrite(uint32_t addr) {
 
 // Commit des scanlines TERMINÉES au HBL de chaque ligne (port de l'appel
 // Video_EndHBL du handler HBL d'Hatari, [D] video.c:3337 @ f0736b24) : la capture lineSnap_
-// d'une ligne se fait à SA fin de ligne (~cycle 512). Avant, le commit paresseux
-// n'était tiré que par renderLine(y+1) au cycle 376 de la ligne active SUIVANTE
-// (~380 cycles plus tard) — et en overscan HAUT (Enchanted Land en jeu), la grille
-// RENDER restant ancrée sur dispStartLine=63 alors que l'affichage commence à 34,
-// les captures traînaient de 29 lignes entières (~15 000 cycles). Un moteur qui
-// efface/redessine ses sprites en CHASSANT le faisceau tombait dans cette
-// fenêtre : les lignes du sprite étaient capturées APRÈS son effacement → sprite
-// invisible ou tronqué selon sa position verticale (sprite EL absent en saut).
+// d'une ligne se fait à SA fin de ligne (~cycle 512). Un commit paresseux, tiré
+// seulement par renderLine(y+1) au cycle 376 de la ligne active SUIVANTE
+// (~380 cycles plus tard), traîne de 29 lignes entières (~15 000 cycles) en overscan
+// HAUT, la grille RENDER restant ancrée sur dispStartLine=63 alors que l'affichage
+// commence à 34 : un moteur qui efface/redessine ses sprites en CHASSANT le faisceau
+// verrait ses lignes capturées APRÈS l'effacement (étalon : Enchanted Land en jeu,
+// sprite invisible ou tronqué en saut).
 // Plafond : curAH_ (mêmes lignes que finishFrame) pour une trame ordinaire ; sur
 // une trame à tricks (écritures freq/res), on étend aux lignes AFFICHÉES par la
 // machine Glue LIVE au-delà de curAH_ (bordure basse retirée : l'affichage
-// continue jusqu'à glue_.endHBL — sans capture, ces lignes du bas retombaient sur
-// la RAM de fin de trame et l'artefact sprite y persistait). Le rattrapage de
+// continue jusqu'à glue_.vdeOff ; sans capture, ces lignes retombent sur la RAM de
+// fin de trame). Le rattrapage de
 // renderLine/finishFrame reste en filet (CPU halté, bordure haute mi-trame).
 void Shifter::commitScanline(int line) {
     if (nativeTiming()) return;
     // Met la Glue LIVE à jour jusqu'à la ligne qui se termine AVANT d'évaluer
-    // l'ancre : commitAnchor() consulte glue_.startHBL (fenêtre verticale réelle).
+    // l'ancre : commitAnchor() consulte glue_.vdeOn (fenêtre verticale réelle).
     if (frameMode_ != Mode::High && !glue_.syncWrites.empty())
         glue_.liveGlueCatchUp(line);
     while (true) {
@@ -237,8 +232,8 @@ void Shifter::commitScanline(int line) {
 // (video.c, ULM DSOTS) : à la ligne 310 (50 Hz) / 260 (60 Hz), cycle 56 (STF),
 // le GLUE recharge le compteur depuis $FF8201/03. La base est relue À CET INSTANT
 // (≠ début de trame NeoST) : un jeu double-buffer qui pose sa nouvelle base dans
-// son handler VBL (APRÈS la ligne 0) est donc bien pris en compte — c'est ce que
-// mesure le stabilisateur beam-sync d'Enchanted Land en jeu (poll $FF8209).
+// son handler VBL (APRÈS la ligne 0) est donc bien pris en compte (étalon : stabilisateur
+// beam-sync d'Enchanted Land en jeu, poll $FF8209).
 // VSYNC garde le reload actif : baseWritten actualise cette base jusqu’à beginFrame.
 void Shifter::restartVideoCounter(int line) {
     vc_.restart(videoBase & kVideoAddrMask, line);
@@ -261,18 +256,16 @@ bool Shifter::beamPos(int& line, int& lineCyc) const {
 //   addr = videoBase + ligne*bpl + NbBytes, avec NbBytes = ((X - LineStartCycle) >> 1) & ~1
 // où X = cycles DANS la ligne et le shifter lit 2 cycles/octet entre LineStartCycle
 // (56 en 50 Hz, 52 en 60 Hz ; 0 en haute rés) et LineEndCycle (376). Après la dernière
-// ligne affichée, le compteur reste figé jusqu'au rechargement VBL. (L'ancienne version
-// supposait 1 octet/cycle depuis le cycle 216 — faux en milieu de ligne, d'où l'échec
-// du test « T0 » des diagnostics qui relisent $FF8205/07/09 au cycle près.)
+// ligne affichée, le compteur reste figé jusqu'au rechargement VBL. Vérifié par le test
+// « T0 » des diagnostics, qui relisent $FF8205/07/09 au cycle près.
 uint32_t Shifter::videoCounter() {
     if (bus_.machine == MachineType::Tt)
         return ttFrame_ && beamClock_ ? ttVideoCounter(beamClock_()) : videoBase & kTtVideoAddrMask;
-    if (bus_.machine == MachineType::Falcon) return bus_.videl().counter();   // lot A
+    if (bus_.machine == MachineType::Falcon) return bus_.videl().counter();
     if (!beamClock_) return videoBase & kVideoAddrMask; // pas d'horloge → base brute
     int64_t fc = beamClock_();                          // cycles dans la trame
     fc += kVideoCounterReadOffsetCyc;                   // datation lecture fidèle Hatari (fin d'accès − 8)
-    // (NEOST_VC_OFF est déjà intégré à kVideoCounterReadOffsetCyc — ne pas l'ajouter
-    // une 2ᵉ fois ici ; l'ancien double-ajout faussait les balayages de calibration.)
+    // NEOST_VC_OFF est déjà intégré à kVideoCounterReadOffsetCyc : ne pas l'ajouter ici.
     const uint32_t cur = vc_.read(fc, *this, lineLenAttrEnv());
     if (vc_.delayedOffset == 0 && vc_.delayedAddr < 0) return cur;
     // Compteur réécrit pendant cette ligne : la relecture rend la nouvelle valeur aussitôt. [B] STE Developer
@@ -303,11 +296,10 @@ uint32_t Shifter::ttVideoCounter(int64_t fc) const {
     return (ttFrameBase_ + static_cast<uint32_t>(line) * ttPitch_ + bytes) & kTtVideoAddrMask;
 }
 
-// Le calcul lui-même (A32, 2026-11-11) : il ne lit plus le Shifter que par la vue `glue`.
+// Le calcul lui-même : il ne lit le Shifter que par la vue `glue`.
 uint32_t VideoCounter::read(int64_t fc, GlueView& glue, bool lineLenRead) const {
     // Géométrie VERROUILLÉE de la trame (cycles/ligne et début DE dépendent de la
-    // fréquence 50/60/71 Hz : avant, 512 et 56/52 étaient figés → compteur faux en
-    // 60 Hz). frameSync_ est posé par beginFrame, comme frameMode_.
+    // fréquence 50/60/71 Hz). frameSync_ est posé par beginFrame, comme frameMode_.
     const GlueView::Frame g = glue.frame();
     const int  kCyclesPerLine = g.cyclesPerLine;
     const bool hi   = g.hi;
@@ -325,27 +317,26 @@ uint32_t VideoCounter::read(int64_t fc, GlueView& glue, bool lineLenRead) const 
     // compteur reste à la base latchée ; pendant, il vaut base de ligne + offset
     // intra-ligne ; après (bordure BASSE), il reste figé sur l'écran entièrement lu.
     // VDE_On/Off LIVE : sur une trame à écritures freq/res, on consulte la machine
-    // Glue LIVE (glue_.startHBL/glue_.endHBL, mêmes règles que Hatari nStartHBL/nEndHBL,
-    // re-fermeture comprise) — l'ancien modèle « sticky » (glue_.liveStartHBL, retrait
-    // verrouillé à la 1ʳᵉ bascule) MENTAIT aux calibrations qui testent une impulsion
-    // puis vérifient si elle a réellement ouvert le haut (Enchanted Land en jeu :
-    // le moteur croyait sa visée bonne alors que le GLUE la refusait). Un écran sans
-    // écriture freq/res garde le chemin historique (glue_.liveStartHBL = 63, zéro régression).
+    // Glue LIVE (glue_.vdeOn/glue_.vdeOff, mêmes règles que Hatari nStartHBL/nEndHBL,
+    // re-fermeture comprise) — le « sticky » (glue_.liveStartHBL, retrait
+    // verrouillé à la 1ʳᵉ bascule) MENT aux calibrations qui testent une impulsion
+    // puis vérifient si elle a réellement ouvert le haut (étalon : Enchanted Land en
+    // jeu). Un écran sans
+    // écriture freq/res garde glue_.liveStartHBL = 63.
     int line = static_cast<int>(fc / kCyclesPerLine);
     int X    = static_cast<int>(fc % kCyclesPerLine);
     // NEOST_LINELEN_ATTR : la LECTURE du compteur se mappe sur la GRILLE RÉELLE des
     // débuts de ligne (glue_.lineStart), pas sur la grille fixe 512 — port du
     // Video_ConvertPosition sur nCyclesPerLine réel qu'utilise
-    // Video_CalculateAddress (video.c). Décisif pour The Cuddly Demos (menu
-    // robot) : le synchroniseur de la démo (pc=f264) émet une paire 60/50 Hz
-    // PAR LIGNE → ces lignes font 508 cycles au comparateur HBL → chez Hatari le
-    // compteur de chaque ligne suivante démarre 4 cyc plus tôt (+2 octets lus
-    // par paire émise). En grille fixe, NeoST lisait 4-6 octets de MOINS que
-    // Hatari au même instant → la sortie du poll (octet bas > $40, comparaison
-    // SIGNÉE) glissait de la ligne 34 à la ligne 36 ~1 trame sur 10 → le
-    // clignotement vertical bistable (fenêtre 34..310 ↔ 63..263). Mesuré à
-    // l'oracle (traces video_addr + cpu_disasm, 2026-07-03) : chemin CPU et
-    // ancre VBL identiques, seule la fonction valeur(t) différait.
+    // Video_CalculateAddress (video.c). Étalon : The Cuddly Demos (menu robot,
+    // synchroniseur pc=f264), une paire 60/50 Hz PAR LIGNE → ces lignes font 508
+    // cycles au comparateur HBL → chez Hatari le compteur de chaque ligne suivante
+    // démarre 4 cyc plus tôt (+2 octets lus par paire émise). En grille fixe, NeoST
+    // lit 4-6 octets de MOINS que Hatari au même instant → la sortie du poll (octet
+    // bas > $40, comparaison SIGNÉE) glisse de la ligne 34 à la ligne 36 ~1 trame sur
+    // 10 → clignotement vertical bistable (fenêtre 34..310 ↔ 63..263). Mesuré à l'oracle
+    // Hatari (traces video_addr + cpu_disasm, 2026-07-03) : chemin CPU et ancre VBL
+    // identiques, seule la fonction valeur(t) différait.
     if (lineLenRead && !hi && glue.hasSyncWrites()
         && static_cast<std::size_t>(line) + 2 < static_cast<std::size_t>(glue.lineStartCount())) {
         glue.catchUp(line + 1);
@@ -392,11 +383,11 @@ uint32_t VideoCounter::read(int64_t fc, GlueView& glue, bool lineLenRead) const 
                 glue.catchUp(line);
                 // `extra` (prefetch scroll + line-offset STE) ne s'applique qu'aux
                 // lignes RÉELLEMENT affichées, exactement comme le chemin de commit
-                // endVideoLine (`if (bpl > 0)`, Shifter.cpp:785 ≙ [D] video.c:4007 @ f0736b24). Une
+                // endVideoLine (`if (bpl > 0)` d'advanceLine, Shifter.hpp ≙ [D] video.c:4007 @ f0736b24). Une
                 // ligne NO_DE (glueLineBytes == 0 : trick freq, fenêtre verticale
-                // raccourcie) ne fait avancer NI line-offset NI prefetch — l'ajouter
-                // ici faisait diverger l'extrapolation du commit, et le compteur
-                // reculait entre deux lectures $FF8205/07/09 encadrant un HBL.
+                // raccourcie) ne fait avancer NI line-offset NI prefetch : sinon
+                // l'extrapolation diverge du commit, et le compteur
+                // recule entre deux lectures $FF8205/07/09 encadrant un HBL.
                 for (int y = lineY; y < laEff; ++y) {
                     const int lb = glue.lineBytes(dispStart + y);
                     const int extra = glue.lineWidthWords() * 2 + glue.scrollAdvance(dispStart + y);
@@ -415,12 +406,11 @@ uint32_t VideoCounter::read(int64_t fc, GlueView& glue, bool lineLenRead) const 
             // [D-RTL] GSTMCU @ 4a6db7cc (transcription du schéma ST-4081) lu par fx68k, compteur
             // relevé tous les 16 cycles de la ligne, 2026-12-12. Hatari part du cycle 0 et retire
             // 2 octets : même valeur pendant la ligne, 2 octets de moins une fois le DE fermé.
-            // L'ancienne version NeoST (ds = displayStartCycle, taille = (End−Start)/2 = 229)
-            // était fausse de 2-4 octets sur les lignes à tricks → le stabilisateur
-            // beam-sync d'Enchanted Land en jeu (poll $8209 sur lignes fullscreen)
-            // se calait −16 cyc vs Hatari (freq 360/368 au lieu de 376/384) → ses
-            // impulsions rataient la fenêtre bordure-droite (372,376] → scroll qui
-            // saute. Trame SANS écriture freq/res → chemin historique inchangé.
+            // Prendre ds = displayStartCycle et taille = (End−Start)/2 = 229 fausse le
+            // compteur de 2-4 octets sur les lignes à tricks : un stabilisateur beam-sync
+            // (poll $8209 sur lignes fullscreen) se cale −16 cyc vs Hatari (freq 360/368
+            // au lieu de 376/384) et ses impulsions ratent la fenêtre bordure-droite (372,376]
+            // (étalon : Enchanted Land en jeu, scroll qui saute).
             int ds = lineStart, lineBytes = bpl;
             bool leftOff = false;
             uint32_t bm = 0;
@@ -438,11 +428,9 @@ uint32_t VideoCounter::read(int64_t fc, GlueView& glue, bool lineLenRead) const 
                     const bool preload = glue.steBorder() || glue.scrollPrefetch();
                     if (leftOff)                       curSize += 26 + (preload ? 2 : 0);
                     // Retrait gauche COURT du STE : +20 o comme les autres masques
-                    // ([D] video.c:1514-1517 @ f0736b24, BORDERBYTES_LEFT_2_STE). Il manquait ici
-                    // alors que glueLineBytes() le crédite déjà — la ligne faisait
-                    // donc 180 o pour l'accumulation inter-lignes mais 160 pour
-                    // l'offset intra-ligne, et la borne de gel LineEndCycle tombait
-                    // 40 cycles trop tôt. Ordre repris d'Hatari : LEFT_OFF garde la
+                    // ([D] video.c:1514-1517 @ f0736b24, BORDERBYTES_LEFT_2_STE), à créditer
+                    // ici comme dans glueLineBytes() (180 o) : sinon la borne de gel
+                    // LineEndCycle tombe 40 cycles trop tôt. Ordre repris d'Hatari : LEFT_OFF garde la
                     // priorité, LEFT_PLUS_2 reste APRÈS les variantes STE.
                     else if (bm & glue::LEFT_OFF_2_STE) curSize += 20 + (preload ? 8 : 0);
                     else if (bm & glue::LEFT_OFF_2_STE_MED) curSize += 20;
@@ -467,9 +455,9 @@ uint32_t VideoCounter::read(int64_t fc, GlueView& glue, bool lineLenRead) const 
                 }
             }
             // Scroll fin STE avec PREFETCH hors trame à tricks : le MMU démarre 16
-            // cycles avant le HDE_On et lit 8 octets de plus (l'ANCRE que mesure la
-            // calibration sync-scroll d'EL — sans ce −16 ses impulsions visaient
-            // ~16 cyc trop tôt et aucun comparateur n'était enjambé).
+            // cycles avant le HDE_On et lit 8 octets de plus (l'ANCRE que mesure une
+            // calibration sync-scroll, étalon Enchanted Land : sans ce −16 ses impulsions
+            // visent ~16 cyc trop tôt et aucun comparateur n'est enjambé).
             if (!haveGlue && !hi
                 && (glue.steBorder() || glue.scrollPrefetch())) { ds -= 16; lineBytes += 8; }
             int Xc = X;
@@ -485,13 +473,12 @@ uint32_t VideoCounter::read(int64_t fc, GlueView& glue, bool lineLenRead) const 
         }
     }
     // RESTART du compteur en fin de trame (Video_RestartVideoCounter, HBL 310/260
-    // cycle 56, ULM DSOTS) : PORTÉ (2026-07-02) — cf. le early-return vc_.restartBase
-    // en tête. Indispensable aux moteurs double-buffer beam-syncés (Enchanted Land
-    // en jeu) : la base du handler VBL est posée APRÈS la ligne 0 → le latch
-    // begin-frame seul renvoyait l'ANCIEN buffer toute la trame et le stabilisateur
-    // ($8209) tournait à vide. ⚠ L'ancienne crainte (« un poll compteur==base sort à
-    // la ligne 310 et bascule 60 Hz à la frontière → géométrie de trame flip ») est
-    // re-testée aux étalons : overscan_top et make_overscan_test restent verts.
+    // cycle 56, ULM DSOTS) : cf. le early-return vc_.restartBase
+    // en tête. Indispensable aux moteurs double-buffer beam-syncés (Enchanted Land en jeu) : la base du
+    // handler VBL est posée APRÈS la ligne 0 → le latch begin-frame seul renverrait
+    // l'ANCIEN buffer toute la trame. ⚠ Risque (« un poll compteur==base sort à
+    // la ligne 310 et bascule 60 Hz à la frontière → géométrie de trame flip ») :
+    // gardé par les étalons overscan_top et make_overscan_test.
     // DIAG (NEOST_VC_TRACE=1) : chaque lecture du compteur vidéo, datée au cycle
     // trame — à diff'er entre builds/против Hatari video_addr (calibrations LX/EL).
     static const bool vcTrace = neost::env::get("NEOST_VC_TRACE") != nullptr;
@@ -507,7 +494,7 @@ uint32_t VideoCounter::read(int64_t fc, GlueView& glue, bool lineLenRead) const 
     return addr & kAddrMask;
 }
 
-// GlueView (A32) : état Glue d'une ligne, et la trace des écritures freq/res.
+// GlueView : état Glue d'une ligne, et la trace des écritures freq/res.
 bool Shifter::lineState(int line, int& displayStartCycle, uint32_t& borderMask) const {
     const GlueLine& L = glue_.lines[static_cast<std::size_t>(line)];
     displayStartCycle = L.displayStartCycle;

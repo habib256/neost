@@ -1,13 +1,7 @@
-// =============================================================================
-//  UiCommon.hpp — briques d'interface partagées entre main.cpp et les pages.
-//
-//  Extrait de main.cpp lors de son découpage : les pictogrammes et le bouton à
-//  icône seule servaient à la fois à la barre de menus, aux fenêtres de débogage
-//  et aux pages de configuration, donc ils ne pouvaient rester `static` dans une
-//  seule TU.
+//  UiCommon.hpp — briques d'interface partagées entre main.cpp et les pages (barre de
+//  menus, fenêtres de débogage, pages de configuration).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 
 // --- Pictogrammes Font Awesome 5 Free Solid (fonts/fa-solid-900.ttf, fusionnés dans

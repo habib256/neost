@@ -1,17 +1,16 @@
-// =============================================================================
 //  Utf8Io.hpp — Ouvrir un fichier de l'hôte par un chemin UTF-8, Windows compris.
 //
 //  Les chemins de NeoST sont des std::string en UTF-8 : c'est ce que donnent
 //  RetroArch (libretro), GLFW et les fichiers de configuration. Sous Windows, les
 //  fonctions « étroites » du CRT (fopen, stat, opendir, mkdir…) et les flux ouverts
 //  par un const char* lisent la page de code ANSI : un dossier accentué ou un nom
-//  non latin y devient introuvable. Le bureau et le headless s'en tiraient par le
-//  manifeste UTF-8 du processus (packaging/windows/neost.rc) ; une DLL chargée par
-//  RetroArch n'a pas ce recours (le manifeste est celui de l'exécutable hôte).
+//  non latin y devient introuvable. Le manifeste UTF-8 du processus
+//  (packaging/windows/neost.rc) ne couvre que le bureau et le headless : une DLL
+//  chargée par RetroArch suit le manifeste de l'exécutable hôte.
 //
 //  Règle : toute ouverture d'un fichier hôte du cœur et du module libretro passe par
 //  ces fonctions. Sous Linux et macOS, elles appellent la fonction POSIX du même nom,
-//  sans conversion : rien n'y change. Sous Windows, elles convertissent en UTF-16
+//  sans conversion. Sous Windows, elles convertissent en UTF-16
 //  (MultiByteToWideChar) et appellent la variante large (_wfopen, wstat, _wopendir…).
 //
 //  std::filesystem : libstdc++ (MinGW, seul compilateur Windows de NeoST et du buildbot
@@ -21,7 +20,6 @@
 //  de la bibliothèque (MSVC lit de l'ANSI).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 
 #include <cstdio>

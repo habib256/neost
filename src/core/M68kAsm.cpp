@@ -11,7 +11,7 @@ namespace neost::m68kasm {
 
 namespace {
 
-// ---- Modes d'adressage --------------------------------------------------------
+// Modes d'adressage
 enum Mode : uint32_t {
     DN = 1, AN = 2, IND = 4, POST = 8, PRE = 16, DISP = 32, IDX = 64,
     ABSW = 128, ABSL = 256, PCD = 512, PCX = 1024, IMM = 2048,
@@ -369,7 +369,7 @@ bool Asm::run(const std::string& raw) {
     auto byteNoAn = [&](const Operand& o) { return !(size == 1 && o.mode == AN && o.special == Special::None)
                                                 ? true : fail("Byte operations cannot use an address register"); };
 
-    // ---- Sans opérande ---------------------------------------------------------
+    // Sans opérande
     static const struct { const char* name; uint16_t op; } kBare[] = {
         {"nop", 0x4E71}, {"rts", 0x4E75}, {"rte", 0x4E73}, {"rtr", 0x4E77}, {"reset", 0x4E70},
         {"trapv", 0x4E76}, {"illegal", 0x4AFC},
@@ -377,7 +377,7 @@ bool Asm::run(const std::string& raw) {
     for (const auto& b : kBare)
         if (mn == b.name) { if (!need(0)) return false; words.push_back(b.op); return true; }
 
-    // ---- Branchements ------------------------------------------------------------
+    // Branchements
     if (branchLike && mn[0] == 'b') {
         if (!need(1)) return false;
         const int cc = mn == "bra" ? 0 : mn == "bsr" ? 1 : ccOf(mn.substr(1));
@@ -418,7 +418,7 @@ bool Asm::run(const std::string& raw) {
         return emit(uint16_t(0x50C0 | ccOf(mn.substr(1)) << 8 | eaField(ops[0])), &ops[0], 0);
     }
 
-    // ---- Un opérande ---------------------------------------------------------------
+    // Un opérande
     if (mn == "trap") {
         if (!need(1) || ops[0].mode != IMM || ops[0].value > 15) return fail("trap expects #0 to #15");
         words.push_back(uint16_t(0x4E40 | ops[0].value));
@@ -460,7 +460,7 @@ bool Asm::run(const std::string& raw) {
         return emit(uint16_t(base | sbits << 6 | eaField(ops[0])), &ops[0], 0);
     }
 
-    // ---- Décalages et rotations ---------------------------------------------------
+    // Décalages et rotations
     static const char* const kShift[] = {"as", "ls", "rox", "ro"};
     for (int type = 0; type < 4; ++type) {
         const std::string t = kShift[type];
@@ -487,7 +487,7 @@ bool Asm::run(const std::string& raw) {
         return true;
     }
 
-    // ---- Deux opérandes ------------------------------------------------------------
+    // Deux opérandes
     if (mn == "moveq") {
         if (!need(2) || ops[0].mode != IMM || ops[1].special != Special::None || ops[1].mode != DN)
             return fail("moveq expects #immediate, Dn");

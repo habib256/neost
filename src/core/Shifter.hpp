@@ -20,7 +20,7 @@
 #include "core/StateArchive.hpp"
 #include "core/Bus.hpp"
 
-// Géométrie verrouillée d'une trame (A32 : sortie du Shifter pour être partagée avec VideoGlue).
+// Géométrie verrouillée d'une trame, partagée avec VideoGlue.
 struct VideoGeometry {
     int cyclesPerLine;    // 512 (50 Hz) / 508 (60 Hz) / 224 (71 Hz mono)
     // [B] STE : ST-4081 rév. A feuille 27, compteur rechargé à 200 en PAL, 250 en NTSC et 12 en mono, puis compté
@@ -29,24 +29,19 @@ struct VideoGeometry {
     int displayLines;     // scanlines affichées (= height) : 200 couleur / 400 mono
     int lineStartCycle;   // début Display-Enable : 56 / 52 / 0
     int lineEndCycle;     // fin Display-Enable (→ rendu de la scanline) : 376 / 372 / 160
-    // Numéro de la PREMIÈRE scanline affichée dans la trame (VDE_On), port des
-    // constantes Hatari VIDEO_START_HBL_* : 63 (50 Hz) / 34 (60 Hz) / 34 (71 Hz).
-    // Avant ce champ, NeoST faisait commencer l'affichage actif à la ligne 0 (pas
-    // de bordure HAUTE dans la timeline) ; aligner sur VDE_On place l'affichage au
-    // bon endroit de la trame (lignes 63..262 en 50 Hz) — prérequis du retrait de
-    // bordures (les manipulations 50/60 Hz se font DANS les bordures haut/bas) et
-    // corrige le décalage dLine du spec512. La fin d'affichage = dispStartLine +
-    // displayLines (VDE_Off : 263 / 234 / 434).
+    // Première scanline affichée de la trame (VDE_On), port des constantes Hatari VIDEO_START_HBL_* :
+    // 63 (50 Hz) / 34 (60 Hz) / 34 (71 Hz). Fin d'affichage = dispStartLine + displayLines
+    // (VDE_Off : 263 / 234 / 434).
     // [B] Monochrome : SM124 Service Manual, châssis MT-9, p. PDF 9 (Timing Chart) : VSYNC 1 ligne,
     // puis 34, 400 et 66 lignes, soit 501 ; ligne de 3 + 25 µs, 224 cycles à 8 MHz, dont 20 µs d'image
     // (160 cycles). L'origine de la ligne 0 par rapport à VSYNC n'y est pas : elle vient d'Hatari (grade D).
     int dispStartLine;
 };
 
-// État de la machine Glue vidéo (A32, 2026-11-11) : écritures freq/res datées de la trame, état
-// par scanline (port SHIFTER_LINE), fenêtre verticale, curseur LIVE et grille réelle des débuts de
-// ligne. Possédé par le Shifter (membre glue_), manipulé par VideoGlue.cpp ; prochain pas : ses
-// méthodes. Les noms courts reprennent ceux d'Hatari quand ils existent (nStartHBL → startHBL).
+// État de la machine Glue vidéo : écritures freq/res datées de la trame, état par scanline (port
+// SHIFTER_LINE), fenêtre verticale, curseur LIVE et grille réelle des débuts de ligne. Possédé par le
+// Shifter (membre glue_), manipulé par VideoGlue.cpp. Les noms courts reprennent ceux d'Hatari quand
+// ils existent (nStartHBL → startHBL).
 class VideoGlue {
 public:
     // Dernier Freq (bit1 de $FF820A) / dernière Res ($FF8260 & 3) VUS par la Glue —
@@ -57,26 +52,19 @@ public:
     // [D] video.c:824-825 @ f0736b24), jamais à beginFrame. −1 = aucune écriture vue.
     int lastFreq = -1;
     int lastRes  = -1;
-    // VDE_On LIVE pour le compteur vidéo $FF8205/07/09 (port du retrait de bordure
-    // HAUTE de Hatari Video_Update_Glue_State / Video_EndHBL). Le compteur d'adresse
-    // n'avance qu'à partir de la 1ʳᵉ ligne AFFICHÉE (VDE_On) ; une bascule 60 Hz dans
-    // la bordure haute (ligne < 63) avance ce VDE_On à 34 (retrait haut), ce qui
-    // fait monter $FF8209 PLUS TÔT. Les boucles d'auto-synchro fullscreen (Cuddly Demo)
-    // sondent $FF8209 et S'EN SERVENT pour se verrouiller : sans VDE_On live, le compteur
-    // ne monte qu'à la ligne 63 (50 Hz) et le verrouillage échoue → flicker. Mis à jour
-    // par recordSyncWrite (écritures freq), lu par videoCounter. 50 Hz normal → reste 63
-    // (zéro régression). Réinitialisé à beginFrame.
+    // VDE_On LIVE pour le compteur vidéo $FF8205/07/09 (port de Hatari Video_Update_Glue_State /
+    // Video_EndHBL) : le compteur n'avance qu'à partir de la 1ʳᵉ ligne AFFICHÉE ; une bascule 60 Hz
+    // dans la bordure haute (ligne < 63) l'avance à 34, et $FF8209 monte PLUS TÔT — les boucles
+    // d'auto-synchro fullscreen (Cuddly Demo) sondent $FF8209 pour se verrouiller. Mis à jour par recordSyncWrite
+    // (écritures freq), lu par videoCounter, réinitialisé à beginFrame. 50 Hz normal : reste 63.
     int liveStartHBL = 63;
-    // Une écriture freq($FF820A)/res($FF8260) datée, pour rejouer la machine Glue
-    // hors-ligne en fin de trame (la timeline live est inchangée → zéro régression).
+    // Une écriture freq($FF820A)/res($FF8260) datée, rejouée hors-ligne en fin de trame.
     struct SyncWrite { int32_t frameCycle; uint8_t val; bool isRes; };
     std::vector<SyncWrite> syncWrites;             // écritures freq/res de la trame
     bool   bordersTrick = false;                   // ≥1 ligne avec une bordure retirée
-    // Moitié LATÉRALE du signal ci-dessus (≥1 ligne affichée dont le DE déborde des
-    // cycles nominaux) — calculée séparément par replayGlue. NON SÉRIALISÉE À DESSEIN :
-    // entièrement re-dérivée à chaque finishFrame, elle ne pilote que le CADRAGE de
-    // l'interface. La sérialiser imposerait un bump du format de save-state pour un
-    // champ cosmétique dont la valeur est reconstruite à la trame suivante.
+    // Moitié LATÉRALE du signal ci-dessus (≥1 ligne affichée dont le DE déborde des cycles
+    // nominaux), calculée par replayGlue. NON SÉRIALISÉE À DESSEIN : re-dérivée à chaque
+    // finishFrame, elle ne pilote que le CADRAGE de l'interface.
     bool   sideTrick = false;
     int    sideTrickLines = 0;                     // NOMBRE de lignes élargies (cf. sideTrick)
     // État d'affichage d'UNE scanline, port de Hatari SHIFTER_LINE. Calculé par le
@@ -133,8 +121,8 @@ public:
     // prennent entre deux trames (beginFrame remet liveLine et preStartLine à −1).
     GlueLine    preStart{ -1, 0, 0, 0 };
     int         preStartLine = -1;
-    // --- Ce que la Glue sait de la trame et de la machine (A32, 2026-11-11) : posé par le Shifter
-    // à chaque verrou de trame (Shifter::syncGlueFrame), jamais lu ailleurs que dans ses méthodes.
+    // --- Ce que la Glue sait de la trame et de la machine : posé par le Shifter à chaque verrou de
+    // trame (Shifter::syncGlueFrame), jamais lu ailleurs que dans ses méthodes.
     enum : int { kLow = 0, kMedium = 1, kHigh = 2 };
     struct Frame {
         int           mode     = kLow;       // résolution verrouillée de la trame (0/1/2)
@@ -164,11 +152,10 @@ public:
     void updateGlueRes(int line, int lineCycles, int prevRes, int newRes);
     // Hardscroll 4 px « LO/MED/LO » : remplit phaseEvents (cf. VideoGlue.cpp).
     void detectPhaseScroll(int line, int lineCycles, int32_t frameCycle, int prevRes, int newRes);
-    // Machine Glue LIVE : curseur incrémental qui fait tourner startHBL/updateGlueState
-    // AU FIL de la trame (mêmes structures que replayGlue, qui ré-écrase tout en fin de
-    // trame). Permet à videoCounter() de refléter EN DIRECT la fenêtre DE réelle de la
-    // ligne courante (bascules 60/50 mi-ligne : right-2, stop, retraits) — c'est ce que
-    // mesurent les routines de calibration fullscreen (Enchanted Land) sur $FF8209.
+    // Machine Glue LIVE : curseur incrémental qui fait tourner startHBL/updateGlueState AU FIL de la
+    // trame (mêmes structures que replayGlue, qui ré-écrase tout en fin de trame) : videoCounter()
+    // reflète EN DIRECT la fenêtre DE réelle de la ligne courante (bascules 60/50 mi-ligne : right-2,
+    // stop, retraits), que mesurent les routines de calibration fullscreen (Enchanted Land) sur $FF8209.
     void liveGlueCatchUp(int targetLine);
     void updateLiveStartHBL(int32_t frameCycle, bool isRes, uint8_t val);
     // La scanline est-elle AFFICHÉE (Display-Enable vertical) d'après la machine
@@ -187,9 +174,9 @@ public:
 
 };
 
-// Ce que le compteur vidéo lit de la Glue et du faisceau (A32, 2026-11-11). Le Shifter l'implémente ;
-// le VIDEL du Falcon et la vidéo du TT, qui n'ont pas de Glue ST, en fourniront la leur. Valeurs
-// simples seulement : aucun type interne du Shifter ne traverse l'interface.
+// Ce que le compteur vidéo lit de la Glue et du faisceau. Le Shifter l'implémente ; le VIDEL du
+// Falcon et la vidéo du TT n'ont pas de Glue ST. Valeurs simples seulement : aucun type interne du
+// Shifter ne traverse l'interface.
 class GlueView {
 public:
     struct Frame { int cyclesPerLine; int displayLines; int lineStartCycle; bool hi; };
@@ -216,8 +203,8 @@ protected:
     ~GlueView() = default;
 };
 
-// État du compteur vidéo ($FF8205/07/09), lu et avancé par VideoCounter.cpp (A32). Premier pas vers un objet
-// à part entière : les méthodes restent sur Shifter, car elles lisent la machine Glue et le faisceau.
+// État du compteur vidéo ($FF8205/07/09), lu et avancé par VideoCounter.cpp. Les méthodes restent
+// sur Shifter, car elles lisent la machine Glue et le faisceau.
 struct VideoCounter {
     uint32_t frameBase = 0;       // base latchée au début de trame (lecture bordure haute)
     uint32_t lineBase  = 0;       // adresse de début de la PROCHAINE ligne active à rendre
@@ -235,10 +222,9 @@ struct VideoCounter {
     std::array<Splice, kMaxSplices> splices{};
     uint8_t  spliceCount   = 0;
 
-    // --- Écritures (A32, 2026-11-11) : SEULES ces méthodes modifient l'état ci-dessus. Les
-    // calculs qui dépendent de la Glue et du faisceau (octets lus par ligne, position, fenêtre
-    // verticale) restent au Shifter, qui passe des valeurs : ces signatures dessinent
-    // l'interface vers la Glue que le VIDEL et la vidéo du TT réutiliseront.
+    // --- Écritures : SEULES ces méthodes modifient l'état ci-dessus. Les calculs qui dépendent de la
+    // Glue et du faisceau (octets lus par ligne, position, fenêtre verticale) restent au Shifter, qui
+    // passe des valeurs.
     // Le compteur matériel n'a que A1..A21 ([B] STE : ST-4081 feuille 15, PF010 à PF059 ; ST : [D] video.c:4423 @ f0736b24 « pVideoRaster & VideoMask »).
     static constexpr uint32_t kAddrMask = 0x3FFFFFu;
     enum class WriteMode { Immediate, DelayedAbsolute, DelayedRelative };
@@ -340,12 +326,10 @@ public:
     void beginFrame();
     void renderLine(int y);
 
-    // Fin de trame : si une image Spectrum 512 / du color-cycling a été détecté
-    // (palette réécrite intra-ligne, cf. recordColorWrite), re-rend TOUTES les
-    // lignes affichées avec une palette qui change AU CYCLE de chaque écriture
-    // (port du modèle Hatari spec512.c → jusqu'à 512 couleurs). Sinon ne fait
-    // rien : le rendu ligne-à-ligne (palette figée par ligne) suffit et reste
-    // strictement inchangé (zéro régression hors spec512).
+    // Fin de trame : si une image Spectrum 512 ou du color-cycling a été détecté (palette réécrite
+    // intra-ligne, cf. recordColorWrite), re-rend TOUTES les lignes affichées avec une palette qui
+    // change AU CYCLE de chaque écriture (port du modèle Hatari spec512.c → jusqu'à 512 couleurs).
+    // Sinon ne fait rien : le rendu ligne-à-ligne (palette figée par ligne) suffit.
     void finishFrame();
     // Commit des scanlines TERMINÉES, appelé au HBL de chaque ligne (port de
     // l'appel Video_EndHBL du handler HBL d'Hatari, [D] video.c:3337 @ f0736b24) : la capture
@@ -366,12 +350,10 @@ public:
     // Détail et preuves : Shifter.cpp.
     void resetGlue(bool mono);
 
-    // Auto-test DÉTERMINISTE de la machine Glue (chemin STF) : injecte des écritures
-    // freq/res synthétiques à des cycles EXACTS et vérifie l'état d'affichage résultant
-    // (DisplayStartCycle/EndCycle/BorderMask, nStartHBL/nEndHBL) contre les valeurs
-    // documentées d'Hatari (Video_Update_Glue_State). Valide les retraits gauche/droite/
-    // haut/bas sans dépendre du timing CPU (≠ test 68k cycle-exact). Renvoie true si OK ;
-    // détaille les échecs sur stderr. Appelé par neost-headless --glue-selftest.
+    // Auto-test DÉTERMINISTE de la machine Glue (chemin STF) : écritures freq/res synthétiques à des
+    // cycles EXACTS, état d'affichage (DisplayStartCycle/EndCycle/BorderMask, nStartHBL/nEndHBL)
+    // comparé aux valeurs d'Hatari (Video_Update_Glue_State), sans dépendre du timing CPU. Renvoie
+    // true si OK ; détaille les échecs sur stderr. Appelé par neost-headless --glue-selftest.
     bool glueSelfTest();
     // Banc de la machine GLUE (tools/glue_bare_bench.cpp) : rejoue des écritures {ligne, cycle,
     // résolution ?, valeur} sur une trame basse résolution 50 Hz, puis lit une ligne.
@@ -386,20 +368,16 @@ public:
     void glueBenchReplay(const std::vector<std::array<int, 4>>& writes, uint8_t sync = 0x02);
     GlueProbe glueBenchLine(int line) const;
 
-    // NEOST_LINELEN : l'UNIQUE lecteur du verrou « longueurs de ligne par-ligne »
-    // côté Machine (défaut ON, =0 pour l'A/B). L'attribution expérimentale côté
-    // Shifter vit sur SON verrou (NEOST_LINELEN_ATTR, ON depuis le 2026-09-01) — l'historique du défaut
-    // divergent et le segfault qui ont motivé la séparation : définition (A16).
+    // NEOST_LINELEN : l'UNIQUE lecteur du verrou « longueurs de ligne par-ligne » côté Machine
+    // (défaut ON, =0 pour l'A/B). L'attribution côté Shifter vit sur SON verrou (NEOST_LINELEN_ATTR,
+    // ON par défaut) : cf. la définition.
     static bool lineLenEnv();
 
-    // Auto-test DÉTERMINISTE du re-rendu Spectrum 512 (palette intra-ligne). Sans
-    // boot ni oracle : remplit une RAM vidéo synthétique (tous pixels = index 1),
-    // injecte des écritures palette DATÉES au cycle sur l'index 1, force le rendu
-    // spec512 (finishFrame) et vérifie OCTET-EXACT la couleur de chaque pixel contre
-    // le modèle attendu (position de bascule = f(kSpec512AlignCyc, géométrie)). Toute
-    // dérive de l'alignement palette↔pixel (la cause classique du « scramble spec512 »)
-    // décale les frontières et fait échouer le test. Renvoie true si OK ; détaille les
-    // échecs sur stderr. Appelé par neost-headless --spec512-selftest.
+    // Auto-test DÉTERMINISTE du re-rendu Spectrum 512, sans boot ni oracle : RAM vidéo synthétique
+    // (tous pixels = index 1), écritures palette DATÉES au cycle sur l'index 1, rendu spec512 forcé
+    // (finishFrame), puis couleur de chaque pixel comparée OCTET-EXACT au modèle (position de bascule
+    // = f(kSpec512AlignCyc, géométrie)) : toute dérive de l'alignement palette↔pixel fait échouer.
+    // Renvoie true si OK ; détaille les échecs sur stderr. Appelé par neost-headless --spec512-selftest.
     bool spec512SelfTest();
 
     // Horloge « live » = cycle EXACT dans la trame (delta intra-quantum CPU inclus)
@@ -415,16 +393,14 @@ public:
     using Geometry = VideoGeometry;                 // cf. VideoGeometry (A32 : partagé avec VideoGlue)
     // Géométrie de la trame VERROUILLÉE (cf. frameMode_/frameSync_, posés par beginFrame).
     Geometry geometry() const;
-    // Longueur par défaut de la ligne qui COMMENCE d'après la FRÉQUENCE live ($FF820A
-    // bit 1 : 512 / 508), lue par Machine::onHbl à chaque HBL indépendamment du verrou de
-    // trame (≙ Hatari Video_StartHBL pour la fréquence ; mux de rechargement du compteur
-    // hsc du GST MCU). La RÉSOLUTION n'entre pas ici : l'événement HBL de NeoST tombe
-    // quelques cycles après le début de la ligne, quand une démo plein écran est encore
-    // dans son impulsion hi-res de retrait de bordure gauche (504→8) — lire 224 à cet
-    // instant raccourcissait des lignes que le GLUE (décision au rechargement, ~56)
-    // garde pleines (Cuddly : 11 trames d'avance). La résolution vient donc du VERROU de
-    // trame (frameMode_ : trame mono = 224) ; les lignes 224 isolées restent décidées par
-    // les Freq_match 71 Hz du Glue (re-pose du HBL) et setHblShorten.
+    // Longueur par défaut de la ligne qui COMMENCE d'après la FRÉQUENCE live ($FF820A bit 1 :
+    // 512 / 508), lue par Machine::onHbl à chaque HBL indépendamment du verrou de trame (≙ Hatari
+    // Video_StartHBL pour la fréquence ; mux de rechargement du compteur hsc du GST MCU). La
+    // RÉSOLUTION n'entre PAS ici : l'événement HBL de NeoST tombe quelques cycles après le début de
+    // la ligne, quand une démo plein écran est encore dans son impulsion hi-res de retrait de bordure
+    // gauche (504→8) — y lire 224 raccourcirait des lignes que le GLUE (décision au rechargement, ~56)
+    // garde pleines (Cuddly : 11 trames d'avance). Elle vient du VERROU de trame (frameMode_ : trame mono = 224) ; les lignes 224
+    // isolées restent décidées par les Freq_match 71 Hz du Glue (re-pose du HBL) et setHblShorten.
     int liveLineLength() const {
         if (nativeTiming()) return geometry().cyclesPerLine;
         return ((static_cast<int>(frameMode_) & 3) == 2) ? 224 : (sync & 0x02) ? 512 : 508;
@@ -456,7 +432,7 @@ public:
     int videlRowUnits() const { return !ttFrame_ && hasNativeFrame() ? nativeVidelRowUnits_ : 0; }
     // Lignes rendues par le chemin raster programmé par Machine.
     int rasterLines() const { return nativeTiming() ? ttGeometry_.displayLines : curAH_; }
-    // État du Falcon (lot K) : trame du VIDEL côté Shifter (géométrie verrouillée, cadence),
+    // État du Falcon : trame du VIDEL côté Shifter (géométrie verrouillée, cadence),
     // après le VIDEL lui-même (Bus::serializeFalcon), dont l'image redevient celle affichée.
     void serializeVidelFrame(StateArchive& ar, bool hasPixelUnits);
     void serializeCounterWrites(StateArchive& ar) {   // format v94
@@ -491,13 +467,11 @@ public:
     // raster posé dans la bordure ou au HBL ne compte pas. Lecture seule (débogueur :
     // image montrée à l'arrêt) ; faux pour le TT et le VIDEL.
     bool paletteChangedMidLine() const;
-    // Zone affichée par la Glue LIVE en coordonnées buffer (kiosk overscan).
-    // En mode standard : == activeTop()/activeHeight(). En overscan haut (EL, LX…) :
-    // glue_.startHBL < 63 → liveTop() < activeTop(), liveHeight() > activeHeight().
-    // Les lignes basses vides (glue_.blankLines) sont incluses dans liveHeight().
-    // 63 serait le début d'affichage 50 Hz seulement : en 60 Hz il vaut 34, et coder
-    // la valeur PAL en dur faisait rendre 0 sur une trame 60 Hz à bordure retirée —
-    // le cadrage kiosk en concluait alors qu'aucune bordure basse n'était ouverte.
+    // Zone affichée par la Glue LIVE en coordonnées buffer (kiosk overscan). Standard :
+    // == activeTop()/activeHeight(). Overscan haut : glue_.startHBL < 63 → liveTop() < activeTop(),
+    // liveHeight() > activeHeight() ; les lignes basses vides (glue_.blankLines) sont incluses.
+    // Le début d'affichage vient de geometry().dispStartLine (63 en 50 Hz, 34 en 60 Hz), jamais d'un
+    // 63 en dur : une trame 60 Hz à bordure retirée rendrait 0.
     int liveTop() const {
         return std::max(0, activeY_ + (glue_.vdeOn - geometry().dispStartLine));
     }
@@ -505,12 +479,9 @@ public:
         const int lt = liveTop();
         return std::min(curH_ - lt, (glue_.vdeOff + glue_.blankLines) - glue_.vdeOn);
     }
-    // Snapshot de l'état Glue de la DERNIÈRE trame RENDUE (capturé en fin de
-    // finishFrame, après replayGlue). Stable entre trames : les valeurs ne sont pas
-    // écrasées par beginFrame_() du cycle suivant, contrairement à glue_.startHBL /
-    // glue_.endHBL qui sont resettés à chaque début de trame. Le zoom kiosk DOIT
-    // utiliser ces accesseurs (et non liveTop/liveHeight) pour éviter de lire l'état
-    // de début de trame N+1 au lieu de fin de trame N.
+    // Snapshot de l'état Glue de la DERNIÈRE trame RENDUE (fin de finishFrame, après replayGlue),
+    // non écrasé par beginFrame_(). Le zoom kiosk DOIT utiliser ces accesseurs (et non
+    // liveTop/liveHeight), sinon il lit l'état de début de trame N+1 au lieu de fin de trame N.
     int snapLiveTop() const {
         if (hasNativeFrame()) return 0;
         return std::max(0, activeY_ + (glue_.snapStart - geometry().dispStartLine));
@@ -521,10 +492,9 @@ public:
         return std::min(curH_ - lt, (glue_.snapEnd + glue_.snapBlankLines) - glue_.snapStart);
     }
     bool snapBordersOpen() const { return !hasNativeFrame() && (glue_.snapBordersTrick || glue_.snapVOverscan != 0); }
-    // Les DEUX MOITIÉS du signal ci-dessus, séparément. Le cadrage adaptatif en a
-    // besoin : une bordure LATÉRALE retirée étend l'image en LARGEUR, une bordure
-    // haute/basse en HAUTEUR — et les confondre élargit à 416 px une image qui n'en
-    // occupe que 320 (cf. core/Framing.cpp, chantier Enchanted Land du 2026-09-02).
+    // Les DEUX MOITIÉS du signal ci-dessus : une bordure LATÉRALE retirée étend l'image en LARGEUR,
+    // une bordure haute/basse en HAUTEUR ; les confondre élargit à 416 px une image qui n'en occupe
+    // que 320 (cf. core/Framing.cpp).
     bool snapSideBordersOpen() const { return !hasNativeFrame() && glue_.snapSideTrick; }
     // Nombre de lignes AFFICHÉES dont le DE déborde des cycles nominaux — la moitié
     // LATÉRALE du trick, en proportion et non en booléen (cf. Framing.cpp).
@@ -586,7 +556,6 @@ public:
     // début (`startOfLine`). Les positions Display-Enable dépendent de la résolution
     // (haute = 71 Hz) et, en basse/moyenne, de la fréquence 50/60 Hz ($FF820A bit1).
     // Constantes de `extern/hatari/src/includes/video.h` (LINE_START/END_CYCLE_*).
-    // Remplace l'ancienne position figée au cycle 400 (≙ 50 Hz / fin de ligne seule).
     int timerBLinePos(bool startOfLine) const {
         if (nativeTiming()) return startOfLine ? ttGeometry_.lineStartCycle : ttGeometry_.lineEndCycle;
         constexpr int kOffset = 24;          // TIMERB_VIDEO_CYCLE_OFFSET
@@ -597,15 +566,13 @@ public:
         return de + kOffset;
     }
 
-    // Position du tic Timer B pour UNE ligne donnée, DE réel de la ligne compris —
-    // port de `Video_TimerB_GetPosFromDE` appliqué à `ShifterLines[n]` : sur une
-    // trame à tricks, le DE de la ligne vient de la machine Glue (retrait droit →
-    // DE_end 462 → tic à ~488, etc.). Hatari REPROGRAMME l'interruption TB à chaque
-    // écriture qui change le DE ([D] video.c:2906 @ f0736b24) ; côté NeoST, Machine::onTimerB
-    // re-vérifie cette position au callback et se replanifie si elle a reculé.
-    // Chantier Closure (docs/CLOSURE_CHANTIER.md) : la démo CHRONOMÈTRE les tics TB
-    // de lignes sondées une à une — position globale seule = mesure hors barème.
-    // Hors trame à écritures freq/res : le défaut global historique (zéro régression).
+    // Position du tic Timer B pour UNE ligne donnée, DE réel de la ligne compris — port de
+    // `Video_TimerB_GetPosFromDE` appliqué à `ShifterLines[n]` : sur une trame à tricks, le DE de la
+    // ligne vient de la machine Glue (retrait droit → DE_end 462 → tic à ~488, etc.). Hatari
+    // REPROGRAMME l'interruption TB à chaque écriture qui change le DE ([D] video.c:2906 @ f0736b24) ;
+    // ici Machine::onTimerB re-vérifie cette position au callback et se replanifie si elle a reculé
+    // (docs/CLOSURE_CHANTIER.md : Closure CHRONOMÈTRE les tics TB de lignes sondées une à une).
+    // Hors trame à écritures freq/res : le défaut global.
     int timerBPosForLine(int line, bool startOfLine);   // implémentation : Shifter.cpp
     int64_t timerBFrameCycleForLine(int line, bool startOfLine);   // grille RÉELLE ; -1 = indispo
 
@@ -675,19 +642,14 @@ private:
             && (bus_.machine == MachineType::St || bus_.machine == MachineType::Ste);
     }
     void resizeFor(Mode m);                       // ajuste le buffer si la rés. change
-    // A32 : NON const. Elle l'était, et se rattrapait avec quatre `const_cast`
-    // pour appeler liveGlueCatchUp — une méthode qui AVANCE la machine Glue.
-    // Un « const » qui ment coûte plus cher qu'il ne rapporte : le seul appelant
-    // est Shifter::read8, qui n'est pas const non plus.
+    // NON const : elle AVANCE la machine Glue (liveGlueCatchUp).
     uint32_t videoCounter();                      // adresse vidéo courante ($FF8205/07/09)
 
     // --- Compteur vidéo MATÉRIALISÉ (port pVideoRaster d'Hatari, video.c) --------
-    // Le compteur n'est plus purement analytique (base + y×stride) : il est LATCHÉ
-    // depuis $FF8201/03 au début de trame (≙ Video_ClearOnVBL → RestartVideoCounter)
-    // puis AVANCE d'un stride à chaque fin de ligne active (endVideoLine, ≙ fin de
-    // Video_CopyScreenLine). Conséquences fidèles au matériel : une écriture de la
-    // BASE en cours de trame ne s'applique qu'à la trame suivante ; les écritures du
-    // COMPTEUR $FF8205/07/09 (STE) et les changements LINEWIDTH/HSCROLL différés
+    // LATCHÉ depuis $FF8201/03 au début de trame (≙ Video_ClearOnVBL → RestartVideoCounter), il
+    // AVANCE d'un stride à chaque fin de ligne active (endVideoLine, ≙ fin de Video_CopyScreenLine).
+    // Une écriture de la BASE en cours de trame ne s'applique donc qu'à la trame suivante ; les
+    // écritures du COMPTEUR $FF8205/07/09 (STE) et les changements LINEWIDTH/HSCROLL différés
     // s'accumulent ligne à ligne au lieu de rétro-s'appliquer.
     VideoCounter vc_;
     // Écritures STE différées, appliquées en fin de ligne (port video.c : NewHWScrollCount,
@@ -695,27 +657,23 @@ private:
     int      newHwScrollCount_   = -1;
     bool     newHwScrollPrefetch_ = false;
     int      newLineWidth_       = -1;
-    // RESTART du compteur en fin de trame (port Video_RestartVideoCounter : ligne
-    // 310/260, cycle 56 [+4 STE], AVANT le VBL) : base RE-LATCHÉE depuis $FF8201/03
-    // à cet instant. −1 = pas (encore) redémarré cette trame. Les lectures
-    // $FF8205/07/09 des lignes ≥ ligne de restart renvoient CETTE base (compteur
-    // rechargé, figé jusqu'au DE de la trame suivante) ; beginFrame la reprend comme
-    // vc_.frameBase. C'est CE relatch (pas le début de trame) que sondent les moteurs
-    // double-buffer beam-syncés (Enchanted Land en jeu : le stabilisateur lit $8209
-    // et doit voir la base posée par le handler VBL, écrite APRÈS la ligne 0 NeoST).
+    // RESTART du compteur en fin de trame (port Video_RestartVideoCounter : ligne 310/260, cycle 56
+    // [+4 STE], AVANT le VBL) : base RE-LATCHÉE depuis $FF8201/03 à cet instant ; −1 = pas (encore)
+    // redémarré cette trame. Les lectures $FF8205/07/09 des lignes ≥ ligne de restart renvoient
+    // CETTE base (compteur rechargé, figé jusqu'au DE de la trame suivante) ; beginFrame la reprend
+    // comme vc_.frameBase. C'est CE relatch, et non le début de trame, que sondent les moteurs
+    // double-buffer synchronisés au faisceau (Enchanted Land en jeu) : le stabilisateur lit $8209 et doit voir la base posée
+    // par le handler VBL, écrite APRÈS la ligne 0 de NeoST.
     // Fin de ligne active (≙ fin de Video_CopyScreenLine) : avance vc_.lineBase du
     // stride (+2 si scroll fin = prefetch d'un mot), applique l'offset compteur
     // différé puis les valeurs HSCROLL/LINEWIDTH en attente. Appelée par renderLine.
     void endVideoLine();
     void commitLinesBeforeBeam();
-    // --- Capture PAR LIGNE des octets lus par le shifter (esprit Video_CopyScreenLine
-    // d'Hatari : la RAM vidéo est échantillonnée AU FIL DU FAISCEAU, ligne par ligne,
-    // jamais en fin de trame). Indispensable aux moteurs à UN buffer qui dessinent
-    // puis effacent un sprite EN COURSE avec le faisceau (robot du menu Cuddly) :
-    // en fin de trame le sprite n'est déjà plus en RAM, seul l'échantillon daté le
-    // voit. Remplie par endVideoLine (commit de la ligne) ; consommée par
-    // renderGlueFrame à la place d'une relecture RAM. Indexée par SCANLINE absolue ;
-    // len 0 = pas de capture (repli : relecture RAM, comportement historique).
+    // --- Capture PAR LIGNE des octets lus par le shifter (esprit Video_CopyScreenLine d'Hatari) :
+    // la RAM vidéo est échantillonnée AU FIL DU FAISCEAU, jamais en fin de trame — un moteur à UN
+    // buffer dessine puis efface un sprite en course avec le faisceau (robot du menu Cuddly), et seul l'échantillon daté le
+    // voit. Remplie par endVideoLine (commit de la ligne), consommée par renderGlueFrame à la place
+    // d'une relecture RAM. Indexée par SCANLINE absolue ; len 0 = pas de capture (repli : RAM).
     // Largeur RÉELLE du compteur/de la base vidéo : 22 bits (A1..A21, 4 Mo) sur
     // TOUTES les machines émulées — ST, Mega ST, STE, Mega STE plafonnent à 4 Mo et
     // leur MMU n'a pas de lignes d'adresse au-delà ($FF8201/$FF8205 n'ont que 6 bits
@@ -729,12 +687,10 @@ private:
     static constexpr uint32_t kVideoAddrMask = VideoCounter::kAddrMask;
     static constexpr uint32_t kTtVideoAddrMask = 0xFFFFF8u;
     static constexpr int kLineSnapBytes = 256;   // ≥ kSnapLead + 230 (LEFT+RIGHT_OFF) + marge décodage
-    // Marge de TÊTE de chaque slot de capture : les octets [base−kSnapLead, base)
-    // précèdent la base de ligne — nécessaires quand l'offset source d'une ligne
-    // est NÉGATIF (scroll hard 1 px / stab med, cf. renderGlueFrame : srcOff −2).
-    // Sans elle, le repli RAM fin-de-trame ré-introduisait l'artefact « dessin en
-    // course avec le faisceau » (logo d'intro de Closure : effacé en fin de trame
-    // → écran noir).
+    // Marge de TÊTE de chaque slot de capture : les octets [base−kSnapLead, base) précèdent la base
+    // de ligne, nécessaires quand l'offset source d'une ligne est NÉGATIF (scroll hard 1 px / stab
+    // med, cf. renderGlueFrame : srcOff −2). Sans elle, le repli RAM de fin de trame relit un dessin
+    // fait en course avec le faisceau et déjà effacé (logo d'intro de Closure : écran noir).
     static constexpr int kSnapLead = 12;
     std::vector<uint8_t>  lineSnap_;             // [scanline * kLineSnapBytes]
     std::vector<uint16_t> lineSnapLen_;          // octets valides par scanline
@@ -749,11 +705,7 @@ private:
     int  commitAnchor_ = -1;
 
 public:
-    // La scanline est-elle AFFICHÉE (Display-Enable vertical) d'après la machine
-    // Glue LIVE ? Fenêtre nominale [VDE_On, VDE_Off) sans écriture freq/res ; avec
-    // tricks, glue_.startHBL/glue_.endHBL + NO_DE par ligne (avance liveGlueCatchUp).
-    // Pilote les tics Timer B event-count (Machine::onTimerB), comme Hatari
-    // Video_AddInterruptTimerB recalculé par ligne.
+    // Ligne AFFICHÉE d'après la Glue LIVE (cf. VideoGlue::liveLineDisplayed), le VIDEL ou la grille du TT.
     bool liveLineDisplayed(int line) {
         if (videlGrid()) return bus_.videl().lineCounted(line);   // Falcon : VDB/VDE et doublement en direct
         return nativeTiming() ? line >= ttGeometry_.dispStartLine &&
@@ -843,14 +795,11 @@ private:
     // Le Shifter est-il resté arrêté sur TOUTE la fenêtre DE de la scanline sl ?
     bool lineStoppedOver(int sl) const;
 
-    // Wait state de bus 4 cycles (port LIVE de Hatari M68000_SyncCpuBus) : appelé AU
-    // DÉBUT d'un accès CPU à un registre couleur ($FF8240-5F) / résolution ($FF8260) /
-    // scroll fin ($FF8264/65) du Shifter. Aligne l'accès sur la frontière de bus 4
-    // cycles en faisant patienter le CPU (cf. Cpu68k::addBusWaitCycles) → l'écriture
-    // palette suivante est datée au cycle ALIGNÉ (recordColorWrite), exactement comme le
-    // faisait l'ancien recalage HORS-LIGNE (applyShifterBusAlignment, désormais no-op car
-    // les cycles enregistrés sont déjà alignés). Indispensable au timing cycle-exact des
-    // démos (spec512, boucles d'auto-synchro fullscreen).
+    // Wait state de bus 4 cycles (port LIVE de Hatari M68000_SyncCpuBus) : appelé AU DÉBUT d'un accès
+    // CPU à un registre couleur ($FF8240-5F), résolution ($FF8260) ou scroll fin ($FF8264/65) du
+    // Shifter. Aligne l'accès sur la frontière de bus 4 cycles en faisant patienter le CPU (cf.
+    // Cpu68k::addBusWaitCycles) : l'écriture palette suivante est datée au cycle ALIGNÉ
+    // (recordColorWrite), ce qui rend no-op le recalage HORS-LIGNE applyShifterBusAlignment.
     void syncCpuBus();
     void write8Impl(uint32_t addr, uint8_t v);
     void logWrite(uint32_t addr, uint8_t v);
@@ -958,15 +907,12 @@ private:
         return bus_.ramCycleRead16(addr);
     }
 
-    // Aligne les écritures palette sur la frontière de bus 4 cycles du shifter et
-    // propage les wait states (port HORS-LIGNE de Hatari M68000_SyncCpuBus). Les
-    // registres couleur/résolution ne s'accèdent que tous les 4 cycles : une écriture
-    // qui tombe à un cycle non multiple de 4 fait attendre le CPU (4-(cyc&3)) cycles,
-    // ce qui DÉCALE toutes les écritures suivantes (le CPU est gelé). Moira est un
-    // 68000 PUR (pas de wait states) → sans ce modèle la boucle spec512 (24× move.l
-    // + dbra = 510 cyc/ligne) dérive de ~2 cyc/ligne ; avec, elle tient les 512 cyc/
-    // ligne du matériel (dérive nulle). Rejoué offline sur colorWrites_ (timeline live
-    // INCHANGÉE = zéro régression). Voir CHANGELOG « spec512 ».
+    // Aligne les écritures palette sur la frontière de bus 4 cycles du shifter et propage les wait
+    // states (port HORS-LIGNE de Hatari M68000_SyncCpuBus). Les registres couleur/résolution ne
+    // s'accèdent que tous les 4 cycles : une écriture à un cycle non multiple de 4 fait attendre le
+    // CPU (4-(cyc&3)) cycles, ce qui DÉCALE toutes les suivantes. Moira est un 68000 PUR (pas de wait
+    // states) : sans ce modèle la boucle spec512 (24× move.l + dbra = 510 cyc/ligne) dérive de
+    // ~2 cyc/ligne ; avec, elle tient les 512 cyc/ligne du matériel. Rejoué sur colorWrites_.
     void applyShifterBusAlignment();
 
     // Géométrie (cycles/ligne, lignes/trame, DE) pour une résolution + fréquence
@@ -979,11 +925,8 @@ private:
     }
 
     // --- Bordures (overscan) — port des dimensions visibles Hatari (conv_st.h) ----
-    // Buffer basse rés couleur = 48+320+48 px × (29 ou 38)+200+47 lignes,
-    // l'écran actif 320×200 centré (bordures = couleur registre 0). Phase 1 :
-    // bordures VISIBLES, sans encore les tricks de RETRAIT (50/60 Hz, hi/lo res) —
-    // ceux-ci élargiront la fenêtre d'affichage par ligne (cf. TODO §Vidéo bordures).
-    // Médium/mono restent sans bordure pour l'instant (rares en démo / spec512 = low).
+    // Buffer basse rés couleur = 48+320+48 px × (29 ou 38)+200+47 lignes, l'écran actif 320×200
+    // centré (bordures = couleur registre 0). Médium et mono restent sans bordure.
     static constexpr int kBorderLeftPx   = 48;
     static constexpr int kBorderRightPx  = 48;
     static constexpr int kBorderTopLines = 29;    // OVERSCAN_TOP
@@ -1004,7 +947,7 @@ private:
     void serializeTtVideo(StateArchive& ar);
     uint32_t ttVideoCounter(int64_t frameCycle) const;
     bool ttFrame_ = false;
-    // Falcon : trame du VIDEL (lot A). La géométrie (ttGeometry_, partagée avec le TT) vient
+    // Falcon : trame du VIDEL. La géométrie (ttGeometry_, partagée avec le TT) vient
     // des registres du VIDEL ; videlCadence_ faux = registres incohérents, repli sur une
     // trame ST et image rendue en fin de trame.
     bool videlFrame_ = false;
@@ -1062,12 +1005,9 @@ public:
         ar(sync);
         // Registres STE ($FF8264/65, $FF820F)
         ar(hwScrollCount);
-        // Le scroll fin STE est un compteur 4 bits : le chemin MMIO le masque
-        // toujours `& 0x0F` ($FF8264/65, Shifter.cpp). Il sert d'OFFSET de lecture
-        // `idx[c + hwScrollCount]` dans renderLine (tampon de pile de 660 o) : un
-        // .state forgé (CRC valide, cf. campagne de durcissement) posant
-        // hwScrollCount=255 provoquerait une lecture hors pile de ~234 o (fuite
-        // d'info / crash). On revalide donc l'invariant matériel au chargement.
+        // Compteur 4 bits, toujours masqué `& 0x0F` par le chemin MMIO ($FF8264/65). Il sert d'OFFSET de
+        // lecture `idx[c + hwScrollCount]` dans renderLine (tampon de pile de 660 o) : un .state forgé
+        // à 255 lirait ~234 o hors pile. L'invariant matériel est donc revalidé au chargement.
         ar.check(hwScrollCount < 16);
         ar(hwScrollPrefetch);
         ar(lineWidth);
@@ -1168,17 +1108,13 @@ public:
         ar(glue_.hblPos);
         ar(glue_.cyclesLine);
         ar.podVec(glue_.lineStart);  // std::vector<int64_t>
-        // Invariant : glue_.lineStart est TOUJOURS assigné à glue_.lines.size().
-        // Tenu aux DEUX sites qui dimensionnent glue_.lines : beginFrame (assign) et
-        // replayGlue (resize — A16b, 2026-08-28). replayGlue ne le tenait PAS : le
-        // glue-selftest, qui l'appelle sans beginFrame, déréférençait un vecteur vide
-        // (SIGSEGV), et une trame dont lpf change en cours de route lisait hors du tas
-        // en silence. L'auto-test `glue_selftest_attr` (etalons.json) garde le cas.
-        // liveGlueCatchUp indexe glue_.lineStart[wl]/[glue_.liveLine] (VideoGlue.cpp:116,
-        // 120,123,160) où wl ≤ glue_.liveLine < glue_.lines.size() — SANS garde de lecture
-        // (seule l'écriture, ligne 169, en a une : le test de taille ligne 168 ; numéros
-        // vérifiés le 2026-10-20). Un .state forgé posant un glue_.lineStart
-        // plus court → lecture hors-tas d'un int64_t. On revalide l'invariant au load.
+        // Invariant : glue_.lineStart a TOUJOURS la taille de glue_.lines, aux DEUX sites qui
+        // dimensionnent glue_.lines : beginFrame (assign) et replayGlue (resize), que le glue-selftest
+        // appelle sans beginFrame (auto-test `glue_selftest_attr`, etalons.json), comme une trame
+        // dont lpf change en cours de route. liveGlueCatchUp (VideoGlue.cpp) indexe
+        // glue_.lineStart[wl]/[glue_.liveLine] SANS garde de lecture (wl ≤ glue_.liveLine <
+        // glue_.lines.size() ; seule l'écriture y est gardée par un test de taille) : un .state forgé au glue_.lineStart plus court ferait lire un int64_t
+        // hors du tas. On revalide l'invariant au load.
         ar.check(glue_.lineStart.size() == glue_.lines.size(),
                  "Shifter::glue_.lineStart désynchronisé de glue_.lines");
         ar(glue_.liveLen);
@@ -1198,12 +1134,10 @@ public:
         // --- Spec512 : palette intra-ligne ---
         ar.objVec(colorWrites_, 11, [](StateArchive& a, ColorWrite& c) {
             a(c.frameCycle); a(c.colour); a(c.index); a(c.pc);
-            // `index` désigne un des 16 registres palette, et le replay spec512
-            // en fait un INDICE D'ÉCRITURE : « pal[c.index] = c.colour » sur un
-            // std::array<uint16_t,16> de la pile (renderGlueFrame). Non borné, un
-            // .state forgé écrivait jusqu'à 510 octets au-delà, à un offset ET
-            // avec une valeur choisis. Le chemin live pose toujours 0..15
-            // (recordColorWrite) — même garde que YM2149 sur RegEvent::reg.
+            // `index` est un INDICE D'ÉCRITURE du replay spec512 : « pal[c.index] = c.colour » sur un
+            // std::array<uint16_t,16> de la pile (renderGlueFrame). Non borné, un .state forgé
+            // écrirait jusqu'à 510 octets au-delà ; le chemin live pose toujours 0..15
+            // (recordColorWrite).
             a.check(c.index < 16, "Shifter::colorWrites_[].index >= 16");
         });
         ar.objVec(scrollWrites_, 5, [](StateArchive& a, ScrollWrite& w) {
@@ -1237,11 +1171,9 @@ public:
         // réallocation. On vérifie donc APRÈS relecture du vecteur.
         ar.check(static_cast<uint8_t>(frameMode_) <= 3);   // 3 possible, cf. `mode` plus haut
         // La géométrie n'est PAS libre : le chemin live la dérive toujours de frameMode_
-        // (beginFrame → resizeFor). Des bornes lâches (≤ 1024×512) laissaient passer
-        // curW_ = 1024 avec frame_ assorti ; Machine::frameInProgress_ restauré saute
-        // le beginFrame qui l'aurait corrigée, et renderLine décodait alors 928 px
-        // dans son tampon de pile idx[660] (débordement, SIGABRT). On exige donc
-        // EXACTEMENT ce que resizeFor(frameMode_) produirait.
+        // (beginFrame → resizeFor), et Machine::frameInProgress_ restauré saute le beginFrame qui la
+        // corrigerait. Un curW_ = 1024 forgé avec frame_ assorti ferait décoder 928 px dans le tampon
+        // de pile idx[660] de renderLine : on exige EXACTEMENT ce que resizeFor(frameMode_) produirait.
         {
             const FrameGeometry g = frameGeometry(frameMode_, supportsPalTop()
                 && activeY_ == kBorderTopLines + kPalTopBackground);
@@ -1256,17 +1188,13 @@ public:
                  int64_t(activeY_) + curAH_ <= curH_ && int64_t(activeX_) + rasterWidth() <= curW_);
         ar.check(!bordered() || !(steBorderFlag_ || newSteBorderFlag_) || activeX_ >= 16,
                  "Shifter::bordure gauche trop courte pour 336 px");
-        // vc_.lineY est le curseur de ligne active, rattrapé par des boucles
-        // « while (vc_.lineY < cible) endVideoLine(); » (videoCounter, endFrame).
-        // Une valeur très négative forgée les rend praticables mais interminables
-        // (~2³¹ tours à ~200 accès bus chacun) : gel à 100 % de CPU, SIGKILL seul
-        // recours — même classe que les gels refermés sur frameStart_/lineCarry_.
-        // C'est la borne BASSE qui ferme le gel ; l'indexation de lineSnap_ par
-        // commitAnchor_ + vc_.lineY est déjà gardée sur place (endVideoLine).
-        // ⚠ La borne haute n'est PAS curAH_ : bordure BASSE retirée, commitScanline
-        // pousse volontairement vc_.lineY au-delà de curAH_ jusqu'à glue_.endHBL
-        // (overscan_top.st le fait) — un plafond curAH_ refusait cet état LÉGITIME.
-        // On plafonne donc au nombre de lignes de la trame, seule absurdité visée.
+        // vc_.lineY est rattrapé par des boucles « while (vc_.lineY < cible) endVideoLine(); »
+        // (videoCounter, endFrame) : une valeur très négative forgée les rend interminables
+        // (~2³¹ tours à ~200 accès bus chacun). La borne BASSE ferme ce gel ; l'indexation de
+        // lineSnap_ par commitAnchor_ + vc_.lineY est gardée sur place (endVideoLine).
+        // ⚠ La borne haute n'est PAS curAH_ : bordure BASSE retirée, commitScanline pousse
+        // volontairement vc_.lineY au-delà de curAH_ jusqu'à glue_.endHBL (overscan_top.st le fait). On plafonne donc au
+        // nombre de lignes de la trame.
         ar.check(vc_.lineY >= 0
                  && vc_.lineY <= static_cast<int>(glue_.lines.size()) + curAH_,
                  "Shifter::vc_.lineY hors bornes");

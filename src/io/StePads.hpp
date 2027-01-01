@@ -1,50 +1,21 @@
-// =============================================================================
-//  StePads.hpp — Joypads / paddles / lightpen STE et Mega STE ($FF9200-$FF9222).
+// StePads.hpp — Joypads, paddles et crayon optique du STE et du Mega STE ($FF9200-$FF9222).
+// Absents du ST d'origine, qui faute en $FF9200.
 //
-//  Port fidèle de Hatari `joy.c` (Joy_StePadButtons_DIPSwitches_ReadWord,
-//  Joy_StePadMulti_ReadWord, Joy_StePadAnalogX/Y, Joy_SteLightpenX/Y) et de la
-//  table de routage `ioMemTabSTE.c`. Présent UNIQUEMENT sur STE / Mega STE (le ST
-//  d'origine faute en $FF9200).
+// Port de Hatari `joy.c` (Joy_StePadButtons_DIPSwitches_ReadWord, Joy_StePadMulti_ReadWord,
+// Joy_StePadAnalogX/Y, Joy_SteLightpenX/Y) et de la table de routage `ioMemTabSTE.c`.
 //
-//  Le STE expose deux connecteurs « enhanced joypad » (A et B), chacun derrière le
-//  même MULTIPLEXEUR : le programme écrit un masque de sélection de lignes dans
-//  $FF9202 (latch `select_`), puis lit l'état correspondant en $FF9200 (boutons
-//  feu) et $FF9202 (directions + boutons numérotés). Un JOYPAD complet a un pavé
-//  directionnel (4 directions), un bouton FEU et des boutons A/B/C/OPTION/PAUSE +
-//  un pavé numérique 0-9/#/*. NeoST ne reçoit qu'un joystick ST simple par port
-//  (directions + 1 feu), comme Hatari quand une manette « ordinaire » est branchée
-//  sur le port STE → seules les lignes « directions » et le bouton FEU/A sont
-//  alimentées ; les boutons B/C/OPTION/pavé restent au repos (relâchés).
+// Deux connecteurs (A et B) derrière le même multiplexeur : le programme écrit le masque des
+// lignes en $FF9202 (`select_`), puis lit $FF9200 (boutons) et $FF9202 (directions, pavé).
+//   - quartet bas (bits 0-3) → pad A, quartet haut (bits 4-7) → pad B ;
+//   - une ligne est ACTIVE quand son bit de sélection vaut 0.
+// `setJoystick(joy0, joy1)` reçoit le même état que l'IKBD : pad A = port 1 (« jeux »),
+// pad B = port 0 (souris), comme Hatari. Octet ST : bit0 = HAUT, bit1 = BAS, bit2 = GAUCHE,
+// bit3 = DROITE, bit7 = FEU.
+// Les boutons d'une manette complète (masque JAG_*) sont une ENTRÉE posée à chaque trame par
+// le frontend (Bus::setStePadButtons), hors du bloc sérialisé (28 octets). Sans eux : joystick
+// simple, seuls les directions et FEU/A répondent.
 //
-//  Repère des octets ST d'une manette (cf. Hatari joy.h, ATARIJOY_BITMASK_*) :
-//    bit0 = HAUT, bit1 = BAS, bit2 = GAUCHE, bit3 = DROITE, bit7 = FEU.
-//
-//  Manette complète (Jagpad / PowerPad) : `readButtonsDip` et `readDirections`
-//  reçoivent en plus les boutons des deux pads (masque JAG_*, rangé comme le
-//  `Joy_GetFireButtons` d'Hatari). Ces boutons sont une ENTRÉE posée à chaque trame
-//  par le frontend (Bus::setStePadButtons), hors du bloc sérialisé ci-dessous : son
-//  format (28 octets) ne change pas. Sans frontend qui les pose, ils valent 0 et le
-//  comportement est celui d'un joystick simple.
-//
-//  Branchement de l'entrée : `setJoystick(joy0, joy1)` reçoit le MÊME état que
-//  l'IKBD (Ikbd::setJoystick) — pad A = port « jeux » (1), pad B = port 0 (souris).
-//  C'est exactement le mapping d'Hatari, qui alimente JOYID_JOYPADA/B depuis la
-//  config manette globale.
-//
-//  Multiplexage (joy.c) — `select_` = mot écrit en $FF9202 :
-//    - nibble bas (bits 0-3) → pad A, nibble haut (bits 4-7) → pad B ;
-//    - une ligne est ACTIVE quand son bit de sélection vaut 0 (logique inversée) ;
-//    - $FF9202.read : ligne « directions » (bit i = 0) → 4 bits directions inversés ;
-//    - $FF9200.read : ligne « directions » → bouton FEU (et PAUSE) ; les lignes
-//      B/C/OPTION renvoient leurs boutons respectifs.
-//
-//  DIP switches Mega STE (octet HAUT de $FF9200, cf. ioMemTabSTE.c) : logique
-//  inversée (bit 0 = switch ON). Switch 7 (bit 6) ON = lecteur HD 1.44 monté ;
-//  switch 8 (bit 7) ON = son DMA DÉSACTIVÉ. Défaut Hatari = 0xBF (HD monté, son DMA
-//  actif, switches 1-6 OFF). Le STE simple n'a pas de DIP → octet haut = 0xFF.
-//
-//  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
+// (c) 2026 VERHILLE Arnaud — projet NeoST.
 #pragma once
 #include <cstdint>
 #include "core/StateArchive.hpp"
@@ -96,21 +67,17 @@ public:
         JAG_STAR = 1u << 13, JAG_7 = 1u << 14, JAG_4 = 1u << 15, JAG_1 = 1u << 16,
     };
 
-    // Valeur des DIP switches Mega STE (octet haut de $FF9200). 0xBF = HD monté +
-    // son DMA actif (logique inversée, switch 7/bit6 = 0 → HD ; switch 8/bit7 = 1
-    // → son DMA actif). Fidèle à IoMemTabMegaSTE_DIPSwitches_Read d'Hatari.
+    // DIP switches du Mega STE (octet haut de $FF9200), logique inversée (bit 0 = switch ON).
+    // Switch 7 (bit 6) ON = lecteur HD 1.44 monté ; switch 8 (bit 7) ON = son DMA DÉSACTIVÉ.
+    // 0xBF = HD monté, son DMA actif (IoMemTabMegaSTE_DIPSwitches_Read d'Hatari).
     static constexpr uint8_t MEGASTE_DIP = 0xBF;
 
-    // État joystick hôte → pads STE. `joy0` = port 0 (souris) → pad B,
-    // `joy1` = port 1 (« jeux ») → pad A. Octets ST (UP/DOWN/LEFT/RIGHT/FIRE).
-    // `megaSte` indique si la machine possède les DIP switches.
+    // `megaSte` : la machine possède les DIP switches.
     void setMegaSte(bool v) { megaSte_ = v; }
     void setJoystick(uint8_t joy0, uint8_t joy1) { padA_ = joy1; padB_ = joy0; }
 
-    // --- $FF9202 : latch de sélection des lignes du multiplexeur (mot) ----------
-    // Écrit par le programme avant de lire $FF9200/$FF9202. Hatari latche le MOT
-    // entier (nSteJoySelect = IoMem_ReadWord(0xff9202)) ; les bits de sélection
-    // utiles sont dans l'octet BAS ($FF9203) : `& 0x0f` (pad A), `& 0xf0` (pad B).
+    // $FF9202 : latch de sélection (mot entier, comme nSteJoySelect d'Hatari) ; les bits
+    // utiles sont dans l'octet BAS ($FF9203).
     void writeSelectWord(uint16_t v) { select_ = v; }
     void writeSelectByte(uint32_t addr, uint8_t v) {
         if (addr & 1) { select_ = uint16_t((select_ & 0xFF00) | v); oe_ = true; }   // $FF9203 (octet bas)
@@ -120,8 +87,7 @@ public:
     // Sélection vue par le multiplexeur : sorties invalides → aucune rangée ($FF).
     uint16_t sel() const { return (oe_ || megaSte_) ? select_ : uint16_t(select_ | 0x00FF); }
 
-    // --- Lectures (renvoient le MOT entier, comme Hatari IoMem_WriteWord) -------
-    // L'appelant (Bus) extrait l'octet voulu selon l'adresse (big-endian).
+    // Les lectures renvoient le MOT entier ; le Bus en extrait l'octet voulu (big-endian).
 
     // $FF9200.w : boutons feu (octet bas) + DIP switches Mega STE (octet haut).
     // `btnA`/`btnB` : boutons JAG_* tenus sur les pads A et B (0 = joystick simple).
@@ -134,7 +100,7 @@ public:
     uint16_t readButtonsDip(uint32_t btnA = 0, uint32_t btnB = 0) const {
         uint16_t nData = 0xFF;                       // boutons relâchés (actif bas)
 
-        // Pad A (port 1). Une ligne est active quand son bit de sélection = 0.
+        // Pad A (port 1).
         if ((sel() & 0x0F) != 0x0F) {
             const uint32_t b = fireButtons(padA_) | btnA;   // bit0 = bouton A (= FEU ST)
             if (!(sel() & 0x1)) {                  // ligne « directions/A »
@@ -236,12 +202,10 @@ public:
     uint16_t readLightpen() const { return 0x0000; }
 
 private:
-    // Octet directions+feu d'un pad au format ST (cf. Joy_GetStickData). NeoST
-    // fournit déjà cet octet (UP/DOWN/LEFT/RIGHT/FIRE) → renvoyé tel quel.
+    // Octet directions+feu au format ST (cf. Joy_GetStickData) : déjà fourni tel quel.
     static uint8_t stickData(uint8_t st) { return st; }
 
-    // Boutons feu façon Joy_GetFireButtons : bit0 = bouton A (= FEU d'un joystick
-    // simple). Les boutons B/C/OPTION/PAUSE n'existent pas sur un joystick simple.
+    // Boutons façon Joy_GetFireButtons : bit0 = bouton A (= FEU d'un joystick simple).
     static uint32_t fireButtons(uint8_t st) { return (st & FIRE) ? JAG_A : 0u; }
 
     uint16_t select_ = 0;        // latch $FF9202 (masque de sélection des lignes)

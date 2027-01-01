@@ -23,8 +23,7 @@ void renderDockSpace(App& A, bool visible);
 
 // Onglets au premier plan, à travers le plein écran. En plein écran aucune fenêtre n'est
 // soumise à ImGui ; au retour elles réapparaissent toutes à la même trame, et dans chaque
-// groupe d'onglets la dernière soumise prend le premier plan (la carte de chaleur passait
-// devant l'écran du ST). rememberFrontTabs note, à l'entrée, l'onglet visible de chaque
+// groupe d'onglets la dernière soumise prend le premier plan. rememberFrontTabs note, à l'entrée, l'onglet visible de chaque
 // groupe et la fenêtre qui avait le clavier ; restoreFrontTabs les remet une fois les
 // fenêtres revenues (appelé à chaque trame du bureau, après leur soumission).
 void rememberFrontTabs(App& A);

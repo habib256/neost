@@ -1,7 +1,6 @@
 // =============================================================================
 //  KioskMenu.cpp — cf. KioskMenu.hpp.
 //
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "gui/KioskMenu.hpp"
@@ -24,10 +23,6 @@
 
 namespace fs = std::filesystem;
 
-// Longueur du préfixe commun (insensible à la casse) entre deux noms de fichier.
-// Sert à mesurer la « proximité » : les disquettes d'un même jeu (« Jeu (Disk A) »,
-// « Jeu (Disk B) »…) partagent un long préfixe et ne diffèrent qu'au marqueur B/C/D.
-
 // Recense les images montables sous disks/ (+ dossiers ROM additionnels) →
 // A.kioskDisks, TRIÉES par proximité au disque courant. Le MODÈLE (scan borné,
 // détection des suites, ordre de tri) vit dans io/MediaScan.cpp : il est partagé
@@ -47,7 +42,7 @@ void kioskScanBrowse(App& A, const std::string& dir) {
     std::error_code ec;
     if (!fs::is_directory(dir, ec)) return;
     // Itération MANUELLE : l'incrément d'un range-for lève filesystem_error (clé USB
-    // retirée ou EIO pendant le parcours) et rien ne l'attrapait — la borne tombait.
+    // retirée ou EIO pendant le parcours), que rien n'attrape ici.
     for (fs::directory_iterator it(dir, fs::directory_options::skip_permission_denied, ec), end;
          !ec && it != end; it.increment(ec)) {
         std::error_code e2;
@@ -89,8 +84,7 @@ void kioskComputeShortcuts(App& A) {
         A.browseShortcutLabels.push_back(label);
     };
     add("/", std::string(ICON_FA_SERVER) + " / (filesystem root)");
-    // USERPROFILE en repli : Windows ne définit pas HOME, et sans lui le
-    // raccourci « Home » du navigateur borne disparaissait purement et simplement.
+    // USERPROFILE en repli : Windows ne définit pas HOME (sinon pas de raccourci « Home »).
     const char* home = std::getenv("HOME");
     if (!home || !*home) home = std::getenv("USERPROFILE");
     if (home && *home)

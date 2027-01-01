@@ -1,8 +1,5 @@
-// =============================================================================
 //  Spectrum512.cpp — conversion RVB → Spectrum 512 (voir Spectrum512.hpp).
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "util/Spectrum512.hpp"
 
 #include <algorithm>

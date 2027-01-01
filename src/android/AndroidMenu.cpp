@@ -1,8 +1,6 @@
-// =============================================================================
-//  AndroidMenu.cpp — cf. AndroidMenu.hpp.
+// AndroidMenu.cpp — cf. AndroidMenu.hpp.
 //
-//  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
+// (c) 2026 VERHILLE Arnaud — projet NeoST.
 #include "android/AndroidMenu.hpp"
 
 #include <algorithm>
@@ -61,13 +59,11 @@ bool actionRow(const char* label, const ImVec4& col, const ImVec2& size) {
     return hit;
 }
 
-// Défilement AU DOIGT d'une liste (fenêtre enfant courante). ImGui ne fait défiler
-// qu'à la molette ou par la barre : sur l'émulateur Android (2026-12-04), un glissé
-// dans la page ROM ne bougeait rien, et les réglages du TT et du Falcon, sous les huit
-// ROM, n'étaient atteignables qu'en visant la barre de 8 px. Seuil d'une demi-ligne :
-// un tap qui tremble reste un tap. Une fois le glissé commencé, la rangée pressée est
-// relâchée (ClearActiveID) : le contenu suivant le doigt, elle resterait sous lui, et
-// son relâchement la choisirait.
+// Défilement AU DOIGT d'une liste (fenêtre enfant courante) : ImGui ne fait défiler
+// qu'à la molette ou par la barre de 8 px. Seuil d'une demi-ligne : un tap qui tremble
+// reste un tap. Une fois le glissé commencé, la rangée pressée est relâchée
+// (ClearActiveID) : le contenu suivant le doigt, elle resterait sous lui, et son
+// relâchement la choisirait.
 void dragScroll() {
     if (!ImGui::IsWindowHovered(ImGuiHoveredFlags_AllowWhenBlockedByActiveItem)) return;
     if (!ImGui::IsMouseDragging(ImGuiMouseButton_Left, ImGui::GetTextLineHeight() * 0.5f)) return;
@@ -197,9 +193,8 @@ void AndroidMenu::draw(float uiScale) {
 
     // ⚠ Les tailles se dérivent de la HAUTEUR DE LIGNE, jamais d'un nombre de
     // pixels multiplié par uiScale : la police est DÉJÀ mise à l'échelle
-    // (FontGlobalScale), et multiplier une seconde fois donnait des rangées deux
-    // fois trop hautes — deux jeux visibles, actions hors cadre. Vu du premier
-    // coup d'œil dans neost-menu-preview, jamais sur l'appareil.
+    // (FontGlobalScale), et multiplier une seconde fois donne des rangées deux
+    // fois trop hautes (deux jeux visibles, actions hors cadre).
     const float line = ImGui::GetTextLineHeight();
     const float rowH = line * 1.9f;           // cible tactile : ~9 mm sur un téléphone
 
@@ -531,10 +526,9 @@ void AndroidMenu::draw(float uiScale) {
     ImGui::SameLine();
     ImGui::TextDisabled("  tap a game to insert it  ·  no reboot");
     {
-        // Largeur au moins celle du libellé le plus long : à 6 hauteurs de ligne,
-        // « REWIND: OFF » sortait de son bouton (« OF » visible) sur l'émulateur
-        // Android 1080×2400 (capture du 2026-11-12) — la police à chasse fixe de
-        // ce menu est plus large que la hauteur de ligne ne le laisse supposer.
+        // Largeur au moins celle du libellé le plus long : la police à chasse fixe de ce
+        // menu est plus large que la hauteur de ligne ne le laisse supposer (à 6 hauteurs
+        // de ligne, « REWIND: OFF » sort de son bouton en 1080×2400).
         const float bw = std::max(line * 6.0f, ImGui::CalcTextSize("REWIND: OFF").x
                                                + 2.0f * ImGui::GetStyle().FramePadding.x);
         const float sp = ImGui::GetStyle().ItemSpacing.x;
@@ -547,10 +541,9 @@ void AndroidMenu::draw(float uiScale) {
     }
     ImGui::Separator();
 
-    // Les actions sont sur UNE rangée horizontale, contre le bas. La borne les
-    // empile verticalement — c'est bon sur un téléviseur piloté à la manette,
-    // mais un téléphone tenu en paysage est large et BAS : empilées, elles ne
-    // laissaient que deux jeux visibles.
+    // Les actions sont sur UNE rangée horizontale, contre le bas : un téléphone tenu en
+    // paysage est large et BAS, et empilées comme sur la borne elles ne laisseraient que
+    // deux jeux visibles.
     const float footer = rowH + ImGui::GetTextLineHeightWithSpacing()
                        + ImGui::GetStyle().ItemSpacing.y * 2.0f;
 
@@ -580,8 +573,8 @@ void AndroidMenu::draw(float uiScale) {
         if (cur || sibling) ImGui::PopStyleColor();
     }
     // Où déposer ses images : le dossier EXTERNE, le seul qu'un utilisateur atteigne
-    // (USB/MTP depuis un ordinateur). Afficher le dossier interne invitait à copier
-    // là où rien ne peut écrire sans root. Toujours affiché, en fin de liste.
+    // (USB/MTP depuis un ordinateur) ; rien ne peut écrire dans l'interne sans root.
+    // Toujours affiché, en fin de liste.
     ImGui::Spacing();
     if (!importDir.empty()) {
         ImGui::TextDisabled("Add games: copy .st/.msa/.dim/.stt/.stx/.ipf files over USB to");
@@ -620,8 +613,7 @@ void AndroidMenu::draw(float uiScale) {
         if (actionRow("QUIT", ImVec4(1.00f, 0.50f, 0.40f, 1.0f), ImVec2(bw, rowH)))   reqQuit = true;
     }
 
-    // Les dumps ont des noms à rallonge (« Blood Money (1989)(Psygnosis)[cr
-    // Replicants][t].st ») : on tronque, sinon le pied de page sort du cadre.
+    // Les dumps ont des noms à rallonge : on tronque, sinon le pied de page sort du cadre.
     std::string inA = mounted.empty() ? std::string("(none)")
                                       : fs::path(mounted).filename().string();
     if (inA.size() > 38) {

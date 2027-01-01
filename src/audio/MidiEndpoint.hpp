@@ -1,14 +1,9 @@
-// =============================================================================
 //  MidiEndpoint.hpp — Désigner un appareil MIDI hôte SANS ambiguïté.
 //
-//  Le nom d'affichage ne suffit pas. Deux machines du MÊME MODÈLE branchées
-//  ensemble — deux claviers identiques, le cas d'un studio — portent EXACTEMENT le
-//  même nom. Les désigner par leur nom, c'est alors ouvrir deux fois le même
-//  appareil et laisser l'autre muet, sans que rien ne le dise.
-//
-//  L'index, lui, ne peut pas servir de solution : il se renumérote dès qu'on
-//  débranche un voisin, et une config mémorisée en index se mettrait à piloter le
-//  mauvais appareil au branchement suivant. C'est le piège inverse.
+//  Le nom d'affichage ne suffit pas : deux machines du MÊME MODÈLE portent EXACTEMENT
+//  le même nom, et par le nom on ouvrirait deux fois le même appareil en laissant
+//  l'autre muet. L'index non plus : il se renumérote dès qu'on débranche un voisin,
+//  et une config mémorisée en index piloterait le mauvais appareil.
 //
 //  D'où le couple (nom, identifiant unique) :
 //    · CoreMIDI fournit kMIDIPropertyUniqueID, stable d'un branchement à l'autre ;
@@ -21,7 +16,6 @@
 //  écrit ICI, en fonction PURE : il se teste sans le moindre appareil branché.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <algorithm>
 #include <cstddef>
@@ -112,10 +106,10 @@ inline bool needsReconnect(const std::vector<Wanted>& want, const std::vector<En
 
 // Reconnexion SANS rien couper. Pour chaque ligne voulue appariée (`pick`, rendu par
 // matchEndpoints), l'index dans `open` du point déjà ouvert qu'elle garde, ou -1 : il
-// faut l'ouvrir. Un point de `open` que personne ne garde est à fermer. Jusqu'au
-// 2026-12-03 toute reconnexion fermait TOUT, avec panique (All Notes Off) : un port
-// Windows tenu par un autre logiciel (MMSYSERR_ALLOCATED), énuméré mais impossible à
-// ouvrir, coupait donc les notes des autres appareils à chaque seconde.
+// faut l'ouvrir. Un point de `open` que personne ne garde est à fermer. Tout fermer,
+// avec panique (All Notes Off), laisserait un port Windows tenu par un autre logiciel
+// (MMSYSERR_ALLOCATED), énuméré mais impossible à ouvrir, couper les notes des autres
+// appareils à chaque seconde.
 // Deux homonymes sans identifiant : chacun garde d'abord la connexion de sa ligne.
 inline std::vector<int> keepOpen(const std::vector<int>& pick, const std::vector<Endpoint>& have,
                                  const std::vector<OpenEndpoint>& open) {
@@ -150,10 +144,10 @@ inline bool learnUids(std::vector<Wanted>& want, const std::vector<OpenEndpoint>
     return learned;
 }
 
-// ── ALSA : un identifiant tiré de l'ADRESSE de la carte ───────────────────────
-// Sous ALSA, deux claviers du même modèle n'étaient discernables que branchés
-// ENSEMBLE (règle « jamais deux fois le même point »). Un seul branché, la première
-// ligne de config homonyme le prenait — avec le canal ou le masque de l'autre.
+// ALSA : un identifiant tiré de l'ADRESSE de la carte.
+// Sans lui, deux claviers du même modèle ne sont discernables que branchés
+// ENSEMBLE (règle « jamais deux fois le même point ») : un seul branché, la première
+// ligne de config homonyme le prend — avec le canal ou le masque de l'autre.
 //
 // Le séquenceur ne donne rien de stable, mais un client NOYAU appartient à une carte
 // (snd_seq_client_info_get_card), et le nom long de la carte se termine par son
@@ -190,9 +184,7 @@ inline std::string alsaUid(const std::string& longname, int port) {
 }
 
 // Étiquette d'affichage : le nom seul quand il est unique, suffixé « #n » quand
-// plusieurs points le partagent. Sans ce suffixe, l'interface montrerait deux lignes
-// rigoureusement identiques et l'utilisateur n'aurait aucun moyen de savoir laquelle
-// est laquelle.
+// plusieurs points le partagent (sinon deux lignes identiques dans l'interface).
 inline std::string displayLabel(const std::vector<Endpoint>& have, std::size_t idx) {
     if (idx >= have.size()) return {};
     std::size_t total = 0, rank = 0;

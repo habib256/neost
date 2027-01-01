@@ -1,5 +1,4 @@
-// =============================================================================
-//  HeatMapWindow.hpp — la fenêtre « Memory Heatmap » du débogueur (lot 3).
+//  HeatMapWindow.hpp — la fenêtre « Memory Heatmap » du débogueur.
 //
 //  Qui touche quelle cellule de la mémoire, comment et quand, dessiné par
 //  core/HeatMapView par-dessus l'enregistreur core/HeatMap. Cette fenêtre est
@@ -16,7 +15,6 @@
 //  compilent rien de ce fichier.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 
 struct App;

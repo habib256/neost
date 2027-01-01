@@ -2,12 +2,8 @@
 //  MediaPages.hpp — pages « supports » de la fenêtre Configuration :
 //  Disquettes, Cartouche, Disque dur, Réseau.
 //
-//  Extraites de main.cpp (qui frôlait les 5000 lignes). Elles s'y prêtaient sans
-//  rien réécrire, parce qu'elles respectaient déjà la discipline de la fenêtre
-//  Configuration : une page ne FAIT rien, elle lit un état et pose des requêtes
-//  que la boucle principale consomme en fin de trame. Leur seule dépendance au
-//  reste de main.cpp était les deux tampons de saisie ci-dessous, partagés avec
-//  le sous-menu Profils qui les resynchronise.
+//  Discipline de la fenêtre Configuration : une page ne FAIT rien, elle lit un
+//  état et pose des requêtes que la boucle principale consomme en fin de trame.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================

@@ -12,10 +12,10 @@ class StateArchive;
 // en $FF8781-$FF878F, IRQ de la puce sur GPIP7 et du DMAC sur GPIP5 du MFP2. Le cœur (puce,
 // bus, cibles) est io/Ncr5380.hpp ; le Falcon l'atteint par le DMA ST en mode HDC
 // (io/Fdc.cpp) et n'utilise pas ce DMAC. L'enveloppe hérite du cœur : montage, calques et
-// disques s'adressent à elle comme avant la séparation.
+// disques s'adressent à elle.
 class TtScsi : public Ncr5380 {
 public:
-    // Montage et démontage remettent aussi le DMAC au repos (comportement d'avant).
+    // Montage et démontage remettent aussi le DMAC au repos.
     bool mount(const std::string& path, int target = 0) { return Ncr5380::mount(path, target) && (resetDmac(), true); }
     bool unmount() { return Ncr5380::unmount() && (resetDmac(), true); }
     bool unmount(int target) { return Ncr5380::unmount(target) && (resetDmac(), true); }
@@ -29,7 +29,7 @@ public:
     uint8_t dmaControlReg() const { return dmaControl_; }
     using Ncr5380::serializeIdentity;   // variante à libellés, pour le Falcon
     void serializeIdentity(StateArchive& ar) const { Ncr5380::serializeIdentity(ar, kTtLabels); }
-    // Format d'état historique du TT, inchangé par la séparation du cœur.
+    // Format d'état du TT, à garder tel quel.
     void serialize(StateArchive& ar);
 
 private:

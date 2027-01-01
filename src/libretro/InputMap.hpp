@@ -13,8 +13,6 @@
 //
 //  Ordre de priorité d'une liaison : option explicite > profil du jeu > défaut.
 //
-//  Interface et journaux en anglais ; commentaires en français (CLAUDE.md).
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #pragma once

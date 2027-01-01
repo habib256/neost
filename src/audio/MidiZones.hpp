@@ -1,17 +1,13 @@
 // =============================================================================
 //  MidiZones.hpp — Splitter clavier : des ZONES de notes, chacune sur son canal.
 //
-//  Sans zones, une source MIDI hôte = un canal (forceChannel, cf. MidiInHost) : un
-//  clavier de 88 touches ne joue qu'UN instrument du séquenceur. Un clavier maître
-//  de studio se découpe pourtant couramment — main gauche une basse sur le canal 2,
-//  main droite un piano sur le canal 1, une octave au-dessus. C'est le travail d'un
-//  « splitter » (boîtier externe, ou fonction du clavier maître lui-même), et NeoST
-//  en tient lieu à l'entrée, source par source, AVANT la fusion vers le MIDI IN du ST.
+//  Sans zones, une source MIDI hôte = un canal (forceChannel, cf. MidiInHost). NeoST
+//  tient lieu de « splitter » à l'entrée, source par source, AVANT la fusion vers le
+//  MIDI IN du ST.
 //
-//  Ce n'est PAS du matériel Atari émulé : c'est un accessoire de studio côté hôte,
-//  sans effet sur la machine tant qu'aucune zone n'est posée. Les règles ci-dessous
-//  sont donc des CHOIX de conception, écrits pour être relus, pas un comportement
-//  matériel à prouver.
+//  Ce n'est PAS du matériel Atari émulé : accessoire de studio côté hôte, sans effet
+//  sur la machine tant qu'aucune zone n'est posée. Les règles ci-dessous sont des
+//  CHOIX de conception, pas un comportement matériel à prouver.
 //
 //  ── Grammaire (neost.cfg, GUI, --midi-in-zones) ───────────────────────────────
 //    zones := zone ( ',' zone )*

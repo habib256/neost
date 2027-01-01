@@ -1,20 +1,10 @@
 // =============================================================================
-//  VideoGlue.hpp — LE VRAI GLUE vidéo : masques de bordure, table de timings,
-//  wakeup state. (Chantier A32, 2026-08-28.)
-//
-//  POURQUOI CE FICHIER EXISTE. Le nom « Glue » désignait dans l'arbre un stub de
-//  31 lignes qui ne fait que porter la config mémoire du MMU ($FF8001) — pendant
-//  que le VRAI GLUE, celui qui décide des retraits de bordure et des positions
-//  DE/HBL, vivait anonymement au milieu de Shifter.cpp, dans un `namespace glue`
-//  local à l'unité de compilation. Un lecteur qui cherchait la machine à états
-//  des bordures ouvrait Glue.hpp et n'y trouvait rien.
-//
-//  Le stub MMU s'appelle désormais MmuGlue (MmuGlue.hpp) ; ce fichier-ci porte le
-//  GLUE vidéo, et c'est lui qu'on ouvre pour comprendre une bordure retirée.
+//  VideoGlue.hpp — le GLUE vidéo : masques de bordure, table de timings, wakeup
+//  state (retraits de bordure, positions DE/HBL). La config mémoire du MMU
+//  ($FF8001) est dans MmuGlue.hpp.
 //
 //  Port fidèle de Hatari video.c — les constantes gardent leurs noms d'amont
-//  (BORDERMASK_*, HDE_On_*, VDE_Off_*) pour que le diff avec la source de vérité
-//  reste immédiat.
+//  (BORDERMASK_*, HDE_On_*, VDE_Off_*) pour que le diff avec la source reste immédiat.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
@@ -25,12 +15,9 @@
 #include "util/Env.hpp"
 
 
-// =============================================================================
-//  Machine GLUE — retrait de bordures (port fidèle de Hatari video.c :
-//  Video_Update_Glue_State + Video_StartHBL + section verticale Video_EndHBL).
-//  Rejouée HORS-LIGNE en fin de trame sur les écritures freq/res datées
-//  (syncWrites_) → la timeline live est INCHANGÉE (zéro régression).
-// =============================================================================
+// Machine GLUE — retrait de bordures (Video_Update_Glue_State + Video_StartHBL +
+// section verticale Video_EndHBL). Rejouée HORS-LIGNE en fin de trame sur les
+// écritures freq/res datées (syncWrites_) : la timeline live est inchangée.
 namespace glue {
 // BORDERMASK_* (Hatari video.c)
 constexpr uint32_t LEFT_OFF        = 0x0001;   // retrait bordure gauche (hi/lo) → +26 o
@@ -73,8 +60,8 @@ constexpr uint32_t VO_NO_BOTTOM_50 = 0x02;
 constexpr uint32_t VO_NO_BOTTOM_60 = 0x04;
 constexpr uint32_t VO_BOTTOM_SHORT_50 = 0x08;
 constexpr uint32_t VO_NO_DE        = 0x10;
-// Wakeup state STF — TRANCHÉ : WS3 (2026-07-08, fin de l'« hybride WS1/WS3 » de
-// docs/HATARI_DIVERGENCES.md). Sur STF réel, la synchro MMU/GLUE au power-on tire
+// Wakeup state STF — défaut WS3 (tranché le 2026-07-08, fin de l'« hybride WS1/WS3 »,
+// cf. docs/HATARI_DIVERGENCES.md). Sur STF réel, la synchro MMU/GLUE au power-on tire
 // un des 4 états qui décale les positions HORIZONTALES de la Glue
 // (Video_InitTimings_Copy : WS1 = base, WS3 = +1, WS4 = +2, WS2 = +3), la
 // position de l'IRQ HBL (WS1 : cpl−4 ; WS2/3/4 : cpl) et la VBL (WS1 : 60 ;
@@ -90,9 +77,7 @@ constexpr uint32_t VO_NO_DE        = 0x10;
 // [A] rapporté : ljbk, 1040 STF rév. C. En 2006 il distingue deux états, que ses programmes identifient à WS3 et WS2
 // (tools/check_ljbk_lines.py) ; WS3 y est « real dificult to reach » (Atari-Forum p77141). En 2013 il en distingue
 // quatre par logiciel (p235571) et obtient WS2 « more than 90% of the times » (p235023).
-// A32 : `inline` — la table est passée d'une unité de compilation à un en-tête
-// partagé par trois. Sans lui, chaque .cpp en emportait sa copie et le lien
-// refusait le doublon.
+// `inline` : en-tête partagé par trois unités de compilation, sinon le lien refuse le doublon.
 // NEOST_WS (1..4) s'il est posé et valide, sinon 0. Il l'emporte sur le réglage du bureau
 // (wakestate= de neost.cfg) pour toute la session, sans y être écrit.
 inline int envWakeState() {
@@ -179,8 +164,7 @@ inline const Timing kSte = {
 // Table de la machine COURANTE — choisie à CHAQUE usage (la machine peut changer
 // à chaud via Machine::reconfigure). Mega ST = STF, Mega STE = STE, comme Hatari
 // Config_IsMachineST()/STE().
-// A32 : prend le MODÈLE, plus un `Bus&`. Le GLUE vidéo n'a que faire du bus —
-// et cette dépendance-là interdisait de sortir la table de Shifter.cpp.
+// Prend le MODÈLE, pas un `Bus&` : le GLUE vidéo ne dépend pas du bus.
 inline const Timing& timing(MachineType m, int wake) {
     return machineIsSte(m) ? kSte : kStf[machineHasWakeState(m) ? wake - 1 : 2];
 }
