@@ -326,8 +326,35 @@ class Bench:
         self.put(prefix + f"runahead{n}_ms", per)
 
 
+def load_1min():
+    """Charge moyenne de l'hôte sur 1 min, ou None : os.getloadavg n'existe pas sous Windows."""
+    try:
+        return os.getloadavg()[0]
+    except (AttributeError, OSError):
+        return None
+
+
+def windows_memory():
+    """(mémoire résidente, pic) du processus sous Windows, en octets, ou (None, None)."""
+    class Counters(C.Structure):  # PROCESS_MEMORY_COUNTERS (psapi.h)
+        _fields_ = [("cb", C.c_uint32), ("PageFaultCount", C.c_uint32)] + [
+            (n, C.c_size_t) for n in (
+                "PeakWorkingSetSize", "WorkingSetSize", "QuotaPeakPagedPoolUsage", "QuotaPagedPoolUsage",
+                "QuotaPeakNonPagedPoolUsage", "QuotaNonPagedPoolUsage", "PagefileUsage", "PeakPagefileUsage")]
+    k32 = C.WinDLL("kernel32")
+    k32.GetCurrentProcess.restype = C.c_void_p
+    query = k32.K32GetProcessMemoryInfo
+    query.argtypes = [C.c_void_p, C.POINTER(Counters), C.c_uint32]
+    c = Counters(cb=C.sizeof(Counters))
+    if not query(k32.GetCurrentProcess(), C.byref(c), c.cb):
+        return None, None
+    return c.WorkingSetSize, c.PeakWorkingSetSize
+
+
 def rss_now():
     """Mémoire résidente courante du processus, en octets (ps : portable macOS/Linux)."""
+    if sys.platform == "win32":
+        return windows_memory()[0]
     try:
         out = subprocess.run(["ps", "-o", "rss=", "-p", str(os.getpid())], capture_output=True, text=True)
         return int(out.stdout.strip()) * 1024
@@ -336,7 +363,9 @@ def rss_now():
 
 
 def rss_peak():
-    import resource
+    if sys.platform == "win32":
+        return windows_memory()[1]
+    import resource  # absent sous Windows
     v = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     return v if sys.platform == "darwin" else v * 1024
 
@@ -539,10 +568,12 @@ def module_sizes(module):
 
 def markdown(report, baseline=None):
     machines = report["machines"]
+    before, after = report["load_before"], report["load_after"]
+    load = ("Charge de l'hôte non mesurée (Windows)." if before is None or after is None else
+            f"Charge de l'hôte (moyenne sur 1 min) : {before:.1f} au début, {after:.1f} à la fin.")
     lines = [f"Banc `tools/libretro_bench.py` — {report['date']}, {report['host']}, "
              f"{report['passes']} passes, module `{report['module']}` ({report['core']}).",
-             f"Charge de l'hôte (moyenne sur 1 min) : {report['load_before']:.1f} au début, "
-             f"{report['load_after']:.1f} à la fin. Médiane des passes [min – max] ; chaque passe "
+             f"{load} Médiane des passes [min – max] ; chaque passe "
              "donne la médiane de ses itérations. Programme : "
              f"{report.get('program', 'ChuChu Rocket')}.", ""]
     head = "| Grandeur | Unité | " + " | ".join(MACHINES[m]["label"] for m in machines)
@@ -617,7 +648,7 @@ def main():
     report = {"date": time.strftime("%Y-%m-%d"), "host": host_label(), "passes": args.passes,
               "module": str(module), "module_sizes": module_sizes(module),
               "program": "ChuChu Rocket" if CHUCHU.exists() else "bars_program (run_libretro.py)",
-              "load_before": os.getloadavg()[0], "machines": machines, "raw": {}, "aggregate": {}}
+              "load_before": load_1min(), "machines": machines, "raw": {}, "aggregate": {}}
     for m in machines:
         report["raw"][m] = []
         for i in range(args.passes):
@@ -633,7 +664,7 @@ def main():
                      f"unserialize {scalar(r, 'idle_unserialize_last_ms'):.3f} ms"), flush=True)
         good = [p for p in report["raw"][m] if "error" not in p]
         report["aggregate"][m] = {key: aggregate(good, key) for key, *_ in ROWS}
-    report["load_after"] = os.getloadavg()[0]
+    report["load_after"] = load_1min()
     baseline = json.loads(args.baseline.read_text()) if args.baseline else None
     md = markdown(report, baseline)
     print()
