@@ -54,7 +54,7 @@ Relevé du 2026-12-12 : Hatari @ `36a8acf0`, Steem SSE 4.2.1 @ SVN r1514 (branch
 | Retrait gauche affiché 4 pixels plus loin | Steem `shifter.cpp:601-608` | « the most tricky part of our hack » | trames truquées : sorti du modèle du Shifter ; autres lignes du STF, repère du faisceau [F], `shifter.leftoff_beam_ref` |
 | Amorçage du DMA en écriture | Steem `iow.cpp:484`, `535` | reconnaît un `MOVE.W` ou `MOVE.L` vers le registre | 33ᵉ bloc contre 32ᵉ ; [TODO](../TODO.md), « Compteur DMA en écriture » |
 | Durée d'un transfert Microwire | Steem `parameters.h:501` | 144 cycles, « quite the hack, TODO » | modèle bit à bit |
-| Attentes du YM2149 | Hatari `psg.c:100-148`, `469-506` | règle « 4 cycles, puis 4 tous les 4 accès de MOVEM » tirée de mesures ([A] rapporté, « measured on real STF », sans auteur ni machine nommés : Hatari `psg.c:117-150`, `:475` @ `36a8acf0`), « certainly not the way it's working » | **ouverte** : même règle depuis le 2026-12-12 ; mécanisme réel du DTACK à modéliser |
+| Attentes du YM2149 | Hatari `psg.c:100-148`, `469-506` | règle « 4 cycles, puis 4 tous les 4 accès de MOVEM » tirée de mesures, dit Hatari ([D] `psg.c:117-150`, `:475` @ `36a8acf0` : « measured on real STF », sans auteur ni relevé, donc pas un [A]), « certainly not the way it's working » | **ouverte** : même règle depuis le 2026-12-12 ; mécanisme réel du DTACK à modéliser |
 | Strobe de l'imprimante | Hatari `psg.c:373` | « prelimary dirty hack » | reprise sur le front descendant, date [F] |
 | Mot lu hors RAM | Hatari `stMemory.c:50` | constante au lieu du dernier mot du bus | bus ouvert, trois valeurs [F] |
 | Préparation d'une commande FDC de type IV | Hatari `fdc.c:432` | 100 µs, « this was not measured » | **ouverte** : reprise ; à mesurer |

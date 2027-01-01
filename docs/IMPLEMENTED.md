@@ -780,8 +780,8 @@ jamais dans un bloc « compléments » en tête.
   ouverte) = 1 et bit 3 (GPU_DONE) = 1 sans blitter (pull-up R4) → `$FFFA01` au repos
   **$F9** sur ST, **$F1** sur Mega ST/STE/Mega STE (Hatari : $B1, artefact de reset).
   [B] Schémas 520ST, 1040ST, Mega ST et STE (U207) : CTS, DCD et RI passent par des récepteurs 1489 ; R4, 4,7 k au +5 V,
-  seule sur I3 (schéma 520ST). [E] ici : lecture de tiers citée par `Mfp::gpipInput` (exxos, exxosforum t=3992 p. 49, 2022, `$FFFA01` = `$E9` sur un STFM),
-  page non rouverte ; [A] rapporté une fois la page relue.
+  seule sur I3 (schéma 520ST). [A] rapporté, pour la valeur seule : exxos, exxosforum t=3992 p. 49, 18 avril 2022,
+  rouvert le 2027-01-01, « at $FFFA01 I get "233" as expected » (`$E9`), avec une carte ST536 ; la page ne nomme pas le modèle de ST.
   [D] Hatari mfp.c:523 @ f0736b24 pose GPIP à 0. Détail : `Mfp::gpipInput`.
   Sources et réserves : `docs/HATARI_DIVERGENCES.md`, rubriques « Écarts voulus » de chaque sous-système.
 - **IRQ GPIP front-déclenchées réévaluées à l'écriture AER** (`$FFFA03`, port

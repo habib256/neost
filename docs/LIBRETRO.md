@@ -662,11 +662,11 @@ virtuel, souris, toucher et manettes passent par la ROM. Cas `ikbd_rom_missing`,
   améliorée du STE (Jagpad), palettes du STE, joysticks de l'adaptateur parallèle pour les
   joueurs 3 et 4. ⚠ Jagpad, palettes et adaptateur compilent et se règlent, mais **aucun
   programme témoin ne les exerce** (TODO « Jagpad, palettes et adaptateur parallèle : témoins »). Les boutons et les directions du Jagpad et le câblage de
-  l'adaptateur sont sourcés par une mesure tierce sur vrai STE ([E] ici, pièce absente du dépôt et non rouverte le 2027-01-01 : gradé [A]
-  dans `src/io/StePads.hpp` d'après JOYTEST, github.com/stephane-perez/joystick-tester, `docs/fr/NOTES.md`) ; le pavé
+  l'adaptateur sont sourcés par une mesure tierce ([A] tiers : JOYTEST, S. Perez, `docs/fr/NOTES.md` (sha256 e1970cf9…), rouvert le 2027-01-01 ;
+  STE réel pour le Jagpad, machine non nommée pour l'adaptateur) ; le pavé
   numérique et la mise en parallèle des rangées
-  sélectionnées ensemble viennent de la FAQ des ports étendus de 1996 ([E] ici, même raison : document tiers classé [D]
-  dans `src/io/StePads.hpp`, « The Atari Enhanced Joystick Ports FAQ » v0.90, 24 septembre 1996 ; non mesuré), où NeoST s'écarte
+  sélectionnées ensemble viennent de la FAQ des ports étendus de 1996 ([F] : document tiers rouvert le 2027-01-01, sans mesure, « The Atari Enhanced Joystick Ports FAQ » v0.90, 24 septembre 1996 ;
+  un vrai STE avec deux rangées sélectionnées le trancherait), où NeoST s'écarte
   d'Hatari ([§ 15](HATARI_DIVERGENCES.md#15-es--imprimante-joypads-joysticks--machinecpp-stepadshpp-joystickinputhpp--psgc-printerc)).
 - **Les profils par jeu** : `data/libretro/input_profiles.txt`, compilé dans le module ; un
   fichier du même format dans `system/neost/input_profiles.txt` est lu avant lui.

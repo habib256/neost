@@ -27,7 +27,7 @@ contrôlent :
 |---|---|
 | Carte des erreurs de bus en lecture, `fal_n_b.txt` et `fal_c_b.txt` (archive de Hatari) | Identique dans les deux modes de bus, pour ce que le COMBEL décode seul |
 | ST-RAM à 4 horloges, redpixel ([p484120](ATARI_FORUM_MESURES.md#accès-ram)) | 4 |
-| ROM à 5 horloges d'origine : [A] rapporté, exxos, Falcon de série sous TOS 4.04, GEMBench 5 (8,235 s avec l'attente, 6,935 s sans, [cycles de bus du 68030](FALCON_BRINGUP.md#cycles-de-bus-du-68030) ; la page d'exxos n'est pas archivée sous `extern/`, chiffres repris du commentaire de `bus030Clocks`) ; durée sur le bus, redpixel, capture ID 7, relecture consignée dans le même commentaire (`Cpu68k.cpp`, `bus030Clocks`) | 5 |
+| ROM à 5 horloges d'origine : [E] faute de page rouverte : exxos, « Falcon ROM Wait States », 2018, Falcon de série sous TOS 4.04, GEMBench 5 (8,235 s avec l'attente, 6,935 s sans, [cycles de bus du 68030](FALCON_BRINGUP.md#cycles-de-bus-du-68030) ; la page d'exxos n'est pas archivée sous `extern/`, chiffres repris du commentaire de `bus030Clocks`) ; durée sur le bus, redpixel, capture ID 7, relecture consignée dans le même commentaire (`Cpu68k.cpp`, `bus030Clocks`) | 5 |
 | Blitter : 5 horloges de BGACK↓ au premier AS↓, redpixel, captures ID 16 et 17 ([prise et restitution du bus](BUS_FALCON_MESURES.md#prise-et-restitution-du-bus)) | 5 |
 
 Le relevé ne confirme pas tout : redpixel mesure **5 horloges par accès du blitter**, la simulation en donne 4. Elle compte un
