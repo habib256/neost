@@ -1006,7 +1006,7 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   universel, Windows x86_64), joué par le banc sur son hôte. Depuis le 2026-12-07,
   le paquet Android ARM64 démarre et reprend un état avec un frontend de test dans
   l'émulateur Android 16. L'installation et le jeu dans RetroArch restent à valider. Linux :
-  `libretro-linux.yml` démarre le bureau dans le RetroArch d'Ubuntu (écran virtuel) ; pas encore tourné.
+  `libretro-linux.yml` démarre le bureau dans le RetroArch d'Ubuntu (écran virtuel) ; passé le 2027-01-01, effet cathodique compris.
 - **Publier les paquets libretro** · P3 ⏸ décision — pas de sortie libretro pour l'instant
   (auteur, 2026-11-26) : les zips `NeoST-libretro-*` restent des artefacts du run, écartés de
   `publish` (qui compte 8 paquets). Rien de public sur le futur cœur 68000 dans leurs notes.
@@ -1108,10 +1108,13 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
 - **Cadrage d'un invité qui rejoint** · P3 ⭘ — l'invité cadre l'image autrement pendant
   environ deux trames. Affichage seul : l'émulation est identique, et le toucher ne dépend plus du
   cadre montré (2026-12-31, cas `state_touch_framing`).
-- **Module : LTO sous GCC et MinGW** · P3 ⭘ — `NEOST_LIBRETRO_LTO` n'est actif par défaut qu'avec
-  Clang (macOS, iOS, tvOS, Android). L'essayer sous Linux et Windows avec le banc du module, puis
-  étendre le défaut. L'atelier `libretro-linux.yml` (2027-01-01) mesure GCC sur x86_64 et arm64 ; il n'a
-  pas encore tourné. MinGW reste à essayer. [Mesure](docs/PERFORMANCE.md#36-shifter--la-ligne-ordinaire-par-segments)
+- **Libretro : seconde instance devenue principale** · P3 ⭘ — la première a écrit sur la disquette, puis est détruite : la seconde
+  tient la copie privée pour modifiée par un tiers, refuse l'état et n'enregistre plus (`Fdc.cpp`, « backing image contents
+  changed » ; 0.8.0 comprise, trouvé le 2027-01-01). RetroArch ne garde la seconde que pour ses trames cachées. Recette : cas `second_instance_media`
+  sans `neost_fast_boot=disabled`. Une correction relirait la copie à la promotion sans perdre la garde contre un autre processus.
+- **Module : LTO sous MinGW** · P3 ⭘ — `NEOST_LIBRETRO_LTO` est actif par défaut avec Clang et, depuis le 2027-01-01, avec GCC
+  sous Linux (`libretro-linux.yml` : 9 à 19 % par trame sur x86_64, 9 à 11 % sur ARM, banc entier vert). L'essayer sous Windows, puis étendre
+  le défaut. [Mesure](docs/PERFORMANCE.md#36-shifter--la-ligne-ordinaire-par-segments)
 - **Profils d'entrée relus à chaud** · P3 ⭘ *(proposé)* — `system/neost/input_profiles.txt`
   n'est lu qu'au chargement du cœur.
 

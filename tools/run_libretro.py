@@ -549,7 +549,7 @@ def case_shared_firmware(module, work):
     system = work / "system"
     system.mkdir()
     shutil.copy(ROOT / "roms" / "etos192fr.img", system / "tos.img")
-    c = Core(module, system, work / "saves")
+    c = Core(module, system, work / "saves", {"neost_tos": "system:tos.img"})
     assert "system:tos.img" in c.option_defs["neost_tos"]
     assert c.load(None), c.messages
     assert "EmuTOS FR" in c.messages[0] and 50 < c.av[3] < 51, (c.messages, c.av)
@@ -1683,6 +1683,26 @@ def case_ram_auto(module, work):
     return c.messages[-1]
 
 
+def case_ram_program_header(module, work):
+    """Mémoire automatique : un programme dont le BSS dépasse la mémoire libre reçoit 4 Mo dès le
+    départ et tourne ; un petit garde 1 Mo ; une taille choisie par le joueur reste."""
+    def run(bss, opts):
+        c, media = core(module, work / f"{bss}{len(opts)}", {"neost_clock": "fixed", **opts})
+        p = media / "BIG.PRG"
+        write_prg(p, SUPER + [0x21FC, 0x1234, 0x5678, 0x0600, 0x60FE])
+        data = bytearray(p.read_bytes())
+        data[10:14] = bss.to_bytes(4, "big")
+        p.write_bytes(data)
+        assert c.load(p), c.messages
+        c.run(600)
+        size, ran = c.lib.retro_get_memory_size(2), c.ram()[0x600:0x604] == bytes.fromhex("12345678")
+        c.close()
+        return size >> 20, ran
+    got = [run(1_583_508, {}), run(900_000, {}), run(1000, {}), run(1_583_508, {"neost_ram": "1m"})]
+    assert got == [(4, True), (4, True), (1, True), (1, False)], got
+    return "1.5 MB and 900 KB of BSS: 4 MB; small program: 1 MB; chosen size kept"
+
+
 def case_ram_probe_kept(module, work):
     """Un programme qui écrit au-delà de la RAM sans planter (il sonde, et vit avec la
     réponse) reste sur 1 Mo."""
@@ -2060,7 +2080,7 @@ def case_hard_disk_state(module, work):
         copy, = (w / "saves" / "neost" / "harddisks").glob("by-image/Games.hd/img-*/img-*.hd")
         return copy.read_bytes()[sector:sector + 512]
 
-    c, media = core(module, work)
+    c, media = core(module, work, {"neost_fast_boot": "disabled"})
     prg = media / "HDW.PRG"
     write_prg(prg, hd_writer_prg(pattern))
     write_hard_disk(media / "Games.hd", {"AUTO/HDW.PRG": prg.read_bytes()})
@@ -2947,7 +2967,7 @@ def case_netplay_restart_clock(module, work):
         own.mkdir(parents=True)
         mine = own / Path(module).name                # une instance par joueur
         shutil.copy(module, mine)
-        c, media = core(mine, own)
+        c, media = core(mine, own, {"neost_fast_boot": "disabled"})
         write_prg(media / "NEEDSTE.PRG", SUPER + READ_DMA_SOUND + LOOP)
         write_floppy(media / "Sound game.st", {"NEEDSTE.PRG": (media / "NEEDSTE.PRG").read_bytes()})
         if blob is not None:
@@ -3162,6 +3182,54 @@ def case_tos_fallback(module, work):
     # EmuTOS FR, même programme traduit et même fréquence, n'est pas essayé entre les deux.
     assert "EmuTOS UK" in restarts[0] and "restarted with EmuTOS US" in restarts[0], restarts
     return restarts[0]
+
+
+def case_tos_fallback_running(module, work):
+    """Un programme d'AUTO qui tourne n'est pas un échec : pas de redémarrage, même s'il garde l'écran et
+    le tableau Line-A du TOS. Un vrai échec ne passe pas par l'EmuTOS de 512 Ko, le même en plus grand."""
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    shutil.copy(ROOT / "roms" / "etos512uk.img", work / "system" / "neost")
+    prg = media / "GAME.PRG"
+    write_prg(prg, SUPER + [0x52B8, 0x0600, 0x60FA])          # addq.l #1,$600.w ; bra.s
+    write_floppy(media / "Game.st", {"AUTO/GAME.PRG": prg.read_bytes(), "DATA.BIN": b"x" * 100})
+    assert c.load(media / "Game.st"), c.messages
+    c.run(1500)
+    before = c.ram()[0x600:0x604]
+    c.run(20)
+    assert c.ram()[0x600:0x604] != before, "the AUTO program is not running"
+    assert not any("did not start" in m for m in c.messages), c.messages
+    c.lib.retro_unload_game()
+    n = len(c.messages)
+    assert c.load(boot_failure_floppy(media)), c.messages
+    c.run(3000)
+    got = [m for m in c.messages[n:] if "did not start" in m]
+    assert len(got) == 1 and "restarted with EmuTOS US" in got[0], got
+    return "a running AUTO program is left alone; a real failure skips the 512 KB build"
+
+
+def case_tos_fallback_crash(module, work):
+    """Un programme qui plante sous EmuTOS redémarre avec le TOS Atari installé, même français, une
+    seule fois ; sans TOS Atari, ou TOS choisi par le joueur, rien ne redémarre."""
+    def run(name, atari, opts):
+        c, media = core(module, work / name, {"neost_clock": "fixed", **opts})
+        if atari:
+            shutil.copy(ROOT / "roms" / "tos104fr.img", work / name / "system" / "neost")
+            c.close()
+            from libretro_frontend import Core
+            c = Core(module, work / name / "system", work / name / "saves", {"neost_clock": "fixed", **opts})
+        write_prg(media / "CRASH.PRG", [0x4AFC] + LOOP)          # illegal
+        assert c.load(media / "CRASH.PRG"), c.messages
+        c.run(1500)
+        got = [m for m in c.messages if "restarted" in m]
+        c.close()
+        return got
+    assert not run("free", False, {})
+    if not (ROOT / "roms" / "tos104fr.img").is_file():
+        return "EmuTOS only: no restart; Atari ROM absent"
+    got = run("atari", True, {})
+    assert len(got) == 1 and "crashed with EmuTOS UK" in got[0] and "restarted with TOS 1.04 FR" in got[0], got
+    assert not run("chosen", True, {"neost_tos": "etos192uk.img"})
+    return got[0]
 
 
 def case_sibling_disks(module, work):
@@ -5071,7 +5139,7 @@ def case_hard_disk_old_state(module, work):
     def disk_copy(w):
         copy, = (w / "saves" / "neost" / "harddisks").glob("by-image/Games.hd/img-*/img-*.hd")
         return copy.read_bytes()[sector:sector + 512]
-    c, media = core(module, work)
+    c, media = core(module, work, {"neost_fast_boot": "disabled"})
     write_prg(media / "HDW.PRG", hd_writer_prg(pattern))
     write_hard_disk(media / "Games.hd", {"AUTO/HDW.PRG": (media / "HDW.PRG").read_bytes()})
     original = (media / "Games.hd").read_bytes()
@@ -5228,7 +5296,7 @@ def case_hard_disk_restart_runahead(module, work):
     prg = hd_writer_prg(pattern)
     prg[23:25] = [0x6000, (len(prg) - 24) * 2]
     prg += [0x23FC, 0x4E4F, 0x5354, 0x0018, 0x0000, 0x4AFC] + LOOP
-    c, media = core(module, work, {"neost_clock": "fixed"})
+    c, media = core(module, work, {"neost_clock": "fixed", "neost_fast_boot": "disabled"})
     write_prg(media / "HDW.PRG", prg)
     write_hard_disk(media / "Games.hd", {"AUTO/HDW.PRG": (media / "HDW.PRG").read_bytes()})
     out = []
@@ -5269,7 +5337,7 @@ def case_hard_disk_standalone(module, work):
     """Copie privée ouverte elle-même (pas d'original à comparer) : un état se reprend tant
     que le disque n'a pas changé, il est refusé ensuite, jamais mêlé."""
     pattern = (b"NEOST-ACSI-OVERLAY" * 29)[:512]
-    c, media = core(module, work)
+    c, media = core(module, work, {"neost_fast_boot": "disabled"})
     write_prg(media / "HDW.PRG", hd_writer_prg(pattern))
     write_hard_disk(media / "Games.hd", {"AUTO/HDW.PRG": (media / "HDW.PRG").read_bytes()})
     assert c.load(media / "Games.hd")
@@ -5515,7 +5583,7 @@ def case_gemdos_runahead_writes(module, work):
     """Anticipation, retour arrière : les écritures des trames défaites sur C: le sont aussi
     (journal de GemdosHd). Un ajout en fin de fichier n'est fait qu'une fois, une relecture ne
     voit jamais le futur, et un état repris rend au fichier sa taille d'alors."""
-    c, media = core(module, work, {"neost_clock": "fixed"})
+    c, media = core(module, work, {"neost_clock": "fixed", "neost_fast_boot": "disabled"})
     c.savestate_context = 1                     # RUNAHEAD_SAME_INSTANCE
     d = media / "APPEND"
     d.mkdir()
@@ -5587,7 +5655,7 @@ def case_gemdos_manual_load_keeps(module, work):
     revient à son instant (comme la disquette et le disque dur), mais ce que le programme
     avait écrit est d'abord copié dans saves/neost/undone ; jamais sous anticipation. Sans
     dossier de sauvegardes, rien ne peut être gardé : rien n'est défait."""
-    c, media = core(module, work, {"neost_clock": "fixed"})
+    c, media = core(module, work, {"neost_clock": "fixed", "neost_fast_boot": "disabled"})
     d = media / "APPEND"
     d.mkdir()
     write_prg(d / "APPEND.PRG", append_prg())
@@ -5667,7 +5735,7 @@ def case_gemdos_manual_load_keeps(module, work):
     c.lib.retro_unload_game()
     c.close()
     # Dossier d'origine : la copie va dans les sauvegardes, jamais à côté du programme.
-    c = core_again(module, work, {"neost_clock": "fixed", "neost_gemdos_writes": "original"})
+    c = core_again(module, work, {"neost_clock": "fixed", "neost_fast_boot": "disabled", "neost_gemdos_writes": "original"})
     c.savestate_context = 0
     assert c.load(d / "APPEND.PRG"), c.messages
     c.run(260)
@@ -5860,8 +5928,8 @@ def case_second_instance_media(module, work):
         (media / "w.m3u").write_text("#AUTO:A:\\APPEND.PRG\nw.st\n")
         write_hard_disk(media / "Boot.hd", {"AUTO/APPEND.PRG": c.read_bytes()})
         for content, frames in (("w.m3u", 1100), ("Boot.hd", 900)):
-            first = Core(module, system, saves, {"neost_clock": "fixed"})
-            second = Core(copy, system, saves, {"neost_clock": "fixed"}) if run == "pair" else None
+            first = Core(module, system, saves, {"neost_clock": "fixed", "neost_fast_boot": "disabled"})
+            second = Core(copy, system, saves, {"neost_clock": "fixed", "neost_fast_boot": "disabled"}) if run == "pair" else None
             assert first.load(media / content), first.messages
             if second:
                 assert second.load(media / content)
@@ -5886,13 +5954,13 @@ def case_second_instance_media(module, work):
     finals = {}
     for promote in ("solo", "serialize", "load"):
         shutil.rmtree(saves / "neost" / "disks")
-        first = Core(module, system, saves, {"neost_clock": "fixed"})
+        first = Core(module, system, saves, {"neost_clock": "fixed", "neost_fast_boot": "disabled"})
         assert first.load(media / "w.m3u")
         if promote == "solo":
             first.run(600)
             first.close()
         else:
-            second = Core(work / "pair" / "second" / module.name, system, saves, {"neost_clock": "fixed"})
+            second = Core(work / "pair" / "second" / module.name, system, saves, {"neost_clock": "fixed", "neost_fast_boot": "disabled"})
             assert second.load(media / "w.m3u")
             first.savestate_context = second.savestate_context = 2
             first.run(200)
@@ -6391,6 +6459,73 @@ def case_tos_uk_order(module, work):
     both = sysvars(["etos256uk.img", "etos512uk.img"])
     assert both == only256, "STE started with etos512uk.img"
     return "STE: etos256uk.img chosen before etos512uk.img"
+
+
+def case_tos_english(module, work):
+    """TOS automatique, toujours en anglais : EmuTOS au bureau, même avec des TOS Atari installés ;
+    pour un contenu, le TOS Atari britannique s'il y est, sinon EmuTOS, jamais l'allemand ni le français."""
+    from libretro_frontend import Core
+
+    def label(roms, content):
+        sub = work / "-".join([r[:8] for r in roms] + [str(content)])
+        system, saves, media = sandbox(sub)
+        for f in (system / "neost").iterdir():
+            f.unlink()
+        for r in roms:
+            shutil.copy(ROOT / "roms" / r, system / "neost")
+        c = Core(module, system, saves, {"neost_clock": "fixed", "neost_machine": "st"})
+        assert c.load(media / "diskA.st" if content else None), c.messages
+        text = c.messages[0]
+        c.close()
+        return text
+    assert "EmuTOS UK" in label(["etos192fr.img", "etos192us.img"], False)
+    assert "EmuTOS UK" in label(["etos192fr.img", "etos192us.img"], True)
+    atari = ["tos104de.img", "tos104fr.img", "tos104uk.img"]
+    if not all((ROOT / "roms" / r).is_file() for r in atari + ["tos104us.img"]):
+        return "EmuTOS UK before FR and US; Atari ROMs absent"
+    assert "TOS 1.04 UK" in label(atari, True) and "EmuTOS UK" in label(atari, False)
+    assert "EmuTOS UK" in label(atari[:2] + ["tos104us.img"], True)
+    return "desktop: EmuTOS UK; content: TOS 1.04 UK, or EmuTOS UK without it"
+
+
+def case_fast_boot_empty_drive(module, work):
+    """Programme de C: sous un TOS Atari, lecteur A vide : les attentes du lecteur et du disque dur
+    (35 s d'écran blanc sous TOS 1.04, 84 s de barre sous TOS 2.06) passent par le démarrage
+    accéléré, et une reprise d'état pendant ces attentes se rejoue à l'identique."""
+    from libretro_frontend import Core
+
+    def run(rom, machine, mode):
+        system, saves, media = sandbox(work / f"{machine}{mode}")
+        shutil.copy(ROOT / "roms" / rom, system / "neost")          # avant le cœur, qui liste les TOS
+        c = Core(module, system, saves, {"neost_machine": machine, "neost_tos": rom,
+                                         "neost_clock": "fixed", "neost_fast_boot": mode})
+        body = SUPER + [0x21FC, 0x1234, 0x5678, 0x0600, 0x60FE]          # témoin en $600, boucle
+        write_prg(media / "MARK.PRG", body)
+        assert c.load(media / "MARK.PRG") and "EmuTOS" not in c.messages[0], c.messages
+        for n in range(1, 6000):
+            if n == 120 and mode == "enabled":
+                state = c.save_state()
+                assert state, "state refused during the wait"
+                c.run(5)
+                after = c.save_state()
+                assert c.load_state(state)
+                c.run(5)
+                assert c.save_state() == after, f"{machine}: the replay of the wait differs"
+                assert c.load_state(state)
+            c.run(1)
+            if c.ram()[0x600:0x604] == bytes.fromhex("12345678"):
+                c.close()
+                return n
+        raise AssertionError(f"{machine} {mode}: the program never started")
+    roms = {"st": "tos104uk.img", "megaste": "tos206uk.img"}
+    if not all((ROOT / "roms" / r).is_file() for r in roms.values()):
+        return "skipped: roms/tos104uk.img or tos206uk.img absent"
+    out = []
+    for machine, rom in roms.items():
+        slow, fast = run(rom, machine, "disabled"), run(rom, machine, "enabled")
+        assert fast * 4 < slow, f"{machine}: {slow} -> {fast} host frames"
+        out.append(f"{machine} {slow} -> {fast}")
+    return "host frames to the program: " + ", ".join(out)
 
 
 def case_first_contact(module, work):

@@ -239,6 +239,11 @@ public:
     bool floppyCommandActive() const {
         return command_ != 0 && driveSel_ >= 0 && drive_[driveSel_].present();
     }
+    // Une commande disquette en cours sur un lecteur VIDE : elle n'aboutira pas, le programme
+    // attend son délai de garde (1,5 s et plus au TOS, avec ses reprises).
+    bool emptyDriveCommandActive() const {
+        return command_ != 0 && driveSel_ >= 0 && !drive_[driveSel_].present();
+    }
     // Secteur LOGIQUE `lsn` (512 octets) de la disquette montée, lu HORS émulation : ni
     // la tête, ni l'horloge, ni l'état ne bougent. Pour un frontend qui veut le
     // catalogue d'une image (io/FloppyCatalog). STX/IPF : géométrie tirée du BPB du

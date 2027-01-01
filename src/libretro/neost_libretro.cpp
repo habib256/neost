@@ -365,10 +365,12 @@ void buildOptions(int lang) {
          {"ste", "STE"}, {"megaste", "Mega STE"}, {"tt", "TT030"}, {"falcon", "Falcon030"}}, "auto"));
     {
         retro_core_option_v2_definition d = def("neost_tos", T("TOS (restart)", "TOS (redémarrage)"),
-            T("Choose a TOS from the system folder or a built-in EmuTOS. Automatic prefers installed "
-              "firmware and uses the built-in version when no installed ROM suits the machine.",
-              "Choisir un TOS du dossier système ou un EmuTOS embarqué. En automatique, le cœur préfère "
-              "les ROM installées et utilise EmuTOS embarqué si aucune ne convient à la machine."),
+            T("Choose a TOS from the system folder or a built-in EmuTOS. Automatic uses an installed "
+              "Atari TOS in English to run games, otherwise EmuTOS in English. If a floppy disk does not start, "
+              "another installed TOS is tried.",
+              "Choisir un TOS du dossier système ou un EmuTOS embarqué. En automatique, les jeux "
+              "prennent un TOS Atari anglais s'il est installé, sinon EmuTOS en anglais. Si une disquette ne "
+              "démarre pas, un autre TOS installé est essayé."),
             "system", {{"auto", T("Automatic", "Automatique")}}, "auto");
         std::size_t i = 1;
         for (const auto& f : g_tosFiles) {
@@ -380,8 +382,8 @@ void buildOptions(int lang) {
         defs.push_back(d);
     }
     defs.push_back(def("neost_embedded_tos", T("Automatic built-in firmware", "Firmware embarqué automatique"),
-        T("Allow Automatic TOS selection to fall back to built-in EmuTOS.",
-          "Autorise la sélection automatique du TOS à se replier sur EmuTOS embarqué."),
+        T("Allow Automatic TOS selection to use the built-in EmuTOS.",
+          "Autorise la sélection automatique du TOS à prendre l'EmuTOS embarqué."),
         "system", {{"enabled", on}, {"disabled", off}}, "enabled"));
     defs.push_back(def("neost_ram", T("Memory (restart)", "Mémoire (redémarrage)"),
         T("ST-RAM size. Automatic: 1 MB (TT and Falcon: 4 MB), and a program that crashes after writing beyond it restarts with more.",
@@ -2043,6 +2045,22 @@ std::size_t parseRam(const std::string& v, MachineType machine) {
     return parseRamBytes(automatic ? (machine == MachineType::Falcon ? "4m" : "1m") : v);
 }
 
+// Mémoire automatique : un programme dont le texte, les données et le BSS ne tiennent pas dans `ram`
+// reçoit 4 Mo. Sinon le TOS le refuse (« not enough memory » sous EmuTOS, rien sous TOS 1.04) et
+// le joueur ne voit que le bureau. Le fichier est lu avant le démarrage : même choix à chaque chargement.
+// [C] En-tête GEMDOS : $601A, puis trois longs, texte, données et BSS.
+// [F] Réserve du TOS, de l'écran et du bureau : 192 Ko ; Malloc(-1) depuis un programme lancé du bureau trancherait.
+std::size_t ramForProgram(const std::string& path, std::size_t ram) {
+    constexpr std::size_t kReserve = 192u << 10, kLarge = 4u << 20;
+    if (ram >= kLarge || !isProgramExt(extOf(path))) return ram;
+    std::ifstream in(neost::u8::path(path), std::ios::binary);
+    unsigned char h[14];
+    if (!in.read(reinterpret_cast<char*>(h), sizeof h) || h[0] != 0x60 || h[1] != 0x1A) return ram;
+    uint64_t need = kReserve;
+    for (int at : {2, 6, 10}) need += uint64_t(h[at]) << 24 | h[at + 1] << 16 | h[at + 2] << 8 | h[at + 3];
+    return need > ram && need <= kLarge ? kLarge : ram;
+}
+
 // TOS et machine de la session. Faux (avec un message) si aucun TOS n'est utilisable.
 const EmbeddedTos* fallbackFirmware(MachineType machine) {
     if (optionValue("neost_embedded_tos", "enabled") == "disabled") return nullptr;
@@ -2069,13 +2087,14 @@ bool chooseTos(const std::string& contentPath, bool wantsSte, const std::vector<
         const std::string p = firmwarePath(f);
         if (neost::readTosInfo(p, t)) found.push_back({p, t});
     }
-    // À égalité, pickTosForMachine garde le premier : l'EmuTOS britannique (PAL, QWERTY)
-    // passe devant les autres pays, comme l'EmuTOS intégré. L'ordre alphabétique donnait
+    // À égalité, pickTosForMachine garde le premier : le TOS britannique (PAL, QWERTY), EmuTOS
+    // ou Atari, passe devant les autres pays, comme l'EmuTOS intégré. (Atari : depuis le
+    // 2027-01-01 ; un dossier complet donnait le TOS allemand.) L'ordre alphabétique donnait
     // le français, donc un clavier AZERTY, au paquet complet. Partition STABLE : les
     // britanniques gardent entre eux l'ordre des noms. Les insérer chacun en tête
     // l'inversait, et un STE prenait etos512uk avant etos256uk (même version 2.06).
     std::stable_partition(found.begin(), found.end(),
-                          [](const auto& f) { return f.second.emuTos && f.second.country == 3; });
+                          [](const auto& f) { return f.second.country == 3; });
     std::vector<std::string> files;
     std::vector<neost::TosInfo> infos;
     for (const auto& [p, t] : found) { files.push_back(p); infos.push_back(t); }
@@ -2118,16 +2137,38 @@ bool chooseTos(const std::string& contentPath, bool wantsSte, const std::vector<
         notify("TOS " + tOpt + " not found, choosing one", 4000, RETRO_LOG_WARN);
     }
     if (autoMachine) machine = preferred;
-    // Un TOS Atari PAL de préférence : la plupart des jeux ST visent le 50 Hz. Le pays
-    // reste libre (country = -1).
+    // Automatique, toujours en anglais (décision de l'auteur, 2027-01-01). Un contenu : le TOS Atari
+    // britannique installé, qui fait tourner plus de jeux qu'EmuTOS. Un TOS américain vaut sur TT et
+    // Falcon ; sur ST et STE couleur il mettrait les jeux européens à 60 Hz. Sinon, et au bureau :
+    // l'EmuTOS britannique installé ou l'embarqué. À défaut, ce qui fait tourner la machine, en PAL.
+    // Les autres pays se choisissent par l'option et servent de repli (checkBootFailed).
     neost::TosInfo want;
-    want.emuTos = false;
     want.ntsc = false;
-    int i = neost::pickTosForMachine(machine, &want, infos);
+    want.country = 3;
+    int i = -1;
+    if (!contentPath.empty()) {
+        std::vector<neost::TosInfo> english;
+        std::vector<int> from;
+        for (std::size_t k = 0; k < infos.size(); ++k)
+            if (!infos[k].emuTos && (infos[k].country == 3 || (infos[k].country == 0 && machineHas68030(machine)))) {
+                english.push_back(infos[k]);
+                from.push_back(int(k));
+            }
+        want.emuTos = false;
+        const int best = neost::pickTosForMachine(machine, &want, english);
+        if (best >= 0) i = from[std::size_t(best)];
+    }
     if (i < 0) {
-        if (const auto* rom = fallbackFirmware(machine)) {
-            tosPath = rom->key;
-            return true;
+        want.emuTos = true;
+        i = neost::pickTosForMachine(machine, &want, infos);
+        const auto english = [&](const neost::TosInfo& t) {
+            return t.emuTos && (t.country == 3 || (t.country == 0 && machineHas68030(machine)));
+        };
+        if (i < 0 || !english(infos[std::size_t(i)])) {
+            if (const auto* rom = fallbackFirmware(machine)) {
+                tosPath = rom->key;
+                return true;
+            }
         }
     }
     if (i < 0 && autoMachine && !scsi) {
@@ -3832,7 +3873,8 @@ bool loadContent(const char* path) {
         return false;
     }
     machine = romMachine;
-    const std::size_t ram = playlistRam ? parseRamBytesOrZero(*boot.ram) : parseRam(ramOption, machine);
+    std::size_t ram = playlistRam ? parseRamBytesOrZero(*boot.ram) : parseRam(ramOption, machine);
+    if (!playlistRam && ramOption == "auto") ram = ramForProgram(content, ram);
     if (playlistRam && (!ram || machineRamBytes(machine, ram) != ram)) {
         notify(neost::lr::L("Invalid #NEOST-ST-RAM for the selected machine",
                            "#NEOST-ST-RAM invalide pour la machine choisie"), 5000, RETRO_LOG_ERROR);
@@ -4262,6 +4304,27 @@ void publishMemoryMap() {
     g_s.publishedRam = bus.ram.data();
 }
 
+// Le programme courant du GEMDOS est-il le bureau ? Son code est en ROM ; celui d'un programme lancé
+// par AUTO est en RAM. Le tableau Line-A ne suffit pas : il est déjà valide pendant AUTO, et un jeu
+// qui tournait passait pour un échec (Bruce Lee, Pipe Dream, Cybernoid II sous EmuTOS).
+// [C] En-tête du TOS, +$28 (≥ 1.02) : adresse du pointeur de page de base ; $602C sous TOS 1.00.
+//     Page de base, +8 : début du texte. Relevé le 2027-01-01 au bureau d'EmuTOS 192 et 256 Ko et des
+//     TOS 1.00, 1.02, 1.04 et 1.62 UK : toujours en ROM.
+bool desktopIsCurrentProcess(const Machine& m) {
+    const auto& ram = m.bus.ram;
+    const auto& rom = m.bus.rom;
+    if (rom.size() < 0x2C || ram.size() < 0x10000) return false;
+    const auto be32 = [](const auto& b, std::size_t a) {
+        return uint32_t(b[a]) << 24 | uint32_t(b[a + 1]) << 16 | uint32_t(b[a + 2]) << 8 | b[a + 3];
+    };
+    const uint32_t run = (rom[2] << 8 | rom[3]) < 0x102 ? 0x602C : be32(rom, 0x28);
+    if (run < 0x800 || run > ram.size() - 4) return false;
+    const uint32_t page = be32(ram, run);
+    if (page < 0x800 || page > ram.size() - 256) return false;
+    const uint32_t text = be32(ram, page + 8);
+    return text >= m.bus.romBase && text < m.bus.romBase + rom.size();
+}
+
 // Repli de TOS : une disquette qui devait démarrer seule (boot exécutable ou \AUTO),
 // sans rien d'autre à lancer, laisse la machine au bureau GEM — ce TOS ne la fait pas
 // démarrer (Vroom de Lankhor sous TOS 1.04, dans NeoST comme dans Hatari, quand 1.00,
@@ -4269,14 +4332,31 @@ void publishMemoryMap() {
 // redémarre avec un autre TOS de la même machine, deux fois au plus, TOS « Automatic »
 // seulement. Le bureau se voit à son tableau Line-A (Machine::desktopMousePosition),
 // stable une seconde, au moins 10 s après le démarrage. Ne dépend que de l'état émulé.
+//
+// Même redémarrage pour un contenu qui PLANTE sous EmuTOS dans sa première minute (Lemmings, Nitro et
+// Simulcra en versions pirates) : un TOS Atari installé, quel que soit son pays, le fait souvent tourner. Le
+// plantage se lit en $380 (cf. checkMissingMemory, examiné avant) ou au 68000 arrêté.
 bool checkBootFailed() {
-    if (!g_s.bootExpected || g_s.triedTos.size() >= 3) return false;
-    if (optionValue("neost_tos", "auto") != "auto") return false;
+    constexpr int64_t kCrashFrames = 3000;
+    if (g_s.triedTos.size() >= 3 || g_s.content.empty()) return false;
     Machine& m = *g_s.machine;
-    if (++g_s.framesSinceLoad < 500 || g_s.framesSinceLoad % 50) return false;
-    int x, y, w, h;
-    if (!m.desktopMousePosition(x, y, w, h)) { g_s.desktopSeen = 0; return false; }
-    if (++g_s.desktopSeen < 2) return false;
+    const int64_t frame = ++g_s.framesSinceLoad;
+    const auto& ram = m.bus.ram;
+    const bool crashed = frame <= kCrashFrames && ram.size() > 0x384
+        && (m.cpu.halted() || (ram[0x380] == 0x12 && ram[0x381] == 0x34 && ram[0x382] == 0x56 && ram[0x383] == 0x78));
+    neost::TosInfo cur;
+    bool haveCur = false;
+    if (crashed) {
+        haveCur = firmwareInfo(g_s.tosPath, cur);
+        if (!haveCur || !cur.emuTos) return false;
+    } else {
+        if (!g_s.bootExpected || frame < 500 || frame % 50) return false;
+        int x, y, w, h;
+        if (!desktopIsCurrentProcess(m) || !m.desktopMousePosition(x, y, w, h)) { g_s.desktopSeen = 0; return false; }
+        if (++g_s.desktopSeen < 2) return false;
+        haveCur = firmwareInfo(g_s.tosPath, cur);
+    }
+    if (optionValue("neost_tos", "auto") != "auto") return false;
     // Un autre TOS pour cette machine, jamais essayé : TosChoice, sur les seuls restants.
     std::vector<std::string> files;
     std::vector<neost::TosInfo> infos;
@@ -4285,28 +4365,36 @@ bool checkBootFailed() {
         neost::TosInfo t;
         if (std::find(g_s.triedTos.begin(), g_s.triedTos.end(), p) != g_s.triedTos.end()) continue;
         if (!neost::readTosInfo(p, t)) continue;
-        // Le même EmuTOS dans une autre langue ne démarrera pas mieux : un redémarrage pour rien.
+        // Le même EmuTOS dans une autre langue, ou dans sa ROM de 512 Ko (qui se dit 2.06 et non 1.04),
+        // ne démarrera pas mieux : un redémarrage pour rien.
         const bool translated = t.emuTos && std::any_of(g_s.triedTos.begin(), g_s.triedTos.end(),
             [&](const std::string& tried) {
                 neost::TosInfo old;
-                return firmwareInfo(tried, old) && old.emuTos && old.ver == t.ver && old.ntsc == t.ntsc;
+                return firmwareInfo(tried, old) && old.emuTos && old.ntsc == t.ntsc;
             });
-        if (!translated) { files.push_back(p); infos.push_back(t); }
+        if (!translated && !(crashed && t.emuTos)) { files.push_back(p); infos.push_back(t); }
     }
-    neost::TosInfo cur;
-    const bool haveCur = firmwareInfo(g_s.tosPath, cur);
+    // Après EmuTOS, un TOS Atari, PAL et britannique de préférence : un autre EmuTOS a peu de chances
+    // de faire mieux.
+    if (haveCur && cur.emuTos) { cur.emuTos = false; cur.country = 3; cur.ntsc = false; }
     const int i = neost::pickTosForMachine(m.machineType(), haveCur ? &cur : nullptr, infos);
+    if (i < 0) {
+        g_s.bootExpected = false;               // une décision par chargement
+        if (crashed) g_s.framesSinceLoad = kCrashFrames;
+        return false;
+    }
     Session::RestartUndo undo = restartSnapshot();
-    g_s.bootExpected = false;                   // une décision par chargement
-    if (i < 0) return false;
+    g_s.bootExpected = false;
     g_s.undo = std::move(undo);
     const std::string before = tosLabel(g_s.tosPath, g_s.machine->machineType());
     g_s.tosOverride = files[std::size_t(i)];
     const std::string content = g_s.content;
-    logf(RETRO_LOG_INFO, "the disk left the machine at the desktop with %s: retrying with %s\n", before.c_str(),
+    logf(RETRO_LOG_INFO, "%s with %s: retrying with %s\n",
+         crashed ? "the program crashed" : "the disk left the machine at the desktop", before.c_str(),
          tosLabel(g_s.tosOverride, g_s.machine->machineType()).c_str());
     if (!loadContent(content.empty() ? nullptr : content.c_str())) { g_s.machine.reset(); return false; }
-    notify(neost::lr::L("The disk did not start with ", "La disquette n'a pas démarré avec ") + before +
+    notify((crashed ? neost::lr::L("The program crashed with ", "Le programme a planté avec ")
+                    : neost::lr::L("The disk did not start with ", "La disquette n'a pas démarré avec ")) + before +
            neost::lr::L(": restarted with ", " : redémarré avec ") + tosLabel(g_s.tosPath, g_s.machine->machineType()), 6000);
     publishMemoryMap();
     return true;
@@ -4378,6 +4466,36 @@ bool bootPhase(Machine& m) {
     // 2026-12-02 parce que son cache faisait diverger deux reprises du même état, ne
     // dépend plus que de la RAM depuis le 2026-12-03, mais coûte une recherche par trame.)
     return pc >= m.bus.romBase && pc < m.bus.romBase + m.bus.rom.size();
+}
+
+// Le TOS attend-il un lecteur vide ? Sans disquette, il essaie quand même d'amorcer A, puis d'y
+// lire son bureau : 35 s d'écran blanc avant un programme de C: sous TOS 1.04, 32 s sous TOS 4.04
+// (mesuré dans NeoST le 2027-01-01 ; EmuTOS n'attend pas). 68000 dans la ROM : un jeu qui scrute
+// lui-même son lecteur en attendant la disquette suivante garde sa vitesse.
+bool tosWaitsEmptyDrive(Machine& m) {
+    if (!m.fdc.emptyDriveCommandActive()) return false;
+    const uint32_t pc = m.cpu.pc() & 0xFFFFFFu;
+    return pc >= m.bus.romBase && pc < m.bus.romBase + m.bus.rom.size();
+}
+
+// Le TOS n'a encore lancé aucun programme, lecteur A vide. TOS 2.06 et 3.06 laissent alors au disque
+// dur le temps de tourner, barre à l'écran : 84 s sur Mega STE, plus de 100 s sur TT, qu'une touche
+// abrège (mesuré dans NeoST le 2027-01-01). Un joueur croirait à un plantage.
+// [C] En-tête du TOS, mot long à +$28 (os_run, TOS 1.02 et suivants) : adresse du pointeur sur la page de
+//     base du processus courant. TOS 1.04, 2.06, 3.06 et 4.04 : sous _membot ($432) jusqu'au dossier AUTO.
+// Lecteur A garni : un jeu lancé par son secteur d'amorce laisse aussi ce pointeur au système.
+bool tosBeforeFirstProgram(Machine& m) {
+    const auto& ram = m.bus.ram;
+    const auto& rom = m.bus.rom;
+    if (m.cpu.halted() || m.fdc.inserted(0) || rom.size() < 0x2C || ram.size() < 0x4A8) return false;
+    const auto be32 = [](const auto& b, std::size_t a) {
+        return uint32_t(b[a]) << 24 | uint32_t(b[a + 1]) << 16 | uint32_t(b[a + 2]) << 8 | b[a + 3];
+    };
+    if ((rom[2] << 8 | rom[3]) < 0x102) return false;
+    const uint32_t run = be32(rom, 0x28);
+    if (run < 0x800 || run > ram.size() - 4 || be32(ram, run) >= be32(ram, 0x432)) return false;
+    const uint32_t pc = m.cpu.pc() & 0xFFFFFFu;
+    return pc >= m.bus.romBase && pc < m.bus.romBase + rom.size();
 }
 
 // La machine joue-t-elle un son ? Une démo ou un jeu qui charge derrière sa musique la jouerait
@@ -4708,9 +4826,11 @@ RETRO_API void retro_run(void) {
     };
     runFrame();
     // Démarrage accéléré : même principe que le chargement accéléré ci-dessous, tant que le
-    // TOS n'a pas encore vu ses lecteurs (bootPhase, lu dans l'état émulé seul).
+    // TOS n'a pas encore vu ses lecteurs (bootPhase) ou attend un lecteur vide ou le disque
+    // dur (tosWaitsEmptyDrive, tosBeforeFirstProgram), lus dans l'état émulé seul.
     if (neost::lr::g_player.fastBoot && !g_s.inputHeld) {
-        for (int i = 1; i < neost::lr::g_player.fastSpeed && !restartHalted && bootPhase(m); ++i) {
+        for (int i = 1; i < neost::lr::g_player.fastSpeed && !restartHalted
+                        && (bootPhase(m) || (!g_s.soundHold && (tosWaitsEmptyDrive(m) || tosBeforeFirstProgram(m)))); ++i) {
             drainAudio();
             runFrame();
             hurried = true;

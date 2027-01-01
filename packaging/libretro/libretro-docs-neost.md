@@ -52,9 +52,9 @@ on-screen keyboard; holding **L3** shows the help screen with the controls in us
 ## BIOS
 
 No BIOS file is required: EmuTOS (free) is built into the core. With
-**Core Options → System → TOS** on *Automatic*, NeoST uses a TOS image from the system
-directory when one suits the selected machine, otherwise the built-in EmuTOS
-(UK, 50 Hz, for the ST and STE models; US for the TT030 and Falcon030).
+**Core Options → System → TOS** on *Automatic*, NeoST runs content with an English Atari TOS from the
+system directory when one suits the selected machine, otherwise with EmuTOS in English
+(built in: UK, 50 Hz, for the ST and STE models; US for the TT030 and Falcon030).
 
 [Optional firmware files](https://docs.libretro.com/library/bios/) go in the frontend's system directory:
 
