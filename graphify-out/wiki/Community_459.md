@@ -1,6 +1,6 @@
 # Community 459
 
-> 35 nodes
+> 34 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **chmod()** (3 connections) — `src/util/Utf8Io.hpp`
 - **Construction par la chaîne de libretro** (3 connections) — `docs/LIBRETRO.md`
 - **.Dir()** (2 connections) — `src/util/Utf8Io.hpp`
-- *... and 10 more nodes in this community*
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 196](Community_196.md) (4 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 264](Community_264.md) (3 shared connections)
+- [Community 727](Community_727.md) (6 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 389](Community_389.md) (3 shared connections)
 - [Community 24](Community_24.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 673](Community_673.md) (1 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
-- [Community 727](Community_727.md) (1 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 767](Community_767.md) (1 shared connections)
 - [Community 75](Community_75.md) (1 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
-- [Community 147](Community_147.md) (1 shared connections)
-- [Community 455](Community_455.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,7 +54,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 126 (97%)
+- EXTRACTED: 125 (97%)
 - INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,63 +1,68 @@
 # Community 549
 
-> 57 nodes
+> 109 nodes
 
 ## Key Concepts
 
-- **compare_titles.py** (37 connections) — `tools/compare_titles.py`
+- **compare_titles.py** (38 connections) — `tools/compare_titles.py`
+- **compare_sound.py** (29 connections) — `tools/compare_sound.py`
 - **run_ste_dma_audio.py** (28 connections) — `tools/run_ste_dma_audio.py`
-- **title_cmd.py** (22 connections) — `tools/title_cmd.py`
+- **title_cmd.py** (28 connections) — `tools/title_cmd.py`
+- **concurrent_futures** (20 connections)
+- **math** (20 connections)
+- **main()** (18 connections) — `tools/check_compare_titles.py`
+- **compare()** (15 connections) — `tools/compare_sound.py`
+- **build_parser()** (12 connections) — `tools/title_cmd.py`
+- **hatari_shots()** (12 connections) — `tools/compare_titles.py`
 - **one()** (12 connections) — `tools/compare_titles.py`
-- **build_parser()** (11 connections) — `tools/title_cmd.py`
 - **test_replay()** (11 connections) — `tools/run_ste_dma_audio.py`
-- **hatari_shots()** (10 connections) — `tools/compare_titles.py`
+- **run_midi_sequencer.py** (11 connections) — `tools/run_midi_sequencer.py`
+- **SoundCases** (10 connections) — `tools/check_sound_cases.py`
 - **best_match()** (10 connections) — `tools/compare_titles.py`
 - **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
 - **neost_cmd()** (10 connections) — `tools/title_cmd.py`
 - **main()** (9 connections) — `tools/compare_titles.py`
 - **test_cartridge()** (9 connections) — `tools/run_ste_dma_audio.py`
 - **finish_args()** (8 connections) — `tools/title_cmd.py`
+- **parse()** (8 connections) — `tools/title_cmd.py`
 - **neost_frames()** (8 connections) — `tools/compare_titles.py`
 - **read_neost_frames()** (8 connections) — `tools/compare_titles.py`
 - **Path** (8 connections)
-- **parse()** (7 connections) — `tools/title_cmd.py`
-- **parse_mem()** (7 connections) — `tools/title_cmd.py`
-- **swap_copy()** (6 connections) — `tools/title_cmd.py`
-- **main()** (6 connections) — `tools/run_ste_dma_audio.py`
-- **Image** (6 connections)
-- **describe_error()** (5 connections) — `tools/compare_titles.py`
-- **capture()** (5 connections) — `tools/run_ste_dma_audio.py`
-- **check_audio()** (5 connections) — `tools/run_ste_dma_audio.py`
-- **hatari_memsize()** (5 connections) — `tools/title_cmd.py`
-- *... and 32 more nodes in this community*
+- **best_shift()** (7 connections) — `tools/compare_sound.py`
+- *... and 84 more nodes in this community*
 
 ## Relationships
 
-- [Community 24](Community_24.md) (29 shared connections)
+- [Community 24](Community_24.md) (50 shared connections)
+- [Community 37](Community_37.md) (22 shared connections)
+- [Community 51](Community_51.md) (17 shared connections)
 - [Community 614](Community_614.md) (14 shared connections)
-- [Community 415](Community_415.md) (11 shared connections)
-- [Community 735](Community_735.md) (8 shared connections)
-- [Community 727](Community_727.md) (4 shared connections)
-- [Community 204](Community_204.md) (4 shared connections)
-- [Community 51](Community_51.md) (3 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 96](Community_96.md) (2 shared connections)
-- [Community 242](Community_242.md) (1 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
+- [Community 125](Community_125.md) (10 shared connections)
+- [Community 32](Community_32.md) (9 shared connections)
+- [Community 204](Community_204.md) (6 shared connections)
+- [Community 86](Community_86.md) (5 shared connections)
+- [Community 727](Community_727.md) (5 shared connections)
+- [Community 735](Community_735.md) (5 shared connections)
+- [Community 565](Community_565.md) (3 shared connections)
+- [Community 546](Community_546.md) (3 shared connections)
 
 ## Source Files
 
 - `docs/archive/CHANGELOG_0.6.md`
+- `tools/audit_citations.py`
 - `tools/check_compare_titles.py`
+- `tools/check_sound_cases.py`
+- `tools/check_title_cases.py`
+- `tools/compare_sound.py`
 - `tools/compare_titles.py`
+- `tools/run_midi_sequencer.py`
 - `tools/run_ste_dma_audio.py`
 - `tools/title_cmd.py`
 
 ## Audit Trail
 
-- EXTRACTED: 202 (96%)
-- INFERRED: 9 (4%)
+- EXTRACTED: 375 (94%)
+- INFERRED: 22 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

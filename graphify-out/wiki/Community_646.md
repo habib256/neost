@@ -1,37 +1,40 @@
 # Community 646
 
-> 9 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
-- **printerApply()** (8 connections) — `src/gui/PrinterWindow.cpp`
-- **.pagePrinter()** (4 connections) — `src/core/Machine.hpp`
-- **.printerModel()** (4 connections) — `src/core/Machine.hpp`
-- **printerPagesDefaultDir()** (4 connections) — `src/gui/PrinterWindow.cpp`
-- **.printerPagesDir()** (3 connections) — `src/core/Machine.hpp`
-- **App** (3 connections)
-- **Machine** (2 connections)
-- **string** (1 connections)
+- **Rig** (16 connections) — `tests/ikbd_keycode_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_keycode_logic.cpp`
+- **.count()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **.first()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **initializer_list** (1 connections)
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **got** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **ikbd** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_keycode_logic.cpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 541](Community_541.md) (4 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 115](Community_115.md) (1 shared connections)
-- [Community 495](Community_495.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/gui/PrinterWindow.cpp`
+- `tests/ikbd_keycode_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (67%)
-- INFERRED: 9 (33%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

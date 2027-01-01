@@ -1,24 +1,26 @@
 # Community 938
 
-> 2 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **recherche-2026-12-10/README.md** (3 connections) — `docs/archive/recherche-2026-12-10/README.md`
-- **Recherche du 2026-12-10 : sources de test relevées sur le fer** (1 connections) — `docs/archive/recherche-2026-12-10/README.md`
+- **Cubase Lite (MROS 2.15)** (3 connections) — `docs/CASE_STUDIES.md`
+- **Gel au chargement : câble MIDI de bouclage débranché par défaut (2026-08-21)** (2 connections) — `docs/CASE_STUDIES.md`
+- **Sous EmuTOS : MROS adapté par le lanceur web** (1 connections) — `docs/CASE_STUDIES.md`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (2 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/README.md`
+- `docs/CASE_STUDIES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 3 (75%)
+- INFERRED: 1 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

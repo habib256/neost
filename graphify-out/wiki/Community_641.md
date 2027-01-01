@@ -4,43 +4,38 @@
 
 ## Key Concepts
 
-- **.updateBrg()** (10 connections) — `src/io/Scc.hpp`
-- **SCC Z85C30 (Mega STE)** (7 connections) — `docs/MAME_DIVERGENCES.md`
-- **.rtxcClock()** (6 connections) — `src/io/Scc.hpp`
-- **PinClock** (5 connections) — `src/io/Scc.hpp`
-- **.nextBrgPeriod()** (5 connections) — `src/io/Scc.hpp`
-- **.pclkHz()** (5 connections) — `src/io/Scc.hpp`
-- **.asyncBaud()** (4 connections) — `src/io/Scc.hpp`
-- **.getVectorStatus()** (4 connections) — `src/io/Scc.hpp`
-- **.trxcClock()** (3 connections) — `src/io/Scc.hpp`
-- **.updateTtClock()** (3 connections) — `src/io/Scc.hpp`
-- **Scc::updateRR2()** (2 connections) — `src/io/Scc.cpp`
-- **ttClock_** (2 connections) — `src/io/Scc.hpp`
-- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (2 connections) — `TODO.md`
-- **div** (1 connections) — `src/io/Scc.hpp`
-- **hz** (1 connections) — `src/io/Scc.hpp`
+- **RomProbe.cpp** (14 connections) — `src/util/RomProbe.cpp`
+- **classifyPositional()** (6 connections) — `src/util/RomProbe.cpp`
+- **Positional** (5 connections) — `src/util/RomProbe.hpp`
+- **looksLikeTosHeader()** (5 connections) — `src/util/RomProbe.cpp`
+- **looksLikeTosRom()** (5 connections) — `src/util/RomProbe.cpp`
+- **isFloppyImageName()** (4 connections) — `src/util/RomProbe.cpp`
+- **tosRomSize()** (4 connections) — `src/util/RomProbe.cpp`
+- **string** (4 connections)
+- **isFloppyImageExtension()** (3 connections) — `src/util/RomProbe.cpp`
+- **tosHeader()** (2 connections) — `src/util/RomProbe.cpp`
+- **uintmax_t** (2 connections)
+- **string_view** (1 connections)
+- **Floppy** (1 connections) — `src/util/RomProbe.hpp`
+- **Invalid** (1 connections) — `src/util/RomProbe.hpp`
+- **Rom** (1 connections) — `src/util/RomProbe.hpp`
 
 ## Relationships
 
-- [Community 818](Community_818.md) (10 shared connections)
-- [Community 608](Community_608.md) (8 shared connections)
-- [Community 452](Community_452.md) (4 shared connections)
-- [Community 424](Community_424.md) (2 shared connections)
-- [Community 752](Community_752.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 59](Community_59.md) (1 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 727](Community_727.md) (3 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/io/Scc.cpp`
-- `src/io/Scc.hpp`
+- `src/util/RomProbe.cpp`
+- `src/util/RomProbe.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (57%)
-- INFERRED: 19 (43%)
+- EXTRACTED: 32 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

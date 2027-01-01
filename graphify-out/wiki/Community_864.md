@@ -4,26 +4,29 @@
 
 ## Key Concepts
 
-- **NetDiskNotice.hpp** (6 connections) — `src/gui/NetDiskNotice.hpp`
-- **NetDiskNotice.hpp** (5 connections) — `src/gui/NetDiskNotice.hpp`
-- **App** (2 connections) — `src/gui/NetDiskNotice.hpp`
-- **ConfigUi** (2 connections) — `src/gui/NetDiskNotice.hpp`
-- **Machine** (2 connections) — `src/gui/NetDiskNotice.hpp`
+- **Random** (6 connections) — `src/util/Spectrum512.cpp`
+- **Pirates : l'écart d'intro est un tirage au hasard (2026-11-04)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **Pirates, écran d'intro : bruit non reproduit, logo tiré au hasard par XBIOS Random (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
+- **.next()** (1 connections) — `src/util/Spectrum512.cpp`
+- **state** (1 connections) — `src/util/Spectrum512.cpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NetDiskNotice.hpp`
+- `docs/CASE_STUDIES.md`
+- `docs/archive/CHANGELOG_0.6.md`
+- `src/util/Spectrum512.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (62%)
+- INFERRED: 3 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

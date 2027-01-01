@@ -1,27 +1,30 @@
 # Community 850
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **LLE ou HLE : à quel niveau NeoST émule chaque partie** (4 connections) — `docs/LLE_HLE.md`
-- **L'échelle** (2 connections) — `docs/LLE_HLE.md`
-- **Classer une partie** (1 connections) — `docs/LLE_HLE.md`
+- **NavRepeat** (6 connections) — `src/gui/NavRepeat.hpp`
+- **.tick()** (3 connections) — `src/gui/NavRepeat.hpp`
+- **kFirstDelayMs** (1 connections) — `src/gui/NavRepeat.hpp`
+- **kRepeatMs** (1 connections) — `src/gui/NavRepeat.hpp`
+- **next_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **previous_** (1 connections) — `src/gui/NavRepeat.hpp`
 
 ## Relationships
 
-- [Community 608](Community_608.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/LLE_HLE.md`
+- `src/gui/NavRepeat.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 6 (75%)
+- INFERRED: 2 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

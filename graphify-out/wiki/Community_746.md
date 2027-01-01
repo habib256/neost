@@ -4,33 +4,29 @@
 
 ## Key Concepts
 
-- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (7 connections) — `docs/IMPLEMENTED.md`
-- **.readAnalog()** (3 connections) — `src/io/StePads.hpp`
-- **Joypads STE** (3 connections) — `docs/IMPLEMENTED.md`
-- **IKBD HD6301** (2 connections) — `docs/IMPLEMENTED.md`
-- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (2 connections) — `TODO.md`
-- **ACIA clavier** (1 connections) — `docs/IMPLEMENTED.md`
-- **Clavier et souris de l'hôte, traces et pilotage** (1 connections) — `docs/IMPLEMENTED.md`
-- **MIDI** (1 connections) — `docs/IMPLEMENTED.md`
-- **MIDI de l'hôte : synthés, appareils, MTC** (1 connections) — `docs/IMPLEMENTED.md`
+- **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
+- **fullH** (1 connections) — `src/gui/StScreenView.cpp`
+- **fullW** (1 connections) — `src/gui/StScreenView.cpp`
+- **h** (1 connections) — `src/gui/StScreenView.cpp`
+- **u0** (1 connections) — `src/gui/StScreenView.cpp`
+- **u1** (1 connections) — `src/gui/StScreenView.cpp`
+- **v0** (1 connections) — `src/gui/StScreenView.cpp`
+- **v1** (1 connections) — `src/gui/StScreenView.cpp`
+- **w** (1 connections) — `src/gui/StScreenView.cpp`
 
 ## Relationships
 
-- [Community 106](Community_106.md) (2 shared connections)
-- [Community 665](Community_665.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 752](Community_752.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `docs/IMPLEMENTED.md`
-- `src/io/StePads.hpp`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (69%)
-- INFERRED: 4 (31%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

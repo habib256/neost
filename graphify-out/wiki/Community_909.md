@@ -1,24 +1,25 @@
 # Community 909
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **BorderChange** (3 connections) — `src/core/Videl.hpp`
-- **argb** (1 connections) — `src/core/Videl.hpp`
-- **t** (1 connections) — `src/core/Videl.hpp`
+- **MenuKey** (4 connections) — `src/android/AndroidMenu.hpp`
+- **click** (1 connections) — `src/android/AndroidMenu.hpp`
+- **label** (1 connections) — `src/android/AndroidMenu.hpp`
+- **scancode** (1 connections) — `src/android/AndroidMenu.hpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.hpp`
+- `src/android/AndroidMenu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,25 +1,25 @@
 # Community 935
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Audit de cartographie Hatari ↔ NeoST — tables du 2026-07-08 (archive)** (4 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Méthode, sondage et bilan chiffré de l'audit (en-tête d'origine)** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **case_auto_insert_b()** (5 connections) — `tools/run_libretro.py`
+- **drive()** (2 connections) — `tools/run_libretro.py`
+- **swap_in_a()** (2 connections) — `tools/run_libretro.py`
+- **La disquette sœur va dans B lors de l'insertion en A et se restaure avec l'état.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 59](Community_59.md) (1 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

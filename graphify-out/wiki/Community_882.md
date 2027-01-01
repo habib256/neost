@@ -1,31 +1,27 @@
 # Community 882
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **VideoRecorder::run()** (9 connections) — `src/gui/VideoRecorder.cpp`
-- **.audio()** (6 connections) — `src/util/AviWriter.hpp`
-- **.isOpen()** (3 connections) — `src/util/AviWriter.hpp`
-- **.bytes()** (2 connections) — `src/util/AviWriter.hpp`
+- **Layout** (5 connections) — `src/gui/Panels.hpp`
+- **icon** (1 connections) — `src/gui/Panels.hpp`
+- **id** (1 connections) — `src/gui/Panels.hpp`
+- **label** (1 connections) — `src/gui/Panels.hpp`
+- **tip** (1 connections) — `src/gui/Panels.hpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (5 shared connections)
-- [Community 782](Community_782.md) (3 shared connections)
-- [Community 245](Community_245.md) (2 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/VideoRecorder.cpp`
-- `src/util/AviWriter.hpp`
+- `src/gui/Panels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (50%)
-- INFERRED: 8 (50%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

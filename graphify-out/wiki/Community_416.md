@@ -1,13 +1,18 @@
 # Community 416
 
-> 15 nodes
+> 23 nodes
 
 ## Key Concepts
 
 - **RuntimeOptions** (19 connections) — `src/libretro/neost_libretro.cpp`
+- **FloppyIndicators** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **VideoDouble** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **driveSound** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **driveVolume** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **fastFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Activity** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Status** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **haltResetRepeat** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **haltResetSeconds** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **highPass** (1 connections) — `src/libretro/neost_libretro.cpp`
@@ -19,12 +24,13 @@
 - **mousePadGain** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **mouseStick** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **overscanMargin** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Both** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Medium** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
 - [Community 745](Community_745.md) (1 shared connections)
-- [Community 897](Community_897.md) (1 shared connections)
-- [Community 895](Community_895.md) (1 shared connections)
 - [Community 157](Community_157.md) (1 shared connections)
 - [Community 23](Community_23.md) (1 shared connections)
 
@@ -34,7 +40,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

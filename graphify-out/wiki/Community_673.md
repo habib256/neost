@@ -1,62 +1,51 @@
 # Community 673
 
-> 46 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **MidiOutHost.cpp** (50 connections) — `src/audio/MidiOutHost.cpp`
-- **.setDestinations()** (15 connections) — `src/audio/MidiOutHost.hpp`
-- **DWORD** (10 connections) — `extern/lzma/7zTypes.h`
-- **.closeDest_()** (8 connections) — `src/audio/MidiOutHost.hpp`
-- **SysExJob** (7 connections) — `src/audio/MidiOutHost.cpp`
-- **.emit()** (7 connections) — `src/audio/MidiOutHost.hpp`
-- **.sendTo()** (7 connections) — `src/audio/MidiOutHost.hpp`
-- **MidiOutHost::destinations()** (7 connections) — `src/audio/MidiOutHost.cpp`
-- **.panicTo_()** (6 connections) — `src/audio/MidiOutHost.hpp`
-- **.parse()** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **.reapSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **.releasePort_()** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **.sendSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **MidiOutHost::closeDestinations()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **displayName()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **uniqueId()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **vector** (5 connections)
-- **MidiInHost::readerLoop()** (4 connections) — `src/audio/MidiInHost.cpp`
-- **MidiOutHost::openDestinations()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::openEndpoints()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::openVirtualPort()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::workerLoop()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **.ensurePort_()** (3 connections) — `src/audio/MidiOutHost.hpp`
-- **.updateTimerRes_()** (3 connections) — `src/audio/MidiOutHost.hpp`
-- **MidiOutHost::closeVirtualPort()** (3 connections) — `src/audio/MidiOutHost.cpp`
-- *... and 21 more nodes in this community*
+- **.setRxSource()** (12 connections) — `src/io/MidiAcia.hpp`
+- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
+- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
+- **.setMidiSinkTimed()** (7 connections) — `src/io/MidiAcia.hpp`
+- **App::midiRingApply()** (5 connections) — `src/gui/App.cpp`
+- **.setMidiSink()** (3 connections) — `src/io/MidiAcia.hpp`
+- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
+- **function** (3 connections)
+- **Anneau MIDI réseau — MIDIMaze en ligne (`--midi-net H:P[:L]`)** (3 connections) — `docs/EXTENSIONS.md`
+- **Sorties MIDI hôte : synthé GM, port CoreMIDI, Roland MT-32/CM-32L (Munt) — livraison sans gigue (2026-08-21)** (2 connections) — `docs/archive/CHANGELOG_0.5_et_avant.md`
+- **MIDI IN — l'ACIA tire à 31 250 bauds au lieu d'une rafale par trame (2026-08-29)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **function** (1 connections)
 
 ## Relationships
 
-- [Community 44](Community_44.md) (30 shared connections)
-- [Community 220](Community_220.md) (6 shared connections)
-- [Community 93](Community_93.md) (4 shared connections)
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 105](Community_105.md) (4 shared connections)
-- [Community 609](Community_609.md) (3 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 787](Community_787.md) (2 shared connections)
+- [Community 25](Community_25.md) (6 shared connections)
+- [Community 40](Community_40.md) (4 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
 - [Community 67](Community_67.md) (2 shared connections)
-- [Community 381](Community_381.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 436](Community_436.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zTypes.h`
-- `src/audio/MidiInHost.cpp`
-- `src/audio/MidiOutHost.cpp`
-- `src/audio/MidiOutHost.hpp`
+- `docs/EXTENSIONS.md`
+- `docs/archive/CHANGELOG_0.5_et_avant.md`
+- `docs/archive/CHANGELOG_0.6.md`
+- `src/gui/App.cpp`
+- `src/io/MidiAcia.hpp`
+- `src/net/MidiRing.hpp`
+- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 122 (83%)
-- INFERRED: 25 (17%)
+- EXTRACTED: 23 (53%)
+- INFERRED: 20 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,29 +4,24 @@
 
 ## Key Concepts
 
-- **.connect()** (6 connections) — `src/io/TtRtc.hpp`
-- **.BancRtc()** (5 connections) — `tests/tt_rtc_logic.cpp`
-- **Mfp** (1 connections)
-- **Rtc** (1 connections)
-- **Scheduler** (1 connections)
+- **retro_audio_callback** (5 connections) — `src/libretro/libretro.h`
+- **retro_audio_callback_t** (1 connections)
+- **retro_audio_set_state_callback_t** (1 connections)
+- **callback** (1 connections) — `src/libretro/libretro.h`
+- **set_state** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 124](Community_124.md) (2 shared connections)
-- [Community 533](Community_533.md) (1 shared connections)
-- [Community 829](Community_829.md) (1 shared connections)
-- [Community 283](Community_283.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/TtRtc.hpp`
-- `tests/tt_rtc_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (60%)
-- INFERRED: 4 (40%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

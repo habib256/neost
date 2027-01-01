@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **VideoDouble** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **Both** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Medium** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **shforstv (2026-11-15)** (4 connections) — `docs/CASE_STUDIES.md`
+- **shforstv STE : réveil STOP après une HBL préarmée (2026-11-15)** (1 connections) — `docs/CASE_STUDIES.md`
+- **shforstv STF : flash après Espace, base relue pendant VSYNC** (1 connections) — `docs/CASE_STUDIES.md`
+- **shforstv STF : ligne suivante invalidée après Timer B** (1 connections) — `docs/CASE_STUDIES.md`
 
 ## Relationships
 
-- [Community 416](Community_416.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `docs/CASE_STUDIES.md`
 
 ## Audit Trail
 

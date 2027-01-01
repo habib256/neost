@@ -1,31 +1,35 @@
 # Community 776
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Item** (9 connections) — `src/gui/VideoRecorder.hpp`
-- **vector** (1 connections)
-- **frames** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **h** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **pcm** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **px** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **sx** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **sy** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **w** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **SystemVariable** (7 connections) — `src/core/HeatMapView.hpp`
+- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
+- **testSystemVariables()** (5 connections) — `tests/heatmapview_logic.cpp`
+- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
+- **addr** (1 connections) — `src/core/HeatMapView.hpp`
+- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **name** (1 connections) — `src/core/HeatMapView.hpp`
+- **what** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 245](Community_245.md) (1 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 636](Community_636.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/VideoRecorder.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
+- `tests/heatmapview_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (88%)
+- INFERRED: 2 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

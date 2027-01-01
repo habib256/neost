@@ -1,33 +1,46 @@
 # Community 695
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **StxStats** (13 connections) — `src/io/IpfImage.hpp`
-- **dataCrcErrors** (1 connections) — `src/io/IpfImage.hpp`
-- **deleted** (1 connections) — `src/io/IpfImage.hpp`
-- **fuzzySectors** (1 connections) — `src/io/IpfImage.hpp`
-- **idCrcErrors** (1 connections) — `src/io/IpfImage.hpp`
-- **noData** (1 connections) — `src/io/IpfImage.hpp`
-- **sectors** (1 connections) — `src/io/IpfImage.hpp`
-- **timedSectors** (1 connections) — `src/io/IpfImage.hpp`
-- **tracks** (1 connections) — `src/io/IpfImage.hpp`
+- **Disque dur GEMDOS (émulation HD façon Hatari)** (9 connections) — `docs/IMPLEMENTED.md`
+- **coldBoot()** (6 connections) — `src/web/main_web.cpp`
+- **configureMegaCpu()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
+- **keepingHeldInput()** (5 connections) — `src/web/main_web.cpp`
+- **neost_load_tos()** (5 connections) — `src/web/main_web.cpp`
+- **warmBoot()** (4 connections) — `src/web/main_web.cpp`
+- **wsBootBegin()** (4 connections) — `src/web/main_web.cpp`
+- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `docs/archive/CHANGELOG_0.7.md`
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 610](Community_610.md) (3 shared connections)
-- [Community 179](Community_179.md) (1 shared connections)
-- [Community 78](Community_78.md) (1 shared connections)
+- [Community 68](Community_68.md) (14 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 640](Community_640.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 767](Community_767.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
+- [Community 858](Community_858.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 665](Community_665.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 624](Community_624.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.hpp`
+- `docs/IMPLEMENTED.md`
+- `docs/archive/CHANGELOG_0.7.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 29 (69%)
+- INFERRED: 13 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

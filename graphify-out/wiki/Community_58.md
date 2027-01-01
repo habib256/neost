@@ -1,6 +1,6 @@
 # Community 58
 
-> 49 nodes
+> 50 nodes
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - **.setResolution()** (4 connections) — `src/core/NfVdi.hpp`
 - **.row()** (4 connections) — `src/core/NfVdi.cpp`
 - **.planeWord()** (4 connections) — `src/core/NfVdi.cpp`
-- *... and 24 more nodes in this community*
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
@@ -39,10 +39,12 @@
 - [Community 899](Community_899.md) (3 shared connections)
 - [Community 802](Community_802.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 727](Community_727.md) (2 shared connections)
+- [Community 509](Community_509.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
-- [Community 556](Community_556.md) (1 shared connections)
 - [Community 159](Community_159.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 727](Community_727.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 148 (96%)
+- EXTRACTED: 150 (96%)
 - INFERRED: 6 (4%)
 - AMBIGUOUS: 0 (0%)
 

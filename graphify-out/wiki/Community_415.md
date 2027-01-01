@@ -1,73 +1,58 @@
 # Community 415
 
-> 118 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **json** (128 connections)
-- **report_cases()** (25 connections) — `tools/suite_result.py`
-- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
 - **run_all.py** (22 connections) — `tools/run_all.py`
-- **run_disk_campaign.py** (22 connections) — `tools/run_disk_campaign.py`
-- **run_game_replay.py** (18 connections) — `tools/run_game_replay.py`
-- **run_spec512_truth.py** (18 connections) — `tools/run_spec512_truth.py`
-- **suite_result.py** (18 connections) — `tools/suite_result.py`
-- **run_selftests.py** (16 connections) — `tools/run_selftests.py`
-- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
-- **main()** (14 connections) — `tools/run_spec512_truth.py`
-- **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
-- **check_doc_claims.py** (13 connections) — `tools/check_doc_claims.py`
-- **default_module()** (10 connections) — `tools/run_libretro.py`
-- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
-- **capture()** (9 connections) — `tools/make_ref_traces.py`
-- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
 - **main()** (8 connections) — `tools/run_all.py`
-- **main()** (8 connections) — `tools/run_disk_campaign.py`
-- **main()** (8 connections) — `tools/run_game_replay.py`
-- **play()** (8 connections) — `tools/run_game_replay.py`
-- **run_one()** (8 connections) — `tools/run_selftests.py`
-- **main()** (7 connections) — `tools/libretro_corpus.py`
-- **worker()** (7 connections) — `tools/libretro_sync_campaign.py`
-- **compare_argv()** (7 connections) — `tools/run_game_replay.py`
-- *... and 93 more nodes in this community*
+- **.check_cases()** (7 connections) — `tools/check_suite_result.py`
+- **run_tier()** (6 connections) — `tools/run_all.py`
+- **CoverageTests** (5 connections) — `tools/check_suite_result.py`
+- **ReplayTests** (5 connections) — `tools/check_suite_result.py`
+- **run_step()** (5 connections) — `tools/run_all.py`
+- **git_hooks_dir()** (4 connections) — `tools/run_all.py`
+- **.invoke()** (4 connections) — `tools/check_suite_result.py`
+- **gui_available()** (4 connections) — `tools/run_all.py`
+- **report_guards()** (4 connections) — `tools/run_all.py`
+- **check_guard_registry()** (3 connections) — `tools/run_all.py`
+- **install_hook()** (3 connections) — `tools/run_all.py`
+- **selftest_ids()** (3 connections) — `tools/run_all.py`
+- **Quatre bugs d'outillage que Windows a mis au jour** (3 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **.test_all_skipped()** (2 connections) — `tools/check_suite_result.py`
+- **.test_failure_with_skip()** (2 connections) — `tools/check_suite_result.py`
+- **.test_partial()** (2 connections) — `tools/check_suite_result.py`
+- **.test_failure_commands_replay_only_the_failed_steps()** (2 connections) — `tools/check_suite_result.py`
+- **.test_gui_image_regenerates_its_input()** (2 connections) — `tools/check_suite_result.py`
+- **fast_tier_proprietary()** (2 connections) — `tools/run_all.py`
+- **run_one()** (1 connections) — `tools/check_suite_result.py`
+- **.test_ids_are_unique_and_safe_to_paste()** (1 connections) — `tools/check_suite_result.py`
+- **Path** (1 connections)
+- **None si le boot GUI peut tourner, sinon la raison du SKIP (recensée).** (1 connections) — `tools/run_all.py`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 24](Community_24.md) (92 shared connections)
-- [Community 614](Community_614.md) (46 shared connections)
-- [Community 735](Community_735.md) (24 shared connections)
-- [Community 86](Community_86.md) (16 shared connections)
-- [Community 565](Community_565.md) (11 shared connections)
-- [Community 549](Community_549.md) (11 shared connections)
-- [Community 449](Community_449.md) (10 shared connections)
-- [Community 96](Community_96.md) (9 shared connections)
-- [Community 172](Community_172.md) (6 shared connections)
-- [Community 125](Community_125.md) (6 shared connections)
-- [Community 51](Community_51.md) (5 shared connections)
-- [Community 435](Community_435.md) (5 shared connections)
+- [Community 24](Community_24.md) (13 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
+- [Community 614](Community_614.md) (2 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 381](Community_381.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/archive/CHANGELOG_0.6.md`
-- `tools/check_compare_titles.py`
-- `tools/check_doc_claims.py`
-- `tools/check_env_locks.py`
 - `tools/check_suite_result.py`
-- `tools/libretro_corpus.py`
-- `tools/libretro_sync_campaign.py`
-- `tools/make_ref_traces.py`
 - `tools/run_all.py`
-- `tools/run_disk_campaign.py`
-- `tools/run_game_replay.py`
-- `tools/run_libretro.py`
-- `tools/run_selftests.py`
-- `tools/run_spec512_truth.py`
-- `tools/suite_result.py`
 
 ## Audit Trail
 
-- EXTRACTED: 485 (97%)
-- INFERRED: 15 (3%)
+- EXTRACTED: 62 (95%)
+- INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

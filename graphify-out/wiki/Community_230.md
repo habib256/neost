@@ -1,51 +1,53 @@
 # Community 230
 
-> 28 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Reader** (15 connections) — `src/util/Archive.hpp`
-- **ZipMember** (14 connections) — `src/util/Archive.hpp`
-- **Member** (12 connections) — `src/util/Archive.hpp`
-- **.members()** (6 connections) — `src/util/Archive.hpp`
-- **string** (2 connections)
-- **vector** (2 connections)
-- **.Reader()** (1 connections) — `src/util/Archive.hpp`
-- **.operator=()** (1 connections) — `src/util/Archive.hpp`
-- **.directory()** (1 connections) — `src/util/Archive.hpp`
-- **unique_ptr** (1 connections)
-- **SevenZip** (1 connections)
-- **directory** (1 connections) — `src/util/Archive.hpp`
-- **dosDate** (1 connections) — `src/util/Archive.hpp`
-- **dosTime** (1 connections) — `src/util/Archive.hpp`
-- **name** (1 connections) — `src/util/Archive.hpp`
-- **size** (1 connections) — `src/util/Archive.hpp`
-- **data_** (1 connections) — `src/util/Archive.hpp`
-- **kMaxUnpacked** (1 connections) — `src/util/Archive.hpp`
-- **sz_** (1 connections) — `src/util/Archive.hpp`
-- **zip_** (1 connections) — `src/util/Archive.hpp`
-- **compressedSize** (1 connections) — `src/util/Archive.hpp`
-- **crc** (1 connections) — `src/util/Archive.hpp`
-- **dosDate** (1 connections) — `src/util/Archive.hpp`
-- **dosTime** (1 connections) — `src/util/Archive.hpp`
-- **localHeader** (1 connections) — `src/util/Archive.hpp`
-- *... and 3 more nodes in this community*
+- **testHostFrontend()** (12 connections) — `tests/host_frontend_logic.cpp`
+- **KeyGate** (8 connections) — `src/gui/StKeys.hpp`
+- **HeldKeys** (8 connections) — `src/gui/StKeys.hpp`
+- **DesktopKeyboard** (6 connections) — `src/gui/StKeys.hpp`
+- **.event()** (5 connections) — `src/gui/StKeys.hpp`
+- **MenuInputGate** (3 connections) — `src/gui/NavRepeat.hpp`
+- **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
+- **.release()** (3 connections) — `src/gui/StKeys.hpp`
+- **.onScreen()** (2 connections) — `src/gui/StKeys.hpp`
+- **.physical()** (2 connections) — `src/gui/StKeys.hpp`
+- **.press()** (2 connections) — `src/gui/StKeys.hpp`
+- **.hold()** (2 connections) — `src/gui/StKeys.hpp`
+- **.keep()** (2 connections) — `src/gui/StKeys.hpp`
+- **.held()** (1 connections) — `src/gui/StKeys.hpp`
+- **.release()** (1 connections) — `src/gui/StKeys.hpp`
+- **array** (1 connections)
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **KeyCount** (1 connections)
+- **blocked_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **held_** (1 connections) — `src/gui/StKeys.hpp`
+- **holding_** (1 connections) — `src/gui/StKeys.hpp`
+- **kept_** (1 connections) — `src/gui/StKeys.hpp`
 
 ## Relationships
 
-- [Community 169](Community_169.md) (5 shared connections)
-- [Community 235](Community_235.md) (4 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 122](Community_122.md) (1 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
+- [Community 381](Community_381.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Archive.hpp`
+- `src/gui/NavRepeat.hpp`
+- `src/gui/StKeys.hpp`
+- `tests/host_frontend_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (93%)
-- INFERRED: 3 (7%)
+- EXTRACTED: 29 (71%)
+- INFERRED: 12 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

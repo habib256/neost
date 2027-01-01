@@ -1,46 +1,50 @@
 # Community 444
 
-> 17 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **TtRtc::onEvent()** (13 connections) — `src/io/TtRtc.cpp`
-- **.schedule()** (12 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::read()** (11 connections) — `src/io/TtRtc.cpp`
-- **.secondTicks()** (10 connections) — `src/io/TtRtc.hpp`
-- **.write()** (9 connections) — `src/io/TtRtc.hpp`
-- **.ticksAt()** (8 connections) — `src/io/TtRtc.hpp`
-- **.updating()** (7 connections) — `src/io/TtRtc.hpp`
-- **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
-- **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
-- **.updateTicks()** (5 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
-- **.cycleAt()** (4 connections) — `src/io/TtRtc.hpp`
-- **.updateIrq()** (4 connections) — `src/io/TtRtc.hpp`
-- **.now()** (3 connections) — `src/io/TtRtc.hpp`
-- **.advanceCalendar()** (2 connections) — `src/io/TtRtc.hpp`
-- **.periodicTicks()** (2 connections) — `src/io/TtRtc.hpp`
-- **DateTime** (1 connections)
+- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
+- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
+- **default_module()** (10 connections) — `tools/run_libretro.py`
+- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
+- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
+- **main()** (7 connections) — `tools/libretro_corpus.py`
+- **worker()** (7 connections) — `tools/libretro_sync_campaign.py`
+- **multiprocessing** (7 connections)
+- **apply()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **h()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **run_runahead()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **make_core()** (4 connections) — `tools/libretro_sync_campaign.py`
+- **run_plain()** (4 connections) — `tools/libretro_sync_campaign.py`
+- **inputs()** (3 connections) — `tools/libretro_sync_campaign.py`
+- **contact_sheet()** (2 connections) — `tools/libretro_corpus.py`
+- **Campagne de compatibilité du cœur libretro sur une collection de disquettes.…** (1 connections) — `tools/libretro_corpus.py`
+- **Anticipation simulée ; rend la première trame où la RAM diffère de `ref`, ou…** (1 connections) — `tools/libretro_sync_campaign.py`
+- **Campagne de synchronisation du cœur libretro sur une collection de disquettes.…** (1 connections) — `tools/libretro_sync_campaign.py`
+- **Entrées, fonction de la trame seule : de quoi passer des écrans titres (Espace,…** (1 connections) — `tools/libretro_sync_campaign.py`
 
 ## Relationships
 
-- [Community 124](Community_124.md) (16 shared connections)
-- [Community 533](Community_533.md) (12 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 283](Community_283.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 829](Community_829.md) (1 shared connections)
+- [Community 24](Community_24.md) (15 shared connections)
+- [Community 37](Community_37.md) (9 shared connections)
+- [Community 172](Community_172.md) (6 shared connections)
+- [Community 614](Community_614.md) (4 shared connections)
+- [Community 86](Community_86.md) (4 shared connections)
+- [Community 113](Community_113.md) (3 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/TtRtc.cpp`
-- `src/io/TtRtc.hpp`
+- `tools/libretro_corpus.py`
+- `tools/libretro_sync_campaign.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (67%)
-- INFERRED: 24 (33%)
+- EXTRACTED: 79 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

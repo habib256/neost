@@ -1,59 +1,49 @@
 # Community 206
 
-> 56 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **GmSynth** (50 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth.cpp** (19 connections) — `src/audio/GmSynth.cpp`
-- **testGmSynth()** (13 connections) — `tests/selftest_logic.cpp`
-- **.open()** (7 connections) — `src/audio/GmSynth.hpp`
-- **.byteAt()** (6 connections) — `src/audio/GmSynth.hpp`
-- **Held** (5 connections) — `src/audio/GmSynth.hpp`
-- **.apply()** (5 connections) — `src/audio/GmSynth.hpp`
-- **.render()** (5 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth::available()** (5 connections) — `src/audio/GmSynth.cpp`
-- **.lastError()** (5 connections) — `src/audio/GmSynth.hpp`
-- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
-- **Event** (4 connections) — `src/audio/GmSynth.hpp`
-- **.hold()** (4 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth::panic()** (4 connections) — `src/audio/GmSynth.cpp`
-- **.soundFont()** (4 connections) — `src/audio/GmSynth.hpp`
-- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::replayHeld()** (3 connections) — `src/audio/GmSynth.cpp`
-- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
-- **string** (3 connections)
-- **.replayHeld()** (2 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
-- **.heldControl()** (2 connections) — `src/audio/GmSynth.hpp`
-- **.heldProgram()** (2 connections) — `src/audio/GmSynth.hpp`
-- **path** (2 connections)
-- **tsf** (2 connections)
-- *... and 31 more nodes in this community*
+- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
+- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
+- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
+- **Blitter** (2 connections)
+- **Bus** (2 connections)
+- **Cpu68k** (2 connections)
+- **Scheduler** (2 connections)
+- **Mfp** (1 connections)
+- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
 
 ## Relationships
 
-- [Community 541](Community_541.md) (8 shared connections)
-- [Community 54](Community_54.md) (4 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 381](Community_381.md) (3 shared connections)
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 200](Community_200.md) (2 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
-- [Community 787](Community_787.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
+- [Community 244](Community_244.md) (5 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.cpp`
-- `src/audio/GmSynth.hpp`
-- `tests/selftest_logic.cpp`
+- `tests/blitter_rmw_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 88 (78%)
-- INFERRED: 25 (22%)
+- EXTRACTED: 35 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

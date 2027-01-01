@@ -1,6 +1,6 @@
 # Community 154
 
-> 46 nodes
+> 49 nodes
 
 ## Key Concepts
 
@@ -16,7 +16,6 @@
 - **testConfigWriteCreatesDir()** (8 connections) — `tests/selftest_logic.cpp`
 - **configFloat()** (7 connections) — `src/gui/AppConfig.cpp`
 - **loadStateSetup()** (7 connections) — `src/gui/AppConfig.cpp`
-- **persistableConfig()** (7 connections) — `src/gui/AppConfig.cpp`
 - **loadConfig()** (6 connections) — `src/gui/AppConfig.cpp`
 - **parseRtcConfig()** (6 connections) — `src/gui/AppConfig.cpp`
 - **saveProfile()** (6 connections) — `src/gui/AppConfig.cpp`
@@ -26,24 +25,25 @@
 - **configDecimal()** (5 connections) — `src/gui/AppConfig.cpp`
 - **mixGain()** (5 connections) — `src/gui/AppConfig.cpp`
 - **parseChannelMask()** (5 connections) — `src/gui/AppConfig.cpp`
+- **testInterfaceZoom()** (5 connections) — `tests/selftest_logic.cpp`
 - **configInt()** (4 connections) — `src/gui/AppConfig.cpp`
 - **crtF()** (4 connections) — `src/gui/AppConfig.cpp`
 - **decodeRecords()** (4 connections) — `src/gui/AppConfig.cpp`
-- *... and 21 more nodes in this community*
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 200](Community_200.md) (16 shared connections)
-- [Community 541](Community_541.md) (15 shared connections)
-- [Community 21](Community_21.md) (12 shared connections)
+- [Community 505](Community_505.md) (19 shared connections)
 - [Community 67](Community_67.md) (11 shared connections)
-- [Community 899](Community_899.md) (5 shared connections)
+- [Community 21](Community_21.md) (11 shared connections)
+- [Community 41](Community_41.md) (9 shared connections)
+- [Community 541](Community_541.md) (6 shared connections)
 - [Community 625](Community_625.md) (3 shared connections)
+- [Community 727](Community_727.md) (3 shared connections)
 - [Community 165](Community_165.md) (3 shared connections)
 - [Community 36](Community_36.md) (3 shared connections)
 - [Community 1](Community_1.md) (2 shared connections)
 - [Community 787](Community_787.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
 - [Community 39](Community_39.md) (2 shared connections)
 
 ## Source Files
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 147 (68%)
-- INFERRED: 70 (32%)
+- EXTRACTED: 151 (69%)
+- INFERRED: 68 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

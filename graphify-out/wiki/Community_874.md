@@ -4,19 +4,19 @@
 
 ## Key Concepts
 
-- **Entry** (5 connections) — `src/util/AviWriter.hpp`
-- **flags** (1 connections) — `src/util/AviWriter.hpp`
-- **id** (1 connections) — `src/util/AviWriter.hpp`
-- **offset** (1 connections) — `src/util/AviWriter.hpp`
-- **size** (1 connections) — `src/util/AviWriter.hpp`
+- **StepRun** (5 connections) — `src/core/Cpu68k.cpp`
+- **None** (1 connections) — `src/core/Cpu68k.cpp`
+- **Out** (1 connections) — `src/core/Cpu68k.cpp`
+- **Over** (1 connections) — `src/core/Cpu68k.cpp`
+- **RunTo** (1 connections) — `src/core/Cpu68k.cpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/AviWriter.hpp`
+- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 

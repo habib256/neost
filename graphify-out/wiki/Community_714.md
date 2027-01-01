@@ -4,32 +4,31 @@
 
 ## Key Concepts
 
-- **Options** (13 connections) — `src/headless/Server.hpp`
-- **function** (1 connections)
-- **string** (1 connections)
-- **SymbolTable** (1 connections)
-- **destinationConflict** (1 connections) — `src/headless/Server.hpp`
-- **identityHead** (1 connections) — `src/headless/Server.hpp`
-- **identityTail** (1 connections) — `src/headless/Server.hpp`
-- **mountFloppy** (1 connections) — `src/headless/Server.hpp`
-- **probes** (1 connections) — `src/headless/Server.hpp`
-- **slots** (1 connections) — `src/headless/Server.hpp`
-- **symbols** (1 connections) — `src/headless/Server.hpp`
+- **FirstResetRig** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **testSccFirstErrorReset()** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.command()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.read()** (3 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.FirstResetRig()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.pop()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **main()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **scc** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 352](Community_352.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
 
 ## Source Files
 
-- `src/headless/Server.hpp`
+- `tests/scc_first_error_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 21 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

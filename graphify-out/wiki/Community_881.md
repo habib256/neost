@@ -1,22 +1,22 @@
 # Community 881
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **BeamInspector.hpp** (3 connections) — `src/gui/BeamInspector.hpp`
-- **BeamInspector.hpp** (3 connections) — `src/gui/BeamInspector.hpp`
-- **App** (2 connections) — `src/gui/BeamInspector.hpp`
-- **Machine** (2 connections) — `src/gui/BeamInspector.hpp`
+- **Source** (6 connections) — `src/core/Crossbar.hpp`
+- **Adc** (1 connections) — `src/core/Crossbar.hpp`
+- **DmaPlay** (1 connections) — `src/core/Crossbar.hpp`
+- **DspXmit** (1 connections) — `src/core/Crossbar.hpp`
+- **ExtIn** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/BeamInspector.hpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 

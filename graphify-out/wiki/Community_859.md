@@ -1,36 +1,34 @@
 # Community 859
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **9. 🔁 Suivi du cœur et questions du 68000** (7 connections) — `TODO.md`
-- **Dette de l'adaptateur CPU** (4 connections) — `TODO.md`
-- **Questions du 68000** (4 connections) — `TODO.md`
-- **.coreChecksum()** (2 connections) — `src/core/Cpu68k.hpp`
-- **.nextEvent()** (2 connections) — `src/core/Crossbar.hpp`
+- **testRealCode()** (10 connections) — `tests/disasm_nav_logic.cpp`
+- **testDisasmNav()** (5 connections) — `tests/disasm_nav_logic.cpp`
+- **check()** (3 connections) — `tests/disasm_nav_logic.cpp`
+- **testSynthetic()** (3 connections) — `tests/disasm_nav_logic.cpp`
+- **initializer_list** (1 connections)
+- **size_t** (1 connections)
 
 ## Relationships
 
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 133](Community_133.md) (2 shared connections)
-- [Community 391](Community_391.md) (2 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 509](Community_509.md) (4 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
 - [Community 505](Community_505.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `src/core/Cpu68k.hpp`
-- `src/core/Crossbar.hpp`
+- `tests/disasm_nav_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (33%)
-- INFERRED: 10 (67%)
+- EXTRACTED: 11 (65%)
+- INFERRED: 6 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

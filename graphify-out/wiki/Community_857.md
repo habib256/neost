@@ -4,27 +4,24 @@
 
 ## Key Concepts
 
-- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
-- **retro_load_game_special()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **data** (1 connections) — `src/libretro/libretro.h`
-- **meta** (1 connections) — `src/libretro/libretro.h`
-- **path** (1 connections) — `src/libretro/libretro.h`
-- **size** (1 connections) — `src/libretro/libretro.h`
+- **** (6 connections) — `src/io/MidiAcia.cpp`
+- **ACIA_IRQ** (1 connections) — `src/io/MidiAcia.cpp`
+- **ACIA_OVRN** (1 connections) — `src/io/MidiAcia.cpp`
+- **ACIA_PE** (1 connections) — `src/io/MidiAcia.cpp`
+- **ACIA_RDRF** (1 connections) — `src/io/MidiAcia.cpp`
+- **ACIA_TDRE** (1 connections) — `src/io/MidiAcia.cpp`
 
 ## Relationships
 
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
+- `src/io/MidiAcia.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

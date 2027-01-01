@@ -1,35 +1,35 @@
 # Community 707
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **.start()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **.due()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **Bus** (1 connections)
-- **DmaSound** (1 connections)
-- **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **live** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **scheduler** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **sound** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **Checks** (8 connections) — `tests/catalog_boundaries_logic.cpp`
+- **catalog_boundaries_logic.cpp** (8 connections) — `tests/catalog_boundaries_logic.cpp`
+- **testCatalogBoundaries()** (6 connections) — `tests/catalog_boundaries_logic.cpp`
+- **chainCases()** (3 connections) — `tests/catalog_boundaries_logic.cpp`
+- **desktopCases()** (3 connections) — `tests/catalog_boundaries_logic.cpp`
+- **nameCases()** (3 connections) — `tests/catalog_boundaries_logic.cpp`
+- **rootCases()** (3 connections) — `tests/catalog_boundaries_logic.cpp`
+- **.operator()()** (2 connections) — `tests/catalog_boundaries_logic.cpp`
+- **string** (1 connections)
+- **count** (1 connections) — `tests/catalog_boundaries_logic.cpp`
+- **failed** (1 connections) — `tests/catalog_boundaries_logic.cpp`
 
 ## Relationships
 
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 727](Community_727.md) (1 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dmasound_microwire_timing_logic.cpp`
+- `tests/catalog_boundaries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 20 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

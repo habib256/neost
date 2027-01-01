@@ -1,38 +1,42 @@
 # Community 454
 
-> 16 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **Steem SSE 4.2.1 (SVN r1514) contre NeoST et Hatari : MFP, interruptions, 68000, blitter** (16 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **mfp_cpu_blitter.md** (2 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **10. Interruption parasite (vecteur `$60`)** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **11. Quartz du MFP différent sur STE** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **12. Départ et arrêt des timers, délai vers l'IRQ** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **13. HBL et VBL : date d'effacement de la requête** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **14. Retard de TAI par le 74LS164** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **1. YM2149 : `MOVEM` vers `$FF8800`, attentes manquantes dans NeoST** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **2. Timer B en comptage d'événements : TBI échantillonnée par le quartz du MFP** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **4. Lecture de TxDR : le sens de l'écart est établi** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **5. Prescaler changé timer en marche** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **6. Accès du blitter : attentes de DTACK et bus error** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **7. Tranche du blitter sous EXG : Steem rend la valeur réglable** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **8. STOP qui efface S : PC empilé** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **9. Bus error : 4 cycles de plus dans Steem** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **Écarté : déjà tranché, ou sans apport** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **HostInput** (17 connections) — `src/core/Machine.hpp`
+- **Kind** (7 connections) — `src/core/Machine.hpp`
+- **a** (1 connections) — `src/core/Machine.hpp`
+- **b** (1 connections) — `src/core/Machine.hpp`
+- **btnA** (1 connections) — `src/core/Machine.hpp`
+- **btnB** (1 connections) — `src/core/Machine.hpp`
+- **dx** (1 connections) — `src/core/Machine.hpp`
+- **dy** (1 connections) — `src/core/Machine.hpp`
+- **Joysticks** (1 connections) — `src/core/Machine.hpp`
+- **Key** (1 connections) — `src/core/Machine.hpp`
+- **Mouse** (1 connections) — `src/core/Machine.hpp`
+- **ParallelJoysticks** (1 connections) — `src/core/Machine.hpp`
+- **StePadAnalog** (1 connections) — `src/core/Machine.hpp`
+- **StePads** (1 connections) — `src/core/Machine.hpp`
+- **left** (1 connections) — `src/core/Machine.hpp`
+- **on** (1 connections) — `src/core/Machine.hpp`
+- **right** (1 connections) — `src/core/Machine.hpp`
+- **x** (1 connections) — `src/core/Machine.hpp`
+- **y** (1 connections) — `src/core/Machine.hpp`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
+- [Community 228](Community_228.md) (3 shared connections)
+- [Community 357](Community_357.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 23 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,27 +1,36 @@
 # Community 797
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Synth** (4 connections) — `tests/disasm_nav_logic.cpp`
-- **.operator()()** (2 connections) — `tests/disasm_nav_logic.cpp`
-- **map** (1 connections)
-- **Insn** (1 connections)
-- **starts** (1 connections) — `tests/disasm_nav_logic.cpp`
+- **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
+- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **main()** (3 connections) — `tests/android_menu_preview.cpp`
+- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
+- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
+- **ImVec2** (1 connections)
+- **ImVec4** (1 connections)
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 290](Community_290.md) (3 shared connections)
+- [Community 92](Community_92.md) (3 shared connections)
+- [Community 485](Community_485.md) (1 shared connections)
+- [Community 676](Community_676.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/disasm_nav_logic.cpp`
+- `src/android/AndroidMenu.cpp`
+- `src/android/AndroidMenu.hpp`
+- `tests/android_menu_preview.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (74%)
+- INFERRED: 5 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

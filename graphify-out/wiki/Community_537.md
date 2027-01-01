@@ -1,10 +1,11 @@
 # Community 537
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
 - **Débogage headless (l'outil n°1)** (12 connections) — `DEV.md`
+- **Recettes : cartouches de diagnostic, `--loopback`, `trace_diff`, oracles Hatari** (2 connections) — `DEV.md`
 - **Sondes audio et base de temps (`NEOST_DMASND_TRACE`, `NEOST_MW_TRACE`, `NEOST_QDELTA_DIAG`, `NEOST_BLIT_TRACE`)** (2 connections) — `DEV.md`
 - **Dumps son (`--ym-dump`, `--sound-dump`)** (1 connections) — `DEV.md`
 - **Format de trace** (1 connections) — `DEV.md`
@@ -17,10 +18,9 @@
 
 ## Relationships
 
+- [Community 27](Community_27.md) (2 shared connections)
 - [Community 59](Community_59.md) (1 shared connections)
 - [Community 235](Community_235.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
 
 ## Source Files
 
@@ -28,8 +28,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 12 (86%)
+- INFERRED: 2 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

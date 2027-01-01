@@ -4,26 +4,29 @@
 
 ## Key Concepts
 
-- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
-- **.sel()** (4 connections) — `src/io/StePads.hpp`
-- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
-- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
-- **.stickData()** (2 connections) — `src/io/StePads.hpp`
+- **.fileName2HardDriveID()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.findDriveNumber()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.currentDrive()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.isDriveEmulated()** (3 connections) — `src/io/GemdosHd.hpp`
+- **Défauts corrigés pour le corpus** (3 connections) — `docs/CASE_STUDIES.md`
 
 ## Relationships
 
-- [Community 106](Community_106.md) (5 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 855](Community_855.md) (1 shared connections)
+- [Community 17](Community_17.md) (4 shared connections)
+- [Community 389](Community_389.md) (3 shared connections)
+- [Community 264](Community_264.md) (2 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StePads.hpp`
+- `docs/CASE_STUDIES.md`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (82%)
-- INFERRED: 2 (18%)
+- EXTRACTED: 10 (67%)
+- INFERRED: 5 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

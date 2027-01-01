@@ -1,71 +1,60 @@
 # Community 71
 
-> 78 nodes
+> 57 nodes
 
 ## Key Concepts
 
-- **Closure (Sync) — journal d'enquête d'août 2026, cycles 1 à 6, et détails d'époque des cycles 7 et 8 (archive)** (15 connections) — `docs/archive/CLOSURE_CHANTIER_2026-08.md`
-- **Closure (Sync) — corrections retenues et journal d'enquête (clos)** (15 connections) — `docs/CLOSURE_CHANTIER.md`
-- **.renderGlueFrame()** (13 connections) — `src/core/Shifter.hpp`
-- **Vidéo — refermés** (12 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.finishFrame()** (10 connections) — `src/core/Shifter.hpp`
-- **Récits retirés de docs/IMPLEMENTED.md — cœur et vidéo (2026-06 à 2026-10)** (10 connections) — `docs/archive/IMPLEMENTED_RECITS_COEUR_VIDEO.md`
-- **.onHbl()** (9 connections) — `src/core/Machine.hpp`
-- **.recordSyncWrite()** (8 connections) — `src/core/Shifter.hpp`
-- **.vblAtLine()** (8 connections) — `src/core/Videl.hpp`
-- **.updateGlueRes()** (8 connections) — `src/core/Shifter.hpp`
-- **2. Vidéo (GLUE, MMU, Shifter) — `Shifter.cpp`, `VideoGlue.cpp`, `VideoCounter.cpp` ↔ `video.c`, `spec512.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
-- **2. Vidéo / Shifter / Glue — `Shifter.cpp`, `VideoGlue.cpp`, `VideoCounter.cpp` ↔ `video.c`, `spec512.c`, `conv_st.c`** (8 connections) — `docs/HATARI_MAPPING.md`
-- **.writeShifterRes()** (7 connections) — `src/core/Shifter.hpp`
-- **Index des cas** (7 connections) — `docs/CASE_STUDIES.md`
-- **Vidéo (Shifter)** (7 connections) — `docs/IMPLEMENTED.md`
-- **.commitAnchor()** (6 connections) — `src/core/Shifter.hpp`
-- **.commitScanline()** (5 connections) — `src/core/Shifter.hpp`
-- **.renderLineStart()** (5 connections) — `src/core/Shifter.hpp`
-- **.syncFrameEnd_()** (5 connections) — `src/core/Machine.hpp`
-- **Cycle 5 (2026-08-12) — LE FIX : datation par parité d'`into` ; la démo VIT** (5 connections) — `docs/archive/CLOSURE_CHANTIER_2026-08.md`
-- **Cycle Timer B (2026-08-11 soir) — portage posé, activation à débugger** (5 connections) — `docs/archive/CLOSURE_CHANTIER_2026-08.md`
-- **P3 — Comportement / protocole (IRQ, registres, resets)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Registres du STE (scroll, compteur, RESET)** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Vidéo — écarts voulus (ne pas réaligner)** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Compteur vidéo `$FF8205/07/09`** (5 connections) — `docs/IMPLEMENTED.md`
-- *... and 53 more nodes in this community*
+- **Ikbd.cpp** (94 connections) — `src/io/Ikbd.cpp`
+- **.rxFree()** (16 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onJoystickMonitor()** (13 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::sendAutoInput()** (11 connections) — `src/io/Ikbd.cpp`
+- **.mouseEvent()** (10 connections) — `src/io/Ikbd.hpp`
+- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::debounceJoysticks()** (9 connections) — `src/io/Ikbd.cpp`
+- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
+- **.ocfIndexAtOrBefore()** (8 connections) — `src/io/Ikbd.hpp`
+- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
+- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
+- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
+- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
+- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
+- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
+- **.ocfTick()** (6 connections) — `src/io/Ikbd.hpp`
+- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
+- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
+- **.sendAbsMousePos()** (6 connections) — `src/io/Ikbd.hpp`
+- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
+- **.effectiveButtons()** (5 connections) — `src/io/Ikbd.hpp`
+- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
+- **.joyDebounced()** (5 connections) — `src/io/Ikbd.hpp`
+- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (20 shared connections)
-- [Community 95](Community_95.md) (13 shared connections)
-- [Community 691](Community_691.md) (8 shared connections)
-- [Community 396](Community_396.md) (7 shared connections)
-- [Community 6](Community_6.md) (6 shared connections)
-- [Community 13](Community_13.md) (5 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 165](Community_165.md) (4 shared connections)
-- [Community 823](Community_823.md) (3 shared connections)
-- [Community 232](Community_232.md) (3 shared connections)
-- [Community 200](Community_200.md) (3 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
+- [Community 7](Community_7.md) (55 shared connections)
+- [Community 170](Community_170.md) (35 shared connections)
+- [Community 6](Community_6.md) (20 shared connections)
+- [Community 3](Community_3.md) (13 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
+- [Community 438](Community_438.md) (4 shared connections)
+- [Community 52](Community_52.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 357](Community_357.md) (1 shared connections)
+- [Community 258](Community_258.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/CASE_STUDIES.md`
-- `docs/CLOSURE_CHANTIER.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/IMPLEMENTED.md`
-- `docs/archive/CHANGELOG_0.6.md`
-- `docs/archive/CLOSURE_CHANTIER_2026-08.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `docs/archive/IMPLEMENTED_RECITS_COEUR_VIDEO.md`
-- `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/Videl.hpp`
-- `src/core/VideoCounter.cpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 101 (50%)
-- INFERRED: 100 (50%)
+- EXTRACTED: 196 (74%)
+- INFERRED: 69 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

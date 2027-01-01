@@ -1,23 +1,24 @@
 # Community 860
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
-- **AudioIn** (1 connections) — `src/core/Machine.hpp`
-- **Line** (1 connections) — `src/core/Machine.hpp`
-- **Mic** (1 connections) — `src/core/Machine.hpp`
-- **Off** (1 connections) — `src/core/Machine.hpp`
+- **Oracle** (7 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.bit()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.raw()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **left** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **state** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **value** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
+- `tests/ikbd_sci_reset_logic.cpp`
 
 ## Audit Trail
 
