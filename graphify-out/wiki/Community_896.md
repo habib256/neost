@@ -4,10 +4,10 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **.equal()** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **count** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **failures** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **Checks** (4 connections) — `tests/selftest_scc.cpp`
+- **.equal()** (1 connections) — `tests/selftest_scc.cpp`
+- **failed** (1 connections) — `tests/selftest_scc.cpp`
+- **passed** (1 connections) — `tests/selftest_scc.cpp`
 
 ## Relationships
 
@@ -15,7 +15,7 @@
 
 ## Source Files
 
-- `tests/mfp_internal_loopback_logic.cpp`
+- `tests/selftest_scc.cpp`
 
 ## Audit Trail
 

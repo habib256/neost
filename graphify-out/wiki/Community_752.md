@@ -1,50 +1,34 @@
 # Community 752
 
-> 61 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Bus.cpp** (142 connections) — `src/core/Bus.cpp`
-- **.mmioWrite8()** (17 connections) — `src/core/Bus.hpp`
-- **.rdDsp()** (9 connections) — `src/core/Bus.hpp`
-- **.vpaCycleWait()** (9 connections) — `src/core/Bus.hpp`
-- **.aciaOddByteIsChipCycle()** (8 connections) — `src/core/Bus.hpp`
 - **.rdStePads()** (8 connections) — `src/core/Bus.hpp`
-- **.wrDsp()** (8 connections) — `src/core/Bus.hpp`
-- **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
-- **.wrCrossbar()** (6 connections) — `src/core/Bus.hpp`
-- **.wrStePads()** (6 connections) — `src/core/Bus.hpp`
-- **.wrVidel()** (6 connections) — `src/core/Bus.hpp`
-- **.active()** (6 connections) — `src/core/FalconTrace.hpp`
-- **.megaSteCacheable()** (5 connections) — `src/core/Bus.hpp`
-- **.rdIkbd()** (5 connections) — `src/core/Bus.hpp`
-- **.rdMidi()** (5 connections) — `src/core/Bus.hpp`
-- **.rdScc()** (5 connections) — `src/core/Bus.hpp`
-- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
-- **.wrFdc()** (5 connections) — `src/core/Bus.hpp`
-- **.wrIkbd()** (5 connections) — `src/core/Bus.hpp`
-- **.wrMidi()** (5 connections) — `src/core/Bus.hpp`
-- **.wrScc()** (5 connections) — `src/core/Bus.hpp`
-- **.addSccWaitCycles()** (5 connections) — `src/core/Cpu68k.hpp`
+- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
 - **Socle matériel (2026-12-04)** (5 connections) — `docs/FALCON_BRINGUP.md`
 - **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
-- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
-- *... and 36 more nodes in this community*
+- **.rdFalconCfg()** (3 connections) — `src/core/Bus.hpp`
+- **2026-12-10 — Bus errors du TT et du Falcon rejoués, sources de grade A recensées** (2 connections) — `CHANGELOG.md`
+- **Sources et usages dans NeoST** (2 connections) — `docs/HARDWARE_SOURCES.md`
+- **Octets pairs du compteur SDMA** (1 connections) — `docs/FALCON_BRINGUP.md`
+- **Blitter** (1 connections) — `docs/MAME_DIVERGENCES.md`
+- **Écarts qu'une source de rang supérieur tranche** (1 connections) — `docs/MAME_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (42 shared connections)
-- [Community 587](Community_587.md) (21 shared connections)
-- [Community 899](Community_899.md) (19 shared connections)
-- [Community 27](Community_27.md) (18 shared connections)
-- [Community 325](Community_325.md) (17 shared connections)
-- [Community 61](Community_61.md) (9 shared connections)
-- [Community 59](Community_59.md) (7 shared connections)
-- [Community 133](Community_133.md) (7 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
-- [Community 182](Community_182.md) (5 shared connections)
-- [Community 158](Community_158.md) (5 shared connections)
-- [Community 247](Community_247.md) (4 shared connections)
+- [Community 587](Community_587.md) (4 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 225](Community_225.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 480](Community_480.md) (1 shared connections)
+- [Community 158](Community_158.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 424](Community_424.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,15 +36,12 @@
 - `docs/FALCON_BRINGUP.md`
 - `docs/HARDWARE_SOURCES.md`
 - `docs/MAME_DIVERGENCES.md`
-- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/FalconTrace.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 206 (68%)
-- INFERRED: 99 (32%)
+- EXTRACTED: 16 (59%)
+- INFERRED: 11 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

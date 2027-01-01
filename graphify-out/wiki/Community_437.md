@@ -1,11 +1,15 @@
 # Community 437
 
-> 21 nodes
+> 32 nodes
 
 ## Key Concepts
 
 - **WorkstationRun** (24 connections) — `src/gui/App.hpp`
+- **Then** (13 connections) — `src/gui/App.hpp`
+- **workstationHold()** (8 connections) — `src/gui/WorkstationSession.cpp`
+- **logText()** (3 connections) — `src/gui/WorkstationSession.cpp`
 - **time_point** (2 connections)
+- **function** (1 connections)
 - **function** (1 connections)
 - **ask** (1 connections) — `src/gui/App.hpp`
 - **banner** (1 connections) — `src/gui/App.hpp`
@@ -23,23 +27,27 @@
 - **shutdown** (1 connections) — `src/gui/App.hpp`
 - **shutT0** (1 connections) — `src/gui/App.hpp`
 - **t0** (1 connections) — `src/gui/App.hpp`
-- **thenPreset** (1 connections) — `src/gui/App.hpp`
-- **userInput** (1 connections) — `src/gui/App.hpp`
+- **Apply** (1 connections) — `src/gui/App.hpp`
+- **Model** (1 connections) — `src/gui/App.hpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 1](Community_1.md) (2 shared connections)
+- [Community 129](Community_129.md) (7 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
 - [Community 321](Community_321.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/App.hpp`
+- `src/gui/WorkstationSession.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 42 (93%)
+- INFERRED: 3 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

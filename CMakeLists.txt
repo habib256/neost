@@ -295,9 +295,9 @@ if(NEOST_BUILD_LIBRETRO)
     # Optimisation à l'édition de liens : le buildbot de libretro compile sans profil (PGO), et le chemin par
     # accès bus traverse Moira, Cpu68k, Bus et Scheduler. Mêmes images et mêmes états (docs/PERFORMANCE.md).
     # Une chaîne qui ne la sait pas faire bâtit le module sans elle. Un -flto déjà demandé (PGO) garde la main.
-    # Par défaut avec Clang seulement (macOS, iOS, tvOS, Android) : GCC et MinGW restent à essayer.
+    # Par défaut avec Clang (macOS, iOS, tvOS, Android) et GCC sous Linux ; MinGW reste à essayer.
     set(NEOST_LTO_DEFAULT OFF)
-    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang" AND NOT EMSCRIPTEN)
+    if((CMAKE_CXX_COMPILER_ID MATCHES "Clang" AND NOT EMSCRIPTEN) OR (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND NOT WIN32))
         set(NEOST_LTO_DEFAULT ON)
     endif()
     option(NEOST_LIBRETRO_LTO "Module libretro : optimisation à l'édition de liens" ${NEOST_LTO_DEFAULT})

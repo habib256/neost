@@ -37,8 +37,9 @@ version for the TT030 and Falcon030. To use your own TOS images, place them in t
 under `neost/`. EmuTOS is free: `etos192uk.img` or `etos192us.img` for
 an ST, `etos256uk.img` for an STE, `etos512us.img` or `etos512uk.img` for a
 TT030 or a Falcon030. Any Atari TOS image you own works too. With
-**Core Options → System → TOS** on *Automatic*, NeoST picks the TOS the machine
-shipped with when you have it (PAL before NTSC), otherwise EmuTOS (UK first).
+**Core Options → System → TOS** on *Automatic*, NeoST runs games with an Atari TOS in
+English when you have one for the machine (the UK version on an ST or STE: a US one
+runs at 60 Hz), otherwise with EmuTOS in English. Without content, it starts EmuTOS.
 For an AZERTY keyboard, choose `etos192fr.img` or `etos256fr.img` there. A real TOS
 runs more games than EmuTOS: Stunt Car Racer, for one, needs it.
 

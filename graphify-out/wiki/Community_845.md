@@ -1,25 +1,26 @@
 # Community 845
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **.equal()** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **count** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **failures** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **retro_message_type** (5 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_NOTIFICATION** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_NOTIFICATION_ALT** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_PROGRESS** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_STATUS** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dmasound_microwire_timing_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

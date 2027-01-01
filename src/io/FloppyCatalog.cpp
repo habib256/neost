@@ -73,6 +73,7 @@ bool readFloppyCatalog(const SectorReader& read, FloppyCatalog& out) {
     const int dataStart = rootStart + rootSectors;
 
     std::vector<std::pair<std::string, int>> dirs;
+    std::vector<std::pair<int, uint32_t>> infs;          // DESKTOP.INF, NEWDESK.INF : cluster, taille
     uint8_t sec[512];
     for (int s = 0; s < rootSectors; ++s) {
         if (!read(rootStart + s, sec)) return false;
@@ -82,11 +83,12 @@ bool readFloppyCatalog(const SectorReader& read, FloppyCatalog& out) {
             FloppyEntry e;
             if (!parseEntry(sec + i, e)) continue;
             if (e.attr & 0x10) dirs.push_back({e.name, le16(sec + i + 26)});
+            else if (e.name == "DESKTOP.INF" || e.name == "NEWDESK.INF") infs.push_back({le16(sec + i + 26), e.size});
             out.root.push_back(std::move(e));
         }
         if (end) break;
     }
-    if (dirs.empty()) return true;
+    if (dirs.empty() && infs.empty()) return true;
     std::vector<uint8_t> fat(std::size_t(spf) * 512);
     for (int s = 0; s < spf; ++s)
         if (!read((reserved ? reserved : 1) + s, fat.data() + std::size_t(s) * 512)) return true;
@@ -116,6 +118,29 @@ bool readFloppyCatalog(const SectorReader& read, FloppyCatalog& out) {
         }
         return false;
     };
+    for (const auto& [first, size] : infs) {
+        // 16 Ko au plus : un DESKTOP.INF fait un demi-Ko, et une taille absurde vient d'une disquette abîmée.
+        std::string text;
+        const std::size_t want = std::min<std::size_t>(size, 16384);
+        for (int cluster = first, hops = 0; text.size() < want && cluster >= 2 && cluster < 0xFF0 && hops < 64; ++hops) {
+            bool ok = true;
+            for (int k = 0; k < spc && ok; ++k) {
+                ok = read(dataStart + (cluster - 2) * spc + k, sec);
+                if (ok) text.append(reinterpret_cast<const char*>(sec), 512);
+            }
+            if (!ok) break;
+            cluster = next(cluster);
+        }
+        text.resize(std::min(text.size(), want));
+        // « #Z 00 A:\GAME.TOS@ » : en début de ligne, type sur deux chiffres, chemin jusqu'au « @ ».
+        std::size_t at = text.rfind("#Z ", 0) == 0 ? 0 : text.find("\n#Z ");
+        if (at == std::string::npos) continue;
+        if (text[at] == '\n') ++at;
+        const std::size_t from = at + 6, end = text.find_first_of("@\r\n", from);
+        if (end == std::string::npos || text[end] != '@') continue;
+        const std::string prg = upper(text.substr(from, end - from));
+        if (prg.size() > 3 && prg.compare(0, 3, "A:\\") == 0) { out.desktopAutoStart = prg; break; }
+    }
     for (const auto& [name, first] : dirs) {
         const bool isAuto = upper(name) == "AUTO";
         if (!isAuto && out.folders.size() >= 16) {
@@ -134,6 +159,19 @@ bool readFloppyCatalog(const SectorReader& read, FloppyCatalog& out) {
 }
 
 std::string pickAutoStartProgram(const FloppyCatalog& cat, const std::string& hint) {
+    if (isProgram(cat.desktopAutoStart)) {
+        const std::string rel = cat.desktopAutoStart.substr(3);
+        const auto slash = rel.find('\\');
+        const auto has = [](const std::vector<FloppyEntry>& dir, const std::string& name) {
+            return std::any_of(dir.begin(), dir.end(), [&](const FloppyEntry& e) { return !(e.attr & 0x10) && e.name == name; });
+        };
+        if (slash == std::string::npos) {
+            if (has(cat.root, rel)) return cat.desktopAutoStart;
+        } else {
+            for (const auto& [name, entries] : cat.folders)
+                if (name == rel.substr(0, slash) && has(entries, rel.substr(slash + 1))) return cat.desktopAutoStart;
+        }
+    }
     std::vector<std::string> progs;
     for (const FloppyEntry& e : cat.root)
         if (!(e.attr & 0x10) && isProgram(e.name) && !isUtility(e.name)) progs.push_back(e.name);

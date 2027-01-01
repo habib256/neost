@@ -1,27 +1,32 @@
 # Community 778
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rect** (8 connections) — `src/core/NfVdi.cpp`
-- **.contains()** (1 connections) — `src/core/NfVdi.cpp`
-- **bottom** (1 connections) — `src/core/NfVdi.cpp`
-- **left** (1 connections) — `src/core/NfVdi.cpp`
-- **right** (1 connections) — `src/core/NfVdi.cpp`
-- **top** (1 connections) — `src/core/NfVdi.cpp`
+- **main()** (7 connections) — `tools/combel_sim.cpp`
+- **verdict()** (5 connections) — `tools/combel_sim.cpp`
+- **timing()** (4 connections) — `tools/combel_sim.cpp`
+- **watchdog()** (4 connections) — `tools/combel_sim.cpp`
+- **blitter()** (3 connections) — `tools/combel_sim.cpp`
+- **faultMap()** (3 connections) — `tools/combel_sim.cpp`
+- **keyClock()** (3 connections) — `tools/combel_sim.cpp`
+- **registers()** (3 connections) — `tools/combel_sim.cpp`
 
 ## Relationships
 
-- [Community 58](Community_58.md) (3 shared connections)
+- [Community 67](Community_67.md) (8 shared connections)
+- [Community 219](Community_219.md) (6 shared connections)
+- [Community 848](Community_848.md) (1 shared connections)
+- [Community 406](Community_406.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfVdi.cpp`
+- `tools/combel_sim.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 24 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

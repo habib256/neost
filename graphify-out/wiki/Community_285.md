@@ -34,11 +34,12 @@
 ## Relationships
 
 - [Community 74](Community_74.md) (9 shared connections)
-- [Community 164](Community_164.md) (9 shared connections)
+- [Community 169](Community_169.md) (8 shared connections)
 - [Community 235](Community_235.md) (2 shared connections)
 - [Community 356](Community_356.md) (2 shared connections)
 - [Community 101](Community_101.md) (2 shared connections)
-- [Community 704](Community_704.md) (1 shared connections)
+- [Community 282](Community_282.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
 - [Community 617](Community_617.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
 

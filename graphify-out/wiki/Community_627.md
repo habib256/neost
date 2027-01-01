@@ -1,28 +1,35 @@
 # Community 627
 
-> 6 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **CustomR** (6 connections) — `src/io/Ikbd.hpp`
-- **CR_AS_COLOR** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_AS_MONO** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_NONE** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_TRANSB2** (1 connections) — `src/io/Ikbd.hpp`
+- **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
+- **.read()** (3 connections) — `tests/psg_reset_logic.cpp`
+- **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
+- **vector** (1 connections)
+- **Bus** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/psg_reset_logic.cpp`
+- **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
+- **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
+- **printed** (1 connections) — `tests/psg_reset_logic.cpp`
+- **psg** (1 connections) — `tests/psg_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `tests/psg_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

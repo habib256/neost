@@ -1,13 +1,17 @@
 # Community 6
 
-> 282 nodes
+> 319 nodes
 
 ## Key Concepts
 
 - **Mfp** (295 connections) — `src/io/Mfp.hpp`
 - **.liveNow()** (100 connections) — `src/core/Scheduler.hpp`
 - **Mfp.cpp** (76 connections) — `src/io/Mfp.cpp`
+- **.read8()** (72 connections) — `src/io/Mfp.hpp`
+- **.schedule()** (56 connections) — `src/core/Scheduler.hpp`
+- **.cancel()** (47 connections) — `src/core/Scheduler.hpp`
 - **testMfpGpipLines()** (24 connections) — `tests/mfp_gpip_lines_logic.cpp`
+- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (23 connections) — `CHANGELOG.md`
 - **.firingDue()** (22 connections) — `src/core/Scheduler.hpp`
 - **.raiseAt()** (21 connections) — `src/io/Mfp.hpp`
 - **Audit Hatari, 5ᵉ passe : statuts remis en phase, chantiers Super Hang-On et Rick Dangerous (2026-07-07, complétée le 2026-07-08)** (21 connections) — `CHANGELOG.md`
@@ -22,57 +26,53 @@
 - **.timerCtrl()** (15 connections) — `src/io/Mfp.hpp`
 - **.updatePulseGate()** (15 connections) — `src/io/Mfp.hpp`
 - **Mfp::mfpSelfTest()** (15 connections) — `src/io/Mfp.cpp`
+- **.setXsint()** (14 connections) — `src/core/DmaSound.hpp`
 - **.timerA_setLineInput()** (14 connections) — `src/io/Mfp.hpp`
-- **.gpipInput()** (13 connections) — `src/io/Mfp.hpp`
-- **.readTimerData()** (13 connections) — `src/io/Mfp.hpp`
-- **.updateIrq()** (13 connections) — `src/io/Mfp.hpp`
-- **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
-- **.advanceSerialTx()** (12 connections) — `src/io/Mfp.hpp`
-- **Interruptions (MFP 68901)** (12 connections) — `docs/IMPLEMENTED.md`
-- *... and 257 more nodes in this community*
+- **.resetHw()** (13 connections) — `src/io/Ikbd.hpp`
+- *... and 294 more nodes in this community*
 
 ## Relationships
 
-- [Community 505](Community_505.md) (114 shared connections)
-- [Community 10](Community_10.md) (36 shared connections)
-- [Community 593](Community_593.md) (25 shared connections)
-- [Community 242](Community_242.md) (24 shared connections)
-- [Community 13](Community_13.md) (23 shared connections)
-- [Community 194](Community_194.md) (15 shared connections)
-- [Community 244](Community_244.md) (14 shared connections)
-- [Community 899](Community_899.md) (12 shared connections)
-- [Community 200](Community_200.md) (12 shared connections)
-- [Community 27](Community_27.md) (12 shared connections)
-- [Community 677](Community_677.md) (11 shared connections)
-- [Community 676](Community_676.md) (10 shared connections)
+- [Community 505](Community_505.md) (155 shared connections)
+- [Community 7](Community_7.md) (88 shared connections)
+- [Community 13](Community_13.md) (49 shared connections)
+- [Community 12](Community_12.md) (26 shared connections)
+- [Community 242](Community_242.md) (25 shared connections)
+- [Community 200](Community_200.md) (22 shared connections)
+- [Community 906](Community_906.md) (20 shared connections)
+- [Community 25](Community_25.md) (20 shared connections)
+- [Community 10](Community_10.md) (19 shared connections)
+- [Community 244](Community_244.md) (18 shared connections)
+- [Community 676](Community_676.md) (15 shared connections)
+- [Community 38](Community_38.md) (15 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `DEV.md`
 - `docs/CASE_STUDIES.md`
+- `docs/FALCON_BRINGUP.md`
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/HATARI_MAPPING.md`
 - `docs/IMPLEMENTED.md`
-- `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- `src/core/Bus.cpp`
+- `docs/PERFORMANCE.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Blitter.cpp`
 - `src/core/Cpu68k.hpp`
+- `src/core/DebugReport.cpp`
 - `src/core/DmaSound.cpp`
+- `src/core/DmaSound.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/Scheduler.hpp`
-- `src/io/Mfp.cpp`
-- `src/io/Mfp.hpp`
-- `src/io/PortDevices.hpp`
-- `src/io/TtRtc.cpp`
-- `src/net/HayesModem.cpp`
-- `tests/blitter_reset_retention_logic.cpp`
-- `tests/machine_timer_b_aer_logic.cpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ikbd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 485 (47%)
-- INFERRED: 546 (53%)
+- EXTRACTED: 615 (44%)
+- INFERRED: 770 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

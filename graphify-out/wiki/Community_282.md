@@ -1,35 +1,55 @@
 # Community 282
 
-> 12 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **Crc32.cpp** (12 connections) — `src/util/Crc32.cpp`
+- **7zCrc.c** (12 connections) — `extern/lzma/7zCrc.c`
+- **Z7_FASTCALL()** (6 connections) — `extern/lzma/7zCrc.c`
 - **crc32()** (6 connections) — `src/util/Crc32.cpp`
 - **crc32Sliced()** (5 connections) — `src/util/Crc32.cpp`
 - **size_t** (5 connections)
+- **7zCrc.h** (5 connections) — `extern/lzma/7zCrc.h`
+- **CrcCalc()** (4 connections) — `extern/lzma/7zCrc.c`
+- **CrcUpdate()** (4 connections) — `extern/lzma/7zCrc.c`
 - **crc32Bytewise()** (4 connections) — `src/util/Crc32.cpp`
 - **tables()** (4 connections) — `src/util/Crc32.cpp`
 - **xPow8n()** (4 connections) — `src/util/Crc32.cpp`
+- **UInt32** (4 connections)
 - **Tables** (3 connections) — `src/util/Crc32.cpp`
+- **Z7_CRC_UPDATE_T1_FUNC_NAME()** (3 connections) — `extern/lzma/7zCrc.c`
 - **hwRun()** (3 connections) — `src/util/Crc32.cpp`
 - **multModP()** (3 connections) — `src/util/Crc32.cpp`
+- **z7_GetFunc_CrcUpdate()** (2 connections) — `extern/lzma/7zCrc.c`
+- **arm_acle** (2 connections)
 - **crc32Hardware()** (1 connections) — `src/util/Crc32.cpp`
 - **t** (1 connections) — `src/util/Crc32.cpp`
+- **Z7_CRC_UPDATE_FUNC** (1 connections)
+- **7zcrcemu** (1 connections)
+- **intrin** (1 connections)
 
 ## Relationships
 
-- [Community 664](Community_664.md) (2 shared connections)
-- [Community 704](Community_704.md) (1 shared connections)
+- [Community 263](Community_263.md) (3 shared connections)
+- [Community 356](Community_356.md) (2 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
+- [Community 235](Community_235.md) (1 shared connections)
 
 ## Source Files
 
+- `extern/lzma/7zCrc.c`
+- `extern/lzma/7zCrc.h`
 - `src/util/Crc32.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 53 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

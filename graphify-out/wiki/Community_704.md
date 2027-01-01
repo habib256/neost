@@ -1,43 +1,35 @@
 # Community 704
 
-> 14 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **7zCrc.c** (12 connections) — `extern/lzma/7zCrc.c`
-- **Z7_FASTCALL()** (6 connections) — `extern/lzma/7zCrc.c`
-- **7zCrc.h** (5 connections) — `extern/lzma/7zCrc.h`
-- **CrcCalc()** (4 connections) — `extern/lzma/7zCrc.c`
-- **CrcUpdate()** (4 connections) — `extern/lzma/7zCrc.c`
-- **UInt32** (4 connections)
-- **void()** (3 connections) — `extern/lzma/7zCrc.c`
-- **Z7_CRC_UPDATE_T1_FUNC_NAME()** (3 connections) — `extern/lzma/7zCrc.c`
-- **z7_GetFunc_CrcUpdate()** (2 connections) — `extern/lzma/7zCrc.c`
-- **arm_acle** (2 connections)
-- **CrcGenerateTable** (1 connections)
-- **Z7_CRC_UPDATE_FUNC** (1 connections)
-- **7zcrcemu** (1 connections)
-- **intrin** (1 connections)
+- **grade_census.py** (15 connections) — `tools/grade_census.py`
+- **main()** (7 connections) — `tools/grade_census.py`
+- **census()** (4 connections) — `tools/grade_census.py`
+- **annotations()** (3 connections) — `tools/grade_census.py`
+- **sources()** (3 connections) — `tools/grade_census.py`
+- **comments()** (2 connections) — `tools/grade_census.py`
+- **component()** (2 connections) — `tools/grade_census.py`
+- **totals()** (2 connections) — `tools/grade_census.py`
+- **Inventaire des marqueurs de preuve dans les commentaires C++ et Objective-C++.** (1 connections) — `tools/grade_census.py`
 
 ## Relationships
 
-- [Community 263](Community_263.md) (3 shared connections)
-- [Community 356](Community_356.md) (2 shared connections)
-- [Community 101](Community_101.md) (2 shared connections)
-- [Community 285](Community_285.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
-- [Community 235](Community_235.md) (1 shared connections)
-- [Community 282](Community_282.md) (1 shared connections)
+- [Community 415](Community_415.md) (4 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 549](Community_549.md) (2 shared connections)
+- [Community 614](Community_614.md) (2 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zCrc.c`
-- `extern/lzma/7zCrc.h`
+- `tools/grade_census.py`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 25 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,5 +1,5 @@
 # =============================================================================
-#  Module libretro sous Linux : ce que vaut l'optimisation à l'édition de liens de GCC
+#  Module libretro sous Linux et Windows : ce que vaut l'optimisation à l'édition de liens de GCC
 #  (TODO § 7, « Module : LTO sous GCC et MinGW ») et un démarrage dans un vrai RetroArch.
 #
 #  · gcc-lto : deux modules du même arbre, avec et sans NEOST_LIBRETRO_LTO, sur x86_64 et
@@ -7,6 +7,8 @@
 #    sur le même runner, et le tableau avant/après va au résumé du run.
 #  · retroarch : RetroArch d'Ubuntu, écran virtuel et rendu logiciel. Le module doit
 #    annoncer sa machine dans le journal et montrer autre chose qu'un écran uni.
+#
+#  · mingw-lto : la même mesure que gcc-lto, avec MinGW sous Windows.
 #
 #  Lancé quand un de ces fichiers change, et à la main. Aucun média privé : EmuTOS seul.
 # =============================================================================
@@ -63,6 +65,56 @@ jobs:
       - uses: actions/upload-artifact@v5
         with:
           name: mesures-${{ matrix.os }}
+          path: |
+            off.json
+            on.json
+            on.md
+
+  mingw-lto:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: msys2 {0}
+    env:
+      PYTHONUTF8: "1"          # la console Python de MSYS2 est en cp1252
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: false
+          pacboy: >-
+            toolchain:p
+            cmake:p
+            ninja:p
+            python:p
+            libarchive:p
+
+      - name: Compiler sans, puis avec l'optimisation à l'édition de liens
+        run: |
+          set -euo pipefail
+          for lto in OFF ON; do
+            cmake -B build-$lto -G Ninja -DCMAKE_BUILD_TYPE=Release -DNEOST_LIBRETRO_ONLY=ON -DNEOST_LIBRETRO_LTO=$lto | tee conf-$lto.txt
+            cmake --build build-$lto -j4 --target neost_libretro
+          done
+          ! grep "sans optimisation à l'édition de liens" conf-ON.txt
+          ls -l build-*/neost_libretro.dll
+
+      - name: Banc du module optimisé
+        run: python3 tools/run_libretro.py --module build-ON/neost_libretro.dll
+
+      - name: Mesurer les deux
+        run: |
+          set -euo pipefail
+          python3 tools/libretro_bench.py --module build-OFF/neost_libretro.dll --json off.json
+          python3 tools/libretro_bench.py --module build-ON/neost_libretro.dll --json on.json --baseline off.json --md on.md
+          { echo "### MinGW : sans puis avec LTO"; cat on.md; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: mesures-windows
           path: |
             off.json
             on.json

@@ -1,27 +1,30 @@
 # Community 747
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **SysExJob** (7 connections) — `src/audio/MidiOutHost.cpp`
-- **HMIDIOUT** (1 connections)
-- **MIDIHDR** (1 connections)
-- **buf** (1 connections) — `src/audio/MidiOutHost.cpp`
-- **h** (1 connections) — `src/audio/MidiOutHost.cpp`
-- **hdr** (1 connections) — `src/audio/MidiOutHost.cpp`
+- **Panel** (10 connections) — `src/gui/Panels.hpp`
+- **App** (1 connections) — `src/gui/Panels.hpp`
+- **group** (1 connections) — `src/gui/Panels.hpp`
+- **icon** (1 connections) — `src/gui/Panels.hpp`
+- **id** (1 connections) — `src/gui/Panels.hpp`
+- **label** (1 connections) — `src/gui/Panels.hpp`
+- **tip** (1 connections) — `src/gui/Panels.hpp`
+- **window** (1 connections) — `src/gui/Panels.hpp`
 
 ## Relationships
 
-- [Community 44](Community_44.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.cpp`
+- `src/gui/Panels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

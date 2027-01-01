@@ -1,39 +1,36 @@
 # Community 293
 
-> 19 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **produceAudioFrame()** (9 connections) — `src/web/main_web.cpp`
+- **mainLoopBody()** (7 connections) — `src/web/main_web.cpp`
 - **neost_web_parked_frame()** (7 connections) — `src/web/main_web.cpp`
 - **runDueFrames()** (7 connections) — `src/web/main_web.cpp`
-- **wsUserInput()** (7 connections) — `src/web/main_web.cpp`
 - **neost_touch_tap()** (6 connections) — `src/web/main_web.cpp`
-- **setMouseCaptured()** (6 connections) — `src/web/main_web.cpp`
 - **neost_touch_buttons()** (5 connections) — `src/web/main_web.cpp`
-- **onKey()** (5 connections) — `src/web/main_web.cpp`
 - **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
 - **touchLeft()** (5 connections) — `src/web/main_web.cpp`
 - **touchRight()** (5 connections) — `src/web/main_web.cpp`
+- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
 - **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
-- **onMouseButton()** (4 connections) — `src/web/main_web.cpp`
-- **onPointerLockChange()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
 - **wsAfterFrame()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_park_due()** (3 connections) — `src/web/main_web.cpp`
+- **pollHostInput()** (3 connections) — `src/web/main_web.cpp`
 - **wsBeforeFrame()** (3 connections) — `src/web/main_web.cpp`
-- **GLFWwindow** (3 connections)
-- **EM_BOOL** (1 connections)
-- **EmscriptenPointerlockChangeEvent** (1 connections)
+- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (27 shared connections)
-- [Community 314](Community_314.md) (2 shared connections)
+- [Community 68](Community_68.md) (22 shared connections)
+- [Community 668](Community_668.md) (2 shared connections)
+- [Community 640](Community_640.md) (2 shared connections)
+- [Community 906](Community_906.md) (2 shared connections)
+- [Community 807](Community_807.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
 - [Community 193](Community_193.md) (1 shared connections)
-- [Community 668](Community_668.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
+- [Community 793](Community_793.md) (1 shared connections)
 
 ## Source Files
 
@@ -41,8 +38,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 56 (89%)
-- INFERRED: 7 (11%)
+- EXTRACTED: 51 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

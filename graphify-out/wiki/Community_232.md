@@ -1,6 +1,6 @@
 # Community 232
 
-> 65 nodes
+> 64 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **FX68K_BENCH.md** (11 connections) — `docs/FX68K_BENCH.md`
 - **COMBEL_NETLIST.md** (10 connections) — `docs/COMBEL_NETLIST.md`
 - **DSP56001_HI.md** (10 connections) — `docs/DSP56001_HI.md`
-- *... and 40 more nodes in this community*
+- *... and 39 more nodes in this community*
 
 ## Relationships
 
-- [Community 870](Community_870.md) (7 shared connections)
+- [Community 870](Community_870.md) (9 shared connections)
 - [Community 37](Community_37.md) (4 shared connections)
+- [Community 788](Community_788.md) (3 shared connections)
 - [Community 899](Community_899.md) (3 shared connections)
 - [Community 790](Community_790.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
 - [Community 97](Community_97.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
 - [Community 163](Community_163.md) (2 shared connections)
 - [Community 642](Community_642.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 755](Community_755.md) (1 shared connections)
-- [Community 400](Community_400.md) (1 shared connections)
-- [Community 907](Community_907.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,7 +54,6 @@
 - `README.md`
 - `TODO.md`
 - `docs/ATARI_FORUM_MESURES.md`
-- `docs/AUDIT_E_078.md`
 - `docs/BUS_FALCON_MESURES.md`
 - `docs/CASE_STUDIES.md`
 - `docs/CLOSURE_CHANTIER.md`
@@ -68,10 +67,11 @@
 - `docs/FALCON_BRINGUP.md`
 - `docs/FX68K_BENCH.md`
 - `docs/GLUE_SWEEP.md`
+- `docs/HARDWARE_SOURCES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 401 (100%)
+- EXTRACTED: 399 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

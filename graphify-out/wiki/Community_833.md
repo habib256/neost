@@ -1,13 +1,14 @@
 # Community 833
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **retro_vr_reference_space** (4 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_REFERENCE_SPACE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_REFERENCE_SPACE_LOCAL** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_REFERENCE_SPACE_STAGE** (1 connections) — `src/libretro/libretro.h`
+- **retro_audio_callback** (5 connections) — `src/libretro/libretro.h`
+- **retro_audio_callback_t** (1 connections)
+- **retro_audio_set_state_callback_t** (1 connections)
+- **callback** (1 connections) — `src/libretro/libretro.h`
+- **set_state** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
@@ -19,7 +20,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

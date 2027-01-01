@@ -1,6 +1,6 @@
 # Community 63
 
-> 113 nodes
+> 107 nodes
 
 ## Key Concepts
 
@@ -27,24 +27,24 @@
 - **.fscal()** (8 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **.fsgldiv()** (8 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **remainder()** (8 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **.fromLongDouble()** (7 connections) — `extern/moira/Moira/FPU/MFloat80.h`
 - **.signExp()** (7 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- *... and 88 more nodes in this community*
+- **divide()** (7 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- *... and 82 more nodes in this community*
 
 ## Relationships
 
-- [Community 392](Community_392.md) (103 shared connections)
-- [Community 202](Community_202.md) (85 shared connections)
-- [Community 2](Community_2.md) (22 shared connections)
-- [Community 411](Community_411.md) (21 shared connections)
-- [Community 418](Community_418.md) (12 shared connections)
-- [Community 503](Community_503.md) (8 shared connections)
-- [Community 765](Community_765.md) (7 shared connections)
+- [Community 392](Community_392.md) (100 shared connections)
+- [Community 202](Community_202.md) (82 shared connections)
+- [Community 2](Community_2.md) (18 shared connections)
+- [Community 411](Community_411.md) (18 shared connections)
+- [Community 48](Community_48.md) (16 shared connections)
+- [Community 765](Community_765.md) (11 shared connections)
+- [Community 112](Community_112.md) (8 shared connections)
 - [Community 656](Community_656.md) (7 shared connections)
-- [Community 391](Community_391.md) (4 shared connections)
+- [Community 418](Community_418.md) (4 shared connections)
+- [Community 391](Community_391.md) (3 shared connections)
 - [Community 28](Community_28.md) (2 shared connections)
 - [Community 0](Community_0.md) (2 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 422 (71%)
-- INFERRED: 174 (29%)
+- EXTRACTED: 413 (71%)
+- INFERRED: 166 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

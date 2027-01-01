@@ -1,6 +1,6 @@
 # Community 321
 
-> 34 nodes
+> 32 nodes
 
 ## Key Concepts
 
@@ -10,10 +10,8 @@
 - **.booting()** (5 connections) — `src/WorkstationBoot.hpp`
 - **.onFrame()** (3 connections) — `src/WorkstationBoot.hpp`
 - **.step()** (3 connections) — `src/WorkstationBoot.hpp`
-- **.frames()** (2 connections) — `src/WorkstationBoot.hpp`
 - **.label()** (2 connections) — `src/WorkstationBoot.hpp`
 - **.remember()** (2 connections) — `src/WorkstationBoot.hpp`
-- **.seconds()** (2 connections) — `src/WorkstationBoot.hpp`
 - **.start()** (2 connections) — `src/WorkstationBoot.hpp`
 - **.stop()** (2 connections) — `src/WorkstationBoot.hpp`
 - **boot** (1 connections) — `src/web/main_web.cpp`
@@ -29,13 +27,15 @@
 - **kQuietSeconds** (1 connections) — `src/WorkstationBoot.hpp`
 - **kSteps** (1 connections) — `src/WorkstationBoot.hpp`
 - **last_** (1 connections) — `src/WorkstationBoot.hpp`
-- *... and 9 more nodes in this community*
+- **lastIde_** (1 connections) — `src/WorkstationBoot.hpp`
+- **quiet_** (1 connections) — `src/WorkstationBoot.hpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
 - [Community 129](Community_129.md) (11 shared connections)
 - [Community 437](Community_437.md) (1 shared connections)
-- [Community 372](Community_372.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
 - [Community 68](Community_68.md) (1 shared connections)
 
@@ -46,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 43 (83%)
-- INFERRED: 9 (17%)
+- EXTRACTED: 43 (86%)
+- INFERRED: 7 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

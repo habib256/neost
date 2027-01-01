@@ -1,11 +1,10 @@
 # Community 94
 
-> 69 nodes
+> 60 nodes
 
 ## Key Concepts
 
 - **Audio** (62 connections) — `src/audio/Audio.hpp`
-- **.produceFrame()** (26 connections) — `src/audio/Audio.hpp`
 - **FalconAudio** (14 connections) — `src/core/AudioMix.hpp`
 - **FrameMixBuffers** (7 connections) — `src/core/AudioMix.hpp`
 - **Audio::Audio()** (4 connections) — `src/audio/Audio.cpp`
@@ -17,49 +16,45 @@
 - **GmSynth** (3 connections) — `src/audio/Audio.hpp`
 - **Mt32Synth** (3 connections) — `src/audio/Audio.hpp`
 - **.setTap()** (3 connections) — `src/audio/Audio.hpp`
-- **Le synthé GM intégré cesse d'être un privilège macOS (2026-08-30)** (3 connections) — `CHANGELOG.md`
 - **Crossbar** (2 connections) — `src/core/AudioMix.hpp`
 - **DmaSound** (2 connections) — `src/audio/Audio.hpp`
 - **YM2149** (2 connections) — `src/audio/Audio.hpp`
 - **.stop()** (2 connections) — `src/audio/Audio.hpp`
-- **.portKindName()** (2 connections) — `src/audio/MidiOutHost.hpp`
 - **Audio::stop()** (2 connections) — `src/audio/Audio.cpp`
-- **.setGain()** (2 connections) — `src/audio/GmSynth.hpp`
-- **.setGain()** (2 connections) — `src/audio/Mt32Synth.hpp`
-- **dmaGate_** (2 connections) — `src/audio/Audio.hpp`
-- **falconSource_** (2 connections) — `src/audio/Audio.hpp`
-- **tap_** (2 connections) — `src/audio/Audio.hpp`
-- *... and 44 more nodes in this community*
+- **atomic** (1 connections)
+- **function** (1 connections)
+- **vector** (1 connections)
+- **adaptiveFalcon_** (1 connections) — `src/audio/Audio.hpp`
+- **device_** (1 connections) — `src/audio/Audio.hpp`
+- **devLostFrames_** (1 connections) — `src/audio/Audio.hpp`
+- **dma_** (1 connections) — `src/audio/Audio.hpp`
+- **dryFrames_** (1 connections) — `src/audio/Audio.hpp`
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 41](Community_41.md) (7 shared connections)
-- [Community 36](Community_36.md) (6 shared connections)
-- [Community 412](Community_412.md) (5 shared connections)
+- [Community 541](Community_541.md) (12 shared connections)
+- [Community 350](Community_350.md) (5 shared connections)
 - [Community 67](Community_67.md) (5 shared connections)
-- [Community 350](Community_350.md) (4 shared connections)
-- [Community 485](Community_485.md) (4 shared connections)
-- [Community 54](Community_54.md) (4 shared connections)
-- [Community 206](Community_206.md) (4 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 664](Community_664.md) (3 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
+- [Community 412](Community_412.md) (3 shared connections)
+- [Community 485](Community_485.md) (3 shared connections)
 - [Community 197](Community_197.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 906](Community_906.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `src/audio/Audio.cpp`
 - `src/audio/Audio.hpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/audio/Mt32Synth.hpp`
 - `src/core/AudioMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 101 (75%)
-- INFERRED: 34 (25%)
+- EXTRACTED: 95 (91%)
+- INFERRED: 9 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

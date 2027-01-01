@@ -1,6 +1,6 @@
 # Community 799
 
-> 39 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -11,7 +11,9 @@
 - **dsp_lockstep_neost.cpp** (8 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
 - **Mem** (7 connections) — `tools/dsp_lockstep/snap.hpp`
 - **Diff** (7 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **.ssiReceive()** (6 connections) — `src/io/Dsp56001.hpp`
 - **.ssiRxFrameSync()** (6 connections) — `src/io/Dsp56001.hpp`
+- **.hostRead8()** (5 connections) — `src/io/Dsp56001.hpp`
 - **compare()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **neostRead()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
 - **neostReadMem()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
@@ -27,22 +29,20 @@
 - **hatariWrite()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **main()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **Snap** (3 connections)
-- **hatariClass()** (2 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **string** (2 connections)
-- *... and 14 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 664](Community_664.md) (14 shared connections)
-- [Community 163](Community_163.md) (13 shared connections)
+- [Community 163](Community_163.md) (16 shared connections)
+- [Community 757](Community_757.md) (15 shared connections)
 - [Community 31](Community_31.md) (7 shared connections)
+- [Community 77](Community_77.md) (5 shared connections)
 - [Community 131](Community_131.md) (5 shared connections)
-- [Community 77](Community_77.md) (3 shared connections)
+- [Community 133](Community_133.md) (3 shared connections)
 - [Community 114](Community_114.md) (3 shared connections)
-- [Community 133](Community_133.md) (2 shared connections)
 - [Community 543](Community_543.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 - [Community 422](Community_422.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
 - [Community 111](Community_111.md) (1 shared connections)
 
 ## Source Files
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 70 (63%)
-- INFERRED: 41 (37%)
+- EXTRACTED: 74 (62%)
+- INFERRED: 46 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

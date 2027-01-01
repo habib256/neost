@@ -33,9 +33,9 @@
 
 ## Relationships
 
-- [Community 67](Community_67.md) (12 shared connections)
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 36](Community_36.md) (3 shared connections)
+- [Community 67](Community_67.md) (9 shared connections)
+- [Community 899](Community_899.md) (8 shared connections)
+- [Community 128](Community_128.md) (3 shared connections)
 - [Community 200](Community_200.md) (2 shared connections)
 - [Community 52](Community_52.md) (1 shared connections)
 - [Community 587](Community_587.md) (1 shared connections)

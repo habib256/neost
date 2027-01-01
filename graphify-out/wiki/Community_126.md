@@ -1,10 +1,9 @@
 # Community 126
 
-> 20 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **MidiWinmm.hpp** (16 connections) — `src/audio/MidiWinmm.hpp`
 - **Device** (8 connections) — `src/audio/MidiWinmm.hpp`
 - **interfaceId()** (6 connections) — `src/audio/MidiWinmm.hpp`
 - **narrow()** (6 connections) — `src/audio/MidiWinmm.hpp`
@@ -23,16 +22,13 @@
 - **ep** (1 connections) — `src/audio/MidiWinmm.hpp`
 - **id** (1 connections) — `src/audio/MidiWinmm.hpp`
 - **wchar_t** (1 connections)
-- **mmsystem** (1 connections)
 
 ## Relationships
 
-- [Community 67](Community_67.md) (3 shared connections)
+- [Community 654](Community_654.md) (9 shared connections)
 - [Community 93](Community_93.md) (2 shared connections)
-- [Community 220](Community_220.md) (2 shared connections)
 - [Community 164](Community_164.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
 
 ## Source Files
 
@@ -41,7 +37,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 47 (98%)
+- EXTRACTED: 40 (98%)
 - INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 

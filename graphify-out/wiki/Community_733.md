@@ -1,36 +1,30 @@
 # Community 733
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **DateTime** (2 connections)
-- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **Rtc** (1 connections)
+- **Transfer** (8 connections) — `src/core/NfVdi.cpp`
+- **.clip()** (2 connections) — `src/core/NfVdi.cpp`
+- **dx** (1 connections) — `src/core/NfVdi.cpp`
+- **dy** (1 connections) — `src/core/NfVdi.cpp`
+- **height** (1 connections) — `src/core/NfVdi.cpp`
+- **sx** (1 connections) — `src/core/NfVdi.cpp`
+- **sy** (1 connections) — `src/core/NfVdi.cpp`
+- **width** (1 connections) — `src/core/NfVdi.cpp`
 
 ## Relationships
 
-- [Community 200](Community_200.md) (3 shared connections)
-- [Community 283](Community_283.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 241](Community_241.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/rtc_long_elapsed_logic.cpp`
+- `src/core/NfVdi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

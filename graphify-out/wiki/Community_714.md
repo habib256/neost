@@ -1,6 +1,6 @@
 # Community 714
 
-> 27 nodes
+> 26 nodes
 
 ## Key Concepts
 
@@ -14,7 +14,6 @@
 - **.replaced()** (4 connections) — `src/io/GemdosContent.hpp`
 - **.seen()** (4 connections) — `src/io/GemdosContent.hpp`
 - **GemdosContent::GuestEdit::GuestEdit()** (4 connections) — `src/io/GemdosContent.cpp`
-- **.clear()** (4 connections) — `src/io/GemdosContent.hpp`
 - **file** (4 connections) — `src/io/CdImage.hpp`
 - **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
 - **blocksFor()** (3 connections) — `src/io/GemdosContent.cpp`
@@ -29,18 +28,20 @@
 - **clock_** (1 connections) — `src/io/GemdosContent.hpp`
 - **files_** (1 connections) — `src/io/GemdosContent.hpp`
 - **path_** (1 connections) — `src/io/GemdosContent.hpp`
-- *... and 2 more nodes in this community*
+- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 664](Community_664.md) (10 shared connections)
+- [Community 899](Community_899.md) (9 shared connections)
 - [Community 711](Community_711.md) (8 shared connections)
 - [Community 786](Community_786.md) (4 shared connections)
 - [Community 850](Community_850.md) (2 shared connections)
 - [Community 694](Community_694.md) (2 shared connections)
 - [Community 264](Community_264.md) (2 shared connections)
 - [Community 17](Community_17.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 624](Community_624.md) (1 shared connections)
 - [Community 139](Community_139.md) (1 shared connections)
 
 ## Source Files
@@ -51,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 55 (81%)
-- INFERRED: 13 (19%)
+- EXTRACTED: 54 (82%)
+- INFERRED: 12 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

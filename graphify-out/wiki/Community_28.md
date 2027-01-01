@@ -1,6 +1,6 @@
 # Community 28
 
-> 182 nodes
+> 185 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **MMUModel** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
 - **.atcFind()** (7 connections) — `extern/moira/Moira/MMU/MMU030.h`
 - **.translateSlow()** (7 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- *... and 157 more nodes in this community*
+- *... and 160 more nodes in this community*
 
 ## Relationships
 
 - [Community 2](Community_2.md) (57 shared connections)
-- [Community 16](Community_16.md) (16 shared connections)
-- [Community 588](Community_588.md) (9 shared connections)
+- [Community 16](Community_16.md) (13 shared connections)
+- [Community 757](Community_757.md) (9 shared connections)
 - [Community 27](Community_27.md) (8 shared connections)
 - [Community 391](Community_391.md) (8 shared connections)
+- [Community 8](Community_8.md) (7 shared connections)
 - [Community 134](Community_134.md) (7 shared connections)
 - [Community 26](Community_26.md) (6 shared connections)
 - [Community 118](Community_118.md) (6 shared connections)
+- [Community 19](Community_19.md) (6 shared connections)
 - [Community 560](Community_560.md) (5 shared connections)
-- [Community 19](Community_19.md) (4 shared connections)
 - [Community 418](Community_418.md) (3 shared connections)
-- [Community 392](Community_392.md) (3 shared connections)
 
 ## Source Files
 
@@ -60,12 +60,13 @@
 - `extern/moira/Moira/MoiraDataflow_cpp.h`
 - `extern/moira/Moira/MoiraTypes.h`
 - `extern/moira/Moira/StrWriter.h`
+- `extern/moira/NEOST_VENDOR.md`
 - `src/core/Cpu68k.cpp`
 - `tools/moira_bare_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 421 (86%)
+- EXTRACTED: 424 (86%)
 - INFERRED: 71 (14%)
 - AMBIGUOUS: 0 (0%)
 

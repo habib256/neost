@@ -888,6 +888,12 @@ struct FatImage {
         fat(c, 0xFFF);
         entry(img.data() + kRoot + 32 * slot++, name, ext, 0x20, c);
     }
+    void text(const char* name, const char* ext, const std::string& body) {   // fichier d'un cluster
+        file(name, ext);
+        uint8_t* e = img.data() + kRoot + 32 * (slot - 1);
+        e[28] = uint8_t(body.size()); e[29] = uint8_t(body.size() >> 8);
+        std::memcpy(img.data() + kData + (next - 1 - 2) * 2 * 512, body.data(), body.size());
+    }
     void autoFolder(const char* prg) { folder("AUTO", prg); }   // \AUTO avec un programme
     void folder(const char* name, const char* prg, const char* ext = "PRG") {   // dossier avec un fichier
         const int c = next++;
@@ -1233,6 +1239,15 @@ static void testFloppyCatalog() {
       checkStr("seulement \\AUTO : rien (le TOS le lance)", f.pick(), ""); }
     { FatImage f; f.folder("RICK_DAN", "RICKLOAD"); f.file("README", "TXT");
       checkStr("rien à la racine : l'unique programme d'un dossier", f.pick(), "A:\\RICK_DAN\\RICKLOAD.PRG"); }
+    // La ligne #Z de DESKTOP.INF nomme le programme que le TOS 1.04 lance seul (James Pond II).
+    { FatImage f; f.file("ONE", "TOS"); f.file("TWO", "TOS"); f.text("DESKTOP", "INF", "#a000000\r\n#Z 00 a:\\two.tos@ \r\n#E 9B 11\r\n");
+      checkStr("DESKTOP.INF #Z : le programme nommé", f.pick(), "A:\\TWO.TOS"); }
+    { FatImage f; f.folder("GAME", "PLAY"); f.file("ONE", "PRG"); f.text("NEWDESK", "INF", "#Z 01 A:\\GAME\\PLAY.PRG@ \r\n");
+      checkStr("NEWDESK.INF #Z : un programme d'un dossier", f.pick(), "A:\\GAME\\PLAY.PRG"); }
+    { FatImage f; f.file("ONE", "TOS"); f.text("DESKTOP", "INF", "#Z 00 A:\\GONE.TOS@ \r\n");
+      checkStr("DESKTOP.INF #Z vers un fichier absent : règle ordinaire", f.pick(), "A:\\ONE.TOS"); }
+    { FatImage f; f.file("ONE", "TOS"); f.file("TWO", "TOS"); f.text("DESKTOP", "INF", "#Z 00 A:\\TWO.TOS");
+      checkStr("DESKTOP.INF #Z sans « @ » : ligne ignorée", f.pick(), ""); }
     { FatImage f; f.folder("ONE", "A"); f.folder("TWO", "B");
       checkStr("deux dossiers à programme : rien", f.pick(), ""); }
     {

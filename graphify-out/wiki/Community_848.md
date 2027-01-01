@@ -1,34 +1,29 @@
 # Community 848
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **SystemVariable** (7 connections) — `src/core/HeatMapView.hpp`
-- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
-- **testSystemVariables()** (5 connections) — `tests/heatmapview_logic.cpp`
-- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
-- **addr** (1 connections) — `src/core/HeatMapView.hpp`
-- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **name** (1 connections) — `src/core/HeatMapView.hpp`
-- **what** (1 connections) — `src/core/HeatMapView.hpp`
+- **Cycle** (7 connections) — `tools/combel_sim.cpp`
+- **clocks** (1 connections) — `tools/combel_sim.cpp`
+- **data** (1 connections) — `tools/combel_sim.cpp`
+- **ended** (1 connections) — `tools/combel_sim.cpp`
+- **fault** (1 connections) — `tools/combel_sim.cpp`
 
 ## Relationships
 
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 636](Community_636.md) (1 shared connections)
+- [Community 778](Community_778.md) (1 shared connections)
+- [Community 865](Community_865.md) (1 shared connections)
+- [Community 219](Community_219.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `tools/combel_sim.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

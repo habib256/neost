@@ -34,6 +34,7 @@ struct FloppyCatalog {
     std::vector<FloppyEntry> autoFolder; // contenu de \AUTO (vide sans dossier AUTO)
     // Dossiers de la racine (hors AUTO) et leur contenu, 16 au plus.
     std::vector<std::pair<std::string, std::vector<FloppyEntry>>> folders;
+    std::string desktopAutoStart;        // « A:\GAME.TOS » de la ligne #Z de DESKTOP.INF ou NEWDESK.INF
     bool foldersTruncated = false;       // dossiers incomplets : unicité d'un programme inconnue
 };
 
@@ -50,6 +51,9 @@ bool readFloppyCatalog(const SectorReader& read, FloppyCatalog& out);
 // cracker, anti-virus, pilote) laisse venir le bureau, qui lance alors le jeu. Ni le
 // boot exécutable ni \AUTO n'empêchent donc le choix (corpus du 2026-11-25 : Pirates,
 // Stormlords, Simulcra… portent un boot de cracker qui rend la main).
+//  · d'abord celui que la disquette nomme elle-même : la ligne « #Z » de son DESKTOP.INF, que le
+//    bureau d'un TOS ≥ 1.04 lance au démarrage et qu'EmuTOS et les TOS plus anciens ignorent
+//    (James Pond II, pirate) ; seulement si le fichier existe ;
 //  · les programmes de la racine (.PRG, .TOS, .APP ; pas .TTP, qui attend des
 //    paramètres), utilitaires écartés (INSTALL, SETUP, README…) : s'il en reste UN, lui ;
 //    plusieurs : celui dont le nom commence comme `hint` (nom de l'image), sinon vide ;

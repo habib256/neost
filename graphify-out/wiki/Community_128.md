@@ -1,58 +1,73 @@
 # Community 128
 
-> 20 nodes
+> 67 nodes
 
 ## Key Concepts
 
+- **Frontend & outillage** (42 connections) — `docs/IMPLEMENTED.md`
+- **.hasNativeFrame()** (28 connections) — `src/core/Shifter.hpp`
+- **stContentRegion()** (28 connections) — `src/core/Framing.cpp`
+- **.width()** (24 connections) — `src/core/Shifter.hpp`
+- **paintScreenPreview()** (23 connections) — `src/gui/PaintEditor.cpp`
+- **.height()** (22 connections) — `src/core/Shifter.hpp`
 - **Éditeur de dessin (`core/PaintModel`, `gui/PaintEditor`)** (21 connections) — `DEV.md`
+- **.pixels()** (18 connections) — `src/core/Shifter.hpp`
+- **beginDraw()** (17 connections) — `src/gui/AppLoop.cpp`
+- **paintLogState()** (17 connections) — `src/gui/PaintEditor.cpp`
+- **.stColorToArgb()** (14 connections) — `src/core/Shifter.hpp`
+- **Machine::finalizeFrame_()** (14 connections) — `src/core/Machine.cpp`
+- **.rowPalettes()** (12 connections) — `src/core/Shifter.hpp`
 - **ShownLine** (11 connections) — `src/gui/PaintEditor.cpp`
+- **nominalLines()** (11 connections) — `src/gui/PaintEditor.cpp`
+- **frameRectFor()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **autoMediaPicture()** (10 connections) — `src/gui/StateSlots.cpp`
+- **writeScreenPng()** (10 connections) — `src/gui/StateSlots.cpp`
+- **.activeTop()** (9 connections) — `src/core/Shifter.hpp`
+- **.activeWidth()** (9 connections) — `src/core/Shifter.hpp`
 - **.inspectLine()** (8 connections) — `src/core/Shifter.hpp`
+- **Machine::beamPosition()** (8 connections) — `src/core/Machine.cpp`
+- **.activeHeight()** (8 connections) — `src/core/Shifter.hpp`
 - **loggedLines()** (8 connections) — `src/gui/PaintEditor.cpp`
-- **.timeline()** (5 connections) — `src/core/Machine.hpp`
-- **.pixelMap()** (3 connections) — `src/core/Shifter.hpp`
-- **.shownFrameBase()** (3 connections) — `src/core/Shifter.hpp`
-- **vector** (3 connections)
-- **.flushCache()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.paletteChangedInDisplay()** (2 connections) — `src/core/Shifter.hpp`
-- **.frameBase()** (2 connections) — `src/core/Videl.hpp`
-- **Import et export** (2 connections) — `DEV.md`
-- **Shifter** (1 connections)
-- **base** (1 connections) — `src/gui/PaintEditor.cpp`
-- **bytes** (1 connections) — `src/gui/PaintEditor.cpp`
-- **exact** (1 connections) — `src/gui/PaintEditor.cpp`
-- **row** (1 connections) — `src/gui/PaintEditor.cpp`
-- **winL** (1 connections) — `src/gui/PaintEditor.cpp`
-- **winR** (1 connections) — `src/gui/PaintEditor.cpp`
-- **x0** (1 connections) — `src/gui/PaintEditor.cpp`
+- **.activeLeft()** (7 connections) — `src/core/Shifter.hpp`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 182](Community_182.md) (11 shared connections)
-- [Community 5](Community_5.md) (5 shared connections)
-- [Community 434](Community_434.md) (2 shared connections)
-- [Community 587](Community_587.md) (2 shared connections)
-- [Community 551](Community_551.md) (2 shared connections)
-- [Community 225](Community_225.md) (2 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 377](Community_377.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 5](Community_5.md) (41 shared connections)
+- [Community 182](Community_182.md) (15 shared connections)
+- [Community 541](Community_541.md) (15 shared connections)
+- [Community 67](Community_67.md) (14 shared connections)
+- [Community 61](Community_61.md) (14 shared connections)
+- [Community 10](Community_10.md) (10 shared connections)
+- [Community 43](Community_43.md) (9 shared connections)
+- [Community 177](Community_177.md) (9 shared connections)
+- [Community 71](Community_71.md) (7 shared connections)
+- [Community 834](Community_834.md) (6 shared connections)
+- [Community 394](Community_394.md) (5 shared connections)
+- [Community 551](Community_551.md) (5 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `DEV.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Framing.cpp`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/Shifter.hpp`
 - `src/core/Videl.hpp`
+- `src/gui/AppLoop.cpp`
 - `src/gui/PaintEditor.cpp`
+- `src/gui/StateSlots.cpp`
+- `src/headless/Observe.hpp`
 - `src/io/GemdosHd.hpp`
+- `src/io/JoystickInput.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (48%)
-- INFERRED: 30 (52%)
+- EXTRACTED: 160 (42%)
+- INFERRED: 218 (58%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,67 +1,43 @@
 # Community 194
 
-> 96 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Ikbd.cpp** (94 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
-- **.firmwareEventTime()** (18 connections) — `src/io/Ikbd.hpp`
-- **.receiveSerialByte()** (15 connections) — `src/io/Ikbd.hpp`
-- **.rxFree()** (15 connections) — `src/io/Ikbd.hpp`
-- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onJoystickMonitor()** (13 connections) — `src/io/Ikbd.cpp`
-- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (12 connections) — `docs/HATARI_MAPPING.md`
-- **.setJoystick()** (11 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::sendAutoInput()** (11 connections) — `src/io/Ikbd.cpp`
-- **.mouseEvent()** (10 connections) — `src/io/Ikbd.hpp`
-- **.pushRxDelayed()** (10 connections) — `src/io/Ikbd.hpp`
-- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
-- **.trace()** (9 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onRxDeliver()** (9 connections) — `src/io/Ikbd.cpp`
-- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
-- **.debounceJoysticks()** (8 connections) — `src/io/Ikbd.hpp`
-- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onAutoSend()** (8 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::onResetResponse()** (8 connections) — `src/io/Ikbd.cpp`
-- **.runMcu()** (7 connections) — `src/io/Ikbd.hpp`
-- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
-- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
-- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
-- *... and 71 more nodes in this community*
+- **LineTiming** (29 connections) — `src/core/Videl.hpp`
+- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **deEnd** (1 connections) — `src/core/Videl.hpp`
+- **deStart** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **flags** (1 connections) — `src/core/Videl.hpp`
+- **hEnd** (1 connections) — `src/core/Videl.hpp`
+- **hStart** (1 connections) — `src/core/Videl.hpp`
+- **pixDen** (1 connections) — `src/core/Videl.hpp`
+- **pixels** (1 connections) — `src/core/Videl.hpp`
+- **pixNum** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **visEnd** (1 connections) — `src/core/Videl.hpp`
+- **visStart** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (80 shared connections)
-- [Community 242](Community_242.md) (44 shared connections)
-- [Community 6](Community_6.md) (15 shared connections)
-- [Community 454](Community_454.md) (7 shared connections)
-- [Community 593](Community_593.md) (5 shared connections)
-- [Community 505](Community_505.md) (5 shared connections)
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 558](Community_558.md) (4 shared connections)
-- [Community 664](Community_664.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
+- [Community 353](Community_353.md) (7 shared connections)
+- [Community 539](Community_539.md) (2 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdMcu.cpp`
-- `src/io/Mfp.hpp`
-- `tests/ikbd_monitor_logic.cpp`
-- `tests/ikbd_mouse_monitor_logic.cpp`
-- `tests/ikbd_pause_logic.cpp`
-- `tests/ikbd_response_logic.cpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 283 (72%)
-- INFERRED: 110 (28%)
+- EXTRACTED: 28 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -32,6 +32,19 @@ l'ordre inverse. Version courante : **0.8.0**.
 - **Libretro, état d'un jeu passé seul sur une autre machine (2027-01-01)**. Relancer un tel jeu puis charger aussitôt son état échouait :
   la machine de l'état est maintenant reconstruite, si les options qui diffèrent sont en automatique. Sinon, le refus nomme la machine et
   la mémoire à choisir. Cas `state_after_auto_restart`.
+- **Libretro, programmes sous un TOS Atari (2027-01-01)**. Le démarrage accéléré couvre aussi l'attente d'un lecteur vide et la barre
+  du disque dur des TOS 2.06 et 3.06 : d'un programme à son premier écran, 35 → 5 s sur ST, 84 → 11 s sur Mega STE, plus de
+  100 → 14 s sur TT, 32 → 5 s sur Falcon.
+- **Libretro, TOS automatique toujours en anglais (2027-01-01)**. Un jeu prend le TOS Atari britannique s'il est installé, sinon EmuTOS en anglais ; le
+  bureau sans contenu démarre sous EmuTOS. Un dossier complet donnait le TOS allemand. Une disquette qui ne démarre pas sous EmuTOS essaie un TOS Atari.
+- **Libretro, jeux lancés par AUTO (2027-01-01)**. Un jeu qui tournait passait pour un échec sous EmuTOS : deux redémarrages, puis 60 Hz
+  (*Bruce Lee*, *Pipe Dream*, *Cybernoid II*). Le bureau se reconnaît maintenant au programme courant du GEMDOS. Un contenu qui plante sous EmuTOS dans sa première minute essaie le TOS Atari installé, quel que soit son pays.
+- **Disquettes qui nomment leur programme (2027-01-01)**. Le module libretro lit la ligne `#Z` de `DESKTOP.INF`, qu'EmuTOS et les TOS d'avant 1.04
+  ignorent : *James Pond II* (pirate) s'arrêtait au bureau sous EmuTOS.
+- **Libretro, mémoire automatique (2027-01-01)**. Un programme trop gros pour 1 Mo, d'après son en-tête, démarre avec 4 Mo au lieu de
+  revenir au bureau.
+- **Libretro sous Linux (2027-01-01)**. Le module est optimisé à l'édition de liens avec GCC : 9 à 19 % de calcul en moins par trame sur
+  x86_64, 9 à 11 % sur ARM. Il démarre dans RetroArch 1.18 sous Ubuntu, à chaque modification de l'atelier « Libretro Linux ».
 - **Libretro, vitesse de l'accélération (2027-01-01)**. Nouvelle option « Fast boot and loading speed » : 2, 4 ou 8 trames de l'Atari
   par trame de l'hôte (8 par défaut, comme avant). À baisser sur un ordinateur lent si un chargement saccade ou si le son craque.
 - **Falcon et TT, adressage indexé (2027-01-01)**. Après un premier adressage au format complet, chaque LEA ou MOVEM indexé court coûtait

@@ -139,10 +139,24 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   forment plus de fausse liste.
 - **Le repli de TOS** : une PREMIÈRE disquette qui devait démarrer seule (boot exécutable
   ou programme dans `\AUTO`) et n'offre rien d'autre à lancer, quand la machine reste au
-  bureau GEM (tableau Line-A, stable une seconde, après 10 s), redémarre avec un autre TOS
+  bureau GEM (tableau Line-A, stable une seconde, après 10 s, et programme courant du GEMDOS dont le code est en
+  ROM : sans ce second signe, un jeu lancé par `\AUTO` passait pour un échec), redémarre avec un autre TOS
   de la même machine (`TosChoice` sur les TOS non essayés), deux fois au plus, TOS
   « Automatic » seulement. Vroom (Lankhor) : bureau sous TOS 1.04 — comme chez Hatari, sa
   relocation est tronquée (`docs/CASE_STUDIES.md`) —, la course sous TOS 1.02 ou EmuTOS.
+  Depuis le 2027-01-01, un contenu qui plante sous EmuTOS dans ses 3000 premières trames (`$380`, ou 68000 arrêté)
+  redémarre aussi avec un TOS Atari installé, quel que soit son pays. Cas `tos_fallback_running`, `tos_fallback_crash`.
+- **Le TOS automatique est en anglais** (2027-01-01, décision de l'auteur). Un contenu prend le TOS Atari britannique installé (ou
+  américain sur TT et Falcon), sinon EmuTOS en anglais ; sans contenu, EmuTOS. Sur 90 titres, EmuTOS seul en laisse
+  sept plantés ou figés qui tournent sous TOS 1.04 ou 1.62 : Flying Shark, Lemmings, Nitro, Simulcra, FaSTer, Fuzion CD 84 et Systematic
+  Error, dans les versions essayées. Cas `tos_english`.
+- **Le programme que la disquette nomme** : la ligne `#Z` de `DESKTOP.INF` ou `NEWDESK.INF`, lancée par le bureau d'un TOS ≥ 1.04
+  et ignorée par EmuTOS, passe avant les règles de choix (`io/FloppyCatalog`, 2027-01-01 ; James Pond II).
+- **Le démarrage accéléré** couvre, depuis le 2027-01-01, les attentes d'un TOS Atari sans disquette : une commande en
+  cours sur un lecteur vide (`tosWaitsEmptyDrive`) et, lecteur A vide, tout ce qui précède le premier programme
+  (`tosBeforeFirstProgram` : la barre du disque dur de TOS 2.06 et 3.06). Le 68000 doit être dans la ROM et la machine
+  muette ; le premier test lit la page de base courante du GEMDOS ([C] en-tête du TOS, +$28). Cas `fast_boot_empty_drive`
+  (TOS Atari de l'utilisateur, sauté en CI). À vitesse exacte, ces attentes durent 35 s sous TOS 1.04 et 84 s sous TOS 2.06.
 - **La vitesse de l'accélération** (`neost_fast_speed` : 2, 4 ou 8, 8 par défaut) borne les trames émulées par
   trame de l'hôte, au démarrage et au chargement. Un hôte qui ne tient pas huit trames dans la sienne saccade et
   vide son tampon de son : 4 ou 2 lui conviennent. Le coût d'une trame sur Raspberry Pi n'est pas mesuré. Cas `fast_speed`.
@@ -378,6 +392,8 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   `proc_lives` (`$380`) = `$12345678` posé par le gestionnaire des bombes ([C] TOS 1.04 et
   EmuTOS, relevé sur New Zealand Story), ou un 68000 arrêté. Un programme qui sonde et vit
   avec la réponse ne plante pas et reste tel quel (cas `ram_auto`, `ram_probe_kept`).
+  Depuis le 2027-01-01, un programme dont l'en-tête (texte, données, BSS) ne tient pas dans cette mémoire reçoit 4 Mo
+  dès le départ (`ramForProgram`, cas `ram_program_header`).
   Campagne : seul New Zealand Story change (redémarré en 4 Mo, en jeu), 54 écrans de jeu.
 - **MIDI**. Dans **Médias**, la sortie hôte est activée par défaut et se coupe à chaud.
   Elle envoie les octets horodatés au cycle de l'ACIA pendant les trames entendues.
@@ -1223,7 +1239,7 @@ Les colonnes concurrentes décrivent les fonctions annoncées et les essais ci-d
 
 | Fonction | Hatari libretro | hatariB 1.1 | NeoST |
 |---|---|---|---|
-| Premier démarrage | TOS dans le dossier système | EmuTOS embarqué et TOS externe | EmuTOS embarqué adapté à la machine, TOS externes prioritaires en automatique |
+| Premier démarrage | TOS dans le dossier système | EmuTOS embarqué et TOS externe | EmuTOS embarqué adapté à la machine, en automatique : TOS Atari britannique installé pour un contenu, sinon EmuTOS en anglais |
 | Choix de la machine, RAM et démarrage | Options et menu Hatari | Options de machine et RAM, directives M3U de démarrage | Modèle, ST-RAM et TT-RAM dans les options ou la M3U, autorun et repli de matériel, RAM ou TOS |
 | Redémarrages et arrêt fatal du CPU | Redémarrage manuel dans le menu Hatari | Redémarrages assignables et redémarrage à froid après arrêt CPU réglable de 1 à 60 s | Redémarrages à chaud et à froid assignables, réglage de 1 à 60 s avec pas d'une seconde jusqu'à 25 s, choix d'un essai unique ou répété, adresse d'arrêt et reprise du délai avec l'état |
 | ST-RAM et coprocesseur Mega STE | Réglages du menu Hatari | 256 Kio à 14 Mio selon le profil. Le MC68881 sélectionné en Mega STE ne répond pas au CIR dans le banc | 256 Kio, 2 Mio + 128 Kio et 2,5 Mio exposés en plus des autres tailles existantes. MC68881 périphérique du Mega STE, lecture du CIR et reprise vérifiées |

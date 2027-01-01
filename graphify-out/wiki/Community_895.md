@@ -1,26 +1,26 @@
 # Community 895
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Op** (6 connections) — `src/io/FpuTiming.hpp`
-- **dyadic** (1 connections) — `src/io/FpuTiming.hpp`
-- **infinity** (1 connections) — `src/io/FpuTiming.hpp`
-- **total** (1 connections) — `src/io/FpuTiming.hpp`
-- **zero** (1 connections) — `src/io/FpuTiming.hpp`
+- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
+- **Rtc** (1 connections)
+- **clock** (1 connections) — `tests/rtc_long_phase_logic.cpp`
+- **rtc** (1 connections) — `tests/rtc_long_phase_logic.cpp`
 
 ## Relationships
 
-- [Community 364](Community_364.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FpuTiming.hpp`
+- `tests/rtc_long_phase_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

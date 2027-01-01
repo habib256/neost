@@ -107,3 +107,6 @@ et d'état complet changent, les cinq images finales sont identiques. Les cas ST
 
 Le format 115 (2026-12-31) met FC0 à FC2 dans l'étiquette du cache de données du 68030. Trajectoires relevées de nouveau :
 dans les vingt cas, le processeur aux trois points de contrôle et l'image finale sont identiques ; seul le format change l'empreinte complète.
+
+Le format 116 (2027-01-01) ajoute le filtre du casque du Falcon. Trajectoires relevées de nouveau : dans les vingt cas, le processeur
+aux trois points de contrôle et l'image finale sont identiques ; seule l'empreinte complète change.

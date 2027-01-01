@@ -1,49 +1,42 @@
 # Community 405
 
-> 13 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **drawBeamInspector()** (20 connections) — `src/gui/BeamInspector.cpp`
-- **.resumeFromBreak()** (7 connections) — `src/io/Dsp56001.hpp`
-- **startRun()** (6 connections) — `src/gui/BeamInspector.cpp`
-- **.snapBordersOpen()** (5 connections) — `src/core/Shifter.hpp`
-- **.frameInProgress()** (4 connections) — `src/core/Machine.hpp`
-- **crosshair()** (4 connections) — `src/gui/BeamInspector.cpp`
-- **stColour()** (4 connections) — `src/gui/BeamInspector.cpp`
-- **App** (3 connections)
-- **resName()** (2 connections) — `src/gui/BeamInspector.cpp`
-- **ImDrawList** (1 connections)
-- **ImVec2** (1 connections)
-- **ImVec4** (1 connections)
-- **Target** (1 connections)
+- **.deliverFrame()** (10 connections) — `src/io/Ne2000.hpp`
+- **.setIsr()** (10 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::transmit()** (9 connections) — `src/io/Ne2000.cpp`
+- **.receiveLoop()** (6 connections) — `src/io/Ne2000.hpp`
+- **.remoteDmaWriteByte()** (6 connections) — `src/io/Ne2000.hpp`
+- **.acceptsAddress()** (5 connections) — `src/io/Ne2000.hpp`
+- **.localDmaOff()** (5 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::remoteDmaReadByte()** (5 connections) — `src/io/Ne2000.cpp`
+- **.page0Read()** (4 connections) — `src/io/Ne2000.hpp`
+- **.loopMode()** (4 connections) — `src/io/Ne2000.hpp`
+- **.advanceRemoteDma()** (3 connections) — `src/io/Ne2000.hpp`
+- **.multicastHit()** (3 connections) — `src/io/Ne2000.hpp`
+- **.trace()** (3 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::countMissed()** (3 connections) — `src/io/Ne2000.cpp`
+- **.poweredDown()** (3 connections) — `src/io/Ne2000.hpp`
+- **.countMissed()** (2 connections) — `src/io/Ne2000.hpp`
 
 ## Relationships
 
-- [Community 36](Community_36.md) (5 shared connections)
-- [Community 664](Community_664.md) (5 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
-- [Community 131](Community_131.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 377](Community_377.md) (2 shared connections)
-- [Community 5](Community_5.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
+- [Community 89](Community_89.md) (16 shared connections)
+- [Community 355](Community_355.md) (14 shared connections)
+- [Community 291](Community_291.md) (2 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
-- `src/gui/BeamInspector.cpp`
-- `src/io/Dsp56001.hpp`
+- `src/io/Ne2000.cpp`
+- `src/io/Ne2000.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (49%)
-- INFERRED: 23 (51%)
+- EXTRACTED: 38 (67%)
+- INFERRED: 19 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

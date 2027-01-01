@@ -1,51 +1,41 @@
 # Community 416
 
-> 25 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Rig** (28 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.data()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **live** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **psg** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **sched** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **RuntimeOptions** (19 connections) — `src/libretro/neost_libretro.cpp`
+- **driveSound** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **driveVolume** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **fastFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **haltResetRepeat** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **haltResetSeconds** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **highPass** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **hostKeyboard** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **hostMouse** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **lowPass** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **midiOut** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mouseHostGain** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mousePadGain** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mouseStick** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **overscanMargin** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 505](Community_505.md) (5 shared connections)
-- [Community 158](Community_158.md) (5 shared connections)
-- [Community 596](Community_596.md) (4 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
+- [Community 817](Community_817.md) (1 shared connections)
+- [Community 867](Community_867.md) (1 shared connections)
+- [Community 857](Community_857.md) (1 shared connections)
+- [Community 157](Community_157.md) (1 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_overlay_logic.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (78%)
-- INFERRED: 11 (22%)
+- EXTRACTED: 19 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,25 +1,24 @@
 # Community 909
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **retro_core_option_v2_category** (4 connections) — `src/libretro/libretro.h`
-- **desc** (1 connections) — `src/libretro/libretro.h`
-- **info** (1 connections) — `src/libretro/libretro.h`
-- **key** (1 connections) — `src/libretro/libretro.h`
+- **IoSpan** (3 connections) — `src/core/Bus.cpp`
+- **addr** (1 connections) — `src/core/Bus.cpp`
+- **span** (1 connections) — `src/core/Bus.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/Bus.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

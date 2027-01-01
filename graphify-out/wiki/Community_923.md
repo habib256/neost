@@ -4,21 +4,21 @@
 
 ## Key Concepts
 
-- **retro_memory_map** (3 connections) — `src/libretro/libretro.h`
-- **descriptors** (1 connections) — `src/libretro/libretro.h`
-- **num_descriptors** (1 connections) — `src/libretro/libretro.h`
+- **root()** (5 connections) — `tests/TestTemp.hpp`
+- **error_code** (1 connections)
+- **path** (1 connections)
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/TestTemp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

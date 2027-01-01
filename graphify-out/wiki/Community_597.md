@@ -1,33 +1,36 @@
 # Community 597
 
-> 7 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
-- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **vector** (3 connections)
-- **main()** (2 connections) — `tests/stx_absent_track_logic.cpp`
+- **BitmapExplorerState** (14 connections) — `src/gui/DebugWindows.cpp`
+- **vector** (2 connections)
+- **addr** (1 connections) — `src/gui/DebugWindows.cpp`
+- **argb** (1 connections) — `src/gui/DebugWindows.cpp`
+- **bytes** (1 connections) — `src/gui/DebugWindows.cpp`
+- **follow** (1 connections) — `src/gui/DebugWindows.cpp`
+- **height** (1 connections) — `src/gui/DebugWindows.cpp`
+- **planes** (1 connections) — `src/gui/DebugWindows.cpp`
+- **stride** (1 connections) — `src/gui/DebugWindows.cpp`
+- **tex** (1 connections) — `src/gui/DebugWindows.cpp`
+- **valid** (1 connections) — `src/gui/DebugWindows.cpp`
+- **zoom** (1 connections) — `src/gui/DebugWindows.cpp`
+- **GlScreen** (1 connections)
 
 ## Relationships
 
-- [Community 899](Community_899.md) (6 shared connections)
-- [Community 442](Community_442.md) (2 shared connections)
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_absent_track_logic.cpp`
+- `src/gui/DebugWindows.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

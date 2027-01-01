@@ -4,37 +4,37 @@
 
 ## Key Concepts
 
-- **NoticeState** (10 connections) — `src/gui/NetDiskNotice.cpp`
-- **NetCardAdvice** (6 connections) — `src/io/FloppyCatalog.hpp`
-- **netDiskLogState()** (3 connections) — `src/gui/NetDiskNotice.cpp`
-- **string** (2 connections)
-- **set** (1 connections)
-- **advice** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **asked** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **card** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **declined** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **driver** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **path** (1 connections) — `src/gui/NetDiskNotice.cpp`
-- **None** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **Offer** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **PortTaken** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **Rig** (17 connections) — `tests/ikbd_held_logic.cpp`
+- **.load()** (5 connections) — `tests/ikbd_held_logic.cpp`
+- **.save()** (4 connections) — `tests/ikbd_held_logic.cpp`
+- **vector** (3 connections)
+- **.has()** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **.lastMouseHeader()** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **out** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_held_logic.cpp`
 
 ## Relationships
 
-- [Community 664](Community_664.md) (2 shared connections)
-- [Community 634](Community_634.md) (1 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 200](Community_200.md) (2 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NetDiskNotice.cpp`
-- `src/io/FloppyCatalog.hpp`
+- `tests/ikbd_held_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 21 (88%)
+- INFERRED: 3 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

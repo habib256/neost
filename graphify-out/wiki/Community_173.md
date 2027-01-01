@@ -1,6 +1,6 @@
 # Community 173
 
-> 31 nodes
+> 30 nodes
 
 ## Key Concepts
 
@@ -20,7 +20,6 @@
 - **.right()** (4 connections) — `src/util/TouchHold.hpp`
 - **.setJoy()** (4 connections) — `src/util/TouchHold.hpp`
 - **padSeenOf200()** (4 connections) — `tests/touch_hold_logic.cpp`
-- **0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17)** (4 connections) — `CHANGELOG.md`
 - **.frameDone()** (3 connections) — `src/util/TouchHold.hpp`
 - **.sample()** (3 connections) — `src/util/TouchHold.hpp`
 - **.drop()** (2 connections) — `src/util/TouchHold.hpp`
@@ -29,27 +28,26 @@
 - **host** (1 connections) — `src/util/TouchHold.hpp`
 - **minFrames** (1 connections) — `src/util/TouchHold.hpp`
 - **out** (1 connections) — `src/util/TouchHold.hpp`
-- *... and 6 more nodes in this community*
+- **pending** (1 connections) — `src/util/TouchHold.hpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
 - [Community 899](Community_899.md) (4 shared connections)
 - [Community 67](Community_67.md) (3 shared connections)
+- [Community 438](Community_438.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `src/util/TouchHold.hpp`
 - `tests/touch_hold_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (54%)
-- INFERRED: 36 (46%)
+- EXTRACTED: 41 (54%)
+- INFERRED: 35 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

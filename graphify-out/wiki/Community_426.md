@@ -28,10 +28,8 @@
 
 ## Relationships
 
-- [Community 610](Community_610.md) (7 shared connections)
+- [Community 610](Community_610.md) (11 shared connections)
 - [Community 78](Community_78.md) (2 shared connections)
-- [Community 366](Community_366.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
 - [Community 267](Community_267.md) (1 shared connections)
 - [Community 361](Community_361.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)

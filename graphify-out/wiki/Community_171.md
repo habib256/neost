@@ -1,41 +1,45 @@
 # Community 171
 
-> 15 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Surface** (10 connections) — `src/core/PaintModel.hpp`
-- **Selection** (7 connections) — `src/gui/PaintEditor.cpp`
-- **stampText()** (6 connections) — `src/gui/PaintEditor.cpp`
-- **.surface()** (3 connections) — `src/core/PaintModel.hpp`
-- **Point** (3 connections)
-- **Canvas** (1 connections)
-- **addrMask** (1 connections) — `src/core/PaintModel.hpp`
-- **base** (1 connections) — `src/core/PaintModel.hpp`
-- **height** (1 connections) — `src/core/PaintModel.hpp`
-- **planes** (1 connections) — `src/core/PaintModel.hpp`
-- **strideBytes** (1 connections) — `src/core/PaintModel.hpp`
-- **width** (1 connections) — `src/core/PaintModel.hpp`
-- **end** (1 connections) — `src/gui/PaintEditor.cpp`
-- **start** (1 connections) — `src/gui/PaintEditor.cpp`
-- **surface** (1 connections) — `src/gui/PaintEditor.cpp`
+- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
+- **.data()** (3 connections) — `tests/acsi_transfer_logic.cpp`
+- **.ack()** (3 connections) — `tests/acsi_transfer_logic.cpp`
+- **.advance()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **.start()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **.irq()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **.address()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **fdc** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **live** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **mfp** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **psg** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **sched** (1 connections) — `tests/acsi_transfer_logic.cpp`
 
 ## Relationships
 
-- [Community 51](Community_51.md) (4 shared connections)
-- [Community 182](Community_182.md) (4 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 158](Community_158.md) (5 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/PaintModel.hpp`
-- `src/gui/PaintEditor.cpp`
+- `tests/acsi_transfer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (92%)
-- INFERRED: 2 (8%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

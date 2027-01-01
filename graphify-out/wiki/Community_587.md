@@ -1,64 +1,70 @@
 # Community 587
 
-> 45 nodes
+> 87 nodes
 
 ## Key Concepts
 
+- **Bus.cpp** (142 connections) — `src/core/Bus.cpp`
 - **.peekMapped8()** (31 connections) — `src/core/Bus.hpp`
 - **.read8Slow()** (30 connections) — `src/core/Bus.hpp`
 - **.normalizeAddress()** (30 connections) — `src/core/Bus.hpp`
+- **.mmuTranslate()** (29 connections) — `src/core/Bus.hpp`
+- **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
 - **.wide32()** (24 connections) — `src/core/Bus.hpp`
 - **.busFault()** (23 connections) — `src/core/Bus.hpp`
 - **.peek8()** (22 connections) — `src/core/Bus.hpp`
 - **.write8Slow()** (20 connections) — `src/core/Bus.hpp`
+- **.dmaWrite8()** (17 connections) — `src/core/Bus.hpp`
+- **.dmaRead8()** (16 connections) — `src/core/Bus.hpp`
 - **.busFaultN()** (16 connections) — `src/core/Bus.hpp`
+- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.busFaultNSlow()** (14 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (14 connections) — `src/core/Bus.hpp`
 - **.ramAt()** (14 connections) — `src/core/Bus.hpp`
 - **.stRamWindowEnd()** (14 connections) — `src/core/Bus.hpp`
 - **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
 - **.pokeRam8()** (12 connections) — `src/core/Bus.hpp`
+- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
 - **.novaMemorySelect()** (11 connections) — `src/core/Bus.hpp`
+- **.ramCycleRead16()** (11 connections) — `src/core/Bus.hpp`
 - **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
-- **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
-- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
-- **.cartPortSelect()** (9 connections) — `src/core/Bus.hpp`
-- **.dfbRegister()** (9 connections) — `src/core/Bus.hpp`
-- **Bus::heatLocate()** (9 connections) — `src/core/Bus.cpp`
-- **.novaEnabled()** (9 connections) — `src/core/Bus.hpp`
-- **.novaIoSelect()** (9 connections) — `src/core/Bus.hpp`
-- **7. Le 68030 du TT et du Falcon (2026-12-04)** (9 connections) — `docs/PERFORMANCE.md`
-- **.heatNoteAccess()** (8 connections) — `src/core/Bus.hpp`
-- **.falconIdeSelect()** (7 connections) — `src/core/Bus.hpp`
-- *... and 20 more nodes in this community*
+- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
+- *... and 62 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (33 shared connections)
-- [Community 20](Community_20.md) (31 shared connections)
-- [Community 752](Community_752.md) (21 shared connections)
-- [Community 325](Community_325.md) (19 shared connections)
+- [Community 14](Community_14.md) (92 shared connections)
+- [Community 20](Community_20.md) (36 shared connections)
+- [Community 899](Community_899.md) (24 shared connections)
+- [Community 27](Community_27.md) (17 shared connections)
+- [Community 12](Community_12.md) (17 shared connections)
+- [Community 61](Community_61.md) (14 shared connections)
 - [Community 98](Community_98.md) (13 shared connections)
-- [Community 27](Community_27.md) (11 shared connections)
-- [Community 81](Community_81.md) (8 shared connections)
-- [Community 200](Community_200.md) (5 shared connections)
-- [Community 18](Community_18.md) (5 shared connections)
-- [Community 182](Community_182.md) (5 shared connections)
-- [Community 61](Community_61.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
+- [Community 81](Community_81.md) (11 shared connections)
+- [Community 200](Community_200.md) (10 shared connections)
+- [Community 59](Community_59.md) (9 shared connections)
+- [Community 71](Community_71.md) (9 shared connections)
+- [Community 5](Community_5.md) (7 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HYPOTHESES_ST.md`
 - `docs/IMPLEMENTED.md`
+- `docs/MAME_DIVERGENCES.md`
 - `docs/PERFORMANCE.md`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
+- `src/core/MachineType.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
+- `tests/mmu_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 94 (28%)
-- INFERRED: 237 (72%)
+- EXTRACTED: 293 (44%)
+- INFERRED: 378 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

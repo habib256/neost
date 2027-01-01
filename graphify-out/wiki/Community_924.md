@@ -1,25 +1,25 @@
 # Community 924
 
-> 3 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **retro_message** (3 connections) — `src/libretro/libretro.h`
-- **frames** (1 connections) — `src/libretro/libretro.h`
-- **msg** (1 connections) — `src/libretro/libretro.h`
+- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
+- **StateArchive** (1 connections)
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (67%)
+- INFERRED: 1 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

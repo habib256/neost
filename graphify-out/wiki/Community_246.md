@@ -1,17 +1,19 @@
 # Community 246
 
-> 16 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **FatImage** (17 connections) — `tests/selftest_logic.cpp`
+- **FatImage** (18 connections) — `tests/selftest_logic.cpp`
 - **.fat()** (4 connections) — `tests/selftest_logic.cpp`
+- **.file()** (4 connections) — `tests/selftest_logic.cpp`
 - **.folder()** (4 connections) — `tests/selftest_logic.cpp`
 - **.catalog()** (4 connections) — `tests/selftest_logic.cpp`
 - **.entry()** (3 connections) — `tests/selftest_logic.cpp`
-- **.file()** (3 connections) — `tests/selftest_logic.cpp`
+- **.text()** (3 connections) — `tests/selftest_logic.cpp`
 - **.pick()** (3 connections) — `tests/selftest_logic.cpp`
 - **.netDriver()** (3 connections) — `tests/selftest_logic.cpp`
+- **vector** (3 connections)
 - **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
 - **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
 - **.bootable()** (1 connections) — `tests/selftest_logic.cpp`
@@ -23,9 +25,9 @@
 
 ## Relationships
 
-- [Community 200](Community_200.md) (3 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
+- [Community 200](Community_200.md) (5 shared connections)
 - [Community 545](Community_545.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
@@ -33,7 +35,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
+- EXTRACTED: 33 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

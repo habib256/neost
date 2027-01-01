@@ -1,34 +1,26 @@
 # Community 855
 
-> 8 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **CoreLogLevel** (6 connections) — `src/libretro/LogLevel.hpp`
-- **LogLevel.hpp** (5 connections) — `src/libretro/LogLevel.hpp`
-- **coreLogLevel()** (3 connections) — `src/libretro/LogLevel.hpp`
-- **testLogSink()** (3 connections) — `tests/libretro_frontier_logic.cpp`
-- **Debug** (1 connections) — `src/libretro/LogLevel.hpp`
-- **Error** (1 connections) — `src/libretro/LogLevel.hpp`
-- **Info** (1 connections) — `src/libretro/LogLevel.hpp`
-- **Warn** (1 connections) — `src/libretro/LogLevel.hpp`
+- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
+- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **saved** (1 connections) — `src/core/Bus.cpp`
 
 ## Relationships
 
-- [Community 664](Community_664.md) (2 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/LogLevel.hpp`
-- `tests/libretro_frontier_logic.cpp`
+- `src/core/Bus.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
