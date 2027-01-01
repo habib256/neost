@@ -1412,9 +1412,8 @@ libretro ») ; un zip par hôte sort de `release.yml` (jobs `libretro*`).
 - **Jagpad, palettes et adaptateur parallèle : témoins** · P2 ⭘ — les périphériques du lot
   d'entrées (2026-12-02) compilent et se règlent, mais aucun programme ne les exerce. La
   matrice du Jagpad (boutons, directions) et le câblage de l'adaptateur sont sourcés depuis
-  le 2026-12-03 par une mesure tierce sur vrai STE (JOYTEST ; [E] dans ce fichier tant que la pièce n'est pas relue : le code la grade [A], `src/io/StePads.hpp:52` et
-  `src/core/Machine.hpp:798`, d'après github.com/stephane-perez/joystick-tester, `docs/fr/NOTES.md`, lu le 2026-12-03 ;
-  pièce absente du dépôt, non rouverte le 2027-01-01) ; le pavé numérique et les
+  le 2026-12-03 par une mesure tierce sur vrai STE ([A] tiers : JOYTEST, S. Perez, `docs/fr/NOTES.md` (sha256 e1970cf9…), rouvert le 2027-01-01 ;
+  STE réel pour le Jagpad, machine non nommée et adaptateur du type Gauntlet II pour le câblage) ; le pavé numérique et les
   rangées en parallèle n'ont qu'un document tiers (FAQ des ports étendus, 1996) ; les
   palettes restent sans source. À faire : jouer `JOYTEST.TOS` (MIT,
   github.com/stephane-perez/joystick-tester) au banc et lire son écran, puis un titre réel

@@ -628,7 +628,7 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp` ≙ `ShifterFrame.Freq/
   4 px — compteur de pixels du Shifter réarmé au premier LOAD après DE (decap Cwik,
   `shifter_video.v` ; [D] MiSTery `gstmcu/hdl/shifter_video.v:76-79, 96-106 @ a00deb5b` : `load_d1` retombe hors DE et
   remonte au front de LOAD, `pixCntr` tenu à 4 jusque-là ; le fichier ne nomme pas le decap), principe qu'Hatari applique lui-même à LEFT_OFF
-  (`DisplayPixelShift = -4`, `video.c:256`). Sur `overscan_top`, c'est tout l'écart : **144 px**
+  (`DisplayPixelShift = -4`, `video.c:2277` et `:2475` @ 36a8acf0). Sur `overscan_top`, c'est tout l'écart : **144 px**
   (4 lignes × 32 px + 1 ligne × 16 px ; chez Hatari, 16 px de `$333` en x = 32..47 et 16 px de
   `$555` en x = 352..367), stable sur les 61 trames du balayage, limité aux 5 premières lignes
   (celles qu'ouvre le retrait de bordure haute, lui conforme), indépendant de la ROM et du numéro
@@ -1629,8 +1629,8 @@ en `$E00000` (`memory.c:1784`, cas IK+ dans `docs/CASE_STUDIES.md`).
     863 rejouées (685 + 178), 679 + 123 de durée concordante, 61 hors compte, `tests/dio_ste_cases.inc` et
     `tests/dio_ste_logic.cpp` ;
     [tables](ATARI_FORUM_MESURES.md#résultats-de-neost-sur-les-tables-de-dio)). Hatari n'en compte aucun. Le délai de 64 cycles est
-    aussi appliqué au ST et au Mega ST d'après un document Atari ([E] ici, pièce absente du dépôt et non rouverte le 2027-01-01 : gradé [B] dans `Cpu68k.cpp`,
-    « Atari MegaST Bus », 9 mai 1991, DOIT_ST § 3.11, mikrosk.github.io/doitarchive/doit_st/030b.htm, lu le 2026-11-11 ; relevés de tiers du 2026-11-11, `TODO.md` § 5) ;
+    aussi appliqué au ST et au Mega ST d'après un document Atari ([B] « Atari MegaST Bus », 9 mai 1991, DOIT_ST § 3.11,
+    mikrosk.github.io/doitarchive/doit_st/030b.htm, sha256 334cd49d…, rouvert le 2027-01-01 : erreur de bus si AS reste bas « for more than 64 clock cycles » ; relevés de tiers du 2026-11-11, `TODO.md` § 5) ;
   - son DMA : § 5, « Son DMA du STE d'après la netlist ».
   Mega STE : le schéma rév. 2 f. 5 y place la même puce (U501, GSTMCU). Les écritures refusées en `$FF9200/10/20`, la
   sélection des pads et le cycle `/VPA` de `$FFFC08-$FFFDFF` s'y appliquent depuis le 2026-12-30 ; `$FF8001` et
@@ -2115,7 +2115,7 @@ fonctions d'Hatari compilées et comptes d'oracles : [FPU MC68881](IMPLEMENTED.m
   distinct replié par `Fpu::sfFold` (`Fpu.cpp`) en `EXC_SNAN`/vecteur 54 ; `flag_invalid`
   reste OPERR/vecteur 52 (≙ `fpp.c:88-89`).
 - **Masques FPCR/FPSR** · basse · 2026-06-15 — bits réservés forcés à 0 au chargement
-  (`fpcr_ & 0xFFF0`, `fpsr_ & 0x0FFFFFF8`, `Fpu.cpp:597`).
+  (`fpcr_ & 0xFFF0`, `fpsr_ & 0x0FFFFFF8`, `Fpu.cpp:582`).
 - **FSGLMUL, FSCALE ∞/NaN, octet AEXC, FMOVECR INEX2 et arrondi** · 2026-06-15 — entrées
   tronquées à 24 bits ; FSCALE : NaN propagé, ∞ → OPERR + NaN ; UNFL accumulé seulement si
   INEXACT, INEX sur INEX2 ou OVFL ; table `fpp_cr` portée (`inex`, `rnd[4]` par mode).
@@ -2483,25 +2483,24 @@ du front de strobe Centronics.
   rangée sélectionnée (chaîne else-if de `joy.c` @ 36a8acf0) ; NeoST met les interrupteurs
   des rangées en parallèle (`StePads::readButtonsDip`, `readDirections`), d'après « The
   Atari Enhanced Joystick Ports FAQ » v0.90 du 24 septembre 1996 (« Xav's Hint #2 » :
-  `$FFF8` écrit, le bit 1 de `$FF9200` tombe pour A, B ou C). Document tiers, non mesuré : [E] ici, pièce absente du dépôt et non rouverte
-  le 2027-01-01 (gamesx.com/controldata/ejp_faq.htm, cité dans `StePads.hpp`) ; [F] tranché par JOYTEST sur
+  `$FFF8` écrit, le bit 1 de `$FF9200` tombe pour A, B ou C). Document tiers rouvert le 2027-01-01
+  (gamesx.com/controldata/ejp_faq.htm, sha256 293200d3…) : il écrit « should give », sans mesure. [F] tranché par JOYTEST sur
   un vrai STE, deux rangées sélectionnées ensemble.
 - **Port B du PSG en sortie : l'adaptateur parallèle ne se lit pas** · 2026-12-03 — Hatari
   rend les joysticks de l'adaptateur quel que soit le bit 7 du registre 7 ; NeoST ne les
   rend que port B en entrée (`Machine::parallelPortRead`), comme relevé sur machine réelle
-  par JOYTEST ([E] ici, pièce absente du dépôt et non rouverte le 2027-01-01 : gradé [A] dans `Machine.hpp`,
-  `setParallelJoysticks`, d'après github.com/stephane-perez/joystick-tester, `docs/fr/NOTES.md`, lu le 2026-12-03, machine non nommée).
+  par JOYTEST ([A] tiers : JOYTEST, S. Perez, `docs/fr/NOTES.md` (sha256 e1970cf9…), rouvert le 2027-01-01, github.com/stephane-perez/joystick-tester ;
+  adaptateur du type Gauntlet II, machine non nommée).
 - **Lecture de `$FF9202` puis de `$FF9200`** — la bascule JOYWE (§ 7) masque les boutons
   après une lecture de `$FF9202` ; le même relevé JOYTEST le constate sur un vrai STE
-  ([E] ici, même pièce non rouverte, gradé [A] dans `StePads.hpp`), Hatari ne le fait pas.
+  ([A] tiers, même pièce : trois lectures par rangée sur STE réel, la troisième rend `$FFFF`), Hatari ne le fait pas.
 
 ### E/S — refermés
 
 - **Joysticks « parallel port » sur les ports A/B du PSG** · très basse · 2026-12-02 —
   adaptateur quatre joueurs : directions sur le port B (joystick 3 = D4-D7, joystick 4 =
   D0-D3), tirs sur BUSY et STROBE (`Machine::setParallelJoysticks`, `parallelPortRead`) ;
-  câblage confirmé sur machine réelle par JOYTEST ([E] ici, même pièce qu'aux écarts voulus, non rouverte, gradé [A] dans
-  `Machine.hpp`). Aucun titre joué.
+  câblage confirmé sur machine réelle par JOYTEST ([A] tiers, même pièce qu'aux écarts voulus). Aucun titre joué.
 - **Imprimante Centronics** · moyenne · 2026-06-15 — sur chaque front de strobe, l'octet du
   port B est capturé dans un fichier hôte (`Machine::setPrinterFile`, `Machine.hpp` ;
   `--printer FILE`) et BUSY (GPIP0) est asserté bas (≙ `psg.c:388-390`,
