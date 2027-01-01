@@ -1,11 +1,14 @@
 # Community 670
 
-> 12 nodes
+> 15 nodes
 
 ## Key Concepts
 
 - **GlScreen** (12 connections) — `src/gui/StScreenView.hpp`
-- **.blitTexFullscreen()** (5 connections) — `src/gui/StScreenView.hpp`
+- **.blitTexFullscreen()** (6 connections) — `src/gui/StScreenView.hpp`
+- **keepOffStScreen()** (5 connections) — `src/gui/DockLayout.cpp`
+- **Carte de chaleur : invariants à ne pas casser** (3 connections) — `DEV.md`
+- **2026-11-30 — Chasse : carte de chaleur, watchpoints et harnais** (3 connections) — `docs/archive/CHANGELOG_0.7.md`
 - **.drawFullscreen()** (2 connections) — `src/gui/StScreenView.hpp`
 - **.init()** (2 connections) — `src/gui/StScreenView.hpp`
 - **.update()** (2 connections) — `src/gui/StScreenView.hpp`
@@ -19,20 +22,24 @@
 
 ## Relationships
 
+- [Community 541](Community_541.md) (4 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
 - [Community 128](Community_128.md) (1 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
 
 ## Source Files
 
+- `DEV.md`
+- `docs/archive/CHANGELOG_0.7.md`
+- `src/gui/DockLayout.cpp`
 - `src/gui/StScreenView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (83%)
-- INFERRED: 3 (17%)
+- EXTRACTED: 20 (77%)
+- INFERRED: 6 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

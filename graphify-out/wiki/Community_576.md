@@ -1,45 +1,43 @@
 # Community 576
 
-> 13 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Workstation** (10 connections) — `src/Workstation.hpp`
-- **.setNovaEnabled()** (8 connections) — `src/core/Bus.hpp`
-- **.configure()** (8 connections) — `src/Workstation.hpp`
-- **string** (1 connections)
-- **Machine** (1 connections)
-- **Options** (1 connections)
-- **clipboard** (1 connections) — `src/Workstation.hpp`
-- **ethernet** (1 connections) — `src/Workstation.hpp`
-- **hostfs** (1 connections) — `src/Workstation.hpp`
-- **hostfsWrite** (1 connections) — `src/Workstation.hpp`
-- **natfeats** (1 connections) — `src/Workstation.hpp`
-- **nova** (1 connections) — `src/Workstation.hpp`
-- **vdi** (1 connections) — `src/Workstation.hpp`
+- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
+- **Av** (6 connections) — `src/core/Pacing.hpp`
+- **Change** (4 connections) — `src/core/Pacing.hpp`
+- **.onFrame()** (3 connections) — `src/core/Pacing.hpp`
+- **.same()** (3 connections) — `src/core/Pacing.hpp`
+- **.announced()** (2 connections) — `src/core/Pacing.hpp`
+- **.reset()** (1 connections) — `src/core/Pacing.hpp`
+- **armed_** (1 connections) — `src/core/Pacing.hpp`
+- **frameCycles** (1 connections) — `src/core/Pacing.hpp`
+- **height** (1 connections) — `src/core/Pacing.hpp`
+- **width** (1 connections) — `src/core/Pacing.hpp`
+- **candidate_** (1 connections) — `src/core/Pacing.hpp`
+- **Geometry** (1 connections) — `src/core/Pacing.hpp`
+- **None** (1 connections) — `src/core/Pacing.hpp`
+- **Timing** (1 connections) — `src/core/Pacing.hpp`
+- **kStable** (1 connections) — `src/core/Pacing.hpp`
+- **streak_** (1 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
-- [Community 81](Community_81.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 587](Community_587.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 906](Community_906.md) (1 shared connections)
-- [Community 676](Community_676.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 504](Community_504.md) (1 shared connections)
+- [Community 834](Community_834.md) (4 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 350](Community_350.md) (1 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
 
 ## Source Files
 
-- `src/Workstation.hpp`
-- `src/core/Bus.hpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (58%)
-- INFERRED: 10 (42%)
+- EXTRACTED: 22 (81%)
+- INFERRED: 5 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

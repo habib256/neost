@@ -1,19 +1,12 @@
 # Community 707
 
-> 17 nodes
+> 10 nodes
 
 ## Key Concepts
 
 - **Rig** (11 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **Rig** (7 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **.transfer()** (3 connections) — `tests/blitter_reset_retention_logic.cpp`
 - **.start()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
 - **.due()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **.Rig()** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **Blitter** (1 connections)
-- **Bus** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
 - **Bus** (1 connections)
 - **DmaSound** (1 connections)
 - **Scheduler** (1 connections)
@@ -24,19 +17,19 @@
 
 ## Relationships
 
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_reset_retention_logic.cpp`
 - `tests/dmasound_microwire_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (82%)
-- INFERRED: 4 (18%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

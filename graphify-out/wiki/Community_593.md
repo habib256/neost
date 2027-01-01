@@ -1,43 +1,46 @@
 # Community 593
 
-> 17 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
-- **.load()** (6 connections) — `tests/ikbd_response_logic.cpp`
-- **.save()** (5 connections) — `tests/ikbd_response_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.due()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.froggies()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **vector** (2 connections)
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **frameRect()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **Rect** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **aspectFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
+- **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **geometry** (1 connections) — `src/libretro/libretro.h`
+- **timing** (1 connections) — `src/libretro/libretro.h`
+- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 505](Community_505.md) (6 shared connections)
-- [Community 7](Community_7.md) (4 shared connections)
-- [Community 200](Community_200.md) (3 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 558](Community_558.md) (1 shared connections)
+- [Community 314](Community_314.md) (17 shared connections)
+- [Community 541](Community_541.md) (8 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 888](Community_888.md) (1 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_response_logic.cpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (69%)
-- INFERRED: 10 (31%)
+- EXTRACTED: 49 (79%)
+- INFERRED: 13 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

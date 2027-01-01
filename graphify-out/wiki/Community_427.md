@@ -14,7 +14,7 @@
 - **vector** (3 connections)
 - **.putLong()** (2 connections) — `tests/tt_mmu030_logic.cpp`
 - **initializer_list** (2 connections)
-- **Relevé d’amorçage** (2 connections) — `docs/TT_BRINGUP.md`
+- **Amorçage avec TOS 3.06** (2 connections) — `docs/TT_BRINGUP.md`
 - **.pc()** (1 connections) — `tests/tt_mmu030_logic.cpp`
 - **w** (1 connections) — `tests/tt_mmu030_logic.cpp`
 

@@ -18,9 +18,6 @@
 - HeatKeyOwner `EXTRACTED`
 
 ### defines
-- nfStatus `EXTRACTED`
-- window `EXTRACTED`
-- kiosk `EXTRACTED`
 - kioskLaunched `EXTRACTED`
 - kioskMonitor `EXTRACTED`
 - kioskSwitchReq `EXTRACTED`
@@ -38,6 +35,9 @@
 - recorder `EXTRACTED`
 - nextDiskReq `EXTRACTED`
 - diskSource `EXTRACTED`
+- gameSet `EXTRACTED`
+- gameSetIndex `EXTRACTED`
+- arrowPresses `EXTRACTED`
 - *…and 257 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method

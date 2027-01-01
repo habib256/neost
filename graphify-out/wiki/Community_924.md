@@ -1,25 +1,26 @@
 # Community 924
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
-- **StateArchive** (1 connections)
+- **Checks** (4 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **.equal()** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **count** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **failures** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 106](Community_106.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StePads.hpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

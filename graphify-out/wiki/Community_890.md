@@ -1,28 +1,26 @@
 # Community 890
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **case_load_unload_cycles()** (7 connections) — `tools/run_libretro.py`
-- **_live_heap_kb()** (3 connections) — `tools/run_libretro.py`
-- **_fd_count()** (2 connections) — `tools/run_libretro.py`
-- **cycle()** (1 connections) — `tools/run_libretro.py`
-- **Octets alloués et non rendus (pas la mémoire résidente, que l'allocateur garde)…** (1 connections) — `tools/run_libretro.py`
-- **Chargements, déchargements, deinit et init répétés : ni descripteur de fichier…** (1 connections) — `tools/run_libretro.py`
+- **HATARI_TT_FALCON_BOOT_2026-11-11.md** (3 connections) — `docs/archive/HATARI_TT_FALCON_BOOT_2026-11-11.md`
+- **Oracle Hatari en TT et en Falcon : relevé initial du 2026-11-11** (3 connections) — `docs/archive/HATARI_TT_FALCON_BOOT_2026-11-11.md`
+- **Oracle Hatari en TT et en Falcon : relevé initial du 2026-11-11 (archive)** (2 connections) — `docs/archive/HATARI_TT_FALCON_BOOT_2026-11-11.md`
+- **Retrouver la ROM EmuTOS depuis sa source** (1 connections) — `docs/archive/HATARI_TT_FALCON_BOOT_2026-11-11.md`
+- **Écrans et durées vérifiés** (1 connections) — `docs/archive/HATARI_TT_FALCON_BOOT_2026-11-11.md`
 
 ## Relationships
 
-- [Community 76](Community_76.md) (4 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
+- [Community 232](Community_232.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `docs/archive/HATARI_TT_FALCON_BOOT_2026-11-11.md`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

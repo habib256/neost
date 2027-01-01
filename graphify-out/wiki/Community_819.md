@@ -1,26 +1,28 @@
 # Community 819
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Steem SSE, second témoin** (5 connections) — `docs/STEEM_DIVERGENCES.md`
-- **Corrigé dans NeoST** (1 connections) — `docs/STEEM_DIVERGENCES.md`
-- **À instruire** (1 connections) — `docs/STEEM_DIVERGENCES.md`
-- **Écarté** (1 connections) — `docs/STEEM_DIVERGENCES.md`
+- **Évaluation d'architecture — regard extérieur après une journée dans le code (2026-08-28)** (7 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **Ce qui de tout ceci est OUVERT vit au TODO, pas ici** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **Ce qui est vraiment fort** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **Ce qui ne va pas, par ordre de danger réel** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **Deux remarques de fond** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **Limites de cette évaluation, pour qu'elle soit lisible pour ce qu'elle est** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **Ordre recommandé** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/STEEM_DIVERGENCES.md`
+- `docs/archive/CHANGELOG_0.6.md`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

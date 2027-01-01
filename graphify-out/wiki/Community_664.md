@@ -1,33 +1,36 @@
 # Community 664
 
-> 9 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **archive_total_logic.cpp** (14 connections) — `tests/archive_total_logic.cpp`
-- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
-- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
-- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
-- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
-- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
+- **Entry** (16 connections) — `tests/videl_logic.cpp`
+- **hbb** (1 connections) — `tests/videl_logic.cpp`
+- **hbe** (1 connections) — `tests/videl_logic.cpp`
+- **hdb** (1 connections) — `tests/videl_logic.cpp`
+- **hde** (1 connections) — `tests/videl_logic.cpp`
+- **hht** (1 connections) — `tests/videl_logic.cpp`
+- **hss** (1 connections) — `tests/videl_logic.cpp`
+- **mode** (1 connections) — `tests/videl_logic.cpp`
+- **vbb** (1 connections) — `tests/videl_logic.cpp`
+- **vbe** (1 connections) — `tests/videl_logic.cpp`
+- **vdb** (1 connections) — `tests/videl_logic.cpp`
+- **vde** (1 connections) — `tests/videl_logic.cpp`
+- **vft** (1 connections) — `tests/videl_logic.cpp`
+- **vss** (1 connections) — `tests/videl_logic.cpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/archive_total_logic.cpp`
+- `tests/videl_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

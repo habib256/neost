@@ -53,11 +53,11 @@
 - Machine::wireCrossbar() `EXTRACTED`
 - .mouseEvent() `EXTRACTED`
 - .loadStateBody_() `EXTRACTED`
+- .runFrame() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
 - .loadStateWithMedia() `EXTRACTED`
 - .appendMediaState_() `EXTRACTED`
 - .keyEvent() `EXTRACTED`
-- .runFrame() `EXTRACTED`
 - *…and 180 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
@@ -70,8 +70,8 @@
 - runDueFrames() `INFERRED`
 - PortDevices `EXTRACTED`
 - CartridgeKey `EXTRACTED`
-- EmuFiber `EXTRACTED`
 - retro_run() `INFERRED`
+- EmuFiber `EXTRACTED`
 - testStateLost() `INFERRED`
 - PsgAdcTap `EXTRACTED`
 - .stepBack() `INFERRED`

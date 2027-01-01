@@ -1,26 +1,28 @@
 # Community 893
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **.equal()** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **count** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **failures** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **NeoST 0.7.0 — plan de migration du cœur 68000 (28 novembre 2026, exécuté)** (5 connections) — `docs/archive/MIGRATION_MOIRA_070_PLAN_2026-11.md`
+- **Ordre de livraison** (2 connections) — `docs/archive/MIGRATION_MOIRA_070_PLAN_2026-11.md`
+- **Contrats et témoins** (1 connections) — `docs/archive/MIGRATION_MOIRA_070_PLAN_2026-11.md`
+- **Rebasage sur le pin `c6fbb4ea` (28 novembre 2026)** (1 connections) — `docs/archive/MIGRATION_MOIRA_070_PLAN_2026-11.md`
+- **Recette d'acceptation** (1 connections) — `docs/archive/MIGRATION_MOIRA_070_PLAN_2026-11.md`
 
 ## Relationships
 
-- [Community 200](Community_200.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 97](Community_97.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_rx_overrun_logic.cpp`
+- `docs/archive/MIGRATION_MOIRA_070_PLAN_2026-11.md`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (83%)
+- INFERRED: 1 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

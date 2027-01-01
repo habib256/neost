@@ -1,38 +1,58 @@
 # Community 325
 
-> 8 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
-- **.readAnalog()** (3 connections) — `src/io/StePads.hpp`
-- **3.1 GLUE, MMU, Shifter — vidéo et bus** (3 connections) — `TODO.md`
-- **3.3 Blitter** (3 connections) — `TODO.md`
-- **3.2 MFP 68901** (2 connections) — `TODO.md`
-- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (2 connections) — `TODO.md`
-- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (1 connections) — `TODO.md`
-- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
+- **Appareils MIDI de l'hôte — le câble DIN du ST vers du vrai matériel** (12 connections) — `docs/EXTENSIONS.md`
+- **Extensions NeoST — matériel d'époque que l'ST n'avait pas d'origine** (11 connections) — `docs/EXTENSIONS.md`
+- **NAT intégré (`--nat`, GUI Network)** (5 connections) — `docs/EXTENSIONS.md`
+- **Clés du port cartouche — Steinberg (Cubase) et C-Lab (Notator) (`--dongle`, GUI Dongles)** (4 connections) — `docs/EXTENSIONS.md`
+- **Modem Hayes sur RS-232 (`--modem`, GUI Network)** (4 connections) — `docs/EXTENSIONS.md`
+- **EtherNEC — NE2000 sur le port cartouche (`--ethernec`, GUI Network)** (3 connections) — `docs/EXTENSIONS.md`
+- **Clés `midi_out_devices=` et `midi_in_devices=`** (2 connections) — `docs/EXTENSIONS.md`
+- **Recette de capture matérielle (à faire quand une clé et un logiciel sont réunis)** (2 connections) — `docs/EXTENSIONS.md`
+- **UltraSatan — interface SD/MMC sur le bus ACSI (`--ultrasatan`, GUI Hard disks)** (2 connections) — `docs/EXTENSIONS.md`
+- **Aiguillage de sortie, fusion et canal forcé en entrée** (1 connections) — `docs/EXTENSIONS.md`
+- **Appel entrant** (1 connections) — `docs/EXTENSIONS.md`
+- **Avance de livraison (`midi_lead_ms=`)** (1 connections) — `docs/EXTENSIONS.md`
+- **Bancs NAT et STinG (`--nat-selftest`, `run_nat_sting`, `make_sting_test`)** (1 connections) — `docs/EXTENSIONS.md`
+- **Code temporel MTC en sortie (`midi_mtc=`)** (1 connections) — `docs/EXTENSIONS.md`
+- **Diagnostics de la RTL8019AS : bouclage, FIFO, CRC, interruptions** (1 connections) — `docs/EXTENSIONS.md`
+- **Interfaces multi-ports et SMPTE (Unitor, Midex) : ce qui manque pour émuler le boîtier** (1 connections) — `docs/EXTENSIONS.md`
+- **Liste blanche de domaines (`--net-allow-domains`)** (1 connections) — `docs/EXTENSIONS.md`
+- **NetUSBee — NE2000 + hôte USB ISP1160 sur le port cartouche (`--netusbee`, GUI Network)** (1 connections) — `docs/EXTENSIONS.md`
+- **Oracle : trace de référence et rejeu (`--key-log`, `--key-replay`)** (1 connections) — `docs/EXTENSIONS.md`
+- **Port virtuel sous Windows : Windows MIDI Services** (1 connections) — `docs/EXTENSIONS.md`
+- **Ports du modem** (1 connections) — `docs/EXTENSIONS.md`
+- **Profils d'appareil** (1 connections) — `docs/EXTENSIONS.md`
+- **Publication de ports (`--nat-forwards`)** (1 connections) — `docs/EXTENSIONS.md`
+- **Splitter clavier (`--midi-in-zones`)** (1 connections) — `docs/EXTENSIONS.md`
+- **Tests UltraSatan + NetUSBee** (1 connections) — `docs/EXTENSIONS.md`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 587](Community_587.md) (2 shared connections)
-- [Community 106](Community_106.md) (1 shared connections)
-- [Community 834](Community_834.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
+- [Community 97](Community_97.md) (1 shared connections)
+- [Community 154](Community_154.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 545](Community_545.md) (1 shared connections)
+- [Community 676](Community_676.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `src/io/StePads.hpp`
+- `docs/EXTENSIONS.md`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (56%)
-- INFERRED: 7 (44%)
+- EXTRACTED: 31 (84%)
+- INFERRED: 6 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -39,10 +39,9 @@
 - [Community 899](Community_899.md) (2 shared connections)
 - [Community 433](Community_433.md) (2 shared connections)
 - [Community 835](Community_835.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 649](Community_649.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
 - [Community 495](Community_495.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
 - [Community 836](Community_836.md) (1 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
 

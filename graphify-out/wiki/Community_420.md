@@ -4,12 +4,12 @@
 
 ## Key Concepts
 
-- **Catalogues des disquettes de compilation** (9 connections) — `data/compdisks/README.md`
+- **Catalogues et empreintes de disquettes (data/compdisks)** (9 connections) — `data/compdisks/README.md`
 - **compdisks/README.md** (2 connections) — `data/compdisks/README.md`
-- **Atari Legend** (1 connections) — `data/compdisks/README.md`
 - **AtariPD.json** (1 connections) — `data/compdisks/README.md`
 - **CompDisks.json** (1 connections) — `data/compdisks/README.md`
-- **Demozoo** (1 connections) — `data/compdisks/README.md`
+- **data/demozoo/ — relevés Demozoo** (1 connections) — `data/compdisks/README.md`
+- **disks/atari-legend.tsv — import facultatif d'Atari Legend** (1 connections) — `data/compdisks/README.md`
 - **FaSTClub.json, Floppyshop.json et STFormat.json** (1 connections) — `data/compdisks/README.md`
 - **Fingerprints.tsv** (1 connections) — `data/compdisks/README.md`
 - **SidecarTridge.json** (1 connections) — `data/compdisks/README.md`

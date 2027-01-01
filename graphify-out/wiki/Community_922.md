@@ -1,24 +1,27 @@
 # Community 922
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
-- **.LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
-- **.~LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
+- **Selection** (7 connections) — `src/gui/PaintEditor.cpp`
+- **end** (1 connections) — `src/gui/PaintEditor.cpp`
+- **start** (1 connections) — `src/gui/PaintEditor.cpp`
+- **surface** (1 connections) — `src/gui/PaintEditor.cpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 182](Community_182.md) (2 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/state_lost_logic.cpp`
+- `src/gui/PaintEditor.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

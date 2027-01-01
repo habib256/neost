@@ -5,10 +5,10 @@
 ## Key Concepts
 
 - **Banc du blitter — NeoST contre `stBlitter.sv` et fx68k** (5 connections) — `docs/STBLITTER_BENCH.md`
-- **Ce que le banc a trouvé (2026-11-04)** (1 connections) — `docs/STBLITTER_BENCH.md`
-- **Ce qui manque** (1 connections) — `docs/STBLITTER_BENCH.md`
-- **Comment** (1 connections) — `docs/STBLITTER_BENCH.md`
-- **Pourquoi** (1 connections) — `docs/STBLITTER_BENCH.md`
+- **Ce que le banc du blitter ne couvre pas** (1 connections) — `docs/STBLITTER_BENCH.md`
+- **Pièces et commandes du banc du blitter** (1 connections) — `docs/STBLITTER_BENCH.md`
+- **Pourquoi un banc du blitter** (1 connections) — `docs/STBLITTER_BENCH.md`
+- **Verdicts du banc et règles retenues** (1 connections) — `docs/STBLITTER_BENCH.md`
 
 ## Relationships
 

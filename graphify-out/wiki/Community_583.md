@@ -1,38 +1,41 @@
 # Community 583
 
-> 14 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Paquet Android** (14 connections) — `packaging/android/README.md`
-- **Le menu, décalqué de la borne** (3 connections) — `packaging/android/README.md`
-- **Ce que c'est (et ce que ce n'est pas)** (1 connections) — `packaging/android/README.md`
-- **Construire** (1 connections) — `packaging/android/README.md`
-- **Données embarquées, et la licence** (1 connections) — `packaging/android/README.md`
-- **Essayer sur l'émulateur Android** (1 connections) — `packaging/android/README.md`
-- **Mises à jour de l'APK et données déballées** (1 connections) — `packaging/android/README.md`
-- **Où mettre ses disquettes** (1 connections) — `packaging/android/README.md`
-- **Pages de 16 Ko (Android 15)** (1 connections) — `packaging/android/README.md`
-- **Reste à faire** (1 connections) — `packaging/android/README.md`
-- **Signature** (1 connections) — `packaging/android/README.md`
-- **Trois pièges rencontrés** (1 connections) — `packaging/android/README.md`
-- **Voir le menu sans téléphone** (1 connections) — `packaging/android/README.md`
-- **Vérifier sans appareil** (1 connections) — `packaging/android/README.md`
+- **Row** (10 connections) — `src/core/Profiler.hpp`
+- **.byRoutine()** (10 connections) — `src/core/Profiler.hpp`
+- **.byAddress()** (8 connections) — `src/core/Profiler.hpp`
+- **Sort** (7 connections) — `src/core/Profiler.hpp`
+- **sortRows()** (6 connections) — `src/core/Profiler.cpp`
+- **vector** (3 connections)
+- **string** (1 connections)
+- **SymbolTable** (1 connections)
+- **addr** (1 connections) — `src/core/Profiler.hpp`
+- **count** (1 connections) — `src/core/Profiler.hpp`
+- **cycles** (1 connections) — `src/core/Profiler.hpp`
+- **lines** (1 connections) — `src/core/Profiler.hpp`
+- **name** (1 connections) — `src/core/Profiler.hpp`
+- **Address** (1 connections) — `src/core/Profiler.hpp`
+- **Count** (1 connections) — `src/core/Profiler.hpp`
+- **Cycles** (1 connections) — `src/core/Profiler.hpp`
 
 ## Relationships
 
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 213](Community_213.md) (8 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
-- `packaging/android/README.md`
+- `src/core/Profiler.cpp`
+- `src/core/Profiler.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 28 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

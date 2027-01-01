@@ -1,24 +1,26 @@
 # Community 909
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **IoSpan** (3 connections) — `src/core/Bus.cpp`
-- **addr** (1 connections) — `src/core/Bus.cpp`
-- **span** (1 connections) — `src/core/Bus.cpp`
+- **ReplayTests** (5 connections) — `tools/check_suite_result.py`
+- **.invoke()** (4 connections) — `tools/check_suite_result.py`
+- **.test_failure_commands_replay_only_the_failed_steps()** (2 connections) — `tools/check_suite_result.py`
+- **.test_gui_image_regenerates_its_input()** (2 connections) — `tools/check_suite_result.py`
+- **.test_ids_are_unique_and_safe_to_paste()** (1 connections) — `tools/check_suite_result.py`
 
 ## Relationships
 
-- [Community 587](Community_587.md) (1 shared connections)
+- [Community 415](Community_415.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
+- `tools/check_suite_result.py`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

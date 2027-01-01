@@ -1,27 +1,39 @@
 # Community 736
 
-> 5 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **3. MFP 68901 (timers, IACK, GPIP, USART), ACIA 6850, IKBD HD6301, boucles MIDI** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **GuiMemory** (12 connections) — `src/gui/PaintEditor.cpp`
+- **.remember()** (8 connections) — `src/gui/PaintEditor.cpp`
+- **.timeline()** (5 connections) — `src/core/Machine.hpp`
+- **.GuiMemory()** (2 connections) — `src/gui/PaintEditor.cpp`
+- **.write()** (2 connections) — `src/gui/PaintEditor.cpp`
+- **.read()** (1 connections) — `src/gui/PaintEditor.cpp`
+- **Memory** (1 connections)
+- **bus** (1 connections) — `src/gui/PaintEditor.cpp`
+- **record** (1 connections) — `src/gui/PaintEditor.cpp`
+- **surf** (1 connections) — `src/gui/PaintEditor.cpp`
 
 ## Relationships
 
-- [Community 692](Community_692.md) (1 shared connections)
+- [Community 182](Community_182.md) (8 shared connections)
+- [Community 795](Community_795.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 551](Community_551.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- `src/core/Machine.hpp`
+- `src/gui/PaintEditor.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (71%)
+- INFERRED: 7 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

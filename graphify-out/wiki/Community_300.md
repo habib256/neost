@@ -1,15 +1,13 @@
 # Community 300
 
-> 43 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **CompDiskCatalog** (33 connections) — `src/io/CompDisks.hpp`
 - **CompDisks.cpp** (28 connections) — `src/io/CompDisks.cpp`
 - **string** (22 connections)
 - **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
 - **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
-- **CompDiskInfo** (10 connections) — `src/io/CompDisks.hpp`
 - **.find()** (9 connections) — `src/io/CompDisks.hpp`
 - **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
 - **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
@@ -24,25 +22,23 @@
 - **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
 - **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
 - **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
-- **Key** (4 connections) — `src/io/CompDisks.hpp`
 - **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
 - **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
 - **readText()** (4 connections) — `src/io/CompDisks.cpp`
-- **string** (3 connections)
-- *... and 18 more nodes in this community*
+- **LocalIndex** (1 connections)
 
 ## Relationships
 
+- [Community 751](Community_751.md) (15 shared connections)
 - [Community 377](Community_377.md) (11 shared connections)
-- [Community 67](Community_67.md) (6 shared connections)
 - [Community 541](Community_541.md) (6 shared connections)
 - [Community 200](Community_200.md) (5 shared connections)
-- [Community 751](Community_751.md) (4 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 11](Community_11.md) (1 shared connections)
+- [Community 556](Community_556.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 - [Community 136](Community_136.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
@@ -53,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 122 (85%)
-- INFERRED: 21 (15%)
+- EXTRACTED: 91 (81%)
+- INFERRED: 21 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

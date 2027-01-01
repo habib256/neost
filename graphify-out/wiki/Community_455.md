@@ -1,24 +1,24 @@
 # Community 455
 
-> 10 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Banc CPU + GSTMCU — ce que le 68000 voit du faisceau** (9 connections) — `docs/STCPU_BENCH.md`
-- **Audit contradictoire de la chaîne VBL (2026-11-05)** (3 connections) — `docs/STCPU_BENCH.md`
-- **Audit du témoin VBL (2026-11-04)** (1 connections) — `docs/STCPU_BENCH.md`
-- **Ce que ça ne dit pas** (1 connections) — `docs/STCPU_BENCH.md`
-- **Comment** (1 connections) — `docs/STCPU_BENCH.md`
+- **Banc CPU + GSTMCU — ce que le 68000 voit du faisceau** (8 connections) — `docs/STCPU_BENCH.md`
+- **Sonde d'entrée VBL : ce que l'audit a établi** (3 connections) — `docs/STCPU_BENCH.md`
+- **Compteur vidéo et prise d'interruption : verdicts** (2 connections) — `docs/STCPU_BENCH.md`
 - **Contre-épreuves séparées** (1 connections) — `docs/STCPU_BENCH.md`
 - **Le pixel : une écriture du CPU, la trame qui sort** (1 connections) — `docs/STCPU_BENCH.md`
-- **Pourquoi** (1 connections) — `docs/STCPU_BENCH.md`
-- **Résultat (2026-11-04)** (1 connections) — `docs/STCPU_BENCH.md`
+- **Limites : ST, Mega STE, MFP** (1 connections) — `docs/STCPU_BENCH.md`
+- **Pièces du banc CPU + GSTMCU** (1 connections) — `docs/STCPU_BENCH.md`
+- **Pourquoi dater les lectures du compteur vidéo** (1 connections) — `docs/STCPU_BENCH.md`
 - **Sources relues** (1 connections) — `docs/STCPU_BENCH.md`
 
 ## Relationships
 
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 13](Community_13.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
@@ -26,8 +26,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

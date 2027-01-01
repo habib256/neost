@@ -1,12 +1,11 @@
 # Community 785
 
-> 19 nodes
+> 18 nodes
 
 ## Key Concepts
 
 - **ColumnImage** (20 connections) — `src/core/HeatMapView.hpp`
 - **HeatCell** (9 connections) — `src/core/HeatMapView.hpp`
-- **glowBounds()** (3 connections) — `src/core/HeatMapView.cpp`
 - **cells** (1 connections) — `src/core/HeatMapView.hpp`
 - **column** (1 connections) — `src/core/HeatMapView.hpp`
 - **dirty0** (1 connections) — `src/core/HeatMapView.hpp`
@@ -26,21 +25,19 @@
 
 ## Relationships
 
-- [Community 46](Community_46.md) (4 shared connections)
 - [Community 18](Community_18.md) (4 shared connections)
-- [Community 636](Community_636.md) (2 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 636](Community_636.md) (3 shared connections)
 - [Community 146](Community_146.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
 - `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 28 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

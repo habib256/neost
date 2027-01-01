@@ -4,23 +4,23 @@
 
 ## Key Concepts
 
-- **** (5 connections) — `src/io/Ikbd.cpp`
-- **ACIA_IRQ** (1 connections) — `src/io/Ikbd.cpp`
-- **ACIA_OVRN** (1 connections) — `src/io/Ikbd.cpp`
-- **ACIA_RDRF** (1 connections) — `src/io/Ikbd.cpp`
-- **ACIA_TDRE** (1 connections) — `src/io/Ikbd.cpp`
+- **Oracle différentiel : deux points de Super Sprint sans trame identique (2026-09)** (4 connections) — `docs/archive/ORACLE_SUPER_SPRINT_2026-09.md`
+- **ORACLE_SUPER_SPRINT_2026-09.md** (3 connections) — `docs/archive/ORACLE_SUPER_SPRINT_2026-09.md`
+- **Ce qui trancherait : réancrer après le chargement** (1 connections) — `docs/archive/ORACLE_SUPER_SPRINT_2026-09.md`
+- **Les deux points sans trame identique** (1 connections) — `docs/archive/ORACLE_SUPER_SPRINT_2026-09.md`
+- **Règle gardée par le document vivant** (1 connections) — `docs/archive/ORACLE_SUPER_SPRINT_2026-09.md`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 232](Community_232.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
+- `docs/archive/ORACLE_SUPER_SPRINT_2026-09.md`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

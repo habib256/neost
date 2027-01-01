@@ -1,33 +1,26 @@
 # Community 624
 
-> 15 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **.initDrives()** (12 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::unmount()** (8 connections) — `src/io/GemdosHd.cpp`
-- **GemdosHd::reset()** (7 connections) — `src/io/GemdosHd.cpp`
-- **.clearAllFileHandles()** (5 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::GemdosHd()** (5 connections) — `src/io/GemdosHd.cpp`
 - **.journalClear()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.clear()** (4 connections) — `src/io/GemdosContent.hpp`
-- **.clearAllInternalDTAs()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.clearInfOverride()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.initCurPaths()** (3 connections) — `src/io/GemdosHd.hpp`
-- **hostDriveFolderExists()** (3 connections) — `src/io/GemdosHd.cpp`
 - **setD0()** (3 connections) — `src/io/GemdosHd.cpp`
-- **.driveMask()** (2 connections) — `src/io/GemdosHd.hpp`
 - **Cpu68k** (2 connections)
 - **Bus** (1 connections)
 
 ## Relationships
 
-- [Community 264](Community_264.md) (11 shared connections)
-- [Community 17](Community_17.md) (9 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
+- [Community 264](Community_264.md) (5 shared connections)
+- [Community 17](Community_17.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
 - [Community 834](Community_834.md) (1 shared connections)
 - [Community 714](Community_714.md) (1 shared connections)
-- [Community 485](Community_485.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
@@ -38,8 +31,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 34 (74%)
-- INFERRED: 12 (26%)
+- EXTRACTED: 14 (64%)
+- INFERRED: 8 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,45 +1,43 @@
 # Community 467
 
-> 18 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **LineState** (11 connections) — `src/core/BeamInspect.hpp`
-- **Borders** (6 connections) — `src/core/BeamInspect.hpp`
-- **VideoLineFetch** (5 connections) — `src/core/VideoWriteLog.hpp`
-- **addressAt()** (5 connections) — `src/core/BeamInspect.cpp`
-- **bordersOf()** (4 connections) — `src/core/BeamInspect.cpp`
-- **fineScroll()** (3 connections) — `src/core/BeamInspect.cpp`
-- **bottom** (1 connections) — `src/core/BeamInspect.hpp`
-- **left** (1 connections) — `src/core/BeamInspect.hpp`
-- **right** (1 connections) — `src/core/BeamInspect.hpp`
-- **top** (1 connections) — `src/core/BeamInspect.hpp`
-- **borderMask** (1 connections) — `src/core/BeamInspect.hpp`
-- **deEnd** (1 connections) — `src/core/BeamInspect.hpp`
-- **deStart** (1 connections) — `src/core/BeamInspect.hpp`
-- **displayed** (1 connections) — `src/core/BeamInspect.hpp`
-- **known** (1 connections) — `src/core/BeamInspect.hpp`
-- **scrollSnap** (1 connections) — `src/core/BeamInspect.hpp`
-- **base** (1 connections) — `src/core/VideoWriteLog.hpp`
-- **bytes** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **Sector** (22 connections) — `src/io/StxImage.hpp`
+- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
+- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
+- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
+- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **pData** (1 connections) — `src/io/StxImage.hpp`
+- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
+- **pTiming** (1 connections) — `src/io/StxImage.hpp`
+- **readTime** (1 connections) — `src/io/StxImage.hpp`
+- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
+- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
+- **sttDataLength** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 454](Community_454.md) (3 shared connections)
-- [Community 471](Community_471.md) (2 shared connections)
-- [Community 394](Community_394.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 454](Community_454.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
-- `src/core/BeamInspect.hpp`
-- `src/core/VideoWriteLog.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
+- EXTRACTED: 22 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

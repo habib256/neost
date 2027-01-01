@@ -1,6 +1,6 @@
 # Community 786
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
@@ -15,29 +15,28 @@
 - **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
 - **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
 - **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
-- **.trialLoader()** (4 connections) — `src/core/StateArchive.hpp`
 - **get()** (4 connections) — `tests/gemdos_content_logic.cpp`
 - **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
 
 ## Relationships
 
 - [Community 430](Community_430.md) (20 shared connections)
-- [Community 899](Community_899.md) (10 shared connections)
-- [Community 200](Community_200.md) (4 shared connections)
-- [Community 714](Community_714.md) (4 shared connections)
+- [Community 556](Community_556.md) (10 shared connections)
+- [Community 711](Community_711.md) (4 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 711](Community_711.md) (1 shared connections)
+- [Community 200](Community_200.md) (2 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 714](Community_714.md) (1 shared connections)
 - [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/StateArchive.hpp`
 - `tests/gemdos_content_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (88%)
+- EXTRACTED: 64 (88%)
 - INFERRED: 9 (12%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,30 +1,39 @@
 # Community 643
 
-> 6 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Checks** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.equal()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **count** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **failures** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **NoticeState** (10 connections) — `src/gui/NetDiskNotice.cpp`
+- **NetCardAdvice** (6 connections) — `src/io/FloppyCatalog.hpp`
+- **netDiskLogState()** (3 connections) — `src/gui/NetDiskNotice.cpp`
+- **string** (2 connections)
+- **set** (1 connections)
+- **advice** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **asked** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **card** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **declined** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **driver** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **path** (1 connections) — `src/gui/NetDiskNotice.cpp`
+- **None** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **Offer** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **PortTaken** (1 connections) — `src/io/FloppyCatalog.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 200](Community_200.md) (2 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 545](Community_545.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_sector_dam_logic.cpp`
+- `src/gui/NetDiskNotice.cpp`
+- `src/io/FloppyCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

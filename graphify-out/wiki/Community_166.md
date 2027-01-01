@@ -1,54 +1,51 @@
 # Community 166
 
-> 45 nodes
+> 28 nodes
 
 ## Key Concepts
 
 - **Reader** (15 connections) — `src/util/Archive.hpp`
 - **ZipMember** (14 connections) — `src/util/Archive.hpp`
-- **unpackGemdos()** (13 connections) — `src/util/ArchiveDisks.cpp`
 - **Member** (12 connections) — `src/util/Archive.hpp`
-- **path** (9 connections)
-- **UnpackedDates** (8 connections) — `src/util/ArchiveDisks.hpp`
-- **.file()** (7 connections) — `src/util/ArchiveDisks.hpp`
-- **ArchiveEntry** (6 connections) — `src/util/ArchiveDisks.cpp`
-- **.folder()** (6 connections) — `src/util/ArchiveDisks.hpp`
 - **.members()** (6 connections) — `src/util/Archive.hpp`
-- **.folders()** (5 connections) — `src/util/ArchiveDisks.hpp`
-- **hostTime()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **stampOf()** (4 connections) — `src/util/ArchiveDisks.cpp`
 - **string** (2 connections)
 - **vector** (2 connections)
 - **.Reader()** (1 connections) — `src/util/Archive.hpp`
 - **.operator=()** (1 connections) — `src/util/Archive.hpp`
 - **.directory()** (1 connections) — `src/util/Archive.hpp`
 - **unique_ptr** (1 connections)
-- **size_t** (1 connections)
-- **time_t** (1 connections)
-- **map** (1 connections)
-- **path** (1 connections)
-- **Reader** (1 connections)
 - **SevenZip** (1 connections)
-- *... and 20 more nodes in this community*
+- **directory** (1 connections) — `src/util/Archive.hpp`
+- **dosDate** (1 connections) — `src/util/Archive.hpp`
+- **dosTime** (1 connections) — `src/util/Archive.hpp`
+- **name** (1 connections) — `src/util/Archive.hpp`
+- **size** (1 connections) — `src/util/Archive.hpp`
+- **data_** (1 connections) — `src/util/Archive.hpp`
+- **kMaxUnpacked** (1 connections) — `src/util/Archive.hpp`
+- **sz_** (1 connections) — `src/util/Archive.hpp`
+- **zip_** (1 connections) — `src/util/Archive.hpp`
+- **compressedSize** (1 connections) — `src/util/Archive.hpp`
+- **crc** (1 connections) — `src/util/Archive.hpp`
+- **dosDate** (1 connections) — `src/util/Archive.hpp`
+- **dosTime** (1 connections) — `src/util/Archive.hpp`
+- **localHeader** (1 connections) — `src/util/Archive.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 235](Community_235.md) (14 shared connections)
-- [Community 67](Community_67.md) (11 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
+- [Community 169](Community_169.md) (5 shared connections)
+- [Community 235](Community_235.md) (4 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
 - [Community 122](Community_122.md) (1 shared connections)
-- [Community 807](Community_807.md) (1 shared connections)
 
 ## Source Files
 
 - `src/util/Archive.hpp`
-- `src/util/ArchiveDisks.cpp`
-- `src/util/ArchiveDisks.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 77 (90%)
-- INFERRED: 9 (10%)
+- EXTRACTED: 40 (93%)
+- INFERRED: 3 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

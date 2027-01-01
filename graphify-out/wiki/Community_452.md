@@ -1,11 +1,13 @@
 # Community 452
 
-> 31 nodes
+> 44 nodes
 
 ## Key Concepts
 
+- **Scc.cpp** (88 connections) — `src/io/Scc.cpp`
 - **.writeControl()** (32 connections) — `src/io/Scc.hpp`
 - **.updateRR0()** (25 connections) — `src/io/Scc.hpp`
+- **.queueSdlcFrame()** (18 connections) — `src/io/Scc.hpp`
 - **.processTX()** (17 connections) — `src/io/Scc.hpp`
 - **.updateIRQ()** (15 connections) — `src/io/Scc.hpp`
 - **.syncPinFell()** (12 connections) — `src/io/Scc.hpp`
@@ -15,7 +17,6 @@
 - **.copyTdrTsr()** (9 connections) — `src/io/Scc.hpp`
 - **.finishSdlcFrame()** (9 connections) — `src/io/Scc.hpp`
 - **.loadSyncFill()** (9 connections) — `src/io/Scc.hpp`
-- **.onBrgEvent()** (9 connections) — `src/io/Scc.hpp`
 - **.refreshRx()** (9 connections) — `src/io/Scc.hpp`
 - **.transmitAllowed()** (9 connections) — `src/io/Scc.hpp`
 - **.updateRR0Clear()** (9 connections) — `src/io/Scc.hpp`
@@ -27,18 +28,19 @@
 - **.leaveHunt()** (6 connections) — `src/io/Scc.hpp`
 - **.updateRR0LatchOff()** (6 connections) — `src/io/Scc.hpp`
 - **.updateRts()** (6 connections) — `src/io/Scc.hpp`
-- **.setSyncInput()** (5 connections) — `src/io/Scc.hpp`
-- **.syncHuntLevel()** (5 connections) — `src/io/Scc.hpp`
-- *... and 6 more nodes in this community*
+- **.sdlcRxPending()** (6 connections) — `src/io/Scc.hpp`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 424](Community_424.md) (40 shared connections)
-- [Community 818](Community_818.md) (37 shared connections)
-- [Community 608](Community_608.md) (32 shared connections)
-- [Community 641](Community_641.md) (5 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 676](Community_676.md) (1 shared connections)
+- [Community 818](Community_818.md) (53 shared connections)
+- [Community 608](Community_608.md) (48 shared connections)
+- [Community 424](Community_424.md) (32 shared connections)
+- [Community 641](Community_641.md) (6 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 666](Community_666.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 60 (30%)
-- INFERRED: 138 (70%)
+- EXTRACTED: 138 (48%)
+- INFERRED: 148 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

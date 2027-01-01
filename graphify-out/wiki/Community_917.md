@@ -1,12 +1,13 @@
 # Community 917
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **MC6850 MIDI du ST, changements de format** (3 connections) — `docs/MC6850_MIDI.md`
+- **MC6850 MIDI du ST, changements de format** (4 connections) — `docs/MC6850_MIDI.md`
 - **Ce que le banc ne mesure pas** (1 connections) — `docs/MC6850_MIDI.md`
-- **Dix vérifications du 29 décembre 2026** (1 connections) — `docs/MC6850_MIDI.md`
+- **Comparaison avec Hatari** (1 connections) — `docs/MC6850_MIDI.md`
+- **Dix règles du MC6850 vérifiées par le banc : format, parité reçue, débordement** (1 connections) — `docs/MC6850_MIDI.md`
 
 ## Relationships
 
@@ -18,7 +19,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

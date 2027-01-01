@@ -1,12 +1,14 @@
 # Community 224
 
-> 20 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **check_fat12()** (17 connections) — `tools/check_disk_assets.py`
 - **Fat12Cases** (14 connections) — `tools/check_fat12_structure.py`
+- **check_disk_assets.py** (8 connections) — `tools/check_disk_assets.py`
 - **check_fat12_structure.py** (6 connections) — `tools/check_fat12_structure.py`
+- **main()** (4 connections) — `tools/check_disk_assets.py`
 - **.fat()** (3 connections) — `tools/check_fat12_structure.py`
 - **.test_multicluster_directory()** (3 connections) — `tools/check_fat12_structure.py`
 - **.test_orphan()** (3 connections) — `tools/check_fat12_structure.py`
@@ -27,9 +29,9 @@
 
 ## Relationships
 
-- [Community 614](Community_614.md) (3 shared connections)
-- [Community 735](Community_735.md) (2 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
+- [Community 415](Community_415.md) (5 shared connections)
+- [Community 735](Community_735.md) (3 shared connections)
+- [Community 614](Community_614.md) (2 shared connections)
 
 ## Source Files
 
@@ -38,7 +40,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 39 (100%)
+- EXTRACTED: 47 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

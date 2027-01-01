@@ -34,8 +34,8 @@
 ## Relationships
 
 - [Community 314](Community_314.md) (3 shared connections)
+- [Community 123](Community_123.md) (3 shared connections)
 - [Community 701](Community_701.md) (2 shared connections)
-- [Community 123](Community_123.md) (2 shared connections)
 - [Community 67](Community_67.md) (2 shared connections)
 - [Community 329](Community_329.md) (2 shared connections)
 - [Community 214](Community_214.md) (2 shared connections)

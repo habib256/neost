@@ -1,36 +1,36 @@
 # Community 613
 
-> 12 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **NeoST 0.7.0 — migration du cœur 68000** (7 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Relevés du port sur le commit de code `ea55549d`** (6 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Actualisation du pin au 28 novembre 2026** (2 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Ordre de livraison** (2 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Contrats et témoins** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Doubles fautes déjà présentes dans les deux cœurs** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Débit sur le poste macOS arm64** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Parcours Pacemaker sur STE** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Recette d'acceptation** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Retours d'exception dans la collection** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Source et périmètre** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Verdict du comparatif avec le parent** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Décomposition de l'écart global (2026-10-19)** (9 connections) — `docs/archive/HATARI_MEGASTE_AUDIT_2026-10.md`
+- **Audit Hatari du Mega STE : expériences du 2026-10-19 (dossier clos)** (6 connections) — `docs/archive/HATARI_MEGASTE_AUDIT_2026-10.md`
+- **Cohérence BUSY / GPU_DONE dans NeoST** (1 connections) — `docs/archive/HATARI_MEGASTE_AUDIT_2026-10.md`
+- **Correction du préfetch appuyée par le microcode matériel** (1 connections) — `docs/archive/HATARI_MEGASTE_AUDIT_2026-10.md`
+- **Deltas NeoST − Hatari par phase** (1 connections) — `docs/archive/HATARI_MEGASTE_AUDIT_2026-10.md`
+- **Deux défauts d'Hatari au pin f0736b24** (1 connections) — `docs/archive/HATARI_MEGASTE_AUDIT_2026-10.md`
+- **Expérience de préfetch dans une copie temporaire de Moira** (1 connections) — `docs/archive/HATARI_MEGASTE_AUDIT_2026-10.md`
+- **Expérience IACK en domaine bus (2026-10-19)** (1 connections) — `docs/archive/HATARI_MEGASTE_AUDIT_2026-10.md`
+- **Expérience PRE_START dans Hatari temporaire** (1 connections) — `docs/archive/HATARI_MEGASTE_AUDIT_2026-10.md`
+- **Horloge des cycles internes après IACK** (1 connections) — `docs/archive/HATARI_MEGASTE_AUDIT_2026-10.md`
+- **PRE_START du blitter à 16 MHz** (1 connections) — `docs/archive/HATARI_MEGASTE_AUDIT_2026-10.md`
+- **Rejouer la décomposition par phases** (1 connections) — `docs/archive/HATARI_MEGASTE_AUDIT_2026-10.md`
+- **Remplissage du cache après invalidation DMA (2026-10-19)** (1 connections) — `docs/archive/HATARI_MEGASTE_AUDIT_2026-10.md`
+- **Résidu IACK → handler** (1 connections) — `docs/archive/HATARI_MEGASTE_AUDIT_2026-10.md`
 
 ## Relationships
 
-- [Community 217](Community_217.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 97](Community_97.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/MIGRATION_MOIRA_070.md`
+- `docs/archive/HATARI_MEGASTE_AUDIT_2026-10.md`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (86%)
-- INFERRED: 2 (14%)
+- EXTRACTED: 14 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

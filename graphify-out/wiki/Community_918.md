@@ -12,7 +12,7 @@
 
 - [Community 899](Community_899.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
 - [Community 264](Community_264.md) (1 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
 

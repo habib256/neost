@@ -1,46 +1,57 @@
 # Community 629
 
-> 20 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **Arbitrage du Falcon et mesures de bus** (9 connections) — `docs/BUS_FALCON_MESURES.md`
-- **Contrôles tirés du forum Exxos** (6 connections) — `docs/BUS_FALCON_MESURES.md`
+- **FalconRam.hpp** (11 connections) — `src/core/FalconRam.hpp`
+- **Arbitrage du Falcon et mesures de bus** (11 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Occupation** (5 connections) — `src/core/FalconRam.hpp`
+- **refreshAt()** (5 connections) — `src/core/FalconRam.hpp`
 - **Rafales vidéo en ST-RAM** (5 connections) — `docs/BUS_FALCON_MESURES.md`
-- **Dates des demandes** (3 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Falcon : DSP, erreur du bus et horloges (relevés Exxos)** (4 connections) — `docs/BUS_FALCON_MESURES.md`
+- **stall()** (3 connections) — `src/core/FalconRam.hpp`
+- **wait()** (3 connections) — `src/core/FalconRam.hpp`
+- **Dates de VREQ par rapport à RAS0 et à DE** (3 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Loi du retard** (3 connections) — `docs/BUS_FALCON_MESURES.md`
 - **Rafraîchissement en ST-RAM** (3 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Refaire les comptages** (3 connections) — `docs/BUS_FALCON_MESURES.md`
 - **Acquittement des registres du VIDEL** (2 connections) — `docs/BUS_FALCON_MESURES.md`
 - **Chemin du DSP et horloges** (2 connections) — `docs/BUS_FALCON_MESURES.md`
-- **Loi du retard** (2 connections) — `docs/BUS_FALCON_MESURES.md`
-- **Accès sans acquittement sur Mega ST4** (1 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Délai jusqu’à DTACK** (2 connections) — `docs/BUS_FALCON_MESURES.md`
+- **d** (1 connections) — `src/core/FalconRam.hpp`
+- **x** (1 connections) — `src/core/FalconRam.hpp`
+- **Contrôle court des fronts du VIDEL** (1 connections) — `docs/BUS_FALCON_MESURES.md`
 - **Deux mécanismes d’attente** (1 connections) — `docs/BUS_FALCON_MESURES.md`
-- **DMA et blitter du ST** (1 connections) — `docs/BUS_FALCON_MESURES.md`
-- **Délai jusqu’à DTACK** (1 connections) — `docs/BUS_FALCON_MESURES.md`
 - **Erreur du bus et sélection du DSP** (1 connections) — `docs/BUS_FALCON_MESURES.md`
 - **Essai discriminant sur la base vidéo** (1 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Loi du retard à 8 MHz** (1 connections) — `docs/BUS_FALCON_MESURES.md`
+- **NeoST face au Falcon : blitter en HOG et NemBench** (1 connections) — `docs/BUS_FALCON_MESURES.md`
 - **Onze demandes pour dix chargements** (1 connections) — `docs/BUS_FALCON_MESURES.md`
 - **Position des coupures** (1 connections) — `docs/BUS_FALCON_MESURES.md`
-- **Processeur à 8 MHz** (1 connections) — `docs/BUS_FALCON_MESURES.md`
-- **Rafraîchissement après un chargement vidéo** (1 connections) — `docs/BUS_FALCON_MESURES.md`
-- **Refaire les comptages** (1 connections) — `docs/BUS_FALCON_MESURES.md`
-- **Test de réception du son par le DSP** (1 connections) — `docs/BUS_FALCON_MESURES.md`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
+- [Community 353](Community_353.md) (4 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
+- [Community 244](Community_244.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
 - [Community 49](Community_49.md) (2 shared connections)
+- [Community 480](Community_480.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/BUS_FALCON_MESURES.md`
+- `src/core/FalconRam.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (84%)
-- INFERRED: 4 (16%)
+- EXTRACTED: 39 (81%)
+- INFERRED: 9 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

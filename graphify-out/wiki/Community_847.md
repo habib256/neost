@@ -1,28 +1,27 @@
 # Community 847
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
-- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
-- **Machine** (2 connections)
-- **unique_ptr** (1 connections)
+- **Vroom : dossier de l'image sans suffixe, retirée le 2026-11-05** (5 connections) — `docs/archive/VROOM_IMAGE_RETIREE_2026-11.md`
+- **VROOM_IMAGE_RETIREE_2026-11.md** (3 connections) — `docs/archive/VROOM_IMAGE_RETIREE_2026-11.md`
+- **Vroom : menu atteint selon l'image et le TOS (2026-11-05)** (1 connections) — `docs/archive/VROOM_IMAGE_RETIREE_2026-11.md`
+- **Vroom sans suffixe : le Timer A relancé après son arrêt** (1 connections) — `docs/archive/VROOM_IMAGE_RETIREE_2026-11.md`
+- **Vroom sans suffixe : parcours de conduite archivés** (1 connections) — `docs/archive/VROOM_IMAGE_RETIREE_2026-11.md`
+- **Vroom sans suffixe : phases audio NeoST et Hatari** (1 connections) — `docs/archive/VROOM_IMAGE_RETIREE_2026-11.md`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 153](Community_153.md) (2 shared connections)
-- [Community 906](Community_906.md) (1 shared connections)
+- [Community 232](Community_232.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/cpu_glue_logic.cpp`
+- `docs/archive/VROOM_IMAGE_RETIREE_2026-11.md`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

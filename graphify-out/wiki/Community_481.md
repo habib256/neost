@@ -1,14 +1,14 @@
 # Community 481
 
-> 19 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **CT60 et CT63 du Falcon030** (6 connections) — `docs/CT60_SOURCES.md`
-- **Arbitrage et chronogrammes** (5 connections) — `docs/CT60_SOURCES.md`
+- **CT60 et CT63 du Falcon030** (7 connections) — `docs/CT60_SOURCES.md`
 - **Démarrage et adresses** (5 connections) — `docs/CT60_SOURCES.md`
 - **Cartes filles** (4 connections) — `docs/CT60_SOURCES.md`
-- **Identifier la carte** (2 connections) — `docs/CT60_SOURCES.md`
+- **Contrôleurs ABE-60 et SDR-60 : versions, fichiers JEDEC, sources** (4 connections) — `docs/CT60_SOURCES.md`
+- **Arbitrage et chronogrammes** (3 connections) — `docs/CT60_SOURCES.md`
 - **Tests du 68060 et du système** (2 connections) — `docs/CT60_SOURCES.md`
 - **Blitter et tampons de la VDI** (1 connections) — `docs/CT60_SOURCES.md`
 - **CT60e et variantes du logiciel** (1 connections) — `docs/CT60_SOURCES.md`
@@ -17,6 +17,7 @@
 - **Détecter la SDRAM** (1 connections) — `docs/CT60_SOURCES.md`
 - **EtherNat** (1 connections) — `docs/CT60_SOURCES.md`
 - **Horloge programmable et remise à zéro** (1 connections) — `docs/CT60_SOURCES.md`
+- **Identifier la carte** (1 connections) — `docs/CT60_SOURCES.md`
 - **Identifier les fichiers de programmation** (1 connections) — `docs/CT60_SOURCES.md`
 - **Où en sont les sources ABE-60 et SDR-60** (1 connections) — `docs/CT60_SOURCES.md`
 - **Quel maître reçoit BG** (1 connections) — `docs/CT60_SOURCES.md`
@@ -34,7 +35,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
+- EXTRACTED: 20 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,34 +1,36 @@
 # Community 704
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **grade_census.py** (15 connections) — `tools/grade_census.py`
-- **main()** (7 connections) — `tools/grade_census.py`
-- **census()** (4 connections) — `tools/grade_census.py`
-- **annotations()** (3 connections) — `tools/grade_census.py`
-- **sources()** (3 connections) — `tools/grade_census.py`
-- **comments()** (2 connections) — `tools/grade_census.py`
-- **component()** (2 connections) — `tools/grade_census.py`
-- **totals()** (2 connections) — `tools/grade_census.py`
-- **Inventaire des marqueurs de preuve dans les commentaires C++ et Objective-C++.** (1 connections) — `tools/grade_census.py`
+- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
+- **main()** (7 connections) — `tools/drive_memdiff.py`
+- **Server** (6 connections) — `tools/drive_memdiff.py`
+- **runs()** (3 connections) — `tools/drive_memdiff.py`
+- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
+- **.dump()** (3 connections) — `tools/drive_memdiff.py`
+- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
+- **read_word()** (2 connections) — `tools/drive_memdiff.py`
+- **.close()** (2 connections) — `tools/drive_memdiff.py`
+- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
+- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
+- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
 
 ## Relationships
 
-- [Community 415](Community_415.md) (4 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 549](Community_549.md) (2 shared connections)
-- [Community 614](Community_614.md) (2 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 415](Community_415.md) (2 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
+- [Community 614](Community_614.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/grade_census.py`
+- `tools/drive_memdiff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
+- EXTRACTED: 23 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

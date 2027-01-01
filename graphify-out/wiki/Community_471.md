@@ -1,40 +1,45 @@
 # Community 471
 
-> 14 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **PixelMap** (20 connections) — `src/core/BeamInspect.hpp`
-- **bytesPer16Pixels** (1 connections) — `src/core/BeamInspect.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/BeamInspect.hpp`
-- **deEndCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **deStartCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **displayLines** (1 connections) — `src/core/BeamInspect.hpp`
-- **firstLine** (1 connections) — `src/core/BeamInspect.hpp`
-- **height** (1 connections) — `src/core/BeamInspect.hpp`
-- **linesPerFrame** (1 connections) — `src/core/BeamInspect.hpp`
-- **pixelsPerCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **topRow** (1 connections) — `src/core/BeamInspect.hpp`
-- **valid** (1 connections) — `src/core/BeamInspect.hpp`
-- **visFirstCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **width** (1 connections) — `src/core/BeamInspect.hpp`
+- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
+- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
+- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
 
 ## Relationships
 
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 454](Community_454.md) (2 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 394](Community_394.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 158](Community_158.md) (5 shared connections)
+- [Community 52](Community_52.md) (2 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.hpp`
+- `tests/fdc_acsi_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

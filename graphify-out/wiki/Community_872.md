@@ -1,23 +1,27 @@
 # Community 872
 
-> 2 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **LETTRE-TOOL4NEOST.md** (1 connections) — `docs/LETTRE-TOOL4NEOST.md`
-- **À l’équipe de tool4neost** (1 connections) — `docs/LETTRE-TOOL4NEOST.md`
+- **Rect** (8 connections) — `src/core/NfVdi.cpp`
+- **.contains()** (1 connections) — `src/core/NfVdi.cpp`
+- **bottom** (1 connections) — `src/core/NfVdi.cpp`
+- **left** (1 connections) — `src/core/NfVdi.cpp`
+- **right** (1 connections) — `src/core/NfVdi.cpp`
+- **top** (1 connections) — `src/core/NfVdi.cpp`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [Community 58](Community_58.md) (3 shared connections)
 
 ## Source Files
 
-- `docs/LETTRE-TOOL4NEOST.md`
+- `src/core/NfVdi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

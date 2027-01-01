@@ -1,63 +1,56 @@
 # Community 215
 
-> 60 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **make_hd_image.py** (26 connections) — `tools/make_hd_image.py`
-- **run_falcon_ide.py** (24 connections) — `tools/run_falcon_ide.py`
-- **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
-- **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
-- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
-- **root_sector()** (12 connections) — `tools/make_hd_image.py`
-- **main()** (11 connections) — `tools/run_falcon_ide.py`
-- **fat16_volume()** (10 connections) — `tools/run_falcon_ide.py`
-- **scenarios()** (10 connections) — `tools/run_falcon_state.py`
-- **generate()** (9 connections) — `tools/make_hd_image.py`
-- **main()** (9 connections) — `tools/run_falcon_scsi.py`
-- **part_type()** (8 connections) — `tools/make_hd_image.py`
-- **write_image()** (8 connections) — `tools/make_hd_image.py`
-- **ide_disk()** (8 connections) — `tools/run_falcon_ide.py`
-- **run()** (7 connections) — `tools/make_hd_image.py`
-- **scsi_disk()** (7 connections) — `tools/run_falcon_scsi.py`
-- **find_donor()** (6 connections) — `tools/make_hd_image.py`
-- **probe_donor()** (6 connections) — `tools/make_hd_image.py`
-- **run_batched()** (6 connections) — `tools/make_hd_image.py`
-- **main()** (6 connections) — `tools/run_tt_scsi.py`
-- **native_boot()** (6 connections) — `tools/run_tt_scsi.py`
-- **read_fat16_file()** (5 connections) — `tools/make_hd_image.py`
-- **mbr_disk()** (5 connections) — `tools/run_falcon_ide.py`
-- **probed()** (5 connections) — `tools/run_falcon_ide.py`
-- **judge()** (5 connections) — `tools/run_falcon_state.py`
-- *... and 35 more nodes in this community*
+- **state_** (42 connections) — `src/core/NfHostFs.hpp`
+- **.move()** (22 connections) — `src/core/NfHostFs.cpp`
+- **.mutation()** (21 connections) — `src/core/NfHostFs.cpp`
+- **string** (15 connections)
+- **.openFile()** (13 connections) — `src/core/NfHostFs.cpp`
+- **Fd** (12 connections) — `src/core/NfHostFs.cpp`
+- **.mount()** (9 connections) — `src/core/NfHostFs.hpp`
+- **.parentOf()** (8 connections) — `src/core/NfHostFs.cpp`
+- **.openDirectory()** (7 connections) — `src/core/NfHostFs.cpp`
+- **toAtari()** (7 connections) — `src/core/NfHostFs.cpp`
+- **.detach()** (6 connections) — `src/core/NfHostFs.cpp`
+- **hostOpenAt()** (6 connections) — `src/core/NfHostFs.cpp`
+- **visible()** (5 connections) — `src/core/NfHostFs.cpp`
+- **string_view** (5 connections)
+- **.Fd()** (4 connections) — `src/core/NfHostFs.cpp`
+- **hostOpenRoot()** (4 connections) — `src/core/NfHostFs.cpp`
+- **subtree()** (4 connections) — `src/core/NfHostFs.cpp`
+- **.operator=()** (3 connections) — `src/core/NfHostFs.cpp`
+- **.~Fd()** (2 connections) — `src/core/NfHostFs.cpp`
+- **optional** (2 connections)
+- **.State()** (1 connections) — `src/core/NfHostFs.cpp`
+- **unordered_map** (1 connections)
+- **mode_t** (1 connections)
+- **val** (1 connections) — `src/core/NfHostFs.cpp`
+- **cookies** (1 connections) — `src/core/NfHostFs.cpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 614](Community_614.md) (21 shared connections)
-- [Community 415](Community_415.md) (13 shared connections)
-- [Community 735](Community_735.md) (12 shared connections)
-- [Community 37](Community_37.md) (12 shared connections)
-- [Community 204](Community_204.md) (12 shared connections)
-- [Community 549](Community_549.md) (10 shared connections)
-- [Community 87](Community_87.md) (6 shared connections)
-- [Community 318](Community_318.md) (3 shared connections)
-- [Community 76](Community_76.md) (3 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 234](Community_234.md) (2 shared connections)
+- [Community 497](Community_497.md) (59 shared connections)
+- [Community 62](Community_62.md) (10 shared connections)
+- [Community 491](Community_491.md) (5 shared connections)
+- [Community 645](Community_645.md) (2 shared connections)
+- [Community 726](Community_726.md) (2 shared connections)
+- [Community 360](Community_360.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
+- [Community 619](Community_619.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_hd_image.py`
-- `tools/run_falcon_ide.py`
-- `tools/run_falcon_scsi.py`
-- `tools/run_falcon_state.py`
-- `tools/run_tt_scsi.py`
+- `src/core/NfHostFs.cpp`
+- `src/core/NfHostFs.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 215 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 137 (93%)
+- INFERRED: 10 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

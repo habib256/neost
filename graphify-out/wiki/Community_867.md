@@ -1,25 +1,27 @@
 # Community 867
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **VideoDouble** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **Both** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Medium** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Result** (6 connections) — `src/core/M68kAsm.hpp`
+- **string** (1 connections)
+- **vector** (1 connections)
+- **bytes** (1 connections) — `src/core/M68kAsm.hpp`
+- **error** (1 connections) — `src/core/M68kAsm.hpp`
+- **ok** (1 connections) — `src/core/M68kAsm.hpp`
 
 ## Relationships
 
-- [Community 416](Community_416.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/core/M68kAsm.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

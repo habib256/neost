@@ -7,11 +7,11 @@
 - **PlayerOptions** (16 connections) — `src/libretro/PlayerOptions.hpp`
 - **AspectInput** (12 connections) — `src/libretro/Aspect.hpp`
 - **AspectMode** (9 connections) — `src/libretro/Aspect.hpp`
+- **Aspect.cpp** (5 connections) — `src/libretro/Aspect.cpp`
 - **Aspect.hpp** (5 connections) — `src/libretro/Aspect.hpp`
 - **DriveB** (4 connections) — `src/libretro/PlayerOptions.hpp`
 - **VideoStd** (4 connections) — `src/libretro/PlayerOptions.hpp`
 - **stAspect()** (4 connections) — `src/libretro/Aspect.cpp`
-- **Aspect.cpp** (4 connections) — `src/libretro/Aspect.cpp`
 - **tvPixelAspect()** (2 connections) — `src/libretro/Aspect.cpp`
 - **bufferH** (1 connections) — `src/libretro/Aspect.hpp`
 - **bufferW** (1 connections) — `src/libretro/Aspect.hpp`
@@ -35,6 +35,7 @@
 
 - [Community 701](Community_701.md) (2 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
 
 ## Source Files
@@ -45,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 49 (100%)
+- EXTRACTED: 50 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

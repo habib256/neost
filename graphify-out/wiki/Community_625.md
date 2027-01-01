@@ -1,37 +1,40 @@
 # Community 625
 
-> 12 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **VideoWrite** (9 connections) — `src/core/VideoWriteLog.hpp`
-- **writesInLine()** (5 connections) — `src/core/BeamInspect.cpp`
-- **paletteAtLineStart()** (4 connections) — `src/core/BeamInspect.cpp`
-- **sortedByCycle()** (3 connections) — `src/core/BeamInspect.cpp`
-- **vector** (3 connections)
-- **array** (1 connections)
-- **pair** (1 connections)
-- **size_t** (1 connections)
-- **addr** (1 connections) — `src/core/VideoWriteLog.hpp`
-- **frameCycle** (1 connections) — `src/core/VideoWriteLog.hpp`
-- **pc** (1 connections) — `src/core/VideoWriteLog.hpp`
-- **value** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **List** (13 connections) — `src/core/WatchList.hpp`
+- **Item** (10 connections) — `src/core/WatchList.hpp`
+- **.items()** (5 connections) — `src/core/WatchList.hpp`
+- **.changed()** (4 connections) — `src/core/WatchList.hpp`
+- **.remove()** (4 connections) — `src/core/WatchList.hpp`
+- **size_t** (2 connections)
+- **vector** (2 connections)
+- **.toConfig()** (1 connections) — `src/core/WatchList.hpp`
+- **optional** (1 connections)
+- **string** (1 connections)
+- **atStop** (1 connections) — `src/core/WatchList.hpp`
+- **beforeStop** (1 connections) — `src/core/WatchList.hpp`
+- **expr** (1 connections) — `src/core/WatchList.hpp`
+- **format** (1 connections) — `src/core/WatchList.hpp`
 
 ## Relationships
 
-- [Community 454](Community_454.md) (3 shared connections)
-- [Community 394](Community_394.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 275](Community_275.md) (6 shared connections)
+- [Community 98](Community_98.md) (4 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
-- `src/core/VideoWriteLog.hpp`
+- `src/core/WatchList.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (81%)
+- INFERRED: 6 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

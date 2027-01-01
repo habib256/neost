@@ -1,21 +1,22 @@
 # Community 908
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **case_mouse_source_tuning()** (5 connections) — `tools/run_libretro.py`
-- **cursor()** (2 connections) — `tools/run_libretro.py`
-- **move()** (2 connections) — `tools/run_libretro.py`
-- **Mesure le mouvement reçu par GEM sur les deux manettes et la souris hôte.** (1 connections) — `tools/run_libretro.py`
+- **Op** (6 connections) — `src/io/FpuTiming.hpp`
+- **dyadic** (1 connections) — `src/io/FpuTiming.hpp`
+- **infinity** (1 connections) — `src/io/FpuTiming.hpp`
+- **total** (1 connections) — `src/io/FpuTiming.hpp`
+- **zero** (1 connections) — `src/io/FpuTiming.hpp`
 
 ## Relationships
 
-- [Community 76](Community_76.md) (2 shared connections)
+- [Community 364](Community_364.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/io/FpuTiming.hpp`
 
 ## Audit Trail
 

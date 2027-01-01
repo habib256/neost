@@ -1,44 +1,45 @@
 # Community 237
 
-> 25 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **TODO — NeoST** (13 connections) — `TODO.md`
+- **TODO — NeoST** (14 connections) — `TODO.md`
 - **5. 🪜 Harnais et preuve — monter chaque verdict sur l'échelle** (6 connections) — `TODO.md`
-- **1. Feuille de route du TT030 — mesures sur le fer** (5 connections) — `TODO.md`
-- **Ordre de reprise au 28 décembre 2026** (4 connections) — `TODO.md`
+- **10. Falcon030, 68040/68060 et travaux communs TT-Falcon** (4 connections) — `TODO.md`
+- **VIDEL, DSP, Crossbar** (4 connections) — `TODO.md`
 - **4. 🕹️ Logithèque — ce qui doit tourner comme sur la machine** (3 connections) — `TODO.md`
 - **6. 🔌 Extensions — matériel réel, OFF par défaut** (3 connections) — `TODO.md`
-- **8. 🧱 Dette d'architecture et de documentation** (2 connections) — `TODO.md`
+- **Mode d'emploi de ce fichier** (3 connections) — `TODO.md`
+- **Ordre de reprise** (3 connections) — `TODO.md`
+- **1. Feuille de route du TT030 — mesures sur le fer** (2 connections) — `TODO.md`
 - **Réseau, stockage, ports** (2 connections) — `TODO.md`
 - **2. 🥅 Le filet de l'échange** (1 connections) — `TODO.md`
 - **5.1 Juges du fer à brancher — sources A ou B en main, sans permission** (1 connections) — `TODO.md`
 - **5.2 Verdicts à monter d'échelon — étalons `snapshot`, `hatari`, `rtl`** (1 connections) — `TODO.md`
 - **5.3 Sources à obtenir — matériel, pièces jointes, documents, auteurs** (1 connections) — `TODO.md`
-- **5.4 Instruments du harnais** (1 connections) — `TODO.md`
 - **5.5 Tenue des grades — dette de preuve et méthode** (1 connections) — `TODO.md`
-- **Autres travaux du projet** (1 connections) — `TODO.md`
+- **8. 🧱 Dette d'architecture et de documentation** (1 connections) — `TODO.md`
 - **Axes retenus par l'auteur *(2026-12-12)*** (1 connections) — `TODO.md`
 - **Bugs ouverts** (1 connections) — `TODO.md`
+- **Bus, cadences et 68030** (1 connections) — `TODO.md`
 - **Campagnes à mener** (1 connections) — `TODO.md`
-- **Garde-fous (à NE PAS faire)** (1 connections) — `TODO.md`
+- **Carte des sections** (1 connections) — `TODO.md`
+- **Livré sans essai complet — à finir ou à tester** (1 connections) — `TODO.md`
 - **Mesures à recueillir dès que le matériel est disponible** (1 connections) — `TODO.md`
 - **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
-- **Références du projet** (1 connections) — `TODO.md`
 - **Station MIDI** (1 connections) — `TODO.md`
-- **TT030** (1 connections) — `TODO.md`
-- **À finir ou à tester pour la 0.8.0** (1 connections) — `TODO.md`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
+- [Community 133](Community_133.md) (4 shared connections)
 - [Community 548](Community_548.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 286](Community_286.md) (1 shared connections)
-- [Community 325](Community_325.md) (1 shared connections)
-- [Community 906](Community_906.md) (1 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
+- [Community 752](Community_752.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 29 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 30 (86%)
+- INFERRED: 5 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

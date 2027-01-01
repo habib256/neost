@@ -4,8 +4,8 @@
 
 ## Key Concepts
 
-- **Passes d'audit et chasses aux bugs** (10 connections) — `docs/IMPLEMENTED.md`
 - **DmaEvent** (9 connections) — `src/core/DmaSound.hpp`
+- **Chasses aux bugs avant release, trois passes (2026-07-12)** (9 connections) — `docs/archive/CHANGELOG_0.5_et_avant.md`
 - **GlueLine** (8 connections) — `src/core/Shifter.hpp`
 - **ColorWrite** (6 connections) — `src/core/Shifter.hpp`
 - **RegEvent** (5 connections) — `src/core/YM2149.hpp`
@@ -36,24 +36,23 @@
 - [Community 396](Community_396.md) (3 shared connections)
 - [Community 13](Community_13.md) (1 shared connections)
 - [Community 5](Community_5.md) (1 shared connections)
-- [Community 802](Community_802.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
 - [Community 94](Community_94.md) (1 shared connections)
 - [Community 505](Community_505.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
+- `docs/archive/CHANGELOG_0.5_et_avant.md`
 - `src/core/DmaSound.hpp`
 - `src/core/Shifter.hpp`
 - `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (79%)
-- INFERRED: 9 (21%)
+- EXTRACTED: 33 (80%)
+- INFERRED: 8 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

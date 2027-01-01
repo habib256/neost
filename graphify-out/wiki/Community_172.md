@@ -1,6 +1,6 @@
 # Community 172
 
-> 79 nodes
+> 85 nodes
 
 ## Key Concepts
 
@@ -28,36 +28,35 @@
 - **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
 - **case_gemdos_state_other_player()** (9 connections) — `tools/run_libretro.py`
 - **case_tt_state_size()** (9 connections) — `tools/run_libretro.py`
-- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
-- *... and 54 more nodes in this community*
+- **probe()** (9 connections) — `tools/run_steem.py`
+- *... and 60 more nodes in this community*
 
 ## Relationships
 
-- [Community 76](Community_76.md) (31 shared connections)
-- [Community 87](Community_87.md) (15 shared connections)
-- [Community 113](Community_113.md) (11 shared connections)
-- [Community 86](Community_86.md) (9 shared connections)
-- [Community 9](Community_9.md) (9 shared connections)
-- [Community 252](Community_252.md) (6 shared connections)
-- [Community 39](Community_39.md) (6 shared connections)
+- [Community 9](Community_9.md) (39 shared connections)
+- [Community 189](Community_189.md) (18 shared connections)
+- [Community 86](Community_86.md) (15 shared connections)
+- [Community 252](Community_252.md) (11 shared connections)
+- [Community 113](Community_113.md) (7 shared connections)
+- [Community 415](Community_415.md) (7 shared connections)
 - [Community 413](Community_413.md) (6 shared connections)
-- [Community 382](Community_382.md) (4 shared connections)
+- [Community 76](Community_76.md) (4 shared connections)
 - [Community 222](Community_222.md) (4 shared connections)
 - [Community 140](Community_140.md) (3 shared connections)
-- [Community 189](Community_189.md) (3 shared connections)
+- [Community 382](Community_382.md) (2 shared connections)
+- [Community 549](Community_549.md) (2 shared connections)
 
 ## Source Files
 
 - `tools/libretro_corpus.py`
 - `tools/libretro_frontend.py`
-- `tools/libretro_fuzz.py`
 - `tools/run_libretro.py`
 - `tools/run_steem.py`
 
 ## Audit Trail
 
-- EXTRACTED: 207 (66%)
-- INFERRED: 109 (34%)
+- EXTRACTED: 218 (66%)
+- INFERRED: 112 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---
