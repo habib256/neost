@@ -1,6 +1,6 @@
 # Community 130
 
-> 25 nodes
+> 26 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **Relevés d'avant et d'après, par banc** (8 connections) — `CHANGELOG.md`
 - **Après la 0.8.0** (5 connections) — `CHANGELOG.md`
 - **Changelog — NeoST** (5 connections) — `CHANGELOG.md`
+- **TT et Falcon** (2 connections) — `CHANGELOG.md`
 - **68000 et 68030** (1 connections) — `CHANGELOG.md`
 - **Bancs, sources et CI** (1 connections) — `CHANGELOG.md`
 - **Bureau, page web et libretro** (1 connections) — `CHANGELOG.md`
@@ -28,13 +29,13 @@
 - **TT : cadences de GEMBench 6, avant et après (2026-12-26 → 2026-12-31)** (1 connections) — `CHANGELOG.md`
 - **TT : juge NetBSD, recalages (2026-12-04 → 2026-12-30)** (1 connections) — `CHANGELOG.md`
 - **Versions archivées** (1 connections) — `CHANGELOG.md`
-- **YM2149 : inversions de Sync-Square avant et après le filtre U507 (2026-12-29)** (1 connections) — `CHANGELOG.md`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 319](Community_319.md) (1 shared connections)
 - [Community 48](Community_48.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
 
 ## Source Files
 
@@ -42,8 +43,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 27 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

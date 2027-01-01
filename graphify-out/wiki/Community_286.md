@@ -7,10 +7,10 @@
 - **Atari TT030** (20 connections) — `docs/TT_BRINGUP.md`
 - **Disque SCSI** (5 connections) — `docs/TT_BRINGUP.md`
 - **Vidéo du TT : modes, palette et balayage** (4 connections) — `docs/TT_BRINGUP.md`
+- **Amorçage avec TOS 3.06** (2 connections) — `docs/TT_BRINGUP.md`
 - **Carte mémoire et expiration du bus** (2 connections) — `docs/TT_BRINGUP.md`
 - **Horloge MC146818A (RTC et NVRAM)** (2 connections) — `docs/TT_BRINGUP.md`
 - **Interruptions et horloge** (2 connections) — `docs/TT_BRINGUP.md`
-- **Trames SDLC sur le port LAN** (2 connections) — `docs/TT_BRINGUP.md`
 - **Amorçage avec EmuTOS** (1 connections) — `docs/TT_BRINGUP.md`
 - **Bureau GEM en TT-low** (1 connections) — `docs/TT_BRINGUP.md`
 - **Bureau GEM en TT-medium** (1 connections) — `docs/TT_BRINGUP.md`
@@ -31,14 +31,14 @@
 
 ## Relationships
 
+- [Community 427](Community_427.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 39](Community_39.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
 - [Community 13](Community_13.md) (1 shared connections)
-- [Community 427](Community_427.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
 - [Community 505](Community_505.md) (1 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
 
 ## Source Files
 

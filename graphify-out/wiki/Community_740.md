@@ -1,32 +1,34 @@
 # Community 740
 
-> 6 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **testSccAsync()** (5 connections) — `tests/scc_async_logic.cpp`
-- **scc_async_logic.cpp** (4 connections) — `tests/scc_async_logic.cpp`
-- **scc_auto_enables_logic.cpp** (4 connections) — `tests/scc_auto_enables_logic.cpp`
-- **testSccAutoEnables()** (3 connections) — `tests/scc_auto_enables_logic.cpp`
-- **main()** (2 connections) — `tests/scc_async_logic.cpp`
-- **main()** (2 connections) — `tests/scc_auto_enables_logic.cpp`
+- **build()** (10 connections) — `tools/make_selftest_cart.py`
+- **make_selftest_cart.py** (5 connections) — `tools/make_selftest_cart.py`
+- **raw()** (3 connections) — `tools/make_selftest_cart.py`
+- **stritem()** (3 connections) — `tools/make_selftest_cart.py`
+- **main()** (3 connections) — `tools/make_selftest_cart.py`
+- **lbl()** (2 connections) — `tools/make_selftest_cart.py`
+- **raw32()** (2 connections) — `tools/make_selftest_cart.py`
+- **br()** (1 connections) — `tools/make_selftest_cart.py`
+- **imm_addr()** (1 connections) — `tools/make_selftest_cart.py`
+- **vec()** (1 connections) — `tools/make_selftest_cart.py`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 647](Community_647.md) (1 shared connections)
+- [Community 125](Community_125.md) (2 shared connections)
+- [Community 614](Community_614.md) (2 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_async_logic.cpp`
-- `tests/scc_auto_enables_logic.cpp`
+- `tools/make_selftest_cart.py`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (71%)
-- INFERRED: 4 (29%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -21,8 +21,7 @@
 
 ## Relationships
 
-- [Community 435](Community_435.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
 
 ## Source Files
 

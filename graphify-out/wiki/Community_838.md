@@ -1,25 +1,29 @@
 # Community 838
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_transfer_logic.cpp`
-- **.expect()** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **count** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **Fault** (7 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k::lastFault()** (3 connections) — `src/core/Cpu68k.cpp`
+- **addr** (1 connections) — `src/core/Cpu68k.hpp`
+- **pc** (1 connections) — `src/core/Cpu68k.hpp`
+- **valid** (1 connections) — `src/core/Cpu68k.hpp`
+- **vector** (1 connections) — `src/core/Cpu68k.hpp`
+- **write** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/acsi_transfer_logic.cpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

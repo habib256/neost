@@ -1,24 +1,13 @@
 # Community 416
 
-> 29 nodes
+> 15 nodes
 
 ## Key Concepts
 
 - **RuntimeOptions** (19 connections) — `src/libretro/neost_libretro.cpp`
-- **Framing** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **FloppyIndicators** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **VideoDouble** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **driveSound** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **driveVolume** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **fastFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Activity** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Status** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Crop240** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Crop270** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Full** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **haltResetRepeat** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **haltResetSeconds** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **highPass** (1 connections) — `src/libretro/neost_libretro.cpp`
@@ -29,13 +18,15 @@
 - **mouseHostGain** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **mousePadGain** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **mouseStick** (1 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 4 more nodes in this community*
+- **overscanMargin** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
+- [Community 745](Community_745.md) (1 shared connections)
+- [Community 897](Community_897.md) (1 shared connections)
+- [Community 895](Community_895.md) (1 shared connections)
 - [Community 157](Community_157.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,8 +34,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 30 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 19 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,32 +1,30 @@
 # Community 822
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (8 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.Rig()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.video()** (2 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **unique_ptr** (1 connections)
-- **Machine** (1 connections)
-- **machine** (1 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **Phase** (8 connections) — `src/WorkstationBoot.hpp`
+- **Alert** (1 connections) — `src/WorkstationBoot.hpp`
+- **Confirm** (1 connections) — `src/WorkstationBoot.hpp`
+- **Idle** (1 connections) — `src/WorkstationBoot.hpp`
+- **Keys** (1 connections) — `src/WorkstationBoot.hpp`
+- **NoAlert** (1 connections) — `src/WorkstationBoot.hpp`
+- **NoAnswer** (1 connections) — `src/WorkstationBoot.hpp`
+- **Waiting** (1 connections) — `src/WorkstationBoot.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 647](Community_647.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 354](Community_354.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/machine_fdc_media_vbl_logic.cpp`
+- `src/WorkstationBoot.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (82%)
-- INFERRED: 2 (18%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

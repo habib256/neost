@@ -1,38 +1,49 @@
 # Community 354
 
-> 16 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **NeoSTActivity.java** (10 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
-- **NeoSTActivity** (7 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
-- **.onActivityResult()** (4 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
-- **.copyKeyboardRom()** (3 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
-- **.getLibraries()** (2 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
-- **android.content.Intent** (2 connections)
-- **android.net.Uri** (2 connections)
-- **org.libsdl.app.SDLActivity** (2 connections)
-- **Override** (2 connections)
-- **.pickKeyboardRom()** (1 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
-- **activitynotfoundexception** (1 connections)
-- **file** (1 connections)
-- **fileoutputstream** (1 connections)
-- **inputstream** (1 connections)
-- **log** (1 connections)
-- **outputstream** (1 connections)
+- **WorkstationShutdown** (22 connections) — `src/WorkstationBoot.hpp`
+- **drawStuck()** (9 connections) — `src/gui/WorkstationSession.cpp`
+- **workstationGuestExited()** (9 connections) — `src/gui/WorkstationSession.cpp`
+- **.active()** (5 connections) — `src/WorkstationBoot.hpp`
+- **.stuck()** (4 connections) — `src/WorkstationBoot.hpp`
+- **.afterFrame()** (3 connections) — `src/WorkstationBoot.hpp`
+- **.cancel()** (3 connections) — `src/WorkstationBoot.hpp`
+- **.keepWaiting()** (3 connections) — `src/WorkstationBoot.hpp`
+- **.stop()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.start()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.beforeFrame()** (1 connections) — `src/WorkstationBoot.hpp`
+- **.seconds()** (1 connections) — `src/WorkstationBoot.hpp`
+- **drawn_** (1 connections) — `src/WorkstationBoot.hpp`
+- **drawnBefore_** (1 connections) — `src/WorkstationBoot.hpp`
+- **first_** (1 connections) — `src/WorkstationBoot.hpp`
+- **frame_** (1 connections) — `src/WorkstationBoot.hpp`
+- **kAlertSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **kAnswerSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **kSettleSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **quiet_** (1 connections) — `src/WorkstationBoot.hpp`
 
 ## Relationships
 
-- [Community 259](Community_259.md) (1 shared connections)
+- [Community 129](Community_129.md) (8 shared connections)
+- [Community 349](Community_349.md) (5 shared connections)
+- [Community 822](Community_822.md) (1 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
+- [Community 738](Community_738.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
 
 ## Source Files
 
-- `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
+- `src/WorkstationBoot.hpp`
+- `src/gui/WorkstationSession.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 31 (69%)
+- INFERRED: 14 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,28 +1,30 @@
 # Community 776
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **DacSample** (5 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::pendingDac()** (4 connections) — `src/core/Crossbar.cpp`
+- **Item** (9 connections) — `src/gui/VideoRecorder.hpp`
 - **vector** (1 connections)
-- **date** (1 connections) — `src/core/Crossbar.hpp`
-- **left** (1 connections) — `src/core/Crossbar.hpp`
-- **right** (1 connections) — `src/core/Crossbar.hpp`
+- **frames** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **h** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **pcm** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **px** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **sx** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **sy** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **w** (1 connections) — `src/gui/VideoRecorder.hpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (3 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
+- `src/gui/VideoRecorder.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

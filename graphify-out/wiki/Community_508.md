@@ -1,50 +1,38 @@
 # Community 508
 
-> 13 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
-- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
-- **falconCpuIs040()** (6 connections) — `src/core/MachineType.hpp`
-- **.setFalconCpu()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.falcon040()** (5 connections) — `src/core/Bus.hpp`
-- **.falconCpuConfig_()** (5 connections) — `src/core/Machine.hpp`
-- **.setFalcon040()** (4 connections) — `src/core/Bus.hpp`
-- **.setFalconCpu()** (4 connections) — `src/core/Bus.hpp`
-- **Cpu68k::falconCpu()** (3 connections) — `src/core/Cpu68k.cpp`
-- **Dfb1** (1 connections) — `src/core/MachineType.hpp`
-- **Mc68030** (1 connections) — `src/core/MachineType.hpp`
-- **Mc68040** (1 connections) — `src/core/MachineType.hpp`
-- **Mc68LC040** (1 connections) — `src/core/MachineType.hpp`
+- **Wheel** (24 connections) — `src/gui/CodeWheel.cpp`
+- **array** (1 connections)
+- **map** (1 connections)
+- **tuple** (1 connections)
+- **answers** (1 connections) — `src/gui/CodeWheel.cpp`
+- **aspect** (1 connections) — `src/gui/CodeWheel.cpp`
+- **background** (1 connections) — `src/gui/CodeWheel.cpp`
+- **document** (1 connections) — `src/gui/CodeWheel.cpp`
+- **name** (1 connections) — `src/gui/CodeWheel.cpp`
+- **page** (1 connections) — `src/gui/CodeWheel.cpp`
+- **pages** (1 connections) — `src/gui/CodeWheel.cpp`
+- **rings** (1 connections) — `src/gui/CodeWheel.cpp`
+- **scan** (1 connections) — `src/gui/CodeWheel.cpp`
+- **window** (1 connections) — `src/gui/CodeWheel.cpp`
+- **windows** (1 connections) — `src/gui/CodeWheel.cpp`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (6 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 27](Community_27.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 454](Community_454.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
-- [Community 787](Community_787.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 304](Community_304.md) (8 shared connections)
+- [Community 701](Community_701.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
+- `src/gui/CodeWheel.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (59%)
-- INFERRED: 20 (41%)
+- EXTRACTED: 24 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

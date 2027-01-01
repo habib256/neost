@@ -1,6 +1,6 @@
 # Community 296
 
-> 38 nodes
+> 40 nodes
 
 ## Key Concepts
 
@@ -8,10 +8,12 @@
 - **Falcon et Combel** (7 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Lignes de 0 et 162 octets, STOP et états de réveil** (6 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Signaux du YM2149 sur STFM et STE** (4 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **.noteRamWrite()** (3 connections) — `src/core/Shifter.hpp`
 - **68000 sur STE** (3 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **DSP56001 et SSI** (2 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Mega STE et HWTST** (2 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Timer B et diagnostic Atari** (2 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **Écriture en RAM pendant la ligne** (2 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Accès RAM** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Archives et empreintes des programmes de ljbk** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Attente du MFP sur STFM** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
@@ -27,23 +29,23 @@
 - **Horloge du YM, quartz du Mega 2 et SC1224 d'après les manuels Atari** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **HSYNC manqué** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
 - **Intervalles doubles du STE** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
-- **La ligne de 14 octets et le classeur de 2013** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
-- **Longueurs de ligne de DrCoolZic et test haute résolution de Troed** (1 connections) — `docs/ATARI_FORUM_MESURES.md`
-- *... and 13 more nodes in this community*
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 855](Community_855.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 752](Community_752.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/ATARI_FORUM_MESURES.md`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 40 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

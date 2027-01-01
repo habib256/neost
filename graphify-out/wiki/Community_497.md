@@ -1,39 +1,36 @@
 # Community 497
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **run_linux.py** (15 connections) — `tools/run_linux.py`
-- **run_net()** (10 connections) — `tools/run_linux.py`
-- **run_ssh()** (8 connections) — `tools/run_linux.py`
-- **make_disk()** (7 connections) — `tools/run_linux.py`
-- **run_check()** (7 connections) — `tools/run_linux.py`
-- **run_gui()** (7 connections) — `tools/run_linux.py`
-- **pick_rom()** (6 connections) — `tools/run_linux.py`
-- **main()** (6 connections) — `tools/run_linux.py`
-- **Path** (4 connections)
-- **ssh_cmd()** (2 connections) — `tools/run_linux.py`
-- **CompletedProcess** (1 connections)
-- **root sans mot de passe (dropbear -B) : SSH_ASKPASS rend un mot de passe vide.** (1 connections) — `tools/run_linux.py`
-- **Headless, réseau : attend Dropbear, se connecte en SSH, lance uname (ou tourne…** (1 connections) — `tools/run_linux.py`
-- **linux/hd sur une image FAT16 (copie : linux/hd n'est jamais écrit), ataboot en…** (1 connections) — `tools/run_linux.py`
+- **Mode** (15 connections) — `src/core/M68kOperand.hpp`
+- **AbsL** (1 connections) — `src/core/M68kOperand.hpp`
+- **AbsW** (1 connections) — `src/core/M68kOperand.hpp`
+- **AddrReg** (1 connections) — `src/core/M68kOperand.hpp`
+- **DataReg** (1 connections) — `src/core/M68kOperand.hpp`
+- **Disp** (1 connections) — `src/core/M68kOperand.hpp`
+- **Imm** (1 connections) — `src/core/M68kOperand.hpp`
+- **Ind** (1 connections) — `src/core/M68kOperand.hpp`
+- **Index** (1 connections) — `src/core/M68kOperand.hpp`
+- **Other** (1 connections) — `src/core/M68kOperand.hpp`
+- **PcDisp** (1 connections) — `src/core/M68kOperand.hpp`
+- **PcIndex** (1 connections) — `src/core/M68kOperand.hpp`
+- **PostInc** (1 connections) — `src/core/M68kOperand.hpp`
+- **PreDec** (1 connections) — `src/core/M68kOperand.hpp`
+- **Target** (1 connections) — `src/core/M68kOperand.hpp`
 
 ## Relationships
 
-- [Community 614](Community_614.md) (7 shared connections)
-- [Community 125](Community_125.md) (5 shared connections)
-- [Community 37](Community_37.md) (4 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
-- [Community 549](Community_549.md) (2 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_linux.py`
+- `src/core/M68kOperand.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

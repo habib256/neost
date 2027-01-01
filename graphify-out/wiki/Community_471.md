@@ -1,45 +1,42 @@
 # Community 471
 
-> 20 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
-- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
-- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **DockLayout.cpp** (18 connections) — `src/gui/DockLayout.cpp`
+- **renderDockSpace()** (6 connections) — `src/gui/DockLayout.cpp`
+- **App** (6 connections)
+- **keepOffStScreen()** (5 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_WriteAll()** (4 connections) — `src/gui/DockLayout.cpp`
+- **ImGuiSettingsHandler** (4 connections)
+- **ImGuiContext** (4 connections)
+- **applyDockLayout()** (3 connections) — `src/gui/DockLayout.cpp`
+- **registerWindowSettings()** (3 connections) — `src/gui/DockLayout.cpp`
+- **rememberFrontTabs()** (3 connections) — `src/gui/DockLayout.cpp`
+- **restoreFrontTabs()** (3 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_ApplyAll()** (3 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_ReadLine()** (3 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_ReadOpen()** (3 connections) — `src/gui/DockLayout.cpp`
+- **ImGuiTextBuffer** (1 connections)
 
 ## Relationships
 
-- [Community 158](Community_158.md) (5 shared connections)
-- [Community 52](Community_52.md) (2 shared connections)
-- [Community 647](Community_647.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 670](Community_670.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 357](Community_357.md) (1 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_acsi_logic.cpp`
+- `src/gui/DockLayout.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 35 (83%)
+- INFERRED: 7 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

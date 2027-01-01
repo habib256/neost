@@ -1,32 +1,38 @@
 # Community 593
 
-> 9 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
-- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
-- **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
-- **string** (2 connections)
-- **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
-- **.~Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
-- **vector** (1 connections)
-- **path** (1 connections)
-- **dir** (1 connections) — `tests/state_lost_logic.cpp`
+- **Rig** (10 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **mfp_rx_overrun_logic.cpp** (6 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **Checks** (4 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **.clearPending()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **main()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **.equal()** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **count** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **failures** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **live** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **mfp** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **route** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **scheduler** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
 
 ## Relationships
 
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 52](Community_52.md) (2 shared connections)
 - [Community 899](Community_899.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/state_lost_logic.cpp`
+- `tests/mfp_rx_overrun_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

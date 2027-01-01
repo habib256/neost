@@ -1,56 +1,49 @@
 # Community 300
 
-> 22 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **CompDisks.cpp** (28 connections) — `src/io/CompDisks.cpp`
-- **string** (22 connections)
-- **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
-- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
-- **.find()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
-- **.load()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
-- **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
-- **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
-- **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
-- **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
-- **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
-- **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
-- **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
-- **readText()** (4 connections) — `src/io/CompDisks.cpp`
-- **LocalIndex** (1 connections)
+- **r9 — Accélérateurs 68040 et 68060 du Falcon030 : étude de faisabilité** (8 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **6. Côté machine NeoST** (6 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **2. TOS et ROM** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **7. Synthèse** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **1. Inventaire des cartes** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **3. Documents constructeurs et sources primaires** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **4. Ce que font les autres émulateurs** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **7.2 Scénarios — lots ordonnés (effort relatif = estimation, pas une mesure)** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **1.1 Cartes retenues** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **1.2 Cartes écartées** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **2.1 Firmware des cartes** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **2.2 EmuTOS @ `05285e510226c5ca4258376b8aed120cd02278a4` (2026-11-27), grade [C] (source de ROM)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **2.3 FreeMiNT @ `428c9f2f` (2026-12-03), grade [C]** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **2.4 Licences des paquets Motorola, grade [B] (notice d'origine reproduite)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **3.1 Motorola (téléchargés)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **3.2 Cartes** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **4.1 Hatari @ `36a8acf0` (cœur CPU = WinUAE embarqué, `src/cpu/`)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **4.2 MAME, WinUAE, Aranym, Musashi, Moira amont (lus par `gh api`)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **7.1 Ce qui est établi (avec source)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **7.3 Recommandation (estimation de l'auteur)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **7.4 Ce qui n'a pas pu être vérifié** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 
 ## Relationships
 
-- [Community 751](Community_751.md) (15 shared connections)
-- [Community 377](Community_377.md) (11 shared connections)
-- [Community 41](Community_41.md) (5 shared connections)
-- [Community 505](Community_505.md) (5 shared connections)
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 778](Community_778.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 391](Community_391.md) (2 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
-- `src/io/CompDisks.hpp`
-- `tests/selftest_logic.cpp`
+- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (81%)
-- INFERRED: 21 (19%)
+- EXTRACTED: 22 (76%)
+- INFERRED: 7 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,24 +1,28 @@
 # Community 865
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
-- **.LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
-- **.~LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
+- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
+- **encode()** (2 connections) — `src/io/Mc146818.hpp`
+- **encodeHour()** (2 connections) — `src/io/Mc146818.hpp`
+- **alarmMatches()** (1 connections) — `src/io/Mc146818.hpp`
+- **periodicTicks()** (1 connections) — `src/io/Mc146818.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 727](Community_727.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 533](Community_533.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/state_lost_logic.cpp`
+- `src/io/Mc146818.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

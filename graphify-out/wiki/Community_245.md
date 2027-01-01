@@ -1,56 +1,54 @@
 # Community 245
 
-> 20 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **TosInfo** (25 connections) — `src/core/TosChoice.hpp`
-- **tosRunsMachine()** (14 connections) — `src/core/TosChoice.cpp`
-- **drawRomsWindow()** (13 connections) — `src/gui/RomsWindow.cpp`
-- **readTosInfo()** (10 connections) — `src/core/TosChoice.cpp`
-- **chosen()** (7 connections) — `src/gui/RomsWindow.cpp`
-- **romMachines()** (6 connections) — `src/core/FirmwareCatalog.cpp`
-- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
-- **tosVersionRank()** (4 connections) — `src/core/TosChoice.cpp`
-- **firmwareRow()** (2 connections) — `src/gui/RomsWindow.cpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
-- **size_t** (1 connections)
-- **country** (1 connections) — `src/core/TosChoice.hpp`
-- **emuTos** (1 connections) — `src/core/TosChoice.hpp`
-- **ntsc** (1 connections) — `src/core/TosChoice.hpp`
-- **size** (1 connections) — `src/core/TosChoice.hpp`
-- **ver** (1 connections) — `src/core/TosChoice.hpp`
-- **App** (1 connections)
-- **ConfigUi** (1 connections)
+- **VideoRecorder** (36 connections) — `src/gui/VideoRecorder.hpp`
+- **.failed()** (4 connections) — `src/gui/VideoRecorder.hpp`
+- **.file()** (3 connections) — `src/gui/VideoRecorder.hpp`
+- **VideoRecorder::stop()** (3 connections) — `src/gui/VideoRecorder.cpp`
+- **.stop()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **.bytes()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **.repeated()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **.~VideoRecorder()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **string** (2 connections)
+- **.run()** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **atomic** (1 connections)
+- **condition_variable** (1 connections)
+- **deque** (1 connections)
+- **mutex** (1 connections)
+- **thread** (1 connections)
+- **base_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **den_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **framesDue_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **h_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **mutex_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **num_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **queue_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **quit_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **rate_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **samples_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 141](Community_141.md) (9 shared connections)
-- [Community 787](Community_787.md) (7 shared connections)
-- [Community 61](Community_61.md) (6 shared connections)
-- [Community 454](Community_454.md) (5 shared connections)
-- [Community 226](Community_226.md) (5 shared connections)
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 434](Community_434.md) (2 shared connections)
-- [Community 177](Community_177.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 663](Community_663.md) (1 shared connections)
+- [Community 541](Community_541.md) (8 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 882](Community_882.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 776](Community_776.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/FirmwareCatalog.cpp`
-- `src/core/TosChoice.cpp`
-- `src/core/TosChoice.hpp`
-- `src/gui/RomsWindow.cpp`
+- `src/gui/VideoRecorder.cpp`
+- `src/gui/VideoRecorder.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (71%)
-- INFERRED: 21 (29%)
+- EXTRACTED: 40 (89%)
+- INFERRED: 5 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

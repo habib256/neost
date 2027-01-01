@@ -1,32 +1,38 @@
 # Community 684
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **testFdcTrackIdLocation()** (6 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **trackImage()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.equal()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Then** (13 connections) — `src/gui/App.hpp`
+- **workstationHold()** (8 connections) — `src/gui/WorkstationSession.cpp`
+- **logText()** (3 connections) — `src/gui/WorkstationSession.cpp`
+- **questionText()** (3 connections) — `src/gui/WorkstationSession.cpp`
+- **function** (1 connections)
+- **Apply** (1 connections) — `src/gui/App.hpp`
+- **Model** (1 connections) — `src/gui/App.hpp`
+- **None** (1 connections) — `src/gui/App.hpp`
+- **Quit** (1 connections) — `src/gui/App.hpp`
+- **Rom** (1 connections) — `src/gui/App.hpp`
+- **State** (1 connections) — `src/gui/App.hpp`
+- **Stay** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 587](Community_587.md) (1 shared connections)
+- [Community 129](Community_129.md) (7 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_track_id_location_logic.cpp`
+- `src/gui/App.hpp`
+- `src/gui/WorkstationSession.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 20 (87%)
+- INFERRED: 3 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

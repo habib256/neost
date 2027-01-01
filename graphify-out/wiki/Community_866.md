@@ -1,25 +1,29 @@
 # Community 866
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **root()** (5 connections) — `tests/TestTemp.hpp`
-- **error_code** (1 connections)
-- **path** (1 connections)
+- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
+- **.sel()** (4 connections) — `src/io/StePads.hpp`
+- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
+- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
+- **.stickData()** (2 connections) — `src/io/StePads.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 106](Community_106.md) (5 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 855](Community_855.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/TestTemp.hpp`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (82%)
+- INFERRED: 2 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

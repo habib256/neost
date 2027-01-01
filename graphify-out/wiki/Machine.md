@@ -1,12 +1,13 @@
 # Machine
 
-> God node · 391 connections · `src/core/Machine.hpp`
+> God node · 436 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
 ## Connections by Relation
 
 ### contains
+- Machine.hpp `EXTRACTED`
 - Machine.hpp `EXTRACTED`
 - HostInput `EXTRACTED`
 - SessionConfig `EXTRACTED`
@@ -53,12 +54,12 @@
 - Machine::wireCrossbar() `EXTRACTED`
 - .mouseEvent() `EXTRACTED`
 - .loadStateBody_() `EXTRACTED`
-- .runFrame() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
 - .loadStateWithMedia() `EXTRACTED`
+- .runFrame() `EXTRACTED`
 - .appendMediaState_() `EXTRACTED`
 - .keyEvent() `EXTRACTED`
-- *…and 180 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 213 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - appInit() `INFERRED`
@@ -79,9 +80,9 @@
 - adoptStateMachine() `INFERRED`
 - beginDraw() `INFERRED`
 - string `EXTRACTED`
+- FalconAudio `EXTRACTED`
 - testHostileStates() `INFERRED`
-- testDataCycle030() `INFERRED`
-- *…and 78 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 89 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

@@ -1,61 +1,62 @@
 # Community 170
 
-> 34 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
-- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
-- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
-- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
-- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
-- **.fromId()** (8 connections) — `src/io/PortDevices.hpp`
-- **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
-- **.portFromId()** (7 connections) — `src/io/PortDevices.hpp`
-- **string** (7 connections)
-- **cartKeyFromId()** (5 connections) — `src/io/DongleTable.cpp`
-- **ki()** (5 connections) — `src/io/DongleTable.cpp`
-- **lower()** (5 connections) — `src/io/DongleTable.cpp`
-- **matchDongleRules()** (5 connections) — `src/io/DongleTable.cpp`
-- **cartKeyId()** (4 connections) — `src/io/DongleTable.cpp`
-- **cartKeyLabel()** (4 connections) — `src/io/DongleTable.cpp`
-- **trim()** (4 connections) — `src/io/DongleTable.cpp`
-- **Model** (4 connections)
-- **KeyEntry** (3 connections) — `src/io/DongleTable.cpp`
-- **vector** (2 connections)
-- **Device** (2 connections)
-- **Model** (2 connections)
-- **defaultDongleTable()** (1 connections) — `src/io/DongleTable.cpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **cart** (1 connections) — `src/io/DongleTable.hpp`
-- *... and 9 more nodes in this community*
+- **run_steem.py** (35 connections) — `tools/run_steem.py`
+- **steem()** (15 connections) — `tools/run_steem.py`
+- **main()** (11 connections) — `tools/run_steem.py`
+- **probe()** (9 connections) — `tools/run_steem.py`
+- **dismiss_dialogs()** (8 connections) — `tools/run_steem.py`
+- **scan()** (7 connections) — `tools/run_steem.py`
+- **windows_report()** (7 connections) — `tools/run_steem.py`
+- **hatari()** (6 connections) — `tools/run_steem.py`
+- **signature()** (6 connections) — `tools/steem_timing.py`
+- **bars_program()** (5 connections) — `tools/run_libretro.py`
+- **neost()** (5 connections) — `tools/run_steem.py`
+- **report_timing()** (5 connections) — `tools/run_steem.py`
+- **watchdog()** (5 connections) — `tools/run_steem.py`
+- **compare()** (4 connections) — `tools/run_steem.py`
+- **signature()** (4 connections) — `tools/run_steem.py`
+- **steem_capture()** (4 connections) — `tools/run_steem.py`
+- **child()** (4 connections) — `tools/run_steem.py`
+- **top()** (4 connections) — `tools/run_steem.py`
+- **compare()** (4 connections) — `tools/steem_timing.py`
+- **.test_steem_rejects_wrong_palette_and_blank()** (3 connections) — `tools/check_compare_titles.py`
+- **text()** (3 connections) — `tools/run_steem.py`
+- **rom_for()** (3 connections) — `tools/run_steem.py`
+- **text()** (3 connections) — `tools/run_steem.py`
+- **loop()** (2 connections) — `tools/run_steem.py`
+- **child()** (2 connections) — `tools/run_steem.py`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 290](Community_290.md) (11 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 676](Community_676.md) (1 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
-- [Community 259](Community_259.md) (1 shared connections)
-- [Community 778](Community_778.md) (1 shared connections)
+- [Community 24](Community_24.md) (9 shared connections)
+- [Community 172](Community_172.md) (8 shared connections)
+- [Community 252](Community_252.md) (7 shared connections)
+- [Community 145](Community_145.md) (4 shared connections)
+- [Community 96](Community_96.md) (3 shared connections)
+- [Community 125](Community_125.md) (3 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 614](Community_614.md) (2 shared connections)
+- [Community 189](Community_189.md) (2 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
+- [Community 735](Community_735.md) (2 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/DongleTable.cpp`
-- `src/io/DongleTable.hpp`
-- `src/io/PortDevices.hpp`
+- `tools/check_compare_titles.py`
+- `tools/run_libretro.py`
+- `tools/run_steem.py`
+- `tools/steem_timing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 84 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 103 (90%)
+- INFERRED: 11 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

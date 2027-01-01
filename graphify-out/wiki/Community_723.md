@@ -1,31 +1,36 @@
 # Community 723
 
-> 6 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **HeatPause** (5 connections) — `src/core/Bus.hpp`
-- **.heatSink()** (5 connections) — `src/core/Bus.hpp`
-- **.HeatPause()** (2 connections) — `src/core/Bus.hpp`
-- **HeatMap** (2 connections)
-- **.~HeatPause()** (1 connections) — `src/core/Bus.hpp`
-- **saved** (1 connections) — `src/core/Bus.hpp`
+- **fpu_decimal_oracle.cpp** (14 connections) — `tests/fpu_decimal_oracle.cpp`
+- **check()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **main()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **packedOutput()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **raw()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **oracleStatus()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
+- **packedInput()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
+- **flags()** (4 connections) — `tests/fpu_decimal_oracle.cpp`
+- **random64()** (2 connections) — `tests/fpu_decimal_oracle.cpp`
+- **softfloat** (1 connections)
 
 ## Relationships
 
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 104](Community_104.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
+- `tests/fpu_decimal_oracle.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (73%)
-- INFERRED: 3 (27%)
+- EXTRACTED: 32 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

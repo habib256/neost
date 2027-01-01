@@ -1,26 +1,31 @@
 # Community 843
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **retro_fastforwarding_override** (5 connections) — `src/libretro/libretro.h`
-- **fastforward** (1 connections) — `src/libretro/libretro.h`
-- **inhibit_toggle** (1 connections) — `src/libretro/libretro.h`
-- **notification** (1 connections) — `src/libretro/libretro.h`
-- **ratio** (1 connections) — `src/libretro/libretro.h`
+- **retro_log_level** (8 connections) — `src/libretro/libretro.h`
+- **osdAllows()** (2 connections) — `src/libretro/PlayerOptions.cpp`
+- **RETRO_LOG_DEBUG** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_LOG_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_LOG_ERROR** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_LOG_INFO** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_LOG_WARN** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
 - [Community 83](Community_83.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
+- `src/libretro/PlayerOptions.cpp`
 - `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -4,15 +4,15 @@
 
 ## Key Concepts
 
-- **FalconNvram** (40 connections) — `src/io/FalconNvram.hpp`
+- **FalconNvram** (46 connections) — `src/io/FalconNvram.hpp`
 - **FalconNvram.cpp** (27 connections) — `src/io/FalconNvram.cpp`
 - **testFalconNvram()** (19 connections) — `tests/falcon_nvram_logic.cpp`
 - **.write()** (11 connections) — `src/io/FalconNvram.hpp`
+- **.resetFalconIo()** (10 connections) — `src/core/Bus.hpp`
 - **.daylightSaving()** (10 connections) — `src/io/FalconNvram.hpp`
 - **.read()** (8 connections) — `src/io/FalconNvram.hpp`
 - **.internal()** (7 connections) — `src/io/FalconNvram.hpp`
 - **.userCopy()** (7 connections) — `src/io/FalconNvram.hpp`
-- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
 - **Rtc** (7 connections)
 - **.catchUp()** (6 connections) — `src/io/FalconNvram.hpp`
 - **.setInternal()** (6 connections) — `src/io/FalconNvram.hpp`
@@ -24,41 +24,40 @@
 - **daysFromCivil()** (4 connections) — `src/io/FalconNvram.cpp`
 - **fromLinear()** (4 connections) — `src/io/FalconNvram.cpp`
 - **linearSecond()** (4 connections) — `src/io/FalconNvram.cpp`
-- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
 - **FalconNvram::batteryImage()** (3 connections) — `src/io/FalconNvram.cpp`
 - **FalconNvram::factoryImage()** (3 connections) — `src/io/FalconNvram.cpp`
 - **FalconNvram::running()** (3 connections) — `src/io/FalconNvram.cpp`
 - **.select()** (3 connections) — `src/io/FalconNvram.hpp`
+- **.secondCycles()** (3 connections) — `src/io/Rtc.hpp`
 - *... and 33 more nodes in this community*
 
 ## Relationships
 
 - [Community 283](Community_283.md) (11 shared connections)
-- [Community 14](Community_14.md) (7 shared connections)
-- [Community 899](Community_899.md) (6 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
 - [Community 292](Community_292.md) (4 shared connections)
+- [Community 727](Community_727.md) (3 shared connections)
+- [Community 855](Community_855.md) (3 shared connections)
 - [Community 20](Community_20.md) (3 shared connections)
 - [Community 505](Community_505.md) (3 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 895](Community_895.md) (2 shared connections)
-- [Community 124](Community_124.md) (2 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
-- [Community 166](Community_166.md) (1 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
+- [Community 200](Community_200.md) (2 shared connections)
+- [Community 676](Community_676.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/Bus.hpp`
 - `src/io/FalconNvram.cpp`
 - `src/io/FalconNvram.hpp`
-- `src/io/Mc146818.hpp`
 - `src/io/Rtc.hpp`
 - `tests/falcon_nvram_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 111 (74%)
-- INFERRED: 39 (26%)
+- EXTRACTED: 111 (71%)
+- INFERRED: 45 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

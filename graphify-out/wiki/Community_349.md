@@ -1,48 +1,50 @@
 # Community 349
 
-> 17 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Ne2000.cpp** (38 connections) — `src/io/Ne2000.cpp`
-- **.readReg()** (7 connections) — `src/io/Ne2000.hpp`
-- **.writeReg()** (7 connections) — `src/io/Ne2000.hpp`
-- **.page0Write()** (4 connections) — `src/io/Ne2000.hpp`
-- **.page3Write()** (4 connections) — `src/io/Ne2000.hpp`
-- **.cartRead()** (3 connections) — `src/io/Ne2000.hpp`
-- **.loadConfig()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page1Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page1Write()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page3Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::powerUpConfig()** (3 connections) — `src/io/Ne2000.cpp`
-- **.remoteDmaReadByte()** (2 connections) — `src/io/Ne2000.hpp`
-- **.transmit()** (2 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::advanceRemoteDma()** (2 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::loadConfig()** (2 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::loadProm()** (2 connections) — `src/io/Ne2000.cpp`
+- **WorkstationBoot** (22 connections) — `src/WorkstationBoot.hpp`
+- **workstationAfterFrame()** (11 connections) — `src/gui/WorkstationSession.cpp`
+- **drawBootBanner()** (8 connections) — `src/gui/WorkstationSession.cpp`
+- **.booting()** (5 connections) — `src/WorkstationBoot.hpp`
+- **since()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **workstationFastPacing()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **.onFrame()** (3 connections) — `src/WorkstationBoot.hpp`
+- **.step()** (3 connections) — `src/WorkstationBoot.hpp`
+- **stepLabel()** (3 connections) — `src/gui/WorkstationSession.cpp`
+- **.frames()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.remember()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.seconds()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.start()** (2 connections) — `src/WorkstationBoot.hpp`
+- **time_point** (1 connections)
+- **kGuardSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **kQuietSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **kSteps** (1 connections) — `src/WorkstationBoot.hpp`
+- **last_** (1 connections) — `src/WorkstationBoot.hpp`
+- **lastIde_** (1 connections) — `src/WorkstationBoot.hpp`
+- **quiet_** (1 connections) — `src/WorkstationBoot.hpp`
 
 ## Relationships
 
-- [Community 89](Community_89.md) (16 shared connections)
-- [Community 381](Community_381.md) (14 shared connections)
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 709](Community_709.md) (3 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 129](Community_129.md) (10 shared connections)
+- [Community 354](Community_354.md) (5 shared connections)
+- [Community 783](Community_783.md) (3 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
+- [Community 738](Community_738.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/io/Ne2000.hpp`
+- `src/WorkstationBoot.hpp`
+- `src/gui/WorkstationSession.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (81%)
-- INFERRED: 13 (19%)
+- EXTRACTED: 39 (75%)
+- INFERRED: 13 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

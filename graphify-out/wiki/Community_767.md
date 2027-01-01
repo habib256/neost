@@ -1,29 +1,31 @@
 # Community 767
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **CustomW** (8 connections) — `src/io/Ikbd.hpp`
-- **CW_AS** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_BOOT** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_DRAGONNELS** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_FROGGIES** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_IGNORE** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_NONE** (1 connections) — `src/io/Ikbd.hpp`
+- **RegionSpan** (11 connections) — `src/core/HeatMapView.hpp`
+- **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
+- **base** (1 connections) — `src/core/HeatMapView.hpp`
+- **base2** (1 connections) — `src/core/HeatMapView.hpp`
+- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **data** (1 connections) — `src/core/HeatMapView.hpp`
+- **dataBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **half** (1 connections) — `src/core/HeatMapView.hpp`
+- **window** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 636](Community_636.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

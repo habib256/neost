@@ -1,6 +1,6 @@
 # Community 114
 
-> 60 nodes
+> 65 nodes
 
 ## Key Concepts
 
@@ -21,7 +21,6 @@
 - **testDspLink()** (10 connections) — `tests/crossbar_logic.cpp`
 - **testSsiEightSlots()** (10 connections) — `tests/crossbar_logic.cpp`
 - **DSP56001 dans la machine** (10 connections) — `docs/FALCON_BRINGUP.md`
-- **Machine::syncDsp()** (9 connections) — `src/core/Machine.cpp`
 - **jmp()** (9 connections) — `tests/crossbar_logic.cpp`
 - **movepImm()** (9 connections) — `tests/crossbar_logic.cpp`
 - **testSsiDisabledSlot()** (9 connections) — `tests/crossbar_logic.cpp`
@@ -29,22 +28,23 @@
 - **movepReg()** (8 connections) — `tests/crossbar_logic.cpp`
 - **testRates()** (8 connections) — `tests/crossbar_logic.cpp`
 - **8. DSP56001 : coût hôte du rattrapage et de l'interpréteur (Sonolumineszenz, 2026-12-10)** (8 connections) — `docs/PERFORMANCE.md`
-- *... and 35 more nodes in this community*
+- **testSerialize()** (7 connections) — `tests/crossbar_logic.cpp`
+- *... and 40 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (40 shared connections)
-- [Community 899](Community_899.md) (10 shared connections)
-- [Community 133](Community_133.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 647](Community_647.md) (6 shared connections)
-- [Community 131](Community_131.md) (5 shared connections)
-- [Community 7](Community_7.md) (5 shared connections)
+- [Community 163](Community_163.md) (38 shared connections)
+- [Community 133](Community_133.md) (14 shared connections)
+- [Community 899](Community_899.md) (8 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
 - [Community 505](Community_505.md) (4 shared connections)
+- [Community 131](Community_131.md) (3 shared connections)
 - [Community 799](Community_799.md) (3 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
-- [Community 293](Community_293.md) (3 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
+- [Community 518](Community_518.md) (3 shared connections)
+- [Community 727](Community_727.md) (3 shared connections)
+- [Community 77](Community_77.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
 
 ## Source Files
 
@@ -54,7 +54,7 @@
 - `docs/archive/CHANGELOG_0.7.md`
 - `docs/archive/PERFORMANCE_SONOLUMINESZENZ_2026-12.md`
 - `src/core/Cpu68k.hpp`
-- `src/core/Machine.cpp`
+- `src/core/Crossbar.hpp`
 - `src/core/Machine.hpp`
 - `src/io/Dsp56001.hpp`
 - `tests/crossbar_logic.cpp`
@@ -62,8 +62,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 161 (55%)
-- INFERRED: 130 (45%)
+- EXTRACTED: 163 (56%)
+- INFERRED: 126 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

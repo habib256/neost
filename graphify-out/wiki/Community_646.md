@@ -1,12 +1,13 @@
 # Community 646
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
 - **printerApply()** (8 connections) — `src/gui/PrinterWindow.cpp`
 - **.pagePrinter()** (4 connections) — `src/core/Machine.hpp`
+- **.printerModel()** (4 connections) — `src/core/Machine.hpp`
 - **printerPagesDefaultDir()** (4 connections) — `src/gui/PrinterWindow.cpp`
 - **.printerPagesDir()** (3 connections) — `src/core/Machine.hpp`
 - **App** (3 connections)
@@ -15,10 +16,9 @@
 
 ## Relationships
 
-- [Community 41](Community_41.md) (3 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
 - [Community 67](Community_67.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
 - [Community 115](Community_115.md) (1 shared connections)
 - [Community 495](Community_495.md) (1 shared connections)
 - [Community 98](Community_98.md) (1 shared connections)
@@ -30,8 +30,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 16 (67%)
-- INFERRED: 8 (33%)
+- EXTRACTED: 18 (67%)
+- INFERRED: 9 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

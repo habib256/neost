@@ -1,33 +1,33 @@
 # Community 747
 
-> 5 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **3. Les optimisations, et ce qu'elles paient** (13 connections) — `docs/PERFORMANCE.md`
-- **3.5 `busDiag` — un diagnostic éteint qui coûtait à chaque accès bus** (2 connections) — `docs/PERFORMANCE.md`
-- **3.3 `busFaultN` — sortie anticipée pour la RAM ordinaire** (1 connections) — `docs/PERFORMANCE.md`
-- **3.4 Shifter — deux tables au lieu de deux boucles** (1 connections) — `docs/PERFORMANCE.md`
-- **3.6 Shifter — la ligne ordinaire, par segments** (1 connections) — `docs/PERFORMANCE.md`
+- **Banc CPU + GSTMCU — ce que le 68000 voit du faisceau** (8 connections) — `docs/STCPU_BENCH.md`
+- **Sonde d'entrée VBL : ce que l'audit a établi** (3 connections) — `docs/STCPU_BENCH.md`
+- **Compteur vidéo et prise d'interruption : verdicts** (2 connections) — `docs/STCPU_BENCH.md`
+- **Contre-épreuves séparées** (1 connections) — `docs/STCPU_BENCH.md`
+- **Le pixel : une écriture du CPU, la trame qui sort** (1 connections) — `docs/STCPU_BENCH.md`
+- **Limites : ST, Mega STE, MFP** (1 connections) — `docs/STCPU_BENCH.md`
+- **Pièces du banc CPU + GSTMCU** (1 connections) — `docs/STCPU_BENCH.md`
+- **Pourquoi dater les lectures du compteur vidéo** (1 connections) — `docs/STCPU_BENCH.md`
+- **Sources relues** (1 connections) — `docs/STCPU_BENCH.md`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 647](Community_647.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
-- [Community 242](Community_242.md) (1 shared connections)
-- [Community 542](Community_542.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/PERFORMANCE.md`
+- `docs/STCPU_BENCH.md`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (57%)
-- INFERRED: 6 (43%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

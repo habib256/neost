@@ -1,14 +1,15 @@
 # Community 78
 
-> 39 nodes
+> 48 nodes
 
 ## Key Concepts
 
 - **ipf_image_logic.cpp** (29 connections) — `tests/ipf_image_logic.cpp`
-- **IpfImage.hpp** (13 connections) — `src/io/IpfImage.hpp`
+- **IpfImage.hpp** (14 connections) — `src/io/IpfImage.hpp`
 - **testIpfImage()** (12 connections) — `tests/ipf_image_logic.cpp`
 - **Stream** (11 connections) — `tests/ipf_image_logic.cpp`
 - **Kind** (10 connections) — `tests/ipf_image_logic.cpp`
+- **Info** (9 connections) — `src/io/IpfImage.hpp`
 - **buildCtr()** (8 connections) — `tests/ipf_image_logic.cpp`
 - **vector** (8 connections)
 - **be32()** (7 connections) — `tests/ipf_image_logic.cpp`
@@ -28,23 +29,22 @@
 - **.sync3()** (2 connections) — `tests/ipf_image_logic.cpp`
 - **main()** (2 connections) — `tests/ipf_image_logic.cpp`
 - **.fill()** (1 connections) — `tests/ipf_image_logic.cpp`
-- **size_t** (1 connections)
-- *... and 14 more nodes in this community*
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 899](Community_899.md) (14 shared connections)
+- [Community 899](Community_899.md) (12 shared connections)
 - [Community 426](Community_426.md) (3 shared connections)
 - [Community 505](Community_505.md) (3 shared connections)
 - [Community 67](Community_67.md) (3 shared connections)
 - [Community 470](Community_470.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 727](Community_727.md) (2 shared connections)
+- [Community 661](Community_661.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
 - [Community 610](Community_610.md) (1 shared connections)
+- [Community 166](Community_166.md) (1 shared connections)
 - [Community 122](Community_122.md) (1 shared connections)
-- [Community 444](Community_444.md) (1 shared connections)
 - [Community 695](Community_695.md) (1 shared connections)
-- [Community 267](Community_267.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 101 (98%)
+- EXTRACTED: 110 (98%)
 - INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 

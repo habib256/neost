@@ -1,78 +1,78 @@
 # Community 24
 
-> 171 nodes
+> 269 nodes
 
 ## Key Concepts
 
+- **subprocess** (318 connections)
+- **tempfile** (254 connections)
 - **sys** (211 connections)
 - **pathlib** (192 connections)
-- **zipfile** (61 connections)
 - **check_compare_titles.py** (33 connections) — `tools/check_compare_titles.py`
 - **io** (33 connections)
-- **run_cyprian_blitter.py** (27 connections) — `tools/run_cyprian_blitter.py`
+- **compare_sound.py** (27 connections) — `tools/compare_sound.py`
 - **test_timing_oracle.py** (23 connections) — `tools/test_timing_oracle.py`
-- **run_gembench.py** (19 connections) — `tools/run_gembench.py`
+- **collections** (20 connections)
+- **run_tt_boot.py** (19 connections) — `tools/run_tt_boot.py`
 - **contextlib** (19 connections)
-- **run_coremark.py** (17 connections) — `tools/run_coremark.py`
-- **FetchCases** (16 connections) — `tools/check_fetch_disk.py`
 - **check_shell_tools.py** (16 connections) — `tools/check_shell_tools.py`
 - **check_suite_result.py** (16 connections) — `tools/check_suite_result.py`
-- **fetch_disk.py** (16 connections) — `tools/fetch_disk.py`
+- **run_previous_states.py** (16 connections) — `tools/run_previous_states.py`
+- **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
+- **stat** (16 connections)
 - **unittest** (16 connections)
 - **check_fetch_disk.py** (15 connections) — `tools/check_fetch_disk.py`
 - **check_ljbk_lines.py** (15 connections) — `tools/check_ljbk_lines.py`
-- **run_nova.py** (15 connections) — `tools/run_nova.py`
-- **run_nembench.py** (14 connections) — `tools/run_nembench.py`
+- **regle.py** (15 connections) — `tools/paint512/regle.py`
+- **run_cyclebench.py** (15 connections) — `tools/run_cyclebench.py`
+- **run_linux.py** (15 connections) — `tools/run_linux.py`
+- **compare()** (14 connections) — `tools/compare_sound.py`
+- **import_demozoo.py** (14 connections) — `tools/import_demozoo.py`
 - **parse_p6()** (13 connections) — `tools/check_ppm_nonuniform.py`
-- **check_atari_legend.py** (13 connections) — `tools/check_atari_legend.py`
-- **fetch_etalons.py** (13 connections) — `tools/fetch_etalons.py`
-- **check_cyclebench.py** (12 connections) — `tools/check_cyclebench.py`
-- **check_demozoo.py** (12 connections) — `tools/check_demozoo.py`
-- **check_floppy_dats.py** (12 connections) — `tools/check_floppy_dats.py`
-- *... and 146 more nodes in this community*
+- *... and 244 more nodes in this community*
 
 ## Relationships
 
-- [Community 415](Community_415.md) (96 shared connections)
-- [Community 614](Community_614.md) (87 shared connections)
-- [Community 125](Community_125.md) (65 shared connections)
-- [Community 735](Community_735.md) (49 shared connections)
-- [Community 565](Community_565.md) (41 shared connections)
-- [Community 549](Community_549.md) (39 shared connections)
-- [Community 37](Community_37.md) (36 shared connections)
-- [Community 327](Community_327.md) (24 shared connections)
-- [Community 435](Community_435.md) (19 shared connections)
-- [Community 145](Community_145.md) (17 shared connections)
-- [Community 268](Community_268.md) (16 shared connections)
-- [Community 204](Community_204.md) (12 shared connections)
+- [Community 614](Community_614.md) (132 shared connections)
+- [Community 735](Community_735.md) (108 shared connections)
+- [Community 415](Community_415.md) (92 shared connections)
+- [Community 96](Community_96.md) (74 shared connections)
+- [Community 565](Community_565.md) (70 shared connections)
+- [Community 125](Community_125.md) (68 shared connections)
+- [Community 37](Community_37.md) (63 shared connections)
+- [Community 32](Community_32.md) (60 shared connections)
+- [Community 86](Community_86.md) (50 shared connections)
+- [Community 204](Community_204.md) (36 shared connections)
+- [Community 549](Community_549.md) (29 shared connections)
+- [Community 435](Community_435.md) (29 shared connections)
 
 ## Source Files
 
 - `linux/src/ataboot/patch_ataboot.py`
 - `linux/src/mkinitrd.py`
 - `tools/audit_citations.py`
+- `tools/build_web_ocean.py`
 - `tools/check_atari_legend.py`
 - `tools/check_compare_titles.py`
 - `tools/check_cyclebench.py`
 - `tools/check_demozoo.py`
+- `tools/check_disk_assets.py`
 - `tools/check_doc_anchors.py`
 - `tools/check_fetch_disk.py`
 - `tools/check_floppy_dats.py`
+- `tools/check_fmovecr_oracle.py`
+- `tools/check_frame_grid.py`
+- `tools/check_game_replays.py`
 - `tools/check_gemdos_ab.py`
+- `tools/check_gui_captures.py`
 - `tools/check_hd_image.py`
+- `tools/check_hog_park.py`
 - `tools/check_ljbk_lines.py`
-- `tools/check_ljbk_mmuupd.py`
-- `tools/check_perfbench.py`
-- `tools/check_ppm_nonuniform.py`
-- `tools/check_shell_tools.py`
-- `tools/check_spec512_verdicts.py`
-- `tools/check_suite_result.py`
-- `tools/fetch_disk.py`
 
 ## Audit Trail
 
-- EXTRACTED: 995 (100%)
-- INFERRED: 5 (0%)
+- EXTRACTED: 1734 (99%)
+- INFERRED: 10 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

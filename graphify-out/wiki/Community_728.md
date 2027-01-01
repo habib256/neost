@@ -1,27 +1,32 @@
 # Community 728
 
-> 6 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **CustomR** (6 connections) — `src/io/Ikbd.hpp`
-- **CR_AS_COLOR** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_AS_MONO** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_NONE** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_TRANSB2** (1 connections) — `src/io/Ikbd.hpp`
+- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
+- **epoch** (1 connections) — `src/core/Cpu68k.cpp`
+- **kLenSlots** (1 connections) — `src/core/Cpu68k.cpp`
+- **len** (1 connections) — `src/core/Cpu68k.cpp`
+- **pc** (1 connections) — `src/core/Cpu68k.cpp`
+- **pending** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotExt** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotLen** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotOp** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotPc** (1 connections) — `src/core/Cpu68k.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

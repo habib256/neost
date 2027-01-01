@@ -1,25 +1,27 @@
 # Community 876
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_live_media_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **count** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **Cycle** (7 connections) — `tools/combel_sim.cpp`
+- **clocks** (1 connections) — `tools/combel_sim.cpp`
+- **data** (1 connections) — `tools/combel_sim.cpp`
+- **ended** (1 connections) — `tools/combel_sim.cpp`
+- **fault** (1 connections) — `tools/combel_sim.cpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 219](Community_219.md) (2 shared connections)
+- [Community 778](Community_778.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_live_media_logic.cpp`
+- `tools/combel_sim.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

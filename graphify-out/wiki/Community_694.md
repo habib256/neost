@@ -1,48 +1,36 @@
 # Community 694
 
-> 25 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **File** (20 connections) — `src/io/GemdosContent.hpp`
-- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
-- **.operator==()** (1 connections) — `src/io/GemdosContent.hpp`
-- **deque** (1 connections)
-- **unordered_set** (1 connections)
-- **vector** (1 connections)
-- **File** (1 connections)
-- **anyDirty** (1 connections) — `src/io/GemdosContent.hpp`
-- **blocks** (1 connections) — `src/io/GemdosContent.hpp`
-- **dirty** (1 connections) — `src/io/GemdosContent.hpp`
-- **known** (1 connections) — `src/io/GemdosContent.hpp`
-- **last** (1 connections) — `src/io/GemdosContent.hpp`
-- **meta** (1 connections) — `src/io/GemdosContent.hpp`
-- **noticed** (1 connections) — `src/io/GemdosContent.hpp`
-- **order** (1 connections) — `src/io/GemdosContent.hpp`
-- **seen** (1 connections) — `src/io/GemdosContent.hpp`
-- **size** (1 connections) — `src/io/GemdosContent.hpp`
-- **sum** (1 connections) — `src/io/GemdosContent.hpp`
-- **used** (1 connections) — `src/io/GemdosContent.hpp`
-- **ctime** (1 connections) — `src/io/GemdosContent.hpp`
-- **dev** (1 connections) — `src/io/GemdosContent.hpp`
-- **ino** (1 connections) — `src/io/GemdosContent.hpp`
-- **mtime** (1 connections) — `src/io/GemdosContent.hpp`
-- **ok** (1 connections) — `src/io/GemdosContent.hpp`
-- **size** (1 connections) — `src/io/GemdosContent.hpp`
+- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
+- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
+- **headless_failed()** (6 connections) — `tools/run_hatari_suite.py`
+- **run_case()** (6 connections) — `tools/run_hatari_suite.py`
+- **run_console_case()** (6 connections) — `tools/run_hatari_suite.py`
+- **run_serial_case()** (6 connections) — `tools/run_hatari_suite.py`
+- **main()** (4 connections) — `tools/run_hatari_suite.py`
+- **expected_lines()** (3 connections) — `tools/run_hatari_suite.py`
+- **CompletedProcess** (2 connections)
+- **Path** (2 connections)
+- **Le headless a-t-il échoué ? Son code de sortie était ignoré : une capture…** (1 connections) — `tools/run_hatari_suite.py`
+- **serial/ : le programme émet sur son port, l'octet qui sort doit égaler…** (1 connections) — `tools/run_hatari_suite.py`
 
 ## Relationships
 
-- [Community 711](Community_711.md) (4 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 24](Community_24.md) (8 shared connections)
+- [Community 735](Community_735.md) (2 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `tools/run_hatari_suite.py`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 35 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

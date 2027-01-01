@@ -4,29 +4,30 @@
 
 ## Key Concepts
 
-- **Legends** (11 connections) — `src/gui/KeyboardWindow.cpp`
-- **array** (1 connections)
+- **KryoFlux.cpp** (11 connections) — `src/io/KryoFlux.cpp`
+- **appendTrack()** (5 connections) — `src/io/KryoFlux.cpp`
+- **load()** (5 connections) — `src/io/KryoFlux.cpp`
+- **isFirstTrack()** (4 connections) — `src/io/KryoFlux.cpp`
+- **put()** (4 connections) — `src/io/KryoFlux.cpp`
+- **Bytes** (4 connections) — `src/io/KryoFlux.cpp`
+- **firstTrack()** (3 connections) — `src/io/KryoFlux.cpp`
+- **string** (3 connections)
+- **le32()** (2 connections) — `src/io/KryoFlux.cpp`
 - **size_t** (1 connections)
-- **vector** (1 connections)
-- **active** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **header** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **keys** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **next** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **romSize** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **sets** (1 connections) — `src/gui/KeyboardWindow.cpp`
 
 ## Relationships
 
-- [Community 226](Community_226.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 166](Community_166.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/KeyboardWindow.cpp`
+- `src/io/KryoFlux.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 23 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

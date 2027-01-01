@@ -38,13 +38,13 @@
 - [Community 385](Community_385.md) (8 shared connections)
 - [Community 733](Community_733.md) (4 shared connections)
 - [Community 456](Community_456.md) (4 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
+- [Community 727](Community_727.md) (3 shared connections)
 - [Community 786](Community_786.md) (3 shared connections)
 - [Community 899](Community_899.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
 - [Community 606](Community_606.md) (1 shared connections)
 - [Community 395](Community_395.md) (1 shared connections)
 - [Community 505](Community_505.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 

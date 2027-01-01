@@ -1,13 +1,13 @@
 # Community 81
 
-> 42 nodes
+> 44 nodes
 
 ## Key Concepts
 
-- **Nova** (28 connections) — `src/io/Nova.hpp`
+- **Nova** (31 connections) — `src/io/Nova.hpp`
 - **Nova.cpp** (23 connections) — `src/io/Nova.cpp`
 - **Geometry** (11 connections) — `src/io/Nova.hpp`
-- **.setNovaEnabled()** (8 connections) — `src/core/Bus.hpp`
+- **.serialize()** (9 connections) — `src/io/Nova.hpp`
 - **.render()** (8 connections) — `src/io/Nova.hpp`
 - **.resetNova()** (7 connections) — `src/core/Bus.hpp`
 - **.planarAccess()** (6 connections) — `src/io/Nova.hpp`
@@ -19,31 +19,30 @@
 - **.readPlanes()** (5 connections) — `src/io/Nova.hpp`
 - **.setEnabled()** (5 connections) — `src/io/Nova.hpp`
 - **.writePort()** (5 connections) — `src/io/Nova.hpp`
-- **.renderNova()** (5 connections) — `src/core/Bus.hpp`
+- **.serializeNova()** (5 connections) — `src/core/Bus.hpp`
 - **.outputColor()** (4 connections) — `src/io/Nova.hpp`
+- **StateArchive** (3 connections) — `src/core/Bus.hpp`
 - **.attributeColor()** (3 connections) — `src/io/Nova.hpp`
 - **.packed()** (3 connections) — `src/io/Nova.hpp`
 - **.reset()** (3 connections) — `src/io/Nova.hpp`
 - **.enabled()** (3 connections) — `src/io/Nova.hpp`
 - **Nova::planarAccess()** (3 connections) — `src/io/Nova.cpp`
 - **.unlocked()** (3 connections) — `src/io/Nova.hpp`
-- **.wideIo()** (3 connections) — `src/io/Nova.hpp`
 - **Nova::packed()** (2 connections) — `src/io/Nova.cpp`
-- *... and 17 more nodes in this community*
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (16 shared connections)
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
+- [Community 855](Community_855.md) (11 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 727](Community_727.md) (5 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
 - [Community 461](Community_461.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
 - [Community 906](Community_906.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 793](Community_793.md) (1 shared connections)
+- [Community 676](Community_676.md) (1 shared connections)
 - [Community 49](Community_49.md) (1 shared connections)
 
 ## Source Files
@@ -54,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 72 (63%)
-- INFERRED: 42 (37%)
+- EXTRACTED: 75 (65%)
+- INFERRED: 40 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

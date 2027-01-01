@@ -1,69 +1,65 @@
 # Community 32
 
-> 70 nodes
+> 68 nodes
 
 ## Key Concepts
 
-- **Machine.cpp** (126 connections) — `src/core/Machine.cpp`
-- **.loadState()** (24 connections) — `src/core/Machine.hpp`
-- **.stateMatchesSession_()** (24 connections) — `src/core/Machine.hpp`
-- **.loadStateWithMedia()** (22 connections) — `src/core/Machine.hpp`
-- **size_t** (18 connections)
-- **.diskRollback()** (16 connections) — `src/core/Machine.hpp`
-- **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
-- **.setTtRamSize()** (16 connections) — `src/core/Machine.hpp`
-- **.stateWithMediaConfig()** (12 connections) — `src/core/Machine.hpp`
-- **.disks()** (12 connections) — `src/io/FalconIde.hpp`
-- **string** (12 connections)
-- **.acsi()** (11 connections) — `src/io/Fdc.hpp`
-- **stateCrc32()** (11 connections) — `src/core/Machine.cpp`
-- **DiskKeep** (10 connections) — `src/core/Machine.hpp`
-- **.diskRestore()** (10 connections) — `src/core/Machine.hpp`
-- **.sessionConfig()** (10 connections) — `src/core/Machine.hpp`
-- **.setDiskUndo()** (10 connections) — `src/core/Machine.hpp`
-- **.setPrinterFile()** (10 connections) — `src/core/Machine.hpp`
-- **.device()** (10 connections) — `src/io/Isp1160.hpp`
-- **.stateHeaderOk()** (9 connections) — `src/core/Machine.hpp`
-- **.syncPrinterLine_()** (9 connections) — `src/core/Machine.hpp`
-- **Frontend & outillage** (9 connections) — `docs/IMPLEMENTED.md`
-- **.loadStateFile()** (8 connections) — `src/core/Machine.hpp`
-- **.readStateFile()** (8 connections) — `src/core/Machine.hpp`
-- **.stateWithMediaIdentity()** (8 connections) — `src/core/Machine.hpp`
-- *... and 45 more nodes in this community*
+- **zipfile** (61 connections)
+- **check_headless_options.py** (31 connections) — `tools/check_headless_options.py`
+- **main()** (19 connections) — `tools/check_headless_options.py`
+- **run_gembench.py** (19 connections) — `tools/run_gembench.py`
+- **rc_of()** (18 connections) — `tools/check_headless_options.py`
+- **check()** (17 connections) — `tools/check_headless_options.py`
+- **run_coremark.py** (17 connections) — `tools/run_coremark.py`
+- **run_nembench.py** (14 connections) — `tools/run_nembench.py`
+- **lot_2026_11_12()** (11 connections) — `tools/check_headless_options.py`
+- **run_dspbench.py** (11 connections) — `tools/run_dspbench.py`
+- **run()** (10 connections) — `tools/run_gembench.py`
+- **check_blitbug.py** (10 connections) — `tools/check_blitbug.py`
+- **check_floppy_companion_destinations()** (8 connections) — `tools/check_headless_options.py`
+- **check_output_errors()** (8 connections) — `tools/check_headless_options.py`
+- **lot_2026_12_03()** (8 connections) — `tools/check_headless_options.py`
+- **launcher()** (8 connections) — `tools/run_coremark.py`
+- **write_tt_placement_disks()** (8 connections) — `tools/run_coremark.py`
+- **main()** (8 connections) — `tools/run_dspbench.py`
+- **check_media_destinations()** (7 connections) — `tools/check_headless_options.py`
+- **check_state_file_writes()** (7 connections) — `tools/check_headless_options.py`
+- **lot_2026_12_04_debug()** (7 connections) — `tools/check_headless_options.py`
+- **check_cli_edge_cases()** (6 connections) — `tools/check_headless_options.py`
+- **check_debugger_completion()** (6 connections) — `tools/check_headless_options.py`
+- **check_input_scripts()** (6 connections) — `tools/check_headless_options.py`
+- **check_libretro_runner()** (6 connections) — `tools/check_headless_options.py`
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (47 shared connections)
-- [Community 897](Community_897.md) (17 shared connections)
-- [Community 7](Community_7.md) (14 shared connections)
-- [Community 899](Community_899.md) (13 shared connections)
-- [Community 371](Community_371.md) (12 shared connections)
-- [Community 292](Community_292.md) (11 shared connections)
-- [Community 228](Community_228.md) (10 shared connections)
-- [Community 505](Community_505.md) (10 shared connections)
-- [Community 541](Community_541.md) (9 shared connections)
-- [Community 23](Community_23.md) (9 shared connections)
-- [Community 41](Community_41.md) (8 shared connections)
-- [Community 834](Community_834.md) (7 shared connections)
+- [Community 24](Community_24.md) (60 shared connections)
+- [Community 614](Community_614.md) (19 shared connections)
+- [Community 565](Community_565.md) (17 shared connections)
+- [Community 37](Community_37.md) (9 shared connections)
+- [Community 125](Community_125.md) (7 shared connections)
+- [Community 96](Community_96.md) (7 shared connections)
+- [Community 435](Community_435.md) (7 shared connections)
+- [Community 86](Community_86.md) (4 shared connections)
+- [Community 415](Community_415.md) (3 shared connections)
+- [Community 189](Community_189.md) (2 shared connections)
+- [Community 113](Community_113.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
-- `docs/archive/CHANGELOG_0.7.md`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/GemdosHd.hpp`
-- `src/io/Isp1160.hpp`
-- `src/io/Mfp.hpp`
-- `tests/shared_probe.cpp`
-- `tests/shared_probe_run.cpp`
+- `tools/check_blitbug.py`
+- `tools/check_headless_options.py`
+- `tools/run_coremark.py`
+- `tools/run_dspbench.py`
+- `tools/run_gembench.py`
+- `tools/run_libretro.py`
+- `tools/run_nembench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 278 (62%)
-- INFERRED: 174 (38%)
+- EXTRACTED: 290 (99%)
+- INFERRED: 4 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

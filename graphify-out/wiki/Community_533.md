@@ -1,41 +1,47 @@
 # Community 533
 
-> 13 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **HayesModem::poll()** (16 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::hangUp()** (7 connections) — `src/net/HayesModem.cpp`
-- **.onDtr()** (6 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::answer()** (6 connections) — `src/net/HayesModem.cpp`
-- **.busy()** (6 connections) — `src/net/HayesModem.hpp`
-- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (4 connections) — `src/net/HayesModem.cpp`
-- **.dtrDropped()** (3 connections) — `src/net/HayesModem.hpp`
-- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
-- **.sendConnect()** (3 connections) — `src/net/HayesModem.hpp`
-- **.guardPolls()** (3 connections) — `src/net/HayesModem.hpp`
-- **.pollRing()** (2 connections) — `src/net/HayesModem.hpp`
-- **Result** (2 connections)
+- **TtRtc.cpp** (29 connections) — `src/io/TtRtc.cpp`
+- **.divider()** (6 connections) — `src/io/TtRtc.hpp`
+- **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::periodicTicks()** (5 connections) — `src/io/TtRtc.cpp`
+- **.dividerRunning()** (4 connections) — `src/io/TtRtc.hpp`
+- **.loadBatteryImage()** (3 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::batteryImage()** (3 connections) — `src/io/TtRtc.cpp`
+- **TtRtc::disconnect()** (3 connections) — `src/io/TtRtc.cpp`
+- **TtRtc::now()** (3 connections) — `src/io/TtRtc.cpp`
+- **TtRtc::secondTicks()** (3 connections) — `src/io/TtRtc.cpp`
+- **TtRtc::updateTicks()** (3 connections) — `src/io/TtRtc.cpp`
+- **.decode()** (2 connections) — `src/io/TtRtc.hpp`
+- **.encode()** (2 connections) — `src/io/TtRtc.hpp`
+- **string** (1 connections)
+- **string_view** (1 connections)
 
 ## Relationships
 
-- [Community 120](Community_120.md) (13 shared connections)
-- [Community 56](Community_56.md) (11 shared connections)
-- [Community 67](Community_67.md) (5 shared connections)
-- [Community 143](Community_143.md) (3 shared connections)
-- [Community 206](Community_206.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 124](Community_124.md) (12 shared connections)
+- [Community 444](Community_444.md) (12 shared connections)
+- [Community 283](Community_283.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 865](Community_865.md) (1 shared connections)
+- [Community 727](Community_727.md) (1 shared connections)
+- [Community 872](Community_872.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `src/io/TtRtc.cpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (84%)
-- INFERRED: 8 (16%)
+- EXTRACTED: 50 (89%)
+- INFERRED: 6 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

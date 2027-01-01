@@ -1,78 +1,77 @@
 # Community 614
 
-> 167 nodes
+> 119 nodes
 
 ## Key Concepts
 
-- **subprocess** (318 connections)
-- **os** (126 connections)
-- **time** (36 connections)
-- **demo_corpus.py** (22 connections) — `tools/demo_corpus.py`
-- **run_perfbench.py** (22 connections) — `tools/run_perfbench.py`
-- **bench_badmood.py** (19 connections) — `tools/bench_badmood.py`
-- **run_tt_boot.py** (19 connections) — `tools/run_tt_boot.py`
-- **stage_web_data.py** (17 connections) — `tools/stage_web_data.py`
-- **zlib** (16 connections)
-- **check_fullscreen_two_instances.py** (15 connections) — `tools/check_fullscreen_two_instances.py`
-- **regle.py** (15 connections) — `tools/paint512/regle.py`
-- **run_tt_lan.py** (15 connections) — `tools/run_tt_lan.py`
-- **run_tt_probes.py** (15 connections) — `tools/run_tt_probes.py`
-- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
-- **main()** (13 connections) — `tools/bench_badmood.py`
-- **libretro_pgo_train.py** (13 connections) — `tools/libretro_pgo_train.py`
-- **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
-- **play()** (12 connections) — `tools/libretro_pgo_train.py`
+- **argparse** (244 connections)
+- **hashlib** (110 connections)
+- **run_timing_oracle.py** (33 connections) — `tools/run_timing_oracle.py`
+- **workstation.py** (27 connections) — `tools/workstation.py`
+- **run_megaste_blitter_checks.py** (17 connections) — `tools/run_megaste_blitter_checks.py`
+- **run_megaste_bus_oracle.py** (16 connections) — `tools/run_megaste_bus_oracle.py`
+- **grade_census.py** (15 connections) — `tools/grade_census.py`
+- **make_private_archives.py** (15 connections) — `tools/make_private_archives.py`
+- **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
+- **run_falcon_boot.py** (14 connections) — `tools/run_falcon_boot.py`
+- **math** (13 connections)
+- **install()** (12 connections) — `tools/workstation.py`
+- **analyze_megaste_blitter_gap.py** (12 connections) — `tools/analyze_megaste_blitter_gap.py`
 - **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
-- **main()** (11 connections) — `tools/drive_oracle.py`
-- **stage()** (11 connections) — `tools/stage_web_data.py`
-- **test_fpu_transcendental_oracle.py** (11 connections) — `tools/test_fpu_transcendental_oracle.py`
-- **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
-- **host_info()** (10 connections) — `tools/run_perfbench.py`
-- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
-- *... and 142 more nodes in this community*
+- **main()** (11 connections) — `tools/run_megaste_blitter_checks.py`
+- **read_transfer_trace()** (11 connections) — `tools/run_timing_oracle.py`
+- **build_workstation_starter.py** (11 connections) — `tools/build_workstation_starter.py`
+- **run_mfp_iack_probe.py** (11 connections) — `tools/run_mfp_iack_probe.py`
+- **run_netusbee_boot.py** (11 connections) — `tools/run_netusbee_boot.py`
+- **build()** (10 connections) — `tools/make_timing_probe.py`
+- **capture()** (10 connections) — `tools/run_timing_oracle.py`
+- **audit_tos_patches.py** (10 connections) — `tools/audit_tos_patches.py`
+- **configure()** (9 connections) — `tools/workstation.py`
+- **make_badmood_shareware.py** (9 connections) — `tools/make_badmood_shareware.py`
+- **main()** (8 connections) — `tools/analyze_megaste_blitter_gap.py`
+- *... and 94 more nodes in this community*
 
 ## Relationships
 
-- [Community 24](Community_24.md) (87 shared connections)
-- [Community 125](Community_125.md) (74 shared connections)
-- [Community 415](Community_415.md) (68 shared connections)
-- [Community 37](Community_37.md) (68 shared connections)
-- [Community 549](Community_549.md) (61 shared connections)
-- [Community 735](Community_735.md) (49 shared connections)
-- [Community 565](Community_565.md) (40 shared connections)
-- [Community 145](Community_145.md) (21 shared connections)
-- [Community 204](Community_204.md) (20 shared connections)
-- [Community 96](Community_96.md) (19 shared connections)
-- [Community 86](Community_86.md) (18 shared connections)
-- [Community 327](Community_327.md) (15 shared connections)
+- [Community 24](Community_24.md) (132 shared connections)
+- [Community 415](Community_415.md) (46 shared connections)
+- [Community 204](Community_204.md) (35 shared connections)
+- [Community 37](Community_37.md) (34 shared connections)
+- [Community 735](Community_735.md) (33 shared connections)
+- [Community 96](Community_96.md) (27 shared connections)
+- [Community 125](Community_125.md) (25 shared connections)
+- [Community 32](Community_32.md) (19 shared connections)
+- [Community 86](Community_86.md) (19 shared connections)
+- [Community 565](Community_565.md) (16 shared connections)
+- [Community 435](Community_435.md) (16 shared connections)
+- [Community 549](Community_549.md) (14 shared connections)
 
 ## Source Files
 
-- `tools/bench_badmood.py`
-- `tools/check_fmovecr_oracle.py`
-- `tools/check_frame_grid.py`
-- `tools/check_fullscreen_two_instances.py`
-- `tools/check_hog_park.py`
-- `tools/compare_titles.py`
-- `tools/demo_corpus.py`
-- `tools/drive.py`
-- `tools/drive_oracle.py`
-- `tools/libretro_pgo_train.py`
-- `tools/libretro_sync_campaign.py`
-- `tools/paint512/gen_prg.py`
-- `tools/paint512/regle.py`
-- `tools/run_closure_intro_guard.py`
-- `tools/run_fpu_oracles.py`
-- `tools/run_perfbench.py`
-- `tools/run_tt_boot.py`
-- `tools/run_tt_lan.py`
-- `tools/run_tt_probes.py`
-- `tools/run_tt_scsi.py`
+- `tools/analyze_megaste_blitter_gap.py`
+- `tools/audit_tos_patches.py`
+- `tools/build_workstation_starter.py`
+- `tools/check_warum_dsp_trace.py`
+- `tools/grade_census.py`
+- `tools/libretro_netplay.py`
+- `tools/make_badmood_shareware.py`
+- `tools/make_private_archives.py`
+- `tools/make_timing_probe.py`
+- `tools/run_falcon_boot.py`
+- `tools/run_megaste_blitter_checks.py`
+- `tools/run_megaste_bus_oracle.py`
+- `tools/run_mfp_iack_probe.py`
+- `tools/run_netusbee_boot.py`
+- `tools/run_timing_oracle.py`
+- `tools/test_timing_oracle.py`
+- `tools/timing_extended.py`
+- `tools/trace_tos206_boot.py`
+- `tools/workstation.py`
 
 ## Audit Trail
 
-- EXTRACTED: 978 (99%)
-- INFERRED: 11 (1%)
+- EXTRACTED: 734 (99%)
+- INFERRED: 4 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,31 +1,45 @@
 # Community 321
 
-> 6 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Delta.c** (5 connections) — `extern/lzma/Delta.c`
-- **Delta_Decode()** (3 connections) — `extern/lzma/Delta.c`
-- **Delta_Encode()** (3 connections) — `extern/lzma/Delta.c`
-- **Byte** (3 connections)
-- **Delta.h** (3 connections) — `extern/lzma/Delta.h`
-- **Delta_Init()** (2 connections) — `extern/lzma/Delta.c`
+- **WorkstationRun** (24 connections) — `src/gui/App.hpp`
+- **time_point** (2 connections)
+- **function** (1 connections)
+- **ask** (1 connections) — `src/gui/App.hpp`
+- **banner** (1 connections) — `src/gui/App.hpp`
+- **boot** (1 connections) — `src/gui/App.hpp`
+- **closeConfirmed** (1 connections) — `src/gui/App.hpp`
+- **fast** (1 connections) — `src/gui/App.hpp`
+- **help** (1 connections) — `src/gui/App.hpp`
+- **helpShown** (1 connections) — `src/gui/App.hpp`
+- **offTicks** (1 connections) — `src/gui/App.hpp`
+- **passOnce** (1 connections) — `src/gui/App.hpp`
+- **poweredOff** (1 connections) — `src/gui/App.hpp`
+- **restartReq** (1 connections) — `src/gui/App.hpp`
+- **resume** (1 connections) — `src/gui/App.hpp`
+- **resumePreset** (1 connections) — `src/gui/App.hpp`
+- **shutdown** (1 connections) — `src/gui/App.hpp`
+- **shutT0** (1 connections) — `src/gui/App.hpp`
+- **t0** (1 connections) — `src/gui/App.hpp`
+- **thenPreset** (1 connections) — `src/gui/App.hpp`
+- **userInput** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 74](Community_74.md) (2 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
-- [Community 356](Community_356.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 684](Community_684.md) (1 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
+- [Community 354](Community_354.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/Delta.c`
-- `extern/lzma/Delta.h`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

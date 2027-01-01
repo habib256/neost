@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **TrackRev** (11 connections) — `src/io/IpfImage.hpp`
+- **TrackRev** (12 connections) — `src/io/IpfImage.hpp`
 - **WeakField** (6 connections) — `src/io/IpfImage.hpp`
 - **vector** (2 connections)
 - **size_t** (1 connections)
@@ -23,6 +23,7 @@
 ## Relationships
 
 - [Community 610](Community_610.md) (1 shared connections)
+- [Community 166](Community_166.md) (1 shared connections)
 - [Community 78](Community_78.md) (1 shared connections)
 - [Community 426](Community_426.md) (1 shared connections)
 
@@ -32,7 +33,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 18 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

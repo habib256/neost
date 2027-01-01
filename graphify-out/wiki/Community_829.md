@@ -1,19 +1,14 @@
 # Community 829
 
-> 17 nodes
+> 12 nodes
 
 ## Key Concepts
 
 - **BancRtc** (13 connections) — `tests/tt_rtc_logic.cpp`
-- **.connect()** (6 connections) — `src/io/TtRtc.hpp`
-- **.BancRtc()** (5 connections) — `tests/tt_rtc_logic.cpp`
 - **.select()** (4 connections) — `src/io/TtRtc.hpp`
 - **.write()** (3 connections) — `tests/tt_rtc_logic.cpp`
 - **.read()** (3 connections) — `tests/tt_rtc_logic.cpp`
 - **.at()** (2 connections) — `tests/tt_rtc_logic.cpp`
-- **Mfp** (1 connections)
-- **Rtc** (1 connections)
-- **Scheduler** (1 connections)
 - **date** (1 connections) — `tests/tt_rtc_logic.cpp`
 - **mfp** (1 connections) — `tests/tt_rtc_logic.cpp`
 - **rtc** (1 connections) — `tests/tt_rtc_logic.cpp`
@@ -24,11 +19,11 @@
 
 ## Relationships
 
-- [Community 124](Community_124.md) (7 shared connections)
+- [Community 124](Community_124.md) (3 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
-- [Community 283](Community_283.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 647](Community_647.md) (1 shared connections)
+- [Community 872](Community_872.md) (1 shared connections)
+- [Community 444](Community_444.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
@@ -38,8 +33,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 19 (66%)
-- INFERRED: 10 (34%)
+- EXTRACTED: 14 (70%)
+- INFERRED: 6 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

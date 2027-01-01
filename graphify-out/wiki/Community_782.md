@@ -1,27 +1,37 @@
 # Community 782
 
-> 5 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Target** (5 connections) — `src/core/BeamInspect.hpp`
-- **cycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **frame** (1 connections) — `src/core/BeamInspect.hpp`
-- **line** (1 connections) — `src/core/BeamInspect.hpp`
-- **useCycle** (1 connections) — `src/core/BeamInspect.hpp`
+- **AviWriter.cpp** (13 connections) — `src/util/AviWriter.cpp`
+- **.put()** (8 connections) — `src/util/AviWriter.hpp`
+- **.u32()** (6 connections) — `src/util/AviWriter.hpp`
+- **.chunk()** (5 connections) — `src/util/AviWriter.hpp`
+- **.video()** (5 connections) — `src/util/AviWriter.hpp`
+- **AviWriter::close()** (5 connections) — `src/util/AviWriter.cpp`
+- **AviWriter::header()** (5 connections) — `src/util/AviWriter.cpp`
+- **.u16()** (4 connections) — `src/util/AviWriter.hpp`
+- **size_t** (4 connections)
 
 ## Relationships
 
+- [Community 359](Community_359.md) (9 shared connections)
+- [Community 882](Community_882.md) (3 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.hpp`
+- `src/util/AviWriter.cpp`
+- `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (83%)
+- INFERRED: 6 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

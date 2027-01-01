@@ -4,22 +4,22 @@
 
 ## Key Concepts
 
-- **KeyName** (5 connections) — `src/gui/HeatMapHarness.cpp`
-- **glfw** (1 connections) — `src/gui/HeatMapHarness.cpp`
-- **imgui** (1 connections) — `src/gui/HeatMapHarness.cpp`
-- **name** (1 connections) — `src/gui/HeatMapHarness.cpp`
+- **Clip** (4 connections) — `src/core/NatFeats.hpp`
+- **Closed** (1 connections) — `src/core/NatFeats.hpp`
+- **Read** (1 connections) — `src/core/NatFeats.hpp`
+- **Write** (1 connections) — `src/core/NatFeats.hpp`
 
 ## Relationships
 
-- [Community 216](Community_216.md) (2 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapHarness.cpp`
+- `src/core/NatFeats.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

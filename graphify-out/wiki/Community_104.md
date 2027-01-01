@@ -1,42 +1,52 @@
 # Community 104
 
-> 16 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/ikbd_keycode_logic.cpp`
-- **.runTo()** (4 connections) — `tests/ikbd_keycode_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_keycode_logic.cpp`
-- **.count()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **.first()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **initializer_list** (1 connections)
-- **pair** (1 connections)
-- **vector** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **got** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **ikbd** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **** (60 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80** (39 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float_status** (37 connections) — `src/io/SoftFloatFpsp.hpp`
+- **packFloatx80()** (27 connections) — `src/io/SoftFloatFpsp.hpp`
+- **propagateFloatx80NaNOneArg()** (25 connections) — `src/io/SoftFloatFpsp.hpp`
+- **extractFloatx80Exp()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
+- **extractFloatx80Frac()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
+- **extractFloatx80Sign()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float_raise()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_etox()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_logn()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float64_to_floatx80()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_lognp1()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_sinh()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **resetPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **setPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float32_to_floatx80()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_add()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_etoxm1()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_mul()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_tan()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_acos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_asin()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_atan()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_cos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 647](Community_647.md) (1 shared connections)
-- [Community 558](Community_558.md) (1 shared connections)
+- [Community 15](Community_15.md) (16 shared connections)
+- [Community 910](Community_910.md) (3 shared connections)
+- [Community 727](Community_727.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_keycode_logic.cpp`
+- `src/io/SoftFloatFpsp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (81%)
-- INFERRED: 4 (19%)
+- EXTRACTED: 469 (97%)
+- INFERRED: 15 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,24 +1,26 @@
 # Community 862
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **KeyChar** (3 connections) — `src/gui/HeatMapHarness.cpp`
-- **ch** (1 connections) — `src/gui/HeatMapHarness.cpp`
-- **key** (1 connections) — `src/gui/HeatMapHarness.cpp`
+- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
+- **Aperture** (1 connections) — `src/gui/CrtParams.h`
+- **Dot** (1 connections) — `src/gui/CrtParams.h`
+- **Off** (1 connections) — `src/gui/CrtParams.h`
+- **Triad** (1 connections) — `src/gui/CrtParams.h`
 
 ## Relationships
 
-- [Community 216](Community_216.md) (1 shared connections)
+- [Community 256](Community_256.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapHarness.cpp`
+- `src/gui/CrtParams.h`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,32 +1,31 @@
 # Community 795
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **BusMemory** (10 connections) — `src/core/PaintModel.hpp`
-- **Bus** (3 connections) — `src/core/PaintModel.hpp`
-- **Cpu68k** (3 connections) — `src/core/PaintModel.hpp`
-- **.read()** (3 connections) — `src/core/PaintModel.hpp`
-- **.BusMemory()** (3 connections) — `src/core/PaintModel.hpp`
-- **.flushed()** (1 connections) — `src/core/PaintModel.hpp`
-- **cpu_** (1 connections) — `src/core/PaintModel.hpp`
+- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
+- **busError** (1 connections) — `src/core/Cpu68k.hpp`
+- **ci** (1 connections) — `src/core/Cpu68k.hpp`
+- **fc** (1 connections) — `src/core/Cpu68k.hpp`
+- **logical** (1 connections) — `src/core/Cpu68k.hpp`
+- **modified** (1 connections) — `src/core/Cpu68k.hpp`
+- **physical** (1 connections) — `src/core/Cpu68k.hpp`
+- **wp** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 287](Community_287.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/PaintModel.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

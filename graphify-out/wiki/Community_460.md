@@ -1,47 +1,43 @@
 # Community 460
 
-> 14 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **.setIdle()** (9 connections) — `src/io/Fpu.hpp`
-- **.read8()** (8 connections) — `src/io/Fpu.hpp`
-- **.write8()** (8 connections) — `src/io/Fpu.hpp`
-- **.reset()** (7 connections) — `src/io/Fpu.hpp`
-- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **.restoreHeader()** (5 connections) — `src/io/Fpu.hpp`
-- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
-- **testFpuUnnormal()** (5 connections) — `tests/fpu_unnormal_logic.cpp`
-- **.rdFpu()** (3 connections) — `src/core/Bus.hpp`
-- **.wrFpu()** (3 connections) — `src/core/Bus.hpp`
-- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
-- **Machine** (2 connections)
-- **unique_ptr** (1 connections)
+- **Timing** (21 connections) — `src/core/Videl.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/Videl.hpp`
+- **dbl** (1 connections) — `src/core/Videl.hpp`
+- **displayLines** (1 connections) — `src/core/Videl.hpp`
+- **dispStartLine** (1 connections) — `src/core/Videl.hpp`
+- **fieldHz** (1 connections) — `src/core/Videl.hpp`
+- **halfLines** (1 connections) — `src/core/Videl.hpp`
+- **interlace** (1 connections) — `src/core/Videl.hpp`
+- **lineEndCycle** (1 connections) — `src/core/Videl.hpp`
+- **lineHz** (1 connections) — `src/core/Videl.hpp`
+- **linesPerFrame** (1 connections) — `src/core/Videl.hpp`
+- **lineStartCycle** (1 connections) — `src/core/Videl.hpp`
+- **unitCycles** (1 connections) — `src/core/Videl.hpp`
+- **unitsPerLine** (1 connections) — `src/core/Videl.hpp`
+- **valid** (1 connections) — `src/core/Videl.hpp`
+- **Timing** (1 connections)
 
 ## Relationships
 
-- [Community 153](Community_153.md) (11 shared connections)
-- [Community 179](Community_179.md) (5 shared connections)
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 665](Community_665.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
+- [Community 316](Community_316.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 353](Community_353.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 539](Community_539.md) (1 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/Fpu.hpp`
-- `tests/cpu_glue_logic.cpp`
-- `tests/fpu_unnormal_logic.cpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (58%)
-- INFERRED: 22 (42%)
+- EXTRACTED: 19 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

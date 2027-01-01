@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **LanguageChoice** (9 connections) — `src/core/TosLanguage.hpp`
+- **LanguageChoice** (10 connections) — `src/core/TosLanguage.hpp`
 - **country** (1 connections) — `src/core/TosLanguage.hpp`
 - **emuTos** (1 connections) — `src/core/TosLanguage.hpp`
 - **image** (1 connections) — `src/core/TosLanguage.hpp`
@@ -14,9 +14,9 @@
 
 ## Relationships
 
+- [Community 67](Community_67.md) (2 shared connections)
 - [Community 226](Community_226.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
@@ -24,7 +24,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

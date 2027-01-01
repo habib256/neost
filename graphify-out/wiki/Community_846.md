@@ -1,26 +1,32 @@
 # Community 846
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **retro_vr_hand** (5 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_COUNT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_LEFT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_RIGHT** (1 connections) — `src/libretro/libretro.h`
+- **Regs** (11 connections) — `src/core/M68kOperand.hpp`
+- **indexValue()** (4 connections) — `src/core/M68kOperand.cpp`
+- **a** (1 connections) — `src/core/M68kOperand.hpp`
+- **cpu030** (1 connections) — `src/core/M68kOperand.hpp`
+- **d** (1 connections) — `src/core/M68kOperand.hpp`
+- **sr** (1 connections) — `src/core/M68kOperand.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 175](Community_175.md) (4 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
+- [Community 680](Community_680.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/M68kOperand.cpp`
+- `src/core/M68kOperand.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

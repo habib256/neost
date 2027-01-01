@@ -1,36 +1,41 @@
 # Community 664
 
-> 14 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Entry** (16 connections) — `tests/videl_logic.cpp`
-- **hbb** (1 connections) — `tests/videl_logic.cpp`
-- **hbe** (1 connections) — `tests/videl_logic.cpp`
-- **hdb** (1 connections) — `tests/videl_logic.cpp`
-- **hde** (1 connections) — `tests/videl_logic.cpp`
-- **hht** (1 connections) — `tests/videl_logic.cpp`
-- **hss** (1 connections) — `tests/videl_logic.cpp`
-- **mode** (1 connections) — `tests/videl_logic.cpp`
-- **vbb** (1 connections) — `tests/videl_logic.cpp`
-- **vbe** (1 connections) — `tests/videl_logic.cpp`
-- **vdb** (1 connections) — `tests/videl_logic.cpp`
-- **vde** (1 connections) — `tests/videl_logic.cpp`
-- **vft** (1 connections) — `tests/videl_logic.cpp`
-- **vss** (1 connections) — `tests/videl_logic.cpp`
+- **FloppyCatalog.cpp** (13 connections) — `src/io/FloppyCatalog.cpp`
+- **pickAutoStartProgram()** (7 connections) — `src/io/FloppyCatalog.cpp`
+- **readFloppyCatalog()** (6 connections) — `src/io/FloppyCatalog.cpp`
+- **upper()** (6 connections) — `src/io/FloppyCatalog.cpp`
+- **string** (5 connections)
+- **etherNecDriverOnFloppy()** (4 connections) — `src/io/FloppyCatalog.cpp`
+- **isProgram()** (4 connections) — `src/io/FloppyCatalog.cpp`
+- **isUtility()** (4 connections) — `src/io/FloppyCatalog.cpp`
+- **parseEntry()** (3 connections) — `src/io/FloppyCatalog.cpp`
+- **le16()** (2 connections) — `src/io/FloppyCatalog.cpp`
+- **SectorReader** (2 connections) — `src/io/FloppyCatalog.hpp`
+- **bitset** (1 connections)
 
 ## Relationships
 
-- [Community 284](Community_284.md) (3 shared connections)
+- [Community 545](Community_545.md) (4 shared connections)
+- [Community 727](Community_727.md) (2 shared connections)
+- [Community 325](Community_325.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 643](Community_643.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/videl_logic.cpp`
+- `src/io/FloppyCatalog.cpp`
+- `src/io/FloppyCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 32 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

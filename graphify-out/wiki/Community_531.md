@@ -12,9 +12,9 @@
 
 - [Community 12](Community_12.md) (1 shared connections)
 - [Community 36](Community_36.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 671](Community_671.md) (1 shared connections)
 - [Community 48](Community_48.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,40 +1,47 @@
 # Community 564
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Rig** (17 connections) — `tests/ikbd_held_logic.cpp`
-- **.save()** (4 connections) — `tests/ikbd_held_logic.cpp`
-- **vector** (3 connections)
-- **.has()** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **.lastMouseHeader()** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **out** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **BeamInspect.cpp** (22 connections) — `src/core/BeamInspect.cpp`
+- **runToward()** (13 connections) — `src/core/BeamInspect.cpp`
+- **Target** (6 connections)
+- **nextLine()** (4 connections) — `src/core/BeamInspect.cpp`
+- **nextVbl()** (4 connections) — `src/core/BeamInspect.cpp`
+- **reached()** (4 connections) — `src/core/BeamInspect.cpp`
+- **nextFrame()** (3 connections) — `src/core/BeamInspect.cpp`
+- **targetAhead()** (3 connections) — `src/core/BeamInspect.cpp`
+- **beamToPixel()** (2 connections) — `src/core/BeamInspect.cpp`
+- **pixelToBeam()** (2 connections) — `src/core/BeamInspect.cpp`
+- **registerName()** (2 connections) — `src/core/BeamInspect.cpp`
+- **string** (1 connections)
+- **List** (1 connections)
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 558](Community_558.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
+- [Community 634](Community_634.md) (5 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 394](Community_394.md) (3 shared connections)
+- [Community 674](Community_674.md) (3 shared connections)
+- [Community 568](Community_568.md) (2 shared connections)
+- [Community 724](Community_724.md) (2 shared connections)
+- [Community 436](Community_436.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 518](Community_518.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_held_logic.cpp`
+- `src/core/BeamInspect.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 41 (85%)
+- INFERRED: 7 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

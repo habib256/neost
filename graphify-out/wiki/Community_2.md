@@ -1,6 +1,6 @@
 # Community 2
 
-> 191 nodes
+> 195 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **Moira::dasmDivl()** (8 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
 - **Moira::dasmFBcc()** (8 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
 - **Moira::dasmFMovecr()** (8 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
-- *... and 166 more nodes in this community*
+- *... and 170 more nodes in this community*
 
 ## Relationships
 
-- [Community 0](Community_0.md) (150 shared connections)
-- [Community 112](Community_112.md) (131 shared connections)
-- [Community 26](Community_26.md) (64 shared connections)
-- [Community 28](Community_28.md) (53 shared connections)
-- [Community 16](Community_16.md) (38 shared connections)
+- [Community 0](Community_0.md) (153 shared connections)
+- [Community 112](Community_112.md) (105 shared connections)
+- [Community 26](Community_26.md) (57 shared connections)
+- [Community 28](Community_28.md) (54 shared connections)
+- [Community 16](Community_16.md) (41 shared connections)
+- [Community 391](Community_391.md) (36 shared connections)
 - [Community 134](Community_134.md) (36 shared connections)
 - [Community 109](Community_109.md) (35 shared connections)
 - [Community 118](Community_118.md) (33 shared connections)
-- [Community 391](Community_391.md) (28 shared connections)
+- [Community 503](Community_503.md) (31 shared connections)
 - [Community 47](Community_47.md) (25 shared connections)
-- [Community 367](Community_367.md) (19 shared connections)
-- [Community 63](Community_63.md) (19 shared connections)
+- [Community 63](Community_63.md) (21 shared connections)
 
 ## Source Files
 
@@ -54,14 +54,15 @@
 - `extern/moira/Moira/MoiraDasmMMU_cpp.h`
 - `extern/moira/Moira/MoiraDasm_cpp.h`
 - `extern/moira/Moira/MoiraExceptions_cpp.h`
+- `extern/moira/Moira/MoiraInfo_cpp.h`
 - `extern/moira/Moira/MoiraTypes.h`
 - `extern/moira/Moira/StrWriter.h`
 - `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1627 (97%)
-- INFERRED: 51 (3%)
+- EXTRACTED: 1637 (97%)
+- INFERRED: 54 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

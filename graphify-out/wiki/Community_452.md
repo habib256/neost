@@ -39,7 +39,7 @@
 - [Community 424](Community_424.md) (8 shared connections)
 - [Community 641](Community_641.md) (4 shared connections)
 - [Community 824](Community_824.md) (3 shared connections)
-- [Community 647](Community_647.md) (1 shared connections)
+- [Community 859](Community_859.md) (1 shared connections)
 
 ## Source Files
 

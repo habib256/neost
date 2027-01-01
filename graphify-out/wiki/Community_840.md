@@ -1,26 +1,33 @@
 # Community 840
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/stx_written_track_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **count** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **failures** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **5. 🪜 Harnais et preuve — monter chaque verdict sur l'échelle** (6 connections) — `TODO.md`
+- **5.4 Instruments du harnais** (4 connections) — `TODO.md`
+- **.reset()** (2 connections) — `src/core/Crossbar.hpp`
+- **5.1 Juges du fer à brancher — sources A ou B en main, sans permission** (1 connections) — `TODO.md`
+- **5.2 Verdicts à monter d'échelon — étalons `snapshot`, `hatari`, `rtl`** (1 connections) — `TODO.md`
+- **5.3 Sources à obtenir — matériel, pièces jointes, documents, auteurs** (1 connections) — `TODO.md`
+- **5.5 Tenue des grades — dette de preuve et méthode** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
+- [Community 559](Community_559.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_written_track_logic.cpp`
+- `TODO.md`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 7 (70%)
+- INFERRED: 3 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

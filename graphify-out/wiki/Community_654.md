@@ -1,32 +1,38 @@
 # Community 654
 
-> 8 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **cart** (1 connections) — `src/core/Machine.hpp`
-- **colorMonitor** (1 connections) — `src/core/Machine.hpp`
-- **falconBattery** (1 connections) — `src/core/Machine.hpp`
-- **falconMonitor** (1 connections) — `src/core/Machine.hpp`
-- **fpu** (1 connections) — `src/core/Machine.hpp`
-- **fpu68881** (1 connections) — `src/core/Machine.hpp`
-- **ttBattery** (1 connections) — `src/core/Machine.hpp`
+- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
+- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
+- **.shapeWrites()** (2 connections) — `src/core/YM2149.hpp`
+- **.YmDump()** (2 connections) — `src/headless/YmDump.hpp`
+- **.save()** (2 connections) — `src/headless/YmDump.hpp`
+- **YM2149** (2 connections)
+- **array** (1 connections)
+- **vector** (1 connections)
+- **changed_** (1 connections) — `src/headless/YmDump.hpp`
+- **clock_** (1 connections) — `src/headless/YmDump.hpp`
+- **frames_** (1 connections) — `src/headless/YmDump.hpp`
+- **rate_** (1 connections) — `src/headless/YmDump.hpp`
+- **writes_** (1 connections) — `src/headless/YmDump.hpp`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 200](Community_200.md) (2 shared connections)
+- [Community 436](Community_436.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
+- `src/core/YM2149.hpp`
+- `src/headless/YmDump.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

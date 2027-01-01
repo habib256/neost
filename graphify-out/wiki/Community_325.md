@@ -1,6 +1,6 @@
 # Community 325
 
-> 26 nodes
+> 27 nodes
 
 ## Key Concepts
 
@@ -11,6 +11,7 @@
 - **Modem Hayes sur RS-232 (`--modem`, GUI Network)** (4 connections) — `docs/EXTENSIONS.md`
 - **EtherNEC — NE2000 sur le port cartouche (`--ethernec`, GUI Network)** (3 connections) — `docs/EXTENSIONS.md`
 - **Clés `midi_out_devices=` et `midi_in_devices=`** (2 connections) — `docs/EXTENSIONS.md`
+- **Disquette STinG livrée et avis de carte réseau (`gui/NetDiskNotice`)** (2 connections) — `docs/EXTENSIONS.md`
 - **Recette de capture matérielle (à faire quand une clé et un logiciel sont réunis)** (2 connections) — `docs/EXTENSIONS.md`
 - **UltraSatan — interface SD/MMC sur le bus ACSI (`--ultrasatan`, GUI Hard disks)** (2 connections) — `docs/EXTENSIONS.md`
 - **Aiguillage de sortie, fusion et canal forcé en entrée** (1 connections) — `docs/EXTENSIONS.md`
@@ -28,20 +29,19 @@
 - **Profils d'appareil** (1 connections) — `docs/EXTENSIONS.md`
 - **Publication de ports (`--nat-forwards`)** (1 connections) — `docs/EXTENSIONS.md`
 - **Splitter clavier (`--midi-in-zones`)** (1 connections) — `docs/EXTENSIONS.md`
-- **Tests UltraSatan + NetUSBee** (1 connections) — `docs/EXTENSIONS.md`
-- *... and 1 more nodes in this community*
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
 - [Community 93](Community_93.md) (2 shared connections)
 - [Community 97](Community_97.md) (1 shared connections)
 - [Community 154](Community_154.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 664](Community_664.md) (1 shared connections)
+- [Community 855](Community_855.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 - [Community 290](Community_290.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 - [Community 676](Community_676.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 
@@ -51,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 31 (84%)
-- INFERRED: 6 (16%)
+- EXTRACTED: 31 (82%)
+- INFERRED: 7 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

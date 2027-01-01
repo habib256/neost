@@ -1,38 +1,39 @@
 # Community 583
 
-> 9 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
-- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
-- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **.rom3Read()** (1 connections) — `src/core/CartDevice.hpp`
-- **.rom4Read()** (1 connections) — `src/core/CartDevice.hpp`
-- **.udsCycle()** (1 connections) — `src/core/CartDevice.hpp`
-- **.wantsUds()** (1 connections) — `src/core/CartDevice.hpp`
-- **.~CartDevice()** (1 connections) — `src/core/CartDevice.hpp`
+- **UiCommand** (11 connections) — `src/gui/InfoWindows.hpp`
+- **drawCommandPalette()** (7 connections) — `src/gui/HelpWindows.cpp`
+- **lower()** (4 connections) — `src/gui/HelpWindows.cpp`
+- **rank()** (4 connections) — `src/gui/HelpWindows.cpp`
+- **string** (2 connections)
+- **vector** (1 connections)
+- **function** (1 connections)
+- **string** (1 connections)
+- **checked** (1 connections) — `src/gui/InfoWindows.hpp`
+- **enabled** (1 connections) — `src/gui/InfoWindows.hpp`
+- **group** (1 connections) — `src/gui/InfoWindows.hpp`
+- **keys** (1 connections) — `src/gui/InfoWindows.hpp`
+- **label** (1 connections) — `src/gui/InfoWindows.hpp`
+- **run** (1 connections) — `src/gui/InfoWindows.hpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 69](Community_69.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 676](Community_676.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 160](Community_160.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/CartDevice.hpp`
+- `src/gui/HelpWindows.cpp`
+- `src/gui/InfoWindows.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (70%)
-- INFERRED: 7 (30%)
+- EXTRACTED: 21 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

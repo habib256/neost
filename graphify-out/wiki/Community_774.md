@@ -1,25 +1,32 @@
 # Community 774
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **KioskKey** (4 connections) — `src/gui/KioskMenu.hpp`
-- **kind** (1 connections) — `src/gui/KioskMenu.hpp`
-- **label** (1 connections) — `src/gui/KioskMenu.hpp`
-- **scancode** (1 connections) — `src/gui/KioskMenu.hpp`
+- **Line** (10 connections) — `src/core/M68kOperand.hpp`
+- **optional** (2 connections)
+- **string** (2 connections)
+- **vector** (1 connections)
+- **mnemonic** (1 connections) — `src/core/M68kOperand.hpp`
+- **ok** (1 connections) — `src/core/M68kOperand.hpp`
+- **ops** (1 connections) — `src/core/M68kOperand.hpp`
+- **pcResolved** (1 connections) — `src/core/M68kOperand.hpp`
+- **size** (1 connections) — `src/core/M68kOperand.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/KioskMenu.hpp`
+- `src/core/M68kOperand.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

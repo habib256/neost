@@ -1,78 +1,78 @@
 # Community 899
 
-> 305 nodes
+> 273 nodes
 
 ## Key Concepts
 
-- **cstdio** (352 connections)
-- **vector** (310 connections)
-- **algorithm** (197 connections)
-- **cstdint** (185 connections)
-- **Machine.hpp** (140 connections) — `src/core/Machine.hpp`
-- **Bus.hpp** (115 connections) — `src/core/Bus.hpp`
-- **Mfp.hpp** (111 connections) — `src/io/Mfp.hpp`
-- **filesystem** (109 connections)
-- **memory** (85 connections)
-- **Pacing.hpp** (70 connections) — `src/core/Pacing.hpp`
-- **fstream** (68 connections)
-- **array** (65 connections)
-- **TestTemp.hpp** (63 connections) — `tests/TestTemp.hpp`
-- **StateArchive.hpp** (62 connections) — `src/core/StateArchive.hpp`
-- **Scheduler.hpp** (60 connections) — `src/core/Scheduler.hpp`
-- **Scc.hpp** (50 connections) — `src/io/Scc.hpp`
-- **YM2149.hpp** (49 connections) — `src/core/YM2149.hpp`
-- **Fdc.hpp** (49 connections) — `src/io/Fdc.hpp`
-- **functional** (48 connections)
-- **utility** (44 connections)
-- **Cpu68k.hpp** (41 connections) — `src/core/Cpu68k.hpp`
-- **chrono** (38 connections)
+- **cstdio** (357 connections)
+- **vector** (350 connections)
+- **algorithm** (203 connections)
+- **Machine.hpp** (138 connections) — `src/core/Machine.hpp`
+- **cstring** (137 connections)
+- **filesystem** (113 connections)
+- **Mfp.hpp** (110 connections) — `src/io/Mfp.hpp`
+- **memory** (94 connections)
+- **Pacing.hpp** (78 connections) — `src/core/Pacing.hpp`
+- **StateArchive.hpp** (70 connections) — `src/core/StateArchive.hpp`
+- **fstream** (70 connections)
+- **Scheduler.hpp** (66 connections) — `src/core/Scheduler.hpp`
+- **TestTemp.hpp** (64 connections) — `tests/TestTemp.hpp`
+- **Fdc.hpp** (52 connections) — `src/io/Fdc.hpp`
+- **YM2149.hpp** (51 connections) — `src/core/YM2149.hpp`
+- **Scc.hpp** (51 connections) — `src/io/Scc.hpp`
+- **chrono** (41 connections)
 - **Ikbd.hpp** (37 connections) — `src/io/Ikbd.hpp`
-- **Server.cpp** (35 connections) — `src/headless/Server.cpp`
+- **debugger_tools_logic.cpp** (32 connections) — `tests/debugger_tools_logic.cpp`
 - **libretro_frontier_logic.cpp** (32 connections) — `tests/libretro_frontier_logic.cpp`
-- *... and 280 more nodes in this community*
+- **HeatMapWindowState.hpp** (24 connections) — `src/gui/HeatMapWindowState.hpp`
+- **DmaSound.hpp** (22 connections) — `src/core/DmaSound.hpp`
+- **stx_read_address_crc_logic.cpp** (22 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **MidiAcia.hpp** (21 connections) — `src/io/MidiAcia.hpp`
+- **initializer_list** (20 connections)
+- *... and 248 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (492 shared connections)
-- [Community 505](Community_505.md) (230 shared connections)
-- [Community 757](Community_757.md) (123 shared connections)
-- [Community 14](Community_14.md) (44 shared connections)
-- [Community 647](Community_647.md) (39 shared connections)
-- [Community 196](Community_196.md) (32 shared connections)
-- [Community 661](Community_661.md) (26 shared connections)
-- [Community 20](Community_20.md) (23 shared connections)
-- [Community 302](Community_302.md) (22 shared connections)
-- [Community 7](Community_7.md) (22 shared connections)
-- [Community 680](Community_680.md) (22 shared connections)
-- [Community 103](Community_103.md) (20 shared connections)
+- [Community 67](Community_67.md) (297 shared connections)
+- [Community 727](Community_727.md) (246 shared connections)
+- [Community 505](Community_505.md) (209 shared connections)
+- [Community 757](Community_757.md) (55 shared connections)
+- [Community 196](Community_196.md) (38 shared connections)
+- [Community 200](Community_200.md) (30 shared connections)
+- [Community 661](Community_661.md) (24 shared connections)
+- [Community 98](Community_98.md) (18 shared connections)
+- [Community 855](Community_855.md) (18 shared connections)
+- [Community 585](Community_585.md) (17 shared connections)
+- [Community 10](Community_10.md) (15 shared connections)
+- [Community 594](Community_594.md) (15 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraSerialization.h`
-- `src/WorkstationBoot.hpp`
-- `src/audio/Audio.cpp`
-- `src/audio/Audio.hpp`
-- `src/audio/DriveSound.cpp`
-- `src/audio/DriveSoundMix.hpp`
-- `src/audio/SampleRing.hpp`
+- `docs/archive/CHANGELOG_0.6.md`
 - `src/core/AudioMix.cpp`
-- `src/core/AudioMix.hpp`
 - `src/core/Blitter.hpp`
-- `src/core/Bus.hpp`
-- `src/core/CartDevice.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/DisasmNav.hpp`
 - `src/core/DmaSound.hpp`
-- `src/core/FalconTrace.hpp`
-- `src/core/FirmwareCatalog.cpp`
-- `src/core/Framing.cpp`
+- `src/core/ElfDebug.hpp`
 - `src/core/HeatMap.hpp`
+- `src/core/HeatSession.hpp`
+- `src/core/Machine.hpp`
+- `src/core/NatFeats.hpp`
+- `src/core/NfArgs.hpp`
+- `src/core/NfHostFs.hpp`
+- `src/core/Pacing.hpp`
+- `src/core/PsgAdcTap.hpp`
+- `src/core/Scheduler.hpp`
+- `src/core/StateArchive.hpp`
+- `src/core/Symbols.hpp`
+- `src/core/YM2149.hpp`
+- `src/gui/HeatMapWindowState.hpp`
+- `src/headless/HeatReport.hpp`
+- `src/headless/YmDump.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3486 (99%)
-- INFERRED: 18 (1%)
+- EXTRACTED: 2899 (99%)
+- INFERRED: 19 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

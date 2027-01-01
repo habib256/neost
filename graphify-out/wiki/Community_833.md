@@ -1,26 +1,28 @@
 # Community 833
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **retro_audio_callback** (5 connections) — `src/libretro/libretro.h`
-- **retro_audio_callback_t** (1 connections)
-- **retro_audio_set_state_callback_t** (1 connections)
-- **callback** (1 connections) — `src/libretro/libretro.h`
-- **set_state** (1 connections) — `src/libretro/libretro.h`
+- **Parcours à la souris : Bubble Ghost, Lemmings, Chessmaster** (7 connections) — `docs/CASE_STUDIES.md`
+- **Bubble Ghost : première salle** (1 connections) — `docs/CASE_STUDIES.md`
+- **Chessmaster : glisser-déposer (jetons l/r/u/d)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Lemmings : entrée dans le niveau 1 (lemmings_first_level)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Lemmings : niveau 1 terminé (lemmings_level1_complete)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Lemmings : niveaux 1 (Digger) et 2 (Floater) terminés** (1 connections) — `docs/CASE_STUDIES.md`
+- **Lemmings : recette du curseur et du clic** (1 connections) — `docs/CASE_STUDIES.md`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `docs/CASE_STUDIES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

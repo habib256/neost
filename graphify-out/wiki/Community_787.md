@@ -1,74 +1,64 @@
 # Community 787
 
-> 56 nodes
+> 39 nodes
 
 ## Key Concepts
 
 - **drawConfigWindow()** (54 connections) — `src/gui/ConfigWindow.cpp`
-- **drawStatusBar()** (26 connections) — `src/gui/AppLoop.cpp`
-- **.wakestate()** (19 connections) — `src/core/Shifter.hpp`
 - **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
-- **present()** (16 connections) — `src/gui/LevelsWindow.cpp`
-- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
-- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
-- **machineHasWakeState()** (13 connections) — `src/core/MachineType.hpp`
-- **memConfigForBytes()** (11 connections) — `src/core/MachineType.hpp`
 - **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
-- **tosUnsupportedMachine()** (10 connections) — `src/core/MachineType.hpp`
-- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
 - **scanRoms()** (10 connections) — `src/gui/ConfigWindow.cpp`
-- **machineSummary()** (10 connections) — `src/gui/MachineSummary.hpp`
 - **size_t** (10 connections)
 - **string** (10 connections)
-- **.active()** (9 connections) — `src/io/GemdosHd.hpp`
 - **tosPaths()** (9 connections) — `src/gui/ConfigWindow.cpp`
-- **parseFalconCpu()** (8 connections) — `src/core/MachineType.hpp`
-- **pickTosForMachine()** (8 connections) — `src/gui/App.cpp`
-- **machineLabel()** (8 connections) — `src/gui/ConfigWindow.cpp`
+- **joyResolveRoles()** (9 connections) — `src/gui/JoyMap.cpp`
 - **pickMachineForRom()** (8 connections) — `src/gui/ConfigWindow.cpp`
-- **2. Plan mémoire figé** (8 connections) — `docs/archive/HYPOTHESES_ST_2026-11-10.md`
-- **tosHeaderIsEmuTos()** (7 connections) — `src/core/MachineType.hpp`
 - **falconBootRezUi()** (7 connections) — `src/gui/ConfigWindow.cpp`
-- *... and 31 more nodes in this community*
+- **machineForcedByTos()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **pickRomForMachine()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **JoyMap.cpp** (7 connections) — `src/gui/JoyMap.cpp`
+- **drawDiskLibraryWindow()** (6 connections) — `src/gui/ConfigWindow.cpp`
+- **sameRom()** (6 connections) — `src/gui/ConfigWindow.cpp`
+- **scanTosImages()** (6 connections) — `src/gui/ConfigWindow.cpp`
+- **joyGuid()** (6 connections) — `src/gui/JoyMap.cpp`
+- **joymapSerialize()** (6 connections) — `src/gui/JoyMap.cpp`
+- **drawPictureShape()** (6 connections) — `src/gui/StScreenView.cpp`
+- **testRamDisplay()** (6 connections) — `tests/selftest_logic.cpp`
+- **string** (6 connections)
+- **ConfigUi** (6 connections)
+- **parseRamBytesOrZero()** (5 connections) — `src/core/MachineType.hpp`
+- **ramDisplayName()** (5 connections) — `src/core/MachineType.hpp`
+- **distinctRomsDir()** (5 connections) — `src/gui/ConfigWindow.cpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (36 shared connections)
-- [Community 41](Community_41.md) (28 shared connections)
-- [Community 14](Community_14.md) (17 shared connections)
-- [Community 61](Community_61.md) (15 shared connections)
-- [Community 541](Community_541.md) (13 shared connections)
-- [Community 5](Community_5.md) (12 shared connections)
-- [Community 69](Community_69.md) (9 shared connections)
-- [Community 23](Community_23.md) (8 shared connections)
-- [Community 245](Community_245.md) (7 shared connections)
-- [Community 371](Community_371.md) (7 shared connections)
-- [Community 177](Community_177.md) (6 shared connections)
-- [Community 32](Community_32.md) (5 shared connections)
+- [Community 541](Community_541.md) (34 shared connections)
+- [Community 67](Community_67.md) (24 shared connections)
+- [Community 226](Community_226.md) (10 shared connections)
+- [Community 290](Community_290.md) (6 shared connections)
+- [Community 763](Community_763.md) (5 shared connections)
+- [Community 23](Community_23.md) (4 shared connections)
+- [Community 676](Community_676.md) (4 shared connections)
+- [Community 4](Community_4.md) (4 shared connections)
+- [Community 160](Community_160.md) (3 shared connections)
+- [Community 200](Community_200.md) (3 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
+- [Community 673](Community_673.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `docs/archive/HYPOTHESES_ST_2026-11-10.md`
 - `src/audio/MidiOutHost.cpp`
-- `src/core/Bus.hpp`
 - `src/core/MachineType.hpp`
-- `src/core/Shifter.hpp`
-- `src/gui/App.cpp`
-- `src/gui/AppLoop.cpp`
 - `src/gui/ConfigWindow.cpp`
-- `src/gui/LevelsWindow.cpp`
-- `src/gui/MachineSummary.hpp`
-- `src/gui/MediaPages.cpp`
+- `src/gui/JoyMap.cpp`
 - `src/gui/StScreenView.cpp`
-- `src/gui/VideoRecorder.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/GemdosHd.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 154 (44%)
-- INFERRED: 195 (56%)
+- EXTRACTED: 119 (58%)
+- INFERRED: 86 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

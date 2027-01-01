@@ -6,14 +6,14 @@
 
 - **Changelog archivé — NeoST 0.6 à 0.6.5** (294 connections) — `docs/archive/CHANGELOG_0.6.md`
 - **A16b — le segfault du chantier V3 : un invariant rompu par `replayGlue`, pas un défaut du selftest (2026-08-28)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
-- **Audit doc↔code, compteur vidéo 22 bits, `$FF8261`/res 3, repos GPIP matériel, RAM 2,5 Mo (2026-10-20)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **Bug hunt 11ᵉ passe : 24 correctifs sur six sous-systèmes, save-state v51 (2026-10-20)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
 - **Headless : disquette A montée d'office, smoke des paquets (2026-11-12)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
 - **Images IPF (SPS/CAPS) dans les lecteurs A et B, sans libcapsimage (2026-10-22)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
 - **Inventaire des hypothèses ST dans le code (2026-11-10)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
 - **Le poll de timer MFP passe à 0 px de l'oracle — et la divergence qu'on croyait tenir n'existait plus (2026-09-02)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
 - **Le PSG grésillait dans Super Hang-On : un digidrum à 45 kHz décimé de 61 % (2026-09-02)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
 - **Porte d'échange élargie : parcours, collection, Mega STE à 16 MHz (2026-11-10)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
-- **Reset à chaud : la trame reste sur la grille du bus (2026-11-13)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **V3 est CLOS : l'attribution de ligne à la grille réelle devient le défaut — et le verrou ne faisait rien (2026-09-01)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
 - **0.6.1 — vos réglages restent en place (2026-09-02)** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
 - **0.6.2 — plus près du silicium (2026-10-20)** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
 - **0.6.3 — USB du NetUSBee et réseau intégré (2026-11-10)** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 242](Community_242.md) (4 shared connections)
-- [Community 647](Community_647.md) (4 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 244](Community_244.md) (3 shared connections)
-- [Community 5](Community_5.md) (3 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 242](Community_242.md) (3 shared connections)
+- [Community 436](Community_436.md) (3 shared connections)
 - [Community 154](Community_154.md) (3 shared connections)
-- [Community 44](Community_44.md) (3 shared connections)
-- [Community 57](Community_57.md) (3 shared connections)
-- [Community 587](Community_587.md) (3 shared connections)
+- [Community 19](Community_19.md) (3 shared connections)
+- [Community 12](Community_12.md) (3 shared connections)
+- [Community 855](Community_855.md) (2 shared connections)
 - [Community 541](Community_541.md) (2 shared connections)
 - [Community 350](Community_350.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 264](Community_264.md) (2 shared connections)
+- [Community 415](Community_415.md) (2 shared connections)
 
 ## Source Files
 

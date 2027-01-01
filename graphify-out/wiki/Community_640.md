@@ -1,16 +1,28 @@
 # Community 640
 
-> 3 nodes
+> 13 nodes
 
 ## Key Concepts
 
+- **wsUserInput()** (7 connections) — `src/web/main_web.cpp`
+- **neost_touch_tap()** (6 connections) — `src/web/main_web.cpp`
+- **setMouseCaptured()** (6 connections) — `src/web/main_web.cpp`
+- **neost_touch_buttons()** (5 connections) — `src/web/main_web.cpp`
+- **onKey()** (5 connections) — `src/web/main_web.cpp`
+- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
+- **touchRight()** (5 connections) — `src/web/main_web.cpp`
+- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
+- **onMouseButton()** (4 connections) — `src/web/main_web.cpp`
 - **onPointerLockChange()** (4 connections) — `src/web/main_web.cpp`
+- **GLFWwindow** (3 connections)
 - **EM_BOOL** (1 connections)
 - **EmscriptenPointerlockChangeEvent** (1 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (2 shared connections)
+- [Community 68](Community_68.md) (17 shared connections)
+- [Community 668](Community_668.md) (2 shared connections)
+- [Community 272](Community_272.md) (1 shared connections)
 
 ## Source Files
 
@@ -18,8 +30,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 37 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,51 +1,51 @@
 # Community 230
 
-> 20 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **areSiblingImages()** (10 connections) — `src/io/MediaScan.cpp`
-- **string** (9 connections)
-- **Machines et contenus (TT, Falcon, .m3u, CD, archives, .gemdos)** (9 connections) — `docs/LIBRETRO.md`
-- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
-- **sameGameOtherDisk()** (7 connections) — `src/io/MediaScan.cpp`
-- **gameDisks()** (6 connections) — `src/io/MediaScan.cpp`
-- **groupLibraryDisks()** (6 connections) — `src/io/MediaScan.cpp`
-- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
-- **lowerOf()** (5 connections) — `src/io/MediaScan.cpp`
-- **diskMarker()** (4 connections) — `src/io/MediaScan.cpp`
-- **size_t** (4 connections)
-- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
-- **diskIndexToken()** (3 connections) — `src/io/MediaScan.cpp`
-- **vector** (3 connections)
-- **Configuration matérielle par liste** (1 connections) — `docs/LIBRETRO.md`
-- **Coprocesseur du Mega STE et tailles de RAM** (1 connections) — `docs/LIBRETRO.md`
-- **Disques durs et cartouches du dossier système** (1 connections) — `docs/LIBRETRO.md`
-- **Firmware embarqué** (1 connections) — `docs/LIBRETRO.md`
-- **Images CTR et IPF** (1 connections) — `docs/LIBRETRO.md`
-- **Mémoire de 8 Mio : ST-RAM chez Hatari et hatariB, TT-RAM chez NeoST** (1 connections) — `docs/LIBRETRO.md`
+- **Reader** (15 connections) — `src/util/Archive.hpp`
+- **ZipMember** (14 connections) — `src/util/Archive.hpp`
+- **Member** (12 connections) — `src/util/Archive.hpp`
+- **.members()** (6 connections) — `src/util/Archive.hpp`
+- **string** (2 connections)
+- **vector** (2 connections)
+- **.Reader()** (1 connections) — `src/util/Archive.hpp`
+- **.operator=()** (1 connections) — `src/util/Archive.hpp`
+- **.directory()** (1 connections) — `src/util/Archive.hpp`
+- **unique_ptr** (1 connections)
+- **SevenZip** (1 connections)
+- **directory** (1 connections) — `src/util/Archive.hpp`
+- **dosDate** (1 connections) — `src/util/Archive.hpp`
+- **dosTime** (1 connections) — `src/util/Archive.hpp`
+- **name** (1 connections) — `src/util/Archive.hpp`
+- **size** (1 connections) — `src/util/Archive.hpp`
+- **data_** (1 connections) — `src/util/Archive.hpp`
+- **kMaxUnpacked** (1 connections) — `src/util/Archive.hpp`
+- **sz_** (1 connections) — `src/util/Archive.hpp`
+- **zip_** (1 connections) — `src/util/Archive.hpp`
+- **compressedSize** (1 connections) — `src/util/Archive.hpp`
+- **crc** (1 connections) — `src/util/Archive.hpp`
+- **dosDate** (1 connections) — `src/util/Archive.hpp`
+- **dosTime** (1 connections) — `src/util/Archive.hpp`
+- **localHeader** (1 connections) — `src/util/Archive.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (10 shared connections)
-- [Community 48](Community_48.md) (3 shared connections)
-- [Community 92](Community_92.md) (2 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 169](Community_169.md) (5 shared connections)
+- [Community 235](Community_235.md) (4 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/LIBRETRO.md`
-- `src/android/AndroidMenu.cpp`
-- `src/io/MediaScan.cpp`
+- `src/util/Archive.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (81%)
-- INFERRED: 10 (19%)
+- EXTRACTED: 40 (93%)
+- INFERRED: 3 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

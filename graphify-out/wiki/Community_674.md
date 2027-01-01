@@ -1,33 +1,37 @@
 # Community 674
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **JoyScript.hpp** (17 connections) — `src/util/JoyScript.hpp`
-- **parse()** (6 connections) — `src/util/JoyScript.hpp`
-- **parseHexU32()** (5 connections) — `src/util/JoyScript.hpp`
-- **bitFor()** (2 connections) — `src/util/JoyScript.hpp`
-- **hexDigit()** (2 connections) — `src/util/JoyScript.hpp`
-- **isBlank()** (2 connections) — `src/util/JoyScript.hpp`
-- **string** (2 connections)
-- **vector** (1 connections)
+- **VideoWrite** (9 connections) — `src/core/VideoWriteLog.hpp`
+- **writesInLine()** (5 connections) — `src/core/BeamInspect.cpp`
+- **paletteAtLineStart()** (4 connections) — `src/core/BeamInspect.cpp`
+- **sortedByCycle()** (3 connections) — `src/core/BeamInspect.cpp`
+- **vector** (3 connections)
+- **array** (1 connections)
+- **pair** (1 connections)
+- **size_t** (1 connections)
+- **addr** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **frameCycle** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **pc** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **value** (1 connections) — `src/core/VideoWriteLog.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 232](Community_232.md) (2 shared connections)
+- [Community 564](Community_564.md) (3 shared connections)
+- [Community 709](Community_709.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/JoyScript.hpp`
+- `src/core/BeamInspect.cpp`
+- `src/core/VideoWriteLog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

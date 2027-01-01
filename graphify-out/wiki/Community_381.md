@@ -1,42 +1,55 @@
 # Community 381
 
-> 16 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **.deliverFrame()** (10 connections) — `src/io/Ne2000.hpp`
-- **.setIsr()** (10 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::transmit()** (9 connections) — `src/io/Ne2000.cpp`
-- **.receiveLoop()** (6 connections) — `src/io/Ne2000.hpp`
-- **.remoteDmaWriteByte()** (6 connections) — `src/io/Ne2000.hpp`
-- **.acceptsAddress()** (5 connections) — `src/io/Ne2000.hpp`
-- **.localDmaOff()** (5 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::remoteDmaReadByte()** (5 connections) — `src/io/Ne2000.cpp`
-- **.page0Read()** (4 connections) — `src/io/Ne2000.hpp`
-- **.loopMode()** (4 connections) — `src/io/Ne2000.hpp`
-- **.advanceRemoteDma()** (3 connections) — `src/io/Ne2000.hpp`
-- **.multicastHit()** (3 connections) — `src/io/Ne2000.hpp`
-- **.trace()** (3 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::countMissed()** (3 connections) — `src/io/Ne2000.cpp`
-- **.poweredDown()** (3 connections) — `src/io/Ne2000.hpp`
-- **.countMissed()** (2 connections) — `src/io/Ne2000.hpp`
+- **Parser** (13 connections) — `src/audio/MidiMessageParser.hpp`
+- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
+- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (6 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **shortMessageLength()** (4 connections) — `src/audio/MidiMessageParser.hpp`
+- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
+- **.portAvailable()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
+- **dataBytesFor()** (3 connections) — `src/audio/MidiMessageParser.hpp`
+- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **kMaxSysex** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **needed_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **status_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **sysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **sysexTooLong_** (1 connections) — `src/audio/MidiMessageParser.hpp`
 
 ## Relationships
 
-- [Community 89](Community_89.md) (16 shared connections)
-- [Community 349](Community_349.md) (14 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 220](Community_220.md) (3 shared connections)
+- [Community 206](Community_206.md) (3 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 673](Community_673.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/io/Ne2000.hpp`
+- `docs/archive/CHANGELOG_0.6.md`
+- `src/audio/GmSynth.cpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (67%)
-- INFERRED: 19 (33%)
+- EXTRACTED: 25 (68%)
+- INFERRED: 12 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

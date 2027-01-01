@@ -1,34 +1,37 @@
 # Community 634
 
-> 8 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **SystemVariable** (7 connections) — `src/core/HeatMapView.hpp`
-- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
-- **testSystemVariables()** (5 connections) — `tests/heatmapview_logic.cpp`
-- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
-- **addr** (1 connections) — `src/core/HeatMapView.hpp`
-- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **name** (1 connections) — `src/core/HeatMapView.hpp`
-- **what** (1 connections) — `src/core/HeatMapView.hpp`
+- **BeamPosition** (20 connections) — `src/core/BeamPos.hpp`
+- **cycle** (1 connections) — `src/core/BeamPos.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/BeamPos.hpp`
+- **deEnd** (1 connections) — `src/core/BeamPos.hpp`
+- **deStart** (1 connections) — `src/core/BeamPos.hpp`
+- **displayLines** (1 connections) — `src/core/BeamPos.hpp`
+- **drawnRows** (1 connections) — `src/core/BeamPos.hpp`
+- **firstDisplayLine** (1 connections) — `src/core/BeamPos.hpp`
+- **frames** (1 connections) — `src/core/BeamPos.hpp`
+- **hasCycle** (1 connections) — `src/core/BeamPos.hpp`
+- **line** (1 connections) — `src/core/BeamPos.hpp`
+- **linesPerFrame** (1 connections) — `src/core/BeamPos.hpp`
+- **valid** (1 connections) — `src/core/BeamPos.hpp`
 
 ## Relationships
 
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 636](Community_636.md) (1 shared connections)
+- [Community 564](Community_564.md) (5 shared connections)
+- [Community 594](Community_594.md) (2 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `src/core/BeamPos.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

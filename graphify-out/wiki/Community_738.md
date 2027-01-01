@@ -1,25 +1,33 @@
 # Community 738
 
-> 4 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **PictureShape** (4 connections) — `src/core/Framing.hpp`
-- **label** (1 connections) — `src/core/Framing.hpp`
-- **ratio** (1 connections) — `src/core/Framing.hpp`
-- **tip** (1 connections) — `src/core/Framing.hpp`
+- **WebWorkstation** (12 connections) — `src/web/main_web.cpp`
+- **boot** (1 connections) — `src/web/main_web.cpp`
+- **clean** (1 connections) — `src/web/main_web.cpp`
+- **fast** (1 connections) — `src/web/main_web.cpp`
+- **fastWanted** (1 connections) — `src/web/main_web.cpp`
+- **poweredOff** (1 connections) — `src/web/main_web.cpp`
+- **shutdown** (1 connections) — `src/web/main_web.cpp`
+- **shutT0** (1 connections) — `src/web/main_web.cpp`
+- **t0** (1 connections) — `src/web/main_web.cpp`
+- **userInput** (1 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
+- [Community 354](Community_354.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Framing.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

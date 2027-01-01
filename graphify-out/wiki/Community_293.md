@@ -1,56 +1,59 @@
 # Community 293
 
-> 18 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **mixEmulatedFrame()** (21 connections) — `src/core/AudioMix.cpp`
-- **.render()** (11 connections) — `src/core/Crossbar.hpp`
-- **FrameMixBuffers** (7 connections) — `src/core/AudioMix.hpp`
-- **Output** (7 connections) — `src/core/Crossbar.hpp`
-- **.applyHeadphoneResponse()** (5 connections) — `src/core/Crossbar.hpp`
-- **.discardAudio()** (5 connections) — `src/core/Crossbar.hpp`
-- **Falcon030 : Crossbar, codec et son** (4 connections) — `docs/IMPLEMENTED.md`
-- **.codecMuted()** (3 connections) — `src/core/Crossbar.hpp`
-- **Page Sound : mixeur par source + choix MT-32 / CM-32L (2026-08-21)** (2 connections) — `docs/archive/CHANGELOG_0.5_et_avant.md`
-- **2026-12-04 — Falcon030 : socle, disquette HD, COMBEL, DSP56001 et Crossbar dans la machine** (2 connections) — `docs/archive/CHANGELOG_0.7.md`
-- **vector** (1 connections)
-- **DmaSound** (1 connections)
-- **YM2149** (1 connections)
-- **st** (1 connections) — `src/core/AudioMix.hpp`
-- **ym** (1 connections) — `src/core/AudioMix.hpp`
-- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
-- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
-- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
+- **WorkstationStarter.cpp** (26 connections) — `src/util/WorkstationStarter.cpp`
+- **lzmaAloneRange()** (10 connections) — `src/util/WorkstationStarter.cpp`
+- **install()** (9 connections) — `src/util/WorkstationStarter.cpp`
+- **readIndex()** (9 connections) — `src/util/WorkstationStarter.cpp`
+- **string** (9 connections)
+- **.find()** (6 connections) — `src/util/WorkstationStarter.hpp`
+- **fail()** (6 connections) — `src/util/WorkstationStarter.cpp`
+- **writeFile()** (6 connections) — `src/util/WorkstationStarter.cpp`
+- **readAll()** (5 connections) — `src/util/WorkstationStarter.cpp`
+- **LzmaDec.h** (5 connections) — `extern/lzma/LzmaDec.h`
+- **Lzma2Dec.h** (5 connections) — `extern/lzma/Lzma2Dec.h`
+- **parseU64()** (3 connections) — `src/util/WorkstationStarter.cpp`
+- **plainName()** (3 connections) — `src/util/WorkstationStarter.cpp`
+- **removeStaleTemporaries()** (3 connections) — `src/util/WorkstationStarter.cpp`
+- **trim()** (3 connections) — `src/util/WorkstationStarter.cpp`
+- **path** (3 connections)
+- **typedef()** (2 connections) — `extern/lzma/Lzma2Dec.h`
+- **size_t** (2 connections)
+- **vector** (2 connections)
+- **ELzma2ParseStatus** (2 connections) — `extern/lzma/Lzma2Dec.h`
+- **EXTERN_C_BEGIN** (1 connections)
+- **Index** (1 connections)
+- **Image** (1 connections)
 
 ## Relationships
 
-- [Community 133](Community_133.md) (11 shared connections)
-- [Community 94](Community_94.md) (4 shared connections)
-- [Community 13](Community_13.md) (4 shared connections)
-- [Community 114](Community_114.md) (3 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 834](Community_834.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
-- [Community 225](Community_225.md) (1 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
+- [Community 74](Community_74.md) (7 shared connections)
+- [Community 899](Community_899.md) (6 shared connections)
+- [Community 200](Community_200.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 356](Community_356.md) (2 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 628](Community_628.md) (1 shared connections)
+- [Community 75](Community_75.md) (1 shared connections)
+- [Community 123](Community_123.md) (1 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
-- `docs/archive/CHANGELOG_0.5_et_avant.md`
-- `docs/archive/CHANGELOG_0.7.md`
-- `src/core/AudioMix.cpp`
-- `src/core/AudioMix.hpp`
-- `src/core/Crossbar.hpp`
+- `extern/lzma/Lzma2Dec.h`
+- `extern/lzma/LzmaDec.h`
+- `src/util/WorkstationStarter.cpp`
+- `src/util/WorkstationStarter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (52%)
-- INFERRED: 27 (48%)
+- EXTRACTED: 67 (89%)
+- INFERRED: 8 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

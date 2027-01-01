@@ -1,6 +1,6 @@
 # Community 232
 
-> 86 nodes
+> 81 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **CYCLE_ACCURACY.md** (15 connections) — `docs/CYCLE_ACCURACY.md`
 - **WORKSTATION.md** (15 connections) — `docs/WORKSTATION.md`
 - **CPU_SWAP_GATE.md** (14 connections) — `docs/CPU_SWAP_GATE.md`
-- *... and 61 more nodes in this community*
+- *... and 56 more nodes in this community*
 
 ## Relationships
 
-- [Community 561](Community_561.md) (6 shared connections)
 - [Community 576](Community_576.md) (5 shared connections)
 - [Community 37](Community_37.md) (3 shared connections)
 - [Community 788](Community_788.md) (3 shared connections)
-- [Community 842](Community_842.md) (3 shared connections)
-- [Community 642](Community_642.md) (3 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
 - [Community 97](Community_97.md) (3 shared connections)
+- [Community 642](Community_642.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
 - [Community 939](Community_939.md) (2 shared connections)
 - [Community 817](Community_817.md) (2 shared connections)
-- [Community 674](Community_674.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 935](Community_935.md) (2 shared connections)
+- [Community 352](Community_352.md) (2 shared connections)
+- [Community 125](Community_125.md) (2 shared connections)
+- [Community 847](Community_847.md) (2 shared connections)
 
 ## Source Files
 
@@ -71,8 +71,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 629 (100%)
-- INFERRED: 3 (0%)
+- EXTRACTED: 631 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

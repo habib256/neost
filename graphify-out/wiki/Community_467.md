@@ -1,40 +1,44 @@
 # Community 467
 
-> 14 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Pending** (12 connections) — `src/gui/TosInstall.cpp`
-- **RomInstall** (8 connections) — `src/core/FirmwareCatalog.hpp`
-- **string** (2 connections)
-- **vector** (1 connections)
-- **copy** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **ok** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **target** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **why** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **error** (1 connections) — `src/gui/TosInstall.cpp`
-- **from** (1 connections) — `src/gui/TosInstall.cpp`
-- **machines** (1 connections) — `src/gui/TosInstall.cpp`
-- **open** (1 connections) — `src/gui/TosInstall.cpp`
-- **plan** (1 connections) — `src/gui/TosInstall.cpp`
-- **rom** (1 connections) — `src/gui/TosInstall.cpp`
+- **libretro_frontend.py** (17 connections) — `tools/libretro_frontend.py`
+- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
+- **read_controller_info()** (4 connections) — `tools/libretro_frontend.py`
+- **read_option_defs()** (4 connections) — `tools/libretro_frontend.py`
+- **._env()** (3 connections) — `tools/libretro_frontend.py`
+- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
+- **DiskControlExt** (1 connections) — `tools/libretro_frontend.py`
+- **Geometry** (1 connections) — `tools/libretro_frontend.py`
+- **Timing** (1 connections) — `tools/libretro_frontend.py`
+- **Variable** (1 connections) — `tools/libretro_frontend.py`
+- **midi_flush()** (1 connections) — `tools/libretro_frontend.py`
+- **midi_read()** (1 connections) — `tools/libretro_frontend.py`
+- **midi_write()** (1 connections) — `tools/libretro_frontend.py`
+- **Frontend libretro minimal, sans fenêtre, pour éprouver neost_libretro. Charge…** (1 connections) — `tools/libretro_frontend.py`
+- **retro_core_options_v2 → {clé: [valeurs]} (retro_core_option_v2_definition : six…** (1 connections) — `tools/libretro_frontend.py`
+- **retro_controller_info[] (terminé par types NULL) → {port: [(libellé, id)]}.** (1 connections) — `tools/libretro_frontend.py`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
+- [Community 86](Community_86.md) (5 shared connections)
+- [Community 172](Community_172.md) (3 shared connections)
+- [Community 614](Community_614.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 170](Community_170.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/FirmwareCatalog.hpp`
-- `src/gui/TosInstall.cpp`
+- `tools/libretro_frontend.py`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (90%)
+- INFERRED: 3 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,23 +1,10 @@
 # Community 106
 
-> 56 nodes
+> 42 nodes
 
 ## Key Concepts
 
 - **StePads** (55 connections) — `src/io/StePads.hpp`
-- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks — `GemdosHd.cpp`, `Rtc.cpp`, `Scu.hpp`, `StePads.hpp` ↔ `gemdos.c`, `cart.c`, `rtc.c`, `scu_vme.c`, `joy.c`** (11 connections) — `docs/HATARI_MAPPING.md`
-- **.normalizeAutoStartProgram()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
-- **.sel()** (4 connections) — `src/io/StePads.hpp`
-- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
-- **.readAnalog()** (3 connections) — `src/io/StePads.hpp`
-- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
-- **Joypads STE** (3 connections) — `docs/IMPLEMENTED.md`
-- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
-- **.readLightpen()** (2 connections) — `src/io/StePads.hpp`
-- **.setAnalog()** (2 connections) — `src/io/StePads.hpp`
-- **.stickData()** (2 connections) — `src/io/StePads.hpp`
-- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (2 connections) — `TODO.md`
 - **.noteLowByteRead()** (1 connections) — `src/io/StePads.hpp`
 - **.resetSelect()** (1 connections) — `src/io/StePads.hpp`
 - **.select()** (1 connections) — `src/io/StePads.hpp`
@@ -25,39 +12,44 @@
 - **.setMegaSte()** (1 connections) — `src/io/StePads.hpp`
 - **.writeSelectByte()** (1 connections) — `src/io/StePads.hpp`
 - **.writeSelectWord()** (1 connections) — `src/io/StePads.hpp`
-- **StateArchive** (1 connections)
 - **analog_** (1 connections) — `src/io/StePads.hpp`
 - **ANALOG_MAX** (1 connections) — `src/io/StePads.hpp`
 - **ANALOG_MID** (1 connections) — `src/io/StePads.hpp`
-- *... and 31 more nodes in this community*
+- **ANALOG_MIN** (1 connections) — `src/io/StePads.hpp`
+- **DOWN** (1 connections) — `src/io/StePads.hpp`
+- **FIRE** (1 connections) — `src/io/StePads.hpp`
+- **hasAnalog_** (1 connections) — `src/io/StePads.hpp`
+- **JAG_0** (1 connections) — `src/io/StePads.hpp`
+- **JAG_1** (1 connections) — `src/io/StePads.hpp`
+- **JAG_2** (1 connections) — `src/io/StePads.hpp`
+- **JAG_3** (1 connections) — `src/io/StePads.hpp`
+- **JAG_4** (1 connections) — `src/io/StePads.hpp`
+- **JAG_5** (1 connections) — `src/io/StePads.hpp`
+- **JAG_6** (1 connections) — `src/io/StePads.hpp`
+- **JAG_7** (1 connections) — `src/io/StePads.hpp`
+- **JAG_8** (1 connections) — `src/io/StePads.hpp`
+- **JAG_9** (1 connections) — `src/io/StePads.hpp`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 647](Community_647.md) (1 shared connections)
+- [Community 866](Community_866.md) (5 shared connections)
+- [Community 283](Community_283.md) (2 shared connections)
+- [Community 746](Community_746.md) (2 shared connections)
+- [Community 727](Community_727.md) (1 shared connections)
+- [Community 919](Community_919.md) (1 shared connections)
+- [Community 710](Community_710.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 - [Community 666](Community_666.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 935](Community_935.md) (1 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/IMPLEMENTED.md`
-- `src/io/GemdosHd.hpp`
 - `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (77%)
-- INFERRED: 19 (23%)
+- EXTRACTED: 51 (93%)
+- INFERRED: 4 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

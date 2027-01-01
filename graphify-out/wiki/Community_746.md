@@ -1,29 +1,36 @@
 # Community 746
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **case_load_unload_cycles()** (7 connections) — `tools/run_libretro.py`
-- **_live_heap_kb()** (3 connections) — `tools/run_libretro.py`
-- **_fd_count()** (2 connections) — `tools/run_libretro.py`
-- **cycle()** (1 connections) — `tools/run_libretro.py`
-- **Octets alloués et non rendus (pas la mémoire résidente, que l'allocateur garde)…** (1 connections) — `tools/run_libretro.py`
-- **Chargements, déchargements, deinit et init répétés : ni descripteur de fichier…** (1 connections) — `tools/run_libretro.py`
+- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (7 connections) — `docs/IMPLEMENTED.md`
+- **.readAnalog()** (3 connections) — `src/io/StePads.hpp`
+- **Joypads STE** (3 connections) — `docs/IMPLEMENTED.md`
+- **IKBD HD6301** (2 connections) — `docs/IMPLEMENTED.md`
+- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (2 connections) — `TODO.md`
+- **ACIA clavier** (1 connections) — `docs/IMPLEMENTED.md`
+- **Clavier et souris de l'hôte, traces et pilotage** (1 connections) — `docs/IMPLEMENTED.md`
+- **MIDI** (1 connections) — `docs/IMPLEMENTED.md`
+- **MIDI de l'hôte : synthés, appareils, MTC** (1 connections) — `docs/IMPLEMENTED.md`
 
 ## Relationships
 
-- [Community 76](Community_76.md) (4 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
+- [Community 106](Community_106.md) (2 shared connections)
+- [Community 665](Community_665.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 752](Community_752.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `TODO.md`
+- `docs/IMPLEMENTED.md`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (69%)
+- INFERRED: 4 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

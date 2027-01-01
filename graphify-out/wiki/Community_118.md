@@ -1,6 +1,6 @@
 # Community 118
 
-> 78 nodes
+> 79 nodes
 
 ## Key Concepts
 
@@ -8,12 +8,11 @@
 - **StackFrame** (26 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **M68kException** (21 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **BusError** (16 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::execInterrupt()** (13 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
 - **Moira::execBusError()** (11 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **.getSR()** (10 connections) — `extern/moira/Moira/Moira.h`
 - **.peekInstr()** (9 connections) — `extern/moira/Moira/Moira.h`
 - **.clearTraceFlags()** (9 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::execAddressError()** (9 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::setSR()** (9 connections) — `extern/moira/Moira/MoiraRegisters_cpp.h`
 - **.setSupervisorMode()** (8 connections) — `extern/moira/Moira/Moira.h`
 - **DoubleFault** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Moira::processException()** (7 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
@@ -23,28 +22,29 @@
 - **Moira::execFpuTrap()** (6 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
 - **Moira::jumpToVector()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **willProcessFault()** (6 connections) — `extern/moira/Moira/MoiraInterface.h`
-- **.getIrqVector()** (5 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::execTrapv()** (5 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **Moira::shiftPendingCCR()** (5 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
 - **Moira::writeStackFrame0000()** (5 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
 - **Moira::writeStackFrame1011UAE()** (5 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
 - **exception** (5 connections)
-- *... and 53 more nodes in this community*
+- **Moira::move16()** (4 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
+- **Moira::rethrowA()** (4 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
 - [Community 2](Community_2.md) (33 shared connections)
-- [Community 26](Community_26.md) (15 shared connections)
 - [Community 112](Community_112.md) (13 shared connections)
-- [Community 16](Community_16.md) (10 shared connections)
-- [Community 8](Community_8.md) (6 shared connections)
-- [Community 28](Community_28.md) (6 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 391](Community_391.md) (4 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 16](Community_16.md) (12 shared connections)
+- [Community 26](Community_26.md) (10 shared connections)
+- [Community 28](Community_28.md) (8 shared connections)
+- [Community 391](Community_391.md) (7 shared connections)
+- [Community 8](Community_8.md) (5 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
-- [Community 97](Community_97.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 - [Community 0](Community_0.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 661](Community_661.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,12 +53,13 @@
 - `extern/moira/Moira/MoiraExceptions_cpp.h`
 - `extern/moira/Moira/MoiraExec_cpp.h`
 - `extern/moira/Moira/MoiraInterface.h`
+- `extern/moira/Moira/MoiraRegisters_cpp.h`
 - `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 152 (70%)
-- INFERRED: 65 (30%)
+- EXTRACTED: 149 (71%)
+- INFERRED: 60 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

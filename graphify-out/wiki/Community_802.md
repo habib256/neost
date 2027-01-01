@@ -4,26 +4,26 @@
 
 ## Key Concepts
 
-- **DateTime** (8 connections) — `src/io/Rtc.hpp`
-- **day** (1 connections) — `src/io/Rtc.hpp`
-- **hour** (1 connections) — `src/io/Rtc.hpp`
-- **min** (1 connections) — `src/io/Rtc.hpp`
-- **month** (1 connections) — `src/io/Rtc.hpp`
-- **sec** (1 connections) — `src/io/Rtc.hpp`
-- **wday** (1 connections) — `src/io/Rtc.hpp`
-- **year** (1 connections) — `src/io/Rtc.hpp`
+- **Transfer** (8 connections) — `src/core/NfVdi.cpp`
+- **.clip()** (2 connections) — `src/core/NfVdi.cpp`
+- **dx** (1 connections) — `src/core/NfVdi.cpp`
+- **dy** (1 connections) — `src/core/NfVdi.cpp`
+- **height** (1 connections) — `src/core/NfVdi.cpp`
+- **sx** (1 connections) — `src/core/NfVdi.cpp`
+- **sy** (1 connections) — `src/core/NfVdi.cpp`
+- **width** (1 connections) — `src/core/NfVdi.cpp`
 
 ## Relationships
 
-- [Community 283](Community_283.md) (1 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Rtc.hpp`
+- `src/core/NfVdi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

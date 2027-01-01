@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **StxStats** (12 connections) — `src/io/IpfImage.hpp`
+- **StxStats** (13 connections) — `src/io/IpfImage.hpp`
 - **dataCrcErrors** (1 connections) — `src/io/IpfImage.hpp`
 - **deleted** (1 connections) — `src/io/IpfImage.hpp`
 - **fuzzySectors** (1 connections) — `src/io/IpfImage.hpp`
@@ -17,6 +17,7 @@
 ## Relationships
 
 - [Community 610](Community_610.md) (3 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
 - [Community 78](Community_78.md) (1 shared connections)
 
 ## Source Files
@@ -25,7 +26,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

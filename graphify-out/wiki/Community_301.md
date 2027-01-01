@@ -1,15 +1,16 @@
 # Community 301
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
+- **IkbdHeld.hpp** (11 connections) — `src/io/IkbdHeld.hpp`
 - **Held** (10 connections) — `src/io/IkbdHeld.hpp`
 - **capture()** (7 connections) — `src/io/IkbdHeld.hpp`
 - **restore()** (7 connections) — `src/io/IkbdHeld.hpp`
+- **.hostKeyDown()** (5 connections) — `src/io/Ikbd.hpp`
 - **.hostJoystick()** (4 connections) — `src/io/Ikbd.hpp`
 - **.hostButtons()** (3 connections) — `src/io/Ikbd.hpp`
-- **.hostKeyDown()** (3 connections) — `src/io/Ikbd.hpp`
 - **captureFrom()** (3 connections) — `src/io/IkbdHeld.hpp`
 - **restoreTo()** (3 connections) — `src/io/IkbdHeld.hpp`
 - **Ikbd** (2 connections)
@@ -21,9 +22,13 @@
 
 ## Relationships
 
-- [Community 899](Community_899.md) (5 shared connections)
 - [Community 7](Community_7.md) (3 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
 - [Community 142](Community_142.md) (1 shared connections)
+- [Community 727](Community_727.md) (1 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
@@ -32,8 +37,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 21 (75%)
-- INFERRED: 7 (25%)
+- EXTRACTED: 27 (75%)
+- INFERRED: 9 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

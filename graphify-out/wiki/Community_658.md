@@ -4,12 +4,12 @@
 
 ## Key Concepts
 
-- **DebuggerUi** (22 connections) — `src/gui/App.hpp`
-- **ExtraView** (13 connections) — `src/gui/App.hpp`
+- **DebuggerUi** (23 connections) — `src/gui/App.hpp`
+- **ExtraView** (14 connections) — `src/gui/App.hpp`
 - **Memo** (12 connections) — `src/core/DisasmNav.hpp`
 - **.clear()** (4 connections) — `src/core/DisasmNav.hpp`
-- **recordStop()** (3 connections) — `src/gui/DebugWindows.cpp`
 - **array** (2 connections)
+- **View** (2 connections)
 - **View** (2 connections)
 - **size_t** (1 connections)
 - **vector** (1 connections)
@@ -33,19 +33,17 @@
 
 ## Relationships
 
+- [Community 1](Community_1.md) (4 shared connections)
 - [Community 98](Community_98.md) (3 shared connections)
-- [Community 1](Community_1.md) (3 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
 - [Community 298](Community_298.md) (1 shared connections)
 - [Community 241](Community_241.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/DisasmNav.hpp`
 - `src/gui/App.hpp`
-- `src/gui/DebugWindows.cpp`
 
 ## Audit Trail
 

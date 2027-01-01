@@ -1,48 +1,47 @@
 # Community 423
 
-> 22 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **live** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Operand** (23 connections) — `src/core/M68kOperand.hpp`
+- **M68kOperand.cpp** (19 connections) — `src/core/M68kOperand.cpp`
+- **indexReg()** (7 connections) — `src/core/M68kOperand.cpp`
+- **string** (7 connections)
+- **lower()** (6 connections) — `src/core/M68kOperand.cpp`
+- **parse()** (6 connections) — `src/core/M68kOperand.cpp`
+- **number()** (5 connections) — `src/core/M68kOperand.cpp`
+- **regIndex()** (5 connections) — `src/core/M68kOperand.cpp`
+- **conditionTrue()** (4 connections) — `src/core/M68kOperand.cpp`
+- **trim()** (4 connections) — `src/core/M68kOperand.cpp`
+- **Operand** (1 connections)
+- **disp** (1 connections) — `src/core/M68kOperand.hpp`
+- **reg** (1 connections) — `src/core/M68kOperand.hpp`
+- **scale** (1 connections) — `src/core/M68kOperand.hpp`
+- **text** (1 connections) — `src/core/M68kOperand.hpp`
+- **value** (1 connections) — `src/core/M68kOperand.hpp`
+- **xlong** (1 connections) — `src/core/M68kOperand.hpp`
+- **xreg** (1 connections) — `src/core/M68kOperand.hpp`
 
 ## Relationships
 
-- [Community 158](Community_158.md) (5 shared connections)
-- [Community 647](Community_647.md) (3 shared connections)
+- [Community 175](Community_175.md) (13 shared connections)
+- [Community 774](Community_774.md) (2 shared connections)
+- [Community 846](Community_846.md) (2 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 497](Community_497.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `src/core/M68kOperand.cpp`
+- `src/core/M68kOperand.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 58 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

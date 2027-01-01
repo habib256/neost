@@ -1,63 +1,69 @@
 # Community 95
 
-> 48 nodes
+> 101 nodes
 
 ## Key Concepts
 
-- **VideoCounter** (39 connections) — `src/core/Shifter.hpp`
-- **Shifter::beginFrame()** (12 connections) — `src/core/Shifter.cpp`
-- **.resizeFor()** (11 connections) — `src/core/Shifter.hpp`
-- **FrameGeometry** (10 connections) — `src/core/Shifter.hpp`
-- **.syncGlueFrame()** (8 connections) — `src/core/Shifter.hpp`
+- **machineIsSte()** (41 connections) — `src/core/MachineType.hpp`
+- **VideoCounter** (40 connections) — `src/core/Shifter.hpp`
+- **VideoGlue.cpp** (39 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::glueSelfTest()** (33 connections) — `src/core/VideoGlue.cpp`
+- **.geometry()** (29 connections) — `src/core/Shifter.hpp`
+- **VideoCounter.cpp** (27 connections) — `src/core/VideoCounter.cpp`
+- **Shifter::endVideoLine()** (20 connections) — `src/core/VideoCounter.cpp`
+- **.wakestate()** (19 connections) — `src/core/Shifter.hpp`
+- **.write8Impl()** (18 connections) — `src/core/Shifter.hpp`
+- **.read8()** (17 connections) — `src/core/Shifter.hpp`
+- **lineLenAttrEnv()** (15 connections) — `src/core/ShifterInternal.hpp`
+- **Shifter::writeVideoCounterByte()** (12 connections) — `src/core/VideoCounter.cpp`
+- **.videoCounter()** (11 connections) — `src/core/Shifter.hpp`
+- **ShifterInternal.hpp** (11 connections) — `src/core/ShifterInternal.hpp`
+- **liveFrameClock_** (11 connections) — `src/core/Shifter.hpp`
+- **.recordColorWrite()** (9 connections) — `src/core/Shifter.hpp`
 - **Shifter::reset()** (8 connections) — `src/core/Shifter.cpp`
-- **Shifter::glueBenchReplay()** (7 connections) — `src/core/VideoGlue.cpp`
-- **WriteMode** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::Shifter()** (5 connections) — `src/core/Shifter.cpp`
-- **Splice** (3 connections) — `src/core/Shifter.hpp`
-- **.updateRasterWindow()** (3 connections) — `src/core/Shifter.hpp`
-- **Shifter::restartVideoCounter()** (3 connections) — `src/core/VideoCounter.cpp`
-- **.applyWrite()** (3 connections) — `src/core/Shifter.hpp`
-- **.beginFrame()** (3 connections) — `src/core/VideoWriteLog.hpp`
-- **Mode** (3 connections)
-- **.beginTtFrame()** (2 connections) — `src/core/Shifter.hpp`
-- **.lineBorder336()** (2 connections) — `src/core/Shifter.hpp`
-- **.beginFrame()** (2 connections) — `src/core/Shifter.hpp`
-- **.clearPendingWrites()** (2 connections) — `src/core/Shifter.hpp`
-- **.clearStopInc()** (2 connections) — `src/core/Shifter.hpp`
-- **.resetAll()** (2 connections) — `src/core/Shifter.hpp`
-- **.restart()** (2 connections) — `src/core/Shifter.hpp`
-- **.setLineForTest()** (2 connections) — `src/core/Shifter.hpp`
-- **array** (1 connections)
-- **vector** (1 connections)
-- *... and 23 more nodes in this community*
+- **Shifter::videoCounter()** (8 connections) — `src/core/VideoCounter.cpp`
+- **Shifter::recordSyncWrite()** (7 connections) — `src/core/VideoGlue.cpp`
+- **envFlag()** (7 connections) — `src/core/ShifterInternal.hpp`
+- **Bug hunt multi-agents (2026-07-29)** (7 connections) — `docs/archive/CHANGELOG_0.5_et_avant.md`
+- **A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28)** (7 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **.logWrite()** (6 connections) — `src/core/Shifter.hpp`
+- **Shifter::fetchWindowFrom()** (6 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::timerBFrameCycleForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- *... and 76 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (34 shared connections)
-- [Community 757](Community_757.md) (7 shared connections)
-- [Community 396](Community_396.md) (3 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 448](Community_448.md) (1 shared connections)
-- [Community 502](Community_502.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 394](Community_394.md) (1 shared connections)
-- [Community 680](Community_680.md) (1 shared connections)
+- [Community 5](Community_5.md) (72 shared connections)
+- [Community 691](Community_691.md) (47 shared connections)
+- [Community 71](Community_71.md) (13 shared connections)
+- [Community 396](Community_396.md) (9 shared connections)
+- [Community 226](Community_226.md) (8 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 727](Community_727.md) (7 shared connections)
+- [Community 541](Community_541.md) (7 shared connections)
+- [Community 899](Community_899.md) (7 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 855](Community_855.md) (5 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
 
 ## Source Files
 
+- `docs/archive/CHANGELOG_0.5_et_avant.md`
+- `docs/archive/CHANGELOG_0.6.md`
+- `src/core/Bus.hpp`
+- `src/core/MachineType.hpp`
 - `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
+- `src/core/ShifterInternal.hpp`
+- `src/core/ShifterMixed.cpp`
 - `src/core/VideoCounter.cpp`
 - `src/core/VideoGlue.cpp`
 - `src/core/VideoWriteLog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (80%)
-- INFERRED: 22 (20%)
+- EXTRACTED: 263 (61%)
+- INFERRED: 171 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

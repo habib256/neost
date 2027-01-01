@@ -1,27 +1,34 @@
 # Community 806
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Layout** (5 connections) — `src/gui/Panels.hpp`
-- **icon** (1 connections) — `src/gui/Panels.hpp`
-- **id** (1 connections) — `src/gui/Panels.hpp`
-- **label** (1 connections) — `src/gui/Panels.hpp`
-- **tip** (1 connections) — `src/gui/Panels.hpp`
+- **drawTosInstall()** (6 connections) — `src/gui/TosInstall.cpp`
+- **installDroppedTos()** (5 connections) — `src/gui/TosInstall.cpp`
+- **userRomsDir()** (5 connections) — `src/gui/TosInstall.cpp`
+- **userRomsDirPath()** (5 connections) — `src/gui/TosInstall.cpp`
+- **string** (4 connections)
+- **App** (4 connections)
+- **modelLabel()** (3 connections) — `src/gui/TosInstall.cpp`
+- **ConfigUi** (1 connections)
 
 ## Relationships
 
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/Panels.hpp`
+- `src/gui/TosInstall.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 18 (82%)
+- INFERRED: 4 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

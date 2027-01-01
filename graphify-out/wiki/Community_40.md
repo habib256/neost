@@ -1,71 +1,60 @@
 # Community 40
 
-> 103 nodes
+> 53 nodes
 
 ## Key Concepts
 
-- **main()** (102 connections) — `src/headless/main_headless.cpp`
-- **MidiRing** (41 connections) — `src/net/MidiRing.hpp`
-- **Tracer** (23 connections) — `src/core/Tracer.hpp`
+- **MidiRing** (43 connections) — `src/net/MidiRing.hpp`
 - **main()** (12 connections) — `tests/midi_ring_logic.cpp`
-- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
 - **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
 - **Stats** (7 connections) — `src/net/MidiRing.hpp`
 - **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
 - **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
-- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
 - **.encode()** (6 connections) — `src/net/MidiRing.hpp`
 - **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
 - **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
-- **argKeys()** (6 connections) — `src/headless/main_headless.cpp`
 - **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
 - **.poll()** (5 connections) — `src/net/MidiRing.hpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
-- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
-- **stScancode()** (5 connections) — `src/headless/main_headless.cpp`
 - **.flush()** (4 connections) — `src/net/MidiRing.hpp`
 - **.open()** (4 connections) — `src/net/MidiRing.hpp`
-- **.close()** (4 connections) — `src/core/Tracer.hpp`
-- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
-- *... and 78 more nodes in this community*
+- **.setMidiSink()** (3 connections) — `src/io/MidiAcia.hpp`
+- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
+- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
+- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
+- **string** (3 connections)
+- **Anneau MIDI réseau — MIDIMaze en ligne (`--midi-net H:P[:L]`)** (3 connections) — `docs/EXTENSIONS.md`
+- **be32()** (2 connections) — `src/net/MidiRing.cpp`
+- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
+- **.close()** (1 connections) — `src/net/MidiRing.hpp`
+- **.close()** (1 connections) — `src/net/MidiRing.hpp`
+- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
+- **vector** (1 connections)
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (15 shared connections)
-- [Community 196](Community_196.md) (15 shared connections)
-- [Community 220](Community_220.md) (6 shared connections)
-- [Community 69](Community_69.md) (6 shared connections)
-- [Community 41](Community_41.md) (6 shared connections)
+- [Community 196](Community_196.md) (13 shared connections)
 - [Community 436](Community_436.md) (6 shared connections)
-- [Community 290](Community_290.md) (5 shared connections)
-- [Community 787](Community_787.md) (5 shared connections)
-- [Community 166](Community_166.md) (4 shared connections)
-- [Community 163](Community_163.md) (4 shared connections)
-- [Community 206](Community_206.md) (3 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
 - [Community 25](Community_25.md) (3 shared connections)
+- [Community 727](Community_727.md) (2 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 325](Community_325.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/CHANGELOG_0.6.md`
-- `src/audio/MidiInHost.hpp`
-- `src/core/Machine.hpp`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/App.cpp`
-- `src/headless/Observe.hpp`
-- `src/headless/YmDump.hpp`
-- `src/headless/main_headless.cpp`
+- `docs/EXTENSIONS.md`
+- `src/io/MidiAcia.hpp`
 - `src/net/MidiRing.cpp`
 - `src/net/MidiRing.hpp`
 - `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 174 (63%)
-- INFERRED: 103 (37%)
+- EXTRACTED: 75 (73%)
+- INFERRED: 28 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,11 +1,10 @@
 # Community 316
 
-> 33 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Frame** (22 connections) — `src/core/Videl.hpp`
-- **Layout** (15 connections) — `src/core/Videl.hpp`
+- **Frame** (23 connections) — `src/core/Videl.hpp`
 - **advance** (1 connections) — `src/core/Videl.hpp`
 - **base** (1 connections) — `src/core/Videl.hpp`
 - **busHz** (1 connections) — `src/core/Videl.hpp`
@@ -25,17 +24,12 @@
 - **vbe** (1 connections) — `src/core/Videl.hpp`
 - **vdb** (1 connections) — `src/core/Videl.hpp`
 - **vde** (1 connections) — `src/core/Videl.hpp`
-- **bottom** (1 connections) — `src/core/Videl.hpp`
-- **bpp** (1 connections) — `src/core/Videl.hpp`
-- **dbl** (1 connections) — `src/core/Videl.hpp`
-- **height** (1 connections) — `src/core/Videl.hpp`
-- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 539](Community_539.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
+- [Community 572](Community_572.md) (2 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,7 +37,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 36 (100%)
+- EXTRACTED: 23 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

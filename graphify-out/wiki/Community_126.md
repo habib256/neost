@@ -27,13 +27,13 @@
 
 ## Relationships
 
-- [Community 67](Community_67.md) (3 shared connections)
 - [Community 93](Community_93.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 220](Community_220.md) (2 shared connections)
 - [Community 164](Community_164.md) (2 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 - [Community 673](Community_673.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
 
 ## Source Files
 

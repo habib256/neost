@@ -1,78 +1,62 @@
 # Community 7
 
-> 346 nodes
+> 251 nodes
 
 ## Key Concepts
 
-- **Ikbd** (315 connections) — `src/io/Ikbd.hpp`
-- **.liveNow()** (102 connections) — `src/core/Scheduler.hpp`
-- **Ikbd.cpp** (94 connections) — `src/io/Ikbd.cpp`
-- **.hardReset()** (58 connections) — `src/core/Machine.hpp`
-- **.schedule()** (56 connections) — `src/core/Scheduler.hpp`
-- **.rawCyclesUntil()** (50 connections) — `src/core/Scheduler.hpp`
-- **.cancel()** (47 connections) — `src/core/Scheduler.hpp`
-- **Machine::installSchedulerCallbacks()** (44 connections) — `src/core/Machine.cpp`
-- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
-- **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
-- **.firingDue()** (22 connections) — `src/core/Scheduler.hpp`
-- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
-- **.scheduleFrameEvents()** (18 connections) — `src/core/Machine.hpp`
-- **.nowCyc()** (18 connections) — `src/io/Fdc.hpp`
-- **.firmwareEventTime()** (18 connections) — `src/io/Ikbd.hpp`
-- **.rxFree()** (16 connections) — `src/io/Ikbd.hpp`
+- **Ikbd** (343 connections) — `src/io/Ikbd.hpp`
+- **IkbdMcu.cpp** (26 connections) — `src/io/IkbdMcu.cpp`
 - **.receiveSerialByte()** (15 connections) — `src/io/Ikbd.hpp`
-- **.setXsint()** (14 connections) — `src/core/DmaSound.hpp`
-- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
-- **7. IKBD / ACIA / MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (14 connections) — `docs/HATARI_MAPPING.md`
-- **.keyEvent()** (13 connections) — `src/io/Ikbd.hpp`
-- **.resetHw()** (13 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onJoystickMonitor()** (13 connections) — `src/io/Ikbd.cpp`
-- **.catchUpCpuTx()** (12 connections) — `src/io/Ikbd.hpp`
-- **ACIA, IKBD et MIDI — écarts voulus (ne pas réaligner)** (12 connections) — `docs/HATARI_DIVERGENCES.md`
-- *... and 321 more nodes in this community*
+- **CustomW** (8 connections) — `src/io/Ikbd.hpp`
+- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
+- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
+- **.runMcu()** (7 connections) — `src/io/Ikbd.hpp`
+- **CustomR** (6 connections) — `src/io/Ikbd.hpp`
+- **JoystickMode** (6 connections) — `src/io/Ikbd.hpp`
+- **.isMcuRom()** (6 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::isMcuRom()** (6 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::setMcuRom()** (6 connections) — `src/io/IkbdMcu.cpp`
+- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
+- **.cmdLength()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
+- **Ce qui se bascule** (5 connections) — `docs/LLE_HLE.md`
+- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
+- **.exitExeMode()** (4 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::loadMcuRom()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::mcuLineLow()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::mcuMouse()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::receiveMcu()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **.audioSculptureWrite()** (3 connections) — `src/io/Ikbd.hpp`
+- **.dragonnelsWrite()** (3 connections) — `src/io/Ikbd.hpp`
+- **.mcuClock()** (3 connections) — `src/io/Ikbd.hpp`
+- *... and 226 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (76 shared connections)
-- [Community 52](Community_52.md) (52 shared connections)
-- [Community 647](Community_647.md) (41 shared connections)
-- [Community 13](Community_13.md) (40 shared connections)
-- [Community 12](Community_12.md) (26 shared connections)
-- [Community 10](Community_10.md) (25 shared connections)
-- [Community 899](Community_899.md) (22 shared connections)
-- [Community 25](Community_25.md) (18 shared connections)
-- [Community 558](Community_558.md) (16 shared connections)
-- [Community 244](Community_244.md) (16 shared connections)
-- [Community 242](Community_242.md) (16 shared connections)
-- [Community 5](Community_5.md) (15 shared connections)
+- [Community 6](Community_6.md) (120 shared connections)
+- [Community 52](Community_52.md) (23 shared connections)
+- [Community 899](Community_899.md) (6 shared connections)
+- [Community 558](Community_558.md) (6 shared connections)
+- [Community 165](Community_165.md) (5 shared connections)
+- [Community 428](Community_428.md) (5 shared connections)
+- [Community 205](Community_205.md) (4 shared connections)
+- [Community 727](Community_727.md) (3 shared connections)
+- [Community 301](Community_301.md) (3 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/IMPLEMENTED.md`
 - `docs/LLE_HLE.md`
-- `docs/archive/CHANGELOG_0.5_et_avant.md`
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/Scheduler.hpp`
-- `src/core/Shifter.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
 - `src/io/Ikbd.cpp`
 - `src/io/Ikbd.hpp`
 - `src/io/IkbdMcu.cpp`
-- `src/io/Mfp.cpp`
-- `src/io/Mfp.hpp`
-- `src/io/MidiAcia.cpp`
-- `src/io/MidiAcia.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 698 (53%)
-- INFERRED: 625 (47%)
+- EXTRACTED: 418 (86%)
+- INFERRED: 69 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

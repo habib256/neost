@@ -1,30 +1,35 @@
 # Community 714
 
-> 7 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Port** (8 connections) — `src/io/PortDevices.hpp`
-- **CartButton** (1 connections) — `src/io/PortDevices.hpp`
-- **Count** (1 connections) — `src/io/PortDevices.hpp`
-- **Joy0** (1 connections) — `src/io/PortDevices.hpp`
-- **Joy1** (1 connections) — `src/io/PortDevices.hpp`
-- **Printer** (1 connections) — `src/io/PortDevices.hpp`
-- **Rs232** (1 connections) — `src/io/PortDevices.hpp`
+- **Options** (13 connections) — `src/headless/Server.hpp`
+- **function** (1 connections)
+- **string** (1 connections)
+- **SymbolTable** (1 connections)
+- **destinationConflict** (1 connections) — `src/headless/Server.hpp`
+- **identityHead** (1 connections) — `src/headless/Server.hpp`
+- **identityTail** (1 connections) — `src/headless/Server.hpp`
+- **mountFloppy** (1 connections) — `src/headless/Server.hpp`
+- **probes** (1 connections) — `src/headless/Server.hpp`
+- **slots** (1 connections) — `src/headless/Server.hpp`
+- **symbols** (1 connections) — `src/headless/Server.hpp`
 
 ## Relationships
 
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/PortDevices.hpp`
+- `src/headless/Server.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

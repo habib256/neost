@@ -1,69 +1,70 @@
 # Community 98
 
-> 111 nodes
+> 107 nodes
 
 ## Key Concepts
 
+- **DebugWindows.cpp** (65 connections) — `src/gui/DebugWindows.cpp`
 - **drawDebugger()** (54 connections) — `src/gui/DebugWindows.cpp`
 - **.addressMask()** (37 connections) — `src/core/Bus.hpp`
+- **SymbolTable** (30 connections) — `src/core/Symbols.hpp`
 - **drawSideWindows()** (27 connections) — `src/gui/AppLoop.cpp`
-- **BreakList.cpp** (22 connections) — `src/core/BreakList.cpp`
-- **List** (21 connections) — `src/core/BreakList.hpp`
-- **.reconcile()** (21 connections) — `src/core/BreakList.hpp`
+- **.reg()** (23 connections) — `src/core/Cpu68k.hpp`
+- **Symbols.cpp** (22 connections) — `src/core/Symbols.cpp`
 - **breakMenu()** (20 connections) — `src/gui/DebugWindows.cpp`
 - **drawExtraDisasmView()** (20 connections) — `src/gui/DebugWindows.cpp`
+- **.lookup()** (18 connections) — `src/core/Symbols.hpp`
 - **drawBreakpointTool()** (18 connections) — `src/gui/DebugWindows.cpp`
 - **App** (18 connections)
 - **drawWatchWindow()** (17 connections) — `src/gui/DebugWindows.cpp`
 - **Machine** (17 connections)
 - **palette** (16 connections) — `src/gui/DebugWindows.cpp`
-- **.onStop()** (15 connections) — `src/core/BreakList.hpp`
-- **heatSetWatch()** (15 connections) — `src/gui/HeatMapWindow.cpp`
+- **.nameFor()** (15 connections) — `src/core/Symbols.hpp`
 - **.disassemble()** (14 connections) — `src/core/Cpu68k.hpp`
-- **.add()** (14 connections) — `src/core/BreakList.hpp`
+- **applyDebugLaunch()** (14 connections) — `src/gui/AppInit.cpp`
 - **drawHexViewer()** (14 connections) — `src/gui/DebugWindows.cpp`
 - **drawRegisters()** (14 connections) — `src/gui/DebugWindows.cpp`
+- **.load()** (13 connections) — `src/core/Symbols.hpp`
+- **.peek16()** (13 connections) — `src/core/Bus.hpp`
 - **writeDebugBytes()** (13 connections) — `src/gui/DebugWindows.cpp`
-- **.arm()** (12 connections) — `src/core/BreakList.hpp`
 - **drawExtraMemoryView()** (12 connections) — `src/gui/DebugWindows.cpp`
 - **ListingSource** (11 connections) — `src/gui/DebugWindows.cpp`
-- **.describe()** (11 connections) — `src/headless/Server.cpp`
-- **drawBitmapExplorer()** (11 connections) — `src/gui/DebugWindows.cpp`
-- *... and 86 more nodes in this community*
+- *... and 82 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (50 shared connections)
-- [Community 67](Community_67.md) (31 shared connections)
-- [Community 121](Community_121.md) (17 shared connections)
-- [Community 142](Community_142.md) (16 shared connections)
-- [Community 14](Community_14.md) (16 shared connections)
-- [Community 166](Community_166.md) (16 shared connections)
-- [Community 182](Community_182.md) (9 shared connections)
-- [Community 680](Community_680.md) (8 shared connections)
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 541](Community_541.md) (7 shared connections)
-- [Community 275](Community_275.md) (7 shared connections)
-- [Community 371](Community_371.md) (6 shared connections)
+- [Community 186](Community_186.md) (29 shared connections)
+- [Community 27](Community_27.md) (27 shared connections)
+- [Community 899](Community_899.md) (18 shared connections)
+- [Community 541](Community_541.md) (15 shared connections)
+- [Community 121](Community_121.md) (13 shared connections)
+- [Community 855](Community_855.md) (13 shared connections)
+- [Community 67](Community_67.md) (13 shared connections)
+- [Community 142](Community_142.md) (10 shared connections)
+- [Community 182](Community_182.md) (10 shared connections)
+- [Community 200](Community_200.md) (9 shared connections)
+- [Community 228](Community_228.md) (8 shared connections)
+- [Community 128](Community_128.md) (8 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/core/BreakList.cpp`
-- `src/core/BreakList.hpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/NatFeats.hpp`
+- `src/core/Symbols.cpp`
+- `src/core/Symbols.hpp`
 - `src/core/Tracer.hpp`
+- `src/core/WatchList.hpp`
+- `src/gui/App.hpp`
+- `src/gui/AppInit.cpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/DebugWindows.cpp`
-- `src/gui/HeatMapWindow.cpp`
-- `src/headless/Server.cpp`
+- `tests/debugger_tools_logic.cpp`
+- `tests/disasm_nav_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 298 (53%)
-- INFERRED: 269 (47%)
+- EXTRACTED: 306 (52%)
+- INFERRED: 286 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

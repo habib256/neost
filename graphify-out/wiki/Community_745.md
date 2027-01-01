@@ -1,31 +1,44 @@
 # Community 745
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **build()** (8 connections) — `tools/make_fx68k_programs.py`
-- **vectors()** (4 connections) — `tools/make_fx68k_programs.py`
-- **handlers()** (4 connections) — `tools/make_fx68k_programs.py`
-- **main()** (3 connections) — `tools/make_fx68k_programs.py`
-- **Table des vecteurs : 256 mots longs, chaque entrée pointe un label du code.** (1 connections) — `tools/make_fx68k_programs.py`
-- **Gestionnaires communs. PC empilé : groupe 0 → via la cellule $2000 (cont) ;…** (1 connections) — `tools/make_fx68k_programs.py`
+- **Architecture** (10 connections) — `DEV.md`
+- **Framing** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **.process()** (5 connections) — `src/gui/CrtEffectStack.h`
+- **.createTextures()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Crop240** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Crop270** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Full** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 107](Community_107.md) (4 shared connections)
-- [Community 485](Community_485.md) (3 shared connections)
-- [Community 678](Community_678.md) (3 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
+- [Community 273](Community_273.md) (2 shared connections)
+- [Community 43](Community_43.md) (2 shared connections)
+- [Community 416](Community_416.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 256](Community_256.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_fx68k_programs.py`
+- `DEV.md`
+- `src/gui/CrtEffectStack.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (50%)
+- INFERRED: 11 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---
