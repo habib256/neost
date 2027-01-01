@@ -4,24 +4,23 @@
 
 ## Key Concepts
 
-- **Interruptions et horloge** (4 connections) — `docs/TT_BRINGUP.md`
-- **Son DMA et cache des E/S** (2 connections) — `docs/TT_BRINGUP.md`
-- **Dix vérifications du calendrier TT (2026-12-29)** (1 connections) — `docs/TT_BRINGUP.md`
-- **Stimuli de mesure pour vidéo, DMA et interruptions** (1 connections) — `docs/TT_BRINGUP.md`
+- **PointerAction** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **left** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 286](Community_286.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/TT_BRINGUP.md`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

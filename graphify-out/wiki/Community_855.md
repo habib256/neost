@@ -1,26 +1,34 @@
 # Community 855
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **count** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **failures** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **CoreLogLevel** (6 connections) — `src/libretro/LogLevel.hpp`
+- **LogLevel.hpp** (5 connections) — `src/libretro/LogLevel.hpp`
+- **coreLogLevel()** (3 connections) — `src/libretro/LogLevel.hpp`
+- **testLogSink()** (3 connections) — `tests/libretro_frontier_logic.cpp`
+- **Debug** (1 connections) — `src/libretro/LogLevel.hpp`
+- **Error** (1 connections) — `src/libretro/LogLevel.hpp`
+- **Info** (1 connections) — `src/libretro/LogLevel.hpp`
+- **Warn** (1 connections) — `src/libretro/LogLevel.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 664](Community_664.md) (2 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_data_crc_write_logic.cpp`
+- `src/libretro/LogLevel.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,36 +1,39 @@
 # Community 832
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
-- **main()** (7 connections) — `tools/drive_memdiff.py`
-- **Server** (6 connections) — `tools/drive_memdiff.py`
-- **runs()** (3 connections) — `tools/drive_memdiff.py`
-- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
-- **.dump()** (3 connections) — `tools/drive_memdiff.py`
-- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
-- **read_word()** (2 connections) — `tools/drive_memdiff.py`
-- **.close()** (2 connections) — `tools/drive_memdiff.py`
-- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
-- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
-- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
+- **png_logic.cpp** (18 connections) — `tests/png_logic.cpp`
+- **testStructure()** (6 connections) — `tests/png_logic.cpp`
+- **testEdges()** (5 connections) — `tests/png_logic.cpp`
+- **testPng()** (5 connections) — `tests/png_logic.cpp`
+- **check()** (4 connections) — `tests/png_logic.cpp`
+- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
+- **sample()** (4 connections) — `tests/png_logic.cpp`
+- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
+- **stb_image** (3 connections)
+- **be32()** (2 connections) — `tests/png_logic.cpp`
+- **vector** (2 connections)
 
 ## Relationships
 
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 664](Community_664.md) (3 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 235](Community_235.md) (1 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/drive_memdiff.py`
+- `tests/png_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 33 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1172,6 +1172,8 @@ Trois écarts étaient d'une autre nature :
   jusqu'à 32. Avec un compte immédiat : LSd et ASR 4, ASL et ROd 6, ROXd 12.
 - **Adressages doublement indirects** (§ 11.6.1, p. 11-27) : `penaltyCycles` comptait une horloge de trop par indirection.
   `eaFull` retient le format complet pour les tableaux cea et ciea, dont la base y vaut 2 horloges de plus.
+  Depuis le 2027-01-01, `computeEAbrief` le remet à faux : il restait vrai après le premier format complet, et
+  chaque LEA ou MOVEM indexé bref coûtait ensuite 2 horloges de trop.
   Depuis le 2026-12-28, un déplacement de 16 bits sur An ou PC, sans index dans les crochets, coûte 2 horloges de
   moins que `(d16,B)`, comme l'impriment les lignes `(d16,An)`, `(d16,An,Xn)` et `([d16,An]…)` des quatre tableaux.
 - **MOVEM** : le calcul d'adresse, que `Cpu68k.cpp` ajoutait au premier accès du bus, est dans la durée. Une lecture de la

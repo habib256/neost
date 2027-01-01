@@ -1,27 +1,32 @@
 # Community 857
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Checks** (5 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **failures** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
+- **w()** (4 connections) — `tools/make_respulse_test.py`
+- **dbra()** (3 connections) — `tools/make_respulse_test.py`
+- **lea_pc()** (3 connections) — `tools/make_respulse_test.py`
+- **bra_s()** (2 connections) — `tools/make_respulse_test.py`
+- **l()** (2 connections) — `tools/make_respulse_test.py`
+- **label()** (2 connections) — `tools/make_respulse_test.py`
+- **wsum()** (2 connections) — `tools/make_respulse_test.py`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 229](Community_229.md) (4 shared connections)
+- [Community 735](Community_735.md) (4 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_reset_logic.cpp`
+- `tools/make_respulse_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

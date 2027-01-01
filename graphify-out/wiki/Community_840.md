@@ -1,31 +1,37 @@
 # Community 840
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **MapKey** (7 connections) — `src/core/HeatMapView.hpp`
-- **mapKeyForChar()** (4 connections) — `src/core/HeatMapView.cpp`
-- **Clear** (1 connections) — `src/core/HeatMapView.hpp`
-- **GoTo** (1 connections) — `src/core/HeatMapView.hpp`
-- **None** (1 connections) — `src/core/HeatMapView.hpp`
-- **ZoomIn** (1 connections) — `src/core/HeatMapView.hpp`
-- **ZoomOut** (1 connections) — `src/core/HeatMapView.hpp`
+- **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
+- **.glueLineBytes()** (7 connections) — `src/core/Shifter.hpp`
+- **Shifter::glueBenchLine()** (4 connections) — `src/core/VideoGlue.cpp`
+- **.lineBytes()** (2 connections) — `src/core/Shifter.hpp`
+- **bytes** (1 connections) — `src/core/Shifter.hpp`
+- **end** (1 connections) — `src/core/Shifter.hpp`
+- **lineStart** (1 connections) — `src/core/Shifter.hpp`
+- **mask** (1 connections) — `src/core/Shifter.hpp`
+- **start** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 5](Community_5.md) (4 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (80%)
-- INFERRED: 2 (20%)
+- EXTRACTED: 17 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

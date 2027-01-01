@@ -20,10 +20,10 @@
 ## Relationships
 
 - [Community 67](Community_67.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
 - [Community 46](Community_46.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 
 ## Source Files
 

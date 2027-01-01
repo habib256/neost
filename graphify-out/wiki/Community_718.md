@@ -1,35 +1,42 @@
 # Community 718
 
-> 4 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (9 connections) — `docs/HATARI_MAPPING.md`
-- **.serialize()** (4 connections) — `src/io/GemdosHd.hpp`
-- **IKBD — cadence commune et monitoring (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
-- **IKBD — PAUSE et octet SCI engagé (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
+- **ConfigPath.cpp** (12 connections) — `src/util/ConfigPath.cpp`
+- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
+- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
+- **string** (6 connections)
+- **profilesDirFor()** (5 connections) — `src/util/ConfigPath.cpp`
+- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
+- **dirOf()** (4 connections) — `src/util/ConfigPath.cpp`
+- **workstationsDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
+- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
+- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
+- **function** (1 connections)
+- **string** (1 connections)
+- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
+- **env** (1 connections) — `src/util/ConfigPath.hpp`
+- **exists** (1 connections) — `src/util/ConfigPath.hpp`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 834](Community_834.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 818](Community_818.md) (1 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
-- [Community 666](Community_666.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
+- [Community 75](Community_75.md) (4 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 664](Community_664.md) (2 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `src/io/GemdosHd.hpp`
+- `src/util/ConfigPath.cpp`
+- `src/util/ConfigPath.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (50%)
-- INFERRED: 6 (50%)
+- EXTRACTED: 35 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

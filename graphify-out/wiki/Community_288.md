@@ -1,43 +1,61 @@
 # Community 288
 
-> 17 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **LineTiming** (29 connections) — `src/core/Videl.hpp`
-- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
-- **clk25** (1 connections) — `src/core/Videl.hpp`
-- **cycles** (1 connections) — `src/core/Videl.hpp`
-- **deEnd** (1 connections) — `src/core/Videl.hpp`
-- **deStart** (1 connections) — `src/core/Videl.hpp`
-- **div** (1 connections) — `src/core/Videl.hpp`
-- **flags** (1 connections) — `src/core/Videl.hpp`
-- **hEnd** (1 connections) — `src/core/Videl.hpp`
-- **hStart** (1 connections) — `src/core/Videl.hpp`
-- **pixDen** (1 connections) — `src/core/Videl.hpp`
-- **pixels** (1 connections) — `src/core/Videl.hpp`
-- **pixNum** (1 connections) — `src/core/Videl.hpp`
-- **start** (1 connections) — `src/core/Videl.hpp`
-- **units** (1 connections) — `src/core/Videl.hpp`
-- **visEnd** (1 connections) — `src/core/Videl.hpp`
-- **visStart** (1 connections) — `src/core/Videl.hpp`
+- **neost_mcp.py** (19 connections) — `tools/neost_mcp.py`
+- **call_tool()** (13 connections) — `tools/neost_mcp.py`
+- **make_icon.py** (13 connections) — `packaging/make_icon.py`
+- **Machine** (10 connections) — `tools/neost_mcp.py`
+- **handle()** (8 connections) — `tools/neost_mcp.py`
+- **ToolError** (7 connections) — `tools/neost_mcp.py`
+- **log()** (7 connections) — `tools/neost_mcp.py`
+- **.start()** (7 connections) — `tools/neost_mcp.py`
+- **main()** (7 connections) — `tools/neost_mcp.py`
+- **error()** (6 connections) — `tools/neost_mcp.py`
+- **main()** (5 connections) — `packaging/make_icon.py`
+- **.cmd()** (5 connections) — `tools/neost_mcp.py`
+- **.stop()** (5 connections) — `tools/neost_mcp.py`
+- **parse_fields()** (5 connections) — `tools/neost_mcp.py`
+- **render_tile()** (4 connections) — `packaging/make_icon.py`
+- **stop_text()** (4 connections) — `tools/neost_mcp.py`
+- **base64** (4 connections)
+- **fuji_exposure()** (3 connections) — `packaging/make_icon.py`
+- **update_web_icons()** (3 connections) — `packaging/make_icon.py`
+- **.running()** (3 connections) — `tools/neost_mcp.py`
+- **one_word()** (3 connections) — `tools/neost_mcp.py`
+- **text()** (3 connections) — `tools/neost_mcp.py`
+- **background()** (2 connections) — `packaging/make_icon.py`
+- **bars_layer()** (2 connections) — `packaging/make_icon.py`
+- **tile_mask()** (2 connections) — `packaging/make_icon.py`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 353](Community_353.md) (7 shared connections)
-- [Community 539](Community_539.md) (2 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 608](Community_608.md) (1 shared connections)
+- [Community 614](Community_614.md) (4 shared connections)
+- [Community 549](Community_549.md) (4 shared connections)
+- [Community 86](Community_86.md) (3 shared connections)
+- [Community 415](Community_415.md) (3 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 735](Community_735.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.hpp`
+- `packaging/make_icon.py`
+- `tools/neost_mcp.py`
+- `tools/run_nat_sting.py`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 81 (85%)
+- INFERRED: 14 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

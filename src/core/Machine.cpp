@@ -1600,7 +1600,7 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 115; // v115 : code de fonction dans l'étiquette du cache de données du 68030 ; v114 : queue d'écriture reportée du 68030, mots lus par le DE du VIDEL ; v113 : veille du disque IDE ; v112 : reste du recouvrement DSP ; v111 : parité reçue et D7 MIDI ; v110 : trame SCI et BREAK en attente ; v109 : FIFO de diagnostic RTL8019AS ; v108 : transfert RTC TT annulé par SET ; v107 : RAM et compteur du HD6301 ; v106 : SCR en vol du MFP ; v105 : préchargement du DMA du STE ; v104 : SCC synchrone bit à bit ; v103 : anti-rebond des manettes en $14 ; v102 : délai de CLI du 6301 ; v101 : SRAM du DSP coupées après RESET ; v100 : verrous VGA de Nova, v99 : écrans fVDI et Nova
+static constexpr uint16_t kStateVersion = 116; // v116 : filtre du casque du Falcon, grande image du VIDEL hors état ; v115 : code de fonction dans l'étiquette du cache de données du 68030 ; v114 : queue d'écriture reportée du 68030, mots lus par le DE du VIDEL ; v113 : veille du disque IDE ; v112 : reste du recouvrement DSP ; v111 : parité reçue et D7 MIDI ; v110 : trame SCI et BREAK en attente ; v109 : FIFO de diagnostic RTL8019AS ; v108 : transfert RTC TT annulé par SET ; v107 : RAM et compteur du HD6301 ; v106 : SCR en vol du MFP ; v105 : préchargement du DMA du STE ; v104 : SCC synchrone bit à bit ; v103 : anti-rebond des manettes en $14 ; v102 : délai de CLI du 6301 ; v101 : SRAM du DSP coupées après RESET ; v100 : verrous VGA de Nova, v99 : écrans fVDI et Nova
 // v98 : échéance du front de TAI sur STE et Mega STE
 static bool supportedStateVersion(uint16_t version) {
     return version >= 91 && version <= kStateVersion;
@@ -1853,15 +1853,20 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     // boucles de rattrapage du Shifter (« while (vc_.lineY < y) endVideoLine(); »
     // dans commitScanline/videoCounter). Un hblLine_ forgé à ~2³¹ les rend
     // interminables — gel à 100 % de CPU, comme frameStart_/lineCarry_ ci-dessus.
+    // Falcon : un changement de mode peut finir la trame en cours (lpf_, suivi en direct) avant la
+    // dernière ligne de l'image ; finalizeFrame_ rend alors toutes ses lignes, et renderLine_ vaut
+    // disp_. Refusé à tort, cet état manquait au retour arrière (Yepyha, Lost Blubb, Plasma).
+    const int64_t shownB = machineType_ == MachineType::Falcon ? 4096 : 2 * lpfB;
     ar.check(renderLine_ >= 0 && tbLine_ >= 0 && hblLine_ >= 0
-             && renderLine_ <= lpf_ && tbLine_ <= lpf_ && hblLine_ <= lpf_,
+             && renderLine_ <= (machineType_ == MachineType::Falcon ? std::max(lpf_, disp_) : lpf_)
+             && tbLine_ <= lpf_ && hblLine_ <= lpf_,
              "Machine::renderLine_/tbLine_/hblLine_ hors [0,lpf_]");
     // deEnd_ suit cpl_ (≤ 4096) : une ligne du VIDEL valide (Videl::timing) finit son DE
     // jusqu'à cpl − 1 ; l'ancienne borne de 1 024 refusait de sauver ces modes.
     // Bornes HAUTES aussi : un dispStart_ forgé à ~2³¹ fait déborder
     // « dispStart_ + renderLine_ » (signé, indéfini) et planifie RENDER dans le passé.
     ar.check(disp_ >= 0 && deEnd_ >= 0 && dispStart_ >= 0
-             && disp_ <= 2 * lpfB && dispStart_ <= 2 * lpfB && deEnd_ <= 4096,
+             && disp_ <= shownB && dispStart_ <= shownB && deEnd_ <= 4096,
              "Machine::disp_/dispStart_/deEnd_ hors bornes");
     // Falcon : une ligne de la grille du VIDEL (Videl::startLine) peut durer jusqu'à 4 096
     // cycles quelle que soit la ligne de la trame.
@@ -1970,7 +1975,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
         bus.serializeFalcon(ar, version >= 114);
         shifter.serializeVidelFrame(ar, version >= 93);
         mapAt("crossbar", ar.saveSize());
-        xbar.serialize(ar);
+        xbar.serialize(ar, version >= 116);
         // Horloge du Crossbar : comme celle du DSP, un now_ forgé loin derrière (avec ses
         // repères, que Crossbar::serialize ne borne que par rapport à lui) faisait servir
         // des millions de créneaux au premier accès. Contrôlé seulement quand un domaine

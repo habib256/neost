@@ -1,47 +1,58 @@
 # Community 42
 
-> 11 nodes
+> 20 nodes
 
 ## Key Concepts
 
+- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (23 connections) — `CHANGELOG.md`
 - **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
+- **.setPrinterFile()** (10 connections) — `src/core/Machine.hpp`
+- **Passes d'audit et chasses aux bugs** (10 connections) — `docs/IMPLEMENTED.md`
+- **DmaEvent** (9 connections) — `src/core/DmaSound.hpp`
 - **Disque dur GEMDOS (émulation HD façon Hatari)** (8 connections) — `docs/IMPLEMENTED.md`
-- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
-- **Bus, bus error & cartouches de diagnostic** (4 connections) — `docs/IMPLEMENTED.md`
-- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
-- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
-- **.supervisor()** (2 connections) — `src/core/Cpu68k.hpp`
-- **FPU MC68881** (2 connections) — `docs/IMPLEMENTED.md`
-- **Rechargement du compteur pendant VSYNC (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
-- **Réveil STOP avec HBL préarmée (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
+- **RegEvent** (5 connections) — `src/core/YM2149.hpp`
+- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
+- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
+- **Réseau — extensions NeoST (INACTIVES par défaut, cf. `docs/EXTENSIONS.md`)** (3 connections) — `docs/IMPLEMENTED.md`
+- **capW** (1 connections) — `src/core/DmaSound.hpp`
+- **cycle** (1 connections) — `src/core/DmaSound.hpp`
+- **end** (1 connections) — `src/core/DmaSound.hpp`
+- **kind** (1 connections) — `src/core/DmaSound.hpp`
+- **mode** (1 connections) — `src/core/DmaSound.hpp`
+- **repeat** (1 connections) — `src/core/DmaSound.hpp`
+- **start** (1 connections) — `src/core/DmaSound.hpp`
+- **cycle** (1 connections) — `src/core/YM2149.hpp`
+- **reg** (1 connections) — `src/core/YM2149.hpp`
+- **val** (1 connections) — `src/core/YM2149.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (5 shared connections)
-- [Community 587](Community_587.md) (2 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 13](Community_13.md) (4 shared connections)
+- [Community 264](Community_264.md) (4 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 676](Community_676.md) (3 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
+- [Community 15](Community_15.md) (2 shared connections)
 - [Community 97](Community_97.md) (2 shared connections)
-- [Community 802](Community_802.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 834](Community_834.md) (1 shared connections)
-- [Community 709](Community_709.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/IMPLEMENTED.md`
-- `src/core/Cpu68k.hpp`
-- `src/web/main_web.cpp`
+- `src/core/DmaSound.hpp`
+- `src/core/Machine.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/GemdosHd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (66%)
-- INFERRED: 15 (34%)
+- EXTRACTED: 38 (45%)
+- INFERRED: 47 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,68 +1,59 @@
 # Community 290
 
-> 109 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **PortDevices** (57 connections) — `src/io/PortDevices.hpp`
-- **testPortDevices()** (25 connections) — `tests/selftest_logic.cpp`
-- **PortDevices.cpp** (25 connections) — `src/io/PortDevices.cpp`
 - **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
-- **.at()** (16 connections) — `src/io/PortDevices.hpp`
-- **autoDongleSync()** (16 connections) — `src/gui/App.cpp`
-- **Device** (15 connections) — `src/io/PortDevices.hpp`
 - **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
-- **.fits()** (13 connections) — `src/io/PortDevices.hpp`
-- **.portsApply()** (12 connections) — `src/core/Machine.hpp`
-- **.plugPort()** (11 connections) — `src/core/Machine.hpp`
-- **consumeDongleRequests()** (11 connections) — `src/gui/AppLoop.cpp`
-- **.id()** (9 connections) — `src/io/PortDevices.hpp`
-- **.label()** (9 connections) — `src/io/PortDevices.hpp`
 - **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
 - **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
 - **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
-- **Port** (8 connections) — `src/io/PortDevices.hpp`
-- **.defaultPort()** (8 connections) — `src/io/PortDevices.hpp`
-- **.fromId()** (8 connections) — `src/io/PortDevices.hpp`
-- **.pressButton()** (8 connections) — `src/io/PortDevices.hpp`
-- **.installGpipHook()** (8 connections) — `src/core/Machine.hpp`
-- **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
-- **Device** (8 connections)
-- **.onVbl()** (7 connections) — `src/io/PortDevices.hpp`
-- *... and 84 more nodes in this community*
+- **string** (7 connections)
+- **cartKeyFromId()** (5 connections) — `src/io/DongleTable.cpp`
+- **ki()** (5 connections) — `src/io/DongleTable.cpp`
+- **lower()** (5 connections) — `src/io/DongleTable.cpp`
+- **matchDongleRules()** (5 connections) — `src/io/DongleTable.cpp`
+- **App::loadDongleTable()** (4 connections) — `src/gui/App.cpp`
+- **cartKeyId()** (4 connections) — `src/io/DongleTable.cpp`
+- **cartKeyLabel()** (4 connections) — `src/io/DongleTable.cpp`
+- **trim()** (4 connections) — `src/io/DongleTable.cpp`
+- **Model** (4 connections)
+- **KeyEntry** (3 connections) — `src/io/DongleTable.cpp`
+- **vector** (2 connections)
+- **vector** (2 connections)
+- **Device** (2 connections)
+- **Model** (2 connections)
+- **defaultDongleTable()** (1 connections) — `src/io/DongleTable.cpp`
+- **size_t** (1 connections)
+- **string** (1 connections)
+- **cart** (1 connections) — `src/io/DongleTable.hpp`
+- **dev** (1 connections) — `src/io/DongleTable.hpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 169](Community_169.md) (14 shared connections)
-- [Community 10](Community_10.md) (11 shared connections)
-- [Community 67](Community_67.md) (9 shared connections)
-- [Community 428](Community_428.md) (9 shared connections)
-- [Community 802](Community_802.md) (8 shared connections)
-- [Community 61](Community_61.md) (7 shared connections)
-- [Community 36](Community_36.md) (7 shared connections)
-- [Community 6](Community_6.md) (7 shared connections)
-- [Community 593](Community_593.md) (7 shared connections)
-- [Community 68](Community_68.md) (6 shared connections)
-- [Community 541](Community_541.md) (6 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
+- [Community 369](Community_369.md) (10 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 169](Community_169.md) (1 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 664](Community_664.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
 - `src/gui/App.cpp`
-- `src/gui/AppLoop.cpp`
 - `src/io/DongleTable.cpp`
 - `src/io/DongleTable.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/PortDevices.cpp`
-- `src/io/PortDevices.hpp`
-- `src/web/main_web.cpp`
-- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 255 (76%)
-- INFERRED: 79 (24%)
+- EXTRACTED: 74 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

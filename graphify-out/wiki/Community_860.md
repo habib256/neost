@@ -1,33 +1,29 @@
 # Community 860
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **WebWorkstation** (12 connections) — `src/web/main_web.cpp`
-- **boot** (1 connections) — `src/web/main_web.cpp`
-- **clean** (1 connections) — `src/web/main_web.cpp`
-- **fast** (1 connections) — `src/web/main_web.cpp`
-- **fastWanted** (1 connections) — `src/web/main_web.cpp`
-- **poweredOff** (1 connections) — `src/web/main_web.cpp`
-- **shutdown** (1 connections) — `src/web/main_web.cpp`
-- **shutT0** (1 connections) — `src/web/main_web.cpp`
-- **t0** (1 connections) — `src/web/main_web.cpp`
-- **userInput** (1 connections) — `src/web/main_web.cpp`
+- **BreakCompare** (8 connections) — `src/core/Cpu68k.hpp`
+- **Equal** (1 connections) — `src/core/Cpu68k.hpp`
+- **Greater** (1 connections) — `src/core/Cpu68k.hpp`
+- **GreaterEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **Less** (1 connections) — `src/core/Cpu68k.hpp`
+- **LessEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **NotEqual** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 321](Community_321.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

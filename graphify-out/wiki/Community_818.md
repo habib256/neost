@@ -1,63 +1,60 @@
 # Community 818
 
-> 151 nodes
+> 45 nodes
 
 ## Key Concepts
 
 - **Scc** (135 connections) — `src/io/Scc.hpp`
-- **Scc.cpp** (88 connections) — `src/io/Scc.cpp`
-- **.writeControl()** (32 connections) — `src/io/Scc.hpp`
-- **.updateRR0()** (25 connections) — `src/io/Scc.hpp`
-- **.updateSerial()** (19 connections) — `src/io/Scc.hpp`
-- **.queueSdlcFrame()** (18 connections) — `src/io/Scc.hpp`
-- **.processTX()** (17 connections) — `src/io/Scc.hpp`
-- **.onSerialEvent()** (15 connections) — `src/io/Scc.hpp`
-- **.sdlcMode()** (15 connections) — `src/io/Scc.hpp`
-- **.updateIRQ()** (15 connections) — `src/io/Scc.hpp`
-- **.charSync()** (14 connections) — `src/io/Scc.hpp`
-- **.serialPeriod()** (13 connections) — `src/io/Scc.hpp`
-- **.deliverByte()** (12 connections) — `src/io/Scc.hpp`
-- **.receiveAllowed()** (12 connections) — `src/io/Scc.hpp`
-- **.syncPinFell()** (12 connections) — `src/io/Scc.hpp`
-- **.writeDataReg()** (12 connections) — `src/io/Scc.hpp`
-- **.readControl()** (10 connections) — `src/io/Scc.hpp`
-- **.receiveSyncBits()** (10 connections) — `src/io/Scc.hpp`
-- **.updateRR3()** (10 connections) — `src/io/Scc.hpp`
-- **Scc::advanceSdlcRx()** (10 connections) — `src/io/Scc.cpp`
-- **.copyTdrTsr()** (9 connections) — `src/io/Scc.hpp`
-- **.finishSdlcFrame()** (9 connections) — `src/io/Scc.hpp`
-- **.loadSyncFill()** (9 connections) — `src/io/Scc.hpp`
-- **.onBrgEvent()** (9 connections) — `src/io/Scc.hpp`
-- **.receiveByte()** (9 connections) — `src/io/Scc.hpp`
-- *... and 126 more nodes in this community*
+- **.syncMatch()** (5 connections) — `src/io/Scc.hpp`
+- **.bisync()** (5 connections) — `src/io/Scc.hpp`
+- **.sendingCrc()** (4 connections) — `src/io/Scc.hpp`
+- **.dmaRequestA()** (3 connections) — `src/io/Scc.hpp`
+- **.fillUnfinished()** (3 connections) — `src/io/Scc.hpp`
+- **function** (3 connections)
+- **.endSdlcFrameAtPin()** (2 connections) — `src/io/Scc.hpp`
+- **.getVectorStatus()** (2 connections) — `src/io/Scc.hpp`
+- **.reset()** (2 connections) — `src/io/Scc.hpp`
+- **.Scc()** (2 connections) — `src/io/Scc.hpp`
+- **.setDmaRequestSink()** (2 connections) — `src/io/Scc.hpp`
+- **.setPclkHz()** (2 connections) — `src/io/Scc.hpp`
+- **.setScheduler()** (2 connections) — `src/io/Scc.hpp`
+- **.setTtClock()** (2 connections) — `src/io/Scc.hpp`
+- **Scc::updateRR2()** (2 connections) — `src/io/Scc.cpp`
+- **Scheduler** (2 connections)
+- **.alignModemInputs()** (1 connections) — `src/io/Scc.hpp`
+- **.debugRr()** (1 connections) — `src/io/Scc.hpp`
+- **.debugRxQueued()** (1 connections) — `src/io/Scc.hpp`
+- **.debugWr()** (1 connections) — `src/io/Scc.hpp`
+- **.dtrAsserted()** (1 connections) — `src/io/Scc.hpp`
+- **.hostRxRoom()** (1 connections) — `src/io/Scc.hpp`
+- **.irqActive()** (1 connections) — `src/io/Scc.hpp`
+- **.setDcdBPullUp()** (1 connections) — `src/io/Scc.hpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 292](Community_292.md) (9 shared connections)
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
+- [Community 452](Community_452.md) (29 shared connections)
+- [Community 424](Community_424.md) (22 shared connections)
+- [Community 608](Community_608.md) (21 shared connections)
+- [Community 641](Community_641.md) (12 shared connections)
+- [Community 807](Community_807.md) (7 shared connections)
+- [Community 900](Community_900.md) (4 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 - [Community 258](Community_258.md) (1 shared connections)
 - [Community 569](Community_569.md) (1 shared connections)
 - [Community 574](Community_574.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 802](Community_802.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 676](Community_676.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/MAME_DIVERGENCES.md`
 - `src/io/Scc.cpp`
 - `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 267 (52%)
-- INFERRED: 247 (48%)
+- EXTRACTED: 144 (93%)
+- INFERRED: 11 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

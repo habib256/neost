@@ -1,6 +1,6 @@
 # Community 106
 
-> 49 nodes
+> 50 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
 - **.sel()** (4 connections) — `src/io/StePads.hpp`
 - **.readDirections()** (3 connections) — `src/io/StePads.hpp`
+- **Écarts voulus — ne pas réaligner** (3 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
 - **.stickData()** (2 connections) — `src/io/StePads.hpp`
 - **.noteLowByteRead()** (1 connections) — `src/io/StePads.hpp`
@@ -28,27 +29,28 @@
 - **hasAnalog_** (1 connections) — `src/io/StePads.hpp`
 - **JAG_0** (1 connections) — `src/io/StePads.hpp`
 - **JAG_1** (1 connections) — `src/io/StePads.hpp`
-- **JAG_2** (1 connections) — `src/io/StePads.hpp`
-- *... and 24 more nodes in this community*
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
 - [Community 325](Community_325.md) (2 shared connections)
-- [Community 258](Community_258.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
-- [Community 802](Community_802.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 752](Community_752.md) (1 shared connections)
+- [Community 666](Community_666.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/HATARI_DIVERGENCES.md`
 - `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (90%)
-- INFERRED: 6 (10%)
+- EXTRACTED: 56 (89%)
+- INFERRED: 7 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

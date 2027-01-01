@@ -1,43 +1,41 @@
 # Community 730
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Isp1160.cpp** (27 connections) — `src/io/Isp1160.cpp`
-- **.cartRead()** (7 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
-- **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::poll()** (5 connections) — `src/io/Isp1160.cpp`
-- **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
-- **.trace()** (4 connections) — `src/io/Isp1160.hpp`
-- **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
-- **.updateIrq()** (3 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::hostReset()** (3 connections) — `src/io/Isp1160.cpp`
-- **.is32()** (3 connections) — `src/io/Isp1160.hpp`
-- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::operational()** (2 connections) — `src/io/Isp1160.cpp`
-- **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
+- **RomProbe.cpp** (13 connections) — `src/util/RomProbe.cpp`
+- **classifyPositional()** (6 connections) — `src/util/RomProbe.cpp`
+- **Positional** (5 connections) — `src/util/RomProbe.hpp`
+- **looksLikeTosHeader()** (5 connections) — `src/util/RomProbe.cpp`
+- **looksLikeTosRom()** (5 connections) — `src/util/RomProbe.cpp`
+- **isFloppyImageName()** (4 connections) — `src/util/RomProbe.cpp`
+- **tosRomSize()** (4 connections) — `src/util/RomProbe.cpp`
+- **string** (4 connections)
+- **isFloppyImageExtension()** (3 connections) — `src/util/RomProbe.cpp`
+- **tosHeader()** (2 connections) — `src/util/RomProbe.cpp`
+- **uintmax_t** (2 connections)
+- **string_view** (1 connections)
+- **Floppy** (1 connections) — `src/util/RomProbe.hpp`
+- **Invalid** (1 connections) — `src/util/RomProbe.hpp`
+- **Rom** (1 connections) — `src/util/RomProbe.hpp`
 
 ## Relationships
 
-- [Community 45](Community_45.md) (14 shared connections)
-- [Community 676](Community_676.md) (5 shared connections)
-- [Community 875](Community_875.md) (5 shared connections)
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 587](Community_587.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 664](Community_664.md) (3 shared connections)
+- [Community 200](Community_200.md) (2 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Isp1160.cpp`
-- `src/io/Isp1160.hpp`
+- `src/util/RomProbe.cpp`
+- `src/util/RomProbe.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (87%)
-- INFERRED: 7 (13%)
+- EXTRACTED: 31 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

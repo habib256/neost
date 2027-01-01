@@ -1,34 +1,25 @@
 # Community 923
 
-> 9 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **debug_launch_logic.cpp** (11 connections) — `tests/debug_launch_logic.cpp`
-- **SmallRam** (6 connections) — `tests/debug_launch_logic.cpp`
-- **testDebugLaunch()** (4 connections) — `tests/debug_launch_logic.cpp`
-- **check()** (2 connections) — `tests/debug_launch_logic.cpp`
-- **.read()** (1 connections) — `tests/debug_launch_logic.cpp`
-- **.write()** (1 connections) — `tests/debug_launch_logic.cpp`
-- **map** (1 connections)
-- **paint::Memory** (1 connections)
-- **bytes** (1 connections) — `tests/debug_launch_logic.cpp`
+- **retro_memory_map** (3 connections) — `src/libretro/libretro.h`
+- **descriptors** (1 connections) — `src/libretro/libretro.h`
+- **num_descriptors** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
-- [Community 259](Community_259.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/debug_launch_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

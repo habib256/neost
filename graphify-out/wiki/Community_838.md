@@ -1,30 +1,37 @@
 # Community 838
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **AxisLabel** (8 connections) — `src/core/HeatMapView.hpp`
-- **focus** (1 connections) — `src/core/HeatMapView.hpp`
-- **moved** (1 connections) — `src/core/HeatMapView.hpp`
-- **row** (1 connections) — `src/core/HeatMapView.hpp`
-- **seg** (1 connections) — `src/core/HeatMapView.hpp`
-- **tick** (1 connections) — `src/core/HeatMapView.hpp`
-- **y** (1 connections) — `src/core/HeatMapView.hpp`
+- **MoiraRegisters_cpp.h** (10 connections) — `extern/moira/Moira/MoiraRegisters_cpp.h`
+- **.setSupervisorFlags()** (3 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::getSR()** (3 connections) — `extern/moira/Moira/MoiraRegisters_cpp.h`
+- **Moira::getCCR()** (2 connections) — `extern/moira/Moira/MoiraRegisters_cpp.h`
+- **Moira::setCAAR()** (2 connections) — `extern/moira/Moira/MoiraRegisters_cpp.h`
+- **Moira::setCCR()** (2 connections) — `extern/moira/Moira/MoiraRegisters_cpp.h`
+- **Moira::setMasterMode()** (2 connections) — `extern/moira/Moira/MoiraRegisters_cpp.h`
+- **Moira::setSupervisorMode()** (2 connections) — `extern/moira/Moira/MoiraRegisters_cpp.h`
+- **Moira::setSupervisorFlags()** (1 connections) — `extern/moira/Moira/MoiraRegisters_cpp.h`
 
 ## Relationships
 
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 2](Community_2.md) (2 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
+- [Community 588](Community_588.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraRegisters_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 15 (83%)
+- INFERRED: 3 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

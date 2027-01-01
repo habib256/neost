@@ -1,30 +1,43 @@
 # Community 786
 
-> 8 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Transfer** (8 connections) — `src/core/NfVdi.cpp`
-- **.clip()** (2 connections) — `src/core/NfVdi.cpp`
-- **dx** (1 connections) — `src/core/NfVdi.cpp`
-- **dy** (1 connections) — `src/core/NfVdi.cpp`
-- **height** (1 connections) — `src/core/NfVdi.cpp`
-- **sx** (1 connections) — `src/core/NfVdi.cpp`
-- **sy** (1 connections) — `src/core/NfVdi.cpp`
-- **width** (1 connections) — `src/core/NfVdi.cpp`
+- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
+- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
+- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
+- **path** (8 connections)
+- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
+- **get()** (4 connections) — `tests/gemdos_content_logic.cpp`
+- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
 
 ## Relationships
 
-- [Community 58](Community_58.md) (2 shared connections)
+- [Community 430](Community_430.md) (20 shared connections)
+- [Community 664](Community_664.md) (10 shared connections)
+- [Community 714](Community_714.md) (4 shared connections)
+- [Community 200](Community_200.md) (3 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 711](Community_711.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfVdi.cpp`
+- `tests/gemdos_content_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 64 (88%)
+- INFERRED: 9 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

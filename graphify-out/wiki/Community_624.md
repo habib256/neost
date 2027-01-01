@@ -1,17 +1,25 @@
 # Community 624
 
-> 16 nodes
+> 26 nodes
 
 ## Key Concepts
 
 - **.initDrives()** (12 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::unmount()** (8 connections) — `src/io/GemdosHd.cpp`
-- **.setHostJournal()** (7 connections) — `src/io/GemdosHd.hpp`
+- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (12 connections) — `CHANGELOG.md`
+- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (9 connections) — `docs/HATARI_MAPPING.md`
 - **GemdosHd::reset()** (7 connections) — `src/io/GemdosHd.cpp`
+- **physicalCanon()** (7 connections) — `src/io/GemdosHd.cpp`
+- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
+- **makeAbsoluteName()** (6 connections) — `src/io/GemdosHd.cpp`
 - **.clearAllFileHandles()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.journalKeep()** (5 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::GemdosHd()** (5 connections) — `src/io/GemdosHd.cpp`
-- **.journalClear()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.clear()** (4 connections) — `src/io/GemdosContent.hpp`
+- **Disque dur GEMDOS (`GemdosHd`)** (5 connections) — `DEV.md`
+- **.serialize()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
+- **cleanFileName()** (4 connections) — `src/io/GemdosHd.cpp`
+- **A39 — le disque dur GEMDOS passe son premier audit, et reçoit son premier test (2026-08-28)** (4 connections) — `CHANGELOG.md`
+- **Retours 0.5.2 : HD GEMDOS sous Windows, disquette livrée (2026-08-16)** (4 connections) — `CHANGELOG.md`
 - **.clearAllInternalDTAs()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.clearInfOverride()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.initCurPaths()** (3 connections) — `src/io/GemdosHd.hpp`
@@ -20,31 +28,36 @@
 - **.driveMask()** (2 connections) — `src/io/GemdosHd.hpp`
 - **Cpu68k** (2 connections)
 - **Bus** (1 connections)
+- **IKBD — cadence commune et monitoring (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
+- [Community 264](Community_264.md) (17 shared connections)
 - [Community 17](Community_17.md) (10 shared connections)
-- [Community 264](Community_264.md) (7 shared connections)
-- [Community 233](Community_233.md) (5 shared connections)
+- [Community 314](Community_314.md) (3 shared connections)
 - [Community 20](Community_20.md) (3 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 325](Community_325.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 714](Community_714.md) (1 shared connections)
-- [Community 357](Community_357.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 683](Community_683.md) (2 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `CHANGELOG.md`
+- `DEV.md`
+- `docs/HATARI_MAPPING.md`
 - `src/io/GemdosHd.cpp`
 - `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (69%)
-- INFERRED: 16 (31%)
+- EXTRACTED: 51 (56%)
+- INFERRED: 40 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

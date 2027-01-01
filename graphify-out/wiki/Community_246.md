@@ -23,7 +23,8 @@
 
 ## Relationships
 
-- [Community 802](Community_802.md) (4 shared connections)
+- [Community 200](Community_200.md) (3 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
 - [Community 545](Community_545.md) (1 shared connections)
 
 ## Source Files

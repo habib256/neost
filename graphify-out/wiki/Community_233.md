@@ -1,63 +1,58 @@
 # Community 233
 
-> 36 nodes
+> 52 nodes
 
 ## Key Concepts
 
-- **string** (33 connections)
-- **.journalRestore()** (13 connections) — `src/io/GemdosHd.hpp`
-- **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.atariNames()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.extraAttrOf()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.hostJournalSettle()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.journalTouch()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.setExtraAttr()** (7 connections) — `src/io/GemdosHd.hpp`
-- **physicalCanon()** (7 connections) — `src/io/GemdosHd.cpp`
-- **.matchHostDirEntry()** (6 connections) — `src/io/GemdosHd.hpp`
-- **determineMaxPartitions()** (6 connections) — `src/io/GemdosHd.cpp`
-- **makeAbsoluteName()** (6 connections) — `src/io/GemdosHd.cpp`
-- **.hostJournalRollback()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.journalKeep()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.journalRename()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.renameHostEntry()** (5 connections) — `src/io/GemdosHd.hpp`
-- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
-- **.journalTrim()** (4 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::hostJournalMark()** (4 connections) — `src/io/GemdosHd.cpp`
-- **atariFormOf()** (4 connections) — `src/io/GemdosHd.cpp`
-- **cleanFileName()** (4 connections) — `src/io/GemdosHd.cpp`
-- **dirExists()** (4 connections) — `src/io/GemdosHd.cpp`
-- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
-- **host2atari()** (4 connections) — `src/io/GemdosHd.cpp`
-- **hostAttrWrite()** (4 connections) — `src/io/GemdosHd.cpp`
-- *... and 11 more nodes in this community*
+- **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
+- **program_load()** (23 connections) — `tools/run_falcon_dsp.py`
+- **program_streams()** (18 connections) — `tools/run_falcon_dsp.py`
+- **M68** (17 connections) — `tools/run_falcon_dsp.py`
+- **program_misc()** (17 connections) — `tools/run_falcon_dsp.py`
+- **main()** (15 connections) — `tools/run_falcon_sound.py`
+- **program_adc()** (14 connections) — `tools/run_falcon_sound.py`
+- **program_ssi()** (13 connections) — `tools/run_falcon_sound.py`
+- **.emit()** (11 connections) — `tools/run_falcon_dsp.py`
+- **program_burst()** (9 connections) — `tools/run_falcon_dsp.py`
+- **m68_epilogue()** (8 connections) — `tools/run_falcon_dsp.py`
+- **m68_prologue()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.rel()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.label()** (7 connections) — `tools/run_falcon_dsp.py`
+- **.push_l()** (7 connections) — `tools/run_falcon_dsp.py`
+- **.xbios()** (7 connections) — `tools/run_falcon_dsp.py`
+- **m68_exec_lod()** (6 connections) — `tools/run_falcon_dsp.py`
+- **.l()** (6 connections) — `tools/run_falcon_dsp.py`
+- **m68_name()** (6 connections) — `tools/run_falcon_dsp.py`
+- **m68_wait_until()** (6 connections) — `tools/run_falcon_dsp.py`
+- **write_audio_in()** (5 connections) — `tools/run_falcon_sound.py`
+- **judge_adc()** (4 connections) — `tools/run_falcon_sound.py`
+- **judge_ramp()** (3 connections) — `tools/run_falcon_sound.py`
+- **sine_hz()** (3 connections) — `tools/run_falcon_sound.py`
+- **.words()** (2 connections) — `tools/run_falcon_dsp.py`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 264](Community_264.md) (36 shared connections)
-- [Community 17](Community_17.md) (16 shared connections)
-- [Community 624](Community_624.md) (5 shared connections)
-- [Community 710](Community_710.md) (4 shared connections)
-- [Community 802](Community_802.md) (3 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 714](Community_714.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 683](Community_683.md) (2 shared connections)
-- [Community 702](Community_702.md) (1 shared connections)
+- [Community 234](Community_234.md) (21 shared connections)
+- [Community 735](Community_735.md) (4 shared connections)
+- [Community 614](Community_614.md) (4 shared connections)
+- [Community 435](Community_435.md) (3 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 189](Community_189.md) (2 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 215](Community_215.md) (1 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/Machine.cpp`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 102 (71%)
-- INFERRED: 41 (29%)
+- EXTRACTED: 123 (77%)
+- INFERRED: 37 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1160,7 +1160,7 @@ std::vector<Crossbar::DacSample> Crossbar::pendingDac() const {
 }
 
 // ---- Sauvegarde d'état -----------------------------------------------------------------
-void Crossbar::serialize(StateArchive& ar) {
+void Crossbar::serialize(StateArchive& ar, bool hasHeadphone) {
     ar(irq00_); ar(ctrl01_); ar(trk20_); ar(mode21_);
     ar(mwMask_); ar(mwUntil_);
     ar(src_); ar(dst_);
@@ -1218,10 +1218,17 @@ void Crossbar::serialize(StateArchive& ar) {
     if (!ar.loading()) pend = pendingDac();
     ar.objVec(pend, 12, [](StateArchive& a, DacSample& e) { a(e.date); a(e.left); a(e.right); });
     ar.check(pend.size() <= kDacRing, "Crossbar DAC ring");
+    // v116 : mémoire du filtre du casque. Un retour arrière reprend un état par trame : la
+    // remettre à zéro faisait claquer le son cinquante fois par seconde.
+    if (hasHeadphone) {
+        for (float& low : headphoneLow_) {
+            ar(low);
+            ar.check(std::isfinite(low) && std::abs(low) <= 64.0f, "Crossbar headphone filter");
+        }
+    } else if (ar.loading()) headphoneLow_.fill(0.0f);
     if (ar.loading() && ar.ok()) {
         ringR_ = ringW_ = 0;
         for (const DacSample& e : pend) { ring_[ringW_ & (kDacRing - 1)] = e; ++ringW_; }
-        headphoneLow_.fill(0.0f);
         dirty_ = false;
         notified_ = INT64_MIN;
     }

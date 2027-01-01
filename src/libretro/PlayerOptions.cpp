@@ -122,6 +122,13 @@ void appendPlayerOptions(std::vector<retro_core_option_v2_definition>& defs, boo
           "jusqu'à 8 trames de l'Atari par trame de l'ordinateur. L'émulation reste exacte : seule l'attente "
           "raccourcit."),
         "media", {{"enabled", on}, {"disabled", off}}, "enabled"));
+    defs.push_back(def("neost_fast_speed", T("Fast boot and loading speed", "Vitesse de l'accélération"),
+        T("Atari frames run per host frame at most, for Fast boot and Fast floppy loading. Choose a lower speed if "
+          "the picture stutters or the sound crackles while loading: a slow computer may not run 8 frames in time.",
+          "Trames de l'Atari par trame de l'ordinateur, au plus, pour le démarrage et le chargement accélérés. "
+          "Choisir moins si l'image saccade ou si le son craque pendant un chargement : un ordinateur lent "
+          "peut ne pas tenir 8 trames à temps."),
+        "media", {{"2", "2x"}, {"4", "4x"}, {"8", "8x"}}, "8"));
     defs.push_back(def("neost_drive_a", T("Drive A (reload)", "Lecteur A (recharger)"),
         T("Automatic follows the playlist, or connects drive A. If A is disconnected and B is connected, "
           "the startup floppy goes to B unless the playlist selects a disk or an empty drive for B.",
@@ -190,6 +197,8 @@ bool readPlayerOptions(OptionGetter get) {
     o.videoStd = v == "pal" ? PlayerOptions::VideoStd::Pal : v == "ntsc" ? PlayerOptions::VideoStd::Ntsc
                                                                          : PlayerOptions::VideoStd::Auto;
     o.fastBoot = get("neost_fast_boot", "enabled") != "disabled";
+    const std::string speed = get("neost_fast_speed", "8");
+    o.fastSpeed = speed == "2" ? 2 : speed == "4" ? 4 : 8;
     const std::string b = get("neost_drive_b", "empty");
     o.driveB = b == "off" ? PlayerOptions::DriveB::Off : b == "next" ? PlayerOptions::DriveB::Next
                                                                      : PlayerOptions::DriveB::Empty;

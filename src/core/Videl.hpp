@@ -47,6 +47,11 @@ public:
     // vraiment : bornée par sa ligne (HHT), non relevée.
     static constexpr int kMaxWidth = 2048;
     static constexpr int kMaxHeight = 1024;
+    // Plus grande image gardée dans un état : 896 × 640, au-dessus du RGB entrelacé avec
+    // bordures et du VGA. RetroArch réserve la taille annoncée pour chaque retour en arrière ;
+    // y compter 2048 × 1024 pixels triplait l'état du Falcon. Au-delà, l'image n'est pas dans
+    // l'état : la trame suivante la redessine, et l'entrelacé garde l'autre champ à l'écran.
+    static constexpr size_t kMaxStatePicture = size_t(896) * 640;
     // [B] SG C303062-001 schéma rév. L (8/06/93, SHA-256 05c2d222…) f. 2 (p. PDF 156) : U41 « 25.175MHZ » → L121 → 25M ;
     //     f. 4 (p. 158) : CLK25 (br. 73) du VIDEL U34 ← 25M.
     static constexpr int64_t kOsc25Hz = 25175000;   // [B] Service Guide, nomenclature « OSC 25.175MHZ »

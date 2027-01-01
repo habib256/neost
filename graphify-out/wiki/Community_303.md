@@ -1,40 +1,48 @@
 # Community 303
 
-> 13 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **drawRomsWindow()** (13 connections) — `src/gui/RomsWindow.cpp`
-- **Scan** (8 connections) — `src/gui/RomsWindow.cpp`
-- **rescan()** (4 connections) — `src/gui/RomsWindow.cpp`
-- **verdictChip()** (4 connections) — `src/gui/RomsWindow.cpp`
-- **firmwareRow()** (2 connections) — `src/gui/RomsWindow.cpp`
-- **string** (2 connections)
-- **vector** (1 connections)
-- **App** (1 connections)
-- **ConfigUi** (1 connections)
-- **dir** (1 connections) — `src/gui/RomsWindow.cpp`
-- **done** (1 connections) — `src/gui/RomsWindow.cpp`
-- **keyboard** (1 connections) — `src/gui/RomsWindow.cpp`
-- **roms** (1 connections) — `src/gui/RomsWindow.cpp`
+- **steps** (7 connections) — `.github/workflows/libretro-linux.yml`
+- **libretro-linux.yml** (5 connections) — `.github/workflows/libretro-linux.yml`
+- **steps** (5 connections) — `.github/workflows/libretro-linux.yml`
+- **gcc-lto** (5 connections) — `.github/workflows/libretro-linux.yml`
+- **retroarch** (4 connections) — `.github/workflows/libretro-linux.yml`
+- **env** (4 connections) — `.github/workflows/libretro-linux.yml`
+- **with** (4 connections) — `.github/workflows/libretro-linux.yml`
+- **concurrency** (3 connections) — `.github/workflows/libretro-linux.yml`
+- **strategy** (3 connections) — `.github/workflows/libretro-linux.yml`
+- **jobs** (3 connections) — `.github/workflows/libretro-linux.yml`
+- **on** (3 connections) — `.github/workflows/libretro-linux.yml`
+- **push** (2 connections) — `.github/workflows/libretro-linux.yml`
+- **permissions** (2 connections) — `.github/workflows/libretro-linux.yml`
+- **name** (2 connections) — `.github/workflows/libretro-linux.yml`
+- **run** (2 connections) — `.github/workflows/libretro-linux.yml`
+- **uses** (2 connections) — `.github/workflows/libretro-linux.yml`
+- **matrix** (2 connections) — `.github/workflows/libretro-linux.yml`
+- **cancel-in-progress** (1 connections) — `.github/workflows/libretro-linux.yml`
+- **group** (1 connections) — `.github/workflows/libretro-linux.yml`
+- **LIBGL_ALWAYS_SOFTWARE** (1 connections) — `.github/workflows/libretro-linux.yml`
+- **RA_VIDEO_DRIVER** (1 connections) — `.github/workflows/libretro-linux.yml`
+- **SDL_AUDIODRIVER** (1 connections) — `.github/workflows/libretro-linux.yml`
+- **runs-on** (1 connections) — `.github/workflows/libretro-linux.yml`
+- **timeout-minutes** (1 connections) — `.github/workflows/libretro-linux.yml`
+- **os** (1 connections) — `.github/workflows/libretro-linux.yml`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (5 shared connections)
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 389](Community_389.md) (2 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 334](Community_334.md) (2 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `src/gui/RomsWindow.cpp`
+- `.github/workflows/libretro-linux.yml`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (71%)
-- INFERRED: 8 (29%)
+- EXTRACTED: 38 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

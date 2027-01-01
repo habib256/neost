@@ -211,6 +211,10 @@ Moira::computeEAbrief(u32 an)
     u32 xn = u32(u64(lw ? readR(rn) : SEXT<Word>(readR(rn))) << scale);
     result = U32_ADD3(an, i8(disp), xn);
 
+    // NEOST : format bref, pour les tableaux cea et ciea (cf. eaFull). Sans cette ligne, le
+    // dernier format complet calculé renchérissait tous les LEA et MOVEM brefs qui suivaient.
+    eaFull = false;
+
     SYNC(2);
     if constexpr ((F & SKIP_LAST_RD) == 0) { readExt<C>(); } else { reg.pc += 2; }
 

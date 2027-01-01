@@ -4,28 +4,25 @@
 
 ## Key Concepts
 
-- **VideoRecorder::run()** (9 connections) — `src/gui/VideoRecorder.cpp`
-- **.audio()** (6 connections) — `src/util/AviWriter.hpp`
-- **.isOpen()** (3 connections) — `src/util/AviWriter.hpp`
-- **.bytes()** (2 connections) — `src/util/AviWriter.hpp`
+- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
+- **delay()** (3 connections) — `tools/make_rtl_screen.py`
+- **w()** (3 connections) — `tools/make_rtl_screen.py`
+- **trick()** (2 connections) — `tools/make_rtl_screen.py`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (5 shared connections)
-- [Community 756](Community_756.md) (3 shared connections)
-- [Community 176](Community_176.md) (2 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 735](Community_735.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 229](Community_229.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/VideoRecorder.cpp`
-- `src/util/AviWriter.hpp`
+- `tools/make_rtl_screen.py`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (50%)
-- INFERRED: 8 (50%)
+- EXTRACTED: 7 (88%)
+- INFERRED: 1 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

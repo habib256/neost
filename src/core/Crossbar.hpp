@@ -180,7 +180,7 @@ public:
     bool playing() const { return play_.running; }
     bool recording() const { return rec_.running; }
 
-    void serialize(StateArchive& ar);
+    void serialize(StateArchive& ar, bool hasHeadphone);
 
 private:
     // Canal DMA (lecture ou enregistrement). Adresses sur 24 bits.

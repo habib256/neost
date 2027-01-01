@@ -497,6 +497,35 @@ void testFalconMoveCache() {
     expect(d[4] + d[5] == 4, "Falcon caches : 2 x MOVE.L (A0),D3 = 8 horloges (tableau 68030)", d[4] + d[5]);
 }
 
+void testFalconBriefAfterFull() {
+    // [B] MC68030 UM 3e éd. § 11.6.3 p. 11-31, cea cas cache : (d8,An,Xn) 4, (d16,An,Xn) 6, plus 2 pour LEA.
+    // Un format complet ne renchérit pas le format bref qui le suit.
+    Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    m.bus.rom = romWith({
+        0x46FC, 0x2700,                     // E00030 move #$2700,sr
+        0x11FC, 0x0021, 0x8007,             // E00034 move.b #$21,$ffff8007.w (16 MHz)
+        0x203C, 0x0000, 0x0101,             // E0003A move.l #$0101,d0 (EI + ED)
+        0x4E7B, 0x0002,                     // E00040 movec d0,cacr
+        0x41F8, 0x1000,                     // E00044 lea $1000.w,a0
+        0x7000,                             // E00048 moveq #0,d0
+        0x7201,                             // E0004A moveq #1,d1
+        0x43F0, 0x0120, 0x0000,             // E0004C lea (0.w,a0,d0.w),a1
+        0x43F0, 0x0120, 0x0000,             // E00052
+        0x43F0, 0x0000,                     // E00058 lea (0,a0,d0.w),a1
+        0x43F0, 0x0000,                     // E0005C
+        0x51C9, 0xFFEA,                     // E00060 dbf d1,E0004C
+        0x60FE,                             // E00064 bra *
+    });
+    m.bus.romBase = 0xE00000;
+    m.freezeHostClocks();
+    m.reset();
+    stepTimes(m, 7 + 5);
+    const auto d = stepTimes(m, 5);
+    expect(m.cpu.pc() == 0xE00064, "Falcon LEA bref après complet : sortie de boucle", m.cpu.pc());
+    expect(d[0] + d[1] == 8, "Falcon caches : 2 x LEA (d16,A0,D0) complet = 2 x 8 horloges", d[0] + d[1]);
+    expect(d[2] + d[3] == 6, "Falcon caches : 2 x LEA (d8,A0,D0) bref = 2 x 6 horloges", d[2] + d[3]);
+}
+
 // Autres familles au tableau du MC68030 (patch NeoST du 2026-12-27, 23 gestionnaires).
 // [B] MC68030 UM 3e éd. § 11.6.1 à 11.6.3 (fea, fiea, cea), 11.6.8, 11.6.9, 11.6.11 à 11.6.13 et
 // 11.6.16 ; § 11.4 règle 1 : une horloge de moins pour un opérande lu dans le cache de données
@@ -901,6 +930,7 @@ int testBus030Cycles() {
     testFalconVidelBus();
     testFalconFullFormatCache();
     testFalconFullFormatWordDisplacement();
+    testFalconBriefAfterFull();
     testFalconFieaCache();
     testFalconPcRelativeDataCache();
     testTtMovepStRam();

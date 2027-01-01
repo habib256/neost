@@ -1,30 +1,37 @@
 # Community 821
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- **GemdosHd** (1 connections)
-- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **HeatMapCanvas.cpp** (25 connections) — `src/gui/HeatMapCanvas.cpp`
+- **DebugWindows.hpp** (18 connections) — `src/gui/DebugWindows.hpp`
+- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **ImDrawList** (3 connections)
+- **ImDrawCmd** (2 connections)
+- **App** (1 connections) — `src/gui/DebugWindows.hpp`
+- **Bus** (1 connections) — `src/gui/DebugWindows.hpp`
+- **Cpu68k** (1 connections) — `src/gui/DebugWindows.hpp`
+- **GLFWwindow** (1 connections) — `src/gui/DebugWindows.hpp`
+- **Machine** (1 connections) — `src/gui/DebugWindows.hpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 121](Community_121.md) (13 shared connections)
+- [Community 67](Community_67.md) (9 shared connections)
+- [Community 899](Community_899.md) (7 shared connections)
+- [Community 664](Community_664.md) (5 shared connections)
+- [Community 693](Community_693.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_directory_entries_logic.cpp`
+- `src/gui/DebugWindows.hpp`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 47 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

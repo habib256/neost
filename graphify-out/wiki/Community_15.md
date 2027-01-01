@@ -37,25 +37,26 @@
 - [Community 183](Community_183.md) (16 shared connections)
 - [Community 153](Community_153.md) (4 shared connections)
 - [Community 663](Community_663.md) (3 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 802](Community_802.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 394](Community_394.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
 - `src/io/SoftFloatX80.hpp`
 
 ## Audit Trail
 
 - EXTRACTED: 319 (86%)
-- INFERRED: 54 (14%)
+- INFERRED: 53 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

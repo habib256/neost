@@ -1,6 +1,6 @@
 # Cpu68k
 
-> God node · 346 connections · `src/core/Cpu68k.hpp`
+> God node · 347 connections · `src/core/Cpu68k.hpp`
 
 **Community:** [Community 27](Community_27.md)
 
@@ -69,7 +69,7 @@
 - logState() `INFERRED`
 - Machine::onHbl() `INFERRED`
 - Machine::wireCrossbar() `INFERRED`
-- *…and 148 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 149 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

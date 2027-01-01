@@ -1,12 +1,13 @@
 # Community 186
 
-> 70 nodes
+> 63 nodes
 
 ## Key Concepts
 
 - **BreakList.cpp** (22 connections) — `src/core/BreakList.cpp`
 - **List** (21 connections) — `src/core/BreakList.hpp`
 - **.reconcile()** (21 connections) — `src/core/BreakList.hpp`
+- **drawBreakpointTool()** (18 connections) — `src/gui/DebugWindows.cpp`
 - **.onStop()** (15 connections) — `src/core/BreakList.hpp`
 - **.add()** (14 connections) — `src/core/BreakList.hpp`
 - **Entry** (12 connections) — `src/core/BreakList.hpp`
@@ -17,7 +18,6 @@
 - **.breakpointCondition()** (9 connections) — `src/core/Cpu68k.hpp`
 - **Condition** (8 connections) — `src/core/BreakList.hpp`
 - **BreakCondition** (8 connections) — `src/core/Cpu68k.hpp`
-- **BreakCompare** (8 connections) — `src/core/Cpu68k.hpp`
 - **.find()** (8 connections) — `src/core/BreakList.hpp`
 - **.setCondition()** (8 connections) — `src/core/BreakList.hpp`
 - **.add()** (8 connections) — `src/headless/Server.cpp`
@@ -29,34 +29,35 @@
 - **Stop** (6 connections) — `src/core/BreakList.hpp`
 - **.clear()** (6 connections) — `src/core/BreakList.hpp`
 - **Kind** (6 connections)
-- *... and 45 more nodes in this community*
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [Community 98](Community_98.md) (28 shared connections)
-- [Community 27](Community_27.md) (23 shared connections)
+- [Community 98](Community_98.md) (26 shared connections)
+- [Community 27](Community_27.md) (22 shared connections)
+- [Community 67](Community_67.md) (7 shared connections)
 - [Community 121](Community_121.md) (7 shared connections)
-- [Community 67](Community_67.md) (6 shared connections)
 - [Community 216](Community_216.md) (5 shared connections)
 - [Community 52](Community_52.md) (5 shared connections)
-- [Community 802](Community_802.md) (3 shared connections)
 - [Community 899](Community_899.md) (3 shared connections)
-- [Community 242](Community_242.md) (2 shared connections)
-- [Community 177](Community_177.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 200](Community_200.md) (2 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
 - [Community 112](Community_112.md) (1 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/BreakList.cpp`
 - `src/core/BreakList.hpp`
 - `src/core/Cpu68k.hpp`
+- `src/gui/DebugWindows.cpp`
 - `src/headless/Server.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 130 (62%)
-- INFERRED: 81 (38%)
+- EXTRACTED: 129 (62%)
+- INFERRED: 80 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

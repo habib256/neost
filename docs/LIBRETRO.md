@@ -69,7 +69,7 @@ en `RETRO_MEMORY_SAVE_RAM`, comme celle du TT. Une image `.ide` va à son port I
 l'ordre du disque ou au format du 68030 (reconnu à sa table de partitions,
 `io/FalconIde.hpp`) ; les autres images de disque dur vont à son 5380. L'état comprend le
 DSP, le Crossbar et l'image du VIDEL, dont la taille suit le mode vidéo : la borne de
-`retro_serialize_size` réserve l'image la plus grande (2048 × 1024).
+`retro_serialize_size` réserve une image de 896 × 640 (`Videl::kMaxStatePicture`).
 [Guide Falcon030](FALCON_BRINGUP.md#interfaces)
 
 **Vrai processeur du clavier** (2026-12-19). Option `neost_ikbd` (catégorie Input) :
@@ -143,7 +143,10 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   de la même machine (`TosChoice` sur les TOS non essayés), deux fois au plus, TOS
   « Automatic » seulement. Vroom (Lankhor) : bureau sous TOS 1.04 — comme chez Hatari, sa
   relocation est tronquée (`docs/CASE_STUDIES.md`) —, la course sous TOS 1.02 ou EmuTOS.
-- **Le chargement accéléré** : jusqu'à huit trames émulées par trame de l'hôte tant
+- **La vitesse de l'accélération** (`neost_fast_speed` : 2, 4 ou 8, 8 par défaut) borne les trames émulées par
+  trame de l'hôte, au démarrage et au chargement. Un hôte qui ne tient pas huit trames dans la sienne saccade et
+  vide son tampon de son : 4 ou 2 lui conviennent. Le coût d'une trame sur Raspberry Pi n'est pas mesuré. Cas `fast_speed`.
+- **Le chargement accéléré** : par défaut, jusqu'à huit trames émulées par trame de l'hôte tant
   qu'une commande du contrôleur est en cours sur une disquette (`Fdc::floppyCommandActive`)
   et qu'aucune entrée n'est tenue ; le nombre dépend de l'état émulé et des entrées, donc
   se rejoue. *ChuChu Rocket* (330 Ko) atteint son titre en 1 020 trames de l'hôte au lieu
@@ -211,6 +214,8 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   `system/neost/drivesound`. Le ronron suit l'état du moteur à chaque trame entendue (juste
   après une reprise d'état), les pas sont des événements du FDC joués seulement pour une
   trame entendue (une fois sous anticipation). Lecteur vide : silence, choix d'agrément.
+  Pendant un chargement ou un démarrage accéléré (`DriveSoundMix::hurry`), un tic d'index et un bruit de tête au plus par
+  tour **entendu** : ceux de huit trames sonnaient dans une seule. Cas `drive_sound_fast_floppy`.
 - **La carte mémoire** (`SET_MEMORY_MAPS`, ST-RAM grand-boutiste à 0) republiée après un
   redémarrage sur une autre machine. RetroArch relit une carte republiée (rcheevos et
   triches, [D] `runloop.c` `SET_MEMORY_MAPS` → `rcheevos_refresh_memory`,
@@ -1280,6 +1285,18 @@ avant de sommer les sources. Le banc NeoST vérifie aussi le gain individuel des
 deux manettes et la reprise exacte d'un mouvement fractionnaire après
 chargement d'un état.
 [Source hatariB 1.1](https://github.com/bbbradsmith/hatariB/blob/578dd54/core/core_input.c)
+
+#### Taille annoncée par le Falcon (2027-01-01)
+
+`retro_serialize_size` compte une image du VIDEL de 896 × 640 au plus (`Videl::kMaxStatePicture`) et non plus de
+2048 × 1024. Au-delà, l'image reste hors de l'état et la trame suivante la redessine. Falcon de 4 Mo au bureau : 14,26 → 8,17 Mo
+annoncés, 4,91 Mo utiles. RetroArch 1.22.2 n'emploie de son tampon de retour arrière que ce qui dépasse la taille
+d'un état ([D] `state_manager.c:496-513` @ v1.22.2 : `remaining <= maxcompsize` efface le plus ancien) : sur les
+20 Mo par défaut, environ 12 Mo servent au lieu de 6.
+
+Le même jour, son et image joués d'un trait, sous une et deux trames d'anticipation et en retour arrière ont été comparés
+octet par octet sur 120 trames : 115 contenus ST et STE identiques ; sur Falcon, le filtre du casque et une durée du 68030
+manquaient à la reprise (CHANGELOG).
 
 #### Mesure sur Atari ST
 

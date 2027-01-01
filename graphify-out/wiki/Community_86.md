@@ -1,78 +1,76 @@
 # Community 86
 
-> 194 nodes
+> 138 nodes
 
 ## Key Concepts
 
-- **argparse** (244 connections)
-- **shutil** (153 connections)
-- **compare_titles.py** (37 connections) — `tools/compare_titles.py`
+- **json** (128 connections)
 - **time** (36 connections)
-- **run_ste_dma_audio.py** (28 connections) — `tools/run_ste_dma_audio.py`
 - **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
+- **run_all.py** (22 connections) — `tools/run_all.py`
 - **run_perfbench.py** (22 connections) — `tools/run_perfbench.py`
-- **title_cmd.py** (22 connections) — `tools/title_cmd.py`
+- **collections** (20 connections)
 - **bench_badmood.py** (19 connections) — `tools/bench_badmood.py`
-- **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
+- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
+- **rank_unknowns.py** (17 connections) — `tools/rank_unknowns.py`
 - **sensitivity_unknown.py** (16 connections) — `tools/sensitivity_unknown.py`
-- **bench_badmood_dfb1.py** (15 connections) — `tools/bench_badmood_dfb1.py`
 - **check_fullscreen_two_instances.py** (15 connections) — `tools/check_fullscreen_two_instances.py`
+- **grade_census.py** (15 connections) — `tools/grade_census.py`
 - **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
+- **run_cyclebench.py** (15 connections) — `tools/run_cyclebench.py`
 - **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
 - **main()** (13 connections) — `tools/bench_badmood.py`
-- **libretro_pgo_train.py** (13 connections) — `tools/libretro_pgo_train.py`
-- **retroarch_netplay.py** (13 connections) — `tools/retroarch_netplay.py`
-- **main()** (12 connections) — `tools/check_compare_titles.py`
-- **one()** (12 connections) — `tools/compare_titles.py`
-- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
-- **build_parser()** (11 connections) — `tools/title_cmd.py`
-- **main()** (11 connections) — `tools/drive_oracle.py`
-- **main()** (11 connections) — `tools/run_stblitter_bench.py`
-- **test_replay()** (11 connections) — `tools/run_ste_dma_audio.py`
-- *... and 169 more nodes in this community*
+- **check_perfbench.py** (12 connections) — `tools/check_perfbench.py`
+- **default_module()** (10 connections) — `tools/run_libretro.py`
+- **host_info()** (10 connections) — `tools/run_perfbench.py`
+- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
+- **main()** (8 connections) — `tools/libretro_netplay.py`
+- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
+- **main()** (8 connections) — `tools/run_all.py`
+- **main()** (8 connections) — `tools/run_glue_sweep.py`
+- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
+- *... and 113 more nodes in this community*
 
 ## Relationships
 
-- [Community 37](Community_37.md) (178 shared connections)
-- [Community 23](Community_23.md) (88 shared connections)
-- [Community 462](Community_462.md) (72 shared connections)
-- [Community 32](Community_32.md) (36 shared connections)
-- [Community 565](Community_565.md) (34 shared connections)
-- [Community 204](Community_204.md) (22 shared connections)
-- [Community 549](Community_549.md) (21 shared connections)
-- [Community 735](Community_735.md) (21 shared connections)
-- [Community 222](Community_222.md) (21 shared connections)
-- [Community 252](Community_252.md) (18 shared connections)
-- [Community 39](Community_39.md) (17 shared connections)
-- [Community 327](Community_327.md) (12 shared connections)
+- [Community 614](Community_614.md) (51 shared connections)
+- [Community 549](Community_549.md) (47 shared connections)
+- [Community 415](Community_415.md) (38 shared connections)
+- [Community 37](Community_37.md) (37 shared connections)
+- [Community 23](Community_23.md) (30 shared connections)
+- [Community 565](Community_565.md) (18 shared connections)
+- [Community 39](Community_39.md) (13 shared connections)
+- [Community 449](Community_449.md) (11 shared connections)
+- [Community 327](Community_327.md) (11 shared connections)
+- [Community 32](Community_32.md) (9 shared connections)
+- [Community 172](Community_172.md) (7 shared connections)
+- [Community 546](Community_546.md) (5 shared connections)
 
 ## Source Files
 
-- `docs/CASE_STUDIES.md`
+- `CHANGELOG.md`
 - `tools/bench_badmood.py`
-- `tools/bench_badmood_dfb1.py`
-- `tools/check_compare_titles.py`
+- `tools/check_env_locks.py`
 - `tools/check_fullscreen_two_instances.py`
-- `tools/compare_titles.py`
-- `tools/drive_oracle.py`
+- `tools/check_perfbench.py`
+- `tools/check_warum_dsp_trace.py`
+- `tools/grade_census.py`
 - `tools/libretro_corpus.py`
 - `tools/libretro_netplay.py`
-- `tools/libretro_pgo_train.py`
 - `tools/libretro_sync_campaign.py`
-- `tools/make_blitter_programs.py`
-- `tools/probe_video_load.py`
-- `tools/retroarch_netplay.py`
-- `tools/run_fullscreen_tabs.py`
+- `tools/probe_vroom_intro_glue.py`
+- `tools/rank_unknowns.py`
+- `tools/run_all.py`
+- `tools/run_cyclebench.py`
+- `tools/run_glue_sweep.py`
 - `tools/run_libretro.py`
-- `tools/run_megaste_diag.py`
-- `tools/run_midi_sequencer.py`
 - `tools/run_perfbench.py`
-- `tools/run_stblitter_bench.py`
+- `tools/sensitivity_unknown.py`
 
 ## Audit Trail
 
-- EXTRACTED: 1034 (98%)
-- INFERRED: 17 (2%)
+- EXTRACTED: 586 (99%)
+- INFERRED: 6 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

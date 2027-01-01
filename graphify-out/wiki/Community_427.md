@@ -1,6 +1,6 @@
 # Community 427
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
@@ -14,23 +14,25 @@
 - **vector** (3 connections)
 - **.putLong()** (2 connections) — `tests/tt_mmu030_logic.cpp`
 - **initializer_list** (2 connections)
+- **Relevé d’amorçage** (2 connections) — `docs/TT_BRINGUP.md`
 - **.pc()** (1 connections) — `tests/tt_mmu030_logic.cpp`
 - **w** (1 connections) — `tests/tt_mmu030_logic.cpp`
 
 ## Relationships
 
 - [Community 899](Community_899.md) (5 shared connections)
-- [Community 364](Community_364.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
+- [Community 824](Community_824.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
 - [Community 286](Community_286.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/TT_BRINGUP.md`
 - `tests/tt_mmu030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (88%)
+- EXTRACTED: 22 (88%)
 - INFERRED: 3 (12%)
 - AMBIGUOUS: 0 (0%)
 

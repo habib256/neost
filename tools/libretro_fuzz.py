@@ -69,6 +69,7 @@ OPTIONS = {
     "neost_drive_sound_set": ["steem", "mame", "other"],
     "neost_drive_volume": ["0", "75", "200", "-100", "nan"],
     "neost_fast_floppy": ["enabled", "disabled"],
+    "neost_fast_speed": ["2", "4", "8", "0", "-1", "99999999999", "abc"],
     "neost_machine": ["auto", "st", "ste", "megast", "megaste", "tt", "falcon", "zx81"],
     "neost_tos": ["auto", "etos192us.img", "etos256fr.img", "missing.img", "../../etc/passwd"],
     "neost_ram": ["auto", "512k", "1m", "2m", "4m", "10m", "14m", "7m"],

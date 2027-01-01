@@ -1,18 +1,22 @@
 # Community 81
 
-> 59 nodes
+> 40 nodes
 
 ## Key Concepts
 
 - **Nova** (28 connections) — `src/io/Nova.hpp`
-- **Registers** (25 connections) — `src/io/Nova.hpp`
 - **Nova.cpp** (23 connections) — `src/io/Nova.cpp`
 - **Geometry** (11 connections) — `src/io/Nova.hpp`
-- **.setNovaEnabled()** (8 connections) — `src/core/Bus.hpp`
 - **.render()** (8 connections) — `src/io/Nova.hpp`
+- **.peekMemory()** (7 connections) — `src/io/Nova.hpp`
 - **.resetNova()** (7 connections) — `src/core/Bus.hpp`
+- **.planarAccess()** (6 connections) — `src/io/Nova.hpp`
+- **.readMemory()** (6 connections) — `src/io/Nova.hpp`
 - **.readPort()** (6 connections) — `src/io/Nova.hpp`
+- **.writeMemory()** (6 connections) — `src/io/Nova.hpp`
+- **.memoryOffset()** (5 connections) — `src/io/Nova.hpp`
 - **.planarColor()** (5 connections) — `src/io/Nova.hpp`
+- **.readPlanes()** (5 connections) — `src/io/Nova.hpp`
 - **.setEnabled()** (5 connections) — `src/io/Nova.hpp`
 - **.writePort()** (5 connections) — `src/io/Nova.hpp`
 - **.outputColor()** (4 connections) — `src/io/Nova.hpp`
@@ -25,25 +29,20 @@
 - **.wideIo()** (3 connections) — `src/io/Nova.hpp`
 - **Nova::packed()** (2 connections) — `src/io/Nova.cpp`
 - **argb()** (2 connections) — `src/io/Nova.cpp`
-- **expand5()** (2 connections) — `src/io/Nova.cpp`
-- **expand6()** (2 connections) — `src/io/Nova.cpp`
-- **vector** (1 connections)
-- **array** (1 connections)
-- *... and 34 more nodes in this community*
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 587](Community_587.md) (21 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
+- [Community 587](Community_587.md) (8 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
 - [Community 67](Community_67.md) (2 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
 - [Community 899](Community_899.md) (2 shared connections)
-- [Community 752](Community_752.md) (1 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 802](Community_802.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 247](Community_247.md) (1 shared connections)
+- [Community 676](Community_676.md) (1 shared connections)
 - [Community 49](Community_49.md) (1 shared connections)
 
 ## Source Files
@@ -54,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 92 (77%)
-- INFERRED: 28 (23%)
+- EXTRACTED: 67 (64%)
+- INFERRED: 37 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---
